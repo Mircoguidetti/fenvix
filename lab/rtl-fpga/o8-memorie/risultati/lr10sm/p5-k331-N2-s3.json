@@ -1,0 +1,38 @@
+{
+ "nome": "p5-k331-N2-s3",
+ "N": 2,
+ "k": 331,
+ "seme": 3,
+ "fpga": 5,
+ "F": 1,
+ "NX": 19,
+ "NY": 18,
+ "W": 32768,
+ "vcpl": 2593,
+ "vcpl_fpga": [
+  2593
+ ],
+ "secondi": 83.9,
+ "memorie": 1238,
+ "core_con_memoria_fpga": [
+  165
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 405276,
+ "parole_programma_max": 1458,
+ "lld_lst": 11287,
+ "lld_lst_max": 148,
+ "send": 13753,
+ "xsend_max": 43,
+ "core_usati": 331,
+ "parole_programma_max_mem": 1458,
+ "registri_max": 624,
+ "pipeline_max": 617,
+ "rete_max": 86,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  13065
+ ],
+ "picco_mib": 4097
+}

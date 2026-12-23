@@ -1,0 +1,38 @@
+{
+ "nome": "p0-k400-N2-s1",
+ "N": 2,
+ "k": 400,
+ "seme": 1,
+ "fpga": 0,
+ "F": 1,
+ "NX": 20,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2407,
+ "vcpl_fpga": [
+  2407
+ ],
+ "secondi": 122.5,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  125
+ ],
+ "parole_memoria_max": 25126,
+ "istruzioni": 539139,
+ "parole_programma_max": 1584,
+ "lld_lst": 6525,
+ "lld_lst_max": 186,
+ "send": 17222,
+ "xsend_max": 14,
+ "core_usati": 400,
+ "parole_programma_max_mem": 1584,
+ "registri_max": 545,
+ "pipeline_max": 521,
+ "rete_max": 67,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  17222
+ ],
+ "picco_mib": 6451
+}

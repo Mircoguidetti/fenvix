@@ -1,0 +1,36 @@
+{
+ "nome": "p7-k266-N0-s1",
+ "N": 0,
+ "k": 266,
+ "seme": 1,
+ "fpga": 7,
+ "F": 1,
+ "NX": 17,
+ "NY": 16,
+ "W": 16384,
+ "vcpl": 3238,
+ "vcpl_fpga": [
+  3238
+ ],
+ "secondi": 107.8,
+ "memorie": 1203,
+ "core_con_memoria_fpga": [
+  266
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 567927,
+ "parole_programma_max": 2333,
+ "lld_lst": 6418,
+ "lld_lst_max": 202,
+ "send": 12999,
+ "parole_programma_max_mem": 2333,
+ "registri_max": 675,
+ "pipeline_max": 641,
+ "rete_max": 73,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  11827
+ ],
+ "picco_mib": 4796
+}

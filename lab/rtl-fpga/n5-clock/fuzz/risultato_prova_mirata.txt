@@ -95,3 +95,42 @@ casi accettati con almeno una seq.firmem, per scelta del generatore: always_ff_n
 == confronto nuovo_ber -> fix_ber: 300 casi comuni, 0 cambiano esito
 == confronto nuovo_b2 -> fix_b2: 200 casi comuni, 43 cambiano esito
    B2: fermato -> accettato_uguale: 43 (casi [1, 2, 3, 4, 5, 15, 17, 32])
+
+##### Corse rifatte con la correzione finale (giro 3 della revisione; esiti fix3_*)
+== fix_b2: 200 casi: accettato_uguale 80, fermato 120
+   B1: accettato_uguale 17, fermato 31
+   B2: accettato_uguale 52, fermato 21
+   B3: accettato_uguale 11, fermato 68
+   scelte del generatore nei casi accettati (quante volte arrivate al confronto): B1 17, B2 52, B3 11, N2-2 4, N3 5, N3-3 8, W2 5, W4 6, W8 6, e0_cost 4, e0_dati 26, e0_pezzi_dati 20, e0_pezzi_misti 2, e1_cost 2, e1_dati 21, e1_pezzi_cost 1, e1_pezzi_dati 26, e1_pezzi_misti 2, e2_cost 2, e2_cost_se_N 2, e2_dati 22, e2_pezzi_dati 13, e2_pezzi_misti 3, line_nessuna 11, top_rst 11
+   motivi di fermata più frequenti: 61x registro u/k: discesa o reset attivo basso in un design con la direttiva `line o con l'ope | 52x costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (m | 7x registro k: reset attivo basso non scritto come `negedge porta` nel sorgente: non supporta
+== fix3_b2: 200 casi: accettato_uguale 80, fermato 120
+   B1: accettato_uguale 17, fermato 31
+   B2: accettato_uguale 52, fermato 21
+   B3: accettato_uguale 11, fermato 68
+   scelte del generatore nei casi accettati (quante volte arrivate al confronto): B1 17, B2 52, B3 11, N2-2 4, N3 5, N3-3 8, W2 5, W4 6, W8 6, e0_cost 4, e0_dati 26, e0_pezzi_dati 20, e0_pezzi_misti 2, e1_cost 2, e1_dati 21, e1_pezzi_cost 1, e1_pezzi_dati 26, e1_pezzi_misti 2, e2_cost 2, e2_cost_se_N 2, e2_dati 22, e2_pezzi_dati 13, e2_pezzi_misti 3, line_nessuna 11, top_rst 11
+   motivi di fermata più frequenti: 61x registro u/k: discesa o reset attivo basso in un design con la direttiva `line, `include o | 52x costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (m | 7x registro k: reset attivo basso non scritto come `negedge porta` nel sorgente: non supporta
+== fix_mem: 300 casi: accettato_uguale 204, fermato 96
+   sotto-modulo: accettato_uguale 84, fermato 12
+   top: accettato_uguale 120, fermato 84
+   scelte del generatore nei casi accettati (quante volte arrivate al confronto): always_ff_negedge 17, always_ff_posedge 37, always_negedge 18, always_posedge 48, bit 84, case 40, copia_D16_P0 19, copia_D16_P1 25, copia_D32_P0 33, copia_D32_P1 34, copia_D64_P0 13, copia_D64_P1 15, cost_cost 35, cost_dati 35, costante_per_P 84, d16 36, d32 28, d64 29, d8 27, dati 48, dati_cost 45, giu 70, lettura_cost 99, lettura_reg 105, logic 36, pezzi_cost 38, pezzo 52, reg 41, rmw 43, sotto 84, su 50, tiene_cost 63, w1 28, w4 17, w8 75, xor 50
+   motivi di fermata più frequenti: 35x memoria m: scritta da più di un blocco always (con clock diversi o uguali: circt-verilog l | 31x costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (m | 3x registro alla riga 31: clock in discesa non scritto come `negedge porta` nel sorgente, o r | 2x registro alla riga 36: clock in discesa non scritto come `negedge porta` nel sorgente, o r | 2x registro alla riga 35: clock in discesa non scritto come `negedge porta` nel sorgente, o r | 2x registro alla riga 37: clock in discesa non scritto come `negedge porta` nel sorgente, o r
+== fix3_mem: 200 casi: accettato_uguale 132, fermato 68
+   sotto-modulo: accettato_uguale 59, fermato 7
+   top: accettato_uguale 73, fermato 61
+   scelte del generatore nei casi accettati (quante volte arrivate al confronto): always_ff_negedge 12, always_ff_posedge 19, always_negedge 14, always_posedge 28, bit 57, case 28, copia_D16_P0 14, copia_D16_P1 19, copia_D32_P0 22, copia_D32_P1 25, copia_D64_P0 7, copia_D64_P1 11, cost_cost 25, cost_dati 27, costante_per_P 59, d16 19, d32 18, d64 20, d8 16, dati 30, dati_cost 29, giu 46, lettura_cost 66, lettura_reg 66, logic 21, pezzi_cost 22, pezzo 37, reg 23, rmw 25, sotto 59, su 27, tiene_cost 39, w1 21, w4 7, w8 45, xor 36
+   motivi di fermata più frequenti: 25x memoria m: scritta da più di un blocco always (con clock diversi o uguali: circt-verilog l | 22x costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (m | 3x registro alla riga 31: clock in discesa non scritto come `negedge porta` nel sorgente, o r | 2x registro alla riga 35: clock in discesa non scritto come `negedge porta` nel sorgente, o r | 2x registro alla riga 40: clock in discesa non scritto come `negedge porta` nel sorgente, o r | 1x registro alla riga 73: clock in discesa non scritto come `negedge porta` nel sorgente, o r
+== fix_vic: 1000 casi: accettato_uguale 290, fermato 710
+   V1: accettato_uguale 183, fermato 133
+   V2: fermato 360
+   V3: accettato_uguale 107, fermato 217
+   scelte del generatore nei casi accettati (quante volte arrivate al confronto): N2W2 25, N2W4 34, N2W8 36, N3W2 30, N3W4 38, N3W8 24, N4W2 28, N4W4 32, N4W8 27, V1 183, V3 107, copia_sola 39, copie_diverse 66, copie_uguali 78, e0_cost 22, e0_cost_se_N 33, e0_dati 27, e0_dati_piu 27, e0_niente 38, e0_tiene 36, e1_cost 21, e1_cost_se_N 30, e1_dati 34, e1_dati_piu 32, e1_niente 25, e1_tiene 41, e2_cost 27, e2_cost_se_N 27, e2_dati 28, e2_dati_piu 31, e2_niente 34, e2_tiene 36, e3_cost 33, e3_cost_se_N 32, e3_dati 28, e3_dati_piu 36, e3_niente 35, e3_tiene 19, indice_variabile 150, line_fuori 7, line_ifdef 2, line_ifdef_else 6, line_ifndef 5, line_nessuna 84, line_solo_altro_modulo 3, nomi_diversi 42, sotto_negedge_clk 34, sotto_negedge_rst_n 35, sotto_nessuna 38, stesso_nome 65, top_negedge_rst_n 26, top_nessuna 37, top_posedge_rst 44
+   motivi di fermata più frequenti: 285x costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (m | 122x registro u/k: discesa o reset attivo basso in un design con la direttiva `line (q.v): le p | 66x registro u/ks: discesa o reset attivo basso in un design con la direttiva `line (q.v): le  | 46x forma create nel valore futuro di una memoria (S3) | 11x registro k: discesa o reset attivo basso in un design con la direttiva `line (q.v): le pos | 8x registro u/k: reset attivo basso non scritto come `negedge porta` nel sorgente: non suppor
+== fix3_vic: 200 casi: accettato_uguale 66, fermato 134
+   V1: accettato_uguale 32, fermato 16
+   V2: fermato 73
+   V3: accettato_uguale 34, fermato 45
+   scelte del generatore nei casi accettati (quante volte arrivate al confronto): N2W2 5, N2W4 4, N2W8 4, N3W2 6, N3W4 7, N3W8 6, N4W2 4, N4W4 7, N4W8 4, V1 32, V3 34, copia_sola 5, copie_diverse 13, copie_uguali 14, e0_cost 5, e0_cost_se_N 5, e0_dati 8, e0_dati_piu 4, e0_niente 5, e0_tiene 5, e1_cost 3, e1_cost_se_N 5, e1_dati 3, e1_dati_piu 8, e1_niente 4, e1_tiene 9, e2_cost 4, e2_cost_se_N 7, e2_dati 1, e2_dati_piu 4, e2_niente 8, e2_tiene 8, e3_cost 2, e3_cost_se_N 2, e3_dati 6, e3_dati_piu 7, e3_niente 11, e3_tiene 4, indice_variabile 25, line_fuori 2, line_ifdef_else 2, line_ifndef 3, line_nessuna 26, line_solo_altro_modulo 1, nomi_diversi 17, sotto_negedge_clk 6, sotto_negedge_rst_n 15, sotto_nessuna 13, stesso_nome 17, top_negedge_rst_n 6, top_nessuna 11, top_posedge_rst 17
+   motivi di fermata più frequenti: 45x costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (m | 29x registro u/k: discesa o reset attivo basso in un design con la direttiva `line, `include o | 9x registro u/ks: discesa o reset attivo basso in un design con la direttiva `line, `include  | 8x forma create nel valore futuro di una memoria (S3) | 3x registro k: discesa o reset attivo basso in un design con la direttiva `line, `include o c | 2x registro u/k: reset attivo basso non scritto come `negedge porta` nel sorgente: non suppor
+== confronto fix_b2 -> fix3_b2: 200 casi comuni, 0 cambiano esito
+== confronto fix_mem -> fix3_mem: 200 casi comuni, 0 cambiano esito
+== confronto fix_vic -> fix3_vic: 200 casi comuni, 0 cambiano esito

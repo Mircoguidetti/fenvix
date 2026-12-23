@@ -1,0 +1,82 @@
+{
+ "nome": "k96-N0-s2",
+ "N": 0,
+ "k": 96,
+ "seme": 2,
+ "F": 8,
+ "NX": 10,
+ "NY": 10,
+ "W": 32768,
+ "vcpl": 5689,
+ "vcpl_fpga": [
+  3940,
+  4423,
+  3861,
+  5689,
+  3839,
+  3898,
+  4614,
+  3894
+ ],
+ "secondi": 466.5,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  73,
+  65,
+  74,
+  44,
+  72,
+  75,
+  91,
+  72
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2177760,
+ "parole_programma_max": 3173,
+ "lld_lst": 14750,
+ "lld_lst_max": 288,
+ "send": 40808,
+ "parole_programma_max_mem": 3114,
+ "registri_max": 1902,
+ "pipeline_max": 1890,
+ "rete_max": 162,
+ "core_oltre_v2": 6,
+ "riparto": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  6,
+  7
+ ],
+ "km1_kahypar": [
+  4718,
+  4526,
+  4527,
+  4643,
+  4744,
+  4417,
+  4585,
+  4460
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3940,
+  4423,
+  3861,
+  5697,
+  3839,
+  3898,
+  4614,
+  3894
+ ],
+ "spostate": [
+  [
+   3,
+   5697,
+   5689,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}

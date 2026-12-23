@@ -1,0 +1,38 @@
+{
+ "nome": "p3-k331-N0-s1",
+ "N": 0,
+ "k": 331,
+ "seme": 1,
+ "fpga": 3,
+ "F": 1,
+ "NX": 19,
+ "NY": 18,
+ "W": 16384,
+ "vcpl": 2522,
+ "vcpl_fpga": [
+  2522
+ ],
+ "secondi": 109.7,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  304
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 536309,
+ "parole_programma_max": 1842,
+ "lld_lst": 6525,
+ "lld_lst_max": 138,
+ "send": 16111,
+ "xsend_max": 14,
+ "core_usati": 331,
+ "parole_programma_max_mem": 1842,
+ "registri_max": 594,
+ "pipeline_max": 590,
+ "rete_max": 70,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  15025
+ ],
+ "picco_mib": 5487
+}

@@ -22,15 +22,19 @@ Verificato (MISURATO, numeri nel file dei risultati `lab/rtl-fpga/n5-clock/fuzz/
   26 su 1000 `vicine` per la regola `` `line `` con discesa o reset attivo basso, 2 su 1000 `vicine` e 8 su 300
   `bersaglio` per le copie di grandezza diversa, e ogni elemento di una memoria piccola scritto a pezzi di bit (anche
   solo con dati).
-- La revisione ha trovato nel convertitore del ramo 4 forme che danno un valore sbagliato in silenzio (sezione
-  3.4): `` `line `` dopo un commento o dentro una macro (giro 1), un `\r` senza `\n` dopo, un nome che comincia con
-  `__V`, `` `line `` in un file incluso solo dentro `` `ifndef VERILATOR `` (giro 2). Tutte si fermano con la
+- La revisione ha trovato nel convertitore del ramo 7 forme che danno un valore sbagliato in silenzio (sezione
+  3.4): `` `line `` dopo un commento o dentro una macro (giro 1); un `\r` senza `\n` dopo, un nome che comincia con
+  `__V`, `` `line `` in un file incluso solo dentro `` `ifndef VERILATOR `` (giro 2); un nome che coincide con il
+  nome codificato da Verilator di un'altra variabile, un `\r` in un file incluso con il nome da una macro o da una
+  `-D`, una variabile di un blocco generate con lo stesso nome di una memoria (giro 3). Tutte si fermano con la
   correzione preparata (sezione 4); nel ramo il convertitore le ha ancora.
 - Correzione preparata (non nel ramo, patch `docs/rtl-fpga/n5-clock/correzione-prova-mirata.patch`):
   43 casi giusti su 200 `bersaglio2` (elemento scritto a pezzi con dati) passano uguali a Verilator invece di
-  fermarsi; 0 valori sbagliati su 1900 casi delle 5 famiglie; i 10 file dei revisori si fermano; test della fase 1,
-  PicoRV32 (stesso file .fnx di prima di N5, 72a19ad2…), prove N5, casi Q5, controesempi dei giri 8-14, del piano C e
-  della prova mirata uguali a prima, salvo il testo di 2 fermate.
+  fermarsi; 0 valori sbagliati su 1900 casi delle 5 famiglie (e su 600 casi rifatti con la correzione finale);
+  i 15 file dei revisori si fermano; test della fase 1, PicoRV32 (stesso file .fnx di prima di N5, 72a19ad2…), prove
+  N5, casi Q5, controesempi dei giri 8-14, del piano C e della prova mirata uguali a prima, salvo il testo di 2
+  fermate. Toglie anche 2 fermate di troppo trovate dai revisori (`` `include `` di un file letto anche da
+  Verilator, `\v`, con discesa o reset attivo basso).
 
 NON verificato:
 - Le memorie con più di una dimensione, le memorie scritte da un task o da una funzione, le memorie dentro una
@@ -38,17 +42,19 @@ NON verificato:
   mai accettate nelle prove di N5, ma qui non sono state provate a caso).
 - La correzione preparata non è nel ramo e non è stata provata dal lavoro U5 sui suoi banchi (la sua prova U5 qui
   dà gli stessi esiti del convertitore di oggi).
-- La correzione preparata è stata riletta solo dal secondo giro di revisione (sezione 6); le corse `vicine`, `mem`
-  e `bersaglio` con la correzione sono state fatte prima della parte `` `line `` della correzione (quella parte
-  cambia solo i design con `` `line `` non a inizio riga o con l'operatore ``` `` ```, che questi generatori non
-  producono).
+- Le corse a caso intere con la correzione (1000 `vicine`, 300 `mem`, 300 `bersaglio`, 100 `firmem`) sono state
+  fatte con la prima parte della correzione; con la correzione finale sono state rifatte solo 200 `bersaglio2`, 200 `mem` e 200 `vicine` (sezione 4).
+  Le parti aggiunte dopo cambiano solo i design con `` `line `` non a inizio riga, l'operatore ``` `` ```,
+  `` `include ``, `\r`, nomi `__V…` o con `__`, e nomi dichiarati due volte nello stesso modulo, che i generatori
+  non producono (salvo, forse, l'ultimo: rifatte apposta le corse `mem`, `bersaglio2` e `vicine`).
 - Le direttive `` `line `` costruite in un modo che non lascia la parola `line` né l'operatore ``` `` ``` nel testo:
   non se ne conosce uno, ma non si è cercato oltre.
-- Un `` `include `` con il nome dato da una macro che punta fuori dalle cartelle di inclusione: per il controllo del
-  `\r` (punto 4 della sezione 4) quel file non si legge.
-- Le corse a caso con la correzione sono state fatte prima delle correzioni del giro 2 (tranne 200 casi
-  `bersaglio2` e 200 `mem` rifatti dopo, sezione 4): le correzioni del giro 2 cambiano solo i design con `\r`,
-  `\v`, `\f`, `` `include `` o nomi `__V…`, che i generatori non producono.
+- Un `\r` dentro un commento `/* */` di un file che circt-verilog include con il nome dato da una macro o da una
+  `-D`: il testo dopo il preprocessore di circt-verilog non lo mostra (toglie i commenti). Sposta solo le righe, e
+  per questo conta solo per la discesa e il reset attivo basso, che con quell'`include` si fermano comunque (punto
+  3 della sezione 4); non provato con un design.
+- Che `circt-verilog -E` legga gli stessi file della conversione: ha gli stessi argomenti (stesse cartelle e
+  `-D`), MISURATO solo sui casi `pm_cr_include_*`.
 - Che le direttive `` `line `` siano lette nello stesso modo da circt-verilog e da Verilator: è il motivo per cui
   la regola di oggi ferma ogni discesa o reset attivo basso in un design con `` `line `` (sezione 3); non si è
   provato a toglierla.
@@ -80,8 +86,8 @@ Tutto in `lab/rtl-fpga/n5-clock/fuzz/` (file nuovi, nessun file di N5 cambiato):
   casi (il testo di un caso dipende solo da seme e numero).
 - `conta_firmem.py`: per i casi accettati della famiglia `mem`, quanti hanno davvero la memoria tenuta intera da
   circt-verilog (`seq.firmem` o registro-array).
-- `prova-divisore/controesempi/misura_prova_mirata.sh` e i file `pm_*.v`: 10 casi scritti a mano (3 sono i
-  controesempi del revisore esterno, gstack/58).
+- `prova-divisore/controesempi/misura_prova_mirata.sh` e i file e cartelle `pm_*`: 24 casi scritti a mano (7 della
+  prima corsa; gli altri 17 sono 15 controesempi dei revisori dei giri 1-3 e 2 casi giusti vicini).
 - `risultato_prova_mirata.sh` e `risultato_prova_mirata.txt`: i conti, dagli esiti salvati in `esiti/pm_*.jsonl.xz`.
 
 Convertitori confrontati sugli stessi casi: quello di oggi (ramo `claude/agenti`, commit 7065644b), quello di
@@ -170,6 +176,11 @@ cosa che i giri 13-15 hanno smentito più volte. Non le ho cambiate.
 | `pm_cr_commento.v` (`\r` da solo in un commento) | **DIFFERENZA** | fermato |
 | `pm_nome_V_array.v`, `pm_nome_V_registro.v`, `pm_nome_V_c56_3.v`, `pm_nome_V_r55_varianti.v` (nomi `__V…`) | **DIFFERENZA** | fermati |
 | `pm_d6_include_solo_circt/` (`` `line `` in un file incluso solo per circt-verilog) | **DIFFERENZA** | fermato |
+| `pm_nome_codificato.v` (`k__x` e un registro `k___05Fx`) | **DIFFERENZA** | fermato |
+| `pm_cr_include_macro/`, `pm_cr_include_sub/`, `pm_cr_include_D/` (`\r` in un file incluso con il nome da una macro o da una `-D`) | **DIFFERENZA** | fermati |
+| `pm_gen_registro_prestato.v` (variabile `g.sm` di un blocco generate e memoria `sm`) | **DIFFERENZA** | fermato |
+| `pm_include_defs/` (giusto: `` `include `` di soli `` `define ``, reset attivo basso) | 0 differenze | 0 differenze |
+| `pm_vt_reset.v` (giusto: `\v`, reset attivo basso) | 0 differenze | 0 differenze |
 
 Conti esatti delle corse in `prova-divisore/controesempi/risultato_prova_mirata.txt`.
 
@@ -193,6 +204,16 @@ convertitore del ramo (rifatte qui, `pm_cr_*`, `pm_nome_V_*`, `pm_d6_include_sol
   `origName` = `___05FV…`): l'elemento o il registro costante passava;
 - un file incluso solo dentro `` `ifndef VERILATOR ``: Verilator non lo legge, quindi il suo `` `line `` non si vedeva.
 
+Il terzo giro (gstack/61, gstack/62) ne ha trovate altre 3, anche queste nel convertitore del ramo (rifatte qui):
+- un nome che coincide con il nome codificato da Verilator di un'altra variabile (`pm_nome_codificato.v`: `k__x`
+  scritto solo con 6 e un registro vero `k___05Fx`): il controllo cercava nel MLIR il nome codificato (`origName`)
+  e trovava l'altro registro;
+- un `\r` in un file incluso con il nome dato da una macro, in una sottocartella, o da un `` `include `` scritto in
+  una `-D` (`pm_cr_include_*`): il controllo del giro 2 non leggeva quel file;
+- una variabile `g.sm` di un blocco generate accanto a una memoria `sm` del modulo divisa in registri
+  (`pm_gen_registro_prestato.v`): circt-verilog mette il registro senza nome di `g.sm` sul testo `sm[7:4]`, che
+  veniva contato fra i registri della memoria e copriva un elemento sostituito da una costante.
+
 ## 4. Correzione preparata (non nel ramo)
 
 Patch: `docs/rtl-fpga/n5-clock/correzione-prova-mirata.patch` (copia in `/mnt/project-files/n5-prova-mirata/`) (si applica a 7065644b con
@@ -211,20 +232,34 @@ Cosa cambia:
    si ferma.
 2. `` `line `` (forme_negedge.py): la direttiva si cerca in tutto il testo di ogni file letto da Verilator (non solo
    a inizio riga), anche l'operatore ``` `` ``` delle macro e le definizioni `-D`; il messaggio lo dice.
-3. (giro 2) Ogni `` `include `` in un file letto da Verilator (o in una `-D`) ferma la discesa e il reset attivo
-   basso come `` `line ``: il file incluso può essere letto solo da circt-verilog.
-4. (giro 2) La conversione si ferma con un messaggio se un file del design (quelli dati e quelli nominati da un
-   `` `include ``; se un `` `include `` usa una macro, anche i file di testo nelle cartelle di inclusione) o una
-   `-D` ha un `\r` senza `\n` dopo, o i caratteri `\v` o `\f`.
-5. (giro 2) Le variabili fatte da Verilator si riconoscono da `origName` (comincia con `__V`), non da `name`: una
-   variabile dell'utente chiamata `__V…` viene controllata come le altre.
+3. (giri 2 e 3) Un `` `include `` in un file letto da Verilator ferma la discesa e il reset attivo basso come
+   `` `line ``, tranne quando ha il percorso scritto fra virgolette e indica un solo file (dalla cartella del file
+   che include, dalle cartelle di inclusione, dalla cartella corrente) che Verilator legge: quel file è controllato
+   anche lui. Un `` `include `` in una `-D` ferma sempre. Al giro 2 fermava ogni `` `include `` (fermata di troppo,
+   gstack/62).
+4. (giri 2 e 3) La conversione si ferma con un messaggio se c'è un `\r` senza `\n` dopo in un file dato, in un
+   file nominato da un `` `include "..." `` (anche dentro i commenti), in una `-D`, o nel testo dopo il
+   preprocessore di circt-verilog (`circt-verilog -E` con gli stessi argomenti della conversione: copre i file
+   inclusi con il nome da una macro o da una `-D`, giro 3). `\v` e `\f` non fermano più: i due strumenti li
+   contano allo stesso modo (gstack/62, MISURATO).
+5. (giri 2 e 3) Le variabili fatte da Verilator si riconoscono da `origName` (comincia con `__V`); il nome che si
+   cerca nel MLIR e nel testo è `name`, il nome vero (`origName` è codificato: `k__x` -> `k___05Fx`).
+6. (giro 3) Una memoria divisa in registri si ferma se nello stesso modulo c'è un'altra variabile con lo stesso
+   nome (blocco generate, funzione, task, blocco con nome): i suoi registri si confonderebbero con quelli della
+   memoria.
 
 Prove della correzione (MISURATO): 0 valori sbagliati su 1000 `vicine`, 300 `mem`, 300 `bersaglio`, 100 `firmem`,
 200 `bersaglio2`; 43 casi giusti `bersaglio2` (B2) passano da "fermato" a "uguale"; nessun altro esito cambia.
 `test_converti2.py` 68 su 68; test della fase 1 uguali; PicoRV32 .fnx identico (72a19ad2…cbeb) e firmware uguale a
 Verilator (prova_pico uscita 0); `test_fnx2`, `test_guasti`, `test_cella`, `test_t6`, `test_forme`, `misura_t7`,
 `due_pico` uguali; 300 casi Q5 uguali; controesempi dei giri 8-14, delle memorie e del piano C uguali, salvo il
-testo della fermata di `c14_d6a`/`c14_d6c` (ora nomina anche l'operatore ``` `` ```); prova U5 con gli stessi esiti.
+testo della fermata di `c14_d6a`/`c14_d6c` (ora nomina anche l'operatore ``` `` ``` e `` `include ``); prova U5
+con gli stessi esiti. Queste prove sono state rifatte tutte con la correzione finale (giro 3).
+
+Corse a caso rifatte con la correzione finale (MISURATO, seme 1, conti in `fuzz/risultato_prova_mirata.txt`,
+esiti `fix3_*`): 200 `bersaglio2` (80 uguali, 120 fermati), 200 `mem` (132
+uguali, 68 fermati), 200 `vicine` (66 uguali, 134 fermati): 0 valori sbagliati, e ogni caso ha lo stesso esito
+della corsa fatta con la prima parte della correzione.
 
 ## 5. Come rifare
 
@@ -271,4 +306,23 @@ Giro 2 (gstack/59, gstack/60), sulle correzioni del giro 1: non pulito.
   ritrovati giusti, rifatti in modo indipendente.
 - Tutti e 3 gli errori nuovi erano anche nel convertitore del ramo.
 
-@@GIRO3@@
+Giro 3 (gstack/61, gstack/62), sulle correzioni del giro 2: non pulito.
+- gstack/61: 2 CRITICI (nome codificato da Verilator che coincide con un altro registro; `\r` in un file incluso
+  con il nome da una macro in una sottocartella o da una `-D`), 2 MEDI (in `misura_prova_mirata.sh` 3 casi avevano
+  il clock sbagliato, `clk` invece di `clka`, e il file dei risultati non sosteneva la tabella 3.3: corretto e
+  rifatto; le corse "rifatte dopo il giro 2" non erano finite né nel repo: ora rifatte con la correzione finale e
+  salvate, esiti `pm_fix3_*`).
+- gstack/62: 2 CRITICI (`\r` in un file incluso con il nome da una macro, lo stesso di gstack/61; variabile di un
+  blocco generate con lo stesso nome di una memoria divisa in registri), 1 MEDIO (ogni `` `include `` fermava
+  discesa e reset attivo basso: fermata di troppo, corretta), 2 BASSI (`\v`, `\f` e ``` `` ``` in un commento
+  fermavano senza motivo: `\v` e `\f` non fermano più; ``` `` ``` in un commento ferma ancora, fermata di troppo
+  scritta qui; i 3 casi con il clock sbagliato, lo stesso di gstack/61).
+- Tutti e 3 gli errori nuovi erano anche nel convertitore del ramo. Corretti nella patch (sezione 4, punti 3-6) e
+  rifatti come casi a mano (sezione 3.3).
+- Nella validazione della correzione del giro 3, `test_forme.py` ha trovato una fermata di troppo della correzione
+  stessa (memoria in un sotto-modulo usato con due parametri: le due copie di Verilator contavano come un nome
+  doppio, ora si conta per copia): corretta prima di questo documento. Dopo la correzione sono stati rifatti
+  `test_forme.py`, Q5, controesempi, casi a mano, prova U5, `test_converti2.py` e le 600 corse a caso; i test della
+  fase 1, PicoRV32 e le altre 6 prove N5 erano stati fatti con la versione più severa (che ferma un sovrainsieme
+  dei casi) e già davano gli stessi esiti della correzione del giro 2, che non ha il controllo: la versione
+  corretta sta fra le due e dà gli stessi esiti (ragionamento, non rifatto).

@@ -1,0 +1,39 @@
+{
+ "nome": "k120-N2-s1",
+ "N": 2,
+ "k": 120,
+ "seme": 1,
+ "F": 1,
+ "NX": 11,
+ "NY": 11,
+ "W": 32768,
+ "vcpl": 3874,
+ "vcpl_fpga": [
+  3874
+ ],
+ "secondi": 42.9,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  28
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 219712,
+ "parole_programma_max": 2065,
+ "lld_lst": 2045,
+ "lld_lst_max": 222,
+ "send": 3977,
+ "parole_programma_max_mem": 2018,
+ "registri_max": 1244,
+ "pipeline_max": 1243,
+ "rete_max": 125,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  3666
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3874
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

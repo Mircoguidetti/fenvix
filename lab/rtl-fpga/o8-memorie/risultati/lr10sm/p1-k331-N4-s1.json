@@ -1,0 +1,38 @@
+{
+ "nome": "p1-k331-N4-s1",
+ "N": 4,
+ "k": 331,
+ "seme": 1,
+ "fpga": 1,
+ "F": 1,
+ "NX": 19,
+ "NY": 18,
+ "W": 32768,
+ "vcpl": 2514,
+ "vcpl_fpga": [
+  2514
+ ],
+ "secondi": 116.7,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  82
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 535524,
+ "parole_programma_max": 1871,
+ "lld_lst": 6525,
+ "lld_lst_max": 268,
+ "send": 15520,
+ "xsend_max": 14,
+ "core_usati": 331,
+ "parole_programma_max_mem": 1788,
+ "registri_max": 567,
+ "pipeline_max": 541,
+ "rete_max": 69,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  15132
+ ],
+ "picco_mib": 5473
+}

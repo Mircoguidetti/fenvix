@@ -1,0 +1,38 @@
+{
+ "nome": "p5-k266-N0-s2",
+ "N": 0,
+ "k": 266,
+ "seme": 2,
+ "fpga": 5,
+ "F": 1,
+ "NX": 17,
+ "NY": 16,
+ "W": 16384,
+ "vcpl": 2693,
+ "vcpl_fpga": [
+  2693
+ ],
+ "secondi": 80.6,
+ "memorie": 1238,
+ "core_con_memoria_fpga": [
+  205
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 400139,
+ "parole_programma_max": 1764,
+ "lld_lst": 11287,
+ "lld_lst_max": 128,
+ "send": 11771,
+ "xsend_max": 43,
+ "core_usati": 266,
+ "parole_programma_max_mem": 1764,
+ "registri_max": 737,
+ "pipeline_max": 719,
+ "rete_max": 70,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  11416
+ ],
+ "picco_mib": 3413
+}

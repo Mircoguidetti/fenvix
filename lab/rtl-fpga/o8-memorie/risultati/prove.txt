@@ -1,0 +1,6 @@
+posti: 60 casi uguali a dividi._posti e 180 con il vincolo, tutti minimi locali
+assegna: 200 casi giusti
+guasto preso: tetto delle parole raddoppiato (più di 32.768 parole)
+guasto preso: memorie ferme (memoria in un pezzo senza memoria)
+guasto preso: posti senza vincolo (pezzo con memoria in un core senza memoria)
+guasto preso: posti senza traffico (posti diversi da dividi._posti)

@@ -1,0 +1,36 @@
+{
+ "nome": "p4-k420-N8-s3",
+ "N": 8,
+ "k": 420,
+ "seme": 3,
+ "fpga": 4,
+ "F": 1,
+ "NX": 21,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2351,
+ "vcpl_fpga": [
+  2351
+ ],
+ "secondi": 130.5,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  52
+ ],
+ "parole_memoria_max": 28430,
+ "istruzioni": 555508,
+ "parole_programma_max": 1484,
+ "lld_lst": 6525,
+ "lld_lst_max": 320,
+ "send": 19909,
+ "parole_programma_max_mem": 1455,
+ "registri_max": 539,
+ "pipeline_max": 514,
+ "rete_max": 87,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  17697
+ ],
+ "picco_mib": 6829
+}

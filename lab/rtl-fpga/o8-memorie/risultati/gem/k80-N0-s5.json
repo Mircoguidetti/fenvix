@@ -1,0 +1,39 @@
+{
+ "nome": "k80-N0-s5",
+ "N": 0,
+ "k": 80,
+ "seme": 5,
+ "F": 1,
+ "NX": 9,
+ "NY": 9,
+ "W": 32768,
+ "vcpl": 4183,
+ "vcpl_fpga": [
+  4183
+ ],
+ "secondi": 49.2,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  61
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 217068,
+ "parole_programma_max": 2924,
+ "lld_lst": 2045,
+ "lld_lst_max": 266,
+ "send": 3151,
+ "parole_programma_max_mem": 2904,
+ "registri_max": 2014,
+ "pipeline_max": 2010,
+ "rete_max": 98,
+ "core_oltre_v2": 1,
+ "riparto": [],
+ "km1_kahypar": [
+  2782
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  4220
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

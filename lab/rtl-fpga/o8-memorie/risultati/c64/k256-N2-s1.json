@@ -1,0 +1,74 @@
+{
+ "nome": "k256-N2-s1",
+ "N": 2,
+ "k": 256,
+ "seme": 1,
+ "F": 8,
+ "NX": 16,
+ "NY": 16,
+ "W": 32768,
+ "vcpl": 2979,
+ "vcpl_fpga": [
+  2546,
+  2613,
+  2524,
+  2979,
+  2623,
+  2595,
+  2694,
+  2471
+ ],
+ "secondi": 481.5,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  58,
+  53,
+  50,
+  49,
+  58,
+  52,
+  60,
+  57
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2257868,
+ "parole_programma_max": 1448,
+ "lld_lst": 14750,
+ "lld_lst_max": 138,
+ "send": 81966,
+ "parole_programma_max_mem": 1285,
+ "registri_max": 1246,
+ "pipeline_max": 1246,
+ "rete_max": 131,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  10575,
+  9820,
+  10250,
+  10055,
+  10558,
+  9888,
+  10262,
+  10151
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  2546,
+  2613,
+  2524,
+  3391,
+  2623,
+  2595,
+  2694,
+  2471
+ ],
+ "spostate": [
+  [
+   3,
+   3391,
+   2979,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}
