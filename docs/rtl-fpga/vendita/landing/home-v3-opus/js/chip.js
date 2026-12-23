@@ -10,6 +10,12 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 const mix = (a, b, t) => a + (b - a) * t;
 
+// The build, once, when the page opens. Seconds: the edges come down first, then the cache, then the 64 cores in a wave;
+// the two blue blocks land grey and light up last.
+const FALL = .5, LIGHT = 1.62;
+export const BUILT = 2;
+const landing = b => b.c === PALE ? .42 + (b.z - 4) / 12 * .24 : b.c === WHITE ? .66 + (b.x + 22 - b.z) / 40 * .5 : (b.x + (b.z ? 6 : 0)) / 24 * .4;
+
 let seed = 20261223;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -48,7 +54,7 @@ for (const b of blocks) {
     else if (b.c === BLUE && j === 0) { h = b.h - .2; tint = 0x5b86f5; }
     cells.push({
       x0: b.x + inset + cw * (i + .5) - N / 2, z0: b.z + inset + cd * (j + .5) - N / 2, sx: cw, sz: cd, h,
-      col: new THREE.Color(tint), lift: 1.5 + rnd() * 5.5, r: rnd(), r2: rnd()
+      col: new THREE.Color(tint), lift: 1.5 + rnd() * 5.5, r: rnd(), r2: rnd(), at: landing(b), lamp: b.c === BLUE
     });
   }
 }
@@ -117,7 +123,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     return { line, pack, horiz, len, dir: i % 2 ? 1 : -1 };
   });
 
-  const M = new THREE.Matrix4(), col = new THREE.Color(), blue = new THREE.Color(BLUE), hot = new THREE.Color(0x4d7dff);
+  const M = new THREE.Matrix4(), col = new THREE.Color(), blue = new THREE.Color(BLUE), hot = new THREE.Color(0x4d7dff), unlit = new THREE.Color(SLATE);
   let W = 1, H = 1, px = 0, py = 0, centred = false;
 
   function resize() {
@@ -133,7 +139,8 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     return v;
   }
 
-  function draw(p, time) {
+  // `built`: seconds since the build began, BUILT or more once the chip is whole
+  function draw(p, time, built = BUILT) {
     const open = smooth(p - 1), place = clamp(p - 2), run = smooth((p - 3) * 1.4);
     // cells
     const beat = (time * .9) % 1, hop = run * Math.exp(-beat * 7) * Math.min(1, beat * 30);
@@ -154,9 +161,14 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
         glow = Math.exp(-Math.pow((d - w) / 2.1, 2)) * .85 * (1 - a) * (c.r > .3 ? 1 : .35);
       }
       if (run > 0) glow = Math.max(glow, run * Math.exp(-beat * 4.2) * (c.r > .42 ? .95 : .12));
+      if (built < BUILT) {
+        const f = clamp((built - c.at) / FALL), grow = smooth(f * 2.2);
+        y += 9 * (1 - f) ** 3 * (1 - a); sx *= grow || 1e-4; sz *= grow || 1e-4; h *= grow || 1e-4;
+      }
       M.makeScale(sx, h + hop * .5 * (c.r > .42 ? 1 : .2), sz); M.setPosition(x, y, z);
       inst.setMatrixAt(i, M);
-      col.copy(c.col).lerp(c.col.b > .98 && c.col.r < .1 ? hot : blue, glow);
+      col.copy(c.col); if (c.lamp && built < BUILT) col.lerp(unlit, 1 - smooth((built - LIGHT) / .3));
+      col.lerp(c.col.b > .98 && c.col.r < .1 ? hot : blue, glow);
       inst.setColorAt(i, col);
     }
     inst.instanceMatrix.needsUpdate = true; inst.instanceColor.needsUpdate = true;
@@ -192,18 +204,8 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     renderer.render(scene, cam);
   }
 
-  /* centre of a named block, in canvas pixels (for the HTML labels) */
-  const P = new THREE.Vector3();
-  function project(name) {
-    const b = blocks.find(k => k.name === name.split(':')[0]);
-    P.set(b.x + b.w / 2 - N / 2, b.h, b.z + b.d / 2 - N / 2);
-    if (name.endsWith(':mid')) P.z += 8;
-    P.project(cam);
-    return [(P.x + 1) / 2 * W, (1 - P.y) / 2 * H];
-  }
-
   resize();
-  return { draw, resize, project, centre(on) { centred = on; }, pointer(x, y) { px = x; py = y; } };
+  return { draw, resize, centre(on) { centred = on; }, pointer(x, y) { px = x; py = y; } };
 }
 
 function roundedSlab(w, d, h, r = .05) {

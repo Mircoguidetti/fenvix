@@ -70,19 +70,15 @@
     <p class="lede">Fenvix runs your Verilog cycle by cycle on AWS FPGAs. Same result as Verilator, about 4x faster on large SoCs.</p>
     <div class="ctas">
       <a class="btn ink big" href="#pricing">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      <a class="more" href="#how">See how it works</a>
+      <a class="btn out big" href="#ci">Read the docs</a>
     </div>
   </header>
 
   <div class="stage" id="stage" aria-hidden="true">
-    <img src="img/chip.webp" alt="" id="poster" width="1100" height="1100">
+    <!-- before the 3D: the bare base, which the scene then builds on. The finished chip if nothing will move -->
+    <picture id="poster"><source media="(prefers-reduced-motion: reduce)" srcset="img/chip.webp"><img src="img/base.webp" alt="" width="1100" height="1100" fetchpriority="high"></picture>
+    <noscript><img class="still" src="img/chip.webp" alt="" width="1100" height="1100"></noscript>
     <canvas id="chip"></canvas>
-    <div class="tags" id="tags">
-      <span data-at="core">64 RISC-V cores</span>
-      <span data-at="l2:mid">Shared cache</span>
-      <span class="xs" data-at="pcie">PCIe</span>
-      <span data-at="ddr2">Memory controller</span>
-    </div>
     <div class="cyc" id="cyc"><small>Cycle</small><b>48,213,907</b></div>
   </div>
 
@@ -237,6 +233,14 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="js/page.js"></script>
-<script type="module" src="js/track.js"></script>
+<script>
+// the 3D did not load, or cannot run here: show the picture of the finished chip instead of the bare base
+function chipStill() {
+  const p = document.getElementById('poster'), whole = new Image();
+  whole.onload = () => { p.querySelector('source')?.remove(); p.querySelector('img').src = whole.src; };
+  whole.src = 'img/chip.webp';
+}
+</script>
+<script type="module" src="js/track.js" onerror="chipStill()"></script>
 </body>
 </html>
