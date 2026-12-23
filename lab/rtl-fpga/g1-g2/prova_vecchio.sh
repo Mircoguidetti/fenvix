@@ -70,10 +70,20 @@
 #    (`timescale in fondo), chip/tempo_defs/ (file di `define con un suo `timescale), chip/tempo_resetall.v, chip/parole.v
 #    (`begin_keywords), chip/cartella_lavoro/ (include cercato nella cartella di lavoro, genera.py e banco chiamati da
 #    lì) e chip/serie_header/ senza define: chip e guscio devono dare la stessa riga; chip/serie_header con
-#    +define+PASSO=8'h05: il chip cambia e il guscio non si deve costruire. Giri 24-25: chip/eredita/, chip/undefineall*.v,
-#    chip/resetall_spinta.v, chip/verilator_timing.v, chip/guardia_provata/ con e senza i loro file prima: le righe del
-#    chip o il guscio fermato; chip/macro_parametro.v, chip/macro_incollata.v e chip/include_mancante.v: genera.py si
+#    +define+PASSO=8'h05: il chip cambia e il guscio non si deve costruire. Giri 24-25: chip/eredita/ e
+#    chip/guardia_provata/ con e senza il loro file prima, chip/undefineall.v senza e con +define+VELOCE,
+#    chip/undefineall_coda.v, chip/undefineall_ramo.v, chip/undefineall_macro.v e chip/resetall_spinta.v con il loro file
+#    prima, chip/verilator_timing.v da solo: le righe del chip o il guscio fermato; chip/macro_parametro.v, chip/macro_incollata.v e chip/include_mancante.v: genera.py si
 #    deve fermare.
+#    Round 26 (bench macros measured with the Verilator preprocessor): chip/macro_name_next_line.v,
+#    chip/macro_name_from_macro.v, chip/comment_backslash_param.v and chip/directive_in_string.v with +define+ of the
+#    macro they test, chip/guard_untaken/ with the header read before: the chip changes and the wrapper must not build;
+#    chip/guard_around_include/ with the header read before, chip/undef_in_macro.v after a file that defines TB_LUNGO,
+#    chip/endmodule_same_line.v and chip/comment_backslash_macro.v: chip and wrapper must give the same line;
+#    chip/guard_around_include/ with +define+X_PASSO=8'd5 (a command-line define wins over the chip's own `define in
+#    Verilator): the chip changes and the wrapper must not build. chip/header_untaken_branch/ with +define+HH_A
+#    +define+HH_B (HH_B tested only in a header read when HH_A is defined): the chip changes and the wrapper must not
+#    build; without defines both give the same line.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -293,7 +303,14 @@ for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec 
          "undefineall_coda ub $QUI/chip/undefineall_coda.v" "resetall_spinta nd $QUI/chip/resetall_spinta.v" \
          "verilator_timing vt $QUI/chip/verilator_timing.v" "eredita cs $QUI/chip/eredita/sub.sv $QUI/chip/eredita/top.v" \
          "undefineall_ramo pa $QUI/chip/undefineall_ramo.v" "undefineall_macro pa $QUI/chip/undefineall_macro.v" \
-         "guardia_provata gu $QUI/chip/guardia_provata/gu.v -I $QUI/chip/guardia_provata/inc"; do
+         "guardia_provata gu $QUI/chip/guardia_provata/gu.v -I $QUI/chip/guardia_provata/inc" \
+         "macro_name_next_line ca $QUI/chip/macro_name_next_line.v" "macro_name_from_macro ca $QUI/chip/macro_name_from_macro.v" \
+         "guard_untaken gu $QUI/chip/guard_untaken/gu2.v -I $QUI/chip/guardia_provata/inc" \
+         "guard_around_include xg $QUI/chip/guard_around_include/xg.v -I $QUI/chip/guard_around_include/inc" \
+         "undef_in_macro pa $QUI/chip/undef_in_macro.v" "comment_backslash_param ma $QUI/chip/comment_backslash_param.v" \
+         "directive_in_string ma $QUI/chip/directive_in_string.v" "endmodule_same_line riga $QUI/chip/endmodule_same_line.v" \
+         "comment_backslash_macro cm2 $QUI/chip/comment_backslash_macro.v" \
+         "header_untaken_branch hh $QUI/chip/header_untaken_branch/hh.v -I $QUI/chip/header_untaken_branch/inc"; do
   # shellcheck disable=SC2086
   set -- $x; n=$1 t=$2; shift 2
   # shellcheck disable=SC2068
@@ -340,6 +357,27 @@ coppia undefineall_macro pa "" "$QUI/chip/undefineall_macro.v" tb_undefineall_pa
 GP="-I$QUI/chip/guardia_provata/inc"
 coppia guardia_provata gu "$GP" "$QUI/chip/guardia_provata/gu.v" tb_guardia_provata
 coppia guardia_provata_prima gu "$GP" "$QUI/chip/guardia_provata/gu.v" tb_guardia_provata "$QUI/banco/prima_guardia_provata.sv" gen-guardia_provata
+# round 26: each pair as NAME "OPTIONS" "FILE BEFORE" GEN (the chip and bench come from the loop above)
+coppia macro_name_next_line ca "" "$QUI/chip/macro_name_next_line.v" tb_macro_name
+coppia macro_name_next_line_def ca "+define+VELOCE" "$QUI/chip/macro_name_next_line.v" tb_macro_name "" gen-macro_name_next_line
+coppia macro_name_from_macro ca "" "$QUI/chip/macro_name_from_macro.v" tb_macro_name
+coppia macro_name_from_macro_def ca "+define+VELOCE" "$QUI/chip/macro_name_from_macro.v" tb_macro_name "" gen-macro_name_from_macro
+coppia guard_untaken gu "$GP" "$QUI/chip/guard_untaken/gu2.v" tb_guard_untaken
+coppia guard_untaken_before gu "$GP" "$QUI/chip/guard_untaken/gu2.v" tb_guard_untaken "$QUI/banco/prima_guardia_provata.sv" gen-guard_untaken
+GA="-I$QUI/chip/guard_around_include/inc"
+coppia guard_around_include xg "$GA" "$QUI/chip/guard_around_include/xg.v" tb_guard_around_include
+coppia guard_around_include_before xg "$GA" "$QUI/chip/guard_around_include/xg.v" tb_guard_around_include "$QUI/banco/before_guard_around_include.sv" gen-guard_around_include
+coppia guard_around_include_def xg "$GA +define+X_PASSO=8'd5" "$QUI/chip/guard_around_include/xg.v" tb_guard_around_include "" gen-guard_around_include
+coppia undef_in_macro pa "" "$QUI/chip/undef_in_macro.v" tb_undefineall_pa "$PU"
+coppia comment_backslash_param ma "" "$QUI/chip/comment_backslash_param.v" tb_ma_macro
+coppia comment_backslash_param_def ma "+define+VELOCE" "$QUI/chip/comment_backslash_param.v" tb_ma_macro "" gen-comment_backslash_param
+coppia directive_in_string ma "" "$QUI/chip/directive_in_string.v" tb_ma_macro
+coppia directive_in_string_def ma "+define+MS_PASSO" "$QUI/chip/directive_in_string.v" tb_ma_macro "" gen-directive_in_string
+coppia endmodule_same_line riga "" "$QUI/chip/endmodule_same_line.v" tb_endmodule_same_line
+coppia comment_backslash_macro cm2 "" "$QUI/chip/comment_backslash_macro.v" tb_comment_backslash_macro
+HU="-I$QUI/chip/header_untaken_branch/inc"
+coppia header_untaken_branch hh "$HU" "$QUI/chip/header_untaken_branch/hh.v" tb_header_untaken_branch
+coppia header_untaken_branch_def hh "$HU +define+HH_A +define+HH_B" "$QUI/chip/header_untaken_branch/hh.v" tb_header_untaken_branch "" gen-header_untaken_branch
 (cd "$CL" && $VL -Mdir "$LAV/obj-cartella_lavoro-rtl" rtl/top.v "$QUI/banco/tb_cartella_lavoro.sv" \
   > "$LAV/costruisci-cartella_lavoro-rtl.log" 2>&1 && "$LAV/obj-cartella_lavoro-rtl/Vtb" > "$LAV/corsa-cartella_lavoro-rtl.log" 2>&1)
 rc_cartella_lavoro_rtl=$?
@@ -395,8 +433,8 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima; do
-    echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9]*: .*' "$LAV/corsa-$n-gus.log")"
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def; do
+    echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-gus.log") $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z0-9_]*' "$LAV/costruisci-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
   echo "include_mancante: genera.py uscita $rc_im, $(grep -m1 -o 'non trovato[^;]*' "$LAV/genera-include_mancante.log")"
@@ -509,6 +547,28 @@ uguali undefineall_macro 'tb_pa: 5 cicli, q 44'
 uguali guardia_provata 'tb_gu: q 41'
 [ "$rc_guardia_provata_prima_rtl" -eq 0 ] && grep -q 'tb_gu: q 42' "$LAV/corsa-guardia_provata_prima-rtl.log" \
   && [ "$rc_guardia_provata_prima_gus" -ne 0 ] && grep -q 'FNX_GUSCIO_FERMO_la_macro_GU_CFG_VH_e_definita' "$LAV/costruisci-guardia_provata_prima-gus.log" || esito=1
+stopped() {  # stopped NAME LINE MESSAGE: the chip runs with LINE, the wrapper does not build and names MESSAGE
+  [ "$(eval echo \$rc_${1}_rtl)" -eq 0 ] && grep -q "$2" "$LAV/corsa-$1-rtl.log" && [ "$(eval echo \$rc_${1}_gus)" -ne 0 ] \
+    && grep -q "$3" "$LAV/costruisci-$1-gus.log" || { echo "$1: expected chip \"$2\" and the wrapper stopped with $3"; esito=1; }
+}
+uguali macro_name_next_line 'tb_ca: q 41'
+stopped macro_name_next_line_def 'tb_ca: q 42' FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita
+uguali macro_name_from_macro 'tb_ca: q 41'
+stopped macro_name_from_macro_def 'tb_ca: q 42' FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita
+uguali guard_untaken 'tb_gu2: q 41'
+stopped guard_untaken_before 'tb_gu2: q 42' FNX_GUSCIO_FERMO_la_macro_GU_CFG_VH_e_definita
+uguali guard_around_include 'tb_xg: q 41'
+uguali guard_around_include_before 'tb_xg: q 41'
+stopped guard_around_include_def 'tb_xg: q 45' FNX_GUSCIO_FERMO_macro_X_PASSO_overridden_by_a_command_line_define
+uguali undef_in_macro 'tb_pa: 5 cicli, q 44'
+uguali comment_backslash_param 'tb_ma: q 41'
+stopped comment_backslash_param_def 'tb_ma: q 42' FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita
+uguali directive_in_string 'tb_ma: q 41'
+stopped directive_in_string_def 'tb_ma: q 42' FNX_GUSCIO_FERMO_la_macro_MS_PASSO_e_definita
+uguali endmodule_same_line 'tb_riga: q 40'
+uguali comment_backslash_macro 'tb_cm2: q 41'
+uguali header_untaken_branch 'tb_hh: q 41'
+stopped header_untaken_branch_def 'tb_hh: q 42' FNX_GUSCIO_FERMO_la_macro_HH_A_e_definita
 [ "$rc_im" -ne 0 ] && grep -q '`include "xilinx_defs.vh" non trovato' "$LAV/genera-include_mancante.log" || esito=1
 [ "$rc_mi" -ne 0 ] && grep -q 'un .ifdef con un nome incollato' "$LAV/genera-macro_incollata.log" || esito=1
 [ "$rc_ma" -ne 0 ] && grep -q 'un .ifdef sul parametro nome della macro OPZ' "$LAV/genera-macro_parametro.log" || esito=1
