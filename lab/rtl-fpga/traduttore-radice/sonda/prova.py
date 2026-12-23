@@ -4,6 +4,7 @@ Uso (dopo aver caricato l'ambiente degli strumenti, dalla radice del repo):
   python3 -I lab/rtl-fpga/traduttore-radice/sonda/prova.py oggi|radice FILE.v[,ALTRO.v] TOP RESET|- CLOCK=PERIODO[,...] [DEF|DEF]
 """
 import contextlib
+import glob
 import os
 import re
 import shutil
@@ -82,7 +83,38 @@ def main(a):
             altri = corse("b", ["-fno-expand"])
             if altri != esiti:
                 nota = " RIFERIMENTO INSTABILE, con -fno-expand: " + " / ".join(sorted(set(altri)))
+            else:
+                nota = undefined_reference(corse, cart, esiti)
         print(a[0], a[1], "|", " / ".join(sorted(set(esiti))), f"({len(esiti)} corse)" + nota)
+
+
+def undefined_reference(run_all, folder, results):
+    """Is the wrong value Verilator's own fault? For 4'd2 ** x on more than 32 bits Verilator writes `1U << x`, which C++ does not define
+    from x = 32 on. The model is built again with gcc's check on shifts; it counts only if the bad line writes a register that differs."""
+    names = {m.group(1) for r in results for m in re.finditer(r"(?:registro|uscita|memoria) (\S+?)(?:\[\d+\])? divers", r)}
+    global SANITIZE
+    SANITIZE = ["-fsanitize=shift-exponent"]
+    log = os.path.join(folder, "ubsan.txt")
+    saved = os.dup(2)
+    fd = os.open(log, os.O_WRONLY | os.O_CREAT, 0o600)
+    os.dup2(fd, 2)   # the check writes to the process's standard error
+    try:
+        run_all("c", ["-CFLAGS", SANITIZE[0]])
+    finally:
+        os.dup2(saved, 2)
+        SANITIZE = []
+    with open(log, errors="replace") as h:
+        errors = re.findall(r"(\S+\.(?:cpp|h)):(\d+):\d+: runtime error: (shift exponent .*)", h.read())
+    for path, line, what in errors:
+        for q in glob.glob(os.path.join(folder, "c", "**", os.path.basename(path)), recursive=True):
+            with open(q) as g:
+                near = "".join(g.readlines()[max(0, int(line) - 12):int(line)])
+            if any(re.search(r"__DOT__" + re.escape(n.replace(".", "__DOT__")) + r"\b", near) for n in names):
+                return " RIFERIMENTO INDEFINITO: " + what
+    return ""
+
+
+SANITIZE = []
 
 
 @contextlib.contextmanager
@@ -93,6 +125,8 @@ def opzioni_verilator(altre):
     def run(cmd, *b, **k):
         if altre and isinstance(cmd, list) and "--public-flat-rw" in cmd:
             cmd = cmd[:1] + list(altre) + cmd[1:]
+        if SANITIZE and isinstance(cmd, list) and cmd[0] == "g++":
+            cmd = cmd + SANITIZE
         return vera(cmd, *b, **k)
     subprocess.run = run
     try:
