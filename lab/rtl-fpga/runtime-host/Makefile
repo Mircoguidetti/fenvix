@@ -1,18 +1,18 @@
 CC = gcc
 CFLAGS = -std=c11 -O2 -g -Wall -Wextra -Werror -Wconversion -Wshadow -fPIC
 SRC = $(wildcard src/*.c)
-DIP = $(SRC) $(wildcard src/*.h) $(wildcard include/*.h) prove/memoria.c Makefile
+DEPS = $(SRC) $(wildcard src/*.h) $(wildcard include/*.h) tests/memory.c Makefile
 B = build
-# le prove contano la memoria presa e resa, e fanno fallire una richiesta: solo nella libreria delle prove, i sorgenti sono gli stessi
-AVVOLGI = -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free,--wrap=fwrite
+# the tests count the memory taken and given back, and make one request fail: only in the test library, the sources are the same
+WRAP = -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free,--wrap=fwrite
 
-all: $(B)/libfnxrt.a $(B)/prove.so $(B)/prove-asan.so
-$(B)/libfnxrt.a: $(DIP)
+all: $(B)/libfnxrt.a $(B)/tests.so $(B)/tests-asan.so
+$(B)/libfnxrt.a: $(DEPS)
 	mkdir -p $(B)/o && cd $(B)/o && $(CC) $(CFLAGS) -c $(addprefix ../../,$(SRC)) && ar rcs ../libfnxrt.a *.o
-$(B)/prove.so: $(DIP)
-	mkdir -p $(B) && $(CC) $(CFLAGS) -shared -o $@ $(SRC) prove/memoria.c $(AVVOLGI)
-$(B)/prove-asan.so: $(DIP)
-	mkdir -p $(B) && $(CC) $(CFLAGS) -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -shared -o $@ $(SRC) prove/memoria.c $(AVVOLGI)
+$(B)/tests.so: $(DEPS)
+	mkdir -p $(B) && $(CC) $(CFLAGS) -shared -o $@ $(SRC) tests/memory.c $(WRAP)
+$(B)/tests-asan.so: $(DEPS)
+	mkdir -p $(B) && $(CC) $(CFLAGS) -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -shared -o $@ $(SRC) tests/memory.c $(WRAP)
 clean:
 	rm -rf $(B)
 .PHONY: all clean

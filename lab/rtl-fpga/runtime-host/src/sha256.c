@@ -9,19 +9,19 @@ static const uint32_t K[64] = {
   0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f,
   0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
 
-static uint32_t gira(uint32_t x, int n) { return x >> n | x << (32 - n); }
+static uint32_t rotate(uint32_t x, int n) { return x >> n | x << (32 - n); }
 
-static void blocco(struct sha256 *s, const uint8_t *p) {
+static void block(struct sha256 *s, const uint8_t *p) {
   uint32_t w[64], v[8];
   for (int i = 0; i < 16; i++, p += 4) w[i] = (uint32_t)p[0] << 24 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 8 | p[3];
   for (int i = 16; i < 64; i++)
-    w[i] = w[i - 16] + w[i - 7] + (gira(w[i - 15], 7) ^ gira(w[i - 15], 18) ^ w[i - 15] >> 3) +
-           (gira(w[i - 2], 17) ^ gira(w[i - 2], 19) ^ w[i - 2] >> 10);
+    w[i] = w[i - 16] + w[i - 7] + (rotate(w[i - 15], 7) ^ rotate(w[i - 15], 18) ^ w[i - 15] >> 3) +
+           (rotate(w[i - 2], 17) ^ rotate(w[i - 2], 19) ^ w[i - 2] >> 10);
   memcpy(v, s->h, sizeof v);
   for (int i = 0; i < 64; i++) {
     uint32_t a = v[0], e = v[4];
-    uint32_t t1 = v[7] + (gira(e, 6) ^ gira(e, 11) ^ gira(e, 25)) + ((e & v[5]) ^ (~e & v[6])) + K[i] + w[i];
-    uint32_t t2 = (gira(a, 2) ^ gira(a, 13) ^ gira(a, 22)) + ((a & v[1]) ^ (a & v[2]) ^ (v[1] & v[2]));
+    uint32_t t1 = v[7] + (rotate(e, 6) ^ rotate(e, 11) ^ rotate(e, 25)) + ((e & v[5]) ^ (~e & v[6])) + K[i] + w[i];
+    uint32_t t2 = (rotate(a, 2) ^ rotate(a, 13) ^ rotate(a, 22)) + ((a & v[1]) ^ (a & v[2]) ^ (v[1] & v[2]));
     memmove(v + 1, v, 7 * sizeof *v);
     v[4] += t1;
     v[0] = t1 + t2;
@@ -29,20 +29,20 @@ static void blocco(struct sha256 *s, const uint8_t *p) {
   for (int i = 0; i < 8; i++) s->h[i] += v[i];
 }
 
-void fnx_sha256_inizia(struct sha256 *s) {
+void fnx_sha256_start(struct sha256 *s) {
   static const uint32_t h[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
   memcpy(s->h, h, sizeof h);
   s->n = 0;
 }
 
-void fnx_sha256_aggiungi(struct sha256 *s, const void *d, size_t n) {
+void fnx_sha256_add(struct sha256 *s, const void *d, size_t n) {
   const uint8_t *p = d;
   while (n) {
     size_t r = s->n % 64, m = 64 - r < n ? 64 - r : n;
-    if (m == 64) blocco(s, p);
+    if (m == 64) block(s, p);
     else {
       memcpy(s->b + r, p, m);
-      if (r + m == 64) blocco(s, s->b);
+      if (r + m == 64) block(s, s->b);
     }
     s->n += m;
     p += m;
@@ -50,12 +50,12 @@ void fnx_sha256_aggiungi(struct sha256 *s, const void *d, size_t n) {
   }
 }
 
-void fnx_sha256_finisci(struct sha256 *s, uint8_t out[32]) {
-  static const uint8_t uno[64] = {0x80};
+void fnx_sha256_finish(struct sha256 *s, uint8_t out[32]) {
+  static const uint8_t pad_byte[64] = {0x80};
   uint64_t bit = s->n * 8;
   uint8_t l[8];
-  fnx_sha256_aggiungi(s, uno, 1 + (119 - s->n % 64) % 64);
+  fnx_sha256_add(s, pad_byte, 1 + (119 - s->n % 64) % 64);
   for (int i = 0; i < 8; i++) l[i] = (uint8_t)(bit >> (56 - 8 * i));
-  fnx_sha256_aggiungi(s, l, 8);
+  fnx_sha256_add(s, l, 8);
   for (int i = 0; i < 32; i++) out[i] = (uint8_t)(s->h[i / 4] >> (24 - 8 * (i % 4)));
 }
