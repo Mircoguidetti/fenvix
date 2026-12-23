@@ -45,7 +45,10 @@
 #    trap con un'istruzione a caso fino al reset): si devono fermare tutti e due. chip/registro_fisso.v (full_case dietro
 #    un indirizzo fisso a 32 bit) con banco/tb_registro.sv, chip/unita.sv (`timeunit` fuori dal modulo) con
 #    banco/tb_unita.sv e chip/spinta.v (`unconnected_drive pull1`) con banco/tb_spinta.sv: chip e guscio, compilati
-#    prima del banco, devono dare le stesse righe (giro 15).
+#    prima del banco, devono dare le stesse righe (giro 15). Lo stesso chip/stella_spazio.v (`always @(* )` con uno
+#    spazio, poi un full_case) con banco/tb_stella_spazio.sv e chip/unita_dentro.sv (`timeunit` dentro il modulo) con
+#    banco/tb_unita.sv; chip/attributo_include/attributo_include.v (full_case solo da un include): genera.py si deve
+#    fermare (giro 16).
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -164,6 +167,10 @@ prima() {  # prima NOME TOP CHIP BANCO: genera, poi chip e guscio prima del banc
 prima registro_fisso rb registro_fisso.v tb_registro.sv
 prima unita tu unita.sv tb_unita.sv
 prima spinta ud spinta.v tb_spinta.sv
+prima stella_spazio rc stella_spazio.v tb_stella_spazio.sv
+prima unita_dentro tu unita_dentro.sv tb_unita.sv
+"$PY" -I "$QUI/genera.py" --top rb --verilog "$QUI/chip/attributo_include/attributo_include.v" -o "$LAV/gen-attributo_include" \
+  > "$LAV/genera-attributo_include.log" 2>&1; rc_ai=$?
 # shellcheck disable=SC2046
 $VL -Mdir "$LAV/obj-scala-rtl" "$QUI/chip/scala.v" "$QUI/banco/tb_scala.sv" > "$LAV/costruisci-scala-rtl.log" 2>&1 \
   && "$LAV/obj-scala-rtl/Vtb" > "$LAV/corsa-scala-rtl.log" 2>&1; rc_sc_rtl=$?
@@ -206,9 +213,10 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "reset_quattro: genera.py uscita $rc_r4, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_quattro.log")"
   echo "timer: genera.py uscita $rc_tm, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-timer.log")"
   echo "trappola: genera.py uscita $rc_tr, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-trappola.log")"
-  for n in registro_fisso unita spinta; do
+  for n in registro_fisso unita spinta stella_spazio unita_dentro; do
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
+  echo "attributo_include: genera.py uscita $rc_ai, $(grep -o 'in un attributo che viene da un include[^:]*' "$LAV/genera-attributo_include.log")"
   echo "caso_pieno: $(grep -o 'full_case`/`parallel_case[^)]*' "$LAV/gen-caso_pieno/guscio_cp.txt")"
   echo "scala: rtl uscita $rc_sc_rtl, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-rtl.log"); gus uscita $rc_sc_gus, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-gus.log")"
   echo "generato: genera.py uscita $rc_gn, $(grep -o 'SOLO SULLE USCITE[^,]*' "$LAV/gen-generato/guscio_gn.txt")"
@@ -254,6 +262,10 @@ grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
 [ "$rc_prima_registro_fisso" -eq 0 ] && grep -q 'tb_rb: dopo la scrittura di 04 q 00' "$LAV/corsa-registro_fisso-rtl.log" || esito=1
 [ "$rc_prima_unita" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita-gus.log" || esito=1
 [ "$rc_prima_spinta" -eq 0 ] && grep -q 'tb_ud: d 41 q 41' "$LAV/corsa-spinta-rtl.log" || esito=1
+[ "$rc_prima_stella_spazio" -eq 0 ] && grep -q 'tb_rc: q 5a p 3c' "$LAV/corsa-stella_spazio-rtl.log" \
+  && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-stella_spazio/guscio_rc.txt" || esito=1
+[ "$rc_prima_unita_dentro" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita_dentro-gus.log" || esito=1
+[ "$rc_ai" -ne 0 ] && grep -q 'in un attributo che viene da un include o da una macro' "$LAV/genera-attributo_include.log" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
 grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
 [ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || esito=1

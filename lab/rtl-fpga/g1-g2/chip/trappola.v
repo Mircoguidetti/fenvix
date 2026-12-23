@@ -1,9 +1,9 @@
 // Chip di prova di G1 (revisore gstack del giro 14; prova_semi.py e prova_vecchio.sh):
-// Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
-// giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
 // processore in miniatura (come PicoRV32: un'istruzione non valida manda in trap fino al reset): dopo il reset
 // aspetta 10 cicli, poi legge un'istruzione da d; se d[7:5] == 2 la esegue (q prende il bit letto con l'indice di 4 bit), se no trap.
 // Il guasto è lo stesso di chip/reset_ni.v.
+// Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
+// giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
 module tr(clk, rst_ni, d, q);
   input clk;
   input rst_ni;

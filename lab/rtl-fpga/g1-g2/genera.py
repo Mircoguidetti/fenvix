@@ -75,6 +75,11 @@ def testo_c(s):
     return '"' + ''.join(out) + '"'
 
 
+def _cartelle(file_v):
+    """-I delle cartelle dei file del chip, come per il convertitore (gli `include` relativi si trovano da ogni cartella)."""
+    return [f'-I{c}' for c in sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})]
+
+
 def porte_da_verilog(file_v, top):
     """-> ({porta: (signed, intervallo)} nell'ordine del sorgente, uscite che cambiano con `=` (uscite_bloccanti)),
     dall'albero di Verilator (`--json-only`) del modulo `top`; intervallo = (sinistra, destra) come scritto nel sorgente
@@ -84,7 +89,7 @@ def porte_da_verilog(file_v, top):
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
     with tempfile.TemporaryDirectory() as d:
         r = subprocess.run([verilator, '--json-only', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', top,
-                            '-Mdir', d, *file_v], capture_output=True, text=True)
+                            '-Mdir', d, *_cartelle(file_v), *file_v], capture_output=True, text=True)
         if r.returncode:
             raise ErroreGuscio(f'Verilator --json-only (segno delle porte) si è fermato: {r.stderr[-500:]}')
         albero = json.load(open(os.path.join(d, f'V{top}.tree.json')))
@@ -395,15 +400,18 @@ def direttive_da_verilog(file_v, top=None):
     del giro 15, ALTO: lo stesso effetto con la forma SystemVerilog): vanno nella stessa lista, al loro posto. In testa
     vanno il `timescale e l'`unconnected_drive che valgono dove comincia il modulo del chip (contano anche per il chip
     stesso: revisore esterno del giro 15, BASSO, un ingresso scollegato tirato a 1 nel chip e a 0 nel guscio) e i
-    `timeunit`/`timeprecision` fuori dai moduli scritti prima."""
+    `timeunit`/`timeprecision` fuori dai moduli scritti prima. Il terzo elenco: i `timeunit`/`timeprecision` scritti
+    dentro il modulo del chip, che vanno dentro il modulo del guscio (in Verilator 5.054 valgono anche per i moduli dopo
+    senza un tempo loro, V3LinkLevel.cpp: revisore gstack del giro 16, ALTO, il guscio faceva 12.000 cicli invece di
+    12)."""
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
     def pre(*arg):
-        r = subprocess.run([verilator, '-E', '-P', '-Wno-fatal', *arg], capture_output=True, text=True)
+        r = subprocess.run([verilator, '-E', '-P', '-Wno-fatal', *_cartelle(file_v), *arg], capture_output=True, text=True)
         if r.returncode:
             raise ErroreGuscio(f'Verilator -E (direttive del chip) si è fermato: {r.stderr[-500:]}')
         return r.stdout
     testo = pre(*file_v)
-    righe, prima, scala, spinta, fondo, visto = [], [], None, None, 0, False
+    righe, prima, scala, spinta, fondo, visto, nel_top, dentro = [], [], None, None, 0, False, False, []
     for m in PEZZO_TEMPO.finditer(testo):
         if m.group('dir'):
             x = m.group('dir').strip()
@@ -418,10 +426,14 @@ def direttive_da_verilog(file_v, top=None):
         elif m.group('apre'):
             if fondo == 0 and top is not None and m.group('nome') == top and \
                     re.match(r'\s*(?:module|macromodule)\b', m.group('apre')):
-                visto = True
+                visto = nel_top = True
             fondo += 1
         elif m.group('chiude'):
             fondo = max(fondo - 1, 0)
+            if fondo == 0:
+                nel_top = False
+        elif m.group('tempo') and fondo == 1 and nel_top:
+            dentro.append(m.group('tempo').strip())
         elif m.group('tempo') and fondo == 0:
             righe.append(m.group('tempo').strip())
             if not visto:
@@ -444,7 +456,7 @@ def direttive_da_verilog(file_v, top=None):
         return out
     gia = set(macro(base))
     definite = [m for m in macro(fine) if m not in gia]
-    return prima, righe + definite
+    return prima, righe + definite, dentro
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
@@ -490,7 +502,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     for m in case_tenuti:
         r.append(f'// ATTENZIONE: {m}')
     r.append(f'// Confronto del chip in Verilator con il suo FNX-IR prima di scrivere il guscio: {confronto}')
-    prima, dopo = direttive if direttive is not None else ([], [])
+    prima, dopo, dentro = direttive if direttive is not None else ([], [], [])
     if direttive is None:
         r.append('// Direttive e `define del file del chip: non lette (senza --verilog); un banco che le eredita dal file '
                  'del chip qui non le trova')
@@ -500,7 +512,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     r = list(prima) + r
     # gli argomenti delle funzioni DPI si chiamano come le porte: il chandle si chiama fnx_g (i nomi fnx_ sono
     # vietati alle porte), così una porta `g` non si scontra (revisore esterno del giro 1)
-    r += [f'module {top} (', ',\n'.join(decl_porte), ');',
+    r += [f'module {top} (', ',\n'.join(decl_porte), ');', *[f'  {x}' for x in dentro],
           f'  import "DPI-C" function chandle fnxg_{top}_apri(input string fnx_file);',
           f'  import "DPI-C" function string fnxg_{top}_errore(input chandle fnx_g);',
           f'  import "DPI-C" function void fnxg_{top}_x_ferma(input chandle fnx_g);',
@@ -668,7 +680,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            ''.join(f'; ATTENZIONE: {m}' for m in case_tenuti),
            f'confronto con Verilator a ingressi a caso: {esito_confronto}',
            ('direttive e `define del file del chip ripetuti nel guscio: ' +
-            (f'in testa {"; ".join(direttive[0]) or "niente"}, {len(direttive[1])} righe dopo il modulo' if direttive is not None else
+            (f'in testa {"; ".join(direttive[0]) or "niente"}, {len(direttive[1])} righe dopo il modulo, {" ".join(direttive[2]) or "niente"} dentro il modulo' if direttive is not None else
              'non letti, senza --verilog')),
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']

@@ -1,7 +1,7 @@
 // Chip di prova di G1 (revisore esterno del giro 13; prova_semi.py e prova_vecchio.sh):
+// prescaler: q si aggiorna una volta ogni 300 cicli fuori dal reset (come un divisore di baud o un timer)
 // Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
 // giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
-// prescaler: q si aggiorna una volta ogni 300 cicli fuori dal reset (come un divisore di baud o un timer)
 module tm(clk, rst, d, q);
   input clk;
   input rst;
