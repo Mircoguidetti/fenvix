@@ -1,0 +1,4 @@
+P2, rimedio b: due tetti in ogni core: 8 s
+      642  riparti
+      454  riparti con istruzioni spostate
+TUTTO BENE

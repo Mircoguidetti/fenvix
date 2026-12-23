@@ -1,0 +1,22 @@
+divisione in 1 passo
+  FPGA 0: seme 1 2564, seme 2 2886, seme 3 2543; migliore 2543
+  FPGA 1: seme 1 2878, seme 2 2545, seme 3 2832; migliore 2545
+  FPGA 2: seme 1 2531, seme 2 2196, seme 3 2360; migliore 2196
+  FPGA 3: seme 1 2549, seme 2 2531, seme 3 2591; migliore 2531
+  FPGA 4: seme 1 2558, seme 2 2535, seme 3 2545; migliore 2535
+  FPGA 5: seme 1 2457, seme 2 2882, seme 3 2584; migliore 2457
+  FPGA 6: seme 1 2589, seme 2 2590, seme 3 2582; migliore 2582
+  FPGA 7: seme 1 2557, seme 2 2542, seme 3 2680; migliore 2542
+  macchina: 2582; con un seme solo 1: 2878, 2: 2886, 3: 2832
+divisione in 2 passi
+  FPGA 0: seme 1 2571, seme 2 2544, seme 3 2540; migliore 2540
+  FPGA 1: seme 1 2554, seme 2 2578, seme 3 2526; migliore 2526
+  FPGA 2: seme 1 2348, seme 2 2344, seme 3 2394; migliore 2344
+  FPGA 3: seme 1 2549, seme 2 2574, seme 3 2624; migliore 2549
+  FPGA 4: seme 1 2624, seme 2 2565, seme 3 2878; migliore 2565
+  FPGA 5: seme 1 2961, seme 2 2614, seme 3 2615; migliore 2614
+  FPGA 6: seme 1 2576, seme 2 2556, seme 3 2881; migliore 2556
+  FPGA 7: seme 1 2566, seme 2 2523, seme 3 2554; migliore 2523
+  macchina: 2614; con un seme solo 1: 2961, 2: 2614, 3: 2881
+due passi contro uno: 2614 contro 2582, +1.2 %: NON COSTANO (soglia +5 %)
+secondo modo (awk sul log): 1 passo 2582, 2 passi 2614, +1.2 %

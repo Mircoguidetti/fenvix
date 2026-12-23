@@ -1,0 +1,2 @@
+P4, stato morto: {'uguali': 61, 'tolgono qualcosa': 42, 'rifiutati': 3, 'chip con la sola uscita costante, rifiutato': 1}
+TUTTO BENE
