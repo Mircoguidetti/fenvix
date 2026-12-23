@@ -178,6 +178,119 @@ static Esito diretta(int num) {
       k.mem.aw_chiuso = false; k.passi(1000); k.vuole(k.reg(0, 3, false, 0) == 2, "non si ferma");
       k.ricomincia();
       break;
+    case 21:                               // la sessione sale a ogni accensione, la stessa in tutte: più uno della più alta, e dopo 0xFFFF torna a 1
+      for (int g = 0; g < 3; g++) {
+        uint32_t prima = k.h.sessione; k.spegni(); k.nuovi_canali();
+        if (g == 1) { k.reg(1, 6, true, 700); prima = 700; }
+        if (g == 2) { k.reg(2, 6, true, 0xFFFF); prima = 0; }
+        k.accendi();
+        for (int f = 0; f < 3; f++) k.vuole(k.reg(f, 6, false, 0) == prima + 1 && k.h.sessione == prima + 1, "sessione");
+      }
+      k.corri(); k.controlla_fine();
+      break;
+    case 22: {                             // registro 7: ogni quanto uno sguardo, quanto aspetta un credito
+      Canale z{1, 0, 0, 77, 200, 0, 0, 0}; k.parte[1].clear(); k.can.assign(1, z); k.parte[1][77] = 0;
+      for (int att : {0, 300, 5000}) {
+        k.reg(0, 7, true, 48 | (uint32_t)att << 16); uint32_t p = k.reg(0, 18, false, 0); uint64_t t0 = k.mem.ciclo;
+        k.crudi_cr[0].push_back({1, 77}); while (k.reg(0, 18, false, 0) == p && k.mem.ciclo - t0 < 9000) {}
+        int t = (int)(k.mem.ciclo - t0) - att; k.vuole(t >= 0 && t < 40, "attesa di un credito"); k.passi(3000);
+      }
+      for (int cad : {48, 200, 1000}) {
+        k.reg(0, 7, true, cad | 64 << 16); k.passi(1500); uint64_t p = k.mem.p[0].sguardi; k.passi(cad * 20); int s = (int)(k.mem.p[0].sguardi - p);
+        k.vuole(s >= 19 && s <= 21, "cadenza degli sguardi");
+      }
+      break;
+    }
+    case 23: {                             // messaggi con il CRC giusto e un campo sbagliato, e campanelli dell'altra sessione o impossibili: né la FPGA né l'host li prendono
+      auto testata = [&](uint8_t *t, int da, int male) {         // `male`: 1 segno, 2 sessione, 3 mittente, 4 crediti, 5 righe oltre la coda, 0 giusta
+        memset(t, 0, 128); uint32_t w0 = (male == 1 ? 0x5847u : FNXS_SEGNO) | (uint32_t)(k.h.sessione + (male == 2)) << 16, w1 = POS0 | (uint32_t)(da + (male == 3)) << 24;
+        memcpy(t, &w0, 4); memcpy(t + 4, &w1, 4); t[16] = male == 5; t[17] = male == 4 ? 17 : 0;
+        uint32_t s = 0xFFFFFFFFu; if (male == 5) s = fnxs_crc(s, t + 64, 64); s = ~fnxs_crc(s, t, 64); memcpy(t + 20, &s, 4);
+      };
+      uint64_t s = (uint64_t)k.h.sessione << 48, uno = s | (uint64_t)POS0 << 24 | ((POS0 + 1) & 0xFFFFFF);
+      fnxs_lotto l; uint8_t *an = k.h.vir[H]; uint64_t *cam = k.campanello(0, H);
+      for (uint64_t v : std::initializer_list<uint64_t>{uno + (1ull << 48), uno + 512, s | (uint64_t)((POS0 + 3) & 0xFFFFFF) << 24 | POS0}) {
+        testata(an, 0, 0); *cam = v; k.vuole(!fnxs_ricevi(&k.h, 0, &l) && !k.h.messaggi && k.h.f[0].scritta == POS0 && k.h.f[0].letto_da == POS0, "l'host crede a un campanello sbagliato");
+        k.vuole(k.h.errore == (v >> 48 == k.h.sessione), "errore dell'host per un campanello impossibile"); k.h.errore = 0;
+      }
+      for (int m : {1, 2, 3, 4, 5, 0}) {
+        testata(an, 0, m); *cam = uno; int r = fnxs_ricevi(&k.h, 0, &l);
+        k.vuole(r == 0 && k.h.messaggi == (m == 0), m ? "l'host prende un messaggio sbagliato" : "banco: il messaggio giusto non passa");
+      }
+      an = k.h.vir[1]; cam = k.campanello(0, 1);
+      for (int m : {1, 2, 3, 4, 0}) {
+        testata(an, 0, m); for (int i = 0; i < 2000; i++) { *cam = uno; k.passo(); }
+        k.vuole(k.reg(1, 20, false, 0) == (m == 0), m ? "la FPGA prende un messaggio sbagliato" : "banco: il messaggio giusto non passa");
+      }
+      k.vuole(k.reg(1, 22, false, 0) > 4, "banco: nessuna rilettura");
+      k.ricomincia();
+      break;
+    }
+    case 24: {                             // una rilettura, poi tutto arriva e silenzio per più di 3 x 2^18 cicli: niente errore 6. Intanto un campanello ogni 512 cicli
+      for (auto &z : k.can) z.rimasti = z.s == 0 && z.d == 1 ? 20 : 0;
+      k.mem.rovina = 1; k.rilegge_ok = true; k.corri(); k.passi(20000);
+      uint32_t p = k.reg(0, 19, false, 0); uint64_t t0 = k.mem.ciclo; k.passi(850000);
+      int d = (int)(k.reg(0, 19, false, 0) - p) - (int)((k.mem.ciclo - t0) / 512);
+      k.vuole(d >= -1 && d <= 1, "un campanello ogni 512 cicli"); k.vuole(k.errori(1) == 0, "errore 6 senza motivo");
+      k.controlla_fine(); k.vuole(k.riletture > 0, "banco: nessuna rilettura");
+      break;
+    }
+    case 25: {                             // registro 23: un lotto pronto e l'anello pieno, ogni ciclo conta
+      for (int j = 0; j < 3; j++) for (int i = 0; i < 200; i++) cruda(0, 255, j, i, i == 199);
+      for (int i = 0; i < 3000; i++) k.passo();                  // l'host non legge
+      uint32_t p = k.reg(0, 23, false, 0); for (int i = 0; i < 5000; i++) k.passo();
+      int d = (int)(k.reg(0, 23, false, 0) - p); k.vuole(d >= 5000 && d <= 5002, ("cicli senza posto: " + std::to_string(d)).c_str());
+      k.ricomincia(); k.vuole(k.reg(0, 23, false, 0) < 5000, "banco: registro 23 non azzerato");
+      break;
+    }
+    case 26: {                             // i crediti soli hanno il loro turno anche con il canale sempre pieno di lotti per un altro
+      for (int n : {8, 9, 10, 15}) {
+        Conf d = Diretta::base(3); d.a = 11; d.attesa_credito = 0; d.buchi = 0; d.t.lr0 = d.t.lr1 = 50; d.t.v1 = 0;
+        Corsa z(d, 5); std::vector<std::array<int, 3>> l(24, {0, 1, n}); l.push_back({2, 0, 1}); solo_questi(z, l, 60);
+        z.can.back().q = z.can.back().cred = 1; z.traffico = true; z.gira(); z.controlla_fine();
+        k.vuole(!z.rotta(), z.perche().c_str()); k.vuole(z.ritardo_credito[2] < 420, ("un credito solo aspetta " + std::to_string(z.ritardo_credito[2]) + " cicli").c_str());
+      }
+      break;
+    }
+    case 27:                               // un programma nuovo con meno FPGA di quello di prima: si spengono tutte; senza `tutte` non dice "ferme"
+      k.h.n = 2; k.vuole(fnxs_spegni(&k.h) == 0 && k.reg(2, 3, false, 0) == 2, "una FPGA che non si usa resta accesa");
+      k.h.tutte = 0; k.vuole(fnxs_spegni(&k.h) == -1, "`tutte` dimenticato passa");
+      k.h.n = k.h.tutte = 3; k.ricomincia();
+      break;
+    case 28: {                             // l'host: più di 255 righe non partono, e quello dopo sì
+      static uint8_t d[256 * 64]; k.vuole(fnxs_manda(&k.h, 1, 1, 1, 1, 256, d) == -1 && k.h.errore == 4 && k.h.f[1].coda == POS0, "l'host manda 256 righe");
+      k.h.errore = 0; k.corri(); k.controlla_fine();
+      break;
+    }
+    case 29: {                             // `letto` si ridà ogni quarto di anello, non più tardi
+      Conf d = conf_durata(2, 1, 0); d.a = 9; d.attesa_min = 60000; Corsa z(d, 5); solo_questi(z, std::vector<std::array<int, 3>>(20, {0, 1, 20}), 4);
+      z.traffico = true; int peggio = 0;
+      while (!z.rotta() && z.lotti_ok < 80) { z.passo(); z.host(); peggio = std::max(peggio, (int)(z.lotti_ok * 21 - z.mem.an[0][1].letto)); if (z.mem.ciclo > 200000) z.male("lento"); }
+      k.vuole(!z.rotta(), z.perche().c_str()); k.vuole(peggio < 128 + 21 + 40, ("righe lette e non dette: " + std::to_string(peggio)).c_str());
+      break;
+    }
+    case 30: {                             // lo stesso per l'host
+      Conf d = conf_durata(1, 1, 0); d.a = 9; d.attesa_min = 60000;
+      Corsa z(d, 5); solo_questi(z, std::vector<std::array<int, 3>>(20, {0, H, 20}), 4);
+      z.traffico = true; uint64_t t0 = z.mem.ciclo; while (!z.rotta() && z.lotti_ok < 80 && z.mem.ciclo - t0 < 50000) { z.passo(); z.host(); }
+      k.vuole(!z.rotta(), z.perche().c_str()); k.vuole(z.mem.ciclo - t0 < 6000, ("verso l'host, flusso lento con l'anello piccolo: " + std::to_string(z.mem.ciclo - t0)).c_str());
+      break;
+    }
+    case 31:                               // `niente` aspetta anche le righe per sé stessa che la macchina non ha ancora preso
+      k.mac[0].ferma_fino = ~0ull; for (int i = 0; i < 6; i++) cruda(0, 0, 1, i, i == 5);
+      k.manda_crude(0); k.passi(200); k.vuole(k.reg(0, 3, false, 0) == 1, "`niente` con delle righe in fila per sé stessa");
+      k.ricomincia();
+      break;
+    case 32: {                             // conferme lentissime: al più 32 scritture in volo (lo guarda l'arbitro)
+      Conf d = Diretta::base(3); d.t.lw0 = d.t.lw1 = 3000; d.attesa_credito = 0;
+      Giro g = un_giro(d, 5, std::vector<std::array<int, 3>>(40, {0, 1, 1}), 4); k.vuole(g.bene, g.perche.c_str());
+      break;
+    }
+    case 33: {                             // una shell che prende l'indirizzo solo quando vede il dato,
+      Conf d = Diretta::base(3); d.t.aw_aspetta_w = true; d.t.pronto = 4;
+      Corsa z(d, 5); z.spegni(); z.nuovi_canali(); z.accendi(); z.traffico = true; z.gira(); z.controlla_fine(); k.vuole(!z.rotta(), z.perche().c_str());
+      break;
+    }
     default: k.male("prova che non c'è");
   }
   return {!k.rotta(), k.perche(), k.mem.ciclo, k.lotti_ok, k.crediti_ok, k.riletture};

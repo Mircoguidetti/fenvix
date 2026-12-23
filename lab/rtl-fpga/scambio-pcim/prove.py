@@ -18,8 +18,8 @@ LR10 = os.path.join(QUI, '..', 'lr10-fnxir', 'risultati', 'compila-10x10-senza-m
 # (costruzione, famiglia, primo seme, quante, quante per processo): `p` parte con la posizione vicino al giro dei 24 bit
 CASO = [('n', 'caso', 1, 400, 10), ('n', 'ordine', 1, 100, 10), ('n', 'lontane', 1, 100, 5), ('n', 'rxpronto', 1, 100, 10), ('n', 'pieno', 1, 60, 6),
         ('n', 'mestesso', 1, 60, 10), ('n', 'spegni', 1, 100, 5), ('p', 'caso', 1000, 100, 10), ('p', 'ordine', 1000, 40, 10), ('p', 'spegni', 1000, 30, 5)]
-VERE = [('circuiti', 60), ('densi', 100), ('cadute', 60), ('partenze', 30), ('uscite', 20), ('ingressi', 30)]
-N_DIRETTE = 20
+VERE = [('circuiti', 60), ('densi', 100), ('cadute', 60), ('partenze', 30), ('uscite', 20), ('ingressi', 30), ('senza rst', 8)]
+N_DIRETTE = 33
 
 
 def esegui(cmd, **k):
@@ -46,6 +46,13 @@ def una_vera(x):
     sys.path.insert(0, os.path.join(QUI, 'banco'))
     import vera
     quale, seme = x
+    vera.SENZA_RST = quale == 'senza rst'                        # il guasto della regola 8: qui ogni caso deve fallire
+    if vera.SENZA_RST:
+        try:
+            vera.caso('cadute', seme)
+        except Exception:                                        # noqa: BLE001
+            return quale, seme, dict(programmi=1), None
+        return quale, seme, {}, 'il guasto "senza rst" passa'
     try:
         return quale, seme, vera.caso(quale, seme), None
     except Exception as e:                                       # noqa: BLE001 — l'errore è il risultato della prova
@@ -117,6 +124,9 @@ def main():
                     dice(f'MALE  macchine v4, {q} {s}: {err}')
         for q, v in somma.items():
             male += v[2]
+            if q == 'senza rst':
+                dice(f'{"MALE" if v[2] else "bene"}  macchine v4 vere, host caduto e core senza `rst` (guasto apposta): preso {v[0]} volte su {v[0] + v[2]}')
+                continue
             dice(f'{"MALE" if v[2] else "bene"}  macchine v4 vere, {q}: {v[0]} programmi, {v[1]} saltati (non compilano con queste misure), {v[2]} sbagliati, '
                  f'{v[3]} cicli, {v[4]} lotti con l\'host, {v[5]} riletture')
     dice(f'{"MALE: " + str(male) if male else "TUTTO BENE"} in {time.time() - t0:.0f} s con {a.processi} processi')

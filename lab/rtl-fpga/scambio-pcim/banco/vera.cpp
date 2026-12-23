@@ -31,7 +31,7 @@ struct Vera {
 
   Vera(int F_, uint64_t seme, int a, const Tempi &t, int ogni) : F(F_), caso(seme), mem(9 * ((size_t)2048 << a) + 4096, 0x4000000000ull, caso), host_ogni(ogni) {
     Verilated::randReset(2); Verilated::randSeed((int)(seme % 0x7FFFFFFE) + 1);
-    mem.t = t; h.n = F; h.a = a;
+    mem.t = t; h.n = h.tutte = F; h.a = a;
     for (int i = 0; i < 9; i++) { uint64_t off = (uint64_t)i * ((uint64_t)2048 << a); h.vir[i] = &mem.m[off]; h.fis[i] = mem.base + off; }
     for (auto &b : mem.m) b = (uint8_t)caso.g();
     h.p.ctx = this;
@@ -111,7 +111,7 @@ struct Vera {
         if (viaggio[i] >= Q) { tutti = false; break; }
         const uint16_t *w = gr + (long)(prossimo - j0) * pg; for (size_t z = 0; z < meta; z++) w += lotti[ing[z]].voci;
         std::vector<uint16_t> d((o.voci + 31) / 32 * 32, 0xDEAD); std::copy(w, w + o.voci, d.begin());
-        if (!fnxs_manda(&h, o.a, (uint16_t)o.loc_a, corsa_n, prossimo, (unsigned)(d.size() / 32), d.data())) { tutti = false; break; }
+        if (fnxs_manda(&h, o.a, (uint16_t)o.loc_a, corsa_n, prossimo, (unsigned)(d.size() / 32), d.data()) != 1) { tutti = false; break; }
         viaggio[i]++; meta++; c_lotti++;
       }
       if (!tutti) break;
@@ -194,7 +194,7 @@ int v_svuota(void *b) { return prova(b, [&](Vera &x) { x.svuota(); }); }
 // `senza_rst`: il guasto della regola 8, deve far fallire la prova
 int v_cade(void *b, int afi, int senza_rst) {
   return prova(b, [&](Vera &x) {
-    fnxs_host z = x.h; memset(&x.h, 0, sizeof x.h); x.h.p = z.p; x.h.n = z.n; x.h.a = z.a; memcpy(x.h.vir, z.vir, sizeof z.vir); memcpy(x.h.fis, z.fis, sizeof z.fis);
+    fnxs_host z = x.h; memset(&x.h, 0, sizeof x.h); x.h.p = z.p; x.h.n = z.n; x.h.tutte = z.tutte; x.h.a = z.a; memcpy(x.h.vir, z.vir, sizeof z.vir); memcpy(x.h.fis, z.fis, sizeof z.fis);
     x.gr = nullptr; std::fill(x.avvio.begin(), x.avvio.end(), -1);
     x.spegni(); if (!senza_rst) x.rst(afi != 0); x.accendi();
   });

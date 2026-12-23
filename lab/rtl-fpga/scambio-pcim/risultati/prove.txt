@@ -1,0 +1,26 @@
+bene  verilator --lint-only -Wall 
+bene  fnxs_crc.svh è quello che scrive genera_crc.py 
+bene  fnxs_host.h in C11 senza avvisi 
+bene  fnxs_host.h in C11 con SSE4.2 senza avvisi 
+bene  fnxs_host.h in C++17 senza avvisi 
+bene  dirette: 33 corse, 0 sbagliate, 2840417 cicli, 3871 lotti, 3966 crediti, 4 riletture
+bene  dirette (giro della posizione): 33 corse, 0 sbagliate, 2840417 cicli, 3871 lotti, 3966 crediti, 4 riletture
+bene  caso: 400 corse, 0 sbagliate, 22532139 cicli, 234834 lotti, 234834 crediti, 18942 riletture
+bene  ordine: 100 corse, 0 sbagliate, 4790636 cicli, 23621 lotti, 23621 crediti, 59706 riletture
+bene  lontane: 100 corse, 0 sbagliate, 40097155 cicli, 90572 lotti, 90572 crediti, 39442 riletture
+bene  rxpronto: 100 corse, 0 sbagliate, 9282688 cicli, 60738 lotti, 60738 crediti, 6876 riletture
+bene  pieno: 60 corse, 0 sbagliate, 8282609 cicli, 5768 lotti, 5768 crediti, 267 riletture
+bene  mestesso: 60 corse, 0 sbagliate, 3969622 cicli, 9985 lotti, 9985 crediti, 469 riletture
+bene  spegni: 100 corse, 0 sbagliate, 18581169 cicli, 96594 lotti, 91578 crediti, 104779 riletture
+bene  caso (giro della posizione): 100 corse, 0 sbagliate, 6458419 cicli, 67888 lotti, 67888 crediti, 4337 riletture
+bene  ordine (giro della posizione): 40 corse, 0 sbagliate, 2201915 cicli, 9666 lotti, 9666 crediti, 24986 riletture
+bene  spegni (giro della posizione): 30 corse, 0 sbagliate, 4681331 cicli, 26771 lotti, 25228 crediti, 17732 riletture
+bene  durata: 4 casi
+bene  macchine v4 vere, circuiti: 31 programmi, 29 saltati (non compilano con queste misure), 0 sbagliati, 866842 cicli, 3039 lotti con l'host, 5243 riletture
+bene  macchine v4 vere, densi: 100 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 3316790 cicli, 13543 lotti con l'host, 42774 riletture
+bene  macchine v4 vere, cadute: 60 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 2695925 cicli, 8596 lotti con l'host, 18749 riletture
+bene  macchine v4 vere, partenze: 30 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 910767 cicli, 2912 lotti con l'host, 9503 riletture
+bene  macchine v4 vere, uscite: 20 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 385641 cicli, 870 lotti con l'host, 0 riletture
+bene  macchine v4 vere, ingressi: 30 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 898153 cicli, 2083 lotti con l'host, 0 riletture
+bene  macchine v4 vere, host caduto e core senza `rst` (guasto apposta): preso 8 volte su 8
+TUTTO BENE in 666 s con 4 processi

@@ -39,7 +39,7 @@ G = [
     (M, "(cr_eta[p] >= attesa || cr_n[p] == 5'd16)", "cr_n[p] == 5'd16", 'i crediti soli non partono mai'),
     (M, "5'(g) < cr_n[t_p] ? m[t_p] : 16'd0", "m[t_p]", 'crediti vecchi nei posti liberi della testata'),
     # messaggi e posto
-    (M, "P_DECIDI: ps <= t_usati + 24'(t_righe) >", "P_DECIDI: ps <= t_usati >", 'messaggio senza posto nell\'anello'),
+    (M, "t_pieno = t_usati + 24'(t_righe) >", "t_pieno = t_usati >", 'messaggio senza posto nell\'anello'),
     (M, "4'(m_occ) + 4'(z_n) < 4'(1 << LM)", "4'(m_occ) + 4'(z_n) <= 4'(1 << LM)", 'una testata di troppo in fila'),
     (M, "coda[t_p] <= coda[t_p] + 24'(t_righe);", "coda[t_p] <= coda[t_p] + 24'(t_n);", 'posizione che avanza di una riga in meno'),
     # campanelli e indirizzi
@@ -52,7 +52,7 @@ G = [
     (M, "wire [6:0]    al_4k = 7'd64 - {1'b0, e_pos[5:0]};", "wire [6:0]    al_4k = 7'd64;", 'raffica di scrittura oltre 4 KB'),
     (M, "+ BB'(e_len) - BB'(e_prima);", "+ BB'(e_len);", 'seconda raffica con le righe spostate'),
     (M, "coda_detta[e_p] <= e_pos + 24'(e_len);", "coda_detta[e_p] <= e_pos + 24'(e_len) + 24'd1;", 'campanello con una riga di troppo'),
-    (M, "f_occ < (LF+1)'((1 << LF) - 1)", "f_occ < (LF+1)'((1 << LF) + 2)", 'fila delle raffiche che trabocca'),
+    (M, "f_occ < (LF+1)'(1 << LF)", "f_occ < (LF+1)'((1 << LF) + 2)", 'fila delle raffiche che trabocca'),
     (M, "wire           scorre = !m_wvalid || m_wready;", "wire           scorre = 1'b1;", 'W cambia mentre aspetta'),
     (M, "m_wvalid <= s_v; m_wlast <= s_ultima;", "m_wvalid <= s_v; m_wlast <= g_ultima;", 'WLAST fuori posto'),
     (M, "!s_v && !m_wvalid && in_volo == 0;", "!s_v && !m_wvalid;", '`fermo` prima delle conferme'),
@@ -60,7 +60,19 @@ G = [
     (M, "e_bresp <= m_bvalid && m_bresp != 2'd0;", "e_bresp <= 1'b0;", 'BRESP ignorato'),
     (M, " && suona == 0 && letto_tanto == 0;", ";", '`niente` con un campanello da suonare'),
     (M, "&& !c0_v && cr_c == 0", "", '`niente` con dei crediti da mandare'),
+    (M, "g_v <= fw != fr;", "g_v <= fw != fr && !m_awvalid;", 'il dato aspetta che la shell prenda il suo indirizzo'),
+    (M, " && 32'(in_volo) + 32'(m_awvalid) < CONFERME;", ";", 'scritture in volo senza limite'),
+    (M, "n_pieno <= !azzera && senza_posto;", "n_pieno <= !azzera && ps == P_DECIDI && t_dati && t_pieno;", 'registro 23: un ciclo su quattro'),
+    (M, "            n_campanello <= 1'b1;\n", "", 'registro 19 sempre 0'),
+    (M, "cr_eta[p] >= attesa ||", "cr_eta[p] >= 16'd64 ||", 'attesa del registro 7 ignorata'),
+    (M, "          turno <= !turno && dw != dr; ", "          turno <= 1'b0; ", 'i crediti soli partono solo quando non ci sono lotti'),
+    (M, "if (cadenza == '1) cerca", "if (cadenza[7:0] == '1) cerca", 'campanelli ripetuti ogni 256 cicli e non 512'),
+    (M, "(24'd1 << anello_a) >> 2;", "(24'd1 << anello_a) >> 1;", '`letto` ridato a metà anello e non a un quarto'),
     # chi riceve: risposte e controllo
+    (R, " && r1_d[31:16] == sessione && ", " && ", 'sessione della testata non controllata'),
+    (R, " && r1_d[143:136] <= 8'd16;", ";", 'più di 16 crediti in una testata'),
+    (R, "r1_d[63:56] == r1_da", "1'b1", 'mittente non controllato'),
+    (R, "r1_d[15:0] == 16'h5846", "1'b1", 'segno non controllato'),
     (R, "r1_d[55:32] == t_pos[r1_t] + 24'(r1_i)", "1'b1", 'posizione non controllata: un messaggio del giro prima è buono'),
     (R, "t_pos[r1_t] + 24'(r1_i)", "t_pos[r1_t]", 'posizione giusta solo per la prima riga di una lettura'),
     (R, "crc_avanti(m_s) == m_u;", "1'b1;", 'CRC non controllato'),
@@ -85,6 +97,7 @@ G = [
     (R, "if (g_oc[i] <= giro_a) coda", "coda", '`coda` impossibile accettata', "; else e_camp <= 1'b1;\n          end\n          if (g_dl", ";\n          end\n          if (g_dl"),
     (R, "if (g_dl[i] <= g_ol[i]) letto_da", "if (1'b1) letto_da", '`letto` impossibile accettato'),
     (R, "chi = i == io ? 4'd8 : {1'b0, i};", "chi = {1'b0, i};", 'il posto dell\'host letto come il proprio'),
+    (R, "sg_conta + 16'd1 >= cadenza", "sg_conta + 16'd1 >= 16'd48", 'cadenza del registro 7 ignorata'),
     # consegna
     (R, "x_q[140:136] != 0 && cr_n != 0", "1'b0", 'crediti nuovi sopra quelli non ancora dati'),
     (R, ": o_v && !o_pronto);", ": 1'b0);", '`rx_pronto` ignorato nella consegna'),
@@ -93,6 +106,7 @@ G = [
     # errori e fermo
     (R, "if (da_quanto[p] == 2'd2)", "if (da_quanto[p] == 2'd0)", 'errore 6 troppo presto'),
     (R, "if (cade[p]) rilegge[p] <= 1'b1;", "", 'errore 6 mai'),
+    (R, "if (avanti[p]) begin rilegge[p] <= 1'b0; ", "if (avanti[p]) begin ", 'errore 6 falso: chi è andato avanti resta segnato'),
     (R, "e_rresp <= !rst && m_rvalid && m_rresp != 2'd0;", "e_rresp <= 1'b0;", 'RRESP ignorato'),
     (R, "!m_arvalid && in_volo == 0;", "1'b1;", '`fermo` con letture in volo'),
     # il modulo
@@ -106,7 +120,18 @@ G = [
     (S, "(LL+1)'((1 << LL) - 4);", "(LL+1)'(1 << LL);", 'fila verso sé stessa senza margine'),
     (S, "assign cr_pronto = acceso && (cr_mio || m_cr_pronto);", "assign cr_pronto = cr_mio || m_cr_pronto;", 'crediti presi da spento'),
     (S, "if (rst || !acceso) begin rx_v <= 1'b0; cred_v <= 1'b0; end", "if (rst) begin rx_v <= 1'b0; cred_v <= 1'b0; end", 'righe alla macchina da spento'),
+    (S, "niente <= acceso && m_niente && lw == lr;", "niente <= acceso && m_niente;", '`niente` con delle righe in fila per sé stessa'),
     # la parte host
+    (HO, "h->sessione = (uint16_t)(s >= 0xFFFF ? 1 : s + 1);", "h->sessione = 1; (void)s;", 'sessione sempre 1'),
+    (HO, "i < h->tutte; i++) h->p", "i < h->n; i++) h->p", 'le FPGA che questo programma non usa restano accese'),
+    (HO, "h->tutte < h->n ||", "", '`tutte` dimenticato: dice "ferme" lo stesso'),
+    (HO, "if (righe > FNXS_MAX_RIGHE) { h->errore |= 4; return -1; }", "", 'l\'host manda più di 255 righe'),
+    (HO, "if (((coda - h->f[i].letto) & 0xFFFFFF) <= (1u << h->a)) h->f[i].scritta = coda; else h->errore |= 1;", "h->f[i].scritta = coda;", 'l\'host accetta una `coda` impossibile'),
+    (HO, "if (d <= ((h->f[i].coda - h->f[i].letto_da) & 0xFFFFFF)) h->f[i].letto_da = letto; else h->errore |= 1;", "h->f[i].letto_da = letto;", 'l\'host accetta un `letto` impossibile'),
+    (HO, "if ((v >> 48) != h->sessione) return;", "", 'l\'host accetta un campanello di un\'altra sessione'),
+    (HO, "w0 == (FNXS_SEGNO | (uint32_t)h->sessione << 16) &&", "", 'l\'host non controlla segno e sessione della testata'),
+    (HO, " && n <= 16 ", " ", 'l\'host non controlla il numero dei crediti'),
+    (HO, " && 1 + righe <= resto", "", 'l\'host prende un messaggio più lungo della coda'),
     (HO, "memset(h->vir[i], 0, fnxs_off_camp(h->a) + 64);", "{}", 'memoria non azzerata prima di riaccendere'),
     (HO, "fnxs_stato(h, i) != FNXS_FERMO", "!(fnxs_stato(h, i) & FNXS_FERMO)", 'una CL che non risponde passa per ferma'),
     (HO, "if (usati + 1 + righe > giro) return 0;", "if (usati + righe > giro) return 0;", 'l\'host scrive su un posto non letto'),
@@ -118,8 +143,8 @@ G = [
     (HO, "t[17] = (uint8_t)n;", "t[17] = (uint8_t)(n ? n - 1 : 0);", 'l\'host perde un credito'),
 ]
 # (tipo di costruzione, famiglia, primo seme, quante): dalle più corte
-PROVE = [('n', 'dirette', 1, 7), ('n', 'dirette', 9, 12), ('n', 'caso', 1, 8), ('n', 'mestesso', 1, 6), ('n', 'rxpronto', 1, 5), ('n', 'ordine', 1, 8),
-         ('n', 'spegni', 1, 8), ('n', 'dirette', 8, 1), ('n', 'pieno', 1, 5), ('n', 'lontane', 1, 6), ('n', 'caso', 100, 25), ('n', 'ordine', 100, 25),
+PROVE = [('n', 'dirette', 1, 7), ('n', 'dirette', 9, 12), ('n', 'dirette', 21, 3), ('n', 'dirette', 25, 9), ('n', 'caso', 1, 8), ('n', 'mestesso', 1, 6), ('n', 'rxpronto', 1, 5), ('n', 'ordine', 1, 8),
+         ('n', 'spegni', 1, 8), ('n', 'dirette', 8, 1), ('n', 'dirette', 24, 1), ('n', 'pieno', 1, 5), ('n', 'lontane', 1, 6), ('n', 'caso', 100, 25), ('n', 'ordine', 100, 25),
          ('n', 'spegni', 100, 12), ('n', 'rxpronto', 100, 15), ('p', 'caso', 1, 10), ('p', 'dirette', 7, 1)]
 
 

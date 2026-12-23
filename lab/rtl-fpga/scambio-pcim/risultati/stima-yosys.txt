@@ -2,21 +2,20 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
 # fnxs_scambio, synth_xilinx -flatten -family xcup
         1   BUFG
       675   CARRY4
-    13493   FDRE
-       85   FDSE
+    13429   FDRE
+       84   FDSE
      1217   IBUF
-      212   INV
-     4731   LUT2
-     2320   LUT3
-     3606   LUT4
-     7215   LUT5
-     3954   LUT6
+      213   INV
+     4752   LUT2
+     1385   LUT3
+     3551   LUT4
+     6906   LUT5
+     5167   LUT6
         1   MUXF7
      1405   OBUF
       161   RAM32M16
        17   RAM64M8
        33   RAMB18E2
       113   SRL16E
-modulo: LUT logica 21826, LUT memoria 1537, FF 13578, BRAM36 16.5
+modulo: LUT logica 21761, LUT memoria 1537, FF 13513, BRAM36 16.5
 sulla VU47P: LUT 1.79% di 1303680, FF 0.52% di 2607360, BRAM36 0.82% di 2016
-6. Executing LTP pass (find longest path).

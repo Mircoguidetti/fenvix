@@ -211,16 +211,19 @@ module fnxs_manda #(
   wire [LM:0]   m_occ = mw - hr;
   wire          m_posto = 4'(m_occ) + 4'(z_n) < 4'(1 << LM);
   assign prendi = ps == P_FAI;
+  wire          t_pieno = t_usati + 24'(t_righe) > (24'd1 << anello_a);
+  logic         senza_posto;               // l'ultimo tentativo del lotto in testa
   always_ff @(posedge clk) begin
-    n_pieno <= !azzera && ps == P_DECIDI && t_dati && t_usati + 24'(t_righe) > (24'd1 << anello_a);
+    n_pieno <= !azzera && senza_posto;
+    if (azzera) senza_posto <= 1'b0; else if (ps == P_DECIDI && t_dati) senza_posto <= t_pieno;
     if (azzera) begin
       ps <= P_SCEGLI; turno <= 1'b0; giro_cr <= '0; dr <= '0;
       for (int p = 0; p < 9; p++) coda[p] <= POS0;
     end else case (ps)
       P_SCEGLI: begin
-        turno <= !turno;
         t_l <= testa[BL+27:0];
         if (m_posto) begin
+          turno <= !turno && dw != dr;     // un lotto e poi, se ce ne sono di scaduti, dei crediti
           if (!turno && dw != dr) begin
             t_dati <= 1'b1; t_p <= testa[BL+31 -: 4]; ps <= P_CONTA;
           end else if (cr_scaduto != 0) begin
@@ -234,7 +237,7 @@ module fnxs_manda #(
         t_righe <= t_dati ? {1'b0, t_n} + 9'd1 : 9'd1;
         ps <= P_DECIDI;
       end
-      P_DECIDI: ps <= t_usati + 24'(t_righe) > (24'd1 << anello_a) ? P_SCEGLI : P_FAI;
+      P_DECIDI: ps <= t_pieno ? P_SCEGLI : P_FAI;
       default: begin
         coda[t_p] <= coda[t_p] + 24'(t_righe);
         if (t_dati) dr <= dr + 1'b1;
@@ -293,14 +296,13 @@ module fnxs_manda #(
   logic         e_prima, e_soli, e_nuovo;   // il campanello scelto dice una cosa nuova
   logic [BB-1:0] e_w;
   logic [$clog2(CONFERME+1)-1:0] in_volo;
-  // raffiche che aspettano i dati: {campanello, prima, battute, prima riga nel buffer, letto, coda}
+  // raffiche che aspettano i dati, dal ciclo in cui l'indirizzo si alza (AXI4: WVALID non deve aspettare AWREADY): {campanello, prima, battute, prima riga nel buffer, letto, coda}
   localparam int BF = 1 + 1 + 7 + BB + 48;
   logic [BF-1:0] ff [0:(1<<LF)-1];
-  logic [BF-1:0] aw_f;                     // la raffica dell'indirizzo che aspetta awready
   logic [LF:0]   fw, fr;
   wire [LF:0]    f_occ = fw - fr;
   wire          aw_ok = m_awvalid && m_awready;
-  wire          emetti_ok = (!m_awvalid || m_awready) && f_occ < (LF+1)'((1 << LF) - 1)
+  wire          emetti_ok = (!m_awvalid || m_awready) && f_occ < (LF+1)'(1 << LF)
                             && 32'(in_volo) + 32'(m_awvalid) < CONFERME;
   wire [6:0]    al_4k = 7'd64 - {1'b0, e_pos[5:0]};
   wire [6:0]    e_len = e_resto > 9'(al_4k) ? al_4k : e_resto[6:0];
@@ -314,7 +316,6 @@ module fnxs_manda #(
     if (rst) begin m_awvalid <= 1'b0; fw <= '0; in_volo <= '0; e_bresp <= 1'b0; end
     else begin
       if (m_awready) m_awvalid <= 1'b0;
-      if (aw_ok) begin ff[fw[LF-1:0]] <= aw_f; fw <= fw + 1'b1; end
       in_volo <= in_volo + ($bits(in_volo))'(aw_ok) - ($bits(in_volo))'(m_bvalid);
       e_bresp <= m_bvalid && m_bresp != 2'd0;
     end
@@ -343,7 +344,8 @@ module fnxs_manda #(
         E_CAMP:
           if (emetti_ok) begin
             m_awvalid <= 1'b1; m_awlen <= 8'd0; m_awaddr <= e_base | {58'd0, me, 3'd0};
-            aw_f <= {1'b1, 1'b0, 7'd1, {BB{1'b0}}, letto_mio[e_p], coda_detta[e_p]};
+            fw <= fw + 1'b1;
+            ff[fw[LF-1:0]] <= {1'b1, 1'b0, 7'd1, {BB{1'b0}}, letto_mio[e_p], coda_detta[e_p]};
             letto_detto[e_p] <= letto_mio[e_p];
             suona[e_p] <= 1'b0; ripeti[e_p] <= 1'b0;
             n_campanello <= 1'b1;
@@ -353,7 +355,8 @@ module fnxs_manda #(
           if (emetti_ok) begin
             m_awvalid <= 1'b1; m_awlen <= {1'b0, e_len} - 8'd1;
             m_awaddr <= e_base | {34'd0, nell_anello(anello_a, e_pos), 6'd0};
-            aw_f <= {1'b0, e_prima, e_len, e_w, 48'd0};
+            fw <= fw + 1'b1;
+            ff[fw[LF-1:0]] <= {1'b0, e_prima, e_len, e_w, 48'd0};
             e_prima <= 1'b0; e_pos <= e_pos + 24'(e_len); e_resto <= e_resto - 9'(e_len);
             e_w <= e_w + BB'(e_len) - BB'(e_prima);
             if (e_resto == 9'(e_len)) begin

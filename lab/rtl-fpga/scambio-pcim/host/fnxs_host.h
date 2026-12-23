@@ -32,7 +32,9 @@ struct fnxs_piattaforma {                 /* le tre cose che servono da fuori */
 
 struct fnxs_host {
   struct fnxs_piattaforma p;
-  int n;                                  /* FPGA, 1-8 */
+  int n;                                  /* FPGA di questo scambio, 1-8 */
+  int tutte;                              /* FPGA della macchina che hanno il modulo, n-8: fnxs_spegni le spegne tutte, anche quelle rimaste
+                                             accese da un programma di prima e che questo non usa (regola 8). Senza, fnxs_spegni dice -1 */
   int a;                                  /* log2 delle righe di un anello, 9-15 */
   uint8_t *vir[9];                        /* zona di ogni lettore (0-7 FPGA, 8 host), fnxs_zona(a) byte, allineata a fnxs_zona(a)/2 */
   uint64_t fis[9];                        /* il suo indirizzo per il bus */
@@ -47,7 +49,7 @@ struct fnxs_host {
     uint16_t avuti[FNXS_CODA_CREDITI]; uint32_t aw, ar;    /* crediti che ha ridato */
   } f[8];
   uint64_t mandati, messaggi, riletture;  /* messaggi mandati, ricevuti buoni; tentativi andati male */
-  uint32_t errore;                        /* bit 0 campanello impossibile, 1 coda dei crediti piena */
+  uint32_t errore;                        /* bit 0 campanello impossibile, 1 coda dei crediti piena, 2 lotto da più di 255 righe */
 };
 
 struct fnxs_lotto { uint16_t lotto, corsa; uint32_t k; unsigned righe; uint8_t d[FNXS_MAX_RIGHE * 64]; };
@@ -85,18 +87,20 @@ static inline void fnxs_suona(struct fnxs_host *h, int i) {
 }
 
 /* ------------------------------------------------------------------ accendere e spegnere (regole 7 e 8) */
-/* Lo stato, senza il bit `niente`. Se la CL non risponde la shell dà tutti 1 (spec della shell r. 219): non è né acceso né fermo. */
+/* Lo stato, senza il bit `niente`. Se la CL non risponde la shell può dare tutti 1 (lo fa sul BAR4, spec r. 219;
+ * per l'OCL non è scritto): non è né acceso né fermo. */
 static inline uint32_t fnxs_stato(struct fnxs_host *h, int i) { return h->p.leggi(h->p.ctx, i, FNXS_R_STATO) & ~(uint32_t)FNXS_NIENTE; }
 
 static inline void fnxs_reg64(struct fnxs_host *h, int i, unsigned reg, uint64_t v) {
   h->p.scrivi(h->p.ctx, i, reg, (uint32_t)v); h->p.scrivi(h->p.ctx, i, reg + 1, (uint32_t)(v >> 32));
 }
 
-/* Punti 1 e 3. 0 = tutte ferme, la memoria si può toccare o liberare; -1 = una non si ferma entro 1 s: si ricarica l'AFI. */
+/* Punti 1 e 3. 0 = tutte ferme, la memoria si può toccare o liberare; -1 = una non si ferma entro 1 s: si ricarica l'AFI (o `tutte` è sbagliato). */
 static inline int fnxs_spegni(struct fnxs_host *h) {
   int male = 0;
-  for (int i = 0; i < h->n; i++) h->p.scrivi(h->p.ctx, i, FNXS_R_COMANDO, 0);
-  for (int i = 0; i < h->n; i++) {
+  if (h->tutte < h->n || h->tutte > 8) return -1;
+  for (int i = 0; i < h->tutte; i++) h->p.scrivi(h->p.ctx, i, FNXS_R_COMANDO, 0);
+  for (int i = 0; i < h->tutte; i++) {
     unsigned us = 0;
     while (fnxs_stato(h, i) != FNXS_FERMO && us < 1000000) { h->p.aspetta_us(h->p.ctx, 10); us += 10; }
     if (us >= 1000000) male = -1;
@@ -155,8 +159,10 @@ static inline void fnxs_guarda(struct fnxs_host *h, int i) {
   if (d) { if (d <= ((h->f[i].coda - h->f[i].letto_da) & 0xFFFFFF)) h->f[i].letto_da = letto; else h->errore |= 1; }
 }
 
-/* Un messaggio alla FPGA i, con i crediti che le si devono. 1 = partito, 0 = non c'è posto adesso. righe = 0: solo crediti. */
+/* Un messaggio alla FPGA i, con i crediti che le si devono. 1 = partito, 0 = non c'è posto adesso, -1 = più di 255 righe: non parte mai.
+ * righe = 0: solo crediti. */
 static inline int fnxs_manda(struct fnxs_host *h, int i, uint16_t lotto, uint16_t corsa, uint32_t k, unsigned righe, const void *dati) {
+  if (righe > FNXS_MAX_RIGHE) { h->errore |= 4; return -1; }
   fnxs_guarda(h, i);
   uint32_t giro = 1u << h->a, usati = (h->f[i].coda - h->f[i].letto_da) & 0xFFFFFF;
   if (usati + 1 + righe > giro) return 0;
@@ -236,7 +242,7 @@ static inline int fnxs_credito(struct fnxs_host *h, int i, uint16_t *lotto) {
 /* Manda da soli i crediti che nessun lotto ha portato. Da chiamare a ogni giro del programma. */
 static inline void fnxs_gira(struct fnxs_host *h) {
   for (int i = 0; i < h->n; i++)
-    while (h->f[i].rw != h->f[i].rr && fnxs_manda(h, i, 0, 0, 0, 0, 0)) {}
+    while (h->f[i].rw != h->f[i].rr && fnxs_manda(h, i, 0, 0, 0, 0, 0) == 1) {}
 }
 
 /* L'host non ha più crediti da ridare. Che il trasporto sia vuoto lo dicono i crediti tornati, di tutti i lotti (ISA v4 §5.6). */

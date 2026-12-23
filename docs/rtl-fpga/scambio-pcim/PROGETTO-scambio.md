@@ -42,7 +42,7 @@ memoria host ► AR/R ► sguardi (ID 24-31) ► coda e letto di ogni partecipan
 | `host/fnxs_host.h` | la parte host, in C: disposizione degli anelli, manda, ricevi, crediti. La usa il banco, e la userà il programma host |
 
 **Chi manda.** Le righe entrano nel buffer mentre si calcola il CRC. Con `tx_ultima` il lotto va in fila; se una riga era fuori ordine si butta tutto il lotto. Il messaggio parte se nell'anello c'è posto per tutto; la testata prende i crediti che aspettano per quel
-partecipante. Si scrive a raffiche spezzate ai 4 KB, poi il campanello. Un solo `AWID`. Se un anello è pieno il lotto in testa aspetta, ma crediti e campanelli per tutti continuano a partire.
+partecipante. Si scrive a raffiche spezzate ai 4 KB, poi il campanello. Un solo `AWID`. Se un anello è pieno il lotto in testa aspetta, ma i campanelli per tutti continuano a partire, e anche i crediti, finché chi non ha posto non ne deve ricevere più di 16: allora aspettano tutti, e si sblocca quando lui legge (regole 4 e 5 del contratto).
 
 **Chi riceve.** Un campanello nuovo alza `coda[p]`. Un partecipante alla volta, a giro, si chiede tutto il tratto da dove si era arrivati fino a `coda[p]`, a raffiche da al più 64 righe, ognuna con un ID
 suo e il suo posto già riservato nel buffer. Le risposte arrivano in qualunque ordine. Il controllo scorre le righe in ordine appena ci sono, una per ciclo, usando un riassunto di ogni riga (32 bit di CRC e i campi della testata) tenuto in una
