@@ -37,7 +37,7 @@ if (chip) {
     chip.draw(p, time, built);
     const on = Math.min(1, Math.max(0, (p - .15) / .7));
     stage.style.setProperty('--in', on.toFixed(3));                       // the veil goes, the phone panel closes to its height
-    stage.style.setProperty('--veil', Math.min(1, Math.max(.5, .5 + (built - 1.6) / 2)).toFixed(3));   // thinner while the traces draw
+    stage.style.setProperty('--veil', Math.min(1, Math.max(.7, .7 + (built - 1.6) / 4)).toFixed(3));   // thinner while the traces draw
     hero.style.opacity = 1 - Math.min(1, Math.max(0, (p - .12) / .45));   // the text leaves before the chip takes its colours
     const running = p > 3.45;
     cyc.classList.toggle('show', running);
