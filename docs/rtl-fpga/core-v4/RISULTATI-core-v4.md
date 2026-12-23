@@ -46,7 +46,7 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
   supera mai. Con le quantità vere di Rocket su 8 FPGA da 96 core (matrice di A2) è 381 cicli se gli `XSEND` sono sparsi
   nel periodo e 787-788 se partono tutti insieme (MISURATO, `scambio_a2.py`, uscita in `risultati/scambio-a2.txt`): più della stima fatta prima a mano
   (166-588). Il conto del caricatore, che è un limite alto, dà 692 e 1.228. **Corretto il 22/12 sera:** in questa prova i core di arrivo sono a caso; con i core veri di un programma del Rocket sono
-  1.128-1.841 cicli, e 749-1.915 in sei programmi se il compilatore divide i valori fra i core (MISURATO, `conti-d4/scambio_vero.txt`; `CONFRONTO-D4.md` §2). In X va sommato il trasporto. Quando partono gli `XSEND` lo ha scelto
+  1.128-1.841 cicli, e 749-1.915 in sei programmi se il compilatore divide i valori fra i core (MISURATO, `conti-d4/scambio_vero.txt`; `CONFRONTO-D4-stime.md` §2). In X va sommato il trasporto. Quando partono gli `XSEND` lo ha scelto
   la prova, non un compilatore.
 
 ## Guasti

@@ -1,0 +1,17 @@
+1. lr10 vero, 266 core per FPGA, 250 MHz: quante volte il miglior Verilator
+leggero, q 40 %: A 5.9-6.1; B 8.1-8.3; v4 d 0 8.3-8.6; v4 d 20 8.3-8.6
+leggero, q 60 %: A 5.9-6.1; B 8.1-8.3; v4 d 0 8.0-8.2; v4 d 20 8.3-8.6
+leggero, q 80 %: A 5.9-6.1; B 6.9-7.0; v4 d 0 6.7-6.9; v4 d 20 8.0-8.2
+leggero, q 100 %: A 5.9-6.1; B 5.9-6.1; v4 d 0 5.8-5.9; v4 d 20 6.7-6.9
+pesante, q 40 %: A 4.9-5.0; B 7.3-7.3; v4 d 0 7.3-7.3; v4 d 20 7.3-7.3
+pesante, q 60 %: A 4.9-5.0; B 6.4-6.5; v4 d 0 6.3-6.4; v4 d 20 7.3-7.3
+pesante, q 80 %: A 4.9-5.0; B 5.6-5.7; v4 d 0 5.5-5.6; v4 d 20 6.3-6.4
+pesante, q 100 %: A 4.9-5.0; B 4.9-5.0; v4 d 0 4.9-4.9; v4 d 20 5.5-5.6
+2. Clock che serve per arrivare a 3 volte, caso pesante, divisione peggiore (MHz)
+q 40 %: A 131; B 93; v4 d 0 90; v4 d 20 90
+q 60 %: A 131; B 93; v4 d 0 90; v4 d 20 90
+q 80 %: A 131; B 110; v4 d 0 112; v4 d 20 90
+q 100 %: A 131; B 131; v4 d 0 134; v4 d 20 112
+3. Rocket a 64 core: cicli per ogni ciclo del chip (a0, a1, a2) e quante volte va più veloce la v4 a pari clock
+lento: A 6496 7356 6765; B 5490 5517 5450; v4 4690 4696 4679; v4 contro A 1.39-1.57; v4 contro B 1.16-1.17
+veloce: A 5530 6390 5799; B 4524 4992 4651; v4 4163 4643 4327; v4 contro A 1.33-1.38; v4 contro B 1.07-1.09
