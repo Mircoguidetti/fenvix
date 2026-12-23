@@ -13,6 +13,8 @@
  * The ring files are never deleted: an FPGA left on by a program that died goes on reading and writing them. To delete them, every
  * FPGA must be off.
  * xs_open closes fpga_mgmt when it is done: call fpga_mgmt_init again before using it, for example to load an AFI.
+ * xs_open keeps in RAM, for good, every page the program has at that moment, untouched ones included: the AWS call that maps a ring does
+ * mlockall(MCL_CURRENT). Call it before reserving a lot of memory.
  * Not thread safe: one thread at a time uses a `struct xs_machine`. It must not move in memory while it is open. */
 #ifndef EXCHANGE_PLATFORM_H
 #define EXCHANGE_PLATFORM_H

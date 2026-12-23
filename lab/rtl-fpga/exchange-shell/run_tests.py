@@ -10,6 +10,7 @@ import glob
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -98,8 +99,8 @@ def tap(pool, quick):
 
 
 def cl(pool, quick):
-    exe = verilate('cl', 'cl_top', [*CL, OURS[1], os.path.join(TESTS, 'cl_top.sv')], os.path.join(TESTS, 'cl_bench.cpp'), '-CFLAGS', '-O2 -std=c++17')
-    r = small('the phase 3 CL behind the tap, against the CL alone', exe, list(pool.map(lambda s: run([exe, str(s), '20000']), range(1, 2 if quick else 5))))
+    exe = verilate('cl', 'cl_top', [*CL, *EXCHANGE, *OURS, os.path.join(TESTS, 'cl_top.sv')], os.path.join(TESTS, 'cl_bench.cpp'), '-I' + EX_RTL, '-CFLAGS', '-O2 -std=c++17')
+    r = small('the phase 3 CL behind exchange_shell, against the CL alone', exe, list(pool.map(lambda s: run([exe, str(s), '20000']), range(1, 2 if quick else 5))))
     return [(n, p, v if not p else f'{sum(x[0] for x in v)} accesses, 0 different') for n, p, v in r]
 
 
@@ -126,7 +127,12 @@ def host(pool, quick):
 
     def one(n):
         with tempfile.TemporaryDirectory() as d:
-            r, t = run([exe, d, n])
+            p = subprocess.Popen([exe, d, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+            try:
+                t, r = p.communicate(timeout=120)[0], p.returncode
+            except subprocess.TimeoutExpired:
+                os.killpg(p.pid, signal.SIGKILL)       # the programs it started too: they hold the pipe
+                t, r = p.communicate()[0] + 'no end after 120 s', 1
             return n, r == 0 and f'ok    host: {n}' in t, '' if r == 0 else t[-600:]
     res = list(pool.map(one, names))
     out.append((f'exchange_platform.c on the fake machine, {len(names)} cases, with ASan and UBSan', all(p for _n, p, _t in res),
@@ -134,7 +140,7 @@ def host(pool, quick):
     # the whole real SDK, nothing fake: it builds, it links, and on a machine without FPGAs it says so
     main = os.path.join(to, 'main.c')
     patches.write(main, '#include "exchange_platform.h"\n#include <stdio.h>\nint main(void) { struct xs_machine m; struct xs_config c = {.fpgas = 1, '
-                  '.lock_path = "/tmp/exchange-shell-link.lock"}; int r = xs_open(&m, &c); puts(m.error); return r != -1; }\n')
+                  f'.lock_path = "{to}/link.lock"' '}; int r = xs_open(&m, &c); puts(m.error); return r != -1; }\n')
     real = [x for d in ('fpga_libs/fpga_mgmt', 'fpga_libs/fpga_pci', 'fpga_libs/fpga_dma', 'fpga_libs/fpga_clkgen', 'utils')
             for x in glob.glob(os.path.join(SDK, d, '*.c')) if not re.search('sh_dpi|kmsg', x)]
     r, t = run(['gcc', '-w', '-I', os.path.join(SDK, 'include'), *(f'-I{os.path.join(SDK, "fpga_libs", d)}' for d in ('fpga_mgmt', 'fpga_pci', 'fpga_clkgen')), '-I', HOST,

@@ -32,4 +32,5 @@ if (xs_open(&m, &c)) die(m.error);        /* every FPGA is off, the rings are ma
 if (fnxs_accendi(&m.host)) die("...");    /* then load the cores, then fnxs_manda, fnxs_ricevi, ... */
 xs_close(&m);
 ```
+Call `xs_open` before reserving a lot of memory: the AWS call that maps the rings locks in RAM everything the program has.
 Link with `libfpga_mgmt` of the AWS SDK; run as root. To load an AFI again: `xs_close` before, `xs_open` after.

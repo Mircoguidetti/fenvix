@@ -1,4 +1,4 @@
-// The registers of the phase 3 CL, seen through exchange_ocl_tap and without it: every answer must be the same. The two CLs do not start a
+// The registers of the phase 3 CL, seen through exchange_shell and without it: every answer must be the same. The two CLs do not start a
 // given access on the same cycle, so the free-running registers are read only while the machine is stopped, which is its state here.
 //   cl_bench <seed> <accesses>
 #include "Vcl_top.h"
@@ -45,12 +45,16 @@ int main(int argc, char **argv) {
     if (write && ((a >= 0x40 && a < 0x80) || a == 0x1C) && v == 1) v = 2;                             // the machine is never started
     if (write && a == 0x44) continue;
     if (a >= 0x200 && a < 0x400) {
-      own++; uint64_t r = a_access(write, a, v);
-      if (write) { bank[a] = v; if (r) bad++; } else if (bank.count(a) && r != bank[a]) bad++;
+      // of the exchange, off all the time: its identity, and the registers that read back what was written
+      uint32_t reg = (a - 0x200) / 4, part = reg % 8; bool keeps = (reg >= 6 && reg <= 9) || (reg >= 32 && reg < 104 && part < 6);
+      if (write && !keeps) continue;
+      own++; uint64_t r = a_access(write, a, v), want = reg == 0 ? 0x464E5853 : reg >= 104 ? 0 : keeps && bank.count(a) ? bank[a] : r;
+      if (write) { bank[a] = reg == 6 ? v & 0xFFFF : v; want = 0; }
+      if (r != want) { bad++; printf("FAIL cl: %s 0x%x of the exchange: %llx and not %llx\n", write ? "write" : "read", a, (unsigned long long)r, (unsigned long long)want); }
     } else {
-      shared++; uint64_t r = a_access(write, a, v), q = b_access(write, a, v);
+      shared++; uint64_t r = a_access(write, a, v) ^ (write ? 2 : 1ull << 32), q = b_access(write, a, v);
       nonzero += !write && (uint32_t)q != 0;
-      if (r != q) { bad++; printf("FAIL cl: %s 0x%x: %llx behind the tap, %llx alone\n", write ? "write" : "read", a, (unsigned long long)r, (unsigned long long)q); }
+      if (r != q) { bad++; printf("FAIL cl: %s 0x%x: %llx behind exchange_shell, %llx alone\n", write ? "write" : "read", a, (unsigned long long)r, (unsigned long long)q); }
     }
   }
   printf("cl: %ld accesses to the CL (%ld reads other than 0), %ld to the exchange, %ld different\n", shared, nonzero, own, bad);

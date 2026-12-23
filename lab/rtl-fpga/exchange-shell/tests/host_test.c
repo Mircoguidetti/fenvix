@@ -229,6 +229,14 @@ static void nodes(void) {
   CHECK(opens(config(1)) == 0 && m.node[0] == -1);
   xs_close(&m);
 }
+static void unknown_node(void) {                               /* after an FPGA with a node, one without: no preference, not that one */
+  fake_new(2, dir);
+  fake_set_node(1, -1);
+  CHECK(opens(config(2)) == 0);
+  CHECK(strstr(fake->log, "prefer:1 map:0 back map:1 prefer:2 map:8 back") != NULL);
+  CHECK(m.wanted_node[0] == 0 && m.wanted_node[1] == -1);
+  xs_close(&m);
+}
 static void register_errors(void) {
   fake_new(1, dir);
   CHECK(opens(config(1)) == 0 && m.register_errors == 0);
@@ -317,7 +325,7 @@ int main(int argc, char **argv) {
   static const struct { const char *name; void (*run)(void); } cases[] = {
 #define CASE(x) {#x, x}
     CASE(normal), CASE(order), CASE(fewer_rings), CASE(bad_configuration), CASE(skipped_slots), CASE(every_bad_state), CASE(unreadable), CASE(lost_devices),
-    CASE(too_many_asked), CASE(one_left_on), CASE(never_stops), CASE(memory_errors), CASE(configuration_space), CASE(reload), CASE(nodes),
+    CASE(too_many_asked), CASE(one_left_on), CASE(never_stops), CASE(memory_errors), CASE(configuration_space), CASE(reload), CASE(nodes), CASE(unknown_node),
     CASE(register_errors), CASE(waits), CASE(handles), CASE(two_programs), CASE(killed)};
   if (argc < 2) { fprintf(stderr, "usage: host_test <empty directory> [case]\n"); return 2; }
   snprintf(base, sizeof base, "%s", argv[1]);

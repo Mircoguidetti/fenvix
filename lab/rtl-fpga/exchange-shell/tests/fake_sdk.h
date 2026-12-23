@@ -30,6 +30,7 @@ void fake_new(int n, const char *dir);                         /* n healthy FPGA
 void fake_reload(int slot);                                    /* its AFI is loaded again */
 unsigned fake_command(int slot);                               /* PCI command register */
 void fake_set_command(int slot, unsigned v);
+void fake_set_node(int slot, int node);
 void fake_remove(int slot, int management_too);                /* the application function vanishes from the bus */
 void fake_log(const char *format, ...);
 #endif

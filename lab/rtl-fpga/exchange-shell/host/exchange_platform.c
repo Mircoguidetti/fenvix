@@ -138,11 +138,19 @@ static int find_fpgas(struct xs_machine *m, const struct xs_config *c, const cha
 }
 
 /* ------------------------------------------------------------------ steps 4 and 5: the ring files */
-static void prefer_node(int node) {
+struct policy { int saved, mode; unsigned long mask[NODE_WORDS]; };                /* the memory policy of the caller */
+
+static void put_back(const struct policy *p) {
+  int none = p->mode == MPOL_DEFAULT;
+  if (p->saved) (void)syscall(SYS_set_mempolicy, p->mode, none ? NULL : p->mask, none ? 0ul : (unsigned long)NODE_BITS);
+}
+
+/* A preference: when it cannot be kept the ring is slower, still right. Unknown node: the policy of the caller. */
+static void prefer_node(int node, const struct policy *caller) {
   unsigned long mask[NODE_WORDS] = {0};
-  if (node < 0 || node >= NODE_BITS) return;
+  if (node < 0 || node >= NODE_BITS) { put_back(caller); return; }
   mask[node / (8 * (int)sizeof(long))] = 1ul << (node % (8 * (int)sizeof(long)));
-  (void)syscall(SYS_set_mempolicy, MPOL_PREFERRED, mask, (unsigned long)NODE_BITS);       /* a preference: slower without, still right */
+  (void)syscall(SYS_set_mempolicy, MPOL_PREFERRED, mask, (unsigned long)NODE_BITS);
 }
 
 static int map_ring(struct xs_machine *m, const char *dir, int reader) {
@@ -161,33 +169,31 @@ static int map_ring(struct xs_machine *m, const char *dir, int reader) {
   if (fstat(fd, &st) != 0) return fail(m, "%s: %s", path, strerror(errno));
   if (st.st_size == 0 && ftruncate(fd, XS_PAGE) != 0) return fail(m, "cannot size %s: %s", path, strerror(errno));
   if (st.st_size != 0 && st.st_size != XS_PAGE) return fail(m, "%s is %lld bytes long, not one page", path, (long long)st.st_size);
-  prefer_node(m->wanted_node[reader]);
   if ((r = fpga_dma_mem_map(fd, XS_PAGE, &m->va[reader], &pa)) != 0) {
     m->va[reader] = 0;
     return fail(m, "cannot map %s: error %d (no free huge page, or no permission)", path, r);
   }
   if (pa == 0 || pa % XS_PAGE != 0) return fail(m, "%s: physical address 0x%llx is not usable (root is needed)", path, (unsigned long long)pa);
-  if (syscall(SYS_get_mempolicy, &m->node[reader], NULL, 0ul, (void *)(uintptr_t)m->va[reader], (unsigned long)(MPOL_F_NODE | MPOL_F_ADDR)) != 0)
-    m->node[reader] = -1;
+  /* on an error node[] stays -1 */
+  (void)syscall(SYS_get_mempolicy, &m->node[reader], NULL, 0ul, (void *)(uintptr_t)m->va[reader], (unsigned long)(MPOL_F_NODE | MPOL_F_ADDR));
   m->host.vir[reader] = (uint8_t *)(uintptr_t)m->va[reader];
   m->host.fis[reader] = pa;
   return 0;
 }
 
 static int map_rings(struct xs_machine *m, const char *dir, const char *pci_dir, const struct fpga_pci_resource_map *device) {
-  unsigned long mask[NODE_WORDS] = {0};
+  struct policy caller = {0};
   unsigned cpu = 0, node = 0;
-  int mode = MPOL_DEFAULT, r = 0;
-  int saved = syscall(SYS_get_mempolicy, &mode, mask, (unsigned long)NODE_BITS, NULL, 0ul) == 0;
-  for (int i = 0; i < m->host.n && r == 0; i++) {
-    m->wanted_node[i] = device_node(pci_dir, &device[i]);
-    r = map_ring(m, dir, i);
+  int r = 0;
+  caller.saved = syscall(SYS_get_mempolicy, &caller.mode, caller.mask, (unsigned long)NODE_BITS, NULL, 0ul) == 0;
+  for (int i = 0; i <= m->host.n && r == 0; i++) {
+    int reader = i < m->host.n ? i : FNXS_HOST;
+    if (reader != FNXS_HOST) m->wanted_node[reader] = device_node(pci_dir, &device[reader]);
+    else if (syscall(SYS_getcpu, &cpu, &node, NULL) == 0) m->wanted_node[reader] = (int)node;
+    prefer_node(m->wanted_node[reader], &caller);
+    r = map_ring(m, dir, reader);
   }
-  if (r == 0) {
-    m->wanted_node[FNXS_HOST] = syscall(SYS_getcpu, &cpu, &node, NULL) == 0 ? (int)node : -1;
-    r = map_ring(m, dir, FNXS_HOST);
-  }
-  if (saved) (void)syscall(SYS_set_mempolicy, mode, mode == MPOL_DEFAULT ? NULL : mask, mode == MPOL_DEFAULT ? 0ul : (unsigned long)NODE_BITS);
+  put_back(&caller);
   return r;
 }
 

@@ -68,6 +68,10 @@ void fake_set_command(int slot, unsigned v) {
   if (fd < 0 || pwrite(fd, c, 2, 4) != 2) { perror("config"); exit(2); }
   close(fd);
 }
+void fake_set_node(int slot, int node) {
+  fake->fpga[slot].node = node;
+  make_function(slot, 0);
+}
 void fake_remove(int slot, int management_too) {
   char command[700], dir[400];
   for (int function = 0; function <= management_too; function++) {
@@ -148,6 +152,7 @@ long fake_syscall(long number, ...) {
     fake->policy_mode = (int)a[0];
     fake->policy_node_mask = a[1] ? *(unsigned long *)a[1] : 0;
     if (a[0] == MPOL_PREFERRED) fake_log("prefer:%lx", fake->policy_node_mask);
+    else fake_log("back");
     return fake->no_mempolicy ? -1 : 0;                        /* this machine has one node: only recorded */
   }
   if (number == SYS_get_mempolicy && a[4] == 0) {              /* the policy of the process: interleave on nodes 0 and 1, to be put back */

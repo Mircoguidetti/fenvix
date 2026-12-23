@@ -32,7 +32,7 @@ Tutto MISURATO oggi, qui (4 CPU, Verilator 5.054) o su GitHub. Righe stampate: `
 | Controllo: `rst` dei core dimenticato dopo un crash | visto 8 volte su 8, senza e con il modulo |
 | Banco dello scambio attraverso il modulo: 86 casi diretti, 1.090 a caso | 1.176 corse, 0 sbagliate |
 | Registri della CL della fase 3 dietro il modulo, contro la CL da sola | nessuna risposta diversa |
-| Parte host su macchina finta | 20 casi, tutti a posto (con ASan e UBSan) |
+| Parte host su macchina finta | 21 casi, tutti a posto (con ASan e UBSan) |
 | Pagine grandi vere (GitHub, prova 51461558342) | tutti i controlli a posto, 9 guasti su 9 visti |
 | Collegamento al top della fase 3, con le porte vere di AWS | nessun avviso nei nostri file |
 | Un guasto alla volta nei nostri file | @@FAULTS@@ |
@@ -73,6 +73,8 @@ La banda scende di meno dell'1% (16.660 → 16.785 cicli per lo stesso traffico)
 - **CL:** un bit di comando per il `rst` dei soli core, separato da quello del modulo (contratto, regola 7).
 - **`CL.md` §2:** 0x200-0x3FF ai registri dello scambio: 0x200 + 4 × registro, 104 registri fino a 0x39C, poi si legge 0. Una scrittura con `WSTRB` non pieno non fa niente. È una proposta.
 - **`SCAMBIO.md` §5, registro 3, bit 2:** con il registro in mezzo "già dati al bus" vuol dire "dati al registro", non "`AWVALID` alzato sulla shell". Nessuna regola ci si appoggia.
+- **`SCAMBIO.md` riga 116 (`WVALID` dopo `AWVALID`):** alle porte della shell non vale più. Con un registro per canale il dato di un gruppo può arrivare prima del suo indirizzo (MISURATO dai due revisori: 1-2 gruppi alla volta, mai senza il modulo). AXI4 lo permette, e l'esempio di AWS ha lo stesso registro su ogni canale.
+- **Programma host:** `xs_open` va chiamata prima di riservare molta memoria. La funzione di AWS che prende gli indirizzi fissa in RAM tutta la memoria che il programma ha in quel momento (MISURATO: 512 MiB riservati e mai usati diventano 529 MB occupati).
 - **Sintesi:** se il registro in mezzo tiene basso il clock, al suo posto va `axi_register_slice` di Xilinx: cambia solo `exchange_skid.sv`.
 
 ## 5. Tempo

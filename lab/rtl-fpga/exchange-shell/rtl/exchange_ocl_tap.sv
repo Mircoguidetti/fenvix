@@ -1,9 +1,10 @@
 // Sits between the shell's OCL port (AXI-Lite, 32 bit) and the OCL port of the CL. Accesses to BASE .. BASE + 0x1FF go to the
 // registers of the exchange, everything else passes through unchanged, response code included. The CL behind it is not modified.
 //
-// One transaction at a time, in order of arrival. A read waits for every write that showed up before it or in the same cycle, even
-// if only one half (address or data) is there yet: the shell builds both halves from one PCIe write, so the other half never depends
-// on that read. Those are two writes at most, the one in progress and one held by the shell; later writes wait for the read.
+// One transaction at a time. When a read is taken (ARVALID and ARREADY) it waits for every write that has shown up by then, that cycle
+// included, even if only one half (address or data) is there yet: the shell builds both halves from one PCIe write, so the other half
+// never depends on that read. Those are two writes at most, the one in progress and one held by the shell; later writes wait for the
+// read. A read held back behind another read is not taken yet: writes that show up meanwhile go before it.
 // A write to the exchange with a partial WSTRB does nothing; a read returns the whole aligned word.
 module exchange_ocl_tap #(
   parameter logic [31:0] BASE = 32'h200        // aligned to 0x200

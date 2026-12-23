@@ -55,6 +55,11 @@ FAULTS = [
     (W, 'bench', '.s_data({m_wdata, m_wstrb, m_wlast})', ".s_data({m_wdata, 64'hFFFF_FFFF_FFFF_FFFF, m_wlast})", 'WSTRB always full'),
     (W, 'bench', "assign cl_sh_pcim_awuser = '0;", "assign cl_sh_pcim_awuser = 55'(m_awvalid);", 'a signal tied to 0 moves'),
     (W, 'bench', 'fnxs_scambio #(.POS0(POS0)) scambio', 'fnxs_scambio scambio', 'POS0 does not get there'),
+    (W, 'cl', '.m_awaddr(ocl_awaddr)', '.m_awaddr({ocl_awaddr[0], ocl_awaddr[31:1]})', 'write addresses to the CL moved by one wire'),
+    (W, 'cl', '.m_araddr(ocl_araddr)', '.m_araddr({ocl_araddr[0], ocl_araddr[31:1]})', 'read addresses to the CL moved by one wire'),
+    (W, 'cl', '.m_bresp(ocl_bresp)', '.m_bresp(ocl_rresp)', 'BRESP of the CL taken from RRESP'),
+    (W, 'cl', '.m_rresp(ocl_rresp)', '.m_rresp(ocl_bresp)', 'RRESP of the CL taken from BRESP'),
+    (W, 'cl', '.m_rdata(ocl_rdata)', ".m_rdata('0)", 'the data of the CL lost'),
     (W, 'lint', 'output logic [54:0]  cl_sh_pcim_awuser', 'output logic [53:0]  cl_sh_pcim_awuser', 'a port narrower than the one of AWS'),
     # the host part
     (C, 'host', 'return 0xFFFFFFFFu;  ', 'return 2;  ', 'an unreadable register looks like "stopped"'),
@@ -64,13 +69,13 @@ FAULTS = [
     (C, 'host', 't.tv_sec += us / 1000000 +', 't.tv_sec +=', 'the whole seconds of a wait lost'),
     (C, 'host', 'c[0] = (uint8_t)(c[0] | bits);', 'c[0] = (uint8_t)bits;', 'the other bits of the command register cleared'),
     (C, 'host', '&& pread(fd, c, 2, PCI_COMMAND) == 2 && (c[0] & bits) == bits;', ';', 'the command register not read back'),
-    (C, 'host', 'if (enable_command_bits(m, pci_dir, &info.spec.map[FPGA_APP_PF], PCI_COMMAND_MEMORY, slot)) return -1;', '', 'memory bit left off'),
+    (C, 'host', 'if (enable_command_bits(m, pci_dir, &info.spec.map[FPGA_APP_PF], PCI_COMMAND_MEMORY, slot)) return -1;', 'if (enable_command_bits(m, pci_dir, &info.spec.map[FPGA_APP_PF], 0, slot)) return -1;', 'memory bit left off'),
     (C, 'host', 'for (int i = 0; i < m->host.n; i++) if (enable_command_bits', 'for (int i = 1; i < m->host.n; i++) if (enable_command_bits', 'bus master left off on the first FPGA'),
     (C, 'host', 'for (int i = 0; i < m->host.n; i++) if (enable_command_bits', 'for (int i = 0; i < m->host.tutte; i++) if (enable_command_bits', 'bus master on where it is not needed'),
     (C, 'host', 'if (info.status == FPGA_STATUS_CLEARED) continue;', '', 'a cleared slot is an error'),
     (C, 'host', 'if (info.status != FPGA_STATUS_LOADED)\n', 'if (info.status == FPGA_STATUS_BUSY)\n', 'only "busy" is an error'),
     (C, 'host', 'if ((r = fpga_mgmt_describe_local_image(slot, &info, 0)) != 0)\n', 'if ((r = fpga_mgmt_describe_local_image(slot, &info, 0)) > 100)\n', 'a slot that cannot be read is skipped'),
-    (C, 'host', '    if (!g->domain && !g->bus && !g->dev && !g->func) break;', '', 'empty slots asked for their state'),
+    (C, 'host', '    if (!g->domain && !g->bus && !g->dev && !g->func) break;', '    if (g->domain == 77) break;', 'empty slots asked for their state'),
     (C, 'host', '|| id == 0xFFFFFFFFu) {', ') {', 'an FPGA that reads all ones is skipped'),
     (C, 'host', '{ fpga_pci_detach(bar); continue; }', 'continue;', 'a BAR handle lost at each AFI without the exchange'),
     (C, 'host', 'if (c->machine_fpgas && present != c->machine_fpgas)', 'if (0)', 'an FPGA gone from the bus goes unsaid'),
@@ -82,10 +87,11 @@ FAULTS = [
     (C, 'host', 'if (pa == 0 || pa % XS_PAGE != 0)', 'if (pa % XS_PAGE != 0)', 'address 0 accepted'),
     (C, 'host', 'if (pa == 0 || pa % XS_PAGE != 0)', 'if (pa == 0)', 'an address in the middle of a page accepted'),
     (C, 'host', '"%s/ring-%d", dir, m->slot[reader]);', '"%s/ring-%d", dir, reader);', 'files named after the place in the list'),
-    (C, 'host', '  prefer_node(m->wanted_node[reader]);\n', '', 'rings on any node'),
-    (C, 'host', 'if (saved) (void)syscall(SYS_set_mempolicy', 'if (0) (void)syscall(SYS_set_mempolicy', 'the memory policy of the program changed for good'),
+    (C, 'host', 'prefer_node(m->wanted_node[reader], &caller);', 'prefer_node(-1, &caller);', 'rings on any node'),
+    (C, 'host', '  put_back(&caller);\n  return r;', '  return r;', 'the memory policy of the program changed for good'),
     (C, 'host', 'MPOL_F_NODE | MPOL_F_ADDR', 'MPOL_F_ADDR', 'the policy of a page read in place of its node'),
-    (C, 'host', '    m->node[reader] = -1;\n', '    ;\n', 'an unknown node looks like a known one'),
+    (C, 'host', '= m->wanted_node[i] = m->node[i] = -1;', '= m->wanted_node[i] = -1;', 'an unknown node looks like a known one'),
+    (C, 'host', '{ put_back(caller); return; }', '{ if (node > 900) put_back(caller); return; }', 'an unknown node gets the node of the FPGA before'),
     (C, 'host', '  m->host.fis[reader] = pa;\n', '  m->host.fis[reader] = m->va[reader];\n', 'a virtual address given to the FPGA'),
     (C, 'host', 'if (m->va[i]) (void)fpga_dma_mem_unmap(&m->va[i], XS_PAGE);', '', 'the rings stay mapped'),
     (C, 'host', 'while (m->attached > 0) fpga_pci_detach', 'if (m->attached > 0) fpga_pci_detach', 'only one BAR given back'),
@@ -143,6 +149,7 @@ def main():
     lines.append(f'{len(jobs) - unseen} faults seen of {len(jobs)}, {time.time() - t0:.0f} s with {a.processes} processes')
     print(lines[-1])
     if not a.numbers:
+        os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
         open(os.path.join(HERE, 'results', 'faults.txt'), 'w').write('\n'.join(lines) + '\n')
     return unseen != 0
 
