@@ -56,7 +56,7 @@ $PY $L/pezzi_lr10.py prepara $SM/dt.fnx $SM/d.pkl $SM/pezzi
 $PY lr10.py $SM/pezzi --o $T/r/lr10sm --proc 1 6:266:0:1 5:320:0:1 5:320:4:1 5:320:8:1 5:420:0:1 6:420:0:1 \
   $(for c in 331:4 400:2 420:4 504:4; do for p in 0 1 2 3 4 5 6 7; do echo $p:$c:1; done; done) \
   $(for c in 266:0 331:4 420:4; do for p in 5 6; do echo $p:$c:2 $p:$c:3; done; done)
-$PY lr10.py $SM/pezzi --o $T/r/lr10sm --proc 1 $(for c in 420:0 400:2; do echo 5:$c:2 5:$c:3; done) $(for c in 331:0 331:2; do for s in 1 2 3; do echo 5:$c:$s; done; done) 5:420:8:1
+$PY lr10.py $SM/pezzi --o $T/r/lr10sm --proc 1 $(for p in 0 1 2 3 4 6 7; do echo $p:331:0:1; done) $(for c in 420:0 400:2; do echo 5:$c:2 5:$c:3; done) $(for c in 331:0 331:2; do for s in 1 2 3; do echo 5:$c:$s; done; done) 5:420:8:1
 $PY minimo.py $SM/pezzi > risultati/minimo-lr10sm.txt
 # 7. conti in due modi
 mkdir -p risultati && cp -r $T/r/* risultati/

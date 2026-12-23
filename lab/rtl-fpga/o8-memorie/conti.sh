@@ -71,10 +71,13 @@ function riga(nome, t,   i, p, A, B, na, nb) {
   for (i = 1; i < q; i += 3) { A = B = na = nb = 0
     for (p = 0; p < 8; p++) { x = w[i] " 0 " p; y = w[i + 1] " " w[i + 2] " " p; if (x in t) { na++; if (t[x] > A) A = t[x] }; if (y in t) { nb++; if (t[y] > B) B = t[y] } }
     if (na == 8 && nb == 8) printf "%s %d %d %d %g %g %.3f %.3f %.3f\n", nome, w[i], w[i + 1], w[i + 2], A, B, A / B, (A / 250 + 2.74) / (B / 250 + 2.74), (A / 250 + 6.38) / (B / 250 + 6.38) } }
-END { q = split("266 331 4 266 400 2 266 420 4 320 504 4 266 320 0", w); riga("seme1", uno); riga("migliore", best)
+END { q = split("266 331 4 266 400 2 266 420 4 320 504 4 266 320 0 266 331 0", w); riga("seme1", uno); riga("migliore", best)
   for (f in m) { for (i = 1; i <= m[f]; i++) for (j = i + 1; j <= m[f]; j++) if (lista[f, j] < lista[f, i]) { x = lista[f, i]; lista[f, i] = lista[f, j]; lista[f, j] = x }
     h = int((m[f] + 1) / 2); mez[f] = (m[f] % 2) ? lista[f, h] : (lista[f, h] + lista[f, h + 1]) / 2 }
   riga("mediana", mez)
+  z = split("266 0 331 4 420 4", g); for (i = 1; i < z; i += 2) { A = B = 0
+    for (p = 0; p < 8; p++) { x = g[i] " " g[i + 1] " " p; if (uno[x] > A) A = uno[x]; if (best[x] > B) B = best[x] }
+    printf "margine seme1 %d %d %.2f %.2f\nmargine migliore %d %d %.2f %.2f\n", g[i], g[i + 1], 250 * 33.22 / A, 250 * 29.58 / A, g[i], g[i + 1], 250 * 33.22 / B, 250 * 29.58 / B }
   for (i = 1; i <= NR; i++) { split(r[i], c, "\t"); x = c[1] " 0 " c[3]
     if (c[2] && ((x, c[4]) in tutti)) printf "costo %d %d %d %d %d %d %+.1f\n", c[3], c[1], c[2], c[4], tutti[x, c[4]], c[5], 100 * (c[5] - tutti[x, c[4]]) / tutti[x, c[4]] } }'
 jq -rs '[(map(.xsend_max) | max), (map(.pipeline_max) | max), (map(.rete_max) | max), (map(.core_oltre_v2) | max)] | "massimi " + (map(tostring) | join(" "))' "$D"/lr10sm/p*.json

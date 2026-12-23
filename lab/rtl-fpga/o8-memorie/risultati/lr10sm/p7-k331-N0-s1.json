@@ -1,0 +1,38 @@
+{
+ "nome": "p7-k331-N0-s1",
+ "N": 0,
+ "k": 331,
+ "seme": 1,
+ "fpga": 7,
+ "F": 1,
+ "NX": 19,
+ "NY": 18,
+ "W": 16384,
+ "vcpl": 2543,
+ "vcpl_fpga": [
+  2543
+ ],
+ "secondi": 105.6,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  287
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 535951,
+ "parole_programma_max": 1863,
+ "lld_lst": 6525,
+ "lld_lst_max": 136,
+ "send": 16234,
+ "xsend_max": 14,
+ "core_usati": 331,
+ "parole_programma_max_mem": 1863,
+ "registri_max": 637,
+ "pipeline_max": 625,
+ "rete_max": 67,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  15089
+ ],
+ "picco_mib": 5478
+}

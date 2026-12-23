@@ -19,7 +19,7 @@ CARICO = {'prudente (800 URAM)': ((0, 266, 80), (2, 400, 120), (4, 420, 126), (8
           'prudente, tetto delle LUT del core di oggi': ((0, 266, 80), (4, 331, 100)),
           'tetto, tetto delle LUT del core di oggi': ((0, 320, 96), (2, 398, 120), (4, 398, 120))}
 
-MACCHINA = ((266, 331, 4), (266, 400, 2), (266, 420, 4), (320, 504, 4), (266, 320, 0))   # lr10 intero: core senza O8, con O8, N
+MACCHINA = ((266, 331, 4), (266, 400, 2), (266, 420, 4), (320, 504, 4), (266, 320, 0), (266, 331, 0))   # lr10 intero: core senza O8, con O8, N
 
 
 def leggi(cartella):
@@ -86,6 +86,7 @@ def macchina(cartella):
     t_x 2,74 e 6,38 µs: la stima di `RISULTATI-LR10.md` §4."""
     v = collections.defaultdict(dict)
     d = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(cartella, 'lr10sm', 'p*.json')))]
+    d = [x for x in d if 'errore' not in x]
     for x in d:
         v[(x['k'], x['N'], x['fpga'])][x['seme']] = x['vcpl']
     for r in open(os.path.join(cartella, '..', 'noti-lr10.tsv')):
@@ -110,6 +111,11 @@ def macchina(cartella):
             if [len(y) for y in x] == [8, 8]:
                 a, b = map(max, x)
                 print(nome, k0, k1, N, f'{a:g} {b:g}', ' '.join(f'{(a + F_MHZ * t) / (b + F_MHZ * t):.3f}' for t in (0, 2.74, 6.38)))
+    print('## lr10 senza stato morto: margine sul traguardo, f (35,96 us - t_x) / VCPL: scelta core N, t_x 2.74 e 6.38 µs')
+    for nome, scegli in (('seme1', lambda y: y.get(1)), ('migliore', lambda y: min(y.values()))):
+        for k, N in ((266, 0), (331, 4), (420, 4)):
+            b = max(scegli(v[(k, N, p)]) for p in range(8))
+            print('margine', nome, k, N, ' '.join(f'{F_MHZ * (35.96 - t) / b:.2f}' for t in (2.74, 6.38)))
     print('## lr10 senza stato morto: massimi: XSEND in un core, registri pipeline, rete, core oltre 1.792/256')
     if d:
         print('massimi', *(max(x[n] for x in d) for n in ('xsend_max', 'pipeline_max', 'rete_max', 'core_oltre_v2')))
