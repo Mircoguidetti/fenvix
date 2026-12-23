@@ -9,6 +9,7 @@ NOMI = [(f"i{w}{s}", w) for w in LARG for s in "us"]
 DUE = ["+", "-", "*", "&", "|", "^", "~^", "/", "%", "<", "<=", ">", ">=", "==", "!=", "===", "&&", "||"]
 
 
+STOPS = [True]   # False: leave out ==?, inside and $clog2 of a variable, where the converter always stops
 CON_STRUCT = [False]   # il convertitore si ferma su un campo di struct: solo un modulo su 12 li usa
 
 
@@ -50,7 +51,7 @@ def e(r, p=0):
     if k < .94:   # 2 ** x: con un'altra base il convertitore si ferma
         return f"({r.choice(['2', "4'd2", "7'd2", "3'sd2", "12'd2"])} ** {r.choice([foglia(r), b, str(r.randint(0, 9)), f"{r.randint(3, 9)}'d{r.randint(0, 7)}"])})"
     if k < .95:
-        return r.choice([f"({a} inside {{{b}, {costante(r)}, [{r.randint(0, 5)}:{r.randint(6, 20)}]}})", f"({a} ==? {b})", f"({a} !=? {b})", f"$countones({a})", f"$onehot0({a})", f"$clog2({a})"])
+        return r.choice([f"$countones({a})", f"$onehot0({a})", f"({a} !== {b})"] if not STOPS[0] else [f"({a} inside {{{b}, {costante(r)}, [{r.randint(0, 5)}:{r.randint(6, 20)}]}})", f"({a} ==? {b})", f"({a} !=? {b})", f"$countones({a})", f"$onehot0({a})", f"$clog2({a})"])
     if k < .975:
         return f"{{{foglia_larga(r)}, {foglia_larga(r)}}}" if r.random() < .6 else f"{{{r.randint(2, 3)}{{{foglia_larga(r)}}}}}"
     return f"{r.choice(['fs', 'fu', 'fm'])}({a}, {b})"
@@ -61,8 +62,9 @@ def foglia_larga(r):
     return r.choice([r.choice(NOMI)[0], r.choice(NOMI)[0], f"{r.randint(2, 9)}'({e(r, 3)})", "s.b" if CON_STRUCT[0] else "i4s", "PS"])
 
 
-def modulo(nome, r, n):
+def modulo(nome, r, n, stops=True):
     CON_STRUCT[0] = r.random() < 1 / 12
+    STOPS[0] = stops or CON_STRUCT[0]
     porte = ["input clk"] + [f"input {'signed ' if s == 's' else ''}[{w - 1}:0] i{w}{s}" for w in LARG for s in "us"]
     dich = ["  typedef struct packed {logic signed [2:0] a; logic [4:0] b;} st;",
             "  localparam signed [3:0] PS = -3; localparam [4:0] PU = 21; localparam PI = -7;",

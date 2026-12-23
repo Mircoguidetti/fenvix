@@ -168,3 +168,15 @@ expressions	expressions/two_extensions_same_start.sv	two_extensions_same_start	-
 expressions	expressions/compare_minus_one.sv	compare_minus_one	-	clk=2		passa
 expressions	expressions/divide_by_itself.sv	divide_by_itself	-	clk=2		passa
 expressions	expressions/neutral_operations.sv	neutral_operations	-	clk=2		passa
+expressions	expressions/x_constants.sv	x_constants	-	clk=2		passa
+expressions	expressions/x_select.sv	x_select	-	clk=2		passa
+expressions	expressions/x_compare.sv	x_compare	-	clk=2		passa
+expressions	expressions/untyped_one.sv	untyped_one	-	clk=2		passa
+expressions	expressions/untyped_one_width.sv	untyped_one_width	-	clk=2		passa
+expressions	expressions/cast_constants.sv	cast_constants	-	clk=2		passa
+expressions	expressions/constant_extensions.sv	constant_extensions	-	clk=2		passa
+expressions	expressions/x_mixed.sv	x_mixed	-	clk=2		fermato
+expressions	expressions/x_inside_cast.sv	x_inside_cast	-	clk=2		fermato
+expressions	expressions/x_less_than.sv	x_less_than	-	clk=2		fermato
+expressions	expressions/untyped_override.sv	untyped_override	-	clk=2		fermato
+expressions	expressions/x_case_equal.sv	x_case_equal	-	clk=2		passa

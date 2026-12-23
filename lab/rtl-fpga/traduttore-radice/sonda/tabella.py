@@ -3,6 +3,7 @@
 2. blocchi always @(*) che Verilator ha tolto (nessuna variabile letta): si tolgono, copia per copia del modulo."""
 import glob, json, os, random, re, shutil, subprocess, sys, tempfile
 from radice import Errore, esegui, S, CB
+import four_state
 
 LOC = re.compile(r'^(#loc\d+) = loc\("(?:[^"\\]|\\.)*":(\d+):(\d+)(?: to (?:(\d+))?:(\d+))?\)$')
 RIGA = re.compile(r'^\s*(?:(%\S+)(?::\d+)? = )?([\w.]+)\s?(.*?)(?: loc\((#loc\d+)\))?$')
@@ -27,6 +28,20 @@ def alberi(T, top):
 
 def pos(n):
     m = re.match(r"\w+,(\d+):(\d+)", n.get("loc", "")); return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+
+
+LITERAL = re.compile(r"[A-Za-z_][\w$]*(?:(?:::|\.)[A-Za-z_][\w$]*)*|(?:\d[\d_]*\s*)?'\s*[sS]?[bodhBODH]\s*[\w?]+|'[01xzXZ]|\d[\d_]*")
+# operations on integers that Verilator folds when every operand is a constant
+FOLDS = {"moore." + x for x in "not neg and or xor reduce_or reduce_and reduce_xor bool_cast add sub mul divu divs modu mods powu pows shl shr ashr eq ne case_eq case_ne wildcard_eq "
+         "wildcard_ne ult ule ugt uge slt sle sgt sge concat replicate extract trunc int_to_logic logic_to_int".split()}
+
+
+def const_bits(n, w):
+    """bits of a Verilator CONST node of w bits: 5'h19, 8'bx1 (zeros in front are left out), '1; None if it is not a plain integer"""
+    m = re.fullmatch(r"(?:(\d+)|\?(\d+)\?)?'?(s?)(?:h([0-9a-fA-F]+)|b([01xz]+)|([01xz]))", n.get("name", ""))
+    if not m or not w: return None
+    if m.group(4): return four_state.bits(int(m.group(4), 16), w)
+    b = (m.group(5) or m.group(6)).upper(); return "0" * (w - len(b)) + b if len(b) <= w else None
 
 
 def same_variable(n):
@@ -56,7 +71,7 @@ def leggi(albero):
                 if q.get("type") == "CONST": x["type"] = "CONST"; x["name"] = q["name"]; x["dtypep"] = q["dtypep"]
     mod = {}
     for m in albero["modulesp"]:
-        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "div": {}, "orig": m.get("origName")}
+        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "div": {}, "con": {}, "orig": m.get("origName")}
         def v(n, p):
             if isinstance(n, list):
                 for x in n: v(x, p)
@@ -68,6 +83,7 @@ def leggi(albero):
             if t == "ALWAYS" and n.get("keyword") != "cont_assign": r["alw"].setdefault(pos(n), []).append(p); r["parola"][pos(n)] = n.get("keyword")
             t = t or ""
             if t in ("EXTEND", "EXTENDS"): r["est"].setdefault(pos(n), []).append((t, n["lhsp"][0], n))
+            if t == "CONST": r["con"].setdefault(pos(n), []).append(n)
             if t in ("DIV", "DIVS"): r["div"].setdefault(pos(n), []).append(same_variable(n))
             if t.startswith("POW"): r["pot"].setdefault(pos(n), []).append(n["rhsp"][0])
             if t == "CELL": r["ist"].setdefault(pos(n), []).append(ad.get(n.get("modp"), {}).get("name"))
@@ -581,7 +597,7 @@ def applica_(mlir, T, top, info):
                 else: raise Errore(f"istanza alla riga {p[0]}: {len(xs)} copie per circt e {len(ys)} per Verilator")
             coda += zip(xs, ys)
     out, corr, defs, visti = [], None, {}, {}
-    posti, dubbie, viste, costanti, costanti_larghe = Posti(testo, loc), [], set(), {}, {}
+    posti, dubbie, viste, costanti, costanti_larghe, cval, cyield = Posti(testo, loc), [], set(), {}, {}, {}, {}   # cval: value of every constant expression
     def estensione(punti, wf, wt):
         """che cosa fa Verilator (EXTEND o EXTENDS) al primo punto dove allarga un valore di wf bit, in tutte le copie del modulo"""
         ms = coppie.get(corr) if corr else None
@@ -590,6 +606,22 @@ def applica_(mlir, T, top, info):
             per = [[z for z in g if tw(z[2])[0] == wt] or g for g in per]
             if per and all(per): viste.update(id(x) for g in per for _, _, x in g); return {t for g in per for t, _, _ in g}
         return set()
+    def verilator_const(points, width):
+        """value of the constant that Verilator has at one of these points with this width, the same in every copy of the module; or None"""
+        ms = coppie.get(corr) if corr else None
+        for q_ in points:
+            found = set()
+            for mm in ms or mw:
+                if mm not in mw: continue
+                here = set()
+                for t, f, x in mw[mm]["est"].get(q_, []):
+                    if tw(x)[0] == width and f.get("type") == "CONST":
+                        b = const_bits(f, tw(f)[0]); here.add(b and ((b[0] if t == "EXTENDS" else "0") * (width - len(b)) + b, len(b))); viste.add(id(x))
+                for n in mw[mm]["con"].get(q_, []):
+                    if tw(n)[0] == width: b = const_bits(n, width); here.add(b and (b, width))
+                if ms or here: found |= here or {None}
+            if len(found) == 1 and None not in found: return found.pop()
+        return None
     n_idx = n_alw = n_est = n_mem = n_scr = n_sal = n_pot = 0; scritte = set(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); curate = set(); salta = None; k = 0
     def nodi(tab, p):
         """nodi di Verilator alla posizione, uno per copia di generate; tutte le copie di modulo devono dire lo stesso"""
@@ -602,7 +634,7 @@ def applica_(mlir, T, top, info):
             if re.match(re.escape(salta) + r"\}", l): salta = None
             continue
         m = re.match(r"\s*(?:moore\.module (?:private )?@(\S+?)\(|(func\.func))", l)
-        if m: corr = m.group(1).strip('"') if m.group(1) else None; defs, visti = {}, {}; costanti, costanti_larghe = {}, {}; guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); out.append(l); continue
+        if m: corr = m.group(1).strip('"') if m.group(1) else None; defs, visti = {}, {}; costanti, costanti_larghe = {}, {}; cval.clear(); cyield.clear(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); out.append(l); continue
         m = re.match(r"(\s*)moore\.procedure always_comb \{$", l)
         if m:
             ind = m.group(1); j = next(q for q in range(k, len(righe)) if righe[q].startswith(ind + "}")); lo = re.search(r"loc\((#loc\d+)\)$", righe[j])
@@ -632,15 +664,20 @@ def applica_(mlir, T, top, info):
             if pila:
                 c_ = pila.pop(); q = re.search(r"\} loc\((#loc\d+)\)$", l)
                 if c_ and q and c_[0] in defs: defs[c_[0]] = defs[c_[0]][:2] + (q.group(1),)
+                if c_ and c_[0] in cyield:
+                    co, ys = cyield.pop(c_[0])   # constant condition, or the same constant on both sides
+                    if len(ys) == 2 and co and co in "01" and ys[co == "0"]: cval[c_[0]] = ys[co == "0"]
+                    elif len(ys) == 2 and ys[0] and ys[0] == ys[1]: cval[c_[0]] = ys[0]
         elif l.rstrip().endswith("{") and not meta: pila.append((m.group(1), len(out) + 1, None) if m and m.group(2) == "moore.conditional" else None)
         q = re.match(r"\s*moore\.yield (%[\w.$]+) : ", l)
         if q and pila and pila[-1]:
             rami[pila[-1][0]].append(Conti("", "", [], defs, rami, tw, curate, (0, 0), sicure).speciali(q.group(1)))   # adesso: i nomi dentro i rami si ripetono
-            pila[-1] = pila[-1][:2] + (q.group(1),)
+            pila[-1] = pila[-1][:2] + (q.group(1),); cyield.setdefault(pila[-1][0], (None, []))[1].append(cval.get(q.group(1)))
         if m and m.group(1):   # nome nuovo: processi e rami diversi usano gli stessi nomi
             for t_ in (guardie, rami, corpi): t_.pop(m.group(1), None)
             sicure.discard(m.group(1))
-            if m.group(2) == "moore.conditional": rami[m.group(1)] = []; corpi[m.group(1)] = []
+            if m.group(2) == "moore.conditional":
+                rami[m.group(1)] = []; corpi[m.group(1)] = []; cyield[m.group(1)] = (cval.get(re.match(r"%[\w.$]+", m.group(3)).group(0)), [])
         usa = [x for x in dict.fromkeys(re.findall(r"%[\w.$]+", l)) if x in guardie] if guardie else []
         if usa:
             o = m.group(2) if m else ""; L_ = f" loc({m.group(4)})" if m and m.group(4) else ""; g_ = guardie[usa[0]]
@@ -665,22 +702,65 @@ def applica_(mlir, T, top, info):
             else: raise Errore(f"scrittura con indice variabile non capita: {l.strip()[:120]}")
         if not m or not m.group(1): out.append(l); continue
         r, op, resto, lo = m.groups(); defs[r] = (op, resto, lo)
+        cval.pop(r, None)
+        if op in FOLDS:
+            cs = [cval.get(x) for x in re.findall(r"%[\w.$]+", resto.split(" : ")[0])]; d_, w_ = tipo_ris(op, resto); z = None
+            if all(cs):
+                try: z = four_state.fold(op, cs, resto, w_)
+                except four_state.Unknown: raise Errore(f"constant with X in {op[6:]} at line {loc.get(lo, '?')[0]}: the value is not defined") from None
+            elif any(cs): z = four_state.absorbs(op, cs, w_)
+            if z: cval[r] = z
+            if any(c and four_state.has_x(c) for c in cs) or z and four_state.has_x(z):
+                if z: defs[r] = (op, resto, lo); sicure.add(r); out.append(f"{r} = moore.constant {four_state.show(z, d_)}" + (f" loc({lo})" if lo else "")); continue
+                if op in four_state.MIXED or op in ("moore.eq", "moore.ne") and any(defs.get(x, ("",))[0] == "moore.zext" for x in re.findall(r"%[\w.$]+", resto.split(" : ")[0])): raise Errore(f"constant with X inside an expression with variables at line {loc.get(lo, '?')[0]}: the value is not defined")
         if op == "moore.constant":
+            L = loc.get(lo); vb = None; cb = four_state.parse(resto)
+            if L and cb and cb[0] and L[0] == L[2] and LITERAL.fullmatch(testo[L[0] - 1][L[1] - 1:L[3] - 1]):
+                # a literal or a parameter name on its own: take the value from Verilator's tree. circt widens with the wrong sign
+                # and gives 32 bits to `localparam P = '1`, which for Verilator is one bit
+                vb = verilator_const([L[:2]], len(cb[0]))
+                if len(cb[0]) > 1 and re.match(r"[A-Za-z_]", testo[L[0] - 1][L[1] - 1]) and any(re.fullmatch(r"'[01xz]", n.get("name", "")) for mm in mw for n in mw[mm]["con"].get(L[:2], [])):
+                    raise Errore(f"parameter at line {L[0]} column {L[1]}: its value has no width ('0 or '1), Verilator gives it 1 bit and circt-verilog 32")
+            if vb and any(x != y and x in "01" and y in "01" for x, y in zip(vb[0][-vb[1]:], cb[0][-vb[1]:])): vb = None   # not the same constant: 3'(5'sha) - b
+            if vb:
+                vb = vb[0]
+                if vb != cb[0]: l = re.sub(r"moore\.constant .*? : [li]\d+", lambda _: "moore.constant " + four_state.show(vb, cb[1]), l, count=1); defs[r] = (op, four_state.show(vb, cb[1]), lo); n_est += 1
+                w_ = len(vb); cval[r] = vb
+                if lo not in costanti_larghe or costanti_larghe[lo][1] <= w_: costanti_larghe[lo] = (r, w_)
+                if four_state.has_x(vb): costanti.pop(lo, None); costanti["x"] = (lo, vb)
+                else: costanti[lo] = (int(vb, 2), w_, int(vb, 2)); costanti["ultima"] = (lo, costanti[lo])
+                out.append(l); continue
+            u = costanti.get("x"); I = loc.get(u[0]) if u else None
+            if L and I and L[:2] <= I[:2] and I[2:4] <= L[2:4] and I != L and cb and not four_state.has_x(cb[0]): raise Errore(f"constant with X inside a cast at line {L[0]} column {L[1]}: the value is not defined")   # int'(4'bx)
             # una costante allargata circt la scrive due volte nello stesso punto: prima stretta, poi gia' allargata (sempre con il segno, se ce l'ha)
             q = re.match(r"(-?\d+) : [li](\d+)", resto)
-            if not q: costanti.pop(lo, None); out.append(l); continue   # con cifre x o z
+            if not q:   # with x or z digits
+                z = four_state.parse(resto); prima = costanti.pop(lo, None); u = costanti.get("x")
+                if not z: out.append(l); continue
+                if u and u[0] == lo and lo in loc and len(u[1]) < len(z[0]) and u[1][0] != "0" and z[0] == u[1][0] * (len(z[0]) - len(u[1])) + u[1]:
+                    # already widened by circt with its sign. Verilator fills with zeros when the top digit is x or z (V3Width.cpp:9556)
+                    voti = {"EXTEND"} if u[1][0] in "XZ" else estensione([(posti.inizio(loc[lo][:2]), None)], len(u[1]), len(z[0]))
+                    if len(voti) != 1: raise Errore(f"constant with X at line {loc[lo][0]} column {loc[lo][1]}: its extension was not found in Verilator's tree")
+                    if voti == {"EXTEND"}: z = ("0" * (len(z[0]) - len(u[1])) + u[1], z[1]); l = re.sub(r"moore\.constant .*? : [li]\d+", "moore.constant " + four_state.show(*z), l, count=1); n_est += 1
+                cval[r] = z[0]; costanti["x"] = (lo, z[0]); out.append(l); continue
             v_, w_ = map(int, q.groups())
-            if lo not in costanti_larghe or costanti_larghe[lo][1] <= w_: costanti_larghe[lo] = (r, w_); prima = costanti.get(lo); costanti[lo] = (v_, w_, v_)
+            if lo not in costanti_larghe or costanti_larghe[lo][1] <= w_: costanti_larghe[lo] = (r, w_)
+            prima = costanti.get(lo); dentro_ = []
+            if lo in loc and not (prima and prima[1] <= w_ and stessa(*prima[1:], v_, w_)):
+                # shortint'('1), signed'(1'sd1): circt prints the operand inside the cast, then the widened value at the cast itself
+                u = costanti.get("ultima"); a_, b_ = loc[lo], loc.get(u[0]) if u else None
+                if b_ and a_[:2] <= b_[:2] and b_[2:4] <= a_[2:4] and a_ != b_ and u[1][1] < w_ and stessa(*u[1][1:], v_, w_): prima = u[1]; dentro_ = [(posti.inizio(b_[:2]), None)]
+            costanti[lo] = (v_, w_, v_)
             if prima and prima[1] <= w_ and lo in loc and stessa(*prima[1:], v_, w_):   # stesso numero nello stesso punto: e' la stessa costante
                 v0, w0 = prima[0] % (1 << prima[1]), prima[1]; v1 = v0
                 if v0 >> (w0 - 1) and w0 < w_:
-                    voti = estensione([(posti.inizio(loc[lo][:2]), None)], w0, w_)
+                    voti = estensione([(posti.inizio(loc[lo][:2]), None), *dentro_], w0, w_)
                     if len(voti) == 1: v1 = v0 if voti == {"EXTEND"} else (v0 - (1 << w0)) % (1 << w_)
                     else: v1 = v_ % (1 << w_); dubbie.append(("moore.sext", loc[lo], w0, coppie.get(corr) if corr else None)); l += f" // dubbia {len(dubbie) - 1}"
                 if v1 != v_ % (1 << w_):
                     v1 = v1 - (1 << w_) if v1 >> (w_ - 1) else v1; l = re.sub(r"moore\.constant -?\d+", f"moore.constant {v1}", l, count=1); defs[r] = (op, re.sub(r"^-?\d+", str(v1), resto), lo); n_est += 1
                 costanti[lo] = (v1, w_, v_)
-            out.append(l); continue
+            costanti["ultima"] = (lo, costanti[lo]); cval[r] = four_state.bits(costanti[lo][0], w_); out.append(l); continue
         if op in ("moore.divu", "moore.divs"):
             # x / x: Verilator always writes 1 (V3Const.cpp:4512), even for x = 0, where the standard says X
             u = posti.di(r, defs); ms = coppie.get(corr) if corr else None
@@ -714,6 +794,10 @@ def applica_(mlir, T, top, info):
             if len(voti) == 1:
                 giusto = "moore.zext" if voti == {"EXTEND"} else "moore.sext"; sicure.add(r)
                 if giusto != op: l = l.replace(op, giusto, 1); n_est += 1; defs[r] = (giusto, resto, lo)
+                if cval.get(y):
+                    cval[r] = four_state.fold(giusto, [cval[y]], resto, wt)
+                    if four_state.has_x(cval[y]): l = f"{r} = moore.constant {four_state.show(cval[r], tipo_ris(op, resto)[0])}" + (f" loc({lo})" if lo else "")
+            elif four_state.has_x(cval.get(y, "0")): raise Errore(f"constant with X at line {L0[0] if L0 else '?'}: its extension was not found in Verilator's tree")
             else: dubbie.append((op, L0, wf, coppie.get(corr) if corr else None)); l += f" // dubbia {len(dubbie) - 1}"
             out.append(l); continue
         if op not in ("moore.dyn_extract", "moore.dyn_extract_ref"): out.append(l); continue
