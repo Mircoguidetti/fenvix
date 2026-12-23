@@ -87,4 +87,16 @@ def pipeline(ir0, zeri=True):
     t = passi(t, P2)
     if zeri: t, _ = metti_preset(t)
     return passi(t, P3, False)
-def ir0(testo_file, top): return esegui([CB + "circt-verilog", "--ir-llhd", *GEN, f"--top={top}", testo_file])
+TAGLIA = re.compile(r"(?m)^\s*(%\S+) = moore\.(dyn_extract|dyn_extract_ref) (%\S+) from (%\S+) : ((?:ref)?<?)([li])(\d+)(>?), ([li])(\d+) -> (\S+)(.*)$")
+def taglia_indici(t):
+    """Modifica 3: l'indice di una lettura o scrittura variabile su un vettore si taglia ai bit che servono, come Verilator."""
+    n = [0]
+    def f(m):
+        r, op, v, i, a, tv, w, c, ti, wi, es, resto = m.groups(); k = max(1, (int(w) - 1).bit_length())
+        if int(wi) <= k: return m.group(0)
+        n[0] += 1; p = f"%taglio{n[0]}"
+        return f"{p} = moore.extract {i} from 0 : {ti}{wi} -> {ti}{k}{resto}\n{r} = moore.{op} {v} from {p} : {a}{tv}{w}{c}, {ti}{k} -> {es}{resto}"
+    return TAGLIA.sub(f, t)
+def ir0(testo_file, top):
+    a = esegui([CB + "circt-verilog", "--ir-moore", "--mlir-print-debuginfo", f"--top={top}", testo_file])
+    return esegui([CB + "circt-verilog", "--format=mlir", "--ir-llhd", *GEN], taglia_indici(a))

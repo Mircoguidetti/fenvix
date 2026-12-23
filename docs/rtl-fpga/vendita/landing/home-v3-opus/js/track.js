@@ -4,7 +4,7 @@ import { createChip } from './chip.js';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = matchMedia('(max-width: 900px)');
-const stage = $('stage'), canvas = $('chip'), tags = $('tags'), cyc = $('cyc'), cycN = cyc.querySelector('b');
+const stage = $('stage'), canvas = $('chip'), tags = $('tags'), cyc = $('cyc'), wires = $('hlines'), cycN = cyc.querySelector('b');
 const acts = [...document.querySelectorAll('[data-act]')];
 
 let chip = null;
@@ -17,10 +17,9 @@ if (chip) {
     line = innerHeight * (phone.matches ? .74 : .5);
     marks = acts.map((el, i) => {
       const r = el.getBoundingClientRect(), top = r.top + scrollY;
-      if (i === 0) return phone.matches ? 0 : line;
+      if (i === 0) return line;   // the page opens on act 0, at every size
       return phone.matches ? top + Math.min(r.height, innerHeight * .4) / 2 : top + r.height / 2;
     });
-    if (phone.matches) marks[0] = Math.min(line, marks[1] - innerHeight * .5);
   };
   // each caption holds its act for a while, the change happens between two captions
   const target = () => {
@@ -43,10 +42,10 @@ if (chip) {
     }
   };
 
-  const clock = window.fenvixClock ?? performance;
   const paint = time => {
     chip.draw(p, time);
     placeTags();
+    wires.style.opacity = phone.matches ? Math.max(0, 1 - p * 2) : 1;   // they belong to the hero only
     const running = p > 3.45;
     cyc.classList.toggle('show', running);
     if (running && !reduce) cycN.textContent = (48213907 + Math.floor(time * 8200)).toLocaleString('en-US');
@@ -58,7 +57,7 @@ if (chip) {
     then = now;
     p += (goal - p) * ease; if (Math.abs(goal - p) < .0008) p = goal;
     mx += (tx - mx) * ease * .4; my += (ty - my) * ease * .4; chip.pointer(mx, my);
-    paint(clock.now() / 1000);
+    paint(now / 1000);
     raf = requestAnimationFrame(loop);
   };
   const still = force => { if (lost) return; const q = Math.round(target()); if (q === p && force !== true) return; p = q; chip.pointer(0, 0); paint(3.1); };
@@ -77,7 +76,7 @@ if (chip) {
       addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   }
   // three.js rebuilds its state by itself after a restore: hide the scene meanwhile, then start again
-  canvas.addEventListener('webglcontextlost', () => { lost = true; stage.classList.remove('on'); tags.classList.remove('show'); cyc.classList.remove('show'); });
+  canvas.addEventListener('webglcontextlost', () => { lost = true; stage.classList.remove('on'); tags.classList.remove('show'); cyc.classList.remove('show'); wires.style.opacity = 1; });
   canvas.addEventListener('webglcontextrestored', () => setTimeout(() => {
     lost = false; stage.classList.add('on');
     if (reduce) still(true); else { if (on && !raf) raf = requestAnimationFrame(loop); }
