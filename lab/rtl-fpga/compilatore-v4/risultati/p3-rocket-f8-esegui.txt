@@ -1,0 +1,2 @@
+letti programma e chip: 1 s; VCPL 1731, F 8, core 192
+UGUALE all'interprete a ogni ciclo: {'cicli': 12000, 'registri': 719, 'registri_cambiati': 260, 'memorie': 41, 'memorie_cambiate': 17, 'anticipati': 29, 'vcycle_al_secondo': 413.8}; 39 s
