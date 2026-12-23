@@ -18,16 +18,16 @@ for v in TETTO_MIN AVVIO_MIN LIMITE_MIN; do grep -qE "^$v=[0-9]+$" $TT || { echo
 . $TT; rm -f $TT; MAI=$((AVVIO_MIN+5)); OLTRE=$((AVVIO_MIN+TETTO_MIN))
 # cartella e macchina dell'ultimo lancia.sh che ha acceso una macchina (istanza.txt)
 for i in 1 2 3; do
-  L=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].[LaunchTime,InstanceId]' --output text) && break
+  L=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].[LaunchTime,InstanceId,State.Name]' --output text) && break
   L=errore; sleep ${FNX_ATTESA_S:-30}; done
 [ "$L" = errore ] && { echo "== ELENCO DELLE MACCHINE NON LETTO (errore di AWS): non tocco niente. Rilancia questo comando fra 10 minuti:"
   echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; }
-IDS=$(sort <<<"$L" | awk '$2 ~ /^i-/{x = $2} END {print x}')
+IDS=$(sort <<<"$L" | awk '$2 ~ /^i-/{x = $2; if ($3 !~ /^(terminated|shutting-down)$/) on = $2} END {print on ? on : x}')   # one that is still on comes first
 if [ -n "$IDS" ]; then F=$(grep -lxF "$IDS" $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
   [ -n "$F" ] || { F=$HOME/fnx-v4-raccolta-$IDS/istanza.txt; mkdir -p ${F%/*}; echo "$IDS" > $F; }
 else F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1); fi
 if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
-[ -n "$IDS" ] || echo "== AWS non elenca nessuna macchina di questa corsa e qui non c'è la sua cartella. Se il lancio è stato fatto da un'altra regione di CloudShell, si rilancia questo comando da lì. Non si rilancia la sintesi."
+[ -n "$IDS" ] || echo "== AWS non elenca nessuna macchina di questa corsa e qui non c'è la sua cartella. Se il lancio è stato fatto da un'altra regione di CloudShell, si rilancia questo comando da lì. Se il lancio non ha mai scritto \"macchina: i-…\", non è partito niente e si può rifare; se no, non si rilancia la sintesi."
 echo "cartella: $W  macchine: ${IDS:-nessuna}"
 # stato della macchina; una macchina terminata da più di un'ora AWS non la conosce più (InvalidInstanceID.NotFound):
 # vale come terminata, così l'allarme si cancella e non si chiede di rilanciare per sempre
@@ -111,7 +111,7 @@ for ID in $IDS; do
   VECCHIA=no; [ $LETTA = no ] && [ -s $W/console-$ID.txt ] && ! grep -qF 'FNX|FINE|' $W/console-$ID.txt && VECCHIA=si
   [ $VECCHIA = si ] && echo "ATTENZIONE: AWS non dà più la console: sotto ci sono solo le righe salvate da un raccogli.sh di prima ($(date -u -r $W/console-$ID.txt '+%d/%m %H:%M UTC')), quando la corsa era a metà; le righe della corsa dopo quell'ora sono perse"
   if [ -s $W/console-$ID.txt ]; then righe $ID   # tutte: le ultime sono i risultati
-  else echo "console non disponibile: la macchina era già cancellata e AWS non dà più la console, le righe della corsa sono perse"; fi
+  else echo "console non disponibile: la macchina era già cancellata e AWS non dà più la console, le righe della corsa sono perse. Se sono già state raccolte da un'altra regione di CloudShell, il file righe-$ID.txt è lì. Non si rilancia la sintesi"; fi
   # riga di controllo: la macchina scrive in FNX|FINE quante righe FNX ha emesso; se ne mancano, la console è troncata
   ATTESE=$(grep -a 'FNX|FINE|' $W/console-$ID.txt 2>/dev/null | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p' | tail -1)
   VISTE=$(righe $ID | wc -l)

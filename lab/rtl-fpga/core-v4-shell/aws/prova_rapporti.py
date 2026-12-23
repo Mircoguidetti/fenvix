@@ -125,9 +125,9 @@ set LIMITE 500
 rename concat concat_vero
 proc concat {args} { foreach a $args { if {[llength $a] > 500 && $::LIMITE != 0} { error "\[Common 17-736\] raccolta di [llength $a] oggetti" } }; return [concat_vero {*}$args] }
 proc get_pblocks {args} { return pblock_CL }
-proc get_clocks {args} { return clk_main_a0 }
+proc get_clocks {args} { if {$::GUASTO eq {clock}} { error finto }; if {$::GUASTO eq {no clock}} { return {} }; return clk_main_a0 }
 proc report_utilization {args} { set fd [open [lindex $args end] w]; puts $fd "| finto |"; close $fd }
-proc report_timing_summary {args} { set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
+proc report_timing_summary {args} { if {$::GUASTO eq {tempi}} { error finto }; set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
 proc get_cells {args} { global REF
   if {[lsearch $args -quiet] >= 0} { error "get_cells con -quiet: un errore non si vedrebbe" }
   set tipi {}; foreach x [split [string map {|| @} [lindex $args [expr {[lsearch $args -filter] + 1}]]] @] { lappend tipi [lindex $x 2] }
@@ -326,6 +326,13 @@ def main():
     righe = corri(cell, percorsi, guasto=primo.replace('[', '\\[').replace(']', '\\]'))
     assert sum('rapporti_errore' in x for x in righe) == 2, [x for x in righe if 'errore' in x]
     assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=2') and ended(righe) == 'unreadable'
+    # an error in a report that the rule does not use is said and does not count; without the clock the first way is missing, and that counts
+    for broken, reads in (('tempi', None), ('clock', 'unreadable'), ('no clock', 'unreadable')):
+        righe = corri(cell, percorsi, guasto=broken)
+        assert any('rapporti_errore' in x or 'clock assente' in x for x in righe) and ended(righe) == reads, broken
+    ring = next(n for n in cell if pezzo[n] == 'anello')
+    righe = corri(cell, percorsi, guasto=ring.replace('[', '\\[').replace(']', '\\]'))
+    assert any('rapporti_errore|prova ' in x for x in righe) and righe[-2].endswith('errori=0|post_route: collegato tutto') and ended(righe) is None, righe[-4:]
     # registro sconosciuto: conta come solo v4 e si dice il nome
     n = PREF + 'u_m/u_m4/u_nuovo/x_reg[0]'
     p2, per2 = {**pezzo, n: 'altro'}, percorsi + [(per['banco'][0] + '/C', n + '/D', -9.0), (n + '/C', per['banco'][1] + '/D', -8.5)]

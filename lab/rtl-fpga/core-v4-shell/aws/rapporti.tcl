@@ -152,7 +152,7 @@ proc cerca {cl etichetta da a} {
       set sl [get_property SLACK $p]; set req [get_property REQUIREMENT $p]
       if {$sl ne ""} { tieni PEZZI_P $cl $sl $req; tieni PEGGIO $cl $sl $req }
     }
-  } e]} { errore "$cl $etichetta" $e }
+  } e]} { if {$cl eq "prova"} { avviso "$cl $etichetta" $e } else { errore "$cl $etichetta" $e } }
 }
 # una lista sola con le celle di quei pezzi (niente concat: vedi il limite delle raccolte)
 proc unisci {args} { global CELLE; set r {}; foreach p $args { if {[info exists CELLE($p)]} { foreach c $CELLE($p) { lappend r $c } } }; return $r }
@@ -254,11 +254,11 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
   set c {}
   if {[catch {
     set c [get_clocks -quiet clk_main_a0]
-    if {![llength $c]} { puts "FNX|percorso|clk_main_a0|clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" } else {
+    if {![llength $c]} { incr sbagli; puts "FNX|percorso|clk_main_a0|clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" } else {
       set pm [get_timing_paths -max_paths 1 -nworst 1 -setup -to $c]
       if {[llength $pm]} { riga_percorso clk_main_a0 $pm }
     }
-  } e]} { avviso clk_main_a0 $e }
+  } e]} { errore clk_main_a0 $e }
   if {[llength $c]} {
     if {[catch {generale $c} e]} { errore generale $e }
     if {[catch {regola {dai 20.000 arrivi peggiori}} e]} { errore regola $e }

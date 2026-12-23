@@ -89,16 +89,16 @@ CAMBI = {
         # the last machine that AWS knows wins over the folders, which may be of an older run or of another region; its name is saved, for when AWS forgets it.
         # If AWS does not answer, nothing is chosen
         (Tra('F=$(ls -t $HOME/fnx-v4-*/istanza.txt', 'echo "cartella: $W'), r'''for i in 1 2 3; do
-  L=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].[LaunchTime,InstanceId]' --output text) && break
+  L=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].[LaunchTime,InstanceId,State.Name]' --output text) && break
   L=errore; sleep ${FNX_ATTESA_S:-30}; done
 [ "$L" = errore ] && { echo "== ELENCO DELLE MACCHINE NON LETTO (errore di AWS): non tocco niente. Rilancia questo comando fra 10 minuti:"
   echo "''' + COLLECT + r'''"; exit 1; }
-IDS=$(sort <<<"$L" | awk '$2 ~ /^i-/{x = $2} END {print x}')
+IDS=$(sort <<<"$L" | awk '$2 ~ /^i-/{x = $2; if ($3 !~ /^(terminated|shutting-down)$/) on = $2} END {print on ? on : x}')   # one that is still on comes first
 if [ -n "$IDS" ]; then F=$(grep -lxF "$IDS" $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
   [ -n "$F" ] || { F=$HOME/fnx-v4-raccolta-$IDS/istanza.txt; mkdir -p ${F%/*}; echo "$IDS" > $F; }
 else F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1); fi
 if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
-[ -n "$IDS" ] || echo "== AWS non elenca nessuna macchina di questa corsa e qui non c'è la sua cartella. Se il lancio è stato fatto da un'altra regione di CloudShell, si rilancia questo comando da lì. Non si rilancia la sintesi."
+[ -n "$IDS" ] || echo "== AWS non elenca nessuna macchina di questa corsa e qui non c'è la sua cartella. Se il lancio è stato fatto da un'altra regione di CloudShell, si rilancia questo comando da lì. Se il lancio non ha mai scritto \"macchina: i-…\", non è partito niente e si può rifare; se no, non si rilancia la sintesi."
 ''', 1),
         ('  echo "== RIASSUNTO $ID (da incollare in chat)"\n', r'''  echo "== RIASSUNTO $ID (da incollare in chat)"
   RC=$(righe $ID | sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
@@ -106,6 +106,7 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
   { cat $W/altra-$ID.txt; righe $ID; } > $W/righe-$ID.txt; rm -f $W/altra-$ID.txt   # the file to download says it too
 ''', 1),
         ('{ echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }', f'{{ echo "ERRORE: tetto.sh non scaricato o illeggibile ($v). Rilancia questo comando fra 10 minuti:"; echo "{COLLECT}"; exit 1; }}', 1),
+        ('le righe della corsa sono perse"; fi\n', 'le righe della corsa sono perse. Se sono già state raccolte da un\'altra regione di CloudShell, il file righe-$ID.txt è lì. Non si rilancia la sintesi"; fi\n', 1),
         # from the first FNX| of the line, not from the last one
         ("righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' |", "righe() { LC_ALL=C grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null |", 1),
     ],
@@ -183,7 +184,7 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
         ('(23/12 10:00 UTC (11:00 in Italia))', '(23/12 alle 11:00)', 1),
         ("Rilancia raccogli.sh fra un'ora o due (ora limite: 1215 min dall'accensione, cioè fra 615 min)", 'Rilancia questo comando il ', 1),
         ("oltre l'ora limite: rilancia raccogli.sh subito", "oltre l'ora limite: rilancia subito questo comando", 1),
-        ('*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;', '*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto; exit 0;;', 1),
+        ('*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;', '*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto \\$(cat $T/stato); exit 0;;', 1),
         (CARTELLE10, CARTELLE, 1),
     ],
     'test_macchina.sh': [

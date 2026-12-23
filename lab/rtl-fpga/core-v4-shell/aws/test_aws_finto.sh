@@ -46,7 +46,7 @@ case "\$*" in
   *describe-instances*--instance-ids*) [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation" >&2; exit 254; }
      printf 'm7i.4xlarge\t2026-12-23T08:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
-  *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto; exit 0;;
+  *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto \$(cat $T/stato); exit 0;;
   *terminate-instances*) [ -f $T/termina_fallisce ] && { echo "An error occurred (RequestLimitExceeded)" >&2; exit 254; }
      echo terminated > $T/stato; echo shutting-down;;
   *"wait instance-terminated"*) exit 0;;

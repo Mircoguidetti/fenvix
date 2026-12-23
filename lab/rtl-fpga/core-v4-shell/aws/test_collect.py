@@ -28,13 +28,13 @@ CEILING, LIMIT, SOON = (int(LIMITS[x]) for x in ('TETTO_MIN', 'LIMITE_MIN', 'PRE
 FAKE_AWS = r'''#!/bin/bash
 echo "$*" >> $FAKE/calls
 kind=other
-case "$*" in *describe-instances*--instance-ids*State*) kind=state;; *describe-instances*LaunchTime,InstanceId*) kind=list;; *describe-instances*LaunchTime*) kind=launch;;
+case "$*" in *describe-instances*--instance-ids*State*) kind=state;; *describe-instances*LaunchTime,InstanceId,State*) kind=list;; *describe-instances*LaunchTime*) kind=launch;;
   *describe-instances*length*) kind=count;; *get-console-output*) kind=console;; *terminate-instances*) kind=terminate;; esac
 f=$(cat $FAKE/failing); case "$f" in all|$kind) exit 255;; list-once) [ $kind = list ] && { echo none > $FAKE/failing; exit 255; };; esac
 state=$(cat $FAKE/state)
 case $kind in
   state) case $state in forgotten|none-listed) false;; esac || { echo "InvalidInstanceID.NotFound" >&2; exit 254; }; case "$*" in *i-0old*) echo terminated;; *) echo $state;; esac;;
-  list) [ "$state" = none-listed ] && exit 0; printf '2026-12-20T08:00:00+00:00\ti-0old\n'; [ "$state" = forgotten ] || printf '%s\ti-0new\n' "$(cat $FAKE/launch)";;
+  list) [ "$state" = none-listed ] && exit 0; printf '2026-12-20T08:00:00+00:00\ti-0old\t%s\n' "$(cat $FAKE/old)"; [ "$state" = forgotten ] || printf '%s\ti-0new\t%s\n' "$(cat $FAKE/launch)" $state;;
   launch) cat $FAKE/launch;;
   count) case $state in running|stopped) echo 1;; *) echo 0;; esac;;
   console) case "$*" in *i-0old*) echo None;; *) cat $FAKE/console;; esac;;
@@ -47,7 +47,7 @@ CONSOLE = {'finished': UNFINISHED + 'FNX|FINE|600min|build=codice_0|righe=3|erro
 FOLDERS = {'empty': [], 'same run': [NEW], 'older run': [OLD], 'both': [NEW, OLD]}       # the last one is the newest folder
 
 
-def run(minutes, folders, state, console, failing):
+def run(minutes, folders, state, console, failing, old='terminated'):
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(f'{d}/bin')
         os.makedirs(f'{d}/home')
@@ -56,7 +56,7 @@ def run(minutes, folders, state, console, failing):
                 f.write(text)
             os.chmod(f'{d}/bin/{name}', 0o755)
         launch = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0) - datetime.timedelta(minutes=minutes)
-        for name, text in (('state', state), ('launch', launch.isoformat()), ('console', CONSOLE[console]), ('failing', failing), ('calls', '')):
+        for name, text in (('state', state), ('launch', launch.isoformat()), ('console', CONSOLE[console]), ('failing', failing), ('calls', ''), ('old', old)):
             with open(f'{d}/{name}', 'w') as f:
                 f.write(text)
         for i, machine in enumerate(FOLDERS[folders]):
@@ -97,7 +97,7 @@ def check(minutes, folders, state, console, failing):
     if works:                                                   # the last one that AWS knows, or else the newest folder
         last = {'forgotten': OLD, 'none-listed': (FOLDERS[folders] or ['nessuna'])[-1]}.get(state, NEW)
         assert f'macchine: {last}\n' in out, 'wrong machine'
-        assert (last == 'nessuna') == ('Non si rilancia la sintesi' in out) != ('file completi in' in out), 'no run found, and it does not say so'
+        assert (last == 'nessuna') == ('non si rilancia la sintesi' in out) != ('file completi in' in out), 'no run found, and it does not say so'
 
 
 def main():
@@ -113,6 +113,8 @@ def main():
         return None
     with ThreadPoolExecutor(4) as pool:
         wrong = [x for x in pool.map(one, cases) if x]
+    if f'macchine: {OLD}\n' not in run(600, 'same run', 'terminated', 'finished', 'none', old='running')[0]:
+        wrong.append('an older machine still on is left there')
     print('\n'.join([*wrong[:20], f'raccogli.sh: {len(cases)} situations, {len(wrong)} wrong']))
     return bool(wrong)
 
