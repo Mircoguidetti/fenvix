@@ -115,7 +115,7 @@ def one(job):
     open(p, 'w').write(text.replace(old, new))
     env = dict(os.environ, XS_RTL=os.path.join(d, 'exchange-shell', 'rtl'), XS_HOST=os.path.join(d, 'exchange-shell', 'host'), XS_BUILD=os.path.join(d, 'build'))
     try:
-        r = subprocess.run([sys.executable, os.path.join(HERE, 'run_tests.py'), '--quick', '--processes', '2', group], capture_output=True, text=True, env=env, timeout=900)
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'run_tests.py'), '--quick', '--first', '--processes', '2', group], capture_output=True, text=True, env=env, timeout=900)
     except subprocess.TimeoutExpired:
         return n, False, 'the tests never end'
     shutil.rmtree(d, ignore_errors=True)

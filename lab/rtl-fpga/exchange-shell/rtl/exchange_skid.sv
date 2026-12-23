@@ -1,6 +1,6 @@
 // Two-place register slice for one valid/ready channel. Every output, `s_ready` included, comes straight from a register, so no
-// combinational path crosses the slice in either direction. One beat per cycle, one cycle of latency, order kept. `s_ready` is high out of reset and
-// stays high as long as `m_ready` does (the exchange never lowers RREADY and BREADY).
+// combinational path crosses the slice in either direction. One beat per cycle, one cycle of latency, order kept. `s_ready` is high
+// out of reset and stays high as long as `m_ready` does (the exchange never lowers RREADY and BREADY).
 //
 // AWS puts a Xilinx axi_register_slice between a PCIM master and the shell (cl_pcim_mstr.sv). That IP is not available outside
 // Vivado; this module does the same job, and what is simulated is what gets synthesized.
