@@ -96,6 +96,13 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 - R4. Dove il C++ di Verilator non ha un valore suo (bit oltre la fine di un vettore largo, spostamenti più larghi del tipo C++) o ha un errore provato (`~(a != b) >> n` a 32 bit: il
   suo C++ fa entrare degli uno, lo standard vuole zeri) il traduttore dà il valore dello standard. Questi valori si riconoscono **per costruzione**: una seconda traduzione mette lì
   un numero diverso, e solo se le nostre due traduzioni non sono d'accordo la differenza si conta a parte, con il numero di circuiti scritto accanto al risultato.
+- R5. **Se Verilator può dare due risposte, il traduttore lo dice** (dal giro 11). Le opzioni di Verilator cambiano l'ordine di qualche processo e il primo istante: noi diamo i valori del Verilator con le
+  variabili pubbliche, e per ognuna di queste forme esce un avviso accanto al circuito (`Netlist.notes`): ordine fra processi che scrivono e leggono sullo stesso fronte; processi che partono prima del
+  primo fronte; reset attivi alti che devono partire da 0; registri oltre 64 bit scritti a pezzi che dipendono da sé stessi; `initial` che legge quello che un altro scrive dopo; variabili di funzione lette
+  prima di avere un valore; letture e scritture oltre la fine; spostamenti troppo larghi; `0 / 0`. Una differenza con il Verilator di un cliente **senza** avviso conta come errore (sezione 5).
+- R6. **Asserzioni.** Sono accese, come le ha un cliente: se l'azione di un'asserzione scrive una variabile, la scrittura c'è. Quelle che solo stampano o fermano la simulazione (`$display`, `$error`, `$stop`,
+  `$fatal`, `$finish`) non entrano nel circuito. Se il circuito le accende e le spegne da solo (`$asserton`, `$assertoff`, `$assertcontrol`) ci si ferma.
+- R7. **Un pezzo del traduttore che nessun circuito ha mai usato non traduce: si ferma.** `covered.py` elenca i pezzi mai eseguiti; quelli che Verilator non produce mai sono stati tolti o sono diventati una fermata.
 
 ## 3. Cosa resta fuori
 
@@ -108,6 +115,10 @@ e testi circa 25, `$random` 5, `$time`, code). Quelle che possono capitare in un
 | `=` in un processo con clock, letto da un altro sullo stesso fronte | 3 | **fatto** il 24/12: l'ordine si legge dall'albero (R2) |
 | anello di registri che si fanno partire a vicenda | 1 | niente: va guardato caso per caso |
 | memoria scritta a pezzi in troppi modi, `assign` dentro un `always`, confronto fra numeri con la virgola, costante con la virgola | 1 l'una | lavoro normale |
+
+Fermate su forme comuni (dal giro 11, rifatte il 24/12): struct non impacchettate, memorie grandi con un reset o con un primo contenuto diverso da 0, tabelle costanti sopra 4.096 voci lette con un indice
+che cambia, clock che passano da una catena dentro un array o un vettore, `force`, eventi (`->`), `clocking`, array passati a funzioni che restano funzioni, due processi che scrivono lo stesso registro o
+memoria sullo stesso segnale con condizioni `iff` diverse (Verilator perde una delle scritture: errore suo, letto in `V3Const.cpp`), un latch letto e poi riscritto nello stesso processo.
 
 Fermate nuove, aggiunte dopo il giro 9 perché lì il risultato dipende da come Verilator è fatto dentro (contate sui circuiti a caso, che ne sono pieni apposta; quante nel codice vero lo dice la
 tabella in cima): un registro scritto in un punto con `=` e in un altro con `<=` e letto da un altro processo; gli anelli di logica della regola R2b; una memoria scritta prima del primo fronte di
@@ -125,8 +136,8 @@ In più: caricare la memoria da file (`$readmemh`) non è nei conti, perché i f
 - Tre corse: ingressi a caso; stato a caso in tutti i registri e le memorie a ogni tick; stato a caso passando anche da `abbassa.py` (la strada vera fino al motore).
 - I nomi non confrontati si stampano, `NOT COMPARED`, e il circuito va in una colonna a parte ("in parte"), non fra gli uguali.
 - **Verilator che dà due risposte.** Per confrontare i registri il riferimento li tiene tutti pubblici, e questo cambia l'ordine di qualche processo. Quando c'è una differenza si rifà il confronto con Verilator
-  senza ottimizzazioni e senza variabili pubbliche: se una delle due dà i nostri valori, il circuito non ha un risultato solo e si conta a parte. Al contrario, `FRONT_PLAIN` confronta anche un circuito uguale
-  con il Verilator che userebbe un cliente, solo sulle uscite: MISURATO su 826 file di altri, 0 differenze; su 200 circuiti a caso 9: 7 con una
+  senza ottimizzazioni e senza variabili pubbliche: se una delle due dà i nostri valori, il circuito non ha un risultato solo e si conta a parte. Al contrario, ogni circuito uguale si confronta anche
+  con il Verilator che userebbe un cliente, solo sulle uscite (dal giro 11 sempre). Prima, con `FRONT_PLAIN` acceso a mano: MISURATO su 826 file di altri, 0 differenze; su 200 circuiti a caso 9: 7 con una
   corsa fra processi, 1 con `0 / 0`, 1 con un clock fatto da un ingresso che vale già 1 al primo istante.
   Se il modello di Verilator lascia bit accesi oltre la fine di un registro (succede con le scritture oltre la fine) il confronto con il Verilator di un cliente si fa sempre.
 - **Limiti dichiarati del banco:** gli ingressi partono da 0: se un cliente comincia con un reset attivo alto già a 1 e dietro c'è un registro con un clock diviso, il primo valore di quel registro
@@ -148,8 +159,10 @@ negli indici, blocchi spenti da un parametro, tre clock, nomi strani, contatori 
 **Tutte le combinazioni (dal giro 10).** `gen_moments.py`: 18 modi di scrivere un segnale (con `=` e `<=`, da un clock fatto dentro, da un reset, da un latch, da una memoria...), 6 percorsi, 18 modi di
 leggerlo (fronte, `iff`, reset, `$sampled`, latch, porta di clock, indirizzo di memoria...), 5 clock: **12.204 circuiti, uno per combinazione, non a caso**. Serve perché gli errori rimasti erano tutti
 dello stesso tipo: quale valore si vede a metà dell'istante. Si rifà con due semi, che cambiano le funzioni e l'ordine del testo.
-**Criterio:** 0 diversi e 0 guasti. Uno diverso: si trova la causa, si corregge, e si rifanno tutti con semi nuovi. `mutants.py`: 200 circuiti con 4 errori ciascuno, almeno 95%
-visti fra quelli che cambiano qualcosa. Almeno un quinto dei circuiti si confronta anche con il Verilator di un cliente (`FRONT_PLAIN`), e quanti hanno due risposte si scrive.
+**Righe provate.** `covered.py`: traduce i casi noti e circuiti a caso e stampa i pezzi mai eseguiti. Ogni pezzo che decide un valore ha almeno un caso noto (`casi/round11/pieces/`).
+**Criterio:** 0 diversi, 0 guasti e **0 "senza avviso"** (`unwarned`: Verilator dà due risposte e il traduttore non lo dice). Uno diverso: si trova la causa, si corregge, e si rifanno tutti con semi nuovi. `mutants.py`: 200 circuiti con 4 errori ciascuno, almeno 95%
+visti fra quelli che cambiano qualcosa. **Tutti** i circuiti si confrontano anche con il Verilator di un cliente (è la regola; `FRONT_PLAIN=0` lo spegne solo per le prove di N5), e quanti hanno due risposte si scrive.
+Dal giro 11 tre generatori in più: `gen_rare.py` (asserzioni con un'azione, più scrittori con `iff`, latch aperti da un clock loro, clock dietro a logica profonda), `gen_init.py` e `gen_zero.py` (tempo zero).
 
 ### 5.2 Le raccolte intere (lotto di lavoro)
 Tutti i file di Yosys, Verilator, ivtest, sv-tests, VTR, VlogHammer, Verismith e TransFuzz (19.041 dopo aver tolto quelli già visti e i doppioni), più 4.000 file di ChiBench: posti 0-4.000 dell'ordine a caso con seme 20261223

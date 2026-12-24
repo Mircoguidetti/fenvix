@@ -3524,3 +3524,7 @@ round11/pieces/written_all.sv	written_all				same
 round11/pieces/start_division.sv	start_division				same
 round11/pieces/latch_memory.sv	latch_memory				same
 round11/pieces/latch_big.sv	latch_big				same
+round11/pieces/deep_clock_8.sv	deep_clock_8		clk=2		same
+round11/pieces/deep_clock_16.sv	deep_clock_16		clk=2		same
+round11/pieces/deep_clock_32.sv	deep_clock_32		clk=2		same
+round11/pieces/deep_clock_64.sv	deep_clock_64		clk=2		same

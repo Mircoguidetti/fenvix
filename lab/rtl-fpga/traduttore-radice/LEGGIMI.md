@@ -16,14 +16,18 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I mutants.py QUANTI SEME [PARTE/PARTI] [PROCESSI] [FILE.v,ALTRO.v TOP]` | errori messi apposta nella traduzione: il banco li deve vedere |
 | `python3 -I regress.py [PARTE/PARTI] [PROCESSI]` | le prove a caso di N5 (`n5-clock/fuzz/esiti`): quello che oggi passa deve passare |
 | `python3 -I test_graph.py [QUANTI] [SEME]` | le semplificazioni di `graph.py` contro le operazioni semplici, su espressioni a caso |
+| `python3 -I covered.py [PROCESSI] [GENERATORE QUANTI SEME]...` | i pezzi del traduttore che nessun circuito ha mai usato (traduce soltanto) |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 
-Con `FRONT_PLAIN=1` ogni circuito uguale si confronta anche con Verilator lanciato come farebbe un cliente (senza variabili pubbliche), solo sulle uscite.
+Ogni circuito uguale si confronta anche con Verilator lanciato come farebbe un cliente (senza variabili pubbliche), solo sulle uscite; `FRONT_PLAIN=0` lo spegne. Se i due Verilator non sono d'accordo e il
+traduttore non ha dato un avviso, l'esito è `unwarned` e conta come errore.
 
 `tree.py`, `execute.py`, `graph.py`, `schedule.py` (l'ordine dei processi, letto dall'albero di Verilator), `moment.py`, `netlist.py` sono il traduttore; `bench.py` e `check.py` sono il giudice.
 I generatori scritti qui: `gen_clocks.py` (clock e reset), `gen_order.py` (dove conta l'ordine dei processi), `gen_chain.py` (collega circuiti degli altri generatori).
 Due si chiamano per nome: `gen_corners.py` (`fuzz.py QUANTI SEME PARTE/PARTI PROCESSI corners`: `$past`, divisioni negli indici, blocchi spenti, tre clock) e `gen_moments.py`
 (`fuzz.py all SEME PARTE/PARTI PROCESSI moments`: tutte le 12.204 combinazioni fra modi di scrivere e di leggere un segnale).
+
+Dal giro 11 anche `gen_rare.py` (`rare`), `gen_init.py` (`init`) e `gen_zero.py` (`zero`): asserzioni con un'azione, più scrittori, latch con un clock loro, valori al tempo zero.
 
 Casi: `casi/known.tsv` è l'elenco con l'esito atteso. `casi/giro8/` e `casi/giro9/` sono i file dei revisori; `casi/clocks/`, `casi/order/`, `casi/chain/` quelli usciti dalle prove a caso.
 
