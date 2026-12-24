@@ -34,7 +34,8 @@ module cl_top
   output logic [63:0]  m_araddr, output logic [7:0] m_arlen, output logic [2:0] m_arsize, output logic [1:0] m_arburst,
   input  logic         m_rvalid, output logic m_rready, input logic [15:0] m_rid, input logic [511:0] m_rdata, input logic [1:0] m_rresp,
   input  logic         m_rlast,
-  output logic         fixed_bad                             // a signal of the PCIM that must always be 0 is not
+  output logic         fixed_bad,                            // a signal of the PCIM that must always be 0 is not
+  output logic         held                                  // the machine has a line for the exchange, which has no room
 );
   logic [3:0]  awcache, awqos, arcache, arqos;
   logic [2:0]  awprot, arprot;
@@ -42,6 +43,7 @@ module cl_top
   logic [54:0] awuser, aruser;
   logic [15:0] wid;
   logic [63:0] wuser;
+  assign held = top.tx_v && !top.tx_pronto;
   assign fixed_bad = |{awcache, awqos, arcache, arqos, awprot, arprot, awlock, arlock, awuser, aruser, wid, wuser};
 
   fnx_cl_f2

@@ -15,6 +15,7 @@ CL = [
      '#include "piattaforma.h"\n#include "piattaforma_cl.h"\n'),
     ('  uint64_t c_lots = 0, c_rereads = 0, c_cycles = 0;\n',
      '  uint64_t c_lots = 0, c_rereads = 0, c_cycles = 0, bus_from = 0;\n  std::vector<Vfnx_cl *> pointers; int only = -1;     // only: the FPGA whose clock runs, -1 all\n'
+     '  std::vector<uint64_t> held = std::vector<uint64_t>(8);                           // cycles in which each machine waited for its exchange\n'
      '  static constexpr uint32_t RST_CORES = 0x30;\n'),
     # power-on: registers, memories and unused inputs at random, reset of the shell for a few cycles
     ('x[f]->rst = x[f]->rst_core = 1; x[f]->h_req = x[f]->h_we = 0; ocl_quiet(*x[f]); }\n    for (int i = 0; i < 4; i++) step();\n'
@@ -79,7 +80,7 @@ CL = [
       v.clk = 1; v.eval();
       if (via) v.h_req = v.h_we = 0;
 ''', '''      v.eval();
-      if (mem.cycle > bus_from) { mem.sample(f, &v); if (v.fixed_bad) bad("a signal tied to 0 moves"); }
+      if (mem.cycle > bus_from) { mem.sample(f, &v); if (v.fixed_bad) bad("a signal tied to 0 moves"); held[f] += v.held; }
       v.clk = 1; v.eval();
 '''),
     # AFI loaded again: the shell's reset. Otherwise register 0x30: 1, read back, 0, read back (the OCL and the PCIS have no order between them)
@@ -114,17 +115,17 @@ CL = [
     ('{ for (long i = 0; i < n; i++) x.write(f, a[i], d[i]); }); }', '{ x.writes(f, a, d, n); }); }'),
     ('{ for (long i = 0; i < n; i++) d[i] = x.read(f, a[i]); }); }', '{ x.reads(f, a, d, n); }); }'),
     # test 4 (full exchange, then rule 7 of SCAMBIO.md §4): the host does not read any more; see `full` in cl_cores.py
-    ('uint64_t v_count(void *b, int i)', '''// until every FPGA has a message ready and no room for it (register 23 grows in two readings), at most `limit` cycles; then, if asked, until every
-// machine has stopped, with old lines still in its queue
+    ('uint64_t v_count(void *b, int i)', '''// the start, then the host only waits: until every FPGA has a message ready and no room for it (register 23 grows in two readings) and the exchange
+// has held its machine for 200 cycles, at most `limit` cycles; then, if asked, until every machine has stopped, with old lines still in its queue
 int v_fill(void *b, int64_t limit, int until_stopped) {
   return attempt(b, [&](RealCores &x) {
-    uint64_t end = x.mem.cycle + (uint64_t)limit;
+    uint64_t end = x.mem.cycle + (uint64_t)limit; std::fill(x.held.begin(), x.held.end(), 0);
     for (int f = 0; f < x.F; f++) x.good(fnxh_macch_scrivi(f, M_AVVIO, x.run_n), "start");
     std::fill(x.start_at.begin(), x.start_at.end(), -1);
     for (int f = 0; f < x.F;) {
       uint32_t c = x.reg(f, 23, false, 0); for (int i = 0; i < 200; i++) x.step();
-      if (x.reg(f, 23, false, 0) >= c + 200) { f++; continue; }
-      if (x.mem.cycle > end) x.bad("FPGA " + std::to_string(f) + ": its ring for the host never fills up");
+      if (x.reg(f, 23, false, 0) >= c + 200 && x.held[f] >= 200) { f++; continue; }
+      if (x.mem.cycle > end) x.bad("FPGA " + std::to_string(f) + ": its ring for the host never fills up, or the machine never waits: " + std::to_string(x.held[f]) + " cycles");
     }
     for (int f = 0; until_stopped && f < x.F;) { if (x.machine_reg(f, M_STATO) == 0) f++; else if (x.mem.cycle > end) x.bad("the machines do not stop with the ring full"); }
   });

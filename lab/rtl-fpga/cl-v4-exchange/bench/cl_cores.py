@@ -20,6 +20,7 @@ BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
 RTL = os.environ.get('XCL_RTL', os.path.join(ROOT, 'rtl'))
 AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 os.environ['FNXS_BUILD'] = BUILD                                     # before anybody imports real_cores.py
+os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))
 import cores  # noqa: E402
 
 real_cores = cores.real_cores
@@ -32,9 +33,18 @@ real_cores.FUNCTIONS.update(v_fill=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int
 DEFAULTS = False                                                    # True: the top with its own sizes, no -G at all
 MORE = {}                                                           # sizes that `lim` does not have
 _LIB = {}
+NOT_BUILT = []                                                        # a circuit that does not build is never a fault that was seen
 
 
 def library(conf, W, lim):
+    try:
+        return build(conf, W, lim)
+    except Exception as e:
+        NOT_BUILT.append(str(e))
+        raise RuntimeError(f'does not build: {e}') from None
+
+
+def build(conf, W, lim):
     """`lim` in the names of carica4.LIMITI, as real_cores.Machine passes it"""
     par = {} if DEFAULTS else dict({k: conf[k] for k in ('NX', 'NY', 'L', 'DP')}, W=W, **{r4.PARAMETRI[k]: v for k, v in lim.items() if k in r4.PARAMETRI}, **MORE)
     copy = os.path.join(BUILD, 'source')
@@ -76,34 +86,39 @@ real_cores.library = library
 
 
 # ------------------------------------------------------------------ test 4: the exchange full, then rule 7
-# Lines of the two lots for the host. With Q = 4 the queue of a machine (1,024 lines) is full: 1,020 of these. Three messages, 383 lines, fit in the
-# smallest ring (512, headers included), 508 lines in the buffer of the exchange: the other 129 stay in the machine, and only its reset can clear them
-LINES = (128, 127)
+# Lines of the lots for the host. The queue of a machine has 1,024 lines, for Q copies of each lot. The smallest ring has 512, headers included, the buffer
+# of the exchange holds 508. Alone, Q = 4: 255 lines a Vcycle; the ring takes three lots, the buffer 508 lines, the other 129 stay in the machine, and
+# only its reset can clear them. Linked, Q = 3: a machine goes on only if the counter of the one before arrives, and the counters wait behind the lots that
+# found no room. The ring takes one Vcycle and the first lot of the next; the third still gets its counter, and there are 639 lines for the buffer: the
+# last 131, with one whole lot, stay in the machine
+LINES, LINKED_LINES = (128, 127), (40, 128, 128, 43)
 STATE = 15000                                                        # slot of the counter that goes to the next FPGA
 
 
 def full_program(conf, F, linked):
-    """Every FPGA sends the host two long lots, whose words change with the input and with the Vcycle; `linked`: and a counter to the next FPGA."""
+    """Every FPGA sends the host long lots, whose words change with the input and with the Vcycle; `linked`: and before them a counter to the next FPGA."""
     L, nc = conf['L'], conf['NX'] * conf['NY']
-    per = 32 * sum(LINES) // nc                                      # XSENDs of a core: the same 100 registers over and over
-    assert per * nc == 32 * sum(LINES)
+    lines = LINKED_LINES if linked else LINES
+    per = 32 * sum(lines) // nc                                      # XSENDs of a core: the same 100 registers over and over
+    assert per * nc == 32 * sum(lines)
     lanes = min(nc, conf.get('CN', 8))
     gap = -(-nc // lanes)                                            # cycles between two XSENDs of a core: the collection takes `lanes` words per cycle
+    start, cut = 2 * L + 2, [sum(lines[:i]) for i in range(len(lines) + 1)]
     istr, lots, outputs = {}, [], {}
     for f in range(F):
         for c in range(nc):
-            x = [(0, 'XRCV', dict(rd=1, posto=0)), (L, 'ADD', dict(rd=10, a=10, b=1)), *((2 * L + 2 + q, 'ADD', dict(rd=100 + q, a=10, b=400 + q)) for q in range(100)),
-                 *((3 * L + 104 + gap * q, 'XSEND', dict(slot=2048 * c + q, a=100 + q % 100)) for q in range(per))]
+            x = [(0, 'XRCV', dict(rd=1, posto=0)), (L, 'ADD', dict(rd=10, a=10, b=1)), *((start + q, 'ADD', dict(rd=100 + q, a=10, b=400 + q)) for q in range(100)),
+                 *((start + 102 + L + gap * q, 'XSEND', dict(slot=per * c + q, a=100 + q % 100)) for q in range(per))]
             if c == 0 and linked:
-                x += [(1, 'XRCV', dict(rd=2, posto=1)), (L + 1, 'ADD', dict(rd=11, a=11, b=2)), (3 * L + 104 + gap * per, 'XSEND', dict(slot=STATE, a=11))]
+                x += [(1, 'XRCV', dict(rd=2, posto=1)), (L + 1, 'ADD', dict(rd=11, a=11, b=2)), (2 * L + 1, 'XSEND', dict(slot=STATE, a=11))]
             istr[f, c] = x
-        box = [dict(casella=2048 * c + q, uscita=[f'o{f}_{c}', q]) for q in range(per) for c in range(nc)]
-        lots += [dict(tipo='uscita', da=f, a='host', voci=box[:32 * LINES[0]]), dict(tipo='uscita', da=f, a='host', voci=box[32 * LINES[0]:]),
-                 dict(tipo='ingresso', da='host', a=f, scadenza=0, voci=[dict(ingresso=[f'i{f}', 0], posti=[[c, 0] for c in range(nc)])])]
+        box = [dict(casella=per * c + q, uscita=[f'o{f}_{c}', q]) for q in range(per) for c in range(nc)]
         if linked:
             lots.append(dict(tipo='stato', da=f, a=(f + 1) % F, scadenza=0, voci=[dict(casella=STATE, stato=[f's{f}', 0], posti=[[0, 1]])]))
+        lots += [*(dict(tipo='uscita', da=f, a='host', voci=box[32 * a:32 * b]) for a, b in zip(cut, cut[1:])),
+                 dict(tipo='ingresso', da='host', a=f, scadenza=0, voci=[dict(ingresso=[f'i{f}', 0], posti=[[c, 0] for c in range(nc)])])]
         outputs.update({f'o{f}_{c}': dict(w=16 * per, parole=[[f, c, 100 + q % 100] for q in range(per)]) for c in range(nc)})
-    doc, istr = prove4.a_mano(conf, istr, lots, Q=4, F=F, vcpl=gap * per + 8 * L + 900, uscite=outputs, ingr={f'i{f}': dict(w=16) for f in range(F)},
+    doc, istr = prove4.a_mano(conf, istr, lots, Q=3 if linked else 4, F=F, vcpl=start + gap * per + 6 * L + 900, uscite=outputs, ingr={f'i{f}': dict(w=16) for f in range(F)},
                               cassetta={(f, 0): [[1, 1000 + (f - 1) % F]] for f in range(F)} if linked else None,
                               registri={**{f'r{f}_{c}': dict(w=16, padrone=[[f, c, 10]], copie=[]) for f in range(F) for c in range(nc)},
                                         **({f's{f}': dict(w=16, padrone=[[f, 0, 11]], copie=[]) for f in range(F)} if linked else {})})
@@ -112,12 +127,13 @@ def full_program(conf, F, linked):
     return doc, istr
 
 
-def full(seed, no_rst=False, stopped=None):
-    """The rings of the host fill up in every FPGA; then rule 7. With the reset nothing old may arrive, and the next run, same number and other inputs, is the one of the model.
-    `stopped`: the machines have ended their run, with old lines still in their queues (otherwise they are still running)."""
+def full_machine(seed):
+    """(machine, its inputs, stopped). Stopped: the machines have ended their run, with old lines still in their queues; otherwise they are still running"""
     r = random.Random(f'full {seed}')
     conf, F = real_cores.CONF[seed % 2], (2, 3, 1, 4)[seed // 2 % 4]
-    stopped = seed // 8 % 2 == 1 if stopped is None else stopped
+    stopped = seed // 8 % 2 == 1
+    if F > 1 and not stopped and conf.get('CN', 8) < 4:
+        conf = dict(conf, CN=4)                                      # long lots: with fewer lanes the collection needs more steps than it has
     # a lot for the host with no room holds up those for the other FPGAs behind it: linked machines wait for each other and never stop
     doc, istr = full_program(conf, F, F > 1 and not stopped)
     car = C4.Caricatore(doc, istr, prove4.limiti(conf))
@@ -126,13 +142,34 @@ def full(seed, no_rst=False, stopped=None):
     inputs = lambda: {f'i{f}': r.getrandbits(16) for f in range(F)}
     m.corsa(r.choice([1, 2]), lambda k: {f'i{f}': 9 * k + f for f in range(F)})
     m.svuota()
+    return m, inputs, stopped
+
+
+def full(seed, no_rst=False):
+    """The rings of the host fill up in every FPGA; then rule 7. With the reset nothing old may arrive, and the next run, same number and other inputs, is the one of the model."""
+    m, inputs, stopped = full_machine(seed)
     m.scrivi_ingressi_fermi(inputs())
-    m._bene(m.v.v_prepare(m.b, car.p.Q if stopped else 1000, 0, 0, None, 0, 0, (m.corsa_n + 1) & 0xFFFF, 0, 0))
+    m._bene(m.v.v_prepare(m.b, m.p.Q if stopped else 1000, 0, 0, None, 0, 0, (m.corsa_n + 1) & 0xFFFF, 0, 0))
     m._bene(m.v.v_fill(m.b, 200000, stopped))
     m._bene(m.v.v_rule7(m.b, no_rst, 60000))
     m.ricarica()
     m.scrivi_ingressi_fermi(inputs())
     m.corsa(3)
+    m.confronta_n1()
+    return dict(programmi=1, **m.conti)
+
+
+def held(seed):
+    """The same, but then the host reads again: every line that had to wait must arrive, and be the one of the model."""
+    m, inputs, stopped = full_machine(seed)
+    m.scrivi_ingressi_fermi(inputs())
+
+    def run(N, ingressi, maschera, reattivo):
+        m._prepare(N, ingressi, maschera, reattivo, m.j - m.fatti)
+        m._bene(m.v.v_fill(m.b, 200000, stopped))
+        m._bene(m.v.v_run(m.b, m.j & 0xFFFFFFFF, 1000000))
+    m._dopo = run
+    m.corsa(m.p.Q if stopped else m.p.Q + 3)
     m.confronta_n1()
     return dict(programmi=1, **m.conti)
 
@@ -226,25 +263,33 @@ def sizes(seed):
 REST = {'sizes': sizes, 'mirror': lambda s: counts(program('a_specchio', s // 2, SIZES[s % 2])), 'stop': lambda s: counts(program('con_fermata', s // 2, SIZES[s % 2])),
         'crowded': lambda s: counts(program('a_specchio', 0, SIZES[s % 2], 6, runs=s, registri=100, uscite=130, copie=0, vcpl=1500)),
         'no memory': lambda s: counts(program(('a_specchio', 'con_fermata')[s % 2], 99, dict(SIZES[0], SENZA_MEM=WITHOUT))),
-        'commands': commands, 'large': large, 'full': full, 'full no rst': None}
+        'commands': commands, 'large': large, 'full': full, 'held': held, 'full no rst': None}
 CASES = [('circuits', 60), ('dense', 100), ('crashes', 60), ('starts', 30), ('outputs', 20), ('inputs', 30), ('no rst', 8),                                  # cores.py: 271 programs and 29 that do not compile
-         ('sizes', 2), ('mirror', 24), ('stop', 24), ('crowded', 12), ('no memory', 2), ('commands', 6), ('large', 2), ('full', 32), ('full no rst', 16)]
+         ('sizes', 2), ('mirror', 24), ('stop', 24), ('crowded', 12), ('no memory', 2), ('commands', 6), ('large', 2), ('full', 32), ('held', 32), ('full no rst', 16)]
+# the programs of `circuits` that do not compile for these sizes: no other may be skipped
+SKIPPED = {2, 4, 7, 12, 14, 16, 18, 19, 20, 21, 24, 26, 29, 37, 38, 40, 41, 43, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58}
+
 
 
 def one(job):
     """(group, seed) -> (group, seed, counts, error or None, note)"""
     group, seed = job
-    if group == 'full no rst':                                       # the fault of rule 7: every case must fail, those with a stopped machine because something old arrives
-        stopped = seed // 8 % 2 == 1
+    NOT_BUILT.clear()
+    out = run_one(group, seed)
+    return (group, seed, {}, 'does not build: ' + NOT_BUILT[0], '') if NOT_BUILT else out
+
+
+def run_one(group, seed):
+    if group == 'full no rst':                                       # the fault of rule 7: every case must fail, and because something old arrives
         try:
             full(seed, no_rst=True)
         except Exception as e:                                       # noqa: BLE001
-            old = 'OLD TRAFFIC' in str(e)
-            right = old or not stopped and any(w in str(e) for w in ('the transport does not empty', 'machine stuck', 'different state', 'output', 'errors'))
-            return group, seed, dict(programmi=1), None if right else f'wrong failure: {type(e).__name__}: {e}', 'old traffic seen' if old else 'machine not free'
+            return group, seed, dict(programmi=1), None if 'OLD TRAFFIC' in str(e) else f'wrong failure: {type(e).__name__}: {e}', ''
         return group, seed, {}, 'the full exchange without the reset of the cores goes unseen', ''
     if group not in REST:
         g, s, c, e = cores.one((True, group, seed))
+        if c.get('saltati') and (group != 'circuits' or seed not in SKIPPED):
+            e = 'skipped, and it should not'
         return g, s, c, e, ''
     try:
         return group, seed, REST[group](seed), None, ''

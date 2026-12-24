@@ -18,14 +18,15 @@ sys.path.insert(0, HERE)
 import make_rtl  # noqa: E402
 
 M, B, T = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv'
-PROGRAMS = 'mirror:0 crowded:0 crowded:2 circuits full:0 full:8 full:10'
+PROGRAMS = 'mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8'
+WAIT = {'tx_pronto': 'held:0 held:8', 'cr_pronto': 'dense:21 starts:2'}        # where the exchange really makes the machine wait
 FAULTS = []                                                          # (group, file, tests, old text, new text, what it is)
 FROM_EXCHANGE = ('tx_pronto', 'cr_pronto', 'rx_v', 'rx_lotto', 'rx_corsa', 'rx_k', 'rx_riga', 'rx_ultima', 'rx_d', 'cred_v', 'cred_lotto')
 # the 22 wires of the exchange, cut at each of the three levels
 for path in (M, B, T):
     for x in make_rtl.EXCHANGE_NAMES:
         if x.endswith('pronto'):
-            FAULTS.append(('wires', path, PROGRAMS, f'.{x}({x})', f".{x}(1'b1)", f'{x} always 1'))
+            FAULTS.append(('wires', path, WAIT[x], f'.{x}({x})', f".{x}(1'b1)", f'{x} always 1'))
         FAULTS.append(('wires', path, PROGRAMS, f'.{x}({x})', f".{x}({chr(39) + '0' if x in FROM_EXCHANGE else ''})", f'{x} cut'))
 # a size that stops at one of the three levels
 for path in (M, B, T):
@@ -62,17 +63,21 @@ FAULTS += [
     ('reset', B, 'reset', '(h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)', '(h_tocca || h_in_viaggio[RIT-2:1] != 0 || p_scrittura_in_corso)', 'the last registers of the way not counted'),
     ('reset', B, 'reset', '(h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)', '(h_tocca || h_in_viaggio != 0)', 'an open PCIS write not counted'),
     ('reset', B, 'reset', '&& aw_a == OCL_RST_CORE && w_d[0];', '&& aw_a == OCL_RST_CORE;', 'writing 0 counts as a reset'),
+    ('reset', B, 'reset', 'if (parola_scritta) parole', "if (rst_core) parole <= '0; else if (parola_scritta) parole", '0x30 clears the count of the words'),
+    ('reset', B, 'reset', 'OCL_RST_CORE: rst_core <= w_d[0];', "OCL_RST_CORE: begin rst_core <= w_d[0]; ind_addr <= '0; ind_wlo <= '0; end", '0x30 clears the registers of the indirect access'),
     # the top
     ('top', T, PROGRAMS + ' crashes', '.rst_n(rst_n_qq), .rx_pronto', ".rst_n(1'b1), .rx_pronto", 'the exchange is never reset'),
     ('top', T, PROGRAMS, ".rx_pronto(1'b1)", ".rx_pronto(1'b0)", 'the exchange thinks that the machine takes nothing'),
     ('top', T, PROGRAMS, "exchange_shell u_exchange (", "assign cl_sh_pcim_awvalid = 1'b0;\n  exchange_shell u_exchange (", 'the zeros of the old PCIM section still there'),
     ('top', T, 'lint', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire too narrow'),
 ]
-for x, new in (('awaddr', "'0"), ('awvalid', "1'b0"), ('wdata', "'0"), ('wvalid', "1'b0"), ('araddr', "'0"), ('arvalid', "1'b0"), ('awready', ''), ('wready', ''), ('bvalid', ''), ('arready', ''), ('rdata', ''), ('rvalid', '')):
-    FAULTS.append(('ocl', T, 'mirror:0 commands', f'.ocl_{x}(ocl_{x})', f'.ocl_{x}({new})', f'ocl_{x} cut between exchange and bridge'))
+for x, new in (('awaddr', "'0"), ('awvalid', "1'b0"), ('wdata', "'0"), ('wvalid', "1'b0"), ('araddr', "'0"), ('arvalid', "1'b0"), ('awready', ''), ('wready', ''), ('bvalid', ''), ('arready', ''), ('rdata', ''), ('rvalid', ''),
+               ('bresp', ''), ('rresp', ''), ('bready', "1'b1"), ('rready', "1'b1")):
+    FAULTS.append(('ocl', T, 'mirror:0 commands', f'.ocl_{x}(ocl_{x})', f'.ocl_{x}({new})', f'ocl_{x} {"always 1" if x in ("bready", "rready") else "cut"} between exchange and bridge'))
 
 # no fault at all: the circuit does the same, and here is why. They must go unseen
-SAME = {'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
+SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
+        'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
         'the request of the same cycle not counted': 'a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts'}
 
 
@@ -114,6 +119,9 @@ def main():
     k, n = (int(x) for x in a.part.split('/'))
     which = [i for i, f in enumerate(FAULTS) if not a.which or f[0] in a.which or str(i) in a.which][k::n]
     lines, seen, t0 = [], 0, time.time()
+    bad = make_rtl.check()
+    if bad:
+        sys.exit('\n'.join(bad))
     with tempfile.TemporaryDirectory(prefix='cl-v4-faults-') as build, concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
         for i, (ok, text) in zip(which, pool.map(lambda i: one(i, build), which)):
             if FAULTS[i][5] in SAME:
@@ -124,6 +132,7 @@ def main():
     lines.append(f'{seen} faults as they should be of {len(which)}, part {a.part}, {time.time() - t0:.0f} s')
     print(lines[-1])
     if a.save:
+        os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
         with open(os.path.join(HERE, 'results', 'faults.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines) + '\n')
     sys.exit(seen != len(which))

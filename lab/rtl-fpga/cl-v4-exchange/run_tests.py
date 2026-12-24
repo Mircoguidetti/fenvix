@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The tests of the CL with the v4 core and the exchange (docs/rtl-fpga/cl-v4-exchange/PIANO.md §4).
    run_tests.py [--part K/N] [--processes 4] [--save] [--quick] [group | group:seed ...]
-Groups: check lint bridge reset port, and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
+Groups: lint bridge reset port, and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
 --part: only a share of the programs, for machines that work together (.github/workflows/cl-v4-exchange.yml). --save: writes results/tests.txt.
 --quick, for the faults: shorter benches, and it stops at the first thing that is wrong.
 Before: `bash lab/rtl-fpga/installa.sh`, `source` its ambiente.sh, `bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh`, and sdk/userspace of aws-fpga
@@ -20,7 +20,7 @@ import bridge  # noqa: E402
 import cl_cores  # noqa: E402
 import make_rtl  # noqa: E402
 
-ALONE = ('check', 'lint', 'bridge', 'reset', 'port')
+ALONE = ('lint', 'bridge', 'reset', 'port')
 CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
 MUST_FAIL = ('no rst', 'full no rst')
 OUT = []
@@ -38,10 +38,7 @@ LINES = []
 
 def alone(group, pool, shares, quick):
     k, n = shares
-    if group == 'check':
-        bad = make_rtl.check()
-        say(not bad, 'make_rtl.py --check', '; '.join(bad) or 'generated files and files of the other folders as they should be')
-    elif group == 'lint':
+    if group == 'lint':
         r = subprocess.run(['bash', os.path.join(HERE, 'lint.sh'), cl_cores.RTL], capture_output=True, text=True)
         say(r.returncode == 0, 'lint', (r.stdout or r.stderr).strip()[-600:].replace('\n', '; '))
     elif group == 'bridge' and k == 0:
@@ -86,6 +83,10 @@ def main():
     names = [g for g, _n in cl_cores.CASES]
     groups = a.groups or [*ALONE, 'cores', 'rest']
     t0 = time.time()
+    bad = make_rtl.check()
+    say(not bad, 'make_rtl.py --check', '; '.join(bad) or 'the generated files, and those of the other folders, as they should be')
+    if bad:
+        sys.exit(1)
     wanted = [g for g in names if g in groups or 'cores' in groups and g in CORES or 'rest' in groups and g not in CORES]
     single = [(g.split(':')[0], int(g.split(':')[1])) for g in groups if ':' in g]
     assert {g.split(':')[0] for g in groups} <= {*names, *ALONE, 'cores', 'rest'}, 'groups: ' + ' '.join([*ALONE, 'cores', 'rest', *names])
@@ -103,6 +104,7 @@ def main():
     LINES.append(f'{"ALL PASSED" if all(OUT) else "NOT PASSED"}, part {a.part}: {" ".join(groups)}, {time.time() - t0:.0f} s')
     print(LINES[-1])
     if a.save:
+        os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
         with open(os.path.join(HERE, 'results', 'tests.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(LINES) + '\n')
     sys.exit(not all(OUT))

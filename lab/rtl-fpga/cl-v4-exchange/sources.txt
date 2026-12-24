@@ -1,5 +1,5 @@
 # Every file of the CL with the v4 core and the exchange, in the order in which the tools read them. From lab/rtl-fpga.
-#   cl     goes to the tools        inc    included by a file of the CL        from   starting point of a generated file (make_rtl.py)
+#   cl     goes to the tools        inc    included by a file of the CL        from   starting point        bench  used by the tests of a generated file (make_rtl.py)
 # The sha256 is there for the files of other folders: `make_rtl.py --check` stops if one of them changes. make_rtl.py writes it.
 cl core-v4/rtl/fnx4.vlt 5076fab51bebaa27b401684615c56504cbd7cd498c62511b63815b0e0c50a207
 cl n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v 08b8d00d2060d61a3e55a410c9fe447044de582b7645860a73084003644a44d0
@@ -24,3 +24,40 @@ cl cl-v4-exchange/rtl/fnx_cl_f2.sv
 from core-v4-shell/rtl/fnx4_cl.sv 51fdc433c81ab21a1d96f2cd527b212193d7bc70c6fb4e1e199d9a5b5242ac38
 from core-v4-shell/rtl/fnx4_per_cl.sv 27ae2d2cfcf684e7e412cd13213cd55c64fe6d5cf32710611fee728c708d480e
 from fase3/f2/fnx_cl_f2.sv cd78326a1197436cfcd161d73e69788629b879e73ffe9429f74edd90277ffce2
+bench core-v4-shell/banco/specchio.py f5d6c4b5409627eb3bb9c8060f57c0aff3bb32acb1ce0c925412ceb2160ca6dd
+bench core-v4-shell/banco/banco_porta.cpp a6d531552c851a14e0cb75ba50c7477bdf2a08383ae519d30899aab4ec432db2
+bench core-v4-shell/banco/banco_ponte.cpp f9451cbdf4fa0ca84029a8384aa65dcd4caac4c125b0a3e27c2b3f962f6c30c5
+bench core-v4-shell/banco/macchina_finta.sv bcf5e3f1bb2c5d33c867d313a7219770e1830e41b03269e231cfa1c1c5f39427
+bench core-v4-shell/prove_ponte.py 384cbc545db00ae5919f39cc07996f5d9efa21dc2a2a82eb1f314466c29c7807
+bench core-v4/banco/denso4.py 835d6a222d954b03e869f81cf2c270c1f8538da04794e5dcb9b7596d80b44af4
+bench core-v4/banco/rtl4.py 7e3fee4f56c40d3cc94461b6355d57f11228046c6d52060455a76636b7f169ae
+bench core-v4/modello/carica4.py f396fe9c4704de45f90fc1a005942969c7e5c419f7ebc67024a50e6d8f3ce7bd
+bench core-v4/modello/motore4.py 153dec1d6e4ec974d94609cfb45f9aaf601d582142c1f1a8529652eb93d40a65
+bench core-v4/modello/motore4.cpp 90389ac3db24ce4af6420da285752f2af6f0e15908e3d88750d390dfe07355f8
+bench core-v4/prove4.py 1fd698aa72a86e36b3e73a89cf018d08383712dba7a9ef43559159ae66cab654
+bench core-v4/prove_modello.py 91d0bd7029b49acbb37250f5e4bbda0269aba103a25c9519e36340ecb8a99486
+bench exchange-shell/tests/cores.py 76df31581a36219261c19cf72dcdc89bfa66bb293854f9da22861cc63f3721c0
+bench exchange-shell/tests/patches.py e266fa662a6daa92662aba7eb1b55435053d39f13dd24ecac0027a3a39e462fd
+bench exchange-shell/tests/cores_sdk.h bcdee93a5832197c9686b68dfc105dc6363fce3ca0b337062e8dd62603a50c79
+bench exchange-shell/tests/cores_redirect.h e7fdeeaa1b66f3e40de1006681b4922a657fd37d9b6e13572f4cb06088f02264
+bench exchange-shell/host/exchange_platform.c 66144a3286ed69496de7290c86ca881cb9e18c330414460d9603c180d00d6dce
+bench exchange-shell/host/exchange_platform.h 08585903eb41bf4f09e0dc10a9267ff81c6e11b187f319ee5280013d02deacb3
+bench fase2/motore/isa.py b15b76f7cd3af99ec01beace8c4776439dcf71f8128af76f4764c7957499b127
+bench isa-v4/genera_v4.py 36e026815b70c018b57467445c8916a28236c8bbc562918045b59630f01393a3
+bench isa-v4/modello_v4.py 65a0521fca44812a3357913075c26d966712c699aa14bfbdf34e78b8b9dc994f
+bench scambio-pcim/bench/real_cores.py fa456f99071b6129e7c632fed4f46a0dc67c29d651c9b0b6e03dfbea4df21b61
+bench scambio-pcim/bench/real_cores.cpp 643cca5bc35c4f622acdaeae2da8aa87349aee1bfd76bd2f7c62c4b7882dd82e
+bench scambio-pcim/bench/memory.h 4619082d389298cd9314c2c97f03a454199ed0ab7307249b5fda8db5d042ed11
+bench scambio-pcim/host/fnxs_host.h b68e3ee8f04aebd4bc87ba043634b5eab661084774494f07ceefeb33c844ea85
+bench fase3/banco/piattaforma_cl.cpp 5f8e62a925aa77aedf5f0cf822ebf491fbaf80898b2db3f1e20f12ce7431fae8
+bench fase3/banco/piattaforma_cl.h 9c8ffe2eafa2971b7f9dfb9898f841c09651ea6a22133b3ab8847dceb38da50c
+bench fase3/banco/rtl.py 850b66cba85d5f4763ac1e74bbaa1c2f382be0703cfd8c554dbc4e1375d638c2
+bench fase3/banco/rtl_cl.py 56982ead20c7ef498298845d70e540b13c306c0fc3f2f79b9990f090a6cb941b
+bench fase3/banco/test_cl.py af06b679f958fb84808c987cf9933a036772e0d33a972e21c21102043b2ea084
+bench fase3/banco/test_guasti_cl.py ef25c8978b576fdb8579d9e791e8a2ff90249d790856fc71c6ad03da46a8a1cd
+bench fase3/host/fnx_host.c 4fba3bfdbe8a11fcdb3a02da46f15323a9639b3517f339f998ad590adaa45831
+bench fase3/host/fnx_host.h d7610ff5b15b80e7b0e0cca425ed2500c4d0d83e425fae10c5f1da977176d23a
+bench fase3/host/fnx_cl_mappa.h 62063c8253ae21bff1d1499fea9362490bb28ac53ec9375dfb4edbceecdaa2aa
+bench fase3/host/piattaforma.h 0ef6e832b37b3efb21a7029210b83a5f4ce81df67029f7fc05268692d08aec6c
+bench fase3/rtl/fnx_macchina.sv 58d156b9d568810c024a8bd8d703c2959da441591b2d3630e498ce86c33789aa
+bench fase3/f2/prendi_aws_cl.sh 76c74c83f53fa492202e0d3291abcef4a1176bfedfa1f129d5b8a08854828e78
