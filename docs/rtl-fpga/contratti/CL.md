@@ -71,7 +71,7 @@ RIPORTATO); gli errori si leggono a 0x08.
 | --- | --- |
 | 0x00 | identità `0x464E5833` ("FNX3"), solo lettura |
 | 0x04 | versione della CL (1), solo lettura |
-| 0x08 | errori della CL (scrivendo 1 un bit si spegne, gli altri restano): bit 0 corsia PCIS con byte enable parziale (scartata), bit 1 indirizzo PCIS fuori dalla finestra, bit 2 `avvio` dall'OCL con una scrittura PCIS non finita (rifiutato), bit 3 burst non INCR o `AxSIZE` ≠ 6 (scritture scartate, letture 0) |
+| 0x08 | errori della CL (scrivendo 1 un bit si spegne, gli altri restano): bit 0 corsia PCIS con byte enable parziale (scartata), bit 1 indirizzo PCIS fuori dalla finestra, bit 2 `avvio` dall'OCL con una scrittura PCIS non finita (rifiutato), bit 3 burst non INCR o `AxSIZE` ≠ 6 (scritture scartate, letture 0). **Solo nella CL della v4:** bit 4 una richiesta persa in un reset dei soli core (0x30) |
 | 0x0C | parole scritte dal PCIS (contatore a 32 bit, solo lettura; 0 dopo il reset) |
 | 0x10 | indirizzo indiretto (`h_addr`) |
 | 0x14 | dato indiretto da scrivere, parte bassa (bit 31-0) |
@@ -79,11 +79,16 @@ RIPORTATO); gli errori si leggono a 0x08.
 | 0x1C | comando: scrivendo 1 si scrive il dato all'indirizzo; scrivendo 0 si legge |
 | 0x20 | dato letto, parte bassa (bit 31-0) |
 | 0x24 | dato letto, parte alta (bit 63-32) |
+| 0x30 | **solo nella CL della v4** (in quella della fase 3 legge 0): reset dei soli core. Bit 0 = 1 tiene ferma nel reset la macchina con i core; il ponte e lo scambio fra le FPGA vanno avanti. L'host scrive 1 e lo rilegge, scrive 0 e lo rilegge, con lo scambio spento e tutte le FPGA ferme |
 | 0x40 + 4k (k 0-15) | registro k della macchina (`h_addr` = 0x8000_0000 + k), parte bassa, con un solo accesso |
+| 0x200-0x3FF | **solo nella CL della v4:** i registri dello scambio fra le FPGA, che non passano dal ponte (`docs/rtl-fpga/scambio-pcim/SCAMBIO.md`) |
 | altro | legge 0, una scrittura non fa niente |
 
 Gli offset stanno in un solo posto per lingua: `localparam` in `fnx_cl.sv`, `#define` in
 `lab/rtl-fpga/fase3/host/fnx_cl_mappa.h`; `test_cl.py` (`prova_mappa`) li confronta fra loro e con questa tabella.
+
+La CL della v4 è `lab/rtl-fpga/core-v4-shell/rtl/` (ponte `fnx4_cl.sv`). Nella sua macchina la zona 6 di `h_addr` legge 0: era dell'anello di prova, che non c'è più. I nomi di 0x30 e del bit 4 non sono ancora
+in `fnx_cl_mappa.h`: li aggiunge il lavoro sul programma host.
 
 ## 3. La finestra PCIS (BAR4 e XDMA, AXI4 a 512 bit)
 

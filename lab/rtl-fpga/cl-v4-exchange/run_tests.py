@@ -45,7 +45,7 @@ def core_alone(circuit, args):
 def alone(group, pool, shares, quick, processes):
     k, n = shares
     if group == 'lint':
-        r = subprocess.run(['bash', os.path.join(HERE, 'lint.sh'), cl_cores.RTL], capture_output=True, text=True)
+        r = subprocess.run(['bash', os.path.join(HERE, 'lint.sh'), cl_cores.RTL or ''], capture_output=True, text=True)
         say(r.returncode == 0, 'lint', (r.stdout or r.stderr).strip()[:600].replace('\n', '; '))
     elif group == 'bridge' and k == 0:
         good, text = bridge.old_tests(('--caso', '1') if quick else ())
@@ -101,7 +101,7 @@ def main():
     groups = a.groups or [*ALONE, 'cores', 'rest']
     t0 = time.time()
     bad = make_rtl.check()
-    say(not bad, 'make_rtl.py --check', '; '.join(bad) or 'the generated files, and those of the other folders, as they should be')
+    say(not bad, 'make_rtl.py --check', '; '.join(bad) or 'the files of the CL and of the tests, as they should be')
     if bad:
         sys.exit(1)
     wanted = [g for g in names if g in groups or 'cores' in groups and g in CORES or 'rest' in groups and g not in CORES]

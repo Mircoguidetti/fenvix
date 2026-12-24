@@ -15,16 +15,30 @@ RADICE = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..'))
 P10 = os.path.join(QUI, '..', '..', 'fase3', 'aws')
 MIO = 'lab/rtl-fpga/core-v4-shell'
 SV = [x.strip() for x in open(os.path.join(QUI, '..', 'sorgenti.txt')) if x.strip() and x[0] != '#']
-F2 = ['lab/rtl-fpga/fase3/f2/fnx_cl_f2.sv', 'lab/rtl-fpga/fase3/f2/fnx_cl_f2_defines.vh']
+F2 = [f'{MIO}/rtl/fnx_cl_f2.sv', 'lab/rtl-fpga/fase3/f2/fnx_cl_f2_defines.vh']
 FILE = [f'{MIO}/aws/tetto.sh', f'{MIO}/aws/rapporti.tcl', *F2, *SV]      # quello che la macchina scarica e controlla
 DESIGN = sorted(os.path.basename(x) for x in F2 + SV)                    # quello che finisce in design/ della CL
 assert len(set(DESIGN)) == len(DESIGN), 'due file con lo stesso nome'
+assert [x for x in DESIGN if 'exchange' in x] and not [x for x in DESIGN if 'anello' in x], 'nei file della CL deve esserci lo scambio vero e non l\'anello'
 N = len(FILE)
 PIANO10, PIANO = 'docs/rtl-fpga/fase3/P10-kit-sintesi-piano.md', 'docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md'
-CARTELLE = f'{MIO}/aws {MIO}/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
+CARTELLE = f'{MIO}/aws {MIO}/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
 CARTELLE10 = 'lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
 
 COLLECT = 'export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/' + f'{MIO}/aws/raccogli.sh | bash'
+
+
+# prima di qualunque chiamata ad AWS: il circuito che sta per partire ha dentro lo scambio vero? Si guarda il codice, senza i commenti
+CIRCUITO = r"""python3 - carico <<'EOP' || { echo "ERRORE: il circuito da spedire non è quello con lo scambio: non accendo niente"; exit 1; }
+import glob, re, sys
+code = {f.rpartition('/')[2]: re.sub(r'//[^\n]*|/\*.*?\*/', ' ', open(f).read(), flags=re.S) for f in glob.glob(sys.argv[1] + '/*.*v*')}
+bad = [] if re.search(r'\bexchange_shell\s+u_exchange\s*\(', code.get('fnx_cl_f2.sv', '')) else ['fnx_cl_f2.sv non contiene lo scambio (exchange_shell u_exchange)']
+bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive') if not re.search(rf'\bmodule\s+{m}\b', code.get(m + '.sv', ''))]
+bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
+print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no')
+sys.exit(bool(bad))
+EOP
+"""
 
 
 class Tra:
@@ -48,6 +62,7 @@ CAMBI = {
         ('Fase 3, P10: user-data', 'Sintesi del core v4: user-data', 1),
         (Tra('FILE="$P/aws/tetto.sh', 'for f in $FILE $P/aws/sulla_macchina.sh'), 'FILE="' + '\n  '.join(FILE).replace(MIO, '$P') + '"\n', 1),
         (' FNX_SOLO_SIM=${FNX_SOLO_SIM:-0}', '', 1),
+        ('for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN; do', CIRCUITO + 'for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN; do', 1),
         ('(XSIM o la sintesi che non compilano)', '(la sintesi che non legge il codice)', 1),
         ("contate dall'accensione come l'allarme (UTC e ora italiana)", "contate dall'accensione come l'allarme", 1),
         (Tra('ora() { echo', 'echo "== 5. attendo'), 'ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) \'+%d/%m alle %H:%M\'; }   # sempre ora italiana\n', 1),
@@ -129,6 +144,9 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
          f'for f in {" ".join(DESIGN)}; do', 1),
         (Tra('cp $D/file/fnx_cl_f2_base_test.sv', 'dice "cl|$CL|design:'), '', 1),
         ("|traccia $(head -1 $D/traccia.txt)|$(minuti)min", '|$(minuti)min', 1),
+        # una riga FNX è lunga al più 300: l'elenco dei file ne prende più d'una
+        (r'''|design: $(cd $CL/design && ls | tr '\n' ' ')|$(minuti)min"''', r'''|$(minuti)min"
+(cd $CL/design && ls | tr '\n' ' ' | fold -sw 240; echo) | while read -r r; do dice "design|$r"; done''', 1),
         (Tra('# 4. simulazione: make del kit', '# 5. build di AWS'), '', 1),
         ('# 5. build di AWS', '# 4. build di AWS', 1),
         # prima gli errori e gli avvisi di posto e instradamento: sono quelli che cambiano il risultato
@@ -138,7 +156,7 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
         ('# 6. rapporti sui DCP', '# 5. rapporti sui DCP', 1),
         ("# la riga Slack dei 10 percorsi",
          "# le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo\n"
-         "copia <(awk -F'|' '{ n = $2; gsub(/ /, \"\", n) } n ~ /^(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo)$/ && !v[n]++' "
+         "copia <(awk -F'|' '{ n = $2; gsub(/ /, \"\", n) } n ~ /^(Instance|u_exchange|u_fnx|u_m|u_m4|u_passo|u_raccolta|u_consegna|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo)$/ && !v[n]++' "
          "$D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20\n# la riga Slack dei 10 percorsi", 1),
         ('fine "sim=$SIM|build=$B"', 'fine "build=$B"', 1),
         # so that regola.py can tell a run from one with a damaged line
@@ -186,6 +204,19 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
         ("oltre l'ora limite: rilancia raccogli.sh subito", "oltre l'ora limite: rilancia subito questo comando", 1),
         ('*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;', '*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto \\$(cat $T/stato); exit 0;;', 1),
         (CARTELLE10, CARTELLE, 1),
+        # the circuit to be sent is not the one with the exchange: it stops before any call to AWS
+        ('# caso 17: raccogli.sh con la macchina già', r'''# caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
+# blocco), l'involucro vecchio con l'anello, un file dello scambio vuoto. Con i file giusti la stessa copia parte
+X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
+for c in giusto top-vecchio riga blocco anello vuoto; do
+  rm -rf $R2/lab; (cd $RADICE && tar cf - ''' + CARTELLE + r''') | tar xf - -C $R2
+  case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
+    anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;; esac
+  pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$R2 bash $QUI/lancia.sh 2>&1); rc=$?
+  if [ $c = giusto ]; then controlla "$O" "lo scambio vero c'è, l'anello no" circuito-$c; controlla "$O" "CORSA PARTITA" circuito-$c
+  else controlla "$O" "non accendo niente" circuito-$c; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] || { echo "ERRATO (circuito-$c): codice $rc, o chiamato aws"; ok=0; }; fi
+done
+# caso 17: raccogli.sh con la macchina già''', 1),
     ],
     'test_macchina.sh': [
         ('# Fase 3, P10: prova', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/test_macchina.sh: non si cambia a mano): prova', 1),
@@ -194,7 +225,7 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
         (CARTELLE10, CARTELLE, None),
         ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', None),
         ('proc report_utilization {args} {', 'proc report_utilization {args} {\n'
-         '  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_fnx u_m u_anello u_m4}\n'
+         '  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_exchange u_fnx u_m u_m4}\n'
          '    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\\[$k\\].u_core" u_alu u_rf cp0 "g_core\\[$k\\].u_nodo" }; lappend r u_consegna u_passo u_raccolta\n'
          '    foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }', 1),
         ('echo "CRITICAL WARNING: [Constraints 18-1056] finto" > $LOGF',
@@ -203,10 +234,13 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
   if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "  # of routable nets... : 9 :"; close $fd; return }
   return [expr {[lindex $args end] eq "ROUTED_FULLY"}] }
 proc get_cells {args} { set r {}
-  foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\\[0\\].u_core/cas_q_reg g_core\\[0\\].u_core/st_val_reg\\[2\\]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }; return $r }
+  foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\\[0\\].u_core/cas_q_reg g_core\\[0\\].u_core/st_val_reg\\[2\\]
+    g_core\\[0\\].u_core/im_reg_uram_0 g_core\\[0\\].u_core/mem_reg_uram_0} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }
+  return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
+proc get_pins {args} { return pin }
 proc get_timing_paths {args} { return s1 }
 ''', 1),
-        ("  if {$o eq \"h1\"} { return 0.021 }\n", "  if {$p eq \"NAME\"} { return $o }\n", 1),
+        ("  if {$o eq \"h1\"} { return 0.021 }\n", "  if {$p eq \"NAME\"} { return $o }\n  if {$p eq \"REF_NAME\"} { return [expr {[string match *_uram_* $o] ? \"URAM288\" : \"FDRE\"}] }\n  if {$p eq \"LOGIC_VALUE\"} { return zero }\n", 1),
         ('return u_m/nodo_3/r_q_reg/C', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C', 1),
         ('return u_m/nodo_4/d_reg/D', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D', 1),
         ('FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \\', 'FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \\', 1),
@@ -219,19 +253,21 @@ proc get_timing_paths {args} { return s1 }
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
 fatto() { verdict $1; [''', 1),
-        ('"design: cl_id_defines.vh fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_core.sv fnx_macchina.sv fnx_nodo.sv rf_diviso_rete256_lutram.v"\n'
+        ('ha passa "design: cl_id_defines.vh fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_core.sv fnx_macchina.sv fnx_nodo.sv rf_diviso_rete256_lutram.v"\n'
          '  ha passa "traccia FNXTRACCIA 1 8077"\n'
          '  ha passa "FNX|sim_avanzamento|"; ha passa "FNX|sim|esito=PASS|codice=0|"; ha passa "FINE|errori=0|ops=8077/8077|protocollo=0"\n',
-         '"design: ' + ' '.join(sorted(['cl_id_defines.vh', *DESIGN])) + '"\n  non_ha passa "FNX|sim"\n', 1),
+         '''[ "$(grep '^FNX|design|' <<<"$CONS")" = "$(printf '%s\\n' ''' + ' '.join(sorted(['cl_id_defines.vh', *DESIGN])) + ''' | tr '\\n' ' ' | fold -sw 240 | sed 's/ *$//; s/^/FNX|design|/')" ] '''
+         '''|| { echo "ERRATO (passa): file del circuito"; ok=0; okc=0; }\n'''
+         '  non_ha passa "FNX|sim"\n', 1),
         ('FNX|tempi|post_route|wns_ns=-0.250|whs_ns=0.021', 'FNX|tempi|post_route', 1),
         ('  ha passa "FNX|percorso|peggiore|gruppo=clk_main_a0|slack_ns=-0.250|richiesto_ns=4.000|fmax_mhz=235.3|livelli=12|dati_ns=4.100"\n'
          '  ha passa "FNX|percorso_da|clk_main_a0|u_m/nodo_3/r_q_reg/C"; ha',
          '  ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"\n'
          '  ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"\n'
-         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|host=?|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"\n'
+         '  ha passa "FNX|pezzi|alu=1 cassetta=1 exchange=1 memoria=1 passo=1 programma=1 raccolta=1"; ha passa "FNX|memorie|core contati=1|URAM per core: 1 core con 2 (programma 1, dati 1)"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|memoria=235.3|host=?|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"\n'
          '  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"\n'
          '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
-         '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
+         '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
         ('"|sim=PASS|build=codice_0|"; righe_giuste passa', '"min|build=codice_0|"; righe_giuste passa', 1),
         (Tra('  # il kit al posto giusto: test e file', '  grep -q "^vivado -mode batch -source build_all.tcl'), '', 1),
         (Tra('  [ "$(cat $T/waves_usato.tcl)" =', '  # freni: solo quelli'), '', 1),

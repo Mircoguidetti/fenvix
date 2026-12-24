@@ -5,6 +5,9 @@
   scambio  peggiore fra gli altri che avrebbe anche la B (raccolta e consegna)
   host     peggiore fra il ponte o la porta dell'host e il resto. Non entra nel conto: è uguale in tutte le strade. Se è il più lento di tutti
            cambia il passo dopo (tabella STEPS)
+  memoria  peggiore fra i percorsi che partono o arrivano nelle memorie dei core, che dal 24/12/2026 sono nelle URAM (programma e dati). Non entra
+           nel conto, perché la B non le ha uguali, ma entra nel clock vero; se è sotto il 95 % di C il programma dice di correggerla per prima.
+           La sintesi del 24/12 non ha questo numero: le sue righe si leggono lo stesso
 
 Il clock della B è C = min(oggi, scambio): i pezzi della v4 che la B avrebbe uguali. La corsa del core di oggi (P10) è finita a 112,9 MHz
 (MISURATO su AWS, RIPORTATO dal coordinatore il 23/12), ma il suo percorso peggiore è il filo fra il ponte dell'host e i core, che ora ha dei
@@ -25,7 +28,7 @@ ricerca ha trovato percorsi della sua porta, quindi non è lei la più lenta. La
 lr10 vale CONFRONTO-D4.md §5 punto 4.
 
 Uso: python3 regola.py --corsa FILE [rifatte]        FILE: quello che stampa raccogli.sh, anche incollato
-     python3 regola.py S oggi scambio host [rifatte]        python3 regola.py non-riesce [rifatte]        python3 regola.py senza-numeri
+     python3 regola.py S oggi scambio host [rifatte] [memoria=MHZ]        python3 regola.py non-riesce [rifatte]        python3 regola.py senza-numeri
      python3 regola.py --prova        python3 regola.py --tabella
      rifatte: sintesi fatte dopo la prima andata male (SOTTO o NON RIESCE), contando questa ma non quelle SENZA NUMERI: 0 finché nessuna prima di questa è andata male,
      poi 1, poi sempre 2
@@ -97,6 +100,9 @@ SOTTO_NOTE = ('se il percorso peggiore solo v4 va dalla consegna alle cassette, 
               'core (k_...), si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che l\'host scrive a motore fermo (elenco nel piano, §4), prima si '
               'guarda se è un percorso vero')
 HOST_NOTE = "il più lento di tutti è la porta dell'host: Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero"
+MEMORY_FIRST = ('prima si corregge la memoria nelle URAM, che va meno del 95 % del clock della B: prima di pagare un\'altra sintesi e prima del resto del circuito. Non entra '
+                'nella regola e non è un motivo per passare alla B')
+MEMORY_NOTE = 'il pezzo più lento di tutti è la memoria nelle URAM'
 SCAMBIO_LENTO = ('raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Proposta: si tiene la v4, si corregge prima quel pezzo, che '
                  'servirebbe anche alla B, insieme al peggiore solo v4, e si rifà il conto con la sintesi dopo')
 OGGI_LENTO = ('i pezzi di oggi vanno più piano dentro la v4 che da soli. Proposta: si guarda perché (riga FNX|da_a: fili lunghi, posto) e si corregge '
@@ -125,14 +131,19 @@ def count_used(repeats):
     return f'conto usato: {repeats} sintesi rifatte dopo la prima andata male, questa compresa (si cambia con il numero in fondo al comando)'
 
 
-def risposta(s, oggi, scambio, host, repeats=0):
+def risposta(s, oggi, scambio, host, repeats=0, memoria=None):
     """le righe da leggere"""
     n = (s, oggi, scambio)
     e = esito(*n)
     host_slowest = host is not None and host < min(*n, TETTO)
     r = ['regola del 95 %: {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in conti(*n))), f'{e}: {next_step(e, host_slowest, repeats)}', count_used(repeats)]
-    if host_slowest:
+    memory_slowest = memoria is not None and memoria < min(*n, TETTO, *[host] * (host is not None))
+    if memory_slowest:
+        r.append(MEMORY_NOTE + (". Fra gli altri lo è la porta dell'host" if host_slowest else '') + ': Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero')
+    elif host_slowest:
         r.append(HOST_NOTE)
+    if memoria is not None and min(Fraction(str(memoria)), TETTO) < SOGLIA * min(*(Fraction(str(x)) for x in (oggi, scambio)), TETTO):
+        r.append(MEMORY_FIRST)
     if e == INCERTO:
         r += ['proposta: ' + x for x in proposals(*n)]
     if e == SOTTO:
@@ -145,6 +156,8 @@ def risposta(s, oggi, scambio, host, repeats=0):
     letta = host is not None
     if not letta:
         del q["porta dell'host"]                                # no search found a path of it (rapporti.tcl), so not the slowest
+    if memoria is not None:
+        q['memoria nelle URAM'] = memoria
     vero = min(min(q.values()), TETTO)
     chi = '' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)
     r.append(f'clock vero di questa v4: {vero:g} MHz{chi}')
@@ -172,7 +185,7 @@ def fingerprint(text):
 
 
 def read_run(text):
-    """(verdict or None if the numbers decide, [S, oggi, scambio, host] or None, why)"""
+    """(verdict or None if the numbers decide, [S, oggi, scambio, host, and memoria=... if the run has it] or None, why)"""
     lines = [m[1].strip().split('|') for m in re.finditer(r'^[ \t]*(FNX\|.*)', text, re.M)]
 
     def of(*start):
@@ -207,7 +220,7 @@ def read_run(text):
         if 'S' not in v or v['errori'] != '0':
             raise Unreadable('il circuito c\'è, ma i suoi numeri mancano o sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia '
                              'la sintesi: decide Claude con gstack')
-        return None, [v[k] for k in ('S', 'oggi', 'scambio', 'host')], f'riga finale, {x[-1]}'
+        return None, [*(v[k] for k in ('S', 'oggi', 'scambio', 'host')), *(f'memoria={v[k]}' for k in v if k == 'memoria')], f'riga finale, {x[-1]}'
     if of('build', 'tempo_scaduto'):
         return FAILED, None, 'la build si è fermata al tempo massimo'
     if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', '|'.join(x[2:])) for x in of('build_errore')):
@@ -228,8 +241,8 @@ def from_run(text, repeats):
 
 def check_runs():
     """One case for every way a run can end; what each row does is checked in `check_steps`."""
-    def numbers(host, end, s='130.0', errors=0):
-        return f'S={s}|oggi=200.0|scambio=210.0|host={host}|conto_pezzi=65.00%|conto_severo=65.00%|errori={errors}|{end}'
+    def numbers(host, end, s='130.0', errors=0, memory=''):       # without memory: the lines of the synthesis of 24/12
+        return f'S={s}|oggi=200.0|scambio=210.0{memory}|host={host}|conto_pezzi=65.00%|conto_severo=65.00%|errori={errors}|{end}'
     final, worst, routed = 'FNX|regola|finale|', 'FNX|regola|dai 20.000 arrivi peggiori|', 'post_route: collegato tutto'
     start = 'FNX|INIZIO|2026-12-24T18:00:00Z|m7i|commit=0123456789ab|16 cpu\n'
 
@@ -296,7 +309,10 @@ def check_runs():
         damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))]
         for other in damaged:
             assert from_run(other, '1').startswith(('NON SI DECIDE NIENTE: ', answer)), (other, answer)
-    assert from_run(run(good), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1)))
+    assert from_run(run(good), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1))) and 'memoria' not in from_run(run(good), '1')
+    for memory, value in (('170.5', 170.5), ('250.0', 250)):
+        assert from_run(run(final + numbers('190.0', routed, memory=f'|memoria={memory}')), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1, value))), memory
+    assert from_run(run(final + numbers('190.0', routed, memory='|memoria=?')), '0').splitlines()[-1].startswith('memoria nelle URAM non trovata')
     with tempfile.TemporaryDirectory() as d:
         name = os.path.join(d, 'corsa.txt')
         with open(name, 'w', encoding='utf-8') as f:
@@ -369,6 +385,21 @@ def prova():
                              ((139.9, 140, 140, 140), ['V4: ', 'sotto i 140'], ['almeno 140']), ((140, 140, 140, 140), ['V4: ', 'almeno 140'], ['sotto i'])]:
         t = '\n'.join(risposta(*n))
         assert all(y in t for y in dentro) and not any(y in t for y in fuori), (n, t)
+    # the memory changes neither the verdict nor the step, whatever it is; it is said when it is the slowest, and when it is under 95 % of C, also if something else is slower
+    for *n, m in itertools.product(range(100, 291, 30), repeat=5):
+        a, b, c = risposta(*n), risposta(*n, 0, m), min(n[1], n[2], 250)
+        assert a[:3] == b[:3] and (MEMORY_FIRST in b) == (20 * min(m, 250) < 19 * c) and any(x.startswith(MEMORY_NOTE) for x in b) == (m < min(*n, 250)), (n, m, b)
+        assert (HOST_NOTE in b) == (n[3] < 250 and n[3] < min(n[:3]) and n[3] <= m), (n, m, b)
+        assert f'clock vero di questa v4: {min(*n, m, 250)} MHz' in '\n'.join(b) and ('memoria nelle URAM' in '\n'.join(x for x in b if 'clock vero' in x)) == (m == min(*n, m) < 250), (n, m, b)
+    for n, dentro, fuori in [((230, 230, 230, 168, 0, 170), ['V4: ', HOST_NOTE, MEMORY_FIRST, "168 MHz, per porta dell'host"], [MEMORY_NOTE]),
+                             ((160, 240, 240, 240, 0, 165), ['SOTTO: ', MEMORY_FIRST, '160 MHz, per solo v4'], [MEMORY_NOTE]),
+                             ((230, 230, 230, 240, 0, 170), ['V4: ', MEMORY_NOTE, MEMORY_FIRST, '170 MHz, per memoria nelle URAM'], [HOST_NOTE, 'sotto i 140']),
+                             ((230, 230, 230, 240, 0, 135), ['V4: ', MEMORY_FIRST, 'sotto i 140'], ['almeno 140']),
+                             ((230, 230, 230, 240, 0, 225), ['V4: ', MEMORY_NOTE, '225 MHz'], [MEMORY_FIRST]), ((230, 230, 230, 240, 0, 260), ['230 MHz'], [MEMORY_FIRST, MEMORY_NOTE])]:
+        t = '\n'.join(risposta(*n))
+        assert all(y in t for y in dentro) and not any(y in t for y in fuori), (n, t)
+    out = subprocess.run([sys.executable, os.path.abspath(__file__), '130', '200', '210', '120', '1', 'memoria=110'], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == '\n'.join(risposta(130, 200, 210, 120, 1, 110)), out
     out = subprocess.run([sys.executable, os.path.abspath(__file__), '130', '200', '210', '120', '1'], capture_output=True, text=True, check=True).stdout
     assert out.strip() == '\n'.join(risposta(130, 200, 210, 120, 1)), out      # the real command line, all five numbers
     assert main(['non-riesce']).startswith('NON RIESCE: si corregge') and all(main(['non-riesce', x]).startswith('NON RIESCE: strada B') for x in '12')
@@ -390,10 +421,14 @@ def main(args):
     if args[:1] == ['non-riesce'] and args[1:] in ([], ['0'], ['1'], ['2']):
         n = int((args[1:] or [0])[0])
         return f'{FAILED}: {next_step(FAILED, False, n)}\n{count_used(n)}'
-    assert len(args) in (4, 5) and args[4:] in ([], ['0'], ['1'], ['2']), __doc__
+    memory = [x.removeprefix('memoria=') for x in args if x.startswith('memoria=')]
+    args = [x for x in args if not x.startswith('memoria=')]
+    assert len(args) in (4, 5) and args[4:] in ([], ['0'], ['1'], ['2']) and len(memory) < 2, __doc__
     n = [None if (i, x) == (3, '?') else float(x) for i, x in enumerate(args[:4])]
-    assert all(x is None or 0 < x < 10000 for x in n), __doc__
-    return '\n'.join(risposta(*n, *map(int, args[4:])))
+    m = None if memory in ([], ['?']) else float(memory[0])
+    assert all(x is None or 0 < x < 10000 for x in (*n, m)), __doc__
+    out = risposta(*n, *map(int, args[4:] or ['0']), m)
+    return '\n'.join(out + ['memoria nelle URAM non trovata fra i percorsi: il clock vero può essere più basso, si guardano le righe FNX|memorie'] * (memory == ['?']))
 
 
 if __name__ == '__main__':

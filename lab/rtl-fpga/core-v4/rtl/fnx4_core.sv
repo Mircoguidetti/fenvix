@@ -15,6 +15,8 @@
 //
 // Porta dell'host, a motore fermo (`attivo` = 0). Spazi: 0 registri, 1 memoria, 2 programma, 3 controllo: 0-31 tabella
 // delle funzioni, 32 lunghezza del programma, 33 Rd, 34 parole di memoria del core (sola lettura; 0: senza memoria), 8.192 + 2 · posto + copia cassetta. Dato al ciclo dopo la richiesta.
+//
+// Program and local memory are in the URAMs, one each with W = 16,384 and P = 4,096 (docs/rtl-fpga/cl-v4-exchange/RISULTATI.md).
 module fnx4_core #(
   parameter int L = 14,          // latenza; L >= 3
   parameter int W = 16384,       // parole della memoria locale
@@ -67,7 +69,6 @@ module fnx4_core #(
   output logic        e_secca        // la raccolta ha tolto un valore che non c'era
 );
   localparam int PB = $clog2(P);
-  localparam int WB = (W > 1) ? $clog2(W) : 1;
   localparam int CB = $clog2(2 * CP);
   localparam int XB = $clog2(XF);
 
@@ -99,7 +100,7 @@ module fnx4_core #(
     logic [4:0]  gira;                    // campi {rd, a, b, c, d} in una zona doppia
     logic [63:0] w;
   } voce_t;
-  logic [63:0] im [0:P-1];
+  (* ram_style = "ultra" *) logic [63:0] im [0:P-1];
   logic [PB:0] plen;                      // parole di programma (0 .. P)
   logic [PB:0] pc;
   logic [63:0] im_q;
@@ -206,7 +207,10 @@ module fnx4_core #(
     .rd0(rd0), .rd1(rd1), .rd2(rd2), .rd3(rd3), .ris(alu));
 
   // memoria locale e cassetta: indirizzi allo stadio 1, parola allo stadio 2
-  logic [15:0] mem [0:W-1] /*verilator public_flat_rw*/;
+  // local memory: rows of 4 words, the shape of a URAM. Word a is quarter a[1:0] of row a / 4; a write changes one quarter
+  localparam int RIGHE = (W + 3) / 4;
+  localparam int RB = (RIGHE > 1) ? $clog2(RIGHE) : 1;
+  (* ram_style = "ultra" *) logic [63:0] mem [0:RIGHE-1] /*verilator public_flat_rw*/;
   logic [15:0] cas [0:2*CP-1] /*verilator public_flat_rw*/;
   wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0];            // base + V[a] (< W in un programma valido)
   logic [15:0] mem_q, cas_q;
@@ -273,10 +277,18 @@ module fnx4_core #(
   wire [15:0] m_ra = attivo ? ind : {1'b0, h_off[14:0]};
   generate
     if (MEM) begin : g_mem
+      logic [63:0] mem_riga;
+      logic [1:0]  mem_quarto;
+      logic        mem_oltre;
       always_ff @(posedge clk) begin
-        if (m_we && m_wa < 16'(W)) mem[m_wa[WB-1:0]] <= m_wd;
-        mem_q <= (m_ra < 16'(W)) ? mem[m_ra[WB-1:0]] : 16'd0;
+        for (int q = 0; q < 4; q++) if (m_we && m_wa < 16'(W) && m_wa[1:0] == 2'(q)) mem[m_wa[2 +: RB]][16*q +: 16] <= m_wd;
+        mem_riga <= mem[m_ra[2 +: RB]];
+        mem_quarto <= m_ra[1:0];
+        mem_oltre <= m_ra >= 16'(W);
       end
+      // the word is chosen after the memory. LLD and LST in flight on the same word are forbidden (ISA 2.4), on the same row they are not:
+      // the quarters that are not being written come out right whichever port the URAM serves first
+      assign mem_q = mem_oltre ? 16'd0 : mem_riga[16*mem_quarto +: 16];
     end else begin : g_senza
       assign mem_q = 16'd0;
     end

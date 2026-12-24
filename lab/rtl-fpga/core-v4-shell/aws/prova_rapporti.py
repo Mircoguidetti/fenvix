@@ -1,13 +1,16 @@
 """Prova di rapporti.tcl senza Vivado (PIANO-sintesi-v4.md §3.4): Tcl vero, comandi di Vivado finti, nomi dei registri veri.
 
-1. Yosys legge la CL (2 x 2 core, L 14) e dà l'elenco di tutti i registri e di tutte le memorie. Ognuno deve finire in un pezzo:
-   quello atteso è in una tabella scritta qui a mano, segnale per segnale, che non usa le espressioni di rapporti.tcl. Un
+1. Yosys legge il top intero (2 x 2 core, L 14), dagli stessi file che la macchina scarica più quelli finti di AWS, e dà l'elenco di tutti i registri e di
+   tutte le memorie. Ognuno deve finire in un pezzo, nessuno in "altro": quello atteso è in una tabella scritta qui a mano, segnale per segnale, che non usa le espressioni di rapporti.tcl. Un
    segnale nuovo nel codice che non è nella tabella è un errore. Si provano anche i nomi che Vivado può dare (FSM_, _rep, _srl,
    memorie fatte di LUT, blocchi generate).
 2. Un Vivado finto con migliaia di percorsi a caso fra quei registri: S, C, i peggiori di ogni pezzo e i conti devono essere
    quelli ricalcolati qui. Il finto si comporta come UG835 e UG894: con -quiet un errore non si vede, e una raccolta di più di 500
    oggetti non si può trasformare in lista. Poi i casi storti: DCP mancanti, una ricerca che fallisce, un registro sconosciuto, un gruppo
    sbagliato, il tempo che finisce a metà.
+3. La shell di AWS, che nella rete di Yosys non c'è, con celle scritte a mano: resta nella classe host, anche quando parla con lo scambio.
+4. Il conto dei core e delle URAM, anche con un core o una memoria in meno.
+5. Le stesse prove con rapporti.tcl rotto apposta (GUASTI): devono fallire tutte.
 
 Uso: python3 prova_rapporti.py
 """
@@ -16,36 +19,54 @@ import json
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(QUI))
+sys.path.insert(0, QUI)
+import fai_aws  # noqa: E402
 import regola  # noqa: E402
 
 RADICE = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..'))
 YOSYS = os.environ.get('FNX_YOSYS', '/home/claude/strumenti/venv-yosys/bin/yowasp-yosys')
 TCLSH = os.environ.get('FNX_TCLSH', '/home/claude/strumenti/inst-tcl/bin/tclsh8.6')
-PREF = 'WRAPPER/CL/u_fnx/'
+AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
+CL, PREF = 'WRAPPER/CL/', 'WRAPPER/CL/u_fnx/'
+TCL = os.path.join(QUI, 'rapporti.tcl')
 
 # modulo -> pezzo, oppure {segnale: pezzo}. st_*[2] (la fine della ALU) è a parte: vedi atteso()
-CORE = {**dict.fromkeys('im im_q im_primo im_ultimo im_vq pc c_n c_testa c_coda coda testa testa_v resto par finito'.split(), 'emissione'),
+CORE = {'im': 'programma', **dict.fromkeys('im_q im_primo im_ultimo im_vq pc c_n c_testa c_coda coda testa testa_v resto par finito'.split(), 'emissione'),
         **dict.fromkeys('s1_v s1_op s1_par s1_rd s1_imm s1_k s1_k2 s1_lo s1_w s1_f s1_base s1_core st_t st_chi st_rd st_val'.split(), 'stadi'),
-        **dict.fromkeys('mem mem_q'.split(), 'memoria'), **dict.fromkeys('cas cas_q'.split(), 'cassetta'),
+        **dict.fromkeys('mem mem_riga mem_quarto mem_oltre'.split(), 'memoria'), **dict.fromkeys('cas cas_q'.split(), 'cassetta'),
         **dict.fromkeys('xf x_w x_r x_testa'.split(), 'coda'), **dict.fromkeys('inj_v inj_dst inj_rd inj_val'.split(), 'rete'),
         **dict.fromkeys('q_sp q_cas q_ctl plen rd_doppi'.split(), 'porta')}
 MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_agenda n_passi n_stato rnd k_rnd q_max q_ack q_macch q_reg'.split(), 'porta'),
             **dict.fromkeys('err e_core e_riga r_rst'.split(), 'errori'), **dict.fromkeys('k_attivo k_prep_inizio k_prep_fine'.split(), 'stato'),
             **dict.fromkeys('k_av k_fine k_j0'.split(), 'passo'),
             **dict.fromkeys('d_req d_we d_avvio d_core d_addr d_wd r_req r_we r_avvio r_addr r_wd r_letto r_rd a_reg b_reg a_ack b_ack b_riga h_ack h_rd'.split(), 'ponte')}
-TABELLA = {'fnx_cl': 'ponte', 'fnx_macchina': {**dict.fromkeys('n_req n_we n_addr n_wd m_rst'.split(), 'ponte'), **dict.fromkeys('freno y_leggi y_scrivi y_quale y_wd z_leggi z_scrivi z_quale z_wd q_reg'.split(), 'anello')},
-            'fnx4_anello': 'anello', 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
+TABELLA = {'fnx_cl_f2': 'ponte', 'fnx_cl': 'ponte', 'fnx_macchina': dict.fromkeys('n_req n_we n_addr n_wd m_rst'.split(), 'ponte'),
+           **dict.fromkeys('exchange_shell exchange_skid exchange_ocl_tap fnxs_exchange fnxs_send fnxs_receive'.split(), 'exchange'), 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
            'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato', pcnt='stato', attivo='stato', quasi='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
            'fnx_nodo': 'rete', 'rf_diviso_rete256_lutram': 'banco', 'copia_bram_256': 'banco', 'copia_lr_256': 'banco'}
 DA_V4, A_V4 = {'passo', 'cassetta', 'coda', 'altro'}, {'stato', 'passo', 'emissione', 'cassetta', 'coda', 'altro'}
 CONTANO = ('solo_v4', 'oggi', 'scambio')
-COME_OGGI = {'banco', 'alu', 'stadi', 'memoria', 'rete', 'errori'}
+COME_OGGI = {'banco', 'alu', 'stadi', 'rete', 'errori'}
+MEMORIE = ('memoria', 'programma')
+# la shell di AWS, che nella rete di Yosys non c'è: tutto quello che non sta in CL, e il blocco SH_DDR che il top contiene
+SHELL = ('WRAPPER/IO_SHIM/sh_ocl/awaddr_q_reg[3]', 'WRAPPER/IO_SHIM/u_exchange_like/x_reg', 'static_sh/SH/pcie/x_reg[1]', 'WRAPPER/CL/SH_DDR/ddr/x_reg[2]_rep', 'boot_reg')
+# rapporti.tcl rotto apposta: (che cosa, testo, testo rotto)
+GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $nome]} { return exchange }\n', ''),
+          ('il programma non è un pezzo', '  programma "$CORE[reg im]" \\\n', ''),
+          ('la shell fra i nomi sconosciuti', '  return shell\n', '  return altro\n'),
+          ('SH_DDR come se fosse nostro', ' && ![string match SH_DDR/* $n]', ''),
+          ('la memoria pesa sulla v4', '{ return memoria }', '{ return solo_v4 }'),
+          ('il numero della memoria non esce', 'set mem [mhz ', 'set mem ? ;# [mhz '),
+          ('una URAM per pezzo, comunque', 'incr uram($k,$p)', 'set uram($k,$p) 1'),
+          ('i core sono sempre quelli chiesti', '[array size core]', '4'))
 
 
 def atteso(modulo, segnale, indice=None):
@@ -56,10 +77,10 @@ def atteso(modulo, segnale, indice=None):
 
 
 def classe(da, a):
-    if 'anello' in (da, a):
-        return 'prova'
-    if da == 'ponte' or a in ('ponte', 'porta'):
+    if 'shell' in (da, a) or da == 'ponte' or a in ('ponte', 'porta'):
         return 'host'
+    if da in MEMORIE or a in MEMORIE:
+        return 'memoria'
     if a == 'errori' and da in ('stato', 'emissione', 'stadi'):
         return 'solo_v4'
     if da in DA_V4 or a in A_V4:
@@ -70,12 +91,12 @@ def classe(da, a):
 def registri():
     """[(nome come lo scrive Vivado, modulo, segnale)] di tutti i registri e di tutte le memorie."""
     with tempfile.TemporaryDirectory() as t:
-        file = [x.strip() for x in open(os.path.join(QUI, '..', 'sorgenti.txt')) if x.strip() and x[0] != '#']
-        for f in file:
-            with open(os.path.join(t, os.path.basename(f)), 'w') as g:
-                g.write(open(os.path.join(RADICE, f)).read())
-        r = subprocess.run([YOSYS, '-Q', '-T', '-p', 'read_slang --threads 1 --keep-hierarchy --top fnx_cl -GNX=2 -GNY=2 '
-                            + ' '.join(os.path.basename(f) for f in file) + '; proc; write_json a.json'], cwd=t, capture_output=True, text=True)
+        file = [os.path.join(RADICE, f) for f in fai_aws.FILE if '/aws/' not in f]
+        for f in [*file, *(os.path.join(AWS, x) for x in ('hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv', 'hdk/common/shell_stable/design/interfaces/cl_ports.vh',
+                                                         'hdk/cl/examples/CL_TEMPLATE/design/cl_id_defines.vh'))]:
+            shutil.copy(f, t)
+        r = subprocess.run([YOSYS, '-Q', '-T', '-p', 'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 -GNX=2 -GNY=2 sh_ddr.stub.sv '
+                            + ' '.join(os.path.basename(f) for f in file if f.endswith(('.sv', '.v'))) + '; proc; write_json a.json'], cwd=t, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-2000:] + r.stderr[-2000:])
         moduli = json.load(open(os.path.join(t, 'a.json')))['modules']
@@ -83,7 +104,7 @@ def registri():
     for m, x in moduli.items():
         nome, _, dove = m.partition('$')
         # "fnx_cl.u_m.u_m4.g_core[0].u_core" -> "u_m/u_m4/g_core[0].u_core/": un blocco generate non apre un livello
-        strada = re.sub(r'(^|/)(u_\w+|c[pn]\d)\.', r'\1\2/', dove.removeprefix('fnx_cl').lstrip('.') + '.') if dove else ''
+        strada = re.sub(r'(^|/)(u_\w+|c[pn]\d)\.', r'\1\2/', dove.removeprefix('fnx_cl_f2').lstrip('.') + '.') if dove else ''
         while (nuova := re.sub(r'([/.])(u_\w+|c[pn]\d)\.', r'\1\2/', strada)) != strada:
             strada = nuova
         visti = set()
@@ -94,7 +115,7 @@ def registri():
                 assert k.startswith('$driver$'), f'{m}: registro senza nome {k}'
                 visti.add(k.removeprefix('$driver$'))
         for s in sorted(visti):                                 # "g_mem.mem_q": anche il nome del blocco generate
-            out.append((PREF + strada + s, nome, s.split('.')[-1]))
+            out.append((CL + strada + s, nome, s.split('.')[-1]))
     return out
 
 
@@ -112,6 +133,16 @@ def celle(regs):
         if modulo == 'fnx4_core' and s.startswith('st_'):
             capo = n.removesuffix(s)
             out |= {f'{capo}{s}_reg[2][1]': 'alu', f'{capo}{s}_reg[2][0]_rep': 'alu', f'{capo}g_st[4].{s}_reg[4][1]': 'stadi', f'{capo}{s}_reg[12][2]': 'stadi'}
+    return out | dict.fromkeys(SHELL, 'shell')
+
+
+def tipi(pezzo, r, urams=1):
+    """{cella: tipo}: a caso, ma ogni core ha nelle URAM il programma (una) e i dati (`urams`), come li fa Vivado"""
+    out = {n: r.choice(['FDRE', 'FDSE', 'RAMB36E2', 'RAMD64E', 'RAM64M8', 'SRL16E']) for n in pezzo}
+    for n in list(out):
+        if m := re.fullmatch(r'(.*/)(im|g_mem\.mem|mem)_reg_bram_0', n):
+            del out[n]
+            out |= {f'{m[1]}{m[2]}_reg_uram_{k}': 'URAM288' for k in range(urams if 'mem' in m[2] else 1)}
     return out
 
 
@@ -136,8 +167,13 @@ proc report_route_status {args} { global STRADE
   if {$STRADE eq "errore"} { error "stato finto non letto" }
   if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "   # of routable nets..................... :      37433 :"; close $fd; return }
   return [lindex $STRADE [lsearch {ROUTED_FULLY ERRORS_IN_ROUTES} [lindex $args end]]] }
-proc get_property {p o} { global ORD
+proc get_pins {args} { if {$::GUASTO eq {pins}} { error finto }; lassign $args - c - f
+  # la porta A legge e la B scrive
+  if {[string match {REF_PIN_NAME =~ DOUT_A\* && IS_CONNECTED} $f]} { return {p1 p2 p3} }; if {[string match {REF_PIN_NAME == RDB_WR_?} $f]} { return "$c/[lindex $f 2]" }; return {} }
+proc get_property {p o} { global ORD REF
   if {$p eq "NAME"} { return $o }
+  if {$p eq "REF_NAME"} { return [dict get $REF $o] }
+  if {$p eq "LOGIC_VALUE"} { return [expr {[string match */RDB_WR_A $o] ? "zero" : "unknown"}] }
   set k [lsearch {STARTPOINT_PIN ENDPOINT_PIN SLACK REQUIREMENT} $p]
   set r {}
   foreach x $o { if {$k >= 0} { lappend r [lindex $ORD [string range $x 1 end] $k] } else { lappend r 7 } }
@@ -162,7 +198,7 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
 '''
 
 
-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0'):
+def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL):
     """rapporti.tcl con quei percorsi: le righe FNX."""
     with tempfile.TemporaryDirectory() as t:
         for d in dcp:
@@ -172,9 +208,10 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
             graffe = lambda x: '{' + x + '}'
             f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset STRADE {graffe(strade)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset ORD {\n'
                     + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} 4.000' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
-                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita]\nsource {QUI}/rapporti.tcl\n')
+                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita]\nsource {tcl}\n')
         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
-        assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+        if r.returncode:
+            raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
         righe = r.stdout.splitlines()
         assert tempo < 99999 or righe[-1] == 'FNX|rapporti_fine'
         righe = [x for x in righe if x != 'tempo finito']
@@ -193,22 +230,25 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
     for a, b, s in percorsi:
         da, arr = pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]]
         c = classe(da, arr)
+        if 'shell' in (da, arr):                                # la vede solo l'altra strada
+            continue
         for k in ((c, arr), (c,)):
             peggio[k] = min(peggio.get(k, 99), s)
     arrivi, primi = {}, {}                                      # l'altra strada vede di ogni arrivo solo il percorso peggiore
     for a, b, s in sorted(percorsi, key=lambda x: x[2]):
-        arrivi.setdefault(b, (classe(pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]]), s))
+        da, arr = pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]]
+        arrivi.setdefault(b, ('shell' if 'shell' in (da, arr) else classe(da, arr), s))
     for c, s in arrivi.values():
         primi[c] = min(primi.get(c, 99), s)
     for (c, *arr), s in peggio.items():
-        if arr and c in CONTANO and arr[0] not in falliti:
+        if arr and c in (*CONTANO, 'memoria') and arr[0] not in falliti:
             riga = [x for x in righe if x.startswith(f'FNX|percorso|{c} -> {arr[0]}|')]
             assert len(riga) == 1 and f'slack_ns={s:.3f}|' in riga[0] and f'|mhz={r1(mhz(s))}|' in riga[0], (c, arr, s, riga)
         if not arr and c in primi:
             riga = [x for x in righe if x.startswith(f'FNX|generale|{c}|')]
             assert len(riga) == 1 and f'slack_ns={primi[c]:.3f}|' in riga[0], (c, primi[c], riga)
     # le tre ricerche dell'host
-    gruppi = {'ponte -> macchina': lambda d, a: d == 'ponte' and a not in ('ponte', 'anello'), 'macchina -> ponte e porta': lambda d, a: d not in ('ponte', 'anello') and a in ('ponte', 'porta'),
+    gruppi = {'ponte -> macchina': lambda d, a: d == 'ponte' and a not in ('ponte', 'shell'), 'macchina -> ponte e porta': lambda d, a: d not in ('ponte', 'shell') and a in ('ponte', 'porta'),
               'dentro il ponte': lambda d, a: d == a == 'ponte'}
     for nome, vale in gruppi.items():
         v = [s for a, b, s in percorsi if vale(pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]])]
@@ -218,18 +258,21 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
     assert [x.split('|')[2] for x in regola] == ['dai 20.000 arrivi peggiori', 'finale'], regola
     prima = {c: primi.get(c) for c in CONTANO}
     finale = {c: min([primi.get(c, 99)] + [s for (k, *arr), s in peggio.items() if arr and k == c and arr[0] not in falliti]) for c in CONTANO}
-    host = (primi.get('host'), peggio.get(('host',)))
-    for v, h, riga in zip((prima, finale), host, regola):
+    minore = lambda *x: min((y for y in x if y is not None), default=None)
+    host = minore(primi.get('host'), primi.get('shell'))
+    host = (host, minore(host, peggio.get(('host',))))
+    mem = (primi.get('memoria'), minore(primi.get('memoria'), *(s for (k, *arr), s in peggio.items() if arr and k == 'memoria' and arr[0] not in falliti)))
+    for v, h, m, riga in zip((prima, finale), host, mem, regola):
         assert riga.endswith('|' + circuito), (circuito, riga)
         if None in v.values():
             assert 'manca la classe' in riga, riga
             continue
         s, oggi, scambio = (min(250, float(r1(mhz(v[c])))) for c in CONTANO)
         c = min(oggi, scambio)
-        h = '?' if h is None else f'{min(250, float(r1(mhz(h)))):.1f}'
+        h, m = ('?' if x is None else f'{min(250, float(r1(mhz(x)))):.1f}' for x in (h, m))
         if falliti:                                             # con una ricerca fallita può mancare anche un percorso dell'host
             h = riga.partition('|host=')[2].partition('|')[0]
-        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|host={h}|conto_pezzi={100 * min(s, c) / c:.2f}%|conto_severo={100 * s / oggi:.2f}%|'
+        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|memoria={m}|host={h}|conto_pezzi={100 * min(s, c) / c:.2f}%|conto_severo={100 * s / oggi:.2f}%|'
         assert vuole in riga, (vuole, riga)
     return regola[1].removesuffix('|' + circuito)
 
@@ -265,45 +308,100 @@ def ended(lines):
         return 'unreadable'
 
 
+def nomi(pezzo, tcl=TCL):
+    """ogni nome, cella e piedino, nel pezzo atteso"""
+    with tempfile.NamedTemporaryFile('w', suffix='.tcl') as f:
+        f.write('proc version {args} { return finto }\nset argv {/nessuna fnx_cl_f2 fnx /tmp}\n'
+                f'source {tcl}\nforeach n {{' + '\n'.join('{' + n + '}' for n in pezzo) + '} { puts "P [pezzo $n] [pezzo $n/D]" }\n')
+        f.flush()
+        r = subprocess.run([TCLSH, f.name], capture_output=True, text=True)
+    detti = [x.split()[1:] for x in r.stdout.splitlines() if x.startswith('P ')]
+    if len(detti) != len(pezzo):
+        raise RuntimeError(r.stderr[-1000:])
+    male = [(n, p, d) for (n, p), d in zip(pezzo.items(), detti) if d != [p, p]]
+    assert not male, male[:5]
+
+
+def disegno(pezzo, seme, tcl=TCL):
+    """un disegno con tre percorsi a caso fra ogni coppia di pezzi: le righe devono tornare con i conti rifatti qui"""
+    per = collections.defaultdict(list)
+    for n, p in pezzo.items():
+        per[p].append(n)
+    r = random.Random(seme)
+    base = {c: r.uniform(-4, 1) for c in ('host', 'memoria', *CONTANO)}
+    percorsi = []
+    for a in per:
+        for b in per:
+            for _ in range(3):
+                percorsi.append((r.choice(per[a]) + '/C', r.choice(per[b]) + '/D', round(base[classe(a, b)] + r.uniform(0, 3), 3)))
+    cell = tipi(pezzo, r)
+    cell |= {n: 'RAMB36E2' for n in {x.rpartition('/')[0] for p in percorsi for x in p[:2]} - set(cell)}
+    righe = corri(cell, percorsi, tcl=tcl)
+    esito = controlla(righe, pezzo, percorsi)
+    assert not [x for x in righe if 'errore' in x.split('|')[1] or 'IL GENERALE' in x or 'nota' in x or 'non_riconosciuto' in x], righe
+    assert sum(x.startswith('FNX|pezzi|') for x in righe) == 1
+    return per, cell, percorsi, righe, esito
+
+
+def memorie(pezzo, percorsi, tcl=TCL):
+    """i core e le loro URAM contati nel circuito, anche quando ne manca uno"""
+    def dice(cell):
+        return [x.removeprefix('FNX|memorie|') for x in corri(cell, percorsi, tcl=tcl) if x.startswith('FNX|memorie|')]
+    r = random.Random(1)
+    cell = tipi(pezzo, r)
+    core = lambda k: f'/g_core[{k}].'
+    dati = re.compile(r'(mem)_reg_uram_\d+$')
+    porte = 'g_core[0].u_core/im_reg_uram_0|porta A: uscite collegate 3, RDB_WR zero|porta B: uscite collegate 0, RDB_WR unknown'
+    # tutto giusto; 32.768 parole, cioè due URAM di dati; un core in meno; i dati del core 2 non sono nelle URAM; nemmeno il programma del core 1
+    casi = ((cell, 4, '4 core con 2 (programma 1, dati 1)', '0|'),
+            (tipi(pezzo, r, 2), 4, '4 core con 3 (programma 1, dati 2)', '0|'),
+            ({n: x for n, x in cell.items() if core(3) not in n}, 3, '3 core con 2 (programma 1, dati 1)', '0|'),
+            ({n: x for n, x in cell.items() if not (core(2) in n and dati.search(n))}, 4, '1 core con 1 (programma 1, dati 0), 3 core con 2 (programma 1, dati 1)', '1|2'),
+            ({n: x for n, x in cell.items() if not (core(1) in n and '/im_reg_uram' in n)}, 4, '1 core con 1 (programma 0, dati 1), 3 core con 2 (programma 1, dati 1)', '0|'))
+    for c, quanti, urams, senza in casi:
+        righe = dice(c)
+        assert righe[:2] == [f'core contati={quanti}|URAM per core: {urams}', f'core senza dati in URAM={senza}'], righe
+        assert any(x.endswith(porte) for x in righe[2:]) and all('porta A: ' in x and '|porta B: ' in x for x in righe[2:]), righe
+    n = next(n for n in cell if n.endswith('/x_w_reg'))
+    assert any('URAM in un altro pezzo: coda' in x for x in dice({**cell, n: 'URAM288'}))
+
+
 def main():
     regs = registri()
     pezzo = celle(regs)
     # 1. i nomi, uno per uno
-    with tempfile.NamedTemporaryFile('w', suffix='.tcl') as f:
-        f.write('proc version {args} { return finto }\nset argv {/nessuna fnx_cl_f2 fnx /tmp}\n'
-                f'source {QUI}/rapporti.tcl\nforeach n {{' + '\n'.join('{' + n + '}' for n in pezzo) + '} { puts "P [pezzo $n] [pezzo $n/D]" }\n')
-        f.flush()
-        r = subprocess.run([TCLSH, f.name], capture_output=True, text=True)
-    detti = [x.split()[1:] for x in r.stdout.splitlines() if x.startswith('P ')]
-    assert len(detti) == len(pezzo), r.stderr[-1000:]
-    male = [(n, p, d) for (n, p), d in zip(pezzo.items(), detti) if d != [p, p]]
-    assert not male, male[:5]
+    nomi(pezzo)
     conti = collections.Counter(atteso(m, s) for _n, m, s in regs)
-    assert set(conti) | {'altro'} == {'ponte', 'anello', 'alu', *DA_V4, *A_V4, 'stadi', 'banco', 'memoria', 'rete', 'errori', 'raccolta', 'consegna', 'porta'}
+    assert set(conti) | {'altro'} == {'ponte', 'exchange', 'alu', *DA_V4, *A_V4, *MEMORIE, 'stadi', 'banco', 'rete', 'errori', 'raccolta', 'consegna', 'porta'}, conti
     print(f'nomi: {len(regs)} registri e memorie da Yosys, {len(pezzo)} nomi alla Vivado, tutti nel pezzo atteso: {dict(conti)}')
 
     # 2. percorsi a caso
-    tutte = list(pezzo)
-    per = collections.defaultdict(list)
-    for n, p in pezzo.items():
-        per[p].append(n)
-    esiti = set()
-    for seme in range(6):
-        r = random.Random(seme)
-        base = {c: r.uniform(-4, 1) for c in ('prova', 'host', *CONTANO)}
-        percorsi = []
-        for a in per:
-            for b in per:
-                for _ in range(3):
-                    x, y = r.choice(per[a]), r.choice(per[b])
-                    percorsi.append((x + '/C', y + '/D', round(base[classe(a, b)] + r.uniform(0, 3), 3)))
-        cell = {n: r.choice(['FDRE', 'FDSE', 'RAMB36E2', 'RAMD64E', 'RAM64M8', 'SRL16E']) for n in tutte}
-        righe = corri(cell, percorsi)
-        esiti.add(controlla(righe, pezzo, percorsi))
-        assert not [x for x in righe if 'errore' in x.split('|')[1] or 'IL GENERALE' in x or 'nota' in x or 'non_riconosciuto' in x], righe
-        assert sum(x.startswith('FNX|pezzi|') for x in righe) == 1
-    assert len(esiti) == 6
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        fatti = list(ex.map(lambda k: disegno(pezzo, k), range(6)))
+    assert len({x[-1] for x in fatti}) == 6
+    per, cell, percorsi, righe, _ = fatti[-1]
     print(f'percorsi: 6 disegni a caso, {len(percorsi)} percorsi ciascuno: S, C, i peggiori di ogni pezzo e i conti sono quelli ricalcolati')
+    memorie(pezzo, percorsi)
+    print('memorie: core e URAM contati, anche con un core, una memoria dei dati o una del programma in meno')
+
+    # 5. rapporti.tcl rotto apposta: almeno una delle tre prove deve accorgersene, e per un conto sbagliato, non perché il programma si ferma
+    def rotto(g):
+        nome, vecchio, nuovo = g
+        with open(TCL) as f:
+            testo = f.read()
+        assert testo.count(vecchio) == 1, (nome, testo.count(vecchio))
+        with tempfile.NamedTemporaryFile('w', suffix='.tcl') as f:
+            f.write(testo.replace(vecchio, nuovo))
+            f.flush()
+            for prova in (lambda: nomi(pezzo, f.name), lambda: disegno(pezzo, 0, f.name), lambda: memorie(pezzo, percorsi, f.name)):
+                try:
+                    prova()
+                except AssertionError:
+                    return
+        raise AssertionError(f'guasto non visto: {nome}')
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        list(ex.map(rotto, GUASTI))
+    print(f'guasti: {len(GUASTI)} errori messi in rapporti.tcl, visti tutti')
 
     assert ended(righe) is None
 
@@ -322,17 +420,16 @@ def main():
     righe = corri(cell, percorsi, dcp=())
     assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe) and ended(righe) == 'SENZA NUMERI'
     # una ricerca che fallisce: si vede nel conto degli errori, e resta quello che dicono i 20.000 arrivi
-    primo = next(n for n in cell if pezzo[n] == 'consegna')
+    primo = next(n for n in cell if pezzo.get(n) == 'consegna')
     righe = corri(cell, percorsi, guasto=primo.replace('[', '\\[').replace(']', '\\]'))
-    assert sum('rapporti_errore' in x for x in righe) == 2, [x for x in righe if 'errore' in x]
-    assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=2') and ended(righe) == 'unreadable'
+    assert sum('rapporti_errore' in x for x in righe) == 3, [x for x in righe if 'errore' in x]
+    assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=3') and ended(righe) == 'unreadable'
     # an error in a report that the rule does not use is said and does not count; without the clock the first way is missing, and that counts
     for broken, reads in (('tempi', None), ('clock', 'unreadable'), ('no clock', 'unreadable')):
         righe = corri(cell, percorsi, guasto=broken)
         assert any('rapporti_errore' in x or 'clock assente' in x for x in righe) and ended(righe) == reads, broken
-    ring = next(n for n in cell if pezzo[n] == 'anello')
-    righe = corri(cell, percorsi, guasto=ring.replace('[', '\\[').replace(']', '\\]'))
-    assert any('rapporti_errore|prova ' in x for x in righe) and righe[-2].endswith('errori=0|post_route: collegato tutto') and ended(righe) is None, righe[-4:]
+    righe = corri(cell, percorsi, guasto='pins')
+    assert any('rapporti_errore|memorie|' in x for x in righe) and righe[-2].endswith('errori=0|post_route: collegato tutto') and ended(righe) is None, righe[-4:]
     # registro sconosciuto: conta come solo v4 e si dice il nome
     n = PREF + 'u_m/u_m4/u_nuovo/x_reg[0]'
     p2, per2 = {**pezzo, n: 'altro'}, percorsi + [(per['banco'][0] + '/C', n + '/D', -9.0), (n + '/C', per['banco'][1] + '/D', -8.5)]

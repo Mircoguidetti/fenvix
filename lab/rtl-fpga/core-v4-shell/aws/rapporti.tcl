@@ -1,10 +1,11 @@
 # Sintesi di prova del core v4: risorse e tempi pezzo per pezzo (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §4).
 # Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita>
 # La parte che apre i DCP e quella delle risorse sono le stesse di fase3/aws/rapporti.tcl. In più, sull'ultimo DCP che si apre:
-# - ogni registro e memoria della CL va in un pezzo (dal nome); ogni percorso in una classe: prova, host, solo_v4, oggi, scambio;
-# - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio e oggi, se poi il tempo finisse;
+# - ogni registro e memoria della CL va in un pezzo (dal nome); ogni percorso in una classe: host, memoria, solo_v4, oggi, scambio;
+# - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio, oggi e memoria, se poi il tempo finisse;
 # - poi, per ogni pezzo di arrivo, il percorso peggiore di ogni classe; le due strade si controllano a vicenda;
 # - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
+# - quanti core ci sono, quante URAM ha ognuno e da che porta si leggono e si scrivono, contati nel circuito;
 # - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
@@ -60,8 +61,6 @@ if {[apri post_opt]} {
 proc reg {nomi} { return "(g_\\w+(\\\[\\d+\\\])?\\.)*(FSM_\\w+?_)?($nomi)_reg(\\W.*|_.*)?" }
 set CORE {u_m4/g_core\[\d+\]\.u_core/}
 set PEZZI [list \
-  anello    {u_anello/.*} \
-  anello    [reg {freno|[yz]_\w+|q_reg}] \
   ponte     [reg {n_req|n_we|n_addr|n_wd|m_rst}] \
   ponte     {u_m4/(g_core\[\d+\]\.)?(g_porta|g_risposta)\..*} \
   ponte     "u_m4/[reg {d_req|d_we|d_avvio|d_core|d_addr|d_wd|h_ack|h_rd}]" \
@@ -77,39 +76,51 @@ set PEZZI [list \
   alu       "${CORE}u_alu/.*" \
   alu       "${CORE}(g_\\w+(\\\[\\d+\\\])?\\.)*st_\\w+_reg\\\[2\\\].*" \
   stadi     "$CORE[reg {s1_\w+|st_\w+}]" \
-  memoria   "$CORE[reg {mem|mem_q}]" \
+  memoria   "$CORE[reg {mem|mem_riga|mem_quarto|mem_oltre}]" \
+  programma "$CORE[reg im]" \
   cassetta  "$CORE[reg {cas|cas_q}]" \
   coda      "$CORE[reg {xf|x_w|x_r|x_testa}]" \
-  emissione "$CORE[reg {im|im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
+  emissione "$CORE[reg {im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
   porta     "$CORE[reg {q_sp|q_cas|q_ctl|plen|rd_doppi}]" \
   errori    "u_m4/[reg {err|e_core|e_riga|r_rst}]" \
   porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|k_rnd|q_max|q_ack|q_macch|q_reg}]" \
 ]
-# il pezzo di un nome intero (cella o piedino)
+# il pezzo di un nome intero (cella o piedino). Nella rete finale c'è anche la shell di AWS: è suo tutto quello che non sta in WRAPPER/CL/, e il
+# suo blocco SH_DDR, che il top contiene per forza. Un nome nostro che non si riconosce va in "altro", che conta come "solo v4" e si stampa
 proc pezzo {nome} {
   global PEZZI
-  if {![regexp {^.*?/?u_fnx/u_m/(.*)$} $nome -> n]} { return ponte }
-  foreach {p re} $PEZZI { if {[regexp "^(?:$re)$" $n]} { return $p } }
-  return altro
+  if {[regexp {^(?:.*/)?u_fnx/u_m/(.*)$} $nome -> n]} {
+    foreach {p re} $PEZZI { if {[regexp "^(?:$re)$" $n]} { return $p } }
+    return altro
+  }
+  if {[regexp {^(?:.*/)?u_fnx/} $nome]} { return ponte }
+  if {[regexp {^(?:.*/)?u_exchange/} $nome]} { return exchange }
+  if {[regexp {^(?:.*/)?CL/(.*)$} $nome -> n] && ![string match SH_DDR/* $n]} {
+    if {[regexp "^(?:[reg {rst_n_q|rst_n_qq}])$" $n]} { return ponte }
+    return altro
+  }
+  return shell
 }
-# le classi (piano §4). `oggi`: parte e arriva in pezzi che ci sono uguali nel core di oggi; `scambio`: gli altri che avrebbe
-# anche la strada B, cioè raccolta e consegna. Insieme sono i "comuni".
+# le classi (piano §4). `memoria`: parte o arriva in una delle due memorie grandi di un core, che sono nelle URAM: un numero a parte, fuori dalla
+# regola. `oggi`: parte e arriva in pezzi che ci sono uguali nel core di oggi; `scambio`: gli altri che avrebbe anche la strada B, cioè raccolta,
+# consegna e scambio fra le FPGA. Questi due insieme sono i "comuni".
+set DA_MEM {memoria programma}
 set DA_V4 {passo cassetta coda altro}
 set A_V4 {stato passo emissione cassetta coda altro}   ;# emissione anche dallo stato: nella v4 il credito della fila guarda se comincia il periodo
 set ERR_V4 {stato emissione stadi}                     ;# verso gli errori: nella v4 ci sono più condizioni ("finito", coda piena)
-set DA_OGGI {stato emissione banco alu stadi memoria rete errori}
-set A_OGGI {banco alu stadi memoria rete errori}
+set DA_OGGI {stato emissione banco alu stadi rete errori}
+set A_OGGI {banco alu stadi rete errori}
 proc classe {da a} {
-  global DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
-  if {$da eq "anello" || $a eq "anello"} { return prova }
-  if {$da eq "ponte" || $a in {ponte porta}} { return host }
+  global DA_MEM DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
+  if {$da in {ponte shell} || $a in {ponte porta shell}} { return host }
+  if {$da in $DA_MEM || $a in $DA_MEM} { return memoria }
   if {$da in $DA_V4 || $a in $A_V4} { return solo_v4 }
   if {$a eq "errori" && $da in $ERR_V4} { return solo_v4 }
   if {$da in $DA_OGGI && $a in $A_OGGI} { return oggi }
   return scambio
 }
 proc mhz {req sl} { if {$req eq "" || $sl eq "" || $req - $sl <= 0} { return ? }; return [format %.1f [expr {1000.0 / ($req - $sl)}]] }
-proc corto {nome} { regsub {^.*?u_fnx/} $nome {} nome; return $nome }
+proc corto {nome} { regsub {^(?:.*/)?CL/(?:u_fnx/)?} $nome {} nome; return $nome }
 proc riga_percorso {etichetta p} {
   set req [get_property REQUIREMENT $p]; set sl [get_property SLACK $p]
   puts "FNX|percorso|$etichetta|slack_ns=$sl|richiesto_ns=$req|mhz=[mhz $req $sl]|livelli=[get_property LOGIC_LEVELS $p]|dati_ns=[get_property DATAPATH_DELAY $p]"
@@ -128,12 +139,13 @@ proc generale {clk} {
     set sl [get_property SLACK $p]
     if {$sl eq ""} continue
     set da [get_property STARTPOINT_PIN $p]; set a [get_property ENDPOINT_PIN $p]; set req [get_property REQUIREMENT $p]
-    set c [classe [pezzo $da] [pezzo $a]]
+    set pd [pezzo $da]; set pa [pezzo $a]; set c [classe $pd $pa]; set vero $c
+    if {$pd eq "shell" || $pa eq "shell"} { set c shell }              ;# sta nella classe host, ma si conta a parte: la seconda strada non la cerca
     incr n($c)
     if {![info exists GENERALE($c)] || $sl < [lindex $GENERALE($c) 0]} { set q($c) "[corto $da] -> [corto $a]" }
-    tieni GENERALE $c $sl $req; tieni PEGGIO $c $sl $req
+    tieni GENERALE $c $sl $req; tieni PEGGIO $vero $sl $req
   }
-  foreach c {solo_v4 oggi scambio host prova} {
+  foreach c {solo_v4 oggi scambio memoria host shell} {
     if {![info exists n($c)]} { puts "FNX|generale|$c|nessuno fra gli arrivi peggiori"; continue }
     lassign $GENERALE($c) sl req
     puts "FNX|generale|$c|$n($c) arrivi|slack_ns=$sl|mhz=[mhz $req $sl]"
@@ -152,33 +164,34 @@ proc cerca {cl etichetta da a} {
       set sl [get_property SLACK $p]; set req [get_property REQUIREMENT $p]
       if {$sl ne ""} { tieni PEZZI_P $cl $sl $req; tieni PEGGIO $cl $sl $req }
     }
-  } e]} { if {$cl eq "prova"} { avviso "$cl $etichetta" $e } else { errore "$cl $etichetta" $e } }
+  } e]} { errore "$cl $etichetta" $e }
 }
 # una lista sola con le celle di quei pezzi (niente concat: vedi il limite delle raccolte)
 proc unisci {args} { global CELLE; set r {}; foreach p $args { if {[info exists CELLE($p)]} { foreach c $CELLE($p) { lappend r $c } } }; return $r }
 
 proc per_pezzi {} {
-  global CELLE GENERALE PEZZI_P DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
+  global CELLE GENERALE PEZZI_P DA_MEM DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
   # celle di partenza e di arrivo: registri e memorie (anche quelle fatte di LUT), mai i DSP, che qui sono solo logica
   foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ SRL* || REF_NAME =~ URAM*}] {
     set n [get_property NAME $c]
     set p [pezzo $n]
-    if {$p eq "ponte" && ![string match *u_fnx/* $n]} { continue }          ;# la shell e il top: li guarda l'altra strada
+    if {$p eq "shell"} { continue }                                        ;# la guarda l'altra strada
     lappend CELLE($p) $c
     if {$p eq "altro" && [llength $CELLE(altro)] <= 5} { puts "FNX|non_riconosciuto|[corto $n]" }
   }
   set r {}; foreach p [lsort [array names CELLE]] { lappend r "$p=[llength $CELLE($p)]" }
   puts "FNX|pezzi|[join $r { }]"
-  set miei {stato passo emissione banco alu stadi memoria rete errori cassetta coda raccolta consegna porta altro}
+  set miei {stato passo emissione banco alu stadi rete errori cassetta coda raccolta consegna exchange porta altro}      ;# senza le memorie
   set v4 [unisci {*}$DA_V4]
   set non_v4 {}; set resto {}; set err_oggi {}
   foreach p $miei {
     if {$p ni $DA_V4} { lappend non_v4 $p; if {$p ni $DA_OGGI} { lappend resto $p } }
     if {$p in $DA_OGGI && $p ni $ERR_V4} { lappend err_oggi $p }
   }
-  set tutti [unisci {*}$miei]; set com [unisci {*}$non_v4]; set oggi [unisci {*}$DA_OGGI]; set altri [unisci {*}$resto]
+  set tutti [unisci {*}$miei]; set com [unisci {*}$non_v4]; set oggi [unisci {*}$DA_OGGI]; set altri [unisci {*}$resto]; set mem [unisci {*}$DA_MEM]
   foreach a $miei {
     if {$a eq "porta" || ![info exists CELLE($a)]} continue
+    cerca memoria "-> $a" $mem $CELLE($a)
     if {$a in $A_V4} { cerca solo_v4 "-> $a" $tutti $CELLE($a); continue }
     if {$a eq "errori"} {
       cerca solo_v4 "-> $a" [unisci {*}$DA_V4 {*}$ERR_V4] $CELLE($a)
@@ -189,18 +202,51 @@ proc per_pezzi {} {
     cerca solo_v4 "-> $a" $v4 $CELLE($a)
     if {$a in $A_OGGI} { cerca oggi "-> $a" $oggi $CELLE($a); cerca scambio "-> $a" $altri $CELLE($a) } else { cerca scambio "-> $a" $com $CELLE($a) }
   }
-  set ponte [unisci ponte]; set anello [unisci anello]
-  cerca host "ponte -> macchina" $ponte $tutti
-  cerca host "macchina -> ponte e porta" $tutti [unisci ponte porta]
+  set macchina [unisci {*}$miei {*}$DA_MEM]
+  foreach a $DA_MEM { if {[info exists CELLE($a)]} { cerca memoria "-> $a" $macchina $CELLE($a) } }
+  set ponte [unisci ponte]
+  cerca host "ponte -> macchina" $ponte $macchina
+  cerca host "macchina -> ponte e porta" $macchina [unisci ponte porta]
   cerca host "dentro il ponte" $ponte $ponte
-  cerca prova "anello ->" $anello [unisci {*}$miei ponte anello]
-  cerca prova "-> anello" [unisci {*}$miei ponte] $anello
   # le due strade: se la prima ha un percorso peggiore, i gruppi di celle non sono quelli giusti (vale comunque il peggiore)
-  foreach c {solo_v4 oggi scambio host} {
+  foreach c {solo_v4 oggi scambio memoria host} {
     if {![info exists GENERALE($c)]} continue
     set g [lindex $GENERALE($c) 0]
     set esito [expr {![info exists PEZZI_P($c)] || $g < [lindex $PEZZI_P($c) 0] - 0.0005 ? "IL GENERALE NE HA UNO PEGGIORE: vale quello" : "torna"}]
     puts "FNX|controllo|$c|$esito"
+  }
+}
+
+# le memorie grandi, contate nel circuito: quante URAM ha ogni core (sono 2, programma e dati, con 16.384 parole), quali core non hanno i dati, e
+# del primo core quale porta legge e quale scrive. Le proprietà dei piedini sono quelle di UG912; una porta che non scrive ha RDB_WR a zero
+proc memorie {} {
+  foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ URAM*}] {
+    if {![regexp {(?:^|/)u_m4/g_core\[(\d+)\]\.u_core/} [set n [get_property NAME $c]] -> k]} { continue }
+    set core($k) 1
+    if {![string match URAM* [get_property REF_NAME $c]]} { continue }
+    set p [pezzo $n]
+    incr uram($k,$p); lappend celle($k) $c
+    if {$p ni {memoria programma} && [incr strane] <= 5} { puts "FNX|memorie|URAM in un altro pezzo: $p, [corto $n]" }
+  }
+  set senza {}
+  foreach k [lsort -integer [array names core]] {
+    set d [expr {[info exists uram($k,memoria)] ? $uram($k,memoria) : 0}]; set i [expr {[info exists uram($k,programma)] ? $uram($k,programma) : 0}]
+    incr quanti($i,$d)
+    if {!$d} { lappend senza $k }
+  }
+  set r {}
+  foreach q [lsort [array names quanti]] { lassign [split $q ,] i d; lappend r "$quanti($q) core con [expr {$i + $d}] (programma $i, dati $d)" }
+  puts "FNX|memorie|core contati=[array size core]|URAM per core: [join $r {, }]"
+  puts "FNX|memorie|core senza dati in URAM=[llength $senza]|[join [lrange $senza 0 40] { }]"
+  if {![array size celle]} { return }
+  foreach c $celle([lindex [lsort -integer [array names celle]] 0]) {
+    set r {}
+    foreach x {A B} {
+      set legge [llength [get_pins -of_objects $c -filter "REF_PIN_NAME =~ DOUT_$x* && IS_CONNECTED"]]
+      set scrive [get_property LOGIC_VALUE [get_pins -of_objects $c -filter "REF_PIN_NAME == RDB_WR_$x"]]
+      lappend r "porta $x: uscite collegate $legge, RDB_WR $scrive"
+    }
+    puts "FNX|memorie|[corto [get_property NAME $c]]|[join $r {|}]"
   }
 }
 
@@ -231,7 +277,11 @@ proc regola {nome} {
   set host ?
   if {[info exists PEGGIO(host)]} { set host [mhz [lindex $PEGGIO(host) 1] [lindex $PEGGIO(host) 0]] }
   if {$host ne "?"} { set host [format %.1f [expr {min(250.0, $host)}]] }
-  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|host=%s|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) $host \
+  # le memorie nelle URAM: fuori dalla regola, perché la B non le ha uguali, ma un clock che le tiene ferme vale per tutto il circuito
+  set mem ?
+  if {[info exists PEGGIO(memoria)]} { set mem [mhz [lindex $PEGGIO(memoria) 1] [lindex $PEGGIO(memoria) 0]] }
+  if {$mem ne "?"} { set mem [format %.1f [expr {min(250.0, $mem)}]] }
+  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|memoria=%s|host=%s|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) $mem $host \
     [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli $circuito]
 }
 
@@ -264,6 +314,7 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
     if {[catch {regola {dai 20.000 arrivi peggiori}} e]} { errore regola $e }
   }
   if {[catch per_pezzi e]} { errore per_pezzi $e }
+  if {[catch memorie e]} { avviso memorie $e }
   if {[catch {regola finale} e]} { errore regola $e }
   chiudi
   set fatto 1
