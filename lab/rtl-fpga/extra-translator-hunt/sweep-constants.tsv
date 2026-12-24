@@ -1,11 +1,16 @@
 carrier	width	unwarned	two answers	stopped	no reference	different	partial	equal	slow	broken
 bus	40	0	0	0	45	0	0	771	0	0
 bus	64	2	0	0	63	0	0	751	0	0
+bus	70	0	0	0	0	0	0	816	0	0
 comb_local	40	0	0	0	0	0	0	816	0	0
 comb_local	64	0	0	0	0	0	0	816	0	0
+comb_local	70	0	0	0	0	0	0	816	0	0
 element	40	0	0	0	45	0	0	771	0	0
 element	64	2	0	0	63	0	0	751	0	0
+element	70	0	0	0	72	0	0	744	0	0
 field	40	0	0	0	45	0	0	771	0	0
 field	64	2	0	0	63	0	0	751	0	0
+field	70	0	0	0	72	0	0	744	0	0
 port	40	0	0	0	45	0	0	771	0	0
 port	64	2	0	0	63	0	0	751	0	0
+port	70	0	0	0	72	0	0	744	0	0

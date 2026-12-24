@@ -1,8 +1,8 @@
 # Caccia agli errori silenziosi del traduttore: risultati
 
-**Il traduttore ha errori silenziosi? Sì, otto, con cinque radici diverse.**
-In tutti e otto il valore giusto è il nostro: sbaglia Verilator 5.054. L'errore del traduttore è non avvisare che il cliente, con il suo Verilator, vedrà un altro numero.
-Errori nel modo in cui il traduttore legge il Verilog: nessuno trovato.
+**Il traduttore ha errori silenziosi? Sì, nove, con sei radici diverse.**
+Nei primi otto il valore giusto è il nostro: sbaglia Verilator 5.054. L'errore del traduttore è non avvisare che il cliente, con il suo Verilator, vedrà un altro numero.
+Nel nono il valore sbagliato è il nostro.
 
 Lavoro in corso. Traduttore provato: commit `1502b58d`.
 
@@ -10,7 +10,7 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 
 - Verificato (MISURATO il 24/12/2026): i circuiti di `lab/rtl-fpga/extra-translator-hunt/cases/`, uno per volta con `front/check.py`. L'esito di ognuno sta in `results.tsv`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
-- Verificato: ognuno degli otto errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
+- Verificato: ognuno dei nove errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
 - In parte: le prove sistematiche (`sweep.py`), con le larghezze scritte in `sweep.tsv` e `sweep-constants.tsv`.
 - NON verificato: gli errori di lettura del Verilog che Verilator fa prima del passo `active`. Il traduttore parte dall'albero di Verilator, quindi sbaglierebbe uguale e il giudice non li vede. Un esempio c'è: `@(posedge clk iff e or posedge clk iff f)`, scritto con lo stesso nome del clock, perde una condizione anche da noi (circuito `sn_iff_two`, provato con un banco separato: 0 e 1 invece di 2 e 3).
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
@@ -28,6 +28,7 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 | 6 | Come il 5, in una sola espressione, con una scelta `c ? a - b : 0` spostata a destra | `int_mux_shift.sv` | `0x0ffffff6` | `0xfffffff6` | Noi |
 | 7 | 2 elevato a un esponente, su 64 bit, quando il 2 arriva da un campo di una struct: il conto è fatto su 32 bit | `late_power_of_two.sv` | `0x400000000000000` | `0x4000000` | Noi |
 | 8 | Un clock con due nomi e due condizioni `iff`: una delle due viene persa | `iff_two_names.sv` | `8` | `7` | Noi |
+| 9 | Il numero più piccolo diviso per -1 (32 o 64 bit), quando i due numeri sono costanti messe in variabili locali | `divide_smallest.sv` | `0x0` | `0x80000000` | **Verilator** |
 
 Comando, da `lab/rtl-fpga/traduttore-radice/front`, con NOME uguale al nome del file:
 `python3 -I check.py ../../extra-translator-hunt/findings/NOME.sv NOME - clk=2`
@@ -74,6 +75,15 @@ Il traduttore conosce già questo difetto, ma lo cerca solo in due posti: uno sp
 - Causa in Verilator: `src/V3Const.cpp`, righe 3649-3661. Toglie i fronti doppi confrontando solo il clock, senza guardare la condizione `iff`.
 - Causa nel traduttore: legge l'albero quando i due nomi sono ancora diversi, e non avvisa.
 
+### Errore 9: il numero più piccolo diviso per -1
+
+- 121 differenze. `-2147483648 / -1` fa 2147483648, che non sta in 32 bit con il segno: restano i bit `0x80000000`. Noi diamo 0.
+- Lo standard non nomina questo caso. Vale la regola generale: si tengono i 32 bit bassi del risultato, e 0 non lo è in nessun modo.
+- Da dove viene lo 0: Verilator ha due conti diversi. Quando il conto lo fa il circuito che gira, dà 0, per non far fermare il programma (`include/verilated_funcs.h`, riga 1323). Quando i due numeri sono costanti e li semplifica prima, dà `0x80000000`. Il traduttore copia sempre il primo.
+- Causa nel traduttore: conosce il caso e sa avvisare (`front/netlist.py`, riga 351), ma in `front/execute.py`, riga 167, il conto fra due costanti è fatto subito e la divisione sparisce prima di arrivare al controllo. L'eccezione prevista è solo 0 diviso 0.
+- Succede con variabili locali, argomenti di funzione e cicli su costanti (circuiti `cv_div_if` e `cv_div_loop`). È raro, per questo è l'ultimo.
+- Da sapere: quando i numeri arrivano dagli ingressi, noi e Verilator diamo tutti e due 0. Il giudice dice uguale, ma il valore resta sbagliato rispetto alla regola generale (circuito `cv_div_min32_pick`).
+
 ## Tabella per argomento
 
 Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovato, quindi lì i "diversi" sono tanti ma la radice è una sola. Lo stesso vale per i cicli lunghi e per le liste di sensibilità.
@@ -105,7 +115,10 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | cicli di più di 64 giri | 19 | 13 | 5 | 1 | 0 | 0 | 0 | 0 |
 | liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
 | costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
-| **totale** | 649 | 538 | 58 | 9 | 19 | 21 | 3 | 1 |
+| vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
+| tabelle, case e ordine delle scritture | 33 | 32 | 0 | 1 | 0 | 0 | 0 | 0 |
+| valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
+| **totale** | 754 | 618 | 60 | 11 | 36 | 25 | 3 | 1 |
 
 ### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)
 
@@ -133,7 +146,10 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | cicli di più di 64 giri | 19 | 13 | 5 | 1 | 0 | 0 | 0 | 0 |
 | liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
 | costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
-| **totale** | 649 | 535 | 61 | 9 | 19 | 21 | 3 | 1 |
+| vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
+| tabelle, case e ordine delle scritture | 33 | 32 | 0 | 1 | 0 | 0 | 0 | 0 |
+| valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
+| **totale** | 754 | 615 | 63 | 11 | 36 | 25 | 3 | 1 |
 
 ### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)
 
@@ -161,7 +177,10 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | cicli di più di 64 giri | 19 | 13 | 5 | 1 | 0 | 0 | 0 | 0 |
 | liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
 | costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
-| **totale** | 649 | 539 | 58 | 8 | 19 | 21 | 3 | 1 |
+| vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
+| tabelle, case e ordine delle scritture | 33 | 32 | 0 | 1 | 0 | 0 | 0 | 0 |
+| valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
+| **totale** | 754 | 619 | 60 | 10 | 36 | 25 | 3 | 1 |
 
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
@@ -178,5 +197,6 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 |---|---|---|---|---|---|---|---|---|
 | 40 bit | 4080 | 3900 | 0 | 0 | 0 | 180 | 0 | 0 |
 | 64 bit | 4080 | 3820 | 8 | 0 | 0 | 252 | 0 | 0 |
-| **totale** | 8160 | 7720 | 8 | 0 | 0 | 432 | 0 | 0 |
+| 70 bit | 4080 | 3864 | 0 | 0 | 0 | 216 | 0 | 0 |
+| **totale** | 12240 | 11584 | 8 | 0 | 0 | 648 | 0 | 0 |
 <!-- end -->
