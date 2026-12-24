@@ -220,6 +220,7 @@ documento | parte | BitOr: only the left side | set(prog) | set(init) | set(Pn.i
 documento | parte | constant + 1 | 0 | if max(uso.values(), default=0) > W_core:
 
 # Same result: a default that every caller overrides, or the same value computed again.
+fronte | prepara | without argument alfa | DF.dividi_fpga(h, F, alfa=alfa) | tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))
 compila4 | compila | without the last argument | controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab) | errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
 compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
 controlla4 | atteso | constant + 1 | 0 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
@@ -393,3 +394,6 @@ processi | in_processi | call removed | p.join() #2
 controlla4 | controlla_fpga | the first two swapped | (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values( | for tutti, cosa in (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values() if not d['nome'].st
 controlla4 | controlla_fpga | the first two swapped | ((padroni, 'padrone'), (copie, 'copia')) | for lista_, cosa in ((padroni, 'padrone'), (copie, 'copia')):
 compila4 | Opzioni.__init__ | the first two swapped | ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(p | for bene, cosa in ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(passi) <= {1, 2}), f'se
+
+# Same result: a number of which only the sign counts.
+fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1

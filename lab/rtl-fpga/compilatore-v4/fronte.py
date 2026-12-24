@@ -245,18 +245,18 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
         there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
         if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
             detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
-            other, first = spread_memories(g, d, fits), (g, d)
+            other, tried = spread_memories(g, d, fits), [(g, d)]
             few = letture if other else separate_reads(f)
             if len(few) < len(letture):
                 h, some = ANT.anticipa(f, solo=few)
-                first = h, DF.dividi_fpga(h, F, alfa=alfa)
-                other = spread_memories(*first, fits)
+                tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))
+                other = spread_memories(*tried[1], fits)
                 if other:
                     g, letture = h, some
             if other:
                 d = DF.dividi_fpga(g, F, fissa=other)
             detto('memories moved to FPGAs with more room' if other else f'no partition found, and at most {SPLIT_STEPS} choices were changed in each search: more cores with '
-                  f'memory, or --divisione; the biggest group of memories that must stay together has {max(sum(x[0]) for x in memory_groups(*first)[0])} words')
+                  f'memory, or --divisione; the biggest group of memories kept together has {min(max(sum(x[0]) for x in memory_groups(*y)[0]) for y in tried)} words')
     if d.F != F or d.impronta != DF.impronta(g):
         raise ErroreFronte('la divisione data non è di questo FNX-IR o ha un altro numero di FPGA')
     r.divisione = d                                                        # the one to save: on the FNX-IR with the anticipated reads of `letture`

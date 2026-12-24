@@ -12,7 +12,7 @@ P2, memories that are hard to place: {'packed': 1212, 'no arrangement': 788, 'fu
 P2, instructions of the memories kept level: {'level': 500, 'compiled and equal': 8}
 P2, what moves together with a memory: {'operations of no group': 60, 'group': 146}
 P2, room for the memories, against every arrangement: {'room': 2351, 'under the ceiling': 3646, 'nothing under the ceiling': 2354, 'no room': 649, 'cores, not words': 3}
-P2, the second partition: {'real: as it must': 4, 'the first: as it must': 4, 'none: as it must': 4, 'the biggest group': 4, 'compiled and equal': 4}
+P2, the second partition: {'real: as it must': 6, 'the first: as it must': 6, 'none: as it must': 6, 'the biggest group': 6, 'compiled and equal': 6, 'the smallest of the two': 1}
 P2, chips where room is certain: {'room, as the limit says': 59, 'linked, together': 45, 'without links': 12, 'linked, in different FPGAs': 2, 'too small': 1}
 P2, memories tied as in the chip: {'as in the chip': 497, 'tied by the reads': 7, 'a read left out for a reason': 17, 'left out for nothing': 19, 'compiled and equal': 1, 'the same from its partition': 1}
 P2, three ways to look for room: {'the least room left': 3000, 'one core at a time: none': 963, 'all three: none': 963, 'one core at a time': 2037, 'all three': 2037, 'needs the fullest core first': 2, 'room in one FPGA': 3, 'needs the emptiest core first': 1, 'needs one core at a time': 1, 'the first way that finds one': 1, 'the biggest ones, among equals': 1, '300 ways to fill a core': 1, 'the limit arrives': 5}

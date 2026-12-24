@@ -1025,6 +1025,42 @@ def table_of_addresses(K, depth, through=False, hold=False):
     return fnx.leggi_testo(f.testo())
 
 
+def two_banks(together, apart, tables=False):
+    """memories that one register reads together at the address of another register, so each read must be anticipated to separate them, and memories read
+    apart, each at an address of its own that comes from one table, so theirs must not. together, apart: their words.
+    tables: the first ones too, each at an address from its own table."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'banks', 'clk'
+    a, c = f.ingresso('a', 4), f.registro('c', 15, 1)
+    f.prossimo(c, f.op('add', 15, [c, c]))
+    en, low, value = f.op('extract', 1, [c], [0]), f.op('extract', 4, [c], [0]), None
+    wide = f.op('concat', 16, [en, c])
+
+    def read(name, at, words):
+        m = f.memoria(name, 16, words, name)
+        f.scrivi(m, en, c, wide)
+        return f.op('memr', 16, [m, at])
+    for k, w in enumerate(together):
+        at = c
+        if tables:
+            at, t = f.registro(f'xat{k}', 15, k), f.memoria(f'table{k}', 15, 16, f'table{k}')
+            f.scrivi(t, en, low, c)
+            f.prossimo(at, f.op('memr', 15, [t, a]))
+        x = read(f'x{k}', at, w)
+        value = x if value is None else f.op('xor', 16, [value, x])
+    out, t = f.registro('x', 16, 0), f.memoria('table', 15, 16, 'table')
+    f.prossimo(out, value)
+    f.uscita('ox', out)
+    f.scrivi(t, en, low, c)
+    where = f.op('memr', 15, [t, a])
+    for k, w in enumerate(apart):
+        at, y = f.registro(f'at{k}', 15, k), f.registro(f'y{k}', 16, 0)
+        f.prossimo(at, f.op('add', 15, [where, f.op('const', 15, [], [k])]))
+        f.prossimo(y, read(f'm{k}', at, w))
+        f.uscita(f'oy{k}', y)
+    return fnx.leggi_testo(f.testo())
+
+
 def own_memories(_s=0):
     """§3.2: with `separate_reads` no memory is tied to one that the chip does not read with it; a chip that is refused without."""
     count = collections.Counter()
@@ -1112,8 +1148,10 @@ def certain_chip(s):
 def second_partition(_s=0):
     """§3.2: when the partition is done again, on which reads and from where; what stays when nothing is found; what the refusal says."""
     count, real = collections.Counter(), fronte.spread_memories
-    for F, N, M, K, hold in ((2, 1, 2, 12, False), (4, 1, 2, 14, True), (8, 4, 1, 12, False), (3, 2, 1, 10, True)):
-        f, o, asked, lines = table_of_addresses(K, 4000, hold=hold), C.Opzioni(N * M, 1, N, (1,)), [], []
+    for F, N, M, f, most in ((2, 1, 2, table_of_addresses(12, 4000), 4000), (4, 1, 2, table_of_addresses(14, 4000, hold=True), 4000), (8, 4, 1, table_of_addresses(12, 4000), 4000),
+                             (3, 2, 1, table_of_addresses(10, 4000, True, True), 4008),              # most: the biggest group; here a memory and the small one that says where
+                             (4, 1, 2, two_banks([4000] * 8, [4000] * 10), 4000), (4, 1, 3, two_banks([4000] * 12, [4000] * 13), 4000)):         # some reads yes, some no
+        o, asked, lines = C.Opzioni(N * M, 1, N, (1,)), [], []
         every, few = ANT.anticipa(f)[0], ANT.anticipa(f, solo=fronte.separate_reads(f))[0]
         right = [(DF.impronta(g), DF.dividi_fpga(g, F).blocco_pozzo) for g in (every, few)]
         for answers in ('real', 'the first', 'none'):
@@ -1129,7 +1167,7 @@ def second_partition(_s=0):
                 fronte.spread_memories = real
             fine = asked == (right[:1] if answers == 'the first' else right) and got.impronta == right[answers == 'real'][0]
             count[f'{answers}: as it must' if fine and (answers == 'real' or got.blocco_pozzo == right[0][1]) else 'SBAGLIATO'] += 1
-        count['the biggest group' if 'stay together has 4000 words' in lines[-2] else 'SBAGLIATO'] += 1
+        count['the biggest group' if f'kept together has {most} words' in lines[-2] else 'SBAGLIATO'] += 1
         try:
             doc, prog, _info = C.compila(f, F, o)
             e = esegui(f, doc, prog, 30, 1)
@@ -1137,6 +1175,10 @@ def second_partition(_s=0):
             e = str(x)[:200]
         count['compiled and equal' if e is None else 'SBAGLIATO'] += 1
         count[f'{F} {N}: {e}'] += e is not None
+    f, lines = two_banks([4000] * 10, [4000] * 5, True), []   # 20,016 words together with the reads all anticipated, 40,000 without those of the tables: it says the smallest
+    fronte.prepara(f, 2, fits=C.Opzioni(1, 1, 1).fits, detto=lines.append)
+    count['the smallest of the two' if 'kept together has 20016 words' in lines[1] else 'SBAGLIATO'] += 1
+    count['SBAGLIATO'] += max(sum(x[0]) for x in fronte.memory_groups(*(lambda g: (g, DF.dividi_fpga(g, 2)))(ANT.anticipa(f, solo=fronte.separate_reads(f))[0]))[0]) != 40000
     return +count
 
 
@@ -2178,7 +2220,7 @@ def disk_again(_s=0):
 
 
 DISK_CASES = {-1: lambda: (*room_case(9), dict(tieni_stato=True)),
-              -2: lambda: (many_memories([12892, 13967], [], 256, True), 1, C.Opzioni(2, 1, 1, (1, 2, 3)), {}),      # only the second seed fits
+              -2: lambda: (many_memories([12892, 13967], [], 256, True), 1, C.Opzioni(2, 1, 1, (1, 3, 2)), {}),      # only the last seed fits
               -3: lambda: (many_memories([13458, 10068], [], 508), 1, C.Opzioni(2, 1, 1, (1,), (2, 1)), dict(tieni_stato=True)),         # both ways to split
               -4: lambda: (table_of_addresses(12, 4000), 2, C.Opzioni(2, 1, 1, (1,)), {})}                                               # the second partition
 
@@ -2742,10 +2784,12 @@ GUASTI = [                                                    # (nome, regola de
     ('second arrangement: fewer choices with the emptiest core first', '3.4', testo(dividi4, 'fullest=fullest, limit=limit)', 'fullest=fullest, limit=limit if fullest or limit is not None else PACK_STEPS // 10)'), memory_packing),
     ('memories tied to those of the cycle before', '3.2', testo(fronte, 'if len(few) < len(letture):', 'if False:'), own_memories),
     ('the second partition also when the first has room', '3.2', testo(fronte, 'few = letture if other else separate_reads(f)', 'few = separate_reads(f)'), second_partition),
-    ('the second partition starts with all in one FPGA', '3.2', testo(fronte, 'first = h, DF.dividi_fpga(h, F, alfa=alfa)', 'first = h, DF.dividi_fpga(h, F, fissa={k: 0 for k in d.blocco_pozzo})'), second_partition),
+    ('the second partition starts with all in one FPGA', '3.2', testo(fronte, 'tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))', 'tried.append((h, DF.dividi_fpga(h, F, fissa={k: 0 for k in d.blocco_pozzo})))'), second_partition),
     ('the second partition only with two FPGAs', '3.2', testo(fronte, 'if len(few) < len(letture):', 'if len(few) < len(letture) and F == 2:'), second_partition),
+    ('the second partition anticipates no read', '3.2', testo(fronte, 'ANT.anticipa(f, solo=few)', 'ANT.anticipa(f, solo=())'), second_partition),
+    ('second try: only the first two seeds, on the command line', '3.4', testo(C, 'None, level) for s in o.semi', 'None, level) for s in (o.semi[:2] if level else o.semi)'), disk_again),
     ('the second partition not on the command line', '3.2', testo(fronte, 'if len(few) < len(letture):', 'if len(few) < len(letture) and not cartella:'), disk_again),
-    ('nothing found: the second partition stays', '3.2', testo(fronte, '                if other:\n                    g, letture = h, some\n', '                g, letture, d = h, some, first[1]\n'), second_partition),
+    ('nothing found: the second partition stays', '3.2', testo(fronte, '                if other:\n                    g, letture = h, some\n', '                g, letture, d = h, some, tried[1][1]\n'), second_partition),
     ('memories tied by a read that nobody uses', '3.2', testo(fronte, 'used & set(ANT.anticipabili(f))', 'set(ANT.anticipabili(f))'), own_memories),
     ('memories tied to those of the cycle before, through another read', '3.2', testo(fronte, '        stack += lost\n', ''), own_memories),
     ('the second partition cannot be given back', '3.2', testo(fronte, "    divisione.impronta = x['impronta']\n", ''), own_memories),

@@ -62,7 +62,7 @@
 [faults] memories moved between FPGAs: only the searches with the wide ones first; memories moved between FPGAs: only the searches in order of words; memories moved between FPGAs: the fourth search spreads the wide ones
 > Se ancora non si trova si rifanno le due ricerche mettendo in ordine solo per parole in tutto, e la seconda mette ogni gruppo dove ci sono più parole.
 
-[faults] the second partition also when the first has room; the second partition starts with all in one FPGA; the second partition only with two FPGAs; the second partition not on the command line; memories tied to those of the cycle before; memories tied by a read that nobody uses; memories tied to those of the cycle before, through another read; the second partition cannot be given back
+[faults] the second partition also when the first has room; the second partition starts with all in one FPGA; the second partition only with two FPGAs; the second partition not on the command line; the second partition anticipates no read; memories tied to those of the cycle before; memories tied by a read that nobody uses; memories tied to those of the cycle before, through another read; the second partition cannot be given back
 > Se nessuna ricerca trova posto si rifà tutto senza anticipare le letture che, spostate di un ciclo, legherebbero una memoria ad altre che il chip non legge insieme a lei.
 
 [faults] memories moved between FPGAs: the operations do not count; memories moved between FPGAs: only the operations of the memories count; memories moved between FPGAs: the first ceiling is the average; memories moved between FPGAs: the ceiling grows three times at once; memories moved between FPGAs: the operations kept level only in the first search
@@ -122,7 +122,7 @@
 [faults] second arrangement: the instructions do not count; second arrangement: the first ceiling is the average; second arrangement: only the first ceiling; second arrangement: the ceiling grows three times at once; second arrangement: other instructions in the core do not count; second arrangement: the fullest core first
 > Le istruzioni si tengono in parti uguali: un tetto per ogni core, contando anche quelle che ha già, da 1,1 volte la media in su, il 10 % alla volta, finché una sistemazione si trova; ogni memoria va nel core più vuoto.
 
-[faults] program too long: no second arrangement; too many registers: no second arrangement; second try only with N 1; second try only with one FPGA; second try also where a seed fits; second try after any refusal; second try: not on the command line; second try: only the first seed; second try: only the first seed, on the command line; second try: not with a memory without instructions; second try: only the first way to split; second try: only the first way to split, on the command line
+[faults] program too long: no second arrangement; too many registers: no second arrangement; second try only with N 1; second try only with one FPGA; second try also where a seed fits; second try after any refusal; second try: not on the command line; second try: only the first seed; second try: only the first seed, on the command line; second try: only the first two seeds, on the command line; second try: not with a memory without instructions; second try: only the first way to split; second try: only the first way to split, on the command line
 > Lo stesso si prova, con tutti i semi, nelle FPGA dove nessun seme ci sta perché un core ha troppe istruzioni o troppi registri.
 
 [not a rule] what the refusal means
