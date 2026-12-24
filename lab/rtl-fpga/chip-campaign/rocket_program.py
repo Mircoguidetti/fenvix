@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""A random program for the Rocket 64 core, so that at least half of its registers move (rule 6): integers, floating point, atomics, branches,
-faults, and Sv39 pages seen at many random addresses. It never ends. The source of the numbers is fixed: the program is always the same.
-Usage: python3 rocket_program.py OUT.S     then rocket_generate.sh compiles it into the boot ROM (0x10000, at most 32 KB)."""
+"""A random program for the Rocket with 64 cores, so that at least half of its registers move (rule 6): integers, floating point, atomics, branches,
+faults, and Sv39 pages seen at many random addresses. It never ends.
+Core 0 first copies it from the ROM to the main memory: the ROM is not cached, and with 64 cores fetching from it each one ran 40 instructions in 75,000 cycles. The source of the numbers is fixed: the program is always the same.
+Usage: python3 rocket_program.py OUT.S [CORES]     then rocket_generate.sh compiles it into the boot ROM (0x10000, at most 32 KB)."""
 import random
 import sys
 
+CORES = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+# with many cores on one bus every store takes a line away from the others: fewer memory operations, mostly loads, and an address that depends on the core (x4)
+WEIGHTS, LOADS = ((3, 3, 4, 2), 0.55) if CORES == 1 else ((4, 1, 5, 2), 0.8)
 R = random.Random(20261224)
 OUT = ["# written by rocket_program.py", ".option norvc", '.section .text.start, "ax", @progbits', ".globl _start"]
 X = [f"x{i}" for i in (*range(6, 28),)]       # free registers; x28-x31 are ours, x5 belongs to the fault handlers
@@ -20,12 +24,12 @@ def f(): return R.choice(F)
 # pages: every table is one page of the main memory, entries are written only where an alias needs them
 ROOT, L1_CODE, L1_DATA, L0_CODE, L0_DATA = (0x80000000 + p * 0x1000 for p in (8, 9, 10, 11, 12))
 entries, code, data = {}, [], []
-for kind, l1, l0, first, wanted in (("code", L1_CODE, L0_CODE, 0x10, 14), ("data", L1_DATA, L0_DATA, 0x80000, 28)):
+for kind, l1, l0, first, wanted in (("code", L1_CODE, L0_CODE, 0x80004, 14), ("data", L1_DATA, L0_DATA, 0x80000, 28)):
     blocks = R.sample(range(32), 4)
     for b in blocks:
         for i in range(8):
             rights = 0xCB if kind == "code" else R.choice((0xC7, 0xC7, 0xC7, 0xC3))      # some data pages are read only: they fault
-            entries[l0 + 8 * (16 * b + i)] = (first + i) << 10 | rights
+            entries[l0 + 8 * (16 * b + i)] = (first + i % 4) << 10 | rights      # four pages of data, then four of code, then the tables
     for n in range(wanted):
         i2 = R.randrange(1, 512); i2 = i2 if (ROOT + 8 * i2) not in entries else R.choice([k for k in range(1, 512) if ROOT + 8 * k not in entries]); i1 = R.randrange(512)
         entries[ROOT + 8 * i2] = l1 >> 12 << 10 | 1; entries[l1 + 8 * i1] = l0 >> 12 << 10 | 1
@@ -45,13 +49,13 @@ def integer():
 
 def memory():
     base = R.choice(("x28", "x29"))
-    if R.random() < 0.15: put(f"li {base}, {R.choice(data) + 0x1000 * R.randrange(8) + 64 * R.randrange(32):#x}")
+    if R.random() < 0.15: put(f"li {base}, {R.choice(data) + 0x1000 * R.randrange(8) + 64 * R.randrange(32):#x}", *([f"add {base}, {base}, x4"] if CORES > 1 else []))
     size, load, store = R.choice(((8, "ld", "sd"), (8, "ld", "sd"), (8, "fld", "fsd"), (4, "lw", "sw"), (4, "flw", "fsw"), (2, "lhu", "sh"), (1, "lb", "sb")))
     offset = R.randrange(0, 2048 // size) * size + (R.random() < 0.02)
     reg = f() if load[0] == "f" else x()
     if R.random() < 0.12 and size == 8:
         put(f"addi x30, {base}, {R.randrange(128) * 8}", f"{R.choice(('amoadd.d', 'amoxor.d', 'amoswap.d', 'amomax.d', 'amominu.d', 'amoand.w', 'amoor.w'))} {x()}, {x()}, (x30)")
-    elif R.random() < 0.55: put(f"{load} {reg}, {offset}({base})")
+    elif R.random() < LOADS: put(f"{load} {reg}, {offset}({base})")
     else: put(f"{store} {reg}, {offset}({base})")
 
 
@@ -89,13 +93,16 @@ put("li x5, -1", "srli x5, x5, 10", "csrw pmpaddr7, x5", f"li x5, {0x1F << 56 | 
 for r in X: put(f"li {r}, {R.getrandbits(64) - (1 << 63)}")
 for i, r in enumerate(F): put(f"fmv.d.x {r}, {X[i % len(X)]}", f"xor {X[i % len(X)]}, {X[i % len(X)]}, {X[(i + 5) % len(X)]}")
 for c in ("mcounteren", "scounteren"): put(f"csrw {c}, x6")
-put("la x30, tables", "la x31, tables_end", "1:", "ld x28, 0(x30)", "ld x29, 8(x30)", "sd x29, 0(x28)", "addi x30, x30, 16", "bltu x30, x31, 1b")
-put(f"li x5, {8 << 60 | ROOT >> 12:#x}", "csrw satp, x5", "sfence.vma", f"li x28, {data[0]:#x}", f"li x29, {data[1]:#x}")
+if CORES > 1:      # core 0 writes the tables, the others wait for the last entry
+    put("csrr x4, mhartid", "slli x4, x4, 6", "beqz x4, 6f", f"li x30, {min(entries):#x}", "4:", "ld x31, 0(x30)", "beqz x31, 4b", "j 5f")
+put("6:", "li x30, 0x10000", "la x31, tables", f"li x28, {0x80004000:#x}", "7:", "ld x29, 0(x30)", "sd x29, 0(x28)", "addi x30, x30, 8", "addi x28, x28, 8", "bltu x30, x31, 7b", "fence")
+put("la x30, tables", "la x31, tables_end", "1:", "ld x28, 0(x30)", "ld x29, 8(x30)", "sd x29, 0(x28)", "addi x30, x30, 16", "bltu x30, x31, 1b", "5:")
+put(f"li x5, {8 << 60 | ROOT >> 12:#x}", "csrw satp, x5", "sfence.vma", "fence.i", f"li x28, {data[0]:#x}", f"li x29, {data[1]:#x}")
 put("li x5, 0x1000", "csrc mstatus, x5", "li x5, 0x800", "csrs mstatus, x5", f"li x5, {code[0]:#x} - 0x10000", "la x30, again", "add x5, x5, x30", "csrw mepc, x5", "mret")
 OUT.append("again:")
 for turn in range(R.randrange(1) + 26):
     put("la x30, supervisor_fault", "csrw stvec, x30")
-    for _ in range(90): R.choices((integer, memory, floating, branch), (3, 3, 4, 2))[0]()
+    for _ in range(90): R.choices((integer, memory, floating, branch), WEIGHTS)[0]()
     if turn % 5 == 0: put(f"csrw fcsr, {x()}", "sfence.vma" if turn % 10 else "fence.i", f"csrrw {x()}, scounteren, {x()}")
     put("auipc x30, 0", f"li x31, {code[(turn + 1) % len(code)] - code[turn % len(code)]:#x}", "add x30, x30, x31", "2:", "jr x30")      # patched below
     OUT[-5:] = ["  la x30, 3f", f"  li x31, {code[(turn + 1) % len(code)] - code[turn % len(code)]:#x}", "  add x30, x30, x31", "  jr x30", "3:"]

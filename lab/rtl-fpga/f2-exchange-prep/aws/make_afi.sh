@@ -10,7 +10,8 @@ load() { T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
   curl -fsSL "https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/f2-exchange-prep/aws/common.sh" -o "$T/common.sh" && . "$T/common.sh" ||
     { echo "ERRORE: common.sh non scaricato: rilancia lo stesso comando"; exit 1; }; }
 info() { sed -nE "s/^$1=(.*)$/\1/p" "$T/info" | head -1; }
-state() { must ec2 describe-fpga-images --fpga-image-ids "$1" --query 'FpgaImages[0].[State.Code,FpgaImageGlobalId,State.Message]' --output text
+state() { ask ec2 describe-fpga-images --fpga-image-ids "$1" --query 'FpgaImages[0].[State.Code,FpgaImageGlobalId,State.Message]' --output text ||
+    die "l'immagine $1 non esiste più (cancellata). Per rifarla dallo stesso file: export FNX_RIPROVA=si, e rilancia."
   IFS=$'\t' read -r CODE AGFI MESSAGE <<<"$OUT"; }
 
 choose() {                                                                    # DCP: the key of the package
@@ -38,13 +39,15 @@ Con i tempi violati la FPGA può sbagliare i conti; in chiaro AWS non fa l'immag
     echo "ATTENZIONE: forzata con tempi=$timing, cifrata=$encrypted"
   fi
   # what has already been made from this file
-  local id="" old="" failed=0
+  local id="" old="" failed=""
   must ec2 describe-fpga-images --owners self --filters "Name=tag:fnx-dcp,Values=${h:0:12}" --query 'FpgaImages[].[FpgaImageId,State.Code]' --output text
-  while read -r a c; do case "$c" in available|pending) id=$a;; failed|unavailable) failed=$((failed + 1)); old=$a;; esac; done <<<"$OUT"
-  if [ -z "$id" ] && [ $failed -gt 0 ] && [ "${FNX_RIPROVA:-}" != si ]; then failure "$old"; fi
+  while read -r a c; do case "$c" in available|pending) id=$a;; failed|unavailable) failed+="$a "; old=$a;; esac; done <<<"$OUT"
+  if [ -z "$id" ] && [ -n "$failed" ] && [ "${FNX_RIPROVA:-}" != si ]; then failure "$old"; fi
   if [ -z "$id" ]; then
-    # the same token gives back the same image: a lost answer does no harm. After a failure the number changes, or AWS would do nothing
-    local token; token=$(printf '%s|%s|%s' "$h" "$BUCKET" $failed | sha256sum | cut -c1-64)
+    # the same token gives back the same image: a lost answer does no harm. A new attempt needs a new one, or AWS would do nothing: the names of
+    # the failed images (not how many: some may have been deleted) and, with FNX_RIPROVA, the hour
+    local token now=""; [ "${FNX_RIPROVA:-}" != si ] || now=$(date -u +%Y%m%d%H)
+    token=$(printf '%s|%s|%s|%s' "$h" "$BUCKET" "$failed" "$now" | sha256sum | cut -c1-64)
     must ec2 create-fpga-image --name "fnx-${h:0:12}" --description "f2 exchange, commit $(info commit | cut -c1-12), tag $(info tag)" \
       --input-storage-location "Bucket=$BUCKET,Key=$DCP" --logs-storage-location "Bucket=$BUCKET,Key=logs/" --client-token "$token" \
       --tag-specifications "ResourceType=fpga-image,Tags=[{Key=$TAG,Value=$TAG_VALUE},{Key=fnx-dcp,Value=${h:0:12}}]" --query FpgaImageId --output text

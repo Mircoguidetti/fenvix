@@ -52,6 +52,7 @@ nothing_lost() {                                                              # 
   local k d
   keys results/
   for d in $(sed -nE 's|^(results/[^/]+)/.*|\1|p' <<<"$OUT" | sort -u); do
+    grep -qE "^$d/(results|partial)\.tar\.gz$" <<<"$OUT" || continue           # a run that left nothing
     grep -qxF "$d/COLLECTED" <<<"$OUT" || [ "${FNX_BUTTA_RISULTATI:-}" = si ] || die "i risultati $d non sono mai stati scaricati. Prima:
 $(again collect.sh)
 Se non servono: export FNX_BUTTA_RISULTATI=si, e rilancia."

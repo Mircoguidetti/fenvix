@@ -25,6 +25,10 @@ results() {                                                                   # 
       [ "$(sha256sum "$to/$file" | cut -c1-64)" = "$(value sha256 "$to/DONE")" ] || { echo "== risultati $run: ROVINATI nello scaricarli, non li segno: rilancia"; BAD=1; continue; }
       echo "== risultati $run: esito \"$(value outcome "$to/DONE")\", $(($(value seconds "$to/DONE") / 60)) min, impronta giusta"
     elif grep -qxF "$run" <<<"$OPEN"; then echo "== risultati $run: la corsa non è finita"; continue
+    elif grep -qxF "$dir/results.tar.gz" <<<"$all"; then                     # the machine died between the results and DONE: they are whole all the same
+      must s3api get-object --bucket "$BUCKET" --key "$dir/results.tar.gz" "$to/results.tar.gz"; file=results.tar.gz
+      gzip -t "$to/$file" || { echo "== risultati $run: ROVINATI nello scaricarli, non li segno: rilancia"; BAD=1; continue; }
+      echo "== risultati $run: ci sono TUTTI, ma la macchina si è fermata prima di scrivere l'esito"
     elif grep -qxF "$dir/partial.tar.gz" <<<"$all"; then
       must s3api get-object --bucket "$BUCKET" --key "$dir/partial.tar.gz" "$to/partial.tar.gz"; file=partial.tar.gz
       gzip -t "$to/$file" || { echo "== risultati $run: copia parziale rovinata, non la segno: rilancia"; BAD=1; continue; }
@@ -36,24 +40,25 @@ results() {                                                                   # 
 }
 
 machine() { # machine <id> <launch time> <state> <run>
-  local id=$1 state=$3 run=$4 lines age why="" t
+  local id=$1 state=$3 run=$4 age why="" t
   t=$(date -u -d "$2" +%s) || die "ora di accensione di $id illeggibile ($2)"
-  age=$((($(date +%s) - t) / 60)); lines=$(console "$id")
+  age=$((($(date +%s) - t) / 60)); signs "$id" "$run"
   echo "== macchina $id: $state, accesa da $age min"
   if [ -n "$BUCKET" ]; then keys "results/$run/"; grep -qxF "results/$run/DONE" <<<"$OUT" && why="ha finito e i risultati sono nel deposito"; fi
   if [ -z "$why" ]; then
-    # no line at all and AWS does give the console: the user data never started, so there is no brake on the machine
-    if [ -z "$lines" ] && [ $age -ge $((START_MAX_MIN + 5)) ] && aws ec2 get-console-output --instance-id "$id" --latest --query Output --output text >/dev/null 2>&1; then why="mai partita"
+    # no sign on the console nor on S3, and AWS answered both: the user data never started, so there is no brake inside the machine
+    if [ $STARTED = no ] && [ $KNOWN = yes ] && [ $age -ge $((START_MAX_MIN + 5)) ]; then why="mai partita"
     elif [ $age -ge $((CAP_MIN + START_MAX_MIN)) ]; then why="oltre il tetto"
     elif [ "$state" = stopped ]; then why="ferma ma non cancellata"; fi
   fi
   if [ -n "$why" ]; then
     echo "   la termino: $why"
-    terminate "$id" && { echo "   terminata"; return 0; } || { echo "   TERMINAZIONE NON CONFERMATA (l'allarme resta): rilancia questo comando"; BAD=1; }
+    terminate "$id" && { echo "   terminata"; return 0; } || { echo "   ERRORE: TERMINAZIONE NON CONFERMATA (l'allarme resta): rilancia questo comando"; BAD=1; }
   else
     must cloudwatch describe-alarms --alarm-names "$ALARM_PREFIX$id" --query 'length(MetricAlarms)' --output text
     [ "$OUT" = 1 ] || { echo "   mancava l'allarme: lo rifaccio"; make_alarm "$id" || { echo "   ERRORE: allarme non creato"; BAD=1; }; }
-    tail -n 4 <<<"$lines" | sed 's/^/   /'
+    tail -n 4 <<<"$SAID" | sed 's/^/   /'
+    [ $STARTED = yes ] || echo "   Non c'è ancora un segno che sia partita: rilancia fra 20 minuti."
     echo "   Non ancora finita. Finisce al più tardi il $(italian_time $((t + (CAP_MIN + 5) * 60))) (ora italiana) e si cancella da sola: rilancia da quell'ora."
   fi
   OPEN+="$run"$'\n'
@@ -61,7 +66,8 @@ machine() { # machine <id> <launch time> <state> <run>
 
 main() {
   load; BAD=0; OPEN=""
-  find_bucket
+  # the machines first: a problem with the bucket (two of them, no answer) must not leave one on
+  if (find_bucket) >"$T/bucket" 2>&1; then find_bucket; else BUCKET=""; fi
   must ec2 describe-instances --filters Name=tag:$TAG,Values=$TAG_VALUE Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down \
     --query "Reservations[].Instances[].[InstanceId,LaunchTime,State.Name,Tags[?Key=='fnx-run'].Value | [0]]" --output text
   local list; list=$(grep '^i-' <<<"$OUT" || true)

@@ -31,6 +31,7 @@ int recording_save(const struct recording *r, const char *path);
 void recording_free(struct recording *r);
 
 /* ------------------------------------------------------------------ one round */
+enum { REPLAY_QUIET_US = 1000 };               /* after the last round nothing may arrive for this long */
 struct replay {
   const struct recording *rec;
   struct peers *peers;

@@ -1,28 +1,31 @@
-n	top	project	commit	group_expected	why
+n	top	project	commit	group	why
 1	serv_rf_top	https://github.com/olofk/serv	f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8	small	chosen for the translator
 2	i2c_master_top	https://github.com/freecores/i2c	3b067f00ccced753b0502024766a51f58f3e04bc	small	chosen for the translator
 3	eth_mac_1g	https://github.com/alexforencich/verilog-ethernet	77320a9471d19c7dd383914bc049e02d9f4f1ffb	small	chosen for the translator
 4	riscv_core	https://github.com/ultraembedded/riscv	7ae6f803e30f78c6ea3121e73c3adf50ff912730	medium	chosen for the translator
 5	riscv_core	https://github.com/ultraembedded/biriscv	6af9c4be5a0807d368eaad5e49af52322e31d073	medium	chosen for the translator
-6	darkriscv	https://github.com/darklife/darkriscv	09cd936333fddd2183ee006b6874e297033dc25d	medium	chosen for the translator
+6	sha512	https://github.com/secworks/sha512	24b048915205a86a1900084c277a87c4eaa7290d	medium	spare 2, instead of DarkRISCV
 7	tinyriscv	https://github.com/liangkangnan/tinyriscv	7cb8c8aa0676a27bacb574a80ac20a3c4508c939	medium	chosen for the translator
 8	FemtoRV32	https://github.com/BrunoLevy/learn-fpga	f5ada24ae6cca67d99889daec2c4ee44a6e59417	medium	chosen for the translator
-9	zipwb	https://github.com/ZipCPU/zipcpu	42606d2d6ef55df313772232977621b2d72f0159	medium	chosen for the translator
+9	Sha3BlackBox	https://github.com/ucb-bar/sha3	8fe970e9f96beef84ee7065d3050cd73c5b106e9	medium	random draw, 21st, instead of ZipCPU
 10	ibex_top	https://github.com/lowRISC/ibex	85b41d552f14f17c3ef7e45d49f92fa216289785	medium	chosen for the translator
 11	cv32e40p_top	https://github.com/openhwgroup/cv32e40p	b353438ff469c030c89f6804f3b24a2852880e8b	medium	chosen for the translator
 12	aes	https://github.com/secworks/aes	953247a75a0cc63de0c77fd3c51d85b0fe81e924	medium	chosen for the translator
 13	sha256	https://github.com/secworks/sha256	ccb3c08a2e268dfffd14d0a9f3fc55bf36de2b48	medium	chosen for the translator
 14	axidma	https://github.com/ZipCPU/wb2axip	2e8d3bc2d26ddc33d1881022a2a2b9d3f0c16b9b	medium	chosen for the translator
-15	ternip	https://github.com/sifferman/ternip	2258fc6215685345b227a208740bd2e6c272fc81	medium	new
-16	scr1_top_axi	https://github.com/syntacore/scr1	6a4ed70df7f45f639d9b066e44d13eff760357eb	medium	new
+15	accelerator	https://github.com/sfmth/OpenSpike	9277bc5cc4f93fd7ea25311529ead85cd2fdbbf9	medium	random draw, 58th, instead of Ternip
+16	top_large	https://github.com/YosysHQ/picorv32	ef203c2b0a3fb793280f5114941416c425c5b461	medium	random draw, 82nd, instead of SCR1
 17	hazard3_cpu_2port	https://github.com/Wren6991/Hazard3	8af992930f71a69b0e06c38734c1094f41a05ca0	medium	new
 18	mor1kx	https://github.com/openrisc/mor1kx	e0b29932f77055c4ca5307165282c7895efae430	medium	new
 19	jpeg_core	https://github.com/ultraembedded/core_jpeg	bb03cce45d0b7459d395486e9e1db3de1b416bd2	medium	new
 20	ethmac	https://github.com/freecores/ethmac	dd26899086edf3b797d2775ef9502d204a9a8149	medium	new
-21	router_ravenoc	https://github.com/aignacio/ravenoc	ffc4683e2d16b007cc776830fcd583bb1cb7dc61	medium	new
-22	FnxRocketTop	rocket-chip 64 cores	see installa-rocket.sh and installa-gemmini.sh	large	ours, generated
-23	FnxRocketTop	gemmini	see installa-rocket.sh and installa-gemmini.sh	large	ours, generated
+21	ravenoc_wrapper	https://github.com/aignacio/ravenoc	ffc4683e2d16b007cc776830fcd583bb1cb7dc61	medium	new
+22	FnxRocketTop	rocket-chip, 64 cores (FnxMultiProvaConfig)	see installa-rocket.sh and rocket_generate.sh	large	ours, generated
+23	FnxRocketTop	gemmini	see installa-gemmini.sh and gemmini_generate.sh	large	ours, generated
 24	snitch_cluster_wrapper	https://github.com/pulp-platform/snitch_cluster	8142c0f2da6b08dd60f2169d15fb4079a9f44a76	large	new
 25	bp_unicore	https://github.com/black-parrot/black-parrot	7e1de8139a0d8b954a8b904e4427f1819883f7d7	large	new
-S1	ddr3_axi	https://github.com/ultraembedded/core_ddr3_controller	a03492a6000ca0185c615060b171bda64806a7bb	medium	spare 1
-S2	sha512	https://github.com/secworks/sha512	24b048915205a86a1900084c277a87c4eaa7290d	medium	spare 2
+L6	darkriscv	https://github.com/darklife/darkriscv	09cd936333fddd2183ee006b6874e297033dc25d	small	left the list: small; it runs and stays as an extra
+L9	zipwb	https://github.com/ZipCPU/zipcpu	42606d2d6ef55df313772232977621b2d72f0159	large by memory	left the list: large by memory; it runs and stays as an extra
+L15	ternip_core	https://github.com/sifferman/ternip	2258fc6215685345b227a208740bd2e6c272fc81	large	left the list: large; it runs and stays as an extra
+L16	scr1_top_axi	https://github.com/syntacore/scr1	6a4ed70df7f45f639d9b066e44d13eff760357eb	large by memory	left the list: large by memory; it runs and stays as an extra
+S1	ddr3_axi	https://github.com/ultraembedded/core_ddr3_controller	a03492a6000ca0185c615060b171bda64806a7bb	small	spare 1, not used: small

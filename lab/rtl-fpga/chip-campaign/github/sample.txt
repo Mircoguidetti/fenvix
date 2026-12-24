@@ -1,2 +1,2 @@
-run 1: 24/12/2026
-run 2: tops tried one by one, each with only its files (24/12/2026)
+sample again
+run 1, 2: sample.tsv; run 3: sample2.tsv, OpenCores; run 4: again the designs of sample.tsv that nobody had read, now also with slang (24/12/2026) (first try stopped by a wrong name of the list)

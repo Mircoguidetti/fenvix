@@ -131,7 +131,7 @@ def test_whole_life(w):
     w.state(lambda s: s["images"].update({"afi-0aaaaaaaaaaaaaaaa": {**s["images"][image], "id": "afi-0aaaaaaaaaaaaaaaa", "tags": {}}}))
     w.run("delete_afi.sh", ok=False, says="non è fra le nostre", FNX_AFI="afi-0aaaaaaaaaaaaaaaa")
     w.state(lambda s: s["images"].pop("afi-0aaaaaaaaaaaaaaaa"))
-    w.run("delete_afi.sh", ok=True, says="IMMAGINE CANCELLATA", FNX_AFI=image)
+    w.run("delete_afi.sh", ok=True, says="Immagini nostre rimaste: 0", FNX_AFI=image)
     assert w.left() == []
 
 
@@ -211,6 +211,23 @@ def test_afi_fails(w):
     assert len(w.left()) == 2
 
 
+def test_afi_again(w):
+    """A new attempt is a new one, whatever images have been deleted in between."""
+    w.create()
+    w.save("save", w.bucket(), w.build(), "fnx")
+    w.state(lambda s: s.update(image_result="failed"))
+    w.run("make_afi.sh", ok=False)
+    w.run("make_afi.sh", ok=False, FNX_RIPROVA="si")
+    first, second = sorted(w.state()["images"])
+    w.run("delete_afi.sh", ok=True, says="Immagini nostre rimaste: 1", FNX_AFI=first)
+    w.state(lambda s: s.update(image_result="available"))
+    w.run("make_afi.sh", ok=True, says="IMMAGINE PRONTA", FNX_RIPROVA="si")
+    for image in sorted(w.state()["images"]):
+        w.run("delete_afi.sh", ok=True, FNX_AFI=image)
+    w.run("make_afi.sh", ok=False, says="non esiste più")                        # the token of the first attempt: AWS may give back the image that was deleted
+    w.run("make_afi.sh", ok=True, says="IMMAGINE PRONTA", FNX_RIPROVA="si")
+
+
 def test_not_ours(w):
     """A role with our name made by somebody else, two buckets, a machine that is using the role."""
     w.create()
@@ -223,6 +240,12 @@ def test_not_ours(w):
     w.run("storage.sh", "delete", ok=False, says="non è di questi comandi", FNX_BUCKET="fnx-afi-of-somebody")
     w.run("storage.sh", "delete", FNX_BUCKET="fnx-afi-aaaaaaaaaaaa")
     assert "bucket fnx-afi-aaaaaaaaaaaa" not in w.left() and "bucket fnx-afi-of-somebody" in w.left()
+    # the same shape of name, somebody else's: it has another tag, or no tag and something in it
+    for b, t in (("fnx-afi-produzione01", {"owner": "another project"}), ("fnx-afi-produzione02", {}), ("fnx-afi-produzione03", {"fnx-prova": "something else"})):
+        w.state(lambda s: s["buckets"].update({b: {"objects": {"customers.csv": {"size": 1}}, "private": True, "tags": t, "rules": []}}))
+    w.run("storage.sh", "delete", ok=True)
+    w.run("storage.sh", "delete", ok=False, says="non è di questi comandi", FNX_BUCKET="fnx-afi-produzione01")
+    assert sum("produzione" in x for x in w.left()) == 3 and len(w.left()) == 4, w.left()
     w2 = World()
     w2.create()
     w2.state(lambda s: s["machines"].update({"i-0000000000000000a": {"state": "running", "launch": time.time(), "tags": {}, "profile": "fnx-afi-writer", "token": "", "id": "i-0000000000000000a"}}))
@@ -286,10 +309,15 @@ def test_results_are_not_lost(w):
     w.state(lambda s: s.update(corrupt=""))
     w.run("collect.sh", ok=True, says="impronta giusta")
     assert "alarm" not in " ".join(w.left()), w.left()
-    # only the hourly copy: better than nothing, and it says so
+    # the machine died between the results and DONE: the whole results, not the hourly copy
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(f"results/{run}/{k}") for k in ("DONE", "COLLECTED")])
-    shutil.copy(blob(w, f"results/{run}/results.tar.gz"), blob(w, f"results/{run}/partial.tar.gz"))
     w.state(lambda s: s["buckets"][w.bucket()]["objects"].update({f"results/{run}/partial.tar.gz": {"size": 1}}))
+    w.run("collect.sh", ok=True, says="ci sono TUTTI")
+    # only the hourly copy: better than nothing, and it says so
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(f"results/{run}/{k}") for k in ("COLLECTED", "partial.tar.gz")])
+    w.run("storage.sh", "delete", ok=False, says="non sono mai stati scaricati")
+    shutil.copy(blob(w, f"results/{run}/results.tar.gz"), blob(w, f"results/{run}/partial.tar.gz"))
+    w.state(lambda s: (s["buckets"][w.bucket()]["objects"].update({f"results/{run}/partial.tar.gz": {"size": 1}}), s["buckets"][w.bucket()]["objects"].pop(f"results/{run}/results.tar.gz")))
     w.run("collect.sh", ok=True, says="SOLO UNA COPIA PARZIALE")
     w.run("storage.sh", "delete", ok=True)
     assert w.left() == []
@@ -315,6 +343,30 @@ def test_launch_goes_wrong(w):
     w.state(lambda s: s["zones"].update({"us-east-1b": "no room"}))
     launch(w, ok=False, says="nessuna zona ha posto")
     assert len(w.left()) == 3
+    # the answer of run-instances is lost: the same machine again, not a second one; lost every time, and the machine not in the lists yet
+    w.state(lambda s: s["zones"].update({"us-east-1a": "room", "us-east-1b": "room"}))
+    n = w.state()["calls"]["RunInstances"]
+    w.console("FNX|START|now\n")
+    launch(w, says="CORSA PARTITA", FAKE_FAIL=f"RunInstances:{n + 2}:InternalError:after")
+    assert len(w.left()) == 6, w.left()
+    w.state(lambda s: (s["machines"].clear(), s["volumes"].clear(), s["alarms"].clear(), s.update(blind=2)))
+    n = w.state()["calls"]["RunInstances"]
+    lost = ",".join(f"RunInstances:{n + i}:InternalError:after" for i in range(2, 30))
+    launch(w, says="ma la macchina c'è", FAKE_FAIL=lost)
+    assert len(w.left()) == 6, w.left()
+    w.state(lambda s: (s["machines"].clear(), s["volumes"].clear(), s["alarms"].clear(), s.update(blind=6)))
+    n = w.state()["calls"]["RunInstances"]
+    launch(w, ok=False, says="POTREBBE ESSERE ACCESA", FAKE_FAIL=",".join(f"RunInstances:{n + i}:InternalError:after" for i in range(2, 30)))
+    assert "collect.sh" in w.out and not w.state()["alarms"]
+    for _ in range(3):
+        w.run("collect.sh", ok=True)
+    assert len(w.state()["alarms"]) == 1 and len(w.left()) == 6, w.left()         # it puts the alarm back
+    w.state(lambda s: (s["machines"].clear(), s["volumes"].clear(), s["alarms"].clear(), s.update(blind=0)))
+    # AWS does not say whether the run has started: the machine stays, with its alarm
+    w.console("")
+    launch(w, ok=False, says="non so se la corsa è partita", FAKE_FAIL="GetConsoleOutput:*:InternalError")
+    assert len(w.left()) == 6, w.left()
+    w.state(lambda s: (s["machines"].clear(), s["volumes"].clear(), s["alarms"].clear()))
     launch(w, ok=False, says="non c'è al commit", FNX_PAYLOAD="lab/none.sh")
     launch(w, ok=False, says="non ammessi", FNX_PAYLOAD="lab/$(id).sh")
     launch(w, ok=False, says="non ammessi", FNX_FILES="../../etc/passwd")
@@ -338,6 +390,33 @@ def test_collect_never_started(w):
     assert len(w.left()) == 3
 
 
+def live(w):
+    """A run that has been going for 10 hours: started, one copy on S3."""
+    started(w)
+    m = machine(w)
+    w.state(lambda s: (s["machines"][m["id"]].update(launch=time.time() - 600 * 60), s["buckets"][w.bucket()]["objects"].update(
+        {f"results/{m['tags']['fnx-run']}/{k}": {"size": 1} for k in ("STARTED", "partial.tar.gz")})))
+    return m["id"]
+
+
+def test_collect_leaves_a_live_run(w):
+    """The console may be silent for many reasons: never a reason to end a run that has left a sign."""
+    i = live(w)
+    for text, fail in (("FNX|START|now\nFNX|PROGRESS|x\n", "GetConsoleOutput:%d:InternalError"), ("", ""), ("FNX|START|now\n" + "[ 1.0] kernel says something\n" * 3000, ""),
+                       ("", "GetConsoleOutput:*:InternalError"), ("", "ListObjectsV2:*:InternalError"), ("", "ListBuckets:*:InternalError")):
+        w.console(text)
+        n = w.state()["calls"].get("GetConsoleOutput", 0) + 1
+        w.run("collect.sh", FAKE_FAIL=fail % n if "%d" in fail else fail)
+        assert w.state()["machines"][i]["state"] == "running" and len(w.state()["alarms"]) == 1, (text[:50], fail, w.out)
+    # the console alone is enough too, and with two buckets the machine is looked at all the same
+    w.state(lambda s: s["buckets"][w.bucket()]["objects"].clear())
+    w.console("FNX|START|now\n")
+    w.run("collect.sh", ok=True, says="Non ancora finita")
+    w.state(lambda s: (s["buckets"].update({"fnx-afi-aaaaaaaaaaaa": {"objects": {}, "private": True, "tags": {}, "rules": []}}), s["machines"][i].update(launch=time.time() - 2000 * 60)))
+    w.run("collect.sh", ok=False, says="oltre il tetto")
+    assert "più di un deposito" in w.out and w.state()["machines"][i]["state"] == "terminated"
+
+
 # ---------------------------------------------------------------- the machine
 def run_machine(w, expect="END|ok|salvato", limits="", minute=1, **env):
     """The user data, as the machine runs it. shutdown and poweroff are recorded; a minute lasts one second."""
@@ -352,7 +431,7 @@ def run_machine(w, expect="END|ok|salvato", limits="", minute=1, **env):
     with open(d + "/limits", "w") as f:
         f.write(limits)
     subprocess.run(["bash", w.aws + "/user-data.sh"], capture_output=True, timeout=250, env={
-        **w.env, "PATH": f"{b}:{w.env['PATH']}", "FAKE_AS": "machine", "FNX_DIR": d + "/fnx", "FNX_CON": d + "/console", "FNX_MIN_S": str(minute), "FNX_BRAKE_S": "3",
+        **w.env, "PATH": f"{b}:{env.pop('PATH', w.env['PATH'])}", "FAKE_AS": "machine", "FNX_DIR": d + "/fnx", "FNX_CON": d + "/console", "FNX_MIN_S": str(minute), "FNX_BRAKE_S": "3",
         "FNX_LIMITS": d + "/limits", **env})
     w.lines = open(d + "/console").read()
     w.brakes = open(d + "/brakes").read()
@@ -384,7 +463,8 @@ def test_machine_brakes(w):
     run_machine(w, "END|ERRORE preparazione: code 3|salvato", FAST, 1, FAKE_PREPARE="fail")
     run_machine(w, "END|ERRORE corsa: code 7|salvato", FAST, 1, FAKE_RUN="fail")
     run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="child")                  # a process left behind does not stay
-    p = subprocess.run(["pgrep", "-f", "sleep 98765"], capture_output=True, text=True)
+    run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="escaped")                # nor one that has left the group and goes on writing in the results
+    p = subprocess.run(["pgrep", "-f", "sleep 98765|sleep 0.0123"], capture_output=True, text=True)
     assert not p.stdout, "a process of the payload is still there"
     assert time.time() - t < 280
 
@@ -403,11 +483,35 @@ def test_machine_without_s3(w):
     first = w.state()["calls"].get("PutObject", 0)
     # the probe passes, the results do not for a while
     w.state(lambda s: s["calls"].update(PutObject=0))
-    run_machine(w, "END|ok|salvato", FAST, 1, FAKE_FAIL=",".join(f"PutObject:{n}:SlowDown" for n in range(2, 7)))
+    run_machine(w, "END|ok|salvato", FAST, 1, FAKE_FAIL=",".join(f"PutObject:{n}:SlowDown" for n in range(3, 8)))
     assert "risultati non salvati, riprovo" in w.lines and first
     # never: it stays on for HOLD_MIN, then off, and it says so
     w.state(lambda s: s["calls"].update(PutObject=0))
-    run_machine(w, "END|ok|non salvato", FAST.replace("HOLD_MIN=40", "HOLD_MIN=10"), 1, FAKE_FAIL=",".join(f"PutObject:{n}:SlowDown" for n in range(2, 99)))
+    run_machine(w, "END|ok|non salvato", FAST.replace("HOLD_MIN=40", "HOLD_MIN=10"), 1, FAKE_FAIL=",".join(f"PutObject:{n}:SlowDown" for n in range(3, 99)))
+
+
+def test_machine_archive(w):
+    """tar: a file that changes while it is read is not a failure; a real failure is tried again, and does not ruin the hourly copy."""
+    started(w)
+    b = os.path.join(w.dir, "tar")
+    os.makedirs(b)
+    for codes, says in (("1 1 1 1 1 1 1 1 1", "END|ok|salvato"), ("2 2 0 0 0", "END|ok|salvato"), ("2 " * 99, "END|ok|non salvato")):
+        w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
+        with open(b + "/codes", "w") as f:
+            f.write(codes)
+        with open(b + "/tar", "w") as f:                                        # the real tar, then the exit code of the turn; 2: half an archive
+            f.write(f"""#!/bin/bash
+read -r code rest < {b}/codes; echo "$rest" > {b}/codes
+/usr/bin/env -i PATH=/usr/bin:/bin tar "$@" || exit
+[ "$code" != 2 ] || echo broken > "$2"
+exit "$code"
+""")
+        os.chmod(b + "/tar", 0o755)
+        run_machine(w, says, FAST.replace("HOLD_MIN=40", "HOLD_MIN=12"), 1, PATH=f"{b}:{w.env['PATH']}")
+        done = [k for k in w.objects() if k.endswith("results.tar.gz")]
+        assert bool(done) == ("non" not in says), w.objects()
+        assert not done or tarfile.open(blob(w, done[0])).getmember("out/made_by_run")
+        assert ("non riuscito" in w.lines) == codes.startswith("2"), w.lines
 
 
 def test_machine_files(w):
@@ -501,6 +605,12 @@ def scenario_collect(w):
     return lambda **e: w.run("collect.sh", **e)
 
 
+def scenario_live(w):
+    live(w)
+    w.console("")                                                               # the worst case: nothing on the console, only the sign on S3
+    return lambda **e: w.run("collect.sh", **e)
+
+
 def kind(left):
     return sorted(x.split()[0] for x in left)
 
@@ -543,7 +653,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "4"))) as pool:
         if "--sweep" in sys.argv:
             work = {}
-            for name in names or ["create", "delete", "afi", "delete_afi", "launch", "collect"]:
+            for name in names or ["create", "delete", "afi", "delete_afi", "launch", "collect", "live"]:
                 jobs, one = sweep(name)
                 print(f"{name}: {len(jobs)} errors to try", flush=True)
                 work.update({pool.submit(one, j): (name, j) for j in jobs})
