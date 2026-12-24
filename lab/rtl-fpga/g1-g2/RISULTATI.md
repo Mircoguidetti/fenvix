@@ -1079,10 +1079,11 @@ Un revisore nuovo sulle correzioni del giro 42: **pulito** (0 CRITICO, 0 ALTO), 
 Un revisore nuovo sulla fermata del giro 43: **pulito** (0 CRITICO, 0 ALTO), 2 MEDIO e 1 BASSO (`.../88-...`). La fermata non vedeva un `fork` (che con `timing_off` diventa `begin`) né un ritardo dopo un nome come `\w"`:
 corretti (`timing_off_fork`, `timing_off_fork_in_class`, `timing_off_escaped_name`). **Limite** (il BASSO): con `timing_off` nel chip ogni `#` di un package conta come ritardo, anche quello di `class C #(...)`: `genera.py` si ferma.
 
-**Prove intere.** Su GitHub Actions (commit `cf0acf4f`, giro 40) `nomi`, `largo`, `largo-piu`, `segno`, `x`, `nomi-rotto`, `pico` e `lettore` passano. `vecchio` e `casi` fallivano per 7 attese vecchie, non per valori diversi:
+**Prove intere.** Su GitHub Actions (commit `cf0acf4f`, giro 40) `nomi`, `largo`, `largo-piu`, `segno`, `x`, `nomi-rotto`, `pico` e `lettore` passano. `vecchio` e `casi` fallivano per 8 attese vecchie, non per valori diversi:
 6 chip per cui `genera.py` doveva fermarsi (un `` `ifdef `` su una chiamata di macro, su un parametro di macro o su un nome incollato, una macro definita con sé stessa, un header che non si trova in un ramo non preso) ora si
 confrontano e danno le stesse righe; con la macro definita dal banco le righe sono uguali o il guscio si ferma col suo nome (`cases/round44/`, 12 casi). E `empty_macro_in_operator` ha un `full_case` in una funzione di package, che
-dal giro 40 è nel resoconto (ora la prova usa `--accetta-rapporto`). Tre di queste attese fallivano senza dirlo: ora `prova_vecchio.sh` stampa la riga di ogni attesa che non torna.
+dal giro 40 è nel resoconto (ora la prova usa `--accetta-rapporto`). L'ottava cercava nel resoconto una frase che non c'è più
+(`macro_verilator`): ora cerca la fermata nel guscio. Quattro di queste attese fallivano senza dirlo: ora `prova_vecchio.sh` stampa la riga di ogni attesa che non torna.
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
@@ -1342,6 +1343,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 43 | (solo il revisore qui a destra, con la lista di gstack: 30 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../87-revisore-giro43.md`) | Terzo giro sullo stesso punto: cambiato metodo, `genera.py` si ferma (sezione "Giro 43"). |
 | 44 | (solo il revisore qui a destra, con la lista di gstack: 25 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO (`.../88-revisore-giro44.md`) | MEDIO corretti, BASSO scritto come limite (sezione "Giro 44"). |
 | 45 | (solo il revisore qui a destra, con la lista di gstack: 5 righe e le prove spostate) | PULITO: nessun rilievo di nessun voto (`.../89-revisore-giro45.md`) | Niente da correggere. |
+| 46 | (solo il revisore qui a destra, con la lista di gstack: solo prove cambiate) | PULITO: nessun rilievo di nessun voto (`.../90-revisore-giro46.md`) | Niente da correggere. |
 
 ## Rifatto da zero
 
