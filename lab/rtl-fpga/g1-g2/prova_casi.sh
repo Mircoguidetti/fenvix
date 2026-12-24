@@ -1,5 +1,5 @@
 #!/bin/bash
-# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 40 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
+# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 41 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
 # chip and the wrapper are built with the same bench, the same Verilator options and the same file before them, in the
 # folder of the case, with relative file names. The wrapper must print the lines of the chip and end with the same code,
 # or not build and say the name in the table, or genera.py must stop with the text after `genera`; the chip must always

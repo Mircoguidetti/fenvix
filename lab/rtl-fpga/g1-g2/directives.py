@@ -345,14 +345,17 @@ def _squeeze(text):
 
 
 # what changes nothing in the chip, once the times are not in its text (TIME); all the rest counts (round 39, MEDIUM)
-HARMLESS = re.compile(rf'({STRING})|/\*verilator\s+(?:lint_|tracing_|coverage_|public|(?:no_)?inline_|split_var|isolate_|hier_|unroll_|forceable|tag)[^*]*\*/|/\*\s*\*/|' +
+HARMLESS = re.compile(rf'({STRING})|/\*verilator\s+(?:lint_|tracing_|coverage_|public|(?:no_)?inline_|split_var|isolate_|hier_|unroll_|forceable|tag|fargs)[^*]*\*/|/\*\s*\*/|' +
                       '|'.join(rf'`{k}{v}(?![\w$])' for k, v in PASS.items() if k not in ('default_nettype', 'unconnected_drive', 'nounconnected_drive')) +
                       r'|`default_nettype\s+(?:none|wire)(?![\w$])', re.S)
 def _counts(comment):
     """True if Verilator reads a comment of the chip files and it can change the chip."""
-    m = re.match(r'/[/*]\s*[vV]erilator\s+(.*?)\s*(?:\*/)?$', comment, re.S)
-    if m:
-        return not HARMLESS.fullmatch(f'/*verilator {m.group(1)}*/')
+    if comment[:2] == '/*':
+        comment = comment[:-2]
+    m = re.match(r'/[/*]\s*[vV]erilator\s+(.*)$', comment, re.S)
+    if m:       # as `verilator -E` writes it: without a comment inside it (round 41)
+        text = re.sub(r'/\*.*?\*/', '', m.group(1), flags=re.S).strip()
+        return re.match(r'public\w*\s*@', text) is not None or not HARMLESS.fullmatch(f'/*verilator {text}*/')
     return re.match(r'/[/*]\s*(?:synopsys|cadence|pragma|ambit synthesis)\b.*?_case', comment, re.S) is not None
 
 
@@ -693,7 +696,8 @@ class Skeleton:
             self.check(y, x)
         if package and x.id == next(iter(j for j in self.order if self.package_of.get(j, (None,))[0] == package[0])):
             # the package gives the warnings it gives in the chip, and its comments do not touch the wrapper's own (round 39, MEDIUM)
-            self.line('/* verilator lint_save */' + ''.join(f' /* verilator lint_off {n} */' for n in self.lint_off(x)))
+            self.line('/* verilator lint_save */' + ''.join(f' /* verilator lint_off {n} */' for n in self.lint_off(x)) +
+                      (' /* verilator timing_off */' if self.timing_off(x) else ''))
         if package and x.id == package[1]:
             self.put(('mark', package[0]))
         copy = package or x.id in self.unit_time
@@ -734,10 +738,16 @@ class Skeleton:
         if x.kind == 'use' and x.id in self.at and not self.effect(x) and not package:
             self.check(x)
         if package and x.id == package[2]:
-            self.line('\n/* verilator lint_restore */')
+            start = self.reader.leaves[next(j for j in self.order if self.package_of.get(j, (None,))[0] == package[0])]
+            self.line('\n/* verilator lint_restore */' + (' /* verilator timing_on */' if self.timing_off(start) else ''))
             self.put(('line',))
             for y in self.places.get(('after', package[0]), ()):
                 self.check(y)
+
+    def timing_off(self, x):
+        """True if a comment of the chip has switched the delays off where a piece begins (round 41, MEDIUM)."""
+        found = [m.group(1) for m in re.finditer(rf'{STRING}|/\*verilator\s+timing_(off|on)\b', self.text[:self.at[x.id]], re.S) if m.group(1)]
+        return found[-1:] == ['off']
 
     def lint_off(self, x):
         """The warnings that the chip's comments have switched off where a piece begins."""

@@ -1,0 +1,6 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+# as in ../round35/cases.txt
+timing_off_before_package|timing_off|h1|h1.sv|tb_h1.sv|||same
+comment_in_comment|comments|p2|p2.sv|tb_p2.sv|-DDBG||same
+public_with_event_in_ifdef|comments|r1|r1.sv|tb_r1.sv|||same
+public_with_event_other|comments|r1|r1.sv|tb_r1.sv|-DDBG||stop FNX_GUSCIO_FERMO_la_macro_DBG_e_definita

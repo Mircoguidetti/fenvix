@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (137 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 40"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
+  confronta il testo delle sue macro (141 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 41"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -111,7 +111,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
 | `prova_pico.sh`, `banco/tb_pico_porte.sv`, `esadecimale.py` | prova di G1 su PicoRV32 con i banchi di G0 |
 | `prova_semi.py`, `risultati/semi.txt` | quante volte il confronto a ingressi a caso prende un guasto noto, cambiando il seme |
 | `directives.py` | le direttive e le macro del chip ripetute nel guscio, e la prova con il preprocessore (giro 35) |
-| `prova_casi.sh`, `cases/round35/`, `cases/round36/`, `cases/round37/`, `cases/round38/`, `cases/round39/`, `cases/round40/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35-40) |
+| `prova_casi.sh`, `cases/round35/`, `cases/round36/`, `cases/round37/`, `cases/round38/`, `cases/round39/`, `cases/round40/`, `cases/round41/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35-41) |
 | `prova_lettore.py`, `cases/lettore_safe.txt` | errori messi apposta nel lettore delle direttive (giri 35 e 36) |
 | `rifai_g12.sh` | tutte le prove da una cartella nuova |
 
@@ -1051,6 +1051,16 @@ Lo specialista gstack ha anche provato 182 forme di chip (pilotaggi, reti specia
 
 **Limite.** Un tempo usato come valore ferma `genera.py` anche quando il chip ha il suo `` `timescale `` o `timeunit` e il valore non può cambiare, e anche in una costante che la logica non usa.
 
+### Giro 41 (24/12)
+
+**Pulito**: 0 CRITICO e 0 ALTO dallo specialista gstack e dal revisore esterno (`.../84-...` e `85-...`); 1 MEDIO e 5 BASSO. Con 4 casi in `cases/round41/`:
+
+- Un commento `timing_off` prima di un package (MEDIO, c'era già): i ritardi dei suoi task non contano nel chip e contavano nel guscio (chip `5 q 0`, guscio `8 q 11`). Ora il package copiato ha lo stato del chip
+  (`timing_off_before_package`).
+- Un commento per Verilator con dentro un altro commento, e `public_flat_rw @(...)`, in un `ifdef` (`comment_in_comment`, `public_with_event_*`).
+
+**Limiti** (fermate di `genera.py` con il loro messaggio): `$exit` in un task che nessuno chiama; `#(10ns)` fra parentesi, che ha la stessa forma di un parametro; un `lint_restore` dentro un package il cui `lint_save` è prima.
+
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
 Numeri della corsa di `rifai_g12.sh` (sezione sotto); le prime corse a mano hanno dato gli stessi.
@@ -1304,6 +1314,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 38 | PULITO: 0 CRITICO, 0 ALTO, 4 MEDIO, 5 BASSO (`.../78-review-giro38.md`) | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO, 1 BASSO (`.../79-revisore-esterno-giro38.md`) | MEDI, quasi tutti fermate senza motivo nate nel giro 37, corretti (sezione "Giro 38"). |
 | 39 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 6 BASSO (`.../80-review-giro39.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`.../81-revisore-esterno-giro39.md`) | ALTO vecchio: il ritardo su un filo dimenticato dal convertitore. Corretto con i MEDI (sezione "Giro 39"). |
 | 40 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 4 BASSO (`.../82-review-giro40.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO (`.../83-revisore-esterno-giro40.md`) | Lo stesso ALTO: i controlli non guardavano interface e package. Corretto (sezione "Giro 40"). |
+| 41 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`.../84-review-giro41.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`.../85-revisore-esterno-giro41.md`) | MEDIO corretto (sezione "Giro 41"). |
 
 ## Rifatto da zero
 
