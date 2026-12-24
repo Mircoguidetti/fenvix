@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Measures the public designs that should be large, with the same rule as the 25 (cells.py). Usage: python3 large.py [NAME ...]; writes results/large.tsv
-python3 large.py fetch [NAME ...] downloads them first, at the commits of results/large.tsv.
+python3 large.py fetch [NAME ...] downloads them first, at the commits of COMMITS.
 Each design: address, commit, top, then roots (folders whose .v and .sv are read), or list (a script that prints the files), first (files read before the
 others), skip (names left out: other targets, test benches, second copies of memories), include, define, and prepare (commands run inside the repository)."""
 import concurrent.futures
@@ -42,6 +42,23 @@ LARGE = {
                       ".IW(CPTRA_AXI_DMA_ID_WIDTH), .UW(CPTRA_AXI_DMA_USER_WIDTH)) m_axi_w_if(.clk, .rst_n(cptra_rst_b)), m_axi_r_if(.clk, .rst_n(cptra_rst_b));\n    el2_mem_if el2_mem_export(); abr_mem_if abr_memory_export();")], prepare="git submodule update -q --init --depth 1 submodules/adams-bridge", list="sed \"s#\\${CALIPTRA_ROOT}#$PWD#;s#\\${CALIPTRA_PRIM_ROOT}#$PWD/src/caliptra_prim_generic#;s#\\${CALIPTRA_PRIM_MODULE_PREFIX}#caliptra_prim_generic#\" src/integration/config/caliptra_top.vf"),
     "verigpu": dict(url="https://github.com/hughperkins/VeriGPU", folder="VeriGPU", top="gpu_die", slang="", patch=[("[adder_width - 1:0]", "[31:0]"), ("[width - 1:0]", "[31:0]"), ("`assert_known(rst);\n        if(~rst)", "if(~rst)"), ("reg [pos_width - 1:0]", "reg [$clog2(float_mant_width * 2) - 1:0]")], roots=["src"], first=["src/generated/mul_pipeline_cycle_24bit_2bpc.sv", "src/generated/mul_pipeline_cycle_32bit_2bpc.sv", "src/mem_small.sv", "src/assert_ignore.sv", "src/float/float_params.sv", "src/op_const.sv", "src/const.sv", "src/int/chunked_add_task.sv", "src/int/chunked_sub_task.sv"], skip="test"),
     "h265-encoder": dict(url="https://github.com/openasic-org/h265-encoder-rtl", folder="h265-encoder-rtl", top="h265enc_top", roots=["rtl", "lib"]),
+}
+
+
+COMMITS = {
+    "openc910": "b91c90914c19f114d35c8f6b73408eb241ed847c",
+    "openc906": "b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f",
+    "opene902": "991836411b405ac6a0a8d7668f2f5de6fa2a5b8c",
+    "nyuzi": "55b7220ab456e75359ac0184128920410b11ed3e",
+    "veer-eh1": "d04b1c7ae675a63dc4307cacfd10547ec937b928",
+    "veer-eh2": "32bdfe24c0194a5b625a70624144e4c6dec5f682",
+    "ara": "56f1008049d98915a39aa068c1d3d0b6d9d25668",
+    "redmule": "bda4b9fa3a0ef9ec84dee7cc4c3078dcd40460ef",
+    "pulpissimo": "bfc3d9a1ef72443464509a22d948f0a6f5b65b4c",
+    "cva6": "bc70d82da186048a64b95060fb22f388895a2909",
+    "caliptra": "078c5f06133cc31f4c5b192b1dc215796ee4781b",
+    "verigpu": "301c7cec9d5598d9c6854fac2314d7009f714760",
+    "h265-encoder": "832e564a8e59dd90a18fb7ee8e2ed87d96aa03bc",
 }
 
 
@@ -104,19 +121,19 @@ def measure(name):
 
 
 def fetch(names):
-    with open(HERE + "/results/large.tsv") as f: commit = {x[0]: x[2] for x in (l.split("\t") for l in f.read().split("\n")[1:] if l)}
     for n in names:
         repo = os.path.join(BIG, LARGE[n]["folder"]); git = ["git", "-C", repo]; subprocess.run(["git", "init", "-q", repo], check=True)
-        subprocess.run([*git, "fetch", "-q", "--depth", "1", LARGE[n]["url"], commit[n]], check=True); subprocess.run([*git, "-c", "advice.detachedHead=false", "checkout", "-q", commit[n]], check=True)
+        subprocess.run([*git, "fetch", "-q", "--depth", "1", LARGE[n]["url"], COMMITS[n]], check=True); subprocess.run([*git, "-c", "advice.detachedHead=false", "checkout", "-q", COMMITS[n]], check=True)
         if LARGE[n].get("submodules"): subprocess.run([*git, "submodule", "update", "-q", "--init", "--depth", "1", *LARGE[n]["submodules"]], check=True)
-        print(n, commit[n], flush=True)
+        print(n, COMMITS[n], flush=True)
 
 
 def main():
     if sys.argv[1:2] == ["fetch"]: return fetch(sys.argv[2:] or list(LARGE))
     names = sys.argv[1:] or list(LARGE); path = HERE + "/results/large.tsv"; os.makedirs(HERE + "/results", exist_ok=True); rows = {}
-    missing = [n for n in names if not os.path.isdir(os.path.join(BIG, LARGE[n]["folder"], ".git"))]
-    if missing: raise SystemExit("not downloaded: " + " ".join(missing) + " (large.py fetch NAME ...)")      # or good rows would become "not measured"
+    at = {n: subprocess.run(["git", "-C", os.path.join(BIG, LARGE[n]["folder"]), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() for n in names if os.path.isdir(os.path.join(BIG, LARGE[n]["folder"], ".git"))}
+    missing = [n for n in names if at.get(n) != COMMITS[n]]
+    if missing: raise SystemExit("not downloaded, or not at its commit: " + " ".join(missing) + " (large.py fetch NAME ...)")      # or good rows would become "not measured"
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "1"))) as pool:
         for row in pool.map(measure, names): rows[row[0]] = list(map(str, row)); print("\t".join(rows[row[0]]), flush=True)
     if os.path.exists(path):

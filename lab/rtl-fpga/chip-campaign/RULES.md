@@ -63,5 +63,7 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
 - **Medium by memory.** With the rule as written (all the cells, memories included) four of the 18 medium chips have less than 10,000 cells of logic alone:
   AXI DMA 5,109, Ethernet MAC 7,716, PicoRV32 9,267, Hazard3 9,482. They stay medium, because the thresholds do not change after the measure.
 - **The comparison.** `campaign.py trace` writes every input, output and register of a run at each sample, and the memories at the end; `campaign.py compare` reads two such files and gives
-  the first tick where they differ and the signals. Different inputs, or ticks that do not match, are "not comparable", never "equal"; what only one side has is counted and named.
+  the first tick where they differ and the signals. Different inputs, ticks that do not match or a file without its end are "not comparable", never "equal"; if a signal is only
+  on one side, or the trace says that it could not read one, the answer is "equal only in part", with every name and another exit code. `test_compare.py` writes one signal wrong
+  at one tick, on purpose, and wants exactly that tick and that signal: 188 mistakes in 29 chips, all seen.
   In step C1 our side has to write the same file.

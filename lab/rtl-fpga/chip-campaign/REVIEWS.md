@@ -41,3 +41,15 @@ eight sizes with a script of its own.
 | external | low | four medium chips are medium only with their memories | written in rules and results |
 | gstack | low | a design with refused file names was called "no Verilog" | "not measured", with the reason |
 | gstack | low | the row of Caliptra mixed two reasons | the work folder is emptied first |
+
+## Round 3 (24/12/2026, new reviewer, only on the corrections of round 2): 0 critical, 1 high, 2 medium, 2 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| high | in the new trace a register after a memory got the number of another signal: `compare` could say "equal" on different runs, or name the wrong signal | memories last; the harness stops if a signal has not its own number |
+| medium | registers that cannot be read were missing from the trace in silence | written in the trace; the answer becomes "equal only in part" |
+| medium | a failed download still spoiled a good row and its commit | the commits are in `large.py`; a folder that is not at its commit is refused |
+| low | a trace cut by a full disk looked good | end mark, and an error when the writing fails |
+| low | at most ten missing names, and the same exit code as "equal" | all the names, exit code 3 |
+
+Method changed after this round, because the comparison is the piece that must not lie: `test_compare.py` puts one mistake at a time in registers, outputs and memories of every chip.
