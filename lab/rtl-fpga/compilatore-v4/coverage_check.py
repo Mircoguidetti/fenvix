@@ -869,13 +869,13 @@ def _tests(module):
             yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
         yield 'command line', once(P.riga_di_comando)
         return
-    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document), ('packing', P.memory_packing), ('moves', P.moves),
+    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document), ('packing', P.memory_packing), ('level', P.level_memories), ('busy', P.busy_cores), ('split', P.split_memories), ('moves', P.moves),
                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
         yield name, once(f)
     for n in fixed[50:]:
         yield 'golden', lambda n=n: golden.check([n])
     for name, f, start, a in (('uguale', P.uguale_uno, 0, 40), ('caso', P.caso_uno, 0, 100), ('divisione', P.divisione_uno, 0, 1), ('riparto', P.riparto_uno, 0, 40),
-                           ('disco', P.disco_uno, 0, 10), ('disco_ferma', P.disco_ferma, 0, 8)):
+                           ('room', P.room_uno, 0, 20), ('disco', P.disco_uno, 0, 10), ('disco_ferma', P.disco_ferma, 0, 8)):
         for s in range(start, a):
             yield name, lambda f=f, s=s: f(s)
     for s in (105, 216, 238):                                 # network full: exactly full of copies; too many constants for delays to be enough; full to the last register
@@ -948,12 +948,13 @@ def read_mutants():
     return listed
 
 
-def mutants(processes, modules, include_listed=False, say=print):
+def mutants(processes, modules, include_listed=False, say=print, functions=()):
+    """functions: only the mutants in these, for a change that touches nothing else ('-': outside every function)."""
     listed = read_mutants()
     every = {f'{m} | {n}': (m, k) for m in modules for k, n in enumerate(mutations(m))}
     wrong = [f'listed but not in the code: {n}' for n in listed if n.split(' | ')[0] in modules and n not in every]
     wrong += [f'without a reason: {n}' for n, x in listed.items() if not x]
-    todo = [n for n in every if include_listed or n not in listed]
+    todo = [n for n in every if (include_listed or n not in listed) and (not functions or n.split(' | ')[1] in functions)]
     for (m, _k), (seen, _sec) in PR.in_processi(_alone, [(m, -1) for m in modules], processes):      # if a test already fails, every mutant would seem to be seen
         if seen:
             return [f'{m}: a test fails without any change ({seen}): nothing can be said about the mutants']
@@ -1091,6 +1092,7 @@ def main():
     a.add_argument('--processes', type=int, default=4)
     a.add_argument('--include-listed', action='store_true', help='also try the mutants of mutants.txt')
     a.add_argument('--modules', nargs='+', default=list(MODULES), choices=list(MODULES))
+    a.add_argument('--functions', nargs='+', default=[], help='mutants: only in these functions; - is outside every function')
     x = a.parse_args()
     P.tempi.libreria()
     P.veloce.libreria()
@@ -1100,7 +1102,7 @@ def main():
     if x.which in ('errors', 'all'):
         wrong += all_errors(x.processes)
     if x.which in ('mutants', 'all'):
-        wrong += mutants(x.processes, x.modules, x.include_listed, lambda *b: print(*b, flush=True))
+        wrong += mutants(x.processes, x.modules, x.include_listed, lambda *b: print(*b, flush=True), x.functions)
     if x.which in ('reasons', 'all'):
         wrong += reasons(x.processes, x.modules, lambda *b: print(*b, flush=True))
     print('\n'.join(wrong + ['ALL GOOD' if not wrong else 'FAILED']))

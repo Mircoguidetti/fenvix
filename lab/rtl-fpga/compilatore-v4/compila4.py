@@ -56,6 +56,10 @@ class Opzioni:
         self.NX, self.NY, self.N, self.semi, self.passi = NX, NY, N, tuple(semi), tuple(passi)
         self.L, self.R, self.Rn, self.tieni_parole, self.sposta = L, R, Rn, tieni_parole, sposta
 
+    def fits(self, words, limit=None):
+        """have these memories room in one FPGA?"""
+        return dividi4.memories_fit(words, self.NX * self.NY, self.N, limit)
+
 
 def senza_non_lette(q):
     """il FNX-W che va ai core: le parole che nessuno legge non sono più ingressi, quindi non prendono un posto. Il numero delle altre sta
@@ -84,10 +88,20 @@ def compila_una(q, o, seme, passi, tab):
     t0 = time.time()
     W = senza_non_lette(q)
     r = {'p': q.p, 'seme': seme, 'passi': passi}
-    try:
-        div = dividi4.dividi(W, q.esporta, o.NX, o.NY, o.N, seme, passi)
+    def road(level):
+        div = dividi4.dividi(W, q.esporta, o.NX, o.NY, o.N, seme, passi, level=level)
         r['urgenti'] = div.urgenti
-        x, div, info = candidato(q, W, div, o, tab)
+        return candidato(q, W, div, o, tab)
+    try:
+        try:
+            x, div, info = road(False)
+        except COMPILA.ErroreCompila as e:
+            if not W.memorie or not str(e).startswith(documento.TOO_LONG):
+                raise
+            try:                                              # too many instructions in a core: once more, with those of the memories kept level
+                x, div, info = road(True)
+            except NON_STA:
+                raise e from None
     except NON_STA as e:
         return dict(r, errore=f'{type(e).__name__}: {e}', secondi=time.time() - t0)
     info.pop('piano')
@@ -194,7 +208,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
     tolti = []
     if not tieni_stato:
         f, tolti = morti.togli(f, osserva)
-    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto)
+    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits)
     vive = [q.p for q in fr.fpga if q]
     ris = [compila_una(fr.fpga[p], o, s, passi, tab) for p in vive for passi in o.passi for s in o.semi]
     scelti = scegli(ris, F, vive)
@@ -242,7 +256,7 @@ def _fronte(a):
             detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {len(f.mems)}')
         with open(uscita + '.tolti.txt', 'w', encoding='utf-8') as h:
             h.write(''.join(n + '\n' for n in tolti))
-        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto)
+        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits)
     except (morti.ErroreMorti, fronte.ErroreFronte, PR.ErroreProcesso) as e:
         return e
     if fr.divisione is not None:

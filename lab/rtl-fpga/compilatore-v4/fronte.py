@@ -22,6 +22,9 @@ import processi as PR
 from legalizza import CAMPI_REG
 
 
+SPLIT_STEPS = 1000                                # how many times `spread_memories` may take a group of memories back before it gives up
+
+
 class ErroreFronte(Exception):
     pass
 
@@ -81,9 +84,68 @@ def valori_letti(W):
     return letti | {x for _n, _w, xs in W.uscite for x in xs}
 
 
-def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
+def memory_groups(g, d):
+    """what moves between FPGAs together with a memory: -> [(words of each memory, sinks, FPGA)], the biggest first. Two sinks are together when both
+    read the same memory in their cone, as in `dividi_fpga`."""
+    father = {}
+
+    def find(a):
+        while father.setdefault(a, a) != a:
+            father[a] = father[father[a]]
+            a = father[a]
+        return a
+    sinks = [(DF.chiave(g, 'r', i), [x['next']]) for i, x in g.regs.items()]
+    sinks += [(DF.chiave(g, 'm', i), [v for w in x['scritture'] for v in w]) for i, x in g.mems.items()]
+    sinks += [(('o', j), [v]) for j, (_n, v) in enumerate(g.uscite)]
+    for key, stack in sinks:
+        seen = set()
+        while stack:
+            x = stack.pop()
+            if x in g.nodi and x not in seen:
+                seen.add(x)
+                _n, _w, args = g.nodi[x][:3]
+                if g.nodi[x][0] == 'memr':
+                    father[find(key)] = find(DF.chiave(g, 'm', args[0]))
+                    args = args[1:]
+                stack.extend(args)
+    words, together = collections.defaultdict(list), collections.defaultdict(list)
+    for x in g.mems.values():
+        words[find(('m', x['nome']))].append(x['profondita'] * legalizza.parole(x['larghezza']))
+    for key, _s in sinks:
+        together[find(key)].append(key)
+    return sorted(((sorted(w, reverse=True), together[a], d.blocco_pozzo[a]) for a, w in words.items()), key=lambda x: (-sum(x[0]), x[1]))
+
+
+def spread_memories(g, d, fits):
+    """another partition where the memories of each FPGA have room, or None. Each group stays where it is if it can, if not it goes where there are
+    fewer words; when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times. fits(words, limit) -> do they have room in one FPGA?"""
+    groups, there = memory_groups(g, d), [[] for _ in range(d.F)]
+
+    def choices(i):                                           # the best at the end
+        words, _keys, home = groups[i]
+        order = sorted(range(d.F), key=lambda p: (p != home, sum(there[p]), p), reverse=True)
+        return [p for p in order if fits(there[p] + words, SPLIT_STEPS)]
+    where, open_, steps = [], [choices(0)], 0
+    while len(where) < len(groups):
+        if open_[-1]:
+            where.append(open_[-1].pop())
+            there[where[-1]] += groups[len(where) - 1][0]
+            if len(where) < len(groups):
+                open_.append(choices(len(where)))
+        else:
+            open_.pop()
+            steps += 1
+            if not where or steps > SPLIT_STEPS:
+                return None
+            p, words = where.pop(), groups[len(where)][0]
+            del there[p][len(there[p]) - len(words):]
+    return {**d.blocco_pozzo, **{key: p for (_w, keys, _h), p in zip(groups, where) for key in keys}}
+
+
+def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=None):
     """divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
-    cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì."""
+    cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
+    fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
     r = Fronte()
     r.F = F
     f, r.info['catene'] = catene_mux.catene_mux(f)
@@ -98,6 +160,12 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
         raise ErroreFronte(f'ingressi del chip con il prefisso {CF.COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
     g, letture = ANT.anticipa(f)
     d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
+    if fits and not divisione:
+        there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
+        other = None if all(map(fits, there)) else spread_memories(g, d, fits)
+        if other:
+            d = DF.dividi_fpga(g, F, alfa=alfa, fissa=other)
+            detto(f'memories moved to FPGAs with more room: words {[sum(x) for x in there]} before')
     if d.F != F or d.impronta != DF.impronta(g):
         raise ErroreFronte('la divisione data non è di questo FNX-IR o ha un altro numero di FPGA')
     r.divisione = d                                                        # quella da salvare: sul FNX-IR con tutte le letture anticipate

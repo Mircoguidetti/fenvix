@@ -9,6 +9,7 @@
 import collections
 import math
 import time
+import types
 
 import percorsi  # noqa: F401
 import dividi as D
@@ -18,6 +19,10 @@ from compila import parole_per_core
 from dividi import ErroreDividi
 
 PACK_STEPS = 100000                              # how many times `_pack` may take a memory back before it gives up
+FEW_STEPS = 1000                                 # the same, for the searches that are tried many times
+HIGHER = 1.1                                     # how much `_repack` raises the ceiling of the instructions when nothing fits under it
+
+LEVEL = 'no arrangement keeps the instructions of the memories level'
 
 
 def posti_memoria(NX, NY, N):
@@ -31,6 +36,19 @@ def posti_memoria(NX, NY, N):
 def parole_locali(W, N):
     """parole di memoria di un core con memoria: 2 URAM con N > 1 (O8), se no 1 o 2 come oggi."""
     return o8.W_MEM if N > 1 and W.memorie else parole_per_core(W)
+
+
+def memories_fit(words, k, N, limit=None):
+    """have these memories room in one FPGA of k cores? False also when `_pack` gave up."""
+    if not words:
+        return True
+    places = k // N
+    room = o8.W_MEM if N > 1 else parole_per_core(types.SimpleNamespace(memorie={0: {'P': max(words), 'n': 1}}))
+    if max(words) > room or sum(words) > places * room:
+        return False
+    if sum(words) <= places * (room - max(words)):              # any order works
+        return True
+    return _pack(sorted(words, reverse=True), range(places), room, limit=limit)[0] is not None
 
 
 def _a_mano(pesi, k):
@@ -73,56 +91,87 @@ def _pezzi(W, g, esporta, k, seme, passi, eps, eps_u):
     return pezzo, km1, len(urg)
 
 
-def _pack(words, places, room):
+def _pack(words, places, room, weights=None, busy=None, ceiling=None, fullest=True, limit=None):
     """-> ([place of each memory], False), (None, False) when no arrangement exists, (None, True) when the steps ran out.
 
-    words: from the biggest down. Each one goes to the fullest place that has room; when one does not fit, the last choice changes."""
-    left = {b: room for b in places}
+    words: from the biggest down. Each one goes to the fullest place that has room; when one does not fit, the last choice changes.
+    ceiling: at most so many instructions in a place, counting the weight of each memory and those already there (`busy`).
+    fullest=False: each one goes to the emptiest place instead, which leaves a little room everywhere for the small ones."""
+    left, many, limit = {b: room for b in places}, len(words), PACK_STEPS if limit is None else limit
+    if ceiling is None:
+        weights, busy, ceiling = [0] * many, {b: 0 for b in places}, 0
+    load = dict(busy)
 
-    def choices(p):                                             # the fullest at the end; equally full places are the same choice
-        return [b for _l, b in sorted({left[b]: b for b in places if left[b] >= p}.items(), reverse=True)]
+    def choices(i):                                             # the fullest at the end; places equal in words and instructions are the same choice
+        some = {(left[b], -load[b]): b for b in places if left[b] >= words[i] and load[b] + weights[i] <= ceiling}
+        return [b for _l, b in sorted(some.items(), reverse=fullest)]
 
-    where, open_, steps = [], [choices(words[0])], 0
+    where, open_, steps = [], [choices(0)], 0
     while True:
         if open_[-1]:
-            b = open_[-1].pop()
-            left[b] -= words[len(where)]
+            b, i = open_[-1].pop(), len(where)
+            left[b] -= words[i]
+            load[b] += weights[i]
             where.append(b)
-            if len(where) == len(words):
+            if len(where) == many:
                 return where, False
-            open_.append(choices(words[len(where)]))
+            open_.append(choices(len(where)))
         else:
             open_.pop()
             steps += 1
-            if not where or steps > PACK_STEPS:
+            if not where or steps > limit:
                 return None, bool(where)
             b = where.pop()
             left[b] += words[len(where)]
+            load[b] -= weights[len(where)]
 
 
-def _repack(W, g, pezzo, places, room, refusal):
-    """all the memories together, with or without instructions, in `places`. -> (parts, {memory: part}); `refusal` again if they do not fit."""
+def _level(words, weights, places, room, busy, average):
+    """the arrangement with the instructions as level as they can be, or None when even the highest ceiling finds nothing.
+    First at most `average` in a place, or what is needed anyway; then a ceiling higher and higher."""
+    busy = {b: busy[b] for b in places}
+    ceiling, top = max(average, (sum(busy.values()) + sum(weights)) / len(places), max(weights)), max(busy.values()) + sum(weights)
+    while ceiling < HIGHER * top:
+        where, _stopped = _pack(words, places, room, weights, busy, ceiling, False, FEW_STEPS)
+        if where:
+            return where
+        ceiling *= HIGHER
+    return None
+
+
+def _repack(W, g, pezzo, k, places, room, refusal):
+    """all the memories together, with or without instructions, in `places`. -> (parts, {memory: part}); `refusal` again if they do not fit.
+
+    The instructions of the memories are kept level: see `_level`. The first search has no ceiling: it says whether they fit at all."""
     words = {m: d['P'] * d['n'] for m, d in W.memorie.items()}
     order = sorted(words, key=lambda m: (-words[m], m))
-    where, stopped = _pack([words[m] for m in order], places, room)
+    sizes, weights = [words[m] for m in order], [g.pesi[g.memoria_di[m]] if m in g.memoria_di else 0 for m in order]
+    fixed, busy = set(g.memoria_di.values()), collections.Counter()
+    for v, b in enumerate(pezzo):
+        if v not in fixed:
+            busy[b] += g.pesi[v]
+    where, stopped = _pack(sizes, places, room)                 # is there an arrangement at all?
     if where is None:
         raise ErroreDividi(f'{refusal} (none found in {PACK_STEPS} steps: there may be one)' if stopped else str(refusal))
+    where = _level(sizes, weights, places, room, busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k) or where
     pezzo, mem = list(pezzo), dict(zip(order, where))
     for m, v in g.memoria_di.items():                           # all the LLD and LST of a memory are one vertex
         pezzo[v] = mem[m]
     return pezzo, mem
 
 
-def _memorie_1(W, g, pezzo, k):
+def _memorie_1(W, g, pezzo, k, level):
     """memories in every part. -> (new parts, {memory: part})."""
     room, new = parole_per_core(W), list(pezzo)
     try:
+        if level:
+            raise ErroreDividi(LEVEL)
         return new, D._memorie(W, g, new, k, room)              # it changes `new`
     except ErroreDividi as e:
-        return _repack(W, g, pezzo, range(k), room, e)
+        return _repack(W, g, pezzo, k, range(k), room, e)
 
 
-def _memorie_n(W, g, pezzo, k, N):
+def _memorie_n(W, g, pezzo, k, N, level):
     """memorie solo in k // N parti. -> (parti nuove, {memoria: parte}, insieme delle parti con memoria)."""
     M = k // N
     if M < 1:
@@ -138,13 +187,15 @@ def _memorie_n(W, g, pezzo, k, N):
         else:
             sole[m] = p
     try:
+        if level:
+            raise ErroreDividi(LEVEL)
         return _memorie_o8(g, pezzo, k, M, gruppi, sole)
     except ErroreDividi as e:
         weight = collections.Counter()
         for v in gruppi:
             weight[pezzo[v]] += g.pesi[v]
         con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]   # the parts that O8 takes
-        return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))
+        return (*_repack(W, g, pezzo, k, con, o8.W_MEM, e), set(con))
 
 
 def _memorie_o8(g, pezzo, k, M, gruppi, sole):
@@ -163,17 +214,18 @@ def _memorie_o8(g, pezzo, k, M, gruppi, sole):
     return pezzo, dove, con
 
 
-def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03):
+def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False):
+    """level: the memories placed by `_repack` at once, for a program that comes out too long with the first arrangement."""
     if N < 1 or NX < 1 or NY < 1 or passi not in (1, 2):
         raise ErroreDividi(f'parametri: toro {NX} x {NY}, memorie in 1 core su {N}, {passi} passi')
     t0, k, g = time.time(), NX * NY, D.Grafo(W)
     pezzo, km1, urgenti = _pezzi(W, g, esporta, k, seme, passi, eps, eps_u)
     fissi = None
     if N > 1 and W.memorie:
-        pezzo, mem, con = _memorie_n(W, g, pezzo, k, N)
+        pezzo, mem, con = _memorie_n(W, g, pezzo, k, N, level)
         fissi = posti_memoria(NX, NY, N)
     else:
-        pezzo, mem = _memorie_1(W, g, pezzo, k)
+        pezzo, mem = _memorie_1(W, g, pezzo, k, level)
     traffico = collections.Counter()
     for _v, pin, src in g.archi:                                # un invio per (valore, parte che lo usa), come `dividi.dividi`
         for b in {pezzo[x] for x in pin} - {pezzo[src]}:

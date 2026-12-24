@@ -1,6 +1,6 @@
 """Prove automatiche P1, P2, P4 e P6 del piano (circuiti piccoli). P3, P7 e P8 usano compila4.py ed esegui.py.
 
-Uso: python prove.py [caso | uguale | mano | morti | divisione | riparto | disco | comando | golden | guasti | tutte] [--quanti N] [--da SEME] [--processi 4] [--chip FILE.fnx ...]
+Uso: python prove.py [caso | uguale | mano | morti | divisione | riparto | room | disco | comando | golden | guasti | tutte] [--quanti N] [--da SEME] [--processi 4] [--chip FILE.fnx ...]
 Esce con 1 se una prova non passa.
 """
 import argparse
@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import types
 
 import percorsi
 sys.path.insert(1, os.path.join(percorsi.LAB, 'fase2', 'compilatore', 'test'))
@@ -570,6 +571,68 @@ def wide_memories(live, idle, depth, w=48):
     return fnx.leggi_testo(f.testo())
 
 
+def many_memories(used, idle, queues=0):
+    """16-bit memories with these depths, read and written or without instructions, each used one with its own register, tied to the next in a ring;
+    `queues`: how many more small ones, 2 words of 64 bits, about ten instructions each."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'many_memories', 'clk'
+    i = f.registro('i', 15, 3)
+    f.prossimo(i, f.op('add', 15, [i, f.op('const', 15, [], [5])]))
+    regs = [f.registro(f'r{j}', 16, j + 1) for j in range(max(1, len(used)))]
+    new = [f.op('add', 16, [x, regs[(j + 1) % len(regs)]]) for j, x in enumerate(regs)]
+    for j, depth in enumerate(used):
+        m, bits = f.memoria(f'm{j}', 16, depth, f'm{j}'), max(1, min(15, depth.bit_length() - 1))
+        at = f.op('extract', bits, [i], [0])
+        f.scrivi(m, f.op('extract', 1, [regs[j]], [0]), at, regs[j])
+        new[j] = f.op('xor', 16, [new[j], f.op('memr', 16, [m, at])])
+    for j, x in enumerate(regs):
+        f.prossimo(x, new[j])
+        f.uscita(f'o{j}', x)
+    wide = [f.registro(f'w{j}', 64, 7 * j + 1) for j in range(32 if queues else 0)]
+    new = list(wide)
+    for q in range(queues):
+        m, at = f.memoria(f'q{q}', 64, 2, f'q{q}'), f.op('extract', 1, [i], [q % 15])
+        f.scrivi(m, f.op('extract', 1, [i], [(q + 3) % 15]), f.op('extract', 1, [i], [(q + 5) % 15]), wide[q % 32])
+        new[q % 32] = f.op('xor', 64, [new[q % 32], f.op('memr', 64, [m, at])])
+    for j, x in enumerate(wide):
+        f.prossimo(x, f.op('add', 64, [new[j], wide[(j + 1) % 32]]))
+        f.uscita(f'v{j}', x)
+    for j, depth in enumerate(idle):
+        f.memoria(f'idle{j}', 16, depth, f'idle{j}')
+    return fnx.leggi_testo(f.testo())
+
+
+def room_case(s):
+    """a chip whose memories are cut from the memory cores of the machine: an arrangement exists because the chip is made from it. -> (chip, F, options)"""
+    r = random.Random(s)
+    F, N, M, heavy = r.choice([1, 1, 2, 3, 4]), r.choice([1, 2, 3, 4]), r.randint(1, 4), s % 5 == 0
+    if heavy:
+        F, M = r.choice([1, 1, 2]), r.choice([3, 4])
+    room, queues = 32768 if N > 1 else 16384, r.randint(90, 130) * F * M if heavy else 0
+    used, idle, never = [], [], r.choice([0, 0, .3, 1])
+    for _place in range(F * M):
+        left = int((room - (8 * queues // (F * M))) * r.uniform(.4, .93))
+        cuts = sorted(r.sample(range(1, left), r.randint(0, 3)))
+        for a, b in zip([0, *cuts], [*cuts, left]):
+            (idle if r.random() < never else used).append(b - a)
+    r.shuffle(used)
+    return many_memories(used, idle, queues), F, C.Opzioni(N * M, 1, N, (1,), L=r.choice([3, 14]))
+
+
+def room_uno(s):
+    """§3.4: a chip whose memories have room is not refused, neither for the words nor because the instructions of the memories pile up in a core."""
+    count = collections.Counter()
+    f, F, o = room_case(s)
+    try:
+        doc, prog, info = C.compila(f, F, o, tieni_stato=True)
+    except C.ErroreCompila4 as e:
+        return collections.Counter({'SBAGLIATO': 1, f'seme {s}: refused, {str(e)[:250]}': 1})
+    e = esegui(f, doc, prog, 12, s)
+    count['compiled and equal' if e is None else 'SBAGLIATO'] += 1
+    count[f'seme {s}: {e}'] += e is not None
+    return +count
+
+
 def one_instruction():
     """no state: one operation between two inputs."""
     f = fnx.Fnx()
@@ -739,6 +802,11 @@ def memory_packing(_s=0):
         if len(first) == n:
             load = lambda x: sorted(sum(w for w, b in zip(words, x) if b == q) for q in range(places))
             count['fullest place first' if where and load(where) == load(first) else 'SBAGLIATO'] += 1
+    doc = C.compila(idle_memories((9000, 8000, 7000, 6000)), 1, C.Opzioni(4, 1, 2, (1,)), tieni_stato=True)[0]     # room to spare: no second arrangement
+    where = collections.defaultdict(list)
+    for n, x in doc['memorie'].items():
+        where[x['core']].append(n)
+    count['idle memories where there is most room' if sorted(where.values()) == [['m0', 'm3'], ['m1', 'm2']] else 'SBAGLIATO'] += 1
     big = sorted((9000 + 130 * j for j in range(30)), reverse=True)     # 326,550 words in ten cores of 32,768
     count['stops after the written steps' if dividi4._pack(big, range(10), 32768) == (None, True) else 'SBAGLIATO'] += 1
     limit = dividi4.PACK_STEPS
@@ -765,6 +833,116 @@ def memory_packing(_s=0):
         e = 'compiled' if why else esegui(f, doc, prog, 30, 1, python=True)
         count['compiled after a second arrangement' if e is None else 'SBAGLIATO'] += 1
         count[f'{used} {idle}: {e}'] += e is not None
+    return count
+
+
+def level_memories(_s=0):
+    """§3.4: the instructions of the memories do not pile up. `_level` against every place of a few big memories, with the small ones poured in level;
+    then chips that come out too long with the first arrangement, or with a second one that counts only the words."""
+    count = collections.Counter()
+    for s in range(500):
+        r = random.Random(s)
+        places, small, room = r.randint(2, 3), r.randint(20, 300), 16384
+        total = max(places, int(places * room * r.uniform(.4, .88)) - 8 * small)
+        cuts = sorted(r.sample(range(1, total), r.randint(0, 4)))
+        big, best = [min(room, b - a) for a, b in zip([0, *cuts], [*cuts, total])], None
+        for where in itertools.product(range(places), repeat=len(big)):                               # the big ones weigh 6 and the small ones 10, 8 words each
+            left = [room - sum(w for w, b in zip(big, where) if b == q) for q in range(places)]
+            if min(left) < 0 or sum(x // 8 for x in left) < small:
+                continue
+            load = [6 * where.count(q) for q in range(places)]
+            t = next(t for t in range(0, 10 * small + 99, 2) if t >= max(load) and sum(min(x // 8, (t - y) // 10) for x, y in zip(left, load)) >= small)
+            best = t if best is None else min(t, best)
+        order = sorted([(w, 6) for w in big] + [(8, 10)] * small, reverse=True)
+        where = best and dividi4._level([w for w, _i in order], [i for _w, i in order], range(places), room, collections.Counter(), 0)
+        if best is None or where is None:                     # no arrangement, or too full for the few steps: `_pack` alone says whether they fit
+            count['no arrangement' if best is None else 'none found'] += 1
+            continue
+        words, load = [0] * places, [0] * places
+        for (w, i), b in zip(order, where):
+            words[b] += w
+            load[b] += i
+        count['level' if max(words) <= room and max(load) <= 1.1 * best + 1 else 'less level' if max(words) <= room else 'SBAGLIATO'] += 1
+    count['SBAGLIATO'] += count['level'] < 480 or count['less level'] + count['none found'] > 5
+    big = [8185, 7172, 8179, 5960, 5047, 7672, 5203, 5255, 4983]
+    for name, f, o in (('all used, N 1', many_memories(big, [], 560), C.Opzioni(4, 1, 1, (1,))), ('one idle, N 4', many_memories([], [32000], 900), C.Opzioni(4, 4, 4, (1,))),
+                       ('too long with the first arrangement, N 1', many_memories([13458, 10068], [], 508), C.Opzioni(2, 1, 1, (1,)))):
+        try:
+            doc, prog, _i = C.compila(f, 1, o, tieni_stato=True)
+            e = esegui(f, doc, prog, 12, 1)
+        except C.ErroreCompila4 as x:
+            e = str(x)[:250]
+        count['compiled and equal' if e is None else 'SBAGLIATO'] += 1
+        count[f'{name}: {e}'] += e is not None
+    return count
+
+
+def busy_cores(_s=0):
+    """§3.4: the ceiling also counts what is already in the core. Two cores with as many words, one full of other instructions: the memories go to the other."""
+    count = collections.Counter()
+    W = types.SimpleNamespace(memorie={j: {'P': 100, 'n': 1} for j in range(10)})
+    g = types.SimpleNamespace(memoria_di={j: j for j in range(10)}, pesi=[10] * 10 + [60, 1])       # ten memories, then one vertex of 60 instructions and one of 1
+    parts, _mem = dividi4._repack(W, g, [0] * 10 + [0, 1], 2, range(2), 16384, 'x')
+    load = [sum(w for w, b in zip(g.pesi, parts) if b == q) for q in range(2)]
+    count['level with the others' if max(load) <= 90 and parts[10:] == [0, 1] else 'SBAGLIATO'] += 1
+    return count
+
+
+def split_memories(_s=0):
+    """§3.2: the memories moved between the FPGAs. `spread_memories` against every split of small cases; then chips that the split of phase 2 refuses."""
+    count, real = collections.Counter(), fronte.memory_groups
+    try:
+        for s in range(1500):
+            r = random.Random(s)
+            F, n = r.randint(2, 3), r.randint(1, 6)
+            groups = sorted(((sorted((r.randint(1, 60) for _ in range(r.randint(1, 2))), reverse=True), [('m', f'm{j}'), ('r', f'r{j}')], r.randrange(F)) for j in range(n)),
+                            key=lambda x: (-sum(x[0]), x[1]))
+            fronte.memory_groups = lambda _g, _d, groups=groups: groups
+            fits = lambda words, _limit=None: sum(words) <= 100
+            of = lambda where: [sum(sum(g[0]) for g, p in zip(groups, where) if p == q) for q in range(F)]
+            exists = any(max(of(w)) <= 100 for w in itertools.product(range(F), repeat=n))
+            before = {('o', 0): 1, **{k: home for _w, keys, home in groups for k in keys}}
+            after = fronte.spread_memories(None, types.SimpleNamespace(F=F, blocco_pozzo=before), fits)
+            if after is None:
+                count['no split' if not exists else 'SBAGLIATO'] += 1
+                continue
+            where = [after[keys[0]] for _w, keys, _h in groups]
+            right = max(of(where)) <= 100 and all(after[k] == p for (_w, keys, _h), p in zip(groups, where) for k in keys) and after[('o', 0)] == 1 and set(after) == set(before)
+            count['split' if right else 'SBAGLIATO'] += 1
+            there, first = [0] * F, []                        # each one stays if it can, if not it goes where there are fewer words: written again here
+            for words, _keys, home in groups:
+                p = home if there[home] + sum(words) <= 100 else min(range(F), key=lambda q: (there[q], q))
+                there[p] += sum(words)
+                first.append(p)
+            if max(there) <= 100:
+                count['stays if it can' if where == first else 'SBAGLIATO'] += 1
+        fronte.memory_groups = lambda _g, _d: [([60], [('m', 'a')], 0), ([60], [('m', 'b')], 0), ([60], [('m', 'c')], 0)]
+        limit, d = fronte.SPLIT_STEPS, types.SimpleNamespace(F=3, blocco_pozzo={})
+        for fronte.SPLIT_STEPS, calls in ((0, 0), (limit, 3)):                                      # the last one fits nowhere until the first two have changed
+            tried = []
+            spread = fronte.spread_memories(None, d, lambda w, few: tried.append(few) or sum(w) <= 100 and (len(tried) > 7 or len(w) < 1))
+            count['the limit counts the changed choices' if spread is None else 'SBAGLIATO'] += 1
+        count['SBAGLIATO'] += limit != 1000 or set(tried) != {1000}
+    finally:
+        fronte.memory_groups, fronte.SPLIT_STEPS = real, 1000
+    for name, f, F, o, kw in (
+            ('four used, one for each FPGA', many_memories([16000] * 4, []), 4, C.Opzioni(4, 2, 8, (1,)), {}),
+            ('two big idle ones', many_memories([3000] * 16, [30000] * 2), 2, C.Opzioni(4, 2, 4, (1,)), dict(tieni_stato=True)),
+            ('N 1, bigger than one URAM', many_memories([20000] * 4, []), 2, C.Opzioni(2, 1, 1, (1,)), {}),
+            ('second arrangement in two FPGAs', many_memories([9000, 8000, 7000, 6000] * 2, [23000, 24000] * 2), 2, C.Opzioni(4, 2, 2, (1,)), dict(tieni_stato=True))):
+        try:
+            doc, prog, i = C.compila(f, F, o, **kw)
+            e = esegui(f, doc, prog, 20, 1, python=True)
+        except C.ErroreCompila4 as x:
+            e = str(x)[:250]
+        count['compiled and equal' if e is None else 'SBAGLIATO'] += 1
+        count[f'{name}: {e}'] += e is not None
+    f = many_memories([16000] * 4, [])                        # a split given by hand is not changed: the refusal says for which FPGA
+    try:
+        C.compila(f, 4, C.Opzioni(4, 2, 8, (1,)), divisione=lambda g: DF.dividi_fpga(g, 4, a_caso=random.Random(1)))
+        count['SBAGLIATO'] += 1
+    except C.ErroreCompila4 as x:
+        count['given split: refused as it is' if 'non stanno' in str(x) else 'SBAGLIATO'] += 1
     return count
 
 
@@ -1914,7 +2092,7 @@ GUASTI = [                                                    # (nome, regola de
     ('catene di mux non raccolte', '3.2', testo(fronte, "f, r.info['catene'] = catene_mux.catene_mux(f)", "r.info['catene'] = {'catene': 0, 'mux': 0, 'piu_lunga': 0}"), catene),
     ('parole non bilanciate', '3.2', testo(fronte, 'bilancia.bilancia(legalizza.legalizza(W))[0]', 'legalizza.legalizza(W)'), uguale_uno),
     ('LUT non fuse', '3.2', testo(fronte, 'return LUT.fondi(bilancia.bilancia(legalizza.legalizza(W))[0])[0]', 'return bilancia.bilancia(legalizza.legalizza(W))[0]'), uguale_uno),
-    ('memorie senza istruzioni sempre nel primo core con memoria', '3.4', testo(dividi4, 'b = min(sorted(con), key=lambda q: uso[q])', 'b = min(con)'), lambda _s: limiti()),
+    ('memorie senza istruzioni sempre nel primo core con memoria', '3.4', testo(dividi4, 'b = min(sorted(con), key=lambda q: uso[q])', 'b = min(con)'), memory_packing),
     ('posti fissi con N 3: passo 2', '3.4', testo(dividi4, 'o8.PASSO.get(N, 1)', 'o8.PASSO.get(N, 2)'), lambda _s: limiti()),
     ('posti fissi con N 3: passo 0', '3.4', testo(dividi4, 'o8.PASSO.get(N, 1)', 'o8.PASSO.get(N, 0)'), lambda _s: limiti()),
     ('con N 1 le memorie per la strada di N > 1', '3.4', testo(dividi4, 'if N > 1 and W.memorie:\n        pezzo', 'if W.memorie:\n        pezzo'), uguale_uno),
@@ -1925,8 +2103,8 @@ GUASTI = [                                                    # (nome, regola de
     ('spostamento di alberi: il riparto si fa anche quando non si deve', '3.8', testo(registri4, 'if da_ripartire and riparti:', 'if da_ripartire:'), nei_semi(caso_uno, 15, 710, 1165)),
     ('spostamento di alberi: se non può partire si ferma tutto', '3.8', testo(C, '    except registri4.ErroreParti: ', '    except ZeroDivisionError: '), rimedi),
     ('su disco il controllo non si fa', '3.9', testo(C, 'not o.tieni_parole) for p in vive]', 'not o.tieni_parole) for p in []]'), disco_ferma),
-    ('default FPGA partition: random instead of KaHyPar', '3.2', testo(fronte, 'DF.dividi_fpga(g, F, alfa=alfa)\n    if d.F', "DF.dividi_fpga(g, F, a_caso=__import__('random').Random(4))\n    if d.F"), uguale_uno),
-    ('default FPGA partition: balances something else', '3.2', testo(fronte, 'DF.dividi_fpga(g, F, alfa=alfa)\n    if d.F', 'DF.dividi_fpga(g, F, alfa=0.0)\n    if d.F'), uguale_uno),
+    ('default FPGA partition: random instead of KaHyPar', '3.2', testo(fronte, 'DF.dividi_fpga(g, F, alfa=alfa)\n    if fits', "DF.dividi_fpga(g, F, a_caso=__import__('random').Random(4))\n    if fits"), uguale_uno),
+    ('default FPGA partition: balances something else', '3.2', testo(fronte, 'DF.dividi_fpga(g, F, alfa=alfa)\n    if fits', 'DF.dividi_fpga(g, F, alfa=0.0)\n    if fits'), uguale_uno),
     ('all FPGAs legalized in a single process', '3.2', testo(fronte, 'if cartella and processi > 1:', 'if False:'), process_counts),
     ('more processes at once than requested', '3.2', testo(PR, 'len(vivi) < quanti', 'len(vivi) <= quanti'), process_counts),
     ('the command line ignores --processi', '3', testo(C, 'if x.divisione else None, x.processi, lambda', 'if x.divisione else None, 1, lambda'), opzioni),
@@ -1975,13 +2153,27 @@ GUASTI = [                                                    # (nome, regola de
     ('trees moved together with the memories', '3.8', testo(C.SP, 'if vs & con_mem or vs & gia:', 'if vs & gia:'), nei_semi(caso_uno, 142)),
     ('urgent work without connections given to KaHyPar', '3.4', testo(dividi4, 'if len(vs) <= k or not archi_u:', 'if len(vs) <= k:'), lambda _s: limiti()),
     ('another P in the document', '3.9', testo(documento, "'P': P_MAX", "'P': 65535"), caso_uno),
-    ('N 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return _repack(W, g, pezzo, range(k), room, e)', 'raise'), memory_packing),
-    ('N > 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))', 'raise'), memory_packing),
-    ('second arrangement: in all the cores', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))', 'return (*_repack(W, g, pezzo, range(k), o8.W_MEM, e), set(con))'), memory_packing),
+    ('N 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return _repack(W, g, pezzo, k, range(k), room, e)', 'raise'), memory_packing),
+    ('N > 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, k, con, o8.W_MEM, e), set(con))', 'raise'), memory_packing),
+    ('second arrangement: in all the cores', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, k, con, o8.W_MEM, e), set(con))', 'return (*_repack(W, g, pezzo, k, range(k), o8.W_MEM, e), set(con))'), memory_packing),
     ('second arrangement: only the memories move, not their instructions', '3.4', testo(dividi4, '        pezzo[v] = mem[m]\n', '        pass\n'), memory_packing),
-    ('second arrangement: the first try only', '3.4', testo(dividi4, 'if not where or steps > PACK_STEPS:', 'if True:'), memory_packing),
+    ('second arrangement: the first try only', '3.4', testo(dividi4, 'if not where or steps > limit:', 'if True:'), memory_packing),
     ('second arrangement: the smallest first', '3.4', testo(dividi4, 'order = sorted(words, key=lambda m: (-words[m], m))', 'order = sorted(words, key=lambda m: (words[m], m))'), memory_packing),
-    ('second arrangement: the emptiest core first', '3.4', testo(dividi4, 'if left[b] >= p}.items(), reverse=True)]', 'if left[b] >= p}.items())]'), memory_packing),
+    ('is there an arrangement: the emptiest core first', '3.4', testo(dividi4, 'sorted(some.items(), reverse=fullest)', 'sorted(some.items(), reverse=False)'), memory_packing),
+    ('second arrangement: the fullest core first', '3.4', testo(dividi4, 'weights, busy, ceiling, False, FEW_STEPS)', 'weights, busy, ceiling, True, FEW_STEPS)'), level_memories),
+    ('second arrangement: the instructions do not count', '3.4', testo(dividi4, 'where = _level(sizes, weights, places, room, busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k) or where', 'pass'), level_memories),
+    ('second arrangement: only the first ceiling', '3.4', testo(dividi4, '        ceiling *= HIGHER\n', '        break\n'), level_memories),
+    ('second arrangement: the ceiling grows three times at once', '3.4', testo(dividi4, 'HIGHER = 1.1 ', 'HIGHER = 3.0 '), level_memories),
+    ('second arrangement: other instructions in the core do not count', '3.4', testo(dividi4, '            busy[b] += g.pesi[v]\n', '            pass\n'), busy_cores),
+    ('program too long: no second arrangement', '3.4', testo(C, 'if not W.memorie or not str(e).startswith(documento.TOO_LONG):', 'if True:'), level_memories),
+    ('no second arrangement with more FPGAs, N > 1', '3.4', testo(dividi4, "        return _memorie_o8(g, pezzo, k, M, gruppi, sole)\n    except ErroreDividi as e:\n", "        return _memorie_o8(g, pezzo, k, M, gruppi, sole)\n    except ErroreDividi as e:\n        if any(x['nome'].startswith('x:') for x in W.ingressi.values()):\n            raise\n"), split_memories),
+    ('memories not moved between FPGAs', '3.2', testo(fronte, '        if other:\n', '        if False:\n'), split_memories),
+    ('memories moved without what reads them', '3.2', testo(fronte, 'for (_w, keys, _h), p in zip(groups, where) for key in keys', 'for (_w, keys, _h), p in zip(groups, where) for key in keys[:1]'), split_memories),
+    ('memories moved between FPGAs: none stays where it was', '3.2', testo(fronte, 'key=lambda p: (p != home, sum(there[p]), p)', 'key=lambda p: (sum(there[p]), p)'), split_memories),
+    ('memories moved between FPGAs: to the one with most words', '3.2', testo(fronte, 'key=lambda p: (p != home, sum(there[p]), p)', 'key=lambda p: (p != home, -sum(there[p]), p)'), split_memories),
+    ('memories moved between FPGAs: the first try only', '3.2', testo(fronte, 'if not where or steps > SPLIT_STEPS:', 'if True:'), split_memories),
+    ('memories moved between FPGAs: more changed choices', '3.2', testo(fronte, 'SPLIT_STEPS = 1000 ', 'SPLIT_STEPS = 3000 '), split_memories),
+    ('memories moved also in a split given by hand', '3.2', testo(fronte, 'if fits and not divisione:', 'if fits:'), split_memories),
     ('second arrangement: ten times the steps', '3.4', testo(dividi4, 'PACK_STEPS = 100000', 'PACK_STEPS = 1000000'), memory_packing),
     ('second arrangement: it gives up without saying so', '3.4', testo(dividi4, 'return None, bool(where)', 'return None, False'), memory_packing),
     ('trees moved on two FPGAs at most', '3.8', testo(C, '        if p in provate:', '        if p in provate or len(provate) == 2:'), nei_semi(caso_uno, 1217)),
@@ -1993,6 +2185,11 @@ GUASTI = [                                                    # (nome, regola de
 
 
 QUANTI = {divisione_uno: 12, disco_uno: 40, disco_ferma: 25}                    # circuiti per ogni pezzo di 100 semi; le prove senza seme una volta
+
+
+def has_seeds(fault):
+    """does its test change with the seed? If not, one run says it all."""
+    return len(fault) < 4 or fault[3] in (caso_uno, riparto_uno, uguale_uno) or fault[3] in QUANTI
 
 
 def guasto_uno(a):
@@ -2066,7 +2263,7 @@ def gira(quanti_insieme, fun, da, quanti, titolo):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('quale', nargs='?', default='tutte', choices=['caso', 'uguale', 'mano', 'morti', 'divisione', 'riparto', 'disco', 'comando', 'golden', 'guasti', 'tutte'])
+    a.add_argument('quale', nargs='?', default='tutte', choices=['caso', 'uguale', 'room', 'mano', 'morti', 'divisione', 'riparto', 'disco', 'comando', 'golden', 'guasti', 'tutte'])
     a.add_argument('--quanti', type=int, default=2000)
     a.add_argument('--da', type=int, default=0)
     a.add_argument('--processi', type=int, default=4)
@@ -2107,6 +2304,15 @@ def main():
         c = memory_packing()
         print('P2, memories that are hard to place:', dict(+c))
         male += ['memory packing'] * bool(c['SBAGLIATO'])
+        c = level_memories()
+        print('P2, instructions of the memories kept level:', dict(+c))
+        male += ['level memories'] * bool(c['SBAGLIATO'])
+        c = busy_cores()
+        print('P2, instructions already in the cores:', dict(+c))
+        male += ['busy cores'] * bool(c['SBAGLIATO'])
+        c = split_memories()
+        print('P2, memories moved between FPGAs:', dict(+c))
+        male += ['split memories'] * bool(c['SBAGLIATO'])
         c = limiti()
         print('P2, ai limiti del core:', dict(+c))
         male += ['limiti'] * bool(c['SBAGLIATO'])
@@ -2128,6 +2334,9 @@ def main():
     if vuole('riparto'):
         c = gira(x.processi, riparto_uno, x.da, x.quanti // 4, 'P2, rimedio b: due tetti in ogni core')
         male += ['riparto'] * bool(c['SBAGLIATO'] or not c['riparti con istruzioni spostate'])
+    if vuole('room'):
+        c = gira(x.processi, room_uno, x.da, max(100, x.quanti // 10), 'P2, chips made to have room for their memories')
+        male += ['room'] * bool(c['SBAGLIATO'])
     if vuole('disco'):
         c = gira(x.processi, disco_uno, x.da, max(100, x.quanti // 10), 'P2, la strada della riga di comando contro quella in memoria')
         male += ['disco'] * bool(c['SBAGLIATO'] or not c['stesso programma, con alberi spostati'] or not c['stesso rifiuto'] or
@@ -2148,7 +2357,7 @@ def main():
         male += ['golden'] * bool(c['SBAGLIATO'])
     if vuole('guasti'):
         t0, tot = time.time(), {}
-        lavori = [(i, range(q, q + 100)) for i in range(len(GUASTI)) for q in range(x.da, x.da + 300, 100)]
+        lavori = [(i, range(q, q + 100)) for i, fault in enumerate(GUASTI) for q in range(x.da, x.da + (300 if has_seeds(fault) else 100), 100)]
         for _l, (nome, c) in PR.in_processi(guasto_uno, lavori, x.processi, lambda a: GUASTI[a[0]][0]):
             tot.setdefault(nome, collections.Counter()).update(c)
         print(f'P6, guasti: {time.time() - t0:.0f} s')

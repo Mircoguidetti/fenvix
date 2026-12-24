@@ -1,2 +1,3 @@
-rules: 65 pieces of §3, 56 with their faults (178 different), 9 that are not rules
+# python coverage_check.py rules
+rules: 72 pieces of §3, 62 with their faults (204 different), 10 that are not rules
 ALL GOOD

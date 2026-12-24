@@ -47,6 +47,15 @@
 [faults] all FPGAs legalized in a single process; more processes at once than requested; --processi 0 accepted
 > Un file per FPGA, poi si lavora una FPGA per processo (memoria).
 
+[faults] memories not moved between FPGAs; memories moved without what reads them; memories moved between FPGAs: none stays where it was; memories moved between FPGAs: to the one with most words; memories moved between FPGAs: the first try only; memories moved between FPGAs: more changed choices
+> Se in una FPGA le memorie non ci stanno, prima di rifiutare si rifà la divisione fra le FPGA: ogni memoria, con quello che la legge, resta dov'è se ci sta, se no va dove ci sono meno parole; quando una non entra si cambia l'ultima scelta, fino a 1.000 volte.
+
+[faults] memories moved also in a split given by hand
+> Una divisione data con `--divisione` non si tocca.
+
+[not a rule] what the refusal means
+> Se non si trova niente resta la divisione di prima, e il rifiuto vale per quella.
+
 [faults] un `next` non conta come lettura; un'uscita non conta come lettura; a register also for words nobody reads; the command line ignores --tieni-parole; su disco il controllo accetta le parole non lette
 > 3. **Parole non lette.** Dopo le LUT, per ogni FPGA, le parole `x:` che nessuna istruzione, nessun `next` e nessuna uscita legge non hanno un posto;
 
@@ -83,11 +92,17 @@
 [faults] memorie senza istruzioni non contate; memorie senza istruzioni nel core 0; memorie senza istruzioni sempre nel primo core con memoria; memories without instructions: those already placed do not count; idle memories counted in entries instead of words
 > Una memoria senza `LLD` né `LST` (capita con lo stato morto tenuto; O8 lì si ferma) va in un core con memoria dove c'è posto, contando le sue parole.
 
-[faults] N 1: no second arrangement of the memories; N > 1: no second arrangement of the memories; second arrangement: the smallest first; second arrangement: the emptiest core first; second arrangement: in all the cores; second arrangement: only the memories move, not their instructions; second arrangement: the first try only
-> Se così le memorie non ci stanno, prima di rifiutare si sistemano da capo tutte insieme, usate e no, dalla più grande in giù, ognuna nel core più pieno dove c'è posto (N = 1: in tutti i core; N > 1: nei k // N con memoria), con le loro istruzioni; quando una non entra si cambia l'ultima scelta.
+[faults] N 1: no second arrangement of the memories; N > 1: no second arrangement of the memories; no second arrangement with more FPGAs, N > 1; second arrangement: the smallest first; second arrangement: in all the cores; second arrangement: only the memories move, not their instructions; second arrangement: the first try only
+> Se così le memorie non ci stanno, prima di rifiutare si sistemano da capo tutte insieme, usate e no, dalla più grande in giù (N = 1: in tutti i core; N > 1: nei k // N con memoria), con le loro istruzioni; quando una non entra si cambia l'ultima scelta.
 
-[faults] second arrangement: ten times the steps; second arrangement: it gives up without saying so
-> Si rifiuta se non esiste nessuna sistemazione, o dopo 100.000 scelte cambiate, e allora l'errore lo dice.
+[faults] is there an arrangement: the emptiest core first; second arrangement: ten times the steps; second arrangement: it gives up without saying so
+> Per mancanza di posto si rifiuta se non esiste nessuna sistemazione, o dopo 100.000 scelte cambiate, e allora l'errore lo dice.
+
+[faults] second arrangement: the instructions do not count; second arrangement: only the first ceiling; second arrangement: the ceiling grows three times at once; second arrangement: other instructions in the core do not count; second arrangement: the fullest core first
+> Le istruzioni si tengono in parti uguali: un tetto per ogni core, contando anche quelle che ha già, da 1,1 volte la media in su, il 10 % alla volta, finché una sistemazione si trova; ogni memoria va nel core più vuoto.
+
+[faults] program too long: no second arrangement
+> Lo stesso si fa quando il programma di un core esce troppo lungo.
 
 [faults] senza memorie N conta
 > Senza memorie N non conta;

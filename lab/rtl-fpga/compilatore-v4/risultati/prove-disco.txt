@@ -5,7 +5,7 @@ P2, la strada della riga di comando contro quella in memoria: 11 s
       211  stesso programma
        12  stesso programma, con alberi spostati
        29  stesso rifiuto
-P2, programmi guasti: si fermano tutte e due le strade, con gli stessi errori: 34 s
+P2, programmi guasti: si fermano tutte e due le strade, con gli stessi errori: 35 s
       183  fermati: costante cambiata
        29  fermati: memorie nei primi core invece che nei posti fissi
        52  fermati: parole tenute
