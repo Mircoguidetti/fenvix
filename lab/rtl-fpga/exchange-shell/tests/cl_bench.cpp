@@ -11,12 +11,17 @@
 double sc_time_stamp() { return 0; }
 static Vcl_top *x;
 static void step() { x->clk = 0; x->eval(); x->clk = 1; x->eval(); }
+static std::mt19937 pace;                                           // the shell takes the answers when it likes; the CL alone is always taken
+#define READY_a_(c) x->a_##c##ready
+#define READY_b_(c) true
 #define ACCESS(p) \
   static uint64_t p##access(bool write, uint32_t a, uint32_t v) { \
     if (write) { x->p##awaddr = a; x->p##wdata = v; x->p##awvalid = x->p##wvalid = 1; } else { x->p##araddr = a; x->p##arvalid = 1; } \
     for (int i = 0; i < 1000; i++) { \
+      x->a_bready = pace() % 4 == 0; x->a_rready = pace() % 4 == 0; \
       x->clk = 0; x->eval(); \
-      bool aw = x->p##awready, w = x->p##wready, ar = x->p##arready, end = write ? x->p##bvalid : x->p##rvalid; \
+      if (x->a_cl_wvalid && x->a_cl_wstrb != x->a_wstrb) return ~1ull; \
+      bool aw = x->p##awready, w = x->p##wready, ar = x->p##arready, end = write ? x->p##bvalid && READY_##p(b) : x->p##rvalid && READY_##p(r); \
       uint64_t r = write ? x->p##bresp : (uint64_t)x->p##rresp << 32 | x->p##rdata; \
       x->clk = 1; x->eval(); \
       if (aw) x->p##awvalid = 0; \
@@ -42,16 +47,20 @@ int main(int argc, char **argv) {
       case 3: a = 0x1C; v = (uint32_t)(g() % 4); break;
       default: a = 4 * (uint32_t)(g() % 32);
     }
-    if (write && ((a >= 0x40 && a < 0x80) || a == 0x1C) && v == 1) v = 2;                             // the machine is never started
+    if (write && a >= 0x40 && a < 0x80 && v == 1) v = 2;                                              // the machine is never started,
+    if (write && a == 0x1C) v &= ~1u;                                                                 // not even with an indirect write
     if (write && a == 0x44) continue;
     if (a >= 0x200 && a < 0x400) {
       // of the exchange, off all the time: its identity, and the registers that read back what was written
       uint32_t reg = (a - 0x200) / 4, part = reg % 8; bool keeps = (reg >= 6 && reg <= 9) || (reg >= 32 && reg < 104 && part < 6);
       if (write && !keeps) continue;
+      x->a_wstrb = write && g() % 4 == 0 ? g() % 15 : 15;                                               // a partial write does nothing
       own++; uint64_t r = a_access(write, a, v), want = reg == 0 ? 0x464E5853 : reg >= 104 ? 0 : keeps && bank.count(a) ? bank[a] : r;
-      if (write) { bank[a] = reg == 6 ? v & 0xFFFF : v; want = 0; }
+      if (write) { if (x->a_wstrb == 15) bank[a] = reg == 6 ? v & 0xFFFF : v; want = 0; }
+      if (r >> 34) want = 0;                                                                             // no answer at all
       if (r != want) { bad++; printf("FAIL cl: %s 0x%x of the exchange: %llx and not %llx\n", write ? "write" : "read", a, (unsigned long long)r, (unsigned long long)want); }
     } else {
+      x->a_wstrb = g() % 16;                                                                             // it must reach the CL as it is
       shared++; uint64_t r = a_access(write, a, v) ^ (write ? 2 : 1ull << 32), q = b_access(write, a, v);
       nonzero += !write && (uint32_t)q != 0;
       if (r != q) { bad++; printf("FAIL cl: %s 0x%x: %llx behind exchange_shell, %llx alone\n", write ? "write" : "read", a, (unsigned long long)r, (unsigned long long)q); }

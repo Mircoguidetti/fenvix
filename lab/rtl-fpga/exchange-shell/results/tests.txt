@@ -1,0 +1,73 @@
+ok    verilator --lint-only -Wall on exchange_shell: no warnings
+ok    the F2 top of phase 3 with the exchange in it, on the cl_ports.vh of AWS: no warnings in our files
+ok    exchange_platform.h in C11
+ok    exchange_platform.h in C++17
+ok    prepare_machine.sh: syntax
+      [lint: 3 s]
+ok    exchange_skid: 1000 runs, 2265158 beats
+      [skid: 6 s]
+ok    exchange_ocl_tap: 4000 runs, 1820995 writes, 1072299 reads; a read under a flood of writes waits at most 12 cycles
+      [tap: 9 s]
+ok    the phase 3 CL behind exchange_shell, against the CL alone: 66142 accesses, 0 different
+      [cl: 16 s]
+ok    exchange_platform.c on the fake machine, 21 cases, with ASan and UBSan
+ok    exchange_platform.c with the whole real SDK, on a machine without FPGAs: cannot list the FPGAs: error 20 (pci-device-missing)
+      [host: 17 s]
+ok    exchange bench through exchange_shell, direct cases: 43 runs, 0 wrong, 3093257 cycles, 5006 lots, 5082 credits, 4 rereads
+ok    exchange bench through exchange_shell, direct cases, positions about to wrap: 43 runs, 0 wrong, 3093257 cycles, 5006 lots, 5082 credits, 4 rereads
+ok    exchange bench through exchange_shell, caso: 400 runs, 0 wrong, 24157229 cycles, 234911 lots, 234911 credits, 17880 rereads
+ok    exchange bench through exchange_shell, ordine: 100 runs, 0 wrong, 4959363 cycles, 23606 lots, 23606 credits, 58016 rereads
+ok    exchange bench through exchange_shell, lontane: 100 runs, 0 wrong, 40309653 cycles, 90265 lots, 90265 credits, 35204 rereads
+ok    exchange bench through exchange_shell, rxpronto: 100 runs, 0 wrong, 9561150 cycles, 60341 lots, 60341 credits, 6107 rereads
+ok    exchange bench through exchange_shell, pieno: 60 runs, 0 wrong, 8934525 cycles, 5663 lots, 5663 credits, 260 rereads
+ok    exchange bench through exchange_shell, mestesso: 60 runs, 0 wrong, 3573032 cycles, 9884 lots, 9884 credits, 397 rereads
+ok    exchange bench through exchange_shell, spegni: 100 runs, 0 wrong, 18876839 cycles, 95515 lots, 89998 credits, 101666 rereads
+ok    exchange bench through exchange_shell, caso, positions about to wrap: 100 runs, 0 wrong, 6734958 cycles, 68454 lots, 68454 credits, 4256 rereads
+ok    exchange bench through exchange_shell, ordine, positions about to wrap: 40 runs, 0 wrong, 2554455 cycles, 9607 lots, 9607 credits, 22856 rereads
+ok    exchange bench through exchange_shell, spegni, positions about to wrap: 30 runs, 0 wrong, 4649173 cycles, 28598 lots, 27239 credits, 16851 rereads
+      [bench: 720 s]
+ok    duration: Rocket, k 1: 8 FPGA, un ciclo del programma: 791-819 (mean 804) -> 788-829 (mean 802) cycles
+ok    duration: Rocket, k 1: banda: 8 FPGA, 7 x 80 lotti da 20: 16580-16707 (mean 16660) -> 16690-16852 (mean 16785) cycles
+ok    duration: Rocket, k 1.5: 8 FPGA, un ciclo del programma: 1384-1426 (mean 1410) -> 1397-1576 (mean 1430) cycles
+ok    duration: Rocket, k 1.5: banda: 8 FPGA, 7 x 80 lotti da 20: 24881-25068 (mean 24964) -> 25003-25227 (mean 25082) cycles
+ok    duration: lr10, k 1: 8 FPGA, un ciclo del programma: 644-661 (mean 652) -> 649-663 (mean 657) cycles
+ok    duration: lr10, k 1: banda: 8 FPGA, 7 x 80 lotti da 20: 16580-16707 (mean 16660) -> 16690-16852 (mean 16785) cycles
+ok    duration: lr10, k 1.5: 8 FPGA, un ciclo del programma: 1159-1203 (mean 1179) -> 1168-1226 (mean 1200) cycles
+ok    duration: lr10, k 1.5: banda: 8 FPGA, 7 x 80 lotti da 20: 24881-25068 (mean 24964) -> 25003-25227 (mean 25082) cycles
+ok    duration: every run right
+      [duration: 164 s]
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone, circuits: 31 programs, 29 skipped (they do not compile for these sizes), 0 wrong, 876815 cycles, 3039 lots with the host, 5828 rereads
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone, dense: 100 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 3319801 cycles, 13536 lots with the host, 43076 rereads
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone, host crashes: 60 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2693872 cycles, 8586 lots with the host, 18888 rereads
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone, starts: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 910584 cycles, 2914 lots with the host, 9549 rereads
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone, outputs: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 386487 cycles, 870 lots with the host, 0 rereads
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone, inputs: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 906482 cycles, 2073 lots with the host, 0 rereads
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone: the fault "no core reset after a crash": seen 8 times of 8
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone, in all: 271 programs, 0 wrong, 29 skipped
+      [plain: 261 s]
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, circuits: 31 programs, 29 skipped (they do not compile for these sizes), 0 wrong, 1007648 cycles, 3039 lots with the host, 4820 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, dense: 100 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 3769377 cycles, 13541 lots with the host, 41639 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, host crashes: 60 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 3280460 cycles, 8613 lots with the host, 16270 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, starts: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1042129 cycles, 2912 lots with the host, 9399 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, outputs: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 470554 cycles, 870 lots with the host, 0 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, inputs: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1026649 cycles, 2079 lots with the host, 0 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c: the fault "no core reset after a crash": seen 8 times of 8
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, in all: 271 programs, 0 wrong, 29 skipped
+      [cores: 298 s]
+ALL PASSED in 1495 s with 3 processes
+
+# The groups whose tests changed after the last review, run again (run_tests.py --processes 4 lint tap cl host)
+ok    verilator --lint-only -Wall on exchange_shell: no warnings
+ok    the F2 top of phase 3 with the exchange in it, on the cl_ports.vh of AWS: no warnings in our files
+ok    exchange_platform.h in C11
+ok    exchange_platform.h in C++17
+ok    prepare_machine.sh: syntax
+      [lint: 4 s]
+ok    exchange_ocl_tap: 4000 runs, 1820995 writes, 1072299 reads; a read under a flood of writes waits at most 12 cycles
+      [tap: 9 s]
+ok    the phase 3 CL behind exchange_shell, against the CL alone: 66392 accesses, 0 different
+      [cl: 17 s]
+ok    exchange_platform.c on the fake machine, 21 cases, with ASan and UBSan
+ok    exchange_platform.c with the whole real SDK, on a machine without FPGAs: cannot list the FPGAs: error 20 (pci-device-missing)
+      [host: 17 s]
+ALL PASSED in 48 s with 4 processes

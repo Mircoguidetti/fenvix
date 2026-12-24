@@ -59,6 +59,10 @@ FAULTS = [
     (W, 'cl', '.m_araddr(ocl_araddr)', '.m_araddr({ocl_araddr[0], ocl_araddr[31:1]})', 'read addresses to the CL moved by one wire'),
     (W, 'cl', '.m_bresp(ocl_bresp)', '.m_bresp(ocl_rresp)', 'BRESP of the CL taken from RRESP'),
     (W, 'cl', '.m_rresp(ocl_rresp)', '.m_rresp(ocl_bresp)', 'RRESP of the CL taken from BRESP'),
+    (W, 'cl', '.s_bready(ocl_cl_bready)', '.s_bready(ocl_cl_rready)', 'BREADY of the shell taken from RREADY'),
+    (W, 'cl', '.s_rready(ocl_cl_rready)', '.s_rready(ocl_cl_bready)', 'RREADY of the shell taken from BREADY'),
+    (W, 'cl', '.s_wstrb(ocl_cl_wstrb)', ".s_wstrb({ocl_cl_wstrb[0], ocl_cl_wstrb[3:1]})", 'WSTRB of the shell moved by one wire'),
+    (W, 'cl', '.m_wstrb(ocl_wstrb)', '.m_wstrb({ocl_wstrb[0], ocl_wstrb[3:1]})', 'WSTRB to the CL moved by one wire'),
     (W, 'cl', '.m_rdata(ocl_rdata)', ".m_rdata('0)", 'the data of the CL lost'),
     (W, 'lint', 'output logic [54:0]  cl_sh_pcim_awuser', 'output logic [53:0]  cl_sh_pcim_awuser', 'a port narrower than the one of AWS'),
     # the host part
@@ -94,6 +98,9 @@ FAULTS = [
     (C, 'host', '{ put_back(caller); return; }', '{ if (node > 900) put_back(caller); return; }', 'an unknown node gets the node of the FPGA before'),
     (C, 'host', '  m->host.fis[reader] = pa;\n', '  m->host.fis[reader] = m->va[reader];\n', 'a virtual address given to the FPGA'),
     (C, 'host', 'if (m->va[i]) (void)fpga_dma_mem_unmap(&m->va[i], XS_PAGE);', '', 'the rings stay mapped'),
+    (C, 'host', 'if (m->ring_fd[i] >= 0) close(m->ring_fd[i]);', '', 'the ring files stay open'),
+    (C, 'host', '  (void)fpga_mgmt_close();\n  int r = list_fpgas', '  int r = list_fpgas', 'the handles the caller had in fpga_mgmt are lost'),
+    (C, 'host', '  if (p->saved) (void)syscall', '  (void)syscall', 'a policy that could not be read is put back'),
     (C, 'host', 'while (m->attached > 0) fpga_pci_detach', 'if (m->attached > 0) fpga_pci_detach', 'only one BAR given back'),
     (C, 'host', '  m->host.n = m->host.tutte = 0;', '  ', 'a closed machine can be turned on'),
     (C, 'host', '  if (m->lock_fd >= 0) close(m->lock_fd);\n', '', 'the lock is never given back'),
@@ -140,6 +147,7 @@ def main():
     a = p.parse_args()
     t0, lines, unseen = time.time(), [], 0
     jobs = [(i, f) for i, f in enumerate(FAULTS, 1) if not a.numbers or i in a.numbers]
+    os.makedirs(os.environ.get('XS_BUILD', '/tmp'), exist_ok=True)
     with tempfile.TemporaryDirectory(dir=os.environ.get('XS_BUILD')) as build, concurrent.futures.ThreadPoolExecutor(a.processes) as e:
         for n, seen, why in e.map(one, [(i, f, build) for i, f in jobs]):
             unseen += not seen

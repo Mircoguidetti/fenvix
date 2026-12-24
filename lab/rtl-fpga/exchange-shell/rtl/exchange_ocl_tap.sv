@@ -28,7 +28,7 @@ module exchange_ocl_tap #(
   typedef enum logic [2:0] {IDLE, OWN, OWN_DATA, PASS_WRITE, PASS_READ, ANSWER_WRITE, ANSWER_READ} state_t;
   state_t st;
   logic   aw_here, w_here, ar_here;            // what the shell has sent and is not finished yet
-  logic [1:0] ahead;                           // writes that go before the read that is here (set when it arrives)
+  logic [1:0] ahead;                           // writes that go before the read that is here (set when it is taken)
   wire    own_w = m_awaddr[31:9] == BASE[31:9];
   wire    own_r = m_araddr[31:9] == BASE[31:9];
 

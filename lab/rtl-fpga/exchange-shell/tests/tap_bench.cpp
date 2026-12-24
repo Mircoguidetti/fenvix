@@ -1,6 +1,6 @@
 // exchange_ocl_tap alone. A random AXI-Lite master in front (address before data, data before address, waits everywhere), a random CL
-// behind, 128 registers on the exchange side. The model is one sentence of the design: accesses are done one at a time, in order of
-// arrival, and a write in the same cycle as a read goes first.
+// behind, 128 registers on the exchange side. The model is one sentence of the design: accesses are done one at a time; a read goes
+// after the writes that had shown up when it was taken, that cycle included, and before the later ones.
 //   tap_bench <first seed> <how many>
 #include "Vexchange_ocl_tap.h"
 #include "verilated.h"
