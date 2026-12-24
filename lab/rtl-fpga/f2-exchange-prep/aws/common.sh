@@ -68,14 +68,14 @@ terminate() { # terminate <machine>: 0 only if AWS says it is terminated; then i
   aws cloudwatch delete-alarms --alarm-names "$ALARM_PREFIX$1" || echo "ATTENZIONE: allarme $ALARM_PREFIX$1 non cancellato: lo cancella collect.sh"
 }
 # What is known of a run without asking the machine. SAID: its FNX| lines still on the console (AWS keeps only the last 64 KB, so none does not
-# mean never started). STARTED=yes: a line, or the file that on_machine.sh leaves on S3 when it starts. KNOWN=no: AWS did not answer something.
-signs() { # signs <machine> <run>
+# mean never started). FILES: what the run has on S3; LISTED=no: S3 did not answer. STARTED=yes: a line, or the file that on_machine.sh leaves on S3 when
+# it starts. KNOWN=no: AWS did not answer something. The bucket is the one the machine writes to, not one that somebody chooses.
+signs() { # signs <machine> <run> <bucket>
   local out
-  KNOWN=yes; STARTED=no
+  KNOWN=yes; STARTED=no; LISTED=no; FILES=""
   out=$(aws ec2 get-console-output --instance-id "$1" --latest --query Output --output text 2>/dev/null | tr -d '\000') || KNOWN=no
   SAID=$(LC_ALL=C grep -ao 'FNX|.*' <<<"$out" | cut -c1-300)
-  if [ -n "${BUCKET:-}" ]; then out=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix "results/$2/" --query 'Contents[].[Key]' --output text 2>/dev/null) || KNOWN=no
-  else KNOWN=no; out=""; fi
-  if [ -n "$SAID" ] || grep -qF "results/$2/" <<<"$out"; then STARTED=yes; fi
+  if FILES=$(aws s3api list-objects-v2 --bucket "$3" --prefix "results/$2/" --query 'Contents[].[Key]' --output text 2>/dev/null); then LISTED=yes; else KNOWN=no; fi
+  if [ -n "$SAID" ] || grep -qF "results/$2/" <<<"$FILES"; then STARTED=yes; fi
 }
 italian_time() { TZ=Europe/Rome date -d "@$1" '+%d/%m alle %H:%M'; }

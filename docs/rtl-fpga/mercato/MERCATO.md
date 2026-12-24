@@ -39,6 +39,8 @@ non è una startup, era in A fino al ricontrollo del 19/12: un suo annuncio nomi
   licenza); le fonti pubblicate si contraddicono di molto (§4). La prova UVM l'ho fatta su un banco solo (OpenTitan);
   CORE-V-VERIF no. Il prezzo e il modo di vendita delle licenze VCS/Xcelium/Questa: non pubblici.
 
+- **Aggiornamento del 24/12/2026:** quanto spende un cliente per un test UVM e quanto dobbiamo essere veloci si legge in `../obiettivo-uvm/COSTO-CLIENTE.md`, che supera il §6 per queste due domande.
+
 ## In breve (risposta a Mirco)
 
 1. **Su 280 aziende di chip censite, 18 nominano Verilator: 6 senza emulatore né FPGA nominati (gruppo A: 3 fuori dalla

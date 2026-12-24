@@ -1,0 +1,11 @@
+test_done at cycle 16647 (16269 after the reset fell)
+model: 16652 cycles in 288 s, 57.8 per second
+last piece: 652 cycles in 10.4 s, 62.4 per second; registers changed 49934 of 172243, memories changed 2449 of 9773
+EQUAL: 16271 cycles from cycle 377 (reference 4), 40 outputs, 16 of them change; test_done at cycle 16647 (reference 16274), value 1
+EQUAL memory: fingerprint 50f44b1fd67392a8, 8192 words, 0 changed by the program
+== fast engine against the reference (check_engine.sh; the last one to the end of the run)
+SAME state after cycles 0 to 59: 5853408 bytes, e8d4f46fd0d7f6dc
+SAME state after cycles 12000 to 12059: 5853408 bytes, 6eab399831a7194a
+SAME state after cycles 16000 to 16651: 5853408 bytes, cb44b0c00085aa68
+== fault: bit 9 of word 0 of the program
+DIFFERENT: cycle 682 (reference 309), mem_d_bits_data: model 4201418141014281, reference 4201418141014081

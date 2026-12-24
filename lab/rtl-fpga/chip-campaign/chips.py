@@ -9,7 +9,7 @@ import re
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLOCK, SECOND, THIRD = (2, 0), (6, 1), (10, 3)
+CLOCK, SECOND, THIRD = (2, 0), (6, 2), (10, 2)
 P = "ibex/vendor/lowrisc_ip/ip"
 
 def ternip_v(text):
@@ -116,7 +116,7 @@ for name, extra in {
     "openspike": dict(ticks=20000, reset_every=8000, sample=4),
     "picorv32": dict(ticks=20000, reset_every=1000, bias={"mem_ready": 0.7, "irq": 0.01, "pcpi_wait": 0.2, "pcpi_ready": 0.3}),
     # the four large ones: Rocket and Gemmini run a program from their own ROM, so the seeds change only the reset
-    "rocket64": dict(only_registers=True, no_outputs=True, ticks=300000, reset_every=1 << 30, sample=200, limit=3400),
+    "rocket64": dict(only_registers=True, no_outputs=True, ticks=1200000, reset_every=1 << 30, sample=200, limit=7000),
     "gemmini": dict(only_registers=True, no_outputs=True, ticks=90000, reset_every=1 << 30, sample=25, limit=3400),
 }.items():
     CHIPS[name].update(extra)
@@ -215,7 +215,7 @@ for name, extra in {
   }
   t->inport_valid_i = valid; t->inport_data_i = jpeg_data[(image + seed) % 6][at]; t->inport_last_i = at + 1 == jpeg_size[(image + seed) % 6];"""),
     "scr1": dict(ticks=12000, before="static bool ask[2][5];", after=ASKED, code=AXI),
-    "cv32e40p": dict(constant={"mhpmcounter_q: only 3 of 32 counters exist with NUM_MHPMCOUNTERS = 1": 1856, "mhpmevent_q: only 1 of 32": 992}),
+    "cv32e40p": dict(),
     "ravenoc": dict(ticks=20000, reset_every=8000,   fixed={"bypass_cdc": 0, "act_in": 1, "act_out": 1}, before="static bool aw, dw, bw, ar, dr;", after="  aw = t->noc_out_awready; dw = t->noc_out_wready; bw = t->noc_out_bvalid; ar = t->noc_in_arready; dr = t->noc_in_rvalid && t->noc_in_rlast;", code=NOC),
 }.items():
     CHIPS[name].update(extra)

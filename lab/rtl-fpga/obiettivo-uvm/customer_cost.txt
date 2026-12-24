@@ -1,0 +1,96 @@
+8 FPGAs, 8 h, Verilator, speed 2.45: at 9 240 -> 236 $ (2 %), average 145 -> 216 $ (-49 %)
+8 FPGAs, 8 h, paid, low license, speed 2.45: at 9 219 -> 237 $ (-8 %), average 125 -> 217 $ (-74 %)
+8 FPGAs, 8 h, paid, high license, speed 2.45: at 9 236 -> 244 $ (-3 %), average 142 -> 224 $ (-58 %)
+8 FPGAs, 8 h, Verilator, speed 4: at 9 240 -> 153 $ (36 %), average 145 -> 144 $ (0 %)
+8 FPGAs, 8 h, paid, low license, speed 4: at 9 219 -> 153 $ (30 %), average 125 -> 145 $ (-16 %)
+8 FPGAs, 8 h, paid, high license, speed 4: at 9 236 -> 157 $ (33 %), average 142 -> 149 $ (-5 %)
+8 FPGAs, 8 h, Verilator, speed 5.5: at 9 240 -> 117 $ (51 %), average 145 -> 112 $ (23 %)
+8 FPGAs, 8 h, paid, low license, speed 5.5: at 9 219 -> 117 $ (47 %), average 125 -> 113 $ (10 %)
+8 FPGAs, 8 h, paid, high license, speed 5.5: at 9 236 -> 120 $ (49 %), average 142 -> 116 $ (18 %)
+8 FPGAs, 4 h, Verilator, speed 2.45: at 9 124 -> 128 $ (-3 %), average 102 -> 123 $ (-21 %)
+8 FPGAs, 4 h, paid, low license, speed 2.45: at 9 111 -> 129 $ (-16 %), average 90 -> 123 $ (-37 %)
+8 FPGAs, 4 h, paid, high license, speed 2.45: at 9 120 -> 132 $ (-10 %), average 99 -> 127 $ (-28 %)
+8 FPGAs, 4 h, Verilator, speed 4: at 9 124 -> 87 $ (30 %), average 102 -> 84 $ (17 %)
+8 FPGAs, 4 h, paid, low license, speed 4: at 9 111 -> 87 $ (22 %), average 90 -> 85 $ (6 %)
+8 FPGAs, 4 h, paid, high license, speed 4: at 9 120 -> 89 $ (26 %), average 99 -> 87 $ (12 %)
+8 FPGAs, 4 h, Verilator, speed 5.5: at 9 124 -> 69 $ (45 %), average 102 -> 67 $ (34 %)
+8 FPGAs, 4 h, paid, low license, speed 5.5: at 9 111 -> 69 $ (38 %), average 90 -> 67 $ (25 %)
+8 FPGAs, 4 h, paid, high license, speed 5.5: at 9 120 -> 70 $ (41 %), average 99 -> 69 $ (30 %)
+1 FPGA, 4 h, Verilator, speed 2.45: at 9 124 -> 73 $ (41 %), average 102 -> 67 $ (34 %)
+1 FPGA, 4 h, paid, low license, speed 2.45: at 9 111 -> 73 $ (34 %), average 90 -> 68 $ (25 %)
+1 FPGA, 4 h, paid, high license, speed 2.45: at 9 120 -> 77 $ (36 %), average 99 -> 71 $ (28 %)
+1 FPGA, 4 h, Verilator, speed 4: at 9 124 -> 53 $ (58 %), average 102 -> 50 $ (51 %)
+1 FPGA, 4 h, paid, low license, speed 4: at 9 111 -> 53 $ (52 %), average 90 -> 51 $ (44 %)
+1 FPGA, 4 h, paid, high license, speed 4: at 9 120 -> 55 $ (54 %), average 99 -> 53 $ (47 %)
+8 FPGAs, 4 h, Verilator, speed 2.45, used only when it costs less: 0 launches of 40, average 102 -> 102 $ (0 %)
+8 FPGAs, 4 h, paid, low license, speed 2.45, used only when it costs less: 0 launches of 40, average 90 -> 90 $ (0 %)
+8 FPGAs, 4 h, paid, high license, speed 2.45, used only when it costs less: 0 launches of 40, average 99 -> 99 $ (0 %)
+8 FPGAs, 4 h, Verilator, speed 4, used only when it costs less: 30 launches of 40, average 102 -> 78 $ (23 %)
+8 FPGAs, 4 h, paid, low license, speed 4, used only when it costs less: 25 launches of 40, average 90 -> 75 $ (17 %)
+8 FPGAs, 4 h, paid, high license, speed 4, used only when it costs less: 30 launches of 40, average 99 -> 79 $ (20 %)
+8 FPGAs, 4 h, Verilator, speed 5.5, used only when it costs less: 30 launches of 40, average 102 -> 65 $ (37 %)
+8 FPGAs, 4 h, paid, low license, speed 5.5, used only when it costs less: 30 launches of 40, average 90 -> 62 $ (31 %)
+8 FPGAs, 4 h, paid, high license, speed 5.5, used only when it costs less: 30 launches of 40, average 99 -> 65 $ (34 %)
+8 FPGAs, 8 h, Verilator, speed 2.45, used only when it costs less: 5 launches of 40, average 145 -> 145 $ (0 %)
+8 FPGAs, 8 h, paid, low license, speed 2.45, used only when it costs less: 0 launches of 40, average 125 -> 125 $ (0 %)
+8 FPGAs, 8 h, paid, high license, speed 2.45, used only when it costs less: 0 launches of 40, average 142 -> 142 $ (0 %)
+8 FPGAs, 8 h, Verilator, speed 4, used only when it costs less: 20 launches of 40, average 145 -> 122 $ (16 %)
+8 FPGAs, 8 h, paid, low license, speed 4, used only when it costs less: 15 launches of 40, average 125 -> 110 $ (12 %)
+8 FPGAs, 8 h, paid, high license, speed 4, used only when it costs less: 15 launches of 40, average 142 -> 122 $ (14 %)
+8 FPGAs, 8 h, Verilator, speed 5.5, used only when it costs less: 25 launches of 40, average 145 -> 102 $ (30 %)
+8 FPGAs, 8 h, paid, low license, speed 5.5, used only when it costs less: 20 launches of 40, average 125 -> 94 $ (25 %)
+8 FPGAs, 8 h, paid, high license, speed 5.5, used only when it costs less: 25 launches of 40, average 142 -> 103 $ (27 %)
+need, 8 FPGAs, 2 h, Verilator: a third less at 9 5.95, even on average 3.28, rule 5.95
+need, 8 FPGAs, 2 h, paid, low license: a third less at 9 7.87, even on average 4.07, rule 7.87
+need, 8 FPGAs, 2 h, paid, high license: a third less at 9 6.95, even on average 3.70, rule 6.95
+need, 8 FPGAs, 4 h, Verilator: a third less at 9 4.25, even on average 3.12, rule 4.25
+need, 8 FPGAs, 4 h, paid, low license: a third less at 9 4.96, even on average 3.67, rule 4.96
+need, 8 FPGAs, 4 h, paid, high license: a third less at 9 4.63, even on average 3.37, rule 4.63
+need, 8 FPGAs, 5 h, Verilator: a third less at 9 4.02, even on average 3.23, rule 4.02
+need, 8 FPGAs, 5 h, paid, low license: a third less at 9 4.62, even on average 3.82, rule 4.62
+need, 8 FPGAs, 5 h, paid, high license: a third less at 9 4.34, even on average 3.48, rule 4.34
+need, 8 FPGAs, 6 h, Verilator: a third less at 9 3.88, even on average 3.41, rule 3.88
+need, 8 FPGAs, 6 h, paid, low license: a third less at 9 4.41, even on average 4.05, rule 4.41
+need, 8 FPGAs, 6 h, paid, high license: a third less at 9 4.16, even on average 3.66, rule 4.16
+need, 8 FPGAs, 7 h, Verilator: a third less at 9 3.78, even on average 3.66, rule 3.78
+need, 8 FPGAs, 7 h, paid, low license: a third less at 9 4.28, even on average 4.38, rule 4.38
+need, 8 FPGAs, 7 h, paid, high license: a third less at 9 4.05, even on average 3.92, rule 4.05
+need, 8 FPGAs, 8 h, Verilator: a third less at 9 3.79, even on average 3.98, rule 3.98
+need, 8 FPGAs, 8 h, paid, low license: a third less at 9 4.22, even on average 4.82, rule 4.82
+need, 8 FPGAs, 8 h, paid, high license: a third less at 9 3.99, even on average 4.26, rule 4.26
+need, 8 FPGAs, 10 h, Verilator: a third less at 9 4.61, even on average 4.75, rule 4.75
+need, 8 FPGAs, 10 h, paid, low license: a third less at 9 5.25, even on average 5.98, rule 5.98
+need, 8 FPGAs, 10 h, paid, high license: a third less at 9 4.87, even on average 5.10, rule 5.10
+need, 8 FPGAs, 24 h, Verilator: a third less at 9 9.18, even on average 5.60, rule 9.18
+need, 8 FPGAs, 24 h, paid, low license: a third less at 9 12.19, even on average 7.76, rule 12.19
+need, 8 FPGAs, 24 h, paid, high license: a third less at 9 9.97, even on average 6.16, rule 9.97
+need, 1 FPGA, 4 h, Verilator: a third less at 9 2.06, even on average 1.28, rule 2.06
+need, 1 FPGA, 4 h, paid, low license: a third less at 9 2.41, even on average 1.57, rule 2.41
+need, 1 FPGA, 4 h, paid, high license: a third less at 9 2.32, even on average 1.49, rule 2.32
+need, 1 FPGA, 8 h, Verilator: a third less at 9 1.84, even on average 1.38, rule 1.84
+need, 1 FPGA, 8 h, paid, low license: a third less at 9 2.05, even on average 1.87, rule 2.05
+need, 1 FPGA, 8 h, paid, high license: a third less at 9 2.00, even on average 1.70, rule 2.00
+PRICE 11, 8 FPGAs, 8 h, Verilator: rule 3.15
+PRICE 35, 8 FPGAs, 8 h, Verilator: rule 4.79
+WAIT 0.1, 8 FPGAs, 8 h, Verilator: rule 6.23
+WAIT 0.5, 8 FPGAs, 8 h, Verilator: rule 2.90
+LICENSE 14, 8 FPGAs, 8 h, paid, high license: rule 3.22
+LICENSE 25, 8 FPGAs, 8 h, paid, high license: rule 2.82
+LICENSE 6.25, 8 FPGAs, 8 h, paid, high license: rule 3.67
+US 5400, 8 FPGAs, 8 h, Verilator: rule 4.69
+ENG 42.34, 8 FPGAs, 8 h, Verilator: rule 6.31
+RUNS 3, 8 FPGAs, 8 h, Verilator: rule 3.66
+small block, 1 FPGA, 10 minute test, Verilator: today 5.48 $, at speed 2.45 3.37 $, at speed 4 2.53 $; a third less from 2.16
+small block, 1 FPGA, 10 minute test, paid, low license: today 5.07 $, at speed 2.45 3.39 $, at speed 4 2.54 $; a third less from 2.46
+small block, 1 FPGA, 10 minute test, paid, high license: today 5.42 $, at speed 2.45 3.53 $, at speed 4 2.63 $; a third less from 2.36
+waiting for the small block: today 11.0 minutes, at speed 4 4.9
+8 h test at night, low license: today 2.9 $, at speed 4 78.2 $; 100 licenses on all year 0.31 M$
+8 h test at night, high license: today 19.9 $, at speed 4 82.5 $; 100 licenses on all year 2.18 M$
+8 h test at night, Verilator: today 22.8 $, at speed 4 77.7 $
+engine 5.5, packets 4 times: bench 20 % gives 3.97-4.35, 50 % gives 2.75-2.89; 4 is reached up to a bench of 19-27 %
+engine 7.8, packets 4 times: bench 20 % gives 4.97-5.57, 50 % gives 3.11-3.31; 4 is reached up to a bench of 34-39 %
+engine 10.5, packets 4 times: bench 20 % gives 5.87-6.74, 50 % gives 3.39-3.62; 4 is reached up to a bench of 41-45 %
+engine 5.5, bench 50 %: 4 needs packets 11.0-16.7 times
+F2 in Frankfurt, 8 FPGAs, 8 h, Verilator: rule 4.25
+medium chip, without lane: engine alone 1.06-1.90, with a bench of 20 % 0.91-1.80, 50 % 0.93-1.61
+medium chip, with lane: engine alone 2.22-3.99, with a bench of 20 % 1.60-3.39, 50 % 1.46-2.50

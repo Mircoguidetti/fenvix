@@ -46,7 +46,22 @@ Il limite di QA era 68 €. I freni, dal più vicino: tempo massimo di ogni pass
 ## 3. Risultati delle prove
 Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 
-@@RESULTS@@
+| Prova dell'incarico | Esito |
+| --- | --- |
+| 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | @@PEERS@@ |
+| 2. Corsa registrata e ripetuta: 10 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
+| 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
+| 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
+| 3. La stessa su pagine grandi vere (GitHub Actions, corsa 51592980797) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
+| 4. Guasti: CRC sbagliato, sessione vecchia, credito perso, finta lenta, spegnimento a metà, più altri 6 | tutti visti; la finta lenta rallenta e basta |
+| 4. Un core vero, cambiato apposta perché ignori i crediti | visto in 53 prove su 53 (4 programmi, 2-6 FPGA, ogni FPGA a turno); quello giusto non viene mai fermato |
+| 5. Comandi AWS e freni | 21 prove, 0 fallite |
+| 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
+| 6. Un difetto alla volta nel nostro codice | 91 difetti, 91 visti |
+
+**Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
+
+Un errore di AWS "prima" vuol dire che il comando non ha avuto effetto; "dopo" che ha avuto effetto ma la risposta si è persa. In tutti i casi rilanciare lo stesso comando arriva alla stessa fine, senza doppioni e senza niente di dimenticato.
 
 ## 4. Che cosa va aggiunto ai comandi della sintesi, che sono di altri
 Senza queste righe la sintesi resta una misura e **non** può diventare un'immagine. Valgono per `core-v4-shell/aws/` e `fase3/aws/`; io non li ho toccati.
@@ -59,8 +74,11 @@ La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file
 
 ## 5. Limiti
 - Le FPGA finte ripetono una corsa registrata, non calcolano. Venti ore si coprono ripetendo molte volte una corsa corta: un errore che nasce solo dopo milioni di cicli diversi non si vede.
-- Le finte sono più veloci di FPGA vere. La prova dice se lo scambio è giusto, non quanto è veloce con 8 FPGA.
+- Le finte sono più veloci di FPGA vere. La prova dice se la FPGA vera manda i valori giusti e rispetta crediti, campanelli e testate; non dice quanto è veloce lo scambio con 8 FPGA.
+- `launch.sh` e `collect.sh` riconoscono una macchina dalle nostre etichette. Se la risposta di AWS si perde e la macchina tarda a comparire negli elenchi, `launch.sh` lo dice e chiede di rilanciare `collect.sh`, che le rimette l'allarme. Intanto valgono i freni interni.
 - Un bit sbagliato in un valore che il programma non usa non si vede a metà corsa. Nei valori mandati dalla FPGA vera si vede sempre.
+- Una corsa vera deve fare almeno 9 giri: in ognuno un partecipante diverso trattiene i crediti, ed è così che si vede una FPGA che non li aspetta.
+- I campi a 0 della testata si controllano nei messaggi per le finte, non in quelli per l'host.
 - Se si cambia core (strada B) si rifà la registrazione.
 - Il programma che `launch.sh` deve lanciare per le 20 ore (carica i core, chiama `replay_many`) non c'è: dipende dal caricatore, che è un altro lavoro.
 
@@ -68,4 +86,18 @@ La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file
 Mentre scrivevo l'AWS finto, due comandi di prova sono arrivati per sbaglio all'AWS vero. Erano due letture (`iam get-role`) con credenziali inventate: AWS le ha rifiutate e non è successo niente. Adesso ci sono due blocchi: la chiamata in rete è sostituita, e in più l'indirizzo di uscita è finto.
 
 ## 7. Revisione
-@@REVIEW@@
+Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore esterno nuovo (solo file e domanda; Codex non è installato). Rapporti in `gstack/`. Ordine dei voti: critici / alti / medi / bassi.
+
+| Giro | Skill gstack | Revisore esterno | Dopo |
+| --- | --- | --- | --- |
+| 1, piano | `plan-eng-review`: 0 / 0 / 6 / 6, pulito | 0 / 0 / 4 / 5, pulito | corretti tutti |
+| 2, codice | `review` completa con tutti gli specialisti: 0 / 2 / 4 / 3, **non pulito** | 1 / 1 / 5 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova |
+| 3, codice | `review` completa: 0 / 0 / 4 / 4, pulito | 0 / 3 / 1 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova |
+| 4, codice | `review` completa: 0 / 0 / 1 / 4, pulito | 0 / 1 / 0 / 2, **non pulito** | corretti tutti, ognuno con una prova nuova |
+@@ROUND5@@
+
+**Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
+
+**I tre alti del giro 3:** `collect.sh` poteva dire "non ancora finita" di una corsa finita, se AWS perdeva una risposta (adesso dice che non lo sa e chiede di rilanciare); la ripetizione non vedeva una FPGA vera che manda senza aspettare i crediti (adesso la ferma); una prova dei freni trovava un processo lasciato da un'altra prova e falliva sul codice buono.
+
+**L'alto del giro 4:** il controllo sui crediti del giro 3 funzionava solo se qualcuno era lento. Con le finte veloci una FPGA che ignora i crediti faceva 100 giri giusti su 100. Adesso `replay_many` trattiene i crediti da solo.

@@ -91,12 +91,16 @@ FUNCTIONS = {'r_new': (P, [I, I, U64, P, I]), 'r_error': (ctypes.c_char_p, []), 
 _LIB = {}
 
 
-def library(conf, W, lim):
+def library(conf, W, lim, broken=False):
+    """broken: a machine that sends without looking at the credits"""
     r4 = rtl4
     par = dict({k: conf[k] for k in ('NX', 'NY', 'L', 'DP')}, W=W, HR=1, **{r4.PARAMETRI[k]: v for k, v in lim.items() if k in r4.PARAMETRI})
-    source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI),
+    source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI if not (broken and n == 'fnx4_passo.sv')),
               *(os.path.join(real_cores.RTL, n) for n in ('fnxs_exchange.sv', 'fnxs_send.sv', 'fnxs_receive.sv')),
               *(os.path.join(cores.RTL, n) for n in cores.OURS), *(os.path.join(SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
+    if broken:
+        source.insert(2, os.path.join(BUILD, 'no-credits', 'fnx4_passo.sv'))
+        patches.write(source[2], patches.patched(os.path.join(r4.RTL, 'fnx4_passo.sv'), [('lib_credito = occupati[lv] < q_max;', "lib_credito = 1'b1;")]))
     bench = os.path.join(patches.EXCHANGE, 'bench')
     c_files = [os.path.join(cores.HOST, 'exchange_platform.c'), *(os.path.join(HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
     others = [os.path.join(ROOT, 'bench', 'replay_bench.cpp'), os.path.join(bench, 'memory.h'), *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
@@ -170,9 +174,9 @@ class Recorded:
 class Replay:
     """One FPGA of a Recorded, simulated, and the others fake."""
 
-    def __init__(self, rec, real, seed, times=None, every=None, a=11, turn_on=True):
+    def __init__(self, rec, real, seed, times=None, every=None, a=11, turn_on=True, broken=False):
         r = random.Random(f'replay {seed} {real}')
-        self.rec, self.real, self.v, self.b = rec, real, library(rec.conf, rec.m.p.W, rec.car.lim), None
+        self.rec, self.real, self.v, self.b = rec, real, library(rec.conf, rec.m.p.W, rec.car.lim, broken), None
         self.times, self.a = times or real_cores.random_times(r), a
         self.b = self.v.r_new(rec.n, real, seed, (ctypes.c_double * 7)(*self.times), every or r.choice([1, 20, 200]))
         if not self.b:
@@ -216,4 +220,4 @@ class Replay:
         self.ok(self.v.r_half(self.b, run, cycles))
 
     def count(self, what):
-        return self.v.r_count(self.b, ('cycles', 'lots', 'words', 'sent', 'bytes', 'recorded words', 'messages', 'vcycles', 'faults').index(what))
+        return self.v.r_count(self.b, ('cycles', 'lots', 'words', 'sent', 'bytes', 'recorded words', 'messages', 'vcycles', 'faults', 'rereads').index(what))

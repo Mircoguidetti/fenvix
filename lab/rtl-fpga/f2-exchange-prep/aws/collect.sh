@@ -39,12 +39,12 @@ results() {                                                                   # 
   done
 }
 
-machine() { # machine <id> <launch time> <state> <run>
+machine() { # machine <id> <launch time> <state> <run> <its bucket>
   local id=$1 state=$3 run=$4 age why="" t
   t=$(date -u -d "$2" +%s) || die "ora di accensione di $id illeggibile ($2)"
-  age=$((($(date +%s) - t) / 60)); signs "$id" "$run"
+  age=$((($(date +%s) - t) / 60)); signs "$id" "$run" "$5"
   echo "== macchina $id: $state, accesa da $age min"
-  if [ -n "$BUCKET" ]; then keys "results/$run/"; grep -qxF "results/$run/DONE" <<<"$OUT" && why="ha finito e i risultati sono nel deposito"; fi
+  if grep -qxF "results/$run/DONE" <<<"$FILES"; then why="ha finito e i risultati sono nel deposito"; fi
   if [ -z "$why" ]; then
     # no sign on the console nor on S3, and AWS answered both: the user data never started, so there is no brake inside the machine
     if [ $STARTED = no ] && [ $KNOWN = yes ] && [ $age -ge $((START_MAX_MIN + 5)) ]; then why="mai partita"
@@ -58,6 +58,7 @@ machine() { # machine <id> <launch time> <state> <run>
     must cloudwatch describe-alarms --alarm-names "$ALARM_PREFIX$id" --query 'length(MetricAlarms)' --output text
     [ "$OUT" = 1 ] || { echo "   mancava l'allarme: lo rifaccio"; make_alarm "$id" || { echo "   ERRORE: allarme non creato"; BAD=1; }; }
     tail -n 4 <<<"$SAID" | sed 's/^/   /'
+    if [ $LISTED = no ]; then echo "   ERRORE: il deposito della corsa non ha risposto: non so se ha finito. Rilancia adesso."; BAD=1; OPEN+="$run"$'\n'; return; fi
     [ $STARTED = yes ] || echo "   Non c'è ancora un segno che sia partita: rilancia fra 20 minuti."
     echo "   Non ancora finita. Finisce al più tardi il $(italian_time $((t + (CAP_MIN + 5) * 60))) (ora italiana) e si cancella da sola: rilancia da quell'ora."
   fi
@@ -66,14 +67,13 @@ machine() { # machine <id> <launch time> <state> <run>
 
 main() {
   load; BAD=0; OPEN=""
-  # the machines first: a problem with the bucket (two of them, no answer) must not leave one on
-  if (find_bucket) >"$T/bucket" 2>&1; then find_bucket; else BUCKET=""; fi
+  # the machines first, each with the bucket written on it: a problem with the buckets (two of them, no answer) must not leave one on
   must ec2 describe-instances --filters Name=tag:$TAG,Values=$TAG_VALUE Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down \
-    --query "Reservations[].Instances[].[InstanceId,LaunchTime,State.Name,Tags[?Key=='fnx-run'].Value | [0]]" --output text
+    --query "Reservations[].Instances[].[InstanceId,LaunchTime,State.Name,Tags[?Key=='fnx-run'].Value | [0],Tags[?Key=='fnx-bucket'].Value | [0]]" --output text
   local list; list=$(grep '^i-' <<<"$OUT" || true)
   [ -n "$list" ] || echo "== macchine: nessuna accesa"
-  local id when state run
-  while read -r id when state run <&3; do [ -z "$id" ] || machine "$id" "$when" "$state" "$run"; done 3<<<"$list"
+  local id when state run bucket
+  while read -r id when state run bucket <&3; do [ -z "$id" ] || machine "$id" "$when" "$state" "$run" "$bucket"; done 3<<<"$list"
   results
   echo "== controllo finale"
   # alarms of machines that are no longer there

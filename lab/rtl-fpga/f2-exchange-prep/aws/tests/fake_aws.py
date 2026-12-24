@@ -9,6 +9,7 @@ FAKE_FAIL="<Operation>:<n>:<Code>[:after]": the n-th call of that operation in t
 import base64
 import datetime
 import fcntl
+import fnmatch
 import hashlib
 import io
 import json
@@ -77,7 +78,7 @@ def allowed(st, operation, p):
         for doc in role["policies"].values():
             for s in doc["Statement"]:
                 actions = [s["Action"]] if isinstance(s["Action"], str) else s["Action"]
-                if f"s3:{operation}" in actions and any(f"arn:aws:s3:::{p.get('Bucket')}/{p.get('Key')}".startswith(r[:-1]) for r in s["Resource"]):
+                if any(fnmatch.fnmatchcase(f"s3:{operation}", a) for a in actions) and any(f"arn:aws:s3:::{p.get('Bucket')}/{p.get('Key')}".startswith(r[:-1]) for r in s["Resource"]):
                     return True
     return False
 
@@ -232,25 +233,26 @@ def DeleteRolePolicy(st, p):
 
 
 def DeleteRole(st, p):
-    need(not role(st, p["RoleName"])["policies"] and not any(p["RoleName"] in r for r in st["profiles"].values()), "DeleteConflict")
+    need(not role(st, p["RoleName"])["policies"] and not any(p["RoleName"] in r["roles"] for r in st["profiles"].values()), "DeleteConflict")
     del st["roles"][p["RoleName"]]
     return {}
 
 
 def profile(st, p):
     need(p["InstanceProfileName"] in st["profiles"], "NoSuchEntity", "Instance Profile cannot be found.")
-    return st["profiles"][p["InstanceProfileName"]]
+    return st["profiles"][p["InstanceProfileName"]]["roles"]
 
 
 def GetInstanceProfile(st, p):
     name = p["InstanceProfileName"]
     return {"InstanceProfile": {"InstanceProfileName": name, "Path": "/", "InstanceProfileId": "AIPA0000000000000000", "CreateDate": stamp(),
-                                "Arn": f"arn:aws:iam::{ACCOUNT}:instance-profile/{name}", "Roles": [role_answer(r, {}) for r in profile(st, p)]}}
+                                "Arn": f"arn:aws:iam::{ACCOUNT}:instance-profile/{name}", "Roles": [role_answer(r, {}) for r in profile(st, p)],
+                                "Tags": [{"Key": k, "Value": v} for k, v in st["profiles"][name]["tags"].items()]}}
 
 
 def CreateInstanceProfile(st, p):
     need(p["InstanceProfileName"] not in st["profiles"], "EntityAlreadyExists")
-    st["profiles"][p["InstanceProfileName"]] = []
+    st["profiles"][p["InstanceProfileName"]] = {"roles": [], "tags": tags(p)}
     return GetInstanceProfile(st, p)
 
 
@@ -297,7 +299,7 @@ def DescribeInstanceTypeOfferings(st, p):
 def RunInstances(st, p):
     need(p["ImageId"] == "ami-00a9175da40155cbe" and p["InstanceType"] == "f2.6xlarge" and p["MinCount"] == p["MaxCount"] == 1, "InvalidParameterValue")
     name = p["IamInstanceProfile"]["Name"]
-    need(st["profiles"].get(name), "InvalidParameterValue", f"Value ({name}) for parameter iamInstanceProfile.name is invalid. Invalid IAM Instance Profile name")
+    need(st["profiles"].get(name, {}).get("roles"), "InvalidParameterValue", f"Value ({name}) for parameter iamInstanceProfile.name is invalid. Invalid IAM Instance Profile name")
     need(p["InstanceInitiatedShutdownBehavior"] == "terminate", "TestFailed", "the machine would stay after a shutdown")
     disk = p["BlockDeviceMappings"][0]
     need(disk["DeviceName"] == "/dev/sda1" and disk["Ebs"]["DeleteOnTermination"] and disk["Ebs"]["VolumeSize"] >= 120, "InvalidBlockDeviceMapping")
@@ -412,6 +414,8 @@ def PutMetricAlarm(st, p):
     machine = p["Dimensions"][0]
     need(machine["Name"] == "InstanceId" and p["Namespace"] == "AWS/EC2" and p["MetricName"] == "CPUUtilization", "ValidationError")
     need(p["TreatMissingData"] == "notBreaching" and p["Threshold"] == 0 and p["ComparisonOperator"] == "GreaterThanOrEqualToThreshold", "TestFailed")
+    if st.get("alarm_vanishes"):                                                # accepted, and not there afterwards
+        return {}
     st["alarms"][p["AlarmName"]] = {"machine": machine["Value"], "minutes": length // 60}
     return {}
 
@@ -445,6 +449,8 @@ def fake_call(self, operation, params):
         fail = next((f for f in fail if f[0] == operation and f[1] in (str(n), "*")), None)
         st["log"].append(operation)
         error, answer = None, None
+        if fail:
+            st["fired"] = st.get("fired", 0) + 1
         try:
             if fail and fail[3:] != ["after"]:
                 raise Refused(fail[2], "the test wants an error here")

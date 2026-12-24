@@ -3,6 +3,7 @@
    replay_tests.py matrix <kind> <seed> <fpgas>       every FPGA in turn is the simulated one, 5 rounds over the turn of the run number
    replay_tests.py long <seed> <fpgas> <rounds>       many rounds in a row, exchange never turned off; prints cycles and memory
    replay_tests.py faults <seed> <fpgas>              every fault is seen, and the next round after a new start is right
+   replay_tests.py credits <seed> <fpgas>             a real core that sends without looking at the credits is seen; the right one is not stopped
    replay_tests.py halfway <seed> <fpgas>             turned off, or killed, in the middle of a round, and started again
 The last line says `ok` or `FAIL`."""
 import os
@@ -39,14 +40,15 @@ def wrong(p, rounds, first, *words):
 
 def matrix(folder, kind, seed, n):
     rec = rr.Recorded(folder, kind, int(seed), int(n), VCYCLES)
-    out = []
+    out, rereads = [], 0
     for real in range(rec.n):
         p = rr.Replay(rec, real, int(seed) + real)
         right(p, 5, 65533)
         need(p.count('sent') + p.count('lots') > 0, f'real {real}: nothing was exchanged')
         out.append(p.count('cycles'))
+        rereads += p.count('rereads')
         p.stop()
-    return f'{kind} {seed}, {rec.n} FPGAs, {rec.done} Vcycles, {p.count("messages")} lots in {p.count("bytes")} bytes; {sum(out)} cycles'
+    return f'{kind} {seed}, {rec.n} FPGAs, {rec.done} Vcycles, {p.count("messages")} lots in {p.count("bytes")} bytes; {sum(out)} cycles, {rereads} rereads'
 
 
 def long(folder, seed, n, rounds):
@@ -54,7 +56,7 @@ def long(folder, seed, n, rounds):
     p = rr.Replay(rec, int(seed) % rec.n, 1)
     right(p, int(rounds), 65536 - int(rounds) // 2)
     text = (f'{rounds} rounds in a row of {rec.done} Vcycles, {rec.n} FPGAs: {int(rounds) * rec.done} Vcycles, {p.count("cycles")} clock cycles, '
-            f'{p.count("lots")} lots checked and {p.count("sent")} sent; recording of {p.count("bytes")} bytes in memory')
+            f'{p.count("lots")} lots checked and {p.count("sent")} sent, {p.count("rereads")} rereads; recording of {p.count("bytes")} bytes in memory')
     p.stop()
     return text
 
@@ -141,6 +143,23 @@ def faults(folder, seed, n):
     return f'{rec.n} FPGAs: ' + ', '.join(seen)
 
 
+def credits(folder, seed, n):
+    """as a user would call it, nobody slow (replay_many keeps some credits by itself), and with a slow fake"""
+    rec = rr.Recorded(folder, 'dense', int(seed), int(n), VCYCLES)
+    seen, tried = 0, [(real, 0, every) for real in range(rec.n) for every in (1, 20, 200)] + [(1, 100, 20), (1, 400, 20)]
+    for real, slow, every in tried:            # real, how slow FPGA 0 is, cycles of the board between two loops
+        for broken in (False, True):
+            p = rr.Replay(rec, real, int(seed), every=every, broken=broken)
+            p.how('slow', 0, 0, slow)
+            if broken:
+                wrong(p, 9, 1, 'copies without a credit')
+                seen += 1
+            else:
+                right(p, 9, 1)
+                p.stop()
+    return f'{rec.n} FPGAs: a machine that ignores the credits is seen {seen} times of {len(tried)}, the right one goes on'
+
+
 def halfway(folder, seed, n):
     rec = rr.Recorded(folder, 'dense', int(seed), int(n), VCYCLES)
     r = random.Random(int(seed))
@@ -161,7 +180,7 @@ def halfway(folder, seed, n):
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as d:
         try:
-            print('ok   ', {'matrix': matrix, 'long': long, 'faults': faults, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
+            print('ok   ', {'matrix': matrix, 'long': long, 'faults': faults, 'credits': credits, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
         except rr.Difference as e:
             print('FAIL ', *sys.argv[1:], str(e)[:700])
             sys.exit(1)

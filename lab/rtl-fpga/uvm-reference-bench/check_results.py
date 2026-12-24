@@ -7,7 +7,7 @@ import sys
 R = sys.argv[1]
 CLEAN = 'errors 0 fatal 0 warnings 0'
 wrong = []
-LR10 = '+WINDOW=100000 +MAX_OPEN=300000'    # options of the saved runs
+LR10 = '+WINDOW=120000 +MAX_OPEN=300000'    # options of the saved runs
 
 # who must see each fault, by number of agents; '' = not seen, the run is clean
 FAULTS = {
@@ -47,9 +47,8 @@ def runs(name):
     return out
 
 
-def good(name, verdict, line, most_warnings=0):
-    warnings = re.search(r'errors 0 fatal 0 warnings (\d+) \| \| ', line)      # no error name between the two bars
-    if verdict != 'PASS' or not warnings or int(warnings.group(1)) > most_warnings \
+def good(name, verdict, line):
+    if verdict != 'PASS' or f'{CLEAN} | | ' not in line \
             or '| test finished at cycle ' not in line or not line.endswith('| exit 0'):
         wrong.append(f'{name}: not clean: {line[:150]}')
 
@@ -86,11 +85,11 @@ for verdict, agents, seed, options, line in runs('3x3-faults.txt'):
     same(f'{what}, fault acted', fault > 0, bool(acted and int(acted.group(1)) > 0))
 same('3x3-faults.txt, runs', sorted((f, n) for f in FAULTS for n in FAULTS[f]), sorted(seen.elements()))
 
-# lr10 runs on GitHub Actions: lr10.txt holds its lines, copied from the public log. A warning there says that +WINDOW is tight.
+# lr10 runs on GitHub Actions: lr10.txt holds its lines, copied from the public log.
 rows = runs('lr10.txt')
 same('lr10.txt, runs', [(n, 1, LR10) for n in (1, 8, 22)], sorted(r[1:4] for r in rows))
 for verdict, agents, seed, options, line in rows:
-    good('lr10.txt', verdict, line, most_warnings=1)
+    good('lr10.txt', verdict, line)
 
 # with all the cores watched, the check on shared data must have worked too (the bench itself only counts it)
 rows = read('checks-and-silence.txt')

@@ -1,0 +1,18 @@
+# name value  # label and source (docs/rtl-fpga/obiettivo-uvm/COSTO-CLIENTE.md section 2). LOCKED on 24/12/2026: change only with a new measure
+F2 15.84      # $/h, f2.48xlarge with 8 FPGAs, Virginia (REPORTED, PREZZI.md)
+F1 1.98       # $/h, f2.6xlarge with 1 FPGA (REPORTED, PREZZI.md 2.4)
+PRICE 23      # $/h, our price for 8 FPGAs (ESTIMATED, not decided by Mirco)
+PRICE1 2.875  # $/h, our price for 1 FPGA, an eighth of it (ESTIMATED, not decided by Mirco)
+CPU 2.856     # $/h, c7i.16xlarge with 32 cores, the machine of Verilator (REPORTED, PREZZI.md)
+CORES 32
+ENG 108.22    # $/h, verification engineer (ESTIMATED, PREZZI.md 3.1)
+WAIT 0.25     # share of the waiting that is lost work (ESTIMATED, no public source)
+US 2495       # s, our compilation of lr10: 645 + 1850 (MEASURED, 4 CPUs, lr10-program/RISULTATI.md section 4)
+VER 544       # s, Verilator building lr10 on a server: 423 + 966 / 8 (ESTIMATED from MEASURED, verilator-lr10/RISULTATI-KIT.md)
+RUNS 1        # runs per compilation (choice, the hard case for us)
+PAID 180      # s, paid simulator building (REPORTED on another chip, BSG PR 797, MERCATO.md 4)
+LOW 0.27      # $/h, paid license, lowest: 3 times one core (REPORTED ratio, AWS 2026)
+HIGH 2.40     # $/h, paid license, highest solid: Metrics 2018, server included (REPORTED)
+SMALL 144     # s, our compilation of a 1-core Rocket: 14.7 + 129.3 (MEASURED, phase 2 compiler, not the one of today)
+BLOCK 60      # s, any other simulator building a small block (ESTIMATED)
+TVER 107.87   # us per cycle of Verilator on lr10, chip alone (REPORTED, Parendi: 9.27 kHz)
