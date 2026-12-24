@@ -104,3 +104,85 @@ At least 2.45x, middle and worst values both:
   UVM alone         grouped reads           engine 5.5x: agents 1, 4, 8, 14, 22
   UVM alone         one trip for each ring  engine 3.0x: agents 1, 4, 8, 14, 22
   UVM alone         one trip for each ring  engine 5.5x: agents 1, 4, 8, 14, 22
+
+At least 4.0x (grouped reads):
+  engine  3.0x UVM alone          1 agents: middle 2.59-3.02 no, worst 2.58-3.01 no
+  engine  3.0x UVM alone          4 agents: middle 2.59-3.07 no, worst 2.59-3.07 no
+  engine  3.0x UVM alone          8 agents: middle 2.58-3.17 no, worst 2.57-3.16 no
+  engine  3.0x UVM alone         14 agents: middle 2.57-3.35 no, worst 2.56-3.31 no
+  engine  3.0x UVM alone         22 agents: middle 2.55-3.39 no, worst 2.55-3.30 no
+  engine  3.0x only (a)           1 agents: middle 2.58-3.00 no, worst 2.57-2.98 no
+  engine  3.0x only (a)           4 agents: middle 2.56-3.03 no, worst 2.56-3.03 no
+  engine  3.0x only (a)           8 agents: middle 2.55-3.13 no, worst 2.55-3.12 no
+  engine  3.0x only (a)          14 agents: middle 2.54-3.30 no, worst 2.53-3.23 no
+  engine  3.0x only (a)          22 agents: middle 2.52-3.31 no, worst 2.50-3.18 no
+  engine  3.0x rule of the plan   1 agents: middle 2.35-2.68 no, worst 2.34-2.66 no
+  engine  3.0x rule of the plan   4 agents: middle 2.30-2.64 no, worst 2.27-2.58 no
+  engine  3.0x rule of the plan   8 agents: middle 2.29-2.69 no, worst 2.26-2.58 no
+  engine  3.0x rule of the plan  14 agents: middle 2.33-2.83 no, worst 2.23-2.53 no
+  engine  3.0x rule of the plan  22 agents: middle 2.26-2.69 no, worst 2.08-2.31 no
+  engine  5.5x UVM alone          1 agents: middle 4.72-5.49 yes, worst 4.68-5.44 yes
+  engine  5.5x UVM alone          4 agents: middle 4.70-5.57 yes, worst 4.70-5.56 yes
+  engine  5.5x UVM alone          8 agents: middle 4.68-5.75 yes, worst 4.65-5.70 yes
+  engine  5.5x UVM alone         14 agents: middle 4.64-6.04 yes, worst 4.62-5.96 yes
+  engine  5.5x UVM alone         22 agents: middle 4.60-6.11 yes, worst 4.60-5.94 yes
+  engine  5.5x only (a)           1 agents: middle 4.66-5.40 yes, worst 4.62-5.35 yes
+  engine  5.5x only (a)           4 agents: middle 4.61-5.44 yes, worst 4.58-5.40 yes
+  engine  5.5x only (a)           8 agents: middle 4.58-5.60 yes, worst 4.55-5.56 yes
+  engine  5.5x only (a)          14 agents: middle 4.54-5.87 yes, worst 4.49-5.71 yes
+  engine  5.5x only (a)          22 agents: middle 4.46-5.83 yes, worst 4.40-5.56 yes
+  engine  5.5x rule of the plan   1 agents: middle 3.81-4.28 open, worst 3.78-4.23 open
+  engine  5.5x rule of the plan   4 agents: middle 3.63-4.11 open, worst 3.56-3.97 no
+  engine  5.5x rule of the plan   8 agents: middle 3.63-4.19 open, worst 3.52-3.94 no
+  engine  5.5x rule of the plan  14 agents: middle 3.75-4.49 open, worst 3.44-3.83 no
+  engine  5.5x rule of the plan  22 agents: middle 3.55-4.14 open, worst 3.08-3.35 no
+  engine  7.8x UVM alone          1 agents: middle 6.66-7.74 yes, worst 6.57-7.62 yes
+  engine  7.8x UVM alone          4 agents: middle 6.61-7.83 yes, worst 6.60-7.81 yes
+  engine  7.8x UVM alone          8 agents: middle 6.57-8.06 yes, worst 6.51-7.97 yes
+  engine  7.8x UVM alone         14 agents: middle 6.51-8.45 yes, worst 6.46-8.31 yes
+  engine  7.8x UVM alone         22 agents: middle 6.43-8.51 yes, worst 6.42-8.27 yes
+  engine  7.8x only (a)           1 agents: middle 6.52-7.55 yes, worst 6.44-7.44 yes
+  engine  7.8x only (a)           4 agents: middle 6.42-7.55 yes, worst 6.37-7.48 yes
+  engine  7.8x only (a)           8 agents: middle 6.36-7.75 yes, worst 6.30-7.67 yes
+  engine  7.8x only (a)          14 agents: middle 6.28-8.11 yes, worst 6.19-7.83 yes
+  engine  7.8x only (a)          22 agents: middle 6.14-7.99 yes, worst 6.00-7.55 yes
+  engine  7.8x rule of the plan   1 agents: middle 4.89-5.42 yes, worst 4.82-5.34 yes
+  engine  7.8x rule of the plan   4 agents: middle 4.57-5.12 yes, worst 4.45-4.91 yes
+  engine  7.8x rule of the plan   8 agents: middle 4.56-5.21 yes, worst 4.38-4.85 yes
+  engine  7.8x rule of the plan  14 agents: middle 4.79-5.66 yes, worst 4.26-4.68 yes
+  engine  7.8x rule of the plan  22 agents: middle 4.45-5.13 yes, worst 3.71-3.99 no
+  engine 10.5x UVM alone          1 agents: middle 8.90-10.33 yes, worst 8.75-10.12 yes
+  engine 10.5x UVM alone          4 agents: middle 8.82-10.42 yes, worst 8.80-10.39 yes
+  engine 10.5x UVM alone          8 agents: middle 8.75-10.71 yes, worst 8.63-10.55 yes
+  engine 10.5x UVM alone         14 agents: middle 8.64-11.19 yes, worst 8.55-10.97 yes
+  engine 10.5x UVM alone         22 agents: middle 8.51-11.24 yes, worst 8.49-10.91 yes
+  engine 10.5x only (a)           1 agents: middle 8.64-9.98 yes, worst 8.49-9.78 yes
+  engine 10.5x only (a)           4 agents: middle 8.46-9.92 yes, worst 8.37-9.81 yes
+  engine 10.5x only (a)           8 agents: middle 8.36-10.16 yes, worst 8.26-10.02 yes
+  engine 10.5x only (a)          14 agents: middle 8.23-10.58 yes, worst 8.06-10.15 yes
+  engine 10.5x only (a)          22 agents: middle 7.99-10.35 yes, worst 7.75-9.69 yes
+  engine 10.5x rule of the plan   1 agents: middle 5.91-6.50 yes, worst 5.81-6.37 yes
+  engine 10.5x rule of the plan   4 agents: middle 5.43-6.02 yes, worst 5.26-5.74 yes
+  engine 10.5x rule of the plan   8 agents: middle 5.43-6.13 yes, worst 5.16-5.65 yes
+  engine 10.5x rule of the plan  14 agents: middle 5.77-6.75 yes, worst 4.98-5.42 yes
+  engine 10.5x rule of the plan  22 agents: middle 5.27-6.01 yes, worst 4.25-4.51 yes
+  engine  3.0x  1 agents: 4.0x never, even with UVM at zero
+  engine  3.0x  4 agents: 4.0x never, even with UVM at zero
+  engine  3.0x  8 agents: 4.0x never, even with UVM at zero
+  engine  3.0x 14 agents: 4.0x never, even with UVM at zero
+  engine  3.0x 22 agents: 4.0x never, even with UVM at zero
+  engine  5.5x  1 agents: 4.0x holds with UVM up to 5.84 us per cycle
+  engine  5.5x  4 agents: 4.0x holds with UVM up to 5.82 us per cycle
+  engine  5.5x  8 agents: 4.0x holds with UVM up to 5.76 us per cycle
+  engine  5.5x 14 agents: 4.0x holds with UVM up to 5.68 us per cycle
+  engine  5.5x 22 agents: 4.0x holds with UVM up to 5.57 us per cycle
+  engine  7.8x  1 agents: 4.0x holds with UVM up to 14.72 us per cycle
+  engine  7.8x  4 agents: 4.0x holds with UVM up to 14.46 us per cycle
+  engine  7.8x  8 agents: 4.0x holds with UVM up to 14.66 us per cycle
+  engine  7.8x 14 agents: 4.0x holds with UVM up to 14.60 us per cycle
+  engine  7.8x 22 agents: 4.0x holds with UVM up to 14.53 us per cycle
+  engine 10.5x  1 agents: 4.0x holds with UVM up to 14.97 us per cycle
+  engine 10.5x  4 agents: 4.0x holds with UVM up to 14.46 us per cycle
+  engine 10.5x  8 agents: 4.0x holds with UVM up to 15.38 us per cycle
+  engine 10.5x 14 agents: 4.0x holds with UVM up to 17.07 us per cycle
+  engine 10.5x 22 agents: 4.0x holds with UVM up to 17.05 us per cycle

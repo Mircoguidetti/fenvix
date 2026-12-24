@@ -20,6 +20,8 @@ import re
 import statistics as st
 import sys
 
+LAUNCH = 4.0                                # against the best Verilator, bench included: chosen by Mirco on 24/12 after the measurement; 2.45 is only break-even
+ENGINES = (3.0, 5.5, 7.8, 10.5)             # 7.8 and 10.5: estimates of today for the engine, docs/rtl-fpga/obiettivo-uvm/COSTO-CLIENTE.md, section 5
 OPS_LR10 = 2416819                          # lr10-program/results/lr10-compile.txt at 2ea5d561
 READ, WRITE = 1600.0, 1900.0                # bytes in a microsecond, estimated in docs/rtl-fpga/contratti/CL.md
 spec = importlib.util.spec_from_file_location('uvm_verdict', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uvm_verdict.py'))
@@ -45,7 +47,7 @@ def main(path, conv, alone_csv):
     med = st.median
     rnd = random.Random(1)
     print('Times in us per cycle of the chip: median [lowest - highest]')
-    final = []
+    final, launch = [], []
     for n in sorted(runs):
         R = [r for _, r in sorted(runs[n].items()) if len(r) == 8]
         c = {'today': [per(r['today']) - per(r['baseS']) for r in R], 'fixed': [per(r['fixed']) - per(r['baseS']) for r in R],
@@ -71,6 +73,16 @@ def main(path, conv, alone_csv):
               f'ring reads {reads / stops:.1f} a stop; bytes per cycle up {p["bytes_up"] / cyc:.2f} down {p["bytes_down"] / cyc:.2f}; logic {ops[max(0, n - 2)]} operations, +{100 * (growth - 1):.2f} %')
         bench = [min(med(c['today']), med(c['fixed'])), min(min(c['today']), min(c['fixed']))]
         cases = {'rule of the plan': (max(med(c['Ua']), med(c['Ub'])), max(max(c['Ua']), med(c['Ub']) + p95)), 'only (a)': (med(c['Ua']), max(c['Ua'])), 'UVM alone': (med(alone[n]), max(alone[n]))}
+        L = max(0, med(c['L']))
+        for label, u in cases.items():
+            for e in ENGINES:
+                launch.append((label, e, n, v.span(bench[0], L, max(0, u[0]), stops, travel, growth, e), v.span(max(0, bench[1]), L, max(0, u[1]), stops, travel, growth, e)))
+        for e in ENGINES:                   # how heavy the UVM side can be: the largest U whose low number is still 4
+            lo, hi = 0.0, bench[0]
+            for _ in range(60):
+                x = (lo + hi) / 2
+                lo, hi = (x, hi) if v.span(bench[0], L, x, stops, travel, growth, e)[0] >= LAUNCH else (lo, x)
+            launch.append(('room', e, n, lo, None))
         for label, u in cases.items():
             for way, trips in (('grouped reads', stops), ('one trip for each ring', reads)):
                 line = []
@@ -85,6 +97,12 @@ def main(path, conv, alone_csv):
     for key in dict.fromkeys(f[:3] for f in final):
         yes = [f[3] for f in final if f[:3] == key and f[4]]
         print(f'  {key[0]:17} {key[1]:23} engine {key[2]}x: {"agents " + ", ".join(map(str, yes)) if yes else "never"}')
+    say = lambda x: 'yes' if x[0] >= LAUNCH else 'no' if x[1] < LAUNCH else 'open'
+    print(f'\nAt least {LAUNCH}x (grouped reads):')
+    for label, e, n, mid, bad in sorted((x for x in launch if x[0] != 'room'), key=lambda x: (x[1], x[0], x[2])):
+        print(f'  engine {e:4}x {label:17} {n:2} agents: middle {mid[0]:.2f}-{mid[1]:.2f} {say(mid)}, worst {bad[0]:.2f}-{bad[1]:.2f} {say(bad)}')
+    for _, e, n, u, _ in sorted((x for x in launch if x[0] == 'room'), key=lambda x: (x[1], x[2])):
+        print(f'  engine {e:4}x {n:2} agents: {LAUNCH}x holds with UVM up to {u:.2f} us per cycle' if u > 0 else f'  engine {e:4}x {n:2} agents: {LAUNCH}x never, even with UVM at zero')
 
 
 main(*sys.argv[1:])

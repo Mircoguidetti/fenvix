@@ -14,9 +14,10 @@ awk -F, -v ops_lr10=2416819 '
   function low(x, y) { return x < y ? x : y }
   function least(a, n,   i, x) { x = a[1]; for (i = 2; i <= n; i++) if (a[i] < x) x = a[i]; return x }
   function most(a, n,   i, x) { x = a[1]; for (i = 2; i <= n; i++) if (a[i] > x) x = a[i]; return x }
-  function pick(   i, w) { for (i = 1; i <= 10; i++) w[i] = pool[int(rand() * 2 * m) + 1]; return median(w, 10) }
+  function dice() { seed = seed * 16807 % 2147483647; return seed / 2147483647 }      # the rand() of mawk changes at every run
+  function pick(   i, w) { for (i = 1; i <= 10; i++) w[i] = pool[int(dice() * 2 * m) + 1]; return median(w, 10) }
   function gain(e, bench, l, u, k) { return (107.87 + low(bench, l + u)) / (107.87 / e * k + u + tr) }
-  END { srand(2)
+  END { seed = 2
     split("1 4 8 14 22", want, " ")
     for (z = 1; z <= 5; z++) { n = want[z]; if (!(n in reps)) continue; m = reps[n]
       for (r = 0; r < m; r++) { i = r + 1; H = h[n SUBSEP r SUBSEP "logic"]
@@ -43,4 +44,11 @@ awk -F, -v ops_lr10=2416819 '
       for (e = 3; e <= 5.5; e += 2.5) printf " | engine %.1fx: %.2f-%.2f", e, gain(e, bench, 0, W, gr * 1.15), gain(e, bench, L, W, 1)
       for (e = 3; e <= 5.5; e += 2.5) printf " | only (a) %.1fx: %.2f-%.2f", e, gain(e, bench, 0, am, gr * 1.15), gain(e, bench, L, am, 1)
       x = most(q, cnt[n]); for (e = 3; e <= 5.5; e += 2.5) printf " | alone %.1fx: %.2f-%.2f", e, gain(e, bench, 0, x, gr * 1.15), gain(e, bench, L, x, 1)
+      # 4x, the condition for the launch: middle and worst, and the largest U whose low number is 4 (solved from the formula: chip + U = 4 (chip / e k + U + tr))
+      split("3 5.5 7.8 10.5", en, " "); low4 = low(T, F)
+      for (z2 = 1; z2 <= 4; z2++) { e = en[z2]; x = (107.87 - 4 * (107.87 / e * gr * 1.15 + tr)) / 3
+        printf "\n  4x, engine %.1fx: rule %.2f-%.2f / %.2f-%.2f; only (a) %.2f-%.2f / %.2f-%.2f; alone %.2f-%.2f / %.2f-%.2f; UVM up to %.2f", e,
+          gain(e, low4, 0, U, gr * 1.15), gain(e, low4, L, U, 1), gain(e, bench, 0, W, gr * 1.15), gain(e, bench, L, W, 1),
+          gain(e, low4, 0, A, gr * 1.15), gain(e, low4, L, A, 1), gain(e, bench, 0, am, gr * 1.15), gain(e, bench, L, am, 1),
+          gain(e, low4, 0, Q, gr * 1.15), gain(e, low4, L, Q, 1), gain(e, bench, 0, most(q, cnt[n]), gr * 1.15), gain(e, bench, L, most(q, cnt[n]), 1), x }
       print "" } }' "$2" "$1" "$3"
