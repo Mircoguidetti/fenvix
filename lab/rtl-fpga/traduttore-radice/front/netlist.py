@@ -561,7 +561,8 @@ class Netlist:
         """what a signal that starts processes depends on"""
         g = self.g; s.free = self.free.resolve(s.node); leaves = [g.nodes[i] for i in g.support(s.free)]
         s.clocks = {n[3][0] for n in leaves if n[0] == "clock"}; s.outside = any(n[0] == "in" for n in leaves)
-        s.inside = any(n[0] in ("state", "memr") for n in leaves); s.memory = g.make("edge", g.width(s.node), (), (s.index,)); s.first = None
+        s.inside = any(n[0] == "memr" or n[0] == "state" and n[3][0] in self.owners for n in leaves)   # it may change after a clock edge. Not for the value that a closed latch holds, as in a clock gate
+        s.memory = g.make("edge", g.width(s.node), (), (s.index,)); s.first = None
 
     def cone(self, node):
         """the wires that a node is made of, going back bit by bit as far as inputs and registers"""

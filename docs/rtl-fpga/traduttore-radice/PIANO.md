@@ -7,24 +7,30 @@ risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Ver
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-Verificato (MISURATO il 23 e 24/12/2026 su questa macchina, Verilator 5.054 non modificato; "uguale" = 0 differenze su uscite, registri e
-memorie, bit per bit, in 3 corse da 150 tick, due delle quali rimettono **stati a caso** in tutti i registri a ogni tick):
+Verificato (MISURATO il 24/12/2026 su GitHub, corsa 51507030077, commit `fb983846`, Verilator 5.054 non modificato; "uguale" = 0 differenze su uscite, registri e
+memorie, bit per bit, in 3 corse da 150 tick, due delle quali rimettono **stati a caso** in tutti i registri a ogni tick). Una delle 16 parti non è arrivata alla fine e quattro si sono
+fermate durante le raccolte (un file di prova di Verilator lo fa girare senza fine: ora ha un limite), quindi i totali sono di 15 e 11 parti:
 
-| Prova | File | Uguali | Fermati con messaggio | **Sbagliati in silenzio** | Senza riferimento o saltati |
-| --- | --- | --- | --- | --- | --- |
-| File scritti da altri, 9 raccolte (gli stessi 1.651 della prima strada) | 1.651 | 1.383 | 164 | **0** | 104 |
-| di cui codice vero (ChiBench) | 300 | 278 | 12 | **0** | 10 |
-| Casi noti, tutti (forme, costrutti, 8 giri di revisori) | 3.240 | 3.126 | 66 | **0** | 48 |
-| Circuiti a caso, sette generatori | 1.400 | 1.345 | 28 | **1, corretto** | 26 |
-| Circuiti a caso, generatore dei clock, dopo la correzione | 400 | 366 | 34 | **0** | 0 |
+| Prova | Circuiti | Uguali | Fermati con messaggio | **Sbagliati in silenzio** | Verilator con due risposte | In parte, senza riferimento o saltati |
+| --- | --- | --- | --- | --- | --- | --- |
+| File scritti da altri, 9 raccolte (gli stessi 1.651 della prima strada) | 1.549 | 1.301 | 144 | **0** | 0 | 104 |
+| Raccolte intere, file mai provati prima | 16.856 | 8.150 | 252 | **0** | 1 | 8.453 (8.438 senza ingressi e uscite, cioè banchi di prova) |
+| Casi noti, tutti (forme, costrutti, 9 giri di revisori) | 3.119 | 3.016 | 56 | **0** | 0 | 47 |
+| Circuiti a caso, nove generatori | 42.188 | 40.337 | 1.112 | **6, corretti** | 1 | 732 |
+| Prove a caso di N5 che oggi passano o si fermano | 8.156 | | | **0 perse rispetto a oggi** | | |
 
+- I 6 sbagliati avevano 3 cause, tutte nel tempo in cui le cose succedono dentro lo stesso istante o in una divisione: un segnale scritto con `=` che fa partire un registro e ricade prima che
+  quello parta (4), un anello di logica letto a metà istante da un altro processo (1), `0 / x` preso per `x / x` (1). Sono fra i casi noti. **La corsa con il codice corretto e semi nuovi è
+  la 51513467307** (75.000 circuiti a caso, raccolte intere, 4.000 file di ChiBench): i suoi numeri vanno qui sopra appena finisce.
 - Per confronto, sugli stessi 1.651 file il convertitore di oggi ne fa passare 424, ne sbaglia 8 in silenzio e ne ferma 879
   (`PIANO-v1-due-lettori.md`, sezione 5.4). Sul codice vero: 102 su 300 oggi, 278 su 300 con questo.
-- Il banco vede gli errori: in 50 circuiti a caso ho messo apposta 188 errori, uno alla volta: 168 visti, 15 che non cambiano niente in nessuno stato provato, 5 non visti
-  che cambiano qualcosa solo partendo da certi stati a caso (uno guardato a mano: in quel circuito non si può arrivare a quello stato).
-- PicoRV32 intero (155 registri, 1 memoria, 1.165 operazioni): 0 differenze, 2,2 secondi con tutto.
-- **Il circuito che esce è più piccolo di quello di oggi** (`front/cost.py`, istruzioni FNX-W contate con il compilatore della fase 2): PicoRV32 1.753 istruzioni contro 2.362 (-26%),
-  due PicoRV32 con due clock 3.792 contro 4.975 (-24%), `tre.v` 76 contro 82. Il traduttore ci mette 1,0 s contro 5,6 s.
+- Il banco vede gli errori: 732 errori messi apposta, uno alla volta, in 183 circuiti a caso (stessa corsa): 629 visti, 79 che non cambiano niente in nessuno stato provato, 24 non visti (96% visti
+  fra quelli che cambiano qualcosa). Dei 24 ne ho guardati 16: 5 si vedono con 16 volte più tick, 11 non si vedono nemmeno in 10.000 tick, perché toccano valori che nessuno legge.
+  Da allora il banco punta metà dei valori a caso su quelli con cui il circuito fa i confronti (stati, istruzioni). Su due PicoRV32: 65 visti, 3 non visti (casi molto rari), 8 che non cambiano niente.
+- PicoRV32 intero (155 registri, 1 memoria, 1.104 operazioni): 0 differenze. Due PicoRV32 con due clock: 0 differenze su 310 registri e 2 memorie.
+- **Il circuito che esce è più piccolo di quello di oggi** (`front/cost.py`, istruzioni FNX-W contate con il compilatore della fase 2): PicoRV32 1.620 istruzioni contro 2.362 (-31%),
+  due PicoRV32 con due clock 3.526 contro 4.975 (-29%), `tre.v` 76 contro 82, porte di clock (`cg2.fir`) 37 contro 37. Su 187 file di altri con clock che passano da tutti e due: 16.867 contro 20.458 (-17,6%);
+  99 ne hanno meno, 15 da 1 a 6 in più. Su 117 senza clock: 5.775 contro 6.399 (-9,8%).
 - Grandezza: 64 PicoRV32 insieme (11.905 registri, 90.608 operazioni): Verilator 31 s, traduttore 13 s (con il misuratore acceso), 359 MB. Con 16 (2.977 registri) 7 s e 0,9 s: cresce
   un po' più che in proporzione.
 - Dove si è cercato se esiste già: `docs/rtl-fpga/`, `lab/rtl-fpga/`, git log del ramo. Nessun altro lavoro del progetto legge l'albero di Verilator.
@@ -55,14 +61,14 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 
 | File di `front/` | Cosa fa | Righe |
 | --- | --- | --- |
-| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi | 149 |
-| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 543 |
-| `graph.py` | le operazioni, con le semplificazioni | 226 |
+| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi | 147 |
+| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 542 |
+| `graph.py` | le operazioni, con le semplificazioni (anche quelle che fanno costare meno il circuito nel motore) | 299 |
 | `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 139 |
 | `moment.py` | quanto valgono i fili in un momento del tick | 218 |
-| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.027 |
-| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 546 |
-| `known.py`, `public.py`, `fuzz.py`, `gen_clocks.py`, `gen_order.py`, `gen_chain.py`, `mutants.py`, `regress.py`, `sample.py`, `exam.py`, `cost.py` | le prove | 771 |
+| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.037 |
+| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 583 |
+| `known.py`, `public.py`, `fuzz.py`, `gen_clocks.py`, `gen_order.py`, `gen_chain.py`, `mutants.py`, `regress.py`, `sample.py`, `exam.py`, `cost.py`, `test_graph.py` | le prove | 842 |
 
 **Regole.**
 - R1. **Mai indovinare.** Un nodo dell'albero che il traduttore non conosce ferma con riga e motivo. Non c'è un ramo "altrimenti".
@@ -70,7 +76,7 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
   bit, lo standard non dice chi viene prima, ma Verilator un ordine lo sceglie sempre. Lo leggiamo dal suo albero del passo `sched`, della stessa corsa (`schedule.py`), e facciamo lo stesso.
   Se nell'albero le istruzioni di un processo non si trovano, o due processi sono mescolati, ci si ferma. Quanti valori dipendono da quest'ordine è scritto accanto al risultato.
 - R2b. **Valori di passaggio.** Quando la logica gira in tondo (anche solo per Verilator, che guarda le variabili intere e non i bit) il suo modello la ripassa più volte e i fili hanno per un
-  attimo un valore sbagliato. Se quel filo fa partire un processo, chiude un latch o entra in un altro giro, il valore di passaggio può restare dentro: ci si ferma. MISURATO: spegnendo questo controllo,
+  attimo un valore sbagliato. Se quel filo fa partire un processo, chiude un latch, entra in un altro giro o è letto da un processo che parte a metà dell'istante, il valore di passaggio può restare dentro: ci si ferma. MISURATO: spegnendo questo controllo,
   su 880 circuiti a caso del generatore dell'ordine 15 danno un valore diverso da Verilator, e il controllo li aveva segnalati tutti e 15. Ne ferma anche altri che sarebbero giusti (sui
   152 file TransFuzz riprovati: 10).
 - R3. Più clock: prima si prova il modo in cui ogni clock va per conto suo (circuito più piccolo); se una sola condizione non è **dimostrata** si rifà da capo con il modo generale,
@@ -100,14 +106,18 @@ In più: caricare la memoria da file (`$readmemh`) non è nei conti, perché i f
 ## 4. Il giudice
 
 - Riferimento: i file **originali** compilati da Verilator con le opzioni del progetto; il C++ viene dalla stessa corsa dell'albero, ma lo esegue il C++, non noi.
+- Ingressi e stati a caso, ma metà delle volte con i valori che il circuito cerca (`bench.aimed`: i numeri con cui fa un confronto, seguiti all'indietro fino a ingressi e registri): uno stato
+  con un bit acceso su otto, o un'istruzione, a caso non uscirebbe quasi mai.
 - A ogni tick si confrontano tutte le uscite prima del fronte e tutti i registri e le memorie dopo. Una differenza si annota e poi si rimette il valore di Verilator, così un errore
   non ne nasconde un altro.
 - Tre corse: ingressi a caso; stato a caso in tutti i registri e le memorie a ogni tick; stato a caso passando anche da `abbassa.py` (la strada vera fino al motore).
 - I nomi non confrontati si stampano, `NOT COMPARED`, e il circuito va in una colonna a parte ("in parte"), non fra gli uguali.
 - **Verilator che dà due risposte.** Per confrontare i registri il riferimento li tiene tutti pubblici, e questo cambia l'ordine di qualche processo. Quando c'è una differenza si rifà il confronto con Verilator
   senza ottimizzazioni e senza variabili pubbliche: se una delle due dà i nostri valori, il circuito non ha un risultato solo e si conta a parte. Al contrario, `FRONT_PLAIN` confronta anche un circuito uguale
-  con il Verilator che userebbe un cliente, solo sulle uscite: MISURATO su 412 file di altri, 0 differenze; su 200 circuiti a caso 9: 7 con una
+  con il Verilator che userebbe un cliente, solo sulle uscite: MISURATO su 826 file di altri, 0 differenze; su 200 circuiti a caso 9: 7 con una
   corsa fra processi, 1 con `0 / 0`, 1 con un clock fatto da un ingresso che vale già 1 al primo istante.
+- **Limiti dichiarati del banco:** la prima valutazione, prima di ogni fronte, si confronta solo con le variabili pubbliche accese; un'uscita che è il clock stesso non si confronta; un registro scritto
+  sia con il clock sia fuori non si confronta (il circuito va in "in parte").
 - Un circuito che supera 60 secondi o 3 GB si rifà da solo con 4 volte il tempo e 6 GB; se non basta è "lento" e la prova non è superata.
 - **Limite dichiarato:** lettore e riferimento sono lo stesso programma. Se Verilator legge male un file, noi lo leggiamo male allo stesso modo e la prova non lo vede. Per Mirco è la
   scelta giusta: chi passa da Verilator a noi vuole **lo stesso risultato di Verilator**. Gli errori noti di Verilator sono pubblici e li corregge chi lo mantiene.
@@ -140,8 +150,8 @@ elencano con il motivo, che è la lista del lavoro dopo. Obiettivo dichiarato: a
 
 ### 5.5 Nessuna regressione e velocità
 - I controesempi e i test di N5 e le sue 2.200 prove a caso già salvate (`n5-clock/fuzz/esiti/`): quello che oggi passa deve passare. Si ammette solo la fermata per una corsa (R2), elencata per nome.
-- La porta di clock (`ICG` / `EICG_wrapper`): oggi FNX-IR v2 la tiene come porta (`D12`), per non far girare la logica ferma. Il traduttore nuovo la traduce in un "se" dentro il registro: è giusto ma
-  si misura quante istruzioni costa.
+- La porta di clock (`ICG` / `EICG_wrapper`): oggi FNX-IR v2 la tiene come porta (`D12`), per non far girare la logica ferma; il traduttore nuovo la traduce in un "se" dentro il registro.
+  MISURATO su `cg2.fir` con la cella di rocket-chip: 37 istruzioni contro 37, 0 differenze (prima della correzione del 24/12 erano 118: non si accorgeva che un latch chiuso non può più cambiare).
 - Istruzioni FNX-W (`front/cost.py`) del circuito nuovo contro quello di oggi, su PicoRV32, `async_fifo` e i chip che passano da tutti e due. **Criterio:** mai più di oggi; se un chip ne ha di
   più si trova dove e si toglie. La velocità del motore dipende da questo conto.
 - Tempo del traduttore su un chip grande (Gemmini o Rocket, già nel progetto): si riporta; se supera 30 minuti o 12 GB si scrive cosa va cambiato.
@@ -166,10 +176,10 @@ Totale che manca: circa 19 h (STIMATO).
 
 | Prova | Qui (4 processori) | Su GitHub (16 macchine gratuite) | Scelta |
 | --- | --- | --- | --- |
-| 40.000 circuiti a caso | circa 100 min | circa 7 min più 1-6 di strumenti | **GitHub** |
+| 45.000 circuiti a caso | circa 100 min | circa 7 min più 1-6 di strumenti | **GitHub** |
 | Raccolte intere, 23.000 file | circa 60 min | circa 5 min più strumenti e file | **GitHub** |
 | Esame, 10.000 file | circa 25 min | circa 3 min più strumenti | **GitHub**, così resta il registro pubblico della prima corsa |
-| Casi noti, 3.240 | circa 13 min | circa 1 min più strumenti | qui i toccati, GitHub tutti |
+| Casi noti, 3.340 | circa 13 min | circa 1 min più strumenti | qui i toccati, GitHub tutti |
 | Chip interi, N5, velocità | 1 h | nessun guadagno: pochi casi grandi | qui |
 
 Il risultato è uguale o diverso e non dipende dalla macchina; prima di fidarsi si rifanno nei due posti i 1.651 file già misurati e gli esiti devono essere gli stessi. Workflow

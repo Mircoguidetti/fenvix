@@ -3337,3 +3337,6 @@ expressions/case_6038283.sv	case_6038283				two answers
 expressions/shift_65_bits.sv	shift_65_bits				two answers
 expressions/zero_divided.sv	zero_divided				same
 expressions/zero_by_zero.sv	zero_by_zero				same
+clocks/clock_gates.sv	gate_input				same
+clocks/clock_gates.sv	gate_register				same
+clocks/clock_gates.sv	gate_one_clock				same
