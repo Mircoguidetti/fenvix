@@ -1,17 +1,19 @@
 id,days,trouble,after,what
-S1,1,3,,trial synthesis of core v4 (Mirco launches 25/12); trouble = one fix and a second synthesis
-S2,0.5,0,S1,read the result: core v4 or road B
+S1,0,0,,trial synthesis of core v4: DONE 24/12 (229.9 MHz; numbers from screenshots)
+S2,0,0,S1,core v4 kept over road B: DONE 24/12 with the four clocks (reading of the whole file still to come)
 A1,1,0,,compiler v4: first part closed
 A2,1,0,A1,compiler v4: batches and early sends reviewed
 A3,5,0,A2 S2,compiler v4: XRCV and v4 format and tests on the circuit
-E1,1,0,,exchange translated to English
-E2,2,0,S2 E1,exchange joined to the CL; memories in URAM
-E3,3,0,E2,slower clock in the CL
+E1,0,0,,exchange translated to English: DONE 24/12
+E2,0,0,S2 E1,exchange joined to the CL and memories in URAM: DONE 24/12 in new folders
+EB,1,1,E2,changes of E2 carried back to the real files and AWS commands corrected (started 24/12); no paid synthesis before this
+E3,3,0,E2,slower clock in the CL: built in a new folder (started 24/12)
+EG,1,0,E3 EB K1,slower clock joined to the real files and AWS commands
 H1,9.5,0,E2,host program for v4
-K1,1,0,E2,queue of the XSEND in LUTs (BRAM at 324 cores) and real memory mask
+K1,1,0,EB,queue of the XSEND in LUTs (BRAM at 324 cores) and real memory mask
 M1,4,5,,lr10 with its memory and a program inside the engine: from reset and equal to Verilator
 L1,1,0,A3 M1,lr10 compiled in the final form and checked against the limits of the core
-L2,1.5,3,L1 E3 K1 V1,synthesis at the size of lr10 (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
+L2,1.5,3,L1 EB K1 EG V1,synthesis at the size of lr10 (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
 V1,4,2,S1 M1,Verilator measured by us on lr10 on a big rented CPU (2 days of wait for the yes and 2 of work); never with a synthesis on
 T1,14,0.5,L2 V1,30 syntheses in blocks; trouble = wait for a yes
 T2,7,0,T1 H1,tests on 1 real FPGA
