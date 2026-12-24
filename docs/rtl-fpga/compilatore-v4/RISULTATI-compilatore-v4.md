@@ -8,7 +8,7 @@ Su lr10 intero (8 FPGA, 324 core l'una) il Vcycle è di **2.556 cicli**; sul Roc
 La seconda parte (`XRCV`, lotti, scadenze, formato v4) non è cominciata: parte quando questa si chiude, prima lotti e ordine degli invii (`PIANO-lotti-invii.md`). La scelta di D4 è arrivata il 23/12: core v4, con una sintesi di prova (`../PIANO-v4.md`).
 
 Piano: `PIANO-compilatore-v4.md`. Codice e uso: `lab/rtl-fpga/compilatore-v4/LEGGIMI.md`. Rapporti e log: `lab/rtl-fpga/compilatore-v4/risultati/`.
-Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se non c'è scritto altro.
+Tutto su questa macchina (4 core, 16 GB) e, per le prove lunghe del giro 13, sulle macchine gratuite di GitHub Actions (`.github/workflows/compiler-v4.yml`), 0 €. Ogni numero è MISURATO qui, se non c'è scritto altro.
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato.
 
@@ -114,6 +114,7 @@ Nessun difetto nuovo nel compilatore che faccia uscire o rifiutare qualcosa di s
 - **Alti.** La seconda prova si poteva fare con un seme solo e le prove restavano verdi: ora c'è un chip dove ci sta solo il secondo seme, in memoria e su disco. Il LEGGIMI prometteva troppo ("compilano tutte fino a 60 e 120"): misura rifatta con chip più vari, e scritto che non è una garanzia.
 - **Medi.** Due guasti risultavano presi per un errore della prova: corretta, e `guasti` ora prova prima ogni prova senza guasto. Quando fra le FPGA non si trova un'altra divisione, il compilatore lo dice. Quella ricerca è più veloce: sul chip portato dal revisore da 184 a 13 secondi.
 - **Bassi.** "Resta la divisione di prima" ha il suo guasto; numeri e log rifatti.
+- **I 4 chip rimasti** dal giro 11 (sotto) sono stati riprovati: sono ancora rifiutati, come scritto nel LEGGIMI.
 - **Trovato da noi con i cambiamenti a macchina:** due prove nuove, `rooms` (il posto per le memorie contro tutte le sistemazioni possibili, 3.000 casi) e `together` (che cosa si muove insieme a una memoria, contro la divisione della fase 2).
 
 ### Dopo il giro 11: che cosa vuol dire un rifiuto

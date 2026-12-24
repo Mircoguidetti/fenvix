@@ -16,7 +16,7 @@ jobs:
     outputs:
       jobs: ${{ steps.l.outputs.jobs }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: lab/rtl-fpga/compilatore-v4/github
       - id: l
@@ -32,10 +32,12 @@ jobs:
       matrix:
         job: ${{ fromJSON(needs.list.outputs.jobs) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
-          sparse-checkout: lab/rtl-fpga
-      - uses: actions/setup-python@v5
+          sparse-checkout: |
+            lab/rtl-fpga
+            docs/rtl-fpga
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - run: |
