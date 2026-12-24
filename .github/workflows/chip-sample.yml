@@ -27,7 +27,7 @@ jobs:
       - run: |
           export CHIPS=$RUNNER_TEMP/chips CHIP_WORK=$RUNNER_TEMP/work JOBS=2 YOSYS_GB=6
           export YOSYS=$CHIPS/tools/oss-cad-suite/bin/yosys SV2V=$CHIPS/tools/sv2v-Linux/sv2v
-          export SAMPLE=$(head -c 7 lab/rtl-fpga/chip-campaign/github/sample.txt)
-          if grep -q '^again' lab/rtl-fpga/chip-campaign/github/sample.txt; then export AGAIN=1; fi      # only the designs that were not measured
+          read -r SAMPLE again < lab/rtl-fpga/chip-campaign/github/sample.txt; export SAMPLE
+          if [ "$again" = again ]; then export AGAIN=1; fi      # only the designs that were not measured
           $YOSYS -V
           python3 lab/rtl-fpga/chip-campaign/sample.py part ${{ matrix.part }} 12

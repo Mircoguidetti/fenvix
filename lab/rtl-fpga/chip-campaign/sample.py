@@ -161,6 +161,7 @@ def main():
         if os.environ.get("AGAIN"):      # the rows of the logs take the place of the old ones
             with open(os.path.join(HERE, "results", which + ".tsv")) as f: old = {l.split("\t")[0]: tuple(l.rstrip("\n").split("\t")) for l in f.read().split("\n")[1:] if l}
         rows = sorted({tuple(l.rstrip("\n").split("ROW\t", 1)[1].split("\t")) for p in sys.argv[2:] for l in open(p) if "ROW\t" in l}, key=lambda r: int(r[0]))
+        if len(rows) != (sum(r[3] == "not measured" for r in old.values()) if old else len(items)): sys.exit(f"{len(rows)} rows in the logs")
         rows = sorted({**old, **{r[0]: r for r in rows}}.values(), key=lambda r: int(r[0]))
         if [r[0] for r in rows] != [i[0] for i in items]: sys.exit(f"{len(rows)} rows for {len(items)} designs")
         with open(os.path.join(HERE, "results", which + ".tsv"), "w") as f:
