@@ -38,8 +38,8 @@ jobs:
       - name: chip and program
         run: |
           bash $B/prepare.sh BigRocket10x10CoreMeshConfig "$HOME/lr10"
-          python3 -I $B/sw/make_hex.py "$HOME/t97_1.hex" 97 1
-          sha256sum "$HOME/t97_1.hex"
+          python3 -I $B/sw/make_hex.py "$HOME/t97_3.hex" 97 3
+          sha256sum "$HOME/t97_3.hex"
       - name: build
         run: |
           JOBS=2 bash $B/build.sh "$HOME/lr10" > "$RUNNER_TEMP/build.log" 2>&1 && rc=0 || rc=$?
@@ -49,6 +49,6 @@ jobs:
       - name: run
         run: |
           (while sleep 300; do date -u +%T; free -m | sed -n 2p; done) &
-          bash $B/run.sh "$HOME/lr10" "$HOME/t97_1.hex" ${{ matrix.agents }} 1 +WINDOW=100000 +MAX_OPEN=300000 && rc=0 || rc=$?
+          bash $B/run.sh "$HOME/lr10" "$HOME/t97_3.hex" ${{ matrix.agents }} 1 +WINDOW=100000 +MAX_OPEN=300000 && rc=0 || rc=$?
           grep -hE '^UVM_(INFO|ERROR|FATAL) .*\[(END|CHECKS|REQUESTS|QUIET|PROTOCOL|COHERENCE|DATA|RESULT|TRAFFIC|TIMEOUT|CFG)\]|^UVM_(ERROR|FATAL) :' "$HOME"/lr10/logs/*.log | cut -c1-3000 | head -40
           exit $rc

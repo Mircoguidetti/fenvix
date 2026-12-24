@@ -8,8 +8,8 @@ import tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 out, cores, laps = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-if not 1 <= cores <= 126 or laps < 1:
-    sys.exit('cores must be 1-126 (results fit in the first KiB of mmio) and laps at least 1')
+if not 1 <= cores <= 126 or laps < 2:
+    sys.exit('cores must be 1-126 (results fit in the first KiB of mmio) and laps at least 2: private data is read back from the second lap on')
 with tempfile.TemporaryDirectory() as d:
     subprocess.run(['clang', '--target=riscv64', '-march=rv64ima', '-mno-relax', '-c', f'{here}/traffic.S', '-o', f'{d}/t.o'], check=True)
     subprocess.run(['ld.lld', '-Ttext=0x80000000', '-e', '_start', f'{d}/t.o', '-o', f'{d}/t.elf'], check=True)

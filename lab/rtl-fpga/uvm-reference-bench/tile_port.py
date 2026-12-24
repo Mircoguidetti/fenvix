@@ -28,4 +28,4 @@ WIDTH = sum(w for _p, _f, w in FIELDS)
 def gen_sv():
     rows = [f'    logic {f"[{w - 1}:0] " if w > 1 else ""}{f};' for _p, f, w in FIELDS]
     return ('// Written by tile_port.py: same field order as the tileK_tl outputs of expose_tiles.py.\n'
-            f'localparam int TILE_W = {WIDTH};\ntypedef struct packed {{\n' + '\n'.join(rows) + '\n} tile_tl_t;\n')
+            'typedef struct packed {\n' + '\n'.join(rows) + '\n} tile_tl_t;\n')

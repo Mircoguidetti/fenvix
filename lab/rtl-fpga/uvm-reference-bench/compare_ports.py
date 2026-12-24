@@ -1,5 +1,5 @@
 """Port by port: does the bench made for one chip of the family fit another one? Usage: compare_ports.py DIR_A DIR_B
-Reads DigitalTop.sv and TilePRCIDomain.sv in both folders. Exit 1 if a port that the bench uses differs."""
+Reads the folders written by prepare.sh: DigitalTop before our tileK_tl outputs, and the tile. Exit 1 if a port that the bench uses differs."""
 import os
 import re
 import sys
@@ -26,9 +26,10 @@ def ports(path, module):
 
 a, b = sys.argv[1:3]
 bad = 0
-for title, module, used in (('external ports', 'DigitalTop', None),
-                            ('port of one core', 'TilePRCIDomain', {p: w for p, _f, w in FIELDS})):
-    pa, pb = ports(f'{a}/{module}.sv', module), ports(f'{b}/{module}.sv', module)
+for title, file, used in (('external ports', 'DigitalTop.before', None),
+                            ('port of one core', 'src/TilePRCIDomain', {p: w for p, _f, w in FIELDS})):
+    module = re.search(r'\w+', file.split('/')[-1]).group(0)
+    pa, pb = ports(f'{a}/{file}.sv', module), ports(f'{b}/{file}.sv', module)
     print(f'== {title} ({module}): {len(pa)} in {os.path.basename(a)}, {len(pb)} in {os.path.basename(b)}')
     for name in list(pa) + [n for n in pb if n not in pa]:
         x, y = pa.get(name), pb.get(name)
@@ -39,6 +40,6 @@ for title, module, used in (('external ports', 'DigitalTop', None),
         state = 'same' if same else ('DIFFERENT' if need else 'different, not used by the bench')
         print(f'{name} | {x and f"{x[0]} {x[1]}"} | {y and f"{y[0]} {y[1]}"} | {"bench" if need else "-"} | {state}')
 for d in (a, b):
-    print(f'cores in {os.path.basename(d)}: {len(tiles(open(f"{d}/DigitalTop.sv").read()))}')
+    print(f'cores in {os.path.basename(d)}: {len(tiles(open(f"{d}/DigitalTop.before.sv").read()))}')
 print(f'ports used by the bench that differ: {bad}')
 sys.exit(1 if bad else 0)

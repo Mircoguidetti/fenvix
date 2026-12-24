@@ -24,10 +24,10 @@ class traffic_model extends uvm_object;
     int blocks = cores <= 64 ? (64 / cores) * 30 : 15;
     for (int lap = 0; lap < laps; lap++) begin
       for (int j = 1; j <= blocks; j++) begin
-        int key = j * 8 + lap % 8;
-        v = m.exists(key) ? m[key] : 0;
+        int prev = j * 8 + (lap + 7) % 8;
+        v = m.exists(prev) ? m[prev] : 0;
         acc = (acc ^ v) * K + 64'(j);
-        m[key] = acc;
+        m[j * 8 + lap % 8] = acc;
       end
       acc ^= 64'(lap + 1) * K;
     end

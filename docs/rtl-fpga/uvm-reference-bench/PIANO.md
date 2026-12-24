@@ -5,8 +5,8 @@ Base: `CRITERI.md` e `SCELTA.md`. Si ferma prima del guscio e dei pacchetti. Cos
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** porte dei chip, numero dei core, che il programma di Parendi fa lavorare solo il core 0 (`N4-MEMORIA.md`), che
   Verilator 5.054 porta con sé UVM 2017-1.0 senza DPI.
-- **NON verificato:** che lr10 con il banco stia in 15 GB e in un tempo utile. Se non sta, su lr10 si fa solo il controllo delle
-  porte e l'elaborazione di Verilator, e si dichiara.
+- **Superato il 24/12:** lr10 con il banco non è entrato nei 15 GB del container mentre si compilava anche il 5×5. Si costruisce e si
+  lancia su GitHub Actions (regola 4 di Mirco); l'esito è in `RISULTATI.md`.
 
 ## 1. Il chip sotto prova
 `prepare.sh CONFIG CARTELLA [guasto]` copia il Verilog di Parendi al commit fissato e lo cambia in modo dichiarato:
@@ -23,6 +23,7 @@ Con il programma di Parendi gli altri core stanno fermi e gli agenti non vedrebb
   blocchi), così la cache deve restituirli. I 128 KiB sono 2.048 blocchi, 32 per gruppo; i primi 2 di ogni gruppo (8 KiB) sono per
   codice e dati comuni, gli altri 30 per i core. Fino a 64 core ognuno ha ⌊64 / core⌋ gruppi interi; oltre 64, i core h e h + 64
   si dividono un gruppo, 15 blocchi a testa. Quindi ogni core ha almeno 15 blocchi dove ce ne stanno 4, anche su lr10;
+- **rilettura:** a ogni giro il core rilegge quello che ha scritto nel giro prima, quindi servono almeno 2 giri; le prove ne usano 3;
 - **zona comune:** contatori aggiornati da tutti con istruzioni atomiche, e un blocco conteso fra i core;
 - **passo comune:** a ogni giro i core si aspettano, così lavorano tutti fin quasi alla fine;
 - **fine:** ogni core manda il suo risultato su mmio, il core 0 aspetta tutti e scrive "test finito".
@@ -52,14 +53,17 @@ serve un modulo semplice.
    `ProbeAck` allo stesso indirizzo; `Grant`, chiuso da un `GrantAck` con lo stesso `sink`. Chi chiede di scrivere
    (`NtoT`, `BtoT`) deve ricevere il permesso di scrivere.
 2. **Coerenza.** Mai un core con il permesso di scrivere un blocco mentre un altro core guardato ne ha una copia. Il permesso che il
-   banco conosce è un massimo: il core butta i blocchi puliti senza dirlo (`DCache.sv` r. 2210-2213). Quindi `Acquire NtoX` e
-   `ProbeAck NtoN` sono sempre giusti; è un errore solo dichiarare un permesso più alto di quello noto.
+   banco conosce è un massimo: il core butta i blocchi puliti senza dirlo (`DCache.sv` r. 2210-2213). Quindi `ProbeAck NtoN`
+   è sempre giusto; sul canale C è un errore dichiarare un permesso più alto di quello noto. Sul canale A no: un `Probe` può togliere la copia
+   mentre la richiesta `BtoT` aspetta in coda, ed è lecito (revisione del codice, giro 1).
 3. **Dati.** Quello che un core riceve è l'ultimo valore scritto. Vale per i blocchi che solo i core guardati possono scrivere: la zona
    di ogni core guardato, e quella comune se si guardano tutti.
 4. **Risultati.** Quelli mandati su mmio uguali a quelli calcolati dal banco senza il chip.
 5. **Traffico.** Ogni agente deve vedere richieste in ogni finestra intera di cicli, non solo in totale.
    - Agente di core: dalla prima richiesta fino a quando quel core manda il suo risultato, perché dopo sta fermo. Se la prima richiesta
      non arriva entro un limite, è un errore. Alla fine ogni agente di core deve aver visto anche delle restituzioni sul canale C.
+   - La finestra è un parametro (`+WINDOW`), almeno il doppio del silenzio più lungo misurato sul chip buono con quel numero di core e quei
+     ritardi. Ogni corsa stampa il silenzio più lungo e avvisa se il margine manca (deciso da Claude, da rivedere).
    - Agente memoria: fino al primo risultato di un core (con 1 agente lo segnala il modulo semplice su mmio).
    - Agente mmio: tutti i risultati e "test finito".
 
@@ -79,8 +83,10 @@ serve un modulo semplice.
 | una risposta persa (`ReleaseAck` o `GrantData`) | 1 e i limiti di tempo |
 | la L2 dà il permesso di scrivere a chi vuole leggere mentre un altro core ha una copia | 2, da 4 agenti in su |
 | un bit cambiato nei dati della L2 | 3 |
+| la L2 si dimentica che un blocco è stato scritto, e lo perde (aggiunto dopo la revisione del codice) | 3 |
 | un risultato di un core sbagliato | 4 |
 | un core che non parte | 5 |
+| una risposta con la misura sbagliata, innocua per il programma (aggiunto il 24/12 scrivendo il banco) | 1, da 4 agenti in su |
 
 4. Banco che non dà falsi errori: il chip giusto passa con ritardi della memoria a 0 e a caso.
 5. lr10: tabella porta per porta fatta da un programma, 3×3 contro lr10; poi lo stesso banco elaborato da Verilator su lr10 con le
@@ -105,3 +111,4 @@ Non si misura quanto costa un agente: è già misurato su PicoRV32, e la misura 
 | --- | --- | --- | --- |
 | 1 | NON PULITO: 0 CRITICO, 2 ALTO, 2 MEDIO, 2 BASSO (`gstack/01-plan-eng-review.md`) | NON PULITO: 0 CRITICO, 3 ALTO, 2 MEDIO, 3 BASSO (`gstack/02-revisore-esterno.md`) | memoria a 128 KiB; fine del test e limiti di tempo; due tabelle per porta; permessi come massimo; guasti ridefiniti, uno per controllo; 24 agenti sul 5×5; licenza di lr10 dichiarata; righe NVDLA, Caliptra e ucie corrette |
 | 2 | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 2 BASSO (`gstack/03-plan-eng-review-giro2.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 0 BASSO (`gstack/04-revisore-esterno-giro2.md`) | controllo 5: solo mentre il core lavora (era lo stesso ALTO per tutti e due); blocchi disposti perché anche i 97 core di lr10 restituiscano dati; passo comune; tabelle per `Probe` e `Grant`; lr10 elaborato una volta |
+| 3 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/05-plan-eng-review-giro3.md`) | PULITO: 0 rilievi (`gstack/06-revisore-esterno-giro3.md`) | finestra del traffico come parametro, almeno il doppio del silenzio misurato |

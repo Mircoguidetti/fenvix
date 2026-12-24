@@ -5,8 +5,8 @@
 #   0x11c0 and 0x1200 broadcast blocks, 0x1240 cores that finished
 #   tags 2-31 of every L1 set: private blocks (address = tag * 4096 + set * 64)
 #
-# Each core, each lap: for each private block, accumulate the old value and write a new one; add to a shared counter and to
-# the contended block; core (lap mod cores) writes the broadcast block; barrier; everybody reads the broadcast block.
+# Each core, each lap: for each private block, read the dword written in the lap before, accumulate, write this lap's dword;
+# read and then add to a shared counter and to the contended block (the read makes some cores ask to go from reader to writer); core (lap mod cores) writes the broadcast block; barrier; everybody reads the broadcast block.
 # At the end each core writes its accumulator to 0x60000008 + 8 * core; core 0 waits for all of them, writes the total of the
 # shared counters to 0x60000008 + 8 * cores and then 1 to 0x60000000 (test finished).
 .globl _start
@@ -36,7 +36,11 @@ many:
   li   s10, 17
 lap:
   andi t6, s7, 7
-  slli t6, t6, 3            # t6 = dword used in this lap
+  slli t6, t6, 3            # t6 = dword written in this lap
+  addi a6, s7, 7
+  andi a6, a6, 7
+  slli a6, a6, 3
+  sub  a6, a6, t6           # a6 = from there to the dword written in the lap before
   li   a0, 0                # a0 = set index
   li   a4, 1                # a4 = running block number
 set:
@@ -50,7 +54,8 @@ set:
   mv   a1, s11              # a1 = tags left
   li   t2, 4096
 block:
-  ld   t3, 0(t0)
+  add  t3, t0, a6
+  ld   t3, 0(t3)
   xor  s6, s6, t3
   mul  s6, s6, s5
   add  s6, s6, a4
@@ -67,6 +72,7 @@ block:
   add  t0, t0, s4
   addi t1, s0, 1
   addi t2, t0, 0x80
+  ld   t3, 0(t2)
   amoadd.d zero, t1, (t2)
   # contended block, dword (core mod 8) += lap + 1
   andi t0, s0, 7
@@ -74,6 +80,7 @@ block:
   add  t0, t0, s4
   addi t0, t0, 0x180
   addi t1, s7, 1
+  ld   t3, 0(t0)
   amoadd.d zero, t1, (t0)
   # broadcast: slot lap mod 2, written by core lap mod cores
   andi a5, s7, 1
