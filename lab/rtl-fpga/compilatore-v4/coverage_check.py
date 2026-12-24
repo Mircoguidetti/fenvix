@@ -869,7 +869,7 @@ def _tests(module):
             yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
         yield 'command line', once(P.riga_di_comando)
         return
-    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('moves', P.moves),
+    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document), ('packing', P.memory_packing), ('moves', P.moves),
                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
         yield name, once(f)
     for n in fixed[50:]:
@@ -981,8 +981,14 @@ ON_DISK = [f'command {s}' for s in range(60, 140)]            # lines that only 
 MOST, RARE = 1000, 2500                                       # chips for one line; all of them if no more than RARE reach it
 
 
-def reached(name):
-    """-> (name, fingerprint of today, {module: lines run}). The lines run by other processes are not seen."""
+def _serial(fun, jobs, _processes, _name=str):
+    """in place of `in_processi`: the same work in this process, where the lines run are seen."""
+    for x in jobs:
+        yield x, fun(x)
+
+
+def lines_run(action):
+    """-> (what `action` returns, {module: lines run in this process})."""
     files, lines, m = {x.__file__: n for n, x in MODULES.items()}, collections.defaultdict(set), sys.monitoring
 
     def line(code, number):
@@ -993,11 +999,29 @@ def reached(name):
     m.register_callback(m.COVERAGE_ID, m.events.LINE, line)
     m.set_events(m.COVERAGE_ID, m.events.LINE)
     try:
-        return golden.fingerprint(name), dict(lines)
+        return action(), dict(lines)
     finally:
         m.set_events(m.COVERAGE_ID, 0)
         m.free_tool_id(m.COVERAGE_ID)
         m.restart_events()
+
+
+def _load(module):
+    """runs the file of a module in a copy: what is there is not changed."""
+    exec(compile(_tree(module), MODULES[module].__file__, 'exec'), dict(MODULES[module].__dict__))      # noqa: S102
+
+
+def reached(name):
+    """-> (name, fingerprint of today, {module: lines run}). For the command line also the lines that its processes run."""
+    fingerprint, lines = lines_run(lambda: golden.fingerprint(name))
+    if name.startswith('command'):
+        real, PR.in_processi = PR.in_processi, _serial
+        try:
+            for module, numbers in lines_run(lambda: golden.fingerprint(name))[1].items():
+                lines[module] = lines.get(module, set()) | numbers
+        finally:
+            PR.in_processi = real
+    return fingerprint, lines
 
 
 def _reached_some(names):
@@ -1034,6 +1058,7 @@ def reasons(processes, modules, say=print, listed=None):
     ground = sorted({n for m in modules for n in GROUND[m]} | set(ON_DISK))
     random.Random(0).shuffle(ground)                          # the same number of heavy ones in each piece
     today, by_line = {}, collections.defaultdict(list)
+    loading = {m: lines_run(lambda m=m: _load(m))[1][m] for m in modules}                               # run once, before every chip: default values, constants
     for _a, some in PR.in_processi(_reached_some, [ground[i::200] for i in range(200)], processes):
         for n, fingerprint, lines in some:
             today[n] = fingerprint
@@ -1045,15 +1070,18 @@ def reasons(processes, modules, say=print, listed=None):
         every.visit(_tree(m))
         for k, (n, span) in enumerate(zip(every.names, every.spans)):
             if f'{m} | {n}' in listed:
-                there = sorted({c for x in span for c in by_line[m, x]})
-                some = (there if len(there) <= RARE else random.Random(k).sample(there, MOST)) or ON_DISK + GROUND[m][:300]      # run by another process, or on loading
+                there = ground if loading[m] & set(span) else sorted({c for x in span for c in by_line[m, x]})
+                some = (there if len(there) <= RARE else random.Random(k).sample(there, MOST)) or ON_DISK + GROUND[m][:300]
                 jobs.append(((m, k, [(c, today[c]) for c in some]), f'{m} | {n}', len(there)))
     say(f'reasons: {len(jobs)} lines of mutants.txt, on {len(ground)} chips')
-    found = {id(a): (name, there) for a, name, there in jobs}
+    found, count = {id(a): (name, there) for a, name, there in jobs}, collections.Counter()
     for a, seen in PR.in_processi(_differs_alone, [a for a, _n, _t in jobs], processes, lambda a: found[id(a)][0]):
         name, there = found[id(a)]
-        say(f'{"DIFFERS on " + seen if seen else "the same"} ({len(a[2])} tried, {there or "none seen to"} reach it): {name}')
+        what = 'DIFFERS on ' + seen if seen else 'the same' if there else 'NOT REACHED, only explained'
+        count[what.split(' on ')[0]] += 1
+        say(f'{what} ({len(a[2])} tried, {there or "none"} reach it): {name}')
         wrong += [f'listed, but {seen} differs: {name}'] if seen else []
+    say(f'reasons: {dict(count)}')
     return wrong
 
 

@@ -33,9 +33,15 @@ Due compilazioni insieme con lo stesso `--uscita` non si possono fare: la second
 all'inizio, anche se poi un parametro è fuori dai limiti. Resta solo se la riga di comando è scritta male (opzione che non esiste, `--passi 3`): in quel
 caso il compilatore non parte.
 
-Le memorie si sistemano dalla più grande in giù, ognuna in un core con memoria dove c'è posto, senza provare tutte le sistemazioni. Con poche memorie grandi
-rispetto al core il compilatore può quindi dire che non stanno anche se un'altra sistemazione c'è. Visto con 5 memorie da un terzo di core l'una in 2 core: pieni al 90 % se le istruzioni
-le usano, all'85 % se non le usa nessuna (capita con `--tieni-stato-morto`). Il motivo è scritto; si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo).
+Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con N > 1 prima quelle usate da un'istruzione (`o8.py`), poi le altre dove c'è più posto. Se così non ci stanno, si
+sistemano da capo tutte insieme, dalla più grande in giù, e quando una non entra si cambiano le scelte fatte: il programma può venire più lungo, ma il chip si compila. Il rifiuto dice sempre il motivo:
+- "le memorie non stanno": nessuna sistemazione esiste. Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo);
+- "none found in 100000 steps: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio.
+
+Con `--memorie-ogni 1` ogni core ha una sola URAM (16.384 parole) se la memoria più grande ci sta, come nella fase 2: tre memorie da 10.000 parole in 2 core si rifiutano, e con
+`--memorie-ogni 2` in 4 core compilano (2 core da 32.768 parole).
+
+La divisione e il resto (`divu`, `modu` e simili) non ci sono: è un limite della fase 2 (`docs/rtl-fpga/fase2/LEGALIZZAZIONE.md`, L6). Il compilatore si ferma con `NON COMPILATO`, una traccia di Python e, nell'ultima riga, il motivo.
 
 ## File
 | File | Che cosa fa |
@@ -63,11 +69,11 @@ le usano, all'85 % se non le usa nessuna (capita con `--tieni-stato-morto`). Il 
 Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, `o8-memorie`) si usa da fuori: nessun file loro cambia.
 
 ## Prove
-`python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte; `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti`, `golden` o
+`python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte (i numeri di `risultati/` escono con `uguale --quanti 1600`, `riparto --quanti 1600`, `caso --quanti 2400`, `disco --quanti 2400`, `guasti` e `guasti --da 5000`); `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti`, `golden` o
 `guasti` una sola. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
 opzione e uccide il processo a metà.
 
-`golden` (un quarto di minuto) ricompila 553 casi piccoli e confronta l'impronta di tutto quello che si vede da fuori: programma, documento, candidati, file
+`golden` (un quarto di minuto) ricompila 560 casi piccoli e confronta l'impronta di tutto quello che si vede da fuori: programma, documento, candidati, file
 scritti, rapporto, messaggi, rifiuti, codice d'uscita, e che cosa dice il controllo su programmi rovinati. Dice che il compilatore non fa più quello che
 faceva quando è stato rivisto; se è giusto lo dicono le altre prove. Dopo un cambiamento voluto: `python golden.py --write`, guardare quali casi sono cambiati
 e scrivere nel commit perché proprio quelli. Le impronte valgono con gli strumenti di `ambiente.sh`.
@@ -78,8 +84,8 @@ e scrivere nel commit perché proprio quelli. Le impronte valgono con gli strume
 | --- | --- | --- |
 | `rules` | una frase del §3 cambiata o nuova, una regola senza un guasto in `prove.py`, un guasto che nessuna regola nomina. Guarda l'abbinamento: che un guasto rompa tutta la regola lo decide chi lo scrive | un attimo |
 | `errors` | un errore di `controlla4.py` che non esce mai; un programma rovinato che il controllo accetta e il modello della ISA no | un quarto di minuto |
-| `mutants` | un'istruzione che si può cambiare (togliere, saltare, con un termine, un argomento o un elemento in meno, con un altro confine, segno o costante: l'elenco è nella classe `Mutant`) senza che una prova se ne accorga, se non è in `mutants.txt` con il motivo; una prova che fallisce anche senza cambiamenti | circa 3 ore (3 h 11 min, con altre misure in corso); `--modules registri4` ne prova uno solo |
-| `reasons` | una riga di `mutants.txt` che un effetto ce l'ha: ognuna si confronta con il compilatore di oggi su altri circuiti che passano davvero da lì (tutti se sono al più 2.500, se no 1.000). Il circuito che la smentisce va in `FOUND` di `golden.py` e la riga esce dall'elenco | circa un'ora e mezza |
+| `mutants` | un'istruzione che si può cambiare (togliere, saltare, con un termine, un argomento o un elemento in meno, con un altro confine, segno o costante intera: l'elenco è nella classe `Mutant`) senza che una prova se ne accorga, se non è in `mutants.txt` con il motivo; una prova che fallisce anche senza cambiamenti | circa 3 ore (3 h 11 min, con altre misure in corso); `--modules registri4` ne prova uno solo |
+| `reasons` | una riga di `mutants.txt` che un effetto ce l'ha: ognuna si confronta con il compilatore di oggi su altri circuiti che passano davvero da lì (tutti se sono al più 2.500, se no 1.000). Le righe dove non passa nessun circuito sono segnate `NOT REACHED`: per quelle vale solo il motivo scritto. Il circuito che la smentisce va in `FOUND` di `golden.py` e la riga esce dall'elenco | circa un'ora e mezza |
 
 `mutants` usa meno circuiti di `prove.py` (per esempio 40 di `riparto` invece di 500): se una riga gli sfugge, la prova intera può vederla.
 

@@ -1,10 +1,11 @@
-P2, la strada della riga di comando contro quella in memoria: 25 s
+# python prove.py disco --quanti 2400 --processi 3
+P2, la strada della riga di comando contro quella in memoria: 11 s
       953  candidati rimasti su disco
        71  removed memories, written in the file
       211  stesso programma
        12  stesso programma, con alberi spostati
        29  stesso rifiuto
-P2, programmi guasti: si fermano tutte e due le strade, con gli stessi errori: 62 s
+P2, programmi guasti: si fermano tutte e due le strade, con gli stessi errori: 34 s
       183  fermati: costante cambiata
        29  fermati: memorie nei primi core invece che nei posti fissi
        52  fermati: parole tenute

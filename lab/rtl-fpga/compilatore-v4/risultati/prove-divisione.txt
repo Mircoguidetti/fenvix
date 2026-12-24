@@ -1,4 +1,5 @@
-P2, divisione in due passi: lavoro urgente e semi: 39 s
+# python prove.py divisione --processi 2
+P2, divisione in due passi: lavoro urgente e semi: 27 s
       100  due passi: urgenti in parti uguali
       200  placement with 8 and 9 cores
       100  semi diversi, divisioni diverse

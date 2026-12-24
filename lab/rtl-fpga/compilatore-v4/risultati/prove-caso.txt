@@ -1,4 +1,5 @@
-P2, circuiti a caso contro l'interprete: 67 s
+# python prove.py caso --quanti 2400 --processi 4
+P2, circuiti a caso contro l'interprete: 32 s
      1577  F > 1
      1129  FPGA eseguite anche da sole
       851  N > 1 con memorie

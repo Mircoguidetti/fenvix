@@ -1,4 +1,4 @@
-# Every line here is measured, not only explained: `coverage_check.py reasons` compares it with the code of today on the chips that reach it.
+# `coverage_check.py reasons` compares every line here with the code of today on the chips that reach it, and marks NOT REACHED the lines that no chip reaches: for those the reason below is all there is.
 
 # Changes only the report or a message: times, memory, numbers written and never used, cut text.
 compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
@@ -27,14 +27,11 @@ compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita, 
 compila4 | sposta_finche_scende | without element 2 | (scelti[p]['vcpl'], -p) | p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))
 
 # Choice among equals: which of two memories of the same size is placed first. The plan does not say.
-dividi4 | _memorie_n | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+dividi4 | _memorie_o8 | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
 
 # Choice among equals: which of two memories of the same size, or of two cores with the same words, comes first. The plan does not say.
-dividi4 | _memorie_n | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
-dividi4 | _memorie_n | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
-
-# Cleanup: `disco` looks for every old file; the last one listed by the system is the lock itself, or a working file that nobody reads.
-compila4 | togli_vecchi | without the last | os.listdir(lav) | vecchi += [os.path.join(lav, n) for n in os.listdir(lav) if n.startswith(('cand-', 'fpga', 'unito'))]
+dividi4 | _memorie_o8 | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
+dividi4 | _memorie_o8 | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
 
 # Cleanup: the lock file closes by itself with the error.
 compila4 | togli_vecchi | call removed | blocco.close()
@@ -343,13 +340,12 @@ dividi4 | _pezzi | without term 2 | passi == 2 and esporta | urg = RD.urgenti(W,
 
 # The C++ library is rebuilt, or not kept: same code, only slower.
 tempi | - | without the last argument | os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4') | COSTRUITI = os.environ.get('FNX_COSTRUITI', os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4'))
-tempi | libreria | negated | True | os.makedirs(COSTRUITI, exist_ok=True)
 tempi | libreria | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
 tempi | libreria | without argument check | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
-tempi | libreria | without argument exist_ok | os.makedirs(COSTRUITI, exist_ok=True)
-
-# The Vcycle of a single instruction lasts at least L >= 1 cycles: with L 1 and one instruction it would be 2 instead of 1.
-tempi | tempi | constant + 1 | 1 | P.vcpl = max(1, int((t + coda).max()))
 
 # Same result: `male` is already in core order (`sistema` builds it from a sorted list), and `sorted` keeps the order of equal keys, so the core number as a second key changes nothing.
 registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
+
+# Same result: the list sorted is already in the order of the second key (the cores are counted from 0, the memories are read in the order of their numbers), and `sorted` keeps the order of equal keys.
+dividi4 | _memorie_n | without element 2 | (-weight[b], b) | con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]
+dividi4 | _repack | without element 2 | (-words[m], m) | order = sorted(words, key=lambda m: (-words[m], m))

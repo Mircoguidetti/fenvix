@@ -1,0 +1,11 @@
+# python coverage_check.py mutants --modules dividi4, after the correction of round 9 (24/12/2026). The three NOT SEEN were closed after this run: the first is now
+# seen by the case 'idle memory that fills its core' of golden.py (tried again alone: seen), the other two are in mutants.txt with their reason. That is why it ends with FAILED.
+mutants: 352, listed in mutants.txt 25, to try 327
+NOT SEEN: dividi4 | _memorie_o8 | Gt -> GtE | uso[b] + p > o8.W_MEM | if uso[b] + p > o8.W_MEM:
+NOT SEEN: dividi4 | _memorie_n | without element 2 | (-weight[b], b) | con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]
+NOT SEEN: dividi4 | _repack | without element 2 | (-words[m], m) | order = sorted(words, key=lambda m: (-words[m], m))
+mutants seen by: {'golden': 297, 'packing': 12, 'dies': 3, 'limiti': 10, 'nobody': 3, 'divisione': 2}
+NOT SEEN: dividi4 | _memorie_o8 | Gt -> GtE | uso[b] + p > o8.W_MEM | if uso[b] + p > o8.W_MEM:
+NOT SEEN: dividi4 | _memorie_n | without element 2 | (-weight[b], b) | con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]
+NOT SEEN: dividi4 | _repack | without element 2 | (-words[m], m) | order = sorted(words, key=lambda m: (-words[m], m))
+FAILED

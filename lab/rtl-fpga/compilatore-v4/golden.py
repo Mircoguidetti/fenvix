@@ -108,6 +108,12 @@ def edges():
         'wide memory too big': (P.wide_memories(1, 0, 11000), 1, O(4, 1, 2), {}),
         'unlinked urgent work': (P.unlinked(16), 2, O(2, 2, 1), {}),
         'unlinked urgent work, two cores': (P.unlinked(14), 2, O(2, 1, 1), {}),
+        'one instruction, L 1': (P.one_instruction(), 1, O(1, 1, 1, (1,), L=1), {}),
+        'memories placed again, N 4': (M(9, [3000] * 8 + [30000], 8), 1, O(8, 4, 4, (1,)), dict(tieni_stato=True)),
+        'memories placed again, N 2': (M(5, [14833, 13288, 9182, 11031, 10551]), 1, O(4, 1, 2, (1,)), {}),
+        'memories placed again, N 1': (M(4, [8400, 8200, 4300, 4100]), 1, O(2, 1, 1, (1,)), {}),
+        'idle memory that fills its core': (M(3, [5000, 4000, 32768], 2), 1, O(6, 1, 2, (1,)), dict(tieni_stato=True)),
+        'idle memories placed again, N 1': (M(16, [8300, 8200] + [4150] * 14, 0), 1, O(8, 1, 1, (1,)), dict(tieni_stato=True)),
         'memories, one core': (M(2, 20000), 1, O(1, 1, 1), {}),
         'memories, one core each': (M(2, 20000), 1, O(2, 1, 1), {}),
         'memories, N 2': (M(2, 10000), 1, O(2, 1, 2), {}),
@@ -230,7 +236,7 @@ def names():
 
 
 # Chips that `coverage_check.py reasons` found: each one shows that a change of the code thought to have no effect has one.
-FOUND = ['random 1107', 'random 1263', 'random 3083', 'random 4002', 'random 4641', 'random 6315', 'random 7254', 'random 8539',
+FOUND = ['random 1107', 'random 1217', 'random 1263', 'random 3083', 'random 4002', 'random 4641', 'random 6315', 'random 7254', 'random 8539',
          'checker 202', 'checker 228', 'checker 315']
 
 

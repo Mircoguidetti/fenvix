@@ -83,6 +83,12 @@
 [faults] memorie senza istruzioni non contate; memorie senza istruzioni nel core 0; memorie senza istruzioni sempre nel primo core con memoria; memories without instructions: those already placed do not count; idle memories counted in entries instead of words
 > Una memoria senza `LLD` né `LST` (capita con lo stato morto tenuto; O8 lì si ferma) va in un core con memoria dove c'è posto, contando le sue parole.
 
+[faults] N 1: no second arrangement of the memories; N > 1: no second arrangement of the memories; second arrangement: the smallest first; second arrangement: the emptiest core first; second arrangement: in all the cores; second arrangement: only the memories move, not their instructions; second arrangement: the first try only
+> Se così le memorie non ci stanno, prima di rifiutare si sistemano da capo tutte insieme, usate e no, dalla più grande in giù, ognuna nel core più pieno dove c'è posto (N = 1: in tutti i core; N > 1: nei k // N con memoria), con le loro istruzioni; quando una non entra si cambia l'ultima scelta.
+
+[faults] second arrangement: ten times the steps; second arrangement: it gives up without saying so
+> Si rifiuta se non esiste nessuna sistemazione, o dopo 100.000 scelte cambiate, e allora l'errore lo dice.
+
 [faults] senza memorie N conta
 > Senza memorie N non conta;
 
@@ -170,7 +176,7 @@
 [faults] the same seed for all the FPGAs
 > Con lo scambio a fine Vcycle scegliere FPGA per FPGA è ottimo, perché il VCPL della macchina è il massimo delle FPGA.
 
-[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta; trees moved with other parameters than today; trees moved with S=64; trees moved with S=127; trees moved with S=256; trees moved with V=3; trees moved with V=5; trees moved with passi=2; trees moved with passi=7; trees moved with passi=9
+[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta; trees moved with other parameters than today; trees moved with S=64; trees moved with S=127; trees moved with S=256; trees moved with V=3; trees moved with V=5; trees moved with passi=2; trees moved with passi=7; trees moved with passi=9; trees moved on two FPGAs at most
 > 8. **Spostamento di alberi** (`sposta.py`) sulla FPGA più lenta, come oggi,
 
 [faults] spostamento di alberi: il riparto cambia la divisione sotto; spostamento di alberi: il riparto si fa anche quando non si deve; spostamento di alberi: se non può partire si ferma tutto; trees moved together with the memories
@@ -185,10 +191,10 @@
 [faults] ISA version 1 in the document; always Rn 256 in the document; una larghezza cambiata nel documento; una destinazione della casella manca; caselle scambiate fra due parole; valore iniziale di un arrivo preso dalla parola 0; costante cambiata; base della memoria sbagliata; limite delle caselle tolto; esce un programma fatto con altri candidati; a core with only a constant output is not declared
 > 9. **Documento e programma** (`documento.py`): ISA v2, F FPGA, `Rn`, `scambi`.
 
-[faults] the program is not written; un SEND verso un core che non esiste
+[faults] the program is not written; a malformed document is written; un SEND verso un core che non esiste
 > Scritto con `fase3/modello/modello_rif.scrivi_file`, che rifiuta un documento malformato ma non guarda i tempi:
 
-[faults] gli errori del controllo non fermano; su disco gli errori di una FPGA si perdono; su disco gli errori degli scambi si perdono; su disco il controllo non sa N; su disco il controllo non si fa; programma scritto prima del controllo; il programma vecchio resta
+[faults] gli errori del controllo non fermano; su disco gli errori di una FPGA si perdono; on disk with more processes the errors of an FPGA are lost; su disco gli errori degli scambi si perdono; su disco il controllo non sa N; su disco il controllo non si fa; programma scritto prima del controllo; il programma vecchio resta
 > per quelli c'è il controllo a parte (P5), che gira a **ogni** compilazione.
 
 [faults] the command line ignores --L; the command line ignores --R; the command line ignores --Rn; the command line ignores --F; the command line ignores --memorie-ogni; la riga di comando ignora i semi; un Rn fuori dai limiti accettato

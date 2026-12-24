@@ -4,10 +4,12 @@ Uso: python prove.py [caso | uguale | mano | morti | divisione | riparto | disco
 Esce con 1 se una prova non passa.
 """
 import argparse
+import ast
 import collections
 import contextlib
 import inspect
 import io
+import itertools
 import json
 import multiprocessing
 import os
@@ -486,11 +488,12 @@ def divisione_uno(s):
 
 def chip_memorie(quante, profondita, lette=None, written=None):
     """`quante` memorie da 16 bit; solo le prime `lette` (di serie tutte) hanno istruzioni, le altre non le legge e non le scrive nessuno.
-    written: only the first ones are written, the others are only read."""
+    written: only the first ones are written, the others are only read. `profondita` may be a list, one for each memory."""
+    depths = profondita if isinstance(profondita, list) else [profondita] * quante
     f = fnx.Fnx()
     f.nome, f.clock = 'memorie', 'clk'
     i = f.registro('i', 15, 0)
-    mem = [f.memoria(f'm{j}', 16, profondita, f'm{j}') for j in range(quante)][:lette]
+    mem = [f.memoria(f'm{j}', 16, depth, f'm{j}') for j, depth in enumerate(depths)][:lette]
     v = f.op('const', 16, [], [1])
     for m in mem:
         v = f.op('add', 16, [v, f.op('memr', 16, [m, i])])
@@ -564,6 +567,14 @@ def wide_memories(live, idle, depth, w=48):
             f.scrivi(m, f.op('extract', 1, [i], [0]), a, f.op('concat', w, [f.op('const', w - 32, [], [3]), i, i]))
     f.prossimo(i, v)
     f.uscita('o', i)
+    return fnx.leggi_testo(f.testo())
+
+
+def one_instruction():
+    """no state: one operation between two inputs."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'one_instruction', 'clk'
+    f.uscita('o', f.op('and', 16, [f.ingresso('a', 16), f.ingresso('b', 16)]))
     return fnx.leggi_testo(f.testo())
 
 
@@ -682,11 +693,15 @@ def moves(_s=0):
 
 
 def library_from_nothing(_s=0):
-    """the C++ library is built in a folder that does not exist yet, once, and the file is used again after that."""
+    """the C++ library is built once, in a folder that does not exist yet or that is empty, and the file is used again after that."""
+    return _library(True) + _library(False)
+
+
+def _library(new_folder):
     count, before = collections.Counter(), (tempi.COSTRUITI, tempi._so)
     with tempfile.TemporaryDirectory() as d:
         try:
-            tempi.COSTRUITI, tempi._so = os.path.join(d, 'new', 'folder'), None
+            tempi.COSTRUITI, tempi._so = os.path.join(d, 'new', 'folder') if new_folder else d, None
             first = tempi.libreria()
             files = os.listdir(tempi.COSTRUITI)
             when = [os.stat(os.path.join(tempi.COSTRUITI, x)).st_mtime_ns for x in files]
@@ -697,6 +712,112 @@ def library_from_nothing(_s=0):
         finally:
             tempi.COSTRUITI, tempi._so = before
     count['library built once' if right else 'SBAGLIATO'] += 1
+    return count
+
+
+def memory_packing(_s=0):
+    """§3.4: the memories are refused only when no arrangement exists, or after the written number of steps.
+    `_pack` against every arrangement of 2,000 small cases, then chips that the first arrangement refuses."""
+    count = collections.Counter()
+    for s in range(2000):
+        rng = random.Random(s)
+        places, n = rng.randint(1, 3), rng.randint(1, 7)
+        words = sorted((rng.randint(1, 100 if s % 2 else 60) for _ in range(n)), reverse=True)
+        fits = lambda where: all(sum(w for w, b in zip(words, where) if b == q) <= 100 for q in range(places))
+        exists = any(fits(w) for w in itertools.product(range(places), repeat=n))
+        where, stopped = dividi4._pack(words, range(places), 100)
+        right = not stopped and (where is not None) == exists and (where is None or fits(where))
+        count[('packed' if exists else 'no arrangement') if right else 'SBAGLIATO'] += 1
+        # with room to spare the biggest go first, each in the fullest place that has room for it: written again here
+        left, first = [100] * places, []
+        for w in words:
+            b = min((b for b in range(places) if left[b] >= w), key=lambda b: left[b], default=None)
+            if b is None:
+                break
+            left[b] -= w
+            first.append(b)
+        if len(first) == n:
+            load = lambda x: sorted(sum(w for w, b in zip(words, x) if b == q) for q in range(places))
+            count['fullest place first' if where and load(where) == load(first) else 'SBAGLIATO'] += 1
+    big = sorted((9000 + 130 * j for j in range(30)), reverse=True)     # 326,550 words in ten cores of 32,768
+    count['stops after the written steps' if dividi4._pack(big, range(10), 32768) == (None, True) else 'SBAGLIATO'] += 1
+    limit = dividi4.PACK_STEPS
+    try:
+        for dividi4.PACK_STEPS, stopped in ((0, True), (1, False)):                                   # one place, two memories: one choice to change
+            count['the limit counts the changed choices' if dividi4._pack([60, 60], [0], 100) == (None, stopped) else 'SBAGLIATO'] += 1
+    finally:
+        dividi4.PACK_STEPS = limit
+    for used, idle, NX, N, why in (                           # why: None if it must compile, else a piece of the refusal
+            ([3000] * 8, [30000], 32, 4, None), ([4000] * 4, [30000], 16, 4, None), ([10000] * 4, [30000], 16, 4, None), ([4000] * 2, [30000], 8, 4, None),
+            ([], [8300, 8200] + [4150] * 14, 8, 1, None), ([8400, 8200, 4300, 4100], [], 2, 1, None), ([], [9000] * 3 + [7000] * 3, 3, 1, None),
+            ([14833, 13288, 9182, 11031, 10551], [], 4, 2, None), ([], [11960, 11960, 10977, 10977, 10158], 4, 2, None),
+            ([10000] * 3, [], 2, 1, 'le memorie (30000 parole) non stanno in 2 core da 16384 parole'),        # N 1: one URAM is enough for the biggest one
+            ([], [4000 + 7 * j for j in range(30)] + [20000] * 10, 10, 1, None),       # it fits only if the biggest go first
+            ([], big, 40, 4, 'none found in 100000 steps: there may be one')):
+        f, o = chip_memorie(len(used + idle), used + idle, len(used)), C.Opzioni(NX, 1, N, (1, 2), L=3)
+        try:
+            doc, prog, _i = C.compila(f, 1, o, tieni_stato=True)
+        except C.ErroreCompila4 as e:
+            right = why and str(e).count(why) == 2
+            count['refused, and it says why' if right else 'SBAGLIATO'] += 1
+            count[f'{used} {idle}: {str(e)[:200]}'] += not right
+            continue
+        e = 'compiled' if why else esegui(f, doc, prog, 30, 1, python=True)
+        count['compiled after a second arrangement' if e is None else 'SBAGLIATO'] += 1
+        count[f'{used} {idle}: {e}'] += e is not None
+    return count
+
+
+def old_files(_s=0):
+    """`togli_vecchi` leaves nothing of an earlier run, whatever the order in which the folder lists its files."""
+    count, listed = collections.Counter(), os.listdir
+    for place in range(4):                                    # the lock file, which stays, is listed at each place
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, 'x')
+            os.makedirs(out + '.lavoro')
+            old = ['x.fnxp.json', 'x.fnxp.bin', 'x.rapporto.json', 'x.tolti.txt'] + [os.path.join('x.lavoro', n) for n in ('cand-7-6-2.pkl', 'fpga7.pkl', 'unito.pkl')]
+            for n in old:
+                open(os.path.join(d, n), 'w', encoding='utf-8').close()
+
+            def in_order(folder, place=place):
+                names = sorted(listed(folder))
+                names.remove('occupato')
+                return names[:place] + ['occupato'] + names[place:]
+            os.listdir = in_order
+            try:
+                C.togli_vecchi(out).close()
+            finally:
+                os.listdir = listed
+            left = sorted(listed(d) + listed(out + '.lavoro'))
+        count['nothing old is left' if left == ['occupato', 'x.lavoro'] else 'SBAGLIATO'] += 1
+    return count
+
+
+def malformed_document(_s=0):
+    """§3.9: a document that the model of the ISA refuses is not written, even if the check of the program accepts it (a start value given twice)."""
+    count, real = collections.Counter(), documento.unisci
+
+    def twice(*a):
+        doc, prog = real(*a)
+        core = next(x for x in doc['core'] if x['init'])
+        core['init'] = core['init'][:1] + core['init']
+        return doc, prog
+    documento.unisci = twice
+    try:
+        for s, processes in ((3, 1), (4, 2)):
+            f, F, o, kw = caso(s)
+            with tempfile.TemporaryDirectory() as d:
+                try:
+                    C.compila_su_disco(None, os.path.join(d, 'x'), F, o, processi=processes, detto=lambda *_: None, f=f, **kw)
+                    e = 'no error'
+                except modello_rif.ErroreModello as x:
+                    e = str(x)
+                written = [n for n in os.listdir(d) if '.fnxp.' in n or n.endswith('.rapporto.json')]
+            right = 'ripetuto' in e and not written
+            count['malformed document: not written' if right else 'SBAGLIATO'] += 1
+            count[f'seed {s}: {e}, written {written}'] += not right
+    finally:
+        documento.unisci = real
     return count
 
 
@@ -1117,6 +1238,7 @@ def disco_ferma(s):
     stessi errori, senza lasciare un programma scritto."""
     conta = collections.Counter()
     f, F, o, kw = caso(s)
+    by_part = lambda e: {k: v for k, v in ast.literal_eval(e.split(': ', 1)[1]).items()} if e.startswith('controllo del programma finito: {') else e
     nomi = ('costante cambiata', 'una destinazione della casella manca', 'memorie nei primi core invece che nei posti fissi')
     for nome, metti in [(g[0], g[2]) for g in GUASTI if g[0] in nomi] + [('parole tenute', _parole_tenute)]:
         togli = metti()
@@ -1132,7 +1254,7 @@ def disco_ferma(s):
                         if strada == 'memoria':
                             C.compila(f, F, o, **kw)
                         else:
-                            C.compila_su_disco(None, os.path.join(d, 'x'), F, o, detto=lambda *_: None, f=f, **kw)
+                            C.compila_su_disco(None, os.path.join(d, 'x'), F, o, processi=1 + s % 2, detto=lambda *_: None, f=f, **kw)
                         e = 'nessun errore'
                     except C.ErroreCompila4 as x:
                         e = str(x)
@@ -1140,7 +1262,7 @@ def disco_ferma(s):
                 if scritti:
                     conta['SBAGLIATO'] += 1
                     conta[f'seme {s}, {nome}: il programma guasto è rimasto scritto, {scritti}'] += 1
-                if e != attesi:
+                if by_part(e) != by_part(attesi):             # with two processes the FPGAs end in any order
                     conta['SBAGLIATO'] += 1
                     conta[f'seme {s}, {nome}, {strada}: {e[:150]}, attesi {attesi[:150]}'] += 1
         except morti.ErroreMorti:
@@ -1712,7 +1834,7 @@ GUASTI = [                                                    # (nome, regola de
     ('scelto il candidato più lungo', '3.7', testo(C, 'scelti[p] = min(buoni, key=ordine)', 'scelti[p] = max(buoni, key=ordine)'), caso_uno),
     ('a parità vince l\'ultimo XSEND più tardi', '3.7', testo(C, "return r['vcpl'], r['ultimo_xsend'],", "return r['vcpl'], -r['ultimo_xsend'],"), caso_uno),
     ('limite del programma tolto', '3.7', testo(documento, 'if len(x) > P_MAX}', 'if False}'), lambda _s: limiti()),
-    ('limite della memoria tolto', '3.7', testo(dividi4, 'mem = D._memorie(W, g, pezzo, k, parole_per_core(W))', 'mem = D._memorie(W, g, pezzo, k, 1 << 20)'), lambda _s: limiti()),
+    ('limite della memoria tolto', '3.7', testo(dividi4, 'room, new = parole_per_core(W), list(pezzo)', 'room, new = 1 << 20, list(pezzo)'), lambda _s: limiti()),
     ('spostata la FPGA più svelta', '3.8', testo(C, "p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))", "p = min(vive, key=lambda p: (scelti[p]['vcpl'], -p))"), caso_uno),
     ('spostamento tenuto anche se peggiora', '3.8', testo(C, "    if info['vcpl'] >= r['vcpl']:\n        return None\n", "    info['vcpl'] += 1\n"), caso_uno),
     ('riparto: un tetto solo', '3.6', testo(registri4, 'return max(0, a - self.tetti[0]) + max(0, b - self.tetti[1]) + max(0, a + b + k - self.tetti[2])', 'return max(0, a + b + k - self.tetti[2])'), riparto_uno),
@@ -1853,6 +1975,19 @@ GUASTI = [                                                    # (nome, regola de
     ('trees moved together with the memories', '3.8', testo(C.SP, 'if vs & con_mem or vs & gia:', 'if vs & gia:'), nei_semi(caso_uno, 142)),
     ('urgent work without connections given to KaHyPar', '3.4', testo(dividi4, 'if len(vs) <= k or not archi_u:', 'if len(vs) <= k:'), lambda _s: limiti()),
     ('another P in the document', '3.9', testo(documento, "'P': P_MAX", "'P': 65535"), caso_uno),
+    ('N 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return _repack(W, g, pezzo, range(k), room, e)', 'raise'), memory_packing),
+    ('N > 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))', 'raise'), memory_packing),
+    ('second arrangement: in all the cores', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))', 'return (*_repack(W, g, pezzo, range(k), o8.W_MEM, e), set(con))'), memory_packing),
+    ('second arrangement: only the memories move, not their instructions', '3.4', testo(dividi4, '        pezzo[v] = mem[m]\n', '        pass\n'), memory_packing),
+    ('second arrangement: the first try only', '3.4', testo(dividi4, 'if not where or steps > PACK_STEPS:', 'if True:'), memory_packing),
+    ('second arrangement: the smallest first', '3.4', testo(dividi4, 'order = sorted(words, key=lambda m: (-words[m], m))', 'order = sorted(words, key=lambda m: (words[m], m))'), memory_packing),
+    ('second arrangement: the emptiest core first', '3.4', testo(dividi4, 'if left[b] >= p}.items(), reverse=True)]', 'if left[b] >= p}.items())]'), memory_packing),
+    ('second arrangement: ten times the steps', '3.4', testo(dividi4, 'PACK_STEPS = 100000', 'PACK_STEPS = 1000000'), memory_packing),
+    ('second arrangement: it gives up without saying so', '3.4', testo(dividi4, 'return None, bool(where)', 'return None, False'), memory_packing),
+    ('trees moved on two FPGAs at most', '3.8', testo(C, '        if p in provate:', '        if p in provate or len(provate) == 2:'), nei_semi(caso_uno, 1217)),
+    ('on disk with more processes the errors of an FPGA are lost', '3.9', testo(C, '            if e:\n                errori', '            if e and processi == 1:\n                errori'), disco_ferma),
+    ('a malformed document is written', '3.9', testo(C, '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n',
+     "        with __import__('unittest.mock').mock.patch.object(modello_rif, 'Programma'):\n            modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n"), malformed_document),
     ('from the second round on, a network full of copies is delayed', '3.6', testo(registri4, 'if solo_rete and copie < Rn and', 'if solo_rete and (copie < Rn or passo > 1) and'), riparto_uno),
 ]
 
@@ -1963,6 +2098,15 @@ def main():
         c = library_from_nothing()
         print('P2, C++ library:', dict(+c))
         male += ['library'] * bool(c['SBAGLIATO'])
+        c = old_files()
+        print('P2, files of an earlier run:', dict(+c))
+        male += ['old files'] * bool(c['SBAGLIATO'])
+        c = malformed_document()
+        print('P2, malformed document:', dict(+c))
+        male += ['malformed document'] * bool(c['SBAGLIATO'])
+        c = memory_packing()
+        print('P2, memories that are hard to place:', dict(+c))
+        male += ['memory packing'] * bool(c['SBAGLIATO'])
         c = limiti()
         print('P2, ai limiti del core:', dict(+c))
         male += ['limiti'] * bool(c['SBAGLIATO'])

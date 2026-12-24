@@ -22,6 +22,12 @@ edge wide idle memories that do not | refused/29aa844f12d5df6e/refused/aa1f2f7ac
 edge wide memory too big | refused/8f1dcb6f53ccbd54/refused/737bdac1424bd27b
 edge unlinked urgent work | 293caac5c3b61322/67f8c6ef835a794b/59983c3737be85d3/39ed302019da87af
 edge unlinked urgent work, two cores | fde82c761c241077/2369baf4d5c9d0f9/0fcd7326ec899ca5/8124e8e3b45000d1
+edge one instruction, L 1 | cbfd1fbf653fd293/ad4edcc177fc3281/a10b819527a44a1a/917ab8b60a7e8d66
+edge memories placed again, N 4 | 2d14a85a29ac1d99/efc6236f6a8b5348/2a5b57c5e01e5957/6aea169dd5c24494
+edge memories placed again, N 2 | 9e13528bac913ee7/7f8d77c2b67a93f1/a3fc3a97b5a904b0/9d6529f40de76df3
+edge memories placed again, N 1 | 1d27a631e99c9c5a/53a8bd060f1efe6c/a3bab7b897d65f58/408e53adbf9f13ae
+edge idle memory that fills its core | 47e74f5859d0e97a/c6b5781e036b7645/793b95d55aa05e04/0c830300f5c431fb
+edge idle memories placed again, N 1 | 98836b17082a0fc6/bfed30e39579c430/77ef21b699d1723f/fc15a05ad9b5e0e6
 edge memories, one core | refused/7c05237da700b914/refused/0a93ab1d1c771156
 edge memories, one core each | 98b6a2f1d52ec204/9f4ae849b96e044a/7df31bdfdc57722d/6d4eee43d511a0e4
 edge memories, N 2 | 250684197dd8a18a/fa43d472d7321476/c5f639602d35b0db/fe8937ef1b5a2e1a
@@ -478,6 +484,7 @@ random 197 | bea7f6a166c9ed21/713ce3d9c9149b0a
 random 198 | 9544cf84cd2fee00/5aef16266a1950b3
 random 199 | refused/d6f6dc912872577f
 random 1107 | refused/5b7796f996de6b86
+random 1217 | f3a2121ca965438f/5911c26566a26163
 random 1263 | a78ef447b35b8360/3b898d3df7f2c6da
 random 3083 | bdaeb97ea209c66b/366cabc229daf192
 random 4002 | refused/7b6db0cf04b381eb
