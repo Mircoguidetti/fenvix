@@ -46,11 +46,30 @@ class Design:
             m = re.match(r"\[(-?\d+):(-?\d+)\]", n["declRange"]); inner = self.width(n["refDTypep"], depth + 1)
             return inner and inner * (abs(int(m[1]) - int(m[2])) + 1)
         if kind in ("STRUCTDTYPE", "UNIONDTYPE"):
-            if not n.get("packed", True): return None
+            if not n.get("packed"): return None
             parts = [self.width(m.get("refDTypep") or m.get("dtypep"), depth + 1) for m in n["membersp"]]
             return None if None in parts else sum(parts) if kind == "STRUCTDTYPE" else max(parts)
         if kind in ("REFDTYPE", "ENUMDTYPE", "CONSTDTYPE", "MEMBERDTYPE"): return self.width(n.get("refDTypep"), depth + 1)
+        if kind == "PARAMTYPEDTYPE": return self.width(n.get("dtypep"), depth + 1)      # "parameter type": the type given by the module above
         return None
+
+    def struct(self, address):
+        """bits of an unpacked struct with known fields; None for anything else. VPI cannot read it: its bits are counted as never moved"""
+        n = self.types.get(address)
+        while n and n["type"] in ("REFDTYPE", "MEMBERDTYPE", "PARAMTYPEDTYPE"): n = self.types.get(n["dtypep"] if n["type"] == "PARAMTYPEDTYPE" else n.get("refDTypep"))
+        if not n: return None
+        if n["type"] == "UNPACKARRAYDTYPE":
+            m = re.match(r"\[(-?\d+):(-?\d+)\]", n["declRange"]); inner = self.width(n["refDTypep"]) or self.struct(n["refDTypep"])
+            return inner and inner * (abs(int(m[1]) - int(m[2])) + 1)
+        if n["type"] != "STRUCTDTYPE": return None
+        parts = [self.width(a) or self.struct(a) for a in (m.get("refDTypep") or m.get("dtypep") for m in n["membersp"])]
+        return None if None in parts else sum(parts)
+
+    def unpacked(self, address):
+        """is it a struct (not an array) without a packed layout?"""
+        n = self.types.get(address)
+        while n and n["type"] in ("REFDTYPE", "MEMBERDTYPE", "PARAMTYPEDTYPE"): n = self.types.get(n["dtypep"] if n["type"] == "PARAMTYPEDTYPE" else n.get("refDTypep"))
+        return bool(n) and n["type"] == "STRUCTDTYPE"
 
     def targets(self, n):
         """(variable, bits) written by the left side of an assignment; an index only reads"""
@@ -121,6 +140,14 @@ class Design:
 
     def whole(self, left, v): return self.plain(left)
 
+    def delayed(self, n):
+        """a task that writes with <= is called from a clocked block: what it writes is a register"""
+        if n.get("type") == "ASSIGNDLY":
+            for left in n["lhsp"]:
+                for v, bits in self.targets(left): self.clocked.setdefault(v, []).append(bits)
+        for v in lists(n):
+            for x in v: self.delayed(x)
+
     def walk(self, n):
         if isinstance(n, list):
             for x in n: self.walk(x)
@@ -130,7 +157,8 @@ class Design:
             edge = any(s.get("edgeType") in EDGES for s in senses(n.get("sentreep", n.get("sensesp", []))))
             self.reads(n.get("sentreep", []), set()); self.block(n.get("stmtsp", []), set(), edge); return
         if kind in ("INITIAL", "INITIALSTATIC", "FINAL"): self.block(n.get("stmtsp", []), set(), None); return      # only the reads matter here
-        if kind in ("FUNC", "TASK", "ASSIGNW", "PIN"): self.reads(n, set()); return
+        if kind in ("FUNC", "TASK"): self.reads(n, set()); self.delayed(n); return
+        if kind in ("ASSIGNW", "PIN"): self.reads(n, set()); return
         if kind == "VAR": return
         for v in lists(n): self.walk(v)
 
@@ -152,16 +180,21 @@ def mask(pieces, width):
 
 
 def registers(tree, out):
-    """writes one line for each module, variable and width: MODULE NAME WIDTH MASK (in hexadecimal; width 0 for an unpacked array). Returns how many"""
+    """writes one line for each module, variable and width: MODULE NAME WIDTH MASK (in hexadecimal). WIDTH is 0 for an unpacked array and minus its bits for an unpacked struct. Returns how many"""
     with open(tree) as f: data = json.load(f)
     d = Design(data); d.walk(data["modulesp"]); found = {}
     for v in {**d.clocked, **{x: 0 for x in d.blocking if x in d.state}}:
         if v not in d.var: continue
         module, name, kind, automatic = d.var[v]; width = d.width(kind)
         if automatic: continue
-        if not width: found[module, name, 0] = 0; continue
+        if not width: found[module, name, -(d.struct(kind) or 0) if d.unpacked(kind) else 0] = 0; continue
         whole = (1 << width) - 1; pieces = d.clocked.get(v, []) + (d.blocking.get(v, []) if v in d.state else []); bits = mask(pieces, width)
         if bits is None: bits = whole & ~(mask([x for x in d.wires.get(v, []) if x], width) or 0)
         found[module, name, width] = found.get((module, name, width), 0) | bits
+    # the same variable can be a register with some parameters and a plain wire with others: those widths are listed with no bit, so that the harness can tell them from a width it was never told about
+    names = {x[:2] for x in found}
+    for module, name, kind, _ in d.var.values():
+        width = (module, name) in names and d.width(kind)
+        if width: found.setdefault((module, name, width), 0)
     with open(out, "w") as f: f.write("".join(f"{m} {v} {w} {b:x}\n" for (m, v, w), b in sorted(found.items())))
     return len(found)

@@ -1,0 +1,78 @@
+# Reviews of step C0
+
+Each round is the full gstack `review` (all specialists) plus an external reviewer: another Claude that gets only the files and the question.
+gstack `review` has no external reviewer of its own and Codex is not installed, so the second one is started apart, as `CLAUDE.md` asks.
+
+## Round 1 (24/12/2026): 0 critical, 3 high, 7 medium, 4 low, two of them found by both
+
+| Who | Grade | Finding | What was done |
+|---|---|---|---|
+| external | high | Snitch, seed 2: only 48.8% of the true registers move; the count had wires and temporary values in it | `registers.py` counts bit by bit; new inputs for Snitch; every chip ran again |
+| gstack | high | "ready" was decided on a rounded percentage | exact numbers, each seed |
+| gstack | high | 41 OpenCores designs were measured on files of two other projects | left out by content (`foreign.tsv`), both lists measured again |
+| gstack | medium | a file name with a new line could run commands in the Yosys script; the workflow kept its token | names checked, `persist-credentials: false` |
+| gstack | medium | the later resets lasted 6 ticks, the rules say 4 | 4 |
+| gstack | medium | memories are not in the half and nobody said it | own column, written in the rules |
+| gstack | medium | the rules said that our translator had seen none of the chips; it had seen PicoRV32 | written in rules and results |
+| gstack | medium | an AXI crossbar counted as a whole design, against the plan | not counted |
+| external | medium | the 463,985 cell design of the draw counted as sure without looking at it | looked at, kept apart |
+| external | medium | the rounding, as above | as above |
+| external | low | temporary values counted in Gemmini | as the first line |
+| external | low | wrong number in the note on Snitch | corrected |
+| gstack | low | the same note: a register bit is not always a cell | corrected |
+| gstack | low | the second and third clock had edges on the ticks where the inputs change | other phases |
+
+The external reviewer built 12 chips with a test bench of its own and found the same percentages; it also confirmed the repeated runs of 23 chips and the size of 4.
+
+## Round 2 (24/12/2026, new reviewers): both "pulito", 0 critical, 0 high, 5 medium, 5 low
+
+The external reviewer rebuilt 25 chips in a folder of its own: 25 rows of 25 the same, digests included. It matched the register bits of 24 chips with the flip-flops of Yosys, and
+eight sizes with a script of its own.
+
+| Who | Grade | Finding | What was done |
+|---|---|---|---|
+| both | medium/low | registers written inside a task, or living in an interface, were missed in silence | tasks are followed; a listed register that the chip does not have makes it not ready. None in the present chips |
+| both | medium | the recipe did not make the images of the JPEG chip, nor download the large designs | both in the recipe; `large.py fetch`; a missing folder no longer spoils a good row |
+| external | medium | Ternip: 5,336 of 20,200 bits are wires in some copies of a module | written in the rules with the true row; the chip is an extra, and the 25 change by 273 bits that never move |
+| external | medium | not all the 31 large names are measured and the results did not say it plainly | written at the top of the results |
+| external | medium | the plan asks for a program that compares: there was none | `campaign.py trace` and `compare` |
+| external | low | the 40th design of the draw was missing among the skipped | added |
+| external | low | "valid instructions" is not always true | written |
+| external | low | four medium chips are medium only with their memories | written in rules and results |
+| gstack | low | a design with refused file names was called "no Verilog" | "not measured", with the reason |
+| gstack | low | the row of Caliptra mixed two reasons | the work folder is emptied first |
+
+## Round 3 (24/12/2026, new reviewer, only on the corrections of round 2): 0 critical, 1 high, 2 medium, 2 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| high | in the new trace a register after a memory got the number of another signal: `compare` could say "equal" on different runs, or name the wrong signal | memories last; the harness stops if a signal has not its own number |
+| medium | registers that cannot be read were missing from the trace in silence | written in the trace; the answer becomes "equal only in part" |
+| medium | a failed download still spoiled a good row and its commit | the commits are in `large.py`; a folder that is not at its commit is refused (not enough with submodules: round 4) |
+| low | a trace cut by a full disk looked good | end mark, and an error when the writing fails |
+| low | at most ten missing names, and the same exit code as "equal" | all the names, exit code 3 |
+
+Method changed after this round, because the comparison is the piece that must not lie: `test_compare.py` puts one mistake at a time in registers, outputs and memories of every chip.
+
+## Round 4 (24/12/2026, new reviewer, only on the corrections of round 3): 0 critical, 1 high, 5 medium, 1 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| high | on chips sampled every few ticks, an output wrong between two samples was not seen: "equal" | inputs and outputs are in the trace at every tick |
+| medium | there, such a mistake could also end as "different inputs" | same |
+| medium | Snitch: bits that are not registers were written as 0 without saying it | the trace says which bits it compares, for each signal |
+| medium | lines that came late in the file (a signal, something not read) were ignored | the file is refused |
+| medium | some cut files made the program crash with the code of "different" | every reading error is "not comparable" |
+| medium | with submodules, a failed download could still replace a good row | a failure never replaces a measure |
+| low | the number of mistakes tried was not the one of the committed test | from the test itself |
+
+`test_compare.py` now also has 41 traces written by hand, both ways round, and random cuts.
+
+## Round 5 (24/12/2026, new reviewer): "pulito", 0 critical, 0 high, 1 medium, 1 low
+
+It tried 4,000 pairs of random traces against a comparison of its own, and flipped 82 real bits inside running chips: always the right tick and signal. It ran one whole seed of the 64-core Rocket: same row.
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | a trace that goes on after its last tick, even cut, was accepted | refused; six more cases in `test_compare.py` |
+| low | `trace ... LAST` stopped one tick before | it stops at LAST |

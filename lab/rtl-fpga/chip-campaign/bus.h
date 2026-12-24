@@ -12,18 +12,38 @@ template <class W> static void place(W& w, int low, int width, uint64_t v) {
   for (int i = 0; i < width; ++i) { const uint32_t bit = 1u << (low + i) % 32; w[(low + i) / 32] = (v >> i & 1) ? w[(low + i) / 32] | bit : w[(low + i) / 32] & ~bit; }
 }
 
+// a whole job for Snitch's DMA, as consecutive instructions: what it does to the data on the way, from where, to where, how much. The amounts are small, or one job would last for the whole run
+static std::deque<uint32_t> copy() {
+  const auto lui = [](uint32_t rd, uint32_t v) { return v << 12 | rd << 7 | 0x37; };
+  const auto addi = [](uint32_t rd, uint32_t rs, uint32_t v) { return v << 20 | rs << 15 | rd << 7 | 0x13; };
+  const auto dma = [](uint32_t op, uint32_t rs1, uint32_t rs2, uint32_t rd) { return op << 25 | rs2 << 20 | rs1 << 15 | rd << 7 | 0x2b; };
+  const uint32_t kind = rnd() % 4, mode = rnd() % 4, side = 64 >> mode, channel = 0, out = rnd() % 0x18;      // side: elements in one side of the 64 byte tile
+  std::deque<uint32_t> job;
+  if (kind == 0) job = {addi(28, 0, 0x08), dma(0x0a, 28, 0, 0)};                          // a plain copy
+  else job = {lui(28, mode << 4), addi(28, 28, 0x50), lui(29, side), addi(29, 29, side), dma(0x0a, 28, 29, 0)};      // a matrix turned over
+  const uint32_t more[] = {lui(28, 0x80000 + (rnd() & 0xff)), dma(0x00, 28, 0, 0), lui(28, 0x10000 + out), dma(0x01, 28, 0, 0)};
+  job.insert(job.end(), more, more + 4);
+  if (kind) { job.push_back(lui(28, 1)); job.push_back(addi(28, 28, 0u - (4096 - side * side * (1u << mode)) & 0xfff)); job.push_back(dma(0x02, 28, channel, 30)); }
+  else {                                                                                  // sometimes in two dimensions
+    const uint32_t rest[] = {addi(28, 0, 64 * (rnd() % 16)), addi(29, 0, 64 * (rnd() % 16)), dma(0x06, 28, 29, 0), addi(28, 0, 1 + rnd() % 8), dma(0x07, 28, 0, 0), addi(28, 0, 1 + rnd() % 512), dma(0x02, 28, channel | (rnd() & 2), 30)};
+    job.insert(job.end(), rest, rest + 7);
+  }
+  const uint32_t wait[] = {addi(28, 0, 0), dma(0x04, 0, 2, 28), 0xfe0e1ee3};              // waits until the DMA is free (bnez x28, -4), as programs do; the cores without a DMA skip the question and find 0
+  job.insert(job.end(), wait, wait + 3);
+  return job;
+}
+
 // one instruction of an endless RISC-V program that never leaves the memory it knows: x2 holds the data address and x3 the bits that turn
 // the floating point on, x4 belongs to the trap handler of the first line. `wide` adds the 64-bit instructions.
 static uint32_t program(bool wide, uint32_t data) {
   const uint32_t rd = 5 + rnd() % 27, a = rnd() & 31, b = rnd() & 31, c = rnd() & 31, f = rnd() & 7, i = rnd(), s = rnd() & 1, rm = (rnd() & 1) ? 7 : rnd() % 5;
   const uint32_t w = wide && (i & 1) ? 0x08 : 0; static const uint32_t half[] = {0, 1, 4, 5, 6, 7};
   const uint32_t fmt = wide ? s : rnd() & 3;                                              // Snitch also has 16 and 8 bit formats
+  static std::deque<uint32_t> next; if (!wide && !next.empty()) { const uint32_t n = next.front(); next.pop_front(); return n; }      // the rest of a DMA job
   if (!wide && rnd() % 4 == 0) {                                                          // what only Snitch has: vectors in one register, its DMA, its streams
     static const uint32_t vector[] = {0x41, 0x42, 0x43, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x50, 0x51, 0x52};
-    static const uint32_t dma[] = {0x00, 0x01, 0x02, 0x06, 0x07};
-    const uint32_t k = rnd() % 5;
     if (rnd() % 8) return vector[rnd() % 14] << 25 | b << 20 | a << 15 | f << 12 | c << 7 | 0x33;
-    if (rnd() % 4) return dma[k] << 25 | (k == 2 ? rnd() & 3 : k == 3 ? b : 0) << 20 | (k == 2 ? 3 : k == 4 ? 0 : rnd() & 1 ? 2 : a) << 15 | (k == 2 ? rd : 0) << 7 | 0x2b;
+    if (rnd() % 4) { next = copy(); const uint32_t n = next.front(); next.pop_front(); return n; }
     return ((2 + rnd() % 8) << 5 | rnd() % 3) << 20 | a << 15 | 2 << 12 | 0x2b;
   }
   switch (rnd() % 24) {

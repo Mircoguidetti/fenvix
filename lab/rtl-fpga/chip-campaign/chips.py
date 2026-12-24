@@ -116,7 +116,7 @@ for name, extra in {
     "openspike": dict(ticks=20000, reset_every=8000, sample=4),
     "picorv32": dict(ticks=20000, reset_every=1000, bias={"mem_ready": 0.7, "irq": 0.01, "pcpi_wait": 0.2, "pcpi_ready": 0.3}),
     # the four large ones: Rocket and Gemmini run a program from their own ROM, so the seeds change only the reset
-    "rocket64": dict(only_registers=True, no_outputs=True, ticks=300000, reset_every=1 << 30, sample=200, limit=3400),
+    "rocket64": dict(only_registers=True, no_outputs=True, ticks=1200000, reset_every=1 << 30, sample=200, limit=7000),
     "gemmini": dict(only_registers=True, no_outputs=True, ticks=90000, reset_every=1 << 30, sample=25, limit=3400),
 }.items():
     CHIPS[name].update(extra)
