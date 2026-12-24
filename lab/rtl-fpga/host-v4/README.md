@@ -1,0 +1,33 @@
+# host-v4: the backend of the host program for the v4 core
+
+The core of the host program (`../runtime-host`) knows names, snapshots, deposits and benches; this folder knows the machine: it checks an
+ISA v4 program (V = 1), builds the words that load it, finds the alternating places, runs it with batches and credits, on 1-8 FPGAs.
+Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`. Contract: `docs/rtl-fpga/isa-v4/ISA-v4.md`. Exchange: `docs/rtl-fpga/scambio-pcim/SCAMBIO.md`.
+
+| File | What |
+| --- | --- |
+| `include/fnx_v4.h` | to open: a port in, the functions for `fnxrt_open` out |
+| `include/fnx_port.h` | what is asked of whoever carries the words to the machines |
+| `include/fnx_v4_map.h` | the register map, the only place with these numbers |
+| `src/isa.c`, `isa_table.h` | instructions; the table is made by `make_isa_table.py` from `docs/rtl-fpga/isa-v4/isa-v4.csv` |
+| `src/check.c` | the static rules of the contract: a program that breaks them is refused |
+| `src/image.c` | tables and words, the same as `core-v4/modello/carica4.py` bit for bit |
+| `src/places.c` | where a word of a register is at cycle k, and in which mailboxes |
+| `src/run.c` | start, inputs, outputs, credits, stop, timeouts |
+| `src/backend.c` | the functions of `runtime-host/include/fnx_backend.h` |
+| `machines/` | the machines of the tests |
+
+## Tests
+
+    make                                        # build/tests.so, build/tests-asan.so
+    python3 src/make_isa_table.py --check
+    python3 tests/loader.py                     # test 1: ours against the Python loader
+
+With the sanitizers: `FNXRT_LIB=$PWD/build/tests-asan.so LD_PRELOAD="$(gcc -print-file-name=libasan.so) $(gcc -print-file-name=libubsan.so)"
+PYTHONMALLOC=malloc ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1 python3 tests/loader.py --programs 3 --broken 600`.
+Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).
+
+## Where our loader is stricter than the Python one
+- With `voli` = 2 it says at once that it only handles one Vcycle in flight.
+- The names of `condizioni` must be a list of texts; the width of an input goes from 1 to 2^24 bits (rules of `../runtime-host`).
+- It also writes the words of the collection and delivery steps that the machine does not use, at 0.
