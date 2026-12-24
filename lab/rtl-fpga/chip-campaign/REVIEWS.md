@@ -23,3 +23,21 @@ gstack `review` has no external reviewer of its own and Codex is not installed, 
 | gstack | low | the second and third clock had edges on the ticks where the inputs change | other phases |
 
 The external reviewer built 12 chips with a test bench of its own and found the same percentages; it also confirmed the repeated runs of 23 chips and the size of 4.
+
+## Round 2 (24/12/2026, new reviewers): both "pulito", 0 critical, 0 high, 5 medium, 5 low
+
+The external reviewer rebuilt 25 chips in a folder of its own: 25 rows of 25 the same, digests included. It matched the register bits of 24 chips with the flip-flops of Yosys, and
+eight sizes with a script of its own.
+
+| Who | Grade | Finding | What was done |
+|---|---|---|---|
+| both | medium/low | registers written inside a task, or living in an interface, were missed in silence | tasks are followed; a listed register that the chip does not have makes it not ready. None in the present chips |
+| both | medium | the recipe did not make the images of the JPEG chip, nor download the large designs | both in the recipe; `large.py fetch`; a missing folder no longer spoils a good row |
+| external | medium | Ternip: 5,336 of 20,200 bits are wires in some copies of a module | written in the rules with the true row; the chip is an extra, and the 25 change by 273 bits that never move |
+| external | medium | not all the 31 large names are measured and the results did not say it plainly | written at the top of the results |
+| external | medium | the plan asks for a program that compares: there was none | `campaign.py trace` and `compare` |
+| external | low | the 40th design of the draw was missing among the skipped | added |
+| external | low | "valid instructions" is not always true | written |
+| external | low | four medium chips are medium only with their memories | written in rules and results |
+| gstack | low | a design with refused file names was called "no Verilog" | "not measured", with the reason |
+| gstack | low | the row of Caliptra mixed two reasons | the work folder is emptied first |

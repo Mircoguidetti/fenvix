@@ -6,6 +6,7 @@
   python3 sample.py draw-cores LIST  the second list, sample2.tsv (then SAMPLE=sample2 for the commands below)
   python3 sample.py part K N         measures one design every N from the K-th and prints the rows (github workflow chip-sample, all the designs)
   python3 sample.py gather LOG ...   puts the rows of the logs into results/sample.tsv
+  python3 sample.py one ORDER ...    measures only these designs of the list
 Rules, written before the draw: a design is left out only if it is already in chips.tsv, if it does not download, or if it has no .v or .sv file outside
 its test folders. No choice of ours in the measure: the tops are the modules that no other file names; from the one with the most text under it, up to sixteen are tried until
 three are read; when one is not read, the modules that it names are tried too. Each takes only the files it needs, and the largest one that Yosys reads (directly, through sv2v, or with its slang plugin)
@@ -122,13 +123,13 @@ def measure(item, limit=300):
         if os.path.exists(repo + "/.gitmodules"):      # what is missing stays missing: the error then says it
             try: subprocess.run(["git", "-C", repo, "submodule", "update", "-q", "--init", "--depth", "1", "--jobs", "4"], capture_output=True, timeout=300, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"})
             except subprocess.TimeoutExpired: pass
-    commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); files, folders = [], set()
+    commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); files, refused, folders = [], [], set()
     for place, dirs, names in os.walk(repo):
         dirs[:] = sorted(x for x in dirs if x != ".git")
         for n in sorted(names):
             p = os.path.join(place, n)
             if n.endswith((".vh", ".svh", ".h", ".v", ".sv")) and SAFE.fullmatch(place): folders.update((place, os.path.dirname(place)) if n.endswith("h") and place != repo else (place,))
-            if n.endswith((".v", ".sv")) and SAFE.fullmatch(p) and not SKIP.search(os.path.relpath(p, repo)) and not os.path.islink(p): files.append(p)
+            if n.endswith((".v", ".sv")) and not SKIP.search(os.path.relpath(p, repo)) and not os.path.islink(p): (files if SAFE.fullmatch(p) else refused).append(p)
     if branch:
         other = foreign(); files = [p for p in files if blob(p) not in other]
     files.sort(key=lambda p: (p.count("/"), p)); words, owner = modules(files); called = {}
@@ -143,6 +144,7 @@ def measure(item, limit=300):
     for m, p in owner.items():
         if p.startswith(borrowed) or m in called or m not in words[p][3] or sum(m == x for x in words[p][3]) != 1: continue
         need = reached(words, owner, p); tops.append((sum(words[x][1] for x in need), m, p, need))
+    if not tops and refused: return [order, project, commit, "not measured", "", "", "", "", "", f"{len(refused)} files refused for the characters in their names"]
     if not tops: return [order, project, commit, "no Verilog", "", "", "", "", "", ""]
     best, errors, measured, left, seen = None, [], 0, list(tops), {t[1] for t in tops}
     end = time.time() + 1500
@@ -182,12 +184,14 @@ def main():
     which = os.environ.get("SAMPLE", "sample")
     with open(os.path.join(HERE, which + ".tsv")) as f: items = [l.split("\t")[:2] for l in f.read().split("\n")[2:] if l]
     if sys.argv[1] == "gather":
-        rows = sorted({tuple(l.rstrip("\n").split("ROW\t", 1)[1].split("\t")) for p in sys.argv[2:] for l in open(p) if "ROW\t" in l}, key=lambda r: int(r[0]))
+        found = [l.rstrip("\n").split("ROW\t", 1)[1].split("\t") for p in sys.argv[2:] for l in open(p) if "ROW\t" in l]
+        rows = sorted({r[0]: r for r in found}.values(), key=lambda r: int(r[0]))      # the last log wins: a design measured again on its own
         if [r[0] for r in rows] != [i[0] for i in items]: sys.exit(f"{len(rows)} rows for {len(items)} designs")
         with open(os.path.join(HERE, "results", which + ".tsv"), "w") as f:
             f.write("order\tproject\tcommit\tgroup\tcells\tlogic_cells\tmemory_bits\ttop\tfiles\terror\n" + "".join("\t".join(r) + "\n" for r in rows))
         return
-    part, parts = int(sys.argv[2]), int(sys.argv[3])
+    if sys.argv[1] == "one": part, parts = 0, 1; items = [i for i in items if i[0] in sys.argv[2:]]
+    else: part, parts = int(sys.argv[2]), int(sys.argv[3])
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "3"))) as pool:
         for row in pool.map(safe, items[part::parts]): print("ROW\t" + "\t".join(map(str, row)), flush=True)
 

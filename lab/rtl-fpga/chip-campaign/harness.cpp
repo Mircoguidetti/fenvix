@@ -1,5 +1,5 @@
 // Runs one chip in Verilator under the input rules of RULES.md. Registers are read through VPI, so the same source works for every chip.
-// Arguments: SEED TICKS REGISTERS.txt SAMPLE RESET_EVERY. ports.inc is written by campaign.py: static Port ports[] = {...}; and void drive(Vt*, ...).
+// Arguments: SEED TICKS REGISTERS.txt SAMPLE RESET_EVERY. ports.inc is written by campaign.py: drive() sets the inputs, watch() reads the outputs, show() gives both to the trace.
 #include "Vt.h"
 #include "verilated.h"
 #include "verilated_vpi.h"
@@ -59,6 +59,15 @@ static uint32_t or1k() {
     default: return 0x27u << 26 | d | a | i;                                              // l.addi
   }
 }
+
+// TRACE=FILE writes every value of the run for `campaign.py compare`: first the signals, then at each sample only what changed
+static FILE* out = nullptr; static bool listing = true; static std::vector<std::vector<uint32_t>> before; static size_t next = 0;
+static void put(const char* kind, const std::string& name, int width, std::vector<uint32_t> v) {
+  v.resize((width + 31) / 32); if (width % 32) v.back() &= (1u << width % 32) - 1;
+  if (listing) { fprintf(out, "= %zu %s %d %s\n", before.size(), kind, width, name.c_str()); before.emplace_back(); return; }
+  const size_t i = next++; if (v == before[i]) return;
+  before[i] = v; fprintf(out, "%zu ", i); for (size_t w = v.size(); w--;) fprintf(out, "%08x", v[w]); fputc('\n', out);
+}
 #include "ports.inc"
 
 static void words(vpiHandle array, std::vector<vpiHandle>& out) {
@@ -66,6 +75,7 @@ static void words(vpiHandle array, std::vector<vpiHandle>& out) {
   while (vpiHandle h = it ? vpi_scan(it) : nullptr) { if (vpi_get(vpiType, h) == vpiRegArray) words(h, out); else out.push_back(h); }
 }
 
+static std::set<std::string> found;   // the lines of the list that some variable of the chip answered to
 static std::set<std::string> names;   // module and variable, to notice a width that the list does not have
 static int lost = 0;
 static std::map<std::string, long> unread; static long still = 0;   // unpacked structs: VPI cannot read them, so their bits count as never moved
@@ -79,9 +89,10 @@ static void collect(vpiHandle scope, const std::map<std::string, std::vector<uin
   while (vpiHandle h = it ? vpi_scan(it) : nullptr) {
     const bool array = vpi_get(vpiType, h) == vpiRegArray;
     const auto real = want.find(module + " " + vpi_get_str(vpiName, h) + " " + std::to_string(array ? 0 : vpi_get(vpiSize, h)));
+    if (real != want.end()) found.insert(real->first);
     if (real == want.end()) {
       const auto hidden = unread.find(module + " " + vpi_get_str(vpiName, h));
-      if (hidden != unread.end()) { fprintf(stderr, "# not readable, counted as never moved: %s %ld\n", vpi_get_str(vpiFullName, h), hidden->second); still += hidden->second; continue; }
+      if (hidden != unread.end()) { fprintf(stderr, "# not readable, counted as never moved: %s %ld\n", vpi_get_str(vpiFullName, h), hidden->second); still += hidden->second; found.insert(hidden->first); continue; }
       if (names.count(module + " " + vpi_get_str(vpiName, h))) { fprintf(stderr, "# another width: %s %d\n", vpi_get_str(vpiFullName, h), vpi_get(vpiSize, h)); ++lost; }
       continue;
     }
@@ -110,7 +121,24 @@ int main(int argc, char** argv) {
       if (w[0] == '-') { unread[m + " " + v] = -std::stol(w); continue; }
       std::vector<uint32_t> bits; for (long i = x.size(); i > 0; i -= 8) bits.push_back(std::stoul(x.substr(std::max(0L, i - 8), std::min(8L, i)), nullptr, 16));
       bits.resize((std::stoi(w) + 31) / 32); want[m + " " + v + " " + w] = bits; names.insert(m + " " + v); } }
+  if (const char* path = getenv("TRACE")) { out = fopen(path, "w"); if (!out) { perror(path); return 1; } }
   std::vector<Reg> regs; std::set<std::string> seen;
+  const auto value = [](vpiHandle h, int words, const std::vector<uint32_t>* real) {
+    s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(h, &v); std::vector<uint32_t> x(words);
+    for (int w = 0; w < words; ++w) x[w] = v.value.vector[w].aval & (real ? (*real)[w] : ~0u);
+    return x;
+  };
+  const auto registers = [&](bool memories) {
+    for (auto& r : regs) {
+      if (!r.memory) { put("reg", r.name, vpi_get(vpiSize, r.h), value(r.h, r.words, &r.real)); continue; }
+      std::vector<vpiHandle> all; if (memories) words(r.h, all);
+      for (vpiHandle h : all) { const int size = vpi_get(vpiSize, h); put("mem", vpi_get_str(vpiFullName, h), size, value(h, (size + 31) / 32, nullptr)); }
+    }
+  };
+  const auto sampled = [&](int t) {      // the memories only at the end: they are listed last, so that the numbers of the others do not change
+    if (listing) { show(top.get()); registers(true); listing = false; }
+    fprintf(out, "@ %d\n", t); next = 0; show(top.get()); registers(t == ticks - 1);
+  };
   int again = 0; bool started = false;
   for (int t = 0; t < ticks; ++t) {
     bool reset = seed == 2 ? t >= 8 && t < 20 : t < 12;
@@ -122,9 +150,12 @@ int main(int argc, char** argv) {
       vpiHandle it = vpi_iterate(vpiModule, nullptr);
       while (vpiHandle h = it ? vpi_scan(it) : nullptr) collect(h, want, regs, seen, "");
       started = true;
+      for (auto& w : want) if (!found.count(w.first) && (w.second.empty() || std::any_of(w.second.begin(), w.second.end(), [](uint32_t x) { return x; }))) { fprintf(stderr, "# in the list but not in the chip: %s\n", w.first.c_str()); ++lost; }
+      for (auto& w : unread) if (!found.count(w.first)) { fprintf(stderr, "# in the list but not in the chip: %s\n", w.first.c_str()); ++lost; }
     }
     watch(top.get(), t);
     if (t % sample && t != ticks - 1) continue;
+    if (out) sampled(t);
     for (auto& r : regs) {
       if (r.memory) continue;
       s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(r.h, &v);
@@ -151,5 +182,6 @@ int main(int argc, char** argv) {
   }
   printf("{\"seed\": %d, \"ticks\": %d, \"registers\": %zu, \"bits\": %ld, \"moved\": %ld, \"memories\": %ld, \"memory_bits\": %ld, \"memory_words_used_bits\": %ld, \"lost\": %d, \"digest\": \"%016llx\"}\n",
          seed, ticks, regs.size() - memories, bits, moved, memories, membits, memmoved, lost, static_cast<unsigned long long>(digest));
+  if (out) fclose(out);
   top->final();
 }

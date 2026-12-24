@@ -140,6 +140,14 @@ class Design:
 
     def whole(self, left, v): return self.plain(left)
 
+    def delayed(self, n):
+        """a task that writes with <= is called from a clocked block: what it writes is a register"""
+        if n.get("type") == "ASSIGNDLY":
+            for left in n["lhsp"]:
+                for v, bits in self.targets(left): self.clocked.setdefault(v, []).append(bits)
+        for v in lists(n):
+            for x in v: self.delayed(x)
+
     def walk(self, n):
         if isinstance(n, list):
             for x in n: self.walk(x)
@@ -149,7 +157,8 @@ class Design:
             edge = any(s.get("edgeType") in EDGES for s in senses(n.get("sentreep", n.get("sensesp", []))))
             self.reads(n.get("sentreep", []), set()); self.block(n.get("stmtsp", []), set(), edge); return
         if kind in ("INITIAL", "INITIALSTATIC", "FINAL"): self.block(n.get("stmtsp", []), set(), None); return      # only the reads matter here
-        if kind in ("FUNC", "TASK", "ASSIGNW", "PIN"): self.reads(n, set()); return
+        if kind in ("FUNC", "TASK"): self.reads(n, set()); self.delayed(n); return
+        if kind in ("ASSIGNW", "PIN"): self.reads(n, set()); return
         if kind == "VAR": return
         for v in lists(n): self.walk(v)
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Measures the public designs that should be large, with the same rule as the 25 (cells.py). Usage: python3 large.py [NAME ...]; writes results/large.tsv
+python3 large.py fetch [NAME ...] downloads them first, at the commits of results/large.tsv.
 Each design: address, commit, top, then roots (folders whose .v and .sv are read), or list (a script that prints the files), first (files read before the
 others), skip (names left out: other targets, test benches, second copies of memories), include, define, and prepare (commands run inside the repository)."""
 import concurrent.futures
@@ -31,11 +32,11 @@ LARGE = {
                 "--define NR_LANES=4 --define VLEN=4096 --define ARIANE_ACCELERATOR_PORT=1 --define COMMON_CELLS_ASSERTS_OFF"),
     "redmule": dict(url="https://github.com/pulp-platform/redmule", folder="redmule", top="redmule_mm_wrap", prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
     "pulpissimo": dict(url="https://github.com/pulp-platform/pulpissimo", folder="pulpissimo", top="pulpissimo", define=["TOP_PULPISSIMO"], first=[HERE + "/large_tops.sv"], prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t rtl_sim -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
-    "cva6": dict(url="https://github.com/openhwgroup/cva6", folder="cva6", top="cva6", slang="", patch=[("CVA6Cfg = config_pkg::cva6_cfg_empty,\n\n    // RVFI PROBES", "CVA6Cfg = build_config_pkg::build_config(cva6_config_pkg::cva6_cfg),\n"),
+    "cva6": dict(url="https://github.com/openhwgroup/cva6", folder="cva6", submodules=["core/cache_subsystem/hpdcache", "core/cvfpu"], top="cva6", slang="", patch=[("CVA6Cfg = config_pkg::cva6_cfg_empty,\n\n    // RVFI PROBES", "CVA6Cfg = build_config_pkg::build_config(cva6_config_pkg::cva6_cfg),\n"),
                  ("rvfi_probes_t = logic,", "rvfi_probes_t = struct packed { `RVFI_PROBES_CSR_T(CVA6Cfg) csr; `RVFI_PROBES_INSTR_T(CVA6Cfg) instr; },"), *((f"assign {x}bufferable", "//") for x in ("mem_req_read_idext_arb.mem_req_", "dcache_write_idx.mem_req_", "hpdcache_req.pma.", "hpdcache_req_pma_o.", "hpicache_req_pma_o.")), *((f"bufferable: {x}", "//") for x in ("ypb_amo_req_i", "ypb_store_req_i", "1'b0,")),      # the cache of this commit does not have that bit
                  ("noc_req_t  = logic", "noc_req_t  = ariane_axi::req_t"), ("noc_resp_t = logic", "noc_resp_t = ariane_axi::resp_t")], first=["corev_apu/tb/ariane_axi_pkg.sv"], include=["core/cache_subsystem/hpdcache/rtl/include"], prepare="git submodule update -q --init --recursive --depth 1 core/cvfpu core/cache_subsystem/hpdcache",
                  list="sed 's/${TARGET_CFG}/profile_perf64_axi/;s#${HPDCACHE_DIR}#${CVA6_REPO_DIR}/core/cache_subsystem/hpdcache#' core/cache_subsystem/hpdcache/rtl/hpdcache.Flist core/Flist.cva6"),
-    "caliptra": dict(url="https://github.com/chipsalliance/caliptra-rtl", folder="caliptra-rtl", top="caliptra_top", limit=14000, slang="", patch=[("    output logic                       jtag_tdoEn,  // JTAG TDO enable\n\n    //SoC AXI Interface\n    axi_if.w_sub s_axi_w_if,\n    axi_if.r_sub s_axi_r_if,", "    output logic                       jtag_tdoEn,  // JTAG TDO enable\n\n"), ("    // AXI Manager INF\n    axi_if.w_mgr m_axi_w_if,\n    axi_if.r_mgr m_axi_r_if,\n\n    // Caliptra Memory Export Interface\n    el2_mem_if.veer_sram_src           el2_mem_export,\n    abr_mem_if.req                     abr_memory_export,", ""),
+    "caliptra": dict(url="https://github.com/chipsalliance/caliptra-rtl", folder="caliptra-rtl", submodules=["submodules/adams-bridge"], top="caliptra_top", limit=14000, slang="", patch=[("    output logic                       jtag_tdoEn,  // JTAG TDO enable\n\n    //SoC AXI Interface\n    axi_if.w_sub s_axi_w_if,\n    axi_if.r_sub s_axi_r_if,", "    output logic                       jtag_tdoEn,  // JTAG TDO enable\n\n"), ("    // AXI Manager INF\n    axi_if.w_mgr m_axi_w_if,\n    axi_if.r_mgr m_axi_r_if,\n\n    // Caliptra Memory Export Interface\n    el2_mem_if.veer_sram_src           el2_mem_export,\n    abr_mem_if.req                     abr_memory_export,", ""),
                      ("    logic        [2:0]          s_axi_active    ;", "    logic        [2:0]          s_axi_active    ;\n    axi_if #(.AW(`CALIPTRA_SLAVE_ADDR_WIDTH(`CALIPTRA_SLAVE_SEL_SOC_IFC)), .DW(`CALIPTRA_AXI_DATA_WIDTH), "
                       ".IW(`CALIPTRA_AXI_ID_WIDTH), .UW(`CALIPTRA_AXI_USER_WIDTH)) s_axi_w_if(.clk, .rst_n(cptra_rst_b)), s_axi_r_if(.clk, .rst_n(cptra_rst_b));\n    axi_if #(.AW(`CALIPTRA_AXI_DMA_ADDR_WIDTH), .DW(CPTRA_AXI_DMA_DATA_WIDTH), "
                       ".IW(CPTRA_AXI_DMA_ID_WIDTH), .UW(CPTRA_AXI_DMA_USER_WIDTH)) m_axi_w_if(.clk, .rst_n(cptra_rst_b)), m_axi_r_if(.clk, .rst_n(cptra_rst_b));\n    el2_mem_if el2_mem_export(); abr_mem_if abr_memory_export();")], prepare="git submodule update -q --init --depth 1 submodules/adams-bridge", list="sed \"s#\\${CALIPTRA_ROOT}#$PWD#;s#\\${CALIPTRA_PRIM_ROOT}#$PWD/src/caliptra_prim_generic#;s#\\${CALIPTRA_PRIM_MODULE_PREFIX}#caliptra_prim_generic#\" src/integration/config/caliptra_top.vf"),
@@ -73,7 +74,8 @@ def sources(c, repo):
 
 
 def measure(name):
-    c = LARGE[name]; repo = os.path.join(BIG, c["folder"]); d = f"{WORK}/{name}"; os.makedirs(d, exist_ok=True); limit = c.get("limit", 3000)
+    c = LARGE[name]; repo = os.path.join(BIG, c["folder"]); d = f"{WORK}/{name}"; limit = c.get("limit", 3000)
+    subprocess.run(["rm", "-rf", d]); os.makedirs(d)      # or the reason of an old run could end up in the row
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); files = []
     try:
         if "prepare" in c:
@@ -101,8 +103,20 @@ def measure(name):
         return [name, c["url"], commit, c["top"], "not measured", "", "", "", f"{len(files)} files", (str(e) + " " + cells.reason(d + "/logic.log"))[:260].replace("\t", " ").replace("\n", " ").replace(BIG, "").replace(WORK, "")]
 
 
+def fetch(names):
+    with open(HERE + "/results/large.tsv") as f: commit = {x[0]: x[2] for x in (l.split("\t") for l in f.read().split("\n")[1:] if l)}
+    for n in names:
+        repo = os.path.join(BIG, LARGE[n]["folder"]); git = ["git", "-C", repo]; subprocess.run(["git", "init", "-q", repo], check=True)
+        subprocess.run([*git, "fetch", "-q", "--depth", "1", LARGE[n]["url"], commit[n]], check=True); subprocess.run([*git, "-c", "advice.detachedHead=false", "checkout", "-q", commit[n]], check=True)
+        if LARGE[n].get("submodules"): subprocess.run([*git, "submodule", "update", "-q", "--init", "--depth", "1", *LARGE[n]["submodules"]], check=True)
+        print(n, commit[n], flush=True)
+
+
 def main():
+    if sys.argv[1:2] == ["fetch"]: return fetch(sys.argv[2:] or list(LARGE))
     names = sys.argv[1:] or list(LARGE); path = HERE + "/results/large.tsv"; os.makedirs(HERE + "/results", exist_ok=True); rows = {}
+    missing = [n for n in names if not os.path.isdir(os.path.join(BIG, LARGE[n]["folder"], ".git"))]
+    if missing: raise SystemExit("not downloaded: " + " ".join(missing) + " (large.py fetch NAME ...)")      # or good rows would become "not measured"
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "1"))) as pool:
         for row in pool.map(measure, names): rows[row[0]] = list(map(str, row)); print("\t".join(rows[row[0]]), flush=True)
     if os.path.exists(path):

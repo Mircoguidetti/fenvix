@@ -24,7 +24,7 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
 - **Rule 1, spares.** Four of the 18 medium chips are not medium when measured: DarkRISCV is small; SCR1 and ZipCPU pass 150,000 cells only because of
   memories inside; Ternip is large. Spare 1 (DDR3) is small too, so only SHA-512 could come in. The other three places go to the first whole designs of medium
   size in the random draw (`sample.tsv`, seed 20261224, drawn before any measure): SHA3 (21st), OpenSpike (58th), PicoRV32 (82nd). Skipped on the way because the medium
-  top is only a piece or a mock: 35th, 49th, 62nd and 69th.
+  top is only a piece or a mock: 35th, 40th, 49th, 62nd and 69th.
 - **Rule 2, memories.** `synth` turns each writable memory bit into a flip-flop. A chip above 150,000 cells whose logic alone is below is called
   "large by memory" and counts neither as medium nor as large. When logic plus memory bits pass 300,000 the full run is skipped and the number has a ~ (`cells.py`).
   The build of Yosys is the native 0.60+8 of OSS CAD Suite 2025-12-05: on the 19 chips measured with both, 18 have the same cells
@@ -38,11 +38,14 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
   Some need the later resets further apart than 400 ticks, or none. The number is in `chips.py` for each chip.
 - **Rule 6, what a register is.** The first count took every variable written in a clocked block. A reviewer found that some are wires or temporary values: with the true
   registers one seed of Snitch was at 48.8%, below the threshold. `registers.py` now decides bit by bit, from the tree of Verilator, and all the chips ran again. Known limits:
-  latches are not counted; a variable that is a register in one copy of a module and a wire in another copy with the same width counts as a register in both;
+  latches are not counted; so are not the variables that a task writes with `=`; a variable that is a register in one copy of a module and a wire in another copy with the same width counts as a register in both
+  (checked copy by copy: 272 bits in Snitch and 1 in CV32E40P, none of them moved; 5,336 in Ternip, one of the extra chips, whose true row is 14,864 bits and 64.9/65.8/66.0%);
+  a register of the list that the running chip does not have makes the chip not ready;
   the fields of an unpacked struct cannot be read, so they count as never moved (145 bits in Snitch, none elsewhere).
 - **Rule 6, memories.** The rule speaks of register bits: arrays are memories and are outside the half. `results/run.tsv` gives beside it how many of their words are not zero at the end.
   Some are low (SERV 4-6%, mor1kx 7-9%, and among the extra chips ZipCPU 2-5% and SCR1 0%): our inputs do not prove those memories.
 - **Rule 6, no rounding.** The half is checked on the exact numbers, for each of the three seeds. The table shows one decimal.
+- **Rule 5, instructions.** One of the control registers that the random instructions write is read-only (0xc00): that instruction is refused by the chip and it goes on. So "valid" is not true for a few of them.
 - **Rule 5, Snitch.** Its random program now gives the DMA whole jobs (plain copies, copies in two dimensions, matrices turned over) and waits for each one. Before, a job of random
   length blocked the DMA, and with it the memory of all the cores. In long runs the DMA core still stops waiting for a job; the other eight go on to the end.
 - **Rule 5, seeds.** Rocket and Gemmini have only clock and reset: seeds 1 and 3 are the same run. Their second program is not written yet.
@@ -57,3 +60,8 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
   They are now left out by their content, and both lists were measured again from the start with the same program: every top that nothing else uses is tried, not only the first one,
   submodules are fetched, and file names that could be read as commands are refused.
 - **What is large.** `names.tsv` keeps apart a design that is large but that we do not know if we can use.
+- **Medium by memory.** With the rule as written (all the cells, memories included) four of the 18 medium chips have less than 10,000 cells of logic alone:
+  AXI DMA 5,109, Ethernet MAC 7,716, PicoRV32 9,267, Hazard3 9,482. They stay medium, because the thresholds do not change after the measure.
+- **The comparison.** `campaign.py trace` writes every input, output and register of a run at each sample, and the memories at the end; `campaign.py compare` reads two such files and gives
+  the first tick where they differ and the signals. Different inputs, or ticks that do not match, are "not comparable", never "equal"; what only one side has is counted and named.
+  In step C1 our side has to write the same file.
