@@ -4,7 +4,8 @@ Richiesta di Mirco, 24/12/2026, 18:51: "Quindi possiamo usare questo chip che ha
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato, fatto qui il 24/12:** il chip intero nella stessa versione delle prove pubblicate (commit `9f20940d`) si scarica e Verilator 5.054 lo legge tutto (`lab/rtl-fpga/opentitan/prepare.sh`, rifatto due volte); il nostro traduttore lo carica e non accetta una sola istruzione; la traduzione intera qui si ferma per memoria (§2); quali test pubblicati sono programmi semplici, letto nei file di OpenTitan.
-- **NON verificato:** i programmi non sono ancora stati compilati né fatti girare; la nostra velocità su questo chip; quante FPGA servono davvero; quanto pesa il banco UVM di OpenTitan.
+- **Verificato dopo, O1a, 24/12 sera:** i due programmi girano interi in Verilator con PASS (`RISULTATI-O1a.md`).
+- **NON verificato:** la nostra velocità su questo chip; quante FPGA servono davvero; quanto pesa il banco UVM di OpenTitan.
 - **Letto solo con lo strumento che riassume le pagine:** le ore di VCS.
 
 ## 1. In breve
@@ -13,7 +14,7 @@ Richiesta di Mirco, 24/12/2026, 18:51: "Quindi possiamo usare questo chip che ha
 Quello che ci dà, gratis e prima di andare da un cliente:
 - un chip vero, intero, con le ore di VCS già scritte;
 - un confronto con Verilator misurato da noi sullo stesso chip;
-- un segnale presto: sui due programmi scelti (404 e 425 cicli al secondo in VCS) il 5× chiede un motore da almeno 3,5 kHz, scambio con il computer compreso, se il banco pesa il 20% e con i pacchetti (STIMATO). Se la stima di O3 sta sotto 2,1 kHz, il 5× su questi due programmi non c'è, qualunque sia il peso del banco. Fra 2,1 e 3,5 kHz dipende dal peso del banco, che non conosciamo. Sopra non è provato.
+- un segnale presto: sui due programmi scelti (404 e 425 cicli al secondo in VCS) il 5× chiede un motore da almeno 3,5 kHz, scambio con il computer compreso, se il banco pesa il 20% e con i pacchetti (STIMATO). Se la stima di O3 sta sotto 2,1 kHz, il 5× su questi due programmi non c'è, qualunque sia il peso del banco. Fra 2,1 e 3,5 kHz dipende dal peso del banco, che non conosciamo. Sopra non è provato. **Vale solo contro VCS:** Verilator gratis va già più forte di 3,5 kHz, e 5,5 volte Verilator su questo chip vuol dire almeno 94 kHz su un server recente (`RISULTATI-O1a.md`). O3 si legge contro tutti e due.
 
 ## 2. Che cosa manca al traduttore
 Il traduttore nuovo (`lab/rtl-fpga/traduttore-radice/front`, usato senza cambiarlo) carica il chip in 25-30 secondi e 4,6 GB, poi si ferma. Provando ogni processo da solo (`lab/rtl-fpga/opentitan/survey.py`):
@@ -60,7 +61,7 @@ Per avvicinarsi di più: far pesare anche da noi la copertura, e togliere il ban
 ## 7. Dove entra nella tabella di marcia
 | Passo | Quando | Costo | Prova che lo chiude |
 | --- | --- | --- | --- |
-| **O1a. Verilator:** i due programmi compilati e fatti girare, velocità misurata | **può partire subito** | 0 € | i due programmi finiscono con "PASS", con cicli e tempo scritti |
+| **O1a. Verilator:** i due programmi compilati e fatti girare, velocità misurata | **FATTO il 24/12** (`RISULTATI-O1a.md`) | 0 € | i due programmi finiscono con "PASS", con cicli e tempo scritti |
 | **O1b. Traduzione intera** fino in fondo, o fino a un motivo di arresto che non sia la memoria | dopo O1a, quando il thread del traduttore legge l'albero con meno memoria (oggi oltre 13 GiB) | 0 € | numero di operazioni, oppure l'elenco dei motivi con un circuito piccolo per ognuno |
 | **O2. Traduttore:** le forme che mancano, le memorie riempite da file e la lettura dell'esito | dopo che il traduttore è pulito (tappa 1) **e dopo il sì di Mirco alle memorie da file**. Le corregge il suo thread, non questo | 0 € | stesso chip, stesse immagini di ROM, flash e OTP: uguale a Verilator sui due programmi, fino a PASS |
 | **O3. Sulla carta:** cicli del motore, FPGA che servono, memorie | dopo O2 e dopo la tappa 3 (per il solo numero di operazioni basta O1b) | 0 € | una stima dei nostri cicli al secondo, con l'intervallo |
