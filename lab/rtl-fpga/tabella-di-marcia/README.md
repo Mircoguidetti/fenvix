@@ -1,0 +1,12 @@
+# Roadmap: calendar and clock for 5.5x
+
+Numbers behind `docs/rtl-fpga/tabella-di-marcia/TABELLA-DI-MARCIA.md`. All of them are estimates; nothing here is a new measurement.
+
+```
+python3 -I calendar.py > calendar.txt                 # calendar, way 1
+awk -F, -f calendar.awk works.csv                     # calendar, way 2: same starts and ends
+python3 -I clock55.py > clock55.txt                   # times Verilator and clock for 5.5x, way 1
+awk -f clock55.awk ../compilatore-v4/unfinished/part2/logs/batches-measure.txt > clock55-awk.txt   # way 2, new programs
+```
+
+`python3 -I uvm55.py > uvm55.txt` and `awk -f uvm55.awk`: speed seen by a customer with a UVM bench, two ways.
