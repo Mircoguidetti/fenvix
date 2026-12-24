@@ -1,4 +1,4 @@
-"""Writes the tables of docs/rtl-fpga/extra-translator-hunt/RISULTATI.md, between its two marks, from results.tsv, results-Os.tsv and sweep.tsv:  python3 -I report.py"""
+"""Writes the tables of docs/rtl-fpga/extra-translator-hunt/RISULTATI.md, between its two marks, from the .tsv files of this folder:  python3 -I report.py"""
 import os
 import re
 
@@ -10,7 +10,8 @@ TOPICS = {"signs_widths": "segni e larghezze", "partial_assign": "assegnamenti p
           "generate_params": "generate e parametri", "case_xz": "case con ? e z", "async_resets": "reset asincroni", "clocks": "più clock", "latches": "latch", "memories": "memorie",
           "initial_values": "valori iniziali", "interfaces_packages": "interfacce e package", "side_effects": "funzioni con effetti, ordine", "rare_forms": "forme rare (enum, primitive, porte)",
           "late_rewrites": "riscritture tarde di Verilator", "int_types": "elementi di memoria: spostamenti e confronti", "int_wide": "elementi di memoria in vettori larghi",
-          "int_overflow": "elementi di memoria: prodotti e somme"}
+          "int_overflow": "elementi di memoria: prodotti e somme", "long_loops": "cicli di più di 64 giri", "sensitivity": "liste di sensibilità e blocchi combinatori",
+          "late_constants": "costanti che si scoprono tardi"}
 
 
 def rows(name):
@@ -44,7 +45,9 @@ def sweep(name):
 
 def main():
     parts = ["### Con il giudice normale (`results.tsv`)", topics("results.tsv"), "### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)", topics("results-Os.tsv")]
-    if os.path.exists(os.path.join(HERE, "sweep.tsv")): parts += ["### Prova sistematica, coppie \"come si fa un valore, come si usa\" (`sweep.tsv`)", sweep("sweep.tsv")]
+    if os.path.exists(os.path.join(HERE, "results-hold.tsv")): parts += ["### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)", topics("results-hold.tsv")]
+    for name, what in (("sweep.tsv", "coppie \"come si fa un valore, come si usa\""), ("sweep-constants.tsv", "costanti che arrivano da un campo, una porta o un vettore")):
+        if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", sweep(name)]
     with open(DOC) as h: text = h.read()
     new, n = re.subn(r"(<!-- tables -->\n).*?(\n<!-- end -->)", lambda m: m[1] + "\n\n".join(parts) + m[2], text, flags=re.S)
     if n != 1: raise SystemExit("RISULTATI.md must have one <!-- tables --> and one <!-- end -->")

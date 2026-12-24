@@ -1,7 +1,7 @@
 """Runs the circuits of this folder through front/check.py and keeps the score of every topic.
 
-  python3 -I run.py [-j PROCESSES] [-w] [-Os] [TOPIC or TOPIC/CASE]...      all the topics if none is given; -w writes results.tsv
--Os compiles the C++ of Verilator as a customer does (results-Os.tsv), where front/check.py uses -O0
+  python3 -I run.py [-j PROCESSES] [-w] [-Os or -hold] [TOPIC or TOPIC/CASE]...      all the topics if none is given; -w writes results.tsv
+-Os and -hold use a copy of the judge with a change, see other_judge; their tables are results-Os.tsv and results-hold.tsv
 A topic is a file cases/TOPIC.sv with many small circuits. Each one starts with a line
   //@ TOP RESET CLOCK          the last three arguments of check.py, for instance: //@ mul_signed - clk=2
 and goes on up to the next one. Every circuit is given to check.py in a file of its own, OUT/TOPIC/TOP.sv (OUT: $HUNT_OUT or /tmp/translator-hunt)."""
@@ -24,19 +24,21 @@ OUTCOMES = [("unwarned", r"DUE RISPOSTE SENZA AVVISO:"), ("two answers", r"VERIL
 SILENT = {"different", "unwarned"}
 
 
-def faster(level):
-    """a copy of the judge that compiles the C++ of Verilator with g++ `level` in place of -O0. A customer gets -Os, and there g++ may use that a sum of `int` never overflows"""
+def other_judge(kind):
+    """a copy of the judge with a change: -Os compiles the C++ of Verilator with g++ -Os, as a customer does, in place of -O0 (there g++ may use that an `int` never overflows);
+    -hold keeps the old value of an input 7 times out of 10, where the judge changes nearly all of them at every tick and hides a block that has not seen one of them change"""
+    old, new = {"-Os": ('"-fcoroutines", "-O0"', '"-fcoroutines", "-Os"'), "-hold": ("d[n] = chosen_value(r, w, ref.aims.get(n)) if", "d[n] = (ref.now[n] if k and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n))) if")}[kind]
     global FRONT
-    top = os.path.join(OUT, "judge" + level); shutil.rmtree(top, ignore_errors=True); old = os.path.normpath(os.path.join(FRONT, "..", ".."))   # a tree of links to the folders that front/ reads
+    top = os.path.join(OUT, "judge" + kind); shutil.rmtree(top, ignore_errors=True); root = os.path.normpath(os.path.join(FRONT, "..", ".."))   # a tree of links to the folders that front/ reads
     for folder, copied in (("", "traduttore-radice"), ("traduttore-radice", "front")):
         os.makedirs(os.path.join(top, folder))
-        for name in os.listdir(os.path.join(old, folder)):
-            if name != copied: os.symlink(os.path.join(old, folder, name), os.path.join(top, folder, name))
+        for name in os.listdir(os.path.join(root, folder)):
+            if name != copied: os.symlink(os.path.join(root, folder, name), os.path.join(top, folder, name))
     copy = os.path.join(top, "traduttore-radice", "front"); shutil.copytree(FRONT, copy, ignore=shutil.ignore_patterns("__pycache__"))
     path = os.path.join(copy, "bench.py")
     with open(path) as h: text = h.read()
-    if text.count('"-fcoroutines", "-O0"') != 1: raise SystemExit("bench.py has changed: where are its FLAGS?")
-    with open(path, "w") as h: h.write(text.replace('"-fcoroutines", "-O0"', f'"-fcoroutines", "{level}"'))
+    if text.count(old) != 1: raise SystemExit(f"bench.py has changed: it must have once: {old}")
+    with open(path, "w") as h: h.write(text.replace(old, new))
     FRONT = copy
 
 
@@ -71,12 +73,12 @@ def judge(case):
 
 
 def main(a):
-    jobs, write, level, wanted = 4, False, "", []
+    jobs, write, kind, wanted = 4, False, "", []
     while a:
         x = a.pop(0)
         if x == "-j": jobs = int(a.pop(0))
         elif x == "-w": write = True
-        elif x.startswith("-O"): level = x; faster(x)
+        elif x in ("-Os", "-hold"): kind = x; other_judge(x)
         else: wanted.append(x)
     todo, done = cases(set(wanted)), []
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
@@ -88,7 +90,7 @@ def main(a):
     for t in [*topics, "all"]:
         rows = [r[5] for r in done if t in ("all", r[0])]; print("\t".join([t, str(len(rows)), *(str(rows.count(k)) for k in kinds)]))
     if write:
-        path = os.path.join(HERE, f"results{level}.tsv"); old = {}
+        path = os.path.join(HERE, f"results{kind}.tsv"); old = {}
         if os.path.exists(path):
             with open(path) as h: old = {tuple(l.split("\t")[:2]): l for l in h.read().split("\n")[1:] if l}
         texts = {(t, p): mark(f) for t, p, _, _, f in cases(set())}   # a circuit that has changed after its verdict leaves the table

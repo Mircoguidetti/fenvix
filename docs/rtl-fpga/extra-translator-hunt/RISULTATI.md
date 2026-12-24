@@ -1,33 +1,55 @@
 # Caccia agli errori silenziosi del traduttore: risultati
 
-**Il traduttore ha errori silenziosi? Sì, quattro, e vengono tutti dalla stessa radice.**
-In tutti e quattro il valore giusto è il nostro: sbaglia Verilator 5.054. L'errore del traduttore è non avvisare che il cliente vedrà un altro numero.
+**Il traduttore ha errori silenziosi? Sì, otto, con cinque radici diverse.**
+In tutti e otto il valore giusto è il nostro: sbaglia Verilator 5.054. L'errore del traduttore è non avvisare che il cliente, con il suo Verilator, vedrà un altro numero.
+Errori nel modo in cui il traduttore legge il Verilog: nessuno trovato.
 
 Lavoro in corso. Traduttore provato: commit `1502b58d`.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato (MISURATO il 24/12/2026): i circuiti di `lab/rtl-fpga/extra-translator-hunt/cases/`, uno per volta con `front/check.py`. L'esito di ognuno sta in `results.tsv`.
-- Verificato: gli stessi circuiti con il C++ compilato come lo compila un cliente (`-Os`), in `results-Os.tsv`. Il giudice normale compila con `-O0`.
-- Verificato: ognuno dei quattro errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
-- In parte: la prova sistematica (`sweep.py`), con le larghezze scritte in `sweep.tsv`.
-- NON verificato: gli errori di lettura del Verilog che Verilator fa prima del passo `active`. Il traduttore parte dall'albero di Verilator, quindi sbaglierebbe uguale e il giudice non li vede.
+- Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
+- Verificato: ognuno degli otto errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
+- In parte: le prove sistematiche (`sweep.py`), con le larghezze scritte in `sweep.tsv` e `sweep-constants.tsv`.
+- NON verificato: gli errori di lettura del Verilog che Verilator fa prima del passo `active`. Il traduttore parte dall'albero di Verilator, quindi sbaglierebbe uguale e il giudice non li vede. Un esempio c'è: `@(posedge clk iff e or posedge clk iff f)`, scritto con lo stesso nome del clock, perde una condizione anche da noi (circuito `sn_iff_two`, provato con un banco separato: 0 e 1 invece di 2 e 3).
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
-- La causa dentro Verilator viene dalla lettura del codice e dal C++ prodotto. Verilator non è stato corretto e ricompilato.
+- Le cause dentro Verilator vengono dalla lettura del codice e dal C++ prodotto. Verilator non è stato corretto e ricompilato.
 
 ## Errori, dal più grave
 
 | N. | Che cosa succede | File in `findings/` | Noi | Verilator | Chi ha ragione |
 |---|---|---|---|---|---|
-| 1 | Scrivo una differenza di 32 bit in un campo di un registro largo: Verilator mette a 1 anche i bit del campo vicino | `int_into_wide.sv` | `78633074b797…` | `78633074ffff…` | Noi |
-| 2 | Moltiplico due elementi di memoria da 16 bit e confronto: con la compilazione del cliente il confronto è sbagliato. Il nostro giudice scrive `0 differenze` | `int_multiply.sv` | `1` | `0` | Noi |
-| 3 | Metto una differenza di elementi di memoria in un filo, una variabile, una funzione o una porta, poi la sposto a destra o la confronto | `int_wire_shift.sv` | `0x0ffffff1` | `0xfffffff1` | Noi |
-| 4 | Come il 3, ma in una sola espressione, con una scelta `c ? a - b : 0` spostata a destra | `int_mux_shift.sv` | `0x0ffffff6` | `0xfffffff6` | Noi |
+| 1 | Un registro letto e scritto con `<=` dentro un ciclo di più di 64 giri: ogni giro legge il valore del giro prima, non quello di prima del clock | `loop_nonblocking.sv` | `0x63` | `0x9a3` | Noi |
+| 2 | Due blocchi combinatori scrivono ognuno la sua parte dello stesso vettore, e uno legge la parte dell'altro: l'uscita resta ferma al valore vecchio | `comb_two_blocks.sv` | `0x7b` | `0x00` | Noi |
+| 3 | Una differenza di 32 bit scritta in un campo di un registro largo mette a 1 anche i bit del campo vicino | `int_into_wide.sv` | `78633074b797…` | `78633074ffff…` | Noi |
+| 4 | Il prodotto di due elementi di memoria da 16 bit confrontato con una costante. Il nostro giudice scrive `0 differenze` | `int_multiply.sv` | `1` | `0` | Noi |
+| 5 | Una differenza di elementi di memoria messa in un filo, una variabile, una funzione o una porta, poi spostata a destra o confrontata | `int_wire_shift.sv` | `0x0ffffff1` | `0xfffffff1` | Noi |
+| 6 | Come il 5, in una sola espressione, con una scelta `c ? a - b : 0` spostata a destra | `int_mux_shift.sv` | `0x0ffffff6` | `0xfffffff6` | Noi |
+| 7 | 2 elevato a un esponente, su 64 bit, quando il 2 arriva da un campo di una struct: il conto è fatto su 32 bit | `late_power_of_two.sv` | `0x400000000000000` | `0x4000000` | Noi |
+| 8 | Un clock con due nomi e due condizioni `iff`: una delle due viene persa | `iff_two_names.sv` | `8` | `7` | Noi |
 
 Comando, da `lab/rtl-fpga/traduttore-radice/front`, con NOME uguale al nome del file:
 `python3 -I check.py ../../extra-translator-hunt/findings/NOME.sv NOME - clk=2`
 
-### La radice comune
+Tutti danno `DUE RISPOSTE SENZA AVVISO`, tranne il 4, che dà `0 differenze`.
+
+### Errore 1: il ciclo lungo
+
+- Esempio a mano: `q` vale 0 e sono accesi i bit 1 e 2 di `x`. L'ultima scrittura vince, quindi `q` deve valere 2. Verilator dà 3, cioè 1 più 2.
+- Con 64 giri è giusto, con 65 è sbagliato: fino a 64 Verilator scrive i giri uno dopo l'altro, oltre lascia il ciclo.
+- Causa in Verilator: `src/V3LifePost.cpp`, righe 199-218. Toglie la copia che tiene il valore vecchio guardando solo l'ordine delle righe, e non pensa che un ciclo torna indietro.
+- Causa nel traduttore: nessun avviso su un registro letto e scritto con `<=` in un ciclo rimasto ciclo. Il riferimento principale del giudice usa `-fno-life-post` (`front/tree.py`, riga 11), quindi solo il confronto con il modello del cliente lo vede.
+- È il più grave perché è codice comune e il risultato è del tutto diverso.
+
+### Errore 2: l'uscita ferma
+
+- Esempio a mano: cambia solo `hi`. `y` è sempre uguale a `hi`, quindi deve cambiare. In Verilator resta al valore vecchio finché non cambia un altro ingresso.
+- Causa in Verilator: `src/V3OrderGraphBuilder.cpp`, righe 245-257. Se un blocco ha già scritto una parte di `x`, la lettura di un'altra parte di `x` non conta come ingresso del blocco. Il commento nel codice la chiama "Dangerous assumption".
+- Si vede quando Verilator non riesce a dividere il vettore in pezzi, per esempio perché c'è un ciclo lungo.
+- Il giudice normale lo vede poco (5 differenze), perché a ogni passo cambia quasi tutti gli ingressi insieme (`front/bench.py`, funzione `given`, riga 377). Con `-hold` lo stesso circuito, `sn_two_blocks_star`, ne dà 108.
+
+### Errori 3, 4, 5 e 6: una radice comune
 
 Gli elementi di una memoria da 8 o 16 bit, in C++, diventano `int`, cioè un numero con il segno. Lo standard Verilog qui vuole numeri senza segno.
 Verilator aggiunge la conversione giusta per le variabili semplici (`src/V3Cast.cpp`, righe 216-226), ma non per gli elementi di un vettore (riga 220 e righe 85 e 123-125).
@@ -35,28 +57,26 @@ Lo stesso succede con le differenze fra due confronti, come `32'(a < b) - 32'(b 
 
 Il traduttore conosce già questo difetto, ma lo cerca solo in due posti: uno spostamento a destra e un confronto, quando tutto sta in una sola espressione (`front/execute.py`, `is_int` a riga 511, usata alle righe 172 e 182).
 
-### Errore 1: il campo vicino sporcato
+- **Errore 3.** 210 differenze. Con `m[0]=0` e `m[1]=1` la differenza è `0xffffffff` e deve finire solo nei bit da 16 a 47. Verilator mette a 1 anche i bit da 48 a 63. Per scrivere un valore a cavallo di due parole Verilator lo sposta a destra da solo (`src/V3Expand.cpp`, riga 298): nel sorgente non c'è nessuno spostamento, quindi il traduttore non ha niente da riconoscere.
+- **Errore 4.** Con le opzioni normali di Verilator `65535 * 65535 >= 0x80000000` dà 0. Lo standard dà 1, perché il prodotto è `0xfffe0001`. Il prodotto supera il massimo di un `int`: il C++ non definisce questo caso, e il compilatore dà per scontato che non succeda. Il giudice non lo vede perché compila con `-O0` (`front/bench.py`, riga 72), mentre un cliente riceve `-Os`. Come rifarlo: `python3 -I run.py -Os int_overflow` in `lab/rtl-fpga/extra-translator-hunt`.
+- **Errore 5.** 147 differenze. Con `m[0]=0` e `m[1]=240` la differenza è `0xffffff10`, e spostata di 4 dà `0x0ffffff1`. `is_int` si ferma quando trova una variabile, ma Verilator più tardi sostituisce la variabile con la sua espressione.
+- **Errore 6.** 92 differenze. Verilator porta lo spostamento dentro i due rami della scelta (`src/V3DfgPeephole.cpp`, riga 2991). `is_int` guarda i rami prima di questa modifica e trova una costante, che non è `int`.
 
-- Esito: `DUE RISPOSTE SENZA AVVISO`, 210 differenze.
-- Conto a mano: `m[0]=0`, `m[1]=1`, la differenza è `0xffffffff` e deve finire solo nei bit da 16 a 47 di `q`. Verilator mette a 1 anche i bit da 48 a 63.
-- Causa: per scrivere un valore a cavallo di due parole, Verilator lo sposta a destra da solo (`src/V3Expand.cpp`, riga 298). Nel sorgente Verilog non c'è nessuno spostamento, quindi il traduttore non ha niente da riconoscere.
-- È il più grave perché rovina un dato che non c'entra con il calcolo.
+### Errore 7: la potenza di 2
 
-### Errore 2: il giudice non lo vede
+- 134 differenze. `2 ** 40` su 64 bit dà `0x100` invece di `0x10000000000`: sbagliano tutti gli esponenti da 32 a 63.
+- Causa in Verilator: `src/V3Const.cpp`, righe 2260-2268. Trasforma `2 ** e` in `1 << e`, ma quell'1 è un numero di 32 bit.
+- Causa nel traduttore: conosce già questo caso quando vede `1 << e` (`front/execute.py`, riga 181). Qui la trasformazione avviene dopo, quindi vede ancora una potenza e non avvisa.
 
-- `check.py` scrive `0 differenze`. Con le opzioni normali di Verilator, `65535 * 65535 >= 0x80000000` dà 0. Lo standard dà 1, perché il prodotto è `0xfffe0001`.
-- Causa: il prodotto supera il massimo di un `int`. Per il C++ questo caso non è definito, e il compilatore dà per scontato che non succeda.
-- Causa nel giudice: `front/bench.py`, riga 72, compila con `-O0`. Un cliente riceve `-Os`.
-- Come rifarlo: `python3 -I run.py -Os int_overflow` in `lab/rtl-fpga/extra-translator-hunt`.
+### Errore 8: due condizioni sullo stesso clock
 
-### Errori 3 e 4
-
-- Errore 3, 147 differenze. Con `m[0]=0` e `m[1]=240` la differenza è `0xffffff10`, e spostata di 4 dà `0x0ffffff1`. `is_int` si ferma quando trova una variabile, ma Verilator più tardi sostituisce la variabile con la sua espressione.
-- Errore 4, 92 differenze. Verilator porta lo spostamento dentro i due rami della scelta (`src/V3DfgPeephole.cpp`, riga 2991). `is_int` guarda i rami prima di questa modifica e trova una costante, che non è `int`.
+- 290 differenze. Con `e=0` e `f=1` il registro deve cambiare, e Verilator lo tiene fermo.
+- Causa in Verilator: `src/V3Const.cpp`, righe 3649-3661. Toglie i fronti doppi confrontando solo il clock, senza guardare la condizione `iff`.
+- Causa nel traduttore: legge l'albero quando i due nomi sono ancora diversi, e non avvisa.
 
 ## Tabella per argomento
 
-Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovato, quindi lì i "diversi" sono tanti ma la radice è una sola.
+Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovato, quindi lì i "diversi" sono tanti ma la radice è una sola. Lo stesso vale per i cicli lunghi e per le liste di sensibilità.
 
 <!-- tables -->
 ### Con il giudice normale (`results.tsv`)
@@ -82,7 +102,10 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | elementi di memoria: spostamenti e confronti | 107 | 77 | 26 | 4 | 0 | 0 | 0 | 0 |
 | elementi di memoria in vettori larghi | 22 | 17 | 5 | 0 | 0 | 0 | 0 | 0 |
 | elementi di memoria: prodotti e somme | 18 | 16 | 2 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 533 | 465 | 38 | 8 | 17 | 1 | 3 | 1 |
+| cicli di più di 64 giri | 19 | 13 | 5 | 1 | 0 | 0 | 0 | 0 |
+| liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
+| costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
+| **totale** | 649 | 538 | 58 | 9 | 19 | 21 | 3 | 1 |
 
 ### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)
 
@@ -107,13 +130,53 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | elementi di memoria: spostamenti e confronti | 107 | 77 | 26 | 4 | 0 | 0 | 0 | 0 |
 | elementi di memoria in vettori larghi | 22 | 17 | 5 | 0 | 0 | 0 | 0 | 0 |
 | elementi di memoria: prodotti e somme | 18 | 13 | 5 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 533 | 462 | 41 | 8 | 17 | 1 | 3 | 1 |
+| cicli di più di 64 giri | 19 | 13 | 5 | 1 | 0 | 0 | 0 | 0 |
+| liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
+| costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
+| **totale** | 649 | 535 | 61 | 9 | 19 | 21 | 3 | 1 |
+
+### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)
+
+| argomento | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| segni e larghezze | 28 | 23 | 5 | 0 | 0 | 0 | 0 | 0 |
+| assegnamenti parziali | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
+| struct e union | 11 | 8 | 0 | 0 | 2 | 1 | 0 | 0 |
+| array a più dimensioni | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
+| funzioni e task | 23 | 18 | 0 | 0 | 3 | 0 | 2 | 0 |
+| generate e parametri | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| case con ? e z | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reset asincroni | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| più clock | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch | 18 | 16 | 0 | 0 | 2 | 0 | 0 | 0 |
+| memorie | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
+| valori iniziali | 18 | 16 | 0 | 1 | 1 | 0 | 0 | 0 |
+| interfacce e package | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| funzioni con effetti, ordine | 30 | 29 | 0 | 0 | 0 | 0 | 1 | 0 |
+| forme rare (enum, primitive, porte) | 47 | 42 | 0 | 1 | 4 | 0 | 0 | 0 |
+| riscritture tarde di Verilator | 54 | 46 | 0 | 2 | 5 | 0 | 0 | 1 |
+| elementi di memoria: spostamenti e confronti | 107 | 78 | 26 | 3 | 0 | 0 | 0 | 0 |
+| elementi di memoria in vettori larghi | 22 | 17 | 5 | 0 | 0 | 0 | 0 | 0 |
+| elementi di memoria: prodotti e somme | 18 | 16 | 2 | 0 | 0 | 0 | 0 | 0 |
+| cicli di più di 64 giri | 19 | 13 | 5 | 1 | 0 | 0 | 0 | 0 |
+| liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
+| costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
+| **totale** | 649 | 539 | 58 | 8 | 19 | 21 | 3 | 1 |
 
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
 | larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|
 | 32 bit | 14400 | 14328 | 72 | 0 | 0 | 0 | 0 | 0 |
+| 33 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 64 bit | 14400 | 14400 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 28800 | 28728 | 72 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 44640 | 44568 | 72 | 0 | 0 | 0 | 0 | 0 |
+
+### Prova sistematica, costanti che arrivano da un campo, una porta o un vettore (`sweep-constants.tsv`)
+
+| larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| 40 bit | 4080 | 3900 | 0 | 0 | 0 | 180 | 0 | 0 |
+| 64 bit | 4080 | 3820 | 8 | 0 | 0 | 252 | 0 | 0 |
+| **totale** | 8160 | 7720 | 8 | 0 | 0 | 432 | 0 | 0 |
 <!-- end -->

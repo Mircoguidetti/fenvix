@@ -1,8 +1,8 @@
 """Every pair (how a value is made, how it is used), for every way the value can travel between the two and for many widths, through front/check.py.
 
-  python3 -I sweep.py [-j PROCESSES] [-c CARRIER,...] [-w WIDTH,...] [-s SECONDS] [-o TABLE]
+  python3 -I sweep.py [-j PROCESSES] [-c CARRIER,...] [-w WIDTH,...] [-k] [-s SECONDS] [-o TABLE]
 Nothing here is random: a circuit holds PACK pairs, all with different makers (equal ones would be merged by Verilator). When a circuit is not plainly equal its pairs are tried
-again one by one, and only those verdicts are printed. The circuits are written in OUT/sweep (OUT: $HUNT_OUT or /tmp/translator-hunt). -s stops after so many seconds.
+again one by one, and only those verdicts are printed. The circuits are written in OUT/sweep (OUT: $HUNT_OUT or /tmp/translator-hunt). -k takes CONSTANT and AGAINST: constants that only the last passes of Verilator can see, because they travel in a field or an element. -s stops after so many seconds.
 -o keeps in TABLE how many pairs had each outcome, for every carrier and width that was tried to the end."""
 import argparse
 import concurrent.futures
@@ -32,6 +32,18 @@ USE = {   # width of the result, expression; x: the value, y: the same with sign
     "is_zero": ("1", "!x"), "div": ("W", "b == 0 ? W'(0) : x / b"), "mod": ("W", "b == 0 ? W'(0) : x % b"), "sdiv": ("W", "a == 0 || &a ? W'(0) : y / $signed(a)"), "ones": ("32", "$countones(x)"),
     "div8": ("W", "(W > 4) ? x / W'(8 % (1 << (W > 4 ? 4 : 1)) + (W > 4 ? 0 : 1)) : x"), "amount": ("W", "a << (x & W'(1))"), "bits_and": ("1", "x[0] & x[W-1] & x[H]"), "bits_or": ("1", "~x[0] | ~x[W-1]"),
     "bits_xor": ("1", "x[W-1] ^ x[H] ^ x[0]"), "shr_low": ("H", "H'(x >> H)"), "not": ("W", "~x"), "reverse": ("W", "{<<{x}}")}
+CONSTANT = {"K_zero": "W'(0)", "K_one": "W'(1)", "K_two": "W'(2)", "K_three": "W'(3)", "K_eight": "W'(8)", "K_top": "W'(1) << (W-1)", "K_all": "~W'(0)", "K_all_but_one": "~W'(1)", "K_low_half": "~W'(0) >> H",
+            "K_high_half": "~W'(0) << H", "K_middle": "W'(6) << (H-1)", "K_last": "W'(W-1)", "K_wide": "W'(W)", "K_minus_eight": "-W'(8)", "K_same": "W'(5)", "K_bit_h": "W'(1) << H"}
+AGAINST = {   # the other operand is an expression that Verilator can take apart: a choice, a concatenation, a piece of a value, a sum
+    "power": ("W", "x ** s"), "power_wide": ("2*W", "(2*W)'(x) ** s"), "spower": ("W", "y ** s"), "exponent": ("W", "b ** x"), "mul": ("W", "a * x"), "mul_sum": ("W", "(a + b) * x"), "smul": ("2*W", "$signed(a) * y"),
+    "div": ("W", "x == 0 ? a : a / x"), "mod": ("W", "x == 0 ? a : a % x"), "sdiv": ("W", "x == 0 || &x ? b : $signed(a) / y"), "smod": ("W", "x == 0 || &x ? b : $signed(a) % y"),
+    "shr": ("W", "(c ? a : b) >> x"), "shr_cat": ("2*W", "{a, b} >> x"), "shr_sel": ("W", "W'({a, b} >> 1) >> x"), "shr_shr": ("W", "(a >> s) >> x"), "shr_and": ("W", "(a & b) >> x"),
+    "shl": ("W", "(c ? a : b) << x"), "shl_cat": ("2*W", "{a, b} << x"), "shl_shl": ("W", "(a << s) << x"), "shl_or": ("W", "(a | b) << x"), "sra": ("W", "$signed(a) >>> x"), "shifted": ("W", "x >> s"), "shifted_l": ("W", "x << s"),
+    "shifted_s": ("W", "y >>> s"), "amount": ("W", "a >> (x + s)"), "and": ("W", "(a | b) & x"), "and_cat": ("W", "{a[H-1:0], b[W-1:H]} & x"), "or": ("W", "(a & b) | x"), "or_cat": ("W", "{a[H-1:0], b[W-1:H]} | x"),
+    "xor": ("W", "(c ? a : b) ^ x"), "add": ("W+1", "(W+1)'(a) + (W+1)'(x)"), "sub": ("W", "x - (a - b)"), "less": ("1", "{a[H-1:0], b[W-1:H]} < x"), "sless": ("1", "$signed(a) < y"), "gte": ("1", "x >= (a | b)"),
+    "sgte": ("1", "y >= $signed(b)"), "less_ext": ("1", "W'(a[H-1:0]) < x"), "equal": ("1", "{a[H-1:0], b[W-1:H]} == x"), "equal_ext": ("1", "W'(a[H-1:0]) == x"), "equal_sext": ("1", "W'($signed(a[H-1:0])) == x"),
+    "equal_mux": ("1", "(c ? x : b) == x"), "differs": ("1", "(a & x) != x"), "masked_any": ("1", "|(a & x)"), "masked_all": ("1", "&(a | x)"), "masked_odd": ("1", "^(a & x)"), "choose": ("W", "c ? x : (d ? a : x)"),
+    "choose_bits": ("W", "(a & x) | (b & ~x)"), "join": ("2*W", "{x, a} + {b, x}"), "piece": ("W", "{x[H-1:0], a[W-1:H]} ^ {b[H-1:0], x[W-1:H]}"), "sext": ("2*W", "(2*W)'(y) ^ (2*W)'($signed(a))"), "minus": ("W", "-(a & x)")}
 CARRY = {   # @: number of the pair, O: width of its result, MAKE and USE: the two expressions
     "wire": "  wire [W-1:0] x@ = MAKE; wire signed [W-1:0] y@ = x@;\n  assign q@ = USE;\n",
     "comb_local": "  always_comb begin automatic logic [W-1:0] x@; automatic logic signed [W-1:0] y@; x@ = MAKE; y@ = x@; q@ = USE; end\n",
@@ -41,11 +53,12 @@ CARRY = {   # @: number of the pair, O: width of its result, MAKE and USE: the t
     "function_edge": "  function automatic [O-1:0] f@(input [W-1:0] x@); logic signed [W-1:0] y@; y@ = x@; return USE; endfunction\n  always_ff @(posedge clk) if (c | d) q@ <= f@(MAKE);\n",
     "element": "  logic [W-1:0] x@ [0:1]; wire signed [W-1:0] y@ = x@[1];\n  always_comb begin x@[0] = '0; x@[1] = MAKE; end\n  assign q@ = USE;\n",
     "field": "  struct packed {logic k; logic [W-1:0] v; logic [2:0] z;} x@; wire signed [W-1:0] y@ = x@.v;\n  always_comb begin x@ = '0; x@.v = MAKE; end\n  assign q@ = USE;\n",
+    "bus": "  wire [W+4:0] x@ = {s[0], 1'b1, MAKE, d, c}; wire [W-1:0] v@ = x@[W+1:2]; wire signed [W-1:0] y@ = v@;\n  assign q@ = USE;\n",
     "register": "  logic [W-1:0] x@; wire signed [W-1:0] y@ = x@;\n  always_ff @(posedge clk) x@ <= MAKE;\n  assign q@ = USE;\n",
     "port": "  logic [W-1:0] t@; assign t@ = MAKE;\n  use_@ u@(.x(t@), .*, .q(q@));\n"}
 
 
-NAME = {"element": "x@[1]", "field": "x@.v"}   # how the use reads the value, where it is not x@
+NAME = {"element": "x@[1]", "field": "x@.v", "bus": "v@"}   # how the use reads the value, where it is not x@
 
 
 def fill(text, names):
@@ -59,20 +72,21 @@ def circuit(top, carrier, w, pairs):
     common = f"input clk, input [{w - 1}:0] a, b, input c, d, input [{max(1, w.bit_length() - 1) - 1}:0] s"
     ports, body, below = [], [], []
     for k, (m, u) in enumerate(pairs):
-        wide, use = USE[u]; o = eval(wide, {"W": w, "H": w // 2}); ports.append(f"output logic [{o - 1}:0] q{k}")
+        wide, use = (USE if m in MAKE else AGAINST)[u]; o = eval(wide, {"W": w, "H": w // 2}); ports.append(f"output logic [{o - 1}:0] q{k}")
         if carrier == "port": below.append(f"module use_{k}({common}, input [{w - 1}:0] x, output [{o - 1}:0] q);\n  wire signed [{w - 1}:0] y = x;\n  assign q = {fill(use, sizes)};\nendmodule\n")
         text = re.sub(r"@(?!\(posedge)", str(k), CARRY[carrier])
-        text = fill(text, {"MAKE": MAKE[m], "USE": fill(use, {"x": NAME.get(carrier, "x@").replace("@", str(k)), "y": f"y{k}"}), "O": str(o)}); body.append(fill(text, sizes))
+        text = fill(text, {"MAKE": (MAKE.get(m) or CONSTANT[m]), "USE": fill(use, {"x": NAME.get(carrier, "x@").replace("@", str(k)), "y": f"y{k}"}), "O": str(o)}); body.append(fill(text, sizes))
     return "".join(below) + f"module {top}({common}, input we, input [1:0] i, " + ", ".join(ports) + ");\n" + f"  logic [{w - 1}:0] m [0:3], ra; logic [7:0] e [0:3];\n" \
         + "  always_ff @(posedge clk) begin ra <= b; if (we) begin m[i] <= a; e[i] <= 8'(b); end end\n" + "".join(body) + "endmodule\n"
 
 
-def packs(carrier, w):
+def packs(constants):
     """[pairs]: every (maker, use) once, and never the same maker twice in a circuit"""
-    makers, uses = list(MAKE), list(USE)
-    for shift in range(len(uses)):
-        pairs = [(m, uses[(k + shift) % len(uses)]) for k, m in enumerate(makers)]
-        for k in range(0, len(pairs), PACK): yield pairs[k:k + PACK]
+    for makers, uses in ((list(MAKE), list(USE)), (list(CONSTANT), list(AGAINST))):
+        if (makers[0] in MAKE) == constants: continue
+        for shift in range(len(uses)):
+            pairs = [(m, uses[(k + shift) % len(uses)]) for k, m in enumerate(makers)]
+            for k in range(0, len(pairs), PACK): yield pairs[k:k + PACK]
 
 
 def check(name, text):
@@ -93,9 +107,9 @@ def job(carrier, w, number, pairs, end):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("-j", type=int, default=4); ap.add_argument("-c", default=",".join(CARRY)); ap.add_argument("-w", default=",".join(map(str, WIDTHS))); ap.add_argument("-s", type=float, default=1e9)
-    ap.add_argument("-o"); o = ap.parse_args(); end = time.time() + o.s; score, full, cut, missed = {}, {}, set(), 0
+    ap.add_argument("-o"); ap.add_argument("-k", action="store_true"); o = ap.parse_args(); end = time.time() + o.s; score, full, cut, missed = {}, {}, set(), 0
     with concurrent.futures.ThreadPoolExecutor(o.j) as pool:
-        jobs = {pool.submit(job, c, w, k, pairs, end): (c, w) for w in map(int, o.w.split(",")) for c in o.c.split(",") for k, pairs in enumerate(packs(c, w))}
+        jobs = {pool.submit(job, c, w, k, pairs, end): (c, w) for w in map(int, o.w.split(",")) for c in o.c.split(",") for k, pairs in enumerate(packs(o.k))}
         for f in concurrent.futures.as_completed(jobs):
             c, w = jobs[f]
             if f.result() is None: missed += 1; cut.add((c, w)); continue

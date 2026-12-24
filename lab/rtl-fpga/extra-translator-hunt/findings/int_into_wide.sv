@@ -1,4 +1,4 @@
-// Silent error 2. A 32-bit difference of two small memory elements replaces one field of a
+// Silent error 3. A 32-bit difference of two small memory elements replaces one field of a
 // packet of 96 bits. The 32 bits are right, but Verilator also sets to 1 the bits of the
 // field next to them.
 module int_into_wide(input logic clk, input logic i, input logic [7:0] a, input logic [95:0] in, output logic [95:0] q);
