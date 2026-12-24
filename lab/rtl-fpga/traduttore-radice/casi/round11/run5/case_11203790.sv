@@ -1,0 +1,20 @@
+module case_11203790(input clk, input [2:0] en, input [1:0] ad, input [3:0] d, output logic [2:0] c0, output logic [2:0] c1, output logic [2:0] c2, output logic [2:0] c3, output [3:0] y);
+ localparam logic [2:0] t0 [2] = '{3'd5, 3'd5}; logic [2:0] a0 [2]; initial for (int i=0; i<2; i++) a0[i] = t0[i] + 1;
+ logic [1:0] p0;
+ always @(posedge clk) p0 <= p0 + 1;
+ localparam logic [2:0] a1 [2] = '{3'd0, 3'd5};
+ logic [1:0] p1 = 1;
+ always @(posedge clk) p1 <= d[1:0];
+ logic w0; always_comb w0 = ^a0[ad[0]];
+ wire w1 = !(a0[p0[0]] > 1);
+ wire w2 = (p0[0] ^ (a1[0] == 5));
+ logic [2:0] k0 = 7; assign c0 = k0;
+ always @(p0[0]) k0 <= k0 + 3;
+ logic [2:0] k1; assign c1 = k1;
+ always @(w1) k1 <= k1 + 1;
+ logic [2:0] k2 = 3; assign c2 = k2;
+ always @(posedge p0[0]) k2 <= k2 + d;
+ logic [2:0] k3; assign c3 = k3;
+ always @(p1[1] or posedge w2) k3 <= k3 + d;
+ assign y = {w2, w1, w2, w0};
+endmodule

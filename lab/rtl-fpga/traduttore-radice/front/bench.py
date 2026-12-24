@@ -334,8 +334,9 @@ class Side:
     def changing(self, saved, inputs, found, r):
         """{where: bits that change with the extra inputs}, for the differences found at a tick that starts from `saved`; it leaves the state as it was"""
         first, out = None, {where: 0 for _, _, where, _, _ in found}
+        some = lambda w: random_value(r, w) if r.random() < .6 else 1 << r.randrange(w) if r.random() < .8 else 0   # noqa: E731   one bit alone: 1 << 40 is 1 << 8 in the C++ of an x86
         for _ in range(SAMPLES if self.junk else 0):
-            values = self.step({**inputs, **{n: random_value(r, w) for n, w in self.junk}}); now = {w: values[w] if kind == "output" else self.value(*w) for kind, _, w, _, _ in found}
+            values = self.step({**inputs, **{n: some(w) for n, w in self.junk}}); now = {w: values[w] if kind == "output" else self.value(*w) for kind, _, w, _, _ in found}
             if self.v2: self.load(saved)
             first = first or now
             for w, x in now.items(): out[w] |= (x or 0) ^ (first[w] or 0)

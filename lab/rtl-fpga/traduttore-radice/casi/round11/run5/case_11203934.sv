@@ -1,0 +1,25 @@
+module case_11203934(input clk, input [2:0] en, input [1:0] ad, input [3:0] d, output logic [2:0] c0, output logic [2:0] c1, output logic [2:0] c2, output logic [2:0] c3, output [3:0] y);
+ localparam logic [2:0] t0 [2] = '{3'd3, 3'd5}; logic [2:0] a0 [2] = t0;
+ logic [1:0] p0 = 1;
+ always @(posedge clk) p0 <= ad;
+ localparam logic [1:0] t1 [2] = '{2'd2, 2'd0}; logic [1:0] a1 [2] = t1;
+ always @(posedge clk) if (en[1]) a1[ad[0]] <= d;
+ logic [1:0] p1;
+ always @(posedge clk) p1 <= ad;
+ localparam logic [3:0] t2 [4] = '{4'd14, 4'd2, 4'd7, 4'd14}; logic [3:0] a2 [4] = t2;
+ always @(posedge clk) if (en[2]) a2[ad[1:0]] <= d;
+ logic [1:0] p2 = 1; initial p2 = 0;
+ always @(posedge clk) p2 <= ad;
+ logic w0; always_comb w0 = ^a0[1];
+ wire w1 = (^a1[ad[0]] & p2[0]);
+ logic w2; always_comb w2 = p2[0];
+ logic [2:0] k0; assign c0 = k0;
+ always @(posedge w0 or negedge w2) if (!w2) k0 <= 4; else k0 <= k0 + 1;
+ logic [2:0] k1 = 4; assign c1 = k1;
+ always @(posedge w2) k1 <= k1 + 3;
+ logic [2:0] k2; assign c2 = k2;
+ always @(negedge p0[0]) k2 <= k2 + d;
+ logic [2:0] k3 = 1; assign c3 = k3;
+ always @(posedge w1) k3 <= k3 + 3;
+ assign y = {w2, w1, w0, w1};
+endmodule

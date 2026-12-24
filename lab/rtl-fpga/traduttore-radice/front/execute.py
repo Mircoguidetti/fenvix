@@ -11,6 +11,7 @@ COMPARE = {"EQ": "eq", "NEQ": "ne", "EQCASE": "eq", "NEQCASE": "ne", "GT": "ugt"
 SHIFT = {"SHIFTL": "shl", "SHIFTR": "shru", "SHIFTRS": "shrs", "SHIFTLOVR": "shl", "SHIFTROVR": "shru", "SHIFTRSOVR": "shrs"}
 SILENT = {"COMMENT", "DISPLAY", "FINISH", "STOP", "FFLUSH", "DUMPCTL", "FCLOSE", "COVERINC", "COVERTOGGLE", "SYSIGNORE", "STMTPRAGMA", "PRAGMA", "TYPEDEF", "VAR", "PRINTTIMESCALE", "TIMEFORMAT", "MONITOROFF", "STACKTRACET"}   # they never write a variable
 MAX_STEPS = 400_000
+MAX_OPEN = 1024     # rounds of a loop that may stop at any of them, because its condition is not a constant
 MAX_DEPTH = 100     # functions inside functions
 MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
@@ -354,8 +355,10 @@ class Runner:
         if t == "JUMPGO": self.exits[self.label(n["blockp"])].append(st); return None
         if t == "LOOP":
             def rounds():
-                s = st
-                while s is not None: s = self.block(n["stmtsp"], s)
+                s, count, end = st, 0, self.exits[self.label(n["addr"])]
+                while s is not None:
+                    s = self.block(n["stmtsp"], s); count += 1
+                    if count > MAX_OPEN and len(end) > MAX_OPEN: raise Stop(f"{place(n)}: a loop whose number of rounds is not constant")
             self.loops = getattr(self, "loops", []) + [self.label(n["addr"])]
             r = self.leave(self.loops[-1], st.path, rounds); self.loops = self.loops[:-1]
             return r

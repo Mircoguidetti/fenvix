@@ -1,0 +1,20 @@
+module case_11200923(input clk, input [2:0] en, input [1:0] ad, input [3:0] d, output logic [2:0] c0, output logic [2:0] c1, output logic [2:0] c2, output [3:0] y);
+ localparam logic [0:0] a0 [4] = '{1'd1, 1'd1, 1'd0, 1'd1};
+ logic [1:0] p0; initial p0 = 3;
+ always @(posedge clk) p0 <= p0 + 1;
+ logic [3:0] a1 [4] = '{4'd6, 4'd13, 4'd4, 4'd2};
+ always @(posedge clk) if (en[1]) a1[ad[1:0]] <= d;
+ logic [1:0] p1;
+ always @(posedge clk) p1 <= ad;
+ wire w0 = !p1[0];
+ wire w1 = !a1[ad][1];
+ wire w2 = (a1[ad][1] | ~(a0[p0][0]));
+ logic l0 = 1; always_latch if (w0) l0 = a1[ad][1];
+ logic [2:0] k0 = 3; assign c0 = k0;
+ always @(p1[0]) k0 <= k0 + 3;
+ logic [2:0] k1; assign c1 = k1;
+ always @(posedge w1 or negedge w1) k1 <= k1 + 1;
+ logic [2:0] k2; assign c2 = k2;
+ always @(l0) k2 <= k2 + 1;
+ assign y = {l0, l0, w2, w2};
+endmodule

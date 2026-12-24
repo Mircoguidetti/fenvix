@@ -1,0 +1,261 @@
+CASE 10005499 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 8: output o: ours 0x7f4000004021, Verilator 0x7f4000004000 (74 in all) | 2.7s
+CASE 10005697 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 43: output o: ours 0xf79038, Verilator 0xff9038 (64 in all) | 4.8s
+CASE 10006023 expressions | different: DIFFERENZA tick 18: register case_10006023.q4: ours 0x3, Verilator 0x7 (1 in all; NOTE line 9: a value of 32 bits that may be shifted left by 32 or more; 60 values that the C++ of Verilator does not define, or gets wrong (Runner.junk)) | 2.3s
+CASE 10016488 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 13: output p: ours 0x12, Verilator 0x10 (84 in all) | 3.1s
+CASE 10020367 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 2: output o: ours 0x28820a0e, Verilator 0x28820a00 (124 in all) | 2.8s
+CASE 10021087 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 137: output o: ours 0x189a0ff, Verilator 0x105a0ff (35 in all) | 4.0s
+CASE 10024696 order | unwarned: DIFFERENZA tick 4: output p: ours 0x40, Verilator 0x46 (16 in all) | 1.3s
+CASE 10027270 order | unwarned: DIFFERENZA tick 20: output p: ours 0xe, Verilator 0x2 / DIFFERENZA tick 54: output o: ours 0x12005036, Verilator 0x12005005 (20 in all) | 1.5s
+CASE 10100158 order | unwarned: DIFFERENZA tick 1: output p: ours 0x3d, Verilator 0x5 / DIFFERENZA tick 11: output o: ours 0x418c88c0, Verilator 0x588c88c0 (37 in all) | 1.0s
+CASE 10100453 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x3f8fa8c0, Verilator 0x3f8fa8e3 (67 in all) | 2.3s
+CASE 10100766 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 134: output o: ours 0x316f12bf, Verilator 0x326f12bf (16 in all) | 2.6s
+CASE 10101192 order | unwarned: DIFFERENZA tick 26: output o: ours 0xb82f, Verilator 0xb83e (71 in all) | 1.3s
+CASE 10101548 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x3940, Verilator 0x3a00 (178 in all) | 3.4s
+CASE 10101862 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 22: output p: ours 0x12, Verilator 0x1e (55 in all) | 3.0s
+CASE 10102078 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 14: output p: ours 0x20, Verilator 0x2c (32 in all) | 2.1s
+CASE 10102119 order | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 6: output p: ours 0x16, Verilator 0x10 (29 in all) | 2.3s
+CASE 10102747 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output p: ours 0x7e0, Verilator 0x7e8 (298 in all) | 2.7s
+CASE 10102790 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0x26585000, Verilator 0x26f05000 / DIFFERENZA tick 3: output p: ours 0x1d, Verilator 0x1b (413 in all) | 2.9s
+CASE 10102867 order | unwarned: DIFFERENZA tick 91: output o: ours 0x2a02083f, Verilator 0x2a020abf (9 in all) | 1.2s
+CASE 10102953 order | unwarned: DIFFERENZA tick 83: output o: ours 0x140707a, Verilator 0x240707a (3 in all) | 1.5s
+CASE 10103168 order | unwarned: DIFFERENZA tick 5: output o: ours 0x7e0003b, Verilator 0x700003b (55 in all) | 2.1s
+CASE 10103642 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 2: output o: ours 0x28380, Verilator 0x283a6 / DIFFERENZA tick 2: output p: ours 0x38, Verilator 0x39 (407 in all) | 2.7s
+CASE 10103753 order | unwarned: DIFFERENZA tick 47: output o: ours 0xb000fff, Verilator 0xbe00fff (8 in all) | 1.6s
+CASE 10104610 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 7: output o: ours 0x900a00000, Verilator 0xa00a00000 (32 in all) | 4.4s
+CASE 10105061 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 14: output p: ours 0x46, Verilator 0x5e (32 in all) | 2.3s
+CASE 10105201 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x2082503d, Verilator 0x2082583d (151 in all) | 3.3s
+CASE 10105733 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 87: output o: ours 0xfcf030, Verilator 0xfff030 (35 in all) | 2.2s
+CASE 10106844 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 31: output o: ours 0xfc7ab2540, Verilator 0xfc7ab0540 (61 in all) | 3.5s
+CASE 10106992 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 67: output o: ours 0xffaaa100, Verilator 0xffaaa300 (12 in all) | 4.4s
+CASE 10107053 order | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 27: output o: ours 0x3201e000, Verilator 0x3a01e000 (70 in all) | 2.6s
+CASE 10107601 order | unwarned: DIFFERENZA tick 21: output p: ours 0x1e, Verilator 0x12 (33 in all) | 1.7s
+CASE 10107878 order | unwarned: DIFFERENZA tick 91: output o_v6[2]: ours 0x16, Verilator 0x0 / DIFFERENZA tick 139: output o: ours 0x10067eba, Verilator 0x1006703a / DIFFERENZA tick 139: output o_v6[0]: ours 0x3a, Verilator 0x0 / DIFFERENZA tick 19: output o_v6[1]: ours 0x2f, Verilator 0x0 / DIFFERE
+CASE 10108017 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 2: output p: ours 0x26, Verilator 0x3e (14 in all) | 3.5s
+CASE 10108501 order | unwarned: DIFFERENZA tick 125: output o: ours 0x140000, Verilator 0x140040 (16 in all) | 1.4s
+CASE 10108645 order | unwarned: DIFFERENZA tick 6: output p: ours 0xe, Verilator 0x8 / DIFFERENZA tick 7: output o: ours 0xa80eea, Verilator 0xa80fea (81 in all) | 1.0s
+CASE 10108937 order | unwarned: DIFFERENZA tick 36: output p: ours 0x27, Verilator 0x21 / DIFFERENZA tick 135: output o: ours 0xf7d1fd, Verilator 0xf7d1ff (27 in all) | 1.3s
+CASE 10109630 order | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 4: output o: ours 0x3f140000, Verilator 0x3f140e80 (242 in all) | 2.0s
+CASE 10203327 chain | unwarned: DIFFERENZA tick 115: output o: ours 0x1faaf5408041ff5d07d34000003e0009fffffffe448200, Verilator 0x1faab5408041ff5d07d34000003e0009fffffffe448200 (1 in all) | 2.3s
+CASE 10203507 chain | unwarned: DIFFERENZA tick 56: output o: ours 0x44017a41459aba11c1, Verilator 0x44017a414583ba11c1 (16 in all) | 1.4s
+CASE 10203745 chain | unwarned: [clk=2@0,clk2=6@1,rst_n=10@3] DIFFERENZA tick 135: output o: ours 0xf10fc68000fff037f82a780601c300, Verilator 0xf10fc68000fff013f821780601c300 (4 in all) | 6.1s
+CASE 10205393 chain | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 147: output o: ours 0xfffffff87ff8080001000000005ffe02007fff00000000000000004000000000000000005ffffff230fe02000024bfeaafea0004c00, Verilator 0xfffffff87ff8080001000000005ffe02007fff00000000000000004000000000000000005ffffff230fe02000
+CASE 10206530 chain | unwarned: DIFFERENZA tick 18: output o: ours 0xdf40000000bffffff8207ff061eaa1966ff, Verilator 0xdf40000000bffffff8207ff060eaa1966ff (10 in all) | 3.8s
+CASE 10207995 chain | unwarned: [clk=2@0,clk2=2@0,rst_n=2@0] DIFFERENZA tick 30: output o: ours 0x2d2001554031c03293f026aaeca80532a800059049410e0912, Verilator 0x2d2001554001c00003f036aaecaaa532a800059049410e0912 (235 in all) | 6.9s
+CASE 10208456 chain | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 20: output o: ours 0x1c7d8713790605e8174, Verilator 0x1c7d870d790605e8174 (87 in all) | 3.3s
+CASE 10208519 chain | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 36: output o: ours 0x4804af92ef3bfffec01525550b57f8fffe02, Verilator 0x4804af92ef3bfffec01525550b7ff8fffe02 (5 in all) | 4.5s
+CASE 10209369 chain | unwarned: DIFFERENZA tick 21: output o: ours 0x1d000000000020000005d000000000000000000e800000000010000002e800000000007257f155c9801100, Verilator 0x1d000000000020000005d000000000000000000e800000000010000002e80000000000724ff155c9801100 (43 in all) | 1.6s
+CASE 10300027 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 25: output o: ours 0xbfe5efffd81f, Verilator 0xbfe5effef81f (46 in all) | 2.8s
+CASE 10300191 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 101: output o: ours 0x49203f144bc4, Verilator 0x49203f144fc4 (4 in all) | 3.8s
+CASE 10300487 corners | unwarned: DIFFERENZA tick 21: output p: ours 0x3, Verilator 0x0 / DIFFERENZA tick 51: output o: ours 0xb8201d, Verilator 0xb8200c (33 in all) | 1.1s
+CASE 10301020 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 31: output o: ours 0x10aa0430a0, Verilator 0x1aaa0430a0 (57 in all) | 3.5s
+CASE 10302158 corners | unwarned: DIFFERENZA tick 65: output o: ours 0x1ffc303f, Verilator 0x1ffd303f (28 in all) | 1.1s
+CASE 10302216 corners | unwarned: [clk=2@0,clk2=2@0,clk3=2@0] DIFFERENZA tick 3: output o: ours 0x21c9140, Verilator 0x21c9145 (57 in all) | 2.5s
+CASE 10302469 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 6: output p: ours 0x1d, Verilator 0x13 / DIFFERENZA tick 14: output o: ours 0x21871e6, Verilator 0x22471e6 (106 in all) | 2.9s
+CASE 10302753 corners | unwarned: DIFFERENZA tick 1: output p: ours 0x1, Verilator 0xd (163 in all) | 1.9s
+CASE 10302933 corners | unwarned: [clk=2@0,clk2=2@0,clk3=2@0,rst_n=2@0] DIFFERENZA tick 15: output o: ours 0xf6e0c0010, Verilator 0xf7e0c0010 (15 in all) | 2.9s
+CASE 10303289 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 7: output p: ours 0x44, Verilator 0x5f / DIFFERENZA tick 23: output o: ours 0x3e340740, Verilator 0x3efc0740 (102 in all) | 3.0s
+CASE 10303366 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 31: output p: ours 0xa, Verilator 0xb (25 in all) | 2.8s
+CASE 10303747 corners | unwarned: [clk=2@0,clk2=2@0,rst_n=2@0] DIFFERENZA tick 35: output o: ours 0x21000f80005, Verilator 0x21f00f80005 / DIFFERENZA tick 123: output o_v8[0]: ours 0x22, Verilator 0x1 / DIFFERENZA tick 123: output o_v8[2]: ours 0x0, Verilator 0x22 (56 in all) | 2.8s
+CASE 10303926 corners | unwarned: DIFFERENZA tick 23: output p: ours 0x73, Verilator 0x40 (26 in all) | 1.5s
+CASE 10303958 corners | unwarned: [clk=2@0,clk2=2@0,clk3=2@0] DIFFERENZA tick 15: output o: ours 0x2abeae80, Verilator 0x2aaaae80 / DIFFERENZA tick 15: output p: ours 0x3, Verilator 0x2 (150 in all) | 2.6s
+CASE 10304130 corners | unwarned: DIFFERENZA tick 22: output p: ours 0xbf, Verilator 0x8f / DIFFERENZA tick 35: output o: ours 0x14020bcf, Verilator 0x14009bcf (34 in all) | 1.9s
+CASE 10304714 corners | different: [clk=2@0,clk3=2@0] DIFFERENZA tick 1: register case_10304714.q8: ours 0x33, Verilator 0x32 (74 in all) | 3.4s
+CASE 10304904 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0xd40d40dc0, Verilator 0xd40d75dc0 (292 in all) | 2.6s
+CASE 10304982 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 2: output p: ours 0x7, Verilator 0x4 (22 in all) | 3.5s
+CASE 10305766 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 28: output o: ours 0x2600698c, Verilator 0x2600630c (32 in all) | 2.4s
+CASE 10305799 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 21: output o: ours 0x2240005, Verilator 0xe240005 (30 in all) | 2.3s
+CASE 10305836 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 4: output p: ours 0x16, Verilator 0x10 / DIFFERENZA tick 5: output o: ours 0x22245000, Verilator 0x25245000 (151 in all) | 4.2s
+CASE 10306070 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 4: output o: ours 0x1f92303a03f, Verilator 0x1f923e3a03f (287 in all) | 2.6s
+CASE 10306730 corners | unwarned: [clk=2@0,clk2=6@1,clk3=10@3] DIFFERENZA tick 77: output o: ours 0x1f01003f422, Verilator 0x1f03603f422 (20 in all) | 2.8s
+CASE 10306900 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 49: output o: ours 0x10f063037665, Verilator 0x10f063137665 (8 in all) | 3.0s
+CASE 10306964 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x507fa85005, Verilator 0x507fa85145 (130 in all) | 2.6s
+CASE 10307047 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 44: output o: ours 0x3f189d80d85, Verilator 0x3f189d85d85 (24 in all) | 2.3s
+CASE 10307371 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 111: output o: ours 0x2ebc5, Verilator 0x2e9c5 (12 in all) | 3.9s
+CASE 10307835 corners | unwarned: [clk=2@0,clk2=6@1,clk3=10@3] DIFFERENZA tick 12: output p: ours 0x4, Verilator 0x7 (33 in all) | 3.4s
+CASE 10307840 corners | unwarned: DIFFERENZA tick 19: output o: ours 0x198ab9006, Verilator 0x198aa7018 / DIFFERENZA tick 19: output p: ours 0x24, Verilator 0x27 (135 in all) | 2.0s
+CASE 10307988 corners | unwarned: DIFFERENZA tick 23: output p: ours 0x4, Verilator 0x7 / DIFFERENZA tick 5: output o: ours 0xcc0800028, Verilator 0xcc080002e (39 in all) | 1.4s
+CASE 10308522 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 29: output o: ours 0x100102a, Verilator 0x10017aa (28 in all) | 2.4s
+CASE 10308709 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 15: output o: ours 0x24f8500f008, Verilator 0x25f8500f008 (168 in all) | 2.2s
+CASE 10308914 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 123: output o: ours 0xf32400001e, Verilator 0xf02400001e (14 in all) | 4.7s
+CASE 10309616 corners | unwarned: [clk=2@0,clk2=2@0,clk3=2@0] DIFFERENZA tick 27: output o: ours 0x2d005f8516a, Verilator 0x3d005f8516a (14 in all) | 5.0s
+CASE 10309695 corners | unwarned: [clk=2@0,clk2=2@0,clk3=2@0,rst_n=2@0] DIFFERENZA tick 19: output o: ours 0x3173fc5d85, Verilator 0xf173fc5d85 (8 in all) | 4.0s
+CASE 10309889 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 2: output p: ours 0x6, Verilator 0x7 (148 in all) | 3.4s
+CASE 10310733 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 8: output o: ours 0x88e149085a89880, Verilator 0x88e149085aaa880 (74 in all) | 2.2s
+CASE 10311353 corners | unwarned: [clk=2@0,clk2=2@0,clk3=2@0] DIFFERENZA tick 3: output o: ours 0xf425ea, Verilator 0xf405ea (244 in all) | 2.8s
+CASE 10312894 corners | unwarned: DIFFERENZA tick 24: output p: ours 0x20, Verilator 0x26 / DIFFERENZA tick 25: output o: ours 0xb1102a, Verilator 0xb0002a (44 in all) | 1.0s
+CASE 10313015 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 67: output o: ours 0x7e306a7e2163, Verilator 0x7e302a7e2163 (38 in all) | 2.3s
+CASE 10313061 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 27: output o: ours 0xa8002afe0, Verilator 0xa8002afff (26 in all) | 2.3s
+CASE 10313074 corners | unwarned: DIFFERENZA tick 17: output p: ours 0x9, Verilator 0xf / DIFFERENZA tick 91: output o: ours 0x3f03e, Verilator 0x3f000 (54 in all) | 1.8s
+CASE 10313526 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 111: output o: ours 0x3bfc0e00, Verilator 0x33fc0e00 (12 in all) | 3.6s
+CASE 10313567 corners | unwarned: [clk=2@0,clk2=2@0,rst_n=2@0] DIFFERENZA tick 13: output o: ours 0x3f87ffc5, Verilator 0x2387ffc5 (124 in all) | 2.9s
+CASE 10314120 corners | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 6: output p: ours 0x3a, Verilator 0x22 (24 in all) | 2.7s
+CASE 10314636 corners | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 51: output o: ours 0x3f33f96f06a, Verilator 0x3f33f96c06a (14 in all) | 3.6s
+CASE 10314714 corners | unwarned: DIFFERENZA tick 23: output p: ours 0x72, Verilator 0x4a / DIFFERENZA tick 33: output o: ours 0x1a44821a, Verilator 0x1144821a (116 in all) | 1.3s
+CASE 10314866 corners | unwarned: [clk=2@0,clk2=4@0,clk3=6@0,rst_n=10@1] DIFFERENZA tick 91: output o: ours 0x2d0212800352bf, Verilator 0x2d0212800152bf (12 in all) | 4.1s
+CASE 10315389 corners | unwarned: [clk=2@0,clk2=2@0,clk3=2@0] DIFFERENZA tick 29: output o: ours 0x3fc7f061, Verilator 0x3ff7f061 (131 in all) | 2.8s
+CASE 10315657 corners | unwarned: [clk=2@0,clk2=6@1,rst_n=10@3] DIFFERENZA tick 6: output p: ours 0x10, Verilator 0x16 (29 in all) | 4.0s
+CASE 10400063 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 14: output o: ours 0xf, Verilator 0x8 (90 in all) | 2.3s
+CASE 10400098 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0x2 (278 in all) | 3.4s
+CASE 10400175 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 2: output o: ours 0xd, Verilator 0x0 (176 in all) | 2.4s
+CASE 10400418 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xa (274 in all) | 3.3s
+CASE 10400437 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xa (292 in all) | 2.1s
+CASE 10400515 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 2: output o: ours 0xd, Verilator 0x0 (190 in all) | 2.0s
+CASE 10400640 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x0, Verilator 0xd (284 in all) | 3.2s
+CASE 10400642 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0xd, Verilator 0x4 (265 in all) | 3.2s
+CASE 10400772 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xe (276 in all) | 2.3s
+CASE 10400852 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 2: output o: ours 0xd, Verilator 0x0 (58 in all) | 2.4s
+CASE 10400933 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output p: ours 0x62, Verilator 0x22 (37 in all) | 2.3s
+CASE 10400934 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output p: ours 0x62, Verilator 0x22 (53 in all) | 2.8s
+CASE 10401094 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xe (289 in all) | 2.4s
+CASE 10401111 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xe (274 in all) | 2.0s
+CASE 10401191 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 2: output o: ours 0xd, Verilator 0x0 (50 in all) | 2.1s
+CASE 10403577 moments | unwarned: DIFFERENZA tick 1: output o: ours 0x0, Verilator 0xc (252 in all) | 1.4s
+CASE 10403578 moments | unwarned: DIFFERENZA tick 1: output o: ours 0x0, Verilator 0x4 (282 in all) | 1.3s
+CASE 10403581 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x7, Verilator 0x0 (274 in all) | 2.3s
+CASE 10403582 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x0, Verilator 0xd (290 in all) | 2.1s
+CASE 10403597 moments | unwarned: DIFFERENZA tick 1: output o: ours 0xb, Verilator 0xd (102 in all) | 1.1s
+CASE 10403598 moments | unwarned: DIFFERENZA tick 1: output o: ours 0xb, Verilator 0xd (153 in all) | 0.9s
+CASE 10403601 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 25: output o: ours 0x1, Verilator 0xf (108 in all) | 3.5s
+CASE 10403602 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x7, Verilator 0x5 (74 in all) | 3.8s
+CASE 10403637 moments | unwarned: DIFFERENZA tick 15: output p: ours 0x53, Verilator 0x13 (26 in all) | 1.1s
+CASE 10403638 moments | unwarned: DIFFERENZA tick 1: output p: ours 0x7a, Verilator 0x3a (43 in all) | 1.2s
+CASE 10403641 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output p: ours 0x23, Verilator 0x63 (37 in all) | 2.9s
+CASE 10403642 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output p: ours 0x3b, Verilator 0x7b (34 in all) | 2.8s
+CASE 10403647 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 21: output o: ours 0x1, Verilator 0x0 (18 in all) | 2.9s
+CASE 10403648 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 45: output o: ours 0x1, Verilator 0x0 (10 in all) | 3.8s
+CASE 10403651 moments | unwarned: [clk=2@0,clk2=2@0,rst_n=2@0] DIFFERENZA tick 9: output o: ours 0x1, Verilator 0x0 (25 in all) | 2.6s
+CASE 10403652 moments | unwarned: [clk=2@0,clk2=2@0,rst_n=2@0] DIFFERENZA tick 9: output o: ours 0x1, Verilator 0x0 (14 in all) | 2.9s
+CASE 10403664 moments | unwarned: DIFFERENZA tick 1: output o: ours 0x2, Verilator 0x0 (52 in all) | 1.7s
+CASE 10403665 moments | unwarned: DIFFERENZA tick 6: output o: ours 0x0, Verilator 0x1 (146 in all) | 1.6s
+CASE 10403668 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 9: output o: ours 0xf, Verilator 0x7 (95 in all) | 2.8s
+CASE 10403669 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 7: output o: ours 0xc, Verilator 0x0 (90 in all) | 2.4s
+CASE 10403674 moments | unwarned: DIFFERENZA tick 15: output o: ours 0x1, Verilator 0xb (54 in all) | 1.3s
+CASE 10403675 moments | unwarned: DIFFERENZA tick 3: output o: ours 0xb, Verilator 0x8 (137 in all) | 1.2s
+CASE 10403678 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 13: output o: ours 0xf, Verilator 0x0 (64 in all) | 2.0s
+CASE 10403679 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 5: output o: ours 0x0, Verilator 0xd (42 in all) | 2.9s
+CASE 10403921 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x0, Verilator 0xb (231 in all) | 3.0s
+CASE 10404130 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 4: output o: ours 0xa, Verilator 0x9 (78 in all) | 3.4s
+CASE 10404131 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x9, Verilator 0x0 (79 in all) | 2.0s
+CASE 10404147 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xe (252 in all) | 2.0s
+CASE 10404244 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 4: output o: ours 0x9, Verilator 0xa (76 in all) | 2.4s
+CASE 10404264 moments | unwarned: DIFFERENZA tick 27: output o: ours 0x0, Verilator 0x7 (178 in all) | 1.3s
+CASE 10404323 moments | unwarned: DIFFERENZA tick 27: output p: ours 0x42, Verilator 0x2 (22 in all) | 1.2s
+CASE 10404351 moments | unwarned: DIFFERENZA tick 33: output o: ours 0x0, Verilator 0x9 (70 in all) | 1.3s
+CASE 10404360 moments | unwarned: DIFFERENZA tick 27: output o: ours 0x2, Verilator 0x7 (35 in all) | 1.3s
+CASE 10404361 moments | unwarned: DIFFERENZA tick 25: output o: ours 0x4, Verilator 0xe (46 in all) | 1.3s
+CASE 10404582 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 2: output o: ours 0x9, Verilator 0x0 (85 in all) | 2.4s
+CASE 10404808 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 2: output o: ours 0xd, Verilator 0x0 (53 in all) | 2.6s
+CASE 10406402 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x11, Verilator 0x10 / DIFFERENZA tick 3: output o: ours 0xe, Verilator 0x5 (169 in all) | 1.7s
+CASE 10406416 moments | unwarned: DIFFERENZA tick 36: output p: ours 0x8, Verilator 0x9 / DIFFERENZA tick 37: output o: ours 0xc, Verilator 0x0 (250 in all) | 1.6s
+CASE 10406417 moments | unwarned: DIFFERENZA tick 36: output p: ours 0x8, Verilator 0x9 / DIFFERENZA tick 37: output o: ours 0xc, Verilator 0x0 (250 in all) | 1.6s
+CASE 10406455 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x51, Verilator 0x50 / DIFFERENZA tick 134: output o: ours 0xb, Verilator 0xa (9 in all) | 1.0s
+CASE 10406463 moments | unwarned: DIFFERENZA tick 8: output p: ours 0xb, Verilator 0xa / DIFFERENZA tick 11: output o: ours 0x5, Verilator 0x4 (39 in all) | 1.3s
+CASE 10407083 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 26: output o: ours 0x9, Verilator 0x6 (229 in all) | 1.2s
+CASE 10407085 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 15: output p: ours 0x3, Verilator 0x2 / DIFFERENZA tick 38: output o: ours 0x1, Verilator 0x2 (122 in all) | 2.4s
+CASE 10407090 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x6, Verilator 0x7 / DIFFERENZA tick 43: output o: ours 0x1, Verilator 0x3 (124 in all) | 1.7s
+CASE 10407092 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x6, Verilator 0x7 / DIFFERENZA tick 26: output o: ours 0xf, Verilator 0xa (241 in all) | 1.3s
+CASE 10407130 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 43: output o: ours 0xf, Verilator 0xe (37 in all) | 1.3s
+CASE 10407131 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 43: output o: ours 0xf, Verilator 0xe (37 in all) | 1.2s
+CASE 10407136 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 65: output o: ours 0x3, Verilator 0x2 (33 in all) | 1.8s
+CASE 10407143 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 28: output o: ours 0x3, Verilator 0x2 (56 in all) | 1.0s
+CASE 10407146 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 69: output o: ours 0x3, Verilator 0x2 (27 in all) | 1.3s
+CASE 10407152 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 15: output p: ours 0x3, Verilator 0x2 / DIFFERENZA tick 46: output o: ours 0x1, Verilator 0x2 (17 in all) | 4.0s
+CASE 10407167 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 43: output o: ours 0xd, Verilator 0x7 (23 in all) | 1.4s
+CASE 10407170 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 / DIFFERENZA tick 30: output o: ours 0x8, Verilator 0x0 (40 in all) | 1.8s
+CASE 10407171 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 15: output p: ours 0x3, Verilator 0x2 / DIFFERENZA tick 39: output o: ours 0x3, Verilator 0xe (13 in all) | 2.5s
+CASE 10407173 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 (17 in all) | 1.1s
+CASE 10407176 moments | unwarned: DIFFERENZA tick 25: output p: ours 0x7, Verilator 0x6 (17 in all) | 1.3s
+CASE 10407772 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1c, Verilator 0x1d / DIFFERENZA tick 3: output o: ours 0xb, Verilator 0x9 (275 in all) | 1.5s
+CASE 10407779 moments | unwarned: DIFFERENZA tick 8: output p: ours 0xb, Verilator 0xa / DIFFERENZA tick 9: output o: ours 0x5, Verilator 0xe (118 in all) | 1.1s
+CASE 10407810 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x49, Verilator 0x48 / DIFFERENZA tick 3: output o: ours 0x5, Verilator 0x4 (60 in all) | 1.7s
+CASE 10407813 moments | unwarned: DIFFERENZA tick 8: output p: ours 0x4b, Verilator 0x4a / DIFFERENZA tick 9: output o: ours 0x5, Verilator 0x4 (61 in all) | 1.1s
+CASE 10407816 moments | unwarned: DIFFERENZA tick 8: output p: ours 0x4d, Verilator 0x4c / DIFFERENZA tick 9: output o: ours 0x7, Verilator 0x6 (67 in all) | 1.7s
+CASE 10407824 moments | unwarned: DIFFERENZA tick 8: output p: ours 0xd, Verilator 0xc / DIFFERENZA tick 11: output o: ours 0x7, Verilator 0x6 (52 in all) | 1.8s
+CASE 10407834 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 32: output p: ours 0x13, Verilator 0x12 (20 in all) | 2.9s
+CASE 10407835 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 24: output p: ours 0x1d, Verilator 0x1c (20 in all) | 2.7s
+CASE 10407836 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 32: output p: ours 0x3, Verilator 0x2 (20 in all) | 3.7s
+CASE 10407849 moments | unwarned: DIFFERENZA tick 8: output p: ours 0x9, Verilator 0x8 / DIFFERENZA tick 13: output o: ours 0xc, Verilator 0xf (52 in all) | 1.3s
+CASE 10407853 moments | unwarned: DIFFERENZA tick 8: output p: ours 0xb, Verilator 0xa / DIFFERENZA tick 48: output o: ours 0x0, Verilator 0x1 (46 in all) | 1.1s
+CASE 10408085 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 10: output o: ours 0xf, Verilator 0x0 (19 in all) | 2.2s
+CASE 10408086 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 10: output o: ours 0xf, Verilator 0x0 (19 in all) | 2.4s
+CASE 10408198 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 10: output o: ours 0xf, Verilator 0x0 (11 in all) | 2.3s
+CASE 10408331 moments | unwarned: DIFFERENZA tick 31: output o: ours 0xe, Verilator 0x3 (263 in all) | 1.2s
+CASE 10408392 moments | unwarned: DIFFERENZA tick 31: output p: ours 0x57, Verilator 0x17 (12 in all) | 1.4s
+CASE 10408418 moments | unwarned: DIFFERENZA tick 9: output o: ours 0x2, Verilator 0xa (39 in all) | 1.8s
+CASE 10408419 moments | unwarned: DIFFERENZA tick 9: output o: ours 0x2, Verilator 0xa (39 in all) | 1.1s
+CASE 10408429 moments | unwarned: DIFFERENZA tick 31: output o: ours 0x9, Verilator 0x6 (12 in all) | 1.1s
+CASE 10408443 moments | unwarned: DIFFERENZA tick 56: output p: ours 0x3, Verilator 0x2 / DIFFERENZA tick 57: output o: ours 0x5, Verilator 0x4 (179 in all) | 1.3s
+CASE 10408450 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 11: output p: ours 0x0, Verilator 0x1 / DIFFERENZA tick 38: output o: ours 0x4, Verilator 0x0 (130 in all) | 3.8s
+CASE 10408487 moments | unwarned: DIFFERENZA tick 56: output p: ours 0x43, Verilator 0x42 / DIFFERENZA tick 57: output o: ours 0x1, Verilator 0x0 (37 in all) | 1.0s
+CASE 10408490 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 11: output p: ours 0x1, Verilator 0x0 / DIFFERENZA tick 78: output o: ours 0xb, Verilator 0xa (56 in all) | 2.6s
+CASE 10408491 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 11: output p: ours 0x1, Verilator 0x0 / DIFFERENZA tick 78: output o: ours 0xb, Verilator 0xa (56 in all) | 2.6s
+CASE 10408495 moments | unwarned: DIFFERENZA tick 56: output p: ours 0x43, Verilator 0x42 / DIFFERENZA tick 57: output o: ours 0x1, Verilator 0x0 (39 in all) | 1.5s
+CASE 10408496 moments | unwarned: DIFFERENZA tick 56: output p: ours 0x3, Verilator 0x2 / DIFFERENZA tick 58: output o: ours 0x1, Verilator 0x0 (31 in all) | 1.7s
+CASE 10408503 moments | unwarned: DIFFERENZA tick 56: output p: ours 0x43, Verilator 0x42 / DIFFERENZA tick 59: output o: ours 0x1, Verilator 0x0 (38 in all) | 1.0s
+CASE 10408506 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 11: output p: ours 0x1, Verilator 0x0 / DIFFERENZA tick 51: output o: ours 0x1, Verilator 0x0 (20 in all) | 2.8s
+CASE 10408508 moments | unwarned: [clk=2@0,rst_n=6@1] DIFFERENZA tick 11: output p: ours 0x1, Verilator 0x0 / DIFFERENZA tick 14: output o: ours 0x1, Verilator 0x0 (29 in all) | 3.5s
+CASE 10408525 moments | unwarned: DIFFERENZA tick 56: output p: ours 0x3, Verilator 0x2 / DIFFERENZA tick 134: output o: ours 0x6, Verilator 0xd (32 in all) | 1.1s
+CASE 10408554 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xe (275 in all) | 2.4s
+CASE 10408650 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 2: output o: ours 0xd, Verilator 0x0 (22 in all) | 2.4s
+CASE 10410480 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1c, Verilator 0x1d / DIFFERENZA tick 3: output o: ours 0xb, Verilator 0x9 (288 in all) | 1.7s
+CASE 10410484 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1c, Verilator 0x1d / DIFFERENZA tick 3: output o: ours 0xb, Verilator 0x9 (288 in all) | 1.2s
+CASE 10410485 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1c, Verilator 0x1d / DIFFERENZA tick 3: output o: ours 0xb, Verilator 0x9 (288 in all) | 1.1s
+CASE 10410494 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1d, Verilator 0x1c / DIFFERENZA tick 3: output o: ours 0xf, Verilator 0xe (45 in all) | 0.9s
+CASE 10410495 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1d, Verilator 0x1c / DIFFERENZA tick 3: output o: ours 0xf, Verilator 0xe (45 in all) | 1.4s
+CASE 10410520 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x5d, Verilator 0x5c / DIFFERENZA tick 3: output o: ours 0xf, Verilator 0xe (37 in all) | 1.2s
+CASE 10410523 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x5d, Verilator 0x5c / DIFFERENZA tick 3: output o: ours 0xf, Verilator 0xe (37 in all) | 1.2s
+CASE 10410529 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x5d, Verilator 0x5c / DIFFERENZA tick 3: output o: ours 0xf, Verilator 0xe (32 in all) | 1.6s
+CASE 10410531 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1d, Verilator 0x1c / DIFFERENZA tick 4: output o: ours 0xf, Verilator 0xe (30 in all) | 1.0s
+CASE 10410532 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1d, Verilator 0x1c / DIFFERENZA tick 4: output o: ours 0xf, Verilator 0xe (30 in all) | 1.2s
+CASE 10410536 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x5d, Verilator 0x5c / DIFFERENZA tick 5: output o: ours 0xf, Verilator 0xe (30 in all) | 1.3s
+CASE 10410537 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x5d, Verilator 0x5c / DIFFERENZA tick 5: output o: ours 0xf, Verilator 0xe (30 in all) | 1.2s
+CASE 10410544 moments | unwarned: [clk2=2@0,rst_n=6@1] DIFFERENZA tick 39: output p: ours 0x17, Verilator 0x16 (27 in all) | 3.7s
+CASE 10410557 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1d, Verilator 0x1c / DIFFERENZA tick 4: output o: ours 0x1, Verilator 0x0 (35 in all) | 1.1s
+CASE 10410562 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1d, Verilator 0x1c / DIFFERENZA tick 4: output o: ours 0x1, Verilator 0x0 (35 in all) | 1.7s
+CASE 10410564 moments | unwarned: DIFFERENZA tick 2: output p: ours 0x1d, Verilator 0x1c / DIFFERENZA tick 4: output o: ours 0x1, Verilator 0x0 (28 in all) | 1.2s
+CASE 10411492 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0xd, Verilator 0xe (279 in all) | 2.3s
+CASE 10411511 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 2: output o: ours 0x0, Verilator 0x2 (180 in all) | 1.9s
+CASE 10411588 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 9: output o: ours 0x0, Verilator 0xd (93 in all) | 2.4s
+CASE 10411589 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x2, Verilator 0x0 (176 in all) | 2.0s
+CASE 10411605 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xa (276 in all) | 2.0s
+CASE 10411624 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0x2 (278 in all) | 2.4s
+CASE 10411701 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 8: output o: ours 0x0, Verilator 0xd (144 in all) | 1.9s
+CASE 10411702 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x0, Verilator 0xd (180 in all) | 2.3s
+CASE 10411721 moments | unwarned: DIFFERENZA tick 1: output o: ours 0x0, Verilator 0xc (266 in all) | 1.2s
+CASE 10411722 moments | unwarned: DIFFERENZA tick 1: output o: ours 0x7, Verilator 0x0 (298 in all) | 1.3s
+CASE 10411781 moments | unwarned: DIFFERENZA tick 17: output p: ours 0x69, Verilator 0x29 (22 in all) | 1.1s
+CASE 10411782 moments | unwarned: DIFFERENZA tick 1: output p: ours 0x70, Verilator 0x30 (60 in all) | 1.2s
+CASE 10411808 moments | unwarned: DIFFERENZA tick 1: output o: ours 0x2, Verilator 0x0 (223 in all) | 1.7s
+CASE 10411809 moments | unwarned: DIFFERENZA tick 6: output o: ours 0x0, Verilator 0x1 (186 in all) | 1.7s
+CASE 10411818 moments | unwarned: DIFFERENZA tick 3: output o: ours 0x8, Verilator 0x0 (136 in all) | 1.3s
+CASE 10411819 moments | unwarned: DIFFERENZA tick 3: output o: ours 0x8, Verilator 0x0 (282 in all) | 1.2s
+CASE 10411944 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xa (283 in all) | 2.5s
+CASE 10411963 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 1: output o: ours 0x1, Verilator 0xa (249 in all) | 2.4s
+CASE 10412040 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x0, Verilator 0xd (183 in all) | 2.5s
+CASE 10412041 moments | unwarned: [clk=2@0,clk2=2@0] DIFFERENZA tick 3: output o: ours 0x0, Verilator 0xd (183 in all) | 2.4s
+CASE 10412057 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0x0, Verilator 0xd (271 in all) | 2.3s
+CASE 10412189 moments | unwarned: [clk=2@0,clk2=6@1] DIFFERENZA tick 1: output o: ours 0x0, Verilator 0xd (187 in all) | 1.4s
+CASE 11200536 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x2, Verilator 0x3 (300 in all) | 1.3s
+CASE 11200714 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x7, Verilator 0x2 (300 in all) | 1.3s
+CASE 11200837 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x0, Verilator 0x1 (300 in all) | 1.1s
+CASE 11200923 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x0, Verilator 0x1 (300 in all) | 1.2s
+CASE 11201536 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x7, Verilator 0x0 (300 in all) | 1.7s
+CASE 11201756 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x0, Verilator 0x3 (300 in all) | 1.8s
+CASE 11201941 zero | unwarned: DIFFERENZA tick 0: output c3: ours 0x0, Verilator 0x3 (300 in all) | 1.1s
+CASE 11202100 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x2, Verilator 0x5 (300 in all) | 1.4s
+CASE 11202237 zero | unwarned: DIFFERENZA tick 0: output c2: ours 0x0, Verilator 0x3 (300 in all) | 1.0s
+CASE 11202641 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x0, Verilator 0x1 (300 in all) | 1.7s
+CASE 11202754 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x2, Verilator 0x5 / DIFFERENZA tick 0: output c3: ours 0x1, Verilator 0x2 (600 in all) | 1.8s
+CASE 11202921 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x0, Verilator 0x3 (300 in all) | 1.3s
+CASE 11203134 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x6, Verilator 0x1 (300 in all) | 1.0s
+CASE 11203150 zero | unwarned: DIFFERENZA tick 0: output c2: ours 0x1, Verilator 0x2 (300 in all) | 0.9s
+CASE 11203521 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x7, Verilator 0x0 (300 in all) | 1.6s
+CASE 11203578 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x0, Verilator 0x3 (300 in all) | 1.3s
+CASE 11203615 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x6, Verilator 0x1 (300 in all) | 1.4s
+CASE 11203790 zero | unwarned: DIFFERENZA tick 0: output c1: ours 0x0, Verilator 0x1 (300 in all) | 0.9s
+CASE 11203934 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x0, Verilator 0x4 (12 in all) | 1.0s
+CASE 11203984 zero | unwarned: DIFFERENZA tick 0: output c0: ours 0x1, Verilator 0x7 (8 in all) | 1.2s
+CASE chimera/3k_programs_for_bugs/transfuzz/top_1776.sv top | unwarned: DIFFERENZA tick 2: output out_data: ours 0x44a2860000030b, Verilator 0x44a2860000010b (21 in all) | 4e732d788957 | 1.0s
+CASE chimera/3k_programs_for_bugs/transfuzz/top_2970.sv top | unwarned: DIFFERENZA tick 5: output out_data: ours 0x7e38e114113e40, Verilator 0x7e38e10001be40 (76 in all) | f85bd83ec511 | 2.5s
+CASE chimera/3k_programs_for_bugs/transfuzz/top_854.sv top | unwarned: DIFFERENZA tick 11: output out_data: ours 0xe9900000000, Verilator 0xe9900000001 (13 in all) | f5d89d5cf256 | 1.4s
+CASE verilator/test_regress/t/t_for_init_bug.v t | slow: more than 240 s | 3fbdb807ecf0 | 300.1s
