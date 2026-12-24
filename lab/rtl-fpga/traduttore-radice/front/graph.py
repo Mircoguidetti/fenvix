@@ -1,7 +1,7 @@
 """Values of the circuit as a graph without repetitions: the same operation on the same arguments is one node.
 A node is (operation, width, arguments, numbers). The operations are those of FNX-IR (fase1/fnxir/ops.py, the only place where their meaning is
 written), plus the leaves that moment.py and netlist.py replace: "ref" (bits of a variable
-not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), and those of Moment."""
+not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), those of Moment, and "junk" (Runner.junk)."""
 import os
 import sys
 
@@ -17,7 +17,7 @@ def ones(w): return (1 << w) - 1
 
 class Graph:
     def __init__(self):
-        self.index, self.nodes, self.nevers = {}, [], {}
+        self.index, self.nodes, self.nevers, self.unknown = {}, [], {}, 0
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))

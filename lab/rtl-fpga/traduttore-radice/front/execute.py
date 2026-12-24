@@ -20,32 +20,55 @@ class Write:
     def __init__(self, cond, address, low, data): self.cond, self.address, self.low, self.data = cond, address, low, data
 
 
+class Log:
+    """writes one after the other. Adding one gives a new Log, but the list behind is the same one: a loop over a whole memory costs a step for each element"""
+    __slots__ = ("items", "size")
+
+    def __init__(self, items=(), size=None): self.items = items if isinstance(items, list) else list(items); self.size = len(self.items) if size is None else size
+
+    def add(self, x):
+        if len(self.items) != self.size: return Log([*self.items[:self.size], x])   # somebody else has already gone on from here
+        self.items.append(x); return Log(self.items, self.size + 1)
+
+    def __add__(self, other): return Log([*self, *other])
+
+    def __len__(self): return self.size
+
+    def __iter__(self): return iter(self.items[:self.size])
+
+    def __getitem__(self, k): return self.items[:self.size][k] if isinstance(k, slice) else self.items[k]
+
+
+NOTHING = Log([], 0)
+
+
 class State:
     """what the process has written so far on one path"""
 
     def __init__(self, path):
         self.path = path              # node: 1 when the process is on this path
         self.now, self.later = {}, {}   # variable -> value after `=` and after `<=`
-        self.array_now, self.array_later = {}, {}   # array -> tuple of Write
+        self.array_now, self.array_later = {}, {}   # array -> Log of Write
 
     def copy(self, path):
         s = State(path); s.now, s.later, s.array_now, s.array_later = dict(self.now), dict(self.later), dict(self.array_now), dict(self.array_later); return s
 
 
 class Runner:
-    def __init__(self, tree, graph, divisions, other=False):
-        """other: the operations that have no value of their own in the C++ of Verilator give a different one, so that the bench can tell which results depend on them.
-        They are: bits past the end of a vector of more than 64 bits (whatever is there in memory; 0 here), a value of 32 bits shifted left by 32 or more
-        for a wider result (undefined in C++; 0 comes in here), and `~(a != b) >> n` on 32 bits, where Verilator 5.054 is wrong: in its C++ ~(a != b) is an `int`,
-        and when it is negative ones come in from the left (the standard wants zeros, as here)"""
-        self.other = other
+    def __init__(self, tree, graph, divisions, junk=False):
+        """junk: the bits that have no value of their own in the C++ of Verilator become leaves, so that the bench can tell which results depend on them. They are:
+        - bits read past the end of a vector at a position that changes (x for the standard, 0 here; Verilator reads what lies beyond, or shifts by more than the C++ allows);
+        - a value of 32 bits shifted left by 32 or more for a wider result (undefined in C++, 0 here);
+        - `~(a != b) >> n` and `-(a != b) < c` on 32 bits, where Verilator 5.054 is wrong: in its C++ such a value is an `int`, and when it is negative ones come in from
+          the left and it is less than zero (the standard wants a number without sign, as here)"""
+        self.junk = junk
         self.tree, self.g, self.exits, self.steps, self.divisions = tree, graph, {}, 0, divisions   # divisions: node -> places in the source
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.kinds = {}       # variable -> set of "=" and "<="
         self.reads = set()    # variables that were read before being written here
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
-        self.conditional = 0
+        self.conditional, self.covered = 0, {}
         self.frames, self.calls = [], 0   # functions that Verilator has not put inside their caller: {address of a local variable: its name here}
 
     # ---------- variables
@@ -78,9 +101,43 @@ class Runner:
     def element(self, state, var, address):
         """an element of an array as this process sees it now"""
         s, g = self.shape(var), self.g
-        v = g.value(address)
+        v, log = g.value(address), state.array_now.get(var, ())
+        if v is None and len(log) >= s.words():
+            values, log = self.all_written(log, state.path, s)
+            if values: return after(g, self.choose(values, address), address, log)
         out = g.const(0, s.width) if isinstance(var, Local) else self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
-        return after(g, out, address, state.array_now.get(var, ()))
+        return after(g, out, address, log)
+
+    def all_written(self, log, path, shape):
+        """(value of every element, writes that come after) if on this path every element of the array has been written: what it was worth before does not count any more"""
+        key = id(log.items), len(log), path
+        if key not in self.covered:
+            g, last, k = self.g, {}, len(log)
+            while k and len(last) < shape.words():
+                k -= 1; x = log[k]; a = g.value(x.address)
+                if a is not None and a not in last and x.low == 0 and g.width(x.data) == shape.width and self.surely(x.cond, path): last[a] = k
+            whole = len(last) == shape.words(); end = max(last.values(), default=0) + 1; together = whole and end - k == shape.words()
+            self.covered[key] = log, ([log[last[a]].data for a in range(shape.words())], log[end if together else k:]) if whole else (None, log)   # the log is kept, so that its id stays its own
+        return self.covered[key][1]
+
+    def surely(self, cond, path):
+        """cond is one of the conditions that make up the path"""
+        g, stack = self.g, [path]
+        while stack:
+            i = stack.pop()
+            if i == cond: return True
+            if g.nodes[i][0] == "and": stack += g.nodes[i][2]
+        return g.value(cond) == 1
+
+    def choose(self, values, address):
+        """the value at an address that changes; 0 past the end"""
+        g = self.g; bits = min(g.width(address), (len(values) - 1).bit_length()); zero = g.const(0, g.width(values[0]))
+
+        def pick(low, bits):
+            if low >= len(values): return zero
+            return g.mux(g.extract(address, bits - 1, 1), pick(low + (1 << bits - 1), bits - 1), pick(low, bits - 1)) if bits else values[low]
+        r = pick(0, bits)
+        return g.mux(g.true(g.extract(address, bits, g.width(address) - bits)), zero, r) if g.width(address) > bits else r
 
     # ---------- expressions
     def width(self, n):
@@ -105,15 +162,19 @@ class Runner:
         if t in COMPARE:
             a, b = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st)
             if g.width(a) != g.width(b): raise Stop(f"{place(n)}: {t} between {g.width(a)} and {g.width(b)} bits")
-            return self.out(n, g.op(COMPARE[t], 1, [a, b]))
+            r = g.op(COMPARE[t], 1, [a, b])
+            if self.junk and t in ("GT", "LT", "GTE", "LTE") and g.width(a) == 32 and is_int(n["lhsp"][0], self) and is_int(n["rhsp"][0], self): r = g.mux(g.op("xor", 1, [g.extract(a, 31, 1), g.extract(b, 31, 1)]), self.unknown(1), r)
+            return self.out(n, r)
         if t in SHIFT:
             a, b, w = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st), self.width(n)
-            if t == "SHIFTL":
-                left = n["lhsp"][0]; bits = int(left["name"].split("'")[0]) if left["type"] == "CONST" else g.width(a)   # the constant 32'h1 may stand for one of 40 bits
-                if self.other and bits <= 32 < w: b = g.op("and", g.width(b), [b, g.const(31, g.width(b))])
-                if g.width(a) < w: a = g.extend(a, w)
+            left = n["lhsp"][0]; bits = int(left["name"].split("'")[0]) if left["type"] == "CONST" else g.width(a)   # the constant 32'h1 may stand for one of 40 bits
+            if t == "SHIFTL" and g.width(a) < w: a = g.extend(a, w)
             self.check(n, w, a)
-            return g.op("shrs" if self.other and t == "SHIFTR" and w == 32 and is_int(n["lhsp"][0]) else SHIFT[t], w, [a, b])
+            r = g.op(SHIFT[t], w, [a, b])
+            if self.junk and t == "SHIFTL" and bits <= 32 < w and g.width(b) > 5: r = g.mux(g.op("uge", 1, [b, g.const(32, g.width(b))]), self.unknown(w), r)
+            if self.junk and t == "SHIFTR" and w == 32 and is_int(left, self):
+                high = g.op("and", w, [g.op("repl", w, [g.extract(a, w - 1, 1)]), g.invert(g.op("shru", w, [g.const(ones(w), w), b]))]); r = g.op("or", w, [r, g.op("and", w, [high, self.unknown(w)])])
+            return r
         if t == "SEL": return self.select(n, st)
         if t == "ARRAYSEL":
             var, address = self.array(n, st)
@@ -174,6 +235,8 @@ class Runner:
         if t == "CRESET": return g.const(0, self.width(n))   # --x-initial 0
         raise Stop(f"{place(n)}: {t} is not supported")
 
+    def unknown(self, w): self.g.unknown += 1; return self.g.make("junk", w, (), (self.g.unknown,))
+
     def bool(self, n, st): return self.g.true(self.expr(n, st))
 
     def out(self, n, bit): return self.g.extend(bit, self.width(n))
@@ -215,7 +278,7 @@ class Runner:
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
         low = self.expr(n["lsbp"][0], st)
         if g.value(low) is not None: return g.extract(a, g.value(low), w)
-        wa = g.width(a); wide = g.concat([g.const(ones(w), w), a]) if self.other and wa > 64 else g.fit(a, max(w, wa))
+        wa = g.width(a); wide = g.concat([self.unknown(w), a]) if self.junk else g.fit(a, max(w, wa))
         return g.extract(g.op("shru", g.width(wide), [wide, low]), 0, w)
 
     def first_match(self, n, st):
@@ -348,7 +411,7 @@ class Runner:
         if later: self.unordered.add(var)
         for a, x in zip(places, values):
             self.note(var, *((g.value(a) * s.width, s.width) if g.value(a) is not None else (0, s.width * s.words())), later)
-            log[var] = log.get(var, ()) + (Write(st.path, a, 0, x),)
+            log[var] = log.get(var, NOTHING).add(Write(st.path, a, 0, x))
 
     def label(self, addr): return len(self.frames), addr   # a function may be running more than once
 
@@ -377,9 +440,9 @@ class Runner:
         for name in ("array_now", "array_later"):
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
             for v in {**x, **y}:
-                p, q = x.get(v, ()), y.get(v, ()); k = 0
+                p, q = x.get(v, NOTHING), y.get(v, NOTHING); k = 0
                 while k < min(len(p), len(q)) and p[k] is q[k]: k += 1
-                z[v] = p + q[k:]   # the paths exclude each other, so the order between the two tails does not matter
+                z[v] = p + q[k:] if k < len(q) else p   # the paths exclude each other, so the order between the two tails does not matter
         return s
 
     def note(self, var, low, w, later): self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
@@ -412,7 +475,7 @@ class Runner:
                 old = after(g, self.element(st, var, address), address, st.array_later.get(var, ())) if later else self.element(st, var, address)
                 value, position = self.place_bits(old, value, chain)[0], 0
             else: position = sum(g.value(p) for p, _ in chain)
-            if position < s.width: log[var] = log.get(var, ()) + (Write(st.path, address, position, g.extract(value, 0, min(w if position else g.width(value), s.width - position))),)
+            if position < s.width: log[var] = log.get(var, NOTHING).add(Write(st.path, address, position, g.extract(value, 0, min(w if position else g.width(value), s.width - position))))
         else: raise Stop(f"{place(n)}: assignment to a {t}")
 
     def place_bits(self, old, value, chain):
@@ -446,11 +509,15 @@ def local_variables(stmts):
     return out
 
 
-def is_int(n):
-    """~x or -x where x is written in C++ as a comparison, without a cast"""
-    x = n["lhsp"][0] if n["type"] in ("NOT", "NEGATE") else {}
-    while x.get("type") == "EXTEND": x = x["lhsp"][0]
-    return x.get("type") in {*COMPARE, "REDOR", "REDAND", "LOGNOT", "LOGAND", "LOGOR", "LOGIF", "LOGEQ"}
+def is_int(n, runner):
+    """the C++ that Verilator writes for this expression has the type `int`: it is made only of comparisons and of elements of arrays of 16 bits or fewer (see V3Cast.cpp:
+    a plain variable has a cast, these do not)"""
+    t, side = n["type"], lambda k: is_int(n[k][0], runner)
+    if t in COMPARE or t in ("REDOR", "REDAND", "LOGNOT", "LOGAND", "LOGOR", "LOGIF", "LOGEQ"): return True
+    if t == "ARRAYSEL": return runner.width(n) <= 16
+    if t in ("EXTEND", "NOT", "NEGATE", "SHIFTR"): return side("lhsp")
+    if t in ("AND", "OR", "XOR", "ADD", "SUB", "MUL"): return side("lhsp") and side("rhsp")
+    return t == "COND" and side("thenp") and side("elsep")
 
 
 def g_fit(g, a, w, n):

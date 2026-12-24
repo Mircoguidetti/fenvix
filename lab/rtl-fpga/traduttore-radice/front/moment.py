@@ -9,9 +9,9 @@ MAX_ARRAY_BITS = 1 << 16   # above this an array is never turned into single reg
 
 
 class Loop(Exception):
-    """a wire that depends on itself"""
+    """a wire that depends on itself, through the other variables in `cycle`"""
 
-    def __init__(self, var): super().__init__(var); self.var = var
+    def __init__(self, var, cycle=()): super().__init__(var); self.var, self.cycle = var, {var, *cycle}
 
 
 class Moment:
@@ -55,7 +55,7 @@ class Moment:
                 nexts = self.sources(i)
                 if isinstance(nexts, int): done[i] = nexts; self.open.discard(i); stack.pop(); continue
                 missing = [x for x in nexts if x not in done]
-                if missing: self.enter(i, numbers[0]); stack += missing; continue
+                if missing: self.enter(i, stack); stack += missing; continue
                 self.found.pop(i, None); done[i] = g.concat([done[x] for x in nexts]); self.open.discard(i); stack.pop(); continue
             if op == "mux":   # only the side that is chosen, when that is known
                 if args[0] not in done: stack.append(args[0]); continue
@@ -74,7 +74,7 @@ class Moment:
             if op == "aref":
                 r = self.read_array(numbers[0], new[0], w)
                 if numbers[0] not in self.net.memories and r not in done:   # the elements are refs again
-                    self.enter(i, numbers[0]); stack.append(r); continue
+                    self.enter(i, stack); stack.append(r); continue
                 self.open.discard(i); done[i] = done.get(r, r)
             elif op == "memr": done[i] = i   # an element of a memory only comes from nodes that have been resolved already
             elif op in ("divu", "divs"): done[i] = self.net.division(i, new)
@@ -82,8 +82,8 @@ class Moment:
             stack.pop()
         return done[node]
 
-    def enter(self, i, v):
-        if i in self.open: raise Loop(v)
+    def enter(self, i, stack):
+        if i in self.open: raise Loop(self.g.nodes[i][3][0], {self.g.nodes[x][3][0] for x in stack[stack.index(i):] if x in self.open})
         self.open.add(i)
 
     def sources(self, i):
@@ -95,6 +95,7 @@ class Moment:
         g, net, (op, w, _, (v, low)) = self.g, self.net, self.g.nodes[i]
         if v in net.inputs:
             n = net.inputs[v]
+            if net.shape(v).dims: return self.words(v, low, w, lambda k: self.input(f"{n}[{k}]", net.shape(v).width))
             return self.clock[n] if n in self.clock else g.extract(self.input(n, net.shape(v).width), low, w)
         if v in net.memories: return self.words(v, low, w, lambda k: self.element(v, g.const(k, max(k.bit_length(), 1))))
         if v in net.mixed: raise Stop(f"{net.names[v]}: written both on a clock edge and by a combinational process")
@@ -130,7 +131,10 @@ class Moment:
     def latch(self, v, low, w):
         """bits of a wire that on some path keeps its old value: what its logic gives when its own bits, read inside it, are worth what they were at the moment before"""
         top = self.outer or self
-        if self.inside == v: return top.held(v, low, w)
+        if self.inside == v:
+            others = {self.g.nodes[x][3][0] for x in self.open} - {v}
+            if others: self.net.cycles.add((v, frozenset(others)))
+            return top.held(v, low, w)
         self.net.read_latches.add(v)
         if v in top.opening: raise Loop(v)
         top.opening.add(v)
@@ -141,22 +145,30 @@ class Moment:
     def held(self, v, low, w): return self.earlier.latch(v, low, w) if self.earlier else self.words(v, low, w, lambda k: self.stored(v, k))
 
     # ---------- registers
-    def step(self, fired):
-        """the moment after some processes have run together; fired: [(process, node that is 1 when it runs, what is known then)] in the order of the tree"""
-        net, g, values, logs, forced = self.net, self.g, dict(self.values), dict(self.logs), dict(self.forced)
-        net.check_race([p for p, _, _ in fired]); net.check_order(fired, self)
-        for p, f, facts in fired:
-            memo = dict(facts)
-            for v in p.runner.writes:
-                if v in net.memories: logs[v] = (*logs.get(v, ()), *self.memory_writes(p, v, f, logs.get(v, ()))); continue
-                for k in net.elements(p, v):
-                    x, old = self.resolve(net.next_value(p, v, k)), values.get((v, k)); old = self.stored(v, k) if old is None else old
-                    if v in net.shared: x = self.keep(x, values)
-                    if facts: x = g.replace(x, memo)
-                    when = forced.get((v, k)) if (v, k) in values else (g.const(0, 1), x)
-                    forced[v, k] = (g.either(when[0], f), x) if when and when[1] == x and g.value(x) is not None else None
-                    values[v, k] = g.mux(f, x, old)
+    def step(self, fired, kind=None, order=None):
+        """the moment after some processes have run together; fired: [(process, node that is 1 when it runs, what is known then, moment that it has seen)] in the order of
+        the tree. kind: "=" or "<=" when only the variables written in that way change. order: {variable: {process: place}} for the variables whose writers have another order"""
+        net, g, values, logs, forced = self.net, self.g, dict(self.values), dict(self.logs), dict(self.forced); order = order or {}
+        jobs = [(p, f, memo, seen, v) for p, f, facts, seen in fired for memo in (dict(facts),) for v in p.runner.writes if not kind or kind in p.runner.kinds[v]]
+        for p, f, memo, seen, v in sorted(jobs, key=lambda j: order.get(j[4], {}).get(id(j[0]), -1)):
+            if v in net.memories: logs[v] = self.joined(logs.get(v, ()), seen.memory_writes(p, v, f, logs.get(v, ())), len(self.logs.get(v, ()))); continue
+            for k in net.elements(p, v):
+                x, old = seen.resolve(net.next_value(p, v, k)), values.get((v, k)); old = self.stored(v, k) if old is None else old
+                if v in net.shared: x = self.keep(x, values)
+                if memo: x = g.replace(x, memo)
+                when = forced.get((v, k)) if (v, k) in values else (g.const(0, 1), x)
+                forced[v, k] = (g.either(when[0], f), x) if when and when[1] == x and g.value(x) is not None else None
+                values[v, k] = g.mux(f, x, old)
         return Moment(net, self.clock, self.inputs, values, logs, self, self.first, forced=forced)
+
+    def joined(self, log, new, start):
+        """the writes of a memory with some more; one at the same address as the one before, in the same step (byte lanes, one process for each), becomes one with it"""
+        g, log = self.g, list(log)
+        for x in new:
+            y = log[-1] if len(log) > start else None
+            if y and y.address == x.address: log[-1] = Write(g.either(y.cond, x.cond), x.address, 0, g.mux(x.cond, x.data, y.data))
+            else: log.append(x)
+        return tuple(log)
 
     def keep(self, node, values):
         """bits that this process leaves alone are worth what the processes before it have left"""
@@ -184,3 +196,15 @@ class Moment:
         return out
 
     def read_memory(self, v, address): return self.g.const(0, self.net.shape(v).width) if self.first else self.g.make("memr", self.net.shape(v).width, (address,), (v,))
+
+
+class Views(Moment):
+    """a moment as one process sees it: some of the variables that it reads itself are those of another moment, where the = of the processes that run before it have arrived"""
+
+    def __init__(self, base, views): super().__init__(base.net, base.clock, base.inputs, base.values, base.logs, base.earlier, base.first, forced=base.forced); self.base, self.views = base, views
+
+    def of(self, v): return self.views.get(v, self.base)
+
+    def look(self, i): return self.of(self.g.nodes[i][3][0]).resolve(i)
+
+    def element(self, v, address): return self.of(v).element(v, address)

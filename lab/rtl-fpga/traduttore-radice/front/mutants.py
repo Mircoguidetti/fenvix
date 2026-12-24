@@ -1,12 +1,14 @@
 """Does the bench see a wrong translation? One mistake at a time is put on purpose in translations that are right, and the comparison must say "different".
 
-  python3 -I mutants.py COUNT SEED [PART/PARTS] [JOBS]      circuits from fuzz.py, MISTAKES mistakes in each one
+  python3 -I mutants.py COUNT SEED [PART/PARTS] [JOBS]                       circuits from fuzz.py, MISTAKES mistakes in each one
+  python3 -I mutants.py COUNT SEED PART/PARTS JOBS FILE.v[,OTHER.v] TOP      COUNT mistakes in one circuit
 Prints every mistake that was not seen, and in how many of STATES random states it changes something (0: the result is the same circuit, there was nothing to
 see), then the totals for each kind."""
 import collections
 import copy
 import os
 import random
+import re
 import sys
 import tempfile
 import time
@@ -70,11 +72,13 @@ def everything(fnx, r):
 
 def main(a):
     count, seed = int(a[0]), int(a[1]); part, parts = map(int, (a[2] if len(a) > 2 else "0/1").split("/")); start, seen, missed, nothing = time.time(), *(collections.Counter() for _ in range(3))
-    jobs = [(s, k) for s in range(seed, seed + count) if (s - seed) % parts == part for k in range(MISTAKES)]
+    given = [os.path.abspath(x) for x in a[4].split(",")] if len(a) > 4 else None
+    jobs = [(s, k) for s in range(seed, seed + count) if (s - seed) % parts == part for k in range(1 if given else MISTAKES)]
     with tempfile.TemporaryDirectory(prefix="mutants_") as d, ThreadPoolExecutor(int(a[3]) if len(a) > 3 else os.cpu_count()) as pool:
         def one(job):
-            s, k = job; _, name, text = fuzz.circuit(s); f = os.path.join(d, f"{name}_{k}.sv")
-            with open(f, "w") as h: h.write(text)
+            s, k = job; _, name, text = (None, a[5], None) if given else fuzz.circuit(s); f = given or [os.path.join(d, f"{name}_{k}.sv")]
+            if not given:
+                with open(f[0], "w") as h: h.write(text)
 
             def spoil(fnx):
                 r = random.Random(f"{s} {k}"); groups = collections.defaultdict(list)
@@ -82,9 +86,9 @@ def main(a):
                 kind = r.choice(sorted(groups)); right = copy.deepcopy(fnx); r.choice(groups[kind])()
                 changed = sum(everything(right, random.Random(n)) != everything(fnx, random.Random(n)) for n in range(STATES))
                 return f"{kind}: {changed}"
-            return s, k, *check.apart(120, [f], name, spoil=spoil)
+            return s, k, *check.apart(120, f, name, spoil=spoil)
         for s, k, outcome, text, _ in pool.map(one, jobs):
-            kind, _, text = text.partition("|")
+            kind, _, text = re.sub(r"^\[[^]]*\] ", "", text).partition("|")
             if not text: continue   # not translated
             kind, _, changed = kind.partition(": "); changed = int(changed)
             if outcome == "different": seen[kind] += 1

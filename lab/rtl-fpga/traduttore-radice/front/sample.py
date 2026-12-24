@@ -113,7 +113,7 @@ def main(a):
         for (full, _, _), (top, mark, outcome, text, seconds) in zip(mine, pool.map(one, [(os.path.join(work, n, p), full, seed) for full, n, p in mine])):
             count[outcome] += 1; print("CASE", json.dumps(full)[1:-1], top, "|", f"{outcome}: {text[:300]}", "|", mark, f"| {seconds}s", flush=True)
     print("COUNT", dict(count), f"| {len(mine)} circuits in {time.time() - start:.0f} s")
-    return 1 if count["different"] or count["broken"] else 0
+    return 1 if any(count[x] for x in check.FAILED) else 0
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

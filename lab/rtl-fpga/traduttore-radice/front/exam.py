@@ -1,7 +1,8 @@
 """Totals of one or more lots of sample.py, read from their printed lines (also from the logs of GitHub, where every line starts with a time).
 
   python3 -I exam.py LOG [LOG...]
-Equal modules (same fingerprint) count once. "compared": the outcome is `same`; "little tested": less than half of their bits moved, so they are not in the count."""
+Equal modules (same fingerprint) count once, and so do those already seen in the lots before (raccolte/esiti). "compared": the outcome is `same`; "little tested": less than half
+of their bits moved, so they are not in the count, and neither are the `partial` ones (some registers could not be compared) and those with `two answers`."""
 import collections
 import re
 import sys
@@ -26,13 +27,13 @@ def main(logs):
                 if outcome == "same" and moved and int(moved.group(1)) < 50 and "(0 registers, 0 memories, 0 operations" not in text: outcome = "same, little tested"
                 count[outcome] += 1; count["same, with values that Verilator does not define"] += "does not define" in text
                 if outcome == "stop": stops[reason(text)] += 1
-                if outcome in ("different", "broken", "slow"): bad.append(f"{outcome}: {name} {top} | {text[:300]}")
+                if outcome in ("different", "broken", "slow", "two answers", "partial"): bad.append(f"{outcome}: {name} {top} | {text[:300]}")
     print("\n".join(bad))
     for r, n in stops.most_common(40): print("REASON", n, r)
-    translated = sum(count[k] for k in ("same", "same, little tested", "different", "broken"))
+    translated = sum(count[k] for k in ("same", "same, little tested", "partial", "two answers", "different", "broken"))
     print("TOTAL", dict(count), "| translated", translated, "| lines not understood", lines)
-    print(f"RESULT compared {count['same']}, wrong without a message {count['different']}, broken {count['broken']}")
-    return 1 if count["different"] or count["broken"] or lines else 0
+    print(f"RESULT compared {count['same']}, partial {count['partial']}, two answers {count['two answers']}, wrong without a message {count['different']}, broken {count['broken']}, to do again with more time {count['slow']}")
+    return 1 if count["different"] or count["broken"] or count["slow"] or lines else 0
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

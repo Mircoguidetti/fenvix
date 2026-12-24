@@ -216,7 +216,7 @@ constructs/case_true.sv	case_true	-	clk=2		same
 constructs/case_width_mix.sv	case_width_mix	-	clk=2		same
 constructs/casez_question_in_selector.sv	casez_question_in_selector	-	clk=2		same
 constructs/cast_type.sv	cast_type	-	clk=2		same
-constructs/clock_as_data.sv	clock_as_data	-	clk=2		stop
+constructs/clock_as_data.sv	clock_as_data	-	clk=2		same
 constructs/comma_ports.sv	comma_ports	-	clk=2		same
 constructs/compare_chain.sv	compare_chain	-	clk=2		same
 constructs/compare_signed_unsigned.sv	compare_signed_unsigned	-	clk=2		same
@@ -1166,7 +1166,7 @@ revisori/g5-esterno/m3.sv	q				same
 revisori/g5-esterno/m3b.sv	q				same
 revisori/g5-esterno/mra.sv	q				same
 revisori/g5-esterno/nets.sv	q				same
-revisori/g5-esterno/p1.sv	q				stop
+revisori/g5-esterno/p1.sv	q				same
 revisori/g5-esterno/star.sv	q				same
 revisori/g5-esterno/star2.sv	q				same
 revisori/g5-esterno/star3.sv	q				same
@@ -1299,8 +1299,8 @@ revisori/g5-gstack/vivo1.v	t				same
 revisori/g5-gstack/vivo2.v	t				same
 revisori/g5-gstack/vivo3.v	t				same
 revisori/g5-gstack/xlit.sv	q				same
-giro8/a/b1/a01_race_block.sv	a01_race_block				stop
-giro8/a/b1/a02_race_block_rev.sv	a02_race_block_rev				stop
+giro8/a/b1/a01_race_block.sv	a01_race_block				same
+giro8/a/b1/a02_race_block_rev.sv	a02_race_block_rev				same
 giro8/a/b1/a03_mix_nba_blk.sv	a03_mix_nba_blk				same
 giro8/a/b1/a04_func_local_uninit.sv	a04_func_local_uninit				same
 giro8/a/b1/a05_func_ret_uninit.sv	a05_func_ret_uninit				stop
@@ -1318,7 +1318,7 @@ giro8/a/b1/a16_casex_x_sel.sv	a16_casex_x_sel				same
 giro8/a/b1/a17_casez_x_digit.sv	a17_casez_x_digit				same
 giro8/a/b1/a18_isunknown.sv	a18_isunknown				same
 giro8/a/b1/a19_countones_wide.sv	a19_countones_wide				stop
-giro8/a/b1/a20_clog2_var.sv	a20_clog2_var				stop
+giro8/a/b1/a20_clog2_var.sv	a20_clog2_var				same
 giro8/a/b1/a21_wild_eq.sv	a21_wild_eq				same
 giro8/a/b1/a22_inside_range.sv	a22_inside_range				same
 giro8/a/b1/a23_hier_ref.sv	a23_hier_ref				same
@@ -1412,7 +1412,7 @@ giro8/a/b4/d03_tabs.sv	d03_tabs				same
 giro8/a/b4/d04_utf8.sv	d04_utf8				same
 giro8/a/b4/d05_minint.sv	d05_minint				same
 giro8/a/b4/d06_multi_always_pieces.sv	d06_multi_always_pieces				same
-giro8/a/b4/d07_multi_always_same.sv	d07_multi_always_same				stop
+giro8/a/b4/d07_multi_always_same.sv	d07_multi_always_same				same
 giro8/a/b4/d08_overlap_partial.sv	d08_overlap_partial				same
 giro8/a/b4/d09_fn_modifies_input.sv	d09_fn_modifies_input				same
 giro8/a/b4/d10_ascending.sv	d10_ascending				same
@@ -2065,12 +2065,12 @@ giro8/a/w1/w_6.sv	w_6				same
 giro8/a/w1/w_7.sv	w_7				same
 giro8/a/w1/w_8.sv	w_8				same
 giro8/a/w1/w_9.sv	w_9				same
-giro8/b/a/r1.sv	r1				stop
-giro8/b/a/r2.sv	r2				stop
+giro8/b/a/r1.sv	r1				same
+giro8/b/a/r2.sv	r2				same
 giro8/b/a/uif.sv	uif				same
 giro8/b/a/w1.sv	w1				same
 giro8/b/a/w2.sv	w2				same
-giro8/b/a/w3.sv	w3				stop
+giro8/b/a/w3.sv	w3				same
 giro8/b/a/w4.sv	w4				same
 giro8/b/a/w5.sv	w5				same
 giro8/b/a/w6.sv	w6				same
@@ -2362,7 +2362,7 @@ giro8/b/b/t_port_concat.sv	t_port_concat				same
 giro8/b/b/t_port_expr.sv	t_port_expr				same
 giro8/b/b/t_port_narrow.sv	t_port_narrow				same
 giro8/b/b/t_port_reg.sv	t_port_reg				same
-giro8/b/b/t_real1.sv	t_real1				stop
+giro8/b/b/t_real1.sv	t_real1				same
 giro8/b/b/t_redux_wide.sv	t_redux_wide				same
 giro8/b/b/t_sel_wide.sv	t_sel_wide				same
 giro8/b/b/t_wide_lit.sv	t_wide_lit				same
@@ -2541,7 +2541,7 @@ giro8/b/c/m6.sv	m6				same
 giro8/b/c/m7.sv	m7				same
 giro8/b/c/m8.sv	m8				same
 giro8/b/c/m9.sv	m9				same
-giro8/b/c/s1.sv	s1				stop
+giro8/b/c/s1.sv	s1				same
 giro8/b/c/s2.sv	s2				same
 giro8/b/c/t1.sv	t1				same
 giro8/b/ck/ck0.sv	ck0				same
@@ -3137,7 +3137,7 @@ giro8/b/ini/ini9.sv	ini9				same
 giro8/b/run/unico.sv	gf1100				same
 giro8/b/run/unico_2.sv	gf1101				same
 giro8/b/sg/sg0.sv	sg0				same
-giro8/b/sg/sg1.sv	sg1				stop
+giro8/b/sg/sg1.sv	sg1				same
 giro8/b/sg/sg10.sv	sg10				same
 giro8/b/sg/sg11.sv	sg11				same
 giro8/b/sg/sg12.sv	sg12				same
@@ -3239,3 +3239,78 @@ clocks/ddr1.sv	ddr1				same
 clocks/ord.sv	ord				same
 clocks/pr1.sv	pr1				same
 clocks/sh1.sv	sh1				same
+giro9/a/01_div_blocking.sv	div_blocking	-	clk=2		same
+giro9/a/01b_cnt_blk.sv	cnt_blk	-	clk=2		same
+giro9/a/02_dp2auto.sv	dp2auto	-	clka=2,clkb=2		same
+giro9/a/02_dp2auto.sv	dp2auto	-	clka=2,clkb=4		same
+giro9/a/02_dp2auto.sv	dp2auto	-	clka=2,clkb=6@1		same
+giro9/a/03_outarrc.sv	outarrc	-	clk=2		same
+giro9/a/03b_outarr.sv	outarr	-	clk=2		same
+giro9/a/04_ifreg.sv	ifreg	-	clk=2		same
+giro9/a/04b_ifreg2.sv	ifreg2	-	clk=2		same
+giro9/a/05_hide1.sv	hide1	-	clk=2		same
+giro9/a/05b_show1.sv	show1	-	clk=2		same
+giro9/a/06_clkdiv.v	clkdiv	rst_n	clk=2		same
+giro9/a/07_cntd.sv	cntd	-	clk=2		same
+giro9/a/08_ram_init1.sv	ram_init1	-	clk=2		stop
+giro9/a/08b_tdp_beg8.sv	tdp_beg8	-	clk=2		same
+giro9/a/08c_lanes.v	lanes	-	clk=2		same
+giro9/a/09_icgneg.sv	icgneg	-	clk=2		same
+giro9/a/11_x4.sv	x4	-	clk=2		same
+giro9/a/11b_sr1.sv	sr1	-	clk=2		same
+giro9/a/12_sck.v	sck	rst_n	clk=2		same
+giro9/a/14_clog.sv	clog	-	clk=2		same
+giro9/a/15_init16.sv	init16	-	clk=2		same
+giro9/b/A_blocking_divider.sv	bdiv				same
+giro9/b/A_list.sv	c15				same
+giro9/b/A_more_shapes.sv	c1				same
+giro9/b/A_more_shapes.sv	c2				same
+giro9/b/A_more_shapes.sv	c3				same
+giro9/b/A_more_shapes.sv	c4				same
+giro9/b/A_more_shapes.sv	c5				same
+giro9/b/A_more_shapes.sv	c6				same
+giro9/b/A_more_shapes.sv	c7				same
+giro9/b/A_more_shapes.sv	c8				same
+giro9/b/A_more_shapes.sv	c9				same
+giro9/b/A_more_shapes.sv	c10				same
+giro9/b/A_more_shapes.sv	c11				same
+giro9/b/A_more_shapes.sv	c12				same
+giro9/b/A_more_shapes.sv	c13				same
+giro9/b/B1_byte_lost.sv	tdp_be				same
+giro9/b/B1_template_xilinx.sv	bytewrite_tdp				same
+giro9/b/B2_order.sv	tdp_ord				same
+giro9/b/C3_loop_two_wires.sv	C3				same
+giro9/b/C3_loop_two_wires.sv	C3b				same
+giro9/b/C3_loop_two_wires.sv	C3c				same
+giro9/b/C3_loop_two_wires.sv	C3d				same
+giro9/b/C4_hidden.sv	core				same
+giro9/b/C4_hidden.sv	C4				same
+giro9/b/C4_seen.sv	core				same
+giro9/b/C4_seen.sv	C4b				same
+giro9/b/D_broken.sv	ckdata				same
+giro9/b/D_broken.sv	ckpass				same
+giro9/b/E_clog2.sv	clog				same
+giro9/b/E_clog2.sv	clog3				same
+giro9/b/F_lifepost.sv	sh3				same
+giro9/b/G_oob.sv	oob1				same
+giro9/b/H_ripple.sv	ripple				same
+giro9/b/I_tdp_loops.sv	bytewrite_tdp1				same
+giro9/b/L_first_eval.sv	por				same
+order/case_3000109.sv	case_3000109				same
+order/case_3000145.sv	case_3000145				same
+order/case_3000151.sv	case_3000151				same
+order/case_3001004.sv	case_3001004				same
+order/case_3001015.sv	case_3001015				same
+order/case_3001023.sv	case_3001023				same
+order/case_3001028.sv	case_3001028				same
+order/case_3001033.sv	case_3001033				same
+order/case_3001092.sv	case_3001092				same
+order/case_3001096.sv	case_3001096				same
+order/case_3001111.sv	case_3001111				same
+order/case_3001119.sv	case_3001119				same
+order/case_3001220.sv	case_3001220				same
+order/case_3001230.sv	case_3001230				same
+order/case_3001297.sv	case_3001297				same
+order/r38c.sv	r38c				same
+order/w1.sv	w1				same
+order/sp1.sv	sp1				same

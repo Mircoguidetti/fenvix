@@ -8,8 +8,8 @@ import shutil
 import subprocess
 import tempfile
 
-OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "--no-assert", "-Wno-fatal", "-Wno-lint", "-Wno-style"]   # what the reference of the project uses
-KEYWORDS = {"integer": 32, "int": 32, "time": 64, "longint": 64, "shortint": 16, "byte": 8, "logic": 1, "bit": 1, "LOGIC_IMPLICIT": 1, "genvar": 32, "chandle": None, "CData": 8, "SData": 16, "IData": 32, "QData": 64}
+OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "--no-assert", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-fno-life-post"]   # what the reference of the project uses; the pass LifePost is off because with public variables Verilator 5.054 gives wrong values there (casi/giro9/F_lifepost.sv)
+KEYWORDS = {"integer": 32, "int": 32, "time": 64, "longint": 64, "shortint": 16, "byte": 8, "logic": 1, "bit": 1, "LOGIC_IMPLICIT": 1, "genvar": 32, "integer2state": 32, "chandle": None, "CData": 8, "SData": 16, "IData": 32, "QData": 64}
 SKIPPED = {"REFDTYPE", "ENUMDTYPE", "CONSTDTYPE", "DEFIMPLICITDTYPE", "PARAMTYPEDTYPE"}
 
 
@@ -21,9 +21,10 @@ class NoReference(Exception):
     """Verilator itself does not accept the circuit"""
 
 
-def verilator(files, top, folder, defines=(), options=(), level=3):
-    """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run"""
-    cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *OPTIONS, *options, "--dumpi-tree-json", str(level), "--top-module", top, "--prefix", "Vt",
+def verilator(files, top, folder, defines=(), options=(), level=3, public=True):
+    """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
+    turns off some of the ways in which Verilator puts the wires in order"""
+    cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *OPTIONS[not public:], *options, "--dumpi-tree-json", str(level), "--top-module", top, "--prefix", "Vt",
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if r.returncode:
@@ -35,7 +36,8 @@ def verilator(files, top, folder, defines=(), options=(), level=3):
 def load(folder):
     found = glob.glob(os.path.join(folder, "Vt_*_active.tree.json"))
     if len(found) != 1: raise Stop("the tree of Verilator after the pass `active` is not there")
-    with open(found[0]) as h: return Tree(json.load(h))
+    with open(found[0]) as h: t = Tree(json.load(h))
+    t.folder = folder; return t
 
 
 def children(n):
@@ -63,7 +65,7 @@ class Shape:
 
 class Tree:
     def __init__(self, root):
-        self.root, self.at = root, {}
+        self.root, self.at, self.folder, self.schedule = root, {}, None, None   # schedule: see Netlist.schedule
         stack = [root]
         while stack:
             n = stack.pop()
@@ -72,13 +74,11 @@ class Tree:
         self.variables = {}   # addr of the VARSCOPE -> (full name, VAR)
         self.active = []
         self.shapes = {}
-        top = root["topScopep"]
         for m in root["modulesp"]:
             for s in children(m):
                 for scope in (children(s) if s["type"] == "TOPSCOPE" else [s]):
                     if scope["type"] != "SCOPE": continue
-                    inside = "" if scope["addr"] == top or scope["name"] == "TOP" else scope["name"] + "."
-                    for v in scope.get("varsp", []): self.variables[v["addr"]] = (inside + v["name"], self.at[v["varp"]])
+                    for v in scope.get("varsp", []): self.variables[v["addr"]] = (v["name"], self.at[v["varp"]])
                     self.active += [b for b in scope.get("blocksp", []) if b["type"] == "ACTIVE"]
                     for b in scope.get("blocksp", []):
                         if b["type"] not in ("ACTIVE", "CFUNC"): raise Stop(f"{b['type']} at {place(b)}: not supported")

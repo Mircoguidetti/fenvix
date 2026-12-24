@@ -32,7 +32,7 @@ def main(a):
         for name, top, outcome, text, seconds in pool.map(one, jobs):
             count[outcome] += 1; count["same, with values that Verilator does not define"] += outcome == "same" and "does not define" in text; print("CASE", name, top, "|", f"{outcome}: {text[:300]}", f"| {seconds}s", flush=True)
     print("COUNT", {k: n for k, n in count.items() if n}, f"| {len(jobs)} circuits in {time.time() - start:.0f} s")
-    return 1 if count["different"] or count["broken"] else 0
+    return 1 if any(count[x] for x in check.FAILED) else 0
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
