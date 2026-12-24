@@ -38,4 +38,4 @@ Skill gstack 1.114.1.0 (commit 225af30). I programmi `gstack-*` non sono install
 (`09-traduzione/prove/core-di-prima.txt`). La causa è il core v4 cambiato dopo quella corsa. Corretti `RISULTATI-scambio.md` §2 e `CONSEGNA.md`.
 
 ## Giro 4: documenti finali (revisore esterno nuovo)
-**Esito: PULITO, 0 / 0 / 0 / 1.** Ha rifatto il confronto con il comando di `CONSEGNA.md` (0 problemi) e controllato i 137 e i 91 guasti uno per uno e le somme del §2: tutto torna. Il basso: "cambiano di poco" non valeva per le riletture del gruppo `starts` (+17 
+**Esito: PULITO, 0 / 0 / 0 / 1.** Ha rifatto il confronto con il comando di `CONSEGNA.md` (0 problemi) e controllato i 137 e i 91 guasti uno per uno e le somme del §2: tutto torna. Il basso: "cambiano di poco" non valeva per le riletture del gruppo `starts` (+17 %). Corretto con i numeri.
