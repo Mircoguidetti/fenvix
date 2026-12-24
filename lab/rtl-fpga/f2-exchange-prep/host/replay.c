@@ -220,6 +220,10 @@ int replay_step(struct replay *r) {
     done = done && r->next[p] == r->todo_n[p] && r->whole[p] == r->vcycles && quiet(r, p);
   }
   if (r->host->error) return wrong(r, "error %u of the host part (fnxs_host.h)", r->host->error);
+  for (int p = 0; p < r->host->n; p++) {       /* a fake sees what no lot shows: a bell of the real FPGA that cannot be */
+    uint32_t e = p == r->real ? 0 : peers_read(r->peers, p, FNXS_R_ERRORS);
+    if (e) return wrong(r, "FPGA %d, a fake one, has errors 0x%x in register 4 (contract, 5)", p, e);
+  }
   for (uint32_t i = 0; done && i < r->rec->h.lots; i++) done = r->in_flight[i] == 0;
   return done;
 }
@@ -265,6 +269,10 @@ uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t ro
       s = s > 0 ? 0 : -1;
     }
     if (!s) { step = "check"; s = b->check(b->ctx); }
+    if (!s && round + 1 == rounds) {           /* one lot too many would be seen by the next round: after the last one, look a little longer */
+      step = "after the end";
+      for (uint64_t t0 = b->now_us(b->ctx); !s && b->now_us(b->ctx) - t0 < REPLAY_QUIET_US;) s = replay_step(r) < 0 ? -1 : 0;
+    }
     if (s) {
       memcpy(why, r->error, sizeof why);
       (void)wrong(r, "round %u (run %u), %s: %.340s", round, run, step, why[0] ? why : "see the board");

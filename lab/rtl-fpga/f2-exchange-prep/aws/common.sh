@@ -32,10 +32,16 @@ Non è stato cambiato altro: si può rilanciare lo stesso comando."
 }
 must() { ask "$@" || die "aws ${*:1:2}: $ERR"; }                               # the thing must exist too
 
-# BUCKET: ours, or empty. Only names made by storage.sh; more than one is an error (FNX_BUCKET chooses).
+# BUCKET: ours, or empty. A name made by storage.sh AND our tag. Without any tag it is ours only if it is empty: storage.sh was stopped between
+# making it and tagging it. More than one is an error (FNX_BUCKET chooses).
 find_bucket() {
   must s3api list-buckets --query "Buckets[?starts_with(Name, '$BUCKET_PREFIX')].[Name]" --output text
-  BUCKET=$(grep -xE "$BUCKET_PREFIX[a-z0-9]{12}" <<<"$OUT" || true)
+  local b names; names=$(grep -xE "$BUCKET_PREFIX[a-z0-9]{12}" <<<"$OUT" || true); BUCKET=""
+  for b in $names; do
+    if ask s3api get-bucket-tagging --bucket "$b" --query "TagSet[?Key=='$TAG'].Value | [0]" --output text; then [ "$OUT" = $TAG_VALUE ] || continue
+    else must s3api list-objects-v2 --bucket "$b" --max-keys 1 --query 'length(Contents || `[]`)' --output text; [ "$OUT" = 0 ] || continue; fi
+    BUCKET+=${BUCKET:+$'\n'}$b
+  done
   if [ -n "${FNX_BUCKET:-}" ]; then grep -qxF "$FNX_BUCKET" <<<"$BUCKET" || die "il deposito $FNX_BUCKET non c'è, o non è di questi comandi"; BUCKET=$FNX_BUCKET; fi
   [ "$(grep -c . <<<"$BUCKET")" -le 1 ] || die "c'è più di un deposito: $(tr '\n' ' ' <<<"$BUCKET"). Scegli con: export FNX_BUCKET=<nome>"
 }
@@ -61,5 +67,15 @@ terminate() { # terminate <machine>: 0 only if AWS says it is terminated; then i
     [ "$(aws ec2 describe-instances --instance-ids "$1" --query 'Reservations[0].Instances[0].State.Name' --output text)" = terminated ] || return 1
   aws cloudwatch delete-alarms --alarm-names "$ALARM_PREFIX$1" || echo "ATTENZIONE: allarme $ALARM_PREFIX$1 non cancellato: lo cancella collect.sh"
 }
-console() { aws ec2 get-console-output --instance-id "$1" --latest --query Output --output text 2>/dev/null | LC_ALL=C grep -ao 'FNX|.*' | cut -c1-300; }
+# What is known of a run without asking the machine. SAID: its FNX| lines still on the console (AWS keeps only the last 64 KB, so none does not
+# mean never started). STARTED=yes: a line, or the file that on_machine.sh leaves on S3 when it starts. KNOWN=no: AWS did not answer something.
+signs() { # signs <machine> <run>
+  local out
+  KNOWN=yes; STARTED=no
+  out=$(aws ec2 get-console-output --instance-id "$1" --latest --query Output --output text 2>/dev/null | tr -d '\000') || KNOWN=no
+  SAID=$(LC_ALL=C grep -ao 'FNX|.*' <<<"$out" | cut -c1-300)
+  if [ -n "${BUCKET:-}" ]; then out=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix "results/$2/" --query 'Contents[].[Key]' --output text 2>/dev/null) || KNOWN=no
+  else KNOWN=no; out=""; fi
+  if [ -n "$SAID" ] || grep -qF "results/$2/" <<<"$out"; then STARTED=yes; fi
+}
 italian_time() { TZ=Europe/Rome date -d "@$1" '+%d/%m alle %H:%M'; }

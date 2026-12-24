@@ -128,6 +128,11 @@ def PutBucketTagging(st, p):
     return {}
 
 
+def GetBucketTagging(st, p):
+    need(bucket(st, p).get("tags"), "NoSuchTagSet", "The TagSet does not exist")
+    return {"TagSet": [{"Key": k, "Value": v} for k, v in bucket(st, p)["tags"].items()]}
+
+
 def PutBucketLifecycleConfiguration(st, p):
     rules = p["LifecycleConfiguration"]["Rules"]
     for r in rules:
@@ -167,7 +172,7 @@ def GetObject(st, p):
 
 
 def ListObjectsV2(st, p):
-    found = [k for k in sorted(bucket(st, p)["objects"]) if k.startswith(p.get("Prefix", ""))]
+    found = [k for k in sorted(bucket(st, p)["objects"]) if k.startswith(p.get("Prefix", ""))][:p.get("MaxKeys", 1000)]
     return {"KeyCount": len(found), "IsTruncated": False, "Name": p["Bucket"],
             **({"Contents": [{"Key": k, "Size": st["buckets"][p["Bucket"]]["objects"][k]["size"], "LastModified": stamp(), "ETag": '"0"'} for k in found]} if found else {})}
 
@@ -311,7 +316,7 @@ def RunInstances(st, p):
             f.write(base64.b64decode(data, validate=True))
         except ValueError:
             f.write(data.encode() if isinstance(data, str) else data)
-    st["machines"][i] = {"state": "running", "launch": time.time(), "tags": tags(p, "instance"), "profile": name, "token": p["ClientToken"], "id": i}
+    st["machines"][i] = {"state": "running", "launch": time.time(), "tags": tags(p, "instance"), "profile": name, "token": p["ClientToken"], "id": i, "hidden": st.get("blind", 0)}
     st["volumes"]["vol-" + i] = {"tags": tags(p, "volume"), "machine": i}
     return {"Instances": [{"InstanceId": i}]}
 
@@ -319,7 +324,9 @@ def RunInstances(st, p):
 def DescribeInstances(st, p):
     for i in p.get("InstanceIds", []):
         need(i in st["machines"], "InvalidInstanceID.NotFound")
-    found = [m for i, m in st["machines"].items() if i in p.get("InstanceIds", [i]) and matches(m, p.get("Filters"), {"instance-state-name": "state"})]
+    found = [m for i, m in st["machines"].items() if i in p.get("InstanceIds", [i]) and matches(m, p.get("Filters"), {"instance-state-name": "state"}) and m.get("hidden", 0) <= 0]
+    for m in st["machines"].values():                                           # "blind": a new machine is not in the first answers (eventual consistency)
+        m["hidden"] = m.get("hidden", 0) - 1
     return {"Reservations": [{"Instances": [{
         "InstanceId": m["id"], "State": {"Name": m["state"], "Code": 16}, "LaunchTime": stamp(m["launch"]),
         "Tags": [{"Key": k, "Value": v} for k, v in m["tags"].items()], "InstanceType": "f2.6xlarge",
@@ -358,6 +365,9 @@ def CreateFpgaImage(st, p):
         if i["token"] == p["ClientToken"]:
             need(i["asked"] == asked, "IdempotentParameterMismatch")
             return {"FpgaImageId": i["id"], "FpgaImageGlobalId": i["global"]}
+    old = st.setdefault("deleted_images", {}).get(p["ClientToken"])             # the worst case: the token goes on giving back an image that is gone
+    if old:
+        return {"FpgaImageId": old, "FpgaImageGlobalId": "a" + old.replace("afi", "gfi")}
     with tarfile.open(blob(where["Bucket"], where["Key"])) as t:                # what the AFI guide wants in the package
         names = [n.removeprefix("./") for n in t.getnames()]
         need(any(re.fullmatch(r"to_aws/.*\.manifest\.txt", n) for n in names) and any(re.fullmatch(r"to_aws/.*\.dcp", n) for n in names), "InvalidParameterValue")
@@ -388,7 +398,7 @@ def DescribeFpgaImages(st, p):
 
 def DeleteFpgaImage(st, p):
     need(p["FpgaImageId"] in st["images"], "InvalidFpgaImageID.NotFound")
-    del st["images"][p["FpgaImageId"]]
+    st.setdefault("deleted_images", {})[st["images"].pop(p["FpgaImageId"])["token"]] = p["FpgaImageId"]
     return {"Return": True}
 
 
