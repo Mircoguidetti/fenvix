@@ -3,6 +3,8 @@
 # l'esito atteso (prova_nomi.py passa; prova_nomi.py --rotto passa solo se la versione rotta è presa su ogni chip
 # con copie; prova_largo.sh, prova_largo_piu.sh, prova_segno.sh, prova_x.sh, prova_vecchio.sh e prova_pico.sh passano).
 # Tempo: circa 28-47 minuti su 4 core (MISURATO il 22/12: 1932 s dopo il giro 3, 1876 s dopo il giro 5, 2073 s dopo il giro 6, 1988 s dopo il giro 7, 2209 s dopo il giro 8, 2019 s dopo il giro 9, 2461 s dopo il giro 10 con il confronto a ingressi a caso, 2335 s dopo il giro 11, 2100 s dopo il giro 12, 1738 s dopo il giro 13, 1696 s dopo il giro 14, 1708 s dopo il giro 15, 2093 s dopo il giro 16, 2791 s dopo il giro 17 con la macchina più carica, 2120 s dopo il giro 18, 2148 s dopo il giro 19, 2169 s dopo il giro 20, 2299 s dopo il giro 21, 2334 s dopo il giro 22).
+# Dal 24/12 (prima del giro 31) le prove che non dipendono una dall'altra girano insieme, e prova_vecchio.sh fa girare 4
+# casi alla volta: i tempi sopra sono della corsa in fila.
 # Da lanciare in primo piano o con un limite di tempo di almeno un'ora: un limite di 30 minuti lo ferma in PicoRV32.
 # Uso: bash rifai_g12.sh CARTELLA_NUOVA
 set -uo pipefail
@@ -20,17 +22,21 @@ passo() {   # passo NOME ESITO_ATTESO comando...
   "$@" > "$W/$nome.log" 2>&1; local rc=$?
   local ok=no
   { [ "$atteso" = passa ] && [ $rc -eq 0 ]; } || { [ "$atteso" = fallisce ] && [ $rc -ne 0 ]; } && ok=si
-  [ $ok = si ] || e=1
+  [ $ok = si ] || touch "$W/failed-$nome"
   echo "$nome: uscita $rc, atteso $atteso, come atteso: $ok, $(( $(date +%s) - t0 )) s" | tee -a "$R"
 }
-passo nomi passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi" --cicli 200
-passo nomi-rotto passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi-rotto" --cicli 200 --rotto
-passo largo passa bash "$QUI/prova_largo.sh" "$W/largo" 5000
-passo largo-piu passa bash "$QUI/prova_largo_piu.sh" "$W/largo-piu" 3000
-passo segno passa bash "$QUI/prova_segno.sh" "$W/segno" 5000
-passo x passa bash "$QUI/prova_x.sh" "$W/x" 3000
+passo nomi passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi" --cicli 200 &
+passo nomi-rotto passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi-rotto" --cicli 200 --rotto &
+passo largo passa bash "$QUI/prova_largo.sh" "$W/largo" 5000 &
+passo largo-piu passa bash "$QUI/prova_largo_piu.sh" "$W/largo-piu" 3000 &
+wait
+passo segno passa bash "$QUI/prova_segno.sh" "$W/segno" 5000 &
+passo x passa bash "$QUI/prova_x.sh" "$W/x" 3000 &
+passo pico passa bash "$QUI/prova_pico.sh" "$W/pico" &
+wait
 passo vecchio passa bash "$QUI/prova_vecchio.sh" "$W/vecchio" 3000
-passo pico passa bash "$QUI/prova_pico.sh" "$W/pico"
+compgen -G "$W/failed-*" > /dev/null && e=1
+[ "$(grep -c 'come atteso: si' "$R")" -eq 8 ] || e=1
 {
   echo "--- prova_nomi"; cat "$W/nomi/prova_nomi.txt"
   echo "--- prova_nomi --rotto"; cat "$W/nomi-rotto/prova_nomi-rotto.txt"

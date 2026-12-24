@@ -84,6 +84,15 @@ CARTELLE_IN_PIU = []
 TEMPO_BANCO = ['--timing']   # -I di genera.py, prima delle cartelle dei file del chip (revisione da capo, BASSO R3)
 
 
+def _verilator():
+    """Verilator's program without its Perl launcher, for the runs with no C++ build (-E, --json-only, --cc): the
+    launcher only sets VERILATOR_ROOT and starts it (same output on `-E -P` and `-E --dump-defines`, MISURATO), and
+    it is most of the time of a preprocessor run (114 ms with it, 7 ms without), and genera.py makes hundreds."""
+    base = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst')
+    os.environ['VERILATOR_ROOT'] = os.path.realpath(os.path.join(base, 'share', 'verilator'))
+    return os.path.join(base, 'bin', 'verilator_bin')
+
+
 def _cartelle(file_v):
     """-I date a genera.py, poi la cartella di lavoro, come le cerca Verilator 5.054 (prima le -I, poi la cartella di
     lavoro: provato con lo stesso header in tutte e due); poi, solo se lì non c'è, le cartelle dei file del chip, che
@@ -107,7 +116,7 @@ def testo_unico(file_v, cartella, top):
     compilazione come nel banco (revisione da capo, ALTO R1: circt-verilog prendeva i file uno per uno, e una macro
     definita in un file e provata in un altro dava un ramo diverso nel FNX-IR, chip q 42, guscio q 41 senza avvisi).
     -> (percorso del testo, file letti da Verilator)."""
-    verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
+    verilator = _verilator()
     r = subprocess.run([verilator, '-E', *TEMPO_BANCO, '-Wno-fatal', *_cartelle(file_v), *file_v], capture_output=True, text=True)
     if r.returncode:
         raise ErroreGuscio(f'Verilator -E (testo del chip) si è fermato: {_primo_errore(r.stderr)}')
@@ -141,7 +150,7 @@ def porte_da_verilog(file_v, top):
     (`[0:7]`, `[8:1]`, anche attraverso typedef, enum, parametri di tipo), o None per 1 bit senza intervallo (le porte
     struct e a più dimensioni le ferma prima il convertitore). Porte ANSI (`varType PORT`) e alla vecchia maniera
     (`output [7:0] q; reg [7:0] q;`: `varType VAR`), tutte con `isPrimaryIO` (revisori del giro 2)."""
-    verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
+    verilator = _verilator()
     with tempfile.TemporaryDirectory() as d:
         r = subprocess.run([verilator, '--json-only', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', top,
                             '-Mdir', d, *_cartelle(file_v), *file_v], capture_output=True, text=True)
@@ -165,7 +174,8 @@ def porte_da_verilog(file_v, top):
     cima = [m for m in moduli if m.get('name') == top]
     if len(cima) != 1:
         raise ErroreGuscio(f'segno delle porte: {len(cima)} moduli {top} nell\'albero di Verilator')
-    porte = {}
+    porte, enums = {}, {}
+    packages = _package_names(albero)
     for n in cima[0].get('stmtsp', []):          # le porte sono dichiarazioni dirette del modulo
         if isinstance(n, dict) and n.get('type') == 'VAR' and n.get('isPrimaryIO'):
             # un tipo con nome (typedef, anche in un package o uno dentro l'altro; enum; parametro di tipo) non ha
@@ -184,9 +194,51 @@ def porte_da_verilog(file_v, top):
                     break
                 tipo = tipi.get(dopo, {})
             segno = segno or bool(tipo.get('signed'))
+            e = _enum_port_type(n, tipi, packages)
+            if e:
+                enums[n['name']] = e
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
-    return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi), internals(albero, top, tipi)
+    return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi), \
+        {**internals(albero, top, tipi), 'enums': enums}
+
+
+def _package_names(tree):
+    names = set()
+
+    def visit(n):
+        if isinstance(n, dict):
+            if n.get('type') == 'PACKAGE':
+                names.add(n.get('name'))
+            for v in n.values():
+                visit(v)
+        elif isinstance(n, list):
+            for v in n:
+                visit(v)
+    visit(tree)
+    return names
+
+
+def _enum_port_type(port, types, packages):
+    """(package::type, four_state) when the port has an enum type with a name in one of the chip's packages, else
+    None. The wrapper has a copy of the package, so it declares the port with that type: with a vector, `.name()`,
+    `$typename` and `%p` on the wrapper's port gave something else (external reviewer of round 29, LOW: `p STOP` with
+    the chip, `p 2` with the wrapper). An enum without a package name (declared inside the module) stays a vector."""
+    t, seen = types.get(port.get('dtypep'), {}), set()
+    while t.get('type') in ('REFDTYPE', 'PARAMTYPEDTYPE') and t.get('addr') not in seen:
+        seen.add(t.get('addr'))
+        t = types.get(t.get('dtypep') if t.get('dtypep') != t.get('addr') else t.get('refDTypep'), {})
+    if t.get('type') != 'ENUMDTYPE':
+        return None
+    name = t.get('typedefName') or ''
+    pkg, sep, typ = name.partition('::')
+    if not sep or pkg not in packages or not SIMPLE_NAME.match(pkg) or not SIMPLE_NAME.match(typ):
+        return None
+    base, seen = types.get(t.get('refDTypep'), {}), set()
+    while base.get('type') in ('REFDTYPE', 'PARAMTYPEDTYPE') and base.get('addr') not in seen:
+        seen.add(base.get('addr'))
+        base = types.get(base.get('dtypep'), {})
+    return name, base.get('keyword') in ('logic', 'reg', 'integer')
 
 
 SIMPLE_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_$]*\Z')
@@ -894,7 +946,7 @@ PROVE_TEMPO = [('banco dopo', [], ['libera', 'propria', 'cima']),
 
 def _stato_tempo(file_v, cartelle):
     """-> {prova: testo} con lo stato del tempo visto dalle sonde intorno ai file file_v (vedi SONDE)."""
-    verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
+    verilator = _verilator()
     stato = {}
     with tempfile.TemporaryDirectory(prefix='fnx_sonde_') as d:
         for k, v in SONDE.items():
@@ -946,7 +998,7 @@ def controlla_stato(file_v, testo_guscio, top, cartelle):
             k = diverse[0]
             raise ErroreGuscio(f'stato del tempo diverso fra chip e guscio con le sonde ({k}): chip "{chip[k]}", guscio '
                                f'"{gus[k]}": il banco avrebbe ritardi diversi (forma non provata)')
-        verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
+        verilator = _verilator()
         def macro(arg, fv):
             def run(*a):
                 r = subprocess.run([verilator, '-E', *TEMPO_BANCO, '-P', '-Wno-fatal', *arg, *a], capture_output=True,
@@ -1417,7 +1469,7 @@ def direttive_da_verilog(file_v, top=None):
     dentro il modulo del chip, che vanno dentro il modulo del guscio (in Verilator 5.054 valgono anche per i moduli dopo
     senza un tempo loro, V3LinkLevel.cpp: revisore gstack del giro 16, ALTO, il guscio faceva 12.000 cicli invece di
     12)."""
-    verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
+    verilator = _verilator()
     def pre(*arg, piatto=True):
         r = subprocess.run([verilator, '-E', *TEMPO_BANCO, *(['-P'] if piatto else []), '-Wno-fatal', *_cartelle(file_v), *arg],
                            capture_output=True, text=True)
@@ -1626,10 +1678,25 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         return _decl(w, s, rng)
     # le uscite a registro hanno il valore iniziale del registro già nella dichiarazione, così valgono giuste anche al
     # tempo 0 prima dell'`initial` del guscio (revisore esterno del giro 2)
+    enums = (interni or {}).get('enums', {})
+
+    def cast(n, x):
+        """x as a value for output n: an enum port takes only its own type (IEEE 1800-2017 6.19.3)"""
+        return f"{enums[n][0]}'({x})" if n in enums else x
+
+    def decl_in(n, w):
+        if n in enums:
+            return f"  input {'wire' if enums[n][1] else 'var'} {enums[n][0]} {n}"
+        return f'  input wire {dp(n, w)}{n}'
+
+    def decl_out(n, w, t):
+        if n in enums:
+            return f"  output {'wire' if t == 'x' else 'var'} {enums[n][0]} {n}"
+        return f'  output {tipo_porta[t]} {dp(n, w)}{n}'
     decl_porte = [(clock, f'  input wire {clock}')] + \
-        [(n, f'  input wire {dp(n, w)}{n}') for n, w, _x in ingressi] + \
-        [(n, f'  output {tipo_porta[t]} {dp(n, w)}{n}' + (f" = {w}'h{inizi[n]:x}" if t == 'reg' else '') +
-          (f" = {w}'h{v:x}" if t == 'const' else '')) for n, w, t, v in uscite]
+        [(n, decl_in(n, w)) for n, w, _x in ingressi] + \
+        [(n, decl_out(n, w, t) + (' = ' + cast(n, f"{w}'h{inizi[n]:x}") if t == 'reg' else '') +
+          (' = ' + cast(n, f"{w}'h{v:x}") if t == 'const' else '')) for n, w, t, v in uscite]
     if porte:   # l'ordine del sorgente, per le istanze con le porte per posizione (revisore esterno del giro 4)
         ordine = list(porte)
         decl_porte.sort(key=lambda d: ordine.index(d[0]))
@@ -1806,7 +1873,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                       f'  wire fnx_dup_check_{i} = fnx_dup_{i}.FNX_GUSCIO_FERMO_{"interface" if k == "interface" else "module"}_{_safe(n)}_also_defined_by_the_bench;']
         r.append('  /* verilator lint_restore */')
     r += [f'  bit {_decl(w)}fnx_t_{n};' for n, w in reg_out]
-    r += [f"  assign {n} = 'x;" for n in senza]
+    r += [f"  assign {n} = {cast(n, chr(39) + 'x')};" for n in senza]
     # al tempo 0 il guscio non riscrive le uscite (hanno già il valore iniziale nella dichiarazione): controlla che
     # valgano quello del motore, così una scrittura del banco al tempo 0 fatta prima di questo `initial` lo ferma
     # (fatta dopo, la ferma il controllo del primo fronte) invece di essere cancellata (revisore esterno del giro 5)
@@ -1815,7 +1882,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                    f'non lo sa fare");' for n, _w in reg_out]
     # un'uscita che nel chip cambia con `=` in un always con un fronte cambia con `=` anche qui (revisore esterno del
     # giro 5); le altre con `<=`, come un registro normale
-    copia = ' '.join(f'{n} = fnx_t_{n};' if n in bloccanti else f'{n} <= fnx_t_{n};' for n, _w in reg_out)
+    copia = ' '.join(f"{n} {'=' if n in bloccanti else '<='} {cast(n, 'fnx_t_' + n)};" for n, _w in reg_out)
     t_out = ''.join(f', fnx_t_{n}' for n, _w in reg_out)
     r += ['  initial begin',
           f'    if (!$value$plusargs("FNXM_{top}=%s", fnx_file)) fnx_file = {testo_c(fnxm)};',
@@ -1962,6 +2029,8 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
            f'scambi {len(p.scambi)}',
            f'ingressi {len(ingressi)} (non usati dal motore: {[n for n, _w, x in ingressi if not x]})',
+           f'ports with an enum type of a chip package: '
+           f'{ {n: t for n, (t, _s) in sorted(((interni or {}).get("enums") or {}).items())} or "none"}',
            f'uscite a registro {sum(1 for u in uscite if u[2] == "reg")}; costanti: '
            f'{[u[0] for u in uscite if u[2] == "const"]}; a X (--senza): {[u[0] for u in uscite if u[2] == "x"]}',
            f'porte signed: {sorted(n for n, (s, _r) in porte_v.items() if s)}; intervalli diversi da [w-1:0]: '

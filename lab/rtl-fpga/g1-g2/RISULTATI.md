@@ -465,10 +465,9 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   clock nello stesso istante (`#0`): nel chip il secondo legge i registri prima dell'aggiornamento del primo, il
   motore ha già fatto un Vcycle (chip `q 01 at 45`, guscio `q 01 at 35`): ora il guscio si ferma mentre gira, con il
   motivo (`chip/clock_glitch.v`); (8) BASSI gstack sui conti di questo file (12 chip del giro 28, non 14 o 15) e sulla
-  frase del banco che usa un modulo del chip: corretti. Limite che resta, scritto (BASSO esterno): una porta di tipo
-  `enum` nel guscio è un vettore (`logic [1:0]`): gli stessi bit, ma `$typename` e `.name()` sul segnale del guscio
-  danno un'altra cosa (`p STOP` nel chip, `p 2` nel guscio). Soluzione: scrivere la porta con il nome del suo tipo,
-  ora che il package del chip è nel guscio (`en_pkg::st_t`), con il cast nel passaggio al motore; da fare prima di G3.
+  frase del banco che usa un modulo del chip: corretti. BASSO esterno, corretto prima del giro 31 (sotto): una porta di tipo
+  `enum` nel guscio era un vettore (`logic [1:0]`): gli stessi bit, ma `$typename` e `.name()` sul segnale del guscio
+  davano un'altra cosa (`p STOP` nel chip, `p 2` nel guscio).
   `fuzz_env.py` ha le forme nuove (righe vuote, commenti con `\` e righe `define nei corpi, `ifdef su una chiamata
   attraverso un'altra macro, package del chip importato o rifatto dal banco, etichette, direttiva e dichiarazione
   sulla stessa riga, fronti doppi), e correndo con le correzioni ha trovato da solo due difetti veri: (a) rifacendo
@@ -700,6 +699,24 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   `begin_keywords` in testa e una sola `end_keywords` in fondo, se il convertitore accetta i file veri (revisore
   gstack del giro 23, MEDIO: con il testo unico si fermava sempre; `chip/parole.v`, "q 42" con tutti e due, `.fnxm`
   f9141421..., lo stesso di `6db27969`).
+
+### Prima del giro 31 (24/12)
+
+- **`prova_vecchio.sh` intera, la prova che mancava:** esito 0 in 528 s (MISURATO, `risultati/prova_vecchio-giro31.txt`),
+  con il `genera.py` del giro 30 più le due modifiche qui sotto.
+- **Porta di tipo `enum`** (BASSO esterno del giro 29, limite scritto): se il tipo ha un nome in un package del chip, il
+  guscio, che ha già la copia del package, dichiara la porta con quel tipo (`input wire p::st_t d`, `output var
+  p::st_t q`) e mette i valori del motore con il cast. `.name()`, `%p` e `$typename` sulla porta del guscio danno le
+  stesse righe del chip (`chip/enum_port.sv`, `banco/tb_enum_port.sv`: ingresso, uscita a registro, uscita costante,
+  typedef di un enum, enum a 2 stati). Un enum dichiarato senza package (dentro il modulo) resta un vettore: limite.
+  `fuzz_env.py` ha la forma nuova; i semi dei giri prima danno gli stessi chip (374 su 400 fra 500 e 899, gli altri 26
+  sono quelli con l'enum; MISURATO).
+- **Tempo delle prove.** `genera.py` lancia Verilator centinaia di volte solo per il preprocessore, e quasi tutto il
+  tempo era il programma Perl che lo avvia (114 ms contro 7 ms, stessa uscita): ora chiama `verilator_bin`. Su 4 chip
+  (`bl`, `h`, `rb`, `wt`) da 15,6-22,6 s a 4,3-6,9 s, con il guscio uguale byte per byte (a parte la cartella del
+  `.fnxm`; MISURATO). `prova_vecchio.sh` fa girare 4 casi indipendenti alla volta (`FNX_POOL=1` per uno alla volta) e
+  `rifai_g12.sh` lancia insieme le prove indipendenti: nessuna prova tolta. Facoltativo: `OBJCACHE=ccache`.
+- `run_case.sh` (prima fuori dal repository): un banco con il chip e con il guscio, stessi file e opzioni.
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 

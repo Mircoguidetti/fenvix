@@ -22,6 +22,9 @@ directive after `endmodule : name` or after a /*verilator ...*/ comment on the s
 module that the bench may change (#(.P()), #(), defparam, with -Wno-PINNOTFOUND); an inner signal that the bench
 may read (dut.fz_cnt) or connect in a bind; binds with no connection into the top and into the sub-module.
 
+Before round 31 added: a package with an enum type and an output port of that type, read by the bench with .name()
+and $typename.
+
 Classes: same (same lines), stop (the wrapper does not compile and an error line has a FNX_GUSCIO name, or, from
 round 30, Verilator's "Found definition of 'N' as a CELL" on an inner name of the chip), stop_run (the wrapper
 stops while running with its own message), genera_stop (genera.py
@@ -123,6 +126,8 @@ def chip(r):
     param = r.random() < 0.3
     cnt = r.random() < 0.4
     pkg_after = pkg and r.random() < 0.4
+    # an own generator, so the seeds of the earlier rounds still make the same chips
+    enum = pkg and not pkg_after and random.Random(r.getstate()[1][0]).random() < 0.6
     end_dir = r.choice(['', '', '', ' `default_nettype wire', ' `unconnected_drive pull1', ' `nounconnected_drive',
                         ' `timescale 1us/1ns'])
     pkg_lines = []
@@ -131,6 +136,7 @@ def chip(r):
                      if r.random() < 0.5 else []) + \
             ['package fz_pkg;', f"  localparam [7:0] PK = 8'd{r.choice([0, 2, 4])};",
              '  task automatic wait3(); #3; endtask',
+             *(['  typedef enum logic [1:0] {E0, E1, E2, E3} e_t;'] if enum else []),
              'endpackage' + (' : fz_pkg' if label else '')]
     lines = head[:]
     if unit:
@@ -144,13 +150,15 @@ def chip(r):
                   'endmodule' + (' : fz_sub' if label else '') +
                   r.choice(['', ' /*verilator lint_off UNUSEDSIGNAL*/']) + r.choice(['', end_dir])]
     lines += [f"module fz{' #(parameter [7:0] P = 8' + chr(39) + 'd1)' if param else ''}"
-              '(input clk, input [7:0] d, output reg [7:0] q);', *body,
+              f"(input clk, input [7:0] d, output reg [7:0] q{', output fz_pkg::e_t e' if enum else ''});", *body,
               '`ifdef STEP', '  localparam [7:0] K = `STEP;', '`else', "  localparam [7:0] K = 8'd1;", '`endif',
               '`ifdef SEL', "  localparam [7:0] J = 8'd32;", '`else', "  localparam [7:0] J = 8'd0;", '`endif',
               '  wire [7:0] y;']
     lines += ['  fz_sub s(.a(d), .y(y));'] if sub else ['  assign y = d;']
     if cnt:
         lines += ["  reg [7:0] fz_cnt = 8'h00;", "  always @(posedge clk) fz_cnt <= fz_cnt + 8'd1;"]
+    if enum:
+        lines += ['  initial e = fz_pkg::E1;', '  always @(posedge clk) e <= fz_pkg::e_t\'(d[7:6] + e + 2\'d1);']
     lines += ["  initial q = 8'h00;", '  always @(posedge clk) q <= y + K + J' + (' + fz_pkg::PK' if pkg else '') +
               (' + P' if param else '') + ';',
               'endmodule' + (' : fz' if label else '') + end_dir, *(pkg_lines if pkg_after else []), *tail]
@@ -194,6 +202,7 @@ def bench(r, sub_clash, pkg, feats=()):
          '  initial begin', '    $printtimescale;',
          *(['    #5 clk = 1; #0 clk = 0; #0 clk = 1; #5 clk = 0;'] if glitch else []),   # round 29
          '    repeat (3) begin #5 clk = 1; #5 clk = 0; end', '    $display("q %h t %0t", q, $time);',
+         *(['    $display("e %s %s", dut.e.name(), $typename(dut.e));'] if 'enum' in feats else []),
          *(['    $display("PK %0d", PK);'] if uses_pkg else []),
          *(['    fz_pkg::wait3(); $display("wait3 t %0t", $time);'] if pkg and r.random() < 0.4 else []),
          *(['    $display("cnt %0d", dut.fz_cnt);'] if 'cnt' in feats and r.random() < 0.2 else []),
@@ -249,7 +258,8 @@ def one_seed(seed, genera, work, variants, lib):
     sub_clash = 'module fz_sub' in files['fz.v']
     pkg = 'package fz_pkg' in files['fz.v']
     for v in range(variants):
-        feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'module fz_sub'))
+        feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'module fz_sub'),
+                                   ('enum', 'output fz_pkg::e_t e'))
                  if s in files['fz.v']}
         before, tb, opts = bench(r, sub_clash, pkg, feats)
         pre = []

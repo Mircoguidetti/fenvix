@@ -114,6 +114,8 @@
 #    the same lines. chip/bind_inner.v and chip/bind_sub.v with a bind connected to an inner name,
 #    chip/hierarchy.v with a hierarchical read and chip/top_parameter.v with another value (-Wno-PINNOTFOUND): the
 #    wrapper must not build.
+#    Before round 31: chip/enum_port.sv (ports with an enum type of a package; .name(), %p and $typename read on the
+#    DUT's ports): chip and wrapper must give the same line.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -127,47 +129,70 @@ source "${FNX_STRUMENTI:-/home/claude/strumenti}/ambiente.sh"
 PY=${FNX_STRUMENTI:-/home/claude/strumenti}/venv/bin/python
 MOTORE=$QUI/../fase2/modello/motore.cpp
 J=$(nproc)
+# The independent cases of the long lists below run J at a time, one job each. A case that sets rc_* variables writes
+# them to a file, and `wait_pool` reads them back. FNX_POOL=1 runs one case at a time, as before.
+POOL=${FNX_POOL:-$J}
+PJ=$(( POOL > 1 ? 1 : J ))     # verilator -j inside a pool job
+mkdir -p "$LAV/rc"; rm -f "$LAV"/rc/*
+pool() {  # pool COMMAND...: run it in the background when one of the POOL places is free
+  while [ "$(jobs -rp | wc -l)" -ge "$POOL" ]; do wait -n || true; done
+  "$@" &
+}
+wait_pool() {
+  wait
+  if compgen -G "$LAV/rc/failed-*" > /dev/null; then
+    for f in "$LAV"/rc/failed-*; do echo "genera.py failed: ${f##*/failed-}"; cat "$LAV/genera-${f##*/failed-}.log"; done
+    exit 1
+  fi
+  local f
+  for f in "$LAV"/rc/*.sh; do [ -f "$f" ] && source "$f"; done
+}
+gen_job() {  # gen_job NAME RC-VARIABLE ARGUMENTS...: genera.py; with "-" it must succeed
+  local n=$1 v=$2 r; shift 2
+  "$PY" -I "$QUI/genera.py" "$@" > "$LAV/genera-$n.log" 2>&1; r=$?
+  if [ "$v" != - ]; then echo "$v=$r" > "$LAV/rc/gen-$n.sh"; elif [ $r -ne 0 ]; then touch "$LAV/rc/failed-$n"; fi
+}
+gen_ok() {  # gen_ok NAME TOP FILES...: genera.py must succeed
+  local n=$1 t=$2; shift 2
+  "$PY" -I "$QUI/genera.py" --top "$t" --verilog "$@" -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1 || touch "$LAV/rc/failed-$n"
+}
 g++ -std=c++17 -O2 -shared -fPIC -DSORGENTE_SHA="\"$(sha256sum "$MOTORE" | cut -d' ' -f1)\"" "$MOTORE" -o "$LAV/libmotore.so"
 VL="verilator -Wno-fatal -Wno-lint -Wno-style --binary -j $J --x-initial 0 --x-assign 0 --top-module tb"
 esito=0
-for chip in vecchio tipi pos bl; do
-  "$PY" -I "$QUI/genera.py" --top $chip --verilog "$QUI/chip/$chip.v" -o "$LAV/gen-$chip" > "$LAV/genera-$chip.log" 2>&1 \
-    || { cat "$LAV/genera-$chip.log"; exit 1; }
-  "$PY" -I "$QUI/genera.py" --top $chip --fnx "$LAV/gen-$chip/$chip.fnx" --nessun-segno -o "$LAV/gen-$chip-intervalli" \
-    > "$LAV/genera-$chip-intervalli.log" 2>&1 || { cat "$LAV/genera-$chip-intervalli.log"; exit 1; }
-done
-"$PY" -I "$QUI/genera.py" --top ar --verilog "$QUI/chip/ar.v" -o "$LAV/gen-ar" > "$LAV/genera-ar.log" 2>&1; rc_ar=$?
-"$PY" -I "$QUI/genera.py" --top ar --verilog "$QUI/chip/ar_xref.v" -o "$LAV/gen-ar_xref" > "$LAV/genera-ar_xref.log" 2>&1; rc_arx=$?
-"$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori" > "$LAV/genera-mem_fuori.log" 2>&1; rc_mf=$?
-"$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori-solo-accetta" --accetta-rapporto \
-  > "$LAV/genera-mem_fuori-solo-accetta.log" 2>&1; rc_mfs=$?
-"$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori-accetta" --accetta-rapporto \
-  --senza-confronto > "$LAV/genera-mem_fuori-accetta.log" 2>&1; rc_mfa=$?
-"$PY" -I "$QUI/genera.py" --top sva --verilog "$QUI/chip/sva.sv" -o "$LAV/gen-sva" > "$LAV/genera-sva.log" 2>&1; rc_sva=$?
-"$PY" -I "$QUI/genera.py" --top bf --verilog "$QUI/chip/bit_fuori.v" -o "$LAV/gen-bit_fuori" > "$LAV/genera-bit_fuori.log" 2>&1; rc_bf=$?
-"$PY" -I "$QUI/genera.py" --top un --verilog "$QUI/chip/unico.sv" -o "$LAV/gen-unico" > "$LAV/genera-unico.log" 2>&1; rc_un=$?
-"$PY" -I "$QUI/genera.py" --top tg --verilog "$QUI/chip/tagliato.v" -o "$LAV/gen-tagliato" > "$LAV/genera-tagliato.log" 2>&1; rc_tg=$?
-"$PY" -I "$QUI/genera.py" --top cp --verilog "$QUI/chip/caso_pieno.v" -o "$LAV/gen-caso_pieno" > "$LAV/genera-caso_pieno.log" 2>&1; rc_cp=$?
-"$PY" -I "$QUI/genera.py" --top bl --verilog "$QUI/chip/bl_corpo.v" -o "$LAV/gen-bl_corpo-confronto" > "$LAV/genera-bl_corpo-confronto.log" 2>&1; rc_bcc=$?
-"$PY" -I "$QUI/genera.py" --top rn --verilog "$QUI/chip/reset_ni.v" -o "$LAV/gen-reset_ni" > "$LAV/genera-reset_ni.log" 2>&1; rc_rn=$?
-"$PY" -I "$QUI/genera.py" --top ra --verilog "$QUI/chip/reset_axi.v" -o "$LAV/gen-reset_axi" > "$LAV/genera-reset_axi.log" 2>&1; rc_ra=$?
-"$PY" -I "$QUI/genera.py" --top rl --verilog "$QUI/chip/reset_lungo.v" -o "$LAV/gen-reset_lungo" > "$LAV/genera-reset_lungo.log" 2>&1; rc_rl=$?
-"$PY" -I "$QUI/genera.py" --top r4 --verilog "$QUI/chip/reset_quattro.v" -o "$LAV/gen-reset_quattro" > "$LAV/genera-reset_quattro.log" 2>&1; rc_r4=$?
-"$PY" -I "$QUI/genera.py" --top tm --verilog "$QUI/chip/timer.v" -o "$LAV/gen-timer" > "$LAV/genera-timer.log" 2>&1; rc_tm=$?
-"$PY" -I "$QUI/genera.py" --top tr --verilog "$QUI/chip/trappola.v" -o "$LAV/gen-trappola" > "$LAV/genera-trappola.log" 2>&1; rc_tr=$?
-"$PY" -I "$QUI/genera.py" --top sc --verilog "$QUI/chip/scala.v" -o "$LAV/gen-scala" > "$LAV/genera-scala.log" 2>&1 \
-  || { cat "$LAV/genera-scala.log"; exit 1; }
-"$PY" -I "$QUI/genera.py" --top gn --verilog "$QUI/chip/generato.v" -o "$LAV/gen-generato" > "$LAV/genera-generato.log" 2>&1; rc_gn=$?
-"$PY" -I "$QUI/genera.py" --top bd --verilog "$QUI/chip/bit_dentro.v" -o "$LAV/gen-bit_dentro" > "$LAV/genera-bit_dentro.log" 2>&1 \
-  || { cat "$LAV/genera-bit_dentro.log"; exit 1; }
+gen_two() {  # the wrapper of a chip, then the one without the source from the same FNX-IR
+  gen_job "$1" - --top "$1" --verilog "$QUI/chip/$1.v" -o "$LAV/gen-$1"
+  gen_job "$1-intervalli" - --top "$1" --fnx "$LAV/gen-$1/$1.fnx" --nessun-segno -o "$LAV/gen-$1-intervalli"
+}
+for chip in vecchio tipi pos bl; do pool gen_two $chip; done
+pool gen_job "ar" rc_ar --top ar --verilog "$QUI/chip/ar.v" -o "$LAV/gen-ar"
+pool gen_job "ar_xref" rc_arx --top ar --verilog "$QUI/chip/ar_xref.v" -o "$LAV/gen-ar_xref"
+pool gen_job "mem_fuori" rc_mf --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori"
+pool gen_job "mem_fuori-solo-accetta" rc_mfs --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori-solo-accetta" --accetta-rapporto
+pool gen_job "mem_fuori-accetta" rc_mfa --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori-accetta" --accetta-rapporto \
+  --senza-confronto
+pool gen_job "sva" rc_sva --top sva --verilog "$QUI/chip/sva.sv" -o "$LAV/gen-sva"
+pool gen_job "bit_fuori" rc_bf --top bf --verilog "$QUI/chip/bit_fuori.v" -o "$LAV/gen-bit_fuori"
+pool gen_job "unico" rc_un --top un --verilog "$QUI/chip/unico.sv" -o "$LAV/gen-unico"
+pool gen_job "tagliato" rc_tg --top tg --verilog "$QUI/chip/tagliato.v" -o "$LAV/gen-tagliato"
+pool gen_job "caso_pieno" rc_cp --top cp --verilog "$QUI/chip/caso_pieno.v" -o "$LAV/gen-caso_pieno"
+pool gen_job "bl_corpo-confronto" rc_bcc --top bl --verilog "$QUI/chip/bl_corpo.v" -o "$LAV/gen-bl_corpo-confronto"
+pool gen_job "reset_ni" rc_rn --top rn --verilog "$QUI/chip/reset_ni.v" -o "$LAV/gen-reset_ni"
+pool gen_job "reset_axi" rc_ra --top ra --verilog "$QUI/chip/reset_axi.v" -o "$LAV/gen-reset_axi"
+pool gen_job "reset_lungo" rc_rl --top rl --verilog "$QUI/chip/reset_lungo.v" -o "$LAV/gen-reset_lungo"
+pool gen_job "reset_quattro" rc_r4 --top r4 --verilog "$QUI/chip/reset_quattro.v" -o "$LAV/gen-reset_quattro"
+pool gen_job "timer" rc_tm --top tm --verilog "$QUI/chip/timer.v" -o "$LAV/gen-timer"
+pool gen_job "trappola" rc_tr --top tr --verilog "$QUI/chip/trappola.v" -o "$LAV/gen-trappola"
+pool gen_job "scala" - --top sc --verilog "$QUI/chip/scala.v" -o "$LAV/gen-scala"
+pool gen_job "generato" rc_gn --top gn --verilog "$QUI/chip/generato.v" -o "$LAV/gen-generato"
+pool gen_job "bit_dentro" - --top bd --verilog "$QUI/chip/bit_dentro.v" -o "$LAV/gen-bit_dentro"
 for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
   F=$QUI/chip/$v.v; [ -f "$F" ] || F=$QUI/chip/$v.sv
   # bl_corpo e bl_sempre hanno il fronte nel corpo del blocco: il Verilator del confronto della fase 1 (--no-timing)
   # non li costruisce, quindi qui senza confronto (il guscio lo prova contro il chip con tb_bl.sv)
   SC=""; case $v in bl_corpo|bl_sempre) SC=--senza-confronto;; esac
-  "$PY" -I "$QUI/genera.py" --top bl --verilog "$F" -o "$LAV/gen-$v" $SC > "$LAV/genera-$v.log" 2>&1 \
-    || { cat "$LAV/genera-$v.log"; exit 1; }
+  pool gen_job "$v" - --top bl --verilog "$F" -o "$LAV/gen-$v" $SC
 done
+wait_pool
 # il guscio di vecchio senza il valore iniziale nella dichiarazione delle uscite
 mkdir -p "$LAV/gen-vecchio-senza-inizio"
 cp "$LAV/gen-vecchio/guscio_vecchio.cpp" "$LAV/gen-vecchio-senza-inizio/"
@@ -216,19 +241,20 @@ corsa bit_dentro-gus tb_bit $(gus gen-bit_dentro bd) || { echo "bit_dentro-gus: 
 corsa scrivi-rtl tb_scrivi "$QUI/chip/vecchio.v"; rc_scrivi_rtl=$?
 corsa scrivi-gus tb_scrivi $(gus gen-vecchio vecchio); rc_scrivi_gus=$?
 # il chip (o il guscio) prima del banco, così il banco eredita il `timescale e il `define del file del chip
-prima() {  # prima NOME TOP CHIP BANCO: genera, poi chip e guscio prima del banco; rc_prima_NOME = 0 se le righe tb_ sono uguali
+run_first() {  # prima NOME TOP CHIP BANCO: genera, poi chip e guscio prima del banco; rc_prima_NOME = 0 se le righe tb_ sono uguali
   local n=$1 t=$2 c=$3 b=$4 r=1
   "$PY" -I "$QUI/genera.py" --top "$t" --verilog "$QUI/chip/$c" -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1 \
-    || { cat "$LAV/genera-$n.log"; exit 1; }
+    || { touch "$LAV/rc/failed-$n"; return; }
   # shellcheck disable=SC2046
-  $VL -Mdir "$LAV/obj-$n-rtl" "$QUI/chip/$c" "$QUI/banco/$b" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
+  ${VL/-j $J/-j $PJ} -Mdir "$LAV/obj-$n-rtl" "$QUI/chip/$c" "$QUI/banco/$b" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
     && "$LAV/obj-$n-rtl/Vtb" > "$LAV/corsa-$n-rtl.log" 2>&1 \
-    && $VL -Mdir "$LAV/obj-$n-gus" $(gus "gen-$n" "$t") "$QUI/banco/$b" > "$LAV/costruisci-$n-gus.log" 2>&1 \
+    && ${VL/-j $J/-j $PJ} -Mdir "$LAV/obj-$n-gus" $(gus "gen-$n" "$t") "$QUI/banco/$b" > "$LAV/costruisci-$n-gus.log" 2>&1 \
     && "$LAV/obj-$n-gus/Vtb" > "$LAV/corsa-$n-gus.log" 2>&1 \
     && [ -n "$(grep '^tb_' "$LAV/corsa-$n-rtl.log")" ] \
     && [ "$(grep '^tb_' "$LAV/corsa-$n-rtl.log")" = "$(grep '^tb_' "$LAV/corsa-$n-gus.log")" ] && r=0
-  eval "rc_prima_$n=$r"
+  echo "rc_prima_$n=$r" > "$LAV/rc/first-$n.sh"
 }
+prima() { pool run_first "$@"; }
 prima registro_fisso rb registro_fisso.v tb_registro.sv
 prima unita tu unita.sv tb_unita.sv
 prima spinta ud spinta.v tb_spinta.sv
@@ -240,6 +266,7 @@ prima macro_verilator mv macro_verilator.v tb_macro_verilator.sv
 prima macro_serie ms macro_serie.v tb_macro_serie.sv
 prima macro_dentro md macro_dentro.v tb_macro_dentro.sv
 prima macro_corpo mc macro_corpo.v tb_macro_corpo.sv
+wait_pool
 con_define() {  # con_define NOME TOP DEFINE...: chip e guscio (già generato da prima) con i define; rc_cd_NOME_rtl/_gus
   local n=$1 t=$2; shift 2
   $VL "$@" -Mdir "$LAV/obj-$n-rtl-def" "$QUI/chip/$n.v" "$QUI/banco/tb_$n.sv" > "$LAV/costruisci-$n-rtl-def.log" 2>&1 \
@@ -304,28 +331,24 @@ $VL -Mdir "$LAV/obj-scala-gus" $(gus gen-scala sc) "$QUI/banco/tb_scala.sv" > "$
 # riga. coppia NOME TOP "OPZIONI-VERILATOR" "FILE-DEL-CHIP" BANCO ["FILE-PRIMA" [GEN]]: le opzioni valgono per tutti
 # e due (anche i +define+), i file prima si compilano
 # prima del chip e del guscio; GEN è la cartella del guscio se non è gen-NOME
-coppia() {
+run_pair() {
   local n=$1 t=$2 o=$3 c=$4 b=$5 p=${6:-} g=${7:-gen-$1}
   # shellcheck disable=SC2086
-  $VL $o -Mdir "$LAV/obj-$n-rtl" $p $c "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
-    && "$LAV/obj-$n-rtl/Vtb" > "$LAV/corsa-$n-rtl.log" 2>&1; eval "rc_${n}_rtl=$?"
+  ${VL/-j $J/-j $PJ} $o -Mdir "$LAV/obj-$n-rtl" $p $c "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
+    && "$LAV/obj-$n-rtl/Vtb" > "$LAV/corsa-$n-rtl.log" 2>&1; echo "rc_${n}_rtl=$?" > "$LAV/rc/pair-$n.sh"
   # shellcheck disable=SC2046,SC2086
-  $VL $o -Mdir "$LAV/obj-$n-gus" $p $(gus $g $t) "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-gus.log" 2>&1 \
-    && "$LAV/obj-$n-gus/Vtb" > "$LAV/corsa-$n-gus.log" 2>&1; eval "rc_${n}_gus=$?"
+  ${VL/-j $J/-j $PJ} $o -Mdir "$LAV/obj-$n-gus" $p $(gus $g $t) "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-gus.log" 2>&1 \
+    && "$LAV/obj-$n-gus/Vtb" > "$LAV/corsa-$n-gus.log" 2>&1; echo "rc_${n}_gus=$?" >> "$LAV/rc/pair-$n.sh"
 }
+coppia() { pool run_pair "$@"; }
 OR="$QUI/chip/ordine/def.v $QUI/chip/ordine/ordine.v"; P2="$QUI/chip/precisione_due/top.v $QUI/chip/precisione_due/sub.v"
 # shellcheck disable=SC2086
-"$PY" -I "$QUI/genera.py" --top oc --verilog $OR -o "$LAV/gen-ordine" > "$LAV/genera-ordine.log" 2>&1 \
-  || { cat "$LAV/genera-ordine.log"; exit 1; }
-"$PY" -I "$QUI/genera.py" --top prec --verilog "$QUI/chip/precisione.v" -o "$LAV/gen-precisione" > "$LAV/genera-precisione.log" 2>&1 \
-  || { cat "$LAV/genera-precisione.log"; exit 1; }
+pool gen_job "ordine" - --top oc --verilog $OR -o "$LAV/gen-ordine"
+pool gen_job "precisione" - --top prec --verilog "$QUI/chip/precisione.v" -o "$LAV/gen-precisione"
 # shellcheck disable=SC2086
-"$PY" -I "$QUI/genera.py" --top prec --verilog $P2 -o "$LAV/gen-precisione_due" > "$LAV/genera-precisione_due.log" 2>&1 \
-  || { cat "$LAV/genera-precisione_due.log"; exit 1; }
-"$PY" -I "$QUI/genera.py" --top ic --verilog "$QUI/chip/separati/rtl/ic.v" -I "$QUI/chip/separati/include" -o "$LAV/gen-separati" \
-  > "$LAV/genera-separati.log" 2>&1 || { cat "$LAV/genera-separati.log"; exit 1; }
-"$PY" -I "$QUI/genera.py" --top ic --verilog "$QUI/chip/separati/rtl/ic.v" -o "$LAV/gen-separati-senza-I" \
-  > "$LAV/genera-separati-senza-I.log" 2>&1; rc_sep_senza=$?
+pool gen_job "precisione_due" - --top prec --verilog $P2 -o "$LAV/gen-precisione_due"
+pool gen_job "separati" - --top ic --verilog "$QUI/chip/separati/rtl/ic.v" -I "$QUI/chip/separati/include" -o "$LAV/gen-separati"
+pool gen_job "separati-senza-I" rc_sep_senza --top ic --verilog "$QUI/chip/separati/rtl/ic.v" -o "$LAV/gen-separati-senza-I"
 TD="$QUI/chip/tempo_defs/defs.v $QUI/chip/tempo_defs/top.v"
 for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec $QUI/chip/tempo_coda.v" \
          "tempo_defs prec $TD" "tempo_resetall prec $QUI/chip/tempo_resetall.v" "parole bk $QUI/chip/parole.v" \
@@ -362,21 +385,18 @@ for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec 
          "package_timescale wt $QUI/chip/package_timescale/pkg.sv $QUI/chip/package_timescale/top.sv" \
          "end_label_directive ud5 $QUI/chip/end_label_directive.v" "comment_directive ud5 $QUI/chip/comment_directive.v" \
          "bind_inner bd $QUI/chip/bind_inner.v" "bind_sub bs $QUI/chip/bind_sub.v" "hierarchy h $QUI/chip/hierarchy.v" \
-         "top_parameter pm $QUI/chip/top_parameter.v" "generate_else_if ei $QUI/chip/generate_else_if.v"; do
+         "top_parameter pm $QUI/chip/top_parameter.v" "generate_else_if ei $QUI/chip/generate_else_if.v" \
+         "enum_port enum_port $QUI/chip/enum_port.sv"; do
   # shellcheck disable=SC2086
   set -- $x; n=$1 t=$2; shift 2
-  # shellcheck disable=SC2068
-  "$PY" -I "$QUI/genera.py" --top "$t" --verilog $@ -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1 \
-    || { cat "$LAV/genera-$n.log"; exit 1; }
+  pool gen_ok "$n" "$t" "$@"
 done
+wait_pool
 # chiamati dalla cartella del chip: l'include si cerca prima lì, come fa Verilator
 CL="$QUI/chip/cartella_lavoro"
-"$PY" -I "$QUI/genera.py" --top ma --verilog "$QUI/chip/macro_parametro.v" -o "$LAV/gen-macro_parametro" \
-  > "$LAV/genera-macro_parametro.log" 2>&1; rc_ma=$?
-"$PY" -I "$QUI/genera.py" --top ma --verilog "$QUI/chip/include_mancante.v" -o "$LAV/gen-include_mancante" \
-  > "$LAV/genera-include_mancante.log" 2>&1; rc_im=$?
-"$PY" -I "$QUI/genera.py" --top ma --verilog "$QUI/chip/macro_incollata.v" -o "$LAV/gen-macro_incollata" \
-  > "$LAV/genera-macro_incollata.log" 2>&1; rc_mi=$?
+pool gen_job "macro_parametro" rc_ma --top ma --verilog "$QUI/chip/macro_parametro.v" -o "$LAV/gen-macro_parametro"
+pool gen_job "include_mancante" rc_im --top ma --verilog "$QUI/chip/include_mancante.v" -o "$LAV/gen-include_mancante"
+pool gen_job "macro_incollata" rc_mi --top ma --verilog "$QUI/chip/macro_incollata.v" -o "$LAV/gen-macro_incollata"
 (cd "$CL" && "$PY" -I "$QUI/genera.py" --top ord2 --verilog rtl/top.v -o "$LAV/gen-cartella_lavoro") \
   > "$LAV/genera-cartella_lavoro.log" 2>&1 || { cat "$LAV/genera-cartella_lavoro.log"; exit 1; }
 coppia ordine oc "" "$OR" tb_ordine
@@ -391,10 +411,7 @@ coppia parole bk "" "$QUI/chip/parole.v" tb_parole
 SH="-I$QUI/chip/serie_header"
 coppia serie_header vs "$SH" "$QUI/chip/serie_header/vs.v" tb_serie_header
 DEFINE_SH="+define+PASSO=8'h05"
-coppia serie_header_def vs "$SH $DEFINE_SH" "$QUI/chip/serie_header/vs.v" tb_serie_header
-# shellcheck disable=SC2046
-$VL "$DEFINE_SH" -Mdir "$LAV/obj-serie_header_def-gus" $(gus gen-serie_header vs) "$QUI/banco/tb_serie_header.sv" \
-  > "$LAV/costruisci-serie_header_def-gus.log" 2>&1; rc_serie_header_def_gus=$?
+coppia serie_header_def vs "$SH $DEFINE_SH" "$QUI/chip/serie_header/vs.v" tb_serie_header "" gen-serie_header
 ER="$QUI/chip/eredita/sub.sv $QUI/chip/eredita/top.v"
 coppia undefineall ua "" "$QUI/chip/undefineall.v" tb_undefineall
 coppia undefineall_def ua "+define+VELOCE" "$QUI/chip/undefineall.v" tb_undefineall "" gen-undefineall
@@ -502,7 +519,9 @@ coppia hierarchy_read h "" "$QUI/chip/hierarchy.v" tb_hierarchy_read "" gen-hier
 coppia top_parameter pm "-Wno-PINNOTFOUND" "$QUI/chip/top_parameter.v" tb_top_parameter
 coppia top_parameter_same pm "" "$QUI/chip/top_parameter.v" tb_top_parameter_same "" gen-top_parameter
 coppia generate_else_if ei "" "$QUI/chip/generate_else_if.v" tb_generate_else_if
+coppia enum_port enum_port "" "$QUI/chip/enum_port.sv" tb_enum_port
 coppia verilator_macro_def cv "+define+SV_COV_OK=2" "$QUI/chip/verilator_macro.v" tb_verilator_macro "" gen-verilator_macro
+wait_pool
 (cd "$CL" && $VL -Mdir "$LAV/obj-cartella_lavoro-rtl" rtl/top.v "$QUI/banco/tb_cartella_lavoro.sv" \
   > "$LAV/costruisci-cartella_lavoro-rtl.log" 2>&1 && "$LAV/obj-cartella_lavoro-rtl/Vtb" > "$LAV/corsa-cartella_lavoro-rtl.log" 2>&1)
 rc_cartella_lavoro_rtl=$?
@@ -558,7 +577,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before package_timescale end_label_directive comment_directive bind_inner bind_sub bind_sub_nc hierarchy hierarchy_read top_parameter top_parameter_same generate_else_if; do
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before package_timescale end_label_directive comment_directive bind_inner bind_sub bind_sub_nc hierarchy hierarchy_read top_parameter top_parameter_same generate_else_if enum_port; do
     echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-gus.log") $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z0-9_]*' "$LAV/costruisci-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
@@ -767,6 +786,7 @@ cmp -s <(grep -v '^-\|^guscio' "$LAV/corsa-hierarchy-rtl.log") <(grep -v '^-\|^g
 uguali top_parameter_same 'tb_pm0: q 12 STEP 1'
 uguali generate_else_if 'mon tb.dut.genblk1.u_b.u_mon'
 uguali generate_else_if 'mon tb.dut.nb.u_n.u_mon'
+uguali enum_port 'tb_enum_port: RUN B1 STOP STOP STOP STOP B0 B0 n 1 enum enum_port_pkg::st_t enum enum_port_pkg::b_t'
 stopped bind_inner 'tb_bd: q 4' "Found definition of 'cnt' as a CELL"
 stopped bind_sub 'tb_bs: q 5' "Found definition of 'seen' as a CELL"
 stopped hierarchy_read 'tb_h3: q 5 t 5' "Found definition of 'dut.u_m.t' as a CELL"
