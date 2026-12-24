@@ -10,6 +10,7 @@ import tempfile
 
 OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "--no-assert", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-fno-life-post"]   # what the reference of the project uses; the pass LifePost is off because with public variables Verilator 5.054 gives wrong values there (casi/giro9/F_lifepost.sv)
 KEYWORDS = {"integer": 32, "int": 32, "time": 64, "longint": 64, "shortint": 16, "byte": 8, "logic": 1, "bit": 1, "LOGIC_IMPLICIT": 1, "genvar": 32, "integer2state": 32, "chandle": None, "CData": 8, "SData": 16, "IData": 32, "QData": 64}
+DIES = "Verilator dies on this file"
 SKIPPED = {"REFDTYPE", "ENUMDTYPE", "CONSTDTYPE", "DEFIMPLICITDTYPE", "PARAMTYPEDTYPE"}
 
 
@@ -21,15 +22,17 @@ class NoReference(Exception):
     """Verilator itself does not accept the circuit"""
 
 
-def verilator(files, top, folder, defines=(), options=(), level=3, public=True):
+def verilator(files, top, folder, defines=(), options=(), passes=("V3Active", "V3Sched"), public=True):
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
-    turns off some of the ways in which Verilator puts the wires in order"""
-    cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *OPTIONS[not public:], *options, "--dumpi-tree-json", str(level), "--top-module", top, "--prefix", "Vt",
+    turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if there are none: many GB for a large circuit).
+    public None: the options that somebody who only wants a fast model would give"""
+    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "3")] if passes else ["--dumpi-tree-json", "9"]
+    cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *(OPTIONS if public else OPTIONS[1:] if public is False else OPTIONS[1:-1]), *options, *dumps, "--top-module", top, "--prefix", "Vt",
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if r.returncode:
         m = re.search(r"%Error[^\n]*?: ([^\n]*)", r.stderr)
-        raise NoReference(m.group(1)[:200] if m and not re.search(r"Verilator threw signal|Command Failed", m.group(0)) else "Verilator dies on this file")
+        raise NoReference(m.group(1)[:200] if m and not re.search(r"Verilator threw signal|Command Failed", m.group(0)) else DIES)
     return folder
 
 
@@ -122,19 +125,19 @@ def divisions(files, top, defines=(), options=()):
     it is 1 also for x = 0); "zero" (a table took their place: V3Table computes every value, and 0 / 0 is 0 there); "mixed" (not the same for all of them)"""
     folder, seen = tempfile.mkdtemp(prefix="div_"), {}
     try:
-        verilator(files, top, folder, defines, options, level=9)
+        verilator(files, top, folder, defines, options, passes=())
         found = sorted(glob.glob(os.path.join(folder, "Vt_*.tree.json"))); first = next(k for k, f in enumerate(found) if f.endswith("_active.tree.json"))
         for k, f in enumerate(found[first:]):
             with open(f) as h: text = h.read()
             lines = re.findall(r'"type":"DIVS?",(?:"name":"[^"]*",)?"addr":"[^"]*","loc":"([^"]*)"', text); now = {x: lines.count(x) for x in set(lines)}
             if len(lines) != len(re.findall(r'"type":"DIVS?"', text)): raise Stop("division: a line of Verilator's tree that is not understood")
-            for x in now.keys() | seen.keys(): seen.setdefault(x, [0] * k).append((now.get(x, 0), f.endswith("_table.tree.json")))
+            for x in now.keys() | seen.keys(): seen.setdefault(x, [0] * k).append((now.get(x, 0), "table" if f.endswith("_table.tree.json") else "merged" if "_dfg" in f and lines else "one"))
     finally: shutil.rmtree(folder, ignore_errors=True)
     out = {}
     for x, steps in seen.items():
         if steps[0] == 0: out[x] = "mixed"; continue   # it was not there at the pass `active`
-        gone = {table for (n, _), (m, table) in zip(steps, steps[1:]) if m < n}
-        out[x] = "kept" if not gone else "mixed" if steps[-1][0] or len(gone) > 1 else "zero" if gone == {True} else "one"
+        gone = {how for (n, _), (m, how) in zip(steps, steps[1:]) if m < n}   # "merged": the pass `dfg` also puts equal operations together, and there are others left
+        out[x] = "kept" if not gone else "mixed" if steps[-1][0] or len(gone) > 1 or gone == {"merged"} else "zero" if gone == {"table"} else "one"
     return out
 
 

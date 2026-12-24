@@ -1,0 +1,5 @@
+  Vcycles: 940
+  read in the cycle of a rewrite: 173
+  refused: 12
+  registers compared: 13168640
+P6 passes: 200 circuits from seed 0, 0 failed, 46 s

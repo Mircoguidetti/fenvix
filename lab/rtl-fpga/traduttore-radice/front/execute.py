@@ -55,20 +55,20 @@ class State:
 
 
 class Runner:
-    def __init__(self, tree, graph, divisions, junk=False):
+    def __init__(self, tree, graph, junk=False):
         """junk: the bits that have no value of their own in the C++ of Verilator become leaves, so that the bench can tell which results depend on them. They are:
         - bits read past the end of a vector at a position that changes (x for the standard, 0 here; Verilator reads what lies beyond, or shifts by more than the C++ allows);
         - a value of 32 bits shifted left by 32 or more for a wider result (undefined in C++, 0 here);
         - `~(a != b) >> n` and `-(a != b) < c` on 32 bits, where Verilator 5.054 is wrong: in its C++ such a value is an `int`, and when it is negative ones come in from
           the left and it is less than zero (the standard wants a number without sign, as here)"""
         self.junk = junk
-        self.tree, self.g, self.exits, self.steps, self.divisions = tree, graph, {}, 0, divisions   # divisions: node -> places in the source
+        self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.kinds = {}       # variable -> set of "=" and "<="
         self.reads = set()    # variables that were read before being written here
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
-        self.conditional, self.covered = 0, {}
+        self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
         self.frames, self.calls = [], 0   # functions that Verilator has not put inside their caller: {address of a local variable: its name here}
 
     # ---------- variables
@@ -156,9 +156,7 @@ class Runner:
             a, b, w = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st), self.width(n)
             self.check(n, w, a, b)
             if t not in ("DIV", "DIVS"): return g.op(SAME_WIDTH[t], w, [a, b])
-            r = (g.make if g.value(a) == g.value(b) == 0 else g.op)(SAME_WIDTH[t], w, [a, b])   # Verilator may make 1 of 0 / 0: Netlist.division decides
-            if g.nodes[r][0] in ("divu", "divs"): self.divisions.setdefault(r, set()).add(n["loc"])
-            return r
+            return (g.make if g.value(a) == g.value(b) == 0 else g.op)(SAME_WIDTH[t], w, [a, b], (n["loc"],))   # with its place: Verilator may make 1 of 0 / 0, Netlist.division decides
         if t in COMPARE:
             a, b = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st)
             if g.width(a) != g.width(b): raise Stop(f"{place(n)}: {t} between {g.width(a)} and {g.width(b)} bits")
@@ -177,8 +175,12 @@ class Runner:
             return r
         if t == "SEL": return self.select(n, st)
         if t == "ARRAYSEL":
+            inside = n
+            while inside["type"] == "ARRAYSEL": inside = inside["fromp"][0]
             var, address = self.array(n, st)
-            return self.element(st, var, address)
+            if inside["type"] != "SAMPLED": return self.element(st, var, address)
+            if g.support(address, sampled=False): raise Stop(f"{place(n)}: element of a $sampled array at a position that is not sampled")
+            self.samples = True; x = self.element(State(g.const(1, 1)), var, g.plain(address)); return x if g.value(x) is not None else g.make("sampled", g.width(x), (x,))
         if t in ("EXTEND", "EXTENDS"):
             a, w = self.expr(n["lhsp"][0], st), self.width(n)
             if g.width(a) > w: raise Stop(f"{place(n)}: extension from {g.width(a)} to {w} bits")
@@ -230,7 +232,8 @@ class Runner:
             if self.block(n["stmtsp"], st) is not st: raise Stop(f"{place(n)}: jump inside an expression")
             if self.conditional and any(not self.tree.variables[v][0].split(".")[-1].startswith("__V") for v in set(st.now) - before): raise Stop(f"{place(n)}: assignment in a part of an expression that may not be computed")
             return self.expr(n["resultp"][0], st)
-        if t == "SAMPLED": return self.expr(n["exprp"][0], State(g.const(1, 1)))   # the value before this clock edge
+        if t == "SAMPLED":   # the value when Verilator began this evaluation: Moment.sampled
+            self.samples = True; x = self.expr(n["exprp"][0], State(g.const(1, 1))); return x if g.value(x) is not None else g.make("sampled", g.width(x), (x,))
         if t == "MATCHMASKED": return self.first_match(n, st)
         if t == "CRESET": return g.const(0, self.width(n))   # --x-initial 0
         raise Stop(f"{place(n)}: {t} is not supported")
@@ -258,6 +261,7 @@ class Runner:
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
         g, index = self.g, []
         while n["type"] == "ARRAYSEL": index.append(self.expr(n["bitp"][0], st)); n = n["fromp"][0]
+        if n["type"] == "SAMPLED": n = n["exprp"][0]
         if n["type"] != "VARREF": raise Stop(f"{place(n)}: element of a {n['type']}")
         var = self.variable(n); s = self.shape(var); index = index[::-1]
         if len(index) != len(s.dims): raise Stop(f"{place(n)}: {n['name']} used with {len(index)} indexes of {len(s.dims)}")
@@ -378,6 +382,7 @@ class Runner:
         t, g, s = n["type"], self.g, self.tree.shape(n.get("dtypep"))
         if s is None or not s.dims or s.words() > MAX_WHOLE: raise Stop(f"{place(n)}: whole array {n.get('name', t)} used as a value")
         if t == "CRESET": return [g.const(0, s.width)] * s.words()   # --x-initial 0
+        if t == "SAMPLED": self.samples = True; return [x if g.value(x) is not None else g.make("sampled", s.width, (x,)) for x in self.whole(n["exprp"][0], State(g.const(1, 1)))]
         if t in ("VARREF", "ARRAYSEL"): var, places = self.places(n, st); return [self.element(st, var, a) for a in places]
         if t == "COND":
             c = self.bool(n["condp"][0], st)

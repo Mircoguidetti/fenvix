@@ -1,0 +1,2 @@
+P5 on pico/chip.fnx, torus 8x8: passes, {'carry links checked': 528, 'carry links in the chips': 16, 'faults seen': 0}, 7 s
+  here closing the chains changes nothing, so the fault could not be tried on this chip

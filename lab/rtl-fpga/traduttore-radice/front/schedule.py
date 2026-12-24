@@ -68,7 +68,7 @@ class Schedule:
             mine = {k for x in self.families.get(name, ()) for k in self.writers[x] if any(y == x and place in places for y, place in self.steps[k].assigned)}
             if not mine: return None
             out |= mine
-        return out
+        return frozenset(out)
 
     def at(self, name, places, later):
         """numbers of the steps where a process works out what it writes in a variable, None if they are not found. later: written with <= (then the step that copies the

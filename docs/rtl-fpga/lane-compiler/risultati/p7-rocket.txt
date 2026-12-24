@@ -1,0 +1,5 @@
+  5000 cycles, 400 s
+  10000 cycles, 669 s
+  15000 cycles, 1049 s
+  20000 cycles, 1361 s
+run rocket passes: {"chip": "rocket", "vcpl": 551, "sign": "0xc0ffee01", "value": "0x2d13de8", "want": "0x2d13de8", "cycles": 24000, "registers": 719, "memories": 41, "registers_against_verilator": 702, "strict_bits": 204700702, "bits_that_depend_on_x": 4844803298, "final_hash": "19924d6d90606a1a", "carry_reads_in_the_lane": 6, "carry_1_in_cores": 152958, "carry_1_in_the_lane": 8804, "seconds": 1517}

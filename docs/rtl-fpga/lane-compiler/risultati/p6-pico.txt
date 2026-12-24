@@ -1,0 +1,1 @@
+mid pico passes: {"registers compared": 5406720, "Vcycles": 40, "read in the cycle of a rewrite": 1}
