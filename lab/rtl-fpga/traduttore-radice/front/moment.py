@@ -22,7 +22,7 @@ class Moment:
         forced: {(variable, element): (when, constant)} for the registers that have only been set to one constant, None for the others that have changed"""
         self.net, self.g, self.clock, self.inputs, self.values, self.logs, self.earlier, self.first = net, net.g, clock, inputs, values or {}, logs or {}, earlier, first
         self.inside, self.outer, self.forced = inside, outer, forced or {}
-        self.done, self.open, self.found, self.inner, self.opening = {}, set(), {}, {}, set()
+        self.done, self.open, self.found, self.inner, self.opening, self.latched = {}, set(), {}, {}, set(), {}
 
     def change(self, clock=None, inputs=None): return Moment(self.net, {**self.clock, **(clock or {})}, inputs or self.inputs, self.values, self.logs, self, self.first, forced=self.forced)
 
@@ -134,13 +134,21 @@ class Moment:
         if self.inside == v:
             others = {self.g.nodes[x][3][0] for x in self.open} - {v}
             if others: self.net.cycles.add((v, frozenset(others)))
-            return top.held(v, low, w)
+            return self.g.make("held", w, (), (v, low))
         self.net.read_latches.add(v)
-        if v in top.opening: raise Loop(v)
-        top.opening.add(v)
-        if v not in top.inner: top.inner[v] = Moment(self.net, top.clock, top.inputs, top.values, top.logs, top.earlier, top.first, v, top)
-        try: return top.inner[v].resolve(self.net.definition(v, low, w))
-        finally: top.opening.discard(v)
+        if (v, low, w) not in top.latched:
+            x, before = top.logic(v, low, w), top.earlier
+            if before and before.logic(v, low, w) == x: top.latched[v, low, w] = before.latch(v, low, w)   # nothing has changed: working it out twice gives the same (Netlist.check_latch)
+            else: top.latched[v, low, w] = self.g.replace(x, {i: top.held(v, self.g.nodes[i][3][1], self.g.width(i)) for i in self.g.support(x) if self.g.nodes[i][0] == "held" and self.g.nodes[i][3][0] == v})
+        return top.latched[v, low, w]
+
+    def logic(self, v, low, w):
+        """what the logic of a latch gives at this moment; the leaves ("held", v, position) stand for its old bits"""
+        if v in self.opening: raise Loop(v)
+        self.opening.add(v)
+        if v not in self.inner: self.inner[v] = Moment(self.net, self.clock, self.inputs, self.values, self.logs, self.earlier, self.first, v, self)
+        try: return self.inner[v].resolve(self.net.definition(v, low, w))
+        finally: self.opening.discard(v)
 
     def held(self, v, low, w): return self.earlier.latch(v, low, w) if self.earlier else self.words(v, low, w, lambda k: self.stored(v, k))
 

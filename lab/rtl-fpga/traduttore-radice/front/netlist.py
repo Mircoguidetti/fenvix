@@ -69,6 +69,7 @@ class Netlist:
             s = tree.shape(tree.variables[v][1]["dtypep"])
             if s is None: raise Stop(f"port {n}: its type is not made of bits")
             if n in clocks and (s.width != 1 or s.dims): raise Stop(f"clock {n}: it is wider than one bit")
+        self.looped = set()   # wires of a loop of logic, that keep their value like a latch
         self.fine, self.latches, self.read_latches, self.checked, self.fates, self.push_memo, self.wires = False, set(), set(), set(), None, {}, {}
         for a in tree.active: self.sort(a)
         self.by_variable = {}
@@ -414,7 +415,7 @@ class Netlist:
         for p in self.edge:
             races = any(q is not p for v in self.reads(p) & self.assigned for q in self.owners[v])
             if not races and not any("=" in x for x in p.runner.kinds.values()): edge.append(p); continue
-            steps = {v: self.schedule().at(self.names[v], self.places(p), "<=" in p.runner.kinds[v]) for v in p.runner.writes}; region = {}
+            steps = {v: self.schedule().at(self.names[v], self.places(p), p.runner.kinds[v] == {"<="}) for v in p.runner.writes}; region = {}
             for v, ks in steps.items():
                 found = {"act" if k < self.schedule().act else "nba" for k in ks or ()}; region[v] = found.pop() if len(found) == 1 else "act" if v in self.drive else None
             if id(p) not in near and "act" not in region.values(): region = dict.fromkeys(region, "nba")
@@ -500,7 +501,7 @@ class Netlist:
     def views(self, p):
         """{variable that process p reads: processes whose = it already shows, None if this is not known}: only what depends on variables written with = by clocked processes"""
         if id(p) not in self.viewing:
-            s = self.schedule(); steps = [s.at(self.names[v], self.places(p), "<=" in p.runner.kinds[v]) for v in p.runner.writes]
+            s = self.schedule(); steps = [s.at(self.names[v], self.places(p), p.runner.kinds[v] == {"<="}) for v in p.runner.writes]
             if self.sources is None: self.sources = {self.names[v]: {k: id(q) for q in self.owners[v] for k in s.of([self.names[v]], self.places(q)) or ()} for v in self.assigned}
             found = s.views(set().union(*steps), {self.names[v] for v in self.by_variable}, self.sources) if None not in steps else {}
             self.viewing[id(p)] = {v: found[self.names[v]] for v in self.direct(p) if self.names[v] in found}
@@ -556,6 +557,17 @@ class Netlist:
         g = self.g; s.free = self.free.resolve(s.node); leaves = [g.nodes[i] for i in g.support(s.free)]
         s.clocks = {n[3][0] for n in leaves if n[0] == "clock"}; s.outside = any(n[0] == "in" for n in leaves)
         s.inside = any(n[0] in ("state", "memr") for n in leaves); s.memory = g.make("edge", g.width(s.node), (), (s.index,)); s.first = None
+
+    def check_loops(self):
+        """Verilator goes around a loop of logic more than once, and on the way its wires have passing values: something else that keeps its value, or a signal that starts
+        processes, could catch one, and which one depends on the options of Verilator"""
+        g = self.g; states = lambda x: {g.nodes[i][3][0] for i in g.support(x) if g.nodes[i][0] == "state"}   # noqa: E731
+        for v in self.latches if self.looped else ():
+            s = self.shape(v); found = states(self.free.resolve(g.make("ref", s.width * s.words(), (), (v, 0)))) & self.looped - {v}
+            if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or into a latch")
+        for x in self.senses.values():
+            found = states(x.free) & self.looped
+            if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that starts a process")
 
     def settle(self, m, was, still=()):
         """runs the processes whose signals have changed, then those that start because of them, until nothing starts any more; (moment, value of the senses).
@@ -677,7 +689,7 @@ class Netlist:
         for s in self.senses.values(): self.study(s)
         idle = set(self.clocks).difference(*(s.clocks for s in self.senses.values()))
         if idle: self.clocks = {n: x for n, x in self.clocks.items() if n not in idle}; return self.translate()   # no process starts on them: they are inputs like the others
-        self.find_early()
+        self.check_loops(); self.find_early()
         self.first_evaluation(); self.find_levels()
         clocks = sorted(set().union(*(s.clocks for s in self.senses.values())))
         self.nexts, self.memory_writes, self.helpers, self.period, self.edge_helpers = {}, [], {}, {}, []
@@ -946,7 +958,7 @@ class Netlist:
                 if not self.fine: self.fine = True; continue
                 cut = [v for v in e.cycle if self.names[v] in self.schedule().cuts and v not in self.latches]
                 if len(cut) != 1 or e.cycle & self.latches: raise Stop(f"{self.names[e.var]}: a loop of logic without a register") from None
-                self.latches.add(cut[0])
+                self.latches.add(cut[0]); self.looped.add(cut[0])
 
     def build(self): return self.attempt(self.translate)
 

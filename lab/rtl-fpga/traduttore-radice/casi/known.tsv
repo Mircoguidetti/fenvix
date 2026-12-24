@@ -3314,3 +3314,6 @@ order/case_3001297.sv	case_3001297				same
 order/r38c.sv	r38c				same
 order/w1.sv	w1				same
 order/sp1.sv	sp1				same
+order/big_order_14_37.sv	big_order_14_37				stop
+order/big_order_14_58.sv	big_order_14_58				stop
+order/big_clocks_20_7.sv	big_clocks_20_7				same
