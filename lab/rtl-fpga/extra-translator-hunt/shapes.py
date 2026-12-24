@@ -89,4 +89,7 @@ def pieces(group):
 def show(s): return "".join(x if isinstance(x, str) else f"if({show(x[1])})" + (f"else({show(x[2])})" if x[0] == "e" else "") for x in s)
 
 
-if __name__ == "__main__": packs.main("shapes", [*KINDS, *(f"{k}_6" for k in KINDS)], pieces, circuit, 12, show=show, resets=("reset", "reset_6"))
+GROUPS = [*KINDS, *(f"{k}_6" for k in KINDS)]
+
+
+if __name__ == "__main__": packs.main("shapes", GROUPS, pieces, circuit, 12, show=show, resets=("reset", "reset_6"))

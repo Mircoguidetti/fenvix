@@ -13,10 +13,10 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
 - Verificato: ognuno degli undici errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
 - In parte: sette prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `two_writers.py`: due processi con clock che scrivono parti diverse della stessa variabile. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case.
-- In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati tre: vedi "Sbagli che facciamo uguali alla 5.054".
+- In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati quattro: vedi "Sbagli che facciamo uguali alla 5.054".
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
 - Verificato: la caccia vede gli errori che ci sono. `test_hunt.py` li ritrova tutti, anche nascosti fra pezzi giusti.
-- Verificato: i circuiti anche con Verilator a due thread, `-threads`, per gli argomenti in `results-threads.tsv`.
+- In parte: i circuiti anche con Verilator a due thread, `-threads`. Quasi tutti sono troppo piccoli: in 57 su 71 guardati, Verilator non dà nessun lavoro al secondo thread.
 - NON verificato: circuiti con ritardi (`#1`) come li vede un cliente che accende `--timing`. Il giudice li toglie, come fa il traduttore.
 - Le cause dentro Verilator vengono dalla lettura del codice e dal C++ prodotto. Verilator non è stato corretto e ricompilato.
 
@@ -43,21 +43,22 @@ Tutti danno `DUE RISPOSTE SENZA AVVISO`, tranne il 6, che dà `0 differenze`.
 
 ### Cambiare Verilator basta?
 
-No, non per tutti. Ho compilato l'ultimo Verilator (versione 5.055 in sviluppo, commit `9152bea` del 24/12/2026) e l'ho messo al posto di quello del cliente, con le opzioni normali. Otto errori su undici spariscono. Restano il numero 1, il più grave, il 4, dove lo standard ammette due valori, e l'11, che è nostro. MISURATO: stesso banco, stessi ingressi, prima con la 5.054 (tutti e undici presenti, il 6 con `-Os`) e poi con la nuova.
+No, non per tutti. Ho compilato l'ultimo Verilator (versione 5.055 in sviluppo, commit `9152bea` del 24/12/2026) e l'ho messo al posto di quello del cliente, con le opzioni normali. Otto errori su undici spariscono. Restano il numero 1, il più grave, il 4, dove lo standard ammette due valori, e l'11, che è nostro. MISURATO: stesso banco, stessi ingressi, prima con la 5.054 (tutti e undici presenti, il 6 con `-Os`) e poi con la nuova. Qui si confrontano solo le uscite, con il modello del cliente.
 
-Poi ho rifatto tutti i 1016 circuiti con la versione nuova al posto di quella del cliente. Restano senza avviso le forme dell'errore 1 e dell'errore 4, quelle dell'11, e due forme dell'errore 3 scritte con `always_comb` invece di `always @*` (`sn_two_blocks_bits` e `sn_two_blocks_reg`). Per queste due lo standard dà una ragione a Verilator: un `always_comb` non si sveglia per quello che scrive lui stesso, e un ciclo che scrive `x[i]` conta come se scrivesse tutto `x`.
+Poi ho rifatto tutti i 1016 circuiti con la versione nuova al posto di quella del cliente. L'esito di ognuno è in `results-newer.tsv`, e si rifà con `NEWER=COMANDO run.py -newer`. Restano senza avviso 13 forme su 14 dell'errore 1 (sparisce solo `wb_same`), quelle dell'errore 4, quelle dell'11, e due forme dell'errore 3 scritte con `always_comb` invece di `always @*` (`sn_two_blocks_bits` e `sn_two_blocks_reg`). Per queste due lo standard dà una ragione a Verilator: un `always_comb` non si sveglia per quello che scrive lui stesso, e un ciclo che scrive `x[i]` conta come se scrivesse tutto `x`.
 
 ### Sbagli che facciamo uguali alla 5.054
 
-Non sono nella tabella, perché qui noi e Verilator 5.054 diamo lo stesso numero e il giudice dice uguale. Il numero però è sbagliato, e chi passa a un Verilator più nuovo vede la differenza senza avviso. Li ho trovati provando gli stessi circuiti con l'ultimo Verilator.
+Non sono nella tabella, perché qui noi e Verilator 5.054 diamo lo stesso numero e il giudice dice uguale. Il numero però è sbagliato, e chi passa a un Verilator più nuovo vede la differenza senza avviso. I primi tre li ho trovati provando gli stessi circuiti con l'ultimo Verilator, il quarto con Icarus.
 
 | Che cosa succede | Circuito | Noi e la 5.054 | Ultimo Verilator |
 |---|---|---|---|
 | Un parametro senza tipo riceve un valore di un'altra larghezza o con il segno, per esempio `#('1)` o `#(-4'sd1)`: deve prendere larghezza e segno del valore nuovo, noi teniamo quelli vecchi | `generate_params/g_untyped_width`, `nets_and_names/nn_param_untyped` | `$bits` = 32 | `$bits` = 1 |
 | Due condizioni `iff` sullo stesso clock, scritte con lo stesso nome: una viene persa. È l'errore 10 senza il secondo nome | `sensitivity/sn_iff_two`, `sn_iff_edges`, `sn_iff_and_plain` | `0xd0` | `0x8d` |
 | Il numero più piccolo diviso per -1, quando arrivano dagli ingressi: 0 invece di `0x80000000`. È l'errore 11 in forma più comune | `corner_values/cv_div_min32_pick` e altri 6 | `0x0` | `0x80000000` |
+| Un valore `z` che arriva da un filo in una voce di `casez`: per lo standard quella cifra non conta, noi la leggiamo come 0 | `case_xz/c_casez_var` | `3` | `3` (Icarus: `1`) |
 
-Il primo è confermato anche da Icarus 12 (`$bits` 1).
+Il primo è confermato anche da Icarus 12 (`$bits` 1). L'ultimo l'ha trovato Icarus, e succede perché Verilator non ha il valore `z` quando il circuito gira: l'ultimo Verilator fa uguale.
 
 ### Errore 1: due righe eseguite al contrario
 
@@ -82,7 +83,7 @@ Il primo è confermato anche da Icarus 12 (`$bits` 1).
 - Causa in Verilator: `src/V3OrderGraphBuilder.cpp`, righe 245-257. Se un blocco ha già scritto una parte di `x`, la lettura di un'altra parte di `x` non conta come ingresso del blocco. Il commento nel codice la chiama "Dangerous assumption".
 - Si vede quando Verilator non riesce a dividere il vettore in pezzi, per esempio perché c'è un ciclo lungo.
 - Il giudice normale lo vede poco (5 differenze), perché a ogni passo cambia quasi tutti gli ingressi insieme (`front/bench.py`, funzione `given`, riga 377). Con `-hold` lo stesso circuito, `sn_two_blocks_star`, ne dà 108.
-- C'è una forma molto più comune, `findings/comb_chain.sv`, stesso difetto: `x[3:0]` viene dagli ingressi, un `always_comb` dà a `x[7:4]` un valore e poi, `if (c)`, un altro che legge `x[3:0]`. Noi `0xcff`, Verilator `0x25f`, 103 differenze, valore giusto unico. Un lettore nuovo l'ha rifatta su tutte le 131.072 combinazioni degli ingressi: Verilator sbaglia 0 volte con le opzioni normali, 65.536 volte con `--public-flat-rw`, 61.440 volte con `-O0`. Quindi la vede chi simula con i segnali pubblici o senza ottimizzazioni. Verilator scrive l'avviso UNOPTFLAT, il traduttore niente. Altre forme in `cases/parts.sv`: 3 su 13 danno due risposte.
+- C'è una forma molto più comune, `findings/comb_chain.sv`, stesso difetto: `x[3:0]` viene dagli ingressi, un `always_comb` dà a `x[7:4]` un valore e poi, `if (c)`, un altro che legge `x[3:0]`. Noi `0xcff`, Verilator `0x25f`, 103 differenze, valore giusto unico. Un lettore nuovo l'ha rifatta su tutte le 131.072 combinazioni degli ingressi, con `a` che cambia più in fretta: Verilator sbaglia 0 volte con le opzioni normali, 65.536 volte con `--public-flat-rw`, 61.440 volte con `-O0`. Il numero dipende dall'ordine: se è `c` a cambiare più in fretta non sbaglia mai. Quindi la vede chi simula con i segnali pubblici o senza ottimizzazioni. Verilator scrive l'avviso UNOPTFLAT, il traduttore niente. Altre forme in `cases/parts.sv`: 3 su 13 danno due risposte.
 
 ### Errore 4: il filo letto dopo un `=`
 
@@ -128,6 +129,8 @@ Il traduttore conosce già questo difetto, ma lo cerca solo in due posti: uno sp
 - Da sapere: quando i numeri arrivano dagli ingressi, noi e Verilator diamo tutti e due 0. Il giudice dice uguale, ma il valore resta sbagliato rispetto alla regola generale (circuito `cv_div_min32_pick`).
 
 ## Tabella per argomento
+
+Un solo circuito sta nella colonna "prova non riuscita": `late_rewrites/top_word_ones_big` scrive bit oltre la fine di un vettore. Il modello di Verilator scrive fuori dalla sua memoria e si rompe. Non è un errore silenzioso: il traduttore dà il valore giusto e avvisa.
 
 Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovato, quindi lì i "diversi" sono tanti ma la radice è una sola. Lo stesso vale per i cicli lunghi e per le liste di sensibilità.
 
@@ -262,7 +265,9 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 
 | argomento | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|
+| segni e larghezze | 28 | 23 | 5 | 0 | 0 | 0 | 0 | 0 |
 | assegnamenti parziali | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
+| struct e union | 11 | 8 | 0 | 0 | 2 | 1 | 0 | 0 |
 | array a più dimensioni | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | funzioni e task | 23 | 18 | 0 | 0 | 3 | 0 | 2 | 0 |
 | generate e parametri | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -273,6 +278,7 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | memorie | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
 | valori iniziali | 18 | 16 | 0 | 1 | 1 | 0 | 0 | 0 |
 | interfacce e package | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| funzioni con effetti, ordine | 30 | 29 | 0 | 0 | 0 | 0 | 1 | 0 |
 | forme rare (enum, primitive, porte) | 47 | 42 | 0 | 1 | 4 | 0 | 0 | 0 |
 | riscritture tarde di Verilator | 54 | 46 | 0 | 2 | 5 | 0 | 0 | 1 |
 | elementi di memoria: spostamenti e confronti | 107 | 77 | 26 | 4 | 0 | 0 | 0 | 0 |
@@ -282,15 +288,20 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
 | costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
 | vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
+| tabelle, case e ordine delle scritture | 33 | 32 | 0 | 1 | 0 | 0 | 0 | 0 |
 | valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
 | conti fra costanti in variabili locali | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
 | reti a più guide, istanze, nomi | 28 | 22 | 0 | 0 | 4 | 2 | 0 | 0 |
 | ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
 | latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
+| fili letti dopo aver cambiato il registro con = | 19 | 11 | 8 | 0 | 0 | 0 | 0 | 0 |
+| fili letti prima di cambiare il registro con = | 20 | 6 | 14 | 0 | 0 | 0 | 0 | 0 |
 | letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
+| valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
+| blocchi quasi uguali | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
 | altre forme: ritardi, assert, bind, pattern, eventi | 52 | 40 | 0 | 0 | 8 | 4 | 0 | 0 |
 | un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 839 | 675 | 63 | 11 | 57 | 30 | 2 | 1 |
+| **totale** | 1016 | 815 | 90 | 12 | 64 | 31 | 3 | 1 |
 
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
@@ -298,11 +309,13 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 |---|---|---|---|---|---|---|---|---|
 | 5 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 16 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 32 bit | 14400 | 14328 | 72 | 0 | 0 | 0 | 0 | 0 |
+| 32 bit, senza `bus` | 14400 | 14328 | 72 | 0 | 0 | 0 | 0 | 0 |
 | 33 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 64 bit | 14400 | 14400 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 64 bit, senza `bus` | 14400 | 14400 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 70 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **totale** | 92160 | 92088 | 72 | 0 | 0 | 0 | 0 | 0 |
+
+Non provate: larghezze 2, 8, 13, 31, 48, 63, 65, 96, 100.
 
 ### Prova sistematica, costanti che arrivano da un campo, una porta o un vettore (`sweep-constants.tsv`)
 
@@ -315,7 +328,11 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | 70 bit | 4080 | 3864 | 0 | 0 | 0 | 216 | 0 | 0 |
 | **totale** | 20400 | 19564 | 8 | 0 | 0 | 828 | 0 | 0 |
 
+Non provate: larghezze 2, 5, 8, 13, 16, 31, 48, 63, 65, 96, 100. Strade non provate: `edge_local`, `edge_module`, `function`, `function_edge`, `register`, `wire`.
+
 ### Prova sistematica, coppie di processi che si leggono a vicenda (`orders.py`) (`orders.tsv`)
+
+Sono escluse apposta le coppie con la forma degli errori 1 e 4.
 
 | gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|
@@ -326,6 +343,8 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | derived, giudice normale | 1704 | 1560 | 0 | 0 | 144 | 0 | 0 | 0 |
 | **totale** | 8522 | 8122 | 0 | 136 | 264 | 0 | 0 | 0 |
 
+Gruppi non provati: `gated`, `any_change`, `clock2`, `clock2_together`, `one_process`, `edges`.
+
 ### Prova sistematica, due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`) (`two_writers.tsv`)
 
 | gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
@@ -333,7 +352,10 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | same_edge, giudice normale, solo in parte | 458 | 440 | 0 | 18 | 0 | 0 | 0 | 0 |
 | other_edge, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
 | clock2, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 1368 | 1350 | 0 | 18 | 0 | 0 | 0 | 0 |
+| clock2_together, giudice normale, solo in parte | 458 | 440 | 0 | 18 | 0 | 0 | 0 | 0 |
+| **totale** | 1826 | 1790 | 0 | 36 | 0 | 0 | 0 | 0 |
+
+Gruppi non provati: `reset_too`.
 
 ### Prova sistematica, tutte le forme piccole di if e salti (`shapes.py`) (`shapes.tsv`)
 
@@ -351,7 +373,21 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | disable_edge, giudice normale | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
 | break, giudice normale | 294 | 293 | 0 | 1 | 0 | 0 | 0 | 0 |
 | continue, giudice normale | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
-| **totale** | 2394 | 2234 | 0 | 160 | 0 | 0 | 0 | 0 |
+| break_long, giudice normale | 294 | 293 | 0 | 1 | 0 | 0 | 0 | 0 |
+| break_edge, giudice normale | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
+| comb_own, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| two_own, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| edge_own, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| memory_own, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| comb, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| comb_two, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| edge, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| edge_blocking, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reset, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 4032 | 3871 | 0 | 161 | 0 | 0 | 0 | 0 |
+
+Gruppi non provati: `comb_6`, `comb_two_6`, `latch_6`, `edge_6`, `edge_blocking_6`, `reset_6`, `comb_own_6`, `two_own_6`, `edge_own_6`, `memory_own_6`, `return_6`, `return_edge_6`, `disable_6`, `disable_edge_6`, `break_6`, `continue_6`, `break_long_6`, `break_edge_6`.
 
 ### Prova sistematica, espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`) (`bit_trees.tsv`)
 
@@ -362,7 +398,11 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | 64, giudice normale | 31200 | 31200 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **totale** | 93600 | 93600 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+Gruppi non provati: `7`, `16`, `29`, `33`, `40`, `70`, `96`.
+
 ### Prova sistematica, insiemi di voci di case (`case_sets.py`) (`case_sets.tsv`)
+
+Nei gruppi con tre voci c'è un terzo delle terne.
 
 | gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|

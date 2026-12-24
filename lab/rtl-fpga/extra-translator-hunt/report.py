@@ -1,11 +1,14 @@
 """Writes the tables of docs/rtl-fpga/extra-translator-hunt/RISULTATI.md, between its two marks, from the .tsv files of this folder:  python3 -I report.py"""
+import importlib
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 DOC = os.path.join(HERE, "..", "..", "..", "docs", "rtl-fpga", "extra-translator-hunt", "RISULTATI.md")
 COLUMNS = [("provati", None), ("uguali", ["equal"]), ("**diversi senza avviso**", ["unwarned", "different"]), ("due risposte, con avviso", ["two answers"]), ("fermati", ["stopped"]),
-           ("rifiutati da Verilator", ["no reference"]), ("uguali solo in parte", ["partial"]), ("prova non riuscita", ["slow", "broken"])]
+           ("rifiutati da Verilator", ["no reference"]), ("uguali solo in parte", ["partial"]), ("prova non riuscita", ["not wrapped", "slow", "broken"])]
 TOPICS = {"signs_widths": "segni e larghezze", "partial_assign": "assegnamenti parziali", "struct_union": "struct e union", "arrays": "array a più dimensioni", "functions_tasks": "funzioni e task",
           "generate_params": "generate e parametri", "case_xz": "case con ? e z", "async_resets": "reset asincroni", "clocks": "più clock", "latches": "latch", "memories": "memorie",
           "initial_values": "valori iniziali", "interfaces_packages": "interfacce e package", "side_effects": "funzioni con effetti, ordine", "rare_forms": "forme rare (enum, primitive, porte)",
@@ -43,8 +46,12 @@ def topics(name):
 
 def sweep(name):
     done = rows(name); kinds = [k for k in done[0] if k not in ("carrier", "width")]; widths = sorted({int(r["width"]) for r in done})
-    lines = [(f"{w} bit", tally((k, int(r[k])) for r in done if int(r["width"]) == w for k in kinds)) for w in widths]
-    return table("larghezza", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))])
+    roads = {r["carrier"] for r in done}; lack = lambda w: roads - {r["carrier"] for r in done if int(r["width"]) == w}   # noqa: E731
+    lines = [(f"{w} bit" + (f", senza `{'`, `'.join(sorted(lack(w)))}`" if lack(w) else ""), tally((k, int(r[k])) for r in done if int(r["width"]) == w for k in kinds)) for w in widths]
+    text = table("larghezza", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))])
+    import sweep as search
+    left = [w for w in search.WIDTHS if w not in widths]; roads_left = sorted(set(search.CARRY) - roads)
+    return text + (f"\n\nNon provate: larghezze {', '.join(map(str, left))}." if left else "") + (f" Strade non provate: `{'`, `'.join(roads_left)}`." if roads_left else "")
 
 
 def packs(name):
@@ -52,21 +59,25 @@ def packs(name):
     lines = [(f"{g}, giudice {'normale' if j == 'normal' else '`' + j + '`'}" + (", solo in parte" if some else ""), tally((k, int(r[k])) for r in mine for k in kinds))
              for g, j in dict.fromkeys((r["group"], r["judge"]) for r in done) for mine in [[r for r in done if (r["group"], r["judge"]) == (g, j)]]
              for some in [any(int(r["circuits not tried"]) for r in mine) or sum(1 / int(r["part"].split("/")[1]) for r in mine) < 0.999]]
-    return table("gruppo", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))])
+    module = importlib.import_module(name[:-4]); left = [str(g) for g in module.GROUPS if str(g) not in {r["group"] for r in done}]
+    return table("gruppo", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))]) + (f"\n\nGruppi non provati: `{'`, `'.join(left)}`." if left else "")
 
 
-PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`)", "two_writers.tsv": "due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`)", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
-         "bit_trees.tsv": "espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`)", "case_sets.tsv": "insiemi di voci di case (`case_sets.py`)"}
+PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`). Sono escluse apposta le coppie con la forma degli errori 1 e 4", "two_writers.tsv": "due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`). Sono esclusi apposta i modi con la forma dell'errore 3: restano 640 terne su 1.000", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
+         "bit_trees.tsv": "espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`)", "case_sets.tsv": "insiemi di voci di case (`case_sets.py`). Nei gruppi con tre voci c'è un terzo delle terne"}
 
 
 def main():
     parts = ["### Con il giudice normale (`results.tsv`)", topics("results.tsv"), "### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)", topics("results-Os.tsv")]
     if os.path.exists(os.path.join(HERE, "results-hold.tsv")): parts += ["### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)", topics("results-hold.tsv")]
     if os.path.exists(os.path.join(HERE, "results-threads.tsv")): parts += ["### Con Verilator a due thread, `-threads` (`results-threads.tsv`)", topics("results-threads.tsv")]
+    if os.path.exists(os.path.join(HERE, "results-newer.tsv")): parts += ["### Con l'ultimo Verilator al posto della 5.054, solo le uscite, `-newer` (`results-newer.tsv`)", topics("results-newer.tsv")]
+    for kind in ("", "-Os"):
+        if os.path.exists(os.path.join(HERE, f"results-wrapped{kind}.tsv")): parts += [f"### Gli stessi circuiti dentro un altro modulo{', con `-Os`' if kind else ''} (`results-wrapped{kind}.tsv`)", "Nell'ultima colonna ci sono anche i circuiti con una porta che non è un vettore semplice: non si possono chiudere in un altro modulo.", topics(f"results-wrapped{kind}.tsv")]
     for name, what in (("sweep.tsv", "coppie \"come si fa un valore, come si usa\""), ("sweep-constants.tsv", "costanti che arrivano da un campo, una porta o un vettore"), ("sweep-Os.tsv", "le stesse coppie con il C++ compilato come da un cliente, `-Os`")):
         if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", sweep(name)]
     for name, what in PACKS.items():
-        if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", packs(name)]
+        if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what.partition('. ')[0]} (`{name}`)", *([what.partition(". ")[2] + "."] if ". " in what else []), packs(name)]
     with open(DOC) as h: text = h.read()
     new, n = re.subn(r"(<!-- tables -->\n).*?(\n<!-- end -->)", lambda m: m[1] + "\n\n".join(parts) + m[2], text, flags=re.S)
     if n != 1: raise SystemExit("RISULTATI.md must have one <!-- tables --> and one <!-- end -->")

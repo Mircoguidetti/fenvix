@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import packs  # noqa: E402
 
-WIDTHS = [7, 8, 16, 29, 32, 33, 40, 64, 70, 96]
+GROUPS = [7, 8, 16, 29, 32, 33, 40, 64, 70, 96]
 # one bit each. W: width, T: its top bit, K: a middle bit; a: input, r: register, m: memory, f: field of a struct, s: with sign, n: a number of 4 bits
 TERMS = ["a[0]", "a[1]", "~a[2]", "a[T]", "!a[K]", "r[0]", "~r[T]", "r[K]", "(a[4:3] == 2'b10)", "(a[6:5] != 2'b11)", "&r[3:1]", "~|a[T:T-2]", "^r[2:0]", "m[1][0]", "~m[1][T]", "f.v[K]", "(s < 0)", "a[n]", "1'(r >> 2)", "1'(a >> T)", "(c ? a[0] : r[1])", "c",
          "((a & (W'(1) << K)) != 0)", "((r | W'(6)) == ~W'(0))", "(a[3:0] == r[3:0])", "~(a[1] ^ r[1])"]
@@ -29,4 +29,4 @@ def circuit(top, w, some):
         f"  always_ff @(posedge clk) begin r <= b; m[n[1:0]] <= a; end\n  assign f = {{c, r ^ a, 3'b101}};\n{out}endmodule\n"
 
 
-if __name__ == "__main__": packs.main("bit_trees", WIDTHS, trees, circuit, 64, show=lambda x: " ".join((x[0], *(TERMS[t] for t in x[1]))))
+if __name__ == "__main__": packs.main("bit_trees", GROUPS, trees, circuit, 64, show=lambda x: " ".join((x[0], *(TERMS[t] for t in x[1]))))

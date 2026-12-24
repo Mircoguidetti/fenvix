@@ -28,10 +28,14 @@ SILENT = {"different", "unwarned"}
 def other_judge(kind):
     """a copy of the judge with a change: -Os compiles the C++ of Verilator with g++ -Os, as a customer does, in place of -O0 (there g++ may use that an `int` never overflows);
     -hold keeps the old value of an input 7 times out of 10, where the judge changes nearly all of them at every tick and hides a block that has not seen one of them change;
-    -threads and -trace compare also with the model of a customer who asks Verilator for two threads, or for waveforms"""
-    file, old, new = {"-Os": ("bench.py", '"-fcoroutines", "-O0"', '"-fcoroutines", "-Os"'), "-hold": ("bench.py", "d[n] = chosen_value(r, w, ref.aims.get(n)) if", "d[n] = (ref.now[n] if k and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n))) if"),
-                      "-threads": ("check.py", "found = outputs_only([], None); again = []   # does", 'found = outputs_only(["--threads", "2"], None); again = []   # does'),
-                      "-trace": ("check.py", "found = outputs_only([], None); again = []   # does", 'found = outputs_only(["--trace-vcd"], None); again = []   # does')}[kind]
+    -threads makes the model of the customer with two threads;
+    -newer makes it with another Verilator, the command in $NEWER, and compares only the outputs with that one: the model with public variables, made with 5.054, is left out"""
+    customer = ("check.py", "found = outputs_only([], None); again = []   # does", 'found = outputs_only([%s], None); again = []   # does'); own = 'os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator")'
+    changes = {"-Os": [("bench.py", '"-fcoroutines", "-O0"', '"-fcoroutines", "-Os"')], "-hold": [("bench.py", "d[n] = chosen_value(r, w, ref.aims.get(n)) if", "d[n] = (ref.now[n] if k and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n))) if")],
+               "-threads": [(*customer[:2], customer[2] % '"--threads", "2"')],
+               "-newer": [("tree.py", f"    cmd = [{own}", f'    if public is None: open(os.path.join(folder, "NEWER"), "w").close()\n    cmd = [os.environ["NEWER"] if public is None else {own}'),   # the folder keeps the mark for the runtime
+                          ("bench.py", "def runtime(cache):", "def runtime(cache, newer=False):"), ("bench.py", f'subprocess.run([{own}, "--getenv"', f'subprocess.run([os.environ["NEWER"] if newer else {own}, "--getenv"'),
+                          ("bench.py", "= runtime(cache); run", '= runtime(cache, os.path.exists(os.path.join(folder, "NEWER"))); run'), ("check.py", "found, undefined = compare(ref); again = found\n", "found, undefined = [], 0; again = found\n")]}[kind]
     global FRONT
     top = os.path.join(OUT, f"judge{kind}-{os.getpid()}"); atexit.register(shutil.rmtree, top, True); root = os.path.normpath(os.path.join(FRONT, "..", ".."))   # a tree of links to the folders that front/ reads
     for folder, copied in (("", "traduttore-radice"), ("traduttore-radice", "front")):
@@ -39,10 +43,11 @@ def other_judge(kind):
         for name in os.listdir(os.path.join(root, folder)):
             if name != copied: os.symlink(os.path.join(root, folder, name), os.path.join(top, folder, name))
     copy = os.path.join(top, "traduttore-radice", "front"); shutil.copytree(FRONT, copy, ignore=shutil.ignore_patterns("__pycache__"))
-    path = os.path.join(copy, file)
-    with open(path) as h: text = h.read()
-    if text.count(old) != 1: raise SystemExit(f"{file} has changed: it must have once: {old}")
-    with open(path, "w") as h: h.write(text.replace(old, new))
+    for file, old, new in changes:
+        path = os.path.join(copy, file)
+        with open(path) as h: text = h.read()
+        if text.count(old) != 1: raise SystemExit(f"{file} has changed: it must have once: {old}")
+        with open(path, "w") as h: h.write(text.replace(old, new))
     FRONT = copy
 
 
@@ -82,7 +87,7 @@ def main(a):
         x = a.pop(0)
         if x == "-j": jobs = int(a.pop(0))
         elif x == "-w": write = True
-        elif x in ("-Os", "-hold", "-threads", "-trace"): kind = x; other_judge(x)
+        elif x in ("-Os", "-hold", "-threads", "-newer"): kind = x; other_judge(x)
         else: wanted.append(x)
     todo, done = cases(set(wanted)), []
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:

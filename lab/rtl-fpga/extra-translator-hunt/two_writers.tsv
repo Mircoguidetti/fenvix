@@ -2,3 +2,4 @@ group	judge	part	unwarned	two answers	stopped	no reference	different	partial	equ
 same_edge	normal	0/4	0	18	0	0	0	0	440	0	0	0
 other_edge	normal	0/4	0	0	0	0	0	0	455	0	0	0
 clock2	normal	0/4	0	0	0	0	0	0	455	0	0	0
+clock2_together	normal	0/4	0	18	0	0	0	0	440	0	0	0

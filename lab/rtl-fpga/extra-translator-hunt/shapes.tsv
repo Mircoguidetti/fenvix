@@ -11,3 +11,15 @@ disable	normal	0/1	0	53	0	0	0	0	241	0	0	0
 disable_edge	normal	0/1	0	0	0	0	0	0	294	0	0	0
 break	normal	0/1	0	1	0	0	0	0	293	0	0	0
 continue	normal	0/1	0	53	0	0	0	0	241	0	0	0
+break_long	normal	0/1	0	1	0	0	0	0	293	0	0	0
+break_edge	normal	0/1	0	0	0	0	0	0	294	0	0	0
+comb_own	normal	0/1	0	0	0	0	0	0	105	0	0	0
+two_own	normal	0/1	0	0	0	0	0	0	105	0	0	0
+edge_own	normal	0/1	0	0	0	0	0	0	105	0	0	0
+memory_own	normal	0/1	0	0	0	0	0	0	105	0	0	0
+comb	-hold	0/1	0	0	0	0	0	0	105	0	0	0
+comb_two	-hold	0/1	0	0	0	0	0	0	105	0	0	0
+latch	-hold	0/1	0	0	0	0	0	0	105	0	0	0
+edge	-hold	0/1	0	0	0	0	0	0	105	0	0	0
+edge_blocking	-hold	0/1	0	0	0	0	0	0	105	0	0	0
+reset	-hold	0/1	0	0	0	0	0	0	105	0	0	0

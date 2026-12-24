@@ -23,7 +23,7 @@ KINDS = {
     "register": "always_ff @(posedge clk) D <= E;",
     "latch": "always_latch if (d) D = E;",
 }
-ORDERS = {"".join(map(str, p)): p for p in itertools.permutations(range(3))}
+GROUPS = {"".join(map(str, p)): p for p in itertools.permutations(range(3))}
 
 
 KNOWN = ("comb", "long_loop")   # they write their part before they read another one: findings/comb_chain.sv, already found
@@ -33,7 +33,7 @@ def pieces(group): return ((a, b, c) for a in KINDS for b in KINDS for c in KIND
 
 
 def circuit(top, group, some):
-    place = ORDERS[group]; body = []
+    place = GROUPS[group]; body = []
     for n, kinds in enumerate(some):
         text = ["  logic [11:0] x@;"]
         part = lambda k, high=3, low=0: f"x@[{place[k] * 4 + high}:{place[k] * 4 + low}]"   # noqa: E731
@@ -47,4 +47,4 @@ def circuit(top, group, some):
     return "module part(input [3:0] i, input c, output [3:0] o); assign o = c ? i : i + 4'd3; endmodule\n" + f"module {top}(input clk, c, d, input [7:0] a, b, input [69:0] l, {ports});\n" + "".join(body) + "endmodule\n"
 
 
-if __name__ == "__main__": packs.main("drivers", ORDERS, pieces, circuit, 10, show=" ".join)
+if __name__ == "__main__": packs.main("drivers", GROUPS, pieces, circuit, 10, show=" ".join)

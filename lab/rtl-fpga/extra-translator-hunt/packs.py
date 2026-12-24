@@ -1,7 +1,7 @@
 """What the systematic searches share (shapes.py, bit_trees.py, case_sets.py): many small pieces in a circuit, tried again one by one when the circuit is not plainly equal.
 
 Options: [-j PROCESSES] [-g GROUP,...] [-s SECONDS] [-p PART/PARTS] [-hold or -Os] [-o TABLE]
--s stops after so many seconds, -p takes a part of the circuits, -hold and -Os change the judge (see run.py), -o adds a line for each group to TABLE.
+-s stops after so many seconds, -p takes a part of the circuits, -hold and -Os change the judge (see run.py), -o writes a line for each group in TABLE.
 Only the pieces that are neither equal nor "two answers" are printed: in the second case the translator does warn."""
 import argparse
 import concurrent.futures
@@ -44,10 +44,12 @@ def main(search, groups, pieces, circuit, size, show=str, resets=(), clocks=None
             for f in concurrent.futures.as_completed([pool.submit(job, search, circuit, "r" if g in resets else "-", (clocks or {}).get(g, "clk=2"), g, k, p, end) for k, p in packs.items()]):
                 if f.result() is None: missed += 1; continue
                 for x, outcome, line in f.result():
-                    score[outcome] = score.get(outcome, 0) + 1
+                    if x != "pack" or outcome != "two answers": score[outcome] = score.get(outcome, 0) + 1   # a whole circuit is not one more piece: it counts only when nobody warns
                     if outcome not in ("equal", "two answers"): print(f"{g}\t{x if x == 'pack' else show(x)}\t{outcome}\t{line[:300]}", flush=True)
             print("#", g, f"pieces={len(every)}", " ".join(f"{k}={v}" for k, v in sorted(score.items())), f"circuits not tried={missed}", flush=True)
             lines.append("\t".join([str(g), judge or "normal", o.p, *(str(score.get(k, 0)) for k in OUTCOMES), str(missed)]))
             if o.o:
-                new = not os.path.exists(o.o)
-                with open(o.o, "a") as h: h.write(("\t".join(["group", "judge", "part", *OUTCOMES, "circuits not tried"]) + "\n" if new else "") + lines[-1] + "\n")
+                head = "\t".join(["group", "judge", "part", *OUTCOMES, "circuits not tried"]); old = []
+                if os.path.exists(o.o):
+                    with open(o.o) as h: old = [l for l in h.read().split("\n")[1:] if l and l.split("\t")[:3] != lines[-1].split("\t")[:3]]   # a group that is done again takes the place of its line
+                with open(o.o, "w") as h: h.write("\n".join([head, *old, lines[-1], ""]))
