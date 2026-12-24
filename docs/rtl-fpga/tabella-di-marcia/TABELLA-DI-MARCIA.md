@@ -9,7 +9,7 @@ Questo documento mette in fila i lavori di `PIANO-v4.md` e dice chi li fa. Non c
 - **Per andare live servono due prove, tutte e due:** il motore fa almeno 5,5 volte Verilator su 8 FPGA vere (tappa 6), e un banco UVM vero ci gira sopra, con lo stesso esito e più veloce che in Verilator (tappa 7). La seconda c'è perché Mirco dice che senza UVM si può buttare tutto (24/12).
 - **Il 5,5× si prova in un punto solo: la tappa 6.** Prima ci sono solo stime e controlli che evitano di spendere per niente.
 - **Sulla carta oggi il motore ci arriva:** da 7,8 a 10,5 volte a 250 MHz (STIMATO). Vale se il circuito regge il clock, se 324 core stanno in ogni FPGA, se lo scambio fra le 8 FPGA dura quanto stimato (2,7-6,4 µs), se passa la revisione il programma nuovo che manda i dati prima, e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
-- **Con un banco UVM il cliente vede meno velocità del motore da solo** (§3): con un motore da 5,5× e i pacchetti UVM, circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (STIMATO). È la domanda aperta per Mirco.
+- **Con un banco UVM il cliente vede meno velocità del motore da solo** (§3): con un motore da 5,5× e i pacchetti UVM, circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (STIMATO). **Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo, più UVM ad almeno 2,45×.
 - **Quando:** il numero vero verso il **10 febbraio 2027** se tutto va liscio, verso il **18 marzo** con un intoppo nei punti più a rischio. Prodotto pronto: 1 marzo, o 6 aprile (STIMATO). I 4 mesi della tua regola finiscono il 16 aprile.
 - **La quota AWS per 8 FPGA:** AWS ha dato 32 vCPU il 19/12, e per averne 192 prima bisogna usare le 32 (lo dice Mirco: risposta chiusa, non si chiede più). 32 vCPU sono una FPGA. Quindi le usiamo **subito, con lavoro che serve comunque**: una corsa breve verso il 27/12, poi il nostro motore piccolo su una FPGA vera verso l'8/01, e si richiedono le 192. Così il 10 febbraio regge (STIMATO); usandole solo nella tappa 5 si va al 14 febbraio, e con gli intoppi il prodotto va oltre i 4 mesi. Strada, costi e alternative in `QUOTA-AWS.md`.
 
@@ -87,7 +87,7 @@ Con 140 MHz il 3× sulla carta c'è quasi sempre, il 5,5× no. **Proposta: per f
 | 10,5× (il caso migliore di oggi) | 2,9-3,6×, 5,9-6,7× | 1,7-1,8×, 3,4-3,6× |
 
 Il motivo: il banco UVM gira sulla CPU, e quella parte non la accelera nessuna FPGA. Per dare 5,5× **anche con UVM** servirebbe un motore da 7,65-9,30× con il banco al 20%; con il banco al 50% non ci si arriva con nessun motore.
-**Decide Mirco. Consiglio:** il 5,5× vale per il motore; con UVM vale l'obiettivo 2 già approvato (almeno 2,45×), e i due numeri si scrivono sempre insieme.
+**Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo; con UVM vale l'obiettivo 2 (almeno 2,45×), e i due numeri si scrivono sempre insieme.
 
 ## 4. Chi decide cosa
 **Claude va avanti da solo, senza chiedere:**
@@ -106,7 +106,6 @@ Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi ca
 | --- | --- | --- |
 | **Adesso** | sì a usare le 32 vCPU: corsa breve e circa 20 ore su una FPGA (`QUOTA-AWS.md`) | circa 48 €, tetto 73 €. Le 20 ore si tolgono dalla tappa 5; la sintesi che serve (9-20 €) è dentro le 5 già approvate, ma dopo non resta riserva |
 | Verso l'8/01 | mandare ad AWS il testo pronto per le 192 | 0 € |
-| **Quando puoi** | il 5,5× vale per il motore da solo, o anche con UVM? (§3) | 0 € |
 | Se AWS dice ancora no | sì a chiedere 48, poi l'Oregon, poi un mese di supporto AWS | 0 € la domanda; misura con 2 FPGA 17,80 €; supporto 33 € |
 | 25/12, 18-20 | lanciare la sintesi, controllo dopo 2 ore | 8,40 €, tetto 17,40 €. Già approvata |
 | 26/12 mattina | raccogliere entro le 11:35 se lanci alle 18, entro le 13:35 se lanci alle 20. Se dice che non è finita, rilanciare lo stesso comando. Alle 12:20 (o 14:20) la macchina si cancella e i dati si perdono. Valgono gli orari che stampa il lancio | dentro la riga sopra |

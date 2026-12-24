@@ -6,7 +6,7 @@ Il numero del motore su 8 FPGA vere arriva verso il **10 febbraio 2027**, o il *
 1. **Motore:** almeno 5,5 volte Verilator, misurato su 8 FPGA vere (tappa 6). Oggi sulla carta siamo fra 7,8 e 10,5 volte. Vale se il circuito regge 250 MHz, se 324 core stanno in ogni FPGA, se lo scambio fra le FPGA dura quanto stimato, se passa la revisione il programma che manda i dati prima (senza: 5,2-6,9 volte) e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
 2. **UVM:** un banco UVM vero gira sul motore, con lo stesso esito di Verilator e almeno 2,45 volte più veloce, a costo più basso (tappa 7).
 
-**Domanda aperta per te:** il 5,5× vale per il motore da solo, o anche con UVM? Il banco UVM gira sul computer, non sulle FPGA. Con un motore da 5,5× e i pacchetti UVM il cliente vedrebbe circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (stimato). Consiglio il motore da solo per il 5,5×, più UVM ad almeno 2,45×, con i due numeri scritti sempre insieme.
+**Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo, più UVM ad almeno 2,45×. I due numeri si scrivono sempre insieme. Il banco UVM gira sul computer, non sulle FPGA. Con un motore da 5,5× e i pacchetti UVM il cliente vedrebbe circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (stimato).
 
 ## Le tappe
 
