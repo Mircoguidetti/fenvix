@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verilog of the two chips that come as FIRRTL (Rocket 64 core and Gemmini), with the firtool options of the converter.
+"""Verilog of the two chips that come as FIRRTL (Rocket with 64 cores and Gemmini), with the firtool options of the converter.
 Run after installa-rocket.sh, rocket_generate.sh, gemmini/installa-gemmini.sh and gemmini_generate.sh.  Usage: python3 -I generate.py [CHIPS folder]"""
 import os
 import sys

@@ -14,7 +14,6 @@ import cells  # noqa: E402
 
 ROOT = os.environ.get("CHIPS", "/home/claude/chips"); BIG = ROOT + "/big"
 WORK = os.environ.get("CHIP_WORK", "/home/claude/chip-work") + "/large"
-SV2V = os.environ.get("SV2V", ROOT + "/tools/sv2v-Linux/sv2v")
 BENDER = os.environ.get("BENDER", ROOT + "/tools/bender/bender")
 VEER = "RV_ROOT=$PWD perl configs/{0}.config -target=default -snapshot=campaign"
 
@@ -31,9 +30,12 @@ LARGE = {
                 "-t tech_cells_generic_include_tc_sram -t tech_cells_generic_include_tc_clk -t exclude_first_pass_decoder -t synthesis -t verilator -t tech_cells_generic_exclude_deprecated "
                 "--define NR_LANES=4 --define VLEN=4096 --define ARIANE_ACCELERATOR_PORT=1 --define COMMON_CELLS_ASSERTS_OFF"),
     "redmule": dict(url="https://github.com/pulp-platform/redmule", folder="redmule", top="redmule_mm_wrap", prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
-    "pulpissimo": dict(url="https://github.com/pulp-platform/pulpissimo", folder="pulpissimo", top="pulpissimo", prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
+    "pulpissimo": dict(url="https://github.com/pulp-platform/pulpissimo", folder="pulpissimo", top="pulpissimo", define=["TOP_PULPISSIMO"], first=[HERE + "/large_tops.sv"], prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t rtl_sim -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
     "cva6": dict(url="https://github.com/openhwgroup/cva6", folder="cva6", top="cva6", include=["core/cache_subsystem/hpdcache/rtl/include"], prepare="git submodule update -q --init --recursive --depth 1 core/cvfpu core/cache_subsystem/hpdcache",
                  list="sed 's/${TARGET_CFG}/cv64a6_openpiton/;s#${HPDCACHE_DIR}#${CVA6_REPO_DIR}/core/cache_subsystem/hpdcache#' core/cache_subsystem/hpdcache/rtl/hpdcache.Flist core/Flist.cva6"),
+    "caliptra": dict(url="https://github.com/chipsalliance/caliptra-rtl", folder="caliptra-rtl", top="caliptra_top", prepare="git submodule update -q --init --depth 1 submodules/adams-bridge", list="sed \"s#\\${CALIPTRA_ROOT}#$PWD#;s#\\${CALIPTRA_PRIM_ROOT}#$PWD/src/caliptra_prim_generic#;s#\\${CALIPTRA_PRIM_MODULE_PREFIX}#caliptra_prim_generic#\" src/integration/config/caliptra_top.vf"),
+    "verigpu": dict(url="https://github.com/hughperkins/VeriGPU", folder="VeriGPU", top="gpu_die", roots=["src"], first=["src/assert_ignore.sv", "src/float/float_params.sv", "src/op_const.sv", "src/const.sv", "src/int/chunked_add_task.sv", "src/int/chunked_sub_task.sv"], skip="test"),
+    "h265-encoder": dict(url="https://github.com/openasic-org/h265-encoder-rtl", folder="h265-encoder-rtl", top="h265enc_top", roots=["rtl", "lib"]),
 }
 
 
@@ -65,22 +67,6 @@ def sources(c, repo):
     return files, list(dict.fromkeys([*include, *sorted(folders)])), define
 
 
-def reached(files, top):
-    """the files that the top needs, in their order: a repository carries many blocks that this chip does not use"""
-    words, owner = {}, {}
-    for p in files:
-        with open(p, errors="replace") as f: text = re.sub(r"//[^\n]*|/\*.*?\*/", "", f.read(), flags=re.S)
-        words[p] = set(re.findall(r"[A-Za-z_]\w*", text))
-        for m in re.findall(r"^\s*(?:module|package|interface)\s+(?:automatic\s+|static\s+)?(\w+)", text, re.M): owner.setdefault(m, p)
-    if top not in owner: raise cells.Failed(f"no module {top}")
-    keep, todo = set(), [owner[top]]
-    while todo:
-        p = todo.pop()
-        if p in keep: continue
-        keep.add(p); todo += [owner[w] for w in words[p] if w in owner and owner[w] not in keep]
-    return [p for p in files if p in keep]
-
-
 def measure(name):
     c = LARGE[name]; repo = os.path.join(BIG, c["folder"]); d = f"{WORK}/{name}"; os.makedirs(d, exist_ok=True); limit = c.get("limit", 3000)
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); files = []
@@ -89,28 +75,11 @@ def measure(name):
             r = subprocess.run(c["prepare"].replace("BENDER", BENDER), shell=True, cwd=repo, capture_output=True, text=True)
             if r.returncode: raise cells.Failed("prepare: " + (r.stderr or r.stdout)[-200:])
         files, folders, define = sources(c, repo)
-        if "head" not in c: files = reached(files, c["top"])
+        if "head" not in c:      # the files named first stay even when they only define macros
+            always = [os.path.join(repo, x) for x in c.get("first", []) if not x.startswith("/")]; files = [*always, *(x for x in cells.reached(files, c["top"]) if x not in always)]
         names = ["-DSYNTHESIS", *("-D" + x for x in define)]; include = ["-I" + x for x in folders]; how = "yosys"
         if any(x.endswith(".sv") for x in files):
-            how = "sv2v, then yosys"; plain = []
-            for n, p in enumerate(files):      # what the authors put between translate_off and translate_on is not for synthesis
-                with open(p, errors="replace") as f: text = f.read()
-                patch = [x for x in c.get("patch", []) if x[0] in text]
-                if patch or "translate_off" in text or "static logic" in text:
-                    for a, b in patch: text = text.replace(a, b)
-                    text = text.replace("static logic", "automatic logic")      # inside an always_comb it is written before it is read
-                    p = f"{d}/{n}_{os.path.basename(p)}"; cut = re.sub(r"//[ \t]*(\w+[ \t]+)?translate_off\b.*?//[ \t]*(\w+[ \t]+)?translate_on\b[^\n]*", "", text, flags=re.S)
-                    with open(p, "w") as f: f.write(cut)
-                plain.append(p)
-            r = subprocess.run([SV2V, *names, *include, *plain], capture_output=True, text=True, timeout=limit)
-            if r.returncode: raise cells.Failed("sv2v: " + " ".join(x for x in r.stderr.split("\n") if "Warning" not in x)[:250])
-            text = re.sub(r"^\s*export \"DPI-C\".*|\$finish(\(\d\))?;", ";", r.stdout, flags=re.M)      # simulation only
-            text = re.sub(r"\$(test|value)\$plusargs\([^()]*\)", "1'b0", text); text = re.sub(r"\$u?random\b(\([^()]*\))?", "32'd0", text)
-            # a function of a package that sv2v writes as if it were inside another block; the block that calls it has the same one
-            text = re.sub(r"\b\w+(?:\[[^\]\s]*\])?(?:\.\w+(?:\[[^\]\s]*\])?)*\.(\w*_pkg_\w+)\(", r"\1(", text)
-            # a bit reversal of a constant, the only {<<} left by sv2v that Yosys does not read, as a function
-            text = re.sub(r"localparam \[(.+?):0\] (\w+) = \{<< 1\{(.+?)\}\};", r"function automatic [\1:0] reversed_\2; input [\1:0] x; integer i; for (i = 0; i <= \1; i = i + 1) reversed_\2[i] = x[(\1) - i]; endfunction\n\tlocalparam [\1:0] \2 = reversed_\2(\3);", text)
-            with open(d + "/all.v", "w") as f: f.write(c["after_sv2v"](text) if "after_sv2v" in c else text)
+            how = "sv2v, then yosys"; cells.convert(files, names, include, d, limit, c)
             read = f"read_verilog -sv -defer {d}/all.v; "
         elif "head" in c:      # Yosys forgets the macros at the end of each file: one file, with the headers first
             with open(d + "/all.v", "w") as f:

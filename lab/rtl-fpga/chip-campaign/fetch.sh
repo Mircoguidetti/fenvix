@@ -46,6 +46,9 @@ snitch https://github.com/pulp-platform/snitch_cluster
 blackparrot https://github.com/black-parrot/black-parrot
 core_ddr3 https://github.com/ultraembedded/core_ddr3_controller
 sha512 https://github.com/secworks/sha512
+sha3 https://github.com/ucb-bar/sha3
+openspike https://github.com/sfmth/OpenSpike
+picorv32 https://github.com/YosysHQ/picorv32
 LIST
 
 if [ -z "$want" ] || [ "$want" = tools ]; then

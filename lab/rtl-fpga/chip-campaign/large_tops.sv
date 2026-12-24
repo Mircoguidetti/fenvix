@@ -19,3 +19,12 @@ module nyuzi_top (
     nyuzi u (.clk, .reset, .axi_bus(axi), .io_bus(io), .jtag(jt), .interrupt_req);
 endmodule
 `endif
+
+`ifdef TOP_PULPISSIMO
+// The clock generator belongs to the foundry and is not public: the reference clock goes straight through.
+module gf22_FLL (
+    output FLLCLK, input FLLOE, REFCLK, output LOCK, input CFGREQ, output CFGACK, input [1:0] CFGAD, input [31:0] CFGD, output [31:0] CFGQ,
+    input CFGWEB, RSTB, PWD, RET, TM, TE, TD, output TQ, input JTD, output JTQ);
+    assign FLLCLK = REFCLK, LOCK = 1'b1, CFGACK = CFGREQ, CFGQ = 32'd0, TQ = 1'b0, JTQ = 1'b0;
+endmodule
+`endif
