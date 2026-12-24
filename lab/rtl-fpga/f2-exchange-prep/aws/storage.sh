@@ -53,23 +53,28 @@ Il ruolo permette solo di scrivere file in quel deposito. Se va bene: export FNX
   echo "Quando l'immagine FPGA è pronta e i risultati sono scaricati, si cancellano con:"; again storage.sh | sed 's/| bash$/| bash -s delete/'
 }
 
-nothing_lost() {                                                              # stops if a file that cost money is only here
-  local k d
+nothing_lost() {                                                              # stops if a file that cost money is only here; names all of them
+  local k d runs="" builds="" stop=0
   keys results/
   for d in $(sed -nE 's|^(results/[^/]+)/.*|\1|p' <<<"$OUT" | sort -u); do
     grep -qE "^$d/(results|partial)\.tar\.gz$" <<<"$OUT" || continue           # a run that left nothing
-    grep -qxF "$d/COLLECTED" <<<"$OUT" || [ "${FNX_BUTTA_RISULTATI:-}" = si ] || die "i risultati $d non sono mai stati scaricati. Prima:
-$(again collect.sh)
-Se non servono: export FNX_BUTTA_RISULTATI=si, e rilancia."
+    grep -qxF "$d/COLLECTED" <<<"$OUT" || runs+="   $d"$'\n'
   done
   keys dcp/
   for k in $(grep -E '\.tar$' <<<"$OUT"); do
     d=$(sed -nE 's|^dcp/[^/]*-([0-9a-f]{12})/.*|\1|p' <<<"$k")
     must ec2 describe-fpga-images --owners self --filters "Name=tag:fnx-dcp,Values=${d:-none}" Name=state,Values=available --query 'length(FpgaImages)' --output text
-    [ "$OUT" != 0 ] || [ "${FNX_BUTTA_SINTESI:-}" = si ] || die "la sintesi $k non è ancora diventata un'immagine FPGA (rifarla costa 9-20 euro). Prima:
-$(again make_afi.sh)
-Se non serve: export FNX_BUTTA_SINTESI=si, e rilancia."
+    [ "$OUT" != 0 ] || builds+="   $k"$'\n'
   done
+  if [ -n "$runs" ]; then
+    echo "== risultati di corse che non sono mai stati scaricati (una corsa di 20 ore costa circa 45 euro):"; printf %s "$runs"
+    [ "${FNX_BUTTA_RISULTATI:-}" = si ] && echo "   FNX_BUTTA_RISULTATI=si: li butto TUTTI" || { stop=1; echo "Per scaricarli:"; again collect.sh; echo "Se non ne serve NESSUNO: export FNX_BUTTA_RISULTATI=si, e rilancia."; }
+  fi
+  if [ -n "$builds" ]; then
+    echo "== sintesi che non è ancora diventata un'immagine FPGA (rifarne una costa 9-20 euro):"; printf %s "$builds"
+    [ "${FNX_BUTTA_SINTESI:-}" = si ] && echo "   FNX_BUTTA_SINTESI=si: le butto TUTTE" || { stop=1; echo "Per farne un'immagine:"; again make_afi.sh; echo "Se non ne serve NESSUNA: export FNX_BUTTA_SINTESI=si, e rilancia."; }
+  fi
+  [ $stop = 0 ] || die "non ho cancellato niente: qui sopra c'è quello che andrebbe perso"
 }
 
 delete() {

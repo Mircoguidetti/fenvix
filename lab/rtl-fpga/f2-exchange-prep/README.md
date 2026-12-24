@@ -16,6 +16,7 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 | `host/mixed_platform.{h,c}` | `mx_open`/`mx_close`: `xs_open` for the real FPGA, one more huge page for each fake, one `struct fnxs_host` for all |
 | `host/replay.{h,c}` | a recorded run played again around the real FPGA, as many times as one likes, every word compared |
 | `bench/`, `tests/` | the benches (Verilator) and the tests; `tests/record_replay.py` makes a recording |
+| `tests/circuit_faults.py` | the 207 faults of the lists of the core and of the exchange, put in the real circuit: does the replay see them? (on GitHub) |
 | `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` |
 
 ```
@@ -37,7 +38,8 @@ if (fnxs_turn_on(&m.host)) die("...");
 struct recording rec; struct replay r;
 if (recording_load(&rec, "run.fnxr", e, sizeof e) || replay_open(&r, &rec, &m.peers, &m.host, 3)) die("...");
 /* board: how to load, start and check the cores (replay.h). It stops at the first thing wrong. At least REPLAY_TRIALS (18) rounds: in each one another
-   participant keeps its credits, another one is late and some lots come before the start, so an FPGA that does not wait is seen. replay_rereads(&r) goes next to the result */
+   participant keeps its credits, another one is late, some lots come before the start and some messages
+   are wrong at first, so an FPGA that does not wait or does not check is seen. replay_rereads(&r) goes next to the result */
 if (replay_many(&r, &board, rounds, first_run, 5000000) != rounds) die(r.error);
 replay_close(&r); recording_free(&rec); mx_close(&m);
 ```

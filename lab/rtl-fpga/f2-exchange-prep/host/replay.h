@@ -2,13 +2,16 @@
  * word by word. Design: docs/rtl-fpga/f2-exchange-prep/PIANO.md §3.
  *
  * The recording holds the table of the lots (ISA v4 §5.1) and, for every Vcycle, the words of every lot that went from one participant to another.
- * A fake sends its lots of Vcycle k when it has all those of the real FPGA of k - 1, and a credit for each: what an FPGA with one Vcycle in
- * flight (V = 1) would do at best. The lots between two fakes do not travel: the real one cannot see them. The host sends as the credits allow.
+ * A fake sends its lots of Vcycle k as soon as an FPGA with one Vcycle in flight (V = 1) could be there: it has the state lots of the real one up to
+ * k - 2 and the stop lots up to k - 1 (ISA v4 §5.2: those of k - 1 it may still be waiting for), and a credit for each lot. So the lots of k may
+ * find the real one still in k - 1. The lots between two fakes do not travel: the real one cannot see them. The host sends as the credits allow.
  *
  * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. The fakes
  * and the host answer at once, and an FPGA that does not wait when it should would go by unseen: so in some rounds, the trials, one participant keeps its
- * credits, one stops sending lots, and the first lots come before the start, until nothing moves any more. tests/replay_tests.py `broken` breaks the
- * real circuit in many ways and counts what is seen. */
+ * credits, one (nearly always another) stops sending lots, and the first lots come before the start, until nothing moves any more. In nine of the first
+ * rounds a fake also sends one message that is not right yet (CRC, session or position), and puts it right when nothing moves: the real one must
+ * read it again, so its register 22 is not 0 after them. Only at the beginning: a host that sleeps 1 ms in that moment gives error 6 (contract, 5).
+ * tests/replay_tests.py `broken` and tests/circuit_faults.py break the real circuit in many ways and count what is seen. */
 #ifndef REPLAY_H
 #define REPLAY_H
 #include "peers.h"
@@ -38,6 +41,7 @@ enum {
   REPLAY_QUIET_US = 1000,                      /* after the last round nothing may arrive for this long */
   /* what is held back goes when nothing has moved for this long, and for this many loops: many times what a lot takes to go and its answer to come back */
   REPLAY_KEEP_US = 1250, REPLAY_KEEP_LOOPS = 20,
+  REPLAY_WRONG_US = 1000,                      /* the same for a message that is not right yet; less than the 2 ms of error 6 */
   REPLAY_TRIALS = 18                           /* the first rounds are all trials, then one of every 64 */
 };
 struct replay {
@@ -61,7 +65,12 @@ struct replay {
   uint32_t *kept, kept_n;
   int late;                                    /* the participant that does not send its messages from number late_at on, or -1 */
   uint32_t late_at;
-  int next_keeper, next_late;
+  int teller;                                  /* the fake that sends its message number wrong_at not right (`wrong_kind`, peers.h), or -1 */
+  uint32_t wrong_at;
+  int wrong_kind;
+  int next_keeper, next_late, next_teller;
+  uint32_t stops[9];                           /* stop lots of the real one that p has */
+  uint8_t stopped_by[9];                       /* p gets stop lots from the real one */
   int *for_fpga;                               /* [fpga * 65536 + number at the receiver] -> lot, only lots of the real one; -1 */
   int *from_fpga;                              /* [fpga * 65536 + number at the sender] -> lot, only lots for the real one; -1 */
 };

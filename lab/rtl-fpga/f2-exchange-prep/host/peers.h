@@ -17,11 +17,12 @@ extern "C" {
 #define PEERS_CREDITS 1024u                    /* credits waiting, per pair and per direction; a power of 2 */
 enum { PEERS_ERR_REFUSED = 1, PEERS_ERR_NOBODY = 8, PEERS_ERR_LOT = 16, PEERS_ERR_BELL = 32 };       /* register 4, as in the contract */
 
-/* Faults, one at a time, on the next message (or credit) that this fake sends to `to`. Only for the tests. */
-enum { PEERS_GOOD, PEERS_BAD_CRC, PEERS_OLD_SESSION, PEERS_BELL_FIRST, PEERS_LOST_CREDIT };
+/* Faults, one at a time, on the next message (or credit) that this fake sends to `to`. For the tests, and for the first rounds of replay_many: a real
+ * FPGA must not take a message that is not right yet. */
+enum { PEERS_GOOD, PEERS_BAD_CRC, PEERS_OLD_SESSION, PEERS_BELL_FIRST, PEERS_LOST_CREDIT, PEERS_OLD_PLACE };           /* the last: of the lap before */
 struct peer_fault {
   int kind, to;
-  unsigned repair_after;                       /* the right lines are written after so many peers_flush; 0: never */
+  unsigned repair_after;                       /* the right lines are written after so many peers_flush, or by peers_repair; 0: never */
 };
 
 struct peer_way {                              /* between this fake and one participant */
@@ -40,7 +41,7 @@ struct peer {
   struct peer_way way[9];
   int bell_turn;
   struct peer_fault fault;
-  struct { uint8_t *ring; uint32_t pos, lines, wait; uint8_t d[(FNXS_MAX_LINES + 1) * 64]; } repair;              /* wait 0: nothing to repair */
+  struct { uint8_t *ring; int to; uint32_t pos, lines, wait; uint8_t d[(FNXS_MAX_LINES + 1) * 64]; } repair;              /* wait 0: nothing to repair */
   uint64_t faults;                             /* how many have been done */
   uint64_t odd;                                /* good messages with something else where the contract (2) wants 0: rule 3 does not refuse them */
 };
@@ -69,6 +70,8 @@ int peers_give_back(struct peers *s, int me, int to, uint16_t lot);            /
 int peers_take_credit(struct peers *s, int me, int from, uint16_t *lot);       /* 0: none */
 /* At every loop: the credits that found no lot to ride on, one repeated bell, the lines to repair. */
 void peers_flush(struct peers *s, int me);
+/* Writes now the right lines of a message sent wrong. -1: too late, the other had already taken it. 0: done, or nothing to repair. */
+int peers_repair(struct peers *s, int me);
 int peers_idle(const struct peers *s, int me);                                 /* no credits waiting to leave, nothing to repair */
 
 #ifdef __cplusplus
