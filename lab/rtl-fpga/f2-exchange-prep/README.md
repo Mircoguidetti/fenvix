@@ -36,8 +36,8 @@ if (mx_open(&m, &c)) die(m.error);        /* the real FPGA is off, the rings are
 if (fnxs_turn_on(&m.host)) die("...");
 struct recording rec; struct replay r;
 if (recording_load(&rec, "run.fnxr", e, sizeof e) || replay_open(&r, &rec, &m.peers, &m.host, 3)) die("...");
-/* board: how to load, start and check the cores (replay.h). It stops at the first thing wrong. At least 9 rounds: in each one another participant
-   keeps its credits for a while, and an FPGA that does not wait for them is seen. replay_rereads(&r) goes next to the result */
+/* board: how to load, start and check the cores (replay.h). It stops at the first thing wrong. At least REPLAY_TRIALS (18) rounds: in each one another
+   participant keeps its credits, another one is late and some lots come before the start, so an FPGA that does not wait is seen. replay_rereads(&r) goes next to the result */
 if (replay_many(&r, &board, rounds, first_run, 5000000) != rounds) die(r.error);
 replay_close(&r); recording_free(&rec); mx_close(&m);
 ```

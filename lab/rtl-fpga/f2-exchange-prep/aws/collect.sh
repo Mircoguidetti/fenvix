@@ -24,6 +24,7 @@ results() {                                                                   # 
       must s3api get-object --bucket "$BUCKET" --key "$dir/DONE" "$to/DONE"; must s3api get-object --bucket "$BUCKET" --key "$dir/results.tar.gz" "$to/results.tar.gz"; file=results.tar.gz
       [ "$(sha256sum "$to/$file" | cut -c1-64)" = "$(value sha256 "$to/DONE")" ] || { echo "== risultati $run: ROVINATI nello scaricarli, non li segno: rilancia"; BAD=1; continue; }
       echo "== risultati $run: esito \"$(value outcome "$to/DONE")\", $(($(value seconds "$to/DONE") / 60)) min, impronta giusta"
+      [ "$(value left_out "$to/DONE")" = 0 ] || echo "   ATTENZIONE: $(value left_out "$to/DONE") file troppo grandi NON sono stati salvati: i nomi sono in out/left-out.txt"
     elif grep -qxF "$run" <<<"$OPEN"; then echo "== risultati $run: la corsa non è finita"; continue
     elif grep -qxF "$dir/results.tar.gz" <<<"$all"; then                     # the machine died between the results and DONE: they are whole all the same
       must s3api get-object --bucket "$BUCKET" --key "$dir/results.tar.gz" "$to/results.tar.gz"; file=results.tar.gz

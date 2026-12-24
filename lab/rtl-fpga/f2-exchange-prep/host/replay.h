@@ -5,8 +5,10 @@
  * A fake sends its lots of Vcycle k when it has all those of the real FPGA of k - 1, and a credit for each: what an FPGA with one Vcycle in
  * flight (V = 1) would do at best. The lots between two fakes do not travel: the real one cannot see them. The host sends as the credits allow.
  *
- * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. In some rounds one
- * participant keeps its credits for a while: an FPGA that sends without waiting for them is not seen otherwise, because everybody gives them back at once. */
+ * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. The fakes
+ * and the host answer at once, and an FPGA that does not wait when it should would go by unseen: so in some rounds, the trials, one participant keeps its
+ * credits, one stops sending lots, and the first lots come before the start, until nothing moves any more. tests/replay_tests.py `broken` breaks the
+ * real circuit in many ways and counts what is seen. */
 #ifndef REPLAY_H
 #define REPLAY_H
 #include "peers.h"
@@ -34,8 +36,9 @@ void recording_free(struct recording *r);
 /* ------------------------------------------------------------------ one round */
 enum {
   REPLAY_QUIET_US = 1000,                      /* after the last round nothing may arrive for this long */
-  /* credits are kept until nothing has come for this long, and for this many loops: many times what a lot takes to go and its answer to come back */
-  REPLAY_KEEP_US = 1250, REPLAY_KEEP_LOOPS = 20
+  /* what is held back goes when nothing has moved for this long, and for this many loops: many times what a lot takes to go and its answer to come back */
+  REPLAY_KEEP_US = 1250, REPLAY_KEEP_LOOPS = 20,
+  REPLAY_TRIALS = 18                           /* the first rounds are all trials, then one of every 64 */
 };
 struct replay {
   const struct recording *rec;
@@ -55,8 +58,10 @@ struct replay {
   uint32_t *expected;                          /* [k * lots + lot] -> message + 1, of the real one; the top bit: arrived */
   int *in_flight;                              /* copies of each lot not yet given back */
   int keeper;                                  /* the participant that is keeping its credits, or -1; kept: the lots they are for */
-  uint32_t *kept, kept_n, kept_seen;           /* kept_seen: lots that it has had in this round */
-  int next_keeper;
+  uint32_t *kept, kept_n;
+  int late;                                    /* the participant that does not send its messages from number late_at on, or -1 */
+  uint32_t late_at;
+  int next_keeper, next_late;
   int *for_fpga;                               /* [fpga * 65536 + number at the receiver] -> lot, only lots of the real one; -1 */
   int *from_fpga;                              /* [fpga * 65536 + number at the sender] -> lot, only lots for the real one; -1 */
 };
@@ -74,14 +79,15 @@ uint64_t replay_rereads(const struct replay *r);
 /* ------------------------------------------------------------------ many rounds */
 struct replay_board {                          /* what only the owner of the real FPGA can do. Each one returns 0, or -1 */
   void *ctx;
-  int (*load)(void *ctx, uint16_t run);        /* the cores as at the start of the recording, with the run number BEFORE this one (ISA v4 §5.6) */
+  int (*load)(void *ctx, uint16_t run);        /* the cores as at the start of the recording, with the run number BEFORE this one (ISA v4 §5.6): lots of
+                                                * this run may come before `start`, and wait */
   int (*start)(void *ctx, uint16_t run);       /* start it, for the Vcycles and with the mask of the recording */
   int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors */
   uint64_t (*now_us)(void *ctx);               /* called at every loop; ~0: the board has failed */
 };
 /* rounds times: load, start, replay until the end, check; run numbers first_run, first_run + 1... (16 bits, they wrap). Stops at the first thing wrong,
  * and when no lot nor credit moves for stall_us (much more than REPLAY_KEEP_US): `error` says in which round, and who was waiting. Returns the rounds that
- * went right. In each of the first 9 rounds, and in one of every 64 after them, another participant keeps its credits: 9 rounds try them all. */
+ * went right. REPLAY_TRIALS rounds try every participant, late in the middle and late at the end: fewer are not a whole test. */
 uint32_t replay_many(struct replay *r, const struct replay_board *board, uint32_t rounds, uint16_t first_run, uint64_t stall_us);
 
 #ifdef __cplusplus

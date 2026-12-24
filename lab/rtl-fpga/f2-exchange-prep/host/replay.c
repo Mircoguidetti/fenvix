@@ -144,7 +144,7 @@ static void count_whole(struct replay *r, int p) { while (r->whole[p] < r->vcycl
 
 void replay_begin(struct replay *r, uint16_t run) {
   r->run = run;
-  r->keeper = -1; r->kept_n = r->kept_seen = 0;
+  r->keeper = r->late = -1; r->kept_n = 0;
   for (int p = 0; p < 9; p++) { r->next[p] = r->whole[p] = 0; memset(r->have[p], 0, r->vcycles * sizeof(uint32_t)); count_whole(r, p); }
   for (size_t i = 0; i < (size_t)r->vcycles * r->rec->h.lots; i++) r->expected[i] &= ~ARRIVED;
 }
@@ -190,7 +190,6 @@ static int arrived(struct replay *r, int p, const struct fnxs_lot *l) {
   r->lots_checked++; r->words_checked += (uint64_t)t->entries;
   if (p != r->keeper) return give_back(r, p, (uint32_t)i);
   r->kept[r->kept_n++] = (uint32_t)i;          /* there is room: at most `copies` of each lot */
-  r->kept_seen++;
   return 0;
 }
 
@@ -211,6 +210,7 @@ static int send_some(struct replay *r, int p) {
     const struct rec_lot *t = &r->rec->lot[m->lot];
     unsigned lines = (unsigned)(t->entries + 31) / 32;
     uint16_t number = (uint16_t)t->at_receiver, run = (uint16_t)(r->run + r->run_offset);
+    if (p == r->late && r->next[p] >= r->late_at) break;
     if (p != FNXS_HOST && r->whole[p] < m->k) break;
     if (r->in_flight[m->lot] >= (int)r->rec->h.copies) break;
     memset(d + 64 * (size_t)(lines - 1), 0xAD, 64);
@@ -283,33 +283,56 @@ uint64_t replay_rereads(const struct replay *r) {
 /* ------------------------------------------------------------------ many rounds */
 static int tick(struct replay *r, const struct replay_board *b, uint64_t *now) { return (*now = b->now_us(b->ctx)) == ~0ull ? wrong(r, "the board has failed") : 0; }
 
-/* the next participant, in turn, that gets something from the real one; -1: none does */
-static int choose_keeper(struct replay *r) {
+static uint32_t gets(const struct replay *r, int p) { uint32_t n = 0; for (uint32_t k = 0; k < r->vcycles; k++) n += r->want[p][k]; return n; }
+static uint32_t sends(const struct replay *r, int p) { return r->todo_n[p]; }
+
+/* the next participant, in turn, that has something to do with the real one; -1: none */
+static int next_one(const struct replay *r, int *turn, uint32_t (*does)(const struct replay *, int)) {
   for (int i = 0; i < 9; i++) {
-    int p = r->next_keeper;
-    r->next_keeper = (p + 1) % 9;
-    for (uint32_t k = 0; k < r->vcycles; k++) if (r->want[p][k]) return p;
+    int p = *turn;
+    *turn = (p + 1) % 9;
+    if (does(r, p)) return p;
   }
   return -1;
+}
+
+/* who keeps its credits in this trial; who stops sending, and from where: half of the Vcycles, or its last one */
+static void choose_trial(struct replay *r, uint32_t trial) {
+  r->keeper = next_one(r, &r->next_keeper, gets);
+  r->late = next_one(r, &r->next_late, sends);
+  if (r->late < 0) return;
+  const uint32_t *todo = r->todo[r->late], n = r->todo_n[r->late];
+  uint32_t from = trial / 9 % 2 ? r->rec->message[todo[n - 1]].k : r->vcycles / 2;
+  for (r->late_at = 0; r->late_at < n && r->rec->message[todo[r->late_at]].k < from; r->late_at++) {}
+}
+
+/* the first lots go to a machine that has not started yet: it must keep them */
+static int before_the_start(struct replay *r, const struct replay_board *b) {
+  uint64_t start, now;
+  if (tick(r, b, &start)) return -1;
+  now = start;
+  for (int i = 0; i < REPLAY_KEEP_LOOPS || now - start < REPLAY_KEEP_US; i++) if (replay_step(r) < 0 || tick(r, b, &now)) return -1;
+  return 0;
 }
 
 /* one round, from start to the last credit: 0 right, -1 see error */
 static int play(struct replay *r, const struct replay_board *b, uint64_t stall_us) {
   char who[300];
-  uint64_t moved, now, before = ~0ull, came = 0;
-  uint32_t seen = 0, loops = 0;
+  uint64_t moved, now, before = ~0ull;
+  uint32_t loops = 0;
   if (tick(r, b, &moved)) return -1;
   for (int s; (s = replay_step(r)) != 1;) {
     if (s < 0 || tick(r, b, &now)) return -1;
-    if (r->kept_seen != seen) { seen = r->kept_seen; came = now; loops = 0; }
-    else if (r->kept_n && ++loops >= REPLAY_KEEP_LOOPS && now - came >= REPLAY_KEEP_US) {                  /* it has waited for them: a right one goes on now */
-      int p = r->keeper;
-      r->keeper = -1;
-      while (r->kept_n) if (give_back(r, p, r->kept[--r->kept_n])) return -1;
-    }
     uint64_t sum = r->lots_sent + r->lots_checked;
     for (uint32_t i = 0; i < r->rec->h.lots; i++) sum += (uint64_t)r->in_flight[i] << 40;                  /* a credit that comes back is a move too */
-    if (sum != before) { before = sum; moved = now; }
+    if (sum != before) { before = sum; moved = now; loops = 0; }
+    else if (++loops >= REPLAY_KEEP_LOOPS && now - moved >= REPLAY_KEEP_US && (r->kept_n || r->late >= 0)) {                /* it has waited: a right one goes on now */
+      int p = r->keeper;
+      if (!r->kept_n) r->late = -1;
+      else r->keeper = -1;
+      while (r->kept_n) if (give_back(r, p, r->kept[--r->kept_n])) return -1;
+      moved = now; loops = 0;
+    }
     else if (now - moved > stall_us) { replay_waiting(r, who, sizeof who); return wrong(r, "nothing moves: %s", who); }
   }
   return 0;
@@ -337,9 +360,12 @@ uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t ro
     int s = b->load(b->ctx, run);
     if (!s) {
       replay_begin(r, run);
-      if (round < 9 || round % 64 == 0) r->keeper = choose_keeper(r);
-      step = "start"; s = b->start(b->ctx, run);
+      if (round < REPLAY_TRIALS || round % 64 == 0) {
+        choose_trial(r, round);
+        if (round % 2) { step = "before the start"; s = before_the_start(r, b); }
+      }
     }
+    if (!s) { step = "start"; s = b->start(b->ctx, run); }
     if (!s) {
       step = "replay"; s = play(r, b, stall_us);
     }

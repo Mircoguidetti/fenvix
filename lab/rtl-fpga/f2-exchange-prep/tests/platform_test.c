@@ -92,7 +92,7 @@ static void load_recording(int n) {
 static struct toy {
   struct peers board;
   int real, running, in_flight[200];
-  uint16_t run;
+  uint16_t run, loaded;                        /* the run under way; the one it has been loaded for: its lots may come before the start */
   uint32_t k, sent, early[200][VCYCLES];       /* Vcycle under way; the lots of k up to this one have gone; arrivals */
   int owed[200], steps;                        /* credits are given back once every 7 steps: a sender with too many copies in flight is seen */
   enum { GOOD, WRONG_RUN, ONE_MORE_LOT, LOST_CREDIT, WRONG_BELL, NO_CREDITS, BROKEN_MESSAGE, ODD_HEADER } wrong;         /* what a broken FPGA would do */
@@ -128,7 +128,7 @@ static void toy_step(void) {
       int i = toy_lot(1, p, l.lot);
       CHECK(i >= 0 && l.k < VCYCLES);
       if (i < 0 || l.k >= VCYCLES) return;
-      if (l.run == toy.run) {
+      if (l.run == toy.loaded) {
         for (int e = 0; e < rec.lot[i].entries; e++) {
           uint16_t v;
           memcpy(&v, l.d + 2 * e, 2);
@@ -162,7 +162,7 @@ static void toy_step(void) {
   }
   peers_flush(&toy.board, toy.real);
 }
-static int toy_load(void *c, uint16_t run) { (void)c; (void)run; toy.k = toy.sent = 0; memset(toy.early, 0, sizeof toy.early); return 0; }
+static int toy_load(void *c, uint16_t run) { (void)c; toy.loaded = run; toy.running = 0; toy.k = toy.sent = 0; memset(toy.early, 0, sizeof toy.early); return 0; }
 static int toy_start(void *c, uint16_t run) { (void)c; toy.run = run; toy.running = 1; return 0; }
 static int toy_check(void *c) {
   (void)c;
