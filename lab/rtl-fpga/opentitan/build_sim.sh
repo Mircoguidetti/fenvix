@@ -5,7 +5,8 @@
 # VARIANT: opentitan  the options of OpenTitan (chip_sim.core), with only what 5.054 needs: C++17, --no-timing and -Wno-ENUMVALUE
 #          fast       no trace, no RVFI, -O3 --x-assign fast --x-initial fast --no-assert, clang -O3 -march=native
 #          fast-gcc   as fast, with g++
-# Needs fusesoc (setup) and verilator (build) in the PATH, and libelf: ELF_DEV, when set, is a folder with usr/include and usr/lib.
+# Needs fusesoc (setup) and verilator (build) in the PATH, libelf, and lz4 for the trace of "opentitan".
+# DEV_LIBS, when set, is a folder with their usr/include and usr/lib (nothing is installed in the system).
 set -euo pipefail
 case ${1:-} in
 setup)
@@ -18,7 +19,7 @@ build)
   [ "$(verilator --version | cut -d' ' -f2)" = 5.054 ] || { echo "Verilator 5.054 is needed"; exit 2; }
   [ ! -e "$dir" ] || { echo "$dir exists already"; exit 2; }
   mkdir "$dir"; cd "$dir"; list=$(ls "$root"/sim-verilator/*.vc)      # beside sim-verilator: the paths of the list are ../src/...
-  elf=${ELF_DEV:-}
+  elf=${DEV_LIBS:-}
   common=(-CFLAGS "-std=c++17 -DVL_USER_STOP -DTOPLEVEL_NAME=chip_sim_tb ${elf:+-I$elf/usr/include}"
           -LDFLAGS "-pthread -lutil ${elf:+-L$elf/usr/lib/x86_64-linux-gnu} -lelf"
           -DDISABLE_PRIM_CDC_RAND_DELAY --no-timing -Wno-ENUMVALUE --unroll-count 512 -Wall -Wno-fatal --threads "$threads")

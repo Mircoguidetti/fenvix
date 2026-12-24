@@ -13,7 +13,7 @@ for t in $tests; do
   s=$(./bazelisk.sh cquery --define DISABLE_VERILATOR_BUILD=true --output=files "//sw/device/tests:${t}_sim_verilator" 2> /dev/null | grep '\.bash$' | head -1)
   echo "script: $s"; cat "$s"
   # the images that the script loads (ROM, OTP, flash) are in the runfiles of the test
-  find -L "$s.runfiles" "${s%.bash}.runfiles" \( -name '*.vmem' -o -name "${t}*.elf" \) -type f 2> /dev/null | sort -u | while read -r f; do echo "$f"; cp -Lf "$f" "$out/"; done
+  find -L "$s.runfiles" \( -name '*.vmem' -o -name "${t}*.elf" \) -type f | sort -u | while read -r f; do echo "$f"; cp -Lf "$f" "$out/"; done
   [ -n "$(ls "$out"/${t}*.vmem 2> /dev/null)" ] || { echo "no image of $t: what the folders hold:"; find -L "$(dirname "$s")" -maxdepth 2 -name "${t}*" | head -40; exit 1; }
 done
 cd "$out"; ls -l
