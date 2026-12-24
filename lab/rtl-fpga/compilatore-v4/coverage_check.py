@@ -877,14 +877,14 @@ def _tests(module):
         yield 'command line', once(P.riga_di_comando)
         return
     if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
-        for name, f in (('together', P.together), ('rooms', P.rooms), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
+        for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
             yield name, once(f)
     for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document),  ('moves', P.moves),
                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
         yield name, once(f)
     for n in fixed[50:]:
         yield 'golden', lambda n=n: golden.check([n])
-    for name, f in (('packing', P.memory_packing), ('split', P.split_memories), ('sure splits', P.sure_splits), ('level', P.level_memories), ('disk again', P.disk_again)):
+    for name, f in (('packing', P.memory_packing), ('split', P.split_memories), ('certain', P.certain_room), ('level', P.level_memories), ('disk again', P.disk_again)):
         yield name, once(f)
     for name, f, start, a in (('uguale', P.uguale_uno, 0, 40), ('caso', P.caso_uno, 0, 100), ('divisione', P.divisione_uno, 0, 1), ('riparto', P.riparto_uno, 0, 40),
                            ('room', P.room_uno, 0, 20), ('disco', P.disco_uno, 0, 10), ('disco_ferma', P.disco_ferma, 0, 8)):

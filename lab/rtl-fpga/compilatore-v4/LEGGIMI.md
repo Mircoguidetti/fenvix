@@ -34,14 +34,17 @@ all'inizio, anche se poi un parametro è fuori dai limiti. Resta solo se la riga
 caso il compilatore non parte.
 
 Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con N > 1 prima quelle usate da un'istruzione (`o8.py`), poi le altre dove c'è più posto. Se così non ci stanno, si
-sistemano da capo tutte insieme, dalla più grande in giù, e quando una non entra si cambiano le scelte fatte. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si prova quando
+sistemano da capo tutte insieme, dalla più grande in giù, in tre modi: nel core più pieno dove entrano, nel più vuoto, un core alla volta. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si prova quando
 nessun seme ci sta perché un core ha troppe istruzioni o troppi registri. Con più FPGA, se in una le memorie non stanno, prima si spostano fra le FPGA con quello che le legge (non con `--divisione`). Il programma può venire più lungo.
 Il rifiuto dice il motivo:
 - "le memorie non stanno": nessuna sistemazione esiste dentro quella FPGA, con quella divisione fra le FPGA. Con più FPGA può esisterne un'altra: si fanno quattro ricerche, ognuna cambia al più 1.000 scelte, e se non trova niente il compilatore lo scrive ("no partition found").
-  Con memorie che ci stanno di sicuro (`python memory_limits.py`, 300 casi a caso per riga, 2-8 FPGA, anche con gruppi di memorie che devono restare insieme): fino al 94 % delle parole l'ha trovata 300 volte su 300, al 97 % 294. Sono casi a caso, non una garanzia.
+  **Dove il posto è certo:** se tutte le memorie insieme non superano `F × (C × (S - m) - g)` parole. `C` sono i core con memoria di una FPGA, `S` il loro posto (32.768 parole, 16.384 con `--memorie-ogni 1`), `m` la memoria più grande,
+  `g` il gruppo più grande di memorie che devono stare nella stessa FPGA perché sono lette o scritte insieme (con una FPGA sola `g` non conta). Con `--memorie-ogni 1` vale se nessuna memoria supera 16.384 parole. Lo prova `prove.py mano`.
+  **Oltre quel limite è una ricerca, e può rifiutare un chip che ci starebbe.** Quanto spesso, su memorie che ci stanno di sicuro (`python memory_limits.py`, 300 casi a caso per riga, 1-8 FPGA, anche con gruppi che devono restare insieme):
+  con ogni core riempito a modo suo, posto trovato 300 volte su 300 fino al 94 % delle parole, 295 al 97 %; con lo stesso misto di misure in tutti i core (per esempio una grande e due medie), che è la forma più difficile, 300 al 70 %, 299 all'80 %, 298 all'85 %, 292 al 90 %, 267 al 94 %.
   Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o con `--divisione`;
 - "più di 32.768" parole in una memoria sola: non si compila. Una memoria sta tutta in un core, e nessuna opzione rimedia;
-- "none found in 100000 steps: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
+- "none found in two searches of 100000 steps and one core by core: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
 - "programmi oltre" (più di 4.096 istruzioni in un core) e "registri" (più di 1.792 nella pipeline o 256 nella rete): **il compilatore non ha trovato una divisione che ci sta, ma può esistere.** Provarle tutte non si può.
   Conta quanto è pieno il core più pieno, non la media: con `--memorie-ogni 4` le istruzioni di tutte le memorie stanno in un core su quattro. Esempio: 400 memorie piccole in un solo core con memoria si rifiutano, con le istruzioni al 25 % dei programmi dei 4 core.
   **Quanto spesso** (`python memory_limits.py`, `risultati/memory-limits.txt`; memorie da 2 parole di 64 bit, ognuna col suo registro, accanto a 0-4 memorie grandi per core, 3 semi): fino a 60 per core con memoria compilano tutti i 96 chip provati;

@@ -5,7 +5,9 @@ prepara(f, F, ...) -> Fronte. Per ogni FPGA: il programma `W` (dopo le LUT), `es
 `arrivi` {valore di W: (registro, numero della parola)} delle sole parole che hanno un posto. Il numero della parola è quello del registro del
 chip e non cambia mai, anche se le altre parole dello stesso registro non viaggiano.
 """
+import array
 import collections
+import hashlib
 import json
 import math
 import os
@@ -132,17 +134,23 @@ def spread_memories(g, d, fits):
     which can make room for others, then those with most words; then the same searches with no memory counted as WIDE. At most so many operations in an FPGA:
     first HIGHER times the average, or what is needed anyway; then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
     found, free = memory_groups(g, d)
-    top = sum(free) + sum(n for _w, _k, n, _h in found)
+    top, known = sum(free) + sum(n for _w, _k, n, _h in found), {}
+
+    def room(words, limit):                                   # the same words are asked again and again
+        key = hashlib.sha256(array.array('q', sorted(words))).digest()
+        if key not in known:
+            known[key] = fits(words, limit)
+        return known[key]
     for wide, stay in ((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False)):      # each order misses what the other finds
         groups = sorted(found, key=lambda x: (max(x[0]) <= wide, -sum(x[0])))
-        where = _spread(groups, free, d.F, fits, top, stay, wide)       # is there any at all?
+        where = _spread(groups, free, d.F, room, top, stay, wide)       # is there any at all?
         if where:
             break
     else:
         return None
     ceiling = max(HIGHER * top / d.F, *free, min(free) + max(n for _w, _k, n, _h in groups))
     while ceiling < top:
-        level = _spread(groups, free, d.F, fits, ceiling, stay, wide)
+        level = _spread(groups, free, d.F, room, ceiling, stay, wide)
         if level:
             where = level
             break

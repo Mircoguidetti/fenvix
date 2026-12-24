@@ -13,10 +13,15 @@ memories in 1 core of N | small ones for each core with memory | 16 chips
 4 | 100 | {'compiles': 15, 'refused, registers': 1}
 4 | 120 | {'compiles': 12, 'refused, registers': 3, 'compiles with one of 6 more seeds': 1}
 400 small memories in 1 core of 4: 4145 instructions, 25% of the programs of the 4 cores: refused, program
-words in the cores with memory of all the FPGAs | 300 cases that have room
-80% | {'found': 300}
-90% | {'found': 300}
-92% | {'found': 300}
-94% | {'found': 300}
-97% | {'found': 294, 'not found': 6}
+shape | words in the cores with memory of all the FPGAs | 300 cases that have room
+same_mix | 70% | {'found': 300}
+same_mix | 80% | {'found': 299, 'not found': 1}
+same_mix | 85% | {'found': 298, 'not found': 2}
+same_mix | 90% | {'found': 292, 'not found': 8}
+same_mix | 94% | {'found': 267, 'not found': 33}
+sure_split | 80% | {'found': 300}
+sure_split | 90% | {'found': 300}
+sure_split | 92% | {'found': 300}
+sure_split | 94% | {'found': 300}
+sure_split | 97% | {'found': 295, 'not found': 5}
 instructions of the fullest core against the best arrangement: 5992 cases, 0 over 1.11, the worst 1.10; none found 0, no arrangement 8, wrong 0

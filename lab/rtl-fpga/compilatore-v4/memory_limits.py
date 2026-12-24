@@ -4,7 +4,8 @@ usage: python memory_limits.py [--processes 4]
 1. small memories (2 words of 64 bits, each with its own register) for each core with memory, beside 0-4 big ones for each core, on 1 or 2 FPGAs: how many chips
    compile with 3 seeds, and how many of the others with 6 more.
 2. one core with memory and 400 of them, which share 32 registers: refused with the other cores almost empty.
-3. groups of memories cut from the memory cores of 2-8 FPGAs, so that they have room: how often the compiler finds a split.
+3. groups of memories cut from the memory cores of 2-8 FPGAs, so that they have room: how often the compiler finds a split. `sure_split`: each core in its own way;
+   `same_mix`: the same mix of sizes in every core, the hardest.
 4. how level `dividi4._level` keeps the instructions of the memories, against the best arrangement of small cases.
 """
 import argparse
@@ -56,8 +57,8 @@ def level(seeds):
 
 
 def splits(a):
-    fill, seeds = a
-    return fill, collections.Counter(P.split_found((s, fill)) for s in seeds)
+    shape, fill, seeds = a
+    return (shape.__name__, fill), collections.Counter(P.split_found(shape(s, fill)) for s in seeds)
 
 
 def main():
@@ -73,11 +74,12 @@ def main():
         print(f'{N} | {n} | {dict(c)}')
     print(full_core())
     table = collections.defaultdict(collections.Counter)
-    for _a, (fill, c) in P.PR.in_processi(splits, [(x, range(s, s + 20)) for x in (.8, .9, .92, .94, .97) for s in range(3000, 3300, 20)], x.processes):
+    for _a, (fill, c) in P.PR.in_processi(splits, [(shape, x, range(s, s + 20)) for shape, fills in ((P.sure_split, (.8, .9, .92, .94, .97)), (P.same_mix, (.7, .8, .85, .9, .94)))
+                                                   for x in fills for s in range(3000, 3300, 20)], x.processes):
         table[fill] += c
-    print('words in the cores with memory of all the FPGAs | 300 cases that have room')
-    for fill, c in sorted(table.items()):
-        print(f'{fill:.0%} | {dict(c)}')
+    print('shape | words in the cores with memory of all the FPGAs | 300 cases that have room')
+    for (shape, fill), c in sorted(table.items()):
+        print(f'{shape} | {fill:.0%} | {dict(c)}')
     found = [y for _a, some in P.PR.in_processi(level, [range(s, s + 250) for s in range(1000, 7000, 250)], x.processes) for y in some]
     ratio = [y for y in found if y]
     print(f'instructions of the fullest core against the best arrangement: {len(ratio)} cases, {sum(y > 1.11 for y in ratio)} over 1.11, the worst {max(ratio):.2f}; '

@@ -11,6 +11,7 @@ import inspect
 import io
 import itertools
 import json
+import math
 import multiprocessing
 import os
 import pickle
@@ -868,7 +869,7 @@ def memory_packing(_s=0):
         count['SBAGLIATO'] += 1
     finally:
         dividi4._repack = second
-    big = sorted((9000 + 130 * j for j in range(30)), reverse=True)     # 326,550 words in ten cores of 32,768
+    big = sorted((9032 + 130 * j for j in range(30)), reverse=True)     # 327,510 words in ten cores of 32,768
     count['stops after the written steps' if dividi4._pack(big, range(10), 32768) == (None, True) else 'SBAGLIATO'] += 1
     limit = dividi4.PACK_STEPS
     try:
@@ -880,10 +881,12 @@ def memory_packing(_s=0):
             ([3000] * 8, [30000], 32, 4, None), ([4000] * 4, [30000], 16, 4, None), ([10000] * 4, [30000], 16, 4, None), ([4000] * 2, [30000], 8, 4, None),
             ([], [8300, 8200] + [4150] * 14, 8, 1, None), ([8400, 8200, 4300, 4100], [], 2, 1, None), ([], [9000] * 3 + [7000] * 3, 3, 1, None),
             ([14833, 13288, 9182, 11031, 10551], [], 4, 2, None), ([], [11960, 11960, 10977, 10977, 10158], 4, 2, None),
+            ([], [16300, 12781, 12781, 8676, 8676, 8246, 8246, 7104] + [5169] * 3 + [4862] * 3 + [3781] * 4, 16, 4, None),         # not with the fullest core first
+            ([], [15741, 15164, 13683, 12637, 12410, 12410, 11879, 11879, 11757, 11757, 11034, 10237, 10237, 4606, 4447, 4447], 24, 4, None),       # not from the smallest up
             ([10000] * 3, [], 2, 1, 'le memorie (30000 parole) non stanno in 2 core da 16384 parole'),        # N 1: one URAM is enough for the biggest one
             ([], [4000 + 7 * j for j in range(30)] + [20000] * 10, 10, 1, None),       # it fits only if the biggest go first
             ([], [2000 + 91 * j for j in range(30)], 4, 1, 'le memorie (99585 parole) non stanno in 4 core da 16384 parole'),         # many steps, but no room at all
-            ([], big, 40, 4, 'none found in 100000 steps: there may be one')):
+            ([], big, 40, 4, 'none found in two searches of 100000 steps and one core by core: there may be one')):
         f, o = chip_memorie(len(used + idle), used + idle, len(used)), C.Opzioni(NX, 1, N, (1, 2), L=3)
         try:
             doc, prog, _i = C.compila(f, 1, o, tieni_stato=True)
@@ -1018,9 +1021,74 @@ def rooms(_s=0):
             count['under the ceiling' if under else 'nothing under the ceiling'] += 1
             count['SBAGLIATO'] += stopped or (where is not None) != under or bool(where) and not right(where, ceiling)
     count['SBAGLIATO'] += min(count[k] for k in ('room', 'no room', 'under the ceiling', 'nothing under the ceiling')) < 300
-    words, o = [x * 327 for x in (30, 50, 20, 30, 40, 30)], C.Opzioni(2, 2, 2)                       # 50 30 20 and 40 30 30, but the first try is 50 40
-    count['the limit arrives' if o.fits(words) and not o.fits(words, 0) else 'SBAGLIATO'] += 1
     return count
+
+
+def three_ways(_s=0):
+    """§3.2 and §3.4: the three ways to look for an arrangement. `_fill` and `_core_by_core` against every choice of small cases; cases that one way alone finds."""
+    count = collections.Counter()
+    for s in range(3000):
+        r = random.Random(s)
+        words, places, room = sorted((r.choice([r.randint(1, 60), 20, 35]) for _ in range(r.randint(1, 7))), reverse=True), r.randint(1, 3), r.randint(60, 100)
+        many = collections.Counter(words)
+        some = dividi4._fill(list(many), many, room)
+        free = [room - words[0] - sum(x) for n in range(len(words)) for x in itertools.combinations(words[1:], n)]
+        right = some[words[0]] and all(n <= many[w] for w, n in some.items()) and room - sum(w * n for w, n in some.items()) == min(x for x in free if x >= 0)
+        count['the least room left' if right else 'SBAGLIATO'] += 1
+        fit = any(all(sum(w for w, b in zip(words, x) if b == q) <= room for q in range(places)) for x in itertools.product(range(places), repeat=len(words)))
+        for way, where in (('one core at a time', dividi4._core_by_core(words, range(places), room)), ('all three', dividi4._anywhere(words, range(places), room)[0])):
+            right = where is None or fit and None not in where and all(sum(w for w, b in zip(words, where) if b == q) <= room for q in range(places))
+            count[way if where else f'{way}: none'] += 1
+            count['SBAGLIATO'] += not right or way == 'all three' and fit != bool(where)
+    empty = ([10638] * 4 + [6830] * 12, 4)                    # with the fullest core first two big ones go together
+    core = ([14507, 12224, 11280, 9704, 9704, 9599, 9419, 9419, 9030, 8370, 8141, 7284, 6468], 4)
+    full = ([17484, 16368, 15419, 15091, 14616, 9591, 7751, 6937, 6937, 5954, 5954, 5954], 4)
+    count['needs the fullest core first' if not dividi4._core_by_core(full[0], range(4), 32768) else 'SBAGLIATO'] += 1
+    for name, (words, places), ways in (('the fullest core first', full, (True, False)), ('the emptiest core first', empty, (False, True)), ('one core at a time', core, (False, False))):
+        alone = tuple(bool(dividi4._pack(words, range(places), 32768, fullest=x, limit=1000)[0]) for x in (True, False))
+        where, stopped = dividi4._anywhere(words, range(places), 32768, 1000)
+        right = alone == ways and where and not stopped and max(collections.Counter({b: 0 for b in range(places)} | {b: sum(w for w, q in zip(words, where) if q == b) for b in where}).values()) <= 32768
+        count[f'needs {name}' if right else 'SBAGLIATO'] += 1
+        count['room in one FPGA' if C.Opzioni(4 * places, 1, 4).fits(words, 1000) else 'SBAGLIATO'] += 1
+    many = {w: 1 for w in range(200, 100, -1)}                # it stops: 2 tries are the first size and the first that goes with it
+    steps, core_by_core = dividi4.CORE_STEPS, dividi4._core_by_core
+    try:
+        dividi4.CORE_STEPS = 2
+        count['300 ways to fill a core' if steps == 300 and dividi4._fill(list(many), many, 350) == {200: 1, 150: 1} and dividi4._fill([60, 50, 30, 25], collections.Counter([60, 50, 30, 25]), 119) ==
+              {60: 1, 50: 1} else 'SBAGLIATO'] += 1
+        dividi4._core_by_core = lambda *_: None               # each of the first two searches stops where it must
+        words = [48, 46, 35, 27, 26, 16]
+        for limit, right in ((1, False), (2, True)):
+            count['the limit arrives' if (dividi4._anywhere(words, range(2), 100, limit)[0] is not None) == right else 'SBAGLIATO'] += 1
+        count['the limit arrives' if [C.Opzioni(2, 2, 2).fits([327 * w for w in words], x) for x in (0, 1, 2)] == [False, False, True] else 'SBAGLIATO'] += 1
+    finally:
+        dividi4.CORE_STEPS, dividi4._core_by_core = steps, core_by_core
+    return count
+
+
+def certain(s):
+    """LEGGIMI: when all the words are at most F x (C x (room of a core - biggest memory) - biggest group), a split is found without changing any choice."""
+    r, count, steps = random.Random(s), collections.Counter(), fronte.SPLIT_STEPS
+    F, M, N, most = r.randint(1, 8), r.randint(1, 8), r.choice([1, 2, 4]), r.choice([100, 2000, 8000])
+    groups = [[r.randint(1, most) for _ in range(r.choice([1, 1, r.randint(1, 6)]))] for _ in range(3000)]
+    room, total, chosen = 32768 if N > 1 else 16384, 0, []
+    for g in groups:
+        if total + sum(g) > F * (M * (room - most) - 6 * most):
+            break
+        total += sum(g)
+        chosen.append((g, [('m', f'm{len(chosen)}')], 10, r.randrange(F)))
+    if not chosen:
+        return collections.Counter({'too small': 1})
+    try:
+        fronte.SPLIT_STEPS = 0
+        count['found' if split_found((chosen, F, C.Opzioni(N * M, 1, N))) == 'found' else 'SBAGLIATO'] += 1
+    finally:
+        fronte.SPLIT_STEPS = steps
+    return count
+
+
+def certain_room(_s=0):
+    return sum(map(certain, range(120)), collections.Counter())
 
 
 def ceilings(_s=0):
@@ -1082,6 +1150,26 @@ def sure_split(s, fill):
     return groups, F, C.Opzioni(N * M, 1, N)
 
 
+def same_mix(s, fill):
+    """all the memory cores hold the same one or two mixes of sizes, for example a big memory and two smaller ones: the best place for the first is not the fullest
+    core. An arrangement exists, and `fill` of the words is used. -> like `sure_split`"""
+    r = random.Random(s)
+    F, M, N, tie, mixes = r.choice([1, 2, 3, 4, 8]), r.choice([4, 6, 8, 12]), r.choice([1, 4]), r.choice([1, 1, 2, 3, 4, 6]), []
+    room, used = 32768 if N > 1 else 16384, r.randint(math.ceil(M * fill), M)
+    for _ in range(r.choice([1, 1, 2])):
+        k, big = r.choice([2, 3, 3, 4, 5]), r.uniform(.34, .75)
+        parts = r.choice([[big] + [(1 - big) / (k - 1)] * (k - 1), [r.uniform(.3, 1) for _ in range(k)], [.4, .4] + [.2 / k] * k])
+        mixes.append([int(room * fill * M / used * x / sum(parts)) for x in parts])
+    cut = []
+    for p in range(F):
+        words = [x for q in range(used) for x in mixes[q % len(mixes)]]
+        if r.random() < .3:
+            r.shuffle(words)
+        cut += [(words[j:j + tie], r.randrange(F)) for j in range(0, len(words), tie)]
+    r.shuffle(cut)
+    return [(sorted(w, reverse=True), [('m', f'm{j}')], 10, home) for j, (w, home) in enumerate(cut)], F, C.Opzioni(N * M, 1, N)
+
+
 def bank_beside(s):
     """N 1: a bank that stays together and fits only beside a memory of more than 16,384 words, which is somewhere else; and single ones. -> like `sure_split`"""
     r = random.Random(s)
@@ -1091,9 +1179,9 @@ def bank_beside(s):
     return [(w, [('m', f'm{j}')], 10, h) for j, (w, h) in enumerate(zip([[big], bank, *singles], [0, 1, *(r.randrange(F) for _ in singles)]))], F, C.Opzioni(k, 1, 1)
 
 
-def split_found(a):
-    """does `spread_memories` find a split of `sure_split`? -> 'found', 'not found' or 'SBAGLIATO'"""
-    groups, F, o = sure_split(*a) if len(a) == 2 else bank_beside(*a)
+def split_found(case):
+    """does `spread_memories` find a split of `sure_split` or of the others like it? -> 'found', 'not found' or 'SBAGLIATO'"""
+    groups, F, o = case
     real = fronte.memory_groups
     fronte.memory_groups = lambda _g, _d: (list(groups), [0] * F)
     try:
@@ -1106,9 +1194,15 @@ def split_found(a):
     return 'found' if all(map(o.fits, there)) else 'SBAGLIATO'
 
 
+def mix_uno(s):
+    """§3.2 and §3.4: the same for `same_mix`, up to 75 % of the words."""
+    what = split_found(same_mix(s, (.5, .6, .7, .75)[s % 4]))
+    return collections.Counter({what: 1} if what == 'found' else {'SBAGLIATO': 1, f'seme {s}: {what}': 1})
+
+
 def split_uno(s):
     """§3.2: memories that have room in the FPGAs are not refused, whatever their shape."""
-    what = split_found((s,) if s % 5 == 4 else (s, (.5, .7, .8, .9)[s % 5]))
+    what = split_found(bank_beside(s) if s % 5 == 4 else sure_split(s, (.5, .7, .8, .9)[s % 5]))
     return collections.Counter({what: 1} if what == 'found' else {'SBAGLIATO': 1, f'seme {s}: {what}': 1})
 
 
@@ -1128,15 +1222,16 @@ def sure_splits(_s=0):
         fronte.memory_groups = lambda _g, _d: ([(w, [n], 10, 0) for w, n in some], [0, 0])
         for first in (1, 2, 3, 4, 5):                         # the first call that finds something: the ceilings after it ask in the same way
             asked.clear()
-            fronte._spread = lambda groups, _free, _F, _fits, _ceiling, stay, _wide, first=first: asked.append((*(k[0] for _w, k, _n, _h in groups), stay)) or ([0] * 6 if len(asked) == first else None)
+            fronte._spread = lambda groups, _free, _F, _fits, _ceiling, stay, wide, first=first: asked.append((*(k[0] for _w, k, _n, _h in groups), stay, wide)) or ([0] * 6 if len(asked) == first else None)
             fronte.spread_memories(None, types.SimpleNamespace(F=2, blocco_pozzo={}), None)
             order, plain = ('wider', 'wide', 'tied', 'a', 'b', 'c'), ('wider', 'tied', 'a', 'wide', 'b', 'c')
-            right = [(*order, True), (*order, False), (*plain, True), (*plain, False)][:first]
+            right = [(*order, True, 16384), (*order, False, 16384), (*plain, True, math.inf), (*plain, False, math.inf)][:first]
             right += right[-1:] * 7 if first < 5 else []
             count['searches in order' if asked == right else 'SBAGLIATO'] += 1
         fronte._spread = spread                               # without `stay`: the wide ones apart, the others together
-        where = fronte._spread([([20000], 0, 1, 1), ([20000], 0, 1, 1), ([9000], 0, 1, 0), ([100], 0, 1, 1)], [0] * 3, 3, lambda _w, _limit: True, 9, False, 16384)
-        count['where the second search puts them' if where == [0, 1, 0, 0] else 'SBAGLIATO'] += 1
+        def put(wide):
+            return fronte._spread([(w, 0, 1, 1) for w in ([20000], [20000], [9000, 9000], [16384], [100])], [0] * 3, 3, lambda _w, _limit: True, 9, False, wide)
+        count['where the second and the fourth search put them' if (put(16384), put(math.inf)) == ([0, 1, 0, 0, 0], [0] * 5) else 'SBAGLIATO'] += 1
     finally:
         fronte.memory_groups, fronte._spread = real, spread
     return count
@@ -1919,7 +2014,8 @@ def disk_again(_s=0):
 
 
 DISK_CASES = {-1: lambda: (*room_case(9), dict(tieni_stato=True)),
-              -2: lambda: (many_memories([12892, 13967], [], 256, True), 1, C.Opzioni(2, 1, 1, (1, 2, 3)), {})}      # only the second seed fits
+              -2: lambda: (many_memories([12892, 13967], [], 256, True), 1, C.Opzioni(2, 1, 1, (1, 2, 3)), {}),      # only the second seed fits
+              -3: lambda: (many_memories([13458, 10068], [], 508), 1, C.Opzioni(2, 1, 1, (1,), (2, 1)), dict(tieni_stato=True))}         # both ways to split
 
 
 def disco_uno(s):
@@ -2469,6 +2565,17 @@ GUASTI = [                                                    # (nome, regola de
     ('second arrangement: the first try only', '3.4', testo(dividi4, 'if not where or steps > limit:', 'if True:'), memory_packing),
     ('second arrangement: the smallest first', '3.4', testo(dividi4, 'order = sorted(words, key=lambda m: (-words[m], m))', 'order = sorted(words, key=lambda m: (words[m], m))'), memory_packing),
     ('is there an arrangement: the emptiest core first', '3.4', testo(dividi4, 'sorted(some.items(), reverse=fullest)', 'sorted(some.items(), reverse=False)'), memory_packing),
+    ('is there an arrangement: only the fullest core first', '3.4', testo(dividi4, 'for fullest in (True, False):', 'for fullest in (True,):'), three_ways),
+    ('is there an arrangement: only the emptiest core first', '3.4', testo(dividi4, 'for fullest in (True, False):', 'for fullest in (False,):'), three_ways),
+    ('is there an arrangement: not one core at a time', '3.4', testo(dividi4, '    where = _core_by_core(words, places, room)\n', '    where = None\n'), three_ways),
+    ('is there an arrangement: a core is filled with the first try', '3.4', testo(dividi4, 'if not best[0] or tries > CORE_STEPS:', 'if tries > len(some) + 1:'), three_ways),
+    ('is there an arrangement: more tries for each core', '3.4', testo(dividi4, 'CORE_STEPS = 300 ', 'CORE_STEPS = 900 '), three_ways),
+    ('second arrangement: one way only', '3.4', testo(dividi4, 'where, stopped = _anywhere(sizes, places, room) ', 'where, stopped = _pack(sizes, places, room) '), memory_packing),
+    ('memories in an FPGA: one way only', '3.2', testo(dividi4, 'return _anywhere(sorted(words, reverse=True), range(places), room, limit)[0]', 'return _pack(sorted(words, reverse=True), range(places), room, limit=limit)[0]'), three_ways),
+    ('second try: only the first way to split', '3.4', testo(C, 'tab, level) for p in some for passi in o.passi for', 'tab, level) for p in some for passi in (o.passi[:1] if level else o.passi) for'), level_memories),
+    ('second try: only the first way to split, on the command line', '3.4', testo(C, 'for s in o.semi for passi in o.passi for p in some]', 'for s in o.semi for passi in (o.passi[:1] if level else o.passi) for p in some]'), disk_again),
+    ('memories moved between FPGAs: the fourth search spreads the wide ones', '3.2', testo(fronte, 'where = _spread(groups, free, d.F, room, top, stay, wide)', 'where = _spread(groups, free, d.F, room, top, stay, WIDE)'), sure_splits),
+    ('memories moved between FPGAs: the wide groups, not the wide memories, are spread', '3.2', testo(fronte, 'max(words) > wide else -1', 'sum(words) > wide else -1'), sure_splits),
     ('second arrangement: the fullest core first', '3.4', testo(dividi4, 'weights, busy, ceiling, False, FEW_STEPS)', 'weights, busy, ceiling, True, FEW_STEPS)'), level_memories),
     ('second arrangement: the instructions do not count', '3.4', testo(dividi4, 'where = _level(sizes, weights, places, room, busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k) or where', 'pass'), level_memories),
     ('second arrangement: only the first ceiling', '3.4', testo(dividi4, '        ceiling *= HIGHER\n', '        break\n'), level_memories),
@@ -2658,6 +2765,12 @@ def main():
         c = rooms()
         print('P2, room for the memories, against every arrangement:', dict(+c))
         male += ['rooms'] * bool(c['SBAGLIATO'])
+        c = three_ways()
+        print('P2, three ways to look for room:', dict(+c))
+        male += ['three ways'] * bool(c['SBAGLIATO'])
+        c = certain_room()
+        print('P2, where room is certain:', dict(+c))
+        male += ['certain room'] * bool(c['SBAGLIATO'])
         c = ceilings()
         print('P2, ceilings:', dict(+c))
         male += ['ceilings'] * bool(c['SBAGLIATO'])
@@ -2698,6 +2811,8 @@ def main():
         c = gira(x.processi, room_uno, x.da, max(100, x.quanti // 10), 'P2, chips made to have room for their memories')
         male += ['room'] * bool(c['SBAGLIATO'])
         c = gira(x.processi, split_uno, x.da, x.quanti, 'P2, groups of memories that have room in the FPGAs')
+        male += ['room'] * bool(c['SBAGLIATO'])
+        c = gira(x.processi, mix_uno, x.da, max(100, x.quanti // 4), 'P2, the same mix of memories in every core')
         male += ['room'] * bool(c['SBAGLIATO'])
     if vuole('disco'):
         c = gira(x.processi, disco_uno, x.da, max(100, x.quanti // 10), 'P2, la strada della riga di comando contro quella in memoria')

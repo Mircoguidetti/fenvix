@@ -6,6 +6,7 @@
    Where these two say that the memories do not fit, `_repack` looks for another arrangement before the refusal.
 4. I posti sul toro: come oggi (tutte le disposizioni fino a 8 core, poi la ricerca locale), con i core con memoria fermi nei loro posti.
 """
+import bisect
 import collections
 import math
 import time
@@ -20,6 +21,7 @@ from dividi import ErroreDividi
 
 PACK_STEPS = 100000                              # how many times `_pack` may take a memory back before it gives up
 FEW_STEPS = 1000                                 # the same, for the searches that are tried many times
+CORE_STEPS = 300                                 # how many ways to fill a core `_fill` may try
 HIGHER = 1.1                                     # how much `_repack` raises the ceiling of the instructions when nothing fits under it
 
 LEVEL = 'no arrangement keeps the instructions of the memories level'
@@ -39,7 +41,7 @@ def parole_locali(W, N):
 
 
 def memories_fit(words, k, N, limit=None):
-    """have these memories room in one FPGA of k cores? False also when `_pack` gave up."""
+    """have these memories room in one FPGA of k cores? False also when `_anywhere` gave up."""
     if not words:
         return True
     places = k // N
@@ -48,7 +50,7 @@ def memories_fit(words, k, N, limit=None):
         return False
     if sum(words) <= places * (room - max(words)):              # any order works
         return True
-    return _pack(sorted(words, reverse=True), range(places), room, limit=limit)[0] is not None
+    return _anywhere(sorted(words, reverse=True), range(places), room, limit)[0] is not None
 
 
 def _a_mano(pesi, k):
@@ -126,6 +128,49 @@ def _pack(words, places, room, weights=None, busy=None, ceiling=None, fullest=Tr
             load[b] -= weights[len(where)]
 
 
+def _fill(sizes, many, room):
+    """-> {size: how many}: with the first of `sizes` (from the biggest down), those that leave the least room in one place, after at most CORE_STEPS tries."""
+    best, tries, down = (room, {}), 0, [-w for w in sizes]
+
+    def more(i, free, some):
+        nonlocal best, tries
+        tries += 1
+        if some and free < best[0]:
+            best = free, some
+        for j in range(max(i, bisect.bisect_left(down, -free)), len(sizes) if i else 1):         # the first size always
+            for n in range(min(many[sizes[j]], free // sizes[j]), 0, -1):
+                if not best[0] or tries > CORE_STEPS:
+                    return
+                more(j + 1, free - n * sizes[j], {**some, sizes[j]: n})
+    more(0, room, {})
+    return best[1]
+
+
+def _core_by_core(words, places, room):
+    """-> the place of each memory, or None. One place after the other, each as full as `_fill` can. words: from the biggest down."""
+    left, where = collections.defaultdict(list), [None] * len(words)
+    for i, w in enumerate(words):
+        left[w].append(i)
+    for b in places:
+        if left:
+            for w, n in _fill(list(left), {w: len(x) for w, x in left.items()}, room).items():
+                for _ in range(n):
+                    where[left[w].pop()] = b
+                if not left[w]:
+                    del left[w]
+    return None if left else where
+
+
+def _anywhere(words, places, room, limit=None):
+    """an arrangement without a ceiling, looked for in three ways, because each one misses what the others find. -> like `_pack`"""
+    for fullest in (True, False):
+        where, stopped = _pack(words, places, room, fullest=fullest, limit=limit)
+        if not stopped:
+            return where, False
+    where = _core_by_core(words, places, room)
+    return where, not where
+
+
 def _level(words, weights, places, room, busy, average):
     """the arrangement with the instructions as level as they can be, or None when even the highest ceiling finds nothing.
     First at most `average` in a place; then a ceiling higher and higher."""
@@ -150,9 +195,9 @@ def _repack(W, g, pezzo, k, places, room, refusal):
     for v, b in enumerate(pezzo):
         if v not in fixed:
             busy[b] += g.pesi[v]
-    where, stopped = _pack(sizes, places, room)                 # is there an arrangement at all?
+    where, stopped = _anywhere(sizes, places, room)             # is there an arrangement at all?
     if where is None:
-        raise ErroreDividi(f'{refusal} (none found in {PACK_STEPS} steps: there may be one)' if stopped and sum(sizes) <= len(places) * room else str(refusal))
+        raise ErroreDividi(f'{refusal} (none found in two searches of {PACK_STEPS} steps and one core by core: there may be one)' if stopped and sum(sizes) <= len(places) * room else str(refusal))
     where = _level(sizes, weights, places, room, busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k) or where
     pezzo, mem = list(pezzo), dict(zip(order, where))
     for m, v in g.memoria_di.items():                           # all the LLD and LST of a memory are one vertex
