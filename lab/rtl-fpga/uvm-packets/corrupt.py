@@ -198,6 +198,30 @@ def main(path, cores, outdir, randoms, seed=1):
     change('t31', 0, 'd', lambda b, m: b == 2, 'D: control changed', source=lambda m: m['source'] ^ 1)
     change('t32', 0, 'd', lambda b, m: b == 4, 'D: corrupt', corrupt=1)
     write('t33', inject(free(t, 'e', k + 40), t, 'e', sink=7), why='E: without a Grant')
+    # the Grant of an Acquire that asked for more than reading, and an answer whose sink is not used again for the longest time
+    asked = {}
+    for k, t, ch, b, m in ev:
+        if isinstance(t, str):
+            continue
+        if ch == 'a' and b == 0:
+            asked[t, m['source']] = m
+        if ch == 'd' and b == 0 and m['opcode'] in (4, 5) and m['param'] == 0 and k >= lo and asked.get((t, m['source']), {}).get('param'):
+            write('t27w', [line(k + i, t, 'd', 'param', 1) for i in range(beats(m['size']) if m['opcode'] == 5 else 1)], why='D: write permission asked, not given')
+            break
+    else:
+        names.write('t27w||NO MESSAGE IN THE RECORDING: D: write permission asked, not given\n')
+    gaps, last_e = [], {}
+    for k, t, ch, b, m in ev:
+        if isinstance(t, str) or k < lo:
+            continue
+        if ch == 'd' and b == 0 and m['opcode'] in (4, 5) and (t, m['sink']) in last_e:
+            gaps.append((k - last_e[t, m['sink']], last_e[t, m['sink']], t))
+            del last_e[t, m['sink']]
+        if ch == 'e':
+            last_e[t, m['sink']] = k
+    gaps.sort(reverse=True)
+    for i, (gap, k, t) in enumerate(gaps[:3]):
+        write(f't38_long{i}', [line(k, t, 'e', 'valid', 0)], f'+MAX_OPEN={max(1, min(gap - 600, 9000))}', f'GrantAck taken away, sink free for {gap} cycles: age of D')
     # ---- traffic windows and ages; messages taken away
     for w in (700, 5000, 20000):
         write(f't34_{w}', [line(1, 0, 'a', 'corrupt', 0)], f'+WINDOW={w}', 'traffic windows')
