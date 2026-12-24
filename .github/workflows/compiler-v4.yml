@@ -42,11 +42,11 @@ jobs:
           python-version: '3.13'
       - run: |
           pip -q install --only-binary :all: kahypar==1.3.7 numpy==2.2.6
-          curl -fsSL -o "$RUNNER_TEMP/k.ini" https://raw.githubusercontent.com/kahypar/kahypar/v1.3.7/config/km1_kKaHyPar_sea20.ini
-          echo "fcac49bf0ba547cabee11f0cdb67a45ac402531a18547db65562afdb810c6466  $RUNNER_TEMP/k.ini" | sha256sum -c
+          curl -fsSL --create-dirs -o "$RUNNER_TEMP/dl/km1_kKaHyPar_sea20.ini" https://raw.githubusercontent.com/kahypar/kahypar/v1.3.7/config/km1_kKaHyPar_sea20.ini
+          echo "fcac49bf0ba547cabee11f0cdb67a45ac402531a18547db65562afdb810c6466  $RUNNER_TEMP/dl/km1_kKaHyPar_sea20.ini" | sha256sum -c
       - working-directory: lab/rtl-fpga/compilatore-v4
         env:
-          FNX_KAHYPAR_INI: ${{ runner.temp }}/k.ini
+          FNX_STRUMENTI: ${{ runner.temp }}
           COMMAND: ${{ matrix.job.command }}
         run: |
           echo "# python $COMMAND"
