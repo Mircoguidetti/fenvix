@@ -1,0 +1,77 @@
+"""Runs the circuits of this folder through front/check.py and keeps the score of every topic.
+
+  python3 -I run.py [-j PROCESSES] [-w] [TOPIC or TOPIC/CASE]...      all the topics if none is given; -w writes results.tsv
+A topic is a file cases/TOPIC.sv with many small circuits. Each one starts with a line
+  //@ TOP RESET CLOCK          the last three arguments of check.py, for instance: //@ mul_signed - clk=2
+and goes on up to the next one. Every circuit is given to check.py in a file of its own, OUT/TOPIC/TOP.sv (OUT: $HUNT_OUT or /tmp/translator-hunt)."""
+import concurrent.futures
+import glob
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FRONT = os.path.join(HERE, "..", "traduttore-radice", "front")
+OUT = os.environ.get("HUNT_OUT", "/tmp/translator-hunt")
+LIMIT = 300   # seconds
+# outcome -> what the line of check.py must look like; the first that matches wins
+OUTCOMES = [("unwarned", r"DUE RISPOSTE SENZA AVVISO:"), ("two answers", r"VERILATOR HA DUE RISPOSTE:"), ("stopped", r"FERMATO:"), ("no reference", r"SENZA RIFERIMENTO:"),
+            ("different", r"\| (\[[^\]]*\] )?DIFFERENZA"), ("partial", r"NOT COMPARED"), ("equal", r"0 differenze")]
+SILENT = {"different", "unwarned"}
+
+
+def cases(wanted):
+    """[(topic, top, reset, clock, file)] of the circuits asked for, each one written in its own file"""
+    out = []
+    for path in sorted(glob.glob(os.path.join(HERE, "cases", "*.sv"))):
+        topic = os.path.basename(path)[:-3]
+        with open(path) as h: parts = re.split(r"^//@ *", h.read(), flags=re.M)[1:]
+        for p in parts:
+            head, _, body = p.partition("\n"); top, reset, clock = head.split()[:3]
+            if wanted and topic not in wanted and f"{topic}/{top}" not in wanted: continue
+            os.makedirs(os.path.join(OUT, topic), exist_ok=True); f = os.path.join(OUT, topic, top + ".sv")
+            with open(f, "w") as h: h.write(body)
+            out.append((topic, top, reset, clock, f))
+    names = [x[:2] for x in out]
+    if len(set(names)) != len(names): raise SystemExit(f"names used twice: {sorted({x for x in names if names.count(x) > 1})}")
+    return out
+
+
+def judge(case):
+    topic, top, reset, clock, f = case
+    try: r = subprocess.run([sys.executable, "-I", os.path.join(FRONT, "check.py"), f, top, reset, clock], capture_output=True, text=True, errors="replace", timeout=LIMIT)
+    except subprocess.TimeoutExpired: return *case, "slow", f"more than {LIMIT} s"
+    line = r.stdout.strip().partition(" ")[2]
+    if r.returncode or not line: return *case, "broken", (r.stderr.strip().split("\n") or [""])[-1][:300]
+    return *case, next((o for o, pattern in OUTCOMES if re.search(pattern, line)), "broken"), line
+
+
+def main(a):
+    jobs, write, wanted = 4, False, []
+    while a:
+        x = a.pop(0)
+        if x == "-j": jobs = int(a.pop(0))
+        elif x == "-w": write = True
+        else: wanted.append(x)
+    todo, done = cases(set(wanted)), []
+    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+        for r in pool.map(judge, todo):
+            done.append(r)
+            if r[5] != "equal" or "NOTE" in r[6]: print(f"{r[0]}/{r[1]}\t{r[5]}\t{r[6][:420]}", flush=True)
+    kinds = [o for o, _ in OUTCOMES] + ["slow", "broken"]; topics = sorted({r[0] for r in done})
+    print("\t".join(["topic", "tried", *kinds]))
+    for t in [*topics, "all"]:
+        rows = [r[5] for r in done if t in ("all", r[0])]; print("\t".join([t, str(len(rows)), *(str(rows.count(k)) for k in kinds)]))
+    if write:
+        path = os.path.join(HERE, "results.tsv"); old = {}
+        if os.path.exists(path):
+            with open(path) as h: old = {tuple(l.split("\t")[:2]): l for l in h.read().split("\n")[1:] if l}
+        known = set()   # what is in the files now: a circuit that is there no more leaves the table too
+        for path_ in glob.glob(os.path.join(HERE, "cases", "*.sv")):
+            with open(path_) as h: known |= {(os.path.basename(path_)[:-3], l.split()[1]) for l in h if l.startswith("//@ ")}
+        for r in done: old[r[:2]] = "\t".join([*r[:4], r[5], re.sub(r"\s+", " ", r[6])[:600]])
+        with open(path, "w") as h: h.write("topic\ttop\treset\tclock\toutcome\tline of check.py\n" + "".join(old[k] + "\n" for k in sorted(old) if k in known))
+
+
+if __name__ == "__main__": main(sys.argv[1:])
