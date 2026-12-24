@@ -40,7 +40,9 @@ TOKEN = re.compile(rf'(?P<string>{STRING})|(?P<comment>//[^\n]*|/\*.*?\*/)|(?P<e
                    rf'(?P<word>(?<![\w$]){NAME})|(?P<other>[^`"/\\A-Za-z_]+|.)', re.S)
 CONDITION = re.compile(rf'`(?:ifdef|ifndef|elsif){SPACE}(\((?:[^()]|\([^()]*\))*\)|`?{NAME})', re.S)
 MARK = re.compile(r' ?FNX([MB])_(\d+)_ ?')
-STR = '`define FNX_STR(x) `"`"`" x `"`"`"'
+# a macro's text as a string in three quotes, written so that Verilator 5.054 lexes it in one piece: strings, \ and // inside
+# stay as they are (MISURATO; with `"`"`" a \ or // in a string breaks it, with """ in the macro Verilator does not end it)
+STR = '`define FNX_QUOTES ""\n`define FNX_STR(x) `"`FNX_QUOTES x `FNX_QUOTES`"'
 MIXED = r'`(?:define|undef|undefineall|include|' + '|'.join(PASS) + r')(?![\w$])'
 
 
@@ -300,8 +302,8 @@ def _walk(nodes):
 
 
 def _quoted(s):
-    """s as a string literal (the texts compared have no \\ inside, see Skeleton.by_owner)."""
-    return '"' + s.replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r').replace('\t', '\\t') + '"'
+    """A macro's text, as `verilator -E` gives it, in the same kind of string as STR."""
+    return f'""" {s} """'
 
 
 PASSED = re.compile(rf'({STRING})|/\*verilator.*?\*/|\s+|' + '|'.join(rf'`{k}{v}(?![\w$])' for k, v in PASS.items()), re.S)
@@ -420,10 +422,10 @@ class Skeleton:
         return True
 
     def by_owner(self, x):
-        """A text that cannot be written in a string (Verilator 5.054, MISURATO: a \\, // or /* inside a string, a string
-        with three quotes): the wrapper checks who defined the macro, not its text."""
+        """A text that cannot be in a string (Verilator 5.054, MISURATO: a \\ that begins no escape, as in most escaped
+        names, or three quotes): the wrapper checks that the chip's own `define gave it, not the text."""
         t = re.sub(rf'({STRING})|\\\r?\n|//[^\n]*|/\*.*?\*/', lambda m: m.group(1) or ' ', self.reader.bodies(x.raw), flags=re.S)
-        return '\\' in t or '"""' in t or any(re.search(r'//|/\*', s) for s in re.findall(r'"[^"]*"', t))
+        return '"""' in t or re.search(r'\\(?![nrtvfa\\"0-7\n]|x[0-9A-Fa-f])', re.sub(r'\\\\', '', t)) is not None
 
     def code(self, node):
         """True if a piece, or a branch of an `ifdef, has chip text."""
@@ -499,7 +501,7 @@ class Skeleton:
     @staticmethod
     def strings(out):
         """{number: text} of the strings of the checks in an output of `verilator -E`."""
-        return dict(re.findall(r'localparam string FNX_GUSCIO_FERMO_[\w$]*?_text_(\d+) = "(?:"")? (.*?) "(?:"")?;', out, re.S))
+        return dict(re.findall(r'localparam string FNX_GUSCIO_FERMO_[\w$]*?_text_(\d+) = """ (.*?) """;', out, re.S))
 
     def put(self, text):
         self.out.append(text)
@@ -526,7 +528,7 @@ class Skeleton:
             self.line(f'`undef FNX_SET_{n}')
         for k, name in trials:      # a trial in a header that the bench has read before
             self.new_keywords(f"`ifndef FNX_TRIED_{k}\nlocalparam string {self.string_name(k, name)} = "
-                              f"{_quoted(' FNX_OWN ')};\n`endif", True)
+                              f"{_quoted('FNX_OWN')};\n`endif", True)
             self.line(f'`undef FNX_TRIED_{k}')
         return self.out
 
@@ -542,11 +544,6 @@ class Skeleton:
                             self.line(self.other_branch(x, i, taken))
                     else:
                         self.walk(ns)
-                    if x.header and i:
-                        # the bench read this header before the wrapper: its macros that cannot be compared are
-                        # taken as the header's own (a limit, RISULTATI.md)
-                        for n in sorted({y.arg for y in _walk(x.branches[0][1]) if y.name == 'define'} & self.owned - {x.header}):
-                            self.line(f'`ifdef {n}\n`define FNX_SET_{n}\n`endif')
                 self.line('`endif')
             else:
                 self.piece(x)
@@ -665,7 +662,7 @@ class Skeleton:
         self.line(f'localparam string {self.string_name(x.id, name)} = `FNX_STR({raw});')
         if position:
             self.put(('line',))
-        self.line('`undef FNX_STR')
+        self.line('`undef FNX_STR\n`undef FNX_QUOTES')
         if self.keywords:
             self.line('`end_keywords')
         self.checks.append((x.id, name))
@@ -731,7 +728,7 @@ class Skeleton:
         (MISURATO; `controlla_costruzione` builds the wrapper)."""
         r = []
         for k, name in self.checks:
-            r += [f'  if ({self.string_name(k, name)} != {_quoted(f" {self.expected.get(k, str())} ")}) begin : fnx_stop_{k}',
+            r += [f'  if ({self.string_name(k, name)} != {_quoted(self.expected.get(k, str()))}) begin : fnx_stop_{k}',
                   f'    FNX_GUSCIO_FERMO_macro_{name}_not_the_one_of_the_chip fnx_stop();', '  end']
         return r
 
@@ -764,17 +761,13 @@ class Skeleton:
             out.append((f'-U{n}', '', [f'-U{n}']))
         out.append(('--no-timing', '', ['--no-timing']))
         guards = {c.header for c in reader.conds if c.header}
-
-        def some(xs):
-            """With the guard of a header, not the macros of its own that cannot be compared (the limit in `walk`)."""
-            return [x for x in xs if x not in self.owned or not guards & set(xs)]
         free = [n for n in names if n not in guards]
-        out += [('all defined', ''.join(map(define, some(names))), []), ('all -D', '', [f'-D{n}' for n in some(names)]),
+        out += [('all defined', ''.join(map(define, names)), []), ('all -D', '', [f'-D{n}' for n in names]),
                 ('all but the guards', ''.join(map(define, free)), []), ('all but the guards -D', '', [f'-D{n}' for n in free])]
-        out += [(f'all but {n}', ''.join(define(x) for x in some(names) if x != n), []) for n in names]
+        out += [(f'all but {n}', ''.join(define(x) for x in names if x != n), []) for n in names]
         r = random.Random(1)
         for _ in range(min(len(names), 30)):
-            two = some(r.sample(names, min(r.choice((2, 2, 3)), len(names))))
+            two = r.sample(names, min(r.choice((2, 2, 3)), len(names)))
             out.append((f'{" ".join(two)} defined', ''.join(map(define, two)), []))
         # words that are no macro of the chip: if one changes it, the reader has missed a name
         others = sorted(words - set(names) - known)
@@ -784,7 +777,7 @@ class Skeleton:
         out += [(f'{h.strip()} before', h, []) for h in headers]
         if headers:
             out += [('all headers before', both, []), ('all headers and a time scale before', both + '`timescale 1us/10ns\n', [])]
-            for n in sorted(set(reader.defines) - self.owned):
+            for n in sorted(reader.defines):
                 out += [(f'all headers before, then {n} changed', both + f'`undef {n}\n' + define(n), []),
                         (f'all headers before, then {n} removed', both + f'`undef {n}\n', [])]
         out.append(('a time scale before', '`timescale 1us/10ns\n', []))
@@ -816,7 +809,7 @@ class Skeleton:
             except ErroreGuscio as e:
                 return ('false stop' if same else 'stop'), f'{label}: {e}'
             strings = self.strings(got)
-            outside = re.sub(r'localparam string FNX_GUSCIO_FERMO_[\w$]+ = "(?:"")? .*? "(?:"")?;', '', got, flags=re.S)
+            outside = re.sub(r'localparam string FNX_GUSCIO_FERMO_[\w$]+ = """ .*? """;', '', got, flags=re.S)
             if '`FNX_GUSCIO_FERMO_' in got or self.unit_items(outside) or \
                     any(got.count(f' FNX_MARK_{i} ') != 1 for i in packages) or any(strings.get(str(k)) != self.expected[k] for k, _n in self.checks):
                 return ('false stop' if same else 'stop'), label

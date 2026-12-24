@@ -1902,7 +1902,8 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
     first = [(n, w, inizi[n] if t == 'reg' else v) for n, w, t, v in uscite if t != 'x']
-    at_zero = time_zero(chip, top, f.clock, [(n, w) for n, w, _x in ingressi], first) if chip else None
+    at_zero = _in_a_child(lambda: time_zero(chip, top, f.clock, [(n, w) for n, w, _x in ingressi], first),
+                          ErroreGuscio) if chip else None
     testo_g = testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
                        esito_confronto, direttive, case_tenuti, interni, at_zero)
     if stato is not None:
@@ -1957,15 +1958,16 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     return res
 
 
-def _in_a_child(work):
-    """work() -> a text, in a child process: on some chips (a real or a string among the values) Verilator's VPI
-    aborts the whole process (testing specialist of round 31): here it becomes a message of genera.py. The temporary
-    folder of the child is made here, so it is removed when the child is killed too."""
+def _in_a_child(work, error=CC.ErroreConfronto):
+    """work() -> a value that JSON can hold, in a child process: on some chips (a real or a string among the values)
+    Verilator's VPI aborts the whole process (testing specialist of round 31): here it becomes a message of genera.py;
+    and a genera.py that a signal stops leaves no compiler running. The temporary folder of the child is made here, so
+    it is removed when the child is killed too."""
     with tempfile.TemporaryDirectory(prefix='fnx_child_', ignore_cleanup_errors=True) as d:
-        return _child(work, d)
+        return _child(work, d, error)
 
 
-def _child(work, folder):
+def _child(work, folder, error):
     sys.stdout.flush()
     sys.stderr.flush()
     back, out = os.pipe()
@@ -1979,7 +1981,7 @@ def _child(work, folder):
             tempfile.tempdir = os.environ['TMPDIR'] = folder        # and of the compilers it starts
             try:
                 kind, text = 'ok', work()
-            except CC.ErroreConfronto as e:
+            except error as e:
                 kind, text = 'stop', str(e)
             except Exception as e:
                 kind, text = 'stop', f'{type(e).__name__}: {e}'
@@ -2007,11 +2009,11 @@ def _child(work, folder):
         for x, y in before.items():
             signal.signal(x, y)
     if not got:
-        raise CC.ErroreConfronto('the process of the comparison died, the message of Verilator is above (a real or a '
-                                 'string value in the chip does this)')
+        raise error('the process of the comparison died, the message of Verilator is above (a real or a string value in '
+                    'the chip does this)')
     kind, text = json.loads(got)
     if kind != 'ok':
-        raise CC.ErroreConfronto(text)
+        raise error(text)
     return text
 
 

@@ -3,6 +3,8 @@ suite nomi
 suite nomi-rotto
 suite largo largo-piu segno x
 suite pico
+suite casi
+suite lettore
 scope 1:99
 scope 4300:4399
 scope 4400:4499

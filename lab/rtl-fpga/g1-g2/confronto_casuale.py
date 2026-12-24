@@ -126,7 +126,8 @@ class ModelloVerilator(V.ModelloVerilator):
     """The phase 1 model, that also reads the state of a chip with escaped names: VPI gives `TOP.b1.\\cnt_reg[0] .Q`,
     with a space, and phase 1 splits the line at the spaces (found on the netlists of round 34: ValueError, genera.py
     stopped unless --senza-confronto). The names are given as the FNX-IR writes them, `TOP.b1.cnt_reg[0].Q`; if two
-    become the same, they stay as VPI gives them, and only the outputs are compared (_una_corsa)."""
+    become the same, a register of the FNX-IR could be compared with another one of the chip: only the outputs are compared
+    then (_una_corsa)."""
 
     def stato_grezzo(self):
         rows = []
@@ -138,7 +139,8 @@ class ModelloVerilator(V.ModelloVerilator):
                 raise V.ErroreVerilator(f'state of the chip in Verilator: line not understood: {x[:200]}')
         plain = [re.sub(r'\\(\S+) ', r'\1', n) for n, _m in rows]
         if len(set(plain)) != len(plain):
-            plain = [n for n, _m in rows]
+            two = next(n for n in plain if plain.count(n) > 1)
+            raise Differenza(f'copertura dei nomi: two registers of the chip have the name {two}')
         regs, mems, self.cifre = {}, {}, {}     # as in phase 1: values, and the hexadecimal digits of each name
         for n, (_n, m) in zip(plain, rows):
             if m.group(1):
