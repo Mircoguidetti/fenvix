@@ -23,7 +23,7 @@ threads, whole lr10 in the model; needs `results/expected.txt`, the `EXPECTED ` 
 
 ## By hand, on the 3x3 (4 CPUs, about 3 hours one after the other)
 ```
-bash ../installa.sh; bash setup.sh
+bash ../installa.sh; bash setup.sh; bash build_3x3.sh
 bash all_3x3.sh checks; bash all_3x3.sh faults-1; bash all_3x3.sh faults-2
 python3 count_faults.py results --unseen > /tmp/count.txt; bash more_states.sh /tmp/count.txt 4
 ```
