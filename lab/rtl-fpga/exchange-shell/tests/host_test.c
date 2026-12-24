@@ -3,6 +3,7 @@
 #include "../host/exchange_platform.h"
 #include "fake_sdk.h"
 
+#include <dirent.h>
 #include <fpga_mgmt.h>
 #include <linux/mempolicy.h>
 #include <signal.h>
@@ -18,9 +19,19 @@ static struct xs_machine m;
 #define CHECK(x) do { if (!(x)) { printf("  FAILED %s:%d: %s   [error: %s] [log: %s]\n", __func__, __LINE__, #x, m.error, fake->log); bad_here++; } } while (0)
 static struct xs_config config(int fpgas) { return (struct xs_config){.fpgas = fpgas, .ring_dir = rings, .lock_path = lock, .pci_dir = fake->root}; }
 static int opens(struct xs_config c) { fake->log[0] = 0; return xs_open(&m, &c); }
+static int files_before;                                       /* files open in this program, counted by the kernel */
+static int open_files(void) {
+  int n = 0;
+  DIR *d = opendir("/proc/self/fd");
+  if (!d) exit(2);
+  while (readdir(d)) n++;
+  closedir(d);
+  return n;
+}
 /* closed after a -1: nothing left open, nothing left mapped, and the lock is free */
 static void check_released(void) {
   CHECK(fake->bars_open == 0);
+  CHECK(open_files() == files_before);
   CHECK(m.lock_fd == -1);
   for (int i = 0; i < 9; i++) CHECK(m.ring_fd[i] == -1 && m.va[i] == 0 && !m.host.vir[i]);
   CHECK(fnxs_accendi(&m.host) == -1);
@@ -226,7 +237,7 @@ static void nodes(void) {
   CHECK(fake->policy_mode == MPOL_INTERLEAVE && fake->policy_node_mask == 3);                       /* put back as it was */
   xs_close(&m);
   fake->no_mempolicy = 1;                                      /* a kernel without NUMA */
-  CHECK(opens(config(1)) == 0 && m.node[0] == -1);
+  CHECK(opens(config(1)) == 0 && m.node[0] == -1 && !strstr(fake->log, "back"));
   xs_close(&m);
 }
 static void unknown_node(void) {                               /* after an FPGA with a node, one without: no preference, not that one */
@@ -265,6 +276,10 @@ static void waits(void) {
 static void handles(void) {                                    /* the SDK has 80 BAR handles: opening and closing must not use them up */
   fake_new(8, dir);
   for (int i = 0; i < 100; i++) { CHECK(opens(config(8)) == 0); CHECK(xs_close(&m) == 0); }
+  check_released();
+  struct fpga_mgmt_image_info info;                            /* the caller has used fpga_mgmt: xs_open must not lose its handles */
+  CHECK(fpga_mgmt_init() == 0 && fpga_mgmt_describe_local_image(0, &info, 0) == 0 && fake->bars_open == 1);
+  CHECK(opens(config(8)) == 0 && xs_close(&m) == 0);
   check_released();
 }
 /* a child that opens, turns the FPGAs on, writes in its rings and stays there */
@@ -338,6 +353,7 @@ int main(int argc, char **argv) {
     mkdir(dir, 0700);
     mkdir(rings, 0700);
     bad_here = 0;
+    files_before = open_files();
     cases[i].run();
     printf("%s  host: %s\n", bad_here ? "FAIL" : "ok  ", cases[i].name);
     fflush(stdout);

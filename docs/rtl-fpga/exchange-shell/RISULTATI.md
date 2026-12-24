@@ -33,9 +33,9 @@ Tutto MISURATO oggi, qui (4 CPU, Verilator 5.054) o su GitHub. Righe stampate: `
 | Banco dello scambio attraverso il modulo: 86 casi diretti, 1.090 a caso | 1.176 corse, 0 sbagliate |
 | Registri della CL della fase 3 dietro il modulo, contro la CL da sola | nessuna risposta diversa |
 | Parte host su macchina finta | 21 casi, tutti a posto (con ASan e UBSan) |
-| Pagine grandi vere (GitHub, prova 51461558342) | tutti i controlli a posto, 9 guasti su 9 visti |
+| Pagine grandi vere (GitHub, prova 51468622720) | tutti i controlli a posto, 9 guasti su 9 visti |
 | Collegamento al top della fase 3, con le porte vere di AWS | nessun avviso nei nostri file |
-| Un guasto alla volta nei nostri file | @@FAULTS@@ |
+| Un guasto alla volta nei nostri file | 91 guasti, 91 visti |
 
 Le 29 combinazioni in più che le prove dei circuiti saltano (il circuito non si compila per quella misura) sono saltate anche nelle prove di partenza.
 
@@ -78,8 +78,19 @@ La banda scende di meno dell'1% (16.660 → 16.785 cicli per lo stesso traffico)
 - **Sintesi:** se il registro in mezzo tiene basso il clock, al suo posto va `axi_register_slice` di Xilinx: cambia solo `exchange_skid.sv`.
 
 ## 5. Tempo
-Stima del piano: 1 g. Tempo vero: circa 2 ore fino ai risultati, più la revisione finale (lavoro di Claude, con le prove in parallelo). È molto meno della stima: per questo il codice è stato riletto da capo il 23/12 alle 23:20 UTC. La rilettura e i guasti hanno tolto una condizione doppia e un reset inutile nel rubinetto. Il resto del tempo in meno viene dal banco e dal modulo di scambio, che c'erano già.
+Stima del piano: 1 g. Tempo vero: circa 3 ore in tutto, revisioni comprese (lavoro di Claude, con le prove in parallelo). È molto meno della stima: per questo il codice è stato riletto da capo il 23/12 alle 23:20 UTC. La rilettura e i guasti hanno tolto una condizione doppia e un reset inutile nel rubinetto. Il resto del tempo in meno viene dal banco e dal modulo di scambio, che c'erano già.
 Il workflow `.github/workflows/exchange-shell.yml` è l'unico file fuori dalle cartelle nuove: GitHub li legge solo lì. Parte solo se cambiano la parte host o la sua prova.
 
 ## 6. Revisione
-Piano: tre giri, tutti i rilievi corretti. Codice, piano e risultati insieme: vedi la tabella in `PIANO.md` §8.
+Un giro = skill gstack completa e un revisore esterno nuovo (altra istanza di Claude, solo file e domanda; Codex non è installato). Rilievi: critici / alti / medi / bassi.
+
+| Giro | Skill gstack | Revisore esterno |
+| --- | --- | --- |
+| 1, piano | `plan-eng-review` 0 / 1 / 1 / 3 | 0 / 0 / 1 / 4 |
+| 2, piano | `plan-eng-review` 0 / 0 / 1 / 3 | 0 / 0 / 0 / 4 |
+| 3, piano | `plan-eng-review` 0 / 0 / 0 / 1 | 0 / 0 / 1 / 3 |
+| 4, codice, piano e risultati | `review`, tutti gli specialisti: 0 / 0 / 1 / 6 | 0 / 0 / 0 / 4 |
+| 5, codice, piano e risultati | `review`, tutti gli specialisti: **0 / 0 / 0 / 6, pulito** | **0 / 0 / 0 / 2, pulito** |
+
+Ultimo giro pulito per tutti e due, con soli bassi: corretti, prove automatiche rifatte, chiuso. Rapporti in `gstack/`; che cosa è stato corretto a ogni giro è in `PIANO.md` §8.
+Resta scoperto, e scritto nella prova: `AWREADY` e `WREADY` della CL scambiati fra loro non si vedrebbero, perché le due CL che abbiamo li alzano sempre insieme. I fili sono stati letti e sono giusti.

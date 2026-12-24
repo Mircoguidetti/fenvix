@@ -34,7 +34,10 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   si misurano con il preprocessore di Verilator (un file prima e un `+define+` per nome), e 10 chip di prova nuovi
   (nomi di `ifdef` scritti in forme strane, guardie, header letto solo in un ramo, `undef` in una macro, `+define+` che
   vince sul `define del chip), più 12 nel giro 27 (guardie di un altro header, tre nomi insieme, nomi incollati, macro
-  lasciate ai file dopo, `undef` in fondo a un chip di due file, `__LINE__`, macro di Verilator)
+  lasciate ai file dopo, `undef` in fondo a un chip di due file, `__LINE__`, macro di Verilator), più 14 nel giro 28
+  (dichiarazioni fuori dai moduli, `ifdef` su una macro con argomenti, `define nel corpo di una macro, macro di
+  Verilator tolte con `-U` e `--no-timing`, direttiva dopo `endmodule`, macro lasciate al banco dopo, modulo con lo
+  stesso nome), e la prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente")
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -404,7 +407,36 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   solo per quelle che un `-D` con `FNX_PROBE_VALUE` cambia: un `-D` con un altro valore può cambiare quello che il chip
   fa in fondo (`chip/define_value_at_end.v`: `` `define TOGLI `ifdef `SEL `undef TB_N `endif ``, con
   `+define+SEL=VERILATOR` chip "20 cicli", prima il guscio "5 cicli", ora fermato; trovato da me correggendo il giro 27).
-  `prova_vecchio.sh` con i chip dei giri 26-27: esito 0, 33m15s (MISURATO, prima di `chip/define_value_at_end.v`). Un `ifdef` su un nome che non si può definire (`` `verilog ``, una direttiva) non
+  `prova_vecchio.sh` con i chip dei giri 26-27: esito 0, 33m15s (MISURATO, prima di `chip/define_value_at_end.v`). **Giro 28** (gstack PULITO con 2 MEDI, esterno NON PULITO con un ALTO e 4 MEDI): (1) ALTO, nuovo tipo:
+  le dichiarazioni fuori dai moduli (`` import ipkg::*; `` o una `localparam` a livello di file) in Verilator 5.054
+  stanno in un'unica unità di compilazione con i file del banco prima e dopo, e il guscio non le ha (chip `q 45`,
+  guscio `q 41`; `chip/unit_import.sv`, `chip/unit_localparam.sv`): ora `genera.py` si ferma su ogni cosa fuori dai
+  moduli, dalle interfacce e dai package che non sia una direttiva o un `timeunit`/`timeprecision` (forma non provata;
+  nessun altro chip di prova e non PicoRV32 si fermano, MISURATO); (2) MEDIO: un modulo, un'interfaccia o un package
+  del banco con lo stesso nome di uno del chip (una cella di libreria): Verilator tiene il primo che legge (`MODDUP` è
+  solo un avviso, MISURATO), quindi con il chip uno dei due cambia l'altro e con il guscio no (chip `q 50`, guscio
+  `q 41`). Ora il guscio ha un segnaposto con il nome di ogni altro modulo, interfaccia e package del chip, e
+  controlla che sia rimasto il suo: se il banco ne ha uno uguale, prima o dopo, o usa un modulo del chip, il guscio non
+  compila e dice quale (`FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench`; errore vero anche con `-Wno-fatal` e
+  `-Wno-PINNOTFOUND`, MISURATO); un `primitive`, un `config` o un `checker` nel chip fermano `genera.py`; (3) MEDIO: un
+  `` `ifdef `` sul risultato di una macro con argomenti (`` `ifdef `USE(FAST) ``) ferma `genera.py`
+  (`chip/macro_call_ifdef.v`); (4) MEDIO, trovato da tutti e due: l'elenco di `--dump-defines` si tagliava male quando
+  una riga del corpo di una macro comincia con `define (`chip/define_in_body.v`, `chip/macro_body_define.v`): ora un
+  elemento nuovo comincia solo se la riga prima non finisce con `\`; (5) MEDIO: le macro di Verilator si tolgono anche
+  con `-U` (`-UVERILATOR`) e `VERILATOR_TIMING` con `--no-timing`, e ora si misurano così (`chip/verilator_name.v`,
+  `chip/verilator_timing_name.v`); (6) MEDIO gstack: una macro del banco che fa definire al chip una macro nuova per i
+  file dopo (`chip/define_after_chip.v`): ora si confronta il testo del chip più le macro che lascia alla fine, invece
+  di una sonda che usava le macro finali; così non si ferma più per una macro lasciata e mai usata
+  (`chip/unused_macro_left.v`, BASSO gstack); (7) BASSI: una direttiva dopo `endmodule` sulla stessa riga
+  (`chip/directive_after_endmodule.v`) e una macro di Verilator controllata anche con un valore
+  (`chip/verilator_macro_value.v`). **Terzo cambio di metodo (regola di Mirco del 23/12: i giri 27 e 28 hanno trovato
+  lo stesso tipo di problema):** `fuzz_env.py` scrive a caso chip (direttive, macro su più righe, macro con dentro
+  `ifdef` e `undef`, header con la guardia, un sotto-modulo, dichiarazioni fuori dai moduli, un secondo file) e banchi
+  (un file prima con direttive e a volte un modulo con lo stesso nome, direttive in testa al banco, `+define+` e `-U`
+  sulla riga di comando, a volte `--no-timing`), e per ogni caso controlla che il guscio dia le stesse righe del chip
+  (anche `$printtimescale` e il testo di ogni macro) o si fermi. Risultati sotto, "Prova a caso dell'ambiente". `prova_vecchio.sh` con i 15 chip
+  del giro 28 in più: esito 0, 53m21s (MISURATO, con la prova a caso che girava insieme).
+  Un `ifdef` su un nome che non si può definire (`` `verilog ``, una direttiva) non
   conta. I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende), cercati
   come li cerca Verilator (prima le cartelle `-I`); contano anche gli `ifdef` scritti dentro il corpo di un `define`
   (revisori del giro 21, MEDIO: con `+define+GRANDE` chip `q 12`, guscio `q 11` senza avvisi; ora
@@ -529,7 +561,13 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   fra `/* verilator lint_save */` e `/* verilator lint_restore */` e si toglie subito (`` `undef ``), e la macro
   `FNX_STR_CHECK` si toglie subito dopo; una frase in più nel resoconto ("chip macros checked against a command-line define..."); più
   macro controllate con `ifdef` (misurate); un chip con `endmodule` e `module TOP` sulla stessa riga non sposta più
-  le direttive, e se il modulo in cima non si trova `genera.py` si ferma. Le
+  le direttive, e se il modulo in cima non si trova `genera.py` si ferma. Dal giro 28: in fondo al guscio, dopo il
+  suo modulo, un segnaposto con il nome di ogni altro modulo, interfaccia e package dei file del chip (un parametro
+  `FNX_GUSCIO_PLACEHOLDER` e un filo `FNX_GUSCIO_FERMO_..._also_defined_by_the_bench`), e dentro il modulo del guscio
+  un'istanza di ognuno (`fnx_dup_N`); un banco che usa direttamente un modulo del chip prima non compilava ("Cannot
+  find module"), ora non compila e dice quale (`FNX_GUSCIO_FERMO_module_N_of_the_chip_used_outside_the_wrapper`);
+  `genera.py` si ferma su un chip con dichiarazioni fuori dai moduli, con un `primitive`, `config` o `checker`, o con
+  un `` `ifdef `` su una macro con argomenti. Le
   porte, i comandi di prima e gli altri file generati non cambiano: PicoRV32 ha lo stesso `.fnxm`. Chip prima
   accettati che ora vanno diversamente: `chip/attributo_include/` passa (sopra); un header tutto dentro `ifndef X` con
   `define X` con un valore ora ha X fra le macro controllate (il guscio si ferma se il banco la cambia). Un chip con
@@ -658,6 +696,29 @@ ciclo, guscio generato 67,67 µs; differenza per ripetizione +0,81 µs di media 
 lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più lenta, non il guscio (stessa variante; `motore.cpp` e
 `g0-u0/guscio/` senza commit dopo il 21/12, `git log`). I numeri assoluti di oggi non vanno usati per la velocità del prodotto.
 
+### Prova a caso dell'ambiente (giro 28, cambio di metodo)
+
+Cosa conta: i casi in cui il banco compilato con il guscio vede un ambiente diverso da quello che vede con il chip
+(macro, `ifdef, header e guardie, `+define+`/`-U`, `timescale e le altre direttive, dichiarazioni fuori dai moduli,
+nomi dei moduli). Comando: `python -I fuzz_env.py --genera genera.py --work DIR --seeds 100:199 --variants 4 -j 1`:
+100 chip a caso, 4 banchi a caso per chip, 400 casi, 62m35s (MISURATO, insieme a `prova_vecchio.sh`), riassunto in
+`risultati/fuzz-env-s100-199.txt` (una riga per caso). Ogni banco stampa `$printtimescale`, la riga `q` con `$time`
+dopo 3 fronti e il testo di 6 macro (o "no X"); conta "uguale" solo se tutte le righe sono uguali.
+
+| Esito | Casi | Cosa vuol dire |
+| --- | --- | --- |
+| uguale | 115 | il guscio dà tutte le righe del chip |
+| fermato dal guscio | 133 | il guscio non compila e dice quale macro (120: `ifdef` o `define` del chip cambiati dal banco o dalla riga di comando, 1 guardia di un header) o quale modulo (13: `fz_sub` anche nel banco) |
+| fermato da `genera.py` | 66 | 35 dichiarazioni fuori dai moduli; 14 un header che include sé stesso in un ramo non preso (G1 segue anche quei rami, e si ferma); 10 macro finali del guscio diverse da quelle del chip (il chip ridefinisce `VERILATOR` o lascia una macro con un `ifdef` dentro: il controllo finale di `genera.py` lo vede e si ferma); 7 il chip da solo non passa il convertitore (usa una macro che solo il banco definisce) |
+| scartato | 86 | il chip stesso non compila con quel banco (nessun riferimento) |
+| **sbagliato** | **0** | il guscio compila, gira e dà righe diverse dal chip |
+| **sbagliato in costruzione** | **0** | il chip compila, il guscio no, senza un nome `FNX_GUSCIO_FERMO` |
+
+Rifatto in un secondo modo: i conteggi della tabella sono quelli stampati da `fuzz_env.py` e quelli contati con
+`awk '{print $3}' summary.txt | sort | uniq -c` sul riassunto: uguali. Limite: la prova a caso trova i difetti che i
+suoi pezzi sanno scrivere (i nomi e le direttive in `fuzz_env.py`); un pezzo nuovo che un revisore trova si aggiunge
+lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava): sono fermate, non righe sbagliate.
+
 ## Dipendenze e cose fuori da G1-G2 (con la soluzione)
 
 1. **Scrittura delle memorie (dipendenza vera, motore).** Il motore non ha una funzione C che scriva una memoria
@@ -718,12 +779,17 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 | 25 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../51-review-giro25.md`) | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO, 0 BASSO (`.../52-revisore-esterno-giro25.md`) | Pulito per tutti e due, ma con MEDI provati (chip `q 42`, guscio `q 41`), quindi si corregge e si rifà il giro. MEDI, gli stessi nei due rapporti: il ramo prudente con un `include` non trovato perdeva i controlli dei giri 21 e 24 (ora fermata, `chip/include_mancante.v`); `ifdef` su un nome incollato (fermata, `chip/macro_incollata.v`); guardia provata anche fuori dall'header (ora controllata, `chip/guardia_provata/`). BASSI gstack: `undefineall` in un ramo non preso o in una macro (ora misurato, `chip/undefineall_ramo.v`, `chip/undefineall_macro.v`); "rifatto da zero" scritto prima della corsa (la corsa di questo giro è sotto, "Rifatto da zero"). Stesso tipo di MEDIO dal giro 21 (forme di `ifdef`): cambio di metodo, ogni forma non letta con sicurezza ferma `genera.py` |
 | 26 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`.../53-review-giro26.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`.../54-revisore-esterno-giro26.md`) | Pulito per tutti e due, ma con MEDI provati, quindi si corregge e si rifà il giro. MEDI: `` `ifdef \ `` con il nome a capo e `` `ifdef `SCELTA `` dentro un `define`, un commento `// ... \` in una macro con un `ifdef` sul parametro (tutti chip `q 42`, guscio `q 41`); una guardia provata fuori dall'header con l'header in un ramo non preso; "rifatto da zero" con l'ultima corsa del giro 22. BASSI: regressione su un header con la guardia scritta anche intorno all'`include`; `undef` dentro una macro; `endif` in una stringa; `endmodule module TOP` sulla stessa riga; un commento `\` in una macro fermava `genera.py`. Terzo giro di fila con lo stesso tipo di MEDIO (forme di `ifdef`): secondo cambio di metodo, le macro del banco si misurano con il preprocessore di Verilator (sopra, "macro"); trovato misurando che un `+define+` vince sui `define del chip, ora controllato. Chip nuovi: `chip/macro_name_next_line.v`, `chip/macro_name_from_macro.v`, `chip/guard_untaken/`, `chip/guard_around_include/`, `chip/undef_in_macro.v`, `chip/comment_backslash_param.v`, `chip/directive_in_string.v`, `chip/endmodule_same_line.v`, `chip/comment_backslash_macro.v`, `chip/header_untaken_branch/` (un nome provato solo in un header che Verilator legge quando un'altra macro è definita: lo vede la lettura che segue ogni `include`). `prova_vecchio.sh` (30 min, MISURATO) ha trovato un errore del controllo nuovo: con `` `define OPZ `ifdef `SCELTA ... `` il guscio si fermava anche senza `+define+`, perché `SCELTA` era definita solo dopo il modulo; ora il guscio ripete i `define` del chip prima del controllo |
 | 27 | NON PULITO: 0 CRITICO, 1 ALTO, 3 MEDIO, 2 BASSO (`.../55-review-giro27.md`) | PULITO: 0 CRITICO, 0 ALTO, 4 MEDIO, 4 BASSO (`.../56-revisore-esterno-giro27.md`) | ALTO: la regola del giro 26 su `` `ifndef X `include "h" `endif `` prendeva la guardia di un altro header (chip `q 42`, guscio `q 41`; ora le guardie si misurano includendo l'header, `chip/guard_other_header/`). MEDI: tre nomi che contano solo insieme (`chip/three_names.v`); nome incollato (tutti e due, `chip/pasted_name.v`); guardia provata fuori con `` `ifdef \ `` a capo (`chip/guard_tested_next_line/`); `undef` in fondo al secondo file di un chip (`chip/undef_last_file/`); `+define+` con il valore finale del chip (`chip/redefined_at_end.v`); una macro del banco che cambia solo quello che il chip lascia dopo (`chip/state_after_chip.v`). BASSI: `__LINE__` in una macro (tutti e due, `chip/line_macro.v`); `protect` in un commento (`chip/protect_comment/`); due file che ridefiniscono una macro fermavano `genera.py` (`chip/two_files_redefine/`); `SV_COV_OK` con `+define+` (`chip/verilator_macro.v`); trovato da me: un `+define+` con un altro valore (`chip/define_value_at_end.v`); "rifatto da zero" con l'ultima corsa del giro 22 (corsa nuova sotto). Ancora lo stesso tipo (macro): la misura del giro 26 resta, e si allarga (sonda dopo il chip, guardie incluse, ripetizione, ultimo elenco di `--dump-defines`, valore sentinella) invece di aggiungere regole scritte a mano; due regole a mano sono tolte |
+| 28 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../57-review-giro28.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 4 MEDIO, 2 BASSO (`.../58-revisore-esterno-giro28.md`) | ALTO, tipo nuovo: dichiarazioni fuori dai moduli (`import` a livello di file, `localparam`), che Verilator divide con i file del banco (chip `q 45`, guscio `q 41`): ora `genera.py` si ferma (`chip/unit_import.sv`, `chip/unit_localparam.sv`). MEDI: elenco di `--dump-defines` tagliato male con una riga `define nel corpo di una macro (tutti e due), `ifdef su una macro con argomenti (ora si ferma), macro di Verilator tolte con `-U` e `--no-timing` (ora misurate così), macro del banco che fa definire al chip una macro per i file dopo (ora si confrontano testo e macro finali), modulo del banco con il nome di un modulo del chip (ora segnaposto nel guscio, che si ferma). BASSI: direttiva dopo `endmodule` sulla stessa riga, macro di Verilator usata come valore, macro lasciata e mai usata che fermava, "Rifatto da zero" non aggiornato (ora sì). Per la regola di Mirco (stesso tipo di problema in due giri) si cambia metodo: prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"). |
 
 ## Rifatto da zero
 
 `bash rifai_g12.sh CARTELLA_NUOVA` rifà tutte le prove (nomi, nomi con la versione rotta, chip di prova, altre prove
 sul chip di prova, segno e nomi, X e Z, porte come sono scritte nel sorgente con le scritture da fuori e le uscite
-scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 23/12 dopo le correzioni dei BASSI del giro 22 (l'ultima: il giro 22 è pulito per tutti e due con solo
+scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 23-24/12 sul commit `4d5ed132` (correzioni del
+giro 27, con i 22 chip di prova dei giri 26-27 in `prova_vecchio.sh`), in `/home/claude/agw/g28r1`: 8 passi su 8 come
+attesi, uscita 0, 4.851 s (221 + 230 + 86 + 143 + 73 + 68 + 3.008 + 1.022; MISURATO, con altre prove che giravano
+insieme sulla stessa macchina, quindi i tempi sono più lunghi del solito). Il riassunto è in
+`risultati/risultato-rifai.txt`. Corsa del 23/12 dopo le correzioni dei BASSI del giro 22 (l'ultima: il giro 22 è pulito per tutti e due con solo
 BASSI, quindi si chiude senza un altro giro), in `/home/claude/agw/g22r1` (15:05-15:44 UTC): 8 passi su 8 come attesi,
 uscita 0, 2334 s (244 + 233 + 60 + 136 + 58 + 58 + 877 + 668). Il riassunto è in `risultati/risultato-rifai.txt`. Riga
 nuova: `macro_tolta` (con il file prima che definisce la stessa macro, "q 41, MT_PIU non definita" con il chip e con il
