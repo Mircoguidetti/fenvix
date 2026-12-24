@@ -1,0 +1,4 @@
+  carry links checked: 7839
+  carry links in the chips: 1266
+  faults seen: 48
+P5 passes: 300 circuits from seed 0, 0 failed, 18 s

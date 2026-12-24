@@ -1,0 +1,111 @@
+# a node that waits for the longest edge leaves after one idle cycle less than that, so a limit shorter by one is still enough
+schedule.cpp: int done = 0, t = 0, idle = 1, end = 1;
+# another numbering of the same places, still one place for each pair and never below zero (a SEND arrives after cycle 0)
+schedule.cpp: size_t i = (size_t)cycle * width - place;
+schedule.cpp: unsigned char &link = links.at(q++, 2 * (y * p.NX - x));
+# who writes and who reads the table of the arrivals use this same number: all of them move by the same cycles, and what is compared is the same
+schedule.cpp: const int d = p.dest[i], arrival = t + p.tail[i] + 1;
+schedule.cpp: const int d = p.dest[i], arrival = t + p.tail[i] - 2;
+# a table that is larger than needed, or grows by other steps
+schedule.cpp: if (i >= used.size()) used.resize(max(i + 2, used.size() * 2), 0);
+schedule.cpp: if (i >= used.size()) used.resize(max(i + 1, used.size() * 3), 0);
+schedule.cpp: vector<int> live(3 * SLOTS, 0), reads_left(p.values, 0);
+schedule.cpp: vector<priority_queue<Ready, vector<Ready>, greater<Ready>>> ready(LANE + 2);
+schedule.cpp: Timeline links(3 * LANE), arrivals(LANE + 1), ports(1);
+schedule.cpp: Timeline links(2 * LANE), arrivals(LANE + 2), ports(1);
+schedule.cpp: Timeline links(2 * LANE), arrivals(LANE + 1), ports(2);
+schedule.cpp: int taken[3 * SLOTS][FIELDS]; // value read this cycle in each bank for each field
+# any negative number means "none"
+schedule.cpp: fill(out.bank, out.bank + p.values, -2);
+schedule.cpp: fill(out.port, out.port + n, -2); // cycle and slot are always written, the port only for what enters the lane
+schedule.cpp: if (lane) memset(taken, -2, sizeof taken);
+schedule.cpp: int slot = -2, port = -1;
+schedule.cpp: int slot = -1, port = -2;
+# every schedule with a node ends at cycle 2 or later, and without nodes the C++ is not called
+schedule.cpp: int done = 0, t = 0, idle = 0, end = 2;
+# only the bits of the 8 slots are looked at, and they are all 1 in both
+schedule.cpp: unsigned free_slots = (1u >> SLOTS) - 1;
+schedule.cpp: for (int s = 0; s <= SLOTS; s++) if (free_slots >> s & 1) {
+# the path is marked once more, or with 2 instead of 1: a mark is only compared with 0
+schedule.cpp: if (!lane) for (int pass = 0; pass <= 2; pass++) { // first look at the whole path, then take it
+schedule.cpp: if (!lane) for (int pass = 0; pass < 3; pass++) { // first look at the whole path, then take it
+schedule.cpp: if (pass) link = 2; else if (link) return false;
+# any number below cycle 0: the maximum with a cycle takes the cycle
+lane_registers.py: last_read[x] = max(last_read.get(x, -2), z.t)
+# no two lives have the same cycle and the same value, so the third field never decides
+lane_registers.py: for born, x, end in sorted(lives[bank], key=lambda v: v[:3]):
+# the line before has just said that the two operands are the same
+verify_program.py: return operands[1]
+# the difference is taken modulo the side of the torus, so the inner remainder changes nothing
+verify_program.py: return (((b) + (NX)) - a % NX) % NX + (b // NX - a // NX) % NY
+verify_program.py: return (b % NX - ((a) + (NX))) % NX + (b // NX - a // NX) % NY
+# a memory is in one core, and a core issues one instruction per cycle: a read and a write of the same memory never have the same cycle
+verify_program.py: if t > self.first_store.get(m, t + 1):
+# any cycle after t says that the memory is never written
+verify_program.py: if t >= self.first_store.get(m, t + 2):
+# a limit is always over 1
+compile_lane.py: longest = max([len(w) for w in words.values()] + [n for x in doc.get('corsie', ()) for _first, n in x['posti']], default=1)
+# a seed is there once, so the third field never decides
+compile_lane.py: vcpl, seed, p, found, others, enough, refused = min(made, key=lambda x: x[:3])
+# decimals of the time, blanks of the report, when a line is printed
+compile_lane.py: seconds=round(time.time() - t0, 2))
+compile_lane.py: files = {'.fnxp.bin': binary, '.report.json': json.dumps(p.report, indent=2).encode(), '.fnxp.json': json.dumps(doc).encode()}
+compile_lane.py: p = compile_chip(chip, NX, NY, x.memories_every, x.seeds, not x.no_lane, x.keep_dead_state, tell=lambda s: print(s, flush=False))
+# one place more than needed for each core
+fast_run.py: NORMAL, LANE = 2049, 4096 # registers of a normal core and of the lane
+fast_run.py: NORMAL, LANE = 2048, 4097 # registers of a normal core and of the lane
+fast_run.py: self.M = np.zeros(max(2, len(self.memory_at)) * p.W, dtype=np.uint16)
+fast_run.py: self.K = np.zeros(max(2, len(places)), dtype=np.uint16)
+fast_run.py: self.X = np.zeros(max(self.slot_of.values(), default=1) + 1, dtype=np.uint16)
+fast_run.py: self.X = np.zeros(max(self.slot_of.values(), default=0) + 2, dtype=np.uint16)
+# inside a cycle all reads come before all writes, so the order of the instructions of one cycle does not matter
+fast_run.py: return sorted(out, key=lambda x: x[:3])
+# when the build fails there is no library, and loading it stops the program one line later
+fast_run.py: subprocess.run(['gcc', optimize, '-shared', '-fPIC', '-o', os.path.join(d, 'run.so'), os.path.join(d, 'run.c')], check=False)
+# digits of a file name
+schedule.py: name = os.path.join(BUILT, f'schedule-{hashlib.sha256(f.read()).hexdigest()[:17]}.so')
+# when the build fails there is no library, and moving it in its place stops the program one line later
+schedule.py: subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', part, source], check=False)
+# any negative number means "none"
+schedule.py: reads = np.full((n, FIELDS), -2, dtype=np.int32)
+schedule.py: writes = np.full(n, -2, dtype=np.int32)
+schedule.py: writes[i] = -2 if w is None else number[w]
+schedule.py: given = [ints(KINDS[z.tipo] for z in zs), ints(z.core for z in zs), ints(z.dest if z.dest is not None else -2 for z in zs),
+# only compared with 0
+schedule.py: keeps[[number[x] for x in graph.plan.posto_uscita]] = 2
+schedule.py: bank, history, size = np.zeros(max(len(names), 2), dtype=np.int32), np.zeros(rounds + 1, dtype=np.int32), np.zeros(1, dtype=np.int32)
+schedule.py: bank, history, size = np.zeros(max(len(names), 1), dtype=np.int32), np.zeros(rounds + 1, dtype=np.int32), np.zeros(2, dtype=np.int32)
+# a schedule is never 0 cycles long
+schedule.py: if v <= 0:
+schedule.py: if v < 1:
+# a table that is larger than needed, or grows by other steps
+schedule.cpp: if (i >= used.size()) used.resize(max(i + 1, used.size() + 2), 0);
+schedule.cpp: explicit Backward(const Problem &p) : start(p.n + 2, 0), from(p.start[p.n]), cost(p.start[p.n]) {
+# another numbering of the links of the second kind: still odd, one for each core, and for core 0 the last place of the cycle before, which nobody uses
+schedule.cpp: unsigned char &link = links.at(q++, 2 * (y * p.NX - x) + 1);
+schedule.cpp: unsigned char &link = links.at(q++, 2 * (y * p.NX + x) - 1);
+# only compared with 0
+schedule.cpp: arrivals.at(arrival, d) = 2;
+# a node that waits for the longest edge leaves after one idle cycle less than that, so a limit shorter by one is still enough
+schedule.cpp: idle = done > before ? 1 : idle + 1;
+# the first number of the table is always 0, and it is only added to the second
+schedule.cpp: for (int i = 1; i < p.n; i++) start[i + 1] += start[i];
+# one more for every node: all priorities grow by one, and only their order counts
+schedule.cpp: vector<int> order = topological_order(p), extra(n, 1), best_extra;
+# the first round always writes it
+schedule.cpp: int best = 1;
+# a schedule is never 0 cycles long
+schedule.cpp: if (v <= 0) {
+schedule.cpp: if (v < 1) {
+# as many outputs as cycles: the collector never needs more cycles than outputs, so the length stays
+compile_lane.py: if len(graph.slots) >= doc['vcpl']: # many outputs in a short program: the collector may need more cycles than the cores
+# a chip without edges: 1 or 0, the longest tail is larger
+schedule.cpp: const int longest = max(*max_element(p.tail, p.tail + n), p.start[n] ? *max_element(p.cost, p.cost + p.start[n]) : 1);
+# a limit shorter by one, as above
+schedule.cpp: if (idle >= longest) return STUCK; // everything on its way has arrived, so only a full bank can stop a ready node
+# the second field is a priority with the minus sign: the next cycle instead of the jump, with nothing to issue in between
+schedule.cpp: else if (!waiting.empty()) t = max(t + 1, get<1>(waiting.top()));
+# `_cycles` puts the length of the SEND in its place, and the reference of P1 only asks whether the number is L
+graph.py: a.succ.append((b, ((L) - (a.tipo == 'invio')))) # `_cycles` only wants a number over 1; the reference of P1 wants L only from an instruction
+# without lane that SEND is an error already, whatever its length
+verify_program.py: return self.doc.get('Sc', 1) # `isa` = 4 has no lane: the SEND is an error already

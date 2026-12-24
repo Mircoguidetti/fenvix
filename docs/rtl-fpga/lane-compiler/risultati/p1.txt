@@ -1,0 +1,9 @@
+  chains that needed closing: 111
+  full banks change the schedule: 10
+  nodes: 139947
+  schedules: 1073
+  schedules with a lane: 464
+  searches: 400
+  searches without a reference: 200
+  stuck: 127
+P1 passes: 300 circuits from seed 0, 0 failed, 28 s

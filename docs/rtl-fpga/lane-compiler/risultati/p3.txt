@@ -1,0 +1,34 @@
+  accepted by verify_program, refused by the contract: 35
+  accepted, and right: 1035
+  error: SEND to a core that is not in the document: 286
+  error: carry read where no sum has left one: 81
+  error: cassette place filled twice: 140
+  error: cassette place read before its value, or never filled: 691
+  error: effect after the end of the Vcycle: 582
+  error: memory access that starts outside entry 0 of a memory: 443
+  error: memory in a core without memory: 132
+  error: memory outside its core: 81
+  error: memory read after it has been written: 220
+  error: memory writes that are different or in another order: 2093
+  error: not one FPGA: 431
+  error: output register without its value: 1968
+  error: output words not sent exactly once: 59
+  error: program longer than the Vcycle, or in a core that is not in the document: 4
+  error: read of a register that nobody has written in this Vcycle: 1306
+  error: read while a write is on its way: 830
+  error: register with a wrong number of words: 513
+  error: slot with the value of another output: 1949
+  error: slot written twice: 116
+  error: slots written and slots in the batches are different: 199
+  error: state register without its next value: 3233
+  error: state words without a register: 237
+  error: two memories in the same words: 27
+  error: two state words in the same register: 604
+  error: two writes on their way to the same register: 272
+  error: write over a constant: 441
+  error: wrong first value: 1184
+  error: {what} of the document are not those of the chip: 881
+  refused: 27
+  refused by the front end: 10
+  spoiled programs: 9698
+P3 passes: 400 circuits from seed 0, 0 failed, 150 s

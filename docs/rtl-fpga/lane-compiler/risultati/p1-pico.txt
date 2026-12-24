@@ -1,0 +1,3 @@
+PlainGraph: {'chains that needed closing': 1, 'schedules': 2, 'schedules with a lane': 2, 'nodes': 6970, 'full banks change the schedule': 0, 'searches': 1}
+Graph: {'chains that needed closing': 1, 'schedules': 4, 'schedules with a lane': 4, 'nodes': 14030, 'full banks change the schedule': 0, 'searches': 2}
+P1 on pico/chip.fnx, torus 8x8: passes, {'chains that needed closing': 1, 'schedules': 4, 'schedules with a lane': 4, 'nodes': 14030, 'full banks change the schedule': 0, 'searches': 2}, 9 s

@@ -1,0 +1,17 @@
+  Vcycles: 16494
+  a node waits for a full bank: 75
+  carry 1 read in a normal core: 847
+  carry 1 read in the lane: 782
+  constant in the lane: 1501
+  copy of a state in the lane: 1352
+  input read by the lane: 1543
+  more than 256 live arrivals in the lane: 60
+  output made in the lane: 1461
+  programs with the lane: 2050
+  programs without the lane: 699
+  read in the cycle of a rewrite: 2500
+  refused by the front end: 37
+  refused: no node can issue any more, the lane banks are full: 209
+  state in the lane: 1698
+  two XSEND of the lane ready together: 310
+P2 passes: 2400 circuits from seed 0, 0 failed, 455 s

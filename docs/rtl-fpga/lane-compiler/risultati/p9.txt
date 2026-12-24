@@ -1,0 +1,16 @@
+  Vcycles: 801
+  carry 1 read in a normal core: 6
+  carry 1 read in the lane: 10
+  compiled: chain: 33
+  compiled: constants: 33
+  compiled: fan: 31
+  compiled: inputs: 30
+  compiled: memories: 31
+  compiled: registers: 32
+  compiled: shared: 29
+  compiled: straight: 27
+  compiled: wide: 21
+  refused, with a reason: 33
+  waits for the collector: 21
+  with the lane: 123
+P9 passes: 300 circuits from seed 0, 0 failed, 673 s
