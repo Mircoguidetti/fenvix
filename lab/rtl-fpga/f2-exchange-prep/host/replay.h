@@ -49,6 +49,8 @@ struct replay {
   uint32_t *want[9], *have[9], whole[9];       /* lots of the real one for p, per Vcycle; Vcycles that are complete */
   uint32_t *expected;                          /* [k * lots + lot] -> message + 1, of the real one; the top bit: arrived */
   int *in_flight;                              /* copies of each lot not yet given back */
+  int *held;                                   /* copies of each lot of the real one that came since flush number held_at: their credits have not left */
+  uint32_t *held_at, flushes[9];
   int *for_fpga;                               /* [fpga * 65536 + number at the receiver] -> lot, only lots of the real one; -1 */
   int *from_fpga;                              /* [fpga * 65536 + number at the sender] -> lot, only lots for the real one; -1 */
 };
@@ -59,6 +61,9 @@ void replay_begin(struct replay *r, uint16_t run);                             /
 int replay_step(struct replay *r);
 /* who is waiting for what, for a run that does not go on */
 void replay_waiting(const struct replay *r, char *text, size_t size);
+/* messages that the fakes and the host have read again because they were not all there yet, since the exchange is on (contract §7: to be written next to
+ * a result). A few are normal; many, with every round right, are worth a look */
+uint64_t replay_rereads(const struct replay *r);
 
 /* ------------------------------------------------------------------ many rounds */
 struct replay_board {                          /* what only the owner of the real FPGA can do. Each one returns 0, or -1 */
@@ -66,7 +71,7 @@ struct replay_board {                          /* what only the owner of the rea
   int (*load)(void *ctx, uint16_t run);        /* the cores as at the start of the recording, with the run number BEFORE this one (ISA v4 §5.6) */
   int (*start)(void *ctx, uint16_t run);       /* start it, for the Vcycles and with the mask of the recording */
   int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors */
-  uint64_t (*now_us)(void *ctx);               /* called at every loop */
+  uint64_t (*now_us)(void *ctx);               /* called at every loop; ~0: the board has failed */
 };
 /* rounds times: load, start, replay until the end, check; run numbers first_run, first_run + 1... (16 bits, they wrap). Stops at the first thing wrong,
  * and when no lot nor credit moves for stall_us: `error` says in which round, and who was waiting. Returns the rounds that went right. */

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 4] [number ...]
+"""One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 4] [number | first-last ...]
 Writes results/faults.txt when it does them all. Each fault: a copy of this folder, one text changed (it must be there exactly once), the tests
 named next to it: a group of run_tests.py --quick, or `aws:` and names of aws/tests/test_aws.py. A copy that does not build does not count as seen.
 The faults that need real huge pages are in tests/huge_pages.sh. Before: see run_tests.py."""
 import argparse
 import concurrent.futures
+import glob
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -67,7 +69,7 @@ FAULTS = [
     (STORAGE, 'aws:role_is_narrow', '"s3:PutObject\\"', '"s3:*\\"', 'a role that can read and delete'),
     (STORAGE, 'aws:whole_life', '    nothing_lost\n', '', 'a synthesis thrown away'),
     (STORAGE, 'aws:whole_life', '  [ "${FNX_SI:-}" = si ] ||', '  true ||', 'the role made without the yes'),
-    (STORAGE, 'aws:not_ours', '  [ "$OUT" = $TAG_VALUE ] || die', '  true || die', "somebody else's role taken for ours"),
+    (STORAGE, 'aws:not_ours', '  [ "$OUT" = $TAG_VALUE ] || die "esiste già un ruolo', '  true || die "esiste già un ruolo', "somebody else's role taken for ours"),
     (SAVE, 'aws:save_dcp_refuses', '[ "$GOT" = "$WANT" ] ||', 'true ||', 'the package not compared with its manifest'),
     (SAVE, 'aws:save_dcp_refuses,whole_life', "grep -qa 'pragma protect begin_protected' \"$f\" ||", 'true ||', 'sources in clear unseen'),
     (SAVE, 'aws:whole_life', ' --checksum-sha256 "$(base64_sha "$3")"', '', 'S3 does not check the file'),
@@ -90,8 +92,8 @@ FAULTS = [
     (COLLECT, 'aws:results_are_not_lost,launch_and_collect', '[ "$(sha256sum "$to/$file" | cut -c1-64)" = "$(value sha256 "$to/DONE")" ] ||', 'true ||', 'damaged results marked as collected'),
     (COLLECT, 'aws:collect_never_started', 'why="mai partita"', 'why=""', 'a machine that never started is left on'),
     (COLLECT, 'aws:collect_leaves_a_live_run', 'if [ $STARTED = no ] && [ $KNOWN = yes ]', 'if [ $STARTED = no ]', 'no answer from AWS taken for a run that never started'),
-    (COMMON, 'aws:collect_leaves_a_live_run', '''|| grep -qF "results/$2/" <<<"$out"''', '', 'only the console believed: a live run is ended'),
-    (COLLECT, 'aws:collect_leaves_a_live_run', 'if (find_bucket) >"$T/bucket" 2>&1; then find_bucket; else BUCKET=""; fi', 'find_bucket', 'a problem with the bucket leaves a machine on'),
+    (COMMON, 'aws:collect_leaves_a_live_run', '''|| grep -qF "results/$2/" <<<"$FILES"''', '', 'only the console believed: a live run is ended'),
+    (COLLECT, 'aws:collect_leaves_a_live_run', 'load; BAD=0; OPEN=""', 'load; BAD=0; OPEN=""; find_bucket', 'a problem with the bucket leaves a machine on'),
     (COLLECT, 'aws:results_are_not_lost', '''elif grep -qxF "$dir/results.tar.gz" <<<"$all"; then''', 'elif false; then', 'whole results taken for a partial copy'),
     (COMMON, 'aws:not_ours', '[ "$OUT" = $TAG_VALUE ] || continue', 'true', "somebody else's bucket emptied: another tag"),
     (COMMON, 'aws:not_ours', '[ "$OUT" = 0 ] || continue', 'true', "somebody else's bucket emptied: no tag"),
@@ -100,7 +102,33 @@ FAULTS = [
     (LAUNCH, 'aws:launch_goes_wrong', 'for i in 1 2 3 4; do                                                      # a lost', 'for i in 1; do   # a lost', 'the same machine asked for only once'),
     (LAUNCH, 'aws:launch_goes_wrong', '''  [ $KNOWN = yes ] || die "AWS non risponde''', '''  true || die "AWS non risponde''', 'a run ended because AWS did not answer'),
     (MAKE, 'aws:afi_again', 'now=$(date -u +%Y%m%d%H)', 'now=""', 'after deleting an image no new attempt is possible'),
+    (MAKE, 'aws:afi_again', 'if [ "${FNX_RIPROVA:-}" = si ]; then die', 'if false; then die', 'it says to do what has already been done'),
+    (STORAGE, 'aws:not_ours', '  [ "$OUT" = $TAG_VALUE ] || die "esiste già un profilo', '  true || die "esiste già un profilo', "somebody else's instance profile deleted"),
+    (LAUNCH, 'aws:launch_goes_wrong', 'found=$(ours 2>/dev/null; echo "$OUT")', 'ours; found=$OUT', 'a machine that may be on, and nobody says it'),
+    (COLLECT, 'aws:collect_with_two_buckets', 'signs "$id" "$run" "$5"', 'signs "$id" "$run" "${FNX_BUCKET:-$5}"', 'the signs of a run looked for in another bucket'),
+    (COLLECT, 'aws:collect_does_not_know', 'if [ $LISTED = no ]; then', 'if false; then', 'not finished, says somebody who does not know'),
+    # the replay and the fakes again: what a wrong FPGA does without a wrong value
+    (R, 'platform', 'if (++r->held[i] > (int)r->rec->h.copies)', 'if (0)', 'an FPGA that ignores the credits unseen'),
+    (R, 'platform', 'return who < 9 ? wrong(', 'return 0 ? wrong(', 'a last message that cannot be read unseen'),
+    (R, 'platform', '== ~0ull ? wrong(r, "the board has failed") : 0', '== ~0ull ? (r->error[0] = 0) : 0', 'a board that has failed unseen'),
+    (R, 'platform', 'if (p != r->real && r->peers->fpga[p].odd)', 'if (0)', 'a header with something where the contract wants 0 unseen'),
+    (P, 'peers', '  for (int i = 24; i < 32; i++) any |= t[i];\n', '', 'the free bytes of the header not looked at'),
 ]
+
+
+def stop_all(folder):
+    """what a fault has left running: the processes born with this folder in their environment"""
+    for p in glob.glob('/proc/[0-9]*'):
+        try:
+            if os.fsencode(folder + os.sep) in open(p + '/environ', 'rb').read():
+                os.kill(int(p[6:]), signal.SIGKILL)
+        except OSError:                                                        # gone, or not ours
+            pass
+
+
+def numbers(text):
+    first, _, last = text.partition('-')
+    return range(int(first), int(last or first) + 1)
 
 
 def one(job):
@@ -116,7 +144,8 @@ def one(job):
     if text.count(old) != 1:
         return n, False, f'the text to change is there {text.count(old)} times'
     open(p, 'w').write(text.replace(old, new))
-    env = dict(os.environ, F2X_BUILD=os.path.join(d, 'build'), JOBS='2')
+    env = dict(os.environ, F2X_BUILD=os.path.join(d, 'build'), TMPDIR=os.path.join(d, 'tmp'), JOBS='2')
+    os.makedirs(env['TMPDIR'])
     env.pop('F2X_HOST', None)
     if group.startswith('aws:'):
         cmd = [sys.executable, os.path.join(copy, 'aws', 'tests', 'test_aws.py'), *group[4:].split(',')]
@@ -126,6 +155,8 @@ def one(job):
         r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=900)
     except subprocess.TimeoutExpired:
         return n, False, 'the tests never end'
+    finally:
+        stop_all(d)
     first = next((x for x in r.stdout.splitlines() if x.startswith('FAIL')), '')
     if r.returncode == 0:
         return n, False, 'every test passes'
@@ -137,10 +168,11 @@ def one(job):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--processes', type=int, default=4)
-    p.add_argument('numbers', nargs='*', type=int)
+    p.add_argument('numbers', nargs='*', type=numbers)
     a = p.parse_args()
+    chosen = {i for r in a.numbers for i in r}
     t0, lines, unseen = time.time(), [], 0
-    jobs = [(i, f) for i, f in enumerate(FAULTS, 1) if not a.numbers or i in a.numbers]
+    jobs = [(i, f) for i, f in enumerate(FAULTS, 1) if not chosen or i in chosen]
     with tempfile.TemporaryDirectory(prefix='f2x-faults-') as build, concurrent.futures.ThreadPoolExecutor(a.processes) as e:
         for n, seen, why in e.map(one, [(i, f, build) for i, f in jobs]):
             unseen += not seen

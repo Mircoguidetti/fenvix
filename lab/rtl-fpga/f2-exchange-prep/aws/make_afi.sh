@@ -11,7 +11,8 @@ load() { T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
     { echo "ERRORE: common.sh non scaricato: rilancia lo stesso comando"; exit 1; }; }
 info() { sed -nE "s/^$1=(.*)$/\1/p" "$T/info" | head -1; }
 state() { ask ec2 describe-fpga-images --fpga-image-ids "$1" --query 'FpgaImages[0].[State.Code,FpgaImageGlobalId,State.Message]' --output text ||
-    die "l'immagine $1 non esiste più (cancellata). Per rifarla dallo stesso file: export FNX_RIPROVA=si, e rilancia."
+    if [ "${FNX_RIPROVA:-}" = si ]; then die "AWS ridà ancora l'immagine $1, che è stata cancellata. Rilancia lo stesso comando dopo le $(TZ=Europe/Rome date -d '+1 hour' +%H):00 (ora italiana)."
+    else die "l'immagine $1 non esiste più (cancellata). Per rifarla dallo stesso file: export FNX_RIPROVA=si, e rilancia."; fi
   IFS=$'\t' read -r CODE AGFI MESSAGE <<<"$OUT"; }
 
 choose() {                                                                    # DCP: the key of the package

@@ -17,10 +17,15 @@ role_is_ours() {                                                              # 
   [ "$OUT" = $TAG_VALUE ] || die "esiste già un ruolo $ROLE che non è di questi comandi: non lo tocco"
 }
 
+profile_is_ours() {                                                           # the same for the instance profile
+  ask iam get-instance-profile --instance-profile-name $ROLE --query "InstanceProfile.Tags[?Key=='$TAG'].Value | [0]" --output text || return 1
+  [ "$OUT" = $TAG_VALUE ] || die "esiste già un profilo $ROLE che non è di questi comandi: non lo tocco"
+}
+
 create() {
   [ "${FNX_SI:-}" = si ] || die "questo comando crea un deposito S3 (pochi centesimi al mese) e un ruolo IAM nel tuo account.
 Il ruolo permette solo di scrivere file in quel deposito. Se va bene: export FNX_SI=si, e rilancia."
-  role_is_ours || true
+  role_is_ours || true; profile_is_ours || true
   find_bucket
   if [ -z "$BUCKET" ]; then
     BUCKET=$BUCKET_PREFIX$(LC_ALL=C tr -dc a-z0-9 < <(head -c 4096 /dev/urandom) | cut -c1-12)
@@ -69,7 +74,7 @@ Se non serve: export FNX_BUTTA_SINTESI=si, e rilancia."
 
 delete() {
   local bad=0 role=no
-  role_is_ours && role=yes
+  role_is_ours && role=yes; profile_is_ours || true
   find_bucket
   machines_with_role
   [ -z "$OUT" ] || die "una macchina con il ruolo $ROLE esiste ancora ($(tr '\n' ' ' <<<"$OUT")): prima va raccolta e spenta"

@@ -20,7 +20,7 @@ Si lanciano da CloudShell come gli altri, tranne `save_dcp.sh` che gira sulla ma
 | --- | --- |
 | `storage.sh create` | deposito S3 `fnx-afi-<12 lettere a caso>`, privato, con scadenza automatica a 30 giorni solo per `dcp/`; ruolo IAM `fnx-afi-writer` che può **solo scrivere** sotto `dcp/` e `results/` di quel deposito, con il suo profilo. Rilanciabile. Chiede di scrivere `si` in `FNX_SI`: è il sì a parte per il ruolo |
 | `save_dcp.sh` | dopo la build, prima dello spegnimento: controlla che il pacchetto ci sia, che il manifesto e l'impronta tornino, dice se i tempi sono violati e se è cifrato (`pragma protect` nei `.v .sv .vh .inc` che il kit lascia in `src_post_encryption`; i `.svh` il kit non li cifra, `encrypt.tcl` r. 38). Il pacchetto queste due cose non le dice (il kit cambia nome al file con i tempi violati), quindi le scrive in un file accanto; carica con SHA-256 controllato da S3 (`put-object --checksum-sha256`, fino a 5 GB) e rilancia 3 volte; scrive righe `FNX\|`. Tempo massimo 15 minuti (nella sintesi del core v4 ne restano 43 liberi) |
-| `make_afi.sh` | controlla il file, chiama `create-fpga-image` con un `client-token` fatto da impronta, deposito e numero del tentativo (rilanciarlo non crea un doppione, e dopo un fallimento si può riprovare: con lo stesso token AWS non fa niente), aspetta al più 15 minuti per volta e si rilancia finché l'immagine è pronta; se fallisce scarica i log. Rifiuta un file non cifrato, con i tempi violati o senza il file accanto, se non lo si forza |
+| `make_afi.sh` | controlla il file, chiama `create-fpga-image` con un `client-token` fatto da impronta, deposito, nomi delle immagini già fallite e, con `FNX_RIPROVA=si`, l'ora (rilanciarlo non crea un doppione, e dopo un fallimento si può riprovare: con lo stesso token AWS non fa niente), aspetta al più 15 minuti per volta e si rilancia finché l'immagine è pronta; se fallisce scarica i log. Rifiuta un file non cifrato, con i tempi violati o senza il file accanto, se non lo si forza |
 | `storage.sh delete` | cancella file, deposito, ruolo e profilo. Si ferma se una nostra AFI è ancora in preparazione (AWS sta leggendo il file), se una macchina con quel ruolo è accesa, o se ci sono risultati di una corsa che `collect.sh` non ha scaricato. Alla fine rilegge da AWS che non resti niente |
 | `delete_afi.sh` | a parte, dopo Q2: vuole l'identificativo scritto a mano, controlla che l'AFI sia nostra e con la nostra etichetta |
 
@@ -44,7 +44,7 @@ Freni, dal più vicino al più lontano:
 3. **spegnimento a fine lavoro** (nuovo: prima la macchina restava accesa fino a `raccogli`; qui i risultati vanno su S3);
 4. `shutdown` programmato e `poweroff -f` di riserva, al tetto;
 5. allarme CloudWatch che la termina da fuori, 266 periodi da 5 minuti;
-6. `launch.sh` non accende se ce n'è già una, e la termina se non parte o se l'allarme non si crea; `collect.sh` la termina se è oltre il tetto. **`collect.sh` scarica i risultati da S3, ne controlla le impronte e segna sul deposito che ci sono:** sono 20 ore pagate e sulla macchina non resta niente.
+6. `launch.sh` non accende se ce n'è già una, e la termina se non parte o se l'allarme non si crea; `collect.sh` la termina se è oltre il tetto o se non è mai partita: vuol dire nessun segno né sulla console né su S3 (`on_machine.sh` ci scrive `STARTED` appena parte), con AWS che ha risposto a tutte e due le domande. I segni li cerca nel deposito scritto sull'etichetta della macchina. **`collect.sh` scarica i risultati da S3, ne controlla le impronte e segna sul deposito che ci sono:** sono 20 ore pagate e sulla macchina non resta niente.
 
 `launch.sh` accende una f2.6xlarge con un programma da lanciare dato per nome (`FNX_PAYLOAD`), perché quello di Q2 non c'è ancora: qui si prova con uno finto. Costo in due modi (`cost.py`, `cost.awk`), con i prezzi di `fase3a/costo.py`: atteso circa 45 € per 20 ore, sotto i 68 € di QA anche al tetto.
 
@@ -58,6 +58,7 @@ recording ── replay: per ogni finta e per l'host manda i lotti registrati, c
 - **`peers.{h,c}`:** ogni finta è un modello in C del modulo visto da fuori: 128 registri con le regole di §5 (scritture rifiutate da accesa, sessione, stato), e invio e ricezione scritti nuovi da §2-4, firmati con il suo numero. Gli indirizzi degli anelli li prende **dai suoi registri**, tradotti da fisici a virtuali: se `fnxs_turn_on` scrive un indirizzo sbagliato, si vede.
 - **`recording` e `replay.{h,c}`:** il file tiene la tabella dei lotti, l'ordine per coppia e le parole di ogni ciclo. Una finta manda i lotti del ciclo k solo quando ha ricevuto quelli della vera del ciclo k − 1 e ha i crediti. I lotti della vera si confrontano parola per parola (solo le voci che contano, contratto §2). A ogni giro: trasporto vuoto, core ricaricati da una funzione data da fuori, `corsa` nuova, scambio sempre acceso. I lotti fra due finte non viaggiano: la vera non li vede.
 - **Guasti apposta** dentro `peers`, spenti di norma: CRC sbagliato (che poi si aggiusta, o per sempre), sessione vecchia, credito perso, finta lenta, campanello prima delle righe. `replay` dice sempre chi aspetta cosa.
+- **Errori della vera che non sono valori sbagliati:** più copie di un lotto di quante i crediti permettono, un campanello impossibile, una testata con qualcosa dove il contratto vuole 0, un messaggio di troppo o illeggibile dopo l'ultimo giro. `replay` si ferma e lo dice.
 
 ## 4. Prove
 
@@ -70,7 +71,7 @@ recording ── replay: per ogni finta e per l'host manda i lotti registrati, c
 | 5 | AWS finto che tiene lo stato: alla fine l'elenco di quello che resta deve essere vuoto, tranne quello che i comandi dichiarano di lasciare (l'AFI e il ruolo di servizio degli allarmi, con scritto come si tolgono; un avviso di spesa AWS, "budget", questi comandi non lo creano); ogni errore di AWS nel punto peggiore; il pacchetto lo fa il **vero** script del kit con un Vivado finto; davanti al finto c'è la **vera** AWS CLI (gli argomenti, le attese e le risposte li tratta lei; si sostituisce solo la chiamata in rete), e il finto controlla anche i valori che la CLI lascia passare: nomi ammessi, politiche IAM, limiti dell'allarme; freni provati con i minuti accorciati | comandi scritti male, cose dimenticate accese |
 | 6 | un guasto alla volta nel nostro codice (`run_faults.py`) | prove che non provano niente |
 
-**Dove girano:** qui, 4 processi. Su GitHub ogni macchina rifarebbe l'installazione: qui è durata 5 minuti (MISURATO oggi), più di quello che si risparmia. Le pagine grandi vere si possono provare solo lì: le lancia `tests/huge_pages.sh` con `.github/workflows/f2-exchange-prep.yml`, l'unico file fuori dalle due cartelle (via libera del coordinatore, regola 4 del progetto).
+**Dove girano:** le prove con Verilator qui, 4 processi (su GitHub ogni macchina rifarebbe l'installazione: qui è durata 5 minuti, MISURATO). Le prove lunghe dei comandi AWS su GitHub, divise in 10 parti che girano insieme: non vogliono Verilator, l'AWS è finto e non ci sono chiavi. Le pagine grandi vere si possono provare solo lì: le lancia `tests/huge_pages.sh` con `.github/workflows/f2-exchange-prep.yml`, l'unico file fuori dalle due cartelle (via libera del coordinatore, regola 4 del progetto).
 
 ## 5. Limiti dichiarati
 - Le finte ripetono, non calcolano. Venti ore vere si coprono ripetendo una corsa corta: errori che nascono solo dopo milioni di cicli diversi non si vedono.
@@ -88,3 +89,5 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | Giro | Skill | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
 | 1 (piano) | `plan-eng-review`: 0 / 0 / 6 / 6 PULITO (`gstack/01`) | 0 / 0 / 4 / 5 PULITO (`gstack/01b`) | corretti tutti (14 diversi). Le correzioni le rilegge il giro sul codice, che ha come bersaglio anche il piano |
+| 2 (codice) | `review` completa: 0 / 2 / 4 / 3 NON PULITO (`gstack/02`) | 1 / 1 / 5 / 1 NON PULITO (`gstack/02b`) | corretti tutti, ognuno con una prova nuova |
+| 3 (codice) | `review` completa: 0 / 0 / 4 / 4 PULITO (`gstack/03`) | 0 / 3 / 1 / 4 NON PULITO (`gstack/03b`) | corretti tutti, ognuno con una prova nuova |

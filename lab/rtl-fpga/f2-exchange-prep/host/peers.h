@@ -42,6 +42,7 @@ struct peer {
   struct peer_fault fault;
   struct { uint8_t *ring; uint32_t pos, lines, wait; uint8_t d[(FNXS_MAX_LINES + 1) * 64]; } repair;              /* wait 0: nothing to repair */
   uint64_t faults;                             /* how many have been done */
+  uint64_t odd;                                /* good messages with something else where the contract (2) wants 0: rule 3 does not refuse them */
 };
 
 struct peers {

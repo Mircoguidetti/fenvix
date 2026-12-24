@@ -87,8 +87,8 @@ static const char *name(int p, char *s) { if (p == FNXS_HOST) strcpy(s, "the hos
 
 void replay_close(struct replay *r) {
   for (int p = 0; p < 9; p++) { free(r->todo[p]); free(r->want[p]); free(r->have[p]); r->todo[p] = r->want[p] = r->have[p] = NULL; }
-  free(r->expected); free(r->in_flight); free(r->for_fpga); free(r->from_fpga);
-  r->expected = NULL; r->in_flight = r->for_fpga = r->from_fpga = NULL;
+  free(r->expected); free(r->held_at); free(r->in_flight); free(r->held); free(r->for_fpga); free(r->from_fpga);
+  r->expected = r->held_at = NULL; r->in_flight = r->held = r->for_fpga = r->from_fpga = NULL;
 }
 
 static int index_lots(struct replay *r) {
@@ -119,9 +119,11 @@ int replay_open(struct replay *r, const struct recording *rec, struct peers *pee
   }
   r->expected = (uint32_t *)calloc((size_t)r->vcycles * lots, sizeof(uint32_t));
   r->in_flight = (int *)calloc(lots, sizeof(int));
+  r->held = (int *)calloc(lots, sizeof(int));
+  r->held_at = (uint32_t *)calloc(lots, sizeof(uint32_t));
   r->for_fpga = (int *)malloc(9 * NUMBERS * sizeof(int));
   r->from_fpga = (int *)malloc(9 * NUMBERS * sizeof(int));
-  int ok = r->expected && r->in_flight && r->for_fpga && r->from_fpga;
+  int ok = r->expected && r->in_flight && r->held && r->held_at && r->for_fpga && r->from_fpga;
   for (int p = 0; p < 9; p++) ok = ok && r->todo[p] && r->want[p] && r->have[p];
   if (!ok) { replay_close(r); return wrong(r, "no memory"); }
   if (index_lots(r)) { replay_close(r); return -1; }
@@ -164,6 +166,9 @@ static int arrived(struct replay *r, int p, const struct fnxs_lot *l) {
     memcpy(&v, l->d + 2 * (size_t)j, 2);
     if (v != w[j]) return wrong(r, "lot %d for %s, Vcycle %u, word %d: 0x%04x, the recording has 0x%04x", i, name(p, s), l->k, j, v, w[j]);
   }
+  if (r->held_at[i] != r->flushes[p]) { r->held_at[i] = r->flushes[p]; r->held[i] = 0; }
+  /* the credits that p owes are still here: the real one cannot have had more copies in flight than the program allows (contract §2, `cr`) */
+  if (++r->held[i] > (int)r->rec->h.copies) return wrong(r, "lot %d for %s, Vcycle %u: %d copies without a credit, %u allowed", i, name(p, s), l->k, r->held[i], r->rec->h.copies);
   *seat |= ARRIVED;
   r->have[p][l->k]++;
   count_whole(r, p);
@@ -202,6 +207,15 @@ static int send_some(struct replay *r, int p) {
   return sent;
 }
 
+/* p still has credits for the real one; it has seen the bell of a message of the real one that it has not been able to read */
+static int owes(const struct replay *r, int p) {
+  if (p == FNXS_HOST) return r->host->f[r->real].rw != r->host->f[r->real].rr;
+  return r->peers->fpga[p].way[r->real].give_w != r->peers->fpga[p].way[r->real].give_r;
+}
+static int unread(const struct replay *r, int p) {
+  if (p == FNXS_HOST) return r->host->f[r->real].peer_tail != r->host->f[r->real].head;
+  return r->peers->fpga[p].way[r->real].seen != r->peers->fpga[p].way[r->real].head;
+}
 static int quiet(const struct replay *r, int p) { return p == FNXS_HOST ? fnxs_idle(r->host) : peers_idle(r->peers, p); }
 
 int replay_step(struct replay *r) {
@@ -216,6 +230,7 @@ int replay_step(struct replay *r) {
       while (p == FNXS_HOST ? fnxs_take_credit(r->host, r->real, &number) : peers_take_credit(r->peers, p, r->real, &number)) if (credit(r, p, number)) return -1;
       if (send_some(r, p) < 0) return -1;
       if (p == FNXS_HOST) fnxs_flush(r->host); else peers_flush(r->peers, p);
+      if (!owes(r, p)) r->flushes[p]++;
     }
     done = done && r->next[p] == r->todo_n[p] && r->whole[p] == r->vcycles && quiet(r, p);
   }
@@ -223,6 +238,7 @@ int replay_step(struct replay *r) {
   for (int p = 0; p < r->host->n; p++) {       /* a fake sees what no lot shows: a bell of the real FPGA that cannot be */
     uint32_t e = p == r->real ? 0 : peers_read(r->peers, p, FNXS_R_ERRORS);
     if (e) return wrong(r, "FPGA %d, a fake one, has errors 0x%x in register 4 (contract, 5)", p, e);
+    if (p != r->real && r->peers->fpga[p].odd) return wrong(r, "FPGA %d, a fake one, got a header that is not 0 where it should be (contract, 2)", p);
   }
   for (uint32_t i = 0; done && i < r->rec->h.lots; i++) done = r->in_flight[i] == 0;
   return done;
@@ -246,7 +262,43 @@ void replay_waiting(const struct replay *r, char *text, size_t size) {
   if (n < size) snprintf(text + n, size - n, "%d credits of the real FPGA not back", flying);
 }
 
+uint64_t replay_rereads(const struct replay *r) {
+  uint64_t n = r->host->rereads;
+  for (int p = 0; p < r->host->n; p++) if (p != r->real) n += peers_read(r->peers, p, 22);
+  return n;
+}
+
 /* ------------------------------------------------------------------ many rounds */
+static int tick(struct replay *r, const struct replay_board *b, uint64_t *now) { return (*now = b->now_us(b->ctx)) == ~0ull ? wrong(r, "the board has failed") : 0; }
+
+/* one round, from start to the last credit: 0 right, -1 see error */
+static int play(struct replay *r, const struct replay_board *b, uint64_t stall_us) {
+  char who[300];
+  uint64_t moved, now, before = ~0ull;
+  if (tick(r, b, &moved)) return -1;
+  for (int s; (s = replay_step(r)) != 1;) {
+    if (s < 0 || tick(r, b, &now)) return -1;
+    uint64_t sum = r->lots_sent + r->lots_checked;
+    for (uint32_t i = 0; i < r->rec->h.lots; i++) sum += (uint64_t)r->in_flight[i] << 40;                  /* a credit that comes back is a move too */
+    if (sum != before) { before = sum; moved = now; }
+    else if (now - moved > stall_us) { replay_waiting(r, who, sizeof who); return wrong(r, "nothing moves: %s", who); }
+  }
+  return 0;
+}
+
+/* After the last round nobody would see one lot too many, nor a message that cannot be read: look a little longer. */
+static int look_longer(struct replay *r, const struct replay_board *b, uint64_t stall_us) {
+  uint64_t start, now;
+  int who = 0;
+  if (tick(r, b, &start)) return -1;
+  do {
+    if (replay_step(r) < 0 || tick(r, b, &now)) return -1;
+    for (who = 0; who < 9 && (who == r->real || (who != FNXS_HOST && who >= r->host->n) || !unread(r, who)); who++) {}
+  } while (now - start < REPLAY_QUIET_US || (who < 9 && now - start < stall_us));
+  char s[16];
+  return who < 9 ? wrong(r, "%s cannot read a message that the real one has sent", name(who, s)) : 0;
+}
+
 uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t rounds, uint16_t first_run, uint64_t stall_us) {
   for (uint32_t round = 0; round < rounds; round++) {
     uint16_t run = (uint16_t)(first_run + round);
@@ -258,21 +310,10 @@ uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t ro
       step = "start"; s = b->start(b->ctx, run);
     }
     if (!s) {
-      uint64_t moved = b->now_us(b->ctx), before = ~0ull;
-      step = "replay";
-      while ((s = replay_step(r)) == 0) {
-        uint64_t now = b->now_us(b->ctx), sum = r->lots_sent + r->lots_checked;
-        for (uint32_t i = 0; i < r->rec->h.lots; i++) sum += (uint64_t)r->in_flight[i] << 40;              /* a credit that comes back is a move too */
-        if (sum != before) { before = sum; moved = now; }
-        else if (now - moved > stall_us) { replay_waiting(r, why, sizeof why); (void)wrong(r, "nothing moves: %.350s", why); s = -1; break; }
-      }
-      s = s > 0 ? 0 : -1;
+      step = "replay"; s = play(r, b, stall_us);
     }
     if (!s) { step = "check"; s = b->check(b->ctx); }
-    if (!s && round + 1 == rounds) {           /* one lot too many would be seen by the next round: after the last one, look a little longer */
-      step = "after the end";
-      for (uint64_t t0 = b->now_us(b->ctx); !s && b->now_us(b->ctx) - t0 < REPLAY_QUIET_US;) s = replay_step(r) < 0 ? -1 : 0;
-    }
+    if (!s && round + 1 == rounds) { step = "after the end"; s = look_longer(r, b, stall_us); }
     if (s) {
       memcpy(why, r->error, sizeof why);
       (void)wrong(r, "round %u (run %u), %s: %.340s", round, run, step, why[0] ? why : "see the board");
