@@ -18,9 +18,11 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == a-caso ]]; then
     python3 -I "$RADICE/casi/a-caso/corri.py" "$modo" "$quanti" "$seme" "$1/$2" 4 || esito=1; continue
   fi
-  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED"
+  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED"
   if [[ "$elenco" == known ]]; then python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == fuzz ]]; then python3 -I "$RADICE/front/fuzz.py" "$modo" "$quanti" "$1/$2" 4 $seme || esito=1; continue; fi
+  if [[ "$elenco" == regress ]]; then python3 -I "$RADICE/front/regress.py" "$1/$2" 4 || esito=1; continue; fi
+  if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == sample ]]; then python3 -I "$RADICE/front/sample.py" "$modo" "$quanti" "$seme" "$RACC_LAVORO/raccolte" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == public ]]; then
     python3 -I "$RADICE/raccolte/scarica.py" "$QUI/$modo" "$RACC_LAVORO/raccolte"

@@ -58,6 +58,12 @@ class Ordered(Circuit):
         a, b, r = self.name("h"), self.name("h"), self.r; lines = [f"  assign {a} = {self.bit()} & {b};", f"  assign {b} = {self.bit()} | {a};"]
         r.shuffle(lines); self.lines += [f"  wire {a}, {b};", *lines]; self.bits += [a, b]
 
+    def vector(self):
+        """a vector whose bits are made one from the other: not a loop, but it is one for who looks at whole variables"""
+        v, r = self.name("k"), self.r; lines = [f"  assign {v}[{b}] = {self.bit()} {self.pick('&|^')} {f'{v}[{b - 1}]' if b else self.bit()};" for b in range(4)]
+        r.shuffle(lines); self.lines += [f"  wire [3:0] {v};", *lines]; self.bits += [f"{v}[{b}]" for b in (1, 3)]
+        if r.random() < .3: (self.clocks if r.random() < .5 else self.resets).append(f"{v}[{r.randrange(1, 4)}]")
+
     def apart(self):
         """a module that stays a module, or an interface, with registers inside and perhaps a clock that comes out"""
         n, r = self.name("u"), self.r; how = self.pick(["=", "<="]); inside = f"reg [{WIDTH - 1}:0] q; reg [1:0] n = 0; always @(posedge c) begin n {how} n + 1; if (n[0]) q <= x ^ {self.pick(CONSTANTS)}; end"
@@ -73,7 +79,7 @@ class Ordered(Circuit):
 
     def follow(self): w = self.name("s"); self.lines.append(f"  wire {w} = {self.pick(self.clocks)} {self.pick('&|^')} {self.pick(self.bits)};"); self.bits.append(w)
 
-    KINDS = Circuit.KINDS[:12] + ["divider", "gate", "reset", "latch"] + ["early"] * 5 + ["quick"] * 3 + ["together", "both_ways", "counter_shared", "pieces", "pieces", "loop", "apart", "apart", "table", "follow"]
+    KINDS = Circuit.KINDS[:12] + ["divider", "gate", "reset", "latch"] + ["early"] * 5 + ["quick"] * 3 + ["together", "both_ways", "counter_shared", "pieces", "pieces", "loop", "vector", "apart", "apart", "table", "follow"]
 
 
 def module(name, r, n):

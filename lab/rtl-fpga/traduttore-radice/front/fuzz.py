@@ -1,7 +1,7 @@
 """Random circuits through the translator and against Verilator.
 
   python3 -I fuzz.py COUNT SEED [PART/PARTS] [JOBS] [GENERATOR]     prints the circuits that are not equal, one reason for each kind of stop, and the totals
-A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks and gen_order."""
+A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks, gen_order and gen_chain, that puts the others together."""
 import collections
 import os
 import random
@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "casi", "a-caso")]
 import check  # noqa: E402
+import gen_chain  # noqa: E402
 import gen_clocks  # noqa: E402
 import gen_constants  # noqa: E402
 import gen_order  # noqa: E402
@@ -32,7 +33,13 @@ GENERATORS = {
     "parameters": lambda n, r: gen_parameters.module(n, r, 4),
     "indexes": lambda n, r: genera1.modulo(n, r, r.choice(["rv", "wv", "rm", "wm"]), 5 if r.random() < .5 else 2),
     "hard_indexes": lambda n, r: genera2.modulo(n, r, "mix3", 3),
+    "chain": lambda n, r: gen_chain.module(n, r, piece),
 }
+
+
+def piece(name, r):
+    """a circuit of one of the other generators, the ones with clocks more often"""
+    return GENERATORS[r.choice(["clocks", "order", "structure"] * 2 + [k for k in GENERATORS if k != "chain"])](name, r)
 
 
 def circuit(seed, kind=None):

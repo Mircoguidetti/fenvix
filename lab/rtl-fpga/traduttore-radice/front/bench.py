@@ -149,11 +149,11 @@ class Reference:
         tree = net.tree; members = Members(folder)
         self.clocks = clocks; self.inputs = [(n, net.shape(v)) for v, n in net.inputs.items()]; self.outputs = [(n, net.shape(v)) for v, n in net.outputs.items()]
         where = {v: members.place(n, d.get("origName", "")) for v, (n, d) in tree.variables.items()}
-        live = {v for v, _ in net.live}; kept = {v for v, _ in net.state_ids} | set(net.memory_ids) | {v for v in net.registers if v not in live and v not in net.memories}   # the last ones always hold their first value
+        live = {v for v, _ in net.live}; kept = {v for v, _ in net.state_ids} | set(net.memory_ids) | {v for v in net.registers if v not in live and v not in net.memories and v not in net.mixed}   # the last ones always hold their first value
         public = lambda v: tree.variables[v][1].get("isSigPublic")   # noqa: E731   not those that Verilator has added, nor the wires that nobody has declared
         self.state = [v for v in kept if where[v] and (public(v) or v in net.latches)]; self.state.sort(key=lambda v: net.names[v])
         self.missing = sorted(net.names[v] for v in {*net.registers, *(net.latches & kept)} if v not in self.state and (public(v) or v in net.latches))   # registers of the source that nobody compares
-        self.unkept = sorted((v for v in net.latches if v not in self.state and where[v]), key=lambda v: net.names[v])   # latches that the translation does not need as registers
+        self.unkept = sorted((v for v in {*net.latches, *kept} if v not in self.state and where[v]), key=lambda v: net.names[v])   # read but not compared: latches that the translation does not need as registers, and registers that Verilator has added
         self.ins, self.outs, self.layout, self.latches = (Layout(x) for x in ([s for _, s in self.inputs], [s for _, s in self.outputs], [net.shape(v) for v in self.state], [net.shape(v) for v in self.unkept]))
         members_of = {n: where[v] for v, n in [*net.inputs.items(), *net.outputs.items()]}
         if None in members_of.values(): raise NoReference("a port is not in the C++ of Verilator")
@@ -247,6 +247,7 @@ class Side:
     def __init__(self, ref, net, fnx, lowered):
         self.ref, self.net, self.fnx, self.seen = ref, net, fnx, {}
         self.v2 = Version2(fnx, lowered) if fnx.regs or fnx.mems else None; self.junk = [(n, w) for _, n, w in fnx.ingressi if n.startswith("junk~")]
+        if self.v2: self.settle()
 
     def outputs(self, inputs):
         if self.v2: self.v2.i.imposta(inputs); return self.v2.i.valuta()
@@ -307,11 +308,11 @@ class Side:
 
     def align(self, state):
         """gives the state of Verilator, {variable: [value of every element]}, to every register, also to those that the translation has added"""
-        net, R = self.net, self.v2.inner.R; leaf = net.reader(self.everything(state), self.ref.now, self.v2.i.tick_reale())
-        for v, words in state.items():
-            if v in net.memory_ids: self.v2.inner.M[self.v2.mems[net.memory_ids[v]]][:] = words
-        for (v, k), i in net.state_ids.items():
-            if v in state: R[self.v2.regs[i]] = state[v][k]
+        net, R = self.net, self.v2.inner.R; state = {**state, **self.ref.read_latches()}; leaf = net.reader(self.everything(state), self.ref.now, self.v2.i.tick_reale())
+        words = {v: state[v] if v in state else self.values(v, net.shape(v).words()) for v in {*net.memory_ids, *(v for v, _ in net.state_ids)}}   # if Verilator has removed it: ours, with what was about to change
+        for v, x in words.items():
+            if v in net.memory_ids: self.v2.inner.M[self.v2.mems[net.memory_ids[v]]][:] = x
+        for (v, k), i in net.state_ids.items(): R[self.v2.regs[i]] = words[v][k]
         for i, r in net.added_ids.items(): R[self.v2.regs[r]] = leaf(i)
         self.v2.i.imposta({}); self.settle()
 

@@ -58,7 +58,7 @@ class Netlist:
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
-        self.tree, self.g, self.clocks, self.fate, self.divisions, self.junk = tree, Graph(), dict(clocks), fate, {}, junk
+        self.tree, self.g, self.clocks, self.fate, self.junk = tree, Graph(), dict(clocks), fate, junk
         self.edge, self.comb, self.initial, self.senses, self.statics = [], [], [], {}, 0
         self.names = {v: n for v, (n, _) in tree.variables.items()}; self.order = {v: i for i, v in enumerate(tree.variables)}
         self.inputs = {v: n for v, (n, d) in tree.variables.items() if d.get("isPrimaryIO") and d.get("direction") == "INPUT"}
@@ -96,7 +96,7 @@ class Netlist:
             elif kinds <= EDGES: p.senses = [self.sense(s) for s in senses]; self.edge.append(p)
             else: raise Stop(f"{place(n)}: a process that starts on {'/'.join(sorted(kinds))} is not supported")
 
-    def runner(self): return Runner(self.tree, self.g, self.divisions, self.junk)
+    def runner(self): return Runner(self.tree, self.g, self.junk)
 
     def sense(self, s):
         r, nowhere = self.runner(), State(self.g.const(1, 1))
@@ -186,7 +186,6 @@ class Netlist:
             if i not in memo:
                 op, w, args, numbers = g.nodes[i]
                 memo[i] = g.const(value >> numbers[1], w) if op == "ref" and numbers[0] == var else g.op(op, w, [go(a) for a in args], numbers) if args and op != "aref" else i
-                if i in self.divisions: self.divisions.setdefault(memo[i], set()).update(self.divisions[i])
             return memo[i]
         return go(node)
 
@@ -230,13 +229,13 @@ class Netlist:
     def division(self, i, args):
         """division i with the operands already resolved. Verilator writes 1 for x / x, also when x may be 0, as soon as its own simplifications make the two
         operands equal: when they always have the same value, only its trees can say whether that has happened"""
-        g = self.g; op, w, _, _ = g.nodes[i]
+        g = self.g; op, w, _, (at,) = g.nodes[i]
         a, b = args; x, y = g.value(a), g.value(b)
         if x != y and None not in (x, y) or x == y and x or a != b and not self.look_alike(a, b): return g.op(op, w, args)
         if self.fates is None: self.fates = self.fate() if self.fate else {}
-        found = {self.fates.get(p, "mixed") for p in self.divisions.get(i, [None])}
-        if found == {"one"}: return g.const(1, w)
-        if found <= {"kept", "zero"}: return g.op(op, w, args)
+        found = self.fates.get(at, "mixed")
+        if found == "one": return g.const(1, w)
+        if found in ("kept", "zero"): return g.op(op, w, args)
         raise Stop("division of a value by itself, which Verilator writes as 1 in some places and not in others")
 
     def look_alike(self, a, b):
@@ -558,15 +557,34 @@ class Netlist:
         s.clocks = {n[3][0] for n in leaves if n[0] == "clock"}; s.outside = any(n[0] == "in" for n in leaves)
         s.inside = any(n[0] in ("state", "memr") for n in leaves); s.memory = g.make("edge", g.width(s.node), (), (s.index,)); s.first = None
 
+    def cone(self, node):
+        """the wires that a node is made of, going back bit by bit as far as inputs and registers"""
+        g, out, seen, todo, fine = self.g, set(), set(), [node], self.fine; self.fine = True
+        try:
+            while todo:
+                for i in g.support(todo.pop()):
+                    op, w, args, (v, *low) = g.nodes[i]
+                    if op not in ("ref", "aref") or i in seen: continue
+                    seen.add(i); todo += args
+                    if v in self.by_variable: s = self.shape(v); out.add(v); todo.append(self.definition(v, low[0], w) if low else self.definition(v, 0, s.width * s.words()))
+        finally: self.fine = fine
+        return out
+
     def check_loops(self):
         """Verilator goes around a loop of logic more than once, and on the way its wires have passing values: something else that keeps its value, or a signal that starts
-        processes, could catch one, and which one depends on the options of Verilator"""
+        processes, could catch one, and which one depends on the options of Verilator. For Verilator it is a loop also when only the variables go around, and not their bits"""
         g = self.g; states = lambda x: {g.nodes[i][3][0] for i in g.support(x) if g.nodes[i][0] == "state"}   # noqa: E731
-        for v in self.latches if self.looped else ():
-            s = self.shape(v); found = states(self.free.resolve(g.make("ref", s.width * s.words(), (), (v, 0)))) & self.looped - {v}
+        wired = [x for x in self.senses.values() if any(g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] in self.by_variable for i in g.support(x.node))]
+        cuts = {v for v in self.by_variable if self.names[v] in self.schedule().cuts} if wired or self.latches else ()
+        if not cuts: return
+        for v in sorted(self.latches, key=self.names.get):
+            s = self.shape(v); x = g.make("ref", s.width * s.words(), (), (v, 0)); found = states(self.free.resolve(x)) & self.looped - {v}
             if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or into a latch")
-        for x in self.senses.values():
-            found = states(x.free) & self.looped
+            x = self.definition(v, 0, s.width * s.words()); own = {i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v}
+            found = self.cone(x if v in self.looped else self.reached(x, own, {})) & cuts - {v}   # of a latch only what closes it: while it is open the last value is the one that stays
+            if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or closes a latch")
+        for x in wired:
+            found = self.cone(x.node) & cuts
             if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that starts a process")
 
     def settle(self, m, was, still=()):
@@ -689,7 +707,7 @@ class Netlist:
         for s in self.senses.values(): self.study(s)
         idle = set(self.clocks).difference(*(s.clocks for s in self.senses.values()))
         if idle: self.clocks = {n: x for n, x in self.clocks.items() if n not in idle}; return self.translate()   # no process starts on them: they are inputs like the others
-        self.check_loops(); self.find_early()
+        self.find_early()
         self.first_evaluation(); self.find_levels()
         clocks = sorted(set().union(*(s.clocks for s in self.senses.values())))
         self.nexts, self.memory_writes, self.helpers, self.period, self.edge_helpers = {}, [], {}, {}, []
@@ -703,7 +721,7 @@ class Netlist:
         while self.read_latches - self.checked: self.check_latch(min(self.read_latches - self.checked))
         for v, others in self.cycles:   # Verilator keeps the old value of the wire where it cuts the loop: the others follow it
             if {self.names[x] for x in (v, *others)} & self.schedule().cuts != {self.names[v]}: raise Stop(f"{self.names[v]}: a loop of logic through a latch, that Verilator cuts somewhere else")
-        return self.emit()
+        f = self.emit(); self.check_loops(); return f
 
     def follows_level(self):
         """an output depends on the level of the clock and on something else (the clock of an SPI bus: `sclk = clk & busy`): its value is wanted in both halves of the period"""

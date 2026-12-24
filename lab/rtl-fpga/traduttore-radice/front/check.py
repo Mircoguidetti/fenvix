@@ -26,7 +26,7 @@ CACHE = os.environ.get("FRONT_CACHE", os.path.join(tempfile.gettempdir(), "front
 TICKS = 150
 LARGE = 1 << 18      # words of memory
 RUNS = [(3, False, False), (5, True, False), (7, True, True)]   # seed, random states, through abbassa.py
-MEMORY = 6 << 30     # bytes that the process of a circuit may use
+MEMORY = 3 << 30     # bytes that the process of a circuit may use: four of them stay within 16 GB
 
 
 def clocks(text):
@@ -112,17 +112,28 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
 FORK = threading.Lock()   # a child must not get the open pipes of the others: the one that waits for them would see them close too late
 
 
+ALONE = threading.Lock()
+
+
 def apart(limit, *args, **named):
-    """judge in a process of its own: the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory. (outcome, details, seconds)"""
+    """judge in a process of its own: (outcome, details, seconds). A circuit that needs more time or memory gets four times the time and twice the memory, one at a time"""
+    start = time.time(); outcome, details = once(limit, MEMORY, *args, **named)
+    if outcome == "slow" or outcome == "no reference" and details == tree.DIES:
+        with ALONE: outcome, details = once(4 * limit, 2 * MEMORY, *args, **named)
+    return outcome, details, round(time.time() - start, 1)
+
+
+def once(limit, memory, *args, **named):
+    """the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory"""
     start = time.time()
     with FORK:
         read, write = os.pipe(); child = os.fork()
         if child: os.close(write)
     if not child:
         try:
-            os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY)); quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
+            os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (memory, memory)); quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
             try: r = judge(*args, **named)
-            except MemoryError: r = "slow", f"more than {MEMORY >> 30} GB of memory"
+            except MemoryError: r = "slow", f"more than {memory >> 30} GB of memory"
             except Exception as e: r = "broken", repr(e)[:200] + " " + " < ".join(f"{f.name}:{f.lineno}" for f in reversed(traceback.extract_tb(e.__traceback__)[-3:]))
             with open(write, "w") as h: json.dump(r, h)
         finally: os._exit(0)
@@ -134,7 +145,7 @@ def apart(limit, *args, **named):
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
     status = os.waitpid(child, 0)[1]; text = b"".join(parts)
     outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
-    return outcome, details.replace("\n", " "), round(time.time() - start, 1)
+    return outcome, details.replace("\n", " ")
 
 
 WORDS = {"same": "|", "partial": "|", "different": "|", "two answers": "VERILATOR HA DUE RISPOSTE:", "stop": "FERMATO:", "no reference": "SENZA RIFERIMENTO:"}

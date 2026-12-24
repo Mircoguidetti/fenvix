@@ -55,14 +55,14 @@ class State:
 
 
 class Runner:
-    def __init__(self, tree, graph, divisions, junk=False):
+    def __init__(self, tree, graph, junk=False):
         """junk: the bits that have no value of their own in the C++ of Verilator become leaves, so that the bench can tell which results depend on them. They are:
         - bits read past the end of a vector at a position that changes (x for the standard, 0 here; Verilator reads what lies beyond, or shifts by more than the C++ allows);
         - a value of 32 bits shifted left by 32 or more for a wider result (undefined in C++, 0 here);
         - `~(a != b) >> n` and `-(a != b) < c` on 32 bits, where Verilator 5.054 is wrong: in its C++ such a value is an `int`, and when it is negative ones come in from
           the left and it is less than zero (the standard wants a number without sign, as here)"""
         self.junk = junk
-        self.tree, self.g, self.exits, self.steps, self.divisions = tree, graph, {}, 0, divisions   # divisions: node -> places in the source
+        self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.kinds = {}       # variable -> set of "=" and "<="
         self.reads = set()    # variables that were read before being written here
@@ -156,9 +156,7 @@ class Runner:
             a, b, w = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st), self.width(n)
             self.check(n, w, a, b)
             if t not in ("DIV", "DIVS"): return g.op(SAME_WIDTH[t], w, [a, b])
-            r = (g.make if g.value(a) == g.value(b) == 0 else g.op)(SAME_WIDTH[t], w, [a, b])   # Verilator may make 1 of 0 / 0: Netlist.division decides
-            if g.nodes[r][0] in ("divu", "divs"): self.divisions.setdefault(r, set()).add(n["loc"])
-            return r
+            return (g.make if g.value(a) == g.value(b) == 0 else g.op)(SAME_WIDTH[t], w, [a, b], (n["loc"],))   # with its place: Verilator may make 1 of 0 / 0, Netlist.division decides
         if t in COMPARE:
             a, b = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st)
             if g.width(a) != g.width(b): raise Stop(f"{place(n)}: {t} between {g.width(a)} and {g.width(b)} bits")

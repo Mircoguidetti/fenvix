@@ -3317,3 +3317,12 @@ order/sp1.sv	sp1				same
 order/big_order_14_37.sv	big_order_14_37				stop
 order/big_order_14_58.sv	big_order_14_58				stop
 order/big_clocks_20_7.sv	big_clocks_20_7				same
+chain/tristate_reset.sv	tristate_reset				same
+chain/tristate_half.sv	tristate_half				same
+chain/case_7100010.sv	case_7100010				same
+order/vector_into_loop.sv	vector_into_loop				stop
+order/loop_closes_latch.sv	loop_closes_latch				stop
+order/memory_pieces_half_new.sv	memory_pieces_half_new				stop
+expressions/divide_merged.sv	divide_merged				stop
+order/index_shared.sv	index_shared				partial
+order/vector_reset.sv	vector_reset				stop
