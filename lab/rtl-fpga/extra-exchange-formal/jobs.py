@@ -63,7 +63,11 @@ fault("tap-time-prove", "stuck-r", T, "end else if (write_ends && ahead != 2'd0)
 X, P = "scambio-pcim/rtl/", "extra-exchange-formal/props/"
 IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ind.sv"], read="read_slang --threads 1 --top send_ind", mode="prove")
 job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=26, engine=BMC)
-job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla")
+job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla",
+    uses={"i_far_e": ["i_link_g", "i_in_g", "cf_p.i_link_f", "cf_p.i_in_f", "i_front"], "i_far_z": ["i_far_e", "i_link_e", "i_in_e", "cm_p.i_link_m", "cm_p.i_in_m"],
+          "i_far_l": ["i_far_z", "i_link_z1", "i_link_z2", "i_link_z3", "i_in_z1", "i_in_z2", "i_in_z3"]},
+    near={"cl_p.i_in_l": ([r"i_far_l", r"cl_p\[#\]\.i_(in|link)_l", r"i_full", "i_g"], [])})
+
 
 def recv_cases(nid):                         # some properties go case by case over the first read of the queue, or over the read that carries the line followed
     return {"id.i_first": ("case_q1", range(nid)), **{x: ("tr[#].case_ti", range(nid)) for x in ("tr.far.i_far", "tr.i_buf", "tr.i_q4", "tr.i_q5", "tr.i_q6", "tr.i_q7")}}

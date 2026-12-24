@@ -369,7 +369,6 @@ module send_ind (
   always_comb if (started && self_v) a_self_d: assert ({self_lot, self_run, self_k, self_line, self_last, self_d, 8'd0} == x_l);
 
   // ---------------------------------------------------------------- lines waiting, record by record. R: lines read from the buffer; w0: end of the last whole lot
-  localparam int WS = BB + 6;
   logic [BB:0] R, lo;                          // since the turn-on: lines read from the buffer, lines on the bus
   wire w_data = m_wvalid && !F[0].bell && !(F[0].first && beat == 0), s_data = dut.s_v && !dut.s_bell && !dut.s_first;
   always_ff @(posedge clk) begin
@@ -394,25 +393,74 @@ module send_ind (
   end
   wire [8:0] n_z1 = dut.z1_v ? dut.z1_m[BB +: 9] - 9'd1 : 9'd0, n_z2 = dut.z2_v ? dut.z2_m[BB +: 9] - 9'd1 : 9'd0, n_z3 = dut.z3_v ? dut.z3_m[BB +: 9] - 9'd1 : 9'd0;
   wire [8:0] n_y1 = dut.y1_end ? 9'(dut.y1_l[BB +: 8]) : 9'd0, n_y2 = dut.y2_end ? 9'(dut.y2_l[BB +: 8]) : 9'd0, n_y3 = dut.y3_end ? 9'(dut.y3_l[BB +: 8]) : 9'd0;
-  logic [WS-1:0] sum_f, sum_m, sum_l;
-  always_comb begin
-    sum_f = '0; for (int i = 0; i < 8; i++) sum_f = sum_f + WS'(n_f[i]);
-    sum_m = '0; for (int i = 0; i < 4; i++) sum_m = sum_m + WS'(n_m[i]);
-    sum_l = '0; for (int i = 0; i < 64; i++) sum_l = sum_l + WS'(n_l[i]);
-  end
-  wire [WS-1:0] upto_m = WS'(n_g) + sum_f + WS'(n_e) + sum_m;
-  wire [WS-1:0] upto_l = upto_m + WS'(n_z3) + WS'(n_z2) + WS'(n_z1) + sum_l;
   wire [BB:0] left_all = dut.w0 - R;
+  // What waits, from the oldest to the newest: g, the 8 of ff, e, the 4 of mf, z3, z2, z1, the 64 of lf, y3, y2, y1. No sum over them (the solvers do not get
+  // through 80 terms): every item carries the place of its first line, and three local facts say the same thing.
+  //   front:  the oldest item starts at R;      link: an item ends where the next one starts (the last one at w0);      inside: it lies between R and w0
+  // `p_x`: where the first line not older than the stage x is. Places are modulo the buffer; `inside` says that nothing goes round.
+  localparam logic [BB:0] MOST = (BB+1)'((1 << BB) - 2);
+  wire [BB-1:0] p_y1 = n_y1 != 0 ? dut.y1_l[BB-1:0] : dut.w0[BB-1:0], p_y2 = n_y2 != 0 ? dut.y2_l[BB-1:0] : p_y1, p_y3 = n_y3 != 0 ? dut.y3_l[BB-1:0] : p_y2;
+  wire [BB-1:0] p_l = lots != 0 ? dut.lf[dut.dr[5:0]][32 +: BB] : p_y3;
+  wire [BB-1:0] p_z1 = n_z1 != 0 ? dut.z1_m[BB-1:0] : p_l, p_z2 = n_z2 != 0 ? dut.z2_m[BB-1:0] : p_z1, p_z3 = n_z3 != 0 ? dut.z3_m[BB-1:0] : p_z2;
+  wire [BB-1:0] s_m [0:3], p_m [0:4], s_f [0:7], p_f [0:8];
+  assign p_m[4] = p_z3;
+  for (genvar i = 0; i < 4; i++) begin : pm
+    wire [1:0] a = dut.mr[1:0] + 2'(i);
+    assign s_m[i] = dut.mf[a][BB-1:0], p_m[i] = n_m[i] != 0 ? s_m[i] : p_m[i+1];
+  end
+  wire [BB-1:0] p_e = n_e != 0 ? dut.e_w : p_m[0];
+  assign p_f[8] = p_e;
+  for (genvar i = 0; i < 8; i++) begin : pf
+    wire [2:0] a = dut.fr[2:0] + 3'(i);
+    assign s_f[i] = dut.ff[a][FC +: BB], p_f[i] = n_f[i] != 0 ? s_f[i] : p_f[i+1];
+  end
+  wire [BB-1:0] p_g = n_g != 0 ? dut.g_w : p_f[0];
+  logic [8:0] f_later;                         // some lines of ff after this place: they stay in order also when the machine is turned off
+  always_comb begin f_later[8] = 1'b0; for (int i = 7; i >= 0; i--) f_later[i] = f_later[i+1] || n_f[i] != 0; end
+  function automatic logic link(input logic [BB-1:0] a, input logic [8:0] n, input logic [BB-1:0] next); link = n == 0 || a + BB'(n) == next; endfunction
+  function automatic logic inside_(input logic [BB-1:0] a, input logic [8:0] n, input logic [BB:0] room);
+    logic [BB-1:0] o; o = a - R[BB-1:0]; inside_ = n == 0 || (BB+1)'(o) + (BB+1)'(n) <= room; endfunction
+  wire [BB:0] room = norm ? left_all : MOST;
+  function automatic logic far(input logic [BB-1:0] a); logic [BB-1:0] o; o = a - R[BB-1:0]; far = 9'(o) >= n_g; endfunction
   always_comb if (started) begin
     i_R: assert (R == lo + (BB+1)'(w_data) + (BB+1)'(s_data));
     if (norm) begin
       i_r: assert (dut.r == R);
-      i_total: assert (WS'(left_all) == upto_l + WS'(n_y3) + WS'(n_y2) + WS'(n_y1));
+      i_front: assert (p_g == R[BB-1:0]);
+      i_link_y1: assert (link(dut.y1_l[BB-1:0], n_y1, dut.w0[BB-1:0])); i_in_y1: assert (inside_(dut.y1_l[BB-1:0], n_y1, left_all));
+      i_link_y2: assert (link(dut.y2_l[BB-1:0], n_y2, p_y1)); i_in_y2: assert (inside_(dut.y2_l[BB-1:0], n_y2, left_all));
+      i_link_y3: assert (link(dut.y3_l[BB-1:0], n_y3, p_y2)); i_in_y3: assert (inside_(dut.y3_l[BB-1:0], n_y3, left_all));
+      i_link_z1: assert (link(dut.z1_m[BB-1:0], n_z1, p_l)); i_in_z1: assert (inside_(dut.z1_m[BB-1:0], n_z1, left_all));
+      i_link_z2: assert (link(dut.z2_m[BB-1:0], n_z2, p_z1)); i_in_z2: assert (inside_(dut.z2_m[BB-1:0], n_z2, left_all));
+      i_link_z3: assert (link(dut.z3_m[BB-1:0], n_z3, p_z2)); i_in_z3: assert (inside_(dut.z3_m[BB-1:0], n_z3, left_all));
+      i_link_e: assert (link(dut.e_w, n_e, p_m[0])); i_in_e: assert (inside_(dut.e_w, n_e, left_all));
       i_wpos: assert (dut.w - dut.w0 == (dut.midway && !dut.discard && dut.l_a != {5'd0, me} ? (BB+1)'(dut.l_line) : '0));     // a lot for myself takes no place
       i_fullw: assert (dut.w - R <= (BB+1)'(1 << BB));
       i_full: assert ((!dut.tx_pronto || dut.w - R <= (BB+1)'((1 << BB) - 4)) && dut.w - R + (BB+1)'(dut.i_v) <= (BB+1)'((1 << BB) - 2) && left_all <= dut.w - R);
     end
     if (!p_on && p_quiet) i_zero2: assert (R == 0 && lo == 0);
+    if (n_g != 0 || f_later[0]) i_front_f: assert (p_g == R[BB-1:0]);
+    if (norm || f_later[0]) i_link_g: assert (link(dut.g_w, n_g, p_f[0]));
+    i_in_g: assert (inside_(dut.g_w, n_g, room));
+    // stepping stones: what comes after the stages g..f, e..m, z is not at the front while g has lines (they follow from link and inside, in the same state)
+    if (norm && n_g != 0) begin i_far_e: assert (far(p_e)); i_far_z: assert (far(p_z3)); i_far_l: assert (far(p_l)); end
+  end
+  for (genvar i = 0; i < 4; i++) begin : cm_p
+    always_comb if (started && norm) begin i_link_m: assert (link(s_m[i], n_m[i], p_m[i+1])); i_in_m: assert (inside_(s_m[i], n_m[i], left_all)); end
+  end
+  for (genvar i = 0; i < 8; i++) begin : cf_p
+    always_comb if (started) begin
+      if (norm || f_later[i+1]) i_link_f: assert (link(s_f[i], n_f[i], p_f[i+1]));
+      i_in_f: assert (inside_(s_f[i], n_f[i], room));
+    end
+  end
+  for (genvar i = 0; i < 64; i++) begin : cl_p
+    wire [5:0] a = 6'(i) - dut.dr[5:0];
+    wire [BB-1:0] st = dut.lf[i][32 +: BB];
+    always_comb if (started && norm) begin
+      i_link_l: assert (link(st, n_l[i], 7'(a) + 7'd1 == lots ? p_y3 : dut.lf[(i + 1) % 64][32 +: BB]));
+      i_in_l: assert (inside_(st, n_l[i], left_all));
+    end
   end
 
   // ================================================================ group 5: one line, or one credit, followed from the machine to the bus
@@ -471,28 +519,12 @@ module send_ind (
     hok = hok0(h) && h[191:160] == ~(crc_line({h[511:192], 32'd0, h[159:0]}) ^ dut.crc_advance(t_s)); endfunction
   function automatic logic m_ok(input logic [BM-1:0] m); m_ok = m[BB+33 +: 4] == t_p && m[BB +: 9] == 9'(tn) + 9'd1 && (kind || m[BB-1:0] == ts[BB-1:0]); endfunction
   // the first burst of the message among those whose data have not started or are being read
-  logic any; logic [8:0] U; logic [WS-1:0] prior_f, prior_m, prior_l;
+  logic any; logic [8:0] U;
   always_comb begin
     any = 1'b0; U = loc == E ? n_e : on_bus ? 9'd0 : 9'(tn);
     for (int i = 7; i >= 0; i--) if (t_f[i] == 2'd1) begin any = 1'b1; U = n_f[i] + F[x_f + 5'(i)].rest; end
     if (dut.g_v && F[x_g].tag == 2'd1) begin any = 1'b1; U = n_g + F[x_g].rest; end
-    prior_f = dut.g_v && F[x_g].tag != 0 ? '0 : WS'(n_g);
-    for (int i = 0; i < 8; i++) if (t_f[i] == 2'd0) prior_f = prior_f + WS'(n_f[i]);
-    prior_m = '0; for (int i = 0; i < 4; i++) if (2'(i) < tm - dut.mr[1:0]) prior_m = prior_m + WS'(n_m[i]);
-    prior_l = '0; for (int i = 0; i < 64; i++) if (6'(i) - dut.dr[5:0] < tl - dut.dr[5:0]) prior_l = prior_l + WS'(n_l[i]);
   end
-  logic [WS-1:0] prior;
-  always_comb case (loc)
-    Y1: prior = upto_l + WS'(n_y3) + WS'(n_y2);
-    Y2: prior = upto_l + WS'(n_y3);
-    Y3: prior = upto_l;
-    LF: prior = upto_m + WS'(n_z3) + WS'(n_z2) + WS'(n_z1) + prior_l;
-    Z1: prior = upto_m + WS'(n_z3) + WS'(n_z2);
-    Z2: prior = upto_m + WS'(n_z3);
-    Z3: prior = upto_m;
-    MF: prior = WS'(n_g) + sum_f + WS'(n_e) + prior_m;
-    default: prior = prior_f;
-  endcase
   wire whole = tracked && kl && loc != CUR;    // the line belongs to a finished lot
   wire [BB:0] ta = ts + (BB+1)'(t_i), te = ts + (BB+1)'(tn);
   wire wd1 = w_data && F[0].tag == 2'd1, sd1 = s_data && F[x_s].tag == 2'd1;
@@ -529,8 +561,8 @@ module send_ind (
     if (dut.midway && !dut.discard && dut.l_a != {5'd0, me}) i_fv: assert (fv1);
     if (dut.i_v) i_selfa: assert (dut.i_self == (dut.i_a == {5'd0, me}));
     if (whole && (norm || any)) begin
-      i_where: assert (WS'((BB+1)'(te - R)) == prior + WS'(U));
-      if (on_bus) i_mrc: assert (mr_c + U == 9'(tn) && (mr_c == 0 || prior == 0));
+      i_where: assert (mr_c != 0 ? te - R == (BB+1)'(U) : te - R >= (BB+1)'(tn) && te - R <= MOST);     // its lines are the next to be read, once the first was
+      if (on_bus) i_mrc: assert (mr_c + U == 9'(tn));
     end
     if (whole && norm) i_before: assert ((BB+1)'(te - R) <= left_all);
     if (kl && tracked && (loc == CUR || mr_c <= 9'(t_i))) i_td: assert (dut.buf_m[ta[BB-1:0]] == td);
