@@ -21,10 +21,10 @@ module st_packed_array(input clk, input [1:0] w, r, input [7:0] d, output logic 
 endmodule
 //@ st_pattern - clk=2
 module st_pattern(input clk, input [3:0] a, input c, output logic [10:0] o, p, output logic [10:0] r);
-  typedef struct packed { logic [3:0] x; logic signed [3:0] y; logic [2:0] z; } t;
-  t s; localparam t K = '{x: 4'd9, default: '1};
-  always_comb begin s = c ? '{x: a, y: -a, z: 3'(a)} : '{default: '0}; o = s; p = K; p[1:0] = a[1:0]; end
-  always_ff @(posedge clk) r <= '{y: s.y >>> 1, x: s.x, z: s.y < 0 ? 3'd1 : 3'd2};
+  typedef struct packed { logic [3:0] fx; logic signed [3:0] fy; logic [2:0] fz; } t;
+  t s; localparam t K = '{fx: 4'd9, default: '1};
+  always_comb begin if (c) s = '{fx: a, fy: -a, fz: 3'(a)}; else s = '{default: '0}; o = s; p = K; p[1:0] = a[1:0]; end
+  always_ff @(posedge clk) r <= '{fy: s.fy >>> 1, fx: s.fx, fz: s.fy < 0 ? 3'd1 : 3'd2};
 endmodule
 //@ st_unpacked - clk=2
 module st_unpacked(input clk, input [7:0] d, input c, output [7:0] o);

@@ -1,6 +1,7 @@
 """Runs the circuits of this folder through front/check.py and keeps the score of every topic.
 
-  python3 -I run.py [-j PROCESSES] [-w] [TOPIC or TOPIC/CASE]...      all the topics if none is given; -w writes results.tsv
+  python3 -I run.py [-j PROCESSES] [-w] [-Os] [TOPIC or TOPIC/CASE]...      all the topics if none is given; -w writes results.tsv
+-Os compiles the C++ of Verilator as a customer does (results-Os.tsv), where front/check.py uses -O0
 A topic is a file cases/TOPIC.sv with many small circuits. Each one starts with a line
   //@ TOP RESET CLOCK          the last three arguments of check.py, for instance: //@ mul_signed - clk=2
 and goes on up to the next one. Every circuit is given to check.py in a file of its own, OUT/TOPIC/TOP.sv (OUT: $HUNT_OUT or /tmp/translator-hunt)."""
@@ -9,6 +10,7 @@ import glob
 import hashlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -20,6 +22,22 @@ LIMIT = 300   # seconds
 OUTCOMES = [("unwarned", r"DUE RISPOSTE SENZA AVVISO:"), ("two answers", r"VERILATOR HA DUE RISPOSTE:"), ("stopped", r"FERMATO:"), ("no reference", r"SENZA RIFERIMENTO:"),
             ("different", r"\| (\[[^\]]*\] )?DIFFERENZA"), ("partial", r"NOT COMPARED|compared only at"), ("equal", r"0 differenze")]
 SILENT = {"different", "unwarned"}
+
+
+def faster(level):
+    """a copy of the judge that compiles the C++ of Verilator with g++ `level` in place of -O0. A customer gets -Os, and there g++ may use that a sum of `int` never overflows"""
+    global FRONT
+    top = os.path.join(OUT, "judge" + level); shutil.rmtree(top, ignore_errors=True); old = os.path.normpath(os.path.join(FRONT, "..", ".."))   # a tree of links to the folders that front/ reads
+    for folder, copied in (("", "traduttore-radice"), ("traduttore-radice", "front")):
+        os.makedirs(os.path.join(top, folder))
+        for name in os.listdir(os.path.join(old, folder)):
+            if name != copied: os.symlink(os.path.join(old, folder, name), os.path.join(top, folder, name))
+    copy = os.path.join(top, "traduttore-radice", "front"); shutil.copytree(FRONT, copy, ignore=shutil.ignore_patterns("__pycache__"))
+    path = os.path.join(copy, "bench.py")
+    with open(path) as h: text = h.read()
+    if text.count('"-fcoroutines", "-O0"') != 1: raise SystemExit("bench.py has changed: where are its FLAGS?")
+    with open(path, "w") as h: h.write(text.replace('"-fcoroutines", "-O0"', f'"-fcoroutines", "{level}"'))
+    FRONT = copy
 
 
 def cases(wanted):
@@ -53,11 +71,12 @@ def judge(case):
 
 
 def main(a):
-    jobs, write, wanted = 4, False, []
+    jobs, write, level, wanted = 4, False, "", []
     while a:
         x = a.pop(0)
         if x == "-j": jobs = int(a.pop(0))
         elif x == "-w": write = True
+        elif x.startswith("-O"): level = x; faster(x)
         else: wanted.append(x)
     todo, done = cases(set(wanted)), []
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
@@ -69,7 +88,7 @@ def main(a):
     for t in [*topics, "all"]:
         rows = [r[5] for r in done if t in ("all", r[0])]; print("\t".join([t, str(len(rows)), *(str(rows.count(k)) for k in kinds)]))
     if write:
-        path = os.path.join(HERE, "results.tsv"); old = {}
+        path = os.path.join(HERE, f"results{level}.tsv"); old = {}
         if os.path.exists(path):
             with open(path) as h: old = {tuple(l.split("\t")[:2]): l for l in h.read().split("\n")[1:] if l}
         texts = {(t, p): mark(f) for t, p, _, _, f in cases(set())}   # a circuit that has changed after its verdict leaves the table

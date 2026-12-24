@@ -1,0 +1,54 @@
+"""Writes the tables of docs/rtl-fpga/extra-translator-hunt/RISULTATI.md, between its two marks, from results.tsv, results-Os.tsv and sweep.tsv:  python3 -I report.py"""
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOC = os.path.join(HERE, "..", "..", "..", "docs", "rtl-fpga", "extra-translator-hunt", "RISULTATI.md")
+COLUMNS = [("provati", None), ("uguali", ["equal"]), ("**diversi senza avviso**", ["unwarned", "different"]), ("due risposte, con avviso", ["two answers"]), ("fermati", ["stopped"]),
+           ("rifiutati da Verilator", ["no reference"]), ("uguali solo in parte", ["partial"]), ("prova non riuscita", ["slow", "broken"])]
+TOPICS = {"signs_widths": "segni e larghezze", "partial_assign": "assegnamenti parziali", "struct_union": "struct e union", "arrays": "array a più dimensioni", "functions_tasks": "funzioni e task",
+          "generate_params": "generate e parametri", "case_xz": "case con ? e z", "async_resets": "reset asincroni", "clocks": "più clock", "latches": "latch", "memories": "memorie",
+          "initial_values": "valori iniziali", "interfaces_packages": "interfacce e package", "side_effects": "funzioni con effetti, ordine", "rare_forms": "forme rare (enum, primitive, porte)",
+          "late_rewrites": "riscritture tarde di Verilator", "int_types": "elementi di memoria: spostamenti e confronti", "int_wide": "elementi di memoria in vettori larghi",
+          "int_overflow": "elementi di memoria: prodotti e somme"}
+
+
+def rows(name):
+    with open(os.path.join(HERE, name)) as h: head, *lines = [l.rstrip("\n").split("\t") for l in h]
+    return [dict(zip(head, l)) for l in lines]
+
+
+def table(first, lines):
+    out = ["| " + " | ".join([first, *(c for c, _ in COLUMNS)]) + " |", "|---" * (len(COLUMNS) + 1) + "|"]
+    for name, count in lines: out.append("| " + " | ".join([name, *(str(sum(count.values()) if kinds is None else sum(count.get(k, 0) for k in kinds)) for _, kinds in COLUMNS)]) + " |")
+    return "\n".join(out)
+
+
+def tally(items):
+    count = {}
+    for k, n in items: count[k] = count.get(k, 0) + n
+    return count
+
+
+def topics(name):
+    done = rows(name); order = list(TOPICS) + sorted({r["topic"] for r in done} - set(TOPICS))
+    lines = [(TOPICS.get(t, t), tally((r["outcome"], 1) for r in done if r["topic"] == t)) for t in order]
+    return table("argomento", [l for l in lines if l[1]] + [("**totale**", tally((r["outcome"], 1) for r in done))])
+
+
+def sweep(name):
+    done = rows(name); kinds = [k for k in done[0] if k not in ("carrier", "width")]; widths = sorted({int(r["width"]) for r in done})
+    lines = [(f"{w} bit", tally((k, int(r[k])) for r in done if int(r["width"]) == w for k in kinds)) for w in widths]
+    return table("larghezza", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))])
+
+
+def main():
+    parts = ["### Con il giudice normale (`results.tsv`)", topics("results.tsv"), "### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)", topics("results-Os.tsv")]
+    if os.path.exists(os.path.join(HERE, "sweep.tsv")): parts += ["### Prova sistematica, coppie \"come si fa un valore, come si usa\" (`sweep.tsv`)", sweep("sweep.tsv")]
+    with open(DOC) as h: text = h.read()
+    new, n = re.subn(r"(<!-- tables -->\n).*?(\n<!-- end -->)", lambda m: m[1] + "\n\n".join(parts) + m[2], text, flags=re.S)
+    if n != 1: raise SystemExit("RISULTATI.md must have one <!-- tables --> and one <!-- end -->")
+    with open(DOC, "w") as h: h.write(new)
+
+
+if __name__ == "__main__": main()

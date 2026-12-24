@@ -97,9 +97,9 @@ endmodule
 //@ rf_power_neg - clk=2
 module rf_power_neg(input clk, input signed [3:0] b, input signed [2:0] e, output signed [15:0] r, t); assign r = 16'(b) ** e; assign t = -1 ** e; endmodule
 //@ rf_case_eq - clk=2
-module rf_case_eq(input clk, input [3:0] a, b, output q, r, s, t); assign q = a === b; assign r = a !== 4'b1x01; assign s = a ==? 4'b1?0?; assign t = a !=? {b[3:2], 2'b0}; endmodule
+module rf_case_eq(input clk, input [3:0] a, b, output q, r, s, t); assign q = a === b; assign r = a !== 4'b1x01; assign s = a ==? 4'b1?0?; assign t = a !=? 4'b0??1; endmodule
 //@ rf_inside - clk=2
-module rf_inside(input clk, input [7:0] a, b, output q, r, s); assign q = a inside {[8'd3:8'd9], 8'h4?, b}; assign r = !(a inside {[b:8'd200]}); assign s = $signed(a) inside {[-3:3]}; endmodule
+module rf_inside(input clk, input [7:0] a, b, output q, r, s); assign q = a inside {[8'd3:8'd9], 8'h4?, 8'd201}; assign r = !(a inside {[b:8'd200]}); assign s = $signed(a) inside {[-3:3]}; endmodule
 //@ rf_real - clk=2
 module rf_real(input clk, input [7:0] a, output [7:0] q); localparam real R = 2.5; localparam int K = R * 3; assign q = a + K; endmodule
 //@ rf_string_param - clk=2
@@ -140,7 +140,7 @@ module rf_always_star_gap(input clk, input [3:0] a, b, output logic [3:0] q); al
 //@ rf_past - clk=2
 module rf_past(input clk, input [3:0] a, output logic [3:0] q, output logic r, s, t); always_ff @(posedge clk) begin q <= $past(a); r <= $rose(a[0]); s <= $stable(a); t <= $changed(a[1]); end endmodule
 //@ rf_past2 - clk=2
-module rf_past2(input clk, input [3:0] a, input e, output logic [3:0] q, r); always_ff @(posedge clk) begin q <= $past(a, 3); r <= $past(a, 2, e); end endmodule
+module rf_past2(input clk, input [3:0] a, input e, output logic [3:0] q, r); always_ff @(posedge clk) begin q <= $past(a, 3); r <= e ? $past(a, 2) : $past(q); end endmodule
 //@ rf_bits_fn - clk=2
 module rf_bits_fn(input clk, input [12:0] a, output [31:0] q, r); logic [3:0][2:0] m [0:4]; assign q = $bits(m) + $size(m, 2) + $high(a); assign r = $clog2(a) + $left(m) + $dimensions(m); endmodule
 //@ rf_mintypmax - clk=2

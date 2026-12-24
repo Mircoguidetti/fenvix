@@ -13,7 +13,7 @@ module r_partial(input clk, rst, input [3:0] d, output logic [3:0] q, r); always
 //@ r_gen rst_n clk=2
 module r_gen(input clk, rst_n, input [3:0] d, output logic [3:0] q, output logic s); logic a; always_ff @(posedge clk or negedge rst_n) if (!rst_n) {s, a} <= 0; else {s, a} <= {a, 1'b1}; always_ff @(posedge clk or negedge s) if (!s) q <= 4'h3; else q <= q + d; endmodule
 //@ r_gated rst_n clk=2
-module r_gated(input clk, rst_n, input soft, input [3:0] d, output logic [3:0] q); wire r = rst_n & ~soft; always_ff @(posedge clk or negedge r) if (!r) q <= 4'h3; else q <= q + d; endmodule
+module r_gated(input clk, rst_n, input quiet, input [3:0] d, output logic [3:0] q); wire r = rst_n & ~quiet; always_ff @(posedge clk or negedge r) if (!r) q <= 4'h3; else q <= q + d; endmodule
 //@ r_selfclear - clk=2
 module r_selfclear(input clk, input [3:0] d, output logic [3:0] q); wire c = q == 4'd11; always_ff @(posedge clk or posedge c) if (c) q <= 0; else q <= q + d; endmodule
 //@ r_sync_async_mix rst_n clk=2

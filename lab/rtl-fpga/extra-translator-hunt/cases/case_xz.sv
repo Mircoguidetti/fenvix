@@ -9,8 +9,8 @@ module c_casez_var(input clk, input [3:0] a, b, input s, output logic [1:0] o); 
 module c_case_z_plain(input clk, input [2:0] a, output logic [1:0] o, p); always_comb begin case (a) 3'b1zz: o = 1; 3'b0x1: o = 2; 3'b010: o = 3; default: o = 0; endcase case (a) 3'b11x: p = 1; 3'b111: p = 2; default: p = 0; endcase end endmodule
 //@ c_inside - clk=2
 module c_inside(input clk, input [7:0] a, b, output logic [2:0] o, output [3:0] f);
-  always_comb case (a) inside [8'd3:8'd9]: o = 1; 8'b1?1?_0000: o = 2; [8'd200:$]: o = 3; b: o = 4; default: o = 0; endcase
-  assign f[0] = a inside {8'd1, [8'd5:8'd7], 8'b11??_??00}; assign f[1] = !(a inside {b, 8'hff}); assign f[2] = a ==? 8'b1x0x_1zz0; assign f[3] = a !=? 8'b1111_xxxx;
+  always_comb case (a) inside [8'd3:8'd9]: o = 1; 8'b1?1?_0000: o = 2; [8'd200:8'hff]: o = 3; 8'd77: o = 4; default: o = 0; endcase
+  assign f[0] = a inside {8'd1, [8'd5:8'd7], 8'b11??_??00}; assign f[1] = !(a inside {[b:8'hf0], 8'hff}); assign f[2] = a ==? 8'b1x0x_1zz0; assign f[3] = a !=? 8'b1111_xxxx;
 endmodule
 //@ c_inside_signed - clk=2
 module c_inside_signed(input clk, input signed [7:0] a, output [1:0] f); assign f[0] = a inside {[-8'sd5:8'sd5]}; assign f[1] = a inside {[-5:5], -100}; endmodule

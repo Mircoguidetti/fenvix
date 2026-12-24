@@ -1,0 +1,21 @@
+carrier	width	unwarned	two answers	stopped	no reference	different	partial	equal	slow	broken
+comb_local	32	12	0	0	0	0	0	1428	0	0
+comb_local	64	0	0	0	0	0	0	1440	0	0
+edge_local	32	0	0	0	0	0	0	1440	0	0
+edge_local	64	0	0	0	0	0	0	1440	0	0
+edge_module	32	0	0	0	0	0	0	1440	0	0
+edge_module	64	0	0	0	0	0	0	1440	0	0
+element	32	12	0	0	0	0	0	1428	0	0
+element	64	0	0	0	0	0	0	1440	0	0
+field	32	12	0	0	0	0	0	1428	0	0
+field	64	0	0	0	0	0	0	1440	0	0
+function	32	12	0	0	0	0	0	1428	0	0
+function	64	0	0	0	0	0	0	1440	0	0
+function_edge	32	0	0	0	0	0	0	1440	0	0
+function_edge	64	0	0	0	0	0	0	1440	0	0
+port	32	12	0	0	0	0	0	1428	0	0
+port	64	0	0	0	0	0	0	1440	0	0
+register	32	0	0	0	0	0	0	1440	0	0
+register	64	0	0	0	0	0	0	1440	0	0
+wire	32	12	0	0	0	0	0	1428	0	0
+wire	64	0	0	0	0	0	0	1440	0	0

@@ -21,13 +21,13 @@ module f_noinline(input clk, input [7:0] a, b, output logic [7:0] o, output [8:0
 endmodule
 //@ f_noinline_side - clk=2
 module f_noinline_side(input clk, input [7:0] a, output logic [7:0] o, output logic [7:0] g);
-  function automatic [7:0] upd(input [7:0] x); /*verilator no_inline_task*/ g = g + x; return g ^ x; endfunction
-  always_ff @(posedge clk) begin o = upd(a); if (o[0]) o = upd(o) + upd(8'd1); end
+  task automatic upd(input [7:0] x, inout [7:0] s, output [7:0] y); /*verilator no_inline_task*/ s = s + x; y = s ^ x; endtask
+  always_ff @(posedge clk) begin automatic logic [7:0] u, v; upd(a, g, o); if (o[0]) begin upd(o, g, u); upd(8'd1, g, v); o = u + v; end end
 endmodule
 //@ f_noinline_static - clk=2
 module f_noinline_static(input clk, input [7:0] a, output logic [7:0] o);
-  function [7:0] upd(input [7:0] x); /*verilator no_inline_task*/ reg [7:0] t; begin if (x[0]) t = x; upd = t + 1; end endfunction
-  always_ff @(posedge clk) o <= upd(a);
+  function automatic [7:0] upd(input [7:0] x); /*verilator no_inline_task*/ reg [7:0] t; begin t = 3; if (x[0]) t = x; for (int i = 0; i < 3; i++) if (x[i]) t = t - {5'b0, x[2:0]}; upd = t + 1; end endfunction
+  always_ff @(posedge clk) o <= upd(a) ^ upd(o);
 endmodule
 //@ f_output_alias - clk=2
 module f_output_alias(input clk, input [7:0] a, output logic [7:0] x, y);
