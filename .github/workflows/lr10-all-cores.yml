@@ -1,5 +1,5 @@
 # lr10 with all 97 cores at work (docs/rtl-fpga/lr10-all-cores/PIANO.md): free standard machines, at most 6 together.
-# Starts only when this file or the trigger file changes. ci-trigger.txt says the stage: "size" (two machines) or "checks" (four).
+# Starts only when this file or the trigger file changes. ci-trigger.txt says the stage: "size" (four machines) or "checks" (four).
 # The chip Verilog has no license: every machine downloads it and builds everything by itself; only logs and fingerprints come out.
 name: lr10-all-cores
 on:
@@ -27,7 +27,7 @@ jobs:
       - id: read
         run: |
           case "$(head -1 lab/rtl-fpga/lr10-all-cores/ci-trigger.txt)" in
-            "stage: size") echo 'jobs=["size","states"]' >> "$GITHUB_OUTPUT";;
+            "stage: size") echo 'jobs=["size","states","3x3-checks","3x3-faults"]' >> "$GITHUB_OUTPUT";;
             "stage: checks") echo 'jobs=["speed-1","speed-2","speed-4","model"]' >> "$GITHUB_OUTPUT";;
             *) echo "unknown stage"; exit 1;;
           esac
@@ -78,6 +78,12 @@ jobs:
         run: |
           job=${{ matrix.job }}
           bash $A/speed.sh "${job#speed-}" $A/results/expected.txt
+      - name: the 3x3
+        if: startsWith(matrix.job, '3x3-')
+        run: |
+          job=${{ matrix.job }}
+          bash $A/build_3x3.sh
+          bash $A/all_3x3.sh "${job#3x3-}"
       - name: lr10 converted and compiled
         if: matrix.job == 'model' || matrix.job == 'states'
         run: bash $A/build_lr10.sh

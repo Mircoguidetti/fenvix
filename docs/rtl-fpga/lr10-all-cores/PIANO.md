@@ -52,8 +52,8 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 
 ## 4. Dove gira
 - **GitHub Actions** (regola 4 di Mirco), file nuovo `.github/workflows/lr10-all-cores.yml`, che parte solo quando cambiano lui o `ci-trigger.txt`: 3 macchine per la velocità, 1 per la prova 4, 1 per la prova 5. In tutto 5, il massimo è 6, e un lancio nuovo aspetta la fine di quello prima. Ogni macchina scarica il chip con tutta la storia di git (`fetch-depth: 0`, se no mancano i commit fissati) e si costruisce tutto da sola; escono solo log e impronte.
-- **Prima** la prova 1 su lr10, insieme alla prova 5 che non dipende dal programma. Dalla prova 1 escono giri, M, ciclo finale e impronte, che si scrivono in `expected.txt`; solo dopo partono le altre 4 macchine. La prova 4 confronta impronte a ogni 10.000 cicli dei 40 segnali invece delle tracce, perché le tracce non passano da una macchina all'altra. `ci-trigger.txt` dice quale dei due lanci è.
-- **Questo container:** 3x3 e guasti (prove 1, 3, 6).
+- **Prima** la prova 1 su lr10, insieme a quelle che non dipendono dalla sua misura: la prova 5 e, su due macchine, il 3x3 (prove 3 e 6). Dalla prova 1 escono giri, M, ciclo finale e impronte, che si scrivono in `expected.txt`; solo dopo partono le altre 4 macchine. La prova 4 confronta impronte a ogni 10.000 cicli dei 40 segnali invece delle tracce, perché le tracce non passano da una macchina all'altra. `ci-trigger.txt` dice quale dei due lanci è.
+- **Questo container:** le prime prove sul 3x3 e quelle degli script.
 - Il modello su lr10 può durare più di un'ora: tetto di 6 ore per macchina. Se non basta, i giri sono 2.
 
 ## 5. File
