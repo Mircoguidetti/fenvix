@@ -37,8 +37,8 @@ Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con
 sistemano da capo tutte insieme, dalla più grande in giù, e quando una non entra si cambiano le scelte fatte. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si prova quando
 nessun seme ci sta perché un core ha troppe istruzioni o troppi registri. Con più FPGA, se in una le memorie non stanno, prima si spostano fra le FPGA con quello che le legge (non con `--divisione`). Il programma può venire più lungo.
 Il rifiuto dice il motivo:
-- "le memorie non stanno": nessuna sistemazione esiste dentro quella FPGA, con quella divisione fra le FPGA. Con più FPGA può esisterne un'altra: si fanno due ricerche, ognuna cambia al più 1.000 scelte, e se non trova niente il compilatore lo scrive ("no partition found").
-  Con memorie che ci stanno di sicuro (`python memory_limits.py`, 300 casi a caso per riga, 2-8 FPGA, anche con gruppi di memorie che devono restare insieme): fino al 92 % delle parole l'ha trovata 300 volte su 300, al 94 % 298, al 97 % 292. Sono casi a caso, non una garanzia.
+- "le memorie non stanno": nessuna sistemazione esiste dentro quella FPGA, con quella divisione fra le FPGA. Con più FPGA può esisterne un'altra: si fanno quattro ricerche, ognuna cambia al più 1.000 scelte, e se non trova niente il compilatore lo scrive ("no partition found").
+  Con memorie che ci stanno di sicuro (`python memory_limits.py`, 300 casi a caso per riga, 2-8 FPGA, anche con gruppi di memorie che devono restare insieme): fino al 94 % delle parole l'ha trovata 300 volte su 300, al 97 % 294. Sono casi a caso, non una garanzia.
   Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o con `--divisione`;
 - "più di 32.768" parole in una memoria sola: non si compila. Una memoria sta tutta in un core, e nessuna opzione rimedia;
 - "none found in 100000 steps: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
