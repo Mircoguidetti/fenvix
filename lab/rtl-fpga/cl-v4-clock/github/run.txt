@@ -1,5 +1,5 @@
 # One machine for each line (.github/workflows/cl-v4-clock.yml). A push that changes this file starts them.
-# Run 1: everything.
+# Run 2: everything (run 1 was stopped before it began: a stricter bench, and two terms that did nothing taken out of the circuit).
 run_tests.py lint wires constraints bridge start same
 run_tests.py fifo crossing
 run_tests.py reset headers

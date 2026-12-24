@@ -1,0 +1,17 @@
+seen   a data bus that goes round the queue: outside the modules of the crossing: u_fnx.u_m.u_m4.u_consegna.cr_lotto (clk_core) -> u_exchange.exchange.cred_lotto (clk_main_a0), through logic
+seen   a control signal that goes straight to the other side: outside the modules of the crossing: u_crossing.g_queues.u_control.st (clk_main_a0) -> u_fnx.u_m.u_m4.u_raccolta.fr (clk_core), through logic
+seen   a reset that goes straight to the other side: outside the modules of the crossing: rst_n_qq (clk_main_a0) -> mem u_fnx.p_va_corsia (clk_core), through logic
+seen   logic between the two registers of a crossing: outside the modules of the crossing: u_crossing.g_queues.u_ask.u_r.clk_a_logic (clk_core) -> u_crossing.g_queues.u_ask.u_r.u_in.meta (clk_main_a0), through logic
+seen   several bits through one crossing: 6 bits through one fnxk_cross that is not a pointer: u_crossing.g_queues.u_control.u_in_reset
+seen   the exchange on the clock of the cores: outside the modules of the crossing: port ocl_cl_araddr (clk_main_a0) -> u_exchange.tap.m_araddr (clk_core), through logic
+seen   the bridge reads a port of the shell: outside the modules of the crossing: port rst_main_n (clk_main_a0) -> mem u_fnx.p_va_corsia (clk_core), through logic
+seen   no ASYNC_REG: u_crossing.g_queues.u_ask.u_r.u_in.settled without ASYNC_REG
+seen   two registers in place of three: u_crossing.g_queues.u_ask.u_r.u_in: fewer than three registers
+seen   the first register is used: the first register of u_crossing.g_queues.u_ask.u_r.u_in feeds something else than the second
+seen   `locked` used without a crossing: outside the modules of the crossing: mmcm LOCKED (none) -> u_crossing.g_queues.u_control.cnt (clk_main_a0), through logic
+seen   the MMCM on another clock: the input of the MMCM is not clk_hbm_ref
+seen   the MMCM without its feedback: the MMCM has no feedback
+seen   no BUFG: clk_core goes through 0 BUFG, not one
+seen   a clock made with logic: a clock that is neither clk_main_a0 nor clk_core: $1163.Y
+seen   a queue written with the wrong clock: outside the modules of the crossing: u_crossing.g_queues.u_control.in_reset (clk_core) -> u_crossing.g_queues.u_cr.u_w.from (clk_main_a0), through logic
+16 of 16 wires and registers put wrong on purpose are found

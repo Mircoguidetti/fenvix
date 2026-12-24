@@ -61,10 +61,10 @@ int main(int argc, char **argv) {
     int o_state = 0; Ask o_now{}; u32 o_answer = 0; bool o_aw = false, o_w = false;
     bool rst_core = false; int core_wait = 200; int flush_since = 0; bool flushing = false;
     // shell side state
-    int ps = 0; Cmd p_cmd{}; int p_beat = 0; bool p_dead_ok = false; int p_age = 0; bool aw_waits = false, ar_waits = false; u64 p_next = 0; int p_len = 0;
+    int ps = 0, p_waits = 0; bool p_given = false; Cmd p_cmd{}; int p_beat = 0; bool p_dead_ok = false; int p_age = 0; bool aw_waits = false, ar_waits = false; u64 p_next = 0; int p_len = 0;
     bool p_b_shown = false, p_r_shown = false; u32 p_r_first = 0; int p_r_resp = 0;
-    int os = 0; Ask o_f{}; int o_age = 0; bool o_dead_ok = false, o_local = false;
-    std::deque<u32> answers;                                                        // of the bridge to the OCL
+    int os = 0; Ask o_f{}; int o_age = 0, o_shy = 0; u32 o_bits = 0; bool o_dead_ok = false, o_local = false;
+    std::deque<u64> answers;                                                        // of the bridge to the OCL
     u64 tx_n = 0, cr_n = 0, rx_n = 0;                                               // the row offered now
     bool c_known = false;                                                           // the core side has gone through a reset since the case began: before, it still has things of the last case
     int reset_left = 20, up_wait = 0; bool ever = false; u64 lost_since = 0;
@@ -105,6 +105,8 @@ int main(int argc, char **argv) {
         if (!rst) {
           if ((aw || ar) && ps != 0) BAD("PCIS: a request taken with another in progress");
           if (aw && ar) BAD("PCIS: two requests at once");
+          if (w && ps != 1) BAD("PCIS: data taken before their request");
+          if (b && d.f_bresp == 0 && !p_given) BAD("PCIS: a write is said to be done, and the bridge has not said so");
           if (d.f_bvalid && ps != 2) BAD("PCIS: a write response nobody asked for");
           if (d.f_rvalid && ps != 3) BAD("PCIS: a read beat nobody asked for");
           if (p_b_shown && !d.f_bvalid) BAD("PCIS: BVALID taken back");
@@ -124,16 +126,18 @@ int main(int argc, char **argv) {
           Ask a{o_f.we, o_f.addr, o_f.data, d.f_awvalid || ps == 1 || ps == 2};
           ask.push_back(a); count_ahead += a.ahead && a.we;
         }
-        if (oa || orr) answers.clear();
+        if (oa || orr) { answers.clear(); o_bits = d.s_lost * 2 + d.s_open; }
+        o_shy = !rst && os == 1 && o_local && !oa && !orr ? o_shy + 1 : 0;
+        if (o_shy > 3) BAD("OCL: 0x34 does not answer at once");
         if (oa != ow) BAD("OCL: address and data not taken together");
         bool o_end = (d.f_ocl_bvalid && d.f_ocl_bready) || (d.f_ocl_rvalid && d.f_ocl_rready);
         if (o_end && !rst) {
           if (os != 2 || bool(d.f_ocl_bvalid) != o_f.we) BAD("OCL: an answer nobody asked for");
           else if (o_local) {
-            if (!o_f.we && ((d.f_ocl_rdata >> 16) != 2000 || (d.f_ocl_rdata & 0xFFFC))) BAD("OCL: 0x34 reads %08x", d.f_ocl_rdata);
+            if (!o_f.we && ((d.f_ocl_rdata >> 16) != 2000 || (d.f_ocl_rdata & 0xFFFF) != o_bits || d.f_ocl_rresp)) BAD("OCL: 0x34 reads %08x", d.f_ocl_rdata);
             count_status++;
-          } else if (!answers.empty() && (o_f.we || d.f_ocl_rdata == answers.front())) answers.pop_front();
-          else if (o_dead_ok && (o_f.we || d.f_ocl_rdata == 0xBAADC1DFu)) count_dead_ocl++;
+          } else if (!answers.empty() && (o_f.we ? d.f_ocl_bresp : d.f_ocl_rresp) == answers.front() >> 32 && (o_f.we || d.f_ocl_rdata == u32(answers.front()))) answers.pop_front();
+          else if (o_dead_ok && (o_f.we ? d.f_ocl_bresp : d.f_ocl_rresp) == 0 && (o_f.we || d.f_ocl_rdata == 0xBAADC1DFu)) count_dead_ocl++;
           else BAD("OCL: read %08x, %s", d.f_ocl_rdata, answers.empty() ? "and the bridge had not answered" : "not what the bridge answered");
           moved[5]++;
         }
@@ -147,8 +151,8 @@ int main(int argc, char **argv) {
         d.f_cred_v = !rst && cred.size() < 448 && s_cred(g); if (d.f_cred_v) d.f_cred_lotto = u32(n++);
         if (rst) { ps = 0; os = 0; aw_waits = ar_waits = false; p_b_shown = p_r_shown = false; d.f_awvalid = d.f_arvalid = d.f_wvalid = 0; d.f_ocl_awvalid = d.f_ocl_wvalid = d.f_ocl_arvalid = 0; cmd.clear(); wbeats.clear(); ask.clear(); answers.clear(); }
         else {
-          // PCIS master: addresses wait until taken; data of a write only after its address, as the bridge wants them
-          if (aw || ar) { p_cmd = Cmd{aw, aw ? p_next : p_next + 1, p_len}; ps = aw ? 1 : 3; p_beat = 0; p_age = 0; p_dead_ok = dead; if (open) cmd.push_back(p_cmd); if (aw) aw_waits = false; else ar_waits = false; }
+          // PCIS master: addresses wait until taken; data of a write often after its address, at times before
+          if (aw || ar) { p_given = false; p_cmd = Cmd{aw, aw ? p_next : p_next + 1, p_len}; ps = aw ? 1 : 3; p_beat = 0; p_age = 0; p_dead_ok = dead; if (open) cmd.push_back(p_cmd); if (aw) aw_waits = false; else ar_waits = false; }
           else if (w) { if (open && !p_dead_ok) wbeats.push_back(p_cmd.n + 7 * p_beat); if (p_beat++ == p_cmd.len) ps = 2; p_age = 0; }
           else if (b) { ps = 0; moved[4]++; }
           else if (r) { p_age = 0; if (p_beat++ == p_cmd.len) { ps = 0; moved[4]++; } }
@@ -157,10 +161,14 @@ int main(int argc, char **argv) {
           d.f_awvalid = aw_waits; d.f_arvalid = ar_waits;
           d.f_awid = p_next; d.f_awaddr = mix(p_next); d.f_awlen = p_len; d.f_awsize = 6; d.f_awburst = 1;
           d.f_arid = p_next + 1; d.f_araddr = mix(p_next + 1); d.f_arlen = p_len; d.f_arsize = 6; d.f_arburst = 1;
-          if (ps != 1) d.f_wvalid = 0;
-          else if (w || !d.f_wvalid) d.f_wvalid = s_w(g);
+          if (ps == 1) { if (w || !d.f_wvalid) d.f_wvalid = s_w(g); }
+          else if (!aw_waits) d.f_wvalid = 0;
+          else if (!d.f_wvalid && rnd(4) == 0) d.f_wvalid = 1;
+          if (ps != 1 && d.f_wvalid) { wide(d.f_wdata, p_next); d.f_wstrb = mix(p_next); d.f_wlast = p_len == 0; }
           if (ps == 1) { wide(d.f_wdata, p_cmd.n + 7 * p_beat); d.f_wstrb = mix(p_cmd.n + p_beat); d.f_wlast = p_beat == p_cmd.len; }
           d.f_bready = s_br(g); d.f_rready = s_rr(g);
+          p_waits = ps == 0 && (aw_waits || ar_waits) ? p_waits + 1 : 0;
+          if (p_waits > 4000) BAD("PCIS: a request not taken for 4000 cycles (%s)", dead ? "clock lost" : "clock there");
           if (p_age > 4000) BAD("PCIS: no answer for 4000 cycles (%s)", dead ? "clock lost" : "clock there");
           // OCL master: like exchange_ocl_tap, address and data together, one at a time
           if (os == 1 && (oa || orr)) { os = 2; d.f_ocl_awvalid = d.f_ocl_wvalid = d.f_ocl_arvalid = 0; o_dead_ok = dead; o_age = 0; }
@@ -260,6 +268,7 @@ int main(int argc, char **argv) {
             if (ask.empty() || ask.front().we != oa || (oa ? d.c_ocl_awaddr : d.c_ocl_araddr) != ask.front().addr || (oa && bool(d.c_write_ahead) != ask.front().ahead))
               BAD("OCL: the bridge gets a request that is not the next one%s", !ask.empty() && oa && ask.front().addr == d.c_ocl_awaddr ? " (write_ahead)" : "");
           }
+          if ((oa && o_aw) || (ow && o_w) || (orr && o_state == 2)) BAD("OCL: the bridge gets the same request twice");
           if (ow && (ask.empty() || d.c_ocl_wdata != ask.front().data)) BAD("OCL: wrong data to the bridge");
           if (o_aw && !o_end && !ask.empty() && bool(d.c_write_ahead) != ask.front().ahead) BAD("OCL: write_ahead changes before the answer");
         }
@@ -275,11 +284,11 @@ int main(int argc, char **argv) {
           // bridge, PCIS: one at a time
           if (aw || ar) { c_busy = true; c_we = aw; c_beat = 0; b_wait = false; c_cmd = cmd.empty() ? Cmd{aw, 0, 0} : cmd.front(); if (!cmd.empty()) cmd.pop_front(); }
           if (w) { if (!wbeats.empty()) wbeats.pop_front(); if (c_beat++ == c_cmd.len) b_wait = true; }
-          if (b) { d.c_bvalid = 0; c_busy = b_wait = false; }
+          if (b) { p_given = true; d.c_bvalid = 0; c_busy = b_wait = false; }
           if (r) { d.c_rvalid = 0; if (c_beat++ == c_cmd.len) c_busy = false; }
           if (c_busy && c_we && b_wait && !d.c_bvalid && s_cr_b(g)) { d.c_bvalid = 1; d.c_bid = c_cmd.n; d.c_bresp = 0; }
           if (c_busy && !c_we && !d.c_rvalid && s_cr_r(g)) { d.c_rvalid = 1; d.c_rid = c_cmd.n; d.c_rresp = 0; wide(d.c_rdata, c_cmd.n + 1000003 * c_beat); d.c_rlast = c_beat == c_cmd.len; }
-          bool ready = !c_busy && s_cr_aw(g); d.c_awready = ready; d.c_arready = ready;
+          bool ready = !c_busy && s_cr_aw(g); d.c_awready = ready && rnd(4); d.c_arready = ready && rnd(4);
           d.c_wready = c_busy && c_we && !b_wait && s_cr_w(g);
           // bridge, OCL
           if (oa) { o_aw = true; o_now = ask.empty() ? Ask{} : ask.front(); }
@@ -287,9 +296,9 @@ int main(int argc, char **argv) {
           if ((oa && o_w) || (ow && o_aw)) { o_state = 1; }
           if (orr) { o_state = 2; o_now = ask.empty() ? Ask{} : ask.front(); }
           if (o_end) { d.c_ocl_bvalid = d.c_ocl_rvalid = 0; o_aw = o_w = false; o_state = 0; if (!ask.empty()) ask.pop_front(); }
-          if (o_state == 1 && !d.c_ocl_bvalid && s_bridge(g)) { d.c_ocl_bvalid = 1; d.c_ocl_bresp = 0; answers.push_back(0); }
-          if (o_state == 2 && !d.c_ocl_rvalid && s_bridge(g)) { d.c_ocl_rvalid = 1; d.c_ocl_rresp = 0; d.c_ocl_rdata = o_answer = u32(mix(o_now.addr ^ n)); answers.push_back(o_answer); }
-          d.c_ocl_awready = !o_aw && rnd(2); d.c_ocl_wready = !o_w && rnd(2); d.c_ocl_arready = o_state == 0 && !o_aw && !o_w && rnd(2);
+          if (o_state == 1 && !d.c_ocl_bvalid && s_bridge(g)) { d.c_ocl_bvalid = 1; d.c_ocl_bresp = rnd(4); answers.push_back(u64(d.c_ocl_bresp) << 32); }
+          if (o_state == 2 && !d.c_ocl_rvalid && s_bridge(g)) { d.c_ocl_rvalid = 1; d.c_ocl_rresp = rnd(4); d.c_ocl_rdata = o_answer = u32(mix(o_now.addr ^ n)); answers.push_back(u64(d.c_ocl_rresp) << 32 | o_answer); }
+          d.c_ocl_awready = rnd(2); d.c_ocl_wready = rnd(2); d.c_ocl_arready = rnd(2);         // it would take a second one too
           // reset of the cores: a level, as the host writes it
           if (--core_wait <= 0) {
             d.c_rst_core = !d.c_rst_core;

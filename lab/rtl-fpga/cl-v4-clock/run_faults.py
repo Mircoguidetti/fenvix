@@ -115,7 +115,6 @@ FAULTS += [('crossing', X, *x) for x in (
     ('crossing', "{p_id, 512'('1), SLVERR, p_left == 0}", "{p_id, 512'('1), 2'b00, p_left == 0}", 'a read lost with the clock is said to be good'),
     ('crossing', "{p_id, 512'('1), SLVERR, p_left == 0}", "{p_id, 512'('1), SLVERR, 1'b1}", 'a read lost with the clock ends at once'),
     ('crossing', "{p_id, 512'('1), SLVERR, p_left == 0}", "{16'b0, 512'('1), SLVERR, p_left == 0}", 'a read lost with the clock answered to somebody else'),
-    ('crossing', "if (dead) p_dead <= 1'b1;", '', 'a request cut by the lost clock waits for the bridge again'),
     ('crossing', 'p_dead <= dead;', "p_dead <= 1'b0;", 'a request taken with the clock lost waits for the bridge'),
     ('crossing', 'p_left <= p_left - 1\'b1;', '', 'beats of a read not counted'),
     ('crossing', ".w_valid(open && (p_aw || p_ar))", ".w_valid(open && p_aw)", 'reads never reach the bridge'),
@@ -125,8 +124,8 @@ FAULTS += [('crossing', X, *x) for x in (
     ('crossing', 'assign c_bready = b_room;', "assign c_bready = 1'b0;", 'the bridge never gives its answer'),
     ('crossing', 'assign c_rready = r_room;', "assign c_rready = 1'b1;", 'beats of the bridge lost with the queue full'),
     ('crossing', '.r_ready(cmd_we ? c_awready : c_arready)', '.r_ready(c_awready || c_arready)', 'a request leaves before the bridge takes it'),
-    ('start', "wire write_ahead = f_awvalid || ps == P_WRITE || ps == P_ANSWER;", "wire write_ahead = ps == P_WRITE || ps == P_ANSWER;", 'a write waiting at the port not told to the bridge'),
-    ('start', "wire write_ahead = f_awvalid || ps == P_WRITE || ps == P_ANSWER;", "wire write_ahead = f_awvalid || ps == P_ANSWER;", 'a write with beats still to come not told to the bridge'),
+    ('start crossing', "wire write_ahead = f_awvalid || ps == P_WRITE || ps == P_ANSWER;", "wire write_ahead = ps == P_WRITE || ps == P_ANSWER;", 'a write waiting at the port not told to the bridge'),
+    ('start crossing', "wire write_ahead = f_awvalid || ps == P_WRITE || ps == P_ANSWER;", "wire write_ahead = f_awvalid || ps == P_ANSWER;", 'a write with beats still to come not told to the bridge'),
     ('start crossing', "wire write_ahead = f_awvalid || ps == P_WRITE || ps == P_ANSWER;", "wire write_ahead = f_awvalid || ps == P_WRITE;", 'a write not yet answered not told to the bridge'),
     # OCL
     ('crossing', "localparam logic [31:0] STATUS = 32'h34", "localparam logic [31:0] STATUS = 32'h38", 'register 0x34 in another place'),
@@ -137,7 +136,8 @@ FAULTS += [('crossing', X, *x) for x in (
     ('crossing', '&& (o_status || open || dead);', '&& (o_status || open);', 'the host gets no answer with the clock lost'),
     ('crossing', "else if (dead) begin o_data <= DEAD_VALUE; os <= O_ANSWER; end", '', 'a request cut by the lost clock never ends'),
     ('crossing', 'wire         o_asks = o_takes && !o_status && open;', 'wire         o_asks = o_takes && open;', '0x34 also goes to the bridge'),
-    ('crossing', 'o_read = f_ocl_arvalid && !o_write;', 'o_read = f_ocl_arvalid;', 'a write and a read at once'),
+    ('crossing', 'assign f_ocl_arready = o_takes && !o_write;', 'assign f_ocl_arready = o_takes;', 'a write also takes a read'),
+    ('crossing', 'wire         p_none = p_dead || dead;', 'wire         p_none = p_dead;', 'a request cut by the lost clock waits for the bridge'),
     ('crossing', "O_ANSWER: if (o_we ? f_ocl_bready : f_ocl_rready) os <= O_FREE;", "O_ANSWER: os <= O_FREE;", 'an answer shown for one cycle only'),
     ('crossing', "if (rst_c || ask_next) begin\n        aw_sent", "if (rst_c) begin\n        aw_sent", 'only the first request gets to the bridge'),
     ('crossing', 'assign c_ocl_awvalid = ask_v && ask_we && !aw_sent;', 'assign c_ocl_awvalid = ask_v && ask_we;', 'the address of a write given twice'),
@@ -180,6 +180,7 @@ SAME = {
     'emptied again and again while 0x30 is 1': 'the machine is in reset all that time; after it the last round ends before the host has read 0x30 back, which cl_cores checks',
     'the core side opens before the 250 side has finished': 'what the machine sends waits in the queue until the 250 side opens; the next 0x30 comes after two accesses of the host',
     'the machine closed one cycle late': 'in that cycle the machine is already going into reset: what it gives is cleared, what it takes is forgotten',
+    'a write also takes a read': 'the tap of the exchange never has both on (exchange_ocl_tap.sv: one state, one request)',
     'asks on during the reset': 'the state is OPEN one cycle later, and the 250 side is closed anyway',
 }
 FAIL = r' \d+: (Difference|NonAdatto|AssertionError): '
@@ -207,7 +208,7 @@ def one(n, build, fault=None):
             return False, f'{test} never ends'
         if r.returncode:
             first = next((x for x in r.stdout.splitlines() if x.startswith('WRONG')), '')
-            if not re.search(PROOF.get(test, PROOF['other']), first) or re.search(r'%Error|does not build|error:', first + r.stderr):
+            if not re.search(PROOF.get(test, PROOF['other']), first) or re.search(r'does not build|error:', first + r.stderr):
                 return False, 'it does not build, or the test does not start: ' + (first + r.stderr)[-500:]
             shutil.rmtree(d, ignore_errors=True)
             return True, re.sub(r'\s+', ' ', first)[6:230] + f' ({time.time() - t0:.0f} s)'

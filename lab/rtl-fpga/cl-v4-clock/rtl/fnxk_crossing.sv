@@ -140,7 +140,7 @@ module fnxk_crossing #(
     // ------------------------------------------------------------ PCIS, 250 MHz side
     typedef enum logic [1:0] {P_FREE, P_WRITE, P_ANSWER, P_READ} pstate_t;
     pstate_t     ps;
-    logic        p_dead;                       // this request is not, or no longer, the bridge's
+    logic        p_dead;                       // this request was taken with the clock missing: not the bridge's
     logic [15:0] p_id;
     logic [7:0]  p_left;                       // reads: beats after this one
     logic        cmd_room, w_room, b_v, r_v, r_last;
@@ -162,7 +162,6 @@ module fnxk_crossing #(
       if (rst_f) begin
         ps <= P_FREE; p_dead <= 1'b0;
       end else begin
-        if (dead) p_dead <= 1'b1;
         case (ps)
           P_FREE: begin
             p_dead <= dead;
@@ -215,7 +214,7 @@ module fnxk_crossing #(
     logic        o_we, ask_room, rsp_v;
     logic [31:0] o_data, rsp_data;
     logic [1:0]  o_resp, rsp_resp;
-    wire         o_write = f_ocl_awvalid && f_ocl_wvalid, o_read = f_ocl_arvalid && !o_write;
+    wire         o_write = f_ocl_awvalid && f_ocl_wvalid, o_read = f_ocl_arvalid;
     wire         o_status = (o_write ? f_ocl_awaddr : f_ocl_araddr) == STATUS;
     wire         o_takes = os == O_FREE && (o_write || o_read) && (o_status || open || dead);
     wire         o_asks = o_takes && !o_status && open;
