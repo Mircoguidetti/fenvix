@@ -1,4 +1,4 @@
-# Che cosa può partire dopo la traduzione dello scambio (24/12/2026, 12:40 in Italia)
+# Che cosa può partire dopo la traduzione dello scambio (24/12/2026, 12:27 in Italia)
 
 **Sì, un lavoro gratis può partire adesso: preparare la prova dello scambio su una sola FPGA vera.** Quasi tutto il resto aspetta la sintesi, cioè la prova che dice a che velocità va il nostro circuito.
 

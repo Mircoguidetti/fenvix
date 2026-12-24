@@ -1,6 +1,6 @@
 # Quali lavori possono partire adesso (24/12/2026, 11:00 in Italia)
 
-> **Aggiornato alle 13:00:** la traduzione dello scambio è chiusa. Per E2, E3, K1 e QK vale `CONTROLLO-24-12-scambio.md`. I lavori 1, 2 e 3 sono partiti.
+> **Aggiornato alle 12:27:** la traduzione dello scambio è chiusa. Per E2, E3, K1 e QK vale `CONTROLLO-24-12-scambio.md`. I lavori 1, 2 e 3 sono partiti.
 
 **Sì: tre lavori possono partire adesso in thread nuovi, a 0 €.** Un quarto, sempre a 0 €, lo fa il thread della tabella di marcia appena Mirco risponde alla sua scheda.
 1. **Programma vero dentro lr10**, il chip del 5,5×.
@@ -73,7 +73,7 @@ I quattro lavori nuovi non scrivono in nessuna di queste cartelle, né in `PIANO
 ### 4. Kit per usare le 32 vCPU di AWS (la parte gratis di Q1, tappa 4b)
 - **Obiettivo:** tutto pronto perché, con il sì di Mirco, la seconda corsa breve su una FPGA parta con un comando. Misura due cose mai misurate su una F2 vera: la barriera veloce fra i programmi dell'host, e se i numeri del 21/12 si ripetono su un'altra macchina.
 - **Perché adesso:** in W Q1 non aspetta niente (r. 19) e la data è il 27/12. AWS dà più quota solo dopo che si usano le 32. Oggi manca un pezzo: `fase3a/aws/lancia.sh` (r. 22) manda sei file e `banco/barriera.c` non c'è.
-- **Aggiornato alle 12:50:** lo script che crea la nostra immagine FPGA (AFI) non è più in questo lavoro. Passa a quello descritto in `CONTROLLO-24-12-scambio.md`.
+- **Aggiornato alle 12:27:** lo script che crea la nostra immagine FPGA (AFI) non è più in questo lavoro. Passa a quello descritto in `CONTROLLO-24-12-scambio.md`.
 - **Ingressi, tutti sul ramo:** `fase3a/` (comandi, programma di misura, `barriera.c`, prova con AWS finto), `tabella-di-marcia/QUOTA-AWS.md`.
 - **Scrive solo in:** `lab/rtl-fpga/f2-short-run/` e `docs/rtl-fpga/f2-short-run/`, cartelle nuove.
 - **Perché non si scontra:** copia `fase3a/`, che nessuno sta cambiando, e non la tocca.
