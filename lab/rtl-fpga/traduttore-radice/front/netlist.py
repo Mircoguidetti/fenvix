@@ -56,6 +56,9 @@ class Tick:
     def __init__(self, start, before, edge, end, now, last): self.start, self.before, self.edge, self.end, self.now, self.last = start, before, edge, end, now, last
 
 
+def ways(n): return ("RD", "WR") if n.get("access") == "RW" else (n.get("access"),)
+
+
 class Netlist:
     def __init__(self, tree, clocks, fate=None, junk=False, watch=False, general=False):
         """fate: function that says what Verilator has made of the divisions, {place: word} (tree.divisions); it is called only if needed.
@@ -86,7 +89,7 @@ class Netlist:
         self.by_variable = {}
         for p in self.comb:
             for v in self.written(p.node): self.by_variable.setdefault(v, []).append(p)
-        self.drop(); self.moving = {*self.inputs, *(v for p in self.edge + self.comb for v in self.written(p.node))}
+        self.drop(); self.spread()
         self.start()
         self.unset = {v for v, (_, d) in tree.variables.items() if (d.get("noCReset") or d.get("noReset")) and v not in self.init and v not in self.init_array}   # Verilator gives them no value before the first write
         self.registers, self.memories, self.shared = {v for p in self.edge for v in self.written(p.node)}, {}, set()
@@ -101,16 +104,37 @@ class Netlist:
     def drop(self):
         """takes away the processes that only print, or that write only variables of Verilator that nobody else reads: assertions, for the most part"""
         own = lambda v: self.names[v].split(".")[-1].startswith("__V")   # noqa: E731
-        what = {id(p): self.written(p.node) for p in self.edge}; seen, todo = set(), [v for v in self.names if not own(v)]; left = list(self.edge); kept = set()
+        what = {id(p): self.written(p.node) for p in self.edge}; seen, todo = set(), [v for v in self.names if not own(v)]; kept, makers = set(), {}
+        for p in self.edge:
+            for v in what[id(p)]: makers.setdefault(v, []).append(p)
         while todo:
             v = todo.pop()
             if v in seen: continue
             seen.add(v)
             for p in self.by_variable.get(v, ()): todo += self.written(p.node, "RD")
-            for p in [p for p in left if v in what[id(p)]]:
-                left.remove(p); kept.add(id(p)); todo += [*self.written(p.node, "RD"), *what[id(p)], *(self.g.nodes[i][3][0] for s in p.senses for x in s.nodes for i in self.g.support(x) if self.g.nodes[i][0] in ("ref", "aref"))]
+            for p in makers.get(v, ()):
+                if id(p) in kept: continue
+                kept.add(id(p)); todo += [*self.written(p.node, "RD"), *what[id(p)], *(self.g.nodes[i][3][0] for s in p.senses for x in s.nodes for i in self.g.support(x) if self.g.nodes[i][0] in ("ref", "aref"))]
         self.edge = [p for p in self.edge if id(p) in kept]; used = {s for p in self.edge for s in p.senses}
         self.senses = {k: s for k, s in self.senses.items() if s in used}
+
+    def spread(self):
+        """moving: what something else than an `initial` writes. changing: what comes from inputs and registers. ticking: what comes from registers and clocks, and may change on an edge"""
+        reads, self.makers = {}, {}
+        for p in self.edge + self.comb:
+            for v in self.written(p.node): self.makers.setdefault(v, []).append(p)
+        steps = {v for v, ps in self.makers.items() if any(p.senses for p in ps)}
+        for p in self.comb:
+            made = self.written(p.node)
+            for v in self.written(p.node, "RD"): reads.setdefault(v, []).append(made)
+
+        def reached(todo):
+            seen = set(); todo = [*todo]
+            while todo:
+                v = todo.pop()
+                if v not in seen: seen.add(v); todo += [x for made in reads.get(v, ()) for x in made]
+            return seen
+        self.moving = {*self.inputs, *steps, *self.by_variable}; self.changing = reached({*self.inputs, *steps}); self.ticking = reached({*steps, *(v for v, n in self.inputs.items() if n in self.clocks)})
 
     def remarks(self):
         """[(what whoever uses the circuit has to know, the variables it is about)]: the places where the standard leaves a choice, or the C++ of Verilator is wrong, and a model made with other options may have other values"""
@@ -125,6 +149,8 @@ class Netlist:
         if slow: out.append((f"a latch that closes when more than one clock moves: what it keeps depends on which one comes first: {first(self.names[v] for v in slow)}", slow))
         if close: out.append((f"a latch in the same vector as the signal that closes it: Verilator may put them in one variable, go around twice and keep a passing value: {first(self.names[v] for v in close)}", close))
         if self.looped: out.append((f"a loop of logic that keeps a value: when two of its signals change together, the value that stays depends on which wire is worked out first: {first(self.names[v] for v in self.looped)}", self.looped))
+        late = {v for p in self.initial[self.statics:] for v in self.written(p.node)}; still = {v for v in late if v in self.by_variable and self.fixed(v)}
+        if still: out.append((f"a variable with a value from an `initial` and another one from logic that never changes: Verilator may run the `initial` as the last: {first(self.names[v] for v in still)}", still))
         if self.divided:
             at = lambda p: {f"line {x.split(',')[1].split(':')[0]}" for x in self.places(p) if x and "," in x}   # noqa: E731
             out.append((f"a division of 0 by 0, or of the smallest number by -1, that Verilator works out in more than one way: {first(self.divided)}", written(p for p in everybody if at(p) & self.divided)))
@@ -137,6 +163,8 @@ class Netlist:
         again = [(where, v) for p in self.edge if p.runner for where, (read, late) in p.runner.turning.items() if late for v in late & self.seen_through(read)]
         left = self.tree.loops() if again else None; again = {v for where, v in again if left is None or where in left}
         if again: out.append((f"a register written with <= and read again in a loop that Verilator leaves as a loop: its pass `life-post` may write it at once, and the next round reads the new value: {first(self.names[v] for v in again)}", again))
+        kept = [(p, v) for p in self.edge if p.runner for v, way in self.hidden(p.node) if way == "RD" and self.seen_through({v}) & {w for w, k in p.runner.kinds.items() if "<=" in k and not self.shape(w).dims}]
+        if kept: out.append((f"a register that a process writes with <= and reads inside of a function that stays a function: the pass `life-post` of Verilator does not see it, and may write the register at once: {first({f'{self.names[v]} at {place(p.node)}' for p, v in kept})}", written(p for p, _ in kept)))
         stale = [(p, v) for p in self.edge if p.runner for v, w in p.runner.after.items() if w and v not in p.runner.writes and w & (self.seen_through({v}) - {v})]
         if stale: out.append((f"a wire that a clocked process reads after it has written with = something that the wire is made of: Verilator may put the logic of the wire in its place, and give the new value: {first({f'{self.names[v]} at {place(p.node)}' for p, v in stale})}", written(p for p, _ in stale)))
         never = [p for p in self.comb if p.runner and p.node.get("keyword") == "always" and forgotten(self.tree, p.node)]
@@ -148,6 +176,18 @@ class Netlist:
         for p in everybody:
             for x in p.runner.odd | (p.runner.jumped if not p.senses else set()): texts.setdefault(x, []).append(p)
         return out + [(x, written(ps)) for x, ps in sorted(texts.items(), key=lambda x: x[0])]
+
+    def fixed(self, v):
+        """some bits of a wire never change, and they are not worth what the `initial` has given them"""
+        g = self.g
+        for low, w in {x for p in self.by_variable[v] if p.runner for x in p.runner.writes.get(v, ())}:
+            try: x = self.free.resolve(g.make("ref", w, (), (v, low)))
+            except (Stop, Loop): return False   # nobody reads it, or the translation would have stopped
+            at = low + w
+            for y in g.nodes[x][2] if g.nodes[x][0] == "concat" else (x,):
+                at -= g.width(y)
+                if g.value(y) is not None and g.value(y) != g.value(self.constant_bits(v, at, g.width(y))): return True
+        return False
 
     def notes(self): return [x for x, _ in self.remarks()]
 
@@ -181,8 +221,8 @@ class Netlist:
             seen.add(v); todo += [x for p in self.by_variable.get(v, ()) if p in self.comb for x in self.written(p.node, "RD")]
         return seen
 
-    def behind(self, node):
-        """the variables of the circuit that a process writes, or reads while something else changes them, only inside of the functions that it calls"""
+    def hidden(self, node):
+        """{(variable of the circuit, "RD" or "WR")}: what a process does inside of the functions that it calls"""
         stack = [n["funcp"] for n in walk(node) if n["type"] == "CCALL"]; called, out = set(), set()
         while stack:
             f = stack.pop()
@@ -190,8 +230,19 @@ class Netlist:
             called.add(f)
             for n in walk(self.tree.at[f]):
                 if n["type"] == "CCALL": stack.append(n["funcp"])
-                elif n["type"] == "VARREF" and (n.get("access") != "RD" or n.get("varScopep") in self.moving) and not self.tree.variables.get(n.get("varScopep"), (0, {"isFuncLocal": True}))[1].get("isFuncLocal"): out.add(n["varScopep"])
-        return out - {n.get("varScopep") for n in walk(node) if n["type"] == "VARREF"}
+                elif n["type"] == "VARREF":
+                    about = self.tree.variables.get(n.get("varScopep"), (0, {"isFuncLocal": True}))[1]
+                    if not about.get("isFuncLocal") and about.get("varType") != "BLOCKTEMP": out |= {(n["varScopep"], x) for x in ways(n)}
+        return out
+
+    def behind(self, p):
+        """the variables of the circuit that process p writes, or reads while something else changes them, only inside of the functions that it calls. One that it reads itself and that a
+        function writes is among them: Verilator sees only the reading"""
+        hidden = self.hidden(p.node)
+        if not hidden: return ()
+        here = {(n.get("varScopep"), x) for n in walk(p.node) if n["type"] == "VARREF" for x in ways(n)}
+        moving = self.ticking if p.senses else self.moving if any(v in self.changing for v, x in here if x == "RD") else self.moving.union(*(self.written(q.node) for q in self.initial[self.statics:]))   # logic that reads nothing by itself: Verilator works it out only once, and before the `initial`
+        return {v for v, x in hidden - here if x == "WR" or v in moving and not (p.senses and self.makers.get(v) == [p])}   # what only a clocked process writes, it reads in the order of its text
 
     def lost(self, p):
         """the latches of process p that the pass `dfg` of Verilator loses (V3DfgSynthesize.cpp, joinSymbolTables): when two paths come together it forgets a variable that only one of
@@ -280,8 +331,8 @@ class Netlist:
 
     def run(self, p):
         if p.end is not None: return p
-        behind = self.behind(p.node) if p.senses or p in self.comb else ()
-        if behind: raise Stop(f"{place(p.node)}: a function kept apart with `no_inline_task` reads or writes {min(self.names[v] for v in behind)} by itself: Verilator does not see it when it puts the logic in order")
+        behind = self.behind(p) if p.senses or p in self.comb else ()
+        if behind: raise Stop(f"{place(p.node)}: a function that stays a function (it calls itself, or it has `no_inline_task`) reads or writes {min(self.names[v] for v in behind)} by itself: Verilator does not see it when it puts the logic in order")
         r = p.runner = self.runner(); r.logic = not p.senses
         end = r.block(p.node.get("stmtsp", []), State(self.g.const(1, 1)))
         if end is None: raise Stop(f"{place(p.node)}: a process that never ends")
@@ -634,10 +685,11 @@ class Netlist:
                     for a in args: low -= g.width(a); todo.append((a, at + low))
                 elif op == "mux": todo = [(a, at) for a in args[1:]]
                 elif op in ("and", "or"): todo = [(a, at) for a in args]
+                elif op == "extract": todo = [(args[0], at - numbers[0])]
                 missing = [y for y in todo if y not in memo]
                 if missing: stack += missing; continue
                 new = [memo[y] for y in todo]
-                memo[x, at] = g.make("keep", w, (), numbers) if op == "ref" and numbers == (v, at) else x if not todo or all(a == b for a, (b, _) in zip(new, todo)) else g.concat(new) if op == "concat" else g.mux(args[0], *new) if op == "mux" else g.op(op, w, new)
+                memo[x, at] = g.make("keep", w, (), numbers) if op == "ref" and numbers == (v, at) else x if not todo or all(a == b for a, (b, _) in zip(new, todo)) else g.concat(new) if op == "concat" else g.mux(args[0], *new) if op == "mux" else g.extract(new[0], numbers[0], w) if op == "extract" else g.op(op, w, new)
                 stack.pop()
             self.leaving[id(p), v] = memo.get((p.end.now.get(v), 0))
         return self.leaving[id(p), v]
@@ -658,7 +710,7 @@ class Netlist:
         self.assigned = {v for v, ps in owners.items() if any("=" in p.runner.kinds[v] for p in ps)}   # written with = on an edge
         for v, ps in owners.items():
             s = self.shape(v)
-            if v in self.shared and any(v in p.runner.partial for p in ps): raise Stop(f"{self.names[v]}: bits at a position that changes, written by more than one process")
+            if v in self.shared and any(v in p.runner.partial and any(a < c + d and c < a + b for q in ps if q is not p for a, b in p.runner.writes[v] for c, d in q.runner.writes[v]) for p in ps): raise Stop(f"{self.names[v]}: bits at a position that changes, written by more than one process")
             if not s.dims: continue
             logs = [p.end.array_later.get(v, ()) or p.end.array_now.get(v, ()) for p in ps]
             addresses = [x.address for l in logs for x in l]; ports = 1 + sum(a != b for a, b in zip(addresses, addresses[1:]))
@@ -705,6 +757,8 @@ class Netlist:
         for p in self.edge:
             races = any(q is not p for v in self.reads(p) & self.assigned for q in self.owners[v])
             if not races and not any("=" in x for x in p.runner.kinds.values()): edge.append(p); continue
+            if any(len(x) > 1 for x in p.runner.kinds.values()) and any(q is not p for w in p.runner.reads for v in self.behind_wires(w) & self.assigned for q in self.owners[v]):
+                raise Stop(f"{place(p.node)}: a register written with both = and <=, with a condition that another process writes with = on the same edge: Verilator may put it between the two halves")
             steps = {v: self.schedule().at(self.names[v], self.places(p), p.runner.kinds[v] == {"<="}) for v in p.runner.writes}; region = {}
             for v, ks in steps.items():
                 found = {"act" if k < self.schedule().act else "nba" for k in ks or ()}; region[v] = found.pop() if len(found) == 1 else "act" if v in self.drive else None
@@ -757,14 +811,18 @@ class Netlist:
         already written with the values from before both of them"""
         return p is not q and not (p.node is q.node and v in self.owners)
 
+    def behind_wires(self, v):
+        """registers and memories that the value of variable v depends on, or v itself if it is one"""
+        if v not in self.depends:
+            g, s = self.g, self.shape(v); self.depends[v] = {v} if v in self.owners else {g.nodes[i][3][0] for i in g.support(self.free.resolve(g.make("ref", s.width * s.words(), (), (v, 0)))) if g.nodes[i][0] in ("state", "memr")}
+        return self.depends[v]
+
     def direct(self, p):
         """{variable that process p reads itself: registers and memories that its value depends on, through the wires}"""
         if id(p) not in self.directly:
             g, out = self.g, {}; leaves = {i for x in self.nodes_of(p) for i in g.support(x, sampled=False)}
             for v in {g.nodes[i][3][0] for i in leaves if g.nodes[i][0] in ("ref", "aref", "keep")}:
-                if v not in self.depends:
-                    s = self.shape(v); self.depends[v] = {v} if v in self.owners else {g.nodes[i][3][0] for i in g.support(self.free.resolve(g.make("ref", s.width * s.words(), (), (v, 0)))) if g.nodes[i][0] in ("state", "memr")}
-                out[v] = self.depends[v]
+                out[v] = self.behind_wires(v)
             for v in self.shared & self.assigned & p.runner.writes.keys():   # bits that it leaves alone are not read
                 if v in out and not any(g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] == v for i in leaves): del out[v]
             self.directly[id(p)] = out
@@ -822,7 +880,7 @@ class Netlist:
             for a, p in enumerate(ps):
                 for q in ps[a + 1:]:
                     if self.shape(v).dims and not any(v in o.runner.unordered for o in self.owners[v]) and not {id(p), id(q)} & (self.early | self.unsure): continue   # these writes are committed in the order of the source
-                    if g.never(g.both(on[id(p)], on[id(q)])): continue
+                    if self.lanes(p, q, v) or g.never(g.both(on[id(p)], on[id(q)])): continue   # lanes: different bits of every element
                     for low, w in p.runner.writes[v]:
                         for low2, w2 in q.runner.writes[v]:
                             a0, a1 = max(low, low2), min(low + w, low2 + w2)
@@ -845,8 +903,12 @@ class Netlist:
 
     @staticmethod
     def lanes(p, q, v):
-        """True if two processes write different bits of the elements of array v, whatever the elements are (a memory with a process for each byte)"""
-        a, b = p.runner.lanes.get(v), q.runner.lanes.get(v)
+        """True if two processes write different bits of the elements of array v, whatever the elements are (a memory with a process for each byte), or different columns of a table made of one vector"""
+        a, b = p.runner.lanes.get(v), q.runner.lanes.get(v); c, d = p.runner.strides.get(v), q.runner.strides.get(v)
+
+        def far(k, r, w, k2, r2, w2):
+            size = 1 << min(k, k2); r %= size; r2 %= size; return r + w <= r2 and r2 + w2 <= size or r2 + w2 <= r and r + w <= size
+        if c and d and not a and not b: return all(far(*x, *y) for x in c for y in d)
         return bool(a and b) and all(x + n <= y or y + m <= x for x, n in a for y, m in b)
 
     def touches(self, p, v, low, w, m):
@@ -899,26 +961,45 @@ class Netlist:
         finally: self.fine = fine
         return out
 
+    def circles(self):
+        """the wires that go around when the processes stay in one piece, as with -O0: the usual Verilator cuts a process in parts, and there the loop may not be there. What it says may be too much, not too little"""
+        g = self.g; needs = {id(p): {g.nodes[i][3][0] for x in self.nodes_of(p) for i in g.support(x) if g.nodes[i][0] in ("ref", "aref")} for p in self.comb if p.runner}; left = [p for p in self.comb if p.runner]
+        while True:
+            made = {v for p in left for v in p.runner.writes}; used = set().union(*(needs[id(p)] for p in left)); rest = [p for p in left if needs[id(p)] & made and used & p.runner.writes.keys()]
+            if len(rest) == len(left): return made & used
+            left = rest
+
+    def stale(self):
+        """the wires that a process reads before it writes the same bits of them: the usual Verilator cuts the process in two and puts them in order, with -O0 it runs it twice, the first time with the old value"""
+        g, out = self.g, set()
+        for p in self.comb:
+            for op, w, _, (v, *low) in {g.nodes[i] for x in (self.nodes_of(p) if p.runner else ()) for i in g.support(x) if g.nodes[i][0] in ("ref", "aref")}:
+                if v in p.runner.writes and v not in self.latches and (op == "aref" or any(a < low[0] + w and low[0] < a + n for a, n in p.runner.writes[v])): out.add(v)
+        return out
+
     def check_loops(self):
         """Verilator goes around a loop of logic more than once, and on the way its wires have passing values: something else that keeps its value, or a signal that starts
         processes, could catch one, and which one depends on the options of Verilator. For Verilator it is a loop also when only the variables go around, and not their bits"""
         g = self.g; states = lambda x: {g.nodes[i][3][0] for i in g.support(x) if g.nodes[i][0] == "state"}   # noqa: E731
         wired = [x for s in self.senses.values() for x in (s.nodes if s.inside or s.outside or not s.clocks else [s.node]) if any(g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] in self.by_variable for i in g.support(x))]
         # not the `iff` of an edge of a clock from outside: when that edge comes, the loop has already settled
-        early = [p for p in self.edge if id(p) in self.early]; cuts = {v for v in self.by_variable if self.names[v] in self.schedule().cuts} if wired or self.latches or early else ()
-        if not cuts: return
+        early = [p for p in self.edge if id(p) in self.early]; cuts = {v for v in self.by_variable if self.names[v] in self.schedule().cuts} if wired or self.latches or early else set()
+        whole = cuts | self.circles() if early else cuts; stale = cuts | self.stale() if self.latches else cuts
+        if not whole | stale: return
         moving = {v for p in early for v, k in p.runner.kinds.items() if "=" in k}   # they change while other processes of the same region still have to run; those of the other one come when the loop has settled
         for p in early:
             inner = any(s.inside for s in p.senses)   # it starts because a register has changed, and the loops that read registers have not settled yet
             for v in self.direct(p):
-                s = self.shape(v); found = self.cone(g.make("ref", s.width * s.words(), (), (v, 0))) & cuts if v in self.by_variable and (self.depends[v] if inner else self.depends[v] & moving) else ()
+                if v not in self.by_variable: continue
+                s = self.shape(v); x = g.make("ref", s.width * s.words(), (), (v, 0)); level = any(g.nodes[i][0] == "clock" for i in g.support(self.free.resolve(x)))   # a latch that the same edge opens
+                found = self.cone(x) & whole if level or (self.depends[v] if inner else self.depends[v] & moving) else ()
                 if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that changes in the middle of a tick, before a process that reads it")
         for v in sorted(self.latches, key=self.names.get):
             s = self.shape(v); x = g.make("ref", s.width * s.words(), (), (v, 0)); found = states(self.free.resolve(x)) & self.looped - {v}
             if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or into a latch")
             x = self.definition(v, 0, s.width * s.words()); own = {i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v}
             parts = [x] if v in self.looped else [self.reached(x, own, {}), *self.blended(x, own)]   # of a latch only what closes it, because while it is open the last value is the one that stays; and what is added to its old value, because that stays every time
-            found = set().union(*map(self.cone, parts)) & cuts - {v}
+            found = set().union(*map(self.cone, parts)) & stale - {v}
             if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or closes a latch")
         for x in wired:
             found = self.cone(x) & cuts

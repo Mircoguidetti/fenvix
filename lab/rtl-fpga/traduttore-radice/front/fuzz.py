@@ -51,7 +51,7 @@ GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-
 
 REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart", "x_cond", "x_jump", "x_lane"), "module"),
              **dict.fromkeys(("g_beh", "g_ev", "g_mem", "g_quiet", "g_smp", "g_sys", "n_arr", "n_arr2", "n_clk", "n_cpu", "n_half", "n_init", "n_tab", "n_wide", "a_jump", "b_types", "c_multi", "c_small", "h_idx", "e_std", "gx", "gy"), "make"),
-             **dict.fromkeys(("y_deep", "y_mem", "y_nest", "z_arr", "z_dfg", "q_a", "q_b", "q_c", "q_d", "q_e", "q_f", "q_g", "q_h", "ra_clk", "ra_own", "ra_two", "b_gr", "b_gs", "b_gt"), "text")}   # written by the reviewers of round 12, and kept as they were
+             **dict.fromkeys(("y_deep", "y_mem", "y_nest", "z_arr", "z_dfg", "q_a", "q_b", "q_c", "q_d", "q_e", "q_f", "q_g", "q_h", "ra_clk", "ra_own", "ra_two", "b_gr", "b_gs", "b_gt", "pa_mix", "rb_a", "rb_b", "rb_c", "rb_d", "rb_e", "rb_g", "gz", "gy2"), "text")}   # written by the reviewers of round 12, and kept as they were
 
 
 def reviewer(kind):

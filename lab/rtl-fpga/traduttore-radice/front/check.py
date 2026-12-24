@@ -96,9 +96,10 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         if found and not spoil: found = go(translation(True, watch))
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
 
-    def outputs_of(folder):
-        """the differences of the outputs with the model in this folder, whose registers are not looked at"""
-        second = bench.Reference(folder, net, fnx, outside, CACHE); second.state = []
+    def outputs_of(folder, tidy=False):
+        """the differences of the outputs with the model in this folder, whose registers are not looked at. tidy: but the bits past their width are taken away, as in the first comparison"""
+        second = bench.Reference(folder, net, fnx, outside, CACHE); second.unseen = tidy
+        if not tidy: second.state = []
         return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined else None) if x[1] == "output"]
 
     def outputs_only(options, public):
@@ -108,8 +109,10 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         finally: shutil.rmtree(other, ignore_errors=True)
 
     def shared(found):
-        """those of these differences with another model that the first model has too, in the same tick: there it is not that model that is different, it is us"""
-        mine = {(x[0], x[2]) for x in outputs_of(folder)} if found else (); return [x for x in found if (x[0], x[2]) in mine]
+        """those of these differences with another model that the first model has too, in the same tick, and the one without optimizations as well: there it is not that model that is different, it is us"""
+        for theirs in (lambda: outputs_of(folder, True)), (lambda: outputs_only(["-O0"], True)):
+            if found: mine = {(x[0], x[2]) for x in theirs()}; found = [x for x in found if (x[0], x[2]) in mine]
+        return found
     found, undefined = compare(ref); again = found
     if spoil and not found: return "same", f"{mistake}|"
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
@@ -185,7 +188,7 @@ def once(limit, memory, *args, **named):
     os.close(read); late = not parts or parts[-1] != b""
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
     status = os.waitpid(child, 0)[1]; text = b"".join(parts)
-    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
+    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
     return outcome, details.replace("\n", " ")
 
 

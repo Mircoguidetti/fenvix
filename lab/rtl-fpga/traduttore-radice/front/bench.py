@@ -12,6 +12,7 @@ import hashlib
 import os
 import random
 import re
+import signal
 import subprocess
 import sys
 
@@ -145,9 +146,12 @@ class Layout:
             for i in range(words): data[4 * (at + i * n):4 * (at + (i + 1) * n)] = v[i].to_bytes(4 * n, "little")
 
 
+ENDLESS = 45   # seconds of processor for one evaluation of a model
+
+
 class Reference:
     def __init__(self, folder, net, fnx, clocks, cache):
-        self.net = net
+        self.net = net; self.unseen = False
         tree = net.tree; members = Members(folder)
         self.clocks = clocks; self.inputs = [(n, net.shape(v)) for v, n in net.inputs.items()]; self.outputs = [(n, net.shape(v)) for v, n in net.outputs.items()]
         where = {v: members.place(n, d.get("origName", "")) for v, (n, d) in tree.variables.items()}
@@ -192,7 +196,13 @@ class Reference:
         self.model = self.lib.make(); self.now = {x: 0 for n, s in self.inputs for x in ports(n, s)}; self.send()
 
     def send(self, **values):
-        self.now.update(values); self.ins.put([[self.now[x] for x in ports(n, s)] for n, s in self.inputs]); self.lib.inputs(self.model, self.ins.buffer); self.lib.eval(self.model)
+        self.now.update(values); self.ins.put([[self.now[x] for x in ports(n, s)] for n, s in self.inputs]); self.lib.inputs(self.model, self.ins.buffer); self.run("eval")
+
+    def run(self, *what):
+        """some models of Verilator have a loop that never ends: SIGVTALRM stops the whole process, and check.once says so"""
+        signal.setitimer(signal.ITIMER_VIRTUAL, ENDLESS)
+        for f in what: getattr(self.lib, f)(self.model)
+        signal.setitimer(signal.ITIMER_VIRTUAL, 0)
 
     def read_outputs(self): self.lib.outputs(self.model, self.outs.buffer); return {x: v for (n, s), words in zip(self.outputs, self.outs.get()) for x, v in zip(ports(n, s), words)}
 
@@ -206,7 +216,7 @@ class Reference:
 
     def write_state(self, values):
         """puts values in the registers, then lets the circuit follow them: the wires, and what starts because a clock or a reset made inside has changed"""
-        self.layout.put([values[v] for v in self.state]); self.lib.set_state(self.model, self.layout.buffer); self.lib.settle(self.model); self.lib.eval(self.model)
+        self.layout.put([values[v] for v in self.state]); self.lib.set_state(self.model, self.layout.buffer); self.run("settle", "eval")
 
 
 def level(period, phase, t): return int(t >= phase and (t - phase) // (period // 2) % 2 == 0)
@@ -403,6 +413,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     def state(k):
         """the same for registers and memories; after a difference our translation goes on from the state of Verilator"""
         ours.settle(); theirs, found = ref.read_state(), []
+        if ref.unseen: return [], {}
         for v, words in theirs.items():
             if v in net.registers and v not in net.memory_ids and k >= 0:
                 for j, x in enumerate(words):

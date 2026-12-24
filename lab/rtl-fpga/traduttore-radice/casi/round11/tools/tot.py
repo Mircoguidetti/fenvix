@@ -30,4 +30,4 @@ t=collections.Counter()
 for s,c in smp.items():
     if s!='ChiBench': t.update(c)
 print('sample without ChiBench',dict(t),sum(t.values()))
-print('mutants',dict(mut)); print('regress',dict(reg),'lost',lost); print('public plain',dict(plain),sum(plain.values()))
+good=mut['seen']+mut['rare']; print('mutants',dict(mut),f"{100*good/max(good+mut['not seen'],1):.1f}% seen; the plan wants at least 95" if mut else ''); print('regress',dict(reg),'lost',lost); print('public plain',dict(plain),sum(plain.values()))

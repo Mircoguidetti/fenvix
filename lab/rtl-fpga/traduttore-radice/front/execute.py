@@ -69,6 +69,7 @@ class Runner:
         self.junk = junk
         self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
+        self.strides = {}     # vector -> set of (k, r, width): written at positions that are r more than a multiple of 2**k
         self.lanes = {}       # array -> set of (low, width) that some path may write inside any of its elements
         self.kinds = {}       # variable -> set of "=" and "<="
         self.reads = set()    # variables that were read before being written here
@@ -249,7 +250,9 @@ class Runner:
             for k in range(g.width(a)): r = g.mux(g.extract(a, k, 1), g.const(k + 1, w), r)
             return r
         if t == "EXPRSTMT" and not self.conditional:   # some statements, then a value
-            if self.block(n.get("stmtsp", []), st) is not st: raise Stop(f"{place(n)}: a jump inside an expression")
+            around = self.around; self.apart(n, around); r = self.block(n.get("stmtsp", []), st); self.around = around
+            if r is None or r.path != st.path: raise Stop(f"{place(n)}: a jump inside an expression")
+            if r is not st: st.now, st.later, st.array_now, st.array_later, st.bound = r.now, r.later, r.array_now, r.array_later, r.bound
             return self.expr(n["resultp"][0], st)
         if t in ("POW", "POWSU", "POWUS", "POWSS"): return self.power(n, st)
         if t in ("STREAML", "STREAMR"):
@@ -365,7 +368,7 @@ class Runner:
 
     def statement(self, n, st):
         t, g = n["type"], self.g
-        self.steps += 1
+        self.steps += 1; self.around = n["condp"][0] if n.get("condp") else n
         if self.steps > MAX_STEPS: raise Stop(f"{place(n)}: too many steps, or a loop whose number of rounds is not constant")
         if t in ("ASSIGN", "ASSIGNW", "ASSIGNDLY"):
             s = self.tree.shape(n["lhsp"][0].get("dtypep"))
@@ -375,6 +378,7 @@ class Runner:
         if t == "IF":
             c = self.bool(n["condp"][0], st)
             if self.frames and g.value(c) is None and g.never(g.both(st.path, c)): c = g.const(0, 1)   # where a function that calls itself ends
+            elif self.frames and g.value(c) is None and g.never(g.both(st.path, g.invert(c))): c = g.const(1, 1)
             jump = f"{place(n)}: a jump (return, break, continue, disable) from inside an `if` that goes on for the other paths: the pass `dfg` of Verilator 5.054 gives it the wrong value"
             if g.value(c) is not None:
                 if n["condp"][0]["type"] != "CONST" and self.jumps(n): self.jumped.add(jump)   # the pass `dfg` does not know yet that only one path is possible
@@ -528,7 +532,8 @@ class Runner:
             if at is None and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
             if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
-            first, last = (low, low + w) if known else (0, s.width) if self.logic else (self.lowest(at), self.furthest(at) + g.width(value))   # logic that writes a bit at a position that changes: for Verilator the others are its own too
+            first, last = (low, low + w) if known else (self.lowest(at), self.furthest(at) + g.width(value))
+            self.strides.setdefault(var, set()).add((*((64, low) if known else self.steady(at)), w))
             if first < s.width: self.note(var, first, min(last, s.width) - first, later)
             (st.later if later else st.now)[var] = new
             if not later: st.bound |= {var}
@@ -546,12 +551,31 @@ class Runner:
             if later and self.loops: self.unordered.add(var)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written
                 self.partial.add(var)
+                if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
+                if s.width > 64 and self.furthest(at) + g.width(value) > (s.width + 31) // 32 * 32: raise Stop(f"{place(n)}: bits that may be written past the end of an element of an array, where Verilator writes them in the next element")
                 if later: self.placed.add(var)
                 old = after(g, self.element(st, var, address), address, st.array_later.get(var, ())) if later else self.element(st, var, address)
                 value, position = g.insert_at(old, value, at), 0
             else: position = 0 if at is None else g.value(at)
             if position < s.width: log[var] = log.get(var, NOTHING).add(Write(st.path, address, position, g.extract(value, 0, min(w if position else g.width(value), s.width - position))))
         else: raise Stop(f"{place(n)}: assignment to a {t}")
+
+    def steady(self, i):
+        """(k, the last k bits of a position), for the bits that never change: the column of a table when only the row does"""
+        g = self.g; op, w, args, numbers = g.nodes[i]
+        if op == "const": return w, numbers[0]
+        if op == "concat":
+            k, r = self.steady(args[-1])
+            if k == g.width(args[-1]) and len(args) > 1: k2, r2 = self.steady(args[-2]); return k + k2, r2 << k | r
+            return k, r
+        if op != "add": return 0, 0
+        parts = [self.steady(a) for a in args]; k = min(x for x, _ in parts); return k, sum(r for _, r in parts) & (1 << k) - 1
+
+    def apart(self, n, around):
+        """a function that stays inside of an expression and writes a variable that the rest of the expression uses: in the C++ of Verilator the compiler chooses what comes first"""
+        made = {x["varScopep"] for x in walk(n) if x["type"] == "VARREF" and x.get("access") != "RD" and x.get("varScopep") and not re.search(r"__V(func|task)_", x.get("name", ""))}; own = {id(x) for x in walk(n)} if made else ()
+        for x in walk(around) if made else ():
+            if x["type"] == "VARREF" and x.get("varScopep") in made and id(x) not in own: raise Stop(f"{place(n)}: a function that writes {x['name']}, in an expression that uses it too: the C++ of Verilator does not say what comes first")
 
     def lowest(self, i):
         """a position is never below this: an element of a table at a constant row and a column that changes"""
@@ -561,6 +585,7 @@ class Runner:
             r = 0
             for a in args: r = r << g.width(a) | self.lowest(a)
             return r
+        if op == "mul" and g.highest(args[0]) * g.highest(args[1]) < 1 << w: return self.lowest(args[0]) * self.lowest(args[1])
         return sum(map(self.lowest, args)) if op == "add" and sum(map(g.highest, args)) < 1 << w else 0
 
     def furthest(self, at):
@@ -591,7 +616,7 @@ def is_int(n, runner):
     t, side = n["type"], lambda k: is_int(n[k][0], runner)
     if t in COMPARE or t in ("REDOR", "REDAND", "LOGNOT", "LOGAND", "LOGOR", "LOGEQ"): return True
     if t == "ARRAYSEL": return runner.width(n) <= 16
-    if t in ("EXTEND", "NOT", "NEGATE", "SHIFTR"): return side("lhsp")
+    if t in ("EXTEND", "NOT", "NEGATE", "SHIFTL", "SHIFTR"): return side("lhsp")
     if t in ("AND", "OR", "XOR", "ADD", "SUB", "MUL"): return side("lhsp") and side("rhsp")
     return t == "COND" and side("thenp") and side("elsep")
 
