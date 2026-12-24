@@ -7,6 +7,7 @@ chip e non cambia mai, anche se le altre parole dello stesso registro non viaggi
 """
 import collections
 import json
+import math
 import os
 import pickle
 
@@ -127,21 +128,21 @@ def memory_groups(g, d):
 
 
 def spread_memories(g, d, fits):
-    """another partition where the memories of each FPGA have room, or None if neither search finds one. First the groups with a WIDE memory,
-    which can make room for others, then those with most words. At most so many operations in an FPGA:
+    """another partition where the memories of each FPGA have room, or None if no search finds one. First the groups with a WIDE memory,
+    which can make room for others, then those with most words; then the same searches with no memory counted as WIDE. At most so many operations in an FPGA:
     first HIGHER times the average, or what is needed anyway; then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
-    groups, free = memory_groups(g, d)
-    top = sum(free) + sum(n for _w, _k, n, _h in groups)
-    groups.sort(key=lambda x: (max(x[0]) <= WIDE, -sum(x[0])))
-    for stay in (True, False):
-        where = _spread(groups, free, d.F, fits, top, stay)             # is there any at all?
+    found, free = memory_groups(g, d)
+    top = sum(free) + sum(n for _w, _k, n, _h in found)
+    for wide, stay in ((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False)):      # each order misses what the other finds
+        groups = sorted(found, key=lambda x: (max(x[0]) <= wide, -sum(x[0])))
+        where = _spread(groups, free, d.F, fits, top, stay, wide)       # is there any at all?
         if where:
             break
     else:
         return None
     ceiling = max(HIGHER * top / d.F, *free, min(free) + max(n for _w, _k, n, _h in groups))
     while ceiling < top:
-        level = _spread(groups, free, d.F, fits, ceiling, stay)
+        level = _spread(groups, free, d.F, fits, ceiling, stay, wide)
         if level:
             where = level
             break
@@ -149,15 +150,15 @@ def spread_memories(g, d, fits):
     return {**d.blocco_pozzo, **{key: p for (_w, keys, _n, _h), p in zip(groups, where) for key in keys}}
 
 
-def _spread(groups, free, F, fits, ceiling, stay):
+def _spread(groups, free, F, fits, ceiling, stay, wide):
     """-> the FPGA of each group, or None. Each one stays where it is if it can, if not it goes where there are fewer words. Without `stay` it does not matter
-    where they are: those with a WIDE memory go where there are fewer words, the others where there are more.
+    where they are: those with a memory of more than `wide` words go where there are fewer words, the others where there are more.
     When one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times."""
     there, load = [[] for _ in range(F)], list(free)
 
     def choices(i):                                           # the best at the end
         words, _keys, _size, home = groups[i]
-        sign = 1 if stay or max(words) > WIDE else -1
+        sign = 1 if stay or max(words) > wide else -1
         return sorted(range(F), key=lambda p: (stay and p != home, sign * sum(there[p]), p), reverse=True)
     where, open_, steps = [], [choices(0)], 0
     while len(where) < len(groups):

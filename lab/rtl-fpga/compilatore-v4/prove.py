@@ -1112,7 +1112,7 @@ def split_uno(s):
     return collections.Counter({what: 1} if what == 'found' else {'SBAGLIATO': 1, f'seme {s}: {what}': 1})
 
 
-FEW_SPLITS = 4, 14, 19, 63, 139, 164, 254, 359, 434, 463                   # quick ones, that the first search alone or another order do not find
+FEW_SPLITS = 1438, 4, 14, 19, 63, 139, 164, 254, 359, 434, 463                   # quick ones, that the first search alone or another order do not find
 
 
 def sure_splits(_s=0):
@@ -1126,15 +1126,16 @@ def sure_splits(_s=0):
         count['only those that must move' if sum(after[keys[0]] != home for _w, keys, _n, home in groups) == 7 else 'SBAGLIATO'] += 1
         some = [([9], 'c'), ([5, 5], 'b'), ([16384, 1], 'a'), ([16385], 'wide'), ([20000, 1], 'wider'), ([9000, 9000], 'tied')]
         fronte.memory_groups = lambda _g, _d: ([(w, [n], 10, 0) for w, n in some], [0, 0])
-        for first in (1, 2, 3):                               # the first call that finds something: the ceilings after it ask in the same way
+        for first in (1, 2, 3, 4, 5):                         # the first call that finds something: the ceilings after it ask in the same way
             asked.clear()
-            fronte._spread = lambda groups, _free, _F, _fits, _ceiling, stay, first=first: asked.append((*(k[0] for _w, k, _n, _h in groups), stay)) or ([0] * 6 if len(asked) == first else None)
+            fronte._spread = lambda groups, _free, _F, _fits, _ceiling, stay, _wide, first=first: asked.append((*(k[0] for _w, k, _n, _h in groups), stay)) or ([0] * 6 if len(asked) == first else None)
             fronte.spread_memories(None, types.SimpleNamespace(F=2, blocco_pozzo={}), None)
-            order = ('wider', 'wide', 'tied', 'a', 'b', 'c')
-            right = [(*order, True), (*order, False)][:first] + ([(*order, first == 1)] * 7 if first < 3 else [])
+            order, plain = ('wider', 'wide', 'tied', 'a', 'b', 'c'), ('wider', 'tied', 'a', 'wide', 'b', 'c')
+            right = [(*order, True), (*order, False), (*plain, True), (*plain, False)][:first]
+            right += right[-1:] * 7 if first < 5 else []
             count['searches in order' if asked == right else 'SBAGLIATO'] += 1
         fronte._spread = spread                               # without `stay`: the wide ones apart, the others together
-        where = fronte._spread([([20000], 0, 1, 1), ([20000], 0, 1, 1), ([9000], 0, 1, 0), ([100], 0, 1, 1)], [0] * 3, 3, lambda _w, _limit: True, 9, False)
+        where = fronte._spread([([20000], 0, 1, 1), ([20000], 0, 1, 1), ([9000], 0, 1, 0), ([100], 0, 1, 1)], [0] * 3, 3, lambda _w, _limit: True, 9, False, 16384)
         count['where the second search puts them' if where == [0, 1, 0, 0] else 'SBAGLIATO'] += 1
     finally:
         fronte.memory_groups, fronte._spread = real, spread
@@ -1196,7 +1197,7 @@ def split_memories(_s=0):
         count['1,000 changed choices'] += fronte.SPLIT_STEPS == dividi4.FEW_STEPS == 1000
         for steps in range(10):
             fronte.SPLIT_STEPS = steps
-            found = fronte._spread(groups, [0, 0], 2, fits, 5, True)
+            found = fronte._spread(groups, [0, 0], 2, fits, 5, True, 100)
             count['the limit counts the changed choices' if (found is not None) == (steps >= 5) and set(tried) == {steps} else 'SBAGLIATO'] += 1
             tried.clear()
     finally:
@@ -2485,13 +2486,15 @@ GUASTI = [                                                    # (nome, regola de
     ('second try: not on the command line', '3.4', testo(C, 'r, nome = compila_una(q, o, seme, passi, tab, level)', 'r, nome = compila_una(q, o, seme, passi, tab, False)'), disk_again),
     ('second arrangement: the first ceiling is the average', '3.4', testo(dividi4, 'busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k)', 'busy, sum(g.pesi) / k)'), ceilings),
     ('memories not moved between FPGAs, on the command line', '3.2', testo(C, 'processi=processi, detto=detto, fits=o.fits)', 'processi=processi, detto=detto)'), disk_again),
-    ('memories moved between FPGAs: those of more than 16,384 words not first', '3.2', testo(fronte, '(max(x[0]) <= WIDE, -sum(x[0]))', '-sum(x[0])'), sure_splits),
-    ('memories moved between FPGAs: the biggest memory first, not the biggest group', '3.2', testo(fronte, '(max(x[0]) <= WIDE, -sum(x[0]))', '-max(x[0])'), sure_splits),
-    ('memories moved between FPGAs: only the first search', '3.2', testo(fronte, 'for stay in (True, False):', 'for stay in (True,):'), sure_splits),
-    ('memories moved between FPGAs: only the second search', '3.2', testo(fronte, 'for stay in (True, False):', 'for stay in (False,):'), sure_splits),
-    ('memories moved between FPGAs: the second search first', '3.2', testo(fronte, 'for stay in (True, False):', 'for stay in (False, True):'), sure_splits),
-    ('memories moved between FPGAs: the second search puts the big ones together', '3.2', testo(fronte, 'sign = 1 if stay or max(words) > WIDE else -1', 'sign = 1 if stay else -1'), sure_splits),
-    ('memories moved between FPGAs: the second search spreads all of them', '3.2', testo(fronte, 'sign = 1 if stay or max(words) > WIDE else -1', 'sign = 1'), sure_splits),
+    ('memories moved between FPGAs: those of more than 16,384 words not first', '3.2', testo(fronte, '(max(x[0]) <= wide, -sum(x[0]))', '-sum(x[0])'), sure_splits),
+    ('memories moved between FPGAs: the biggest memory first, not the biggest group', '3.2', testo(fronte, '(max(x[0]) <= wide, -sum(x[0]))', '-max(x[0])'), sure_splits),
+    ('memories moved between FPGAs: only the searches where they stay if they can', '3.2', testo(fronte, '((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False))', '((WIDE, True), (math.inf, True))'), sure_splits),
+    ('memories moved between FPGAs: only the searches where they never stay', '3.2', testo(fronte, '((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False))', '((WIDE, False), (math.inf, False))'), sure_splits),
+    ('memories moved between FPGAs: the second search first', '3.2', testo(fronte, '((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False))', '((WIDE, False), (WIDE, True), (math.inf, True), (math.inf, False))'), sure_splits),
+    ('memories moved between FPGAs: only the searches with the wide ones first', '3.2', testo(fronte, '((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False))', '((WIDE, True), (WIDE, False))'), sure_splits),
+    ('memories moved between FPGAs: only the searches in order of words', '3.2', testo(fronte, '((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False))', '((math.inf, True), (math.inf, False))'), sure_splits),
+    ('memories moved between FPGAs: the second search puts the big ones together', '3.2', testo(fronte, 'sign = 1 if stay or max(words) > wide else -1', 'sign = 1 if stay else -1'), sure_splits),
+    ('memories moved between FPGAs: the second search spreads all of them', '3.2', testo(fronte, 'sign = 1 if stay or max(words) > wide else -1', 'sign = 1'), sure_splits),
     ('memories moved between FPGAs: the operations kept level only in the first search', '3.2', testo(fronte, 'while ceiling < top:', 'while ceiling < top and stay:'), sure_splits),
     ('second try: not with a memory without instructions', '3.4', testo(dividi4, "    try:\n        if level:\n            raise ErroreDividi(LEVEL)\n        return _memorie_o8", "    try:\n        if level and not sole:\n            raise ErroreDividi(LEVEL)\n        return _memorie_o8"), level_memories),
     ('memories moved between FPGAs: the operations do not count', '3.2', testo(fronte, 'if load[p] + size <= ceiling and fits(', 'if fits('), split_memories),
