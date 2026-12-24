@@ -1,0 +1,252 @@
+"""Programs on 1 to 4 whole CLs, reached only from the ports of the F2 shell and compared with the C++ model of the v4 core.
+
+`scambio-pcim/bench/real_cores.py` and `exchange-shell/tests/cores.py` are used from outside: the programs, the random runs and the comparison are
+theirs. Only the library changes (cl_top.sv, cl_patches.py). XCL_RTL: another folder with the files of ours, for the faults."""
+import ctypes
+import fcntl
+import os
+import random
+import shutil
+import sys
+
+import cl_patches
+from cl_patches import patches
+
+ROOT = os.path.normpath(os.path.join(cl_patches.HERE, '..'))
+sys.path.insert(0, ROOT)
+import make_rtl  # noqa: E402
+
+BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
+RTL = os.environ.get('XCL_RTL', os.path.join(ROOT, 'rtl'))
+AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
+os.environ['FNXS_BUILD'] = BUILD                                     # before anybody imports real_cores.py
+import cores  # noqa: E402
+
+real_cores = cores.real_cores
+r4, prove4, C4 = real_cores.rtl4, real_cores.prove4, real_cores.C4
+F3 = os.path.join(patches.LAB, 'fase3')
+INCLUDES = [os.path.join(AWS, 'hdk/common/shell_stable/design/interfaces'), os.path.join(AWS, 'hdk/cl/examples/CL_TEMPLATE/design'),
+            os.path.join(F3, 'f2'), os.path.join(patches.EXCHANGE, 'rtl')]
+STUB = os.path.join(AWS, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv')
+real_cores.FUNCTIONS.update(v_fill=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int64, ctypes.c_int]), v_rule7=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int, ctypes.c_int64]))
+DEFAULTS = False                                                    # True: the top with its own sizes, no -G at all
+MORE = {}                                                           # sizes that `lim` does not have
+_LIB = {}
+
+
+def library(conf, W, lim):
+    """`lim` in the names of carica4.LIMITI, as real_cores.Machine passes it"""
+    par = {} if DEFAULTS else dict({k: conf[k] for k in ('NX', 'NY', 'L', 'DP')}, W=W, **{r4.PARAMETRI[k]: v for k, v in lim.items() if k in r4.PARAMETRI}, **MORE)
+    copy = os.path.join(BUILD, 'source')
+    os.makedirs(BUILD, exist_ok=True)
+    with open(copy + '.lock', 'w') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        cl_patches.bench(copy)
+    sv = [*make_rtl.cl_files(RTL), os.path.join(cl_patches.HERE, 'cl_top.sv')]
+    host_c = [os.path.join(cores.HOST, 'exchange_platform.c'), os.path.join(F3, 'host', 'fnx_host.c')]
+    others = [os.path.join(patches.EXCHANGE, 'rtl', 'fnxs_crc.svh'), *(os.path.join(copy, *n) for n in (('bench', 'real_cores.cpp'), ('bench', 'memory.h'), ('host', 'fnxs_host.h'))),
+              *(os.path.join(patches.HERE, n) for n in ('cores_sdk.h', 'cores_redirect.h')), os.path.join(cores.HOST, 'exchange_platform.h'), *host_c,
+              *(os.path.join(F3, *n) for n in (('banco', 'piattaforma_cl.cpp'), ('banco', 'piattaforma_cl.h'), ('host', 'fnx_host.h'), ('host', 'fnx_cl_mappa.h'), ('host', 'piattaforma.h')))]
+    key = 'cl-' + real_cores.motore4.sha(*sv, *others) + '-' + ('-'.join(f'{k}{v}' for k, v in par.items()) or 'defaults')
+    if key in _LIB:
+        return _LIB[key]
+    folder = os.path.join(BUILD, key)
+    os.makedirs(folder, exist_ok=True)
+    lib = os.path.join(folder, 'libcl.so')
+    with open(os.path.join(folder, 'lock'), 'w') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if not os.path.exists(lib):
+            obj, inc = os.path.join(folder, 'obj'), os.path.join(r4._esegui(['verilator', '--getenv', 'VERILATOR_ROOT']), 'include')
+            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cl_top', '--prefix', 'Vfnx_cl', '-Wno-fatal', '--x-assign', 'unique',
+                        '--x-initial', 'unique', *(['-DDEFAULTS'] if DEFAULTS else [f'-G{k}={v}' if k != 'SENZA_MEM' else f"-G{k}=2048'h{v:x}" for k, v in par.items()]),
+                        *('-I' + x for x in INCLUDES), '-CFLAGS', '-fPIC -O2', STUB, *sv])
+            c_inc = ['-I', cores.HOST, '-I', cores.SDK, '-I', os.path.join(F3, 'host'), '-I', os.path.join(F3, 'banco')]
+            r4._esegui(['gcc', '-std=c11', '-O2', '-msse4.2', '-fPIC', '-include', os.path.join(patches.HERE, 'cores_redirect.h'), *c_inc, '-c', host_c[0], '-o', os.path.join(obj, 'platform.o')])
+            r4._esegui(['gcc', '-std=c11', '-O2', '-fPIC', *c_inc, '-c', host_c[1], '-o', os.path.join(obj, 'fnx_host.o')])
+            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', patches.HERE, *c_inc,
+                        os.path.join(copy, 'bench', 'real_cores.cpp'), os.path.join(F3, 'banco', 'piattaforma_cl.cpp'), os.path.join(obj, 'platform.o'), os.path.join(obj, 'fnx_host.o'),
+                        os.path.join(obj, 'Vfnx_cl__ALL.a'), os.path.join(obj, 'libverilated.a'), '-Wl,-Bsymbolic', '-pthread', '-latomic', '-o', lib + '.tmp'])
+            os.replace(lib + '.tmp', lib)
+            shutil.rmtree(obj, ignore_errors=True)
+    _LIB[key] = real_cores.motore4.tipi(ctypes.CDLL(lib), real_cores.FUNCTIONS)
+    return _LIB[key]
+
+
+real_cores.library = library
+
+
+# ------------------------------------------------------------------ test 4: the exchange full, then rule 7
+# Lines of the two lots for the host. With Q = 4 the queue of a machine (1,024 lines) is full: 1,020 of these. Three messages, 383 lines, fit in the
+# smallest ring (512, headers included), 508 lines in the buffer of the exchange: the other 129 stay in the machine, and only its reset can clear them
+LINES = (128, 127)
+STATE = 15000                                                        # slot of the counter that goes to the next FPGA
+
+
+def full_program(conf, F, linked):
+    """Every FPGA sends the host two long lots, whose words change with the input and with the Vcycle; `linked`: and a counter to the next FPGA."""
+    L, nc = conf['L'], conf['NX'] * conf['NY']
+    per = 32 * sum(LINES) // nc                                      # XSENDs of a core: the same 100 registers over and over
+    assert per * nc == 32 * sum(LINES)
+    lanes = min(nc, conf.get('CN', 8))
+    gap = -(-nc // lanes)                                            # cycles between two XSENDs of a core: the collection takes `lanes` words per cycle
+    istr, lots, outputs = {}, [], {}
+    for f in range(F):
+        for c in range(nc):
+            x = [(0, 'XRCV', dict(rd=1, posto=0)), (L, 'ADD', dict(rd=10, a=10, b=1)), *((2 * L + 2 + q, 'ADD', dict(rd=100 + q, a=10, b=400 + q)) for q in range(100)),
+                 *((3 * L + 104 + gap * q, 'XSEND', dict(slot=2048 * c + q, a=100 + q % 100)) for q in range(per))]
+            if c == 0 and linked:
+                x += [(1, 'XRCV', dict(rd=2, posto=1)), (L + 1, 'ADD', dict(rd=11, a=11, b=2)), (3 * L + 104 + gap * per, 'XSEND', dict(slot=STATE, a=11))]
+            istr[f, c] = x
+        box = [dict(casella=2048 * c + q, uscita=[f'o{f}_{c}', q]) for q in range(per) for c in range(nc)]
+        lots += [dict(tipo='uscita', da=f, a='host', voci=box[:32 * LINES[0]]), dict(tipo='uscita', da=f, a='host', voci=box[32 * LINES[0]:]),
+                 dict(tipo='ingresso', da='host', a=f, scadenza=0, voci=[dict(ingresso=[f'i{f}', 0], posti=[[c, 0] for c in range(nc)])])]
+        if linked:
+            lots.append(dict(tipo='stato', da=f, a=(f + 1) % F, scadenza=0, voci=[dict(casella=STATE, stato=[f's{f}', 0], posti=[[0, 1]])]))
+        outputs.update({f'o{f}_{c}': dict(w=16 * per, parole=[[f, c, 100 + q % 100] for q in range(per)]) for c in range(nc)})
+    doc, istr = prove4.a_mano(conf, istr, lots, Q=4, F=F, vcpl=gap * per + 8 * L + 900, uscite=outputs, ingr={f'i{f}': dict(w=16) for f in range(F)},
+                              cassetta={(f, 0): [[1, 1000 + (f - 1) % F]] for f in range(F)} if linked else None,
+                              registri={**{f'r{f}_{c}': dict(w=16, padrone=[[f, c, 10]], copie=[]) for f in range(F) for c in range(nc)},
+                                        **({f's{f}': dict(w=16, padrone=[[f, 0, 11]], copie=[]) for f in range(F)} if linked else {})})
+    for k in doc['core']:
+        k['init'] = [[10, 77 * k['fpga'] + k['core']], [11, 1000 + k['fpga']]] + [[400 + q, 513 * q + 64 * k['fpga'] + k['core']] for q in range(100)]
+    return doc, istr
+
+
+def full(seed, no_rst=False, stopped=None):
+    """The rings of the host fill up in every FPGA; then rule 7. With the reset nothing old may arrive, and the next run, same number and other inputs, is the one of the model.
+    `stopped`: the machines have ended their run, with old lines still in their queues (otherwise they are still running)."""
+    r = random.Random(f'full {seed}')
+    conf, F = real_cores.CONF[seed % 2], (2, 3, 1, 4)[seed // 2 % 4]
+    stopped = seed // 8 % 2 == 1 if stopped is None else stopped
+    # a lot for the host with no room holds up those for the other FPGAs behind it: linked machines wait for each other and never stop
+    doc, istr = full_program(conf, F, F > 1 and not stopped)
+    car = C4.Caricatore(doc, istr, prove4.limiti(conf))
+    prove4.valida(car, seed)
+    m = real_cores.Machine(car, seed, conf, real_cores.random_times(r), 9, r.choice([5, 100, 800]), r.choice([0, 500]))
+    inputs = lambda: {f'i{f}': r.getrandbits(16) for f in range(F)}
+    m.corsa(r.choice([1, 2]), lambda k: {f'i{f}': 9 * k + f for f in range(F)})
+    m.svuota()
+    m.scrivi_ingressi_fermi(inputs())
+    m._bene(m.v.v_prepare(m.b, car.p.Q if stopped else 1000, 0, 0, None, 0, 0, (m.corsa_n + 1) & 0xFFFF, 0, 0))
+    m._bene(m.v.v_fill(m.b, 200000, stopped))
+    m._bene(m.v.v_rule7(m.b, no_rst, 60000))
+    m.ricarica()
+    m.scrivi_ingressi_fermi(inputs())
+    m.corsa(3)
+    m.confronta_n1()
+    return dict(programmi=1, **m.conti)
+
+
+# ------------------------------------------------------------------ what core-v4-shell/prove_cl4.py does with the test ring, with the exchange
+sys.path.insert(0, os.path.join(patches.LAB, 'core-v4-shell', 'banco'))
+import specchio  # noqa: E402
+
+SIZES = [dict(NX=2, NY=2, L=4, DP=3, DT=2), dict(NX=3, NY=2, L=14, DP=3, DT=2)]        # as over there; DP and DT are those of the CL
+LARGE = dict(NX=8, NY=8, L=14, DP=3, DT=2)
+TODAY = dict(L=14, NX=8, NY=8, W=16384, CP=256, CN=8, NLOT=64, NAG=256, XF=512, NRIGHE=1024, NRAC=4096, NCON=4096, P=4096, DT=2, DP=3)
+WITHOUT = 0b0110                                                     # cores without local memory
+
+
+def program(kind, seed, conf, rounds=4, W=None, runs=None, **par):
+    """`a_specchio`: two FPGAs that send each other the same things; `con_fermata`: one alone, whose stop lot goes to itself and to the host"""
+    r = random.Random(f'{kind} {seed}')
+    if W:
+        par['W'] = W
+    doc, istr, _c = getattr(specchio, kind)(f'{kind} {seed}', densita=r.choice([1, .9, .5]), senza_mem=conf.get('SENZA_MEM', 0), NX=conf['NX'], NY=conf['NY'], L=conf['L'], **par)
+    m = real_cores.machine(doc, istr, conf, seed if runs is None else runs)          # `runs`: another transport and other runs for the same program
+    prove4.corse(m, r, seed if runs is None else runs, rounds)
+    return m
+
+
+def counts(m):
+    return dict(programmi=1, **m.conti)
+
+
+def commands(seed):
+    """What the host must not do while the machines run, and the reset of the cores in the middle of a run: after it everything is clean, and a load puts everything right."""
+    conf = SIZES[seed % 2]
+    m = program('a_specchio', 1000 + seed, conf, 1)
+    reg = lambda n: C4.a_macchina(C4.Z_REG, n)
+    # 8 registers in a row that no instruction names, high ones: whatever is in them can only come from the host
+    named = {x for w in m.car.istr.values() for i in w for x in prove4.ISA.decodifica(prove4.TAB, i)[1].values() if isinstance(x, int)}
+    r0 = next(r for r in range(2040, 0, -1) if not named & set(range(r, r + 8)))
+    mine = C4.a_core(0, C4.SP_REG, r0)
+    m.svuota()
+    before = [m.leggi_host(0, mine + i) for i in range(8)]
+    m.scrivi_ingressi_fermi({n: 0x5A5A & (1 << x['w']) - 1 for n, x in m.p.ingressi.items()})
+    for k, (what, do) in enumerate({'a machine register': lambda: m.scrivi_host(0, [(reg(C4.M_VCPL), 7)]), 'a core register': lambda: m.scrivi_host(0, [(mine, before[0] ^ 0x155)]),
+                                    'a read of a core': lambda: m.leggi_host(0, mine), 'a DMA write': lambda: m.scrivi_host(0, [(mine + i, before[i] ^ 0x2AA) for i in range(8)]),
+                                    'the stop mask': lambda: m.scrivi_host(0, [(reg(C4.M_MASCHERA), 3)])}.items()):
+        m._bene(m.v.v_prepare(m.b, 1000000, 0, 0, None, 0, 0, 100 + k, 0, 0))
+        m.passa(3000)
+        assert m.leggi_host(0, reg(C4.M_STATO)) == 2 and m.leggi_host(0, reg(C4.M_ERRORI)) == 0, f'{what}: the run did not start clean'
+        do()
+        assert m.leggi_host(0, reg(C4.M_ERRORI)) == 1, f'{what} while running: errors {m.leggi_host(0, reg(C4.M_ERRORI))}, not bit 0 alone'
+        m._bene(m.v.v_crash(m.b, k % 2, 0))                          # rule 7 with register 0x30, or the AFI loaded again
+        for f in range(2):
+            now = [m.leggi_host(f, reg(n)) for n in (C4.M_STATO, C4.M_ERRORI, C4.M_J, C4.M_VCPL, C4.M_MASCHERA)]
+            assert now == [0] * 5, f'{what}: after the reset FPGA {f} is not clean: {now}'
+        assert [m.leggi_host(0, mine + i) for i in range(8)] == before, f'{what}: it went through'
+        m.ricarica()
+        m.scrivi_ingressi_fermi({n: 0x5A5A & (1 << x['w']) - 1 for n, x in m.p.ingressi.items()})
+    prove4.corse(m, random.Random(seed), seed, 3)
+    return counts(m)
+
+
+def large(seed):
+    """The top with its own sizes, which nothing here passes: they must be those of today, and programs made for them must be right."""
+    global DEFAULTS
+    DEFAULTS = True
+    try:
+        m = program(('a_specchio', 'con_fermata')[seed % 2], seed + 1, LARGE, 2, W=TODAY['W'])
+        for f in range(m.p.F):
+            sizes = m.car.controlla_misure(lambda a, f=f: m.leggi_host(f, a))
+            assert sizes == TODAY, f'sizes of the top as it is: {sizes}, today {TODAY}'
+        return counts(m)
+    finally:
+        DEFAULTS = False
+
+
+def sizes(seed):
+    """Every size different from the one of today and from the others: each must get to the machine."""
+    global MORE
+    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=128, XF=1024, NRIGHE=512, NRAC=2048, NCON=1024, DT=3)
+    MORE = dict(P=2048)
+    try:
+        m = program('a_specchio', 7 + seed, dict(want, DP=6, SENZA_MEM=0b10), 2, CP=128)
+        for f in range(2):
+            got = m.car.controlla_misure(lambda a, f=f: m.leggi_host(f, a))
+            assert got == dict(want, P=2048, DP=6, W=64), f'sizes {got}'
+            assert [m.leggi_host(f, C4.a_core(c, C4.SP_CTL, C4.CTL_MEM)) != 0 for c in (0, 1)] == [True, False], 'the wrong core has no memory'
+        return counts(m)
+    finally:
+        MORE = {}
+
+
+REST = {'sizes': sizes, 'mirror': lambda s: counts(program('a_specchio', s // 2, SIZES[s % 2])), 'stop': lambda s: counts(program('con_fermata', s // 2, SIZES[s % 2])),
+        'crowded': lambda s: counts(program('a_specchio', 0, SIZES[s % 2], 6, runs=s, registri=100, uscite=130, copie=0, vcpl=1500)),
+        'no memory': lambda s: counts(program(('a_specchio', 'con_fermata')[s % 2], 99, dict(SIZES[0], SENZA_MEM=WITHOUT))),
+        'commands': commands, 'large': large, 'full': full, 'full no rst': None}
+CASES = [('circuits', 60), ('dense', 100), ('crashes', 60), ('starts', 30), ('outputs', 20), ('inputs', 30), ('no rst', 8),                                  # cores.py: 271 programs and 29 that do not compile
+         ('sizes', 2), ('mirror', 24), ('stop', 24), ('crowded', 12), ('no memory', 2), ('commands', 6), ('large', 2), ('full', 32), ('full no rst', 16)]
+
+
+def one(job):
+    """(group, seed) -> (group, seed, counts, error or None, note)"""
+    group, seed = job
+    if group == 'full no rst':                                       # the fault of rule 7: every case must fail, those with a stopped machine because something old arrives
+        stopped = seed // 8 % 2 == 1
+        try:
+            full(seed, no_rst=True)
+        except Exception as e:                                       # noqa: BLE001
+            old = 'OLD TRAFFIC' in str(e)
+            right = old or not stopped and any(w in str(e) for w in ('the transport does not empty', 'machine stuck', 'different state', 'output', 'errors'))
+            return group, seed, dict(programmi=1), None if right else f'wrong failure: {type(e).__name__}: {e}', 'old traffic seen' if old else 'machine not free'
+        return group, seed, {}, 'the full exchange without the reset of the cores goes unseen', ''
+    if group not in REST:
+        g, s, c, e = cores.one((True, group, seed))
+        return g, s, c, e, ''
+    try:
+        return group, seed, REST[group](seed), None, ''
+    except Exception as e:                                           # noqa: BLE001
+        return group, seed, {}, f'{type(e).__name__}: {e}', ''
