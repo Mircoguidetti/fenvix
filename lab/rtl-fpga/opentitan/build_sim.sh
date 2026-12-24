@@ -1,0 +1,40 @@
+#!/bin/bash
+# Builds the Verilator bench of OpenTitan (chip_sim_tb), with Verilator 5.054, in one of two variants.
+# Usage: bash build_sim.sh setup OT_FOLDER SETUP_FOLDER                 FuseSoC writes the file list, once
+#        bash build_sim.sh build SETUP_FOLDER VARIANT THREADS [JOBS]    -> SETUP_FOLDER/VARIANT-tN/Vchip_sim_tb
+# VARIANT: opentitan  the options of OpenTitan (chip_sim.core), with only what 5.054 needs: C++17, --no-timing and -Wno-ENUMVALUE
+#          fast       no trace, no RVFI, -O3 --x-assign fast --x-initial fast --no-assert, clang -O3 -march=native
+#          fast-gcc   as fast, with g++
+# Needs fusesoc (setup) and verilator (build) in the PATH, and libelf: ELF_DEV, when set, is a folder with usr/include and usr/lib.
+set -euo pipefail
+case ${1:-} in
+setup)
+  ot=$(cd "$2" && pwd); mkdir -p "$3"; out=$(cd "$3" && pwd)
+  [ "$(git -C "$ot" rev-parse HEAD)" = 9f20940d494a223cc950a5b98f748fb28109d458 ] || { echo "not the commit of the plan"; exit 2; }
+  fusesoc --cores-root="$ot" run --flag=fileset_top --target=sim --setup --build-root="$out" lowrisc:dv:chip_verilator_sim > "$out/setup.log" 2>&1 \
+    || { tail -20 "$out/setup.log"; exit 1; } ;;
+build)
+  root=$(cd "$2" && pwd); variant=$3; threads=$4; jobs=${5:-$(nproc)}; dir=$root/$variant-t$threads
+  [ "$(verilator --version | cut -d' ' -f2)" = 5.054 ] || { echo "Verilator 5.054 is needed"; exit 2; }
+  [ ! -e "$dir" ] || { echo "$dir exists already"; exit 2; }
+  mkdir "$dir"; cd "$dir"; list=$(ls "$root"/sim-verilator/*.vc)      # beside sim-verilator: the paths of the list are ../src/...
+  elf=${ELF_DEV:-}
+  common=(-CFLAGS "-std=c++17 -DVL_USER_STOP -DTOPLEVEL_NAME=chip_sim_tb ${elf:+-I$elf/usr/include}"
+          -LDFLAGS "-pthread -lutil ${elf:+-L$elf/usr/lib/x86_64-linux-gnu} -lelf"
+          -DDISABLE_PRIM_CDC_RAND_DELAY --no-timing -Wno-ENUMVALUE --unroll-count 512 -Wall -Wno-fatal --threads "$threads")
+  case $variant in
+    opentitan) cp "$list" files.vc; make=()
+      options=(--trace --trace-fst --trace-structs --trace-params --trace-max-array 1024 -CFLAGS "-Wall -DVM_TRACE_FMT_FST") ;;
+    fast|fast-gcc) grep -vx -- '-DRVFI=1' "$list" > files.vc; make=(OPT_FAST="-O3 -march=native" OPT_SLOW=-O1 OPT_GLOBAL="-O3 -march=native")
+      [ "$variant" = fast-gcc ] || make+=(CXX=clang++ LINK=clang++)
+      options=(-O3 --x-assign fast --x-initial fast --no-assert) ;;
+    *) echo "unknown variant"; exit 2 ;;
+  esac
+  { echo "verilator -f files.vc ${common[*]} ${options[*]}"; echo "make ${make[*]:-}"; } > options.txt; cat options.txt
+  start=$SECONDS
+  verilator -f files.vc "${common[@]}" "${options[@]}" > verilator.log 2>&1 || { grep -A6 '%Error' verilator.log | head -40; exit 1; }
+  echo "verilator $((SECONDS - start)) s"; start=$SECONDS
+  make -j "$jobs" -f Vchip_sim_tb.mk "${make[@]}" > make.log 2>&1 || { grep -m10 -A5 'error' make.log; tail -3 make.log; exit 1; }
+  echo "make $((SECONDS - start)) s"; ls -l Vchip_sim_tb ;;
+*) sed -n 2,9p "$0"; exit 2 ;;
+esac

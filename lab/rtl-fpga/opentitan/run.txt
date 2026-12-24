@@ -1,2 +1,3 @@
 1  2026-12-24  first build of the two programs
 2  2026-12-24  images printed in the log (artifacts cannot be read from the container)
+3  2026-12-24  the images are looked for in the runfiles of the tests

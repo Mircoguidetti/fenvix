@@ -9,13 +9,12 @@ git init -q .; git fetch -q --depth 1 https://github.com/lowRISC/opentitan "$com
 targets=(); for t in $tests; do targets+=("//sw/device/tests:${t}_sim_verilator"); done
 # DISABLE_VERILATOR_BUILD: the simulator is built apart, with Verilator 5.054; here only the software
 ./bazelisk.sh build --define DISABLE_VERILATOR_BUILD=true --show_progress_rate_limit=30 --curses=no "${targets[@]}"
-bin=$(./bazelisk.sh info --define DISABLE_VERILATOR_BUILD=true bazel-bin 2> /dev/null)
 for t in $tests; do
-  s=$bin/sw/device/tests/${t}_sim_verilator.bash; cp -L "$s" "$out/"; cat "$s"
-  # every image that the test script names, and the ELF of the program
-  grep -oE '[A-Za-z0-9_./-]+\.vmem' "$s" | sort -u | while read -r f; do
-    for r in "$s.runfiles/lowrisc_opentitan/$f" "$bin/$f" "$f"; do [ ! -e "$r" ] || { cp -L "$r" "$out/"; break; }; done; done
-  find "$bin/sw/device/tests/" -maxdepth 1 -name "${t}*sim_verilator*" \( -name '*.elf' -o -name '*.vmem' \) -exec cp -L {} "$out/" \;
+  s=$(./bazelisk.sh cquery --define DISABLE_VERILATOR_BUILD=true --output=files "//sw/device/tests:${t}_sim_verilator" 2> /dev/null | grep '\.bash$' | head -1)
+  echo "script: $s"; cat "$s"
+  # the images that the script loads (ROM, OTP, flash) are in the runfiles of the test
+  find -L "$s.runfiles" "${s%.bash}.runfiles" \( -name '*.vmem' -o -name "${t}*.elf" \) -type f 2> /dev/null | sort -u | while read -r f; do echo "$f"; cp -Lf "$f" "$out/"; done
+  [ -n "$(ls "$out"/${t}*.vmem 2> /dev/null)" ] || { echo "no image of $t: what the folders hold:"; find -L "$(dirname "$s")" -maxdepth 2 -name "${t}*" | head -40; exit 1; }
 done
 cd "$out"; ls -l
 # printed for images_from_log.py: the disassembly is large and stays out
