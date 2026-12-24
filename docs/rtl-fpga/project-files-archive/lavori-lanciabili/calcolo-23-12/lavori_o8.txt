@@ -1,0 +1,30 @@
+# nome giorni dipende_da(virgole o -)   Giorni del piano (da senior), STIMATI. Fonte nella colonna finale.
+CMP1 0.1 - giro 3 della prima parte del compilatore, in corso
+SHELL 0.25 - comandi della sintesi v4, secondo giro in corso
+SOGGI 0.5 - risultato della sintesi del core di oggi, in corso
+SV4 1 SHELL,SOGGI sintesi di prova v4 (6-16 h piu' il lancio), PIANO r. 461 e seguenti
+CMP2 9 CMP1 compilatore v4: 12 g (10+2) meno 3 gia' fatti (registri 1, due passi e stato morto 2)
+URAM 1 SV4 programma e memoria nelle URAM (PIANO r. 472)
+O8 3 CMP2 resto di O8, stesso thread del compilatore: 0 se la prima parte lo contiene gia (DICHIARATO), fino a 3 (PIANO r. 472)
+PCIM 3 - modulo dello scambio (divisione 3+2 dei 5 g decisa qui, STIMATO)
+INN 2 PCIM,SV4 innesto dello scambio nella shell
+C1 2 - corsia nel contratto
+C2 5 C1,CMP1 corsia nel compilatore
+C3 2 C1 corsia nell interprete, in un secondo thread: usa le regole di C1, non il compilatore (PIANO r. 497)
+C45 1.5 C2,C3 controllo dei riporti e C5a
+C5B 0.5 C45,CMP2,O8,SV4 calendario di lr10
+C6 2 C5B revisione
+SI 0.5 C6 si' di Mirco
+C7 8 SI circuito della corsia
+RT1 9.5 - programma host sul modello
+SIMCL 1 INN simulazione della CL con il kit AWS (PIANO r. 131, 448)
+RT2 5 RT1,SIMCL resto del programma host (14,5 - 9,5), parla con la CL
+LR10 1 CMP2,O8,URAM,INN,SV4,@CORSIA@ sintesi alla taglia di lr10
+S30 14 LR10 30 sintesi
+P1 7 S30,RT2 prove su 1 FPGA (la dipendenza da RT2 e messa da noi)
+F4S 7 P1 20 sintesi fase 4
+F4M 9 F4S misura e revisione fase 4
+F5A 14 RT2 primitive e riscv-tests
+F5B 7 F4M,F5A prova finale
+F6A 7 F4S riga di comando
+F6B 7 F5B,F6A pagina ed estraneo

@@ -1,0 +1,24 @@
+corsia con il suo circuito: fine al giorno 27.645; sintesi di lr10 al giorno 3.945
+  C1: puo partire al giorno 0, margine 0.7 giorni
+  C3: puo partire al giorno 0.18, margine 1.0 giorni
+  CMP2: puo partire al giorno 0.1, margine 0.6 giorni
+  RT1: puo partire al giorno 0, margine 16.6 giorni
+  PCIM: puo partire al giorno 0, margine 2.5 giorni
+  URAM: puo partire al giorno 1.5, margine 1.3 giorni
+  SV4: puo partire al giorno 0.5, margine 0.0 giorni
+corsia: Mirco dice no dopo la prova gratis: fine al giorno 26.925; sintesi di lr10 al giorno 3.225
+  C1: puo partire al giorno 0, margine 0.7 giorni
+  C3: puo partire al giorno 0.18, margine 1.0 giorni
+  CMP2: puo partire al giorno 0.1, margine 0.6 giorni
+  RT1: puo partire al giorno 0, margine 15.9 giorni
+  PCIM: puo partire al giorno 0, margine 1.8 giorni
+  URAM: puo partire al giorno 1.5, margine 0.6 giorni
+  SV4: puo partire al giorno 0.5, margine 0.0 giorni
+sintesi di lr10 senza aspettare la corsia: fine al giorno 26.38; sintesi di lr10 al giorno 2.68
+  C1: puo partire al giorno 0, margine 24.2 giorni
+  C3: puo partire al giorno 0.18, margine 24.4 giorni
+  CMP2: puo partire al giorno 0.1, margine 0.8 giorni
+  RT1: puo partire al giorno 0, margine 15.4 giorni
+  PCIM: puo partire al giorno 0, margine 1.2 giorni
+  URAM: puo partire al giorno 1.5, margine 0.1 giorni
+  SV4: puo partire al giorno 0.5, margine 0.0 giorni

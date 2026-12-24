@@ -1,0 +1,29 @@
+Wed Dec 23 12:30:30 UTC 2026
+commit 7e39d9e0, Intel(R) Xeon(R) Processor @ 2.10GHz
+924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0  /tmp/k0chk/pico.fnxm
+== rtl-base
+G0 base: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+G0 base: OK
+- Verilator: $finish at 6ms; walltime 0.423 s; speed 14.689 ms/s
+rtl-base rc=0
+== gus-base
+G0 base: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+G0 base: OK
+- Verilator: $finish at 6us; walltime 26.693 s; speed 232.849 ns/s
+gus-base rc=0
+== rotto-base
+[10000005] %Fatal: tb_base.sv:50: Assertion failed in tb.banco: G0 base: ERRORE: nessun trap in 1000000 cicli
+rotto-base rc=1
+== sottile-base
+G0 base: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta cc24953d101cd4ef
+[6215325] %Fatal: tb_base.sv:58: Assertion failed in tb.banco: G0 base: ERRORE
+sottile-base rc=1
+
+== comandi (dalla cartella lab/rtl-fpga/g0-u0 al commit 7e39d9e0, L = cartella nuova)
+bash ../installa.sh                                        -> real	5m9.068s   (5 min 9 s)
+venv/bin/python -I guscio/prepara_pico.py L                -> real 1m25.797s
+bash costruisci.sh L gus-base; poi rtl-base rotto-base sottile-base
+L/obj-VARIANTE/Vtb +FIRMWARE=L/firmware.hex +FNXM=L/pico.fnxm   (le 4 varianti insieme, quindi i tempi sono indicativi)
+== memoria detta da Verilator
+rtl-base: - Verilator: cpu 0.421 s on 1 threads; allocated 4 MB
+gus-base: - Verilator: cpu 26.609 s on 1 threads; allocated 6 MB
