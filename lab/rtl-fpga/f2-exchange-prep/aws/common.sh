@@ -39,7 +39,8 @@ find_bucket() {
   local b names; names=$(grep -xE "$BUCKET_PREFIX[a-z0-9]{12}" <<<"$OUT" || true); BUCKET=""
   for b in $names; do
     if ask s3api get-bucket-tagging --bucket "$b" --query "TagSet[?Key=='$TAG'].Value | [0]" --output text; then [ "$OUT" = $TAG_VALUE ] || continue
-    else must s3api list-objects-v2 --bucket "$b" --max-keys 1 --query 'length(Contents || `[]`)' --output text; [ "$OUT" = 0 ] || continue; fi
+    elif ask s3api list-objects-v2 --bucket "$b" --max-keys 1 --query 'length(Contents || `[]`)' --output text; then [ "$OUT" = 0 ] || continue
+    else continue; fi                                                         # just deleted: AWS may go on listing it for a while
     BUCKET+=${BUCKET:+$'\n'}$b
   done
   if [ -n "${FNX_BUCKET:-}" ]; then grep -qxF "$FNX_BUCKET" <<<"$BUCKET" || die "il deposito $FNX_BUCKET non c'è, o non è di questi comandi"; BUCKET=$FNX_BUCKET; fi

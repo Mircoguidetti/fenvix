@@ -3,7 +3,7 @@
    replay_tests.py matrix <kind> <seed> <fpgas>       every FPGA in turn is the simulated one, 5 rounds over the turn of the run number
    replay_tests.py long <seed> <fpgas> <rounds>       many rounds in a row, exchange never turned off; prints cycles and memory
    replay_tests.py faults <seed> <fpgas>              every fault is seen, and the next round after a new start is right
-   replay_tests.py credits <seed> <fpgas>             a real core that sends without looking at the credits is seen; the right one is not stopped
+   replay_tests.py broken <seed> <fpgas> <which>      the real circuit broken in one way (0: not broken) is seen; the right one is never stopped
    replay_tests.py halfway <seed> <fpgas>             turned off, or killed, in the middle of a round, and started again
 The last line says `ok` or `FAIL`."""
 import os
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import record_replay as rr  # noqa: E402
 
-VCYCLES = 30
+VCYCLES, TRIALS = 30, 18                   # TRIALS: REPLAY_TRIALS of replay.h
 HEADER, LOT, MESSAGE = struct.Struct('<10I'), struct.Struct('<6i'), struct.Struct('<3I')
 
 
@@ -143,21 +143,33 @@ def faults(folder, seed, n):
     return f'{rec.n} FPGAs: ' + ', '.join(seen)
 
 
-def credits(folder, seed, n):
-    """as a user would call it, nobody slow (replay_many keeps some credits by itself), and with a slow fake"""
+FAULT = {'does not look at the CRC': 1, 'does not look at the session': 2}     # only a bad message shows it: this fault of the fakes, never put right
+UNSEEN = {'does not look at the room in the ring': 'the lots in flight take 24 lines at most, the ring has 2048',
+          'the credit before the lot is used': 'the place is read long before the next copy can come'}
+
+
+def broken(folder, seed, n, which):
+    """The real circuit broken in one way of record_replay.BROKEN (0: as it is), replayed as a user would (REPLAY_TRIALS rounds, nobody slow), every FPGA in
+    turn the real one: says how many times it is seen, and at least once it must be. The program matters: 32 3 is stopped by its stop lot after 2 Vcycles,
+    too few for the credits; the others never stop by themselves"""
     rec = rr.Recorded(folder, 'dense', int(seed), int(n), VCYCLES)
-    seen, tried = 0, [(real, 0, every) for real in range(rec.n) for every in (1, 20, 200)] + [(1, 100, 20), (1, 400, 20)]
-    for real, slow, every in tried:            # real, how slow FPGA 0 is, cycles of the board between two loops
-        for broken in (False, True):
-            p = rr.Replay(rec, real, int(seed), every=every, broken=broken)
-            p.how('slow', 0, 0, slow)
-            if broken:
-                wrong(p, 9, 1, 'copies without a credit')
-                seen += 1
-            else:
-                right(p, 9, 1)
-                p.stop()
-    return f'{rec.n} FPGAs: a machine that ignores the credits is seen {seen} times of {len(tried)}, the right one goes on'
+    name = (None, *rr.BROKEN)[int(which)]
+    seen, tried, why = 0, [(real, every) for real in range(rec.n) for every in (1, 200)], ''
+    for real, every in tried:
+        p = rr.Replay(rec, real, int(seed), every=every, broken=name)
+        if name in FAULT:                      # a right circuit stops here (group `faults`): going on is the wrong thing to do
+            p.how('fault', FAULT[name], (real + 1) % rec.n, 1, 0)
+            rounds, e = p.many(3, 1)
+            seen += p.count('faults') > 0 and rounds == 3
+            continue
+        rounds, e = p.many(TRIALS, 1)
+        seen += rounds < TRIALS
+        why = why or e
+        need(name or rounds == TRIALS, f'real {real}, every {every}: the right circuit is stopped, {e}')
+    need(not name or name in UNSEEN or seen, f'{name}: never seen')
+    if name in UNSEEN:
+        why = 'the program never gets there: ' + UNSEEN[name]
+    return f'{name or "the right circuit"}: seen {seen} of {len(tried)}   {why[:150]}'
 
 
 def halfway(folder, seed, n):
@@ -180,7 +192,7 @@ def halfway(folder, seed, n):
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as d:
         try:
-            print('ok   ', {'matrix': matrix, 'long': long, 'faults': faults, 'credits': credits, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
+            print('ok   ', {'matrix': matrix, 'long': long, 'faults': faults, 'broken': broken, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
         except rr.Difference as e:
             print('FAIL ', *sys.argv[1:], str(e)[:700])
             sys.exit(1)
