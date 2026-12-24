@@ -4,4 +4,4 @@ latch	normal	0/1	0	0	0	0	0	0	1704	0	0	0
 other_edge	normal	0/1	0	0	0	0	0	0	1704	0	0	0
 derived	normal	0/1	0	0	144	0	0	0	1560	0	0	0
 same_edge	normal	0/1	0	134	120	0	0	0	1450	0	0	0
-gated	normal	0/1	0	0	151	0	0	0	1556	0	0	0
+gated	normal	0/1	0	0	148	0	0	0	1556	0	0	0

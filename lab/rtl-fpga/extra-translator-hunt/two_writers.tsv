@@ -5,3 +5,4 @@ same_edge	normal	0/4	0	15	0	0	0	0	440	0	0	0
 clock2_together	normal	0/4	0	15	0	0	0	0	440	0	0	0
 reset_too	normal	0/4	0	15	0	0	0	0	440	0	0	0
 same_edge	-hold	0/10	0	6	0	0	0	0	178	0	0	0
+other_edge	-hold	0/10	0	0	0	0	0	0	184	0	0	0

@@ -1,4 +1,4 @@
-/* A module for Icarus (VPI): before the first statement every variable that is still unknown becomes 0, as in Verilator with --x-initial 0. A declaration with a value keeps it.
+/* A module for Icarus (VPI): at the end of time 0 every variable that is still unknown becomes 0, as in Verilator with --x-initial 0. A declaration with a value keeps it.
    gcc -shared -fPIC -I FOLDER_OF_vpi_user.h -o start_from_zero.vpi start_from_zero.c      then: vvp -M ITS_FOLDER -m start_from_zero ... */
 #include <stdlib.h>
 #include <vpi_user.h>
@@ -40,7 +40,8 @@ static PLI_INT32 start(p_cb_data d) {
 }
 
 static void enter(void) {
-    s_cb_data d = {.reason = cbStartOfSimulation, .cb_rtn = start};
+    static s_vpi_time zero = {.type = vpiSimTime};   /* at the end of time 0: a value put before the simulation starts is lost by some gates */
+    s_cb_data d = {.reason = cbReadWriteSynch, .cb_rtn = start, .time = &zero};
     vpi_register_cb(&d);
 }
 
