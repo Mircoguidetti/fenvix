@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <string>
 #include <vector>
 
 namespace {
@@ -52,10 +53,22 @@ uint64_t bits(const svBitVecVal *v, int lo, int n) {
     }
     return r;
 }
+// UVM starts the monitors in the order of their names, and Verilator wakes them in the order they started: mem, mmio, tile0, tile1, tile10, ...
+int rank_of(int agent) {
+    static std::vector<int> rank;
+    if (rank.empty()) {
+        std::vector<std::pair<std::string, int>> names;
+        for (int k = 0; k < 254; k++) names.push_back({std::to_string(k), k});
+        std::sort(names.begin(), names.end());
+        rank.resize(names.size());
+        for (size_t i = 0; i < names.size(); i++) rank[names[i].second] = (int)i;
+    }
+    return agent < 2 ? agent : 2 + rank[agent - 2];
+}
 Rec &add(uint32_t cycle, int agent, int place) {
     recs.emplace_back();
     Rec &r = recs.back();
-    r.key = (uint64_t)cycle << 16 | (uint64_t)agent << 4 | place;
+    r.key = (uint64_t)cycle << 16 | (uint64_t)rank_of(agent) << 4 | place;
     r.agent = agent; r.cycle = cycle;
     r.words = r.have = r.to_write = r.has_data = 0; r.source = 0; r.param = 0; r.req_cycle = 0;
     return r;
