@@ -3353,7 +3353,7 @@ round10/clk_unused.v	clk_unused				same
 round10/clkbr.sv	clkbr				same
 round10/clkcat.sv	clkcat				same
 round10/clkesc.sv	clkesc				same
-round10/dirty.v	dirty				two answers
+round10/dirty.v	dirty				same
 round10/div_crash.v	div_crash				same
 round10/div_crash4.v	div_crash4				same
 round10/div_crash5.v	div_crash5				same
@@ -3458,7 +3458,7 @@ round11/reviewer_b/findings/M7e_clock_da_catena_in_vettore.sv	f_split	-	clk=2		s
 round11/reviewer_b/findings/M7f_sva_ripetizione.sv	s_seq	-	clk=2		same
 round11/reviewer_b/findings/M7g_clocking_block.sv	pa3	-	clk=2		stop
 round11/reviewer_b/findings/P1_funzione_senza_valore.sv	v_noret2	-	clk=2		two answers
-round11/reviewer_b/findings/P2_selezione_oltre_la_fine.sv	a_wide	-	clk=2		two answers
+round11/reviewer_b/findings/P2_selezione_oltre_la_fine.sv	a_wide	-	clk=2		same
 round11/reviewer_b/findings/P3_c_int1.sv	c_int1				two answers
 round11/reviewer_b/findings/P4_clock_derivato_gia_a_1.sv	P4_clock_derivato_gia_a_1	-	clk=2		two answers
 round11/reviewer_b/findings/M8a_divisore_che_parte_da_1.sv	dv3	-	clk=2		two answers
@@ -3546,7 +3546,7 @@ round11/run5/case_10102078.sv	case_10102078				two answers
 round11/run5/case_10102119.sv	case_10102119				two answers
 round11/run5/case_10102747.sv	case_10102747				two answers
 round11/run5/case_10102790.sv	case_10102790				two answers
-round11/run5/case_10102867.sv	case_10102867				two answers
+round11/run5/case_10102867.sv	case_10102867				same
 round11/run5/case_10102953.sv	case_10102953				two answers
 round11/run5/case_10103168.sv	case_10103168				two answers
 round11/run5/case_10103642.sv	case_10103642				two answers
@@ -3604,7 +3604,7 @@ round11/run5/case_10307988.sv	case_10307988				two answers
 round11/run5/case_10308522.sv	case_10308522				two answers
 round11/run5/case_10308709.sv	case_10308709				two answers
 round11/run5/case_10309616.sv	case_10309616				two answers
-round11/run5/case_10309695.sv	case_10309695				two answers
+round11/run5/case_10309695.sv	case_10309695				same
 round11/run5/case_10309889.sv	case_10309889				two answers
 round11/run5/case_10310733.sv	case_10310733				two answers
 round11/run5/case_10311353.sv	case_10311353				two answers
@@ -4038,3 +4038,118 @@ round12/run8/case_43900563.sv	case_43900563	-	clk=2@0		two answers
 round12/run8/case_43901078.sv	case_43901078	-	clk=2@0		two answers
 round12/run8/case_43901184.sv	case_43901184	-	clk=2@0		same
 round12/run8/case_43901825.sv	case_43901825	-	clk=2@0		two answers
+round12/pass4/mine/case_10000923.sv	case_10000923				two answers
+round12/pass4/mine/case_10018683.sv	case_10018683				two answers
+round12/pass4/mine/case_3034.sv	case_3034				stop
+round12/pass4/mine/ni.sv	ni1				no reference
+round12/pass4/mine/ni.sv	sub				no reference
+round12/pass4/mine/ni.sv	ni2				no reference
+round12/pass4/mine/ni.sv	ni3				stop
+round12/pass4/mine/two.sv	tp1				stop
+round12/pass4/mine/two.sv	tp2				stop
+round12/pass4/mine/two.sv	tp3				same
+round12/pass4/mine/two.sv	tp4				same
+round12/pass4/mine/two.sv	tp5				same
+round12/pass4/reviewer_a/A1_len.sv	sum8				same
+round12/pass4/reviewer_a/A1_len.sv	mask8				same
+round12/pass4/reviewer_a/A1_len.sv	mask9				same
+round12/pass4/reviewer_a/A1_len.sv	mask10				same
+round12/pass4/reviewer_a/A1b_ripple.sv	A1b				stop
+round12/pass4/reviewer_a/A2_wire_of_blocking.sv	A2				two answers
+round12/pass4/reviewer_a/C1_both_edges.sv	C1				stop
+round12/pass4/reviewer_a/M1_notes.sv	g2b				same
+round12/pass4/reviewer_a/M1_notes.sv	ripple				same
+round12/pass4/reviewer_a/M1_notes.sv	arb				same
+round12/pass4/reviewer_a/M1_notes.sv	csa				same
+round12/pass4/reviewer_a/M1_notes.sv	fld				same
+round12/pass4/reviewer_a/M1_notes.sv	unr				same
+round12/pass4/reviewer_a/M1_notes.sv	arr				same
+round12/pass4/reviewer_a/M1_notes.sv	g2bf				same
+round12/pass4/reviewer_a/M1_notes.sv	g2bg				same
+round12/pass4/reviewer_a/M2_loops.sv	cnts				same
+round12/pass4/reviewer_a/M2_loops.sv	shr				same
+round12/pass4/reviewer_a/M2_loops.sv	rr4				same
+round12/pass4/reviewer_a/M2_loops.sv	shr65				same
+round12/pass4/reviewer_a/M2_loops.sv	shr32				same
+round12/pass4/reviewer_a/M2_loops.sv	gen4				same
+round12/pass4/reviewer_a/M2_loops.sv	en8				same
+round12/pass4/reviewer_a/M2_loops.sv	sync				same
+round12/pass4/reviewer_a/rip.sv	rip				stop
+round12/pass4/reviewer_a/rip.sv	rip2				stop
+round12/pass4/reviewer_a/w.sv	w1				two answers
+round12/pass4/reviewer_a/w.sv	w2				two answers
+round12/pass4/reviewer_a/w.sv	w3				two answers
+round12/pass4/reviewer_a/w.sv	w4				two answers
+round12/pass4/reviewer_a/w.sv	w5				two answers
+round12/pass4/reviewer_a/w.sv	w6				two answers
+round12/pass4/reviewer_a/wneg.sv	n1				same
+round12/pass4/reviewer_a/wneg.sv	n2				same
+round12/pass4/reviewer_a/wneg.sv	n3				same
+round12/pass4/reviewer_b/f1_mix.sv	f1_mix				stop
+round12/pass4/reviewer_b/f2_order.sv	f2_order				stop
+round12/pass4/reviewer_b/f2_order_lines.sv	f2_order_lines				same
+round12/pass4/reviewer_b/f5_noinline.sv	f5_noinline				stop
+round12/pass4/reviewer_b/m1.sv	m1				same
+round12/pass4/reviewer_b/m2.sv	m2				stop
+round12/pass4/reviewer_b/m3.sv	m3				same
+round12/pass4/reviewer_b/v1.sv	v1				same
+round12/pass4/reviewer_b/v16.sv	v16				same
+round12/pass4/reviewer_c/J1.sv	J1				same
+round12/pass4/reviewer_c/J2.sv	J2				same
+round12/pass4/reviewer_c/L1.sv	L1				two answers
+round12/pass4/reviewer_c/L2.sv	L2				two answers
+round12/pass4/reviewer_c/S1.sv	S1				stop
+round12/pass4/reviewer_c/S2.sv	S2				stop
+round12/pass4/reviewer_c/S3.sv	S3				stop
+round12/pass4/reviewer_c/S4.sv	S4				same
+round12/pass4/reviewer_c/S5.sv	S5				stop
+round12/pass4/reviewer_c/S6.sv	S6				stop
+round12/pass4/reviewer_c/T1.sv	T1				stop
+round12/pass4/reviewer_c/T10.sv	T10				stop
+round12/pass4/reviewer_c/T11.sv	T11				stop
+round12/pass4/reviewer_c/T2.sv	T2				stop
+round12/pass4/reviewer_c/T3.sv	T3				stop
+round12/pass4/reviewer_c/T4.sv	T4				stop
+round12/pass4/reviewer_c/T5.sv	T5				stop
+round12/pass4/reviewer_c/T6.sv	T6				stop
+round12/pass4/reviewer_c/T7.sv	T7				stop
+round12/pass4/reviewer_c/T8.sv	T8				stop
+round12/pass4/reviewer_c/T9.sv	T9				stop
+round12/pass4/reviewer_c/b1.sv	b1				same
+round12/pass4/reviewer_c/b2.sv	b2				same
+round12/pass4/reviewer_c/b3.sv	fa				same
+round12/pass4/reviewer_c/b3.sv	b3				same
+round12/pass4/reviewer_c/f1.sv	sub				same
+round12/pass4/reviewer_c/f1.sv	f1				same
+round12/pass4/reviewer_c/f2.sv	f2				same
+round12/pass4/reviewer_c/jr15.sv	jr15				same
+round12/pass4/reviewer_c/jr17.sv	jr17				same
+round12/pass4/reviewer_c/jr19.sv	jr19				same
+round12/pass4/reviewer_c/jr2.sv	jr2				same
+round12/pass4/reviewer_c/jr23.sv	jr23				same
+round12/pass4/reviewer_c/jr25.sv	jr25				same
+round12/pass4/reviewer_c/jr26.sv	jr26				same
+round12/pass4/reviewer_c/k1.sv	k1				stop
+round12/pass4/reviewer_c/k2.sv	k2				stop
+round12/pass4/reviewer_c/k3.sv	k3				stop
+round12/pass4/reviewer_c/k4.sv	k4				stop
+round12/pass4/reviewer_c/k5.sv	k5				stop
+round12/pass4/reviewer_c/p1.sv	p1				two answers
+round12/pass4/reviewer_c/p2.sv	p2				two answers
+round12/pass4/reviewer_c/q1.sv	q1				same
+round12/pass4/reviewer_c/q2.sv	q2				same
+round12/pass4/reviewer_c/q3.sv	q3				same
+round12/pass4/reviewer_c/u1.sv	u1				same
+round12/pass4/reviewer_c/u2.sv	u2				same
+round12/pass4/reviewer_c/u3.sv	u3				same
+round12/pass4/reviewer_c/u4.sv	u4				same
+round12/pass4/reviewer_c/v1.sv	v1				same
+round12/pass4/reviewer_c/v2.sv	v2				same
+round12/pass4/reviewer_c/v3.sv	v3				stop
+round12/pass4/reviewer_c/v4.sv	v4				same
+round12/pass4/reviewer_c/v5.sv	v5				same
+round12/pass4/reviewer_c/v6.sv	v6				same
+round12/pass4/reviewer_c/v7.sv	v7				same
+round12/pass4/reviewer_c/w1.sv	w1				same
+round12/pass4/reviewer_c/y_deep_953000009.sv	y_deep_953000009				same
+round12/pass4/reviewer_c/y_deep_953000014.sv	y_deep_953000014				same

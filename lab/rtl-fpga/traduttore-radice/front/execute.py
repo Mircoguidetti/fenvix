@@ -12,6 +12,7 @@ SHIFT = {"SHIFTL": "shl", "SHIFTR": "shru", "SHIFTRS": "shrs", "SHIFTLOVR": "shl
 SILENT = {"COMMENT", "DISPLAY", "FINISH", "STOP", "FFLUSH", "DUMPCTL", "FCLOSE", "COVERINC", "COVERTOGGLE", "SYSIGNORE", "STMTPRAGMA", "PRAGMA", "TYPEDEF", "VAR", "PRINTTIMESCALE", "TIMEFORMAT", "MONITOROFF", "STACKTRACET"}   # they never write a variable
 MAX_STEPS = 400_000
 MAX_OPEN = 1024     # rounds of a loop that may stop at any of them, because its condition is not a constant
+UNROLLED = 65, 2000   # V3Unroll.cpp: a loop with constant conditions becomes plain text up to 64 rounds (and the test that ends it) and 30,000 nodes; here statements, of 15 nodes each
 MAX_DEPTH = 100     # functions inside functions
 MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written by different processes
 MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
@@ -19,9 +20,9 @@ MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
 class Write:
     """one assignment to an element of an array: if `cond`, bits low.. of the element at `address` become `data`"""
-    __slots__ = ("cond", "address", "low", "data")
+    __slots__ = ("cond", "address", "low", "data", "roots")   # roots: the assignments of the source that it comes from: joining two paths writes it again as a new object
 
-    def __init__(self, cond, address, low, data): self.cond, self.address, self.low, self.data = cond, address, low, data
+    def __init__(self, cond, address, low, data, roots=None): self.cond, self.address, self.low, self.data = cond, address, low, data; self.roots = roots or frozenset((self,))
 
 
 class Log:
@@ -76,7 +77,10 @@ class Runner:
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
+        self.loops, self.rounds = [], []   # the loops that are running, and for each one: [some of its conditions are not constant, turned, turning]
         self.turned, self.turning = set(), set()   # variables read, and written with <=, inside a loop that Verilator leaves as a loop
+        self.after = {}       # {variable read here: those that had already been written with = at that moment}
+        self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
         self.partly, self.pieces = set(), set()   # partly: those that combinational logic has read as a whole when it had written only some of their bits; pieces: the nodes read only for a constant part of them
         self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
@@ -281,11 +285,15 @@ class Runner:
         var = self.variable(n); name, v = self.tree.variables.get(var, (n["name"], {})); s = self.shape(var)
         if s.dims: raise Stop(f"{place(n)}: whole array {name} used as a value")
         if v.get("valuep") and v.get("isParam"): raise Stop(f"{place(n)}: parameter {name} that is not a constant")
-        if getattr(self, "loops", None): self.turned.add(var)
-        if var not in st.now: self.reads.add(var)
+        if self.rounds: self.rounds[-1][1].add(var)
+        if var not in st.now: self.seen(var)
         elif var not in self.halfway and any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var], self.clean.setdefault(var, set()))): self.halfway.add(var)
-        if self.logic and var in self.halfway and id(n) not in self.pieces: self.partly.add(var)
+        if self.logic and var in self.halfway and var not in self.partly and id(n) not in self.pieces and (var not in st.now or any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var]))): self.partly.add(var)
         return self.value(st, var)
+
+    def seen(self, var):
+        self.reads.add(var)
+        if not isinstance(var, Local): self.after.setdefault(var, set()).update(v for v, k in self.kinds.items() if "=" in k and not isinstance(v, Local))
 
     def array(self, n, st):
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
@@ -295,7 +303,7 @@ class Runner:
         if n["type"] != "VARREF": raise Stop(f"{place(n)}: element of a {n['type']}")
         var = self.variable(n); s = self.shape(var); index = index[::-1]
         if len(index) != len(s.dims): raise Stop(f"{place(n)}: {n['name']} used with {len(index)} indexes of {len(s.dims)}")
-        self.reads.add(var)
+        self.seen(var)
         if len(index) == 1: return var, self.shorter(index[0], s.dims[0])
         w = s.words().bit_length() + 1; address = g.const(0, w)
         for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
@@ -309,13 +317,13 @@ class Runner:
         return i
 
     def select(self, n, st):
-        if n["lsbp"][0]["type"] == "CONST": self.pieces.add(id(n["fromp"][0]))
+        low = self.expr(n["lsbp"][0], st); (self.pieces.discard if self.g.value(low) is None else self.pieces.add)(id(n["fromp"][0]))   # the index of a loop is a constant too
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
-        low = self.expr(n["lsbp"][0], st)
         if g.value(low) is not None: return g.extract(a, g.value(low), w)
         wa = g.width(a); beyond = g.highest(low) + w > wa and self.strange(n, "bits that may be read past the end of a vector")
         wide = g.concat([self.unknown(w), a]) if beyond else g.fit(a, max(w, wa))
-        return g.extract(g.op("shru", g.width(wide), [wide, low]), 0, w)
+        r = g.extract(g.op("shru", g.width(wide), [wide, low]), 0, w)
+        return g.mux(g.op("ult", 1, [low, g.const(wa, g.width(low))]), r, self.unknown(w)) if beyond and g.highest(low) > wa else r   # further on nothing of `a` is left
 
     def first_match(self, n, st):
         """number of the first pair (mask, bits) of a constant table with value & mask == bits (AstMatchMasked::fold); the last one always matches"""
@@ -380,14 +388,17 @@ class Runner:
             def rounds():
                 s, count, end = st, 0, self.exits[self.label(n["addr"])]
                 while s is not None:
-                    s = self.block(n["stmtsp"], s); count += 1
+                    s = self.block(n["stmtsp"], s); count += 1; self.rounds[-1][0] |= count > UNROLLED[0]
                     if count > MAX_OPEN and len(end) > MAX_OPEN: raise Stop(f"{place(n)}: a loop whose number of rounds is not constant")
-            self.loops = getattr(self, "loops", []) + [self.label(n["addr"])]
-            r = self.leave(self.loops[-1], st.path, rounds); self.loops = self.loops[:-1]
+            self.loops.append(self.label(n["addr"])); self.rounds.append([False, set(), set()]); before = self.steps
+            r = self.leave(self.loops[-1], st.path, rounds); self.loops.pop(); kept, read, written = self.rounds.pop()
+            if kept or self.steps - before > UNROLLED[1]: self.turned |= read; self.turning |= written
+            elif self.rounds: self.rounds[-1][1].update(read); self.rounds[-1][2].update(written)   # its rounds are plain text now, but the loop around it may stay
             return r
         if t == "LOOPTEST":
             c = self.bool(n["condp"][0], st); v = 0 if g.value(c) is None and g.never(g.both(st.path, c)) else g.value(c)   # the last round of a loop that counts up to a small number
             if v: return st
+            self.rounds[-1][0] |= g.value(c) is None
             if v == 0: self.exits[self.loops[-1]].append(st); return None
             self.exits[self.loops[-1]].append(st.copy(g.both(st.path, g.invert(c))))
             st.path = g.both(st.path, c); return st
@@ -408,6 +419,7 @@ class Runner:
         if f["type"] != "CFUNC" or len(given) != len(taken): raise Stop(f"{place(n)}: call of a function that is not in the circuit")
         if len(self.frames) >= MAX_DEPTH: raise Stop(f"{place(n)}: functions inside functions without a constant end")
         self.calls += 1; frame = {}
+        if self.rounds: self.rounds[-1][0] = True   # V3Unroll.cpp leaves alone a loop with a call
         for x in (*taken, *f.get("varsp", []), *local_variables(f.get("stmtsp", []))): frame[x["addr"]] = Local(f"{x['name']}@{self.calls}", x["dtypep"])
         for x, a in zip(taken, given):
             v = frame[x["addr"]]
@@ -431,7 +443,7 @@ class Runner:
 
     def places(self, n):
         """(variable, address of every element) of a whole array"""
-        var = self.variable(n); words = self.shape(var).words(); self.reads.add(var)
+        var = self.variable(n); words = self.shape(var).words(); self.seen(var)
         return var, [self.g.const(k, words.bit_length() + 1) for k in range(words)]
 
     def assign_whole(self, n, values, st, later):
@@ -482,21 +494,22 @@ class Runner:
     def queued(self, p, q, k, path):
         """log p and then what q has after its first k writes, that p has too. The two exclude each other, so the order between them does not matter; but a write that was made before
         the paths parted may be in both without being among those k, because p has others before it: here it is made again, only for the path of q"""
-        both = {id(x) for x in p[k:]}
-        return p + Log(Write(self.g.both(x.cond, path), x.address, x.low, x.data) if id(x) in both else x for x in q[k:]) if k < len(q) else p
+        both = {y for x in p[k:] for y in x.roots}
+        return p + Log(Write(self.g.both(x.cond, path), x.address, x.low, x.data, x.roots) if x.roots & both else x for x in q[k:]) if k < len(q) else p
 
     def joined(self, c, v, log, one, other, path):
         """`log` and then what two paths write, when both only write whole elements at constant positions: the elements that both have written become one write, that surely happens"""
         g, s, found = self.g, self.shape(v), []
         for tail, way in (one, other):
-            last = {}
+            last, roots = {}, {}
             for x in tail:
                 a = g.value(x.address)
                 if a is None or not self.entire(x, way, s): return None
-                last[a] = x
-            found.append(last)
-        x, y = found
-        return Log([*log, *(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data)) if a in y else Write(one[1], x[a].address, 0, x[a].data) for a in x), *(Write(other[1], y[a].address, 0, y[a].data) for a in y if a not in x)]) if x.keys() & y.keys() else None
+                last[a] = x; roots[a] = roots.get(a, frozenset()) | x.roots
+            found.append((last, roots))
+        (x, m), (y, n) = found
+        return Log([*log, *(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data), m[a] | n[a]) if a in y else Write(one[1], x[a].address, 0, x[a].data, m[a]) for a in x),
+                    *(Write(other[1], y[a].address, 0, y[a].data, n[a]) for a in y if a not in x)]) if x.keys() & y.keys() else None
 
     def note(self, var, low, w, later): self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
 
@@ -517,7 +530,7 @@ class Runner:
             if low < s.width: self.note(var, *((low, min(w, s.width - low)) if known else (0, s.width)), later)
             (st.later if later else st.now)[var] = new
             if not later: st.bound |= {var}
-            elif getattr(self, "loops", None): self.turning.add(var)
+            elif self.rounds: self.rounds[-1][2].add(var)
         elif t == "ARRAYSEL":
             var, address = self.array(n, st); s = self.shape(var); v = g.value(address)
             if v is not None and v >= s.words(): return
@@ -527,9 +540,10 @@ class Runner:
                 for k in range(s.words()) if split else (v,): self.note(var, *((k * s.width + start, size) if k is not None else (0, s.width * s.words())), later)   # for a latch or a wire the other bits of each element may belong to other processes
             log = st.array_later if later else st.array_now
             if not later: st.bound |= {var}
-            if later and getattr(self, "loops", None): self.unordered.add(var)
+            if later and self.loops: self.unordered.add(var)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written
                 self.partial.add(var)
+                if later: self.placed.add(var)
                 old = after(g, self.element(st, var, address), address, st.array_later.get(var, ())) if later else self.element(st, var, address)
                 value, position = g.insert_at(old, value, at), 0
             else: position = 0 if at is None else g.value(at)

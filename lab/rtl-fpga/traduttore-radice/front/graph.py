@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fase1", "fnxir"))
 from ops import OPS  # noqa: E402
 
+MAX_CELLS = 1 << 22   # values that Graph.tables keeps, more or less
 TRIED = 10   # bits of the leaves, at most, when all their values are tried
 CHOICES = 8  # bits of a position, at most, when all the places that it can take are listed
 COMMUTATIVE = {"and", "or", "xor", "add", "mul", "eq", "ne"}
@@ -27,7 +28,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops = {}, [], {}, 0, {}, {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops = {}, [], {}, 0, {}, {}; self.tables, self.cells = {}, 0
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -296,11 +297,26 @@ class Graph:
         if self.value(node) is not None: return self.value(node) == 0
         if node not in self.nevers:
             seen = set(); leaves = sorted(self.support(node, seen)); widths = [self.width(i) for i in leaves]; bits = sum(widths); self.nevers[node] = bits <= TRIED and not any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen)
-            for n in range(1 << bits) if self.nevers[node] else ():
+            for n in {0, ones(bits), *(k * 619 & ones(bits) for k in range(1, 7))} if self.nevers[node] else ():   # most nodes are 1 with some of these
                 given = {}
                 for i, w in zip(leaves, widths): given[i] = n & ones(w); n >>= w
                 if self.compute(node, given, None): self.nevers[node] = False; break
+            if self.nevers[node]: self.nevers[node] = not any(self.table(node, tuple(leaves), bits))
         return self.nevers[node]
+
+    def table(self, node, leaves, bits):
+        """the values of a node for all the values of its leaves. They are kept, because the condition of a round of a loop is made of the one of the round before"""
+        if self.cells > MAX_CELLS: self.tables, self.cells = {}, 0
+        memo = self.tables.setdefault(leaves, {}); low, stack = 0, [node]
+        for i in leaves: w = self.width(i); memo[i] = [n >> low & ones(w) for n in range(1 << bits)]; low += w
+        while stack:
+            i = stack[-1]
+            if i in memo: stack.pop(); continue
+            op, w, args, numbers = self.nodes[i]; missing = [a for a in args if a not in memo]
+            if missing: stack += missing; continue
+            widths, numbers = [self.width(a) for a in args], list(numbers); self.cells += 1 << bits
+            memo[i] = numbers * (1 << bits) if op == "const" else [OPS[op][2](w, widths, list(x), numbers) for x in zip(*(memo[a] for a in args))]; stack.pop()
+        return memo[node]
 
     def decided(self, node, budget=20000):
         """the node without the choices that the ones around them have already made: c ? x : (c ? y : z) is c ? x : z. As it is if that takes too many steps"""

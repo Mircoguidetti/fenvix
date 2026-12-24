@@ -288,7 +288,7 @@ def chosen_value(r, w, aims):
 
 
 SAMPLES = 64   # values tried in the extra inputs to see which bits they change
-TWINS = 16
+TWINS = 24
 
 
 def some(r, w):
@@ -377,13 +377,13 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     of the difference is "undefined". late: registers (variable, element) and memories that are not compared (see Netlist.watch); follow: every tick starts from the state of
     Verilator, because one of those may have got a value that Verilator does not define, and nobody has seen it. free: a translation like junk, for a model whose registers
     cannot be read: TWINS copies of it go on from the beginning, each with its own values in the extra inputs, and an output is "undefined" in the bits where they are not all equal"""
-    r = random.Random(seed); out = []; ref.start()
+    out = []; ref.start()
     data = [(x, s.width) for n, s in ref.inputs if n not in fnx.clocks and n not in ref.clocks for x in ports(n, s)]
     still = [n for _, n, _ in fnx.ingressi if n in ref.clocks]   # clocks that the translation does not need: they go on with their period, never at random
     ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None; twins = [Side(ref, *free, lowered) for _ in range(TWINS)] if free else []; other = random.Random(seed + 1); loose = {}
 
     def given(k):
-        d = {}
+        d = {}; r = random.Random(f"{seed} {k}")   # the same inputs for every model of the circuit, however many registers it shows
         for n in still: d[n] = ref.now[n]
         for n, w in data:
             if n in resets: d[n] = ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
@@ -392,9 +392,9 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
 
     def outputs(x):
         """[(kind, name, where, ours, theirs)] of the outputs that differ"""
-        first = None
-        for k, t in enumerate(twins):
-            y = t.step({**x, **{n: -k & (1 << w) - 1 if k < 2 else some(other, w) for n, w in t.junk}}); first = first or y   # the first copy has all 0, the second all 1
+        first, before = None, {}
+        for k, t in enumerate(twins):   # the first copy has all 0 and the second all 1; then eight pairs of opposite values, so that no bit stays the same by chance, and some of the special ones
+            before = {n: -k & (1 << w) - 1 if k < 2 else some(other, w) if k >= 18 else before[n] ^ (1 << w) - 1 if k % 2 else other.getrandbits(w) for n, w in t.junk}; y = t.step({**x, **before}); first = first or y
             for n, v in y.items(): loose[n] = loose.get(n, 0) | v ^ first[n]
         a, theirs = ours.outputs(x), ref.read_outputs()
         for n, v in theirs.items(): ref.note(n, v)
@@ -417,7 +417,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
 
     def report(k, x, found, theirs=None):
         """puts the differences of a tick in `out`, after looking at which bits depend on the extra inputs; then the second translation goes on from Verilator's state"""
-        before = second.save() if second else None; free = second.changing(before, x, found, r) if second and found and k >= 0 else {}
+        before = second.save() if second else None; free = second.changing(before, x, found, random.Random(f"{seed} {k} extra")) if second and found and k >= 0 else {}
         out.extend((k, "undefined" if not (a ^ b) & ~free.get(where, 0) else kind, n, a, b) for kind, n, where, a, b in found)
         if second and theirs is not None:
             if k >= 0: second.step(x)
@@ -432,6 +432,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
         if scatter and k:   # the circuit goes on from a state chosen at random, with the clocks still where the last tick has left them
             old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}
             for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
+                r = random.Random(f"{seed} {k} {net.names[v]}")   # the same values for every model that has this variable
                 if v in net.memory_ids and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
                 else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.get(net.state_ids.get((v, j)))) for j in range(words)]
             ref.write_state(new); new = ref.read_state()

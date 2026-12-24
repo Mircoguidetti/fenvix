@@ -203,3 +203,121 @@ sample without ChiBench {'skipped': 4724, 'stop': 159, 'same': 4615, 'no referen
 mutants {'seen': 674, 'rare': 0, 'not seen': 0, 'nothing to see': 0}
 regress {'circuits': 4354} lost 0
 public plain {'skipped': 1235, 'same': 718, 'stop': 32, 'no reference': 13, 'two answers': 2, 'partial': 2} 2002
+
+ninth run 51636623518, commit b4113c57, 24/12/2026: the first parts out of 40, then stopped because the code it was testing had been replaced
+3 known public regress fuzz10000000 fuzz20000000 fuzz30000000 fuzz50000000 fuzz50100000 fuzz50200000 fuzz50300000 fuzz50400000 fuzz50500000 fuzz50600000 fuzz50700000 fuzz50800000 fuzz50900000 fuzz51000000 fuzz51100000 fuzz51200000 fuzz51300000 fuzz51400000 fuzz51500000 fuzz51600000 fuzz51700000 fuzz51800000 fuzz51900000 fuzz52000000 fuzz52100000 fuzz52200000 fuzz52300000 fuzz52400000 fuzz52500000 fuzz52600000 fuzz52700000 fuzz52800000 fuzz52900000 fuzz53000000 fuzz53100000 fuzz53200000 fuzz53300000 fuzz53400000 fuzz53500000 mutants fuzz53800000 fuzz53900000 fuzz54000000 fuzz54100000 fuzz54200000 fuzz54300000 public plain sample
+4 known public regress fuzz10000000 fuzz20000000 fuzz30000000 fuzz50000000 fuzz50100000 fuzz50200000 fuzz50300000 fuzz50400000 fuzz50500000 fuzz50600000 fuzz50700000 fuzz50800000 fuzz50900000 fuzz51000000 fuzz51100000 fuzz51200000 fuzz51300000 fuzz51400000 fuzz51500000 fuzz51600000 fuzz51700000 fuzz51800000 fuzz51900000 fuzz52000000 fuzz52100000 fuzz52200000 fuzz52300000 fuzz52400000 fuzz52500000 fuzz52600000 fuzz52700000 fuzz52800000 fuzz52900000 fuzz53000000 fuzz53100000 fuzz53200000 fuzz53300000 fuzz53400000 fuzz53500000 mutants fuzz53800000 fuzz53900000 fuzz54000000 fuzz54100000 fuzz54200000 fuzz54300000 public plain sample
+6 known public regress fuzz10000000 fuzz20000000 fuzz30000000 fuzz50000000 fuzz50100000 fuzz50200000 fuzz50300000 fuzz50400000 fuzz50500000 fuzz50600000 fuzz50700000 fuzz50800000 fuzz50900000 fuzz51000000 fuzz51100000 fuzz51200000 fuzz51300000 fuzz51400000 fuzz51500000 fuzz51600000 fuzz51700000 fuzz51800000 fuzz51900000 fuzz52000000 fuzz52100000 fuzz52200000 fuzz52300000 fuzz52400000 fuzz52500000 fuzz52600000 fuzz52700000 fuzz52800000 fuzz52900000 fuzz53000000 fuzz53100000 fuzz53200000 fuzz53300000 fuzz53400000 fuzz53500000 mutants fuzz53800000 fuzz53900000 fuzz54000000 fuzz54100000 fuzz54200000 fuzz54300000 public plain sample
+8 known public regress fuzz10000000 fuzz20000000 fuzz30000000 fuzz50000000 fuzz50100000 fuzz50200000 fuzz50300000 fuzz50400000 fuzz50500000 fuzz50600000 fuzz50700000 fuzz50800000 fuzz50900000 fuzz51000000 fuzz51100000 fuzz51200000 fuzz51300000 fuzz51400000 fuzz51500000 fuzz51600000 fuzz51700000 fuzz51800000 fuzz51900000 fuzz52000000 fuzz52100000 fuzz52200000 fuzz52300000 fuzz52400000 fuzz52500000 fuzz52600000 fuzz52700000 fuzz52800000 fuzz52900000 fuzz53000000 fuzz53100000 fuzz53200000 fuzz53300000 fuzz53400000 fuzz53500000 mutants fuzz53800000 fuzz53900000 fuzz54000000 fuzz54100000 fuzz54200000 fuzz54300000 public plain sample
+10 known public regress fuzz10000000 fuzz20000000 fuzz30000000 fuzz50000000 fuzz50100000 fuzz50200000 fuzz50300000 fuzz50400000 fuzz50500000 fuzz50600000 fuzz50700000 fuzz50800000 fuzz50900000 fuzz51000000 fuzz51100000 fuzz51200000 fuzz51300000 fuzz51400000 fuzz51500000 fuzz51600000 fuzz51700000 fuzz51800000 fuzz51900000 fuzz52000000 fuzz52100000 fuzz52200000 fuzz52300000 fuzz52400000 fuzz52500000 fuzz52600000 fuzz52700000 fuzz52800000 fuzz52900000 fuzz53000000 fuzz53100000 fuzz53200000 fuzz53300000 fuzz53400000 fuzz53500000 mutants fuzz53800000 fuzz53900000 fuzz54000000 fuzz54100000 fuzz54200000 fuzz54300000 public plain sample
+12 known public regress fuzz10000000 fuzz20000000 fuzz30000000 fuzz50000000 fuzz50100000 fuzz50200000 fuzz50300000 fuzz50400000 fuzz50500000 fuzz50600000 fuzz50700000 fuzz50800000 fuzz50900000 fuzz51000000 fuzz51100000 fuzz51200000 fuzz51300000 fuzz51400000 fuzz51500000 fuzz51600000 fuzz51700000 fuzz51800000 fuzz51900000 fuzz52000000 fuzz52100000 fuzz52200000 fuzz52300000 fuzz52400000 fuzz52500000 fuzz52600000 fuzz52700000 fuzz52800000 fuzz52900000 fuzz53000000 fuzz53100000 fuzz53200000 fuzz53300000 fuzz53400000 fuzz53500000 mutants fuzz53800000 fuzz53900000 fuzz54000000 fuzz54100000 fuzz54200000 fuzz54300000 public plain sample
+known {'same': 511, 'stop': 23, 'two answers': 63, 'partial': 1, 'no reference': 8} 606 not as expected 0
+public {'same': 208, 'no reference': 11, 'stop': 20, 'skipped': 12} 251
+fuzz 10000000 {'same': 3029, 'no reference': 43, 'stop': 1031, 'unwarned': 2, 'two answers': 5} 4110
+fuzz 20000000 {'same': 2969, 'no reference': 260, 'stop': 870, 'two answers': 11} 4110
+fuzz 30000000 {'stop': 2984, 'no reference': 562, 'same': 52, 'two answers': 2} 3600
+fuzz 50000000 {'stop': 306, 'same': 130, 'no reference': 14} 450
+fuzz 50100000 {'same': 432, 'stop': 18} 450
+fuzz 50200000 {'same': 450} 450
+fuzz 50300000 {'same': 376, 'no reference': 74} 450
+fuzz 50400000 {'same': 449, 'two answers': 1} 450
+fuzz 50500000 {'same': 296, 'two answers': 150, 'stop': 4} 450
+fuzz 50600000 {'same': 359, 'stop': 81, 'two answers': 10} 450
+fuzz 50700000 {'same': 360, 'no reference': 89, 'two answers': 1} 450
+fuzz 50800000 {'same': 433, 'two answers': 7, 'no reference': 7, 'stop': 3} 450
+fuzz 50900000 {'same': 258, 'no reference': 42} 300
+fuzz 51000000 {'same': 253, 'stop': 45, 'two answers': 2} 300
+fuzz 51100000 {'same': 557, 'stop': 32, 'two answers': 11} 600
+fuzz 51200000 {'stop': 276, 'same': 322, 'two answers': 2} 600
+fuzz 51300000 {'two answers': 15, 'same': 280, 'stop': 1, 'no reference': 4} 300
+fuzz 51400000 {'same': 248, 'two answers': 42, 'no reference': 10} 300
+fuzz 51500000 {'same': 130, 'stop': 81, 'partial': 76, 'two answers': 12, 'no reference': 1} 300
+fuzz 51600000 {'same': 204, 'stop': 88, 'two answers': 8} 300
+fuzz 51700000 {'same': 229, 'stop': 67, 'no reference': 4} 300
+fuzz 51800000 {'same': 124, 'stop': 131, 'two answers': 45} 300
+fuzz 51900000 {'same': 200, 'two answers': 100} 300
+fuzz 52000000 {'same': 299, 'no reference': 1} 300
+fuzz 52100000 {'same': 224, 'two answers': 11, 'stop': 65} 300
+fuzz 52200000 {'stop': 51, 'same': 230, 'two answers': 19} 300
+fuzz 52300000 {'same': 174, 'stop': 106, 'two answers': 19, 'no reference': 1} 300
+fuzz 52400000 {'same': 135, 'no reference': 95, 'stop': 68, 'two answers': 2} 300
+fuzz 52500000 {'same': 223, 'two answers': 75, 'stop': 2} 300
+fuzz 52600000 {'same': 228, 'stop': 68, 'two answers': 4} 300
+fuzz 52700000 {'same': 273, 'two answers': 22, 'stop': 5} 300
+fuzz 52800000 {'same': 281, 'two answers': 17, 'stop': 2} 300
+fuzz 52900000 {'same': 300} 300
+fuzz 53000000 {'same': 276, 'no reference': 14, 'partial': 7, 'stop': 3} 300
+fuzz 53100000 {'same': 247, 'two answers': 53} 300
+fuzz 53200000 {'same': 200, 'stop': 100} 300
+fuzz 53300000 {'same': 187, 'no reference': 113} 300
+fuzz 53400000 {'same': 673, 'stop': 89, 'two answers': 138} 900
+fuzz 53500000 {'stop': 193, 'same': 568, 'two answers': 139} 900
+fuzz 53800000 {'same': 1500, 'two answers': 121, 'stop': 210} 1831
+fuzz 53900000 {'same': 288, 'stop': 12} 300
+fuzz 54000000 {'same': 271, 'two answers': 25, 'stop': 4} 300
+fuzz 54100000 {'same': 2455, 'stop': 65, 'two answers': 136, 'no reference': 44} 2700
+fuzz 54200000 {'two answers': 350, 'same': 905, 'stop': 213, 'no reference': 32} 1500
+fuzz 54300000 {'same': 990, 'two answers': 132, 'stop': 78} 1200
+   generator a_jump {'no reference': 74, 'same': 376} 450
+   generator b_types {'same': 449, 'two answers': 1} 450
+   generator c_multi {'same': 296, 'two answers': 150, 'stop': 4} 450
+   generator c_small {'same': 359, 'stop': 81, 'two answers': 10} 450
+   generator chain {'same': 1090, 'stop': 246, 'two answers': 427, 'no reference': 37} 1800
+   generator clocks {'same': 287, 'two answers': 12, 'stop': 1} 300
+   generator constants {'same': 298, 'no reference': 2} 300
+   generator corners {'same': 990, 'stop': 78, 'two answers': 132} 1200
+   generator e_std {'no reference': 7, 'same': 433, 'two answers': 7, 'stop': 3} 450
+   generator expressions {'same': 298, 'no reference': 2} 300
+   generator g_beh {'same': 299, 'no reference': 1} 300
+   generator g_ev {'same': 224, 'stop': 65, 'two answers': 11} 300
+   generator g_mem {'same': 230, 'stop': 51, 'two answers': 19} 300
+   generator g_quiet {'same': 174, 'stop': 106, 'two answers': 19, 'no reference': 1} 300
+   generator g_smp {'no reference': 95, 'same': 135, 'stop': 68, 'two answers': 2} 300
+   generator g_sys {'same': 223, 'stop': 2, 'two answers': 75} 300
+   generator garr {'no reference': 10, 'same': 248, 'two answers': 42} 300
+   generator gblk {'partial': 76, 'same': 130, 'stop': 81, 'two answers': 12, 'no reference': 1} 300
+   generator gcase {'no reference': 42, 'same': 258} 300
+   generator gclk {'same': 204, 'stop': 88, 'two answers': 8} 300
+   generator gcom {'same': 229, 'stop': 67, 'no reference': 4} 300
+   generator gev {'same': 253, 'stop': 45, 'two answers': 2} 300
+   generator gjump {'same': 557, 'stop': 32, 'two answers': 11} 600
+   generator glat {'same': 322, 'stop': 276, 'two answers': 2} 600
+   generator gloop {'same': 124, 'stop': 131, 'two answers': 45} 300
+   generator gmix {'same': 280, 'two answers': 15, 'no reference': 4, 'stop': 1} 300
+   generator gpart {'same': 200, 'two answers': 100} 300
+   generator h_idx {'no reference': 89, 'same': 360, 'two answers': 1} 450
+   generator hard_indexes {'same': 298, 'no reference': 2} 300
+   generator indexes {'same': 300} 300
+   generator init {'same': 288, 'stop': 12} 300
+   generator moments {'same': 1500, 'stop': 210, 'two answers': 121} 1831
+   generator n_arr {'same': 228, 'stop': 68, 'two answers': 4} 300
+   generator n_arr2 {'same': 273, 'stop': 5, 'two answers': 22} 300
+   generator n_clk {'same': 281, 'two answers': 17, 'stop': 2} 300
+   generator n_cpu {'same': 300} 300
+   generator n_half {'no reference': 14, 'partial': 7, 'same': 276, 'stop': 3} 300
+   generator n_init {'same': 247, 'two answers': 53} 300
+   generator n_tab {'same': 200, 'stop': 100} 300
+   generator n_wide {'no reference': 113, 'same': 187} 300
+   generator order {'same': 901, 'stop': 118, 'two answers': 181} 1200
+   generator parameters {'no reference': 33, 'same': 265, 'stop': 2} 300
+   generator rare {'same': 568, 'stop': 193, 'two answers': 139} 900
+   generator refused {'no reference': 562, 'same': 52, 'stop': 2984, 'two answers': 2} 3600
+   generator structure {'same': 296, 'two answers': 4} 300
+   generator twice {'no reference': 303, 'same': 5998, 'stop': 1901, 'two answers': 16, 'unwarned': 2} 8220
+   generator x_cond {'no reference': 14, 'same': 130, 'stop': 306} 450
+   generator x_jump {'same': 432, 'stop': 18} 450
+   generator x_lane {'same': 450} 450
+   generator zero {'same': 271, 'two answers': 25, 'stop': 4} 300
+sample ChiBench {'skipped': 350, 'stop': 10, 'same': 236, 'no reference': 4} 600
+sample iverilog {'skipped': 673, 'same': 28, 'stop': 6, 'no reference': 2} 709
+sample sv-tests {'skipped': 145} 145
+sample transfuzz {'same': 432, 'stop': 37, 'two answers': 1} 470
+sample verilator {'skipped': 537, 'same': 23, 'stop': 3, 'no reference': 1} 564
+sample verismith {'same': 429} 429
+sample vloghammer {'same': 403, 'two answers': 3} 406
+sample vtr {'same': 54, 'skipped': 38, 'stop': 1} 93
+sample yosys {'same': 12, 'skipped': 25, 'no reference': 1, 'stop': 2} 40
+sample without ChiBench {'skipped': 1418, 'same': 1381, 'stop': 49, 'no reference': 4, 'two answers': 4} 2856
+mutants {'seen': 206, 'rare': 0, 'not seen': 0, 'nothing to see': 0}
+regress {'circuits': 1308} lost 0
+public plain {'skipped': 350, 'stop': 10, 'same': 236, 'no reference': 4} 600

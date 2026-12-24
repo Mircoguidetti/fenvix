@@ -1,0 +1,2 @@
+CASE 10000923 twice | unwarned: DIFFERENZA tick 12: output o: ours 0x3, Verilator 0x2 / DIFFERENZA tick 12: register case_10000923.t0[0]: ours 0x1, Verilator 0x0 (298 in all) | 1.3s
+CASE 10018683 twice | unwarned: DIFFERENZA tick 0: output o: ours 0x1, Verilator 0x0 (136 in all) | 1.1s

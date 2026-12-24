@@ -96,13 +96,20 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         if found and not spoil: found = go(translation(True, watch))
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
 
+    def outputs_of(folder):
+        """the differences of the outputs with the model in this folder, whose registers are not looked at"""
+        second = bench.Reference(folder, net, fnx, outside, CACHE); second.state = []
+        return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined else None) if x[1] == "output"]
+
     def outputs_only(options, public):
-        """the differences of the outputs with a model made in another way, from the same inputs"""
+        """the same with a model made in another way, from the same inputs"""
         other = tempfile.mkdtemp(prefix="front_")
-        try:
-            tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); second.state = []
-            return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined else None) if x[1] == "output"]
+        try: tree.verilator(files, top, other, defines, options, public=public); return outputs_of(other)
         finally: shutil.rmtree(other, ignore_errors=True)
+
+    def shared(found):
+        """those of these differences with another model that the first model has too, in the same tick: there it is not that model that is different, it is us"""
+        mine = {(x[0], x[2]) for x in outputs_of(folder)} if found else (); return [x for x in found if (x[0], x[2]) in mine]
     found, undefined = compare(ref); again = found
     if spoil and not found: return "same", f"{mistake}|"
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
@@ -124,8 +131,8 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             if again and wrong and left <= alone and not undefined and wrong <= {x[2] for x in outputs_only([], True)} and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
-    if not found and (PLAIN or ref.cleaned): found = outputs_only([], None); again = []   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
-    if not found and WITHOUT: found = outputs_only(["-O0"], None); again = []
+    if not found and (PLAIN or ref.cleaned): found = outputs_only([], None); again = shared(found)   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
+    if not found and WITHOUT: found = outputs_only(["-O0"], None); again = shared(found)
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
     if undefined: note += f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)"
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"

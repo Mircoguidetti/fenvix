@@ -1,0 +1,1 @@
+module v1(input [3:0] a,b, output logic [3:0] m, output logic hit); always_comb begin hit=0; m[0]=a[0]&b[0]; if (m[0]) hit=1; m[1]=a[1]&b[1]; if (m[1]) hit=1; m[3:2]=a[3:2]; if (m[2]) hit=0; end endmodule
