@@ -3,3 +3,4 @@ comb	normal	0/1	0	0	0	0	0	0	1704	0	0	0
 latch	normal	0/1	0	0	0	0	0	0	1704	0	0	0
 same_edge	normal	0/1	0	136	120	0	0	0	1450	0	0	0
 other_edge	normal	0/1	0	0	0	0	0	0	1704	0	0	0
+derived	normal	0/1	0	0	144	0	0	0	1560	0	0	0

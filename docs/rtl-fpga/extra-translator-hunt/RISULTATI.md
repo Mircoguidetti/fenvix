@@ -13,7 +13,7 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
 - Verificato: ognuno degli undici errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
 - In parte: sei prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case.
-- NON verificato: gli errori di lettura del Verilog che Verilator fa prima del passo `active`. Il traduttore parte dall'albero di Verilator, quindi sbaglierebbe uguale e il giudice non li vede. Un esempio c'è: `@(posedge clk iff e or posedge clk iff f)`, scritto con lo stesso nome del clock, perde una condizione anche da noi (circuito `sn_iff_two`, provato con un banco separato: 0 e 1 invece di 2 e 3).
+- In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati tre: vedi "Sbagli che facciamo uguali alla 5.054".
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
 - Le cause dentro Verilator vengono dalla lettura del codice e dal C++ prodotto. Verilator non è stato corretto e ricompilato.
 
@@ -40,7 +40,21 @@ Tutti danno `DUE RISPOSTE SENZA AVVISO`, tranne il 6, che dà `0 differenze`.
 
 ### Cambiare Verilator basta?
 
-No, non per tutti. Ho compilato l'ultimo Verilator (versione 5.055 in sviluppo, commit `9152bea` del 24/12/2026) e l'ho messo al posto di quello del cliente, con le opzioni normali. Otto errori su undici spariscono. Restano il numero 1, il più grave, il 4, dove lo standard ammette due valori, e l'11, che è nostro. MISURATO: stesso banco, stessi ingressi, prima con la 5.054 (tutti e undici presenti, il 6 con `-Os`) e poi con la nuova. Non l'ho provato sugli altri circuiti: la versione nuova può avere difetti suoi.
+No, non per tutti. Ho compilato l'ultimo Verilator (versione 5.055 in sviluppo, commit `9152bea` del 24/12/2026) e l'ho messo al posto di quello del cliente, con le opzioni normali. Otto errori su undici spariscono. Restano il numero 1, il più grave, il 4, dove lo standard ammette due valori, e l'11, che è nostro. MISURATO: stesso banco, stessi ingressi, prima con la 5.054 (tutti e undici presenti, il 6 con `-Os`) e poi con la nuova.
+
+Poi ho rifatto tutti i 1016 circuiti con la versione nuova al posto di quella del cliente. Restano senza avviso le forme dell'errore 1 e dell'errore 4, quelle dell'11, e due forme dell'errore 3 scritte con `always_comb` invece di `always @*` (`sn_two_blocks_bits` e `sn_two_blocks_reg`). Per queste due lo standard dà una ragione a Verilator: un `always_comb` non si sveglia per quello che scrive lui stesso, e un ciclo che scrive `x[i]` conta come se scrivesse tutto `x`.
+
+### Sbagli che facciamo uguali alla 5.054
+
+Non sono nella tabella, perché qui noi e Verilator 5.054 diamo lo stesso numero e il giudice dice uguale. Il numero però è sbagliato, e chi passa a un Verilator più nuovo vede la differenza senza avviso. Li ho trovati provando gli stessi circuiti con l'ultimo Verilator.
+
+| Che cosa succede | Circuito | Noi e la 5.054 | Ultimo Verilator |
+|---|---|---|---|
+| Un parametro senza tipo riceve un valore di un'altra larghezza o con il segno, per esempio `#('1)` o `#(-4'sd1)`: deve prendere larghezza e segno del valore nuovo, noi teniamo quelli vecchi | `generate_params/g_untyped_width`, `nets_and_names/nn_param_untyped` | `$bits` = 32 | `$bits` = 1 |
+| Due condizioni `iff` sullo stesso clock, scritte con lo stesso nome: una viene persa. È l'errore 10 senza il secondo nome | `sensitivity/sn_iff_two`, `sn_iff_edges`, `sn_iff_and_plain` | `0xd0` | `0x8d` |
+| Il numero più piccolo diviso per -1, quando arrivano dagli ingressi: 0 invece di `0x80000000`. È l'errore 11 in forma più comune | `corner_values/cv_div_min32_pick` e altri 6 | `0x0` | `0x80000000` |
+
+Il primo è confermato anche da Icarus 12 (`$bits` 1).
 
 ### Errore 1: due righe eseguite al contrario
 

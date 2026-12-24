@@ -10,3 +10,4 @@ return_edge	normal	0/1	0	0	0	0	0	0	294	0	0	0
 disable	normal	0/1	0	53	0	0	0	0	241	0	0	0
 disable_edge	normal	0/1	0	0	0	0	0	0	294	0	0	0
 break	normal	0/1	0	1	0	0	0	0	293	0	0	0
+continue	normal	0/1	0	53	0	0	0	0	241	0	0	0
