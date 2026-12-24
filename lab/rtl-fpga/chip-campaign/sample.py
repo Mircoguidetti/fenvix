@@ -3,7 +3,8 @@
 
   python3 sample.py draw LIST.md     writes sample.tsv: every GitHub design of the chapter "Designs & Generators" of the list
                                      (github.com/aolofsson/awesome-opensource-hardware, commit in the file), in random order, seed 20261224
-  python3 sample.py measure [N]      goes down that order until N (40) designs have Verilog or SystemVerilog; writes results/sample.tsv
+  python3 sample.py part K N         measures one design every N from the K-th and prints the rows (github workflow chip-sample, all the designs)
+  python3 sample.py gather LOG ...   puts the rows of the logs into results/sample.tsv
 Rules, written before the draw: a design is left out only if it is already in chips.tsv, if it does not download, or if it has no .v or .sv file outside
 its test folders. Files that Yosys 0.60 cannot read go through sv2v, and if that fails too they are dropped and counted. The top is the one that
 `hierarchy -auto-top` picks. Then `synth; stat`, as for the 25."""
@@ -15,9 +16,11 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import cells  # noqa: E402
+
 SRC = os.environ.get("CHIPS", "/home/claude/chips") + "/sample"
 WORK = os.environ.get("CHIP_WORK", "/home/claude/chip-work") + "/sample"
-YOSYS = [os.environ.get("YOSYS_PYTHON", "/home/claude/yosys-env/bin/python"), os.path.join(HERE, "yosys.py")]
 SV2V = os.environ.get("SV2V", "/home/claude/chips/tools/sv2v-Linux/sv2v")
 SKIP = re.compile(r"(^|/|_|-)(tb|tbs|test|tests|testbench|testbenches|bench|benches|sim|sims|simulation|dv|verif|verification|formal|uvm|model|models|cocotb)(/|_|-|\.|$)", re.I)
 LEFT_OUT = ("AIB", "Analog Circuits", "Chip Packaging", "Boards")
@@ -41,73 +44,66 @@ def draw(path):
     print(len(order), "designs")
 
 
-def yosys(script, log, limit):
-    with open(log, "w") as f:
-        try: return subprocess.run([*YOSYS, "-p", script], stdout=f, stderr=subprocess.STDOUT, timeout=limit).returncode
-        except subprocess.TimeoutExpired: return "slow"
-
-
-def tail(log):
-    with open(log, errors="replace") as f: lines = [x for x in f.read().split("\n") if x]
-    return next((x for x in lines if "ERROR" in x or "trap:" in x), lines[-1] if lines else "")[:200]
-
-
-def measure(item):
+def measure(item, top=None, limit=600):
+    """item: number in the order and project"""
     order, project = item; name = project.replace("/", "__"); repo = f"{SRC}/{name}"; d = f"{WORK}/{name}"; os.makedirs(d, exist_ok=True); os.makedirs(SRC, exist_ok=True)
     if not os.path.isdir(repo):
         try: r = subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/" + project, repo], capture_output=True, text=True, timeout=240, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"})
-        except subprocess.TimeoutExpired: return [order, project, "", "not downloaded", "", "", "", "over 240 s"]
-        if r.returncode: return [order, project, "", "not downloaded", "", "", "", r.stderr.strip()[-120:].replace("\n", " ")]
+        except subprocess.TimeoutExpired: return [order, project, "", "not downloaded", "", "", "", "", "", "over 240 s"]
+        if r.returncode: return [order, project, "", "not downloaded", "", "", "", "", "", r.stderr.strip()[-120:].replace("\n", " ")]
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     files, modules, folders = [], set(), set()
-    for top, dirs, names in os.walk(repo):
+    for place, dirs, names in os.walk(repo):
         dirs[:] = sorted(x for x in dirs if x != ".git")
         for n in sorted(names):
-            p = os.path.join(top, n); r = os.path.relpath(p, repo)
-            if n.endswith((".vh", ".svh", ".v", ".sv")): folders.add(top)
+            p = os.path.join(place, n); r = os.path.relpath(p, repo)
+            if n.endswith((".vh", ".svh", ".v", ".sv")): folders.add(place)
             if not n.endswith((".v", ".sv")) or SKIP.search(r) or os.path.islink(p): continue
             with open(p, errors="replace") as f: text = f.read()
             here = set(re.findall(r"^\s*(?:module|package|interface)\s+(?:automatic\s+|static\s+)?(\w+)", text, re.M))
             if not here or here & modules or "$finish" in text and "initial" in text and "input" not in text: continue
             modules |= here; files.append((0 if re.search(r"^\s*package\s", text, re.M) else 1, p))
-    if not files: return [order, project, commit, "no Verilog", "", "", "", ""]
+    if not files: return [order, project, commit, "no Verilog", "", "", "", "", "", ""]
     files = [p for _, p in sorted(files)]; whole = len(files); include = " ".join("-I" + x for x in sorted(folders)); dropped, turned = [], 0
-    if whole > 1500: return [order, project, commit, "not measured", "", "", f"{whole} files", "more than 1500 files: it needs its own list"]
+    if whole > 1500: return [order, project, commit, "not measured", "", "", "", "", f"{whole} files", "more than 1500 files: it needs its own list"]
     # sv2v on everything first (packages shared by files), then file by file what Yosys refuses
     r = None
     if any(p.endswith(".sv") for p in files):
         try: r = subprocess.run([SV2V, "-DSYNTHESIS", *("-I" + x for x in sorted(folders)), *files], capture_output=True, text=True, timeout=200)
-        except subprocess.TimeoutExpired: pass
+        except (subprocess.TimeoutExpired, OSError): pass      # OSError: too many files for one command
         if r and not r.returncode:
             with open(d + "/all.v", "w") as f: f.write(r.stdout)
             files = [d + "/all.v"]; turned = whole
     for _ in range(40):
-        code = yosys(" ".join(f"read_verilog -sv -defer -DSYNTHESIS {include} {p};" for p in files) + " hierarchy -auto-top; synth; tee -o " + d + "/stat.txt stat", d + "/log.txt", 900)
-        if code == 0 or code == "slow": break
-        bad = next((p for p in files if p + ":" in tail(d + "/log.txt")), None)
-        if not bad or len(files) == 1: break
-        files.remove(bad); dropped.append(bad)
+        try:
+            row, error = cells.measure(" ".join(f"read_verilog -sv -defer -DSYNTHESIS {include} {p};" for p in files) + " ", top, d, limit), ""; break
+        except cells.Failed as e:
+            error = str(e); bad = next((p for p in files if p + ":" in error), None)
+            if not bad or len(files) == 1: break
+            files.remove(bad); dropped.append(bad)
     note = f"{whole} files, {turned} through sv2v, {len(dropped)} dropped"
-    if code: return [order, project, commit, "not measured", "", "", note, "over 900 s" if code == "slow" else tail(d + "/log.txt").replace(repo, "").replace(d, "").replace("\t", " ")]
-    with open(d + "/stat.txt") as f: text = f.read()
-    with open(d + "/log.txt") as f: top = re.findall(r"Automatically selected (\S+) as design top module", f.read())
-    cells = int(re.findall(r"^\s+(\d+) cells\s*$", text, re.M)[-1])
-    return [order, project, commit, "small" if cells < 10000 else "medium" if cells <= 150000 else "large", cells, top[-1] if top else "", note, ""]
+    if error: return [order, project, commit, "not measured", "", "", "", "", note, error.replace(repo, "").replace(d, "").replace("\t", " ")]
+    with open(d + "/logic.log") as f: chosen = re.findall(r"Automatically selected (\S+) as design top module|^Top module:\s+(\S+)", f.read(), re.M)
+    return [order, project, commit, row[1], row[0], row[2], row[3], "".join(chosen[0]) if chosen else "", note, ""]
+
+
+def safe(item):
+    try: return measure(item)
+    except (OSError, subprocess.SubprocessError, UnicodeError) as e: return [*item, "", "not measured", "", "", "", "", "", repr(e)[:200].replace("\t", " ")]
 
 
 def main():
     if sys.argv[1] == "draw": return draw(sys.argv[2])
-    wanted = int(sys.argv[2]) if len(sys.argv) > 2 else 40
     with open(os.path.join(HERE, "sample.tsv")) as f: items = [l.split("\t")[:2] for l in f.read().split("\n")[2:] if l]
-    rows, good = [], 0
+    if sys.argv[1] == "gather":
+        rows = sorted({tuple(l.rstrip("\n").split("ROW\t", 1)[1].split("\t")) for p in sys.argv[2:] for l in open(p) if "ROW\t" in l}, key=lambda r: int(r[0]))
+        if [r[0] for r in rows] != [i[0] for i in items]: sys.exit(f"{len(rows)} rows for {len(items)} designs")
+        with open(os.path.join(HERE, "results", "sample.tsv"), "w") as f:
+            f.write("order\tproject\tcommit\tgroup\tcells\tlogic_cells\tmemory_bits\ttop\tfiles\terror\n" + "".join("\t".join(r) + "\n" for r in rows))
+        return
+    part, parts = int(sys.argv[2]), int(sys.argv[3])
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "3"))) as pool:
-        for start in range(0, len(items), 12):
-            for row in pool.map(measure, items[start:start + 12]):
-                if good >= wanted: break
-                good += row[3] not in ("no Verilog", "not downloaded"); rows.append(row); print("\t".join(map(str, row)), flush=True)
-            with open(os.path.join(HERE, "results", "sample.tsv"), "w") as f:
-                f.write("order\tproject\tcommit\tgroup\tcells\ttop\tfiles\terror\n" + "".join("\t".join(map(str, r)) + "\n" for r in rows))
-            if good >= wanted: break
+        for row in pool.map(safe, items[part::parts]): print("ROW\t" + "\t".join(map(str, row)), flush=True)
 
 
-main()
+if __name__ == "__main__": main()

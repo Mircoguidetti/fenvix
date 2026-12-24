@@ -13,11 +13,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import cells  # noqa: E402
 from chips import CHIPS  # noqa: E402
 
 SRC = os.environ.get("CHIPS", "/home/claude/chips")
 WORK = os.environ.get("CHIP_WORK", "/home/claude/chip-work")
-YOSYS = [os.environ.get("YOSYS_PYTHON", "/home/claude/yosys-env/bin/python"), os.path.join(HERE, "yosys.py")]
 SV2V = os.environ.get("SV2V", SRC + "/tools/sv2v-Linux/sv2v")
 TICKS = 4000
 
@@ -180,32 +180,29 @@ def run(chip):
 def size(chip):
     c = CHIPS[chip]; d = os.path.join(WORK, chip + "-size"); subprocess.run(["rm", "-rf", d]); os.makedirs(d)
     files, folders, flags = sources(chip); limit = c.get("size_limit", 1500)
-    defines = [x for x in flags if x.startswith(("+define+", "-D"))]
     try:
         # the files that Verilator really read, in its order
-        deps = open(os.path.join(WORK, chip, "obj", "Vt__ver.d")).read().split(":", 1)[1].split()
+        with open(os.path.join(WORK, chip, "obj", "Vt__ver.d")) as f: deps = f.read().split(":", 1)[1].split()
         used = list(dict.fromkeys([*files, *(x for x in deps if x.startswith(SRC) and x.endswith((".v", ".sv")))]))
-        include = [x for f in folders for x in ("-I" + f,)]; names = sorted({"-DSYNTHESIS", *(x.replace("+define+", "-D") for x in defines)})
+        names = sorted({"-DSYNTHESIS", *(x.replace("+define+", "-D") for x in flags if x.startswith(("+define+", "-D")))}); include = ["-I" + f for f in folders]
         how = "yosys"
-        plain = f"read_verilog -sv {' '.join(names)} {' '.join(include)} {' '.join(used)}; "
-        rest = f"synth -top {c['top']}; tee -o {d}/stat.txt stat"
-        try: call([*YOSYS, "-p", plain + rest], d + "/yosys.log", limit)
-        except Failed as first:
+        try: row = cells.measure(f"read_verilog -sv {' '.join([*names, *include, *used])}; ", c["top"], d, limit)
+        except cells.Failed as first:
             if "over " in str(first): raise
-            how = "sv2v"
+            how = "sv2v, then yosys"
             r = subprocess.run([SV2V, *names, *include, *used], capture_output=True, text=True, timeout=limit)
             if r.returncode: raise Failed(f"yosys: {first} | sv2v: {r.stderr[:200]}")
-            with open(d + "/all.v", "w") as f: f.write(re.sub(r"^\s*export \"DPI-C\".*|\$finish;", ";", r.stdout, flags=re.M))      # simulation only
-            call([*YOSYS, "-p", f"read_verilog -sv {d}/all.v; " + rest], d + "/yosys2.log", limit)
-        text = open(d + "/stat.txt").read(); cells = int(re.findall(r"^\s+(\d+) cells\s*$|Number of cells:\s+(\d+)", text, re.M)[-1][0] or re.findall(r"Number of cells:\s+(\d+)", text)[-1])
-        return [chip, cells, "small" if cells < 10000 else "medium" if cells <= 150000 else "large", how, ""]
-    except Failed as e: return [chip, "", "", "", str(e).replace("\t", " ").replace(SRC, "")]
-    except (OSError, IndexError, subprocess.TimeoutExpired) as e: return [chip, "", "", "", repr(e)[:200].replace(SRC, "")]
+            text = re.sub(r"^\s*export \"DPI-C\".*|\$finish(\(\d\))?;", ";", r.stdout, flags=re.M)      # simulation only
+            with open(d + "/all.v", "w") as f: f.write(c["after_sv2v"](text) if "after_sv2v" in c else text)
+            row = cells.measure(f"read_verilog -sv {d}/all.v; ", c["top"], d, limit)
+        return [chip, *row, how, ""]
+    except (Failed, cells.Failed) as e: return [chip, "", "", "", "", "", str(e).replace("\t", " ").replace(SRC, "")]
+    except (OSError, IndexError, subprocess.TimeoutExpired) as e: return [chip, "", "", "", "", "", repr(e)[:200].replace(SRC, "")]
 
 
 def main():
     what, names = sys.argv[1], sys.argv[2:] or list(CHIPS)
-    head = {"run": ["chip", "state", "register_bits", "moved_percent_seeds_1_2_3", "memory_bits", "ticks", "digests_or_error"], "size": ["chip", "cells", "group", "reader", "error"]}[what]
+    head = {"run": ["chip", "state", "register_bits", "moved_percent_seeds_1_2_3", "memory_bits", "ticks", "digests_or_error"], "size": ["chip", "cells", "group", "logic_cells", "memory_bits", "reader", "error"]}[what]
     os.makedirs(HERE + "/results", exist_ok=True); path = f"{HERE}/results/{what}.tsv"; old = {}
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "2"))) as pool:
         for row in pool.map({"run": run, "size": size}[what], names):

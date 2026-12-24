@@ -3,12 +3,29 @@
 files: sources in order; folders: where Verilator looks for modules and includes (-y, -I); flags: other options of Verilator;
 clocks: port -> (period, phase) in ticks, the second and third follow RULES.md; resets: port -> active level; instr: ports that get valid RISC-V instructions;
 fixed: inputs that are not random, each with a reason in `why`; bias: input -> chance of being 1, for handshakes and rare events."""
+import re
+
 
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLOCK, SECOND, THIRD = (2, 0), (6, 1), (10, 3)
 P = "ibex/vendor/lowrisc_ip/ip"
+
+def ravenoc_v(text):
+    """sv2v writes a function of the package as if it were inside an interface instance; it is the same function"""
+    return re.sub(r"\bravenoc\.[\w.\[\]]+?\.ravenoc_pkg_MinBitWidth\(", "ravenoc_pkg_MinBitWidth(", text)
+
+
+def ternip_v(text):
+    """Yosys has no functions with real numbers: the table of the sigmoid (sig_pkg.sv, model 2, exponent -8, 16 fraction bits) is computed here"""
+    text = re.sub(r"\n\tfunction automatic (real|signed \[31:0\] sig_pkg_sigmoid_segment_right_shift_amount|signed \[63:0\] ternip_pkg_real2fixed_point)\b.*?\n\tendfunction", "", text, flags=re.S)
+    rows = []
+    for i, (bound, intercept, slope) in enumerate([(-1.652934, 0.242793, 0.060169), (1.652934, 0.5, 0.215776), (4.035162, 0.757207, 0.060169)]):
+        shift = next(k for k in range(32) if slope * 2 ** k >= 1)
+        rows.append(f"{i}: sig_pkg_sigmoid_segment = {{64'd{round(bound * 256) % 2 ** 64}, 64'd{round(intercept * 256)}, 64'd{round(slope * 65536)}, 32'd{shift}}};")
+    return re.sub(r"\n\t\tsig_pkg_sigmoid_segment = \{.*?\};", lambda _: "\n\t\tcase (index)\n" + "\n".join(rows) + "\n default: sig_pkg_sigmoid_segment = 224'd0;\n endcase", text, count=1)
+
 
 CHIPS = {
     "rocket64": dict(top="FnxRocketTop", files=["rocket64/top.sv"], folders=[], clocks={"clock": CLOCK}, resets={"reset": 1}, flags=["+define+SYNTHESIS"]),
@@ -33,7 +50,7 @@ CHIPS = {
     "aes": dict(top="aes", files=["aes/src/rtl/aes.v"], folders=["aes/src/rtl"], clocks={"clk": CLOCK}, resets={"reset_n": 0}),
     "sha256": dict(top="sha256", files=["sha256/src/rtl/sha256.v"], folders=["sha256/src/rtl"], clocks={"clk": CLOCK}, resets={"reset_n": 0}),
     "axidma": dict(top="axidma", files=["wb2axip/rtl/axidma.v"], folders=["wb2axip/rtl"], clocks={"S_AXI_ACLK": CLOCK}, resets={"S_AXI_ARESETN": 0}),
-    "ternip": dict(top="ternip_core", files=["ternip/rtl/ternip_pkg.sv", HERE + "/ternip_config.sv", "ternip/rtl/math/sig_pkg.sv", "ternip/rtl/ternip_types.sv", "ternip/rtl/ternip/ternip_core.sv"],
+    "ternip": dict(top="ternip_core", after_sv2v=ternip_v, files=["ternip/rtl/ternip_pkg.sv", HERE + "/ternip_config.sv", "ternip/rtl/math/sig_pkg.sv", "ternip/rtl/ternip_types.sv", "ternip/rtl/ternip/ternip_core.sv"],
                    folders=["ternip/rtl", "ternip/rtl/common", "ternip/rtl/fus", "ternip/rtl/math", *(f"blackparrot/external/basejump_stl/bsg_{x}" for x in ("misc", "dataflow", "mem"))],
                    clocks={"clk_i": CLOCK}, resets={"rst_ni": 0}, flags=["+define+TERNIP_CFG=fenvix_ternip::CONFIG", "+define+SYNTHESIS"], timing=True),
     "scr1": dict(top="scr1_top_axi", files=["scr1/src/core/scr1_core_top.sv", *(f"scr1/src/core/scr1_{x}.sv" for x in ("scu", "tapc", "tapc_shift_reg", "tapc_synchronizer", "dm", "dmi")), *(f"scr1/src/core/pipeline/scr1_{x}.sv" for x in ("pipe_hdu", "pipe_tdu", "ipic")), "scr1/src/core/primitives/scr1_reset_cells.sv", "scr1/src/top/scr1_top_axi.sv"], folders=["scr1/src/includes", "scr1/src/core/primitives/scr1_reset_cells.sv", "scr1/src/top", "scr1/src/core", "scr1/src/core/pipeline", "scr1/src/core/primitives"],
@@ -42,7 +59,7 @@ CHIPS = {
     "mor1kx": dict(top="mor1kx", files=["mor1kx/rtl/verilog/mor1kx.v"], folders=["mor1kx/rtl/verilog"], clocks={"clk": CLOCK}, resets={"rst": 1}),
     "jpeg": dict(top="jpeg_core", files=["core_jpeg/src_v/jpeg_core.v"], folders=["core_jpeg/src_v"], clocks={"clk_i": CLOCK}, resets={"rst_i": 1}),
     "ethmac": dict(top="ethmac", files=["ethmac/rtl/verilog/ethmac.v"], folders=["ethmac/rtl/verilog"], clocks={"wb_clk_i": CLOCK, "mtx_clk_pad_i": SECOND, "mrx_clk_pad_i": THIRD}, resets={"wb_rst_i": 1}),
-    "ravenoc": dict(top="ravenoc_wrapper", files=["bus_arch/amba_axi_pkg.sv", "ravenoc/src/include/ravenoc_pkg.sv", "ravenoc/src/router/router_if.sv", "ravenoc/src/ravenoc_wrapper.sv"],
+    "ravenoc": dict(top="ravenoc_wrapper", after_sv2v=ravenoc_v, files=["bus_arch/amba_axi_pkg.sv", "ravenoc/src/include/ravenoc_pkg.sv", "ravenoc/src/router/router_if.sv", "ravenoc/src/ravenoc_wrapper.sv"],
                     folders=["ravenoc/src/include", "ravenoc/src", "ravenoc/src/ni", "ravenoc/src/router"], clocks={"clk_axi": CLOCK, "clk_noc": SECOND}, resets={"arst_axi": 1, "arst_noc": 1}, flags=["-Wno-ENUMVALUE"]),
     "ddr3": dict(top="ddr3_axi", files=["core_ddr3/src_v/ddr3_axi.v"], folders=["core_ddr3/src_v"], clocks={"clk_i": CLOCK}, resets={"rst_i": 1}),
     "sha512": dict(top="sha512", files=["sha512/src/rtl/sha512.v"], folders=["sha512/src/rtl"], clocks={"clk": CLOCK}, resets={"reset_n": 0}),
