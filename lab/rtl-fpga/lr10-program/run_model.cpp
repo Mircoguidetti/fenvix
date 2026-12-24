@@ -3,7 +3,8 @@
 //
 // Usage: run_model PROGRAM.fnxm WORDS.hex --cycles N [--trace FILE] [--engine reference|fast] [--threads T] [--full-every K]
 //                  [--state FILE] [--save FILE] [--resume FILE] [--after K] [--fault CYCLE:CORE:REGISTER:BIT]
-//   Stops K cycles (default 4) after test_done rises, or after N cycles in all (exit code 3: not finished, those K cycles included).
+//   Stops K cycles (default 4) after test_done rises, or after N cycles in all (exit code 3: not finished, those K cycles included;
+//   1: the model refuses the program or an instruction; 4: a file could not be read or written).
 //   --trace   a line with the names, then one line per cycle in hexadecimal; appended to when resuming
 //   --engine  reference: Macchina::vcycle() at every cycle.
 //             fast: the first cycle with the reference (it checks the static rules of the ISA), then the same instructions in
@@ -224,6 +225,8 @@ std::string slurp(const std::string &name) {
 
 struct Saved { uint64_t program, words; int64_t cycle, done_at, v, m, regs; };
 
+struct Trouble { std::string text; };       // files or arguments, not the program: another exit code
+
 int usage() { fprintf(stderr, "usage: see the top of run_model.cpp\n"); return 2; }
 
 }  // namespace
@@ -259,22 +262,22 @@ int main(int argc, char **argv) {
         for (size_t i = 0; i < p.registri.size(); i++) for (auto &q : p.registri[i].parole) { master.push_back(q); owner.push_back((uint32_t)i); }
         std::map<std::string, const Ingresso *> input;
         for (auto &x : p.ingressi) input[x.nome] = &x;
-        for (const char *n : {"reset", "load_en", "load_addr", "load_data"}) if (!input.count(n)) throw Errore{std::string("no input ") + n};
-        if (input.size() != 4) throw Errore{"the program has other inputs"};
+        for (const char *n : {"reset", "load_en", "load_addr", "load_data"}) if (!input.count(n)) throw Trouble{std::string("no input ") + n};
+        if (input.size() != 4) throw Trouble{"the program has other inputs"};
         const Nome *done = nullptr;
         for (auto &x : p.uscite) if (x.nome == "test_done") done = &x;
-        if (!done) throw Errore{"no output test_done"};
+        if (!done) throw Trouble{"no output test_done"};
         if (!opt["--resume"].empty()) {
             std::ifstream s(opt["--resume"], std::ios::binary);
             Saved old{};
             s.read((char *)&old, sizeof old);
             if (!s || old.program != id.program || old.words != id.words || old.v != id.v || old.m != id.m || old.regs != id.regs)
-                throw Errore{"the saved machine belongs to another program"};
+                throw Trouble{"the saved machine belongs to another program"};
             s.read((char *)m.V.data(), 2 * m.V.size()); s.read((char *)m.C.data(), m.C.size()); s.read((char *)m.M.data(), 2 * m.M.size());
             s.read((char *)register_changed.data(), register_changed.size());
             std::vector<uint8_t> words(m.M.size());
             s.read((char *)words.data(), words.size());
-            if (!s || s.peek() != EOF) throw Errore{"the saved machine has the wrong length"};
+            if (!s || s.peek() != EOF) throw Trouble{"the saved machine has the wrong length"};
             if (f) f->word_changed = words;
             cycle = m.k = old.cycle; done_at = old.done_at;
         }
@@ -290,7 +293,7 @@ int main(int argc, char **argv) {
         FILE *trace = nullptr;
         if (!opt["--trace"].empty()) {
             trace = fopen(opt["--trace"].c_str(), cycle ? "a" : "w");
-            if (!trace) throw Errore{"cannot write the trace"};
+            if (!trace) throw Trouble{"cannot write the trace"};
             if (!cycle) { fputs("cycle reset", trace); for (auto &x : p.uscite) fprintf(trace, " %s", x.nome.c_str()); fputc('\n', trace); }
         }
         auto put = [&](const char *name, uint64_t value) {
@@ -345,7 +348,7 @@ int main(int argc, char **argv) {
             cycle++;
             if (done_at >= 0 && done_at + 1 == cycle) { printf("test_done at cycle %ld (%ld after the reset fell)\n", done_at, done_at - stimulus.reset_cycles); fflush(stdout); }
         }
-        if (trace && (ferror(trace) | fclose(trace))) throw Errore{"the trace was not written"};
+        if (trace && (ferror(trace) | fclose(trace))) throw Trouble{"the trace was not written"};
         double time = seconds() - begin;
         long changed = std::count(register_changed.begin(), register_changed.end(), 1);
         printf("%ld cycles in %.1f s, %.1f per second; registers changed %ld of %zu", cycle - first, time, (double)(cycle - first) / time, changed, p.registri.size());
@@ -363,7 +366,7 @@ int main(int argc, char **argv) {
             m.stato(s.data());
             std::ofstream out(opt["--state"], std::ios::binary);
             out.write((char *)s.data(), (long)(2 * s.size()));
-            if (!out.flush()) throw Errore{"the state was not written"};
+            if (!out.flush()) throw Trouble{"the state was not written"};
         }
         if (!opt["--save"].empty()) {
             std::ofstream s(opt["--save"], std::ios::binary);
@@ -372,8 +375,11 @@ int main(int argc, char **argv) {
             s.write((char *)&id, sizeof id); s.write((char *)m.V.data(), (long)(2 * m.V.size())); s.write((char *)m.C.data(), (long)m.C.size());
             s.write((char *)m.M.data(), (long)(2 * m.M.size())); s.write((char *)register_changed.data(), (long)register_changed.size());
             s.write((char *)words.data(), (long)words.size());
-            if (!s.flush()) throw Errore{"the machine was not saved"};
+            if (!s.flush()) throw Trouble{"the machine was not saved"};
         }
+    } catch (Trouble &t) {
+        printf("TROUBLE at cycle %ld, the run was not made: %s\n", cycle, t.text.c_str());
+        return 4;
     } catch (Errore &e) {
         printf("STOPPED at cycle %ld: %s\n", cycle, e.testo.c_str());
         return 1;

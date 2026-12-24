@@ -17,3 +17,23 @@ Tutti provati eseguendo gli script, tutti corretti. Riguardano gli script di pro
 Controllati senza rilievi: i thread del motore veloce (`-fsanitize=thread`, 3 thread, 12 cicli), le istruzioni del motore veloce contro `motore.cpp`, `compare_state.py`, i numeri 378, 392 e 1.835, la memoria e il risponditore mmio contro gli originali.
 
 Gate edits: none (nessun controllo tolto o allentato).
+
+## Pre-Landing Review, passaggio 2: 8 rilievi (0 critici, 8 informativi)
+Sul codice cambiato dopo il passaggio 1: le correzioni, il ciclo del motore riscritto, gli script nuovi. Un altro lettore trasversale. Tutti provati, tutti corretti.
+
+| Rilievo | Correzione | Riprova |
+| --- | --- | --- |
+| `RISULTATI.md`: memoria del modello su lr10 scritta 0,6 GB, in realtà 1,9 al massimo e 1,4 durante la corsa | corretto; misura in `results/lr10-mt-mm_32.txt` | `VmHWM` 1.934.184 kB, letto da me |
+| `faults.py`: se la traccia non si può creare, il guasto conta ancora come visto | `run_model` esce con 4 per file e argomenti, con 1 solo se rifiuta il programma | `RUN FAILED`, uscita 1 |
+| `fault_chip.sh`: se il modello si ferma esce con 1, il codice di "non visto" | esce con 2 | uscita 2, anche se l'operazione da cambiare non c'è |
+| `run_long.sh`: senza `.sum` accetta un programma qualsiasi; con un nome sbagliato salva un'impronta falsa | si ferma senza toccare niente | traccia intera, nessun `.sum` scritto |
+| `run_long.sh`: due corse insieme sulla stessa uscita rovinano la traccia | un blocco: la seconda si ferma | prima uscita 0 e traccia uguale, seconda uscita 1 |
+| `check_lr10.sh`: un pezzo rifatto conta due volte nei cicli | conta una volta e vuole lo stesso totale della traccia; `run_long.sh` non rifà una corsa finita | log con un pezzo doppio: 3.903 cicli |
+| `check_engine.sh`: scrive i cicli chiesti, non quelli fatti | scrive quelli fatti | chiesti 5.000, scritti "3900 to 3902" |
+| `README.md`: due comandi non funzionano come scritti | corretti | |
+
+Il ciclo del motore riscritto: letto contro `motore.cpp` e provato con ThreadSanitizer (3 thread, 12 cicli), nessun difetto.
+
+Dopo il passaggio 2 le correzioni le rilegge il revisore esterno del giro 2 (`05-revisore-esterno.md`).
+
+Gate edits: none.

@@ -1,12 +1,12 @@
-Verilator, FnxTop: 3903 cycles in 0.5 s; test_done at cycle 3898 (3520 after the reset fell), value 1
 == BigRocket3x3CoreMeshConfig mt-mm_2
 @                3525: Test passed
-Finished after 3525 cycles in 0.536 seconds (6.573)
+Finished after 3525 cycles in 0.527 seconds (6.691)
 N4A4 SIZE 8192 max_addr 2895 letture 192 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 50f44b1fd67392a8
-run: exit 0, 0.5 s, peak 13 MiB
+run: exit 0, 0.5 s, peak 12 MiB
+Verilator, FnxTop: 3903 cycles in 0.6 s; test_done at cycle 3898 (3520 after the reset fell), value 1
 loaded in 0.8 s: VCPL 3350, 8 FPGAs, 288 cores, 320296 instructions, 13847 registers, 780 memories; 378 words to load; from cycle 0
 test_done at cycle 3898 (3520 after the reset fell)
-3903 cycles in 8.8 s, 442.4 per second; registers changed 5086 of 13847, memories changed 250 of 780
+3903 cycles in 10.4 s, 376.6 per second; registers changed 5086 of 13847, memories changed 250 of 780
 EQUAL: 3903 cycles from cycle 0 (reference 0), 43 outputs, 20 of them change; test_done at cycle 3898 (reference 3898), value 1
 EQUAL: 3522 cycles from cycle 377 (reference 4), 40 outputs, 16 of them change; test_done at cycle 3898 (reference 3525), value 1
 EQUAL after 3903 cycles: 13715 registers and 780 memories (3109 not all zero), 43 outputs; removed by the compiler 0; only in the program (reads done one cycle early) 132; only in Verilator 122430; 5 s

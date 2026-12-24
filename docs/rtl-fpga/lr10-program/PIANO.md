@@ -42,10 +42,10 @@ Se il modello va più in fretta con un ciclo riscritto (per esempio una FPGA per
 ## 4. Misure da fare prima di R4 e R5
 Tempo e memoria di: Verilator su lr10 (R1), conversione, compilazione, caricamento e cicli al secondo del modello su lr10. Da qui si fissa N.
 
-**Fatto il 24/12, prima delle corse:** il modello su lr10 fa da 31 a 145 cicli al secondo (dipende da che cos'altro gira). Quindi N non serve: `mt-mm_2` (16.271 cicli) e `mt-mm_32` (451.521 cicli) si corrono **interi** e si confrontano tutti i cicli. Le finestre di R5 non si fanno.
+**Fatto il 24/12, prima delle corse:** il modello su lr10 fa da 31 a 146 cicli al secondo (dipende da che cos'altro gira). Quindi N non serve: `mt-mm_2` (16.271 cicli) e `mt-mm_32` (451.521 cicli) si corrono **interi** e si confrontano tutti i cicli. Le finestre di R5 non si fanno.
 
 ## 5. Limiti già noti
-- Lavora solo il core 0; gli altri 96 stanno fermi su un salto (`../n4-memoria/N4-MEMORIA.md`). La prova dice poco di loro e della rete: quelli li copre la prova da stati a caso già fatta.
+- Lavora solo il core 0; gli altri 96 stanno fermi su un salto (`../n4-memoria/N4-MEMORIA.md`). La prova dice poco di loro e della rete: quelli li muove la prova da stati a caso già fatta, su un lr10 quasi uguale ma non su questo programma compilato.
 - Il modello non è una FPGA: niente clock, trasporto o velocità vera.
 - `mt-mm_2` e `mt-mm_4` leggono la memoria da 64 KiB ma non la scrivono mai dopo il carico (0 scritture sul 3x3): le scritture del programma le prova solo `mt-mm_32` (80 sul 3x3).
 - circt-verilog scrive le memorie con gli indici al contrario: il confronto dello stato ne tiene conto (`fase1`, classe `Mappa`).

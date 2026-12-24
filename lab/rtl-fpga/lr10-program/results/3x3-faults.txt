@@ -15,4 +15,3 @@ word 0 of the program (read), bit 9: SEEN in the outputs: DIFFERENT: cycle 620 (
 word 831 of the program (never read), bit 9: outputs equal, 1 words of the final state differ
 register: ex_reg_pc of core 0, bit 3, cycle 1952: SEEN in the outputs: DIFFERENT: cycle 2158 (reference 2158), mem_a_valid: model 0, reference 1
 1 of 12 changed instructions seen; 192 words of the program read over the bus
-exit 0

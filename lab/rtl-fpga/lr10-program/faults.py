@@ -106,7 +106,7 @@ def main():
         results = list(pool.map(run, enumerate(jobs)))
     bad, random_seen = False, 0
     for (what, *_), (code_, said, different, message, state) in zip(jobs, results):
-        if code_ == 1 and said.startswith('STOPPED at cycle') and 'written' not in said and 'saved' not in said:
+        if code_ == 1 and said.startswith('STOPPED at cycle'):
             verdict = f'SEEN, the model refuses: {said[:160]}'
         elif code_ not in (0, 3) or different not in (0, 1) or not message.startswith(('EQUAL', 'DIFFERENT')):
             verdict = f'RUN FAILED: exit {code_}, {said[:160]}; {message[-160:]}'
