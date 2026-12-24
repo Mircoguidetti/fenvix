@@ -55,6 +55,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
@@ -206,8 +207,7 @@ def porte_da_verilog(file_v, top):
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
     return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi), \
-        {**internals(albero, top, tipi, packages), 'enums': enums, 'declared': source_names(source),
-         'set_by_initial': set_by_initial(cima[0], moduli)}
+        {**internals(albero, top, tipi, packages), 'enums': enums, 'declared': source_names(source)}
 
 
 # Verilator writes also its tree of the source, before it elaborates the parameters and drops what is not used
@@ -443,8 +443,9 @@ def _mirror(nodes, top, types):
     FNX_GUSCIO_V). The order in which the bound instances start is the simulator's choice (IEEE 1800-2017 4.7: it is not
     defined for processes of the same region) and Verilator's follows its inlining, which looks at what is inside
     each module: it can differ from the chip's (round 33; with the chip alone it changes with -fno-inline).
-    -> {'top': lines, 'modules': {name: lines}, 'marks': names, 'paths': {name: path of its first copy},
-    'direct': {name: names of the instances and blocks right inside}}; a form that the copy cannot write stops."""
+    -> {'top': lines, 'modules': {name: lines}, 'marks': names, 'checked': the modules with a check,
+    'used': the modules with an instance, 'direct': {name: names of the instances and blocks right inside}}; a form
+    that the copy cannot write stops."""
     by_addr = {m.get('addr'): m for m in nodes}
     seen, items_of, versions = {}, {}, {}      # items per version; versions: {module name: [address, ...]}
 
@@ -493,6 +494,7 @@ def _mirror(nodes, top, types):
         kw = 'interface' if by_addr[contexts[0][1]].get('type') == 'IFACE' else 'module'
         return f'{_mirror_name(k)} #(.FNX_GUSCIO_PLACEHOLDER(2){v})', k, \
             f'FNX_GUSCIO_FERMO_{kw}_{_safe(k)}_also_defined_by_the_bench'
+
     def shape(its):
         return tuple((kind, n, shape(x) if kind == 'block' else _module_name(by_addr[x]) if kind == 'cell' else '')
                      for kind, n, x in its)
@@ -507,22 +509,11 @@ def _mirror(nodes, top, types):
             lines[k] = _mirror_lines([({'FNX_GUSCIO_V': i}, items_of[a]) for i, a in enumerate(xs)], cell, shape, marks,
                                      mine)
             checked |= mine if k in checked else mine - {k}
-        out = {'top': top_lines, 'modules': lines, 'marks': list(dict.fromkeys(marks)), 'checked': checked, 'paths': {},
-               'direct': {}}
+        out = {'top': top_lines, 'modules': lines, 'marks': list(dict.fromkeys(marks)), 'checked': checked,
+               'used': set(versions), 'direct': {}}
     except NotMirrored as e:
         raise ErroreGuscio(f'the instance tree of the chip has a form that the wrapper cannot copy: {e} (form not '
                            f'proven)')
-
-    def walk(its, pre):
-        for kind, n, x in its:
-            m = re.fullmatch(r'(.+)(\[-?\d+\])', n)
-            p = pre + (_vname(m.group(1)) + m.group(2) if m else _vname(n))
-            if kind == 'block':
-                walk(x, p + '.')
-            elif kind == 'cell' and _module_name(by_addr[x]) not in out['paths']:
-                out['paths'][_module_name(by_addr[x])] = p
-                walk(items_of[x], p + '.')
-    walk(top_items, '')
     for k, its in [(top, top_items), *((k, items_of[a]) for k, xs in versions.items() for a in xs)]:
         out['direct'].setdefault(k, set()).update(y for x in its for y in (x[1], re.sub(r'\[-?\d+\]\Z', '', x[1])))
     return out
@@ -592,34 +583,38 @@ def _mirror_lines(contexts, cell, shape, marks, checked, depth=0, ind='  '):
         have = [(e, g[(kind, b)]) for e, g in zip(envs, groups) if (kind, b) in g]
         no = [e for e, g in zip(envs, groups) if (kind, b) not in g]
         indexed = {i is not None for _e, xs in have for i, _x in xs}
-        if len(indexed) != 1 or (indexed == {False} and any(len(xs) != 1 for _e, xs in have)):
+        if (kind == 'block' and len(indexed) != 1) or (indexed == {False} and any(len(xs) != 1 for _e, xs in have)):
             raise NotMirrored(f'{b} with and without an index, or twice')
         if kind == 'cell':
             if no:
                 raise NotMirrored(f'instance {b} only in some versions of its module')
             dims = at = ''
-            if indexed == {True} and any(abs(y[0] - x[0]) != 1 for _e, xs in have for x, y in zip(xs, xs[1:])):
-                # not an array: escaped names of a netlist with a gap, `\\u[0] ` and `\\u[2] ` (round 33, MEDIUM)
-                if any([i for i, _x in xs] != [i for i, _x in have[0][1]] for _e, xs in have):
-                    raise NotMirrored(f'instances {b}[...] not the same in the versions of its module')
-                out += [f'{ind}{cell(b, [(e, xs[j][1]) for e, xs in have])[0]} \\{b}[{i}]  ();'
-                        for j, (i, _x) in enumerate(have[0][1])]
-                _text, k, check = cell(b, [(e, xs[0][1]) for e, xs in have])
-                checked.add(k)
-                out.append(f'{ind}wire fnx_dup_{_safe(k)}_{len(out)} = \\{b}[{have[0][1][0][0]}] .{check};')
-                continue
-            if indexed == {True}:
-                if any(len({x for _i, x in xs}) != 1 for _e, xs in have):
-                    raise NotMirrored(f'instance array {b} with different versions')
-                at = f'[{_choice([(e, xs[0][0]) for e, xs in have])}]'
-                dims = f'{at[:-1]}:{_choice([(e, xs[-1][0]) for e, xs in have])}] '
+            idx = [[i for i, _x in xs] for _e, xs in have]
+            if indexed != {False}:
+                # an instance array, or the escaped names of a netlist: `\\t[0] ` and `\\t[1] ` of two cells, with a gap,
+                # `\\t ` and `\\t[0] `, `\\m[0][1] ` (rounds 33 and 34, MEDIUM). What is not a plain array is written
+                # instance by instance, with the same paths
+                if '[' in b or indexed != {True} or any(len({x for _i, x in xs}) != 1 for _e, xs in have) or \
+                        any(abs(y - x) != 1 for xs in idx for x, y in zip(xs, xs[1:])):
+                    if any(xs != idx[0] for xs in idx):
+                        raise NotMirrored(f'instances {b}[...] not the same in the versions of its module')
+                    for j, i in enumerate(idx[0]):
+                        text, k, check = cell(b, [(e, xs[j][1]) for e, xs in have])
+                        name = _vname(b if i is None else f'{b}[{i}]')
+                        out.append(f'{ind}{text} {name} ();')
+                        if k not in checked:
+                            checked.add(k)
+                            out.append(f'{ind}wire fnx_dup_{_safe(k)} = {name}.{check};')
+                    continue
+                at = f'[{_choice([(e, xs[0]) for e, xs in zip([e for e, _xs in have], idx)])}]'
+                dims = f'{at[:-1]}:{_choice([(e, xs[-1]) for e, xs in zip([e for e, _xs in have], idx)])}] '
             text, k, check = cell(b, [(e, xs[0][1]) for e, xs in have])
-            out.append(f'{ind}{text} {_mirror_name(b)} {dims}();')
+            out.append(f'{ind}{text} {_vname(b)} {dims}();')
             if k not in checked:
                 # the first instance of each module, from its own block: a path from outside does not work when the
                 # branches of a generate if have the same names (see testo_sv, fnx_dup)
                 checked.add(k)
-                out.append(f'{ind}wire fnx_dup_{_safe(k)} = {_mirror_name(b)}{at}.{check};')
+                out.append(f'{ind}wire fnx_dup_{_safe(k)} = {_vname(b)}{at}.{check};')
             continue
         if indexed == {False}:
             # the branches of a generate if can have the same name, or none (then both are genblk1), and other things
@@ -655,7 +650,8 @@ def _mirror_lines(contexts, cell, shape, marks, checked, depth=0, ind='  '):
             steps += [({**e, g: i}, s) for i, s in zip(idx, step + step[-1:])]
         out += [f'{ind}for (genvar {g} = {_choice(first)}; {g} != {_choice(end)}; {g} = {g} + ({_choice(steps)})) '
                 f'begin : {_mirror_name(b)}',
-                *_mirror_lines([({**e, g: i}, x) for e, xs in have for i, x in xs], cell, shape, marks, checked, depth + 1, ind + '  '),
+                *_mirror_lines([({**e, g: i}, x) for e, xs in have for i, x in xs], cell, shape, marks, checked,
+                               depth + 1, ind + '  '),
                 f'{ind}end']
     return out
 
@@ -838,35 +834,64 @@ def uscite_bloccanti(cima, moduli):
             and n.get('isPrimaryIO') and n.get('direction') == 'OUTPUT' and cambia_con_uguale(n.get('addr'), set())}
 
 
-def set_by_initial(cima, moduli):
-    """The outputs of the top module that take their first value in an `initial` block, on the port itself or on the
-    register behind it (`assign q = r`, an instance's output port). In Verilator that is a change at time 0, which an
-    `always @(q)` or `always @(posedge ready)` of the bench sees, and a value in the declaration (`output reg q = 1`) is
-    not (three reviewers of round 33, MEDIUM: chip `edges 2`, wrapper `edges 1`): the wrapper gives the value in the
-    same way. With `=`: the converter refuses an `initial` with `<=` (llhd.prb)."""
-    written, behind = set(), {}
-    for mod in moduli:
-        for proc in _nodi(mod.get('stmtsp'), ('INITIAL',)):
-            written |= {r.get('varp') for r in _nodi(proc, RIF) if r.get('access') in ('WR', 'RW')}
-        for a in _nodi(mod.get('stmtsp'), ('ASSIGNW',)):
-            left, right = _unico(a.get('lhsp')), _unico(a.get('rhsp'))
-            if all(isinstance(x, dict) and x.get('type') in RIF for x in (left, right)):
-                behind.setdefault(left.get('varp'), set()).add(right.get('varp'))
-        for pin in _nodi(mod.get('stmtsp'), ('PIN',)):
-            e = _unico(pin.get('exprp'))
-            if isinstance(e, dict) and e.get('type') in RIF and pin.get('modVarp'):
-                behind.setdefault(e.get('varp'), set()).add(pin.get('modVarp'))
-    out = set()
-    for n in cima.get('stmtsp', []):
-        if isinstance(n, dict) and n.get('type') == 'VAR' and n.get('direction') == 'OUTPUT':
-            todo, seen = [n.get('addr')], set()
-            while todo:
-                v = todo.pop()
-                if v not in seen:
-                    seen.add(v)
-                    todo += behind.get(v, ())
-            if seen & written:
-                out.add(n['name'])
+def time_zero(chip, top, clock, inputs, outputs):
+    """What the chip's outputs do at time 0, measured by running the chip alone in Verilator (rounds 33 and 34: read
+    from the source tree, five reviewers found forms that the rules missed, or took for others, in both directions).
+    A bench sees an output change at time 0 when the chip gives its first value in an `initial` block, on the port or
+    behind it, and not when it is there before (a declaration, a tie-off): the wrapper must do the same. The probe
+    reads each output before the chip's own `initial` blocks run (the top module's come first) and after time 0, and
+    counts its changes; it runs once as a bench does and 16 times with random values in what nobody has written yet
+    (`+verilator+rand+reset+2`), so a value nobody wrote shows because it is not always the same.
+    outputs: [(name, width, first value in the engine)] -> {name: (declared value or None, value given in the wrapper's
+    `initial` or None)}. An output that at the end of time 0 has another value than the engine's stops: the engine
+    would give wrong values (an `always @*` that reads nothing never runs: round 34, MEDIUM)."""
+    if not outputs:
+        return {}
+    ports = ', '.join([f'.{clock}(fnx_clk)', *(f".{n}({w}'d0)" for n, w in inputs)])
+    lines = ['module fnx_time_zero;', '  reg fnx_clk = 0;', f'  {top} fnx_dut({ports});']
+    show = []
+    for k, (n, w, _v) in enumerate(outputs):
+        lines += [f'  reg [{w - 1}:0] fnx_before_{k}; integer fnx_changes_{k} = 0;',
+                  f'  always @(fnx_dut.{n}) fnx_changes_{k} = fnx_changes_{k} + 1;',
+                  f'  initial fnx_before_{k} = fnx_dut.{n};']
+        show.append(f'$display("FNX_TIME_ZERO {k} %h %h %0d", fnx_before_{k}, fnx_dut.{n}, fnx_changes_{k});')
+    lines += ['  initial begin #1', *(f'    {x}' for x in show), '    $finish;', '  end', 'endmodule']
+    with tempfile.TemporaryDirectory(prefix='fnx_time_zero_') as d:
+        probe = os.path.join(d, 'probe.sv')
+        open(probe, 'w').write('\n'.join(lines) + '\n')
+        launcher = os.path.join(os.path.dirname(_verilator()), 'verilator')
+        r = subprocess.run([launcher, '--binary', *TEMPO_BANCO, '-Wno-fatal', '-Wno-lint', '-Wno-style', '--x-initial',
+                            'unique', '-CFLAGS', '-O0', '-j', '2', '--top-module', 'fnx_time_zero', '-Mdir',
+                            os.path.join(d, 'obj'), chip, probe], capture_output=True, text=True)
+        if r.returncode:
+            raise ErroreGuscio(f'the probe of the outputs at time 0 does not build: {_primo_errore(r.stdout + r.stderr)}')
+        runs = []
+        for seed in range(17):
+            random = ['+verilator+rand+reset+2', f'+verilator+seed+{seed}'] if seed else []
+            r = subprocess.run([os.path.join(d, 'obj', 'Vfnx_time_zero'), *random], capture_output=True, text=True)
+            got = {int(k): (int(x, 16), int(y, 16), int(c)) for k, x, y, c in
+                   re.findall(r'^FNX_TIME_ZERO (\d+) (\w+) (\w+) (\d+)$', r.stdout, re.M)}
+            if len(got) != len(outputs):
+                raise ErroreGuscio(f'the probe of the outputs at time 0 stopped: {(r.stdout + r.stderr)[-300:]}')
+            runs.append(got)
+    out = {}
+    for k, (n, _w, first) in enumerate(outputs):
+        before, after, changes = ([x[k][i] for x in runs] for i in range(3))
+        if after[0] != first:
+            raise ErroreGuscio(f'output {n} is {after[0]:x} in Verilator at the end of time 0, {first:x} in the engine '
+                               f'(an `always @*` that reads nothing never runs): the wrapper would give other values')
+        elif len(set(after)) > 1:       # never written at time 0: any value is right
+            out[n] = (first, None)
+        elif not any(changes):
+            out[n] = (first, None)
+        elif len(set(before)) > 1:      # no value until the chip's `initial`
+            out[n] = (None, first)
+        elif before[0] != first:
+            out[n] = (before[0], first)
+        else:
+            raise ErroreGuscio(f'output {n} is {first:x} in Verilator before the chip\'s `initial` blocks too, but it '
+                               f'changes at time 0 (a register that only an `initial` writes): the wrapper cannot do '
+                               f'both')
     return out
 
 
@@ -1808,6 +1833,79 @@ def _kept_checks(names, fine, file_v, pre):
     return checks, stop
 
 
+def _calls(define):
+    """The calls of a macro (its `define line as `verilator --dump-defines` writes it) that show its text: `NAME, or
+    with placeholder arguments; a second one, with the arguments that have a default left empty, shows the defaults."""
+    m = re.match(rf'`define[ \t]+({NOME_MACRO})(\()?', define)
+    if not m.group(2):
+        return [f'`{m.group(1)}']
+    depth, pieces = 1, ['']
+    for x in re.findall(r'"(?:\\.|[^"\\])*"|.', define[m.end():], re.S):
+        depth += (x in ('(', '[', '{')) - (x in (')', ']', '}'))
+        if not depth:
+            break
+        if x == ',' and depth == 1:
+            pieces.append('')
+        else:
+            pieces[-1] += x
+    n = len(pieces) if ''.join(pieces).strip() else 0
+    full = [f'FNX_ARG{j}' for j in range(n)]
+    short = ['' if '=' in pieces[j] else x for j, x in enumerate(full)]
+    return [f'`{m.group(1)}({", ".join(x)})' for x in ([full, short] if short != full else [full])]
+
+
+def _header_checks(guards, base, fine, file_v, pre):
+    """For the headers with a guard ({guard: header}): when the bench has the guard defined, the chip skips the header
+    and uses the macros as the bench left them, so each macro must still be the header's (external reviewer of
+    round 34, HIGH: a file before the chip includes the header, then `undef and `define TIMEOUT 8'd10, chip 10,
+    wrapper 200; gstack reviewer, MEDIUM: two guards defined by hand, each header sets DW if the other did not). What
+    each header leaves is measured by including it alone. The stringified expansion is compared inside the module of
+    the wrapper, before the other checks; a macro that is one string is compared as a string. Only that it is defined
+    is checked for one that uses `__LINE__ or `__FILE__, or that has a string inside other text (RISULTATI.md). One
+    that uses a macro of another file can have two values: before that file is read, and after the chip.
+    -> ([(guard, macro)] that must be defined, checks [(macro, lines)], {macro: guards whose header gives it, its value
+    compared})."""
+    must, checks, compared = [], [], {}
+    with tempfile.TemporaryDirectory(prefix='fnx_header_') as d:
+        for g, h in sorted(guards.items()):
+            alone = os.path.join(d, 'alone.sv')
+            open(alone, 'w').write(f'`include "{h}"\n')
+            left = {n: x for n, x in final_macros(pre, [alone], d).items() if base.get(n) != x}
+            must += [(g, n) for n in left if n != g]
+            calls = {(n, c): c for n, x in sorted(left.items()) if n != g for c in _calls(macro_text(x))}
+
+            def expansions(names, blank, files=()):
+                f = os.path.join(d, f'lines_{blank}.sv')
+                open(f, 'w').write('\n' * blank + ('' if files else f'`include "{h}"\n') + '`define FNX_STR_CHECK(x) `"x`"\n' + ''.join(
+                    f'FNX_HEADER_BEGIN {i} `FNX_STR_CHECK({calls[n]}) FNX_HEADER_END\n' for i, n in enumerate(names)))
+                try:
+                    t = pre(*files, f)
+                except ErroreGuscio:        # one that cannot be expanded here (it uses a macro of another file)
+                    if len(names) == 1:
+                        return {}
+                    return {n: x for y in names for n, x in expansions([y], blank, files).items()}
+                return {names[int(i)]: x for i, x in re.findall(r'FNX_HEADER_BEGIN (\d+) (.*?) FNX_HEADER_END', t, re.S)}
+            one, two = expansions(list(calls), 0), expansions(list(calls), 7)
+            others = expansions([y for y in one if '`' in one[y] and fine.get(y[0]) == left[y[0]]], 0, file_v)
+            for (n, c), x in one.items():
+                if two.get((n, c)) != x or '\n' in x:
+                    continue
+                call = f'`FNX_STR_CHECK({c})'
+                if re.fullmatch(r'""(\\.|[^"\\])*""', x):
+                    call, x = c, x[1:-1]
+                elif '"' in x[1:-1]:
+                    continue
+                k, after = len(checks), others.get((n, c), x)
+                after = f' && {call} != {after}' if after != x and '"' not in after[1:-1] else ''
+                compared.setdefault(n, [])
+                if g not in compared[n]:
+                    compared[n].append(g)
+                checks.append((n, [f'`ifdef {g}', f'`ifdef {n}', f'if ({call} != {x}{after}) begin : fnx_stop_header_{k}',
+                                   f'  FNX_GUSCIO_FERMO_macro_{n}_not_as_the_header_of_{g}_leaves_it fnx_stop();',
+                                   'end', '`endif', '`endif']))
+    return must, checks, compared
+
+
 def _measured_undefs(file_v, pre, candidates, files):
     """Names the chip removes (`undef, also inside a macro body or an `include) from a file read before it: a file
     before the chip defines them all, a file after tests them, through the Verilator preprocessor (gstack reviewer of
@@ -1856,9 +1954,8 @@ def _toglie_tutte(file_v, pre):
 def direttive_da_verilog(file_v, top=None):
     """-> (righe da mettere in testa al guscio, righe da mettere dopo il modulo del guscio, righe da mettere dentro,
     [(macro controllata dal chip, definita in genera.py)] (vedi macro_controllate), {macro di Verilator: corpo},
-    [(guardia, macro, definita)] (vedi macro_controllate)). Le
-    direttive e i
-    `define` di un file valgono anche per i file compilati dopo (IEEE 1800 §22.5.1, §22.7): un banco senza `timescale`
+    [(guardia, macro, definita)] (vedi macro_controllate), checks inside the module [(macro, lines)], design elements,
+    text of the top module, {macro: guards of the headers that give it} (see _header_checks)). Le direttive e i `define` di un file valgono anche per i file compilati dopo (IEEE 1800 §22.5.1, §22.7): un banco senza `timescale`
     dopo il chip prende quello del chip, un `ifdef del banco vede le macro del chip. Il guscio le ripete, nello stesso
     ordine, così il banco dopo il guscio vede lo stesso (revisore esterno del giro 14, ALTO: `#5` diventava 5 ps e il
     chip faceva 12 cicli, il guscio 12.000). Si leggono con il preprocessore di Verilator (`-E`, gli `include` già dentro);
@@ -2010,15 +2107,14 @@ def direttive_da_verilog(file_v, top=None):
     # placeholder arguments)
     final = []
     for x in definite:
-        m = re.match(rf'`define[ \t]+({NOME_MACRO})(\(([^)]*)\))?', x)
+        m = re.match(rf'`define[ \t]+({NOME_MACRO})', x)
         if m:
-            k = len(m.group(3).split(',')) if m.group(2) and m.group(3).strip() else 0
-            final.append((m.group(1), f'`{m.group(1)}' + (f'({", ".join(f"FNX_ARG{j}" for j in range(k))})'
-                                                         if m.group(2) else '')))
+            final += [(m.group(1), c) for c in _calls(x)]
     before, command_line, builtin, names, kept, skipped = _measured_macros(file_v, pre, candidates, guardie, final,
                                                                            set(di_verilator))
     # a guard defined by the bench without the macros its header leaves
-    legami = sorted(set(legami) | {(g, n, True) for g, n in skipped if g not in before})
+    must, header_checks, compared = _header_checks({g: h for g, h in guardie.items() if g not in before}, base, fine, file_v, pre)
+    legami = sorted(set(legami) | {(g, n, True) for g, n in skipped if g not in before} | {(g, n, True) for g, n in must})
     nomi = set(nomi) | before
     # every macro the chip leaves defined is checked too, not only those a -D with FNX_PROBE_VALUE changes: a -D with
     # another value can change what the chip does at its end (`define SEL X, `define TOGLI `ifdef `SEL `undef TB_N
@@ -2029,7 +2125,7 @@ def direttive_da_verilog(file_v, top=None):
     nomi |= set(kept_stop)
     checks, fallback = _override_checks(sorted(((command_line | {n for n, _c in final}) - nomi) |
                                                (nomi & set(di_verilator))), di_verilator)
-    checks = kept_checks + checks
+    checks = header_checks + kept_checks + checks
     nomi = sorted(nomi | set(fallback))
     controllate = [(n, n in di_verilator) for n in nomi]
     # un `undef del chip vale anche per i file dopo: se toglie una macro che il banco aveva già definito (provato con
@@ -2055,7 +2151,7 @@ def direttive_da_verilog(file_v, top=None):
         if _toglie_tutte(file_v, pre):
             definite.insert(0, '`undefineall')
     return prima, righe + definite, dentro, controllate, di_verilator, legami, checks, elements, \
-        source(*top_span) if top_span else ''
+        source(*top_span) if top_span else '', compared
 
 
 def _ident(n):
@@ -2100,12 +2196,16 @@ def _wrapper_parameters(text, params):
         else:
             # no type of its own: it takes the one of the value the bench gives, so `#(.K(2.0))` for 2 changes the
             # chip (`K / 4`; external reviewer of round 32, MEDIUM: chip q 10, wrapper q 9), and so does an 8-bit -3
-            # for -3 (four reviewers of round 33, HIGH: chip q 258, wrapper q 2). With a number as default Verilator
-            # keeps the default when the bench gives the same value in another width, and with an expression, `-3`, it
-            # does not (MISURATO): `v | v` is an expression with the same value, width and sign
-            k, number = _vname(n), re.fullmatch(r"(\d[\d_]*)?\s*('\s*[sS]?[bodhBODH]\s*[\da-fA-F_]+)?", written[n][4])
+            # for -3 (four reviewers of round 33, HIGH: chip q 258, wrapper q 2). When Verilator keeps the default
+            # instead, because the bench gives the same value in another width, depends on how the default is written
+            # (`2`, `(2)`, `'0`, `-3`, `signed` with `8'hFD`: three reviewers of round 34, MEDIUM), so it is written
+            # as in the chip when it uses only numbers, system functions and other parameters of the header, else as
+            # `v | v`, an expression with the same value, width and sign
+            k, default = _vname(n), ' '.join(written[n][4].split())
+            names = re.findall(r"(?<![\w$'])[A-Za-z_][\w$]*", re.sub(r"'\s*[sS]?[bodhBODH]\s*[\da-fA-F_xXzZ?]+", ' ', default))
+            same = default and not re.search(r'[\\"`]|::', default) and all(x in values for x in names)
             bits, signed = v.partition("'")[0], "'s" in v
-            values[n] = (f'parameter {" ".join([*written[n][3], k])} = {v if real or number else f"{v} | {v}"}',
+            values[n] = (f'parameter {" ".join([*written[n][3], k])} = {default if same else v if real else f"{v} | {v}"}',
                          f'type({k}) != type(real) || {k} != {v}' if real else
                          f"type({k}) == type(real) || $bits({k}) != {bits} || {'!' if signed else ''}({k} - {k} - 1 < 0) "
                          f'|| {k} !== {v}')
@@ -2132,20 +2232,20 @@ def _wrapper_parameters(text, params):
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
-             direttive=None, case_tenuti=(), interni=None):
+             direttive=None, case_tenuti=(), interni=None, at_zero=None):
     passati = [(n, w) for n, w, x in ingressi if x]
     reg_out = [(n, w) for n, w, t, _v in uscite if t == 'reg']
-    # anche le uscite costanti sono `reg` con il valore nella dichiarazione, controllate a ogni fronte come quelle a
+    # anche le uscite costanti sono `reg` con il primo valore (vedi time_zero), controllate a ogni fronte come quelle a
     # registro: nel chip possono essere un registro che il banco scrive da fuori (revisori del giro 4)
     tipo_porta = {'reg': 'reg', 'const': 'reg', 'x': 'wire'}
     def dp(n, w):
         s, rng = porte.get(n, (False, None))
         return _decl(w, s, rng)
-    # le uscite a registro hanno il valore iniziale del registro già nella dichiarazione, così valgono giuste anche al
-    # tempo 0 prima dell'`initial` del guscio (revisore esterno del giro 2), se il chip lo dà nella dichiarazione; se lo
-    # dà in un `initial` lo dà l'`initial` del guscio (set_by_initial)
+    # what each output has in its declaration, and what the wrapper's `initial` gives it (time_zero); without the source
+    # the first value of the register in the declaration
     first = {n: inizi[n] if t == 'reg' else v for n, _w, t, v in uscite if t != 'x'}
-    late = {n for n in (interni or {}).get('set_by_initial', ()) if first.get(n)}
+    declared = {n: at_zero[n][0] if at_zero else v for n, v in first.items()}
+    late = {n: at_zero[n][1] for n in first if at_zero and at_zero[n][1] is not None}
     enums = (interni or {}).get('enums', {})
 
     def cast(n, x):
@@ -2163,7 +2263,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         return f'  output {tipo_porta[t]} {dp(n, w)}{n}'
     decl_porte = [(clock, f'  input wire {clock}')] + \
         [(n, decl_in(n, w)) for n, w, _x in ingressi] + \
-        [(n, decl_out(n, w, t) + (' = ' + cast(n, f"{w}'h{first[n]:x}") if n in first and n not in late else ''))
+        [(n, decl_out(n, w, t) + (' = ' + cast(n, f"{w}'h{declared[n]:x}") if declared.get(n) is not None else ''))
          for n, w, t, _v in uscite]
     if porte:   # l'ordine del sorgente, per le istanze con le porte per posizione (revisore esterno del giro 4)
         ordine = list(porte)
@@ -2206,10 +2306,14 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                        'solo quelle di Verilator: il convertitore riceve il testo già passato dal preprocessore di Verilator). Se dove si compila il guscio lo stato è diverso '
                        '(+define+, un file compilato prima, un altro simulatore), il guscio non compila e dice quale: lì serve '
                        'il chip vero (genera.py non passa ancora altri `define al chip, scritto fra i limiti)')
+        given = direttive[9] if direttive is not None and len(direttive) > 9 else {}
         for n, c in controllate:
-            guardie += [f'`{"ifndef" if c else "ifdef"} {n}',
+            # a header of the chip that the bench reads first can give the macro too (`ifndef W `define W 8): then its
+            # value is compared inside the module (_header_checks), and it is not a bench macro
+            by_header = [] if c else given.get(n, [])
+            guardie += [*(f'`ifndef {g}' for g in by_header), f'`{"ifndef" if c else "ifdef"} {n}',
                         f'`FNX_GUSCIO_FERMO_la_macro_{n}_{"non_e_definita" if c else "e_definita"}_nel_banco_ma_il_guscio_e_fatto_'
-                        f'{"con" if c else "senza"}', '`endif']
+                        f'{"con" if c else "senza"}', '`endif', *('`endif' for _g in by_header)]
     legami = direttive[5] if direttive is not None else []
     if legami:
         # forma (a) di macro_controllate dentro un header con la guardia: se il banco ha già letto l'header (la
@@ -2226,7 +2330,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             guardie.append('`endif')
     interni = interni or {'params': [], 'names': {}, 'declared': {}, 'enums_in_modules': set(), 'package_names': set(), 'mirror': None}
     params, mirror = interni['params'], interni['mirror']
-    paths = mirror['paths'] if mirror else {}
+    used = mirror['used'] if mirror else set()
     elements = direttive[7] if direttive is not None and len(direttive) > 7 else []
     top_text = direttive[8] if direttive is not None and len(direttive) > 8 else ''
     header_imports, top_imports = _module_imports(top_text)
@@ -2343,7 +2447,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         for i, (k, n, *_x) in enumerate(elements):
             if k == 'package':
                 r.append(f'  wire fnx_dup_{i} = {_ident(n)}::FNX_GUSCIO_FERMO_package_{_safe(n)}_also_defined_by_the_bench;')
-            elif n.lstrip('\\') in paths and n.lstrip('\\') not in mirror['checked']:
+            elif n.lstrip('\\') in used and n.lstrip('\\') not in mirror['checked']:
                 raise ErroreGuscio(f'module {n} of the chip has no check in the copy of the instance tree (form not proven)')
             # else checked in the copy of the instance tree, or a module the chip does not use: a bench one with its
             # name is used by the bench with the chip too (or it stops on the placeholder)
@@ -2356,7 +2460,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     controllo_0 = [f'    if ({n} !== fnx_t_{n}) $fatal(1, "guscio {top}: al tempo 0 l\'uscita {n} non vale il valore '
                    f'iniziale del suo registro: scritta da fuori al tempo 0? il suo registro sta nel motore, il guscio '
                    f'non lo sa fare");' for n, _w in reg_out if n not in late]
-    controllo_0 += [f"    {n} = {cast(n, f'''{w}'h{first[n]:x}''')};" for n, w, _t, _v in uscite if n in late]
+    controllo_0 += [f"    {n} = {cast(n, f'''{w}'h{late[n]:x}''')};" for n, w, _t, _v in uscite if n in late]
     # un'uscita che nel chip cambia con `=` in un always con un fronte cambia con `=` anche qui (revisore esterno del
     # giro 5); le altre con `<=`, come un registro normale
     copia = ' '.join(f"{n} {'=' if n in bloccanti else '<='} {cast(n, 'fnx_t_' + n)};" for n, _w in reg_out)
@@ -2444,13 +2548,14 @@ def testo_cpp(top, ingressi, uscite, sha):
 
 
 def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rapporto=None, accetta=False, albero=(),
-           confronto=None, direttive=None, letti=(), stato=None, interni=None):
+           confronto=None, direttive=None, letti=(), stato=None, interni=None, chip=None):
     """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
     bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti), o None se non si sa (senza sorgente);
     rapporto: il rapporto del convertitore (controlla_rapporto), o None se il FNX-IR viene da un file (--fnx);
     albero: le righe di controlla_albero (dal sorgente, con --verilog); confronto: funzione senza argomenti che fa il
     confronto con Verilator a ingressi a caso (confronto_casuale.py) e ne dà il testo, o un testo che dice perché non
-    si fa; direttive: (direttive_da_verilog) o None senza sorgente; stato: i file del chip per controlla_stato, o None."""
+    si fa; direttive: (direttive_da_verilog) o None senza sorgente; stato: i file del chip per controlla_stato, o None;
+    chip: the chip text for time_zero, or None."""
     if not NOME_OK.match(top) or RISERVATI.match(top):
         raise ErroreGuscio(f'nome del chip {top}: il guscio generato non lo sa scrivere')
     accettati = controlla_rapporto(rapporto or {}, accetta, albero or ())
@@ -2488,8 +2593,10 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     testo = open(fnxm, 'rb').read()
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
+    first = [(n, w, inizi[n] if t == 'reg' else v) for n, w, t, v in uscite if t != 'x']
+    at_zero = time_zero(chip, top, f.clock, [(n, w) for n, w, _x in ingressi], first) if chip else None
     testo_g = testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
-                       esito_confronto, direttive, case_tenuti, interni)
+                       esito_confronto, direttive, case_tenuti, interni, at_zero)
     if stato is not None:
         testo_g = controlla_stato(stato, testo_g, top, _cartelle(stato))
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
@@ -2540,8 +2647,13 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
 
 def _in_a_child(work):
     """work() -> a text, in a child process: on some chips (a real or a string among the values) Verilator's VPI
-    aborts the whole process (testing specialist of round 31), and the phase 1 reader stops with a Python error on
-    some escaped names (round 32): here both become a message of genera.py."""
+    aborts the whole process (testing specialist of round 31): here it becomes a message of genera.py. The temporary
+    folder of the child is made here, so it is removed when the child is killed too."""
+    with tempfile.TemporaryDirectory(prefix='fnx_child_', ignore_cleanup_errors=True) as d:
+        return _child(work, d)
+
+
+def _child(work, folder):
     sys.stdout.flush()
     sys.stderr.flush()
     back, out = os.pipe()
@@ -2550,6 +2662,9 @@ def _in_a_child(work):
         try:
             os.setpgid(0, 0)
             os.close(back)
+            for x in (signal.SIGTERM, signal.SIGHUP):       # not main's: it would clean up twice
+                signal.signal(x, signal.SIG_DFL)
+            tempfile.tempdir = os.environ['TMPDIR'] = folder        # and of the compilers it starts
             try:
                 kind, text = 'ok', work()
             except CC.ErroreConfronto as e:
@@ -2562,8 +2677,16 @@ def _in_a_child(work):
             os._exit(0)
     os.close(out)
     # a stop of genera.py stops the comparison too, with the Verilator or C++ compiler it started (round 33, LOW)
-    before = {x: signal.signal(x, lambda n, _f: (os.killpg(pid, signal.SIGTERM), sys.exit(128 + n)))
-              for x in (signal.SIGTERM, signal.SIGINT)}
+    def stop(n, _f):
+        try:
+            for _ in range(50):     # until the whole group is gone, at most 5 s
+                os.killpg(pid, signal.SIGKILL)
+                os.waitpid(pid, os.WNOHANG)
+                time.sleep(0.1)
+        except (ProcessLookupError, ChildProcessError):
+            pass
+        sys.exit(128 + n)
+    before = {x: signal.signal(x, stop) for x in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)}
     try:
         with os.fdopen(back) as fh:
             got = fh.read()
@@ -2595,6 +2718,8 @@ def main():
     ap.add_argument('-I', dest='cartelle', action='append', default=[],
                     help='cartella degli `include (come -I/+incdir+ del banco), cercata prima di quelle dei file del chip')
     a = ap.parse_args()
+    for x in (signal.SIGTERM, signal.SIGHUP):       # end as on an error: the temporary folders are removed
+        signal.signal(x, lambda n, _f: sys.exit(128 + n))
     CARTELLE_IN_PIU[:] = a.cartelle
     # as Verilator's launcher does (`ulimit -s`): a chip with a deep expression needs more stack than the usual 8 MB
     hard = resource.getrlimit(resource.RLIMIT_STACK)[1]
@@ -2626,7 +2751,7 @@ def main():
             def confronto():
                 return _in_a_child(lambda: CC.confronta([unico], a.top, f, None, a.cicli_confronto))
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti, rapporto,
-                     a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None, interni)
+                     a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None, interni, unico)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))

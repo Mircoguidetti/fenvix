@@ -25,6 +25,9 @@ may read (dut.fz_cnt) or connect in a bind; binds with no connection into the to
 Before round 31 added: a package with an enum type and an output port of that type, read by the bench with .name()
 and $typename.
 
+Since round 34: a file before the chip that includes the chip's header and then gives one of its macros another value,
+and a second header, with a guard, that gives STEP a value, always or if nobody did (its guard can be defined by hand too).
+
 Classes: same (same lines), stop (the wrapper does not compile and an error line has a FNX_GUSCIO name, or, from
 round 30, Verilator's "Found definition of 'N' as a GENBLOCK" on an inner name of the chip), stop_run (the wrapper
 stops while running with its own message), genera_stop (genera.py
@@ -166,6 +169,12 @@ def chip(r):
     files['fz.v'] = '\n'.join(lines) + '\n'
     # the header, included by some chips and some benches (with a guard)
     files['fz_h.vh'] = '\n'.join(['`ifndef H_VH', '`define H_VH', *directives(r, n=r.randint(1, 3)), '`endif']) + '\n'
+    # an own generator, so the seeds of the earlier rounds still make the same chips
+    own = random.Random(r.getstate()[1][1])
+    if own.random() < 0.4:
+        step = own.choice(["`define STEP 8'd6", "`define STEP 8'd6", "`ifndef STEP\n`define STEP 8'd6\n`endif"])
+        files['fz_g.vh'] = f'`ifndef G_VH\n`define G_VH\n{step}\n`define G_ONLY 1\n`endif\n'
+        files['fz.v'] = '`include "fz_g.vh"\n' + files['fz.v']
     order = ['fz.v']
     if r.random() < 0.2:   # a second chip file after the first one
         files['fz2.v'] = '\n'.join(directives(r, n=r.randint(1, 3))) + '\n'
@@ -183,6 +192,18 @@ def bench(r, sub_clash, pkg, feats=()):
         if pkg and r.random() < 0.3:
             b += ['package fz_pkg;', "  localparam [7:0] PK = 8'd7;", 'endpackage']
         before = '\n'.join(b) + '\n'
+    own = random.Random(r.getstate()[1][1])     # round 34
+    k = own.random()
+    if k < 0.3:
+        h = 'fz_g.vh' if 'header2' in feats and own.random() < 0.7 else 'fz_h.vh'
+        x = 'STEP' if h == 'fz_g.vh' and own.random() < 0.7 else own.choice(NAMES)
+        lines = [f'`include "{h}"',
+                 *([f'`undef {x}'] if own.random() < 0.7 else []),
+                 *([f'`define {x} {own.choice(VALUES)}'] if own.random() < 0.8 else [])]
+        before = (before or '') + '\n'.join(lines) + '\n'
+    elif k < 0.4 and 'header2' in feats:
+        before = (before or '') + '\n'.join(f'`define {x}' for x in own.choice([['G_VH'], ['G_VH', 'H_VH'],
+                                                                               ['G_VH', 'G_ONLY 1']])) + '\n'
     top = directives(r, n=r.randint(0, 2))
     uses_pkg = pkg and r.random() < 0.5
     glitch = r.random() < 0.05
@@ -260,6 +281,7 @@ def one_seed(seed, genera, work, variants, lib):
     pkg = 'package fz_pkg' in files['fz.v']
     for v in range(variants):
         feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'module fz_sub'),
+                                   ('header2', '`include "fz_g.vh"'),
                                    ('enum', 'output fz_pkg::e_t e'))
                  if s in files['fz.v']}
         before, tb, opts = bench(r, sub_clash, pkg, feats)
@@ -282,7 +304,7 @@ def one_seed(seed, genera, work, variants, lib):
         w, wout = build_run(d, f'wrap{v}', pre + gs + [f'tb{v}.sv'], opts,
                             ['-CFLAGS', f'-I{HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}',
                              '-LDFLAGS', '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
-        # a FNX_GUSCIO_FERMO name, or a bench bind or hierarchical read that finds the instance with the name of a
+        # a FNX_GUSCIO_FERMO name, or a bench bind or hierarchical read that finds the empty block with the name of a
         # chip's inner signal (round 30: Verilator says "Found definition of 'fz_cnt' as a GENBLOCK")
         # only in the error lines: a warning can name a wrapper module too (round 30: TIMESCALEMOD on the modules of
         # the inner names); FNX_GUSCIO also takes "Parameter not found: 'FNX_GUSCIO_PLACEHOLDER'" (a bench module

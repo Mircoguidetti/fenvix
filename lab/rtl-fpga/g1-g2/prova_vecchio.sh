@@ -412,8 +412,11 @@ for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec 
          "packed_parameter pkp $QUI/chip/packed_parameter.sv" "keyword_name kwn $QUI/chip/keyword_name.v" \
          "escaped_import esi $QUI/chip/escaped_import.sv --senza-confronto" "shared_names shn $QUI/chip/shared_names.sv" \
          "parameter_width pwd $QUI/chip/parameter_width.v" "initial_outputs iou $QUI/chip/initial_outputs.v" \
-         "same_block_names sbn $QUI/chip/same_block_names.sv" "netlist_names nln $QUI/chip/netlist_names.v --senza-confronto" \
-         "guard_state gst $QUI/chip/guard_state/gst.v -I $QUI/chip/guard_state"; do
+         "same_block_names sbn $QUI/chip/same_block_names.sv" "netlist_names nln $QUI/chip/netlist_names.v" \
+         "guard_state gst $QUI/chip/guard_state/gst.v -I $QUI/chip/guard_state" \
+         "time_zero tmz $QUI/chip/time_zero.sv" "netlist_cells nlc $QUI/chip/netlist_cells.v" \
+         "header_macros hmc $QUI/chip/header_macros/hmc.v -I $QUI/chip/header_macros" \
+         "parameter_text pmt $QUI/chip/parameter_text.sv"; do
   # shellcheck disable=SC2086
   set -- $x; n=$1 t=$2; shift 2
   pool gen_ok "$n" "$t" "$@"
@@ -587,10 +590,37 @@ for x in a b header; do
   coppia "guard_state_$x" gst "$GS" "$QUI/chip/guard_state/gst.v" tb_guard_state "$QUI/banco/before_guard_state_$x.sv" gen-guard_state
 done
 for x in reserved_name:rs:v string_parameter:sp:sv real_parameter:rp:v type_parameter_struct:tps:sv \
-         parameter_enum_type:pet:sv type_parameter_body:tpb:sv macro_of_itself:moi:v; do
+         parameter_enum_type:pet:sv type_parameter_body:tpb:sv macro_of_itself:moi:v \
+         comb_constant:cbc:v initial_only:ino:v; do
   IFS=: read -r n t e <<< "$x"
   pool gen_job "$n" "rc_gen_$n" --top "$t" --verilog "$QUI/chip/stops/$n.$e" -o "$LAV/gen-$n"
 done
+# round 34
+coppia time_zero tmz "" "$QUI/chip/time_zero.sv" tb_time_zero
+coppia netlist_cells nlc "" "$QUI/chip/netlist_cells.v" tb_netlist_cells
+HM="-I$QUI/chip/header_macros"; HEADERS="same value default string nested guards"
+coppia header_macros hmc "$HM" "$QUI/chip/header_macros/hmc.v" tb_header_macros
+for x in $HEADERS; do
+  coppia "header_macros_$x" hmc "$HM" "$QUI/chip/header_macros/hmc.v" tb_header_macros "$QUI/banco/before_header_macros_$x.sv" gen-header_macros
+done
+coppia parameter_text pmt "" "$QUI/chip/parameter_text.sv" tb_parameter_text
+TEXTS="kept:.PAREN(4'd5),.ZERO(2'd0),.HEX(8'h10),.PLUS(4'd6) same:.OFFSET(8'hFD),.MINUS(-6) signed:.OFFSET(-3) narrow:.MINUS(8'hFA)"
+for x in $TEXTS; do
+  coppia "parameter_text_${x%%:*}" pmt "+define+PMT_P=#(${x#*:})" "$QUI/chip/parameter_text.sv" tb_parameter_text "" gen-parameter_text
+done
+# a genera.py stopped by a signal leaves nothing behind: no process of its group, no temporary folder
+signal_job() {  # signal_job NAME SIGNAL: result in $LAV/rc/signal-NAME.sh
+  local t="$LAV/tmp-signal-$1" p r left
+  rm -rf "$t"; mkdir -p "$t"
+  TMPDIR="$t" setsid "$PY" -I "$QUI/genera.py" --top vecchio --verilog "$QUI/chip/vecchio.v" -o "$LAV/gen-signal-$1" \
+    > "$LAV/genera-signal-$1.log" 2>&1 & p=$!
+  # the comparison with Verilator is running
+  for _ in $(seq 300); do compgen -G "$t/fnx_child_*/fnx_confronto_*/v0/obj" > /dev/null && break; sleep 0.1; done
+  kill -"$2" "$p"; wait "$p"; r=$?; sleep 1
+  left="$(find "$t" -mindepth 1 | wc -l) files, $(grep -lsa "TMPDIR=$t" /proc/[0-9]*/environ | wc -l) processes"
+  echo "rc_signal_$1='exit $r, $left'" > "$LAV/rc/signal-$1.sh"
+}
+for x in TERM HUP; do pool signal_job "$x" "$x"; done
 coppia verilator_macro_def cv "+define+SV_COV_OK=2" "$QUI/chip/verilator_macro.v" tb_verilator_macro "" gen-verilator_macro
 wait_pool
 (cd "$CL" && $VL -Mdir "$LAV/obj-cartella_lavoro-rtl" rtl/top.v "$QUI/banco/tb_cartella_lavoro.sv" \
@@ -648,7 +678,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before package_timescale end_label_directive comment_directive bind_inner bind_sub bind_sub_nc hierarchy hierarchy_read top_parameter top_parameter_same generate_else_if enum_port bind_package_names tree_order enum_parameter sub_versions type_parameter type_parameter_same type_parameter_other $(for x in $OWN; do echo "bind_own_${x%%:*}"; done) packed_parameter packed_parameter_real escaped_import keyword_name keyword_name_read $(for x in $SHARED; do echo "shared_${x%%:*}"; done) parameter_width parameter_width_same $(for x in $WIDTHS; do echo "parameter_width_${x%%:*}"; done) initial_outputs initial_outputs_write0 same_block_names netlist_names guard_state guard_state_a guard_state_b guard_state_header; do
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before package_timescale end_label_directive comment_directive bind_inner bind_sub bind_sub_nc hierarchy hierarchy_read top_parameter top_parameter_same generate_else_if enum_port bind_package_names tree_order enum_parameter sub_versions type_parameter type_parameter_same type_parameter_other $(for x in $OWN; do echo "bind_own_${x%%:*}"; done) packed_parameter packed_parameter_real escaped_import keyword_name keyword_name_read $(for x in $SHARED; do echo "shared_${x%%:*}"; done) parameter_width parameter_width_same $(for x in $WIDTHS; do echo "parameter_width_${x%%:*}"; done) initial_outputs initial_outputs_write0 same_block_names netlist_names guard_state guard_state_a guard_state_b guard_state_header time_zero netlist_cells header_macros $(for x in $HEADERS; do echo "header_macros_$x"; done) parameter_text $(for x in $TEXTS; do echo "parameter_text_${x%%:*}"; done); do
     echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-gus.log") $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z0-9_]*' "$LAV/costruisci-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
@@ -884,7 +914,9 @@ for x in "reserved_name:name fnx_t_q in the chip" "string_parameter:parameter NA
          "type_parameter_struct:type parameter T without a default, or with an enum, a struct" \
          "parameter_enum_type:parameter P of the top module: the wrapper cannot write its type" \
          "type_parameter_body:a type parameter declared outside the" \
-         "macro_of_itself:chip macros: the chip leaves MOI_A defined with itself"; do
+         "macro_of_itself:chip macros: the chip leaves MOI_A defined with itself" \
+         "comb_constant:output ready is 0 in Verilator at the end of time 0, 1 in the engine" \
+         "initial_only:output id is 5 in Verilator before the chip's .initial. blocks too, but it changes at time 0"; do
   n=${x%%:*}; [ "$(eval echo \$rc_gen_$n)" -eq 1 ] && grep -q "^genera.py: ${x#*:}" "$LAV/genera-$n.log" \
     || { echo "$n: expected genera.py to stop with \"${x#*:}\""; esito=1; }
 done
@@ -924,11 +956,29 @@ uguali guard_state_header 'tb_gst: LONG'; identical guard_state_header 2
 stopped guard_state_a 'tb_gst: A' FNX_GUSCIO_FERMO_la_macro_GST_A_VH_e_definita
 stopped guard_state_b 'tb_gst: q 41' FNX_GUSCIO_FERMO_la_guardia_GST_B_VH_e_definita_ma_la_macro_GST_LONG_non_e_definita
 for x in tree_order:tro bind_package_names:bpn enum_parameter:enp initial_outputs:iou sub_versions:sv \
-         same_block_names:sbn netlist_names:nln parameter_width:pwd; do
+         same_block_names:sbn netlist_names:nln parameter_width:pwd \
+         time_zero:tmz netlist_cells:nlc parameter_text:pmt; do
   verilator --lint-only --timing -Wall --top-module tb "$LAV/gen-${x%%:*}/guscio_${x##*:}.sv" "$QUI/banco/tb_${x%%:*}.sv" \
     > "$LAV/costruisci-wall-${x%%:*}.log" 2>&1
   ! grep -A1 '^%' "$LAV/costruisci-wall-${x%%:*}.log" | grep "gen-${x%%:*}/guscio_" \
     || { echo "${x%%:*}: the wrapper has warnings with -Wall"; esito=1; }
+done
+# round 34
+uguali time_zero 'tb_tmz: at 1 changes 0 0 0 0 0, 1 1 1 1 1 1'
+uguali time_zero 'at 22 values 7 1 2 5 6, 7 8 9 10 11 14'; identical time_zero 14
+uguali netlist_cells 'mon tb.dut.r_reg\[0\].m'; same_lines netlist_cells 16
+grep -q '8000 cicli uguali, 10 registri' "$LAV/gen-netlist_cells/guscio_nlc.txt" \
+  || { echo "netlist_cells: the registers are not compared with Verilator"; esito=1; }
+uguali header_macros 'tb_hmc: cnt 9 expired 1'; uguali header_macros_same 'tb_hmc: cnt 9 expired 1'
+for x in value:4:TIMEOUT default:9:ADD string:9:NAME nested:9:LAST guards:9:W; do
+  IFS=: read -r n q m <<< "$x"
+  stopped "header_macros_$n" "tb_hmc: cnt $q expired 1" "FNX_GUSCIO_FERMO_macro_HMC_${m}_not_as_the_header_of_HMC_TIMER_VH_leaves_it"
+done
+[ "$rc_signal_TERM" = 'exit 143, 0 files, 0 processes' ] && [ "$rc_signal_HUP" = 'exit 129, 0 files, 0 processes' ] \
+  || { echo "signal: TERM: $rc_signal_TERM; HUP: $rc_signal_HUP"; esito=1; }
+for x in parameter_text parameter_text_kept parameter_text_same; do uguali $x 'tb_pmt: q 204'; identical $x 2; done
+for x in signed:OFFSET narrow:MINUS; do
+  stopped "parameter_text_${x%%:*}" 'tb_pmt: q' "FNX_GUSCIO_FERMO_parameter_${x#*:}_changed_by_the_bench"
 done
 # the wrapper builds and stops while running, with its message
 [ "$rc_clock_glitch_rtl" -eq 0 ] && grep -q 'tb_ac2: end q 02' "$LAV/corsa-clock_glitch-rtl.log" && [ "$rc_clock_glitch_gus" -ne 0 ] \

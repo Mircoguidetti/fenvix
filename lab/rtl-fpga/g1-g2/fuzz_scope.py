@@ -16,7 +16,8 @@ parameter values, whose contents depend on them. Then
 1. each reference (a bind connection into the top or into a sub-module, a hierarchical read, a name used from inside
    the bound module) is tried alone with `verilator --lint-only` on the chip and on the wrapper;
 2. the references both sides accept go in one bench, built and run with the chip and with the wrapper: the lines
-   must be the same, in the same order. The bench also has binds with no connection that print %m.
+   must be the same. The bench also has binds with no connection that print %m, and reads the outputs of the chip at
+   time 0, at each change and at the end.
 
 Classes for a reference: chip_no (the chip does not accept it: no reference), stop (the wrapper does not build and
 says a FNX_GUSCIO name or "Found definition of 'N' as a GENBLOCK", or, for a function called through its generate block,
@@ -26,6 +27,8 @@ lines in another order: the order in which bound instances start is the simulato
 WRONG (the lines differ), WRONG_BUILD (step 2 does not build with the wrapper).
 3. up to two parameters of the top module are overridden, with the same value in another width, sign or type or with
 another value: the same classes (since round 33: an 8-bit -3 for -3 passed, and the chip changed).
+Since round 34 the chip also has up to four outputs of the forms OUTPUTS (what they do at time 0), cells with the
+escaped names of a netlist, and parameters whose default is written in other ways.
 
 Usage: fuzz_scope.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [-j 3] [--items a,b,...]
 Writes WORK/summary.txt and prints the counts. Exit 0 only if every class is chip_no, stop, both, same or other_order.
@@ -104,11 +107,33 @@ ITEMS = {
                  ['ve§.name()', 've§', 've§ == EW§']),
     'named_block': (['logic [7:0] no§;', 'always @(posedge clk) begin : nb§', '  logic [7:0] nv;', "  nv = d + 8'd#;",
                      '  no§ <= nv;', 'end'], ['nb§.nv', 'no§']),
+    'netlist': (['fs_leaf \\nl§[0] (.clk(clk), .a(d), .y());', 'fs_mid \\nl§[1] (.clk(clk), .a(d), .y());',
+                 'fs_leaf \\nl§[3] (.clk(clk), .a(d), .y());', 'fs_mid \\nm§[0][1] (.clk(clk), .a(d), .y());',
+                 'fs_leaf \\nm§ (.clk(clk), .a(d), .y());'], ['\\nl§[3] .y', '\\nm§[0][1] .y']),
     'escaped': (['wire [7:0] \\x//§  = d + 8\'d#; wire [7:0] xx§ = d;'], ['\\x//§ ', 'xx§']),
 }
 TREE = {'inst', 'mid', 'array_up', 'array_down', 'loop_up', 'loop_down', 'loop_step', 'loop_if',
-        'if_same', 'loop_same'}    # not in the leaf
+        'if_same', 'loop_same', 'netlist'}    # not in the leaf
 NOT_IN_LEAF = TREE | {'mem'}  # the converter does not take a memory in a generate block (v0 limit)
+# outputs of the top module: lines that drive the output o§ (# a small value)
+OUTPUTS = {
+    'tied': ["assign o§ = 8'd#;"],
+    'tied_comb': ["wire [7:0] ow§ = 8'd#; always_comb o§ = ow§;"],
+    'tied_cell': ["fs_pass os§(.a(8'd#), .y(o§));"],
+    'declared': ["logic [7:0] or§ = 8'd#; assign o§ = or§;", 'always @(posedge clk) or§ <= or§ + d;'],
+    'initial': ["logic [7:0] or§; initial or§ = 8'd#; assign o§ = or§;", 'always @(posedge clk) or§ <= d;'],
+    'initial_port': ["initial o§ = 8'd#;", 'always @(posedge clk) o§ <= d;'],
+    'initial_0': ["initial o§ = '0;", 'always @(posedge clk) o§ <= d;'],
+    'both_same': ["logic [7:0] or§ = 8'd#; initial or§ = 8'd#; assign o§ = or§;", 'always @(posedge clk) or§ <= d;'],
+    'both_other': ["logic [7:0] or§ = 8'd#; initial or§ = 8'd#0; assign o§ = or§;", 'always @(posedge clk) or§ <= d;'],
+    'not_taken': ["logic [7:0] or§ = 8'd#; initial if (# > 7) or§ = 8'd9; assign o§ = or§;",
+                  'always @(posedge clk) or§ <= d;'],
+    'comb': ["logic [7:0] or§; initial or§ = 8'd#; always_comb o§ = or§;", 'always @(posedge clk) or§ <= or§ + d;'],
+    'star': ["logic [7:0] or§; initial or§ = 8'd#; always @* o§ = or§;", 'always @(posedge clk) or§ <= or§ + d;'],
+    'cell': ["logic [7:0] or§; initial or§ = 8'd#; fs_pass os§(.a(or§), .y(o§));", 'always @(posedge clk) or§ <= d;'],
+    'cell_reg': ["fs_count #(.V(#)) os§(.clk(clk), .a(d), .y(o§));"],
+    'no_value': ['always @(posedge clk) o§ <= d;'],
+}
 # declarations of parameters of the top module: text, references
 PARAMETERS = [
     ('parameter TP = 3, parameter type TT = logic [TP:0], parameter fs_pkg::pe_t TE = fs_pkg::PE1',
@@ -118,6 +143,8 @@ PARAMETERS = [
     ('parameter int unsigned TU = 7, parameter bit [3:0] TB = 5', ['TU > -1', '-TB', '$bits(TB)', 'TU']),
     ("parameter TN = 2, TM = 4'd9, parameter byte TC = -5", ['TN / 4', 'TM', '$bits(TM)', 'TC', 'TC < 0']),
     ("parameter TN = -3, TM = 4 | 1, TK = ~4'd6, parameter TS = TN * 2", ['TN / 2', 'TM', '$bits(TK)', 'TS < 0', 'TK']),
+    ("parameter TZ = '0, TF = (5), TH = +6, parameter signed TG = 8'hFD, parameter unsigned TJ = -2",
+     ['TZ', '$bits(TF)', 'TG < 0', 'TJ > 0', 'TH']),
     ("parameter fs_pkg::pe_t [1:0] TA = {fs_pkg::PE2, fs_pkg::PE1}, parameter integer TI = -4",
      ['TA[1]', 'TA', 'TI', 'TI > 0']),
 ]
@@ -145,12 +172,13 @@ LEAF_REFS = ['LK', 'LEB', 'st == LEA', '$bits(le_t)', 'st', 'a', 'y', 'PA', 'PE1
 # (parameter, value) that a bench gives again in other widths, signs and types: the chip's logic changes with some
 VALUES = {'TP = 3': ('TP', 3), "TP = -8'sd3": ('TP', -3), "TP = 8'h41": ('TP', 65), 'TU = 7': ('TU', 7), 'TB = 5': ('TB', 5),
           'TN = 2': ('TN', 2), "TM = 4'd9": ('TM', 9), 'TC = -5': ('TC', -5), 'TN = -3': ('TN', -3), 'TM = 4 | 1': ('TM', 5),
-          "TK = ~4'd6": ('TK', 9), 'TS = TN * 2': ('TS', -6), 'TI = -4': ('TI', -4)}
+          "TK = ~4'd6": ('TK', 9), 'TS = TN * 2': ('TS', -6), 'TI = -4': ('TI', -4),
+          "TZ = '0": ('TZ', 0), 'TF = (5)': ('TF', 5), 'TH = +6': ('TH', 6), "TG = 8'hFD": ('TG', -3), 'TJ = -2': ('TJ', -2)}
 
 
 def overrides(r, par):
     """Two random (parameter, expression) of the top module: the default value in another form, or another value."""
-    xs = [v for k, v in VALUES.items() if re.search(re.escape(k) + r'\b', par)]
+    xs = [v for k, v in VALUES.items() if re.search(re.escape(k) + r'(?!\w)', par)]
     out = []
     for n, v in r.sample(xs, min(2, len(xs))):
         out.append((n, r.choice([str(v), f"{'-' if v < 0 else ''}8'sd{abs(v)}", f"32'h{v & 0xffffffff:x}", f"8'h{v & 255:x}",
@@ -174,7 +202,8 @@ def declarations(r, kinds):
 
 
 def chip(r, items):
-    """-> (chip text, references in the top scope, references in the leaf scope, overrides of its parameters)."""
+    """-> (chip text, references in the top scope, references in the leaf scope, overrides of its parameters, number
+    of the outputs o0, o1...)."""
     def imports():
         x = r.choice(IMPORTS)
         return (x, '') if r.random() < 0.5 else ('', x)
@@ -185,7 +214,7 @@ def chip(r, items):
         return kinds
     head, body = imports()
     par, par_refs = r.choice([('', []), *PARAMETERS])
-    par_names = [v[0] for k, v in VALUES.items() if re.search(re.escape(k) + r'\b', par)]
+    par_names = [v[0] for k, v in VALUES.items() if re.search(re.escape(k) + r'(?!\w)', par)]
     lines, refs = declarations(r, subset(items, 0.3) or [r.choice(items)])
     refs = PKG_REFS + par_refs + refs
     own, own_refs = declarations(r, subset([k for k in items if k not in NOT_IN_LEAF], 0.15))
@@ -217,17 +246,27 @@ def chip(r, items):
            '  fs_leaf z [0:1] (.clk(clk), .a(a), .y());', '  assign y = b.t;', 'endmodule']
     if leaf_par:    # versions of the leaf: a constant, or the step of a loop
         def version(x):
-            step = 'for (genvar i' in ' '.join(lines[max(0, i - 4):i]) and not lines[i].startswith('  fs_')
+            before = lines[:i]      # inside a loop: a `for` with no `end` of its own after it
+            step = max((j for j, y in enumerate(before) if y.startswith('  for (genvar i')), default=-1) > \
+                max((j for j, y in enumerate(before) if y == '  end'), default=-1)
             return x if r.random() < 0.3 else x.replace('fs_leaf ', f'fs_leaf #(.LP({"i + 1" if step else r.randint(1, 4)})) ')
         for i, x in enumerate(lines):
             lines[i] = version(x)
         mid = [x if 'fs_leaf' not in x else x.replace('fs_leaf ', f'fs_leaf #(.LP({r.randint(1, 4)})) ') for x in mid]
-    top = [f"module fs {head} {f'#({par}) ' if par else ''}(input logic clk, input logic [7:0] d, output logic [7:0] q);", f'  {body}', *lines,
+    outs = [r.choice(list(OUTPUTS)) for _ in range(r.randint(0, 4))]
+    drive = ['  ' + re.sub(r'#(?!\()', v, x.replace('§', str(j))) for j, k in enumerate(outs) for v in [str(r.randint(1, 5))]
+             for x in OUTPUTS[k]]
+    ports = ''.join(f', output logic [7:0] o{j}' for j in range(len(outs)))
+    top = [f"module fs {head} {f'#({par}) ' if par else ''}(input logic clk, input logic [7:0] d, output logic [7:0] q{ports});",
+           f'  {body}', *lines, *drive,
            *[f'  localparam logic [7:0] fs_k{x} = {x} / 4;' for x in par_names], f"  initial q = 8'd{r.choice([0, 9])};",
            f"  always @(posedge clk) q <= q + d{''.join(f' + fs_k{x}' for x in par_names)};", 'endmodule']
-    mods = [leaf, mid, sub]
+    small = ['module fs_pass(input logic [7:0] a, output logic [7:0] y); assign y = a; endmodule',
+             'module fs_count #(parameter V = 0) (input logic clk, input logic [7:0] a, output logic [7:0] y);',
+             '  initial y = V; always @(posedge clk) y <= y + a;', 'endmodule'] if ports else []
+    mods = [leaf, mid, sub, small]
     parts = [*mods, top] if r.random() < 0.6 else [top, *mods]
-    return PACKAGES + '\n'.join('\n'.join(x) for x in parts) + '\n', refs, LEAF_REFS + own_refs, overrides(r, par)
+    return PACKAGES + '\n'.join('\n'.join(x) for x in parts) + '\n', refs, LEAF_REFS + own_refs, overrides(r, par), len(outs)
 
 
 def references(refs, leaf, has):
@@ -251,8 +290,10 @@ def line(j, form, x):
     return [f'module fs_up{j}; initial #17 $display("{j} up %m %0d", {x}); endmodule'], f'bind fs fs_up{j} u_u{j}();'
 
 
-def bench(refs, over=None):
+def bench(refs, over=None, outs=0):
     mods, body = [], []
+    names = [f'o{j}' for j in range(outs)]
+    show = ' '.join(f'{x} %0d' for x in names)
     for j, (form, x) in refs:
         m, b = line(j, form, x)
         mods += m
@@ -263,7 +304,11 @@ def bench(refs, over=None):
                       '  initial #17 $display("%0d %m %0d", ID, x);', 'endmodule',
                       'module fs_mon; initial $display("mon %m"); endmodule', *mods,
                       'module tb;', "  logic clk = 0; logic [7:0] d = 8'd3; logic [7:0] q;",
-                      f"  fs {f'#(.{over[0]}({over[1]})) ' if over else ''}dut(.clk(clk), .d(d), .q(q));",
+                      f"  fs {f'#(.{over[0]}({over[1]})) ' if over else ''}dut(.clk(clk), .d(d), .q(q){''.join(f', .{x}({x})' for x in names)});",
+                      *([f"  wire [7:0] {', '.join(names)};", f'  initial $display("time 0 {show}", {", ".join(names)});',
+                         f'  initial #21 $display("time 21 {show}", {", ".join(names)});',
+                         *(f'  always @({x}) $display("%0t {x} changes to %0d", $time, {x});' for x in names)]
+                        if outs else []),
                       *([f'  initial #1 $display("{over[0]} %0d %0d %0d", dut.{over[0]}, $bits(dut.{over[0]}), dut.{over[0]} < 0);']
                         if over else []),
                       '  always @(q) $display("%0t q changes to %0d", $time, q);', '  always #5 clk = ~clk;', *body,
@@ -317,7 +362,7 @@ def one_seed(seed, genera, work, lib, items):
     d = os.path.join(work, f's{seed}')
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
-    text, refs, leaf, overs = chip(r, items)
+    text, refs, leaf, overs, outs = chip(r, items)
     open(os.path.join(d, 'fs.sv'), 'w').write(text)
     g = subprocess.run([PYTHON, '-I', genera, '--top', 'fs', '--verilog', 'fs.sv', '-o', 'gen', '--senza-confronto'],
                        capture_output=True, text=True, cwd=d)
@@ -341,7 +386,7 @@ def one_seed(seed, genera, work, lib, items):
             both.append((j, (form, x)))
         os.remove(os.path.join(d, tb))
         res.append((seed, f'{form} {x}', cls, e.splitlines()[0][:160] if cls == 'stop_unnamed' and e else ''))
-    res.append((seed, 'chip', *compare(d, 'tb', bench(both), sv, lib)))
+    res.append((seed, 'chip', *compare(d, 'tb', bench(both, outs=outs), sv, lib)))
     for j, (n, v) in enumerate(overs):
         tb = f'over{j}.sv'
         open(os.path.join(d, tb), 'w').write(bench([], (n, v)))
@@ -352,7 +397,7 @@ def one_seed(seed, genera, work, lib, items):
         elif w:
             cls, note = ('stop' if re.search(STOP, e) else 'stop_unnamed'), e.splitlines()[0][:160] if e else ''
         else:
-            cls, note = compare(d, f'over{j}', bench([], (n, v)), sv, lib)
+            cls, note = compare(d, f'over{j}', bench([], (n, v), outs), sv, lib)
         res.append((seed, f'override {n} {v}', cls, note))
     return res
 
