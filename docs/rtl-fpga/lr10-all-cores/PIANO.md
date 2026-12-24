@@ -22,7 +22,9 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 
 **I risultati attesi** li calcola `make_program.py` senza il chip e li mette nel programma. Secondo calcolo, indipendente: il chip stesso in Verilator, che finisce con 1 solo se sono uguali. Prova contraria: con un valore atteso cambiato apposta deve finire con un numero diverso da 1.
 
-**Giri:** 3 se su lr10 bastano 300.000 cicli (con M già scelto), se no 2 (mai meno: un dato privato si rilegge solo dal secondo giro). Lo stesso numero in tutte le prove su lr10.
+**Giri e M** (`choose_size.sh`): M è il più piccolo fra 128, 256, 512 e 1.024 che su lr10, con 2 giri, passa la soglia. Poi 3 giri se passano ancora la soglia entro 300.000 cicli, se no 2 (mai meno: un dato privato si rilegge solo dal secondo giro). Lo stesso programma in tutte le prove su lr10. Una corsa che finisce male ferma tutto: non vuol dire "programma troppo piccolo".
+
+**Programma corto per il 3x3:** 2 giri e M 32, sotto la soglia. Serve ai guasti, che sono più di cento corse.
 
 ## 2. Le prove, in ordine
 | # | Prova | Passa se |
@@ -31,13 +33,13 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 | 2 | velocità di Verilator | si scrive il rapporto di ogni coppia (§3) |
 | 3 | 3x3 nel modello | 40 segnali uguali al chip pubblicato e 43 uscite uguali allo stesso Verilog convertito, a ogni ciclo; alla fine tutti i registri e le memorie uguali, per nome |
 | 4 | lr10 intero nel modello, dal reset alla fine | 40 segnali uguali a ogni ciclo, 0 differenze; memoria da 64 KiB uguale; si scrive quanti registri e memorie si muovono, in tutto e core per core |
-| 5 | stati a caso su lr10 compilato (`esegui_grande.py --ogni 10`) | almeno 60 cicli uguali all'interprete a ogni ciclo, 0 differenze, in **due** corse: ingressi tutti a caso, e poi reset sempre basso. Con il reset a caso il chip ne è fuori solo per circa un ciclo su sei (trovato dalla revisione) |
+| 5 | stati a caso su lr10 compilato (`esegui_grande.py --ogni 10`) | almeno 60 cicli uguali all'interprete a ogni ciclo, 0 differenze, in **due** corse: ingressi tutti a caso, e poi chip sempre fuori dal reset (ingresso basso, e a 1 i registri che contano i tre cicli di reset). Con il reset a caso il chip ne è fuori solo per circa un ciclo su sei (trovato dalla revisione) |
 | 6 | guasti sul 3x3: le 12 istruzioni di P, poi 100 a caso con un altro seme | nessuna soglia: si scrive quante se ne vedono con `mt-mm_2`, con il programma nuovo, e poi con gli stati a caso. Il programma senza guasti deve passare |
 | 7 | gstack e revisore esterno | zero critici e alti |
 
-**Impronte:** il chip convertito e il programma compilato si rifanno e devono avere le impronte salvate in P (`results/lr10-compile.txt`, `3x3-compile.txt`). Se sono diverse ci si ferma e si cerca il perché.
+**Impronte:** il chip convertito e il programma compilato si rifanno e devono avere le impronte salvate in P (`results/lr10-compile.txt`, `results/3x3-convert.txt`). Se sono diverse ci si ferma e si cerca il perché.
 
-**Prova 6, stati a caso.** `esegui_grande.py` non legge un programma guastato. Pezzo nuovo, `run_states.cpp`: usa il motore veloce di `run_model.cpp` senza cambiarlo, legge lo stesso file guastato (`.fnxm`) e un file con stati, ingressi e risposte giuste dell'interprete sul chip riscritto dal compilatore. Così il guasto è proprio lo stesso. 60 cicli, stati nuovi ogni 10, due serie: ingressi tutti a caso (come `esegui_grande.py`) e reset sempre basso. Un guasto è visto se cambia un'uscita, un registro o una memoria a un ciclo qualunque. Quelli mai visti si elencano.
+**Prova 6, stati a caso.** `esegui_grande.py` non legge un programma guastato. Pezzo nuovo, `run_states.cpp`: usa il motore veloce di `run_model.cpp` senza cambiarlo, legge lo stesso file guastato (`.fnxm`) e un file con stati, ingressi e risposte giuste dell'interprete sul chip riscritto dal compilatore. Così il guasto è proprio lo stesso. 60 cicli, stati nuovi ogni 10, due serie: ingressi tutti a caso (come `esegui_grande.py`) e chip sempre fuori dal reset. In più, una serie da 300 cicli con stati nuovi a ogni ciclo. Un guasto è visto se cambia un'uscita, un registro o una memoria a un ciclo qualunque. Quelli mai visti si elencano.
 
 ## 3. La velocità di Verilator (regola fissata prima di misurare)
 - Eseguibile: configurazione "guida" di `verilator-lr10/` (stesse opzioni, stesso `harness.cpp`, clang 18), uno per 1, 2 e 4 thread. Lo stesso eseguibile per i due programmi.

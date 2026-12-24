@@ -4,6 +4,7 @@
 # Usage: bash model_lr10.sh EXPECTED.txt [THREADS]       after setup.sh and build_lr10.sh
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); P=$HERE/../lr10-program; W=${W:-/tmp/lr10p}; expected=$1; t=$W/10x10/all
+python3 -I "$HERE/bus_fingerprint.py" --check "$expected"
 export RUN_MODEL=$W/run_model
 read -r _ cores laps reps < <(grep '^size ' "$expected"); python3 -I "$HERE/make_program.py" "$t.hex" "$cores" "$laps" "$reps"
 [ "$(sha256sum < "$t.hex" | cut -d' ' -f1)" = "$(sed -n 's/^words //p' "$expected")" ] || { echo "not the expected program"; exit 1; }

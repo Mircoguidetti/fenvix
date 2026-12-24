@@ -3,7 +3,8 @@
 Usage: python states.py V4 CHIP.fnx PROGRAM OUT --cycles N --seed S [--every K] [--reset-low]
 V4: lab/rtl-fpga of the commit of the compiler. CHIP.fnx: the chip as rewritten by the compiler (PROGRAM.lavoro/chip.fnx), because the
 program may read memories one cycle early and those registers must be set too. Values as in esegui_grande.py (a_caso: seed, cycle, name):
-every input at every cycle, every register every K cycles. --reset-low: the input `reset` stays 0.
+every input at every cycle, every register every K cycles. --reset-low: the input
+`reset` stays 0 and the registers that hold the chip in reset for three cycles (names with _catcher/) are set to 1, out of reset.
 OUT: header; per cycle: registers set before it (or none), the four inputs, then registers, outputs and memories after it, 16-bit words
 in the order of the program document, the same as Macchina::stato().
 """
@@ -38,6 +39,8 @@ truth = interprete.Interprete(f, 'tabella')
 place = {d['nome']: i for i, d in f.regs.items()}
 if set(place) != set(doc['registri']) or {d['nome'] for d in f.mems.values()} != set(doc['memorie']) or {n for _i, n, _w in f.ingressi} != set(INPUTS):
     sys.exit('chip and program do not have the same registers, memories and inputs')
+if a.reset_low and not any('_catcher/' in n for n in place):
+    sys.exit('the registers of the reset are not there under the expected name')
 width = {n: w for _i, n, w in f.ingressi}
 
 
@@ -50,7 +53,7 @@ with open(a.out, 'wb') as h:
     size = [sum((d['w'] + 15) // 16 * d.get('profondita', 1) for d in doc[k].values()) for k in ('registri', 'uscite', 'memorie')]
     h.write(struct.pack('<4q', 0x53455441545358, a.cycles, size[0], sum(size)))
     for c in range(a.cycles):
-        given = {n: a_caso(a.seed, c, n, d['w']) for n, d in doc['registri'].items()} if c == 0 or a.every and c % a.every == 0 else {}
+        given = {n: 1 if a.reset_low and '_catcher/' in n else a_caso(a.seed, c, n, d['w']) for n, d in doc['registri'].items()} if c == 0 or a.every and c % a.every == 0 else {}
         for n, v in given.items():
             truth.R[place[n]] = v
         h.write(bytes([bool(given)]) + b''.join(words(v, doc['registri'][n]['w']) for n, v in given.items()))

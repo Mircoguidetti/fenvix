@@ -6,6 +6,7 @@
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); n=$1; expected=$2; pairs=${3:-4}
 CHIP=${CHIP:-lr10}; WORK=${WORK:-/tmp/lr10p/speed-$CHIP}; DEMO=${DEMO:-/home/claude/ext/demo}; S=${FNX_STRUMENTI:-/home/claude/strumenti}
+python3 -I "$HERE/bus_fingerprint.py" --check "$expected" || exit 1
 source "$S/ambiente.sh"; mkdir -p "$WORK"
 if [ ! -x "$WORK/m/guide-$n/VMain" ]; then      # the timed runs start after the build has ended
   CHIP=$CHIP WORK=$WORK PARENDI=$DEMO THREADS=$n bash "$HERE/../verilator-lr10/bench.sh" prepare build || exit 1

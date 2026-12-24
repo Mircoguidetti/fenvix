@@ -21,6 +21,6 @@ one() { # number of the instruction: what the two series of states say
 export -f one; export W
 for s in random low many; do "$W/run_states" "$W/3x3/all.fnxm" "$W/3x3/states-$s.bin"; done      # without faults it must be equal
 seq 0 $((n - 1)) | xargs -P "$jobs" -I{} bash -c 'one "$0" {}' "$out" | sort -n > "$W/faults/states-$seed.txt"
-! grep "NO COMPARISON" "$W/faults/states-$seed.txt"
+if grep "NO COMPARISON" "$W/faults/states-$seed.txt"; then exit 1; fi      # never counted as not seen
 [ "$(wc -l < "$W/faults/states-$seed.txt")" = $((3 * n)) ]
 echo "$(grep " SEEN: " "$W/faults/states-$seed.txt" | cut -d" " -f1 | sort -u | wc -l) of $n seen from random states"

@@ -3,6 +3,7 @@ the model: two machines can compare every cycle without exchanging traces.
 
 Usage: python3 -I bus_fingerprint.py TRACE                 prints one line per block of 10,000 cycles and one for the whole run
        python3 -I bus_fingerprint.py TRACE --expect FILE   compares with such lines in FILE; the first block that differs says where
+       python3 -I bus_fingerprint.py --check FILE          is FILE a whole expected.txt? (before hours of work)
 TRACE: the bus file of the published chip (run_published.sh) or the trace of run_model / run_verilator. The 40 bus signals are read as
 numbers and written in one form. In the model's trace test_done must come once, with value 1 and no unexpected mmio write before it, and
 the run is cut there; the published chip stops by itself in that cycle.
@@ -10,6 +11,7 @@ Exit: 0 equal (or printed), 1 different (the message begins with DIFFERENT), 2 t
 """
 import hashlib
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lr10-program'))
@@ -82,7 +84,19 @@ def fingerprints(path):
     return result + [f'buses {n} cycles, {len(changed)} of {N} signals change, {whole.hexdigest()}']
 
 
+def check(path):
+    with open(path, encoding='ascii') as h:
+        text = h.read()
+    form = (r'size \d+ \d+ \d+\nwords [0-9a-f]{64}\ncycles \d+\nprints SIZE 8192 max_addr \d+ letture \d+ scritture \d+ ultimo_ciclo_scrittura \d+ '
+            r'impronta_scritture [0-9a-f]{16} impronta_64KiB [0-9a-f]{16}\n(block \d+-\d+ [0-9a-f]{64}\n)+buses \d+ cycles, \d+ of 40 signals change, [0-9a-f]{64}\n')
+    if not re.fullmatch(form, text):
+        raise ValueError(f'{path} is not a whole expected.txt')
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--check':
+        check(sys.argv[2])
+        return
     if len(sys.argv) not in (2, 4) or len(sys.argv) == 4 and sys.argv[2] != '--expect':
         sys.exit(__doc__)
     found = fingerprints(sys.argv[1])

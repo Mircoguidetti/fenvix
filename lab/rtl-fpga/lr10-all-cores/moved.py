@@ -18,7 +18,8 @@ _program, _words, cycle, done_at, v, m, regs = struct.unpack_from('<2Q5q', data)
 start = 56 + 2 * v + v + 2 * m
 if regs != len(doc['registri']) or len(data) != start + regs + m or done_at < 0:
     sys.exit('the saved machine is not of this program, or its run is not finished')
-register_moved = dict(zip(doc['registri'], data[start:start + regs]))
+# anticipa/...: registers added by the compiler for memories read one cycle early; they are not in the chip
+register_moved = {n: x for n, x in zip(doc['registri'], data[start:start + regs]) if not n.startswith('anticipa/')}
 words = data[start + regs:]
 order = {(k['fpga'], k['core']): i for i, k in enumerate(doc['core'])}
 size = doc['W']
@@ -28,7 +29,7 @@ memory_moved = {}
 for name, d in doc['memorie'].items():
     at = order[d['fpga'], d['core']] * size + d['base']
     memory_moved[name] = any(words[at:at + d['profondita'] * d['parole_per_voce']])
-print(f'{cycle} cycles: change {sum(register_moved.values())} of {regs} registers, {sum(memory_moved.values())} of {len(memory_moved)} memories')
+print(f'{cycle} cycles: change {sum(register_moved.values())} of {len(register_moved)} registers of the chip, {sum(memory_moved.values())} of {len(memory_moved)} memories')
 per_core = {}
 for kind, moved in ((0, register_moved), (1, memory_moved)):
     for name, x in moved.items():

@@ -8,6 +8,9 @@ on:
     paths:
       - .github/workflows/lr10-all-cores.yml
       - lab/rtl-fpga/lr10-all-cores/ci-trigger.txt
+defaults:
+  run:
+    shell: bash          # with pipefail
 permissions:
   contents: read
 concurrency:
