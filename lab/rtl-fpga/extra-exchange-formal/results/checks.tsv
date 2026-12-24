@@ -1,0 +1,9 @@
+name	mode	depth	engine	status	seconds	note
+skid-bmc	bmc	20	smtbmc bitwuzla	PASS	0.6	
+skid-cover	cover	12	smtbmc bitwuzla	PASS	0.3	
+skid-w577-prove	prove	0	abc pdr	PASS	33.3	
+skid-w8-prove	prove	0	abc pdr	PASS	0.4	
+tap-bmc	bmc	30	smtbmc bitwuzla	PASS	5.7	
+tap-cover	cover	30	smtbmc bitwuzla	PASS	1.0	
+tap-prove	prove	0	abc pdr	PASS	2.5	
+tap-time-prove	prove	0	abc pdr	PASS	13.4	
