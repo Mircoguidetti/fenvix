@@ -15,7 +15,8 @@ DOCS = {'LAVORI-24-12.md': ('lr10-program', 'verilator-lr10', 'uvm-reference-ben
         'CONTROLLO-24-12-lr10-kit.md': ('lr10-all-cores',),
         'CONTROLLO-24-12-banco-uvm.md': ('uvm-packets',),
         'CONTROLLO-24-12-sintesi.md': ('cl-v4-exchange',),
-        'CONTROLLO-24-12-memorie.md': ('memory-images',)}
+        'CONTROLLO-24-12-memorie.md': ('memory-images',),
+        'CONTROLLO-24-12-e2.md': ('cl-v4-merge', 'cl-v4-clock', 'host-v4')}
 # files of the public Parendi repository, not of this one
 EXTERNAL = {'TestHarness.sv', 'SimMMIOToHostSnooper.sv', 'mt-mm_32.hex',
             'svdpi.h'}   # svdpi.h: header of the SystemVerilog standard, shipped with Verilator
