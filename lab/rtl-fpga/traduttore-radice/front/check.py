@@ -55,6 +55,7 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
             if clock is None: found, resets = netlist.clocks_of(t); tried = periods(found)
             else: tried = [clocks(clock)]
         except tree.Stop as e: return "stop", str(e)
+        except RecursionError: return "stop", DEEP
         ports = {n.strip() for n, d in t.variables.values() if d.get("isPrimaryIO") and d.get("direction") == "INPUT"}; wrong = {*tried[0], *(resets or ())} - ports
         if wrong and clock is not None: return "stop", f"{', '.join(sorted(wrong))}: not an input of {top}"   # with a wrong name another translation would be tried
         for given in tried:
@@ -69,6 +70,8 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
 ORDER = ["different", "unwarned", "two answers", "stop", "partial", "same"]
 FAILED = {"different", "unwarned", "broken", "slow"}   # no proof is over while one of these is there: `slow` has to be done again with more time
 
+DEEP = "a calculation too deep for this translator: thousands of steps, each one made from the one before"
+
 
 def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     """(outcome, details) with these clocks"""
@@ -79,13 +82,16 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         return made[junk, watch]
     try: net, fnx = translation(False, True)
     except tree.Stop as e: return "stop", str(e)
+    except RecursionError: return "stop", DEEP
     mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
     ref = bench.Reference(folder, net, fnx, outside, CACHE); resets = {net.port(n) for n in resets or ()}
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
-    def compare(ref, watch=True, runs=runs, late=(), follow=False):
-        """the differences, and how many of them have no value of their own in the C++ of Verilator. At the end of each one: True if it comes from states chosen at random"""
-        def go(junk): return [(*x, scatter and not ref.hidden) for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and not ref.hidden, lowered, junk, late, follow)]
+    def compare(ref, watch=True, runs=runs, late=(), follow=False, sure=False):
+        """the differences, and how many of them have no value of their own in the C++ of Verilator. At the end of each one: True if it comes from states chosen at random.
+        sure: they may be chosen also when this model hides a value, because it can only make more differences"""
+        free = sure or not ref.hidden
+        def go(junk): return [(*x, scatter and free) for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and free, lowered, junk, late, follow)]
         found = go(None)
         if found and not spoil: found = go(translation(True, watch))
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
@@ -99,20 +105,23 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         finally: shutil.rmtree(other, ignore_errors=True)
     found, undefined = compare(ref); again = found
     if spoil and not found: return "same", f"{mistake}|"
-    found_alone = bool(found) and {x[2] for x in found} == {x[2] for x in found if not x[-1]}   # the same things are different also without states chosen at random
-    if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then this circuit has no value of its own
+    alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
+    if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then they have no value of their own. What else that model has in its own way does not matter
         for options, public in ((["-O0"], True), ([], False)):
-            other = tempfile.mkdtemp(prefix="front_")
+            other = tempfile.mkdtemp(prefix="front_"); names = lambda xs: {x[2] for x in xs[0]}   # noqa: E731
             try:
-                tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE)
-                if second.shows(ref): again = compare(second)[0]
-                elif found_alone and not {re.sub(r"\[\d+\]$", "", n) for _, kind, n, *_ in found if kind != "output"} & set(second.missing): again = compare(second, runs=[x for x in runs if not x[1]])[0]   # it cannot follow the states chosen at random, but it shows all that is different without them
+                tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); can = second.shows(ref, left)
+                if can: left -= can - names(compare(second, sure=True))
+                can = {n for n in left & alone if re.sub(r"\[\d+\]$", "", n) not in second.missing}   # it cannot follow the states chosen at random, but it shows them, and they are different also without
+                if can: left -= can - names(compare(second, runs=[x for x in runs if not x[1]]))
             except tree.NoReference: pass
             finally: shutil.rmtree(other, ignore_errors=True)
-            if not again: break
+            if all(n.startswith("__V") for n in left) and any(not x[2].startswith("__V") for x in found): left = set()   # variables that Verilator has made for itself: only what they lead to counts
+            if not left: break
+        again = [x for x in found if x[2] in left]
         try:
             wrong = {x[2] for x in found if x[1] == "output"}   # it has nothing to say about a register that no output shows
-            if again and wrong and found_alone and not undefined and wrong <= {x[2] for x in outputs_only([], True)} and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
+            if again and wrong and left <= alone and not undefined and wrong <= {x[2] for x in outputs_only([], True)} and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
     if not found and (PLAIN or ref.cleaned): found = outputs_only([], None); again = []   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register

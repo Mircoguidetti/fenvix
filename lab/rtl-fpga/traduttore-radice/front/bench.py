@@ -147,6 +147,7 @@ class Layout:
 
 class Reference:
     def __init__(self, folder, net, fnx, clocks, cache):
+        self.net = net
         tree = net.tree; members = Members(folder)
         self.clocks = clocks; self.inputs = [(n, net.shape(v)) for v, n in net.inputs.items()]; self.outputs = [(n, net.shape(v)) for v, n in net.outputs.items()]
         where = {v: members.place(n, d.get("origName", "")) for v, (n, d) in tree.variables.items()}
@@ -177,9 +178,11 @@ class Reference:
 
     def note(self, n, v): self.ones[n] = self.ones.get(n, 0) | v; self.zeros[n] = self.zeros.get(n, 0) | ~v
 
-    def shows(self, other):
-        """True if this model can be put in all the states of `other`, another model of the same circuit: only then nothing different here says something about a difference there"""
-        return not self.hidden and set(other.state) <= set(self.state)
+    def shows(self, other, names):
+        """those of `names` that depend only on states of `other`, another model of the same circuit, in which this model can be put too: only then nothing different here
+        says something about a difference there. A value that this model hides does no harm: it can only make more differences"""
+        hidden = set(other.state) - set(self.state); touched = self.net.affected(hidden) if hidden else set()
+        return {n for n in names if n not in touched and re.sub(r"\[\d+\]$", "", n) not in touched}
 
     def moved(self):
         """how many bits of outputs and registers have been both 0 and 1 while they were compared, on how many (memories are not counted)"""

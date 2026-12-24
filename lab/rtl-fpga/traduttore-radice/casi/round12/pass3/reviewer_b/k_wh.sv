@@ -1,0 +1,1 @@
+module k_wh(input clk,input [127:0] d,input st,output reg [127:0] g,output reg [7:0] c);reg [127:0] t;always @(posedge clk) begin if(st) g<=d; else begin t=g; c<=0; while(t!=0) begin t=t&(t-1); c<=c+1; g<=t; if(t[3:0]==0) break; end end end endmodule

@@ -1,14 +1,15 @@
 # Consegna: togliere gli errori silenziosi del traduttore (24/12/2026)
 
-**In una riga:** i difetti noti sono corretti con le prove, il giro 12 di revisione è alla terza lettura e l'ottava corsa è in coda su GitHub: **non è finito** finché la terza lettura non dice "pulito" e la corsa non è a zero.
+**In una riga:** i difetti noti sono corretti con le prove, il giro 12 di revisione è alla quarta lettura e la nona corsa parte su GitHub con questo codice: **non è finito** finché una lettura non dice "pulito" e la corsa non è a zero.
 Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il sì di Mirco e finché è in corso il lavoro UVM.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato: ogni rilievo dei giri 11 e 12 rifatto da chi scrive il codice prima di correggerlo, e il suo circuito rifatto dopo; i circuiti sono in `casi/known.tsv` con l'esito atteso.
-- Verificato: i numeri delle corse 5, 6 e 7, letti dai registri di GitHub (`casi/round11/github_runs/totals.txt`, `casi/round12/github_runs/totals.txt`).
-- Verificato: dopo le correzioni della seconda lettura i 3.801 casi noti si traducono o si fermano come prima (nessuna fermata nuova). Il confronto intero con Verilator di tutti i casi noti lo fa l'ottava corsa.
-- NON verificato: la terza lettura e l'ottava corsa, non ancora finite; l'esame ChiBench e i chip interi, che si fanno solo dopo.
+- Verificato: i numeri delle corse 5, 6, 7 e 8, letti dai registri di GitHub (`casi/round11/github_runs/totals.txt`, `casi/round12/github_runs/totals.txt`).
+- Verificato: dopo le correzioni della terza lettura i casi noti (3.902 prima, ora 4.039) si traducono o si fermano come prima. Il confronto intero con Verilator di tutti i casi noti lo fa la nona corsa.
+- Una corsa vale per il commit che prova: dopo ogni correzione ne serve una nuova, con semi nuovi.
+- NON verificato: la quarta lettura e la nona corsa, non ancora finite; l'esame ChiBench e i chip interi, che si fanno solo dopo.
 
 ## A che punto è
 
@@ -17,27 +18,32 @@ Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il s�
 | Rilievi del giro 11 (5 critici, 1 alto, medi e bassi) e circuito sbagliato `chain_8003987` | corretti (commit `b9dcf793`, `ca172406`, `312ce890`) |
 | Giro 12, prima lettura (2 critici, 4 alti, 4 medi, 2 bassi) | corretti (commit `1502b58d`), ma tre solo in parte: chiusi dopo la seconda lettura |
 | Giro 12, seconda lettura (tre lettori: 3 critici, 4 alti, 9 medi, 5 bassi, 3 informativi; alcuni sono lo stesso difetto) | corretti (commit `60e0f115`), tranne due forme che si fermano con un messaggio: sezione 3 del piano |
-| Giro 12, terza lettura | da fare con revisori nuovi |
+| Giro 12, terza lettura (tre lettori: 3 critici e 5 alti diversi, 5 medi, 8 bassi) | non pulita; corretti critici e alti, i medi e i bassi corretti o scritti con il motivo (`gstack/28`, `29`, `30`) |
+| Giro 12, quarta lettura | da fare con revisori nuovi |
 | Quinta corsa 51563996605 | finita, non pulita: corretta |
 | Sesta corsa 51583075820 | finita, 10 circuiti segnalati su circa 145.000, nessun valore sbagliato del traduttore: corretti |
 | Settima corsa 51601031906 | fermata a 8 parti su 17 perché il codice era cambiato; 11 circuiti segnalati, corretti |
-| Ottava corsa 51617964605 | in coda dalle 15:46 UTC, 28 parti, commit `02f90194` |
+| Ottava corsa 51617964605 | fermata a 14 parti su 28 perché il codice era cambiato; 92 circuiti segnalati, rifatti tutti: nessuno sbaglia più |
+| Nona corsa | parte con il commit di queste correzioni, 40 parti, semi nuovi |
 | Esame ChiBench, dal file 4.000 in poi | **mai aperto**. Si apre una volta sola, dopo un giro pulito e una corsa a zero |
 | Chip interi (22), tempo su chip grandi, `RISULTATI.md`, proposta di innesto | da fare dopo l'esame |
 
 ## Le cause trovate nel giro 12, e come si evita che tornino
 
 1. **Una variabile letta prima che ogni strada l'abbia scritta, e poi riscritta** (critico in tutte e due le letture). Verilator ("dangerous assumption" in `V3OrderGraphBuilder.cpp`) non sa che il processo ha bisogno del valore vecchio.
-   Ora ci si ferma. `gen_twice.py` scrive tutti i 16.900 processi di due istruzioni e sa da solo quali hanno un risultato solo.
+   Ora ci si ferma. `gen_twice.py` scrive tutti i 136.900 processi di due istruzioni e sa da solo quali hanno un risultato solo.
 2. **Il passo `dfg` di Verilator 5.054 sbaglia** con i salti (`return`, `break`) da dentro un `if` e con un latch in un vettore di cui lo stesso processo scrive altri bit: noi diamo il valore giusto e un avviso.
 3. **Il banco scusava troppo**: un altro modello di Verilator vale come prova solo se si può mettere negli stessi stati. Gli errori messi apposta (`mutants.py`) passano ora da tutto il giudizio.
 4. **Gli ingressi cambiavano tutti insieme a ogni tick**: ora una parte resta ferma.
-5. **Tempi**: vettori scritti bit per bit (da 525 s a 3 s) e tabelle con due processi che scrivono (da "non finisce" a 1 s).
+5. **Tempi**: vettori scritti bit per bit (da 525 s a 3 s), tabelle con due processi che scrivono (da "non finisce" a 1 s), circuiti di cifratura (Keccak di 24 giri: da "memoria finita" a 9 s).
+6. **Un latch che aggiunge al suo valore vecchio** (`y = y | t`) dentro un giro di logica può tenere un valore di passaggio: ora ci si ferma.
+7. **Scritture `<=` dentro un ciclo che resta ciclo** e rilette nello stesso ciclo: Verilator le scrive subito; noi diamo il valore dello standard e un avviso.
+8. **Il giudizio dei "due risultati"** si fa ora un nome alla volta: prima un avviso su un segnale poteva scusarne un altro.
 
 ## Prossimo passo
 
-1. Leggere l'ottava corsa (`casi/round11/tools/pull.sh 51617964605`, poi `tot.py`), correggere quello che segnala.
-2. Terza lettura del giro 12: skill `review` completa, lettore "cross-cutting" a parte, revisore esterno nuovo. Si ripete finché dice "pulito".
+1. Leggere la nona corsa (`casi/round11/tools/pull.sh NUMERO`, poi `tot.py`), correggere quello che segnala.
+2. Quarta lettura del giro 12: skill `review` completa, lettore "cross-cutting" a parte, revisore esterno nuovo. Si ripete finché dice "pulito".
 3. Solo dopo un giro pulito e una corsa a zero: esame ChiBench, chip interi, tempo su chip grande, `RISULTATI.md`, proposta di innesto a Mirco.
 
 ## Comandi per ripartire
@@ -53,7 +59,7 @@ python3 -I fuzz.py all 9100000 0/40 4 moments       # tutte le combinazioni, una
 python3 -I fuzz.py 200 11000000 0/1 4 twice         # processi che rileggono le loro variabili (generatori: elenco in fuzz.py)
 ```
 
-**Corsa su GitHub:** parte da sola quando un push cambia `github/corsa.txt` o `github/parti.json` (28 parti, 16 insieme). Per leggerla: `casi/round11/tools/pull.sh NUMERO` scarica i registri, `tot.py NUMERO` fa i totali, `bad.sh NUMERO` stampa le righe
+**Corsa su GitHub:** parte da sola quando un push cambia `github/corsa.txt` o `github/parti.json` (40 parti, 16 insieme). Per leggerla: `casi/round11/tools/pull.sh NUMERO` scarica i registri, `tot.py NUMERO` fa i totali, `bad.sh NUMERO` stampa le righe
 non uguali (cambiare prima i percorsi `/tmp/cr/b3` dentro). I totali sono in `casi/round11/github_runs/totals.txt` (corse 1-5) e `casi/round12/github_runs/totals.txt` (dalla 6).
 
 **Regole da non dimenticare:** scrivere solo in `lab/rtl-fpga/traduttore-radice/` e `docs/rtl-fpga/traduttore-radice/`; non toccare `converti.py`, `n5-clock/`, `g1-g2/`, `g0-u0/`, `fase1/`; Verilator non si modifica;

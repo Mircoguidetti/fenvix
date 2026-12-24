@@ -47,8 +47,8 @@ TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.modul
 GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused
 GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
-REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart"), "module"),
-             **dict.fromkeys(("g_beh", "g_ev", "g_mem", "g_quiet", "g_smp", "g_sys", "n_arr", "n_arr2", "n_clk", "n_cpu", "n_half", "n_init", "n_tab", "n_wide"), "make")}   # written by the reviewers of round 12, and kept as they were
+REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart", "x_cond", "x_jump", "x_lane"), "module"),
+             **dict.fromkeys(("g_beh", "g_ev", "g_mem", "g_quiet", "g_smp", "g_sys", "n_arr", "n_arr2", "n_clk", "n_cpu", "n_half", "n_init", "n_tab", "n_wide", "a_jump", "b_types", "c_multi", "c_small", "h_idx", "e_std"), "make")}   # written by the reviewers of round 12, and kept as they were
 
 
 def reviewer(kind):
@@ -81,7 +81,8 @@ def main(a):
             k, name, text = circuit(s, kind); f = os.path.join(d, name + ".sv")
             with open(f, "w") as h: h.write(text)
             clocks = text.partition("\n")[0][4:].strip() if text.startswith("//C ") else None   # a circuit that says its clocks gets those, as from a customer
-            return s, k, *check.apart(120, [f], name, [] if clocks else None, clocks)
+            clocks, _, resets = clocks.partition(" ") if clocks else (None, None, "")   # and its resets, after a space
+            return s, k, *check.apart(120, [f], name, resets.split() if clocks else None, clocks)
         for s, k, outcome, text, seconds in pool.map(one, seeds):
             total[k, outcome] += 1; undefined += outcome == "same" and "does not define" in text; reason = re.sub(r"^[^ ]*\d[^ ]*:|\d+", "#", text)[:90]; reasons[reason] += outcome == "stop"
             if outcome not in ("same", "stop") or outcome == "stop" and reasons[reason] == 1: print("CASE", s, k, "|", f"{outcome}: {text[:300]}", f"| {seconds}s", flush=True)

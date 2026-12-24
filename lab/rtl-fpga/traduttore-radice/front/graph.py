@@ -20,14 +20,23 @@ def ones(w): return (1 << w) - 1
 def words(w): return (w + 15) // 16   # registers of the engine
 
 
+class Full(Exception): pass   # Graph.inner has already made too many nodes
+
+
 class Graph:
+    room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
+
     def __init__(self):
         self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops = {}, [], {}, 0, {}, {}
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
         i = self.index.get(key)
-        if i is None: i = self.index[key] = len(self.nodes); self.nodes.append(key)
+        if i is None:
+            if self.room is not None and op != "const":
+                if not self.room: raise Full
+                self.room -= 1
+            i = self.index[key] = len(self.nodes); self.nodes.append(key)
         return i
 
     def width(self, i): return self.nodes[i][1]
@@ -149,12 +158,12 @@ class Graph:
 
     def inner(self, op, args, low, w):
         """some bits of an operation that works bit by bit, as the same operation on fewer bits; None if that needs more than one new node"""
-        before = len(self.nodes); r = self.op(op, w, [*args[:op == "mux"], *(self.extract(x, low, w) for x in args[op == "mux":])])
-        new = 0
-        for k in range(len(self.nodes) - 1, before - 1, -1):   # it stops at the second one: they may be many
-            new += self.nodes[k][0] != "const"
-            if new > 1: return None
-        return r
+        run = lambda: self.op(op, w, [*args[:op == "mux"], *(self.extract(x, low, w) for x in args[op == "mux":])])   # noqa: E731
+        if self.room is not None: return run()   # inside of another one: if it needs too many, that one is not worth it either
+        self.room = 1
+        try: return run()
+        except Full: return None   # at the second one, not at the end: they may be many
+        finally: self.room = None
 
     def places(self, amount, wide):
         """for a position made at run time in a node of `wide` bits: (its bits that may change, node that is 1 if it is past the end, [position for each value of
@@ -286,7 +295,7 @@ class Graph:
         """True if a 1 bit node is surely 0: all the values of its leaves are tried, when they are few"""
         if self.value(node) is not None: return self.value(node) == 0
         if node not in self.nevers:
-            leaves = sorted(self.support(node)); widths = [self.width(i) for i in leaves]; bits = sum(widths); self.nevers[node] = bits <= TRIED and not any(self.nodes[i][0] in ("memr", "aref") for i in leaves)
+            seen = set(); leaves = sorted(self.support(node, seen)); widths = [self.width(i) for i in leaves]; bits = sum(widths); self.nevers[node] = bits <= TRIED and not any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen)
             for n in range(1 << bits) if self.nevers[node] else ():
                 given = {}
                 for i, w in zip(leaves, widths): given[i] = n & ones(w); n >>= w

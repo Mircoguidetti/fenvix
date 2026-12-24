@@ -48,6 +48,7 @@ class Moment:
 
     def stored(self, v, k):
         w = self.net.shape(v).width
+        if v in self.net.unset and v in self.net.registers and (v, k) not in self.net.live: return self.net.garbage(v, k * w, w)
         if self.first or v in self.net.registers and (v, k) not in self.net.live: return self.g.const(self.net.initial_value(v, k), w)
         return self.g.make("fresh" if self.inputs == "any" else "state", w, (), (v, k))
 

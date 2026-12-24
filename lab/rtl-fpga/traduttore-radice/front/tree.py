@@ -52,10 +52,18 @@ def forgotten(t, n):
         if len(found) != 1: raise Stop("the tree of Verilator after the pass `linkwith` is not there")
         with open(found[0]) as h: early = json.load(h)
         fixed = {x["addr"] for x in walk(early) if x["type"] == "VAR" and (x.get("isParam") or x.get("varType") == "GENVAR")}
+        called = {x["addr"]: x for x in walk(early) if x["type"] in ("FUNC", "TASK")}
+
+        def text(n, inside):
+            """the nodes of n and of the functions that it calls"""
+            for x in walk(n):
+                yield x
+                f = called.get(x.get("taskp")) if x["type"] in ("FUNCREF", "TASKREF") else None
+                if f and f["addr"] not in inside: inside.add(f["addr"]); fixed.update(y["addr"] for y in walk(f) if y["type"] == "VAR"); yield from text(f, inside)
         for p in walk(early):
             if p["type"] != "ALWAYS" or not p.get("sentreep") or any(x.get("edgeType") == "COMBO_STAR" for s in p["sentreep"] for x in s.get("sensesp", [])): continue   # always @*
-            given = {x.get("varp") for s in p["sentreep"] for x in walk(s)}; first = {}
-            for x in (x for s in p.get("stmtsp", []) for x in walk(s)):
+            given = {x.get("varp") for s in p["sentreep"] for x in walk(s)}; first, inside = {}, set()
+            for x in (x for s in p.get("stmtsp", []) for x in text(s, inside)):
                 if x["type"] in ("VARREF", "VARXREF"): first.setdefault(x.get("varp"), (x.get("access"), x["name"]))
             t.forgotten.setdefault(p["loc"], set()).update(name for v, (access, name) in first.items() if access == "RD" and v not in given | fixed)   # the same place more than once: a module with many parameters
     return t.forgotten.get(n.get("loc"))

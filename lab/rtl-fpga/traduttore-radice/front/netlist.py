@@ -82,6 +82,7 @@ class Netlist:
         self.begun, self.leftover, self.unsure_starts, self.divided = [], [], set(), set(); self.looped = set()   # wires of a loop of logic, that keep their value like a latch
         self.fine, self.latches, self.read_latches, self.checked, self.fates, self.push_memo, self.wires = False, set(), set(), set(), None, {}, {}
         for a in tree.active: self.sort(a)
+        self.empty, self.nobody = set(), {}   # variables that Verilator reads and that nothing has written; the leaves in their place (Runner.junk)
         self.by_variable = {}
         for p in self.comb:
             for v in self.written(p.node): self.by_variable.setdefault(v, []).append(p)
@@ -128,15 +129,18 @@ class Netlist:
             at = lambda p: {f"line {x.split(',')[1].split(':')[0]}" for x in self.places(p) if x and "," in x}   # noqa: E731
             out.append((f"a division of 0 by 0, or of the smallest number by -1, that Verilator works out in more than one way: {first(self.divided)}", written(p for p in everybody if at(p) & self.divided)))
         if self.leftover: out.append((f"a value that a function or a process leaves from the time before, because on some path it does not give one: {', '.join(self.leftover[:3])}", called(self.leftover)))
+        if self.empty: out.append((f"a function that never gives its result: Verilator leaves there whatever was in memory: {first(self.empty)}", called(self.empty)))
         high = [(p, self.g.nodes[i][3][0]) for p in self.edge if len(p.senses) > 1 for s in p.senses if s.kind == "POS" and not s.clocks and not s.first for i in self.g.support(s.free) if self.g.nodes[i][0] == "in"]
         if high: out.append((f"resets that are active when high: they have to start from 0 ({first({n for _, n in high})})", set()))   # it explains nothing: on the bench every input starts from 0
         wide = {v for p in self.edge for v in p.runner.writes if not self.shape(v).dims and self.shape(v).width > 64 and "<=" in p.runner.kinds[v] and v in p.runner.reads and p.runner.writes[v] != {(0, self.shape(v).width)}}
         if wide: out.append((f"registers of more than 64 bits written in pieces that depend on themselves, where Verilator is wrong with some options: {first(self.names[v] for v in wide)}", wide))
+        again = {v for p in self.edge if p.runner.turning for v in p.runner.turning & self.seen_through(p.runner.turned)}
+        if again: out.append((f"a register written with <= and read again in a loop that Verilator leaves as a loop: its pass `life-post` may write it at once, and the next round reads the new value: {first(self.names[v] for v in again)}", again))
         never = [p for p in self.comb if p.runner and p.node.get("keyword") == "always" and forgotten(self.tree, p.node)]
         if never: out.append((f"a process that reads more than what is in its list of signals, and that Verilator takes for plain logic all the same, because it knows that one of its signals never changes; the standard and Verilator with -O0 do not: {first({place(p.node) for p in never})}", written(never)))
         ended = [p for p in self.comb if p.end]; lost = {v for p in ended for v in self.lost(p)}; foreign = [(p, v) for p in ended for v in self.foreign(p)]
         if lost: out.append((f"a latch in a vector or an array of which the same process always writes other bits: the pass `dfg` of Verilator 5.054 loses what the latch takes: {first(self.names[v] for v in lost)}", lost))
-        if foreign: out.append((f"a vector or an array that a process writes and then reads, also in bits that it does not write itself: Verilator does not see that it needs them, and may run it before they change: {first({f'{self.names[v]} at {place(p.node)}' for p, v in foreign})}", written(p for p, _ in foreign)))
+        if foreign: out.append((f"a vector or an array that a process writes in part and then reads as a whole, or in bits that it does not write itself: Verilator may take them from before, or lose them: {first({f'{self.names[v]} at {place(p.node)}' for p, v in foreign})}", written(p for p, _ in foreign)))
         texts = {}
         for p in everybody:
             for x in p.runner.odd | (p.runner.jumped if not p.senses else set()): texts.setdefault(x, []).append(p)
@@ -146,13 +150,16 @@ class Netlist:
 
     def explained(self, names):
         """True if every one of these outputs, registers and memories (as the bench calls them) depends on something that a remark is about: a remark on one part of a circuit says nothing about the others"""
-        about = {v for _, vs in self.remarks() for v in vs}; g = self.g; everybody = [p for p in self.edge + self.comb + self.initial if p.runner]
+        good = self.affected({v for _, vs in self.remarks() for v in vs}); return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
+
+    def affected(self, about):
+        """the outputs, registers and memories (as the bench calls them) that depend on one of these variables"""
+        g = self.g; everybody = [p for p in self.edge + self.comb + self.initial if p.runner]
         seen = about.union(*(p.runner.writes for p in everybody if about & p.runner.writes.keys())); todo = set(seen)   # inside a process the other variables may be made from it
         leaves = lambda xs: {g.nodes[i][3][0] for x in xs for i in g.support(x) if g.nodes[i][0] in ("ref", "aref", "keep")}   # noqa: E731
         needs = [(p.runner.reads | p.runner.halfway | leaves(x for s in p.senses for x in s.nodes), set(p.runner.writes)) for p in everybody]
         while todo: todo = {v for reads, writes in needs if reads & todo for v in writes} - seen; seen |= todo
-        good = {x for v in seen for x in (*(ports(self.outputs[v], self.shape(v)) if v in self.outputs else ()), self.names[v])}
-        return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
+        return {x for v in seen for x in (*(ports(self.outputs[v], self.shape(v)) if v in self.outputs else ()), self.names[v])}
 
     def blind(self, p):
         """the wires that process p reads when a signal starts it that is neither a clock nor made only of registers"""
@@ -162,14 +169,25 @@ class Netlist:
             known = self.facts(s.node, s.kind); out |= {v for x in self.nodes_of(p, known) for v in named(g.replace(x, known) if known else x)}
         return out - {v for s in p.senses for v in named(s.node)}
 
+    def seen_through(self, variables):
+        """these variables and those that they are made from through logic"""
+        seen, todo = set(), [*variables]
+        while todo:
+            v = todo.pop()
+            if v in seen: continue
+            seen.add(v); todo += [x for p in self.by_variable.get(v, ()) if p in self.comb for x in self.written(p.node, "RD")]
+        return seen
+
     def lost(self, p):
         """the latches of process p that the pass `dfg` of Verilator loses (V3DfgSynthesize.cpp, joinSymbolTables): when two paths come together it forgets a variable that only one of
-        them has written, and if the process then writes other bits of it on every path, those are the only ones left. A variable that the process reads stops that pass"""
-        found = p.runner.lost & p.end.bound & self.latches; return found - self.written(p.node, "RD") if found else found
+        them has written, and if the process then writes other bits of it on every path, those are the only ones left. Not when the process may read it before it has written it whole: then the
+        pass has its old value from the beginning (V3CfgLiveVariables.cpp)"""
+        return (p.runner.lost & p.end.bound & self.latches) - p.runner.reads - p.runner.halfway
 
     def foreign(self, p):
-        """the variables that process p writes and then reads, for Verilator only its own business (see written_first), of which it uses bits that belong to others, or to nobody"""
-        g, end, seen, out = self.g, p.end, set(), set(); mine = self.written_first(p) & {*end.now, *end.array_now} & self.written(p.node, "RD")
+        """the variables that process p writes and then reads, for Verilator only its own business (see written_first), of which it uses bits that belong to others, or to nobody. And those that
+        it reads as a whole when it has written only some of their bits: the pass `dfg` of Verilator 5.054 may read a copy of them that it never fills"""
+        g, end, seen, out = self.g, p.end, set(), {*p.runner.partly}; mine = self.written_first(p) & {*end.now, *end.array_now} & self.written(p.node, "RD")
         nodes = [g.extract(x, low, w) for v, x in end.now.items() for low, w in p.runner.writes.get(v, ())] + [y for log in end.array_now.values() for x in log for y in (x.cond, x.address, x.data)] if mine else []
         whole = {v: self.joined(p.runner.writes.get(v, ())) for v in mine}
         for i in {i for x in nodes for i in g.support(x, seen)}:
@@ -426,8 +444,15 @@ class Netlist:
             else: out.append((a, b, p))
         return out
 
+    def garbage(self, v, low, w):
+        """bits of a variable that nothing writes and that Verilator does not even start from 0: the result of a function that never gives one. In its C++ it is whatever was in memory"""
+        g = self.g; self.empty.add(self.names[v])
+        if self.junk and (v, low, w) not in self.nobody: g.unknown += 1; self.nobody[v, low, w] = g.make("junk", w, (), (g.unknown,))
+        return self.nobody[v, low, w] if self.junk else g.const(0, w)
+
     def constant_bits(self, v, low, w):
         g, s, out = self.g, self.shape(v), []
+        if v in self.unset: return self.garbage(v, low, w)
         if not s.dims: return g.const(self.init.get(v, 0) >> low, w)
         for k in range(low // s.width, (low + w - 1) // s.width + 1):
             a, b = max(low, k * s.width), min(low + w, (k + 1) * s.width); out.append(g.const(self.init_array.get(v, {}).get(k, 0) >> a - k * s.width, b - a))
@@ -503,19 +528,30 @@ class Netlist:
         for v, low, x in values if held else ():
             leaves = {i for i in g.support(x) if g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] in held}; own = {i for i in leaves if g.nodes[i][3][0] == v}
             if low is None or own and all(g.nodes[i][0] == "ref" for i in own) and self.keeps(x, own, v, low): leaves -= own   # it keeps its value: the second time it is the same
-            if leaves and changes(x, leaves) and changes(x, {i for i in leaves if not g.never(self.reached(x, {i}, {}))}): raise Stop(f"{place(p.node)}: a latch that is read and then written again in the same process ({self.names[v]} depends on how many times it runs)")
+            if leaves and changes(x, leaves) and changes(x, {i for i in leaves if not g.never(self.reached(x, {i}, {}, True))}): raise Stop(f"{place(p.node)}: a latch that is read and then written again in the same process ({self.names[v]} depends on how many times it runs)")
 
-    def reached(self, x, own, memo):
-        """1 bit: the value of node x may come from one of the nodes in `own`"""
+    def reached(self, x, own, memo, choosing=False):
+        """1 bit: the value of node x may come from one of the nodes in `own`; choosing: also when they only decide a choice"""
         g = self.g
         if x in memo: return memo[x]
         op, _, args, _ = g.nodes[x]
         if x in own: r = g.const(1, 1)
-        elif op == "mux": r = g.either(g.both(args[0], self.reached(args[1], own, memo)), g.both(g.invert(args[0]), self.reached(args[2], own, memo)))
+        elif op == "mux": r = g.either(g.both(args[0], self.reached(args[1], own, memo, choosing)), g.both(g.invert(args[0]), self.reached(args[2], own, memo, choosing))); r = g.either(self.reached(args[0], own, memo, True), r) if choosing else r
         else:
             r = g.const(0, 1)
-            for a in args: r = g.either(r, self.reached(a, own, memo))
+            for a in args: r = g.either(r, self.reached(a, own, memo, choosing))
         memo[x] = r; return r
+
+    def blended(self, x, own):
+        """the parts of node x that make a new value out of the nodes in `own`, instead of choosing between them and something else: y | w, not c ? w : y"""
+        g, out, seen, todo = self.g, [], set(), [x]
+        while todo:
+            i = todo.pop(); op, _, args, _ = g.nodes[i]
+            if i in seen or i in own or not g.support(i) & own: continue
+            seen.add(i)
+            if op in ("concat", "extract") or op == "mux" and not g.support(args[0]) & own: todo += args
+            else: out.append(i)
+        return out
 
     def keeps(self, x, own, v, at, memo=None):
         """every bit of x that depends on the old value of v (the leaves `own`) is that same bit of v, or a choice between that and something else. at: position of x in v"""
@@ -740,7 +776,7 @@ class Netlist:
             if turns and not self.shape(v).dims: out[v] = turns; continue
             for a, p in enumerate(ps):
                 for q in ps[a + 1:]:
-                    if self.shape(v).dims and v not in p.runner.unordered | q.runner.unordered and not {id(p), id(q)} & (self.early | self.unsure): continue   # these writes are committed in the order of the source
+                    if self.shape(v).dims and not any(v in o.runner.unordered for o in self.owners[v]) and not {id(p), id(q)} & (self.early | self.unsure): continue   # these writes are committed in the order of the source
                     if g.never(g.both(on[id(p)], on[id(q)])): continue
                     for low, w in p.runner.writes[v]:
                         for low2, w2 in q.runner.writes[v]:
@@ -836,7 +872,8 @@ class Netlist:
             s = self.shape(v); x = g.make("ref", s.width * s.words(), (), (v, 0)); found = states(self.free.resolve(x)) & self.looped - {v}
             if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or into a latch")
             x = self.definition(v, 0, s.width * s.words()); own = {i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v}
-            found = self.cone(x if v in self.looped else self.reached(x, own, {})) & cuts - {v}   # of a latch only what closes it: while it is open the last value is the one that stays
+            parts = [x] if v in self.looped else [self.reached(x, own, {}), *self.blended(x, own)]   # of a latch only what closes it, because while it is open the last value is the one that stays; and what is added to its old value, because that stays every time
+            found = set().union(*map(self.cone, parts)) & cuts - {v}
             if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or closes a latch")
         for x in wired:
             found = self.cone(x) & cuts
@@ -1353,7 +1390,6 @@ def clocks_of(tree):
 def translate(tree, clocks, fate=None, junk=False, watch=False):
     """(FNX-IR 2 of a tree, its Netlist); clocks: {input: (period, phase)}"""
     for general in (False, True):   # the second time from the beginning: what is left of a translation that has stopped is not to be trusted
-        n = Netlist(tree, clocks, fate, junk, watch, general)
-        try: return n.build(), n
+        try: n = Netlist(tree, clocks, fate, junk, watch, general); return n.build(), n
         except Stop:
             if general: raise

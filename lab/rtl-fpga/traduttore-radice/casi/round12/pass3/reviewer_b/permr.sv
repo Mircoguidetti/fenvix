@@ -1,0 +1,1 @@
+module permr(input clk,input [255:0] x,input [7:0] s,output reg [255:0] y);integer i;always @(posedge clk) for(i=0;i<256;i=i+1) y[(i+s)%256]<=x[i]^y[i]; endmodule

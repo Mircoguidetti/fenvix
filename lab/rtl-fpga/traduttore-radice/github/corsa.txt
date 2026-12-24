@@ -1,50 +1,57 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# eighth run (24/12/2026): the corrections of round 12, second pass, and of the seventh run (51601031906); all seeds new, 14 more generators of the reviewers, and gen_twice (seeds from 10 and 20 million: all the processes of two statements)
+# ninth run (24/12/2026): the corrections of round 12, third pass, and of the eighth run (51617964605); all seeds new, 9 more generators, and gen_twice with 136,900 processes of two statements
 known
 public ../raccolte/esiti/prova-piccola-oggi.tsv
 plain off
 regress
 plain all
-fuzz 6000 10000000 twice
-fuzz 6000 20000000 twice
-fuzz 14656 10000000 refused
-fuzz 6000 42000000 glat
-fuzz 6000 42100000 gjump
-fuzz 3000 42200000 garr
-fuzz 3000 42300000 gblk
-fuzz 3000 42400000 gclk
-fuzz 3000 42500000 gcom
-fuzz 3000 42600000 gloop
-fuzz 3000 42700000 gpart
-fuzz 2000 42800000 n_arr
-fuzz 2000 42900000 n_arr2
-fuzz 2000 43000000 n_clk
-fuzz 2000 43100000 n_cpu
-fuzz 2000 43200000 n_half
-fuzz 2000 43300000 n_init
-fuzz 2000 43400000 n_tab
-fuzz 2000 43500000 n_wide
-fuzz 2000 43600000 gmix
-fuzz 2000 43700000 gev
-fuzz 2000 43800000 g_ev
-fuzz 2000 43900000 g_mem
-fuzz 2000 44000000 g_quiet
-fuzz 2000 44100000 g_sys
-fuzz 6000 44200000 order
-fuzz 6000 44300000 rare
+fuzz 27380 10000000 twice
+fuzz 27380 20000000 twice
+fuzz 24000 30000000 refused
+fuzz 3000 50000000 x_cond
+fuzz 3000 50100000 x_jump
+fuzz 3000 50200000 x_lane
+fuzz 3000 50300000 a_jump
+fuzz 3000 50400000 b_types
+fuzz 3000 50500000 c_multi
+fuzz 3000 50600000 c_small
+fuzz 3000 50700000 h_idx
+fuzz 3000 50800000 e_std
+fuzz 2000 50900000 gcase
+fuzz 2000 51000000 gev
+fuzz 4000 51100000 gjump
+fuzz 4000 51200000 glat
+fuzz 2000 51300000 gmix
+fuzz 2000 51400000 garr
+fuzz 2000 51500000 gblk
+fuzz 2000 51600000 gclk
+fuzz 2000 51700000 gcom
+fuzz 2000 51800000 gloop
+fuzz 2000 51900000 gpart
+fuzz 2000 52000000 g_beh
+fuzz 2000 52100000 g_ev
+fuzz 2000 52200000 g_mem
+fuzz 2000 52300000 g_quiet
+fuzz 2000 52400000 g_smp
+fuzz 2000 52500000 g_sys
+fuzz 2000 52600000 n_arr
+fuzz 2000 52700000 n_arr2
+fuzz 2000 52800000 n_clk
+fuzz 2000 52900000 n_cpu
+fuzz 2000 53000000 n_half
+fuzz 2000 53100000 n_init
+fuzz 2000 53200000 n_tab
+fuzz 2000 53300000 n_wide
+fuzz 6000 53400000 order
+fuzz 6000 53500000 rare
 plain on
-fuzz 2000 44400000 gcase
-fuzz 2000 44500000 g_beh
-fuzz 2000 44600000 g_smp
-mutants 400 44700000
-graph 3000 44800000
-fuzz all 44900000 moments
-fuzz 12000 45000000 rare
-fuzz 2000 45100000 init
-fuzz 2000 45200000 zero
-fuzz 18000 45300000
-fuzz 6000 45400000 order
-fuzz 10000 45500000 chain
-fuzz 8000 45600000 corners
+mutants 400 53600000
+graph 3000 53700000
+fuzz all 53800000 moments
+fuzz 2000 53900000 init
+fuzz 2000 54000000 zero
+fuzz 18000 54100000
+fuzz 10000 54200000 chain
+fuzz 8000 54300000 corners
 sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223

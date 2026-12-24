@@ -75,7 +75,10 @@ class Runner:
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
+        self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
+        self.turned, self.turning = set(), set()   # variables read, and written with <=, inside a loop that Verilator leaves as a loop
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
+        self.partly, self.pieces = set(), set()   # partly: those that combinational logic has read as a whole when it had written only some of their bits; pieces: the nodes read only for a constant part of them
         self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
         self.logic = False    # it runs a combinational process
@@ -278,8 +281,10 @@ class Runner:
         var = self.variable(n); name, v = self.tree.variables.get(var, (n["name"], {})); s = self.shape(var)
         if s.dims: raise Stop(f"{place(n)}: whole array {name} used as a value")
         if v.get("valuep") and v.get("isParam"): raise Stop(f"{place(n)}: parameter {name} that is not a constant")
+        if getattr(self, "loops", None): self.turned.add(var)
         if var not in st.now: self.reads.add(var)
-        elif any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var])): self.halfway.add(var)
+        elif var not in self.halfway and any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var], self.clean.setdefault(var, set()))): self.halfway.add(var)
+        if self.logic and var in self.halfway and id(n) not in self.pieces: self.partly.add(var)
         return self.value(st, var)
 
     def array(self, n, st):
@@ -304,6 +309,7 @@ class Runner:
         return i
 
     def select(self, n, st):
+        if n["lsbp"][0]["type"] == "CONST": self.pieces.add(id(n["fromp"][0]))
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
         low = self.expr(n["lsbp"][0], st)
         if g.value(low) is not None: return g.extract(a, g.value(low), w)
@@ -452,7 +458,7 @@ class Runner:
             path = ends[0].path
             for e in ends[1:]: path = self.g.either(path, e.path)
         out = ends[-1]
-        for e in reversed(ends[:-1]): out = self.merge(e.path, e, out, path)
+        for k in reversed(range(len(ends) - 1)): e = ends[k]; out = self.merge(e.path, e, out, self.g.either(e.path, out.path) if k else path)   # what is joined so far is worth only on its own paths
         out.path = path
         return out
 
@@ -470,8 +476,14 @@ class Runner:
             for v in {**x, **y}:
                 p, q = x.get(v, NOTHING), y.get(v, NOTHING); k = 0
                 while k < min(len(p), len(q)) and p[k] is q[k]: k += 1
-                z[v] = self.joined(c, v, p[:k], (p[k:], a.path), (q[k:], b.path), path) or (p + q[k:] if k < len(q) else p)   # the paths exclude each other, so the order between the two tails does not matter
+                z[v] = self.joined(c, v, p[:k], (p[k:], a.path), (q[k:], b.path), path) or self.queued(p, q, k, b.path)
         return s
+
+    def queued(self, p, q, k, path):
+        """log p and then what q has after its first k writes, that p has too. The two exclude each other, so the order between them does not matter; but a write that was made before
+        the paths parted may be in both without being among those k, because p has others before it: here it is made again, only for the path of q"""
+        both = {id(x) for x in p[k:]}
+        return p + Log(Write(self.g.both(x.cond, path), x.address, x.low, x.data) if id(x) in both else x for x in q[k:]) if k < len(q) else p
 
     def joined(self, c, v, log, one, other, path):
         """`log` and then what two paths write, when both only write whole elements at constant positions: the elements that both have written become one write, that surely happens"""
@@ -484,7 +496,7 @@ class Runner:
                 last[a] = x
             found.append(last)
         x, y = found
-        return Log([*log, *(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data)) if a in y else x[a] for a in x), *(y[a] for a in y if a not in x)]) if x.keys() & y.keys() else None
+        return Log([*log, *(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data)) if a in y else Write(one[1], x[a].address, 0, x[a].data) for a in x), *(Write(other[1], y[a].address, 0, y[a].data) for a in y if a not in x)]) if x.keys() & y.keys() else None
 
     def note(self, var, low, w, later): self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
 
@@ -505,6 +517,7 @@ class Runner:
             if low < s.width: self.note(var, *((low, min(w, s.width - low)) if known else (0, s.width)), later)
             (st.later if later else st.now)[var] = new
             if not later: st.bound |= {var}
+            elif getattr(self, "loops", None): self.turning.add(var)
         elif t == "ARRAYSEL":
             var, address = self.array(n, st); s = self.shape(var); v = g.value(address)
             if v is not None and v >= s.words(): return
