@@ -909,7 +909,7 @@ esterni (`docs/rtl-fpga/g1-g2/PIANO-direttive.md`, `gstack/73-...`):
 - Prima di scrivere il file, `genera.py` passa chip e guscio nel preprocessore in molti contesti (ogni nome definito prima o con
   `-D`, tutti, coppie, header già letti, macro cambiate dopo, un altro `timescale`): il guscio si ferma, o testo, direttive e
   macro finali sono uguali. Un errore del lettore ferma `genera.py`: `prova_lettore.py` legge male apposta, uno alla volta,
-  ogni pezzo trovato in 25 chip di prova, e nessun errore deve passare con un guscio che può sbagliare.
+  ogni pezzo trovato in 24 chip di prova, e nessun errore deve passare con un guscio che può sbagliare.
 - `prova_casi.sh` con `cases/round35/`: 53 casi dei revisori del giro 35 e del piano (chip e guscio con lo stesso banco, le
   stesse opzioni e lo stesso file prima). In `prova_vecchio.sh` otto casi che prima fermavano il guscio ora danno le righe del
   chip (`macro_banco` con `LUNGO`, `state_after_chip_before`, `define_value_at_end_def`, `define_after_chip_before`,
