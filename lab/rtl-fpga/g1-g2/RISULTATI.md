@@ -1072,7 +1072,7 @@ Un revisore nuovo sulle correzioni del giro 42: **pulito** (0 CRITICO, 0 ALTO), 
 **Cambio di metodo:** tre giri di fila sullo stesso punto rarissimo, quindi il guscio non insegue più quello stato. Se il chip ha un commento `timing_off` **e** un suo package ha ritardi o attese, `genera.py` si ferma e lo dice
 (casi `timing_*` in `cases/round41/`); senza ritardi nel package va come prima (`timing_off_no_waits`).
 
-**Limite** (solo con `-Wall`, mai un valore): un `lint_off` scritto in un header vale, per il package copiato dopo, anche se l'header è finito; e un `lint_save` aperto in un file e chiuso in un altro non si segue.
+**Limite** (mai un valore, solo avvisi in più o in meno, che fermano la costruzione se il banco non usa `-Wno-fatal`): un `lint_off` o `lint_on` scritto in un header vale, per il package copiato dopo, anche se l'header è finito; e un `lint_save` aperto in un file e chiuso in un altro non si segue.
 
 ### Giro 44 (24/12)
 
@@ -1344,8 +1344,14 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 44 | (solo il revisore qui a destra, con la lista di gstack: 25 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO (`.../88-revisore-giro44.md`) | MEDIO corretti, BASSO scritto come limite (sezione "Giro 44"). |
 | 45 | (solo il revisore qui a destra, con la lista di gstack: 5 righe e le prove spostate) | PULITO: nessun rilievo di nessun voto (`.../89-revisore-giro45.md`) | Niente da correggere. |
 | 46 | (solo il revisore qui a destra, con la lista di gstack: solo prove cambiate) | PULITO: nessun rilievo di nessun voto (`.../90-revisore-giro46.md`) | Niente da correggere. |
+| 47 | PULITO: nessun rilievo di nessun voto (`.../91-review-giro47.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`.../92-revisore-esterno-giro47.md`) | Giro di chiusura, completo, su tutto quello cambiato dal giro 41. Il BASSO c'era già: scritto come limite (sezione "Giro 43"). **G1-G2 chiuso.** |
 
 ## Rifatto da zero
+
+**Chiusura (24/12, codice del commit `6d943c67`, giro 47; MISURATO).** Tutte le 11 prove passano. Sul container: `nomi` 323 s, `nomi-rotto` 330 s, `largo` 59 s, `largo-piu` 90 s, `segno` 30 s, `x` 57 s, `lettore` 176 s, `casi`
+315 s, `vecchio` 604 s; `pico` su GitHub Actions 12 minuti; `scope` 31 semi (4500:4530), nessun valore diverso. `vecchio` aveva una sola attesa che non tornava (una frase del resoconto che non c'è più): corretta quella riga e riprovata da sola, non l'intera corsa.
+Prova a caso `fuzz_env.py`, semi 13200:13249: 200 casi, 24 uguali, 87 fermate con il loro messaggio, 89 scartati (il chip non gira), 0 sbagliati. I semi 13250:13699 e gli altri di `fuzz_scope.py` girano su GitHub Actions
+(corsa 51668821484).
 
 `bash rifai_g12.sh CARTELLA_NUOVA` rifà tutte le prove (nomi, nomi con la versione rotta, chip di prova, altre prove
 sul chip di prova, segno e nomi, X e Z, porte come sono scritte nel sorgente con le scritture da fuori e le uscite

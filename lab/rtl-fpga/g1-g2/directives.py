@@ -755,7 +755,7 @@ class Skeleton:
 
     def lint_off(self, x):
         """The comments that switch off, where a piece begins, the warnings the chip's comments have switched off there (each
-        file starts again). Only for -Wall: a header that switches one off keeps it off here after its end."""
+        file starts again). Only warnings, never a value: what a header switches off or on counts here after its end too."""
         off, saved = set(), []
         for m in re.finditer(rf'{STRING}|/\*verilator\s+lint_(off|on|save|restore)\b([^*]*)\*/', self.text[self.file_start:self.at[x.id]], re.S):
             names = set(re.findall(r'\w+', m.group(2) or ''))
