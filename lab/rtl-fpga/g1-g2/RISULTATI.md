@@ -37,7 +37,9 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   lasciate ai file dopo, `undef` in fondo a un chip di due file, `__LINE__`, macro di Verilator), più 12 nel giro 28 (18 casi)
   (dichiarazioni fuori dai moduli, `ifdef` su una macro con argomenti, `define nel corpo di una macro, macro di
   Verilator tolte con `-U` e `--no-timing`, direttiva dopo `endmodule`, macro lasciate al banco dopo, modulo con lo
-  stesso nome), e la prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente")
+  stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
+  chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
+  prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente")
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -483,6 +485,61 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   `chip/guard_bench_value/`, provato da solo e da `rifai_g12.sh`). PicoRV32: esito 0, stesso `.fnxm` 924658ef...,
   le stesse 15 macro controllate e le stesse 4 controllate con la sentinella; `prova_pico.sh` 17m48s a macchina piena
   (MISURATO).
+  **Giro 30** (gstack NON PULITO con un ALTO e un MEDIO, esterno NON PULITO con un ALTO e un MEDIO), tipi nuovi:
+  (1) ALTO gstack: il package del chip copiato dopo il modulo del guscio prendeva il `timescale` del guscio e non il
+  suo (package a 1us/1ns con un task `#3`: chip `at 3030000`, guscio `at 33000`); in più Verilator prende l'unità di
+  tempo di tutta la simulazione dal primo elemento (MISURATO). Ora gli altri moduli, interfacce e package del chip
+  stanno dalla stessa parte del modulo in cima (prima o dopo il modulo del guscio), nell'ordine del chip e ognuno dopo
+  le direttive che lo precedono nel chip (`chip/package_timescale/`, "at 3030000" con tutti e due; le sonde del tempo
+  confrontano il risultato); (2) MEDIO gstack: una direttiva dopo `endmodule : nome` o dopo un commento
+  `/*verilator ...*/` sulla stessa riga non si ripeteva dopo il guscio (chip `y 1`, guscio `y 0`): ora ogni direttiva
+  fuori da una stringa conta, con i suoi argomenti (`chip/end_label_directive.v`, `chip/comment_directive.v`, "y 1"
+  con tutti e due); (3) ALTO esterno: un `bind` del banco collegato a un segnale interno del chip (`.cnt(cnt)`, anche
+  con `.*` e con un `checker`) trovava nel guscio un filo implicito a 0, senza avvisi (chip `cnt 1 2 3 4`, guscio
+  `cnt 0`), e la frase "un banco che legge segnali interni non si costruisce" era falsa per `bind`. Ora il modulo del
+  guscio ha un'istanza (di un modulo vuoto `FNX_GUSCIO_FERMO_inner_name_N_of_the_chip_used_by_the_bench`) con il nome
+  di ogni segnale, `localparam` e istanza del chip in cima, e ogni segnaposto le ha con i nomi del suo modulo, porte
+  comprese (letti dall'albero di Verilator): un `bind` collegato o una lettura gerarchica non si costruiscono
+  (MISURATO: "Found definition of 'cnt' as a CELL but expected a variable"; `chip/bind_inner.v`, `chip/bind_sub.v`,
+  `chip/hierarchy.v` con `dut.u_m.t`). Un `bind` senza collegamenti in un sotto-modulo (`bind inc8 mon u();`, con
+  `%m`) metteva un'istanza in `fnx_dup_N` e non nell'istanza vera (percorso diverso): ora il guscio copia l'albero
+  delle istanze del chip, con gli stessi nomi, i blocchi `generate` (anche quelli senza nome, `genblk2`), i cicli
+  (`g[0]`, `g[1]`) e gli array di istanze, e ogni istanza è un segnaposto: lo stesso numero di istanze legate, con gli
+  stessi percorsi e nello stesso ordine (`chip/hierarchy.v`, `chip/bind_sub.v`, righe uguali). Quando due versioni
+  elaborate dello stesso modulo hanno istanze diverse (parametri che le cambiano) o un nome che la copia non sa
+  scrivere, il guscio resta come prima (`fnx_dup_N`, un'istanza per segnaposto): lì un `bind` senza collegamenti in
+  un sotto-modulo resta un limite. Soluzione: dare al segnaposto dei parametri per ogni cosa che cambia fra le
+  versioni (un blocco che c'è o no: `if (FNX_HAS_gx) begin : gx`; i limiti di un ciclo; il modulo di un'istanza in un
+  `if`/`else` con lo stesso nome di blocco) e passarli nella copia dell'albero, così il percorso non prende blocchi in
+  più; non fatta ora perché nessun chip provato ha versioni diverse. Un modulo del chip che il chip non usa non ha più
+  `fnx_dup_N` (nel chip un `bind` non ci mette niente): non serve il controllo, perché un modulo del banco con lo
+  stesso nome lo usa il banco anche con il chip, o si ferma sul segnaposto; (4) MEDIO esterno: un parametro del chip cambiato
+  dal banco (`#(.STEP(5))`, `#(5)`, `defparam`) passava con `-Wno-PINNOTFOUND` (chip `q 24`, guscio `q 8`): ora il
+  modulo del guscio ha i parametri del chip con lo stesso nome, ordine e valore (quello elaborato) e non si
+  costruisce se il banco ne cambia uno (`FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench`); con lo stesso
+  valore, o letto (`dut.STEP`), passa (`chip/top_parameter.v`). Un parametro di tipo del chip in cima, o un nome del
+  chip che comincia con `fnx_` o `FNX_`, ferma `genera.py`. Il revisore esterno ha detto anche, leggendo il codice e
+  senza prova, che `stop_run` di `fuzz_env.py` poteva contare un `$fatal` del banco: la classe chiede il messaggio
+  `guscio fz:` del guscio, che i banchi della prova non stampano mai (lasciato così, scritto). `fuzz_env.py` ha le
+  forme nuove (package con il suo `timescale` e un task con un ritardo, prima o dopo il modulo; direttiva dopo
+  un'etichetta o un commento; parametro del chip cambiato dal banco; segnale interno letto o collegato in un `bind`;
+  `bind` senza collegamenti nel chip e nel sotto-modulo). Risultati: sotto, "Prova a caso dell'ambiente".
+  Trovati da me con le prove, prima di finire: PicoRV32 si fermava con un errore interno, perché un `else if` di un
+  `generate` è nell'albero di Verilator un blocco senza nome e senza scope suo (il suo `genblk1` è del modulo): ora
+  la copia lo salta (`chip/generate_else_if.v`, stessi percorsi); `prova_vecchio.sh` si fermava due volte: su
+  `chip/parole.v`, che ha un segnale `logic` (parola riservata in SystemVerilog, il chip è Verilog-2001 con
+  `begin_keywords`), ora scritto con l'escape (`\logic `), e su `chip/eredita/`, perché il segnaposto del sotto-modulo
+  messo prima del modulo del guscio non aveva il suo `timeunit 1ns` e Verilator prende l'unità di tutta la simulazione
+  dal primo elemento (sonda "timescale prima": chip `timeunit(-9)`, guscio `timeunit(0)`; le sonde l'hanno fermato,
+  non è passato): ora il segnaposto ha il `timeunit`/`timeprecision` del modulo del chip. PicoRV32 (`prova_pico.sh`): esito 0, stesso `.fnxm`
+  924658ef..., stesse impronte dei banchi di G0 (`tutto 05a0b1b32028b015`) e UVM senza errori, 30m01s a macchina piena
+  (MISURATO); il guscio rifatto dopo con il `genera.py` finale è uguale a quello provato, a parte un percorso relativo
+  in un commento e il percorso del `.fnxm` (MISURATO, `diff`). I 33 casi dei revisori dei giri 29-30 rifatti con il
+  `genera.py` finale: come attesi (righe uguali o fermata). **`prova_vecchio.sh` NON finita:** l'ultima corsa, con il
+  `genera.py` finale, ha generato i gusci di tutti i chip (anche gli 8 nuovi del giro 30) e si è fermata a metà dei
+  casi (`undef_body_line_before`, giro 29) perché la macchina è stata spenta: i controlli finali non sono stati
+  valutati. **Il giro 30 non è chiuso:** manca `prova_vecchio.sh` intera, poi il giro 31 (gstack e revisore esterno
+  nuovi). Vedi `docs/rtl-fpga/g1-g2/CONSEGNA-giro30.md`.
   Un `ifdef` su un nome che non si può definire (`` `verilog ``, una direttiva) non
   conta. I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende), cercati
   come li cerca Verilator (prima le cartelle `-I`); contano anche gli `ifdef` scritti dentro il corpo di un `define`
@@ -534,8 +591,10 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   sempre con un messaggio che dava la colpa al banco; ora `chip/verilator_timing.v` "q 42" con tutti e due; un banco
   con `--no-timing` ferma il guscio con il nome della macro). Le sonde vedono quello che Verilator fa con i file del chip in questo
   ordine; un banco che dà i file in un altro ordine non è provato (aperto, revisore esterno del giro 23). Un banco
-  che legge segnali interni del chip (`dut.u_core.pc`, `uvm_hdl_read`) non si costruisce con il guscio, che non li ha:
-  fermata, non valori diversi (revisore esterno del giro 22, aperto). Se un `include` non si trova da qui (anche in un ramo che non si
+  che legge segnali interni del chip (`dut.u_core.pc`) o li collega in un `bind` non si costruisce con il guscio (dal
+  giro 30 il guscio ha un'istanza con ogni nome interno: prima un `bind` collegato trovava un filo implicito a 0,
+  revisore esterno del giro 30, ALTO): fermata, non valori diversi. `uvm_hdl_read` su un percorso del chip legge per
+  nome mentre gira, e nel guscio non trova il segnale (errore mentre gira; non provato con UVM, aperto). Se un `include` non si trova da qui (anche in un ramo che non si
   prende), o se Verilator legge un file che qui non si è letto, dal giro 25 `genera.py` si ferma ("macro del chip:
   `include ... non trovato ... forma non provata"): nei giri 20-24 in quel caso si controllavano tutte le macro provate,
   ma senza i controlli sui parametri delle macro e sulle guardie, e due revisori del giro 25 (MEDIO) hanno mostrato chip
@@ -622,7 +681,18 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   del guscio due variabili in più (`fnx_last_edge`, `fnx_edge_seen`) e un `$fatal` nuovo quando arrivano due fronti
   del clock nello stesso istante; `genera.py` si ferma anche su una dichiarazione scritta sulla stessa riga di una
   direttiva e su un `ifdef su una chiamata di macro attraverso un'altra macro; `endmodule : nome` e i nomi con escape
-  passano. Le
+  passano. Dal giro 30: il modulo del guscio ha i parametri del chip in cima (`module TOP #(parameter STEP = 8'h1)`,
+  con il valore elaborato scritto come costante senza tipo, `8'h1`, `32'sh8`) e per ognuno un blocco `if` con il nome
+  `fnx_stop_param_P`; dentro il modulo un'istanza con il nome di ogni segnale, `localparam` e istanza del chip (moduli
+  vuoti `FNX_GUSCIO_FERMO_inner_name_N_of_the_chip_used_by_the_bench`, scritti in fondo al file) e la copia
+  dell'albero delle istanze del chip (istanze dei segnaposto con i nomi del chip, blocchi `generate` con il nome del
+  chip, anche `genblkN`, cicli con `genvar fnx_gvN`, array di istanze); `fnx_dup_N` resta solo per i moduli che il
+  chip non usa o quando la copia non si può fare, e il controllo del segno legge il segnaposto dal suo percorso
+  (`u_m.u_l.FNX_GUSCIO_FERMO_...`); i segnaposto prima del modulo in cima stanno prima del modulo del guscio, con le
+  direttive del chip fra uno e l'altro, e ogni segnaposto è fra `lint_save` e `lint_restore`; `genera.py` si ferma su
+  un parametro di tipo del chip in cima, su un parametro con un valore che non sa scrivere (non intero e non reale) e
+  su un nome del chip che comincia con `fnx_` o `FNX_`; un banco che cambia un parametro del chip o collega in un
+  `bind` un nome interno non si costruisce più (prima passava). Le
   porte, i comandi di prima e gli altri file generati non cambiano: PicoRV32 ha lo stesso `.fnxm`. Chip prima
   accettati che ora vanno diversamente: `chip/attributo_include/` passa (sopra); un header tutto dentro `ifndef X` con
   `define X` con un valore ora ha X fra le macro controllate (il guscio si ferma se il banco la cambia). Un chip con
@@ -784,6 +854,28 @@ dopo, con il `genera.py` che si mette nel repository.
 | **sbagliato** | **0** | |
 | **sbagliato in costruzione** | **0** | |
 
+Giro 30, con le forme nuove del giro 30 (package con il suo `timescale` e un task con un ritardo, direttiva dopo
+un'etichetta o un commento, parametro cambiato dal banco, segnale interno letto o collegato in un `bind`, `bind` senza
+collegamenti) e le correzioni del giro 30: semi 400:499, 400 casi, 1h03m (MISURATO dai tempi dei file, 05:34-06:37 UTC, con
+PicoRV32 e `prova_vecchio.sh` che giravano insieme), riassunto in `risultati/fuzz-env-s400-499.txt`. La corsa ha
+contato 9 "sbagliati in costruzione": tutti erano fermate giuste del guscio (un `bind` o una lettura `dut.fz_cnt` che
+trova l'istanza con il nome interno: "Found definition of 'fz_cnt' as a CELL"), che la regola della prova non
+conosceva; la regola ora le conosce e guarda solo le righe `%Error` (una riga di avviso `TIMESCALEMOD` nomina anche i
+moduli del guscio), e il riassunto è riclassificato con la regola nuova sui file di ogni caso (nessun caso resta
+"sbagliato in costruzione"). Durante la corsa `genera.py` è cambiato tre volte (blocchi `generate` senza scope,
+moduli non usati senza `fnx_dup_N`, nomi che sono parole riservate): nessuno dei chip della prova ha quelle forme, e
+per mostrarlo ogni guscio della corsa è rifatto con il `genera.py` finale e confrontato (`regen_check.sh` in `/home/claude/agw/g30`, fuori dal repository): 51 gusci su 51 uguali (i semi in cui `genera.py` ha fatto un guscio) byte per byte, a parte il percorso del `.fnxm` (MISURATO).
+
+| Esito | Casi | Cosa vuol dire |
+| --- | --- | --- |
+| uguale | 69 | il guscio dà tutte le righe del chip (fra questi 13 con un `bind` senza collegamenti nel chip, 16 con un `bind` collegato a una porta, 3 con lo stesso valore del parametro, 3 con il task del package con il suo `timescale`) |
+| fermato dal guscio | 110 | 74 macro dell'`ifdef` cambiata dal banco, 7 macro cambiata da `+define+`, 15 `bind` o lettura gerarchica di un nome interno, 8 parametro cambiato dal banco, 5 + 1 modulo `fz_sub` anche nel banco (5 con "Parameter not found: FNX_GUSCIO_PLACEHOLDER" sull'istanza della copia dell'albero) |
+| fermato mentre gira | 4 | due fronti del clock nello stesso istante |
+| fermato da `genera.py` | 89 | 21 `ifdef su un nome fatto da una chiamata di macro, 18 dichiarazioni fuori dai moduli, 16 il chip da solo non passa il convertitore, 15 header che include sé stesso, 10 macro finali diverse, 4 stato del tempo diverso misurato dalle sonde (una forma che il guscio non sa rifare: fermata), 4 due righe di `--dump-defines` con lo stesso nome, 1 Verilator `-E` |
+| scartato | 128 | il chip stesso non compila con quel banco |
+| **sbagliato** | **0** | |
+| **sbagliato in costruzione** | **0** | (9 prima della riclassificazione, sopra) |
+
 Rifatto in un secondo modo: i conteggi della tabella sono quelli stampati da `fuzz_env.py` e quelli contati con
 `awk '{print $3}' summary.txt | sort | uniq -c` sul riassunto: uguali. Limite: la prova a caso trova i difetti che i
 suoi pezzi sanno scrivere (i nomi e le direttive in `fuzz_env.py`); un pezzo nuovo che un revisore trova si aggiunge
@@ -851,12 +943,16 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 27 | NON PULITO: 0 CRITICO, 1 ALTO, 3 MEDIO, 2 BASSO (`.../55-review-giro27.md`) | PULITO: 0 CRITICO, 0 ALTO, 4 MEDIO, 4 BASSO (`.../56-revisore-esterno-giro27.md`) | ALTO: la regola del giro 26 su `` `ifndef X `include "h" `endif `` prendeva la guardia di un altro header (chip `q 42`, guscio `q 41`; ora le guardie si misurano includendo l'header, `chip/guard_other_header/`). MEDI: tre nomi che contano solo insieme (`chip/three_names.v`); nome incollato (tutti e due, `chip/pasted_name.v`); guardia provata fuori con `` `ifdef \ `` a capo (`chip/guard_tested_next_line/`); `undef` in fondo al secondo file di un chip (`chip/undef_last_file/`); `+define+` con il valore finale del chip (`chip/redefined_at_end.v`); una macro del banco che cambia solo quello che il chip lascia dopo (`chip/state_after_chip.v`). BASSI: `__LINE__` in una macro (tutti e due, `chip/line_macro.v`); `protect` in un commento (`chip/protect_comment/`); due file che ridefiniscono una macro fermavano `genera.py` (`chip/two_files_redefine/`); `SV_COV_OK` con `+define+` (`chip/verilator_macro.v`); trovato da me: un `+define+` con un altro valore (`chip/define_value_at_end.v`); "rifatto da zero" con l'ultima corsa del giro 22 (corsa nuova sotto). Ancora lo stesso tipo (macro): la misura del giro 26 resta, e si allarga (sonda dopo il chip, guardie incluse, ripetizione, ultimo elenco di `--dump-defines`, valore sentinella) invece di aggiungere regole scritte a mano; due regole a mano sono tolte |
 | 28 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../57-review-giro28.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 4 MEDIO, 2 BASSO (`.../58-revisore-esterno-giro28.md`) | ALTO, tipo nuovo: dichiarazioni fuori dai moduli (`import` a livello di file, `localparam`), che Verilator divide con i file del banco (chip `q 45`, guscio `q 41`): ora `genera.py` si ferma (`chip/unit_import.sv`, `chip/unit_localparam.sv`). MEDI: elenco di `--dump-defines` tagliato male con una riga `define nel corpo di una macro (tutti e due), `ifdef su una macro con argomenti (ora si ferma), macro di Verilator tolte con `-U` e `--no-timing` (ora misurate così), macro del banco che fa definire al chip una macro per i file dopo (ora si confrontano testo e macro finali), modulo del banco con il nome di un modulo del chip (ora segnaposto nel guscio, che si ferma). BASSI: direttiva dopo `endmodule` sulla stessa riga, macro di Verilator usata come valore, macro lasciata e mai usata che fermava, "Rifatto da zero" non aggiornato (ora sì). Per la regola di Mirco (stesso tipo di problema in due giri) si cambia metodo: prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"). |
 | 29 | NON PULITO: 0 CRITICO, 1 ALTO, 4 MEDIO, 4 BASSO (`.../59-review-giro29.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 3 BASSO (`.../60-revisore-esterno-giro29.md`) | ALTO esterno: una macro che finisce con una riga vuota si mangiava la macro dopo (nato dal giro 28). ALTO gstack e MEDIO esterno: una dichiarazione sulla stessa riga di una direttiva sfuggiva all'arresto del giro 28. MEDI: righe del corpo di una macro lette male in `--dump-defines` (due casi), `ifdef su una chiamata di macro attraverso un'altra, package del chip senza i suoi nomi nel guscio, `endmodule : nome`. BASSI: nome con escape, banco che usa un tipo del package del chip, fronti doppi, conti e una frase di questo file. Porta `enum` scritta come limite, con la soluzione. Quarto cambio di metodo: l'elenco delle macro si legge esatto (corsa con un file vuoto in fondo e `ifdef per nome) invece che con regole; `fuzz_env.py` con le forme nuove ha trovato altri due difetti, corretti, poi 400 casi nuovi con 0 sbagliati. |
+| 30 | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 0 BASSO (`.../61-review-giro30.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 0 BASSO (`.../62-revisore-esterno-giro30.md`) | Tipi nuovi, non lo stesso dei giri 28-29. ALTO gstack: il package del chip copiato dopo il modulo del guscio prendeva il `timescale` del guscio (chip `at 3030000`, guscio `at 33000`): ora gli altri elementi del chip stanno dalla stessa parte del modulo in cima, nell'ordine del chip e con le sue direttive in mezzo (`chip/package_timescale/`). MEDIO gstack: direttiva dopo `endmodule : nome` o dopo un commento sulla stessa riga non ripetuta (chip `y 1`, guscio `y 0`; `chip/end_label_directive.v`, `chip/comment_directive.v`). ALTO esterno: `bind` del banco collegato a un segnale interno del chip, filo implicito a 0 nel guscio: ora un'istanza con ogni nome interno, e la copia dell'albero delle istanze del chip per i `bind` senza collegamenti (`chip/bind_inner.v`, `chip/bind_sub.v`, `chip/hierarchy.v`). MEDIO esterno: parametro del chip cambiato dal banco con `-Wno-PINNOTFOUND` (chip `q 24`, guscio `q 8`): ora i parametri sono nel guscio e un valore diverso non si costruisce (`chip/top_parameter.v`). Nota senza prova dell'esterno su `stop_run` (vedi sopra). Forme nuove in `fuzz_env.py` |
 
 ## Rifatto da zero
 
 `bash rifai_g12.sh CARTELLA_NUOVA` rifà tutte le prove (nomi, nomi con la versione rotta, chip di prova, altre prove
 sul chip di prova, segno e nomi, X e Z, porte come sono scritte nel sorgente con le scritture da fuori e le uscite
-scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 24/12 sul commit `4a890fbe` (correzioni del
+scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 24/12 sul commit `5d13fb85` (correzioni del
+giro 29, con i 13 chip del giro 29 in `prova_vecchio.sh`), in `/home/claude/agw/g30r1`: 8 passi su 8 come attesi,
+uscita 0, 7.077 s (225 + 240 + 90 + 166 + 80 + 84 + 4.512 + 1.680; MISURATO, con le correzioni e le prove del giro
+30 che giravano insieme, quindi più lenta). Il riassunto è in `risultati/risultato-rifai.txt`. Corsa del 24/12 sul commit `4a890fbe` (correzioni del
 giro 28, con i 12 chip del giro 28 in `prova_vecchio.sh`), in `/home/claude/agw/g29r1`: 8 passi su 8 come attesi,
 uscita 0, 5.858 s (222 + 226 + 73 + 120 + 75 + 73 + 4.103 + 966; MISURATO, con le revisioni del giro 29 che giravano
 insieme). Il riassunto è in `risultati/risultato-rifai.txt`. Corsa del 23-24/12 sul commit `4d5ed132` (correzioni del

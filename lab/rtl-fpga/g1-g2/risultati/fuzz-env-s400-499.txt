@@ -1,0 +1,400 @@
+s400 v0 same q 41 t 30
+s400 v1 same q 41 t 30
+s400 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s400 v3 same Time scale of tb is 1ps / 1ps
+s401 v0 discard build
+s401 v1 discard build
+s401 v2 discard build
+s401 v3 discard build
+s402 v0 discard build
+s402 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s402 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s402 v3 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s403 v0 discard build
+s403 v1 discard build
+s403 v2 discard build
+s403 v3 discard build
+s404 v0 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s404 v1 discard build
+s404 v2 discard build
+s404 v3 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s405 v0 discard build
+s405 v1 stop FNX_GUSCIO_FERMO_la_macro_A_ON_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s405 v2 same q 42 t 30
+s405 v3 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s406 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s406 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s406 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s406 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s407 v0 discard build
+s407 v1 discard build
+s407 v2 discard build
+s407 v3 discard build
+s408 v0 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s408 v1 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s408 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s408 v3 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s409 v0 genera_stop genera.py: stato del tempo diverso fra chip e guscio con le sonde (timescale prima): chip "timeunit(-9) timeprecision(-12) VL_PRINTTIMESCALE("fnx_sonda_libera",
+s409 v1 genera_stop genera.py: stato del tempo diverso fra chip e guscio con le sonde (timescale prima): chip "timeunit(-9) timeprecision(-12) VL_PRINTTIMESCALE("fnx_sonda_libera",
+s409 v2 genera_stop genera.py: stato del tempo diverso fra chip e guscio con le sonde (timescale prima): chip "timeunit(-9) timeprecision(-12) VL_PRINTTIMESCALE("fnx_sonda_libera",
+s409 v3 genera_stop genera.py: stato del tempo diverso fra chip e guscio con le sonde (timescale prima): chip "timeunit(-9) timeprecision(-12) VL_PRINTTIMESCALE("fnx_sonda_libera",
+s410 v0 discard build
+s410 v1 discard build
+s410 v2 discard build
+s410 v3 discard build
+s411 v0 discard build
+s411 v1 discard build
+s411 v2 same q 61 t 30
+s411 v3 same q 61 t 30
+s412 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s412 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s412 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s412 v3 discard build
+s413 v0 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s413 v1 discard build
+s413 v2 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s413 v3 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s414 v0 discard build
+s414 v1 discard build
+s414 v2 discard build
+s414 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s414/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s415 v0 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s415 v1 same q 41 t 30000
+s415 v2 stop FNX_GUSCIO_FERMO_macro_A_ON_overridden_by_a_command_line_define
+s415 v3 stop Found definition of 'fz_cnt' as a CELL but expected a variable
+s416 v0 discard build
+s416 v1 genera_stop genera.py: chip macros: two lines of --dump-defines start with `define H_VH and H_VH is defined: a macro body with that line (form not proven)
+s416 v2 genera_stop genera.py: chip macros: two lines of --dump-defines start with `define H_VH and H_VH is defined: a macro body with that line (form not proven)
+s416 v3 discard build
+s417 v0 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s417 v1 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s417 v2 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s417 v3 discard build
+s418 v0 discard build
+s418 v1 discard build
+s418 v2 discard build
+s418 v3 discard build
+s419 v0 same q 49 t 30
+s419 v1 same Time scale of tb is 1ps / 1ps
+s419 v2 stop_run guscio fz: two rising edges of clk in the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot (form not proven)
+s419 v3 discard build
+s420 v0 same q 41 t 30
+s420 v1 stop FNX_GUSCIO_FERMO_macro_B_overridden_by_a_command_line_define
+s420 v2 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s420 v3 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s421 v0 discard build
+s421 v1 discard build
+s421 v2 discard build
+s421 v3 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s422 v0 same q 41 t 30000
+s422 v1 same q 41 t 30
+s422 v2 same q 41 t 30
+s422 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s423 v0 discard build
+s423 v1 discard build
+s423 v2 discard build
+s423 v3 discard build
+s424 v0 discard build
+s424 v1 discard build
+s424 v2 discard build
+s424 v3 discard build
+s425 v0 discard build
+s425 v1 discard build
+s425 v2 discard build
+s425 v3 discard build
+s426 v0 same Time scale of tb is 1us / 1ps
+s426 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s426 v2 same q 41 t 30000
+s426 v3 same q 41 t 30
+s427 v0 same q 41 t 30
+s427 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s427 v2 stop FNX_GUSCIO_FERMO_la_macro_A_ON_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s427 v3 same q 41 t 30000
+s428 v0 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s428 v1 same q 72 t 30000
+s428 v2 same q 72 t 30000
+s428 v3 stop FNX_GUSCIO_PLACEHOLDER
+s429 v0 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s429 v1 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s429 v2 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s429 v3 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s430 v0 discard build
+s430 v1 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s430 v2 same q 51 t 30
+s430 v3 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s431 v0 same q 42 t 300000
+s431 v1 discard build
+s431 v2 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s431 v3 discard build
+s432 v0 discard build
+s432 v1 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: verilator è fallito (1):
+s432 v2 discard build
+s432 v3 discard build
+s433 v0 discard build
+s433 v1 discard build
+s433 v2 discard build
+s433 v3 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s434 v0 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s434 v1 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s434 v2 stop FNX_GUSCIO_FERMO_macro_B_overridden_by_a_command_line_define
+s434 v3 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s435 v0 stop Found definition of 'fz_cnt' as a CELL but expected a variable
+s435 v1 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s435 v2 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s435 v3 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s436 v0 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s436 v1 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s436 v2 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s436 v3 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define SV_COV_OK): il banco dopo vedrebbe macro diverse (forma non provata)
+s437 v0 same q 41 t 30000
+s437 v1 same q 41 t 30
+s437 v2 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s437 v3 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s438 v0 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s438/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s438 v1 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s438/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s438 v2 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s438/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s438 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s438/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s439 v0 stop FNX_GUSCIO_PLACEHOLDER
+s439 v1 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s439 v2 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s439 v3 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s440 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s440 v1 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s440 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s440 v3 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s441 v0 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s441 v1 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s441 v2 same monc tb.dut.u_monc 0
+s441 v3 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s442 v0 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s442 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s442 v2 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s442 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s443 v0 same q 61 t 30000
+s443 v1 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s443 v2 same q 61 t 30000
+s443 v3 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s444 v0 stop FNX_GUSCIO_PLACEHOLDER
+s444 v1 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s444 v2 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s444 v3 same q 51 t 30
+s445 v0 same q 61 t 30
+s445 v1 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s445 v2 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s445 v3 discard build
+s446 v0 discard build
+s446 v1 discard build
+s446 v2 discard build
+s446 v3 discard build
+s447 v0 discard build
+s447 v1 discard build
+s447 v2 discard build
+s447 v3 discard build
+s448 v0 discard build
+s448 v1 discard build
+s448 v2 discard build
+s448 v3 discard build
+s449 v0 same q 61 t 30
+s449 v1 same q 00 t 0
+s449 v2 discard build
+s449 v3 same q 61 t 30
+s450 v0 discard build
+s450 v1 discard build
+s450 v2 discard build
+s450 v3 discard build
+s451 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s451 v1 same q 00 t 0
+s451 v2 same q 51 t 30
+s451 v3 same q 51 t 30
+s452 v0 discard build
+s452 v1 discard build
+s452 v2 discard build
+s452 v3 discard build
+s453 v0 discard build
+s453 v1 discard build
+s453 v2 discard build
+s453 v3 discard build
+s454 v0 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s454 v1 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s454 v2 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s454 v3 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s455 v0 same q 61 t 30
+s455 v1 same Time scale of tb is 1ps / 1ps
+s455 v2 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s455 v3 same q 61 t 30
+s456 v0 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s456 v1 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s456 v2 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s456 v3 same q 41 t 30000
+s457 v0 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s457 v1 same Time scale of tb is 1ps / 1ps
+s457 v2 same q 61 t 30
+s457 v3 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s458 v0 same Time scale of tb is 10ns / 10ns
+s458 v1 stop FNX_GUSCIO_PLACEHOLDER
+s458 v2 discard build
+s458 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s459 v0 discard build
+s459 v1 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s459 v2 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s459 v3 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s460 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s460 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s460 v2 discard build
+s460 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s461 v0 discard build
+s461 v1 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s461 v2 same q 46 t 300000
+s461 v3 same Time scale of tb is 10ns / 1ps
+s462 v0 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s462 v1 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s462 v2 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s462 v3 discard build
+s463 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s463 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s463 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s463 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s464 v0 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s464 v1 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s464 v2 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s464 v3 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s465 v0 same Time scale of tb is 1ps / 1ps
+s465 v1 same q 61 t 30
+s465 v2 same q 61 t 30
+s465 v3 same q 61 t 30
+s466 v0 discard build
+s466 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s466 v2 stop FNX_GUSCIO_PLACEHOLDER
+s466 v3 same Time scale of tb is 1ps / 1ps
+s467 v0 discard build
+s467 v1 discard build
+s467 v2 genera_stop genera.py: Verilator -E (direttive del chip) si è fermato: %Error: /home/claude/agw/g30/fz7/s467/fz.v:5:1: Expecting define name. Found: DEFINE
+s467 v3 discard build
+s468 v0 discard build
+s468 v1 discard build
+s468 v2 discard build
+s468 v3 discard build
+s469 v0 stop_run guscio fz: two rising edges of clk in the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot (form not proven)
+s469 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s469 v2 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s469 v3 same q 41 t 30
+s470 v0 discard build
+s470 v1 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s470 v2 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s470 v3 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s471 v0 discard build
+s471 v1 discard build
+s471 v2 discard build
+s471 v3 discard build
+s472 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s472 v1 stop FNX_GUSCIO_FERMO_macro_H_VH_overridden_by_a_command_line_define
+s472 v2 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s472 v3 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s473 v0 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s473 v1 discard build
+s473 v2 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s473 v3 discard build
+s474 v0 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s474 v1 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s474 v2 discard build
+s474 v3 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s475 v0 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s475 v1 same Time scale of tb is 1ns / 1ps
+s475 v2 same Time scale of tb is 1ns / 1ps
+s475 v3 same q 41 t 30000
+s476 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s476 v1 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s476 v2 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s476 v3 same q 65 t 30
+s477 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s477 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s477 v2 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s477 v3 same q 41 t 30
+s478 v0 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s478 v1 stop FNX_GUSCIO_FERMO_la_macro_A_ON_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s478 v2 stop FNX_GUSCIO_FERMO_macro_TB_LONG_overridden_by_a_command_line_define
+s478 v3 stop FNX_GUSCIO_FERMO_la_macro_A_ON_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s479 v0 same q 63 t 30
+s479 v1 discard build
+s479 v2 same Time scale of tb is 1ps / 1ps
+s479 v3 same q 63 t 30
+s480 v0 discard build
+s480 v1 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s480 v2 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s480 v3 stop FNX_GUSCIO_FERMO_la_macro_A_ON_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s481 v0 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s481/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s481 v1 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s481/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s481 v2 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s481/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s481 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s481/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s482 v0 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s482 v1 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s482 v2 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s482 v3 genera_stop genera.py: un `ifdef con un nome che non si legge da qui (`ifdef `SEL2): forma non provata
+s483 v0 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s483 v1 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s483 v2 same Time scale of tb is 1ps / 1ps
+s483 v3 same q 62 t 30
+s484 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s484 v1 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s484 v2 same Time scale of tb is 1ps / 1ps
+s484 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s485 v0 discard build
+s485 v1 discard build
+s485 v2 discard build
+s485 v3 discard build
+s486 v0 same q 42 t 30
+s486 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s486 v2 stop FNX_GUSCIO_FERMO_parameter_P_changed_by_the_bench
+s486 v3 same q 42 t 30
+s487 v0 same monc tb.dut.u_monc 0
+s487 v1 stop FNX_GUSCIO_FERMO_la_macro_A_ON_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s487 v2 same q 61 t 30
+s487 v3 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s488 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s488 v1 same q 41 t 30
+s488 v2 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s488 v3 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s489 v0 discard build
+s489 v1 genera_stop genera.py: chip macros: two lines of --dump-defines start with `define VERILATOR and VERILATOR is defined: a macro body with that line (form not proven)
+s489 v2 discard build
+s489 v3 genera_stop genera.py: chip macros: two lines of --dump-defines start with `define VERILATOR and VERILATOR is defined: a macro body with that line (form not proven)
+s490 v0 discard build
+s490 v1 discard build
+s490 v2 discard build
+s490 v3 discard build
+s491 v0 stop_run guscio fz: two rising edges of clk in the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot (form not proven)
+s491 v1 same q 41 t 30
+s491 v2 same q 41 t 30
+s491 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s492 v0 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s492 v1 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s492 v2 stop FNX_GUSCIO_FERMO_la_macro_A_ON_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s492 v3 discard build
+s493 v0 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s493/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s493 v1 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s493/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s493 v2 discard build
+s493 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s493/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s494 v0 discard build
+s494 v1 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s494 v2 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s494 v3 discard build
+s495 v0 stop FNX_GUSCIO_FERMO_macro_A_ON_overridden_by_a_command_line_define
+s495 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s495 v2 same q 56 t 30000
+s495 v3 stop FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+s496 v0 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s496/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s496 v1 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s496/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s496 v2 discard build
+s496 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g30/fz7/s496/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s497 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s497 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s497 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s497 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s498 v0 discard build
+s498 v1 discard build
+s498 v2 discard build
+s498 v3 discard build
+s499 v0 stop Found definition of 'dut.fz_cnt' as a CELL but expected a variable
+s499 v1 stop_run guscio fz: two rising edges of clk in the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot (form not proven)
+s499 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s499 v3 discard build
