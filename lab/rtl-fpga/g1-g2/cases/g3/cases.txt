@@ -1,0 +1,29 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+g3_mix|mix|mix|mix.v|tb.sv|||same
+g3_mix_flat|mix|mix|mix.v|tb.sv|--public-flat-rw||same
+g3_mix_no_dfg|mix|mix|mix.v|tb.sv|-fno-dfg||same
+g3_edges_nba|edges|e|e.v|tb_nba.sv|||same
+g3_edges_blocking|edges|e|e.v|tb_blocking.sv|||same
+g3_edges_wait|edges|e|e.v|tb_wait.sv|||same
+g3_edges_wait_flat|edges|e|e.v|tb_wait.sv|--public-flat-rw||same
+g3_loop|loop|source stage|source.v stage.v|tb.sv|||same
+g3_loop_flat|loop|source stage|source.v stage.v|tb.sv|--public-flat-rw||same
+g3_types|types|t|t.sv|tb.sv|||same
+g3_clock_out|clock_out|div cnt|div.v cnt.v|tb.sv|||same
+g3_clock_out_flat|clock_out|div cnt|div.v cnt.v|tb.sv|--public-flat-rw||same
+g3_zero|at_zero|z|z.v|tb_z.sv|||same
+g3_zero_flat|at_zero|z|z.v|tb_z.sv|--public-flat-rw||same
+g3_zero_initial|at_zero|zi|zi.v|tb_zi.sv|||same
+g3_zero_initial_flat|at_zero|zi|zi.v|tb_zi.sv|--public-flat-rw||same
+g3_zero_always|at_zero|zc|zc.v|tb_zc.sv|||same
+g3_zero_always_flat|at_zero|zc|zc.v|tb_zc.sv|--public-flat-rw||same
+g3_force_logic|forced|f|f.v|tb_y.sv|||fatal output y written by the bench
+g3_force_logic_no_assert|forced|f|f.v|tb_y.sv|--no-assert||fatal output y written by the bench
+g3_force_register|forced|f|f.v|tb_q.sv|||fatal l'uscita q e' stata scritta da fuori
+g3_no_edge|no_clock_change|k|k.v|main.cpp|||same
+g3_memory_end|memory_end|m|m.v|tb.sv|||same
+g3_wall|no_clock_change|k|k.v|main.cpp|WALL||same
+g3_blocking|blocking|eq|eq.v|tb.sv|||genera scritta con '=' in un blocco con fronte
+g3_constant_behind|constant_behind|cb|cb.v|tb.sv|||same
+g3_constant_behind_no_timing|constant_behind|cb|cb.v|tb.sv|--no-timing||same
+g3_constant_behind_flat|constant_behind|cb|cb.v|tb.sv|--public-flat-rw||same
