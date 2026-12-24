@@ -97,6 +97,7 @@ module recv_ind (
   logic [5:0] n_busy;
   always_comb begin n_busy = '0; for (int i = 0; i < NID; i++) n_busy = n_busy + 6'(dut.busy[i]); end
   wire [BB:0] occ = dut.w - ak;                       // places given and not yet checked
+  logic [BB:0] bs [1:NID+1];                         // first place of every read of the queue (see below)
   for (genvar i = 0; i < NID; i++) begin : id
     wire b = dut.busy[i];
     wire ar = m_arvalid && m_arid == 5'(i);
@@ -110,15 +111,21 @@ module recv_ind (
         i_arr: assert (8'(arr) + 8'(in1) == (ar ? 8'd0 : 8'(got[i])) && 8'(dut.t_done[i]) + 8'(in2) + 8'(in3) + 8'(in4) == 8'(arr));
         i_where: assert (where[i] < 6'd32 ? 5'(where[i][4:0] - dut.qr[4:0]) < qn && qid(where[i][4:0]) == 5'(i) : where[i] == 6'd32 ? dut.q_v && dut.q_t == 5'(i) : where[i] == 6'd33 && dut.free_v && dut.free_t == 5'(i));
         i_fin: assert (where[i] != 6'd33 || (arr == len[i] && dut.t_done[i] == len[i]));
-        i_bk: assert (bk <= (BB+1)'((1 << BB) + 64) && bk >= (BB+1)'(len[i]) && (where[i] >= 6'd32 || bk <= occ - (BB+1)'(dut.q_v ? q_left : 7'd0)));
+        i_bk: assert (bk <= (BB+1)'((1 << BB) + 64) && bk >= (BB+1)'(len[i]));
+        if (where[i] < 6'd32) i_first: assert (bk <= dut.w - bs[1]);                 // not before the first read of the queue
+        if (where[i] == 6'd33) i_done: assert (base[i] + (BB+1)'(len[i]) == ak);
         if (arr != len[i]) i_bk2: assert (bk - (BB+1)'(arr) <= occ);
       end else i_none: assert (!in1 && !in2 && !in3 && !in4);
     end
+    for (genvar u = 0; u < i; u++) begin : pair        // the places of two reads do not overlap
+      wire [BB:0] bu = dut.w - base[u];
+      always_comb if (started && b && dut.busy[u]) i_pair: assert (bk >= bu + (BB+1)'(len[i]) || bu >= bk + (BB+1)'(len[u]));
+    end
   end
-  // the queue of the reads, in the order of the places: element 0 is the one being checked, 1-NID those of `qf`, M what ASK is about to ask for. bs: first place
+  // the queue of the reads, in the order of the places: element 0 is the one being checked, 1-NID those of `qf`, M what ASK is about to ask for
   typedef struct packed { logic v; logic [3:0] p; logic ep; logic [23:0] pos; logic [15:0] rest; } next_t;
   localparam int M = NID + 1;                    // at most NID reads are in the queue
-  logic [NID:0] live; next_t S [0:NID]; logic [6:0] sl [0:NID]; next_t N [0:M]; logic [BB:0] bs [1:M]; logic [8:0] cur_later [0:M];
+  logic [NID:0] live; next_t S [0:NID]; logic [6:0] sl [0:NID]; next_t N [0:M]; logic [8:0] cur_later [0:M];
   function automatic logic is_active(input logic [3:0] p); is_active = p < 4'd9 && active[p]; endfunction
   assign live[0] = dut.q_v, sl[0] = q_left;
   assign S[0] = {1'b1, dut.q_p, dut.q_ep, dut.t_pos[dut.q_t] + 24'(dut.q_i), dut.q_rest};
@@ -134,9 +141,6 @@ module recv_ind (
     always_comb if (started && live[s]) begin
       i_qid: assert (qid(a) < 5'(NID) && dut.busy[qid(a)] && where[qid(a)] == {1'b0, a} && sl[s] == len[qid(a)] && dut.t_p[qid(a)] == S[s].p);
       i_base: assert (bs[s] + (BB+1)'(sl[s]) == bs[s+1] && sl[s] != 0 && sl[s] <= 7'd64);
-    end
-    for (genvar u = 1; u < s; u++) begin : ord         // the places of a read come after those of every read before it
-      always_comb if (started && live[s]) i_ord: assert ((BB+1)'(dut.w - bs[s]) < (BB+1)'(dut.w - bs[u]));
     end
   end
   function automatic logic stale(input next_t n); stale = n.ep != dut.ep_now[n.p]; endfunction

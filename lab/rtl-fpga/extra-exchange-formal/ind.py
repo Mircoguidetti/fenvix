@@ -72,7 +72,7 @@ def prove(a):
 def prove_with(a):
     """One property. The solver starts without the hypotheses; when it finds a counterexample, those that the counterexample breaks are added, and so on.
     "No counterexample" with some of the hypotheses is also true with all of them; a counterexample which breaks none is a real one (of the step)."""
-    smt2, top, k, solver, limit, name, ids, show, everything, inner, uses = a
+    smt2, top, k, solver, limit, name, ids, show, everything, inner, uses, near = a
     t = time.time()
     text, r, n, smt = "", "error", 0, None
     try:
@@ -80,6 +80,8 @@ def prove_with(a):
         smt.write("(assert (or false " + " ".join(f"(not (|{top}_a {i}| s{k}))" for i in ids) + "))")
         left = [f"(|{top}_a {i}| s{s})" for s in range(k) for i in everything]
         left += [f"(|{top}_a {i}| s{k})" for i in (inner if name.split(".")[-1].startswith("a_") else uses)]
+        for x in [f"(|{top}_a {i}| s{s})" for s in range(k) for i in near[0]] + [f"(|{top}_a {i}| s{k})" for i in near[1]]:
+            left.remove(x); smt.write(f"(assert {x})")
         while True:
             r = smt.check_sat(["sat", "unsat", "unknown", "timeout"]) if time.time() - t < limit else "timeout"
             if r != "sat":
@@ -150,6 +152,9 @@ def main():
     used = lambda g: [n for u in uses.get(bare(g), []) for h, v in groups.items() if bare(h) == u for n in v]
     for g in [g for g in wanted if g in known]:
         lines.append(f"{g}\tproved\t{known[g]}")
+    # `near` of the job: for this property, the hypotheses which are surely needed: given to the solver from the beginning ({name: (in the state before, in the same state)})
+    ids_of = lambda names: [n for u in names for h, v in groups.items() if bare(h) == u for n in v]
+    near = lambda g: tuple(ids_of(x) for x in job.get("near", {}).get(bare(g), ((), ())))
     copies = {}
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
         copies.setdefault(bare(m[2]), {}).setdefault(m[2], []).append(int(m[1]))
@@ -160,7 +165,7 @@ def main():
         todo = [(g, i, first) for g, i in wanted.items() if g not in known]
         while todo:
             again = []
-            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g)) for g, i, t in todo]):
+            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g)) for g, i, t in todo]):
                 if res not in ("proved", "NOT INDUCTIVE") and dict((g, t) for g, i, t in todo)[name] < last:
                     again += [(c, i, last) for c, i in (copies[name].items() if len(copies.get(name, {})) > 1 else [(name, wanted[name])]) if c not in known]
                     lines += [f"{c}\tproved\t{known[c]}" for c in copies.get(name, {}) if c in known]

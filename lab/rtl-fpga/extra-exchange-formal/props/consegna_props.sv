@@ -14,7 +14,8 @@ module consegna_props #(
   logic [N-1:0] cw_v; logic [11:0] cw_a [N]; logic [15:0] cw_d [N]; logic pronto_v, pronto_stato, ferm_v, ferm_k0, ferma, e_arrivo, cr_v; logic [LB-1:0] pronto_l; logic [15:0] ferm_w, cr_lotto; logic [7:0] cr_a;
   fnx4_consegna #(.N(N), .CN(CN), .DT(DT), .NLOT(NLOT), .NCON(NCON), .NRIGHE(NRIGHE)) dut (.*, .tc_we(1'b0), .tc_wa('0), .tc_wd('0), .da_we(1'b0), .da_wa('0), .da_wd('0));
   logic started = 1'b0; logic [2:0] q_q; logic [RB-1:0] ws_q; logic wi_q, wn_q; logic [LB-1:0] wl_q;
-  always_ff @(posedge clk) begin started <= 1'b1; q_q <= q_max; ws_q <= ws; wi_q <= wi; wn_q <= wn; wl_q <= wl; end
+  logic [1:0] rc = 2'd0;            // the reset lasts 3 cycles: with 1 or 2 a word can still be written just after it (e2_cv, e3_cv have no reset)
+  always_ff @(posedge clk) begin rc <= rc + 2'(rc != 2'd3); started <= rc >= 2'd2; q_q <= q_max; ws_q <= ws; wi_q <= wi; wn_q <= wn; wl_q <= wl; end
 
   // ---------------------------------------------------------------- tables
   logic [NLOT-1:0][1:0] tipo; logic [NLOT-1:0][15:0] base, passi; logic [NLOT-1:0][9:0] rows; logic [NLOT-1:0][15:0] primo;

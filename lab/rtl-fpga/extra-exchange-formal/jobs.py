@@ -67,7 +67,9 @@ job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla")
 
 RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove",
             uses={"i_hd2": ["i_pc0"], "i_hd3": ["i_pc0", "pl.i_cf1", "i_hd2"], "i_ld": ["i_hd1", "i_hd2", "i_hd3"], "i_hc2": ["i_hp1", "i_hp2"],
-                  "id.i_bk2": ["id.i_bk", "id.i_where", "id.i_arr", "id.i_fin", "id.i_len", "i_q", "i_ak"]})
+                  "id.i_bk": ["id.i_first", "id.i_done", "id.i_where", "id.i_len", "i_q", "i_ak"],
+                  "id.i_bk2": ["id.i_first", "id.i_done", "id.i_where", "id.i_arr", "id.i_fin", "id.i_len", "i_q", "i_ak"],
+                  "tr.far.i_far": ["id.pair.i_pair", "tr.i_q1"]})
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **RIND, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
