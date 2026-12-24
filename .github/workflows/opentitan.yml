@@ -1,0 +1,29 @@
+# Compiles two test programs of OpenTitan for its Verilator bench, with the tools of OpenTitan (docs/rtl-fpga/opentitan/PIANO.md, O1a).
+# Done here because the network of the working container does not reach the Bazel servers. Starts when run.txt changes.
+# Only the memory images, their ELF files and disassembly are uploaded (OpenTitan, Apache-2.0): none of them enters this repository.
+name: opentitan
+on:
+  push:
+    branches: [claude/agenti, claude/project-thread-trfq2o]
+    paths: [lab/rtl-fpga/opentitan/run.txt]
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: packages and disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q build-essential git libelf-dev libftdi1-dev libncursesw5 libpcsclite-dev libssl-dev libudev-dev libusb-1.0-0-dev lld pkgconf python3 python3-pip python3-venv srecord xz-utils zlib1g-dev
+          df -h / | tail -1; nproc; free -g | sed -n 2p
+      - name: programs
+        run: bash lab/rtl-fpga/opentitan/programs.sh "$RUNNER_TEMP/ot" "$RUNNER_TEMP/images"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opentitan-programs
+          path: ${{ runner.temp }}/images
