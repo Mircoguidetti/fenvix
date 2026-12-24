@@ -35,7 +35,7 @@ template <std::size_t N> void in(const uint32_t*& p, VlWide<N>& v) { for (std::s
 template <class T, std::size_t N> void in(const uint32_t*& p, VlUnpacked<T, N>& v) { for (std::size_t i = 0; i < N; ++i) in(p, v[i]); }
 }
 extern "C" {
-void* make() { auto* c = new VerilatedContext; c->fatalOnError(false); c->assertOn(false); return new Vt{c, "TOP"}; }
+void* make() { auto* c = new VerilatedContext; c->fatalOnError(false); return new Vt{c, "TOP"}; }
 void eval(void* m) { static_cast<Vt*>(m)->eval(); }
 void settle(void* m) { auto* r = static_cast<Vt*>(m)->rootp; bool more = Vt___024root___eval_stl(r, 1); for (int i = 0; more && i < 100; ++i) more = Vt___024root___eval_stl(r, 0); }
 void inputs(void* m, const uint32_t* p) { auto* r = static_cast<Vt*>(m)->rootp; auto& T = *r->vlSymsp; (void)T; %(inputs)s }
@@ -363,10 +363,12 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     Verilator, because one of those may have got a value that Verilator does not define, and nobody has seen it"""
     r = random.Random(seed); out = []; ref.start()
     data = [(x, s.width) for n, s in ref.inputs if n not in fnx.clocks and n not in ref.clocks for x in ports(n, s)]
+    still = [n for _, n, _ in fnx.ingressi if n in ref.clocks]   # clocks that the translation does not need: they go on with their period, never at random
     ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None
 
     def given(k):
         d = {}
+        for n in still: d[n] = ref.now[n]
         for n, w in data: d[n] = chosen_value(r, w, ref.aims.get(n)) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
         return d
 
@@ -399,7 +401,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             if k >= 0: second.step(x)
             second.align(theirs)
     if not ours.v2:
-        for k in range(ticks): x = given(k); ref.send(**x); report(k, x, outputs(x))
+        for k in range(ticks): ref.send(**{n: level(p, f, k) for n, (p, f) in ref.clocks.items()}); x = given(k); ref.send(**x); report(k, x, outputs(x))
         return out
     report(-1, {}, *state(-1))
     used = {x for x, _ in fnx.dom_reg.values()} | {x for l in fnx.dom_memw.values() for x, _ in l}; last = -1; i = ours.v2.i

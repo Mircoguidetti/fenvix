@@ -7,7 +7,7 @@ import json
 import os
 import re
 
-from tree import children
+from tree import Stop, children
 
 DELAYED = r"(^|\.)__V[dD]ly"   # names that Verilator makes for the values of <= that have not arrived yet
 TEMPORARY = r"(^|\.)__V"
@@ -89,16 +89,11 @@ class Schedule:
         None in place of the processes: not the same everywhere, or half of a wire is new and half is old"""
         near = lambda x, k: [j for j in self.writers.get(x, []) if (j < self.act) == (k < self.act)]   # noqa: E731   the steps of the same region that write x
         passes = lambda x: x in wires or re.search(TEMPORARY, x) and not re.search(DELAYED, x)   # noqa: E731
-        memo, cones, checked = {}, {}, {}
+        cones = {}
 
         def shown(k, x):
-            """the processes that x shows when step k reads it"""
-            if x in sources: return frozenset(p for j, p in sources[x].items() if j < k and (j < self.act) == (k < self.act))
-            if not passes(x): return frozenset()
-            if (k, x) not in memo:
-                memo[k, x] = frozenset()   # a loop of logic adds nothing
-                memo[k, x] = frozenset().union(*(shown(j, y) for j in near(x, k) if j < k for y in self.steps[j].reads))
-            return memo[k, x]
+            """the processes that x shows when step k reads it. A wire is worked out after the processes (`whole`), so it shows none"""
+            return frozenset(p for j, p in sources[x].items() if j < k and (j < self.act) == (k < self.act)) if x in sources else frozenset()
 
         def cone(x, act):
             """all the processes of a region that x depends on"""
@@ -116,12 +111,8 @@ class Schedule:
             return cones[x, act]
 
         def whole(k, x):
-            """everything that x is made of shows the same processes"""
-            if x in sources or not passes(x): return True
-            if (k, x) not in checked:
-                checked[k, x] = True; now, act = shown(k, x), k < self.act
-                checked[k, x] = all(whole(j, y) and shown(j, y) == now & cone(y, act) if j < k else not now & cone(y, act) for j in near(x, k) for y in self.steps[j].reads)
-            return checked[k, x]
+            """x is one of `sources`, or a wire that is worked out only after step k"""
+            return x in sources or not passes(x) or all(j > k for j in near(x, k))
         out, todo, seen = {}, [(k, x) for k in steps for x in self.steps[k].reads], set()
         while todo:
             k, x = todo.pop()
@@ -130,7 +121,7 @@ class Schedule:
             if x in sources or x in wires:
                 if x not in sources and not cone(x, k < self.act): continue
                 now = shown(k, x) if whole(k, x) else None; out[x] = now if out.get(x, now) == now else None
-            elif passes(x): todo += [(j, y) for j in near(x, k) if j < k for y in self.steps[j].reads]
+            elif passes(x) and any(j < k for j in near(x, k)): raise Stop(f"{x}: worked out before the process that reads it, in a circuit where the order of the processes counts")
         return out
 
 

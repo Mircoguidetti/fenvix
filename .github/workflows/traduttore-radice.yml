@@ -1,16 +1,16 @@
 # Raccolte di test Verilog di altri contro Verilator (docs/rtl-fpga/traduttore-radice/PIANO.md, sezioni 5.4 e 6).
-# Parte solo quando cambia lab/rtl-fpga/traduttore-radice/github/corsa.txt o parti.json sul ramo claude/agenti.
+# Parte solo quando cambia lab/rtl-fpga/traduttore-radice/github/corsa.txt o parti.json sul ramo claude/agenti o su quello del lavoro in corso.
 name: traduttore-radice
 on:
   push:
-    branches: [claude/agenti]
+    branches: [claude/agenti, claude/project-thread-onealv]
     paths:
       - lab/rtl-fpga/traduttore-radice/github/corsa.txt
       - lab/rtl-fpga/traduttore-radice/github/parti.json
 permissions:
   contents: read
 concurrency:
-  group: traduttore-radice
+  group: traduttore-radice-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   parti:

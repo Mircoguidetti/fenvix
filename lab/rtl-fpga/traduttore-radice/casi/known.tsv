@@ -1,14 +1,14 @@
 # file	top module	reset (- none; empty: found in the circuit)	clock	defines	outcome of front/check.py
-forme/pm_d6_commento_prima_di_line/q.v	q	rst_n	clk=2		same
-forme/pm_c56_2_commento_prima_di_line/q.v	q	rst_n	clk=2		same
-forme/pm_d6_line_in_macro/q.v	q	rst_n	clk=2		same
+forme/pm_d6_commento_prima_di_line/q.v	q	rst_n	clk=2		two answers
+forme/pm_c56_2_commento_prima_di_line/q.v	q	rst_n	clk=2		two answers
+forme/pm_d6_line_in_macro/q.v	q	rst_n	clk=2		two answers
 forme/pm_cr_commento/q.v	q	-	clka=2		same
-forme/pm_cr_d6/q.v	q	rst_n	clk=2		same
+forme/pm_cr_d6/q.v	q	rst_n	clk=2		two answers
 forme/pm_nome_V_registro/q.v	q	-	clka=2		same
 forme/pm_nome_V_array/q.v	q	-	clka=2		same
 forme/pm_nome_V_c56_3/q.v	cima	-	clk=2		same
 forme/pm_nome_V_r55_varianti/q.v	t	-	clk=2		same
-forme/pm_d6_include_solo_circt/q.v	q	rst_n	clk=2		same
+forme/pm_d6_include_solo_circt/q.v	q	rst_n	clk=2		two answers
 forme/pm_nome_codificato/q.v	q	-	clka=2		same
 forme/pm_cr_include_macro/q.v	q	-	clka=2		same
 forme/pm_cr_include_sub/q.v	q	-	clk=2		same
@@ -17,18 +17,18 @@ forme/pm_gen_registro_prestato/q.v	q	-	clk=2		same
 forme/pm_nome_escape_punto/q.v	q	-	clka=2		same
 forme/pm_gen_f0_e_blocco_f_0/q.v	q	-	clka=2		same
 forme/pm_modulo_chiamato_s_0/q.v	t	-	clka=2		same
-forme/pm_d6_line_da_argomento/q.v	q	rst_n	clk=2		same
+forme/pm_d6_line_da_argomento/q.v	q	rst_n	clk=2		two answers
 forme/pm_pezzo_costante_line_da_argomento/q.v	q	-	clka=2		same
 forme/r65_conta_line/q.v	q	-	clka=2		same
-forme/r65_d6_line_argomento_default/q.v	q	rst_n	clk=2		same
+forme/r65_d6_line_argomento_default/q.v	q	rst_n	clk=2		two answers
 forme/r66_line_macro/q.v	q	-	clka=2		same
 forme/r66_file/q.v	q	-	clka=2		same
 forme/r66_modulo_codificato/q.v	q	-	clka=2		same
 forme/x_init_pezzi/q.v	q	-	clka=2		same
-aperte/S1/S1.v	t	rst_n	clk=2		same
+aperte/S1/S1.v	t	rst_n	clk=2		two answers
 aperte/a1/a1.v	t	-	clk=2		same
 aperte/ax/ax.v	q	rst	clk=2		same
-aperte/T5/T5.v	t	rst_n	clk=2		same
+aperte/T5/T5.v	t	rst_n	clk=2		two answers
 aperte/b04_mem_pattern_costante/b04_mem_pattern_costante.v	q	-	clk=2		same
 aperte/b01_struct_costante/b01_struct_costante.v	q	-	clk=2		same
 aperte/b02_packarray_costante/b02_packarray_costante.v	q	-	clk=2		same
@@ -166,7 +166,7 @@ expressions/power_signed.sv	power_signed	-	clk=2		same
 expressions/power_inside_sum.sv	power_inside_sum	-	clk=2		same
 expressions/two_extensions_same_start.sv	two_extensions_same_start	-	clk=2		same
 expressions/compare_minus_one.sv	compare_minus_one	-	clk=2		same
-expressions/divide_by_itself.sv	divide_by_itself	-	clk=2		same
+expressions/divide_by_itself.sv	divide_by_itself	-	clk=2		two answers
 expressions/neutral_operations.sv	neutral_operations	-	clk=2		same
 expressions/x_constants.sv	x_constants	-	clk=2		same
 expressions/x_select.sv	x_select	-	clk=2		same
@@ -543,7 +543,7 @@ giro7/esterno/k_uif_fn_gen.sv	k_uif_fn_gen	-	clk=2		same
 giro7/esterno/k_uif_fn_task.sv	k_uif_fn_task	-	clk=2		same
 giro7/esterno/mask1.sv	mask1	-	clk=2		same
 giro7/esterno/pezzi.sv	pezzi	-	clk=2		same
-constants/d1.sv	d1	-	clk=2		same
+constants/d1.sv	d1	-	clk=2		two answers
 constants/fn.sv	fn	-	clk=2		same
 constants/ov.sv	ov	-	clk=2		same
 constants/r2.sv	r2	-	clk=2		same
@@ -627,18 +627,18 @@ revisori/g1-esterno/b09_struct_in_array.v	q				same
 revisori/g1-esterno/b10_mem_idx_costante.v	q				same
 revisori/g1-esterno/b11_struct_reset_sincrono.v	q				same
 revisori/g1-esterno/b12_memoria_vera.v	q				same
-revisori/g1-esterno/d01_rst_logic_assign.v	q				same
-revisori/g1-esterno/d02_rst_wire.v	q				same
-revisori/g1-esterno/d03_rst_misto.v	q				same
-revisori/g1-esterno/d04_rst_doppio.v	q				same
+revisori/g1-esterno/d01_rst_logic_assign.v	q				two answers
+revisori/g1-esterno/d02_rst_wire.v	q				two answers
+revisori/g1-esterno/d03_rst_misto.v	q				two answers
+revisori/g1-esterno/d04_rst_doppio.v	q				two answers
 revisori/g1-esterno/d05_rst_alto_negato.v	q				same
-revisori/g1-esterno/d06_rst_gerarchia.v	q				same
-revisori/g1-esterno/d07_rst_eq0.v	q				same
+revisori/g1-esterno/d06_rst_gerarchia.v	q				two answers
+revisori/g1-esterno/d07_rst_eq0.v	q				two answers
 revisori/g1-esterno/d08_clk_doppia.v	q				same
-revisori/g1-esterno/d09_rst_init.v	q				same
-revisori/g1-esterno/d10_rst_bit_vettore.v	q				same
-revisori/g1-esterno/d11_negclk_rst.v	q				same
-revisori/g1-esterno/d12_rst_always_comb.v	q				same
+revisori/g1-esterno/d09_rst_init.v	q				two answers
+revisori/g1-esterno/d10_rst_bit_vettore.v	q				two answers
+revisori/g1-esterno/d11_negclk_rst.v	q				two answers
+revisori/g1-esterno/d12_rst_always_comb.v	q				two answers
 revisori/g1-esterno/e01_commento_incolla.v	q				same
 revisori/g1-esterno/e02_translate_off.v	q				no reference
 revisori/g1-esterno/e03_synopsys_off.v	q				same
@@ -762,15 +762,15 @@ revisori/g1-gstack/i4/b.v	q				no reference
 revisori/g1-gstack/i5/a.v	q				same
 revisori/g1-gstack/i5/b.v	q				same
 revisori/g1-gstack/i6/a.v	q				same
-revisori/g1-gstack/k1/n1.v	q				same
-revisori/g1-gstack/k1/n2.v	q				same
+revisori/g1-gstack/k1/n1.v	q				two answers
+revisori/g1-gstack/k1/n2.v	q				two answers
 revisori/g1-gstack/k1/n3.v	q				same
 revisori/g1-gstack/k1/n4.v	q				same
-revisori/g1-gstack/k1/n5.v	q				same
-revisori/g1-gstack/k1/n6.v	q				same
+revisori/g1-gstack/k1/n5.v	q				two answers
+revisori/g1-gstack/k1/n6.v	q				two answers
 revisori/g1-gstack/k1/n7.v	q				same
-revisori/g1-gstack/k1/n8.v	q				same
-revisori/g1-gstack/k1/n9.v	q				same
+revisori/g1-gstack/k1/n8.v	q				two answers
+revisori/g1-gstack/k1/n9.v	q				two answers
 revisori/g1-gstack/r1/a.v	q				same
 revisori/g1-gstack/r1/b.v	q				same
 revisori/g1-gstack/r1/c.v	q				same
@@ -791,7 +791,7 @@ revisori/g1-gstack/t1/e.v	q				same
 revisori/g1-gstack/t1/f.v	q				same
 revisori/g1-gstack/t1/g.sv	q				same
 revisori/g1-gstack/w1/a.sv	q				same
-revisori/g1-gstack/w1/b.sv	q				stop
+revisori/g1-gstack/w1/b.sv	q				same
 revisori/g1-gstack/w1/c.sv	q				same
 revisori/g1-gstack/w1/d.sv	q				same
 revisori/g1-gstack/x1/a.v	q				same
@@ -806,20 +806,20 @@ revisori/g1-gstack/y1/f.v	q				same
 revisori/g1-gstack/y1/g.v	q				same
 revisori/g2-esterno/M1.v	t				same
 revisori/g2-esterno/M2.v	t				same
-revisori/g2-esterno/S1.v	t				same
-revisori/g2-esterno/S2.v	t				same
+revisori/g2-esterno/S1.v	t				two answers
+revisori/g2-esterno/S2.v	t				two answers
 revisori/g2-esterno/S3.v	t				same
 revisori/g2-esterno/S4.v	t				same
-revisori/g2-esterno/S5.v	t				same
+revisori/g2-esterno/S5.v	t				two answers
 revisori/g2-esterno/S6.v	t				same
 revisori/g2-esterno/S7.v	t				same
 revisori/g2-esterno/S8.v	t				same
-revisori/g2-esterno/S9.v	t				same
-revisori/g2-esterno/T1.v	t				same
-revisori/g2-esterno/T2.v	t				same
-revisori/g2-esterno/T3.v	t				same
-revisori/g2-esterno/T4.v	t				same
-revisori/g2-esterno/T5.v	t				same
+revisori/g2-esterno/S9.v	t				two answers
+revisori/g2-esterno/T1.v	t				two answers
+revisori/g2-esterno/T2.v	t				two answers
+revisori/g2-esterno/T3.v	t				two answers
+revisori/g2-esterno/T4.v	t				two answers
+revisori/g2-esterno/T5.v	t				two answers
 revisori/g2-esterno/T6.v	t				same
 revisori/g2-esterno/T7.v	t				same
 revisori/g2-esterno/U1.v	t				same
@@ -828,7 +828,7 @@ revisori/g2-esterno/U3.v	t				same
 revisori/g2-esterno/U4.v	t				same
 revisori/g2-esterno/U5.v	t				same
 revisori/g2-esterno/a1.v	t				same
-revisori/g2-esterno/b1.v	t				same
+revisori/g2-esterno/b1.v	t				two answers
 revisori/g2-esterno/b10.v	t				same
 revisori/g2-esterno/b2.v	t				same
 revisori/g2-esterno/b3.v	t				same
@@ -852,7 +852,7 @@ revisori/g2-esterno/e1.v	t				same
 revisori/g2-esterno/e11.v	t				no reference
 revisori/g2-esterno/e12.v	t				same
 revisori/g2-esterno/e13.v	t				same
-revisori/g2-esterno/e14.v	t				same
+revisori/g2-esterno/e14.v	t				two answers
 revisori/g2-esterno/e2.v	t				same
 revisori/g2-esterno/e4.v	t				same
 revisori/g2-esterno/e5.v	t				same
@@ -865,11 +865,11 @@ revisori/g2-esterno/g3.v	t				same
 revisori/g2-esterno/g4.v	t				same
 revisori/g2-esterno/g5.v	t				same
 revisori/g2-esterno/h1.v	t				same
-revisori/g2-esterno/h2.v	t				same
+revisori/g2-esterno/h2.v	t				two answers
 revisori/g2-esterno/h3.v	t				same
 revisori/g2-esterno/h4.v	t				same
-revisori/g2-esterno/h5.v	t				same
-revisori/g2-esterno/h6.v	t				same
+revisori/g2-esterno/h5.v	t				two answers
+revisori/g2-esterno/h6.v	t				two answers
 revisori/g2-esterno/h7.v	t				same
 revisori/g2-esterno/i1.v	t				same
 revisori/g2-esterno/i2.v	t				same
@@ -900,11 +900,11 @@ revisori/g2-esterno/p2.v	t				same
 revisori/g2-esterno/p3.v	t				same
 revisori/g2-esterno/p4.v	t				same
 revisori/g2-esterno/r1.v	t				same
-revisori/g2-esterno/s1.v	t				same
-revisori/g2-esterno/s2.v	t				same
+revisori/g2-esterno/s1.v	t				two answers
+revisori/g2-esterno/s2.v	t				two answers
 revisori/g2-esterno/s3.v	t				same
 revisori/g2-esterno/s4.v	t				same
-revisori/g2-esterno/s5.v	t				same
+revisori/g2-esterno/s5.v	t				two answers
 revisori/g2-esterno/v1.v	t				same
 revisori/g2-esterno/x1.v	t				same
 revisori/g2-esterno/x2.v	t				same
@@ -970,7 +970,7 @@ revisori/g2-gstack/n/n7_x_derivato.v	q				same
 revisori/g2-gstack/n/oob.v	q				same
 revisori/g2-gstack/n/r1.v	q				same
 revisori/g2-gstack/n/r2.v	q				same
-revisori/g2-gstack/n/s1.v	q				same
+revisori/g2-gstack/n/s1.v	q				two answers
 revisori/g2-gstack/n/task_vuoto.v	q				same
 revisori/g3-esterno/s/nrst.v	m				same
 revisori/g3-esterno/s/r1.sv	q				same
@@ -978,12 +978,12 @@ revisori/g3-esterno/s/r2.sv	q				same
 revisori/g3-esterno/s/r3.sv	q				same
 revisori/g3-esterno/s/r4.sv	q				same
 revisori/g3-esterno/s/r5.sv	q				same
-revisori/g3-gstack/S1.v	t				same
-revisori/g3-gstack/T5.v	t				same
-revisori/g3-gstack/dead1.v	t				same
-revisori/g3-gstack/dead2.v	t				same
-revisori/g3-gstack/dead3.v	t				same
-revisori/g3-gstack/dead4.v	t				same
+revisori/g3-gstack/S1.v	t				two answers
+revisori/g3-gstack/T5.v	t				two answers
+revisori/g3-gstack/dead1.v	t				two answers
+revisori/g3-gstack/dead2.v	t				two answers
+revisori/g3-gstack/dead3.v	t				two answers
+revisori/g3-gstack/dead4.v	t				two answers
 revisori/g3-gstack/e1.v	t				same
 revisori/g3-gstack/e2.v	t				same
 revisori/g3-gstack/e3.v	t				same
@@ -1062,19 +1062,19 @@ revisori/g4-esterno/prio2.sv	q				same
 revisori/g4-esterno/rst1.sv	q				same
 revisori/g4-esterno/rst1s.sv	q				same
 revisori/g4-esterno/sens.sv	q				same
-revisori/g4-esterno/sm.sv	q				same
-revisori/g4-esterno/sm2.sv	q				same
+revisori/g4-esterno/sm.sv	q				two answers
+revisori/g4-esterno/sm2.sv	q				two answers
 revisori/g4-esterno/spento.sv	q				same
 revisori/g4-esterno/stop.sv	q				same
-revisori/g4-esterno/subneg.sv	q				same
+revisori/g4-esterno/subneg.sv	q				two answers
 revisori/g4-esterno/tmpv.sv	q				same
 revisori/g4-esterno/uniq.sv	q				same
 revisori/g4-esterno/uniq2.sv	q				same
 revisori/g4-esterno/uniqc.sv	q				same
 revisori/g4-esterno/uniqif.sv	q				same
 revisori/g4-esterno/xlit.sv	q				same
-revisori/g4-gstack/S1.v	t				same
-revisori/g4-gstack/T5.v	t				same
+revisori/g4-gstack/S1.v	t				two answers
+revisori/g4-gstack/T5.v	t				two answers
 revisori/g4-gstack/bit.v	t				same
 revisori/g4-gstack/ck1.sv	t				same
 revisori/g4-gstack/ck2.v	t				same
@@ -1082,9 +1082,9 @@ revisori/g4-gstack/ck3.sv	t				same
 revisori/g4-gstack/ck4.sv	t				same
 revisori/g4-gstack/ck5.sv	t				same
 revisori/g4-gstack/ck6.sv	t				same
-revisori/g4-gstack/ck7.sv	t				same
-revisori/g4-gstack/dead1.v	t				same
-revisori/g4-gstack/dead2.v	t				same
+revisori/g4-gstack/ck7.sv	t				two answers
+revisori/g4-gstack/dead1.v	t				two answers
+revisori/g4-gstack/dead2.v	t				two answers
 revisori/g4-gstack/func1.sv	t				same
 revisori/g4-gstack/g5.v	t				same
 revisori/g4-gstack/ist.v	t				same
@@ -1153,7 +1153,7 @@ revisori/g5-esterno/k1/rsten.sv	q				same
 revisori/g5-esterno/k1/rsten2.sv	q				same
 revisori/g5-esterno/k1/rstinv.sv	q				same
 revisori/g5-esterno/k1/rstnn.sv	q				same
-revisori/g5-esterno/k1/rstnn2.sv	q				same
+revisori/g5-esterno/k1/rstnn2.sv	q				two answers
 revisori/g5-esterno/k1/rstsbag.sv	q				same
 revisori/g5-esterno/k1/rstuso.sv	q				same
 revisori/g5-esterno/k1/task_.sv	q				same
@@ -1176,8 +1176,8 @@ revisori/g5-esterno/sup.sv	q				same
 revisori/g5-esterno/syn.sv	q				same
 revisori/g5-esterno/ucd.sv	q				no reference
 revisori/g5-esterno/uniq.sv	q				same
-revisori/g5-gstack/S1.v	t				same
-revisori/g5-gstack/T5.v	t				same
+revisori/g5-gstack/S1.v	t				two answers
+revisori/g5-gstack/T5.v	t				two answers
 revisori/g5-gstack/big12.v	q				same
 revisori/g5-gstack/big16.v	q				same
 revisori/g5-gstack/big20.v	q				same
@@ -1188,13 +1188,13 @@ revisori/g5-gstack/ck3.sv	t				same
 revisori/g5-gstack/ck4.sv	t				same
 revisori/g5-gstack/ck5.sv	t				same
 revisori/g5-gstack/ck6.sv	t				same
-revisori/g5-gstack/ck7.sv	t				same
+revisori/g5-gstack/ck7.sv	t				two answers
 revisori/g5-gstack/ck8.v	t				same
 revisori/g5-gstack/ck9.v	t				same
 revisori/g5-gstack/comb1.v	t				same
 revisori/g5-gstack/cost1.sv	q				same
-revisori/g5-gstack/dead1.v	t				same
-revisori/g5-gstack/dead2.v	t				same
+revisori/g5-gstack/dead1.v	t				two answers
+revisori/g5-gstack/dead2.v	t				two answers
 revisori/g5-gstack/dup1.v	t				same
 revisori/g5-gstack/dup2.v	t				same
 revisori/g5-gstack/dup3.v	t				same
@@ -1279,13 +1279,13 @@ revisori/g5-gstack/rx3.sv	t				same
 revisori/g5-gstack/rx4.sv	t				same
 revisori/g5-gstack/rx5.v	t				same
 revisori/g5-gstack/sens.sv	q				same
-revisori/g5-gstack/sm.sv	q				same
-revisori/g5-gstack/sm2.sv	q				same
+revisori/g5-gstack/sm.sv	q				two answers
+revisori/g5-gstack/sm2.sv	q				two answers
 revisori/g5-gstack/spare.v	t				same
 revisori/g5-gstack/spento.sv	q				same
 revisori/g5-gstack/stop.sv	q				same
 revisori/g5-gstack/sub1.sv	t				same
-revisori/g5-gstack/subneg.sv	q				same
+revisori/g5-gstack/subneg.sv	q				two answers
 revisori/g5-gstack/sync.v	t				same
 revisori/g5-gstack/task1.v	t				same
 revisori/g5-gstack/task2.v	t				same
@@ -1299,7 +1299,7 @@ revisori/g5-gstack/vivo1.v	t				same
 revisori/g5-gstack/vivo2.v	t				same
 revisori/g5-gstack/vivo3.v	t				same
 revisori/g5-gstack/xlit.sv	q				same
-giro8/a/b1/a01_race_block.sv	a01_race_block				same
+giro8/a/b1/a01_race_block.sv	a01_race_block				two answers
 giro8/a/b1/a02_race_block_rev.sv	a02_race_block_rev				same
 giro8/a/b1/a03_mix_nba_blk.sv	a03_mix_nba_blk				same
 giro8/a/b1/a04_func_local_uninit.sv	a04_func_local_uninit				same
@@ -1553,7 +1553,7 @@ giro8/a/b9/i16_time0_comb.sv	i16_time0_comb				same
 giro8/a/b9/i17_rst_twice.sv	i17_rst_twice				same
 giro8/a/b9/i18_rst_part.sv	i18_rst_part				same
 giro8/a/b9/i19_rst_init_differs.sv	i19_rst_init_differs				same
-giro8/a/b9/i20_posinv_init.sv	i20_posinv_init				same
+giro8/a/b9/i20_posinv_init.sv	i20_posinv_init				two answers
 giro8/a/b9/i21_child_clk_en.sv	i21_child_clk_en				same
 giro8/a/b9/i22_wide_reduct.sv	i22_wide_reduct				same
 giro8/a/b9/i23_signed_shift_ctx.sv	i23_signed_shift_ctx				same
@@ -1607,7 +1607,7 @@ giro8/a/bc/l06_inv_gate.sv	l06_inv_gate				same
 giro8/a/bc/l07_inv_chain.sv	l07_inv_chain				same
 giro8/a/bc/l08_clk_child_buf.sv	l08_clk_child_buf				same
 giro8/a/bc/l09_clk_child_inv.sv	l09_clk_child_inv				same
-giro8/a/bc/l10_rst_forms.sv	l10_rst_forms				same
+giro8/a/bc/l10_rst_forms.sv	l10_rst_forms				two answers
 giro8/a/bc/l11_rst_child_inv.sv	l11_rst_child_inv				same
 giro8/a/bc/l12_rst_sync.sv	l12_rst_sync				same
 giro8/a/bc/l13_rst_test_forms.sv	l13_rst_test_forms				same
@@ -2099,7 +2099,7 @@ giro8/b/b/b_mem2d_asc.sv	b_mem2d_asc				same
 giro8/b/b/b_prio.sv	b_prio				same
 giro8/b/b/b_rr.sv	b_rr				same
 giro8/b/b/b_rst_comb.sv	b_rst_comb				same
-giro8/b/b/b_rst_neg.sv	b_rst_neg				same
+giro8/b/b/b_rst_neg.sv	b_rst_neg				two answers
 giro8/b/b/b_skid.sv	b_skid				same
 giro8/b/b/b_struct_field_sum.sv	b_struct_field_sum				same
 giro8/b/b/b_struct_port.sv	b_struct_port				same
@@ -2122,7 +2122,7 @@ giro8/b/b/c_init_twice.sv	c_init_twice				same
 giro8/b/b/c_init_twice2.sv	c_init_twice2				same
 giro8/b/b/c_init_wire.sv	c_init_wire				same
 giro8/b/b/c_init_wire2.sv	c_init_wire2				same
-giro8/b/b/c_negclk.sv	c_negclk				same
+giro8/b/b/c_negclk.sv	c_negclk				two answers
 giro8/b/b/c_nonansi1.sv	c_nonansi1				same
 giro8/b/b/c_nonansi2.sv	c_nonansi2				no reference
 giro8/b/b/c_oor_bit.sv	c_oor_bit				same
@@ -2246,8 +2246,8 @@ giro8/b/b/h_retsig.sv	h_retsig				same
 giro8/b/b/h_rst2.sv	h_rst2				same
 giro8/b/b/h_rst_both.sv	h_rst_both				same
 giro8/b/b/h_rst_case.sv	h_rst_case				same
-giro8/b/b/h_rst_child.sv	h_rst_child				same
-giro8/b/b/h_rst_child2.sv	h_rst_child2				same
+giro8/b/b/h_rst_child.sv	h_rst_child				two answers
+giro8/b/b/h_rst_child2.sv	h_rst_child2				two answers
 giro8/b/b/h_rst_eq.sv	h_rst_eq				same
 giro8/b/b/h_rst_nested.sv	h_rst_nested				same
 giro8/b/b/h_rst_swap.sv	h_rst_swap				same
@@ -2303,8 +2303,8 @@ giro8/b/b/r_const_in2.sv	r_const_in2				stop
 giro8/b/b/r_const_kw.sv	r_const_kw				stop
 giro8/b/b/r_const_local.sv	r_const_local				same
 giro8/b/b/r_const_nb.sv	r_const_nb				same
-giro8/b/b/r_const_nb2.sv	r_const_nb2				same
-giro8/b/b/r_const_order.sv	r_const_order				same
+giro8/b/b/r_const_nb2.sv	r_const_nb2				two answers
+giro8/b/b/r_const_order.sv	r_const_order				two answers
 giro8/b/b/r_const_order2.sv	r_const_order2				same
 giro8/b/b/r_const_param_port.sv	r_const_param_port				stop
 giro8/b/b/r_const_part.sv	r_const_part				same
@@ -2547,11 +2547,11 @@ giro8/b/c/t1.sv	t1				same
 giro8/b/ck/ck0.sv	ck0				same
 giro8/b/ck/ck1.sv	ck1				same
 giro8/b/ck/ck10.sv	ck10				same
-giro8/b/ck/ck100.sv	ck100				same
+giro8/b/ck/ck100.sv	ck100				two answers
 giro8/b/ck/ck101.sv	ck101				same
 giro8/b/ck/ck102.sv	ck102				same
 giro8/b/ck/ck103.sv	ck103				same
-giro8/b/ck/ck104.sv	ck104				same
+giro8/b/ck/ck104.sv	ck104				two answers
 giro8/b/ck/ck105.sv	ck105				same
 giro8/b/ck/ck106.sv	ck106				same
 giro8/b/ck/ck107.sv	ck107				same
@@ -2563,53 +2563,53 @@ giro8/b/ck/ck111.sv	ck111				same
 giro8/b/ck/ck112.sv	ck112				same
 giro8/b/ck/ck113.sv	ck113				same
 giro8/b/ck/ck114.sv	ck114				same
-giro8/b/ck/ck115.sv	ck115				same
+giro8/b/ck/ck115.sv	ck115				two answers
 giro8/b/ck/ck116.sv	ck116				same
 giro8/b/ck/ck117.sv	ck117				same
 giro8/b/ck/ck118.sv	ck118				same
-giro8/b/ck/ck119.sv	ck119				same
+giro8/b/ck/ck119.sv	ck119				two answers
 giro8/b/ck/ck12.sv	ck12				same
 giro8/b/ck/ck120.sv	ck120				same
 giro8/b/ck/ck121.sv	ck121				same
-giro8/b/ck/ck122.sv	ck122				same
+giro8/b/ck/ck122.sv	ck122				two answers
 giro8/b/ck/ck123.sv	ck123				same
 giro8/b/ck/ck124.sv	ck124				same
-giro8/b/ck/ck125.sv	ck125				same
+giro8/b/ck/ck125.sv	ck125				two answers
 giro8/b/ck/ck126.sv	ck126				same
-giro8/b/ck/ck127.sv	ck127				same
-giro8/b/ck/ck128.sv	ck128				same
+giro8/b/ck/ck127.sv	ck127				two answers
+giro8/b/ck/ck128.sv	ck128				two answers
 giro8/b/ck/ck129.sv	ck129				same
 giro8/b/ck/ck13.sv	ck13				same
 giro8/b/ck/ck130.sv	ck130				same
-giro8/b/ck/ck131.sv	ck131				same
+giro8/b/ck/ck131.sv	ck131				two answers
 giro8/b/ck/ck132.sv	ck132				same
 giro8/b/ck/ck133.sv	ck133				same
 giro8/b/ck/ck134.sv	ck134				same
-giro8/b/ck/ck135.sv	ck135				same
-giro8/b/ck/ck136.sv	ck136				same
+giro8/b/ck/ck135.sv	ck135				two answers
+giro8/b/ck/ck136.sv	ck136				two answers
 giro8/b/ck/ck137.sv	ck137				same
-giro8/b/ck/ck138.sv	ck138				same
-giro8/b/ck/ck139.sv	ck139				same
+giro8/b/ck/ck138.sv	ck138				two answers
+giro8/b/ck/ck139.sv	ck139				two answers
 giro8/b/ck/ck14.sv	ck14				same
 giro8/b/ck/ck15.sv	ck15				same
-giro8/b/ck/ck16.sv	ck16				same
-giro8/b/ck/ck17.sv	ck17				same
+giro8/b/ck/ck16.sv	ck16				two answers
+giro8/b/ck/ck17.sv	ck17				two answers
 giro8/b/ck/ck18.sv	ck18				same
 giro8/b/ck/ck19.sv	ck19				same
 giro8/b/ck/ck2.sv	ck2				no reference
-giro8/b/ck/ck20.sv	ck20				same
+giro8/b/ck/ck20.sv	ck20				two answers
 giro8/b/ck/ck200.sv	ck200				same
-giro8/b/ck/ck201.sv	ck201				same
+giro8/b/ck/ck201.sv	ck201				two answers
 giro8/b/ck/ck202.sv	ck202				same
-giro8/b/ck/ck203.sv	ck203				same
+giro8/b/ck/ck203.sv	ck203				two answers
 giro8/b/ck/ck204.sv	ck204				same
-giro8/b/ck/ck205.sv	ck205				same
+giro8/b/ck/ck205.sv	ck205				two answers
 giro8/b/ck/ck206.sv	ck206				same
 giro8/b/ck/ck207.sv	ck207				same
 giro8/b/ck/ck208.sv	ck208				same
-giro8/b/ck/ck209.sv	ck209				same
-giro8/b/ck/ck21.sv	ck21				same
-giro8/b/ck/ck210.sv	ck210				same
+giro8/b/ck/ck209.sv	ck209				two answers
+giro8/b/ck/ck21.sv	ck21				two answers
+giro8/b/ck/ck210.sv	ck210				two answers
 giro8/b/ck/ck211.sv	ck211				same
 giro8/b/ck/ck212.sv	ck212				same
 giro8/b/ck/ck213.sv	ck213				same
@@ -2620,24 +2620,24 @@ giro8/b/ck/ck217.sv	ck217				same
 giro8/b/ck/ck218.sv	ck218				same
 giro8/b/ck/ck219.sv	ck219				same
 giro8/b/ck/ck22.sv	ck22				same
-giro8/b/ck/ck220.sv	ck220				same
+giro8/b/ck/ck220.sv	ck220				two answers
 giro8/b/ck/ck221.sv	ck221				same
-giro8/b/ck/ck222.sv	ck222				same
+giro8/b/ck/ck222.sv	ck222				two answers
 giro8/b/ck/ck223.sv	ck223				same
-giro8/b/ck/ck224.sv	ck224				same
+giro8/b/ck/ck224.sv	ck224				two answers
 giro8/b/ck/ck225.sv	ck225				same
 giro8/b/ck/ck226.sv	ck226				same
 giro8/b/ck/ck227.sv	ck227				same
 giro8/b/ck/ck228.sv	ck228				same
 giro8/b/ck/ck229.sv	ck229				same
 giro8/b/ck/ck23.sv	ck23				same
-giro8/b/ck/ck230.sv	ck230				same
+giro8/b/ck/ck230.sv	ck230				two answers
 giro8/b/ck/ck231.sv	ck231				same
 giro8/b/ck/ck232.sv	ck232				same
-giro8/b/ck/ck233.sv	ck233				same
+giro8/b/ck/ck233.sv	ck233				two answers
 giro8/b/ck/ck234.sv	ck234				same
 giro8/b/ck/ck235.sv	ck235				same
-giro8/b/ck/ck236.sv	ck236				same
+giro8/b/ck/ck236.sv	ck236				two answers
 giro8/b/ck/ck237.sv	ck237				same
 giro8/b/ck/ck238.sv	ck238				same
 giro8/b/ck/ck239.sv	ck239				same
@@ -2654,29 +2654,29 @@ giro8/b/ck/ck248.sv	ck248				same
 giro8/b/ck/ck249.sv	ck249				same
 giro8/b/ck/ck25.sv	ck25				same
 giro8/b/ck/ck250.sv	ck250				same
-giro8/b/ck/ck251.sv	ck251				same
+giro8/b/ck/ck251.sv	ck251				two answers
 giro8/b/ck/ck252.sv	ck252				same
 giro8/b/ck/ck253.sv	ck253				same
-giro8/b/ck/ck254.sv	ck254				same
+giro8/b/ck/ck254.sv	ck254				two answers
 giro8/b/ck/ck255.sv	ck255				same
 giro8/b/ck/ck256.sv	ck256				same
 giro8/b/ck/ck257.sv	ck257				same
-giro8/b/ck/ck258.sv	ck258				same
+giro8/b/ck/ck258.sv	ck258				two answers
 giro8/b/ck/ck259.sv	ck259				same
-giro8/b/ck/ck26.sv	ck26				same
+giro8/b/ck/ck26.sv	ck26				two answers
 giro8/b/ck/ck27.sv	ck27				same
-giro8/b/ck/ck28.sv	ck28				same
+giro8/b/ck/ck28.sv	ck28				two answers
 giro8/b/ck/ck29.sv	ck29				same
 giro8/b/ck/ck3.sv	ck3				same
-giro8/b/ck/ck30.sv	ck30				same
+giro8/b/ck/ck30.sv	ck30				two answers
 giro8/b/ck/ck31.sv	ck31				same
 giro8/b/ck/ck32.sv	ck32				same
 giro8/b/ck/ck33.sv	ck33				same
 giro8/b/ck/ck34.sv	ck34				same
 giro8/b/ck/ck35.sv	ck35				same
-giro8/b/ck/ck36.sv	ck36				same
+giro8/b/ck/ck36.sv	ck36				two answers
 giro8/b/ck/ck37.sv	ck37				same
-giro8/b/ck/ck38.sv	ck38				same
+giro8/b/ck/ck38.sv	ck38				two answers
 giro8/b/ck/ck39.sv	ck39				same
 giro8/b/ck/ck4.sv	ck4				same
 giro8/b/ck/ck5.sv	ck5				same
@@ -3244,7 +3244,7 @@ giro9/a/01b_cnt_blk.sv	cnt_blk	-	clk=2		same
 giro9/a/02_dp2auto.sv	dp2auto	-	clka=2,clkb=2		same
 giro9/a/02_dp2auto.sv	dp2auto	-	clka=2,clkb=4		same
 giro9/a/02_dp2auto.sv	dp2auto	-	clka=2,clkb=6@1		same
-giro9/a/03_outarrc.sv	outarrc	-	clk=2		same
+giro9/a/03_outarrc.sv	outarrc				same
 giro9/a/03b_outarr.sv	outarr	-	clk=2		same
 giro9/a/04_ifreg.sv	ifreg	-	clk=2		same
 giro9/a/04b_ifreg2.sv	ifreg2	-	clk=2		same
@@ -3256,10 +3256,10 @@ giro9/a/08_ram_init1.sv	ram_init1	-	clk=2		stop
 giro9/a/08b_tdp_beg8.sv	tdp_beg8	-	clk=2		same
 giro9/a/08c_lanes.v	lanes	-	clk=2		same
 giro9/a/09_icgneg.sv	icgneg	-	clk=2		same
-giro9/a/11_x4.sv	x4	-	clk=2		same
-giro9/a/11b_sr1.sv	sr1	-	clk=2		same
+giro9/a/11_x4.sv	x4				same
+giro9/a/11b_sr1.sv	sr1				same
 giro9/a/12_sck.v	sck	rst_n	clk=2		same
-giro9/a/14_clog.sv	clog	-	clk=2		same
+giro9/a/14_clog.sv	clog				same
 giro9/a/15_init16.sv	init16	-	clk=2		same
 giro9/b/A_blocking_divider.sv	bdiv				same
 giro9/b/A_list.sv	c15				same
@@ -3295,7 +3295,7 @@ giro9/b/F_lifepost.sv	sh3				same
 giro9/b/G_oob.sv	oob1				same
 giro9/b/H_ripple.sv	ripple				same
 giro9/b/I_tdp_loops.sv	bytewrite_tdp1				same
-giro9/b/L_first_eval.sv	por				same
+giro9/b/L_first_eval.sv	por				two answers
 order/case_3000109.sv	case_3000109				same
 order/case_3000145.sv	case_3000145				same
 order/case_3000151.sv	case_3000151				same
@@ -3361,10 +3361,10 @@ round10/div_crash6.v	div_crash6				same
 round10/div_index_comb.sv	div_index_comb				same
 round10/div_index_regs.sv	div_index_regs				same
 round10/div_index_rom.sv	div_index_rom				same
-round10/divide_const.v	divide_const				same
+round10/divide_const.v	divide_const				two answers
 round10/esc_clock.v	esc_clock				same
 round10/first_eval_reset.sv	rst1				same
-round10/icg_first_edge.sv	icg_first_edge				same
+round10/icg_first_edge.sv	icg_first_edge				two answers
 round10/iff_vecloop.sv	iff_vecloop				stop
 round10/inesc.sv	inesc				same
 round10/inesc2.sv	inesc2				same
@@ -3373,10 +3373,10 @@ round10/k5.sv	k5				same
 round10/memclash.sv	memclash				same
 round10/memesc.sv	memesc				same
 round10/memory_never_written.sv	case_323				same
-round10/order_c5028.sv	c5028				same
+round10/order_c5028.sv	c5028				two answers
 round10/outesc.sv	outesc				same
-round10/p2.sv	p2				two answers
-round10/p3.sv	p3				two answers
+round10/p2.sv	p2				stop
+round10/p3.sv	p3				stop
 round10/portclash_in.sv	portclash_in				same
 round10/portclash_out.sv	portclash_out				same
 round10/race_act.sv	race_act				same
@@ -3402,3 +3402,125 @@ round10/w5.sv	w5				stop
 round10/w8.sv	w8				stop
 round10/wdiv.sv	wdiv				same
 round10/wdiv2.sv	wdiv2				same
+round11/reviewer_a/findings/B1_const_array.sv	pa11	-	clk=2		stop
+round11/reviewer_a/findings/B1_memoria_grande_con_reset.sv	memrst	-	clk=2		stop
+round11/reviewer_a/findings/B1_struct_non_impacchettata.sv	unpstruct	-	clk=2		stop
+round11/reviewer_a/findings/B1_tabella_grande.sv	rombig	-	clk=2		stop
+round11/reviewer_a/findings/B2_lruc.sv	lruc	-	clk=2		partial
+round11/reviewer_a/findings/B3_initial_bit_con_freccia.sv	nb1	-	clk=2		same
+round11/reviewer_a/findings/B3_initial_funzione_in_un_ramo.sv	fi1	-	clk=2		same
+round11/reviewer_a/findings/C1_tabella_initial.sv	tab	-	clk=2		same
+round11/reviewer_a/findings/C1b_tabella_parametro.sv	tabp	-	clk=2		same
+round11/reviewer_a/findings/C1c_registro.sv	tabr	-	clk=2		same
+round11/reviewer_a/findings/C2_fronte_da_tabella.sv	vc2	-	clk=2		same
+round11/reviewer_a/findings/M1_banco_latch.sv	rf_latch	-	clk=2		same
+round11/reviewer_a/findings/M1b_minimo.sv	latarr				same
+round11/reviewer_a/findings/M2_nome_clock.sv	dollclk				same
+round11/reviewer_a/findings/M3_due_scritture.sv	due	-	clk=2		two answers
+round11/reviewer_a/findings/M4_reset_come_clock.sv	rstck	-	clk=2		same
+round11/reviewer_a/findings/P1_clock_invertito.sv	inv	-	clk=2		two answers
+round11/reviewer_a/findings/P1b_con_reset.sv	invr	-	clk=2		same
+round11/github_runs/chain_8003987.sv	case_8003987	-	clk=2,clk2=6@1		stop
+round11/reviewer_b/findings/B1_event.sv	b_event	-	clk=2		stop
+round11/reviewer_b/findings/B2_force.sv	b_force	-	clk=2		stop
+round11/reviewer_b/findings/B3_funzione_statica_due_usi.sv	v_sf1	-	clk=2		stop
+round11/reviewer_b/findings/C1_a_assert.sv	a_assert	-	clk=2		same
+round11/reviewer_b/findings/C1_f_pa5.sv	pa5	-	clk=2		same
+round11/reviewer_b/findings/C1_g_pa4.sv	pa4	-	clk=2		same
+round11/reviewer_b/findings/C1_s_act.sv	s_act	-	clk=2		same
+round11/reviewer_b/findings/C1_s_act2.sv	s_act2	-	clk=2		same
+round11/reviewer_b/findings/C1_s_comb.sv	s_comb	-	clk=2		same
+round11/reviewer_b/findings/C1_s_pass.sv	s_pass	-	clk=2		same
+round11/reviewer_b/findings/C2a_due_scrittori_iff.sv	i_a	-	clk=2		stop
+round11/reviewer_b/findings/C2b_ram_due_porte_iff.sv	l_a	-	clk=2		stop
+round11/reviewer_b/findings/C3a_latch_con_clock_suo.sv	u_latclk	-	clk=6,clk2=2		same
+round11/reviewer_b/findings/C3b_due_latch_un_clock.sv	u_msl	-	clk=2		same
+round11/reviewer_b/findings/C3c_latch_scrittura_wck.sv	u_latmem	-	clk=2,wck=4		same
+round11/reviewer_b/findings/H1_icg_sommatore.sv	H1_icg_sommatore	-	clk=2		same
+round11/reviewer_b/findings/H1b_icg_arbitro.sv	H1b_icg_arbitro	-	clk=2		same
+round11/reviewer_b/findings/M1_int_verilator.sv	c_int3	-	clk=2		same
+round11/reviewer_b/findings/M2a_reset_alto_clock_diretto.sv	d_rsthi	-	clk=2		same
+round11/reviewer_b/findings/M2b_reset_alto_due_clock.sv	d_two	-	clk=2,clk2=10@3		same
+round11/reviewer_b/findings/M2c_reset_alto_icg.sv	d_rsthi_icg	-	clk=2		same
+round11/reviewer_b/findings/M3a_registro_128_rovesciato.sv	r_rev	-	clk=2		two answers
+round11/reviewer_b/findings/M3b_registro_72.sv	r_72	-	clk=2		two answers
+round11/reviewer_b/findings/M4_memoria_reset_e_seconda_porta.sv	p_tdprst	-	clk=2		two answers
+round11/reviewer_b/findings/M5a_latch_letto_e_riscritto.sv	sgc	-	clk=2		stop
+round11/reviewer_b/findings/M5b_funzione_statica_da_registri.sv	sga	-	clk=2		stop
+round11/reviewer_b/findings/M5c_funzione_statica_da_ingressi.sv	sfd	-	clk=2		stop
+round11/reviewer_b/findings/M6a_regfile_a_latch.sv	e_rflatch	-	clk=2		same
+round11/reviewer_b/findings/M6b_regfile_a_latch_impacchettato.sv	e_rflatchp	-	clk=2		same
+round11/reviewer_b/findings/M7a_tabella_5000_voci.sv	rom5000	-	clk=2		stop
+round11/reviewer_b/findings/M7b_ram_con_primo_contenuto.sv	f_ramx	-	clk=2		stop
+round11/reviewer_b/findings/M7c_memoria_4096x32_con_reset.sv	f_bigmemrst	-	clk=2		stop
+round11/reviewer_b/findings/M7d_clock_da_catena_in_array.sv	f_stage_clk	-	clk=2		stop
+round11/reviewer_b/findings/M7e_clock_da_catena_in_vettore.sv	f_split	-	clk=2		stop
+round11/reviewer_b/findings/M7f_sva_ripetizione.sv	s_seq	-	clk=2		same
+round11/reviewer_b/findings/M7g_clocking_block.sv	pa3	-	clk=2		stop
+round11/reviewer_b/findings/P1_funzione_senza_valore.sv	v_noret2	-	clk=2		two answers
+round11/reviewer_b/findings/P2_selezione_oltre_la_fine.sv	a_wide	-	clk=2		same
+round11/reviewer_b/findings/P3_c_int1.sv	c_int1				two answers
+round11/reviewer_b/findings/P4_clock_derivato_gia_a_1.sv	P4_clock_derivato_gia_a_1	-	clk=2		two answers
+round11/reviewer_b/findings/M8a_divisore_che_parte_da_1.sv	dv3	-	clk=2		two answers
+round11/reviewer_b/findings/M8b_clock_diviso_rovesciato.sv	dv4	-	clk=2		two answers
+round11/reviewer_b/findings/M8c_con_reset_uguale.sv	dv5	-	clk=2		same
+round11/reviewer_b/findings/M4b_tre_scrittori_stesso_clock.sv	mb7	-	clk=2		two answers
+round11/loops/lp10.sv	lp10	-	clk=2		same
+round11/loops/lp12.sv	lp12	-	clk=2		stop
+round11/loops/lp14.sv	lp14	-	clk=2		stop
+round11/loops/lp16.sv	lp16	-	clk=2		same
+round11/loops/lp18.sv	lp18	-	clk=2		stop
+round11/loops/lp2.sv	lp2	-	clk=2		stop
+round11/loops/lp20.sv	lp20	-	clk=2		same
+round11/loops/lp26.sv	lp26	-	clk=2		same
+round11/loops/lp3.sv	lp3	-	clk=2		same
+round11/loops/lp32.sv	lp32	-	clk=2		same
+round11/loops/lp38.sv	lp38	-	clk=2		stop
+round11/loops/lp4.sv	lp4	-	clk=2		same
+round11/loops/lp42.sv	lp42	-	clk=2		stop
+round11/loops/lp44.sv	lp44	-	clk=2		stop
+round11/loops/lp48.sv	lp48	-	clk=2		stop
+round11/loops/lp50.sv	lp50	-	clk=2		stop
+round11/loops/lp54.sv	lp54	-	clk=2		stop
+round11/loops/lp6.sv	lp6	-	clk=2		stop
+round11/loops/lp8.sv	lp8	-	clk=2		stop
+round11/loops/lp9.sv	lp9	-	clk=2		same
+round11/loops/chain_8003987_small.sv	case_8003987	-	clk=2,clk2=6@1		stop
+round11/reviewer_b/findings/controllo/d_rsthi.sv	d_rsthi				same
+round11/reviewer_b/findings/controllo/d_rsthi_div.sv	d_rsthi_div				same
+round11/reviewer_b/findings/controllo/d_rsthi_icg.sv	d_rsthi_icg				same
+round11/reviewer_b/findings/controllo/d_rstlo_icg.sv	d_rstlo_icg				same
+round11/reviewer_b/findings/controllo/d_two.sv	d_two				same
+round11/reviewer_b/findings/controllo/rh1.sv	rh1				same
+round11/reviewer_b/findings/controllo/rh2.sv	rh2				same
+round11/pieces/division_start.sv	division_start				same
+round11/pieces/implied.sv	implied				same
+round11/pieces/inside_expression.sv	inside_expression				same
+round11/pieces/jumps.sv	jumps				same
+round11/pieces/left_side.sv	left_side				same
+round11/pieces/local_array.sv	local_array				same
+round11/pieces/many_clocks_memory.sv	many_clocks_memory				same
+round11/pieces/names.sv	names				same
+round11/pieces/partial_table.sv	partial_table				same
+round11/pieces/past_the_end.sv	past_the_end				same
+round11/pieces/recursive.sv	recursive				same
+round11/pieces/recursive_open.sv	recursive_open				stop
+round11/pieces/ripple_edges.sv	ripple_edges				same
+round11/pieces/start_index.sv	start_index				same
+round11/pieces/whole_cond.sv	whole_cond				same
+round11/pieces/whole_literal.sv	whole_literal				same
+round11/pieces/whole_parts.sv	whole_parts				same
+round11/pieces/whole_past.sv	whole_past				same
+round11/pieces/jump_inside.sv	jump_inside				same
+round11/pieces/local_kept.sv	local_kept				partial
+round11/pieces/same_clocks.sv	same_clocks		ca=2,cb=2		same
+round11/pieces/select_joined.sv	select_joined				same
+round11/pieces/start_past.sv	start_past				same
+round11/pieces/void_call.sv	void_call				partial
+round11/pieces/whole_argument.sv	whole_argument				stop
+round11/pieces/wide_index.sv	wide_index				same
+round11/pieces/both_same.sv	both_same				same
+round11/pieces/written_all.sv	written_all				same
+round11/pieces/start_division.sv	start_division				same
+round11/pieces/latch_memory.sv	latch_memory				same
+round11/pieces/latch_big.sv	latch_big				same

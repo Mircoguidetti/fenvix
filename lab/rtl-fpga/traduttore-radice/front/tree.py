@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import tempfile
 
-OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "--no-assert", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-fno-life-post"]   # what the reference of the project uses; the pass LifePost is off because with public variables Verilator 5.054 gives wrong values there (casi/giro9/F_lifepost.sv)
+OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-fno-life-post"]   # what the reference of the project uses; the pass LifePost is off because with public variables Verilator 5.054 gives wrong values there (casi/giro9/F_lifepost.sv)
 KEYWORDS = {"integer": 32, "int": 32, "time": 64, "longint": 64, "shortint": 16, "byte": 8, "logic": 1, "bit": 1, "LOGIC_IMPLICIT": 1, "genvar": 32, "integer2state": 32, "chandle": None, "CData": 8, "SData": 16, "IData": 32, "QData": 64}
 DIES = "Verilator dies on this file"
 SKIPPED = {"REFDTYPE", "ENUMDTYPE", "CONSTDTYPE", "DEFIMPLICITDTYPE", "PARAMTYPEDTYPE"}
@@ -68,11 +68,12 @@ class Shape:
 
 class Tree:
     def __init__(self, root):
-        self.root, self.at, self.folder, self.schedule = root, {}, None, None   # schedule: see Netlist.schedule
+        self.root, self.at, self.folder, self.schedule, self.controlled = root, {}, None, None, False   # controlled: the circuit turns its assertions on and off ($asserton, $assertoff...). schedule: see Netlist.schedule
         stack = [root]
         while stack:
             n = stack.pop()
             if "addr" in n: self.at[n["addr"]] = n
+            self.controlled |= n["type"] == "ASSERTCTL"
             stack.extend(children(n))
         self.variables = {}   # addr of the VARSCOPE -> (full name, VAR)
         self.active = []

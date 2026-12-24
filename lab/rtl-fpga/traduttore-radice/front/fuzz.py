@@ -1,8 +1,8 @@
 """Random circuits through the translator and against Verilator.
 
   python3 -I fuzz.py COUNT SEED [PART/PARTS] [JOBS] [GENERATOR]     prints the circuits that are not equal, one reason for each kind of stop, and the totals
-A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks, gen_order and gen_chain, that puts the others together. gen_corners
-and gen_moments come only when they are asked for; the second one is not made of chances, and it needs all of its seeds, `fuzz.py all SEED PART/PARTS JOBS moments`."""
+A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks, gen_order and gen_chain, that puts the others together. gen_corners,
+gen_rare, gen_init, gen_zero and gen_moments come only when they are asked for; the last one is not made of chances, and it needs all of its seeds, `fuzz.py all SEED PART/PARTS JOBS moments`."""
 import collections
 import os
 import random
@@ -19,10 +19,13 @@ import gen_chain  # noqa: E402
 import gen_clocks  # noqa: E402
 import gen_constants  # noqa: E402
 import gen_corners  # noqa: E402
+import gen_init  # noqa: E402
 import gen_moments  # noqa: E402
 import gen_order  # noqa: E402
 import gen_parameters  # noqa: E402
+import gen_rare  # noqa: E402
 import gen_structure  # noqa: E402
+import gen_zero  # noqa: E402
 import genera1  # noqa: E402
 import genera2  # noqa: E402
 import genera3  # noqa: E402
@@ -38,7 +41,8 @@ GENERATORS = {
     "hard_indexes": lambda n, r: genera2.modulo(n, r, "mix3", 3),
     "chain": lambda n, r: gen_chain.module(n, r, piece),
 }
-TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
+TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["rare"] = lambda n, r: gen_rare.module(n, r, 6); GENERATORS["init"] = gen_init.module; GENERATORS["zero"] = gen_zero.module
+GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
 
 def piece(name, r):
@@ -59,7 +63,8 @@ def main(a):
         def one(s):
             k, name, text = circuit(s, kind); f = os.path.join(d, name + ".sv")
             with open(f, "w") as h: h.write(text)
-            return s, k, *check.apart(120, [f], name)
+            clocks = text.partition("\n")[0][4:].strip() if text.startswith("//C ") else None   # a circuit that says its clocks gets those, as from a customer
+            return s, k, *check.apart(120, [f], name, [] if clocks else None, clocks)
         for s, k, outcome, text, seconds in pool.map(one, seeds):
             total[k, outcome] += 1; undefined += outcome == "same" and "does not define" in text; reason = re.sub(r"^[^ ]*\d[^ ]*:|\d+", "#", text)[:90]; reasons[reason] += outcome == "stop"
             if outcome not in ("same", "stop") or outcome == "stop" and reasons[reason] == 1: print("CASE", s, k, "|", f"{outcome}: {text[:300]}", f"| {seconds}s", flush=True)
