@@ -193,7 +193,7 @@ struct Fast {
         for (uint32_t c = 0; c < stores.size(); c++) if (m.p.fc[c].first == f) stores[c].clear();
     }
     static uint16_t lut(uint16_t t, uint16_t a, uint16_t b, uint16_t c, uint16_t d) {      // bit i of t: value when (d,c,b,a) = i
-        auto pair = [&](int i) { return (uint16_t)(((t >> (2 * i + 1) & 1 ? a : 0)) | ((t >> (2 * i) & 1) ? (uint16_t)~a : 0)); };
+        auto pair = [&](int i) { return (uint16_t)((a & -(t >> (2 * i + 1) & 1)) | (~a & -(t >> (2 * i) & 1))); };
         uint16_t low = (pair(0) & ~b) | (pair(1) & b), high = (pair(2) & ~b) | (pair(3) & b);
         uint16_t low_d = (pair(4) & ~b) | (pair(5) & b), high_d = (pair(6) & ~b) | (pair(7) & b);
         return (uint16_t)((((low & ~c) | (high & c)) & ~d) | (((low_d & ~c) | (high_d & c)) & d));

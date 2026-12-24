@@ -8,7 +8,7 @@ Lavoro 1 di `../lavori-lanciabili/LAVORI-24-12.md` §1. A 0 €. Codice in `lab/
 lr10 (`BigRocket10x10CoreMeshConfig`) con la sua memoria da 64 KiB e chi risponde sul bus mmio dentro il motore, acceso dal reset, esegue `mt-mm` nel modello dell'ISA v2 su 8 FPGA e fa **a ogni ciclo** le stesse uscite di Verilator, fino a "test finito".
 
 ## 2. Che cosa si costruisce
-1. **Conta dei cicli** (`count_cycles.sh`): il Verilog di Parendi com'è, con la memoria a 64 KiB (`n4-memoria/a4/prepara_a4.sh`, non cambiato), in Verilator 5.054 con le opzioni di `corsa_a4.sh`; programmi `mt-mm_2` e `mt-mm_4`. `mt-mm_32` (451.524) è già misurato e non si rifà.
+1. **Conta dei cicli** (`count_cycles.sh`): il Verilog di Parendi com'è, con la memoria portata da 128 a 64 KiB (`n4-memoria/a4/prepara_a4.sh`, non cambiato), in Verilator 5.054 con le opzioni di `corsa_a4.sh`; programmi `mt-mm_2` e `mt-mm_4`. `mt-mm_32` (451.524) è già misurato e non si rifà.
 2. **Il chip da convertire** (`harness.py`): dal Verilog di Parendi al commit fissato scrive `FnxTop`, che contiene `TestHarness` com'è (ChipTop, memoria, mmio, sincronizzatori del reset) con queste sole modifiche, ognuna una sostituzione esatta che si ferma se il testo non è quello atteso:
    - `SimRAMLoadHex`: 8.192 voci da 64 bit, senza `$readmemh`, con una **porta di carico** (`load_en`, `load_addr`, `load_data`);
    - `SimMMIOToHostSnooper`: senza stampe e senza `$finish`; escono `test_done` (la stessa condizione della stampa), `test_value` (il valore scritto: 1 = "Test passed") e `mmio_unexpected` (l'altra stampa);
@@ -37,10 +37,12 @@ Per contratto le memorie partono a 0 e l'host scrive solo registri fra un ciclo 
 | R6 | Guasti messi apposta | un'istruzione cambiata nel programma compilato, una voce del programma caricato cambiata (una che il core 0 legge) e un'operazione del chip cambiata: il confronto si ferma e dice dove. Un guasto che non si vede si scrive. Si scrive quanti registri e memorie cambiano davvero in R3 e R4 |
 | R7 | gstack e revisore esterno | zero critici e alti |
 
-Se il modello va più in fretta con un ciclo riscritto (per esempio una FPGA per thread), quella versione vale solo se lo stato intero è uguale a quello di `motore.cpp` sugli stessi cicli, all'inizio, in mezzo e alla fine di ogni corsa, e lo si scrive.
+Se il modello va più in fretta con un ciclo riscritto (per esempio una FPGA per thread), quella versione vale solo se lo stato intero è uguale a quello di `motore.cpp` sugli stessi cicli, all'inizio, in mezzo e alla fine di ogni corsa, e lo si scrive. (Per le corse lunghe: dagli stati salvati, gli stessi cicli con tutti e due i motori.)
 
 ## 4. Misure da fare prima di R4 e R5
 Tempo e memoria di: Verilator su lr10 (R1), conversione, compilazione, caricamento e cicli al secondo del modello su lr10. Da qui si fissa N.
+
+**Fatto il 24/12, prima delle corse:** il modello su lr10 fa da 31 a 145 cicli al secondo (dipende da che cos'altro gira). Quindi N non serve: `mt-mm_2` (16.271 cicli) e `mt-mm_32` (451.521 cicli) si corrono **interi** e si confrontano tutti i cicli. Le finestre di R5 non si fanno.
 
 ## 5. Limiti già noti
 - Lavora solo il core 0; gli altri 96 stanno fermi su un salto (`../n4-memoria/N4-MEMORIA.md`). La prova dice poco di loro e della rete: quelli li copre la prova da stati a caso già fatta.

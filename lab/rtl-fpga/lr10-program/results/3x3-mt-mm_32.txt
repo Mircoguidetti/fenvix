@@ -1,0 +1,12 @@
+loaded in 1.2 s: VCPL 3350, 8 FPGAs, 288 cores, 320296 instructions, 13847 registers, 780 memories; 1835 words to load; from cycle 0
+== BigRocket3x3CoreMeshConfig mt-mm_32
+@              389456: Test passed
+Finished after 389456 cycles in 80.255 seconds (4.853)
+N4A4 SIZE 8192 max_addr 4935 letture 2328 scritture 80 ultimo_ciclo_scrittura 377725 impronta_scritture 8b7017ce210b3f79 impronta_64KiB d0c0852f3046718b
+run: exit 0, 80.3 s, peak 13 MiB
+Verilator, FnxTop: 391291 cycles in 81.8 s; test_done at cycle 391286 (389451 after the reset fell), value 1
+test_done at cycle 391286 (389451 after the reset fell)
+391291 cycles in 811.6 s, 482.1 per second; registers changed 5382 of 13847, memories changed 296 of 780
+EQUAL: 391291 cycles from cycle 0 (reference 0), 43 outputs, 23 of them change; test_done at cycle 391286 (reference 391286), value 1
+EQUAL: 389453 cycles from cycle 1834 (reference 4), 40 outputs, 19 of them change; test_done at cycle 391286 (reference 389456), value 1
+EQUAL after 391291 cycles: 13715 registers and 780 memories (3260 not all zero), 43 outputs; removed by the compiler 0; only in the program (reads done one cycle early) 132; only in Verilator 122430; 271 s

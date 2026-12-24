@@ -3,6 +3,7 @@
 # Started again with the same arguments it goes on from the last save (lines of the trace after the save are dropped; the save itself says its cycle).
 # Usage: bash run_long.sh PROGRAM.fnxm WORDS.hex OUT STEP LIMIT [THREADS]     -> OUT.txt (trace), OUT.state (at the end), OUT.log
 # OUT belongs to one program and one set of words: with others the script stops and touches nothing.
+# FULL_EVERY: cycles between two full checks of Macchina::fine() (default 100).
 # Exit 0: test_done came. 3: LIMIT cycles without it. Other: the model stopped, the message is in OUT.log.
 set -uo pipefail
 RUN=${RUN_MODEL:-/tmp/lr10p/run_model}; program=$1; words=$2; out=$3; step=$4; limit=$5; threads=${6:-4}
@@ -16,7 +17,7 @@ if [ -f "$out.saved" ]; then
 else rm -f "$out.txt" "$out.log"; fi
 while [ "$at" -lt "$limit" ]; do
   at=$((at + step)); [ "$at" -le "$limit" ] || at=$limit
-  "$RUN" "$program" "$words" --cycles "$at" --threads "$threads" --trace "$out.txt" --state "$out.state" --save "$out.new" \
+  "$RUN" "$program" "$words" --cycles "$at" --threads "$threads" --trace "$out.txt" --state "$out.state" --save "$out.new" --full-every "${FULL_EVERY:-100}" \
     ${resume[@]+"${resume[@]}"} >> "$out.log" 2>&1; code=$?
   [ $code = 3 ] || exit $code
   mv "$out.new" "$out.saved"; resume=(--resume "$out.saved")

@@ -1,0 +1,6 @@
+== BigRocket10x10CoreMeshConfig mt-mm_32
+@              451524: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 451524 cycles in 1844.942 seconds (0.245)
+N4A4 SIZE 8192 max_addr 4935 letture 2312 scritture 24 ultimo_ciclo_scrittura 430699 impronta_scritture 599429b53407891f impronta_64KiB 400aef3865d9d447
+run: exit 0, 1845.0 s, peak 61 MiB
