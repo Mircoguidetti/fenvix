@@ -39,6 +39,7 @@ int main(int argc, char **argv) {
   // the other registers of the bridge: what they must read, when it is known. 0x10-0x18 from the last write; 0x0C (words written), 0x20 and 0x24 (word read)
   // from the last read, until something that can change them. The reset of the cores must not touch them
   U32 want[10] = {}; bool sure[10] = {}; long same = 0;
+  U32 low = 0; long kept = 0; int odd = 0;             // errors 0-3 of 0x08 read on: they stay until 0x08 is written. odd: this PCIS transaction makes one
   long must_at = 0, data_from = -1000, opened = 0, last_write = -1000;
   for (t = 0; t < cycles; t++) {
     if (t % 3000 == 0) { pr = r(3) ? 5 + r(95) : 100; po = r(3) ? r(60) : 3; idle = r(4) ? r(60) : 0; }
@@ -46,7 +47,7 @@ int main(int argc, char **argv) {
     d.rst_n = shell_rst == 0;
     if (shell_rst) {
       shell_rst--; op = NOTHING; aw = w = ar = false; ps = P_NONE; open_write = false; bit = false; known = true; pending = false; must = may = false; clearing = false;
-      last_touch = last_open = last_rst = data_from = -1000; for (int i = 0; i < 10; i++) { sure[i] = i >= 4 && i <= 6; want[i] = 0; }
+      low = 0; last_touch = last_open = last_rst = data_from = -1000; for (int i = 0; i < 10; i++) { sure[i] = i >= 4 && i <= 6; want[i] = 0; }
     }
     const bool alive = d.rst_n;
     if (!alive) { d.clk = 0; d.eval(); if (!(d.o_stato & 1)) return error("the reset of the shell does not reach the machine"); }
@@ -65,11 +66,11 @@ int main(int argc, char **argv) {
       if (op == WRITE && oa == 0x30) { pending = true; pending_v = od & 1; }
       clearing = op == WRITE && oa == 0x08 && (od & 0x10);
     }
-    if (alive && ps == P_NONE && r(100) < idle) { ps = r(2) ? P_AW : P_AR; beats = r(4) ? 1 + r(3) : 1 + r(20); ps_from = t; bursts++; }
+    if (alive && ps == P_NONE && r(100) < idle) { ps = r(2) ? P_AW : P_AR; beats = r(4) ? 1 + r(3) : 1 + r(20); ps_from = t; bursts++; odd = r(8) ? 0 : 1 + r(2); }
     d.ocl_awvalid = aw; d.ocl_wvalid = w; d.ocl_arvalid = ar; d.ocl_awaddr = d.ocl_araddr = oa; d.ocl_wdata = od; d.ocl_bready = r(4) != 0; d.ocl_rready = r(4) != 0;
     d.pcis_awvalid = ps == P_AW; d.pcis_arvalid = ps == P_AR; d.pcis_awaddr = d.pcis_araddr = U32(r(1 << 20)) & ~63u; d.pcis_awlen = d.pcis_arlen = beats - 1;
-    d.pcis_awsize = d.pcis_arsize = 6; d.pcis_awburst = d.pcis_arburst = 1; d.pcis_awid = d.pcis_arid = 0;
-    d.pcis_wvalid = ps == P_W && r(100) < pr; d.pcis_wlast = beats == 1; d.pcis_wstrb = ~0ull; d.pcis_bready = r(100) < pr; d.pcis_rready = r(100) < pr;
+    d.pcis_awsize = d.pcis_arsize = 6; d.pcis_awburst = d.pcis_arburst = odd != 1; d.pcis_awid = d.pcis_arid = 0;
+    d.pcis_wvalid = ps == P_W && r(100) < pr; d.pcis_wlast = beats == 1; d.pcis_wstrb = odd == 2 ? ~0ull << 4 : ~0ull; d.pcis_bready = r(100) < pr; d.pcis_rready = r(100) < pr;
     d.clk = 0; d.eval();
     if (alive) {
       const bool mrst = d.o_stato & 1, req = d.o_corre, we = d.o_stato & 2;
@@ -96,6 +97,7 @@ int main(int argc, char **argv) {
         if (op != WRITE || aw || w) return error("answer to no write");
         if (pending) { bit = pending_v; pending = false; }
         if (oa >= 0x10 && oa <= 0x18) { want[oa / 4] = od; sure[oa / 4] = true; }
+        if (oa == 0x08) low &= ~od;
         if (oa == 0x1C) sure[3] = sure[8] = sure[9] = false;
         op = NOTHING; accesses++;
         if (clearing) { must = false; may = may_at >= op_from; clearing = false; }           // lost during this access: before or after the bit went off, who knows
@@ -106,6 +108,8 @@ int main(int argc, char **argv) {
         if (oa == 0x08) {
           const bool on = d.ocl_rdata & 0x10;
           if (d.ocl_rdata & ~0x1Fu) return error("0x08 reads %#x", d.ocl_rdata);
+          if (low & ~d.ocl_rdata) return error("0x08 reads %#x, the errors %#x are gone and nobody cleared them", d.ocl_rdata, low);
+          kept += low != 0; low = d.ocl_rdata & 0xF;
           if (must && !on && t - must_at > 60) return error("a request lost in the reset of the cores, and bit 4 is off");
           if (on && !may) return error("bit 4 is on for no reason");
         }
@@ -128,8 +132,8 @@ int main(int argc, char **argv) {
     }
     d.clk = 1; d.eval();
   }
-  if (resets < cycles / 2000 || losses < cycles / 20000 || clean < cycles / 50000 || opened < cycles / 100000 || reads30 < cycles / 5000 || same < cycles / 5000 || shells < cycles / 100000)
+  if (resets < cycles / 2000 || losses < cycles / 20000 || clean < cycles / 50000 || opened < cycles / 100000 || reads30 < cycles / 5000 || same < cycles / 5000 || kept < cycles / 5000 || shells < cycles / 100000)
     return error("too little was tested: %ld %ld %ld %ld %ld", resets, losses, clean, reads30, shells);
-  printf("%ld resets of the cores, %ld with something lost and %ld with an open write, all seen, %ld with nothing around, %ld reads of 0x30, %ld of registers that must stay, %ld resets of the shell, %ld OCL accesses, %ld PCIS bursts\n",
-         resets, losses, opened, clean, reads30, same, shells, accesses, bursts);
+  printf("%ld resets of the cores, %ld with something lost and %ld with an open write, all seen, %ld with nothing around, %ld reads of 0x30, %ld of registers and %ld of errors that must stay, %ld resets of the shell, %ld OCL accesses, %ld PCIS bursts\n",
+         resets, losses, opened, clean, reads30, same, kept, shells, accesses, bursts);
 }

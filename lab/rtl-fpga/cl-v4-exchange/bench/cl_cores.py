@@ -239,15 +239,16 @@ def large(seed):
         for f in range(m.p.F):
             sizes = m.car.controlla_misure(lambda a, f=f: m.leggi_host(f, a))
             assert sizes == TODAY, f'sizes of the top as it is: {sizes}, today {TODAY}'
+            assert all(m.leggi_host(f, C4.a_core(c, C4.SP_CTL, C4.CTL_MEM)) == TODAY['W'] for c in range(64)), 'a core of the top as it is has no memory'
         return counts(m)
     finally:
         DEFAULTS = False
 
 
 def sizes(seed):
-    """Every size different from the one of today and from the others: each must get to the machine."""
+    """Every size different from the one of today: each must get to the machine. Two sizes that are the same with a seed are not with the other."""
     global MORE
-    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=128, XF=1024, NRIGHE=512, NRAC=2048, NCON=1024, DT=3)
+    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=(128, 512)[seed], XF=1024, NRIGHE=512, NRAC=(2048, 1024)[seed], NCON=(1024, 2048)[seed], DT=3)
     MORE = dict(P=2048)
     try:
         m = program('a_specchio', 7 + seed, dict(want, DP=6, SENZA_MEM=0b10), 2, CP=128)
@@ -275,6 +276,10 @@ def one(job):
     """(group, seed) -> (group, seed, counts, error or None, note)"""
     group, seed = job
     NOT_BUILT.clear()
+    try:
+        real_cores.motore4.libreria()                                # the model, before the circuit
+    except Exception as e:                                           # noqa: BLE001
+        return group, seed, {}, f'does not build: the model: {e}', ''
     out = run_one(group, seed)
     return (group, seed, {}, 'does not build: ' + NOT_BUILT[0], '') if NOT_BUILT else out
 

@@ -32,7 +32,11 @@ for path in (M, B, T):
 for path in (M, B, T):
     FAULTS += [('sizes', path, 'sizes:0', f'.{x}({x})', f'.{x}({{}})'.format(dict(DP=4, DT=2, CP=256, XF=512, CN=8, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024, P=4096)[x]), f'{x} not passed')
                for x in ('DP', 'DT', *make_rtl.LIMITS)]
-FAULTS += [('large', T, 'large:0', a, b, 'another default') for a, b in (('int CN = 8', 'int CN = 4'), ('int DT = 2', 'int DT = 3'), ('int P = 4096', 'int P = 2048'))]
+# two sizes exchanged, in the top
+for a, b in (('CP', 'NAG'), ('NRAC', 'P'), ('XF', 'NCON')):
+    FAULTS.append(('sizes', T, 'sizes', f'.{a}({a})', f'.{a}({b})', f'{b} in the place of {a}'))
+FAULTS += [('large', T, 'large:0', a, b, 'another default') for a, b in (('int CN = 8', 'int CN = 4'), ('int DT = 2', 'int DT = 3'), ('int P = 4096', 'int P = 2048'),
+                                                                                      ("MEM_MASK = '1", "MEM_MASK = {2048{1'b1}} ^ (2048'd1 << 63)"))]
 FAULTS += [
     ('machine', M, 'port mirror:0', 'wire         v_req = n_req && !rst;', 'wire         v_req = n_req;', 'a request on the way when the reset comes is not dropped'),
     ('machine', M, 'port', 'n_req <= h_req && !rst;', 'n_req <= h_req;', 'a request in the reset is not dropped'),
@@ -65,6 +69,7 @@ FAULTS += [
     ('reset', B, 'reset', '&& aw_a == OCL_RST_CORE && w_d[0];', '&& aw_a == OCL_RST_CORE;', 'writing 0 counts as a reset'),
     ('reset', B, 'reset', 'if (parola_scritta) parole', "if (rst_core) parole <= '0; else if (parola_scritta) parole", '0x30 clears the count of the words'),
     ('reset', B, 'reset', 'OCL_RST_CORE: rst_core <= w_d[0];', "OCL_RST_CORE: begin rst_core <= w_d[0]; ind_addr <= '0; ind_wlo <= '0; end", '0x30 clears the registers of the indirect access'),
+    ('reset', B, 'reset', 'err <= (err & ~err_spegni) | err_set;', "err <= (err & ~err_spegni & {1'b1, {4{!rst_core}}}) | err_set;", '0x30 clears the other errors'),
     # the top
     ('top', T, PROGRAMS + ' crashes', '.rst_n(rst_n_qq), .rx_pronto', ".rst_n(1'b1), .rx_pronto", 'the exchange is never reset'),
     ('top', T, PROGRAMS, ".rx_pronto(1'b1)", ".rx_pronto(1'b0)", 'the exchange thinks that the machine takes nothing'),
