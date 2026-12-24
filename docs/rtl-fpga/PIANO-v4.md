@@ -890,10 +890,10 @@ numero vero esiste già. Con il calendario della sezione 4 il numero vero arriva
 11. **Pacchetti UVM (obiettivo 2):** sì alle ore di f2 per la loro prova su FPGA, dopo la fase 4, con il costo davanti (da
    stimare nel loro piano). Il resto è a 0 €. Per dire "battuto VCS" serve la misura del cliente (§2), oppure
    il sì a P3 (voce 10) con il permesso scritto del venditore, con la misura sul test di riferimento.
-12. **Core v4 e corsia (fase 3, 23/12):** lanciare la sintesi di prova della v4 quando i comandi sono pronti e la sintesi in corso sul core
-   di oggi ha dato il risultato (già approvata, 9-20 €); dopo il calendario di lr10 con la corsia (C5b), sì o no a costruirne il circuito (8 g, 0 €, STIMATO) e a metterlo nella sintesi
-   alla taglia di lr10 (9-20 €), **prima** di quella sintesi. Le sintesi le lancia sempre Mirco: anche quella di correzione della v4,
-   se serve, e quella alla taglia di lr10. Decide lui anche se lr10 non sta nella FPGA o se il clock non basta (fase 3, passo 5).
+12. **Core v4 e corsia (fase 3, 23/12):** la sintesi di prova della v4 è **fatta il 24/12**: 229,9 MHz, si tiene la v4
+   (`lavori-lanciabili/SINTESI-V4-24-12.md`); dopo il calendario di lr10 con la corsia (C5b), sì o no a costruirne il circuito (8 g, 0 €, STIMATO) e a metterlo nella sintesi
+   alla taglia di lr10 (9-20 €), **prima** di quella sintesi. Le sintesi le lancia sempre Mirco, e nessuna prima del riporto di E2 nei file veri:
+   la prossima è quella alla taglia di lr10 o quella del circuito piccolo (Q2). Decide lui anche se lr10 non sta nella FPGA o se il clock non basta (fase 3, passo 5).
 
 ## 10. Revisione gstack e revisore esterno
 
