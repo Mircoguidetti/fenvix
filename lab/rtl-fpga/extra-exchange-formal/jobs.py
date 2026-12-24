@@ -66,11 +66,51 @@ job("send-bmc", **SEND, mode="bmc", depth=25, engine=BMC)
 job("send-cover", **SEND, mode="cover", depth=40, engine=BMC)
 
 IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ind.sv"], read="read_slang --threads 1 --top send_ind", mode="prove")
+job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=26, engine=BMC)
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla")
 
 RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove")
+job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **RIND, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
 
 job("exchange-ind", top="exchange_ind", files=[X + "fnxs_exchange.sv", P + "exchange_stubs.sv", P + "exchange_ind.sv"], read="read_slang --threads 1 --top exchange_ind", mode="prove", stubs=True,
     depth=2, engine="smtbmc --keep-going bitwuzla")
+E = "fnxs_exchange.sv"
+for _name, _old, _new, _exp in [
+    ("room", "l_room <= on && (lw - lr) < (LL+1)'((1 << LL) - 4);", "l_room <= on;", "a_q_room"),
+    ("which", "lw != lr ? lf[lr[LL-1:0]]", "lw != lr ? lf[lw[LL-1:0]]", "a_rx_self"),
+    ("stable", "wire rx_free = !rx_v || rx_pronto;", "wire rx_free = 1'b1;", "a_rx_stable"),
+    ("lost", "rx_v <= lw != lr || o_v;", "rx_v <= lw != lr;", "a_rx_from"),
+    ("mixed", "{o_run, o_lot, o_k,", "{o_lot, o_run, o_k,", "a_rx_o"),
+    ("two", "assign o_ready = rx_free && lw == lr;", "assign o_ready = rx_free;", "a_one"),
+    ("first", "assign o_ready = rx_free && lw == lr;", "assign o_ready = rx_free && !l_takes || rx_free && o_last;", "a_self_first"),
+    ("off", "begin rx_v <= 1'b0; cred_v <= 1'b0; end", "cred_v <= 1'b0;", "a_off"),
+    ("mine", "wire           tx_self = tx_a == {5'd0, me};", "wire           tx_self = tx_a[2:0] == me;", "a_tx"),
+    ("not-ready", ".tx_v(tx_v && tx_pronto)", ".tx_v(tx_v)", "a_tx_no"),
+    ("cr-two", ".cred_pronto(!cr_local)", ".cred_pronto(1'b1)", "a_cr_one"),
+    ("cr-lost", "cred_v <= cr_local || rc_v;", "cred_v <= rc_v;", "a_cr_out"),
+    ("cr-swap", "cred_lotto <= cr_local ? cr_lotto : rc_lot;", "cred_lotto <= rc_v ? rc_lot : cr_lotto;", "a_cr_mine"),
+    ("cr-other", "cred_lotto <= cr_local ? cr_lotto : rc_lot;", "cred_lotto <= cr_lotto;", "a_cr_rc"),
+    ("cr-early", "assign cr_pronto = on && (cr_self || m_cr_ready);", "assign cr_pronto = on;", "a_cr_send"),
+    ("cr-both", ".cr_v(cr_v && !cr_self)", ".cr_v(cr_v)", "a_cr_no"),
+    ("on-early", "(write && !always_ok && on) || (turn_on && !stopped)", "(write && !always_ok && on)", "a_on_clean"),
+    ("on-dirty", "if (turn_on) begin errors <= '0; counters <= '0; end", "if (turn_on) errors <= '0;", "a_on_zero"),
+    ("off-alone", "on <= c_wd[0];", "on <= c_wd[0] && !c_wd[1];", "a_off_asked"),
+    ("stopped", "!turn_on && quiet_m && quiet_r;", "!turn_on && quiet_m;", "a_stopped"),
+    ("moves", "(write && !always_ok && on) || (turn_on && !stopped)", "(turn_on && !stopped)", "a_cfg"),
+    ("self-part", "active = active_r; active[{1'b0, me}] = 1'b0;", "active = active_r;", "a_not_me"),
+    ("err-lost", "| events_e | {6'd0, refused};", "| (events_e & 7'h3F) | {6'd0, refused};", "a_err"),
+    ("err0", "| events_e | {6'd0, refused};", "| events_e;", "a_err0"),
+    ("count", "counters[i] <= counters[i] + 32'd1;", "counters[i] <= counters[i] + 32'd2;", "a_count"),
+    ("size", "assign m_awsize = 3'd6;", "assign m_awsize = 3'd5;", "a_bus"),
+    ("read", "3'd3: c_rd <= ring_read[c_p][63:32];", "3'd3: c_rd <= ring_write[c_p][63:32];", "a_read"),
+    ("r0", "c_rd <= 32'h464E_5853;", "c_rd <= 32'h464E_5854;", "a_r0"), ("r1", "7'd1: c_rd <= 32'd1;", "7'd1: c_rd <= 32'd2;", "a_r1"),
+    ("r2", "c_rd <= {31'd0, on};", "c_rd <= {31'd0, stopped};", "a_r2"), ("r3", "{29'd0, idle, stopped, on}", "{29'd0, stopped, idle, on}", "a_r3"),
+    ("r4", "c_rd <= {25'd0, errors};", "c_rd <= {25'd0, errors | events_e};", "a_r4"), ("rc", "c_rd <= counters[c_addr[2:0]];", "c_rd <= counters[0];", "a_rc")]:
+    fault("exchange-ind", _name, E, _old, _new, _exp, mode="bmc", depth=22, engine=BMC)
+
+RT = dict(top="recv_time", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_time.sv"], read="read_slang --threads 1 --top recv_time")
+job("recv-time", **RT, mode="bmc", depth=76, engine=BMC, timeout=3600)
+job("recv-time-cover", **RT, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=73, engine=BMC, timeout=3600)
+JOBS.append({**[j for j in JOBS if j["name"] == "exchange-ind"][0], "name": "exchange-ind-cover", "mode": "cover", "depth": 24, "engine": BMC, "defs": {"COVER": 1}, "without": ["a_*", "i_*"]})

@@ -1,4 +1,5 @@
 name	mode	depth	engine	status	seconds	note
+exchange-ind-cover	cover	24	smtbmc bitwuzla	PASS	3.8	
 send-bmc	bmc	25	smtbmc bitwuzla	FAIL	10.1	a_crc
 send-cover	cover	40	smtbmc bitwuzla	ERROR	0.6	
 send-ind	prove	2	smtbmc --keep-going bitwuzla	UNKNOWN	107.4	i_tail last step 0

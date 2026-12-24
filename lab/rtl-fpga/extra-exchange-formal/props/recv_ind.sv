@@ -220,7 +220,7 @@ module recv_ind (
     if (dut.gs != 0) i_fair2: assert (g_w == 0 || g_w[63:48] != session || (g_w[23:0] != never_t && g_w[47:24] != never_h));
     i_fair3: assert (dut.tail[wp] != never_t && head_to[wp] != never_h);
     if (dut.gs == 2'd2) i_g: assert (dut.g_val[ws] == (g_w[63:48] == session && g_w != 0) && dut.g_dc[ws] == g_w[23:0] - dut.tail[wp] && dut.g_dl[ws] == g_w[47:24] - head_to[wp]
-                                    && head_from[wp] - (g_w[23:0] - dut.g_oc[ws]) <= 24'd256 && head_from[wp] - (g_w[23:0] - dut.g_oc[ws]) <= told
+                                    && head_from[wp] - (g_w[23:0] - dut.g_oc[ws]) <= 24'd256 && head_from[wp] - (g_w[23:0] - dut.g_oc[ws]) + told <= ring_size
                                     && dut.g_ol[ws] <= tail_to[wp] - head_to[wp] && dut.g_ol[ws] <= ring_size);
     i_gs: assert (dut.gs != 2'd3);
     // what the outside sees. `never_t`, `never_h` are any two values: so the tail and the head are only values which some bell of wp really carried
@@ -298,7 +298,7 @@ module recv_ind (
   always_ff @(posedge clk) begin
     if (dut.moves) xa <= dut.r;
     if (dut.moves && dut.x_v && !dut.x_header) oa <= xa;
-    if (rst) begin h0 <= 1'b0; l1 <= 1'b0; end
+    if (rst || !on) begin h0 <= 1'b0; l1 <= 1'b0; end
     else begin
       if (st[0] == KK && as_head) h0 <= 1'b1;
       if (st[1] == KK && as_line && h0 && st[0] == PP) begin l1 <= 1'b1; li <= m_seen; end
@@ -365,6 +365,7 @@ module recv_ind (
     if (dut.r3_v) i_b3: assert (dut.r3_t < 5'(NID) && dut.busy[dut.r3_t] && b3 < len[dut.r3_t] && dut.r3_a == base[dut.r3_t][BB-1:0] + BB'(b3) && b3 == dut.t_done[dut.r3_t] + 7'(dut.r4_v && dut.r4_t == dut.r3_t));
   end
 
+  logic c_act; logic [4:0] c_out;              // the credits of that header are in `cr_l`; how many have come out
   // ---------------------------------------------------------------- the message
   logic [23:0] m_pos; always_ff @(posedge clk) if (as_head) m_pos <= k_pos;
   wire [7:0] n0 = td[0][135:128];
@@ -372,6 +373,7 @@ module recv_ind (
   wire [BB:0] i_x = xa - ta[0] - 1'b1, i_r = dut.r - ta[0] - 1'b1;
   always_comb if (started) begin
     if (dut.midway) i_mpos: assert (NK.pos == m_pos + 24'(dut.pend));
+    if (!p_on) i_off: assert (!h0 && !l1 && !c_act);
     i_h0: assert ((!h0 || st[0] == PP || (good[0] && st[0] >= C)) && (!l1 || st[1] == PP || (good[1] && st[1] >= C)) && (!l1 || h0));
     if (h0 && st[0] == PP) i_hp: assert ((dut.midway || dut.verify) && ta[0] == ak - (BB+1)'(dut.k_v) - dut.pend && dut.v_p == tp[0] && dut.m_n == n0 && !terr[0] && hdr_ok(td[0], tpos[0], tp[0]) && m_pos == tpos[0]
                                                  && dut.m_u == (crc_line(td[0]) ^ dut.crc_field(td[0][191:160]) ^ ~td[0][191:160]));
@@ -420,7 +422,6 @@ module recv_ind (
   always_comb if (started && !p_on) a_cleared: assert (!o_v && !cred_v);
 
   // ---------------------------------------------------------------- the credits of that header
-  logic c_act; logic [4:0] c_out;              // they are in `cr_l`; how many have come out
   wire [4:0] nc = td[0][140:136];
   wire c_in = st[0] == XX && h0 && dut.moves && dut.x_header && on;
   always_ff @(posedge clk)
@@ -434,4 +435,19 @@ module recv_ind (
     if (c_act && cred_v && c_out == 5'(ci)) a_cred: assert (cred_lotto == td[0][256 + 16*ci +: 16]);
     if (c_act && cred_v && cred_pronto && dut.cr_n == 5'd1) a_cred_all: assert (c_out + 5'd1 == nc);
   end
+`ifdef COVER
+  // the proof is not empty: from the reset, with every assumption in force, these things do happen
+  logic had; always_ff @(posedge clk) had <= !rst && (had || n_message);
+  always_comb if (started) begin
+    c_line: cover (o_v && st[1] == OO && l1 && li == 8'd1);                      // the line followed comes out, second of its message
+    c_cred: cover (c_act && cred_v && c_out == 5'(ci) && ci == 4'd1);            // the credit followed comes out, second of its header
+    c_reread: cover (n_reread);                                                  // a message is not good and is read again
+    c_again: cover (had && dut.ep_now != 0 && o_v);                              // something good comes out after a message read again
+    c_two: cover (m_arvalid && n_open == 6'd3);                                  // four reads in flight
+    c_head: cover (head_to[wp] != 0);
+    c_quiet: cover (quiet && had && p_on);
+    c_late: cover (!on && !p_on && m_rvalid && had);                             // answers which come after the turn-off
+    c_ebell: cover (e_bell);
+  end
+`endif
 endmodule

@@ -130,4 +130,16 @@ module exchange_ind (
     if (pa == 7'd0) a_r0: assert (c_rd == 32'h464E5853); if (pa == 7'd1) a_r1: assert (c_rd == 1); if (pa == 7'd2) a_r2: assert (c_rd == 32'(p_on));
     if (pa == 7'd3) a_r3: assert (c_rd == {29'd0, p_id, p_st, p_on}); if (pa == 7'd4) a_r4: assert (c_rd == 32'(p_err)); if (pa == {4'd2, wc}) a_rc: assert (c_rd == p_cnt);
   end
+`ifdef COVER
+  // the proof is not empty: from the reset, with every assumption in force, these things do happen
+  logic was_on; always_ff @(posedge clk) was_on <= !rst && (was_on || dut.on);
+  always_comb if (started) begin
+    c_full: cover (n_q == 5'd14);                                                // the queue as full as it gets
+    c_self: cover (wrx && wrx_mine); c_other: cover (wrx && !wrx_self);   // both ways out
+    c_wait: cover (dut.o_v && n_q != 0 && rx_v && rx_pronto);
+    c_cr_wait: cover (w_c && c_rc);                                               // a credit which had to wait for one of mine
+    c_again: cover (was_on && !p_on && dut.on);                                  // off, stopped, on again
+    c_refused: cover (dut.errors[0] && dut.on);
+  end
+`endif
 endmodule

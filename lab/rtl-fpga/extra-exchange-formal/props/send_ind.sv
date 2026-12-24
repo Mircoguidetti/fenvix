@@ -579,4 +579,19 @@ module send_ind (
   logic [5:0] cr_in;
   always_ff @(posedge clk) cr_in <= rst || !on ? '0 : (dut.take && dut.t_p == wp ? '0 : cr_in) + 6'(dut.c0_writes && dut.c0_p == wp);
   always_comb if (started) i_cr_in: assert (cr_in == 6'(dut.cr_n[wp]));
+`ifdef COVER
+  // the proof is not empty: from the reset, with every assumption in force, these things do happen
+  logic was_out, c_bell, c_line; always_ff @(posedge clk) begin was_out <= !rst && (was_out || (wb && !cur.bell)); c_bell <= !rst && (c_bell || (ours && cur.bell && D8[23:0] == 24'd3)); end
+  always_comb if (started) begin
+    c_line2: cover (wb && !cur.bell && in_msg && p_tag1 && kl && h_i == t_i && t_i == 8'd1);     // the line followed goes out, second of its lot
+    c_credit: cover (hdr_beat && cur.tag == 2'd1 && kind && D[143:136] == 8'd2 && ci == 4'd1);      // the credit followed goes out, second in its header
+    c_both: cover (hdr_beat && cur.tag == 2'd1 && kl && D[143:136] != 0);                           // lines and credits in one message
+    c_bell3: cover (ours && cur.bell && D8[23:0] == 24'd3);                                         // the bell of a message with 2 lines
+    c_again: cover (c_bell && idle && p_on && loc == DONE);                                         // all given, nothing to send
+    c_quiet: cover (quiet && was_out && p_on);                                                      // turned off after some work
+    c_mid: cover (!on && !p_on && m_wvalid && !cur.bell && was_out);                                // turned off with data still to come out
+    c_self: cover (self_v && self_line == 8'd1);
+    c_elot: cover (e_lot); c_eoff: cover (e_off);
+  end
+`endif
 endmodule
