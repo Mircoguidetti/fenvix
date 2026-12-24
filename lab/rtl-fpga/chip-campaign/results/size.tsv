@@ -1,0 +1,24 @@
+chip	cells	group	reader	error
+serv	4233	small	yosys	
+i2c	1239	small	yosys	
+ethernet	1084	small	yosys	
+ue-riscv	25298	medium	yosys	
+biriscv	57718	medium	yosys	
+darkriscv	8351	small	yosys	
+tinyriscv	23146	medium	yosys	
+femtorv	16447	medium	yosys	
+zipcpu				note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ibex				note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+cv32e40p	42671	medium	sv2v	
+aes	18136	medium	yosys	
+sha256	54434	medium	yosys	
+axidma	38935	medium	yosys	
+ternip				/home/claude/chip-work/ternip-size/all.v:26125: ERROR: syntax error, unexpected TOK_REAL
+scr1				note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+hazard3	12632	medium	yosys	
+mor1kx	69391	medium	yosys	
+jpeg				note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ethmac	27467	medium	yosys	
+ravenoc				/home/claude/chip-work/ravenoc-size/all.v:1192: ERROR: syntax error, unexpected '('
+ddr3	7094	small	yosys	
+sha512	23710	medium	yosys	
