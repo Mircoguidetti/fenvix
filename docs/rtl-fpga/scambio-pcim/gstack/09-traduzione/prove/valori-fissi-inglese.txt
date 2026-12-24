@@ -1,0 +1,62 @@
+ok    verilator --lint-only -Wall 
+ok    fnxs_crc.svh is what make_crc.py writes 
+ok    fnxs_host.h in C11 without warnings 
+ok    fnxs_host.h in C11 with SSE4.2 without warnings 
+ok    fnxs_host.h in C++17 without warnings 
+ok    direct: 43 runs, 0 wrong, 3076808 cycles, 5063 lots, 5141 credits, 5 rereads
+ok    direct (wrap of the position): 43 runs, 0 wrong, 3076808 cycles, 5063 lots, 5141 credits, 5 rereads
+ok    random: 400 runs, 0 wrong, 23491923 cycles, 234834 lots, 234834 credits, 18575 rereads
+ok    reorder: 100 runs, 0 wrong, 5041795 cycles, 23621 lots, 23621 credits, 58418 rereads
+ok    far: 100 runs, 0 wrong, 41074570 cycles, 90572 lots, 90572 credits, 36585 rereads
+ok    rxready: 100 runs, 0 wrong, 9255273 cycles, 60738 lots, 60738 credits, 6836 rereads
+ok    full: 60 runs, 0 wrong, 8255866 cycles, 5768 lots, 5768 credits, 218 rereads
+ok    self: 60 runs, 0 wrong, 4042895 cycles, 9985 lots, 9985 credits, 439 rereads
+ok    stop: 100 runs, 0 wrong, 18568029 cycles, 94006 lots, 88731 credits, 105574 rereads
+ok    random (wrap of the position): 100 runs, 0 wrong, 6614451 cycles, 67888 lots, 67888 credits, 4417 rereads
+ok    reorder (wrap of the position): 40 runs, 0 wrong, 2303998 cycles, 9666 lots, 9666 credits, 24693 rereads
+ok    stop (wrap of the position): 30 runs, 0 wrong, 4517906 cycles, 28355 lots, 26891 credits, 20807 rereads
+ok    duration: 4 cases
+ok    real v4 machines, circuits: 31 programs, 29 skipped (they do not compile for these sizes), 0 wrong, 869518 cycles, 3039 lots with the host, 4927 rereads
+ok    real v4 machines, dense: 100 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 3293484 cycles, 13530 lots with the host, 38517 rereads
+ok    real v4 machines, crashes: 60 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2688235 cycles, 8593 lots with the host, 17851 rereads
+ok    real v4 machines, starts: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 900474 cycles, 2912 lots with the host, 8924 rereads
+ok    real v4 machines, outputs: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 386855 cycles, 870 lots with the host, 0 rereads
+ok    real v4 machines, inputs: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 897951 cycles, 2075 lots with the host, 0 rereads
+ok    real v4 machines, host crashed and cores without `rst` (fault on purpose): caught 8 times out of 8
+ALL GOOD in 839 s with 4 processes
+# Rocket with 64 cores, k 96 (A2-k96-a-a0.txt)
+k 1.00, extra 0 cycles, 10 laps
+one lot of 1 lines                 total   535-  580 (mean   559)  from the last line out: first one in   535-  580, last   535-  580
+one lot of 8 lines                 total   595-  630 (mean   613)  from the last line out: first one in   581-  616, last   588-  623
+one lot of 20 lines                total   634-  666 (mean   648)  from the last line out: first one in   596-  628, last   615-  647
+one lot of 64 lines                total   869-  901 (mean   883)  from the last line out: first one in   743-  775, last   806-  838
+one lot of 255 lines               total  1702- 1745 (mean  1728)  from the last line out: first one in  1194- 1237, last  1448- 1491
+8 FPGAs, one cycle of the program  total   791-  819 (mean   804)  from the last line out: first one in   446-  475, last   652-  680
+rate: 8 FPGAs, 7 x 80 lots of 20   total 16580-16707 (mean 16660)  lines per cycle and per FPGA 0.672
+# Rocket with 64 cores, k 96 (A2-k96-a-a0.txt)
+k 1.50, extra 101 cycles, 10 laps
+one lot of 1 lines                 total  1037- 1129 (mean  1074)  from the last line out: first one in  1037- 1129, last  1037- 1129
+one lot of 8 lines                 total  1115- 1184 (mean  1143)  from the last line out: first one in  1101- 1170, last  1108- 1177
+one lot of 20 lines                total  1160- 1210 (mean  1178)  from the last line out: first one in  1122- 1172, last  1141- 1191
+one lot of 64 lines                total  1471- 1506 (mean  1489)  from the last line out: first one in  1345- 1380, last  1408- 1443
+one lot of 255 lines               total  2532- 2564 (mean  2546)  from the last line out: first one in  2024- 2056, last  2278- 2310
+8 FPGAs, one cycle of the program  total  1384- 1426 (mean  1410)  from the last line out: first one in   964- 1006, last  1245- 1287
+rate: 8 FPGAs, 7 x 80 lots of 20   total 24881-25068 (mean 24964)  lines per cycle and per FPGA 0.449
+# lr10 (compila-10x10-senza-morti-k266.txt)
+k 1.00, extra 0 cycles, 10 laps
+one lot of 1 lines                 total   535-  580 (mean   559)  from the last line out: first one in   535-  580, last   535-  580
+one lot of 8 lines                 total   595-  630 (mean   613)  from the last line out: first one in   581-  616, last   588-  623
+one lot of 20 lines                total   634-  666 (mean   648)  from the last line out: first one in   596-  628, last   615-  647
+one lot of 64 lines                total   869-  901 (mean   883)  from the last line out: first one in   743-  775, last   806-  838
+one lot of 255 lines               total  1702- 1745 (mean  1728)  from the last line out: first one in  1194- 1237, last  1448- 1491
+8 FPGAs, one cycle of the program  total   644-  661 (mean   652)  from the last line out: first one in   508-  536, last   611-  628
+rate: 8 FPGAs, 7 x 80 lots of 20   total 16580-16707 (mean 16660)  lines per cycle and per FPGA 0.672
+# lr10 (compila-10x10-senza-morti-k266.txt)
+k 1.50, extra 101 cycles, 10 laps
+one lot of 1 lines                 total  1037- 1129 (mean  1074)  from the last line out: first one in  1037- 1129, last  1037- 1129
+one lot of 8 lines                 total  1115- 1184 (mean  1143)  from the last line out: first one in  1101- 1170, last  1108- 1177
+one lot of 20 lines                total  1160- 1210 (mean  1178)  from the last line out: first one in  1122- 1172, last  1141- 1191
+one lot of 64 lines                total  1471- 1506 (mean  1489)  from the last line out: first one in  1345- 1380, last  1408- 1443
+one lot of 255 lines               total  2532- 2564 (mean  2546)  from the last line out: first one in  2024- 2056, last  2278- 2310
+8 FPGAs, one cycle of the program  total  1159- 1203 (mean  1179)  from the last line out: first one in  1001- 1064, last  1126- 1170
+rate: 8 FPGAs, 7 x 80 lots of 20   total 24881-25068 (mean 24964)  lines per cycle and per FPGA 0.449

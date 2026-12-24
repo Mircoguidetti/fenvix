@@ -1,0 +1,30 @@
+chip	cells	group	logic_cells	memory_bits	reader	error
+sha3	46580	medium	46580	0	yosys	
+openspike	144141	medium	144141	0	yosys	
+picorv32	12627	medium	9267	1152	yosys	
+gemmini	~4790336	large	1288459	3501877	sv2v, then yosys	
+snitch						sv2v: sv2v: pattern '{  collective_mask: sv2v_cast_29CA4(core_to_axi_req[((((((snitch_cluster_D45E1.PhysicalAddrWidth + 5) + snitch_cluster_D45E1.NarrowDataWidth) + (snitch_cluster_D45E1.NarrowDataWidth / 8)) + snitch_cluster_D45E1.snitch_pkg_UserWidth) + 
+blackparrot	~1869543	large	199089	1670454	sv2v, then yosys	
+serv	4233	small	699	1152	yosys	
+i2c	1239	small	1239	0	yosys	
+ethernet	1084	small	1084	0	yosys	
+ue-riscv	25298	medium	25298	0	yosys	
+biriscv	57718	medium	57718	0	yosys	
+darkriscv	8351	small	5248	1024	yosys	
+tinyriscv	23146	medium	19055	1024	yosys	
+femtorv	16447	medium	13297	1024	yosys	
+zipcpu	163684	large by memory	22143	45536	sv2v, then yosys	
+ibex	22106	medium	22106	0	sv2v, then yosys	
+cv32e40p	42671	medium	42671	0	sv2v, then yosys	
+aes	18136	medium	18136	0	yosys	
+sha256	54434	medium	54434	0	yosys	
+axidma	38936	medium	5109	16384	yosys	
+ternip	297652	large	254690	22049	sv2v, then yosys	
+scr1	~566631	large by memory	42343	524288	sv2v, then yosys	
+hazard3	12632	medium	9482	1024	yosys	
+mor1kx	69391	medium	12867	27904	yosys	
+jpeg	52217	medium	47355	43136	yosys	
+ethmac	27467	medium	7716	9216	yosys	
+ravenoc	87416	medium	87416	0	sv2v, then yosys	
+ddr3	7094	small	2823	2362	yosys	
+sha512	23710	medium	23710	0	yosys	

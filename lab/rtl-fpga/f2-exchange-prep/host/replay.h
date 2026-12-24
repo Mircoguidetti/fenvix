@@ -1,0 +1,78 @@
+/* A recorded run played again around one FPGA: the fakes and the host send what they sent then, and what the FPGA sends must be what it sent then,
+ * word by word. Design: docs/rtl-fpga/f2-exchange-prep/PIANO.md §3.
+ *
+ * The recording holds the table of the lots (ISA v4 §5.1) and, for every Vcycle, the words of every lot that went from one participant to another.
+ * A fake sends its lots of Vcycle k when it has all those of the real FPGA of k - 1, and a credit for each: what an FPGA with one Vcycle in
+ * flight (V = 1) would do at best. The lots between two fakes do not travel: the real one cannot see them. The host sends as the credits allow.
+ *
+ * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. */
+#ifndef REPLAY_H
+#define REPLAY_H
+#include "peers.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* ------------------------------------------------------------------ the recording */
+enum { RECORDING_MAGIC = 0x52584E46, RECORDING_VERSION = 1 };                  /* "FNXR" */
+struct rec_header { uint32_t magic, version, fpgas, copies, lots, vcycles, messages, words, mask, still_inputs; };        /* the file starts with it */
+struct rec_lot { int32_t type, from, to, at_receiver, at_sender, entries; };   /* from, to: -1 the host. at_*: number of the lot in the table of that FPGA */
+struct rec_message { uint32_t lot, k, word; };                                 /* k from 0; its words start at `word` */
+
+struct recording {                             /* the file, in the same order: header, lots, messages (in the order of each pair), words of 16 bits */
+  struct rec_header h;
+  struct rec_lot *lot;
+  struct rec_message *message;
+  uint16_t *word;
+  size_t bytes;                                /* memory it takes */
+};
+int recording_load(struct recording *r, const char *path, char *error, size_t size);      /* 0, or -1 and `error`. Every number is checked */
+int recording_save(const struct recording *r, const char *path);
+void recording_free(struct recording *r);
+
+/* ------------------------------------------------------------------ one round */
+enum { REPLAY_QUIET_US = 1000 };               /* after the last round nothing may arrive for this long */
+struct replay {
+  const struct recording *rec;
+  struct peers *peers;
+  struct fnxs_host *host;
+  int real;
+  unsigned slow[9];                            /* participant p does something once every slow[p] + 1 steps */
+  int run_offset;                              /* only for the tests: the fakes use another run number */
+  uint64_t lots_sent, lots_checked, words_checked;       /* from replay_open on */
+  char error[400];
+  /* private */
+  uint16_t run;
+  uint32_t vcycles;                            /* Vcycles in the messages: one more than the highest k */
+  uint32_t turn[9];
+  uint32_t *todo[9], todo_n[9], next[9];       /* the messages from p to the real one */
+  uint32_t *want[9], *have[9], whole[9];       /* lots of the real one for p, per Vcycle; Vcycles that are complete */
+  uint32_t *expected;                          /* [k * lots + lot] -> message + 1, of the real one; the top bit: arrived */
+  int *in_flight;                              /* copies of each lot not yet given back */
+  int *for_fpga;                               /* [fpga * 65536 + number at the receiver] -> lot, only lots of the real one; -1 */
+  int *from_fpga;                              /* [fpga * 65536 + number at the sender] -> lot, only lots for the real one; -1 */
+};
+int replay_open(struct replay *r, const struct recording *rec, struct peers *peers, struct fnxs_host *host, int real);     /* -1: see error */
+void replay_close(struct replay *r);
+void replay_begin(struct replay *r, uint16_t run);                             /* the transport must be empty, the cores loaded again */
+/* One loop over all the participants; it never waits. 1: every lot has arrived, right, and every credit is back. 0: not yet. -1: see error. */
+int replay_step(struct replay *r);
+/* who is waiting for what, for a run that does not go on */
+void replay_waiting(const struct replay *r, char *text, size_t size);
+
+/* ------------------------------------------------------------------ many rounds */
+struct replay_board {                          /* what only the owner of the real FPGA can do. Each one returns 0, or -1 */
+  void *ctx;
+  int (*load)(void *ctx, uint16_t run);        /* the cores as at the start of the recording, with the run number BEFORE this one (ISA v4 §5.6) */
+  int (*start)(void *ctx, uint16_t run);       /* start it, for the Vcycles and with the mask of the recording */
+  int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors */
+  uint64_t (*now_us)(void *ctx);               /* called at every loop */
+};
+/* rounds times: load, start, replay until the end, check; run numbers first_run, first_run + 1... (16 bits, they wrap). Stops at the first thing wrong,
+ * and when no lot nor credit moves for stall_us: `error` says in which round, and who was waiting. Returns the rounds that went right. */
+uint32_t replay_many(struct replay *r, const struct replay_board *board, uint32_t rounds, uint16_t first_run, uint64_t stall_us);
+
+#ifdef __cplusplus
+}
+#endif
+#endif

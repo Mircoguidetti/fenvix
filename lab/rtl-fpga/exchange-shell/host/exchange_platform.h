@@ -5,7 +5,7 @@
  *   prepare_machine.sh                       once per boot, as root
  *   xs_open(&m, &config)                     every FPGA is off, the memory is ours
  *   reset every core that will be used       (the caller: that bit belongs to the CL)
- *   fnxs_accendi(&m.host)                    then load the cores, then fnxs_manda / fnxs_ricevi / ...
+ *   fnxs_turn_on(&m.host)                    then load the cores, then fnxs_send / fnxs_receive / ...
  *   xs_close(&m)                             every FPGA is off again
  *
  * To load an AFI again: xs_close BEFORE the load, even if it says -1, and xs_open after. The load can turn the bus master off and take the
@@ -41,7 +41,7 @@ struct xs_config {
 };
 
 struct xs_machine {
-  struct fnxs_host host;                    /* host.n FPGAs in use; host.tutte FPGAs with the exchange, all turned off by xs_open */
+  struct fnxs_host host;                    /* host.n FPGAs in use; host.all FPGAs with the exchange, all turned off by xs_open */
   int slot[XS_MAX_FPGAS];                   /* AWS slot of each FPGA of `host` */
   int wanted_node[9], node[9];              /* NUMA node asked for and obtained, per reader (8: the host); -1: unknown, no preference */
   int register_errors;                      /* register accesses refused by the SDK since xs_open */
@@ -51,7 +51,7 @@ struct xs_machine {
   uint64_t va[9];
 };
 
-/* 0: every FPGA with the exchange is off, the ring files are mapped, the bus masters are on, `host` is ready for fnxs_accendi.
+/* 0: every FPGA with the exchange is off, the ring files are mapped, the bus masters are on, `host` is ready for fnxs_turn_on.
  * -1: see `error`; everything taken here has been released. No memory is touched before every FPGA is known to be off. */
 int xs_open(struct xs_machine *m, const struct xs_config *config);
 

@@ -1,0 +1,54 @@
+# UVM reference bench on lr10 (97 cores): too big for the shared container, so one free machine for each number of agents.
+# Starts at every push of this file or of the trigger file on claude/agenti (docs/rtl-fpga/uvm-reference-bench/PIANO.md, check 5).
+# The chip Verilog has no license: it is downloaded on the machine and never printed or uploaded (warnings quote it: only counts are shown).
+name: uvm-reference-bench
+on:
+  push:
+    branches: [claude/agenti]
+    paths:
+      - .github/workflows/uvm-reference-bench.yml
+      - lab/rtl-fpga/uvm-reference-bench/ci-trigger.txt
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lr10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        agents: [1, 8, 22]
+    env:
+      DEST: /home/runner/strumenti
+      FNX_STRUMENTI: /home/runner/strumenti
+      DEMO: /home/runner/parendi
+      B: lab/rtl-fpga/uvm-reference-bench
+    steps:
+      - uses: actions/checkout@v4
+      - name: packages, disk and swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q autoconf bison clang lld llvm python3-venv make g++ perl
+          sudo fallocate -l 24G /swap-fnx && sudo chmod 600 /swap-fnx && sudo mkswap /swap-fnx && sudo swapon /swap-fnx
+          free -g; df -h / | tail -1; nproc
+      - name: tools
+        run: bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
+      - name: chip and program
+        run: |
+          bash $B/prepare.sh BigRocket10x10CoreMeshConfig "$HOME/lr10"
+          python3 -I $B/sw/make_hex.py "$HOME/t97_3.hex" 97 3
+          sha256sum "$HOME/t97_3.hex"
+      - name: build
+        run: |
+          JOBS=2 bash $B/build.sh "$HOME/lr10" > "$RUNNER_TEMP/build.log" 2>&1 && rc=0 || rc=$?
+          grep -cE '^%Warning' "$RUNNER_TEMP/build.log" || true
+          grep -E '^%Error|^real|^- Verilator: Wall' "$RUNNER_TEMP/build.log" | cut -c1-160 || true
+          free -g; exit $rc
+      - name: run
+        run: |
+          (while sleep 300; do date -u +%T; free -m | sed -n 2p; done) &
+          bash $B/run.sh "$HOME/lr10" "$HOME/t97_3.hex" ${{ matrix.agents }} 1 +WINDOW=120000 +MAX_OPEN=300000 && rc=0 || rc=$?
+          grep -hE '^UVM_(INFO|WARNING|ERROR|FATAL) .*\[(END|CHECKS|REQUESTS|QUIET|PROTOCOL|COHERENCE|DATA|RESULT|TRAFFIC|TIMEOUT|CFG)\]|^UVM_(ERROR|FATAL) :' "$HOME"/lr10/logs/*.log | cut -c1-3000 | head -40
+          exit $rc

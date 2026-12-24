@@ -1,0 +1,31 @@
+# One FPGA with the exchange and 1-7 fakes (lab/rtl-fpga/f2-exchange-prep) on real huge pages: it reserves pages and mounts a hugetlbfs, which the
+# development container cannot do. Free standard runner, a few minutes, no artifacts, no secrets: the result is in the printed lines.
+name: f2-exchange-prep
+on:
+  push:
+    branches: [claude/agenti]
+    paths:
+      - lab/rtl-fpga/f2-exchange-prep/host/**
+      - lab/rtl-fpga/f2-exchange-prep/tests/huge_pages*
+      - .github/workflows/f2-exchange-prep.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  huge-pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lab/rtl-fpga/f2-exchange-prep
+            lab/rtl-fpga/exchange-shell
+            lab/rtl-fpga/scambio-pcim/host
+      - name: the AWS SDK, at the commit the project uses
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$RUNNER_TEMP/aws-fpga"
+          git -C "$RUNNER_TEMP/aws-fpga" sparse-checkout set sdk/userspace
+          git -C "$RUNNER_TEMP/aws-fpga" checkout -q c0671419010779e0ebcc136987ba2c8fd167b063
+      - name: huge pages
+        run: bash lab/rtl-fpga/f2-exchange-prep/tests/huge_pages.sh "$RUNNER_TEMP/aws-fpga" --faults

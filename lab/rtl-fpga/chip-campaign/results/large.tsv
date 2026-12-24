@@ -1,0 +1,13 @@
+name	project	commit	top	group	cells	logic_cells	memory_bits	files	error
+openc910	https://github.com/XUANTIE-RV/openc910	b91c90914c19f114d35c8f6b73408eb241ed847c	openC910	large	~4682884	3634308	1048576	485 files, yosys	
+openc906	https://github.com/XUANTIE-RV/openc906	b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f	openC906	large	~996333	412781	583552	260 files, yosys	
+opene902	https://github.com/XUANTIE-RV/opene902	991836411b405ac6a0a8d7668f2f5de6fa2a5b8c	openE902	medium	51230	51230	0	88 files, yosys	
+nyuzi	https://github.com/jbush001/NyuziProcessor	55b7220ab456e75359ac0184128920410b11ed3e	nyuzi_top	not measured				45 files	  what():  std::bad_alloc (exit -6)
+veer-eh1	https://github.com/chipsalliance/Cores-VeeR-EH1	d04b1c7ae675a63dc4307cacfd10547ec937b928	veer_wrapper	large by memory	~931658	148042	783616	45 files, sv2v, then yosys	
+veer-eh2	https://github.com/chipsalliance/Cores-VeeR-EH2	32bdfe24c0194a5b625a70624144e4c6dec5f682	eh2_veer_wrapper	not measured				51 files	ERROR: Compilation failed (exit 1)
+ara	https://github.com/pulp-platform/ara	56f1008049d98915a39aa068c1d3d0b6d9d25668	ara_soc	not measured				373 files	ERROR: Exception: std::bad_alloc (exit 1)
+redmule	https://github.com/pulp-platform/redmule	bda4b9fa3a0ef9ec84dee7cc4c3078dcd40460ef	redmule_mm_wrap	not measured				548 files	ERROR: Compilation failed (exit 1)
+pulpissimo	https://github.com/pulp-platform/pulpissimo	bfc3d9a1ef72443464509a22d948f0a6f5b65b4c	pulpissimo	not measured				596 files	ERROR: Compilation failed (exit 1)
+cva6	https://github.com/openhwgroup/cva6	bc70d82da186048a64b95060fb22f388895a2909	cva6	not measured				242 files	ERROR: Compilation failed (exit 1)
+caliptra	https://github.com/chipsalliance/caliptra-rtl	078c5f06133cc31f4c5b192b1dc215796ee4781b	caliptra_top	not measured				530 files	ERROR: Compilation failed (exit 1)
+verigpu	https://github.com/hughperkins/VeriGPU	301c7cec9d5598d9c6854fac2314d7009f714760	gpu_die	not measured				14 files	ERROR: Compilation failed (exit 1)

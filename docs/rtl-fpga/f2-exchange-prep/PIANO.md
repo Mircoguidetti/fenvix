@@ -1,0 +1,90 @@
+# Piano: preparare la prova dello scambio su una sola FPGA vera (24/12/2026)
+
+Incarico: `../lavori-lanciabili/CONTROLLO-24-12-scambio.md`, "PUÒ PARTIRE" (parte gratis di QK, `../tabella-di-marcia/QUOTA-AWS.md`). Contratto: `../scambio-pcim/SCAMBIO.md`.
+Codice in `lab/rtl-fpga/f2-exchange-prep/`, in inglese; i messaggi che legge Mirco in italiano. Costo di questo lavoro: 0 €. Niente server, depositi o ruoli veri: solo AWS finto. Le scelte sono "decise da Claude, da rivedere".
+
+**Che cosa si fa, in ordine:** (1) comandi per salvare la sintesi e creare l'immagine FPGA (AFI); (2) freni di spesa per una corsa di circa 20 ore; (3) le altre 1-7 FPGA finte.
+**Che cosa non si fa:** circuito piccolo, caricatore, corsa Q1, lancio di qualunque cosa. Le cartelle degli altri si leggono al commit 81d57f47 e non si cambiano.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato, la cifratura:** l'AFI vuole un progetto cifrato. La guida del comando `create-fpga-image` dice "The location of the encrypted design checkpoint in Amazon S3" ([AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-fpga-image.html)), e un dipendente AWS, a chi chiede se senza cifratura l'AFI si crea, risponde che la creazione fallisce ([re:Post](https://repost.aws/questions/QUmvv4pJxeRiuzkXuzKW9ebg/error-generated-from-encrypted-envelope), 2020, scritto per la F1). Nei file del kit F2 (commit c0671419) l'obbligo non è scritto: il file è solo chiamato "encrypted" (`AFI_Manifest.md` r. 3, `AWS_CLI_FPGA_Commands.md` r. 80, guida AFI r. 5 e 18). Quindi la sintesi per l'AFI si fa **senza `--no-encrypt`**. La sintesi di prova del 25/12 usa `--no-encrypt` e non salva il file: resta una misura, non un'immagine.
+- **Verificato, l'allarme di AWS:** con periodi sotto l'ora arriva a 24 ore; con periodi da un'ora in su arriva a 7 giorni ([PutMetricAlarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html)). Per 20 ore basta il primo. **Il 21/12 è stato creato, ma nessuno l'ha mai visto scattare:** la macchina si è spenta prima. Si può provare gratis alla fine di Q1 o di Q2 con `set-alarm-state`.
+- **Verificato, i permessi:** chi crea l'AFI deve poter leggere e scrivere nel deposito; AWS non chiede una regola sul deposito ([guida IAM del kit](https://awsdocs-fpga-f2.readthedocs-hosted.com/latest/developer-resources/Setting-up-IAM-roles-for-devkit-use.html)).
+- **Verificato, il file:** il kit impacchetta anche una sintesi con i tempi violati (`aws_build_dcp_from_cl.py`, `generate_dcp_tarball`), avvisando soltanto.
+- **NON verificabile gratis:** che AWS accetti il nostro file; quanto dura la creazione ("can take hours", guida AFI); se tenere un'AFI costa (cercato nella pagina F2 e nella guida AFI: non c'è scritto un prezzo). Tutto quello che riguarda la shell vera.
+
+## 1. Comandi per l'AFI (`aws/`)
+Si lanciano da CloudShell come gli altri, tranne `save_dcp.sh` che gira sulla macchina della sintesi.
+
+| File | Cosa fa |
+| --- | --- |
+| `storage.sh create` | deposito S3 `fnx-afi-<12 lettere a caso>`, privato, con scadenza automatica a 30 giorni solo per `dcp/`; ruolo IAM `fnx-afi-writer` che può **solo scrivere** sotto `dcp/` e `results/` di quel deposito, con il suo profilo. Rilanciabile. Chiede di scrivere `si` in `FNX_SI`: è il sì a parte per il ruolo |
+| `save_dcp.sh` | dopo la build, prima dello spegnimento: controlla che il pacchetto ci sia, che il manifesto e l'impronta tornino, dice se i tempi sono violati e se è cifrato (`pragma protect` nei `.v .sv .vh .inc` che il kit lascia in `src_post_encryption`; i `.svh` il kit non li cifra, `encrypt.tcl` r. 38). Il pacchetto queste due cose non le dice (il kit cambia nome al file con i tempi violati), quindi le scrive in un file accanto; carica con SHA-256 controllato da S3 (`put-object --checksum-sha256`, fino a 5 GB) e rilancia 3 volte; scrive righe `FNX\|`. Tempo massimo 15 minuti (nella sintesi del core v4 ne restano 43 liberi) |
+| `make_afi.sh` | controlla il file, chiama `create-fpga-image` con un `client-token` fatto da impronta, deposito e numero del tentativo (rilanciarlo non crea un doppione, e dopo un fallimento si può riprovare: con lo stesso token AWS non fa niente), aspetta al più 15 minuti per volta e si rilancia finché l'immagine è pronta; se fallisce scarica i log. Rifiuta un file non cifrato, con i tempi violati o senza il file accanto, se non lo si forza |
+| `storage.sh delete` | cancella file, deposito, ruolo e profilo. Si ferma se una nostra AFI è ancora in preparazione (AWS sta leggendo il file), se una macchina con quel ruolo è accesa, o se ci sono risultati di una corsa che `collect.sh` non ha scaricato. Alla fine rilegge da AWS che non resti niente |
+| `delete_afi.sh` | a parte, dopo Q2: vuole l'identificativo scritto a mano, controlla che l'AFI sia nostra e con la nostra etichetta |
+
+**Perché un ruolo e non un indirizzo firmato:** la sintesi dura fino a 16 ore e un indirizzo firmato da CloudShell muore con le credenziali della sessione. Le righe da aggiungere ai comandi della sintesi (profilo nel lancio, `save_dcp.sh` dopo la build, niente `--no-encrypt`) si scrivono nei risultati: quei file sono di altri.
+
+## 2. Freni per 20 ore (`aws/`)
+Meccanismo di `fase3a/aws/` e `core-v4-shell/aws/`, tempi nuovi in un posto solo, `limits.sh`:
+
+| Passo | Minuti al massimo |
+| --- | --- |
+| avvio, contato dall'accensione | 15 |
+| preparazione (file, driver, immagine) | 45 |
+| corsa | 1.200 |
+| salvataggio dei risultati | 10 |
+| spegnimento dopo il salvataggio | 10 (60 se il salvataggio non è riuscito, mai oltre il tetto) |
+| **tetto dall'avvio** (`CAP_MIN`) | **1.330**: 45 + 1.200 + 10 + 60, più 15 di margine |
+
+Freni, dal più vicino al più lontano:
+1. tempo massimo di ogni passo;
+2. **corsa ferma:** se il programma non scrive avanzamento per 20 minuti si chiude, si salvano i risultati e la macchina si spegne (nuovo: 20 ore a vuoto costano 45 €);
+3. **spegnimento a fine lavoro** (nuovo: prima la macchina restava accesa fino a `raccogli`; qui i risultati vanno su S3);
+4. `shutdown` programmato e `poweroff -f` di riserva, al tetto;
+5. allarme CloudWatch che la termina da fuori, 266 periodi da 5 minuti;
+6. `launch.sh` non accende se ce n'è già una, e la termina se non parte o se l'allarme non si crea; `collect.sh` la termina se è oltre il tetto. **`collect.sh` scarica i risultati da S3, ne controlla le impronte e segna sul deposito che ci sono:** sono 20 ore pagate e sulla macchina non resta niente.
+
+`launch.sh` accende una f2.6xlarge con un programma da lanciare dato per nome (`FNX_PAYLOAD`), perché quello di Q2 non c'è ancora: qui si prova con uno finto. Costo in due modi (`cost.py`, `cost.awk`), con i prezzi di `fase3a/costo.py`: atteso circa 45 € per 20 ore, sotto i 68 € di QA anche al tetto.
+
+## 3. Le altre FPGA finte (`host/`, C11)
+```
+programma host ── fnxs_host.h (com'è) ── mixed_platform ─┬─ xs_open/xs_close (com'è) ── la FPGA vera, numero R
+                                                         └─ peers: 1-7 FPGA finte (registri + anelli)
+recording ── replay: per ogni finta e per l'host manda i lotti registrati, confronta quelli della vera
+```
+- **`mixed_platform.{h,c}`:** chiama `xs_open` per la sola FPGA vera, così lucchetto, spegnimento e bus master restano quelli già provati; poi mappa una pagina grande per ogni finta, stessa cartella (`fake-1`, `fake-2`... in ordine, non con il numero del partecipante: così cambiare il numero della vera non chiede una decima pagina, e `prepare_machine.sh` ne riserva 9), controlla che gli indirizzi fisici siano tutti diversi e riempie un `fnxs_host` da N partecipanti dove la vera ha il numero scelto. Se la macchina ha più di una FPGA con lo scambio, si ferma. Alla chiusura spegne prima la vera, poi lascia la memoria; i file non si cancellano mai (regola 8).
+- **`peers.{h,c}`:** ogni finta è un modello in C del modulo visto da fuori: 128 registri con le regole di §5 (scritture rifiutate da accesa, sessione, stato), e invio e ricezione scritti nuovi da §2-4, firmati con il suo numero. Gli indirizzi degli anelli li prende **dai suoi registri**, tradotti da fisici a virtuali: se `fnxs_turn_on` scrive un indirizzo sbagliato, si vede.
+- **`recording` e `replay.{h,c}`:** il file tiene la tabella dei lotti, l'ordine per coppia e le parole di ogni ciclo. Una finta manda i lotti del ciclo k solo quando ha ricevuto quelli della vera del ciclo k − 1 e ha i crediti. I lotti della vera si confrontano parola per parola (solo le voci che contano, contratto §2). A ogni giro: trasporto vuoto, core ricaricati da una funzione data da fuori, `corsa` nuova, scambio sempre acceso. I lotti fra due finte non viaggiano: la vera non li vede.
+- **Guasti apposta** dentro `peers`, spenti di norma: CRC sbagliato (che poi si aggiusta, o per sempre), sessione vecchia, credito perso, finta lenta, campanello prima delle righe. `replay` dice sempre chi aspetta cosa.
+
+## 4. Prove
+
+| # | Prova | Che cosa prende |
+| --- | --- | --- |
+| 1 | un `fnxs_exchange` vero in Verilator e 1-7 finte più l'host, lotti e crediti a caso, memoria e arbitro di `scambio-pcim/bench/memory.h`; diretto e dietro `exchange_shell`; anche vicino al giro di `pos` | lotto o credito perso, doppio, fuori ordine, sbagliato |
+| 2 | si registra una corsa con 2-8 FPGA tutte simulate (copia di `real_cores.cpp` con una spia in più, controllata dal modello); poi ogni FPGA a turno fa la vera e le altre sono finte. Ogni parola di ogni ciclo uguale, stato finale dei core uguale al modello. Una registrazione ripetuta 100 volte con `corsa` nuova, passando anche dal giro dei 16 bit. Si scrive quanti cicli copre e quanta memoria usa | la FPGA vera che si accorge di essere sola |
+| 3 | `mixed_platform.c` sopra l'SDK finto di `exchange-shell`, 1 FPGA elencata e 1-7 finte: accende, scambia, spegne; ogni errore; programma ucciso a metà; con ASan e UBSan. La prova 2 passa dalla stessa piattaforma sopra l'OCL simulato | indirizzi, numeri, ordine spegni e mappa |
+| 4 | i cinque guasti dell'incarico (CRC, sessione vecchia, credito perso, finta lenta, spegnimento a metà) nel banco 1 e nel 2 | guasti che passano zitti |
+| 5 | AWS finto che tiene lo stato: alla fine l'elenco di quello che resta deve essere vuoto, tranne quello che i comandi dichiarano di lasciare (l'AFI e il ruolo di servizio degli allarmi, con scritto come si tolgono; un avviso di spesa AWS, "budget", questi comandi non lo creano); ogni errore di AWS nel punto peggiore; il pacchetto lo fa il **vero** script del kit con un Vivado finto; davanti al finto c'è la **vera** AWS CLI (gli argomenti, le attese e le risposte li tratta lei; si sostituisce solo la chiamata in rete), e il finto controlla anche i valori che la CLI lascia passare: nomi ammessi, politiche IAM, limiti dell'allarme; freni provati con i minuti accorciati | comandi scritti male, cose dimenticate accese |
+| 6 | un guasto alla volta nel nostro codice (`run_faults.py`) | prove che non provano niente |
+
+**Dove girano:** qui, 4 processi. Su GitHub ogni macchina rifarebbe l'installazione: qui è durata 5 minuti (MISURATO oggi), più di quello che si risparmia. Le pagine grandi vere si possono provare solo lì: le lancia `tests/huge_pages.sh` con `.github/workflows/f2-exchange-prep.yml`, l'unico file fuori dalle due cartelle (via libera del coordinatore, regola 4 del progetto).
+
+## 5. Limiti dichiarati
+- Le finte ripetono, non calcolano. Venti ore vere si coprono ripetendo una corsa corta: errori che nascono solo dopo milioni di cicli diversi non si vedono.
+- Le finte sono più veloci e più vicine di FPGA vere: la prova dice se lo scambio è giusto, non quanto è veloce con 8.
+- L'ordine delle scritture di una FPGA vista da un'altra FPGA (contratto §7) qui si vede solo dal processore.
+- La regola "ciclo k dopo k − 1" vale con un Vcycle in volo, l'unico modo che il core v4 accetta (`carica4.py` r. 67). Con due va ripensata.
+- Con la strada B si rifanno la registrazione e la prova 2.
+
+## 6. Stima e piano B
+Comandi AFI 0,3 g; freni 0,3 g; finte 0,8 g; revisioni 0,3 g: **1,7 g** (STIMATO). Piano B: se la registrazione pesa troppo, meno cicli per giro; se `xs_open` non bastasse, una copia sua nella cartella nuova.
+
+## 7. Revisione
+Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore esterno nuovo (solo file e domanda; Codex non è installato). Rapporti in `gstack/`.
+
+| Giro | Skill | Revisore esterno | Dopo |
+| --- | --- | --- | --- |
+| 1 (piano) | `plan-eng-review`: 0 / 0 / 6 / 6 PULITO (`gstack/01`) | 0 / 0 / 4 / 5 PULITO (`gstack/01b`) | corretti tutti (14 diversi). Le correzioni le rilegge il giro sul codice, che ha come bersaglio anche il piano |

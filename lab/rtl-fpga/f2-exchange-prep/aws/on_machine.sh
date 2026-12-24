@@ -1,0 +1,93 @@
+#!/bin/bash
+# Runs on the f2.6xlarge (root), started by the user data of launch.sh, which has already set the two brakes at CAP_MIN and checked this file.
+# Steps, each with its own time limit (limits.sh): files -> can we write on S3? -> payload prepare -> payload run -> results on S3 -> off.
+# The payload is a bash script of the repo, started in the folder of the files:
+#   <payload> prepare      drivers, huge pages, FPGA image $FNX_AGFI. Exit code not 0: no run
+#   <payload> run          the run. It must add something to $FNX_OUT/progress.txt at least every STALL_MIN minutes, or it is stopped.
+#   everything it leaves in $FNX_OUT goes to S3: a copy every PARTIAL_EVERY_MIN, and all of it at the end, however the run ends.
+#   To stop it: SIGTERM to all its processes, SIGKILL 60 s later. On SIGTERM it should turn the exchange off (contract, rule 8).
+# Prints FNX|... lines on the console of the machine, which launch.sh and collect.sh read.
+D=${FNX_DIR:-/root/fnx}; mkdir -p "$D/files" "$D/out"; exec >> "$D/on_machine.log" 2>&1
+set -u
+export HOME=${HOME:-/root} FNX_OUT=$D/out FNX_LOG=$D/lines.log FNX_CON=${FNX_CON:-/dev/ttyS0}
+[ -w "$FNX_CON" ] || FNX_CON=/dev/console
+MIN_S=${FNX_MIN_S:-60}                                                        # seconds in a minute: less only in the tests
+T0=${FNX_T0:-$(date +%s)}
+now() { echo $(($(date +%s) - T0)); }
+say() { echo "FNX|$*" | cut -c1-300 | tee -a "$FNX_LOG" >> "$FNX_CON"; }
+s3() { FNX_SAVE_MAX_S=$1 bash "$D/files/save_dcp.sh" "${@:2}"; }              # s3 <max seconds> check|put ...
+
+pack() { tar -czf "$1" -C "$D" out; [ $? -le 1 ]; }                          # 1: a file changed while it was read; the archive is there
+
+finish() { # finish <outcome>: results on S3, then off. If S3 does not take them: try again for HOLD_MIN, never past the cap
+  local outcome=$1 saved=no hold end=$((OFF_AFTER_MIN * MIN_S))
+  say "SAVE|$(now)s|$1"
+  cp "$FNX_LOG" "$D/on_machine.log" "$FNX_OUT/" 2>/dev/null
+  save() { # save <seconds for each file>: what is already done is not done again
+    if [ ! -s "$D/DONE" ]; then
+      pack "$D/results.tar.gz" || { say "ERRORE|archivio dei risultati non riuscito"; : > "$D/partial.tar.gz"; return 1; }          # room on the disk for the next time
+      printf 'sha256=%s\nsize=%s\noutcome=%s\nseconds=%s\ncommit=%s\nagfi=%s\n' "$(sha256sum "$D/results.tar.gz" | cut -c1-64)" "$(stat -c %s "$D/results.tar.gz")" "$outcome" "$(now)" "$FNX_SHA" "${FNX_AGFI:-}" > "$D/DONE"
+    fi
+    s3 "$1" put "$FNX_BUCKET" "$D/results.tar.gz" "results/$FNX_RUN/results.tar.gz" && s3 "$1" put "$FNX_BUCKET" "$D/DONE" "results/$FNX_RUN/DONE"
+  }
+  save $((SAVE_MAX_MIN * MIN_S / 2)) && saved=yes
+  hold=$(($(now) + HOLD_MIN * MIN_S)); [ $hold -lt $(((CAP_MIN - 5) * MIN_S)) ] || hold=$(((CAP_MIN - 5) * MIN_S))
+  while [ $saved = no ] && [ "$(now)" -lt $hold ]; do say "ERRORE|risultati non salvati, riprovo"; sleep $((5 * MIN_S)); save $((5 * MIN_S)) && saved=yes; done
+  [ $saved = yes ] && say "END|$1|salvato in results/$FNX_RUN" || say "END|$1|non salvato"
+  # a new order replaces the one at the cap, so never a later one; poweroff -f at the cap stays anyway
+  [ $(($(now) + end)) -lt $((CAP_MIN * MIN_S)) ] && shutdown -h +$OFF_AFTER_MIN "f2 exchange: done"
+  exit 0
+}
+
+stop_group() { # stop_group <pid = group>: SIGTERM, up to 60 s, SIGKILL
+  local i; kill -TERM -- "-$1" 2>/dev/null
+  for i in $(seq 1 60); do kill -0 -- "-$1" 2>/dev/null || return; sleep "$(awk "BEGIN {print $MIN_S / 60}")"; done
+  kill -KILL -- "-$1" 2>/dev/null
+}
+strays() { # what the payload left running outside its group (setsid, daemons): they all have FNX_STEP in their environment
+  local p
+  for p in /proc/[0-9]*; do tr '\0' '\n' 2>/dev/null < "$p/environ" | grep -qxF "FNX_STEP=$1" && kill -KILL "${p#/proc/}" 2>/dev/null; done
+}
+size() { stat -c %s "$FNX_OUT/progress.txt" 2>/dev/null || echo 0; }
+
+step() { # step prepare|run <max minutes>: RESULT = ok | code N | time | stalled
+  local pid start last seen partial rc
+  ( cd "$D/files" && export FNX_STEP=$FNX_RUN-$1 && exec setsid bash "$PAYLOAD" "$1" ) > "$FNX_OUT/$1.log" 2>&1 & pid=$!
+  start=$(now); last=$start; seen=$(size); partial=$start; RESULT=""
+  while kill -0 $pid 2>/dev/null; do
+    sleep "$(awk "BEGIN {print $MIN_S / 6}")"
+    [ $(($(now) - start)) -lt $(($2 * MIN_S)) ] || { RESULT=time; break; }
+    [ "$1" = run ] || continue
+    if [ "$(size)" != "$seen" ]; then seen=$(size); last=$(now); fi
+    [ $(($(now) - last)) -lt $((STALL_MIN * MIN_S)) ] || { RESULT=stalled; break; }
+    if [ $(($(now) - partial)) -ge $((PARTIAL_EVERY_MIN * MIN_S)) ]; then partial=$(now)
+      say "PROGRESS|$(now)s|$(tail -n 1 "$FNX_OUT/progress.txt" 2>/dev/null | tr -cd ' -~' | cut -c1-200)"
+      pack "$D/partial.tar.gz" && s3 $((3 * MIN_S)) put "$FNX_BUCKET" "$D/partial.tar.gz" "results/$FNX_RUN/partial.tar.gz" || true
+    fi
+  done
+  if [ -n "$RESULT" ]; then stop_group $pid; wait $pid 2>/dev/null
+  else wait $pid; rc=$?; [ $rc = 0 ] && RESULT=ok || RESULT="code $rc"; kill -KILL -- "-$pid" 2>/dev/null; fi             # nothing it left running stays
+  [ "$1" = prepare ] || strays "$FNX_RUN-$1"                                 # what `prepare` leaves running may be a service of the run
+  say "$1|$(now)s|$RESULT"
+}
+
+say "START|$(date -u +%FT%TZ)|commit=${FNX_SHA:0:12}|run=$FNX_RUN"
+IFS=';' read -ra PRINTS <<<"${FNX_PRINTS:-}"; N=0
+for c in "${PRINTS[@]}"; do
+  read -r h f <<<"$c"; [ -n "${f:-}" ] || continue
+  b=$D/files/$(basename "$f")
+  timeout -k 5 300 curl -fsSL --retry 3 -m 60 "https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/$f" -o "$b"
+  [ "$(sha256sum "$b" 2>/dev/null | cut -c1-64)" = "$h" ] || { say "END|ERRORE file $f mancante o diverso dal commit|non salvato"; shutdown -h +5; exit 1; }
+  N=$((N + 1))
+done
+[ $N -ge 3 ] || { say "END|ERRORE solo $N file|non salvato"; shutdown -h +5; exit 1; }
+. "$D/files/limits.sh"
+[ -n "${FNX_LIMITS:-}" ] && . "$FNX_LIMITS"                                                                                # tests only
+PAYLOAD=$(basename "$FNX_PAYLOAD")
+# without a place for the results 20 hours would be thrown away: stop now. STARTED tells collect.sh that the run is alive when the console does not
+date -u +%FT%TZ > "$D/STARTED"
+s3 $((5 * MIN_S)) check "$FNX_BUCKET" && s3 $((5 * MIN_S)) put "$FNX_BUCKET" "$D/STARTED" "results/$FNX_RUN/STARTED" || { say "END|ERRORE questa macchina non scrive nel deposito|non salvato"; shutdown -h +5; exit 1; }
+: > "$FNX_OUT/progress.txt"
+step prepare "$PREP_MAX_MIN"; [ "$RESULT" = ok ] || finish "ERRORE preparazione: $RESULT"
+step run "$RUN_MAX_MIN"
+case "$RESULT" in ok) finish ok;; time) finish "tempo massimo";; stalled) finish "ERRORE ferma da $STALL_MIN minuti";; *) finish "ERRORE corsa: $RESULT";; esac

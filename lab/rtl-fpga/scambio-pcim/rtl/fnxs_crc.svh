@@ -1,5 +1,5 @@
-// Scritto da genera_crc.py: non si cambia a mano. CRC-32C di una riga da 512 bit, bit j = ^(M[j] & riga), M[j] = CRC_M[512*j +: 512].
-localparam logic [16383:0] CRC_M = {        // M[31] in alto
+// Written by make_crc.py: not to be changed by hand. CRC-32C of a 512-bit line, bit j = ^(M[j] & line), M[j] = CRC_M[512*j +: 512].
+localparam logic [16383:0] CRC_M = {        // M[31] at the top
   512'h8fc8e57b1c379612ef13a98c0caa668f7af0ddecb0ba2e1d74b4fa052fa89ebcdafe84cc3f42047bdd0f0986f682723823479c6553509b391eed2c2ed33061ae,
   512'h47e472bd8e1bcb097789d4c606553347bd786ef6585d170eba5a7d0297d44f5e6d7f42661fa1023dee8784c37b41391c11a3ce32a9a84d9c8f769617699830d7,
   512'h23f2395ec70de584bbc4ea63032a99a3debc377b2c2e8b875d2d3e814bea27af36bfa1330fd0811ef743c261bda09c8e08d1e71954d426ce47bb4b0bb4cc186b,
@@ -33,19 +33,19 @@ localparam logic [16383:0] CRC_M = {        // M[31] in alto
   512'h3f2395ec70de584bbc4ea63032a99a3debc377b2c2e8b875d2d3e814bea27af36bfa1330fd0811ef743c261bda09c8e08d1e71954d426ce47bb4b0bb4cc186b9,
   512'h1f91caf6386f2c25de2753181954cd1ef5e1bbd961745c3ae969f40a5f513d79b5fd09987e8408f7ba1e130ded04e470468f38caa6a136723dda585da660c35c
 };
-// 8 pezzi da 64 bit: il primo stadio. Il secondo è lo XOR dei pezzi (crc_unisci).
-function automatic logic [255:0] crc_pezzi(input logic [511:0] d);
+// 8 pieces of 64 bits: the first stage. The second one is the XOR of the pieces (crc_join).
+function automatic logic [255:0] crc_pieces(input logic [511:0] d);
   for (int j = 0; j < 32; j++)
-    for (int g = 0; g < 8; g++) crc_pezzi[j*8 + g] = ^(CRC_M[j*512 + g*64 +: 64] & d[g*64 +: 64]);
+    for (int g = 0; g < 8; g++) crc_pieces[j*8 + g] = ^(CRC_M[j*512 + g*64 +: 64] & d[g*64 +: 64]);
 endfunction
-function automatic logic [31:0] crc_unisci(input logic [255:0] p);
-  for (int j = 0; j < 32; j++) crc_unisci[j] = ^p[j*8 +: 8];
+function automatic logic [31:0] crc_join(input logic [255:0] p);
+  for (int j = 0; j < 32; j++) crc_join[j] = ^p[j*8 +: 8];
 endfunction
-// il registro spostato di una riga: M·{0, s}
-function automatic logic [31:0] crc_avanti(input logic [31:0] s);
-  for (int j = 0; j < 32; j++) crc_avanti[j] = ^(CRC_M[j*512 +: 32] & s);
+// the register moved by one line: M·{0, s}
+function automatic logic [31:0] crc_advance(input logic [31:0] s);
+  for (int j = 0; j < 32; j++) crc_advance[j] = ^(CRC_M[j*512 +: 32] & s);
 endfunction
-// il contributo dei byte 20-23 di una riga: serve a togliere dalla testata letta il suo campo crc
-function automatic logic [31:0] crc_campo(input logic [31:0] c);
-  for (int j = 0; j < 32; j++) crc_campo[j] = ^(CRC_M[j*512 + 160 +: 32] & c);
+// the contribution of bytes 20-23 of a line: it serves to take its crc field out of the header that was read
+function automatic logic [31:0] crc_field(input logic [31:0] c);
+  for (int j = 0; j < 32; j++) crc_field[j] = ^(CRC_M[j*512 + 160 +: 32] & c);
 endfunction

@@ -1,0 +1,32 @@
+PASS | agents 1 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times | walltime 50.640 s allocated 21 MB | exit 0
+PASS | agents 2 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times | walltime 46.860 s allocated 23 MB | exit 0
+PASS | agents 4 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times | walltime 48.346 s allocated 23 MB | exit 0
+PASS | agents 8 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times | walltime 53.829 s allocated 24 MB | exit 0
+FAIL | agents 1 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 1 applied 1 times | walltime 84.868 s allocated 22 MB | exit 0
+FAIL | agents 2 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 1 applied 1 times | walltime 85.251 s allocated 23 MB | exit 0
+FAIL | agents 4 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 105728 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 1 applied 1 times | walltime 28.648 s allocated 23 MB | exit 0
+FAIL | agents 8 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 105728 | errors 4 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 3 | FAULT 1 applied 1 times | walltime 35.356 s allocated 24 MB | exit 0
+PASS | agents 1 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | test finished at cycle 169745 | errors 0 fatal 0 warnings 0 | | FAULT 2 applied 5491 times | walltime 50.277 s allocated 22 MB | exit 0
+FAIL | agents 2 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | test finished at cycle 169768 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 2 applied 5491 times | walltime 48.586 s allocated 23 MB | exit 0
+FAIL | agents 4 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | test finished at cycle 169768 | errors 14 fatal 0 warnings 0 | [COHERENCE] 13 [RESULT] 1 | FAULT 2 applied 5491 times | walltime 55.650 s allocated 23 MB | exit 0
+FAIL | agents 8 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | no end | errors 50 fatal 0 warnings 0 | [COHERENCE] 50 | FAULT 2 applied 1822 times | walltime 19.916 s allocated 24 MB | exit 0
+PASS | agents 1 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 3 applied 40 times | walltime 44.845 s allocated 22 MB | exit 0
+FAIL | agents 2 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 3 applied 40 times | walltime 44.691 s allocated 23 MB | exit 0
+FAIL | agents 4 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 3 applied 40 times | walltime 43.162 s allocated 23 MB | exit 0
+FAIL | agents 8 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 13 fatal 0 warnings 0 | [DATA] 12 [RESULT] 1 | FAULT 3 applied 40 times | walltime 41.370 s allocated 24 MB | exit 0
+PASS | agents 1 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 4 applied 1 times | walltime 39.609 s allocated 22 MB | exit 0
+FAIL | agents 2 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 4 applied 1 times | walltime 37.572 s allocated 23 MB | exit 0
+FAIL | agents 4 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 4 applied 1 times | walltime 40.686 s allocated 23 MB | exit 0
+FAIL | agents 8 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 4 applied 1 times | walltime 38.978 s allocated 24 MB | exit 0
+FAIL | agents 1 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 5 applied 1 times | walltime 63.220 s allocated 22 MB | exit 0
+FAIL | agents 2 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 5 applied 1 times | walltime 64.270 s allocated 23 MB | exit 0
+FAIL | agents 4 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 4 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 3 | FAULT 5 applied 1 times | walltime 65.572 s allocated 23 MB | exit 0
+FAIL | agents 8 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 8 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 7 | FAULT 5 applied 1 times | walltime 65.132 s allocated 24 MB | exit 0
+PASS | agents 1 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 6 applied 1 times | walltime 41.179 s allocated 22 MB | exit 0
+PASS | agents 2 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 6 applied 1 times | walltime 43.965 s allocated 23 MB | exit 0
+FAIL | agents 4 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [PROTOCOL] 1 | FAULT 6 applied 1 times | walltime 46.085 s allocated 23 MB | exit 0
+FAIL | agents 8 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [PROTOCOL] 1 | FAULT 6 applied 1 times | walltime 45.462 s allocated 24 MB | exit 0
+PASS | agents 1 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | test finished at cycle 172089 | errors 0 fatal 0 warnings 0 | | FAULT 7 applied 318 times | walltime 41.816 s allocated 22 MB | exit 0
+FAIL | agents 2 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | test finished at cycle 172112 | errors 6 fatal 0 warnings 0 | [RESULT] 6 | FAULT 7 applied 318 times | walltime 42.895 s allocated 23 MB | exit 0
+FAIL | agents 4 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | no end | errors 50 fatal 0 warnings 0 | [DATA] 50 | FAULT 7 applied 309 times | walltime 41.601 s allocated 23 MB | exit 0
+FAIL | agents 8 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | no end | errors 50 fatal 0 warnings 0 | [DATA] 50 | FAULT 7 applied 168 times | walltime 22.691 s allocated 24 MB | exit 0
