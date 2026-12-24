@@ -62,7 +62,7 @@ def run(job, fault=None):
     (d / "log.txt").write_text(log)
     s = time.time() - t
     status = (re.findall(r"DONE \((\w+)", log) or ["ERROR"])[-1]
-    seen = sorted(set(re.findall(r"failed assertion \S+?\.(\w+) at", log)))
+    seen = sorted(set(re.findall(r"failed assertion \S+?\.([\w\[\].]+) at", log)))
     unreached = sorted(set(re.findall(r"unreached cover statement \S+?\.(\w+) at", log, re.I)))
     deep = d / "work" / "engine_0" / "logfile.txt"
     frames = re.findall(r"^\s*(\d+) \+ :", deep.read_text(), re.M) if "bmc3" in engine and deep.exists() else []

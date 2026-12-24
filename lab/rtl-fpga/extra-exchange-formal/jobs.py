@@ -64,3 +64,6 @@ X, P = "scambio-pcim/rtl/", "extra-exchange-formal/props/"
 SEND = dict(top="send_props", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_props.sv"])
 job("send-bmc", **SEND, mode="bmc", depth=25, engine=BMC)
 job("send-cover", **SEND, mode="cover", depth=40, engine=BMC)
+
+IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ind.sv"], read="read_slang --threads 1 --top send_ind", mode="prove")
+job("send-ind", **IND, depth=3, engine="smtbmc bitwuzla")
