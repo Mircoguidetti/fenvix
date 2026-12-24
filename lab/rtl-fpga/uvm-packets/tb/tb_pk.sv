@@ -69,7 +69,7 @@ module tb;
   logic [7:0]  hr_agent = 0;  logic [8:0] hr_addr = 0;  wire [63:0] hr_data;  wire [95:0] hr_head;
   pk_logic u_logic (
     `include "logic_connect.svh"
-    .clock, .reset(reset | ~packets), .agents(packets ? agents[7:0] : 8'd0), .max_open, .window, .limit, .draining, .ack,
+    .clock, .reset(reset | ~packets), .agents(packets ? agents[7:0] : 8'd0), .cores(8'(`NTILES)), .max_open, .window, .limit, .draining, .ack,
     .mem_a_valid, .mem_a_corrupt, .mem_d_ready, .mmio_a_valid, .mmio_a_corrupt, .mmio_d_ready,
     .mem_a_opcode, .mem_a_param, .mem_a_size, .mmio_a_opcode, .mmio_a_param, .mmio_a_size, .mem_a_source, .mmio_a_source,
     .mem_a_address, .mmio_a_address, .mem_a_mask, .mmio_a_mask, .mem_a_data, .mmio_a_data,
@@ -114,15 +114,15 @@ module tb;
     if (stop && packets && !reset) begin
       pk_sim::cycle = l_cycle - 1;
       pk_sim::stub_done = l_done; pk_sim::stub_code = l_code;
+      t = pk_clock();                       // all that follows is work of the host: reading the rings, UVM, writing the tables
       pk_stop_begins(int'(pk_sim::cycle));
       pk_sim::push = ~pk_sim::push;         // the taps push in this instant
-      #1 t = pk_clock();
-      -> pk_sim::ready;                     // UVM works in this instant
+      #1 -> pk_sim::ready;                     // UVM works in this instant
   `ifdef PK_LOGIC
       pk_fill_from_table(0); pk_fill_from_table(1);
   `endif
-      #1 pk_uvm_time(pk_clock() - t);
-      pull();
+      #1 pull();
+      pk_uvm_time(pk_clock() - t);
       ack = 1;
     end
   end
@@ -186,9 +186,11 @@ module tb;
   import uvm_pkg::*;
   import bench_pkg::*;
   import pk_pkg::*;
-  bench_if    bif (clock);                  // cycle number and reset, which the classes of today's bench look at
+  // The classes of today's bench want these interfaces, but nothing in UVM follows the clock of the chip: here they have none.
+  bit         no_clock = 0;
+  bench_if    bif (no_clock);
   always @(reset) bif.reset = reset;
-  tl_slave_if mem (clock);                  // not connected: the classes of today's bench want an interface
+  tl_slave_if mem (no_clock);
   `endif
 `endif
 

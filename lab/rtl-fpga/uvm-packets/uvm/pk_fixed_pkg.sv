@@ -45,6 +45,7 @@ package pk_pkg;
     `uvm_component_utils(fx_tile_monitor)
     tile_fx fx;
     static fx_tile_monitor all[$];
+    bit seen = 0;
     function new(string name, uvm_component parent); super.new(name, parent); all.push_back(this); endfunction
     function void build_phase(uvm_phase phase);
       if (!uvm_config_db#(bench_cfg)::get(this, "", "cfg", cfg)) `uvm_fatal("CFG", "missing cfg")
@@ -63,31 +64,31 @@ package pk_pkg;
         win_start = e; win_reqs = 0;
       end
     endfunction
-    task run_phase(uvm_phase phase);
-      tile_tl_t v;
-      forever begin
-        @(fx.act);
-        v = fx.v;
-        windows_before(bif.cycle);
-        if (v.b_valid && v.b_ready) channel_b(v);
-        if (v.a_valid && v.a_ready) channel_a(v);
-        if (v.c_valid && v.c_ready) channel_c(v);
-        if (v.d_valid && v.d_ready) channel_d(v);
-        if (v.e_valid && v.e_ready) channel_e(v);
-        traffic_check();
-        if (bif.cycle % 256 == 0) begin ages(); if (abort) -> look; end
-      end
-    endtask
+    task run_phase(uvm_phase phase); endtask
+    function void look_now();
+      tile_tl_t v = fx.v;
+      windows_before(bif.cycle);
+      if (v.b_valid && v.b_ready) channel_b(v);
+      if (v.a_valid && v.a_ready) channel_a(v);
+      if (v.c_valid && v.c_ready) channel_c(v);
+      if (v.d_valid && v.d_ready) channel_d(v);
+      if (v.e_valid && v.e_ready) channel_e(v);
+      traffic_check();
+      if (bif.cycle % 256 == 0) begin ages(); if (abort) -> look; end
+    endfunction
   endclass
 
   class fx_slave_monitor extends slave_monitor;
     `uvm_component_utils(fx_slave_monitor)
-    bus_fx fx;
+    bus_fx fx, clk;                         // clk: changes when any of the ports does
     static fx_slave_monitor all[$];
+    bit seen = 0;
+    tl_req r, q;
+    int a_left = 0, d_left = 0;
     function new(string name, uvm_component parent); super.new(name, parent); all.push_back(this); endfunction
     function void build_phase(uvm_phase phase);
       super.build_phase(phase);
-      if (!uvm_config_db#(bus_fx)::get(this, "", who, fx)) `uvm_fatal("CFG", "missing fx")
+      if (!uvm_config_db#(bus_fx)::get(this, "", who, fx) || !uvm_config_db#(bus_fx)::get(this, "", "limit", clk)) `uvm_fatal("CFG", "missing fx")
     endfunction
     function void windows_before(int unsigned cycle);
       while (watching && win_start + cfg.window < cycle) begin
@@ -105,15 +106,23 @@ package pk_pkg;
       foreach (all[i]) all[i].windows_before(cycle);
       foreach (fx_tile_monitor::all[i]) fx_tile_monitor::all[i].windows_before(cycle);
     endfunction
-    // the body of slave_monitor::run_phase, on the copy of the port that woke it
+    // One process wakes the monitors that have something to look at, in the order of today's bench: buses, then cores
     task run_phase(uvm_phase phase);
-      tl_req r, q;
-      int a_left = 0, d_left = 0;
-      bit [7:0] lanes;
-      bus_t v;
+      if (this != all[0]) return;
       forever begin
-        @(fx.act);
-        v = fx.v;
+        @(clk.act);
+        foreach (all[i]) if (all[i].fx.act != all[i].seen) begin all[i].seen = all[i].fx.act; all[i].look_now(); end
+        foreach (fx_tile_monitor::all[i])
+          if (fx_tile_monitor::all[i].fx.act != fx_tile_monitor::all[i].seen) begin
+            fx_tile_monitor::all[i].seen = fx_tile_monitor::all[i].fx.act; fx_tile_monitor::all[i].look_now();
+          end
+      end
+    endtask
+    // the body of slave_monitor::run_phase, on the copy of the port that woke it
+    function void look_now();
+      bit [7:0] lanes;
+      bus_t v = fx.v;
+      begin
         windows_before(bif.cycle);
         if (v.a_fire) begin
           if (a_left == 0) begin
@@ -141,7 +150,7 @@ package pk_pkg;
         end
         if (v.d_fire) begin
           if (d_left == 0) begin
-            if (!open.exists(int'(v.d_source))) begin bad("answer without a request"); continue; end
+            if (!open.exists(int'(v.d_source))) begin bad("answer without a request"); return; end
             q = open[int'(v.d_source)];
             d_left = q.is_put() ? 1 : tl_req::beats(4'(q.size));
             if (v.d_opcode != (q.is_put() ? 3'd0 : 3'd1) || v.d_size != q.size) bad("answer of the wrong kind");
@@ -158,7 +167,7 @@ package pk_pkg;
         if (bif.cycle % 256 == 0)
           foreach (open[s]) if (bif.cycle - open[s].cycle > cfg.max_open) begin too_old("A", open[s].address, open[s].cycle); -> look; break; end
       end
-    endtask
+    endfunction
   endclass
 
   // a_ready is drawn for 64 cycles at a time and shifted out by the interface; the wait of an answer is one wake-up, not one for each cycle

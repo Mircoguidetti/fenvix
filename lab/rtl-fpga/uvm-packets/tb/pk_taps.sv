@@ -82,7 +82,7 @@ module pk_slave_tap #(parameter int S = 6);
         pk_push_bank(b, int'(x[71:64]), x[63:0]);
       end
     end
-    pk_push_slots(int'(pk_slave.id), int'(pk_slave.last_slot));
+    pk_push_slots(int'(pk_slave.id), int'(pk_slave.done_to));
     if (pk_slave.err != 0) begin
       automatic text_t t = '0;
       t.a_addr = pk_slave.x_addr; t.a_size = 4'(pk_slave.x_size); t.a_src = pk_slave.x_src; t.a_op = pk_slave.x_op; t.a_mask = pk_slave.x_mask;

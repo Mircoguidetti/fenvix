@@ -103,8 +103,18 @@ def main(path, cores, outdir, randoms, seed=1):
             f.write('\n'.join(lines) + '\n')
         names.write(f'{name}|{plus}|{why}\n')
 
+    inside = set()                            # cycles between two beats of one message
+    for t in range(cores):
+        for ch in 'acd':
+            last = 0
+            for k, p, c, b, _ in ev:
+                if p == t and c == ch:
+                    if b:
+                        inside.update((x, t, ch) for x in range(last, k))
+                    last = k
+
     def busy(k, t, ch):
-        return get(r.out(k) >> 240 + 435 * t, TILE[ch, 'valid']) or not get(r.inp(k), (0, 1)) == 0
+        return (k, t, ch) in inside or get(r.out(k) >> 240 + 435 * t, TILE[ch, 'valid']) or not get(r.inp(k), (0, 1)) == 0
 
     def inject(k, t, ch, **m):
         full = {n: 0 for n, _ in dict(a=A, b=B, c=C, d=D, e=E)[ch]}
@@ -245,6 +255,7 @@ def main(path, cores, outdir, randoms, seed=1):
             write(f'{bus}3', [line(k + i, bus, 'a', f, v) for i in range(1, 5) for f, v in m.items() if f != 'dready'], '', 'source used again')
         k, _, _, b, m = pick(bus, 'a', start)
         write(f'{bus}10', [line(x, bus, 'a', 'dready', 0) for x in range(k, r.n)], '+MAX_OPEN=9000', 'answers never taken: ages, windows, open at the end')
+        write(f'{bus}11', [line(k, bus, 'a', 'param', m['param'])], '+MAX_OPEN=' + ('5' if bus == 'mem' else '1'), 'ages with a very short limit')
         write(f'{bus}valid', [line(k, bus, 'a', 'valid', 0)], '', 'request lost')
     # ---- random ones
     fields = {ch: [n for n, _ in f if n != 'data'] for ch, f in zip('abcde', (A, B, C, D, E))}

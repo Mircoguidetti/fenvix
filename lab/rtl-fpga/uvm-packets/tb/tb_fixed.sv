@@ -52,7 +52,9 @@ module tb;
                       mmio_a_mask, mmio_a_data, mmio_a_corrupt, mmio_d_opcode, mmio_d_size, mmio_d_source};
   fx_if #($bits(bus_t)) mem_fx  (.clock, .reset, .fire(mem_now.a_fire | mem_now.d_fire), .now(mem_now));
   fx_if #($bits(bus_t)) mmio_fx (.clock, .reset, .fire(mmio_now.a_fire | mmio_now.d_fire), .now(mmio_now));
-  fx_if #($bits(bus_t)) limit_fx (.clock, .reset(1'b1), .fire(1'b0), .now('0));
+  wire [`PK_TILES:0] tile_fire;             // bit PK_TILES is not a core: it keeps the vector alive with no cores
+  assign tile_fire[`PK_TILES] = 0;
+  fx_if #($bits(bus_t)) limit_fx (.clock, .reset, .fire(mem_now.a_fire | mem_now.d_fire | mmio_now.a_fire | mmio_now.d_fire | (|tile_fire)), .now('0));
 
   // plain mmio logic for one agent, as in uvm-reference-bench/uvm/tb.sv
   logic        s_busy = 0;
@@ -83,8 +85,9 @@ module tb;
   assign mmio_d_source = bif.use_stub ? s_source : mmio.d_source;
   for (genvar k = 0; k < `PK_TILES; k++) begin : g_tile
     wire tile_tl_t t = tile_tl[k];
-    fx_if #($bits(tile_tl_t)) fx (.clock, .reset, .now(t), .fire((t.a_valid & t.a_ready) | (t.b_valid & t.b_ready) | (t.c_valid & t.c_ready)
-                                                              | (t.d_valid & t.d_ready) | (t.e_valid & t.e_ready)));
+    assign tile_fire[k] = (t.a_valid & t.a_ready) | (t.b_valid & t.b_ready) | (t.c_valid & t.c_ready)
+                        | (t.d_valid & t.d_ready) | (t.e_valid & t.e_ready);
+    fx_if #($bits(tile_tl_t)) fx (.clock, .reset, .now(t), .fire(tile_fire[k]));
     initial uvm_config_db#(tile_fx)::set(uvm_root::get(), "*", $sformatf("tile%0d", k), fx);
   end
 

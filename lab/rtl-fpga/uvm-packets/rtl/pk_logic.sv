@@ -6,6 +6,7 @@ module pk_logic import bench_types::*; #(
   input  logic        clock, reset,
   // set by the host before the first cycle
   input  logic [7:0]  agents,               // 1 memory, 2 also mmio, n also cores 0 to n-3
+  input  logic [7:0]  cores,                // cores of the chip, watched or not
   input  logic [31:0] max_open, window,
   // set by the host at a stop
   input  logic [31:0] limit,                // stop after this cycle
@@ -67,7 +68,8 @@ module pk_logic import bench_types::*; #(
   logic  [31:0] taken_addr, mem_taken_addr;
   logic        ended, any_result;
   wire  [31:0] place = taken_addr - MMIO_BASE;
-  wire         result = taken & taken_put & ~ended & taken_full & (place[2:0] == 3'd0) & (place[31:11] == 21'd0) & (place != 32'd0);
+  wire         result = taken & taken_put & ~ended & taken_full & (place[2:0] == 3'd0) & (place[31:11] == 21'd0) & (place != 32'd0)
+                      & ({1'b0, place[10:3]} <= {1'b0, cores} + 9'd1);         // one place for each core, then the total
   wire  [7:0]  who = place[10:3] - 8'd1;
   always_ff @(posedge clock)
     if (reset) begin ended <= 1'b0; any_result <= 1'b0; end

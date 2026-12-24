@@ -19,7 +19,7 @@ class op_log extends uvm_component;
     tile_imp = new("tile_imp", this); mem_imp = new("mem_imp", this); mmio_imp = new("mmio_imp", this);
   endfunction
   function void write_ltile(tile_txn t);
-    $fdisplay(f, "%0d core%0d %s op %0d size %0d %08h %0d>%0d %0d %h", t.cycle, t.core, t.kind.name(), t.opcode, t.size, t.address, t.from, t.to, t.has_data, t.data);
+    $fdisplay(f, "%0d core%0d %s op %0d size %0d %08h %0d>%0d %0d %h", t.cycle, t.core, t.kind.name(), t.opcode, t.size, t.address, t.from, t.to, t.has_data, t.has_data ? t.data : '0);
   endfunction
   function void bus(string who, tl_req r);
     string s = $sformatf("%0d %s op %0d param %0d size %0d source %0d %08h asked %0d", cycle < 0 ? int'(bif.cycle) : cycle, who, r.opcode, r.param, r.size, r.source, r.address, r.cycle);

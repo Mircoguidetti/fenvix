@@ -109,7 +109,8 @@ module pk_slave import bench_types::*; #(
   wire         d_lost = d_one & ~d_known;
   wire  [4:0]  d_left_n = (d_first ? (n_put ? 5'd1 : beats(n_size)) : d_left) - 5'd1;
   wire         d_done = fd & ~d_lost & (d_left_n == 5'd0);
-  logic [S:0]  ep, e_rp, free_to, last_slot;
+  logic [S:0]  ep, free_to;
+  logic [S:0]  done_to;                     // slots before this one are answered: the host may use them again once it has read the events
   logic [S+31:0] event_q [N];
   always_ff @(posedge clock) if (d_done) event_q[ep[S-1:0]] <= {cycle, n_slot};
   assign taken = d_done;
@@ -123,6 +124,7 @@ module pk_slave import bench_types::*; #(
   logic [2:0]  g_bank;  logic g_get;
   logic [15:0] delay [N];
   always_ff @(posedge clock) if (hw_we & (hw_what == 2'd1)) delay[hw_addr[S-1:0]] <= hw_data[15:0];
+  assign done_to = dp - {{S{1'b0}}, d_valid};   // answers go in order; the one on the bus is not finished
   wire         g_ends = fd & (g_left == 5'd1);
   wire         w_old = dp != ap, w_new = a_done & ~w_old;
   wire  [87:0] w_stored = head[dp[S-1:0]];
@@ -206,7 +208,7 @@ module pk_slave import bench_types::*; #(
   logic [2:0]  x_op, x_size;  logic [3:0] x_src;  logic [31:0] x_addr;  logic [7:0] x_mask;
   always_ff @(posedge clock) begin
     if (reset) begin
-      a_left <= 5'd0; d_left <= 5'd0; ap <= '0; ep <= '0; e_rp <= '0; free_to <= '0; last_slot <= '0; dp <= '0;
+      a_left <= 5'd0; d_left <= 5'd0; ap <= '0; ep <= '0; free_to <= '0; dp <= '0;
       d_valid <= 1'b0; g_left <= 5'd0; err <= '0; a_ready <= 1'b0;
       g_get <= 1'b0; g_bank <= 3'd0; d_opcode <= 3'd0; d_size <= 3'd0; d_source <= 4'd0;
     end else begin
@@ -215,8 +217,8 @@ module pk_slave import bench_types::*; #(
       if (fa) begin a_left <= a_left_n; r_beat <= q_beat + 3'd1; end
       if (a_done) ap <= ap + 1'b1;
       if (fd & ~d_lost) d_left <= d_left_n;
-      if (d_done) begin ep <= ep + 1'b1; last_slot <= {(n_slot < free_to[S-1:0]) ^ free_to[S], n_slot} + 1'b1; end
-      if (ack) begin e_rp <= ep; free_to <= last_slot; end
+      if (d_done) ep <= ep + 1'b1;
+      if (ack) free_to <= done_to;
       if (start) begin
         dp <= dp + 1'b1; d_valid <= 1'b1; g_left <= w_put ? 5'd1 : beats(w_head[38:36]);
         d_opcode <= {2'b00, ~w_put}; d_size <= w_head[38:36]; d_source <= w_head[35:32];
@@ -233,6 +235,6 @@ module pk_slave import bench_types::*; #(
     if (|e) begin x_op <= q_op; x_size <= q_size; x_src <= q_src; x_addr <= q_addr; x_mask <= a_mask; end
   end
   wire [S:0] held = ap - free_to;
-  assign stop = (|err) | ((held >= (S+1)'(N - 2)) & (ep != e_rp));
+  assign stop = (|err) | ((held >= (S+1)'(N - 2)) & (done_to != free_to));
   assign busy = |o_v;
 endmodule

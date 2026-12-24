@@ -2,3 +2,4 @@
 3x3f
 5x5
 lr10-22
+run 2: slots freed in answer order, results only up to the total

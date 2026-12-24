@@ -12,6 +12,7 @@ permissions:
   contents: read
 concurrency:
   group: uvm-packets
+  cancel-in-progress: true
 jobs:
   parts:
     runs-on: ubuntu-24.04
