@@ -1,0 +1,9 @@
+group	judge	part	unwarned	two answers	stopped	no reference	different	partial	equal	slow	broken	circuits not tried
+comb	normal	0/1	0	0	0	0	0	0	105	0	0	0
+comb_two	normal	0/1	0	0	0	0	0	0	105	0	0	0
+latch	normal	0/1	0	0	0	0	0	0	105	0	0	0
+edge	normal	0/1	0	0	0	0	0	0	105	0	0	0
+edge_blocking	normal	0/1	0	0	0	0	0	0	105	0	0	0
+reset	normal	0/1	0	0	0	0	0	0	105	0	0	0
+return	normal	0/1	0	53	0	0	0	0	241	0	0	0
+return_edge	normal	0/1	0	0	0	0	0	0	294	0	0	0

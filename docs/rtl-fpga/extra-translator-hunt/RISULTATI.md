@@ -19,24 +19,28 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 
 ## Errori, dal più grave
 
-| N. | Che cosa succede | File in `findings/` | Noi | Verilator | Chi ha ragione |
-|---|---|---|---|---|---|
-| 1 | Un blocco con clock legge un filo e **dopo** cambia con `=` il registro da cui il filo è calcolato: Verilator esegue prima la seconda riga | `wire_before_blocking.sv` | `0x01` | `0x8c` | Noi |
-| 2 | Un registro letto e scritto con `<=` dentro un ciclo di più di 64 giri: ogni giro legge il valore del giro prima, non quello di prima del clock | `loop_nonblocking.sv` | `0x63` | `0x9a3` | Noi |
-| 3 | Due blocchi combinatori scrivono ognuno la sua parte dello stesso vettore, e uno legge la parte dell'altro: l'uscita resta ferma al valore vecchio | `comb_two_blocks.sv` | `0x7b` | `0x00` | Noi |
-| 4 | Un blocco con clock cambia un registro con `=` e poi, nello stesso blocco, legge un filo calcolato da quel registro | `wire_after_blocking.sv` | `0x01` | `0x8c` | Tutti e due ammessi |
-| 5 | Una differenza di 32 bit scritta in un campo di un registro largo mette a 1 anche i bit del campo vicino | `int_into_wide.sv` | `78633074b797…` | `78633074ffff…` | Noi |
-| 6 | Il prodotto di due elementi di memoria da 16 bit confrontato con una costante. Il nostro giudice scrive `0 differenze` | `int_multiply.sv` | `1` | `0` | Noi |
-| 7 | Una differenza di elementi di memoria messa in un filo, una variabile, una funzione o una porta, poi spostata a destra o confrontata | `int_wire_shift.sv` | `0x0ffffff1` | `0xfffffff1` | Noi |
-| 8 | Come il 7, in una sola espressione, con una scelta `c ? a - b : 0` spostata a destra | `int_mux_shift.sv` | `0x0ffffff6` | `0xfffffff6` | Noi |
-| 9 | 2 elevato a un esponente, su 64 bit, quando il 2 arriva da un campo di una struct: il conto è fatto su 32 bit | `late_power_of_two.sv` | `0x400000000000000` | `0x4000000` | Noi |
-| 10 | Un clock con due nomi e due condizioni `iff`: una delle due viene persa | `iff_two_names.sv` | `8` | `7` | Noi |
-| 11 | Il numero più piccolo diviso per -1 (32 o 64 bit), quando i due numeri sono costanti messe in variabili locali | `divide_smallest.sv` | `0x0` | `0x80000000` | **Verilator** |
+| N. | Che cosa succede | File in `findings/` | Noi | Verilator | Chi ha ragione | Sparisce con l'ultimo Verilator? |
+|---|---|---|---|---|---|---|
+| 1 | Un blocco con clock legge un filo e **dopo** cambia con `=` il registro da cui il filo è calcolato: Verilator esegue prima la seconda riga | `wire_before_blocking.sv` | `0x01` | `0x8c` | Noi | **No** |
+| 2 | Un registro letto e scritto con `<=` dentro un ciclo di più di 64 giri: ogni giro legge il valore del giro prima, non quello di prima del clock | `loop_nonblocking.sv` | `0x63` | `0x9a3` | Noi | Sì |
+| 3 | Due blocchi combinatori scrivono ognuno la sua parte dello stesso vettore, e uno legge la parte dell'altro: l'uscita resta ferma al valore vecchio | `comb_two_blocks.sv` | `0x7b` | `0x00` | Noi | Sì |
+| 4 | Un blocco con clock cambia un registro con `=` e poi, nello stesso blocco, legge un filo calcolato da quel registro | `wire_after_blocking.sv` | `0x01` | `0x8c` | Tutti e due ammessi | **No** |
+| 5 | Una differenza di 32 bit scritta in un campo di un registro largo mette a 1 anche i bit del campo vicino | `int_into_wide.sv` | `78633074b797…` | `78633074ffff…` | Noi | Sì |
+| 6 | Il prodotto di due elementi di memoria da 16 bit confrontato con una costante. Il nostro giudice scrive `0 differenze` | `int_multiply.sv` | `1` | `0` | Noi | Sì |
+| 7 | Una differenza di elementi di memoria messa in un filo, una variabile, una funzione o una porta, poi spostata a destra o confrontata | `int_wire_shift.sv` | `0x0ffffff1` | `0xfffffff1` | Noi | Sì |
+| 8 | Come il 7, in una sola espressione, con una scelta `c ? a - b : 0` spostata a destra | `int_mux_shift.sv` | `0x0ffffff6` | `0xfffffff6` | Noi | Sì |
+| 9 | 2 elevato a un esponente, su 64 bit, quando il 2 arriva da un campo di una struct: il conto è fatto su 32 bit | `late_power_of_two.sv` | `0x400000000000000` | `0x4000000` | Noi | Sì |
+| 10 | Un clock con due nomi e due condizioni `iff`: una delle due viene persa | `iff_two_names.sv` | `8` | `7` | Noi | Sì |
+| 11 | Il numero più piccolo diviso per -1 (32 o 64 bit), quando i due numeri sono costanti messe in variabili locali | `divide_smallest.sv` | `0x0` | `0x80000000` | **Verilator** | **No** |
 
 Comando, da `lab/rtl-fpga/traduttore-radice/front`, con NOME uguale al nome del file:
 `python3 -I check.py ../../extra-translator-hunt/findings/NOME.sv NOME - clk=2`
 
 Tutti danno `DUE RISPOSTE SENZA AVVISO`, tranne il 6, che dà `0 differenze`.
+
+### Cambiare Verilator basta?
+
+No, non per tutti. Ho compilato l'ultimo Verilator (versione 5.055 in sviluppo, commit `9152bea` del 24/12/2026) e l'ho messo al posto di quello del cliente, con le opzioni normali. Otto errori su undici spariscono. Restano il numero 1, il più grave, il 4, dove lo standard ammette due valori, e l'11, che è nostro. MISURATO: stesso banco, stessi ingressi, prima con la 5.054 (tutti e undici presenti, il 6 con `-Os`) e poi con la nuova. Non l'ho provato sugli altri circuiti: la versione nuova può avere difetti suoi.
 
 ### Errore 1: due righe eseguite al contrario
 
