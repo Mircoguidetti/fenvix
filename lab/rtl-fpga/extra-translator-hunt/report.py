@@ -69,7 +69,7 @@ REASONS = {"index": ("Scrittura fuori da una memoria o da un vettore", "Comune a
            "function": ("`always @*` con una funzione o un task che legge altro", "Comune"), "list": ("Lista di eventi con solo una parte di un segnale", "Comune"), "pulse": ("Impulso di durata zero", "Comune"),
            "parameter": ("Parametro senza tipo", "Comune"), "divide": ("Il numero più piccolo diviso per -1", "Comune"), "z": ("Valore `z` letto come 0", "Comune"),
            "int": ("La radice degli errori 5-8: si vede quando il circuito è compilato insieme al banco", "Solo Verilator: il nostro valore è giusto"),
-           "start": ("Tempo zero: il passaggio da `x` a 0 in Icarus conta come un fronte", "Nessuno"), "order": ("Lo standard non fissa l'ordine o non dice niente", "Nessuno"),
+           "start": ("Inizio della simulazione: valori che partono da `x`, fronti fatti da un `initial` o dal primo valore", "Nessuno"), "order": ("Lo standard non fissa l'ordine o non dice niente", "Nessuno"),
            "icarus": ("Icarus sbaglia o resta a un valore vecchio", "Icarus")}
 
 
@@ -78,7 +78,7 @@ def icarus():
     away = {r["circuit"] for r in mine if r["outcome"] == "DIFF"}
     if away != set(why): raise SystemExit(f"icarus-reasons.tsv does not match results-icarus.tsv: {sorted(away ^ set(why))}")
     lines = [f"| {what} | {whose} | {len(names)} | {', '.join(f'`{x}`' for x in names)} |" for k, (what, whose) in REASONS.items() for names in [sorted(c.partition("/")[2] for c in away if why[c] == k)]]
-    text = f"I circuiti sono {len(done)}, quelli che per il giudice sono uguali {len(mine)}. Di questi: uguali anche in Icarus {n['same']}, diversi {n['DIFF']}, non provati perché Icarus o il banco non li accettano {n['norun']}, non decisi perché Icarus conosce meno di metà dei bit {n['unknown']}. I diversi, guardati uno per uno:"
+    text = f"I circuiti sono {len(done)}, quelli che per il giudice sono uguali {len(mine)}. Di questi: uguali anche in Icarus {n['same']}, diversi {n['DIFF']}, non provati {n['norun']} (Icarus, Verilator o il banco non li accetta, o Verilator si ferma da solo per un `unique case` senza voce), non decisi perché Icarus conosce meno di metà dei bit {n['unknown']}. I diversi, guardati uno per uno:"
     return text + "\n\n| Perché | Di chi è lo sbaglio | Quanti | Circuiti |\n|---|---|---|---|\n" + "\n".join(lines)
 
 

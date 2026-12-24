@@ -360,7 +360,7 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 
 ### Noi e Verilator uguali, confronto con Icarus 12 (`results-icarus.tsv`, `icarus-reasons.tsv`)
 
-I circuiti sono 1053, quelli che per il giudice sono uguali 852. Di questi: uguali anche in Icarus 624, diversi 90, non provati perché Icarus o il banco non li accettano 132, non decisi perché Icarus conosce meno di metà dei bit 6. I diversi, guardati uno per uno:
+I circuiti sono 1053, quelli che per il giudice sono uguali 852. Di questi: uguali anche in Icarus 624, diversi 90, non provati 132 (Icarus, Verilator o il banco non li accetta, o Verilator si ferma da solo per un `unique case` senza voce), non decisi perché Icarus conosce meno di metà dei bit 6. I diversi, guardati uno per uno:
 
 | Perché | Di chi è lo sbaglio | Quanti | Circuiti |
 |---|---|---|---|
@@ -373,9 +373,9 @@ I circuiti sono 1053, quelli che per il giudice sono uguali 852. Di questi: ugua
 | Il numero più piccolo diviso per -1 | Comune | 9 | `cv_div_cond_const`, `cv_div_cond_same`, `cv_div_min32`, `cv_div_min32_pick`, `cv_div_min64`, `cv_div_min_reg`, `cv_div_neg_arg`, `cv_div_table`, `ko_div_by_one` |
 | Valore `z` letto come 0 | Comune | 2 | `c_casez_var`, `lib_celldefine` |
 | La radice degli errori 5-8: si vede quando il circuito è compilato insieme al banco | Solo Verilator: il nostro valore è giusto | 20 | `e_add_after`, `e_cmp_diff`, `e_elem_xor`, `e_gte_mux`, `e_lt_two`, `e_lt_zero_diff`, `e_mux_elems`, `e_rot`, `e_sel_of_diff`, `e_shr_or`, `e_shr_shr`, `e_shr_var`, `e_wide_lt`, `int_cond`, `int_div`, `int_not_wire`, `int_reg_shr`, `int_wire_lt`, `io_average`, `io_mul_add` |
-| Tempo zero: il passaggio da `x` a 0 in Icarus conta come un fronte | Nessuno | 7 | `i_clk_like_reg`, `i_function_state`, `k_ripple`, `r_gated`, `r_gen`, `ra_toggle_event`, `so_edge_initial_write` |
-| Lo standard non fissa l'ordine o non dice niente | Nessuno | 9 | `dw_concat`, `lo_function`, `ra_blocking_then_edge`, `ra_clock_inverted`, `se_order_args`, `se_out_index`, `se_var_then_call`, `st_fn_assign`, `wi_edge_two_blocks` |
-| Icarus sbaglia o resta a un valore vecchio | Icarus | 11 | `a2d`, `g_width_expr`, `rf_bits_fn`, `rf_signed_packed`, `rf_union`, `se_foreach_rev`, `se_implies`, `sn_feedback_alias`, `sn_feedback_latch`, `wi_comb_read_before`, `wi_comb_twice` |
+| Inizio della simulazione: valori che partono da `x`, fronti fatti da un `initial` o dal primo valore | Nessuno | 7 | `i_clk_like_reg`, `i_function_state`, `k_ripple`, `r_gated`, `r_gen`, `ra_toggle_event`, `so_edge_initial_write` |
+| Lo standard non fissa l'ordine o non dice niente | Nessuno | 10 | `dw_concat`, `lo_function`, `ra_blocking_then_edge`, `ra_clock_inverted`, `se_order_args`, `se_out_index`, `se_var_then_call`, `st_fn_assign`, `wi_comb_twice`, `wi_edge_two_blocks` |
+| Icarus sbaglia o resta a un valore vecchio | Icarus | 10 | `a2d`, `g_width_expr`, `rf_bits_fn`, `rf_signed_packed`, `rf_union`, `se_foreach_rev`, `se_implies`, `sn_feedback_alias`, `sn_feedback_latch`, `wi_comb_read_before` |
 
 ### Gli stessi circuiti dentro un altro modulo (`results-wrapped.tsv`)
 
@@ -553,9 +553,10 @@ Sono escluse apposta le coppie con la forma degli errori 1 e 4.
 | gated, giudice normale | 1704 | 1556 | 0 | 0 | 148 | 0 | 0 | 0 |
 | any_change, giudice normale, solo in parte | 568 | 520 | 0 | 0 | 48 | 0 | 0 | 0 |
 | clock2, giudice normale, solo in parte | 568 | 530 | 0 | 0 | 38 | 0 | 0 | 0 |
-| **totale** | 11360 | 10728 | 0 | 134 | 498 | 0 | 0 | 0 |
-
-Gruppi non provati: `clock2_together`, `one_process`, `edges`.
+| clock2_together, giudice normale, solo in parte | 568 | 526 | 0 | 4 | 38 | 0 | 0 | 0 |
+| edges, giudice normale, solo in parte | 568 | 568 | 0 | 0 | 0 | 0 | 0 | 0 |
+| one_process, giudice normale, solo in parte | 1030 | 1030 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 13526 | 12852 | 0 | 138 | 536 | 0 | 0 | 0 |
 
 ### Prova sistematica, due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`) (`two_writers.tsv`)
 

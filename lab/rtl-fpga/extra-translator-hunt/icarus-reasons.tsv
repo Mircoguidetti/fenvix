@@ -87,5 +87,5 @@ signs_widths/int_reg_shr	int
 signs_widths/int_wire_lt	int
 start_order/so_edge_initial_write	start
 wire_inside/wi_comb_read_before	icarus
-wire_inside/wi_comb_twice	icarus
+wire_inside/wi_comb_twice	order
 wire_inside/wi_edge_two_blocks	order
