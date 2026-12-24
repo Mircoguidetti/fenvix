@@ -303,17 +303,33 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
 | **totale** | 1016 | 815 | 90 | 12 | 64 | 31 | 3 | 1 |
 
+### Con l'ultimo Verilator al posto della 5.054, solo le uscite, `-newer` (`results-newer.tsv`)
+
+| argomento | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| array a più dimensioni | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
+| funzioni e task | 23 | 18 | 0 | 0 | 3 | 0 | 2 | 0 |
+| generate e parametri | 15 | 14 | 1 | 0 | 0 | 0 | 0 | 0 |
+| case con ? e z | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reset asincroni | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| più clock | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| valori iniziali | 18 | 16 | 0 | 1 | 1 | 0 | 0 | 0 |
+| elementi di memoria: prodotti e somme | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 25 | 8 | 1 | 6 | 0 | 0 | 0 |
+| ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 227 | 204 | 9 | 2 | 10 | 0 | 2 | 0 |
+
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
 | larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|
 | 5 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 16 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 32 bit, senza `bus` | 14400 | 14328 | 72 | 0 | 0 | 0 | 0 | 0 |
+| 32 bit | 15840 | 15756 | 84 | 0 | 0 | 0 | 0 | 0 |
 | 33 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 64 bit, senza `bus` | 14400 | 14400 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 64 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 70 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 92160 | 92088 | 72 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 95040 | 94956 | 84 | 0 | 0 | 0 | 0 | 0 |
 
 Non provate: larghezze 2, 8, 13, 31, 48, 63, 65, 96, 100.
 
@@ -353,9 +369,19 @@ Gruppi non provati: `gated`, `any_change`, `clock2`, `clock2_together`, `one_pro
 | other_edge, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
 | clock2, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
 | clock2_together, giudice normale, solo in parte | 458 | 440 | 0 | 18 | 0 | 0 | 0 | 0 |
-| **totale** | 1826 | 1790 | 0 | 36 | 0 | 0 | 0 | 0 |
+| reset_too, giudice normale, solo in parte | 459 | 440 | 0 | 19 | 0 | 0 | 0 | 0 |
+| **totale** | 2285 | 2230 | 0 | 55 | 0 | 0 | 0 | 0 |
 
-Gruppi non provati: `reset_too`.
+### Prova sistematica, un vettore scritto a pezzi da tre processi (`drivers.py`) (`drivers.tsv`)
+
+Sono esclusi apposta i modi con la forma dell'errore 3: restano 640 terne su 1.000.
+
+| gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| 012, giudice normale, solo in parte | 320 | 152 | 0 | 0 | 145 | 23 | 0 | 0 |
+| **totale** | 320 | 152 | 0 | 0 | 145 | 23 | 0 | 0 |
+
+Gruppi non provati: `021`, `102`, `120`, `201`, `210`.
 
 ### Prova sistematica, tutte le forme piccole di if e salti (`shapes.py`) (`shapes.tsv`)
 
@@ -385,7 +411,12 @@ Gruppi non provati: `reset_too`.
 | edge, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
 | edge_blocking, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
 | reset, giudice `-hold` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 4032 | 3871 | 0 | 161 | 0 | 0 | 0 | 0 |
+| return, giudice `-hold` | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
+| return_edge, giudice `-hold` | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
+| disable, giudice `-hold` | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
+| disable_edge, giudice `-hold` | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
+| break, giudice `-hold` | 294 | 293 | 0 | 1 | 0 | 0 | 0 | 0 |
+| **totale** | 5502 | 5234 | 0 | 268 | 0 | 0 | 0 | 0 |
 
 Gruppi non provati: `comb_6`, `comb_two_6`, `latch_6`, `edge_6`, `edge_blocking_6`, `reset_6`, `comb_own_6`, `two_own_6`, `edge_own_6`, `memory_own_6`, `return_6`, `return_edge_6`, `disable_6`, `disable_edge_6`, `break_6`, `continue_6`, `break_long_6`, `break_edge_6`.
 

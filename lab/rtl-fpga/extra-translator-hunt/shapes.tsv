@@ -23,3 +23,8 @@ latch	-hold	0/1	0	0	0	0	0	0	105	0	0	0
 edge	-hold	0/1	0	0	0	0	0	0	105	0	0	0
 edge_blocking	-hold	0/1	0	0	0	0	0	0	105	0	0	0
 reset	-hold	0/1	0	0	0	0	0	0	105	0	0	0
+return	-hold	0/1	0	53	0	0	0	0	241	0	0	0
+return_edge	-hold	0/1	0	0	0	0	0	0	294	0	0	0
+disable	-hold	0/1	0	53	0	0	0	0	241	0	0	0
+disable_edge	-hold	0/1	0	0	0	0	0	0	294	0	0	0
+break	-hold	0/1	0	1	0	0	0	0	293	0	0	0
