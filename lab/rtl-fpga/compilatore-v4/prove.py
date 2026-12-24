@@ -1000,8 +1000,9 @@ def together(_s=0):
     return count
 
 
-def table_of_addresses(K, depth, through=False):
-    """a table read at an input, its data in K address registers, and one cycle later each of them reads its own memory; `through` a small one, which says where."""
+def table_of_addresses(K, depth, through=False, hold=False):
+    """a table read at an input, its data in K address registers, and one cycle later each of them reads its own memory; `through` a small one, which says where;
+    `hold`: the registers can also keep what they have."""
     f = fnx.Fnx()
     f.nome, f.clock = 'table', 'clk'
     a, d, count, t = f.ingresso('a', 4), f.ingresso('d', 16), f.registro('count', 16, 1), f.memoria('table', 16, 16, 'table')
@@ -1010,7 +1011,8 @@ def table_of_addresses(K, depth, through=False):
     x = f.op('memr', 16, [t, a])
     for k in range(K):
         at, out, m = f.registro(f'at{k}', 12, k), f.registro(f'out{k}', 16, 0), f.memoria(f'm{k}', 16, depth, f'm{k}')
-        f.prossimo(at, f.op('extract', 12, [f.op('add', 16, [x, f.op('const', 16, [], [7 * k])])], [0]))
+        new = f.op('extract', 12, [f.op('add', 16, [x, f.op('const', 16, [], [7 * k])])], [0])
+        f.prossimo(at, f.op('mux', 12, [f.op('extract', 1, [d], [3]), at, new]) if hold else new)
         where = at
         if through:
             where = f.op('memr', 16, [f.memoria(f'small{k}', 16, 8, f'small{k}'), at])
@@ -1030,15 +1032,15 @@ def own_memories(_s=0):
     def tied(f, reads):
         g = ANT.anticipa(f, solo=reads)[0]
         return [{name for t, name in keys if t == 'm'} for _w, keys, _n, _h in fronte.memory_groups(g, DF.dividi_fpga(g, 1))[0]]
-    for s in range(-2, 900):
-        f = [circuito, circuito_largo, circuito_grande][s % 3](random.Random(s)) if s >= 0 else table_of_addresses(4, 100, s == -1)
+    for s in range(-3, 900):
+        f = [circuito, circuito_largo, circuito_grande][s % 3](random.Random(s)) if s >= 0 else table_of_addresses(4, 100, s == -1, s == -3)
         if f.mems:
             chip, every, reads = tied(f, []), ANT.anticipabili(f), fronte.separate_reads(f)
             count['as in the chip' if all(any(x <= y for y in chip) for x in tied(f, reads)) else 'SBAGLIATO'] += 1
             count['tied by the reads'] += not all(any(x <= y for y in chip) for x in tied(f, every))
             for i in {*every} & DF.dividi_fpga(f, 1).ops[0] - reads:                                  # what is left out would tie more, or nearly always
                 count['a read left out for a reason' if not all(any(x <= y for y in chip) for x in tied(f, [*reads, i])) else 'left out for nothing'] += 1
-    count['SBAGLIATO'] += count['tied by the reads'] < 6 or count['left out for nothing'] > 19             # their memories are together already
+    count['SBAGLIATO'] += count['tied by the reads'] < 7 or count['left out for nothing'] > 19             # their memories are together already
     f, o, lines = table_of_addresses(12, 4000), C.Opzioni(2, 1, 1, (1,)), []
     try:
         doc, prog, info = C.compila(f, 2, o, detto=lines.append)
@@ -1052,6 +1054,90 @@ def own_memories(_s=0):
         count['SBAGLIATO'] += 1
         count[str(e)[:200]] += 1
     return count
+
+
+def linked_memories(links, words, now):
+    """memory k with `words[k]` words; links: (k, j, how): k is read with j by the same register, written with what j reads, or read where j says.
+    now: all the addresses come from an input, so no read can be anticipated and the links hold."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'linked', 'clk'
+    a, x = f.ingresso('a', 12), f.registro('x', 12, 1)
+    f.prossimo(x, f.op('xor', 12, [a, x]))
+    mems, how = [f.memoria(f'm{k}', 16, w, f'm{k}') for k, w in enumerate(words)], {k: (j, what) for k, j, what in links}
+
+    def read(k, at):
+        return f.op('memr', 16, [mems[k], at])
+    for k, m in enumerate(mems):
+        j, what = how.get(k, (None, ''))
+        other, at, out = None if j is None else read(j, a if now else x), a if now or k % 3 == 0 else x, f.registro(f'r{k}', 16, k)
+        value = read(k, f.op('extract', 12, [other], [2]) if what == 'where' else at)
+        f.prossimo(out, f.op('xor', 16, [value, other]) if what == 'with' else value)
+        f.scrivi(m, f.op('extract', 1, [a], [k % 12]), x, other if what == 'written' else f.op('concat', 16, [f.op('const', 4, [], [k % 16]), x]))
+        f.uscita(f'o{k}', out)
+    return fnx.leggi_testo(f.testo())
+
+
+def certain_chip(s):
+    """LEGGIMI, "dove il posto è certo", with the groups counted from how the chip is made: not one memory over the limit, and the front finds the room."""
+    r, count = random.Random(s), collections.Counter()
+    F, M, N, most, tie = r.randint(2, 8), r.randint(1, 4), r.choice([1, 2, 4]), r.choice([1500, 4000]), r.choice([0, .1, .3, .5])
+    room, words, links, group, total = 32768 if N > 1 else 16384, [], [], [], 0
+    while True:                                               # group[k]: the first memory of its group
+        w, j = r.randint(most // 2, most), r.randrange(len(words)) if words and r.random() < tie else None
+        heavy = collections.Counter(group)
+        for k, x in enumerate(words):
+            heavy[group[k]] += x - 1
+        if j is not None:
+            heavy[group[j]] += w
+        if total + w > F * (M * (room - max([w, *words])) - max([w, *heavy.values()])):
+            break
+        total += w
+        if j is not None:
+            links.append((len(words), j, r.choice(['with', 'written', 'where'])))
+        group.append(len(words) if j is None else group[j])
+        words.append(w)
+    if len(words) < F:
+        return collections.Counter({'too small': 1})
+    f, o = linked_memories(links, words, s % 2 == 0), C.Opzioni(N * M, 1, N)
+    d, there = fronte.prepara(f, F, fits=o.fits).divisione, [[] for _ in range(F)]
+    for k, w in enumerate(words):
+        there[d.blocco_pozzo['m', f'm{k}']].append(w)
+    count['room, as the limit says' if all(map(o.fits, there)) else 'SBAGLIATO'] += 1
+    apart = any(d.blocco_pozzo['m', f'm{k}'] != d.blocco_pozzo['m', f'm{j}'] for k, j, _how in links)
+    count['SBAGLIATO'] += apart and s % 2 == 0
+    count['linked, in different FPGAs' if apart else 'linked, together' if links else 'without links'] += 1
+    return +count
+
+
+def second_partition(_s=0):
+    """§3.2: when the partition is done again, on which reads and from where; what stays when nothing is found; what the refusal says."""
+    count, real = collections.Counter(), fronte.spread_memories
+    for F, N, M, K, hold in ((2, 1, 2, 12, False), (4, 1, 2, 14, True), (8, 4, 1, 12, False), (3, 2, 1, 10, True)):
+        f, o, asked, lines = table_of_addresses(K, 4000, hold=hold), C.Opzioni(N * M, 1, N, (1,)), [], []
+        every, few = ANT.anticipa(f)[0], ANT.anticipa(f, solo=fronte.separate_reads(f))[0]
+        right = [(DF.impronta(g), DF.dividi_fpga(g, F).blocco_pozzo) for g in (every, few)]
+        for answers in ('real', 'the first', 'none'):
+            asked.clear()
+
+            def spread(g, d, fits, answers=answers, asked=asked):
+                asked.append((d.impronta, d.blocco_pozzo))
+                return real(g, d, fits) if answers == 'real' else dict(d.blocco_pozzo) if answers == 'the first' else None
+            try:
+                fronte.spread_memories = spread
+                got = fronte.prepara(f, F, fits=o.fits, detto=lines.append).divisione
+            finally:
+                fronte.spread_memories = real
+            fine = asked == (right[:1] if answers == 'the first' else right) and got.impronta == right[answers == 'real'][0]
+            count[f'{answers}: as it must' if fine and (answers == 'real' or got.blocco_pozzo == right[0][1]) else 'SBAGLIATO'] += 1
+        count['the biggest group' if 'stay together has 4000 words' in lines[-2] else 'SBAGLIATO'] += 1
+        try:
+            doc, prog, _info = C.compila(f, F, o)
+            e = esegui(f, doc, prog, 30, 1)
+        except C.ErroreCompila4 as x:
+            e = str(x)[:200]
+        count['compiled and equal' if e is None else 'SBAGLIATO'] += 1
+        count[f'{F} {N}: {e}'] += e is not None
+    return +count
 
 
 def rooms(_s=0):
@@ -1113,6 +1199,8 @@ def three_ways(_s=0):
         right = alone == ways and where and not stopped and max(collections.Counter({b: 0 for b in range(places)} | {b: sum(w for w, q in zip(words, where) if q == b) for b in where}).values()) <= 32768
         count[f'needs {name}' if right else 'SBAGLIATO'] += 1
         count['room in one FPGA' if C.Opzioni(4 * places, 1, 4).fits(words, 1000) else 'SBAGLIATO'] += 1
+    count['the first way that finds one' if dividi4._anywhere([60, 30, 20], range(2), 100) == ([1, 1, 0], False) else 'SBAGLIATO'] += 1
+    count['the biggest ones, among equals' if dividi4._fill([60, 40, 30, 10], {60: 1, 40: 1, 30: 1, 10: 1}, 105) == {60: 1, 40: 1} else 'SBAGLIATO'] += 1
     many = {w: 1 for w in range(200, 100, -1)}                # it stops: 2 tries are the first size and the first that goes with it
     steps, core_by_core = dividi4.CORE_STEPS, dividi4._core_by_core
     try:
@@ -1123,7 +1211,8 @@ def three_ways(_s=0):
         words = [48, 46, 35, 27, 26, 16]
         for limit, right in ((1, False), (2, True)):
             count['the limit arrives' if (dividi4._anywhere(words, range(2), 100, limit)[0] is not None) == right else 'SBAGLIATO'] += 1
-        count['the limit arrives' if [C.Opzioni(2, 2, 2).fits([327 * w for w in words], x) for x in (0, 1, 2)] == [False, False, True] else 'SBAGLIATO'] += 1
+        for some in (words, words[::-1], words[3:] + words[:3]):                                    # in any order
+            count['the limit arrives' if [C.Opzioni(2, 2, 2).fits([327 * w for w in some], x) for x in (0, 1, 2)] == [False, False, True] else 'SBAGLIATO'] += 1
     finally:
         dividi4.CORE_STEPS, dividi4._core_by_core = steps, core_by_core
     return count
@@ -1233,12 +1322,13 @@ def same_mix(s, fill):
     return [(sorted(w, reverse=True), [('m', f'm{j}')], 10, home) for j, (w, home) in enumerate(cut)], F, C.Opzioni(N * M, 1, N)
 
 
-def full_cores(s, spare, M=24):
-    """8 FPGAs, N 4: banks of memories of more than half a core, so each one takes a core whatever its words; `spare` memory cores left in each FPGA."""
+def full_cores(s, spare, M=24, each=1):
+    """8 FPGAs, N 4: banks of memories so big that at most `each` go in a core, whatever their words; `spare` memory cores left in each FPGA."""
     r, cut = random.Random(s), []
     for _p in range(8):
-        a, b = sorted(r.sample(range(1, M - spare), 2))
-        cut += [[r.choice([16400, 20480, 24576, 32768]) for _ in range(n)] for n in (a, b - a, M - spare - b)]
+        many = each * (M - spare)
+        a, b = sorted(r.sample(range(1, many), 2))
+        cut += [[r.choice([16400, 20480, 24576, 32768]) if each == 1 else r.randint(32768 // (each + 1) + 1, 32768 // each) for _ in range(n)] for n in (a, b - a, many - b)]
     r.shuffle(cut)
     return [(sorted(w, reverse=True), [('m', f'm{j}')], 10, r.randrange(8)) for j, w in enumerate(cut)], 8, C.Opzioni(4 * M, 1, 4)
 
@@ -2089,7 +2179,8 @@ def disk_again(_s=0):
 
 DISK_CASES = {-1: lambda: (*room_case(9), dict(tieni_stato=True)),
               -2: lambda: (many_memories([12892, 13967], [], 256, True), 1, C.Opzioni(2, 1, 1, (1, 2, 3)), {}),      # only the second seed fits
-              -3: lambda: (many_memories([13458, 10068], [], 508), 1, C.Opzioni(2, 1, 1, (1,), (2, 1)), dict(tieni_stato=True))}         # both ways to split
+              -3: lambda: (many_memories([13458, 10068], [], 508), 1, C.Opzioni(2, 1, 1, (1,), (2, 1)), dict(tieni_stato=True)),         # both ways to split
+              -4: lambda: (table_of_addresses(12, 4000), 2, C.Opzioni(2, 1, 1, (1,)), {})}                                               # the second partition
 
 
 def disco_uno(s):
@@ -2649,7 +2740,12 @@ GUASTI = [                                                    # (nome, regola de
     ('is there room: the biggest memory counted once', '3.2', testo(dividi4, 'places * (room - max(words)):', 'places * room - max(words):'), rooms),
     ('second arrangement: 1,000 changed choices', '3.4', testo(dividi4, '_anywhere(sizes, places, room) ', '_anywhere(sizes, places, room, FEW_STEPS) '), memory_packing),
     ('second arrangement: fewer choices with the emptiest core first', '3.4', testo(dividi4, 'fullest=fullest, limit=limit)', 'fullest=fullest, limit=limit if fullest or limit is not None else PACK_STEPS // 10)'), memory_packing),
-    ('memories tied to those of the cycle before', '3.2', testo(fronte, 'if not other and len(few) < len(letture):', 'if False:'), own_memories),
+    ('memories tied to those of the cycle before', '3.2', testo(fronte, 'if len(few) < len(letture):', 'if False:'), own_memories),
+    ('the second partition also when the first has room', '3.2', testo(fronte, 'few = letture if other else separate_reads(f)', 'few = separate_reads(f)'), second_partition),
+    ('the second partition starts with all in one FPGA', '3.2', testo(fronte, 'first = h, DF.dividi_fpga(h, F, alfa=alfa)', 'first = h, DF.dividi_fpga(h, F, fissa={k: 0 for k in d.blocco_pozzo})'), second_partition),
+    ('the second partition only with two FPGAs', '3.2', testo(fronte, 'if len(few) < len(letture):', 'if len(few) < len(letture) and F == 2:'), second_partition),
+    ('the second partition not on the command line', '3.2', testo(fronte, 'if len(few) < len(letture):', 'if len(few) < len(letture) and not cartella:'), disk_again),
+    ('nothing found: the second partition stays', '3.2', testo(fronte, '                if other:\n                    g, letture = h, some\n', '                g, letture, d = h, some, first[1]\n'), second_partition),
     ('memories tied by a read that nobody uses', '3.2', testo(fronte, 'used & set(ANT.anticipabili(f))', 'set(ANT.anticipabili(f))'), own_memories),
     ('memories tied to those of the cycle before, through another read', '3.2', testo(fronte, '        stack += lost\n', ''), own_memories),
     ('the second partition cannot be given back', '3.2', testo(fronte, "    divisione.impronta = x['impronta']\n", ''), own_memories),
@@ -2846,6 +2942,12 @@ def main():
         c = rooms()
         print('P2, room for the memories, against every arrangement:', dict(+c))
         male += ['rooms'] * bool(c['SBAGLIATO'])
+        c = second_partition()
+        print('P2, the second partition:', dict(+c))
+        male += ['second partition'] * bool(c['SBAGLIATO'])
+        c = sum(map(certain_chip, range(60)), collections.Counter())
+        print('P2, chips where room is certain:', dict(+c))
+        male += ['certain chip'] * bool(c['SBAGLIATO'])
         c = own_memories()
         print('P2, memories tied as in the chip:', dict(+c))
         male += ['own memories'] * bool(c['SBAGLIATO'])

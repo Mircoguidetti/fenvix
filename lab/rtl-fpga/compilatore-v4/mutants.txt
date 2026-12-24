@@ -358,6 +358,9 @@ dividi4 | _level | Lt -> LtE | ceiling < HIGHER * top | while ceiling < HIGHER *
 fronte | spread_memories | Lt -> LtE | ceiling < top | while ceiling < top:
 
 # Same result, slower: a shortcut before the search, or a value already seen that is looked at again.
+dividi4 | _fill | without the last | sizes | best, tries, down = ((room, {}), 0, [-w for w in sizes])
+dividi4 | _fill | without the minus | -w | best, tries, down = ((room, {}), 0, [-w for w in sizes])
+dividi4 | _fill.more | without term 1 | not best[0] or tries > CORE_STEPS | if not best[0] or tries > CORE_STEPS:
 dividi4 | memories_fit | if never | sum(words) > places * room | if sum(words) > places * room:
 dividi4 | memories_fit | if never | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
 dividi4 | memories_fit | LtE -> Lt | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):

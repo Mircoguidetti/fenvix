@@ -135,7 +135,7 @@ def _fill(sizes, many, room):
     def more(i, free, some):
         nonlocal best, tries
         tries += 1
-        if some and free < best[0]:
+        if free < best[0]:
             best = free, some
         for j in range(max(i, bisect.bisect_left(down, -free)), len(sizes) if i else 1):         # the first size always
             for n in range(min(many[sizes[j]], free // sizes[j]), 0, -1):

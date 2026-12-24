@@ -62,7 +62,7 @@
 [faults] memories moved between FPGAs: only the searches with the wide ones first; memories moved between FPGAs: only the searches in order of words; memories moved between FPGAs: the fourth search spreads the wide ones
 > Se ancora non si trova si rifanno le due ricerche mettendo in ordine solo per parole in tutto, e la seconda mette ogni gruppo dove ci sono più parole.
 
-[faults] memories tied to those of the cycle before; memories tied by a read that nobody uses; memories tied to those of the cycle before, through another read; the second partition cannot be given back
+[faults] the second partition also when the first has room; the second partition starts with all in one FPGA; the second partition only with two FPGAs; the second partition not on the command line; memories tied to those of the cycle before; memories tied by a read that nobody uses; memories tied to those of the cycle before, through another read; the second partition cannot be given back
 > Se nessuna ricerca trova posto si rifà tutto senza anticipare le letture che, spostate di un ciclo, legherebbero una memoria ad altre che il chip non legge insieme a lei.
 
 [faults] memories moved between FPGAs: the operations do not count; memories moved between FPGAs: only the operations of the memories count; memories moved between FPGAs: the first ceiling is the average; memories moved between FPGAs: the ceiling grows three times at once; memories moved between FPGAs: the operations kept level only in the first search
@@ -71,7 +71,7 @@
 [faults] memories moved also in a split given by hand
 > Una divisione data con `--divisione` non si tocca.
 
-[faults] memories that find no other FPGA: the compiler stops
+[faults] memories that find no other FPGA: the compiler stops; nothing found: the second partition stays
 > Se non si trova niente resta la divisione di prima, e il rifiuto vale per quella.
 
 [faults] un `next` non conta come lettura; un'uscita non conta come lettura; a register also for words nobody reads; the command line ignores --tieni-parole; su disco il controllo accetta le parole non lette

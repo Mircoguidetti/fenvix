@@ -37,13 +37,14 @@ Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con
 sistemano da capo tutte insieme, dalla più grande in giù, in tre modi: nel core più pieno dove entrano, nel più vuoto, un core alla volta. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si prova quando
 nessun seme ci sta perché un core ha troppe istruzioni o troppi registri. Con più FPGA, se in una le memorie non stanno, prima si spostano fra le FPGA con quello che le legge (non con `--divisione`). Il programma può venire più lungo.
 Il rifiuto dice il motivo:
-- "le memorie non stanno": nessuna sistemazione esiste dentro quella FPGA, con quella divisione fra le FPGA. Con più FPGA può esisterne un'altra: si fanno quattro ricerche, ognuna cambia al più 1.000 scelte, e se non trova niente il compilatore lo scrive ("no partition found").
+- "le memorie non stanno": nessuna sistemazione esiste dentro quella FPGA, con quella divisione fra le FPGA. Con più FPGA può esisterne un'altra: si fanno quattro ricerche, e altre quattro anticipando meno letture quando serve; ognuna cambia al più 1.000 scelte, e se non trova niente il compilatore lo scrive ("no partition found").
   **Dove il posto è certo:** se tutte le memorie insieme non superano `F × (C × (S - m) - g)` parole. `C` sono i core con memoria di una FPGA, `S` il loro posto (32.768 parole, 16.384 con `--memorie-ogni 1`), `m` la memoria più grande,
-  `g` il gruppo più grande di memorie che devono stare nella stessa FPGA: quelle che uno stesso registro, uscita o scrittura legge nello stesso ciclo, anche una per calcolare l'indirizzo dell'altra (con una FPGA sola `g` non conta). Con `--memorie-ogni 1` vale se nessuna memoria supera 16.384 parole. Lo prova `prove.py mano`.
+  `g` le parole del gruppo più grande di memorie che devono stare nella stessa FPGA. Due memorie stanno insieme se nello stesso ciclo uno stesso registro, uscita o scrittura le legge tutte e due (anche una per calcolare l'indirizzo dell'altra), o se una si scrive con quello che si legge dall'altra.
+  **I legami passano:** se A sta con B e B con C, stanno insieme tutte e tre. Quando il compilatore non trova posto scrive quanto è grande il gruppo più grande: se supera `C × S`, quel chip con quei core non può starci. Con una FPGA sola `g` non conta. Con `--memorie-ogni 1` vale se nessuna memoria supera 16.384 parole. Lo prova `prove.py mano`.
   **Oltre quel limite è una ricerca, e può rifiutare un chip che ci starebbe.** Quanto spesso, su memorie che ci stanno di sicuro (`python memory_limits.py`, 300 casi a caso per riga, 1-8 FPGA, anche con gruppi che devono restare insieme):
   con ogni core riempito a modo suo, posto trovato 300 volte su 300 fino al 94 % delle parole, 295 al 97 %; con lo stesso misto di misure in tutti i core (per esempio una grande e due medie), 300 al 70 %, 299 all'80 %, 298 all'85 %, 292 al 90 %, 267 al 94 %.
-  **Le memorie oltre mezzo core si contano in core, non in parole:** due da più di 16.384 parole (8.192 con `--memorie-ogni 1`) non stanno mai nello stesso core. Con banchi di queste memorie che devono restare insieme, 8 FPGA e **tutti** i core con memoria occupati, il posto manca 28 volte su 300
-  con 24 core con memoria per FPGA e 58 su 100 con 81 (toro 18 × 18), anche se le parole sono al 50-80 %. Con un core con memoria libero per FPGA manca 0 volte su 300 e 4 su 100, con due liberi mai.
+  **Le memorie grandi si contano in posti, non in parole:** oltre mezzo core (16.384 parole su 32.768) ce ne sta una per core, oltre un terzo due, oltre un quarto tre. Quando **tutti** i posti di tutti i core con memoria sono occupati, il posto si trova molto meno spesso, anche con le parole al 50-85 %.
+  Con banchi di queste memorie, 8 FPGA e 24 core con memoria per FPGA manca 28 volte su 300 (una per core), 40 su 100 (due), 22 su 40 (tre); con 81 core con memoria (toro 18 × 18) 58 su 100 (una per core). **Con un core con memoria libero per FPGA** manca 0 volte su 440, e 4 su 100 con 81 core; con due liberi mai.
   Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o con `--divisione`;
 - "più di 32.768" parole in una memoria sola: non si compila. Una memoria sta tutta in un core, e nessuna opzione rimedia;
 - "none found in two searches of 100000 steps and one core by core: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
@@ -57,6 +58,8 @@ Con più FPGA e migliaia di memorie la ricerca di un'altra divisione può durare
 
 Con `--memorie-ogni 1` ogni core ha una sola URAM (16.384 parole) se la memoria più grande ci sta, come nella fase 2: tre memorie da 10.000 parole in 2 core si rifiutano, e con
 `--memorie-ogni 2` in 4 core compilano (2 core da 32.768 parole).
+
+Con più FPGA un chip può aver bisogno di anticipare certe letture e non altre: il compilatore prova con tutte, poi senza quelle che legano memorie separate, non le vie di mezzo. Se non trova posto lo scrive. Con più FPGA i nomi `x:...` (ingressi) e `anticipa/...` (memorie) sono riservati: il compilatore si ferma.
 
 La divisione e il resto (`divu`, `modu` e simili) non ci sono: è un limite della fase 2 (`docs/rtl-fpga/fase2/LEGALIZZAZIONE.md`, L6). Il compilatore si ferma con `NON COMPILATO`, una traccia di Python e, nell'ultima riga, il motivo.
 

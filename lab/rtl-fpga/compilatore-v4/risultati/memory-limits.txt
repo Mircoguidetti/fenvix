@@ -24,11 +24,18 @@ sure_split | 90% | {'found': 300}
 sure_split | 92% | {'found': 300}
 sure_split | 94% | {'found': 300}
 sure_split | 97% | {'found': 295, 'not found': 5}
-`full_cores`, 8 FPGAs | memory cores in each | of which free | cases that have room
-full_cores | 24 | 0 | {'found': 272, 'not found': 28}
-full_cores | 24 | 1 | {'found': 300}
-full_cores | 24 | 2 | {'found': 300}
-full_cores | 81 | 0 | {'not found': 58, 'found': 42}
-full_cores | 81 | 1 | {'found': 96, 'not found': 4}
-full_cores | 81 | 2 | {'found': 100}
+`full_cores`, 8 FPGAs | at most so many in a core | memory cores in each | of which free | cases that have room
+full_cores | 1 | 24 | 0 | {'found': 272, 'not found': 28}
+full_cores | 1 | 24 | 1 | {'found': 300}
+full_cores | 1 | 24 | 2 | {'found': 300}
+full_cores | 1 | 81 | 0 | {'found': 42, 'not found': 58}
+full_cores | 1 | 81 | 1 | {'found': 96, 'not found': 4}
+full_cores | 1 | 81 | 2 | {'found': 100}
+full_cores | 2 | 24 | 0 | {'found': 60, 'not found': 40}
+full_cores | 2 | 24 | 1 | {'found': 100}
+full_cores | 2 | 24 | 2 | {'found': 100}
+full_cores | 3 | 24 | 0 | {'not found': 22, 'found': 18}
+full_cores | 3 | 24 | 1 | {'found': 40}
+full_cores | 3 | 24 | 2 | {'found': 40}
+one FPGA: {'cases': 80000, 'one core at a time misses': 487, 'fullest first misses': 964, 'the same with 100,000 choices': 846, 'emptiest first misses': 401, 'all three miss': 8}
 instructions of the fullest core against the best arrangement: 5992 cases, 0 over 1.11, the worst 1.10; none found 0, no arrangement 8, wrong 0
