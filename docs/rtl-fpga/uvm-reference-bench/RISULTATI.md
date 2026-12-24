@@ -37,7 +37,7 @@ Il massimo è 2 più il numero dei core: 8 sul 3×3, 24 sul 5×5, 99 su lr10. Si
 | 3×3, 6 core | 1, 2, 4, 8 | 12, tre semi ciascuno | 12 su 12: `UVM_ERROR 0`, `UVM_FATAL 0`, test finito |
 | 3×3, memoria senza attese e molto lenta (0 e fino a 200 cicli) | 8 | 4 | 4 su 4, uguale |
 | 5×5, 22 core | 14, 22, 24 | 9, tre semi ciascuno | 9 su 9, uguale |
-| lr10, 97 core | 1, 8, 22 | 3, un seme | 3 su 3: `UVM_ERROR 0`, `UVM_FATAL 0`, test finito; con 22 agenti un avviso sulla finestra (vedi Limiti) |
+| lr10, 97 core | 1, 8, 22 | 3, un seme | 3 su 3: `UVM_ERROR 0`, `UVM_FATAL 0`, test finito, nessun avviso |
 
 I controlli sono cinque: protocollo, coerenza, dati, risultati e traffico. Quali sono accesi dipende dagli agenti, e ogni corsa lo stampa:
 - con 1 agente protocollo e traffico della memoria; con 2 anche i risultati; da 3 in poi anche coerenza e dati dei core guardati;
@@ -67,7 +67,7 @@ servono tanti agenti.
 ## Lo stesso banco su lr10
 - **Porte:** confrontate una per una da un programma, 3×3 contro lr10 (`results/ports-3x3-lr10.md`). Le 50 porte esterne sono uguali. Delle 51 del
   core cambia solo il numero del core (3 bit contro 7), che il banco non usa. **Porte usate dal banco che cambiano: 0.**
-- **Dove gira:** su GitHub Actions, macchine gratuite (`.github/workflows/uvm-reference-bench.yml`). Corsa 51585514384,
+- **Dove gira:** su GitHub Actions, macchine gratuite (`.github/workflows/uvm-reference-bench.yml`). Corsa 51597717107,
   righe copiate dal registro pubblico in `results/lr10.txt`. Nel container Verilator è stato chiuso
   per mancanza di memoria mentre si compilava anche il 5×5 (visto durante il lavoro, registro non salvato). Verilator per lr10 usa circa 7 GB
   (7.106 MB nel registro della corsa GitHub 51575572273).
@@ -79,7 +79,7 @@ servono tanti agenti.
   I 50.000 cicli di serie vanno bene su 3×3 e 5×5 con i ritardi normali. Sul 5×5 con memoria lenta il revisore esterno ha misurato 39.035
   cicli di silenzio: lì serve `+WINDOW=100000`. Su lr10 un core giusto tace fino a 54.884 cicli: serve `+WINDOW=120000`, che basta fino a 22 agenti;
   con più agenti va misurato di nuovo. Le tre corse della tabella
-  avevano `+WINDOW=100000 +MAX_OPEN=300000`, perciò quella con 22 agenti ha dato l'avviso; il file per GitHub ora usa 120.000.
+  usano `+WINDOW=120000 +MAX_OPEN=300000`. Con 100.000 (corsa 51585514384) i risultati erano uguali, con un avviso per 22 agenti.
 - **È un banco nostro:** in ogni numero va detto. Un cliente può obiettare che non è un banco da azienda; l'alternativa pubblica non c'è.
 
 ## Cambi rispetto al piano (deciso da Claude, da rivedere)
