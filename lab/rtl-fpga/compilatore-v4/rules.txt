@@ -31,10 +31,10 @@
 [not a rule] why it is needed
 > - **I nostri Rocket hanno una sola uscita, la costante `vivo`** (`FnxRocket.scala` r. 71): senza `--osserva` si cancellerebbe tutto il chip.
 
-[faults] nessuna uscita dipende da uno stato, e si va avanti
+[faults] nessuna uscita dipende da uno stato, e si va avanti; nothing alive: it stops without saying so
 > Se nessuna uscita dipende da uno stato il compilatore si ferma e lo dice.
 
-[faults] i nomi tolti non sono tutti scritti
+[faults] i nomi tolti non sono tutti scritti; removed memories are not written in the file
 > - I nomi tolti si scrivono in `NOME.tolti.txt`:
 
 [not a rule] why it is needed
@@ -65,7 +65,7 @@
 [faults] second step: urgent instructions are not fixed
 > Secondo: tutto il resto, con quelle ferme.
 
-[faults] with F 1 two steps differ from today
+[faults] with F 1 two steps differ from today; F 1: with two steps the partition differs from today
 > Senza istruzioni urgenti (F = 1) resta un passo solo, uguale a oggi.
 
 [faults] memorie nei primi core invece che nei posti fissi; memorie dove capita con N > 1; posti fissi diversi da quelli di O8; posti sul toro scelti senza guardare il traffico; torus not a multiple of N: fewer cores with memory
@@ -80,7 +80,7 @@
 [not a rule] why N = 1 has its own path
 > `posti_memoria` di O8 con 1 non è definita.
 
-[faults] memorie senza istruzioni non contate; memorie senza istruzioni nel core 0; memorie senza istruzioni sempre nel primo core con memoria; memories without instructions: those already placed do not count
+[faults] memorie senza istruzioni non contate; memorie senza istruzioni nel core 0; memorie senza istruzioni sempre nel primo core con memoria; memories without instructions: those already placed do not count; idle memories counted in entries instead of words
 > Una memoria senza `LLD` né `LST` (capita con lo stato morto tenuto; O8 lì si ferma) va in un core con memoria dove c'è posto, contando le sue parole.
 
 [faults] senza memorie N conta
@@ -99,7 +99,7 @@
 > Il caricatore v4 vuole lo stesso toro del core costruito; con la regola di oggi k = 96 darebbe un toro 10 × 10 con 4 posti vuoti, diversi a ogni
 > compilazione. Così non ci sono posti vuoti.
 
-[faults] istruzioni senza legami, tutte nel primo core; small case: KaHyPar even with no more urgent vertices than cores
+[faults] istruzioni senza legami, tutte nel primo core; small case: KaHyPar even with no more urgent vertices than cores; urgent work without connections given to KaHyPar
 > Casi piccoli (meno vertici che core, o nessun iperarco, dove KaHyPar si ferma) come in `dividi.py`.
 
 [faults] un SEND dura un ciclo meno del vero; un risultato si legge un ciclo prima; LLD dopo una LST; LST in ordine sbagliato
@@ -123,7 +123,7 @@
 [faults] rimedio a: i SEND non partono più tardi; rimedio a: ritardati i SEND verso tutti i core; il rimedio a anche per chi ha la pipeline piena
 > Se non basta: - rete piena di valori in arrivo: i `SEND` verso quel core partono più tardi (idea di `scambio.sfoltisci`), e si rifanno i tempi;
 
-[faults] il rimedio a anche per chi ha troppe copie; riparto: in core lontani; rimedio b: chi legge una copia non se ne va
+[faults] il rimedio a anche per chi ha troppe copie; riparto: in core lontani; rimedio b: chi legge una copia non se ne va; from the second round on, a network full of copies is delayed
 > - pipeline piena, o rete piena di copie (una copia occupa il registro per tutto il Vcycle, ritardarla non serve): si spostano istruzioni in core
 > vicini.
 
@@ -170,10 +170,10 @@
 [faults] the same seed for all the FPGAs
 > Con lo scambio a fine Vcycle scegliere FPGA per FPGA è ottimo, perché il VCPL della macchina è il massimo delle FPGA.
 
-[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta
+[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta; trees moved with other parameters than today
 > 8. **Spostamento di alberi** (`sposta.py`) sulla FPGA più lenta, come oggi,
 
-[faults] spostamento di alberi: il riparto cambia la divisione sotto; spostamento di alberi: il riparto si fa anche quando non si deve; spostamento di alberi: se non può partire si ferma tutto
+[faults] spostamento di alberi: il riparto cambia la divisione sotto; spostamento di alberi: il riparto si fa anche quando non si deve; spostamento di alberi: se non può partire si ferma tutto; trees moved together with the memories
 > con le regole nuove (memorie ferme, due parti).
 
 [not a rule] a measurement, done: RISULTATI §2
@@ -191,7 +191,7 @@
 [faults] the command line ignores --L; the command line ignores --R; the command line ignores --Rn; the command line ignores --F; the command line ignores --memorie-ogni; la riga di comando ignora i semi; un Rn fuori dai limiti accettato
 > **Parametri, non numeri fissi:** F, NX, NY, N, L, R, Rn, semi.
 
-[faults] limite del programma tolto
+[faults] limite del programma tolto; another P in the document
 > Il programma (P, 4.096 parole) è il limite dell'ISA v2 e resta una costante.
 
 [faults] valore di serie di --memorie-ogni
