@@ -67,11 +67,13 @@ class Runner:
         self.junk = junk
         self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
+        self.lanes = {}       # array -> set of (low, width) that some path may write inside any of its elements
         self.kinds = {}       # variable -> set of "=" and "<="
         self.reads = set()    # variables that were read before being written here
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
+        self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
         self.frames, self.calls = [], 0   # functions that Verilator has not put inside their caller: {address of a local variable: its name here}
 
@@ -109,6 +111,7 @@ class Runner:
         if v is None and len(log) >= s.words():
             values, log = self.all_written(log, state.path, s)
             if values: return after(g, self.choose(values, address), address, log)
+        if var in state.array_now: self.halfway.add(var)
         if isinstance(var, Local): raise Stop(f"{var.name}: an element of an array of a function, read before the whole array has a value")
         out = self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
         return after(g, out, address, log)
@@ -266,6 +269,7 @@ class Runner:
         if s.dims: raise Stop(f"{place(n)}: whole array {name} used as a value")
         if v.get("valuep") and v.get("isParam"): raise Stop(f"{place(n)}: parameter {name} that is not a constant")
         if var not in st.now: self.reads.add(var)
+        elif any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var])): self.halfway.add(var)
         return self.value(st, var)
 
     def array(self, n, st):
@@ -349,6 +353,7 @@ class Runner:
             b = self.block(n.get("elsesp", []), st.copy(g.both(path, g.invert(c))))
             if a is None or b is None: return a or b
             whole = a.path == g.both(path, c) and b.path == g.both(path, g.invert(c))   # nobody has jumped away
+            if not whole: self.jumped.add(f"{place(n)}: a jump (return, break, continue, disable) from inside an `if` that goes on for the other paths: the pass `dfg` of Verilator 5.054 gives it the wrong value")
             return self.merge(c, a, b, path if whole else g.either(a.path, b.path))
         if t in SILENT: return st
         if t == "JUMPBLOCK": return self.leave(self.label(n["addr"]), st.path, lambda: self.block(n["stmtsp"], st))
@@ -410,6 +415,7 @@ class Runner:
         if len(values) != len(places) or any(g.width(x) != s.width for x in values): raise Stop(f"{place(n)}: arrays of different shapes")
         log = st.array_later if later else st.array_now
         if later: self.unordered.add(var)
+        self.lanes.setdefault(var, set()).add((0, s.width))
         for a, x in zip(places, values):
             self.note(var, g.value(a) * s.width, s.width, later)
             log[var] = log.get(var, NOTHING).add(Write(st.path, a, 0, x))
@@ -422,6 +428,7 @@ class Runner:
         last = run(); ends = self.exits.pop(label) + ([last] if last else [])
         if not ends: return None
         if sum(map(len, self.exits.values())) != outer:
+            if len(ends) > 1: self.jumped.add("a jump out of two blocks, or a `continue` with a `return`: the pass `dfg` of Verilator 5.054 may give it the wrong value")
             path = ends[0].path
             for e in ends[1:]: path = self.g.either(path, e.path)
         out = ends[-1]
@@ -467,7 +474,8 @@ class Runner:
         elif t == "ARRAYSEL":
             var, address = self.array(n, st); s = self.shape(var); v = g.value(address)
             if v is not None and v >= s.words(): return
-            self.note(var, *((v * s.width, s.width) if v is not None else (0, s.width * s.words())), later)
+            fixed = at is None or g.value(at) is not None; start = g.value(at) if fixed and at is not None else 0; size = min(w, s.width - start) if fixed and at is not None else s.width   # the bits of the element
+            if size > 0: self.lanes.setdefault(var, set()).add((start, size)); self.note(var, *((v * s.width + start, size) if v is not None else (0, s.width * s.words())), later)
             log = st.array_later if later else st.array_now
             if later and getattr(self, "loops", None): self.unordered.add(var)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written

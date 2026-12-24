@@ -156,6 +156,7 @@ class Reference:
         helper = lambda v: net.names[v].split(".")[-1].startswith("__V") and v not in {x for x, _ in net.state_ids}   # noqa: E731   a variable that Verilator adds to swap two values, and that nobody reads later
         self.missing = sorted(net.names[v] for v in {*net.registers, *(net.latches & kept)} if v not in self.state and (public(v) or v in net.latches) and not helper(v))   # registers of the source that nobody compares
         self.unkept = sorted((v for v in {*net.latches, *kept} if v not in self.state and where[v]), key=lambda v: net.names[v])   # read but not compared: latches that the translation does not need as registers, and registers that Verilator has added
+        self.hidden = any(where[v] is None for v in net.latches & kept)   # a value that stays from the time before and that cannot be read: after a state chosen at random nobody knows it
         self.ins, self.outs, self.layout, self.latches = (Layout(x) for x in ([s for _, s in self.inputs], [s for _, s in self.outputs], [net.shape(v) for v in self.state], [net.shape(v) for v in self.unkept]))
         members_of = {n: where[v] for v, n in [*net.inputs.items(), *net.outputs.items()]}
         if None in members_of.values(): raise NoReference("a port is not in the C++ of Verilator")
@@ -279,6 +280,12 @@ def chosen_value(r, w, aims):
 
 
 SAMPLES = 64   # values tried in the extra inputs to see which bits they change
+TWINS = 16
+
+
+def some(r, w):
+    """a value for an extra input. Often one bit alone: 1 << 40 is 1 << 8 in the C++ of an x86"""
+    return random_value(r, w) if r.random() < .6 else 1 << r.randrange(w) if r.random() < .8 else 0
 
 
 class Side:
@@ -334,9 +341,8 @@ class Side:
     def changing(self, saved, inputs, found, r):
         """{where: bits that change with the extra inputs}, for the differences found at a tick that starts from `saved`; it leaves the state as it was"""
         first, out = None, {where: 0 for _, _, where, _, _ in found}
-        some = lambda w: random_value(r, w) if r.random() < .6 else 1 << r.randrange(w) if r.random() < .8 else 0   # noqa: E731   one bit alone: 1 << 40 is 1 << 8 in the C++ of an x86
-        for _ in range(SAMPLES if self.junk else 0):
-            values = self.step({**inputs, **{n: some(w) for n, w in self.junk}}); now = {w: values[w] if kind == "output" else self.value(*w) for kind, _, w, _, _ in found}
+        for k in range(SAMPLES + max(w for _, w in self.junk) if self.junk else 0):   # at the end every bit alone, one after the other
+            values = self.step({**inputs, **{n: some(r, w) if k < SAMPLES else 1 << (k - SAMPLES) % w for n, w in self.junk}}); now = {w: values[w] if kind == "output" else self.value(*w) for kind, _, w, _, _ in found}
             if self.v2: self.load(saved)
             first = first or now
             for w, x in now.items(): out[w] |= (x or 0) ^ (first[w] or 0)
@@ -358,14 +364,15 @@ class Side:
         self.v2.i.imposta({}); self.settle()
 
 
-def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=None, late=(), follow=False):
+def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=None, late=(), follow=False, free=None):
     """[(tick, kind, name, ours, theirs)]. junk: a second translation (net, fnx) made with Runner.junk; when all the bits that differ depend on its extra inputs, the kind
     of the difference is "undefined". late: registers (variable, element) and memories that are not compared (see Netlist.watch); follow: every tick starts from the state of
-    Verilator, because one of those may have got a value that Verilator does not define, and nobody has seen it"""
+    Verilator, because one of those may have got a value that Verilator does not define, and nobody has seen it. free: a translation like junk, for a model whose registers
+    cannot be read: TWINS copies of it go on from the beginning, each with its own values in the extra inputs, and an output is "undefined" in the bits where they are not all equal"""
     r = random.Random(seed); out = []; ref.start()
     data = [(x, s.width) for n, s in ref.inputs if n not in fnx.clocks and n not in ref.clocks for x in ports(n, s)]
     still = [n for _, n, _ in fnx.ingressi if n in ref.clocks]   # clocks that the translation does not need: they go on with their period, never at random
-    ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None
+    ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None; twins = [Side(ref, *free, lowered) for _ in range(TWINS)] if free else []; other = random.Random(seed + 1); loose = {}
 
     def given(k):
         d = {}
@@ -375,9 +382,13 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
 
     def outputs(x):
         """[(kind, name, where, ours, theirs)] of the outputs that differ"""
+        first = None
+        for k, t in enumerate(twins):
+            y = t.step({**x, **{n: -k & (1 << w) - 1 if k < 2 else some(other, w) for n, w in t.junk}}); first = first or y   # the first copy has all 0, the second all 1
+            for n, v in y.items(): loose[n] = loose.get(n, 0) | v ^ first[n]
         a, theirs = ours.outputs(x), ref.read_outputs()
         for n, v in theirs.items(): ref.note(n, v)
-        return [("output", n, n, a[n], v) for n, v in theirs.items() if v != a[n]]
+        found = [("undefined" if not (v ^ a[n]) & ~loose.get(n, 0) else "output", n, n, a[n], v) for n, v in theirs.items() if v != a[n]]; loose.clear(); return found
 
     def state(k):
         """the same for registers and memories; after a difference our translation goes on from the state of Verilator"""

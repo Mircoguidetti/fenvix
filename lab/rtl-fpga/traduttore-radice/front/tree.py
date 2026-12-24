@@ -40,7 +40,22 @@ def load(folder):
     found = glob.glob(os.path.join(folder, "Vt_*_active.tree.json"))
     if len(found) != 1: raise Stop("the tree of Verilator after the pass `active` is not there")
     with open(found[0]) as h: t = Tree(json.load(h))
-    t.folder = folder; return t
+    t.folder = folder; t.sources = []
+    with open(os.path.join(folder, "Vt__verFiles.dat")) as h: read = [m.group(1) for l in h if (m := re.match(r'S\s.*"(.+)"\s*$', l))]
+    for f in read:
+        if os.path.isfile(f) and os.path.basename(f) not in ("verilator_bin", "verilator_bin_dbg", "verilated_std.sv", "verilated_std_waiver.vlt"):
+            with open(f, errors="replace") as h: t.sources.append(h.read().split("\n"))
+    return t
+
+
+def listed(t, n):
+    """the names in the list of signals that process n has in the source, `always @(a or b)`; none if it has no list. The tree does not have it any more when Verilator has made plain logic of the process"""
+    m = re.match(r"\w+,(\d+):(\d+)", n.get("loc", "")); line, column = (int(x) for x in m.groups()) if m else (0, 0)
+    for lines in t.sources:
+        if not 0 < line <= len(lines) or not lines[line - 1][column - 1:].startswith("always"): continue
+        text = re.sub(r"//[^\n]*|/\*.*?\*/", " ", "\n".join([lines[line - 1][column - 1:], *lines[line:line + 100]]), flags=re.S); m = re.match(r"always\s*@\s*(?:\(([^()*]*)\)|(\w+))", text)
+        if m: return set(re.findall(r"[A-Za-z_][\w$]*", m.group(1) or m.group(2))) - {"or"}
+    return set()
 
 
 def children(n):

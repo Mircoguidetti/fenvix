@@ -26,6 +26,7 @@ CACHE = os.environ.get("FRONT_CACHE", os.path.join(tempfile.gettempdir(), "front
 TICKS = 150
 LARGE = 1 << 18      # words of memory
 PLAIN = os.environ.get("FRONT_PLAIN", "1") != "0"   # also against a model without public variables, that Verilator puts in order in its own way: a difference only there is "two answers"
+WITHOUT = os.environ.get("FRONT_PLAIN") == "all"   # also against a model without the optimizations of Verilator. There x / x is 0 for x = 0; with them it is 1, as here, and when it has become 1 before the tree is read nobody can write a note
 RUNS = [(3, False, False), (5, True, False), (7, True, True)]   # seed, random states, through abbassa.py
 MEMORY = 3 << 30     # bytes that the process of a circuit may use: four of them stay within 16 GB
 
@@ -84,7 +85,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
 
     def compare(ref, watch=True, runs=runs, late=(), follow=False):
         """the differences, and how many of them have no value of their own in the C++ of Verilator"""
-        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter, lowered, junk, late, follow)]
+        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and not ref.hidden, lowered, junk, late, follow)]
         found = go(None)
         if found and not spoil: found = go(translation(True, watch))
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
@@ -94,7 +95,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         other = tempfile.mkdtemp(prefix="front_")
         try:
             tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); second.state = []
-            return [x for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False) if x[1] == "output"]
+            return [x for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined else None) if x[1] == "output"]
         finally: shutil.rmtree(other, ignore_errors=True)
     found, undefined = compare(ref); again = found
     if spoil: return "different" if found else "same", f"{mistake}|{found[:1]}"
@@ -111,7 +112,8 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             if again and not undefined and outputs_only([], True) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
-    if not found and (PLAIN or ref.cleaned) and not undefined: found = outputs_only([], None); again = []   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
+    if not found and (PLAIN or ref.cleaned): found = outputs_only([], None); again = []   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
+    if not found and WITHOUT: found = outputs_only(["-O0"], None); again = []
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
     if undefined: note += f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)"
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
@@ -119,7 +121,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     if found:
         lines = {}
         for k, kind, n, ours, theirs in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
-        return "different" if again else "two answers" if warned else "unwarned", " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
+        return "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
     if undefined and not warned: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note += f", {moved * 100 // max(bits, 1)}% of the bits moved"
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"

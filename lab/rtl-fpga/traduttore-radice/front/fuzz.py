@@ -2,8 +2,9 @@
 
   python3 -I fuzz.py COUNT SEED [PART/PARTS] [JOBS] [GENERATOR]     prints the circuits that are not equal, one reason for each kind of stop, and the totals
 A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks, gen_order and gen_chain, that puts the others together. gen_corners,
-gen_rare, gen_init, gen_zero and gen_moments come only when they are asked for; the last one is not made of chances, and it needs all of its seeds, `fuzz.py all SEED PART/PARTS JOBS moments`."""
+gen_rare, gen_init, gen_zero, those of the reviewers (REVIEWERS) and gen_moments come only when they are asked for; the last one is not made of chances, and it needs all of its seeds, `fuzz.py all SEED PART/PARTS JOBS moments`."""
 import collections
+import importlib
 import os
 import random
 import re
@@ -43,6 +44,19 @@ GENERATORS = {
 }
 TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["rare"] = lambda n, r: gen_rare.module(n, r, 6); GENERATORS["init"] = gen_init.module; GENERATORS["zero"] = gen_zero.module
 GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
+
+REVIEWERS = {"gcase": "module", "gev": "module", "gjump": "module", "glat": "module", "gmix": "module", "g_beh": "make", "g_ev": "make", "g_mem": "make", "g_quiet": "make", "g_smp": "make", "g_sys": "make"}   # written by the reviewers of round 12, and kept as they were
+
+
+def reviewer(kind):
+    def make(name, r):
+        sys.path.insert(1, os.path.join(HERE, "..", "casi", "round12", "generators")); m = importlib.import_module(kind)
+        text, clocks = m.module(name, r) if REVIEWERS[kind] == "module" else m.make(r, name)
+        return f"//C {clocks if isinstance(clocks, str) else ','.join(f'{n}={p}@{f}' for n, (p, f) in clocks.items())}\n{text}"
+    return make
+
+
+for one in REVIEWERS: GENERATORS[one] = reviewer(one)
 
 
 def piece(name, r):

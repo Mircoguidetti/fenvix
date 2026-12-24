@@ -1,19 +1,33 @@
-# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# sixth run (24/12/2026): the corrections found by the fifth (51563996605), all seeds new
+# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
+# seventh run (24/12/2026): the corrections of round 12, first pass, and of the sixth run (51583075820); all seeds new, and the generators of the reviewers of round 12
 known
 public ../raccolte/esiti/prova-piccola-oggi.tsv
 plain off
 regress
+plain all
+fuzz 6000 32000000 glat
+fuzz 6000 32100000 gjump
+fuzz 3000 32200000 gmix
+fuzz 3000 32300000 gev
+fuzz 3000 32400000 g_ev
+fuzz 3000 32500000 g_mem
+fuzz 3000 32600000 g_quiet
+fuzz 3000 32700000 g_smp
+fuzz 3000 32800000 g_sys
+fuzz 6000 32900000 order
+fuzz 6000 33000000 rare
 plain on
-mutants 200 20600000
-graph 3000 20700000
-fuzz all 20400000 moments
-fuzz 24000 21000000 rare
-fuzz 4000 21100000 init
-fuzz 4000 21200000 zero
-fuzz 30000 20000000
-fuzz 10000 20100000 order
-fuzz 10000 20200000 chain
-fuzz 16000 20300000 corners
+fuzz 3000 33100000 gcase
+fuzz 3000 33200000 g_beh
+mutants 200 30600000
+graph 3000 30700000
+fuzz all 30400000 moments
+fuzz 12000 31000000 rare
+fuzz 2000 31100000 init
+fuzz 2000 31200000 zero
+fuzz 18000 30000000
+fuzz 6000 30100000 order
+fuzz 10000 30200000 chain
+fuzz 8000 30300000 corners
 sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223

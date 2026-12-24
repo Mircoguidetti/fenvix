@@ -1,0 +1,84 @@
+module case_20205892_u0(input clk, input clk2, input rst_n, input en, input sel, input [5:0] d, input [5:0] e, output [35:0] o, output [4:0] p);
+  reg f1 = 0; always @(posedge clk or negedge rst_n) if (!rst_n) f1 <= 0; else f1 <= (en & d[1]);
+  reg f2 = 0; always @(posedge clk or negedge rst_n) if (!rst_n) f2 <= 0; else f2 <= d[0];
+  reg [1:0] r3_s; always @(posedge clk or negedge rst_n) if (!rst_n) r3_s <= 0; else r3_s <= {r3_s[0], 1'b1}; wire r3 = r3_s[1];
+  wire [5:0] w4 = (f1 ? d : d);
+  reg [5:0] q5;
+  always @(posedge clk or negedge f1) if (!f1) q5 <= 6'h2a; else if (!f1) q5 <= 6'd63; else if ((e[1] ^ en)) q5 <= (e[5] ? q5 : w4);
+  reg [5:0] mem6 [0:15]; wire [3:0] mem6_a = q5; wire [3:0] mem6_b = e;
+  always @(posedge clk) if (f2) mem6[mem6_a] <= (f1 ? e : e);
+  reg [5:0] rd7; always @(posedge clk) rd7 <= mem6[mem6_b];
+  reg [5:0] q8;
+  always @(posedge clk or negedge r3) if (!r3) q8 <= 6'd0; else q8 <= rd7;
+  reg [5:0] s9; always @(e) s9 = e & q8;
+  wire b10 = d[3];
+  wire r11 = r3 & (f2 ^ sel);
+  reg [5:0] q12;
+  always @(posedge clk or negedge r11) if (!r11) q12 <= 6'h2a; else q12 <= (e + q8);
+  assign o = {w4, q5, rd7, q8, s9, q12}; assign p = {en, sel, f1, f2, b10};
+endmodule
+
+module case_20205892_u1(input clk, input clk2, input rst_n, input en, input sel, input [5:0] d, input [5:0] e, output [53:0] o, output [1:0] p);
+  reg [5:0] q1;
+  always @(posedge clk) if (!rst_n) q1 <= 6'd63; else q1 <= e;
+  reg [5:0] l2; always_latch if (!clk) l2 = ((sel ^ (~sel)) ? q1 : e);
+  reg [5:0] l3; always_latch if (!clk) l3 = (e & q1);
+  reg hold5; always @* if (!clk) hold5 = sel; wire gclk4 = clk & hold5;
+  reg hold7; always @* if (!clk) hold7 = (~en); wire gclk6 = clk & hold7;
+  reg hold9; always @* if (!gclk6) hold9 = (~en); wire gclk8 = gclk6 & hold9;
+  reg [5:0] q10 = 6'h2a;
+  always @(posedge gclk4 or negedge rst_n) if (!rst_n) q10 <= 6'd0; else q10 <= (sel ? e : q1);
+  reg [5:0] l11; always_latch if (!rst_n) l11 = 6'd63; else if (en) l11 = (e[3] ? l2 : q10);
+  reg [5:0] mem12 [0:15]; wire [3:0] mem12_a = (d | q1); wire [3:0] mem12_b = (l11 & 6'h2a);
+  always @(posedge clk) if (e[0]) mem12[mem12_a] <= d;
+  wire [5:0] rd13 = mem12[mem12_b];
+  reg [5:0] mem14 [0:4]; wire [3:0] mem14_a = l2; wire [3:0] mem14_b = (l2 - d);
+  always @(posedge clk) if (en) mem14[mem14_a] <= (rd13 | rd13);
+  wire [5:0] rd15 = mem14[mem14_b];
+  reg hold17; always @* if (!clk) hold17 = en; wire gclk16 = clk & hold17;
+  wire gclk18 = gclk16 & sel;
+  reg [5:0] mem20 [0:3]; wire [3:0] mem20_a = (rd13 | 6'h2a); wire [3:0] mem20_b = (rd15 & 6'd5);
+  always @(posedge clk) if (sel) mem20[mem20_a] <= (q1[1] ? d : l3);
+  wire [5:0] rd21 = mem20[mem20_b];
+  reg [5:0] q22 = 6'd0;
+  always @(posedge gclk6) if (!rst_n) q22 <= 6'd0; else q22 <= q22;
+  assign o = {q1, l2, l3, q10, l11, rd13, rd15, rd21, q22}; assign p = {en, sel};
+endmodule
+
+module case_20205892_u2(input clk, input clk2, input rst_n, input en, input sel, input [5:0] d, input [5:0] e, output [41:0] o, output [1:0] p);
+  reg [1:0] r1_s; always @(posedge clk or negedge rst_n) if (!rst_n) r1_s <= 0; else r1_s <= {r1_s[0], 1'b1}; wire r1 = r1_s[1];
+  reg [5:0] l2; always_latch if (clk) l2 = (e ^ e);
+  reg [5:0] q3;
+  always @(posedge clk or negedge rst_n) if (!rst_n) q3 <= 6'd0; else if (!rst_n) q3 <= 6'h2a; else if (d[5]) q3 <= (e | 6'h2a);
+  reg [5:0] q4 = 6'd0;
+  always @(posedge clk or negedge rst_n) if (!rst_n) q4 <= 6'd63; else q4 <= e;
+  reg [5:0] l5; always @* if (!clk) l5 = (l2 | 6'h2a);
+  reg [5:0] q6;
+  always @(posedge clk) q6 <= q6;
+  wire mclk7 = en ? clk : clk;
+  reg [5:0] l8; always @* if (sel) l8 = ((~en) ? e : q4);
+  reg [5:0] q9 = 6'h2a;
+  always @(posedge clk or negedge rst_n) if (!rst_n) q9 <= 6'h2a; else if (en) q9 <= q9;
+  assign o = {l2, q3, q4, l5, q6, l8, q9}; assign p = {en, sel};
+endmodule
+
+module case_20205892(input clk, input clk2, input rst_n, input en, input [15:0] d, input [7:0] e, output [205:0] o);
+  reg open2 = 0; always @(negedge clk) open2 <= en; wire gate2 = clk | ~open2;
+  wire [23:0] bus0 = {d, e};
+  wire [35:0] w0_o;
+  wire [4:0] w0_p;
+  case_20205892_u0 u0(.clk(clk), .clk2(clk), .rst_n(rst_n), .en(bus0[23:23] ^ {d, e}), .sel(bus0[8:8] ^ {d, e}), .d(bus0[12:7]), .e(bus0[20:15]), .o(w0_o), .p(w0_p));
+  wire [64:0] bus1 = {w0_o, w0_p, bus0};
+  wire [53:0] w1_o;
+  wire [1:0] w1_p;
+  case_20205892_u1 u1(.clk(clk), .clk2(clk2), .rst_n(bus1[12]), .en(bus1[55:55]), .sel(bus1[33:33]), .d(bus1[23:18] ^ {d, e}), .e(bus1[53:48] ^ {d, e}), .o(w1_o), .p(w1_p));
+  wire [120:0] bus2 = {w1_o, w1_p, bus1};
+  wire [41:0] w2_o;
+  wire [1:0] w2_p;
+  case_20205892_u2 u2(.clk(clk), .clk2(clk2), .rst_n(bus2[104]), .en(bus2[8:8]), .sel(bus2[108:108] ^ {d, e}), .d(bus2[19:14]), .e(bus2[101:96] ^ {d, e}), .o(w2_o), .p(w2_p));
+  wire [164:0] bus3 = {w2_o, w2_p, bus2};
+  wire [35:0] w3_o;
+  wire [4:0] w3_p;
+  case_20205892_u0 u3(.clk(clk2), .clk2(gate2), .rst_n(bus3[104]), .en(bus3[147:147] ^ {d, e}), .sel(bus3[4:4] ^ {d, e}), .d(bus3[103:98]), .e(bus3[47:42] ^ {d, e}), .o(w3_o), .p(w3_p));
+  assign o = {w3_o, w3_p, bus3};
+endmodule

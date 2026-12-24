@@ -1,0 +1,95 @@
+--- repo/lab/rtl-fpga/traduttore-radice/front/execute.py	2026-12-24 12:16:36.825879608 +0000
++++ /tmp/rev_g12_a/fix/traduttore-radice/front/execute.py	2026-12-24 12:49:51.392050949 +0000
+@@ -72,6 +72,7 @@
+         self.partial = set()  # arrays with an element read and written again to change only some bits
+         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
+         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
++        self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
+         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
+         self.frames, self.calls = [], 0   # functions that Verilator has not put inside their caller: {address of a local variable: its name here}
+ 
+@@ -109,6 +110,7 @@
+         if v is None and len(log) >= s.words():
+             values, log = self.all_written(log, state.path, s)
+             if values: return after(g, self.choose(values, address), address, log)
++        if var in state.array_now: self.halfway.add(var)
+         if isinstance(var, Local): raise Stop(f"{var.name}: an element of an array of a function, read before the whole array has a value")
+         out = self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
+         return after(g, out, address, log)
+@@ -266,6 +268,7 @@
+         if s.dims: raise Stop(f"{place(n)}: whole array {name} used as a value")
+         if v.get("valuep") and v.get("isParam"): raise Stop(f"{place(n)}: parameter {name} that is not a constant")
+         if var not in st.now: self.reads.add(var)
++        elif any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var])): self.halfway.add(var)
+         return self.value(st, var)
+ 
+     def array(self, n, st):
+@@ -349,6 +352,7 @@
+             b = self.block(n.get("elsesp", []), st.copy(g.both(path, g.invert(c))))
+             if a is None or b is None: return a or b
+             whole = a.path == g.both(path, c) and b.path == g.both(path, g.invert(c))   # nobody has jumped away
++            if not whole: self.jumped.add(f"{place(n)}: a jump (return, break, continue, disable) from inside an `if` that goes on for the other paths: the pass `dfg` of Verilator 5.054 gives it the wrong value")
+             return self.merge(c, a, b, path if whole else g.either(a.path, b.path))
+         if t in SILENT: return st
+         if t == "JUMPBLOCK": return self.leave(self.label(n["addr"]), st.path, lambda: self.block(n["stmtsp"], st))
+@@ -422,6 +426,7 @@
+         last = run(); ends = self.exits.pop(label) + ([last] if last else [])
+         if not ends: return None
+         if sum(map(len, self.exits.values())) != outer:
++            if len(ends) > 1: self.jumped.add("a jump out of two blocks, or a `continue` with a `return`: the pass `dfg` of Verilator 5.054 may give it the wrong value")
+             path = ends[0].path
+             for e in ends[1:]: path = self.g.either(path, e.path)
+         out = ends[-1]
+--- repo/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-24 12:16:36.825879608 +0000
++++ /tmp/rev_g12_a/fix/traduttore-radice/front/netlist.py	2026-12-24 13:08:43.514604766 +0000
+@@ -125,7 +125,7 @@
+         if high: out.append(f"resets that are active when high: they have to start from 0 ({', '.join(high[:3])})")
+         wide = sorted({self.names[v] for p in self.edge for v in p.runner.writes if not self.shape(v).dims and self.shape(v).width > 64 and "<=" in p.runner.kinds[v] and v in p.runner.reads and p.runner.writes[v] != {(0, self.shape(v).width)}})
+         if wide: out.append(f"registers of more than 64 bits written in pieces that depend on themselves, where Verilator is wrong with some options: {', '.join(wide[:3])}")
+-        return out + sorted({x for p in self.edge + self.comb + self.initial if p.runner for x in p.runner.odd})[:5]
++        return out + sorted({x for p in self.edge + self.comb + self.initial if p.runner for x in p.runner.odd} | {x for p in self.comb if p.runner for x in p.runner.jumped})[:5]
+ 
+     def blind(self, p):
+         """the wires that process p reads when a signal starts it that is neither a clock nor made only of registers"""
+@@ -394,12 +394,21 @@
+ 
+     def check_again(self, p):
+         """a process that reads one of its latches and then writes it again gives other values when it runs twice with the same inputs, and how many times Verilator runs it depends on its options"""
+-        g = self.g; held = {v for v in p.end.now if v in self.latches}
++        g = self.g; held = {v for v in p.end.now if v in self.latches or v in p.runner.halfway}   # halfway: read when only some paths had written it
+         for u, x in p.end.now.items():
+             old = {i: g.extract(p.end.now[g.nodes[i][3][0]], g.nodes[i][3][1], g.width(i)) for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] in held - {u}}
+             if not old: continue
+             y = g.replace(x, old)
+             if x != y and not g.never(g.op("ne", 1, [x, y])): raise Stop(f"{place(p.node)}: a latch that is read and then written again in the same process ({self.names[u]} depends on how many times it runs)")
++        arrays = {v for v in p.end.array_now if v in self.latches or v in p.runner.halfway}   # the same for the arrays
++        if not arrays: return
++        ends = [(u, x) for u, x in p.end.now.items()] + [(u, y) for u, log in p.end.array_now.items() for w in log for y in (w.cond, w.address, w.data)]
++        for u, x in ends:
++            for i in g.support(x):
++                op, w, _, numbers = g.nodes[i]
++                if op not in ("ref", "aref") or numbers[0] not in arrays or numbers[0] == u and u not in p.end.array_now: continue
++                y = self.driven(p, numbers[0], numbers[1], w) if op == "ref" else None
++                if y is None or y != i and not g.never(g.op("ne", 1, [i, y])): raise Stop(f"{place(p.node)}: a latch that is read and then written again in the same process ({self.names[u]} depends on how many times it runs)")
+ 
+     def reached(self, x, own, memo):
+         """1 bit: the value of node x may come from one of the nodes in `own`"""
+@@ -803,12 +812,16 @@
+         g = self.g; names = {}   # the variables that have a value at the beginning, in the order they are found
+         last = {0: lambda v, a: 0, 1: lambda v, a: self.declared_array.get(v, {}).get(a, 0) if self.shape(v).dims else self.declared.get(v, 0), 2: lambda v, a: self.init_array.get(v, {}).get(a, 0) if self.shape(v).dims else self.init.get(v, 0)}
+ 
+-        def value(node, chosen, inside=()):
++        def value(node, chosen, inside=(), known=None):
++            known = {} if known is None else known   # a wire that has many readers is worked out once
+             def leaf(i):
+                 op, w, args, numbers = g.nodes[i]
+                 if op not in ("ref", "aref"): return 0
+                 v = numbers[0]; s = self.shape(v); low = numbers[1] if op == "ref" else g.compute(args[0], memo, leaf) * s.width
+-                if v in self.by_variable: return 0 if v in inside or op == "aref" else value(self.definition(v, low, w), chosen, (*inside, v))
++                if v in self.by_variable:
++                    if v in inside or op == "aref": return 0
++                    if (v, low, w) not in known: known[v, low, w] = value(self.definition(v, low, w), chosen, (*inside, v), known)
++                    return known[v, low, w]
+                 names.setdefault(v); return last[chosen.get(v, chosen[None])](v, low // s.width if s.dims else 0) >> (low % s.width if s.dims else low)
+             memo = {}; return g.compute(node, memo, leaf)
+         for s in self.senses.values():

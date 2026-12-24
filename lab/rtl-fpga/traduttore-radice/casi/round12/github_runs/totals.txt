@@ -1,0 +1,39 @@
+sixth run 51583075820, commit 312ce890, 24/12/2026
+16 parts
+known {'two answers': 367, 'same': 3241, 'stop': 108, 'no reference': 48, 'partial': 4} 3768 not as expected 0
+public {'same': 1383, 'stop': 154, 'skipped': 64, 'partial': 5, 'no reference': 41, 'same, with values that Verilator does not define': 1, 'two answers': 3, 'broken': 1} 1652
+fuzz 20000000 {'same': 27331, 'two answers': 1332, 'stop': 817, 'no reference': 519, 'different': 1} 30000
+fuzz 20100000 {'same': 7605, 'two answers': 1400, 'stop': 994, 'unwarned': 1} 10000
+fuzz 20200000 {'same': 5934, 'stop': 1509, 'two answers': 2281, 'no reference': 272, 'unwarned': 4} 10000
+fuzz 20300000 {'stop': 1187, 'same': 13256, 'two answers': 1557} 16000
+fuzz 20400000 {'same': 9983, 'two answers': 763, 'stop': 1458} 12204
+fuzz 21000000 {'same': 15337, 'stop': 4954, 'two answers': 3707, 'different': 2} 24000
+fuzz 21100000 {'same': 3803, 'stop': 197} 4000
+fuzz 21200000 {'same': 3497, 'two answers': 418, 'stop': 50, 'no reference': 35} 4000
+   generator chain {'no reference': 359, 'same': 7966, 'stop': 1993, 'two answers': 3011, 'unwarned': 4} 13333
+   generator clocks {'same': 3235, 'two answers': 92, 'stop': 6} 3333
+   generator constants {'same': 3282, 'no reference': 52} 3334
+   generator corners {'same': 13256, 'stop': 1187, 'two answers': 1557} 16000
+   generator expressions {'no reference': 39, 'same': 3289, 'stop': 5, 'different': 1} 3334
+   generator hard_indexes {'no reference': 5, 'same': 3328} 3333
+   generator indexes {'same': 3333} 3333
+   generator init {'same': 3803, 'stop': 197} 4000
+   generator moments {'same': 9983, 'stop': 1458, 'two answers': 763} 12204
+   generator order {'same': 10161, 'stop': 1302, 'two answers': 1869, 'unwarned': 1} 13333
+   generator parameters {'no reference': 336, 'same': 2983, 'stop': 14} 3333
+   generator rare {'same': 15337, 'stop': 4954, 'two answers': 3707, 'different': 2} 24000
+   generator structure {'same': 3293, 'two answers': 41} 3334
+   generator zero {'no reference': 35, 'same': 3497, 'stop': 50, 'two answers': 418} 4000
+sample ChiBench {'skipped': 2433, 'same': 1451, 'stop': 85, 'no reference': 24, 'partial': 4, 'two answers': 3} 4000
+sample iverilog {'skipped': 4417, 'same': 188, 'stop': 24, 'no reference': 7} 4636
+sample sv-tests {'skipped': 960} 960
+sample transfuzz {'same': 2626, 'stop': 225, 'two answers': 13} 2864
+sample verilator {'skipped': 3368, 'no reference': 7, 'same': 195, 'stop': 31, 'partial': 1} 3602
+sample verismith {'same': 2868} 2868
+sample vloghammer {'same': 2574, 'two answers': 21, 'stop': 1} 2596
+sample vtr {'skipped': 263, 'same': 372, 'stop': 3, 'slow': 1} 639
+sample yosys {'same': 57, 'skipped': 197, 'stop': 3} 257
+sample without ChiBench {'skipped': 9205, 'no reference': 14, 'same': 8880, 'stop': 287, 'partial': 1, 'two answers': 34, 'slow': 1} 18422
+mutants {'seen': 680, 'rare': 6, 'not seen': 11, 'nothing to see': 79}
+regress {'circuits': 8700} lost 0
+public plain {} 0

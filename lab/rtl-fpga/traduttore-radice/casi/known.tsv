@@ -3767,3 +3767,36 @@ round11/run5/case_11203790.sv	case_11203790				two answers
 round11/run5/case_11203934.sv	case_11203934				two answers
 round11/run5/case_11203984.sv	case_11203984				two answers
 round11/pieces/open_loop.sv	open_loop				stop
+round12/reviewer_a/A1_return_annidato_alu.sv	m4	-	clk=2		two answers
+round12/reviewer_a/A1b_disable.sv	m5	-	clk=2		two answers
+round12/reviewer_a/A1c_continue_return.sv	s6	-	clk=2		two answers
+round12/reviewer_a/A2_tempo_comparatore.sv	z32	-	clk=2		same
+round12/reviewer_a/A2b_16_bit.sv	y16	-	clk=2		same
+round12/reviewer_a/A3_confronto_saltato.sv	n2	-	clk=2		two answers
+round12/reviewer_a/B1_fase.sv	k05	-	clk=2,clk2=2@1		stop
+round12/reviewer_a/C1_latch_array_riletto.sv	t2	-	clk=2		stop
+round12/reviewer_a/C1b_funzione_statica_array.sv	t1	-	clk=2		stop
+round12/reviewer_a/C2_variabile_a_meta.sv	w4	-	clk=2		stop
+round12/reviewer_a/C2b_funzione_statica.sv	u2	-	clk=2		stop
+round12/reviewer_a/M1_nota_di_un_altro.sv	n1	-	clk=2		two answers
+round12/reviewer_b/m1_array_bits.sv	m1	-	clk=2		same
+round12/reviewer_b/m1b_struct_fields.sv	f1	-	clk=2		same
+round12/reviewer_b/m2_list_on_constant.sv	n4	-	clk=2		same
+round12/reviewer_b/m3_byte_lanes.sv	m3	-	clk=2		same
+round12/run6/a5.sv	a5	-	clk=2		stop
+round12/run6/a6.sv	a6	-	clk=2		stop
+round12/run6/case_20015724.sv	case_20015724				two answers
+round12/run6/case_20108003.sv	case_20108003				two answers
+round12/run6/case_20204937.sv	case_20204937				two answers
+round12/run6/case_20205892.sv	case_20205892				two answers
+round12/run6/case_20208292.sv	case_20208292				two answers
+round12/run6/case_20209294.sv	case_20209294				two answers
+round12/run6/case_21008043.sv	case_21008043	-	clk=2@0		two answers
+round12/run6/case_21023737.sv	case_21023737	-	clk=4@0		two answers
+round12/run6/ctr4096.sv	ctr4096	-	clk=2		same
+round12/run6/e2.sv	e2	-	clk=2		same
+round12/run6/e3.sv	e3	-	clk=2		same
+round12/run6/h1.sv	h1	-	clk=4		two answers
+round12/run6/h2.sv	h2	-	clk=4		two answers
+round12/run6/l5.sv	l5	-	clk=2		same
+round12/run6/latch_and_closer_in_a_vector.sv	case_20204937	-	clk=2,clk2=6@1		two answers
