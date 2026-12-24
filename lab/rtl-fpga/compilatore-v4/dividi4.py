@@ -44,7 +44,7 @@ def memories_fit(words, k, N, limit=None):
         return True
     places = k // N
     room = o8.W_MEM if N > 1 else parole_per_core(types.SimpleNamespace(memorie={0: {'P': max(words), 'n': 1}}))
-    if max(words) > room or sum(words) > places * room:
+    if sum(words) > places * room:                              # this and the next one only save time
         return False
     if sum(words) <= places * (room - max(words)):              # any order works
         return True
@@ -128,9 +128,9 @@ def _pack(words, places, room, weights=None, busy=None, ceiling=None, fullest=Tr
 
 def _level(words, weights, places, room, busy, average):
     """the arrangement with the instructions as level as they can be, or None when even the highest ceiling finds nothing.
-    First at most `average` in a place, or what is needed anyway; then a ceiling higher and higher."""
+    First at most `average` in a place; then a ceiling higher and higher."""
     busy = {b: busy[b] for b in places}
-    ceiling, top = max(average, (sum(busy.values()) + sum(weights)) / len(places), max(weights)), max(busy.values()) + sum(weights)
+    ceiling, top = average, max(busy.values()) + sum(weights)
     while ceiling < HIGHER * top:
         where, _stopped = _pack(words, places, room, weights, busy, ceiling, False, FEW_STEPS)
         if where:

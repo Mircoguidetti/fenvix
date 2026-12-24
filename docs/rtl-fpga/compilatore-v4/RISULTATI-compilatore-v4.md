@@ -1,6 +1,6 @@
 # Compilatore v4, prima parte: risultati (24/12/2026)
 
-**Stato: corretti i rilievi del giro 12, giro 13 in corso.** Nessun programma sbagliato trovato. I giri 9, 10 e 11 hanno trovato chip validi rifiutati per come si sistemavano le memorie: corretto nel compilatore (§4).
+**Stato: corretti i rilievi del giro 13, giro 14 in corso.** Nessun programma sbagliato trovato. I giri 9, 10, 11 e 13 hanno trovato chip validi rifiutati per come si sistemavano le memorie: corretto nel compilatore (§4).
 
 **Esito: la prima parte c'è e passa le prove del piano.** Da un FNX-IR esce un programma ISA v2 per 1-8 FPGA, con stato morto tolto, parole che
 nessuno legge non mandate, divisione fra i core in due passi con 3 divisioni, memorie in 1 core su N e registri in due parti.
@@ -14,7 +14,7 @@ Tutto su questa macchina (4 core, 16 GB) e, per le prove lunghe del giro 13, sul
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** i programmi girano sul modello dell'ISA v2 della fase 3 e danno a ogni ciclo le uscite, i registri e le memorie dell'interprete del
-  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 224 guasti messi apposta nel codice, tutti presi, e un programma che cerca quello che le prove non guardano (P6; i suoi limiti sono nel §4).
+  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 227 guasti messi apposta nel codice, tutti presi, e un programma che cerca quello che le prove non guardano (P6; i suoi limiti sono nel §4).
 - **NON verificato:**
   - **La velocità vera.** Il VCPL (cicli di un Vcycle) è quello del calendario. Clock, trasporto fra le FPGA e scambio non ci sono: qui lo scambio è a fine Vcycle e non è contato.
   - **I core per FPGA** (12 × 8 per il 64 core, 18 × 18 per lr10) sono parametri, non misure: li decidono le sintesi.
@@ -33,8 +33,8 @@ Tutto su questa macchina (4 core, 16 GB) e, per le prove lunghe del giro 13, sul
 | P4 | Stato morto contro `togli_morti.py` | **passa**: stesso testo su 57 circuiti a caso (in altri 3 non resta stato: `morti.py` si ferma, come vuole il piano, mentre `togli_morti.py` scrive un chip vuoto), PicoRV32, 3x3 e lr10 intero (12.631 fra registri e memorie tolti, stesso sha256). Il 3x3 **con** lo stato morto: VCPL 3.399 invece di 2.094 (un seme, senza `--sposta`, tutti e due). Con e senza, le uscite sono quelle del chip: 60 cicli con ingressi e registri a caso ogni 10, uguali all'interprete; delle 20 uscite ne cambiano 17 senza stato morto e 12 con (`p4-3x3-a-caso.txt`). Dal reset, in 100 cicli, è uguale ma non cambia nessuna uscita: lì contano solo registri e memorie |
 | P5 | Controllo a parte del programma finito | **0 errori** su ogni programma di P2, P3, P7 e P8. Gira a ogni compilazione e ferma |
 | P6 | Uscita uguale a quella rivista (`golden.py`, nuovo) | **passa**: 563 casi piccoli, tutto quello che si vede da fuori (programma, documento, candidati, file, righe stampate, motivi dei rifiuti, risposte del controllo) uguale impronta per impronta a quello fissato. Non dice se è giusto: dice che non è cambiato. Dura un quarto di minuto |
-| P6 | Guasti messi apposta | **passa**: 224 su 224 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
-| P6 | Che cosa le prove non guardano (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 74 pezzi: 64 hanno i guasti che li rompono, 10 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 20.130 programmi finiti rovinati apposta fanno uscire tutti i suoi 48 tipi di errore; i 1.278 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** 3.255 cambiamenti a macchina, uno alla volta: 3.041 visti da una prova; gli altri 214 stanno in `mutants.txt` con il motivo, e quelli dove passa almeno un circuito si sono misurati su altri circuiti che passano da lì (`coverage-reasons.txt`). I 352 di `dividi4`, l'unico modulo cambiato, sono stati rifatti tutti al giro 9 (`coverage-mutants-dividi4.txt`); gli altri 2.903 vengono dalla corsa del giro 8. I due log finiscono con `FAILED` per le righe sfuggite, chiuse dopo: è spiegato lì |
+| P6 | Guasti messi apposta | **passa**: 227 su 227 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
+| P6 | Che cosa le prove non guardano (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 75 pezzi: 65 hanno i guasti che li rompono, 10 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 20.130 programmi finiti rovinati apposta fanno uscire tutti i suoi 48 tipi di errore; i 1.278 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** 3.255 cambiamenti a macchina, uno alla volta: 3.041 visti da una prova; gli altri 214 stanno in `mutants.txt` con il motivo, e quelli dove passa almeno un circuito si sono misurati su altri circuiti che passano da lì (`coverage-reasons.txt`). I 352 di `dividi4`, l'unico modulo cambiato, sono stati rifatti tutti al giro 9 (`coverage-mutants-dividi4.txt`); gli altri 2.903 vengono dalla corsa del giro 8. I due log finiscono con `FAILED` per le righe sfuggite, chiuse dopo: è spiegato lì |
 | P7 | Rocket a 64 core, 8 FPGA, toro 12 × 8 | **passa**: VCPL **3.603** con N 4, 3.594 con N 1; soglia 3.781 (§2) |
 | P8 | lr10 senza stato morto, 8 FPGA, toro 18 × 18, N 4 | **passa**: sta nei limiti, VCPL **2.556**, 0 errori del controllo, ogni FPGA da sola e la macchina intera uguali all'interprete. I due passi costano +1,2 %: non costano (§3) |
 
@@ -106,8 +106,18 @@ di revisione rilegge tutto il codice, e i giri sul codice sono qui sotto. Voti: 
 | 10 | 0 / 0 / 0 / 0 PULITO (`gstack/20`) | 0 / 2 / 1 / 1 NON PULITO (`gstack/20b`) | **cambiato il compilatore** (`dividi4.py`, `fronte.py`, `compila4.py`): le istruzioni delle memorie in parti uguali, le memorie spostate fra le FPGA, seconda prova quando il programma è troppo lungo. Quarto cambio di metodo (sotto). 14 guasti nuovi, 4 prove nuove |
 | 11 | 0 / 4 / 1 / 3 NON PULITO (`gstack/26`) | 0 / 5 / 1 / 0 NON PULITO (`gstack/26b`) | **cambiato il compilatore** (`fronte.py`, `compila4.py`) e **scritto il limite** (sotto). 14 guasti nuovi, 3 prove nuove |
 | 12 | 0 / 2 / 1 / 3 NON PULITO (`gstack/27`) | 0 / 1 / 2 / 2 NON PULITO (`gstack/27b`) | prove con più semi, limite rimisurato, ricerca fra le FPGA più veloce e che dice quando non trova (sotto). 3 guasti nuovi, 2 prove nuove |
+| 13 | 0 / 1 / 1 / 4 NON PULITO (`gstack/28`) | 0 / 1 / 1 / 3 NON PULITO (`gstack/28b`) | quinto cambio di metodo (sotto): la ricerca del posto fra le FPGA si misura da sola, su gruppi di memorie che ci stanno di sicuro. Tre ricerche invece di una. 3 guasti nuovi, 1 prova nuova |
 
 In nessun giro è stato trovato un programma sbagliato uscito da una corsa normale.
+
+### Dopo il giro 13: quinto cambio di metodo
+Ancora un chip valido rifiutato, con le memorie piene al 52-65 %: un banco di 32 memorie piccole che devono restare nella stessa FPGA. Il LEGGIMI diceva "fino all'88 % una divisione si trova sempre", un numero preso dal revisore di prima su chip di un'altra forma e senza un programma nel repo.
+- **Metodo nuovo.** Prima la forma dei chip la sceglievamo noi, una alla volta. `sure_splits` parte dalle memorie già sistemate nelle FPGA, in quattro forme (banchi, due o tre per core, tagli qualsiasi, una grande e tante piccole), le mescola e chiede al compilatore di ritrovare un posto: 402 casi fino al 90 % di pieno, ogni "non trovato" è un errore.
+- **Alto del revisore esterno, corretto (§3.2).** La ricerca partiva solo dal gruppo con la memoria più grande, e un banco di memorie piccole restava per ultimo. Ora le ricerche sono tre. I 4 chip rifiutati compilano e girano come l'interprete. Misurato con `memory_limits.py`: fino al 92 % delle parole trovata 200 volte su 200, al 94 % 196, al 97 % 185. I chip che compilavano prima non cambiano (563 casi fissi).
+- **Alto di gstack, tolto.** Il primo tetto delle istruzioni "o quello che serve comunque" (§3.4) non serviva a niente: nessun chip compilava grazie a quello. Tolto dal codice e dal piano, invece di aggiungere una prova.
+- **Medi.** Una memoria sola oltre 32.768 parole non si compila: era nel piano, ora è anche nel LEGGIMI. In `room` le memorie piccole con un registro ciascuna sono state portate da 40-60 a 30-45 per core al giro 12, perché sopra si arriva al limite misurato: il chip con 54 è rifiutato con i semi di serie. È scritto qui e nel LEGGIMI.
+- **Bassi.** Tetto dei registri della pipeline (1.792, non 2.048), numeri di P2, messaggio "there may be one" anche dove non ce n'è, frase del piano su dove girano le prove.
+- **Cambiamenti a macchina rifatti tutti su GitHub Actions** (3.595 righe, 14 macchine). Sfuggiti 38, quasi tutti nel codice nuovo delle memorie: MUTANTS_AFTER
 
 ### Dopo il giro 12
 Nessun difetto nuovo nel compilatore che faccia uscire o rifiutare qualcosa di sbagliato oltre al limite scritto. Il revisore ha confrontato 448 chip con il codice del giro 9: i 316 che compilavano sono identici, 92 rifiutati prima ora compilano, nessuno è peggiorato.

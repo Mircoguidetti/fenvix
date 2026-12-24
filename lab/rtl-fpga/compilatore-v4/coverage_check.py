@@ -877,7 +877,7 @@ def _tests(module):
         yield name, once(f)
     for n in fixed[50:]:
         yield 'golden', lambda n=n: golden.check([n])
-    for name, f in (('packing', P.memory_packing), ('split', P.split_memories), ('level', P.level_memories), ('disk again', P.disk_again)):
+    for name, f in (('packing', P.memory_packing), ('split', P.split_memories), ('sure splits', P.sure_splits), ('level', P.level_memories), ('disk again', P.disk_again)):
         yield name, once(f)
     for name, f, start, a in (('uguale', P.uguale_uno, 0, 40), ('caso', P.caso_uno, 0, 100), ('divisione', P.divisione_uno, 0, 1), ('riparto', P.riparto_uno, 0, 40),
                            ('room', P.room_uno, 0, 20), ('disco', P.disco_uno, 0, 10), ('disco_ferma', P.disco_ferma, 0, 8)):

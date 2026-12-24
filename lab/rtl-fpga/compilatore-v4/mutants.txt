@@ -356,3 +356,32 @@ dividi4 | memories_fit | returns None | return False
 # One search more, with a ceiling that takes everything: the same as the search without a ceiling, already done.
 dividi4 | _level | Lt -> LtE | ceiling < HIGHER * top | while ceiling < HIGHER * top:
 fronte | spread_memories | Lt -> LtE | ceiling < top | while ceiling < top:
+
+# Same result, slower: a shortcut before the search, or a value already seen that is looked at again.
+dividi4 | memories_fit | if never | sum(words) > places * room | if sum(words) > places * room:
+dividi4 | memories_fit | if never | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+dividi4 | memories_fit | LtE -> Lt | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+dividi4 | memories_fit | Mult: only the left side | places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+dividi4 | memories_fit | Mult: only the right side | places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+fronte | memory_groups.find | line removed | father[a] = father[father[a]]
+fronte | memory_groups.cone | call removed | seen.add(x)
+fronte | memory_groups.cone | without term 2 | x in g.nodi and x not in seen | if x in g.nodi and x not in seen:
+
+# Same result: the number of the only memory of an example, which nobody reads; weights and ceiling both zero, so any ceiling from zero up is the same.
+dividi4 | memories_fit | constant + 1 | 0 | room = o8.W_MEM if N > 1 else parole_per_core(types.SimpleNamespace(memorie={0: {'P': max(words), 'n': 1}}))
+dividi4 | _pack | constant + 1 | 0 | weights, busy, ceiling = ([0] * many, {b: 0 for b in places}, 0) #3
+
+# Same result: a candidate that already exists is only shifted, nobody looks at which arrangement made it.
+compila4 | compila_su_disco.fai | negated | False | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], False)], 1, lambda _a: f'spostamento, FPGA {p}')
+
+# Same result: without another partition `dividi_fpga` is called again with nothing fixed, and gives the partition of before.
+fronte | prepara | if always | other | if other:
+
+# Same result: a default for the tests, which never have memories that do not fit; the compiler always passes its own.
+fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+
+# Same result: how many processes, by default; `processi` checks the numbers that the command line passes.
+compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
+
+# Cleanup: the process has already sent its result and ends by itself.
+processi | in_processi | call removed | p.join() #2

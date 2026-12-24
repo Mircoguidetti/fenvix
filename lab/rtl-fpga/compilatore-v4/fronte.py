@@ -24,6 +24,7 @@ from legalizza import CAMPI_REG
 
 HIGHER = 1.1                                      # how much `spread_memories` raises the ceiling of the operations when nothing fits under it
 SPLIT_STEPS = 1000                                # how many times `spread_memories` may take a group of memories back before it gives up
+SEARCHES = ((lambda x: -max(x[0]), False), (lambda x: -sum(x[0]), False), (lambda x: -sum(x[0]), True))    # order of the groups, `fullest` of `_spread`
 
 
 class ErroreFronte(Exception):
@@ -107,8 +108,7 @@ def memory_groups(g, d):
             if x in g.nodi and x not in seen:
                 seen.add(x)
                 yield x
-                args = g.nodi[x][2]
-                stack.extend(args[1:] if g.nodi[x][0] == 'memr' else args)
+                stack.extend(g.nodi[x][2])
     for key, values in sinks:
         for x in cone(list(values), set()):
             if g.nodi[x][0] == 'memr':
@@ -123,21 +123,24 @@ def memory_groups(g, d):
         mine = set(cone([v for _key, values in together[a] for v in values], set()))
         free[d.blocco_pozzo[a]] -= mine
         groups.append((sorted(w, reverse=True), [key for key, _v in together[a]], len(mine), d.blocco_pozzo[a]))
-    return sorted(groups, key=lambda x: -max(x[0])), [len(x) for x in free]
+    return groups, [len(x) for x in free]
 
 
 def spread_memories(g, d, fits):
-    """another partition where the memories of each FPGA have room, or None if it finds none. Each group stays where it is if it can, if not it goes where there are fewer words;
-    when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times. At most so many operations in an FPGA: first HIGHER times the
-    average, or what is needed anyway; then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
+    """another partition where the memories of each FPGA have room, or None if none of the SEARCHES finds one. At most so many operations in an FPGA:
+    first HIGHER times the average, or what is needed anyway; then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
     groups, free = memory_groups(g, d)
     top = sum(free) + sum(n for _w, _k, n, _h in groups)
-    where = _spread(groups, free, d.F, fits, top)      # is there any at all?
-    if where is None:
+    for order, fullest in SEARCHES:
+        groups.sort(key=order)
+        where = _spread(groups, free, d.F, fits, top, fullest)          # is there any at all?
+        if where:
+            break
+    else:
         return None
     ceiling = max(HIGHER * top / d.F, *free, min(free) + max(n for _w, _k, n, _h in groups))
     while ceiling < top:
-        level = _spread(groups, free, d.F, fits, ceiling)
+        level = _spread(groups, free, d.F, fits, ceiling, fullest)
         if level:
             where = level
             break
@@ -145,13 +148,14 @@ def spread_memories(g, d, fits):
     return {**d.blocco_pozzo, **{key: p for (_w, keys, _n, _h), p in zip(groups, where) for key in keys}}
 
 
-def _spread(groups, free, F, fits, ceiling):
-    """-> the FPGA of each group, or None."""
+def _spread(groups, free, F, fits, ceiling, fullest):
+    """-> the FPGA of each group, or None. Each one stays where it is if it can, if not it goes where there are fewer words (fullest: always where there are
+    more); when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times."""
     there, load = [[] for _ in range(F)], list(free)
 
     def choices(i):                                           # the best at the end
         home = groups[i][3]
-        return sorted(range(F), key=lambda p: (p != home, sum(there[p]), p), reverse=True)
+        return sorted(range(F), key=(lambda p: (-sum(there[p]), p)) if fullest else lambda p: (p != home, sum(there[p]), p), reverse=True)
     where, open_, steps = [], [choices(0)], 0
     while len(where) < len(groups):
         words, _keys, size, _home = groups[len(where)]
@@ -199,7 +203,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
             other = spread_memories(g, d, fits)
             if other:
                 d = DF.dividi_fpga(g, F, fissa=other)
-            detto('memories moved to FPGAs with more room' if other else f'no partition found with {SPLIT_STEPS} changed choices, there may be one: '
+            detto('memories moved to FPGAs with more room' if other else f'no partition found, and at most {SPLIT_STEPS} choices were changed in each search: '
                   'more cores with memory, or --divisione')
     if d.F != F or d.impronta != DF.impronta(g):
         raise ErroreFronte('la divisione data non è di questo FNX-IR o ha un altro numero di FPGA')
