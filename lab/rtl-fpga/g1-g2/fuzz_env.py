@@ -12,7 +12,13 @@ For each seed: one random chip (one file, sometimes a header with a guard, somet
 declaration outside the modules), genera.py once, then VARIANTS benches, each with a random file before the chip
 (or none), random directives at the top of the bench file after the chip, and random +define+/-U options.
 
-Classes: same (same lines), stop (the wrapper does not compile with a FNX_GUSCIO_FERMO name), genera_stop (genera.py
+Round 29 added: bodies that end with an empty line, comment lines with a backslash and lines that start with
+`define in macro bodies, an `ifdef on a name made by a macro call through another macro, a chip package (and a
+bench that imports it, defines its own K in the compilation unit, or has its own package with the same name),
+`endmodule : name` labels, a declaration after a directive on the same line, and a #0 clock glitch.
+
+Classes: same (same lines), stop (the wrapper does not compile with a FNX_GUSCIO_FERMO name), stop_run (the wrapper
+stops while running with its own message), genera_stop (genera.py
 stops on the chip), discard (the chip itself does not build or run with that bench: no reference), WRONG (both run
 and the lines differ), WRONG_BUILD (the chip builds and the wrapper does not, without a FNX_GUSCIO_FERMO name).
 WRONG and WRONG_BUILD are defects to look at; each case keeps its files in WORK/sSEED/.
@@ -35,7 +41,7 @@ PYTHON = os.path.join(TOOLS, 'venv', 'bin', 'python')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.path.join(HERE, '..', 'fase2', 'modello', 'motore.cpp')
 
-NAMES = ['A', 'B', 'STEP', 'SEL', 'H_VH', 'TB_LONG', 'VERILATOR', 'SV_COV_OK']
+NAMES = ['A', 'B', 'STEP', 'SEL', 'H_VH', 'TB_LONG', 'VERILATOR', 'SV_COV_OK', 'A_ON']
 # mostly numbers, so that most chips build; a macro name, a bare name and nothing now and then
 VALUES = ["8'd1", "8'd2", "8'd3", "8'd5", "8'd9"] * 3 + ['`A', '`B', 'A', 'STEP', '']
 
@@ -61,7 +67,15 @@ def directives(r, depth=0, n=None):
                 out += directives(r, depth + 1)
             out.append('`endif')
         elif k < 0.62:
-            out += [f'`define {x} \\', f'  {r.choice(VALUES)}']
+            c = r.random()
+            if c < 0.4:
+                out += [f'`define {x} \\', f'  {r.choice(VALUES)}']
+            elif c < 0.6:   # a body that ends with an empty line (round 29)
+                out += [f'`define {x} \\', f'  {r.choice(VALUES)} \\', '']
+            elif c < 0.8:   # a comment line with a backslash in the body (round 29)
+                out += [f'`define {x} \\', '  // note \\', f'  {r.choice(VALUES)}']
+            else:           # a body line that starts with `define (rounds 28 and 29)
+                out += [f'`define {x} \\', f'`define {r.choice(NAMES)} {r.choice(VALUES)}']
         elif k < 0.70:
             y = r.choice(NAMES)
             out.append(f'`define {x} `ifdef {y} {r.choice(VALUES)} `else {r.choice(VALUES)} `endif')
@@ -73,8 +87,11 @@ def directives(r, depth=0, n=None):
         elif k < 0.84:
             out.append(r.choice(['`resetall', '`undefineall', '`default_nettype wire',
                                  '`unconnected_drive pull1', '`nounconnected_drive']))
-        elif k < 0.88:
+        elif k < 0.86:
             out.append(f'`define SEL {r.choice(NAMES)}')
+        elif k < 0.88:      # an `ifdef on a name made by a macro call, through another macro (round 29)
+            out += ['`define USE(x) x``_ON', f'`define SEL2 `USE({r.choice(["A", "B"])})',
+                    '`ifdef `SEL2', f'`define STEP {r.choice(VALUES)}', '`endif']
         elif k < 0.92:
             out.append('`include "fz_h.vh"')
         else:
@@ -95,17 +112,26 @@ def chip(r):
     tail = directives(r)
     sub = r.random() < 0.3
     unit = r.random() < 0.08
+    pkg = r.random() < 0.25
+    label = r.random() < 0.3
     lines = head[:]
     if unit:
-        lines.append("localparam [7:0] FZ_UNIT = 8'd4;")
+        lines.append(r.choice(["localparam [7:0] FZ_UNIT = 8'd4;",
+                               "`default_nettype wire localparam [7:0] FZ_UNIT = 8'd4;",   # round 29
+                               "`resetall localparam [7:0] FZ_UNIT = 8'd4;"]))
+    if pkg:
+        lines += ['package fz_pkg;', f"  localparam [7:0] PK = 8'd{r.choice([0, 2, 4])};",
+                  'endpackage' + (' : fz_pkg' if label else '')]
     if sub:
-        lines += ['module fz_sub(input [7:0] a, output [7:0] y);', "  assign y = a + 8'd16;", 'endmodule']
+        lines += ['module fz_sub(input [7:0] a, output [7:0] y);', "  assign y = a + 8'd16;",
+                  'endmodule' + (' : fz_sub' if label else '')]
     lines += ['module fz(input clk, input [7:0] d, output reg [7:0] q);', *body,
               '`ifdef STEP', '  localparam [7:0] K = `STEP;', '`else', "  localparam [7:0] K = 8'd1;", '`endif',
               '`ifdef SEL', "  localparam [7:0] J = 8'd32;", '`else', "  localparam [7:0] J = 8'd0;", '`endif',
               '  wire [7:0] y;']
     lines += ['  fz_sub s(.a(d), .y(y));'] if sub else ['  assign y = d;']
-    lines += ["  initial q = 8'h00;", '  always @(posedge clk) q <= y + K + J;', 'endmodule', *tail]
+    lines += ["  initial q = 8'h00;", '  always @(posedge clk) q <= y + K + J' + (' + fz_pkg::PK' if pkg else '') + ';',
+              'endmodule' + (' : fz' if label else ''), *tail]
     files['fz.v'] = '\n'.join(lines) + '\n'
     # the header, included by some chips and some benches (with a guard)
     files['fz_h.vh'] = '\n'.join(['`ifndef H_VH', '`define H_VH', *directives(r, n=r.randint(1, 3)), '`endif']) + '\n'
@@ -116,18 +142,26 @@ def chip(r):
     return files, order, 'fz'
 
 
-def bench(r, sub_clash):
+def bench(r, sub_clash, pkg):
     """-> (before file text or None, bench text, extra Verilator options)."""
     before = None
     if r.random() < 0.6:
         b = directives(r, n=r.randint(1, 4))
         if sub_clash and r.random() < 0.5:
             b += ['module fz_sub(input [7:0] a, output [7:0] y);', "  assign y = a + 8'd64;", 'endmodule']
+        if pkg and r.random() < 0.3:
+            b += ['package fz_pkg;', "  localparam [7:0] PK = 8'd7;", 'endpackage']
         before = '\n'.join(b) + '\n'
     top = directives(r, n=r.randint(0, 2))
-    t = [*top, '`define FZ_STR(x) `"x`"', 'module tb;', "  reg clk = 0; reg [7:0] d = 8'h40; wire [7:0] q;",
+    uses_pkg = pkg and r.random() < 0.5
+    glitch = r.random() < 0.05
+    t = [*top, '`define FZ_STR(x) `"x`"', "localparam [7:0] PK = 8'd9;" if uses_pkg and r.random() < 0.5 else '',
+         'module tb;', *(['  import fz_pkg::*;'] if uses_pkg else []),
+         "  reg clk = 0; reg [7:0] d = 8'h40; wire [7:0] q;",
          '  fz dut(.clk(clk), .d(d), .q(q));', '  initial begin', '    $printtimescale;',
+         *(['    #5 clk = 1; #0 clk = 0; #0 clk = 1; #5 clk = 0;'] if glitch else []),   # round 29
          '    repeat (3) begin #5 clk = 1; #5 clk = 0; end', '    $display("q %h t %0t", q, $time);',
+         *(['    $display("PK %0d", PK);'] if uses_pkg else []),
          *[f'    {use_of(x)}' for x in NAMES if x not in ('VERILATOR', 'SV_COV_OK')],
          '    $finish;', '  end', 'endmodule']
     opts = []
@@ -176,8 +210,9 @@ def one_seed(seed, genera, work, variants, lib):
     open(os.path.join(d, 'genera.log'), 'w').write(g.stdout + g.stderr)
     res = []
     sub_clash = 'module fz_sub' in files['fz.v']
+    pkg = 'package fz_pkg' in files['fz.v']
     for v in range(variants):
-        before, tb, opts = bench(r, sub_clash)
+        before, tb, opts = bench(r, sub_clash, pkg)
         pre = []
         if before is not None:
             open(os.path.join(d, f'before{v}.sv'), 'w').write(before)
@@ -198,7 +233,9 @@ def one_seed(seed, genera, work, variants, lib):
                             ['-CFLAGS', f'-I{HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}',
                              '-LDFLAGS', '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
         stop = re.search(r'FNX_GUSCIO_FERMO\w*', wout)
-        if w != 'ok':
+        if w == 'run' and re.search(r'guscio fz: ', wout):   # the wrapper stops while running, with its message
+            res.append((seed, v, 'stop_run', re.search(r'guscio fz: [^\n]*', wout).group(0)[:160]))
+        elif w != 'ok':
             res.append((seed, v, 'stop' if stop else 'WRONG_BUILD',
                         stop.group(0) if stop else wout.strip().splitlines()[0][:160] if wout.strip() else w))
         elif wout == cout:

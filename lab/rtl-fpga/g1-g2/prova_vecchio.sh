@@ -99,6 +99,14 @@
 #    after its file before), chip/macro_body_define.v and chip/module_name_clash.v: chip and wrapper must give the
 #    same line; chip/module_name_clash.v after a bench file with its own module inc8: the chip changes and the wrapper
 #    must not build.
+#    Round 29: chip/unit_import_sameline.sv (a declaration after a directive on one line) and
+#    chip/indirect_call_ifdef.v (`ifdef on a macro call through another macro): genera.py must stop.
+#    chip/comment_body_define.v, chip/undef_body_line.v (also after a file that defines TB_N), chip/end_label.v,
+#    chip/escaped_sub.v, chip/body_empty_last_line.v, chip/package_import.sv (benches that import the chip package)
+#    and chip/tipi.v with a bench that uses its package: chip and wrapper must give the same line.
+#    chip/clock_glitch.v (two rising edges in one time step): the wrapper must stop while running.
+#    chip/guard_bench_value/ (found by fuzz_env.py): after a bench file that defines the header's guard with its own
+#    value the chip keeps that value and the wrapper must not build.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -338,7 +346,12 @@ for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec 
          "verilator_name vb $QUI/chip/verilator_name.v" "directive_after_endmodule ud $QUI/chip/directive_after_endmodule.v" \
          "verilator_macro_value cv $QUI/chip/verilator_macro_value.v" "define_after_chip pa $QUI/chip/define_after_chip.v" \
          "unused_macro_left ca $QUI/chip/unused_macro_left.v" "macro_body_define pa $QUI/chip/macro_body_define.v" \
-         "module_name_clash md $QUI/chip/module_name_clash.v"; do
+         "module_name_clash md $QUI/chip/module_name_clash.v" \
+         "comment_body_define cb $QUI/chip/comment_body_define.v" "undef_body_line ub $QUI/chip/undef_body_line.v" \
+         "end_label md $QUI/chip/end_label.v" "escaped_sub md $QUI/chip/escaped_sub.v" \
+         "body_empty_last_line bs2 $QUI/chip/body_empty_last_line.v" "package_import pk $QUI/chip/package_import.sv" \
+         "chip_package tipi $QUI/chip/tipi.v" "clock_glitch ac2 $QUI/chip/clock_glitch.v" \
+         "guard_bench_value gb $QUI/chip/guard_bench_value/gb.v -I $QUI/chip/guard_bench_value"; do
   # shellcheck disable=SC2086
   set -- $x; n=$1 t=$2; shift 2
   # shellcheck disable=SC2068
@@ -448,6 +461,24 @@ coppia unused_macro_left_before ca "" "$QUI/chip/unused_macro_left.v" tb_macro_n
 coppia macro_body_define pa "" "$QUI/chip/macro_body_define.v" tb_macro_body_define
 coppia module_name_clash md "" "$QUI/chip/module_name_clash.v" tb_module_name_clash
 coppia module_name_clash_before md "" "$QUI/chip/module_name_clash.v" tb_module_name_clash "$QUI/banco/before_module_name_clash.sv" gen-module_name_clash
+# round 29
+for x in unit_import_sameline:ip:sv indirect_call_ifdef:ic:v; do
+  IFS=: read -r n t e <<< "$x"
+  "$PY" -I "$QUI/genera.py" --top "$t" --verilog "$QUI/chip/$n.$e" -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1
+  eval "rc_gen_$n=$?"
+done
+coppia comment_body_define cb "" "$QUI/chip/comment_body_define.v" tb_comment_body_define
+coppia undef_body_line ub "" "$QUI/chip/undef_body_line.v" tb_undef_body_line
+coppia undef_body_line_before ub "" "$QUI/chip/undef_body_line.v" tb_undef_body_line "$QUI/banco/before_undef_body_line.sv" gen-undef_body_line
+coppia end_label md "" "$QUI/chip/end_label.v" tb_module_name_clash
+coppia escaped_sub md "" "$QUI/chip/escaped_sub.v" tb_module_name_clash
+coppia body_empty_last_line bs2 "" "$QUI/chip/body_empty_last_line.v" tb_body_empty_last_line
+coppia package_import pk "" "$QUI/chip/package_import.sv" tb_package_import
+coppia package_import_full pk "" "$QUI/chip/package_import.sv" tb_package_import_full "" gen-package_import
+coppia chip_package tipi "" "$QUI/chip/tipi.v" tb_chip_package
+coppia clock_glitch ac2 "" "$QUI/chip/clock_glitch.v" tb_clock_glitch
+coppia guard_bench_value gb "-I$QUI/chip/guard_bench_value" "$QUI/chip/guard_bench_value/gb.v" tb_guard_bench_value
+coppia guard_bench_value_before gb "-I$QUI/chip/guard_bench_value" "$QUI/chip/guard_bench_value/gb.v" tb_guard_bench_value "$QUI/banco/before_guard_bench_value.sv" gen-guard_bench_value
 coppia verilator_macro_def cv "+define+SV_COV_OK=2" "$QUI/chip/verilator_macro.v" tb_verilator_macro "" gen-verilator_macro
 (cd "$CL" && $VL -Mdir "$LAV/obj-cartella_lavoro-rtl" rtl/top.v "$QUI/banco/tb_cartella_lavoro.sv" \
   > "$LAV/costruisci-cartella_lavoro-rtl.log" 2>&1 && "$LAV/obj-cartella_lavoro-rtl/Vtb" > "$LAV/corsa-cartella_lavoro-rtl.log" 2>&1)
@@ -504,7 +535,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before; do
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before; do
     echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-gus.log") $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z0-9_]*' "$LAV/costruisci-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
@@ -682,6 +713,27 @@ uguali unused_macro_left_before 'tb_ca: q 41'
 uguali macro_body_define 'tb_pa: 5 cicli, q 44'
 uguali module_name_clash 'tb_md2: q 41'
 stopped module_name_clash_before 'tb_md2: q 50' FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench
+[ "$rc_gen_unit_import_sameline" -ne 0 ] && grep -q 'declarations outside the modules' "$LAV/genera-unit_import_sameline.log" \
+  || { echo "unit_import_sameline: expected genera.py to stop (declarations outside the modules)"; esito=1; }
+[ "$rc_gen_indirect_call_ifdef" -ne 0 ] && grep -q 'an `ifdef on a macro call' "$LAV/genera-indirect_call_ifdef.log" \
+  || { echo "indirect_call_ifdef: expected genera.py to stop"; esito=1; }
+echo "round 29 stops: unit_import_sameline $rc_gen_unit_import_sameline, indirect_call_ifdef $rc_gen_indirect_call_ifdef" | tee -a "$LAV/prova_vecchio.txt"
+uguali comment_body_define 'tb_cb: AAA defined, q 41'
+uguali comment_body_define 'tb_cb: BUS_W not defined'
+uguali undef_body_line 'tb_ub: TB_N not defined, q 41'
+uguali undef_body_line_before 'tb_ub: TB_N not defined, q 41'
+uguali end_label 'tb_md2: q 41'
+uguali escaped_sub 'tb_md2: q 41'
+uguali body_empty_last_line 'tb_bs2: width 8 d 40 q 43'
+uguali package_import 'tb_pk: q 41 K 01'
+uguali package_import_full 'tb_pk2: q 41 expected 41'
+uguali chip_package 'tb_tipi_pk: qa 05'
+uguali guard_bench_value 'tb_gb: GB_VH=\[ \] q 41'
+stopped guard_bench_value_before 'tb_gb: GB_VH=\[A\] q 41' 'FNX_GUSCIO_FERMO_[a-z_]*GB_VH'
+# the wrapper builds and stops while running, with its message
+[ "$rc_clock_glitch_rtl" -eq 0 ] && grep -q 'tb_ac2: end q 02' "$LAV/corsa-clock_glitch-rtl.log" && [ "$rc_clock_glitch_gus" -ne 0 ] \
+  && grep -q 'two rising edges of clk in the same time step' "$LAV/corsa-clock_glitch-gus.log" \
+  || { echo "clock_glitch: expected chip 'tb_ac2: end q 02' and the wrapper stopped while running"; esito=1; }
 [ "$rc_im" -ne 0 ] && grep -q '`include "xilinx_defs.vh" non trovato' "$LAV/genera-include_mancante.log" || esito=1
 [ "$rc_mi" -ne 0 ] && grep -q 'un .ifdef con un nome incollato' "$LAV/genera-macro_incollata.log" || esito=1
 [ "$rc_ma" -ne 0 ] && grep -q 'un .ifdef sul parametro nome della macro OPZ' "$LAV/genera-macro_parametro.log" || esito=1
