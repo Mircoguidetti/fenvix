@@ -257,13 +257,20 @@ module recv_ind (
   end
 
   // ================================================================ places: checked, not yet given back
+  // the steps of the module
+  wire takes = dut.k_v && dut.k_en, k_now = !stale(K);
+  wire as_line = takes && k_now && dut.midway, as_head = takes && k_now && !dut.midway && !dut.k_header_bad;
+  wire flush = takes && !as_line && !as_head && dut.k_last;
+  wire pop = (!dut.d_v || (dut.d_reads && dut.d_rest == 1)) && dut.cw != dut.cr;
   logic [WS-1:0] sum_c; logic [BB:0] pc [0:16];
+  logic [15:0][BB:0] cst;                              // first place of every entry of `cf`
   wire [4:0] cn = dut.cw - dut.cr;
-  assign pc[16] = ak - (BB+1)'(dut.k_v) - dut.pend;    // start of what is not yet in `cf`
+  assign pc[16] = ak - (BB+1)'(dut.k_v) - dut.pend;      // start of what is not yet in `cf`
+  always_ff @(posedge clk) if ((dut.verify && (dut.v_good || dut.v_last)) || flush) cst[dut.cw[3:0]] <= pc[16];
   for (genvar i = 0; i < 16; i++) begin : pl
     wire [3:0] a = dut.cr[3:0] + 4'(i);
-    assign pc[i] = 5'(i) < cn ? pc[i+1] - dut.cf[a][BB:0] : pc[i+1];
-    always_comb if (started && 5'(i) < cn) i_cf1: assert (dut.cf[a][BB:0] != 0);
+    assign pc[i] = 5'(i) < cn ? cst[a] : pc[16];
+    always_comb if (started && 5'(i) < cn) i_cf1: assert (dut.cf[a][BB:0] != 0 && cst[a] + dut.cf[a][BB:0] == pc[i+1]);
   end
   always_comb begin sum_c = '0; for (int i = 0; i < 16; i++) if (5'(i) < cn) sum_c = sum_c + WS'(dut.cf[dut.cr[3:0] + 4'(i)][BB:0]); end
   wire [BB:0] d_left = dut.d_v ? dut.d_rest : '0;
@@ -271,6 +278,7 @@ module recv_ind (
   always_comb if (started && p_on) begin
     i_cn: assert (cn <= 5'd15 && (!dut.verify || cn <= 5'd14));
     i_sum: assert (WS'(keep) == WS'(d_left) + sum_c + WS'(dut.pend) + WS'(dut.k_v));
+    i_pc0: assert (dut.r + d_left == pc[0]);
     i_keep: assert (keep <= dut.w - dut.r);
     if (dut.d_v) i_d: assert (dut.d_rest != 0);
   end
@@ -285,11 +293,6 @@ module recv_ind (
   logic [1:0][6:0] sel; assign sel = {{1'b0, sel1}, {1'b0, sel0}};
   wire [1:0] pick = {pick1, pick0};
   logic [6:0] b2, b3;
-  // the steps of the module
-  wire takes = dut.k_v && dut.k_en, k_now = !stale(K);
-  wire as_line = takes && k_now && dut.midway, as_head = takes && k_now && !dut.midway && !dut.k_header_bad;
-  wire flush = takes && !as_line && !as_head && dut.k_last;
-  wire pop = (!dut.d_v || (dut.d_reads && dut.d_rest == 1)) && dut.cw != dut.cr;
   function automatic logic [31:0] crc_line(input logic [511:0] d); crc_line = dut.crc_join(dut.crc_pieces(d)); endfunction
   function automatic logic hdr_ok(input logic [511:0] d, input logic [23:0] pos, input logic [3:0] p);
     hdr_ok = d[15:0] == 16'h5846 && d[31:16] == session && d[55:32] == pos && d[63:56] == (p == 4'd8 ? 8'd255 : {4'd0, p}) && d[143:136] <= 8'd16; endfunction

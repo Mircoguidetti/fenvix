@@ -111,6 +111,11 @@ for _name, _old, _new, _exp in [
     fault("exchange-ind", _name, E, _old, _new, _exp, mode="bmc", depth=22, engine=BMC)
 
 RT = dict(top="recv_time", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_time.sv"], read="read_slang --threads 1 --top recv_time")
-job("recv-time", **RT, mode="bmc", depth=76, engine=BMC, timeout=3600)
-job("recv-time-cover", **RT, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=73, engine=BMC, timeout=3600)
+job("recv-time", **RT, mode="bmc", depth=75, options="skip 72\n", only=["a_all_out"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
+job("recv-clean", **RT, mode="bmc", depth=30, only=["a_clean"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
+job("recv-tcover", **RT, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=73, engine=BMC, timeout=3600)
 JOBS.append({**[j for j in JOBS if j["name"] == "exchange-ind"][0], "name": "exchange-ind-cover", "mode": "cover", "depth": 24, "engine": BMC, "defs": {"COVER": 1}, "without": ["a_*", "i_*"]})
+job("send-again", top="send_again", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_again.sv"], read="read_slang --threads 1 --top send_again", mode="prove", depth=2, engine=BMC)
+ST = dict(top="send_time", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_time.sv"], read="read_slang --threads 1 --top send_time")
+job("send-time", **ST, mode="bmc", depth=82, options="skip 81\n", engine="smtbmc --nopresat bitwuzla", timeout=3600)
+job("send-tcover", **ST, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=80, engine="smtbmc --nopresat bitwuzla", timeout=3600)
