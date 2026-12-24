@@ -5,7 +5,8 @@
  * A fake sends its lots of Vcycle k when it has all those of the real FPGA of k - 1, and a credit for each: what an FPGA with one Vcycle in
  * flight (V = 1) would do at best. The lots between two fakes do not travel: the real one cannot see them. The host sends as the credits allow.
  *
- * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. */
+ * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. In some rounds one
+ * participant keeps its credits for a while: an FPGA that sends without waiting for them is not seen otherwise, because everybody gives them back at once. */
 #ifndef REPLAY_H
 #define REPLAY_H
 #include "peers.h"
@@ -31,7 +32,11 @@ int recording_save(const struct recording *r, const char *path);
 void recording_free(struct recording *r);
 
 /* ------------------------------------------------------------------ one round */
-enum { REPLAY_QUIET_US = 1000 };               /* after the last round nothing may arrive for this long */
+enum {
+  REPLAY_QUIET_US = 1000,                      /* after the last round nothing may arrive for this long */
+  /* credits are kept until nothing has come for this long, and for this many loops: many times what a lot takes to go and its answer to come back */
+  REPLAY_KEEP_US = 1250, REPLAY_KEEP_LOOPS = 20
+};
 struct replay {
   const struct recording *rec;
   struct peers *peers;
@@ -49,8 +54,9 @@ struct replay {
   uint32_t *want[9], *have[9], whole[9];       /* lots of the real one for p, per Vcycle; Vcycles that are complete */
   uint32_t *expected;                          /* [k * lots + lot] -> message + 1, of the real one; the top bit: arrived */
   int *in_flight;                              /* copies of each lot not yet given back */
-  int *held;                                   /* copies of each lot of the real one that came since flush number held_at: their credits have not left */
-  uint32_t *held_at, flushes[9];
+  int keeper;                                  /* the participant that is keeping its credits, or -1; kept: the lots they are for */
+  uint32_t *kept, kept_n, kept_seen;           /* kept_seen: lots that it has had in this round */
+  int next_keeper;
   int *for_fpga;                               /* [fpga * 65536 + number at the receiver] -> lot, only lots of the real one; -1 */
   int *from_fpga;                              /* [fpga * 65536 + number at the sender] -> lot, only lots for the real one; -1 */
 };
@@ -74,7 +80,8 @@ struct replay_board {                          /* what only the owner of the rea
   uint64_t (*now_us)(void *ctx);               /* called at every loop; ~0: the board has failed */
 };
 /* rounds times: load, start, replay until the end, check; run numbers first_run, first_run + 1... (16 bits, they wrap). Stops at the first thing wrong,
- * and when no lot nor credit moves for stall_us: `error` says in which round, and who was waiting. Returns the rounds that went right. */
+ * and when no lot nor credit moves for stall_us (much more than REPLAY_KEEP_US): `error` says in which round, and who was waiting. Returns the rounds that
+ * went right. In each of the first 9 rounds, and in one of every 64 after them, another participant keeps its credits: 9 rounds try them all. */
 uint32_t replay_many(struct replay *r, const struct replay_board *board, uint32_t rounds, uint16_t first_run, uint64_t stall_us);
 
 #ifdef __cplusplus

@@ -144,20 +144,20 @@ def faults(folder, seed, n):
 
 
 def credits(folder, seed, n):
-    """a program with lots that go one way only: the real one is not held back by what it waits for, and a slow fake is late with the credits"""
+    """as a user would call it, nobody slow (replay_many keeps some credits by itself), and with a slow fake"""
     rec = rr.Recorded(folder, 'dense', int(seed), int(n), VCYCLES)
-    seen = 0
-    for slow in (100, 400):
+    seen, tried = 0, [(real, 0, every) for real in range(rec.n) for every in (1, 20, 200)] + [(1, 100, 20), (1, 400, 20)]
+    for real, slow, every in tried:            # real, how slow FPGA 0 is, cycles of the board between two loops
         for broken in (False, True):
-            p = rr.Replay(rec, 1, int(seed), every=20, broken=broken)       # slow, but well within the 5 ms without moves
+            p = rr.Replay(rec, real, int(seed), every=every, broken=broken)
             p.how('slow', 0, 0, slow)
             if broken:
-                wrong(p, 5, 1, 'copies without a credit')
+                wrong(p, 9, 1, 'copies without a credit')
                 seen += 1
             else:
-                right(p, 5, 1)
+                right(p, 9, 1)
                 p.stop()
-    return f'{rec.n} FPGAs: a machine that ignores the credits is seen {seen} times of 2, the right one goes on'
+    return f'{rec.n} FPGAs: a machine that ignores the credits is seen {seen} times of {len(tried)}, the right one goes on'
 
 
 def halfway(folder, seed, n):

@@ -1,6 +1,6 @@
 # lab/rtl-fpga/f2-exchange-prep. huge-pages: one FPGA with the exchange and 1-7 fakes on real huge pages; it reserves pages and mounts a hugetlbfs,
 # which the development container cannot do. aws: the long tests of the AWS commands, in parts that run together; the AWS is a fake one, there are no
-# keys and nothing is created anywhere. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
+# keys and nothing is created anywhere; they run only when a file of aws/ has changed. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
 name: f2-exchange-prep
 on:
   push:
@@ -33,7 +33,21 @@ jobs:
       - name: huge pages
         run: bash lab/rtl-fpga/f2-exchange-prep/tests/huge_pages.sh "$RUNNER_TEMP/aws-fpga" --faults
 
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      aws: ${{ steps.look.outputs.aws }}
+    steps:
+      - id: look
+        env: { GH_TOKEN: "${{ github.token }}", RANGE: "${{ github.event.before }}...${{ github.sha }}", REPO: "${{ github.repository }}" }
+        run: |
+          files=$(gh api "repos/$REPO/compare/$RANGE" --jq '.files[].filename') || files=lab/rtl-fpga/f2-exchange-prep/aws/
+          if grep -q '^lab/rtl-fpga/f2-exchange-prep/aws/' <<<"$files"; then echo aws=yes; else echo aws=no; fi | tee -a "$GITHUB_OUTPUT"
+
   aws:
+    needs: changed
+    if: needs.changed.outputs.aws == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
