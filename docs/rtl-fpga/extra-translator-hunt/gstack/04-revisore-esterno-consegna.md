@@ -6,6 +6,7 @@ Ogni giro è un'altra istanza di Claude, nuova, con solo i file e la domanda, se
 |---|---|---|---|---|---|---|
 | 1 | un commit prima di `4c7b6ad9`, che contiene le correzioni | 0 | 0 | 4 | 6 | pulito |
 | 2 | `babcf36e` | 0 | 0 | 1 | 2 | pulito |
+| 3 | `3f1ee7fe` | 0 | 1 | 1 | 2 | non pulito |
 
 ## Giro 1
 - Medi: mancavano programma e tabella dietro il confronto con l'ultimo Verilator; le tabelle non dicevano i gruppi mancanti; righe doppie nelle prove sistematiche; il limite della prova a due thread non era scritto. Corretti.
@@ -16,3 +17,10 @@ Ogni giro è un'altra istanza di Claude, nuova, con solo i file e la domanda, se
 - Basso: 12 pezzi contati in più in `orders.tsv` e `two_writers.tsv`. Righe rifatte.
 - Basso: in pochi circuiti `-newer` rifà anche il confronto con la 5.054, e il testo diceva di no. Testo corretto.
 - Ha rifatto da solo: i file di `findings/` con il comando scritto, `run.py -Os int_overflow`, `test_hunt.py`, gli undici errori con l'ultimo Verilator, e banchi suoi per gli errori 1, 2, 3 e 4. Tutto uguale a quanto scritto.
+
+## Giro 3
+Gli undici errori reggono. I difetti erano nel confronto con Icarus, aggiunto dopo il giro 2.
+- Alto: 60 dei 630 circuiti dati per "uguali anche in Icarus" non erano stati confrontati, perché Icarus parte da `x` e quei registri restano `x`. Uno (`sn_star_task`) nascondeva uno sbaglio comune a noi e a Verilator. Cambiato metodo: Icarus ora parte da zero come Verilator (`start_from_zero.c`), chi ha meno di metà dei bit noti è "non deciso", e tutti i circuiti sono rifatti. La prima versione di questo programma bloccava alcune porte: trovata guardando le differenze, corretta, tutto rifatto un'altra volta.
+- Medio: per 3 dei 53 circuiti diversi il motivo scritto era sbagliato. Cambiato metodo anche qui: il motivo di ogni circuito sta in `icarus-reasons.tsv`, e `report.py` si ferma se manca un circuito o ce n'è uno in più. Da questo rilievo sono nati 37 circuiti nuovi (`cases/bounds.sv`) e lo sbaglio comune più importante, la scrittura fuori da una memoria.
+- Bassi: l'impronta dei circuiti non comprendeva reset e clock; nella tabella "dentro un altro modulo" 8 circuiti rifiutati da Verilator stavano nella colonna sbagliata. Corretti.
+- Trovato da me rifacendo le prove: due `run.py` insieme potevano leggere un file a metà. Ora il file si scrive in un colpo solo.

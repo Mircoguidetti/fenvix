@@ -13,7 +13,7 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
 - Verificato: ognuno degli undici errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
 - In parte: sette prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `two_writers.py`: due processi con clock che scrivono parti diverse della stessa variabile. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case.
-- In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati otto: vedi "Sbagli che facciamo uguali alla 5.054".
+- In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati nove: vedi "Sbagli che facciamo uguali alla 5.054".
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
 - Verificato: la caccia vede gli errori che ci sono. `test_hunt.py` li ritrova tutti, anche nascosti fra pezzi giusti.
 - In parte: i circuiti anche con Verilator a due thread, `-threads`. Quasi tutti sono troppo piccoli: in 57 su 71 guardati a mano nel C++ prodotto, Verilator non dà nessun lavoro al secondo thread (di questo conto non c'è una tabella).
@@ -49,34 +49,23 @@ Poi ho rifatto tutti i 1.053 circuiti con la versione nuova al posto di quella d
 
 ### Sbagli che facciamo uguali alla 5.054
 
-Non sono nella tabella, perché qui noi e Verilator 5.054 diamo lo stesso numero e il giudice dice uguale. Il numero però è sbagliato, e chi passa a un Verilator più nuovo vede la differenza senza avviso. Per l'incarico non sono errori silenziosi, perché Verilator risponde come noi, ma il chip vero farebbe un'altra cosa. Li ho trovati con un altro simulatore, Icarus 12, e con l'ultimo Verilator. Il primo è il più importante.
+Non sono nella tabella, perché qui noi e Verilator 5.054 diamo lo stesso numero e il giudice dice uguale. Il numero però è sbagliato. Tre di questi sbagli l'ultimo Verilator li ha corretti (parametro, `iff`, divisione): chi passa alla versione nuova vede la differenza senza avviso. Per l'incarico non sono errori silenziosi, perché Verilator risponde come noi, ma il chip vero farebbe un'altra cosa. Li ho trovati con un altro simulatore, Icarus 12, e con l'ultimo Verilator. Il primo è il più importante.
 
 | Che cosa succede | Circuito | Noi e la 5.054 | Ultimo Verilator |
 |---|---|---|---|
 | **Scrivere fuori da una memoria.** Lo standard dice che la scrittura non fa niente. Se l'indirizzo ha più bit di quelli che servono a contare le caselle, noi e Verilator buttiamo i bit in più e scriviamo in un'altra casella. Vale anche per un bit di un vettore. Nessuna nota dal traduttore. Con un indirizzo di 32 bit non avvisa neanche Verilator | `bounds/bo_write_wide`, `bo_write_one_more`, `bo_write_blocking` e altri 9 | `m[8] <= 0xAA` cambia `m[0]` da `0x10` a `0xAA` | Uguale (Icarus: `m[0]` resta `0x10`) |
+| Un pezzo di vettore che esce in parte dal bordo, per esempio `q[i -: 3]` con `i` uguale a 1: lo standard scrive (o legge) solo i bit che esistono, noi e Verilator sbagliamo anche quelli, o scriviamo dall'altra parte del vettore. Qui il traduttore scrive una nota | `bounds/bo_part_*`, `bo_read_down`, `partial_assign/nba_overlap` | vedi `results-icarus.tsv` | Uguale |
 | Un blocco `always @*` chiama una funzione che legge da sola un'altra variabile. Per lo standard il blocco parte solo se cambiano gli argomenti; noi e Verilator lo facciamo partire anche per quella variabile | `bounds/st_fn_reads_reg`, `st_fn_reads_input`, `sensitivity/sn_star_task` | `0x3F` | Uguale (Icarus: `0x0F`) |
 | Un blocco che si sveglia solo per una parte di un segnale, `always @(a[3:0] or b[0])`: noi e Verilator lo facciamo partire per tutti i bit | `bounds/st_list_part` | `0x81` | Uguale (Icarus: `0x01`) |
 | Un segnale che un blocco con clock alza e riabbassa con `=` nello stesso istante: per lo standard è un fronte, noi e Verilator non lo vediamo | `races/ra_blocking_pulse` | `0` | Uguale (Icarus: `1`) |
 | Un parametro senza tipo riceve un valore di un'altra larghezza o con il segno, per esempio `#('1)` o `#(-4'sd1)`: deve prendere larghezza e segno del valore nuovo, noi teniamo quelli vecchi | `generate_params/g_untyped_width`, `nets_and_names/nn_param_untyped` | `$bits` = 32 | `$bits` = 1 |
 | Due condizioni `iff` sullo stesso clock, scritte con lo stesso nome: una viene persa. È l'errore 10 senza il secondo nome | `sensitivity/sn_iff_two`, `sn_iff_edges`, `sn_iff_and_plain` | `0xd0` | `0x8d` |
 | Il numero più piccolo diviso per -1, quando arrivano dagli ingressi: 0 invece di `0x80000000`. È l'errore 11 in forma più comune | `corner_values/cv_div_min32_pick` e altri 6 | `0x0` | `0x80000000` |
-| Un valore `z` che arriva da un filo in una voce di `casez`: per lo standard quella cifra non conta, noi la leggiamo come 0 | `case_xz/c_casez_var` | `3` | `3` (Icarus: `1`) |
+| Un valore `z` vale 0 per noi e per Verilator. In una voce di `casez` quella cifra non dovrebbe contare; un reset attivo basso lasciato scollegato, `.rn()`, da noi tiene il registro fermo a 0 | `case_xz/c_casez_var`, `interfaces_packages/lib_celldefine` | `3` | `3` (Icarus: `1`) |
 
-I primi tre li ha rifatti un lettore nuovo, che ha ricevuto solo i file e il comando: lo standard ammette una risposta sola, e Icarus dà quella. Quello del parametro è confermato anche da Icarus.
+La scrittura fuori da una memoria, la funzione e la lista di eventi le ha rifatte un lettore nuovo, che ha ricevuto solo i file e il comando: lo standard ammette una risposta sola, e Icarus dà quella. Quello del parametro è confermato anche da Icarus.
 
-**Il confronto con Icarus, per intero.** Dei 1.016 circuiti Icarus ne esegue 824 insieme a Verilator (`results-icarus.tsv`, programma `other_simulator.py`). Contano quelli che per il giudice sono uguali: 683. Di questi 630 sono uguali anche in Icarus e 53 no. Li ho guardati a mano uno per uno:
-
-| Perché Icarus è diverso | Quanti | Circuiti |
-|---|---|---|
-| Sbaglio comune a noi e alla 5.054: è la tabella qui sopra | 12 | 8 `cv_div_*`, `ko_div_by_one`, `g_untyped_width`, `nn_param_untyped`, `c_casez_var` |
-| La radice degli errori 5-8, che nel banco di Icarus si vede in altri circuiti: sbaglia Verilator, il nostro valore è giusto | 19 | 12 `int_types/e_*`, 5 `signs_widths/int_*`, `io_mul_add`, `io_average` |
-| Lo standard non fissa l'ordine: tempo zero, clock fatti con la logica, due scritture sullo stesso bit | 7 | `i_clk_like_reg`, `r_gated`, `ra_clock_inverted`, `ra_blocking_then_edge`, `so_edge_initial_write`, `nba_overlap`, `dw_concat` |
-| Icarus parte da `x`, o l'indice è fuori dal vettore | 6 | `a2d`, `a_oob_wideidx`, `ko_part_over`, `c_nested_case_reg`, `se_case_sel`, `to_table_state` |
-| Sbaglia Icarus, o resta a un valore vecchio | 9 | `g_width_expr`, `rf_union`, `rf_signed_packed`, `rf_bits_fn`, `se_foreach_rev`, `sn_feedback_alias`, `sn_feedback_latch`, `wi_comb_twice`, `wi_comb_read_before` |
-
-Nella seconda riga tre circuiti, `int_wire_lt`, `int_not_wire` e `io_mul_add`, per il giudice sono uguali senza nessuna nota: il difetto si vede solo quando Verilator compila il circuito insieme al suo banco. È lo stesso dell'errore 7, e chi simula così lo incontra.
-
-NON verificati con Icarus: 192 circuiti che lui o il banco non accettano, 132 dei quali uguali per il giudice.
+**Il confronto con Icarus** è su tutti i circuiti (programma `other_simulator.py`). Icarus parte da zero come Verilator (`start_from_zero.c`): da solo parte da `x`, e tanti registri resterebbero `x` per sempre. Il conto e il motivo di ogni differenza sono nella tabella "Noi e Verilator uguali, confronto con Icarus 12", in fondo. Tre circuiti (`int_wire_lt`, `int_not_wire`, `io_mul_add`) per il giudice sono uguali senza nessuna nota, ma Verilator li sbaglia quando li compila insieme al loro banco: è il difetto dell'errore 7, e chi simula così lo incontra.
 
 ### Errore 1: due righe eseguite al contrario
 
@@ -369,6 +358,25 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | un vettore scritto a pezzi da più blocchi | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **totale** | 1053 | 928 | 42 | 7 | 64 | 8 | 3 | 1 |
 
+### Noi e Verilator uguali, confronto con Icarus 12 (`results-icarus.tsv`, `icarus-reasons.tsv`)
+
+I circuiti sono 1053, quelli che per il giudice sono uguali 852. Di questi: uguali anche in Icarus 624, diversi 90, non provati perché Icarus o il banco non li accettano 132, non decisi perché Icarus conosce meno di metà dei bit 6. I diversi, guardati uno per uno:
+
+| Perché | Di chi è lo sbaglio | Quanti | Circuiti |
+|---|---|---|---|
+| Scrittura fuori da una memoria o da un vettore | Comune a noi e a Verilator | 13 | `a_oob_wideidx`, `bo_bit_reg`, `bo_bit_wide`, `bo_write_blocking`, `bo_write_byte_of_word`, `bo_write_comb`, `bo_write_integer`, `bo_write_minus`, `bo_write_one_more`, `bo_write_six_wide`, `bo_write_sum_wide`, `bo_write_two_dims`, `bo_write_wide` |
+| Pezzo di vettore a cavallo del bordo | Comune, il traduttore scrive una nota | 11 | `bo_part_down`, `bo_part_down_32`, `bo_part_packed`, `bo_part_reg`, `bo_part_signed`, `bo_part_up`, `bo_part_wide_down`, `bo_read_down`, `bo_read_signed`, `ko_part_over`, `nba_overlap` |
+| `always @*` con una funzione o un task che legge altro | Comune | 4 | `sn_star_task`, `st_fn_reads_input`, `st_fn_reads_reg`, `st_task_reads` |
+| Lista di eventi con solo una parte di un segnale | Comune | 1 | `st_list_part` |
+| Impulso di durata zero | Comune | 1 | `ra_blocking_pulse` |
+| Parametro senza tipo | Comune | 2 | `g_untyped_width`, `nn_param_untyped` |
+| Il numero più piccolo diviso per -1 | Comune | 9 | `cv_div_cond_const`, `cv_div_cond_same`, `cv_div_min32`, `cv_div_min32_pick`, `cv_div_min64`, `cv_div_min_reg`, `cv_div_neg_arg`, `cv_div_table`, `ko_div_by_one` |
+| Valore `z` letto come 0 | Comune | 2 | `c_casez_var`, `lib_celldefine` |
+| La radice degli errori 5-8: si vede quando il circuito è compilato insieme al banco | Solo Verilator: il nostro valore è giusto | 20 | `e_add_after`, `e_cmp_diff`, `e_elem_xor`, `e_gte_mux`, `e_lt_two`, `e_lt_zero_diff`, `e_mux_elems`, `e_rot`, `e_sel_of_diff`, `e_shr_or`, `e_shr_shr`, `e_shr_var`, `e_wide_lt`, `int_cond`, `int_div`, `int_not_wire`, `int_reg_shr`, `int_wire_lt`, `io_average`, `io_mul_add` |
+| Tempo zero: il passaggio da `x` a 0 in Icarus conta come un fronte | Nessuno | 7 | `i_clk_like_reg`, `i_function_state`, `k_ripple`, `r_gated`, `r_gen`, `ra_toggle_event`, `so_edge_initial_write` |
+| Lo standard non fissa l'ordine o non dice niente | Nessuno | 9 | `dw_concat`, `lo_function`, `ra_blocking_then_edge`, `ra_clock_inverted`, `se_order_args`, `se_out_index`, `se_var_then_call`, `st_fn_assign`, `wi_edge_two_blocks` |
+| Icarus sbaglia o resta a un valore vecchio | Icarus | 11 | `a2d`, `g_width_expr`, `rf_bits_fn`, `rf_signed_packed`, `rf_union`, `se_foreach_rev`, `se_implies`, `sn_feedback_alias`, `sn_feedback_latch`, `wi_comb_read_before`, `wi_comb_twice` |
+
 ### Gli stessi circuiti dentro un altro modulo (`results-wrapped.tsv`)
 
 Nell'ultima colonna ci sono anche i circuiti con una porta che non è un vettore semplice: non si possono chiudere in un altro modulo.
@@ -459,6 +467,51 @@ Nell'ultima colonna ci sono anche i circuiti con una porta che non è un vettore
 | un vettore scritto a pezzi da più blocchi | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **totale** | 1053 | 845 | 91 | 12 | 64 | 32 | 3 | 6 |
 
+### Gli stessi circuiti dentro un altro modulo che tiene le uscite in registri (`results-wrapped-reg.tsv`)
+
+Nell'ultima colonna ci sono anche i circuiti con una porta che non è un vettore semplice: non si possono chiudere in un altro modulo.
+
+| argomento | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| segni e larghezze | 28 | 23 | 5 | 0 | 0 | 0 | 0 | 0 |
+| assegnamenti parziali | 22 | 20 | 0 | 2 | 0 | 0 | 0 | 0 |
+| struct e union | 11 | 8 | 0 | 0 | 2 | 1 | 0 | 0 |
+| array a più dimensioni | 27 | 23 | 0 | 0 | 0 | 0 | 0 | 4 |
+| funzioni e task | 23 | 14 | 0 | 5 | 3 | 0 | 1 | 0 |
+| generate e parametri | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| case con ? e z | 18 | 17 | 0 | 0 | 0 | 1 | 0 | 0 |
+| reset asincroni | 17 | 16 | 0 | 1 | 0 | 0 | 0 | 0 |
+| più clock | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch | 18 | 16 | 0 | 0 | 2 | 0 | 0 | 0 |
+| memorie | 19 | 18 | 0 | 1 | 0 | 0 | 0 | 0 |
+| valori iniziali | 18 | 16 | 0 | 1 | 1 | 0 | 0 | 0 |
+| interfacce e package | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| funzioni con effetti, ordine | 30 | 21 | 0 | 8 | 0 | 0 | 1 | 0 |
+| forme rare (enum, primitive, porte) | 47 | 40 | 0 | 3 | 4 | 0 | 0 | 0 |
+| riscritture tarde di Verilator | 54 | 45 | 0 | 3 | 5 | 0 | 0 | 1 |
+| elementi di memoria: spostamenti e confronti | 107 | 77 | 26 | 4 | 0 | 0 | 0 | 0 |
+| elementi di memoria in vettori larghi | 22 | 16 | 6 | 0 | 0 | 0 | 0 | 0 |
+| elementi di memoria: prodotti e somme | 18 | 16 | 2 | 0 | 0 | 0 | 0 | 0 |
+| cicli di più di 64 giri | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
+| liste di sensibilità e blocchi combinatori | 39 | 27 | 9 | 0 | 2 | 1 | 0 | 0 |
+| costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
+| vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
+| tabelle, case e ordine delle scritture | 33 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
+| valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
+| conti fra costanti in variabili locali | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reti a più guide, istanze, nomi | 28 | 22 | 0 | 0 | 4 | 2 | 0 | 0 |
+| ordine delle scritture con <= | 26 | 25 | 0 | 0 | 0 | 0 | 0 | 1 |
+| latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
+| fili letti dopo aver cambiato il registro con = | 19 | 11 | 8 | 0 | 0 | 0 | 0 | 0 |
+| fili letti prima di cambiare il registro con = | 20 | 5 | 14 | 1 | 0 | 0 | 0 | 0 |
+| letture e scritture nello stesso istante | 25 | 18 | 5 | 2 | 0 | 0 | 0 | 0 |
+| valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
+| blocchi quasi uguali | 17 | 16 | 0 | 1 | 0 | 0 | 0 | 0 |
+| altre forme: ritardi, assert, bind, pattern, eventi | 52 | 39 | 0 | 1 | 8 | 4 | 0 | 0 |
+| indici fuori dai limiti, liste di eventi incomplete | 37 | 36 | 0 | 1 | 0 | 0 | 0 | 0 |
+| un vettore scritto a pezzi da più blocchi | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 1053 | 834 | 80 | 35 | 64 | 32 | 2 | 6 |
+
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
 | larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
@@ -498,9 +551,11 @@ Sono escluse apposta le coppie con la forma degli errori 1 e 4.
 | derived, giudice normale | 1704 | 1560 | 0 | 0 | 144 | 0 | 0 | 0 |
 | same_edge, giudice normale | 1704 | 1450 | 0 | 134 | 120 | 0 | 0 | 0 |
 | gated, giudice normale | 1704 | 1556 | 0 | 0 | 148 | 0 | 0 | 0 |
-| **totale** | 10224 | 9678 | 0 | 134 | 412 | 0 | 0 | 0 |
+| any_change, giudice normale, solo in parte | 568 | 520 | 0 | 0 | 48 | 0 | 0 | 0 |
+| clock2, giudice normale, solo in parte | 568 | 530 | 0 | 0 | 38 | 0 | 0 | 0 |
+| **totale** | 11360 | 10728 | 0 | 134 | 498 | 0 | 0 | 0 |
 
-Gruppi non provati: `any_change`, `clock2`, `clock2_together`, `one_process`, `edges`.
+Gruppi non provati: `clock2_together`, `one_process`, `edges`.
 
 ### Prova sistematica, due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`) (`two_writers.tsv`)
 
@@ -513,7 +568,10 @@ Gruppi non provati: `any_change`, `clock2`, `clock2_together`, `one_process`, `e
 | reset_too, giudice normale, solo in parte | 455 | 440 | 0 | 15 | 0 | 0 | 0 | 0 |
 | same_edge, giudice `-hold`, solo in parte | 184 | 178 | 0 | 6 | 0 | 0 | 0 | 0 |
 | other_edge, giudice `-hold`, solo in parte | 184 | 184 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 2643 | 2592 | 0 | 51 | 0 | 0 | 0 | 0 |
+| clock2, giudice `-hold`, solo in parte | 184 | 184 | 0 | 0 | 0 | 0 | 0 | 0 |
+| clock2_together, giudice `-hold`, solo in parte | 184 | 178 | 0 | 6 | 0 | 0 | 0 | 0 |
+| reset_too, giudice `-hold`, solo in parte | 184 | 178 | 0 | 6 | 0 | 0 | 0 | 0 |
+| **totale** | 3195 | 3132 | 0 | 63 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, un vettore scritto a pezzi da tre processi (`drivers.py`) (`drivers.tsv`)
 

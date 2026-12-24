@@ -64,6 +64,24 @@ def packs(name):
     return table("gruppo", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))]) + (f"\n\nGruppi non provati: `{'`, `'.join(left)}`." if left else "")
 
 
+# why Icarus says something else, in icarus-reasons.tsv for each circuit (written by hand): (what it is, whose mistake)
+REASONS = {"index": ("Scrittura fuori da una memoria o da un vettore", "Comune a noi e a Verilator"), "part": ("Pezzo di vettore a cavallo del bordo", "Comune, il traduttore scrive una nota"),
+           "function": ("`always @*` con una funzione o un task che legge altro", "Comune"), "list": ("Lista di eventi con solo una parte di un segnale", "Comune"), "pulse": ("Impulso di durata zero", "Comune"),
+           "parameter": ("Parametro senza tipo", "Comune"), "divide": ("Il numero più piccolo diviso per -1", "Comune"), "z": ("Valore `z` letto come 0", "Comune"),
+           "int": ("La radice degli errori 5-8: si vede quando il circuito è compilato insieme al banco", "Solo Verilator: il nostro valore è giusto"),
+           "start": ("Tempo zero: il passaggio da `x` a 0 in Icarus conta come un fronte", "Nessuno"), "order": ("Lo standard non fissa l'ordine o non dice niente", "Nessuno"),
+           "icarus": ("Icarus sbaglia o resta a un valore vecchio", "Icarus")}
+
+
+def icarus():
+    done = rows("results-icarus.tsv"); why = {r["circuit"]: r["reason"] for r in rows("icarus-reasons.tsv")}; mine = [r for r in done if r["in results.tsv"] == "equal"]; n = tally((r["outcome"], 1) for r in mine)
+    away = {r["circuit"] for r in mine if r["outcome"] == "DIFF"}
+    if away != set(why): raise SystemExit(f"icarus-reasons.tsv does not match results-icarus.tsv: {sorted(away ^ set(why))}")
+    lines = [f"| {what} | {whose} | {len(names)} | {', '.join(f'`{x}`' for x in names)} |" for k, (what, whose) in REASONS.items() for names in [sorted(c.partition("/")[2] for c in away if why[c] == k)]]
+    text = f"I circuiti sono {len(done)}, quelli che per il giudice sono uguali {len(mine)}. Di questi: uguali anche in Icarus {n['same']}, diversi {n['DIFF']}, non provati perché Icarus o il banco non li accettano {n['norun']}, non decisi perché Icarus conosce meno di metà dei bit {n['unknown']}. I diversi, guardati uno per uno:"
+    return text + "\n\n| Perché | Di chi è lo sbaglio | Quanti | Circuiti |\n|---|---|---|---|\n" + "\n".join(lines)
+
+
 PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`). Sono escluse apposta le coppie con la forma degli errori 1 e 4", "two_writers.tsv": "due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`). Sono esclusi apposta i modi con la forma dell'errore 3: restano 640 terne su 1.000", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
          "bit_trees.tsv": "espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`)", "case_sets.tsv": "insiemi di voci di case (`case_sets.py`). Nei gruppi con tre voci c'è un terzo delle terne"}
 
@@ -73,8 +91,9 @@ def main():
     if os.path.exists(os.path.join(HERE, "results-hold.tsv")): parts += ["### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)", topics("results-hold.tsv")]
     if os.path.exists(os.path.join(HERE, "results-threads.tsv")): parts += ["### Con Verilator a due thread, `-threads` (`results-threads.tsv`)", topics("results-threads.tsv")]
     if os.path.exists(os.path.join(HERE, "results-newer.tsv")): parts += ["### Con l'ultimo Verilator al posto della 5.054, solo le uscite, `-newer` (`results-newer.tsv`)", topics("results-newer.tsv")]
-    for kind in ("", "-Os"):
-        if os.path.exists(os.path.join(HERE, f"results-wrapped{kind}.tsv")): parts += [f"### Gli stessi circuiti dentro un altro modulo{', con `-Os`' if kind else ''} (`results-wrapped{kind}.tsv`)", "Nell'ultima colonna ci sono anche i circuiti con una porta che non è un vettore semplice: non si possono chiudere in un altro modulo.", topics(f"results-wrapped{kind}.tsv")]
+    if os.path.exists(os.path.join(HERE, "results-icarus.tsv")): parts += ["### Noi e Verilator uguali, confronto con Icarus 12 (`results-icarus.tsv`, `icarus-reasons.tsv`)", icarus()]
+    for kind, note in (("", ""), ("-Os", ", con `-Os`"), ("-reg", " che tiene le uscite in registri")):
+        if os.path.exists(os.path.join(HERE, f"results-wrapped{kind}.tsv")): parts += [f"### Gli stessi circuiti dentro un altro modulo{note} (`results-wrapped{kind}.tsv`)", "Nell'ultima colonna ci sono anche i circuiti con una porta che non è un vettore semplice: non si possono chiudere in un altro modulo.", topics(f"results-wrapped{kind}.tsv")]
     for name, what in (("sweep.tsv", "coppie \"come si fa un valore, come si usa\""), ("sweep-constants.tsv", "costanti che arrivano da un campo, una porta o un vettore"), ("sweep-Os.tsv", "le stesse coppie con il C++ compilato come da un cliente, `-Os`")):
         if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", sweep(name)]
     for name, what in PACKS.items():
