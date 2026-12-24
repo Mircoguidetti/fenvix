@@ -62,8 +62,9 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
 - **What is large.** `names.tsv` keeps apart a design that is large but that we do not know if we can use.
 - **Medium by memory.** With the rule as written (all the cells, memories included) four of the 18 medium chips have less than 10,000 cells of logic alone:
   AXI DMA 5,109, Ethernet MAC 7,716, PicoRV32 9,267, Hazard3 9,482. They stay medium, because the thresholds do not change after the measure.
-- **The comparison.** `campaign.py trace` writes every input, output and register of a run at each sample, and the memories at the end; `campaign.py compare` reads two such files and gives
-  the first tick where they differ and the signals. Different inputs, ticks that do not match or a file without its end are "not comparable", never "equal"; if a signal is only
-  on one side, or the trace says that it could not read one, the answer is "equal only in part", with every name and another exit code. `test_compare.py` writes one signal wrong
-  at one tick, on purpose, and wants exactly that tick and that signal: 188 mistakes in 29 chips, all seen.
-  In step C1 our side has to write the same file.
+- **The comparison.** `campaign.py trace` writes every input and output of a run at every tick, every register at each sample and the memories at the end (format: `harness.cpp`).
+  `campaign.py compare` reads two such files and gives the first tick where they differ and the signals. Different inputs, or a file that is cut or not exactly in the format, are
+  "not comparable", never "equal"; if a signal or a register bit is only on one side, or the trace says that it could not read one, the answer is "equal only in part", with every name.
+  Four exit codes: equal 0, different 1, not comparable 2, in part 3. In step C1 our side has to write the same file.
+  Known limit: on the six chips whose registers are sampled every 4 to 200 ticks, a register that is wrong only between two samples, without any output showing it, is not seen.
+  `test_compare.py` puts one mistake at a time in registers, outputs and memories of every chip and wants exactly that tick and that signal, then tries cut traces and 35 written by hand. Run of 24/12: 231 mistakes in 30 chips and 120 cuts, all seen.

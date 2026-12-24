@@ -7,7 +7,6 @@
   python3 campaign.py size [CHIP ...]     cells with Yosys 0.60; writes results/size.tsv
 The tools come from lab/rtl-fpga/installa.sh (source /home/claude/strumenti/ambiente.sh first)."""
 import concurrent.futures
-import itertools
 import json
 import os
 import re
@@ -145,49 +144,68 @@ def trace(chip, seed, path, last=None):
 
 
 def samples(path):
-    """a trace: first its signals, then for each tick only the values that changed. Yields (signals, what the trace says it does not hold), then (tick, {signal: value})"""
-    with open(path) as f:
-        names, holes, tick, new, ended = {}, [], None, {}, False; told = False
-        for l in f:
-            p = l.split()
-            if ended: raise Cut(f"NOT COMPARABLE: {path} goes on after its end")
-            if p[0] == "=": names[p[1]] = (p[2], p[4], int(p[3])); continue      # = number kind width name
-            if p[0] == "!": holes.append(l[2:].strip()); continue
-            if p[0] == "end": ended = True; continue
-            if p[0] == "@":
-                if not told:
-                    if len(set(names.values())) != len(names): raise Cut(f"NOT COMPARABLE: {path} has the same signal twice")
-                    yield set(names.values()), holes; told = True
-                if tick is not None: yield tick, new
-                tick, new = int(p[1]), {}
-            else:
-                value = int(p[1], 16)
-                if value >> names[p[0]][2]: raise Cut(f"NOT COMPARABLE: {path}, tick {tick}: {p[1]} does not fit in {names[p[0]][1]}")
-                new[names[p[0]]] = value
-        if tick is None or not ended: raise Cut(f"NOT COMPARABLE: {path} is cut, it has no end")
-        yield tick, new
+    """reads a trace (format in harness.cpp). Yields its head, then (tick, {signal: value}). Anything that is not exactly the format is refused"""
+    head = {"signals": {}, "holes": [], "sample": None}; names, tick, new, ended = {}, None, {}, False; line = 0
+    try:
+        with open(path) as f:
+            for line, l in enumerate(f, 1):
+                p = l.split()
+                if ended: raise Cut("it goes on after its end")
+                if not l.endswith("\n"): raise Cut("it is cut")
+                if p[0] in ("=", "!", "sample") and tick is not None: raise Cut("a line of the head after the first tick")
+                if p[0] == "sample": head["sample"] = (int(p[1]), int(p[2]))
+                elif p[0] == "!": head["holes"].append(l[2:].strip())
+                elif p[0] == "=":
+                    _, number, kind, width, name, mask = p; signal = (kind, name, int(width)); mask = int(mask, 16)
+                    if number in names or signal in head["signals"] or kind not in ("in", "out", "reg", "mem") or mask >> int(width): raise Cut("a signal that is there twice or is not well written")
+                    names[number] = signal; head["signals"][signal] = mask
+                elif p[0] == "@":
+                    if tick is None:
+                        if not head["sample"]: raise Cut("no line `sample`")
+                        yield head
+                    else: yield tick, new
+                    if int(p[1]) != (0 if tick is None else tick + 1): raise Cut("a tick is missing")
+                    tick, new = int(p[1]), {}
+                elif l == "end\n": ended = True
+                else:
+                    number, value = p; signal = names[number]; value = int(value, 16)
+                    if tick is None or value < 0 or value >> signal[2] or signal in new: raise Cut("a value too wide, twice, or before the first tick")
+                    new[signal] = value
+            if not ended or tick != head["sample"][1]: raise Cut("it is cut: it does not come to its last tick and to its end")
+            yield tick, new
+    except (ValueError, IndexError, KeyError, OSError, TypeError) as e: raise Cut(f"NOT COMPARABLE: {path}, line {line}: not a trace ({e!r})")
+    except Cut as e: raise Cut(f"NOT COMPARABLE: {path}, line {line}: {e}")
 
 
 def compare(one, two):
     """0: equal, 1: different, 2: not the same test, 3: equal, but some signals are only on one side: they are all named, and somebody has to look at them"""
-    a, b = samples(one), samples(two); (left, holes), (right, more) = next(a), next(b); both = left & right; ticks = 0; now = [{}, {}]; partial = False
-    for side, only, hole in ((one, left - right, holes), (two, right - left, more)):
-        for x in sorted(only): print(f"only in {side}: {x[0]} {x[1]} [{x[2]}]"); partial = True
-        for x in hole: print(f"not in {side}, by its own word: {x}"); partial = True
-    if {x for x in left | right if x[0] == "in"} - both: print("NOT COMPARABLE: the inputs are not the same signals"); return 2
+    a, b = samples(one), samples(two); left, right = next(a), next(b); both = set(left["signals"]) & set(right["signals"]); every = set(left["signals"]) | set(right["signals"]); partial = False
+    for side, mine, other in ((one, left, right), (two, right, left)):
+        for x in sorted(set(mine["signals"]) - both): print(f"only in {side}: {x[0]} {x[1]} [{x[2]}]"); partial = True
+        for x in mine["holes"]: print(f"not in {side}, by its own word: {x}"); partial = True
+    if left["sample"] != right["sample"]: print(f"NOT COMPARABLE: samples and last tick {left['sample']} / {right['sample']}"); return 2
+    if any(x[0] == "in" for x in every - both): print("NOT COMPARABLE: the inputs are not the same signals"); return 2
     if not any(x[0] != "in" for x in both): print("NOT COMPARABLE: no output and no register in common"); return 2
-    count = {k: (sum(x[0] == k for x in both), sum(x[0] == k for x in left | right)) for k in ("in", "out", "reg", "mem")}
-    for x, y in itertools.zip_longest(a, b):
-        if x is None or y is None or x[0] != y[0]: print(f"NOT COMPARABLE: after {ticks} equal samples one trace is at tick {x and x[0]}, the other at {y and y[0]}"); return 2
-        now[0].update(x[1]); now[1].update(y[1])
-        bad = sorted(s for s in both & (x[1].keys() | y[1].keys()) if now[0].get(s) != now[1].get(s))
+    # bits that are registers for one side only: compared are the ones of both, and it is said
+    mask = {x: left["signals"][x] & right["signals"][x] for x in both}
+    for x in sorted(both):
+        if left["signals"][x] != right["signals"][x]: print(f"bits not compared, only one side has them: {x[0]} {x[1]} [{x[2]}] {left['signals'][x] ^ right['signals'][x]:x}"); partial = True
+    step, last = left["sample"]; now = [{}, {}]; waiting = set(); looked = 0
+    for x, y in zip(a, b):      # both start at 0, miss no tick and end at the same one, or samples() refuses them
+        tick = x[0]; now[0].update(x[1]); now[1].update(y[1]); waiting |= both & (x[1].keys() | y[1].keys())
+        kinds = {"in", "out"} | ({"reg"} if tick % step == 0 or tick == last else set()) | ({"mem"} if tick == last else set())
+        if tick == 0 or tick == last: due = {s for s in both if s[0] in kinds}      # also the signals that never had a value
+        else: due = {s for s in waiting if s[0] in kinds}
+        waiting -= due; looked += "reg" in kinds
+        value = [{s: v[s] & mask[s] if s in v else None for s in due} for v in now]
+        bad = sorted(s for s in due if value[0][s] is None or value[0][s] != value[1][s])
         if bad:
             what = "NOT COMPARABLE: different inputs" if bad[0][0] == "in" else "DIFFERENT"
-            print(f"{what} at tick {x[0]}, after {ticks} equal samples: {len(bad)} signals"); shown = lambda v: "no value" if v is None else f"{v:x}"
-            for s in bad: print(f"  {s[0]} {s[1]} [{s[2]}]: {shown(now[0].get(s))} / {shown(now[1].get(s))}")
+            print(f"{what} at tick {tick}: {len(bad)} signals"); shown = lambda v: "no value" if v is None else f"{v:x}"
+            for s in bad: print(f"  {s[0]} {s[1]} [{s[2]}]: {shown(value[0][s])} / {shown(value[1][s])}")
             return 2 if bad[0][0] == "in" else 1
-        ticks += 1
-    print(f"{'EQUAL ONLY IN PART' if partial else 'EQUAL'}: {ticks} samples, up to tick {x[0]}; " + ", ".join(f"{count[k][0]} of {count[k][1]} {n}" for k, n in (("out", "outputs"), ("reg", "registers"), ("mem", "memory words at the end"), ("in", "inputs"))))
+    count = ", ".join(f"{sum(x[0] == k for x in both)} of {sum(x[0] == k for x in every)} {n}" for k, n in (("in", "inputs"), ("out", "outputs"), ("reg", "registers"), ("mem", "memory words at the end")))
+    print(f"{'EQUAL ONLY IN PART' if partial else 'EQUAL'}: inputs and outputs at each of the {last + 1} ticks, registers at {looked} of them; {count}")
     return 3 if partial else 0
 
 

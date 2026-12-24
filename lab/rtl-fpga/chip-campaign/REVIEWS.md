@@ -48,8 +48,22 @@ eight sizes with a script of its own.
 |---|---|---|
 | high | in the new trace a register after a memory got the number of another signal: `compare` could say "equal" on different runs, or name the wrong signal | memories last; the harness stops if a signal has not its own number |
 | medium | registers that cannot be read were missing from the trace in silence | written in the trace; the answer becomes "equal only in part" |
-| medium | a failed download still spoiled a good row and its commit | the commits are in `large.py`; a folder that is not at its commit is refused |
+| medium | a failed download still spoiled a good row and its commit | the commits are in `large.py`; a folder that is not at its commit is refused (not enough with submodules: round 4) |
 | low | a trace cut by a full disk looked good | end mark, and an error when the writing fails |
 | low | at most ten missing names, and the same exit code as "equal" | all the names, exit code 3 |
 
 Method changed after this round, because the comparison is the piece that must not lie: `test_compare.py` puts one mistake at a time in registers, outputs and memories of every chip.
+
+## Round 4 (24/12/2026, new reviewer, only on the corrections of round 3): 0 critical, 1 high, 5 medium, 1 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| high | on chips sampled every few ticks, an output wrong between two samples was not seen: "equal" | inputs and outputs are in the trace at every tick |
+| medium | there, such a mistake could also end as "different inputs" | same |
+| medium | Snitch: bits that are not registers were written as 0 without saying it | the trace says which bits it compares, for each signal |
+| medium | lines that came late in the file (a signal, something not read) were ignored | the file is refused |
+| medium | some cut files made the program crash with the code of "different" | every reading error is "not comparable" |
+| medium | with submodules, a failed download could still replace a good row | a failure never replaces a measure |
+| low | the number of mistakes tried was not the one of the committed test | from the test itself |
+
+`test_compare.py` now also has 35 traces written by hand, both ways round, and random cuts.

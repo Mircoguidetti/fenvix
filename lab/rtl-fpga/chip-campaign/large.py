@@ -139,7 +139,9 @@ def main():
     if os.path.exists(path):
         with open(path) as f:
             for l in f.read().split("\n")[1:]:
-                if l: rows.setdefault(l.split("\t")[0], l.split("\t"))
+                x = l.split("\t")
+                if l and rows.get(x[0], x)[4] == "not measured" and x[4] != "not measured": print("kept the old measure:", x[0]); rows[x[0]] = x      # a failure never deletes a number
+                if l: rows.setdefault(x[0], x)
     with open(path, "w") as f: f.write("name\tproject\tcommit\ttop\tgroup\tcells\tlogic_cells\tmemory_bits\tfiles\terror\n" + "".join("\t".join(rows[n]) + "\n" for n in LARGE if n in rows))
 
 

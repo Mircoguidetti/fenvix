@@ -61,18 +61,27 @@ static uint32_t or1k() {
   }
 }
 
-// TRACE=FILE writes every value of the run for `campaign.py compare`: first the signals, then at each sample only what changed
+// TRACE=FILE writes every value of the run for `campaign.py compare`. Text, one thing for each line, only what changed is written again:
+//   sample N LAST                  inputs and outputs are written at every tick, registers when tick % N is 0 and at the tick LAST, memories at LAST
+//   = NUMBER KIND WIDTH NAME MASK  a signal: in, out, reg, mem. MASK (hexadecimal): the bits that are compared; the others are not registers
+//   ! TEXT                         something that the trace does not hold
+//   @ TICK, then NUMBER VALUE      from here on no more of the lines above
+//   end
 static FILE* out = nullptr; static bool listing = true; static std::vector<std::vector<uint32_t>> before; static std::vector<std::string> listed; static size_t next = 0;
 static std::vector<std::string> missing;             // what the trace cannot hold: it is written in it, so that the comparison can say it
 static std::string wrong; static bool now = false;   // WRONG=TICK:NAME writes that signal inverted at that tick: the test of the comparison (test_compare.py)
-static void put(const char* kind, const std::string& name, int width, std::vector<uint32_t> v) {
+static void hex(const std::vector<uint32_t>& v) { for (size_t w = v.size(); w--;) fprintf(out, "%08x", v[w]); fputc('\n', out); }
+static void put(const char* kind, const std::string& name, int width, std::vector<uint32_t> v, const std::vector<uint32_t>* mask = nullptr) {
   v.resize((width + 31) / 32);
   if (now && name == wrong) for (auto& x : v) x = ~x;
   if (width % 32) v.back() &= (1u << width % 32) - 1;
-  if (listing) { fprintf(out, "= %zu %s %d %s\n", before.size(), kind, width, name.c_str()); before.emplace_back(); listed.push_back(name); return; }
+  if (listing) {
+    std::vector<uint32_t> all(v.size(), ~0u); if (width % 32) all.back() = (1u << width % 32) - 1;
+    fprintf(out, "= %zu %s %d %s ", before.size(), kind, width, name.c_str()); hex(mask ? *mask : all); before.emplace_back(); listed.push_back(name); return;
+  }
   const size_t i = next++; if (i >= listed.size() || listed[i] != name) { fprintf(stderr, "trace: %s has the number of another signal\n", name.c_str()); exit(1); }
   if (v == before[i]) return;
-  before[i] = v; fprintf(out, "%zu ", i); for (size_t w = v.size(); w--;) fprintf(out, "%08x", v[w]); fputc('\n', out);
+  before[i] = v; fprintf(out, "%zu ", i); hex(v);
 }
 static void cannot(const char* why, const std::string& name, long bits) { fprintf(stderr, "# %s: %s %ld\n", why, name.c_str(), bits); missing.push_back(name + " " + why); }
 #include "ports.inc"
@@ -138,18 +147,19 @@ int main(int argc, char** argv) {
   };
   const auto registers = [&](bool memories) {
     for (auto& r : regs) {
-      if (!r.memory) { put("reg", r.name, vpi_get(vpiSize, r.h), value(r.h, r.words, &r.real)); continue; }
+      if (!r.memory) { put("reg", r.name, vpi_get(vpiSize, r.h), value(r.h, r.words, &r.real), &r.real); continue; }
       std::vector<vpiHandle> all; if (memories) words(r.h, all);
       for (vpiHandle h : all) { const int size = vpi_get(vpiSize, h); put("mem", vpi_get_str(vpiFullName, h), size, value(h, (size + 31) / 32, nullptr)); }
     }
   };
-  const auto sampled = [&](int t) {      // the memories only at the end: they are listed last, so that the numbers of the others do not change
+  const auto traced = [&](int t) {      // the memories only at the end: they are listed last, so that the numbers of the others do not change
     if (listing) {
+      fprintf(out, "sample %d %d\n", sample, ticks - 1);
       std::stable_partition(regs.begin(), regs.end(), [](const Reg& r) { return !r.memory; }); show(top.get()); registers(true); listing = false;
       for (const auto& m : missing) fprintf(out, "! %s\n", m.c_str());
     }
     now = !wrong.empty() && t == atoi(getenv("WRONG"));
-    fprintf(out, "@ %d\n", t); next = 0; show(top.get()); registers(t == ticks - 1);
+    fprintf(out, "@ %d\n", t); next = 0; show(top.get()); if (t % sample == 0 || t == ticks - 1) registers(t == ticks - 1);
   };
   int again = 0; bool started = false;
   for (int t = 0; t < ticks; ++t) {
@@ -166,8 +176,8 @@ int main(int argc, char** argv) {
       for (auto& w : unread) if (!found.count(w.first)) { cannot("in the list but not in the chip", w.first, 0); ++lost; }
     }
     watch(top.get(), t);
+    if (out) traced(t);
     if (t % sample && t != ticks - 1) continue;
-    if (out) sampled(t);
     for (auto& r : regs) {
       if (r.memory) continue;
       s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(r.h, &v);
