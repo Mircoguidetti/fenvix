@@ -51,12 +51,12 @@
 > Se in una FPGA le memorie non ci stanno, prima di rifiutare si rifà la divisione fra le FPGA, dal gruppo con la memoria più grande in giù: ogni memoria, con quello che la legge e quello che scrive, resta dov'è se ci sta, se no va dove ci sono meno parole; quando una non entra si cambia l'ultima scelta, fino a 1.000 volte.
 
 [faults] memories moved between FPGAs: the operations do not count; memories moved between FPGAs: only the operations of the memories count; memories moved between FPGAs: the first ceiling is the average; memories moved between FPGAs: the ceiling grows three times at once
-> Le operazioni si tengono in parti uguali: un tetto per ogni FPGA, da 1,1 volte la media in su, il 10 % alla volta, finché una divisione si trova.
+> Le operazioni si tengono in parti uguali: un tetto per ogni FPGA, da 1,1 volte la media in su (o da quello che serve comunque), il 10 % alla volta, finché una divisione si trova.
 
 [faults] memories moved also in a split given by hand
 > Una divisione data con `--divisione` non si tocca.
 
-[not a rule] what the refusal means
+[faults] memories that find no other FPGA: the compiler stops
 > Se non si trova niente resta la divisione di prima, e il rifiuto vale per quella.
 
 [faults] un `next` non conta come lettura; un'uscita non conta come lettura; a register also for words nobody reads; the command line ignores --tieni-parole; su disco il controllo accetta le parole non lette
@@ -102,9 +102,9 @@
 > Per mancanza di posto si rifiuta se non esiste nessuna sistemazione, o dopo 100.000 scelte cambiate, e allora l'errore lo dice.
 
 [faults] second arrangement: the instructions do not count; second arrangement: the first ceiling is the average; second arrangement: only the first ceiling; second arrangement: the ceiling grows three times at once; second arrangement: other instructions in the core do not count; second arrangement: the fullest core first
-> Le istruzioni si tengono in parti uguali: un tetto per ogni core, contando anche quelle che ha già, da 1,1 volte la media in su, il 10 % alla volta, finché una sistemazione si trova; ogni memoria va nel core più vuoto.
+> Le istruzioni si tengono in parti uguali: un tetto per ogni core, contando anche quelle che ha già, da 1,1 volte la media in su (o da quello che serve comunque), il 10 % alla volta, finché una sistemazione si trova; ogni memoria va nel core più vuoto.
 
-[faults] program too long: no second arrangement; too many registers: no second arrangement; second try only with N 1; second try only with one FPGA; second try also where a seed fits; second try after any refusal; second try: not on the command line
+[faults] program too long: no second arrangement; too many registers: no second arrangement; second try only with N 1; second try only with one FPGA; second try also where a seed fits; second try after any refusal; second try: not on the command line; second try: only the first seed; second try: only the first seed, on the command line
 > Lo stesso si prova, con tutti i semi, nelle FPGA dove nessun seme ci sta perché un core ha troppe istruzioni o troppi registri.
 
 [not a rule] what the refusal means

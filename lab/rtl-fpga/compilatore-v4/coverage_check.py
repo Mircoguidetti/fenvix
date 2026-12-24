@@ -869,11 +869,16 @@ def _tests(module):
             yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
         yield 'command line', once(P.riga_di_comando)
         return
-    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document), ('packing', P.memory_packing), ('level', P.level_memories), ('busy', P.busy_cores), ('split', P.split_memories), ('ceilings', P.ceilings), ('second try', P.second_try), ('disk again', P.disk_again), ('moves', P.moves),
+    if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
+        for name, f in (('together', P.together), ('rooms', P.rooms), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
+            yield name, once(f)
+    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document),  ('moves', P.moves),
                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
         yield name, once(f)
     for n in fixed[50:]:
         yield 'golden', lambda n=n: golden.check([n])
+    for name, f in (('packing', P.memory_packing), ('split', P.split_memories), ('level', P.level_memories), ('disk again', P.disk_again)):
+        yield name, once(f)
     for name, f, start, a in (('uguale', P.uguale_uno, 0, 40), ('caso', P.caso_uno, 0, 100), ('divisione', P.divisione_uno, 0, 1), ('riparto', P.riparto_uno, 0, 40),
                            ('room', P.room_uno, 0, 20), ('disco', P.disco_uno, 0, 10), ('disco_ferma', P.disco_ferma, 0, 8)):
         for s in range(start, a):
@@ -948,8 +953,8 @@ def read_mutants():
     return listed
 
 
-def mutants(processes, modules, include_listed=False, say=print, functions=()):
-    """functions: only the mutants in these, for a change that touches nothing else ('-': outside every function)."""
+def mutants(processes, modules, include_listed=False, say=print, functions=(), part=(0, 1)):
+    """functions: only the mutants in these, for a change that touches nothing else ('-': outside every function). part: (i, n) one n-th of them, for n machines."""
     listed = read_mutants()
     every = {f'{m} | {n}': (m, k) for m in modules for k, n in enumerate(mutations(m))}
     wrong = [f'listed but not in the code: {n}' for n in listed if n.split(' | ')[0] in modules and n not in every]
@@ -958,13 +963,16 @@ def mutants(processes, modules, include_listed=False, say=print, functions=()):
     for (m, _k), (seen, _sec) in PR.in_processi(_alone, [(m, -1) for m in modules], processes):      # if a test already fails, every mutant would seem to be seen
         if seen:
             return [f'{m}: a test fails without any change ({seen}): nothing can be said about the mutants']
-    say(f'mutants: {len(every)}, listed in mutants.txt {sum(n in listed for n in every)}, to try {len(todo)}')
+    say(f'mutants: {len(every)}, listed in mutants.txt {sum(n in listed for n in every)}, to try {len(todo)}' + f', part {part[0]} of {part[1]}' * (part[1] > 1))
     random.Random(0).shuffle(todo)
+    todo = todo[part[0]::part[1]]
     who = collections.Counter()
     name_of = {a: n for n, a in every.items()}
     for a, (seen, _sec) in PR.in_processi(_alone, [every[n] for n in todo], processes, lambda a: name_of[a]):
         n = name_of[a]
         who[seen.split(' (')[0] if seen else 'nobody'] += 1
+        if not sum(who.values()) % 100:
+            say(f'tried {sum(who.values())}')
         if not seen and n not in listed:
             wrong.append(f'NOT SEEN: {n}')
             say(wrong[-1])
@@ -1093,7 +1101,10 @@ def main():
     a.add_argument('--include-listed', action='store_true', help='also try the mutants of mutants.txt')
     a.add_argument('--modules', nargs='+', default=list(MODULES), choices=list(MODULES))
     a.add_argument('--functions', nargs='+', default=[], help='mutants: only in these functions; - is outside every function')
+    a.add_argument('--part', nargs=2, type=int, default=(0, 1), metavar=('I', 'N'), help='mutants: only the I-th of N parts, from 0')
     x = a.parse_args()
+    if not 0 <= x.part[0] < x.part[1]:
+        a.error('--part I N: I from 0 to N - 1')
     P.tempi.libreria()
     P.veloce.libreria()
     wrong = []
@@ -1102,7 +1113,7 @@ def main():
     if x.which in ('errors', 'all'):
         wrong += all_errors(x.processes)
     if x.which in ('mutants', 'all'):
-        wrong += mutants(x.processes, x.modules, x.include_listed, lambda *b: print(*b, flush=True), x.functions)
+        wrong += mutants(x.processes, x.modules, x.include_listed, lambda *b: print(*b, flush=True), x.functions, x.part)
     if x.which in ('reasons', 'all'):
         wrong += reasons(x.processes, x.modules, lambda *b: print(*b, flush=True))
     print('\n'.join(wrong + ['ALL GOOD' if not wrong else 'FAILED']))

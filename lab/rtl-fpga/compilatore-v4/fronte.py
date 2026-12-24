@@ -117,25 +117,25 @@ def memory_groups(g, d):
     for x in g.mems.values():
         words[find(('m', x['nome']))].append(x['profondita'] * legalizza.parole(x['larghezza']))
     for key, values in sinks:
-        if find(key) in words:
-            together[find(key)].append((key, values))
+        together[find(key)].append((key, values))
     groups, free = [], [set(x) for x in d.ops]
     for a, w in words.items():
         mine = set(cone([v for _key, values in together[a] for v in values], set()))
         free[d.blocco_pozzo[a]] -= mine
         groups.append((sorted(w, reverse=True), [key for key, _v in together[a]], len(mine), d.blocco_pozzo[a]))
-    return sorted(groups, key=lambda x: (-max(x[0]), -sum(x[0]), x[1])), [len(x) for x in free]
+    return sorted(groups, key=lambda x: -max(x[0])), [len(x) for x in free]
 
 
 def spread_memories(g, d, fits):
-    """another partition where the memories of each FPGA have room, or None. Each group stays where it is if it can, if not it goes where there are
-    fewer words; when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times. At most so many operations in an FPGA: first HIGHER
-    times the average, then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
+    """another partition where the memories of each FPGA have room, or None if it finds none. Each group stays where it is if it can, if not it goes where there are fewer words;
+    when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times. At most so many operations in an FPGA: first HIGHER times the
+    average, or what is needed anyway; then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
     groups, free = memory_groups(g, d)
     top = sum(free) + sum(n for _w, _k, n, _h in groups)
-    where, ceiling = _spread(groups, free, d.F, fits, top), HIGHER * top / d.F                # the first says whether there is any at all
+    where = _spread(groups, free, d.F, fits, top)      # is there any at all?
     if where is None:
         return None
+    ceiling = max(HIGHER * top / d.F, *free, min(free) + max(n for _w, _k, n, _h in groups))
     while ceiling < top:
         level = _spread(groups, free, d.F, fits, ceiling)
         if level:
@@ -174,7 +174,7 @@ def _spread(groups, free, F, fits, ceiling):
     return where
 
 
-def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=None):
+def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
     """divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
     cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
     fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
@@ -192,12 +192,15 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
         raise ErroreFronte(f'ingressi del chip con il prefisso {CF.COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
     g, letture = ANT.anticipa(f)
     d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
-    if fits and not divisione:
+    if not divisione:
         there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
-        other = None if all(map(fits, there)) else spread_memories(g, d, fits)
-        if other:
-            d = DF.dividi_fpga(g, F, alfa=alfa, fissa=other)
-            detto(f'memories moved to FPGAs with more room: words {[sum(x) for x in there]} before')
+        if not all(map(fits, there)):
+            detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
+            other = spread_memories(g, d, fits)
+            if other:
+                d = DF.dividi_fpga(g, F, fissa=other)
+            detto('memories moved to FPGAs with more room' if other else f'no partition found with {SPLIT_STEPS} changed choices, there may be one: '
+                  'more cores with memory, or --divisione')
     if d.F != F or d.impronta != DF.impronta(g):
         raise ErroreFronte('la divisione data non è di questo FNX-IR o ha un altro numero di FPGA')
     r.divisione = d                                                        # quella da salvare: sul FNX-IR con tutte le letture anticipate

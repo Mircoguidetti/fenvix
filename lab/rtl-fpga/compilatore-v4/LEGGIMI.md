@@ -37,12 +37,16 @@ Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con
 sistemano da capo tutte insieme, dalla più grande in giù, e quando una non entra si cambiano le scelte fatte. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si prova quando
 nessun seme ci sta perché un core ha troppe istruzioni o troppi registri. Con più FPGA, se in una le memorie non stanno, prima si spostano fra le FPGA con quello che le legge (non con `--divisione`). Il programma può venire più lungo.
 Il rifiuto dice il motivo:
-- "le memorie non stanno": nessuna sistemazione esiste, con quella divisione fra le FPGA. Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o, se la divisione è data, con un'altra;
+- "le memorie non stanno": nessuna sistemazione esiste dentro quella FPGA, con quella divisione fra le FPGA. Con più FPGA può esisterne un'altra: la ricerca cambia al più 1.000 scelte e non le prova tutte, e se non trova niente lo scrive ("no partition found").
+  Con le memorie piene fino all'88 % l'ha sempre trovata (36 chip su 36), al 94 % metà delle volte. Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o con `--divisione`;
 - "none found in 100000 steps: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
-- "programmi oltre" (più di 4.096 istruzioni in un core) e "registri: nessun rimedio" (più di 2.048 registri nella pipeline o 256 nella rete): **il compilatore non ha trovato una divisione che ci sta, ma può esistere.** Provarle tutte non si può.
-  Conta quanto è pieno il core più pieno, non la media: con `--memorie-ogni 4` le istruzioni di tutte le memorie stanno in un core su quattro. Esempio: 400 memorie piccole in un solo core con memoria si rifiutano, con il chip pieno in media al 31 %.
-  Misurato (`python memory_limits.py`, `risultati/memory-limits.txt`): memorie da 2 parole di 64 bit, ognuna col suo registro, compilano tutte fino a 60 per core con memoria con `--memorie-ogni 4` e fino a 120 con 1; da 80 e da 150 in su cominciano i rifiuti.
-  Si rimedia con più core con memoria.
+- "programmi oltre" (più di 4.096 istruzioni in un core) e "registri" (più di 2.048 registri nella pipeline o 256 nella rete): **il compilatore non ha trovato una divisione che ci sta, ma può esistere.** Provarle tutte non si può.
+  Conta quanto è pieno il core più pieno, non la media: con `--memorie-ogni 4` le istruzioni di tutte le memorie stanno in un core su quattro. Esempio: 400 memorie piccole in un solo core con memoria si rifiutano, con le istruzioni al 25 % dei programmi dei 4 core.
+  **Quanto spesso** (`python memory_limits.py`, `risultati/memory-limits.txt`; memorie da 2 parole di 64 bit, ognuna col suo registro, accanto a 0-4 memorie grandi per core, 3 semi): fino a 60 per core con memoria compilano tutti i 96 chip provati;
+  con 80 se ne rifiutano 2 su 32, con 100 3, con 120 12. Sono chip a caso, non una garanzia: uno con 54 per core è stato rifiutato con i semi di serie e compila con il seme 19.
+  Si rimedia con altri semi (`--semi 4 5 6 7`) o con più core con memoria.
+
+Con più FPGA e migliaia di memorie la ricerca di un'altra divisione può durare un minuto o più: quando comincia lo scrive.
 
 Con `--memorie-ogni 1` ogni core ha una sola URAM (16.384 parole) se la memoria più grande ci sta, come nella fase 2: tre memorie da 10.000 parole in 2 core si rifiutano, e con
 `--memorie-ogni 2` in 4 core compilano (2 core da 32.768 parole).
@@ -77,7 +81,7 @@ Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, 
 
 ## Prove
 `python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte (i numeri di `risultati/` escono con `uguale --quanti 1600`, `riparto --quanti 1600`, `caso --quanti 2400`, `room --quanti 1600`, `disco --quanti 2400`, `guasti` e `guasti --da 5000`); `caso`, `uguale`, `mano`, `divisione`, `riparto`, `room`, `disco`, `comando`, `morti`, `golden` o
-`guasti` una sola. `room` costruisce chip con tante memorie che ci stanno di sicuro: nessuno si può rifiutare. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
+`guasti` una sola. `room` costruisce chip con tante memorie, tagliate dai core: il posto per le parole c'è di sicuro, e un rifiuto è un errore. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
 opzione e uccide il processo a metà.
 
 `golden` (un quarto di minuto) ricompila 563 casi piccoli e confronta l'impronta di tutto quello che si vede da fuori: programma, documento, candidati, file

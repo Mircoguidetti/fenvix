@@ -83,7 +83,7 @@ def candidato(q, W, div, o, tab, riparti=True):
     return x, div, info
 
 
-def compila_una(q, o, seme, passi, tab, level=False):
+def compila_una(q, o, seme, passi, tab, level):
     """una FPGA, un seme. -> dict con la parte del documento, o con il motivo per cui non sta. level: as in `dividi4.dividi`."""
     t0 = time.time()
     W = senza_non_lette(q)

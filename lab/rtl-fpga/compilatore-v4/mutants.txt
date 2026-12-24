@@ -128,8 +128,8 @@ controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r
 # Never gets there: defaults of internal arguments. The command line passes them all, and `opzioni` checks its defaults.
 dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False):
 dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False): #2
-fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=None):
-fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=None):
+fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
 registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
 registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
 registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
@@ -349,3 +349,10 @@ registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c i
 # Same result: the list sorted is already in the order of the second key (the cores are counted from 0, the memories are read in the order of their numbers), and `sorted` keeps the order of equal keys.
 dividi4 | _memorie_n | without element 2 | (-weight[b], b) | con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]
 dividi4 | _repack | without element 2 | (-words[m], m) | order = sorted(words, key=lambda m: (-words[m], m))
+
+# Only asked whether it is true: no answer counts as no.
+dividi4 | memories_fit | returns None | return False
+
+# One search more, with a ceiling that takes everything: the same as the search without a ceiling, already done.
+dividi4 | _level | Lt -> LtE | ceiling < HIGHER * top | while ceiling < HIGHER * top:
+fronte | spread_memories | Lt -> LtE | ceiling < top | while ceiling < top:
