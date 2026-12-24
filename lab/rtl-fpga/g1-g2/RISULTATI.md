@@ -1340,6 +1340,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 42 | (solo il revisore qui a destra, con la lista di gstack: 20 righe) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../86-revisore-giro42.md`) | MEDIO e BASSO corretti (sezione "Giro 42"). |
 | 43 | (solo il revisore qui a destra, con la lista di gstack: 30 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../87-revisore-giro43.md`) | Terzo giro sullo stesso punto: cambiato metodo, `genera.py` si ferma (sezione "Giro 43"). |
 | 44 | (solo il revisore qui a destra, con la lista di gstack: 25 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO (`.../88-revisore-giro44.md`) | MEDIO corretti, BASSO scritto come limite (sezione "Giro 44"). |
+| 45 | (solo il revisore qui a destra, con la lista di gstack: 5 righe e le prove spostate) | PULITO: nessun rilievo di nessun voto (`.../89-revisore-giro45.md`) | Niente da correggere. |
 
 ## Rifatto da zero
 
