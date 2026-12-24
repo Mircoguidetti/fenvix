@@ -34,12 +34,15 @@ all'inizio, anche se poi un parametro è fuori dai limiti. Resta solo se la riga
 caso il compilatore non parte.
 
 Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con N > 1 prima quelle usate da un'istruzione (`o8.py`), poi le altre dove c'è più posto. Se così non ci stanno, si
-sistemano da capo tutte insieme, dalla più grande in giù, e quando una non entra si cambiano le scelte fatte. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si fa quando
-il programma di un core esce troppo lungo. Con più FPGA, se in una le memorie non stanno, prima si spostano fra le FPGA con quello che le legge (non con `--divisione`). Il programma può venire più lungo, ma il chip si compila.
-Il rifiuto dice sempre il motivo:
+sistemano da capo tutte insieme, dalla più grande in giù, e quando una non entra si cambiano le scelte fatte. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si prova quando
+nessun seme ci sta perché un core ha troppe istruzioni o troppi registri. Con più FPGA, se in una le memorie non stanno, prima si spostano fra le FPGA con quello che le legge (non con `--divisione`). Il programma può venire più lungo.
+Il rifiuto dice il motivo:
 - "le memorie non stanno": nessuna sistemazione esiste, con quella divisione fra le FPGA. Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o, se la divisione è data, con un'altra;
 - "none found in 100000 steps: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
-- "programmi oltre": un core ha più istruzioni di quante ne tiene (4.096). Quando il chip riempie in media più di circa il 70 % del programma dei core può uscire anche se una divisione che ci sta esiste: la ricerca non le prova tutte. Si rimedia con più core.
+- "programmi oltre" (più di 4.096 istruzioni in un core) e "registri: nessun rimedio" (più di 2.048 registri nella pipeline o 256 nella rete): **il compilatore non ha trovato una divisione che ci sta, ma può esistere.** Provarle tutte non si può.
+  Conta quanto è pieno il core più pieno, non la media: con `--memorie-ogni 4` le istruzioni di tutte le memorie stanno in un core su quattro. Esempio: 400 memorie piccole in un solo core con memoria si rifiutano, con il chip pieno in media al 31 %.
+  Misurato (`python memory_limits.py`, `risultati/memory-limits.txt`): memorie da 2 parole di 64 bit, ognuna col suo registro, compilano tutte fino a 60 per core con memoria con `--memorie-ogni 4` e fino a 120 con 1; da 80 e da 150 in su cominciano i rifiuti.
+  Si rimedia con più core con memoria.
 
 Con `--memorie-ogni 1` ogni core ha una sola URAM (16.384 parole) se la memoria più grande ci sta, come nella fase 2: tre memorie da 10.000 parole in 2 core si rifiutano, e con
 `--memorie-ogni 2` in 4 core compilano (2 core da 32.768 parole).
@@ -67,6 +70,7 @@ La divisione e il resto (`divu`, `modu` e simili) non ci sono: è un limite dell
 | `rules.txt` | tutto il §3 del piano a pezzi, ognuno con i guasti che lo rompono o il motivo per cui non è una regola |
 | `mutants.txt` | i cambiamenti del codice che nessuna prova vede, ognuno misurato (`reasons`) e con il motivo |
 | `confronto_passi.py` | due passi contro uno, dal rapporto di una compilazione con `--anche-un-passo` |
+| `memory_limits.py` | quante memorie piccole stanno in un core con memoria prima che il chip si rifiuti |
 | `misura_c64.py` | il Rocket a 64 core del confronto (contatori impacchettati, divisione di A2) |
 
 Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, `o8-memorie`) si usa da fuori: nessun file loro cambia.

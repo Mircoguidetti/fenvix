@@ -28,7 +28,7 @@ edge memories placed again, N 2 | 9e13528bac913ee7/7f8d77c2b67a93f1/a3fc3a97b5a9
 edge memories placed again, N 1 | 4a25a5158be7b67b/db36e917108f3b3b/b70f59bda04b9458/313db40645e10f17
 edge memories moved to other FPGAs | 347910a0bd75e1ed/8bf3e1830416a951/93a84b9e3fdd825e/5832e25d4819451c
 edge memories placed again in two FPGAs | a932f4f0c8cf0c50/a7474f1c32d03cef/b7a2baa0ed76933b/2a9acc23525d973d
-edge too long with the first arrangement | bfbac43a59c8036d/63d276d87fe88a1e/1130c3e0055d8de0/fd7f8db1d96a2f04
+edge too long with the first arrangement | bfbac43a59c8036d/6bea2f5b9c1f123b/1130c3e0055d8de0/5f9df306008e52b1
 edge idle memory that fills its core | 47e74f5859d0e97a/c6b5781e036b7645/793b95d55aa05e04/0c830300f5c431fb
 edge idle memories placed again, N 1 | eaaeed524ea797fc/f3287d852c258416/af481eb5e55b90de/c4be900e6c3c692a
 edge memories, one core | refused/7c05237da700b914/refused/0a93ab1d1c771156
@@ -75,17 +75,17 @@ command 5 | c155b28b3aa0a1df/2cea9e1c5e0031a4
 command 6 | a3c5c130d80146e7/d7934f5a49638bde
 command 7 | 44183c5ba6064833/3c15ab772dd7b232
 command 8 | b335736a6f843ba1/13018394d1046273
-command 9 | refused/59cee33b667ef608
+command 9 | refused/01aa7d3499182baf
 command 10 | 57993235a2e9c506/4e813def76541f9e
 command 11 | c407212fceae536a/846010475f2cc53a
-command 12 | refused/94694f65d6e428bf
+command 12 | refused/1b4ab9a70ca0e1b2
 command 13 | 2dd762b3b2b815ac/b08671f04379e04c
 command 14 | eac33d02dd1bb2b7/3f4ec13f745b91e9
 command 15 | 9c9b381fe8793a05/27e1e7739a9bcfaf
 command 16 | 3e41da7db16d78d9/382f9f976b01c4d8
 command 17 | 9efe14ed66546d7e/03bb9d229264f1f5
 command 18 | de473936f857a841/d768d8a705293e0f
-command 19 | refused/545ab7e612dc71cf
+command 19 | refused/368b83862f9859ea
 rich 20 | fa56112bf289da2e/ead9e02921325530
 rich 21 | 2f91f4985e6071e3/b2ccf633c26caf1c
 rich 22 | a696c67c9bbccea6/bb2d515926446537

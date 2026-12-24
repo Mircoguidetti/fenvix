@@ -1,0 +1,17 @@
+# python memory_limits.py
+memories in 1 core of N | small ones for each core with memory | 12 chips, 3 seeds
+1 | 40 | {'compiles': 12}
+1 | 60 | {'compiles': 12}
+1 | 80 | {'compiles': 12}
+1 | 100 | {'compiles': 12}
+1 | 120 | {'compiles': 12}
+1 | 150 | {'registers': 12}
+1 | 200 | {'registers': 12}
+4 | 40 | {'compiles': 12}
+4 | 60 | {'compiles': 12}
+4 | 80 | {'compiles': 6, 'registers': 6}
+4 | 100 | {'registers': 6, 'compiles': 6}
+4 | 120 | {'compiles': 6, 'registers': 6}
+4 | 150 | {'registers': 6, 'compiles': 6}
+4 | 200 | {'registers': 12}
+instructions of the fullest core against the best arrangement: 5992 cases, 0 over 1.11, the worst 1.10; none found 0, no arrangement 8, wrong 0

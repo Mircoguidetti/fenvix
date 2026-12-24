@@ -215,7 +215,7 @@ def _memorie_o8(g, pezzo, k, M, gruppi, sole):
 
 
 def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False):
-    """level: the memories placed by `_repack` at once, for a program that comes out too long with the first arrangement."""
+    """level: the memories placed by `_repack` at once, for when a core is too full with the first arrangement."""
     if N < 1 or NX < 1 or NY < 1 or passi not in (1, 2):
         raise ErroreDividi(f'parametri: toro {NX} x {NY}, memorie in 1 core su {N}, {passi} passi')
     t0, k, g = time.time(), NX * NY, D.Grafo(W)

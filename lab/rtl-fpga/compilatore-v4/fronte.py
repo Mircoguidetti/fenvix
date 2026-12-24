@@ -22,6 +22,7 @@ import processi as PR
 from legalizza import CAMPI_REG
 
 
+HIGHER = 1.1                                      # how much `spread_memories` raises the ceiling of the operations when nothing fits under it
 SPLIT_STEPS = 1000                                # how many times `spread_memories` may take a group of memories back before it gives up
 
 
@@ -85,8 +86,9 @@ def valori_letti(W):
 
 
 def memory_groups(g, d):
-    """what moves between FPGAs together with a memory: -> [(words of each memory, sinks, FPGA)], the biggest first. Two sinks are together when both
-    read the same memory in their cone, as in `dividi_fpga`."""
+    """what moves between FPGAs together with a memory: -> ([(words of each memory, sinks, operations, FPGA)], operations of nobody in each FPGA). Two
+    sinks are together when both read the same memory in their cone, as in `dividi_fpga`. First the group with the biggest memory: with N 1 it decides how
+    much room the FPGA has."""
     father = {}
 
     def find(a):
@@ -97,49 +99,79 @@ def memory_groups(g, d):
     sinks = [(DF.chiave(g, 'r', i), [x['next']]) for i, x in g.regs.items()]
     sinks += [(DF.chiave(g, 'm', i), [v for w in x['scritture'] for v in w]) for i, x in g.mems.items()]
     sinks += [(('o', j), [v]) for j, (_n, v) in enumerate(g.uscite)]
-    for key, stack in sinks:
-        seen = set()
+
+    def cone(stack, seen):
+        """the operations before these values that are not in `seen` yet."""
         while stack:
             x = stack.pop()
             if x in g.nodi and x not in seen:
                 seen.add(x)
-                _n, _w, args = g.nodi[x][:3]
-                if g.nodi[x][0] == 'memr':
-                    father[find(key)] = find(DF.chiave(g, 'm', args[0]))
-                    args = args[1:]
-                stack.extend(args)
+                yield x
+                args = g.nodi[x][2]
+                stack.extend(args[1:] if g.nodi[x][0] == 'memr' else args)
+    for key, values in sinks:
+        for x in cone(list(values), set()):
+            if g.nodi[x][0] == 'memr':
+                father[find(key)] = find(DF.chiave(g, 'm', g.nodi[x][2][0]))
     words, together = collections.defaultdict(list), collections.defaultdict(list)
     for x in g.mems.values():
         words[find(('m', x['nome']))].append(x['profondita'] * legalizza.parole(x['larghezza']))
-    for key, _s in sinks:
-        together[find(key)].append(key)
-    return sorted(((sorted(w, reverse=True), together[a], d.blocco_pozzo[a]) for a, w in words.items()), key=lambda x: (-sum(x[0]), x[1]))
+    for key, values in sinks:
+        if find(key) in words:
+            together[find(key)].append((key, values))
+    groups, free = [], [set(x) for x in d.ops]
+    for a, w in words.items():
+        mine = set(cone([v for _key, values in together[a] for v in values], set()))
+        free[d.blocco_pozzo[a]] -= mine
+        groups.append((sorted(w, reverse=True), [key for key, _v in together[a]], len(mine), d.blocco_pozzo[a]))
+    return sorted(groups, key=lambda x: (-max(x[0]), -sum(x[0]), x[1])), [len(x) for x in free]
 
 
 def spread_memories(g, d, fits):
     """another partition where the memories of each FPGA have room, or None. Each group stays where it is if it can, if not it goes where there are
-    fewer words; when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times. fits(words, limit) -> do they have room in one FPGA?"""
-    groups, there = memory_groups(g, d), [[] for _ in range(d.F)]
+    fewer words; when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times. At most so many operations in an FPGA: first HIGHER
+    times the average, then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
+    groups, free = memory_groups(g, d)
+    top = sum(free) + sum(n for _w, _k, n, _h in groups)
+    where, ceiling = _spread(groups, free, d.F, fits, top), HIGHER * top / d.F                # the first says whether there is any at all
+    if where is None:
+        return None
+    while ceiling < top:
+        level = _spread(groups, free, d.F, fits, ceiling)
+        if level:
+            where = level
+            break
+        ceiling *= HIGHER
+    return {**d.blocco_pozzo, **{key: p for (_w, keys, _n, _h), p in zip(groups, where) for key in keys}}
+
+
+def _spread(groups, free, F, fits, ceiling):
+    """-> the FPGA of each group, or None."""
+    there, load = [[] for _ in range(F)], list(free)
 
     def choices(i):                                           # the best at the end
-        words, _keys, home = groups[i]
-        order = sorted(range(d.F), key=lambda p: (p != home, sum(there[p]), p), reverse=True)
-        return [p for p in order if fits(there[p] + words, SPLIT_STEPS)]
+        home = groups[i][3]
+        return sorted(range(F), key=lambda p: (p != home, sum(there[p]), p), reverse=True)
     where, open_, steps = [], [choices(0)], 0
     while len(where) < len(groups):
+        words, _keys, size, _home = groups[len(where)]
         if open_[-1]:
-            where.append(open_[-1].pop())
-            there[where[-1]] += groups[len(where) - 1][0]
-            if len(where) < len(groups):
-                open_.append(choices(len(where)))
+            p = open_[-1].pop()
+            if load[p] + size <= ceiling and fits(there[p] + words, SPLIT_STEPS):
+                where.append(p)
+                there[p] += words
+                load[p] += size
+                if len(where) < len(groups):
+                    open_.append(choices(len(where)))
         else:
             open_.pop()
             steps += 1
             if not where or steps > SPLIT_STEPS:
                 return None
-            p, words = where.pop(), groups[len(where)][0]
+            p, (words, _keys, size, _home) = where.pop(), groups[len(where)]
             del there[p][len(there[p]) - len(words):]
-    return {**d.blocco_pozzo, **{key: p for (_w, keys, _h), p in zip(groups, where) for key in keys}}
+            load[p] -= size
+    return where
 
 
 def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=None):

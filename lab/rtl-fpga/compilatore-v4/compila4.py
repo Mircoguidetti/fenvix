@@ -83,29 +83,32 @@ def candidato(q, W, div, o, tab, riparti=True):
     return x, div, info
 
 
-def compila_una(q, o, seme, passi, tab):
-    """una FPGA, un seme. -> dict con la parte del documento, o con il motivo per cui non sta."""
+def compila_una(q, o, seme, passi, tab, level=False):
+    """una FPGA, un seme. -> dict con la parte del documento, o con il motivo per cui non sta. level: as in `dividi4.dividi`."""
     t0 = time.time()
     W = senza_non_lette(q)
-    r = {'p': q.p, 'seme': seme, 'passi': passi}
-    def road(level):
+    r = {'p': q.p, 'seme': seme, 'passi': passi, **({'level': True} if level else {})}
+    try:
+        if level and not W.memorie:
+            raise D.ErroreDividi('no memories to place in another way')
         div = dividi4.dividi(W, q.esporta, o.NX, o.NY, o.N, seme, passi, level=level)
         r['urgenti'] = div.urgenti
-        return candidato(q, W, div, o, tab)
-    try:
-        try:
-            x, div, info = road(False)
-        except COMPILA.ErroreCompila as e:
-            if not W.memorie or not str(e).startswith(documento.TOO_LONG):
-                raise
-            try:                                              # too many instructions in a core: once more, with those of the memories kept level
-                x, div, info = road(True)
-            except NON_STA:
-                raise e from None
+        x, div, info = candidato(q, W, div, o, tab)
     except NON_STA as e:
         return dict(r, errore=f'{type(e).__name__}: {e}', secondi=time.time() - t0)
     info.pop('piano')
     return dict(r, parte=x, div=div, **info, secondi=time.time() - t0)
+
+
+FULL = registri4.ErroreParti.__name__, f'{COMPILA.ErroreCompila.__name__}: {documento.TOO_LONG}'      # a core with too many registers or instructions
+
+
+def candidates(vive, fai):
+    """every candidate of every FPGA. Where none fits because a core is full, the same seeds once more with the memories placed in the other way.
+    fai(FPGAs, level) -> their candidates."""
+    ris = fai(vive, False)
+    left = [p for p in vive if all('errore' in r for r in ris if r['p'] == p) and any(r['errore'].startswith(FULL) for r in ris if r['p'] == p)]
+    return ris + (fai(left, True) if left else [])
 
 
 def ordine(r):
@@ -119,7 +122,7 @@ def scegli(risultati, F, vive):
     for p in vive:
         buoni = [r for r in risultati if r['p'] == p and 'errore' not in r]
         if not buoni:
-            motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
+            motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p and 'level' not in r]
             raise ErroreCompila4(f'FPGA {p}: nessun candidato sta nei limiti: {motivi}')
         scelti[p] = min(buoni, key=ordine)
     return scelti
@@ -144,12 +147,12 @@ def sposta_una(q, r, o, tab):
 
 def _lavoro(a):
     """un processo: legge la FPGA dal disco, scrive il candidato sul disco, torna solo i numeri."""
-    cartella, p, o, seme, passi, da = a
+    cartella, p, o, seme, passi, da, level = a
     with open(os.path.join(cartella, f'fpga{p}.pkl'), 'rb') as h:
         q = pickle.load(h)
     tab = ISA.leggi_tabella()
     if da is None:
-        r, nome = compila_una(q, o, seme, passi, tab), f'cand-{p}-{passi}-{seme}.pkl'
+        r, nome = compila_una(q, o, seme, passi, tab, level), f'cand-{p}-{passi}-{seme}.pkl'
     else:
         with open(os.path.join(cartella, da), 'rb') as h:
             r, nome = sposta_una(q, pickle.load(h), o, tab), f'cand-{p}-spostato.pkl'
@@ -210,7 +213,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
         f, tolti = morti.togli(f, osserva)
     fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits)
     vive = [q.p for q in fr.fpga if q]
-    ris = [compila_una(fr.fpga[p], o, s, passi, tab) for p in vive for passi in o.passi for s in o.semi]
+    ris = candidates(vive, lambda some, level: [compila_una(fr.fpga[p], o, s, passi, tab, level) for p in some for passi in o.passi for s in o.semi])
     scelti = scegli(ris, F, vive)
     prima = list(scelti)
     provate = sposta_finche_scende(scelti, vive, lambda p, r: sposta_una(fr.fpga[p], r, o, tab)) if o.sposta else []
@@ -287,20 +290,25 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
             raise r
         stati, info_f, vive, tolti = r
         detto(f'fronte: parole lette {info_f["lette"]}, non lette {info_f["non_lette"]}, caselle {info_f["caselle"]}; {time.time() - t0:.0f} s')
-        ris = []
-        lavori = [(lav, p, o, s, passi, None) for s in o.semi for passi in o.passi for p in vive]
-        chi = lambda a: f'FPGA {a[1]}, seme {a[3]}, passi {a[4]}'
-        for _a, r in PR.in_processi(_lavoro, lavori, processi, chi):
-            ris.append(r)
-            detto(f'  FPGA {r["p"]} seme {r["seme"]} passi {r["passi"]}: ' + (r['errore'][:300] if 'errore' in r else
-                  f'VCPL {r["vcpl"]}, ultimo XSEND {r["ultimo_xsend"]}, urgenti {r["urgenti"]}, registri {r["massimi"]}, programma '
-                  f'{r["programma"]}, rimedi {r["giri"]} giri ({r["ritardi"]} core ritardati, {r["spostate"]} istruzioni)')
-                  + f'; {r["secondi"]:.0f} s, {r["memoria"]} MiB')
+
+        def some_candidates(some, level):
+            ris = []
+            if level:
+                detto(f'  FPGA {some}: a core is too full with every seed; once more with the memories placed in another way')
+            lavori = [(lav, p, o, s, passi, None, level) for s in o.semi for passi in o.passi for p in some]
+            for _a, r in PR.in_processi(_lavoro, lavori, processi, lambda a: f'FPGA {a[1]}, seme {a[3]}, passi {a[4]}'):
+                ris.append(r)
+                detto(f'  FPGA {r["p"]} seme {r["seme"]} passi {r["passi"]}: ' + (r['errore'][:300] if 'errore' in r else
+                      f'VCPL {r["vcpl"]}, ultimo XSEND {r["ultimo_xsend"]}, urgenti {r["urgenti"]}, registri {r["massimi"]}, programma '
+                      f'{r["programma"]}, rimedi {r["giri"]} giri ({r["ritardi"]} core ritardati, {r["spostate"]} istruzioni)')
+                      + f'; {r["secondi"]:.0f} s, {r["memoria"]} MiB')
+            return ris
+        ris = candidates(vive, some_candidates)
         scelti = scegli(ris, F, vive)
         prima_di_spostare = max(scelti[p]['vcpl'] for p in vive)
 
         def fai(p, r):
-            (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
+            (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], False)], 1, lambda _a: f'spostamento, FPGA {p}')
             detto(f'  spostamento di alberi, FPGA {p}: {r["vcpl"]} -> {nuovo["vcpl"] if nuovo else "non scende"}')
             return nuovo
         if o.sposta:
