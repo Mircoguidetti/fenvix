@@ -839,18 +839,15 @@ def uscite_bloccanti(cima, moduli):
 
 
 def set_by_initial(cima, moduli):
-    """{output: '=' or '<='} for the outputs of the top module that take their first value in an `initial` block, on
-    the port itself or on the register behind it (`assign q = r`, an instance's output port). In Verilator that is a
-    change at time 0, which an `always @(q)` or `always @(posedge ready)` of the bench sees, and a value in the
-    declaration (`output reg q = 1`) is not (three reviewers of round 33, MEDIUM: chip `edges 2`, wrapper `edges 1`):
-    the wrapper gives the value in the same way."""
-    how, behind = {}, {}
+    """The outputs of the top module that take their first value in an `initial` block, on the port itself or on the
+    register behind it (`assign q = r`, an instance's output port). In Verilator that is a change at time 0, which an
+    `always @(q)` or `always @(posedge ready)` of the bench sees, and a value in the declaration (`output reg q = 1`) is
+    not (three reviewers of round 33, MEDIUM: chip `edges 2`, wrapper `edges 1`): the wrapper gives the value in the
+    same way. With `=`: the converter refuses an `initial` with `<=` (llhd.prb)."""
+    written, behind = set(), {}
     for mod in moduli:
         for proc in _nodi(mod.get('stmtsp'), ('INITIAL',)):
-            late = {id(r) for a in _nodi(proc, ('ASSIGNDLY',)) for r in _nodi(a.get('lhsp'), RIF)}
-            for r in _nodi(proc, RIF):
-                if r.get('access') in ('WR', 'RW'):
-                    how.setdefault(r.get('varp'), set()).add('<=' if id(r) in late else '=')
+            written |= {r.get('varp') for r in _nodi(proc, RIF) if r.get('access') in ('WR', 'RW')}
         for a in _nodi(mod.get('stmtsp'), ('ASSIGNW',)):
             left, right = _unico(a.get('lhsp')), _unico(a.get('rhsp'))
             if all(isinstance(x, dict) and x.get('type') in RIF for x in (left, right)):
@@ -859,7 +856,7 @@ def set_by_initial(cima, moduli):
             e = _unico(pin.get('exprp'))
             if isinstance(e, dict) and e.get('type') in RIF and pin.get('modVarp'):
                 behind.setdefault(e.get('varp'), set()).add(pin.get('modVarp'))
-    out = {}
+    out = set()
     for n in cima.get('stmtsp', []):
         if isinstance(n, dict) and n.get('type') == 'VAR' and n.get('direction') == 'OUTPUT':
             todo, seen = [n.get('addr')], set()
@@ -868,9 +865,8 @@ def set_by_initial(cima, moduli):
                 if v not in seen:
                     seen.add(v)
                     todo += behind.get(v, ())
-            found = set().union(*(how.get(v, set()) for v in seen))
-            if found:
-                out[n['name']] = '<=' if found == {'<='} else '='
+            if seen & written:
+                out.add(n['name'])
     return out
 
 
@@ -2149,7 +2145,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     # tempo 0 prima dell'`initial` del guscio (revisore esterno del giro 2), se il chip lo dà nella dichiarazione; se lo
     # dà in un `initial` lo dà l'`initial` del guscio (set_by_initial)
     first = {n: inizi[n] if t == 'reg' else v for n, _w, t, v in uscite if t != 'x'}
-    late = {n: op for n, op in (interni or {}).get('set_by_initial', {}).items() if first.get(n)}
+    late = {n for n in (interni or {}).get('set_by_initial', ()) if first.get(n)}
     enums = (interni or {}).get('enums', {})
 
     def cast(n, x):
@@ -2359,7 +2355,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     controllo_0 = [f'    if ({n} !== fnx_t_{n}) $fatal(1, "guscio {top}: al tempo 0 l\'uscita {n} non vale il valore '
                    f'iniziale del suo registro: scritta da fuori al tempo 0? il suo registro sta nel motore, il guscio '
                    f'non lo sa fare");' for n, _w in reg_out if n not in late]
-    controllo_0 += [f"    {n} {late[n]} {cast(n, f'''{w}'h{first[n]:x}''')};" for n, w, _t, _v in uscite if n in late]
+    controllo_0 += [f"    {n} = {cast(n, f'''{w}'h{first[n]:x}''')};" for n, w, _t, _v in uscite if n in late]
     # un'uscita che nel chip cambia con `=` in un always con un fronte cambia con `=` anche qui (revisore esterno del
     # giro 5); le altre con `<=`, come un registro normale
     copia = ' '.join(f"{n} {'=' if n in bloccanti else '<='} {cast(n, 'fnx_t_' + n)};" for n, _w in reg_out)
