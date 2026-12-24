@@ -37,3 +37,74 @@ sample without ChiBench {'skipped': 9205, 'no reference': 14, 'same': 8880, 'sto
 mutants {'seen': 680, 'rare': 6, 'not seen': 11, 'nothing to see': 79}
 regress {'circuits': 8700} lost 0
 public plain {} 0
+
+seventh run 51601031906, commit 1502b58d, 24/12/2026: 8 parts out of 17, then stopped because the code it was testing had been replaced; the circuits flagged are in run7_not_clean.txt and in run7/
+7 parts
+0 known public regress fuzz32000000 fuzz32100000 fuzz32200000 fuzz32300000 fuzz32400000 fuzz32500000 fuzz32600000 fuzz32700000 fuzz32800000 fuzz32900000 fuzz33000000 fuzz33100000 fuzz33200000 mutants fuzz30400000 fuzz31000000 fuzz31100000 fuzz31200000 fuzz30000000 fuzz30100000 fuzz30200000 fuzz30300000 sample sample
+1 known public regress fuzz32000000 fuzz32100000 fuzz32200000 fuzz32300000 fuzz32400000 fuzz32500000 fuzz32600000 fuzz32700000 fuzz32800000 fuzz32900000 fuzz33000000 fuzz33100000 fuzz33200000 mutants fuzz30400000 fuzz31000000 fuzz31100000 fuzz31200000 fuzz30000000 fuzz30100000 fuzz30200000 fuzz30300000 sample sample
+2 known public regress fuzz32000000 fuzz32100000 fuzz32200000 fuzz32300000 fuzz32400000 fuzz32500000 fuzz32600000 fuzz32700000 fuzz32800000 fuzz32900000 fuzz33000000 fuzz33100000 fuzz33200000 mutants fuzz30400000 fuzz31000000 fuzz31100000 fuzz31200000 fuzz30000000 fuzz30100000 fuzz30200000 fuzz30300000 sample sample
+10 known public regress fuzz32000000 fuzz32100000 fuzz32200000 fuzz32300000 fuzz32400000 fuzz32500000 fuzz32600000 fuzz32700000 fuzz32800000 fuzz32900000 fuzz33000000 fuzz33100000 fuzz33200000 mutants fuzz30400000 fuzz31000000 fuzz31100000 fuzz31200000 fuzz30000000 fuzz30100000 fuzz30200000 fuzz30300000 sample sample
+12 known public regress fuzz32000000 fuzz32100000 fuzz32200000 fuzz32300000 fuzz32400000 fuzz32500000 fuzz32600000 fuzz32700000 fuzz32800000 fuzz32900000 fuzz33000000 fuzz33100000 fuzz33200000 mutants fuzz30400000 fuzz31000000 fuzz31100000 fuzz31200000 fuzz30000000 fuzz30100000 fuzz30200000 fuzz30300000 sample
+13 known public regress fuzz32000000 fuzz32100000 fuzz32200000 fuzz32300000 fuzz32400000 fuzz32500000 fuzz32600000 fuzz32700000 fuzz32800000 fuzz32900000 fuzz33000000 fuzz33100000 fuzz33200000 mutants fuzz30400000 fuzz31000000 fuzz31100000 fuzz31200000 fuzz30000000 fuzz30100000 fuzz30200000 fuzz30300000 sample sample
+14 known public regress fuzz32000000 fuzz32100000 fuzz32200000 fuzz32300000 fuzz32400000 fuzz32500000 fuzz32600000 fuzz32700000 fuzz32800000 fuzz32900000 fuzz33000000 fuzz33100000 fuzz33200000 mutants fuzz30400000 fuzz31000000 fuzz31100000 fuzz31200000 fuzz30000000 fuzz30100000 fuzz30200000 fuzz30300000 sample sample
+known {'two answers': 167, 'same': 1422, 'stop': 51, 'no reference': 20, 'partial': 2} 1662 not as expected 0
+public {'same': 609, 'stop': 71, 'skipped': 25, 'partial': 2, 'no reference': 16, 'same, with values that Verilator does not define': 1, 'two answers': 1} 725
+fuzz 30000000 {'same': 7213, 'two answers': 310, 'stop': 250, 'no reference': 102} 7875
+fuzz 30100000 {'same': 1992, 'stop': 253, 'two answers': 380} 2625
+fuzz 30200000 {'same': 2582, 'stop': 695, 'two answers': 990, 'no reference': 108} 4375
+fuzz 30300000 {'two answers': 341, 'same': 2930, 'stop': 229} 3500
+fuzz 30400000 {'same': 4349, 'two answers': 341, 'stop': 648} 5338
+fuzz 31000000 {'same': 3322, 'stop': 1074, 'two answers': 854} 5250
+fuzz 31100000 {'same': 835, 'stop': 40} 875
+fuzz 31200000 {'two answers': 80, 'same': 776, 'no reference': 9, 'stop': 10} 875
+fuzz 32000000 {'same': 1245, 'stop': 1369, 'unwarned': 5, 'two answers': 6} 2625
+fuzz 32100000 {'same': 2449, 'unwarned': 5, 'stop': 111, 'two answers': 60} 2625
+fuzz 32200000 {'same': 1209, 'no reference': 41, 'two answers': 57, 'stop': 5} 1312
+fuzz 32300000 {'stop': 254, 'same': 1050, 'two answers': 8} 1312
+fuzz 32400000 {'stop': 270, 'same': 956, 'two answers': 86} 1312
+fuzz 32500000 {'same': 992, 'stop': 213, 'two answers': 107} 1312
+fuzz 32600000 {'same': 754, 'stop': 461, 'two answers': 87, 'no reference': 10} 1312
+fuzz 32700000 {'stop': 302, 'same': 576, 'no reference': 433, 'two answers': 1} 1312
+fuzz 32800000 {'same': 940, 'two answers': 360, 'stop': 12} 1312
+fuzz 32900000 {'same': 1967, 'stop': 257, 'two answers': 401} 2625
+fuzz 33000000 {'stop': 532, 'same': 1669, 'two answers': 424} 2625
+fuzz 33100000 {'same': 1161, 'no reference': 151} 1312
+fuzz 33200000 {'same': 1307, 'no reference': 5} 1312
+   generator chain {'no reference': 125, 'same': 3129, 'stop': 833, 'two answers': 1163} 5250
+   generator clocks {'same': 848, 'two answers': 26, 'stop': 1} 875
+   generator constants {'no reference': 13, 'same': 862} 875
+   generator corners {'same': 2930, 'stop': 229, 'two answers': 341} 3500
+   generator expressions {'same': 868, 'stop': 3, 'no reference': 4} 875
+   generator g_beh {'no reference': 5, 'same': 1307} 1312
+   generator g_ev {'same': 956, 'stop': 270, 'two answers': 86} 1312
+   generator g_mem {'same': 992, 'stop': 213, 'two answers': 107} 1312
+   generator g_quiet {'no reference': 10, 'same': 754, 'stop': 461, 'two answers': 87} 1312
+   generator g_smp {'no reference': 433, 'same': 576, 'stop': 302, 'two answers': 1} 1312
+   generator g_sys {'same': 940, 'two answers': 360, 'stop': 12} 1312
+   generator gcase {'no reference': 151, 'same': 1161} 1312
+   generator gev {'same': 1050, 'stop': 254, 'two answers': 8} 1312
+   generator gjump {'same': 2449, 'stop': 111, 'two answers': 60, 'unwarned': 5} 2625
+   generator glat {'same': 1245, 'stop': 1369, 'two answers': 6, 'unwarned': 5} 2625
+   generator gmix {'no reference': 41, 'same': 1209, 'stop': 5, 'two answers': 57} 1312
+   generator hard_indexes {'same': 875} 875
+   generator indexes {'same': 875} 875
+   generator init {'same': 835, 'stop': 40} 875
+   generator moments {'same': 4349, 'stop': 648, 'two answers': 341} 5338
+   generator order {'same': 4624, 'stop': 613, 'two answers': 888} 6125
+   generator parameters {'no reference': 68, 'same': 802, 'stop': 5} 875
+   generator rare {'same': 4991, 'stop': 1606, 'two answers': 1278} 7875
+   generator structure {'same': 871, 'two answers': 4} 875
+   generator zero {'same': 776, 'two answers': 80, 'no reference': 9, 'stop': 10} 875
+sample ChiBench {'skipped': 1065, 'same': 637, 'stop': 33, 'no reference': 9, 'partial': 4, 'broken': 1, 'two answers': 1} 1750
+sample iverilog {'skipped': 1850, 'same': 81, 'stop': 10, 'no reference': 4} 1945
+sample sv-tests {'skipped': 399} 399
+sample transfuzz {'same': 1087, 'stop': 80, 'two answers': 6} 1173
+sample verilator {'skipped': 1477, 'no reference': 5, 'same': 81, 'stop': 10} 1573
+sample verismith {'same': 1215} 1215
+sample vloghammer {'same': 1034, 'two answers': 11, 'stop': 1} 1046
+sample vtr {'skipped': 101, 'same': 149, 'stop': 1} 251
+sample yosys {'same': 28, 'skipped': 81, 'stop': 1} 110
+sample without ChiBench {'skipped': 3908, 'no reference': 9, 'same': 3675, 'stop': 103, 'two answers': 17} 7712
+mutants {'seen': 295, 'rare': 1, 'not seen': 5, 'nothing to see': 27}
+regress {'circuits': 3805} lost 0
+public plain {} 0

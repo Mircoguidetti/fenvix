@@ -3,7 +3,7 @@ Verilator: every operation has its own node there, with the widths and the signs
 import re
 
 from graph import ones
-from tree import Stop, number, place
+from tree import Stop, number, place, walk
 
 # operation of Verilator -> operation of FNX-IR, for operands and result that already have the right widths
 SAME_WIDTH = {"ADD": "add", "SUB": "sub", "MUL": "mul", "MULS": "mul", "DIV": "divu", "DIVS": "divs", "MODDIV": "modu", "MODDIVS": "mods", "AND": "and", "OR": "or", "XOR": "xor"}
@@ -13,6 +13,7 @@ SILENT = {"COMMENT", "DISPLAY", "FINISH", "STOP", "FFLUSH", "DUMPCTL", "FCLOSE",
 MAX_STEPS = 400_000
 MAX_OPEN = 1024     # rounds of a loop that may stop at any of them, because its condition is not a constant
 MAX_DEPTH = 100     # functions inside functions
+MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written by different processes
 MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
 
@@ -52,9 +53,10 @@ class State:
         self.path = path              # node: 1 when the process is on this path
         self.now, self.later = {}, {}   # variable -> value after `=` and after `<=`
         self.array_now, self.array_later = {}, {}   # array -> Log of Write
+        self.bound = frozenset()      # variables that every path has written with =
 
     def copy(self, path):
-        s = State(path); s.now, s.later, s.array_now, s.array_later = dict(self.now), dict(self.later), dict(self.array_now), dict(self.array_later); return s
+        s = State(path); s.now, s.later, s.array_now, s.array_later = dict(self.now), dict(self.later), dict(self.array_now), dict(self.array_later); s.bound = self.bound; return s
 
 
 class Runner:
@@ -74,7 +76,10 @@ class Runner:
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
+        self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
+        self.logic = False    # it runs a combinational process
+        self.leaving = {}     # `if` -> it has a jump out of itself
         self.frames, self.calls = [], 0   # functions that Verilator has not put inside their caller: {address of a local variable: its name here}
 
     # ---------- variables
@@ -111,6 +116,9 @@ class Runner:
         if v is None and len(log) >= s.words():
             values, log = self.all_written(log, state.path, s)
             if values: return after(g, self.choose(values, address), address, log)
+        for k in range(len(log) - 1, -1, -1) if v is not None else ():   # the last write of the whole element on this path: what it was worth before does not count any more
+            x = log[k]
+            if g.value(x.address) == v and self.entire(x, state.path, s): return after(g, x.data, address, log[k + 1:])
         if var in state.array_now: self.halfway.add(var)
         if isinstance(var, Local): raise Stop(f"{var.name}: an element of an array of a function, read before the whole array has a value")
         out = self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
@@ -123,10 +131,12 @@ class Runner:
             g, last, k = self.g, {}, len(log)
             while k and len(last) < shape.words():
                 k -= 1; x = log[k]; a = g.value(x.address)
-                if a is not None and a not in last and x.low == 0 and g.width(x.data) == shape.width and self.surely(x.cond, path): last[a] = k
+                if a is not None and a not in last and self.entire(x, path, shape): last[a] = k
             whole = len(last) == shape.words(); end = max(last.values(), default=0) + 1; together = whole and end - k == shape.words()
             self.covered[key] = log, ([log[last[a]].data for a in range(shape.words())], log[end if together else k:]) if whole else (None, log)   # the log is kept, so that its id stays its own
         return self.covered[key][1]
+
+    def entire(self, x, path, shape): return x.low == 0 and self.g.width(x.data) == shape.width and self.surely(x.cond, path)
 
     def surely(self, cond, path):
         """cond is one of the conditions that make up the path"""
@@ -297,9 +307,8 @@ class Runner:
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
         low = self.expr(n["lsbp"][0], st)
         if g.value(low) is not None: return g.extract(a, g.value(low), w)
-        wa = g.width(a); last = min(1 << g.width(low), 1 << 40) - 1 + w
-        if last > wa: self.strange(n, "bits that may be read past the end of a vector")
-        wide = g.concat([self.unknown(w), a]) if self.junk else g.fit(a, max(w, wa))
+        wa = g.width(a); beyond = g.highest(low) + w > wa and self.strange(n, "bits that may be read past the end of a vector")
+        wide = g.concat([self.unknown(w), a]) if beyond else g.fit(a, max(w, wa))
         return g.extract(g.op("shru", g.width(wide), [wide, low]), 0, w)
 
     def first_match(self, n, st):
@@ -347,13 +356,16 @@ class Runner:
         if t == "IF":
             c = self.bool(n["condp"][0], st)
             if self.frames and g.value(c) is None and g.never(g.both(st.path, c)): c = g.const(0, 1)   # where a function that calls itself ends
-            if g.value(c) is not None: return self.block(n.get("thensp" if g.value(c) else "elsesp", []), st)
+            jump = f"{place(n)}: a jump (return, break, continue, disable) from inside an `if` that goes on for the other paths: the pass `dfg` of Verilator 5.054 gives it the wrong value"
+            if g.value(c) is not None:
+                if n["condp"][0]["type"] != "CONST" and self.jumps(n): self.jumped.add(jump)   # the pass `dfg` does not know yet that only one path is possible
+                return self.block(n.get("thensp" if g.value(c) else "elsesp", []), st)
             path = st.path
             a = self.block(n.get("thensp", []), st.copy(g.both(path, c)))
             b = self.block(n.get("elsesp", []), st.copy(g.both(path, g.invert(c))))
             if a is None or b is None: return a or b
             whole = a.path == g.both(path, c) and b.path == g.both(path, g.invert(c))   # nobody has jumped away
-            if not whole: self.jumped.add(f"{place(n)}: a jump (return, break, continue, disable) from inside an `if` that goes on for the other paths: the pass `dfg` of Verilator 5.054 gives it the wrong value")
+            if not whole: self.jumped.add(jump)
             return self.merge(c, a, b, path if whole else g.either(a.path, b.path))
         if t in SILENT: return st
         if t == "JUMPBLOCK": return self.leave(self.label(n["addr"]), st.path, lambda: self.block(n["stmtsp"], st))
@@ -368,7 +380,7 @@ class Runner:
             r = self.leave(self.loops[-1], st.path, rounds); self.loops = self.loops[:-1]
             return r
         if t == "LOOPTEST":
-            c = self.bool(n["condp"][0], st); v = g.value(c)
+            c = self.bool(n["condp"][0], st); v = 0 if g.value(c) is None and g.never(g.both(st.path, c)) else g.value(c)   # the last round of a loop that counts up to a small number
             if v: return st
             if v == 0: self.exits[self.loops[-1]].append(st); return None
             self.exits[self.loops[-1]].append(st.copy(g.both(st.path, g.invert(c))))
@@ -376,6 +388,13 @@ class Runner:
         if t == "STMTEXPR" and n["exprp"][0]["type"] == "CCALL": return self.call(n["exprp"][0], st)
         if t == "STMTEXPR": self.expr(n["exprp"][0], st); return st
         raise Stop(f"{place(n)}: {t} is not supported")
+
+    def jumps(self, n):
+        """an `if` has a jump out of itself"""
+        if n["addr"] not in self.leaving:
+            inside = [*walk(n)]; blocks = {x["addr"] for x in inside if x["type"] in ("JUMPBLOCK", "LOOP")}
+            self.leaving[n["addr"]] = any(x["type"] == "JUMPGO" and x["blockp"] not in blocks for x in inside)
+        return self.leaving[n["addr"]]
 
     def call(self, n, st):
         """a function that stays a function in the C++ (it calls itself, or the source asks for it): its arguments and variables get a new name at every call"""
@@ -419,6 +438,7 @@ class Runner:
         for a, x in zip(places, values):
             self.note(var, g.value(a) * s.width, s.width, later)
             log[var] = log.get(var, NOTHING).add(Write(st.path, a, 0, x))
+        if not later: st.bound |= {var}
 
     def label(self, addr): return len(self.frames), addr   # a function may be running more than once
 
@@ -438,7 +458,7 @@ class Runner:
 
     def merge(self, c, a, b, path):
         """one state for two paths: a if c, otherwise b"""
-        s, g = State(path), self.g
+        s, g = State(path), self.g; s.bound = a.bound & b.bound; self.lost |= a.bound ^ b.bound
         for name in ("now", "later"):
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
             for v in {**x, **y}:
@@ -450,8 +470,21 @@ class Runner:
             for v in {**x, **y}:
                 p, q = x.get(v, NOTHING), y.get(v, NOTHING); k = 0
                 while k < min(len(p), len(q)) and p[k] is q[k]: k += 1
-                z[v] = p + q[k:] if k < len(q) else p   # the paths exclude each other, so the order between the two tails does not matter
+                z[v] = self.joined(c, v, p[:k], (p[k:], a.path), (q[k:], b.path), path) or (p + q[k:] if k < len(q) else p)   # the paths exclude each other, so the order between the two tails does not matter
         return s
+
+    def joined(self, c, v, log, one, other, path):
+        """`log` and then what two paths write, when both only write whole elements at constant positions: the elements that both have written become one write, that surely happens"""
+        g, s, found = self.g, self.shape(v), []
+        for tail, way in (one, other):
+            last = {}
+            for x in tail:
+                a = g.value(x.address)
+                if a is None or not self.entire(x, way, s): return None
+                last[a] = x
+            found.append(last)
+        x, y = found
+        return Log([*log, *(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data)) if a in y else x[a] for a in x), *(y[a] for a in y if a not in x)]) if x.keys() & y.keys() else None
 
     def note(self, var, low, w, later): self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
 
@@ -471,12 +504,16 @@ class Runner:
             if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
             if low < s.width: self.note(var, *((low, min(w, s.width - low)) if known else (0, s.width)), later)
             (st.later if later else st.now)[var] = new
+            if not later: st.bound |= {var}
         elif t == "ARRAYSEL":
             var, address = self.array(n, st); s = self.shape(var); v = g.value(address)
             if v is not None and v >= s.words(): return
             fixed = at is None or g.value(at) is not None; start = g.value(at) if fixed and at is not None else 0; size = min(w, s.width - start) if fixed and at is not None else s.width   # the bits of the element
-            if size > 0: self.lanes.setdefault(var, set()).add((start, size)); self.note(var, *((v * s.width + start, size) if v is not None else (0, s.width * s.words())), later)
+            if size > 0:
+                self.lanes.setdefault(var, set()).add((start, size)); split = v is None and size < s.width and self.logic and s.words() <= MAX_LANES
+                for k in range(s.words()) if split else (v,): self.note(var, *((k * s.width + start, size) if k is not None else (0, s.width * s.words())), later)   # for a latch or a wire the other bits of each element may belong to other processes
             log = st.array_later if later else st.array_now
+            if not later: st.bound |= {var}
             if later and getattr(self, "loops", None): self.unordered.add(var)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written
                 self.partial.add(var)
@@ -488,7 +525,7 @@ class Runner:
 
     def furthest(self, at):
         """the highest position that a part of a variable may start from"""
-        return 0 if at is None else (1 << min(self.g.width(at), 40)) - 1 if self.g.value(at) is None else self.g.value(at)
+        return 0 if at is None else self.g.highest(at)
 
 
 class Local:

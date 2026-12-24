@@ -1,0 +1,13 @@
+diff --git a/lab/rtl-fpga/traduttore-radice/front/bench.py b/lab/rtl-fpga/traduttore-radice/front/bench.py
+index dc8930a1..2ad6cd65 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/bench.py
++++ b/lab/rtl-fpga/traduttore-radice/front/bench.py
+@@ -377,7 +377,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
+     def given(k):
+         d = {}
+         for n in still: d[n] = ref.now[n]
+-        for n, w in data: d[n] = chosen_value(r, w, ref.aims.get(n)) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
++        for n, w in data: d[n] = ref.now[n] if n not in resets and k % 3 and r.random() < .7 else chosen_value(r, w, ref.aims.get(n)) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
+         return d
+ 
+     def outputs(x):

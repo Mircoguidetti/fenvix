@@ -179,9 +179,10 @@ class Moment:
         jobs = [(p, f, memo, seen, v) for p, f, facts, seen in fired for memo in (dict(facts),) for v in p.runner.writes if not kind or kind in p.runner.kinds[v]]
         for p, f, memo, seen, v in sorted(jobs, key=lambda j: order.get(j[4], {}).get(id(j[0]), -1)):
             if v in net.memories: logs[v] = self.joined(logs.get(v, ()), seen.memory_writes(p, v, f, logs.get(v, ())), len(self.logs.get(v, ()))); continue
+            kept = set(), {}
             for k in net.elements(p, v):
                 x, old = seen.resolve(net.next_value(p, v, k)), values.get((v, k)); old = self.stored(v, k) if old is None else old
-                if v in net.shared: x = self.keep(x, values)
+                if v in net.shared: x = self.keep(x, values, kept)
                 if memo: x = g.replace(x, memo)
                 when = forced.get((v, k)) if (v, k) in values else (g.const(0, 1), x)
                 forced[v, k] = (g.either(when[0], f), x) if when and when[1] == x and g.value(x) is not None else None
@@ -197,10 +198,10 @@ class Moment:
             else: log.append(x)
         return tuple(log)
 
-    def keep(self, node, values):
-        """bits that this process leaves alone are worth what the processes before it have left"""
-        g, memo = self.g, {}
-        for i in g.support(node):
+    def keep(self, node, values, known):
+        """bits that this process leaves alone are worth what the processes before it have left. known: what has been found already for the same `values`; the elements of a table share most of it"""
+        g = self.g; seen, memo = known
+        for i in g.support(node, seen):
             op, w, _, numbers = g.nodes[i]
             if op == "keep": memo[i] = self.words(numbers[0], numbers[1], w, lambda k: self.stored(numbers[0], k) if (numbers[0], k) not in values else values[numbers[0], k])   # noqa: B023
         return g.replace(node, memo) if memo else node

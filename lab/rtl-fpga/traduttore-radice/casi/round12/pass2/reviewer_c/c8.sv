@@ -1,0 +1,1 @@
+module c8(input clk, input en, input [3:0] a, input [1:0] c, output reg [3:0] y, output [3:0] z);  assign z=a; reg [3:0] mm[0:3]; reg [3:0] v; always @* begin v = mm[c]; end always @* mm[c][c] = a[0];  always @* if (en) y = a; endmodule

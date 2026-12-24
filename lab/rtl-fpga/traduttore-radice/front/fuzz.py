@@ -26,6 +26,7 @@ import gen_order  # noqa: E402
 import gen_parameters  # noqa: E402
 import gen_rare  # noqa: E402
 import gen_structure  # noqa: E402
+import gen_twice  # noqa: E402
 import gen_zero  # noqa: E402
 import genera1  # noqa: E402
 import genera2  # noqa: E402
@@ -43,9 +44,11 @@ GENERATORS = {
     "chain": lambda n, r: gen_chain.module(n, r, piece),
 }
 TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["rare"] = lambda n, r: gen_rare.module(n, r, 6); GENERATORS["init"] = gen_init.module; GENERATORS["zero"] = gen_zero.module
+GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused
 GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
-REVIEWERS = {"gcase": "module", "gev": "module", "gjump": "module", "glat": "module", "gmix": "module", "g_beh": "make", "g_ev": "make", "g_mem": "make", "g_quiet": "make", "g_smp": "make", "g_sys": "make"}   # written by the reviewers of round 12, and kept as they were
+REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart"), "module"),
+             **dict.fromkeys(("g_beh", "g_ev", "g_mem", "g_quiet", "g_smp", "g_sys", "n_arr", "n_arr2", "n_clk", "n_cpu", "n_half", "n_init", "n_tab", "n_wide"), "make")}   # written by the reviewers of round 12, and kept as they were
 
 
 def reviewer(kind):

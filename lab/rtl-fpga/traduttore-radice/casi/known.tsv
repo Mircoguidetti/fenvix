@@ -3800,3 +3800,104 @@ round12/run6/h1.sv	h1	-	clk=4		two answers
 round12/run6/h2.sv	h2	-	clk=4		two answers
 round12/run6/l5.sv	l5	-	clk=2		same
 round12/run6/latch_and_closer_in_a_vector.sv	case_20204937	-	clk=2,clk2=6@1		two answers
+round12/pass2/reviewer_a/A1_real_non_usato.sv	gate				same
+round12/pass2/reviewer_a/A1b_tempo.sv	gate				same
+round12/pass2/reviewer_a/A1c_funzione_condivisa.sv	A1c_funzione_condivisa				partial
+round12/pass2/reviewer_a/A2_struct_riservato.sv	A2_struct_riservato				two answers
+round12/pass2/reviewer_a/A2b_maschera.sv	A2b_maschera				two answers
+round12/pass2/reviewer_a/A2c_minimo.sv	A2c_minimo				two answers
+round12/pass2/reviewer_a/A2d_valid_latch.sv	A2d_valid_latch				two answers
+round12/pass2/reviewer_a/A2e_latch_a_meta.sv	A2e_latch_a_meta				two answers
+round12/pass2/reviewer_a/A2f_bit_da_un_assign.sv	A2f_bit_da_un_assign				two answers
+round12/pass2/reviewer_a/A2g_solo_O0.sv	A2g_solo_O0				same
+round12/pass2/reviewer_a/A2h_latch.sv	A2h_latch				two answers
+round12/pass2/reviewer_a/B_macro.sv	B_macro				same
+round12/pass2/reviewer_a/C1_ramo_che_legge.sv	C1_ramo_che_legge				stop
+round12/pass2/reviewer_a/C1b_case_alu.sv	C1b_case_alu				stop
+round12/pass2/reviewer_a/C1c_due_uscite.sv	C1c_due_uscite				stop
+round12/pass2/reviewer_a/C1d.sv	C1d				stop
+round12/pass2/reviewer_a/C1e_array.sv	C1e_array				stop
+round12/pass2/reviewer_a/C1f_mezzo_vettore.sv	C1f_mezzo_vettore				stop
+round12/pass2/reviewer_a/C1g_macchina_a_stati.sv	C1g_macchina_a_stati				stop
+round12/pass2/reviewer_a/M1_s2.sv	M1_s2				two answers
+round12/pass2/reviewer_a/M1_s3.sv	M1_s3				two answers
+round12/pass2/reviewer_a/M1_s4.sv	M1_s4				two answers
+round12/pass2/reviewer_a/M_falsa_a5.sv	M_falsa_a5				same
+round12/pass2/reviewer_a/M_falsa_a8.sv	M_falsa_a8				same
+round12/pass2/reviewer_a/M_falsa_c1.sv	M_falsa_c1				same
+round12/pass2/reviewer_a/M_falsa_c4.sv	M_falsa_c4				same
+round12/pass2/reviewer_a/M_falsa_c5.sv	M_falsa_c5				same
+round12/pass2/reviewer_a/M_funzione_senza_valore.sv	M_funzione_senza_valore				two answers
+round12/pass2/reviewer_a/M_nota_indice.sv	M_nota_indice				same
+round12/pass2/reviewer_a/M_stati_a_caso_spenti.sv	M_stati_a_caso_spenti				same
+round12/pass2/reviewer_a/M_struct.sv	M_struct				stop
+round12/pass2/reviewer_b/A1_pending_vector_1024.sv	vb	-	clk=2		same
+round12/pass2/reviewer_b/A1_pending_vector_512.sv	vb	-	clk=2		same
+round12/pass2/reviewer_b/A1b_age_matrix_32.sv	mx32	-	clk=2		same
+round12/pass2/reviewer_b/A1c_issue_queue_64.sv	iq64	-	clk=2		same
+round12/pass2/reviewer_b/A1d_interrupt_controller_512.sv	plic512	-	clk=2		same
+round12/pass2/reviewer_b/B1_latch_ram_bytes.sv	latram	-	clk=2		same
+round12/pass2/reviewer_b/B2_for_with_limit.sv	forvar	-	clk=2		same
+round12/pass2/reviewer_b/B2b_repeat.sv	repeatx	-	clk=2		same
+round12/pass2/reviewer_b/M1_table_if_else.sv	M1	-	clk=2		same
+round12/pass2/reviewer_b/M1b_table_reversed.sv	M1b	-	clk=2		same
+round12/pass2/reviewer_b/M1c_table_changed.sv	M1c				same
+round12/pass2/reviewer_b/M2a_list_constant_branch.sv	M2a	-	clk=2		same
+round12/pass2/reviewer_b/M2b_list_constant_and_signal.sv	M2b	-	clk=2		same
+round12/pass2/reviewer_b/M2c_list_in_macro.sv	M2c	-	clk=2		same
+round12/pass2/reviewer_b/M3a_memory_under_reset.sv	M3a	-	clk=2		same
+round12/pass2/reviewer_b/M3b_byte_index.sv	M3b	-	clk=2		same
+round12/pass2/reviewer_b/M3c_packed_index.sv	M3c	-	clk=2		same
+round12/pass2/reviewer_b/M3d_false_note_hides.sv	M3d	-	clk=2		same
+round12/pass2/reviewer_b/M3e_same_without_index.sv	M3e	-	clk=2		same
+round12/pass2/reviewer_b/M4a_struct_one_field_assign.sv	M4a	-	clk=2		stop
+round12/pass2/reviewer_b/M4b_pipeline_array.sv	M4b	-	clk=2		stop
+round12/pass2/reviewer_b/M4c_status_register.sv	M4c	-	clk=2		stop
+round12/pass2/reviewer_b/M4d_pipeline_vector.sv	M4d	-	clk=2		stop
+round12/pass2/reviewer_c/a1.sv	a1				same
+round12/pass2/reviewer_c/a2.sv	a2				same
+round12/pass2/reviewer_c/a3.sv	a3				stop
+round12/pass2/reviewer_c/a4.sv	a4				same
+round12/pass2/reviewer_c/a5.sv	a5				same
+round12/pass2/reviewer_c/c1.sv	c1				same
+round12/pass2/reviewer_c/c1n.sv	c1n				same
+round12/pass2/reviewer_c/c2.sv	c2				same
+round12/pass2/reviewer_c/c2n.sv	c2n				same
+round12/pass2/reviewer_c/c4.sv	c4				same
+round12/pass2/reviewer_c/c4n.sv	c4n				same
+round12/pass2/reviewer_c/c6.sv	c6				partial
+round12/pass2/reviewer_c/c6n.sv	c6n				partial
+round12/pass2/reviewer_c/c7.sv	c7				same
+round12/pass2/reviewer_c/c7n.sv	c7n				same
+round12/pass2/reviewer_c/c8.sv	c8				same
+round12/pass2/reviewer_c/c8n.sv	c8n				same
+round12/pass2/reviewer_c/cnt.sv	cnt				same
+round12/pass2/reviewer_c/cnti.sv	cnti				same
+round12/pass2/reviewer_c/cntj.sv	cntj				same
+round12/pass2/reviewer_c/cntk.sv	cntk				same
+round12/pass2/reviewer_c/e1.sv	e1				same
+round12/pass2/reviewer_c/e2.sv	e2				same
+round12/pass2/reviewer_c/e3.sv	e3				same
+round12/pass2/reviewer_c/e4.sv	e4				same
+round12/pass2/reviewer_c/gate.sv	gate				same
+round12/pass2/reviewer_c/gaten.sv	gaten				same
+round12/pass2/reviewer_c/h1.sv	h1				same
+round12/pass2/reviewer_c/h2.sv	h2				same
+round12/pass2/reviewer_c/h3.sv	h3				same
+round12/pass2/reviewer_c/h4.sv	h4				two answers
+round12/pass2/reviewer_c/h5.sv	h5				same
+round12/pass2/reviewer_c/h6.sv	h6				same
+round12/pass2/reviewer_c/mac.sv	mac				same
+round12/pass2/reviewer_c/n1.sv	n1				same
+round12/pass2/reviewer_c/n2.sv	n2				same
+round12/pass2/reviewer_c/n3.sv	n3				same
+round12/pass2/reviewer_c/n4.sv	n4				two answers
+round12/pass2/reviewer_c/n5.sv	n5				same
+round12/pass2/reviewer_c/n6.sv	n6				same
+round12/pass2/reviewer_c/tw10.sv	bp				same
+round12/reviewer_b/a1b_two_writers.sv	bp	-	clk=2		same
+round12/run7/32101674.sv	case_32101674	-	clk=2		two answers
+round12/run7/32100076.sv	case_32100076	-	clk=2		two answers
+round12/run7/32002077.sv	case_32002077	-	clk=2		stop
+round12/run7/32005885.sv	case_32005885	-	clk=2		stop
+round12/run7/32104305.sv	case_32104305	-	clk=2		two answers

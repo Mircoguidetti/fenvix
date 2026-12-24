@@ -1,0 +1,11 @@
+CASE 32100384 gjump | unwarned: DIFFERENZA tick 0: output o: ours 0xff, Verilator 0x8b (442 in all) | 0.9s
+CASE 32103440 gjump | unwarned: DIFFERENZA tick 0: output o: ours 0xeff, Verilator 0x0 (223 in all) | 1.1s
+CASE 32000225 glat | unwarned: DIFFERENZA tick 10: register case_32000225.m1[3]: ours 0x0, Verilator 0x1 / DIFFERENZA tick 34: output o: ours 0x0, Verilator 0x4 / DIFFERENZA tick 34: register case_32000225.m7[0]: ours 0x0, Verilator 0x1 / DIFFERENZA tick 93: register case_32000225.q6: ours 0x0, Verilator 0x1 (196 in all) | 1.1s
+CASE 32104305 gjump | unwarned: DIFFERENZA tick 0: output o: ours 0xf, Verilator 0x0 (300 in all) | 0.9s
+CASE chimera/database/30542_infra-cores_platform_xilinx_artix7_afc_v3_ddr_core_ddr_core_user_design_rtl_ecc_mig_7series_v4_2_ecc_merge_enc.v mig_7series_v4_2_ecc_merge_enc | broken: Stop('mig_7series_v4_2_ecc_merge_enc.k: bits 0 to 31 are driven by 8 processes') cuts:391 < look:121 < sources:109 | 8615128d0c63 | 15.5s
+CASE 32003434 glat | unwarned: DIFFERENZA tick 1: register case_32003434.m3[0]: ours 0x1, Verilator 0x0 / DIFFERENZA tick 3: output o: ours 0xd, Verilator 0xc (160 in all) | 1.1s
+CASE 32101674 gjump | unwarned: DIFFERENZA tick 0: output o: ours 0x30, Verilator 0x31 (73 in all) | 1.0s
+CASE 32000588 glat | unwarned: DIFFERENZA tick 0: output o: ours 0x20d, Verilator 0xf0d (300 in all) | 1.7s
+CASE 32100076 gjump | unwarned: DIFFERENZA tick 0: output o: ours 0x10, Verilator 0xff (300 in all) | 1.2s
+CASE 32002077 glat | unwarned: DIFFERENZA tick 2: output o: ours 0xf, Verilator 0x0 (184 in all) | 1.4s
+CASE 32005885 glat | unwarned: DIFFERENZA tick 0: output o: ours 0x1, Verilator 0x0 (151 in all) | 1.3s

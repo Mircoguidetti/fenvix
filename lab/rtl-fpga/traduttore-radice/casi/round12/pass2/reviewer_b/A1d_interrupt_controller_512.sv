@@ -1,0 +1,2 @@
+//clk plic512 clk=2
+module plic512 #(parameter N=512)(input clk, rst_n, input [N-1:0] irq, input claim, done, input [9:0] id, output logic [9:0] top, output logic eip); logic [N-1:0] ip, ia; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin ip <= 0; ia <= 0; end else for (int i=0;i<N;i++) begin if (irq[i] && !ia[i]) ip[i] <= 1; if (claim && top == i) begin ip[i] <= 0; ia[i] <= 1; end if (done && id == i) ia[i] <= 0; end always_comb begin top = 0; for (int i=N-1;i>0;i--) if (ip[i]) top = i; end assign eip = |ip; endmodule

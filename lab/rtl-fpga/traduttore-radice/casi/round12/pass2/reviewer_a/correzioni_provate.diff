@@ -1,0 +1,39 @@
+diff --git a/lab/rtl-fpga/traduttore-radice/front/netlist.py b/lab/rtl-fpga/traduttore-radice/front/netlist.py
+index 4231d570..dee40594 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/netlist.py
++++ b/lab/rtl-fpga/traduttore-radice/front/netlist.py
+@@ -134,6 +134,8 @@ class Netlist:
+         if wide: out.append((f"registers of more than 64 bits written in pieces that depend on themselves, where Verilator is wrong with some options: {first(self.names[v] for v in wide)}", wide))
+         never = [p for p in self.comb if p.runner and p.runner.reads and p.node.get("keyword") == "always" for names in (listed(self.tree, p.node),) if names and not names & {self.names[v].split(".")[-1] for v in p.runner.reads}]
+         if never: out.append((f"a process with a list of signals that never change: Verilator takes it for plain logic, the standard and Verilator with -O0 do not: {first({place(p.node) for p in never})}", written(never)))
++        bare = {v: p for p in self.comb if p.runner for v in p.runner.halfway & self.by_variable.keys() if not self.shape(v).dims and any(q is None for _, _, q in self.cuts(v, 0, self.shape(v).width))}
++        if bare: out.append((f"a vector with bits that nobody writes, read and then written again in the same process: the pass `dfg` of Verilator 5.054 may read it after: {first(self.names[v] for v in bare)}", written(bare.values())))
+         texts = {}
+         for p in everybody:
+             for x in p.runner.odd | (p.runner.jumped if not p.senses else set()): texts.setdefault(x, []).append(p)
+@@ -180,9 +182,13 @@ class Netlist:
+         """the latches that share a vector with something that closes them. For Verilator a vector is one variable: it looks like a loop of logic, that goes around twice"""
+         g, out = self.g, set()
+         for x in self.by_variable if self.read_latches else ():
+-            s = self.shape(x)
+-            if s.width * s.words() < 2 or s.dims or len(self.drivers(x)) > 1 and x in self.latches: continue
+-            node = self.free.resolve(g.make("ref", s.width, (), (x, 0))); parts = [g.support(i) for i in (g.nodes[node][2] if g.nodes[node][0] == "concat" else ())]
++            try:
++                s = self.shape(x)
++                if s.width * s.words() < 2 or s.dims or len(self.drivers(x)) > 1 and x in self.latches: continue
++            except (Stop, Loop): continue
++            try: node = self.free.resolve(g.make("ref", s.width, (), (x, 0)))
++            except (Stop, Loop): continue
++            parts = [g.support(i) for i in (g.nodes[node][2] if g.nodes[node][0] == "concat" else ())]
+             for v in {g.nodes[i][3][0] for p in parts for i in p if g.nodes[i][0] == "state"} & self.read_latches - out:
+                 mine = [k for k, p in enumerate(parts) if any(g.nodes[i][0] == "state" and g.nodes[i][3][0] == v for i in p)]; closers = {i for i in self.closers(v) if g.nodes[i][0] != "clock"}
+                 if any(p & closers for k, p in enumerate(parts) if mine != [k]): out.add(v)
+@@ -441,7 +447,7 @@ class Netlist:
+     def check_again(self, p):
+         """a process that reads one of its latches, or a variable that only some paths have written, and then writes it again gives other values when it runs twice with the same
+         inputs, and how many times Verilator runs it depends on its options"""
+-        g, end = self.g, p.end; held = {v for v in (*end.now, *end.array_now) if v in self.latches or v in p.runner.halfway}; small = lambda v: self.shape(v).words() * self.shape(v).width <= MAX_ARRAY_BITS   # noqa: E731
++        g, end = self.g, p.end; held = {v for v in (*end.now, *end.array_now) if v in self.latches or v in p.runner.halfway or v in p.runner.reads}; small = lambda v: self.shape(v).words() * self.shape(v).width <= MAX_ARRAY_BITS   # noqa: E731
+ 
+         def again(i):
+             """a leaf of a variable in `held`, as the second time finds it; None if it is not known"""

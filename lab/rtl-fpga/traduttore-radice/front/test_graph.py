@@ -40,13 +40,14 @@ class Pair:
         x = self.apply("concat", max(used, wide), parts); return x if used <= wide else self.part(x, wide)
 
     def step(self):
-        r, g = self.r, self.g; w = r.choice(WIDTHS); k = r.randrange(9)
+        r, g = self.r, self.g; w = r.choice(WIDTHS); k = r.randrange(10)
         if k == 0: return self.apply(r.choice(("and", "or", "xor", "add", "sub")), w, [self.pick(w), self.pick(w)])
         if k == 1: return self.apply(r.choice(("and", "or")), 1, [self.pick(1), self.pick(1)])
         if k == 2: return self.apply(r.choice(("eq", "ne")), 1, [self.pick(w), self.pick(w)])
-        if k == 3: return self.apply("mux", w, [self.pick(1), self.pick(w), self.pick(w)])
+        if k == 3: c, x, y = self.pick(1), self.pick(w), self.pick(w); return g.make("mux", w, (c[0], x[0], y[0])), g.mux(c[1], x[1], y[1])
         if k == 4: a, b = self.pick(w), self.pick(r.choice((1, 2, 5, 16))); return self.apply("concat", w + g.width(b[0]), [a, b])
         if k == 5: return self.apply(r.choice(("shl", "shru")), w, [self.pick(w), self.position(w)])
+        if k == 9: return self.apply(r.choice(("ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge")), 1, [self.pick(w), self.pick(w)]) if r.random() < 0.6 else self.apply(r.choice(("mul", "divu", "modu")), w, [self.pick(w), self.pick(w)])
         if k == 6: a = self.pick(w); return self.apply("xor", w, [a, (g.const(graph.ones(w), w),) * 2])
         old, low = self.pick(w), self.position(w); n = r.randint(1, w)
         if k == 7: return self.part(self.apply("shru", w, [old, low]), n)
@@ -64,6 +65,7 @@ def main(a):
             memo, values = {}, {}
             def leaf(i): return values.setdefault(i, r.choice((r.getrandbits(g.width(i)), r.getrandbits(g.width(i)), 0, graph.ones(g.width(i)))))   # noqa: B023, E306
             bad = [x for x in p.pool if g.compute(x[0], memo, leaf) != g.compute(x[1], memo, leaf)]
+            bad = bad or [x for x in p.pool if g.compute(x[1], memo, leaf) != g.compute(g.decided(x[1]), memo, leaf) or any(g.compute(i, memo, leaf) > g.highest(i) for i in x)]
             if bad: wrong += 1; print("WRONG seed", s, *(g.nodes[i] for i in bad[0])); break
         steps += len(p.pool)
     print(f"COUNT graph | {count} graphs, {steps} expressions, wrong: {wrong}"); return 1 if wrong else 0

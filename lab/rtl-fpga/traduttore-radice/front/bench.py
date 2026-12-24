@@ -156,7 +156,8 @@ class Reference:
         helper = lambda v: net.names[v].split(".")[-1].startswith("__V") and v not in {x for x, _ in net.state_ids}   # noqa: E731   a variable that Verilator adds to swap two values, and that nobody reads later
         self.missing = sorted(net.names[v] for v in {*net.registers, *(net.latches & kept)} if v not in self.state and (public(v) or v in net.latches) and not helper(v))   # registers of the source that nobody compares
         self.unkept = sorted((v for v in {*net.latches, *kept} if v not in self.state and where[v]), key=lambda v: net.names[v])   # read but not compared: latches that the translation does not need as registers, and registers that Verilator has added
-        self.hidden = any(where[v] is None for v in net.latches & kept)   # a value that stays from the time before and that cannot be read: after a state chosen at random nobody knows it
+        moves = {v for v, ps in net.owners.items() if any(not x.clocks for p in ps for x in p.senses)}   # registers that may change as soon as the state is another one
+        self.hidden = any(where[v] is None for v in (net.latches | moves) & kept)   # a value that stays from the time before and that cannot be read: after a state chosen at random nobody knows it
         self.ins, self.outs, self.layout, self.latches = (Layout(x) for x in ([s for _, s in self.inputs], [s for _, s in self.outputs], [net.shape(v) for v in self.state], [net.shape(v) for v in self.unkept]))
         members_of = {n: where[v] for v, n in [*net.inputs.items(), *net.outputs.items()]}
         if None in members_of.values(): raise NoReference("a port is not in the C++ of Verilator")
@@ -175,6 +176,10 @@ class Reference:
         self.ones, self.zeros, self.widths, self.cleaned = {}, {}, {**{x: s.width for n, s in self.outputs for x in ports(n, s)}, **self.registers}, 0
 
     def note(self, n, v): self.ones[n] = self.ones.get(n, 0) | v; self.zeros[n] = self.zeros.get(n, 0) | ~v
+
+    def shows(self, other):
+        """True if this model can be put in all the states of `other`, another model of the same circuit: only then nothing different here says something about a difference there"""
+        return not self.hidden and set(other.state) <= set(self.state)
 
     def moved(self):
         """how many bits of outputs and registers have been both 0 and 1 while they were compared, on how many (memories are not counted)"""
@@ -377,7 +382,9 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     def given(k):
         d = {}
         for n in still: d[n] = ref.now[n]
-        for n, w in data: d[n] = chosen_value(r, w, ref.aims.get(n)) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
+        for n, w in data:
+            if n in resets: d[n] = ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
+            else: d[n] = ref.now[n] if k % 3 and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n))   # two ticks out of three most inputs stay as they are: what is wrong because of one that has changed alone is seen only there
         return d
 
     def outputs(x):

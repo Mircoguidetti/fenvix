@@ -2,7 +2,7 @@
 
   python3 -I mutants.py COUNT SEED [PART/PARTS] [JOBS]                       circuits from fuzz.py, MISTAKES mistakes in each one
   python3 -I mutants.py COUNT SEED PART/PARTS JOBS FILE.v[,OTHER.v] TOP      COUNT mistakes in one circuit
-Prints every mistake that was not seen, and in how many of STATES random states it changes something (0: the result is the same circuit, there was nothing to
+Prints every mistake that the judge has seen but has excused ("two answers"), then every one that was not seen, and in how many of STATES random states it changes something (0: the result is the same circuit, there was nothing to
 see), then the totals for each kind. A mistake that was not seen is tried again for LONG ticks: "rare" if it is seen then. Those that are still not seen are mostly
 values that nothing reads (the states here are chosen at random also for the registers that the translation adds, and many of them never come up)."""
 import collections
@@ -97,6 +97,7 @@ def main(a):
             if not text: continue   # not translated
             kind, _, changed = kind.partition(": "); changed = int(changed)
             if outcome == "different": seen[kind] += 1
+            elif outcome in ("two answers", "unwarned"): missed[kind] += 1; print("EXCUSED", s, k, kind, "| seen, but taken for a choice of Verilator:", text[:300], flush=True)
             elif more: rare[kind] += 1; print("RARE", s, k, kind, "| only with more ticks; it changes something in", changed, "random states of", STATES, flush=True)
             elif changed: missed[kind] += 1; print("NOT SEEN", s, k, kind, "| it changes something in", changed, "random states of", STATES, flush=True)
             else: nothing[kind] += 1

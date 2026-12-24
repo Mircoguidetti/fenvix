@@ -22,7 +22,7 @@ def words(w): return (w + 15) // 16   # registers of the engine
 
 class Graph:
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts = {}, [], {}, 0, {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops = {}, [], {}, 0, {}, {}
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -62,6 +62,13 @@ class Graph:
         elif op in ("eq", "ne"):
             if a == args[1]: return self.const(op == "eq", 1)
             if self.width(a) == 1 and v is not None: return a if v == (op == "eq") else self.invert(a)
+        elif op in ("ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge"):
+            low, high = [x or 0 for x in values], [self.highest(x) for x in args]   # each one is between its two numbers
+            if op[0] == "u" or max(high) < 1 << self.width(a) - 1:
+                if op[1] == "g": low, high = low[::-1], high[::-1]   # a > b is b < a
+                if op[2:] == "t": result = 1 if high[0] < low[1] else 0 if low[0] >= high[1] else None
+                else: result = 1 if high[0] <= low[1] else 0 if low[0] > high[1] else None
+                if result is not None: return self.const(result, 1)
         elif op in ("shl", "shru", "shrs"):
             if v is not None:
                 n, wa = min(v, w), w
@@ -143,7 +150,11 @@ class Graph:
     def inner(self, op, args, low, w):
         """some bits of an operation that works bit by bit, as the same operation on fewer bits; None if that needs more than one new node"""
         before = len(self.nodes); r = self.op(op, w, [*args[:op == "mux"], *(self.extract(x, low, w) for x in args[op == "mux":])])
-        return r if sum(n[0] != "const" for n in self.nodes[before:]) <= 1 else None
+        new = 0
+        for k in range(len(self.nodes) - 1, before - 1, -1):   # it stops at the second one: they may be many
+            new += self.nodes[k][0] != "const"
+            if new > 1: return None
+        return r
 
     def places(self, amount, wide):
         """for a position made at run time in a node of `wide` bits: (its bits that may change, node that is 1 if it is past the end, [position for each value of
@@ -282,9 +293,81 @@ class Graph:
                 if self.compute(node, given, None): self.nevers[node] = False; break
         return self.nevers[node]
 
+    def decided(self, node, budget=20000):
+        """the node without the choices that the ones around them have already made: c ? x : (c ? y : z) is c ? x : z. As it is if that takes too many steps"""
+        memo, left = {}, [budget]
+
+        def learn(facts, i, bit):
+            facts, stack = dict(facts), [(i, bit)]
+            while stack:
+                i, bit = stack.pop(); facts[i] = bit; op, _, args, _ = self.nodes[i]
+                if op == ("and" if bit else "or"): stack += [(a, bit) for a in args]
+                elif op == "xor" and self.value(args[1]) == 1: stack.append((args[0], 1 - bit))
+            return facts
+
+        def go(i, facts):
+            op, w, args, numbers = self.nodes[i]
+            if w == 1 and i in facts: return self.const(facts[i], 1)
+            if not args: return i
+            key = i, frozenset(facts.items())
+            if key in memo: return memo[key]
+            left[0] -= 1
+            if left[0] < 0: raise OverflowError
+            if op == "mux":
+                c = go(args[0], facts); v = self.value(c)
+                r = go(args[1 if v else 2], facts) if v is not None else self.mux(c, go(args[1], learn(facts, args[0], 1)), go(args[2], learn(facts, args[0], 0)))
+            else:
+                new = [go(a, facts) for a in args]; r = i if new == list(args) else (self.make if op in ("memr", "aref", "sampled") else self.op)(op, w, new, numbers)
+            memo[key] = r; return r
+        try: return go(node, {})
+        except (OverflowError, RecursionError): return node
+
+    def highest(self, node):
+        """a number that the node never goes past"""
+        stack, top = [node], self.tops
+        while stack:
+            i = stack[-1]; op, w, args, numbers = self.nodes[i]; most = ones(w)
+            if i in top: stack.pop(); continue
+            missing = [a for a in args if a not in top] if op in ("concat", "mux", "and", "or", "xor", "add", "mul", "extract", "divu", "modu") else []
+            if missing: stack += missing; continue
+            h = [top.get(a, 0) for a in args]; r = most
+            if op == "const": r = numbers[0]
+            elif op == "concat":
+                r = 0
+                for a, x in zip(args, h): r = r << self.width(a) | x
+            elif op == "mux": r = max(h[1:])
+            elif op == "and": r = min(h)
+            elif op in ("or", "xor"): r = ones(max(h).bit_length())
+            elif op == "add": r = sum(h)
+            elif op == "mul": r = h[0] * h[1]
+            elif op == "extract": r = h[0] >> numbers[0]
+            elif op == "divu": r = h[0] // max(self.value(args[1]) or 1, 1)
+            elif op == "modu" and self.value(args[1]): r = min(h[0], self.value(args[1]) - 1)
+            top[i] = r if r <= most else most; stack.pop()
+        return top[node]
+
     def either(self, a, b): return self.op("or", 1, [a, b])
 
-    def mux(self, c, a, b): return self.op("mux", self.width(a), [c, a, b])
+    def mux(self, c, a, b):
+        """a if c, otherwise b. When they are made of pieces, those that are the same on both sides stay out of the choice: a vector whose bits are set one by one, each on its own condition, would
+        otherwise be chosen whole at every step, and looking inside all those choices takes a time that grows with the cube of its bits"""
+        if a != b and "concat" in (self.nodes[a][0], self.nodes[b][0]) and self.value(c) is None:
+            out, same = [], False
+            for x, y in self.aligned(a, b):
+                if x == y: same = True; out.append([x])
+                elif out and len(out[-1]) == 2: out[-1][0].append(x); out[-1][1].append(y)
+                else: out.append(([x], [y]))
+            if same: return self.concat([x[0] if len(x) == 1 else self.op("mux", sum(map(self.width, x[0])), [c, self.concat(x[0]), self.concat(x[1])]) for x in out])
+        return self.op("mux", self.width(a), [c, a, b])
+
+    def aligned(self, a, b):
+        """[(piece of a, piece of b)] of the same width, from the highest bits, cut where either of the two is cut"""
+        left, right = ([*self.nodes[x][2][::-1]] if self.nodes[x][0] == "concat" else [x] for x in (a, b)); out = []; i, j, x, y = 0, 0, None, None   # i, j: bits still to be taken of x and y
+        while left or right or i:
+            if not i: x = left.pop(); i = self.width(x)
+            if not j: y = right.pop(); j = self.width(y)
+            n = min(i, j); i -= n; j -= n; out.append((self.extract(x, i, n), self.extract(y, j, n)))
+        return out
 
     def insert(self, old, new, low):
         """old with the bits of new from low up; low is a number"""

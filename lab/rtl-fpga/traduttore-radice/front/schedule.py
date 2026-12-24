@@ -7,7 +7,7 @@ import json
 import os
 import re
 
-from tree import Stop, children
+from tree import Stop, children, walk
 
 DELAYED = r"(^|\.)__V[dD]ly"   # names that Verilator makes for the values of <= that have not arrived yet
 TEMPORARY = r"(^|\.)__V"
@@ -123,8 +123,3 @@ class Schedule:
                 now = shown(k, x) if whole(k, x) else None; out[x] = now if out.get(x, now) == now else None
             elif passes(x) and any(j < k for j in near(x, k)): raise Stop(f"{x}: worked out before the process that reads it, in a circuit where the order of the processes counts")
         return out
-
-
-def walk(n):
-    stack = [n]
-    while stack: x = stack.pop(); yield x; stack.extend(children(x))

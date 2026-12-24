@@ -84,8 +84,8 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
     def compare(ref, watch=True, runs=runs, late=(), follow=False):
-        """the differences, and how many of them have no value of their own in the C++ of Verilator"""
-        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and not ref.hidden, lowered, junk, late, follow)]
+        """the differences, and how many of them have no value of their own in the C++ of Verilator. At the end of each one: True if it comes from states chosen at random"""
+        def go(junk): return [(*x, scatter and not ref.hidden) for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and not ref.hidden, lowered, junk, late, follow)]
         found = go(None)
         if found and not spoil: found = go(translation(True, watch))
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
@@ -95,21 +95,24 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         other = tempfile.mkdtemp(prefix="front_")
         try:
             tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); second.state = []
-            return [x for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined else None) if x[1] == "output"]
+            return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined else None) if x[1] == "output"]
         finally: shutil.rmtree(other, ignore_errors=True)
     found, undefined = compare(ref); again = found
-    if spoil: return "different" if found else "same", f"{mistake}|{found[:1]}"
+    if spoil and not found: return "same", f"{mistake}|"
+    found_alone = bool(found) and {x[2] for x in found} == {x[2] for x in found if not x[-1]}   # the same things are different also without states chosen at random
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then this circuit has no value of its own
         for options, public in ((["-O0"], True), ([], False)):
             other = tempfile.mkdtemp(prefix="front_")
             try:
                 tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE)
-                if not {re.sub(r"\[\d+\]$", "", n) for _, kind, n, _, _ in found if kind != "output"} & set(second.missing): again = compare(second)[0]   # only if it shows what was different
+                if second.shows(ref): again = compare(second)[0]
+                elif found_alone and not {re.sub(r"\[\d+\]$", "", n) for _, kind, n, *_ in found if kind != "output"} & set(second.missing): again = compare(second, runs=[x for x in runs if not x[1]])[0]   # it cannot follow the states chosen at random, but it shows all that is different without them
             except tree.NoReference: pass
             finally: shutil.rmtree(other, ignore_errors=True)
             if not again: break
         try:
-            if again and not undefined and outputs_only([], True) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
+            wrong = {x[2] for x in found if x[1] == "output"}   # it has nothing to say about a register that no output shows
+            if again and wrong and found_alone and not undefined and wrong <= {x[2] for x in outputs_only([], True)} and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
     if not found and (PLAIN or ref.cleaned): found = outputs_only([], None); again = []   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
@@ -117,11 +120,14 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
     if undefined: note += f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)"
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
+    if ref.hidden: note += "; no states chosen at random, because there is a latch that cannot be read"
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
     if found:
         lines = {}
-        for k, kind, n, ours, theirs in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
-        return "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
+        for k, kind, n, ours, theirs, _ in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
+        text = " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
+        if spoil: text = f"{mistake}|{text}"
+        return "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", text
     if undefined and not warned: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note += f", {moved * 100 // max(bits, 1)}% of the bits moved"
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"

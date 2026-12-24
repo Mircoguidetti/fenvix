@@ -1,0 +1,1 @@
+module c6n(input clk, input en, input [3:0] a, input [1:0] c, output reg [3:0] y, output [3:0] z);  assign z=a; logic [3:0] q; always @(posedge clk) q[0] <= a[0]; always @* q[3:1] = a[3:1];wire [3:0] u; assign u = q;  always @* y = a; endmodule

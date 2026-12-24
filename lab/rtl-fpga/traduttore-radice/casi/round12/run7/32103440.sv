@@ -1,0 +1,7 @@
+//C clk=2
+module case_32103440(input clk, input [3:0] a, b, c, output [11:0] o);
+ function automatic [3:0] f1(input [3:0] x, input [3:0] y); logic [3:0] t; t = ({4{(y < y)}} - 4'd15); f1 = ((y == 14) ? (x & 4'd15) : y); t = 4'd0; if (y[2]) begin if (x[1]) begin t[3] = (t == 9); t = t; if (y[2]) begin if (t[1]) return t; f1[3] = y[2]; end end t[2] = t[1]; begin : blk2 if ((^t)) begin t[3] = (f1 == 3); end if ((t < t)) begin if (!x[0]) begin t = (4'd0 | {4{(^f1)}}); t = (!y[1] ? y : (y ^ f1)); end end end end f1[0] = !f1[3]; endfunction
+ logic [3:0] q3; assign q3 = f1(4'd15, (c[2] ? a : 4'd15));
+ logic [3:0] q4, t5; always_comb begin q4 = q3; t5 = {4{(^b)}}; if (q4[2]) begin begin : blk6 q4[1] = t5[3]; end if (b[3]) begin t5 = b; begin : blk7 t5 = ((b < a) ? 4'd15 : {4{!b[2]}}); if ((c < q3)) begin t5 = ((b | q4) ^ b); q4[3] = !b[0]; end else begin q4[2] = (t5 < c); q4 = 4'd15; end end end else begin t5 = t5; end q4[0] = !b[1]; end else begin for (int i8 = 0; i8 < 3; i8++) begin if (!q3[2]) begin q4 = q3; continue; end end if (!t5[2]) begin begin : blk9 q4[3] = (^c); if ((b < t5)) begin q4 = 4'd6; disable blk9; end end end else begin q4[2] = q3[0]; begin : blk10 t5 = {4{c[0]}}; if ((q4 == 0)) begin q4 = q4; disable blk10; end if (!q4[1]) begin t5 = (4'd0 ^ q3); disable blk10; end end if ((^c)) begin q4 = (((^q4) ? c : q4) - (c + c)); end end for (int i11 = 0; i11 < 3; i11++) begin if ((b == 9)) begin q4 = (!t5[0] ? (4'd15 + b) : (b - q3)); continue; end begin : blk12  end end end end
+ assign o = {q3, q4, t5};
+endmodule

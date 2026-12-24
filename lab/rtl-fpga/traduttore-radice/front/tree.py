@@ -22,11 +22,11 @@ class NoReference(Exception):
     """Verilator itself does not accept the circuit"""
 
 
-def verilator(files, top, folder, defines=(), options=(), passes=("V3Active", "V3Sched"), public=True):
+def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", "V3Active", "V3Sched"), public=True):
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
     turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if there are none: many GB for a large circuit).
     public None: the options that somebody who only wants a fast model would give"""
-    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "3")] if passes else ["--dumpi-tree-json", "9"]
+    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "6" if p == "V3LinkWith" else "3")] if passes else ["--dumpi-tree-json", "9"]
     cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *(OPTIONS if public else OPTIONS[1:] if public is False else OPTIONS[1:-1]), *options, *dumps, "--top-module", top, "--prefix", "Vt",
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
@@ -40,22 +40,25 @@ def load(folder):
     found = glob.glob(os.path.join(folder, "Vt_*_active.tree.json"))
     if len(found) != 1: raise Stop("the tree of Verilator after the pass `active` is not there")
     with open(found[0]) as h: t = Tree(json.load(h))
-    t.folder = folder; t.sources = []
-    with open(os.path.join(folder, "Vt__verFiles.dat")) as h: read = [m.group(1) for l in h if (m := re.match(r'S\s.*"(.+)"\s*$', l))]
-    for f in read:
-        if os.path.isfile(f) and os.path.basename(f) not in ("verilator_bin", "verilator_bin_dbg", "verilated_std.sv", "verilated_std_waiver.vlt"):
-            with open(f, errors="replace") as h: t.sources.append(h.read().split("\n"))
+    t.folder = folder; t.forgotten = None
     return t
 
 
-def listed(t, n):
-    """the names in the list of signals that process n has in the source, `always @(a or b)`; none if it has no list. The tree does not have it any more when Verilator has made plain logic of the process"""
-    m = re.match(r"\w+,(\d+):(\d+)", n.get("loc", "")); line, column = (int(x) for x in m.groups()) if m else (0, 0)
-    for lines in t.sources:
-        if not 0 < line <= len(lines) or not lines[line - 1][column - 1:].startswith("always"): continue
-        text = re.sub(r"//[^\n]*|/\*.*?\*/", " ", "\n".join([lines[line - 1][column - 1:], *lines[line:line + 100]]), flags=re.S); m = re.match(r"always\s*@\s*(?:\(([^()*]*)\)|(\w+))", text)
-        if m: return set(re.findall(r"[A-Za-z_][\w$]*", m.group(1) or m.group(2))) - {"or"}
-    return set()
+def forgotten(t, n):
+    """the variables that process n reads and that are not in its list of signals, `always @(a or b)`, as it is in the source: Verilator starts from the list, but it may already know that some of
+    these variables never change, and then it makes plain logic of the process. None if it has no list"""
+    if t.forgotten is None:
+        t.forgotten = {}; found = glob.glob(os.path.join(t.folder, "Vt_*_linkwith.tree.json"))
+        if len(found) != 1: raise Stop("the tree of Verilator after the pass `linkwith` is not there")
+        with open(found[0]) as h: early = json.load(h)
+        fixed = {x["addr"] for x in walk(early) if x["type"] == "VAR" and (x.get("isParam") or x.get("varType") == "GENVAR")}
+        for p in walk(early):
+            if p["type"] != "ALWAYS" or not p.get("sentreep") or any(x.get("edgeType") == "COMBO_STAR" for s in p["sentreep"] for x in s.get("sensesp", [])): continue   # always @*
+            given = {x.get("varp") for s in p["sentreep"] for x in walk(s)}; first = {}
+            for x in (x for s in p.get("stmtsp", []) for x in walk(s)):
+                if x["type"] in ("VARREF", "VARXREF"): first.setdefault(x.get("varp"), (x.get("access"), x["name"]))
+            t.forgotten.setdefault(p["loc"], set()).update(name for v, (access, name) in first.items() if access == "RD" and v not in given | fixed)   # the same place more than once: a module with many parameters
+    return t.forgotten.get(n.get("loc"))
 
 
 def children(n):
@@ -63,6 +66,12 @@ def children(n):
         if isinstance(v, list):
             for x in v:
                 if isinstance(x, dict): yield x
+
+
+def walk(n):
+    """a node and all those inside it, in the order of the text"""
+    stack = [n]
+    while stack: x = stack.pop(); yield x; stack += [*children(x)][::-1]
 
 
 def place(n):
