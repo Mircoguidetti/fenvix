@@ -6,7 +6,7 @@
 **Sì: OpenTitan intero gira in Verilator 5.054 e i due programmi del piano finiscono con PASS.**
 - **Velocità migliore misurata:** circa **24.600 cicli al secondo**, con 4 thread e compilazione su un profilo, sul più nuovo dei tre server provati; 10.700 sul più vecchio (9.600-9.800 sui programmi interi). Senza profilo, le opzioni di OpenTitan vanno circa la metà delle nostre (misurato sugli altri due server).
 - **Costo:** 0 €.
-- **Per noi:** 5,5 volte Verilator su questo chip vuol dire circa **135.000 cicli al secondo** sul server più nuovo, non i 3.500 scritti nel piano, che servono solo contro le ore pubblicate di VCS.
+- **Per noi:** 5,5 volte Verilator su questo chip vuol dire circa **135.000 cicli al secondo** sul server più nuovo (4 thread su 2 core; con più core non è misurato), non i 3.500 scritti nel piano, che servono solo contro le ore pubblicate di VCS.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **MISURATO qui:** cicli, secondi ed esito di ogni corsa (`lab/rtl-fpga/opentitan/results/`), con `measure.sh`. I secondi sono presi due volte, dal programma di OpenTitan e da fuori: uguali a 0,2 s. I rapporti sono calcolati da `compare.py` e rifatti in `compare.awk`: stessi numeri.
@@ -38,7 +38,7 @@ Le righe esatte dei comandi sono in `build_sim.sh`. **Perché "opentitan" va la 
 | `csrng_edn_concurrency_test` | veloce, 4 thread | 20.555.994 | 2.135,2 | 9.627 |
 | `csrng_edn_concurrency_test` | con profilo, 4 thread | 20.555.994 | 2.093,7 | 9.818 |
 
-**Quanto ballano i numeri:** la stessa versione, a macchina libera, cambia fino al 38% fra la corsa più lenta e la più veloce. Dove misurato, il tempo ceduto ad altre macchine (`host`) è al massimo lo 0,2%. Quello di altri programmi (`others`) è al massimo lo 0,3% con 4 thread; con 1 e 2 thread esce negativo (fino a -2,9%), quindi lì non è affidabile. La causa non è trovata. Il profilo è preso sui primi 500.000 cicli di CSRNG, quindi in quella riga gioca in casa; sui programmi interi il guadagno è del 12% (OTP, che il profilo non ha visto) e del 2% (CSRNG), una corsa ciascuno: dentro a questo ballo.
+**Quanto ballano i numeri:** la stessa versione, a macchina libera, cambia fino al 38% fra la corsa più lenta e la più veloce. Dove misurato, il tempo ceduto ad altre macchine (`host`) è al massimo lo 0,2%. Quello di altri programmi (`others`) è al massimo lo 0,3% con 4 thread nel container e lo 0,5% sulla terza macchina; con 1 e 2 thread esce negativo (fino a -2,9%), quindi lì non è affidabile. La causa non è trovata. Il profilo è preso sui primi 500.000 cicli di CSRNG, quindi in quella riga gioca in casa; sui programmi interi il guadagno è del 12% (OTP, che il profilo non ha visto) e del 2% (CSRNG), una corsa ciascuno: dentro a questo ballo.
 
 **Seconda macchina (GitHub Actions, gratis):** Intel Xeon Platinum 8573C, 4 CPU virtuali (2 core con 2 thread), 16 GB. Stessi script; ROM, flash e OTP ricompilate e uguali (nel file OTP cambia solo la data scritta nel commento).
 
@@ -91,5 +91,6 @@ Uguali nei due: `AST_BYPASS_CLK`, `IBEX_CUSTOM_PMP_RESET_VALUES`, `PRIM_DEFAULT_
 | 1, codice | 0 / 0 / 3 / 4 (`gstack/02`) | – | corretti tutti, provati con simulatori finti; su GitHub `measure.sh` si è poi fermato con gawk (corsa 6), corretto dopo |
 | 2, risultati | 0 / 0 / 4 / 3 (`gstack/03`) | 0 / 0 / 2 / 3 (`gstack/04`) | corretti tutti |
 | 3, correzioni | – | 0 / 0 / 0 / 4 **PULITO** | corretti con il testo del revisore |
+| 4, terza macchina e unione | 0 / 0 / 0 / 3 (`gstack/05`) | 0 / 0 / 0 / 1 **PULITO** (`gstack/05`) | corretti tutti |
 
 I voti sono critici / alti / medi / bassi.

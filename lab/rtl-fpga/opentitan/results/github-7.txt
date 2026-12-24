@@ -1,4 +1,7 @@
 # GitHub Actions run 51672020512, ubuntu-24.04: Intel Xeon 6973P-C, 4 virtual CPUs (2 cores, 2 threads each), 16 GB; Verilator 5.054, clang 18.1.3
+# fast-prof and fast-gen are the instrumented runs, not speeds to compare
+fast-prof-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 26.2 s (26.2 s from outside) | 19106 cycles/s | stopped at 500000 | exit 0 | host 0.0% others 0.4%
+fast-gen-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 82.4 s (82.5 s from outside) | 6068 cycles/s | stopped at 500000 | exit 0 | host 0.0% others 0.4%
 fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 22.9 s (22.9 s from outside) | 21835 cycles/s | stopped at 500000 | exit 0 | host 0.0% others 0.4%
 fast-cp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 20.7 s (20.7 s from outside) | 24187 cycles/s | stopped at 500000 | exit 0 | host 0.0% others 0.5%
 fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 22.6 s (22.6 s from outside) | 22156 cycles/s | stopped at 500000 | exit 0 | host 0.0% others 0.2%
