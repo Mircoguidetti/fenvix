@@ -13,7 +13,7 @@ TOPICS = {"signs_widths": "segni e larghezze", "partial_assign": "assegnamenti p
           "int_overflow": "elementi di memoria: prodotti e somme", "long_loops": "cicli di più di 64 giri", "sensitivity": "liste di sensibilità e blocchi combinatori",
           "late_constants": "costanti che si scoprono tardi", "self_dependent": "vettori che dipendono da se stessi",
           "tables_and_order": "tabelle, case e ordine delle scritture", "corner_values": "valori estremi: divisioni, conteggi, spostamenti enormi",
-          "known_operands": "conti fra costanti in variabili locali", "nets_and_names": "reti a più guide, istanze, nomi", "delayed_writes": "ordine delle scritture con <=", "latch_order": "latch e blocchi che si leggono a vicenda"}
+          "known_operands": "conti fra costanti in variabili locali", "nets_and_names": "reti a più guide, istanze, nomi", "delayed_writes": "ordine delle scritture con <=", "latch_order": "latch e blocchi che si leggono a vicenda", "wire_inside": "fili letti dal blocco che ne cambia il valore"}
 
 
 def rows(name):

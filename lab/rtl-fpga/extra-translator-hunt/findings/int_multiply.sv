@@ -1,4 +1,4 @@
-// Silent error 4. The product of two memory elements of 16 bits compared with a constant.
+// Silent error. The product of two memory elements of 16 bits compared with a constant.
 // check.py says "0 differenze", because it compiles the C++ of Verilator with g++ -O0. With
 // the options that Verilator itself gives to a customer (-Os) the answer changes: in C++ the
 // product is an `int` that overflows, and g++ may take for granted that it is never negative.

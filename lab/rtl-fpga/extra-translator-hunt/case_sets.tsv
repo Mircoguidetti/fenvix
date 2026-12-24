@@ -1,0 +1,6 @@
+group	judge	part	unwarned	two answers	stopped	no reference	different	partial	equal	slow	broken	circuits not tried
+casez	normal	0/1	0	0	0	0	0	0	729	0	0	0
+casez_before	normal	0/1	0	0	0	0	0	0	729	0	0	0
+casez_three	normal	0/1	0	0	0	0	0	0	6561	0	0	0
+casez_latch	normal	0/1	0	0	0	0	0	0	729	0	0	0
+casez_hold	normal	0/1	0	0	0	0	0	0	729	0	0	0
