@@ -314,7 +314,7 @@ static uint32_t first_from(const struct replay *r, int p, uint32_t k) {
   return i;
 }
 
-/* who keeps its credits in this trial; who stops sending, and from where: half of the Vcycles, or its last one; who sends a wrong message, a third
+/* who keeps its credits in this trial; who stops sending, and from which lot of which Vcycle: half of them, or its last one; who sends a wrong message, a third
  * of the way. The wrong one not in the rounds with lots before the start, where it would stay wrong for too long */
 static void choose_trial(struct replay *r, uint32_t trial) {
   static const int kinds[3] = {PEERS_BAD_CRC, PEERS_OLD_SESSION, PEERS_OLD_PLACE};
@@ -329,7 +329,9 @@ static void choose_trial(struct replay *r, uint32_t trial) {
   }
   if (r->late < 0) return;
   uint32_t last = r->rec->message[r->todo[r->late][r->todo_n[r->late] - 1]].k;
-  r->late_at = first_from(r, r->late, trial / 9 % 2 ? last : r->vcycles / 2);
+  uint32_t k = trial / 9 % 2 ? last : r->vcycles / 2 < last ? r->vcycles / 2 : last;
+  uint32_t first = first_from(r, r->late, k), after = first_from(r, r->late, k + 1);
+  r->late_at = first + (after > first ? trial / 2 % (after - first) : 0);      /* also between two lots of a Vcycle: a stop lot may be late alone */
 }
 
 /* the first lots go to a machine that has not started yet: it must keep them */
