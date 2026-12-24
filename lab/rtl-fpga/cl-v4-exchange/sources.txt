@@ -5,7 +5,7 @@ cl core-v4/rtl/fnx4.vlt 5076fab51bebaa27b401684615c56504cbd7cd498c62511b63815b0e
 cl n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v 08b8d00d2060d61a3e55a410c9fe447044de582b7645860a73084003644a44d0
 cl fase3/rtl/fnx_nodo.sv 857ef1a181f2b18aeed1d37c4b2c3d4bace991e43d3556befd314f734e2910b3
 cl core-v4/rtl/fnx4_alu.sv 75ed51ff90b6f1282ca40f711cd05a75104fd610c68e27051506fcbffbd5b45f
-cl core-v4/rtl/fnx4_core.sv c42df7a71554c3cc812a84522916f6aaa5ff8d79eec8b93e8a807e5e3914ebf1
+cl cl-v4-exchange/rtl/fnx4_core.sv
 cl core-v4/rtl/fnx4_passo.sv f65d8ac1afc1a9a9f6ba7ad09cce9df91a4bad881d2dfbdcb451c8cea1d0240a
 cl core-v4/rtl/fnx4_raccolta.sv 76efa0993e98feb3c8c67372c80e102193d8be48c265680bff1e13526010ff43
 cl core-v4/rtl/fnx4_consegna.sv fc65d57ff551c4f77acd6d5f82c67e5309341844702ac2feb065a1285c01b45b
@@ -21,6 +21,7 @@ cl cl-v4-exchange/rtl/fnx4_per_cl.sv
 cl cl-v4-exchange/rtl/fnx4_cl.sv
 inc fase3/f2/fnx_cl_f2_defines.vh 3eb0d79acb4c83baf7eef94d3bd49ecb1b2f4dfa00eee85b901cf587e646a39e
 cl cl-v4-exchange/rtl/fnx_cl_f2.sv
+from core-v4/rtl/fnx4_core.sv c42df7a71554c3cc812a84522916f6aaa5ff8d79eec8b93e8a807e5e3914ebf1
 from core-v4-shell/rtl/fnx4_cl.sv 51fdc433c81ab21a1d96f2cd527b212193d7bc70c6fb4e1e199d9a5b5242ac38
 from core-v4-shell/rtl/fnx4_per_cl.sv 27ae2d2cfcf684e7e412cd13213cd55c64fe6d5cf32710611fee728c708d480e
 from fase3/f2/fnx_cl_f2.sv cd78326a1197436cfcd161d73e69788629b879e73ffe9429f74edd90277ffce2
@@ -76,3 +77,10 @@ bench fase3/modello/test/test_modello.py fe22435d05c4b541f6dadeac94b9e9c963966de
 bench fase3/rtl/fnx.vlt 666f1932d6a4bd232f7b76e5a37258aa54f685ada9d464902d05a4ca6d00810a
 bench fase3/rtl/fnx_cl.sv 7ec684462703821af38d920dbb5ba464199f06a441fb94aa4f7ebabd9c5cfe64
 bench fase3/rtl/fnx_core.sv b5416242f866631104347cef9d68beab97cd2eb613d41eb5d46cc916cd8923a1
+bench core-v4/banco/banco4.cpp fdcacc370fa90a70831967e26b988b85bcb577f905ba2af8522fad9b09297756
+bench core-v4-shell/stima_yosys.py ad8cae71695f1abbf50e9932f1bfa91e4b679c4554bfef38b164dfb8fdfb8b65
+bench core-v4-shell/tempi_yosys.py 74fe1e7912fd2b07f4c15af867400473c7d30b9187c4e3f6f610459b90bc12fc
+bench core-v4-shell/regola.py aa74b6bc7245d1a1a41ba32ddea9da7584908efa0067d87e1bdadb8acaa533e9
+bench core-v4-shell/sorgenti.txt db6250d020062efe4f487e11c0ae91ad48df19da3b9ec57aacbf1070b9c21a46
+bench core-v4-shell/aws/prova_rapporti.py d51c7fb763dc9cf4f1f3fbecbfe4c31d108afa32e78e8dbd76c975e396d75190
+bench core-v4-shell/rtl/fnx4_anello.sv 4f141b77b4ed2ec622b269277de0df967b6f367838e9591de8716143f405b2c9

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 2] [--part K/N] [--save] [number | group ...]
 Each fault: a copy of rtl/, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails.
-A copy that no longer builds does not count as seen. --save writes results/faults.txt."""
+A signal driven twice goes unseen by Verilator: that fault is in space.py. A copy that no longer builds does not count as seen. --save writes results/faults.txt."""
 import argparse
 import concurrent.futures
 import os
@@ -17,7 +17,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
 import make_rtl  # noqa: E402
 
-M, B, T = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv'
+M, B, T, K = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv', 'fnx4_core.sv'
 PROGRAMS = 'mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8'
 WAIT = {'tx_pronto': 'held:0 held:8', 'cr_pronto': 'dense:21 starts:2'}        # where the exchange really makes the machine wait
 FAULTS = []                                                          # (group, file, tests, old text, new text, what it is)
@@ -73,13 +73,25 @@ FAULTS += [
     # the top
     ('top', T, PROGRAMS + ' crashes', '.rst_n(rst_n_qq), .rx_pronto', ".rst_n(1'b1), .rx_pronto", 'the exchange is never reset'),
     ('top', T, PROGRAMS, ".rx_pronto(1'b1)", ".rx_pronto(1'b0)", 'the exchange thinks that the machine takes nothing'),
-    ('top', T, PROGRAMS, "exchange_shell u_exchange (", "assign cl_sh_pcim_awvalid = 1'b0;\n  exchange_shell u_exchange (", 'the zeros of the old PCIM section still there'),
     ('top', T, 'lint', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire too narrow'),
 ]
 for x, new in (('awaddr', "'0"), ('awvalid', "1'b0"), ('wdata', "'0"), ('wvalid', "1'b0"), ('araddr', "'0"), ('arvalid', "1'b0"), ('awready', ''), ('wready', ''), ('bvalid', ''), ('arready', ''), ('rdata', ''), ('rvalid', ''),
                ('bresp', ''), ('rresp', ''), ('bready', "1'b1"), ('rready', "1'b1")):
     FAULTS.append(('ocl', T, 'mirror:0 commands', f'.ocl_{x}(ocl_{x})', f'.ocl_{x}({new})', f'ocl_{x} {"always 1" if x in ("bready", "rready") else "cut"} between exchange and bridge'))
 
+FAULTS += [('core', K, 'model pair', a, b, c) for a, b, c in (
+    ("if (m_we && m_wa < 16'(W) && m_wa[1:0] == 2'(q))", "if (m_we && m_wa < 16'(W))", 'a write fills the whole row'),
+    ("m_wa < 16'(W) && m_wa[1:0]", 'm_wa[1:0]', 'a write beyond the memory is not dropped'),
+    ('mem[m_wa[2 +: RB]]', 'mem[m_wa[1 +: RB]]', 'the row of a write moved by one bit'),
+    ('mem[m_ra[2 +: RB]]', 'mem[m_ra[1 +: RB]]', 'the row of a read moved by one bit'),
+    ('mem[m_ra[2 +: RB]]', 'mem[m_wa[2 +: RB]]', 'read where it writes'),
+    ('[16*q +: 16] <= m_wd', '[16*(3-q) +: 16] <= m_wd', 'quarters upside down in the writes'),
+    ('mem_quarto <= m_ra[1:0]', 'mem_quarto <= m_wa[1:0]', 'the quarter of the write in place of the one of the read'),
+    ('mem_riga[16*mem_quarto +: 16]', 'mem_riga[16*m_ra[1:0] +: 16]', 'the quarter not kept until the row arrives'),
+    ("mem_oltre <= m_ra >= 16'(W)", "mem_oltre <= m_ra > 16'(W)", 'the first word beyond the memory is not 0'),
+    ("mem_oltre <= m_ra >= 16'(W)", "mem_oltre <= 1'b0", 'beyond the memory it does not read 0'),
+    ('RIGHE = (W + 3) / 4', 'RIGHE = W / 4', 'the last row missing when W is not a multiple of 4'),
+    ("mem_q = mem_oltre ? 16'd0 : mem_riga", "mem_q = mem_oltre ? 16'd1 : mem_riga", 'something else than 0 beyond the memory'))]
 # no fault at all: the circuit does the same, and here is why. They must go unseen
 SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
         'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
@@ -108,9 +120,9 @@ def one(n, build):
             first = next((x for x in r.stdout.splitlines() if x.startswith('WRONG')), '')
             if not first or test != 'lint' and re.search(r'%Error|does not build|error:', first + r.stderr):
                 return False, 'it does not build: ' + (first + r.stderr)[-500:]
-            shutil.rmtree(d)
+            shutil.rmtree(d, ignore_errors=True)
             return True, re.sub(r'\s+', ' ', first)[6:230]
-    shutil.rmtree(d)
+    shutil.rmtree(d, ignore_errors=True)
     return False, said
 
 

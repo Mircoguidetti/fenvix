@@ -1,0 +1,178 @@
+"""The core with program and data in the URAMs, alone: test 2 of docs/rtl-fpga/cl-v4-exchange/PIANO.md. `core-v4/prove4.py` is used from outside with
+its bench, which compares every write, every output and the whole state with the C++ model. Three circuits:
+  model   the new core
+  pair    the new core with the one of today inside, same inputs and same contents at the start: every register, every output and the word read are
+          compared at every cycle, the contents of the memories one row per cycle, over and over
+  random  a core whose memories give anything for the words read and written in the same cycle, as a URAM may do; the other quarters of the row are right
+and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters, in a Vcycle and across two.
+The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
+import argparse
+import collections
+import multiprocessing
+import os
+import random
+import re
+import shutil
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..'))
+LAB = os.path.normpath(os.path.join(ROOT, '..'))
+BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
+os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))
+C4 = os.path.join(LAB, 'core-v4')
+sys.path[:0] = [ROOT, C4, os.path.join(C4, 'modello'), os.path.join(C4, 'banco')]
+import make_rtl  # noqa: E402
+import prove4  # noqa: E402
+import rtl4  # noqa: E402
+
+RTL = os.environ.get('XCL_RTL', os.path.join(ROOT, 'rtl'))
+CIRCUITS = ('model', 'pair', 'random')
+PROGRAMS = 1528                                                      # those of prove4.py today
+
+REGISTERS = '''c_coda c_n c_testa cas_q coda finito im_primo im_q im_ultimo im_vq inj_dst inj_rd inj_v inj_val mem_q par pc plen q_cas q_ctl q_sp rd_doppi resto
+s1_base s1_core s1_f s1_imm s1_k s1_k2 s1_lo s1_op s1_par s1_rd s1_v s1_w st_chi st_rd st_t st_val testa testa_v x_r x_testa x_w'''.split()
+FILE = [f'u_rf.{x}' for x in ('s0', 's1', 's2', 's3', *(f'c{k}{i}.rd' for k in 'pn' for i in range(4)))]
+SMALL = ['cas', 'xf', 'u_alu.tab', *(f'u_rf.c{k}{i}.m' for k in 'pn' for i in range(4))]        # memories with the same shape in the two cores
+OUTPUTS = '''h_rd inj_v inj_dst inj_rd inj_val x_testa t_wep t_wen t_mwe t_xwe t_wap t_wan t_wdp t_wdn t_mwa t_mwd t_xval e_vuota e_piena e_secca'''.split()
+INPUTS = 'clk prep_inizio prep_fine attivo av fine j0 rnd h_v h_we h_sp h_off h_wd arr_v arr_rd arr_val x_togli cw_v cw_a cw_d'.split()
+
+
+def pair(new, old):
+    """the new core with the old one inside. `different` stays 1 from the first difference; the bench looks at it at every cycle"""
+    body = re.sub(r'//.*', '', old)
+    clocked = set(re.findall(r'(?:^|;|begin|else|\)|:)\s*(\w+)(?:\[[^\]]*\](?:\[[^\]]*\])?)?\s*<=\s', body, re.M)) - {'i', 'cas'}
+    assert clocked == set(REGISTERS), f'registers of the core: {clocked ^ set(REGISTERS)}'
+    ports = re.findall(r'^  (input|output)\s+logic\s*(?:\[[^\]]*\])?\s*([\w, ]+?),?\s*(?://.*)?$', old[old.index(') (\n'):old.index('  localparam')], re.M)
+    assert [x for d, n in ports if d == 'input' for x in n.replace(' ', '').split(',')] == INPUTS and [x for d, n in ports if d == 'output' for x in n.replace(' ', '').split(',')] == OUTPUTS
+    shadow = '''
+  // ---------------------------------------------------------------- bench only: the core of today, side by side
+  logic different /*verilator public_flat_rd*/ = 1'b0;
+  int   row = 0;
+''' + ''.join(f'  logic [$bits({x})-1:0] b_{x};\n' for x in OUTPUTS) + '''  fnx4_core_before #(.L(L), .W(W), .MEM(MEM), .P(P), .CP(CP), .XF(XF)) u_before (
+    ''' + ', '.join([f'.{x}({x})' for x in INPUTS] + [f'.{x}(b_{x})' for x in OUTPUTS]) + ''');
+  initial begin
+''' + ''.join(f'    u_before.{x} = {x};\n' for x in [*(r for r in REGISTERS if r != 'mem_q'), *FILE, *SMALL, 'im']) + '''    for (int a = 0; a < W; a++) u_before.mem[a] = mem[a / 4][16*(a % 4) +: 16];
+  end
+  generate if (MEM) begin : g_same
+    initial begin g_mem.mem_riga = {4{u_before.mem_q}}; g_mem.mem_oltre = 1'b0; end
+  end endgenerate
+  always_ff @(posedge clk) begin
+    row <= row + 1;
+''' + ''.join(f'    if ({x} != {y}) begin different <= 1\'b1; if (!different) $display("different: {x}"); end\n' for x, y in [*((x, 'u_before.' + x) for x in [*REGISTERS, *FILE]), *((x, 'b_' + x) for x in OUTPUTS)]) + '''    if (im[row % P] != u_before.im[row % P] || cas[row % (2*CP)] != u_before.cas[row % (2*CP)] || xf[row % XF] != u_before.xf[row % XF]) different <= 1'b1;
+    if (u_rf.cp0.m[row % 2048] != u_before.u_rf.cp0.m[row % 2048]) different <= 1'b1;
+    for (int q = 0; q < 4; q++) if (4 * (row % RIGHE) + q < W && mem[row % RIGHE][16*q +: 16] != u_before.mem[4 * (row % RIGHE) + q]) different <= 1'b1;
+  end
+'''
+    i = new.rindex('endmodule')
+    return new[:i] + shadow + new[i:] + '\n' + old.replace('module fnx4_core #(', 'module fnx4_core_before #(')
+
+
+RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= mem[m_ra[2 +: RB]];
+        for (int q = 0; q < 4; q++) if (m_we && m_wa < 16'(W) && m_wa[2 +: RB] == m_ra[2 +: RB] && (m_wa[1:0] == 2'(q) || WHOLE)) mem_riga[16*q +: 16] <= 16'($urandom);
+'''),
+          ("  localparam int RIGHE = (W + 3) / 4;\n", "  localparam int RIGHE = (W + 3) / 4;\n  localparam bit WHOLE = 1'b0;                  // the fault: the whole row at random\n"),
+          ("    im_q <= im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];\n",
+           "    im_q <= (h_v && h_we && h_sp == 2'd2) ? {$urandom, $urandom} : im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];\n")]
+BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n    const uint8_t *different;\n'),
+         ('                v.mem = dati<uint16_t>(f, co, "mem");\n', '                v.mem = dati<uint16_t>(f, co, "mem");\n                v.different = dati<uint8_t>(f, co, "different");\n'),
+         ('            t.clk = 1; t.eval();\n            if (s[f].chiede',
+          '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of today"};\n            if (s[f].chiede')]
+
+
+def use(circuit, whole=False):
+    """prove4.py on that circuit, in this process and in those it starts"""
+    read = lambda p: open(p, encoding='utf-8').read()
+    new = read(os.path.join(RTL, 'fnx4_core.sv'))
+    to = os.path.join(BUILD, f'core-{circuit}{"-whole" * whole}-{os.getpid()}')
+    shutil.rmtree(to, ignore_errors=True)
+    shutil.copytree(os.path.join(C4, 'rtl'), os.path.join(to, 'rtl'))
+    for n in ('banco', 'modello'):
+        os.makedirs(os.path.join(to, n))
+    shutil.copy(os.path.join(C4, 'modello', 'motore4.cpp'), os.path.join(to, 'modello'))
+    bench = read(os.path.join(C4, 'banco', 'banco4.cpp'))
+    if circuit == 'pair':
+        new, bench = pair(new, read(os.path.join(C4, 'rtl', 'fnx4_core.sv'))), make_rtl.change(bench, BENCH, 'banco4.cpp')
+    if circuit == 'random':
+        new = make_rtl.change(new, RANDOM, 'the new core')
+        if whole:
+            new = new.replace("bit WHOLE = 1'b0", "bit WHOLE = 1'b1")
+    for path, text in ((('rtl', 'fnx4_core.sv'), new), (('banco', 'banco4.cpp'), bench)):
+        with open(os.path.join(to, *path), 'w', encoding='utf-8') as f:
+            f.write(text)
+    rtl4.RTL, rtl4.QUI = os.path.join(to, 'rtl'), os.path.join(to, 'banco')
+    rtl4._LIB.clear()
+    return to
+
+
+def quarters(seed, conf):
+    """The LLD reads its row in the cycle in which an LST writes another quarter of it, L - 2 cycles after the LST: the 12 pairs of quarters. What is
+    written changes at every Vcycle, and what is read is added up in registers that stay, so a wrong word is seen at the end of the run. Across two
+    Vcycles it cannot happen: a write ends inside its own (ISA 2.2) and the first LLD reads at the end of cycle 1."""
+    r, L = random.Random(f'quarters {seed}'), conf['L']
+    pairs = [(a, b) for a in range(4) for b in range(4) if a != b]
+    r.shuffle(pairs)
+    x, t = {0: ('ADD', dict(rd=10, a=10, b=11))}, L                  # what is written
+    for k, (w, q) in enumerate(pairs):
+        while t in x or t + L - 2 in x:
+            t += 1
+        x[t] = ('LST', dict(a=2, base=4 * k + w, b=10, c=3))
+        x[t + L - 2] = ('LLD', dict(rd=100 + k, a=2, base=4 * k + q))
+    t = max(x) + L
+    x.update({t + k: ('ADD', dict(rd=200 + k, a=200 + k, b=100 + k)) for k in range(12)})
+    doc, istr = prove4.a_mano(conf, {(0, 0): [(q, *x[q]) for q in sorted(x)]}, [], init=[(2, 0), (3, 1), (10, r.getrandbits(16)), (11, 2 * r.getrandbits(15) + 1)],
+                              registri={f'r{q}': dict(w=16, padrone=[[0, 0, q]], copie=[]) for q in (10, *range(200, 212))})
+    doc['memorie'] = {'m': dict(fpga=0, core=0, base=0, w=16, parole_per_voce=1, profondita=48)}
+    m = prove4.macchina(doc, istr, conf, seed)
+    for n in (1, 5, 2):
+        m.corsa(n)
+        m.svuota()
+        m.confronta_n1()
+    return dict(programmi=1, pairs=12, **m.conti)
+
+
+CASES = {'quarters': lambda: [(quarters, (s, c)) for s in range(4) for c in prove4.CONF]}
+
+
+def jobs(circuit):
+    """[(name, function, arguments, named arguments)] for prove4._uno"""
+    if circuit == 'quarters':
+        return [('quarters', f, a, {}) for f, a in CASES['quarters']()]
+    return [(n, x[0], x[1], x[2] if len(x) > 2 else {}) for n, cases in prove4.prove(1.0).items() for x in cases]
+
+
+def run(circuit, part=(0, 1), processes=4, only=None, first=False):
+    """(total of the counts, errors) of prove4.py, or of its groups `only`, and of `quarters`, on that circuit"""
+    whole = circuit == 'random whole'
+    use(circuit.split()[0], whole)
+    todo = [j for j in jobs('quarters') + jobs('all') if not only or j[0] in only]
+    assert only or len(todo) == PROGRAMS + 20, f'{len(todo)} programs, not {PROGRAMS + 20}'
+    total, errors = collections.Counter(), []
+    with multiprocessing.get_context('fork').Pool(processes) as pool:
+        for name, arg, c, e in pool.imap_unordered(prove4._uno, todo[part[0]::part[1]]):
+            total['cases'] += 1
+            if e:
+                errors.append(f'{name} {arg}: {e}')
+                if first:
+                    pool.terminate()
+                    break
+                continue
+            total.update({k: v for k, v in c.items() if k in ('cicli', 'effetti', 'pairs')})
+    return total, errors
+
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser()
+    a.add_argument('circuit')
+    a.add_argument('--part', default='0/1')
+    a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--first', action='store_true', help='stop at the first error')
+    a.add_argument('groups', nargs='*')
+    a = a.parse_args()
+    t0 = time.time()
+    c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.groups, a.first)
+    unlike = sum('DifferenzaRTL: ' in x for x in wrong)              # the circuit runs, and does something else
+    print(f'{c["cases"]} programs, {len(wrong)} wrong ({unlike} because the circuit differs), {c["cicli"]} cycles, {c["effetti"]} writes, {c["pairs"]} pairs of quarters, {time.time() - t0:.0f} s')
+    print(*(re.sub(r'\s+', ' ', x)[:700] for x in wrong[:3]), sep='\n')
+    sys.exit(bool(wrong))
