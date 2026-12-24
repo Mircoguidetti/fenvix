@@ -82,7 +82,7 @@ def icarus():
     return text + "\n\n| Perché | Di chi è lo sbaglio | Quanti | Circuiti |\n|---|---|---|---|\n" + "\n".join(lines)
 
 
-PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`). Sono escluse apposta le coppie con la forma degli errori 1 e 4", "two_writers.tsv": "due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`). Sono esclusi apposta i modi con la forma dell'errore 3: restano 640 terne su 1.000", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
+PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`). Sono escluse apposta le coppie con la forma degli errori 1 e 4, quando il filo è letto direttamente e non attraverso un altro blocco", "two_writers.tsv": "due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`). Sono esclusi apposta i modi con la forma dell'errore 3: restano 640 terne su 1.000", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
          "bit_trees.tsv": "espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`)", "case_sets.tsv": "insiemi di voci di case (`case_sets.py`). Nei gruppi con tre voci c'è un terzo delle terne"}
 
 

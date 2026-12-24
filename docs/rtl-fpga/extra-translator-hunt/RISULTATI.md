@@ -13,7 +13,7 @@ Caccia finita la notte del 24/12/2026. Traduttore provato: commit `1502b58d`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
 - Verificato: gli stessi circuiti dentro un altro modulo (`wrapped.py`), con l'ultimo Verilator (`-newer`) e contro un altro simulatore (`other_simulator.py`).
 - Verificato: ognuno degli undici errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
-- In parte: sette prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `two_writers.py`: due processi con clock che scrivono parti diverse della stessa variabile. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case. Con `-wrap` una parte di queste prove è rifatta dentro un altro modulo.
+- In parte: sette prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `two_writers.py`: due processi con clock che scrivono parti diverse della stessa variabile. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case. Con `-wrap` una parte di queste prove è rifatta dentro un altro modulo. Ogni circuito di prova contiene molti pezzi: se il circuito intero dà due risposte con avviso, ma nessun pezzo da solo lo fa, la tabella conta solo i pezzi.
 - In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati nove: vedi "Sbagli che facciamo uguali alla 5.054".
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
 - Verificato: la caccia vede gli errori che ci sono. `test_hunt.py` li ritrova tutti, anche nascosti fra pezzi giusti.
@@ -543,7 +543,7 @@ Non provate: larghezze 2, 5, 8, 13, 16, 31, 48, 63, 65, 96, 100. Strade non prov
 
 ### Prova sistematica, coppie di processi che si leggono a vicenda (`orders.py`) (`orders.tsv`)
 
-Sono escluse apposta le coppie con la forma degli errori 1 e 4.
+Sono escluse apposta le coppie con la forma degli errori 1 e 4, quando il filo è letto direttamente e non attraverso un altro blocco.
 
 | gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|

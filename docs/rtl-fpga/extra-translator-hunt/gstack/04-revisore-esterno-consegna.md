@@ -8,6 +8,7 @@ Ogni giro è un'altra istanza di Claude, nuova, con solo i file e la domanda, se
 | 2 | `babcf36e` | 0 | 0 | 1 | 2 | pulito |
 | 3 | `3f1ee7fe` | 0 | 1 | 1 | 2 | non pulito |
 | 4 | `967d3c3e` | 0 | 0 | 1 | 1 | pulito |
+| 5 | `4194dbec` | 0 | 0 | 0 | 2 | pulito |
 
 ## Giro 1
 - Medi: mancavano programma e tabella dietro il confronto con l'ultimo Verilator; le tabelle non dicevano i gruppi mancanti; righe doppie nelle prove sistematiche; il limite della prova a due thread non era scritto. Corretti.
@@ -30,3 +31,8 @@ Gli undici errori reggono. I difetti erano nel confronto con Icarus, aggiunto do
 - Medio: per 4 dei 90 circuiti diversi in Icarus il motivo scritto era falso, ma nessuno nascondeva uno sbaglio nostro. `wi_comb_twice` passa fra i casi che lo standard lascia liberi; la riga "tempo zero" ora dice quello che succede davvero.
 - Basso: fra i 132 circuiti non provati ce ne sono 7 in cui è Verilator a fermarsi. Scritto.
 - Ha rifatto da solo: tutti i 20 circuiti della radice "int", che con l'ultimo Verilator diventano uguali a Icarus; le tracce dei 9 casi "ordine"; i 21 circuiti che Icarus conosce solo in parte.
+
+## Giro 5, l'ultimo
+- Bassi: due frasi sopra le tabelle delle prove sistematiche non dicevano tutto (quali coppie sono escluse, e che cosa succede quando due risposte escono solo dal circuito intero). Scritte. Queste due frasi, le uniche cose cambiate dopo il giro 5, non sono state rilette da un altro revisore.
+- Ha rifatto da solo i 13 circuiti di `findings/` con il comando scritto: valori e conti uguali al testo.
+- I giri 4 e 5 hanno trovato solo dettagli, quindi non ne faccio un altro.
