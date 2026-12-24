@@ -1,0 +1,134 @@
+// Runs one chip in Verilator under the input rules of RULES.md. Registers are read through VPI, so the same source works for every chip.
+// Arguments: SEED TICKS REGISTERS.txt SAMPLE RESET_EVERY. ports.inc is written by campaign.py: static Port ports[] = {...}; and void drive(Vt*, ...).
+#include "Vt.h"
+#include "verilated.h"
+#include "verilated_vpi.h"
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <memory>
+#include <random>
+#include <set>
+#include <string>
+#include <vector>
+
+static uint64_t digest = 1469598103934665603ULL;
+static void mix(uint32_t v) { digest = (digest ^ v) * 1099511628211ULL; }
+
+struct Reg { vpiHandle h; int words; std::vector<uint32_t> first, moved; std::string name; bool memory; };
+static std::mt19937_64 rng;
+static uint32_t rnd() { return static_cast<uint32_t>(rng()); }
+
+// a valid RV32IM instruction, never one that stops the core for good (WFI, MRET outside a trap, fences are left out)
+static uint32_t rv32() {
+  const uint32_t rd = rnd() & 31, a = rnd() & 31, b = rnd() & 31, f = rnd() & 7, i = rnd();
+  switch (rnd() % 12) {
+    case 0: return i & 0xfffff000 | rd << 7 | 0x37;                                      // LUI
+    case 1: return i & 0xfffff000 | rd << 7 | 0x17;                                      // AUIPC
+    case 2: return (i & 0x07cff000) << 0 | rd << 7 | 0x6f;                               // JAL forward, aligned to 4
+    case 3: { static const int k[] = {0, 1, 4, 5, 6, 7}; return b << 20 | a << 15 | k[rnd() % 6] << 12 | (i & 0xe) << 8 | 0x63 & 0xfffffdff; }
+    case 4: { static const int k[] = {0, 1, 2, 4, 5}; return (i & 0xffc) << 20 | (i >> 12 & 1 ? a : 0) << 15 | k[rnd() % 5] << 12 | rd << 7 | 0x03; }
+    case 5: return (i & 0x7f) << 25 | b << 20 | (i >> 12 & 1 ? a : 0) << 15 | (rnd() % 3) << 12 | (i >> 8 & 0x1c) << 7 | 0x23;
+    case 6: { static const int k[] = {0x300, 0x304, 0x305, 0x340, 0x341, 0x342, 0xb00, 0xc00}; return k[rnd() & 7] << 20 | a << 15 | (1 + rnd() % 3) << 12 | rd << 7 | 0x73; }
+    case 7: return 1u << 25 | b << 20 | a << 15 | f << 12 | rd << 7 | 0x33;              // M
+    case 8: case 9: return ((f == 0 || f == 5) && (i & 1) ? 0x40000000 : 0) | b << 20 | a << 15 | f << 12 | rd << 7 | 0x33;
+    default: if (f == 1) return b << 20 | a << 15 | 1 << 12 | rd << 7 | 0x13;
+      if (f == 5) return (i & 1) << 30 | b << 20 | a << 15 | 5 << 12 | rd << 7 | 0x13;
+      return (i & 0xfff) << 20 | a << 15 | f << 12 | rd << 7 | 0x13;
+  }
+}
+
+// a valid OpenRISC (ORBIS32) instruction
+static uint32_t or1k() {
+  const uint32_t d = (rnd() & 31) << 21, a = (rnd() & 31) << 16, b = (rnd() & 31) << 11, i = rnd() & 0xffff;
+  switch (rnd() % 14) {
+    case 0: return 0x06u << 26 | d | i;                                                   // l.movhi
+    case 1: return (rnd() & 1 ? 0x04u : 0x03u) << 26 | (i & 0xff);                        // l.bf, l.bnf forward
+    case 2: return 0x21u << 26 | d | a | (i & 0xfffc);                                    // l.lwz
+    case 3: return 0x35u << 26 | d | a | b | (i & 0x7fc);                                 // l.sw
+    case 4: return (0x39u << 26) | (rnd() % 6) << 21 | a | b;                             // l.sf*
+    case 5: return 0x2eu << 26 | d | a | (rnd() % 3) << 6 | (i & 31);                     // l.slli, l.srli, l.srai
+    case 6: return 0x38u << 26 | d | a | b | 3u << 8 | 6u;                                // l.mul
+    case 7: return 0x30u << 26 | (i & 0x3e0) << 16 | a | b | (i & 0x7ff);                 // l.mtspr
+    case 8: return 0x2du << 26 | d | a | i;                                               // l.mfspr
+    case 9: case 10: return 0x38u << 26 | d | a | b | (rnd() % 6);                        // l.add ... l.xor
+    case 11: return 0x2bu << 26 | d | a | i;                                              // l.xori
+    default: return 0x27u << 26 | d | a | i;                                              // l.addi
+  }
+}
+#include "ports.inc"
+
+static void words(vpiHandle array, std::vector<vpiHandle>& out) {
+  vpiHandle it = vpi_iterate(vpiReg, array);
+  while (vpiHandle h = it ? vpi_scan(it) : nullptr) { if (vpi_get(vpiType, h) == vpiRegArray) words(h, out); else out.push_back(h); }
+}
+
+static void collect(vpiHandle scope, const std::set<std::string>& want, std::vector<Reg>& regs, std::set<std::string>& seen, const std::string& above) {
+  if (!seen.insert(vpi_get_str(vpiFullName, scope)).second) return;
+  // a generate block has no module of its own: its variables belong to the module above
+  const char* def = vpi_get(vpiType, scope) == vpiModule ? vpi_get_str(vpiDefName, scope) : nullptr;
+  const std::string module = def && *def ? def : above;
+  vpiHandle it = vpi_iterate(vpiReg, scope);
+  while (vpiHandle h = it ? vpi_scan(it) : nullptr) {
+    if (!want.count(module + " " + vpi_get_str(vpiName, h))) continue;
+    if (vpi_get(vpiType, h) != vpiRegArray) {   // an unpacked struct has no value for VPI: it is named and left out
+      s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(h, &v); s_vpi_error_info e;
+      if (vpi_chk_error(&e)) { fprintf(stderr, "# not read: %s\n", vpi_get_str(vpiFullName, h)); continue; }
+    }
+    Reg r; r.h = h; r.memory = vpi_get(vpiType, h) == vpiRegArray; r.words = r.memory ? 0 : (vpi_get(vpiSize, h) + 31) / 32; r.name = vpi_get_str(vpiFullName, h);
+    r.first.assign(r.words, 0); r.moved.assign(r.words, 0); regs.push_back(r);
+  }
+  for (int kind : {vpiModule, vpiInternalScope}) {
+    vpiHandle inner = vpi_iterate(kind, scope);
+    while (vpiHandle h = inner ? vpi_scan(inner) : nullptr) collect(h, want, regs, seen, module);
+  }
+}
+
+int main(int argc, char** argv) {
+  const int seed = atoi(argv[1]), ticks = atoi(argv[2]), sample = atoi(argv[4]), every = atoi(argv[5]);
+  rng.seed(seed);
+  auto context = std::make_unique<VerilatedContext>(); context->randReset(0); context->fatalOnError(false); context->fatalOnVpiError(false); context->assertOn(false);
+  auto top = std::make_unique<Vt>(context.get(), "TOP");
+  std::set<std::string> want; { std::ifstream f(argv[3]); std::string l; while (std::getline(f, l)) want.insert(l); }
+  std::vector<Reg> regs; std::set<std::string> seen;
+  int again = 0; bool started = false;
+  for (int t = 0; t < ticks; ++t) {
+    bool reset = seed == 2 ? t >= 8 && t < 20 : t < 12;
+    if (t >= 20 && !again && rnd() % every == 0) again = 5;
+    if (again) { reset = true; --again; }
+    drive(top.get(), t, seed, reset);
+    top->eval(); context->timeInc(1);
+    if (!started) {
+      vpiHandle it = vpi_iterate(vpiModule, nullptr);
+      while (vpiHandle h = it ? vpi_scan(it) : nullptr) collect(h, want, regs, seen, "");
+      started = true;
+    }
+    watch(top.get(), t);
+    if (t % sample && t != ticks - 1) continue;
+    for (auto& r : regs) {
+      if (r.memory) continue;
+      s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(r.h, &v);
+      for (int w = 0; w < r.words; ++w) { const uint32_t x = v.value.vector[w].aval; if (!t) r.first[w] = x; r.moved[w] |= x ^ r.first[w]; mix(x); }
+    }
+  }
+  long bits = 0, moved = 0, memories = 0, membits = 0, memmoved = 0;
+  for (auto& r : regs) {
+    if (r.memory) {
+      ++memories; std::vector<vpiHandle> all; words(r.h, all);
+      for (vpiHandle h : all) {
+        s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(h, &v); const int size = vpi_get(vpiSize, h); membits += size;
+        bool any = false; for (int w = 0; w < (size + 31) / 32; ++w) { mix(v.value.vector[w].aval); any |= v.value.vector[w].aval != 0; }
+        if (any) memmoved += size;
+      }
+      continue;
+    }
+    const int size = vpi_get(vpiSize, r.h); int here = 0;
+    for (uint32_t m : r.moved) here += __builtin_popcount(m);
+    bits += size; moved += here;
+    if (getenv("DUMP")) { s_vpi_value v; v.format = vpiHexStrVal; vpi_get_value(r.h, &v); fprintf(stderr, "= %s %s\n", r.name.c_str(), v.value.str); }   // to see where a chip stopped
+    if (here * 2 < size) fprintf(stderr, "%s %d/%d\n", r.name.c_str(), here, size);
+  }
+  printf("{\"seed\": %d, \"ticks\": %d, \"registers\": %zu, \"bits\": %ld, \"moved\": %ld, \"memories\": %ld, \"memory_bits\": %ld, \"memory_words_used_bits\": %ld, \"digest\": \"%016llx\"}\n",
+         seed, ticks, regs.size() - memories, bits, moved, memories, membits, memmoved, static_cast<unsigned long long>(digest));
+  top->final();
+}
