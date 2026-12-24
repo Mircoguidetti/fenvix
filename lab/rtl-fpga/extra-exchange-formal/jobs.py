@@ -65,7 +65,12 @@ IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "s
 job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=26, engine=BMC)
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla",
     uses={"i_far_e": ["i_link_g", "i_in_g", "cf_p.i_link_f", "cf_p.i_in_f", "i_front"], "i_far_z": ["i_far_e", "i_link_e", "i_in_e", "cm_p.i_link_m", "cm_p.i_in_m"],
-          "i_far_l": ["i_far_z", "i_link_z1", "i_link_z2", "i_link_z3", "i_in_z1", "i_in_z2", "i_in_z3"]},
+          "i_far_l": ["i_far_z", "i_link_z1", "i_link_z2", "i_link_z3", "i_in_z1", "i_in_z2", "i_in_z3"], "i_far_y": ["i_far_l", "cl_p.i_link_l", "cl_p.i_in_l"],
+          "cf_p.i_far_f": ["i_link_g", "i_in_g", "cf_p.i_link_f", "cf_p.i_in_f"], "cm_p.i_far_m": ["i_far_e", "i_link_e", "i_in_e", "cm_p.i_link_m", "cm_p.i_in_m"],
+          "cl_p.i_far_c": ["i_far_l", "cl_p.i_link_l", "cl_p.i_in_l"],
+          "i_ah_y": ["i_far_y", "i_link_y3", "i_in_y3", "i_link_y2", "i_in_y2", "i_t_y1", "i_t_y2", "i_t_y3", "i_ti"], "i_ah_l": ["cl_p.i_far_c", "i_t_lf", "i_ti"],
+          "i_ah_z": ["i_far_z", "i_link_z3", "i_in_z3", "i_link_z2", "i_in_z2", "i_t_z1", "i_t_z2", "i_t_z3", "i_ti"], "i_ah_m": ["cm_p.i_far_m", "i_t_mf", "i_ti"],
+          "i_ah_b": ["cf_p.i_far_f", "i_far_e", "i_t_e", "tf.i_t_f", "i_mrc", "i_ti", "i_kline"]},
     cases={x: ("loc", range(15)) for x in ("i_sent", "i_where")},          # case by case over the place of the message followed
     near={"cl_p.i_in_l": ([r"i_far_l", r"cl_p\[#\]\.i_(in|link)_l", r"i_full", "i_g"], [])})
 

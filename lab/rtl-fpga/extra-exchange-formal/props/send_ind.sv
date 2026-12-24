@@ -421,7 +421,7 @@ module send_ind (
   function automatic logic inside_(input logic [BB-1:0] a, input logic [8:0] n, input logic [BB:0] room);
     logic [BB-1:0] o; o = a - R[BB-1:0]; inside_ = n == 0 || (BB+1)'(o) + (BB+1)'(n) <= room; endfunction
   wire [BB:0] room = norm ? left_all : MOST;
-  function automatic logic far(input logic [BB-1:0] a); logic [BB-1:0] o; o = a - R[BB-1:0]; far = 9'(o) >= n_g; endfunction
+  function automatic logic far(input logic [BB-1:0] a); far = n_g == 0 || a != R[BB-1:0]; endfunction          // not the next line to be read, while g has some
   always_comb if (started) begin
     i_R: assert (R == lo + (BB+1)'(w_data) + (BB+1)'(s_data));
     if (norm) begin
@@ -443,15 +443,16 @@ module send_ind (
     if (norm || f_later[0]) i_link_g: assert (link(dut.g_w, n_g, p_f[0]));
     i_in_g: assert (inside_(dut.g_w, n_g, room));
     // stepping stones: what comes after the stages g..f, e..m, z is not at the front while g has lines (they follow from link and inside, in the same state)
-    if (norm && n_g != 0) begin i_far_e: assert (far(p_e)); i_far_z: assert (far(p_z3)); i_far_l: assert (far(p_l)); end
+    if (norm) begin i_far_e: assert (far(p_e)); i_far_z: assert (far(p_z3)); i_far_l: assert (far(p_l)); i_far_y: assert (far(p_y3)); end
   end
   for (genvar i = 0; i < 4; i++) begin : cm_p
-    always_comb if (started && norm) begin i_link_m: assert (link(s_m[i], n_m[i], p_m[i+1])); i_in_m: assert (inside_(s_m[i], n_m[i], left_all)); end
+    always_comb if (started && norm) begin i_link_m: assert (link(s_m[i], n_m[i], p_m[i+1])); i_in_m: assert (inside_(s_m[i], n_m[i], left_all)); if (n_m[i] != 0) i_far_m: assert (far(s_m[i])); end
   end
   for (genvar i = 0; i < 8; i++) begin : cf_p
     always_comb if (started) begin
       if (norm || f_later[i+1]) i_link_f: assert (link(s_f[i], n_f[i], p_f[i+1]));
       i_in_f: assert (inside_(s_f[i], n_f[i], room));
+      if (n_f[i] != 0) i_far_f: assert (far(s_f[i]));
     end
   end
   for (genvar i = 0; i < 64; i++) begin : cl_p
@@ -460,6 +461,7 @@ module send_ind (
     always_comb if (started && norm) begin
       i_link_l: assert (link(st, n_l[i], 7'(a) + 7'd1 == lots ? p_y3 : dut.lf[(i + 1) % 64][32 +: BB]));
       i_in_l: assert (inside_(st, n_l[i], left_all));
+      if (n_l[i] != 0) i_far_c: assert (far(st));
     end
   end
 
@@ -569,6 +571,13 @@ module send_ind (
     if (fv3) i_y3s: assert (dut.y3_s == f3);
     if (dut.midway && !dut.discard && dut.l_a != {5'd0, me}) i_fv: assert (fv1);
     if (dut.i_v) i_selfa: assert (dut.i_self == (dut.i_a == {5'd0, me}));
+    if (whole && mr_c == 0 && !(dut.g_v && F[x_g].tag == 2'd1) && (norm || some)) begin          // before its first line is read: not at the front
+      if (loc == Y1 || loc == Y2 || loc == Y3) i_ah_y: assert (far(ts[BB-1:0]));
+      if (loc == LF) i_ah_l: assert (far(ts[BB-1:0]));
+      if (loc == Z1 || loc == Z2 || loc == Z3) i_ah_z: assert (far(ts[BB-1:0]));
+      if (loc == MF) i_ah_m: assert (far(ts[BB-1:0]));
+      if (on_bus) i_ah_b: assert (far(ts[BB-1:0]));
+    end
     if (whole && (norm || any)) begin
       if (waits && (norm || some)) i_where: assert (mr_c != 0 ? te - R == (BB+1)'(U) : te - R >= (BB+1)'(tn) && te - R <= MOST);     // its lines are the next to be read, once the first was
       if (on_bus) i_mrc: assert (mr_c + U == 9'(tn));
