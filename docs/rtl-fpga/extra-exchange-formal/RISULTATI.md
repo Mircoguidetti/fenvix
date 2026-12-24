@@ -14,10 +14,30 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | tabella del CRC (`fnxs_crc.svh`) | uguale alla definizione di CRC-32C per ogni riga e ogni registro | provato | tutti i casi | originale |
 | `fnxs_send` | regole del bus, posti nell'anello, testate, campanelli, righe, crediti, CRC | quasi finito: ogni proprietà provata almeno una volta, manca il giro completo sulla versione finale | induzione | originale, misure vere |
 | `fnxs_send` | ogni campanello attivo si ripete: al più 512 cicli per ogni partecipante attivo, più 11 | provato | per sempre | originale |
-| `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | in corso: circa due terzi delle proprietà provate, nessuna violazione | induzione | originale, con 8 letture in volo (parametro `NID`); poi con le 24 vere |
+| `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | in corso: 118 proprietà su 144 provate, nessuna violazione | per sempre, quando saranno tutte provate | originale, misure vere (24 letture in volo) |
 | `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | proprietà scritte; `fnx4_passo` senza violazioni fino al ciclo 13, le altre due ancora da far girare | in corso | limitata | originali, con parametri piccoli |
 
-Guasti messi apposta: 63 visti su 63 (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`).
+Guasti messi apposta: 63 visti su 63 (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`). Altri 113 sono scritti e ancora da far girare (38 `fnxs_send`, 32 `fnxs_receive`, 43 `fnx4_*`).
+
+**Come leggere "per sempre".** Due pezzi: (1) la prova controlla i primi 3 cicli dopo il reset; (2) da qualunque stato in cui valgono tutte le proprietà, valgono anche al ciclo dopo. Insieme fanno una prova per qualunque numero di cicli. Per il pezzo 2 servono anche proprietà "di dentro" (nomi `i_…`), che guardano i registri del modulo. Quelle che contano per chi sta fuori si chiamano `a_…`.
+
+## Ipotesi sull'ambiente
+Se una di queste non è vera nella macchina reale, la prova non vale per quel caso.
+- **Tutti:** reset solo al primo ciclo; dopo lo spegnimento si riaccende solo quando il modulo dice `quiet`; numero della FPGA, anello, sessione, partecipanti e indirizzi non cambiano mai; anelli da 512 a 32.768 righe; una FPGA non è fra i propri partecipanti.
+- **`fnxs_send`:** nessun credito verso sé stessa alla porta del modulo (lo garantisce `fnxs_exchange`, provato); la risposta di scrittura arriva solo dopo l'indirizzo e l'ultimo dato; chi legge dice di aver letto solo righe già scritte; dall'altro anello non arrivano più righe di quante ne stanno oltre l'ultima testa detta.
+- **`fnxs_receive`:** la memoria può rispondere in qualunque ordine, con qualunque ritardo, mescolando le letture, con **qualunque contenuto** (vecchio, sbagliato, scritto a metà) e con errori di lettura; il mittente della stessa FPGA avanza al più di 256 righe per ciclo e mai oltre un anello (queste due cose sono proprietà di `fnxs_send`).
+- **`fnxs_exchange`:** dei due moduli dentro si usano solo proprietà provate su di loro.
 
 ## Errori
 Nessuno finora.
+
+## Osservazioni (BASSO, non sono errori)
+1. `fnxs_send.idle` ("niente da mandare") resta acceso per un ciclo dopo che un credito è stato preso. Nessuna regola del contratto usa `idle` per decidere, ma chi lo legge da fuori deve guardarlo due volte. Soluzione, se serve: aggiungere `!cr_v` alla riga di `idle`, come c'è già `!tx_v`.
+2. `fnxs_receive`: il parametro `NID` deve essere un multiplo di 8, perché i sondaggi si liberano con i 3 bit bassi del numero di lettura. Il solo valore usato, 24, va bene. Soluzione: una riga di controllo nel modulo che si ferma con un messaggio.
+3. I registri di configurazione scritti dopo lo spegnimento ma prima di `stopped` sono accettati, mentre sul bus possono ancora uscire campanelli che usano numero e sessione. L'ordine della regola 7 del contratto lo evita già. Soluzione, se si vuole più sicurezza: rifiutare la scrittura finché `stopped` è 0.
+
+## Che cosa non è provato
+- I due moduli insieme, con la memoria in mezzo: ognuno è provato da solo, e le ipotesi dell'uno sono proprietà dell'altro, ma non c'è una prova unica di tutta la catena.
+- Il guscio `exchange_shell` intero, il collegamento vero con AWS, i tempi del circuito.
+- Il CRC non prende tutti gli errori possibili (32 bit): è provato che è calcolato e controllato bene, non che nessuna riga sbagliata possa mai avere lo stesso CRC.
+- "Non si blocca" per `fnxs_send` e `fnxs_receive`: ancora da fare, sarà una prova fino a un numero di cicli.

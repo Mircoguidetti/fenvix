@@ -8,7 +8,7 @@
    (what the outside sees) may also use the i_* ones in that same state: they are proved apart, never from an a_* of the same state, so there is no circle.
    A few i_* also use other i_* of the same state, listed by the job (`uses`): the script checks that there is no circle there either.
 Runs itself again under the Python of OSS CAD Suite, whose smtio.py does the talking with the solver. Results: results/induction/JOB.tsv"""
-import hashlib, os, re, shutil, subprocess, sys, time
+import hashlib, os, re, resource, shutil, signal, subprocess, sys, time
 from pathlib import Path
 
 suite = Path(shutil.which("yosys-smtbmc")).resolve().parent.parent
@@ -23,8 +23,19 @@ import run as R
 
 def make_solver(smt2, top, k, solver, limit):
     from smtio import SmtIo, SmtOpts
+
+    class Smt(SmtIo):
+        def p_read(self):                        # the original gives back "" forever when the solver is dead
+            data = super().p_read()
+            if data == "":
+                raise EOFError("the solver died")
+            return data
+
+        def __del__(self):                       # the original kills the whole group of processes, us included
+            if self.p is not None:
+                self.p.kill(); self.p = None
     so = SmtOpts(); so.solver = solver; so.unroll = solver in ("bitwuzla", "yices"); so.timeinfo = False; so.timeout = limit; so.logic = "QF_ABV" if solver == "yices" else None
-    smt = SmtIo(opts=so)
+    smt = Smt(opts=so)
     for line in smt2.read_text().splitlines():
         smt.write(line)
     for s in range(k + 1):
@@ -35,11 +46,23 @@ def make_solver(smt2, top, k, solver, limit):
     return smt
 
 
+def alarm(*_):
+    raise TimeoutError("stuck")
+
+
+def guard():
+    """In every worker: a solver that dies can leave smtio.py reading forever, with a string that grows. A limit on the memory, and an alarm (see prove)."""
+    resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
+    signal.signal(signal.SIGALRM, alarm)
+
+
 def prove(a):
-    """The solvers one after the other: 30 seconds for each of them but the last, which has all the time."""
+    """The solvers one after the other: 30 seconds for each of them but the last, which has all the time (8 seconds in the second round, where bitwuzla is almost always the one)."""
     solvers, total = a[3].split(","), 0
     for x in solvers:
-        res = prove_with((*a[:3], x, a[4] if x == solvers[-1] else 30, *a[5:]))
+        signal.alarm(a[4] + 90)
+        res = prove_with((*a[:3], x, a[4] if x == solvers[-1] else min(30, a[4]) if a[4] <= 75 else 8, *a[5:]))
+        signal.alarm(0)
         total += res[2]
         if res[1] in ("proved", "NOT INDUCTIVE"):
             break
@@ -51,7 +74,7 @@ def prove_with(a):
     "No counterexample" with some of the hypotheses is also true with all of them; a counterexample which breaks none is a real one (of the step)."""
     smt2, top, k, solver, limit, name, ids, show, everything, inner, uses = a
     t = time.time()
-    text, r, n = "", "error", 0
+    text, r, n, smt = "", "error", 0, None
     try:
         smt = make_solver(smt2, top, k, solver, limit)
         smt.write("(assert (or false " + " ".join(f"(not (|{top}_a {i}| s{k}))" for i in ids) + "))")
@@ -76,9 +99,11 @@ def prove_with(a):
                     text += f"{net[-26:]:>26} " + " ".join(f"{smt.bv2hex(smt.get(smt.net_expr(top, f's{s}', path))):>10}" for s in range(k + 1)) + "\n"
                 except BaseException:
                     text += f"{net[-26:]:>26} ?\n"
-        smt.p_close()
     except BaseException as e:
         r = f"error {e!r}"[:80]
+    finally:
+        if smt is not None and smt.p is not None:
+            smt.p.kill(); smt.p.wait()
     return name, {"unsat": "proved", "sat": "NOT INDUCTIVE"}.get(r, r), time.time() - t, text, n
 
 
@@ -131,7 +156,7 @@ def main():
     bad, last = 0, int(opt["-t"])
     first = min(last, int(opt["-1"]))
     # two rounds: a short one, then what is left with all the time, the properties inside a loop one copy at a time
-    with mp.get_context("spawn").Pool(int(opt["-j"])) as pool:
+    with mp.get_context("spawn").Pool(int(opt["-j"]), guard) as pool:
         todo = [(g, i, first) for g, i in wanted.items() if g not in known]
         while todo:
             again = []
