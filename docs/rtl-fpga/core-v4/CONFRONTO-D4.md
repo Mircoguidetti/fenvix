@@ -85,12 +85,14 @@ morto con le parole non lette (+1). Queste due servono a tutte le strade, e il l
 | Compilatore per 8 FPGA | 3 | 6 | 10 |
 | Divisione in due passi, stato morto, parole non lette | 2 | 2 | 2 |
 | Attacco alla shell | 0 | 0 | 2 |
-| Scambio fra FPGA nella CL (PCIM) | 5 | 5 | 5 |
+| Scambio fra FPGA nella CL (PCIM), solo il modulo (nota sotto) | 5 | 5 | 5 |
 | Scambio veloce dentro il core di oggi | 5 | 5 | 0 |
 | Programma host | 11,5 | 11,5 | 14,5 |
 | Comandi AWS, programma e memoria nelle URAM | 1,5 | 1,5 | 2 |
 | **Totale** | **28** | **31** | **35,5** |
 
+- **Scambio, nota del 23/12:** i totali restano quelli del giorno del confronto. I 5 giorni sono il solo modulo, già fatto (`../scambio-pcim/RISULTATI-scambio.md` §5). L'innesto nella CL è di altri 2 giorni (STIMATO, `../scambio-pcim/PROGETTO-scambio.md` §6):
+  1 è la parte che non dipende dalla sintesi, già scritta in `../exchange-shell/` (a che punto è: il suo `RISULTATI.md`), 1 si fa dopo la sintesi di prova. I 2 giorni sono uguali nelle tre strade, quindi il confronto non cambia.
 - **O8 non è nei totali:** 2,5-3 giorni, uguali per tutte le strade (già approvata, D5 di `PIANO-v4.md`).
 - **Sintesi:** 30 per 299 € (9,97 € l'una a 11 ore) in tutte le strade, una volta sola se si fanno sul core giusto. Farle sul core di oggi così com'è vuol dire pagarle due volte.
 - I lavori simili sono finiti molto prima della stima (core v4: 18 giorni stimati, mezza giornata), ma vale per tutte e tre le strade.
@@ -109,7 +111,7 @@ morto con le parole non lette (+1). Queste due servono a tutte le strade, e il l
    - *Se la v4 è sotto il 95 %, non sta nella FPGA o supera le 16 ore,* un tentativo solo: si corregge quel punto (1-2 giorni) e si rifà la sintesi (9-20 €, sempre dentro le 5). Se non basta, B.
      Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra sintesi, dentro le 5; se è sotto anche lì, B. Il tentativo si conta dalla prima sintesi andata male, cioè sotto il 95 % o non riuscita (tabella in `PIANO-sintesi-v4.md` §4).
    - *Soldi:* le sintesi approvate sono 5 e circa 75 €. Con questa carta se ne usano di solito 3, compresa quella in corso; se le 5 o i 75 € finiscono, serve un sì di Mirco.
-3. **Poi, 0 €:** lo scambio fra le FPGA nella CL (PCIM, 5 giorni), programma e memoria nelle URAM (già in §4), O8 e il compilatore. Servono a tutte le strade. Se la strada è la B, anche lo scambio veloce dentro
+3. **Poi, 0 €:** lo scambio fra le FPGA nella CL (PCIM: il modulo è fatto, resta l'innesto; nota in §4), programma e memoria nelle URAM (già in §4), O8 e il compilatore. Servono a tutte le strade. Se la strada è la B, anche lo scambio veloce dentro
    il core di oggi (5 giorni, già in §4).
    *Se il PCIM non funziona:* si torna allo scambio fatto dall'host, ma con una barriera attiva da 1-2 µs (da misurare): così la A fa 5,1-5,8 volte Verilator (STIMATO dai margini di `RISULTATI-LR10.md` §4, con in più lo scambio dentro la macchina).
 4. **Una sintesi alla taglia di lr10** con la CL completa (9-20 €, dentro le 5): 331 core per FPGA con O8, come da D5; se non ci stanno, 266. A 331 la v4 vuole 1.743 BRAM su 1.680, quindi la sua coda degli
