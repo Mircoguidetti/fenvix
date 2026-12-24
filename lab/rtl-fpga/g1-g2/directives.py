@@ -345,13 +345,19 @@ def _squeeze(text):
 
 
 # what changes nothing in the chip, once the times are not in its text (TIME); all the rest counts (round 39, MEDIUM)
-HARMLESS = re.compile(rf'({STRING})|/\*verilator\s+(?:lint_|tracing_|coverage_|public|(?:no_)?inline_|split_var|isolate_|hier_|unroll_)[^*]*\*/|' +
+HARMLESS = re.compile(rf'({STRING})|/\*verilator\s+(?:lint_|tracing_|coverage_|public|(?:no_)?inline_|split_var|isolate_|hier_|unroll_|forceable|tag)[^*]*\*/|/\*\s*\*/|' +
                       '|'.join(rf'`{k}{v}(?![\w$])' for k, v in PASS.items() if k not in ('default_nettype', 'unconnected_drive', 'nounconnected_drive')) +
                       r'|`default_nettype\s+(?:none|wire)(?![\w$])', re.S)
-# a comment in the chip files that counts
-CASE_COMMENT = r'/[/*]\s*(?:[vV]erilator\s+timing_|(?:[vV]erilator|synopsys|cadence|pragma|ambit synthesis)\b[^\n]*?_case)'
+def _counts(comment):
+    """True if Verilator reads a comment of the chip files and it can change the chip."""
+    m = re.match(r'/[/*]\s*[vV]erilator\s+(.*?)\s*(?:\*/)?$', comment, re.S)
+    if m:
+        return not HARMLESS.fullmatch(f'/*verilator {m.group(1)}*/')
+    return re.match(r'/[/*]\s*(?:synopsys|cadence|pragma|ambit synthesis)\b.*?_case', comment, re.S) is not None
+
+
 # a number with a unit, whose value depends on the time scale; after a # it is a delay
-TIME = re.compile(rf"""({STRING}|\btime(?:unit|precision)\b[^;]*;)|(?<![\w.$'#])\d[\d_]*(?:\.[\d_]+)?[munpf]?s(?![\w$])|\$time(?:unit|precision)\b""", re.S)
+TIME = re.compile(rf"""({STRING}|/\*.*?\*/|\\\S+|#\s*\d[\d_.]*(?:[munpf]?s)?(?![\w$])|\btime(?:unit|precision)\b[^;]*;)|(?<![\w.$'#])\d[\d_]*(?:\.[\d_]+)?[munpf]?s(?![\w$])|\$time(?:unit|precision)\b""", re.S)
 
 
 def _chip_text(text):
@@ -397,6 +403,8 @@ class Skeleton:
         self.files, self.dir = list(files), tempfile.TemporaryDirectory(prefix='fnx_dir_')
         self.base = run(*self.files)
         time = next((m.group(0) for m in TIME.finditer(HARMLESS.sub(lambda m: m.group(1) or ' ', self.base)) if not m.group(1)), None)
+        if re.search(r'\$exit(?![\w$])', re.sub(STRING, '', self.base)):     # the converter forgets it (round 40, MEDIUM)
+            _stop('$exit in the chip: the wrapper cannot end the program')
         if time:        # the engine has its value with one time scale, a bench can leave another (round 39, MEDIUM)
             _stop(f'{time}: a time used as a value changes with the `timescale, and the wrapper cannot follow it')
         self.measure()
@@ -524,7 +532,7 @@ class Skeleton:
         if isinstance(node, Cond):
             return any(self.code(x) for _h, ns in node.branches for x in ns)
         if node.kind == 'text':
-            return bool(re.sub(r'//[^\n]*|/\*.*?\*/', lambda m: '_' if re.match(CASE_COMMENT, m.group(0)) else '', node.raw, flags=re.S).strip())
+            return bool(re.sub(r'//[^\n]*|/\*.*?\*/', lambda m: '_' if _counts(m.group(0)) else '', node.raw, flags=re.S).strip())
         if node.kind == 'use' and node.id in self.at:
             return not self.effect(node)
         if node.again is not None and not node.nodes:
@@ -718,7 +726,11 @@ class Skeleton:
                 self.put(self.line_of(x))
             elif package and x.kind == 'use' and self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}:
                 _stop(f'macro {x.name}, with `__LINE__ or `__FILE__, written after a name or an operator without a space')
-            self.put(x.raw + x.after)
+            raw = x.raw
+            if package and 'endpackage' in raw:     # a lint comment after it is not for the wrapper (round 40, MEDIUM)
+                a, b, c = raw.partition('endpackage')
+                raw = a + b + re.sub(r'//\s*[vV]erilator\s+lint_[^\n]*|/\*\s*[vV]erilator\s+lint_.*?\*/', ' ', c, flags=re.S)
+            self.put(raw + x.after)
         if x.kind == 'use' and x.id in self.at and not self.effect(x) and not package:
             self.check(x)
         if package and x.id == package[2]:

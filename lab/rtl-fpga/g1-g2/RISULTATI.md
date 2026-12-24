@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (127 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 39"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
+  confronta il testo delle sue macro (137 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 40"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -111,7 +111,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
 | `prova_pico.sh`, `banco/tb_pico_porte.sv`, `esadecimale.py` | prova di G1 su PicoRV32 con i banchi di G0 |
 | `prova_semi.py`, `risultati/semi.txt` | quante volte il confronto a ingressi a caso prende un guasto noto, cambiando il seme |
 | `directives.py` | le direttive e le macro del chip ripetute nel guscio, e la prova con il preprocessore (giro 35) |
-| `prova_casi.sh`, `cases/round35/`, `cases/round36/`, `cases/round37/`, `cases/round38/`, `cases/round39/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35-39) |
+| `prova_casi.sh`, `cases/round35/`, `cases/round36/`, `cases/round37/`, `cases/round38/`, `cases/round39/`, `cases/round40/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35-40) |
 | `prova_lettore.py`, `cases/lettore_safe.txt` | errori messi apposta nel lettore delle direttive (giri 35 e 36) |
 | `rifai_g12.sh` | tutte le prove da una cartella nuova |
 
@@ -1035,6 +1035,22 @@ Limite: un commento per Verilator sopra la guardia di un header fa rileggere l'h
 - Con `-Wall`, i commenti `lint_off` e `lint_on` intorno a un package valgono come nel chip (`wall_comment_*`).
 - Bassi: la parola `` `timescale `` in una stringa, un esponente fatto da una macro, le righe `PROOF_STOP` non stampate su GitHub Actions, casi per le fermate nuove.
 
+### Giro 40 (24/12)
+
+**Non pulito**: 1 ALTO, trovato da tutti e due i revisori, 3 MEDIO (`.../82-...` e `83-...`). Corretti, con 10 casi in `cases/round40/`:
+
+- **I controlli sull'albero di Verilator guardavano solo i moduli (ALTO, c'era già).** Un ritardo su un filo di una `interface`, e in una `interface` o in una funzione di un package un indice che può uscire o un
+  `unique case`, passavano in silenzio (chip `20 q 3, 30 q 10`, guscio `20 q 10, 30 q 17`). Ora i controlli guardano anche le interface e le funzioni dei package che il chip chiama; una funzione che
+  nessuno chiama non ferma (`interface_*`, `package_*`).
+- `$exit` nel chip era dimenticato (`exit_in_chip`); un `lint_restore` dopo un package fermava `genera.py` (`lint_restore_after_package`).
+- I commenti per Verilator che non cambiano il chip sono ora una lista sola, usata dal confronto e dal guscio (`harmless_comment_in_ifdef`); `# 10ns`, un nome con un escape e un commento non sono tempi usati
+  come valore (`units_not_values`).
+- `prova_casi.sh` costruisce il chip anche per i casi in cui `genera.py` si deve fermare.
+
+Lo specialista gstack ha anche provato 182 forme di chip (pilotaggi, reti speciali, UDP, eventi, `casex`/`casez`, segno, divisioni, latch, chiamate di sistema) alla ricerca di altre cose dimenticate: si fermano o danno le righe del chip.
+
+**Limite.** Un tempo usato come valore ferma `genera.py` anche quando il chip ha il suo `` `timescale `` o `timeunit` e il valore non può cambiare, e anche in una costante che la logica non usa.
+
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
 Numeri della corsa di `rifai_g12.sh` (sezione sotto); le prime corse a mano hanno dato gli stessi.
@@ -1287,6 +1303,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 37 | PULITO: 0 CRITICO, 0 ALTO, circa 8 MEDIO, una decina di BASSO (`.../76-review-giro37.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../77-revisore-esterno-giro37.md`) | MEDI corretti (sezione "Giro 37"); le correzioni passano da un revisore nuovo (giro 38). |
 | 38 | PULITO: 0 CRITICO, 0 ALTO, 4 MEDIO, 5 BASSO (`.../78-review-giro38.md`) | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO, 1 BASSO (`.../79-revisore-esterno-giro38.md`) | MEDI, quasi tutti fermate senza motivo nate nel giro 37, corretti (sezione "Giro 38"). |
 | 39 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 6 BASSO (`.../80-review-giro39.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`.../81-revisore-esterno-giro39.md`) | ALTO vecchio: il ritardo su un filo dimenticato dal convertitore. Corretto con i MEDI (sezione "Giro 39"). |
+| 40 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 4 BASSO (`.../82-review-giro40.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO (`.../83-revisore-esterno-giro40.md`) | Lo stesso ALTO: i controlli non guardavano interface e package. Corretto (sezione "Giro 40"). |
 
 ## Rifatto da zero
 

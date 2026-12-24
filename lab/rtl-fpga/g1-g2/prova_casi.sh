@@ -1,9 +1,9 @@
 #!/bin/bash
-# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 39 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
+# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 40 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
 # chip and the wrapper are built with the same bench, the same Verilator options and the same file before them, in the
 # folder of the case, with relative file names. The wrapper must print the lines of the chip and end with the same code,
-# or not build and say the name in the table, or genera.py must stop with the text after `genera`; the chip must always run and print something. Options for genera.py are in
-# the file genera.args of the folder. A folder that no table names is an error. Exits with 1 if a case is not as expected.
+# or not build and say the name in the table, or genera.py must stop with the text after `genera`; the chip must always
+# run and print something. Options for genera.py are in the file genera.args of the folder. A folder that no table names is an error. Exits with 1 if a case is not as expected.
 # Usage: bash prova_casi.sh WORK [REGEX of the names]
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); mkdir -p "$1"; WORK=$(cd "$1" && pwd); ONLY=${2:-.}
@@ -26,14 +26,18 @@ generate() {  # generate FOLDER TOP CHIP: once for all the cases of a chip
   rm -rf "$d"; cd "$CASES/$1" && "$PY" -I "$HERE/genera.py" --top "$2" --verilog "$3" -I . -o "$d" "${more[@]}" > "$d.log" 2>&1 || touch "$d.failed"
 }
 one() {
-  local n=$1 f=$2 tops=$3 chips=$4 tb=$5 o=$6 pre=$7 want=$8 w=$WORK/$1 a="" b rc crc=125 t c=() g=() vl=$VL how=(--binary --top-module tb) x=Vtb
+  local n=$1 f=$2 tops=$3 chips=$4 tb=$5 o=$6 pre=$7 want=$8 w=$WORK/$1 a="" b rc crc=125 stops="" t c=() g=() vl=$VL how=(--binary --top-module tb) x=Vtb
   [[ "$tb" = *.cpp ]] && how=(--cc --exe --build --top-module "$tops") x=V$tops
   rm -rf "$w"; mkdir -p "$w"; cd "$CASES/$f" || return
   [ "$o" = WALL ] && o='' vl=$VL_WALL       # with every warning, and a warning stops the build
   for t in $chips; do c+=("$t"); done
   for t in $tops; do
-    [[ "$want" = genera\ * ]] && { if grep -qF -- "${want#genera }" "$WORK/gen-${f//\//-}-$t.log" && [ -e "$WORK/gen-${f//\//-}-$t.failed" ]; then
-      echo "$n: ok, $want"; else echo "$n: WRONG, genera.py does not stop as expected: $(tail -1 "$WORK/gen-${f//\//-}-$t.log" | cut -c1-300)"; fi; return; }
+    if [[ "$want" = genera\ * ]]; then
+      stops="$n: ok, $want"
+      grep -qF -- "${want#genera }" "$WORK/gen-${f//\//-}-$t.log" && [ -e "$WORK/gen-${f//\//-}-$t.failed" ] || {
+        echo "$n: WRONG, genera.py does not stop as expected: $(tail -1 "$WORK/gen-${f//\//-}-$t.log" | cut -c1-300)"; return; }
+      continue
+    fi
     [ -e "$WORK/gen-${f//\//-}-$t.failed" ] && { echo "$n: WRONG, genera.py stops: $(tail -1 "$WORK/gen-${f//\//-}-$t.log" | cut -c1-300)"; return; }
     g+=("$WORK/gen-${f//\//-}-$t/guscio_$t.sv" "$WORK/gen-${f//\//-}-$t/guscio_$t.cpp")
   done
@@ -41,6 +45,7 @@ one() {
   $vl "${how[@]}" $o -I. -Mdir "$w/chip" ${pre:+"$pre"} "${c[@]}" "$tb" > "$w/chip.log" 2>&1 && {
     timeout 60 "$w/chip/$x" > "$w/chip.txt" 2>&1; crc=$?; a=$(grep -v '^- ' "$w/chip.txt"); }
   [ "$crc" -lt 124 ] && [ -n "$a" ] || { echo "$n: WRONG, the chip does not run"; return; }
+  [ -n "$stops" ] && { echo "$stops"; return; }
   # shellcheck disable=SC2086
   if $vl "${how[@]}" $o -I. -Mdir "$w/wrapper" ${pre:+"$pre"} "${g[@]}" "$HERE/guscio_comune.cpp" "$HERE/nomi.cpp" "${LINK[@]}" "$tb" > "$w/wrapper.log" 2>&1; then
     timeout 60 "$w/wrapper/$x" > "$w/wrapper.txt" 2>&1; rc=$?; b=$(grep -v '^- \|^guscio .* Vcycle' "$w/wrapper.txt")

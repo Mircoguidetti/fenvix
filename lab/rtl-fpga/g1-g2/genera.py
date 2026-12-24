@@ -164,7 +164,7 @@ def porte_da_verilog(file_v, top):
         source = json.load(open(os.path.join(d, source[0])))
     # names with an index written as one escaped name (`\\count_reg[0] ` of a netlist): not an instance array
     escaped = {x for f in file_v for x in re.findall(r'\\(\S+\[-?\d+\])(?=\s)', open(f, errors='surrogateescape').read())}
-    tipi, moduli = {}, []
+    tipi, moduli, others = {}, [], []
 
     def visita(n):
         if isinstance(n, dict):
@@ -172,6 +172,8 @@ def porte_da_verilog(file_v, top):
                 tipi[n['addr']] = n
             if n.get('type') == 'MODULE':
                 moduli.append(n)
+            elif n.get('type') in ('IFACE', 'PACKAGE'):
+                others.append(n)
             for v in n.values():
                 visita(v)
         elif isinstance(n, list):
@@ -206,12 +208,23 @@ def porte_da_verilog(file_v, top):
                 enums[n['name']] = e
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
-    for m in moduli:        # the converter forgets the delay of a net (round 39, HIGH; the other delays stop it)
+    # an interface is part of the chip as a module is, and so are the functions of a package that the chip calls (round 40, HIGH)
+    chip = moduli + [m for m in others if m['type'] == 'IFACE']
+    functions = {f.get('addr'): (m, f) for m in others if m['type'] == 'PACKAGE' for f in _nodi(m.get('stmtsp'), ('FUNC', 'TASK'))}
+    todo, called = list(chip), []
+    while todo:
+        for r in _nodi(todo.pop(), ('FUNCREF', 'TASKREF', 'METHODCALL')):
+            if r.get('taskp') in functions:
+                m, f = functions.pop(r['taskp'])
+                called.append({'type': 'PACKAGE', 'name': m.get('name'), 'stmtsp': [f]})
+                todo.append(f)
+    chip += called
+    for m in chip:          # the converter forgets the delay of a net (round 39, HIGH; the other delays stop it)
         for n in [*(x for x in _nodi(m.get('stmtsp'), ('VAR',)) if x.get('delayp')),
                   *(x for x in _nodi(m.get('stmtsp'), ('ASSIGNW',)) if any(True for _d in _nodi(x.get('timingControlp'), ('DELAY',))))]:
-            raise ErroreGuscio(f'module {m.get("name")}: a delay on a net or on an assign ({n.get("name") or n.get("loc")}): the wrapper has no '
+            raise ErroreGuscio(f'{m["type"].lower()} {m.get("name")}: a delay on a net or on an assign ({n.get("name") or n.get("loc")}): the wrapper has no '
                                f'delays inside a cycle')
-    return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi), \
+    return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(chip, tipi), \
         {**internals(albero, top, tipi, packages, escaped), 'enums': enums, 'declared': source_names(source),
          'continuous': {n: v for n, v in _continuous(cima[0], source, top).items() if n in porte}}
 
