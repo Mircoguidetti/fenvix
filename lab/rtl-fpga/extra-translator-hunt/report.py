@@ -12,7 +12,8 @@ TOPICS = {"signs_widths": "segni e larghezze", "partial_assign": "assegnamenti p
           "late_rewrites": "riscritture tarde di Verilator", "int_types": "elementi di memoria: spostamenti e confronti", "int_wide": "elementi di memoria in vettori larghi",
           "int_overflow": "elementi di memoria: prodotti e somme", "long_loops": "cicli di più di 64 giri", "sensitivity": "liste di sensibilità e blocchi combinatori",
           "late_constants": "costanti che si scoprono tardi", "self_dependent": "vettori che dipendono da se stessi",
-          "tables_and_order": "tabelle, case e ordine delle scritture", "corner_values": "valori estremi: divisioni, conteggi, spostamenti enormi"}
+          "tables_and_order": "tabelle, case e ordine delle scritture", "corner_values": "valori estremi: divisioni, conteggi, spostamenti enormi",
+          "known_operands": "conti fra costanti in variabili locali", "nets_and_names": "reti a più guide, istanze, nomi", "delayed_writes": "ordine delle scritture con <=", "latch_order": "latch e blocchi che si leggono a vicenda"}
 
 
 def rows(name):

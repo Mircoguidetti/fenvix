@@ -5,6 +5,7 @@
 A topic is a file cases/TOPIC.sv with many small circuits. Each one starts with a line
   //@ TOP RESET CLOCK          the last three arguments of check.py, for instance: //@ mul_signed - clk=2
 and goes on up to the next one. Every circuit is given to check.py in a file of its own, OUT/TOPIC/TOP.sv (OUT: $HUNT_OUT or /tmp/translator-hunt)."""
+import atexit
 import concurrent.futures
 import glob
 import hashlib
@@ -29,7 +30,7 @@ def other_judge(kind):
     -hold keeps the old value of an input 7 times out of 10, where the judge changes nearly all of them at every tick and hides a block that has not seen one of them change"""
     old, new = {"-Os": ('"-fcoroutines", "-O0"', '"-fcoroutines", "-Os"'), "-hold": ("d[n] = chosen_value(r, w, ref.aims.get(n)) if", "d[n] = (ref.now[n] if k and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n))) if")}[kind]
     global FRONT
-    top = os.path.join(OUT, "judge" + kind); shutil.rmtree(top, ignore_errors=True); root = os.path.normpath(os.path.join(FRONT, "..", ".."))   # a tree of links to the folders that front/ reads
+    top = os.path.join(OUT, f"judge{kind}-{os.getpid()}"); atexit.register(shutil.rmtree, top, True); root = os.path.normpath(os.path.join(FRONT, "..", ".."))   # a tree of links to the folders that front/ reads
     for folder, copied in (("", "traduttore-radice"), ("traduttore-radice", "front")):
         os.makedirs(os.path.join(top, folder))
         for name in os.listdir(os.path.join(root, folder)):

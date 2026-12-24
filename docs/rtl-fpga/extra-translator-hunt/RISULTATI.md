@@ -118,7 +118,11 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
 | tabelle, case e ordine delle scritture | 33 | 32 | 0 | 1 | 0 | 0 | 0 | 0 |
 | valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
-| **totale** | 754 | 618 | 60 | 11 | 36 | 25 | 3 | 1 |
+| conti fra costanti in variabili locali | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reti a più guide, istanze, nomi | 28 | 22 | 0 | 0 | 4 | 2 | 0 | 0 |
+| ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
+| **totale** | 851 | 698 | 60 | 11 | 51 | 27 | 3 | 1 |
 
 ### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)
 
@@ -149,7 +153,11 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
 | tabelle, case e ordine delle scritture | 33 | 32 | 0 | 1 | 0 | 0 | 0 | 0 |
 | valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
-| **totale** | 754 | 615 | 63 | 11 | 36 | 25 | 3 | 1 |
+| conti fra costanti in variabili locali | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reti a più guide, istanze, nomi | 28 | 22 | 0 | 0 | 4 | 2 | 0 | 0 |
+| ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
+| **totale** | 851 | 695 | 63 | 11 | 51 | 27 | 3 | 1 |
 
 ### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)
 
@@ -180,7 +188,11 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
 | tabelle, case e ordine delle scritture | 33 | 32 | 0 | 1 | 0 | 0 | 0 | 0 |
 | valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
-| **totale** | 754 | 619 | 60 | 10 | 36 | 25 | 3 | 1 |
+| conti fra costanti in variabili locali | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reti a più guide, istanze, nomi | 28 | 22 | 0 | 0 | 4 | 2 | 0 | 0 |
+| ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
+| **totale** | 851 | 699 | 60 | 10 | 51 | 27 | 3 | 1 |
 
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
@@ -189,14 +201,16 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | 32 bit | 14400 | 14328 | 72 | 0 | 0 | 0 | 0 | 0 |
 | 33 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 64 bit | 14400 | 14400 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 44640 | 44568 | 72 | 0 | 0 | 0 | 0 | 0 |
+| 70 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 60480 | 60408 | 72 | 0 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, costanti che arrivano da un campo, una porta o un vettore (`sweep-constants.tsv`)
 
 | larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|
+| 32 bit | 4080 | 4080 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 40 bit | 4080 | 3900 | 0 | 0 | 0 | 180 | 0 | 0 |
 | 64 bit | 4080 | 3820 | 8 | 0 | 0 | 252 | 0 | 0 |
 | 70 bit | 4080 | 3864 | 0 | 0 | 0 | 216 | 0 | 0 |
-| **totale** | 12240 | 11584 | 8 | 0 | 0 | 648 | 0 | 0 |
+| **totale** | 16320 | 15664 | 8 | 0 | 0 | 648 | 0 | 0 |
 <!-- end -->

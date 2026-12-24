@@ -1,0 +1,53 @@
+"""What the systematic searches share (shapes.py, bit_trees.py, case_sets.py): many small pieces in a circuit, tried again one by one when the circuit is not plainly equal.
+
+Options: [-j PROCESSES] [-g GROUP,...] [-s SECONDS] [-p PART/PARTS] [-hold or -Os] [-o TABLE]
+-s stops after so many seconds, -p takes a part of the circuits, -hold and -Os change the judge (see run.py), -o adds a line for each group to TABLE.
+Only the pieces that are neither equal nor "two answers" are printed: in the second case the translator does warn."""
+import argparse
+import concurrent.futures
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import run  # noqa: E402
+
+OUTCOMES = [o for o, _ in run.OUTCOMES] + ["slow", "broken"]
+
+
+def check(search, name, text, reset):
+    folder = os.path.join(run.OUT, search); os.makedirs(folder, exist_ok=True); path = os.path.join(folder, name + ".sv")
+    with open(path, "w") as h: h.write(text)
+    return run.judge((search, name, reset, "clk=2", path))[5:]
+
+
+def job(search, circuit, reset, group, number, some, end):
+    if time.time() > end: return None
+    name = f"{search}_{group}_{number}"; outcome, line = check(search, name, circuit(name, group, some), reset)
+    if outcome == "equal" and "NOTE" not in line: return [(x, "equal", "") for x in some]
+    out = [(x, *check(search, f"{name}_{k}", circuit(f"{name}_{k}", group, [x]), reset)) for k, x in enumerate(some)]
+    if outcome not in {o for _, o, _ in out} | {"equal"}: out.append(("pack", outcome, line))   # no piece does it alone: the pack is the circuit to look at
+    return out
+
+
+def main(search, groups, pieces, circuit, size, show=str, resets=()):
+    """groups: the names of the groups; pieces(group): all its pieces; circuit(top, group, pieces): the text; size: how many pieces in a circuit; resets: the groups with a reset r"""
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("-j", type=int, default=4); ap.add_argument("-g", default=",".join(map(str, groups)))
+    ap.add_argument("-s", type=float, default=1e9); ap.add_argument("-p", default="0/1"); ap.add_argument("-hold", action="store_true"); ap.add_argument("-Os", action="store_true"); ap.add_argument("-o"); o = ap.parse_args()
+    judge = "-hold" if o.hold else "-Os" if o.Os else ""; end = time.time() + o.s; part, parts = map(int, o.p.split("/")); lines = []; known = {str(g): g for g in groups}
+    if judge: run.other_judge(judge)
+    with concurrent.futures.ThreadPoolExecutor(o.j) as pool:
+        for g in (known[x] for x in o.g.split(",")):
+            every = list(pieces(g)); n = (len(every) + size - 1) // size; packs = {k: every[k::n] for k in range(n) if k % parts == part}   # neighbours are alike: they go to different circuits
+            score, missed = {}, 0
+            for f in concurrent.futures.as_completed([pool.submit(job, search, circuit, "r" if g in resets else "-", g, k, p, end) for k, p in packs.items()]):
+                if f.result() is None: missed += 1; continue
+                for x, outcome, line in f.result():
+                    score[outcome] = score.get(outcome, 0) + 1
+                    if outcome not in ("equal", "two answers"): print(f"{g}\t{x if x == 'pack' else show(x)}\t{outcome}\t{line[:300]}", flush=True)
+            print("#", g, f"pieces={len(every)}", " ".join(f"{k}={v}" for k, v in sorted(score.items())), f"circuits not tried={missed}", flush=True)
+            lines.append("\t".join([str(g), judge or "normal", o.p, *(str(score.get(k, 0)) for k in OUTCOMES), str(missed)]))
+            if o.o:
+                new = not os.path.exists(o.o)
+                with open(o.o, "a") as h: h.write(("\t".join(["group", "judge", "part", *OUTCOMES, "circuits not tried"]) + "\n" if new else "") + lines[-1] + "\n")
