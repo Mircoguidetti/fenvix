@@ -6,7 +6,7 @@ Medium: designs of 10,000 to 150,000 cells that whole.tsv calls whole (a design 
 The judgement in whole.tsv is ours, one line each with the reason. The share is a minimum: designs that no tool could read are counted as not medium.
 The interval is found in two ways that share no code: by the binomial formula, and by drawing many times from a list with a known number of medium chips.
 Large: the names of the plan and the ones found since (names.tsv). Large for sure when our own measure gives more than 150,000 logic cells; "published" when
-only somebody else has measured it (HighTide, arxiv.org/pdf/2606.04126); the others are not known yet."""
+only somebody else has measured it (HighTide, arxiv.org/pdf/2606.04126); "kept apart" when it is large but we do not know yet if it can be used; the others are not known yet."""
 import math
 import os
 import random
@@ -65,7 +65,7 @@ def large():
     groups = {}
     for x in table("names.tsv"):
         where, _, key = x["key"].partition(":"); row = found[where].get(key, {}) if where else {}
-        if row.get("group") in ("small", "medium", "large", "large by memory"): kind, number = "measured, " + row["group"], int(row["logic_cells"])
+        if row.get("group") in ("small", "medium", "large", "large by memory"): kind, number = "measured, " + row["group"] + (", kept apart" if x["note"].startswith("apart:") else ""), int(row["logic_cells"])
         elif x["published"]: kind, number = "large, published only", int(x["published"])
         else: kind, number = "not known", 0
         groups.setdefault(kind, []).append((-number, x["name"] + (f" {number:,}" if number else "") + (" *" if x["planned"] == "no" else "")))

@@ -8,7 +8,7 @@ sample	69	no	one memory with two ports
 sample	82	yes	RISC-V processor
 sample	87	no	copy of PicoRV32's own system, already counted
 sample	102	yes	VexRiscv processor
-sample	104	yes	AXI-Lite crossbar
+sample	104	no	AXI-Lite crossbar: the plan does not count what only connects
 sample	125	no	one memory with two ports
 sample	131	no	copy of the Ethernet MAC that is already in the list
 sample	136	no	switch of an array, a piece

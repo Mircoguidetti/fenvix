@@ -8,6 +8,7 @@
 #include <fstream>
 #include <memory>
 #include <random>
+#include <algorithm>
 #include <map>
 #include <set>
 #include <string>
@@ -67,6 +68,7 @@ static void words(vpiHandle array, std::vector<vpiHandle>& out) {
 
 static std::set<std::string> names;   // module and variable, to notice a width that the list does not have
 static int lost = 0;
+static std::map<std::string, long> unread; static long still = 0;   // unpacked structs: VPI cannot read them, so their bits count as never moved
 
 static void collect(vpiHandle scope, const std::map<std::string, std::vector<uint32_t>>& want, std::vector<Reg>& regs, std::set<std::string>& seen, const std::string& above) {
   if (!seen.insert(vpi_get_str(vpiFullName, scope)).second) return;
@@ -78,10 +80,13 @@ static void collect(vpiHandle scope, const std::map<std::string, std::vector<uin
     const bool array = vpi_get(vpiType, h) == vpiRegArray;
     const auto real = want.find(module + " " + vpi_get_str(vpiName, h) + " " + std::to_string(array ? 0 : vpi_get(vpiSize, h)));
     if (real == want.end()) {
+      const auto hidden = unread.find(module + " " + vpi_get_str(vpiName, h));
+      if (hidden != unread.end()) { fprintf(stderr, "# not readable, counted as never moved: %s %ld\n", vpi_get_str(vpiFullName, h), hidden->second); still += hidden->second; continue; }
       if (names.count(module + " " + vpi_get_str(vpiName, h))) { fprintf(stderr, "# another width: %s %d\n", vpi_get_str(vpiFullName, h), vpi_get(vpiSize, h)); ++lost; }
       continue;
     }
-    if (!array) {   // an unpacked struct has no value for VPI: it is named and left out
+    if (!array && std::all_of(real->second.begin(), real->second.end(), [](uint32_t x) { return !x; })) continue;   // a plain wire at this width
+    if (!array) {   // a value that VPI refuses is named and makes the chip not ready
       s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(h, &v); s_vpi_error_info e;
       if (vpi_chk_error(&e)) { fprintf(stderr, "# not read: %s\n", vpi_get_str(vpiFullName, h)); ++lost; continue; }
     }
@@ -102,6 +107,7 @@ int main(int argc, char** argv) {
   std::map<std::string, std::vector<uint32_t>> want;   // "MODULE NAME WIDTH" -> the real bits, 32 at a time from the lowest
   { std::ifstream f(argv[3]); std::string m, v, w, x;
     while (f >> m >> v >> w >> x) {
+      if (w[0] == '-') { unread[m + " " + v] = -std::stol(w); continue; }
       std::vector<uint32_t> bits; for (long i = x.size(); i > 0; i -= 8) bits.push_back(std::stoul(x.substr(std::max(0L, i - 8), std::min(8L, i)), nullptr, 16));
       bits.resize((std::stoi(w) + 31) / 32); want[m + " " + v + " " + w] = bits; names.insert(m + " " + v); } }
   std::vector<Reg> regs; std::set<std::string> seen;
@@ -125,7 +131,7 @@ int main(int argc, char** argv) {
       for (int w = 0; w < r.words; ++w) { const uint32_t x = v.value.vector[w].aval; if (!t) r.first[w] = x; r.moved[w] |= (x ^ r.first[w]) & r.real[w]; mix(x); }
     }
   }
-  long bits = 0, moved = 0, memories = 0, membits = 0, memmoved = 0;
+  long bits = still, moved = 0, memories = 0, membits = 0, memmoved = 0;
   for (auto& r : regs) {
     if (r.memory) {
       ++memories; std::vector<vpiHandle> all; words(r.h, all);
