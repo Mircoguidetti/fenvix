@@ -2,12 +2,14 @@
 
 directives.py promises that a mistake of its reader stops genera.py: the text of the chip comes from `verilator -E`, and
 chip and wrapper are compared with the preprocessor in many bench contexts. Here each piece the reader finds is read
-wrong, one at a time and in every way of MISTAKES, on small chips with many forms of directives and macros; genera.py's
+wrong, one at a time and in every way of LEAVES and CONDS, on small chips with many forms of directives and macros; genera.py's
 own chain (`chip_directives`) must stop, or write the same wrapper as without the mistake. A mistake that gives another
 wrapper and does not stop is tried again with many more bench contexts (`deep`: every two macros together, defined with
 a value, with no value and with -D): the wrapper must still stop, or be right, in each of them (`safe`: it only stops in more
 benches than it needs, or the directive counts for nothing here). If those contexts find a difference, the contexts of
-every day are too few: `missed`, and this test exits with 1.
+every day are too few: `missed`, and this test exits with 1. It does so also for a `safe` mistake that is not in
+cases/lettore_safe.txt (each one there was looked at: round 36, MEDIUM, a `prove` that says nothing left this test green)
+and for a mistake that breaks the program.
 Usage: python -I prova_lettore.py [-j N] [CHIP ...]   (CHIP: TOP:FILE[:FILE...]; without, the list CHIPS)"""
 import collections
 import concurrent.futures as cf
@@ -21,7 +23,7 @@ sys.path.insert(0, HERE)
 import directives as D  # noqa: E402
 import genera as G  # noqa: E402
 
-R = 'cases/round35'
+R, S = 'cases/round35', 'cases/round36'
 CHIPS = [f'chip:{R}/{d}/chip.v' for d in ('timescale_in_header', 'header_undef', 'header_in_header', 'guard_else',
                                           'directive_before_guard', 'comment_before_guard', 'macro_of_other_header',
                                           'escaped_used')]
@@ -31,6 +33,10 @@ CHIPS += [f'str:{R}/string_macro/str.v', f'pkw:{R}/package_macro/pkw.sv', f'sel:
           f'c1:{R}/two_package_header/c1.sv', 'hmc:chip/header_macros/hmc.v', 'gst:chip/guard_state/gst.v',
           'pa:chip/undefineall_ramo.v', 'md:chip/macro_dentro.v', 'hh:chip/header_untaken_branch/hh.v',
           'prec:chip/tempo_defs/defs.v:chip/tempo_defs/top.v', 'cs:chip/eredita/sub.sv:chip/eredita/top.v']
+
+CHIPS += [f'chip:{S}/bench_macro/chip.v', f'pk:{S}/bench_macro_package/pk.sv', f'pb:{S}/package_between/pb.sv',
+          f'o1:{S}/escaped_twice/o1.v', f'lm:{S}/line_in_package/lm.sv', f'n1:{S}/argument_lines/n1.v',
+          f't5:{S}/string_of_argument/t5.v']
 
 
 def _as_text(x):
@@ -124,6 +130,11 @@ def wrapper(files, top, mistake=None, deep=False):
         D.Reader, D.Skeleton = old
 
 
+def job_name(job):
+    _top, files, (kind, k, how), _base = job
+    return f'{os.path.relpath(files[-1], HERE)} {how.__name__} {kind} {k}'
+
+
 def one(job):
     top, files, mistake, base = job
     kind, text, _n = wrapper(files, top, mistake)
@@ -136,7 +147,7 @@ def one(job):
         r = D.Reader(files, [x[2:] for x in G._cartelle(files)])
         x = (r.leaves if mistake[0] == 'leaf' else r.conds)[mistake[1]]
         what = f'{x.kind} {x.name} {x.raw[:60]!r}' if mistake[0] == 'leaf' else f'{x.branches[0][0]}'
-    return kind, f'{top} {os.path.basename(files[-1])}: {mistake[2].__name__} {mistake[0]} {mistake[1]} {what} ' \
+    return kind, f'{job_name(job)}: {top} {os.path.basename(files[-1])}: {mistake[2].__name__} {mistake[0]} {mistake[1]} {what} ' \
                  f'{text[:200] if kind in ("broken", "missed") else ""}'
 
 
@@ -158,7 +169,11 @@ def main():
         if k in ('missed', 'broken', 'safe'):
             print(k, t)
     print(f'{len(results)} mistakes on {len(chips)} chips:', ', '.join(f'{v} {k}' for k, v in sorted(count.items())))
-    raise SystemExit(1 if count['missed'] or not count['stop'] else 0)
+    known = {x.strip() for x in open(os.path.join(HERE, 'cases', 'lettore_safe.txt')) if x[0] != '#'}
+    new = [t for k, t in results if k == 'safe' and t.split(':')[0] not in known]
+    for t in new:
+        print('NOT IN cases/lettore_safe.txt', t)
+    raise SystemExit(1 if new or count['missed'] or count['broken'] or not count['stop'] else 0)
 
 
 if __name__ == '__main__':

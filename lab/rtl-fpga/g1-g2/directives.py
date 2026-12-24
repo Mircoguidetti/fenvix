@@ -17,7 +17,6 @@ import bisect
 import os
 import random
 import re
-import subprocess
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
@@ -33,7 +32,6 @@ PASS = {
     'default_nettype': rf'\s+(?:{NAME}|{_M})', 'unconnected_drive': rf'\s+(?:pull[01]|{_M})',
     'begin_keywords': rf'\s*(?:"[^"\n]*"|{_M})', 'pragma': r'[^\n]*', 'resetall': '', 'celldefine': '',
     'endcelldefine': '', 'nounconnected_drive': '', 'end_keywords': ''}
-TIME = ('timescale', 'resetall')
 SPACE = r'(?:\s|//[^\n]*|/\*.*?\*/|\\\r?\n)*'
 STRING = r'"""(?:\\.|[^\\])*?"""|"(?:\\.|[^"\\])*"'
 TOKEN = re.compile(rf'(?P<string>{STRING})|(?P<comment>//[^\n]*|/\*.*?\*/)|(?P<escaped>\\[^\s]+)|`(?P<tick>{NAME})|'
@@ -52,10 +50,11 @@ class ErroreGuscio(Exception):
 
 class Leaf:
     """A piece of the chip files: kind 'text', 'use' (of a macro), 'dir' (a directive), 'missing' (an `include that is
-    not there), 'include' (an `include named by a macro, until it is resolved), 'position' (`__LINE__, `__FILE__)."""
+    not there), 'include' (an `include named by a macro, or a guarded header read again, until it is resolved),
+    'position' (`__LINE__, `__FILE__). `again` is the nodes of a guarded header where it was read first."""
     def __init__(self, kind, raw, name='', where=('', 0), arg=''):
         self.kind, self.raw, self.name, self.where, self.arg, self.id = kind, raw, name, where, arg, None
-        self.after = ''
+        self.after, self.again = '', None
 
 
 class Cond:
@@ -99,8 +98,9 @@ class Reader:
     """The chip files as nodes. `defines`: {name: [(arguments or None, body)]} for every `define written in them."""
     def __init__(self, files, folders):
         self.folders, self.defines, self.leaves, self.conds, self.headers = folders, {}, [], [], []
-        self.files = [os.path.abspath(f) for f in files]
-        self.texts = {}
+        self.shown = {}         # the name Verilator gives to a file: it is found through the folders, like a header
+        self.files = [self.find(f) or os.path.abspath(f) for f in files]
+        self.texts, self.guarded = {}, {}
         todo = list(self.files)
         while todo:         # every `define first: whether `NAME (...) has arguments depends on them
             f = todo.pop()
@@ -122,9 +122,14 @@ class Reader:
 
     def find(self, name):
         for c in self.folders:
-            q = os.path.abspath(os.path.join(c, name))
+            q = os.path.join(c, name)
             if os.path.isfile(q):
-                return q
+                self.shown.setdefault(os.path.abspath(q), re.sub(r'\A(?:\./+)+', '', name) if c == '.' else q)
+                return os.path.abspath(q)
+
+    def path(self, f):
+        """A file name inside the quotes of a `line directive or of a string."""
+        return self.shown.get(f, f).replace('\\', '\\\\').replace('"', '\\"')
 
     def closure(self, text):
         """Every macro name a text can use, through the bodies of the macros it uses."""
@@ -155,11 +160,12 @@ class Reader:
         if f not in self.texts:
             self.texts[f] = open(f, errors='surrogateescape').read()
         t, top, stack, buf, at = self.texts[f], [], [], [], 0
-        nodes = top
+        nodes, m = top, None
 
         def flush():
             if ''.join(buf).strip():
-                nodes.append(self.leaf('text', ''.join(buf)))
+                line = t.count('\n', 0, m.start() if m else len(t)) + 1 - ''.join(buf).count('\n')
+                nodes.append(self.leaf('text', ''.join(buf), '', (f, line)))
             elif buf and nodes and isinstance(nodes[-1], Leaf) and nodes[-1].kind in ('text', 'use', 'position'):
                 nodes[-1].after = ' '        # a space between two uses
             buf.clear()
@@ -175,7 +181,8 @@ class Reader:
             at = m.end()
             name = m.group('tick')
             if m.group('comment'):
-                buf.append(m.group(0) + '\n' if re.match(r'/[/*]\s*verilator\b', m.group(0)) else ' ')
+                keep = re.match(r'/[/*]\s*verilator\b', m.group(0))       # with its lines, for `__LINE__
+                buf.append((m.group(0) if keep else ' ' + '\n' * m.group(0).count('\n')) + ('' if at < len(t) else '\n'))
                 continue
             if m.group('word') and m.group(0) in SPLIT:
                 flush()
@@ -261,7 +268,7 @@ class Reader:
                 nodes.append(leaf)
             elif name in ('__FILE__', '__LINE__'):
                 flush()
-                nodes.append(self.leaf('position', str(line) if name == '__LINE__' else '"' + f.replace('\\', '\\\\') + '"'))
+                nodes.append(self.leaf('position', str(line) if name == '__LINE__' else f'"{self.path(f)}"', '', (f, line)))
             else:
                 flush()
                 raw = m.group(0)
@@ -269,6 +276,7 @@ class Reader:
                     end = _closing(t, at + re.match(SPACE, t[at:], re.S).end())
                     raw, at = raw + t[at:end], end
                 nodes.append(self.leaf('use', raw, name, (f, line)))
+        m = None
         flush()
         if stack:
             _stop(f'an `ifdef without its `endif in {f}')
@@ -281,13 +289,28 @@ class Reader:
                 c.header = h.group(1)
         return top
 
-    def include(self, name, f, chain):
+    def include(self, name, f, chain, again=False):
+        """The nodes of an `include. A header with a guard that was read before is not read again here: its text would
+        count only where the guard is not defined, and headers that include each other would make the pieces grow without
+        end (round 36, MEDIUM). `again`: Verilator does read it again, see Skeleton.measure."""
         g = self.find(name)
         if g is None or (f, *chain).count(g) > 1:
             return [self.leaf('missing', name)]
         if g not in self.headers:
             self.headers.append(g)
-        return self.read(g, (f, *chain))
+        if g in self.guarded and not again:
+            guard, nodes = self.guarded[g]
+            c = Cond()
+            c.id = len(self.conds)
+            self.conds.append(c)
+            x = self.leaf('include', f'"{g}"', guard, (f, 0))
+            x.chain, x.nodes, x.again = (f, *chain), [], nodes
+            c.branches, c.header = [(f'`ifndef {guard}', [x]), ('`else', [])], guard
+            return [c]
+        nodes = self.read(g, (f, *chain))
+        if len(nodes) == 1 and isinstance(nodes[0], Cond) and nodes[0].header:
+            self.guarded.setdefault(g, (nodes[0].header, nodes[0].branches[0][1]))
+        return nodes
 
 
 def _walk(nodes):
@@ -306,12 +329,16 @@ def _quoted(s):
     return f'""" {s} """'
 
 
+CHECK = re.compile(rf'localparam string FNX_GUSCIO_FERMO_[\w$]*?_text_(\d+) =\s*(""" .*? """|"(?:\\.|[^"\\])*")\s*;', re.S)
+
+
 PASSED = re.compile(rf'({STRING})|/\*verilator.*?\*/|\s+|' + '|'.join(rf'`{k}{v}(?![\w$])' for k, v in PASS.items()), re.S)
 
 
 def _squeeze(text):
-    """A text after `verilator -E`, without spaces, `verilator` comments and directives (see Skeleton.order_of)."""
-    return PASSED.sub(lambda m: re.sub(r'\s+', '', m.group(1) or ''), text)
+    """A text after `verilator -E`, without spaces (strings keep theirs: round 36, MEDIUM), `verilator` comments and
+    directives (see Skeleton.order_of)."""
+    return PASSED.sub(lambda m: m.group(1) or '', text)
 
 
 class Skeleton:
@@ -320,7 +347,7 @@ class Skeleton:
     elements)` -> the declarations outside the design elements, and the elements (genera.py)."""
     def __init__(self, files, top, folders, run, unit_items):
         self.top, self.run, self.unit_items, self.reader = top, run, unit_items, Reader(files, folders)
-        self.files, self.dir = self.reader.files, tempfile.TemporaryDirectory(prefix='fnx_dir_')
+        self.files, self.dir = list(files), tempfile.TemporaryDirectory(prefix='fnx_dir_')
         self.base = run(*self.files)
         self.measure()
         self.elements = []
@@ -359,7 +386,7 @@ class Skeleton:
                 m = re.fullmatch(r'\s*(?:"([^"]+)"|<([^>]+)>)\s*', self.region(x))
                 if not m:
                     _stop(f'an `include whose file name is not one string: {x.raw}')
-                x.nodes = self.reader.include(m.group(1) or m.group(2), x.where[0], x.chain[1:]) or \
+                x.nodes = self.reader.include(m.group(1) or m.group(2), x.where[0], x.chain[1:], x.again is not None) or \
                     [self.reader.leaf('text', ' ')]
             if not todo:
                 break
@@ -375,6 +402,9 @@ class Skeleton:
     def region(self, x):
         return self.text[self.at[x.id]:self.next[x.id]]
 
+    def line_of(self, x):
+        return f'\n`line {x.where[1]} "{self.reader.path(x.where[0])}" 0\n'
+
     def marked(self, nodes):
         r = []
         for x in nodes:
@@ -388,7 +418,7 @@ class Skeleton:
                 r.append(f'\n{x.raw}\n')
             elif x.kind in ('use', 'include') and not (x.kind == 'include' and x.nodes):
                 if self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}:
-                    r.append(f'\n`line {x.where[1]} "{x.where[0]}" 0\n')
+                    r.append(self.line_of(x))
                 r.append(x.raw + (x.after or ' ' if x.kind == 'include' else x.after))
             elif x.kind == 'include':
                 r.append(self.marked(x.nodes))
@@ -423,9 +453,20 @@ class Skeleton:
 
     def by_owner(self, x):
         """A text that cannot be in a string (Verilator 5.054, MISURATO: a \\ that begins no escape, as in most escaped
-        names, or three quotes): the wrapper checks that the chip's own `define gave it, not the text."""
-        t = re.sub(rf'({STRING})|\\\r?\n|//[^\n]*|/\*.*?\*/', lambda m: m.group(1) or ' ', self.reader.bodies(x.raw), flags=re.S)
-        return '"""' in t or re.search(r'\\(?![nrtvfa\\"0-7\n]|x[0-9A-Fa-f])', re.sub(r'\\\\', '', t)) is not None
+        names, three quotes, or `" ): the wrapper checks which `define of the chip gave it, not the text."""
+        if self.literal(x):
+            return False
+        bodies = self.reader.bodies(x.raw)
+        if re.search(r'"""|`"', bodies) or any(m.group(0)[0] == '/' and '"' in m.group(0) for m in re.finditer(
+                rf'{STRING}|//[^\n]*|/\*.*?\*/', bodies, re.S)):
+            return True
+        t = re.sub(rf'({STRING})|\\\r?\n|//[^\n]*|/\*.*?\*/', lambda m: m.group(1) or ' ', bodies, flags=re.S)
+        return re.search(r'\\(?![nrtvfa\\"0-7\n]|x[0-9A-Fa-f])', re.sub(r'\\\\', '', t)) is not None
+
+    def literal(self, x):
+        """A macro made with `" .. `" whose text is one string: it is compared as it is, not inside another string."""
+        return '`"' in self.reader.bodies(x.raw) and re.fullmatch(r'"(?:\\.|[^"\\])*"', self.region(x).strip(), re.S) \
+            and '""' not in x.raw
 
     def code(self, node):
         """True if a piece, or a branch of an `ifdef, has chip text."""
@@ -435,6 +476,8 @@ class Skeleton:
             return bool(re.sub(r'//[^\n]*|/\*.*?\*/', '', node.raw, flags=re.S).strip())
         if node.kind == 'use' and node.id in self.at:
             return not self.effect(node)
+        if node.again is not None and not node.nodes:
+            return any(self.code(x) for x in node.again)
         return node.kind != 'dir'
 
     def touched(self, x):
@@ -450,6 +493,7 @@ class Skeleton:
         leaves = self.reader.leaves
         self.uses = [x for x in leaves if x.kind in ('use', 'include') and x.id in self.at]
         self.owned = set()      # macros whose owner is checked
+        self.uses = [x for x in self.uses if x.again is None]
         for x in self.uses:
             if not (x.kind == 'use' and self.effect(x)) and self.by_owner(x):
                 self.owned |= self.reader.closure(x.raw) & set(self.reader.defines)
@@ -458,6 +502,10 @@ class Skeleton:
                 bad = {n for n in self.owned if re.search(rf'`define{SPACE}{re.escape(n)}\b', self.reader.bodies(x.raw), re.S)}
                 if bad:
                     _stop(f'macro {min(bad)} defined by another macro, with a text that cannot be compared')
+        self.flags = {}         # {such a macro: the different `define of it in the chip}
+        for x in leaves:
+            if x.name == 'define' and x.arg in self.owned and x.raw not in self.flags.setdefault(x.arg, []):
+                self.flags[x.arg].append(x.raw)
         self.starts, self.package_of = {}, {}
         for i, (k, n, a, b) in enumerate(self.elements):
             first = self.order[bisect.bisect_right(self.offsets, a) - 1]
@@ -471,6 +519,7 @@ class Skeleton:
                     _stop(f'package {n}: it does not begin and end with its own pieces')
                 for j in self.order[p[0]:p[1] + 1]:
                     self.package_of[j] = i, end, last
+        self.places = self.package_checks()
         self.unit_time = set()      # `timeunit and `timeprecision outside the elements
         spans = [(a, b) for _k, _n, a, b in self.elements]
         for m in re.finditer(rf'{STRING}|\btime(?:unit|precision)\b[^;]*;', self.text):
@@ -500,8 +549,8 @@ class Skeleton:
 
     @staticmethod
     def strings(out):
-        """{number: text} of the strings of the checks in an output of `verilator -E`."""
-        return dict(re.findall(r'localparam string FNX_GUSCIO_FERMO_[\w$]*?_text_(\d+) = """ (.*?) """;', out, re.S))
+        """{number: string} of the strings of the checks in an output of `verilator -E`."""
+        return dict(CHECK.findall(out))
 
     def put(self, text):
         self.out.append(text)
@@ -524,8 +573,8 @@ class Skeleton:
             taken = [x for x in _walk(t) if x.id in self.at]
             open_keywords = sum((x.name == 'begin_keywords') - (x.name == 'end_keywords') for x in taken)
             self.walk(t)
-        for n in sorted(self.owned):
-            self.line(f'`undef FNX_SET_{n}')
+        for n in sorted(self.flags):
+            self.set_flag(n, None)
         for k, name in trials:      # a trial in a header that the bench has read before
             self.new_keywords(f"`ifndef FNX_TRIED_{k}\nlocalparam string {self.string_name(k, name)} = "
                               f"{_quoted('FNX_OWN')};\n`endif", True)
@@ -576,7 +625,10 @@ class Skeleton:
             if self.elements[i][0] != 'package':
                 self.put(('element', i))
             else:
-                self.package_checks(i, 'before')
+                for y in self.places.get(('before', i), ()):
+                    self.check(y)
+        for y in self.places.get(x.id, ()):
+            self.check(y, x)
         if package and x.id == package[1]:
             self.put(('mark', package[0]))
         copy = package or x.id in self.unit_time
@@ -590,37 +642,56 @@ class Skeleton:
             self.done.clear()
         elif x.kind == 'include':
             if x.id in self.at:
-                if package:
-                    _stop('an `include named by a macro inside a package')
-                self.check(x)
+                if x.again is None:
+                    if package:
+                        _stop('an `include named by a macro inside a package')
+                    self.check(x)
                 self.walk(x.nodes)
+            elif x.again is not None:       # the guard of a header read before is not defined: not as in the chip
+                self.line(f'`FNX_GUSCIO_FERMO_la_macro_{x.name}_non_e_definita_nel_banco_e_cambia_il_chip')
         elif copy and x.kind != 'missing':
+            if package and x.kind == 'use' and self.by_owner(x):
+                self.check(x)
+            glued = self.out and isinstance(self.out[-1], str) and re.search(r'[\w$]\Z', self.out[-1])
+            if package and not glued:       # `__LINE__ and `__FILE__ in a macro, and the messages of $error, are the chip's
+                self.put(self.line_of(x))
+            elif package and x.kind == 'use' and self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}:
+                _stop(f'macro {x.name}, with `__LINE__ or `__FILE__, written after a name without a space')
             self.put(x.raw + x.after)
         if x.kind == 'use' and x.id in self.at and not self.effect(x) and not package:
             self.check(x)
         if package and x.id == package[2]:
             self.line('')
-            self.package_checks(package[0], 'after')
+            self.put(('line',))
+            for y in self.places.get(('after', package[0]), ()):
+                self.check(y)
 
     def directive(self, x, package):
         owned = x.name == 'define' and x.arg in self.owned
         if owned:
-            if package:
-                _stop(f'macro {x.arg} defined inside a package, with a text that cannot be compared')
             # does a command-line define win over this one? A trial value, then the real one
             # (through FNX_TRIAL: in a branch not taken Verilator still wants the arguments of a macro that has them)
             self.line(f'`define {x.arg} FNX_OWN\n`define FNX_TRIAL `{x.arg}')
-            self.string(x, '`FNX_TRIAL', x.arg)
-            self.line(f'`undef FNX_TRIAL\n`define FNX_TRIED_{x.id}')
-            self.trials.append((x.id, x.arg))
+            self.string(x, '`FNX_TRIAL', x.arg, inside=x if package else None)
+            self.line('`undef FNX_TRIAL')
+            if not package:
+                self.line(f'`define FNX_TRIED_{x.id}')
+                self.trials.append((x.id, x.arg))
             self.line(f'`undef {x.arg}')
         self.line(x.raw)
-        if owned:
-            self.line(f'`define FNX_SET_{x.arg}')
-        elif x.name == 'undef' and x.arg in self.owned:
-            self.line(f'`undef FNX_SET_{x.arg}')
+        if x.arg in self.flags and x.name in ('define', 'undef'):
+            self.set_flag(x.arg, x.raw if owned else None)
         names = self.touched(x)
-        self.done = set() if names is None else {k for k in self.done if not k[2] & names}
+        if names is None:
+            self.done.clear()
+        elif names:     # a macro of the bench can use any name (round 36, HIGH): each text is compared again
+            self.done = {k for k in self.done if k[0] != 'use' and k[2] not in names}
+
+    def set_flag(self, n, raw):
+        """FNX_SET_NAME_K is defined where the last `define of NAME is the K-th one of the chip (round 36, MEDIUM: one flag
+        for all of them did not see which one)."""
+        for k, y in enumerate(self.flags[n]):
+            self.line(f'`{"define" if y == raw else "undef"} FNX_SET_{n}_{k}')
 
     def tested_in_bodies(self, x):
         """The names tested in the bodies of the macros a use can reach (for a text that is not measured)."""
@@ -634,44 +705,49 @@ class Skeleton:
                     out |= names
         return out
 
-    def check(self, x):
-        """At a macro use: the text it gives, and the state of the names it tests, are the ones of the chip."""
-        key = ('use', x.raw, frozenset(self.reader.closure(x.raw) | self.names.get(x.id, set())))
+    def check(self, x, inside=None):
+        """At a macro use: the text it gives, and the state of the names it tests, are the ones of the chip. `inside`: the
+        piece of a package before which the check stands."""
+        key = ('use', x.raw)
         if key in self.done:
             return
         self.done.add(key)
         if self.by_owner(x):
             for n in sorted(self.reader.closure(x.raw) - {'__LINE__', '__FILE__'}):
-                if n in self.owned:
-                    self.line(f'`ifndef FNX_SET_{n}\n`FNX_GUSCIO_FERMO_macro_{n}_not_the_one_of_the_chip\n`endif')
-                else:
-                    self.name_check(x, n)
+                for k in range(len(self.flags.get(n, ()))):
+                    self.name_check(x, f'FNX_SET_{n}_{k}', f'macro_{n}_not_the_one_of_the_chip', n)
+                self.name_check(x, n)
             for n in sorted(self.tested_in_bodies(x)):
                 self.name_check(x, n)
             return
-        self.string(x, x.raw, x.name, bool(self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}))
+        self.string(x, x.raw, x.name, bool(self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}), inside)
         for n in sorted(self.names.get(x.id, ())):
             self.name_check(x, n)
 
-    def string(self, x, raw, name, position=False):
+    def string(self, x, raw, name, position=False, inside=None):
+        if inside:
+            i = self.package_of[inside.id][0]
+            if self.keywords or not self.between_items(i, inside):
+                _stop(f'package {self.elements[i][1]}: macro {name} is used between directives that can change it, and '
+                      f'cannot be compared there')
         if self.keywords:
             self.line('`begin_keywords "1800-2017"')
         self.line(STR)
         if position:        # `__LINE__ and `__FILE__ in the text: always the same ones
             self.line('`line 1 "chip" 0')
-        self.line(f'localparam string {self.string_name(x.id, name)} = `FNX_STR({raw});')
+        self.line(f'localparam string {self.string_name(x.id, name)} = {raw if x.name != "define" and self.literal(x) else f"`FNX_STR({raw})"};')
         if position:
             self.put(('line',))
         self.line('`undef FNX_STR\n`undef FNX_QUOTES')
         if self.keywords:
             self.line('`end_keywords')
-        self.checks.append((x.id, name))
+        self.checks.append((x.id, name, self.package_of[inside.id][0] if inside else None))
 
     def string_name(self, k, name):
         return f'FNX_GUSCIO_FERMO_macro_{name}_{self.top}_text_{k}'
 
-    def name_check(self, x, n):
-        key = ('name', n, frozenset([n]))
+    def name_check(self, x, n, message=None, macro=None):
+        key = ('name', n, macro or n)
         if key in self.done:
             return
         self.done.add(key)
@@ -679,31 +755,35 @@ class Skeleton:
             self.line(f'`ifdef {n}\nFNXD_{x.id}_1_{n}\n`else\nFNXD_{x.id}_0_{n}\n`endif')
             return
         defined = self.state[x.id, n]
-        self.line(f'`{"ifndef" if defined else "ifdef"} {n}\n`FNX_GUSCIO_FERMO_la_macro_{n}_{"non_e" if defined else "e"}'
-                  f'_definita_nel_banco_e_cambia_il_chip\n`endif')
+        message = message or f'la_macro_{n}_{"non_e" if defined else "e"}_definita_nel_banco_e_cambia_il_chip'
+        self.line(f'`{"ifndef" if defined else "ifdef"} {n}\n`FNX_GUSCIO_FERMO_{message}\n`endif')
 
-    def package_checks(self, i, side):
-        """The checks of the macros a package uses, before or after it: where no directive of the package can change
-        them between the use and the check."""
-        ids = [j for j in self.order if self.package_of.get(j, (None,))[0] == i]
-        leaves = [self.reader.leaves[j] for j in ids]
-        for p, x in enumerate(leaves):
-            if x.kind != 'use' or self.effect(x):
-                continue
-            names = self.reader.closure(x.raw) | self.names.get(x.id, set())
+    def package_checks(self):
+        """Where the text of each macro a package uses is compared -> {place: uses}: after the package or before it, if no
+        directive of the package stands between; else inside it, before the next directive (its id). Any directive on
+        any macro counts, because a macro of the bench can use any name."""
+        places = {}
+        for i in {p[0] for p in self.package_of.values()}:
+            leaves = [self.reader.leaves[j] for j in self.order if self.package_of.get(j, (None,))[0] == i]
+            changes = [p for p, x in enumerate(leaves) if self.touched(x) != set()]
+            for p, x in enumerate(leaves):
+                if x.kind == 'use' and not self.effect(x) and not self.by_owner(x):     # else where it is used
+                    place = ('after', i) if all(q < p for q in changes) else ('before', i) if all(q > p for q in changes) \
+                        else leaves[next(q for q in changes if q > p)].id
+                    places.setdefault(place, []).append(x)
+        return places
 
-            def free(xs):
-                return all((t := self.touched(y)) is not None and not t & names for y in xs)
-            where = 'after' if free(leaves[p + 1:]) else 'before' if free(leaves[:p]) else _stop(
-                f'package {self.elements[i][1]}: macro {x.name} is defined again around its use')
-            if where == side:
-                if self.by_owner(x):
-                    _stop(f'package {self.elements[i][1]}: the text of macro {x.name} cannot be compared')
-                self.check(x)
+    def between_items(self, i, x):
+        """True if a piece of package i begins between two of its items (if this is wrong the wrapper does not build)."""
+        text = re.sub(rf'{STRING}|/\*.*?\*/|{MIXED}[^\n]*', ' ', self.text[self.elements[i][2]:self.at[x.id]], flags=re.S)
+        text = re.sub(rf'\b(end\w*)\s*:\s*{NAME}', r'\1', text)
+        opened = len(re.findall(r'[(\[{]|\b(?:function|task|class|begin|case|covergroup|property|sequence)\b', text))
+        closed = len(re.findall(r'[)\]}]|\bend(?:function|task|class|case|group|property|sequence)?\b', text))
+        return opened == closed and re.search(r'(?:;|\}|\bend\w*)\s*\Z', text) is not None
 
     def render(self, items, element=None, mark=None, name='wrapper.sv', above=0):
         """The file: `element(i)` -> the text of a module, `mark(i)` -> the mark inside a package; `above` lines come before."""
-        out = []
+        out, lines, counted = [], above + 2, 0
         for x in items:
             if isinstance(x, str):
                 out.append(x)
@@ -715,7 +795,8 @@ class Skeleton:
             elif x[0] == 'mark':
                 out.append(f' {mark(x[1])} ' if mark else '')
             else:
-                out.append(f'`line {"".join(out).count(chr(10)) + above + 2} "{name}" 0\n')
+                lines, counted = lines + sum(y.count('\n') for y in out[counted:]), len(out)
+                out.append(f'`line {lines} "{name}" 0\n')
         return ''.join(out)
 
     def new_keywords(self, text, put=False):
@@ -727,12 +808,18 @@ class Skeleton:
         the modules (a module there would add its time precision to the simulation's): Verilator 5.054 takes them
         (MISURATO; `controlla_costruzione` builds the wrapper)."""
         r = []
-        for k, name in self.checks:
-            r += [f'  if ({self.string_name(k, name)} != {_quoted(self.expected.get(k, str()))}) begin : fnx_stop_{k}',
+        for k, name, i in self.checks:
+            scope = '' if i is None else f'{self.elements[i][1]}::'
+            r += [f'  if ({scope}{self.string_name(k, name)} != {self.expected.get(k, _quoted(str()))}) begin : fnx_stop_{k}',
                   f'    FNX_GUSCIO_FERMO_macro_{name}_not_the_one_of_the_chip fnx_stop();', '  end']
         return r
 
     # --- the proof
+
+    def package_text(self, text, i):
+        m = re.search(rf'(?<![\w$])package\s+(?:static\s+|automatic\s+)?{re.escape(self.elements[i][1])}(?![\w$]).*?\bendpackage\b',
+                      text, re.S)
+        return m.group(0) if m else ''
 
     def order_of(self, text):
         """The design elements of the chip and the directives that count for them, in the order of a text."""
@@ -741,6 +828,19 @@ class Skeleton:
         return [re.sub(r'\s+', '', m.group(0)).replace('static', '').replace('automatic', '') for m in re.finditer(
             rf'{STRING}|/\*.*?\*/|\b(?:{names})|`(?:' + '|'.join(rf'{k}(?![\w$]){PASS[k]}' for k in kept) + ')', text, re.S)
             if m.group(0)[0] not in '"/']
+
+    def paths(self, nodes, need=()):
+        """The names that must be defined to reach each branch of each `ifdef, inside the ones around it."""
+        for x in nodes:
+            if isinstance(x, Leaf):
+                yield from self.paths(x.nodes, need) if x.kind == 'include' else ()
+                continue
+            for h, ns in x.branches:
+                m = re.fullmatch(rf'`(\w+) ({NAME})', x.branches[0][0] if h == '`else' else h)
+                wanted = m and (m.group(1) == 'ifndef' if h == '`else' else m.group(1) != 'ifndef')
+                path = tuple(dict.fromkeys([*need, m.group(2)])) if wanted else need
+                yield path
+                yield from self.paths(ns, path)
 
     def contexts(self, words, builtin):
         """What a bench can do to the preprocessor before the chip: [(label, text before, arguments)]."""
@@ -769,6 +869,18 @@ class Skeleton:
         for _ in range(min(len(names), 30)):
             two = r.sample(names, min(r.choice((2, 2, 3)), len(names)))
             out.append((f'{" ".join(two)} defined', ''.join(map(define, two)), []))
+        pairs = [(x, y) for x in sorted(tested - known) for y in sorted(tested - known) if x < y]
+        for x, y in r.sample(pairs, min(len(pairs), 40)):       # from the files as they are, not from what was read
+            out.append((f'{x} {y} defined', define(x) + define(y), []))
+        for path in sorted({p for t in reader.trees for p in self.paths(t) if len(p) > 1}):
+            out += [(f'{" ".join(path)} defined together', ''.join(map(define, path)), []),
+                    (f'-D {" ".join(path)}', '', [f'-D{n}' for n in path])]
+        # a macro of the bench made with another macro that the chip changes later: right at its first use
+        plain = {n: re.sub(r'//[^\n]*|/\*.*?\*/|\\\r?\n', ' ', ds[0][1], flags=re.S).strip() for n, ds in sorted(reader.defines.items())
+                 if ds[0][0] is None and n not in guards}
+        pairs = [(n, m) for n in plain if plain[n] and n in used for m in plain if m != n]
+        for n, m in r.sample(pairs, min(len(pairs), 40)):
+            out.append((f'{n} made with {m}', define(m, ' ' + plain[n]) + define(n, f' `{m}'), []))
         # words that are no macro of the chip: if one changes it, the reader has missed a name
         others = sorted(words - set(names) - known)
         out += [('other words', ''.join(map(define, others)), [])]
@@ -809,14 +921,18 @@ class Skeleton:
             except ErroreGuscio as e:
                 return ('false stop' if same else 'stop'), f'{label}: {e}'
             strings = self.strings(got)
-            outside = re.sub(r'localparam string FNX_GUSCIO_FERMO_[\w$]+ = """ .*? """;', '', got, flags=re.S)
+            outside = CHECK.sub('', got)
             if '`FNX_GUSCIO_FERMO_' in got or self.unit_items(outside) or \
-                    any(got.count(f' FNX_MARK_{i} ') != 1 for i in packages) or any(strings.get(str(k)) != self.expected[k] for k, _n in self.checks):
+                    any(got.count(f' FNX_MARK_{i} ') != 1 for i in packages) or any(strings.get(str(k)) != self.expected[k] for k, *_x in self.checks):
                 return ('false stop' if same else 'stop'), label
             if not same:
                 return 'wrong', f'{label}: the chip has another text and the wrapper does not stop'
             if self.order_of(chip) != self.order_of(got):
                 return 'wrong', f'{label}: other directives around the modules: {self.order_of(chip)} {self.order_of(got)}'
+            for i in packages:
+                a, b = (_squeeze(self.package_text(t, i).replace(f' FNX_MARK_{i} ', '')) for t in (chip, outside))
+                if a != b:
+                    return 'wrong', f'{label}: other text in package {self.elements[i][1]}'
             ends = [[x for x in last_list(self.run(*args, *folders, '--dump-defines', pre, *files, empty))
                      if not x.startswith('`define FNX_')] for files in (self.files, [wrapper])]
             if ends[0] != ends[1]:

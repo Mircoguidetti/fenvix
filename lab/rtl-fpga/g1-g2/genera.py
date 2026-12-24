@@ -99,8 +99,8 @@ def _cartelle(file_v):
     lavoro: provato con lo stesso header in tutte e due); poi, solo se lì non c'è, le cartelle dei file del chip, che
     Verilator non guarda (revisore esterno del giro 23, MEDIO: con `./cfg.vh` e `rtl/cfg.vh` diversi e nessuna -I il
     chip leggeva `./cfg.vh`, genera.py `rtl/cfg.vh`)."""
-    dirs = list(dict.fromkeys([*map(os.path.abspath, CARTELLE_IN_PIU), os.getcwd(),
-                               *sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})]))
+    # as they are given, and `.` for the working folder: `__FILE__ shows them (round 36, MEDIUM)
+    dirs = list(dict.fromkeys([*CARTELLE_IN_PIU, '.', *sorted({os.path.dirname(x) or '.' for x in file_v})]))
     return [f'-I{c}' for c in dirs]
 
 
@@ -340,7 +340,7 @@ def _vname(x):
 def _module_name(m):
     """The source name of a module in Verilator's tree: `origName` (without the parameters of an elaborated
     version), where Verilator writes each other character as __0XX (MISURATO: `\\inc8$1` is inc8__0241)."""
-    return re.sub(r'__0([0-9A-F]{2})', lambda x: chr(int(x.group(1), 16)), m.get('origName') or m.get('name'))
+    return re.sub(r'__0([0-9A-Fa-f]{2})', lambda x: chr(int(x.group(1), 16)), m.get('origName') or m.get('name'))
 
 
 def internals(tree, top, types, packages=(), escaped=frozenset()):
@@ -856,7 +856,7 @@ def uscite_bloccanti(cima, moduli):
             and n.get('isPrimaryIO') and n.get('direction') == 'OUTPUT' and cambia_con_uguale(n.get('addr'), set())}
 
 
-def time_zero(chip, top, clock, inputs, outputs):
+def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
     """What the chip's outputs do at time 0, measured by running the chip alone in Verilator (rounds 33 and 34: read
     from the source tree, five reviewers found forms that the rules missed, or took for others, in both directions).
     A bench sees an output change at time 0 when the chip gives its first value in an `initial` block, on the port or
@@ -864,8 +864,12 @@ def time_zero(chip, top, clock, inputs, outputs):
     reads each output before the chip's own `initial` blocks run (the top module's come first) and after time 0, and
     counts its changes; it runs once as a bench does and 16 times with random values in what nobody has written yet
     (`+verilator+rand+reset+2`), so a value nobody wrote shows because it is not always the same.
+    With --public-flat-rw (cocotb adds it) Verilator starts at 0 what is not a constant and runs an `always_comb` at time
+    0, so the same probe built with it says what drives an output that is not 0 (round 36, MEDIUM: a constant from a
+    cell, an `always_comb`), unless it is in `constant` (an `assign` of a constant). `fixed`: the outputs
+    that are constant in the engine.
     outputs: [(name, width, first value in the engine)] -> {name: (declared value or None, value given in the wrapper's
-    `initial` or None)}. An output that at the end of time 0 has another value than the engine's stops: the engine
+    `initial` or None, 'constant', 'comb', 'behind' (an `assign` of a register), 'register' or None)}. An output that at the end of time 0 has another value than the engine's stops: the engine
     would give wrong values (an `always @*` that reads nothing never runs: round 34, MEDIUM)."""
     if not outputs:
         return {}
@@ -882,20 +886,26 @@ def time_zero(chip, top, clock, inputs, outputs):
         probe = os.path.join(d, 'probe.sv')
         open(probe, 'w').write('\n'.join(lines) + '\n')
         launcher = os.path.join(os.path.dirname(_verilator()), 'verilator')
-        r = subprocess.run([launcher, '--binary', *TEMPO_BANCO, '-Wno-fatal', '-Wno-lint', '-Wno-style', '--x-initial',
-                            'unique', '-CFLAGS', '-O0', '-j', '2', '--top-module', 'fnx_time_zero', '-Mdir',
-                            os.path.join(d, 'obj'), chip, probe], capture_output=True, text=True)
-        if r.returncode:
-            raise ErroreGuscio(f'the probe of the outputs at time 0 does not build: {_primo_errore(r.stdout + r.stderr)}')
-        runs = []
-        for seed in range(17):
-            random = ['+verilator+rand+reset+2', f'+verilator+seed+{seed}'] if seed else []
-            r = subprocess.run([os.path.join(d, 'obj', 'Vfnx_time_zero'), *random], capture_output=True, text=True)
-            got = {int(k): (int(x, 16), int(y, 16), int(c)) for k, x, y, c in
-                   re.findall(r'^FNX_TIME_ZERO (\d+) (\w+) (\w+) (\d+)$', r.stdout, re.M)}
-            if len(got) != len(outputs):
-                raise ErroreGuscio(f'the probe of the outputs at time 0 stopped: {(r.stdout + r.stderr)[-300:]}')
-            runs.append(got)
+
+        def measure(seeds, *options):
+            r = subprocess.run([launcher, '--binary', *TEMPO_BANCO, '-Wno-fatal', '-Wno-lint', '-Wno-style', '--x-initial',
+                                'unique', '-CFLAGS', '-O0', '-j', '2', '--top-module', 'fnx_time_zero', '-Mdir',
+                                os.path.join(d, 'obj'), *options, chip, probe], capture_output=True, text=True, errors='replace')
+            if r.returncode:
+                raise ErroreGuscio(f'the probe of the outputs at time 0 does not build: {_primo_errore(r.stdout + r.stderr)}')
+            runs = []
+            for seed in range(seeds):
+                random = ['+verilator+rand+reset+2', f'+verilator+seed+{seed}'] if seed else []
+                r = subprocess.run([os.path.join(d, 'obj', 'Vfnx_time_zero'), *random], capture_output=True, text=True,
+                                   errors='replace')
+                got = {int(k): (int(x, 16), int(y, 16), int(c)) for k, x, y, c in
+                       re.findall(r'^FNX_TIME_ZERO (\d+) (\w+) (\w+) (\d+)$', r.stdout, re.M)}
+                if len(got) != len(outputs):
+                    raise ErroreGuscio(f'the probe of the outputs at time 0 stopped: {(r.stdout + r.stderr)[-300:]}')
+                runs.append(got)
+            return runs
+        runs = measure(17)
+        public = measure(1, '--public-flat-rw')[0] if any(v and n not in constant for n, _w, v in outputs) else {}
     out = {}
     for k, (n, _w, first) in enumerate(outputs):
         before, after, changes = ([x[k][i] for x in runs] for i in range(3))
@@ -914,8 +924,18 @@ def time_zero(chip, top, clock, inputs, outputs):
             out[n] = (first, None)
         else:
             raise ErroreGuscio(f'output {n} is {first:x} in Verilator before the chip\'s `initial` blocks too, but it '
-                               f'changes at time 0 (a register that only an `initial` writes): the wrapper cannot do '
-                               f'both')
+                               f'changes at time 0 (a register that only an `initial` writes, or an `always_comb` '
+                               f'on a signal with a `verilator public` comment): the wrapper cannot do both')
+        shape = None
+        if first and out[n] == (first, None) and k in public:
+            shape = {(True, False): 'constant' if n in fixed else 'register', (True, True): 'comb' if n in fixed else None,
+                     (False, True): 'behind'}.get((public[k][0] == first, public[k][2] > 0))
+            if shape is None:
+                raise ErroreGuscio(f'output {n} at time 0 with --public-flat-rw is {public[k][0]:x} and changes '
+                                   f'{public[k][2]} times: form not proven')
+        elif first and n in constant:
+            shape = 'constant'
+        out[n] += shape,
     return out
 
 
@@ -1061,7 +1081,7 @@ def controlla_stato(file_v, testo_guscio, top, cartelle):
     with tempfile.TemporaryDirectory(prefix='fnx_guscio_') as d:
         g = os.path.join(d, f'guscio_{top}.sv')
         def misura(t):
-            open(g, 'w').write(t)
+            open(g, 'w', errors='surrogateescape').write(t)
             return _stato_tempo([g], [])
         gus = misura(testo_guscio)
         if gus != chip:
@@ -1126,10 +1146,9 @@ def _dump_last_list(text):
     for i in range(len(lines) - 1, -1, -1):
         if not lines[i].startswith('`define'):
             continue
-        tail = lines[i:]
-        h = len(tail) // 2
-        if len(tail) % 2 == 0 and tail[:h] == tail[h:]:
-            return tail[:h]
+        h = (len(lines) - i) // 2
+        if (len(lines) - i) % 2 == 0 and lines[i] == lines[i + h] and lines[i:i + h] == lines[i + h:]:
+            return lines[i:i + h]
     raise ErroreGuscio('chip macros: the list of --dump-defines with an empty file at the end does not end with the '
                        'same list twice (form not proven)')
 
@@ -1600,9 +1619,15 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             return f"  output {'wire' if t == 'x' and enums[n][1] else 'var'} {enums[n][0]} {n}"
         return f'  output {tipo_porta[t]} {dp(n, w)}{n}'
     # an output that the chip drives with an `assign` (see _continuous): fnx_o_NAME has its value
-    behind = {n: c and t == 'const' for n, _w, t, _v in uscite if t != 'x' and n not in late
-              for c in [(interni or {}).get('continuous', {}).get(n)] if c is not None}
-    behind.update({n: False for n in late if n in (interni or {}).get('continuous', {})})
+    # or, for a value that is not 0, as measured by time_zero: {name: what drives it}
+    continuous = (interni or {}).get('continuous', {})
+    behind = {n: 'constant' if continuous[n] and t == 'const' and n not in late else 'behind'
+              for n, _w, t, _v in uscite if t != 'x' and n in continuous}
+    for n, (*_x, shape) in (at_zero or {}).items():
+        if shape == 'register':
+            behind.pop(n, None)
+        elif shape:
+            behind[n] = shape
     value = {n: f'fnx_o_{n}' if n in behind else n for n, *_x in uscite}
 
     def start(n, w):
@@ -1698,8 +1723,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           f'  import "DPI-C" function void fnxg_{top}_chiudi(input chandle fnx_g);',
           '  chandle fnx_g;',
           '  string fnx_file;',
-          '  realtime fnx_last_edge;',
-          '  bit fnx_edge_seen;']
+          '  int unsigned fnx_edges = 0, fnx_edges_done = 0;']
     if direttive is not None and direttive.checks:
         r += ['  // The text each macro of the chip gives where the chip uses it (see directives.py)', *direttive.compared()]
     if texts:
@@ -1739,8 +1763,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         r.append('  /* verilator lint_restore */')
     r += [f'  bit {_decl(w)}fnx_t_{n};' for n, w in reg_out]
     for n, w, _t, _v in uscite:
-        if behind.get(n):
-            r.append(f"  assign {n} = {cast(n, f'{w}{chr(39)}h{first[n]:x}')};")
+        if behind.get(n) in ('constant', 'comb'):
+            r.append(f"  {'assign' if behind[n] == 'constant' else 'always_comb'} {n} = {cast(n, f'{w}{chr(39)}h{first[n]:x}')};")
         elif n in behind:
             r += [f'  {enums[n][0] if n in enums else "reg " + dp(n, w).rstrip()} fnx_o_{n}{start(n, w)};',
                   f'  assign {n} = fnx_o_{n};']
@@ -1770,10 +1794,11 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           # two rising edges in the same time step (#0 glitch): in the chip the second one reads the registers before
           # the nonblocking update of the first, the engine has already done a Vcycle (external reviewer of round
           # 29, LOW: chip q 01 at 45, wrapper q 01 at 35): the wrapper stops
-          f'    if (fnx_edge_seen && $realtime == fnx_last_edge) $fatal(1, "guscio {top}: two rising edges of {clock} in '
+          # (counted, not timed: a C++ bench may never advance the time, round 36, MEDIUM)
+          f'    if (fnx_edges != fnx_edges_done) $fatal(1, "guscio {top}: two rising edges of {clock} in '
           f'the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot '
           f'(form not proven)");',
-          '    fnx_edge_seen = 1; fnx_last_edge = $realtime;',
+          '    fnx_edges = fnx_edges + 1; fnx_edges_done <= fnx_edges;',
           # un'uscita a registro scritta da fuori (`dut.q = ...`, force) cambierebbe solo la porta e non il registro
           # nel motore: il guscio si ferma invece di dare valori sbagliati (revisore esterno del giro 3)
           *[f'    if ({"$realtime > 0 && " if n in behind else ""}{n} !== fnx_t_{n}) $fatal(1, "guscio {top}: l\'uscita {n} e\' stata scritta da fuori (scrittura '
@@ -1902,14 +1927,16 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
     first = [(n, w, inizi[n] if t == 'reg' else v) for n, w, t, v in uscite if t != 'x']
-    at_zero = _in_a_child(lambda: time_zero(chip, top, f.clock, [(n, w) for n, w, _x in ingressi], first),
+    at_zero = _in_a_child(lambda: time_zero(chip, top, f.clock, [(n, w) for n, w, _x in ingressi], first,
+                                              {n for n, c in (interni or {}).get('continuous', {}).items() if c},
+                                              {n for n, _w, t, _v in uscite if t == 'const'}),
                           ErroreGuscio) if chip else None
     testo_g = testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
                        esito_confronto, direttive, case_tenuti, interni, at_zero)
     if stato is not None:
         testo_g = controlla_stato(stato, testo_g, top, _cartelle(stato))
         controlla_costruzione(testo_g, top)
-    with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
+    with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w', errors='surrogateescape') as fh:
         fh.write(testo_g)
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
         fh.write(testo_cpp(top, ingressi, uscite, sha))

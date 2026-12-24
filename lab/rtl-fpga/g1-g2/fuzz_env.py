@@ -35,6 +35,13 @@ arguments of a macro, the sub-module opened and closed by macros and in a file o
 without a last newline, an `include of a missing file in a branch not taken, a `timescale in the second header, that
 header read inside the module, and a `timescale after the header in the file before the chip.
 
+Round 37 added (`new_forms`; the reviewers of round 36 found these by hand): a macro the bench can give, made with
+another macro that the chip changes between two uses; macro arguments on more lines, with a comment; a macro that makes a
+string of its argument; a macro with `__LINE__ in the chip's package; a macro with an escaped name, defined twice; a comment
+that is not UTF-8; an output that is constant (an `assign`, a cell, an `always_comb`) or a register that starts at 1,
+whose changes the bench counts from time 0, with --public-flat-rw too. An error of the program inside genera.py's message
+is a GENERA_ERROR.
+
 Classes: same (same lines), stop (the wrapper does not compile and an error line has a FNX_GUSCIO name, or, from
 round 30, Verilator's "Found definition of 'N' as a GENBLOCK" on an inner name of the chip), stop_run (the wrapper
 stops while running with its own message), genera_stop (genera.py
@@ -221,7 +228,51 @@ def chip(r, seed):
     if own.random() < 0.2:
         n = own.choice(order)
         files[n] = files[n].rstrip('\n')
+    new_forms(random.Random(f'{seed} round 37'), files, order)
     return files, order, 'fz'
+
+
+def new_forms(new, files, order):
+    """Forms of round 37, put in the chip: they add to q, or give the output `one`."""
+    t, head, inside, add = files['fz.v'], [], [], []
+    if new.random() < 0.3:
+        head += ['`ifndef FZ_W', "`define FZ_W 8'd6", '`endif']
+        inside += ['  localparam [7:0] W1 = `FZ_W;', '`undef FZ_V', f"`define FZ_V 8'd{new.choice([6, 9])}", '  localparam [7:0] W2 = `FZ_W + `FZ_V;']
+        add += ['W1', 'W2']
+    if new.random() < 0.3:
+        head.append(new.choice(['`define FZ_ADD(a, b) ((a) + (b))', '`define FZ_ADD(a, b=8\'d2) \\\n  ((a) + (b))']))
+        add.append(new.choice(["`FZ_ADD(8'd3,\n    8'd1)", "`FZ_ADD(8'd3, // note, (\n    8'd1)", "`FZ_ADD(\n  8'd3, /* a\n b */ 8'd1\n  )"]))
+    if new.random() < 0.3:
+        head.append('`define FZ_S(x) `"x`"')
+        inside.append(f'  localparam [15:0] S1 = `FZ_S({new.choice(["ab", "a b", "`STEP"])});')
+        add.append('S1[7:0]')
+    if new.random() < 0.3:
+        x = new.choice(NAMES)
+        head += ['`define FZ_B \\k[0] ', f'`ifdef {x}', '`undef FZ_B', '`define FZ_B \\k[1] ', '`endif']
+        inside.append("  wire [7:0] \\k[0] = 8'd1, \\k[1] = 8'd2;")
+        add.append('`FZ_B ')
+    if new.random() < 0.2:
+        head.append("`define FZ_C 8'd3 // 5 \udcb5s")
+    if 'package fz_pkg;' in t and new.random() < 0.6:
+        head.append('`define FZ_ID (10 + `__LINE__)')
+        t = t.replace('package fz_pkg;', 'package fz_pkg;\n  localparam int ID = `FZ_ID;', 1)
+    if new.random() < 0.4:
+        t = t.replace('output reg [7:0] q', 'output reg [7:0] q, output one', 1)
+        form = new.choice(['cell', 'assign', 'comb', 'register', 'initial'])
+        if form == 'cell':
+            t += '\nmodule fz_one #(parameter V = 0) (output y); assign y = V; endmodule\n'
+            inside.append('  fz_one #(.V(1)) o(.y(one));')
+        else:
+            inside += {'assign': ["  assign one = 1'b1;"], 'comb': ['  reg one_r;', "  always_comb one_r = 1'b1;", '  assign one = one_r;'],
+                       'register': ['  reg one_r = 1;', '  always @(posedge clk) one_r <= d[6];', '  assign one = one_r;'],
+                       'initial': ['  reg one_r;', '  initial one_r = 1;', '  always @(posedge clk) one_r <= d[6];', '  assign one = one_r;']}[form]
+    at = t.index('  wire [7:0] y;\n')
+    t = t[:at] + ''.join(x + '\n' for x in inside) + t[at:]
+    if add:
+        t = t.replace('q <= y + K + J', 'q <= y + K + J + ' + ' + '.join(add), 1)
+    first = t.startswith('`begin_keywords')
+    k = t.index('\n') + 1 if first else 0
+    files['fz.v'] = t[:k] + ''.join(x + '\n' for x in head) + t[k:]
 
 
 def bench(r, own, sub_clash, pkg, feats=()):
@@ -247,6 +298,8 @@ def bench(r, own, sub_clash, pkg, feats=()):
     elif k < 0.4 and 'header2' in feats:
         before = (before or '') + '\n'.join(f'`define {x}' for x in own.choice([['G_VH'], ['G_VH', 'H_VH'],
                                                                                ['G_VH', 'G_ONLY 1']])) + '\n'
+    if 'w' in feats and own.random() < 0.5:
+        before = (before or '') + own.choice(["`define FZ_V 8'd6\n`define FZ_W `FZ_V\n", "`define FZ_W 8'd6\n", '`define FZ_W `STEP\n'])
     top = directives(r, n=r.randint(0, 2))
     uses_pkg = pkg and r.random() < 0.5
     glitch = r.random() < 0.05
@@ -263,12 +316,16 @@ def bench(r, own, sub_clash, pkg, feats=()):
             'module fz_monc(input [7:0] c); initial #12 $display("monc %m %0d", c); endmodule'] if binds else []),
          'module tb;', *(['  import fz_pkg::*;'] if uses_pkg else []),
          "  reg clk = 0; reg [7:0] d = 8'h40; wire [7:0] q;",
-         f'  fz{over} dut(.clk(clk), .d(d), .q(q));', *(["  defparam dut.P = 8'd3;"] if defp else []), *binds,
+         f'  fz{over} dut(.clk(clk), .d(d), .q(q){", .one(one)" if "one" in feats else ""});', *(["  defparam dut.P = 8'd3;"] if defp else []), *binds,
+         *(['  wire one; integer ones = 0;', '  always @(posedge one) begin ones = ones + 1; $display("one up %0t", $time); end',
+            '  always @(dut.one) $display("one %b %0t", dut.one, $time);',
+            '  initial #11 $display("ones %0d", ones);'] if 'one' in feats else []),
          '  initial begin', '    $printtimescale;',
          *(['    #5 clk = 1; #0 clk = 0; #0 clk = 1; #5 clk = 0;'] if glitch else []),   # round 29
          '    repeat (3) begin #5 clk = 1; #5 clk = 0; end', '    $display("q %h t %0t", q, $time);',
          *(['    $display("e %s %s", dut.e.name(), $typename(dut.e));'] if 'enum' in feats else []),
          *(['    $display("PK %0d", PK);'] if uses_pkg else []),
+         *(['    $display("ID %0d", fz_pkg::ID);'] if 'id' in feats and own.random() < 0.7 else []),
          *(['    fz_pkg::wait3(); $display("wait3 t %0t", $time);'] if pkg and r.random() < 0.4 else []),
          *(['    $display("cnt %0d", dut.fz_cnt);'] if 'cnt' in feats and r.random() < 0.2 else []),
          *[f'    {use_of(x)}' for x in NAMES if x not in ('VERILATOR', 'SV_COV_OK')],
@@ -279,6 +336,8 @@ def bench(r, own, sub_clash, pkg, feats=()):
         opts.append(r.choice([f'+define+{x}', f"+define+{x}=8'd7", f'-U{x}', f'+define+{x}={r.choice(NAMES)}']))
     if r.random() < 0.05:
         opts.append('--no-timing')
+    if own.random() < (0.5 if 'one' in feats else 0.1):
+        opts.append('--public-flat-rw')
     if over or defp:
         opts.append('-Wno-PINNOTFOUND')
     return before, '\n'.join(t) + '\n', opts
@@ -315,7 +374,7 @@ def one_seed(seed, genera, work, variants, lib):
     os.makedirs(d)
     files, order, top = chip(r, seed)
     for n, t in files.items():
-        open(os.path.join(d, n), 'w').write(t)
+        open(os.path.join(d, n), 'w', errors='surrogateescape').write(t)
     g = subprocess.run([PYTHON, '-I', genera, '--top', top, '--verilog', *order, '-o', 'gen'], capture_output=True,
                        text=True, cwd=d)
     open(os.path.join(d, 'genera.log'), 'w').write(g.stdout + g.stderr)
@@ -325,7 +384,7 @@ def one_seed(seed, genera, work, variants, lib):
     pkg = 'package fz_pkg' in files['fz.v']
     for v in range(variants):
         feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'fz_sub s('), ('log', '`FZ_LOG('),
-                                   ('header2', '`include "fz_g.vh"'),
+                                   ('w', '`FZ_W'), ('id', '`FZ_ID;'), ('one', ', output one'), ('header2', '`include "fz_g.vh"'),
                                    ('enum', 'output fz_pkg::e_t e'))
                  if s in everything}
         before, tb, opts = bench(r, random.Random(f'{seed} bench {v}'), sub_clash, pkg, feats)
@@ -339,8 +398,10 @@ def one_seed(seed, genera, work, variants, lib):
         if c != 'ok':
             res.append((seed, v, 'discard', c))
             continue
-        if g.returncode and 'Traceback' in g.stderr:
-            res.append((seed, v, 'GENERA_ERROR', g.stderr.strip().splitlines()[-1][:160]))
+        # its own errors end with exit 1 and a message; another Python error can be inside the message (round 36, MEDIUM)
+        if g.returncode and ('Traceback' in g.stderr or g.returncode != 1 or 'genera.py:' not in g.stderr
+                             or re.search(r'genera\.py: .*?\b(?!ErroreConversione)\w+(?:Error|Exception|Interrupt): ', g.stderr)):
+            res.append((seed, v, 'GENERA_ERROR', (g.stderr.strip().splitlines() or [f'exit {g.returncode}'])[-1][:160]))
             continue
         if g.returncode:
             why = [y for y in (g.stdout + g.stderr).splitlines() if y.startswith('genera.py:')]
