@@ -1,0 +1,56 @@
+# bench.sh on the 3x3 chip, 24/12/2026, 2 threads, on a computer with 4 CPUs that was building lr10 at the same time: every result is right
+# (cycle and fingerprints), the SPEEDS MEAN NOTHING. The report printed then followed an earlier rule; the report of today's rule on the same
+# runs is at the end ("control" is missing because that run did not exist yet).
+FNX|machine|Intel(R) Xeon(R) Processor @ 2.10GHz|4 cpu|4 cores|260 MiB (1 instance)|15 GB|1 numa
+FNX|tools|Verilator 5.054 2026-11-01 rev v5.054|g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0|Ubuntu clang version 18.1.3 (1ubuntu1)|6.18.44-fc-v5705
+FNX|prepared|3x3|448 files|sources and program as expected
+FNX|RUN|scan|guide|2|pinned|28.4559|13.6863|ok|first=28.0540 min=26.5761 max=30.4276
+FNX|RUN|scan|guide|2|auto|27.5806|14.1207|ok|first=29.3731 min=22.7807 max=31.4865
+FNX|RUN|select|guide|2|pinned|30.7249|12.6756|ok|first=28.5202 min=28.5202 max=32.2451
+FNX|RUN|select|guide|2|pinned|28.2333|13.7942|ok|first=30.2852 min=24.9891 max=31.0853
+FNX|RUN|select|guide|2|pinned|30.7380|12.6702|ok|first=30.1949 min=27.9099 max=32.6524
+FNX|RUN|select|guide|2|auto|26.4267|14.7373|ok|first=29.7849 min=18.8752 max=32.6591
+FNX|RUN|select|guide|2|auto|22.6203|17.2171|ok|first=18.5802 min=18.5802 max=28.1958
+FNX|RUN|select|guide|2|auto|19.5981|19.8722|ok|first=13.5716 min=13.5716 max=28.9358
+FNX|chosen|threads and placement|guide 2 pinned 30.7249
+FNX|verilated|paper-2|25s|allocated 617.566 MB
+FNX|verilated|profgen-2|28s|allocated 617.562 MB
+FNX|compiled|paper-2|132s
+FNX|RUN|options|paper|2|pinned|19.0522|20.4416|ok|first=18.4652 min=13.2877 max=24.4721
+FNX|RUN|options|paper|2|pinned|22.6281|17.2112|ok|first=23.2607 min=22.5961 max=24.5293
+FNX|RUN|options|paper|2|pinned|15.1590|25.6915|ok|first=21.9102 min=18.6882 max=24.6201
+FNX|compiled|guide-gcc-2|195s
+FNX|RUN|options|guide-gcc|2|pinned|8.3081|46.8767|ok|first=8.9099 min=7.3216 max=10.2269
+FNX|RUN|options|guide-gcc|2|pinned|3.3462|116.3890|ok|first=10.3807 min=1.9738 max=10.3807
+FNX|RUN|options|guide-gcc|2|pinned|6.9575|55.9765|ok|first=3.2875 min=3.2875 max=11.7142
+FNX|compiled|profgen-2|89s
+FNX|trial|profgen-2|26.7271s
+FNX|verilated|thread-pgo-2|40s|allocated 617.086 MB
+FNX|compiled|thread-pgo-2|100s
+FNX|RUN|options|thread-pgo|2|pinned|10.0998|38.5608|ok|first=11.7975 min=8.6321 max=11.9506
+FNX|RUN|options|thread-pgo|2|pinned|9.4990|40.9999|ok|first=6.7387 min=6.7387 max=12.8255
+FNX|RUN|options|thread-pgo|2|pinned|12.6793|30.7159|ok|first=8.5186 min=8.5186 max=17.7806
+FNX|compiled|ccgen-2|83s
+FNX|trial|ccgen-2|20.8773s
+FNX|full-pgo starts from guide
+FNX|compiled|full-pgo-2|84s
+FNX|RUN|options|full-pgo|2|pinned|23.6250|16.4849|ok|first=21.8193 min=18.2308 max=26.4760
+FNX|RUN|options|full-pgo|2|pinned|17.0520|22.8394|ok|first=20.6847 min=8.6953 max=26.3992
+FNX|RUN|options|full-pgo|2|pinned|16.3219|23.8610|ok|first=16.6067 min=13.3018 max=20.1058
+FNX|RUN|final|guide|2|pinned|18.4249|21.1375|ok|first=13.8075 min=12.3505 max=25.7613
+FNX|RUN|final|guide|2|pinned|23.4833|16.5844|ok|first=23.4742 min=22.1893 max=25.9176
+FNX|RUN|final|guide|2|pinned|20.5387|18.9621|ok|first=15.5726 min=15.5726 max=24.3109
+FNX|RUN|final|guide|2|pinned|21.5071|18.1083|ok|first=22.7712 min=17.2179 max=28.6424
+FNX|RUN|final|guide|2|pinned|24.4088|15.9556|ok|first=18.0034 min=18.0034 max=33.1181
+FNX|NUMBER|21.5071 kHz|guide|2|pinned|median of 5 new runs|min 18.4249|max 24.4088
+FNX|REFERENCE|21.5071 kHz|the higher of the number and 9.27|5.5x = 118.29 kHz
+FNX|NO_PROFILES|guide 2 pinned 30.7249
+FNX|PAPER|paper 2 pinned 19.0522
+FNX|MISSING|nothing
+# --- report with the rule of PIANO.md section 3, points 9 and 10
+FNX|NUMBER|21.5071 kHz|guide|2|pinned|median of 5 new runs|min 18.4249|max 24.4088
+FNX|REFERENCE|30.7249 kHz|the highest of the medians of this run and 9.27|5.5x = 168.99 kHz
+FNX|NO_PROFILES|guide 2 pinned 30.7249
+FNX|PAPER|paper 2 pinned 19.0522
+FNX|UNSTEADY|the number may be too low|guide-2-pinned 18.4249-30.7380, guide-2-auto 19.5981-27.5806, paper-2-pinned 15.1590-22.6281, guide-gcc-2-pinned 3.3462-8.3081, thread-pgo-2-pinned 9.4990-12.6793, full-pgo-2-pinned 16.3219-23.6250
+FNX|MISSING|the number is "at least"|control

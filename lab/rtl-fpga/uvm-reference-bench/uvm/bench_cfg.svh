@@ -6,7 +6,8 @@ class bench_cfg extends uvm_object;
   int cores, laps;                 // read from the program image
   int max_latency = 20;            // +MEM_LAT: a memory answer waits 0 to this many cycles
   int stall_pct = 10;              // +STALL: how often a_ready is low, per cent
-  int unsigned window = 20000;     // +WINDOW: every working agent sees at least one request in each window of this many cycles
+  int unsigned window = 50000;     // +WINDOW: every working agent sees at least one request in each window of this many cycles.
+                                   // At least twice the longest silence of the good chip: 20,394 cycles on the 5x5
   int unsigned max_open = 100000;  // +MAX_OPEN: oldest age of an open request, in cycles
   int unsigned max_cycles = 2000000; // +MAX_CYCLES
   int unsigned drain = 5000;       // +DRAIN: cycles left to close open requests after "test finished"

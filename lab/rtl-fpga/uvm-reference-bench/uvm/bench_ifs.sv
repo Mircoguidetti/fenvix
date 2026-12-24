@@ -11,15 +11,14 @@ interface tl_slave_if (input logic clock);
   logic [7:0]  a_mask;
   logic [63:0] a_data, d_data;
   clocking cb @(posedge clock);
-    default input #1 output #1;
-    input  a_valid, a_opcode, a_param, a_size, a_source, a_address, a_mask, a_data, a_corrupt, d_ready;
+    default output #1;
     output a_ready, d_valid, d_opcode, d_param, d_size, d_source, d_sink, d_denied, d_data, d_corrupt;
   endclocking
   // what the bench itself drives, read back by the monitor
   clocking mon @(posedge clock);
     default input #1;
     input a_valid, a_ready, a_opcode, a_param, a_size, a_source, a_address, a_mask, a_data, a_corrupt,
-          d_valid, d_ready, d_opcode, d_param, d_size, d_source, d_denied, d_data, d_corrupt;
+          d_valid, d_ready, d_opcode, d_param, d_size, d_source, d_data;
   endclocking
 endinterface
 

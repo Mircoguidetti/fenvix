@@ -1,5 +1,5 @@
 // Passive agent on the TileLink port of one core. It rebuilds the transactions of the five channels and checks the protocol.
-typedef enum { ASK, GRANT, GIVE, UNCACHED } tile_kind_e;
+typedef enum { GRANT, GIVE, UNCACHED } tile_kind_e;
 typedef enum bit [1:0] { NONE = 0, READ = 1, WRITE = 2 } perm_e;   // TileLink N, B, T
 
 class tile_txn extends uvm_sequence_item;
@@ -8,7 +8,7 @@ class tile_txn extends uvm_sequence_item;
   bit [2:0]  opcode;                        // opcode of the message that made this transaction
   bit [2:0]  size;
   bit [31:0] address;
-  perm_e     from, to;                      // ASK and GIVE: declared before and after; GRANT: 'to' only
+  perm_e     from, to;                      // GIVE: declared before and after; GRANT: 'to' only
   bit        has_data;
   block_t    data;
   int unsigned cycle;
@@ -21,6 +21,7 @@ class tile_monitor extends bench_monitor;
   virtual tile_if vif;
   int core;
   uvm_analysis_port #(tile_txn) ap;
+  int unsigned upgrades = 0;                // Acquire BtoT: from reader to writer
   int unsigned gives = 0;                   // messages on channel C that give a block back (Release, ReleaseData)
 
   typedef struct { bit [2:0] opcode, param; bit [3:0] size; bit [31:0] address; int unsigned cycle; } open_t;
@@ -62,7 +63,8 @@ class tile_monitor extends bench_monitor;
       if (v.a_opcode == 3'd6 || v.a_opcode == 3'd7) begin        // AcquireBlock, AcquirePerm
         if (v.a_param > 2) bad($sformatf("A: Acquire with param %0d", v.a_param));
         if (v.a_size != 6) bad($sformatf("A: Acquire of size %0d", v.a_size));
-        send(ASK, a_cur, v.a_opcode, v.a_param == 2 ? READ : NONE, v.a_param == 0 ? READ : WRITE, 0, '0);
+        // 'I hold a copy' (BtoT) is not checked: a Probe may take the copy while this request waits in a queue, and that is legal
+        if (v.a_param == 2) upgrades++;
       end
       open_a[int'(v.a_source)] = a_cur;
     end else if (v.a_opcode != a_cur.opcode || v.a_size != a_cur.size || v.a_address != a_cur.address || v.a_source != a_src)

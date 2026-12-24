@@ -1,0 +1,69 @@
+# bench.sh on lr10, 24/12/2026, configuration guide, on a computer with 4 CPUs busy with other work: every result is right
+# (cycle and fingerprints), the SPEEDS ARE NOT the number to compare. Builds: bench.sh prepare build; runs: bench.sh prepare scan.
+FNX|machine|Intel(R) Xeon(R) Processor @ 2.10GHz|4 cpu|4 cores|260 MiB (1 instance)|15 GB|1 numa
+FNX|tools|Verilator 5.054 2026-11-01 rev v5.054|g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0|Ubuntu clang version 18.1.3 (1ubuntu1)|6.18.44-fc-v5705
+FNX|prepared|lr10|1569 files|sources and program as expected
+FNX|verilated|guide-4|423s|allocated 7181.629 MB
+FNX|compiled|guide-4|966s
+FNX|verilated|guide-2|387s|allocated 7181.250 MB
+FNX|compiled|guide-2|1519s
+FNX|RUN|scan|guide|4|pinned|0.7752|582.4472|ok|first=0.8406 min=0.4028 max=1.0822
+FNX|RUN|scan|guide|4|auto|1.0109|446.6391|ok|first=1.0536 min=0.9724 max=1.0568
+FNX|RUN|scan|guide|2|pinned|0.5803|778.0616|ok|first=0.5730 min=0.5486 max=0.6172
+FNX|RUN|scan|guide|2|auto|0.4839|933.0567|ok|first=0.5098 min=0.3694 max=0.5940
+# --- output of scan-guide-4-pinned
+WINDOW 50000 0.8406
+WINDOW 100000 0.4028
+WINDOW 150000 0.7401
+WINDOW 200000 1.0822
+WINDOW 250000 1.0771
+WINDOW 300000 0.9757
+WINDOW 350000 1.0390
+WINDOW 400000 1.0410
+WINDOW 450000 0.5574
+@              451524: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+TIMED cycles 451524 seconds 582.4472 khz 0.7752
+N4A4 SIZE 8192 max_addr 4935 letture 2312 scritture 24 ultimo_ciclo_scrittura 430699 impronta_scritture 599429b53407891f impronta_64KiB 400aef3865d9d447
+# --- output of scan-guide-4-auto
+WINDOW 50000 1.0536
+WINDOW 100000 0.9980
+WINDOW 150000 0.9799
+WINDOW 200000 0.9724
+WINDOW 250000 0.9917
+WINDOW 300000 0.9789
+WINDOW 350000 1.0332
+WINDOW 400000 1.0568
+WINDOW 450000 1.0446
+@              451524: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+TIMED cycles 451524 seconds 446.6391 khz 1.0109
+N4A4 SIZE 8192 max_addr 4935 letture 2312 scritture 24 ultimo_ciclo_scrittura 430699 impronta_scritture 599429b53407891f impronta_64KiB 400aef3865d9d447
+# --- output of scan-guide-2-pinned
+WINDOW 50000 0.5730
+WINDOW 100000 0.5486
+WINDOW 150000 0.6021
+WINDOW 200000 0.5862
+WINDOW 250000 0.6172
+WINDOW 300000 0.5604
+WINDOW 350000 0.5905
+WINDOW 400000 0.5947
+WINDOW 450000 0.5584
+@              451524: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+TIMED cycles 451524 seconds 778.0616 khz 0.5803
+N4A4 SIZE 8192 max_addr 4935 letture 2312 scritture 24 ultimo_ciclo_scrittura 430699 impronta_scritture 599429b53407891f impronta_64KiB 400aef3865d9d447
+# --- output of scan-guide-2-auto
+WINDOW 50000 0.5098
+WINDOW 100000 0.4583
+WINDOW 150000 0.4988
+WINDOW 200000 0.4571
+WINDOW 250000 0.3694
+WINDOW 300000 0.4675
+WINDOW 350000 0.5432
+WINDOW 400000 0.5255
+WINDOW 450000 0.5940
+@              451524: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+TIMED cycles 451524 seconds 933.0567 khz 0.4839
+N4A4 SIZE 8192 max_addr 4935 letture 2312 scritture 24 ultimo_ciclo_scrittura 430699 impronta_scritture 599429b53407891f impronta_64KiB 400aef3865d9d447

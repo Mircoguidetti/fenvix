@@ -1,0 +1,4 @@
+# $/hour, on-demand Linux, shared tenancy, us-east-1: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.csv (2026-12-24)
+c7i.16xlarge=2.8560
+c8a.16xlarge=3.44864
+c8i.16xlarge=2.99872
