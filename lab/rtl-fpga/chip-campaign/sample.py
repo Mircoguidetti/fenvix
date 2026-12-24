@@ -3,6 +3,7 @@
 
   python3 sample.py draw LIST.md     writes sample.tsv: every GitHub design of the chapter "Designs & Generators" of the list
                                      (github.com/aolofsson/awesome-opensource-hardware, commit in the file), in random order, seed 20261224
+  python3 sample.py draw-cores LIST  the second list, sample2.tsv (then SAMPLE=sample2 for the commands below)
   python3 sample.py part K N         measures one design every N from the K-th and prints the rows (github workflow chip-sample, all the designs)
   python3 sample.py gather LOG ...   puts the rows of the logs into results/sample.tsv
 Rules, written before the draw: a design is left out only if it is already in chips.tsv, if it does not download, or if it has no .v or .sv file outside
@@ -46,6 +47,16 @@ def draw(path):
     print(len(order), "designs")
 
 
+def draw_cores(path):
+    """second list: the OpenCores projects that github.com/fabriziotappero/ip-cores keeps one for each branch. path: the output of git ls-remote --heads"""
+    with open(path) as f: rows = [l.split() for l in f if l.strip()]
+    found = {name.split("refs/heads/")[1]: commit for commit, name in rows}
+    order = sorted(x for x in found if not x.startswith(("testing-verification", "main", "master"))); whole = len(order); random.Random(20261224).shuffle(order)
+    with open(os.path.join(HERE, "sample2.tsv"), "w") as f:
+        f.write(f"# the first 120 of {whole} branches of fabriziotappero/ip-cores\norder\tproject\tcommit\n" + "".join(f"{i}\tfabriziotappero/ip-cores@{x}\t{found[x]}\n" for i, x in enumerate(order[:120], 1)))
+    print(whole, "projects")
+
+
 def modules(files):
     """for each file, its words without comments; for each module, its file (the first one that has it)"""
     words, owner = {}, {}
@@ -82,9 +93,9 @@ def try_top(top, files, folders, d, limit):
 
 def measure(item, limit=300):
     """item: number in the order and project. The row is the largest top among the ones measured"""
-    order, project = item; name = project.replace("/", "__"); repo = f"{SRC}/{name}"; d = f"{WORK}/{name}"; os.makedirs(d, exist_ok=True); os.makedirs(SRC, exist_ok=True)
+    order, project = item; name = project.replace("/", "__"); address, _, branch = project.partition("@"); repo = f"{SRC}/{name}"; d = f"{WORK}/{name}"; os.makedirs(d, exist_ok=True); os.makedirs(SRC, exist_ok=True)
     if not os.path.isdir(repo):
-        try: r = subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/" + project, repo], capture_output=True, text=True, timeout=240, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"})
+        try: r = subprocess.run(["git", "clone", "-q", "--depth", "1", *(["--branch", branch] if branch else []), "https://github.com/" + address, repo], capture_output=True, text=True, timeout=240, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"})
         except subprocess.TimeoutExpired: return [order, project, "", "not downloaded", "", "", "", "", "", "over 240 s"]
         if r.returncode: return [order, project, "", "not downloaded", "", "", "", "", "", r.stderr.strip()[-120:].replace("\n", " ")]
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); files, folders = [], set()
@@ -133,11 +144,13 @@ def safe(item):
 
 def main():
     if sys.argv[1] == "draw": return draw(sys.argv[2])
-    with open(os.path.join(HERE, "sample.tsv")) as f: items = [l.split("\t")[:2] for l in f.read().split("\n")[2:] if l]
+    if sys.argv[1] == "draw-cores": return draw_cores(sys.argv[2])
+    which = os.environ.get("SAMPLE", "sample")
+    with open(os.path.join(HERE, which + ".tsv")) as f: items = [l.split("\t")[:2] for l in f.read().split("\n")[2:] if l]
     if sys.argv[1] == "gather":
         rows = sorted({tuple(l.rstrip("\n").split("ROW\t", 1)[1].split("\t")) for p in sys.argv[2:] for l in open(p) if "ROW\t" in l}, key=lambda r: int(r[0]))
         if [r[0] for r in rows] != [i[0] for i in items]: sys.exit(f"{len(rows)} rows for {len(items)} designs")
-        with open(os.path.join(HERE, "results", "sample.tsv"), "w") as f:
+        with open(os.path.join(HERE, "results", which + ".tsv"), "w") as f:
             f.write("order\tproject\tcommit\tgroup\tcells\tlogic_cells\tmemory_bits\ttop\tfiles\terror\n" + "".join("\t".join(r) + "\n" for r in rows))
         return
     part, parts = int(sys.argv[2]), int(sys.argv[3])

@@ -12,11 +12,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CLOCK, SECOND, THIRD = (2, 0), (6, 1), (10, 3)
 P = "ibex/vendor/lowrisc_ip/ip"
 
-def ravenoc_v(text):
-    """sv2v writes a function of the package as if it were inside an interface instance; it is the same function"""
-    return re.sub(r"\bravenoc\.[\w.\[\]]+?\.ravenoc_pkg_MinBitWidth\(", "ravenoc_pkg_MinBitWidth(", text)
-
-
 def ternip_v(text):
     """Yosys has no functions with real numbers: the table of the sigmoid (sig_pkg.sv, model 2, exponent -8, 16 fraction bits) is computed here"""
     text = re.sub(r"\n\tfunction automatic (real|signed \[31:0\] sig_pkg_sigmoid_segment_right_shift_amount|signed \[63:0\] ternip_pkg_real2fixed_point)\b.*?\n\tendfunction", "", text, flags=re.S)
@@ -28,10 +23,13 @@ def ternip_v(text):
 
 
 CHIPS = {
+    "sha3": dict(top="Sha3BlackBox", files=["sha3/src/main/resources/vsrc/Sha3BlackBox.v"], folders=[], clocks={"clock": CLOCK}, resets={"reset": 1}),
+    "openspike": dict(top="accelerator", files=["openspike/openlane/src/accelerator.v"], folders=["openspike/openlane/src"], clocks={"clk": CLOCK}, resets={"reset": 1}),
+    "picorv32": dict(top="top_large", files=["picorv32/scripts/vivado/synth_area_top.v", "picorv32/picorv32.v"], folders=[], clocks={"clk": CLOCK}, resets={"resetn": 0}, instr=["mem_rdata"]),
     "rocket64": dict(top="FnxRocketTop", files=["rocket64/top.sv"], folders=[], clocks={"clock": CLOCK}, resets={"reset": 1}, flags=["+define+SYNTHESIS"]),
     "gemmini": dict(top="FnxRocketTop", files=["gemmini/top.sv"], folders=[], clocks={"clock": CLOCK}, resets={"reset": 1}, flags=["+define+SYNTHESIS"]),
-    "snitch": dict(top="snitch_cluster_wrapper", files=[], folders=[], list=("snitch/sources.f", "snitch"), skip=["pad_functional.sv"], flags=["+define+SYNTHESIS"], clocks={"clk_i": CLOCK}, resets={"rst_ni": 0}, sample=8, limit=3400, only_registers=True),
-    "blackparrot": dict(top="bp_unicore", files=[], folders=[], list=("blackparrot/bp_top/flist.vcs", "blackparrot"), clocks={"clk_i": CLOCK, "rt_clk_i": SECOND}, resets={"reset_i": 1}, sample=8, limit=3400, only_registers=True),
+    "snitch": dict(top="snitch_cluster_wrapper", patch=[("typedef shortint unsigned SU;", ""), ("SU'(", "16'("), ("always_comb begin\n      import snitch_riscv_instr::*;", "import snitch_riscv_instr::*;\n    always_comb begin"), ("      default:         '0\n", ""), ("atomic_id:       atomic_id,", "atomic_id:       atomic_id"), ("($bits(_addr)  + $bits(strobe_width))'(_addr)", "_addr")], files=[], folders=[], list=("snitch/sources.f", "snitch"), skip=["pad_functional.sv"], flags=["+define+SYNTHESIS"], clocks={"clk_i": CLOCK}, resets={"rst_ni": 0}, sample=8, limit=3400, only_registers=True),
+    "blackparrot": dict(top="bp_unicore", patch=[("\n`BSG_VIVADO_SYNTH_FAILS", "")], patch_include=[("bp_common_rv64_csr_defines.svh", "    begin : creg_", "    if (1) begin : creg_")], files=[], folders=[], list=("blackparrot/bp_top/flist.vcs", "blackparrot"), clocks={"clk_i": CLOCK, "rt_clk_i": SECOND}, resets={"reset_i": 1}, sample=8, limit=3400, only_registers=True),
     "serv": dict(top="serv_rf_top", files=["serv/rtl/serv_rf_top.v"], folders=["serv/rtl"], clocks={"clk": CLOCK}, resets={"i_rst": 1}, instr=["i_ibus_rdt"]),
     "i2c": dict(top="i2c_master_top", files=["i2c/rtl/verilog/i2c_master_top.v"], folders=["i2c/rtl/verilog"], clocks={"wb_clk_i": CLOCK}, resets={"wb_rst_i": 1, "arst_i": 1}),
     "ethernet": dict(top="eth_mac_1g", files=["verilog-ethernet/rtl/eth_mac_1g.v"], folders=["verilog-ethernet/rtl"], clocks={"rx_clk": CLOCK, "tx_clk": SECOND}, resets={"rx_rst": 1, "tx_rst": 1}),
@@ -59,7 +57,7 @@ CHIPS = {
     "mor1kx": dict(top="mor1kx", files=["mor1kx/rtl/verilog/mor1kx.v"], folders=["mor1kx/rtl/verilog"], clocks={"clk": CLOCK}, resets={"rst": 1}),
     "jpeg": dict(top="jpeg_core", files=["core_jpeg/src_v/jpeg_core.v"], folders=["core_jpeg/src_v"], clocks={"clk_i": CLOCK}, resets={"rst_i": 1}),
     "ethmac": dict(top="ethmac", files=["ethmac/rtl/verilog/ethmac.v"], folders=["ethmac/rtl/verilog"], clocks={"wb_clk_i": CLOCK, "mtx_clk_pad_i": SECOND, "mrx_clk_pad_i": THIRD}, resets={"wb_rst_i": 1}),
-    "ravenoc": dict(top="ravenoc_wrapper", after_sv2v=ravenoc_v, files=["bus_arch/amba_axi_pkg.sv", "ravenoc/src/include/ravenoc_pkg.sv", "ravenoc/src/router/router_if.sv", "ravenoc/src/ravenoc_wrapper.sv"],
+    "ravenoc": dict(top="ravenoc_wrapper", files=["bus_arch/amba_axi_pkg.sv", "ravenoc/src/include/ravenoc_pkg.sv", "ravenoc/src/router/router_if.sv", "ravenoc/src/ravenoc_wrapper.sv"],
                     folders=["ravenoc/src/include", "ravenoc/src", "ravenoc/src/ni", "ravenoc/src/router"], clocks={"clk_axi": CLOCK, "clk_noc": SECOND}, resets={"arst_axi": 1, "arst_noc": 1}, flags=["-Wno-ENUMVALUE"]),
     "ddr3": dict(top="ddr3_axi", files=["core_ddr3/src_v/ddr3_axi.v"], folders=["core_ddr3/src_v"], clocks={"clk_i": CLOCK}, resets={"rst_i": 1}),
     "sha512": dict(top="sha512", files=["sha512/src/rtl/sha512.v"], folders=["sha512/src/rtl"], clocks={"clk": CLOCK}, resets={"reset_n": 0}),
@@ -103,9 +101,23 @@ for name, extra in {
                    ticks=50000, reset_every=1 << 30, fixed={n: 0 for n in ("debug_req_i", "meip_i", "mtip_i", "mxip_i", "hart_base_id_i", "cluster_base_addr_i", "cluster_base_offset_i", "clk_d2_bypass_i", "sram_cfg_tcdm_i",
                        "sram_cfg_icache_tag_i", "sram_cfg_icache_data_i", "narrow_in_req_i", "wide_in_req_i", "x_issue_resp_i", "x_issue_ready_i", "x_register_ready_i", "x_result_i", "x_result_valid_i", "narrow_ext_resp_i", "tcdm_ext_req_i", "dca_req_i")}),
     "blackparrot": dict(before='#include "bus.h"\nstatic Parrot parrot;', after="  parrot.ask(t);", code="  parrot.answer(t, reset);", ticks=40000, reset_every=1 << 30, fixed={"my_did_i": 0, "host_did_i": 0, "my_cord_i": 0}),
+    "sha3": dict(ticks=20000, reset_every=8000, before="static bool cmd, taken; static struct { uint32_t tag; uint32_t kind; } asked;", after="""  cmd = t->io_cmd_ready; taken = t->io_mem_req_valid && t->io_mem_req_ready;
+  asked = {t->io_mem_req_bits_tag, t->io_mem_req_bits_cmd};""", code="""  // the two commands of the accelerator (addresses, then length: it starts) and a memory that answers each request in order
+  static int step = 0; static bool valid = false; static std::vector<std::pair<uint32_t, uint32_t>> queue;
+  if (reset) { step = 0; valid = false; queue.clear(); t->io_mem_resp_valid = 0; }
+  else {
+    if (taken) queue.push_back({asked.tag, asked.kind});
+    if (valid && cmd) { step ^= 1; valid = false; }
+    if (!valid && rnd() % 4) { valid = true; t->io_cmd_bits_inst_funct = step; t->io_cmd_bits_rs1 = step ? rnd() % 600 : rnd() & 0xfffff8; t->io_cmd_bits_rs2 = rnd() & 0xfffff8; }
+    t->io_mem_resp_valid = !queue.empty() && rnd() % 4;
+    if (t->io_mem_resp_valid) { t->io_mem_resp_bits_tag = queue[0].first; t->io_mem_resp_bits_cmd = queue[0].second; queue.erase(queue.begin()); }
+  }
+  t->io_cmd_valid = valid;"""),
+    "openspike": dict(ticks=20000, reset_every=8000, sample=4),
+    "picorv32": dict(ticks=20000, reset_every=1000, bias={"mem_ready": 0.7, "irq": 0.01, "pcpi_wait": 0.2, "pcpi_ready": 0.3}),
     # the four large ones: Rocket and Gemmini run a program from their own ROM, so the seeds change only the reset
-    "rocket64": dict(only_registers=True, ticks=40000, reset_every=1 << 30, sample=5, limit=1700),
-    "gemmini": dict(only_registers=True, ticks=90000, reset_every=1 << 30, sample=25, limit=3400),
+    "rocket64": dict(only_registers=True, no_outputs=True, ticks=300000, reset_every=1 << 30, sample=200, limit=3400),
+    "gemmini": dict(only_registers=True, no_outputs=True, ticks=90000, reset_every=1 << 30, sample=25, limit=3400),
 }.items():
     CHIPS[name].update(extra)
 

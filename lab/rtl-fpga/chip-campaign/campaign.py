@@ -18,7 +18,6 @@ from chips import CHIPS  # noqa: E402
 
 SRC = os.environ.get("CHIPS", "/home/claude/chips")
 WORK = os.environ.get("CHIP_WORK", "/home/claude/chip-work")
-SV2V = os.environ.get("SV2V", SRC + "/tools/sv2v-Linux/sv2v")
 TICKS = 4000
 
 
@@ -185,16 +184,15 @@ def size(chip):
         with open(os.path.join(WORK, chip, "obj", "Vt__ver.d")) as f: deps = f.read().split(":", 1)[1].split()
         used = list(dict.fromkeys([*files, *(x for x in deps if x.startswith(SRC) and x.endswith((".v", ".sv")))]))
         names = sorted({"-DSYNTHESIS", *(x.replace("+define+", "-D") for x in flags if x.startswith(("+define+", "-D")))}); include = ["-I" + f for f in folders]
+        # two generated chips run their own program and have no outputs that show it: without this mark Yosys would remove all their logic
+        keep = f"hierarchy -top {c['top']}; select {c['top']}/t:*; setattr -set keep 1; select -clear; " if c.get("no_outputs") else ""
         how = "yosys"
-        try: row = cells.measure(f"read_verilog -sv {' '.join([*names, *include, *used])}; ", c["top"], d, limit)
+        try: row = cells.measure(f"read_verilog -sv {' '.join([*names, *include, *used])}; " + keep, c["top"], d, limit)
         except cells.Failed as first:
             if "over " in str(first): raise
             how = "sv2v, then yosys"
-            r = subprocess.run([SV2V, *names, *include, *used], capture_output=True, text=True, timeout=limit)
-            if r.returncode: raise Failed(f"yosys: {first} | sv2v: {r.stderr[:200]}")
-            text = re.sub(r"^\s*export \"DPI-C\".*|\$finish(\(\d\))?;", ";", r.stdout, flags=re.M)      # simulation only
-            with open(d + "/all.v", "w") as f: f.write(c["after_sv2v"](text) if "after_sv2v" in c else text)
-            row = cells.measure(f"read_verilog -sv {d}/all.v; ", c["top"], d, limit)
+            cells.convert(cells.reached(used, c["top"]), names, include, d, limit, c)
+            row = cells.measure(f"read_verilog -sv {d}/all.v; " + keep, c["top"], d, limit)
         return [chip, *row, how, ""]
     except (Failed, cells.Failed) as e: return [chip, "", "", "", "", "", str(e).replace("\t", " ").replace(SRC, "")]
     except (OSError, IndexError, subprocess.TimeoutExpired) as e: return [chip, "", "", "", "", "", repr(e)[:200].replace(SRC, "")]
