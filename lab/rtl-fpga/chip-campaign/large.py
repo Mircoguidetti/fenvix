@@ -107,7 +107,7 @@ def measure(name):
             text = re.sub(r"^\s*export \"DPI-C\".*|\$finish(\(\d\))?;", ";", r.stdout, flags=re.M)      # simulation only
             text = re.sub(r"\$(test|value)\$plusargs\([^()]*\)", "1'b0", text); text = re.sub(r"\$u?random\b(\([^()]*\))?", "32'd0", text)
             # a function of a package that sv2v writes as if it were inside another block; the block that calls it has the same one
-            text = re.sub(r"\b\w+(?:\[[^\]\s]*\])?(?:\.\w+(?:\[[^\]\s]*\])?)*\.(\w*(?:idx_width|MinBitWidth))\(", r"\1(", text)
+            text = re.sub(r"\b\w+(?:\[[^\]\s]*\])?(?:\.\w+(?:\[[^\]\s]*\])?)*\.(\w*_pkg_\w+)\(", r"\1(", text)
             # a bit reversal of a constant, the only {<<} left by sv2v that Yosys does not read, as a function
             text = re.sub(r"localparam \[(.+?):0\] (\w+) = \{<< 1\{(.+?)\}\};", r"function automatic [\1:0] reversed_\2; input [\1:0] x; integer i; for (i = 0; i <= \1; i = i + 1) reversed_\2[i] = x[(\1) - i]; endfunction\n\tlocalparam [\1:0] \2 = reversed_\2(\3);", text)
             with open(d + "/all.v", "w") as f: f.write(c["after_sv2v"](text) if "after_sv2v" in c else text)
