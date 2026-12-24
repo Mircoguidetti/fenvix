@@ -1,0 +1,14 @@
+bound,0 of 100,2.95%
+bound,2 of 100,6.16%
+bound,0 of 200,1.49%
+bound,2 of 200,3.11%
+bound,0 of 300,0.99%
+pass,1% stop,92%
+pass,2% stop,68%
+pass,3% stop,42%
+pass,5% stop,12%
+pass,10% stop,0%
+fix,plan,29 chips stop,15 days at half a day each
+fix,trouble,60 chips stop,30 days at half a day each
+prepare,275 chips,8.6 days,200 chips,6.2 days
+fpga,295 euro,with second exam 393,cap 630

@@ -39,4 +39,15 @@ XS,1,1,U2,UVM shell in a second simulator (P2)
 C6,2.5,0,F3 D2 PK XS U5,UVM shell on the FPGA (10-20 h in the plan)
 D3,7,0.5,C6,final test with real benches on FPGA; trouble = wait for a yes
 P1,7,0,F1,command line and CI step
-P2,7,0.5,D3 P1 R2,test by an outsider and numbers ready; trouble = wait for a yes
+P2,7,0.5,D3 P1 R2 C5,test by an outsider and numbers ready; trouble = wait for a yes
+C0,4,2,,campaign: rules and list of 500 chips and kit that runs each chip in Verilator; the first 25 prepared
+CP,8.6,3,C0,campaign: files clock reset and stimuli of the other 275 work chips (15 min each; the first 75 come first)
+CQ,6.3,2,CP,campaign: same for the 200 chips of exam and reserve (seen by Verilator only)
+C1,3,4,C0 R1,campaign: first 25 chips through translator and interpreter; causes fixed
+C2,6,8,C1 R2,campaign: up to 100 chips; causes fixed
+C3,7,10,C2 CP A3 D1,campaign: up to 200 chips also through compiler and engine model; causes fixed
+CG,7,17,C3,campaign: chips 201-300 and gate before the exam; trouble = two more waves of new chips
+CU,10,10,U5,campaign: 20 work chips with a UVM bench
+CV,10,10,CU,campaign: 20 more chips with a UVM bench: 10 for the exam and 10 for the reserve (Verilator only)
+C4,3,5,CG CU F3,campaign: the 300 work chips on the real FPGA
+C5,5,10,C4 CV CQ D3,campaign: exam on 100 chips never opened; trouble = not passed then causes fixed and a second exam passed

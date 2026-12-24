@@ -1,11 +1,12 @@
 # Tabella di marcia fino al lancio
 
-Il numero del motore su 8 FPGA vere arriva verso il **10 febbraio 2027**, o il **18 marzo** con intoppi. Il prodotto è pronto verso il **1 marzo**, o il **6 aprile**. Tutte le date sono stime. I 4 mesi della tua regola finiscono il 16 aprile.
+Il numero del motore su 8 FPGA vere arriva verso il **10 febbraio 2027**, o il **18 marzo** con intoppi. Il prodotto è pronto verso il **6 marzo** se l'esame sui chip passa al primo colpo, o il **21 aprile** con intoppi, se passa al secondo. Tutte le date sono stime. I 4 mesi della tua regola finiscono il 16 aprile: con intoppi si passano di 5 giorni.
 
-## Le tre condizioni per andare live
+## Le quattro condizioni per andare live
 1. **Risultati, la più importante:** zero differenze non segnalate rispetto a Verilator, su chip veri e test UVM veri (confermata da Mirco il 24/12). Finché può dare un risultato sbagliato senza dirlo, non si vende.
-2. **Motore:** almeno 5,5 volte Verilator, misurato su 8 FPGA vere (tappa 6). Oggi sulla carta siamo fra 7,8 e 10,5 volte. Vale se il circuito regge 250 MHz, se 324 core stanno in ogni FPGA, se lo scambio fra le FPGA dura quanto stimato, se passa la revisione il programma che manda i dati prima (senza: 5,2-6,9 volte) e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
-3. **UVM:** un banco UVM vero gira sul motore, con lo stesso esito di Verilator e almeno 2,45 volte più veloce, a costo più basso (tappa 7).
+2. **Prova su 300 chip diversi (Mirco, 24/12):** alla fine un esame su 100 chip mai visti, con zero risultati sbagliati e al massimo 2 chip che si fermano, da correggere prima di vendere (tappa 7b).
+3. **Motore:** almeno 5,5 volte Verilator, misurato su 8 FPGA vere (tappa 6). Oggi sulla carta siamo fra 7,8 e 10,5 volte. Vale se il circuito regge 250 MHz, se 324 core stanno in ogni FPGA, se lo scambio fra le FPGA dura quanto stimato, se passa la revisione il programma che manda i dati prima (senza: 5,2-6,9 volte) e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
+4. **UVM:** un banco UVM vero gira sul motore, con lo stesso esito di Verilator e almeno 2,45 volte più veloce, a costo più basso (tappa 7).
 
 **Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo, più UVM ad almeno 2,45×. I due numeri si scrivono sempre insieme. Il banco UVM gira sul computer, non sulle FPGA. Con un motore da 5,5× e i pacchetti UVM il cliente vedrebbe circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (stimato).
 
@@ -21,13 +22,14 @@ Il numero del motore su 8 FPGA vere arriva verso il **10 febbraio 2027**, o il *
 | 5. Una FPGA vera | 27/01 | stessi risultati di Verilator a ogni ciclo | sì a 442 €, tetto 714 € |
 | 6. Otto FPGA: il numero | 10/02 | almeno 5,5× misurato | quota da 192 entro il 23/01 (tappa 4b), sì del giorno alla misura dello scambio (78 €, tetto 129 €, già approvata), sì a 876 €, tetto 1.436 € |
 | 7. UVM sul motore vero | 22/02 | stesso esito, almeno 2,45×, costo più basso | sì a 178 € più circa 110 € |
-| 8. Prodotto e lancio | 01/03 | un estraneo lo usa senza aiuto | sì a 178 €, prezzo, "live" |
+| 7b. Prova su 300 chip, da subito e gratis sul modello | esame 27/02 | 100 chip mai visti: 0 sbagliati, al massimo 2 fermi | sì alla prova; a febbraio sì a 295 €, tetto 630 € |
+| 8. Prodotto e lancio | 06/03 | un estraneo lo usa senza aiuto | sì a 178 €, prezzo, "live" |
 
 Le tappe 1-4 si sovrappongono. UVM va avanti accanto al motore da oggi, ed è gratis fino alla tappa 7, salvo la prova nel simulatore di Vivado se si fa su AWS (4-7 €).
 
-Servono anche, senza costo: un accesso AWS limitato per le tappe 5-8 (o incolli tu i comandi), il sì a riaprire il lavoro su stampa e prove RISC-V fermato il 22/12, e la scelta sulla corsia prima della sintesi di lr10.
+Servono anche, senza costo: un accesso AWS limitato per le tappe 5-8 (o incolli tu i comandi), il sì a riaprire il lavoro su stampa, memorie riempite da file e prove RISC-V fermato il 22/12 (le memorie entro il 7/01), e la scelta sulla corsia prima della sintesi di lr10.
 
-Totale stimato: circa 1.958 €, comprese le sintesi di prova (fino a 75 €). Tetto con le riserve: circa 4.027 €.
+Totale stimato: circa 2.253 €, comprese le sintesi di prova (fino a 75 €). Tetto con le riserve: circa 4.657 €.
 
 ## Chi decide cosa
 **Claude da solo:** codice, prove gratis, revisioni, correzioni, documenti e passaggio fra tappe gratis. Quale lavoro parte lo dice una sessione gstack.

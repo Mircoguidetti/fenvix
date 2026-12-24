@@ -27,10 +27,10 @@ Le 20 ore di Q2 non sono soldi in più: si anticipano dalle 60 ore già contate 
 ## Cosa cambia nelle date
 | | Numero del 5,5× | Prodotto |
 | --- | --- | --- |
-| **Uso presto (questa strada)** | 10/02, con intoppi 18/03 | 01/03, con intoppi 06/04 |
-| Uso solo nella tappa 5 (domanda dopo le prime 20 ore) | 14/02, con intoppi 01/04 | 05/03, con intoppi 21/04 |
+| **Uso presto (questa strada)** | 10/02, con intoppi 18/03 | 06/03, con intoppi 21/04 |
+| Uso solo nella tappa 5 (domanda dopo le prime 20 ore) | 14/02, con intoppi 01/04 | 10/03, con intoppi 06/05 |
 
-Il limite dei 4 mesi è il 16/04: usando le 32 tardi, con gli intoppi il prodotto va oltre. L'altro guadagno: Q2 dice se lo scambio va su una F2 vera quando delle 30 sintesi ne sono pagate circa un terzo, non tutte. "Con intoppi" conta 21 giorni di attesa di AWS invece di 7.
+Le date del prodotto comprendono la prova su 300 chip (`PROVA-300-CHIP.md`). Il limite dei 4 mesi è il 16/04: con gli intoppi si passa di 5 giorni usando le 32 presto, di 20 usandole tardi. L'altro guadagno: Q2 dice se lo scambio va su una F2 vera quando delle 30 sintesi ne sono pagate circa un terzo, non tutte. "Con intoppi" conta 21 giorni di attesa di AWS invece di 7.
 
 ## Se AWS dice ancora no
 1. Si chiedono 48 vCPU invece di 192 (prima dell'Oregon, al contrario di `PIANO-v4.md`: un passo piccolo è più facile da avere e fa crescere l'uso): due FPGA vere, e lo scambio fra due schede si misura (4 ore, 17,80 €). Più uso, poi di nuovo 192.
