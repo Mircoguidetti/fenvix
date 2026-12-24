@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds, runs and measures the chips of chips.py with the rules of RULES.md, in Verilator and Yosys only.
 
-  python3 campaign.py run  [CHIP ...]     build and run: seeds 1, 2, 3 and seed 1 again; writes results/run.tsv
+  python3 campaign.py run  [CHIP ...]     build and run: seeds 1, 2, 3 and seed 1 again; writes results/run.tsv (SEEDS=4 runs them together)
   python3 campaign.py size [CHIP ...]     cells with Yosys 0.60; writes results/size.tsv
 The tools come from lab/rtl-fpga/installa.sh (source /home/claude/strumenti/ambiente.sh first)."""
 import concurrent.futures
@@ -161,12 +161,16 @@ def build(chip):
 
 def run(chip):
     try:
-        build(chip); c = CHIPS[chip]; out = []
-        for seed in (1, 2, 3, 1):
-            r = subprocess.run([os.path.join(WORK, chip, "chip"), str(seed), str(c.get("ticks", TICKS)), "registers.txt", str(c.get("sample", 1)), str(c.get("reset_every", 400))], cwd=os.path.join(WORK, chip), capture_output=True, text=True, timeout=c.get("limit", 900))
+        build(chip); c = CHIPS[chip]; d = os.path.join(WORK, chip)
+
+        def one(turn):
+            seed = (1, 2, 3, 1)[turn]
+            r = subprocess.run([os.path.join(d, "chip"), str(seed), str(c.get("ticks", TICKS)), "registers.txt", str(c.get("sample", 1)), str(c.get("reset_every", 400))], cwd=d, capture_output=True, text=True, timeout=c.get("limit", 900))
             if r.returncode or not r.stdout.strip(): raise Failed(f"seed {seed}: exit {r.returncode} {r.stderr[-150:]!r}")
-            out.append(json.loads(r.stdout.strip().split("\n")[-1]))
-            with open(os.path.join(WORK, chip, f"still{seed}.txt"), "w") as f: f.write(r.stderr)
+            if turn < 3:
+                with open(os.path.join(d, f"still{seed}.txt"), "w") as f: f.write(r.stderr)
+            return json.loads(r.stdout.strip().split("\n")[-1])
+        with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("SEEDS", "1"))) as pool: out = list(pool.map(one, range(4)))
         dead = sum(c.get("constant", {}).values())
         share = [round(100 * x["moved"] / (x["bits"] - dead)) if x["bits"] > dead else 0 for x in out[:3]]
         stable = out[0]["digest"] == out[3]["digest"]

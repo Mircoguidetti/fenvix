@@ -25,3 +25,6 @@ sample2	73	yes	AES-128 encryption, another author
 sample2	77	yes	10 Gb Ethernet MAC
 sample2	85	yes	Viterbi encoder and decoder
 sample2	106	yes	AES-GCM
+sample	40	no	one memory with two clocks
+sample	92	no	one I2C slave with its memory, a piece of a library
+sample	118	no	copy of the CV32E40P that is already in the list
