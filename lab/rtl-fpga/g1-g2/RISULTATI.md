@@ -1014,6 +1014,11 @@ MEDI, quattro nati proprio in quelle correzioni e tutti e quattro fermate senza 
 - Un commento per Verilator dopo `endpackage` (`comment_after_package`); un numero come `` `MAJ.5 `` e una macro vuota in mezzo a un operatore, in un package.
 - `prova_lettore.py` accettava ogni errore dell'elenco anche se diventava più grave: ora ogni riga ha il suo tipo.
 
+**Cambio di metodo.** I giri 37 e 38 hanno trovato solo difetti dello stesso tipo (fermate senza motivo con forme di macro nuove), quindi invece di un altro giro uguale li cerca una prova
+automatica: `fuzz_env.py` (`text_forms`) scrive macro con testi a caso (stringhe con `\`, `__FILE__`, elenchi di argomenti), che il banco può cambiare, e commenti e direttive da soli in un `ifdef`; e
+conta come errore (`PROOF_STOP`) ogni volta che `genera.py` si ferma perché il suo stesso controllo dice che il guscio è sbagliato. Prima una fermata così contava come normale. Ha
+trovato subito una forma: un `` `undefineall `` dopo una macro con un nome con escape; ora la fermata dice il motivo.
+
 Limite: un commento per Verilator sopra la guardia di un header fa rileggere l'header a ogni `include` (14 header che si includono tutti: 12 s invece di 2).
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)

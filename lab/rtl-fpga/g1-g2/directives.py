@@ -678,6 +678,8 @@ class Skeleton:
             if not self.only_directives(x):
                 for n in sorted(self.tested_in_bodies(x)):
                     self.name_check(x, n)
+            if self.trials and '`undefineall' in self.reader.bodies(x.raw):
+                _stop(f'an `undefineall after macro {self.trials[0][1]}, whose text cannot be compared')
             self.line(x.raw)
             self.done.clear()
         elif x.kind == 'include':
@@ -719,6 +721,8 @@ class Skeleton:
                 self.line(f'`define FNX_TRIED_{x.id}')
                 self.trials.append((x.id, x.arg))
             self.line(f'`undef {x.arg}')
+        if self.trials and x.name == 'undefineall':     # FNX_TRIED_ would be lost (found by fuzz_env.py, round 38)
+            _stop(f'an `undefineall after macro {self.trials[0][1]}, whose text cannot be compared')
         self.line(x.raw)
         if x.arg in self.flags and x.name in ('define', 'undef'):
             self.set_flag(x.arg, x.raw if owned else None)

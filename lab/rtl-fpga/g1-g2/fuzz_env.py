@@ -42,14 +42,19 @@ that is not UTF-8; an output that is constant (an `assign`, a cell, an `always_c
 whose changes the bench counts from time 0, with --public-flat-rw too. An error of the program inside genera.py's message
 is a GENERA_ERROR.
 
+Round 38 added (`text_forms`, change of method after two rounds that found only stops without a reason): macros with random
+texts with strings, escapes, `__FILE__ and lists of arguments, which the bench can give with another text; comments for
+Verilator and directives alone in an `ifdef, after `endpackage` and above the guard of a header; the class PROOF_STOP.
+
 Classes: same (same lines), stop (the wrapper does not compile and an error line has a FNX_GUSCIO name, or, from
 round 30, Verilator's "Found definition of 'N' as a GENBLOCK" on an inner name of the chip), stop_run (the wrapper
 stops while running with its own message), genera_stop (genera.py
 stops on the chip), discard (the chip itself does not build or run with that bench: no reference), WRONG (both run
 and the lines differ), WRONG_BUILD (the chip builds and the wrapper does not, without a FNX_GUSCIO_FERMO name).
 verilator_error (an internal error of Verilator 5.054 that the chip has too if it uses $fatal).
-GENERA_ERROR (genera.py ends with a Python error).
-WRONG, WRONG_BUILD and GENERA_ERROR are defects to look at; each case keeps its files in WORK/sSEED/.
+GENERA_ERROR (genera.py ends with a Python error). PROOF_STOP (genera.py stops because its own check found its wrapper
+wrong: no wrong values, but a chip that a user cannot run).
+WRONG, WRONG_BUILD, GENERA_ERROR and PROOF_STOP are defects to look at; each case keeps its files in WORK/sSEED/.
 
 Usage: fuzz_env.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [--variants 4] [-j 3]
 Writes WORK/summary.txt (one line per case) and prints the counts. Exit 1 if there is one of
@@ -229,6 +234,7 @@ def chip(r, seed):
         n = own.choice(order)
         files[n] = files[n].rstrip('\n')
     new_forms(random.Random(f'{seed} round 37'), files)
+    text_forms(random.Random(f'{seed} round 38'), files)
     return files, order, 'fz'
 
 
@@ -275,6 +281,45 @@ def new_forms(new, files):
     files['fz.v'] = t[:k] + ''.join(x + '\n' for x in head) + t[k:]
 
 
+ATOMS = ['"ab"', '"A"', '"\\000A"', '"A\\000"', '"\\101"', '"a\\"b"', '"a // b"', '"a  b"', '"/* c */"', "8'd3", "4'hA", "24'h000000", "2'b0_1"]
+
+
+def macro_text(new, depth=0):
+    """A random text of a macro that is one expression: strings with escapes, numbers, `__FILE__, an input, in `{ }."""
+    k = new.random()
+    if depth < 3 and k < 0.5:
+        return '{' + new.choice([', ', ',', ' , ']).join(macro_text(new, depth + 1) for _ in range(new.randint(1, 3))) + '}'
+    return 'd' if k > 0.93 else '`__FILE__' if k > 0.86 else new.choice(ATOMS)
+
+
+def text_forms(new, files):
+    """Forms of round 38, put in the chip: macros with any text with strings (one expression, or a list of arguments), and
+    comments for Verilator and directives in a branch or around the package."""
+    t, head, inside = files['fz.v'], [], []
+    if new.random() < 0.5:
+        head += ['`ifndef FZ_T', '`define FZ_T ' + macro_text(new), '`endif']
+        inside.append('  localparam [7:0] T1 = $bits(`FZ_T);')
+        t = t.replace('q <= y + K + J', 'q <= y + K + J + T1', 1)
+    if new.random() < 0.3:
+        x = ', '.join(macro_text(new, 2) for _ in range(2)).replace('`__FILE__', new.choice(['`__FILE__', '`__LINE__', '7']))
+        form = new.choice([(x, '("%s %s", `FZ_L)'), (f'("%s %s", {x})', '`FZ_L'), (f', {x}', '("%s %s" `FZ_L)'), (f'"%s %s", {x}', '(`FZ_L)')])
+        head.append(f'`define FZ_L {form[0]}')
+        inside.append(f'  always @(posedge clk) if (0) $display{form[1]};')
+    comment = new.choice(['/* verilator lint_off WIDTH */', '// verilator lint_off WIDTH', '// Verilator lint_on WIDTH', '// synopsys translate_off'])
+    if new.random() < 0.3:
+        only = new.choice([comment, comment, '`timescale 1ns/1ps', '`default_nettype wire'])
+        lines = [f'`{new.choice(["ifdef", "ifndef"])} {new.choice([*NAMES, "SYNTHESIS"])}', only, '`endif']
+        (head if new.random() < 0.6 or only[0] == '`' else inside).extend(lines)
+    if 'package fz_pkg;' in t and new.random() < 0.4:
+        t = re.sub(r'(endpackage(?: : fz_pkg)?)', lambda m: f'{m.group(1)}{new.choice([" ", chr(10)])}{comment}', t, count=1)
+    if new.random() < 0.1:
+        files['fz_h.vh'] = comment + '\n' + files['fz_h.vh']
+    at = t.index('  wire [7:0] y;\n')
+    t = t[:at] + ''.join(x + '\n' for x in inside) + t[at:]
+    k = t.index('\n') + 1 if t.startswith('`begin_keywords') else 0
+    files['fz.v'] = t[:k] + ''.join(x + '\n' for x in head) + t[k:]
+
+
 def bench(r, own, sub_clash, pkg, feats=()):
     """-> (before file text or None, bench text, extra Verilator options)."""
     before = None
@@ -300,6 +345,8 @@ def bench(r, own, sub_clash, pkg, feats=()):
                                                                                ['G_VH', 'G_ONLY 1']])) + '\n'
     if 'w' in feats and own.random() < 0.5:
         before = (before or '') + own.choice(["`define FZ_V 8'd6\n`define FZ_W `FZ_V\n", "`define FZ_W 8'd6\n", '`define FZ_W `STEP\n'])
+    if 't' in feats and own.random() < 0.6:
+        before = (before or '') + '`define FZ_T ' + macro_text(own) + '\n'
     top = directives(r, n=r.randint(0, 2))
     uses_pkg = pkg and r.random() < 0.5
     glitch = r.random() < 0.05
@@ -384,7 +431,7 @@ def one_seed(seed, genera, work, variants, lib):
     pkg = 'package fz_pkg' in files['fz.v']
     for v in range(variants):
         feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'fz_sub s('), ('log', '`FZ_LOG('),
-                                   ('w', '`FZ_W'), ('id', '`FZ_ID;'), ('one', ', output one'), ('header2', '`include "fz_g.vh"'),
+                                   ('w', '`FZ_W'), ('t', '`FZ_T'), ('id', '`FZ_ID;'), ('one', ', output one'), ('header2', '`include "fz_g.vh"'),
                                    ('enum', 'output fz_pkg::e_t e'))
                  if s in everything}
         before, tb, opts = bench(r, random.Random(f'{seed} bench {v}'), sub_clash, pkg, feats)
@@ -405,7 +452,8 @@ def one_seed(seed, genera, work, variants, lib):
             continue
         if g.returncode:
             why = [y for y in (g.stdout + g.stderr).splitlines() if y.startswith('genera.py:')]
-            res.append((seed, v, 'genera_stop', (why or ['?'])[0][:160]))
+            own_proof = re.search('chip and wrapper differ with|the wrapper does not build alone', g.stderr)
+            res.append((seed, v, 'PROOF_STOP' if own_proof else 'genera_stop', (why or ['?'])[0][:160]))
             continue
         gs = [os.path.join('gen', f'guscio_{top}.sv'), os.path.join('gen', f'guscio_{top}.cpp'),
               os.path.join(HERE, 'guscio_comune.cpp'), os.path.join(HERE, 'nomi.cpp')]
@@ -462,7 +510,7 @@ def main():
                 s.write(f's{seed} v{v} {cls} {note}\n')
                 s.flush()
     print(' '.join(f'{k} {v}' for k, v in sorted(counts.items())))
-    return 1 if not counts.get('same') or any(counts.get(k) for k in ('WRONG', 'WRONG_BUILD', 'GENERA_ERROR')) else 0
+    return 1 if not counts.get('same') or any(counts.get(k) for k in ('WRONG', 'WRONG_BUILD', 'GENERA_ERROR', 'PROOF_STOP')) else 0
 
 
 if __name__ == '__main__':
