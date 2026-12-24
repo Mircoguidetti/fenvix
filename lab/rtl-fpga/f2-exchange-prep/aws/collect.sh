@@ -49,7 +49,7 @@ machine() { # machine <id> <launch time> <state> <run>
   fi
   if [ -n "$why" ]; then
     echo "   la termino: $why"
-    terminate "$id" && { echo "   terminata"; return 0; } || { echo "   TERMINAZIONE NON CONFERMATA (l'allarme resta): rilancia questo comando"; BAD=1; }
+    terminate "$id" && { echo "   terminata"; return 0; } || { echo "   ERRORE: TERMINAZIONE NON CONFERMATA (l'allarme resta): rilancia questo comando"; BAD=1; }
   else
     must cloudwatch describe-alarms --alarm-names "$ALARM_PREFIX$id" --query 'length(MetricAlarms)' --output text
     [ "$OUT" = 1 ] || { echo "   mancava l'allarme: lo rifaccio"; make_alarm "$id" || { echo "   ERRORE: allarme non creato"; BAD=1; }; }
