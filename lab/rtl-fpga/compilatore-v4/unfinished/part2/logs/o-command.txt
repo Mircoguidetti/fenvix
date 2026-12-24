@@ -1,0 +1,2 @@
+command: {'right': 10}
+ALL GOOD

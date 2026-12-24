@@ -17,7 +17,13 @@ Round 29 added: bodies that end with an empty line, comment lines with a backsla
 bench that imports it, defines its own K in the compilation unit, or has its own package with the same name),
 `endmodule : name` labels, a declaration after a directive on the same line, and a #0 clock glitch.
 
-Classes: same (same lines), stop (the wrapper does not compile with a FNX_GUSCIO_FERMO name), stop_run (the wrapper
+Round 30 added: a package with its own `timescale and a task with a delay, before or after the top module; a
+directive after `endmodule : name` or after a /*verilator ...*/ comment on the same line; a parameter of the top
+module that the bench may change (#(.P()), #(), defparam, with -Wno-PINNOTFOUND); an inner signal that the bench
+may read (dut.fz_cnt) or connect in a bind; binds with no connection into the top and into the sub-module.
+
+Classes: same (same lines), stop (the wrapper does not compile and an error line has a FNX_GUSCIO name, or, from
+round 30, Verilator's "Found definition of 'N' as a CELL" on an inner name of the chip), stop_run (the wrapper
 stops while running with its own message), genera_stop (genera.py
 stops on the chip), discard (the chip itself does not build or run with that bench: no reference), WRONG (both run
 and the lines differ), WRONG_BUILD (the chip builds and the wrapper does not, without a FNX_GUSCIO_FERMO name).
@@ -114,24 +120,40 @@ def chip(r):
     unit = r.random() < 0.08
     pkg = r.random() < 0.25
     label = r.random() < 0.3
+    param = r.random() < 0.3
+    cnt = r.random() < 0.4
+    pkg_after = pkg and r.random() < 0.4
+    end_dir = r.choice(['', '', '', ' `default_nettype wire', ' `unconnected_drive pull1', ' `nounconnected_drive',
+                        ' `timescale 1us/1ns'])
+    pkg_lines = []
+    if pkg:
+        pkg_lines = ([r.choice(['`timescale 1us/1ns', '`timescale 1ns/1ps', '`timescale 10ns/1ns'])]
+                     if r.random() < 0.5 else []) + \
+            ['package fz_pkg;', f"  localparam [7:0] PK = 8'd{r.choice([0, 2, 4])};",
+             '  task automatic wait3(); #3; endtask',
+             'endpackage' + (' : fz_pkg' if label else '')]
     lines = head[:]
     if unit:
         lines.append(r.choice(["localparam [7:0] FZ_UNIT = 8'd4;",
                                "`default_nettype wire localparam [7:0] FZ_UNIT = 8'd4;",   # round 29
                                "`resetall localparam [7:0] FZ_UNIT = 8'd4;"]))
-    if pkg:
-        lines += ['package fz_pkg;', f"  localparam [7:0] PK = 8'd{r.choice([0, 2, 4])};",
-                  'endpackage' + (' : fz_pkg' if label else '')]
+    if pkg and not pkg_after:
+        lines += pkg_lines
     if sub:
         lines += ['module fz_sub(input [7:0] a, output [7:0] y);', "  assign y = a + 8'd16;",
-                  'endmodule' + (' : fz_sub' if label else '')]
-    lines += ['module fz(input clk, input [7:0] d, output reg [7:0] q);', *body,
+                  'endmodule' + (' : fz_sub' if label else '') +
+                  r.choice(['', ' /*verilator lint_off UNUSEDSIGNAL*/']) + r.choice(['', end_dir])]
+    lines += [f"module fz{' #(parameter [7:0] P = 8' + chr(39) + 'd1)' if param else ''}"
+              '(input clk, input [7:0] d, output reg [7:0] q);', *body,
               '`ifdef STEP', '  localparam [7:0] K = `STEP;', '`else', "  localparam [7:0] K = 8'd1;", '`endif',
               '`ifdef SEL', "  localparam [7:0] J = 8'd32;", '`else', "  localparam [7:0] J = 8'd0;", '`endif',
               '  wire [7:0] y;']
     lines += ['  fz_sub s(.a(d), .y(y));'] if sub else ['  assign y = d;']
-    lines += ["  initial q = 8'h00;", '  always @(posedge clk) q <= y + K + J' + (' + fz_pkg::PK' if pkg else '') + ';',
-              'endmodule' + (' : fz' if label else ''), *tail]
+    if cnt:
+        lines += ["  reg [7:0] fz_cnt = 8'h00;", "  always @(posedge clk) fz_cnt <= fz_cnt + 8'd1;"]
+    lines += ["  initial q = 8'h00;", '  always @(posedge clk) q <= y + K + J' + (' + fz_pkg::PK' if pkg else '') +
+              (' + P' if param else '') + ';',
+              'endmodule' + (' : fz' if label else '') + end_dir, *(pkg_lines if pkg_after else []), *tail]
     files['fz.v'] = '\n'.join(lines) + '\n'
     # the header, included by some chips and some benches (with a guard)
     files['fz_h.vh'] = '\n'.join(['`ifndef H_VH', '`define H_VH', *directives(r, n=r.randint(1, 3)), '`endif']) + '\n'
@@ -142,7 +164,7 @@ def chip(r):
     return files, order, 'fz'
 
 
-def bench(r, sub_clash, pkg):
+def bench(r, sub_clash, pkg, feats=()):
     """-> (before file text or None, bench text, extra Verilator options)."""
     before = None
     if r.random() < 0.6:
@@ -155,13 +177,26 @@ def bench(r, sub_clash, pkg):
     top = directives(r, n=r.randint(0, 2))
     uses_pkg = pkg and r.random() < 0.5
     glitch = r.random() < 0.05
+    over = r.choice(['', '', '', ' #(.P(8' + "'" + 'd3))', ' #(8' + "'" + 'd3)', ' #(.P(8' + "'" + 'd1))']) \
+        if 'param' in feats else ''
+    defp = 'param' in feats and not over and r.random() < 0.15
+    binds = []
+    if r.random() < 0.3:
+        binds.append(r.choice(['  bind fz fz_mon u_mon();', *(['  bind fz_sub fz_mon u_mon();'] if 'sub' in feats else []),
+                               *(['  bind fz fz_monc u_monc(.c(fz_cnt));', '  bind fz fz_monc u_monc(.c(clk));']
+                                 if 'cnt' in feats else [])]))
     t = [*top, '`define FZ_STR(x) `"x`"', "localparam [7:0] PK = 8'd9;" if uses_pkg and r.random() < 0.5 else '',
+         *(['module fz_mon; initial $display("mon %m"); endmodule',
+            'module fz_monc(input [7:0] c); initial #12 $display("monc %m %0d", c); endmodule'] if binds else []),
          'module tb;', *(['  import fz_pkg::*;'] if uses_pkg else []),
          "  reg clk = 0; reg [7:0] d = 8'h40; wire [7:0] q;",
-         '  fz dut(.clk(clk), .d(d), .q(q));', '  initial begin', '    $printtimescale;',
+         f'  fz{over} dut(.clk(clk), .d(d), .q(q));', *(["  defparam dut.P = 8'd3;"] if defp else []), *binds,
+         '  initial begin', '    $printtimescale;',
          *(['    #5 clk = 1; #0 clk = 0; #0 clk = 1; #5 clk = 0;'] if glitch else []),   # round 29
          '    repeat (3) begin #5 clk = 1; #5 clk = 0; end', '    $display("q %h t %0t", q, $time);',
          *(['    $display("PK %0d", PK);'] if uses_pkg else []),
+         *(['    fz_pkg::wait3(); $display("wait3 t %0t", $time);'] if pkg and r.random() < 0.4 else []),
+         *(['    $display("cnt %0d", dut.fz_cnt);'] if 'cnt' in feats and r.random() < 0.2 else []),
          *[f'    {use_of(x)}' for x in NAMES if x not in ('VERILATOR', 'SV_COV_OK')],
          '    $finish;', '  end', 'endmodule']
     opts = []
@@ -170,6 +205,8 @@ def bench(r, sub_clash, pkg):
         opts.append(r.choice([f'+define+{x}', f"+define+{x}=8'd7", f'-U{x}', f'+define+{x}={r.choice(NAMES)}']))
     if r.random() < 0.05:
         opts.append('--no-timing')
+    if over or defp:
+        opts.append('-Wno-PINNOTFOUND')
     return before, '\n'.join(t) + '\n', opts
 
 
@@ -212,7 +249,9 @@ def one_seed(seed, genera, work, variants, lib):
     sub_clash = 'module fz_sub' in files['fz.v']
     pkg = 'package fz_pkg' in files['fz.v']
     for v in range(variants):
-        before, tb, opts = bench(r, sub_clash, pkg)
+        feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'module fz_sub'))
+                 if s in files['fz.v']}
+        before, tb, opts = bench(r, sub_clash, pkg, feats)
         pre = []
         if before is not None:
             open(os.path.join(d, f'before{v}.sv'), 'w').write(before)
@@ -232,7 +271,13 @@ def one_seed(seed, genera, work, variants, lib):
         w, wout = build_run(d, f'wrap{v}', pre + gs + [f'tb{v}.sv'], opts,
                             ['-CFLAGS', f'-I{HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}',
                              '-LDFLAGS', '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
-        stop = re.search(r'FNX_GUSCIO_FERMO\w*', wout)
+        # a FNX_GUSCIO_FERMO name, or a bench bind or hierarchical read that finds the instance with the name of a
+        # chip's inner signal (round 30: Verilator says "Found definition of 'fz_cnt' as a CELL")
+        # only in the error lines: a warning can name a wrapper module too (round 30: TIMESCALEMOD on the modules of
+        # the inner names); FNX_GUSCIO also takes "Parameter not found: 'FNX_GUSCIO_PLACEHOLDER'" (a bench module
+        # in the place of a placeholder in the copy of the instance tree)
+        errs = '\n'.join(y for y in wout.splitlines() if y.startswith('%Error'))
+        stop = re.search(r"FNX_GUSCIO\w*|Found definition of '[^']*' as a CELL but expected a variable", errs)
         if w == 'run' and re.search(r'guscio fz: ', wout):   # the wrapper stops while running, with its message
             res.append((seed, v, 'stop_run', re.search(r'guscio fz: [^\n]*', wout).group(0)[:160]))
         elif w != 'ok':

@@ -1,0 +1,34 @@
+[g_uisl] genera g_uisl: uscita 1 genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "import": Verilator shares them with the bench files before and after the chip, and the wrapper does not have them (form not proven)  rtl: 0 tb_ip: q 41   || VAR( /home/claude/agw/rev29-gstack/banco/before_unit_k.sv): rtl: 0 tb_ip: q 44  
+[g_cbd] uscita 0 rtl: 0 tb_cb: AAA defined, q 41 tb_cb: BUS_W not defined  gus: 0 guscio cb: 3 Vcycle tb_cb: AAA defined, q 41 tb_cb: BUS_W not defined    || VAR( ): 
+[g_icd] genera g_icd: uscita 1 genera.py: chip macros: an `ifdef on a macro call in /home/claude/agw/rev29-gstack/chip/indirect_call_ifdef.v ("`ifdef `SEL"): the name it tests is made when the macro is used (form not proven)  rtl: 0 tb_ic: q 41   || VAR(+define+FAST_ON ): rtl: 0 tb_ic: q 42  
+[g_ubl] uscita 0 rtl: 0 tb_ub: TB_N not defined, q 41  gus: 0 guscio ub: 5 Vcycle tb_ub: TB_N not defined, q 41    || VAR( /home/claude/agw/rev29-gstack/banco/before_tb_n.sv): rtl: 0 tb_ub: TB_N not defined, q 41  gus: 0 guscio ub: 5 Vcycle tb_ub: TB_N not defined, q 41   
+[g_endl] uscita 0 rtl: 0 tb_md2: q 41  gus: 0 guscio md: 3 Vcycle tb_md2: q 41    || VAR( ): 
+[g_esc] uscita 0 rtl: 0 tb_md2: q 41  gus: 0 guscio md: 3 Vcycle tb_md2: q 41    || VAR( ): 
+[g_mnc] uscita 0 rtl: 0 tb_md3: q 41 y2 41  gus: 1    || VAR( ): 
+[g_tipipk] uscita 0 rtl: 0 tb_tipi_pk: qa 05  gus: 0 guscio tipi: 3 Vcycle tb_tipi_pk: qa 05    || VAR( ): 
+[e_ip3] genera e_ip3: uscita 1 genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "import": Verilator shares them with the bench files before and after the chip, and the wrapper does not have them (form not proven)  rtl: 0 tb_ip: q 41   || VAR( c/prima_ip.sv): rtl: 0 tb_ip: q 45  
+[e_ip] genera e_ip: uscita 1 genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "import": Verilator shares them with the bench files before and after the chip, and the wrapper does not have them (form not proven)  rtl: 0 tb_ip: q 41   || VAR( c/prima_ip.sv): rtl: 0 tb_ip: q 45  
+[e_bs2] uscita 0 rtl: 0 tb_bs2: width 8 d 40 q 43  gus: 0 guscio bs2: 3 Vcycle tb_bs2: width 8 d 40 q 43    || VAR( ): 
+[e_pk] uscita 0 rtl: 0 tb_pk: q 41 K 01  gus: 0 guscio pk: 3 Vcycle tb_pk: q 41 K 01    || VAR( ): 
+[e_pk2] uscita 0 rtl: 0 tb_pk2: q 41 expected 41  gus: 0 guscio pk: 3 Vcycle tb_pk2: q 41 expected 41    || VAR( ): 
+[e_en2] uscita 0 rtl: 0 tb_en2: q 2 p STOP type enum en_pkg::st_t  gus: 0 guscio en2: 3 Vcycle tb_en2: q 2 p 2 type logic[1:0]    || VAR( ): 
+[e_lb] uscita 0 rtl: 0 tb_lb: q 41  gus: 0 guscio lb: 3 Vcycle tb_lb: q 41    || VAR( ): 
+[e_lb2] uscita 0 rtl: 0 tb_lb: q 41  gus: 0 guscio lb: 3 Vcycle tb_lb: q 41    || VAR( ): 
+[e_ac2] uscita 0 rtl: 0 tb_ac2: q 01 at 45 tb_ac2: q 02 at 85 tb_ac2: end q 02  gus: 1 [5] %Fatal: guscio_ac2.sv:35: Assertion failed in tb.dut: guscio ac2: two rising edges of clk in the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot (form not proven) %Error: /home/claude/agw/g30/dc/gen-e_ac2/guscio_ac2.sv:35: Verilog $stop Aborting...    || VAR( ): 
+[e_ac] uscita 0 rtl: 0 tb_ac: q 01  gus: 1 [5] %Fatal: guscio_ac.sv:33: Assertion failed in tb.dut: guscio ac: two rising edges of clk in the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot (form not proven) %Error: /home/claude/agw/g30/dc/gen-e_ac/guscio_ac.sv:33: Verilog $stop Aborting...    || VAR( ): 
+[ts1] uscita 0 rtl: 0 tb_wt: q 41 at 3030000  gus: 0 guscio wt: 3 Vcycle tb_wt: q 41 at 3030000    || VAR( ): 
+[ts2] uscita 0 rtl: 0 tb_wt: q 41 at 0  gus: 0 guscio wt: 3 Vcycle tb_wt: q 41 at 0    || VAR( ): 
+[ts3] genera ts3: uscita 1 genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1): t1/pkg_nots.sv:2:9: error: design element does not have a time scale defined but others in the design do package wait_pkg;         ^   rtl: 0 tb_wt: q 41 at 33000   || VAR( t1/before.sv): rtl: 0 tb_wt: q 41 at 3030000  
+[ud5c] uscita 0 rtl: 0 tb_ud5: q 41 y 1  gus: 0 guscio ud5: 3 Vcycle tb_ud5: q 41 y 1    || VAR( ): 
+[ud5b] uscita 0 rtl: 0 tb_ud5: q 41 y 1  gus: 0 guscio ud5: 3 Vcycle tb_ud5: q 41 y 1    || VAR( ): 
+[bd] uscita 0 rtl: 0 mon: tb.dut.u_mon cnt 1 mon: tb.dut.u_mon cnt 2 mon: tb.dut.u_mon cnt 3 mon: tb.dut.u_mon cnt 4 tb_bd: q 4  gus: 1    || VAR( ): 
+[bd3] uscita 0 rtl: 0 tb_bd3: q 6  gus: 1    || VAR( ): 
+[bs] uscita 0 rtl: 0 mon: tb.dut.u_inc.u_mon seen 1 mon: tb.dut.u_inc.u_mon seen 2 mon: tb.dut.u_inc.u_mon seen 3 mon: tb.dut.u_inc.u_mon seen 4 tb_bs: q 5  gus: 1    || VAR( ): 
+[pm] uscita 0 rtl: 0 tb_pm: q 24  gus: 1  FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench  || VAR(-Wno-PINNOTFOUND ): rtl: 0 tb_pm: q 24  gus: 1  FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench 
+[pm2] uscita 0 rtl: 0 tb_pm2: q 24  gus: 1  FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench  || VAR(-Wno-PINNOTFOUND ): rtl: 0 tb_pm2: q 24  gus: 1  FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench 
+[pm3] uscita 0 rtl: 0 tb_pm3: q 24  gus: 1  FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench  || VAR(-Wno-PINNOTFOUND ): rtl: 0 tb_pm3: q 24  gus: 1  FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench 
+[gbv] uscita 0 rtl: 1  gus: 0 guscio gb: 3 Vcycle tb_gb: GB_VH=[ ] q 41    || VAR(-Ichip/guard_bench_value banco/before_guard_bench_value.sv): rtl: 0 tb_gb: GB_VH=[A] q 41  gus: 1  FNX_GUSCIO_FERMO_la_macro_GB_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza 
+[hm] uscita 0 rtl: 0 mon tb.dut.u_m.g[1].u_g.u_mon mon tb.dut.u_m.g[0].u_g.u_mon mon tb.dut.u_m.u_l.u_mon mon tb.dut.u_m.u_mon2 mon tb.dut.genblk2.u_un.u_mon mon tb.dut.gx.u_x.u_mon  gus: 0 guscio h: 4 Vcycle mon tb.dut.u_m.g[1].u_g.u_mon mon tb.dut.u_m.g[0].u_g.u_mon mon tb.dut.u_m.u_l.u_mon mon tb.dut.u_m.u_mon2 mon tb.dut.genblk2.u_un.u_mon    || VAR( ): 
+[hm3] uscita 0 rtl: 0 tb_h3: q 5 t 5  gus: 1    || VAR( ): 
+[bs_nc] uscita 0 rtl: 0 mon3 tb.dut.u_inc.u_mon tb_bs: q 5  gus: 0 guscio bs: 4 Vcycle mon3 tb.dut.u_inc.u_mon tb_bs: q 5    || VAR( ): 
+done

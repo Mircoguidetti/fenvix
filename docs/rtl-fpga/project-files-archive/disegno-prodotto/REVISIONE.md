@@ -1,0 +1,4 @@
+# Disegno del prodotto: revisione (22/12/2026)
+- gstack `design-review` (commit 7a96b7f, script non installati): usati il lint `gstack-design-lint` sulla pagina e il controllo a schermo con Playwright a 360, 375, 390, 720, 768, 1280 e 1440 px (nessuno scorrimento laterale, nessun errore, tasti e movimento ridotto provati). Non eseguita la skill intera (Aside e Codex non ci sono). Rilievi del lint lasciati: bianco puro (marchio Fenvix), puntini nelle righe di data e costo, spazi fuori dalla scala da 4 px, numero di parole.
+- Revisore esterno sui fatti (critici/alti/medi/bassi): giro 1 0/5/5/3, giro 2 0/2/3/4, giro 3 0/0/2/1, giro 4 0/0/1/2. Rilievi corretti; le tre correzioni di testo del giro 4 non sono state rilette da un quinto giro.
+- Pacchetti per i test UVM pesanti: il PIANO-v4 (r. 583-585) li valuta dopo la fase 6; il coordinatore li dà come lavoro da fare. Sulla pagina stanno in 5b con "data da fissare".

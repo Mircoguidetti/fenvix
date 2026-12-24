@@ -1,0 +1,5 @@
+same: 29 s
+       30  refused both times
+      170  same program
+   all that is needed happened
+ALL GOOD

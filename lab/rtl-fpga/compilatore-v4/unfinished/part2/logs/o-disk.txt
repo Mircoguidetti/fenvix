@@ -1,0 +1,9 @@
+disk: 65 s
+        4  both roads moved trees
+        1  nothing alive
+       25  refused both ways, nothing old is left
+      174  same program and same batches
+      119  with --exchange
+       16  with trees moved
+   all that is needed happened
+ALL GOOD

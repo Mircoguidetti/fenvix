@@ -170,11 +170,14 @@
 [faults] the same seed for all the FPGAs
 > Con lo scambio a fine Vcycle scegliere FPGA per FPGA è ottimo, perché il VCPL della macchina è il massimo delle FPGA.
 
-[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta; trees moved with other parameters than today
+[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta; trees moved with other parameters than today; trees moved with S=64; trees moved with S=127; trees moved with S=256; trees moved with V=3; trees moved with V=5; trees moved with passi=2; trees moved with passi=7; trees moved with passi=9
 > 8. **Spostamento di alberi** (`sposta.py`) sulla FPGA più lenta, come oggi,
 
 [faults] spostamento di alberi: il riparto cambia la divisione sotto; spostamento di alberi: il riparto si fa anche quando non si deve; spostamento di alberi: se non può partire si ferma tutto; trees moved together with the memories
 > con le regole nuove (memorie ferme, due parti).
+
+[faults] spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende
+> Si tiene solo se il Vcycle scende: a parità resta la divisione di prima (con una FPGA la fase 2 può tenere quella spostata, lunga uguale).
 
 [not a rule] a measurement, done: RISULTATI §2
 > Si misura con e senza sul 64 core, poi si decide se tenerlo di serie.

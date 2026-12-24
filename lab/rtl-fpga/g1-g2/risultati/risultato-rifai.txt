@@ -1,11 +1,11 @@
-nomi: uscita 0, atteso passa, come atteso: si, 222 s
-nomi-rotto: uscita 0, atteso passa, come atteso: si, 226 s
-largo: uscita 0, atteso passa, come atteso: si, 73 s
-largo-piu: uscita 0, atteso passa, come atteso: si, 120 s
-segno: uscita 0, atteso passa, come atteso: si, 75 s
-x: uscita 0, atteso passa, come atteso: si, 73 s
-vecchio: uscita 0, atteso passa, come atteso: si, 4103 s
-pico: uscita 0, atteso passa, come atteso: si, 966 s
+nomi: uscita 0, atteso passa, come atteso: si, 225 s
+nomi-rotto: uscita 0, atteso passa, come atteso: si, 240 s
+largo: uscita 0, atteso passa, come atteso: si, 90 s
+largo-piu: uscita 0, atteso passa, come atteso: si, 166 s
+segno: uscita 0, atteso passa, come atteso: si, 80 s
+x: uscita 0, atteso passa, come atteso: si, 84 s
+vecchio: uscita 0, atteso passa, come atteso: si, 4512 s
+pico: uscita 0, atteso passa, come atteso: si, 1680 s
 --- prova_nomi
 a mano: `a.b` con `a/b` presente si ferma (nome ambiguo: a.b e a/b sono due nomi diversi); `a/b` è il registro 2, `a.b` esatto il registro 1; ingresso, registro e uscita `x` e registro `in:x`: voci 0, 1, 3, 2, separate
 largo: F = 1, k = 4, core 4, scambi 0
@@ -46,7 +46,7 @@ chip segno, 5000 cicli: porte signed: ['a', 'b', 'k', 'm', 's']; intervalli dive
 rtl: 5000 righe, sha256 a0f83438173c595b; prima riga dopo il reset: 5 0000015d 0016 00e4 0 ffffbeef
 gus: traccia uguale
 nosegno: traccia diversa, prima riga diversa: < 1 00000000 fffd 00c8 0 ffffbeef
-nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g29r1/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
+nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g30r1/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
 registri a.b e a/b: guscio amb: 200 Vcycle tb_amb: 200 cicli, 0 errori 
 uscita k costante nel guscio (dichiarazione e controllo, attese 2 righe): 2; solo --fnx senza --nessun-segno: genera.py: error: con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno
 esito: 0
@@ -188,6 +188,18 @@ macro_body_define: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 0, tb_pa: 
 module_name_clash: chip uscita 0, tb_md2: q 41; guscio uscita 0, tb_md2: q 41 
 module_name_clash_before: chip uscita 0, tb_md2: q 50; guscio uscita 1,  FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench
 FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench
+comment_body_define: chip uscita 0, tb_cb: AAA defined, q 41; guscio uscita 0, tb_cb: AAA defined, q 41 
+undef_body_line: chip uscita 0, tb_ub: TB_N not defined, q 41; guscio uscita 0, tb_ub: TB_N not defined, q 41 
+undef_body_line_before: chip uscita 0, tb_ub: TB_N not defined, q 41; guscio uscita 0, tb_ub: TB_N not defined, q 41 
+end_label: chip uscita 0, tb_md2: q 41; guscio uscita 0, tb_md2: q 41 
+escaped_sub: chip uscita 0, tb_md2: q 41; guscio uscita 0, tb_md2: q 41 
+body_empty_last_line: chip uscita 0, tb_bs2: width 8 d 40 q 43; guscio uscita 0, tb_bs2: width 8 d 40 q 43 
+package_import: chip uscita 0, tb_pk: q 41 K 01; guscio uscita 0, tb_pk: q 41 K 01 
+package_import_full: chip uscita 0, tb_pk2: q 41 expected 41; guscio uscita 0, tb_pk2: q 41 expected 41 
+chip_package: chip uscita 0, tb_tipi_pk: qa 05; guscio uscita 0, tb_tipi_pk: qa 05 
+clock_glitch: chip uscita 0, tb_ac2: q 01 at 45; guscio uscita 1,  
+guard_bench_value: chip uscita 0, tb_gb: GB_VH=[ ] q 41; guscio uscita 0, tb_gb: GB_VH=[ ] q 41 
+guard_bench_value_before: chip uscita 0, tb_gb: GB_VH=[A] q 41; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_GB_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
 separati senza -I: genera.py uscita 1, Cannot find include file: 'ic_cfg.vh'
 include_mancante: genera.py uscita 1, non trovato
 macro_incollata: genera.py uscita 1, un `ifdef con un nome incollato (`ifdef USA_``...) nella macro OPZ
@@ -205,6 +217,7 @@ bl_xref: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del ch
 scrivi-rtl: uscita 0, 4 righe, ultima: tb_scrivi: ciclo 4 q 43
 scrivi-gus: uscita 1, guscio vecchio: l'uscita q e' stata scritta da fuori (scrittura gerarchica o force): il su
 round 28 stops: unit_import 1, unit_localparam 1, macro_call_ifdef 1
+round 29 stops: unit_import_sameline 1, indirect_call_ifdef 1
 esito: 0
 --- prova_pico
 chip picorv32: clock clk, F = 1, k = 4, VCPL 635, core 4, scambi 0
@@ -218,7 +231,7 @@ direttive e `define del file del chip ripetuti nel guscio: in testa `timescale 1
 file del chip letti da Verilator (il guscio vale per questi; il banco deve trovare gli stessi `include): /home/claude/strumenti/src-picorv32/picorv32.v (sha256 0836050971b3)
 stato del tempo e macro alla fine, misurati con Verilator e le sonde intorno al chip e al guscio: uguali in 6 prove (banco dopo; banco dopo con il suo timescale; banco prima; banco prima, niente dopo; file prima più fine; timescale prima)
 larghezze: [1, 4, 32, 36]
-file .fnxm /home/claude/agw/g29r1/pico/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
+file .fnxm /home/claude/agw/g30r1/pico/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
 chip picorv32: clock clk, F = 2, k = 4, VCPL 583, core 8, scambi 91
 rtl-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; 
 gus-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; guscio picorv32: 621533 Vcycle

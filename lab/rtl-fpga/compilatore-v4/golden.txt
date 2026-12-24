@@ -66,7 +66,7 @@ command 5 | c155b28b3aa0a1df/2cea9e1c5e0031a4
 command 6 | a3c5c130d80146e7/d7934f5a49638bde
 command 7 | 44183c5ba6064833/3c15ab772dd7b232
 command 8 | b335736a6f843ba1/13018394d1046273
-command 9 | refused/5b8084ea4b809cab
+command 9 | refused/59cee33b667ef608
 command 10 | 57993235a2e9c506/4e813def76541f9e
 command 11 | c407212fceae536a/846010475f2cc53a
 command 12 | refused/94694f65d6e428bf
@@ -76,7 +76,7 @@ command 15 | 9c9b381fe8793a05/27e1e7739a9bcfaf
 command 16 | 3e41da7db16d78d9/382f9f976b01c4d8
 command 17 | 9efe14ed66546d7e/03bb9d229264f1f5
 command 18 | de473936f857a841/d768d8a705293e0f
-command 19 | refused/b6a14086da95eef4
+command 19 | refused/545ab7e612dc71cf
 rich 20 | fa56112bf289da2e/ead9e02921325530
 rich 21 | 2f91f4985e6071e3/b2ccf633c26caf1c
 rich 22 | a696c67c9bbccea6/bb2d515926446537
@@ -477,6 +477,17 @@ random 196 | 21cc79313d805fa5/a89fc21426fa4c62
 random 197 | bea7f6a166c9ed21/713ce3d9c9149b0a
 random 198 | 9544cf84cd2fee00/5aef16266a1950b3
 random 199 | refused/d6f6dc912872577f
+random 1107 | refused/5b7796f996de6b86
+random 1263 | a78ef447b35b8360/3b898d3df7f2c6da
+random 3083 | bdaeb97ea209c66b/366cabc229daf192
+random 4002 | refused/7b6db0cf04b381eb
+random 4641 | e10e1274d24021bf/b0444f23d24d12cf
+random 6315 | c90aa11304c45aaf/f5bd5c7ab33a62fe
+random 7254 | 57f6b9f6d510cdbb/05795a5d98f5b3ab
+random 8539 | 50c122e58424e509/ea56dcff0b50e4b5
+checker 202 | f910555f6b79d565/6af2c16c3d209b46
+checker 228 | refused/829c14ccd35e3bc8
+checker 315 | 5f08bfb57c18b782/f17ce5e96b5b3c86
 checker -4 | 4ea22605627589ed/6c6b637652077147
 checker -3 | 236a0e8dbf04ef8f/7a1bbd7d7148510a
 checker -2 | e82eb3858089278c/df6035d93bab6de0

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fenvix passo per passo</title>
+<meta name="description" content="Il prodotto Fenvix disegnato passo per passo, con le fasi e i lavori fatti, in corso e da fare.">
+<meta name="claude:search" content="Disegno illustrato del prodotto Fenvix: il chip e il test del cliente, il traduttore, il guscio, la macchina con 8 FPGA e il risultato. Sei passi da toccare accendono i pezzi del disegno. Sotto, una strada illustrata mostra le fasi e i lavori fatti, in corso e da fare. Mappa del prodotto, roadmap, schema di funzionamento.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232352d0'/%3E%3Cpath d='M9 9h5v5H9zM18 9h5v5h-5zM9 18h5v5H9zM18 18h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--blu:light-dark(#2352d0,#12296b);--blu2:light-dark(#1b43b0,#0c1f55);--su:#fff;
+--carta:light-dark(#fff,#0d1526);--ink:light-dark(#0f1a1f,#eef2fb);--tenue:light-dark(#51606b,#a9b6cf);
+--strada:light-dark(#2352d0,#4d7bf5);--vuota:light-dark(#8b98ad,#7484a6);
+--corallo:#ff6a47;--giallo:#ffcf4a;--cielo:#a8c3ff;--nero:#0f1a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--carta);color:var(--ink);font:16px/1.5 Archivo,system-ui,'Segoe UI',sans-serif;overflow-x:clip}
+html{overflow-x:clip}h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2{font-weight:800;font-stretch:108%;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(31px,4.2vw,50px);max-width:26ch;flex:1 1 300px}
+h2{font-size:clamp(28px,3.4vw,42px)}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+#scena{background:var(--blu);color:var(--su);padding-block:clamp(24px,3vw,44px) clamp(24px,3vw,40px)}
+.testa{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+.chiave{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:600}
+.chiave li{display:flex;align-items:center;gap:8px}.chiave svg{width:30px;height:22px;flex:none}
+#quadro{display:block;width:100%;height:auto;margin-top:14px;font-family:Archivo,system-ui,sans-serif}
+@media(min-width:900px){#quadro{max-height:max(420px,62vh)}}
+#quadro text{fill:#fff;font-weight:700}
+#quadro .p{transition:opacity .25s;cursor:pointer}
+#quadro.sel .p:not(.on){opacity:.28}
+.passi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.passi button{font:inherit;font-weight:700;color:#fff;background:transparent;border:2px solid #ffffff8c;border-radius:24px;height:46px;min-width:46px;padding:0 16px;cursor:pointer}
+.passi button:hover{background:#ffffff24}
+.passi button[aria-pressed=true]{background:#fff;color:#12296b;border-color:#fff}
+:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+#detto{margin-top:14px;min-height:5.6em;max-width:68ch}
+#detto p{font-size:clamp(18px,1.7vw,21px);line-height:1.4;font-weight:600}
+#detto p+p{font-size:16px;font-weight:450;margin-top:4px}
+.flusso{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
+.flusso.moto{stroke:var(--giallo);stroke-width:9;stroke-dasharray:.1 30;animation:va 1.1s linear infinite}
+.lampo{animation:lampo 1.6s steps(2,jump-none) infinite}
+@keyframes va{to{stroke-dashoffset:-30.1}}
+@keyframes lampo{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.flusso.moto,.lampo{animation:none}#quadro .p{transition:none}}
+#fasi{padding-block:clamp(32px,4vw,60px)}
+#fasi .testa{margin-bottom:22px}
+.conti{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600}
+.conti b{font-size:26px;font-weight:800;margin-right:5px}
+.fase{display:grid;grid-template-columns:210px 110px minmax(0,1fr);gap:0 26px;min-height:190px}
+.fase>svg.arte{width:210px;height:150px;align-self:center}
+.via{position:relative}
+.via svg.nastro{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.via b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;background:var(--carta);color:var(--ink);border:4px solid var(--strada)}
+.fase.c .via b{border-color:var(--corallo)}.fase.d .via b{border-style:dashed;border-color:var(--vuota)}
+.dico{align-self:center;padding-block:18px}
+.dico h3{font-size:clamp(20px,2vw,25px);font-weight:800;line-height:1.15}
+.dico h3+p{color:var(--tenue);font-size:15px;margin-top:2px}
+.qui{display:inline-block;background:var(--corallo);color:#0f1a1f;font-weight:800;font-size:15px;padding:3px 12px;border-radius:14px;margin-bottom:6px}
+.lav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px}
+.lav li{display:flex;align-items:center;gap:8px;font-weight:550}
+.lav svg{width:22px;height:22px;flex:none}
+.lav .f{color:var(--tenue)}
+.mappa{--b:light-dark(#0f1a1f,#eef2fb)}
+#meta{background:var(--blu);color:#fff;padding-block:clamp(28px,3.4vw,48px)}
+.gara{display:grid;gap:14px;margin-top:20px}
+.gara div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-weight:700}
+.gara i{display:block;height:34px;border-radius:17px;background:#fff}
+.gara .n i{background:none;border:3px dashed #fff}
+#meta p{max-width:68ch;margin-top:16px}
+.porte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 28px;margin-top:12px}.porte b{display:block;font-size:20px;font-weight:800}
+footer{padding-block:22px 34px;color:var(--tenue);font-size:14px}
+footer p{max-width:75ch}
+.nota{margin:-8px 0 16px;color:var(--tenue);max-width:75ch}
+@media(max-width:760px){
+.fase{grid-template-columns:52px minmax(0,1fr);gap:0 14px}
+.via{grid-column:1;grid-row:1/3}.fase>svg.arte{grid-column:2;grid-row:1;width:170px;height:121px;align-self:end;margin-top:22px}
+.dico{grid-column:2;grid-row:2;padding-top:8px;padding-bottom:26px;align-self:start}
+.via b{top:84px;width:42px;height:42px}
+}
+@media(max-width:560px){
+.passi{gap:4px}.passi button{padding:0;flex:1 1 38px;min-width:0;height:44px}.passi button span{display:none}.passi button#p0{flex:1 0 62px}.passi button#p0 span{display:inline}
+}
+</style>
+</head>
+<body>
+<section id="scena"><div class="in">
+<div class="testa"><h1>Il test resta sulla CPU, il chip corre sulle nostre FPGA</h1>
+<ul class="chiave" id="chiave"></ul></div>
+<svg id="quadro" role="img" aria-label="Il chip del cliente entra nel traduttore, diventa un programma e gira sui piccoli core di 8 FPGA. Il test del cliente parla con un guscio al posto del chip. Le FPGA si scambiano i valori attraverso la memoria. Esce il risultato del test."></svg>
+<div class="passi" id="passi" role="group" aria-label="Passi del prodotto"></div>
+<div id="detto" aria-live="polite"></div>
+</div></section>
+
+<section id="fasi"><div class="in">
+<div class="testa"><h2>La strada: cosa è fatto e cosa manca</h2><div class="conti" id="conti"></div></div>
+<p class="nota">Costi stimati: 1.752 € in tutto, con un tetto di 3.818 €. Fuori dal tetto restano alcune voci, come le licenze dei simulatori a pagamento. Le date sono stime: reggono se AWS dà il permesso per 8 FPGA entro l’11-13 gennaio.</p>
+<ol id="lista"></ol>
+</div></section>
+
+<section id="meta"><div class="in">
+<h2>Il traguardo: 3 volte più veloci</h2>
+<div class="gara">
+<div>Oggi, il miglior Verilator: 9,27 mila cicli al secondo<i style="width:33.3%"></i></div>
+<div class="n">Il nostro obiettivo: 27,8 mila cicli al secondo<i style="width:100%"></i></div>
+</div>
+<p>Il 3× è l’obiettivo, non un risultato: il nostro motore non è ancora mai entrato in una FPGA vera. Il chip della gara è lr10, con 97 core Rocket: non l’abbiamo ancora provato.</p>
+<p><b>Quattro cose decidono se ci arriviamo:</b></p>
+<ul class="porte">
+<li><b>Lo spazio</b>lr10 deve stare nelle 8 FPGA. Probabilmente serve ancora un lavoro sul traduttore.</li>
+<li><b>La frequenza</b>I conti usano 250 MHz. La prima sintesi, con 64 piccoli core, darà un primo dato; per lr10 ne servono 266-320 per FPGA.</li>
+<li><b>Lo scambio</b>Oggi il caso pesante è stimato fra metà e due terzi dell’obiettivo. Con meno dati può salire fino a un terzo sopra.</li>
+<li><b>Il test del cliente</b>Se un test UVM tocca il chip a ogni ciclo, anche col motore a 3× la stima è fra 1,5× e 2,5× con 1-8 agenti, meno con di più. I pacchetti servono a risalire.</li>
+</ul>
+</div></section>
+
+<footer><div class="in"><p>Stato al 22 dicembre 2026, ore 14:30, dal ramo claude/agenti. Costi STIMATI nel PIANO-v4, con IVA. Date STIMATE dal calendario ricalcolato il 18 dicembre; non contano i lavori sui test UVM e sui due cicli insieme. La velocità di Verilator è RIPORTATA dall’articolo Parendi. La stima con UVM usa il costo del test MISURATO da noi con 1-8 agenti. I conteggi contano le voci del disegno, non le ore.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let uid=0;
+// stile dei pezzi: f = fatto, c = in corso, d = da fare. "su" dice se il fondo è blu (scena) o carta (fasi)
+const defs=(k,linea)=>`<defs><pattern id="s${k}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#ff6a47"/></pattern>
+<linearGradient id="m${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfdcff"/></linearGradient>
+<marker id="a${k}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${linea}"/></marker></defs>`;
+const S=(st,k,linea,pieno)=>st=='f'?`fill="${pieno||`url(#m${k})`}" stroke="${linea}" stroke-width="2.5"`:st=='c'?`fill="url(#s${k})" stroke="${linea}" stroke-width="3"`:`fill="none" stroke="${linea}" stroke-width="2.5" stroke-dasharray="7 6"`;
+const g=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${c}</g>`;
+
+// --- pezzi del disegno (misure proprie, si riusano nella scena e nelle fasi) ---
+function chip(st,k,l,vuoto){ // 130 x 130
+  let p='';for(let i=0;i<5;i++){const q=26+i*17;p+=`<path d="M${q} 0v16M${q} 114v16M0 ${q}h16M114 ${q}h16"/>`}
+  const oro=st=='f'?'#ffcf4a':l;
+  return `<g stroke="${oro}" stroke-width="7" ${st=='d'?'stroke-dasharray="4 3"':''}>${p}</g><rect x="14" y="14" width="102" height="102" rx="10" ${S(st,k,l,vuoto?null:'#0f1a1f')}/>`+
+  (vuoto?`<rect x="32" y="32" width="66" height="66" rx="6" fill="${st=='d'?'none':'#1b43b0'}" stroke="${l}" stroke-width="2.5" ${st=='d'?'stroke-dasharray="6 5"':''}/>`:
+  `<g fill="#a8c3ff"><rect x="28" y="28" width="34" height="26" rx="3"/><rect x="70" y="28" width="32" height="14" rx="3" fill="#ff6a47"/><rect x="70" y="50" width="32" height="26" rx="3" fill="#ffcf4a"/><rect x="28" y="62" width="16" height="40" rx="3" fill="#fff"/><rect x="52" y="84" width="50" height="18" rx="3"/></g><path d="M45 54v8M62 40h8M86 76v8M44 74h26" stroke="#a8c3ff" stroke-width="3" fill="none"/>`);
+}
+function test(st,k,l){ // 110 x 130, cartellina con spunte
+  const v=st=='f';
+  return `<rect x="6" y="14" width="98" height="114" rx="9" ${S(st,k,l)}/><rect x="34" y="4" width="42" height="20" rx="6" fill="${v?'#ffcf4a':'none'}" stroke="${v?'#0f1a1f':l}" stroke-width="2.5"/>`+
+  [44,70,96].map((y,i)=>`<path d="M20 ${y}l6 7l12-14" fill="none" stroke="${v?(i<2?'#2352d0':'#ff6a47'):l}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 ${y}h40" stroke="${v?'#8ea2cc':l}" stroke-width="6" stroke-linecap="round"/>`).join('');
+}
+const TINTE=['#ff6a47','#ffcf4a','#a8c3ff','#fff'];
+function traduttore(st,k,l){ // 170 x 150: pressa che taglia il chip e sputa il nastro
+  const v=st=='f',i=v?'#0f1a1f':l;
+  let n='';for(let q=0;q<8;q++)n+=`<rect x="${8+q*20}" y="122" width="15" height="15" rx="2" fill="${v?TINTE[(q*3)%4]:'none'}" stroke="${i}" stroke-width="${v?0:2}"/>`;
+  return `<path d="M44 4h82l-14 30H58z" ${S(st,k,l,'#ffcf4a')}/><rect x="18" y="34" width="134" height="66" rx="10" ${S(st,k,l)}/>
+  <circle cx="50" cy="67" r="19" fill="${v?'#2352d0':'none'}" stroke="${i}" stroke-width="2.5"/><path d="M50 53v28M36 67h28M40 57l20 20M60 57l-20 20" stroke="${v?'#fff':l}" stroke-width="3"/>
+  <rect x="82" y="50" width="54" height="34" rx="5" fill="${v?'#0f1a1f':'none'}" stroke="${i}" stroke-width="2"/><path d="M90 60h24M90 67h36M90 74h16" stroke="${v?'#a8c3ff':l}" stroke-width="3"/>
+  <path d="M70 100h30v14h-30z" ${S(st,k,l,'#a8c3ff')}/><rect x="0" y="114" width="170" height="31" rx="6" fill="${v?'#0f1a1f':'none'}" stroke="${l}" stroke-width="2.5" ${v?'':'stroke-dasharray="7 6"'}/>${n}`;
+}
+function scheda(st,k,l,w,h,n,cuore){ // scheda FPGA w x h con n x n core; cuore = stato dei core
+  const d=Math.min(w-22,h-50),x0=(w-d)/2,y0=20,c=d/n,nr=Math.floor((h-50)/c),dh=nr*c;let q='';
+  for(let r=0;r<nr;r++)for(let s=0;s<n;s++){const z=(r*7+s*3+r*s)%4;
+    q+=`<rect ${cuore=='f'&&(r+s*2)%3==0?`class="lampo" style="animation-delay:${-((r*5+s*3)%8)/5}s"`:''} x="${(x0+s*c+c*.16).toFixed(1)}" y="${(y0+r*c+c*.16).toFixed(1)}" width="${(c*.68).toFixed(1)}" height="${(c*.68).toFixed(1)}" rx="${(c*.12).toFixed(1)}" fill="${cuore=='f'?TINTE[z]:'none'}" stroke="${cuore=='f'?'none':l}" stroke-width="1.5"/>`}
+  let o='';const m=Math.floor((w-14)/12),ox=(w-m*12+5)/2;for(let i=0;i<m;i++)o+=`<rect x="${ox+i*12}" y="${h-12}" width="7" height="12" fill="${st=='d'?'none':'#ffcf4a'}" stroke="${st=='d'?l:'none'}" stroke-width="1.5"/>`;
+  return `<rect width="${w}" height="${h-10}" rx="9" ${S(st,k,l)}/>${o}<rect x="${x0-6}" y="${y0-6}" width="${d+12}" height="${dh+12}" rx="6" fill="${cuore=='f'?'#0f1a1f':st=='d'?'none':'#fff'}" stroke="${l}" stroke-width="2"/>${q}`;
+}
+function ram(st,k,l,w){ // barra di memoria w x 46
+  let q='';for(let x=10;x<w-26;x+=34)q+=`<rect x="${x}" y="9" width="26" height="22" rx="2" fill="${st=='d'?'none':'#0f1a1f'}" stroke="${l}" stroke-width="1.5"/>`;
+  return `<rect width="${w}" height="46" rx="6" ${S(st,k,l,'#a8c3ff')}/>${q}<path d="M8 40h${w-16}" stroke="#ffcf4a" stroke-width="6" stroke-dasharray="6 4"/>`;
+}
+function cpu(st,k,l){return `<path d="M14 0v66M33 0v66M52 0v66M0 14h66M0 33h66M0 52h66" stroke="#ffcf4a" stroke-width="5"/><rect x="7" y="7" width="52" height="52" rx="6" ${S(st,k,l,'#fff')}/><text x="33" y="39" text-anchor="middle" style="fill:#0f1a1f;font-size:16px;font-weight:800">CPU</text>`}
+function schermo(st,k,l){ // 200 x 130
+  return `<rect x="14" y="2" width="172" height="104" rx="9" ${S(st,k,l)}/><path d="M0 114h200l-10 13H10z" ${S(st,k,l,'#a8c3ff')}/>
+  <path d="M30 34h16v-14h18v14h22v-14h14v14h20v-14h12v14" fill="none" stroke="${st=='f'?'#2352d0':l}" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M34 74l14 15l26-32" fill="none" stroke="${st=='f'?'#2352d0':l}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 58l28 28M148 58l-28 28" fill="none" stroke="#ff6a47" stroke-width="8" stroke-linecap="round"/>`;
+}
+function conto(st,k,l){return `<path d="M46 104a30 30 0 0 1 2-60a42 42 0 0 1 80-6a34 34 0 0 1 12 66z" ${S(st,k,l)}/><g fill="none" stroke="#0f1a1f" stroke-width="8" stroke-linecap="round"><circle cx="72" cy="74" r="13" stroke="#2352d0"/><path d="M86 74h40v13M112 74v11" stroke="#2352d0"/></g>`}
+function lente(st,k,l){return `<path d="M8 84h22v-34h26v34h26v-34h24v34h28v-34h26" fill="none" stroke="${l}" stroke-width="3.5" stroke-dasharray="7 6"/><circle cx="96" cy="62" r="42" fill="none" stroke="${l}" stroke-width="5" stroke-dasharray="9 7"/><path d="M127 93l30 32" stroke="${l}" stroke-width="10" stroke-dasharray="9 7"/>`}
+
+// --- la scena ---
+const L='#fff';
+const T=(x,y,t,a,f)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${f||20}">${t}</text>`;
+const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="17" fill="#fff"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" style="fill:#12296b;font-weight:800">${n}</text>`;
+const fl=(d,k)=>`<path class="flusso" d="${d}" marker-end="url(#a${k})"/><path class="flusso moto" d="${d}"/>`;
+const P=(n,c)=>`<g class="p" data-p="${n}">${c}</g>`;
+function macchina(k){ // 450 x 545
+  const v=(x,a,b,ok)=>`<path d="M${x} ${a}V${b}" stroke="#fff" stroke-width="${ok?6:3}" ${ok?'':'stroke-dasharray="5 5"'}/>`;
+  let alto='',basso='',fili=v(118,268,298,1);
+  [0,1].forEach(i=>{alto+=g(236+i*102,56,1,scheda('d',k,L,92,212,3,'d'));fili+=v(282+i*102,268,298)});
+  [0,1,2,3,4].forEach(i=>{basso+=g(18+i*84,382,1,scheda('d',k,L,76,120,3,'d'));fili+=i?v(56+i*84,350,382):`<path d="M56 382V366H118V350" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/>`});
+  return `<g class="p on" data-p="3 5 4"><rect x="0" y="0" width="450" height="520" rx="18" fill="var(--blu2)" stroke="#fff" stroke-width="3"/><path d="M40 520v14h50v-14M360 520v14h50v-14" fill="none" stroke="#fff" stroke-width="3"/></g>`+
+  P(3,T(20,35,'Macchina AWS con 8 FPGA','start')+g(18,56,1,scheda('c',k,L,200,212,8,'f'))+alto+basso)+
+  P(5,fili+g(100,300,1,ram('c',k,L,332)))+P('4',g(20,292,1,cpu('f',k,L)));
+}
+function scena(){
+  const largo=$('quadro').clientWidth>=640,k='q',q=$('quadro');let h=defs(k,'#fff');
+  if(largo){
+    q.setAttribute('viewBox','0 0 1000 590');
+    h+=P(1,g(40,46,1.05,chip('f',k,L))+T(108,212,'Il chip del cliente')+num(30,40,1)+g(52,250,1.05,test('f',k,L))+T(110,410,'Il suo test'))
+    +P(2,fl('M190 114H288',k)+g(306,30,1.02,traduttore('f',k,L))+T(392,212,'Il traduttore')+num(318,32,2))
+    +P(3,fl('M486 114H532',k))
+    +P(4,`<path class="flusso" d="M184 322H304" marker-start="url(#a${k})" marker-end="url(#a${k})"/><path class="flusso moto" d="M184 322H304"/>`+g(326,254,1.05,chip('c',k,L,1))+T(394,410,'Il guscio')+num(318,252,4)+`<path class="flusso" d="M476 338H538" marker-start="url(#a${k})" marker-end="url(#a${k})"/>`)
+    +g(548,26,1,macchina(k))
+    +P(3,num(548,26,3))+P(5,num(998-18,349,5))
+    +P(6,fl('M540 498H384',k)+g(150,436,1.05,schermo('d',k,L))+T(128,500,'Il','end')+T(128,524,'risultato','end')+num(158,436,6));
+  }else{
+    q.setAttribute('viewBox','0 0 400 1180');
+    h+=P(1,g(20,34,.95,chip('f',k,L))+T(82,186,'Il chip')+T(82,208,'del cliente')+num(20,30,1))
+    +P(2,fl('M154 96H200',k)+g(216,26,.98,traduttore('f',k,L))+T(300,192,'Il traduttore')+num(226,30,2))
+    +P(3,fl('M200 214V236',k).replace(/M200 214V236/g,'M300 204V238'))
+    +g(4,256,.87,macchina(k))+P(3,num(20,256,3))+P(5,num(380,536,5))
+    +g(24,790,.95,test('f',k,L)).replace(/^<g/,'<g class="p" data-p="1 4"')
+    +P('1 4',T(78,938,'Il suo test'))
+    +P(4,`<path class="flusso" d="M138 856H190" marker-start="url(#a${k})" marker-end="url(#a${k})"/><path class="flusso moto" d="M138 856H190"/>`+g(204,790,.95,chip('c',k,L,1))+T(266,938,'Il guscio')+num(204,790,4)+`<path class="flusso" d="M266 780V734" marker-start="url(#a${k})" marker-end="url(#a${k})"/>`)
+    +P(6,fl('M366 730V1030H296',k)+g(80,960,1,schermo('d',k,L))+T(180,1122,'Il risultato')+num(84,962,6));
+    q.setAttribute('viewBox','0 0 400 1134');
+  }
+  q.innerHTML=h;accendi();
+}
+const PASSI=[
+['Tutto','Noi cambiamo solo chi calcola il chip: non più la CPU, ma tanti piccoli core che lavorano insieme.','I pezzi colorati esistono già, alcuni solo in simulazione; quelli a strisce li stiamo facendo, quelli tratteggiati mancano.'],
+['Il cliente','Il cliente porta due cose che ha già: il progetto del suo chip e il suo test.','Oggi proviamo con chip pubblici, PicoRV32 e Rocket.'],
+['Il traduttore','Il traduttore taglia il chip in tanti pezzetti e ne fa un programma. Se il chip cambia, si rifà solo il programma.','Fatto: su 3 chip il risultato è uguale a Verilator in tutti i valori che si possono confrontare. Su Rocket sono pochi, il 2-4%, ma il programma di prova finisce giusto. In corso: chip con più clock.'],
+['Le FPGA','Ogni quadratino è un piccolo core e calcola un pezzetto del chip. Il motore si monta nella FPGA una volta sola.','Il motore funziona in simulazione. In una FPGA vera non è ancora entrato. Il prossimo passo calcola quanto spazio occupa e a che frequenza può andare; caricarlo viene dopo.'],
+['Il guscio','Al posto del chip, il test trova un guscio con le stesse porte. Il test manda i segnali e il motore risponde.','Quello fatto a mano funziona. La prima parte di quello che si genera da solo è in revisione.'],
+['Lo scambio','A ogni ciclo le FPGA si passano i valori attraverso la memoria della macchina.','Su 1 FPGA vera un viaggio piccolo dura 1,37 milionesimi di secondo, misurato. Lo scambio completo fra 8 FPGA è stimato fra 6 e 14, su un chip più piccolo di quello del traguardo, ed è da misurare.'],
+['Il risultato','Esce la risposta: test passato, oppure il punto in cui il chip sbaglia.','Da fare: comando da terminale e aggancio ai controlli automatici del cliente.']];
+let scelto=0;
+function accendi(){
+  $('quadro').classList.toggle('sel',scelto>0);
+  $('quadro').querySelectorAll('.p').forEach(e=>e.classList.toggle('on',e.dataset.p.split(' ').includes(String(scelto))));
+  PASSI.forEach((_,i)=>$('p'+i).setAttribute('aria-pressed',i==scelto));
+  $('detto').innerHTML=`<p>${PASSI[scelto][1]}</p><p>${PASSI[scelto][2]}</p>`;
+}
+$('passi').innerHTML=PASSI.map((p,i)=>`<button id="p${i}" aria-label="${i?i+'. ':''}${p[0]}">${i||''}<span>${i?'&ensp;':''}${p[0]}</span></button>`).join('');
+$('passi').onclick=e=>{const b=e.target.closest('button');if(b){scelto=+b.id.slice(1);accendi()}};
+$('quadro').onclick=e=>{const p=e.target.closest('.p');if(p){const n=+p.dataset.p.split(' ')[0];scelto=n==scelto?0:n;accendi()}};
+$('chiave').innerHTML=[['f','Fatto'],['c','In corso'],['d','Da fare']].map(([s,t])=>`<li><svg viewBox="0 0 30 22" aria-hidden="true">${defs('k'+s,'#fff')}<rect x="2" y="2" width="26" height="18" rx="4" ${S(s,'k'+s,'#fff')}/></svg>${t}</li>`).join('');
+
+// --- la strada ---
+const B='var(--ink)';
+const FASI=[
+{n:'0',s:'f',t:'Preparazione',q:'Fatta la parte nostra, aspettiamo un sì di AWS · 0 €',a:k=>g(20,4,1,conto('f',k,B)),l:[['f','Conto AWS'],['f','Permesso per 1 FPGA'],['d','Permesso per 8 FPGA (lo dà AWS)']]},
+{n:'1',s:'f',t:'Banco di prova',q:'Finita il 15 dicembre · 0 €',a:k=>g(4,30,.62,chip('f',k,B))+`<path d="M94 62h22M94 78h22" stroke="${B}" stroke-width="6"/>`+g(124,30,.62,chip('f',k,B)),l:[['f','PicoRV32 uguale a Verilator'],['f','Rocket piccolo'],['f','Rocket grande, 1 core'],['f','Rocket con 64 core']]},
+{n:'2',s:'f',t:'Il traduttore',q:'Finita il 18 dicembre, un mese prima del piano · 0 €',a:k=>g(20,2,1,traduttore('f',k,B)),l:[['f','Traduttore da chip a programma'],['f','Motore simulato al computer'],['f','Chip diviso su 8 FPGA, in simulazione']]},
+{n:'2b',s:'c',t:'Motore e traduttore, seconda versione',q:'In corso, dopo la fase 2 · 0 €',a:k=>g(18,2,.6,scheda('f',k,B,150,180,4,'f'))+g(98,30,.6,scheda('c',k,B,150,180,4,'d')),l:[['f','Regole scritte e provate su un modello'],['c','Motore nuovo, un ciclo alla volta'],['c','Chip con più clock'],['d','Due cicli insieme, nel motore'],['d','Due cicli insieme, nel traduttore']]},
+{n:'3a',s:'c',t:'Lo scambio fra FPGA',q:'Prima misura fatta il 21 dicembre · circa 78 € in tutto',a:k=>g(0,16,1,scheda('f',k,B,66,112,3,'f'))+g(72,50,.4,ram('f',k,B,160))+g(142,16,1,scheda('d',k,B,66,112,3,'d')),l:[['f','Viaggio misurato su 1 FPGA vera'],['f','Provato come scambiare meno dati'],['c','Meno dati dentro il traduttore'],['d','Scambio via memoria senza passare dalla CPU'],['d','Misura con 8 FPGA']]},
+{n:'3',s:'c',qui:1,t:'Il motore dentro 1 FPGA vera',q:'Prima stima della frequenza verso il 27 dicembre, fine 12-14 febbraio 2027 · circa 442 €',a:k=>g(34,2,.7,scheda('c',k,B,200,200,6,'f')),l:[['f','Motore, in simulazione'],['f','Attacco alla scheda AWS, in simulazione'],['c','Comandi per la prima sintesi'],['d','Prova con il simulatore di AWS'],['d','Prima sintesi: a che frequenza può andare'],['d','Altre sintesi, fino alla velocità giusta'],['d','PicoRV32 e Rocket sulla FPGA vera']]},
+{n:'4',s:'d',t:'Tutte e 8 le FPGA: il numero vero',q:'Fra l’1 e il 3 marzo 2027 · circa 876 €',a:k=>[0,1,2,3,4,5,6,7].map(i=>g(4+(i%4)*52,3+(i>>2)*75,1,scheda('d',k,B,46,68,2,'d'))).join(''),l:[['d','Programma che guida le 8 FPGA'],['d','Chip grande tradotto (forse con un lavoro in più sul traduttore)'],['d','Chip grande dentro le 8 FPGA'],['d','Motore montato su 8 FPGA'],['d','Gara contro Verilator']]},
+{n:'5',s:'c',t:'I test veri dei clienti, con UVM',q:'Già iniziata, fine 8-10 marzo 2027 senza contare i lavori UVM · circa 178 €',a:k=>g(2,18,.8,test('f',k,B))+`<path d="M94 74h18" stroke="${B}" stroke-width="5"/>`+g(116,24,.72,chip('c',k,B,1)),l:[['f','UVM con guscio fatto a mano'],['f','Quanto costa un test UVM'],['c','Guscio che si genera da solo'],['d','Stampe e fine del test'],['d','Programmi di prova RISC-V'],['d','Tempi giusti dei segnali'],['d','Prova del guscio su 3 chip'],['d','Registri e controlli UVM'],['d','Test UVM pubblici dietro il guscio'],['d','Prova finale sul chip grande']]},
+{n:'5b',s:'d',t:'Gli extra per il cliente',q:'Dopo la prova finale',a:k=>g(20,4,1,lente('d',k,B)),l:[['d','Rivedere l’errore dentro il chip'],['d','Simulatori a pagamento del cliente'],['d','Test in Python (cocotb)'],['d','Pacchetti per i test pesanti (data da fissare)']]},
+{n:'6',s:'d',t:'Il prodotto da mostrare',q:'Fra il 15 e il 17 marzo 2027 · circa 178 €',a:k=>g(4,8,1,schermo('d',k,B)),l:[['d','Comando da terminale'],['d','Aggancio ai controlli automatici'],['d','Pagina con i numeri veri'],['d','Un estraneo lo usa da solo']]}];
+const segno=s=>{const k='t'+uid++;return `<svg viewBox="0 0 22 22" role="img" aria-label="${{f:'fatto',c:'in corso',d:'da fare'}[s]}">`+(s=='f'?`<circle cx="11" cy="11" r="10" fill="var(--strada)"/><path d="M6 11.5l3.5 3.5L16 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`:s=='c'?`<defs><pattern id="${k}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="#ff6a47"/></pattern></defs><circle cx="11" cy="11" r="9" fill="url(#${k})" stroke="#ff6a47" stroke-width="2"/>`:`<circle cx="11" cy="11" r="9" fill="none" stroke="var(--vuota)" stroke-width="2" stroke-dasharray="4 3"/>`)+'</svg>'};
+const nastro=(f,i)=>{const d=i%2?'M50 0C50 22 78 28 78 50S50 78 50 100':'M50 0C50 22 22 28 22 50S50 78 50 100',c={f:'var(--strada)',c:'var(--corallo)',d:'var(--vuota)'}[f.s],a='fill="none" vector-effect="non-scaling-stroke"';
+ return `<svg class="nastro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">`+(f.s=='d'?`<path d="${d}" ${a} stroke="${c}" stroke-width="22"/><path d="${d}" ${a} stroke="var(--carta)" stroke-width="17"/>`:`<path d="${d}" ${a} stroke="${c}" stroke-width="22"/>`)+`<path d="${d}" ${a} stroke="${f.s=='d'?c:'#fff'}" stroke-width="2.5" stroke-dasharray="9 9"/></svg>`};
+$('lista').innerHTML=FASI.map((f,i)=>`<li class="fase ${f.s}"><svg class="arte" viewBox="0 0 210 150" aria-hidden="true">${defs('f'+i,B)}${f.a('f'+i)}</svg><div class="via">${nastro(f,i)}<b data-i="${i}">${f.n}</b></div><div class="dico">${f.qui?'<span class="qui">Siamo qui</span>':''}<h3>${f.t}</h3><p>${f.q}</p><ul class="lav">${f.l.map(([s,t])=>`<li class="${s}">${segno(s)}${t}</li>`).join('')}</ul></div></li>`).join('');
+const tutti=FASI.flatMap(f=>f.l.map(x=>x[0])),c=s=>tutti.filter(x=>x==s).length;
+$('conti').innerHTML=[['f','fatti'],['c','in corso'],['d','da fare']].map(([s,t])=>`<span><b>${c(s)}</b>${t}</span>`).join('');
+document.querySelectorAll('.via b').forEach(b=>b.style.left=(matchMedia('(max-width:760px)').matches?50:(+b.dataset.i%2?78:22))+'%');
+let ult=null;const ro=new ResizeObserver(()=>{const w=$('quadro').clientWidth>=640;if(w!==ult){ult=w;scena()}});ro.observe($('quadro'));scena();ult=$('quadro').clientWidth>=640;
+}
+</script>
+</body>
+</html>

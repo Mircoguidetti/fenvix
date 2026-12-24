@@ -6,7 +6,7 @@ After a change made on purpose: run `--write`, look at which cases changed, and 
 
 The fingerprints hold for the tools of `strumenti/ambiente.sh` (KaHyPar 1.3.7): another version may partition in another way.
 
-Usage: python golden.py [--write] [--processes 4]        exits with 1 if anything differs (about half a minute with 4 processes)
+Usage: python golden.py [--write] [--processes 4]        exits with 1 if anything differs (a quarter of a minute with 4 processes)
 """
 import argparse
 import collections
@@ -145,6 +145,12 @@ def clean(text, folder=''):
     return re.sub(r'\b[\d.]+ s\b', 'TIME', re.sub(r'\b\d+ MiB\b', 'MEMORY', text))
 
 
+def in_any_order(text):
+    """a refusal with the reasons of the candidates sorted: with more processes they come in the order in which they end."""
+    reasons = re.split(r"\), \((?=\d+, )", text.replace('[(', '), (').replace(')]', ''))
+    return sorted(reasons) if len(reasons) > 2 else text
+
+
 def sha(x):
     return hashlib.sha256(x if isinstance(x, bytes) else json.dumps(x).encode()).hexdigest()[:16]
 
@@ -192,7 +198,7 @@ def command_line(f, F, o, kw, processes):
             with open(out + '.rapporto.json', encoding='utf-8') as h:
                 report = canonical(json.load(h))
         return ('refused' if code else sha([files.get('out.fnxp.json'), files.get('out.fnxp.bin')]),
-                sha([clean(str(code), d), sorted(lines) if processes > 1 else lines, canonical(files), report]))
+                sha([in_any_order(clean(str(code), d)) if processes > 1 else clean(str(code), d), sorted(lines) if processes > 1 else lines, canonical(files), report]))
 
 
 def checker(s):
@@ -220,10 +226,15 @@ def names():
     """the cases, those that see most first: `kind number`, or `edge name`."""
     numbered = [[f'{kind} {s}' for kind, top in (('rich', 200), ('random', 200), ('command', 60)) for s in range(a, min(b, top))]
                 for a, b in ((0, 5), (5, 20), (20, 60), (60, 200))]
-    return numbered[0] + [f'edge {n}' for n in edges()] + sum(numbered[1:], [])
+    return numbered[0] + [f'edge {n}' for n in edges()] + sum(numbered[1:], []) + FOUND
 
 
-CHECKER = [f'checker {s}' for s in range(-4, 60)]
+# Chips that `coverage_check.py reasons` found: each one shows that a change of the code thought to have no effect has one.
+FOUND = ['random 1107', 'random 1263', 'random 3083', 'random 4002', 'random 4641', 'random 6315', 'random 7254', 'random 8539',
+         'checker 202', 'checker 228', 'checker 315']
+
+
+CHECKER = [f'checker {s}' for s in range(-4, 60)] + [n for n in FOUND if n.startswith('checker')]
 
 
 def fingerprint(name):
@@ -255,7 +266,7 @@ def check(some):
 
 
 def check_all(processes):
-    todo, count = names() + CHECKER, collections.Counter()
+    todo, count = [*dict.fromkeys(names() + CHECKER)], collections.Counter()
     for _a, c in PR.in_processi(check, [todo[i::40] for i in range(40)], processes):
         count += c
     for n in set(read()) - set(todo):
@@ -272,7 +283,7 @@ def main():
     P.tempi.libreria()
     P.veloce.libreria()
     if x.write:
-        todo = names() + CHECKER
+        todo = [*dict.fromkeys(names() + CHECKER)]
         now = dict(PR.in_processi(fingerprint, todo, x.processes))
         old = read() if os.path.exists(FILE) else {}
         with open(FILE, 'w', encoding='utf-8') as h:

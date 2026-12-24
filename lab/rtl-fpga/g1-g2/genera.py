@@ -186,7 +186,223 @@ def porte_da_verilog(file_v, top):
             segno = segno or bool(tipo.get('signed'))
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
-    return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi)
+    return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi), internals(albero, top, tipi)
+
+
+SIMPLE_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_$]*\Z')
+
+
+# IEEE 1800-2017 Annex B: a chip name that is one of these (a Verilog-2001 chip with `begin_keywords` can have a
+# signal `logic`, MISURATO with chip/parole.v) is written escaped in the wrapper, which is SystemVerilog
+SV_KEYWORDS = set('''accept_on alias always always_comb always_ff always_latch and assert assign assume automatic before
+begin bind bins binsof bit break buf bufif0 bufif1 byte case casex casez cell chandle checker class clocking cmos config
+const constraint context continue cover covergroup coverpoint cross deassign default defparam design disable dist do
+edge else end endcase endchecker endclass endclocking endconfig endfunction endgenerate endgroup endinterface endmodule
+endpackage endprimitive endprogram endproperty endspecify endsequence endtable endtask enum event eventually expect
+export extends extern final first_match for force foreach forever fork forkjoin function generate genvar global highz0
+highz1 if iff ifnone ignore_bins illegal_bins implements implies import incdir include initial inout input inside
+instance int integer interconnect interface intersect join join_any join_none large let liblist library local
+localparam logic longint macromodule matches medium modport module nand negedge nettype new nexttime nmos nor
+noshowcancelled not notif0 notif1 null or output package packed parameter pmos posedge primitive priority program
+property protected pull0 pull1 pulldown pullup pulsestyle_ondetect pulsestyle_onevent pure rand randc randcase
+randsequence rcmos real realtime ref reg reject_on release repeat restrict return rnmos rpmos rtran rtranif0 rtranif1
+s_always s_eventually s_nexttime s_until s_until_with scalared sequence shortint shortreal showcancelled signed small
+soft solve specify specparam static string strong strong0 strong1 struct super supply0 supply1 sync_accept_on
+sync_reject_on table tagged task this throughout time timeprecision timeunit tran tranif0 tranif1 tri tri0 tri1 triand
+trior trireg type typedef union unique unique0 unsigned until until_with untyped use uwire var vectored virtual void
+wait wait_order wand weak weak0 weak1 while wildcard wire with within wor xnor xor'''.split())
+
+
+def _vname(x):
+    """A chip name (from Verilator's tree) as written in the wrapper: escaped when it is not a simple name or is a
+    SystemVerilog keyword."""
+    return x if SIMPLE_NAME.match(x) and x not in SV_KEYWORDS else '\\' + x + ' '
+
+
+def _module_name(m):
+    """The source name of a module in Verilator's tree: `origName` (without the parameters of an elaborated
+    version), where Verilator writes each other character as __0XX (MISURATO: `\\inc8$1` is inc8__0241)."""
+    return re.sub(r'__0([0-9A-F]{2})', lambda x: chr(int(x.group(1), 16)), m.get('origName') or m.get('name'))
+
+
+def internals(tree, top, types):
+    """What a bench could reach inside the chip by name, from Verilator's tree (`--json-only`):
+    - 'params': [(name, value, real)] for the parameters of the top module a bench can override (#(), defparam), in
+      order, with their elaborated default value written as a Verilog constant (external reviewer of round 30,
+      MEDIUM: `#(.STEP(5))` passed silently with -Wno-PINNOTFOUND, chip q 24, wrapper q 8);
+    - 'top': the names declared in the top module that are not ports or overridable parameters (signals,
+      localparams, instances), and 'modules': {module or interface name: its names, ports included} for the others.
+    A bench `bind` that connects one of these names, or a hierarchical read `dut.cnt`, found an implicit net equal
+    to 0 in the wrapper (external reviewer of round 30, HIGH): the wrapper has an instance with each name, so the
+    build stops (MISURATO: "Found definition of 'cnt' as a CELL but expected a variable")."""
+    nodes = []
+
+    def visit(n):
+        if isinstance(n, dict):
+            if n.get('type') in ('MODULE', 'IFACE'):
+                nodes.append(n)
+            for v in n.values():
+                visit(v)
+        elif isinstance(n, list):
+            for v in n:
+                visit(v)
+    visit(tree)
+    params, top_names, modules, cells = [], [], {}, set()
+    for m in nodes:
+        names = []
+        for n in m.get('stmtsp', []):
+            if not isinstance(n, dict):
+                continue
+            if n.get('type') == 'PARAMTYPEDTYPE' and m.get('name') == top:
+                raise ErroreGuscio(f'type parameter {n.get("name")} of the top module: the wrapper does not have it '
+                                   f'(form not proven)')
+            if n.get('type') not in ('VAR', 'CELL'):
+                continue
+            x = n.get('name', '')
+            if RISERVATI.match(x) or x.startswith('FNX_'):
+                raise ErroreGuscio(f'name {x} in module {_module_name(m)}: the wrapper uses names '
+                                   f'that start with fnx_ and FNX_ (form not proven)')
+            if m.get('name') == top and n.get('type') == 'VAR' and n.get('varType') == 'GPARAM':
+                c = (n.get('valuep') or [{}])
+                c = c[0] if isinstance(c, list) else c
+                v = str(c.get('name', '')) if c.get('type') == 'CONST' else ''
+                ty = types.get(n.get('dtypep'), {})
+                while ty.get('type') in ('REFDTYPE',) and ty.get('dtypep') not in (None, ty.get('addr')):
+                    ty = types.get(ty.get('dtypep'), {})
+                if re.fullmatch(r"\d+'s?h[0-9a-f]+", v):
+                    if ty.get('signed') and "'s" not in v:
+                        v = v.replace("'h", "'sh")
+                    params.append((x, v, False))
+                elif re.fullmatch(r'-?\d+(\.\d+)?(e[-+]?\d+)?', v) and ty.get('keyword') in ('real', 'realtime'):
+                    params.append((x, v, True))
+                else:
+                    raise ErroreGuscio(f'parameter {x} of the top module with value {v or "(none)"}: the wrapper '
+                                       f'cannot write it (form not proven)')
+                continue
+            if m.get('name') == top and n.get('type') == 'VAR' and n.get('isPrimaryIO'):
+                continue
+            if n.get('type') == 'CELL':
+                cells.add(x)
+            names.append(x)
+        names = list(dict.fromkeys(names))
+        if m.get('name') == top:
+            top_names = names
+        else:
+            k = _module_name(m)
+            modules.setdefault(k, [])
+            modules[k] = list(dict.fromkeys(modules[k] + names))
+    return {'params': params, 'top': top_names, 'modules': modules, 'cells': cells, 'mirror': _mirror(nodes, top)}
+
+
+class NotMirrored(Exception):
+    pass
+
+
+def _mirror(nodes, top):
+    """The instance tree of the chip, for the placeholders (external reviewer of round 30, HIGH, with a bind into a
+    sub-module): a bench `bind inc8 mon u();` puts one `mon` in each instance of inc8, and with %m it prints the path.
+    So the wrapper copies the chip's instances, generate blocks, loops and instance arrays with the same names,
+    each instance a placeholder: a bind then makes as many instances, with the same paths, as with the chip.
+    -> {'top': items, 'modules': {name: items}} from Verilator's elaborated tree, items = tuple, in order, of
+    ('cell', name, module) and ('block', name, items); None when a module has two elaborated versions with
+    different instances (parameters that change them) or a name the copy cannot write: then each placeholder has
+    one instance of its own (fnx_dup) and a bind with no connection into a sub-module is a limit (RISULTATI)."""
+    orig = {m.get('addr'): _module_name(m) for m in nodes}
+
+    def items(xs):
+        out = []
+        for n in xs or []:
+            if not isinstance(n, dict):
+                continue
+            if n.get('type') == 'CELL':
+                if n.get('modp') not in orig:
+                    raise NotMirrored(f'instance {n.get("name")} of an unknown module')
+                out.append(('cell', n.get('name'), orig[n['modp']]))
+            elif n.get('type') == 'GENBLOCK' and n.get('name') is None:
+                # a block without a scope of its own (the `else if` of a generate if, IEEE 1800-2017 27.5:
+                # MISURATO in picorv32.v, its genblk1 is a direct item of the module)
+                out += items(n.get('itemsp'))
+            elif n.get('type') == 'GENBLOCK':
+                inner = items(n.get('itemsp'))
+                if n.get('implied') and not inner and not n.get('itemsp'):
+                    continue
+                out.append(('block', n.get('name'), inner))
+        return tuple(out)      # in the chip's order (the order of the bound instances' initial blocks)
+
+    def canon(s):
+        return tuple(sorted((x[0], x[1], canon(x[2]) if x[0] == 'block' else x[2]) for x in s))
+    try:
+        mods, top_items = {}, None
+        for m in nodes:
+            s = items(m.get('stmtsp'))
+            if m.get('name') == top:
+                top_items = s
+                continue
+            k = _module_name(m)
+            if canon(mods.setdefault(k, s)) != canon(s):
+                raise NotMirrored(f'module {k}: elaborated versions with different instances')
+        _mirror_lines(top_items, 0)
+        for s in mods.values():
+            _mirror_lines(s, 0)
+        return {'top': top_items, 'modules': mods}
+    except NotMirrored:
+        return None
+
+
+def _mirror_lines(its, depth, ind='  '):
+    """Verilog lines for the items of _mirror (placeholder instances, generate blocks, loops and instance
+    arrays with the chip's names); raises NotMirrored for what it cannot write the same."""
+    def split(x):
+        m = re.fullmatch(r'(.+)\[(-?\d+)\]', x)
+        return (m.group(1), int(m.group(2))) if m else (x, None)
+
+    def name(x):
+        if re.fullmatch(r'[!-~]+', x) and '[' not in x:
+            return _vname(x)
+        raise NotMirrored(f'name {x}')
+    out, groups = [], {}
+    for it in its:
+        b, i = split(it[1])
+        groups.setdefault((it[0], b), []).append((i, it))
+    for (kind, b), xs in groups.items():
+        idx = sorted(i for i, _it in xs)
+        if None in idx:
+            if len(xs) != 1:
+                raise NotMirrored(f'{b} with and without an index')
+            it = xs[0][1]
+            if kind == 'cell':
+                out.append(f'{ind}{name(it[2])} #(.FNX_GUSCIO_PLACEHOLDER(2)) {name(it[1])}();')
+            else:
+                out += [f'{ind}if (1) begin : {name(it[1])}', *_mirror_lines(it[2], depth + 1, ind + '  '), f'{ind}end']
+            continue
+        if idx != list(range(idx[0], idx[0] + len(idx))) or len({repr(it[2]) for _i, it in xs}) != 1:
+            raise NotMirrored(f'{b}: indexes not in a row, or different contents')
+        it = xs[0][1]
+        if kind == 'cell':
+            out.append(f'{ind}{name(it[2])} #(.FNX_GUSCIO_PLACEHOLDER(2)) {name(b)} [{idx[-1]}:{idx[0]}] ();')
+        else:
+            g = f'fnx_gv{depth}'
+            out += [f'{ind}for (genvar {g} = {idx[0]}; {g} <= {idx[-1]}; {g} = {g} + 1) begin : {name(b)}',
+                    *_mirror_lines(it[2], depth + 1, ind + '  '), f'{ind}end']
+    return out
+
+
+def _mirror_paths(mirror):
+    """{module name: hierarchical path of its first copy from the wrapper module}, for the mark checks."""
+    paths = {}
+
+    def walk(its, pre):
+        for it in its:
+            m = re.fullmatch(r'(.+)(\[-?\d+\])', it[1])
+            p = pre + (_vname(m.group(1)) + m.group(2) if m else _vname(it[1]))
+            if it[0] == 'cell':
+                if it[2] not in paths:
+                    paths[it[2]] = p
+                    walk(mirror['modules'].get(it[2], ()), p + '.')
+            else:
+                walk(it[2], p + '.')
+    walk(mirror['top'], '')
+    return paths
 
 
 def _larghezza_tipo(a, tipi):
@@ -444,8 +660,11 @@ def _decl(w, segno=False, intervallo=None):
 
 
 APRE = ('module', 'macromodule', 'interface', 'program', 'package', 'class', 'checker', 'primitive', 'config')
-PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>(?:^|(?<=endmodule)|(?<=endinterface)|(?<=endpackage)|(?<=endprogram)|(?<=endprimitive))[ \t]*`(?:timescale|default_nettype|unconnected_drive|'
-                         r'nounconnected_drive|resetall|celldefine|endcelldefine)\b.*$)|'
+# a directive anywhere outside a string, with its own arguments only (gstack reviewer of round 30, MEDIUM: after
+# `endmodule : name` or after a /*verilator ...*/ comment on the same line it was not repeated after the wrapper)
+PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>`(?:timescale[ \t]*\d+[ \t]*[munpf]?s[ \t]*/[ \t]*\d+[ \t]*[munpf]?s'
+                         r'|default_nettype[ \t]+[A-Za-z_]\w*|unconnected_drive[ \t]+pull[01]|'
+                         r'(?:nounconnected_drive|resetall|celldefine|endcelldefine)(?![\w$])))|'
                          r'(?P<apre>(?:^|(?<=;)|(?<=\*\))|(?<=endmodule)|(?<=endinterface)|(?<=endpackage)|(?<=endprogram))\s*(?:' + '|'.join(APRE) + r')\b(?:\s+(?:static|automatic))?\s*'
                          r'(?P<nome>[A-Za-z_][A-Za-z0-9_$]*)?)|'
                          r'(?P<chiude>\bend(?:' + '|'.join(APRE) + r')\b)|(?P<tempo>\btime(?:unit|precision)\b[^;]*;)',
@@ -1214,8 +1433,36 @@ def direttive_da_verilog(file_v, top=None):
                            f'wrapper does not have them (form not proven)')
     # the other design elements of the chip get a placeholder in the wrapper with the same name (see testo_sv)
     # (keyword, name, text): the text of a package is copied into the wrapper (see testo_sv)
-    elements = [(k, n, testo[a:b] if b else '') for k, n, a, b in elements if n != top]
-    for k, n, _x in elements:
+    # The chip's other design elements keep their place around the top module and the directives between them
+    # (gstack reviewer of round 30, HIGH: a package at 1us/1ns with a task `#3`, copied after the wrapper module,
+    # took the wrapper's 1ns: chip "at 3030000", wrapper "at 33000"; and Verilator takes the time unit of the whole
+    # simulation from the first design element, MISURATO). So each element before the top module goes before the
+    # wrapper module and each one after goes after it, in the chip's order, each after the directives (and the
+    # `timeunit`/`timeprecision` outside the elements) that come before it in the chip text, from the previous
+    # element on. Directives inside a placeholder's module come right after the placeholder. The time and macro
+    # probes (controlla_stato) then compare the result with the chip.
+    spans = [(a, b or len(testo)) for _k, _n, a, b in elements]
+    def replay(lo, hi):
+        out = []
+        for m in PEZZO_TEMPO.finditer(testo, lo, hi):
+            if m.group('dir'):
+                out.append(m.group('dir').strip())
+            elif m.group('tempo') and not any(a <= m.start() < b for a, b in spans):
+                out.append(m.group('tempo').strip())
+        return out
+    top_span = next(((a, b or len(testo)) for k, n, a, b in elements if n == top), None)
+    out, last = [], 0
+    for k, n, a, b in elements:
+        b = b or len(testo)
+        if n == top:
+            last = a          # directives inside the top module: the wrapper repeats them at the end (dopo)
+            continue
+        side = 'before' if top_span is None or a < top_span[0] else 'after'
+        head, tail = replay(last, a), ([] if k == 'package' else replay(a, b))
+        out.append((k, n, testo[a:b], side, head, tail))
+        last = b
+    elements = out
+    for k, n, *_x in elements:
         if k not in ('module', 'macromodule', 'interface', 'package'):
             raise ErroreGuscio(f'a {k} ({n}) in the chip files: the wrapper has no placeholder for it, and a bench '
                                f'{k} with the same name would change the chip and not the wrapper (form not proven)')
@@ -1357,13 +1604,18 @@ def _ident(n):
     return n + ' ' if n.startswith('\\') else n
 
 
+def _marker(n):
+    """The module of the instance with the name of a chip's inner signal (see internals)."""
+    return f'FNX_GUSCIO_FERMO_inner_name_{_safe(n)}_of_the_chip_used_by_the_bench'
+
+
 def _safe(n):
     """A name inside our own identifiers (FNX_GUSCIO_FERMO_...): letters, digits and _ only."""
     return re.sub(r'[^A-Za-z0-9_]', '_', n.lstrip('\\'))
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
-             direttive=None, case_tenuti=()):
+             direttive=None, case_tenuti=(), interni=None):
     passati = [(n, w) for n, w, x in ingressi if x]
     reg_out = [(n, w) for n, w, t, _v in uscite if t == 'reg']
     # anche le uscite costanti sono `reg` con il valore nella dichiarazione, controllate a ogni fronte come quelle a
@@ -1437,10 +1689,61 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                             f'`FNX_GUSCIO_FERMO_la_guardia_{g}_e_definita_ma_la_macro_{n}_'
                             f'{"non_e_definita" if v else "e_definita"}', '`endif']
             guardie.append('`endif')
-    r = guardie + list(prima) + r
+    interni = interni or {'params': [], 'top': [], 'modules': {}, 'cells': set(), 'mirror': None}
+    params, mirror = interni['params'], interni['mirror']
+    paths = _mirror_paths(mirror) if mirror else {}
+
+    def inner_names(xs):
+        # with the copy of the instance tree the instances are there with their names (see _mirror)
+        return [x for x in xs if not (mirror and x in interni['cells'])]
+    elements = direttive[7] if direttive is not None and len(direttive) > 7 else []
+
+    def placed(side):
+        """The chip's other modules, interfaces and packages on one side of the top module, in the chip's order with
+        the directives between them (see direttive_da_verilog): a module or interface is a placeholder with its name,
+        a package is the chip's own text with a mark. A bench element with the same name, or a bench use of a
+        chip module or interface, stops the wrapper build and says which."""
+        xs = [e for e in elements if e[3] == side]
+        if not xs:
+            return []
+        p = ['// Placeholders with the names of the other modules, interfaces and packages of the chip, in the chip\'s '
+             f'order ({side} the top module): if the bench has one with the same name,',
+             '// or uses one of the chip\'s, the wrapper does not compile and says which']
+        for k, n, x, _s, head, tail in xs:
+            p += head
+            p.append('/* verilator lint_save */ /* verilator lint_off UNUSEDSIGNAL */ /* verilator lint_off UNUSEDPARAM */')
+            if k == 'package':
+                # the chip's package itself (text after `verilator -E`), with the mark: a bench that imports it sees
+                # the same names as with the chip (external reviewer of round 29, MEDIUM: an empty placeholder let a
+                # bench `K` win over the package's, chip K 01, wrapper K 09)
+                e = x.rindex('endpackage')
+                p.append(x[:e] + f"  localparam bit FNX_GUSCIO_FERMO_package_{_safe(n)}_also_defined_by_the_bench = 1'b0;\n"
+                         + x[e:])
+            else:
+                kw = 'interface' if k == 'interface' else 'module'
+                inner = inner_names(interni['modules'].get(n.lstrip('\\'), []))
+                copy = mirror['modules'].get(n.lstrip('\\'), ()) if mirror else ()
+                # the module's own timeunit/timeprecision: with them it has the chip module's time unit, which
+                # counts for the whole simulation when it is the first element (MISURATO with chip/eredita/: chip
+                # timeunit 1ns, placeholder without them 1s after a `timescale 1s/1fs file before)
+                own = [m.group('tempo').strip() for m in PEZZO_TEMPO.finditer(x) if m.group('tempo')]
+                p += [f'{kw} {_ident(n)} #(parameter FNX_GUSCIO_PLACEHOLDER = 1) ();', *[f'  {y}' for y in own],
+                      f"  wire FNX_GUSCIO_FERMO_{kw}_{_safe(n)}_also_defined_by_the_bench = 1'b0;",
+                      *[f'  {_marker(x)} {_vname(x)} ();' for x in inner],
+                      *_mirror_lines(copy, 0),
+                      '  if (FNX_GUSCIO_PLACEHOLDER != 2) begin : fnx_stop',
+                      f'    FNX_GUSCIO_FERMO_{kw}_{_safe(n)}_of_the_chip_used_outside_the_wrapper fnx_stop();',
+                      '  end',
+                      f'end{kw}']
+            p.append('/* verilator lint_restore */')
+            p += tail
+        return p
+    r = guardie + placed('before') + list(prima) + r
     # gli argomenti delle funzioni DPI si chiamano come le porte: il chandle si chiama fnx_g (i nomi fnx_ sono
     # vietati alle porte), così una porta `g` non si scontra (revisore esterno del giro 1)
-    r += [f'module {top} (', ',\n'.join(decl_porte), ');', *[f'  {x}' for x in dentro],
+    head = f'module {top} #(' + ', '.join(f'parameter {n} = {v}' for n, v, _r in params) + ') (' if params else \
+        f'module {top} ('
+    r += [head, ',\n'.join(decl_porte), ');', *[f'  {x}' for x in dentro],
           f'  import "DPI-C" function chandle fnxg_{top}_apri(input string fnx_file);',
           f'  import "DPI-C" function string fnxg_{top}_errore(input chandle fnx_g);',
           f'  import "DPI-C" function void fnxg_{top}_x_ferma(input chandle fnx_g);',
@@ -1461,7 +1764,23 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
               '`define FNX_STR_CHECK(x) `"x`"']
         r += [f'  {x}' if not x.startswith('`') else x for _n, lines in checks for x in lines]
         r += ['`undef FNX_STR_CHECK']
-    elements = direttive[7] if direttive is not None and len(direttive) > 7 else []
+    if params:
+        # a parameter of the chip changed by the bench (#(), defparam): the engine program is made with the default
+        # values, so the build stops and says which (see internals)
+        r.append('  // Parameters of the chip with their values: the engine program is made with these, a bench that '
+                 'changes one does not compile and says which')
+        for n, v, real in params:
+            r += [f'  if ({n} {"!=" if real else "!=="} {v}) begin : fnx_stop_param_{_safe(n)}',
+                  f'    FNX_GUSCIO_FERMO_parameter_{_safe(n)}_changed_by_the_bench fnx_stop();', '  end']
+    if inner_names(interni['top']):
+        r.append('  // An instance with the name of each signal, localparam and instance inside the chip: a bench bind or '
+                 'hierarchical read of one of them does not compile and says which (see internals)')
+        r += [f'  {_marker(x)} {_vname(x)} ();'
+              for x in inner_names(interni['top'])]
+    if mirror and mirror['top']:
+        r.append('  // The chip\'s instances, generate blocks and instance arrays with the same names, each instance a '
+                 'placeholder (see _mirror): a bench bind into a chip module makes the same instances')
+        r += _mirror_lines(mirror['top'], 0)
     if elements:
         # A bench module, interface or package with the name of one of the chip's own (a library cell, a helper):
         # Verilator keeps the first one it reads (MODDUP is only a warning, MISURATO), so with the chip the bench's or
@@ -1471,9 +1790,17 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         # q 50, wrapper q 41). The checks are hard errors also with -Wno-fatal and -Wno-PINNOTFOUND (MISURATO).
         r += ['  // Placeholders for the other modules, interfaces and packages of the chip (see after the module)',
               '  /* verilator lint_save */ /* verilator lint_off UNUSEDSIGNAL */']
-        for i, (k, n, _x) in enumerate(elements):
+        for i, (k, n, *_x) in enumerate(elements):
+            kw = 'interface' if k == 'interface' else 'module'
             if k == 'package':
                 r.append(f'  wire fnx_dup_{i} = {_ident(n)}::FNX_GUSCIO_FERMO_package_{_safe(n)}_also_defined_by_the_bench;')
+            elif n.lstrip('\\') in paths:
+                r.append(f'  wire fnx_dup_check_{i} = {paths[n.lstrip(chr(92))]}.FNX_GUSCIO_FERMO_{kw}_{_safe(n)}'
+                         f'_also_defined_by_the_bench;')
+            elif mirror:
+                # a module the chip does not use: a bench one with its name is used by the bench with the chip too
+                # (or it stops on the placeholder), so no check, and no instance a bench bind could go into
+                continue
             else:
                 r += [f'  {_ident(n)} #(.FNX_GUSCIO_PLACEHOLDER(2)) fnx_dup_{i} ();',
                       f'  wire fnx_dup_check_{i} = fnx_dup_{i}.FNX_GUSCIO_FERMO_{"interface" if k == "interface" else "module"}_{_safe(n)}_also_defined_by_the_bench;']
@@ -1521,27 +1848,14 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           '  end',
           f'  final fnxg_{top}_chiudi(fnx_g);',
           'endmodule']
-    if elements:
-        r += ['// Placeholders with the names of the other modules, interfaces and packages of the chip: if the bench has one '
-              'with the same name,', '// or uses one of the chip\'s, the wrapper does not compile and says which',
-              '/* verilator lint_save */ /* verilator lint_off UNUSEDSIGNAL */ /* verilator lint_off UNUSEDPARAM */']
-        for k, n, x in elements:
-            if k == 'package':
-                # the chip's package itself (text after `verilator -E`), with the mark: a bench that imports it sees
-                # the same names as with the chip (external reviewer of round 29, MEDIUM: an empty placeholder let a
-                # bench `K` win over the package's, chip K 01, wrapper K 09)
-                e = x.rindex('endpackage')
-                r += [x[:e] + f"  localparam bit FNX_GUSCIO_FERMO_package_{_safe(n)}_also_defined_by_the_bench = 1'b0;\n"
-                      + x[e:]]
-                continue
-            kw = 'interface' if k == 'interface' else 'module'
-            r += [f'{kw} {_ident(n)} #(parameter FNX_GUSCIO_PLACEHOLDER = 1) ();',
-                  f"  wire FNX_GUSCIO_FERMO_{kw}_{_safe(n)}_also_defined_by_the_bench = 1'b0;",
-                  '  if (FNX_GUSCIO_PLACEHOLDER != 2) begin : fnx_stop',
-                  f'    FNX_GUSCIO_FERMO_{kw}_{_safe(n)}_of_the_chip_used_outside_the_wrapper fnx_stop();',
-                  '  end',
-                  f'end{kw}']
-        r.append('/* verilator lint_restore */')
+    r += placed('after')
+    markers = list(dict.fromkeys([_marker(x) for x in inner_names(interni['top'])] +
+                                 [_marker(x) for e in elements if e[0] != 'package'
+                                  for x in inner_names(interni['modules'].get(e[1].lstrip('\\'), []))]))
+    if markers:
+        r += ['// Modules for the instances with the names of the chip\'s inner signals (see internals)',
+              '/* verilator lint_save */ /* verilator lint_off DECLFILENAME */',
+              *[f'module {x}; endmodule' for x in markers], '/* verilator lint_restore */']
     r += dopo
     return '\n'.join(r) + '\n'
 
@@ -1593,7 +1907,7 @@ def testo_cpp(top, ingressi, uscite, sha):
 
 
 def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rapporto=None, accetta=False, albero=(),
-           confronto=None, direttive=None, letti=(), stato=None):
+           confronto=None, direttive=None, letti=(), stato=None, interni=None):
     """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
     bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti), o None se non si sa (senza sorgente);
     rapporto: il rapporto del convertitore (controlla_rapporto), o None se il FNX-IR viene da un file (--fnx);
@@ -1638,7 +1952,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
     testo_g = testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
-                       esito_confronto, direttive, case_tenuti)
+                       esito_confronto, direttive, case_tenuti, interni)
     if stato is not None:
         testo_g = controlla_stato(stato, testo_g, top, _cartelle(stato))
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
@@ -1718,7 +2032,7 @@ def main():
             raise ErroreGuscio(f'convertitore o FNX-IR: {type(e).__name__}: {e}')
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
-        porte_v, bloccanti, albero = porte_da_verilog([unico], a.top) if a.verilog else ({}, None, [])
+        porte_v, bloccanti, albero, interni = porte_da_verilog([unico], a.top) if a.verilog else ({}, None, [], None)
         if not a.verilog:
             confronto = 'non fatto: senza --verilog non c\'è il chip da far girare in Verilator'
         elif a.senza_confronto:
@@ -1727,7 +2041,7 @@ def main():
             def confronto():
                 return CC.confronta([unico], a.top, f, None, a.cicli_confronto)
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti, rapporto,
-                     a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None)
+                     a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None, interni)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))

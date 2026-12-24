@@ -68,7 +68,7 @@ registri restano. Se D4 dice core di oggi, la prima parte è il suo compilatore 
 7. **Scelta.** Semi 1, 2, 3 (`--semi`). Per ogni FPGA si butta quello che non sta nei limiti (due parti, 4.096 parole di programma, memoria: W = 32.768 parole per core con memoria se N > 1, la regola di oggi se N = 1) e si tiene il VCPL più corto; a
    parità, l'ultimo `XSEND` più presto. Se nessun seme sta: errore con il motivo di ognuno, mai un programma fuori limite. I candidati restano su disco: nella seconda parte la scelta si fa sul periodo.
    Con lo scambio a fine Vcycle scegliere FPGA per FPGA è ottimo, perché il VCPL della macchina è il massimo delle FPGA.
-8. **Spostamento di alberi** (`sposta.py`) sulla FPGA più lenta, come oggi, con le regole nuove (memorie ferme, due parti). Si misura con e senza sul 64 core, poi si decide se tenerlo di serie.
+8. **Spostamento di alberi** (`sposta.py`) sulla FPGA più lenta, come oggi, con le regole nuove (memorie ferme, due parti). Si tiene solo se il Vcycle scende: a parità resta la divisione di prima (con una FPGA la fase 2 può tenere quella spostata, lunga uguale). Si misura con e senza sul 64 core, poi si decide se tenerlo di serie.
 9. **Documento e programma** (`documento.py`): ISA v2, F FPGA, `Rn`, `scambi`. Scritto con `fase3/modello/modello_rif.scrivi_file`, che rifiuta un documento malformato ma non guarda i tempi: per quelli c'è il
    controllo a parte (P5), che gira a **ogni** compilazione.
 
@@ -94,7 +94,7 @@ seconda parte restano candidati tutti e due e decide il periodo.
 Il **banco diviso** da solo non si misura: a k 331, N 4, nessun core delle 8 FPGA supera un limite (al più 645 e 234 registri, `o8-memorie/risultati/lr10sm/`), quindi con la divisione in un passo non cambia il VCPL. Resta da vedere con i
 due passi.
 
-**Dove girano le prove** (regola del 23/12): su questa macchina, 4 core e 16 GB, non su GitHub. La più lunga è P8, 4.081 s e 11,57 GB (MISURATO); P7 circa un quarto d'ora per ogni N, fra compilazione ed esecuzione; `prove.py` circa un quarto d'ora; `coverage_check.py` circa 3 ore (3 h 11 min MISURATE, con altre misure in corso), da rifare solo quando cambia il codice o una prova. Gli strumenti
+**Dove girano le prove** (regola del 23/12): su questa macchina, 4 core e 16 GB, non su GitHub. La più lunga è P8, 4.081 s e 11,57 GB (MISURATO); P7 circa un quarto d'ora per ogni N, fra compilazione ed esecuzione; `prove.py` circa un quarto d'ora; `coverage_check.py` circa 4 ore e mezza (3 h 11 min i cambiamenti, 1 h 35 min i motivi, MISURATE), da rifare solo quando cambia il codice o una prova. Gli strumenti
 (KaHyPar, il modello, i chip in FNX-IR) sono già qui e i chip grandi non sono nel repo: portarli altrove costerebbe più di quello che si guadagna. I pezzi indipendenti (FPGA, semi, circuiti) corrono già in parallelo. I risultati sono cicli,
 conteggi e passa / non passa: non dipendono dalla macchina. I tempi di compilazione sì, e valgono solo per questa.
 

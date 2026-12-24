@@ -1,0 +1,34 @@
+
+## Rocket: 24 partitions, rows of 64 bytes sent by each FPGA with one batch per pair {0: 65, 1: 59, 2: 67, 3: 134, 4: 66, 5: 61, 6: 101, 7: 74}
+120 schedules in 488 s, 13.3 s the slowest; fixes of the registers: 0; at most 241 registers of the network
+X 1700, row cost 0.0000, K 1: period 5303.0 -> 4679.0 (-11.8 %), own pace 5299.5 -> 4094.5, VCPL 3603 -> 3842, last XSEND 3589 -> 2965, batches 56, collection 1882 steps, queue 48, road B 5307 -> 4964 (FPGA 3, delivery 1090 steps)
+   all together: 4679.0 against 4677 of quota-scambio: +0.04 % -> PASSES
+   own pace: 4094.5 against 4114 of quota-scambio: -0.47 % -> PASSES
+X 1543, row cost 1.1716, K 1: period 5296.0 -> 4679.0 (-11.7 %), own pace 5185.4 -> 4039.4, VCPL 3603 -> 3842, last XSEND 3589 -> 2965, batches 56, collection 1882 steps, queue 48
+X 1543, row cost 1.1716, K 2: period 5155.4 -> 4546.6 (-11.8 %), own pace 5095.2 -> 3952.7, VCPL 3603 -> 3842, last XSEND 3589 -> 2965, batches 112, collection 1876 steps, queue 48
+X 1543, row cost 1.1716, K 3: period 5155.4 -> 4538.4 (-12.0 %), own pace 5095.2 -> 3949.2, VCPL 3603 -> 3842, last XSEND 3589 -> 2965, batches 161, collection 1882 steps, queue 48
+X 1543, row cost 1.1716, K 6: period 5155.4 -> 4538.4 (-12.0 %), own pace 5095.2 -> 3949.2, VCPL 3603 -> 3842, last XSEND 3589 -> 2965, batches 161, collection 1882 steps, queue 48
+X 2666, row cost 0.0000, K 1: period 6269.0 -> 5645.0 (-10.0 %), own pace 6265.5 -> 5050.0, VCPL 3603 -> 3882, last XSEND 3589 -> 2965, batches 56, collection 1882 steps, queue 46, road B 6273 -> 5649 (FPGA 3, delivery 1077 steps)
+   all together: 5645.0 against 5643 of quota-scambio: +0.04 % -> PASSES
+   own pace: 5050.0 against 5080 of quota-scambio: -0.59 % -> PASSES
+X 2431, row cost 1.7537, K 1: period 6262.0 -> 5645.0 (-9.9 %), own pace 6124.1 -> 4967.6, VCPL 3603 -> 3882, last XSEND 3589 -> 2965, batches 56, collection 1882 steps, queue 46
+X 2431, row cost 1.7537, K 2: period 6051.6 -> 5459.1 (-9.8 %), own pace 5989.0 -> 4846.6, VCPL 3603 -> 3882, last XSEND 3589 -> 2965, batches 112, collection 1876 steps, queue 46
+X 2431, row cost 1.7537, K 3: period 6051.6 -> 5434.6 (-10.2 %), own pace 5989.0 -> 4832.5, VCPL 3603 -> 3882, last XSEND 3589 -> 2965, batches 168, collection 1882 steps, queue 46
+X 2431, row cost 1.7537, K 6: period 6051.6 -> 5434.6 (-10.2 %), own pace 5989.0 -> 4832.5, VCPL 3603 -> 3882, last XSEND 3589 -> 2965, batches 168, collection 1882 steps, queue 46
+
+## lr10: 48 partitions, rows of 64 bytes sent by each FPGA with one batch per pair {0: 21, 1: 10, 2: 37, 3: 10, 4: 21, 5: 41, 6: 10, 7: 10}
+240 schedules in 1590 s, 20.5 s the slowest; fixes of the registers: 0; at most 202 registers of the network
+X 1378, row cost 0.0000, K 1: period 3909.0 -> 2571.0 (-34.2 %), own pace 3540.3 -> 2571.0, VCPL 2556 -> 2571, last XSEND 2517 -> 1168, batches 36, collection 501 steps, queue 60, road B 3913 -> 2770 (FPGA 5, delivery 291 steps)
+X 1329, row cost 1.1716, K 1: period 3871.7 -> 2571.0 (-33.6 %), own pace 3502.7 -> 2571.0, VCPL 2556 -> 2571, last XSEND 2517 -> 1168, batches 36, collection 502 steps, queue 60
+X 1329, row cost 1.1716, K 2: period 3862.3 -> 2571.0 (-33.4 %), own pace 3385.3 -> 2571.0, VCPL 2556 -> 2571, last XSEND 2517 -> 1168, batches 45, collection 502 steps, queue 60
+X 1329, row cost 1.1716, K 3: period 3862.3 -> 2571.0 (-33.4 %), own pace 3385.3 -> 2571.0, VCPL 2556 -> 2571, last XSEND 2517 -> 1168, batches 46, collection 502 steps, queue 60
+X 1329, row cost 1.1716, K 6: period 3862.3 -> 2571.0 (-33.4 %), own pace 3385.3 -> 2571.0, VCPL 2556 -> 2571, last XSEND 2517 -> 1168, batches 46, collection 502 steps, queue 60
+X 2288, row cost 0.0000, K 1: period 4819.0 -> 3242.0 (-32.7 %), own pace 4450.3 -> 3190.5, VCPL 2556 -> 2884, last XSEND 2517 -> 940, batches 36, collection 435 steps, queue 41, road B 4823 -> 3246 (FPGA 2, delivery 278 steps)
+X 2216, row cost 1.7537, K 1: period 4764.5 -> 3234.9 (-32.1 %), own pace 4395.3 -> 3159.7, VCPL 2556 -> 2884, last XSEND 2517 -> 940, batches 36, collection 435 steps, queue 41
+X 2216, row cost 1.7537, K 2: period 4750.5 -> 3184.0 (-33.0 %), own pace 4276.7 -> 3129.0, VCPL 2556 -> 2884, last XSEND 2517 -> 940, batches 55, collection 435 steps, queue 41
+X 2216, row cost 1.7537, K 3: period 4750.5 -> 3177.0 (-33.1 %), own pace 4276.5 -> 3126.0, VCPL 2556 -> 2878, last XSEND 2517 -> 940, batches 57, collection 435 steps, queue 41
+X 2216, row cost 1.7537, K 6: period 4750.5 -> 3175.0 (-33.2 %), own pace 4276.5 -> 3123.0, VCPL 2556 -> 2878, last XSEND 2517 -> 940, batches 58, collection 435 steps, queue 41
+
+smallest K within 1 % of the best, Rocket: 2
+
+smallest K within 1 % of the best, lr10: 2

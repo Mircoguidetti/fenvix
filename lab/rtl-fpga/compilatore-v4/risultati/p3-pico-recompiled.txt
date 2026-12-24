@@ -1,0 +1,14 @@
+# PicoRV32 compiled again with the check of round 7 (24/12/2026), against the programs run in P3 (p3-pico-f*-esegui.txt). sha256 of program (.bin) and document (.json).
+# python compila4.py pico.fnx --F F --toro 4x4 --processi 1 --uscita NAME
+F 1: VCPL 597 (per FPGA [597], semi [2]); 4 s, controllo del programma finito: 0 errori
+  bin  P3 797c06300f7b1eef011f94e40ea2499592f3118ddd6c4feccf40db306e71797f  now 797c06300f7b1eef011f94e40ea2499592f3118ddd6c4feccf40db306e71797f  same
+  json  P3 f84b1eb846cd0ca0369d97736a9b146ae7be39f19d976fedfdd4fa722a42f4bb  now f84b1eb846cd0ca0369d97736a9b146ae7be39f19d976fedfdd4fa722a42f4bb  same
+F 2: VCPL 616 (per FPGA [549, 616], semi [3, 2]); 5 s, controllo del programma finito: 0 errori
+  bin  P3 c3b74497d888d22d6e8bdb24402fdde835484b449b8c8694dd8ca83b2d25ed62  now c3b74497d888d22d6e8bdb24402fdde835484b449b8c8694dd8ca83b2d25ed62  same
+  json  P3 d017a9857d2e045b73ef47da44b271753fb9ea70fa531139d02263e1a7797b23  now d017a9857d2e045b73ef47da44b271753fb9ea70fa531139d02263e1a7797b23  same
+F 4: VCPL 586 (per FPGA [586, 506, 324, 547], semi [3, 1, 3, 3]); 7 s, controllo del programma finito: 0 errori
+  bin  P3 fb0e81c63de1e52eeb081cae6133b1bc71352fc5aa4837c2103286363a2e5913  now fb0e81c63de1e52eeb081cae6133b1bc71352fc5aa4837c2103286363a2e5913  same
+  json  P3 d3eae2ed5789b279b3c31ca81c4c814c8a367c6af4f1faafdebb9481998d9a28  now d3eae2ed5789b279b3c31ca81c4c814c8a367c6af4f1faafdebb9481998d9a28  same
+F 8: VCPL 666 (per FPGA [666, 455, 430, 431, 437, 520, 313, 344], semi [3, 3, 1, 2, 3, 3, 1, 3]); 8 s, controllo del programma finito: 0 errori
+  bin  P3 0de8a939b7eee46988d6411bc5724c79579c996e2cdb790347ad23b704d8479a  now 0de8a939b7eee46988d6411bc5724c79579c996e2cdb790347ad23b704d8479a  same
+  json  P3 3f0ed651df0d2483a53d88b8834242957b4a061040aa91b889726e1c3b3dc8d7  now 3f0ed651df0d2483a53d88b8834242957b4a061040aa91b889726e1c3b3dc8d7  same

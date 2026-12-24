@@ -107,6 +107,13 @@
 #    chip/clock_glitch.v (two rising edges in one time step): the wrapper must stop while running.
 #    chip/guard_bench_value/ (found by fuzz_env.py): after a bench file that defines the header's guard with its own
 #    value the chip keeps that value and the wrapper must not build.
+#    Round 30: chip/package_timescale/ (a package with its own `timescale and a task with a delay),
+#    chip/end_label_directive.v and chip/comment_directive.v (a directive after `endmodule : name` or after a
+#    comment), chip/hierarchy.v with a bind with no connection into its sub-modules (same %m paths), chip/bind_sub.v
+#    with a bind with no connection, chip/generate_else_if.v (generate if / else if), chip/top_parameter.v with the same parameter value: chip and wrapper must give
+#    the same lines. chip/bind_inner.v and chip/bind_sub.v with a bind connected to an inner name,
+#    chip/hierarchy.v with a hierarchical read and chip/top_parameter.v with another value (-Wno-PINNOTFOUND): the
+#    wrapper must not build.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -351,7 +358,11 @@ for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec 
          "end_label md $QUI/chip/end_label.v" "escaped_sub md $QUI/chip/escaped_sub.v" \
          "body_empty_last_line bs2 $QUI/chip/body_empty_last_line.v" "package_import pk $QUI/chip/package_import.sv" \
          "chip_package tipi $QUI/chip/tipi.v" "clock_glitch ac2 $QUI/chip/clock_glitch.v" \
-         "guard_bench_value gb $QUI/chip/guard_bench_value/gb.v -I $QUI/chip/guard_bench_value"; do
+         "guard_bench_value gb $QUI/chip/guard_bench_value/gb.v -I $QUI/chip/guard_bench_value" \
+         "package_timescale wt $QUI/chip/package_timescale/pkg.sv $QUI/chip/package_timescale/top.sv" \
+         "end_label_directive ud5 $QUI/chip/end_label_directive.v" "comment_directive ud5 $QUI/chip/comment_directive.v" \
+         "bind_inner bd $QUI/chip/bind_inner.v" "bind_sub bs $QUI/chip/bind_sub.v" "hierarchy h $QUI/chip/hierarchy.v" \
+         "top_parameter pm $QUI/chip/top_parameter.v" "generate_else_if ei $QUI/chip/generate_else_if.v"; do
   # shellcheck disable=SC2086
   set -- $x; n=$1 t=$2; shift 2
   # shellcheck disable=SC2068
@@ -479,6 +490,18 @@ coppia chip_package tipi "" "$QUI/chip/tipi.v" tb_chip_package
 coppia clock_glitch ac2 "" "$QUI/chip/clock_glitch.v" tb_clock_glitch
 coppia guard_bench_value gb "-I$QUI/chip/guard_bench_value" "$QUI/chip/guard_bench_value/gb.v" tb_guard_bench_value
 coppia guard_bench_value_before gb "-I$QUI/chip/guard_bench_value" "$QUI/chip/guard_bench_value/gb.v" tb_guard_bench_value "$QUI/banco/before_guard_bench_value.sv" gen-guard_bench_value
+# round 30
+coppia package_timescale wt "" "$QUI/chip/package_timescale/pkg.sv $QUI/chip/package_timescale/top.sv" tb_package_timescale
+coppia end_label_directive ud5 "" "$QUI/chip/end_label_directive.v" tb_end_label_directive
+coppia comment_directive ud5 "" "$QUI/chip/comment_directive.v" tb_end_label_directive
+coppia bind_inner bd "" "$QUI/chip/bind_inner.v" tb_bind_inner
+coppia bind_sub bs "" "$QUI/chip/bind_sub.v" tb_bind_sub
+coppia bind_sub_nc bs "" "$QUI/chip/bind_sub.v" tb_bind_sub_nc "" gen-bind_sub
+coppia hierarchy h "" "$QUI/chip/hierarchy.v" tb_hierarchy_bind
+coppia hierarchy_read h "" "$QUI/chip/hierarchy.v" tb_hierarchy_read "" gen-hierarchy
+coppia top_parameter pm "-Wno-PINNOTFOUND" "$QUI/chip/top_parameter.v" tb_top_parameter
+coppia top_parameter_same pm "" "$QUI/chip/top_parameter.v" tb_top_parameter_same "" gen-top_parameter
+coppia generate_else_if ei "" "$QUI/chip/generate_else_if.v" tb_generate_else_if
 coppia verilator_macro_def cv "+define+SV_COV_OK=2" "$QUI/chip/verilator_macro.v" tb_verilator_macro "" gen-verilator_macro
 (cd "$CL" && $VL -Mdir "$LAV/obj-cartella_lavoro-rtl" rtl/top.v "$QUI/banco/tb_cartella_lavoro.sv" \
   > "$LAV/costruisci-cartella_lavoro-rtl.log" 2>&1 && "$LAV/obj-cartella_lavoro-rtl/Vtb" > "$LAV/corsa-cartella_lavoro-rtl.log" 2>&1)
@@ -535,7 +558,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before; do
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before package_timescale end_label_directive comment_directive bind_inner bind_sub bind_sub_nc hierarchy hierarchy_read top_parameter top_parameter_same generate_else_if; do
     echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-gus.log") $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z0-9_]*' "$LAV/costruisci-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
@@ -730,6 +753,24 @@ uguali package_import_full 'tb_pk2: q 41 expected 41'
 uguali chip_package 'tb_tipi_pk: qa 05'
 uguali guard_bench_value 'tb_gb: GB_VH=\[ \] q 41'
 stopped guard_bench_value_before 'tb_gb: GB_VH=\[A\] q 41' 'FNX_GUSCIO_FERMO_[a-z_]*GB_VH'
+# round 30
+uguali package_timescale 'tb_wt: q 41 at 3030000'
+uguali end_label_directive 'tb_ud5: q 41 y 1'
+uguali comment_directive 'tb_ud5: q 41 y 1'
+uguali bind_sub_nc 'mon3 tb.dut.u_inc.u_mon'
+uguali bind_sub_nc 'tb_bs: q 5'
+for x in 'mon tb.dut.u_m.g\[1\].u_g.u_mon' 'mon tb.dut.u_m.u_mon2' 'mon tb.dut.genblk2.u_un.u_mon' \
+         'mon tb.dut.u_arr\[0\].u_mon' 'tb_h: q'; do uguali hierarchy "$x"; done
+# the same lines in the same order (the bound instances' initial blocks)
+cmp -s <(grep -v '^-\|^guscio' "$LAV/corsa-hierarchy-rtl.log") <(grep -v '^-\|^guscio' "$LAV/corsa-hierarchy-gus.log") \
+  || { echo "hierarchy: the chip and the wrapper print different lines"; esito=1; }
+uguali top_parameter_same 'tb_pm0: q 12 STEP 1'
+uguali generate_else_if 'mon tb.dut.genblk1.u_b.u_mon'
+uguali generate_else_if 'mon tb.dut.nb.u_n.u_mon'
+stopped bind_inner 'tb_bd: q 4' "Found definition of 'cnt' as a CELL"
+stopped bind_sub 'tb_bs: q 5' "Found definition of 'seen' as a CELL"
+stopped hierarchy_read 'tb_h3: q 5 t 5' "Found definition of 'dut.u_m.t' as a CELL"
+stopped top_parameter 'tb_pm: q 24' FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench
 # the wrapper builds and stops while running, with its message
 [ "$rc_clock_glitch_rtl" -eq 0 ] && grep -q 'tb_ac2: end q 02' "$LAV/corsa-clock_glitch-rtl.log" && [ "$rc_clock_glitch_gus" -ne 0 ] \
   && grep -q 'two rising edges of clk in the same time step' "$LAV/corsa-clock_glitch-gus.log" \
