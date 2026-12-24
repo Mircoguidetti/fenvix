@@ -24,4 +24,11 @@ sure_split | 90% | {'found': 300}
 sure_split | 92% | {'found': 300}
 sure_split | 94% | {'found': 300}
 sure_split | 97% | {'found': 295, 'not found': 5}
+`full_cores`, 8 FPGAs | memory cores in each | of which free | cases that have room
+full_cores | 24 | 0 | {'found': 272, 'not found': 28}
+full_cores | 24 | 1 | {'found': 300}
+full_cores | 24 | 2 | {'found': 300}
+full_cores | 81 | 0 | {'not found': 58, 'found': 42}
+full_cores | 81 | 1 | {'found': 96, 'not found': 4}
+full_cores | 81 | 2 | {'found': 100}
 instructions of the fullest core against the best arrangement: 5992 cases, 0 over 1.11, the worst 1.10; none found 0, no arrangement 8, wrong 0

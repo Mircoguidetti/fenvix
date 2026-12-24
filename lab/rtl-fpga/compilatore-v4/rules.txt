@@ -47,7 +47,7 @@
 [faults] all FPGAs legalized in a single process; more processes at once than requested; --processi 0 accepted
 > Un file per FPGA, poi si lavora una FPGA per processo (memoria).
 
-[faults] memories not moved between FPGAs; memories not moved between FPGAs, on the command line; memories moved without those that they write; memories moved without what reads them
+[faults] is there room: the biggest memory counted once; memories not moved between FPGAs; memories not moved between FPGAs, on the command line; memories moved without those that they write; memories moved without what reads them
 > Se in una FPGA le memorie non ci stanno, prima di rifiutare si rifà la divisione fra le FPGA, un gruppo alla volta: le memorie che devono restare insieme, con quello che le legge e quello che scrivono.
 
 [faults] memories moved between FPGAs: those of more than 16,384 words not first; memories moved between FPGAs: the biggest memory first, not the biggest group
@@ -61,6 +61,9 @@
 
 [faults] memories moved between FPGAs: only the searches with the wide ones first; memories moved between FPGAs: only the searches in order of words; memories moved between FPGAs: the fourth search spreads the wide ones
 > Se ancora non si trova si rifanno le due ricerche mettendo in ordine solo per parole in tutto, e la seconda mette ogni gruppo dove ci sono più parole.
+
+[faults] memories tied to those of the cycle before; memories tied by a read that nobody uses; memories tied to those of the cycle before, through another read; the second partition cannot be given back
+> Se nessuna ricerca trova posto si rifà tutto senza anticipare le letture che, spostate di un ciclo, legherebbero una memoria ad altre che il chip non legge insieme a lei.
 
 [faults] memories moved between FPGAs: the operations do not count; memories moved between FPGAs: only the operations of the memories count; memories moved between FPGAs: the first ceiling is the average; memories moved between FPGAs: the ceiling grows three times at once; memories moved between FPGAs: the operations kept level only in the first search
 > Le operazioni si tengono in parti uguali: un tetto per ogni FPGA, da 1,1 volte la media in su (o da quello che serve comunque), il 10 % alla volta, finché una divisione si trova.
@@ -113,7 +116,7 @@
 [faults] is there an arrangement: only the fullest core first; is there an arrangement: only the emptiest core first; is there an arrangement: not one core at a time; is there an arrangement: a core is filled with the first try; is there an arrangement: more tries for each core; second arrangement: one way only; memories in an FPGA: one way only
 > Si cerca in tre modi, perché ognuno manca posti che gli altri trovano: ogni memoria nel core più pieno dove entra; nel più vuoto; un core alla volta, riempito il più possibile (300 prove per core).
 
-[faults] is there an arrangement: the emptiest core first; second arrangement: ten times the steps; second arrangement: it gives up without saying so
+[faults] is there an arrangement: the emptiest core first; second arrangement: ten times the steps; second arrangement: 1,000 changed choices; second arrangement: fewer choices with the emptiest core first; second arrangement: it gives up without saying so
 > Per mancanza di posto si rifiuta se non esiste nessuna sistemazione, o se nessuno dei tre la trova (i primi due cambiano al più 100.000 scelte ciascuno), e allora l'errore lo dice.
 
 [faults] second arrangement: the instructions do not count; second arrangement: the first ceiling is the average; second arrangement: only the first ceiling; second arrangement: the ceiling grows three times at once; second arrangement: other instructions in the core do not count; second arrangement: the fullest core first

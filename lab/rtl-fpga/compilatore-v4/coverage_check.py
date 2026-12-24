@@ -683,6 +683,8 @@ class Mutant(ast.NodeTransformer):
         if ast.unparse(n.left) == 'time.time()':              # how long it took
             return n
         self.generic_visit(n)
+        if isinstance(n.op, ast.Mult) and isinstance(n.right, ast.BinOp) and isinstance(n.right.op, (ast.Add, ast.Sub)) and self.hit(n, 'parenthesis moved'):
+            return ast.copy_location(ast.BinOp(ast.BinOp(n.left, ast.Mult(), n.right.left), n.right.op, n.right.right), n)
         for a, b in ((ast.Add, ast.Sub), (ast.Sub, ast.Add)):
             if isinstance(n.op, a) and not isinstance(n.left, (ast.Constant, ast.JoinedStr)):
                 if self.hit(n, f'{a.__name__} -> {b.__name__}'):
@@ -877,7 +879,7 @@ def _tests(module):
         yield 'command line', once(P.riga_di_comando)
         return
     if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
-        for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
+        for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('own memories', P.own_memories), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
             yield name, once(f)
     for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document),  ('moves', P.moves),
                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):

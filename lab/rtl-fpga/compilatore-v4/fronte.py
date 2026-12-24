@@ -64,6 +64,7 @@ def divisione_da_file(nome, F):
         if x['impronta'] != DF.impronta(g):
             raise ErroreFronte(f'{nome}: divisione fatta su un altro FNX-IR (impronta diversa)')
         return DF.dividi_fpga(g, F, fissa={(t, i): b for t, i, b in x['blocco_pozzo']})
+    divisione.impronta = x['impronta']
     return divisione
 
 
@@ -127,6 +128,36 @@ def memory_groups(g, d):
         free[d.blocco_pozzo[a]] -= mine
         groups.append((sorted(w, reverse=True), [key for key, _v in together[a]], len(mine), d.blocco_pozzo[a]))
     return groups, [len(x) for x in free]
+
+
+def separate_reads(f):
+    """the reads to anticipate so that no memory is tied to one that the chip does not read with it. An anticipated read has the operations of the cycle before
+    in its cone: when a read that cannot be anticipated is among them, its memory would stay with that of the other read. The same for a read that nobody uses."""
+    used, stack = set(), [x['next'] for x in f.regs.values()] + [v for x in f.mems.values() for w in x['scritture'] for v in w] + [v for _n, v in f.uscite]
+    while stack:
+        x = stack.pop()
+        if x in f.nodi and x not in used:
+            used.add(x)
+            stack += f.nodi[x][2]
+    good, users = used & set(ANT.anticipabili(f)), collections.defaultdict(set)       # read -> those that have it in their cone, now or in the cycle before
+    for i in good:
+        seen, stack = set(), [(f.nodi[i][2][1], False)]
+        while stack:
+            x, before = stack.pop()
+            if (x, before) not in seen:
+                seen.add((x, before))
+                if x in f.regs:
+                    stack += [] if before else [(f.regs[x]['next'], True)]
+                elif x in f.nodi and f.nodi[x][0] == 'memr':
+                    users[x].add(i)
+                elif x in f.nodi:
+                    stack += [(y, before) for y in f.nodi[x][2]]
+    stack = [x for x in users if x not in good]
+    while stack:
+        lost = users[stack.pop()] & good
+        good -= lost
+        stack += lost
+    return good
 
 
 def spread_memories(g, d, fits):
@@ -207,19 +238,27 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
     if nomi_x:
         raise ErroreFronte(f'ingressi del chip con il prefisso {CF.COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
     g, letture = ANT.anticipa(f)
+    if getattr(divisione, 'impronta', None) not in (None, DF.impronta(g)):                    # saved from the second partition below
+        g, letture = ANT.anticipa(f, solo=separate_reads(f))
     d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
     if not divisione:
         there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
         if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
             detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
             other = spread_memories(g, d, fits)
+            few = separate_reads(f)
+            if not other and len(few) < len(letture):
+                h, some = ANT.anticipa(f, solo=few)
+                other = spread_memories(h, DF.dividi_fpga(h, F, alfa=alfa), fits)
+                if other:
+                    g, letture = h, some
             if other:
                 d = DF.dividi_fpga(g, F, fissa=other)
             detto('memories moved to FPGAs with more room' if other else f'no partition found, and at most {SPLIT_STEPS} choices were changed in each search: '
                   'more cores with memory, or --divisione')
     if d.F != F or d.impronta != DF.impronta(g):
         raise ErroreFronte('la divisione data non è di questo FNX-IR o ha un altro numero di FPGA')
-    r.divisione = d                                                        # quella da salvare: sul FNX-IR con tutte le letture anticipate
+    r.divisione = d                                                        # the one to save: on the FNX-IR with the anticipated reads of `letture`
     nome_d = {n: i for i, n in letture.items()}
     id_d = {x['nome']: i for i, x in g.regs.items()}
     tagliate = [nome_d[n] for n in nome_d if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]

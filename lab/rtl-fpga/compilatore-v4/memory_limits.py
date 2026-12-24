@@ -5,7 +5,7 @@ usage: python memory_limits.py [--processes 4]
    compile with 3 seeds, and how many of the others with 6 more.
 2. one core with memory and 400 of them, which share 32 registers: refused with the other cores almost empty.
 3. groups of memories cut from the memory cores of 2-8 FPGAs, so that they have room: how often the compiler finds a split. `sure_split`: each core in its own way;
-   `same_mix`: the same mix of sizes in every core, the hardest.
+   `same_mix`: the same mix of sizes in every core; `full_cores`: banks of memories of more than half a core, that count as cores and not as words.
 4. how level `dividi4._level` keeps the instructions of the memories, against the best arrangement of small cases.
 """
 import argparse
@@ -61,6 +61,11 @@ def splits(a):
     return (shape.__name__, fill), collections.Counter(P.split_found(shape(s, fill)) for s in seeds)
 
 
+def cores(a):
+    M, spare, seeds = a
+    return (M, spare), collections.Counter(P.split_found(P.full_cores(s, spare, M)) for s in seeds)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--processes', type=int, default=4)
@@ -80,6 +85,12 @@ def main():
     print('shape | words in the cores with memory of all the FPGAs | 300 cases that have room')
     for (shape, fill), c in sorted(table.items()):
         print(f'{shape} | {fill:.0%} | {dict(c)}')
+    table = collections.defaultdict(collections.Counter)
+    for _a, (row, c) in P.PR.in_processi(cores, [(M, spare, range(s, s + 10)) for M, last in ((24, 3300), (81, 3100)) for spare in (0, 1, 2) for s in range(3000, last, 10)], x.processes):
+        table[row] += c
+    print('`full_cores`, 8 FPGAs | memory cores in each | of which free | cases that have room')
+    for (M, spare), c in sorted(table.items()):
+        print(f'full_cores | {M} | {spare} | {dict(c)}')
     found = [y for _a, some in P.PR.in_processi(level, [range(s, s + 250) for s in range(1000, 7000, 250)], x.processes) for y in some]
     ratio = [y for y in found if y]
     print(f'instructions of the fullest core against the best arrangement: {len(ratio)} cases, {sum(y > 1.11 for y in ratio)} over 1.11, the worst {max(ratio):.2f}; '
