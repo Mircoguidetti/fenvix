@@ -51,13 +51,13 @@ Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 | 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | @@PEERS@@ |
 | 2. Corsa registrata e ripetuta: 10 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
 | 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
-| 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 12 casi su 12, con i controlli di memoria del compilatore (ASan, UBSan) |
-| 3. La stessa su pagine grandi vere (GitHub Actions, corsa 51592980797) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
+| 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
+| 3. La stessa su pagine grandi vere (GitHub Actions, corsa @@RUN@@) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
 | 4. Guasti: CRC sbagliato, sessione vecchia, credito perso, finta lenta, spegnimento a metà, più altri 6 | tutti visti; la finta lenta rallenta e basta |
-| 4. Un core vero, cambiato apposta perché ignori i crediti | visto 2 volte su 2; quello giusto non viene fermato |
-| 5. Comandi AWS e freni | 21 prove, 0 fallite |
+| 4. Il circuito vero rotto apposta, un difetto alla volta: i 207 delle liste già fatte per il core e per lo scambio, con 4 programmi. Ognuno si prova con la ripetizione; se passa, si rifà la stessa corsa con tutte le FPGA simulate | @@BROKEN@@ |
+| 5. Comandi AWS e freni | 25 prove, 0 fallite |
 | 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
-| 6. Un difetto alla volta nel nostro codice | 87 difetti, 87 visti |
+| 6. Un difetto alla volta nel nostro codice | 101 difetti, 101 visti |
 
 **Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
 
@@ -77,6 +77,11 @@ La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file
 - Le finte sono più veloci di FPGA vere. La prova dice se la FPGA vera manda i valori giusti e rispetta crediti, campanelli e testate; non dice quanto è veloce lo scambio con 8 FPGA.
 - `launch.sh` e `collect.sh` riconoscono una macchina dalle nostre etichette. Se la risposta di AWS si perde e la macchina tarda a comparire negli elenchi, `launch.sh` lo dice e chiede di rilanciare `collect.sh`, che le rimette l'allarme. Intanto valgono i freni interni.
 - Un bit sbagliato in un valore che il programma non usa non si vede a metà corsa. Nei valori mandati dalla FPGA vera si vede sempre.
+- Una corsa vera deve fare almeno 18 giri. Nei primi 18 un partecipante trattiene i crediti, un altro manda tardi, in metà dei giri i primi lotti arrivano prima della partenza e in 9 giri una finta manda un messaggio sbagliato (CRC, sessione o posizione) che poi corregge. È così che si vede una FPGA che non aspetta o non controlla. Per questo il registro 22 della FPGA vera (le riletture) non è 0 dopo quei giri.
+- Quello che si vede dipende dal programma registrato: conviene ripeterne almeno due, uno lungo e uno che si ferma da solo. Se la FPGA vera riceve lotti solo dall'host, i messaggi sbagliati non ci sono: li mandano le finte.
+- @@HOLES@@
+- I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, i file più grandi restano fuori finché il resto ci sta, e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice.
+- I campi a 0 della testata si controllano nei messaggi per le finte, non in quelli per l'host.
 - Se si cambia core (strada B) si rifà la registrazione.
 - Il programma che `launch.sh` deve lanciare per le 20 ore (carica i core, chiama `replay_many`) non c'è: dipende dal caricatore, che è un altro lavoro.
 
@@ -91,8 +96,17 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | 1, piano | `plan-eng-review`: 0 / 0 / 6 / 6, pulito | 0 / 0 / 4 / 5, pulito | corretti tutti |
 | 2, codice | `review` completa con tutti gli specialisti: 0 / 2 / 4 / 3, **non pulito** | 1 / 1 / 5 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova |
 | 3, codice | `review` completa: 0 / 0 / 4 / 4, pulito | 0 / 3 / 1 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova |
-@@ROUND4@@
+| 4, codice | `review` completa: 0 / 0 / 1 / 4, pulito | 0 / 1 / 0 / 2, **non pulito** | corretti tutti, ognuno con una prova nuova |
+| 5, codice | `review` completa: 0 / 0 / 0 / 2, pulito | 0 / 1 / 1 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **cambiato metodo** |
+| 6, codice | `review` completa: 0 / 0 / 1 / 2, pulito | 0 / 1 / 3 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **prova automatica allargata** |
+@@ROUND7@@
 
 **Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
 
 **I tre alti del giro 3:** `collect.sh` poteva dire "non ancora finita" di una corsa finita, se AWS perdeva una risposta (adesso dice che non lo sa e chiede di rilanciare); la ripetizione non vedeva una FPGA vera che manda senza aspettare i crediti (adesso la ferma); una prova dei freni trovava un processo lasciato da un'altra prova e falliva sul codice buono.
+
+**L'alto del giro 4:** il controllo sui crediti del giro 3 funzionava solo se qualcuno era lento. Con le finte veloci una FPGA che ignora i crediti faceva 100 giri giusti su 100. Adesso `replay_many` trattiene i crediti da solo.
+
+**L'alto del giro 5 e il cambio di metodo:** la ripetizione dava per buona una FPGA che non aspetta i lotti degli altri. È lo stesso tipo di difetto dei giri 3 e 4: con le finte veloci chi non aspetta non si nota. Invece di correggere un caso alla volta, è nata una prova automatica: il circuito vero rotto in 14 modi scelti da noi.
+
+**L'alto del giro 6:** la ripetizione dava per buona una FPGA che usa un lotto arrivato in anticipo, perché le finte non mandavano mai in anticipo. I 14 modi scelti da noi non bastavano. Adesso la prova usa le 207 rotture delle liste che il progetto aveva già, e il confronto lo fa la macchina intera: se una rottura fa sbagliare la macchina intera e la ripetizione non la vede, la prova fallisce.

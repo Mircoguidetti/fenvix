@@ -92,10 +92,11 @@ static void load_recording(int n) {
 static struct toy {
   struct peers board;
   int real, running, in_flight[200];
-  uint16_t run;
+  uint16_t run, loaded;                        /* the run under way; the one it has been loaded for: its lots may come before the start */
   uint32_t k, sent, early[200][VCYCLES];       /* Vcycle under way; the lots of k up to this one have gone; arrivals */
   int owed[200], steps;                        /* credits are given back once every 7 steps: a sender with too many copies in flight is seen */
   enum { GOOD, WRONG_RUN, ONE_MORE_LOT, LOST_CREDIT, WRONG_BELL, NO_CREDITS, BROKEN_MESSAGE, ODD_HEADER } wrong;         /* what a broken FPGA would do */
+  uint32_t came_ahead;                         /* lots of k from a fake that had not had all those of k - 1 */
   int ahead;                                   /* it does not wait for the others: only the credits hold it back */
   uint64_t us;
 } toy;
@@ -128,13 +129,16 @@ static void toy_step(void) {
       int i = toy_lot(1, p, l.lot);
       CHECK(i >= 0 && l.k < VCYCLES);
       if (i < 0 || l.k >= VCYCLES) return;
-      if (l.run == toy.run) {
+      if (l.run == toy.loaded) {
         for (int e = 0; e < rec.lot[i].entries; e++) {
           uint16_t v;
           memcpy(&v, l.d + 2 * e, 2);
           if (v != value((uint32_t)i, l.k, (uint32_t)e)) { toy.running = 0; return; }                  /* a wrong value: this machine goes no further */
         }
         toy.early[i][l.k]++;
+        int before = 0;                        /* it has not yet had every lot of this one of k - 1 */
+        for (uint32_t j = 0; j < rec.h.lots; j++) before |= rec.lot[j].from == toy.real && rec.lot[j].to == p && l.k > toy.k + (j < toy.sent);
+        toy.came_ahead += before != 0;
       }
       CHECK(++toy.owed[i] <= COPIES);
     }
@@ -162,7 +166,7 @@ static void toy_step(void) {
   }
   peers_flush(&toy.board, toy.real);
 }
-static int toy_load(void *c, uint16_t run) { (void)c; (void)run; toy.k = toy.sent = 0; memset(toy.early, 0, sizeof toy.early); return 0; }
+static int toy_load(void *c, uint16_t run) { (void)c; toy.loaded = run; toy.running = 0; toy.k = toy.sent = 0; memset(toy.early, 0, sizeof toy.early); return 0; }
 static int toy_start(void *c, uint16_t run) { (void)c; toy.run = run; toy.running = 1; return 0; }
 static int toy_check(void *c) {
   (void)c;
@@ -321,6 +325,7 @@ static void halfway(void) {                    /* turned off in the middle of a 
   end();
   recording_free(&rec);
 }
+static int refuse_run(void *c, uint16_t r) { (void)c; (void)r; return -1; }
 static void faults(void) {
   static const int kind[] = {PEERS_BAD_CRC, PEERS_OLD_SESSION, PEERS_BELL_FIRST};
   fake_new(1, dir);
@@ -330,10 +335,15 @@ static void faults(void) {
     CHECK(replay_many(&rep, &board, 2, 1, 100000) == 2);
     m.peers.fpga[2].fault = (struct peer_fault){kind[i], 0, repaired ? 50 : 0};
     CHECK(replay_many(&rep, &board, 2, 3, 100000) == (repaired ? 2u : 0u));
-    CHECK(m.peers.fpga[2].faults == 1 && toy.board.fpga[0].reg[22] > 0);        /* it reread */
+    CHECK(m.peers.fpga[2].faults >= 1 && toy.board.fpga[0].reg[22] > 0);        /* it reread */
     if (!repaired) CHECK(strstr(rep.error, "nothing moves"));
     end();
   }
+  begin(3, 0);                                 /* the first rounds have nine wrong messages of their own, and no other round has any */
+  CHECK(replay_many(&rep, &board, 70, 1, 100000) == 70);
+  CHECK(m.peers.fpga[1].faults + m.peers.fpga[2].faults == 9 && toy.board.fpga[0].reg[22] >= 9);
+  CHECK(toy.came_ahead > 0);
+  end();
   begin(3, 0);
   m.peers.fpga[1].fault = (struct peer_fault){PEERS_LOST_CREDIT, 0, 0};
   CHECK(replay_many(&rep, &board, 2, 1, 100000) < 2 && rep.error[0]);
@@ -354,14 +364,19 @@ static void faults(void) {
     toy_exchange();
     if (toy.wrong == WRONG_BELL) toy.board.fpga[0].way[1].head += 9;           /* it says it has read lines that nobody has written */
     CHECK(replay_many(&rep, &board, 1, 1, 100000) == 0 && strstr(rep.error, broken[i].words));
+    CHECK(broken[i].kind != BROKEN_MESSAGE || replay_rereads(&rep) > 10);
+    struct replay_board no = board;            /* what went wrong now is said, not what went wrong before */
+    no.load = refuse_run;
+    CHECK(replay_many(&rep, &no, 1, 1, 100000) == 0 && strstr(rep.error, "load: see the board"));
     repair();
     end();
   }
-  for (int respects = 1; respects >= 0; respects--) for (int slow = 0; slow < 9; slow += 1 + 6 * (slow == 1)) {        /* slow: 0, 1 (fakes), 8 (the host) */
-    begin(3, 2);                               /* an FPGA that only the credits hold back, and somebody slow to give them back */
-    toy.ahead = 1;
+  for (int respects = 1; respects >= 0; respects--) for (int ahead = 0; ahead < 2; ahead++) for (int slow = 0; slow < 9; slow++) {      /* slow: 0, 1 (fakes), 8 (the host); 2: nobody */
+    if (slow > 2 && slow < 8) continue;
+    begin(3, 2);                               /* an FPGA that waits for the others, or that only the credits hold back */
+    toy.ahead = ahead;
     toy.wrong = respects ? GOOD : NO_CREDITS;
-    rep.slow[slow] = 60;
+    rep.slow[slow] = slow == 2 ? 0 : 60;
     uint32_t n = replay_many(&rep, &board, 5, 1, 100000);
     CHECK(respects ? n == 5 : n == 0 && strstr(rep.error, "copies without a credit"));
     repair();
@@ -379,7 +394,6 @@ static void faults(void) {
   }
   recording_free(&rec);
 }
-static int refuse_run(void *c, uint16_t r) { (void)c; (void)r; return -1; }
 static int refuse(void *c) { (void)c; return -1; }
 static void what_the_board_says(void) {        /* a board that cannot load, start or that is not right at the end */
   static const char *step[] = {"load", "start", "check"};
@@ -447,6 +461,35 @@ static void broken_recordings(void) {          /* cut short, or with random byte
   CHECK(refused_n >= 300 && taken > 0);
   CHECK(mx_close(&m) == 0);
 }
+static void small_full_ring(void) {            /* many small lots to one fake, whose own way back is full: credits leave a few at a time, and it is no fault */
+  enum { OUT = 40, IN = 2 };
+  static struct rec_lot lot[OUT + IN];
+  static struct rec_message message[(OUT + IN) * VCYCLES];
+  static uint16_t word[VCYCLES * 32 * (OUT + IN * 255)];
+  struct recording r = {.h = {RECORDING_MAGIC, RECORDING_VERSION, 2, COPIES, OUT + IN, VCYCLES, 0, 0, 0, 0}, .lot = lot, .message = message, .word = word};
+  char path[500];
+  fake_new(1, dir);
+  for (int i = 0; i < OUT + IN; i++) lot[i] = i < OUT ? (struct rec_lot){0, 0, 1, 500 + i, 700 + i, 32} : (struct rec_lot){0, 1, 0, 100 + i, 200 + i, 255 * 32};
+  for (uint32_t k = 0; k < VCYCLES; k++) for (uint32_t i = 0; i < OUT + IN; i++) {
+    message[r.h.messages++] = (struct rec_message){i, k, r.h.words};
+    for (int e = 0; e < lot[i].entries; e++) word[r.h.words++] = value(i, k, (uint32_t)e);
+  }
+  snprintf(path, sizeof path, "%s/full.fnxr", dir);
+  CHECK(recording_save(&r, path) == 0 && recording_load(&rec, path, why, sizeof why) == 0);
+  for (int respects = 1; respects >= 0; respects--) {
+    struct mx_config c = config(2, 0);
+    memset(&toy, 0, sizeof toy);
+    c.xs.a = 9;
+    toy.ahead = 1;
+    toy.wrong = respects ? GOOD : NO_CREDITS;
+    CHECK(opens(c) == 0 && fnxs_turn_on(&m.host) == 0 && replay_open(&rep, &rec, &m.peers, &m.host, 0) == 0);
+    uint32_t n = replay_many(&rep, &board, 5, 1, 100000);
+    CHECK(respects ? n == 5 : n == 0 && strstr(rep.error, "copies without a credit"));
+    repair();
+    end();
+  }
+  recording_free(&rec);
+}
 static void does_not_fit(void) {               /* replay_open says no when the recording and the exchange do not fit */
   fake_new(1, dir);
   load_recording(3);
@@ -464,7 +507,7 @@ int main(int argc, char **argv) {
   static const struct { const char *name; void (*run)(void); } cases[] = {
 #define CASE(x) {#x, x}
     CASE(every_shape), CASE(order), CASE(smaller_rings), CASE(refused), CASE(pages), CASE(does_not_stop), CASE(killed), CASE(halfway), CASE(faults),
-    CASE(what_the_board_says), CASE(board_fails), CASE(broken_recordings), CASE(does_not_fit)};
+    CASE(what_the_board_says), CASE(board_fails), CASE(broken_recordings), CASE(small_full_ring), CASE(does_not_fit)};
   if (argc < 2) { fprintf(stderr, "usage: platform_test <empty directory> [case]\n"); return 2; }
   snprintf(base, sizeof base, "%s", argv[1]);
   for (unsigned i = 0; i < sizeof cases / sizeof *cases; i++) {

@@ -11,3 +11,4 @@ pulpissimo	https://github.com/pulp-platform/pulpissimo	bfc3d9a1ef72443464509a22d
 cva6	https://github.com/openhwgroup/cva6	bc70d82da186048a64b95060fb22f388895a2909	cva6	large	~1012637	470941	541696	242 files, slang, then yosys	
 caliptra	https://github.com/chipsalliance/caliptra-rtl	078c5f06133cc31f4c5b192b1dc215796ee4781b	caliptra_top	not measured				530 files	over 3000 s 365_axi_sub.sv:114:19: error: 's_axi_w_if' is not an interface instance or array of instances
 verigpu	https://github.com/hughperkins/VeriGPU	301c7cec9d5598d9c6854fac2314d7009f714760	gpu_die	medium	23751	21147	512	17 files, slang, then yosys	
+h265-encoder	https://github.com/openasic-org/h265-encoder-rtl	832e564a8e59dd90a18fb7ee8e2ed87d96aa03bc	h265enc_top	not measured				216 files	  what():  std::bad_alloc (exit -6) 

@@ -1,6 +1,7 @@
 # lab/rtl-fpga/f2-exchange-prep. huge-pages: one FPGA with the exchange and 1-7 fakes on real huge pages; it reserves pages and mounts a hugetlbfs,
 # which the development container cannot do. aws: the long tests of the AWS commands, in parts that run together; the AWS is a fake one, there are no
-# keys and nothing is created anywhere. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
+# keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 207 faults
+# put in the real circuit, one at a time: does the replay see them? It wants Verilator, built by lab/rtl-fpga/installa.sh and kept in the cache. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
 name: f2-exchange-prep
 on:
   push:
@@ -10,6 +11,7 @@ on:
       - lab/rtl-fpga/f2-exchange-prep/aws/**
       - lab/rtl-fpga/f2-exchange-prep/run_faults.py
       - lab/rtl-fpga/f2-exchange-prep/tests/huge_pages*
+      - lab/rtl-fpga/f2-exchange-prep/tests/circuit_faults.py
       - .github/workflows/f2-exchange-prep.yml
   workflow_dispatch:
 permissions:
@@ -33,12 +35,29 @@ jobs:
       - name: huge pages
         run: bash lab/rtl-fpga/f2-exchange-prep/tests/huge_pages.sh "$RUNNER_TEMP/aws-fpga" --faults
 
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      aws: ${{ steps.look.outputs.aws }}
+      circuit: ${{ steps.look.outputs.circuit }}
+    steps:
+      - id: look
+        env: { GH_TOKEN: "${{ github.token }}", RANGE: "${{ github.event.before }}...${{ github.sha }}", REPO: "${{ github.repository }}" }
+        run: |
+          # 300 is the most that GitHub lists: beyond it, they run
+          files=$(gh api "repos/$REPO/compare/$RANGE" --jq 'if (.files | length) >= 300 then "lab/rtl-fpga/f2-exchange-prep/aws/" else .files[].filename end') || files=lab/rtl-fpga/f2-exchange-prep/aws/
+          if grep -q '^lab/rtl-fpga/f2-exchange-prep/aws/' <<<"$files"; then echo aws=yes; else echo aws=no; fi | tee -a "$GITHUB_OUTPUT"
+          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/(aws/$|host/|bench/|tests/(record_replay|circuit_faults).py)' <<<"$files"; then echo circuit=yes; else echo circuit=no; fi | tee -a "$GITHUB_OUTPUT"
+
   aws:
+    needs: changed
+    if: needs.changed.outputs.aws == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 6
       matrix:
         part:
           - aws/tests/test_aws.py
@@ -50,7 +69,7 @@ jobs:
           - run_faults.py --processes 3 37-50
           - run_faults.py --processes 3 51-62
           - run_faults.py --processes 3 63-73
-          - run_faults.py --processes 3 74-82
+          - run_faults.py --processes 3 74-82 93-97
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,3 +84,35 @@ jobs:
       - name: ${{ matrix.part }}
         working-directory: lab/rtl-fpga/f2-exchange-prep
         run: AWS_FPGA="$RUNNER_TEMP/aws-fpga" FNX_AWSCLI="$RUNNER_TEMP/awscli" python3 ${{ matrix.part }}
+
+  circuit:
+    needs: changed
+    if: needs.changed.outputs.circuit == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - name: the tools, and the AWS SDK at the commit the project uses
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || tail -5 "$RUNNER_TEMP/tools.log"
+          . "$HOME/strumenti/ambiente.sh"; verilator --version | grep -F 5.054
+          git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$RUNNER_TEMP/aws-fpga"
+          git -C "$RUNNER_TEMP/aws-fpga" sparse-checkout set sdk/userspace
+          git -C "$RUNNER_TEMP/aws-fpga" checkout -q c0671419010779e0ebcc136987ba2c8fd167b063
+      - name: part ${{ matrix.part }} of 14
+        run: |
+          . "$HOME/strumenti/ambiente.sh"
+          AWS_FPGA="$RUNNER_TEMP/aws-fpga" python3 lab/rtl-fpga/f2-exchange-prep/tests/circuit_faults.py --processes 3 --part ${{ matrix.part }}/14

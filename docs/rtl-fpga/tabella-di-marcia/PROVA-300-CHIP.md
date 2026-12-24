@@ -13,6 +13,12 @@
 - **Costo:** gratis fino a febbraio. Poi le FPGA: circa 246 €, 369 € con un secondo esame, tetto 591 € (STIMATO).
 - **Il punto debole:** i chip grandi pubblici sono pochi. Per il primo esame dovrebbero bastare. **Per un secondo esame oggi non bastano con sicurezza**, e allora il 21 aprile non vale. Il primo passo li misura e ne cerca altri.
 
+## Aggiornamento del 24/12: passo C0 (MISURATO)
+Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Sei giri di revisione, l'ultimo "pulito".
+- **I primi 25 sono pronti in Verilator** (3 piccoli, 18 medi, 4 grandi), con il programma che li lancia e quello che confronta due corse. C1 può partire appena il traduttore è pulito.
+- **I grandi non sono finiti:** 9 misurati da noi più Rocket 64, altri 7 con la sola taglia pubblicata. Ne mancano 15 per arrivare a 32. Cinque misure lunghe girano su GitHub.
+- **I medi pubblici trovati sono pochi:** 6 interi nell'elenco di 137 progetti e 10 su 120 presi a caso da OpenCores, cioè circa 70 in tutto OpenCores (fra 34 e 124). Ne servono 222. Con questi due elenchi non si arriva: va deciso prima di CL (9 gennaio) dove prendere gli altri, o quanto ridurre. Resta la regola già scritta: prima si riduce la scorta, poi il lavoro, mai l'esame.
+
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** cosa abbiamo già provato; date, costi e percentuali rifatti in due modi (`lab/rtl-fpga/tabella-di-marcia/`, `campaign.py` e `campaign.awk`, `calendar.py` e `calendar.awk`); che esistono elenchi pubblici con questi chip (fonti sotto).
 - **NON verificato:** quanti si compilano con Verilator e quanti stanno nelle 8 FPGA; la taglia dei chip senza un numero qui sotto (quelle pubblicate vengono da un altro studio, C0 le rifà); quanti errori troveremo; quanto ci vuole a correggerli. È l'incertezza più grande: il traduttore ha già fatto 11 giri di revisione e l'undicesimo ha trovato ancora 5 errori critici.
@@ -44,7 +50,7 @@ Conta come chip un progetto intero con una sua funzione. Non contano un pezzo, u
 
 **Ci sono abbastanza chip?**
 - **Medi: non lo so ancora.** Ne servono 222, e fino a 120 di scorta. Dei 10 misurati, 9 sono medi, ma li avevamo scelti noi. C0 ne misura 40 presi a caso dagli elenchi; se non bastano si riduce prima la scorta, poi il lavoro, mai l'esame. Uno studio ha usato 247 progetti Verilog e SystemVerilog e 48 Chisel ([MHRC-Bench](https://arxiv.org/html/2601.03708v1)); Open MPW di Google ne ha circa 250 ([Google](https://opensource.googleblog.com/2022/05/Build+Open+Silicon+with+Google.html)).
-- **Grandi: bastano per un esame, forse non per due.** Ne servono 20 fino al primo esame e 28 con la riserva. Ho 31 nomi:
+- **Grandi: bastano per un esame, forse non per due.** Ne servono 20 fino al primo esame e 28 con la riserva. Ho 31 nomi. Dal 24/12 OpenTitan serve come misura (`../opentitan/PIANO.md`): occupa uno degli 8 posti di lavoro e non può stare in un esame. Restano 30 nomi per gli altri 27 posti:
   - 9 con la taglia pubblicata: Snitch (1,5 milioni di celle), Gemmini, NVDLA (500.000, solo alcune parti), BlackParrot, Nyuzi, Eyeriss v2, una rete neurale di NNgen, Coral NPU, Vortex ([HighTide](https://arxiv.org/pdf/2606.04126));
   - 22 da misurare: Rocket a 64 core (nostro), CVA6, OpenPiton, OpenTitan, Caliptra, Ara, VeeR, bsg_manycore, ESP, HERO, PULPissimo, X-HEEP, VeriGPU, vroom, garnet, VTA, openwifi, XiangShan ([elenco](https://github.com/apsarras/awesome-opensource-hardware)); BOOM, MemPool, OpenC910 e Tenstorrent, che in quell'elenco non ci sono. lr10 non conta: è un Rocket con più core;
   - XiangShan forse non ci sta: ha 6,2 milioni di nodi ([GSIM](https://arxiv.org/html/2508.02236v1)) e noi ne reggiamo circa 5-6 milioni. Altri cadranno.
@@ -87,7 +93,7 @@ L'esame vale solo con **60 chip con un esito vero** (uguale, sbagliato o fermo),
 | **Controllo di gennaio sul 5,5×** (tappa 4: sintesi alla taglia di lr10) | 04/01, 14/01 | se dice no **ci si ferma qui** e si lavora solo su quello |
 | **CL.** Lista degli altri 245, più 120 di scorta | 09/01, 18/01 | controllo di gennaio passato e C1 finito |
 | **CP, CQ.** Preparare gli altri 125 di lavoro, poi i 120 di esame e riserva (solo Verilator) | 21/01, 06/02 | CL |
-| **C2.** Chip 26-100, anche dal compilatore e dal modello del motore | 22/01, 13/02 | memorie riempite da file riaperte |
+| **C2.** Chip 26-100, anche dal compilatore e dal modello del motore | 22/01, 13/02 | memorie riempite da file riaperte (sì di Mirco, 24/12) e funzionanti |
 | **CG. Chip 101-150 e cancello:** l'esame si apre solo se questi 50, **alla prima corsa**, danno 0 sbagliati e al massimo 1 fermo. Se no altri 50 nuovi, dalla scorta | 27/01, 04/03 | C2 |
 | **CU, CV.** Prima la lista dei banchi UVM, poi 10 di lavoro, poi 15 messi via per esame e riserva | 22/01, 20/02 | controllo di gennaio passato |
 | **C4.** I 150 sulla FPGA vera. I loro 10 banchi UVM ci girano subito dopo, durante la tappa 7 | 15/02, 28/03 | **5,5× misurato e rivisto** (12/02, 20/03) e sì ai soldi |
@@ -141,5 +147,5 @@ Scrive solo in una cartella nuova, `lab/rtl-fpga/chip-campaign/`. Legge la lista
 
 ## Cosa serve da Mirco
 1. Un sì per far partire C0, gratis.
-2. Entro il 7 gennaio, un sì a riaprire le memorie riempite da file, dentro il lavoro fermato il 22/12: senza, C2 non parte.
+2. Riaprire le memorie riempite da file, dentro il lavoro fermato il 22/12: **sì di Mirco, 24/12**. C2 parte quando funzionano.
 3. Solo dopo il 5,5× misurato, un sì ai 246 € delle FPGA (tetto 591 €).

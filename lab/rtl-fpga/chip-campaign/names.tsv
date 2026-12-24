@@ -34,3 +34,6 @@ Ternip	no	size:ternip		in the first 25 as medium, it is large
 OpenC906	no	large:openc906		
 fabric_team fpga250	no	sample:75		apart: checked by hand, a whole FPGA by students (9 x 11 blocks), but its programmable wiring closes loops without registers: whether a run in Verilator means something is not known yet
 VeeR EH1	no	large:veer-eh1		
+VeeR EL2	no	sample:39		the processor inside Caliptra; Caliptra itself is on its own line
+Project Zipline	no	sample:31		the measured top is one Huffman compressor of it, large by itself
+h265-encoder	no	sample:93		the measured top is its reconstruction part, large by itself; the whole one needs more memory than we gave it

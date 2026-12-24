@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 4] [number | first-last ...]
 Writes results/faults.txt when it does them all. Each fault: a copy of this folder, one text changed (it must be there exactly once), the tests
-named next to it: a group of run_tests.py --quick, or `aws:` and names of aws/tests/test_aws.py. A copy that does not build does not count as seen.
+named next to it: a group of run_tests.py --quick, `aws:` and names of aws/tests/test_aws.py, or `job:` and one job of tests/replay_tests.py. A copy that does not build does not count as seen.
 The faults that need real huge pages are in tests/huge_pages.sh. Before: see run_tests.py."""
 import argparse
 import concurrent.futures
@@ -97,7 +97,7 @@ FAULTS = [
     (COLLECT, 'aws:results_are_not_lost', '''elif grep -qxF "$dir/results.tar.gz" <<<"$all"; then''', 'elif false; then', 'whole results taken for a partial copy'),
     (COMMON, 'aws:not_ours', '[ "$OUT" = $TAG_VALUE ] || continue', 'true', "somebody else's bucket emptied: another tag"),
     (COMMON, 'aws:not_ours', '[ "$OUT" = 0 ] || continue', 'true', "somebody else's bucket emptied: no tag"),
-    (MACHINE, 'aws:machine_archive', '[ $? -le 1 ]', '[ $? -le 0 ]', 'a file that changes while it is read loses the results'),
+    (MACHINE, 'aws:machine_archive', '-C "$D" out; [ $? -le 1 ]', '-C "$D" out; [ $? -le 0 ]', 'a file that changes while it is read loses the results'),
     (MACHINE, 'aws:machine_brakes', '''&& kill -KILL "${p#/proc/}" 2>/dev/null''', '', 'a process that left the group goes on'),
     (LAUNCH, 'aws:launch_goes_wrong', 'for i in 1 2 3 4; do                                                      # a lost', 'for i in 1; do   # a lost', 'the same machine asked for only once'),
     (LAUNCH, 'aws:launch_goes_wrong', '''  [ $KNOWN = yes ] || die "AWS non risponde''', '''  true || die "AWS non risponde''', 'a run ended because AWS did not answer'),
@@ -108,10 +108,24 @@ FAULTS = [
     (COLLECT, 'aws:collect_with_two_buckets', 'signs "$id" "$run" "$5"', 'signs "$id" "$run" "${FNX_BUCKET:-$5}"', 'the signs of a run looked for in another bucket'),
     (COLLECT, 'aws:collect_does_not_know', 'if [ $LISTED = no ]; then', 'if false; then', 'not finished, says somebody who does not know'),
     # the replay and the fakes again: what a wrong FPGA does without a wrong value
-    (R, 'platform', 'if (++r->held[i] > (int)r->rec->h.copies)', 'if (0)', 'an FPGA that ignores the credits unseen'),
+    (R, 'platform', 'if (copies > r->rec->h.copies)', 'if (0)', 'an FPGA that ignores the credits unseen'),
     (R, 'platform', 'return who < 9 ? wrong(', 'return 0 ? wrong(', 'a last message that cannot be read unseen'),
     (R, 'platform', '== ~0ull ? wrong(r, "the board has failed") : 0', '== ~0ull ? (r->error[0] = 0) : 0', 'a board that has failed unseen'),
     (R, 'platform', 'if (p != r->real && r->peers->fpga[p].odd)', 'if (0)', 'a header with something where the contract wants 0 unseen'),
+    (R, 'platform', '  r->keeper = next_one(r, &r->next_keeper, gets);\n', '  (void)gets;\n', 'nobody keeps the credits: an FPGA that ignores them goes by'),
+    (R, 'platform', 'uint32_t copies = still_here(r, p, (uint32_t)i) + 1;', 'uint32_t copies = still_here(r, p, (uint32_t)i) + 2;', 'a right FPGA stopped'),
+    (R, 'platform', '  uint64_t n = r->host->rereads;', '  uint64_t n = 0; return n;', 'the rereads not told'),
+    (R, 'platform', '{\n  r->error[0] = 0;\n', '{\n', 'the error of the time before told again'),
+    (R, 'job:broken 22 2 3', '  r->late = next_one(r, &r->next_late, sends);', '  r->late = -1; (void)sends;', 'nobody is late: an FPGA that does not wait for the lots goes by'),
+    (R, 'job:broken 1 4 8', 'if (round % 2) { step', 'if (0) { step', 'no lot before the start: an FPGA that throws them away goes by'),
+    (MACHINE, 'aws:machine_too_much', '[ "$full" -ge "$S3_LIMIT" ] || return 0', 'return 0', 'results over the limit of S3 all lost'),
+    (MACHINE, 'aws:machine_too_much', '| sort -n)', '| sort -rn)', 'the small files and the logs stay out, not the big ones'),
+    (COLLECT, 'aws:folder_too_small', '[ $((free)) -le $((OUT + 1000000)) ] || return 0', 'return 0', 'results that do not fit in the folder of CloudShell: a wrong message, and the alarm stays'),
+    (STORAGE, 'aws:delete_names_everything', '|| builds+="   $k"', '|| builds="   $k"', 'only one of the syntheses that would be lost is named'),
+    (COMMON, 'aws:bucket_still_listed', 'elif ask s3api list-objects-v2 --bucket "$b" --max-keys 1', 'elif must s3api list-objects-v2 --bucket "$b" --max-keys 1', 'an error after everything has been deleted'),
+    (R, 'platform', 'r->whole[p] + 1 >= k &&', 'r->whole[p] >= k &&', 'no lot comes early: an FPGA that uses it one Vcycle too soon goes by'),
+    (R, 'job:broken 32 3 12', 'trial < REPLAY_TRIALS && trial % 2 == 0', '0', 'no wrong message: an FPGA that does not look at the CRC goes by'),
+    (R, 'platform', 'trial < REPLAY_TRIALS && trial % 2 == 0', 'trial % 2 == 0', 'wrong messages also later in the run, where one that stays too long costs all of it'),
     (P, 'peers', '  for (int i = 24; i < 32; i++) any |= t[i];\n', '', 'the free bytes of the header not looked at'),
 ]
 
@@ -149,6 +163,8 @@ def one(job):
     env.pop('F2X_HOST', None)
     if group.startswith('aws:'):
         cmd = [sys.executable, os.path.join(copy, 'aws', 'tests', 'test_aws.py'), *group[4:].split(',')]
+    elif group.startswith('job:'):
+        cmd = [sys.executable, os.path.join(copy, 'tests', 'replay_tests.py'), *group[4:].split()]
     else:
         cmd = [sys.executable, os.path.join(copy, 'run_tests.py'), '--quick', '--processes', '2', group]
     try:

@@ -1,0 +1,22 @@
+new translator at 30076969, old converter of the same commit
+ram | new | ram.sv FERMATO: line 3: READMEM is not supported
+ram | old | ERRORE: forma di array non riconosciuta: llhd.prb alla riga 12 (S3)
+rom | new | rom.sv FERMATO: line 3: READMEM is not supported
+rom | old | ERRORE: forma di array non riconosciuta: llhd.process alla riga 9 (S3)
+ramloop | new | ramloop.sv | 0 differenze (1025 registers, 0 memories, 5129 operations, 100% of the bits moved)
+ramloop | old | ERRORE: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "ramloop.sv":3:3 (Q4)
+bigloop | new | bigloop.sv FERMATO: bigloop.mem: array of 4096 x 32 bits whose first contents are not all 0 (FNX-IR has no place for them)
+bigloop | old | ERRORE: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "bigloop.sv":3:3 (Q4)
+romfree | new | romfree.sv | 0 differenze (1 registers, 0 memories, 1 operations, 50% of the bits moved)
+romfree | old | ERRORE: forma di array non riconosciuta: llhd.prb alla riga 9 (S3)
+ramfree | new | ramfree.sv | 0 differenze (1 registers, 1 memories, 1 operations, 100% of the bits moved)
+ramfree | old | ramfree: 3 operazioni, 1 registri, 1 memorie, 3 ingressi, 1 uscite
+as written  memory [0, 0, 0, 0] output [0, 0, 0, 0]
+as written  memory [17, 34, 51, 68] output [68, 51, 34, 17]
+early reads memory [0, 0, 0, 0] output [0, 0, 0, 0]
+early reads memory [17, 34, 51, 68] output [0, 51, 34, 17]
+
+rom_reg compiled by compilatore-v4 (toro 2x2, seed 1) on the C++ model, memory [17, 34, 51, 68] written before the first cycle,
+pairs (model, interpreter of the chip as written); by hand, with fnxm_scrivi_m added in a copy of the model:
+1 FPGA  [(68, 68), (51, 51), (34, 34), (17, 17)]
+2 FPGAs [(0, 68), (51, 51), (34, 34), (17, 17)]

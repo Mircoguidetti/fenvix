@@ -10,6 +10,14 @@ load() { T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; local f
     curl -fsSL "https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/f2-exchange-prep/aws/$f" -o "$T/$f" ||
       { echo "ERRORE: $f non scaricato: rilancia lo stesso comando"; exit 1; }
   done; . "$T/common.sh"; read_limits "$T/limits.sh"; }
+room() { # room <key> <folder>: does it fit there? If not, says what to do: the results stay in the bucket
+  must s3api head-object --bucket "$BUCKET" --key "$1" --query ContentLength --output text
+  local free; free=$(df --output=avail -B1 "$2" | tail -1)
+  [ $((free)) -le $((OUT + 1000000)) ] || return 0
+  echo "== risultati $1: NON scaricati: pesano $((OUT / 1000000)) MB e in $2 ci sono $((free / 1000000)) MB liberi (CloudShell ne dà 1.000 nella cartella personale)."
+  echo "   Restano nel deposito. Fai posto, oppure scegli un'altra cartella (export FNX_FOLDER=<cartella>), e rilancia."
+  BAD=1; return 1
+}
 value() { sed -nE "s/^$1=(.*)$/\1/p" "$2" | head -1; }
 
 results() {                                                                   # OPEN: runs whose machine is still on, nothing is marked for them unless DONE
@@ -21,15 +29,19 @@ results() {                                                                   # 
     if grep -qxF "$dir/COLLECTED" <<<"$all"; then echo "== risultati $run: già scaricati"; continue; fi
     mkdir -p "$to"
     if grep -qxF "$dir/DONE" <<<"$all"; then
+      room "$dir/results.tar.gz" "$to" || continue
       must s3api get-object --bucket "$BUCKET" --key "$dir/DONE" "$to/DONE"; must s3api get-object --bucket "$BUCKET" --key "$dir/results.tar.gz" "$to/results.tar.gz"; file=results.tar.gz
       [ "$(sha256sum "$to/$file" | cut -c1-64)" = "$(value sha256 "$to/DONE")" ] || { echo "== risultati $run: ROVINATI nello scaricarli, non li segno: rilancia"; BAD=1; continue; }
       echo "== risultati $run: esito \"$(value outcome "$to/DONE")\", $(($(value seconds "$to/DONE") / 60)) min, impronta giusta"
+      [ "$(value left_out "$to/DONE")" = 0 ] || echo "   ATTENZIONE: $(value left_out "$to/DONE") file troppo grandi NON sono stati salvati: i nomi sono in out/left-out.txt"
     elif grep -qxF "$run" <<<"$OPEN"; then echo "== risultati $run: la corsa non è finita"; continue
     elif grep -qxF "$dir/results.tar.gz" <<<"$all"; then                     # the machine died between the results and DONE: they are whole all the same
+      room "$dir/results.tar.gz" "$to" || continue
       must s3api get-object --bucket "$BUCKET" --key "$dir/results.tar.gz" "$to/results.tar.gz"; file=results.tar.gz
       gzip -t "$to/$file" || { echo "== risultati $run: ROVINATI nello scaricarli, non li segno: rilancia"; BAD=1; continue; }
       echo "== risultati $run: ci sono TUTTI, ma la macchina si è fermata prima di scrivere l'esito"
     elif grep -qxF "$dir/partial.tar.gz" <<<"$all"; then
+      room "$dir/partial.tar.gz" "$to" || continue
       must s3api get-object --bucket "$BUCKET" --key "$dir/partial.tar.gz" "$to/partial.tar.gz"; file=partial.tar.gz
       gzip -t "$to/$file" || { echo "== risultati $run: copia parziale rovinata, non la segno: rilancia"; BAD=1; continue; }
       echo "== risultati $run: SOLO UNA COPIA PARZIALE (la corsa non è arrivata a salvare tutto)"

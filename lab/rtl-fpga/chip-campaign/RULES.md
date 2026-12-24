@@ -25,6 +25,8 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
   memories inside; Ternip is large. Spare 1 (DDR3) is small too, so only SHA-512 could come in. The other three places go to the first whole designs of medium
   size in the random draw (`sample.tsv`, seed 20261224, drawn before any measure): SHA3 (21st), OpenSpike (58th), PicoRV32 (82nd). Skipped on the way because the medium
   top is only a piece or a mock: 35th, 40th, 49th, 62nd and 69th.
+  That was on the first measure. The second one found the whole processor of the 62nd (CVE2, grown from Ibex), so by the new measure it would come before PicoRV32.
+  PicoRV32 stays: rule 1 does not let a chip leave for this, and Ibex is already in the list. CVE2 goes to the next list. Decided by Claude, to be reviewed.
 - **Rule 2, memories.** `synth` turns each writable memory bit into a flip-flop. A chip above 150,000 cells whose logic alone is below is called
   "large by memory" and counts neither as medium nor as large. When logic plus memory bits pass 300,000 the full run is skipped and the number has a ~ (`cells.py`).
   The build of Yosys is the native 0.60+8 of OSS CAD Suite 2025-12-05: on the 19 chips measured with both, 18 have the same cells
@@ -62,6 +64,9 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
 - **What is large.** `names.tsv` keeps apart a design that is large but that we do not know if we can use.
 - **Medium by memory.** With the rule as written (all the cells, memories included) four of the 18 medium chips have less than 10,000 cells of logic alone:
   AXI DMA 5,109, Ethernet MAC 7,716, PicoRV32 9,267, Hazard3 9,482. They stay medium, because the thresholds do not change after the measure.
-- **The comparison.** `campaign.py trace` writes every input, output and register of a run at each sample, and the memories at the end; `campaign.py compare` reads two such files and gives
-  the first tick where they differ and the signals. Different inputs, or ticks that do not match, are "not comparable", never "equal"; what only one side has is counted and named.
-  In step C1 our side has to write the same file.
+- **The comparison.** `campaign.py trace` writes every input and output of a run at every tick, every register at each sample and the memories at the end (format: `harness.cpp`).
+  `campaign.py compare` reads two such files and gives the first tick where they differ and the signals. Different inputs, or a file that is cut or not exactly in the format, are
+  "not comparable", never "equal"; if a signal or a register bit is only on one side, or the trace says that it could not read one, the answer is "equal only in part", with every name.
+  Four exit codes: equal 0, different 1, not comparable 2, in part 3. In step C1 our side has to write the same file.
+  Known limit: on the six chips whose registers are sampled every 4 to 200 ticks, a register that is wrong only between two samples, without any output showing it, is not seen.
+  `test_compare.py` puts one mistake at a time in registers, outputs and memories of every chip and wants exactly that tick and that signal, then tries cut traces and 41 written by hand. Run of 24/12: 231 mistakes in 30 chips and 120 cuts, all seen.

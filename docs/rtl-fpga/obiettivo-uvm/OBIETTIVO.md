@@ -3,6 +3,9 @@
 Base di `../PIANO-v4.md` §2 (obiettivo 2) e fase 5 ("Pacchetti UVM"). Se i due testi non sono d'accordo vale il piano.
 Tutti i conti: `lab/rtl-fpga/obiettivo-uvm/soglie.py`, rifatti in un secondo modo in `soglie.awk` (uscite uguali).
 
+**Aggiornamento del 24/12/2026:** le soglie di costo del §3 (2,45× compresa) sono superate da `COSTO-CLIENTE.md`, che usa la compilazione di lr10 misurata.
+Il 2,45× è un pareggio, non un risparmio. **Mirco ha deciso il 24/12:** 4× il miglior Verilator per andare da un cliente, 5× VCS per vendere sul chip grande (`VELOCITA-SIMULATORI-A-PAGAMENTO.md`). Sono superati anche il test di riferimento del §3 (ora: una corsa per compilazione, almeno 4×) e la tabella del §4, che è per il 2,45× con il motore al 3×. Per il 4× con il motore al 5,5× il banco deve costare 2,75-4,17 volte meno se pesa il 20%, 11-17 se pesa il 50% (viaggio da 0 a 2,5 µs, STIMATO); con il motore al 3× non ci si arriva.
+
 **Cosa vendiamo e a chi (solo per questo obiettivo):** ore di simulazione RTL più veloci del simulatore che il cliente usa
 oggi, ad aziende con chip grandi e test UVM che durano ore o giorni.
 
@@ -10,7 +13,7 @@ oggi, ad aziende con chip grandi e test UVM che durano ore o giorni.
 
 - **Verificato:** i conti, in due modi; le cinque fonti web, rilette con uno strumento che riassume le pagine e non
   sull'originale (dal contenitore quei siti sono bloccati); che l'obiettivo non fosse già scritto altrove nel repository.
-- **NON verificato:** la velocità di VCS con UVM, a uno o più core (serve una licenza); quanto rendono i pacchetti;
+- **NON verificato:** la velocità di VCS con UVM, a uno o più core (serve una licenza); quanto rendono i pacchetti con il motore vero (prima misura in Verilator: `../uvm-packets/RISULTATI.md`);
   quanti clienti hanno test UVM di ore o giorni.
 
 ## 1. Perché il banco conta

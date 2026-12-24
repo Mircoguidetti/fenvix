@@ -6,6 +6,7 @@ import ctypes
 import fcntl
 import os
 import random
+import re
 import shutil
 import sys
 
@@ -91,16 +92,40 @@ FUNCTIONS = {'r_new': (P, [I, I, U64, P, I]), 'r_error': (ctypes.c_char_p, []), 
 _LIB = {}
 
 
-def library(conf, W, lim, broken=False):
-    """broken: a machine that sends without looking at the credits"""
+CORE, EXCHANGE = 'core-v4/rtl/', 'scambio-pcim/rtl/'
+BROKEN = {             # the real circuit with one thing wrong: what an FPGA that misbehaves would do
+    'sends without credits': (CORE + 'fnx4_passo.sv', 'lib_credito = occupati[lv] < q_max;', "lib_credito = 1'b1;"),
+    'one copy more than the credits': (CORE + 'fnx4_passo.sv', 'lib_credito = occupati[lv] < q_max;', 'lib_credito = occupati[lv] <= q_max;'),
+    'does not wait for the lots': (CORE + 'fnx4_passo.sv', ' || (pronti[lv] != 0);', " || 1'b1;"),
+    'does not wait for the stop lot': (CORE + 'fnx4_passo.sv', '(!ha_fermata || f_v[j[0]])', "1'b1"),
+    'ends without its last lots': (CORE + 'fnx4_passo.sv', 'cons_ferma && attesi == 0', "cons_ferma"),
+    'does not look at the stop word': (CORE + 'fnx4_passo.sv', '|(ferm_w & maschera)', "1'b0"),
+    'a lot before its turn is used at once': (CORE + 'fnx4_consegna.sv', "aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);", "aperto <= 1'b1;"),
+    'lots before the start are thrown away': (CORE + 'fnx4_consegna.sv', "nuova <= !d_corsa[15] && d_corsa != 0;", "nuova <= 1'b0;"),
+    'two credits for a lot': (CORE + 'fnx4_consegna.sv', "+ {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};", "+ {1'b0, ef.v && ef.ultimo && ef.l == LB'(i), 1'b0};"),
+    'the credit before the lot is used': (CORE + 'fnx4_consegna.sv', "{2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};", "{2'b0, esce && sl == LB'(i)};"),
+    'the bell tells one line too many': (EXCHANGE + 'fnxs_receive.sv', "head_from[v_p] <= head_from[v_p] + 24'(m_n) + 24'd1;", "head_from[v_p] <= head_from[v_p] + 24'(m_n) + 24'd2;"),
+    'does not look at the CRC': (EXCHANGE + 'fnxs_receive.sv', 'wire           v_good = !spoiled && crc_advance(m_s) == m_u;', 'wire           v_good = !spoiled;'),
+    'does not look at the session': (EXCHANGE + 'fnxs_receive.sv', "r1_d[31:16] == session && r1_d[55:32]", 'r1_d[55:32]'),
+    'the state opens one Vcycle early': (CORE + 'fnx4_consegna.sv', "(d_k == 1 && s_tipo != T_STATO);", "(d_k == 1);"),
+    'does not look at the position': (EXCHANGE + 'fnxs_receive.sv', "r1_d[55:32] == t_pos[r1_t] + 24'(r1_i)", "1'b1"),
+    'does not look at the room in the ring': (EXCHANGE + 'fnxs_send.sv', "wire          t_full = t_used + 24'(t_lines) > (24'd1 << ring_a);", "wire          t_full = 1'b0;"),
+}
+
+
+def library(conf, W, lim, broken=None):
+    """broken: a name of BROKEN"""
     r4 = rtl4
     par = dict({k: conf[k] for k in ('NX', 'NY', 'L', 'DP')}, W=W, HR=1, **{r4.PARAMETRI[k]: v for k, v in lim.items() if k in r4.PARAMETRI})
-    source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI if not (broken and n == 'fnx4_passo.sv')),
+    source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI),
               *(os.path.join(real_cores.RTL, n) for n in ('fnxs_exchange.sv', 'fnxs_send.sv', 'fnxs_receive.sv')),
               *(os.path.join(cores.RTL, n) for n in cores.OURS), *(os.path.join(SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
     if broken:
-        source.insert(2, os.path.join(BUILD, 'no-credits', 'fnx4_passo.sv'))
-        patches.write(source[2], patches.patched(os.path.join(r4.RTL, 'fnx4_passo.sv'), [('lib_credito = occupati[lv] < q_max;', "lib_credito = 1'b1;")]))
+        path, *change = BROKEN[broken]
+        i = next(i for i, x in enumerate(source) if os.path.basename(x) == os.path.basename(path))
+        text = patches.patched(source[i], list(zip(change[::2], change[1::2])))
+        source[i] = os.path.join(BUILD, 'broken-' + re.sub('[^a-z0-9]+', '-', broken.lower()), os.path.basename(path))
+        patches.write(source[i], text)
     bench = os.path.join(patches.EXCHANGE, 'bench')
     c_files = [os.path.join(cores.HOST, 'exchange_platform.c'), *(os.path.join(HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
     others = [os.path.join(ROOT, 'bench', 'replay_bench.cpp'), os.path.join(bench, 'memory.h'), *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
@@ -137,18 +162,40 @@ def library(conf, W, lim, broken=False):
 
 
 # ------------------------------------------------------------------ a program, its recording, its replay
-class Recorded:
-    """One run of a random program on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
+def early(c, V=400):
+    """2 FPGAs: 0 sends its state at the beginning of the Vcycle and reads that of 1 at the end; 1 waits for the host, reads the state of 0 late and sends at
+    the end. So the lot of k from 0 finds 1 still in k - 1, and must wait (ISA v4 §5.2)."""
+    L = c['L']
+    zero = [(0, 'ADD', dict(rd=10, a=10, b=1)), (L, 'XSEND', dict(slot=0, a=10)), (V - 4 * L, 'XRCV', dict(rd=20, posto=0)), (V - 3 * L, 'ADD', dict(rd=11, a=11, b=20))]
+    one = [(V - 6 * L, 'XRCV', dict(rd=20, posto=0)), (V - 6 * L + 1, 'XRCV', dict(rd=21, posto=1)), (V - 5 * L, 'ADD', dict(rd=12, a=11, b=20)), (V - 5 * L + 1, 'ADD', dict(rd=11, a=11, b=20)),
+           (V - 4 * L + 1, 'XSEND', dict(slot=1, a=11)), (V - 3 * L + 2, 'XSEND', dict(slot=2, a=12))]
+    lots = [dict(tipo='stato', da=0, a=1, scadenza=0, voci=[dict(casella=0, stato=['b', 0], posti=[[0, 0]])]),
+            dict(tipo='stato', da=1, a=0, scadenza=V - 5 * L, voci=[dict(casella=1, stato=['a', 0], posti=[[0, 0]])]),
+            dict(tipo='ingresso', da='host', a=1, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 1]])]),
+            dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2, uscita=['o', 0])])]
+    doc, code = prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=L), {(0, 0): zero, (1, 0): one}, lots, F=2, Q=2, vcpl=V, ingr=dict(i=dict(w=16)), uscite=dict(o=dict(w=16, parole=[[1, 0, 12]])),
+                              registri=dict(b=dict(w=16, padrone=[[0, 0, 10]], copie=[]), a=dict(w=16, padrone=[[1, 0, 11]], copie=[]), c=dict(w=16, padrone=[[0, 0, 11]], copie=[])),
+                              cassetta={(1, 0): [[0, 5]], (0, 0): [[0, 3]]})
+    first = {(0, 0): [[10, 5], [11, 1]], (1, 0): [[11, 3]]}
+    for x in doc['core']:
+        x['init'] = [[1, 7919], *first.get((x['fpga'], x['core']), [])]
+    return doc, code
 
-    def __init__(self, folder, kind, seed, n, vcycles, conf=None):
+
+class Recorded:
+    """One run of a program (`early`, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
+
+    def __init__(self, folder, kind, seed, n, vcycles, conf=None, bus=None):
         r = random.Random(f'record {kind} {seed} {n}')
         self.conf = conf or real_cores.CONF[seed % len(real_cores.CONF)]
         c = self.conf
-        if kind == 'dense':
+        if kind == 'early':
+            doc, code = early(c)
+        elif kind == 'dense':
             doc, code, _ = prove4.denso4.genera(seed, NX=c['NX'], NY=c['NY'], L=c['L'], fermata=r.random() < .8, densita=r.choice([1, .9]), F=n)
         else:
             doc, code = prove4.G.compila(prove4.G.Circuito(seed), seed, voli=1, NX=c['NX'], NY=c['NY'], L=c['L'])
-        m = self.m = real_cores.machine(doc, code, c, seed)
+        m = self.m = real_cores.machine(doc, code, c, seed if bus is None else bus)               # bus: other times of the bus
         self.car, self.n = m.car, m.p.F
         self.mask = r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
         m.corsa(vcycles, ingressi=prove4.ingressi(m, seed), maschera=self.mask)
@@ -174,7 +221,7 @@ class Recorded:
 class Replay:
     """One FPGA of a Recorded, simulated, and the others fake."""
 
-    def __init__(self, rec, real, seed, times=None, every=None, a=11, turn_on=True, broken=False):
+    def __init__(self, rec, real, seed, times=None, every=None, a=11, turn_on=True, broken=None):
         r = random.Random(f'replay {seed} {real}')
         self.rec, self.real, self.v, self.b = rec, real, library(rec.conf, rec.m.p.W, rec.car.lim, broken), None
         self.times, self.a = times or real_cores.random_times(r), a
