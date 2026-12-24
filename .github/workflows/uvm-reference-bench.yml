@@ -49,6 +49,6 @@ jobs:
       - name: run
         run: |
           (while sleep 300; do date -u +%T; free -m | sed -n 2p; done) &
-          bash $B/run.sh "$HOME/lr10" "$HOME/t97_3.hex" ${{ matrix.agents }} 1 +WINDOW=100000 +MAX_OPEN=300000 && rc=0 || rc=$?
-          grep -hE '^UVM_(INFO|ERROR|FATAL) .*\[(END|CHECKS|REQUESTS|QUIET|PROTOCOL|COHERENCE|DATA|RESULT|TRAFFIC|TIMEOUT|CFG)\]|^UVM_(ERROR|FATAL) :' "$HOME"/lr10/logs/*.log | cut -c1-3000 | head -40
+          bash $B/run.sh "$HOME/lr10" "$HOME/t97_3.hex" ${{ matrix.agents }} 1 +WINDOW=120000 +MAX_OPEN=300000 && rc=0 || rc=$?
+          grep -hE '^UVM_(INFO|WARNING|ERROR|FATAL) .*\[(END|CHECKS|REQUESTS|QUIET|PROTOCOL|COHERENCE|DATA|RESULT|TRAFFIC|TIMEOUT|CFG)\]|^UVM_(ERROR|FATAL) :' "$HOME"/lr10/logs/*.log | cut -c1-3000 | head -40
           exit $rc
