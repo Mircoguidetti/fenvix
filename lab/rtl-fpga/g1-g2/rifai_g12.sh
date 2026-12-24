@@ -6,10 +6,11 @@
 # Dal 24/12 (prima del giro 31) le prove che non dipendono una dall'altra girano insieme, e prova_vecchio.sh fa girare 4
 # casi alla volta: i tempi sopra sono della corsa in fila.
 # Da lanciare in primo piano o con un limite di tempo di almeno un'ora: un limite di 30 minuti lo ferma in PicoRV32.
-# Uso: bash rifai_g12.sh CARTELLA_NUOVA
+# Uso: bash rifai_g12.sh CARTELLA_NUOVA [PROVA...]   (with names, only those steps: github/run.sh runs one for each machine)
 set -uo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
-W=$1
+W=$1; shift
+ONLY=" $* "; N=$(( $# > 0 ? $# : 9 ))
 [ -e "$W" ] && { echo "$W esiste già: serve una cartella nuova"; exit 2; }
 mkdir -p "$W"; W=$(cd "$W" && pwd)
 source "${FNX_STRUMENTI:-/home/claude/strumenti}/ambiente.sh"
@@ -18,6 +19,7 @@ R=$W/risultato.txt
 e=0
 passo() {   # passo NOME ESITO_ATTESO comando...
   local nome=$1 atteso=$2; shift 2
+  [[ "$ONLY" == "  " || "$ONLY" == *" $nome "* ]] || return 0
   local t0; t0=$(date +%s)
   "$@" > "$W/$nome.log" 2>&1; local rc=$?
   local ok=no
@@ -37,17 +39,14 @@ wait
 passo vecchio passa bash "$QUI/prova_vecchio.sh" "$W/vecchio" 3000
 passo scope passa python3 -I "$QUI/fuzz_scope.py" --genera "$QUI/genera.py" --work "$W/scope" --seeds 1:24 -j 4
 compgen -G "$W/failed-*" > /dev/null && e=1
-[ "$(grep -c 'come atteso: si' "$R")" -eq 9 ] || e=1
+[ "$(grep -c 'come atteso: si' "$R")" -eq $N ] || e=1
+show() { [ ! -f "$W/$2" ] || { echo "--- $1"; cat "$W/$2"; }; }
 {
-  echo "--- prova_nomi"; cat "$W/nomi/prova_nomi.txt"
-  echo "--- prova_nomi --rotto"; cat "$W/nomi-rotto/prova_nomi-rotto.txt"
-  echo "--- prova_largo"; cat "$W/largo/prova_largo.txt"
-  echo "--- prova_largo_piu"; cat "$W/largo-piu/prova_largo_piu.txt"
-  echo "--- prova_segno"; cat "$W/segno/prova_segno.txt"
-  echo "--- prova_x"; cat "$W/x/prova_x.txt"
-  echo "--- prova_vecchio"; cat "$W/vecchio/prova_vecchio.txt"
-  echo "--- fuzz_scope (seeds 1:24)"; cat "$W/scope.log"
-  echo "--- prova_pico"; cat "$W/pico/prova_pico.txt"
+  show prova_nomi nomi/prova_nomi.txt
+  show "prova_nomi --rotto" nomi-rotto/prova_nomi-rotto.txt
+  for x in largo largo_piu segno x vecchio; do show prova_$x "${x/_/-}/prova_$x.txt"; done
+  show "fuzz_scope (seeds 1:24)" scope.log
+  show prova_pico pico/prova_pico.txt
   echo "esito: $e"
 } >> "$R"
 exit $e

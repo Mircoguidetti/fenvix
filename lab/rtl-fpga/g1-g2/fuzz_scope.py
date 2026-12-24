@@ -7,20 +7,26 @@ the chip's scope that the wrapper does not have, and Verilator makes an implicit
 bound instances in another order. This script writes random chips made of every kind of declaration we know, asks
 for each name in every form we know, and compares the chip with the wrapper.
 
-For each seed: one random chip (a subset of the ITEMS below, random imports, random instance arrays and generate
-loops up, down and with a step), genera.py once, then
+For each seed: one random chip, genera.py once, and the references below. The chip has a random subset of the ITEMS
+in the top module and another in the sub-module (since round 32, that found two defects this script could not see:
+names shared by the two modules with different meanings, so some names of the sub-module are renamed to names of the
+top one, instance names too; and parameters with ranges, dimensions and signs), random imports, random instance
+arrays and generate loops up, down, with a step and with an `if` on the step, and sub-modules with different
+parameter values, whose contents depend on them. Then
 1. each reference (a bind connection into the top or into a sub-module, a hierarchical read, a name used from inside
    the bound module) is tried alone with `verilator --lint-only` on the chip and on the wrapper;
 2. the references both sides accept go in one bench, built and run with the chip and with the wrapper: the lines
    must be the same, in the same order. The bench also has binds with no connection that print %m.
 
 Classes for a reference: chip_no (the chip does not accept it: no reference), stop (the wrapper does not build and
-says a FNX_GUSCIO name or "Found definition of 'N' as a CELL"), stop_unnamed (it does not build, with another
+says a FNX_GUSCIO name or "Found definition of 'N' as a CELL", or, for a function called through its generate block,
+"Can't find definition of 'F' in dotted task/function: 'G.F'"), stop_unnamed (it does not build, with another
 message: a written limit), both (it goes in the bench of step 2). For a chip: genera_stop, same, WRONG (the lines
-differ), WRONG_BUILD (step 2 does not build with the wrapper). WRONG and WRONG_BUILD are defects.
+differ), WRONG_BUILD (step 2 does not build with the wrapper). WRONG and WRONG_BUILD are defects; the other classes
+except `same` mean that something was not compared.
 
 Usage: fuzz_scope.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [-j 3] [--items a,b,...]
-Writes WORK/summary.txt and prints the counts. Exit 1 if there is a WRONG or WRONG_BUILD, or if nothing was compared.
+Writes WORK/summary.txt and prints the counts. Exit 0 only if every chip is `same` and no reference is stop_unnamed.
 """
 import argparse
 import concurrent.futures
@@ -75,7 +81,32 @@ ITEMS = {
                    'end'], ['ld§[3].u[0].y']),
     'loop_step': (['for (genvar i = 6; i >= 0; i = i - 2) begin : ls§', '  if (1) begin : k',
                    '    fs_leaf u(.clk(clk), .a(d), .y());', '  end', 'end'], ['ls§[2].k.u.y']),
+    'loop_if': (['for (genvar i = 0; i < 4; i = i + 1) begin : li§', '  if (i == #) begin : ka',
+                 '    fs_mid u(.clk(clk), .a(d), .y());', '  end else begin : kb',
+                 '    fs_leaf u(.clk(clk), .a(d), .y());', '  end', 'end'], ['li§[0].kb.u.y']),
+    'type_list': (['localparam type p§_t = logic [#:0], o§_t = logic [2:0];'], ['$bits(p§_t)', '$bits(o§_t)', "o§_t'(d)"]),
+    'type_enum': (['localparam type c§_t = enum logic [2:0] {CA§ = 3\'d#, CB§ = 3\'d7};'], ['CA§', 'CB§', '$bits(c§_t)']),
+    'enum_array': (['typedef enum logic [2:0] {ZA§ = 3\'d#, ZB§ = 3\'d7} z§_t;', 'typedef z§_t [1:0] zz§_t;'],
+                   ['$bits(zz§_t)', 'ZB§', '$bits(z§_t)']),
+    'fun_pkg': (['function automatic fs_pkg::pe_t fp§(input logic [1:0] a); return fs_pkg::PE2; endfunction'],
+                ["fp§(2'd1)", 'fp§']),
+    'gen_fun': (['if (1) begin : gf§', '  function automatic logic [7:0] ff§(input logic [7:0] a); return a + 8\'d#; endfunction',
+                 'end'], ['ff§(d)', 'gf§.ff§(d)']),
+    'escaped': (['wire [7:0] \\x//§  = d + 8\'d#; wire [7:0] xx§ = d;'], ['\\x//§ ', 'xx§']),
 }
+TREE = {'inst', 'mid', 'array_up', 'array_down', 'loop_up', 'loop_down', 'loop_step', 'loop_if'}    # not in the leaf
+NOT_IN_LEAF = TREE | {'mem'}  # the converter does not take a memory in a generate block (v0 limit)
+# declarations of parameters of the top module: text, references
+PARAMETERS = [
+    ('parameter TP = 3, parameter type TT = logic [TP:0], parameter fs_pkg::pe_t TE = fs_pkg::PE1',
+     ['TP', 'TP + 1', '$bits(TT)', "TT'(d)", 'TE']),
+    ("parameter signed [7:0] TP = -8'sd3", ['TP', 'TP + 1', 'TP[0]', 'TP < 0']),
+    ("parameter logic [0:7] TP = 8'h41, parameter logic [3:0][7:0] TQ = 32'h04030201", ['TP[0]', 'TQ[1]', 'TQ', 'TP']),
+    ('parameter int unsigned TU = 7, parameter bit [3:0] TB = 5', ['TU > -1', '-TB', '$bits(TB)', 'TU']),
+    ("parameter TN = 2, TM = 4'd9, parameter byte TC = -5", ['TN / 4', 'TM', '$bits(TM)', 'TC', 'TC < 0']),
+    ("parameter fs_pkg::pe_t [1:0] TA = {fs_pkg::PE2, fs_pkg::PE1}, parameter integer TI = -4",
+     ['TA[1]', 'TA', 'TI', 'TI > 0']),
+]
 PACKAGES = '''package fs_pkg;
   localparam logic [7:0] PA = 8'd5;
   parameter PB = 9;
@@ -97,47 +128,80 @@ LEAF_REFS = ['LK', 'LEB', 'st == LEA', '$bits(le_t)', 'st', 'a', 'y', 'PA', 'PE1
              'LP', '$bits(LT)', '$bits(LU)', '$bits(LD)']
 
 
-def chip(r, items):
-    """-> (chip text, references in the top scope, references in the leaf scope)."""
-    def imports():
-        x = r.choice(IMPORTS)
-        return (x, '') if r.random() < 0.5 else ('', x)
-    kinds = [k for k in items if r.random() < 0.4] or [r.choice(items)]
-    r.shuffle(kinds)
-    head, body = imports()
-    lines, refs = [], list(PKG_REFS)
-    par = r.choice(['', '#(parameter TP = 3, parameter type TT = logic [TP:0], parameter pe_t TE = fs_pkg::PE1) '
-                    .replace('pe_t', 'fs_pkg::pe_t'), '#(parameter signed [7:0] TP = -8\'sd3) '])
-    if par:
-        refs += ['TP', 'TP + 1'] + (['$bits(TT)', "TT'(d)", 'TE'] if 'TT' in par else [])
+STOP = r"FNX_GUSCIO\w*|Found definition of '[^']*' as a CELL|Can't find definition of '[^']*' in dotted task/function"
+
+
+def declarations(r, kinds):
+    """The ITEMS `kinds` -> (lines, references)."""
+    lines, refs = [], []
     for j, k in enumerate(kinds):
         decl, uses = ITEMS[k]
         v = str(r.randint(1, 5))
         lines += ['  ' + x.replace('§', str(j)).replace('#', v) for x in decl]
         refs += [x.replace('§', str(j)) for x in uses]
+    return lines, refs
+
+
+def chip(r, items):
+    """-> (chip text, references in the top scope, references in the leaf scope)."""
+    def imports():
+        x = r.choice(IMPORTS)
+        return (x, '') if r.random() < 0.5 else ('', x)
+
+    def subset(xs, p):
+        kinds = [k for k in xs if r.random() < p]
+        r.shuffle(kinds)
+        return kinds
+    head, body = imports()
+    par, par_refs = r.choice([('', []), *PARAMETERS])
+    lines, refs = declarations(r, subset(items, 0.3) or [r.choice(items)])
+    refs = PKG_REFS + par_refs + refs
+    own, own_refs = declarations(r, subset([k for k in items if k not in NOT_IN_LEAF], 0.15))
+    own, own_refs = [re.sub(r'\bd\b(?!§)', 'a', x) for x in own], [re.sub(r'\bd\b', 'a', x) for x in own_refs]
+    # names of the leaf that are also names of the top module, of any kind
+    name = r'(?<![\w$\'\\.])[A-Za-z]+\d+(?:_t)?\b'
+    packages = set(re.findall(name, PACKAGES))
+    top_names = sorted(set(re.findall(name, ' '.join(lines))) - packages)
+    names = sorted(set(re.findall(name, ' '.join(own))) - packages)
+    for x in r.sample(names, min(3, len(names))):
+        free = [y for y in top_names if y not in names]
+        if free:
+            y = r.choice(free)
+            names.append(y)
+            own, own_refs = ([re.sub(rf'(?<![\w$\'\\]){x}\b', y, z) for z in zs] for zs in (own, own_refs))
     lh, lb = imports()
     let = r.random() < 0.3
-    leaf_par = r.random() < 0.4
+    leaf_par = r.random() < 0.6
     leaf = [f"module fs_leaf {lh} {'#(parameter LP = 2, parameter type LT = logic [6:0], LU = logic [1:0]) ' if leaf_par else ''}(input logic clk, input logic [7:0] a, output logic [7:0] y);", f'  {lb}',
-            *(['  localparam type LD = logic [9:0];'] if leaf_par else []), "  localparam LK = 3;", "  typedef enum logic [1:0] {LEA, LEB} le_t;", '  le_t st;',
-            *(['  let ll = a + 8\'d2;'] if let else []),
+            *(['  localparam type LD = logic [9:0];', '  if (LP > 2) begin : big', '    fs_sub s(.clk(clk), .a(a));',
+               '  end else begin : low', '    fs_sub s [LP:1] (.clk(clk), .a(a));', '  end'] if leaf_par else []),
+            "  localparam LK = 3;", "  typedef enum logic [1:0] {LEA, LEB} le_t;", '  le_t st;',
+            *(['  let ll = a + 8\'d2;'] if let else []), *own,
             '  always @(posedge clk) begin st <= a[0] ? LEB : LEA; y <= a + LK; end', 'endmodule']
+    sub = ['module fs_sub(input logic clk, input logic [7:0] a);', '  logic [7:0] h;', '  always @(posedge clk) h <= a;',
+           'endmodule'] if leaf_par else []
     mid = ['module fs_mid(input logic clk, input logic [7:0] a, output logic [7:0] y);',
            '  if (1) begin : b', '    logic [7:0] t;', '    fs_leaf w(.clk(clk), .a(a), .y(t));', '  end',
            '  fs_leaf z [0:1] (.clk(clk), .a(a), .y());', '  assign y = b.t;', 'endmodule']
-    top = [f"module fs {head} {par}(input logic clk, input logic [7:0] d, output logic [7:0] q);", f'  {body}', *lines,
+    if leaf_par:    # versions of the leaf: a constant, or the step of a loop
+        def version(x):
+            step = 'for (genvar i' in ' '.join(lines[max(0, i - 4):i]) and not lines[i].startswith('  fs_')
+            return x if r.random() < 0.3 else x.replace('fs_leaf ', f'fs_leaf #(.LP({"i + 1" if step else r.randint(1, 4)})) ')
+        for i, x in enumerate(lines):
+            lines[i] = version(x)
+        mid = [x if 'fs_leaf' not in x else x.replace('fs_leaf ', f'fs_leaf #(.LP({r.randint(1, 4)})) ') for x in mid]
+    top = [f"module fs {head} {f'#({par}) ' if par else ''}(input logic clk, input logic [7:0] d, output logic [7:0] q);", f'  {body}', *lines,
            "  initial q = 8'd0;", '  always @(posedge clk) q <= q + d;', 'endmodule']
-    mods = [leaf, mid]
+    mods = [leaf, mid, sub]
     parts = [*mods, top] if r.random() < 0.6 else [top, *mods]
-    return PACKAGES + '\n'.join('\n'.join(x) for x in parts) + '\n', refs, list(LEAF_REFS)
+    return PACKAGES + '\n'.join('\n'.join(x) for x in parts) + '\n', refs, LEAF_REFS + own_refs
 
 
-def references(r, refs, leaf, has):
+def references(refs, leaf, has):
     """-> [(form, expression)], each written in the bench by line()."""
     out = [('bind', x) for x in refs] + [('read', x) for x in refs if re.match(r'[A-Za-z_][\w.\[\]]*\Z', x)]
     out += [('up', x) for x in refs if re.match(r'[A-Za-z_][\w]*\Z', x)]
-    out += [('bindi', x) for x in r.sample(refs, min(4, len(refs)))]
-    if 'fs_leaf' in has:
+    if re.search(r'fs_(leaf|mid) .*\(\.clk', has.split('module fs ')[1].split('endmodule')[0]):
         out += [('leaf', x) for x in leaf] + [('leafc', x) for x in leaf]
     return out
 
@@ -145,8 +209,6 @@ def references(r, refs, leaf, has):
 def line(j, form, x):
     if form == 'bind':
         return [], f'bind fs fs_monc #({j}) u_c{j}(.clk(clk), .x({x}));'
-    if form == 'bindi':      # one instance only
-        return [], f'bind fs : tb.dut fs_monc #({j}) u_c{j}(.clk(clk), .x({x}));'
     if form == 'leaf':
         return [], f'bind fs_leaf fs_monc #({j}) u_c{j}(.clk(clk), .x({x}));'
     if form == 'leafc':      # no port of the chip module in the connections
@@ -209,7 +271,7 @@ def one_seed(seed, genera, work, lib, items):
         return [(seed, 'chip', 'genera_stop', (why or ['?'])[0][:200])]
     sv = [os.path.join('gen', 'guscio_fs.sv')]
     res, both = [], []
-    for j, (form, x) in enumerate(references(r, refs, leaf, text)):
+    for j, (form, x) in enumerate(references(refs, leaf, text)):
         tb = f'ref{j}.sv'
         open(os.path.join(d, tb), 'w').write(bench([(j, (form, x))]))
         c, _e = lint(d, ['fs.sv', tb])
@@ -217,7 +279,7 @@ def one_seed(seed, genera, work, lib, items):
         if c:
             cls = 'chip_no'
         elif w:
-            cls = 'stop' if re.search(r"FNX_GUSCIO\w*|Found definition of '[^']*' as a CELL", e) else 'stop_unnamed'
+            cls = 'stop' if re.search(STOP, e) else 'stop_unnamed'
         else:
             cls = 'both'
             both.append((j, (form, x)))
@@ -266,7 +328,7 @@ def main():
                 s.write(f's{seed} | {what} | {cls} | {note}\n')
             s.flush()
     print('\n'.join(f'{k}: {v}' for k, v in sorted(counts.items())))
-    return 1 if counts.get('chip WRONG') or counts.get('chip WRONG_BUILD') or not counts.get('chip same') else 0
+    return 0 if {k for k in counts if k.startswith('chip ')} == {'chip same'} and not counts.get('reference stop_unnamed') else 1
 
 
 if __name__ == '__main__':

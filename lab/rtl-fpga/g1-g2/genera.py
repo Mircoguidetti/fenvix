@@ -264,6 +264,16 @@ soft solve specify specparam static string strong strong0 strong1 struct super s
 sync_reject_on table tagged task this throughout time timeprecision timeunit tran tranif0 tranif1 tri tri0 tri1 triand
 trior trireg type typedef union unique unique0 unsigned until until_with untyped use uwire var vectored virtual void
 wait wait_order wand weak weak0 weak1 while wildcard wire with within wor xnor xor'''.split())
+# IEEE 1364-2005 Annex B
+VERILOG_KEYWORDS = set('''always and assign automatic begin buf bufif0 bufif1 case casex casez cell cmos config
+deassign default defparam design disable edge else end endcase endconfig endfunction endgenerate endmodule endprimitive
+endspecify endtable endtask event for force forever fork function generate genvar highz0 highz1 if ifnone incdir include
+initial inout input instance integer join large liblist library localparam macromodule medium module nand negedge nmos
+nor noshowcancelled not notif0 notif1 or output parameter pmos posedge primitive pull0 pull1 pulldown pullup
+pulsestyle_onevent pulsestyle_ondetect rcmos real realtime reg release repeat rnmos rpmos rtran rtranif0 rtranif1
+scalared showcancelled signed small specify specparam strong0 strong1 supply0 supply1 table task time tran tranif0
+tranif1 tri tri0 tri1 triand trior trireg unsigned use uwire vectored wait wand weak0 weak1 while wire wor xnor
+xor'''.split())
 
 
 def _vname(x):
@@ -281,96 +291,99 @@ def _module_name(m):
 def internals(tree, top, types, packages=()):
     """What a bench could reach inside the chip by name, from Verilator's tree (`--json-only`):
     - 'params': [(name, value, real, type)] for the parameters of the top module a bench can override (#(), defparam),
-      in order, with their elaborated default value written as a Verilog constant, and the `package::type` of an enum
-      parameter or '' (external reviewer of round 31, LOW: `%p` of `dut.INIT`, chip `B`, wrapper `1`) (external reviewer of round 30,
-      MEDIUM: `#(.STEP(5))` passed silently with -Wno-PINNOTFOUND, chip q 24, wrapper q 8);
-    - 'top': the names declared in the top module that are not ports or overridable parameters (signals,
-      localparams, instances, types, the literals of the enums declared there), and 'modules': {module or interface
-      name: its names, ports included} for the others. Types and enum literals: external reviewer of round 31, HIGH
-      (a bench bind with `.x(S2)`, chip `mon x 02`, wrapper `mon x 00`; `.x($bits(s_t))`, chip 7, wrapper 1).
-    A bench `bind` that connects one of these names, or a hierarchical read `dut.cnt`, found an implicit net equal
-    to 0 in the wrapper (external reviewer of round 30, HIGH): the wrapper has an instance with each name, so the
-    build stops (MISURATO: "Found definition of 'cnt' as a CELL but expected a variable")."""
-    nodes = []
+      in order, with their elaborated default value written as a Verilog constant (external reviewer of round 30,
+      MEDIUM: `#(.STEP(5))` passed silently with -Wno-PINNOTFOUND, chip q 24, wrapper q 8) and their elaborated type
+      (_type_text): without it `dut.TAB[1]` of a `logic [3:0][7:0]` read one bit (round 32, HIGH, four reviewers);
+    - 'names': {module or interface name: the names it declares, as far as the tree shows them: signals, constants,
+      types, enum literals, instances}. The tree does not show all of them, see _marked_names;
+    - 'enums': the literals of every enum outside the packages, 'package_names': those inside;
+    - 'mirror', 'no_mirror': see _mirror."""
+    nodes, enums, package_names = [], set(), set()
 
     def visit(n):
         if isinstance(n, dict):
             if n.get('type') in ('MODULE', 'IFACE'):
                 nodes.append(n)
+            elif n.get('type') == 'ENUMDTYPE':
+                (package_names if (n.get('typedefName') or '').partition('::')[0] in packages else enums).update(
+                    i.get('name') for i in n.get('itemsp') or [])
             for v in n.values():
                 visit(v)
         elif isinstance(n, list):
             for v in n:
                 visit(v)
     visit(tree)
-    params, top_names, modules, cells, reals = [], [], {}, set(), []
-
-    def find_reals(n, where):
-        if isinstance(n, dict):
-            if n.get('type') == 'VAR' and types.get(n.get('dtypep'), {}).get('keyword') in ('real', 'realtime'):
-                reals.append(f'{where}.{n.get("name")}')
-            for v in n.values():
-                find_reals(v, where)
-        elif isinstance(n, list):
-            for v in n:
-                find_reals(v, where)
+    params, names = [], {}
     for m in nodes:
-        find_reals(m.get('stmtsp'), _module_name(m))
-        names = []
+        k = _module_name(m) if m.get('name') != top else top
+        mine = names.setdefault(k, [])
         for n in m.get('stmtsp', []):
-            if not isinstance(n, dict):
+            if not isinstance(n, dict) or n.get('type') not in ('VAR', 'CELL', 'TYPEDEF'):
                 continue
-            if n.get('type') == 'PARAMTYPEDTYPE' and m.get('name') == top:
-                continue        # written from the text (see _header_parameters)
-            if n.get('type') in ('TYPEDEF', 'PARAMTYPEDTYPE'):
-                names += _declared(n, types)
+            if k == top and n['type'] == 'VAR' and n.get('varType') == 'GPARAM':
+                params.append((n['name'], *_parameter_value(n, types), _type_text(n.get('dtypep'), types, packages)))
                 continue
-            if n.get('type') not in ('VAR', 'CELL'):
+            if k == top and n['type'] == 'VAR' and n.get('isPrimaryIO'):
                 continue
-            x = _declared(n, types)[0]
-            if m.get('name') == top and n.get('type') == 'VAR' and n.get('varType') == 'GPARAM':
-                c = (n.get('valuep') or [{}])
-                c = c[0] if isinstance(c, list) else c
-                v = str(c.get('name', '')) if c.get('type') == 'CONST' else ''
-                ty = types.get(n.get('dtypep'), {})
-                while ty.get('type') in ('REFDTYPE',) and ty.get('dtypep') not in (None, ty.get('addr')):
-                    ty = types.get(ty.get('dtypep'), {})
-                if re.fullmatch(r"\d+'s?h[0-9a-f]+", v):
-                    if ty.get('signed') and "'s" not in v:
-                        v = v.replace("'h", "'sh")
-                    e = _enum_port_type(n, types, packages)
-                    params.append((x, f"{e[0]}'({v})" if e else v, False, e[0] + ' ' if e else ''))
-                elif re.fullmatch(r'-?\d+(\.\d+)?(e[-+]?\d+)?', v) and ty.get('keyword') in ('real', 'realtime'):
-                    params.append((x, v, True, ''))
-                else:
-                    raise ErroreGuscio(f'parameter {x} of the top module with value {v or "(none)"}: the wrapper '
-                                       f'cannot write it (form not proven)')
-                continue
-            if m.get('name') == top and n.get('type') == 'VAR' and n.get('isPrimaryIO'):
-                continue
-            if n.get('type') == 'CELL':
-                cells.add(x)
-            names.append(x)
-        names = list(dict.fromkeys(names))
-        if m.get('name') == top:
-            top_names = names
-        else:
-            k = _module_name(m)
-            modules.setdefault(k, [])
-            modules[k] = list(dict.fromkeys(modules[k] + names))
+            mine += _declared(n, types)
     mirror, why = _mirror(nodes, top, types)
-    return {'params': params, 'top': top_names, 'modules': modules, 'cells': cells, 'reals': list(dict.fromkeys(reals)),
-            'mirror': mirror, 'no_mirror': why}
+    return {'params': params, 'names': {k: list(dict.fromkeys(v)) for k, v in names.items()},
+            'enums_in_modules': enums, 'package_names': package_names, 'mirror': mirror, 'no_mirror': why}
+
+
+def _parameter_value(n, types):
+    """-> (elaborated value of a parameter as a Verilog constant, True for a real one)."""
+    c = (n.get('valuep') or [{}])
+    c = c[0] if isinstance(c, list) else c
+    v = str(c.get('name', '')) if c.get('type') == 'CONST' else ''
+    ty = types.get(n.get('dtypep'), {})
+    while ty.get('type') == 'REFDTYPE' and ty.get('dtypep') not in (None, ty.get('addr')):
+        ty = types.get(ty.get('dtypep'), {})
+    if re.fullmatch(r"\d+'s?h[0-9a-f]+", v):
+        v = v.replace("'sh", "'h")
+        return (v.replace("'h", "'sh") if ty.get('signed') else v), False
+    if re.fullmatch(r'-?\d+(\.\d+)?(e[-+]?\d+)?', v) and ty.get('keyword') in ('real', 'realtime'):
+        return v, True
+    raise ErroreGuscio(f'parameter {n.get("name")} of the top module with value {v or "(none)"}: the wrapper '
+                       f'cannot write it (form not proven)')
+
+
+ATOMS = {'int': True, 'byte': True, 'shortint': True, 'longint': True, 'integer': True, 'time': False,
+         'real': False, 'realtime': False, 'shortreal': False}     # keyword: signed when nothing is said
+
+
+def _type_text(a, types, packages):
+    """A type of Verilator's tree as SystemVerilog text with numbers for the ranges (`logic signed [3:0][0:7]`,
+    `pkg::st_t [1:0]`), or None for one the wrapper cannot name (an enum or a struct outside the packages)."""
+    dims = ''
+    for _ in range(100):
+        t = types.get(a, {})
+        kind = t.get('type')
+        if kind == 'PACKARRAYDTYPE' and re.fullmatch(r'\[-?\d+:-?\d+\]', t.get('declRange') or ''):
+            dims += t['declRange']
+            a = t.get('refDTypep')
+        elif kind in ('REFDTYPE', 'PARAMTYPEDTYPE') and t.get('dtypep') != t.get('addr'):
+            a = t.get('dtypep')
+        elif kind == 'BASICDTYPE' and t.get('keyword') in ATOMS:
+            sign = '' if bool(t.get('signed')) == ATOMS[t['keyword']] or t['keyword'].endswith(('real', 'realtime')) \
+                else ' signed' if t.get('signed') else ' unsigned'
+            return None if dims else t['keyword'] + sign
+        elif kind == 'BASICDTYPE' and t.get('keyword') in ('logic', 'bit', 'reg'):
+            r = f'[{t["range"]}]' if t.get('range') else ''
+            return ' '.join(x for x in (t['keyword'], 'signed' if t.get('signed') else '', dims + r) if x)
+        elif kind in ('ENUMDTYPE', 'STRUCTDTYPE', 'UNIONDTYPE'):
+            pkg, _sep, name = (t.get('typedefName') or '').partition('::')
+            return f'{t["typedefName"]} {dims}'.strip() if pkg in packages and SIMPLE_NAME.match(name) else None
+        else:
+            return None
+    return None
 
 
 def _declared(n, types):
-    """The names a VAR or TYPEDEF node of Verilator's tree puts in its scope: a type also the literals of its enum."""
+    """The names a VAR, CELL or TYPEDEF node of Verilator's tree puts in its scope: a type also the literals of its
+    enum."""
     if n.get('type') in ('VAR', 'CELL'):
-        x = n.get('name', '')
-        if RISERVATI.match(x) or x.startswith('FNX_'):
-            raise ErroreGuscio(f'name {x} in the chip: the wrapper uses names that start with fnx_ and FNX_ '
-                               f'(form not proven)')
-        return [x]
+        return [n.get('name', '')]
     e = types.get(n.get('dtypep'), {})
     out = [i['name'] for i in e.get('itemsp') or [] if i.get('type') == 'ENUMITEM'] \
         if e.get('type') == 'ENUMDTYPE' and '::' not in (e.get('typedefName') or '') else []
@@ -386,23 +399,28 @@ def _mirror(nodes, top, types):
     sub-module): a bench `bind inc8 mon u();` puts one `mon` in each instance of inc8, and with %m it prints the path.
     So the wrapper copies the chip's instances, generate blocks, loops and instance arrays with the same names,
     each instance a placeholder: a bind then makes as many instances, with the same paths, as with the chip.
-    -> {'top': items, 'modules': {name: items}} from Verilator's elaborated tree, items = tuple, in order, of
-    ('cell', name, module), ('block', name, items) and, inside a block, ('mark', name, '') for a declared name (the
-    marker stops a bench read of `dut.g.w` and says why); and ''. Or None and the reason (written in the report) when
-    a module has two elaborated versions with different instances (parameters that change them) or a form the copy
-    cannot write: then each placeholder has one instance of its own (fnx_dup) and a bind with no connection into a
-    sub-module is a limit (RISULTATI)."""
-    orig = {m.get('addr'): _module_name(m) for m in nodes}
+    A module has one version for each set of parameter values, and Verilator runs the bound instances version by
+    version, so the placeholders have versions too (parameter FNX_GUSCIO_V, round 32, MEDIUM: other order).
+    -> ({'top': lines, 'modules': {name: lines}, 'marks': names, 'paths': {name: path of its first copy},
+    'direct': {name: names of the instances and blocks right inside}}, ''), or (None, the reason, written in the
+    report) for a form the copy cannot write: then each placeholder has one instance of its own (fnx_dup) and a bind
+    with no connection into a sub-module is a limit (RISULTATI)."""
+    by_addr = {m.get('addr'): m for m in nodes}
+    seen, items_of, versions = {}, {}, {}      # items per version; versions: {module name: [address, ...]}
 
     def items(xs, block=False):
+        """('cell', name, version address), ('block', name, items) and, inside a block, ('mark', name, '') for a
+        declared name (its marker stops a bench read of `dut.g.w` and says why), in the chip's order (the order of
+        the bound instances' initial blocks)."""
         out = []
         for n in xs or []:
             if not isinstance(n, dict):
                 continue
             if n.get('type') == 'CELL':
-                if n.get('modp') not in orig:
+                if n.get('modp') not in by_addr:
                     raise NotMirrored(f'instance {n.get("name")} of an unknown module')
-                out.append(('cell', n.get('name'), orig[n['modp']]))
+                out.append(('cell', n.get('name'), n['modp']))
+                version(n['modp'])
             elif n.get('type') == 'GENBLOCK' and n.get('name') is None:
                 # a block without a scope of its own (the `else if` of a generate if, IEEE 1800-2017 27.5:
                 # MISURATO in picorv32.v, its genblk1 is a direct item of the module)
@@ -416,96 +434,144 @@ def _mirror(nodes, top, types):
                     # `for (genvar i ...) begin : lu` (fuzz_scope.py: the whole copy was dropped)
                     continue
                 out.append(('block', n.get('name'), inner))
-        return tuple(out)      # in the chip's order (the order of the bound instances' initial blocks)
+        return tuple(out)
 
-    def canon(s):
-        return tuple(sorted((x[0], x[1], canon(x[2]) if x[0] == 'block' else x[2]) for x in s))
+    def version(a):
+        if a not in seen:
+            xs = versions.setdefault(_module_name(by_addr[a]), [])
+            seen[a] = len(xs)
+            xs.append(a)
+            items_of[a] = items(by_addr[a].get('stmtsp'))
+
+    def cell(name, contexts):
+        """`module #(...)` of the instances of one name: the version can depend on the context."""
+        mods = {_module_name(by_addr[a]) for _env, a in contexts}
+        if len(mods) != 1:
+            raise NotMirrored(f'instance {name} of different modules')
+        k = mods.pop()
+        v = f', .FNX_GUSCIO_V({_choice([(env, seen[a]) for env, a in contexts])})' if len(versions[k]) > 1 else ''
+        return f'{_mirror_name(k)} #(.FNX_GUSCIO_PLACEHOLDER(2){v})'
     try:
-        mods, top_items = {}, None
-        for m in nodes:
-            s = items(m.get('stmtsp'))
-            if m.get('name') == top:
-                top_items = s
-                continue
-            k = _module_name(m)
-            if canon(mods.setdefault(k, s)) != canon(s):
-                raise NotMirrored(f'module {k}: elaborated versions with different instances')
-        _mirror_lines(top_items, 0)
-        for s in mods.values():
-            _mirror_lines(s, 0)
-        return {'top': top_items, 'modules': mods}, ''
+        tops = [m for m in nodes if m.get('name') == top]
+        top_items = items(tops[0].get('stmtsp')) if tops else ()
+        marks = []
+        lines = {k: _mirror_lines([({'FNX_GUSCIO_V': i}, items_of[a]) for i, a in enumerate(xs)], cell, marks)
+                 for k, xs in versions.items()}
+        out = {'top': _mirror_lines([({}, top_items)], cell, marks), 'modules': lines,
+               'marks': list(dict.fromkeys(marks)), 'paths': {}, 'direct': {}}
     except NotMirrored as e:
         return None, str(e)
 
-
-def _mirror_lines(its, depth, ind='  '):
-    """Verilog lines for the items of _mirror (placeholder instances, generate blocks, loops and instance
-    arrays with the chip's names); raises NotMirrored for what it cannot write the same."""
-    def split(x):
-        m = re.fullmatch(r'(.+)\[(-?\d+)\]', x)
-        return (m.group(1), int(m.group(2))) if m else (x, None)
-
-    def name(x):
-        if re.fullmatch(r'[!-~]+', x) and '[' not in x:
-            return _vname(x)
-        raise NotMirrored(f'name {x}')
-    out, groups = [], {}
-    for it in its:
-        b, i = split(it[1]) if it[0] != 'mark' else (it[1], None)
-        groups.setdefault((it[0], b), []).append((i, it))
-    for (kind, b), xs in groups.items():
-        if kind == 'mark':
-            out.append(f'{ind}{_marker(xs[0][1][1])} {_vname(xs[0][1][1])} ();')
-            continue
-        idx = [i for i, _it in xs]      # in the chip's order, up or down
-        if None in idx:
-            if len(xs) != 1:
-                raise NotMirrored(f'{b} with and without an index')
-            it = xs[0][1]
-            if kind == 'cell':
-                out.append(f'{ind}{name(it[2])} #(.FNX_GUSCIO_PLACEHOLDER(2)) {name(it[1])}();')
-            else:
-                out += [f'{ind}if (1) begin : {name(it[1])}', *_mirror_lines(it[2], depth + 1, ind + '  '), f'{ind}end']
-            continue
-        step = idx[1] - idx[0] if len(idx) > 1 else 1
-        if any(y - x != step for x, y in zip(idx, idx[1:])) or not step or len({repr(it[2]) for _i, it in xs}) != 1:
-            raise NotMirrored(f'{b}: indexes not at the same distance, or different contents')
-        it = xs[0][1]
-        if kind == 'cell':
-            out.append(f'{ind}{name(it[2])} #(.FNX_GUSCIO_PLACEHOLDER(2)) {name(b)} [{idx[0]}:{idx[-1]}] ();')
-        else:
-            g = f'fnx_gv{depth}'
-            out += [f'{ind}for (genvar {g} = {idx[0]}; {g} {"<=" if step > 0 else ">="} {idx[-1]}; {g} = {g} + ({step})) '
-                    f'begin : {name(b)}',
-                    *_mirror_lines(it[2], depth + 1, ind + '  '), f'{ind}end']
-    return out
-
-
-def _mirror_paths(mirror):
-    """{module name: hierarchical path of its first copy from the wrapper module}, for the mark checks."""
-    paths = {}
-
     def walk(its, pre):
+        for kind, n, x in its:
+            m = re.fullmatch(r'(.+)(\[-?\d+\])', n)
+            p = pre + (_vname(m.group(1)) + m.group(2) if m else _vname(n))
+            if kind == 'block':
+                walk(x, p + '.')
+            elif kind == 'cell' and _module_name(by_addr[x]) not in out['paths']:
+                out['paths'][_module_name(by_addr[x])] = p
+                walk(items_of[x], p + '.')
+    walk(top_items, '')
+    for k, its in [(top, top_items), *((k, items_of[a]) for k, xs in versions.items() for a in xs)]:
+        out['direct'].setdefault(k, set()).update(re.sub(r'\[-?\d+\]\Z', '', x[1]) for x in its)
+    return out, ''
+
+
+def _condition(yes, no):
+    """A constant expression true in the contexts `yes` and false in `no` (contexts: {parameter or genvar: value})."""
+    def any_of(xs):
+        return ' || '.join(xs)
+    if not no:
+        return '1'
+    for var in reversed(list(yes[0])):      # one variable is enough, most of the times
+        a, b = (list(dict.fromkeys(e[var] for e in xs)) for xs in (yes, no))
+        if not set(a) & set(b):
+            return any_of(f'{var} == {x}' for x in a) if len(a) <= len(b) else f'!({any_of(f"{var} == {x}" for x in b)})'
+    def full(xs):
+        return any_of('(' + ' && '.join(f'{k} == {v}' for k, v in e.items()) + ')' for e in xs)
+    return full(yes) if len(yes) <= len(no) else f'!({full(no)})'
+
+
+def _choice(pairs):
+    """An expression with the value of each (context, value) pair."""
+    values = list(dict.fromkeys(v for _e, v in pairs))
+    out = str(values[-1])
+    rest = [e for e, v in pairs if v == values[-1]]
+    for x in reversed(values[:-1]):
+        mine = [e for e, v in pairs if v == x]
+        out = f'({_condition(mine, rest)}) ? {x} : {out}'
+        rest += mine
+    return f'({out})' if len(values) > 1 else out
+
+
+def _mirror_name(x):
+    if re.fullmatch(r'[!-~]+', x) and '[' not in x:
+        return _vname(x)
+    raise NotMirrored(f'name {x}')
+
+
+def _mirror_lines(contexts, cell, marks, depth=0, ind='  '):
+    """Verilog lines for the items of _mirror (placeholder instances, generate blocks, loops and instance arrays with
+    the chip's names); raises NotMirrored for what it cannot write the same. contexts: [({parameter or genvar: value},
+    items)], what the scope has inside for each version of the module and each step of the loops around: items that are
+    not in all of them go in a generate if or in the bounds of a loop."""
+    if all(its == contexts[0][1] for _e, its in contexts):
+        contexts = [({}, contexts[0][1])] if len(contexts) > 1 else contexts
+    groups = []        # per context: {(kind, name): [(index, item)]}
+    order = []
+    for _env, its in contexts:
+        g, at = {}, 0
         for it in its:
-            if it[0] == 'mark':
-                continue
-            m = re.fullmatch(r'(.+)(\[-?\d+\])', it[1])
-            p = pre + (_vname(m.group(1)) + m.group(2) if m else _vname(it[1]))
-            if it[0] == 'cell':
-                if it[2] not in paths:
-                    paths[it[2]] = p
-                    walk(mirror['modules'].get(it[2], ()), p + '.')
-            else:
-                walk(it[2], p + '.')
-    walk(mirror['top'], '')
-    return paths
-
-
-def _mirror_marks(mirror):
-    """The names with a marker inside the generate blocks of the copy."""
-    def walk(its):
-        return [x for it in its for x in ([it[1]] if it[0] == 'mark' else walk(it[2]) if it[0] == 'block' else [])]
-    return [x for its in [mirror['top'], *mirror['modules'].values()] for x in walk(its)] if mirror else []
+            m = re.fullmatch(r'(.+)\[(-?\d+)\]', it[1]) if it[0] != 'mark' else None
+            key = (it[0], m.group(1)) if m else it[:2]
+            if key not in g:
+                if key not in order:
+                    order.insert(at, key)
+                at = order.index(key) + 1
+            g.setdefault(key, []).append((int(m.group(2)) if m else None, it[2]))
+        groups.append(g)
+    out = []
+    envs = [e for e, _its in contexts]
+    for kind, b in order:
+        if kind == 'mark':
+            marks.append(b)
+            out.append(f'{ind}{_marker(b)} {_vname(b)} ();')
+            continue
+        have = [(e, g[(kind, b)]) for e, g in zip(envs, groups) if (kind, b) in g]
+        no = [e for e, g in zip(envs, groups) if (kind, b) not in g]
+        indexed = {i is not None for _e, xs in have for i, _x in xs}
+        if len(indexed) != 1 or (indexed == {False} and any(len(xs) != 1 for _e, xs in have)):
+            raise NotMirrored(f'{b} with and without an index, or twice')
+        if kind == 'cell':
+            if no:
+                raise NotMirrored(f'instance {b} only in some versions of its module')
+            dims = ''
+            if indexed == {True}:
+                if any(len({x for _i, x in xs}) != 1 for _e, xs in have):
+                    raise NotMirrored(f'instance array {b} with different versions')
+                dims = f'[{_choice([(e, xs[0][0]) for e, xs in have])}:{_choice([(e, xs[-1][0]) for e, xs in have])}] '
+            out.append(f'{ind}{cell(b, [(e, xs[0][1]) for e, xs in have])} {_mirror_name(b)} {dims}();')
+            continue
+        if indexed == {False}:
+            out += [f'{ind}if ({_condition([e for e, _xs in have], no)}) begin : {_mirror_name(b)}',
+                    *_mirror_lines([(e, xs[0][1]) for e, xs in have], cell, marks, depth + 1, ind + '  '), f'{ind}end']
+            continue
+        # a loop: from the first index to one past the last, up or down, by the distance between the indexes
+        g = f'fnx_gv{depth}'
+        first, end, steps = [(e, 0) for e in no], [(e, 0) for e in no], []
+        for e, xs in have:
+            idx = [i for i, _x in xs]
+            step = [y - x for x, y in zip(idx, idx[1:])] or [1]
+            if 0 in step or len({x > 0 for x in step}) != 1:
+                raise NotMirrored(f'{b}: indexes that do not go up or down')
+            first.append((e, idx[0]))
+            end.append((e, idx[-1] + step[-1]))
+            steps += [({**e, g: i}, s) for i, s in zip(idx, step + step[-1:])]
+        out += [f'{ind}for (genvar {g} = {_choice(first)}; {g} != {_choice(end)}; {g} = {g} + ({_choice(steps)})) '
+                f'begin : {_mirror_name(b)}',
+                *_mirror_lines([({**e, g: i}, x) for e, xs in have for i, x in xs], cell, marks, depth + 1, ind + '  '),
+                f'{ind}end']
+    return out
 
 
 def _larghezza_tipo(a, tipi):
@@ -1187,6 +1253,7 @@ UNIT_SKIP = re.compile(
     r'|/\*.*?\*/|//[^\n]*'                         # the comments `verilator -E` keeps (/*verilator lint_off*/)
     r'|`(?:' + '|'.join(rf'{k}(?![\w$]){v}' for k, v in DIRECTIVE_ARGS.items()) + r')'
     r'|`[A-Za-z_][A-Za-z0-9_$]*', re.S)
+BLANK = re.compile(r'(?P<escaped>\\\S+)|' + UNIT_SKIP.pattern, re.S)
 
 
 def _unit_items(text, elements=None):
@@ -1201,7 +1268,7 @@ def _unit_items(text, elements=None):
     import ipkg::*; from a macro). `endmodule : name` labels are skipped (round 29, MEDIUM: a false stop); escaped
     names (\\inc8$1) are one word. -> the first words of those items; `elements`, if given, gets (keyword, name,
     start, end) for each design element at the top level, with its offsets in `text`."""
-    s = UNIT_SKIP.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)   # same length: offsets stay
+    s = _blank(text)   # same length: offsets stay
     words = re.finditer(r'\\\S+|[A-Za-z_][A-Za-z0-9_$]*|[^\sA-Za-z_]', s)
     items, stack, after, start, label = [], [], None, 0, 0
     for w in words:
@@ -1254,26 +1321,51 @@ def _unit_items(text, elements=None):
     return items
 
 
-def _module_scope(text):
-    """What the text of a module or interface (after `verilator -E`) puts in its own scope and Verilator's tree does
-    not keep: -> (its `import package::...;` items before the ports, the ones after, and the names of its `let`,
-    functions and tasks, which the tree drops when the chip does not use them). A bench bind
-    resolves the names of its connections in the scope of the target module, so with `.idle(st == IDLE)` and IDLE
-    imported from a package the wrapper made an implicit net equal to 0 (external reviewer of round 31, HIGH: chip
-    `mon idle 1 ok 1`, wrapper `mon idle 0 ok 1`): the wrapper and the placeholders repeat the imports. An import or a
-    `let` inside a function, a task, a class, a nested module, a begin block (generate or not) or parentheses is not
-    in the module's scope."""
-    s = UNIT_SKIP.sub(lambda m: ('"' if m.group(0)[0] == '"' else ' ') + re.sub(r'[^\n]', ' ', m.group(0)[1:]), text)
+def _blank(text, string=' '):
+    """The chip text (after `verilator -E`) with strings, attributes, comments and directives as spaces, same length;
+    a string starts with `string`. An escaped name stays (round 32, MEDIUM: the `//` of `\\a//b ` was a comment)."""
+    return BLANK.sub(lambda m: m.group(0) if m.group('escaped') else
+                     (string if m.group(0)[0] == '"' else ' ') + re.sub(r'[^\n]', ' ', m.group(0)[1:]), text)
+
+
+WORD = r"(?<![\w$'`])[A-Za-z_][\w$]*"       # not a system task, a directive or a digit of a number (8'hff)
+
+
+def _words(text):
+    """The names written in a chip text: no keywords (an escaped `\\import ` is a name)."""
+    return {x.lstrip('\\') for x in re.findall(rf'\\\S+|{WORD}', _blank(text)) if x not in SV_KEYWORDS}
+
+
+def _old_keywords(text, start):
+    """True if the chip text (after `verilator -E`) is Verilog 1995/2001/2005 at `start`, from `begin_keywords`."""
+    versions = []
+    for m in re.finditer(r'`begin_keywords[ \t]*"([^"\n]*)"|`end_keywords\b', text[:start]):
+        if m.group(1):
+            versions.append(m.group(1))
+        elif versions:
+            versions.pop()
+    return bool(versions) and versions[-1].startswith('1364')
+
+
+def _escape_new_keywords(text):
+    """A Verilog 1995/2001/2005 text with its names that are SystemVerilog keywords (`reg [7:0] import;`) written as
+    escaped names, so that the readers below take them as names (gstack reviewer of round 32, LOW: a false stop)."""
+    return re.sub(rf'{BLANK.pattern}|(?P<word>{WORD})', lambda m: f'\\{m.group(0)} ' if m.group('word') and
+                  m.group(0) in SV_KEYWORDS - VERILOG_KEYWORDS else m.group(0), text, flags=re.S)
+
+
+def _module_imports(text):
+    """The `import package::...;` items in the scope of a module or interface (text after `verilator -E`): -> (those
+    before the ports, those after). A bench bind resolves the names of its connections in the scope of the target
+    module, so with `.idle(st == IDLE)` and IDLE imported from a package the wrapper made an implicit net equal to 0
+    (external reviewer of round 31, HIGH: chip `mon idle 1 ok 1`, wrapper `mon idle 0 ok 1`): the wrapper and the
+    placeholders repeat the imports. An import inside a function, a task, a class, a nested module, a generate or
+    begin block, or parentheses is not in the module's scope."""
+    s = _blank(text, '"')
     ends = {'begin': 'end', 'function': 'endfunction', 'task': 'endtask', 'class': 'endclass', 'module': 'endmodule',
             'macromodule': 'endmodule', 'interface': 'endinterface'}
     words = re.finditer(r'\\\S+|`?[A-Za-z_][A-Za-z0-9_$]*|[^\sA-Za-z_]', s)
-    imports, names, stack, paren, prev, header = ([], []), [], [], 0, '', True
-
-    def rest():   # to the `;` of this item
-        for y in words:
-            if y.group(0) == ';':
-                return y.end()
-        return len(s)
+    imports, stack, paren, prev, header = ([], []), [], 0, '', True
     next(words, None)   # the module's own keyword
     for w in words:
         x = w.group(0)
@@ -1288,68 +1380,96 @@ def _module_scope(text):
             pass
         elif x in ends and (not stack or stack[-1] in ('begin', 'module', 'macromodule', 'interface') or
                             stack[-1] == x == 'class'):
-            if x in ('function', 'task') and not stack:
-                m = re.compile(r'(?:\[[^\]]*\]|[^;(\[])*?(\\\S+|[A-Za-z_][A-Za-z0-9_$]*)\s*[;(]').match(s, w.end())
-                if m and '.' not in m.group(0) and '::' not in m.group(0):   # not `function void intf.f();`
-                    names.append(m.group(1).lstrip('\\'))
             stack.append(x)
         elif x in ('import', 'export') and not stack:
-            if re.match(r'\s*"', s[w.end():]):      # DPI
-                rest()
-                x = ';'
-            elif x == 'import':
-                imports[not header].append(' '.join(s[w.start():rest()].split()))
-                x = ';'
-        elif x == 'let' and not stack:
-            n = next(words, None)
-            if n is not None:
-                names.append(n.group(0).lstrip('\\'))
-            rest()
+            dpi, end = re.match(r'\s*"', s[w.end():]), len(s)
+            for y in words:     # to the `;` of this item
+                if y.group(0) == ';':
+                    end = y.end()
+                    break
+            if x == 'import' and not dpi and prev not in (')', 'else', ':'):    # `if (1) import p::X;`: a block
+                imports[not header].append(' '.join(s[w.start():end].split()))
             x = ';'
         prev = x
-    # type parameters are not in the tree either: `$bits(T)` in a bind gave 1 (own check, round 31)
-    names += [m.group(1).lstrip('\\') for m in re.finditer(r'(?:\b(?:parameter|localparam)|,)\s*type\s+(\\\S+|\w[\w$]*)', s)]
-    if (any(imports) or names) and (stack or paren):
+    if any(imports) and (stack or paren):
         raise ErroreGuscio('the scope of the imports of a chip module is not clear (form not proven)')
-    return (*imports, names)
+    return imports
 
 
-def _header_parameters(text, top=False):
-    """The `#(...)` of a module's text (after `verilator -E`): [(name, type parameter, localparam, default as
-    written)] in order. Verilator's tree has no type parameters of the top module (testing specialist, round 31: a
-    bench `#(.T(logic [3:0]))` passed with -Wno-PINNOTFOUND)."""
-    s = UNIT_SKIP.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
+def _parameters(text):
+    """The parameters of a module as they are written (text after `verilator -E`): [(name, kind, localparam, words
+    before the name, default)], kind 'type' for a type parameter, 'typed' or '' (only a name, or a sign and a name);
+    first the ones of the `#(...)`, then -> (header ones, `parameter` items of the body). Verilator's tree has no type
+    parameters of the top module (testing specialist, round 31: a bench `#(.T(logic [3:0]))` passed with
+    -Wno-PINNOTFOUND), and does not say which value parameters have no type of their own."""
+    s = _blank(text)
+
+    def split(a):
+        """The pieces between commas from offset a to the `)` or `;` that ends the list -> (pieces, end)."""
+        depth, start, pieces = 0, a, []
+        for i in range(a, len(s)):
+            if s[i] in '([{':
+                depth += 1
+            elif s[i] in ')]}' and depth:
+                depth -= 1
+            elif s[i] in ');' or (s[i] == ',' and not depth):
+                pieces.append((start, i))
+                start = i + 1
+                if s[i] != ',':
+                    return pieces, i
+        return pieces, len(s)
+
+    def read(pieces):
+        out, local, kind, sign = [], False, '', []
+        for a, b in pieces:
+            left, eq, _r = s[a:b].partition('=')
+            w = re.findall(r'\\\S+|[\w$]+|\[[^\]]*\]|\S', left)
+            while w and w[-1].startswith('['):      # unpacked dimensions
+                w.pop()
+            if not w:
+                continue
+            if w[0] in ('parameter', 'localparam'):
+                local, kind, sign = w.pop(0) == 'localparam', '', []
+            if w[0] == 'type':
+                kind = 'type'
+            elif len(w) > 1:
+                sign = w[:-1] if set(w[:-1]) <= {'signed', 'unsigned'} else []
+                kind = '' if sign else 'typed'
+            out.append((w[-1].lstrip('\\'), kind, local, sign, ' '.join(text[a + len(left) + 1:b].split()) if eq else ''))
+        return out
     m = re.compile(r'\s*\w+(?:\s+(?:static|automatic))?\s+(?:\\\S+|[\w$]+)\s*(?:import\b[^;]*;\s*)*(#\s*\()?').match(s)
-    if top and re.search(r'\bparameter\s+type\b', s) and not (m and m.group(1)):
-        raise ErroreGuscio('a type parameter declared outside the `#(...)` of the module (form not proven)')
-    if not m or not m.group(1):
-        return []
-    out, depth, start, pieces = [], 0, m.end(), []
-    for i in range(m.end(), len(s)):
-        if s[i] in '([{':
-            depth += 1
-        elif s[i] in ')]}' and depth:
-            depth -= 1
-        elif s[i] == ')' or (s[i] == ',' and not depth):
-            pieces.append((start, i))
-            start = i + 1
-            if s[i] == ')':
-                break
-    local = typ = False
-    for a, b in pieces:
-        left, eq, _r = s[a:b].partition('=')
-        w = re.findall(r'\\\S+|[\w$]+|\S', re.sub(r'\[[^\]]*\]', ' ', left))
-        if not w:
-            continue
-        if w[0] in ('parameter', 'localparam'):
-            local, typ = w.pop(0) == 'localparam', False
-        if w[0] == 'type':
-            typ = True
-            w.pop(0)
-        elif len(w) > 1:
-            typ = False
-        out.append((w[-1].lstrip('\\'), typ, local, ' '.join(text[a + len(left) + 1:b].split()) if eq else ''))
-    return out
+    header, end = split(m.end()) if m and m.group(1) else ([], 0)
+    body = []
+    if not header:
+        for x in re.finditer(r'\bparameter\b', s):
+            body += read(split(x.start())[0])
+    return read(header), body
+
+
+def _marked_names(name, text, elements, inside):
+    """The names that get a marker instance in the wrapper's copy of module `name` (its text after `verilator -E`):
+    a bench bind or hierarchical read of one of them does not compile and says which. With a name the module's scope
+    has in the chip and not in the wrapper, a bind finds an implicit net equal to 0 (rounds 30, 31 and 32, HIGH, each
+    time for another kind of name), so here there is no list of kinds: every name written in the module gets a marker,
+    except the ones the wrapper has too: those of the packages the module names (repeated with their imports) and the
+    modules' own names. The names Verilator's tree says are declared in the module get one in any case, and so do enum
+    literals that are not written, `R[2:4]`."""
+    known = inside['names'].get(name, [])
+    written = _words(text)
+    texts = {n: _words(x) for k, n, x, *_r in elements if k == 'package'}
+    todo, packages = [n for n in texts if n in written], set()
+    while todo:         # also the packages of the packages (`export`)
+        n = todo.pop()
+        if n not in packages:
+            packages.add(n)
+            todo += [x for x in texts if x in texts[n]]
+    free = {n.lstrip('\\') for _k, n, *_r in elements} | {name} | set(texts).union(*(texts[n] for n in packages)) | \
+        inside['package_names']
+    ranged = [n for n in sorted(inside['enums_in_modules']) if n not in written and
+              any(n[:i] in written and n[i:].isdigit() for i in range(1, len(n)))]
+    mirror = inside['mirror']
+    copied = mirror['direct'].get(name, set()) if mirror else set()
+    return [x for x in dict.fromkeys([*known, *sorted(written - free), *ranged]) if x not in copied]
 
 
 def _candidate_names(file_v, pre):
@@ -1651,6 +1771,8 @@ def direttive_da_verilog(file_v, top=None):
             elif m.group('tempo') and not any(a <= m.start() < b for a, b in spans):
                 out.append(m.group('tempo').strip())
         return out
+    def source(a, b):
+        return _escape_new_keywords(testo[a:b]) if _old_keywords(testo, a) else testo[a:b]
     top_span = next(((a, b or len(testo)) for k, n, a, b in elements if n == top), None)
     out, last = [], 0
     for k, n, a, b in elements:
@@ -1660,7 +1782,7 @@ def direttive_da_verilog(file_v, top=None):
             continue
         side = 'before' if top_span is None or a < top_span[0] else 'after'
         head, tail = replay(last, a), ([] if k == 'package' else replay(a, b))
-        out.append((k, n, testo[a:b], side, head, tail))
+        out.append((k, n, source(a, b), side, head, tail))
         last = b
     elements = out
     for k, n, *_x in elements:
@@ -1798,8 +1920,7 @@ def direttive_da_verilog(file_v, top=None):
         if _toglie_tutte(file_v, pre):
             definite.insert(0, '`undefineall')
     return prima, righe + definite, dentro, controllate, di_verilator, legami, checks, elements, \
-        (*_module_scope(testo[slice(*top_span)]), _header_parameters(testo[slice(*top_span)], True)) if top_span else \
-        ([], [], [], [])
+        source(*top_span) if top_span else ''
 
 
 def _ident(n):
@@ -1815,6 +1936,54 @@ def _marker(n):
 def _safe(n):
     """A name inside our own identifiers (FNX_GUSCIO_FERMO_...): letters, digits and _ only."""
     return re.sub(r'[^A-Za-z0-9_]', '_', n.lstrip('\\'))
+
+
+def _wrapper_parameters(text, params):
+    """The parameters of the top module as the wrapper declares them, with the type, the order and the elaborated value
+    they have in the chip -> ({name: declaration}, the checks that stop a bench that changes one)."""
+    header, body = _parameters(text)
+    written = {x[0]: x for x in [*header, *body] if not x[2]}
+    local = {n for n, kind, loc, *_x in header if loc and kind != 'type'}
+    texts, stops = {}, []
+
+    def stop(n, condition):
+        stops.extend([f'  if ({condition}) begin : fnx_stop_param_{_safe(n)}',
+                      f'    FNX_GUSCIO_FERMO_parameter_{_safe(n)}_changed_by_the_bench fnx_stop();', '  end'])
+    values = {}
+    for n, v, real, typ in params:
+        if n not in written:
+            raise ErroreGuscio(f'parameter {n} of the top module: its declaration was not found (form not proven)')
+        if written[n][1] == 'typed':
+            if typ is None:
+                raise ErroreGuscio(f'parameter {n} of the top module: the wrapper cannot write its type (an enum or a '
+                                   f'struct outside the packages; form not proven)')
+            v = f"{typ}'({v})" if '::' in typ and '[' not in typ else v
+            values[n] = f'parameter {typ} {_vname(n)} = {v}', f'{_vname(n)} {"!=" if real else "!=="} {v}'
+        else:
+            # no type of its own: it takes the one of the value the bench gives, so `#(.K(2.0))` for 2 changes the
+            # chip (`K / 4`; external reviewer of round 32, MEDIUM: chip q 10, wrapper q 9)
+            values[n] = (f'parameter {" ".join([*written[n][3], _vname(n)])} = {v}',
+                         f'{_vname(n)} != {v}' if real else f'type({_vname(n)}) == type(real) || {_vname(n)} !== {v}')
+    for n, kind, loc, _w, default in header:
+        if kind == 'type':
+            # as they are written in the chip: they can use the names of the header's imports
+            if not default or set(re.findall(r'[\w$]+', default)) & local or re.match(r'(enum|struct|union)\b', default):
+                raise ErroreGuscio(f'type parameter {n} without a default, or with an enum, a struct, a union or a '
+                                   f'localparam of the header in it (form not proven)')
+            texts[n] = f'{"localparam" if loc else "parameter"} type {_vname(n)} = {default}'
+            if not loc:
+                stops.append(f'  localparam type fnx_type_{_safe(n)} = {default};')
+                stop(n, f'type({_vname(n)}) != type(fnx_type_{_safe(n)})')
+        elif n in values and not loc:
+            texts[n] = values[n][0]
+            stop(n, values[n][1])
+    if any(x[1] == 'type' for x in body):
+        raise ErroreGuscio('a type parameter declared outside the `#(...)` of the module (form not proven)')
+    for n, (text_n, condition) in values.items():
+        if n not in texts:
+            texts[n] = text_n
+            stop(n, condition)
+    return texts, stops
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
@@ -1907,26 +2076,25 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                             f'`FNX_GUSCIO_FERMO_la_guardia_{g}_e_definita_ma_la_macro_{n}_'
                             f'{"non_e_definita" if v else "e_definita"}', '`endif']
             guardie.append('`endif')
-    interni = interni or {'params': [], 'top': [], 'modules': {}, 'cells': set(), 'mirror': None}
+    interni = interni or {'params': [], 'names': {}, 'enums_in_modules': set(), 'package_names': set(), 'mirror': None}
     params, mirror = interni['params'], interni['mirror']
-    paths = _mirror_paths(mirror) if mirror else {}
-
-    def inner_names(xs):
-        # with the copy of the instance tree the instances are there with their names (see _mirror)
-        return [x for x in xs if not (mirror and x in interni['cells'])]
+    paths = mirror['paths'] if mirror else {}
     elements = direttive[7] if direttive is not None and len(direttive) > 7 else []
-
-    header_imports, top_imports, top_scope, header_params = direttive[8] if direttive is not None and \
-        len(direttive) > 8 else ([], [], [], [])
-    types = [x for x in header_params if x[1]]
-    top_inner = inner_names([x for x in dict.fromkeys(interni['top'] + top_scope)
-                             if x not in [y[0] for y in types]])
+    top_text = direttive[8] if direttive is not None and len(direttive) > 8 else ''
+    header_imports, top_imports = _module_imports(top_text)
+    texts, stops = _wrapper_parameters(top_text, params)
+    top_inner = [x for x in _marked_names(top, top_text, elements, interni)
+                 if x not in texts and x not in {clock, *(n for n, *_x in ingressi), *(n for n, *_x in uscite)}] \
+        if top_text else []
     scopes = {}     # {module or interface: (its imports, the names that get a marker)}
     for k, n, x, *_r in elements:
         if k != 'package':
-            before, after, names = _module_scope(x)
-            names += [y[0] for y in _header_parameters(x) if y[1]]
-            scopes[n] = before + after, inner_names(list(dict.fromkeys(interni['modules'].get(n.lstrip('\\'), []) + names)))
+            before, after = _module_imports(x)
+            scopes[n] = before + after, _marked_names(n.lstrip('\\'), x, elements, interni)
+    for n in [*top_inner, *(x for _i, xs in scopes.values() for x in xs), *(mirror['marks'] if mirror else [])]:
+        if RISERVATI.match(n) or n.startswith('FNX_'):
+            raise ErroreGuscio(f'name {n} in the chip: the wrapper uses names that start with fnx_ and FNX_ '
+                               f'(form not proven)')
 
     def placed(side):
         """The chip's other modules, interfaces and packages on one side of the top module, in the chip's order with
@@ -1952,15 +2120,15 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             else:
                 kw = 'interface' if k == 'interface' else 'module'
                 imports, inner = scopes[n]
-                copy = mirror['modules'].get(n.lstrip('\\'), ()) if mirror else ()
+                copy = mirror['modules'].get(n.lstrip('\\'), []) if mirror else []
                 # the module's own timeunit/timeprecision: with them it has the chip module's time unit, which
                 # counts for the whole simulation when it is the first element (MISURATO with chip/eredita/: chip
                 # timeunit 1ns, placeholder without them 1s after a `timescale 1s/1fs file before)
                 own = [m.group('tempo').strip() for m in PEZZO_TEMPO.finditer(x) if m.group('tempo')]
-                p += [f'{kw} {_ident(n)} #(parameter FNX_GUSCIO_PLACEHOLDER = 1) ();', *[f'  {y}' for y in own + imports],
+                p += [f'{kw} {_ident(n)} #(parameter FNX_GUSCIO_PLACEHOLDER = 1, parameter FNX_GUSCIO_V = 0) ();', *[f'  {y}' for y in own + imports],
                       f"  wire FNX_GUSCIO_FERMO_{kw}_{_safe(n)}_also_defined_by_the_bench = 1'b0;",
                       *[f'  {_marker(x)} {_vname(x)} ();' for x in inner],
-                      *_mirror_lines(copy, 0),
+                      *copy,
                       '  if (FNX_GUSCIO_PLACEHOLDER != 2) begin : fnx_stop',
                       f'    FNX_GUSCIO_FERMO_{kw}_{_safe(n)}_of_the_chip_used_outside_the_wrapper fnx_stop();',
                       '  end',
@@ -1968,18 +2136,12 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             p.append('/* verilator lint_restore */')
             p += tail
         return p
-    r = guardie + placed('before') + list(prima) + r
+    # the wrapper's own style (one file with more modules, `=` at an edge) gives no warning with -Wall, where a warning
+    # stops the build (external reviewer of round 32, LOW)
+    r = ['/* verilator lint_save */', *[f'/* verilator lint_off {x} */' for x in (
+        'DECLFILENAME', 'BLKSEQ', 'PROCASSINIT')], *guardie, *placed('before'), *prima, *r]
     # gli argomenti delle funzioni DPI si chiamano come le porte: il chandle si chiama fnx_g (i nomi fnx_ sono
     # vietati alle porte), così una porta `g` non si scontra (revisore esterno del giro 1)
-    # the parameters in the chip's order, with the type ones as they are written in the chip (they can use the names
-    # of the header's imports)
-    texts = {n: f'parameter {t}{_vname(n)} = {v}' for n, v, _r, t in params}
-    if types:
-        for n, typ, local, x in header_params:
-            if typ and set(re.findall(r'[\w$]+', x)) & {y[0] for y in header_params if y[2] and not y[1]}:
-                raise ErroreGuscio(f'type parameter {n} that uses a localparam of the header (form not proven)')
-        texts = {n: f'{"localparam" if local else "parameter"} type {_vname(n)} = {x}' if typ else texts[n]
-                 for n, typ, local, x in header_params if typ or n in texts}
     head = f'module {top} ' + ''.join(f'{x} ' for x in header_imports) + \
         (f'#({", ".join(texts.values())}) (' if texts else '(')
     r += [head, ',\n'.join(decl_porte), ');', *[f'  {x}' for x in dentro],
@@ -2003,21 +2165,14 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
               '`define FNX_STR_CHECK(x) `"x`"']
         r += [f'  {x}' if not x.startswith('`') else x for _n, lines in checks for x in lines]
         r += ['`undef FNX_STR_CHECK']
-    if params:
+    if texts:
         # a parameter of the chip changed by the bench (#(), defparam): the engine program is made with the default
         # values, so the build stops and says which (see internals)
-        r.append('  // Parameters of the chip with their values: the engine program is made with these, a bench that '
-                 'changes one does not compile and says which')
-        for n, v, real, _t in params:
-            r += [f'  if ({_vname(n)} {"!=" if real else "!=="} {v}) begin : fnx_stop_param_{_safe(n)}',
-                  f'    FNX_GUSCIO_FERMO_parameter_{_safe(n)}_changed_by_the_bench fnx_stop();', '  end']
-    for n, _t, local, x in types:
-        if not local:
-            r += [f'  localparam type fnx_type_{_safe(n)} = {x};',
-                  f'  if (type({_vname(n)}) != type(fnx_type_{_safe(n)})) begin : fnx_stop_param_{_safe(n)}',
-                  f'    FNX_GUSCIO_FERMO_parameter_{_safe(n)}_changed_by_the_bench fnx_stop();', '  end']
+        r.append('  // Parameters of the chip with their types and values: the engine program is made with these, a '
+                 'bench that changes one does not compile and says which')
+        r += stops
     if top_imports:
-        r.append('  // The chip module\'s own imports: a bench bind sees the same package names (see _module_scope)')
+        r.append('  // The chip module\'s own imports: a bench bind sees the same package names (see _module_imports)')
         r += [f'  {x}' for x in top_imports]
     if top_inner:
         r.append('  // An instance with the name of each signal, constant, type and instance inside the chip: a bench bind or '
@@ -2026,7 +2181,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     if mirror and mirror['top']:
         r.append('  // The chip\'s instances, generate blocks and instance arrays with the same names, each instance a '
                  'placeholder (see _mirror): a bench bind into a chip module makes the same instances')
-        r += _mirror_lines(mirror['top'], 0)
+        r += mirror['top']
     if elements:
         # A bench module, interface or package with the name of one of the chip's own (a library cell, a helper):
         # Verilator keeps the first one it reads (MODDUP is only a warning, MISURATO), so with the chip the bench's or
@@ -2097,12 +2252,12 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     r += placed('after')
     markers = list(dict.fromkeys([_marker(x) for x in top_inner] +
                                  [_marker(x) for _i, xs in scopes.values() for x in xs] +
-                                 [_marker(x) for x in _mirror_marks(mirror)]))
+                                 [_marker(x) for x in (mirror['marks'] if mirror else [])]))
     if markers:
         r += ['// Modules for the instances with the names of the chip\'s inner signals (see internals)',
               '/* verilator lint_save */ /* verilator lint_off DECLFILENAME */',
               *[f'module {x}; endmodule' for x in markers], '/* verilator lint_restore */']
-    r += dopo
+    r += [*dopo, '/* verilator lint_restore */']
     return '\n'.join(r) + '\n'
 
 
@@ -2249,6 +2404,40 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     return res
 
 
+def _in_a_child(work):
+    """work() -> a text, in a child process: on some chips (a real or a string among the values) Verilator's VPI
+    aborts the whole process (testing specialist of round 31), and the phase 1 reader stops with a Python error on
+    some escaped names (round 32): here both become a message of genera.py."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    back, out = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        try:
+            os.close(back)
+            try:
+                kind, text = 'ok', work()
+            except CC.ErroreConfronto as e:
+                kind, text = 'stop', str(e)
+            except Exception as e:
+                kind, text = 'stop', f'{type(e).__name__}: {e}'
+            with os.fdopen(out, 'w') as fh:
+                json.dump([kind, text], fh)
+        finally:
+            os._exit(0)
+    os.close(out)
+    with os.fdopen(back) as fh:
+        got = fh.read()
+    os.waitpid(pid, 0)
+    if not got:
+        raise CC.ErroreConfronto('the process of the comparison died, the message of Verilator is above (a real or a '
+                                 'string value in the chip does this)')
+    kind, text = json.loads(got)
+    if kind != 'ok':
+        raise CC.ErroreConfronto(text)
+    return text
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--top', required=True)
@@ -2292,14 +2481,8 @@ def main():
         elif a.senza_confronto:
             confronto = 'NON FATTO, --senza-confronto: il guscio può dare valori diversi dal chip senza saperlo'
         else:
-            if interni['reals']:
-                # Verilator's VPI aborts the whole process on them (vpiHexStrVal): testing specialist, round 31
-                raise ErroreGuscio(f'real values in the chip ({", ".join(interni["reals"][:8])}): the random comparison '
-                                   f'with Verilator cannot read them (--senza-confronto to make the wrapper without '
-                                   f'it, written in the report and in the module)')
-
             def confronto():
-                return CC.confronta([unico], a.top, f, None, a.cicli_confronto)
+                return _in_a_child(lambda: CC.confronta([unico], a.top, f, None, a.cicli_confronto))
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti, rapporto,
                      a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None, interni)
     except ErroreGuscio as e:

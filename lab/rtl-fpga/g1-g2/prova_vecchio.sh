@@ -119,11 +119,18 @@
 #    Round 31: chip/bind_package_names.sv (a bench bind that uses names the chip imports from a package),
 #    chip/tree_order.sv (instance arrays and loops up, down and with a step, bind with no connection),
 #    chip/enum_parameter.sv (enum and signed parameters, enum outputs left at X with --senza), chip/type_parameter.sv
-#    (type parameters, also with the same types given by the bench) and chip/sub_versions.v (the report must say that
-#    the instance tree is not copied): chip and wrapper must give the same lines, all of them. chip/bind_own_names.sv
+#    (type parameters, also with the same types given by the bench) and chip/sub_versions.v (versions of a sub-module
+#    with other widths or instances): chip and wrapper must give the same lines, all of them. chip/bind_own_names.sv
 #    with a bind that uses an enum literal, one from a range, one of an enum without a name, a type, a `let`, a
 #    function, a name in a generate block, and chip/type_parameter.sv with another type: the wrapper must not build.
 #    chip/stops/: genera.py must stop on a reserved name, a string parameter and a real value.
+#    Round 32: chip/packed_parameter.sv (packed, ascending, unsigned and struct parameters read by the bench),
+#    chip/escaped_import.sv (an escaped name with // before an import) and chip/keyword_name.v (Verilog 2001 with a
+#    signal `import`): the same lines. chip/shared_names.sv (a signal with the name of an instance of another module,
+#    the second name of a `localparam type`, an enum in one, an array of enums, a function that returns a package type)
+#    with a bind that uses each name, chip/packed_parameter.sv with `.K(2.0)`, chip/keyword_name.v with a bind on
+#    `\import `: the wrapper must not build. chip/stops/type_parameter_struct.sv: genera.py must stop. The wrappers of
+#    tree_order, bind_package_names and enum_parameter give no warning of their own with -Wall.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -400,7 +407,9 @@ for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec 
          "enum_port enum_port $QUI/chip/enum_port.sv" \
          "bind_package_names bpn $QUI/chip/bind_package_names.sv" "bind_own_names bon $QUI/chip/bind_own_names.sv" \
          "tree_order tro $QUI/chip/tree_order.sv" "enum_parameter enp $QUI/chip/enum_parameter.sv --senza cb,cl" \
-         "type_parameter typ $QUI/chip/type_parameter.sv" "sub_versions sv $QUI/chip/sub_versions.v"; do
+         "type_parameter typ $QUI/chip/type_parameter.sv" "sub_versions sv $QUI/chip/sub_versions.v" \
+         "packed_parameter pkp $QUI/chip/packed_parameter.sv" "keyword_name kwn $QUI/chip/keyword_name.v" \
+         "escaped_import esi $QUI/chip/escaped_import.sv --senza-confronto" "shared_names shn $QUI/chip/shared_names.sv"; do
   # shellcheck disable=SC2086
   set -- $x; n=$1 t=$2; shift 2
   pool gen_ok "$n" "$t" "$@"
@@ -546,7 +555,18 @@ OWN="literal:S2 range:R3 no_name:X1 type:\$bits(w_t) let:next_d function:f(d) bl
 for x in $OWN; do
   coppia "bind_own_${x%%:*}" bon "+define+EXPR=${x#*:}" "$QUI/chip/bind_own_names.sv" tb_bind_own_names "" gen-bind_own_names
 done
-for x in reserved_name:rs:v string_parameter:sp:sv real_parameter:rp:v; do
+# round 32
+coppia packed_parameter pkp "" "$QUI/chip/packed_parameter.sv" tb_packed_parameter
+coppia packed_parameter_real pkp "+define+PKP_P=#(.K(2.0))" "$QUI/chip/packed_parameter.sv" tb_packed_parameter "" gen-packed_parameter
+coppia escaped_import esi "" "$QUI/chip/escaped_import.sv" tb_escaped_import "" gen-escaped_import
+coppia keyword_name kwn "" "$QUI/chip/keyword_name.v" tb_keyword_name
+coppia keyword_name_read kwn +define+KWN_READ "$QUI/chip/keyword_name.v" tb_keyword_name "" gen-keyword_name
+SHARED="signal:shn:count type_second:shn_counter:\$bits(cnt_t) type_enum:shn_counter:LRUN enum_array:shn:RUN package_function:shn:next_st(d[0])"
+for x in $SHARED; do
+  IFS=: read -r n t e <<< "$x"
+  coppia "shared_$n" shn "+define+TARGET=$t +define+EXPR=$e" "$QUI/chip/shared_names.sv" tb_shared_names "" gen-shared_names
+done
+for x in reserved_name:rs:v string_parameter:sp:sv real_parameter:rp:v type_parameter_struct:tps:sv; do
   IFS=: read -r n t e <<< "$x"
   pool gen_job "$n" "rc_gen_$n" --top "$t" --verilog "$QUI/chip/stops/$n.$e" -o "$LAV/gen-$n"
 done
@@ -607,7 +627,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before package_timescale end_label_directive comment_directive bind_inner bind_sub bind_sub_nc hierarchy hierarchy_read top_parameter top_parameter_same generate_else_if enum_port bind_package_names tree_order enum_parameter sub_versions type_parameter type_parameter_same type_parameter_other $(for x in $OWN; do echo "bind_own_${x%%:*}"; done); do
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima undefineall_ramo undefineall_macro guardia_provata guardia_provata_prima macro_name_next_line macro_name_next_line_def macro_name_from_macro macro_name_from_macro_def guard_untaken guard_untaken_before guard_around_include guard_around_include_before guard_around_include_def undef_in_macro comment_backslash_param comment_backslash_param_def directive_in_string directive_in_string_def endmodule_same_line comment_backslash_macro header_untaken_branch header_untaken_branch_def guard_other_header guard_other_header_before guard_tested_next_line guard_tested_next_line_before three_names three_names_def pasted_name pasted_name_def line_macro protect_comment undef_last_file redefined_at_end redefined_at_end_def state_after_chip state_after_chip_before two_files_redefine verilator_macro verilator_macro_def define_value_at_end define_value_at_end_def define_in_body verilator_timing_name verilator_timing_name_def verilator_name verilator_name_def directive_after_endmodule verilator_macro_value verilator_macro_value_def define_after_chip define_after_chip_before unused_macro_left unused_macro_left_before macro_body_define module_name_clash module_name_clash_before comment_body_define undef_body_line undef_body_line_before end_label escaped_sub body_empty_last_line package_import package_import_full chip_package clock_glitch guard_bench_value guard_bench_value_before package_timescale end_label_directive comment_directive bind_inner bind_sub bind_sub_nc hierarchy hierarchy_read top_parameter top_parameter_same generate_else_if enum_port bind_package_names tree_order enum_parameter sub_versions type_parameter type_parameter_same type_parameter_other $(for x in $OWN; do echo "bind_own_${x%%:*}"; done) packed_parameter packed_parameter_real escaped_import keyword_name keyword_name_read $(for x in $SHARED; do echo "shared_${x%%:*}"; done); do
     echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-gus.log") $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z0-9_]*' "$LAV/costruisci-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
@@ -834,15 +854,28 @@ uguali tree_order 'tb_tro: q 5 n 37'
 identical tree_order 38
 uguali enum_parameter 'tb_enp: q C s -6 INIT B OFF -3 neg 1'
 uguali sub_versions 'tb_sv: q 15'
-grep -q 'NOT COPIED (module sv_mid: elaborated versions with different instances)' "$LAV/gen-sub_versions/guscio_sv.txt" \
-  || { echo "sub_versions: the report does not say that the instance tree is not copied"; esito=1; }
+identical sub_versions 18
 for x in type_parameter type_parameter_same; do uguali $x 'mon bits 4 6'; identical $x 2; done
 stopped type_parameter_other 'mon bits 8 6' FNX_GUSCIO_FERMO_parameter_T_changed_by_the_bench
 for x in $OWN; do stopped "bind_own_${x%%:*}" 'tb_bon: q 8' "Found definition of '[^']*' as a CELL"; done
 for x in "reserved_name:name fnx_t_q in the chip" "string_parameter:parameter NAME of the top module" \
-         "real_parameter:real values in the chip (rp.R)"; do
+         "real_parameter:confronto con Verilator a ingressi a caso: the process of the comparison died" \
+         "type_parameter_struct:type parameter T without a default, or with an enum, a struct"; do
   n=${x%%:*}; [ "$(eval echo \$rc_gen_$n)" -eq 1 ] && grep -q "^genera.py: ${x#*:}" "$LAV/genera-$n.log" \
     || { echo "$n: expected genera.py to stop with \"${x#*:}\""; esito=1; }
+done
+# round 32
+uguali packed_parameter 'mon 00000020 00000001 0 3 0 4'; identical packed_parameter 2
+stopped packed_parameter_real 'mon 00000020 00000001 0 3 1 4' FNX_GUSCIO_FERMO_parameter_K_changed_by_the_bench
+uguali escaped_import 'mon x 9'; identical escaped_import 2
+uguali keyword_name 'tb_kwn: q 8'; identical keyword_name 2
+stopped keyword_name_read 'tb_kwn: q 8' "Found definition of 'import' as a CELL"
+for x in $SHARED; do stopped "shared_${x%%:*}" 'tb_shn: q 27' "Found definition of '[^']*' as a CELL"; done
+for x in tree_order:tro bind_package_names:bpn enum_parameter:enp; do
+  verilator --lint-only --timing -Wall --top-module tb "$LAV/gen-${x%%:*}/guscio_${x##*:}.sv" "$QUI/banco/tb_${x%%:*}.sv" \
+    > "$LAV/costruisci-wall-${x%%:*}.log" 2>&1
+  ! grep -A1 '^%' "$LAV/costruisci-wall-${x%%:*}.log" | grep "gen-${x%%:*}/guscio_" \
+    || { echo "${x%%:*}: the wrapper has warnings with -Wall"; esito=1; }
 done
 # the wrapper builds and stops while running, with its message
 [ "$rc_clock_glitch_rtl" -eq 0 ] && grep -q 'tb_ac2: end q 02' "$LAV/corsa-clock_glitch-rtl.log" && [ "$rc_clock_glitch_gus" -ne 0 ] \

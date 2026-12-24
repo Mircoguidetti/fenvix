@@ -1,0 +1,12 @@
+suite nomi
+suite nomi-rotto
+suite largo largo-piu segno x
+suite pico
+suite vecchio
+scope 1:100
+scope 101:200
+scope 201:300
+scope 301:400
+env 400:499
+env 500:599
+env 600:699
