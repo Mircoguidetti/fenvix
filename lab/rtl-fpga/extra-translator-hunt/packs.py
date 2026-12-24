@@ -14,6 +14,7 @@ sys.path.insert(0, HERE)
 import run  # noqa: E402
 
 OUTCOMES = [o for o, _ in run.OUTCOMES] + ["slow", "broken"]
+SAID = {"two answers", "stopped", "no reference"}   # somebody has warned
 
 
 def check(search, name, text, reset, clock):
@@ -36,6 +37,7 @@ def main(search, groups, pieces, circuit, size, show=str, resets=(), clocks=None
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("-j", type=int, default=4); ap.add_argument("-g", default=",".join(map(str, groups)))
     ap.add_argument("-s", type=float, default=1e9); ap.add_argument("-p", default="0/1"); ap.add_argument("-hold", action="store_true"); ap.add_argument("-Os", action="store_true"); ap.add_argument("-o"); o = ap.parse_args()
     judge = "-hold" if o.hold else "-Os" if o.Os else ""; end = time.time() + o.s; part, parts = map(int, o.p.split("/")); lines = []; known = {str(g): g for g in groups}
+    run.ready()
     if judge: run.other_judge(judge)
     with concurrent.futures.ThreadPoolExecutor(o.j) as pool:
         for g in (known[x] for x in o.g.split(",")):
@@ -44,7 +46,7 @@ def main(search, groups, pieces, circuit, size, show=str, resets=(), clocks=None
             for f in concurrent.futures.as_completed([pool.submit(job, search, circuit, "r" if g in resets else "-", (clocks or {}).get(g, "clk=2"), g, k, p, end) for k, p in packs.items()]):
                 if f.result() is None: missed += 1; continue
                 for x, outcome, line in f.result():
-                    if x != "pack" or outcome != "two answers": score[outcome] = score.get(outcome, 0) + 1   # a whole circuit is not one more piece: it counts only when nobody warns
+                    if x != "pack" or outcome not in SAID: score[outcome] = score.get(outcome, 0) + 1   # a whole circuit is not one more piece: it counts only when nobody warns
                     if outcome not in ("equal", "two answers"): print(f"{g}\t{x if x == 'pack' else show(x)}\t{outcome}\t{line[:300]}", flush=True)
             print("#", g, f"pieces={len(every)}", " ".join(f"{k}={v}" for k, v in sorted(score.items())), f"circuits not tried={missed}", flush=True)
             lines.append("\t".join([str(g), judge or "normal", o.p, *(str(score.get(k, 0)) for k in OUTCOMES), str(missed)]))

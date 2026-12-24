@@ -41,7 +41,8 @@ def tally(items):
 def topics(name):
     done = rows(name); order = list(TOPICS) + sorted({r["topic"] for r in done} - set(TOPICS))
     lines = [(TOPICS.get(t, t), tally((r["outcome"], 1) for r in done if r["topic"] == t)) for t in order]
-    return table("argomento", [l for l in lines if l[1]] + [("**totale**", tally((r["outcome"], 1) for r in done))])
+    lack = len({(r["topic"], r["top"]) for r in rows("results.tsv")} - {(r["topic"], r["top"]) for r in done})
+    return table("argomento", [l for l in lines if l[1]] + [("**totale**", tally((r["outcome"], 1) for r in done))]) + (f"\n\nTabella a metà: mancano {lack} circuiti." if lack else "")
 
 
 def sweep(name):

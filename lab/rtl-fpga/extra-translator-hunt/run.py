@@ -29,7 +29,8 @@ def other_judge(kind):
     """a copy of the judge with a change: -Os compiles the C++ of Verilator with g++ -Os, as a customer does, in place of -O0 (there g++ may use that an `int` never overflows);
     -hold keeps the old value of an input 7 times out of 10, where the judge changes nearly all of them at every tick and hides a block that has not seen one of them change;
     -threads makes the model of the customer with two threads;
-    -newer makes it with another Verilator, the command in $NEWER, and compares only the outputs with that one: the model with public variables, made with 5.054, is left out"""
+    -newer makes it with another Verilator, the command in $NEWER, and compares only the outputs with that one. The comparison of every variable with 5.054 is left out, except in the circuits where
+    the judge does it a second time (values kept for later by a latch or a late write): there a difference would name a variable and not an output"""
     customer = ("check.py", "found = outputs_only([], None); again = []   # does", 'found = outputs_only([%s], None); again = []   # does'); own = 'os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator")'
     changes = {"-Os": [("bench.py", '"-fcoroutines", "-O0"', '"-fcoroutines", "-Os"')], "-hold": [("bench.py", "d[n] = chosen_value(r, w, ref.aims.get(n)) if", "d[n] = (ref.now[n] if k and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n))) if")],
                "-threads": [(*customer[:2], customer[2] % '"--threads", "2"')],
@@ -51,8 +52,14 @@ def other_judge(kind):
     FRONT = copy
 
 
-def cases(wanted):
-    """[(topic, top, reset, clock, file)] of the circuits asked for, each one written in its own file"""
+def ready(kind=""):
+    """stops at once if the judge cannot even start: without this every circuit would look broken"""
+    if not os.path.isfile(os.path.join(os.environ.get("FNX_STRUMENTI", ""), "inst", "bin", "verilator")): raise SystemExit("FNX_STRUMENTI does not lead to Verilator: source ambiente.sh first")
+    if kind == "-newer" and not shutil.which(os.environ.get("NEWER", "")): raise SystemExit("-newer needs the command of another Verilator in $NEWER")
+
+
+def cases(wanted, write=True):
+    """[(topic, top, reset, clock, file)] of the circuits asked for, each one written in its own file; without write the text takes the place of the file"""
     out = []
     for path in sorted(glob.glob(os.path.join(HERE, "cases", "*.sv"))):
         topic = os.path.basename(path)[:-3]
@@ -60,9 +67,11 @@ def cases(wanted):
         for p in parts:
             head, _, body = p.partition("\n"); top, reset, clock = head.split()[:3]
             if wanted and topic not in wanted and f"{topic}/{top}" not in wanted: continue
-            os.makedirs(os.path.join(OUT, topic), exist_ok=True); f = os.path.join(OUT, topic, top + ".sv")
-            with open(f, "w") as h: h.write(body)
-            out.append((topic, top, reset, clock, f))
+            f = os.path.join(OUT, topic, top + ".sv")
+            if write:
+                os.makedirs(os.path.join(OUT, topic), exist_ok=True)
+                with open(f, "w") as h: h.write(body)
+            out.append((topic, top, reset, clock, f if write else body))
     lost = set(wanted) - {x[0] for x in out} - {f"{x[0]}/{x[1]}" for x in out}
     if lost: raise SystemExit(f"no such topic or case: {', '.join(sorted(lost))}")
     names = [x[:2] for x in out]
@@ -70,8 +79,10 @@ def cases(wanted):
     return out
 
 
-def mark(path):
-    with open(path, "rb") as h: return hashlib.sha256(h.read()).hexdigest()[:12]
+def mark(text): return hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
+def now(): return {(t, p): mark(text) for t, p, _, _, text in cases(set(), write=False)}
 
 
 def judge(case):
@@ -91,7 +102,9 @@ def main(a):
         elif x == "-w": write = True
         elif x in ("-Os", "-hold", "-threads", "-newer"): kind = x; other_judge(x)
         else: wanted.append(x)
-    todo, done = cases(set(wanted)), []
+    ready(kind); todo, done = cases(set(wanted)), []; start = {}
+    for x in todo:
+        with open(x[4]) as h: start[x[:2]] = mark(h.read())
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
         for r in pool.map(judge, todo):
             done.append(r)
@@ -104,10 +117,14 @@ def main(a):
         path = os.path.join(HERE, f"results{kind}.tsv"); old = {}
         if os.path.exists(path):
             with open(path) as h: old = {tuple(l.split("\t")[:2]): l for l in h.read().split("\n")[1:] if l}
-        texts = {(t, p): mark(f) for t, p, _, _, f in cases(set())}   # a circuit that has changed after its verdict leaves the table
+        texts = now()   # a circuit that has changed after its verdict leaves the table, also when it changes while this run goes on
+        for r in done:
+            if r[5] not in ("broken", "slow") or r[:2] not in old or old[r[:2]].split("\t")[4] != start[r[:2]]:   # a judge that fails does not take away a verdict on the same circuit
+                old[r[:2]] = "\t".join([*r[:4], start[r[:2]], r[5], re.sub(r"\s+", " ", r[6])[:600]])
         old = {k: x for k, x in old.items() if x.split("\t")[4] == texts.get(k)}
-        for r in done: old[r[:2]] = "\t".join([*r[:4], mark(r[4]), r[5], re.sub(r"\s+", " ", r[6])[:600]])
         with open(path, "w") as h: h.write("topic\ttop\treset\tclock\tcircuit\toutcome\tline of check.py\n" + "".join(old[k] + "\n" for k in sorted(old)))
+    lost = sum(r[5] in ("broken", "slow") for r in done)
+    if lost: raise SystemExit(f"{lost} circuits without a verdict")
 
 
 if __name__ == "__main__": main(sys.argv[1:])

@@ -90,7 +90,8 @@ def packs(constants):
 
 
 def check(name, text):
-    folder = os.path.join(run.OUT, "sweep"); os.makedirs(folder, exist_ok=True); path = os.path.join(folder, name + ".sv")
+    folder = os.path.join(run.OUT, f"sweep-{os.getpid()}");   # its own folder: with and without -k the circuits have the same names
+    os.makedirs(folder, exist_ok=True); path = os.path.join(folder, name + ".sv")
     with open(path, "w") as h: h.write(text)
     return run.judge(("sweep", name, "-", "clk=2", path))[5:]
 
@@ -108,6 +109,7 @@ def job(carrier, w, number, pairs, end):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("-j", type=int, default=4); ap.add_argument("-c", default=",".join(CARRY)); ap.add_argument("-w", default=",".join(map(str, WIDTHS))); ap.add_argument("-s", type=float, default=1e9)
     ap.add_argument("-o"); ap.add_argument("-k", action="store_true"); ap.add_argument("-Os", action="store_true"); o = ap.parse_args(); end = time.time() + o.s; score, full, cut, missed = {}, {}, set(), 0
+    run.ready()
     if o.Os: run.other_judge("-Os")
     with concurrent.futures.ThreadPoolExecutor(o.j) as pool:
         jobs = {pool.submit(job, c, w, k, pairs, end): (c, w) for w in map(int, o.w.split(",")) for c in o.c.split(",") for k, pairs in enumerate(packs(o.k))}
@@ -115,8 +117,9 @@ def main():
             c, w = jobs[f]
             if f.result() is None: missed += 1; cut.add((c, w)); continue
             for (m, u), outcome, line in f.result():
-                score.setdefault(c, {}).setdefault(outcome, 0); score[c][outcome] += 1
-                t = full.setdefault((c, w), {}); t[outcome] = t.get(outcome, 0) + 1
+                if m != "pack" or outcome not in ("two answers", "stopped", "no reference"):   # a whole circuit is not one more pair: it counts only when nobody warns
+                    score.setdefault(c, {}).setdefault(outcome, 0); score[c][outcome] += 1
+                    t = full.setdefault((c, w), {}); t[outcome] = t.get(outcome, 0) + 1
                 if outcome != "equal": print(f"{c}\t{w}\t{m}\t{u}\t{outcome}\t{line}", flush=True)
     if o.o:   # adds to the table: one line for each carrier and width, the last run counts
         old = {}

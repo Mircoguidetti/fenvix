@@ -81,6 +81,8 @@ def compare(case, options, lib):
 
 def main(a):
     jobs = int(a.pop(a.index("-j") + 1)) if "-j" in a else 4; wanted = {x for x in a if x not in ("-j", "-w")}; done = []; folder = tempfile.mkdtemp(prefix="other_runtime_")
+    if "-w" in a and wanted: raise SystemExit("-w writes the whole table: no topic goes with it")
+    run.ready()
     with open(os.path.join(run.HERE, "results.tsv")) as h: told = {"/".join(l.split("\t")[:2]): l.split("\t")[5] for l in h}
     try:
         options, lib = runtime(folder)
