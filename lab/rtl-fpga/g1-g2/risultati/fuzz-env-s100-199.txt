@@ -1,0 +1,400 @@
+s100 v0 same q 41 t 30
+s100 v1 same q 00 t 0
+s100 v2 discard build
+s100 v3 same q 41 t 30
+s101 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s101 v1 same q 61 t 30000
+s101 v2 stop FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+s101 v3 discard build
+s102 v0 same q 41 t 30
+s102 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s102 v2 same q 41 t 30
+s102 v3 same q 41 t 30
+s103 v0 same q 71 t 30
+s103 v1 stop FNX_GUSCIO_FERMO_macro_SEL_overridden_by_a_command_line_define
+s103 v2 stop FNX_GUSCIO_FERMO_la_macro_VERILATOR_non_e_definita_nel_banco_ma_il_guscio_e_fatto_con
+s103 v3 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s104 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s104 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s104 v2 same q 41 t 30000
+s104 v3 same q 41 t 30
+s105 v0 discard build
+s105 v1 same q 61 t 30
+s105 v2 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s105 v3 discard build
+s106 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s106 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s106 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s106 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s107 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s107 v1 discard build
+s107 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s107 v3 same q 51 t 30
+s108 v0 discard build
+s108 v1 same q 51 t 30
+s108 v2 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s108 v3 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s109 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s109 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s109 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s109 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s110 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s110 v1 same q 51 t 30
+s110 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s110 v3 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s111 v0 same q 41 t 30
+s111 v1 same q 41 t 30
+s111 v2 same q 41 t 30
+s111 v3 same q 41 t 30
+s112 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s112 v1 discard build
+s112 v2 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s112 v3 discard build
+s113 v0 same q 61 t 30000
+s113 v1 discard build
+s113 v2 discard build
+s113 v3 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s114 v0 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s114 v1 discard build
+s114 v2 same q 63 t 30
+s114 v3 same q 63 t 30
+s115 v0 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s115 v1 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s115 v2 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s115 v3 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s116 v0 same q 41 t 30
+s116 v1 same q 41 t 30
+s116 v2 discard build
+s116 v3 same q 41 t 30
+s117 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s117 v1 stop FNX_GUSCIO_FERMO_macro_SEL_overridden_by_a_command_line_define
+s117 v2 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s117 v3 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s118 v0 same q 41 t 30
+s118 v1 discard build
+s118 v2 same q 41 t 30
+s118 v3 same q 41 t 30
+s119 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s119 v1 same q 41 t 30
+s119 v2 same q 41 t 30
+s119 v3 discard build
+s120 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s120 v1 discard build
+s120 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s120 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s121 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s121 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s121 v2 same q 41 t 30
+s121 v3 same q 00 t 0
+s122 v0 same q 61 t 30
+s122 v1 same q 61 t 30
+s122 v2 same q 61 t 30
+s122 v3 stop FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+s123 v0 discard build
+s123 v1 same q 41 t 30
+s123 v2 same q 41 t 30
+s123 v3 discard build
+s124 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s124 v1 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s124 v2 same q 42 t 30
+s124 v3 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s125 v0 discard build
+s125 v1 discard build
+s125 v2 discard build
+s125 v3 discard build
+s126 v0 same q 61 t 30000
+s126 v1 same q 61 t 30000
+s126 v2 discard build
+s126 v3 same q 61 t 30000
+s127 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s127 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s127 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s127 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s128 v0 discard build
+s128 v1 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s128/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s128 v2 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s128/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s128 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s128/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s129 v0 discard build
+s129 v1 discard build
+s129 v2 discard build
+s129 v3 discard build
+s130 v0 discard build
+s130 v1 discard build
+s130 v2 discard build
+s130 v3 discard build
+s131 v0 stop FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+s131 v1 same q 43 t 30
+s131 v2 stop FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+s131 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s132 v0 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s132/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s132 v1 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s132/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s132 v2 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s132/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s132 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s132/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s133 v0 discard build
+s133 v1 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define VERILATOR): il banco dopo vedrebbe macro diverse (forma non provata)
+s133 v2 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define VERILATOR): il banco dopo vedrebbe macro diverse (forma non provata)
+s133 v3 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define VERILATOR): il banco dopo vedrebbe macro diverse (forma non provata)
+s134 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s134 v1 same q 41 t 300000
+s134 v2 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s134 v3 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s135 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s135 v1 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s135 v2 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s135 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s136 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s136 v1 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s136 v2 same q 61 t 30000
+s136 v3 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s137 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s137 v1 same q 41 t 30
+s137 v2 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s137 v3 same q 41 t 30
+s138 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s138 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s138 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s138 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s139 v0 same q 41 t 30
+s139 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s139 v2 same q 41 t 30000
+s139 v3 same q 41 t 30
+s140 v0 stop FNX_GUSCIO_FERMO_macro_A_overridden_by_a_command_line_define
+s140 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s140 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s140 v3 same q 41 t 30
+s141 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s141 v1 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s141 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s141 v3 same q 51 t 30
+s142 v0 same q 61 t 30
+s142 v1 stop FNX_GUSCIO_FERMO_macro_A_overridden_by_a_command_line_define
+s142 v2 stop FNX_GUSCIO_FERMO_macro_H_VH_overridden_by_a_command_line_define
+s142 v3 discard build
+s143 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s143 v1 same q 71 t 30
+s143 v2 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s143 v3 same q 71 t 30
+s144 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s144 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s144 v2 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s144 v3 same q 41 t 30
+s145 v0 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s145/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s145 v1 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s145/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s145 v2 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s145/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s145 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s145/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s146 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s146 v1 same q 41 t 30000
+s146 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s146 v3 discard build
+s147 v0 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s147 v1 stop FNX_GUSCIO_FERMO_macro_SEL_overridden_by_a_command_line_define
+s147 v2 stop FNX_GUSCIO_FERMO_la_macro_SV_COV_OK_non_e_definita_nel_banco_ma_il_guscio_e_fatto_con
+s147 v3 discard build
+s148 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s148 v1 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s148 v2 discard build
+s148 v3 same q 71 t 30
+s149 v0 same q 41 t 30000
+s149 v1 same q 41 t 30000
+s149 v2 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s149 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s150 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s150 v1 discard build
+s150 v2 discard build
+s150 v3 same q 51 t 30
+s151 v0 discard build
+s151 v1 discard build
+s151 v2 discard build
+s151 v3 discard build
+s152 v0 same q 41 t 30
+s152 v1 same q 41 t 30
+s152 v2 same q 41 t 30
+s152 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s153 v0 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s153/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s153 v1 discard build
+s153 v2 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s153/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s153 v3 genera_stop genera.py: macro del chip: `include a catena troppo lunga o in cerchio (/home/claude/agw/g28/fz3/s153/fz_h.vh); G1 legge le macro solo se segue tutti gli `inclu
+s154 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s154 v1 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s154 v2 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s154 v3 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s155 v0 same q 51 t 300
+s155 v1 stop FNX_GUSCIO_FERMO_la_macro_SV_COV_OK_non_e_definita_nel_banco_ma_il_guscio_e_fatto_con
+s155 v2 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s155 v3 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s156 v0 stop FNX_GUSCIO_FERMO_la_macro_TB_LONG_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s156 v1 same q 59 t 30000
+s156 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s156 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s157 v0 same q 71 t 30000
+s157 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s157 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s157 v3 stop FNX_GUSCIO_FERMO_la_macro_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s158 v0 discard build
+s158 v1 same q 51 t 30000
+s158 v2 discard build
+s158 v3 same q 51 t 30
+s159 v0 same q 41 t 30
+s159 v1 discard build
+s159 v2 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s159 v3 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s160 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s160 v1 same q 61 t 30000
+s160 v2 same q 61 t 30000
+s160 v3 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s161 v0 genera_stop genera.py: macro diverse alla fine del chip e del guscio (  8'd2): il banco dopo vedrebbe macro diverse (forma non provata)
+s161 v1 genera_stop genera.py: macro diverse alla fine del chip e del guscio (  8'd2): il banco dopo vedrebbe macro diverse (forma non provata)
+s161 v2 genera_stop genera.py: macro diverse alla fine del chip e del guscio (  8'd2): il banco dopo vedrebbe macro diverse (forma non provata)
+s161 v3 genera_stop genera.py: macro diverse alla fine del chip e del guscio (  8'd2): il banco dopo vedrebbe macro diverse (forma non provata)
+s162 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s162 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s162 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s162 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s163 v0 discard build
+s163 v1 discard build
+s163 v2 discard build
+s163 v3 discard build
+s164 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s164 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s164 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s164 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s165 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s165 v1 same q 41 t 30
+s165 v2 same q 41 t 30
+s165 v3 same q 41 t 30
+s166 v0 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s166 v1 same q 51 t 30
+s166 v2 discard build
+s166 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s167 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s167 v1 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s167 v2 same q 51 t 30000
+s167 v3 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s168 v0 same q 51 t 30000
+s168 v1 discard build
+s168 v2 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s168 v3 same q 51 t 30
+s169 v0 stop FNX_GUSCIO_FERMO_la_macro_VERILATOR_non_e_definita_nel_banco_ma_il_guscio_e_fatto_con
+s169 v1 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s169 v2 same q 51 t 30
+s169 v3 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s170 v0 same q 49 t 30
+s170 v1 discard build
+s170 v2 same q 49 t 30
+s170 v3 stop FNX_GUSCIO_FERMO_la_guardia_H_VH_e_definita_ma_la_macro_STEP_non_e_definita
+s171 v0 discard build
+s171 v1 discard build
+s171 v2 discard build
+s171 v3 discard build
+s172 v0 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s172 v1 discard build
+s172 v2 discard build
+s172 v3 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s173 v0 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s173 v1 same q 59 t 30
+s173 v2 discard build
+s173 v3 same q 59 t 30
+s174 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s174 v1 same q 41 t 30000000
+s174 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s174 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s175 v0 same q 61 t 30
+s175 v1 same q 61 t 30
+s175 v2 stop FNX_GUSCIO_FERMO_macro_SEL_overridden_by_a_command_line_define
+s175 v3 stop FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+s176 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s176 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s176 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s176 v3 same q 41 t 30
+s177 v0 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s177 v1 stop FNX_GUSCIO_FERMO_macro_TB_LONG_overridden_by_a_command_line_define
+s177 v2 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s177 v3 discard build
+s178 v0 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s178 v1 stop FNX_GUSCIO_FERMO_la_macro_STEP_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s178 v2 same q 72 t 30
+s178 v3 discard build
+s179 v0 discard build
+s179 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s179 v2 same q 41 t 30
+s179 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s180 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s180 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s180 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s180 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s181 v0 same q 61 t 30000
+s181 v1 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s181 v2 same q 61 t 30000
+s181 v3 same q 61 t 30000
+s182 v0 discard build
+s182 v1 discard build
+s182 v2 discard build
+s182 v3 discard build
+s183 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s183 v1 same q 41 t 30
+s183 v2 same q 41 t 30
+s183 v3 discard build
+s184 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s184 v1 discard build
+s184 v2 discard build
+s184 v3 discard build
+s185 v0 same q 41 t 30
+s185 v1 discard build
+s185 v2 same q 41 t 30
+s185 v3 same q 41 t 30
+s186 v0 discard build
+s186 v1 same q 61 t 30
+s186 v2 stop FNX_GUSCIO_FERMO_macro_SEL_overridden_by_a_command_line_define
+s186 v3 same q 00 t 0
+s187 v0 same q 41 t 30
+s187 v1 same q 41 t 30
+s187 v2 same q 41 t 30000
+s187 v3 same q 41 t 30
+s188 v0 same q 00 t 0
+s188 v1 same q 41 t 30000
+s188 v2 same q 41 t 30000
+s188 v3 discard build
+s189 v0 same q 51 t 30
+s189 v1 discard build
+s189 v2 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s189 v3 same q 51 t 30
+s190 v0 stop FNX_GUSCIO_FERMO_la_macro_H_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s190 v1 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s190 v2 same q 51 t 30
+s190 v3 same q 51 t 30
+s191 v0 same q 41 t 30000
+s191 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s191 v2 same q 41 t 30000
+s191 v3 stop FNX_GUSCIO_FERMO_macro_TB_LONG_overridden_by_a_command_line_define
+s192 v0 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s192 v1 discard build
+s192 v2 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s192 v3 genera_stop genera.py: convertitore o FNX-IR: ErroreConversione: circt-verilog è fallito (1):
+s193 v0 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s193 v1 same q 61 t 30
+s193 v2 stop FNX_GUSCIO_FERMO_macro_VERILATOR_overridden_by_a_command_line_define
+s193 v3 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s194 v0 stop FNX_GUSCIO_FERMO_la_macro_B_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s194 v1 stop FNX_GUSCIO_FERMO_la_macro_SEL_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+s194 v2 same q 52 t 30
+s194 v3 same q 52 t 30
+s195 v0 discard build
+s195 v1 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s195 v2 same q 59 t 30
+s195 v3 stop FNX_GUSCIO_FERMO_module_fz_sub_also_defined_by_the_bench
+s196 v0 discard build
+s196 v1 discard build
+s196 v2 discard build
+s196 v3 discard build
+s197 v0 discard build
+s197 v1 discard build
+s197 v2 discard build
+s197 v3 discard build
+s198 v0 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s198 v1 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s198 v2 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s198 v3 genera_stop genera.py: declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word "localparam": Verilator shares them with the bench files befor
+s199 v0 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define VERILATOR 1): il banco dopo vedrebbe macro diverse (forma non provata)
+s199 v1 discard build
+s199 v2 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define VERILATOR 1): il banco dopo vedrebbe macro diverse (forma non provata)
+s199 v3 genera_stop genera.py: macro diverse alla fine del chip e del guscio (`define VERILATOR 1): il banco dopo vedrebbe macro diverse (forma non provata)

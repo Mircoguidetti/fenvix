@@ -444,7 +444,7 @@ def _decl(w, segno=False, intervallo=None):
 
 
 APRE = ('module', 'macromodule', 'interface', 'program', 'package', 'class', 'checker', 'primitive', 'config')
-PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>^[ \t]*`(?:timescale|default_nettype|unconnected_drive|'
+PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>(?:^|(?<=endmodule)|(?<=endinterface)|(?<=endpackage)|(?<=endprogram)|(?<=endprimitive))[ \t]*`(?:timescale|default_nettype|unconnected_drive|'
                          r'nounconnected_drive|resetall|celldefine|endcelldefine)\b.*$)|'
                          r'(?P<apre>(?:^|(?<=;)|(?<=\*\))|(?<=endmodule)|(?<=endinterface)|(?<=endpackage)|(?<=endprogram))\s*(?:' + '|'.join(APRE) + r')\b(?:\s+(?:static|automatic))?\s*'
                          r'(?P<nome>[A-Za-z_][A-Za-z0-9_$]*)?)|'
@@ -763,17 +763,97 @@ def controlla_stato(file_v, testo_guscio, top, cartelle):
     return testo_guscio
 
 
+def _define_elements(text):
+    """The `define elements of a `--dump-defines` text, one per macro, with the lines that continue it: a line that
+    starts with `define begins a new one only if the line before does not end with a backslash (gstack and external
+    reviewers of round 28, MEDIUM: `define CFG with a backslash, then `define BUS_W 8 in the body was read as a new list)."""
+    out, cur = [], []
+    for x in text.split('\n'):
+        if x.startswith('`define') and cur and not cur[-1].rstrip().endswith('\\'):
+            out.append(cur)
+            cur = []
+        if x.strip() or cur:
+            cur.append(x)
+    if cur:
+        out.append(cur)
+    return ['\n'.join(c).rstrip() for c in out]
+
+
 def _last_dump(text):
     """The last list of `--dump-defines`: with more than one file Verilator 5.054 prints one sorted list after each file
     (MISURATO: two files, two lists), so the union kept a macro the last file removes (external reviewer of round 27,
     MEDIUM: `undef TB_N at the end of the second file, chip 20 cycles, wrapper 5). A new list starts where a name sorts
     before the previous one (every list holds Verilator's own SV_COV_* and verilator3)."""
-    starts, prev = [0], None
-    for m in re.finditer(rf'^`define[ \t]+({NOME_MACRO})', text, re.M):
+    elements = _define_elements(text)
+    start, prev = 0, None
+    for i, x in enumerate(elements):
+        m = re.match(rf'`define[ \t]+({NOME_MACRO})', x)
+        if not m:
+            continue
         if prev is not None and m.group(1) < prev:
-            starts.append(m.start())
+            start = i
         prev = m.group(1)
-    return text[starts[-1]:]
+    return '\n'.join(elements[start:])
+
+
+DESIGN_ELEMENTS = {'module': 'endmodule', 'macromodule': 'endmodule', 'interface': 'endinterface',
+                   'program': 'endprogram', 'package': 'endpackage', 'primitive': 'endprimitive',
+                   'config': 'endconfig', 'checker': 'endchecker'}
+
+
+def _unit_items(text, elements=None):
+    """Items of the compilation unit ($unit, IEEE 1800-2017 3.12.1) in the chip text after `verilator -E` (no
+    comments): anything outside the design elements except `timeunit`/`timeprecision` (handled with the time state)
+    and directives. Verilator 5.054 puts all the files in one compilation unit, so an `import pkg::*;` or a
+    `localparam` outside the modules is shared with the bench files before and after the chip, and the wrapper does
+    not have it (external reviewer of round 28, HIGH: `import ipkg::*;` at file level and a bench file before with
+    its own `localparam K`, chip q 45, wrapper q 41; a `localparam TB_N` outside the module seen by the bench after).
+    -> the first words of those items; `elements`, if given, gets the (keyword, name) of each design element at the
+    top level."""
+    # strings, attributes (not `@(*)`, and never past a `;`) and the comments `verilator -E` keeps
+    # (`/*verilator lint_off WIDTH*/` in PicoRV32)
+    s = re.sub(r'"(?:\\.|[^"\\\n])*"|\(\*(?!\))[^;]*?\*\)|/\*.*?\*/|//[^\n]*', ' ', text, flags=re.S)
+    s = re.sub(r'`[A-Za-z_][A-Za-z0-9_$]*[^\n]*', ' ', s)    # directives (also after `endmodule` on one line)
+    words = re.finditer(r'[A-Za-z_][A-Za-z0-9_$]*|[^\sA-Za-z_]', s)
+    items, stack, after = [], [], None
+    for w in words:
+        x = w.group(0)
+        if after is not None:   # the name of a design element at the top level
+            if x in ('static', 'automatic'):
+                continue
+            if after == 'interface' and x == 'class':   # `interface class`: a class in the compilation unit
+                stack.pop()
+                items.append('interface class')
+                stack.append('fnx_statement')
+                for y in words:
+                    if y.group(0) == ';':
+                        break
+                stack.pop()
+            elif elements is not None:
+                elements.append((after, x))
+            after = None
+            continue
+        if stack:
+            if x == DESIGN_ELEMENTS[stack[-1]] or (x == 'endmodule' and stack[-1] in ('module', 'macromodule')):
+                stack.pop()
+            elif x in ('module', 'macromodule') and stack[-1] in ('module', 'macromodule'):
+                stack.append(x)
+            continue
+        if x in DESIGN_ELEMENTS:
+            stack.append(x)
+            after = x
+        elif x in ('timeunit', 'timeprecision'):
+            stack.append('fnx_statement')
+        elif x != ';':
+            items.append(x)
+            stack.append('fnx_statement')
+        if stack and stack[-1] == 'fnx_statement':
+            # skip to the end of the statement
+            for y in words:
+                if y.group(0) == ';':
+                    break
+            stack.pop()
+    return items
 
 
 def _candidate_names(file_v, pre):
@@ -794,102 +874,99 @@ def _candidate_names(file_v, pre):
     return sorted(n for n in names if not n.startswith(('FNX_', 'fnx_')) and n not in directives), files
 
 
-def _measured_macros(file_v, pre, candidates, guards, final):
+def _measured_macros(file_v, pre, candidates, guards, final, verilator_macros):
     """Bench macros that change the chip, measured with the Verilator preprocessor instead of read with regular
-    expressions (rounds 26 and 27: each round found an `ifdef form the regexes missed). What is compared is the chip
-    text after `verilator -E` followed by a probe file that expands every macro the chip leaves at its end (`final`,
-    [(name, call)]): a bench macro can change what the chip leaves to the files after it without changing the chip
-    text (external reviewer of round 27, MEDIUM: `define TOGLI `ifdef `SCELTA `undef TB_N `endif, chip 20 cycles,
-    wrapper 5). The names compared are those written in the files, plus those that appear in the probe output (a
-    name made by pasting, `define SCELTA VEL``OCE: both reviewers of round 27, MEDIUM). Returns
-    (before, command_line, builtin, names):
-    - before: names whose `define in a file read before the chip changes that text. A guard (`guards`, {name:
-      header}) is tried by including its header before the chip, as a bench does (a guard also tested outside its
-      header counts: reviewers of round 27, HIGH and MEDIUM). Then, with every other name defined (and every guarded
-      header included), the names whose absence changes the text, again with the names found left out, until nothing
-      new is found (three names with `ifdef A `ifdef B `ifndef C: gstack reviewer of round 27, MEDIUM). If at the end
-      the text with all the names left defined still differs from the text with none, no single name explains it and
-      genera.py stops (form not proven). A define that makes the preprocessor fail counts (safe side), except a
-      built-in directive name (`verilog, `protect...), which no bench can define;
-    - command_line: names (guards too) whose -DNAME=FNX_PROBE_VALUE changes the chip text (without the probe: a -D
-      changes the `define lines repeated after the wrapper as it changes the chip's). In Verilator 5.054 a command-line
-      define wins over the chip's own `define (DEFOVERRIDE warning, MISURATO), a file before does not;
+    expressions (rounds 26 to 28: each round found an `ifdef form the regexes missed). What is compared is the chip
+    text after `verilator -E` and the list of macros the chip leaves at its end (`--dump-defines`, last list, without
+    the names the bench defined): a bench macro can change what the chip leaves to the files after it without changing
+    the chip text (external reviewer of round 27, MEDIUM: `define TOGLI `ifdef `SCELTA `undef TB_N `endif; gstack
+    reviewer of round 28, MEDIUM: `ifdef `SCELTA `define TB_N 5 in a macro body). The definitions are compared, not
+    their expansions: a macro the chip leaves and never uses is expanded in the bench's context after the wrapper as
+    after the chip (gstack reviewer of round 28, LOW: the round 27 probe stopped such a chip). The names tried are
+    those written in the files, plus those in the expansion of every macro the chip leaves (`final`, [(name, call)]:
+    a name made by pasting, `define SCELTA VEL``OCE: both reviewers of round 27, MEDIUM). Returns (before,
+    command_line, builtin, names):
+    - before: names whose `define in a file read before the chip changes the chip. A guard (`guards`, {name: header})
+      is tried by including its header before the chip, as a bench does (reviewers of round 27, HIGH and MEDIUM).
+      Then, with every other name defined (and every guarded header included), the names whose absence changes it,
+      again with the names found left out, until nothing new is found (`ifdef A `ifdef B `ifndef C: gstack reviewer
+      of round 27, MEDIUM). If at the end the chip with all the names left defined still differs from the chip with
+      none, no single name explains it and genera.py stops (form not proven). A define that makes the preprocessor
+      fail counts (safe side), except a built-in directive name (`verilog, `protect...), which no bench can define.
+      Verilator's own macros (`verilator_macros`, VERILATOR, VERILATOR_TIMING...) are tried by removing them with -U
+      (--no-timing removes VERILATOR_TIMING): a chip that changes counts (external reviewer of round 28, MEDIUM:
+      `define SEL VERILATOR_TIMING and `ifdef `SEL, with --no-timing chip q 42, wrapper q 41);
+    - command_line: names (guards too) whose -DNAME=FNX_PROBE_VALUE changes the chip. In Verilator 5.054 a
+      command-line define wins over the chip's own `define (DEFOVERRIDE warning, MISURATO), a file before does not;
     - builtin: the built-in directive names found; names: the names tried."""
     import concurrent.futures as cf
     workdir = tempfile.mkdtemp(prefix='fnx_macros_')
     builtin = set()
-    after = os.path.join(workdir, 'after.sv')
 
-    def probe(calls):
-        return ''.join(f'`ifdef {n}\nFNX_PROBE_DEF_{n} {c}\n`else\nFNX_PROBE_UNDEF_{n}\n`endif\n' for n, c in calls)
-
-    no_probe = os.path.join(workdir, 'no_probe.sv')
-    open(no_probe, 'w').write('\n')
-
-    def text(defs, includes=(), extra=(), probe_after=True):
+    def state(defs, includes=(), extra=()):
+        # -> (chip text, {name: `define element} the chip leaves), None if the preprocessor fails
         f = os.path.join(workdir, f'before_{threading.get_ident()}.sv')
         # the headers after the defines: as a bench that includes a header, its macros keep the header's values
         open(f, 'w').write(''.join(f'`define {d} FNX_PROBE_VALUE\n' for d in defs) +
                            ''.join(f'`include "{h}"\n' for h in includes))
         try:
-            return pre(*extra, f, *file_v, after if probe_after else no_probe)
+            chip = pre(*extra, f, *file_v)
+            dump = _last_dump(pre(*extra, '--dump-defines', f, *file_v))
         except ErroreGuscio as e:
             if len(defs) == 1 and not includes and 'Attempting to define built-in directive' in str(e):
                 builtin.add(defs[0])
             return None
+        left = {}
+        for x in _define_elements(dump):
+            m = re.match(rf'`define[ \t]+({NOME_MACRO})', x)
+            if m:
+                left[m.group(1)] = x
+        return chip, left
+
+    def same(a, b, drop=()):
+        if a is None or b is None:
+            return a is b
+        drop = set(drop)
+        return a[0] == b[0] and {k: v for k, v in a[1].items() if k not in drop} == \
+            {k: v for k, v in b[1].items() if k not in drop}
     try:
-        # the probe must pass without bench macros: a call that fails alone is left out
-        open(after, 'w').write(probe(final))
-        if text([]) is None:
-            keep = []
-            for x in final:
-                open(after, 'w').write(probe([x]))
-                if text([]) is not None:
-                    keep.append(x)
-            open(after, 'w').write(probe(keep))
-        base = text([])
+        base = state([])
         if base is None:
-            raise ErroreGuscio('chip macros: the chip does not pass the preprocessor with the probe after it '
-                               '(form not proven)')
-        names = sorted((set(candidates) | {n for n in re.findall(NOME_MACRO, base)
+            raise ErroreGuscio('chip macros: the chip does not pass the preprocessor (form not proven)')
+        # the names in the expansion of the macros the chip leaves (a call that fails alone is left out)
+        after = os.path.join(workdir, 'after.sv')
+        expanded = ''
+        for n, c in final:
+            open(after, 'w').write(f'FNX_PROBE_DEF_{n} {c}\n')
+            try:
+                expanded += pre(*file_v, after)
+            except ErroreGuscio:
+                pass
+        names = sorted((set(candidates) | {n for n in re.findall(NOME_MACRO, expanded)
                                            if not n.startswith(('FNX_', 'fnx_'))}) - set(guards))
         found, overridden = set(), set()
         with cf.ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as ex:
-            for n, t_ in zip(names, ex.map(lambda n: text([n]), names)):
-                if t_ != base and n not in builtin:
+            for n, s_ in zip(names, ex.map(lambda n: state([n]), names)):
+                if not same(s_, base, [n]) and n not in builtin:
                     found.add(n)
-            for g, t_ in zip(sorted(guards), ex.map(lambda g: text([], [guards[g]]), sorted(guards))):
-                if t_ != base:
+            for g, s_ in zip(sorted(guards), ex.map(lambda g: state([], [guards[g]]), sorted(guards))):
+                if not same(s_, base):
                     found.add(g)
-            # a -D of a name changes that name's `define lines after the wrapper as it changes the chip's: what
-            # counts is the chip text and the `define list the chip leaves, the name itself left out (a -D can also
-            # change which `define/`undef the chip runs at its end)
+            own = sorted(set(verilator_macros) & set(names))
+            # -U does not remove VERILATOR_TIMING, which --timing defines after it (MISURATO): --no-timing does
+            for n, s_ in zip(own, ex.map(lambda n: state([], extra=['--no-timing' if n == 'VERILATOR_TIMING'
+                                                                     else f'-U{n}']), own)):
+                if not same(s_, base, [n]):
+                    found.add(n)
             tried = [n for n in names + sorted(guards) if n not in builtin]
-            plain = text([], probe_after=False)
-
-            def defines(extra):
-                try:
-                    return _last_dump(pre(*extra, '--dump-defines', *file_v))
-                except ErroreGuscio:
-                    return None
-
-            def without(d, n):
-                return None if d is None else [x for x in d.split('\n')
-                                               if not re.match(rf'`define[ \t]+{re.escape(n)}(?![A-Za-z0-9_$])', x)]
-            plain_defines = defines([])
-
-            def changed(n):
-                d = [f'-D{n}=FNX_PROBE_VALUE']
-                return (text([], extra=d, probe_after=False) != plain or
-                        without(defines(d), n) != without(plain_defines, n))
-            for n, c in zip(tried, ex.map(changed, tried)):
-                if c:
+            for n, s_ in zip(tried, ex.map(lambda n: state([], extra=[f'-D{n}=FNX_PROBE_VALUE']), tried)):
+                if not same(s_, base, [n]):
                     overridden.add(n)
-            usable = [n for n in names if n not in builtin]
+            usable = [n for n in names if n not in builtin and n not in verilator_macros]
             headers = sorted(set(guards.values()))
             while True:
                 defined = [n for n in usable if n not in found]
-                ref = text(defined, headers)
+                ref = state(defined, headers)
                 if ref is None:
                     # with every name defined the chip does not pass the preprocessor (a branch that does not
                     # compile): one level at a time, each found name defined with each other name
@@ -897,19 +974,19 @@ def _measured_macros(file_v, pre, candidates, guards, final):
                     while frontier:
                         new = set()
                         for f_ in sorted(frontier):
-                            r1 = text([f_])
+                            r1 = state([f_])
                             rest = [n for n in usable if n not in found | more | new and n != f_]
-                            for n, t_ in zip(rest, ex.map(lambda n: text([f_, n]), rest)):
-                                if t_ != r1:
+                            for n, s_ in zip(rest, ex.map(lambda n: state([f_, n]), rest)):
+                                if not same(s_, r1, [f_, n]):
                                     new.add(n)
                         more |= new
                         frontier = new
                     found |= more
                     break
-                new = {n for n, t_ in zip(defined, ex.map(lambda n: text([x for x in defined if x != n], headers),
-                                                          defined)) if t_ != ref}
+                new = {n for n, s_ in zip(defined, ex.map(lambda n: state([x for x in defined if x != n], headers),
+                                                          defined)) if not same(s_, ref, defined)}
                 if not new:
-                    if ref != text([], headers):
+                    if not same(ref, state([], headers), defined):
                         raise ErroreGuscio('chip macros: with all the bench names left defined the chip changes, but '
                                            'no single name explains it (form not proven)')
                     break
@@ -1022,6 +1099,18 @@ def direttive_da_verilog(file_v, top=None):
             raise ErroreGuscio(f'Verilator -E (direttive del chip) si è fermato: {_primo_errore(r.stderr)}')
         return r.stdout
     testo = pre(*file_v)
+    elements = []
+    unit = _unit_items(testo, elements)
+    if unit:
+        raise ErroreGuscio(f'declarations outside the modules (compilation unit, IEEE 1800-2017 3.12.1), first word '
+                           f'"{unit[0]}": Verilator shares them with the bench files before and after the chip, and the '
+                           f'wrapper does not have them (form not proven)')
+    # the other design elements of the chip get a placeholder in the wrapper with the same name (see testo_sv)
+    elements = [(k, n) for k, n in elements if n != top]
+    for k, n in elements:
+        if k not in ('module', 'macromodule', 'interface', 'package'):
+            raise ErroreGuscio(f'a {k} ({n}) in the chip files: the wrapper has no placeholder for it, and a bench '
+                               f'{k} with the same name would change the chip and not the wrapper (form not proven)')
     righe, prima, scala, spinta, fondo, visto, nel_top, dentro = [], [], None, None, 0, False, False, []
     azzera, eredita, scala_vista, nel_primo, eredita_dentro = False, False, False, False, []
     for m in PEZZO_TEMPO.finditer(testo):
@@ -1076,14 +1165,7 @@ def direttive_da_verilog(file_v, top=None):
         base = _last_dump(pre('--dump-defines', vuoto))
     fine = _last_dump(pre('--dump-defines', *file_v))
     def macro(t):   # un `define per elemento, con le righe che continuano con \
-        out, cur = [], []
-        for x in t.split('\n'):
-            if x.startswith('`define') and cur:
-                out.append('\n'.join(cur)); cur = []
-            if x.strip() or cur:
-                cur.append(x)
-        if cur:
-            out.append('\n'.join(cur).rstrip())
+        out = _define_elements(t)
         # every line of a `define but the last ends with a backslash: --dump-defines of Verilator 5.054 prints a
         # `// ... \` comment line of a multi-line macro empty and without it, and the replay did not compile
         # (external reviewer of round 26, LOW: c/comm.v stopped genera.py with an error about a temporary file)
@@ -1097,6 +1179,15 @@ def direttive_da_verilog(file_v, top=None):
                     re.finditer(r'^`define[ \t]+([A-Za-z_][A-Za-z0-9_$]*)([^\n]*)', base, re.M)}
     nomi, legami, tolte, tutte_tolte, guardie = macro_controllate(file_v, pre)
     candidates, files = _candidate_names(file_v, pre)
+    # an `ifdef on the result of a macro call (`ifdef `USE(FAST), the name USE_FAST written nowhere): the measurement
+    # tries only names it can see, so this form stops (external reviewer of round 28, MEDIUM: +define+USE_FAST chip
+    # q 42, wrapper q 41)
+    for f in files:
+        m = re.search(r'`(?:ifdef|ifndef|elsif)(?:[ \t]|\\\r?\n)*`[A-Za-z_][A-Za-z0-9_$]*[ \t]*\(',
+                      open(f, errors='surrogateescape').read())
+        if m:
+            raise ErroreGuscio(f'chip macros: an `ifdef on a macro call in {f} ("{m.group(0)}"): the name it tests is '
+                               f'made when the macro is used (form not proven)')
     # the macros the chip leaves at its end, expanded by the probe of _measured_macros (a function-like one with
     # placeholder arguments)
     final = []
@@ -1106,12 +1197,15 @@ def direttive_da_verilog(file_v, top=None):
             k = len(m.group(3).split(',')) if m.group(2) and m.group(3).strip() else 0
             final.append((m.group(1), f'`{m.group(1)}' + (f'({", ".join(f"FNX_ARG{j}" for j in range(k))})'
                                                          if m.group(2) else '')))
-    before, command_line, builtin, names = _measured_macros(file_v, pre, candidates, guardie, final)
+    before, command_line, builtin, names = _measured_macros(file_v, pre, candidates, guardie, final, set(di_verilator))
     nomi = set(nomi) | before
     # every macro the chip leaves defined is checked too, not only those a -D with FNX_PROBE_VALUE changes: a -D with
     # another value can change what the chip does at its end (`define SEL X, `define TOGLI `ifdef `SEL `undef TB_N
     # `endif, `TOGLI: +define+SEL=VERILATOR gave chip 20 cycles, wrapper 5; found while fixing round 27)
-    checks, fallback = _override_checks(sorted((command_line | {n for n, _c in final}) - nomi), di_verilator)
+    # a Verilator macro tested with `ifdef (so in nomi) can also be used as a value: its value is checked too
+    # (external reviewer of round 28, LOW: +define+SV_COV_OK=8'd5, chip q 45, wrapper q 41)
+    checks, fallback = _override_checks(sorted(((command_line | {n for n, _c in final}) - nomi) |
+                                               (nomi & set(di_verilator))), di_verilator)
     nomi = sorted(nomi | set(fallback))
     controllate = [(n, n in di_verilator) for n in nomi]
     # un `undef del chip vale anche per i file dopo: se toglie una macro che il banco aveva già definito (provato con
@@ -1135,7 +1229,7 @@ def direttive_da_verilog(file_v, top=None):
     if tutte_tolte or 'undefineall' in _espanse(file_v, pre)[0]:
         if _toglie_tutte(file_v, pre):
             definite.insert(0, '`undefineall')
-    return prima, righe + definite, dentro, controllate, di_verilator, legami, checks
+    return prima, righe + definite, dentro, controllate, di_verilator, legami, checks, elements
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
@@ -1235,6 +1329,23 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
               '`define FNX_STR_CHECK(x) `"x`"']
         r += [f'  {x}' if not x.startswith('`') else x for _n, lines in checks for x in lines]
         r += ['`undef FNX_STR_CHECK']
+    elements = direttive[7] if direttive is not None and len(direttive) > 7 else []
+    if elements:
+        # A bench module, interface or package with the name of one of the chip's own (a library cell, a helper):
+        # Verilator keeps the first one it reads (MODDUP is only a warning, MISURATO), so with the chip the bench's or
+        # the chip's one changes the other side, and the wrapper, which has none of them, would not. So the wrapper
+        # has a placeholder with each name and checks here that its own one was kept; a bench instance of the
+        # placeholder stops it too (external reviewer of round 28, MEDIUM: a bench `inc8` before the chip, chip
+        # q 50, wrapper q 41). The checks are hard errors also with -Wno-fatal and -Wno-PINNOTFOUND (MISURATO).
+        r += ['  // Placeholders for the other modules, interfaces and packages of the chip (see after the module)',
+              '  /* verilator lint_save */ /* verilator lint_off UNUSEDSIGNAL */']
+        for i, (k, n) in enumerate(elements):
+            if k == 'package':
+                r.append(f'  wire fnx_dup_{i} = {n}::FNX_GUSCIO_FERMO_package_{n}_also_defined_by_the_bench;')
+            else:
+                r += [f'  {n} #(.FNX_GUSCIO_PLACEHOLDER(2)) fnx_dup_{i} ();',
+                      f'  wire fnx_dup_check_{i} = fnx_dup_{i}.FNX_GUSCIO_FERMO_{"interface" if k == "interface" else "module"}_{n}_also_defined_by_the_bench;']
+        r.append('  /* verilator lint_restore */')
     r += [f'  bit {_decl(w)}fnx_t_{n};' for n, w in reg_out]
     r += [f"  assign {n} = 'x;" for n in senza]
     # al tempo 0 il guscio non riscrive le uscite (hanno già il valore iniziale nella dichiarazione): controlla che
@@ -1271,6 +1382,23 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           '  end',
           f'  final fnxg_{top}_chiudi(fnx_g);',
           'endmodule']
+    if elements:
+        r += ['// Placeholders with the names of the other modules, interfaces and packages of the chip: if the bench has one '
+              'with the same name,', '// or uses one of the chip\'s, the wrapper does not compile and says which',
+              '/* verilator lint_save */ /* verilator lint_off UNUSEDSIGNAL */ /* verilator lint_off UNUSEDPARAM */']
+        for k, n in elements:
+            if k == 'package':
+                r += [f'package {n};', f"  localparam bit FNX_GUSCIO_FERMO_package_{n}_also_defined_by_the_bench = 1'b0;",
+                      'endpackage']
+                continue
+            kw = 'interface' if k == 'interface' else 'module'
+            r += [f'{kw} {n} #(parameter FNX_GUSCIO_PLACEHOLDER = 1) ();',
+                  f"  wire FNX_GUSCIO_FERMO_{kw}_{n}_also_defined_by_the_bench = 1'b0;",
+                  '  if (FNX_GUSCIO_PLACEHOLDER != 2) begin : fnx_stop',
+                  f'    FNX_GUSCIO_FERMO_{kw}_{n}_of_the_chip_used_outside_the_wrapper fnx_stop();',
+                  '  end',
+                  f'end{kw}']
+        r.append('/* verilator lint_restore */')
     r += dopo
     return '\n'.join(r) + '\n'
 
