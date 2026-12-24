@@ -8,7 +8,7 @@ DEST=${DEST:-/home/claude/strumenti}
 source "$DEST/ambiente.sh"
 D=$DEST/src-rocket/gen-campaign; ROM=$DEST/src-rocket/rom-campaign
 rm -rf "$D" "$ROM"; mkdir -p "$D" "$ROM"
-python3 "$HERE/rocket_program.py" "$ROM/program.S" 64
+python3 "$HERE/rocket_program.py" "$ROM/program.S"
 clang --target=riscv64 -march=rv64imafd -mabi=lp64 -c "$ROM/program.S" -o "$ROM/program.o"
 ld.lld -m elf64lriscv -T "$HERE/../fase1/rocket/prova/link.ld" "$ROM/program.o" -o "$ROM/program.elf"
 llvm-objcopy -O binary "$ROM/program.elf" "$ROM/rom.img"
