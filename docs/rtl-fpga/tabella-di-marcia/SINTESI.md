@@ -27,7 +27,7 @@ Il numero del motore su 8 FPGA vere arriva verso il **10 febbraio 2027**, o il *
 
 Le tappe 1-4 si sovrappongono. UVM va avanti accanto al motore da oggi, ed è gratis fino alla tappa 7, salvo la prova nel simulatore di Vivado se si fa su AWS (4-7 €).
 
-Servono anche, senza costo: un accesso AWS limitato per le tappe 5-8 (o incolli tu i comandi), il sì a riaprire il lavoro su stampa, memorie riempite da file e prove RISC-V fermato il 22/12 (le memorie entro il 7/01), e la scelta sulla corsia prima della sintesi di lr10.
+Servono anche, senza costo: un accesso AWS limitato per le tappe 5-8 (o incolli tu i comandi), il sì a riaprire il lavoro su stampa, fine del test e prove RISC-V fermato il 22/12 (alle memorie riempite da file Mirco ha detto sì il 24/12), e la scelta sulla corsia prima della sintesi di lr10.
 
 Totale stimato: circa 2.204 €, comprese le sintesi di prova (fino a 75 €). Tetto con le riserve: circa 4.618 €.
 

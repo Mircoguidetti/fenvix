@@ -29,7 +29,7 @@ Il traduttore nuovo (`lab/rtl-fpga/traduttore-radice/front`, usato senza cambiar
 
 **Traduzione intera, con quell'istruzione neutralizzata** (`full.py`): i segnali da fuori che fanno partire qualcosa sono 5 (clock principale, clock e selezione della porta SPI, reset, ricezione UART) e si trovano in 3 minuti, con 6,8 GB. Poi si ferma: il file con l'ordine dei processi (2,6 GB) non si apre entro 13 GiB di memoria (`MemoryError`, MISURATO). Quanta ne serve, e se dopo il chip si traduce, non si sa ancora.
 
-**Manca anche il modo di caricare il programma.** Il file preparato da `prepare.sh` è il chip senza banco: ROM, flash e OTP partono vuote, e il segnale di PASS sta nel banco di Verilator (`chip_sim_tb.sv`), che non traduciamo. Per O2 servono le memorie riempite da file, che aspettano il sì di Mirco (tabella di marcia, entro il 7/01), e un modo di leggere l'esito dal chip.
+**Manca anche il modo di caricare il programma.** Il file preparato da `prepare.sh` è il chip senza banco: ROM, flash e OTP partono vuote, e il segnale di PASS sta nel banco di Verilator (`chip_sim_tb.sv`), che non traduciamo. Per O2 servono le memorie riempite da file, riaperte con il sì di Mirco del 24/12 ma ancora da fare, e un modo di leggere l'esito dal chip.
 
 Poi viene il confronto con Verilator, non ancora provato.
 
@@ -62,7 +62,7 @@ Per avvicinarsi di più: far pesare anche da noi la copertura, e togliere il ban
 | --- | --- | --- | --- |
 | **O1a. Verilator:** i due programmi compilati e fatti girare, velocità misurata | **può partire subito** | 0 € | i due programmi finiscono con "PASS", con cicli e tempo scritti |
 | **O1b. Traduzione intera** fino in fondo, o fino a un motivo di arresto che non sia la memoria | dopo O1a, quando il thread del traduttore legge l'albero con meno memoria (oggi oltre 13 GiB) | 0 € | numero di operazioni, oppure l'elenco dei motivi con un circuito piccolo per ognuno |
-| **O2. Traduttore:** le forme che mancano, le memorie riempite da file e la lettura dell'esito | dopo che il traduttore è pulito (tappa 1) **e dopo il sì di Mirco alle memorie da file**. Le corregge il suo thread, non questo | 0 € | stesso chip, stesse immagini di ROM, flash e OTP: uguale a Verilator sui due programmi, fino a PASS |
+| **O2. Traduttore:** le forme che mancano, le memorie riempite da file e la lettura dell'esito | dopo che il traduttore è pulito (tappa 1) e con le memorie da file (sì di Mirco, 24/12). Le corregge il suo thread, non questo | 0 € | stesso chip, stesse immagini di ROM, flash e OTP: uguale a Verilator sui due programmi, fino a PASS |
 | **O3. Sulla carta:** cicli del motore, FPGA che servono, memorie | dopo O2 e dopo la tappa 3 (per il solo numero di operazioni basta O1b) | 0 € | una stima dei nostri cicli al secondo, con l'intervallo |
 | **O4. Sulle FPGA** | dopo O3, con i clock fatti dentro il chip e le memorie grandi già provati sul modello; poi dopo la tappa 5 se sta in una FPGA, dopo la tappa 6 se ne servono di più | ore di F2, **da stimare in O3, con un sì di Mirco** | stesso risultato di Verilator e velocità misurata |
 

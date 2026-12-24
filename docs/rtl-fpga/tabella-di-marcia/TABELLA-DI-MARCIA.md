@@ -49,9 +49,9 @@ Le tappe 1-4 si sovrappongono: per questo la 4 può chiudere prima della 3 (l'ul
 | U3-U5b, registri interni e casi difficili | 05/01 | i banchi veri li usano |
 | U5, banchi UVM pubblici sul modello gratis | 08/01 | la prima prova vera, **prima** di chiedere i soldi della tappa 6. Oggi dei tre banchi provati solo uno passa il convertitore |
 | **Pacchetti UVM** | 17/01, o 7/02 | sono quelli che alzano la velocità che vede il cliente |
-| Stampa, fine del test, memorie da file, prove RISC-V sul modello | 21/01, dopo il programma host | i test veri le usano. Quel lavoro l'hai fermato tu il 22/12: serve il tuo sì per riaprirlo |
+| Stampa, fine del test, memorie da file, prove RISC-V sul modello | 21/01, dopo il programma host | i test veri le usano. Quel lavoro l'hai fermato tu il 22/12. Memorie da file riaperte: **sì di Mirco, 24/12**. Per stampa, fine del test e prove RISC-V serve ancora il tuo sì |
 | Guscio sulla FPGA vera | 15/02 | collega il banco alle 8 schede, dentro la tappa 7 |
-| **OpenTitan come misura contro VCS** (`../opentitan/PIANO.md`), da O1a a O3 sul modello | O1a può partire subito; O2 aspetta il sì alle memorie da file; O3 dopo la tappa 3 | chip vero con le ore di VCS già pubblicate: dice se siamo nell'ordine di grandezza giusto, non prova il 5×. O4, sulle FPGA, dopo la tappa 5 o 6 e solo con un sì di Mirco |
+| **OpenTitan come misura contro VCS** (`../opentitan/PIANO.md`), da O1a a O3 sul modello | O1a può partire subito; O2 dopo la tappa 1 e le memorie da file (sì di Mirco, 24/12); O3 dopo la tappa 3 | chip vero con le ore di VCS già pubblicate: dice se siamo nell'ordine di grandezza giusto, non prova il 5×. O4, sulle FPGA, dopo la tappa 5 o 6 e solo con un sì di Mirco |
 | P3, prova con VCS, Xcelium o Questa | da decidere | serve una licenza: costo e sì a parte |
 
 Perché il Piano B conta: su 280 aziende guardate, 18 nominano Verilator e 83 nominano UVM o un simulatore a pagamento senza Verilator (`mercato/MERCATO.md`). Il Piano B è la strada per arrivarci, ma **non è provato**: se le licenze del cliente si possono usare su AWS non è verificato, e quante aziende pagherebbero non si sa. Quindi le 83 non sono ancora il nostro mercato.
@@ -131,7 +131,7 @@ Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi ca
 | Solo se il numero è sotto 5,5× | sì a rimisurare dopo il lavoro sul compilatore | 267 €, dalla riserva |
 | Metà febbraio | sì alla prova UVM sulle FPGA. I 178 € coprono solo 5 ore di 8 FPGA: tre corse del test da 8 ore ne vogliono circa 10, più Verilator. Sono circa 110 € in più, da confermare allora | 178 € + circa 110 €, tetto 294 € più quelle ore |
 | **Adesso** | sì a preparare i primi 25 chip | 0 € |
-| Entro il 7/01 | sì a riaprire le memorie riempite da file: senza, dopo i primi 25 ci si ferma | 0 € |
+| Fatto | riaprire le memorie riempite da file: **sì di Mirco, 24/12**. Quando parte lo dice gstack (regola 3 del progetto) | 0 € |
 | Metà febbraio | sì a far girare i chip sulle FPGA vere (tappa 7b) | 246 €, tetto 591 € |
 | Metà febbraio | sì alla prova di un estraneo, e chi è | 178 €, tetto 294 € |
 | Con il primo cliente, dopo il 4× | sì alla prova del 5× contro VCS, e chi paga le ore delle FPGA | 17,80 € l'ora per 8 FPGA; ore da stimare. Fuori dal totale |
