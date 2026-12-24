@@ -353,9 +353,12 @@ def _counts(comment):
     if comment[:2] == '/*':
         comment = comment[:-2]
     m = re.match(r'/[/*]\s*[vV]erilator\s+(.*)$', comment, re.S)
-    if m:       # as `verilator -E` writes it: without a comment inside it (round 41)
+    if m:       # as `verilator -E` writes it: without a comment inside it; what follows
+                # `public_flat_rw` is written outside the comment (rounds 41 and 42)
+        if re.match('public', m.group(1)):
+            return re.fullmatch(r'public\w*', m.group(1).strip()) is None
         text = re.sub(r'/\*.*?\*/', '', m.group(1), flags=re.S).strip()
-        return re.match(r'public\w*\s*@', text) is not None or not HARMLESS.fullmatch(f'/*verilator {text}*/')
+        return not HARMLESS.fullmatch(f'/*verilator {text}*/')
     return re.match(r'/[/*]\s*(?:synopsys|cadence|pragma|ambit synthesis)\b.*?_case', comment, re.S) is not None
 
 
@@ -636,6 +639,7 @@ class Skeleton:
                     self.line('`end_keywords')
                 self.line('`default_nettype wire')
             taken = [x for x in _walk(t) if x.id in self.at]
+            self.file_start = min((self.at[x.id] for x in taken), default=0)
             open_keywords = sum((x.name == 'begin_keywords') - (x.name == 'end_keywords') for x in taken)
             self.walk(t)
         for n in sorted(self.flags):
@@ -696,8 +700,7 @@ class Skeleton:
             self.check(y, x)
         if package and x.id == next(iter(j for j in self.order if self.package_of.get(j, (None,))[0] == package[0])):
             # the package gives the warnings it gives in the chip, and its comments do not touch the wrapper's own (round 39, MEDIUM)
-            self.line('/* verilator lint_save */' + ''.join(f' /* verilator lint_off {n} */' for n in self.lint_off(x)) +
-                      (' /* verilator timing_off */' if self.timing_off(x) else ''))
+            self.line('/* verilator lint_save */' + self.comment_state(x))
         if package and x.id == package[1]:
             self.put(('mark', package[0]))
         copy = package or x.id in self.unit_time
@@ -738,29 +741,25 @@ class Skeleton:
         if x.kind == 'use' and x.id in self.at and not self.effect(x) and not package:
             self.check(x)
         if package and x.id == package[2]:
-            start = self.reader.leaves[next(j for j in self.order if self.package_of.get(j, (None,))[0] == package[0])]
-            self.line('\n/* verilator lint_restore */' + (' /* verilator timing_on */' if self.timing_off(start) else ''))
+            self.line('\n/* verilator lint_restore */')
             self.put(('line',))
             for y in self.places.get(('after', package[0]), ()):
                 self.check(y)
 
-    def timing_off(self, x):
-        """True if a comment of the chip has switched the delays off where a piece begins (round 41, MEDIUM)."""
-        found = [m.group(1) for m in re.finditer(rf'{STRING}|/\*verilator\s+timing_(off|on)\b', self.text[:self.at[x.id]], re.S) if m.group(1)]
-        return found[-1:] == ['off']
-
-    def lint_off(self, x):
-        """The warnings that the chip's comments have switched off where a piece begins."""
+    def comment_state(self, x):
+        """The `verilator comments that give, where a piece begins, the state the chip's own comments have left there: the warnings
+        switched off, and the delays (`timing_off). As in Verilator each file starts again, and lint_save and lint_restore keep
+        both (rounds 41 and 42, MEDIUM)."""
         off, saved = set(), []
-        for m in re.finditer(rf'{STRING}|/\*verilator\s+lint_(off|on|save|restore)\b([^*]*)\*/', self.text[:self.at[x.id]], re.S):
-            names = set(re.findall(r'\w+', m.group(2) or ''))
-            if m.group(1) == 'save':
+        for m in re.finditer(rf'{STRING}|/\*verilator\s+(lint|timing)_(off|on|save|restore)\b([^*]*)\*/', self.text[self.file_start:self.at[x.id]], re.S):
+            names = {'timing_off'} if m.group(1) == 'timing' else {f'lint_off {n}' for n in re.findall(r'\w+', m.group(3) or '')}
+            if m.group(2) == 'save':
                 saved.append(off)
-            elif m.group(1) == 'restore' and saved:
+            elif m.group(2) == 'restore' and saved:
                 off = saved.pop()
-            elif m.group(1) in ('off', 'on'):
-                off = off | names if m.group(1) == 'off' else off - names
-        return sorted(off)
+            elif m.group(2) in ('off', 'on'):
+                off = off | names if m.group(2) == 'off' else off - names
+        return ''.join(f' /* verilator {n} */' for n in sorted(off))
 
     def directive(self, x, package):
         owned = x.name == 'define' and x.arg in self.owned

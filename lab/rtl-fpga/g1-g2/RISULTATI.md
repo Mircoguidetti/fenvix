@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (141 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 41"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
+  confronta il testo delle sue macro (145 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 42"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -1061,6 +1061,12 @@ Lo specialista gstack ha anche provato 182 forme di chip (pilotaggi, reti specia
 
 **Limiti** (fermate di `genera.py` con il loro messaggio): `$exit` in un task che nessuno chiama; `#(10ns)` fra parentesi, che ha la stessa forma di un parametro; un `lint_restore` dentro un package il cui `lint_save` è prima.
 
+### Giro 42 (24/12)
+
+Rilettura delle 20 righe corrette nel giro 41 (un revisore nuovo, con la lista di gstack): **pulito** (0 CRITICO, 0 ALTO), con 1 MEDIO nato in quelle righe (`.../86-...`). Lo stato di `timing_off` in Verilator ricomincia a
+ogni file e `lint_save`/`lint_restore` lo salvano insieme agli avvisi: il guscio non lo sapeva, e un package di un altro file perdeva i suoi ritardi (chip `10 q 3`, guscio `5 q 0`). Ora avvisi e
+ritardi si seguono insieme, file per file (`timing_off_other_file`, `timing_off_restored`, `timing_on_restored`). Un commento `public_flat_rw` con un testo dopo conta sempre (`public_with_text_in_ifdef`).
+
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
 Numeri della corsa di `rifai_g12.sh` (sezione sotto); le prime corse a mano hanno dato gli stessi.
@@ -1315,6 +1321,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 39 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 6 BASSO (`.../80-review-giro39.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`.../81-revisore-esterno-giro39.md`) | ALTO vecchio: il ritardo su un filo dimenticato dal convertitore. Corretto con i MEDI (sezione "Giro 39"). |
 | 40 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 4 BASSO (`.../82-review-giro40.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO (`.../83-revisore-esterno-giro40.md`) | Lo stesso ALTO: i controlli non guardavano interface e package. Corretto (sezione "Giro 40"). |
 | 41 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`.../84-review-giro41.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`.../85-revisore-esterno-giro41.md`) | MEDIO corretto (sezione "Giro 41"). |
+| 42 | (solo il revisore qui a destra, con la lista di gstack: 20 righe) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../86-revisore-giro42.md`) | MEDIO e BASSO corretti (sezione "Giro 42"). |
 
 ## Rifatto da zero
 

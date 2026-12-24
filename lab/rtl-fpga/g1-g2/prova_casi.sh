@@ -1,9 +1,10 @@
 #!/bin/bash
-# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 41 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
+# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 42 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
 # chip and the wrapper are built with the same bench, the same Verilator options and the same file before them, in the
 # folder of the case, with relative file names. The wrapper must print the lines of the chip and end with the same code,
 # or not build and say the name in the table, or genera.py must stop with the text after `genera`; the chip must always
-# run and print something. Options for genera.py are in the file genera.args of the folder. A folder that no table names is an error. Exits with 1 if a case is not as expected.
+# run and print something. A chip of more files is a.v+b.v. Options for genera.py are in the file genera.args of the
+# folder. A folder that no table names is an error. Exits with 1 if a case is not as expected.
 # Usage: bash prova_casi.sh WORK [REGEX of the names]
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); mkdir -p "$1"; WORK=$(cd "$1" && pwd); ONLY=${2:-.}
@@ -23,14 +24,15 @@ unused=$(comm -23 <(cd "$CASES" && ls -d */*/ | sed 's|/$||' | sort) <(table | c
 [ -z "$(table | cut -d'|' -f1 | sort | uniq -d)" ] || { echo "two cases with the same name"; exit 1; }
 generate() {  # generate FOLDER TOP CHIP: once for all the cases of a chip
   local d=$WORK/gen-${1//\//-}-$2 more=(); [ -f "$CASES/$1/genera.args" ] && read -ra more < "$CASES/$1/genera.args"
-  rm -rf "$d"; cd "$CASES/$1" && "$PY" -I "$HERE/genera.py" --top "$2" --verilog "$3" -I . -o "$d" "${more[@]}" > "$d.log" 2>&1 || touch "$d.failed"
+  # shellcheck disable=SC2086
+  rm -rf "$d"; cd "$CASES/$1" && "$PY" -I "$HERE/genera.py" --top "$2" --verilog ${3//+/ } -I . -o "$d" "${more[@]}" > "$d.log" 2>&1 || touch "$d.failed"
 }
 one() {
   local n=$1 f=$2 tops=$3 chips=$4 tb=$5 o=$6 pre=$7 want=$8 w=$WORK/$1 a="" b rc crc=125 stops="" t c=() g=() vl=$VL how=(--binary --top-module tb) x=Vtb
   [[ "$tb" = *.cpp ]] && how=(--cc --exe --build --top-module "$tops") x=V$tops
   rm -rf "$w"; mkdir -p "$w"; cd "$CASES/$f" || return
   [ "$o" = WALL ] && o='' vl=$VL_WALL       # with every warning, and a warning stops the build
-  for t in $chips; do c+=("$t"); done
+  for t in ${chips//+/ }; do c+=("$t"); done
   for t in $tops; do
     if [[ "$want" = genera\ * ]]; then
       stops="$n: ok, $want"

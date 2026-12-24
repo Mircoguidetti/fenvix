@@ -4,3 +4,7 @@ timing_off_before_package|timing_off|h1|h1.sv|tb_h1.sv|||same
 comment_in_comment|comments|p2|p2.sv|tb_p2.sv|-DDBG||same
 public_with_event_in_ifdef|comments|r1|r1.sv|tb_r1.sv|||same
 public_with_event_other|comments|r1|r1.sv|tb_r1.sv|-DDBG||stop FNX_GUSCIO_FERMO_la_macro_DBG_e_definita
+timing_off_restored|timing_off|a1|a1.sv|tb_a1.sv|||same
+timing_on_restored|timing_off|a3|a3.sv|tb_a3.sv|||same
+public_with_text_in_ifdef|comments|c1|c1.sv|tb_c1.sv|||same
+timing_off_other_file|timing_off|e1|e1_reg.sv+e1.sv|tb_e1.sv|||same
