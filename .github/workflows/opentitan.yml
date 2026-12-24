@@ -36,6 +36,7 @@ jobs:
     env:
       DEST: /home/runner/strumenti
       B: lab/rtl-fpga/opentitan
+      VARIANTS: fast-t4      # run 5 measured fast-t1 fast-t2 fast-t4 opentitan-t4 on this kind of machine, without the profile
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -46,7 +47,7 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           sudo apt-get update -q
-          sudo apt-get install -y -q autoconf bison clang lld llvm python3-venv make g++ perl libelf-dev liblz4-dev zlib1g-dev
+          sudo apt-get install -y -q autoconf bison clang lld llvm python3-venv make g++ perl libclang-rt-18-dev libelf-dev liblz4-dev zlib1g-dev
           bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
           python3 -m venv fvenv; fvenv/bin/pip install -q -r $B/fusesoc-requirements.txt
           lscpu | grep -E '^Model name|^CPU\(s\)|^Thread|^Core'; free -g | sed -n 2p; clang++ --version | head -1
@@ -55,14 +56,16 @@ jobs:
           source "$DEST/ambiente.sh"; export PATH=$PWD/fvenv/bin:$PATH
           git init -q ot; git -C ot fetch -q --depth 1 https://github.com/lowRISC/opentitan 9f20940d494a223cc950a5b98f748fb28109d458; git -C ot checkout -q FETCH_HEAD
           bash $B/build_sim.sh setup ot setup
-          for v in "fast 1" "fast 2" "fast 4" "opentitan 4"; do bash $B/build_sim.sh build setup $v 4; done
+          for v in $VARIANTS; do bash $B/build_sim.sh build setup "${v%-t*}" "${v##*-t}" 4; done
+      - name: the variant compiled on a profile
+        run: |
+          source "$DEST/ambiente.sh"; bash $B/profile.sh setup images runs 4
       - name: speed on the same first 500,000 cycles, three times
         run: |
-          for i in 1 2 3; do for v in fast-t1 fast-t2 fast-t4 opentitan-t4; do
+          for i in 1 2 3; do for v in $VARIANTS fast-cp-t4; do
             bash $B/measure.sh setup/$v images csrng_edn_concurrency_test runs 500000; done; done
           sha256sum runs/*/uart0.txt
-      - name: whole programs with the fastest
+      - name: whole programs with the fastest variant
         run: |
-          best=$(grep -h '500000 cycles' runs/rows.txt | awk '{s[$1] += $13; n[$1]++} END {for (v in s) if (s[v] / n[v] > m) {m = s[v] / n[v]; b = v} print b}' | sed 's/-csrng.*//'); echo "fastest: $best"
-          for p in otp_ctrl_mem_access_test csrng_edn_concurrency_test; do bash $B/measure.sh setup/$best images $p runs; done
+          for p in otp_ctrl_mem_access_test csrng_edn_concurrency_test; do bash $B/measure.sh setup/fast-cp-t4 images $p runs; done
           tail -n 5 runs/*access_test.*/uart0.txt runs/*concurrency_test.*/uart0.txt

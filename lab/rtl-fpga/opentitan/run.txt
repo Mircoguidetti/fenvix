@@ -3,3 +3,4 @@
 3  2026-12-24  the images are looked for in the runfiles of the tests
 4  2026-12-24  the search of the images no longer stops the script
 5  2026-12-24  same measures on a GitHub machine, a second kind of CPU
+6  2026-12-24  second kind of CPU again, with the variant compiled on a profile, the fastest

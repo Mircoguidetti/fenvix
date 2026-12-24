@@ -1,0 +1,9 @@
+# container: Intel Xeon 2.60 GHz (Ice Lake, model 106), 4 virtual CPUs, 16 GB; Verilator 5.054, clang 18.1.3, g++ 13.3; nothing else running
+fast-t4-csrng_edn_concurrency_test-200000 | 200000 cycles | 24.3 s (24.3 s from outside) | 8242 cycles/s | stopped at 200000 | exit 0
+fast-t2-csrng_edn_concurrency_test-500000 | 500000 cycles | 72.9 s (72.9 s from outside) | 6862 cycles/s | stopped at 500000 | exit 0
+fast-t1-csrng_edn_concurrency_test-500000 | 500000 cycles | 109.7 s (109.8 s from outside) | 4557 cycles/s | stopped at 500000 | exit 0
+fast-gcc-t1-csrng_edn_concurrency_test-500000 | 500000 cycles | 135.2 s (135.2 s from outside) | 3700 cycles/s | stopped at 500000 | exit 0
+opentitan-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 116.4 s (116.6 s from outside) | 4297 cycles/s | stopped at 500000 | exit 0
+fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 56.9 s (57.0 s from outside) | 8780 cycles/s | stopped at 500000 | exit 0
+fast-t4-otp_ctrl_mem_access_test | 3955438 cycles | 459.8 s (459.8 s from outside) | 8602 cycles/s | PASS | exit 0
+fast-t4-csrng_edn_concurrency_test | 20555994 cycles | 2135.2 s (2135.3 s from outside) | 9627 cycles/s | PASS | exit 0
