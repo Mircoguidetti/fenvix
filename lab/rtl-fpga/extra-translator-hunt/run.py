@@ -70,7 +70,9 @@ def cases(wanted, write=True):
             f = os.path.join(OUT, topic, top + ".sv")
             if write:
                 os.makedirs(os.path.join(OUT, topic), exist_ok=True)
-                with open(f, "w") as h: h.write(body)
+                own = f"{f}.{os.getpid()}"   # in one move: another run may be reading the same file
+                with open(own, "w") as h: h.write(body)
+                os.replace(own, f)
             out.append((topic, top, reset, clock, f if write else body))
     lost = set(wanted) - {x[0] for x in out} - {f"{x[0]}/{x[1]}" for x in out}
     if lost: raise SystemExit(f"no such topic or case: {', '.join(sorted(lost))}")
@@ -79,10 +81,10 @@ def cases(wanted, write=True):
     return out
 
 
-def mark(text): return hashlib.sha256(text.encode()).hexdigest()[:12]
+def mark(top, reset, clock, text): return hashlib.sha256(f"{top} {reset} {clock}\n{text}".encode()).hexdigest()[:12]
 
 
-def now(): return {(t, p): mark(text) for t, p, _, _, text in cases(set(), write=False)}
+def now(): return {(t, p): mark(p, r, c, text) for t, p, r, c, text in cases(set(), write=False)}
 
 
 def judge(case):
@@ -102,9 +104,8 @@ def main(a):
         elif x == "-w": write = True
         elif x in ("-Os", "-hold", "-threads", "-newer"): kind = x; other_judge(x)
         else: wanted.append(x)
-    ready(kind); todo, done = cases(set(wanted)), []; start = {}
-    for x in todo:
-        with open(x[4]) as h: start[x[:2]] = mark(h.read())
+    ready(kind); start, todo, done = now(), cases(set(wanted)), []
+    if now() != start: raise SystemExit("the circuits are changing: try again")
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
         for r in pool.map(judge, todo):
             done.append(r)

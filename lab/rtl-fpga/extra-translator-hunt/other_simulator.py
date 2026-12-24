@@ -1,8 +1,9 @@
 """The mistakes that the judge cannot see, because Verilator makes them before the tree that the translator reads: the circuits of cases/ in Verilator 5.054 and in Icarus, with one and the same test bench.
 
   ICARUS=COMMAND python3 -I other_simulator.py [-j PROCESSES] [-w] [TOPIC or TOPIC/CASE ...]      -w writes results-icarus.tsv, all of it again
-ICARUS is a command that takes the files, compiles them and runs them (iverilog -g2012 -o F FILES && vvp F). One line for each circuit: same, DIFF or norun (one of the two refuses it).
-Only the bits that Icarus knows are compared: it starts from x, Verilator from 0. A DIFF is something to look at, not yet a mistake: it may be a race, or an x that has chosen a branch.
+ICARUS is a command that takes the files, compiles them and runs them (iverilog -g2012 -o F FILES && vvp -M FOLDER -m start_from_zero F, with start_from_zero.c compiled in FOLDER: by itself Icarus starts from x
+and Verilator from 0, and a register that feeds itself would stay x for ever). One line for each circuit: same, DIFF, unknown (Icarus knows less than half of the bits: nothing is proved) or norun (one of the two
+refuses it). Only the bits that Icarus knows are compared. A DIFF is something to look at, not yet a mistake: it may be a race, or an x that has chosen a branch.
 It counts for the translator only when the circuit is `equal` in results.tsv: the last word of the line says how it is there."""
 import concurrent.futures
 import glob
@@ -74,7 +75,7 @@ def compare(case, options, lib):
             for (port, _), u, v in zip(outs, x.split(), y.split()):
                 if any(p in "01" and p != q for p, q in zip(u, v)): bad.setdefault(port, f"{port} at line {k}: Icarus {u[-40:]}, Verilator {v[-40:]}")
         known = "".join(a).replace(" ", ""); share = sum(x in "01" for x in known) * 100 // len(known)
-        return name, "DIFF" if bad else "same", f"{share}% of the bits known; " + "; ".join(list(bad.values())[:3])
+        return name, "DIFF" if bad else "unknown" if share < 50 else "same", f"{share}% of the bits known; " + "; ".join(list(bad.values())[:3])
     except (tree.Stop, tree.NoReference, subprocess.TimeoutExpired) as e: return name, "norun", str(e)[:120]
     finally: shutil.rmtree(folder, ignore_errors=True)
 
