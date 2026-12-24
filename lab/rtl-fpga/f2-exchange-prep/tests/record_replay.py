@@ -27,6 +27,8 @@ I, L, P, U32, U64 = ctypes.c_int, ctypes.c_long, ctypes.c_void_p, ctypes.c_uint3
 
 # ------------------------------------------------------------------ the recorder: a few more lines in the copy of the bench
 SPY_MEMORY = [
+    ('    char s[400]; va_list v; va_start(v, f);', '    if (getenv("F2X_SILENT")) return;                       // no referee, as on a real machine\n    char s[400]; va_list v; va_start(v, f);'),
+    ('  int reader_of(uint64_t addr) const { ', '  int reader_of(uint64_t addr) const { if (zone_of.empty()) return -1;    // before the layout: the bus master is still off\n    '),
     ('  bool aw_shut = false, w_shut = false;', '  std::function<void(int, int, const uint8_t *)> on_line;       // FPGA, reader, line: every line of a ring, in order\n  bool aw_shut = false, w_shut = false;'),
     ('          z.written++;\n', '          z.written++; if (on_line) on_line(f, l, s.d);\n'),
 ]
@@ -256,7 +258,7 @@ class Replay:
         self.ok(self.v.r_crash(self.b))
 
     def how(self, what, p=0, q=0, v=0, w=0):
-        self.v.r_how(self.b, ('slow', 'fault', 'run', 'no loading', 'no reset').index(what), p, q, v, w)
+        self.v.r_how(self.b, ('slow', 'fault', 'run', 'no loading', 'no reset', 'no referee').index(what), p, q, v, w)
 
     def many(self, rounds, first_run=1):
         """rounds that went right, and the error"""

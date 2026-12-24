@@ -147,7 +147,7 @@ static void count_whole(struct replay *r, int p) { while (r->whole[p] < r->vcycl
 
 void replay_begin(struct replay *r, uint16_t run) {
   r->run = run;
-  r->keeper = r->late = r->teller = -1; r->kept_n = 0;
+  r->keeper = r->late = r->teller = -1; r->kept_n = 0; r->last_moment = 0;
   for (int p = 0; p < 9; p++) { r->next[p] = r->whole[p] = r->stops[p] = 0; memset(r->have[p], 0, r->vcycles * sizeof(uint32_t)); count_whole(r, p); }
   for (size_t i = 0; i < (size_t)r->vcycles * r->rec->h.lots; i++) r->expected[i] &= ~ARRIVED;
 }
@@ -208,6 +208,11 @@ static int credit(struct replay *r, int p, uint16_t number) {
 /* could an FPGA be sending its lots of Vcycle k, with what it has had from the real one? In the period k it may still wait for the state of k - 1; the
  * stop lot of k - 1 it has used at the end of the period before (ISA v4 §5.2). They arrive in order */
 static int may_be_at(const struct replay *r, int p, uint32_t k) { return r->whole[p] + 1 >= k && (!r->stopped_by[p] || r->stops[p] >= k); }
+/* must it send them now? The real one has sent all of its own of k, and goes no further: without these it cannot end k (stop), nor go on in k + 1 (state) */
+static int last_moment(const struct replay *r, uint32_t k) {
+  for (int p = 0; p < 9; p++) if (r->whole[p] <= k && r->whole[p] < r->vcycles) return 0;
+  return 1;
+}
 
 /* sends as many messages as it can; how many, or -1 */
 static int send_some(struct replay *r, int p) {
@@ -219,7 +224,7 @@ static int send_some(struct replay *r, int p) {
     unsigned lines = (unsigned)(t->entries + 31) / 32;
     uint16_t number = (uint16_t)t->at_receiver, run = (uint16_t)(r->run + r->run_offset);
     if (p == r->late && r->next[p] >= r->late_at) break;
-    if (p != FNXS_HOST && !may_be_at(r, p, m->k)) break;
+    if (p != FNXS_HOST && (!may_be_at(r, p, m->k) || (r->last_moment && !last_moment(r, m->k)))) break;
     if (r->in_flight[m->lot] >= (int)r->rec->h.copies) break;
     memset(d + 64 * (size_t)(lines - 1), 0xAD, 64);
     memcpy(d, r->rec->word + m->word, 2 * (size_t)t->entries);
@@ -241,6 +246,41 @@ static int unread(const struct replay *r, int p) {
 }
 static int quiet(const struct replay *r, int p) { return p == FNXS_HOST ? fnxs_idle(r->host) : peers_idle(r->peers, p); }
 
+/* The bells for p at place q: the value that who writes there has rung last, or 0 before the first time. Only the real one writes behind our back */
+static int bells_untouched(struct replay *r) {
+  char s[16];
+  const struct fnxs_host *h = r->host;
+  for (int p = 0; p < 9; p++) {
+    if (p != FNXS_HOST && p >= h->n) continue;
+    const uint64_t *bells = (const uint64_t *)(const void *)(h->virt[p] + fnxs_bell_offset(h->a));
+    for (int q = 0; q < 8; q++) {
+      int by_host = p == q;                    /* the host sits in the place of the reader */
+      if (q == r->real && !by_host) continue;  /* its own place */
+      uint64_t v = __atomic_load_n(bells + q, __ATOMIC_ACQUIRE), right = 0;
+      if (by_host) right = h->f[p].tail | (uint64_t)h->f[p].told << 24 | (uint64_t)h->session << 48;
+      else if (q < h->n) right = r->peers->fpga[q].way[p].tail | (uint64_t)r->peers->fpga[q].way[p].told << 24 | (uint64_t)h->session << 48;
+      if (v == right && v) r->rung[p][q] = 1;
+      else if (v || r->rung[p][q]) return wrong(r, "the real FPGA has written over a bell that is not its own: for %s, place %d, 0x%016llx", name(p, s), q, (unsigned long long)v);
+    }
+  }
+  return 0;
+}
+
+/* nobody writes in the rings between two fakes, nor in those between a fake and the host */
+static int rings_untouched(struct replay *r) {
+  char s[16];
+  const struct fnxs_host *h = r->host;
+  for (int p = 0; p < 9; p++) {
+    if (p == r->real || (p != FNXS_HOST && p >= h->n)) continue;
+    for (int q = 0; q < 8; q++) {
+      const uint64_t *ring = (const uint64_t *)(const void *)(h->virt[p] + fnxs_ring_offset(h->a, q));
+      for (size_t i = 0; q != r->real && i < fnxs_ring_bytes(h->a) / 8; i++)
+        if (ring[i]) return wrong(r, "the real FPGA has written in a ring that is not its own: for %s, place %d, line %zu", name(p, s), q, i / 8);
+    }
+  }
+  return 0;
+}
+
 int replay_step(struct replay *r) {
   static _Thread_local struct fnxs_lot l;
   int done = r->kept_n == 0;
@@ -256,6 +296,7 @@ int replay_step(struct replay *r) {
     }
     done = done && r->next[p] == r->todo_n[p] && r->whole[p] == r->vcycles && quiet(r, p);
   }
+  if (bells_untouched(r)) return -1;
   if (r->host->error) return wrong(r, "error %u of the host part (fnxs_host.h)", r->host->error);
   for (int p = 0; p < r->host->n; p++) {       /* a fake sees what no lot shows: a bell of the real FPGA that cannot be */
     uint32_t e = p == r->real ? 0 : peers_read(r->peers, p, FNXS_R_ERRORS);
@@ -321,6 +362,7 @@ static void choose_trial(struct replay *r, uint32_t trial) {
   if (!trial) { r->next_keeper = r->next_late = r->next_teller = 0; (void)next_one(r, &r->next_keeper, gets); }                   /* one ahead of the late one */
   r->keeper = next_one(r, &r->next_keeper, gets);                              /* each of the two goes round all of its own, whatever the other does */
   r->late = next_one(r, &r->next_late, sends);
+  r->last_moment = trial % 3 == 0;
   if (trial < REPLAY_TRIALS && trial % 2 == 0) r->teller = next_one(r, &r->next_teller, fake_sends);
   if (r->teller >= 0) {
     r->wrong_kind = kinds[trial / 2 % 3];
@@ -402,6 +444,7 @@ uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t ro
       step = "replay"; s = play(r, b, stall_us);
     }
     if (!s) { step = "check"; s = b->check(b->ctx); }
+    if (!s && (round < REPLAY_TRIALS || round % 64 == 0 || round + 1 == rounds)) s = rings_untouched(r);
     if (!s && round + 1 == rounds) { step = "after the end"; s = look_longer(r, b, stall_us); }
     if (s) {
       memcpy(why, r->error, sizeof why);

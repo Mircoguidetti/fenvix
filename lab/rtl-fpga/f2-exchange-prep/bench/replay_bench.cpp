@@ -20,17 +20,19 @@ enum { G_START = 1, G_ERRORS = 3, G_N = 7, G_MASK = 8, G_STILL = 10 };
 struct RealCores {                         // the name that cores_sdk.h expects
   static thread_local RealCores *now;
   int F = 1;                               // FPGAs that the SDK lists
-  int N, R; Rng rng; Memory mem; std::unique_ptr<Vcores_top> x{new Vcores_top};
+  int N, R; Rng rng; Memory mem; std::unique_ptr<Vcores_top> x;
   mx_machine m{}; std::string dir; recording rec{}; replay rep{}; bool open = false, ready = false;
   std::vector<std::pair<uint32_t, uint64_t>> image, state; uint32_t run_address = 0, vcycles = 0, mask = 0, until = 0; std::vector<uint32_t> departures;
-  int every, start_run = -1; bool skip_load = false, skip_rst = false;
+  int every, start_run = -1; bool strict = true, skip_load = false, skip_rst = false;
   int fault_round = -1, fault_wait = 0, rounds_begun = 0; peer_fault fault{}; int fault_from = -1;                    // a fault in one round, some loops after its start
   uint64_t rereads = 0, cycles_running = 0;
   [[noreturn]] void bad(const std::string &s) { throw std::runtime_error("cycle " + std::to_string(mem.cycle) + ": " + s + (mem.errors ? " | " + mem.first_error : "")); }
 
   RealCores(int N_, int R_, uint64_t seed, const Timing &t, int every_) : N(N_), R(R_), rng(seed), mem((size_t)9 * XS_PAGE, 0x4000000000ull, rng), every(every_) {
     now = this; mem.t = t; Verilated::randReset(2); Verilated::randSeed((int)(seed % 0x7FFFFFFE) + 1);
+    x.reset(new Vcores_top);                 // after the seed: the registers without a reset start at random
     for (auto &b : mem.m) b = (uint8_t)rng.g();
+    mem.zone_of.assign(9, ~0ull);            // no ring yet: a write now goes nowhere
     x->rst = x->rst_core = 1; x->h_req = x->h_we = 0; ocl_quiet(*x);
     for (int i = 0; i < 4; i++) step();
     x->rst = x->rst_core = 0; step();
@@ -49,7 +51,7 @@ struct RealCores {                         // the name that cores_sdk.h expects
     if (!x->rst) mem.sample(R, x.get());
     x->clk = 1; x->eval();
     if (via) x->h_req = x->h_we = 0;
-    if (mem.errors) bad("bus");
+    if (mem.errors && strict) bad("bus");
   }
   uint32_t ocl(int, uint32_t address, bool write, uint32_t v) { return ocl_access(*x, address, write, v, [&] { step(); }); }
   void alone() { x->clk = 0; x->m_awready = x->m_wready = x->m_arready = x->m_bvalid = x->m_rvalid = 0; x->eval(); x->clk = 1; x->eval(); }      // the long loads: the bus stands still
@@ -137,7 +139,7 @@ int r_image(void *b, long n, const uint32_t *a, const uint64_t *d, uint32_t run_
   x.run_address = run_address; x.vcycles = vcycles; x.mask = mask; x.until = until; return 0;
 }
 // how: 0 slow[p] = v, 1 fault of kind p from fake q in round v (repaired after w loops), 2 the run number of the fakes, 3 no loading after the first round,
-// 4 no rst of the cores when the program starts
+// 4 no rst of the cores when the program starts, 5 the referee of the bus says nothing: on a real machine there is none
 void r_how(void *b, int how, int p, int q, int v, int w) {
   auto &x = *(RealCores *)b;
   if (how == 0) x.rep.slow[p] = (unsigned)v;
@@ -145,6 +147,7 @@ void r_how(void *b, int how, int p, int q, int v, int w) {
   if (how == 2) x.rep.run_offset = v;
   if (how == 3) x.skip_load = v;
   if (how == 4) x.skip_rst = v;
+  if (how == 5) x.strict = !v;
 }
 int r_replay_open(void *b) {
   return attempt((RealCores *)b, [&](RealCores &x) {
