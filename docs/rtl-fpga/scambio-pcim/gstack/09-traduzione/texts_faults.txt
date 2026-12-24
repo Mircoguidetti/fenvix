@@ -1,0 +1,148 @@
+# the sender: lots that leave the machine
+a lot of 256 lines goes through
+destination that changes in the middle of a lot
+lot number that changes halfway
+run that changes halfway
+k that changes halfway
+a lot that does not start from line 0
+the lines of a discarded lot stay in the buffer
+start of the lot not updated
+a wrong lot starts again halfway
+outgoing buffer without margin
+queue of the lots without margin
+a wrong line for itself goes through
+lines for a participant that is off
+credits for a participant that is off
+# CRC and header
+CRC that does not start again at each lot
+one line less in the header
+CRC of the messages of credits alone
+CRC without inversion
+# credits
+one credit more than 16
+credit that arrives while the header takes them
+the credits alone never leave
+old credits in the free places of the header
+# messages and room
+message without room in the ring
+one header too many in the queue
+position that advances by one line less
+# bells and addresses
+bells never repeated
+bells repeated also to who is not there
+`head` given back only with the repetition
+message without a bell right after
+address of the bell aligned to 64 bytes
+the bell covers those of the others
+write burst across 4 KB
+second burst with the lines moved
+bell with one line too many
+queue of the bursts that overflows
+W changes while it waits
+WLAST out of place
+`stopped` before the confirmations
+`stopped` with writes halfway
+BRESP ignored
+`idle` with a bell still to ring
+`idle` with credits still to send
+the data waits for the shell to take its address
+writes in flight without a limit
+register 23: one cycle out of four
+register 19 always 0
+wait of register 7 ignored
+the credits alone leave only when there are no lots
+bells repeated every 256 cycles and not 512
+`head` given back at half a ring and not at a quarter
+turned off with messages in the queue: header of another one
+the credits for who has no room stop the others
+`idle` in the middle of a lot
+a register of the bus without `rst`
+# the receiver: answers and checks
+session of the header not checked
+more than 16 credits in a header
+sender not checked
+magic not checked
+position not checked: a message of the lap before is good
+right position only for the first line of a read
+CRC not checked
+message longer than the span
+line looked at before it arrives
+room freed without waiting for the old answer
+read without room in the buffer
+read with an ID still in flight
+reads of the old generation taken as good
+after a fault it does not go back
+old span never abandoned
+a discarded line does not free its place
+lines of a bad message never freed
+messages of credits alone never delivered
+read burst across 4 KB
+queue towards the delivery that overflows
+# polls
+more than 8 polls
+`tail` that goes back
+`head` that goes back
+bell of another session
+impossible `tail` accepted
+impossible `head` accepted
+the place of the host read as its own
+cadence of register 7 ignored
+the polls always go before the lines
+a poll with SLVERR believed
+a header with SLVERR believed
+a line with SLVERR believed
+the reader does not go round the participants
+# delivery
+new credits over those not given yet
+`rx_pronto` ignored in the delivery
+room lost between a delivery and a discard
+`rx_ultima` late
+# errors and stop
+error 6 too early
+error 6 never
+false error 6: who went ahead stays marked
+RRESP ignored
+`stopped` with reads in flight
+# the module
+myself like any other participant
+registers written while on
+turning on before `stopped`
+errors and counters not cleared
+a line lost when there is one from itself
+a credit lost when there is one from itself
+`rx_pronto` ignored at the output
+queue towards itself without margin
+credits taken while off
+lines to the machine while off
+`idle` with lines queued for itself
+# the host part
+session always 1
+the FPGAs this program does not use stay on
+`all` forgotten: it says "stopped" all the same
+an FPGA that is not used and does not stop passes for stopped
+identity not checked
+version not checked
+the credit queue of the host goes wrong at the wrap
+the host sends more than 255 lines
+the host accepts an impossible `tail`
+the host accepts an impossible `head`
+the host accepts a bell of another session
+the host does not check magic and session of the header
+the host does not check the number of credits
+the host takes a message that goes past the tail
+memory not cleared before turning on again
+a CL that does not answer passes for stopped
+the host writes over a place that was not read
+the host goes back with an old bell
+the host never gives `head` back by itself
+the host does not check the CRC
+the host does not check the position
+the host does not wait 1 ms
+the host turns on again without turning off
+the host accepts a ring of the wrong size
+the host accepts a wrong number of FPGAs
+an FPGA that does not turn on passes for on
+the FPGAs of the program before stay participants
+queue of the credits received that overflows
+queue of the credits to give back that overflows
+the host loses a credit

@@ -22,17 +22,18 @@ Criteri C1-C8 in `CRITERI.md`, salvati nel ramo (commit c604fd9b) prima di cerca
 | `taichi-ishitani/tnoc` | 7e9841ff | C2: solo la rete; poi C3: VCS e Xcelium | `sim/` |
 | `PacoReinaCampo/MPSoC-DV` | 87897963 | C2: il banco "mpsoc" è lo stesso modello a un agente usato per una periferica | `verification/uvm/library/mpsoc/tl/peripheral_uvm_environment.sv` |
 | `engmateusnebias-ship-it/rv64-soc-platform` (Rocket con TileLink) | bc8f91c8 | C1: il banco UVM non c'è, è "Planned" | README r. 106; `verif/uvm/` contiene solo `.gitkeep` |
-| `ed766/ucie_chiplet_soc` | 15b938b6 | C2: due core piccoli; poi C7: nessuna licenza | README |
+| `ed766/ucie_chiplet_soc` | 15b938b6 | C2: un core RV32I piccolo; poi C7: nessuna licenza | README r. 3 e 155 |
 | OpenTitan, chip intero | e73a27ba | C2: un core Ibex; poi C3: VCS | `hw/top_earlgrey/dv/chip_sim_cfg.hjson` r. 18 |
 | Ibex | 222e3759 | C2: un core; poi C3 | `dv/uvm/core_ibex/yaml/rtl_simulation.yaml` |
 | CORE-V-VERIF e CVA6 | f93b9a0e, bc70d82d | C2: un core; poi C3: la guida elenca xrun, vcs, vsim, riviera, dsim | [guida](https://core-v-verif-verification-strategy.readthedocs.io/en/latest/quick_start.html) |
 | VeeR EL2 | 072538a7 | C2: il banco UVM in Verilator è solo sulla memoria DCCM | `testbench/uvm/mem/Makefile` |
-| Caliptra | 078c5f06 | C2: banchi UVM su blocchi | `src/ecc/uvmf_ecc/` |
+| Caliptra | 078c5f06 | C2: c'è un banco UVM anche sul chip intero, ma il chip ha un solo core | `src/integration/uvmf_caliptra_top/` |
+| NVDLA | ramo `master`, 1a65f1f5 (RIPORTATO dal revisore esterno) | C2: è un acceleratore, senza core | `verif/tests/uvm_tests/` |
 | MMU di C910, `adder`, `regfile` | già provati | C2: blocchi | `lab/rtl-fpga/g0-u0/u5/banchi/RISULTATI.md` |
 | Due core CVA6 (tesi del Politecnico di Torino) | nessun codice trovato | C7 | [tesi](https://webthesis.biblio.polito.it/36460/1/tesi.pdf) |
 
-Senza nessun file UVM nel repository (nomi dei file, 24/12): OpenPiton 1c6bfd2d, BlackParrot 7e1de813, XiangShan d9ba7699,
-Chipyard a7946ede, NVDLA 8e06b1b9, SiYuan 54aa4b1f, Muntjac 9bd00ad4. La FOSSi Foundation propone di scrivere i primi banchi UVM di
+Nessun file con "uvm" nel nome, nel ramo principale letto il 24/12: OpenPiton 1c6bfd2d, BlackParrot 7e1de813, XiangShan
+d9ba7699, Chipyard a7946ede, SiYuan 54aa4b1f, Muntjac 9bd00ad4. Il testo dentro i file non è stato cercato. La FOSSi Foundation propone di scrivere i primi banchi UVM di
 BlackParrot come progetto per studenti ([2026](https://fossi-foundation.org/gsoc/gsoc26-ideas)).
 
 ## Seconda domanda: c'è un agente UVM per TileLink con i 5 canali da riusare?
@@ -51,3 +52,10 @@ No.
 - **Perché non il Rocket a 64 core, come dice il piano:** ha una sola uscita, `vivo`, e i bus chiusi dentro. La porta di un core
   ha invece gli stessi nomi e le stesse larghezze nel 3×3, nel 5×5 e in lr10 (cambia solo il numero del core, 3, 5 e 7 bit).
 - **Per 14-22 agenti senza lr10:** il 5×5, 22 core, fino a 24 agenti.
+
+## Limite da sapere: la licenza del Verilog di lr10
+Il repository `epfl-vlsc/parendi-paperspace-demo`, da cui viene lr10, **non ha nessun file di licenza** (commit 46cb8a77). Quindi
+il nostro criterio C7 vale per il banco, che è nostro, ma non per il chip. È così per tutto il progetto, non solo qui.
+- **Oggi:** il Verilog non entra nel nostro repository, che è pubblico; si scarica da loro.
+- **Prima di pubblicare i numeri o dare il banco a un cliente:** chiedere la licenza agli autori (serve il sì di Mirco, è un messaggio
+  a terzi), oppure rigenerare le stesse configurazioni da Chipyard, che una licenza ce l'ha. NON VERIFICATO che esca lo stesso Verilog.

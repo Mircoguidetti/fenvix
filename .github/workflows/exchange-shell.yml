@@ -7,6 +7,7 @@ on:
     branches: [claude/agenti]
     paths:
       - lab/rtl-fpga/exchange-shell/host/**
+      - lab/rtl-fpga/scambio-pcim/host/**
       - lab/rtl-fpga/exchange-shell/tests/huge_pages*
       - lab/rtl-fpga/exchange-shell/tests/fake_sdk.*
       - lab/rtl-fpga/exchange-shell/tests/redirect.h

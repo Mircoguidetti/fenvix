@@ -1,0 +1,138 @@
+  0 caught    a lot of 256 lines goes through [rtl/fnxs_send.sv] -> direct 5: cycle 4631: lot of 256 lines
+  1 caught    destination that changes in the middle of a lot [rtl/fnxs_send.sv] -> direct 5: cycle 4309: destination changed halfway
+  2 caught    lot number that changes halfway [rtl/fnxs_send.sv] -> direct 5: cycle 4241: lot number changed halfway
+  3 caught    run that changes halfway [rtl/fnxs_send.sv] -> direct 5: cycle 4275: run changed halfway
+  4 caught    k that changes halfway [rtl/fnxs_send.sv] -> direct 5: cycle 4207: k changed halfway
+  5 caught    a lot that does not start from line 0 [rtl/fnxs_send.sv] -> direct 5: cycle 4137: lot that does not start from 0
+  6 caught    the lines of a discarded lot stay in the buffer [rtl/fnxs_send.sv] -> direct 5: cycle 307017: stuck: 0->8 1
+  7 caught    start of the lot not updated [rtl/fnxs_send.sv] -> direct 1: cycle 311619: stuck:
+  8 caught    a wrong lot starts again halfway [rtl/fnxs_send.sv] -> direct 5: cycle 24104: the lines given by hand do not get in
+  9 caught    outgoing buffer without margin [rtl/fnxs_send.sv] -> direct 16: cycle 4126: cycle 367552: stuck: 1->0 50
+ 10 caught    queue of the lots without margin [rtl/fnxs_send.sv] -> direct 18: cycle 12156: from 0 to 1: lot out of order or wrong header
+ 11 caught    a wrong line for itself goes through [rtl/fnxs_send.sv] -> direct 5: cycle 4315: lines arriving out of order at 0
+ 12 caught    lines for a participant that is off [rtl/fnxs_send.sv] -> direct 4: cycle 4143: line for somebody who is not there: error 3 missing | cycle 4142: FPGA 0: burst not aligned
+ 13 caught    credits for a participant that is off [rtl/fnxs_send.sv] -> direct 4: cycle 4172: credit for somebody who is not there: error 3 missing
+ 14 caught    CRC that does not start again at each lot [rtl/fnxs_send.sv] -> direct 1: cycle 311552: stuck: 0->8 2
+ 15 caught    one line less in the header [rtl/fnxs_send.sv] -> direct 1: cycle 310860: stuck: 0->8 1
+ 16 caught    CRC of the messages of credits alone [rtl/fnxs_send.sv] -> direct 1: cycle 311211: stuck:
+ 17 caught    CRC without inversion [rtl/fnxs_send.sv] -> direct 1: cycle 311552: stuck: 0->8 2
+ 18 caught    one credit more than 16 [rtl/fnxs_send.sv] -> direct 13: cycle 8325: credits lost or doubled
+ 19 caught    credit that arrives while the header takes them [rtl/fnxs_send.sv] -> direct 26: cycle 4126: cycle 326522: stuck:
+ 20 caught    the credits alone never leave [rtl/fnxs_send.sv] -> direct 1: cycle 312435: stuck:
+ 21 caught    old credits in the free places of the header [rtl/fnxs_send.sv] -> direct 1: cycle 13967: header with bytes that had to be 0
+ 22 caught    message without room in the ring [rtl/fnxs_send.sv] -> direct 11: cycle 4908: bench: the case did not come up | cycle 4908: FPGA 0: line on a place not yet read by 1
+ 23 caught    one header too many in the queue [rtl/fnxs_send.sv] -> direct 16: cycle 4126: cycle 367408: stuck: 1->0 50
+ 24 caught    position that advances by one line less [rtl/fnxs_send.sv] -> direct 1: cycle 4403: FPGA 0: line out of order in the ring of 8
+ 25 caught    bells never repeated [rtl/fnxs_send.sv] -> direct 9: cycle 24126: the lost bell is not repeated
+ 26 caught    bells repeated also to who is not there [rtl/fnxs_send.sv] -> direct 1: cycle 4549: FPGA 0: write out of place at 0x56bca70575b4b7c7
+ 27 caught    `head` given back only with the repetition [rtl/fnxs_send.sv] -> direct 16: cycle 4126: slow flow with the small ring: 25369.000000
+ 28 caught    message without a bell right after [rtl/fnxs_send.sv] -> direct 1: cycle 4560: FPGA 0: said `idle`, and then rings something new
+ 29 caught    address of the bell aligned to 64 bytes [rtl/fnxs_send.sv] -> direct 2: cycle 4152: FPGA 2: AWADDR 0x4000140000 is not the first byte written (WSTRB 0000000000ff0000)
+ 30 caught    the bell covers those of the others [rtl/fnxs_send.sv] -> direct 1: cycle 4143: FPGA 0: AWADDR 0x4000240000 is not the first byte written (WSTRB ffffffffffffffff)
+ 31 caught    write burst across 4 KB [rtl/fnxs_send.sv] -> direct 2: cycle 5262: FPGA 2: write across 4 KB
+ 32 caught    second burst with the lines moved [rtl/fnxs_send.sv] -> direct 2: cycle 318358: stuck: 0->2 1 1->0 2 1->2 2 1->8 1 2->8 1
+ 33 caught    bell with one line too many [rtl/fnxs_send.sv] -> direct 1: cycle 4143: FPGA 0: bell for 8 with tail 10 and 9 lines written
+ 34 caught    queue of the bursts that overflows [rtl/fnxs_send.sv] -> direct 16: cycle 4126: cycle 5981: FPGA 1: AWADDR 0x4000740008 is not the first byte written (WSTRB ffffffffffffffff)
+ 35 caught    W changes while it waits [rtl/fnxs_send.sv] -> direct 16: cycle 4126: cycle 5670: FPGA 1: W changes while it waits
+ 36 caught    WLAST out of place [rtl/fnxs_send.sv] -> direct 1: cycle 4141: FPGA 0: wrong WLAST
+ 37 caught    `stopped` before the confirmations [rtl/fnxs_send.sv] -> direct 20: cycle 8131: FPGA 0: says `stopped` with something outstanding
+ 38 caught    `stopped` with writes halfway [rtl/fnxs_send.sv] -> direct 20: cycle 5298: stopped with a write address waiting | cycle 5297: FPGA 0: says `stopped` with something outstanding
+ 39 caught    BRESP ignored [rtl/fnxs_send.sv] -> direct 2: cycle 10127: BRESP: error 1 missing
+ 40 caught    `idle` with a bell still to ring [rtl/fnxs_send.sv] -> direct 1: cycle 4143: FPGA 0: said `idle`, and then rings something new
+ 41 caught    `idle` with credits still to send [rtl/fnxs_send.sv] -> direct 1: cycle 4403: FPGA 0: said `idle`, and then writes a line
+ 42 caught    the data waits for the shell to take its address [rtl/fnxs_send.sv] -> direct 1: cycle 4108155: stopped never comes | cycle 4148: FPGA 0: WVALID missing for 16 cycles
+ 43 caught    writes in flight without a limit [rtl/fnxs_send.sv] -> direct 18: cycle 4248: FPGA 0: more than 32 outstanding writes
+ 44 caught    register 23: one cycle out of four [rtl/fnxs_send.sv] -> direct 25: cycle 12128: cycles without room: 1250
+ 45 caught    register 19 always 0 [rtl/fnxs_send.sv] -> direct 24: cycle 885004: one bell every 512 cycles
+ 46 caught    wait of register 7 ignored [rtl/fnxs_send.sv] -> direct 22: cycle 4206: wait of a credit
+ 47 caught    the credits alone leave only when there are no lots [rtl/fnxs_send.sv] -> direct 26: cycle 4126: a credit alone waits 14354 cycles
+ 48 caught    bells repeated every 256 cycles and not 512 [rtl/fnxs_send.sv] -> direct 24: cycle 884942: one bell every 512 cycles
+ 49 caught    `head` given back at half a ring and not at a quarter [rtl/fnxs_send.sv] -> direct 29: cycle 4126: lines read and not told: 252
+ 50 caught    turned off with messages in the queue: header of another one [rtl/fnxs_send.sv] -> direct 34: cycle 4815: unknown credit at 2
+ 51 caught    the credits for who has no room stop the others [rtl/fnxs_send.sv] -> direct 36: cycle 16126: a full ring stops the credits for the others
+ 52 caught    `idle` in the middle of a lot [rtl/fnxs_send.sv] -> direct 37: cycle 5628: `idle` halfway through a lot
+ 53 caught    a register of the bus without `rst` [rtl/fnxs_send.sv] -> direct 5: exits with -11
+ 54 caught    session of the header not checked [rtl/fnxs_receive.sv] -> direct 23: cycle 8128: the FPGA takes a wrong message
+ 55 caught    more than 16 credits in a header [rtl/fnxs_receive.sv] -> direct 23: cycle 10212: unknown credit at 1
+ 56 caught    sender not checked [rtl/fnxs_receive.sv] -> direct 23: cycle 10129: the FPGA takes a wrong message
+ 57 caught    magic not checked [rtl/fnxs_receive.sv] -> direct 23: cycle 6127: the FPGA takes a wrong message
+ 58 caught    position not checked: a message of the lap before is good [rtl/fnxs_receive.sv] -> stop 6: cycle 123610: one credit too many at 1
+ 59 caught    right position only for the first line of a read [rtl/fnxs_receive.sv] -> direct 1: cycle 18328: rereads with the memory in order
+ 60 caught    CRC not checked [rtl/fnxs_receive.sv] -> random 2: cycle 4670: from 5 to 1: wrong data
+ 61 caught    message longer than the span [rtl/fnxs_receive.sv] -> stop 6: cycle 591926: stuck: 1->0 3 2->0 2 3->0 4 3->1 2 3->2 2 4->1 2
+ 62 caught    line looked at before it arrives [rtl/fnxs_receive.sv] -> direct 1: cycle 4109782: stopped never comes | cycle 5775: FPGA 0: ARID 0 already outstanding
+ 63 caught    room freed without waiting for the old answer [rtl/fnxs_receive.sv] -> direct 11: cycle 4675: bench: the case did not come up | cycle 4675: FPGA 1: ARID 1 already outstanding
+ 64 caught    read without room in the buffer [rtl/fnxs_receive.sv] -> direct 11: cycle 9621: unknown credit at 1
+ 65 caught    read with an ID still in flight [rtl/fnxs_receive.sv] -> direct 18: cycle 5700: FPGA 1: ARID 23 already outstanding
+ 66 caught    reads of the old generation taken as good [rtl/fnxs_receive.sv] -> direct 2: cycle 7688: lot started again halfway
+ 67 caught    after a fault it does not go back [rtl/fnxs_receive.sv] -> direct 11: cycle 9813: from 0 to 1: lot out of order or wrong header
+ 68 caught    old span never abandoned [rtl/fnxs_receive.sv] -> random 6: cycle 363550: stuck: 0->3 3 4->3 2 5->3 2 8->3 2
+ 69 caught    a discarded line does not free its place [rtl/fnxs_receive.sv] -> direct 2: cycle 7773: unknown credit at 1
+ 70 caught    lines of a bad message never freed [rtl/fnxs_receive.sv] -> direct 43: cycle 4126: cycle 5368: lines arriving out of order at 1
+ 71 caught    messages of credits alone never delivered [rtl/fnxs_receive.sv] -> direct 1: cycle 5028: from 8 to 0: lot out of order or wrong header
+ 72 caught    read burst across 4 KB [rtl/fnxs_receive.sv] -> direct 1: cycle 5015: FPGA 0: read across 4 KB
+ 73 caught    queue towards the delivery that overflows [rtl/fnxs_receive.sv] -> direct 18: cycle 668802: stuck: 0->1 224
+ 74 caught    more than 8 polls [rtl/fnxs_receive.sv] -> direct 16: cycle 4126: cycle 6521: FPGA 0: ARID 24 already outstanding
+ 75 caught    `tail` that goes back [rtl/fnxs_receive.sv] -> direct 1: cycle 21383: rereads with the memory in order
+ 76 caught    `head` that goes back [rtl/fnxs_receive.sv] -> direct 2: cycle 36242: errors 32 at the end of FPGA 0
+ 77 caught    bell of another session [rtl/fnxs_receive.sv] -> direct 7: cycle 19942: rereads with the memory in order
+ 78 caught    impossible `tail` accepted [rtl/fnxs_receive.sv] -> direct 7: cycle 4577: impossible tail: error 5 missing
+ 79 caught    impossible `head` accepted [rtl/fnxs_receive.sv] -> direct 7: cycle 5479: impossible head: error 5 missing
+ 80 caught    the place of the host read as its own [rtl/fnxs_receive.sv] -> direct 1: cycle 310631: stuck: 8->0 2
+ 81 caught    cadence of register 7 ignored [rtl/fnxs_receive.sv] -> direct 22: cycle 26436: cadence of the polls
+ 82 caught    the polls always go before the lines [rtl/fnxs_receive.sv] -> direct 35: cycle 4126: cycle 305253: stuck: 0->1 4 1->0 4
+ 83 caught    a poll with SLVERR believed [rtl/fnxs_receive.sv] -> direct 43: cycle 12330: FPGA 0: line on a place not yet read by 1
+ 84 caught    a header with SLVERR believed [rtl/fnxs_receive.sv] -> direct 43: cycle 4126: a header with SLVERR passes
+ 85 caught    a line with SLVERR believed [rtl/fnxs_receive.sv] -> direct 43: cycle 4126: a line with SLVERR passes
+ 86 caught    the reader does not go round the participants [rtl/fnxs_receive.sv] -> direct 42: cycle 4126: a sender waits for the others to finish
+ 87 caught    new credits over those not given yet [rtl/fnxs_receive.sv] -> direct 13: cycle 8349: credits lost or doubled
+ 88 caught    `rx_pronto` ignored in the delivery [rtl/fnxs_receive.sv] -> direct 2: cycle 14930: lines arriving out of order at 0
+ 89 caught    room lost between a delivery and a discard [rtl/fnxs_receive.sv] -> random 2: cycle 5527: unknown credit at 3
+ 90 caught    `rx_ultima` late [rtl/fnxs_receive.sv] -> direct 1: cycle 4309: lot started again halfway
+ 91 caught    error 6 too early [rtl/fnxs_receive.sv] -> stop 6: cycle 352346: errors 64 at the end of FPGA 2
+ 92 caught    error 6 never [rtl/fnxs_receive.sv] -> direct 8: cycle 904576: error 6: missing, or not between 2 and 3 times 2^18 cycles
+ 93 caught    false error 6: who went ahead stays marked [rtl/fnxs_receive.sv] -> direct 24: cycle 885005: error 6 without a reason
+ 94 caught    RRESP ignored [rtl/fnxs_receive.sv] -> direct 3: cycle 18310: RRESP: error 2 missing, or there are others
+ 95 caught    `stopped` with reads in flight [rtl/fnxs_receive.sv] -> direct 1: cycle 6117: FPGA 0: says `stopped` with something outstanding
+ 96 caught    myself like any other participant [rtl/fnxs_exchange.sv] -> self 1: cycle 8871: FPGA 0: rings itself
+ 97 caught    registers written while on [rtl/fnxs_exchange.sv] -> direct 1: exits with -11
+ 98 caught    turning on before `stopped` [rtl/fnxs_exchange.sv] -> direct 1: cycle 6113: turned on before stopped: error 0 missing | cycle 6114: FPGA 0: ARID 24 already outstanding
+ 99 caught    errors and counters not cleared [rtl/fnxs_exchange.sv] -> direct 1: cycle 13959: errors 1 at the end of FPGA 0
+100 caught    a line lost when there is one from itself [rtl/fnxs_exchange.sv] -> direct 2: cycle 4729: lot started again halfway
+101 caught    a credit lost when there is one from itself [rtl/fnxs_exchange.sv] -> direct 37: cycle 328251: stuck:
+102 caught    `rx_pronto` ignored at the output [rtl/fnxs_exchange.sv] -> direct 11: cycle 8158: lines arriving out of order at 1
+103 caught    queue towards itself without margin [rtl/fnxs_exchange.sv] -> direct 17: cycle 4178: from 0 to 0: lot out of order or wrong header
+104 caught    credits taken while off [rtl/fnxs_exchange.sv] -> stop 1: cycle 18555: while off, FPGA 0 talks to the machine
+105 caught    lines to the machine while off [rtl/fnxs_exchange.sv] -> direct 31: cycle 8586: lines arriving out of order at 0 | cycle 4335: FPGA 0: talks to the machine while off
+106 caught    `idle` with lines queued for itself [rtl/fnxs_exchange.sv] -> direct 31: cycle 4333: `idle` with lines queued for itself
+107 caught    session always 1 [host/fnxs_host.h] -> direct 21: cycle 8534: session
+108 caught    the FPGAs this program does not use stay on [host/fnxs_host.h] -> direct 27: cycle 4108377: an FPGA that is not used stays on
+109 caught    `all` forgotten: it says "stopped" all the same [host/fnxs_host.h] -> direct 27: cycle 12425: a forgotten `all` passes
+110 caught    an FPGA that is not used and does not stop passes for stopped [host/fnxs_host.h] -> direct 27: cycle 8383: an FPGA that is not used and does not stop passes
+111 caught    identity not checked [host/fnxs_host.h] -> direct 19: cycle 4399: it turns on with another identity
+112 caught    version not checked [host/fnxs_host.h] -> direct 19: cycle 4407: it turns on with another version
+113 caught    the credit queue of the host goes wrong at the wrap [host/fnxs_host.h] -> direct 38: cycle 4126: cycle 60796: unknown credit at 0
+114 caught    the host sends more than 255 lines [host/fnxs_host.h] -> direct 28: cycle 4126: the host sends 256 lines
+115 caught    the host accepts an impossible `tail` [host/fnxs_host.h] -> direct 23: cycle 4126: the host believes a wrong bell
+116 caught    the host accepts an impossible `head` [host/fnxs_host.h] -> direct 23: cycle 4126: the host believes a wrong bell
+117 caught    the host accepts a bell of another session [host/fnxs_host.h] -> direct 23: cycle 4126: the host believes a wrong bell
+118 caught    the host does not check magic and session of the header [host/fnxs_host.h] -> direct 23: cycle 4126: the host takes a wrong message
+119 caught    the host does not check the number of credits [host/fnxs_host.h] -> direct 23: cycle 4126: the host takes a wrong message
+120 caught    the host takes a message that goes past the tail [host/fnxs_host.h] -> direct 23: cycle 4126: the host takes a wrong message
+121 caught    memory not cleared before turning on again [host/fnxs_host.h] -> stop 1: cycle 13008: unknown lot 7770 at 8
+122 caught    a CL that does not answer passes for stopped [host/fnxs_host.h] -> direct 19: cycle 4332: an FPGA that does not answer passes for stopped
+123 caught    the host writes over a place that was not read [host/fnxs_host.h] -> random 8: cycle 381347: stuck: 8->1 6
+124 caught    the host goes back with an old bell [host/fnxs_host.h] -> self 1: cycle 10996: error of the host 1
+125 caught    the host never gives `head` back by itself [host/fnxs_host.h] -> direct 30: cycle 4126: towards the host, slow flow with the small ring: 50000
+126 caught    the host does not check the CRC [host/fnxs_host.h] -> random 2: cycle 4601: from 0 to 8: wrong data
+127 caught    the host does not check the position [host/fnxs_host.h] -> direct 23: cycle 4126: the host takes a wrong message
+128 caught    the host does not wait 1 ms [host/fnxs_host.h] -> stop 1: cycle 4741: bench: a write is seen after 1 ms
+129 caught    the host turns on again without turning off [host/fnxs_host.h] -> direct 39: cycle 6234: it turns on again without turning off
+130 caught    the host accepts a ring of the wrong size [host/fnxs_host.h] -> direct 39: cycle 31462: while off, FPGA 0 talks to the machine | cycle 31463: FPGA 0: read with the modules stopped
+131 caught    the host accepts a wrong number of FPGAs [host/fnxs_host.h] -> direct 39: exits with -11
+132 caught    an FPGA that does not turn on passes for on [host/fnxs_host.h] -> direct 19: cycle 4504: an FPGA that does not turn on passes for on
+133 caught    the FPGAs of the program before stay participants [host/fnxs_host.h] -> direct 40: cycle 11436: FPGA 0: write out of place at 0x4000140000
+134 caught    queue of the credits received that overflows [host/fnxs_host.h] -> direct 41: cycle 44126: queue of the credits got back full: the error is missing
+135 caught    queue of the credits to give back that overflows [host/fnxs_host.h] -> direct 41: cycle 4126: one credit too many to give back passes
+136 caught    the host loses a credit [host/fnxs_host.h] -> direct 1: cycle 315611: stuck:
+137 faults caught out of 137

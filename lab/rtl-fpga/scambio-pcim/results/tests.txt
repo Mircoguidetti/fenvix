@@ -1,0 +1,26 @@
+ok    verilator --lint-only -Wall 
+ok    fnxs_crc.svh is what make_crc.py writes 
+ok    fnxs_host.h in C11 without warnings 
+ok    fnxs_host.h in C11 with SSE4.2 without warnings 
+ok    fnxs_host.h in C++17 without warnings 
+ok    direct: 43 runs, 0 wrong, 3076808 cycles, 5063 lots, 5141 credits, 5 rereads
+ok    direct (wrap of the position): 43 runs, 0 wrong, 3076808 cycles, 5063 lots, 5141 credits, 5 rereads
+ok    random: 400 runs, 0 wrong, 23791294 cycles, 234709 lots, 234709 credits, 18847 rereads
+ok    reorder: 100 runs, 0 wrong, 4954680 cycles, 23554 lots, 23554 credits, 58757 rereads
+ok    far: 100 runs, 0 wrong, 40598211 cycles, 91380 lots, 91380 credits, 36563 rereads
+ok    rxready: 100 runs, 0 wrong, 9247954 cycles, 60829 lots, 60829 credits, 6715 rereads
+ok    full: 60 runs, 0 wrong, 8455358 cycles, 5835 lots, 5835 credits, 224 rereads
+ok    self: 60 runs, 0 wrong, 4016696 cycles, 9946 lots, 9946 credits, 449 rereads
+ok    stop: 100 runs, 0 wrong, 18677210 cycles, 96495 lots, 91212 credits, 105879 rereads
+ok    random (wrap of the position): 100 runs, 0 wrong, 6742598 cycles, 67838 lots, 67838 credits, 4419 rereads
+ok    reorder (wrap of the position): 40 runs, 0 wrong, 2324415 cycles, 9661 lots, 9661 credits, 24712 rereads
+ok    stop (wrap of the position): 30 runs, 0 wrong, 4622235 cycles, 27498 lots, 26017 credits, 21185 rereads
+ok    duration: 4 cases
+ok    real v4 machines, circuits: 31 programs, 29 skipped (they do not compile for these sizes), 0 wrong, 876906 cycles, 3039 lots with the host, 5358 rereads
+ok    real v4 machines, dense: 100 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 3323278 cycles, 13520 lots with the host, 42137 rereads
+ok    real v4 machines, crashes: 60 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2711924 cycles, 8610 lots with the host, 17987 rereads
+ok    real v4 machines, starts: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 907353 cycles, 2912 lots with the host, 10310 rereads
+ok    real v4 machines, outputs: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 386681 cycles, 870 lots with the host, 0 rereads
+ok    real v4 machines, inputs: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 902465 cycles, 2077 lots with the host, 0 rereads
+ok    real v4 machines, host crashed and cores without `rst` (fault on purpose): caught 8 times out of 8
+ALL GOOD in 712 s with 4 processes
