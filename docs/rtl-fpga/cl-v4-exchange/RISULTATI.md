@@ -8,7 +8,7 @@
 Codice: `lab/rtl-fpga/cl-v4-exchange/` (in inglese). Piano: `PIANO.md`. Costo: 0 €. Nessun server acceso, nessun file degli altri cambiato.
 Le scelte sono "decise da Claude, da rivedere".
 
-Parole: **CL** è la parte nostra dentro la FPGA di AWS; **ponte** è il pezzo della CL che porta le richieste del programma host ai core; **lotto** è un pacco di dati fra due FPGA; **URAM** e **Block RAM** sono le memorie della FPGA, grandi e piccole; **guasto** è un errore messo apposta per vedere se le prove lo trovano.
+Parole: **CL** è la parte nostra dentro la FPGA di AWS; **ponte** è il pezzo della CL che porta le richieste del programma host ai core; **lotto** è un pacco di dati fra due FPGA; **URAM** e **Block RAM** sono le memorie della FPGA, grandi e piccole; **guasto** è un errore messo apposta per vedere se le prove lo trovano; **regola 7** è l'ordine per accendere e spegnere lo scambio (`scambio-pcim/SCAMBIO.md` §4); **`rst`** è l'azzeramento dei core; **`fermo`** è il segnale con cui una FPGA dice che il suo scambio è spento e vuoto.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **MISURATO in simulazione (Verilator 5.054):** i programmi, il ponte, la regola 7, i guasti, il confronto fra core nuovo e core di oggi. Gli esiti sono in `results/tests.txt` e `results/faults.txt`.
@@ -79,7 +79,7 @@ Prima si aspetta che finiscano i thread che leggono quelle cartelle. Le sostituz
 | --- | --- |
 | `cl-v4-exchange/make_rtl.py`, `sources.txt` | **nello stesso commit dei cambi:** le sostituzioni non trovano più il testo di prima, e tutte le prove di qui si fermano. `sources.txt` deve puntare ai file veri, con le impronte rifatte, e `GENERATED` si svuota. **La cartella `cl-v4-exchange/rtl/` si toglie**, e i programmi che la leggono per nome passano ai file veri: `bench/core_alone.py`, `bench/bridge.py`, `run_faults.py`, `cl_files` in `make_rtl.py`. Se resta, quelle prove controllano la copia vecchia e dicono "tutto giusto" anche con un errore nel circuito vero. Il confronto con il core di oggi (`pair`, `space.py`) vuole una copia ferma del core di prima |
 | `prove_cl4.py`, `guasti_cl4.py`, `banco/cl4.py` | si sostituiscono con le prove di qui |
-| `prove_ponte.py`, `banco/macchina_finta.sv`, `banco/banco_porta.cpp` | porte e misure nuove: i cambi giusti sono già in `bench/bridge.py`. Con `--guasti` si ferma sul guasto "errori: si spengono tutti": il suo testo va riscritto con `w_d[4:0]` |
+| `prove_ponte.py`, `banco/macchina_finta.sv`, `banco/banco_porta.cpp` | porte e misure nuove: i cambi giusti sono già in `bench/bridge.py`. Con `--guasti` si ferma sul guasto "errori: si spengono tutti": in `prove_ponte.py` il suo nome va in `RISCRITTI` e il testo nuovo, con `w_d[4:0]`, in `NUOVI`. `test_guasti_cl.py` non si tocca: serve anche alla fase 3 |
 | `core-v4/guasti4.py`, riga 164 | il guasto "memoria: 6 bit di indirizzo" cerca un testo che non c'è più, e ferma tutta la lista. Va riscritto sulle righe da 64 bit |
 | `stima_yosys.py`, `tempi_yosys.py` | devono conoscere le URAM, come fa `space.py`: oggi il primo si ferma davanti a una URAM. Via il pezzo `anello` |
 | `lint_f2.sh` | la cartella `scambio-pcim/rtl` fra quelle da includere (senza, si ferma); il top alla riga 14 diventa la copia v4; via `fnx_cl_f2` dal filtro, che nasconde gli avvisi del top |
@@ -93,7 +93,7 @@ Prima si aspetta che finiscano i thread che leggono quelle cartelle. Le sostituz
 **Il `rst` dei core, per il programma host (H1):**
 1. scambio spento, e `fermo` da tutte le FPGA;
 2. **su ogni FPGA:** scrivere 1 in 0x30 e rileggerlo, scrivere 0 e rileggerlo;
-3. **su ogni FPGA:** leggere 0x08 e segnarsi che cosa dice, scrivere 0x1F e rileggere 0. Il bit 4 acceso qui vuol dire che il reset ha buttato una richiesta. Gli errori non si spengono mai da soli, nemmeno ricaricando;
+3. **su ogni FPGA:** leggere 0x08 e segnarsi che cosa dice, scrivere 0x1F e rileggere 0. Il bit 4 acceso qui può voler dire che un reset, questo o uno di prima, ha buttato una richiesta. Gli errori non si spengono mai da soli, nemmeno ricaricando;
 4. aspettare 1 ms, azzerare gli anelli, sessione nuova, accendere;
 5. caricare da capo. Alla fine 0x08 deve essere 0: se non lo è, si riparte dal punto 1.
 
@@ -111,7 +111,9 @@ Un giro = skill gstack completa e un revisore esterno nuovo (altra istanza di Cl
 | Pezzo 2, giro 1 | `review`: 0 / 0 / 1 / 1, **pulito** | 0 / 0 / 0 / 1, **pulito** |
 | Risultati, giro 1 | `review`: 0 / 0 / 5 / 3, pulito | 0 / 1 / 5 / 2, **non pulito** |
 | Risultati, giro 2 | `review`: 0 / 0 / 2 / 1, **pulito** | 0 / 0 / 1 / 3, **pulito** |
-@FINAL@
+| Ultime correzioni | | 0 / 0 / 0 / 3, **pulito** |
+
+Gli ultimi 3 bassi erano parole da chiarire: corretti con il testo proposto dal revisore, che nessuno ha riletto dopo.
 
 **L'alto dei risultati:** la lista del §3 non diceva che il top è scritto a mano nei comandi AWS. Seguendola, si pagava una sintesi senza lo scambio. Corretto.
 **L'alto del codice:** nessuna prova si accorgeva se la macchina ignorava il "non c'è posto" dello scambio. Il circuito era giusto, la prova no. Adesso c'è, e quei guasti si vedono.
