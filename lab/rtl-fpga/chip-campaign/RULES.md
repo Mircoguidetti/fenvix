@@ -34,7 +34,10 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
 - **Rule 5, sequences.** Random numbers alone never start a chip behind a bus, so 15 chips have short sequences or a memory that answers (`chips.py`, `bus.h`).
   Some need the later resets further apart than 400 ticks, or none. The number is in `chips.py` for each chip.
 - **Rule 5, seeds.** Rocket and Gemmini have only clock and reset: seeds 1 and 3 are the same run. Their second program is not written yet.
-- **The Rocket.** The first one built had one core; the plan says 64. The list now runs the one with 64 cores. With the program of the single core only 16%
-  of the bits moved, because all cores wrote the same lines of memory: the program for many cores has fewer stores, addresses that depend on the core, and
-  page tables written by core 0 alone. A chip this big starts slowly, so it runs for 300,000 ticks.
+- **The Rocket.** The first one built had one core; the plan says 64. The list now runs the one with 64 cores. The program of the single core moved only 16%
+  of the bits: the 64 cores share one bus, a cache asks all the others for each line, and the boot ROM is not cached. The program was rewritten four times, always
+  looking only at how many bits move: it now runs from the main memory, uses few lines, and each core has its own data. It needs @TICKS@ ticks.
 - "Large by memory" is a class that the plan does not have: decided by Claude, to be reviewed.
+- **Rule 2, a third reader.** Some large designs are read by neither Yosys nor sv2v. For them, and for the random designs that nobody had read, the slang plugin
+  of the same OSS CAD Suite is used. On three chips that all can read it gives 4,233 cells (the same), 23,144 (against 23,146) and 20,056 (Ibex, against 22,106):
+  good enough to say small, medium or large, so the 25 keep the number of the first readers. The recipe of each design is in `large.py`, with every text that is changed.

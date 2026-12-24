@@ -9,7 +9,7 @@ import re
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLOCK, SECOND, THIRD = (2, 0), (6, 1), (10, 3)
+CLOCK, SECOND, THIRD = (2, 0), (6, 2), (10, 2)
 P = "ibex/vendor/lowrisc_ip/ip"
 
 def ternip_v(text):
@@ -215,7 +215,7 @@ for name, extra in {
   }
   t->inport_valid_i = valid; t->inport_data_i = jpeg_data[(image + seed) % 6][at]; t->inport_last_i = at + 1 == jpeg_size[(image + seed) % 6];"""),
     "scr1": dict(ticks=12000, before="static bool ask[2][5];", after=ASKED, code=AXI),
-    "cv32e40p": dict(constant={"mhpmcounter_q: only 3 of 32 counters exist with NUM_MHPMCOUNTERS = 1": 1856, "mhpmevent_q: only 1 of 32": 992}),
+    "cv32e40p": dict(),
     "ravenoc": dict(ticks=20000, reset_every=8000,   fixed={"bypass_cdc": 0, "act_in": 1, "act_out": 1}, before="static bool aw, dw, bw, ar, dr;", after="  aw = t->noc_out_awready; dw = t->noc_out_wready; bw = t->noc_out_bvalid; ar = t->noc_in_arready; dr = t->noc_in_rvalid && t->noc_in_rlast;", code=NOC),
 }.items():
     CHIPS[name].update(extra)

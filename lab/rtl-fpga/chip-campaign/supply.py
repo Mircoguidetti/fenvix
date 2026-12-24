@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""How many medium chips can we expect from the two public lists? Usage: python3 supply.py   (reads results/sample.tsv, results/sample2.tsv and whole.tsv)
+"""How many medium and large chips are there? Usage: python3 supply.py > results/supply.txt   (reads results/*.tsv, whole.tsv and names.tsv)
 
-What is counted: designs of 10,000 to 150,000 cells that whole.tsv calls whole (a design with its own function, not a piece, not one that we already have).
+
+Medium: designs of 10,000 to 150,000 cells that whole.tsv calls whole (a design with its own function, not a piece, not one that we already have).
 The judgement in whole.tsv is ours, one line each with the reason. The share is a minimum: designs that no tool could read are counted as not medium.
-The interval is found in two ways that share no code: by the binomial formula, and by drawing many times from a list with a known number of medium chips."""
+The interval is found in two ways that share no code: by the binomial formula, and by drawing many times from a list with a known number of medium chips.
+Large: the names of the plan and the ones found since (names.tsv). Large for sure when our own measure gives more than 150,000 logic cells; "published" when
+only somebody else has measured it (HighTide, arxiv.org/pdf/2606.04126); the others are not known yet."""
 import math
 import os
 import random
@@ -54,6 +57,22 @@ def main():
         if n < whole:
             low, high = formula(good, n); a, b = drawing(good, n, whole)
             print(f"  in the whole list: about {good * whole / n:.0f}; formula {low * whole:.0f}-{high * whole:.0f}, drawing {a}-{b}")
+    large()
+
+
+def large():
+    found = {"size": {x["chip"]: x for x in table("results/size.tsv")}, "large": {x["name"]: x for x in table("results/large.tsv")}, "sample": {x["order"]: x for x in table("results/sample.tsv")}}
+    groups = {}
+    for x in table("names.tsv"):
+        where, _, key = x["key"].partition(":"); row = found[where].get(key, {}) if where else {}
+        if row.get("group") in ("small", "medium", "large", "large by memory"): kind, number = "measured, " + row["group"], int(row["logic_cells"])
+        elif x["published"]: kind, number = "large, published only", int(x["published"])
+        else: kind, number = "not known", 0
+        groups.setdefault(kind, []).append((-number, x["name"] + (f" {number:,}" if number else "") + (" *" if x["planned"] == "no" else "")))
+    print("\nLarge names (logic cells; * is not in the 31 names of the plan):")
+    for kind in sorted(groups): print(f"  {kind}: {len(groups[kind])}\n    " + "; ".join(n for _, n in sorted(groups[kind])))
+    sure = len(groups.get("measured, large", [])); told = len(groups.get("large, published only", []))
+    print(f"  large for sure {sure}, with the published ones {sure + told}; needed 28, with spares 32: {32 - sure - told} missing, to find among {len(groups.get('not known', []))} names not known yet and new ones")
 
 
 main()
