@@ -1,3 +1,3 @@
 stage: size
-The workflow lr10-all-cores.yml starts when this file changes. Stages: size (one machine: choose_size.sh) or checks (five: speed with 1, 2 and 4
-threads, model, random states; needs results/expected.txt).
+The workflow lr10-all-cores.yml starts when this file changes. Stages: size (two machines: choose_size.sh, and the random states of lr10, which
+do not depend on the program) or checks (four: speed with 1, 2 and 4 threads, model; needs results/expected.txt).
