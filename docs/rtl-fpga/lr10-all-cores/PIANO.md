@@ -34,7 +34,7 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 | 3 | 3x3 nel modello | 40 segnali uguali al chip pubblicato e 43 uscite uguali allo stesso Verilog convertito, a ogni ciclo; alla fine tutti i registri e le memorie uguali, per nome |
 | 4 | lr10 intero nel modello, dal reset alla fine | 40 segnali uguali a ogni ciclo, 0 differenze; memoria da 64 KiB uguale; si scrive quanti registri e memorie si muovono, in tutto e core per core |
 | 5 | stati a caso su lr10 compilato (`esegui_grande.py --ogni 10`) | almeno 60 cicli uguali all'interprete a ogni ciclo, 0 differenze, in **due** corse: ingressi tutti a caso, e poi chip sempre fuori dal reset (ingresso basso, e a 1 i registri che contano i tre cicli di reset). Con il reset a caso il chip ne è fuori solo per circa un ciclo su sei (trovato dalla revisione) |
-| 6 | guasti sul 3x3: le 12 istruzioni di P, poi 100 a caso con un altro seme | nessuna soglia: si scrive quante se ne vedono con `mt-mm_2`, con il programma nuovo, e poi con gli stati a caso. Il programma senza guasti deve passare |
+| 6 | guasti sul 3x3: le 12 istruzioni di P, poi 100 a caso con altri due semi | nessuna soglia: si scrive quante se ne vedono con `mt-mm_2`, con il programma nuovo, e poi con gli stati a caso. Il programma senza guasti deve passare |
 | 7 | gstack e revisore esterno | zero critici e alti |
 
 **Impronte:** il chip convertito e il programma compilato si rifanno e devono avere le impronte salvate in P (`results/lr10-compile.txt`, `results/3x3-convert.txt`). Se sono diverse ci si ferma e si cerca il perché.
@@ -52,7 +52,7 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 
 ## 4. Dove gira
 - **GitHub Actions** (regola 4 di Mirco), file nuovo `.github/workflows/lr10-all-cores.yml`, che parte solo quando cambiano lui o `ci-trigger.txt`: 3 macchine per la velocità, 1 per la prova 4, 1 per la prova 5. In tutto 5, il massimo è 6, e un lancio nuovo aspetta la fine di quello prima. Ogni macchina scarica il chip con tutta la storia di git (`fetch-depth: 0`, se no mancano i commit fissati) e si costruisce tutto da sola; escono solo log e impronte.
-- **Prima** la prova 1 su lr10, insieme a quelle che non dipendono dalla sua misura: la prova 5 e, su due macchine, il 3x3 (prove 3 e 6). Dalla prova 1 escono giri, M, ciclo finale e impronte, che si scrivono in `expected.txt`; solo dopo partono le altre 4 macchine. La prova 4 confronta impronte a ogni 10.000 cicli dei 40 segnali invece delle tracce, perché le tracce non passano da una macchina all'altra. `ci-trigger.txt` dice quale dei due lanci è.
+- **Prima** la prova 1 su lr10, insieme a quelle che non dipendono dalla sua misura: la prova 5 e, su tre macchine, il 3x3 (prove 3 e 6). Dalla prova 1 escono giri, M, ciclo finale e impronte, che si scrivono in `expected.txt`; solo dopo partono le altre 4 macchine. La prova 4 confronta impronte a ogni 10.000 cicli dei 40 segnali invece delle tracce, perché le tracce non passano da una macchina all'altra. `ci-trigger.txt` dice quale dei due lanci è.
 - **Questo container:** le prime prove sul 3x3 e quelle degli script.
 - Il modello su lr10 può durare più di un'ora: tetto di 6 ore per macchina. Se non basta, i giri sono 2.
 

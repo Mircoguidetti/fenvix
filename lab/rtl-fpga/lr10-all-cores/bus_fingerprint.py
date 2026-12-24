@@ -91,6 +91,9 @@ def check(path):
             r'impronta_scritture [0-9a-f]{16} impronta_64KiB [0-9a-f]{16}\n(block \d+-\d+ [0-9a-f]{64}\n)+buses \d+ cycles, \d+ of 40 signals change, [0-9a-f]{64}\n')
     if not re.fullmatch(form, text):
         raise ValueError(f'{path} is not a whole expected.txt')
+    blocks, last = re.findall(r'^block (\d+)-(\d+) ', text, re.M), int(re.search(r'^buses (\d+)', text, re.M).group(1))
+    if [(int(a), int(b)) for a, b in blocks] != [(k, min(k + BLOCK, last) - 1) for k in range(0, last, BLOCK)]:
+        raise ValueError(f'{path}: a block is missing')
 
 
 def main():

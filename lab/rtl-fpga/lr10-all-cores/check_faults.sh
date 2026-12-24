@@ -6,7 +6,7 @@
 #        bash check_faults.sh states NAME N SEED [JOBS]      after the line above, same N, SEED -> W/faults/states-SEED.txt
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); W=${W:-/tmp/lr10p}; name=$2; n=$3; seed=$4; jobs=${5:-4}; out=$W/faults/$name-$seed
-export RUN_MODEL=$W/run_model REFERENCE=$W/3x3/$name.reference
+export RUN_MODEL=$W/run_model REFERENCE=$W/3x3/$name.reference; mkdir -p "$W/faults"
 if [ "$1" = program ]; then
   cycles=$(($(wc -l < "$REFERENCE") - 1))
   python3 -I "$HERE/../lr10-program/faults.py" "$HERE/run_early.sh" "$W/3x3/all.fnxm" "$W/3x3/$name.hex" "$REFERENCE" "$W/3x3/$name.bus" "$out" \
