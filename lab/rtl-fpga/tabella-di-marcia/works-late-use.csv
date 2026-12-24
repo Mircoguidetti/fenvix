@@ -1,0 +1,51 @@
+id,days,trouble,after,what
+S1,1,3,,trial synthesis of core v4 (Mirco launches 25/12); trouble = one fix and a second synthesis
+S2,0.5,0,S1,read the result: core v4 or road B
+A1,1,0,,compiler v4: first part closed
+A2,1,0,A1,compiler v4: batches and early sends reviewed
+A3,5,0,A2 S2,compiler v4: XRCV and v4 format and tests on the circuit
+E1,1,0,,exchange translated to English
+E2,2,0,S2 E1,exchange joined to the CL; memories in URAM
+E3,3,0,E2,slower clock in the CL
+H1,9.5,0,E2,host program for v4
+K1,1,0,E2,queue of the XSEND in LUTs (BRAM at 324 cores) and real memory mask
+M1,4,5,,lr10 with its memory and a program inside the engine: from reset and equal to Verilator
+L1,1,0,A3 M1,lr10 compiled in the final form and checked against the limits of the core
+L2,1.5,3,L1 E3 K1 V1,synthesis at the size of lr10 (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
+V1,4,2,S1 M1,Verilator measured by us on lr10 on a big rented CPU (2 days of wait for the yes and 2 of work); never with a synthesis on
+T1,14,0.5,L2 V1,30 syntheses in blocks; trouble = wait for a yes
+T2,7,0,T1 H1,tests on 1 real FPGA
+T3,2.5,0,T2,reviews of phase 3
+TQ,2.5,0,T1 H1,first 20 of the 60 hours of stage 5
+QR,7,14,TQ,192 vCPU asked again with the 32 in use: wait for AWS (the first answer took 4.2 days)
+X1,4,0,QR,exchange measured on 8 real FPGAs (needs the 192 vCPU quota)
+F1,7,0.5,T3 X1,20 syntheses for 8 FPGAs; trouble = wait for a yes
+F2,7,21,F1,THE 5.5x NUMBER on 8 FPGAs; trouble = below 5.5x and one turn of compiler work
+F3,2,0,F2,reviews of phase 4
+U1,2,2,,UVM G1-G2 closed
+U2,5,3,U1,UVM G3-G4
+U3,4,2,U2,UVM U3 U4 U5b
+R1,5,5,,translator without silent errors
+R2,3,2,R1 U3,translator joined to the converter and whole chips
+D1,7,0,H1,$display $finish memories from files
+D2,7,0,D1,riscv-tests and benchmarks on the model
+BR,6,6,U2,reference UVM bench for lr10 chosen or written (first: which chip and bench)
+RA,1.5,1.5,U2,shell with asynchronous reset and more than one clock
+U5,2.5,2.5,U3 RA,public UVM benches through the shell on the free model
+PK,10,10,U3 BR,UVM packets (80-160 h in the plan)
+XS,1,1,U2,UVM shell in a second simulator (P2)
+C6,2.5,0,F3 D2 PK XS U5,UVM shell on the FPGA (10-20 h in the plan)
+D3,7,0.5,C6,final test with real benches on FPGA; trouble = wait for a yes
+P1,7,0,F1,command line and CI step
+P2,7,0.5,D3 P1 R2 C5,test by an outsider and numbers ready; trouble = wait for a yes
+C0,4,2,,campaign: rules and list of 500 chips and kit that runs each chip in Verilator; the first 25 prepared
+CP,8.6,3,C0,campaign: files clock reset and stimuli of the other 275 work chips (15 min each; the first 75 come first)
+CQ,6.3,2,CP,campaign: same for the 200 chips of exam and reserve (seen by Verilator only)
+C1,3,4,C0 R1,campaign: first 25 chips through translator and interpreter; causes fixed
+C2,6,8,C1 R2,campaign: up to 100 chips; causes fixed
+C3,7,10,C2 CP A3 D1,campaign: up to 200 chips also through compiler and engine model; causes fixed
+CG,7,17,C3,campaign: chips 201-300 and gate before the exam; trouble = two more waves of new chips
+CU,10,10,U5,campaign: 20 work chips with a UVM bench
+CV,10,10,CU,campaign: 20 more chips with a UVM bench: 10 for the exam and 10 for the reserve (Verilator only)
+C4,3,5,CG CU F3,campaign: the 300 work chips on the real FPGA
+C5,5,10,C4 CV CQ D3,campaign: exam on 100 chips never opened; trouble = not passed then causes fixed and a second exam passed
