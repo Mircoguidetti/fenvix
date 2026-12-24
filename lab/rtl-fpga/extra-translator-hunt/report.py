@@ -14,7 +14,8 @@ TOPICS = {"signs_widths": "segni e larghezze", "partial_assign": "assegnamenti p
           "late_constants": "costanti che si scoprono tardi", "self_dependent": "vettori che dipendono da se stessi",
           "tables_and_order": "tabelle, case e ordine delle scritture", "corner_values": "valori estremi: divisioni, conteggi, spostamenti enormi",
           "known_operands": "conti fra costanti in variabili locali", "nets_and_names": "reti a più guide, istanze, nomi", "delayed_writes": "ordine delle scritture con <=", "latch_order": "latch e blocchi che si leggono a vicenda", "wire_inside": "fili letti dopo aver cambiato il registro con =",
-          "wire_before": "fili letti prima di cambiare il registro con =", "races": "letture e scritture nello stesso istante", "start_order": "valori all'inizio"}
+          "wire_before": "fili letti prima di cambiare il registro con =", "races": "letture e scritture nello stesso istante", "start_order": "valori all'inizio",
+          "twins": "blocchi quasi uguali", "parts": "un vettore scritto a pezzi da più blocchi"}
 
 
 def rows(name):
@@ -46,11 +47,25 @@ def sweep(name):
     return table("larghezza", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))])
 
 
+def packs(name):
+    done = rows(name); kinds = [k for k in done[0] if k not in ("group", "judge", "part", "circuits not tried")]
+    lines = [(f"{g}, giudice {'normale' if j == 'normal' else '`' + j + '`'}" + (", solo in parte" if some else ""), tally((k, int(r[k])) for r in mine for k in kinds))
+             for g, j in dict.fromkeys((r["group"], r["judge"]) for r in done) for mine in [[r for r in done if (r["group"], r["judge"]) == (g, j)]]
+             for some in [any(int(r["circuits not tried"]) for r in mine) or sum(1 / int(r["part"].split("/")[1]) for r in mine) < 0.999]]
+    return table("gruppo", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))])
+
+
+PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`)", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
+         "bit_trees.tsv": "espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`)", "case_sets.tsv": "insiemi di voci di case (`case_sets.py`)"}
+
+
 def main():
     parts = ["### Con il giudice normale (`results.tsv`)", topics("results.tsv"), "### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)", topics("results-Os.tsv")]
     if os.path.exists(os.path.join(HERE, "results-hold.tsv")): parts += ["### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)", topics("results-hold.tsv")]
     for name, what in (("sweep.tsv", "coppie \"come si fa un valore, come si usa\""), ("sweep-constants.tsv", "costanti che arrivano da un campo, una porta o un vettore")):
         if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", sweep(name)]
+    for name, what in PACKS.items():
+        if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", packs(name)]
     with open(DOC) as h: text = h.read()
     new, n = re.subn(r"(<!-- tables -->\n).*?(\n<!-- end -->)", lambda m: m[1] + "\n\n".join(parts) + m[2], text, flags=re.S)
     if n != 1: raise SystemExit("RISULTATI.md must have one <!-- tables --> and one <!-- end -->")

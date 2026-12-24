@@ -59,6 +59,10 @@ KINDS = {   # name -> (does it have jumps, the text of a process; @: number of t
     "edge": (False, lambda S: f"always_ff @(posedge clk) begin {S(later('q@'))} end"),
     "edge_blocking": (False, lambda S: f"always @(posedge clk) begin : p@ logic [7:0] t; t = b; {S(two('q@', 't'))} q@ = q@ - t; end"),
     "reset": (False, lambda S: f"always_ff @(posedge clk or negedge r) if (!r) q@ <= 8'h{{@}}; else begin {S(later('q@'))} end".replace("{@}", "5a")),
+    "comb_own": (False, lambda S: f"always_comb begin q@ = a; {S(blocking('q@')).replace('c[', 'q@[')} end"),   # _own: the conditions are bits of what the process writes
+    "two_own": (False, lambda S: f"logic [7:0] t@; always @(posedge clk) begin t@ = b; {S(two('q@', 't@')).replace('c[', 't@[')} end"),
+    "edge_own": (False, lambda S: f"always_ff @(posedge clk) begin {S(later('q@')).replace('c[', 'q@[')} q@[7:6] <= q@[1:0] ^ a[1:0]; end"),
+    "memory_own": (False, lambda S: f"logic [7:0] m@ [0:1]; always @(posedge clk) begin m@[a[0]] = b; {S(blocking('m@[a[1]]')).replace('c[', 'm@[1][')} q@ <= m@[0]; end"),
     "return": (True, lambda S: f"function automatic [7:0] f@(input [7:0] a, b, input [7:0] c); f@ = b; {S(blocking('f@'), 'return f@')} f@ = f@ ^ 8'h3c; endfunction assign q@ = f@(a, b, c);"),
     "return_edge": (True, lambda S: f"function automatic [7:0] f@(input [7:0] a, b, input [7:0] c); f@ = b; {S(blocking('f@'), 'return f@')} f@ = f@ ^ 8'h3c; endfunction always_ff @(posedge clk) q@ <= f@(a, q@, c);"),
     "disable": (True, lambda S: f"always_comb begin q@ = a; begin : p@ {S(blocking('q@'), 'disable p@')} q@ = q@ ^ 8'h3c; end q@ = q@ + b; end"),

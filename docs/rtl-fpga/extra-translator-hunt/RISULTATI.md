@@ -12,7 +12,7 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 - Verificato (MISURATO il 24/12/2026): i circuiti di `lab/rtl-fpga/extra-translator-hunt/cases/`, uno per volta con `front/check.py`. L'esito di ognuno sta in `results.tsv`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
 - Verificato: ognuno degli undici errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
-- In parte: le prove sistematiche (`sweep.py`), con le larghezze scritte in `sweep.tsv` e `sweep-constants.tsv`.
+- In parte: sei prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case.
 - NON verificato: gli errori di lettura del Verilog che Verilator fa prima del passo `active`. Il traduttore parte dall'albero di Verilator, quindi sbaglierebbe uguale e il giudice non li vede. Un esempio c'è: `@(posedge clk iff e or posedge clk iff f)`, scritto con lo stesso nome del clock, perde una condizione anche da noi (circuito `sn_iff_two`, provato con un banco separato: 0 e 1 invece di 2 e 3).
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
 - Le cause dentro Verilator vengono dalla lettura del codice e dal C++ prodotto. Verilator non è stato corretto e ricompilato.
@@ -61,6 +61,7 @@ Tutti danno `DUE RISPOSTE SENZA AVVISO`, tranne il 6, che dà `0 differenze`.
 - Causa in Verilator: `src/V3OrderGraphBuilder.cpp`, righe 245-257. Se un blocco ha già scritto una parte di `x`, la lettura di un'altra parte di `x` non conta come ingresso del blocco. Il commento nel codice la chiama "Dangerous assumption".
 - Si vede quando Verilator non riesce a dividere il vettore in pezzi, per esempio perché c'è un ciclo lungo.
 - Il giudice normale lo vede poco (5 differenze), perché a ogni passo cambia quasi tutti gli ingressi insieme (`front/bench.py`, funzione `given`, riga 377). Con `-hold` lo stesso circuito, `sn_two_blocks_star`, ne dà 108.
+- C'è una forma molto più comune, `findings/comb_chain.sv`, stesso difetto: `x[3:0]` viene dagli ingressi, un `always_comb` dà a `x[7:4]` un valore e poi, `if (c)`, un altro che legge `x[3:0]`. Noi `0xcff`, Verilator `0x25f`, 103 differenze, valore giusto unico. Un lettore nuovo l'ha rifatta su tutte le 131.072 combinazioni degli ingressi: Verilator sbaglia 0 volte con le opzioni normali, 65.536 volte con `--public-flat-rw`, 61.440 volte con `-O0`. Quindi la vede chi simula con i segnali pubblici o senza ottimizzazioni. Verilator scrive l'avviso UNOPTFLAT, il traduttore niente. Altre forme in `cases/parts.sv`: 3 su 13 danno due risposte.
 
 ### Errore 4: il filo letto dopo un `=`
 
@@ -147,7 +148,9 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | fili letti prima di cambiare il registro con = | 20 | 6 | 14 | 0 | 0 | 0 | 0 | 0 |
 | letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
 | valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
-| **totale** | 934 | 748 | 87 | 12 | 56 | 27 | 3 | 1 |
+| blocchi quasi uguali | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 964 | 775 | 90 | 12 | 56 | 27 | 3 | 1 |
 
 ### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)
 
@@ -183,7 +186,12 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
 | latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
 | fili letti dopo aver cambiato il registro con = | 19 | 11 | 8 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 870 | 706 | 71 | 11 | 51 | 27 | 3 | 1 |
+| fili letti prima di cambiare il registro con = | 20 | 6 | 14 | 0 | 0 | 0 | 0 | 0 |
+| letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
+| valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
+| blocchi quasi uguali | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 964 | 772 | 93 | 12 | 56 | 27 | 3 | 1 |
 
 ### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)
 
@@ -219,7 +227,12 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
 | latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
 | fili letti dopo aver cambiato il registro con = | 19 | 11 | 8 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 870 | 710 | 68 | 10 | 51 | 27 | 3 | 1 |
+| fili letti prima di cambiare il registro con = | 20 | 6 | 14 | 0 | 0 | 0 | 0 | 0 |
+| letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
+| valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
+| blocchi quasi uguali | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 964 | 776 | 90 | 11 | 56 | 27 | 3 | 1 |
 
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
@@ -237,8 +250,45 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|
 | 32 bit | 4080 | 4080 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 33 bit | 4080 | 3900 | 0 | 0 | 0 | 180 | 0 | 0 |
 | 40 bit | 4080 | 3900 | 0 | 0 | 0 | 180 | 0 | 0 |
 | 64 bit | 4080 | 3820 | 8 | 0 | 0 | 252 | 0 | 0 |
 | 70 bit | 4080 | 3864 | 0 | 0 | 0 | 216 | 0 | 0 |
-| **totale** | 16320 | 15664 | 8 | 0 | 0 | 648 | 0 | 0 |
+| **totale** | 20400 | 19564 | 8 | 0 | 0 | 828 | 0 | 0 |
+
+### Prova sistematica, coppie di processi che si leggono a vicenda (`orders.py`) (`orders.tsv`)
+
+| gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| comb, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 3408 | 3408 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Prova sistematica, espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`) (`bit_trees.tsv`)
+
+| gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| 32, giudice normale | 31200 | 31200 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8, giudice normale | 31200 | 31200 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 64, giudice normale | 31200 | 31200 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 93600 | 93600 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Prova sistematica, insiemi di voci di case (`case_sets.py`) (`case_sets.tsv`)
+
+| gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| casez, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| casez_before, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| casez_three, giudice normale | 6561 | 6561 | 0 | 0 | 0 | 0 | 0 | 0 |
+| casez_latch, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| casez_hold, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| casez_hold_three, giudice normale | 6561 | 6561 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inside, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| case, giudice normale | 64 | 64 | 0 | 0 | 0 | 0 | 0 | 0 |
+| case_x, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| one_hot, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wide, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| list, giudice normale | 6561 | 6561 | 0 | 0 | 0 | 0 | 0 | 0 |
+| piece, giudice normale | 729 | 729 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 26308 | 26308 | 0 | 0 | 0 | 0 | 0 | 0 |
 <!-- end -->

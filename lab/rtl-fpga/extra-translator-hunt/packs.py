@@ -16,23 +16,23 @@ import run  # noqa: E402
 OUTCOMES = [o for o, _ in run.OUTCOMES] + ["slow", "broken"]
 
 
-def check(search, name, text, reset):
+def check(search, name, text, reset, clock):
     folder = os.path.join(run.OUT, search); os.makedirs(folder, exist_ok=True); path = os.path.join(folder, name + ".sv")
     with open(path, "w") as h: h.write(text)
-    return run.judge((search, name, reset, "clk=2", path))[5:]
+    return run.judge((search, name, reset, clock, path))[5:]
 
 
-def job(search, circuit, reset, group, number, some, end):
+def job(search, circuit, reset, clock, group, number, some, end):
     if time.time() > end: return None
-    name = f"{search}_{group}_{number}"; outcome, line = check(search, name, circuit(name, group, some), reset)
+    name = f"{search}_{group}_{number}"; outcome, line = check(search, name, circuit(name, group, some), reset, clock)
     if outcome == "equal" and "NOTE" not in line: return [(x, "equal", "") for x in some]
-    out = [(x, *check(search, f"{name}_{k}", circuit(f"{name}_{k}", group, [x]), reset)) for k, x in enumerate(some)]
+    out = [(x, *check(search, f"{name}_{k}", circuit(f"{name}_{k}", group, [x]), reset, clock)) for k, x in enumerate(some)]
     if outcome not in {o for _, o, _ in out} | {"equal"}: out.append(("pack", outcome, line))   # no piece does it alone: the pack is the circuit to look at
     return out
 
 
-def main(search, groups, pieces, circuit, size, show=str, resets=()):
-    """groups: the names of the groups; pieces(group): all its pieces; circuit(top, group, pieces): the text; size: how many pieces in a circuit; resets: the groups with a reset r"""
+def main(search, groups, pieces, circuit, size, show=str, resets=(), clocks=None):
+    """groups: the names of the groups; pieces(group): all its pieces; circuit(top, group, pieces): the text; size: how many pieces in a circuit; resets: the groups with a reset r; clocks: {group: its clocks} if not clk=2"""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("-j", type=int, default=4); ap.add_argument("-g", default=",".join(map(str, groups)))
     ap.add_argument("-s", type=float, default=1e9); ap.add_argument("-p", default="0/1"); ap.add_argument("-hold", action="store_true"); ap.add_argument("-Os", action="store_true"); ap.add_argument("-o"); o = ap.parse_args()
     judge = "-hold" if o.hold else "-Os" if o.Os else ""; end = time.time() + o.s; part, parts = map(int, o.p.split("/")); lines = []; known = {str(g): g for g in groups}
@@ -41,7 +41,7 @@ def main(search, groups, pieces, circuit, size, show=str, resets=()):
         for g in (known[x] for x in o.g.split(",")):
             every = list(pieces(g)); n = (len(every) + size - 1) // size; packs = {k: every[k::n] for k in range(n) if k % parts == part}   # neighbours are alike: they go to different circuits
             score, missed = {}, 0
-            for f in concurrent.futures.as_completed([pool.submit(job, search, circuit, "r" if g in resets else "-", g, k, p, end) for k, p in packs.items()]):
+            for f in concurrent.futures.as_completed([pool.submit(job, search, circuit, "r" if g in resets else "-", (clocks or {}).get(g, "clk=2"), g, k, p, end) for k, p in packs.items()]):
                 if f.result() is None: missed += 1; continue
                 for x, outcome, line in f.result():
                     score[outcome] = score.get(outcome, 0) + 1
