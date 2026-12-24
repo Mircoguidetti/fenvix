@@ -551,6 +551,8 @@ module send_ind (
   end
   logic seen;                                  // the message is somewhere between its address and its last beat
   always_comb begin seen = in_msg && p_tag1; for (int j = 0; j < 12; j++) if (5'(j) < N && F[j].tag == 2'd1) seen = 1'b1; end
+  // once the whole message has its addresses, the last burst given is its last one, or belongs to a later message
+  always_comb if (started && norm && N != 0 && (loc == BUS || loc == DONE)) i_taglast: assert (F[N-1].tag == 2'd2 || (F[N-1].tag == 2'd1 && F[N-1].rest == 0));
   for (genvar j = 0; j < 12; j++) begin : tg
     always_comb if (started && 5'(j) < N) begin
       i_tag: assert ((on_bus || loc == DONE || F[j].tag == 0) && F[j].tag != 2'd3 && (loc != E || F[j].tag != 2'd2) && (loc != E || !dut.e_first || F[j].tag == 0));

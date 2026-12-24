@@ -1,5 +1,5 @@
 // Replay in Verilator of what the bounded check of fnx4_consegna found, on the original file: a reset of 1 or 2 cycles, given while a lot is being written into the
-// cassettes, lets one more word be written just AFTER the reset (e2_cv and e3_cv have no reset). From 3 cycles on: nothing.
+// cassettes, lets 2 or 1 more write steps come out just AFTER the reset (e2_cv and e3_cv have no reset). From 3 cycles on: nothing.
 // Run: replay/run.sh consegna_reset
 module consegna_reset;
   localparam int N = 9, CN = 8, NLOT = 64, NCON = 4096;
@@ -24,7 +24,7 @@ module consegna_reset;
       while (cw_v == 0) beat();
       rst = 1'b1; stato = 2'd0; repeat (len) beat(); rst = 1'b0;            // the machine goes back to "still" with the same reset
       repeat (12) begin beat(); after += 32'(cw_v != 0); end
-      $display("reset of %0d cycles in the middle of a delivery: %0d words written after its end", len, after);
+      $display("reset of %0d cycles in the middle of a delivery: %0d cycles with a write after its end", len, after);
     end
     $finish;
   end

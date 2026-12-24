@@ -1,6 +1,6 @@
 # Prova formale dello scambio fra FPGA: risultati (24/12/2026, lavoro in corso)
 
-**Finora no: nessun errore vero trovato.** I moduli finiti sono provati per sempre, cioè per qualunque numero di cicli, con le ipotesi scritte sotto. Il lavoro non è finito: la tabella dice che cosa manca.
+**Nello scambio finora no: nessun errore trovato. Nella consegna del core sì: un errore vero, di gravità BASSA** (un reset troppo corto, qui sotto in "Errori"). I moduli finiti sono provati per sempre, cioè per qualunque numero di cicli, con le ipotesi scritte sotto. Il lavoro non è finito: la tabella dice che cosa manca.
 
 Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio-pcim/SCAMBIO.md`. Prove e comandi: `lab/rtl-fpga/extra-exchange-formal/`. Spesa: 0 €. Tutti i numeri qui sotto sono MISURATI.
 
@@ -15,7 +15,7 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | `fnxs_send` | regole del bus, posti nell'anello, testate, campanelli, righe, crediti, CRC | quasi finito: ogni proprietà provata almeno una volta, manca il giro completo sulla versione finale | induzione | originale, misure vere |
 | `fnxs_send` | ogni campanello attivo si ripete: al più 512 cicli per ogni partecipante attivo, più 11 | provato | per sempre | originale |
 | `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | in corso: 118 proprietà su 144 provate, nessuna violazione | per sempre, quando saranno tutte provate | originale, misure vere (24 letture in volo) |
-| `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | proprietà scritte; `fnx4_passo` senza violazioni fino al ciclo 13, le altre due ancora da far girare | in corso | limitata | originali, con parametri piccoli |
+| `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | proprietà scritte; prime corse, fermate a metà: nessuna violazione fino al ciclo 10 circa (raccolta), 12 (consegna, con reset di 3 cicli), 13 (passo) | in corso | limitata | originali, con parametri piccoli |
 
 Guasti messi apposta: 63 visti su 63 (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`). Altri 113 sono scritti e ancora da far girare (38 `fnxs_send`, 32 `fnxs_receive`, 43 `fnx4_*`).
 
@@ -23,13 +23,26 @@ Guasti messi apposta: 63 visti su 63 (8 `exchange_skid`, 22 `exchange_ocl_tap`, 
 
 ## Ipotesi sull'ambiente
 Se una di queste non è vera nella macchina reale, la prova non vale per quel caso.
-- **Tutti:** reset solo al primo ciclo; dopo lo spegnimento si riaccende solo quando il modulo dice `quiet`; numero della FPGA, anello, sessione, partecipanti e indirizzi non cambiano mai; anelli da 512 a 32.768 righe; una FPGA non è fra i propri partecipanti.
+- **Tutti:** reset solo all'inizio (3 cicli per `fnx4_consegna`: con meno c'è l'errore 1); dopo lo spegnimento si riaccende solo quando il modulo dice `quiet`; numero della FPGA, anello, sessione, partecipanti e indirizzi non cambiano mai; anelli da 512 a 32.768 righe; una FPGA non è fra i propri partecipanti.
 - **`fnxs_send`:** nessun credito verso sé stessa alla porta del modulo (lo garantisce `fnxs_exchange`, provato); la risposta di scrittura arriva solo dopo l'indirizzo e l'ultimo dato; chi legge dice di aver letto solo righe già scritte; dall'altro anello non arrivano più righe di quante ne stanno oltre l'ultima testa detta.
 - **`fnxs_receive`:** la memoria può rispondere in qualunque ordine, con qualunque ritardo, mescolando le letture, con **qualunque contenuto** (vecchio, sbagliato, scritto a metà) e con errori di lettura; il mittente della stessa FPGA avanza al più di 256 righe per ciclo e mai oltre un anello (queste due cose sono proprietà di `fnxs_send`).
 - **`fnxs_exchange`:** dei due moduli dentro si usano solo proprietà provate su di loro.
 
 ## Errori
-Nessuno finora.
+**1. BASSO: `fnx4_consegna` scrive ancora per 1 o 2 cicli dopo un reset corto dato durante una consegna.**
+- **Che cosa succede** (MISURATO in Verilator sul file originale):
+
+| Cicli di reset | Cicli con una scrittura dopo il reset |
+| --- | --- |
+| 1 | 2 |
+| 2 | 1 |
+| 3 o 4 | 0 |
+
+- **Perché:** `e2_cv` ed `e3_cv` (righe 240 e 247) non hanno `rst`, mentre i registri accanto sì; l'uscita (righe 256-257) guarda solo `e3_cv`. Una scrittura può portare fino a 8 parole.
+- **Quanto conta:** poco. Nella macchina intera (2×2 core) la scrittura tardiva arriva nelle cassette solo se il comando di partenza arriva nel ciclo subito dopo il reset; senza partenza, 0. Il contratto chiede di ricaricare tutto dopo `rst`, e il caricamento riscrive le cassette. Provato con una sola tabella e un solo momento del reset, non con tutti i casi.
+- **Perché sistemarlo adesso:** il bit di comando per il `rst` dei soli core non è ancora costruito (`exchange-shell/RISULTATI.md`), e nessun documento dice quanto deve durare. I banchi esistenti usano spesso 2 cicli.
+- **Soluzione:** mettere `rst` a quei due registri. In una copia di prova dà 0 scritture con ogni durata; non ho rifatto con quella copia le altre prove del core. Oppure scrivere nel contratto "almeno 3 cicli" e farlo garantire dal nuovo comando.
+- **Come rifarlo:** `replay/run.sh consegna_reset`. Rifatto da un controllo indipendente, con altri tre banchi suoi.
 
 ## Osservazioni (BASSO, non sono errori)
 1. `fnxs_send.idle` ("niente da mandare") resta acceso per un ciclo dopo che un credito è stato preso. Nessuna regola del contratto usa `idle` per decidere, ma chi lo legge da fuori deve guardarlo due volte. Soluzione, se serve: aggiungere `!cr_v` alla riga di `idle`, come c'è già `!tx_v`.
