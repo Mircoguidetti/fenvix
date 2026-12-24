@@ -20,7 +20,7 @@ import tree  # noqa: E402
 
 def new(files, top, clock, defines):
     folder = tempfile.mkdtemp(prefix="cost_")
-    try: tree.verilator(files, top, folder, defines); return netlist.translate(tree.load(folder), check.clocks(clock), lambda: tree.divisions(files, top, defines))[0]
+    try: tree.verilator(files, top, folder, defines); return netlist.translate(tree.load(folder, (files, top, defines)), check.clocks(clock), lambda: tree.divisions(files, top, defines))[0]
     finally: shutil.rmtree(folder)
 
 

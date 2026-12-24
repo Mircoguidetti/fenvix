@@ -27,7 +27,7 @@ def main(logs):
                 if mark in marks and outcome not in WRONG:   # the fingerprint is of the top module alone: a copy may have other modules inside
                     count["copy of a module already seen"] += 1; continue
                 marks.add(mark); moved = re.search(r"(\d+)% of the bits moved", text)
-                if outcome == "same" and moved and int(moved.group(1)) < 50: outcome = "same, little tested"
+                if outcome == "same" and (not moved or int(moved.group(1)) < 50): outcome = "same, little tested"
                 count[outcome] += 1; count["same, with values that Verilator does not define"] += "does not define" in text
                 if outcome == "stop": stops[reason(text)] += 1
                 if outcome in (*WRONG, "two answers", "partial"): bad.append(f"{outcome}: {name} {top} | {text[:300]}")

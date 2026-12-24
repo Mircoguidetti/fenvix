@@ -11,8 +11,8 @@ for p in P:
             for k,n in re.findall(r'(seen|rare|not seen|nothing to see) (\d+)',l.split('all |')[1]): mut[k]+=int(n)
             have.append('mutants')
         elif l.startswith('COUNT all |'): reg['circuits']+=int(re.search(r'(\d+) circuits',l)[1]); lost+=int(re.search(r'here: (\d+)',l)[1]); have.append('regress')
-        elif l.startswith('COUNT {') and 'seeds' in l:
-            s=re.search(r'seeds (\d+)',l)[1]; fz[s].update(eval(re.search(r'\{.*?\}',l)[0])); have.append('fuzz'+s)
+        elif l.startswith('COUNT {') and (m:=re.search(r'\| seeds (\d+)|\| \w+ ([\w.]+): \d+ circuits',l)):
+            s=m[1] or m[2]; fz[s].update(eval(re.search(r'\{.*?\}',l)[0])); have.append('fuzz'+s)
         elif re.match(r'COUNT \w+ \{',l) and 'known' not in l: gen[l.split()[1]].update(eval(re.search(r'\{.*?\}',l)[0]))
         elif l.startswith('COUNT {'):
             c=eval(re.search(r'\{.*?\}',l)[0]); n=int(re.search(r'\| (\d+) circuits',l)[1])

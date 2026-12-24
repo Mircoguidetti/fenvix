@@ -36,11 +36,22 @@ def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", 
     return folder
 
 
-def load(folder):
+def loops_left(files, top, defines=()):
+    """the places of the loops that are still loops after the pass `unroll`, with the options of a customer: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
+    comments in the source). With --public-flat-rw no loop is unrolled, not even a plain `for (int i...)`, and `life-post` is wrong on all of them: section 3 of the plan says it once for all"""
+    folder = tempfile.mkdtemp(prefix="front_")
+    try:
+        verilator(files, top, folder, defines, ["--lint-only"], ("V3Unroll",), None)
+        with open(glob.glob(os.path.join(folder, "Vt_*_unroll.tree.json"))[0]) as h: return {x["loc"] for x in walk(json.load(h)) if x["type"] == "LOOP"}
+    finally: shutil.rmtree(folder, ignore_errors=True)
+
+
+def load(folder, source=None):
+    """source: (files, top, defines), for `Tree.loops`"""
     found = glob.glob(os.path.join(folder, "Vt_*_active.tree.json"))
     if len(found) != 1: raise Stop("the tree of Verilator after the pass `active` is not there")
     with open(found[0]) as h: t = Tree(json.load(h))
-    t.folder = folder; t.forgotten = None
+    t.folder = folder; t.source = source
     return t
 
 
@@ -99,6 +110,8 @@ class Shape:
 
 
 class Tree:
+    forgotten = left = source = None   # what is worked out only when it is needed
+
     def __init__(self, root):
         self.root, self.at, self.folder, self.schedule, self.controlled = root, {}, None, None, False   # controlled: the circuit turns its assertions on and off ($asserton, $assertoff...). schedule: see Netlist.schedule
         stack = [root]
@@ -118,6 +131,11 @@ class Tree:
                     self.active += [b for b in scope.get("blocksp", []) if b["type"] == "ACTIVE"]
                     for b in scope.get("blocksp", []):
                         if b["type"] not in ("ACTIVE", "CFUNC"): raise Stop(f"{b['type']} at {place(b)}: not supported")
+
+    def loops(self):
+        """the places of the loops that the Verilator of a customer leaves as loops; None if the source is not known"""
+        if self.left is None and self.source: self.left = loops_left(*self.source)
+        return self.left
 
     def struct(self, d):
         while d.get("type") in SKIPPED: d = self.at.get(self.below(d), {})

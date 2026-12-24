@@ -35,7 +35,7 @@ def translate(job):
     files, top, clock, defines, text = job; folder = tempfile.mkdtemp(prefix="cov_"); before = {f: set(x) for f, x in HIT.items()}
     try:
         if text: files = [os.path.join(folder, top + ".sv")]; open(files[0], "w").write(text)
-        out = os.path.join(folder, "v"); os.mkdir(out); tree.verilator(files, top, out, defines); t = tree.load(out)
+        out = os.path.join(folder, "v"); os.mkdir(out); tree.verilator(files, top, out, defines); t = tree.load(out, (files, top, defines))
         for given in [check.clocks(clock)] if clock else check.periods(netlist.clocks_of(t)[0]):
             for junk in (False, True): netlist.translate(t, given, lambda: tree.divisions(files, top, defines), junk, True)[1].notes()
         end = "ok"

@@ -103,6 +103,7 @@ def main(a):
             else: nothing[kind] += 1
     for kind in sorted({*seen, *rare, *missed, *nothing}): print("COUNT", kind, "| seen", seen[kind], "| rare", rare[kind], "| not seen", missed[kind], "| nothing to see", nothing[kind])
     print("COUNT all | seen", sum(seen.values()), "| rare", sum(rare.values()), "| not seen", sum(missed.values()), "| nothing to see", sum(nothing.values()), f"| {time.time() - start:.0f} s")
+    found = sum(seen.values()) + sum(rare.values()); return 1 if sum(missed.values()) * 20 > found + sum(missed.values()) else 0   # section 5.1 of the plan: at least 95% of those that change something
 
 
-if __name__ == "__main__": main(sys.argv[1:])
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

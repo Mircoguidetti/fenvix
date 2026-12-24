@@ -5,7 +5,7 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
-> **Stato al 24/12/2026, 19:00 UTC: i difetti noti sono corretti, manca un giro di revisione pulito.** Le prime quattro letture del giro 12 non erano pulite e i loro rilievi sono corretti; la quinta è da fare.
+> **Stato al 24/12/2026, 20:30 UTC: i difetti noti sono corretti, manca un giro di revisione pulito.** Le prime cinque letture del giro 12 non erano pulite (la quinta: nessun critico, due alti) e i loro rilievi sono corretti; la sesta è da fare.
 > A che punto è ogni cosa: `CONSEGNA.md`. Finché il giro 12 non è pulito gli "0 sbagliati in silenzio" qui sotto valgono per i circuiti provati, non per il Verilog in generale.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -75,14 +75,14 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 
 | File di `front/` | Cosa fa | Righe |
 | --- | --- | --- |
-| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi | 180 |
-| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 606 |
+| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 198 |
+| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 620 |
 | `graph.py` | le operazioni, con le semplificazioni (anche quelle che fanno costare meno il circuito nel motore) | 418 |
 | `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 125 |
 | `moment.py` | quanto valgono i fili in un momento del tick | 239 |
-| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.430 |
+| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.460 |
 | `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 647 |
-| `cost.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `known.py`, `mutants.py`, `public.py`, `regress.py`, `sample.py`, `test_graph.py` | le prove | 1.516 |
+| `cost.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `known.py`, `mutants.py`, `public.py`, `regress.py`, `sample.py`, `test_graph.py` | le prove | 1.521 |
 
 **Regole.**
 - R1. **Mai indovinare.** Un nodo dell'albero che il traduttore non conosce ferma con riga e motivo. Non c'è un ramo "altrimenti".
@@ -134,6 +134,8 @@ Dalla quarta lettura: lo stesso array scritto nello stesso processo con `=` e, i
 catena), dove uno legge quello che l'altro scrive con `<=`; processi fatti con un `generate for`, o che chiamano lo stesso task, che scrivono con `=` una variabile che altri leggono sullo stesso fronte o che rileggono loro stessi: stanno
 nello stesso punto del testo e l'albero non dice quale è partito; una funzione di un'interfaccia con `no_inline_task` che legge i segnali dell'interfaccia (Verilator non la ricalcola); `$value$plusargs` e `$test$plusargs`; una funzione
 con un array suo, `continue` e `return` insieme (il messaggio parla di un latch).
+Dalla quinta lettura: un elemento di un array con un reset asincrono, scritto a una posizione che cambia da un processo per ogni elemento; una funzione o un task di un'interfaccia con `no_inline_task` anche dentro un processo con clock, o che scrive
+un segnale; un processo che scrive alcuni bit di un vettore e ne legge altri, scritti da un altro processo (`t[7:0] = a; y = t[15:8];`): Verilator crede che siano tutti suoi e può leggere il valore di prima, in ogni sua versione.
 
 Fermate nuove, aggiunte dopo il giro 9 perché lì il risultato dipende da come Verilator è fatto dentro (contate sui circuiti a caso, che ne sono pieni apposta; quante nel codice vero lo dice la
 tabella in cima): un registro scritto in un punto con `=` e in un altro con `<=` e letto da un altro processo; gli anelli di logica della regola R2b; una memoria scritta prima del primo fronte di
@@ -184,7 +186,7 @@ dello stesso tipo: quale valore si vede a metà dell'istante. Si rifà con due s
 visti fra quelli che cambiano qualcosa. **Tutti** i circuiti si confrontano anche con il Verilator di un cliente (è la regola; `FRONT_PLAIN=0` lo spegne solo per le prove di N5), e quanti hanno due risposte si scrive.
 Dal giro 11 tre generatori in più: `gen_rare.py` (asserzioni con un'azione, più scrittori con `iff`, latch aperti da un clock loro, clock dietro a logica profonda), `gen_init.py` e `gen_zero.py` (tempo zero).
 
-Dal giro 12: i 49 generatori scritti dai revisori (`casi/round12/generators/`; `e_std.py` viene dallo standard, non dal nostro codice) e `gen_twice.py`. Il difetto critico trovato nelle prime due letture era lo stesso:
+Dal giro 12: i 55 generatori scritti dai revisori (`casi/round12/generators/`; `e_std.py` viene dallo standard, non dal nostro codice) e `gen_twice.py`. Il difetto critico trovato nelle prime due letture era lo stesso:
 una variabile letta prima che ogni strada l'abbia scritta. **Cambiato metodo:** `gen_twice.py` scrive tutti i processi di due istruzioni (più altri a caso di tre e quattro) e li esegue due volte con tutti i valori: sa senza
 chiedere al traduttore quali hanno un risultato solo. La terza lettura ha mostrato che le condizioni erano solo ingressi: ora sono anche le variabili del processo stesso, e i processi passano **da 16.900 a 136.900**. Nessuno può dare un
 valore diverso da Verilator senza avviso: quelli con un risultato solo (37.088) devono essere uguali o fermarsi (si fermano i latch che si chiudono da soli), gli altri (99.812) quasi sempre si fermano.
@@ -224,7 +226,7 @@ riesce:** l'esame trova errori due volte di fila. Allora si dice a Mirco quanti,
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Traduttore, banco, generatori | fatto, circa 11 h | 5.160 righe, 1.950 sono prove e banco |
+| Traduttore, banco, generatori | fatto, circa 11 h | 5.228 righe, 2.168 sono prove e banco |
 | Raccolte ed esame (`sample.py`, `exam.py`, workflow) e correzioni | 6 h | 3-4 forme nuove da 1 h l'una (finora circa 1 ogni 1.000 circuiti nuovi, tutte nei clock e nei reset) |
 | Chip interi: elenchi dei file, `inout`, `$readmemh`, correzioni | 6 h | i 22 chip hanno cartelle diverse |
 | Regressioni N5 e conto delle operazioni | 3 h | i programmi di N5 ci sono, cambia solo il traduttore |
@@ -273,3 +275,4 @@ Tutte STIMATE.
 | 12, seconda lettura | `gstack/25`: 1 critico, 3 alti, 5 medi, 3 bassi; `gstack/27` (lettore a parte della skill): 2 critici, 3 informativi | `gstack/26`: 1 alto, 4 medi, 2 bassi | non pulito. Il critico è dello stesso tipo di quello della prima lettura: **cambiato metodo**, tutti i processi di due istruzioni (`gen_twice.py`). Corretti in `60e0f115` |
 | 12, terza lettura | `gstack/28`: 2 critici, 2 alti, 1 medio, 2 bassi; `gstack/30` (lettore a parte): 3 critici, 3 alti, 1 basso | `gstack/29`: 2 alti, 4 medi, 5 bassi; circa 2.500 circuiti a caso suoi, 0 sbagliati in silenzio | non pulito: 3 critici diversi (2 nati con le correzioni della seconda lettura) e 5 alti diversi. Corretti; prova di `gen_twice.py` allargata, 9 generatori nuovi |
 | 12, quarta lettura | `gstack/31`: 2 alti, 3 medi, 2 bassi; `gstack/33` (lettore a parte): 2 critici, 3 alti, 2 medi | `gstack/32`: 1 critico, 2 alti, 3 medi, 1 basso; circa 2.000 circuiti suoi | non pulito: 3 critici diversi (nessuno nato con le ultime correzioni) e 5 alti diversi (2 nati lì in tutto o in parte). Corretti. **Cambiato metodo**: `gen_mix.py`; 15 generatori nuovi |
+| 12, quinta lettura | `gstack/34`: 1 alto, 2 medi, 2 bassi; `gstack/36` (lettore a parte): 2 alti, 4 medi, 2 bassi | `gstack/35`: 1 alto, 4 medi | non pulito: 0 critici, 2 alti diversi (uno, trovato da tutti e tre, nato con la correzione della quarta). Corretti. **Cambiato metodo** per l'avviso sui cicli: prima il traduttore indovinava quali cicli Verilator lascia, ora glielo chiede; 6 generatori nuovi |

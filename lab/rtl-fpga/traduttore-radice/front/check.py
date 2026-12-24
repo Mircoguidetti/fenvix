@@ -51,7 +51,7 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
     folder = tempfile.mkdtemp(prefix="front_"); results = []
     try:
         try:
-            tree.verilator(files, top, folder, defines); t = tree.load(folder)
+            tree.verilator(files, top, folder, defines); t = tree.load(folder, (files, top, defines))
             if clock is None: found, resets = netlist.clocks_of(t); tried = periods(found)
             else: tried = [clocks(clock)]
         except tree.Stop as e: return "stop", str(e)
@@ -134,7 +134,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     if not found and (PLAIN or ref.cleaned): found = outputs_only([], None); again = shared(found)   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
     if not found and WITHOUT: found = outputs_only(["-O0"], None); again = shared(found)
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
-    if undefined: note += f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)"
+    if undefined: note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk){note}"   # first: the lists of results keep only the beginning of a long text
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
     if ref.hidden: note += "; no states chosen at random, because there is a latch that cannot be read"
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
@@ -145,7 +145,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         if spoil: text = f"{mistake}|{text}"
         return "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", text
     if undefined and not warned: return "unwarned", f"0 differenze{note}"
-    moved, bits = ref.moved(); note += f", {moved * 100 // max(bits, 1)}% of the bits moved"
+    moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
     return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)
 
