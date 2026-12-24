@@ -78,7 +78,7 @@ def main(path, conv, alone_csv):
             for e in ENGINES:
                 launch.append((label, e, n, v.span(bench[0], L, max(0, u[0]), stops, travel, growth, e), v.span(max(0, bench[1]), L, max(0, u[1]), stops, travel, growth, e)))
         for e in ENGINES:                   # how heavy the UVM side can be: the largest U whose low number is still 4
-            lo, hi = 0.0, bench[0]
+            lo, hi = 0.0, 1000.0
             for _ in range(60):
                 x = (lo + hi) / 2
                 lo, hi = (x, hi) if v.span(bench[0], L, x, stops, travel, growth, e)[0] >= LAUNCH else (lo, x)

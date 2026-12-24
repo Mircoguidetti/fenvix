@@ -1,37 +1,37 @@
 same: 12  not same: 0  of 12
-agents 1 seed 1 fault 0 | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c;
-    today:   PASS | today_a1_s1_f0 | agents 1 | seed 1 | test finished at cycle 171033 | errors 0 fatal 0 | | walltime 39.888 s | exit 0
-    packets: PASS | packets_a1_s1_f0 | agents 1 | seed 1 | test finished at cycle 171033 | errors 0 fatal 0 | | PACKETS cycles 171034 stops 142 ring_reads 142 records 8456 bytes_up 481096 bytes_down 60944 uvm_ns 128926990 worst_stop_ns 1305203|walltime 37.046 s | exit 0
-agents 1 seed 2 fault 0 | SAME: 4 messages, 0 errors or warnings, 8485 operations, sha256 e10923d372b2235b;
-    today:   PASS | today_a1_s2_f0 | agents 1 | seed 2 | test finished at cycle 171644 | errors 0 fatal 0 | | walltime 39.970 s | exit 0
-    packets: PASS | packets_a1_s2_f0 | agents 1 | seed 2 | test finished at cycle 171644 | errors 0 fatal 0 | | PACKETS cycles 171645 stops 143 ring_reads 143 records 8485 bytes_up 482882 bytes_down 61146 uvm_ns 129723271 worst_stop_ns 1051670|walltime 37.204 s | exit 0
-agents 1 seed 3 fault 0 | SAME: 4 messages, 0 errors or warnings, 8512 operations, sha256 01f1f1d360170bfc;
-    today:   PASS | today_a1_s3_f0 | agents 1 | seed 3 | test finished at cycle 170686 | errors 0 fatal 0 | | walltime 40.076 s | exit 0
-    packets: PASS | packets_a1_s3_f0 | agents 1 | seed 3 | test finished at cycle 170686 | errors 0 fatal 0 | | PACKETS cycles 170687 stops 144 ring_reads 144 records 8512 bytes_up 484547 bytes_down 60960 uvm_ns 129572133 worst_stop_ns 996846|walltime 37.100 s | exit 0
 agents 2 seed 1 fault 0 | SAME: 4 messages, 0 errors or warnings, 8464 operations, sha256 39d68e094592fe2a;
-    today:   PASS | today_a2_s1_f0 | agents 2 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | walltime 40.721 s | exit 0
-    packets: PASS | packets_a2_s1_f0 | agents 2 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | PACKETS cycles 171057 stops 149 ring_reads 153 records 8464 bytes_up 481328 bytes_down 60960 uvm_ns 141638976 worst_stop_ns 1218275|walltime 36.894 s | exit 0
+    today:   PASS | today_a2_s1_f0 | agents 2 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | walltime 38.625 s | exit 0
+    packets: PASS | packets_a2_s1_f0 | agents 2 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | PACKETS cycles 171057 stops 149 ring_reads 153 records 8464 bytes_up 481328 bytes_down 60960 uvm_ns 128099762 worst_stop_ns 1101652|walltime 35.067 s | exit 0
+agents 1 seed 3 fault 0 | SAME: 4 messages, 0 errors or warnings, 8512 operations, sha256 01f1f1d360170bfc;
+    today:   PASS | today_a1_s3_f0 | agents 1 | seed 3 | test finished at cycle 170686 | errors 0 fatal 0 | | walltime 38.749 s | exit 0
+    packets: PASS | packets_a1_s3_f0 | agents 1 | seed 3 | test finished at cycle 170686 | errors 0 fatal 0 | | PACKETS cycles 170687 stops 144 ring_reads 144 records 8512 bytes_up 484547 bytes_down 60960 uvm_ns 112075109 worst_stop_ns 958463|walltime 35.052 s | exit 0
+agents 1 seed 1 fault 0 | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c;
+    today:   PASS | today_a1_s1_f0 | agents 1 | seed 1 | test finished at cycle 171033 | errors 0 fatal 0 | | walltime 38.555 s | exit 0
+    packets: PASS | packets_a1_s1_f0 | agents 1 | seed 1 | test finished at cycle 171033 | errors 0 fatal 0 | | PACKETS cycles 171034 stops 142 ring_reads 142 records 8456 bytes_up 481096 bytes_down 60944 uvm_ns 111561952 worst_stop_ns 980296|walltime 35.296 s | exit 0
+agents 1 seed 2 fault 0 | SAME: 4 messages, 0 errors or warnings, 8485 operations, sha256 e10923d372b2235b;
+    today:   PASS | today_a1_s2_f0 | agents 1 | seed 2 | test finished at cycle 171644 | errors 0 fatal 0 | | walltime 38.980 s | exit 0
+    packets: PASS | packets_a1_s2_f0 | agents 1 | seed 2 | test finished at cycle 171644 | errors 0 fatal 0 | | PACKETS cycles 171645 stops 143 ring_reads 143 records 8485 bytes_up 482882 bytes_down 61146 uvm_ns 116654894 worst_stop_ns 1051524|walltime 35.268 s | exit 0
 agents 2 seed 3 fault 0 | SAME: 4 messages, 0 errors or warnings, 8520 operations, sha256 c7e0334280f38014;
-    today:   PASS | today_a2_s3_f0 | agents 2 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | walltime 40.409 s | exit 0
-    packets: PASS | packets_a2_s3_f0 | agents 2 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | PACKETS cycles 170719 stops 150 ring_reads 154 records 8520 bytes_up 484779 bytes_down 60992 uvm_ns 146539189 worst_stop_ns 1533060|walltime 37.442 s | exit 0
+    today:   PASS | today_a2_s3_f0 | agents 2 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | walltime 39.272 s | exit 0
+    packets: PASS | packets_a2_s3_f0 | agents 2 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | PACKETS cycles 170719 stops 150 ring_reads 154 records 8520 bytes_up 484779 bytes_down 60992 uvm_ns 138056915 worst_stop_ns 1759760|walltime 35.289 s | exit 0
 agents 2 seed 2 fault 0 | SAME: 4 messages, 0 errors or warnings, 8493 operations, sha256 a6a5ad714f33fe50;
-    today:   PASS | today_a2_s2_f0 | agents 2 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | walltime 40.937 s | exit 0
-    packets: PASS | packets_a2_s2_f0 | agents 2 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | PACKETS cycles 171665 stops 150 ring_reads 154 records 8493 bytes_up 483114 bytes_down 61178 uvm_ns 143699144 worst_stop_ns 1161000|walltime 37.655 s | exit 0
+    today:   PASS | today_a2_s2_f0 | agents 2 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | walltime 39.632 s | exit 0
+    packets: PASS | packets_a2_s2_f0 | agents 2 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | PACKETS cycles 171665 stops 150 ring_reads 154 records 8493 bytes_up 483114 bytes_down 61178 uvm_ns 137460785 worst_stop_ns 1200557|walltime 35.402 s | exit 0
 agents 4 seed 1 fault 0 | SAME: 4 messages, 0 errors or warnings, 12124 operations, sha256 7ae3b7215b3311f4;
-    today:   PASS | today_a4_s1_f0 | agents 4 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | walltime 41.287 s | exit 0
-    packets: PASS | packets_a4_s1_f0 | agents 4 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | PACKETS cycles 171085 stops 152 ring_reads 743 records 12124 bytes_up 772016 bytes_down 60976 uvm_ns 192839327 worst_stop_ns 2519683|walltime 37.640 s | exit 0
+    today:   PASS | today_a4_s1_f0 | agents 4 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | walltime 39.511 s | exit 0
+    packets: PASS | packets_a4_s1_f0 | agents 4 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | PACKETS cycles 171085 stops 152 ring_reads 743 records 12124 bytes_up 772016 bytes_down 60976 uvm_ns 175202695 worst_stop_ns 1618981|walltime 35.595 s | exit 0
 agents 4 seed 2 fault 0 | SAME: 4 messages, 0 errors or warnings, 12152 operations, sha256 a454713aec5011e5;
-    today:   PASS | today_a4_s2_f0 | agents 4 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | walltime 41.470 s | exit 0
-    packets: PASS | packets_a4_s2_f0 | agents 4 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | PACKETS cycles 171693 stops 154 ring_reads 749 records 12152 bytes_up 773658 bytes_down 61178 uvm_ns 190327237 worst_stop_ns 4772250|walltime 37.621 s | exit 0
+    today:   PASS | today_a4_s2_f0 | agents 4 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | walltime 39.509 s | exit 0
+    packets: PASS | packets_a4_s2_f0 | agents 4 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | PACKETS cycles 171693 stops 154 ring_reads 749 records 12152 bytes_up 773658 bytes_down 61178 uvm_ns 172457600 worst_stop_ns 1432598|walltime 35.660 s | exit 0
 agents 4 seed 3 fault 0 | SAME: 4 messages, 0 errors or warnings, 12178 operations, sha256 08fc2cbcf861cd13;
-    today:   PASS | today_a4_s3_f0 | agents 4 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | walltime 41.386 s | exit 0
-    packets: PASS | packets_a4_s3_f0 | agents 4 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | PACKETS cycles 170747 stops 154 ring_reads 751 records 12178 bytes_up 775307 bytes_down 60992 uvm_ns 194451051 worst_stop_ns 3376286|walltime 37.200 s | exit 0
-agents 8 seed 3 fault 0 | SAME: 4 messages, 0 errors or warnings, 19475 operations, sha256 d25fab95e9c45f15;
-    today:   PASS | today_a8_s3_f0 | agents 8 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | walltime 42.446 s | exit 0
-    packets: PASS | packets_a8_s3_f0 | agents 8 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | PACKETS cycles 170747 stops 154 ring_reads 1891 records 19475 bytes_up 1354139 bytes_down 60992 uvm_ns 266502151 worst_stop_ns 2288481|walltime 36.287 s | exit 0
-agents 8 seed 1 fault 0 | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3;
-    today:   PASS | today_a8_s1_f0 | agents 8 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | walltime 42.885 s | exit 0
-    packets: PASS | packets_a8_s1_f0 | agents 8 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | PACKETS cycles 171085 stops 153 ring_reads 1881 records 19420 bytes_up 1350768 bytes_down 60976 uvm_ns 275539609 worst_stop_ns 4409579|walltime 37.393 s | exit 0
+    today:   PASS | today_a4_s3_f0 | agents 4 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | walltime 40.326 s | exit 0
+    packets: PASS | packets_a4_s3_f0 | agents 4 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | PACKETS cycles 170747 stops 154 ring_reads 751 records 12178 bytes_up 775307 bytes_down 60992 uvm_ns 175299889 worst_stop_ns 1608723|walltime 35.389 s | exit 0
 agents 8 seed 2 fault 0 | SAME: 4 messages, 0 errors or warnings, 19455 operations, sha256 0fa6e17a88cbdf06;
-    today:   PASS | today_a8_s2_f0 | agents 8 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | walltime 42.895 s | exit 0
-    packets: PASS | packets_a8_s2_f0 | agents 8 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | PACKETS cycles 171693 stops 154 ring_reads 1882 records 19455 bytes_up 1352842 bytes_down 61178 uvm_ns 272459129 worst_stop_ns 2382761|walltime 37.182 s | exit 0
+    today:   PASS | today_a8_s2_f0 | agents 8 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | walltime 41.241 s | exit 0
+    packets: PASS | packets_a8_s2_f0 | agents 8 | seed 2 | test finished at cycle 171664 | errors 0 fatal 0 | | PACKETS cycles 171693 stops 154 ring_reads 1882 records 19455 bytes_up 1352842 bytes_down 61178 uvm_ns 238787347 worst_stop_ns 2017921|walltime 35.079 s | exit 0
+agents 8 seed 1 fault 0 | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3;
+    today:   PASS | today_a8_s1_f0 | agents 8 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | walltime 41.187 s | exit 0
+    packets: PASS | packets_a8_s1_f0 | agents 8 | seed 1 | test finished at cycle 171056 | errors 0 fatal 0 | | PACKETS cycles 171085 stops 153 ring_reads 1881 records 19420 bytes_up 1350768 bytes_down 60976 uvm_ns 242758994 worst_stop_ns 2115429|walltime 35.466 s | exit 0
+agents 8 seed 3 fault 0 | SAME: 4 messages, 0 errors or warnings, 19475 operations, sha256 d25fab95e9c45f15;
+    today:   PASS | today_a8_s3_f0 | agents 8 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | walltime 40.492 s | exit 0
+    packets: PASS | packets_a8_s3_f0 | agents 8 | seed 3 | test finished at cycle 170718 | errors 0 fatal 0 | | PACKETS cycles 170747 stops 154 ring_reads 1891 records 19475 bytes_up 1354139 bytes_down 60992 uvm_ns 239879180 worst_stop_ns 2067969|walltime 35.474 s | exit 0

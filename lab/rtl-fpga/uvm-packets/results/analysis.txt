@@ -177,12 +177,12 @@ At least 4.0x (grouped reads):
   engine  5.5x 14 agents: 4.0x holds with UVM up to 5.68 us per cycle
   engine  5.5x 22 agents: 4.0x holds with UVM up to 5.57 us per cycle
   engine  7.8x  1 agents: 4.0x holds with UVM up to 14.72 us per cycle
-  engine  7.8x  4 agents: 4.0x holds with UVM up to 14.46 us per cycle
+  engine  7.8x  4 agents: 4.0x holds with UVM up to 14.64 us per cycle
   engine  7.8x  8 agents: 4.0x holds with UVM up to 14.66 us per cycle
   engine  7.8x 14 agents: 4.0x holds with UVM up to 14.60 us per cycle
   engine  7.8x 22 agents: 4.0x holds with UVM up to 14.53 us per cycle
-  engine 10.5x  1 agents: 4.0x holds with UVM up to 14.97 us per cycle
-  engine 10.5x  4 agents: 4.0x holds with UVM up to 14.46 us per cycle
-  engine 10.5x  8 agents: 4.0x holds with UVM up to 15.38 us per cycle
-  engine 10.5x 14 agents: 4.0x holds with UVM up to 17.07 us per cycle
-  engine 10.5x 22 agents: 4.0x holds with UVM up to 17.05 us per cycle
+  engine 10.5x  1 agents: 4.0x holds with UVM up to 18.87 us per cycle
+  engine 10.5x  4 agents: 4.0x holds with UVM up to 18.74 us per cycle
+  engine 10.5x  8 agents: 4.0x holds with UVM up to 18.94 us per cycle
+  engine 10.5x 14 agents: 4.0x holds with UVM up to 19.34 us per cycle
+  engine 10.5x 22 agents: 4.0x holds with UVM up to 19.29 us per cycle
