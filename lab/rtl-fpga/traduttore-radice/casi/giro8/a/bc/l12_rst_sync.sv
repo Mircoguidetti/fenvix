@@ -1,0 +1,1 @@
+module l12_rst_sync(input clk, input rst_n, input [3:0] d, output reg [3:0] q); reg r1, r2; always @(posedge clk or negedge rst_n) if (!rst_n) {r2, r1} <= 0; else {r2, r1} <= {r1, 1'b1}; always @(posedge clk or negedge r2) if (!r2) q <= 0; else q <= d; endmodule

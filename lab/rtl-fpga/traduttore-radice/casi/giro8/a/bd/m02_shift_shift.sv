@@ -1,0 +1,1 @@
+module m02_shift_shift(input clk, input [7:0] a, input signed [7:0] b, input [1:0] n, output reg [7:0] q, r, s, t, u); always @(posedge clk) begin q <= (a << 2'd3) << 2'd2; r <= (a >> 2'd3) << 2'd3; s <= (a << 2'd3) >> 2'd3; t <= (b >>> 2'd3) >>> 2'd3; u <= ((a >> n) >> 2'd3) | ((a << 3'd7) << 3'd7); end endmodule

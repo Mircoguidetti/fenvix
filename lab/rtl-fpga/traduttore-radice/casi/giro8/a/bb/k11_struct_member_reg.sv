@@ -1,0 +1,1 @@
+module k11_struct_member_reg(input clk, input [7:0] d, output reg [7:0] q); typedef struct packed { logic [3:0] h; logic [3:0] l; } s_t; s_t s = 8'h3C; always @(posedge clk) begin s.h <= d[3:0]; if (d[4]) s.l <= s.h; q <= s; end endmodule

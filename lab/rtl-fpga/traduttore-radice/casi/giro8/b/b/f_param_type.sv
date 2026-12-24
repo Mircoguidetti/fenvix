@@ -1,0 +1,2 @@
+module ch_f_param_type #(parameter type T = logic [3:0], parameter signed [7:0] K = 5)(input clk, input T x, output reg [15:0] y); always @(posedge clk) y <= x + K; endmodule
+module f_param_type(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [15:0] y, z; ch_f_param_type u(clk, d, y); ch_f_param_type #(logic signed [7:0], -9) v(clk, d, z); always @(posedge clk) begin q <= y; p <= z; end endmodule

@@ -1,0 +1,1 @@
+module o02_fn_case_static_begin(input clk, input [1:0] a, output reg [7:0] q); function [3:0] f; input [1:0] a; begin case (a) 2'd1: f = 1; 2'd2: f = 2; 2'd3: f = 3; default: f = 5; endcase end endfunction always @(posedge clk) q <= {f(a), f(~a)}; endmodule

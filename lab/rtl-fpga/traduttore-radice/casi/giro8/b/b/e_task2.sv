@@ -1,0 +1,1 @@
+module e_task2(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); task t(input [3:0] x); begin q <= x + 1; if (x[0]) p <= x; end endtask always @(posedge clk) begin t(c); if (a) t(d); end endmodule

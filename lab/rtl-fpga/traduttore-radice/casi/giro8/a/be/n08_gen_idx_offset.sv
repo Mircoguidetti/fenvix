@@ -1,0 +1,1 @@
+module n08_gen_idx_offset(input clk, input [31:0] v, input [2:0] k, output reg [3:0] q); genvar i; generate for (i = 0; i < 4; i = i + 1) begin : g reg r; always @(posedge clk) r <= v[i * 8 + k] ^ v[31 - i * k]; end endgenerate always @(posedge clk) q <= {g[0].r, g[1].r, g[2].r, g[3].r}; endmodule

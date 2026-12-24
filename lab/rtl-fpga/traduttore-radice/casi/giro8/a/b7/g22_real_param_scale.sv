@@ -1,0 +1,1 @@
+module g22_real_param_scale(input clk, input [7:0] a, output reg [15:0] q); localparam real F = 50.0e6; localparam integer D = F / 115200 + 0.5; localparam integer E = $rtoi(F / 9600.0); localparam int G = $ceil(F / 1000003); always @(posedge clk) q <= a + D + E + G; endmodule

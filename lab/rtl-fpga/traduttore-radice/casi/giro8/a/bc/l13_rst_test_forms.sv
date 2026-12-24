@@ -1,0 +1,1 @@
+module l13_rst_test_forms(input clk, input rst, input rst_n, input [3:0] d, output reg [3:0] q, r, s); always @(posedge clk or posedge rst) if (rst == 1'b1) q <= 1; else q <= d; always @(posedge clk or negedge rst_n) if (~rst_n) r <= 2; else r <= d; always @(posedge clk or posedge rst) if (rst != 0) s <= 2; else s <= d; endmodule

@@ -1,0 +1,1 @@
+module l10_rst_forms(input clk, input rst, input [3:0] d, output reg [3:0] q, r, s); wire a = rst ^ 1'b1; wire b = rst ? 1'b0 : 1'b1; wire c = rst == 0; always @(posedge clk or negedge a) if (!a) q <= 1; else q <= d; always @(posedge clk or negedge b) if (!b) r <= 2; else r <= d; always @(posedge clk or posedge c) if (c) s <= 3; else s <= d; endmodule

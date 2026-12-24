@@ -1,0 +1,1 @@
+module n12_case_fn(input clk, input [1:0] a, output reg [7:0] q); function [3:0] f(input [1:0] a); case (a) 1: f = 1; 2: f = 2; 3: f = 3; 1: f = 4; default: f = 5; endcase endfunction always @(posedge clk) q <= {f(a), f(~a)}; endmodule

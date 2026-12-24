@@ -1,0 +1,1 @@
+module b_gclk(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire gc = clk & a; always @(posedge gc) q <= d; always @(posedge clk) p <= e; endmodule

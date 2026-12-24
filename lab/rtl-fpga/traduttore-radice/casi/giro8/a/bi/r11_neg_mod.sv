@@ -1,0 +1,1 @@
+module r11_neg_mod(input clk, input signed [7:0] a, input [2:0] b, output reg signed [7:0] q, r, s, t); always @(posedge clk) begin q <= a % 3; r <= a / 4; s <= a % $signed({1'b0, b}); t <= a / $signed(b); end endmodule

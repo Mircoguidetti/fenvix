@@ -1,0 +1,1 @@
+module k17_case_enum_all(input clk, input rst, input a, output reg [1:0] q); typedef enum logic [1:0] {A, B, C, D} e; e s, n; always_comb begin case (s) A: n = a ? B : A; B: n = C; C: n = a ? D : A; D: n = A; endcase end always_ff @(posedge clk) if (rst) s <= A; else s <= n; assign q = s; endmodule

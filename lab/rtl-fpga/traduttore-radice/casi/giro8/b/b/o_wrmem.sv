@@ -1,0 +1,1 @@
+module o_wrmem(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [5:0] m [0:4]; always @(posedge clk) begin m[d[2:0]][e[2:0] +: 3] <= c; q <= m[c[2:0]]; p <= m[g[2:0]] == 0; end endmodule

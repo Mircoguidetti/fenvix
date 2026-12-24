@@ -1,0 +1,1 @@
+module f_barrel(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [15:0] x1 = c[0] ? {g[0], g[15:1]} : g; wire [15:0] x2 = c[1] ? {x1[1:0], x1[15:2]} : x1; always @(posedge clk) begin q <= x2; p <= {g, g} >> c; end endmodule

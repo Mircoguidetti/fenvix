@@ -30,8 +30,8 @@ def main(a):
     jobs = [(a[1], r[0], r[1]) for k, r in enumerate(rows) if k % parts == part]; count, start = collections.Counter(), time.time()
     with ThreadPoolExecutor(int(a[3]) if len(a) > 3 else os.cpu_count()) as pool:
         for name, top, outcome, text, seconds in pool.map(one, jobs):
-            count[outcome] += 1; print("CASE", name, top, "|", f"{outcome}: {text[:300]}", f"| {seconds}s", flush=True)
-    print("COUNT", dict(count), f"| {len(jobs)} circuits in {time.time() - start:.0f} s")
+            count[outcome] += 1; count["same, with values that Verilator does not define"] += outcome == "same" and "does not define" in text; print("CASE", name, top, "|", f"{outcome}: {text[:300]}", f"| {seconds}s", flush=True)
+    print("COUNT", {k: n for k, n in count.items() if n}, f"| {len(jobs)} circuits in {time.time() - start:.0f} s")
     return 1 if count["different"] or count["broken"] else 0
 
 

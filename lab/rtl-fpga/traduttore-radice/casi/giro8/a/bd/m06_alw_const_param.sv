@@ -1,0 +1,1 @@
+module m06_alw_const_param(input clk, input [3:0] a, output reg [3:0] q); reg k; reg [3:0] y; localparam P = 1; always @* begin if (P) y = 4'd9; else y = a; end always @* k = P == 1; always @(posedge clk) q <= y ^ a ^ k; endmodule

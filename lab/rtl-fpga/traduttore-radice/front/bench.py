@@ -2,6 +2,7 @@
 At every active tick all the outputs (before the clock edge) and all the registers and memories (after it) are compared, bit by bit; a value that differs is
 listed and then set to Verilator's, so that one error does not hide another. In half of the runs the registers start every tick from random values: the
 circuit is compared also in states that random inputs would never reach."""
+import array
 import ctypes
 import glob
 import hashlib
@@ -61,6 +62,7 @@ def runtime(cache):
     return include, os.path.join(folder, "header.h"), lib
 
 
+LARGE = 1024   # elements of a memory that is filled with random values only once
 FLAGS = ["-std=c++17", "-fcoroutines", "-O0", "-fPIC", "-fno-gnu-unique"]
 
 
@@ -117,11 +119,13 @@ class Layout:
 
     def get(self):
         data = memoryview(self.buffer).cast("B")
-        return [[int.from_bytes(data[4 * (at + i * n):4 * (at + (i + 1) * n)], "little") for i in range(words)] for at, n, words, _ in self.fields]
+        return [data[4 * at:4 * (at + n * words)].cast("IQ"[n - 1]).tolist() if n < 3 else [int.from_bytes(data[4 * (at + i * n):4 * (at + (i + 1) * n)], "little") for i in range(words)]
+                for at, n, words, _ in self.fields]
 
     def put(self, values):
         data = memoryview(self.buffer).cast("B")
         for (at, n, words, _), v in zip(self.fields, values):
+            if n < 3: data[4 * at:4 * (at + n * words)] = array.array("IQ"[n - 1], v).tobytes(); continue
             for i in range(words): data[4 * (at + i * n):4 * (at + (i + 1) * n)] = v[i].to_bytes(4 * n, "little")
 
 
@@ -131,7 +135,7 @@ class Reference:
         self.clocks = clocks; self.inputs = [(n, net.shape(v)) for v, n in net.inputs.items()]; self.outputs = [(n, net.shape(v)) for v, n in net.outputs.items()]
         where = {v: members.place(n, d.get("origName", "")) for v, (n, d) in tree.variables.items()}
         kept = {v for v, _ in net.state_ids} | set(net.memory_ids)
-        self.state = [v for v in kept if where[v] and not fnx.regs.get(net.state_ids.get((v, 0)), {}).get("interno")]; self.state.sort(key=lambda v: net.names[v])
+        self.state = [v for v in kept if where[v] and net.tree.variables[v][1].get("isSigPublic")]; self.state.sort(key=lambda v: net.names[v])
         self.missing = sorted(net.names[v] for v in kept if v not in self.state)
         self.ins, self.outs, self.layout = Layout([s for _, s in self.inputs]), Layout([s for _, s in self.outputs]), Layout([net.shape(v) for v in self.state])
         ports = {n: where[v] for v, n in [*net.inputs.items(), *net.outputs.items()]}
@@ -139,11 +143,20 @@ class Reference:
         text = LIBRARY % {"files": "\n".join(f'#include "{os.path.basename(f)}"' for f in sorted(glob.glob(os.path.join(folder, "*.cpp"))) if not f.endswith("bench.cpp")),
                           "inputs": " ".join(f"in(p, {ports[n]});" for n, _ in self.inputs), "outputs": " ".join(f"out(p, {ports[n]});" for n, _ in self.outputs),
                           "state": " ".join(f"out(p, {where[v]});" for v in self.state), "set": " ".join(f"in(p, {where[v]});" for v in self.state)}
+        self.registers = {(v, k): net.shape(v).width for v, k in net.live if v in self.state}
         with open(os.path.join(folder, "bench.cpp"), "w") as h: h.write(text)
         include, header, lib = runtime(cache); path = os.path.join(folder, "bench.so")
         run(["g++", *FLAGS, "-include", header, "-shared", f"-I{folder}", *include, os.path.join(folder, "bench.cpp"), lib, f"-Wl,-rpath,{os.path.dirname(lib)}", "-o", path])
         self.lib = ctypes.CDLL(path, mode=ctypes.RTLD_LOCAL); self.lib.make.restype = ctypes.c_void_p
         for f in ("eval", "settle", "inputs", "outputs", "state", "set_state"): getattr(self.lib, f).argtypes = [ctypes.c_void_p] + ([ctypes.c_void_p] if f not in ("eval", "settle") else [])
+
+        self.ones, self.zeros, self.widths = {}, {}, {**{n: s.width for n, s in self.outputs}, **self.registers}
+
+    def note(self, n, v): self.ones[n] = self.ones.get(n, 0) | v; self.zeros[n] = self.zeros.get(n, 0) | ~v
+
+    def moved(self):
+        """how many bits of outputs and registers have been both 0 and 1 while they were compared, on how many (memories are not counted)"""
+        return sum((self.ones[n] & self.zeros[n] & (1 << self.widths[n]) - 1).bit_count() for n in self.ones), sum(self.widths[n] for n in self.ones)
 
     def start(self):
         self.model = self.lib.make(); self.now = {n: 0 for n, _ in self.inputs}; self.send()
@@ -153,9 +166,13 @@ class Reference:
 
     def read_outputs(self): self.lib.outputs(self.model, self.outs.buffer); return {n: v[0] for (n, _), v in zip(self.outputs, self.outs.get())}
 
-    def read_state(self): self.lib.state(self.model, self.layout.buffer); return self.layout.get()
+    def read_state(self):
+        """{variable: [value of every element]}"""
+        self.lib.state(self.model, self.layout.buffer); return dict(zip(self.state, self.layout.get()))
 
-    def write_state(self, values): self.layout.put(values); self.lib.set_state(self.model, self.layout.buffer); self.lib.settle(self.model)
+    def write_state(self, values):
+        """puts values in the registers, then lets the circuit follow them: the wires, and what starts because a clock or a reset made inside has changed"""
+        self.layout.put([values[v] for v in self.state]); self.lib.set_state(self.model, self.layout.buffer); self.lib.settle(self.model); self.lib.eval(self.model)
 
 
 def level(period, phase, t): return int(t >= phase and (t - phase) // (period // 2) % 2 == 0)
@@ -203,21 +220,48 @@ class Side:
     """one translation while it runs"""
 
     def __init__(self, ref, net, fnx, lowered):
-        self.ref, self.net, self.fnx = ref, net, fnx
+        self.ref, self.net, self.fnx, self.seen = ref, net, fnx, {}
         self.v2 = Version2(fnx, lowered) if fnx.regs or fnx.mems else None
 
     def outputs(self, inputs):
         if self.v2: self.v2.i.imposta(inputs); return self.v2.i.valuta()
         return combinational(self.fnx, {**{n: 0 for n in self.ref.clocks}, **inputs})
 
-    def value(self, v, j):
-        """register or element of memory; None if this translation does not have it"""
-        if v in self.net.memory_ids: return self.v2.inner.M[self.v2.mems[self.net.memory_ids[v]]][j]
-        i = self.net.state_ids.get((v, j)); return None if i is None else self.v2.inner.R[self.v2.regs[i]]
+    def settle(self):
+        """what the registers are worth at the end of a tick, for those that clocks and resets made inside the circuit are still about to change"""
+        if self.net.views or self.net.late_writes: self.seen = self.v2.i.valuta()
 
-    def put(self, v, j, x):
-        if v in self.net.memory_ids: self.v2.inner.M[self.v2.mems[self.net.memory_ids[v]]][j] = x
-        elif (v, j) in self.net.state_ids: self.v2.inner.R[self.v2.regs[self.net.state_ids[v, j]]] = x
+    def value(self, v, k):
+        """register or element of memory; None if this translation does not have it"""
+        if v in self.net.memory_ids: return self.values(v, self.net.shape(v).words())[k]
+        if (v, k) in self.net.views: return self.seen[self.net.views[v, k]]
+        i = self.net.state_ids.get((v, k))
+        if i is None: return None if (v, k) in self.net.live or v not in self.net.registers else self.net.initial_value(v, k)   # an element that no process writes is a constant
+        return self.v2.inner.R[self.v2.regs[i]]
+
+    def values(self, v, n):
+        """all the n elements of a variable; for a memory, also the writes that a clock made inside is still about to do"""
+        if v not in self.net.memory_ids: return [self.value(v, k) for k in range(n)]
+        out = self.v2.inner.M[self.v2.mems[self.net.memory_ids[v]]]; late = [[self.seen[x] for x in w] for w in self.net.late_writes.get(v, ())]
+        if any(on for on, _, _ in late):
+            out = list(out)
+            for on, a, x in late:
+                if on and a < n: out[a] = x
+        return out
+
+    def everything(self, state):
+        """function (variable, element): the state of Verilator, or ours for what cannot be read there"""
+        return lambda v, k: state[v][k] if v in state else self.value(v, k)
+
+    def align(self, state):
+        """gives the state of Verilator, {variable: [value of every element]}, to every register, also to those that the translation has added"""
+        net, R = self.net, self.v2.inner.R; leaf = net.reader(self.everything(state), self.ref.now, self.v2.i.tick_reale())
+        for v, words in state.items():
+            if v in net.memory_ids: self.v2.inner.M[self.v2.mems[net.memory_ids[v]]][:] = words
+        for (v, k), i in net.state_ids.items():
+            if v in state: R[self.v2.regs[i]] = state[v][k]
+        for i, r in net.added_ids.items(): R[self.v2.regs[r]] = leaf(i)
+        self.v2.i.imposta({}); self.settle()
 
 
 def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, other=None):
@@ -226,7 +270,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, other=No
     """
     r = random.Random(seed); out = []; ref.start()
     data = [(n, s.width) for n, s in ref.inputs if n not in fnx.clocks and n not in ref.clocks]
-    ours = Side(ref, net, fnx, lowered); second = Side(ref, *other, lowered) if other else None
+    ours = Side(ref, net, fnx, lowered); second = Side(ref, *other, lowered) if other else None; sides = [x for x in (ours, second) if x]
 
     def given(k):
         d = {}
@@ -235,39 +279,46 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, other=No
 
     def outputs(k, x):
         a, b, theirs = ours.outputs(x), second.outputs(x) if second else None, ref.read_outputs()
-        for n, v in a.items():
-            if v != theirs[n]: out.append((k, "output" if not b or b[n] == v else "undefined", n, v, theirs[n]))
-    if not fnx.regs and not fnx.mems:
+        for n, v in theirs.items():
+            ref.note(n, v)
+            if v != a[n]: out.append((k, "output" if not b or b[n] == a[n] else "undefined", n, a[n], v))
+    if not ours.v2:
         for k in range(ticks): x = given(k); ref.send(**x); outputs(k, x)
         return out
-    used = {x for x, _ in fnx.dom_reg.values()} | {x for l in fnx.dom_memw.values() for x, _ in l}; last = -1; i = ours.v2.i
 
     def check(k):
-        """compares the state, then gives Verilator's to the translations"""
-        for v, words in zip(ref.state, ref.read_state()):
+        """compares the state; after a difference the translations go on from Verilator's"""
+        for side in sides: side.settle()
+        theirs, wrong = ref.read_state(), False
+        for v, words in theirs.items():
+            if v in net.registers and v not in net.memory_ids and k >= 0:
+                for j, x in enumerate(words):
+                    if (v, j) in net.live: ref.note((v, j), x)
+            mine = [side.values(v, len(words)) for side in sides]
+            if all(m == words for m in mine): continue
             for j, x in enumerate(words):
-                mine = ours.value(v, j); b = second.value(v, j) if second else None
-                if mine != x and (k >= 0 or v not in net.unset):   # before the first tick some variables have no value yet
-                    name = f"{net.names[v]}[{j}]" if len(words) > 1 else net.names[v]
-                    out.append((k, "undefined" if b not in (None, mine) else "memory" if v in net.memory_ids else "register", name, mine, x))
-                if mine != x: ours.put(v, j, x)
-                if b not in (None, x): second.put(v, j, x)
+                a, b = mine[0][j], mine[-1][j]; wrong = wrong or a not in (None, x) or b not in (None, x)
+                if a not in (None, x) and (k >= 0 or v not in net.unset):   # before the first tick some variables have no value yet
+                    name = net.names[v] + (f"[{j}]" if net.shape(v).dims else "")
+                    out.append((k, "undefined" if b not in (None, a) else "memory" if v in net.memory_ids else "register", name, a, x))
+        if wrong:
+            for side in sides: side.align(theirs)
     check(-1)
-    if not used & {n + e for n in ref.clocks for e in ("", "~")}: return out
+    used = {x for x, _ in fnx.dom_reg.values()} | {x for l in fnx.dom_memw.values() for x, _ in l}; last = -1; i = ours.v2.i
     for k in range(ticks):
         t = i.tick_reale()
+        if scatter and k:   # the circuit goes on from a state chosen at random, with the clocks still where the last tick has left them
+            old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}
+            for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
+                if v in net.memories and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
+                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memories and (v, j) not in net.live or r.random() < 0.2 else random_value(r, w) for j in range(words)]
+            ref.write_state(new); new = ref.read_state()
+            for side in sides: side.align(new)
         for u in range(last + 1, t):
             if edges(ref.clocks, u) & used: out.append((k, "clock", f"tick {u}", 0, 1)); return out
             ref.send(**{n: level(p, f, u) for n, (p, f) in ref.clocks.items()})
-        if scatter and k:
-            s = []
-            for v, (_, _, words, w), old in zip(ref.state, ref.layout.fields, ref.read_state()):   # a register held by its asynchronous reset has only one value
-                held = lambda j: (v, j) in net.asynchronous and ref.now[net.asynchronous[v, j][0]] == net.asynchronous[v, j][1]   # noqa: E731, B023
-                s.append(old if r.random() < 0.2 else [x if held(j) else random_value(r, w) for j, x in enumerate(old)])
-            ref.write_state(s); mark = len(out); check(k); del out[mark:]
         x = given(k); ref.send(**x); outputs(k, x)
-        i.fronte()
-        if second: second.v2.i.fronte()
+        for side in sides: side.v2.i.fronte()
         ref.send(**{n: level(p, f, t) for n, (p, f) in ref.clocks.items()}); last = t
         check(k)
     return out

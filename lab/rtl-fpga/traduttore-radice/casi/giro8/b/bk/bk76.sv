@@ -1,0 +1,19 @@
+module bk76(input clk, input rst_n, input a, b, input [3:0] c, input [7:0] d, input signed [7:0] e, input signed [12:0] f, input [15:0] g, input [31:0] h, input signed [2:0] s3, input [39:0] k, output reg [7:0] q0_0, output reg [12:0] q0_1, output reg [0:0] c0, output reg [0:0] q1_0, output reg [32:0] q1_1, output reg [32:0] q2_0, output reg [7:0] q2_1, output reg [32:0] q3_0, output reg [12:0] q3_1);
+  localparam [4:0] PU = 21; localparam signed [3:0] PS = -3; localparam PI = -7; localparam PN = 8'd200; typedef logic signed [4:0] t5;
+  logic [47:0] x0_0;
+  shortint x0_1 = 1;
+  always @(posedge clk) begin x0_1 += a ===  int'(d); q0_1 <= x0_1; q0_0 <= | $signed(a <<<  2); x0_0 =  g <<  1 <<<  8; end
+  logic [0:0] w0; reg signed [2:0] wt0; always_comb begin wt0 = f[6] ^~  g; w0 = c[3:3] ? s3 >  k ~^  h :  c; w0 =  b <<  6 <=  a |  {w0, b} ==  s3; begin if (c ^~  ((g[c +: 3] ? e[7:7] :  s3) &&  k)) begin w0 =  ^ e; w0 =  & (~| s3); end end end
+  always @(posedge clk) c0 <= w0;
+  reg signed [6:0] x1_0;
+  reg signed [47:0] x1_1 = 1;
+  logic [2:0] x1_2 = 1;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin x1_0 = 0; x1_1 = 1; x1_2 = 1; q1_0 <= 0; q1_1 <= 1; end else begin x1_2 *= ~& (c &&  d[3]); q1_1 <= x1_2; begin if (g ||  x1_1) begin x1_1[14] =  (c ? b :  | x1_1[30]) >=  (s3 ^  h); x1_1[30:3] >>= (w0 ^  w0) !=  b; end else begin x1_0 =  s3; begin if (x1_2[0:0] *  (h[25:22] >>>  x1_1) ? w0 <=  s3 /  5'd9 :  {10'(x1_0[4:2]), PS, x1_2}) begin begin x1_0 >>= $unsigned(s3) -  (wt0 ? f :  x1_0) ? x1_0 <<  c :  ! a; end x1_1[24] =  g[10:7] /  8; end end end end x1_1[32:17] =  {PS, 9'(k)}; x1_0 =  {x1_2, h[20], s3[2:1]} ==  f; q1_0 <= (g[6] &  b) >>  0 >=  (~^ '1 ? f :  w0 ? 9'd338 :  16'shdafb); end
+  reg signed [32:0] x2_0 = 0;
+  reg signed [7:0] x2_1 = 1;
+  function [7:0] fv2(input [7:0] z); fv2 = z + x2_0; endfunction
+  always @(negedge clk) begin begin begin if ((e |  s3[1:0]) <  & a >=  b >>  f *  a) begin x2_1 =  (32'b10011001010000101111100110001111 >  g[c] ? b :  wt0 <  h) ? $signed(x2_0) :  f ? t5'(e[7:7]) :  b /  2; end else begin x2_1[2:0] =  byte'(w0) ===  (g[1] &&  x2_0 ? {1'(32'd4007842134), f} :  x2_0 &&  h); begin if ($signed(c) >>>  5) begin x2_1[5:5] =  $signed(2'd1); x2_1 =  ~& g[13:9]; end else begin x2_1[2:2] >>>= k <<  5 ===  s3[0] -  $signed(w0); x2_0 |= PU; end end end end x2_1[5:0] ^= k[30:24] /  5'd9 >=  g ==  b; end q2_0 <= {g, e, 10'(b)} >  b; x2_1 <<= k &&  - $signed(a); begin if (w0) begin x2_1[5:2] &= 9'(wt0) >  f >=  + d[6:3] %  3; end end q2_1 <= fv2(w0 <<<  (w0 !=  a ^~  g[15:14] <  d[2])); x2_0 += x2_1[6] <<  6; casez (c[1:0]) 2'b??: begin case ({a, b}) 2'd1: begin x2_1 =  x2_1; end -1: begin begin if (x2_0) begin x2_1[5:3] =  (f ? w0 :  | c) >=  f *  x2_1 *  ~ 32'b10111100000011100100011011011111; end end begin if (~ e %  5 -  g[c]) begin x2_0 =  int'(w0); end else begin x2_0 =  {4{PS}}; x2_0[19:16] =  (h ~^  17 ? wt0 :  wt0 <=  b) ^  {PS, x2_0[21:6], x2_0[a +: 1]}; end end end default: begin x2_1 =  g +  s3 ^~  wt0[0:0]; casez (c) 4'b00??: begin x2_0 =  (d[3] ==  x2_0) >=  (4'd8 ? wt0 :  x2_0[s3 +: 3]) *  k[d[2:0] +: 1]; end 4'd9: begin x2_0[23:3] =  ~^ f[d[2:0] +: 3]; x2_0 =  $unsigned(w0); end default: begin x2_0[6] <<= k[26:14] %  5; x2_0 =  (wt0 |  a) >  g[12]; end endcase end endcase end 2'b1?: begin x2_1[2:0] =  b >  h; x2_0 =  f; end 3'd1, 2: begin begin x2_0[9] =  (wt0[2:1] !=  g[14:12] >>  x2_1) >  a; x2_1 =  10 +  (wt0[0:0] <<<  2 |  a); end end endcase end
+  reg [69:0] x3_0;
+  reg signed [30:0] x3_1;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin x3_0 = 0; x3_1 = 1; q3_0 <= 0; q3_1 <= 1; end else begin x3_1 =  $signed(b) &&  (x3_1 ^  x3_0) <  {x3_1[30:30]}; q3_0 <= d; begin casez (d[7:5]) 3'd3: begin x3_1[5:5] =  w0 ||  b >>>  4; end default: begin x3_1 &= $signed(c ^~  8) +  18; end endcase end q3_1 <= x3_1; x3_0 ^= $signed(e); x3_1 &= $signed(b >  g); end
+endmodule

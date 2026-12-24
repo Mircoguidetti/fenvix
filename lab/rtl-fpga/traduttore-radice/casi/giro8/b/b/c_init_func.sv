@@ -1,0 +1,1 @@
+module c_init_func(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); function [3:0] f(input [3:0] x); f = x * 3; endfunction reg [3:0] x = f(3); always @(posedge clk) begin if (b) x <= c; q <= x; p <= x; end endmodule

@@ -1,0 +1,1 @@
+module g12_idx_struct(input clk, input [2:0] i, input [15:0] v, output reg [3:0] q); typedef struct packed { logic [7:0] a; logic [7:0] b; } s_t; s_t s; assign s = v; always @(posedge clk) q <= {s.a[i], s.b[7 - i], s[i +: 2]}; endmodule

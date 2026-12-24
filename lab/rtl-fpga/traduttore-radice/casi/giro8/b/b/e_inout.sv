@@ -1,0 +1,2 @@
+module ch_e_inout(inout [7:0] o, input [7:0] i, input en, output [7:0] r); assign o = en ? i : 8'bz; assign r = o; endmodule
+module e_inout(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [7:0] x, y; ch_e_inout u(x, d, a, y); assign x = a ? 8'bz : e; always @(posedge clk) begin q <= y; p <= x; end endmodule

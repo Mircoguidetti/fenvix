@@ -1,0 +1,1 @@
+module p10_mem_word_dyn_init(input clk, input e, input [7:0] a, input [1:0] i, output logic [7:0] q); logic [3:0][7:0] r = 32'h11223344; always_ff @(posedge clk) begin if (e) r[i] <= a; q <= r[a[1:0]]; end endmodule

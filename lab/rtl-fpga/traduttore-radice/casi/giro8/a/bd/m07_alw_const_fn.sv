@@ -1,0 +1,1 @@
+module m07_alw_const_fn(input clk, input [3:0] a, output reg [3:0] q); reg [3:0] y; function [3:0] f(input [3:0] x); f = x + 1; endfunction always @* y = f(4'd3); always @(posedge clk) q <= y ^ a; endmodule

@@ -1,0 +1,1 @@
+module c_reset_some(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [7:0] x, y; always @(posedge clk or posedge rst) if (rst) x <= 5; else begin x <= d; y <= x; end always @(posedge clk) begin q <= x; p <= y; end endmodule

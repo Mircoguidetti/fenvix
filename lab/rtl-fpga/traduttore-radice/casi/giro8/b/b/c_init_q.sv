@@ -1,0 +1,2 @@
+module ch_c_init_q(input clk, input en, output reg [3:0] y = 4'd9, output [3:0] z); reg [3:0] t = 4'hc; assign z = t; always @(posedge clk) if (en) begin y <= t; t <= y; end endmodule
+module c_init_q(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [3:0] y, z; ch_c_init_q u(clk, a, y, z); always @(posedge clk) begin q <= y; p <= z; end endmodule

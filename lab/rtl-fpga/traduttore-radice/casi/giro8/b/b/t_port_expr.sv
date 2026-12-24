@@ -1,0 +1,2 @@
+module ch_t_port_expr(input signed [15:0] x, input [3:0] y, output [15:0] z); assign z = x >>> y; endmodule
+module t_port_expr(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [15:0] z, z2; ch_t_port_expr u(e, c, z); ch_t_port_expr u2(-1, {a, b}, z2); always @(posedge clk) begin q <= z; p <= z2; end endmodule

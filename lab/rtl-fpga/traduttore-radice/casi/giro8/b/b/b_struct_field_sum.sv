@@ -1,0 +1,1 @@
+module b_struct_field_sum(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); typedef struct packed {logic signed [3:0] x; logic [3:0] y;} s_t; s_t s; assign s = d; always_ff @(posedge clk) begin q <= s.x + e; p <= s.y + s.x; end endmodule

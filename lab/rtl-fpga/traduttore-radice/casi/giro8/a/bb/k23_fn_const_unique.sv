@@ -1,0 +1,1 @@
+module k23_fn_const_unique(input clk, input [3:0] a, output reg [3:0] q); function automatic [3:0] f(input [2:0] s); f = 0; unique if (s[0]) f = 1; else if (s[1]) f = 2; else f = 9; endfunction always @(posedge clk) q <= f(3'd3) + a; endmodule

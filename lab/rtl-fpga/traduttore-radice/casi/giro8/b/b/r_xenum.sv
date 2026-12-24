@@ -1,0 +1,1 @@
+module r_xenum(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); typedef enum logic [1:0] {A = 2'b00, B = 2'bx1} t; t s; always @(posedge clk) begin s <= a ? A : B; q <= s; p <= s == B; end endmodule

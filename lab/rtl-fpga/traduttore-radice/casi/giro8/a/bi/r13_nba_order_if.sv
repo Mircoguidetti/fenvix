@@ -1,0 +1,1 @@
+module r13_nba_order_if(input clk, input [7:0] a, output reg [7:0] q); always @(posedge clk) begin if (a[0]) q[3:0] <= a[7:4]; q[7:2] <= a[5:0]; if (a[1]) q <= {q[0], q[7:1]}; if (a[2]) q[a[5:3]] <= 1'b0; end endmodule

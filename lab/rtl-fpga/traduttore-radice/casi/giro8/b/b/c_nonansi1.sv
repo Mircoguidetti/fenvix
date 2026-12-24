@@ -1,0 +1,2 @@
+module ch_c_nonansi1(clk, x, y); input clk; input [7:0] x; wire signed [7:0] x; output [15:0] y; reg signed [15:0] y; always @(posedge clk) y <= x >>> 1; endmodule
+module c_nonansi1(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [15:0] y; ch_c_nonansi1 u(clk, d, y); always @(posedge clk) begin q <= y; p <= e; end endmodule

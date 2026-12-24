@@ -31,8 +31,9 @@ def clocks(text):
     return out
 
 
-def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS):
-    """(outcome, details); without `clock` the clocks and the resets are looked for in the circuit"""
+def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS, spoil=None):
+    """(outcome, details); without `clock` the clocks and the resets are looked for in the circuit. spoil: function that puts a mistake in the translation and says
+    which one (mutants.py)"""
     folder = tempfile.mkdtemp(prefix="front_")
     try:
         try:
@@ -42,21 +43,24 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
                 given = {n: (6, 1) if k else (2, 0) for k, n in enumerate(sorted(found))}
             else: given = clocks(clock)
             fate = lambda: tree.divisions(files, top, defines)   # noqa: E731
-            fnx, net = netlist.translate(t, given, fate)
+            fnx, net = netlist.translate(t, given, fate, watch=True)
         except tree.Stop as e: return "stop", str(e)
+        mistake = spoil(fnx) if spoil else ""
         ref = bench.Reference(folder, net, fnx, {n: x for n, x in given.items() if n in net.inputs.values()}, CACHE)
 
         def compare(other=None):
             return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, net, fnx, seed, ticks, resets, scatter, lowered, other)]
         found, undefined = compare(), 0
+        if spoil: return "different" if found else "same", f"{mistake}|{found[:1]}"
         if found:   # is our value wrong, or does the C++ of Verilator have no value of its own there?
-            fnx2, net2 = netlist.translate(t, given, fate, other=True); found = compare((net2, fnx2))
+            fnx2, net2 = netlist.translate(t, given, fate, other=True, watch=True); found = compare((net2, fnx2))
             undefined = sum(x[1] == "undefined" for x in found); found = [x for x in found if x[1] != "undefined"]
-        note = f"; {undefined} values that the C++ of Verilator leaves undefined" if undefined else ""
+        note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.other)" if undefined else ""
         if found:
             lines = {}
             for k, kind, n, ours, theirs in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
             return "different", " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
+        moved, bits = ref.moved(); note += f", {moved * 100 // max(bits, 1)}% of the bits moved"
         missing = [n for n in ref.missing if not n.split(".")[-1].startswith("__V")]
         return "same", f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})" + (f" NOT COMPARED: {', '.join(missing[:3])}" if missing else "")
     except tree.NoReference as e: return "no reference", str(e)
@@ -79,8 +83,8 @@ def apart(limit, *args, **named):
         if not parts[-1]: break
     os.close(read); late = not parts or parts[-1] != b""
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
-    os.waitpid(child, 0); text = b"".join(parts)
-    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("broken", "the process of the circuit has died")
+    status = os.waitpid(child, 0)[1]; text = b"".join(parts)
+    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
     return outcome, details.replace("\n", " "), round(time.time() - start, 1)
 
 

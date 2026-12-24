@@ -1,0 +1,1 @@
+module g24_wide_case(input clk, input [39:0] a, input [2:0] s, output reg [7:0] q); wire [39:0] t = s[0] ? 40'hFF_0000_0001 : s[1] ? 40'h1 : a; always @(posedge clk) case (t) 40'hFF00000001: q <= 1; 1: q <= 2; 40'hFFFFFFFFFF: q <= 3; default: q <= t[7:0]; endcase endmodule

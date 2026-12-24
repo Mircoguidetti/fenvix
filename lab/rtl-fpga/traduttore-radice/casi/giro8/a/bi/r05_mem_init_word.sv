@@ -1,0 +1,1 @@
+module r05_mem_init_word(input clk, input we, input [1:0] i, input [7:0] d, output reg [7:0] q); reg [7:0] m [0:3]; initial m[1] = 8'h55; always @(posedge clk) begin if (we) m[i] <= d; q <= m[d[1:0]]; end endmodule

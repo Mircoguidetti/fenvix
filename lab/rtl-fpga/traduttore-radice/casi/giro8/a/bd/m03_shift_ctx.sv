@@ -1,0 +1,1 @@
+module m03_shift_ctx(input clk, input [7:0] a, input signed [7:0] b, output reg [15:0] q, r, s); always @(posedge clk) begin q <= (a << 4) >> 4; r <= {a << 4} >> 2; s <= (b <<< 4) >>> 4; end endmodule

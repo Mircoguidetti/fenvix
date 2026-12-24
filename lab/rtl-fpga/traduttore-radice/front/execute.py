@@ -9,6 +9,8 @@ COMPARE = {"EQ": "eq", "NEQ": "ne", "EQCASE": "eq", "NEQCASE": "ne", "GT": "ugt"
 SHIFT = {"SHIFTL": "shl", "SHIFTR": "shru", "SHIFTRS": "shrs", "SHIFTLOVR": "shl", "SHIFTROVR": "shru", "SHIFTRSOVR": "shrs"}
 SILENT = {"COMMENT", "DISPLAY", "FINISH", "STOP", "FFLUSH", "DUMPCTL", "FCLOSE", "COVERINC", "COVERTOGGLE", "SYSIGNORE", "STMTPRAGMA", "PRAGMA", "TYPEDEF", "VAR", "PRINTTIMESCALE", "TIMEFORMAT", "MONITOROFF", "STACKTRACET"}   # they never write a variable
 MAX_STEPS = 400_000
+MAX_DEPTH = 100     # functions inside functions
+MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
 
 class Write:
@@ -33,33 +35,51 @@ class State:
 class Runner:
     def __init__(self, tree, graph, divisions, other=False):
         """other: the operations that have no value of their own in the C++ of Verilator give a different one, so that the bench can tell which results depend on them.
-        They are: bits past the end of a vector of more than 64 bits (whatever is there in memory; 0 here), and a value of 32 bits shifted left by 32 or more
-        for a wider result (undefined in C++; 0 comes in here)"""
+        They are: bits past the end of a vector of more than 64 bits (whatever is there in memory; 0 here), a value of 32 bits shifted left by 32 or more
+        for a wider result (undefined in C++; 0 comes in here), and `~(a != b) >> n` on 32 bits, where Verilator 5.054 is wrong: in its C++ ~(a != b) is an `int`,
+        and when it is negative ones come in from the left (the standard wants zeros, as here)"""
         self.other = other
         self.tree, self.g, self.exits, self.steps, self.divisions = tree, graph, {}, 0, divisions   # divisions: node -> places in the source
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.kinds = {}       # variable -> set of "=" and "<="
         self.reads = set()    # variables that were read before being written here
+        self.partial = set()  # arrays with an element read and written again to change only some bits
+        self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
         self.conditional = 0
+        self.frames, self.calls = [], 0   # functions that Verilator has not put inside their caller: {address of a local variable: its name here}
 
     # ---------- variables
     def shape(self, var):
+        if isinstance(var, Local): return self.tree.shape(var.dtype) or self.not_bits(var.name)
         s = self.tree.shape(self.tree.variables[var][1]["dtypep"])
-        if s is None: raise Stop(f"variable {self.tree.variables[var][0]}: its type is not made of bits (real, string, class, queue, unpacked struct)")
-        return s
+        return s or self.not_bits(self.tree.variables[var][0])
+
+    @staticmethod
+    def not_bits(name): raise Stop(f"variable {name}: its type is not made of bits (real, string, class, queue, unpacked struct)")
+
+    def variable(self, n):
+        """the variable of a VARREF: one of the circuit, or a local one of the function that is running"""
+        if self.frames and n.get("varp") in self.frames[-1]: return self.frames[-1][n["varp"]]
+        if n.get("varScopep") in self.tree.variables: return n["varScopep"]
+        raise Stop(f"{place(n)}: {n['name']} is not a variable of the circuit")
 
     def ref(self, var, low, w): return self.g.make("ref", w, (), (var, low))
+
+    def before(self, var, later):
+        """what the bits that an assignment does not touch are worth: for `<=` it is "keep", because another process may write them at the same edge"""
+        return self.g.make("keep" if later else "ref", self.shape(var).width, (), (var, 0))
 
     def value(self, state, var):
         """a plain vector as this process sees it now"""
         v = state.now.get(var)
+        if v is None and isinstance(var, Local): raise Stop(f"{var.name}: read before anything has written it")
         return v if v is not None else self.ref(var, 0, self.shape(var).width)
 
     def element(self, state, var, address):
         """an element of an array as this process sees it now"""
         s, g = self.shape(var), self.g
         v = g.value(address)
-        out = self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
+        out = g.const(0, s.width) if isinstance(var, Local) else self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
         return after(g, out, address, state.array_now.get(var, ()))
 
     # ---------- expressions
@@ -71,7 +91,7 @@ class Runner:
     def expr(self, n, st):
         t, g = n["type"], self.g
         if t == "CONST":
-            v = number(n)
+            v = {"'0": 0, "'1": -1}.get(n["name"], number(n))
             if v is None: raise Stop(f"{place(n)}: constant {n.get('name')} is not a number of two values")
             return g.const(v, self.width(n))
         if t == "VARREF": return self.read(n, st)
@@ -93,7 +113,7 @@ class Runner:
                 if self.other and bits <= 32 < w: b = g.op("and", g.width(b), [b, g.const(31, g.width(b))])
                 if g.width(a) < w: a = g.extend(a, w)
             self.check(n, w, a)
-            return g.op(SHIFT[t], w, [a, b])
+            return g.op("shrs" if self.other and t == "SHIFTR" and w == 32 and is_int(n["lhsp"][0]) else SHIFT[t], w, [a, b])
         if t == "SEL": return self.select(n, st)
         if t == "ARRAYSEL":
             var, address = self.array(n, st)
@@ -165,9 +185,7 @@ class Runner:
     def same(self, n, x): self.check(n, self.width(n), x); return x
 
     def read(self, n, st):
-        var = n.get("varScopep"); name, v = self.tree.variables.get(var, (n["name"], None))
-        if v is None: raise Stop(f"{place(n)}: {name} is not a variable of the circuit")
-        s = self.shape(var)
+        var = self.variable(n); name, v = self.tree.variables.get(var, (n["name"], {})); s = self.shape(var)
         if s.dims: raise Stop(f"{place(n)}: whole array {name} used as a value")
         if v.get("valuep") and v.get("isParam"): return self.expr(v["valuep"][0], st)
         if var not in st.now: self.reads.add(var)
@@ -177,14 +195,14 @@ class Runner:
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
         g, index = self.g, []
         while n["type"] == "ARRAYSEL": index.append(self.expr(n["bitp"][0], st)); n = n["fromp"][0]
-        if n["type"] != "VARREF" or n.get("varScopep") not in self.tree.variables: raise Stop(f"{place(n)}: element of a {n['type']}")
-        s = self.shape(n["varScopep"]); index = index[::-1]
+        if n["type"] != "VARREF": raise Stop(f"{place(n)}: element of a {n['type']}")
+        var = self.variable(n); s = self.shape(var); index = index[::-1]
         if len(index) != len(s.dims): raise Stop(f"{place(n)}: {n['name']} used with {len(index)} indexes of {len(s.dims)}")
-        self.reads.add(n["varScopep"])
-        if len(index) == 1: return n["varScopep"], self.shorter(index[0], s.dims[0])
+        self.reads.add(var)
+        if len(index) == 1: return var, self.shorter(index[0], s.dims[0])
         w = s.words().bit_length() + 1; address = g.const(0, w)
         for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
-        return n["varScopep"], address
+        return var, address
 
     def shorter(self, i, size):
         """an index without the zeros that a wider type puts in front"""
@@ -238,10 +256,13 @@ class Runner:
         self.steps += 1
         if self.steps > MAX_STEPS: raise Stop(f"{place(n)}: too many steps, or a loop whose number of rounds is not constant")
         if t in ("ASSIGN", "ASSIGNW", "ASSIGNDLY"):
+            s = self.tree.shape(n["lhsp"][0].get("dtypep"))
+            if s and s.dims: self.assign_whole(n["lhsp"][0], self.whole(n["rhsp"][0], st), st, t == "ASSIGNDLY"); return st
             self.assign(n["lhsp"][0], self.expr(n["rhsp"][0], st), st, t == "ASSIGNDLY")
             return st
         if t == "IF":
             c = self.bool(n["condp"][0], st)
+            if self.frames and g.value(c) is None and g.never(g.both(st.path, c)): c = g.const(0, 1)   # where a function that calls itself ends
             if g.value(c) is not None: return self.block(n.get("thensp" if g.value(c) else "elsesp", []), st)
             path = st.path
             a = self.block(n.get("thensp", []), st.copy(g.both(path, c)))
@@ -251,14 +272,14 @@ class Runner:
             return self.merge(c, a, b, path if whole else g.either(a.path, b.path))
         if t in SILENT: return st
         if t in ("BEGIN", "GENBLOCK"): return self.block(n.get("stmtsp", []), st)
-        if t == "JUMPBLOCK": return self.leave(n["addr"], st.path, lambda: self.block(n["stmtsp"], st))
-        if t == "JUMPGO": self.exits[n["blockp"]].append(st); return None
+        if t == "JUMPBLOCK": return self.leave(self.label(n["addr"]), st.path, lambda: self.block(n["stmtsp"], st))
+        if t == "JUMPGO": self.exits[self.label(n["blockp"])].append(st); return None
         if t == "LOOP":
             def rounds():
                 s = st
                 while s is not None: s = self.block(n["stmtsp"], s)
-            self.loops = getattr(self, "loops", []) + [n["addr"]]
-            r = self.leave(n["addr"], st.path, rounds); self.loops = self.loops[:-1]
+            self.loops = getattr(self, "loops", []) + [self.label(n["addr"])]
+            r = self.leave(self.loops[-1], st.path, rounds); self.loops = self.loops[:-1]
             return r
         if t == "LOOPTEST":
             c = self.bool(n["condp"][0], st); v = g.value(c)
@@ -266,8 +287,70 @@ class Runner:
             if v == 0: self.exits[self.loops[-1]].append(st); return None
             self.exits[self.loops[-1]].append(st.copy(g.both(st.path, g.invert(c))))
             st.path = g.both(st.path, c); return st
+        if t == "STMTEXPR" and n["exprp"][0]["type"] == "CCALL": return self.call(n["exprp"][0], st)
         if t == "STMTEXPR": self.expr(n["exprp"][0], st); return st
         raise Stop(f"{place(n)}: {t} is not supported")
+
+    def call(self, n, st):
+        """a function that stays a function in the C++ (it calls itself, or the source asks for it): its arguments and variables get a new name at every call"""
+        f = self.tree.at[n["funcp"]]; given, taken = n.get("argsp", []), f.get("argsp", [])
+        if f["type"] != "CFUNC" or len(given) != len(taken): raise Stop(f"{place(n)}: call of a function that is not in the circuit")
+        if len(self.frames) >= MAX_DEPTH: raise Stop(f"{place(n)}: functions inside functions without a constant end")
+        self.calls += 1; frame = {}
+        for x in (*taken, *f.get("varsp", []), *local_variables(f.get("stmtsp", []))): frame[x["addr"]] = Local(f"{x['name']}@{self.calls}", x["dtypep"])
+        for x, a in zip(taken, given):
+            v = frame[x["addr"]]
+            if self.shape(v).dims: raise Stop(f"{place(n)}: array given to a function")
+            if x.get("direction") in ("INPUT", "INOUT", "REF", "CONSTREF"): st.now[v] = g_fit(self.g, self.expr(a, st), self.shape(v).width, n)
+        self.frames.append(frame); st = self.block(f.get("stmtsp", []), st); inside = self.frames.pop()
+        if st is None: raise Stop(f"{place(n)}: jump out of a function")
+        for x, a in zip(taken, given):
+            if x.get("direction") in ("OUTPUT", "INOUT", "REF"): self.assign(a, self.value(st, inside[x["addr"]]), st, False)
+        for v in inside.values(): st.now.pop(v, None); st.array_now.pop(v, None); self.writes.pop(v, None); self.kinds.pop(v, None)
+        return st
+
+    # ---------- whole arrays
+    def whole(self, n, st):
+        """value of an expression that is an array: the list of its elements"""
+        t, g, s = n["type"], self.g, self.tree.shape(n.get("dtypep"))
+        if s is None or not s.dims or s.words() > MAX_WHOLE: raise Stop(f"{place(n)}: whole array {n.get('name', t)} used as a value")
+        if t == "CRESET": return [g.const(0, s.width)] * s.words()   # --x-initial 0
+        if t in ("VARREF", "ARRAYSEL"): var, places = self.places(n, st); return [self.element(st, var, a) for a in places]
+        if t == "COND":
+            c = self.bool(n["condp"][0], st)
+            if g.value(c) is not None: return self.whole(n["thenp" if g.value(c) else "elsep"][0], st)
+            with Conditional(self): return [g.mux(c, a, b) for a, b in zip(self.whole(n["thenp"][0], st), self.whole(n["elsep"][0], st))]
+        if t in ("CONSARRAY", "INITARRAY"):
+            size = s.words() // s.dims[0]; out, rest = [], (n.get("defaultp") or [None])[0]; given = {x.get("index", 0): x["valuep"][0] for x in n.get("itemsp", n.get("initsp", []))}
+            for k in range(s.dims[0]):
+                x = given.get(k, rest)
+                if x is None: raise Stop(f"{place(n)}: array with an element that has no value")
+                out += [self.expr(x, st)] if size == 1 and not self.tree.shape(x["dtypep"]).dims else self.whole(x, st)
+            return out
+        raise Stop(f"{place(n)}: array made by a {t}")
+
+    def places(self, n, st):
+        """(variable, address of every element) of a whole array, or of a part of an array with more dimensions"""
+        g, index, words = self.g, [], self.tree.shape(n["dtypep"]).words()
+        while n["type"] == "ARRAYSEL": index.append(self.expr(n["bitp"][0], st)); n = n["fromp"][0]
+        if n["type"] != "VARREF": raise Stop(f"{place(n)}: part of a {n['type']}")
+        var = self.variable(n); s = self.shape(var); w = s.words().bit_length() + 1; address = g.const(0, w); self.reads.add(var)
+        for i, d in zip(index[::-1], s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
+        first = g.op("mul", w, [address, g.const(words, w)])
+        if index and g.value(first) is None and any(1 << g.width(self.shorter(i, d)) > d for i, d in zip(index[::-1], s.dims)): raise Stop(f"{place(n)}: part of an array at a position that may be past the end")
+        return var, [g.op("add", w, [first, g.const(k, w)]) for k in range(words)]
+
+    def assign_whole(self, n, values, st, later):
+        if n["type"] not in ("VARREF", "ARRAYSEL"): raise Stop(f"{place(n)}: whole array written through a {n['type']}")
+        g, (var, places) = self.g, self.places(n, st); s = self.shape(var)
+        if len(values) != len(places) or any(g.width(x) != s.width for x in values): raise Stop(f"{place(n)}: arrays of different shapes")
+        log = st.array_later if later else st.array_now
+        if later: self.unordered.add(var)
+        for a, x in zip(places, values):
+            self.note(var, *((g.value(a) * s.width, s.width) if g.value(a) is not None else (0, s.width * s.words())), later)
+            log[var] = log.get(var, ()) + (Write(st.path, a, 0, x),)
+
+    def label(self, addr): return len(self.frames), addr   # a function may be running more than once
 
     def leave(self, label, path, run):
         """runs a block that some paths leave before the end, then joins them all"""
@@ -288,7 +371,8 @@ class Runner:
         for name in ("now", "later"):
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
             for v in {**x, **y}:
-                old = None if v in x and v in y else self.ref(v, 0, self.shape(v).width)
+                if isinstance(v, Local) and not (v in x and v in y): continue   # it has no value here: reading it stops the translation
+                old = None if v in x and v in y else self.before(v, name == "later")
                 z[v] = g.mux(c, x.get(v, old), y.get(v, old))
         for name in ("array_now", "array_later"):
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
@@ -308,23 +392,23 @@ class Runner:
         low, w, chain = g.const(0, 1), g.width(value), []
         while t == "SEL": chain.append((self.expr(n["lsbp"][0], st), self.width(n["fromp"][0]))); n = n["fromp"][0]; t = n["type"]
         if t == "VARREF":
-            var = n.get("varScopep")
-            if var not in self.tree.variables: raise Stop(f"{place(n)}: {n['name']} is not a variable of the circuit")
-            s = self.shape(var)
+            var = self.variable(n); s = self.shape(var)
             if s.dims: raise Stop(f"{place(n)}: whole array {n['name']} written at once")
             old = (st.later if later else st.now).get(var)
-            if old is None: old = self.ref(var, 0, s.width)
+            if old is None: old = self.before(var, later) if chain or not isinstance(var, Local) else value
             new, low, known = self.place_bits(old, value, chain)
             if not chain and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if not chain and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
-            self.note(var, *((low, w) if known else (0, s.width)), later)
+            if low < s.width: self.note(var, *((low, min(w, s.width - low)) if known else (0, s.width)), later)
             (st.later if later else st.now)[var] = new
         elif t == "ARRAYSEL":
             var, address = self.array(n, st); s = self.shape(var); v = g.value(address)
             if v is not None and v >= s.words(): return
             self.note(var, *((v * s.width, s.width) if v is not None else (0, s.width * s.words())), later)
             log = st.array_later if later else st.array_now
+            if later and getattr(self, "loops", None): self.unordered.add(var)
             if chain and any(g.value(p) is None for p, _ in chain):   # a position that is not constant: the whole element is written
+                self.partial.add(var)
                 old = after(g, self.element(st, var, address), address, st.array_later.get(var, ())) if later else self.element(st, var, address)
                 value, position = self.place_bits(old, value, chain)[0], 0
             else: position = sum(g.value(p) for p, _ in chain)
@@ -343,6 +427,35 @@ class Runner:
         inner = g.extract(g.op("shru", g.width(old), [old, low]), 0, chain[-2][1]) if position is None else g.extract(old, position, chain[-2][1])
         new, at, fixed = self.place_bits(inner, value, chain[:-1])
         return g.insert_at(old, new, low), (position or 0) + at, position is not None and fixed
+
+
+class Local:
+    """a variable of one call of a function"""
+    __slots__ = ("name", "dtype")
+
+    def __init__(self, name, dtype): self.name, self.dtype = name, dtype
+
+
+def local_variables(stmts):
+    """VAR nodes declared inside a list of statements"""
+    out, stack = [], list(stmts)
+    while stack:
+        x = stack.pop()
+        if x["type"] == "VAR": out.append(x)
+        stack += [y for v in x.values() if isinstance(v, list) for y in v if isinstance(y, dict)]
+    return out
+
+
+def is_int(n):
+    """~x or -x where x is written in C++ as a comparison, without a cast"""
+    x = n["lhsp"][0] if n["type"] in ("NOT", "NEGATE") else {}
+    while x.get("type") == "EXTEND": x = x["lhsp"][0]
+    return x.get("type") in {*COMPARE, "REDOR", "REDAND", "LOGNOT", "LOGAND", "LOGOR", "LOGIF", "LOGEQ"}
+
+
+def g_fit(g, a, w, n):
+    if g.width(a) != w: raise Stop(f"{place(n)}: argument of {g.width(a)} bits for one of {w}")
+    return a
 
 
 class Conditional:

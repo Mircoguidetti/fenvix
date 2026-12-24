@@ -1,0 +1,1 @@
+module q02_casez_concat(input clk, input [1:0] a, b, output reg [3:0] q); localparam [1:0] P = 2'b1?; always @(posedge clk) casez ({a, b}) {2'b1?, 2'b00}: q <= 1; {P, 2'b?1}: q <= 2; {2'd0, 1'b?, 1'b1}: q <= 3; {{2{1'b?}}, 2'b10}: q <= 4; default: q <= 5; endcase endmodule

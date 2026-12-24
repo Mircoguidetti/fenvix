@@ -1,0 +1,1 @@
+module m14_const_call_in_index_wr(input clk, input [7:0] a, output reg [7:0] q); function [2:0] rv(input [2:0] x); rv = {x[0], x[1], x[2]}; endfunction genvar i; generate for (i = 0; i < 8; i = i + 1) begin : g always @(posedge clk) q[rv(i)] <= a[i]; end endgenerate endmodule
