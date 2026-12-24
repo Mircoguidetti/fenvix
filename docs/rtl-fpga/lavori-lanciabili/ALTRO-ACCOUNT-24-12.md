@@ -1,13 +1,15 @@
 # Lavori per un altro account Claude, fino a domani mattina (24/12/2026)
 
-**Sì, tre lavori reggono, più uno corto.** Ordine: prima il lavoro 1; se i crediti bastano per più sessioni insieme, anche 2, 3 e 4: non si toccano fra loro.
+> **Alle 16:03 il testo 3 è già in corso in questo progetto, dalle 15:48. Non usarlo: farebbe un doppione.**
+
+**Sì, due lavori reggono, più uno corto.** Ordine: prima il lavoro 1; se i crediti bastano per più sessioni insieme, anche 2 e 4: non si toccano fra loro.
 Vale se è un account Claude con Claude Code sul web o sul computer. Se è un altro tipo di credito, questi testi non servono.
 
 | | Lavoro | Perché | Se si ferma a metà |
 | --- | --- | --- | --- |
 | 1 | Caccia agli errori silenziosi del traduttore | è la prima condizione per vendere: zero risultati sbagliati senza avviso | ogni errore trovato vale da solo |
 | 2 | Prova matematica dello scambio fra FPGA | un metodo mai usato qui; trova i blocchi che le prove a caso non vedono, prima delle sintesi a pagamento | ogni modulo provato vale da solo |
-| 3 | Tutti i 97 core di lr10 al lavoro nel motore | già pronto e rivisto alle 14:19, aspettava solo un sì | le prove sono in fila, ognuna dà un numero |
+| ~~3~~ | **GIÀ IN CORSO, non usare:** tutti i 97 core di lr10 al lavoro nel motore | gira in questo progetto dalle 15:48 | le prove sono in fila, ognuna dà un numero |
 | 4 | Come proteggere motore e licenza | il repository è pubblico e non ha una licenza; decisione di Mirco | è un documento, corto |
 
 **Scartati:**
@@ -15,7 +17,7 @@ Vale se è un account Claude con Claude Code sul web o sul computer. Se è un al
 - **E2 (scambio nel circuito):** è il lavoro più urgente del piano, ma va fatto qui e non là: domani mattina resterebbe a metà, lontano dagli altri.
 - **Compilatore, UVM, 25 chip:** ci stanno lavorando i thread.
 
-**Prima di incollare:** meglio se l'altro account ha GitHub collegato. Senza non può salvare sul repository, e i testi gli chiedono di dare tutto in un file nella chat. Incollare un testo vale come sì di Mirco a quel lavoro e a salvarlo, in pubblico, su un ramo nuovo del repository (il testo 4 non salva niente lì). Dentro è scritto anche che gstack si usa solo all'inizio e alla fine, non a ogni passo: le ore sono poche. Nessuno dei quattro usa le macchine di GitHub Actions, che servono ai thread.
+**Prima di incollare:** meglio se l'altro account ha GitHub collegato. Senza non può salvare sul repository, e i testi gli chiedono di dare tutto in un file nella chat. Incollare un testo vale come sì di Mirco a quel lavoro e a salvarlo, in pubblico, su un ramo nuovo del repository (il testo 4 non salva niente lì). Dentro è scritto anche che gstack si usa solo all'inizio e alla fine, non a ogni passo: le ore sono poche. Nessuno usa le macchine di GitHub Actions, che servono ai thread.
 
 ## Testo 1: traduttore
 ```
@@ -59,23 +61,7 @@ CONSEGNA: docs/rtl-fpga/extra-exchange-formal/RISULTATI.md in italiano semplice,
 ```
 
 ## Testo 3: lr10
-```
-Repository pubblico: https://github.com/Mircoguidetti/fenvix. Questo testo è il mio sì al lavoro: non fermarti a chiedere permessi, vai avanti da solo fino a quando finiscono i crediti (domani mattina).
-
-CLAUDE.md: leggi quello del commit indicato qui sotto; quello del ramo predefinito è vecchio (parla di Java) e non vale. In tre cose vale questo testo e non CLAUDE.md: il mio sì copre tutto il lavoro, quindi non ti fermi dopo ogni passo; il push sul tuo ramo è autorizzato anche se il repository è pubblico, dopo aver controllato che nel diff non ci siano chiavi; gstack si usa due volte sole, sul piano corto e sulla consegna, seguendo a mano le skill plan-eng-review e review di https://github.com/garrytan/gstack (clonato fuori dal repository). Nel tuo ambiente temporaneo puoi installare i pacchetti gratuiti che mancano (autoconf bison clang lld llvm python3-venv make g++ perl).
-
-OBIETTIVO: far lavorare tutti i 97 core del chip lr10 dentro il modello del nostro motore, con risultati uguali a Verilator a ogni ciclo, e misurare se la velocità di Verilator cambia quando lavorano tutti i core.
-
-PARTENZA: crea il ramo claude/extra-lr10-all-cores dal commit c0278b0bfdab9e69d0264563f051394f37624aae del ramo claude/agenti. Se il tuo ambiente ti obbliga a un altro nome di ramo usa quello, ma parti da quel commit (se manca nella tua copia: git fetch origin e l'impronta intera). Leggi CLAUDE.md e docs/rtl-fpga/lavori-lanciabili/CONTROLLO-24-12-lr10-kit.md: contiene ingressi, commit da leggere, trappole e le 7 prove nell'ordine da seguire. Dove parla di GitHub Actions o del coordinatore, valgono invece le regole qui sotto. Poi lab/rtl-fpga/lr10-program/README.md. Primo comando: bash lab/rtl-fpga/installa.sh.
-
-COME: segui le prove 1-6 in ordine, una alla volta, e salva il risultato di ognuna prima della successiva. La compilazione di lr10 vuole circa 2 ore e 10,4 GB di memoria: non lanciare altro insieme. Se la macchina ha meno di 14 GB liberi, fai solo le prove sul chip piccolo 3x3 e scrivilo. I passi oltre 30 minuti vanno in sottofondo, con il tempo massimo alzato a 2 ore e un registro su file: non chiudere il turno finché girano. Per le corse del modello usa pezzi che si riprendono, come fa lab/rtl-fpga/lr10-program/run_long.sh. La prova 2 (velocità) si fa senza altri programmi accesi; se la macchina è condivisa e i tempi ballano, scrivi quanto ballano.
-
-LIMITI: scrivi solo in lab/rtl-fpga/lr10-all-cores/ e docs/rtl-fpga/lr10-all-cores/. Tutto il resto si legge e basta. Chip scaricati, chip convertiti, programmi compilati e tracce restano fuori dal repository: solo script, registri di testo e impronte.
-
-REGOLE: niente spese, niente server, niente GitHub Actions, niente cancellazioni, mai --force, nessuna pull request, nessun altro ramo toccato. Il repository è pubblico: mai chiavi o dati personali. Codice e commit in inglese. Fai commit e push dopo ogni prova e almeno ogni ora. Se il push non è permesso, dammi in chat un file zip con le due cartelle. Prima della consegna fai rileggere codice e risultati a un subagente nuovo che riceve solo i file e la domanda.
-
-CONSEGNA: docs/rtl-fpga/lr10-all-cores/RISULTATI.md in italiano semplice, aggiornato a ogni prova: sì o no all'inizio, una riga per prova con il numero misurato, che cosa non è verificato. Alla fine scrivimi in chat ramo, ultimo commit e il rapporto di velocità di Verilator.
-```
+**GIÀ IN CORSO: non usare.** Il testo è stato tolto; il lavoro gira in questo progetto, cartelle `lr10-all-cores/`.
 
 ## Testo 4: protezione
 ```
