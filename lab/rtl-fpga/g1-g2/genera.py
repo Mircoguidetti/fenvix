@@ -1870,7 +1870,6 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                   f'{comb_value if behind[n] == "comb behind" else start(n, w)};',
                   f'  assign {n} = fnx_o_{n};']
     r += [f"  assign {n} = {cast(n, chr(39) + 'x')};" for n in senza]
-    computed = {}       # {output: the expression that gives it}
     if comb:
         # a register of the cone is the variable of the output it drives, if there is one, so a `force` on that output
         # reaches the others as in the chip
@@ -1882,11 +1881,12 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         r += [f"  reg [{w - 1}:0] {n}{'' if late_copies else ' = ' + first_copy[n]};" for n, w, _t, _v in copies]
         r += cone.declarations(variable)
         # an input that goes straight to an output is assigned as it is: Verilator joins the two
-        computed = {n: cone.inputs.get(v, CO.net(v)) for n, v in comb.items()}
-        r += [f'  assign {n} = {cast(n, x)};' for n, x in computed.items()]
-        # the chip can read the output that a bench forces: the wrapper's logic and the engine cannot
-        r += [f'  always @({n}) if ({n} !== {x}) $fatal(1, "guscio {top}: output {n} written by the bench (force): the '
-              f'logic of the chip that reads it is not in the wrapper");' for n, x in computed.items()]
+        r += [f'  assign {n} = {cast(n, cone.inputs.get(v, CO.net(v)))};' for n, v in comb.items()]
+        # the chip can read the output that a bench forces: the wrapper's logic and the engine cannot. One check for each
+        # output, not another at the edge: Verilator joins a net to its readers when they are few, also in the chip, and
+        # that changes what a bench sees at time 0
+        r += [f'  always @({n} or {CO.net(v)}) if ({n} !== {CO.net(v)}) $fatal(1, "guscio {top}: output {n} written by the '
+              f'bench (force): the logic of the chip that reads it is not in the wrapper");' for n, v in comb.items()]
     # al tempo 0 il guscio non riscrive le uscite (hanno già il valore iniziale nella dichiarazione): controlla che
     # valgano quello del motore, così una scrittura del banco al tempo 0 fatta prima di questo `initial` lo ferma
     # (fatta dopo, la ferma il controllo del primo fronte) invece di essere cancellata (revisore esterno del giro 5)
@@ -1926,7 +1926,6 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           *[f"    if ({'$realtime > 0 && ' if n in behind else ''}{n} !== {w}'h{v:x}) $fatal(1, \"guscio {top}: l'uscita costante {n} e' stata scritta da fuori "
             f"(scrittura gerarchica o force): nel guscio vale sempre {w}'h{v:x}\");"
             for n, w, t, v in uscite if t == 'const'],
-          *[f'    if ({n} !== {x}) $fatal(1, "guscio {top}: output {n} written by the bench (force)");' for n, x in computed.items()],
           f'    if (fnxg_{top}_ciclo(fnx_g' + ''.join(f', {n}' for n, _w in passati) + t_out + ') != 0)',
           f'      $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));',
           f'    {copia}', *[f'    {x}' for x in given],
@@ -2059,6 +2058,9 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     except Exception as e:      # errori del compilatore della fase 2: un messaggio, non un traceback (revisore esterno
         raise ErroreGuscio(f'compilatore del motore: {type(e).__name__}: {e}')   # del giro 7)
     engine_hidden = [(n, w, t, f.regs[v]['nome'] if t == 'reg' else v) for n, w, t, v in hidden]
+    if cone:        # the chip's own FNX-IR in the folder, without the outputs for the wrapper
+        with open(os.path.join(cartella, f'{top}.fnx'), 'w') as fh:
+            fh.write(f.testo())
     ingressi = controlla_programma(p, ingressi, uscite + engine_hidden)
     testo = open(fnxm, 'rb').read()
     sha = hashlib.sha256(testo).hexdigest()

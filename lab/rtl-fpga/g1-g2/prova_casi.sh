@@ -48,12 +48,13 @@ one() {
   done
   # shellcheck disable=SC2086
   $vl "${how[@]}" $o -I. -Mdir "$w/chip" ${pre:+"$pre"} "${c[@]}" "$tb" > "$w/chip.log" 2>&1 && {
-    timeout 60 "$w/chip/$x" > "$w/chip.txt" 2>&1; crc=$?; a=$(grep -v '^- ' "$w/chip.txt"); }
+    timeout 60 "$w/chip/$x" > "$w/chip.txt" 2> "$w/chip.err"; crc=$?; a=$(cat "$w/chip.txt" "$w/chip.err" | grep -v '^- '); }
   [ "$crc" -lt 124 ] && [ -n "$a" ] || { echo "$n: WRONG, the chip does not run"; return; }
   [ -n "$stops" ] && { echo "$stops"; return; }
   # shellcheck disable=SC2086
   if $vl "${how[@]}" $o -I. -Mdir "$w/wrapper" ${pre:+"$pre"} "${g[@]}" "$HERE/guscio_comune.cpp" "$HERE/nomi.cpp" "${LINK[@]}" "$tb" > "$w/wrapper.log" 2>&1; then
-    timeout 60 "$w/wrapper/$x" > "$w/wrapper.txt" 2>&1; rc=$?; b=$(grep -v '^- \|^guscio .* Vcycle' "$w/wrapper.txt")
+    timeout 60 "$w/wrapper/$x" > "$w/wrapper.txt" 2> "$w/wrapper.err"; rc=$?
+    b=$(cat "$w/wrapper.txt" "$w/wrapper.err" | grep -v '^- \|^guscio .* Vcycle')
     if [[ "$want" = fatal\ * ]] && [ "$rc" -ne 0 ] && grep -qF -- "${want#fatal }" <<< "$b"; then echo "$n: ok, $want"
     elif [ "$want" = same ] && [ "$a" = "$b" ] && [ "$rc" = "$crc" ]; then echo "$n: ok, same: $(tail -1 <<< "$a")"
     else echo "$n: WRONG, expected \"$want\", chip \"$(tail -1 <<< "$a")\" wrapper \"$(tail -1 <<< "$b")\", exit $crc and $rc"; fi

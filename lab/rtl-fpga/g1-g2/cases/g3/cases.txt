@@ -3,7 +3,7 @@ g3_mix|mix|mix|mix.v|tb.sv|||same
 g3_mix_flat|mix|mix|mix.v|tb.sv|--public-flat-rw||same
 g3_mix_no_dfg|mix|mix|mix.v|tb.sv|-fno-dfg||same
 g3_edges_nba|edges|e|e.v|tb_nba.sv|||same
-g3_edges_blocking|edges|e|e.v|tb_blocking.sv|||same
+g3_edges_same_instant|edges|e|e.v|tb_same_instant.sv|||same
 g3_edges_wait|edges|e|e.v|tb_wait.sv|||same
 g3_edges_wait_flat|edges|e|e.v|tb_wait.sv|--public-flat-rw||same
 g3_loop|loop|source stage|source.v stage.v|tb.sv|||same
@@ -27,3 +27,4 @@ g3_blocking|blocking|eq|eq.v|tb.sv|||genera scritta con '=' in un blocco con fro
 g3_constant_behind|constant_behind|cb|cb.v|tb.sv|||same
 g3_constant_behind_no_timing|constant_behind|cb|cb.v|tb.sv|--no-timing||same
 g3_constant_behind_flat|constant_behind|cb|cb.v|tb.sv|--public-flat-rw||same
+g3_mix_two_fpga|mix_two_fpga|mix|../mix/mix.v|../mix/tb.sv|||same
