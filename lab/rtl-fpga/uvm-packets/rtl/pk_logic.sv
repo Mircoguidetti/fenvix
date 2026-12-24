@@ -32,7 +32,7 @@ module pk_logic import bench_types::*; #(
   input  logic [13:0] hw_addr,
   input  logic [63:0] hw_data,
   input  logic [7:0]  hr_agent,
-  input  logic [8:0]  hr_addr,
+  input  logic [9:0]  hr_addr,              // buses {event, slot, bank}, cores {ring, slot, beat}
   output logic [63:0] hr_data,
   output logic [95:0] hr_head
 );
@@ -85,13 +85,13 @@ module pk_logic import bench_types::*; #(
     .a_mask(mem_a_mask), .a_data(mem_a_data), .a_ready(mem_a_ready), .d_valid(mem_d_valid), .d_opcode(mem_d_opcode), .d_size(mem_d_size),
     .d_source(mem_d_source), .d_data(mem_d_data), .cycle, .max_open, .window, .finished(any_result | s_result), .ack,
     .stop(stops[0]), .busy(busys[0]), .taken(mem_taken), .taken_put(mem_put), .taken_full(mem_full), .taken_addr(mem_taken_addr),
-    .hw_we(hw_we & ~hw_mmio), .hw_what, .hw_addr, .hw_data, .hr_addr, .hr_data(mem_hr), .hr_head(mem_hh), .hr_event(mem_he));
+    .hw_we(hw_we & ~hw_mmio), .hw_what, .hw_addr, .hw_data, .hr_addr(hr_addr[8:0]), .hr_data(mem_hr), .hr_head(mem_hh), .hr_event(mem_he));
   pk_slave #(.HAS_RAM(0)) u_mmio (.clock, .reset, .on(on[1]), .id(8'd1), .a_valid(mmio_a_valid), .a_corrupt(mmio_a_corrupt), .d_ready(mmio_d_ready),
     .a_opcode(mmio_a_opcode), .a_param(mmio_a_param), .a_size(mmio_a_size), .a_source(mmio_a_source), .a_address(mmio_a_address),
     .a_mask(mmio_a_mask), .a_data(mmio_a_data), .a_ready(m_a_ready), .d_valid(m_d_valid), .d_opcode(m_d_opcode), .d_size(m_d_size),
     .d_source(m_d_source), .d_data(no_data), .cycle, .max_open, .window, .finished(1'b1), .ack,       // mmio is quiet until the end
     .stop(stops[1]), .busy(busys[1]), .taken, .taken_put, .taken_full, .taken_addr,
-    .hw_we(hw_we & hw_mmio), .hw_what, .hw_addr, .hw_data, .hr_addr, .hr_data(mmio_hr), .hr_head(mmio_hh), .hr_event(mmio_he));
+    .hw_we(hw_we & hw_mmio), .hw_what, .hw_addr, .hw_data, .hr_addr(hr_addr[8:0]), .hr_data(mmio_hr), .hr_head(mmio_hh), .hr_event(mmio_he));
   assign mmio_a_ready  = only_memory ? ~s_busy : m_a_ready;
   assign mmio_d_valid  = only_memory ? s_busy : m_d_valid;
   assign mmio_d_opcode = only_memory ? {2'b00, s_op == 3'd4} : m_d_opcode;
@@ -99,8 +99,8 @@ module pk_logic import bench_types::*; #(
   assign mmio_d_source = only_memory ? s_source : m_d_source;
 
   // the read port of the host goes through every agent: {data, head}
-  wire [159:0] hr0 = hr_agent == 8'd0 ? {hr_addr[8] & hr_addr[7] ? {26'd0, mem_he} : mem_hr[63:0], mem_hr[71:64], mem_hh}
-               : hr_agent == 8'd1 ? {hr_addr[8] & hr_addr[7] ? {26'd0, mmio_he} : mmio_hr[63:0], mmio_hr[71:64], mmio_hh} : 160'd0;
+  wire [159:0] hr0 = hr_agent == 8'd0 ? {hr_addr[9] ? {26'd0, mem_he} : mem_hr[63:0], mem_hr[71:64], mem_hh}
+               : hr_agent == 8'd1 ? {hr_addr[9] ? {26'd0, mmio_he} : mmio_hr[63:0], mmio_hr[71:64], mmio_hh} : 160'd0;
   //TILES (gen_logic.py writes one instance for each core here)
   assign {hr_data, hr_head} = hr_last;
 

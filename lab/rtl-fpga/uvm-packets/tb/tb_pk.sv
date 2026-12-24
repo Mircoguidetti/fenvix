@@ -66,7 +66,7 @@ module tb;
   `endif
   end
   logic        hw_we = 0, hw_mmio = 0;  logic [1:0] hw_what = 0;  logic [13:0] hw_addr = 0;  logic [63:0] hw_data = 0;
-  logic [7:0]  hr_agent = 0;  logic [8:0] hr_addr = 0;  wire [63:0] hr_data;  wire [95:0] hr_head;
+  logic [7:0]  hr_agent = 0;  logic [9:0] hr_addr = 0;  wire [63:0] hr_data;  wire [95:0] hr_head;
   pk_logic u_logic (
     `include "logic_connect.svh"
     .clock, .reset(reset | ~packets), .agents(packets ? agents[7:0] : 8'd0), .cores(8'(`NTILES)), .max_open, .window, .limit, .draining, .ack,

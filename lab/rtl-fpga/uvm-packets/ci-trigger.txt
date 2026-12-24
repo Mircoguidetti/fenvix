@@ -4,3 +4,4 @@
 lr10-22
 run 2: slots freed in answer order, results only up to the total
 run 3: operations of one cycle in the order of the component names
+run 4: host read port reaches every slot
