@@ -5,7 +5,7 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato:** tutti e 25 i chip si compilano in Verilator 5.054, muovono almeno metà dei loro registri con i semi 1, 2 e 3, e lo stesso seme ripetuto dà lo stesso risultato (`results/run.tsv`).
-- **Verificato:** la taglia di 23 chip su 25, con lo stesso programma per tutti (`results/size.tsv`). Mancano Snitch (sotto) e Rocket con 64 core, in misura adesso: un core da solo ha circa 150.000 celle di logica, quindi 64 sono certamente un chip grande. 19 chip misurati con due versioni di Yosys: 18 uguali, uno con una cella di differenza (`results/readers.tsv`).
+- **Verificato:** la taglia di 23 chip su 25, con lo stesso programma per tutti (`results/size.tsv`). Mancano Snitch (sotto) e Rocket con 64 core, che non finisce in 25 minuti: un core da solo ha 150.445 celle di logica (prima versione della lista, commit `8881c9ee`), quindi 64 sono certamente un chip grande. 19 chip misurati con due versioni di Yosys: 18 uguali, uno con una cella di differenza (`results/readers.tsv`).
 - **Verificato:** `fetch.sh` in una cartella vuota riscarica gli stessi file.
 - **Solo un minimo:** Snitch non si legge con Yosys. Verilator conta 375.751 bit di registro, e nei chip misurati in tutti e due i modi ogni bit di registro porta con sé almeno 2 celle, quindi è grande. La taglia pubblicata è 1,5 milioni.
 - **NON verificato:** le memorie dentro i chip. La soglia della metà vale per i registri. Quanto si usano le memorie è scritto a parte, e in alcuni chip è poco (SERV 4-6%, mor1kx 7-9%).
@@ -17,7 +17,7 @@
 ## I 25
 
 - **3 piccoli, 18 medi, 4 grandi**, come nel piano.
-- **Quattro medi sono cambiati**, perché misurandoli non erano medi: DarkRISCV è piccolo, SCR1 e ZipCPU sono grandi solo per le memorie, Ternip è grande. Al loro posto SHA-512 (riserva) e i primi tre progetti interi del sorteggio: SHA3, OpenSpike, PicoRV32. Il sorteggio era fatto prima di misurare. I quattro tolti girano e restano come prove in più.
+- **Quattro medi sono cambiati**, perché misurandoli non erano medi: DarkRISCV è piccolo, SCR1 e ZipCPU sono grandi solo per le memorie, Ternip è grande. Al loro posto SHA-512 (riserva) e tre progetti interi del sorteggio, nell'ordine della prima misura: SHA3, OpenSpike, PicoRV32. Il sorteggio era fatto prima di misurare. La seconda misura ha trovato intero anche il 62°, CVE2, che verrebbe prima di PicoRV32: PicoRV32 resta, perché la regola non permette di togliere un chip per questo, e CVE2 va nella prossima lista (deciso da Claude, da rivedere). I quattro tolti girano e restano come prove in più.
 - **Quattro medi lo sono solo contando le memorie:** AXI DMA, Ethernet MAC, PicoRV32 e Hazard3. La sola logica sta sotto 10.000 celle. La regola conta tutto, quindi restano medi.
 - **Rocket** ha davvero 64 core. All'inizio ne avevo generato uno da un core solo; ho corretto.
 - Rocket e Gemmini hanno solo clock e reset: i semi 1 e 3 sono la stessa corsa. Manca un secondo programma per ciascuno.
@@ -29,7 +29,7 @@ Elenco con indirizzo e versione: `chips.tsv`. Regole scritte prima di provare, e
 `results/supply.txt`, scritto da `supply.py`.
 
 **Medi: gli elenchi pubblici da soli non bastano.** Ne servono 222.
-- Elenco di progetti (tutti i 137): 6 medi interi. 31 non si leggono da soli: hanno bisogno dei loro programmi per preparare i file.
+- Elenco di progetti (tutti i 137): 6 medi interi. 31 non li abbiamo misurati: quasi sempre mancano file che creano i loro programmi, o parti di altri (il motivo di ognuno è in `results/sample.tsv`).
 - OpenCores (120 presi a caso su 835): 10 medi interi. In tutto l'elenco ce ne aspettiamo circa 70, fra 34 e 124.
 - È un minimo: contano come "non medi" anche quelli che nessun programma ha letto.
 - Da un progetto grande si può ricavare più di un chip medio. Non l'ho contato.
@@ -44,7 +44,7 @@ Elenco con indirizzo e versione: `chips.tsv`. Regole scritte prima di provare, e
 
 `campaign.py trace` scrive tutti i segnali di una corsa, `campaign.py compare` ne confronta due e dice il primo passo diverso e quali segnali. `test_compare.py` mette un errore alla volta apposta: 231 errori in 30 chip, visti tutti. In C1 il nostro traduttore deve scrivere lo stesso file.
 
-Le revisioni sono in `REVIEWS.md`: cinque giri, l'ultimo "pulito" (zero critici, zero alti).
+Le revisioni sono in `REVIEWS.md`: sei giri, l'ultimo "pulito" (zero critici, zero alti).
 
 ## Come si rifà
 

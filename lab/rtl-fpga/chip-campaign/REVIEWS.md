@@ -76,3 +76,11 @@ It tried 4,000 pairs of random traces against a comparison of its own, and flipp
 |---|---|---|
 | medium | a trace that goes on after its last tick, even cut, was accepted | refused; six more cases in `test_compare.py` |
 | low | `trace ... LAST` stopped one tick before | it stops at LAST |
+
+## Round 6 (24/12/2026, new reviewer, on the final results): "pulito", 0 critical, 0 high, 1 medium, 2 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | by the second measure the third whole design of the draw is CVE2, not PicoRV32 | written in rules and results; PicoRV32 stays, with the reason |
+| low | not all the 31 unread designs miss generated files | corrected |
+| low | no source for the size of one Rocket core | the commit is cited |
