@@ -89,7 +89,7 @@ module pk_slave_tap #(parameter int S = 6);
       t.window_from = pk_slave.u_watch.from; t.started = pk_slave.u_watch.started;
       if (pk_slave.err[10])
         for (int i = 15; i >= 0; i--) if (pk_slave.o_v[i] && cycle - pk_slave.o_cycle[i] > pk_slave.max_open) begin
-          t.age_channel = 1; t.age_addr = pk_slave.head[pk_slave.o_slot[i]][31:0]; t.age_since = pk_slave.o_cycle[i]; end
+          t.age_channel = 1; t.age_addr = pk_slave.o_addr[i]; t.age_since = pk_slave.o_cycle[i]; end
       pk_push_error(int'(pk_slave.id), 64'(pk_slave.err), 320'(t));
     end
     begin

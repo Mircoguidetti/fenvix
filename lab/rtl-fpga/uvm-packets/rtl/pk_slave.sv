@@ -76,7 +76,7 @@ module pk_slave import bench_types::*; #(
   logic [S:0]  ap;                          // next slot to fill
   logic [15:0] o_v;                         // answered requests leave; by source
   logic  [15:0][S-1:0] o_slot;
-  logic  [15:0][31:0] o_cycle;
+  logic  [15:0][31:0] o_cycle, o_addr;      // o_addr only for the text of the age error
   wire         fa = live & a_valid & a_ready, first = a_left == 5'd0, a_open = fa & first;
   wire  [2:0]  q_op = first ? a_opcode : r_op, q_param = first ? a_param : r_param, q_size = first ? a_size : r_size;
   wire  [3:0]  q_src = first ? a_source : r_src;
@@ -132,7 +132,13 @@ module pk_slave import bench_types::*; #(
   wire  [31:0] w_addr = w_head[31:0];
   wire         w_put = w_head[44:43] == 2'b00;
   wire         start = live & (~d_valid | g_ends) & (w_old | w_new) & (cycle >= w_head[87:56] + {16'd0, delay[dp[S-1:0]]});
-  wire         in_ram = HAS_RAM & (w_addr[31:17] == RAM_BASE[31:17]);
+  // word i of a request is at address + 8 i, also when the address is not aligned (an error, but the memory answers like today's):
+  // the banks before the first one are in the next block
+  wire  [25:0] block0 = w_addr[31:6], block1 = block0 + 26'd1;
+  wire         ram0 = HAS_RAM & (block0[25:11] == RAM_BASE[31:17]), ram1 = HAS_RAM & (block1[25:11] == RAM_BASE[31:17]);
+  logic  [7:0] next, in_ram;
+  assign next   = (8'd1 << w_addr[5:3]) - 8'd1;
+  assign in_ram = (next & {8{ram1}}) | (~next & {8{ram0}});
   logic  [511:0] row;
   logic [511:0] row_q;
   // eight instances written out: the converter does not take memories inside generate blocks
@@ -140,28 +146,28 @@ module pk_slave import bench_types::*; #(
   wire  [7:0]  load = hw_we & (hw_what == 2'd2) ? 8'd1 << hw_addr[2:0] : 8'd0;
   wire  [7:0]  here = fa ? 8'd1 << bank : 8'd0;
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b0 (.clock, .here(here[0]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[45]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[45]), .in_ram(in_ram[0]), .put(start & w_put), .w_row(next[0] ? block1[10:0] : block0[10:0]),
     .load(load[0]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[0 +: 64]), .hr_word(hr_words[3'd0]));
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b1 (.clock, .here(here[1]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[46]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[46]), .in_ram(in_ram[1]), .put(start & w_put), .w_row(next[1] ? block1[10:0] : block0[10:0]),
     .load(load[1]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[64 +: 64]), .hr_word(hr_words[3'd1]));
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b2 (.clock, .here(here[2]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[47]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[47]), .in_ram(in_ram[2]), .put(start & w_put), .w_row(next[2] ? block1[10:0] : block0[10:0]),
     .load(load[2]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[128 +: 64]), .hr_word(hr_words[3'd2]));
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b3 (.clock, .here(here[3]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[48]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[48]), .in_ram(in_ram[3]), .put(start & w_put), .w_row(next[3] ? block1[10:0] : block0[10:0]),
     .load(load[3]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[192 +: 64]), .hr_word(hr_words[3'd3]));
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b4 (.clock, .here(here[4]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[49]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[49]), .in_ram(in_ram[4]), .put(start & w_put), .w_row(next[4] ? block1[10:0] : block0[10:0]),
     .load(load[4]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[256 +: 64]), .hr_word(hr_words[3'd4]));
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b5 (.clock, .here(here[5]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[50]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[50]), .in_ram(in_ram[5]), .put(start & w_put), .w_row(next[5] ? block1[10:0] : block0[10:0]),
     .load(load[5]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[320 +: 64]), .hr_word(hr_words[3'd5]));
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b6 (.clock, .here(here[6]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[51]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[51]), .in_ram(in_ram[6]), .put(start & w_put), .w_row(next[6] ? block1[10:0] : block0[10:0]),
     .load(load[6]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[384 +: 64]), .hr_word(hr_words[3'd6]));
   pk_bank #(.HAS_RAM(HAS_RAM), .SLOTS_LOG(S)) b7 (.clock, .here(here[7]), .fresh(w_new), .in_slot(ap[S-1:0]), .out_slot(dp[S-1:0]), .hr_slot(hr_addr[S+2:3]),
-    .in_word({a_mask, a_data}), .have(w_head[52]), .in_ram, .put(start & w_put), .w_row(w_addr[16:6]),
+    .in_word({a_mask, a_data}), .have(w_head[52]), .in_ram(in_ram[7]), .put(start & w_put), .w_row(next[7] ? block1[10:0] : block0[10:0]),
     .load(load[7]), .load_row(hw_addr[13:3]), .load_data(hw_data), .row(row[448 +: 64]), .hr_word(hr_words[3'd7]));
   assign hr_data  = hr_words[hr_addr[2:0]];
   assign hr_head  = head[hr_addr[S+2:3]];
@@ -181,11 +187,11 @@ module pk_slave import bench_types::*; #(
   for (genvar i = 0; i < 16; i++) begin : g_open
     localparam logic [3:0] I = i;
     wire set = a_done & (q_src == I), clr = d_done & (n_src == I);
-    logic [S-1:0] slot;  logic [31:0] since;
+    logic [S-1:0] slot;  logic [31:0] since, addr;
     assign o_n[i] = (o_v[i] | set) & ~clr;
     assign old[i] = o_v[i] & ~set & ~clr & (cycle - since > max_open);
-    always_ff @(posedge clock) if (set) begin slot <= ap[S-1:0]; since <= cycle; end
-    assign o_slot[I] = slot;  assign o_cycle[I] = since;
+    always_ff @(posedge clock) if (set) begin slot <= ap[S-1:0]; since <= cycle; addr <= q_addr; end
+    assign o_slot[I] = slot;  assign o_cycle[I] = since;  assign o_addr[I] = addr;
   end
   logic silent;
   pk_watch u_watch (.clock, .reset, .on, .cycle, .window, .finished, .saw(a_open), .skip(d_lost), .silent);

@@ -45,7 +45,7 @@ def main(path, conv):
              'Ua': [host(r['packets']) for r in R],
              'Ub': [per(r['packets']) - per(r['logic']) + host(r['logic']) for r in R],
              'null': [per(r['logicB']) - per(r['logic']) for r in R],
-             'replay': [per(r['base']) for r in R], 'load': [r['packets']['load'] for r in R]}
+             'replay': [per(r['base']) for r in R], 'load': [x['load'] for r in R for x in r.values()]}
         pool = [per(r[k]) for r in R for k in ('logic', 'logicB')]
         diff = sorted(abs(med(rnd.choices(pool, k=10)) - med(rnd.choices(pool, k=10))) for _ in range(4000))
         p95 = diff[int(.95 * len(diff))]
@@ -54,7 +54,8 @@ def main(path, conv):
         stops, reads = p['stops'] / cyc, p['ring_reads'] / cyc
         travel = p['bytes_up'] / cyc / READ + p['bytes_down'] / cyc / WRITE
         growth = 1 + ops[max(0, n - 2)] / OPS_LR10
-        print(f'\n{n} agents, {len(R)} repetitions')
+        print(f'\n{n} agents, {len(R)} repetitions, load of the machine {min(c["load"]):.1f} - {max(c["load"]):.1f}'
+              + (' TOO HIGH: SOMETHING ELSE WAS RUNNING' if max(c['load']) > 1.5 else ''))
         for k in ('replay', 'today', 'fixed', 'L', 'Ua', 'Ub', 'null'):
             print(f'  {k:7} {med(c[k]):8.3f} [{min(c[k]):.3f} - {max(c[k]):.3f}]')
         print(f'  noise p95 {p95:.3f}; operations {p["records"] / cyc:.4f} per cycle; one stop every {cyc / p["stops"]:.0f} cycles; '

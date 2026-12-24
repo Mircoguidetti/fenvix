@@ -2,7 +2,7 @@
 # Starts at every push of the trigger file; its lines are the parts to run: 3x3, 3x3f, 5x5, lr10-AGENTS (check_live.sh), patches-AGENTS
 # (corrupt.sh on recordings made and kept on the machine). Free standard machines, at most 6 together with the runs already going.
 # The chip Verilog has no license: it is downloaded on the machine and never printed or uploaded; the logs hold only counts, hashes and
-# the messages of the bench.
+# names of messages.
 name: uvm-packets
 on:
   push:
@@ -61,15 +61,16 @@ jobs:
           case ${{ matrix.part }} in lr10-*) export JOBS=2; T=${{ matrix.part }}; T=$((${T#lr10-} - 2));; *) T=;; esac
           time bash $P/build.sh both "$HOME/chip" "$HOME/out" $T > "$RUNNER_TEMP/build.log" 2>&1 && rc=0 || rc=$?
           grep -cE '^%Warning' "$RUNNER_TEMP/build.log" || true
-          grep -E '^%Error|^- Verilator: Wall' "$RUNNER_TEMP/build.log" | cut -c1-160 || true
+          grep -E '^- Verilator: Wall' "$RUNNER_TEMP/build.log" || true
           free -g; exit $rc
       - name: replays
         if: startsWith(matrix.part, 'patches')
         run: |
-          for k in today packets fixed; do bash $P/build.sh $k "$HOME/chip" "$HOME/r3_$k" > "$RUNNER_TEMP/$k.log" 2>&1 || { grep -E '^%Error' "$RUNNER_TEMP/$k.log" | cut -c1-160; exit 1; }; done
+          for k in today packets fixed; do bash $P/build.sh $k "$HOME/chip" "$HOME/r3_$k" > "$RUNNER_TEMP/$k.log" 2>&1 || { echo "$k not built: $(grep -c '^%Error' "$RUNNER_TEMP/$k.log") errors"; exit 1; }; done
           bash $P/ports_test.sh "$HOME/ports" | grep PORTS
       - name: run
         run: |
+          set +e
           (while sleep 300; do date -u +%T; free -m | sed -n 2p; done) &
           export LIMIT=12000
           case ${{ matrix.part }} in
@@ -82,6 +83,7 @@ jobs:
                     bash $P/corrupt.sh "$HOME/r3_today" "$HOME/r3_packets $HOME/r3_fixed" "$HOME/patches" "$REC/a${N}_s1_f0" "$HOME/two.hex" $N "$HOME/result.txt";;
             lr10-*) T=${{ matrix.part }}; bash $P/check_live.sh "$HOME/out" "$HOME/program.hex" ${T#lr10-} 1 0 "$HOME/result.txt" +WINDOW=120000 +MAX_OPEN=300000;;
           esac
+          rc=$?
           cat "$HOME/result.txt"
           case ${{ matrix.part }} in patches*) exit 0;; esac      # read by a person: some patches ask for more than the logic keeps
-          ! grep -q DIFFER "$HOME/result.txt" && grep -q '| SAME' "$HOME/result.txt"
+          exit $rc

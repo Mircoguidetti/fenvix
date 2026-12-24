@@ -257,6 +257,51 @@ def main(path, cores, outdir, randoms, seed=1):
         write(f'{bus}10', [line(x, bus, 'a', 'dready', 0) for x in range(k, r.n)], '+MAX_OPEN=9000', 'answers never taken: ages, windows, open at the end')
         write(f'{bus}11', [line(k, bus, 'a', 'param', m['param'])], '+MAX_OPEN=' + ('5' if bus == 'mem' else '1'), 'ages with a very short limit')
         write(f'{bus}valid', [line(k, bus, 'a', 'valid', 0)], '', 'request lost')
+    # ---- requests not aligned: the memory still answers word by word, also across blocks and at its end
+    mem_a = [e for e in ev if e[1] == 'mem' and e[2] == 'a']
+    lines = {}                                # the last data written to each block
+    for k, _, _, b, m in mem_a:
+        if m['opcode'] < 2:
+            lines.setdefault(m['address'] & ~63, []).append((k, m['data']))
+    full = lambda b, m: b == 0 and m['opcode'] == 4 and m['size'] == 6
+    gets = [e for e in mem_a if full(e[3], e[4])]
+    good = [e for e in gets if any(k < e[0] and d for k, d in lines.get(e[4]['address'], []))] or gets
+    for i, off in enumerate((8, 24, 56)):
+        e = good[len(good) * (i + 1) // 4]
+        write(f'get_off{off}', [line(e[0], 'mem', 'a', 'address', e[4]['address'] | off)], '', 'read not aligned')
+    e = good[len(good) // 3]
+    write('get_end', [line(e[0], 'mem', 'a', 'address', 0x8001FFC8)], '', 'read past the end of the memory')
+    write('get_before', [line(e[0], 'mem', 'a', 'address', 0x7FFFFFC8)], '', 'read that enters the memory')
+    puts = [i for i, e in enumerate(mem_a) if e[3] == 0 and e[4]['opcode'] == 0 and e[4]['size'] == 6]
+    for name, i, f in (('put_off8', puts[len(puts) // 3], lambda a: a | 8), ('put_off40', puts[len(puts) // 2], lambda a: a | 40), ('put_end', puts[-1], lambda a: 0x8001FFD0)):
+        write(name, [line(x[0], 'mem', 'a', 'address', f(x[4]['address'])) for x in mem_a[i:i + 8]], '', 'write not aligned')
+    # ---- a result in the cycle in which a window of silence ends: the memory looks before the scoreboard, a core after it
+    mmio_a = [e for e in ev if e[1] == 'mmio' and e[2] == 'a']
+    mmio_d = [e for e in ev if e[1] == 'mmio' and e[2] == 'd']
+    if mmio_a:
+        done = mmio_d[0][0]
+        core = (mmio_a[0][4]['address'] - 0x60000000) // 8 - 1
+        for who in ('mem', core) if 0 <= core < cores else ('mem',):
+            mine = [e for e in ev if e[1] == who and e[2] == 'a']
+            drop = [line(e[0], who, 'a', 'valid', 0) for e in mine[1:] if e[0] <= done + 2]
+            for j in (-1, 0, 1):
+                tag = 'mem' if who == 'mem' else 'core'
+                write(f'window_{tag}{j:+d}', drop, f'+WINDOW={done - mine[0][0] + j}', 'silence that ends with the first result')
+    # ---- answers without a request, in each cycle near the end of a window, and near the check of the ages
+    pairs = []
+    mem_d = [e for e in ev if e[1] == 'mem' and e[2] == 'd']
+    ends, starts = {}, [e for e in mem_a if e[3] == 0]
+    for e in mem_d:
+        ends.setdefault(e[4]['source'], []).append(e[0])
+    for x, y in zip(starts, starts[1:]):
+        if x[0] > lo and y[0] < next((k for k in ends[x[4]['source']] if k > x[0]), 0) and x[4]['source'] != y[4]['source'] and y[4]['opcode'] == 4:
+            pairs.append((y[0], x[4]['source']))
+    if pairs:
+        k, src = pairs[0]
+        for j in range(2, 42):
+            write(f'lost_window{j:02d}', [line(k, 'mem', 'a', 'source', src)], f'+WINDOW={k - starts[0][0] + j}', 'answer without a request when a window ends')
+        for n, (k, src) in enumerate([x for x in pairs if (x[0] + 1) % 256 > 215][:12]):
+            write(f'lost_age{n:02d}', [line(k, 'mem', 'a', 'source', src)], '+MAX_OPEN=1', 'answer without a request near the check of the ages')
     # ---- random ones
     fields = {ch: [n for n, _ in f if n != 'data'] for ch, f in zip('abcde', (A, B, C, D, E))}
     fields['bus'] = ['valid', 'opcode', 'param', 'size', 'source', 'address', 'mask', 'corrupt', 'dready']
