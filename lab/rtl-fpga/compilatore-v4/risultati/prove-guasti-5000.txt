@@ -1,4 +1,4 @@
-P6, guasti: 540 s
+P6, guasti: 516 s
    preso     3 divisione accettata per un altro chip: {'presi': 3, 'prove': 3}
    preso     3 divisione accettata per un altro numero di FPGA: {'presi': 3, 'prove': 3}
    preso     3 la riga di comando ignora --divisione: {'presi': 3, 'prove': 3}
@@ -42,7 +42,7 @@ P6, guasti: 540 s
    preso     3.2 un ingresso con il nome di una copia fra FPGA è accettato: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
    preso     3.3 a register also for words nobody reads: {'presi': 60, 'prove': 300}
    preso     3.3 nelle copie manca il posto del padrone: {'programmi': 260, 'presi dal controllo a parte': 95, 'presi': 95, 'eseguiti e diversi': 93, 'rifiutati': 40}
-   preso     3.3 numero della parola preso dalla posizione: {'programmi': 260, 'rifiutati': 40, 'presi dal controllo a parte': 61, 'presi': 61, 'eseguiti e diversi': 48}
+   preso     3.3 numero della parola preso dalla posizione: {'programmi': 260, 'presi dal controllo a parte': 61, 'presi': 61, 'eseguiti e diversi': 48, 'rifiutati': 40}
    preso     3.3 slots also for words nobody reads: {'presi': 53, 'prove': 300}
    preso     3.3 the command line ignores --tieni-parole: {'presi': 3, 'prove': 3}
    preso     3.3 un `next` non conta come lettura: {'programmi': 222, 'si ferma (KeyError)': 41, 'presi': 41, 'rifiutati': 37}
@@ -145,7 +145,15 @@ P6, guasti: 540 s
    preso     3.8 su disco lo spostamento non si tiene: {'presi': 3, 'prove': 120}
    preso     3.8 the command line ignores --sposta: {'presi': 3, 'prove': 3}
    preso     3.8 trees moved together with the memories: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with S=127: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with S=256: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with S=64: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with V=3: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with V=5: {'presi': 3, 'prove': 3}
    preso     3.8 trees moved with other parameters than today: {'presi': 11, 'prove': 300}
+   preso     3.8 trees moved with passi=2: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with passi=7: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with passi=9: {'presi': 3, 'prove': 3}
    preso     3.9 ISA version 1 in the document: {'presi': 260, 'prove': 300}
    preso     3.9 a core with only a constant output is not declared: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
    preso     3.9 always Rn 256 in the document: {'presi': 260, 'prove': 300}

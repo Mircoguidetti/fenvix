@@ -6,8 +6,10 @@ Esce con 1 se una prova non passa.
 import argparse
 import collections
 import contextlib
+import inspect
 import io
 import json
+import multiprocessing
 import os
 import pickle
 import random
@@ -614,6 +616,90 @@ def catene(_s=0):
     return conta
 
 
+def big_trees(seed):
+    """trees of up to 900 readers, where moving subtrees makes the Vcycle shorter and each parameter of the move counts. -> (chip, NX, NY, L)."""
+    r, f = random.Random(seed), fnx.Fnx()
+    f.nome, f.clock = 'big_trees', 'clk'
+    regs = [f.registro(f'r{j}', 16, j) for j in range(r.choice([8, 30, 80]))]
+    for t in range(r.choice([1, 2, 4])):
+        level = [r.choice(regs) for _ in range(r.choice([200, 500, 900]))]
+        ops = r.choice([['xor', 'add', 'sub'], ['mul', 'add']])
+        while len(level) > 1:
+            level = [f.op(r.choice(ops), 16, level[i:i + 2]) if i + 1 < len(level) else level[i] for i in range(0, len(level), 2)]
+        f.prossimo(regs[t], level[0])
+    for a, b in zip(regs[4 if len(regs) > 4 else 1:], regs):
+        f.prossimo(a, f.op('add', 16, [b, a]))
+    for x in regs[:4]:
+        if not f.regs[x].get('next'):
+            f.prossimo(x, regs[5])
+    f.uscita('o', f.op('xor', 16, [regs[0], regs[1]]))
+    f.uscita('q', regs[-1])
+    return fnx.leggi_testo(f.testo()), *r.choice([(2, 1), (2, 2), (3, 2), (4, 4)]), r.choice([3, 14])
+
+
+def one_tree(seed, n, regs):
+    """one tree of `n` leaves."""
+    r, f = random.Random(seed), fnx.Fnx()
+    f.nome, f.clock = 'one_tree', 'clk'
+    regs, ops = [f.registro(f'r{j}', 16, j) for j in range(regs)], ['add', 'mul', 'sub']
+    level = [f.op(r.choice(ops), 16, [r.choice(regs), r.choice(regs)]) for _ in range(n)]
+    while len(level) > 1:
+        level = [f.op(r.choice(ops), 16, level[i:i + 2]) if i + 1 < len(level) else level[i] for i in range(0, len(level), 2)]
+    f.prossimo(regs[0], level[0])
+    for a, b in zip(regs[1:], regs):
+        f.prossimo(a, f.op('add', 16, [b, a]))
+    f.uscita('o', regs[0])
+    return fnx.leggi_testo(f.testo())
+
+
+def moves(_s=0):
+    """§3.8: the trees move as in phase 2. The parameters of the move are the same ones, whatever they are; on bigger chips, where each parameter
+    counts, the program is the same. When the Vcycle does not get shorter the partition stays the one before the move (phase 2 may keep the moved one)."""
+    count, real, seen = collections.Counter(), C.SP.sposta, []
+
+    def recorded(*a, **k):
+        x = inspect.signature(real).bind(*a, **k)
+        x.apply_defaults()
+        seen.append({n: v for n, v in x.arguments.items() if n not in ('W', 'div', 'prova', 'errori', 'primo')})      # chip, partition, how to try: not parameters
+        return real(*a, **k)
+    C.SP.sposta = recorded
+    try:
+        for name, (f, NX, NY, L) in {**{f'big trees {s}': big_trees(s) for s in (102, 21, 6, 89)}, 'one tree': (one_tree(2, 200, 8), 4, 3, 3)}.items():
+            seen.clear()
+            o = C.Opzioni(NX, NY, 1, (1,), (1,), L, tieni_parole=True, sposta=True)
+            d1, p1, _i = CF.compila_fpga(f, 1, k=NX * NY, L=L, divisione=None, sposta=True, tab=TAB)
+            d2, p2, info = C.compila(f, 1, o, True)
+            o.sposta = False
+            still = C.compila(f, 1, o, True)[:2]
+            shorter = d2['vcpl'] < still[0]['vcpl']
+            right = d1['vcpl'] == d2['vcpl'] and ((d2, p2) == still if not shorter else sequenza(p1) == sequenza(p2) and 'spostati' in info['scelti'][0])
+            right = right and len(seen) == 2 and seen[0] == seen[1] and len(seen[0]) == 3 and shorter == (name in ('big trees 102', 'big trees 21', 'big trees 6'))
+            count[('as in phase 2, shorter' if shorter else 'same Vcycle: the partition stays') if right else 'SBAGLIATO'] += 1
+            count[f'{name}: Vcycle {d2["vcpl"]}, phase 2 {d1["vcpl"]}, without moving {still[0]["vcpl"]}, parameters {seen}'] += not right
+    finally:
+        C.SP.sposta = real
+    return count
+
+
+def library_from_nothing(_s=0):
+    """the C++ library is built in a folder that does not exist yet, once, and the file is used again after that."""
+    count, before = collections.Counter(), (tempi.COSTRUITI, tempi._so)
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            tempi.COSTRUITI, tempi._so = os.path.join(d, 'new', 'folder'), None
+            first = tempi.libreria()
+            files = os.listdir(tempi.COSTRUITI)
+            when = [os.stat(os.path.join(tempi.COSTRUITI, x)).st_mtime_ns for x in files]
+            same, tempi._so = tempi.libreria(), None
+            again = tempi.libreria()
+            right = same is first and again is not first and len(files) == 1 and files[0].endswith('.so')
+            right = right and [os.stat(os.path.join(tempi.COSTRUITI, x)).st_mtime_ns for x in os.listdir(tempi.COSTRUITI)] == when
+        finally:
+            tempi.COSTRUITI, tempi._so = before
+    count['library built once' if right else 'SBAGLIATO'] += 1
+    return count
+
+
 def limiti():
     """§3.4 e §3.7, ai bordi: quello che ci sta compila e gira come l'interprete, quello che non ci sta si rifiuta con il motivo di ogni seme."""
     conta = collections.Counter()
@@ -1196,6 +1282,14 @@ def process_counts(_s=0):
                     most = max(most, alive)
             count['never more processes than requested' if (done, most) == (7, wanted) else 'SBAGLIATO'] += 1
 
+        open(name, 'w', encoding='utf-8').close()             # a child whose parent died before it could ask to die with it: it does nothing
+        here, there = multiprocessing.Pipe(duplex=False)
+        orphan = multiprocessing.get_context('fork').Process(target=PR._figlio, args=(_mark, (name, 0), there, -1))
+        orphan.start()
+        orphan.join()
+        ok = orphan.exitcode == 1 and not os.path.getsize(name) and not here.poll()
+        count['child without its parent: stops' if ok else 'SBAGLIATO'] += 1
+
         def record(fun, jobs, wanted, *a):                    # to a file: legalization is started by a child
             jobs = list(jobs)
             with open(name, 'a', encoding='utf-8') as h:
@@ -1366,6 +1460,9 @@ def riga_di_comando():
             corri('--F', '2', '--toro', '3x2', '--semi', '1')
             r = corri(*sbagliata)
             guarda(r.returncode != 0 and 'NON COMPILATO' in r.stderr and not c_e(), f'{sbagliata}: {r.stderr[-300:]}, resta un programma: {c_e()}')
+        corri('--F', '2', '--toro', '3x2', '--semi', '1')
+        r = corri('--F', '2', '--toro', '3x2', '--semi', '1', '--passi', '3')      # a line written wrong: it does not start, and the old program stays
+        guarda(r.returncode != 0 and c_e(), f'--passi 3: code {r.returncode}, the old program is there: {c_e()}')
         with C.togli_vecchi(u):
             r = corri('--F', '2', '--toro', '3x2', '--semi', '1')
             guarda(r.returncode != 0 and 'sta scrivendo' in r.stderr, f'nome occupato: {r.stderr[-300:]}')
@@ -1373,6 +1470,8 @@ def riga_di_comando():
         for x in p.stdout:                                    # il primo candidato è scritto: i prossimi sono in corso
             if 'seme' in x:
                 break
+        r = corri('--F', '2', '--toro', '3x2', '--semi', '1')      # a real compilation keeps its name until it ends
+        guarda(r.returncode != 0 and 'sta scrivendo' in r.stderr and p.poll() is None, f'name in use by a running compilation: {r.stderr[-300:]}, first one {p.poll()}')
         guarda(not _uccidi(p), 'compilazione uccisa: i suoi processi restano vivi')
         p = subprocess.Popen([sys.executable, '-c', 'import sys, time; sys.path.insert(0, sys.argv[1]); import processi; '
                               'print("via", flush=True); list(processi.in_processi(lambda _x: time.sleep(60), [1, 2], 2))', QUI],
@@ -1749,6 +1848,8 @@ GUASTI = [                                                    # (nome, regola de
     ('removed memories are not written in the file', '3.1', testo(C, "        with open(uscita + '.tolti.txt'", "        tolti = [n for n in tolti if n[0] != 'm']\n        with open(uscita + '.tolti.txt'"), disco_uno),
     ('nothing alive: it stops without saying so', '3.1', testo(C, '    except (ErroreCompila4, morti.ErroreMorti, fronte', '    except morti.ErroreMorti:\n        sys.exit(0)\n    except (ErroreCompila4, fronte'), opzioni),
     ('trees moved with other parameters than today', '3.8', testo(C, "SP.sposta(W, r['div'], prova,", "SP.sposta(W, r['div'], prova, S=8, V=1, passi=1,"), uguale_uno),
+    *((f'trees moved with {x}', '3.8', testo(C, "SP.sposta(W, r['div'], prova,", f"SP.sposta(W, r['div'], prova, {x},"), moves)
+      for x in ('S=64', 'S=127', 'S=256', 'V=3', 'V=5', 'passi=2', 'passi=7', 'passi=9')),
     ('trees moved together with the memories', '3.8', testo(C.SP, 'if vs & con_mem or vs & gia:', 'if vs & gia:'), nei_semi(caso_uno, 142)),
     ('urgent work without connections given to KaHyPar', '3.4', testo(dividi4, 'if len(vs) <= k or not archi_u:', 'if len(vs) <= k:'), lambda _s: limiti()),
     ('another P in the document', '3.9', testo(documento, "'P': P_MAX", "'P': 65535"), caso_uno),
@@ -1856,6 +1957,12 @@ def main():
         c = catene()
         print('P1 e P2, catene di mux:', dict(+c))
         male += ['catene'] * bool(c['SBAGLIATO'])
+        c = moves()
+        print('P1, trees moved on bigger chips:', dict(+c))
+        male += ['moves'] * bool(c['SBAGLIATO'])
+        c = library_from_nothing()
+        print('P2, C++ library:', dict(+c))
+        male += ['library'] * bool(c['SBAGLIATO'])
         c = limiti()
         print('P2, ai limiti del core:', dict(+c))
         male += ['limiti'] * bool(c['SBAGLIATO'])

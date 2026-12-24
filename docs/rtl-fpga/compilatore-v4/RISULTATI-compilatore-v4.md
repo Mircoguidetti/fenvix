@@ -1,6 +1,6 @@
 # Compilatore v4, prima parte: risultati (24/12/2026)
 
-**Stato: corretti i rilievi del giro 7 con un secondo cambio di metodo (§4), giro 8 da fare.** Nessun difetto trovato nel compilatore.
+**Stato: corretti i rilievi del giro 8 con un terzo cambio di metodo (§4), giro 9 in corso.** Nessun difetto trovato nel compilatore.
 
 **Esito: la prima parte c'è e passa le prove del piano.** Da un FNX-IR esce un programma ISA v2 per 1-8 FPGA, con stato morto tolto, parole che
 nessuno legge non mandate, divisione fra i core in due passi con 3 divisioni, memorie in 1 core su N e registri in due parti.
@@ -14,7 +14,7 @@ Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** i programmi girano sul modello dell'ISA v2 della fase 3 e danno a ogni ciclo le uscite, i registri e le memorie dell'interprete del
-  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 173 guasti messi apposta nel codice, tutti presi, e un programma che cerca quello che le prove non guardano (P6; i suoi limiti sono nel §4).
+  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 181 guasti messi apposta nel codice, tutti presi, e un programma che cerca quello che le prove non guardano (P6; i suoi limiti sono nel §4).
 - **NON verificato:**
   - **La velocità vera.** Il VCPL (cicli di un Vcycle) è quello del calendario. Clock, trasporto fra le FPGA e scambio non ci sono: qui lo scambio è a fine Vcycle e non è contato.
   - **I core per FPGA** (12 × 8 per il 64 core, 18 × 18 per lr10) sono parametri, non misure: li decidono le sintesi.
@@ -31,9 +31,9 @@ Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se
 | P3 | Chip veri | **passa**, tabella sotto |
 | P4 | Stato morto contro `togli_morti.py` | **passa**: stesso testo su 57 circuiti a caso (in altri 3 non resta stato: `morti.py` si ferma, come vuole il piano, mentre `togli_morti.py` scrive un chip vuoto), PicoRV32, 3x3 e lr10 intero (12.631 fra registri e memorie tolti, stesso sha256). Il 3x3 **con** lo stato morto: VCPL 3.399 invece di 2.094 (un seme, senza `--sposta`, tutti e due). Con e senza, le uscite sono quelle del chip: 60 cicli con ingressi e registri a caso ogni 10, uguali all'interprete; delle 20 uscite ne cambiano 17 senza stato morto e 12 con (`p4-3x3-a-caso.txt`). Dal reset, in 100 cicli, è uguale ma non cambia nessuna uscita: lì contano solo registri e memorie |
 | P5 | Controllo a parte del programma finito | **0 errori** su ogni programma di P2, P3, P7 e P8. Gira a ogni compilazione e ferma |
-| P6 | Uscita uguale a quella rivista (`golden.py`, nuovo) | **passa**: 542 casi piccoli, tutto quello che si vede da fuori (programma, documento, candidati, file, righe stampate, motivi dei rifiuti, risposte del controllo) uguale impronta per impronta a quello fissato. Non dice se è giusto: dice che non è cambiato. Dura un quarto di minuto |
-| P6 | Guasti messi apposta | **passa**: 173 su 173 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
-| P6 | Che cosa le prove non guardano (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 64 pezzi: 55 hanno i guasti che li rompono, 9 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 20.130 programmi finiti rovinati apposta fanno uscire tutti i suoi 48 tipi di errore; i 1.278 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** 3.162 istruzioni cambiate a macchina, una alla volta: 2.916 viste da una prova, 246 senza effetto, ognuna con il motivo in `mutants.txt`, 0 scoperte |
+| P6 | Uscita uguale a quella rivista (`golden.py`, nuovo) | **passa**: 553 casi piccoli, tutto quello che si vede da fuori (programma, documento, candidati, file, righe stampate, motivi dei rifiuti, risposte del controllo) uguale impronta per impronta a quello fissato. Non dice se è giusto: dice che non è cambiato. Dura un quarto di minuto |
+| P6 | Guasti messi apposta | **passa**: 181 su 181 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
+| P6 | Che cosa le prove non guardano (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 65 pezzi: 56 hanno i guasti che li rompono, 9 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 20.130 programmi finiti rovinati apposta fanno uscire tutti i suoi 48 tipi di errore; i 1.278 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** 3.162 cambiamenti a macchina, uno alla volta: 2.946 visti da una prova; gli altri 216 stanno in `mutants.txt`, e per ognuno si è misurato che non cambia niente su tutti i circuiti provati che passano da lì (da 39 a 2.068: `coverage-reasons.txt`). Il log dei cambiamenti finisce con `FAILED` per una riga che mancava dall'elenco, aggiunta dopo: è spiegato lì |
 | P7 | Rocket a 64 core, 8 FPGA, toro 12 × 8 | **passa**: VCPL **3.603** con N 4, 3.594 con N 1; soglia 3.781 (§2) |
 | P8 | lr10 senza stato morto, 8 FPGA, toro 18 × 18, N 4 | **passa**: sta nei limiti, VCPL **2.556**, 0 errori del controllo, ogni FPGA da sola e la macchina intera uguali all'interprete. I due passi costano +1,2 %: non costano (§3) |
 
@@ -100,15 +100,24 @@ di revisione rilegge tutto il codice, e i giri sul codice sono qui sotto. Voti: 
 | 5 | 0 / 1 / 0 / 4 NON PULITO (`gstack/15`) | 0 / 4 / 1 / 4 NON PULITO (`gstack/15b`) | prove per i rilievi di sotto, poi riletto il §3 del piano cercando le altre regole senza un guasto (il giro 6 ne ha trovate ancora tre); frasi corrette; 19 guasti nuovi. Il compilatore non è cambiato |
 | 6 | 0 / 1 / 1 / 1 NON PULITO (`gstack/16`) | 0 / 1 / 0 / 2 NON PULITO (`gstack/16b`) | cambio di metodo (sotto): le quattro prove mancanti, poi `coverage_check.py`, che ha trovato altre regole senza prova e tre controlli mancanti in `controlla4.py`. 47 guasti nuovi |
 | 7 | 0 / 1 / 3 / 3 NON PULITO (`gstack/17`) | 0 / 5 / 5 / 2 NON PULITO (`gstack/17b`) | secondo cambio di metodo (sotto): uscite fissate (`golden.py`), cambiamenti a macchina da 1.359 a 3.162, più severo il controllo del programma finito. 9 guasti nuovi. Il compilatore non è cambiato |
+| 8 | 0 / 1 / 2 / 3 NON PULITO (`gstack/18`) | 0 / 0 / 3 / 2 PULITO (`gstack/18b`) | terzo cambio di metodo (sotto): i motivi di `mutants.txt` si misurano invece di leggerli (`coverage_check.py reasons`). Prova nuova sullo spostamento di alberi, 8 guasti nuovi. Il compilatore non è cambiato |
 
 In nessun giro è stato trovato un programma sbagliato uscito da una corsa normale.
+
+### Dopo il giro 8: terzo cambio di metodo
+Il giro 8 non ha trovato difetti nel compilatore né programmi sbagliati. Ha trovato una regola provata a metà e, per la terza volta, **motivi falsi in `mutants.txt`**: "questo cambiamento non ha effetto" era scritto a mano e riletto a mano.
+- **`coverage_check.py reasons`** adesso lo misura: ogni riga di `mutants.txt` si confronta con il compilatore di oggi su altri circuiti che passano davvero da quella riga: tutti se sono al più 2.500, se no 1.000 a caso; 380 se la riga gira in un altro processo o al caricamento, dove non si vede chi ci passa. Delle 246 righe, 11 un effetto ce l'avevano, comprese quelle trovate dai due revisori: i circuiti che lo mostrano sono entrati in `golden.py` (553 casi invece di 542). Altre 19 le vede una prova nuova. Ne restano 216, senza una differenza in 201.433 confronti.
+- **Alto, §3.8, spostamento di alberi "come oggi"** (gstack): il guasto di prima cambiava i tre parametri insieme e di molto, e uno più piccolo sfuggiva. La prova nuova (`moves`) guarda che i parametri siano quelli della fase 2, qualunque siano, e su cinque circuiti dove contano che esca lo stesso programma. Un guasto per ogni parametro, 8 su 8 presi.
+- **Medi.** A parità di Vcycle con una FPGA la fase 2 può tenere la divisione spostata, il v4 tiene quella di prima: programma giusto e lungo uguale, ora scritto nel piano e provato. Il limite sulle memorie grandi vale per tutte le memorie, non solo per quelle senza istruzioni: corretto nel LEGGIMI, con i numeri. Una prova lancia davvero due compilazioni insieme con lo stesso nome.
+- **Trovato da noi, misurando:** se il compilatore muore nell'istante in cui fa partire un processo, è la seconda guardia di `processi.py` a fermare il figlio. L'elenco la dava per inutile; ora ha la sua prova.
+- **Bassi.** Il log della ricompilazione di PicoRV32; "cambiamenti" e non "istruzioni"; la libreria costruita in una cartella vuota; `--passi 3`; i posti in una FPGA che non esiste. Trovato da noi: con più processi i motivi di un rifiuto escono nell'ordine in cui finiscono i candidati, e `golden.py` adesso non ne tiene conto.
 
 ### Dopo il giro 7: secondo cambio di metodo
 Il giro 7 ha trovato ancora regole che si possono togliere con le prove verdi, e che `coverage_check.py` non vedeva: cambiava solo condizioni, confini, costanti, segni e chiamate, e guardava solo se una regola aveva **un** guasto, non se il guasto copriva tutta la frase.
 Quindi, oltre alle prove che mancavano:
 - **`golden.py`**: 542 casi piccoli con l'impronta di tutto quello che esce. Chi toglie una regola qualsiasi che ha effetto su uno di questi casi se ne accorge, anche se nessuno aveva scritto una prova per quella regola. Prende i guasti dei revisori del giro 7 su cui l'abbiamo provato.
 - **`coverage_check.py`** prova anche istruzioni tolte o saltate, elementi, termini e argomenti in meno, ordini rovesciati, `not` tolti: 3.162 cambiamenti invece di 1.359. Prima di cominciare controlla che le prove passino senza cambiamenti, e i programmi rovinati che il controllo accetta li esegue.
-- **`controlla4.py`** rifiuta anche i documenti malformati: 48 tipi di errore invece di 42. PicoRV32 ricompilato oggi con questo controllo su 1, 2, 4 e 8 FPGA: 0 errori, e programma e documento uguali byte per byte a quelli eseguiti in P3.
+- **`controlla4.py`** rifiuta anche i documenti malformati: 48 tipi di errore invece di 42. PicoRV32 ricompilato oggi con questo controllo su 1, 2, 4 e 8 FPGA: 0 errori, e programma e documento uguali byte per byte a quelli eseguiti in P3 (`p3-pico-recompiled.txt`).
 
 | Voto | Regola | Trovato da | Prova nuova in `prove.py` |
 | --- | --- | --- | --- |
@@ -122,7 +131,7 @@ Rifacendo tutte le prove alla fine, uno dei 173 guasti (lavoro urgente senza leg
 
 I medi: motivi falsi in `mutants.txt` (rifatti tutti), `errors` verde anche con un controllo troppo buono, `mutants` verde anche con le prove rotte, il numero di parole del programma scritto nel documento, "ogni riga del codice" che non era vero.
 
-**Che cosa resta fuori, detto prima che lo trovi qualcuno:** un cambiamento a macchina è un cambiamento piccolo, in un punto solo; i testi dei messaggi non si cambiano (quelli che escono nei 542 casi li guarda `golden.py`); e nessuno di questi controlli dice che il piano è giusto. Quello lo dicono P2, P3, P7 e P8, che eseguono i programmi contro l'interprete.
+**Che cosa resta fuori, detto prima che lo trovi qualcuno:** un cambiamento a macchina è un cambiamento piccolo, in un punto solo; i testi dei messaggi non si cambiano (quelli che escono nei 553 casi li guarda `golden.py`); e nessuno di questi controlli dice che il piano è giusto. Quello lo dicono P2, P3, P7 e P8, che eseguono i programmi contro l'interprete.
 
 ### Dopo il giro 6: cambio di metodo
 I giri 5 e 6 avevano trovato lo stesso tipo di problema: una regola del piano che il codice rispetta ma che nessuna prova guarda. Cercarle a mano ne lasciava sempre qualcuna.

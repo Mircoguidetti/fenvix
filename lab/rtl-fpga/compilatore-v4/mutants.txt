@@ -1,6 +1,4 @@
-# At the exact boundary, with the pipeline full to the last register and the network full of arrivals, the other fix is tried first: it also makes the core fit, or refuses it.
-registri4 | sistema | LtE -> Lt | a + k + Rn <= R | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
-registri4 | sistema | LtE -> Lt | a <= R - Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+# Every line here is measured, not only explained: `coverage_check.py reasons` compares it with the code of today on the chips that reach it.
 
 # Changes only the report or a message: times, memory, numbers written and never used, cut text.
 compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
@@ -18,7 +16,6 @@ compila4 | compila_su_disco.fai | without the last argument | PR.in_processi(_la
 compila4 | scegli | slice without upper | r['errore'][:300] | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
 controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in FPGA vuote'] = sorted(vuote)
 controlla4 | controlla_fpga | slice without upper | male[:MAX] | err[f'larghezza sbagliata o nome mancante: {cosa}'].append(male[:MAX])
-controlla4 | controlla_scambi | slice without upper | mancano[:MAX] | err["copia in un'altra FPGA che nessuna casella riempie"].append(mancano[:MAX])
 controlla4 | controlla_scambi | slice without upper | sorted(set(where) - set(range(doc['F'])))[:MAX] | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
 controlla4 | controlla_scambi | sorted -> list | sorted(set(where) - set(range(doc['F']))) | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
 fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
@@ -37,18 +34,15 @@ dividi4 | _memorie_n | sorted -> list | sorted(con) | b = min(sorted(con), key=l
 dividi4 | _memorie_n | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
 
 # Cleanup: `disco` looks for every old file; the last one listed by the system is the lock itself, or a working file that nobody reads.
-compila4 | togli_vecchi | without the last | ('.fnxp.json', '.fnxp.bin', '.rapporto.json', '.tolti.txt') | vecchi = [uscita + n for n in ('.fnxp.json', '.fnxp.bin', '.rapporto.json', '.tolti.txt')]
 compila4 | togli_vecchi | without the last | os.listdir(lav) | vecchi += [os.path.join(lav, n) for n in os.listdir(lav) if n.startswith(('cand-', 'fpga', 'unito'))]
 
 # Cleanup: the lock file closes by itself with the error.
 compila4 | togli_vecchi | call removed | blocco.close()
 
 # Cleanup: the system closes pipes and processes by itself when the child ends; nobody reads the exit code.
-processi | _figlio | call removed | os._exit(1)
 processi | _figlio | call removed | tubo.close()
 processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
 processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre: #3
-processi | _figlio | constant + 1 | 1 | os._exit(1)
 processi | in_processi | call removed | p.join()
 processi | in_processi | call removed | p.join() #3
 processi | in_processi | call removed | tubo.close()
@@ -64,16 +58,8 @@ dividi4 | dividi | without term 2 | N < 1 or NX < 1 or NY < 1 or (passi not in (
 dividi4 | dividi | without term 3 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
 dividi4 | dividi | without term 4 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
 
-# Double guard: this damage always gives another error too (a wrong value, an output missing in its own FPGA, a register nobody expects there).
-controlla4 | controlla_scambi | without the last argument | porta.get(o, {}) | if nj is None or nj not in porta.get(o, {}).get(k, ()):
-controlla4 | controlla_scambi | without the last | doc['ingressi'].values() | where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
-controlla4 | controlla_scambi | without the last | places | where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
-controlla4 | controlla_scambi | without the last | v['parole'] | where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places] #2
-
-# Estimate of which instructions are worth moving and in which order (§3.6 b): it only changes which correct program comes out. Registers are assigned and counted again after every move, and a core beyond the limits is refused (`guarda_registri`, `caso`).
+# Estimate of which instructions are worth moving and in which order (§3.6 b), too small a change to move anything on the chips tried. Registers are assigned and counted again after every move, and a core beyond the limits is refused (`guarda_registri`, `caso`).
 registri4 | - | constant + 1 | 200 | MARGINI = (200, 60, 15, 0)
-registri4 | _Conti.__init__ | Sub -> Add | R - Rn | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #2
-registri4 | _Conti.__init__ | constant + 1 | 1 | self.peso_inv = sum((b for _a, b in P.picco.values())) / max(1, n_inv)
 registri4 | _Conti.__init__ | constant + 1 | 1 | self.peso_op = sum((a for a, _b in P.picco.values())) / max(1, n_op)
 registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32))
 registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #2
@@ -85,7 +71,6 @@ registri4 | _Conti.delta | if always | d['rd'] is not None | if d['rd'] is not N
 registri4 | _Conti.delta | if always | x in meno | if x in meno:
 registri4 | _gruppi | LtE -> Lt | sum((len(g.gruppi[v]) for v in vs)) <= S | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
 registri4 | _gruppi | call removed | visti.add((vs, a))
-registri4 | _gruppi | if always | c in P.copie[x] | if c in P.copie[x]:
 registri4 | _gruppi | if always | x in next_di | if x in next_di:
 registri4 | _gruppi | without term 1 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
 registri4 | _gruppi | without term 2 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
@@ -105,11 +90,8 @@ registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.ec
 registri4 | _riparti | if never | C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
 registri4 | _riparti | if never | not mosse | if not mosse:
 registri4 | _riparti | if never | ora <= 1e-09 | if ora <= 1e-09:
-registri4 | _riparti | if never | vs & mossi | if vs & mossi:
-registri4 | _riparti | line removed | continue
 registri4 | _riparti | line removed | continue #2
 registri4 | _riparti | line removed | continue #5
-registri4 | _riparti | line removed | mossi |= vs
 registri4 | _riparti | sorted -> list | sorted((q for v in vs for q in g.gruppi[v])) | istr = [sorted((q for v in vs for q in g.gruppi[v])) for vs, _a in gruppi]
 registri4 | _riparti | without term 1 | d != c and D.salti(c, d, NX, NY) <= V | vicini = [d for d in range(NX * NY) if d != c and D.salti(c, d, NX, NY) <= V]
 registri4 | _riparti | without term 2 | coda and C.eccesso(C.usa[c]) > 0 | while coda and C.eccesso(C.usa[c]) > 0:
@@ -125,7 +107,6 @@ documento | parte | Mult: only the left side | [0] * 32 | return {'p': p, 'NX': 
 documento | parte | Mult: only the right side | [0] * 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
 documento | parte | constant + 1 | 0 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
 documento | parte | constant + 1 | 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
-documento | parte | sorted -> list | sorted(core) | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
 documento | parte | without the last argument | getattr(W, 'tabella', [0] * 32) | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
 documento | unisci | if never | len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1 | if len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1:
 
@@ -141,18 +122,11 @@ registri4 | scegli | without term 2 | len(reg) != len(a) + len(b) or len(rp.keys
 # Guard against something that cannot happen today: a word to send without an owner in that FPGA.
 fronte | _caselle | if never | len(q.esporta) != len(casella[q.p]) | if len(q.esporta) != len(casella[q.p]):
 
-# Guard for an instant: the parent dying between the birth of the child and `prctl`. That children die with the parent is proved by `riga_di_comando`.
-processi | _figlio | without term 2 | _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
-
 # How long before its read a delayed `SEND` arrives: the plan says "later", not how much. The program is still checked.
 registri4 | sistema | constant + 1 | 0 | testa[z.n] = max(0, P.prima[z.dest, z.x] - T.durata(z, L) - MARGINI[margine[z.dest]])
-registri4 | sistema | without the last | P.nodi | for z in P.nodi:
 
 # Leave for programs this compiler does not write: it never reuses the register of an input or of an arrival within the Vcycle.
 controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r) in host:
-
-# Never gets there, or `argparse` itself says so later: required options not given.
-compila4 | main | without argument choices | a.add_argument('--passi', type=int, choices=[1, 2], default=2, help='passi della divisione fra i core')
 
 # Never gets there: defaults of internal arguments. The command line passes them all, and `opzioni` checks its defaults.
 dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03):
@@ -328,7 +302,7 @@ registri4 | scegli | sorted -> list | sorted(fn.get(c, ())) | a, b, k = (sorted(
 registri4 | scegli | sorted -> list | sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
 registri4 | scegli | without the last | P.parti.items() | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
 
-# Same result: the piece comes back from the process instead of from the file.
+# Same result: `prepara`, the only one that calls it with a file, always gives a name.
 fronte | _una | if never | nome is None | if nome is None:
 
 # Same result: the place of the owner is written right after, on top of the one of the copy.
@@ -369,20 +343,10 @@ dividi4 | _pezzi | without term 2 | passi == 2 and esporta | urg = RD.urgenti(W,
 
 # The C++ library is rebuilt, or not kept: same code, only slower.
 tempi | - | without the last argument | os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4') | COSTRUITI = os.environ.get('FNX_COSTRUITI', os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4'))
-tempi | libreria | call removed | os.makedirs(COSTRUITI, exist_ok=True)
-tempi | libreria | call removed | os.replace(tmp, nome)
-tempi | libreria | call removed | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
-tempi | libreria | if always | _so is None | if _so is None:
-tempi | libreria | if always | not os.path.exists(nome) | if not os.path.exists(nome):
-tempi | libreria | if never | not os.path.exists(nome) | if not os.path.exists(nome):
-tempi | libreria | line removed | tmp = f'{nome}.{os.getpid()}'
 tempi | libreria | negated | True | os.makedirs(COSTRUITI, exist_ok=True)
 tempi | libreria | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
 tempi | libreria | without argument check | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
 tempi | libreria | without argument exist_ok | os.makedirs(COSTRUITI, exist_ok=True)
-tempi | libreria | without the last argument | os.environ.get('CXX', 'g++') | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
-tempi | libreria | without the last argument | os.replace(tmp, nome)
-tempi | libreria | without the not | not os.path.exists(nome) | if not os.path.exists(nome):
 
 # The Vcycle of a single instruction lasts at least L >= 1 cycles: with L 1 and one instruction it would be 2 instead of 1.
 tempi | tempi | constant + 1 | 1 | P.vcpl = max(1, int((t + coda).max()))

@@ -88,3 +88,35 @@ mutants seen by: {'golden': 2444, 'rimedi': 211, 'limiti': 65, 'nobody': 246, 'l
 NOT SEEN: registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
 FAILED
 Thu Dec 24 03:40:53 UTC 2026
+
+# After round 8, the lines of mutants.txt that the new tests notice (the compiler has not changed): 246 - 30 = 216 left, all measured in coverage-reasons.txt.
+SEEN library (OSError) : tempi | libreria | without the not | not os.path.exists(nome) | if not os.path.exists(nome):
+SEEN library (CalledProcessError) : tempi | libreria | call removed | os.makedirs(COSTRUITI, exist_ok=True)
+SEEN library (NameError) : tempi | libreria | line removed | tmp = f'{nome}.{os.getpid()}'
+SEEN library (FileNotFoundError) : tempi | libreria | call removed | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+SEEN library (TypeError) : tempi | libreria | without the last argument | os.environ.get('CXX', 'g++') | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+SEEN library (OSError) : tempi | libreria | call removed | os.replace(tmp, nome)
+SEEN library (TypeError) : tempi | libreria | without the last argument | os.replace(tmp, nome)
+SEEN library (OSError) : tempi | libreria | if never | not os.path.exists(nome) | if not os.path.exists(nome):
+SEEN library : tempi | libreria | if always | not os.path.exists(nome) | if not os.path.exists(nome):
+SEEN library : tempi | libreria | if always | _so is None | if _so is None:
+SEEN golden random 1107 : registri4 | _Conti.__init__ | constant + 1 | 1 | self.peso_inv = sum((b for _a, b in P.picco.values())) / max(1, n_inv)
+SEEN golden random 4641 : registri4 | _Conti.__init__ | Sub -> Add | R - Rn | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #2
+SEEN golden random 6315 : registri4 | _gruppi | if always | c in P.copie[x] | if c in P.copie[x]:
+SEEN golden random 3083 : registri4 | _riparti | line removed | continue
+SEEN golden random 3083 : registri4 | _riparti | if never | vs & mossi | if vs & mossi:
+SEEN golden random 3083 : registri4 | _riparti | line removed | mossi |= vs
+SEEN golden random 8539 : registri4 | sistema | LtE -> Lt | a <= R - Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+SEEN golden random 7254 : registri4 | sistema | LtE -> Lt | a + k + Rn <= R | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+SEEN golden checker 228 : registri4 | sistema | without the last | P.nodi | for z in P.nodi:
+SEEN golden random 1263 : documento | parte | sorted -> list | sorted(core) | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+SEEN disco 12 : compila4 | togli_vecchi | without the last | ('.fnxp.json', '.fnxp.bin', '.rapporto.json', '.tolti.txt') | vecchi = [uscita + n for n in ('.fnxp.json', '.fnxp.bin', '.rapporto.json', '.tolti.txt')]
+SEEN comando : compila4 | main | without argument choices | a.add_argument('--passi', type=int, choices=[1, 2], default=2, help='passi della divisione fra i core')
+SEEN errors : controlla4 | controlla_scambi | without the last | doc['ingressi'].values() | where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
+SEEN errors : controlla4 | controlla_scambi | without the last | v['parole'] | where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places] #2
+SEEN errors : controlla4 | controlla_scambi | without the last | places | where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
+SEEN golden checker 202 : controlla4 | controlla_scambi | slice without upper | mancano[:MAX] | err["copia in un'altra FPGA che nessuna casella riempie"].append(mancano[:MAX])
+SEEN errors (AttributeError) : controlla4 | controlla_scambi | without the last argument | porta.get(o, {}) | if nj is None or nj not in porta.get(o, {}).get(k, ()):
+SEEN processi : processi | _figlio | without term 2 | _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
+SEEN processi : processi | _figlio | call removed | os._exit(1)
+SEEN processi : processi | _figlio | constant + 1 | 1 | os._exit(1)
