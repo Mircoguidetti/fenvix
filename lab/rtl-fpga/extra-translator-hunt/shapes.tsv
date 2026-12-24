@@ -29,3 +29,10 @@ disable	-hold	0/1	0	53	0	0	0	0	241	0	0	0
 disable_edge	-hold	0/1	0	0	0	0	0	0	294	0	0	0
 break	-hold	0/1	0	1	0	0	0	0	293	0	0	0
 continue	-hold	0/1	0	53	0	0	0	0	241	0	0	0
+edge	-wrap	0/1	0	0	0	0	0	0	105	0	0	0
+edge_blocking	-wrap	0/1	0	0	0	0	0	0	105	0	0	0
+return_edge	-wrap	0/1	0	0	0	0	0	0	294	0	0	0
+edge_own	-wrap	0/1	0	0	0	0	0	0	105	0	0	0
+memory_own	-wrap	0/1	0	0	0	0	0	0	105	0	0	0
+comb	-wrap	0/1	0	0	0	0	0	0	105	0	0	0
+latch	-wrap	0/1	0	0	0	0	0	0	105	0	0	0

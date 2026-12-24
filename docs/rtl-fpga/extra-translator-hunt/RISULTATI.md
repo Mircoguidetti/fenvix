@@ -5,14 +5,15 @@
 - Nel numero 4 lo standard ammette tutti e due i valori. Anche qui manca l'avviso.
 - Nel numero 11 il valore sbagliato è il nostro.
 
-Lavoro in corso. Traduttore provato: commit `1502b58d`.
+Caccia finita la notte del 24/12/2026. Traduttore provato: commit `1502b58d`.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato (MISURATO il 24/12/2026): i circuiti di `lab/rtl-fpga/extra-translator-hunt/cases/`, uno per volta con `front/check.py`. L'esito di ognuno sta in `results.tsv`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
+- Verificato: gli stessi circuiti dentro un altro modulo (`wrapped.py`), con l'ultimo Verilator (`-newer`) e contro un altro simulatore (`other_simulator.py`).
 - Verificato: ognuno degli undici errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
-- In parte: sette prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `two_writers.py`: due processi con clock che scrivono parti diverse della stessa variabile. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case.
+- In parte: sette prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `two_writers.py`: due processi con clock che scrivono parti diverse della stessa variabile. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case. Con `-wrap` una parte di queste prove è rifatta dentro un altro modulo.
 - In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati nove: vedi "Sbagli che facciamo uguali alla 5.054".
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
 - Verificato: la caccia vede gli errori che ci sono. `test_hunt.py` li ritrova tutti, anche nascosti fra pezzi giusti.
@@ -557,7 +558,11 @@ Sono escluse apposta le coppie con la forma degli errori 1 e 4.
 | clock2_together, giudice normale, solo in parte | 568 | 526 | 0 | 4 | 38 | 0 | 0 | 0 |
 | edges, giudice normale, solo in parte | 568 | 568 | 0 | 0 | 0 | 0 | 0 | 0 |
 | one_process, giudice normale, solo in parte | 1030 | 1030 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 13526 | 12852 | 0 | 138 | 536 | 0 | 0 | 0 |
+| same_edge, giudice `-wrap`, solo in parte | 432 | 384 | 0 | 26 | 22 | 0 | 0 | 0 |
+| comb, giudice `-wrap`, solo in parte | 432 | 431 | 1 | 0 | 0 | 0 | 0 | 0 |
+| gated, giudice `-wrap`, solo in parte | 432 | 392 | 0 | 0 | 40 | 0 | 0 | 0 |
+| derived, giudice `-wrap`, solo in parte | 432 | 400 | 0 | 0 | 32 | 0 | 0 | 0 |
+| **totale** | 15254 | 14459 | 1 | 164 | 630 | 0 | 0 | 0 |
 
 ### Prova sistematica, due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`) (`two_writers.tsv`)
 
@@ -573,7 +578,9 @@ Sono escluse apposta le coppie con la forma degli errori 1 e 4.
 | clock2, giudice `-hold`, solo in parte | 184 | 184 | 0 | 0 | 0 | 0 | 0 | 0 |
 | clock2_together, giudice `-hold`, solo in parte | 184 | 178 | 0 | 6 | 0 | 0 | 0 | 0 |
 | reset_too, giudice `-hold`, solo in parte | 184 | 178 | 0 | 6 | 0 | 0 | 0 | 0 |
-| **totale** | 3195 | 3132 | 0 | 63 | 0 | 0 | 0 | 0 |
+| same_edge, giudice `-wrap`, solo in parte | 231 | 231 | 0 | 0 | 0 | 0 | 0 | 0 |
+| clock2_together, giudice `-wrap`, solo in parte | 231 | 231 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 3657 | 3594 | 0 | 63 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, un vettore scritto a pezzi da tre processi (`drivers.py`) (`drivers.tsv`)
 
@@ -587,7 +594,13 @@ Sono esclusi apposta i modi con la forma dell'errore 3: restano 640 terne su 1.0
 | 120, giudice normale, solo in parte | 110 | 52 | 0 | 0 | 44 | 14 | 0 | 0 |
 | 201, giudice normale, solo in parte | 110 | 52 | 0 | 0 | 44 | 14 | 0 | 0 |
 | 210, giudice normale, solo in parte | 110 | 52 | 0 | 0 | 44 | 14 | 0 | 0 |
-| **totale** | 870 | 412 | 0 | 0 | 365 | 93 | 0 | 0 |
+| 012, giudice `-wrap`, solo in parte | 70 | 32 | 0 | 0 | 27 | 11 | 0 | 0 |
+| 021, giudice `-wrap`, solo in parte | 70 | 32 | 0 | 0 | 27 | 11 | 0 | 0 |
+| 102, giudice `-wrap`, solo in parte | 70 | 32 | 0 | 0 | 27 | 11 | 0 | 0 |
+| 120, giudice `-wrap`, solo in parte | 70 | 32 | 0 | 0 | 27 | 11 | 0 | 0 |
+| 201, giudice `-wrap`, solo in parte | 70 | 32 | 0 | 0 | 27 | 11 | 0 | 0 |
+| 210, giudice `-wrap`, solo in parte | 70 | 32 | 0 | 0 | 27 | 11 | 0 | 0 |
+| **totale** | 1290 | 604 | 0 | 0 | 527 | 159 | 0 | 0 |
 
 ### Prova sistematica, tutte le forme piccole di if e salti (`shapes.py`) (`shapes.tsv`)
 
@@ -623,7 +636,14 @@ Sono esclusi apposta i modi con la forma dell'errore 3: restano 640 terne su 1.0
 | disable_edge, giudice `-hold` | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
 | break, giudice `-hold` | 294 | 293 | 0 | 1 | 0 | 0 | 0 | 0 |
 | continue, giudice `-hold` | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
-| **totale** | 5796 | 5475 | 0 | 321 | 0 | 0 | 0 | 0 |
+| edge, giudice `-wrap` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| edge_blocking, giudice `-wrap` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| return_edge, giudice `-wrap` | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
+| edge_own, giudice `-wrap` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| memory_own, giudice `-wrap` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| comb, giudice `-wrap` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch, giudice `-wrap` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 6720 | 6399 | 0 | 321 | 0 | 0 | 0 | 0 |
 
 Gruppi non provati: `comb_6`, `comb_two_6`, `latch_6`, `edge_6`, `edge_blocking_6`, `reset_6`, `comb_own_6`, `two_own_6`, `edge_own_6`, `memory_own_6`, `return_6`, `return_edge_6`, `disable_6`, `disable_edge_6`, `break_6`, `continue_6`, `break_long_6`, `break_edge_6`.
 

@@ -9,3 +9,5 @@ other_edge	-hold	0/10	0	0	0	0	0	0	184	0	0	0
 clock2	-hold	0/10	0	0	0	0	0	0	184	0	0	0
 clock2_together	-hold	0/10	0	6	0	0	0	0	178	0	0	0
 reset_too	-hold	0/10	0	6	0	0	0	0	178	0	0	0
+same_edge	-wrap	0/8	0	0	0	0	0	0	231	0	0	0
+clock2_together	-wrap	0/8	0	0	0	0	0	0	231	0	0	0
