@@ -10,7 +10,8 @@ rom=$(one '*rom*.39.scr.vmem'); otp=$(one 'img_rma*.vmem'); flash=$(one "${progr
 busy() { read -r _ u n s i w q sq _ < /proc/stat; local a=$((u + n + s + q + sq)); sleep 3; read -r _ u n s i w q sq _ < /proc/stat; echo $((u + n + s + q + sq - a)); }
 [ "$(busy)" -lt 30 ] || { echo "something else is running on this machine"; exit 3; }     # 30 ticks = 0.1 of one core for 3 s
 name=$(basename "$1")-$program${limit:+-$limit}; dir=$(mktemp -d "$logs/$name.XXXX"); cd "$dir"
-args=(--meminit=rom,"$rom" --meminit=flash0,"$flash" --meminit=otp,"$otp" +UARTDPI_LOG_uart0=uart0.txt ${limit:+--term-after-cycles=$limit})
+# without these two the bench draws the speed of the entropy source at random: the values are those that all.sv has (SYNTHESIS)
+args=(+rng_srate_value=120 +entropy_rate_value=5 --meminit=rom,"$rom" --meminit=flash0,"$flash" --meminit=otp,"$otp" +UARTDPI_LOG_uart0=uart0.txt ${limit:+--term-after-cycles=$limit})
 from=$(date +%s.%N)
 rc=0; "$sim" "${args[@]}" > out.txt 2> err.txt < /dev/null || rc=$?
 to=$(date +%s.%N)
