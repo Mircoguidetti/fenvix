@@ -1,0 +1,23 @@
+# GitHub Actions run 51650609132, commit 915c21ab, job lr10 (size): published chip in Verilator, one thread; the EXPECTED lines are in expected.txt
+Model name:                              Intel(R) Xeon(R) 6975P-C
+@               16274: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 16274 cycles in 45.393 seconds (0.359)
+N4A4 SIZE 8192 max_addr 2895 letture 192 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 50f44b1fd67392a8
+run: exit 0, 45.4 s, peak 61 MiB
+== 2 laps, 1024 repetitions: 0
+original-10x10/try-2-1024.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797, report
+@              520330: Test passed
+Finished after 520330 cycles in 1777.865 seconds (0.293)
+N4A4 SIZE 8192 max_addr 7943 letture 9360 scritture 3584 ultimo_ciclo_scrittura 490890 impronta_scritture f3afe447eaedd000 impronta_64KiB f7d43cd03f1c269a
+97 cores, first mmio write at cycle 491636; cycles of a core 432456-449716; useful instructions 122669-122671; per cycle: lowest 0.273 (core 57), median 0.280, highest 0.284
+chosen: 2 laps, 1024 repetitions
+original-10x10/program.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+original-10x10/program-wrong.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797, WRONG on purpose at 96
+== the program
+@              491403: Test passed
+Finished after 491403 cycles in 1368.759 seconds (0.359)
+N4A4 SIZE 8192 max_addr 7943 letture 9360 scritture 3584 ultimo_ciclo_scrittura 490890 impronta_scritture f3afe447eaedd000 impronta_64KiB bdb5fa17a8b3710f
+== one expected result wrong (core 96)
+@              489363: Test failed with toHost                   98
+%Error: src/SimMMIOToHostSnooper.sv:43: Verilog $stop
