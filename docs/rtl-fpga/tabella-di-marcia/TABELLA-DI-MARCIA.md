@@ -49,9 +49,11 @@ Le tappe 1-4 si sovrappongono: per questo la 4 può chiudere prima della 3 (l'ul
 | U3-U5b, registri interni e casi difficili | 05/01 | i banchi veri li usano |
 | U5, banchi UVM pubblici sul modello gratis | 08/01 | la prima prova vera, **prima** di chiedere i soldi della tappa 6. Oggi dei tre banchi provati solo uno passa il convertitore |
 | **Pacchetti UVM** | 17/01, o 7/02 | sono quelli che alzano la velocità che vede il cliente |
-| Stampa, fine del test, memorie da file, prove RISC-V sul modello | 21/01, dopo il programma host | i test veri le usano. Quel lavoro l'hai fermato tu il 22/12. Memorie da file riaperte: **sì di Mirco, 24/12**. Per stampa, fine del test e prove RISC-V serve ancora il tuo sì |
+| **Memorie riempite da file** (sì di Mirco, 24/12), prima in copia e poi nei file veri | partite il 24/12; in copia 27/12, o 29/12; nei file veri 10/01, o 21/01 | molti chip leggono il loro programma da un file all'accensione. In copia non aspettano il programma host; nei file veri sì |
+| **Memorie più grandi di 64 KiB divise fra più core** | in copia 04/01, o 10/01; nei file veri con le memorie da file, 10/01 o 21/01 | un core del motore tiene al massimo 64 KiB, e oggi il compilatore rifiuta una memoria più grande. Serve a OpenTitan e ai chip grandi. Comincia dopo le memorie da file in copia e il compilatore. Stimato 3 giorni, 6 con intoppi (la stima di prima, per due core, era 3-5): può arrivare a 11 senza spostare le altre prove (l'innesto nei file veri va al 14/01), e il lancio si sposta solo oltre i 33 (`calendar.py`). È chiuso quando una memoria da 131.072 × 76 bit con un'immagine è uguale a Verilator dal ciclo 0, con 1 e con 2 FPGA, leggendo e scrivendo ai due lati di ogni confine fra i pezzi. Il limite di `legalizza.py` resta: alzarlo da solo fa perdere i bit alti dell'indirizzo senza avviso. Quanto rallenta il chip non è misurato: il lavoro lo misura, provando la divisione prima e dopo le letture anticipate |
+| Stampa, fine del test, prove RISC-V sul modello | 21/01, dopo il programma host | i test veri le usano. Quel lavoro l'hai fermato tu il 22/12: per questi serve ancora il tuo sì |
 | Guscio sulla FPGA vera | 15/02 | collega il banco alle 8 schede, dentro la tappa 7 |
-| **OpenTitan come misura contro VCS** (`../opentitan/PIANO.md`), da O1a a O3 sul modello | O1a può partire subito; O2 dopo la tappa 1 e le memorie da file (sì di Mirco, 24/12); O3 dopo la tappa 3 | chip vero con le ore di VCS già pubblicate: dice se siamo nell'ordine di grandezza giusto, non prova il 5×. O4, sulle FPGA, dopo la tappa 5 o 6 e solo con un sì di Mirco |
+| **OpenTitan come misura contro VCS** (`../opentitan/PIANO.md`), da O1a a O3 sul modello | O1a può partire subito; O2 dopo la tappa 1, le memorie da file e le memorie grandi; O3 dopo la tappa 3 | chip vero con le ore di VCS già pubblicate: dice se siamo nell'ordine di grandezza giusto, non prova il 5×. O4, sulle FPGA, dopo la tappa 5 o 6 e solo con un sì di Mirco |
 | P3, prova con VCS, Xcelium o Questa | da decidere | serve una licenza: costo e sì a parte |
 
 Perché il Piano B conta: su 280 aziende guardate, 18 nominano Verilator e 83 nominano UVM o un simulatore a pagamento senza Verilator (`mercato/MERCATO.md`). Il Piano B è la strada per arrivarci, ma **non è provato**: se le licenze del cliente si possono usare su AWS non è verificato, e quante aziende pagherebbero non si sa. Quindi le 83 non sono ancora il nostro mercato.
@@ -131,7 +133,7 @@ Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi ca
 | Solo se il numero è sotto 5,5× | sì a rimisurare dopo il lavoro sul compilatore | 267 €, dalla riserva |
 | Metà febbraio | sì alla prova UVM sulle FPGA. I 178 € coprono solo 5 ore di 8 FPGA: tre corse del test da 8 ore ne vogliono circa 10, più Verilator. Sono circa 110 € in più, da confermare allora | 178 € + circa 110 €, tetto 294 € più quelle ore |
 | **Adesso** | sì a preparare i primi 25 chip | 0 € |
-| Fatto | riaprire le memorie riempite da file: **sì di Mirco, 24/12**. Quando parte lo dice gstack (regola 3 del progetto) | 0 € |
+| Fatto | riaprire le memorie riempite da file: **sì di Mirco, 24/12**. Partito il 24/12 in un thread suo | 0 € |
 | Metà febbraio | sì a far girare i chip sulle FPGA vere (tappa 7b) | 246 €, tetto 591 € |
 | Metà febbraio | sì alla prova di un estraneo, e chi è | 178 €, tetto 294 € |
 | Con il primo cliente, dopo il 4× | sì alla prova del 5× contro VCS, e chi paga le ore delle FPGA | 17,80 € l'ora per 8 FPGA; ore da stimare. Fuori dal totale |
@@ -191,3 +193,4 @@ gstack 1.114.1.0 (commit 225af30), letto e seguito a mano; revisore esterno = un
 | 12, prova sui chip, seconda versione | – | – | 0 / 0 / 3 / 5 **PULITO** (`gstack/19`) | corretti tutti: soglia dei medi misurata, scorta di grandi, frasi dopo il secondo esame |
 | 13, prova sui chip, rilettura finale | – | – | 0 / 0 / 0 / 0 **PULITO** (`gstack/20`) | niente da correggere |
 | 14, condizione con UVM contro VCS | 0 / 1 / 5 / 4 (`gstack/21`) | – | 0 / 0 / 2 / 4 **PULITO** | corretti tutti: motore che serve per il 4×, due passaggi separati, prova del 5× senza data né costo, P3 solo con il permesso del venditore |
+| 15, memorie da file e memorie grandi | – | 0 / 0 / 3 / 2 **PULITO** (`gstack/22`) | 0 / 0 / 0 / 2 **PULITO** | corretti tutti: prova di chiusura, velocità da misurare, l'innesto delle memorie grandi insieme a quelle da file, margini 11 e 33 giorni. Rilettura con un revisore nuovo: 0 / 0 / 0 / 2 **PULITO**, corretti |
