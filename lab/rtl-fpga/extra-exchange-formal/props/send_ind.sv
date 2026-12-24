@@ -517,6 +517,11 @@ module send_ind (
     hok0 = h[135:128] == tn && h[143:136] == 8'(tc) && (kind ? h[256 + 16*ci +: 16] == cv && h[143:136] > 8'(ci) : h[127:64] == {t_k, t_run, t_lot} && (5'(ci) < tc || h[256 + 16*ci +: 16] == 0)); endfunction
   function automatic logic hok(input logic [511:0] h);
     hok = hok0(h) && h[191:160] == ~(crc_line({h[511:192], 32'd0, h[159:0]}) ^ dut.crc_advance(t_s)); endfunction
+  // `sent_h`: a copy of the header of the message followed, taken when it goes into its slot. Its CRC is worked out here, once; every slot, and what goes to the
+  // bus, is then only compared with the copy
+  logic [511:0] sent_h; always_ff @(posedge clk) if (loc == Z3) sent_h <= {dut.z3_h[511:192], dut.z3_c, dut.z3_h[159:0]};
+  wire late = loc == MF || on_bus || loc == DONE;
+  logic [3:0] mine_h; always_ff @(posedge clk) if (rst) mine_h <= '0; else if (dut.z3_v) mine_h[dut.mw[1:0]] <= loc == Z3;
   function automatic logic m_ok(input logic [BM-1:0] m); m_ok = m[BB+33 +: 4] == t_p && m[BB +: 9] == 9'(tn) + 9'd1 && (kind || m[BB-1:0] == ts[BB-1:0]); endfunction
   // the first burst of the message among those whose data have not started or are being read
   logic any; logic [8:0] U;
@@ -527,6 +532,9 @@ module send_ind (
   end
   wire whole = tracked && kl && loc != CUR;    // the line belongs to a finished lot
   wire [BB:0] ta = ts + (BB+1)'(t_i), te = ts + (BB+1)'(tn);
+  logic some;                                  // lines of it in the bursts given: turned off, a burst with only the header can be the last one, and its lines are never read
+  always_comb begin some = dut.g_v && F[x_g].tag == 2'd1 && n_g != 0; for (int i = 0; i < 8; i++) if (t_f[i] == 2'd1 && n_f[i] != 0) some = 1'b1; end
+  wire waits = !on_bus || U != 0;             // some of its lines are still to be read (after that, the lines of the next messages may already be read)
   wire wd1 = w_data && F[0].tag == 2'd1, sd1 = s_data && F[x_s].tag == 2'd1;
   always_comb if (started) begin
     i_loc: assert (loc <= DONE);
@@ -547,11 +555,12 @@ module send_ind (
     if (dut.z1_v) i_z1c: assert (dut.z1_h[191:160] == 0);
     if (loc == Z2) i_t_z2: assert (dut.z2_v && m_ok(dut.z2_m) && hok0(dut.z2_h) && dut.z2_s == dut.crc_advance(t_s) && dut.z2_p == dut.crc_pieces(dut.z2_h) && dut.z2_h[191:160] == 0);
     if (loc == Z3) i_t_z3: assert (dut.z3_v && m_ok(dut.z3_m) && hok({dut.z3_h[511:192], dut.z3_c, dut.z3_h[159:0]}));
-    if (loc == MF) i_t_mf: assert (3'(2'(tm - dut.mr[1:0])) < m_todo && m_ok(dut.mf[tm]) && hok(dut.hf[tm]));
-    if (loc == E) i_t_e: assert (e_msg && dut.e_p == t_p && (dut.e_first ? hok(dut.hf[dut.e_h]) && dut.e_rest == 9'(tn) + 9'd1 && (kind || dut.e_w == ts[BB-1:0]) : dut.e_rest <= 9'(tn) && (kind || dut.e_w == te[BB-1:0] - BB'(dut.e_rest))));
-    if (dut.g_v && F[x_g].tag == 2'd1) i_t_g: assert (!dut.g_bell && (!dut.g_first || hok(dut.hf[dut.g_c[1:0]])) && (kind || n_g == 0 || dut.g_w == te[BB-1:0] - F[x_g].rest[BB-1:0] - n_g[BB-1:0]));
-    if (dut.s_v && dut.s_first && F[x_s].tag == 2'd1) i_t_s: assert (hok(dut.s_h));
-    if (m_wvalid && F[0].first && beat == 0 && F[0].tag == 2'd1) i_t_w: assert (hok(D));
+    if (loc == MF) i_t_mf: assert (3'(2'(tm - dut.mr[1:0])) < m_todo && m_ok(dut.mf[tm]) && mine_h[tm]);
+    if (loc == MF || on_bus) i_sent: assert (hok(sent_h));
+    if (loc == E) i_t_e: assert (e_msg && dut.e_p == t_p && (dut.e_first ? mine_h[dut.e_h] && dut.e_rest == 9'(tn) + 9'd1 && (kind || dut.e_w == ts[BB-1:0]) : dut.e_rest <= 9'(tn) && (kind || dut.e_w == te[BB-1:0] - BB'(dut.e_rest))));
+    if (dut.g_v && F[x_g].tag == 2'd1) i_t_g: assert (!dut.g_bell && (!dut.g_first || mine_h[dut.g_c[1:0]]) && (kind || n_g == 0 || dut.g_w == te[BB-1:0] - F[x_g].rest[BB-1:0] - n_g[BB-1:0]));
+    if (dut.s_v && dut.s_first && F[x_s].tag == 2'd1) i_t_s: assert (dut.s_h == sent_h);
+    if (m_wvalid && F[0].first && beat == 0 && F[0].tag == 2'd1) i_t_w: assert (D == sent_h);
     if (in_msg && p_tag1) i_t_port: assert (on_bus && h_n == tn && (kind || {h_k, h_run, h_lot} == {t_k, t_run, t_lot}));
     if (dut.y1_v) i_y1s: assert (fv1 && dut.y1_p == dut.crc_pieces(d1) && f1 == (dut.crc_advance(dut.y1_first ? 32'hFFFF_FFFF : f2) ^ crc_line(d1)) && (dut.y1_first || fv2));
     else if (fv1 && p_on) i_y1h: assert (f1 == f2 && fv2);
@@ -561,10 +570,10 @@ module send_ind (
     if (dut.midway && !dut.discard && dut.l_a != {5'd0, me}) i_fv: assert (fv1);
     if (dut.i_v) i_selfa: assert (dut.i_self == (dut.i_a == {5'd0, me}));
     if (whole && (norm || any)) begin
-      i_where: assert (mr_c != 0 ? te - R == (BB+1)'(U) : te - R >= (BB+1)'(tn) && te - R <= MOST);     // its lines are the next to be read, once the first was
+      if (waits && (norm || some)) i_where: assert (mr_c != 0 ? te - R == (BB+1)'(U) : te - R >= (BB+1)'(tn) && te - R <= MOST);     // its lines are the next to be read, once the first was
       if (on_bus) i_mrc: assert (mr_c + U == 9'(tn));
     end
-    if (whole && norm) i_before: assert ((BB+1)'(te - R) <= left_all);
+    if (whole && norm && waits) i_before: assert ((BB+1)'(te - R) <= left_all);
     if (kl && tracked && (loc == CUR || mr_c <= 9'(t_i))) i_td: assert (dut.buf_m[ta[BB-1:0]] == td);
     if (sd1 && kl && mr_c == 9'(t_i) + 9'd1) i_td_q: assert (dut.buf_q == td);
     if (wd1 && kl && mr_c == 9'(t_i) + 9'd1 + 9'(sd1)) i_td_w: assert (D == td);
@@ -579,7 +588,10 @@ module send_ind (
   for (genvar i = 0; i < 8; i++) begin : tf
     wire [2:0] a = dut.fr[2:0] + 3'(i);
     wire [BB-1:0] w = dut.ff[a][FC +: BB];
-    always_comb if (started && t_f[i] == 2'd1) i_t_f: assert (!dut.ff[a][FB+1] && (!dut.ff[a][FB] || hok(dut.hf[dut.ff[a][1:0]])) && (kind || n_f[i] == 0 || w == te[BB-1:0] - F[x_f + 5'(i)].rest[BB-1:0] - n_f[i][BB-1:0]));
+    always_comb if (started && t_f[i] == 2'd1) i_t_f: assert (!dut.ff[a][FB+1] && (!dut.ff[a][FB] || mine_h[dut.ff[a][1:0]]) && (kind || n_f[i] == 0 || w == te[BB-1:0] - F[x_f + 5'(i)].rest[BB-1:0] - n_f[i][BB-1:0]));
+  end
+  for (genvar c = 0; c < 4; c++) begin : sl
+    always_comb if (started && mine_h[c]) begin i_slot_h: assert (dut.hf[c] == sent_h); i_slot_l: assert (late); end
   end
   logic seen;                                  // the message is somewhere between its address and its last beat
   always_comb begin seen = in_msg && p_tag1; for (int j = 0; j < 12; j++) if (5'(j) < N && F[j].tag == 2'd1) seen = 1'b1; end

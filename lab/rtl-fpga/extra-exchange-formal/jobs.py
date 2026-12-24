@@ -66,6 +66,7 @@ job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla",
     uses={"i_far_e": ["i_link_g", "i_in_g", "cf_p.i_link_f", "cf_p.i_in_f", "i_front"], "i_far_z": ["i_far_e", "i_link_e", "i_in_e", "cm_p.i_link_m", "cm_p.i_in_m"],
           "i_far_l": ["i_far_z", "i_link_z1", "i_link_z2", "i_link_z3", "i_in_z1", "i_in_z2", "i_in_z3"]},
+    cases={x: ("loc", range(15)) for x in ("i_sent", "i_where")},          # case by case over the place of the message followed
     near={"cl_p.i_in_l": ([r"i_far_l", r"cl_p\[#\]\.i_(in|link)_l", r"i_full", "i_g"], [])})
 
 
