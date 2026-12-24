@@ -30,7 +30,7 @@ Parole: **CL** è la parte nostra dentro la FPGA di AWS; **ponte** è il pezzo d
 | 3 | `prove_cl4.py`, gruppo per gruppo | tabella nel §2 |
 | 4 | scambio pieno, spegnimento, `rst` dei core, sessione nuova | 32 casi giusti: dopo il `rst` non arriva nessun lotto vecchio. **Senza `rst` 16 casi su 16 falliscono**, e perché arriva davvero roba vecchia |
 | 4 | scambio pieno, e poi l'host ricomincia a leggere | 32 casi giusti: ogni riga fermata arriva, ed è quella giusta |
-| 5 | guasti, uno alla volta | @FAULTS@ |
+| 5 | guasti, uno alla volta | **174 su 174 a posto:** 170 visti, e 4 che non cambiano niente (il perché è scritto accanto a ognuno). Le stesse prove passano sul circuito senza guasti |
 | 6 | il top con le porte di AWS | 0 avvisi dai nostri file; Yosys non trova segnali comandati due volte |
 | 6 | Block RAM e URAM per core | **5 e 2**, cioè il massimo ammesso. Il core di oggi (21 e 0) e il core nuovo senza la richiesta di URAM (13 e 1) sono oltre, come devono |
 | 7 | elenco dei cambi da riportare | §3 |
