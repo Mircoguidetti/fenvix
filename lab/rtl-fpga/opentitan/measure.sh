@@ -21,8 +21,8 @@ to=$(date +%s.%N); load=$(echo "$before $(ticks) $(tail -1 cpu.txt) $(getconf CL
   awk '{t = $5 - $2; printf "host %.1f%% others %.1f%%", 100 * ($4 - $1) / t, 100 * ($6 - $3 - ($7 + $8) * $9) / t}')
 if grep -q '^TEST PASSED CHECKS' out.txt; then outcome=PASS; elif grep -q '^TEST FAILED CHECKS' out.txt; then outcome=FAIL
 elif [ -n "$limit" ] && grep -q "^Simulation timeout of $limit cycles" out.txt; then outcome="stopped at $limit"; else outcome="NO END (exit $rc)"; fi
-awk -v n="$name" -v load="$load" -v o="$outcome" -v rc=$rc -v out="$(echo "$to $from" | awk '{printf "%.1f", $1 - $2}')" '
+awk -v n="$name" -v extra="$load" -v o="$outcome" -v rc=$rc -v out="$(echo "$to $from" | awk '{printf "%.1f", $1 - $2}')" '
   /^Executed cycles:/ {c = $3} /^Wallclock time:/ {s = $3}
   END {if (!c || !s) {print n, "no statistics, exit", rc; exit 1}
-    printf "%s | %d cycles | %.1f s (%.1f s from outside) | %.0f cycles/s | %s | exit %d | %s\n", n, c, s, out, c / s, o, rc, load}' out.txt | tee -a "$logs/rows.txt"
+    printf "%s | %d cycles | %.1f s (%.1f s from outside) | %.0f cycles/s | %s | exit %d | %s\n", n, c, s, out, c / s, o, rc, extra}' out.txt | tee -a "$logs/rows.txt"
 case $outcome in PASS|"stopped at"*) [ "$rc" = 0 ] ;; *) exit 1 ;; esac
