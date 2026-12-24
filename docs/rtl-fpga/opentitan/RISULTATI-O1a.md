@@ -92,5 +92,6 @@ Uguali nei due: `AST_BYPASS_CLK`, `IBEX_CUSTOM_PMP_RESET_VALUES`, `PRIM_DEFAULT_
 | 2, risultati | 0 / 0 / 4 / 3 (`gstack/03`) | 0 / 0 / 2 / 3 (`gstack/04`) | corretti tutti |
 | 3, correzioni | – | 0 / 0 / 0 / 4 **PULITO** | corretti con il testo del revisore |
 | 4, terza macchina e unione | 0 / 0 / 0 / 3 (`gstack/05`) | 0 / 0 / 0 / 1 **PULITO** (`gstack/05`) | corretti tutti |
+| 5, correzioni | – | 0 / 0 / 0 / 0 **PULITO** | niente da correggere |
 
 I voti sono critici / alti / medi / bassi.
