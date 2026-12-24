@@ -1,6 +1,6 @@
 """The mistakes that the judge cannot see, because Verilator makes them before the tree that the translator reads: the circuits of cases/ in Verilator 5.054 and in Icarus, with one and the same test bench.
 
-  ICARUS=COMMAND python3 -I other_simulator.py [-j PROCESSES] [TOPIC or TOPIC/CASE ...]
+  ICARUS=COMMAND python3 -I other_simulator.py [-j PROCESSES] [-w] [TOPIC or TOPIC/CASE ...]      -w writes results-icarus.tsv, all of it again
 ICARUS is a command that takes the files, compiles them and runs them (iverilog -g2012 -o F FILES && vvp F). One line for each circuit: same, DIFF or norun (one of the two refuses it).
 Only the bits that Icarus knows are compared: it starts from x, Verilator from 0. A DIFF is something to look at, not yet a mistake: it may be a race, or an x that has chosen a branch.
 It counts for the translator only when the circuit is `equal` in results.tsv: the last word of the line says how it is there."""
@@ -68,8 +68,8 @@ def compare(case, options, lib):
             with open(whole, "w") as h: h.write("".join(f'#include "{x}"\n' for x in parts))
             code, _, text = sh([*CXX, *options, f"-I{model}", whole, lib, f"-Wl,-rpath,{os.path.dirname(lib)}", "-o", os.path.join(model, "run")])
         if code: return name, "norun", "Verilator: " + (text.strip().split("\n") or [""])[0][:120]
-        a, b, bad = lines(first), lines(sh([os.path.join(model, "run")])[1]), {}
-        if not a or not b: return name, "norun", "nothing was printed"
+        code, second, _ = sh([os.path.join(model, "run")]); a, b, bad = lines(first), lines(second), {}
+        if code or not a or len(a) != len(b): return name, "norun", f"Icarus printed {len(a)} lines, Verilator {len(b)} (code {code})"   # half a run must not pass for a whole one
         for k, (x, y) in enumerate(zip(a, b)):
             for (port, _), u, v in zip(outs, x.split(), y.split()):
                 if any(p in "01" and p != q for p, q in zip(u, v)): bad.setdefault(port, f"{port} at line {k}: Icarus {u[-40:]}, Verilator {v[-40:]}")
@@ -80,12 +80,14 @@ def compare(case, options, lib):
 
 
 def main(a):
-    jobs = int(a.pop(a.index("-j") + 1)) if "-j" in a else 4; wanted = {x for x in a if x != "-j"}; folder = tempfile.mkdtemp(prefix="other_runtime_")
+    jobs = int(a.pop(a.index("-j") + 1)) if "-j" in a else 4; wanted = {x for x in a if x not in ("-j", "-w")}; done = []; folder = tempfile.mkdtemp(prefix="other_runtime_")
     with open(os.path.join(run.HERE, "results.tsv")) as h: told = {"/".join(l.split("\t")[:2]): l.split("\t")[5] for l in h}
     try:
         options, lib = runtime(folder)
         with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-            for r in pool.map(lambda c: compare(c, options, lib), run.cases(wanted)): print("\t".join([*r, told.get(r[0], "?")]), flush=True)
+            for r in pool.map(lambda c: compare(c, options, lib), run.cases(wanted)): done.append("\t".join([*r, told.get(r[0], "?")])); print(done[-1], flush=True)
+        if "-w" in a:
+            with open(os.path.join(run.HERE, "results-icarus.tsv"), "w") as h: h.write("circuit\toutcome\twhat was seen\tin results.tsv\n" + "".join(x + "\n" for x in sorted(done)))
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 

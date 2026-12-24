@@ -1,7 +1,7 @@
 """Runs the circuits of this folder through front/check.py and keeps the score of every topic.
 
-  python3 -I run.py [-j PROCESSES] [-w] [-Os or -hold] [TOPIC or TOPIC/CASE]...      all the topics if none is given; -w writes results.tsv
--Os and -hold use a copy of the judge with a change, see other_judge; their tables are results-Os.tsv and results-hold.tsv
+  python3 -I run.py [-j PROCESSES] [-w] [-Os, -hold, -threads or -newer] [TOPIC or TOPIC/CASE]...      all the topics if none is given; -w writes results.tsv
+-Os, -hold, -threads and -newer use a copy of the judge with a change, see other_judge; their tables are results-Os.tsv and so on
 A topic is a file cases/TOPIC.sv with many small circuits. Each one starts with a line
   //@ TOP RESET CLOCK          the last three arguments of check.py, for instance: //@ mul_signed - clk=2
 and goes on up to the next one. Every circuit is given to check.py in a file of its own, OUT/TOPIC/TOP.sv (OUT: $HUNT_OUT or /tmp/translator-hunt)."""
@@ -63,6 +63,8 @@ def cases(wanted):
             os.makedirs(os.path.join(OUT, topic), exist_ok=True); f = os.path.join(OUT, topic, top + ".sv")
             with open(f, "w") as h: h.write(body)
             out.append((topic, top, reset, clock, f))
+    lost = set(wanted) - {x[0] for x in out} - {f"{x[0]}/{x[1]}" for x in out}
+    if lost: raise SystemExit(f"no such topic or case: {', '.join(sorted(lost))}")
     names = [x[:2] for x in out]
     if len(set(names)) != len(names): raise SystemExit(f"names used twice: {sorted({x for x in names if names.count(x) > 1})}")
     return out
