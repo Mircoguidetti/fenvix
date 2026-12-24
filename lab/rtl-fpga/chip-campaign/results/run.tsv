@@ -1,7 +1,7 @@
 chip	state	register_bits	moved_percent_seeds_1_2_3	memory_bits	ticks	digests_or_error
 rocket64	ready	21871	51/51/51	848008	40000	a47a75492e853173 496400e759bf114c a47a75492e853173
 gemmini	ready	119970	58/58/58	3501877	90000	5d2d248a7ce76bac f3119870f62e71fa 5d2d248a7ce76bac
-snitch	does not build					seed 1: exit 1 ''
+snitch	ready	421779	52/50/56	1191068	50000	1158606f1b3aa667 aaa80e8fc3e1feab 758089cc781970b6
 blackparrot	ready	19040	59/56/58	1670454	40000	c8628ae3f32cd20b 2b7d887db1c45e77 e9066bade46cc613
 serv	ready	186	94/92/93	1152	4000	13f31c855fce8b95 af27c5f2d04e2bfc f8afa5280c8f159a
 i2c	ready	200	76/80/76	0	4000	33fede485589daeb ba02c03ac072c494 db323dff6e12733f
