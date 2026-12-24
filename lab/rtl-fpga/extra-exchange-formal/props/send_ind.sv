@@ -503,6 +503,8 @@ module send_ind (
     if (tracked) i_norm: assert (norm && p_on || loc == BUS);
     if (whole) i_ti: assert (t_i < tn && t_last == (t_i + 8'd1 == tn) && is_active(t_p));
     if (kind && tracked) i_kp: assert (t_p == wp);
+    if (loc == CUR || loc == Y1 || loc == Y2 || loc == Y3 || loc == LF) i_kline: assert (!kind);      // the places of a line, and those of a credit
+    if (loc == C0 || loc == CM) i_kcred: assert (kind);
     if (loc == Y1) i_t_y1: assert (dut.y1_end && rec_ok(dut.y1_l) && fv1);
     if (loc == Y2) i_t_y2: assert (dut.y2_end && rec_ok(dut.y2_l) && fv2 && t_s == f2);
     if (loc == Y3) i_t_y3: assert (dut.y3_end && rec_ok(dut.y3_l) && dut.y3_s == t_s);
