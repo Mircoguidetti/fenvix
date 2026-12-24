@@ -1,0 +1,2 @@
+module ch_t_port_narrow(input [3:0] x, output [11:0] z); assign z = {x, x, x}; endmodule
+module t_port_narrow(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [4:0] z; wire [19:0] z2; ch_t_port_narrow u(d, z); ch_t_port_narrow u2(e, z2); always @(posedge clk) begin q <= z; p <= z2; end endmodule

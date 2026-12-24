@@ -1,0 +1,1 @@
+module m15_const_call_clog #(parameter D = 12)(input clk, input [7:0] a, output reg [7:0] q); reg [$clog2(D)-1:0] c; always @(posedge clk) begin c <= c == D - 1 ? '0 : c + 1'b1; q <= a + c; end endmodule

@@ -1,0 +1,1 @@
+module q01_casez_narrow(input clk, input [3:0] a, output reg [3:0] q); always @(posedge clk) casez (a) 2'b1?: q <= 1; 3'b1?0: q <= 2; 4'b1??1: q <= 3; 6'b00_1??0: q <= 4; default: q <= 5; endcase endmodule

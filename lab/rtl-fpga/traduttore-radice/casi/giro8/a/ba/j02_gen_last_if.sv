@@ -1,0 +1,1 @@
+module j02_gen_last_if(input clk, input d, input [3:0] x, output reg [3:0] q); genvar i; generate for (i = 0; i < 4; i = i + 1) begin : g reg r; always @(posedge clk) if (i == 3) r <= d; else r <= x[i + 1]; end endgenerate always @(posedge clk) q <= {g[3].r, g[2].r, g[1].r, g[0].r}; endmodule

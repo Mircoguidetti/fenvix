@@ -1,0 +1,1 @@
+module g10_idx_w #(parameter W = 5, N = 6)(input clk, input [2:0] i, input [W*N-1:0] v, input [39:0] big, output reg [W-1:0] q, r, s); always @(posedge clk) begin q <= v[i*W +: W]; r <= v[(i+1)*W-1 -: W]; s <= v[big]; end endmodule

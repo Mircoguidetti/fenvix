@@ -1,0 +1,1 @@
+module m18_logic_ctx(input clk, input [7:0] a, b, output reg [7:0] q); always @(posedge clk) q <= {a && b, a || b, !a, a & b ? 1'b1 : 1'b0, (a + b) > 255, a + b > 8'd255, &a | ^b, (a - b) < 0}; endmodule

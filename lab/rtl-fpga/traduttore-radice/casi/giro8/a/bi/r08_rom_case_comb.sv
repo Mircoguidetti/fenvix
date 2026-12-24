@@ -1,0 +1,1 @@
+module r08_rom_case_comb(input clk, input [2:0] i, output reg [7:0] q); reg [7:0] r; always @(i) case (i) 0: r = 8'h11; 1: r = 8'h22; 2: r = 8'h33; 5: r = 8'h44; default: r = 8'h00; endcase always @(posedge clk) q <= r; endmodule

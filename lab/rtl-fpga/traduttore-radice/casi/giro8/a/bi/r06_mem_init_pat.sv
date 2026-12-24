@@ -1,0 +1,1 @@
+module r06_mem_init_pat(input clk, input we, input [1:0] i, input [7:0] d, output reg [7:0] q); reg [7:0] m [0:3] = '{8'h1, 8'h2, 8'h3, 8'h4}; always @(posedge clk) begin if (we) m[i] <= d; q <= m[d[1:0]]; end endmodule

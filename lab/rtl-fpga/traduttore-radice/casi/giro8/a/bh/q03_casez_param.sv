@@ -1,0 +1,1 @@
+module q03_casez_param(input clk, input [3:0] a, output reg [3:0] q); parameter [3:0] A = 4'b1???, B = 4'b01??; localparam C = 4'b001?; always @(posedge clk) casez (a) A: q <= 1; B: q <= 2; C: q <= 3; default: q <= 5; endcase endmodule

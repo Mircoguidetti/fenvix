@@ -1,0 +1,1 @@
+module k21_unique_if_dangling(input clk, input [2:0] s, input [3:0] a, output reg [3:0] q); always @(posedge clk) if (s[2]) unique if (s[0]) q <= a; else if (s[1]) q <= ~a; else q <= 1; else q <= 2; endmodule

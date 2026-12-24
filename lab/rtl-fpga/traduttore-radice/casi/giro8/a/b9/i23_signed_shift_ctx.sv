@@ -1,0 +1,1 @@
+module i23_signed_shift_ctx(input clk, input signed [3:0] a, input [3:0] b, input [1:0] n, output reg [7:0] q, r, s); always @(posedge clk) begin q <= (a >>> n) + b; r <= (a >>> n) + 0; s <= $signed(a >>> n) + b; end endmodule

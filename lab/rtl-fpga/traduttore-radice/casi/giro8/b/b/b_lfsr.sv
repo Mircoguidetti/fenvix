@@ -1,0 +1,1 @@
+module b_lfsr(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [15:0] l = 16'hACE1; always @(posedge clk) begin if (a) l <= {l[0]^l[2]^l[3]^l[5], l[15:1]}; q <= l; p <= {l[7:0], l[15:8]}; end endmodule

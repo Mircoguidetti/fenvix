@@ -1,0 +1,2 @@
+module ch_f_dotstar(input clk, input signed [7:0] e, input [3:0] c, output reg [15:0] y); always @(posedge clk) y <= e + $signed(c); endmodule
+module f_dotstar(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [15:0] y; ch_f_dotstar u(.*); always @(posedge clk) begin q <= y; p <= c; end endmodule

@@ -1,0 +1,1 @@
+module n03_gen_genvar_ext(input clk, input [39:0] a, output reg [39:0] q); genvar i; generate for (i = -1; i < 2; i = i + 1) begin : g reg [39:0] r; always @(posedge clk) r <= a + i; end endgenerate always @(posedge clk) q <= g[-1].r ^ g[0].r ^ g[1].r; endmodule

@@ -66,3 +66,13 @@ def explicit_check(text, token):
             j += 1
         pieces[code[k]] = "" if len(conditions) == 1 else "if (!$onehot0({" + ", ".join("|" + c for c in reversed(conditions)) + "})) ; else"
     return "".join(pieces)
+
+
+def check_functions(text, compile_text):
+    """A parameter computed by a function is worked out by the compiler, and there Verilator runs the first true branch like an `if`. circt-verilog
+    refuses the function when two conditions are true, but only in the text as the customer wrote it. compile_text(text) returns its error, or \"\"."""
+    if not re.search(r"\bfunction\b", text): return
+    error = compile_text(text)
+    if "in unique if statement" in error:
+        line = re.search(r":(\d+):\d+: error: more than one match found in unique if", error)
+        raise ValueError(f"unique if{' at line ' + line.group(1) if line else ''}: two conditions are true together in a function that computes a constant")

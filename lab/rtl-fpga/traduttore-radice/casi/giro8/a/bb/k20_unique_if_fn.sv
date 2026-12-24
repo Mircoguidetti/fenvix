@@ -1,0 +1,1 @@
+module k20_unique_if_fn(input clk, input [2:0] s, input [3:0] a, output reg [3:0] q); function automatic [3:0] f(input [2:0] s, input [3:0] a); f = 0; unique if (s[0]) f = a; else if (s[1]) f = ~a; else f = 9; endfunction always @(posedge clk) q <= f(s, a); endmodule

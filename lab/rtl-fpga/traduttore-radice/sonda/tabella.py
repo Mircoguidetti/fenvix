@@ -6,6 +6,8 @@ from collections import Counter
 from radice import Errore, esegui, S, CB
 import case_items
 import constant_x
+import divisions
+import elaboration
 import four_state
 import initial_values
 import real_values
@@ -52,30 +54,25 @@ def const_bits(n, w):
     b = (m.group(5) or m.group(6)).upper(); return "0" * (w - len(b)) + b if len(b) <= w else None
 
 
-def same_operands(n):
-    """True when the two operands of a division are written the same way, looking through extensions."""
-    def key(x):
-        while x.get("type") in ("EXTEND", "EXTENDS"): x = x["lhsp"][0]
-        return (x.get("type"), x.get("name"), x.get("varp"), *(key(y) for v in x.values() if isinstance(v, list) for y in v if isinstance(y, dict)))
-    return key(n["lhsp"][0]) == key(n["rhsp"][0])
-
-
 def divisions_left(T, top):
-    """places of the divisions that are still there in the last tree of Verilator, with the options of the reference model. Verilator writes 1 for
-    x / x (V3Const.cpp:4512), so for x = 0 the result is 1 and not 0, but only where the two operands are still the same variable when it looks"""
-    d = tempfile.mkdtemp(prefix="div_"); found = set()
+    """{place: what Verilator has made of the divisions written there}, with the options of the reference model: "kept", "one" (x / x became 1, V3Const.cpp:4512),
+    "zero" (a table took their place: V3Table computes every value, and 0 / 0 is 0 there), "mixed". Every tree that Verilator writes is read,
+    to see at which step they go"""
+    d = tempfile.mkdtemp(prefix="div_"); seen = {}
     try:
-        esegui([S + "/inst/bin/verilator", "--cc", "--dumpi-tree-json", "3", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--no-timing", "--quiet", "--no-assert", "--public-flat-rw",
+        esegui([S + "/inst/bin/verilator", "--cc", "--dumpi-tree-json", "9", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--no-timing", "--quiet", "--no-assert", "--public-flat-rw",
                 "--x-initial", "0", "--x-assign", "0", "--top-module", top, "--prefix", "Vt", "-Mdir", d, T])
-        todo = [json.load(open(d + "/Vt_990_final.tree.json"))]
+        files = sorted(glob.glob(d + "/Vt_*.tree.json"))
+        for k, f in enumerate(files):
+            text = open(f).read(); now = Counter((int(a), int(b)) for a, b in re.findall(r'"type":"DIVS?",(?:"name":"[^"]*",)?"addr":"[^"]*","loc":"\w+,(\d+):(\d+)', text))
+            if not k and sum(now.values()) != text.count('"type":"DIV"') + text.count('"type":"DIVS"'): raise Errore("division: a line of Verilator's tree that is not understood")
+            for p in now.keys() | seen.keys(): seen.setdefault(p, []).append((now[p], "table" if f.endswith("_table.tree.json") else "other"))
     finally: shutil.rmtree(d, ignore_errors=True)
-    while todo:
-        x = todo.pop()
-        if isinstance(x, dict):
-            if x.get("type") in ("DIV", "DIVS"): found.add(pos(x))
-            todo.extend(v for v in x.values() if isinstance(v, (dict, list)))
-        elif isinstance(x, list): todo.extend(x)
-    return found
+    out = {}
+    for p, steps in seen.items():
+        gone = {what for (n, _), (m, what) in zip(steps, steps[1:]) if m < n}
+        out[p] = "mixed" if steps[-1][0] and gone or len(gone) > 1 else "kept" if not gone else "zero" if gone == {"table"} else "one"
+    return out
 
 
 def leggi(albero):
@@ -97,7 +94,7 @@ def leggi(albero):
                 if q.get("type") == "CONST": x["type"] = "CONST"; x["name"] = q["name"]; x["dtypep"] = q["dtypep"]
     mod = {}
     for m in albero["modulesp"]:
-        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "div": {}, "con": {}, "left": {}, "orig": m.get("origName")}
+        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "div": {}, "con": {}, "left": {}, "rtoi": {}, "orig": m.get("origName")}
         def v(n, p):
             if isinstance(n, list):
                 for x in n: v(x, p)
@@ -109,11 +106,12 @@ def leggi(albero):
             if t == "ALWAYS" and n.get("keyword") != "cont_assign": r["alw"].setdefault(pos(n), []).append(p); r["parola"][pos(n)] = n.get("keyword")
             t = t or ""
             if t in ("EXTEND", "EXTENDS"): r["est"].setdefault(pos(n), []).append((t, n["lhsp"][0], n))
+            if t == "RTOIS": r["rtoi"].setdefault(pos(n), []).append(n["lhsp"][0])
             if t == "CONST": r["con"].setdefault(pos(n), []).append(n)
             if t == "SHIFTL":   # Verilator moves a stream to the left of a wider destination, but not in the port of an instance or the argument of a function
                 x = n["lhsp"][0]; x = x["lhsp"][0] if x.get("type") == "EXTEND" else x
                 if x.get("type") in ("STREAML", "STREAMR") and pos(x) == pos(n): r["left"].setdefault(pos(n), []).append(n)
-            if t in ("DIV", "DIVS"): r["div"].setdefault(pos(n), []).append((same_operands(n), n["dtypep"]))
+            if t in ("DIV", "DIVS"): r["div"].setdefault(pos(n), []).append(n)
             if t.startswith("POW"): r["pot"].setdefault(pos(n), []).append(n["rhsp"][0])
             if t == "CELL": r["ist"].setdefault(pos(n), []).append(ad.get(n.get("modp"), {}).get("name"))
             for x in n.values():
@@ -160,7 +158,7 @@ OPS = {"ADD": "moore.add", "SUB": "moore.sub", "NOT": "moore.not", "NEGATE": "mo
        "OR": "moore.or", "XOR": "moore.xor", "SHIFTL": "moore.shl", "SHIFTR": "moore.shr", "SHIFTRS": "moore.ashr", "DIV": "moore.divu", "DIVS": "moore.divs",
        "MODDIV": "moore.modu", "MODDIVS": "moore.mods"}
 MODULARI = {"moore.add", "moore.sub", "moore.mul", "moore.and", "moore.or", "moore.xor", "moore.not", "moore.neg"}
-FOGLIE = {"moore.read", "moore.extract", "moore.dyn_extract", "moore.concat", "moore.replicate", "moore.constant", "moore.packed_to_sbv", "func.call"}
+FOGLIE = {"moore.read", "moore.extract", "moore.dyn_extract", "moore.concat", "moore.replicate", "moore.constant", "moore.packed_to_sbv", "func.call", "moore.argument"}
 LOGICI = {"LOGAND", "LOGOR", "LOGNOT"}
 DIVISIONI = {"moore.divu", "moore.divs", "moore.modu", "moore.mods"}
 GEMELLI = {"moore.divu": "moore.divs", "moore.modu": "moore.mods", "moore.shr": "moore.ashr"}; GEMELLI.update({b: a for a, b in list(GEMELLI.items())})
@@ -336,7 +334,7 @@ class Conti:
             for q in s.rami_di(y, amb): s.foglie_y(q[2], f, {**amb, **q[1]})
         elif o in ("moore.zext", "moore.sext", "moore.trunc", "moore.shl", "moore.shr", "moore.ashr") or o in PASSANTI or o in MODULARI or o in DIVISIONI or o == "moore.extract" and re.fullmatch(r"%tab\d+_\d+", y):
             for x in a: s.foglie_y(x, f, amb)
-        else: f.append((tipo_ris(o, rs)[1], lo))
+        else: f.append((tipo_ris(o, rs)[1], ("argument", rs.split(" : ")[0]) if o == "moore.argument" else lo))
     def conta_n(s, n, it):
         t = n.get("type"); w = s.tw(n)[0]; M = (1 << w) - 1
         if t == "CONST": return costante(n) & M
@@ -365,6 +363,9 @@ class Conti:
         if [x[0] for x in fn] != [x[0] for x in fy]: s.no(f"conto ricostruito con valori diversi da quelli di Verilator ({[x[0] for x in fn]}, {[x[0] for x in fy]})")
         for (w, a), (_, lo) in zip(fn, fy):
             # la stessa variabile, nello stesso punto del testo
+            if isinstance(lo, tuple):
+                if {x.get("name") for x in nodi_sotto(a) if x.get("type") == "VARREF"} != {lo[1]}: s.no(f"index rebuilt with the wrong argument, {lo[1]}")
+                continue
             l = s.loc.get(lo); q = [pos(x) for x in nodi_sotto(a) if x.get("type") == "VARREF"]
             if l and q and not (l[:2] <= min(q) and max(q) <= l[2:4]): s.no(f"conto ricostruito con un valore preso da un altro punto (riga {l[0]} colonna {l[1]}, Verilator {min(q)})")
         ww = s.tipo(y)[1]; caso = random.Random(1)
@@ -459,6 +460,16 @@ class Posti:
             ri, co = ri + 1, 1
         return None
     def car(s, p): return s.testo[p[0] - 1][p[1] - 1:p[1]] if p and p[0] <= len(s.testo) else ""
+    def word(s, p): m = re.match(r"\\\S+|\w+", s.testo[p[0] - 1][p[1] - 1:]) if p[0] else None; return m.group(0) if m else "?"
+    def argument_end(s, ini, name):
+        """where the name of an argument ends when it is the first operand of the operation that starts at ini"""
+        ri, co = ini
+        while ri <= len(s.testo):
+            t = s.testo[ri - 1]
+            while co <= len(t) and t[co - 1] in " \t(": co += 1
+            if co <= len(t): return (ri, co + len(name)) if s.word((ri, co)) == name else None
+            ri, co = ri + 1, 1
+        return None
     def fine(s, q): return s.loc[q[2]][2:4] if q and q[2] in s.loc else None
     def aperta(s, ri, co):
         """la '[' che si chiude con la ']' a (ri, co)"""
@@ -487,7 +498,7 @@ class Posti:
         a = (re.findall(r"%[\w.$]+", rs.split(" : ")[0]) or [None])[0]; q = defs.get(a)
         if q and q[2] == lo and (o in PASSANTI or o in ("moore.zext", "moore.sext", "moore.trunc", "moore.bool_cast") or o == "moore.not" and q[0] in BINARI): return s.di(a, defs)
         if o in BINARI or o == "moore.conditional":
-            f = s.fine(q)
+            f = s.argument_end(ini, q[1].split(" : ")[0]) if q and q[0] == "moore.argument" else s.fine(q)
             if not f or not ini <= f <= fin: return None
             p = s.dopo(*f)
             if not p or p >= fin or s.car(p) not in ("?" if o == "moore.conditional" else "+-*/%&|^~<>=!") or not s.car(p): return None
@@ -640,7 +651,7 @@ def applica_(mlir, T, top, info):
     for l in righe:
         m = re.match(r"\s*moore\.module (?:private )?@(\S+?)\(", l)
         if m: corr = m.group(1).strip('"'); cm[corr] = []
-        elif re.match(r"\s*func\.func|\s*moore\.class", l): corr = None
+        elif re.match(r"\s*func\.func|\s*moore\.(?:class|coroutine)", l): corr = None
         elif corr and "moore.instance " in l:
             m = re.search(r'moore\.instance "[^"]*" @("[^"]*"|\S+?)\(.*loc\((#loc\d+)\)$', l)
             if m: cm[corr].append((loc.get(m.group(2), (0, 0, 0, 0))[:2], m.group(1).strip('"')))
@@ -656,6 +667,8 @@ def applica_(mlir, T, top, info):
                 if len(set(ys)) == 1: ys = ys * len(xs)
                 else: raise Errore(f"istanza alla riga {p[0]}: {len(xs)} copie per circt e {len(ys)} per Verilator")
             coda += zip(xs, ys)
+    try: elaboration.check(T, top, w, first, coppie, const_bits)
+    except elaboration.Different as e: raise Errore(str(e)) from None
     out, corr, defs, visti = [], None, {}, {}
     posti, dubbie, viste, costanti, costanti_larghe, cval, cyield, reals, chosen = Posti(testo, loc), [], set(), {}, {}, {}, {}, {}, {}   # cval: value of every constant expression
     def estensione(punti, wf, wt):
@@ -682,6 +695,13 @@ def applica_(mlir, T, top, info):
                 if ms or here: found |= here or {None}
             if len(found) == 1 and None not in found: return found.pop()
         return None
+    def number(n): b = const_bits(n, tw(n)[0]); return None if b is None or set(b) - {"0", "1"} else int(b, 2)
+    signals, todo = set(), list(w["modulesp"])   # the variables of the modules, without those of functions and blocks
+    while todo:
+        x = todo.pop()
+        if x.get("type") == "VAR": signals.add(x["addr"])
+        elif x.get("type") in ("MODULE", "GENBLOCK", "IFACE", "PACKAGE"): todo.extend(y for q in x.values() if isinstance(q, list) for y in q if isinstance(y, dict))
+    sampler = divisions.Sampler(lambda n: tw(n)[0], number)
     left = None; n_idx = n_alw = n_est = n_mem = n_scr = n_sal = n_pot = 0; scritte = set(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); curate = set(); salta = None; k = 0
     def nodi(tab, p):
         """nodi di Verilator alla posizione, uno per copia di generate; tutte le copie di modulo devono dire lo stesso"""
@@ -693,8 +713,13 @@ def applica_(mlir, T, top, info):
         if salta is not None:
             if re.match(re.escape(salta) + r"\}", l): salta = None
             continue
-        m = re.match(r"\s*(?:moore\.module (?:private )?@(\S+?)\(|(func\.func))", l)
-        if m: corr = m.group(1).strip('"') if m.group(1) else None; defs, visti = {}, {}; costanti, costanti_larghe = {}, {}; cval.clear(); cyield.clear(); chosen.clear(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); out.append(l); continue
+        m = re.match(r"\s*(?:moore\.module (?:private )?@(\S+?)\(|(func\.func|moore\.coroutine))", l)
+        if m:
+            corr = m.group(1).strip('"') if m.group(1) else None; defs, visti = {}, {}; costanti, costanti_larghe = {}, {}; cval.clear(); cyield.clear(); chosen.clear(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); out.append(l)
+            for a_, t_, r_, c_ in re.findall(r'(%\w+): (!moore\.\S+) loc\((?:"(?:[^"\\]|\\.)*":(\d+):(\d+)|#loc\d+)\)', l) if m.group(2) else ():   # the arguments of a function: used without a place of their own
+                if r_: defs[a_] = ("moore.argument", f"{posti.word((int(r_), int(c_)))} : {t_.rstrip(',')}", None)
+                else: lo = re.search(re.escape(a_) + r": \S+ loc\((#loc\d+)\)", l).group(1); defs[a_] = ("moore.argument", f"{posti.word(loc.get(lo, (0, 0))[:2])} : {t_.rstrip(',')}", None)
+            continue
         m = re.match(r"(\s*)moore\.procedure always_comb \{$", l)
         if m:
             ind = m.group(1); j = next(q for q in range(k, len(righe)) if righe[q].startswith(ind + "}")); lo = re.search(r"loc\((#loc\d+)\)$", righe[j])
@@ -766,7 +791,8 @@ def applica_(mlir, T, top, info):
                 if len(g_) != 1 or not re.fullmatch(r"[li]\d+", te): raise Errore(f"lettura con indice variabile non capita: {l.strip()[:120]}")
                 if g_[0] == "mai": out.append(f"{m.group(1)} = moore.constant 0 : {te}{L_}"); defs[m.group(1)] = ("moore.constant", f"0 : {te}", m.group(4)); continue
                 a, d = m.group(1), tipo_ris(*defs[g_[0]][:2])[0]; defs[a] = (o, m.group(3), m.group(4))
-                out.append(f"{a}_z = moore.constant 0 : {te}{L_}"); out.append(f"{a} = moore.conditional {g_[0]} : {d}1 -> {te} {{\n {a}_r = {o} {m.group(3)}{L_}\n moore.yield {a}_r : {te}{L_}\n}} {{\n moore.yield {a}_z : {te}{L_}\n}}{L_}"); continue
+                z_, w_ = "%outside_" + a[1:], "%word_" + a[1:]   # a name that starts with a digit has only digits
+                out.append(f"{z_} = moore.constant 0 : {te}{L_}"); out.append(f"{a} = moore.conditional {g_[0]} : {d}1 -> {te} {{\n {w_} = {o} {m.group(3)}{L_}\n moore.yield {w_} : {te}{L_}\n}} {{\n moore.yield {z_} : {te}{L_}\n}}{L_}"); continue
             else: raise Errore(f"scrittura con indice variabile non capita: {l.strip()[:120]}")
         if not m or not m.group(1): out.append(l); continue
         r, op, resto, lo = m.groups(); defs[r] = (op, resto, lo)
@@ -804,14 +830,13 @@ def applica_(mlir, T, top, info):
                 # a literal or a parameter name on its own: take the value from Verilator's tree. circt widens with the wrong sign
                 # and gives 32 bits to `localparam P = '1`, which for Verilator is one bit
                 vb = verilator_const([L[:2]], len(cb[0]))
-                if len(cb[0]) > 1 and re.match(r"[A-Za-z_]", testo[L[0] - 1][L[1] - 1]) and any(re.fullmatch(r"'[01xz]", n.get("name", "")) for mm in mw for n in mw[mm]["con"].get(L[:2], [])):
-                    raise Errore(f"parameter at line {L[0]} column {L[1]}: its value has no width ('0 or '1), Verilator gives it 1 bit and circt-verilog 32")
                 if not vb and x_names.get(testo[L[0] - 1][L[1] - 1:L[3] - 1].split("::")[-1]) == 3: raise Errore(f"parameter at line {L[0]} column {L[1]}: computed from x digits, and its value was not found in Verilator's tree")
                 if vb and re.match(r"[A-Za-z_]", testo[L[0] - 1][L[1] - 1]) and any(x != y and x in "01" and y in "01" for x, y in zip(vb[0][-vb[1]:], cb[0][-vb[1]:])):
                     raise Errore(f"parameter at line {L[0]} column {L[1]}: circt-verilog gives it a value different from Verilator's")
             elif L and cb:
                 # a cast or a function of constants, already computed by circt: with x digits the two programs disagree
                 here = "\n".join(testo[L[0] - 1:L[2]]); here = here[L[1] - 1:len(here) - len(testo[L[2] - 1]) + L[3] - 1]
+                if re.match(r"\$rtoi\b", here) and not all(real_values.fits(x) for mm in coppie.get(corr) or mw if mm in mw for x in mw[mm]["rtoi"].get(L[:2], [{}])): raise Errore(f"$rtoi at line {L[0]}: its number may not fit in 32 bits")
                 if four_state.has_x(cb[0]) and X_SOURCE.search(here) and not GATE.search(testo[L[0] - 1][:L[1] - 1]) and not re.fullmatch(r"[\s(]*(?:" + LITERAL.pattern + r")[\s)]*", here) or x_names.keys() & set(re.findall(r"[A-Za-z_]\w*", here)): raise Errore(f"constant with X inside a cast at line {L[0]} column {L[1]}: the value is not defined")
             if vb and any(x != y and x in "01" and y in "01" for x, y in zip(vb[0][-vb[1]:], cb[0][-vb[1]:])): vb = None   # not the same constant: 3'(5'sha) - b
             if vb:
@@ -855,11 +880,15 @@ def applica_(mlir, T, top, info):
             costanti["ultima"] = (lo, costanti[lo]); cval[r] = four_state.bits(costanti[lo][0], w_); out.append(l); continue
         if op in ("moore.divu", "moore.divs"):
             u = posti.di(r, defs); ms = coppie.get(corr) if corr else None
-            same = {z for mm in (ms or mw) if u and mm in mw for z in mw[mm]["div"].get(u[0], [])}
-            if any(s for s, _ in same):
+            here = [z for mm in (ms or mw) if u and mm in mw for z in mw[mm]["div"].get(u[0], [])]
+            if all(defs.get(x, ("",))[0] == "moore.constant" or cval.get(x) for x in re.findall(r"%[\w.$]+", resto)): here = []   # two numbers: every program divides them
+            elif not here: raise Errore(f"division at line {loc.get(lo, '?')[0]}: not found in Verilator's tree")
+            kinds = {sampler.kind(z) for z in here}
+            if kinds - {"plain"} and not (kinds <= {"never", "plain"} and all(sampler.variables(z) <= signals for z in here)):   # Verilator keeps every signal of the circuit, so it never sees two of them as one
                 if left is None: left = divisions_left(T, top)
-                if u[0] in left and len({z for mm in mw for z in mw[mm]["div"].get(u[0], [])}) > 1: raise Errore(f"division of a value by itself at line {u[0][0]}: it has more than one width")
-                if u[0] not in left: t_ = resto.rsplit(" : ", 1)[1]; defs[r] = ("moore.constant", f"1 : {t_}", lo); l = f"{r} = moore.constant {-1 if larg(t_) == 1 else 1} : {t_}" + (f" loc({lo})" if lo else "")
+                fate = left.get(u[0], "mixed"); everywhere = {(sampler.kind(z), z["dtypep"]) for mm in mw for z in mw[mm]["div"].get(u[0], [])}
+                if fate == "mixed" or "same" in kinds and len(everywhere) > 1 or fate == "one" and kinds != {"same"}: raise Errore(f"division at line {u[0][0]}: Verilator has removed it and it is not clear what it wrote instead")
+                if fate == "one": t_ = resto.rsplit(" : ", 1)[1]; defs[r] = ("moore.constant", f"1 : {t_}", lo); l = f"{r} = moore.constant {-1 if larg(t_) == 1 else 1} : {t_}" + (f" loc({lo})" if lo else "")
             out.append(l); continue
         if op in ("moore.powu", "moore.pows"):
             # x ** y: circt taglia y alla larghezza di x (4'd2 ** 5'd16 diventa 4'd2 ** 4'd0). Il conto si fa alla larghezza di y e si taglia dopo

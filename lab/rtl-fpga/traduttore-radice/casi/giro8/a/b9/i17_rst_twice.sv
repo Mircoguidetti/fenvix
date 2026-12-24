@@ -1,0 +1,1 @@
+module i17_rst_twice(input clk, input rst, input [3:0] a, output reg [3:0] q, r); always @(posedge clk or posedge rst) begin if (rst) q <= 4'd3; else begin q <= a; if (a[0]) q <= 4'd8; end end always @(posedge clk or posedge rst) if (rst) r <= 0; else if (a[1]) r <= q; endmodule

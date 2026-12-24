@@ -18,6 +18,14 @@ def without_empty_values(text):
     return "\n".join(out)
 
 
+def circt_error(text, path, top):
+    """what circt-verilog has to say against a text"""
+    with open(path, "w") as h: h.write(text)
+    try: R.esegui([R.CB + "circt-verilog", "--import-only", "--timescale=1ns/1ps", f"--top={top}", path])
+    except R.Errore as e: return str(e)
+    return ""
+
+
 def metti(P, C):
     C2, L = P.C2, sys.modules["leggi_mlir"]
     stato = {}
@@ -26,7 +34,9 @@ def metti(P, C):
         tmp = tempfile.mkdtemp(prefix="radice_"); T = os.path.join(tmp, "unico.sv")
         try:
             text = R.testo_unico(file_v, defs)
-            try: text = normalize.single_text(text)
+            try:
+                plain = normalize.without_unique(text); text = normalize.unique_if.explicit_check(plain, normalize.TOKEN)
+                if text != plain: normalize.unique_if.check_functions(plain, lambda x: circt_error(x, os.path.join(tmp, "plain.sv"), top))
             except ValueError as e: raise C.ErroreConversione(str(e)) from None
             open(T, "w").write(text)
             for _ in range(3):   # a second reading only when a `case` word had to change
@@ -59,6 +69,8 @@ def metti(P, C):
     def umano(nome):
         info = stato["info"]; out = []
         for p in nome.split("/"):
+            m = re.fullmatch(r"s(\d+)p(\d+)", p)   # a register that is only some bits of a signal
+            if m: off, w, total = info["reg"][int(m.group(2))]["at"]; out.append(f'{info["sig"][int(m.group(1))]["nome"]}[{off}+:{w}/{total}]'); continue
             m = re.fullmatch(r"([si])(\d+)", p)
             out.append((info["sig"] if m.group(1) == "s" else info["ist"])[int(m.group(2))]["nome"] if m else p)
         return "/".join(out)
@@ -87,6 +99,8 @@ def metti(P, C):
     def conv(self):
         try: f = vc(self)
         except RecursionError: raise C.ErroreConversione("ciclo di sola logica (un segnale che dipende da se stesso senza un registro in mezzo)") from None
+        for d in f.regs.values():
+            if re.fullmatch(r"s\d+p\d+", d["nome"].rsplit("/", 1)[-1]): d["interno"] = True   # no register of Verilator has this name: bench_all.py compares it as a part
         for d in list(f.regs.values()) + list(f.mems.values()):
             d["nome"] = umano(d["nome"])
             if d.get("vnome"): d["vnome"] = umano(d["vnome"])

@@ -1,0 +1,2 @@
+module c #(parameter D = 4, W = 8)(input clk, input we, input [$clog2(D)-1:0] a, input [W-1:0] d, output reg [W-1:0] q); reg [W-1:0] m [0:D-1]; always @(posedge clk) begin if (we) m[a] <= d; q <= m[a]; end endmodule
+module l17_mem_in_gen(input clk, input [1:0] we, input [2:0] a, input [15:0] d, output [15:0] q); c #(.D(8)) u0(clk, we[0], a, d[7:0], q[7:0]); c #(.D(8)) u1(clk, we[1], a, d[15:8], q[15:8]); endmodule

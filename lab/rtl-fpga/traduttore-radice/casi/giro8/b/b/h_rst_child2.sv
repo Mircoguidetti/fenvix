@@ -1,0 +1,2 @@
+module ff_h_rst_child2(input clk, input rn, input [7:0] d, output reg [7:0] o); wire r = !rn; always @(posedge clk or posedge r) if (r) o <= 8'h5a; else o <= d; endmodule
+module h_rst_child2(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [7:0] x, y; ff_h_rst_child2 u(clk, ~rst, d, x); ff_h_rst_child2 v(clk, rst_n, e, y); always @(posedge clk) begin q <= x; p <= y; end endmodule

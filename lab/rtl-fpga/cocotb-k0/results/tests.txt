@@ -1,0 +1,22 @@
+P1: OK; rtl bench: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e'
+P1: OK; rtl bench_falling: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e'
+P2: OK; shell bench: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e'
+P2: OK; shell bench_falling: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e'
+P2: OK; shell bench ts0: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', clock 'py'
+P3: OK; broken bench: NoTrap no trap in 1000000 cycles; accesses 326412, writes 683, fingerprint 7b7be821e2cf026e
+P4: OK; subtle bench: AssertionError K0 ERROR: fingerprint 'cc24953d101cd4ef', expected '68aff4b0567ced7e'
+P5: OK; rtl trace: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', all_bits '05a0b1b32028b015'
+P5: OK; shell trace: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', all_bits '05a0b1b32028b015'
+P6: OK; instr trace: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', all_bits 'b642092267ecad95'
+P7: OK; rtl probe: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', old 307385, new 0
+P7: OK; rtl probe_late: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', old 0, new 307385
+P7: OK; shell probe: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', old 307385, new 0
+P7: OK; shell probe_late: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e', old 0, new 307385
+P8: OK; rtl no_such_test: tests run [], asked for no_such_test
+P9: OK; shell without +FNXM: SimFailure Simulator shut down prematurely
+P9: OK; rtl without +FNXM: passed
+P9: OK; shell-base without +FNXM: it stops
+P9: OK; rtl-base without +FNXM: passed
+P10: OK; rtl count_clock: passed; {'inside': 25.999004922000495, 'clock': 'gpi', 'edges': 621533}
+record: OK; rtl record: passed; cycles 621533, accesses 153693, writes 11075, text 'ok\n', end 3331305460, fingerprint '68aff4b0567ced7e'
+ALL TESTS ARE AS EXPECTED

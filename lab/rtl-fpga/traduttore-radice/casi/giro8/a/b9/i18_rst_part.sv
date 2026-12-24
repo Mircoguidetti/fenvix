@@ -1,0 +1,1 @@
+module i18_rst_part(input clk, input rst, input [3:0] a, output reg [7:0] q); always @(posedge clk or posedge rst) if (rst) begin q[7:4] <= 4'd3; q[3:0] <= 4'd9; end else begin q[7:4] <= a; if (a[0]) q[3:0] <= q[7:4]; end endmodule

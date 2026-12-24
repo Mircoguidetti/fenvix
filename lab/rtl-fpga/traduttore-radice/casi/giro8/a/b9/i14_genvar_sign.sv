@@ -1,0 +1,1 @@
+module i14_genvar_sign(input clk, input signed [3:0] a, output reg [3:0] q); genvar i; generate for (i = -2; i < 2; i = i + 1) begin : g always @(posedge clk) q[i + 2] <= (a > i * 2) ^ (a[1:0] > i); end endgenerate endmodule

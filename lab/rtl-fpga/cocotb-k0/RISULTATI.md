@@ -15,19 +15,19 @@ modificato. File del ramo usati al commit 7e39d9e0.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- **Verificato (MISURATO):** le prove P1-P10 qui sotto, rifatte da zero con `rifai.sh`; il costo di cocotb per ciclo in due
+- **Verificato (MISURATO):** le prove P1-P10 qui sotto, rifatte da zero con `rerun.sh`; il costo di cocotb per ciclo in due
   serie complete.
 - **STIMATO:** la riga su lr10. Il costo è misurato su questa macchina e su un banco piccolo.
 - **NON verificato:** uscite che dipendono da ingressi dello stesso ciclo e uscite del chip oltre le 6 del guscio (G3); il
   guscio generato (K1); valori X; più clock; altri simulatori; FPGA; banchi cocotb di altri, che possono costare di più.
 - **Meccanismo non dimostrato:** perché cocotb costa di più quando nello stesso processo gira il nostro modello software.
 
-## Prove (MISURATO, `risultati/prove.txt`)
+## Prove (MISURATO, `results/tests.txt`)
 
 | Prova | Esito |
 | --- | --- |
-| P1 `banco` e `banco_discesa` sul chip in Verilator | passano, tutti i valori attesi |
-| P2 gli stessi sul guscio, e `banco` con le scritture come sugli altri simulatori | passano, stessi valori |
+| P1 `bench` e `bench_falling` sul chip in Verilator | passano, tutti i valori attesi |
+| P2 gli stessi sul guscio, e `bench` con le scritture come sugli altri simulatori | passano, stessi valori |
 | P3 guscio con le uscite in ritardo di un ciclo | fallisce: nessun trap in 1.000.000 di cicli, dopo gli stessi 326.412 accessi e la stessa impronta visti in G0 |
 | P4 guscio con `mem_valid` sbagliato in alcuni cicli | fallisce solo per l'impronta, `cc24953d101cd4ef`, la stessa che vede il banco SystemVerilog di G0 |
 | P5 tutti i bit delle 6 uscite, reset compreso | `05a0b1b32028b015` su chip e guscio, come in G0 |
@@ -35,7 +35,7 @@ modificato. File del ramo usati al commit 7e39d9e0.
 | P7 che cosa si legge subito dopo il fronte | sotto |
 | P8 test che non esiste | segnato come errore |
 | P9 senza il programma del motore | il guscio si ferma, il chip no, anche con il banco SystemVerilog: gli eseguibili sono quelli giusti |
-| P10 cicli di `solo_clock` | 621.533 fronti |
+| P10 cicli di `clock_only` | 621.533 fronti |
 
 **Per G3: quando cocotb legge e scrive rispetto al fronte (MISURATO con Verilator, uguale su chip e guscio).**
 - **Legge:** subito dopo `await RisingEdge(clk)` si vede ancora il valore **vecchio**: 307.385 volte su 307.385 in cui
@@ -51,7 +51,7 @@ Media di ogni serie; nell'ultima colonna minimo e massimo delle singole ripetizi
 | Voce | Serie 1 | Serie 2 | Singole corse |
 | --- | --- | --- | --- |
 | **cocotb, banco normale (due risvegli per ciclo): il numero di K0** | **36,6** | **36,3** | 26,0-48,5 |
-| cocotb, banco con un risveglio per ciclo (`banco_discesa`) | 29,5 | 28,2 | 21,9-39,0 |
+| cocotb, banco con un risveglio per ciclo (`bench_falling`) | 29,5 | 28,2 | 21,9-39,0 |
 | cocotb dà solo il clock e il test dorme (tetto, vedi sotto) | 4,0 | 3,8 | 3,4-4,6 |
 | banco normale con la variabile a 0 (3 corse per serie) | 83,0 | 101,2 | 77,5-117,8 |
 | del numero di K0, il nostro Python da solo | 1,9 | 1,7 | 1,3-2,3 |
@@ -61,13 +61,13 @@ Media di ogni serie; nell'ultima colonna minimo e massimo delle singole ripetizi
   di cocotb. Quasi tutto è cocotb (risvegli, letture, scritture): il nostro Python è circa il 5%.
 - **"Solo clock" è un tetto:** qui si toglie solo l'avvio, quindi dentro c'è anche Verilator che simula il chip fermo in
   reset, circa 0,7 µs (MISURATO dai due revisori).
-- **Le corse sono sparse.** `rtl-banco` va da 17,2 a 31,6 s. Il piano dice di rifare la serie una volta se lo scarto passa
+- **Le corse sono sparse.** `rtl-bench` va da 17,2 a 31,6 s. Il piano dice di rifare la serie una volta se lo scarto passa
   il 15%: fatto, resta sparsa. Le due medie quasi uguali (36,6 e 36,3) non vogliono dire precisione all'1%: i due revisori
   esterni hanno avuto 31,8 (5 corse) e 30,2 µs (3 corse). La causa della variazione non l'ho trovata.
 - **Con la variabile a 0 costa 2-3 volte tanto.** È il modo di serie di cocotb sui simulatori diversi da Verilator, GHDL e
   NVC. Misurato solo in Verilator: quanto costi su quelli non lo dice.
 - **Davanti al guscio** la stessa differenza è 46,6 e 56,3 µs. Confrontata con il chip nelle stesse 3 ripetizioni (35,0 e
-  33,0 µs) fa 11,5 e 23,3 µs in più. Il tempo del motore è già tolto (è anche in `gus-base`). Prova del revisore esterno del
+  33,0 µs) fa 11,5 e 23,3 µs in più. Il tempo del motore è già tolto (è anche in `shell-base`). Prova del revisore esterno del
   giro 2 (3 ripetizioni): con una libreria finta che ridà le uscite registrate al posto del modello software, il di più
   scende in media da 25 a 4 µs. Quindi viene quasi tutto dal modello software nello stesso processo, che sulla FPGA non c'è:
   il numero da usare resta quello sul chip in Verilator. Il meccanismo non è dimostrato.
@@ -96,10 +96,14 @@ può fare a meno anche di quello è da provare in C6.
 
 ## File
 
-`banco.py` (logica del banco, senza cocotb), `test_pico.py` (test cocotb), `k0.py` (costruisce, prova, misura),
-`analisi.py` e `analisi.awk` (conti nei due modi), `rifai.sh` (tutto da zero). `risultati/`: prove, due serie di misure,
-conti, versioni. Le due serie le ho lanciate con `k0.py misura`; `rifai.sh` l'ho provato da zero fino alle prove
-(`senza-misura`).
+`bench.py` (logica del banco, senza cocotb), `test_pico.py` (test cocotb), `k0.py` (costruisce, prova, misura),
+`analysis.py` e `analysis.awk` (conti nei due modi), `rerun.sh` (tutto da zero). `results/`: prove, due serie di misure,
+conti, versioni. Le due serie le ho lanciate con `k0.py misura`, oggi `measure`; `rerun.sh` l'ho provato da zero fino alle prove
+(`no-measure`).
+
+**Dopo la chiusura, il 23/12 sera, il codice è stato tradotto in inglese:** prove P1-P10 e K1 rifatti da zero con gli stessi risultati; `results/tests.txt` è la corsa
+nuova. I tempi non sono stati rimisurati: nelle due serie sono cambiati solo i nomi delle varianti. I nomi vecchi, che restano nel piano e nei rapporti, sono nella tabella di
+`docs/rtl-fpga/cocotb-k0/PIANO-traduzione.md`.
 
 ## Revisioni
 
@@ -110,7 +114,7 @@ domanda. Rapporti in `docs/rtl-fpga/cocotb-k0/gstack/`.
 | Giro | gstack (critici/alti/medi/bassi) | Revisore esterno | Esito |
 | --- | --- | --- | --- |
 | 1 | 0 / 0 / 0 / 4 | 0 / 0 / 2 / 3 | puliti tutti e due, numero principale confermato. Corretti tutti: "solo clock" è un tetto, spiegazione del costo davanti al guscio, P3 e P9 più strette, medie fatte per ripetizione, serie incomplete rifiutate |
-| 2 (revisori nuovi) | 0 / 0 / 0 / 5 | 0 / 0 / 0 / 7 | **puliti tutti e due.** Corretti tutti i bassi (testo, e `analisi.awk` che accettava una serie incompleta) e rifatte le prove da zero. Chiuso qui, per la regola del 22/12: restavano solo bassi |
+| 2 (revisori nuovi) | 0 / 0 / 0 / 5 | 0 / 0 / 0 / 7 | **puliti tutti e due.** Corretti tutti i bassi (testo, e `analysis.awk` che accettava una serie incompleta) e rifatte le prove da zero. Chiuso qui, per la regola del 22/12: restavano solo bassi |
 
 ## Che cosa resta
 

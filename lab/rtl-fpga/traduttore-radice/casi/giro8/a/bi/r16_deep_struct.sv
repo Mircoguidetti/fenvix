@@ -1,0 +1,1 @@
+module r16_deep_struct(input clk, input [15:0] a, output reg [7:0] q); typedef struct packed { logic [3:0] x; logic [3:0] y; } i_t; typedef struct packed { i_t [1:0] v; } o_t; o_t o; assign o = a; always @(posedge clk) q <= {o.v[1].x, o.v[0].y}; endmodule

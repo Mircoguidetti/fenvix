@@ -1,0 +1,1 @@
+module m11_sat(input clk, input signed [7:0] a, b, output reg signed [7:0] q); wire signed [8:0] s = a + b; always @(posedge clk) if (s > 127) q <= 8'sd127; else if (s < -128) q <= -8'sd128; else q <= s[7:0]; endmodule

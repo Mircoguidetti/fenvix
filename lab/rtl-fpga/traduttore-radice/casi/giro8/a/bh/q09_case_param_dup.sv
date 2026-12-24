@@ -1,0 +1,1 @@
+module q09_case_param_dup #(parameter [1:0] A = 1, B = 2, C = 3, D = 3)(input clk, input [1:0] a, output reg [3:0] q); always @(posedge clk) case (a) A: q <= 1; B: q <= 2; C: q <= 3; D: q <= 4; default: q <= 5; endcase endmodule

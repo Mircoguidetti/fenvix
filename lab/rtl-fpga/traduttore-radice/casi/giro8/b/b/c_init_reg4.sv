@@ -1,0 +1,1 @@
+module c_init_reg4(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [3:0] x, y; initial begin x = 5; y = x + 1; x = 7; end always @(posedge clk) begin if (a) y <= c; if (b) x <= c; q <= y; p <= x; end endmodule

@@ -1,0 +1,1 @@
+module l19_mem_out_direct(input clk, input we, input [2:0] a, input [15:0] d, output [15:0] q); reg [15:0] m [0:7]; reg [2:0] ar; always @(posedge clk) begin if (we) m[a] <= d; ar <= a; end assign q = m[ar]; endmodule

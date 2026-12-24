@@ -15,27 +15,27 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 ## Prove
 `python3 prove4.py`, uscita intera in `lab/rtl-fpga/core-v4/risultati/prove4.json`.
 
-**2.022 casi, 0 errori** (MISURATO, 23/12, con la consegna nuova: decisione in due cicli e DT registri verso i core, `PROGETTO-core-v4.md` §2.4): 13.779.500 cicli veri, 66.741 Vcycle, 32.558.576 scritture uguali
+**2.022 casi, 0 errori** (MISURATO, 23/12, sul circuito della sintesi, con i registri sui fili che arrivano a tutti i core, `PROGETTO-core-v4.md` §2.5): 13.793.720 cicli veri, 66.741 Vcycle, 32.558.576 scritture uguali
 a quelle del modello.
 
 | Prova | Casi | Programmi | Vcycle | Effetti confrontati | Pause | Cosa guarda |
 | --- | --- | --- | --- | --- | --- | --- |
 | alu | 1 | 1 | 0 | 0 | 0 | testo della ALU uguale alla fase 3 |
-| circuiti | 1.000 | 491 | 16.250 | 793.101 | 24.173 | circuiti a caso di `genera_v4`, 1-3 FPGA (509 semi saltati: Rn = 512 o programma che non sta) |
-| densi | 400 | 400 | 10.123 | 19.112.595 | 11.705 | programmi quasi senza NOP, L 3-14 |
-| senza memoria | 20 | 20 | 575 | 640.288 | 904 | due core costruiti senza memoria locale |
-| toro 12x8 | 8 | 8 | 144 | 3.569.344 | 206 | 96 core, L = 14 |
+| circuiti | 1.000 | 491 | 16.250 | 793.101 | 24.068 | circuiti a caso di `genera_v4`, 1-3 FPGA (509 semi saltati: Rn = 512 o programma che non sta) |
+| densi | 400 | 400 | 10.123 | 19.112.595 | 11.658 | programmi quasi senza NOP, L 3-14 |
+| senza memoria | 20 | 20 | 575 | 640.288 | 884 | due core costruiti senza memoria locale |
+| toro 12x8 | 8 | 8 | 144 | 3.569.344 | 200 | 96 core, L = 14 |
 | partenze | 40 | 40 | 636 | 1.242.396 | 652 | j e numero di corsa scritti dall'host, anche al giro dei contatori |
 | ricarica | 20 | 20 | 464 | 882.869 | 659 | nuovo caricamento, reset a metà corsa |
-| ingressi a flusso | 80 | 80 | 2.106 | 16.848 | 222 | fermata con ingressi già mandati |
+| ingressi a flusso | 80 | 80 | 2.106 | 16.848 | 220 | fermata con ingressi già mandati |
 | uscite lunghe | 40 | 40 | 537 | 310.400 | 65 | raccolta in ritardo, porta lenta |
 | periodi corti | 30 | 30 | 1.998 | 24.432 | 0 | periodo da L a L + 8 cicli |
 | senza pause | 60 | 60 | 720 | 3.430.166 | 0 | X dal conto del caricatore: 0 pause |
-| comandi in corsa | 20 | 20 | 276 | 292.697 | 30 | comandi vietati dell'host |
+| comandi in corsa | 20 | 20 | 276 | 292.697 | 32 | comandi vietati dell'host |
 | partenza piena | 5 | 5 | 55 | 1.320 | 38 | tante scadenze all'inizio |
-| stato in anticipo | 28 | 28 | 1.518 | 96.561 | 165 | una FPGA parte molto dopo; 3 casi con DP = 16 e DT = 1, dove l'apertura è al limite |
+| stato in anticipo | 28 | 28 | 1.518 | 96.561 | 177 | una FPGA parte molto dopo; 3 casi con DP = 16 e DT = 1, dove l'apertura è al limite |
 | attimi | 10 | 355 | 27.421 | 92.260 | 0 | un lotto guardato proprio nel ciclo in cui cambia j, la corsa o lo stato |
-| limiti | 28 | 134 | 1.059 | 360.411 | 1.620 | i limiti del progetto §2.7; tabelle fino a 3.000 passi su 4.096, code fino a 316 valori su 512 |
+| limiti | 28 | 134 | 1.059 | 360.411 | 1.621 | i limiti del progetto §2.7; tabelle fino a 3.000 passi su 4.096, code fino a 316 valori su 512 |
 | scambio | 19 | 19 | 247 | 110.279 | 8 | casi peggiori dello scambio trovati dai revisori |
 | XSEND a caso | 200 | 200 | 2.600 | 1.574.209 | 878 | con l'X calcolato: 0 pause dopo il primo periodo |
 | errori | 8 | 8 | 0 | 0 | 0 | i bit di errore da 1 a 7 (il bit 0 è in "comandi in corsa") |
@@ -52,20 +52,19 @@ a quelle del modello.
   la prova, non un compilatore.
 
 ## Guasti
-`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **171 presi su 171** (MISURATO il 23/12 con la consegna nuova, `risultati/guasti.txt`): 169 nella corsa intera, gli altri 2 da soli, con prove aggiunte dopo.
-La corsa intera ne ha presi 169 su 170: "apertura prima del tempo" (22/12: preso) non si vedeva più, perché la consegna ora scrive uno o più cicli dopo e con le taglie provate il guasto non fa danni. Con DP = 16 e DT = 1
-ne fa: `caso_anticipo` lo prende con 8 semi su 8, ed è entrato nelle prove e nella lista.
-Il secondo lo ha trovato un revisore (un gruppo di ingressi guardato proprio quando cambia j): lo prende `caso_attimo_ingresso`.
+`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **179 presi su 179** (MISURATO il 23/12 sul circuito della sintesi, `risultati/guasti.txt`), in due riprese: 158 nella
+prima, 21 nella seconda (20 si erano fermati per il disco pieno). L'altro, "k senza giro" nella consegna, nella prima non è stato preso: è un errore che si vede solo se un lotto arriva proprio quando il numero del Vcycle fa il giro (2^32),
+e le 3 partenze della prova lo prendevano per caso. Adesso sono 7, e almeno 3 delle 4 nuove lo prendono da sole. Con la consegna di prima "apertura prima del tempo" era sfuggito allo stesso modo: lo prende `caso_anticipo` con DP = 16 e DT = 1.
 Nel primo giro erano 133 su 134; i guasti che i revisori hanno trovato fuori dalla lista sono entrati nella lista, con una prova che li vede.
-Dopo questa corsa nell'RTL sono cambiati solo commenti.
 
 ## Chip veri, una FPGA
 | Chip | Toro | VCPL v2 → con la conversione di prova | Corsa sul core RTL | Esito |
 | --- | --- | --- | --- | --- |
 | PicoRV32, firmware intero | 3 × 3, L 14 | 610 → 663 | 625.000 Vcycle, 1.443.880.972 scritture confrontate | uscite uguali all'interprete a ogni Vcycle, 625.125 confronti dello stato intero; firmware "ok" al ciclo 621.533, come nella fase 1 |
-| Rocket piccolo | 8 × 8, L 14 | 1.232 → 1.262 | 24.000 Vcycle, 419.193.334 scritture confrontate | uscite uguali a ogni Vcycle, 24.005 confronti dello stato intero (23/12, consegna nuova) |
+| Rocket piccolo | 8 × 8, L 14 | 1.232 → 1.262 | 24.000 Vcycle, 419.193.334 scritture confrontate | uscite uguali a ogni Vcycle, 24.005 confronti dello stato intero (23/12, circuito della sintesi) |
 
-Uscite in `lab/rtl-fpga/core-v4/risultati/chip-pico.txt` e `chip-rocket.txt`. Tutte e due le corse sono del 23/12, con la consegna nuova.
+Uscite in `lab/rtl-fpga/core-v4/risultati/chip-pico.txt` e `chip-rocket.txt`. Tutte e due le corse sono del 23/12, sul circuito della sintesi (433.752.750 e 30.936.165 cicli veri: uno in più per ogni corsa, perché il motore si dichiara fermo un ciclo dopo).
+Dopo prove, chip e guasti, nel circuito del core è cambiato un commento e una funzione è stata spostata più in alto. La porta dell'host con i registri (`HR = 1`, quella della sintesi) la provano `prove_cl4.py` e il suo banco a caso (`PIANO-sintesi-v4.md` §3).
 Le pause in queste corse (una per Vcycle) vengono dagli ingressi reattivi: l'host risponde alle uscite del Vcycle prima.
 
 ## Tempo

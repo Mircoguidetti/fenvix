@@ -5,11 +5,12 @@ Il core v4 (`../core-v4`) dentro la CL della fase 3, per sapere da Vivado quanto
 
 | File | Cosa |
 | --- | --- |
-| `rtl/fnx4_per_cl.sv` | un modulo `fnx_macchina` con dentro la macchina v4 e l'anello: `fnx_cl.sv` non se ne accorge |
+| `rtl/fnx4_per_cl.sv` | un modulo `fnx_macchina` con dentro la macchina v4 e l'anello; risponde all'host 7 cicli dopo |
+| `rtl/fnx4_cl.sv` | il ponte di `fase3/rtl/fnx_cl.sv` con le letture chieste in fila. Lo fa `fai_ponte.py`: non si cambia a mano |
 | `rtl/fnx4_anello.sv` | rimanda alla macchina le righe e i crediti che manda (solo per la prova) |
 | `sorgenti.txt` | l'elenco dei file, uno solo per tutti gli strumenti |
 | `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh` e `rapporti.tcl` |
-| `regola.py` | dai clock delle due corse a: v4, B o incerto |
+| `regola.py` | dai clock della corsa a: v4, B o incerto, e il confronto con 140 MHz |
 | `risultati/` | area e percorso peggiore di ogni pezzo, con Yosys |
 
 ## Prove (gratis)
@@ -18,17 +19,42 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | Comando | Cosa prova | Tempo |
 | --- | --- | --- |
 | `bash lint_f2.sh` | il top con i file veri di AWS | 10 s |
-| `python3 prove_cl4.py` | programmi veri attraverso OCL e PCIS, anello, comandi vietati, 8 × 8 | 3 min |
-| `python3 guasti_cl4.py` | guasti nell'adattatore e nell'anello | 11 min |
+| `python3 prove_cl4.py` | programmi veri attraverso OCL e PCIS, anello, porta dell'host, comandi vietati, 8 × 8 | 3-16 min, secondo le altre prove in corso |
+| `python3 guasti_cl4.py` | guasti nell'adattatore, nell'anello e nella porta dell'host della macchina | 11-25 min |
+| `python3 fai_ponte.py --controlla` | il ponte è quello generato | 1 s |
+| `python3 prove_ponte.py` | le prove del ponte di P9 sul ponte nuovo, i cicli di una chiamata da 4 e 8 KB, e un banco a caso | 14-28 min, secondo le altre prove in corso |
+| `python3 prove_ponte.py --guasti [--parte K/N]` | guasti nel ponte | 19 min |
 | `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri | 5 s |
 | `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
 | `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto | 20 s |
+| `python3 aws/test_collect.py` | la raccolta in tutte le situazioni: ore, cartelle di altre corse, macchina spenta, errori di AWS | 1 min |
 | `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto | 5 min |
 | `python3 regola.py --prova` | la regola | 1 s |
 | `python3 equivalenze.py` | la logica riscritta ad albero nel core è uguale a prima, per tutti gli ingressi | 5 s |
-| `python3 stima_yosys.py` | area, e percorso peggiore di ogni pezzo e di ogni classe (`tempi_yosys.py`) | 6 min |
+| `python3 stima_yosys.py` | area, percorso peggiore di ogni pezzo e di ogni classe, e nessun registro collegato a tutti i core (`tempi_yosys.py`) | 6-9 min |
+| `python3 stima_yosys.py --prova-larghi` | la ricerca dei registri collegati a tutti i core ne trova cinque messi apposta | 9 min |
+
+## Lancio e raccolta (li fa Mirco, in AWS CloudShell; costi e tempi nel piano, §5)
+1. **Lancio.** Fra le 18 e le 20 ora italiana: così l'ora limite e l'ultima ora cadono di giorno, il giorno dopo. CloudShell si apre nella regione us-east-1. `<commit>` è quello scritto nel messaggio a Mirco. I comandi con un commit di prima non si usano più.
+   ```
+   export FNX_SHA=<commit>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
+   ```
+   Alla fine deve dire "CORSA PARTITA". Stampa anche gli orari e il comando per raccogliere, già pronto. Se la pagina si chiude dopo "macchina: i-…", la corsa va avanti da sola e si usa il comando qui sotto. Se si chiude prima, non è partito niente: si rifà il lancio (se una macchina c'è già lo dice, e non ne accende un'altra).
+2. **Controllo dopo 2 ore.** Nella stessa regione del lancio.
+   ```
+   export FNX_SHA=<commit>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash
+   ```
+   Se dice "NON ANCORA FINITA" va tutto bene, non ha toccato niente e dice a che ora rifarlo. Se la corsa si è fermata presto, spegne la macchina, che se no resta accesa a 0,94 €/h.
+3. **Raccolta.** Lo stesso comando, all'ora detta dal controllo. Se dice ancora "NON ANCORA FINITA", si rifà all'ora che scrive. Salva le righe e spegne la macchina. All'ultima ora, scritta dal lancio e da ogni controllo, la macchina si cancella da sola e le righe si perdono.
 
 ## Dopo la corsa
-La riga `FNX|regola|finale|…` dà S, oggi, scambio e host. Se manca (i rapporti si sono fermati a metà) si usa `FNX|regola|dai 20.000 arrivi peggiori|…`, che ha gli stessi numeri presi da una strada sola; lì `host` può essere `?`. Vale solo se finisce con "collegato tutto"; se `errori=` non è 0, prima si leggono le righe `FNX|rapporti_errore`. `python3 regola.py S oggi scambio host [P10 comune|xsend|host]` dice cosa fare e a quanto va davvero questa v4: la porta dell'host non entra nei conti, ma la rallenta finché non si aggiunge un registro.
+Si salva in un file nuovo, uno per corsa, quello che stampa `raccogli.sh` (oppure si scarica `righe-<macchina>.txt` dalla cartella che scrive in fondo) e si lancia `python3 regola.py --corsa FILE`: dice come è finita la corsa, cosa fare e a quanto va davvero questa v4 (140 MHz: 3 volte Verilator con i numeri di oggi).
 
-P10 è il clock del percorso peggiore della corsa del core di oggi (`FNX|percorso|clk_main_a0|…|fmax_mhz=…`). La parola dopo dice in che pezzo sta quel percorso (`FNX|percorso_da|clk_main_a0` e `percorso_a`): l'elenco è in testa a `regola.py`. Si usa solo se la riga dei tempi di quella corsa è `FNX|tempi|post_route` o `FNX|tempi|post_route.VIOLATED`: `post_phys_opt` e `post_place` sono prima dei fili veri. I rapporti di P10 non dicono se il circuito è collegato tutto: con `post_route` si guarda anche che Vivado non abbia dato errori di instradamento (righe `build_errore`). In ogni caso P10 non può far dire "v4" se senza P10 non lo si direbbe.
+Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= scritta dalla macchina, instradamento non letto), oppure il circuito è arrivato in fondo (c'è un post_route e non risulta scollegato) ma la riga finale della regola manca, non ha i numeri o ha errori= diverso da 0, o la build è stata fermata dal tempo massimo: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
+
+- **`rifatte`:** dopo la prima sintesi andata male (SOTTO o NON RIESCE) si aggiunge in fondo al comando quante se ne sono fatte da allora: 1 alla successiva, poi sempre 2, senza contare le SENZA NUMERI. Il programma ripete il conto che ha usato.
+- Se dice NON RIESCE perché il circuito non è collegato tutto, prima di rifare qualcosa Claude legge le righe `FNX|instradamento`: con 0 collegamenti in errore può essere solo il modo in cui Vivado conta i fili della shell di AWS (non si può verificare senza Vivado).
+- Se il programma dice che i numeri mancano o sono parziali, la sintesi non si rifà: Claude legge le righe `FNX|rapporti_errore` e i numeri che ci sono, e decide con gstack.
+- `host=?` vuol dire che nessuna ricerca ha trovato percorsi della porta dell'host. Non entra nel conto, ma se è la più lenta di tutti cambia il passo dopo (tabella nel piano, §4).
+- La tabella vale solo per questa prova a 64 core; per la sintesi di lr10 vale `CONFRONTO-D4.md` §5 punto 4.
+- Il clock della corsa del core di oggi (112,9 MHz) è fermo sul filo fra il ponte dell'host e i core: non entra nella regola. Serve solo a vedere se i pezzi di oggi vanno più piano dentro la v4 che da soli.

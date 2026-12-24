@@ -1,0 +1,148 @@
+"""Translates one circuit and compares it with Verilator on the original files.
+
+  python3 -I check.py FILE.v[,OTHER.v] TOP RESET[,RESET]|- CLOCK=PERIOD[@PHASE][,...] [DEFINE|DEFINE]
+One line comes out: "0 differenze", "DIFFERENZA ...", "FERMATO: reason" (not translated) or "SENZA RIFERIMENTO: reason" (Verilator refuses the file)."""
+import json
+import os
+import re
+import resource
+import select
+import shutil
+import signal
+import sys
+import tempfile
+import threading
+import time
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.setrecursionlimit(20000)
+import bench  # noqa: E402
+import netlist  # noqa: E402
+import tree  # noqa: E402
+
+CACHE = os.environ.get("FRONT_CACHE", os.path.join(tempfile.gettempdir(), "front-cache"))
+TICKS = 150
+LARGE = 1 << 18      # words of memory
+RUNS = [(3, False, False), (5, True, False), (7, True, True)]   # seed, random states, through abbassa.py
+MEMORY = 6 << 30     # bytes that the process of a circuit may use
+
+
+def clocks(text):
+    out = {}
+    for x in text.split(","):
+        n, p = x.split("="); p, _, f = p.partition("@"); out[n] = (int(p), int(f or 0))
+    return out
+
+
+def periods(names):
+    """the periods that a circuit is tried with when nobody gives them. The edges of two clocks may never come together, always, or one time out of two"""
+    names = sorted(names); one = {n: (2, 0) for n in names[:1]}
+    return [{**one, **{n: x for n in names[1:]}} for x in ((6, 1), (2, 0), (4, 0))] if len(names) > 1 else [one]
+
+
+def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS, spoil=None):
+    """(outcome, details); without `clock` the clocks and the resets are looked for in the circuit. The outcomes: same; partial (nothing is different, but some registers
+    could not be compared); different; two answers (Verilator with other options gives our values); stop (not translated); no reference (Verilator refuses the file).
+    spoil: function that puts a mistake in the translation and says which one (mutants.py)"""
+    folder = tempfile.mkdtemp(prefix="front_"); results = []
+    try:
+        try:
+            tree.verilator(files, top, folder, defines); t = tree.load(folder)
+            if clock is None: found, resets = netlist.clocks_of(t); tried = periods(found)
+            else: tried = [clocks(clock)]
+        except tree.Stop as e: return "stop", str(e)
+        for given in tried:
+            results.append(compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil))
+            if len(tried) > 1: results[-1] = results[-1][0], f"[{','.join(f'{n}={p}@{f}' for n, (p, f) in given.items())}] {results[-1][1]}"
+            if results[-1][0] == "different": break
+        return min(results, key=lambda x: ORDER.index(x[0]))   # the worst one
+    except tree.NoReference as e: return "no reference", str(e)
+    finally: shutil.rmtree(folder, ignore_errors=True)
+
+
+ORDER = ["different", "two answers", "stop", "partial", "same"]
+FAILED = {"different", "broken", "slow"}   # no proof is over while one of these is there: `slow` has to be done again with more time
+
+
+def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
+    """(outcome, details) with these clocks"""
+    made = {}
+
+    def translation(junk, watch):
+        if (junk, watch) not in made: made[junk, watch] = netlist.translate(t, given, lambda: tree.divisions(files, top, defines), junk, watch)[::-1]
+        return made[junk, watch]
+    try: net, fnx = translation(False, True)
+    except tree.Stop as e: return "stop", str(e)
+    mistake = spoil(fnx) if spoil else ""; outside = {n: x for n, x in net.clocks.items() if n in net.inputs.values()}
+    ref = bench.Reference(folder, net, fnx, outside, CACHE)
+    if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
+
+    def compare(ref, watch=True, runs=runs, late=()):
+        """the differences, and how many of them have no value of their own in the C++ of Verilator"""
+        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter, lowered, junk, late)]
+        found = go(None)
+        if found and not spoil: found = go(translation(True, watch))
+        return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
+    found, undefined = compare(ref); again = found
+    if spoil: return "different" if found else "same", f"{mistake}|{found[:1]}"
+    if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then this circuit has no value of its own
+        for options, public in ((["-O0"], True), ([], False)):
+            other = tempfile.mkdtemp(prefix="front_")
+            try:
+                tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE)
+                if not {re.sub(r"\[\d+\]$", "", n) for _, kind, n, _, _ in found if kind != "output"} & set(second.missing): again = compare(second)[0]   # only if it shows what was different
+            except tree.NoReference: pass
+            finally: shutil.rmtree(other, ignore_errors=True)
+            if not again: break
+    elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+    note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)" if undefined else ""
+    if net.raced: note += f"; {len(net.raced)} values that depend on the order that Verilator gives to the processes"
+    if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
+    if found:
+        lines = {}
+        for k, kind, n, ours, theirs in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
+        return "different" if again else "two answers", " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
+    moved, bits = ref.moved(); note += f", {moved * 100 // max(bits, 1)}% of the bits moved"
+    text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
+    return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)
+
+
+FORK = threading.Lock()   # a child must not get the open pipes of the others: the one that waits for them would see them close too late
+
+
+def apart(limit, *args, **named):
+    """judge in a process of its own: the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory. (outcome, details, seconds)"""
+    start = time.time()
+    with FORK:
+        read, write = os.pipe(); child = os.fork()
+        if child: os.close(write)
+    if not child:
+        try:
+            os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY)); quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
+            try: r = judge(*args, **named)
+            except MemoryError: r = "slow", f"more than {MEMORY >> 30} GB of memory"
+            except Exception as e: r = "broken", repr(e)[:200] + " " + " < ".join(f"{f.name}:{f.lineno}" for f in reversed(traceback.extract_tb(e.__traceback__)[-3:]))
+            with open(write, "w") as h: json.dump(r, h)
+        finally: os._exit(0)
+    parts = []
+    while select.select([read], [], [], max(0, start + limit - time.time()))[0]:
+        parts.append(os.read(read, 1 << 16))
+        if not parts[-1]: break
+    os.close(read); late = not parts or parts[-1] != b""
+    if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
+    status = os.waitpid(child, 0)[1]; text = b"".join(parts)
+    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
+    return outcome, details.replace("\n", " "), round(time.time() - start, 1)
+
+
+WORDS = {"same": "|", "partial": "|", "different": "|", "two answers": "VERILATOR HA DUE RISPOSTE:", "stop": "FERMATO:", "no reference": "SENZA RIFERIMENTO:"}
+
+
+def main(a):
+    outcome, text = judge([os.path.abspath(f) for f in a[0].split(",")], a[1], [] if a[2] == "-" else a[2].split(","), a[3], [d for d in (a[4] if len(a) > 4 else "").split("|") if d])
+    print(a[0], WORDS[outcome], text.replace("\n", " "))
+
+
+if __name__ == "__main__": main(sys.argv[1:])

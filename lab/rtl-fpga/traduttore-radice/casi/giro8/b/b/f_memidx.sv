@@ -1,0 +1,1 @@
+module f_memidx(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [7:0] m [0:7]; reg [2:0] k; always @(posedge clk) begin k = c; m[k] <= d; k = k + 1; m[k] <= e; if (a) begin k = d; m[k][3:0] <= 5; end q <= m[k]; p <= k; end endmodule

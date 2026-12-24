@@ -1,0 +1,2 @@
+module ch_r_const_param_port(input [3:0] k, output [3:0] o); reg [3:0] l; initial l = k; assign o = l; endmodule
+module r_const_param_port(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [3:0] o; ch_r_const_param_port u(4'd9, o); always @(posedge clk) begin q <= o; p <= d; end endmodule

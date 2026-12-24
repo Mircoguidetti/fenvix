@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 K0 = os.path.join(HERE, '../cocotb-k0')
 sys.path.append(K0)
 
-from banco import ATTESO  # noqa: E402
+from bench import EXPECTED  # noqa: E402
 from fingerprints import FINGERPRINTS, WIDTH, always_zero  # noqa: E402
 
 LOOKAHEAD = ('mem_la_read', 'mem_la_write', 'mem_la_addr', 'mem_la_wdata', 'mem_la_wstrb')
@@ -91,7 +91,7 @@ def run(work, g12, target, tests, module='test_k1', trust='1', make=False):
     values = os.path.join(folder, 'values.json')
     env = {**os.environ, 'PYTHONPATH': f'{HERE}:{K0}', 'PATH': f'{os.path.dirname(sys.executable)}:{os.environ["PATH"]}',
            'COCOTB_TRUST_INERTIAL_WRITES': trust, 'K0_CLOCK': 'gpi' if trust == '1' else 'py',
-           'K0_FIRMWARE': os.path.join(work, 'firmware.hex'), 'K0_ESITO': values, 'K1_OUTCOME': values}
+           'K0_FIRMWARE': os.path.join(work, 'firmware.hex'), 'K0_OUTCOME': values, 'K1_OUTCOME': values}
     # cocotb's Makefile puts the filter unquoted on a shell command line: no parentheses for a single test
     chosen = rf'\.{names[0]}$' if len(names) == 1 else rf'\.({"|".join(names)})$'
     if make:
@@ -153,11 +153,11 @@ CHIP = {'bench_outputs': '05a0b1b32028b015', 'other_outputs': '232cf090af3908ad'
         'mem_la_write': '047f0212663b01cc', 'mem_la_addr': '364bac38f3222d5a', 'mem_la_wdata': 'ac9cb6578d80193b',
         'mem_la_wstrb': '52d86ad58ee65672'}
 CHIP_AGAIN = {**CHIP, 'bench_outputs': 'd6e43b1c7b3555ed', 'mem_la_addr': '628c90776e917f6e'}
-CYCLES = ATTESO['cicli']
+CYCLES = EXPECTED['cycles']
 FINAL_PC = 144  # reg_pc of the chip at the end of the firmware
-LATE = re.compile(r'^NessunTrap nessun trap in 1000000 cicli; accessi 326412, scritture 683, impronta 7b7be821e2cf026e$')
+LATE = re.compile(r'^NoTrap no trap in 1000000 cycles; accesses 326412, writes 683, fingerprint 7b7be821e2cf026e$')
 WRITTEN = re.compile(r"l'uscita mem_valid e' stata scritta da fuori")
-NOT_JUDGED = {'interno': 'seconds measured by the K0 tests'}
+NOT_JUDGED = {'inside': 'seconds measured by the K0 tests'}
 
 
 def base(tests, target, vcycles, /, **fields):
@@ -169,7 +169,7 @@ def base(tests, target, vcycles, /, **fields):
 
 
 def firmware(test, **more):
-    return {f'{test}.{n}': v for n, v in {**ATTESO, **more}.items()}
+    return {f'{test}.{n}': v for n, v in {**EXPECTED, **more}.items()}
 
 
 def prints(target, omit, of=CHIP):
@@ -214,7 +214,7 @@ def proofs(omit, at_base_commit):
     add('Q10', 'shell', 'internal',
         [{**base('internal', 'shell', CYCLES, error=re.compile(r'^AttributeError .*\breg_pc$')), **end},
          {**base('internal', 'shell', CYCLES), **end, 'internal.reg_pc': FINAL_PC}])
-    for test, more in (('banco_discesa', {}), ('sonda', {'vecchi': 307385, 'nuovi': 0})):
+    for test, more in (('bench_falling', {}), ('probe', {'old': 307385, 'new': 0})):
         add('Q14', 'shell', test, {**base(test, 'shell', CYCLES), **firmware(test, clock='gpi', **more)}, module='test_pico')
     flips = {f'flipped_bits.{name}[{bit}]': [group] for group, items in FINGERPRINTS.items() for item in items
              for name in (item if isinstance(item, tuple) else (item,)) for bit in (0, WIDTH[name] - 1)}

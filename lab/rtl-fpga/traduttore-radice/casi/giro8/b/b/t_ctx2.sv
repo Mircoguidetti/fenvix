@@ -1,0 +1,1 @@
+module t_ctx2(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [8:0] s; always @(posedge clk) begin s <= d + g[7:0]; q <= s; p <= (d + g[7:0] > 255) + (c + c == 5'd16) * 2; end endmodule

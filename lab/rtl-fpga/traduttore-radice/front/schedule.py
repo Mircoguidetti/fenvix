@@ -1,0 +1,139 @@
+"""The order that Verilator has given to the processes, read from its own tree after the pass "sched". Two questions of netlist.py have an answer only there:
+  - when two processes start on the same edge and one reads (or writes) what the other writes, which one runs first;
+  - when logic feeds itself, which wire keeps the old value.
+Nothing is guessed: if the statements of a process are not found, or are mixed with those of the other one, the answer is None and the translation stops."""
+import glob
+import json
+import os
+import re
+
+from tree import children
+
+DELAYED = r"(^|\.)__V[dD]ly"   # names that Verilator makes for the values of <= that have not arrived yet
+TEMPORARY = r"(^|\.)__V"
+
+
+class Step:
+    """one statement of the functions that run at a clock edge: names written and read, and [(name, place in the source)] of every assignment inside"""
+
+    def __init__(self, node, functions, names):
+        self.writes, self.reads, self.assigned = set(), set(), set()
+        stack, called = [(node, None)], set()
+        while stack:
+            n, place = stack.pop(); t = n["type"]
+            if t.startswith("ASSIGN") or t == "CMETHODHARD": place = n.get("loc")
+            if t == "VARREF":
+                name = names.get(n.get("varScopep"), n["name"])
+                if n["access"] != "WR": self.reads.add(name)
+                if n["access"] != "RD": self.writes.add(name); self.assigned |= {(name, place), (name, n.get("loc"))}
+            if t == "CCALL" and n["funcp"] in functions and n["funcp"] not in called: called.add(n["funcp"]); stack.append((functions[n["funcp"]], place))
+            stack += [(x, place) for x in children(n)]
+
+
+class Schedule:
+    def __init__(self, folder):
+        self.cuts, self.steps, self.act, functions, found = set(), [], 0, {}, glob.glob(os.path.join(folder, "Vt_*_sched.tree.json"))
+        if len(found) != 1: return
+        with open(found[0]) as h: root = json.load(h)
+        stack, bodies = [root], {}; self.names = {n["addr"]: n["name"] for n in walk(root) if n["type"] == "VARSCOPE"}   # with the module, that a VARREF may leave out
+        while stack:
+            n = stack.pop(); stack.extend(children(n))
+            if n["type"] == "CFUNC":
+                functions[n["addr"]] = n
+                if n["name"] in ("_eval_body__act", "_eval_body__nba"): bodies[n["name"][-3:]] = n
+            if n["type"] == "SENITEM" and n.get("edgeType") == "HYBRID": self.cuts |= {self.names.get(x.get("varScopep"), x["name"]) for x in walk(n) if x["type"] == "VARREF"}
+        if "act" in bodies: self.follow(bodies["act"].get("stmtsp", []), functions); self.act = len(self.steps)   # the steps of the region `act`, that come before the others
+        if "nba" in bodies: self.follow(bodies["nba"].get("stmtsp", []), functions)
+        self.writers, self.families = {}, {}   # name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
+        for k, s in enumerate(self.steps):
+            for x in s.writes: self.writers.setdefault(x, []).append(k)
+        for x in self.writers:
+            y = re.sub(DELAYED + r"[A-Za-z0-9_]*?__(?=\w)", r"\1", x)
+            while True:
+                self.families.setdefault(y, set()).add(x); shorter = re.sub(r"(_\d+|__v\d+)$", "", y)
+                if x == y or shorter == y: break
+                y = shorter
+
+    def follow(self, stmts, functions):
+        """the functions called one after the other, under the conditions that say what has started"""
+        for n in stmts:
+            if n["type"] == "IF" and any(x["type"] == "TRIGGERED" for x in walk(n["condp"][0])): self.follow(n.get("thensp", []), functions); self.follow(n.get("elsesp", []), functions)
+            elif n["type"] == "STMTEXPR" and n["exprp"][0]["type"] == "CCALL": self.steps += [Step(x, functions, self.names) for x in functions[n["exprp"][0]["funcp"]].get("stmtsp", []) if x["type"] not in ("COMMENT", "VAR")]
+            else: self.steps.append(Step(n, functions, self.names))
+
+    def of(self, names, places):
+        """numbers of the steps where a process writes these variables; places: where its statements are in the source. None if some of them cannot be found"""
+        out = set()
+        for name in names:
+            mine = {k for x in self.families.get(name, ()) for k in self.writers[x] if any(y == x and place in places for y, place in self.steps[k].assigned)}
+            if not mine: return None
+            out |= mine
+        return out
+
+    def at(self, name, places, later):
+        """numbers of the steps where a process works out what it writes in a variable, None if they are not found. later: written with <= (then the step that copies the
+        new value into the variable does not count)"""
+        found = {k for x in self.families.get(name, ()) if not later or x != name for k in self.writers[x] if any(y == x and place in places for y, place in self.steps[k].assigned)}
+        return frozenset(found) or self.of([name], places)
+
+    def turns(self, name, processes):
+        """for every process (its places in the source) the step where it writes `name`; None if they are not all found, one after the other"""
+        found = [self.of([name], p) for p in processes]
+        if None in found: return None
+        spans = sorted((min(x), max(x)) for x in found)
+        return [max(x) for x in found] if all(a[1] < b[0] for a, b in zip(spans, spans[1:])) else None
+
+    def views(self, steps, wires, sources):
+        """what these steps find in the variables that they read: {name: processes whose = has already arrived there}, for the names that depend on `sources`: {variable
+        written with = by clocked processes: {step: process}}. wires: the names that combinational logic writes: a wire shows a new value only after its own step.
+        None in place of the processes: not the same everywhere, or half of a wire is new and half is old"""
+        near = lambda x, k: [j for j in self.writers.get(x, []) if (j < self.act) == (k < self.act)]   # noqa: E731   the steps of the same region that write x
+        passes = lambda x: x in wires or re.search(TEMPORARY, x) and not re.search(DELAYED, x)   # noqa: E731
+        memo, cones, checked = {}, {}, {}
+
+        def shown(k, x):
+            """the processes that x shows when step k reads it"""
+            if x in sources: return frozenset(p for j, p in sources[x].items() if j < k and (j < self.act) == (k < self.act))
+            if not passes(x): return frozenset()
+            if (k, x) not in memo:
+                memo[k, x] = frozenset()   # a loop of logic adds nothing
+                memo[k, x] = frozenset().union(*(shown(j, y) for j in near(x, k) if j < k for y in self.steps[j].reads))
+            return memo[k, x]
+
+        def cone(x, act):
+            """all the processes of a region that x depends on"""
+            if x in sources: return frozenset(p for j, p in sources[x].items() if (j < self.act) == act)
+            if not passes(x): return frozenset()
+            if (x, act) not in cones:
+                cones[x, act], seen, todo, out = frozenset(), {x}, [x], set()
+                while todo:
+                    for j in near(todo.pop(), 0 if act else self.act):
+                        for y in self.steps[j].reads - seen:
+                            seen.add(y)
+                            if y in sources: out |= cone(y, act)
+                            elif passes(y): todo.append(y)
+                cones[x, act] = frozenset(out)
+            return cones[x, act]
+
+        def whole(k, x):
+            """everything that x is made of shows the same processes"""
+            if x in sources or not passes(x): return True
+            if (k, x) not in checked:
+                checked[k, x] = True; now, act = shown(k, x), k < self.act
+                checked[k, x] = all(whole(j, y) and shown(j, y) == now & cone(y, act) if j < k else not now & cone(y, act) for j in near(x, k) for y in self.steps[j].reads)
+            return checked[k, x]
+        out, todo, seen = {}, [(k, x) for k in steps for x in self.steps[k].reads], set()
+        while todo:
+            k, x = todo.pop()
+            if (k, x) in seen: continue
+            seen.add((k, x))
+            if x in sources or x in wires:
+                if x not in sources and not cone(x, k < self.act): continue
+                now = shown(k, x) if whole(k, x) else None; out[x] = now if out.get(x, now) == now else None
+            elif passes(x): todo += [(j, y) for j in near(x, k) if j < k for y in self.steps[j].reads]
+        return out
+
+
+def walk(n):
+    stack = [n]
+    while stack: x = stack.pop(); yield x; stack.extend(children(x))

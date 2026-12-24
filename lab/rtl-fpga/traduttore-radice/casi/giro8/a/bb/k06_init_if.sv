@@ -1,0 +1,1 @@
+module k06_init_if #(parameter P = 1)(input clk, input e, input [3:0] d, output reg [3:0] q); reg [3:0] r; initial begin if (P) q = 4'd9; else q = 1; r = q + 2; q[1] = 1'b1; end always @(posedge clk) if (e) begin q <= d; r <= q ^ r; end endmodule

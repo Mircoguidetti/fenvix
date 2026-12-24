@@ -1,0 +1,1 @@
+module i11_pow_mix(input clk, input signed [3:0] a, input [2:0] b, input signed [2:0] c, output reg signed [15:0] q, r, s, t); always @(posedge clk) begin q <= a ** b; r <= a ** c; s <= b ** c; t <= (-4'sd2) ** b; end endmodule

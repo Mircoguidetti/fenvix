@@ -1,0 +1,1 @@
+module i10_lit_space(input clk, input signed [3:0] a, output reg [15:0] q, output reg signed [15:0] r); always @(posedge clk) begin q <= a + 8 'h F0 + 'd 5 + 1_0; r <= a * 4 'sd 9 - 5'sb 1_0101; end endmodule

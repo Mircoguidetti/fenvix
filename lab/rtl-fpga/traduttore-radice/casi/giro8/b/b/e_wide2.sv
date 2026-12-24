@@ -1,0 +1,1 @@
+module e_wide2(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [127:0] w; reg signed [99:0] s; always @(posedge clk) begin w <= {w[111:0], g}; s <= $signed(w) / $signed({e, 60'd1}); q <= w % {g, 50'd3}; p <= s ^ s[99:60]; end endmodule

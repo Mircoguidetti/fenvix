@@ -1,0 +1,1 @@
+module k12_int_reg(input clk, input [7:0] d, output reg [7:0] q); int c = -3; shortint s = 7; bit [3:0] b = 9; always @(posedge clk) begin c <= c + $signed(d); s <= s - c; b <= b ^ d[3:0]; q <= c[15:8] ^ s[7:0] ^ b; end endmodule

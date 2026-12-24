@@ -1,0 +1,1 @@
+module l14_rst_nested(input clk, input rst, input en, input [3:0] d, output reg [3:0] q); always @(posedge clk or posedge rst) if (rst) q <= 5; else if (en) case (d[1:0]) 0: q <= q + 1; 1: q <= d; default: ; endcase endmodule

@@ -1,0 +1,2 @@
+module ch_b_arrport(input clk, input [7:0] x [0:1], output reg [7:0] y [0:1]); always @(posedge clk) begin y[0] <= x[1]; y[1] <= x[0]; end endmodule
+module b_arrport(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [7:0] x [0:1]; wire [7:0] y [0:1]; assign x[0] = d; assign x[1] = e; ch_b_arrport u(clk, x, y); always @(posedge clk) begin q <= y[0]; p <= y[1]; end endmodule

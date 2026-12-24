@@ -5,7 +5,7 @@
 # - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio e oggi, se poi il tempo finisse;
 # - poi, per ogni pezzo di arrivo, il percorso peggiore di ogni classe; le due strade si controllano a vicenda;
 # - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
-# - i conti della regola del 95 %; quello finale, con il numero della corsa del core di oggi, lo fa regola.py.
+# - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
 file mkdir $out
@@ -61,8 +61,13 @@ proc reg {nomi} { return "(g_\\w+(\\\[\\d+\\\])?\\.)*(FSM_\\w+?_)?($nomi)_reg(\\
 set CORE {u_m4/g_core\[\d+\]\.u_core/}
 set PEZZI [list \
   anello    {u_anello/.*} \
-  anello    [reg {freno|q_zona|q_reg}] \
-  stato     "u_m4/u_passo/[reg stato|pcnt]" \
+  anello    [reg {freno|[yz]_\w+|q_reg}] \
+  ponte     [reg {n_req|n_we|n_addr|n_wd|m_rst}] \
+  ponte     {u_m4/(g_core\[\d+\]\.)?(g_porta|g_risposta)\..*} \
+  ponte     "u_m4/[reg {d_req|d_we|d_avvio|d_core|d_addr|d_wd|h_ack|h_rd}]" \
+  stato     "u_m4/u_passo/[reg stato|pcnt|attivo|quasi]" \
+  stato     "u_m4/[reg {k_attivo|k_prep_inizio|k_prep_fine}]" \
+  passo     "u_m4/[reg {k_av|k_fine|k_j0}]" \
   passo     {u_m4/u_passo/.*} \
   raccolta  {u_m4/u_raccolta/.*} \
   consegna  {u_m4/u_consegna/.*} \
@@ -77,8 +82,8 @@ set PEZZI [list \
   coda      "$CORE[reg {xf|x_w|x_r|x_testa}]" \
   emissione "$CORE[reg {im|im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
   porta     "$CORE[reg {q_sp|q_cas|q_ctl|plen|rd_doppi}]" \
-  errori    "u_m4/[reg err]" \
-  porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|q_max|h_ack|q_macch|q_core|q_reg}]" \
+  errori    "u_m4/[reg {err|e_core|e_riga|r_rst}]" \
+  porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|k_rnd|q_max|q_ack|q_macch|q_reg}]" \
 ]
 # il pezzo di un nome intero (cella o piedino)
 proc pezzo {nome} {
@@ -110,6 +115,8 @@ proc riga_percorso {etichetta p} {
   puts "FNX|percorso|$etichetta|slack_ns=$sl|richiesto_ns=$req|mhz=[mhz $req $sl]|livelli=[get_property LOGIC_LEVELS $p]|dati_ns=[get_property DATAPATH_DELAY $p]"
   puts "FNX|da_a|$etichetta|[corto [get_property STARTPOINT_PIN $p]] -> [corto [get_property ENDPOINT_PIN $p]]"
 }
+# an error in what the rule does not use: said, but not counted in errori=
+proc avviso {dove e} { incr ::sbagli -1; errore $dove $e }
 proc errore {dove e} { incr ::sbagli; puts "FNX|rapporti_errore|$dove|[string range [string map {"\n" " "} $e] 0 150]" }
 
 proc tieni {tab cl sl req} { upvar #0 $tab T; if {![info exists T($cl)] || $sl < [lindex $T($cl) 0]} { set T($cl) [list $sl $req] } }
@@ -145,7 +152,7 @@ proc cerca {cl etichetta da a} {
       set sl [get_property SLACK $p]; set req [get_property REQUIREMENT $p]
       if {$sl ne ""} { tieni PEZZI_P $cl $sl $req; tieni PEGGIO $cl $sl $req }
     }
-  } e]} { errore "$cl $etichetta" $e }
+  } e]} { if {$cl eq "prova"} { avviso "$cl $etichetta" $e } else { errore "$cl $etichetta" $e } }
 }
 # una lista sola con le celle di quei pezzi (niente concat: vedi il limite delle raccolte)
 proc unisci {args} { global CELLE; set r {}; foreach p $args { if {[info exists CELLE($p)]} { foreach c $CELLE($p) { lappend r $c } } }; return $r }
@@ -200,7 +207,7 @@ proc per_pezzi {} {
 # il circuito è collegato tutto e senza errori? Prima dell'instradamento, o se non è riuscito, i ritardi dei fili sono stime
 proc instradamento {nome} {
   global out circuito
-  set circuito "$nome: INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento"
+  set circuito "$nome: INSTRADAMENTO NON LETTO, guardare le righe instradamento"
   report_route_status -file $out/instradamento.rpt
   set fd [open $out/instradamento.rpt]; set righe [split [read $fd] "\n"]; close $fd
   foreach r [lrange [lsearch -all -inline $righe {*# of *}] 0 14] { puts "FNX|instradamento|[string trim [regsub -all {(\.\.+|\s)+} $r { }]]" }
@@ -236,18 +243,18 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
   if {![apri $nome]} { continue }
   puts "FNX|tempi|$nome"
   if {[catch {instradamento $nome} e]} { errore instradamento $e }
-  if {[catch { report_timing_summary -max_paths 10 -file $out/tempi.rpt } e]} { errore tempi.rpt $e }
-  if {[catch { report_utilization -hierarchical -file $out/util_pezzi.rpt } e]} { errore util_pezzi $e }
+  if {[catch { report_timing_summary -max_paths 10 -file $out/tempi.rpt } e]} { avviso tempi.rpt $e }
+  if {[catch { report_utilization -hierarchical -file $out/util_pezzi.rpt } e]} { avviso util_pezzi $e }
   if {[catch {
     foreach tipo {setup hold} {
       set p [get_timing_paths -max_paths 1 -nworst 1 -$tipo]
       if {[llength $p]} { puts "FNX|tempi_tutto|$tipo|gruppo=[get_property GROUP $p]|slack_ns=[get_property SLACK $p]" }
     }
-  } e]} { errore tempi_tutto $e }
+  } e]} { avviso tempi_tutto $e }
   set c {}
   if {[catch {
     set c [get_clocks -quiet clk_main_a0]
-    if {![llength $c]} { puts "FNX|percorso|clk_main_a0|clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" } else {
+    if {![llength $c]} { incr sbagli; puts "FNX|percorso|clk_main_a0|clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" } else {
       set pm [get_timing_paths -max_paths 1 -nworst 1 -setup -to $c]
       if {[llength $pm]} { riga_percorso clk_main_a0 $pm }
     }

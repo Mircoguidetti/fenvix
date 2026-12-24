@@ -1,7 +1,25 @@
-# traduttore-radice (lavoro in corso, 23/12/2026)
+# traduttore-radice (24/12/2026)
 
-Piano: `docs/rtl-fpga/traduttore-radice/PIANO.md` (stato in fondo, sezione 9). Il codice della prova **non è ancora
-scritto**.
+Piano: `docs/rtl-fpga/traduttore-radice/PIANO.md`. La strada è cambiata il 24/12: un lettore solo del Verilog, Verilator.
+
+## La strada nuova: `front/` (codice in inglese)
+
+Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rtl-fpga/installa.sh`).
+
+| Comando (da `front/`) | Cosa fa |
+| --- | --- |
+| `python3 -I check.py FILE.v TOP RESET\|- CLOCK=PERIODO` | traduce un circuito e lo confronta con Verilator |
+| `python3 -I known.py [PARTE/PARTI] [PROCESSI] [write]` | rifà tutti i casi noti (`casi/known.tsv`) e stampa quelli con un esito diverso da quello scritto |
+| `python3 -I fuzz.py QUANTI SEME [PARTE/PARTI] [PROCESSI] [GENERATORE]` | circuiti a caso, sette generatori |
+| `python3 -I public.py ELENCO.tsv CARTELLA` | un elenco di file scritti da altri |
+| `python3 -I sample.py RACCOLTA/CARTELLA DA-A SEME LAVORO` | un lotto a caso di una raccolta intera, un modulo per file; `exam.py REGISTRO...` fa i totali senza doppioni |
+| `python3 -I mutants.py QUANTI SEME` | errori messi apposta nella traduzione: il banco li deve vedere |
+| `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
+
+`tree.py`, `execute.py`, `graph.py`, `moment.py`, `netlist.py` sono il traduttore; `bench.py` è il giudice. `casi/giro8/` sono i file dei due revisori del giro 8, `casi/clocks/` i casi
+piccoli usciti dalle prove a caso sui clock.
+
+## La prima strada (due lettori, superata)
 
 - `casi/forme/`: i 26 file della sezione 5.1 (14 forme note, la 15ª, un caso in più). Top, reset e clock in `sonda/lista.txt`.
 - `casi/aperte/`: le forme trovate dalle revisioni, con le attese scritte nella sezione 5.1 del piano.
@@ -14,15 +32,18 @@ scritto**.
   rifà con questa strada i casi a caso di N5 che oggi passano. File aggiunti dopo il giro 6 (in inglese): `normalize.py` prepara il testo unico
   (`` `line ``, `full_case`, `'0`/`'1` senza tipo, `:+`), `four_state.py` fa i conti a quattro valori, `constant_x.py` guarda i parametri con cifre X,
   `case_items.py` trova i `case` che circt crede completi, `initial_values.py` i valori iniziali con `z`, `real_values.py` i numeri con la virgola,
-  `bench_generate.py` fa leggere al banco anche i registri dentro un `generate`.
+  `bench_generate.py` fa leggere al banco anche i registri dentro un `generate`. File aggiunti dopo il giro 7: `elaboration.py` confronta tutto quello che decide la forma del
+  circuito (parametri, larghezze, giri e rami dei `generate`) fra circt-verilog e Verilator; `divisions.py` guarda `x / x`; `unique_if.py` le funzioni con `unique if`;
+  `bench_all.py` è il banco nuovo, che confronta tutti i registri a ogni fronte senza fermarsi al primo.
 - `casi/indice/`: i 5 file della 18ª forma (indice fuori misura), clock `clk=2`, senza reset.
 - `casi/giro6/`: gli 88 file scritti dai revisori del giro 6 su indici e blocchi tolti, una cartella per revisore.
 - `casi/expressions/`: i file piccoli delle espressioni che erano sbagliate (potenza, `x / x`, estensioni di segno, cifre X,
   parametri senza tipo, `case` con voci ripetute).
-- `casi/constructs/`: un file per ogni costrutto del linguaggio (scritti il 23/12 sera): hanno trovato la 24ª e la 25ª forma.
+- `casi/constructs/`: un file per ogni costrutto del linguaggio (scritti il 23/12 sera): hanno trovato la 24ª, la 25ª e la 26ª forma.
+- `casi/giro7/`: i 61 file dei due revisori del giro 7. `casi/constants/`: costanti che decidono la forma del circuito e divisioni `x / x`.
 - `casi/attesi.tsv`: tutti i casi noti con top, reset, clock ed esito atteso; `casi/rifai.py` li rifà e stampa solo quelli cambiati.
-- `casi/a-caso/`: cinque programmi che scrivono moduli a caso (`genera1.py` indici semplici, `genera2.py` indici difficili,
-  `genera3.py` espressioni, `gen_constants.py` costanti, `gen_structure.py` moduli dentro moduli, `generate`, reset, memorie) e `corri.py`, che li confronta con Verilator. Il seme decide il modulo: lo stesso numero dà sempre lo stesso file.
+- `casi/a-caso/`: sei programmi che scrivono moduli a caso (`genera1.py` indici semplici, `genera2.py` indici difficili,
+  `genera3.py` espressioni, `gen_constants.py` costanti, `gen_structure.py` moduli dentro moduli, `generate`, reset, memorie, `gen_parameters.py` parametri e funzioni che decidono la forma) e `corri.py`, che li confronta con Verilator. Il seme decide il modulo: lo stesso numero dà sempre lo stesso file.
 - `raccolte/`: programmi della prova piccola sulle raccolte di test scritte da altri (sezione 5.4): `raccolte.tsv` (indirizzi e
   commit), `scarica.py`, `conta.py` (moduli utili, solo Verilator), `pilota.py` (campione), `elenco.py` (un elenco, una
   riga per caso), `rifai.py`, `cc.sh` (non ricompila il runtime di Verilator). I file delle raccolte non sono nel repo.

@@ -1,0 +1,1 @@
+module n09_gen_const_call(input clk, input [7:0] v, output reg [15:0] q); function [3:0] f(input signed [3:0] x); f = x < 0 ? -x : x + 1; endfunction genvar i; generate for (i = 0; i < 4; i = i + 1) begin : g reg [3:0] r; always @(posedge clk) r <= v + f(i * 5 - 6); end endgenerate always @(posedge clk) q <= {g[0].r, g[1].r, g[2].r, g[3].r}; endmodule

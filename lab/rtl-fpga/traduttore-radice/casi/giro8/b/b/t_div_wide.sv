@@ -1,0 +1,1 @@
+module t_div_wide(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [79:0] w = {g, g, d, d, g, g}; always @(posedge clk) begin q <= w / {d, 8'd0}; p <= $signed(w) % $signed({c, 40'd1}); end endmodule

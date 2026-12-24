@@ -1,0 +1,1 @@
+module c15(input clk, input a, input [3:0] d, output reg [3:0] q, output reg [3:0] y); reg [3:0] st; reg [3:0] n; always @(posedge clk) st = d; always @(posedge clk) n <= n + 1; always @(st) y = st ^ n; endmodule

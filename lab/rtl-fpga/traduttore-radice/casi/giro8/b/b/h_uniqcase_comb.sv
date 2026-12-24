@@ -1,0 +1,1 @@
+module h_uniqcase_comb(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [7:0] y; always_comb begin y = 9; unique casez (c) 4'b1???: y = d; 4'b?1??: y = e; 4'b0000: y = 5; endcase end always @(posedge clk) begin q <= y; p <= 0; end endmodule

@@ -1,0 +1,1 @@
+module g09_idx_fn(input clk, input [2:0] i, input [15:0] v, output reg [3:0] q); function [3:0] f(input [2:0] x); f = x * 3; endfunction always @(posedge clk) q <= {v[f(i)], v[i ? i : 9], v[{i[0], i}], v[v[3:0]]}; endmodule

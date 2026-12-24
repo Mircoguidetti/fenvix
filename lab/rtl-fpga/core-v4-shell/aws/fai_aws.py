@@ -24,6 +24,8 @@ PIANO10, PIANO = 'docs/rtl-fpga/fase3/P10-kit-sintesi-piano.md', 'docs/rtl-fpga/
 CARTELLE = f'{MIO}/aws {MIO}/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
 CARTELLE10 = 'lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
 
+COLLECT = 'export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/' + f'{MIO}/aws/raccogli.sh | bash'
+
 
 class Tra:
     """tutto il testo da `da` (compreso) ad `a` (escluso)."""
@@ -47,6 +49,20 @@ CAMBI = {
         (Tra('FILE="$P/aws/tetto.sh', 'for f in $FILE $P/aws/sulla_macchina.sh'), 'FILE="' + '\n  '.join(FILE).replace(MIO, '$P') + '"\n', 1),
         (' FNX_SOLO_SIM=${FNX_SOLO_SIM:-0}', '', 1),
         ('(XSIM o la sintesi che non compilano)', '(la sintesi che non legge il codice)', 1),
+        ("contate dall'accensione come l'allarme (UTC e ora italiana)", "contate dall'accensione come l'allarme", 1),
+        (Tra('ora() { echo', 'echo "== 5. attendo'), 'ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) \'+%d/%m alle %H:%M\'; }   # sempre ora italiana\n', 1),
+        ('la corsa finisce dalle $(ora', 'la corsa finisce dal $(ora', 1),
+        (Tra('    echo "Ora limite: $(ora', '    exit 0; fi\n  echo'), '    echo "Se raccogli.sh dice \'non ancora finita\', dice anche a che ora rilanciarlo. Ora limite: $(ora $LIMITE_MIN)."\n'
+         '    echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."\n', 1),
+        # the command to paste hours later, when CloudShell has forgotten FNX_SHA: also right after the machine is on, because the page can close before the end
+        ('prima raccogli.sh"; exit 1', f'prima raccogli.sh, con questo comando:"; echo "{COLLECT}"; exit 1', 1),
+        ('(cartella $W)"\n', f'(cartella $W)"\necho "se questa pagina si chiude, la corsa va avanti da sola: si controlla e si raccoglie con questo comando"; echo "{COLLECT}"\n', 1),
+        # the run that could not start has a fingerprint too, so that regola.py reads it
+        (Tra('{ echo "FNX|INIZIO|', 'EOF\nB=$('), r'''R=\$(echo "FNX|INIZIO|\$(date -u +%FT%TZ)|user-data"; echo "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit")
+{ echo "\$R"; echo "FNX|FINE|0min|file|righe=3|errori=1|impronta=\$(echo "\$R" | tr -d '\n' | md5sum | cut -c1-12)"; } >> \$CON
+''', 1),
+        ('    exit 0; fi\n  echo "  ... $((i*30/60)) min"', f'    echo "Il comando per raccogliere, sempre questo:"; echo "{COLLECT}"\n    exit 0; fi\n  echo "  ... $((i*30/60)) min"', 1),
+        ('echo "Lancia raccogli.sh adesso (termina la macchina)."', f'echo "Lancia raccogli.sh adesso (termina la macchina):"; echo "{COLLECT}"', 1),
     ],
     'raccogli.sh': [
         ('# Fase 3, P10, corsa su m7i.4xlarge. In', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/raccogli.sh: non si cambia a mano). In', 1),
@@ -55,6 +71,44 @@ CAMBI = {
         ('fnx-p10-', 'fnx-v4-', None),
         ('fase3-p10', 'core-v4-sintesi', 1),
         ('kit|sim|sim_avanzamento|build_inizio', 'kit|build_inizio', 1),
+        # one hour to come back at, never past the limit
+        (Tra('    if [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo', '    continue\n'), r'''    NEXT=$((MIN + 90)); [ $NEXT -lt $PRESTO_MIN ] && NEXT=$PRESTO_MIN; [ $NEXT -gt $LIMITE_MIN ] && NEXT=$LIMITE_MIN
+    ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }
+    if [ $LETTA = no ] && [ $MIN -lt $LIMITE_MIN ]; then echo "== AWS non dà la console, quindi non si sa se è finita: rilancia questo comando fra 10 minuti."
+    elif [ $MIN = 0 ]; then echo "== Ora di accensione non letta: rilancia questo comando fra 10 minuti."
+    elif [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia subito questo comando, finché non finisce."
+    else echo "== Rilancia questo comando il $(ora $NEXT). Ora limite: $(ora $LIMITE_MIN)."; fi
+    [ $MIN = 0 ] || [ $MIN -ge $TETTO_MIN ] || echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."
+''', 1),
+        # whenever something is still on, or AWS did not answer, the last words are the command to paste
+        ('echo "macchine della corsa non terminate: $(aws ec2', 'N=$(aws ec2', 1),
+        ("shutting-down --query 'length(Reservations[].Instances[])' --output text)\"", "shutting-down --query 'length(Reservations[].Instances[])' --output text)\n"
+         'echo "macchine della corsa non terminate: ${N:-non letto}"', 1),
+        ('echo "file completi in $W (scaricabili da Actions > Download file)"', '[ -z "$IDS" ] || echo "file completi in $W (scaricabili da Actions > Download file; per regola.py: righe-<macchina>.txt)"\n'
+         f'[ "$N" = 0 ] || {{ echo "== Una macchina è ancora accesa, o AWS non ha risposto. Il comando da rilanciare, sempre questo:"; echo "{COLLECT}"; }}', 1),
+        # the last machine that AWS knows wins over the folders, which may be of an older run or of another region; its name is saved, for when AWS forgets it.
+        # If AWS does not answer, nothing is chosen
+        (Tra('F=$(ls -t $HOME/fnx-v4-*/istanza.txt', 'echo "cartella: $W'), r'''for i in 1 2 3; do
+  L=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].[LaunchTime,InstanceId,State.Name]' --output text) && break
+  L=errore; sleep ${FNX_ATTESA_S:-30}; done
+[ "$L" = errore ] && { echo "== ELENCO DELLE MACCHINE NON LETTO (errore di AWS): non tocco niente. Rilancia questo comando fra 10 minuti:"
+  echo "''' + COLLECT + r'''"; exit 1; }
+IDS=$(sort <<<"$L" | awk '$2 ~ /^i-/{x = $2; if ($3 !~ /^(terminated|shutting-down)$/) on = $2} END {print on ? on : x}')   # one that is still on comes first
+if [ -n "$IDS" ]; then F=$(grep -lxF "$IDS" $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
+  [ -n "$F" ] || { F=$HOME/fnx-v4-raccolta-$IDS/istanza.txt; mkdir -p ${F%/*}; echo "$IDS" > $F; }
+else F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1); fi
+if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
+[ -n "$IDS" ] || echo "== AWS non elenca nessuna macchina di questa corsa e qui non c'è la sua cartella. Se il lancio è stato fatto da un'altra regione di CloudShell, si rilancia questo comando da lì. Se il lancio non ha mai scritto \"macchina: i-…\", non è partito niente e si può rifare; se no, non si rilancia la sintesi."
+''', 1),
+        ('  echo "== RIASSUNTO $ID (da incollare in chat)"\n', r'''  echo "== RIASSUNTO $ID (da incollare in chat)"
+  RC=$(righe $ID | sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
+  [ -n "$RC" ] && [ -n "$C12" ] && [[ "$RC" != "$C12"* && "$C12" != "$RC"* ]] && echo "ATTENZIONE: ALTRA CORSA: queste righe sono della corsa con commit $RC, non di quella con commit $C12" | tee $W/altra-$ID.txt || : > $W/altra-$ID.txt
+  { cat $W/altra-$ID.txt; righe $ID; } > $W/righe-$ID.txt; rm -f $W/altra-$ID.txt   # the file to download says it too
+''', 1),
+        ('{ echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }', f'{{ echo "ERRORE: tetto.sh non scaricato o illeggibile ($v). Rilancia questo comando fra 10 minuti:"; echo "{COLLECT}"; exit 1; }}', 1),
+        ('le righe della corsa sono perse"; fi\n', 'le righe della corsa sono perse. Se sono già state raccolte da un\'altra regione di CloudShell, il file righe-$ID.txt è lì. Non si rilancia la sintesi"; fi\n', 1),
+        # from the first FNX| of the line, not from the last one
+        ("righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' |", "righe() { LC_ALL=C grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null |", 1),
     ],
     'sulla_macchina.sh': [
         ('# Fase 3, P10: gira', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/sulla_macchina.sh: non si cambia a mano): gira', 1),
@@ -79,7 +133,7 @@ CAMBI = {
         ('# 5. build di AWS', '# 4. build di AWS', 1),
         # prima gli errori e gli avvisi di posto e instradamento: sono quelli che cambiano il risultato
         ("copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null) build_errore 15",
-         "copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR|\\[(Route|Place) /{print; next} {r[n++] = $0} END {for (i = 0; i < n; i++) print r[i]}') build_errore 15", 1),
+         "copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR/{print; next} /\\[(Route|Place) /{a[m++] = $0; next} {r[n++] = $0} END {for (i = 0; i < m; i++) print a[i]; for (i = 0; i < n; i++) print r[i]}') build_errore 15", 1),
         (Tra('if [ "${FNX_SOLO_SIM:-0}" = 1 ]', '  dice "build_inizio|'), 'if true; then\n', 1),
         ('# 6. rapporti sui DCP', '# 5. rapporti sui DCP', 1),
         ("# la riga Slack dei 10 percorsi",
@@ -87,6 +141,8 @@ CAMBI = {
          "copia <(awk -F'|' '{ n = $2; gsub(/ /, \"\", n) } n ~ /^(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo)$/ && !v[n]++' "
          "$D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20\n# la riga Slack dei 10 percorsi", 1),
         ('fine "sim=$SIM|build=$B"', 'fine "build=$B"', 1),
+        # so that regola.py can tell a run from one with a damaged line
+        ('|errori=$e"\n', '|errori=$e|impronta=$(grep -a \'^FNX|\' $LOG | LC_ALL=C tr -s \'\\t \' \' \' | LC_ALL=C sed \'s/[^ -~]//g; s/ *$//\' | tr -d \'\\n\' | md5sum | cut -c1-12)"\n', 1),
     ],
     'costo.py': [('# Fase 3, P10: costo', '# Sintesi di prova del core v4 (copia di fase3/aws/costo.py, fatta da fai_aws.py): costo', 1)],
     'costo.awk': [],
@@ -102,16 +158,33 @@ CAMBI = {
         ('1260', '1100', None),
         ('1274', '1114', None), ('1276', '1116', None), ('1280', '1120', None), ('1230', '1070', None),
         (' FNX_SOLO_SIM=0', '', 1),
+        ('controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', f'FNX_SHA=locale; controlla "$O" "{COLLECT}" comando-raccolta\n'
+         '[ "$(grep -c "^export FNX_SHA=locale; curl .*raccogli.sh | bash$" <<<"$O")" = 2 ] || { echo "MANCA: comando di raccolta subito dopo il lancio"; ok=0; }\n'
+         # the address in the printed command is a file of this repository
+         'F=$(grep -m1 "^export FNX_SHA=" <<<"$O"); F=${F#*fenvix/locale/}; [ -f "$RADICE/${F% | bash}" ] || { echo "ERRATO: non è nel repo: ${F% | bash}"; ok=0; }\n'
+         'O2=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O2" "prima raccogli.sh, con questo comando" secondo-lancio; controlla "$O2" "$F" secondo-lancio\n'
+         'mkdir -p $T/home/fnx-v4-1; for I in $T/home/fnx-v4-*/istanza.txt; do echo i-0vecchia > $I; done; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "fnx-v4-raccolta-i-0finto  macchine: i-0finto" cartella-vecchia\n'
+         # after it is terminated it is still the last run; lines of another commit are said to be so
+         'echo terminated > $T/stato; printf "FNX|INIZIO|x|commit=0123456789ab|y\\nFNX|FINE|9min|righe=2|errori=0\\n" > $T/console; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "macchine: i-0finto" ultima-corsa\n'
+         'controlla "$O2" "ALTRA CORSA: queste righe sono della corsa con commit 0123456789ab, non di quella con commit locale" altra-corsa\n'
+         'head -1 $T/home/fnx-v4-raccolta-i-0finto/righe-i-0finto.txt | grep -q "ALTRA CORSA" || { echo "MANCA: altra corsa nel file da scaricare"; ok=0; }\n'
+         'O2=$(corri env FNX_LOCALE=$T bash $QUI/raccogli.sh 2>/dev/null); [ "$(tail -1 <<<"$O2" | cut -c1-23)" = "export FNX_SHA=locale; " ] || { echo "MANCA: comando se tetto.sh non arriva"; ok=0; }\n'
+         'O2=$(corri env FNX_SHA=0123456789abcdef bash $QUI/raccogli.sh 2>&1); grep -q "ALTRA CORSA" <<<"$O2" && { echo "ERRATO: stessa corsa detta altra"; ok=0; }\n'
+         'controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', 1),
+        ('prima-limite\n', f'prima-limite; controlla "$O" "{COLLECT}" comando-raccolta-2\n', 1),
         ("# caso 3: raccogli mentre",
          "grep -qF 'ResourceType=volume,Tags=[{Key=fnx-prova,Value=core-v4-sintesi}]' $T/chiamate.log || { echo \"MANCA: etichetta del disco\"; ok=0; }\n"
          "grep -q 'Name=instance-state-name,Values=pending,running,stopping,stopped' $T/chiamate.log || { echo \"MANCA: stati della macchina già accesa\"; ok=0; }\n"
          "# caso 3: raccogli mentre", 1),
         ('[ $n = 11 ] || { echo "ERRATO: $n impronte invece di 11"', f'[ $n = {N} ] || {{ echo "ERRATO: $n impronte invece di {N}"', 1),
         ('presto 360 min, limite 1215, tetto 1275', 'presto 330 min, limite 1055, tetto 1115', 1),
-        ('dalle 23/12 14:00 UTC (15:00 in Italia)', 'dalle 23/12 13:30 UTC (14:30 in Italia)', 1),
-        ('24/12 04:15 UTC (05:15 in Italia)', '24/12 01:35 UTC (02:35 in Italia)', 1),
-        ('24/12 05:15 UTC (06:15 in Italia)', '24/12 02:35 UTC (03:35 in Italia)', 1),
-        ("ora limite: 1215 min dall'accensione, cioè fra 615 min", "ora limite: 1055 min dall'accensione, cioè fra 455 min", 1),
+        ('"dalle 23/12 14:00 UTC (15:00 in Italia)"', '"dal 23/12 alle 14:30 in poi"', 1),
+        ('24/12 04:15 UTC (05:15 in Italia)', '24/12 alle 02:35', 1),
+        ('"fino a 24/12 05:15 UTC (06:15 in Italia)"', '"Il 24/12 alle 03:20 la macchina si cancella da sola"', 1),
+        ('(23/12 10:00 UTC (11:00 in Italia))', '(23/12 alle 11:00)', 1),
+        ("Rilancia raccogli.sh fra un'ora o due (ora limite: 1215 min dall'accensione, cioè fra 615 min)", 'Rilancia questo comando il ', 1),
+        ("oltre l'ora limite: rilancia raccogli.sh subito", "oltre l'ora limite: rilancia subito questo comando", 1),
+        ('*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;', '*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto \\$(cat $T/stato); exit 0;;', 1),
         (CARTELLE10, CARTELLE, 1),
     ],
     'test_macchina.sh': [
@@ -139,6 +212,13 @@ proc get_timing_paths {args} { return s1 }
         ('FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \\', 'FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \\', 1),
         ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt rotta py_collegamento', 1),
         ('FNX|file|11 file', f'FNX|file|{N} file', 1),
+        # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
+        ('fatto() { [', '''verdict() { local want got A=$RADICE/''' + MIO + '''
+  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+  cp $C/console $C/console-x.txt
+  got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
+  grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
+fatto() { verdict $1; [''', 1),
         ('"design: cl_id_defines.vh fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_core.sv fnx_macchina.sv fnx_nodo.sv rf_diviso_rete256_lutram.v"\n'
          '  ha passa "traccia FNXTRACCIA 1 8077"\n'
          '  ha passa "FNX|sim_avanzamento|"; ha passa "FNX|sim|esito=PASS|codice=0|"; ha passa "FINE|errori=0|ops=8077/8077|protocollo=0"\n',

@@ -1,0 +1,1 @@
+module r_const_case(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); parameter M = 2; reg [7:0] l; initial case (M) 0: l = 1; 1: l = 2; 2: begin l = 3; l = l + 4; end default: l = 9; endcase always @(posedge clk) begin q <= l; p <= d; end endmodule

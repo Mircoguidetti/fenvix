@@ -1,0 +1,1 @@
+module t_wide_lit(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); always @(posedge clk) begin q <= 128'h1_0000_0000_0000_0001 >> 64; p <= (100'd5 << 90) >> 89; end endmodule

@@ -1,0 +1,1 @@
+module k16_clog_fn #(parameter D = 13)(input clk, input [7:0] a, output reg [7:0] q); function integer lg(input integer v); begin v = v - 1; for (lg = 0; v > 0; lg = lg + 1) v = v >> 1; end endfunction localparam AW = lg(D); reg [AW-1:0] c; always @(posedge clk) begin c <= (c == D - 1) ? 0 : c + 1; q <= a + c + AW; end endmodule

@@ -4,6 +4,7 @@
   fermata    una FPGA con la fermata (verso sé stessa e l'host), uscite, maschera a zero e maschera che ferma
   fila       freno alto e fila corta: si riempie e ferma le uscite della macchina
   anello     l'anello da solo, righe e crediti a caso
+  porta      la porta dell'host da sola: richieste a ogni ciclo, e un comando a ogni distanza dall'avvio
   incroci    molte righe e molti crediti insieme, verso l'host e no, con tempi un po' diversi
   comandi    scritture a motore in corsa, registri dell'anello, reset in mezzo a una corsa e nuovo caricamento, core senza memoria
   grande     8 x 8, L 14, W 16.384: le misure della sintesi
@@ -128,6 +129,10 @@ def anello(seme, cicli):
     return collections.Counter(dict(zip(('righe', 'righe host', 'crediti', 'cicli con la fila piena', 'cicli con i crediti fermi'), n)))
 
 
+def porta(seme, cicli):
+    return collections.Counter(dict(zip(('letture', 'avvii', 'comandi rifiutati', 'comandi presi', 'reset'), cl4.porta(seme, cicli))))
+
+
 def prove():
     a, b = CONF
     return {
@@ -135,6 +140,7 @@ def prove():
         'fermata': [(caso, ('con_fermata', s, c)) for s in range(12) for c in CONF],
         'fila': [(caso, ('a_specchio', s, c), dict(freno=700, fila=2, piena=1, registri=320, uscite=130, copie=0, vcpl=2200, Q=4)) for s in range(3) for c in CONF],
         'anello': [(anello, (s, 200000)) for s in range(8)],
+        'porta': [(porta, (s, 5000000)) for s in range(4)],
         'incroci': [(caso, ('a_specchio', 0, c), dict(freno=k, registri=100, uscite=130, copie=0, vcpl=1500, giri=6)) for k in range(6) for c in CONF],
         'comandi': [(comandi, (s, c)) for s in range(3) for c in CONF]
         + [(caso, (t, 99, a), dict(senza_mem=SENZA)) for t in ('a_specchio', 'con_fermata')],
@@ -154,7 +160,7 @@ def corri(quali=None, processi=4, primo_errore=False, rapide=False):
     """({prova: conti}, [errori]); `rapide`: solo le misure piccole e i primi semi, per guasti_cl4.py."""
     lavori = [(n, x[0], x[1], x[2] if len(x) > 2 else {}) for n, casi in prove().items() if not quali or n in quali for x in casi]
     if rapide:
-        lavori = [x for x in lavori if x[0] == 'anello' and x[2][0] == 0 or CONF[0] in x[2] and not {*range(1, 12)} & {y for y in x[2] if isinstance(y, int)}]
+        lavori = [x for x in lavori if x[0] in ('anello', 'porta') and x[2][0] == 0 or CONF[0] in x[2] and not {*range(1, 12)} & {y for y in x[2] if isinstance(y, int)}]
     lavori.sort(key=lambda x: x[0] != 'grande')                 # le più lunghe per prime
     conti, errori = {n: collections.Counter() for n, *_ in lavori}, []
     with multiprocessing.get_context('fork').Pool(processi) as pool:

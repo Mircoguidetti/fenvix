@@ -1,0 +1,1 @@
+module e_task1(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); task automatic t(input signed [3:0] x, output signed [7:0] y); y = x; endtask reg [11:0] w; always @(posedge clk) begin t(c, w[7:0]); w[11:8] = d; q <= w; t(e, p); end endmodule

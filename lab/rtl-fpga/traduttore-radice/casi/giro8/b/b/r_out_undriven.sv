@@ -1,0 +1,2 @@
+module ch_r_out_undriven(input clk, input [3:0] k, output reg [3:0] o, output reg [3:0] n); always @(posedge clk) o <= k; endmodule
+module r_out_undriven(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [3:0] o, n; ch_r_out_undriven u(clk, c, o, n); always @(posedge clk) begin q <= o; p <= n; end endmodule

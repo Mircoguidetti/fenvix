@@ -1,0 +1,1 @@
+module n_piece_mem3(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [7:0] m [3:0]; always @(posedge clk) begin m[0] <= d; m[1] <= m[0]; m[2] <= m[1]; m[3] <= m[2]; q <= m[3]; p <= {m[1], m[2]}; end endmodule

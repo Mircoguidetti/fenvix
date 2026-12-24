@@ -1,0 +1,1 @@
+module q10_tern_chain(input clk, input [3:0] a, b, input [2:0] s, output [3:0] y, output reg [3:0] q); assign y = s == 0 ? a : s == 1 ? b : s[2] ? a + b : s[1] ? 4'hz : 4'hx; always @(posedge clk) q <= y; endmodule

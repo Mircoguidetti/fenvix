@@ -1,0 +1,1 @@
+module l15_rst_both_low_high(input clk, input rst, input rst_n, input [3:0] d, output reg [3:0] q, r); always @(negedge clk or posedge rst) if (rst) q <= 5; else q <= d ^ r; always @(posedge clk or negedge rst_n) if (!rst_n) r <= 4'hE; else r <= q; endmodule

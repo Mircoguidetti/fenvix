@@ -1,0 +1,1 @@
+module q05_casex_param_x(input clk, input [3:0] a, output reg [3:0] q); localparam [3:0] A = 4'b1xxx, B = 4'bx1zx; always @(posedge clk) casex (a) A: q <= 1; B: q <= 2; 3'bx: q <= 3; default: q <= 5; endcase endmodule

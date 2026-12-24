@@ -46,7 +46,7 @@ case "\$*" in
   *describe-instances*--instance-ids*) [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation" >&2; exit 254; }
      printf 'm7i.4xlarge\t2026-12-23T08:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
-  *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;
+  *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto \$(cat $T/stato); exit 0;;
   *terminate-instances*) [ -f $T/termina_fallisce ] && { echo "An error occurred (RequestLimitExceeded)" >&2; exit 254; }
      echo terminated > $T/stato; echo shutting-down;;
   *"wait instance-terminated"*) exit 0;;
@@ -193,9 +193,19 @@ pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri bash $QUI/lancia.sh 2>&
 grep -q '"VolumeType":"gp3","VolumeSize":200' $T/chiamate.log || { echo "MANCA: disco gp3 da 200 GB"; ok=0; }
 # caso 14: ore stampate da lancia.sh, contate dall'accensione (23/12 08:00 UTC): presto 330 min, limite 1055, tetto 1115
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; echo 2026-12-23T08:00:00Z > $T/lancio; O=$(corri bash $QUI/lancia.sh 2>&1)
-controlla "$O" "dalle 23/12 13:30 UTC (14:30 in Italia)" ore; controlla "$O" "Ora limite: 24/12 01:35 UTC (02:35 in Italia)" ore
-controlla "$O" "fino a 24/12 02:35 UTC (03:35 in Italia)" ore
-controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 10:00 UTC (11:00 in Italia))" ore
+controlla "$O" "dal 23/12 alle 14:30 in poi" ore; controlla "$O" "Ora limite: 24/12 alle 02:35" ore
+controlla "$O" "Il 24/12 alle 03:20 la macchina si cancella da sola" ore
+FNX_SHA=locale; controlla "$O" "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash" comando-raccolta
+[ "$(grep -c "^export FNX_SHA=locale; curl .*raccogli.sh | bash$" <<<"$O")" = 2 ] || { echo "MANCA: comando di raccolta subito dopo il lancio"; ok=0; }
+F=$(grep -m1 "^export FNX_SHA=" <<<"$O"); F=${F#*fenvix/locale/}; [ -f "$RADICE/${F% | bash}" ] || { echo "ERRATO: non è nel repo: ${F% | bash}"; ok=0; }
+O2=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O2" "prima raccogli.sh, con questo comando" secondo-lancio; controlla "$O2" "$F" secondo-lancio
+mkdir -p $T/home/fnx-v4-1; for I in $T/home/fnx-v4-*/istanza.txt; do echo i-0vecchia > $I; done; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "fnx-v4-raccolta-i-0finto  macchine: i-0finto" cartella-vecchia
+echo terminated > $T/stato; printf "FNX|INIZIO|x|commit=0123456789ab|y\nFNX|FINE|9min|righe=2|errori=0\n" > $T/console; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "macchine: i-0finto" ultima-corsa
+controlla "$O2" "ALTRA CORSA: queste righe sono della corsa con commit 0123456789ab, non di quella con commit locale" altra-corsa
+head -1 $T/home/fnx-v4-raccolta-i-0finto/righe-i-0finto.txt | grep -q "ALTRA CORSA" || { echo "MANCA: altra corsa nel file da scaricare"; ok=0; }
+O2=$(corri env FNX_LOCALE=$T bash $QUI/raccogli.sh 2>/dev/null); [ "$(tail -1 <<<"$O2" | cut -c1-23)" = "export FNX_SHA=locale; " ] || { echo "MANCA: comando se tetto.sh non arriva"; ok=0; }
+O2=$(corri env FNX_SHA=0123456789abcdef bash $QUI/raccogli.sh 2>&1); grep -q "ALTRA CORSA" <<<"$O2" && { echo "ERRATO: stessa corsa detta altra"; ok=0; }
+controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 alle 11:00)" ore
 # caso 15: la corsa si ferma subito (FINE già sulla console all'avvio) -> lo dice ed esce con 1
 pulisci; printf 'FNX|INIZIO|x\nFNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit\nFNX|FINE|0min|file|righe=3|errori=1\n' > $T/console
 O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "la corsa si è fermata subito" ferma-subito
@@ -220,12 +230,12 @@ rm -f $T/console_latest $T/console_salvata
 # caso 18: non finita, oltre l'ora limite -> dice di rilanciarlo subito
 pulisci; echo running > $T/stato; date -u -d '-1070 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio
 printf 'FNX|INIZIO|x\nFNX|build_inizio|300min|massimo 960min\nFNX|build_avanzamento|900min|fnx_cl_f2.fnx.post_place.dcp\n' > $T/console
-O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "oltre l'ora limite: rilancia raccogli.sh subito" limite
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "oltre l'ora limite: rilancia subito questo comando" limite
 controlla "$O" "FNX|build_avanzamento|900min|fnx_cl_f2.fnx.post_place.dcp" limite
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (limite): terminata"; ok=0; }
 # caso 19: non finita, prima dell'ora limite -> dice fra quanto è l'ora limite
 date -u -d '-600 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; O=$(corri bash $QUI/raccogli.sh 2>&1)
-controlla "$O" "Rilancia raccogli.sh fra un'ora o due (ora limite: 1055 min dall'accensione, cioè fra 455 min)" prima-limite
+controlla "$O" "Rilancia questo comando il " prima-limite; controlla "$O" "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash" comando-raccolta-2
 # caso 20: macchina che AWS non conosce più (terminata da tempo): vale come terminata, l'allarme si cancella
 pulisci; touch $T/sparita $T/allarme; printf 'FNX|INIZIO|x\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=2|errori=0\n' > $T/console_salvata
 echo None > $T/console_latest; mkdir -p $T/home/fnx-v4-1; echo i-0finto > $T/home/fnx-v4-1/istanza.txt

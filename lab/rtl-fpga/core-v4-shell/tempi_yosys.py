@@ -1,5 +1,6 @@
 """Stima grossa dei tempi, dalla rete che fa Yosys: il percorso peggiore fra i registri di un pezzo, o di ogni classe della regola nella
 CL intera. Serve a trovare gratis le catene di logica troppo lunghe prima di pagare Vivado: il metro è il core di oggi.
+`larghi` cerca l'altro difetto, che qui i tempi non mostrano: un registro solo collegato a tutti i core, che sono sparsi su tutto il chip.
 
 I tempi sono STIMATI (nanosecondi): LUT 0,10 più `filo` a ogni salto; BRAM 1,02 dal clock ai dati (DS923); DSP 1,75; gli altri numeri
 qui sotto. Il filo vero lo sa solo Vivado: si guarda con più valori (FILI). I MHz valgono solo per confrontare i pezzi fra loro.
@@ -52,6 +53,13 @@ def rete(file, modulo):
     return parte, viene, arrivi
 
 
+def ingressi(file, modulo):
+    """{filo: nome} degli ingressi del modulo, tranne il clock: il filo dopo l'IBUF che synth_xilinx mette su ognuno."""
+    m = json.load(open(file))['modules'][modulo]
+    dopo = {c['connections']['I'][0]: c['connections']['O'][0] for c in m['cells'].values() if c['type'] == 'IBUF'}
+    return {dopo.get(b, b): n for n, p in m['ports'].items() if p['direction'] == 'input' and n != 'clk' for b in p['bits'] if isinstance(b, int)}
+
+
 def detto(chi):
     cella, nomi, _file = chi
     return nomi[0] if nomi else cella
@@ -74,10 +82,11 @@ def pezzo_di(r, registri, atteso, tabella):
             per_nome.setdefault(n.rpartition('.')[2], []).append(n)
     costante = lambda modulo: tabella[modulo] if isinstance(tabella.get(modulo), str) else None
     memoria = {}
+    alias = {'.o_stato': '.stato', '.c_rd': '.h_rd', 'u_m.m_rd': 'u_m.u_m4.h_rd'}      # fili che Yosys preferisce al nome del registro
 
     def cerca(chi):
         cella, nomi, file = chi
-        puliti = [(re.sub(r'(\[\d+\])+$', '', n.replace('.o_stato', '.stato')), n) for n in nomi]
+        puliti = [(re.sub(r'(\[\d+\])+$', '', re.sub('|'.join(map(re.escape, alias)), lambda x: alias[x[0]], n)), n) for n in nomi]
         for x, n in [(cella, cella), *puliti]:                  # il suo nome vero; di una memoria, "m.0.3" o "m.0"
             while x:
                 if x in veri:
@@ -148,3 +157,52 @@ def peggiori(r, filo, gruppo=lambda chi: '', classe=lambda da, a: ''):
             if c not in out or ns > out[c][0]:
                 out[c] = (ns, liv, detto(da), detto(a))
     return out
+
+
+def larghi(r, core, copia, tutti, fuori):
+    """(andata, ritorno, (livelli, da), senza_nome, ingressi): i registri che senza un altro registro in mezzo arrivano dentro tutti i core; quelli che
+    dipendono da tutti i core; la strada con più livelli verso le copie dei segnali, che ogni core ha apposta per tenere corto quel filo;
+    quanti registri non si sa dove stanno; gli ingressi (`fuori`, {filo: nome}: dietro c'è un registro del top) che arrivano a tutti i core o
+    alle loro copie. `core(chi)`: il core in cui sta un registro, o None; `copia(chi)`: è una di quelle copie."""
+    parte, viene, arrivi = r
+    ordine, visti = [], set()                                   # ogni filo dopo quelli da cui dipende
+    for b, _a in arrivi:
+        pila = [b]
+        while pila:
+            x = pila[-1]
+            if x in visti:
+                pila.pop()
+                continue
+            manca = [i for i, *_ in viene.get(x, ()) if i not in visti]
+            if manca:
+                pila += manca
+            else:
+                visti.add(x)
+                ordine.append(x)
+                pila.pop()
+    va, vc, da, liv = {}, {}, {b: {core(chi)} - {None} for b, (_ns, chi) in parte.items()}, {}
+    for b, a in arrivi:
+        if core(a) is not None:
+            vc.setdefault(b, set()).add(core(a))
+        if copia(a):
+            liv[b] = 0
+        elif core(a) is not None:
+            va.setdefault(b, set()).add(core(a))
+    for b in reversed(ordine):
+        for i, _ns, n in viene.get(b, ()):
+            for v in (va, vc):
+                if b in v:
+                    v.setdefault(i, set()).update(v[b])
+            if b in liv:
+                liv[i] = max(liv.get(i, 0), liv[b] + n)
+    for b in ordine:
+        da.setdefault(b, set()).update(*(da.get(i, ()) for i, *_ in viene.get(b, ())))
+    corto = lambda chi: re.sub(r'(\[\d+\])+$', '', detto(chi))
+    andata = {corto(chi) for b, (_ns, chi) in parte.items() if va.get(b, set()) >= tutti}
+    ritorno = {corto(a) for b, a in arrivi if da[b] >= tutti}
+    senza = {chi for _ns, chi in parte.values() if not chi[1] and chi[0][0] == '$'}
+    lunga = max((n, corto(parte[b][1])) for b, n in liv.items() if b in parte)
+    usati = {i for x in viene.values() for i, *_ in x} | {b for b, _a in arrivi}
+    assert len(usati & set(fuori)) > len(fuori) / 2, f'solo {len(usati & set(fuori))} ingressi su {len(fuori)} si trovano nella rete'
+    entra = {n for b, n in fuori.items() if vc.get(b, set()) >= tutti}
+    return sorted(andata), sorted(ritorno), lunga, len(senza), sorted(entra)

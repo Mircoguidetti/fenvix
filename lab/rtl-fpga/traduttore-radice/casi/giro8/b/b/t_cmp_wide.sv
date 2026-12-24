@@ -1,0 +1,1 @@
+module t_cmp_wide(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire signed [79:0] w = {g, g, d, d, g, g}; always @(posedge clk) begin q <= {w < 0, w > e, w == {g, g, d, d, g, g}, w[79:40] >= w[39:0]}; p <= w >>> d; end endmodule

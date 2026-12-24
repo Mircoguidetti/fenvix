@@ -1,0 +1,1 @@
+module j01_gen_first(input clk, input d, input [7:0] x, output [7:0] y, output reg [7:0] q); genvar i; generate for (i = 0; i < 8; i = i + 1) begin : g reg r; always @(posedge clk) r <= x[i] ^ ((i == 0) ? d : x[i - 1]); end endgenerate always @(posedge clk) q <= {g[7].r, g[6].r, g[5].r, g[4].r, g[3].r, g[2].r, g[1].r, g[0].r}; endmodule

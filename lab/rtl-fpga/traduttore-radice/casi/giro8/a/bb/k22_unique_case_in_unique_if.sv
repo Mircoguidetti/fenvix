@@ -1,0 +1,1 @@
+module k22_unique_case_in_unique_if(input clk, input [2:0] s, input [3:0] a, output reg [3:0] q); always @(posedge clk) unique if (s[0]) begin unique case (a[1:0]) 0: q <= a; 1: q <= 5; default: q <= 6; endcase end else if (s[1]) begin if (a[0]) unique0 if (a[1]) q <= 2; else if (a[2]) q <= 3; end endmodule

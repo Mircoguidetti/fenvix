@@ -8,6 +8,8 @@ Uso: python3 guasti4.py [--processi 4] [--solo TESTO]
 """
 import argparse
 import multiprocessing
+import multiprocessing.connection
+import multiprocessing.pool
 import os
 import shutil
 import sys
@@ -73,7 +75,7 @@ GUASTI = {
     'pausa di un ciclo solo': (S, "(HMAX > 1) ? HMAX - 1 : 0", "0"),
     'pausa: il conto non si carica': (S, "in_pausa <= 1'b1; p_cnt <= 16'(PAUSA);", "in_pausa <= 1'b1;"),
     'fine del periodo un ciclo prima': (S, "t == vcpl - 1'b1", "t == vcpl - 2'd2"),
-    'preparazione corta': (S, "NPREP = 4", "NPREP = 2"),
+    'preparazione corta': (S, "NPREP = 4", "NPREP = 3"),
     'coda degli XSEND: non si toglie': (C, "x_r + {{XB{1'b0}}, x_togli}", "x_r"),
     # ------------------------------------------------ passo: agenda, crediti, fermata, scolo
     'scadenza ignorata': (S, "(pronti[lv] != 0)", "1'b1"),
@@ -184,18 +186,27 @@ GUASTI = {
     'reset della consegna che manca': (K, "if (rst) begin quanti[i] <= '0; chiuso[i] <= 1'b0; end", "if (rst) chiuso[i] <= 1'b0;"),
     'reset dei crediti da rendere che manca': (K, "deve[i] <= rst ? 3'd0 : deve[i]", "deve[i] <= deve[i]"),
     # ------------------------------------------------ macchina, porta dell'host, errori
-    'host: scrive i core in corsa': (M, "h_req && !macch && !attivo", "h_req && !macch"),
-    'host: scrive i registri in corsa': (M, "h_req && macch && h_we && !attivo", "h_req && macch && h_we"),
-    'host: comando vietato non segnalato': (M, "|e_x, cmd_vietato}", "|e_x, 1'b0}"),
-    'host: lettura in corsa segnalata': (M, "(!macch || h_we)", "1'b1"),
-    'host: gli errori si spengono tutti': (M, "? h_wd[7:0] : 8'b0", "? 8'hFF : 8'b0"),
-    'host: errore x muto': (M, "|e_x, cmd", "1'b0, cmd"),
-    'host: errore y muto': (M, "|e_y, |e_x", "1'b0, |e_x"),
-    'host: due arrivi muto': (M, "|e_arr, |e_y", "1'b0, |e_y"),
-    'host: coda vuota muto': (M, "|e_vuota, |e_arr", "1'b0, |e_arr"),
-    'host: coda piena muto': (M, "|e_piena, |e_vuota", "1'b0, |e_vuota"),
-    'host: raccolta a vuoto muto': (M, "|e_secca, |e_piena", "1'b0, |e_piena"),
-    'host: lotto oltre Q muto': (M, "{e_arrivo, |e_secca", "{1'b0, |e_secca"),
+    'host: scrive i core in corsa': (M, ".h_v(k_req && !k_attivo)", ".h_v(k_req)"),
+    'host: scrive i registri in corsa': (M, "m_req && macch && m_we && !attivo", "m_req && macch && m_we"),
+    'host: comando vietato non segnalato': (M, ": 6'b0, cmd_vietato}", ": 6'b0, 1'b0}"),
+    'host: lettura in corsa segnalata': (M, "(!macch || m_we)", "1'b1"),
+    'host: gli errori si spengono tutti': (M, "? m_wd[7:0] : 8'b0", "? 8'hFF : 8'b0"),
+    'host: errore x muto': (M, "e_y, e_x};", "e_y, 1'b0};"),
+    'host: errore y muto': (M, "e_arr, e_y, e_x};", "e_arr, 1'b0, e_x};"),
+    'host: due arrivi muto': (M, "e_vuota, e_arr, e_y, e_x};", "e_vuota, 1'b0, e_y, e_x};"),
+    'host: coda vuota muto': (M, "e_piena, e_vuota, e_arr, e_y", "e_piena, 1'b0, e_arr, e_y"),
+    'host: coda piena muto': (M, "{e_secca, e_piena, e_vuota, e_arr", "{e_secca, 1'b0, e_vuota, e_arr"),
+    'host: raccolta a vuoto muto': (M, "{e_secca, e_piena, e_vuota, e_arr", "{1'b0, e_piena, e_vuota, e_arr"),
+    'host: lotto oltre Q muto': (M, "{e_arrivo, r_rst", "{1'b0, r_rst"),
+    'host: errori della prima riga di core muti': (M, "for (int y = 0; y < NY; y++) e_tutti", "for (int y = 1; y < NY; y++) e_tutti"),
+    'host: fermo un ciclo prima dei core': (M, "(stato == 2'd0 && attivo) ? 2'd3 : stato", "stato"),
+    # ------------------------------------------------ la copia dei segnali di ogni core
+    'copie: attivo un ciclo dopo': (M, "k_attivo <= attivo_d;", "k_attivo <= attivo;"),
+    'copie: periodo che non finisce': (M, "k_fine <= fine_d;", "k_fine <= 1'b0;"),
+    'copie: emissione un ciclo dopo': (S, "assign av_d = !rst && (DP == 1 ? via : r_via[(DP > 1 ? DP : 2) - 2]);", "assign av_d = !rst && r_via[DP - 1];"),
+    'copie: Rnd': (M, "k_rnd <= rnd;", "k_rnd <= '0;"),
+    'copie: parità di partenza': (M, "k_j0 <= j[0];", "k_j0 <= 1'b0;"),
+    'copie: testa caricata un ciclo prima': (S, "16'(NPREP - 3)", "16'(NPREP - 4)"),
     'host: riporto non scritto': (C, "wap = h_off[10:0]; wdp = h_wd[16:0]", "wap = h_off[10:0]; wdp = {1'b0, h_wd[15:0]}"),
     'host: parte della rete non scritta': (C, "wen = h_reg_w && h_alta", "wen = 1'b0"),
     'host: cassetta letta dal posto di dopo': (C, "s1_par} : h_off[CB-1:0]", "s1_par} : h_off[CB-1:0] + 1'b1"),
@@ -211,7 +222,9 @@ GUASTI = {
 # prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
 C0, C1, C2, C3 = P.CONF[:4]
 PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]
-PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])]
+PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7),
+          # a fault at the wrap of j shows only if a batch arrives right there: about half of the starts, so several of them
+                                                                            (2 ** 32 - 2, 5), (2 ** 32 - 1, 7), (2 ** 32 - 3, 7), (2 ** 32 - 3, 7)])]
 PROVE += [(P.caso_attimo_j, (0, C0), {}), (P.caso_attimo_avvio, (0, C0), {}), (P.caso_attimo_ingresso, (0, C0), {})]
 PROVE += [(P.caso_ricarica, (s, C0), {}) for s in range(3)] + [(P.caso_comandi, (s, C0), {}) for s in range(2)]
 PROVE += [(P.caso_ingressi, (s, C0, s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, C0), {}) for s in range(16)]
@@ -257,6 +270,27 @@ def uno(nome):
             rtl4.RTL, rtl4.motore4.CARTELLA = vecchia
 
 
+def _figlio(nome, tubo):
+    tubo.send(uno(nome))
+    tubo.close()
+
+
+def a_parte(nome):
+    """`uno` in un processo suo: se il circuito rotto lo fa morire ($fatal, memoria), si vede e le altre prove vanno avanti."""
+    ctx = multiprocessing.get_context('fork')
+    di_qua, di_la = ctx.Pipe(duplex=False)
+    p = ctx.Process(target=_figlio, args=(nome, di_la))
+    p.start()
+    di_la.close()
+    try:
+        multiprocessing.connection.wait([di_qua, p.sentinel])
+        r = di_qua.recv() if di_qua.poll(1) else (nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0)
+    except EOFError:
+        r = nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0
+    p.join()
+    return r
+
+
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--processi', type=int, default=4)
@@ -266,16 +300,16 @@ if __name__ == '__main__':
     for n in nomi:
         sorgente(n)
     t0, sfuggiti = time.time(), []
-    with multiprocessing.get_context('fork').Pool(a.processi, maxtasksperchild=1) as pool:
-        for n, chi, msg, t in pool.imap_unordered(uno, [None] + nomi):
+    with multiprocessing.pool.ThreadPool(a.processi) as pool:
+        for n, chi, msg, t in pool.imap_unordered(a_parte, [None] + nomi):
             if n is None:
-                if chi:
+                if chi or msg:
                     raise SystemExit(f'senza guasti le prove non passano: {chi}: {msg}')
                 print(f'senza guasti: {len(PROVE)} prove passano', flush=True)
             elif chi:
                 print(f'preso {n}: {chi}: {msg}  ({t:.0f} s)', flush=True)
             else:
                 sfuggiti.append(n)
-                print(f'NON PRESO {n} ({t:.0f} s)', flush=True)
+                print(f'NON PRESO {n} ({t:.0f} s) {msg}', flush=True)
     print(f'{len(nomi) - len(sfuggiti)} guasti presi su {len(nomi)}, {time.time() - t0:.0f} s; non presi: {sfuggiti}')
     sys.exit(bool(sfuggiti))
