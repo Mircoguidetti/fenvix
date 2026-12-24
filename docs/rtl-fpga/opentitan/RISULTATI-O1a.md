@@ -4,9 +4,9 @@
 
 ## In breve
 **Sì: OpenTitan intero gira in Verilator 5.054 e i due programmi del piano finiscono con PASS.**
-- **Velocità migliore misurata:** circa **17.000 cicli al secondo** con 4 thread su un server recente (la versione con profilo lì manca ancora), 10.700 su uno più vecchio (9.600-9.800 sui programmi interi). Con le opzioni di OpenTitan è circa la metà.
+- **Velocità migliore misurata:** circa **24.600 cicli al secondo**, con 4 thread e compilazione su un profilo, sul più nuovo dei tre server provati; 10.700 sul più vecchio (9.600-9.800 sui programmi interi). Senza profilo, le opzioni di OpenTitan vanno circa la metà delle nostre (misurato sugli altri due server).
 - **Costo:** 0 €.
-- **Per noi:** 5,5 volte Verilator su questo chip vuol dire **almeno** 94.000 cicli al secondo sul server recente, non i 3.500 scritti nel piano, che servono solo contro le ore pubblicate di VCS.
+- **Per noi:** 5,5 volte Verilator su questo chip vuol dire circa **135.000 cicli al secondo** sul server più nuovo, non i 3.500 scritti nel piano, che servono solo contro le ore pubblicate di VCS.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **MISURATO qui:** cicli, secondi ed esito di ogni corsa (`lab/rtl-fpga/opentitan/results/`), con `measure.sh`. I secondi sono presi due volte, dal programma di OpenTitan e da fuori: uguali a 0,2 s. I rapporti sono calcolati da `compare.py` e rifatti in `compare.awk`: stessi numeri.
@@ -51,12 +51,19 @@ Le righe esatte dei comandi sono in `build_sim.sh`. **Perché "opentitan" va la 
 
 I cicli dei due programmi interi sono gli stessi del container, all'unità. Qui le corse uguali cambiano al massimo del 4,5%.
 
-La versione con profilo su una macchina di GitHub non è ancora misurata: un primo giro si è fermato per un errore di `measure.sh` (corretto), il secondo è lanciato. Può solo alzare il numero migliore di Verilator, quindi il nostro traguardo.
+**Terza macchina (GitHub Actions, gratis):** Intel Xeon 6973P-C, 4 CPU virtuali (2 core con 2 thread), 16 GB. GitHub assegna la CPU a caso, quindi queste righe si confrontano solo fra loro (`results/github-7.txt`).
+
+| Versione | Thread | Primi 500.000 cicli, 3 corse: mediana (min-max) | OTP intero | CSRNG intero |
+| --- | --- | --- | --- | --- |
+| veloce | 4 | 21.834 (21.834-22.124) | – | – |
+| **veloce, thread e C++ compilati su un profilo** | 4 | **24.631 (24.155-25.510)** | 24.691, PASS | 24.553, PASS |
+
+Qui il profilo dà il 13% in più sui primi 500.000 cicli, gli stessi su cui è stato preso. Sui programmi interi la velocità resta la stessa, anche su OTP, che il profilo non ha visto; la versione senza profilo lì non è stata misurata. I cicli sono gli stessi delle altre macchine, e così il testo dei primi 500.000. Le corse uguali cambiano al massimo del 5,6%.
 
 ## Che cosa vuol dire per noi
-1. **La soglia dura su questo chip è contro Verilator, non contro le ore pubblicate di VCS.** 5,5 volte Verilator vuol dire almeno 94 kHz sulla macchina più nuova (4 thread, senza profilo) e 59 kHz su quella più vecchia (53-54 sui programmi interi). Quanto farà il nostro motore qui non è stimato: serve il numero di operazioni (O1b, O3).
+1. **La soglia dura su questo chip è contro Verilator, non contro le ore pubblicate di VCS.** 5,5 volte Verilator vuol dire 135-136 kHz sulla macchina più nuova, 94-95 sulla seconda (senza profilo) e 59 su quella più vecchia (53-54 sui programmi interi). Dipende quindi molto dal computer del cliente: il confronto va fatto dichiarando la macchina. Quanto farà il nostro motore qui non è stimato: serve il numero di operazioni (O1b, O3).
 2. **La soglia di 3,5 kHz del piano (§1) non basta come segnale.** È quella per fare 5 volte le ore pubblicate di VCS, con banco al 20% e pacchetti. Verilator gratis la supera già con un thread (5,9 e 9,1 kHz, mediane). Se O3 desse, per esempio, 5 kHz, saremmo sopra quella soglia e più lenti di Verilator. O3 va quindi letto contro tutti e due i numeri.
-3. **Non vuol dire che Verilator batte VCS.** Il rapporto grezzo è 40-43 volte sulla macchina nuova, ma le corse di VCS hanno il banco UVM, la copertura, un chip con i modelli analogici, una macchina non dichiarata e, per CSRNG, una sorgente di casualità più veloce (`rng_srate_value` 15-20 contro 120). Quanto pesa ognuna di queste cose non si sa.
+3. **Non vuol dire che Verilator batte VCS.** Il rapporto grezzo è 58-61 volte sulla macchina più nuova, ma le corse di VCS hanno il banco UVM, la copertura, un chip con i modelli analogici, una macchina non dichiarata e, per CSRNG, una sorgente di casualità più veloce (`rng_srate_value` 15-20 contro 120). Quanto pesa ognuna di queste cose non si sa.
 4. **Per Verilator OpenTitan sta fra i chip piccoli e il Rocket a 64 core, più vicino al secondo.** Con un thread fa 9,1 kHz, contro 276 del Rocket grande e 1,30 del 64 core, su un'altra macchina GitHub (`lab/rtl-fpga/verilator-veloce/RISULTATI.md`): i rapporti sono indicativi. In quella stessa prova il nostro vantaggio stimato era grande sul Rocket a 64 core e mancava sui chip piccoli. Da che parte cada OpenTitan lo dicono O1b e O3, non questa misura.
 
 ## Differenze dal chip di `all.sv` (quello che leggerà il nostro traduttore)
