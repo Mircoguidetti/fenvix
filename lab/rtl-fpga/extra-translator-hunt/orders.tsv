@@ -10,3 +10,7 @@ clock2	normal	0/3	0	0	38	0	0	0	530	0	0	0
 clock2_together	normal	0/3	0	4	38	0	0	0	526	0	0	0
 edges	normal	0/3	0	0	0	0	0	0	568	0	0	0
 one_process	normal	0/3	0	0	0	0	0	0	1030	0	0	0
+same_edge	-wrap	0/4	0	26	22	0	0	0	384	0	0	0
+comb	-wrap	0/4	1	0	0	0	0	0	431	0	0	0
+gated	-wrap	0/4	0	0	40	0	0	0	392	0	0	0
+derived	-wrap	0/4	0	0	32	0	0	0	400	0	0	0

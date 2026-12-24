@@ -100,6 +100,7 @@ La scrittura fuori da una memoria, la funzione e la lista di eventi le ha rifatt
 - Chi ha ragione: nessuno dei due sbaglia. Il filo è un processo a parte, e lo standard non dice se si aggiorna prima o dopo la riga successiva (IEEE 1800, 4.7 e 4.8; il testo ufficiale non era leggibile, il lettore ha controllato su due pagine che lo riportano). È il circuito a essere ambiguo.
 - Perché è un errore nostro: il traduttore avvisa già quando un valore dipende dall'ordine dei processi, ma qui non lo fa. In `front/netlist.py`, righe 608 e 633, guarda solo se il valore è scritto da un altro processo, e qui a scriverlo è lo stesso blocco che poi legge il filo.
 - Causa in Verilator: i passi `gate` e `dfg` sostituiscono il filo con la sua espressione dentro il blocco, e così leggono il valore appena scritto. Senza tutti e due i passi torna il valore vecchio.
+- Anche qui un modulo provato da solo può sembrare a posto: la coppia `x = x + b; y <= l`, con `l` fatto da un `always_comb` che legge il filo, da sola è uguale e dentro un altro modulo è diversa senza avviso (riga `comb` con `-wrap` nella tabella di `orders.py`).
 - È quarto, prima di altri con un valore solo giusto, perché è un modo di scrivere comune nel codice vecchio (contatori con `=` e fili di confronto) e cambia tutto il valore. Quanto sia comune non l'ho misurato. Gli altri casi sono in `cases/wire_inside.sv`: con una memoria, un ciclo, una funzione, un modulo.
 
 ### Errori 5, 6, 7 e 8: una radice comune

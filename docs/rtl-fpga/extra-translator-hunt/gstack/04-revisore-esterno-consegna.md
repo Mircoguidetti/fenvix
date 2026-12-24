@@ -7,6 +7,7 @@ Ogni giro è un'altra istanza di Claude, nuova, con solo i file e la domanda, se
 | 1 | un commit prima di `4c7b6ad9`, che contiene le correzioni | 0 | 0 | 4 | 6 | pulito |
 | 2 | `babcf36e` | 0 | 0 | 1 | 2 | pulito |
 | 3 | `3f1ee7fe` | 0 | 1 | 1 | 2 | non pulito |
+| 4 | `967d3c3e` | 0 | 0 | 1 | 1 | pulito |
 
 ## Giro 1
 - Medi: mancavano programma e tabella dietro il confronto con l'ultimo Verilator; le tabelle non dicevano i gruppi mancanti; righe doppie nelle prove sistematiche; il limite della prova a due thread non era scritto. Corretti.
@@ -24,3 +25,8 @@ Gli undici errori reggono. I difetti erano nel confronto con Icarus, aggiunto do
 - Medio: per 3 dei 53 circuiti diversi il motivo scritto era sbagliato. Cambiato metodo anche qui: il motivo di ogni circuito sta in `icarus-reasons.tsv`, e `report.py` si ferma se manca un circuito o ce n'è uno in più. Da questo rilievo sono nati 37 circuiti nuovi (`cases/bounds.sv`) e lo sbaglio comune più importante, la scrittura fuori da una memoria.
 - Bassi: l'impronta dei circuiti non comprendeva reset e clock; nella tabella "dentro un altro modulo" 8 circuiti rifiutati da Verilator stavano nella colonna sbagliata. Corretti.
 - Trovato da me rifacendo le prove: due `run.py` insieme potevano leggere un file a metà. Ora il file si scrive in un colpo solo.
+
+## Giro 4
+- Medio: per 4 dei 90 circuiti diversi in Icarus il motivo scritto era falso, ma nessuno nascondeva uno sbaglio nostro. `wi_comb_twice` passa fra i casi che lo standard lascia liberi; la riga "tempo zero" ora dice quello che succede davvero.
+- Basso: fra i 132 circuiti non provati ce ne sono 7 in cui è Verilator a fermarsi. Scritto.
+- Ha rifatto da solo: tutti i 20 circuiti della radice "int", che con l'ultimo Verilator diventano uguali a Icarus; le tracce dei 9 casi "ordine"; i 21 circuiti che Icarus conosce solo in parte.
