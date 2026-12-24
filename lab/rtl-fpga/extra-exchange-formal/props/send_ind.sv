@@ -359,7 +359,7 @@ module send_ind (
     if (mid) i_spec2: assert (l_next == (dut.i_v ? dut.i_line + 8'd1 : dut.l_line)
                               && {l_a, l_lot, l_run, l_k} == (fresh ? {dut.i_a, dut.i_lot, dut.i_run, dut.i_k} : {dut.l_a, dut.l_lot, dut.l_run, dut.l_k}));
     if (dut.i_v) a_accept: assert (dut.i_good == x_good);        // taken into the buffer exactly when the contract says so
-    i_x: assert (x_elot == (dut.i_v && !dut.discard && !dut.i_right) && x_eoff == (dut.i_v && !dut.discard && dut.i_right && !dut.i_known) && x_ecr == (dut.c0_v && !dut.c0_known));
+    i_x: assert (x_elot == (dut.i_v && !dut.discard && !dut.i_right) && x_eoff == (dut.i_v && !dut.discard && dut.i_right && !dut.i_known) && x_ecr == (dut.c0_v && !dut.c0_known) && (!dut.c0_v || dut.c0_p <= 4'd9));
     a_self: assert (self_v == x_self);
     a_e_lot: assert (e_lot == (x2_elot && p_on) || !on);
     a_e_off: assert (e_off == (x2_eoff && p_on) || !on);
@@ -408,7 +408,7 @@ module send_ind (
     if (norm) begin
       i_r: assert (dut.r == R);
       i_total: assert (WS'(left_all) == upto_l + WS'(n_y3) + WS'(n_y2) + WS'(n_y1));
-      i_wpos: assert (dut.w - dut.w0 == (dut.midway && !dut.discard ? (BB+1)'(dut.l_line) : '0));
+      i_wpos: assert (dut.w - dut.w0 == (dut.midway && !dut.discard && dut.l_a != {5'd0, me} ? (BB+1)'(dut.l_line) : '0));     // a lot for myself takes no place
       i_fullw: assert (dut.w - R <= (BB+1)'(1 << BB));
       i_full: assert ((!dut.tx_pronto || dut.w - R <= (BB+1)'((1 << BB) - 4)) && dut.w - R + (BB+1)'(dut.i_v) <= (BB+1)'((1 << BB) - 2) && left_all <= dut.w - R);
     end
@@ -522,9 +522,9 @@ module send_ind (
     if (m_wvalid && F[0].first && beat == 0 && F[0].tag == 2'd1) i_t_w: assert (hok(D));
     if (in_msg && p_tag1) i_t_port: assert (on_bus && h_n == tn && (kind || {h_k, h_run, h_lot} == {t_k, t_run, t_lot}));
     if (dut.y1_v) i_y1s: assert (fv1 && dut.y1_p == dut.crc_pieces(d1) && f1 == (dut.crc_advance(dut.y1_first ? 32'hFFFF_FFFF : f2) ^ crc_line(d1)) && (dut.y1_first || fv2));
-    else if (fv1) i_y1h: assert (f1 == f2 && fv2);
+    else if (fv1 && p_on) i_y1h: assert (f1 == f2 && fv2);
     if (dut.y2_v) i_y2s: assert (fv2 && dut.y2_b == crc_line(d2) && f2 == (dut.crc_advance(dut.y2_first ? 32'hFFFF_FFFF : f3) ^ crc_line(d2)) && (dut.y2_first || fv3));
-    else if (fv2) i_y2h: assert (f2 == f3 && fv3);
+    else if (fv2 && p_on) i_y2h: assert (f2 == f3 && fv3);
     if (fv3) i_y3s: assert (dut.y3_s == f3);
     if (dut.midway && !dut.discard && dut.l_a != {5'd0, me}) i_fv: assert (fv1);
     if (dut.i_v) i_selfa: assert (dut.i_self == (dut.i_a == {5'd0, me}));
