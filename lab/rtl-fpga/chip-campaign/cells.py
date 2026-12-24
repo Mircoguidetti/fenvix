@@ -36,6 +36,13 @@ def run(script, log, limit):
         raise Failed((next((x for x in lines if "ERROR" in x or "trap:" in x), lines[-1] if lines else "") + f" (exit {code})")[:220])
 
 
+def reason(log):
+    """first error of slang in a log of Yosys, which itself only says that the compilation failed"""
+    try:
+        with open(log, errors="replace") as f: return next((re.sub(r"^.*/", "", l.strip()) for l in f if re.search(r"\berror: ", l)), "")[:150]
+    except OSError: return ""
+
+
 def last(path, what):
     """the number of the whole hierarchy: the last block that stat prints, where a dash is zero"""
     with open(path) as f: found = re.findall(r"^\s+(\d+|-) " + what + r"\s*$", f.read(), re.M)
@@ -48,7 +55,7 @@ def reached(files, top):
     for p in files:
         with open(p, errors="replace") as f: text = re.sub(r"//[^\n]*|/\*.*?\*/", "", f.read(), flags=re.S)
         words[p] = set(re.findall(r"[A-Za-z_]\w*", text))
-        for m in re.findall(r"^\s*(?:module|package|interface)\s+(?:automatic\s+|static\s+)?(\w+)", text, re.M): owner.setdefault(m, p)
+        for m in re.findall(r"^\s*(?:module|package|interface|(?:virtual\s+)?class)\s+(?:automatic\s+|static\s+)?(\w+)", text, re.M): owner.setdefault(m, p)
     if top not in owner: raise Failed(f"no module {top}")
     keep, todo = set(), [owner[top]]
     while todo:
@@ -74,7 +81,7 @@ def convert(files, names, include, d, limit, c):
             text = text.replace("static logic", "automatic logic")      # inside an always_comb it is written before it is read
             text = re.sub(r"//[ \t]*(\w+[ \t]+)?translate_off\b.*?//[ \t]*(\w+[ \t]+)?translate_on\b[^\n]*", "", text, flags=re.S)      # for the authors it is not hardware
             text = re.sub(r"^[ \t]*property\s.*?endproperty\b[^\n]*", "", text, flags=re.S | re.M)
-            text = re.sub(r"^[ \t]*(\w+[ \t]*:[ \t]*)?(assert|assume|cover)[ \t]+property[ \t]*\(\w+\)[^;]*;", "", text, flags=re.M)
+            text = re.sub(r"^[ \t]*(\w+[ \t]*:[ \t]*)?(assert|assume|cover)[ \t]+property[ \t]*\(\w+\)\s*(else\s+begin\b.*?\bend\b|[^;]*;)", "", text, flags=re.S | re.M)
             p = f"{d}/{n}_{os.path.basename(p)}"
             with open(p, "w") as f: f.write(text)
         plain.append(p)
@@ -88,6 +95,22 @@ def convert(files, names, include, d, limit, c):
     # a bit reversal of a constant, the only {<<} left by sv2v that Yosys does not read, as a function
     text = re.sub(r"localparam \[(.+?):0\] (\w+) = \{<< 1\{(.+?)\}\};", r"function automatic [\1:0] reversed_\2; input [\1:0] x; integer i; for (i = 0; i <= \1; i = i + 1) reversed_\2[i] = x[(\1) - i]; endfunction\n\tlocalparam [\1:0] \2 = reversed_\2(\3);", text)
     with open(d + "/all.v", "w") as f: f.write(c["after_sv2v"](text) if "after_sv2v" in c else text)
+
+
+def slang(files, names, include, top, d, c):
+    """commands of the third reader, the slang plugin of OSS CAD Suite: it reads SystemVerilog that sv2v and Yosys do not. The memories stay memories, as with the
+    others, and a missing module is an error, never an empty box. c: patch (texts to replace in the sources) and slang (more options) of a design"""
+    ready = []
+    for n, p in enumerate(files):
+        with open(p, errors="replace") as f: text = f.read()
+        patch = [x for x in c.get("patch", []) if x[0] in text]
+        if patch:
+            for a, b in patch: text = text.replace(a, b)
+            p = f"{d}/{n}_{os.path.basename(p)}"
+            with open(p, "w") as f: f.write(text)
+        ready.append(p)
+    flags = "--ignore-assertions --ignore-initial --ignore-timing --best-effort-hierarchy --compat-mode --compat vcs --unroll-limit 100000 --single-unit"
+    return f"plugin -i slang; read_slang {flags} {c.get('slang', '')} --top {top} {' '.join([*names, *include, *ready])}; "
 
 
 def measure(read, top, d, limit):

@@ -1,0 +1,7 @@
+FnxTop: 182294 operazioni, 13715 registri, 780 memorie, 4 ingressi, 43 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 65 s, picco della memoria di tutti i processi insieme 0.64 GB, picco della macchina 8.42 GB (campioni ogni 0,2 s)
+e7c2e81f00a232db41c2a305de65c415457b3cf48f69be7f091c1d92ae3721d5  /tmp/lr10p/3x3/chip.fnx
+186cc47de7b0c1759045e72156e033c20c6e1435e82d058a52d63fe6dab91064  /tmp/lr10p/3x3/all.fnxp.bin
+1037e204b430851ff990f44b178239402f27c0b7ca0aa0b29ce90b2033fa93af  /tmp/lr10p/3x3/all.fnxp.json
+f003f22a10ec07e5b46b35f604186ed375647763ab1b05c325a020f7d3f1314d  /tmp/lr10p/3x3/all.fnxm

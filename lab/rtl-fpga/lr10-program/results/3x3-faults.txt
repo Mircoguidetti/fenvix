@@ -1,0 +1,17 @@
+no fault: NOT SEEN: outputs and final state equal
+instruction: slot 134, engine core 278, SEQ becomes SLTU: NOT SEEN: outputs and final state equal
+instruction: slot 193, engine core 155, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 244, engine core 65, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 278, engine core 67, AND becomes OR: NOT SEEN: outputs and final state equal
+instruction: slot 429, engine core 85, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 510, engine core 195, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 754, engine core 188, SUB becomes ADD: NOT SEEN: outputs and final state equal
+instruction: slot 891, engine core 111, OR becomes AND: SEEN in the outputs: DIFFERENT: cycle 3896 (reference 3896), mmio_a_valid: model 0, reference 1
+instruction: slot 935, engine core 118, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 978, engine core 280, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 1128, engine core 195, OR becomes AND: NOT SEEN: outputs and final state equal
+instruction: slot 1327, engine core 145, AND becomes OR: NOT SEEN: outputs and final state equal
+word 0 of the program (read), bit 9: SEEN in the outputs: DIFFERENT: cycle 620 (reference 620), mem_d_bits_data: model 4201418141014281, reference 4201418141014081
+word 831 of the program (never read), bit 9: outputs equal, 1 words of the final state differ
+register: ex_reg_pc of core 0, bit 3, cycle 1952: SEEN in the outputs: DIFFERENT: cycle 2158 (reference 2158), mem_a_valid: model 0, reference 1
+1 of 12 changed instructions seen; 192 words of the program read over the bus

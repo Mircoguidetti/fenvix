@@ -7,16 +7,23 @@
   python3 sample.py part K N         measures one design every N from the K-th and prints the rows (github workflow chip-sample, all the designs)
   python3 sample.py gather LOG ...   puts the rows of the logs into results/sample.tsv
 Rules, written before the draw: a design is left out only if it is already in chips.tsv, if it does not download, or if it has no .v or .sv file outside
-its test folders. No choice of ours in the measure: the tops are the modules that no other file names; from the one with the most text under it, up to eight are tried until three are read, each
-with only the files it needs, and the largest one that Yosys reads (directly, or through sv2v) gives the row. Then the size is taken as for the 25 (cells.py).
+its test folders. No choice of ours in the measure: the tops are the modules that no other file names; from the one with the most text under it, up to sixteen are tried until
+three are read; when one is not read, the modules that it names are tried too. Each takes only the files it needs, and the largest one that Yosys reads (directly, through sv2v, or with its slang plugin)
+gives the row. Then the size is taken as for the 25 (cells.py).
 The first version read all the files of a repository together with `hierarchy -auto-top`: a single unreadable file stopped it, so it was changed (24/12/2026)
-because of how many designs it could not read, not because of the sizes it gave."""
+because of how many designs it could not read, not because of the sizes it gave. For the same reason the third reader, slang, was added later the same day:
+only the designs that nobody had read were measured again. Then the reviews found that 55 of the 120 OpenCores branches also hold files of two other projects:
+those files are now left out (foreign.tsv), the modules under an unreadable top are tried, and both lists were measured
+again from the start."""
 import concurrent.futures
+import hashlib
 import os
 import random
 import re
+import resource
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,6 +33,7 @@ SRC = os.environ.get("CHIPS", "/home/claude/chips") + "/sample"
 WORK = os.environ.get("CHIP_WORK", "/home/claude/chip-work") + "/sample"
 SV2V = os.environ.get("SV2V", "/home/claude/chips/tools/sv2v-Linux/sv2v")
 SKIP = re.compile(r"(^|/|_|-)(tb|tbs|test|tests|testbench|testbenches|bench|benches|sim|sims|simulation|dv|verif|verification|formal|uvm|stim|unisims|simprims|sim_lib|altera_mf|model|models|cocotb)(/|_|-|\.|$)", re.I)
+SAFE = re.compile(r"[\w./+@-]+")      # the paths go into a Yosys script: a name with a new line could carry a command
 LEFT_OUT = ("AIB", "Analog Circuits", "Chip Packaging", "Boards")
 
 
@@ -57,6 +65,16 @@ def draw_cores(path):
     print(whole, "projects")
 
 
+def foreign():
+    """git blobs of foreign.tsv: files of two other projects that the mirror of OpenCores has left in 55 of the 120 branches"""
+    with open(os.path.join(HERE, "foreign.tsv")) as f: return {l.split("\t")[0] for l in f if l[0] != "#"}
+
+
+def blob(path):
+    with open(path, "rb") as f: data = f.read()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
 def modules(files):
     """for each file, its words without comments; for each module, its file (the first one that has it)"""
     words, owner = {}, {}
@@ -84,11 +102,14 @@ def try_top(top, files, folders, d, limit):
     try: return cells.measure(" ".join(f"read_verilog -sv -defer -DSYNTHESIS {include} {p};" for p in files) + " ", top, d, limit), "yosys"
     except cells.Failed as e: first = str(e)
     if "over " in first: raise cells.Failed(first)
-    try: r = subprocess.run([SV2V, "-DSYNTHESIS", *("-I" + x for x in folders), *files], capture_output=True, text=True, timeout=120)
-    except (subprocess.TimeoutExpired, OSError): raise cells.Failed(first)
-    if r.returncode: raise cells.Failed(first)
-    with open(d + "/all.v", "w") as f: f.write(r.stdout)
-    return cells.measure(f"read_verilog -sv -defer {d}/all.v; ", top, d, limit), "sv2v, then yosys"
+    try:
+        r = subprocess.run([SV2V, "-DSYNTHESIS", *("-I" + x for x in folders), *files], capture_output=True, text=True, timeout=120, preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_DATA, (5 * 2 ** 30,) * 2))
+        if not r.returncode:
+            with open(d + "/all.v", "w") as f: f.write(r.stdout)
+            return cells.measure(f"read_verilog -sv -defer {d}/all.v; ", top, d, limit), "sv2v, then yosys"
+    except (subprocess.TimeoutExpired, OSError, cells.Failed): pass
+    try: return cells.measure(cells.slang(files, ["-DSYNTHESIS"], ["-I" + x for x in folders], top, d, {}), top, d, limit), "slang, then yosys"
+    except cells.Failed as e: raise cells.Failed(f"{first} / slang: {cells.reason(d + '/logic.log') or e}")
 
 
 def measure(item, limit=300):
@@ -98,27 +119,35 @@ def measure(item, limit=300):
         try: r = subprocess.run(["git", "clone", "-q", "--depth", "1", *(["--branch", branch] if branch else []), "https://github.com/" + address, repo], capture_output=True, text=True, timeout=240, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"})
         except subprocess.TimeoutExpired: return [order, project, "", "not downloaded", "", "", "", "", "", "over 240 s"]
         if r.returncode: return [order, project, "", "not downloaded", "", "", "", "", "", r.stderr.strip()[-120:].replace("\n", " ")]
+        if os.path.exists(repo + "/.gitmodules"):      # what is missing stays missing: the error then says it
+            try: subprocess.run(["git", "-C", repo, "submodule", "update", "-q", "--init", "--depth", "1", "--jobs", "4"], capture_output=True, timeout=300, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"})
+            except subprocess.TimeoutExpired: pass
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); files, folders = [], set()
     for place, dirs, names in os.walk(repo):
         dirs[:] = sorted(x for x in dirs if x != ".git")
         for n in sorted(names):
             p = os.path.join(place, n)
-            if n.endswith((".vh", ".svh", ".h", ".v", ".sv")) and " " not in place: folders.add(place)
-            if n.endswith((".v", ".sv")) and " " not in p and not SKIP.search(os.path.relpath(p, repo)) and not os.path.islink(p): files.append(p)
+            if n.endswith((".vh", ".svh", ".h", ".v", ".sv")) and SAFE.fullmatch(place): folders.update((place, os.path.dirname(place)) if n.endswith("h") and place != repo else (place,))
+            if n.endswith((".v", ".sv")) and SAFE.fullmatch(p) and not SKIP.search(os.path.relpath(p, repo)) and not os.path.islink(p): files.append(p)
+    if branch:
+        other = foreign(); files = [p for p in files if blob(p) not in other]
     files.sort(key=lambda p: (p.count("/"), p)); words, owner = modules(files); called = {}
     files = [p for p in files if all(owner[m] == p for m in words[p][3])]      # a second copy of a module leaves with its file; the copy nearest to the root stays
     words, owner = modules(files)
     for p in files:
         for w in words[p][0]:
             if w in owner and owner[w] != p: called.setdefault(w, p)
-    tops = []
+    tops, borrowed = [], ()
+    if os.path.exists(repo + "/.gitmodules"):      # the tops of a submodule belong to another project
+        with open(repo + "/.gitmodules") as f: borrowed = tuple(f"{repo}/{x.strip()}/" for x in re.findall(r"^\s*path\s*=\s*(.*)$", f.read(), re.M))
     for m, p in owner.items():
-        if m in called or m not in words[p][3] or sum(m == x for x in words[p][3]) != 1: continue
+        if p.startswith(borrowed) or m in called or m not in words[p][3] or sum(m == x for x in words[p][3]) != 1: continue
         need = reached(words, owner, p); tops.append((sum(words[x][1] for x in need), m, p, need))
     if not tops: return [order, project, commit, "no Verilog", "", "", "", "", "", ""]
-    best, errors, measured, tried = None, [], 0, sorted(tops, key=lambda t: (-t[0], t[1]))[:8]
-    for _, m, p, need in tried:
-        if best and measured == 3: break
+    best, errors, measured, left, seen = None, [], 0, list(tops), {t[1] for t in tops}
+    end = time.time() + 1500
+    while left and measured < 3 and measured + len(errors) < 16 and time.time() < end:
+        left.sort(key=lambda t: (-t[0], t[1])); _, m, p, need = left.pop(0)
         use = sorted(need, key=lambda x: (0 if words[x][2] else 1, files.index(x)))
         # packages that use other packages come after them
         rows = [x for x in use if words[x][2]]
@@ -129,7 +158,12 @@ def measure(item, limit=300):
         use = ordered + [x for x in use if not words[x][2]]
         near = sorted(folders, key=lambda x: (0 if any(os.path.dirname(u) == x for u in use) else 1, x))[:400]
         try: row, how = try_top(m, use, near, d, limit)
-        except cells.Failed as e: errors.append(f"{m}: " + str(e).replace(repo, "").replace(d, "").replace("\t", " ")[:150]); continue
+        except cells.Failed as e:
+            errors.append(f"{m}: " + str(e).replace(repo, "").replace(d, "").replace("\t", " ")[:150])
+            for w in sorted(words[p][0]):      # the wrapper of a board or of a maker's part stops the reading: what is under it is tried in its place
+                if w in owner and w in words[owner[w]][3] and w not in seen and owner[w] != p:
+                    seen.add(w); under = reached(words, owner, owner[w]); left.append((sum(words[x][1] for x in under), w, owner[w], under))
+            continue
         measured += 1
         if not best or int(row[0].strip("~")) > int(best[0][0].strip("~")): best = (row, m, f"{len(use)} files, {how}")
     note = f"{len(tops)} tops, {measured} measured, {len(errors)} not read"

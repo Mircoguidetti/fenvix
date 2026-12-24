@@ -25,12 +25,19 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
   top is only a piece or a mock: 35th, 49th, 62nd and 69th.
 - **Rule 2, memories.** `synth` turns each writable memory bit into a flip-flop. A chip above 150,000 cells whose logic alone is below is called
   "large by memory" and counts neither as medium nor as large. When logic plus memory bits pass 300,000 the full run is skipped and the number has a ~ (`cells.py`).
-  The build of Yosys is the native 0.60+8 of OSS CAD Suite 2025-12-05: on 20 chips it gives the same cells as the wasm 0.60, on one (AXI DMA) one cell more.
+  The build of Yosys is the native 0.60+8 of OSS CAD Suite 2025-12-05: on the 19 chips measured with both, 18 have the same cells
+  as with the wasm 0.60 and one (AXI DMA) has one cell more (`results/readers.tsv`).
 - **Rule 2, tops without outputs.** Rocket and Gemmini run a program and have one output that does not depend on it, so Yosys would remove everything.
   Their instances are marked `keep`.
 - **Rule 4.** The large chips expose only their registers instead of every signal. On the one-core Rocket the digest is the same both ways (a47a75492e853173).
 - **Rule 5, when inputs change.** Only on even ticks, while the main clock is low. Changing them together with the edge gave wrong handshakes in the first runs.
-- **Rule 5, sequences.** Random numbers alone never start a chip behind a bus, so 13 chips have short sequences or a memory that answers (`chips.py`, `bus.h`).
+- **Rule 5, sequences.** Random numbers alone never start a chip behind a bus, so 15 chips have short sequences or a memory that answers (`chips.py`, `bus.h`).
   Some need the later resets further apart than 400 ticks, or none. The number is in `chips.py` for each chip.
 - **Rule 5, seeds.** Rocket and Gemmini have only clock and reset: seeds 1 and 3 are the same run. Their second program is not written yet.
-- **The Rocket.** The first one built had one core; the plan says 64. The list now runs the one with 64 cores.
+- **The Rocket.** The first one built had one core; the plan says 64. The list now runs the one with 64 cores. The program of the single core moved only 16%
+  of the bits: the 64 cores share one bus, a cache asks all the others for each line, and the boot ROM is not cached. The program was rewritten four times, always
+  looking only at how many bits move: it now runs from the main memory, uses few lines, and each core has its own data. It needs @TICKS@ ticks.
+- "Large by memory" is a class that the plan does not have: decided by Claude, to be reviewed.
+- **Rule 2, a third reader.** Some large designs are read by neither Yosys nor sv2v. For them, and for the random designs that nobody had read, the slang plugin
+  of the same OSS CAD Suite is used. On three chips that all can read it gives 4,233 cells (the same), 23,144 (against 23,146) and 20,056 (Ibex, against 22,106):
+  good enough to say small, medium or large, so the 25 keep the number of the first readers. The recipe of each design is in `large.py`, with every text that is changed.

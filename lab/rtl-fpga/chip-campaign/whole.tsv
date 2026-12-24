@@ -1,0 +1,30 @@
+list	order	whole	why
+sample	21	yes	SHA3 accelerator
+sample	35	no	divider, a piece of a floating point unit
+sample	49	no	mock written to test the test circuits
+sample	58	yes	spiking neural network accelerator
+sample	62	no	cipher block inside a processor repository
+sample	69	no	one memory with two ports
+sample	82	yes	RISC-V processor
+sample	87	no	copy of PicoRV32's own system, already counted
+sample	102	yes	VexRiscv processor
+sample	104	yes	AXI-Lite crossbar
+sample	125	no	one memory with two ports
+sample	131	no	copy of the Ethernet MAC that is already in the list
+sample	136	no	switch of an array, a piece
+sample2	18	yes	Reed-Solomon decoder
+sample2	22	no	cosine transform, a piece of the compressor
+sample2	36	no	AES pipeline inside a sorter, a piece
+sample2	38	yes	VGA controller
+sample2	49	yes	USB 1.1 host and device
+sample2	57	no	the Ethernet MAC that is already in the list
+sample2	59	no	bus connection, not the function of the project
+sample2	60	yes	AES-128 encryption
+sample2	69	yes	AES decryption
+sample2	73	yes	AES-128 encryption, another author
+sample2	77	yes	10 Gb Ethernet MAC
+sample2	85	yes	Viterbi encoder and decoder
+sample2	106	yes	AES-GCM
+sample	40	no	one memory with two clocks
+sample	92	no	one I2C slave with its memory, a piece of a library
+sample	118	no	copy of the CV32E40P that is already in the list

@@ -1,0 +1,24 @@
+exit 0, expected 0 | nothing changed | ALL CHECKS AS EXPECTED
+exit 1, expected 1 | one good 3x3 run fails | NOT AS EXPECTED: 3x3-good.txt: not clean: FAIL | agents 8 | seed 1 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0
+exit 1, expected 1 | all good 3x3 runs fail | NOT AS EXPECTED: 3x3-good.txt: not clean: FAIL | agents 8 | seed 1 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0
+exit 1, expected 1 | one warning on the 5x5 | NOT AS EXPECTED: 5x5-good.txt: not clean: PASS | agents 14 | seed 3 | defaults | test finished at cycle 134125 | errors 0 fatal 0 warnings 1 | | wallt
+exit 1, expected 1 | a 5x5 run is missing | NOT AS EXPECTED: 5x5-good.txt, runs: expected [(14, 1, 'defaults'), (14, 2, 'defaults'), (14, 3, 'defaults'), (22, 1, 'defaults'), (22, 2, 'defaults')
+exit 1, expected 1 | all 3x3 runs with 1 agent | NOT AS EXPECTED: 3x3-good.txt, runs: expected [(1, 1, 'defaults'), (1, 2, 'defaults'), (1, 3, 'defaults'), (2, 1, 'defaults'), (2, 2, 'defaults'), (2,
+exit 1, expected 1 | all 5x5 runs with 14 agents | NOT AS EXPECTED: 5x5-good.txt, runs: expected [(14, 1, 'defaults'), (14, 2, 'defaults'), (14, 3, 'defaults'), (22, 1, 'defaults'), (22, 2, 'defaults')
+exit 1, expected 1 | fault 2: the simulator did not start | NOT AS EXPECTED: fault 2 with 8 agents: expected COHERENCE, found nothing
+exit 1, expected 1 | fault 6 seen by another check | NOT AS EXPECTED: fault 6 with 4 agents: expected PROTOCOL, found RESULT
+exit 1, expected 1 | fault 6 not seen with 4 agents | NOT AS EXPECTED: fault 6 with 4 agents: expected PROTOCOL, found nothing
+exit 1, expected 1 | fault 1 not seen with 1 agent | NOT AS EXPECTED: fault 1 with 1 agents, verdict: expected FAIL, found PASS
+exit 1, expected 1 | fault 3 did not act | NOT AS EXPECTED: fault 3 with 1 agents, fault acted: expected True, found nothing
+exit 1, expected 1 | the check on shared data never worked | NOT AS EXPECTED: 3x3: the check on shared data never worked
+exit 1, expected 1 | checks file empty | NOT AS EXPECTED: 3x3, runs with a CHECKS line: expected 16, found nothing
+exit 1, expected 1 | ports file empty | NOT AS EXPECTED: ports-3x3-lr10.md, last line: expected ['ports used by the bench that differ: 0'], found nothing
+exit 1, expected 1 | fault 4 seen, then a fatal and a crash | NOT AS EXPECTED: fault 4 with 8 agents: the run ended badly: FAIL | agents 8 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | 
+exit 1, expected 1 | lr10 with 22 agents fails | NOT AS EXPECTED: lr10.txt: not clean: FAIL | agents 22 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | test finished at cycle 316253 | errors 0 fatal 0 w
+exit 1, expected 1 | lr10 with one warning | NOT AS EXPECTED: lr10.txt: not clean: PASS | agents 8 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | test finished at cycle 316253 | errors 0 fatal 0 wa
+exit 1, expected 1 | lr10 with other options | NOT AS EXPECTED: lr10.txt, runs: expected [(1, 1, '+WINDOW=120000 +MAX_OPEN=300000'), (8, 1, '+WINDOW=120000 +MAX_OPEN=300000'), (22, 1, '+WINDOW=1200
+exit 1, expected 1 | lr10 did not finish | NOT AS EXPECTED: lr10.txt: not clean: PASS | agents 1 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | stopped at cycle 316443 | errors 0 fatal 0 warnings
+exit 1, expected 1 | a good 3x3 run crashed | NOT AS EXPECTED: 3x3-good.txt: not clean: PASS | agents 8 | seed 2 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0
+exit 1, expected 1 | a good 3x3 run names an error | NOT AS EXPECTED: 3x3-good.txt: not clean: PASS | agents 8 | seed 2 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0
+exit 1, expected 1 | no files | NOT AS EXPECTED: 3x3-good.txt: missing
+ALL 22 WRONG RESULTS STOPPED

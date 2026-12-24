@@ -1,4 +1,4 @@
-# Sizes of the public designs of lab/rtl-fpga/chip-campaign/sample.tsv (or sample2.tsv: the first word of github/sample.txt), in random order, with Yosys (docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md, step C0).
+# Sizes of the public designs of lab/rtl-fpga/chip-campaign/sample.tsv and sample2.tsv, in random order, with Yosys (docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md, step C0).
 # Free standard runners, about half an hour; no artifacts: the result is in the printed lines. Starts only when chip-campaign/github/sample.txt changes.
 name: chip-sample
 on:
@@ -13,20 +13,22 @@ concurrency:
 jobs:
   measure:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 12
       matrix:
+        list: [sample, sample2]
         part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: lab/rtl-fpga/chip-campaign
+          persist-credentials: false      # the job reads designs written by others
       - run: CHIPS=$RUNNER_TEMP/chips bash lab/rtl-fpga/chip-campaign/fetch.sh tools
       - run: |
           export CHIPS=$RUNNER_TEMP/chips CHIP_WORK=$RUNNER_TEMP/work JOBS=2 YOSYS_GB=6
           export YOSYS=$CHIPS/tools/oss-cad-suite/bin/yosys SV2V=$CHIPS/tools/sv2v-Linux/sv2v
-          export SAMPLE=$(head -c 7 lab/rtl-fpga/chip-campaign/github/sample.txt)
+          export SAMPLE=${{ matrix.list }}
           $YOSYS -V
           python3 lab/rtl-fpga/chip-campaign/sample.py part ${{ matrix.part }} 12

@@ -1,0 +1,7 @@
+changed: %84855 = ne 1 %84854 %7505
+loaded in 0.6 s: VCPL 3350, 8 FPGAs, 288 cores, 320296 instructions, 13847 registers, 780 memories; 378 words to load; from cycle 0
+test_done at cycle 1015 (637 after the reset fell)
+1020 cycles in 4.5 s, 227.7 per second; registers changed 4588 of 13847, memories changed 204 of 780
+DIFFERENT: cycle 847 (reference 847), mem_a_valid: model 0, reference 1
+SEEN
+exit 0
