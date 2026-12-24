@@ -2,7 +2,7 @@
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md` r. 40-42): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato.
 
-**Passi del piano:** C2, C4 e C5a, `../PIANO-v4.md` r. 496, 498, 499. Costo 0 €. Codice, in inglese: `lab/rtl-fpga/lane-compiler/`. Le scelte sono "decise da Claude, da rivedere".
+**Passi del piano:** C2, C4 e C5a, `../PIANO-v4.md`, fase 3, righe C2, C4 e C5a della tabella della corsia. Costo 0 €. Codice, in inglese: `lab/rtl-fpga/lane-compiler/`. Le scelte sono "decise da Claude, da rivedere".
 Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -10,10 +10,10 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 - **NON verificato:** che la sintesi di prova confermi la v4. Per questo le parti solo v4 stanno in file loro (§3).
 
 ## 1. Che cosa esce
-Un programma che da un FNX-IR fa un programma `isa` = 5 completo: core normali, corsia, ingressi e uscite. Oggi della corsia c'è solo il calendario: nessun programma ha le istruzioni codificate.
+Un programma che da un FNX-IR fa un programma `isa` = 5 completo: core normali, corsia, ingressi e uscite. Quando è stato scritto questo piano (23/12) c'era solo il calendario: nessun programma aveva le istruzioni codificate.
 `compile_lane.py CHIP.fnx --torus 8x8 --memories-every 4 --seeds 1 2 3 [--no-lane] [--keep-dead-state] --out NOME`
 
-**Una FPGA sola (F = 1).** I due chip di C5a stanno in una FPGA. Con più FPGA servono lotti, scadenze e X: sono la seconda parte del compilatore, nel suo thread, e C5b la aspetta già (`../PIANO-v4.md` r. 127). Con F > 1 il programma si ferma e lo dice.
+**Una FPGA sola (F = 1).** I due chip di C5a stanno in una FPGA. Con più FPGA servono lotti, scadenze e X anche per la corsia: è un lavoro a parte, dopo la seconda parte del compilatore v4 (lotti, scadenze, `XRCV`), che lascia fuori la corsia (`../compilatore-v4/PIANO-compilatore-v4.md` r. 141). C5b lo aspetta (`../PIANO-v4.md` r. 127). Con F > 1 il programma si ferma e lo dice.
 **Spenta per difetto:** nessun file del compilatore cambia, la corsia si usa solo lanciando questo programma.
 
 ## 2. Cosa esiste già, e come si usa
@@ -104,3 +104,4 @@ Un giro = gstack `plan-eng-review` (piano) o `review` completa (codice e risulta
 | 9, codice (giro 7) | 0 / 0 / 2 / 5, pulito (`gstack/09`) | 0 / 0 / 0 / 1, pulito (`gstack/09b`) | corretti tutti meno uno, scritto fra i limiti. Medi: un ingresso che è anche uscita poteva arrivare nel suo core da un altro e perdere il registro prima della fine del ciclo: il compilatore faceva un programma sbagliato e il controllo finale lo fermava, su 25 chip inventati su 105; una prova che non vedeva il suo guasto. Il posto degli ingressi è stato **riscritto in modo più semplice** (un core di casa per parola) invece di aggiungere un'altra eccezione, con la sua prova a mano |
 | 10, codice (giro 8) | 0 / 0 / 0 / 3, pulito (`gstack/10`) | 0 / 0 / 1 / 0, pulito (`gstack/10b`) | due testi corretti e tre casi di P4 aggiunti. Medio: più di circa 900 parole di stato per core si rifiutano; è scritto fra i limiti con la strada già provata, perché i chip veri ne hanno al più 42 per core e i rimedi dei registri sono già il lavoro di C5b; la strada proposta (un secondo tentativo solo dove oggi si rifiuta) non cambierebbe gli altri calendari (*deciso da Claude, da rivedere*). Un basso (10 n. 1, tenere vicino ai lettori anche gli ingressi che escono) **non** si applica: riporta il difetto medio del giro 5, 07b M2 (295 cicli invece di 91, e un chip rifiutato); l'effetto è scritto fra i limiti |
 | 11, codice (giro 9) e risultati | 0 / 0 / 0 / 4, pulito (`gstack/11`) | 0 / 0 / 2 / 2, pulito (`gstack/11b`) | corretti tutti. I due medi sono frasi di `RISULTATI.md`: un numero del Rocket rimasto dalla versione prima (7 letture di riporto invece di 6) e il limite di divisione e resto non scritto. Sul codice solo un basso: il controllo a parte ora rifiuta anche un documento con più FPGA. **Metodo cambiato** al posto di un altro giro uguale: un programma di passaggio (non salvato) ha cercato i numeri del documento nelle uscite delle prove. Vede se un numero c'è, non se è al posto giusto. Quelli che non ci sono li ho seguiti a mano: sono somme, limiti del formato o casi misurati dai revisori, nei rapporti in `gstack/` (*deciso da Claude, da rivedere*) |
+| 12, solo testi: stato della corsia nel piano | 0 / 0 / 0 / 4, pulito (`gstack/12`) | 0 / 0 / 0 / 5, pulito (`gstack/12b`) | corretti quelli dell'incarico; due frasi di `../PIANO-v4.md` fuori dall'incarico (r. 472 e 892-893) passate al coordinatore |
