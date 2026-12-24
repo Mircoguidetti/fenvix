@@ -6,6 +6,7 @@ A topic is a file cases/TOPIC.sv with many small circuits. Each one starts with 
 and goes on up to the next one. Every circuit is given to check.py in a file of its own, OUT/TOPIC/TOP.sv (OUT: $HUNT_OUT or /tmp/translator-hunt)."""
 import concurrent.futures
 import glob
+import hashlib
 import os
 import re
 import subprocess
@@ -17,7 +18,7 @@ OUT = os.environ.get("HUNT_OUT", "/tmp/translator-hunt")
 LIMIT = 300   # seconds
 # outcome -> what the line of check.py must look like; the first that matches wins
 OUTCOMES = [("unwarned", r"DUE RISPOSTE SENZA AVVISO:"), ("two answers", r"VERILATOR HA DUE RISPOSTE:"), ("stopped", r"FERMATO:"), ("no reference", r"SENZA RIFERIMENTO:"),
-            ("different", r"\| (\[[^\]]*\] )?DIFFERENZA"), ("partial", r"NOT COMPARED"), ("equal", r"0 differenze")]
+            ("different", r"\| (\[[^\]]*\] )?DIFFERENZA"), ("partial", r"NOT COMPARED|compared only at"), ("equal", r"0 differenze")]
 SILENT = {"different", "unwarned"}
 
 
@@ -36,6 +37,10 @@ def cases(wanted):
     names = [x[:2] for x in out]
     if len(set(names)) != len(names): raise SystemExit(f"names used twice: {sorted({x for x in names if names.count(x) > 1})}")
     return out
+
+
+def mark(path):
+    with open(path, "rb") as h: return hashlib.sha256(h.read()).hexdigest()[:12]
 
 
 def judge(case):
@@ -67,11 +72,10 @@ def main(a):
         path = os.path.join(HERE, "results.tsv"); old = {}
         if os.path.exists(path):
             with open(path) as h: old = {tuple(l.split("\t")[:2]): l for l in h.read().split("\n")[1:] if l}
-        known = set()   # what is in the files now: a circuit that is there no more leaves the table too
-        for path_ in glob.glob(os.path.join(HERE, "cases", "*.sv")):
-            with open(path_) as h: known |= {(os.path.basename(path_)[:-3], l.split()[1]) for l in h if l.startswith("//@ ")}
-        for r in done: old[r[:2]] = "\t".join([*r[:4], r[5], re.sub(r"\s+", " ", r[6])[:600]])
-        with open(path, "w") as h: h.write("topic\ttop\treset\tclock\toutcome\tline of check.py\n" + "".join(old[k] + "\n" for k in sorted(old) if k in known))
+        texts = {(t, p): mark(f) for t, p, _, _, f in cases(set())}   # a circuit that has changed after its verdict leaves the table
+        old = {k: x for k, x in old.items() if x.split("\t")[4] == texts.get(k)}
+        for r in done: old[r[:2]] = "\t".join([*r[:4], mark(r[4]), r[5], re.sub(r"\s+", " ", r[6])[:600]])
+        with open(path, "w") as h: h.write("topic\ttop\treset\tclock\tcircuit\toutcome\tline of check.py\n" + "".join(old[k] + "\n" for k in sorted(old)))
 
 
 if __name__ == "__main__": main(sys.argv[1:])
