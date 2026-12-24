@@ -1,0 +1,3 @@
+package pk_b_struct_port; typedef struct packed {logic v; logic [3:0] t; logic signed [2:0] s;} r_t; endpackage
+module ch_b_struct_port import pk_b_struct_port::*;(input clk, input r_t x, output r_t y); always_ff @(posedge clk) begin y.v <= x.v; y.t <= x.t + 1; y.s <= x.s >>> 1; end endmodule
+module b_struct_port(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); import pk_b_struct_port::*; r_t w; ch_b_struct_port u(clk, d, w); always_ff @(posedge clk) begin q <= w; p <= w.s; end endmodule

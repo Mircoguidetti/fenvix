@@ -1,0 +1,42 @@
+module ck208_c0 #(parameter [7:0] I = 0) (input ck, input r, input en, input [7:0] x, output reg [7:0] o, output [7:0] z);
+  reg [7:0] t;
+  always @(posedge ck or negedge r) if (!r) o <= 16; else if (en) o <= x ^ t;
+  always @(negedge ck) t <= t + I; assign z = t;
+endmodule
+module ck208_c1 #(parameter [7:0] I = 0) (input ck, input r, input en, input [7:0] x, output reg [7:0] o, output [7:0] z);
+  reg [7:0] t = 174;
+  always @(posedge ck) if (en) o <= x ^ t;
+  always @(negedge ck) t <= t + I; assign z = t;
+endmodule
+module ck208(input clk, input ck2, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input [7:0] e, output [7:0] y_o00, output [7:0] y_z00, output [7:0] y_o01, output [7:0] y_z01, output [7:0] y_o10, output [7:0] y_z10, output [7:0] y_o11, output [7:0] y_z11, output [15:0] y_r0, output [3:0] y_r1, output [15:0] y_r2, output [15:0] y_r3, output [7:0] y_mq, output [7:0] y_ma);
+  wire ri = ~rst_n;
+  wire [7:0] o00, z00; ck208_c0 #(3) u00 (.ck(ck2), .r(rst_n), .en(b), .x(1'd1), .o(o00), .z(z00));
+  wire [7:0] o01, z01; ck208_c0 u01 (.ck(ck2), .r(rst_n), .en(a), .x(((b + o00) ? (a ? c : z00) : (o00 >> 1))), .o(o01), .z(z01));
+  wire [7:0] o10, z10; ck208_c1 #(3) u10 (.ck(clk), .r(rst_n), .en(a), .x(o00), .o(o10), .z(z10));
+  wire [7:0] o11, z11; ck208_c1 u11 (.ck(ck2), .r(rst_n), .en(1'b1), .x({d, c}), .o(o11), .z(z11));
+  reg [15:0] r0;
+  always @(posedge ck2 or negedge rst_n) if (rst_n == 0) r0 <= 16'd64765; else if (a) r0 <= ~((z01 - r0));
+  reg [3:0] r1;
+  always @(posedge clk) r1 <= ((c == z01) - o11);
+  reg [15:0] r2 = 64183;
+  always @(posedge ck2) r2 <= d;
+  reg [15:0] r3;
+  always @(posedge clk) r3[5:0] <= ((z10 | e) == a);
+  always @(negedge ck2) if (a) r3[15:6] <= o00;
+  reg [7:0] m [0:3]; reg [7:0] mq; always @(posedge clk) if (a) m[c[1:0]] <= z11; always @(negedge ck2) mq <= m[c[3:2]];
+  wire [7:0] ma = m[d[1:0]];
+  assign y_o00 = o00;
+  assign y_z00 = z00;
+  assign y_o01 = o01;
+  assign y_z01 = z01;
+  assign y_o10 = o10;
+  assign y_z10 = z10;
+  assign y_o11 = o11;
+  assign y_z11 = z11;
+  assign y_r0 = r0;
+  assign y_r1 = r1;
+  assign y_r2 = r2;
+  assign y_r3 = r3;
+  assign y_mq = mq;
+  assign y_ma = ma;
+endmodule

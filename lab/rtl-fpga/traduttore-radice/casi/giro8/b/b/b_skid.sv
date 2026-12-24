@@ -1,0 +1,2 @@
+module b_skid(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg v, sv; reg [7:0] dd, sd; wire rdy = !sv; always @(posedge clk) if (rst) begin v <= 0; sv <= 0; end else begin if (a && rdy && v && !b) begin sv <= 1; sd <= d; end else if (b) sv <= 0; if (!v || b) begin v <= a || sv; dd <= sv ? sd : d; end end
+assign q = {rdy, v, dd}; always @(posedge clk) p <= sd; endmodule

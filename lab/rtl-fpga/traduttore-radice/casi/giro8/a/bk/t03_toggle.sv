@@ -1,0 +1,1 @@
+module t03_toggle(input clk, input clkb, input p, output o); reg t = 0; reg [2:0] s = 0; always @(posedge clk) if (p) t <= ~t; always @(posedge clkb) s <= {s[1:0], t}; assign o = s[2] ^ s[1]; endmodule

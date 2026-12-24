@@ -1,0 +1,1 @@
+module t05_dualport(input clk, input clkb, input we, input [2:0] wa, ra, input [7:0] d, output reg [7:0] q); reg [7:0] m [7:0]; always @(posedge clk) if (we) m[wa] <= d; always @(posedge clkb) q <= m[ra]; endmodule

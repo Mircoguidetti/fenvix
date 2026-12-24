@@ -1,0 +1,1 @@
+module h_uniqcase_dup(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); always @(posedge clk) begin unique casez (c) 4'b1???: q <= d; 4'b?1??: q <= e; 4'b0000: q <= 5; endcase unique case (c) 1: p <= 1; 2: p <= 2; endcase end endmodule

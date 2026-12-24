@@ -1,0 +1,1 @@
+module i26_initial_order_decl(input clk, input e, input [3:0] a, output reg [3:0] q); reg [3:0] t = 4'd3; reg [3:0] u; initial begin u = 4'd1; u = u + 4'd4; end always @(posedge clk) begin if (e) begin t <= a; u <= t; end q <= t ^ u; end endmodule

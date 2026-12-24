@@ -1,0 +1,1 @@
+module s_seq3(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); integer k; reg [7:0] m [0:3]; initial begin k = 0; m[k] = 8'h11; k = k + 1; m[k] = 8'h22; k = k + 1; m[k] = 8'h33; end always @(posedge clk) begin q <= m[c[1:0]]; p <= k; end endmodule

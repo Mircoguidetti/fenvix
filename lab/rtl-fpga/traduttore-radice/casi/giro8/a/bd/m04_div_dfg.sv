@@ -1,0 +1,1 @@
+module m04_div_dfg(input clk, input [7:0] a, b, input signed [7:0] c, output reg [15:0] q, r, s, t); wire [7:0] d = a & b; always @(posedge clk) begin q <= (a * b) / b; r <= (a / b) * b + a % b; s <= (d / (a & b)) + (a % a); t <= (c / 4) + (c % 4) + (-c / 3) + (c / -3); end endmodule

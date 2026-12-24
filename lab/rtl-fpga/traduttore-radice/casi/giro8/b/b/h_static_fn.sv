@@ -1,0 +1,1 @@
+module h_static_fn(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); function [7:0] f(input [7:0] x); reg [7:0] t; begin t = x; if (t[0]) t = t + 3; f = t; end endfunction always @(posedge clk) begin q <= f(d) + f(e); p <= f(f(d)); end endmodule

@@ -1,0 +1,1 @@
+module l18_mem_we_mask_loopfree(input clk, input [1:0] we, input [2:0] a, input [15:0] d, output reg [15:0] q); reg [15:0] m [0:7]; wire [15:0] k = {{8{we[1]}}, {8{we[0]}}}; always @(posedge clk) begin m[a] <= (m[a] & ~k) | (d & k); q <= m[a]; end endmodule

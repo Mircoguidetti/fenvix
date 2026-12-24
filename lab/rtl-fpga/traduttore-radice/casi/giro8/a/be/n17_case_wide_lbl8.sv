@@ -1,0 +1,1 @@
+module n17_case_wide_lbl8(input clk, input [1:0] a, output reg [7:0] q); always @(posedge clk) case ({1'b0, a}) 1, 2, 3, 4: q <= 1; 5: q <= 2; 6: q <= 3; 7: q <= 4; 7: q <= 6; default: q <= 5; endcase endmodule

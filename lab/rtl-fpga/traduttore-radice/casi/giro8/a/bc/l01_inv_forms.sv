@@ -1,0 +1,1 @@
+module l01_inv_forms(input clk, input [3:0] d, output reg [3:0] q, r, s, t); wire a = !clk; wire b = clk ^ 1'b1; wire c = (clk == 1'b0); wire e = ~~clk; always @(posedge a) q <= d; always @(posedge b) r <= d; always @(negedge c) s <= d; always @(posedge e) t <= d; endmodule

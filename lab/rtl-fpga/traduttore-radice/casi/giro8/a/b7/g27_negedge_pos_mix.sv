@@ -1,0 +1,1 @@
+module g27_negedge_pos_mix(input clk, input rst_n, input [3:0] a, output reg [3:0] q); reg [3:0] p, n; always @(posedge clk or negedge rst_n) if (!rst_n) p <= 0; else p <= a ^ n; always @(negedge clk or negedge rst_n) if (!rst_n) n <= 4'hF; else n <= a ^ p; always @(posedge clk) q <= p ^ n; endmodule

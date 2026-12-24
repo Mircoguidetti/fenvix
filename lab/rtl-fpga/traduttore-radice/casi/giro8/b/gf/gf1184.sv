@@ -1,0 +1,27 @@
+module gf1184_c2 #(parameter N = 6, parameter signed [5:0] K = -19) (input clk, input signed [8:0] x, input [19:0] y, output reg [15:0] z, output [19:0] v);
+  always @(posedge clk) z <= x - K; assign v = ~y;
+endmodule
+module gf1184(input clk, input rst_n, input a, b, input [3:0] c, input [7:0] d, input signed [7:0] e, input signed [12:0] f, input [15:0] g, input [31:0] h, input signed [2:0] s3, input [39:0] k, output reg [3:0] q0, output reg [0:0] q1, output [35:0] q2, output reg [63:0] q3);
+  localparam [4:0] PU = 21; localparam signed [3:0] PS = -3; localparam PI = -7; localparam PN = 8'd200; typedef logic signed [4:0] t5;
+  function automatic [3:0] f0(input signed [7:0] x, input signed [7:0] y); reg signed [4:0] t; t = $signed(k) >=  h* 	d[5:0]; t &= ('h55831d5c ? 33'b100100010011101110010110000010011 :  h[13:11]) >  ~^ k[37] ? x[d[2:0] +: 3]>  d ? g[11:3] :  t[0:0] :  & y; f0 = d >>  9 &  t; endfunction
+  function automatic signed [9:0] f1(input signed [3:0] x, input signed [7:0] y); reg [4:0] t; t = (g <<  8) -  $unsigned(b); t -= e; f1 = (~^ PI ^~  (y &&  g[15:14])) >=  (PI <<  8 ==  a); endfunction
+  reg signed [7:0] m0 [0:7]; always @(posedge clk) begin begin if (a) m0[c[2:0]][3:0] <= s3; if (b) m0[c[2:0]][7:4] <= e >>>  5; end q0 <= m0[h[2:0]] + e; end
+  always @(posedge clk) begin : b1 automatic logic [47:0] t1_0 = 'h5; automatic logic [47:0] t1_1 = h &&  ~ e[3:2]; casez ({a, b}) 2'b?0: begin casex (s3) 3'bx?1: begin t1_1[42:30] =  a; begin t1_0 =  k; t1_1[23] =	 {t1_0, k, PS} <  a; end end 3'd5: begin begin if (+ ((t1_1 ==  b) /* x */ <  t1_0[44:31])) begin t1_0 =  b ~^  t1_0 <<< 9 ==  c >  e[6]; end else begin t1_0[16] =	 {a}  -  ((1'b1 ? s3 :  h[26:21])
+      !=  b <<<  7); end end case (d[7:5]) 2: begin t1_0 |= t1_1; end 0: begin t1_0 =  h; t1_0[37] |= ~^ e ^~  s3[1:1]; end default: begin t1_0 =  f0(4'shf, b) ^~  d >  a ? (c[3:0] ? a :  b) /* x */ ^  c :  g
+      <<  a ||  t1_1; end endcase end 3'b?01: begin t1_0 &= t1_0; end default: begin t1_1[42] *= s3[0] << 6 >  (c *  6 ||  g[9:5]); end endcase t1_0[8] =  byte'(c); end -3: begin t1_1 =  f0(c[3:3], d // y + z
+  <<<  4) ||  ~& k[21:19]; t1_1 = /* x */  h[d[4:0]] >=  (f ^  k - 
+k[34:34]); end 2'b??: begin t1_0 |= h; end -1: begin begin if (t1_1 <<<  0 ? d +  b :  e) begin t1_1 =  t1_0[23:14] <<  1 >>  {c}; t1_1 =  t1_1 ~^  0; end else begin begin t1_1[42:14] |= c ? a +  {t1_0[d[2:0] +: 4]}
+:  c % 
+      4'sd5; end begin if (d ? e :  f1(t1_1 ? k :  e, t1_0)) begin t1_0 =  t1_1; t1_1 =	 {s3, d[s3], 4'({a, f})}; end else begin t1_0 ^= (t1_0 +  h[22:21] ||  s3) !=  a %  5; t1_1[2] += f[s3 +: 1] >=  (e[d[7:5]] <=  s3) ? h :  b ? a :  g[8]; end end end end casez ({a, b}) 2'b10: begin t1_0 <<<= {2{t1_1[47:47]}}; end -3: begin begin if ($signed($unsigned(t1_1[45:1]))) begin t1_1[c[1:0] +: 1] =  b != 
+e
+!=  9'd171; end else begin t1_1[6] =  {k}; t1_0 *= c; end end end 2'b0?: begin t1_1 -= t1_0[45:15]^~  t1_1; end 2'b1?: begin t1_0[46:10] =  ~| (t1_1 /  2); end default: begin t1_0[c[1:0] +: 4] =  $signed(t1_1[46:31] ? h ? g :  b
+      :  f0(f, d)); casex (c) 4'b?1?x: begin t1_0 =  e &  (e |  s3[1:1] +  g); t1_1 *= f1(a ===  a, ~| t1_1) %  3'sd2; end 4'bx?1?: begin t1_1 =  e || h &  t1_1[s3 +: 1] ^  // y + z
+  k[39] <<  0; t1_1 *= | t1_1 +  8; end default: begin t1_0[26] ^= k ==  h[26:22]; t1_1 =  g; end endcase end endcase end default: begin t1_0 >>= h <<<  9; end endcase begin if (h[s3 +: 3] &  (t1_0[46:10] &  t1_1 ||  s3 <<<  3)) begin t1_0[37:5] >>>= h[28:28] <<   0 >>> 
+      9 ~^  /* x */ 16'b1001100101111111 / 5'd9; begin if (b) begin case (c[1:0])  3'd1, 1: begin t1_1 ^= f1(| e, g); t1_1[24] =  c ~^  20'(b); end endcase end else begin t1_1 |= ~| '1; t1_0 =  s3 <<  7; end end end end begin begin if (f|  // y + z
+  $signed(d) >>  9) begin t1_0 *= & /* x */ a; end else begin t1_0 |= t1_0 <<<  /* x */ 'h5	*  int'(s3[1:1]); begin if (b >= h) begin t1_0 =  (PU &&  b >>  9) >=  {PS, PU}; t1_1[c[1:0] +: 3] <<<= b /  3'sd2 >>>  2; end end end end end q1 <= t1_1 >>>  f ; end
+  wire [15:0] z2; wire [19:0] v2; assign q2 = {z2, v2};
+  gf1184_c2 #(14) u2 (clk, $signed(& d), k &&  a >>  (a ~^  s3), z2, v2);
+  always @(posedge clk) begin : b3 automatic logic signed [0:0] t3_0 = g; automatic logic signed [15:0] t3_1 = a; automatic byte t3_2 = (b<<<  f ==  f) *  (4'd6 ||  s3 >>  6); begin if (d ||  k % 
+2 ===  t3_2 >> 
+      7) begin t3_1 =  t3_1 /* x */ ~^  f ^~  32'b11011110011011001110100100111111; end else begin begin if (t3_2[d[7:5]] <<  2) begin begin if (c) begin t3_2 =  e[s3] ==  $signed(t3_2) ==  (g||  e  %  4'sd5); end end end else begin t3_2[c[1:0] +: 4] =  (b /* x */ >  t3_0) *  {4{c[3:2]}}; end end t3_1[10:10] =  f; end end begin if (s3 ||  d >>>  6 ===  a <  0) begin begin if (7 %  /* x */ 1) begin t3_1 |= t3_2[4:1] ~^  f <  4; t3_1 ^= ~ (g <=  b); end else begin begin t3_2[c[1:0] +: 3] =  {2{7'(a &  3)}}; end t3_0 =  (t3_0 ? t3_0  %  5'd9 :  PN)>>  2; end end end else begin case (c[1:0]) -2: begin t3_2 &= t3_2[0] %  5'd9; end -1: begin begin if (g[2] <  b) begin t3_0 =  {1{d}} ||  t3_1[1]; end else begin t3_2[d[1:0] +: 4] =  t3_1 *  f0(a, PN)	? e[6:3] :  $signed(a) <<<  1; t3_2[6] =  f0(t3_1, b ? t3_0 :  e[5:5]) ^  int'(f); end end end 7: begin t3_1[d[1:0] +: 3] =   ! s3; end 3'd5, 3: begin t3_2[5:5] >>= f1(16'd13224, signed'(g)); casex (d[7:5]) default ; -2: begin t3_1[14:14] =  s3; t3_0 =  + (b ~^  a); end 3'b1x?: begin t3_1 = h <<<  8; end endcase end endcase t3_0 =  c ^  b; end end q3 <= (a	+  a ||  f[5]) ==  (s3 ===  (k &  f[6:3])) ; end
+endmodule

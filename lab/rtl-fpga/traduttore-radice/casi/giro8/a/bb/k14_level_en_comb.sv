@@ -1,0 +1,1 @@
+module k14_level_en_comb(input clk, input [2:0] s, input [7:0] d, output reg [7:0] q); reg [7:0] y; always @(s, d) case (s) 0: y = d; 1: y = ~d; default: y = 0; endcase always @(posedge clk) q <= y; endmodule

@@ -1,0 +1,2 @@
+module ch_t_port_concat(input [3:0] x, output [7:0] z); assign z = {x, ~x}; endmodule
+module t_port_concat(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [2:0] h; wire [4:0] l; ch_t_port_concat u(c, {h, l}); always @(posedge clk) begin q <= h; p <= l; end endmodule

@@ -1,0 +1,1 @@
+module b_forloop(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); integer j; reg [7:0] r; always @(posedge clk) begin for (j = 0; j < 8; j = j + 1) r[j] <= d[7-j]; q <= r; p <= 0; end endmodule

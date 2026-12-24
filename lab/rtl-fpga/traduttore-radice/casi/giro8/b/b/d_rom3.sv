@@ -1,0 +1,1 @@
+module d_rom3(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [7:0] m [0:3]; assign m[0] = 1; assign m[1] = 5; assign m[2] = 7; assign m[3] = d; always @(posedge clk) begin q <= m[c[1:0]]; p <= m[2]; end endmodule

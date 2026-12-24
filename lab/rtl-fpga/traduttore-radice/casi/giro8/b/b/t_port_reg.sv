@@ -1,0 +1,2 @@
+module ch_t_port_reg(input clk, input [3:0] x, output reg [7:0] z, output logic y); always @(posedge clk) z <= {z, x}; always_comb y = ^z; endmodule
+module t_port_reg(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); ch_t_port_reg u(clk, c, q[7:0], q[8]); assign q[31:9] = 0; always @(posedge clk) p <= d; endmodule

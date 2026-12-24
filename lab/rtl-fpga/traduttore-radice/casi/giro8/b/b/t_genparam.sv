@@ -1,0 +1,2 @@
+module ch_t_genparam #(parameter W = 4, parameter D = W * 2, localparam L = D - 1)(input clk, input [W-1:0] x, output reg [L:0] z); always @(posedge clk) z <= {x, z[L -: W]}; endmodule
+module t_genparam(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [7:0] z; wire [9:0] y; ch_t_genparam u(clk, c, z); ch_t_genparam #(.W(5)) v(clk, d[4:0], y); always @(posedge clk) begin q <= z; p <= y; end endmodule

@@ -1,0 +1,1 @@
+module c_init_wire(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); wire [3:0] w = 5; reg [3:0] r = w; reg [3:0] s; assign s = 1; always @(posedge clk) begin if (a) r <= c; q <= r; p <= s; end endmodule

@@ -1,0 +1,1 @@
+module n15_case_mixed_const_var(input clk, input [1:0] a, b, output reg [7:0] q); always @(posedge clk) case (a) b: q <= 9; 2'd1: q <= 1; 2'd2: q <= 2; 2'd3, 2'd1: q <= 3; default: q <= 5; endcase endmodule

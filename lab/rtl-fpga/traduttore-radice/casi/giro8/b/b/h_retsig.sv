@@ -1,0 +1,1 @@
+module h_retsig(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); function automatic signed [7:0] f(input signed [3:0] x); f = x; f = f >>> 1; if (f < -2) f[7] = 0; endfunction always @(posedge clk) begin q <= f(c); p <= f(e) >>> 1; end endmodule

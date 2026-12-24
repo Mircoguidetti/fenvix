@@ -1,0 +1,1 @@
+module r09_reg_file_x0(input clk, input we, input [4:0] a, b, w, input [31:0] d, output [31:0] x, y); reg [31:0] r [31:0]; assign x = (a == 0) ? 0 : r[a]; assign y = |b ? r[b] : 32'd0; always @(posedge clk) if (we && w != 5'd0) r[w] <= d; endmodule

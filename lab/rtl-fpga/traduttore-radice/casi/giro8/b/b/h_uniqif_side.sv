@@ -1,0 +1,1 @@
+module h_uniqif_side(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [7:0] y; always_comb begin y = 9; unique0 if (c == 1) y = d; else if (c[0]) y = e; else if (c[1:0] == 1) y = 3; end always @(posedge clk) begin q <= y; p <= 0; end endmodule

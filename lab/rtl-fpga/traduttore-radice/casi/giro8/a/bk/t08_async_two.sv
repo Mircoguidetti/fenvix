@@ -1,0 +1,1 @@
+module t08_async_two(input clk, input clkb, input rst, input [3:0] a, output reg [3:0] q, r); always @(posedge clk or posedge rst) if (rst) q <= 4'd9; else q <= a; always @(posedge clkb or posedge rst) if (rst) r <= 4'd6; else r <= r ^ q; endmodule

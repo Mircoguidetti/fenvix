@@ -1,0 +1,2 @@
+module b_crc(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); function automatic [7:0] crc(input [7:0] x, input [7:0] y); reg [7:0] r; begin r = x ^ y; r = r[7] ? (r << 1) ^ 8'h07 : r << 1; r = r[7] ? {r[6:0],1'b0} ^ 8'h07 : {r[6:0],1'b0}; crc = r; end endfunction
+reg [7:0] k; always @(posedge clk or posedge rst) if (rst) k <= 8'hff; else if (a) k <= crc(k, d); always @(posedge clk) begin q <= k; p <= crc(crc(d, e), k); end endmodule

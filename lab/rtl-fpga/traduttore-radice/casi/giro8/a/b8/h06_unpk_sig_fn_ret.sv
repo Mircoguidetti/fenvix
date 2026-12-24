@@ -1,0 +1,1 @@
+module h06_unpk_sig_fn_ret(input clk, input signed [3:0] a, output reg [7:0] q, output reg [7:0] r); function signed [3:0] f(input signed [3:0] x); f = -x; endfunction always @(posedge clk) begin q <= f(a); r <= f(a) + 8'd0 - (f(a) >>> 1); end endmodule

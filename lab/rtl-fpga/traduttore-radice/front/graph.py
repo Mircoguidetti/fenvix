@@ -1,12 +1,14 @@
 """Values of the circuit as a graph without repetitions: the same operation on the same arguments is one node.
 A node is (operation, width, arguments, numbers). The operations are those of FNX-IR (fase1/fnxir/ops.py, the only place where their meaning is
-written), plus the leaves that netlist.py replaces: "in", "state", "ref" (bits of a variable not resolved yet), "aref" (an element of an array)."""
+written), plus the leaves that moment.py and netlist.py replace: "ref" (bits of a variable
+not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), those of Moment, and "junk" (Runner.junk)."""
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fase1", "fnxir"))
 from ops import OPS  # noqa: E402
 
+TRIED = 10   # bits of the leaves, at most, when all their values are tried
 COMMUTATIVE = {"and", "or", "xor", "add", "mul", "eq", "ne"}
 
 
@@ -15,7 +17,7 @@ def ones(w): return (1 << w) - 1
 
 class Graph:
     def __init__(self):
-        self.index, self.nodes = {}, []
+        self.index, self.nodes, self.nevers, self.unknown = {}, [], {}, 0
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -91,7 +93,7 @@ class Graph:
         if w == wa: return a
         if op == "const": return self.const(numbers[0] >> low, w)
         if op == "extract": return self.extract(args[0], numbers[0] + low, w)
-        if op == "ref": return self.make("ref", w, (), (numbers[0], numbers[1] + low))
+        if op in ("ref", "keep"): return self.make(op, w, (), (numbers[0], numbers[1] + low))
         if op == "concat":
             out, high = [], wa
             for x in args:
@@ -131,7 +133,7 @@ class Graph:
                     (op, w, a, n), (op2, w2, a2, n2) = self.nodes[out[-1]], self.nodes[x]
                     if op == op2 == "const": out[-1] = self.const(n[0] << w2 | n2[0], w + w2); continue
                     if op == op2 == "extract" and a == a2 and n[0] == n2[0] + w2: out[-1] = self.extract(a[0], n2[0], w + w2); continue
-                    if op == op2 == "ref" and n[0] == n2[0] and n[1] == n2[1] + w2: out[-1] = self.make("ref", w + w2, (), n2); continue
+                    if op == op2 and op in ("ref", "keep") and n[0] == n2[0] and n[1] == n2[1] + w2: out[-1] = self.make(op, w + w2, (), n2); continue
                 out.append(x)
         return out[0] if len(out) == 1 else self.make("concat", sum(map(self.width, out)), out)
 
@@ -151,6 +153,58 @@ class Graph:
         return a if w == 1 else self.op("ne", 1, [a, self.const(0, w)])
 
     def both(self, a, b): return self.op("and", 1, [a, b])
+
+    def compute(self, node, memo, leaf):
+        """value of a node; leaf(node) gives the leaves and the elements of arrays"""
+        stack = [node]
+        while stack:
+            i = stack[-1]
+            if i in memo: stack.pop(); continue
+            op, w, args, numbers = self.nodes[i]
+            if op == "const": memo[i] = numbers[0]
+            elif not args or op in ("aref", "memr"): memo[i] = leaf(i) & ones(w)
+            else:
+                missing = [a for a in args if a not in memo]
+                if missing: stack += missing; continue
+                memo[i] = OPS[op][2](w, [self.width(a) for a in args], [memo[a] for a in args], list(numbers))
+            stack.pop()
+        return memo[node]
+
+    def support(self, node, memo=None):
+        """leaves that a node depends on, elements of memories included"""
+        out, seen, stack = set(), set() if memo is None else memo, [node]
+        while stack:
+            i = stack.pop()
+            if i in seen: continue
+            seen.add(i); op, _, args, _ = self.nodes[i]
+            if op != "const" and (not args or op in ("aref", "memr")): out.add(i)
+            stack += args
+        return out
+
+    def replace(self, node, memo):
+        """the node with other nodes in place of some of its parts; memo: {part: other}, and it may be used again for more nodes"""
+        stack = [node]
+        while stack:
+            i = stack[-1]
+            if i in memo: stack.pop(); continue
+            op, w, args, numbers = self.nodes[i]
+            missing = [a for a in args if a not in memo]
+            if missing: stack += missing; continue
+            new = [memo[a] for a in args]
+            memo[i] = i if new == list(args) else (self.make if op in ("memr", "aref") else self.op)(op, w, new, numbers)
+            stack.pop()
+        return memo[node]
+
+    def never(self, node):
+        """True if a 1 bit node is surely 0: all the values of its leaves are tried, when they are few"""
+        if self.value(node) is not None: return self.value(node) == 0
+        if node not in self.nevers:
+            leaves = sorted(self.support(node)); widths = [self.width(i) for i in leaves]; bits = sum(widths); self.nevers[node] = bits <= TRIED and not any(self.nodes[i][0] in ("memr", "aref") for i in leaves)
+            for n in range(1 << bits) if self.nevers[node] else ():
+                given = {}
+                for i, w in zip(leaves, widths): given[i] = n & ones(w); n >>= w
+                if self.compute(node, given, None): self.nevers[node] = False; break
+        return self.nevers[node]
 
     def either(self, a, b): return self.op("or", 1, [a, b])
 

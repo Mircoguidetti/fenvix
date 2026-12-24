@@ -1,0 +1,1 @@
+module i24_cond_sign(input clk, input signed [3:0] a, input [3:0] b, input signed [5:0] c, input s, output reg [7:0] q, r, t); always @(posedge clk) begin q <= s ? a : b; r <= s ? a : c; t <= (s ? a : c) + (s ? b : 1); end endmodule

@@ -1,0 +1,1 @@
+module i19_rst_init_differs(input clk, input rst_n, input [3:0] a, output reg [3:0] q); initial q = 4'd12; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 4'd3; else if (a[0]) q <= a; endmodule

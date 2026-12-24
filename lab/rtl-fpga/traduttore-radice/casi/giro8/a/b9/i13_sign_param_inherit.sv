@@ -1,0 +1,1 @@
+module i13_sign_param_inherit(input clk, input signed [3:0] a, output reg [15:0] q, r); localparam A = 4'shF, B = A + 4'd1, C = A - 1; always @(posedge clk) begin q <= a + A; r <= a * C + B; end endmodule

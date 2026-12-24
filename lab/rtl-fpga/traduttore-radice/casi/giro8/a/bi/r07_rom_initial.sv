@@ -1,0 +1,1 @@
+module r07_rom_initial(input clk, input [1:0] i, output reg [7:0] q); reg [7:0] m [0:3]; initial begin m[0] = 8'h1; m[1] = 8'h22; m[2] = 8'h33; m[3] = 8'h44; end always @(posedge clk) q <= m[i]; endmodule

@@ -1,0 +1,1 @@
+module t_mem_deep(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [3:0] m [0:1023]; reg [9:0] ra; always @(posedge clk) begin if (a) m[g[9:0]] <= c; ra <= g[9:0]; q <= m[ra]; end always @(posedge clk) p <= d; endmodule

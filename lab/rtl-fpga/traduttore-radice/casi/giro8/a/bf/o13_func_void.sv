@@ -1,0 +1,1 @@
+module o13_func_void(input clk, input [7:0] a, output logic [7:0] q); logic [7:0] t; always_comb begin t = a; if (a[0]) begin logic [7:0] u; u = t + 1; t = u ^ 3; end end always_ff @(posedge clk) q <= t; endmodule

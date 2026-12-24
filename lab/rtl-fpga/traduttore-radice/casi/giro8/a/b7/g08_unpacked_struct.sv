@@ -1,0 +1,1 @@
+module g08_unpacked_struct(input clk, input [7:0] a, output reg [7:0] q); typedef struct { logic [3:0] h; logic signed [3:0] l; } s_t; s_t s; always @(posedge clk) begin s.h <= a[7:4]; s.l <= a[3:0]; q <= s.h + s.l; end endmodule

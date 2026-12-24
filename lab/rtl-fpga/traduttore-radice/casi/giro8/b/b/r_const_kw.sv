@@ -1,0 +1,1 @@
+module r_const_kw(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); const logic [3:0] K = 4'd5; const int J = -3; always @(posedge clk) begin q <= K; p <= J >>> 1; end endmodule

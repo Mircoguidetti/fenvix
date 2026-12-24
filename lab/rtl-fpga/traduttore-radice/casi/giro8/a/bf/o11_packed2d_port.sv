@@ -1,0 +1,1 @@
+module o11_packed2d_port(input clk, input [3:0][7:0] a, input [1:0] i, output logic [7:0] q, output logic [3:0][7:0] r); always_ff @(posedge clk) begin q <= a[i]; r <= {a[0], a[1], a[2], a[3]}; end endmodule

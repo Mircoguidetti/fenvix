@@ -1,0 +1,1 @@
+module b_forloop2(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); integer j; reg [3:0] n; always @* begin n = 0; for (j = 0; j < 8; j = j + 1) n = n + d[j]; end always @(posedge clk) begin q <= n; p <= n; end endmodule

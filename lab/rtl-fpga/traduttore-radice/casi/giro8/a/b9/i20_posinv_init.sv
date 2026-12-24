@@ -1,0 +1,1 @@
+module i20_posinv_init(input clk, input rst_n, input [3:0] a, output reg [3:0] q); wire r = ~rst_n; initial q = 4'd12; always @(posedge clk or posedge r) if (r) q <= 4'd3; else if (a[0]) q <= a; endmodule

@@ -1,0 +1,2 @@
+module b_rr(input clk, input rst, input rst_n, input a, input b, input [3:0] c, input [7:0] d, input signed [7:0] e, input [1:0] i, input [15:0] g, output reg [31:0] q, output reg [31:0] p); reg [1:0] last; wire [3:0] m = ~((4'd1 << last) | ((4'd1 << last) - 1)); wire [3:0] hi = c & m; wire [3:0] gr = |hi ? hi & -hi : c & -c;
+always @(posedge clk or posedge rst) if (rst) last <= 3; else if (|gr) last <= {gr[3]|gr[2], gr[3]|gr[1]}; always @(posedge clk) begin q <= gr; p <= last; end endmodule

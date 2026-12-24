@@ -1,0 +1,1 @@
+module n02_gen_lp_signed(input clk, input [7:0] a, output reg [31:0] q); wire [7:0] w [0:3]; genvar i; generate for (i = 0; i < 4; i = i + 1) begin : g localparam signed [3:0] K = i * 3 - 5; reg [7:0] r; always @(posedge clk) r <= a + K; end endgenerate always @(posedge clk) q <= {g[0].r, g[1].r, g[2].r, g[3].r}; endmodule

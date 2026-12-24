@@ -1,0 +1,1 @@
+module g16_nested_gen_shadow(input clk, input [7:0] x, output reg [7:0] q); wire [7:0] y; genvar i, j; generate for (i = 0; i < 2; i = i + 1) begin : a wire [3:0] t; for (j = 0; j < 4; j = j + 1) begin : b wire t; assign t = x[i * 4 + j] ^ i[0]; end assign t = {b[0].t, b[1].t, b[2].t, b[3].t}; end endgenerate assign y = {a[0].t, a[1].t}; always @(posedge clk) q <= y; endmodule

@@ -1,0 +1,1 @@
+module p02_pk2d_reg_rst(input clk, input rst, input [7:0] a, input [1:0] i, output logic [7:0] q); logic [3:0][7:0] r; always_ff @(posedge clk) if (rst) r <= '0; else r[i] <= a; assign q = r[a[1:0]]; endmodule

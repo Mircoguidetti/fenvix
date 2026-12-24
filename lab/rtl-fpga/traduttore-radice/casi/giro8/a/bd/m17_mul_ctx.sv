@@ -1,0 +1,1 @@
+module m17_mul_ctx(input clk, input [7:0] a, b, input signed [7:0] c, d, output reg [15:0] q, r, output reg [7:0] s, output reg signed [15:0] t); always @(posedge clk) begin q <= a * b; r <= c * d; s <= (a * b) >> 8; t <= c * $signed({1'b0, a}); end endmodule

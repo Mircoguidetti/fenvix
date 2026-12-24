@@ -1,0 +1,1 @@
+module t01_sync2(input clk, input clkb, input [3:0] a, output reg [3:0] q); reg [3:0] x, s1, s2; always @(posedge clk) x <= a; always @(posedge clkb) begin s1 <= x; s2 <= s1; end always @(posedge clk) q <= s2; endmodule

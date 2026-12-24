@@ -1,0 +1,1 @@
+module g25_ff_cond_mem_rst(input clk, input rst, input [1:0] wa, input [1:0] ra, input [3:0] d, input we, output [3:0] q); reg [3:0] m [0:3]; always @(posedge clk) if (rst) begin m[0] <= 1; m[1] <= 2; m[2] <= 3; m[3] <= 4; end else if (we) m[wa] <= d; assign q = m[ra]; endmodule
