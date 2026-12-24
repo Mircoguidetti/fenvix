@@ -5,3 +5,9 @@ ifdef_on_indirect_call|ifdef_on_call|ic|ic.v|tb_ic.sv|||same
 ifdef_on_indirect_call_defined|ifdef_on_call|ic|ic.v|tb_ic.sv|-DFAST_ON||stop FNX_GUSCIO_FERMO_la_macro_FAST_ON_e_definita
 macro_defined_with_itself|ifdef_on_call|moi|moi.v|tb_moi.sv|||same
 macro_defined_with_itself_defined|ifdef_on_call|moi|moi.v|tb_moi.sv|-DMOI_A=3||same
+ifdef_on_macro_parameter|ifdef_on_call|mr|mr.v|tb_mr.sv|||same
+ifdef_on_macro_parameter_defined|ifdef_on_call|mr|mr.v|tb_mr.sv|-DVELOCE||stop FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita
+ifdef_on_pasted_name|ifdef_on_call|mp|mp.v|tb_mp.sv|||same
+ifdef_on_pasted_name_defined|ifdef_on_call|mp|mp.v|tb_mp.sv|-DUSA_VELOCE||stop FNX_GUSCIO_FERMO_la_macro_USA_VELOCE_e_definita
+include_not_found|ifdef_on_call|mi|mi.v|tb_mi.sv|||same
+include_not_found_defined|ifdef_on_call|mi|mi.v|tb_mi.sv|-DVELOCE||stop FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita

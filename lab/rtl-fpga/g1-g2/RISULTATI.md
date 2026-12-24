@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (157 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 44"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
+  confronta il testo delle sue macro (163 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 44"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -357,8 +357,8 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   `q 41`; ora `chip/undefineall.v` ferma il guscio), e un `` `undefineall `` del chip si ripete dopo il guscio
   (`chip/undefineall_coda.v` con `banco/prima_undefineall.sv`: "5 cicli, q 44" con tutti e due). Un `ifdef` sul
   parametro di una macro (`define OPZ(nome, si, no) `ifdef nome ...`) prova un nome che sceglie chi la usa: forma non
-  provata, `genera.py` si ferma (`chip/macro_parametro.v`; revisore esterno del giro 24, MEDIO, prima controllava
-  "nome" e dava chip `q 42`, guscio `q 41`); lo stesso per un nome incollato (`ifdef USA_``n`, `chip/macro_incollata.v`;
+  provata, `genera.py` si ferma (`chip/macro_parametro.v`, ora `cases/round44/ifdef_on_call/mr.v`: si confronta; revisore esterno del giro 24, MEDIO, prima controllava
+  "nome" e dava chip `q 42`, guscio `q 41`); lo stesso per un nome incollato (`ifdef USA_``n`, `chip/macro_incollata.v`, ora `mp.v`;
   revisori del giro 25, MEDIO) e per ogni `ifdef` il cui nome non si legge da qui. Una guardia che il chip prova anche
   fuori dal suo header (`ifdef GU_CFG_VH` nel chip) non è solo una guardia e si controlla (revisore esterno del giro
   25, MEDIO: con un file prima che include lo stesso header chip `q 42`, guscio `q 41`; ora `chip/guardia_provata/`
@@ -598,7 +598,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   prende), o se Verilator legge un file che qui non si è letto, dal giro 25 `genera.py` si ferma ("macro del chip:
   `include ... non trovato ... forma non provata"): nei giri 20-24 in quel caso si controllavano tutte le macro provate,
   ma senza i controlli sui parametri delle macro e sulle guardie, e due revisori del giro 25 (MEDIO) hanno mostrato chip
-  `q 42`, guscio `q 41` (`chip/include_mancante.v`). Fra due header con lo stesso nome si prende il primo nell'ordine di
+  `q 42`, guscio `q 41` (`chip/include_mancante.v`, ora `cases/round44/ifdef_on_call/mi.v`: si confronta). Fra due header con lo stesso nome si prende il primo nell'ordine di
   Verilator, come Verilator (nel giro 21 si fermava il controllo: revisore gstack del giro 21, BASSO). `chip/macro_serie.v`
   con `+define+PASSO=8'h05` e `chip/macro_dentro.v` con `+define+FPGA +define+USA_DSP`: il chip cambia ("q 45",
   "q 42") e il guscio non si costruisce, con il nome della macro; senza define le righe del chip ("q 41"). Fino al giro
@@ -1079,9 +1079,10 @@ Un revisore nuovo sulle correzioni del giro 42: **pulito** (0 CRITICO, 0 ALTO), 
 Un revisore nuovo sulla fermata del giro 43: **pulito** (0 CRITICO, 0 ALTO), 2 MEDIO e 1 BASSO (`.../88-...`). La fermata non vedeva un `fork` (che con `timing_off` diventa `begin`) né un ritardo dopo un nome come `\w"`:
 corretti (`timing_off_fork`, `timing_off_fork_in_class`, `timing_off_escaped_name`). **Limite** (il BASSO): con `timing_off` nel chip ogni `#` di un package conta come ritardo, anche quello di `class C #(...)`: `genera.py` si ferma.
 
-**Prove intere su GitHub Actions (commit `cf0acf4f`, giro 40):** `nomi`, `largo`, `largo-piu`, `segno`, `x`, `nomi-rotto`, `pico` e `lettore` passano. `vecchio` e `casi` fallivano per 4 attese vecchie, non per valori diversi:
-tre chip per cui `genera.py` doveva fermarsi (un `` `ifdef `` su una chiamata di macro, una macro definita con sé stessa) ora si confrontano e danno le stesse righe, anche con la macro definita dal banco o con la fermata col suo nome
-(`cases/round44/`); e `empty_macro_in_operator` ha un `full_case` in una funzione di package, che dal giro 40 è nel resoconto (ora la prova usa `--accetta-rapporto`).
+**Prove intere.** Su GitHub Actions (commit `cf0acf4f`, giro 40) `nomi`, `largo`, `largo-piu`, `segno`, `x`, `nomi-rotto`, `pico` e `lettore` passano. `vecchio` e `casi` fallivano per 7 attese vecchie, non per valori diversi:
+6 chip per cui `genera.py` doveva fermarsi (un `` `ifdef `` su una chiamata di macro, su un parametro di macro o su un nome incollato, una macro definita con sé stessa, un header che non si trova in un ramo non preso) ora si
+confrontano e danno le stesse righe; con la macro definita dal banco le righe sono uguali o il guscio si ferma col suo nome (`cases/round44/`, 12 casi). E `empty_macro_in_operator` ha un `full_case` in una funzione di package, che
+dal giro 40 è nel resoconto (ora la prova usa `--accetta-rapporto`). Tre di queste attese fallivano senza dirlo: ora `prova_vecchio.sh` stampa la riga di ogni attesa che non torna.
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 

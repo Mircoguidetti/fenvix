@@ -1,5 +1,5 @@
 #!/bin/bash
-# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 42 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
+# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 45 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
 # chip and the wrapper are built with the same bench, the same Verilator options and the same file before them, in the
 # folder of the case, with relative file names. The wrapper must print the lines of the chip and end with the same code,
 # or not build and say the name in the table, or genera.py must stop with the text after `genera`; the chip must always
@@ -22,6 +22,9 @@ table() {  # the rows of all the tables, the folder with its round
 unused=$(comm -23 <(cd "$CASES" && ls -d */*/ | sed 's|/$||' | sort) <(table | cut -d'|' -f2 | sort -u))
 [ -z "$unused" ] || { echo "folders that no table names: $unused"; exit 1; }
 [ -z "$(table | cut -d'|' -f1 | sort | uniq -d)" ] || { echo "two cases with the same name"; exit 1; }
+# a wrapper's folder has the name of its case folder and top module: two chips would share it
+twice=$(table | awk -F'|' '{ n = split($3, t, " "); split($4, c, " "); for (i = 1; i <= n; i++) print $2, t[i], c[i] }' | sort -u | cut -d' ' -f1,2 | uniq -d)
+[ -z "$twice" ] || { echo "two chips with the same folder and top module: $twice"; exit 1; }
 generate() {  # generate FOLDER TOP CHIP: once for all the cases of a chip
   local d=$WORK/gen-${1//\//-}-$2 more=(); [ -f "$CASES/$1/genera.args" ] && read -ra more < "$CASES/$1/genera.args"
   # shellcheck disable=SC2086

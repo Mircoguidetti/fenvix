@@ -73,8 +73,7 @@
 #    +define+PASSO=8'h05: il chip cambia e il guscio non si deve costruire. Giri 24-25: chip/eredita/ e
 #    chip/guardia_provata/ con e senza il loro file prima, chip/undefineall.v senza e con +define+VELOCE,
 #    chip/undefineall_coda.v, chip/undefineall_ramo.v, chip/undefineall_macro.v e chip/resetall_spinta.v con il loro file
-#    prima, chip/verilator_timing.v da solo: le righe del chip o il guscio fermato; chip/macro_parametro.v, chip/macro_incollata.v e chip/include_mancante.v: genera.py si
-#    deve fermare.
+#    prima, chip/verilator_timing.v da solo: le righe del chip o il guscio fermato.
 #    Round 26 (bench macros measured with the Verilator preprocessor): chip/macro_name_next_line.v,
 #    chip/macro_name_from_macro.v, chip/comment_backslash_param.v and chip/directive_in_string.v with +define+ of the
 #    macro they test, chip/guard_untaken/ with the header read before: the chip changes and the wrapper must not build;
@@ -181,6 +180,7 @@ gen_ok() {  # gen_ok NAME TOP FILES...: genera.py must succeed
 g++ -std=c++17 -O2 -shared -fPIC -DSORGENTE_SHA="\"$(sha256sum "$MOTORE" | cut -d' ' -f1)\"" "$MOTORE" -o "$LAV/libmotore.so"
 VL="verilator -Wno-fatal -Wno-lint -Wno-style --binary -j $J --x-initial 0 --x-assign 0 --top-module tb"
 esito=0
+bad() { echo "prova_vecchio.sh line $1: not as expected"; esito=1; }
 gen_two() {  # the wrapper of a chip, then the one without the source from the same FNX-IR
   gen_job "$1" - --top "$1" --verilog "$QUI/chip/$1.v" -o "$LAV/gen-$1"
   gen_job "$1-intervalli" - --top "$1" --fnx "$LAV/gen-$1/$1.fnx" --nessun-segno -o "$LAV/gen-$1-intervalli"
@@ -428,9 +428,6 @@ done
 wait_pool
 # chiamati dalla cartella del chip: l'include si cerca prima lì, come fa Verilator
 CL="$QUI/chip/cartella_lavoro"
-pool gen_job "macro_parametro" rc_ma --top ma --verilog "$QUI/chip/macro_parametro.v" -o "$LAV/gen-macro_parametro"
-pool gen_job "include_mancante" rc_im --top ma --verilog "$QUI/chip/include_mancante.v" -o "$LAV/gen-include_mancante"
-pool gen_job "macro_incollata" rc_mi --top ma --verilog "$QUI/chip/macro_incollata.v" -o "$LAV/gen-macro_incollata"
 (cd "$CL" && "$PY" -I "$QUI/genera.py" --top ord2 --verilog rtl/top.v -o "$LAV/gen-cartella_lavoro") \
   > "$LAV/genera-cartella_lavoro.log" 2>&1 || { cat "$LAV/genera-cartella_lavoro.log"; exit 1; }
 coppia ordine oc "" "$OR" tb_ordine
@@ -688,9 +685,6 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9_]*: .*' "$LAV/corsa-$n-gus.log") $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z0-9_]*' "$LAV/costruisci-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
-  echo "include_mancante: genera.py uscita $rc_im, $(grep -m1 -o 'non trovato[^;]*' "$LAV/genera-include_mancante.log")"
-  echo "macro_incollata: genera.py uscita $rc_mi, $(grep -m1 -o 'un .ifdef con un nome incollato[^:]*' "$LAV/genera-macro_incollata.log")"
-  echo "macro_parametro: genera.py uscita $rc_ma, $(grep -m1 -o 'un .ifdef sul parametro [^:]*' "$LAV/genera-macro_parametro.log")"
   echo "serie_header con +define+PASSO=8'h05: chip uscita $rc_serie_header_def_rtl, $(grep -m1 -o 'tb_vs: .*' "$LAV/corsa-serie_header_def-rtl.log"); guscio costruito uscita $rc_serie_header_def_gus, $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z_]*' "$LAV/costruisci-serie_header_def-gus.log")"
   echo "caso_pieno: $(grep -o 'full_case`/`parallel_case[^)]*' "$LAV/gen-caso_pieno/guscio_cp.txt")"
   echo "scala: rtl uscita $rc_sc_rtl, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-rtl.log"); gus uscita $rc_sc_gus, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-gus.log")"
@@ -702,78 +696,78 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "scrivi-rtl: uscita $rc_scrivi_rtl, $(grep -c 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log") righe, ultima: $(grep 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log" | tail -1)"
   echo "scrivi-gus: uscita $rc_scrivi_gus, $(grep -m1 -o 'guscio vecchio: .*' "$LAV/corsa-scrivi-gus.log" | cut -c1-90)"
 } | tee "$LAV/prova_vecchio.txt"
-[ "$(wc -l < "$LAV/traccia-vecchio-rtl.txt")" -gt "$CICLI" ] || esito=1
-[ "$(wc -l < "$LAV/traccia-tipi-rtl.txt")" -eq "$CICLI" ] || esito=1
-head -1 "$LAV/traccia-vecchio-rtl.txt" | grep -qx 't0 5a 81' || esito=1
-sed -n 2p "$LAV/traccia-vecchio-rtl.txt" | grep -q '^t1 5a 81 3c fd ' || esito=1
-cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-gus.txt" || esito=1
-cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-intervalli.txt" && esito=1
-[ "$rc_senza_inizio" -ne 0 ] && grep -q "al tempo 0 l'uscita" "$LAV/corsa-vecchio-senza-inizio.log" || esito=1
-[ "$rc_s0_rtl" -eq 0 ] && grep -q 'tb_scrivi: ciclo 1 q 41' "$LAV/corsa-scrivi0-rtl.log" || esito=1
-[ "$rc_s0_gus" -ne 0 ] && grep -q "e' stata scritta da fuori\|al tempo 0 l'uscita q" "$LAV/corsa-scrivi0-gus.log" || esito=1
-grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-bl/guscio_bl.txt" || esito=1
-cmp -s "$LAV/traccia-bl-rtl.txt" "$LAV/traccia-bl-gus.txt" || esito=1
-cmp -s "$LAV/traccia-bl-rtl.txt" "$LAV/traccia-bl-intervalli.txt" && esito=1
-cmp -s "$LAV/traccia-tipi-rtl.txt" "$LAV/traccia-tipi-gus.txt" || esito=1
-[ "$rc_q1" -eq 99 ] && grep -q 'dut.q1' "$LAV/costruisci-tipi-intervalli-q1.log" || esito=1
-cmp -s "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" && esito=1
-cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-gus.txt" || esito=1
-cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-intervalli.txt" && esito=1
-[ "$(wc -l < "$LAV/traccia-pos-rtl.txt")" -eq "$CICLI" ] || esito=1
-[ "$rc_k_rtl" -eq 0 ] && grep -q '^3 .. 01 ' "$LAV/traccia-scrivik-rtl.txt" || esito=1
-[ "$rc_k_gus" -ne 0 ] && grep -q "l'uscita costante k e' stata scritta da fuori" "$LAV/corsa-scrivik-gus.log" || esito=1
-[ "$rc_ar" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar.log" || esito=1
-[ "$rc_arx" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar_xref.log" || esito=1
-[ "$rc_mf" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-mem_fuori.log" && grep -q "(H6)" "$LAV/genera-mem_fuori.log" || esito=1
-[ "$rc_mfs" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: .*memoria mem" "$LAV/genera-mem_fuori-solo-accetta.log" || esito=1
+[ "$(wc -l < "$LAV/traccia-vecchio-rtl.txt")" -gt "$CICLI" ] || bad $LINENO
+[ "$(wc -l < "$LAV/traccia-tipi-rtl.txt")" -eq "$CICLI" ] || bad $LINENO
+head -1 "$LAV/traccia-vecchio-rtl.txt" | grep -qx 't0 5a 81' || bad $LINENO
+sed -n 2p "$LAV/traccia-vecchio-rtl.txt" | grep -q '^t1 5a 81 3c fd ' || bad $LINENO
+cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-gus.txt" || bad $LINENO
+cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-intervalli.txt" && bad $LINENO
+[ "$rc_senza_inizio" -ne 0 ] && grep -q "al tempo 0 l'uscita" "$LAV/corsa-vecchio-senza-inizio.log" || bad $LINENO
+[ "$rc_s0_rtl" -eq 0 ] && grep -q 'tb_scrivi: ciclo 1 q 41' "$LAV/corsa-scrivi0-rtl.log" || bad $LINENO
+[ "$rc_s0_gus" -ne 0 ] && grep -q "e' stata scritta da fuori\|al tempo 0 l'uscita q" "$LAV/corsa-scrivi0-gus.log" || bad $LINENO
+grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-bl/guscio_bl.txt" || bad $LINENO
+cmp -s "$LAV/traccia-bl-rtl.txt" "$LAV/traccia-bl-gus.txt" || bad $LINENO
+cmp -s "$LAV/traccia-bl-rtl.txt" "$LAV/traccia-bl-intervalli.txt" && bad $LINENO
+cmp -s "$LAV/traccia-tipi-rtl.txt" "$LAV/traccia-tipi-gus.txt" || bad $LINENO
+[ "$rc_q1" -eq 99 ] && grep -q 'dut.q1' "$LAV/costruisci-tipi-intervalli-q1.log" || bad $LINENO
+cmp -s "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" && bad $LINENO
+cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-gus.txt" || bad $LINENO
+cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-intervalli.txt" && bad $LINENO
+[ "$(wc -l < "$LAV/traccia-pos-rtl.txt")" -eq "$CICLI" ] || bad $LINENO
+[ "$rc_k_rtl" -eq 0 ] && grep -q '^3 .. 01 ' "$LAV/traccia-scrivik-rtl.txt" || bad $LINENO
+[ "$rc_k_gus" -ne 0 ] && grep -q "l'uscita costante k e' stata scritta da fuori" "$LAV/corsa-scrivik-gus.log" || bad $LINENO
+[ "$rc_ar" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar.log" || bad $LINENO
+[ "$rc_arx" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar_xref.log" || bad $LINENO
+[ "$rc_mf" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-mem_fuori.log" && grep -q "(H6)" "$LAV/genera-mem_fuori.log" || bad $LINENO
+[ "$rc_mfs" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: .*memoria mem" "$LAV/genera-mem_fuori-solo-accetta.log" || bad $LINENO
 [ "$rc_mfa" -eq 0 ] && grep -q "NON FATTO, --senza-confronto" "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" && grep -q "ATTENZIONE, accettato con --accetta-rapporto: avviso del convertitore" "$LAV/gen-mem_fuori-accetta/guscio_mw.sv" \
-  && grep -q "ACCETTATO con --accetta-rapporto" "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" || esito=1
-[ "$rc_sva" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-sva.log" && grep -q "verif.clocked_assert" "$LAV/genera-sva.log" || esito=1
-[ "$rc_bf" -ne 0 ] && [ "$(grep -c 'indice che può uscire' "$LAV/genera-bit_fuori.log")" -eq 2 ] || esito=1
-[ "$rc_un" -ne 0 ] && grep -q "case unique" "$LAV/genera-unico.log" || esito=1
-grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
-[ "$rc_tg" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi" "$LAV/genera-tagliato.log" || esito=1
-[ "$rc_cp" -eq 0 ] && grep -q "che il simulatore ignora: 2 tolti" "$LAV/gen-caso_pieno/guscio_cp.txt" || esito=1
-[ "$rc_prima_registro_fisso" -eq 0 ] && grep -q 'tb_rb: dopo la scrittura di 04 q 00' "$LAV/corsa-registro_fisso-rtl.log" || esito=1
-[ "$rc_prima_unita" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita-gus.log" || esito=1
-[ "$rc_prima_spinta" -eq 0 ] && grep -q 'tb_ud: d 41 q 41' "$LAV/corsa-spinta-rtl.log" || esito=1
+  && grep -q "ACCETTATO con --accetta-rapporto" "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" || bad $LINENO
+[ "$rc_sva" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-sva.log" && grep -q "verif.clocked_assert" "$LAV/genera-sva.log" || bad $LINENO
+[ "$rc_bf" -ne 0 ] && [ "$(grep -c 'indice che può uscire' "$LAV/genera-bit_fuori.log")" -eq 2 ] || bad $LINENO
+[ "$rc_un" -ne 0 ] && grep -q "case unique" "$LAV/genera-unico.log" || bad $LINENO
+grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || bad $LINENO
+[ "$rc_tg" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi" "$LAV/genera-tagliato.log" || bad $LINENO
+[ "$rc_cp" -eq 0 ] && grep -q "che il simulatore ignora: 2 tolti" "$LAV/gen-caso_pieno/guscio_cp.txt" || bad $LINENO
+[ "$rc_prima_registro_fisso" -eq 0 ] && grep -q 'tb_rb: dopo la scrittura di 04 q 00' "$LAV/corsa-registro_fisso-rtl.log" || bad $LINENO
+[ "$rc_prima_unita" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita-gus.log" || bad $LINENO
+[ "$rc_prima_spinta" -eq 0 ] && grep -q 'tb_ud: d 41 q 41' "$LAV/corsa-spinta-rtl.log" || bad $LINENO
 [ "$rc_prima_stella_spazio" -eq 0 ] && grep -q 'tb_rc: q 5a p 3c' "$LAV/corsa-stella_spazio-rtl.log" \
-  && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-stella_spazio/guscio_rc.txt" || esito=1
-[ "$rc_prima_unita_dentro" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita_dentro-gus.log" || esito=1
+  && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-stella_spazio/guscio_rc.txt" || bad $LINENO
+[ "$rc_prima_unita_dentro" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita_dentro-gus.log" || bad $LINENO
 [ "$rc_prima_attributo_tre" -eq 0 ] && grep -q 'tb_rb: dopo la scrittura di 04 q 00' "$LAV/corsa-attributo_tre-gus.log" \
-  && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-attributo_tre/guscio_rb.txt" || esito=1
-[ "$rc_ut" -eq 0 ] || esito=1
-[ "$rc_prima_macro_banco" -eq 0 ] && grep -q 'tb_mb: 5 cicli, q 51' "$LAV/corsa-macro_banco-gus.log" || esito=1
+  && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-attributo_tre/guscio_rb.txt" || bad $LINENO
+[ "$rc_ut" -eq 0 ] || bad $LINENO
+[ "$rc_prima_macro_banco" -eq 0 ] && grep -q 'tb_mb: 5 cicli, q 51' "$LAV/corsa-macro_banco-gus.log" || bad $LINENO
 [ "$rc_prima_macro_verilator" -eq 0 ] && grep -q 'tb_mv: q 41' "$LAV/corsa-macro_verilator-gus.log" \
-  && grep -q 'il banco le cambia: VERILATOR' "$LAV/gen-macro_verilator/guscio_mv.txt" || esito=1
+  && grep -q 'il banco le cambia: VERILATOR' "$LAV/gen-macro_verilator/guscio_mv.txt" || bad $LINENO
 [ "$rc_mh_rtl" -eq 0 ] && [ "$rc_mh_gus" -eq 0 ] && grep -q 'tb_mh: 5 cicli, q 51' "$LAV/corsa-macro_header-rtl.log" \
-  && grep -q 'tb_mh: 5 cicli, q 51' "$LAV/corsa-macro_header-gus.log" || esito=1
-[ "$rc_prima_macro_serie" -eq 0 ] && grep -q 'tb_ms: q 41' "$LAV/corsa-macro_serie-gus.log" || esito=1
-[ "$rc_prima_macro_dentro" -eq 0 ] && grep -q 'tb_md: q 41' "$LAV/corsa-macro_dentro-gus.log" || esito=1
+  && grep -q 'tb_mh: 5 cicli, q 51' "$LAV/corsa-macro_header-gus.log" || bad $LINENO
+[ "$rc_prima_macro_serie" -eq 0 ] && grep -q 'tb_ms: q 41' "$LAV/corsa-macro_serie-gus.log" || bad $LINENO
+[ "$rc_prima_macro_dentro" -eq 0 ] && grep -q 'tb_md: q 41' "$LAV/corsa-macro_dentro-gus.log" || bad $LINENO
 [ "$rc_cd_macro_serie_rtl" -eq 0 ] && grep -q 'tb_ms: q 45' "$LAV/corsa-macro_serie-rtl-def.log" && [ "$rc_cd_macro_serie_gus" -ne 0 ] \
-  && grep -q 'FNX_GUSCIO_FERMO_macro_PASSO_not_the_one_of_the_chip' "$LAV/costruisci-macro_serie-gus-def.log" || esito=1
+  && grep -q 'FNX_GUSCIO_FERMO_macro_PASSO_not_the_one_of_the_chip' "$LAV/costruisci-macro_serie-gus-def.log" || bad $LINENO
 [ "$rc_cd_macro_dentro_rtl" -eq 0 ] && grep -q 'tb_md: q 42' "$LAV/corsa-macro_dentro-rtl-def.log" && [ "$rc_cd_macro_dentro_gus" -ne 0 ] \
-  && grep -q 'FNX_GUSCIO_FERMO_la_macro_FPGA_e_definita' "$LAV/costruisci-macro_dentro-gus-def.log" || esito=1
-[ "$rc_prima_macro_corpo" -eq 0 ] && grep -q 'tb_mc: q 41' "$LAV/corsa-macro_corpo-gus.log" || esito=1
+  && grep -q 'FNX_GUSCIO_FERMO_la_macro_FPGA_e_definita' "$LAV/costruisci-macro_dentro-gus-def.log" || bad $LINENO
+[ "$rc_prima_macro_corpo" -eq 0 ] && grep -q 'tb_mc: q 41' "$LAV/corsa-macro_corpo-gus.log" || bad $LINENO
 [ "$rc_cd_macro_corpo_rtl" -eq 0 ] && grep -q 'tb_mc: q 42' "$LAV/corsa-macro_corpo-rtl-def.log" && [ "$rc_cd_macro_corpo_gus" -ne 0 ] \
-  && grep -q 'FNX_GUSCIO_FERMO_la_macro_GRANDE_e_definita' "$LAV/costruisci-macro_corpo-gus-def.log" || esito=1
+  && grep -q 'FNX_GUSCIO_FERMO_la_macro_GRANDE_e_definita' "$LAV/costruisci-macro_corpo-gus-def.log" || bad $LINENO
 [ "$rc_mht_rtl" -eq 0 ] && grep -q 'tb_mh: 5 cicli, q 52' "$LAV/corsa-macro_header-rtl-tolta.log" && [ "$rc_mht_gus" -ne 0 ] \
-  && grep -q 'FNX_GUSCIO_FERMO_la_macro_MH_VELOCE_non_e_definita' "$LAV/costruisci-macro_header-gus-tolta.log" || esito=1
+  && grep -q 'FNX_GUSCIO_FERMO_la_macro_MH_VELOCE_non_e_definita' "$LAV/costruisci-macro_header-gus-tolta.log" || bad $LINENO
 [ "$rc_mtl_rtl" -eq 0 ] && [ "$rc_mtl_gus" -eq 0 ] && grep -q 'tb_mt: q 41, MT_PIU non definita' "$LAV/corsa-macro_tolta-rtl.log" \
-  && grep -q 'tb_mt: q 41, MT_PIU non definita' "$LAV/corsa-macro_tolta-gus.log" || esito=1
-[ "$rc_mb_rtl" -eq 0 ] && grep -q 'tb_mb: 20 cicli, q 41' "$LAV/corsa-macro_banco-rtl-lungo.log" || esito=1
-[ "$rc_mb_gus" -eq 0 ] && grep -q 'tb_mb: 20 cicli, q 41' "$LAV/corsa-macro_banco-gus-lungo.log" || esito=1
+  && grep -q 'tb_mt: q 41, MT_PIU non definita' "$LAV/corsa-macro_tolta-gus.log" || bad $LINENO
+[ "$rc_mb_rtl" -eq 0 ] && grep -q 'tb_mb: 20 cicli, q 41' "$LAV/corsa-macro_banco-rtl-lungo.log" || bad $LINENO
+[ "$rc_mb_gus" -eq 0 ] && grep -q 'tb_mb: 20 cicli, q 41' "$LAV/corsa-macro_banco-gus-lungo.log" || bad $LINENO
 [ "$rc_ai" -eq 0 ] && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-attributo_include/guscio_rb.txt" \
-  && grep -q 'a caso: 8000 cicli uguali' "$LAV/gen-attributo_include/guscio_rb.txt" || esito=1
+  && grep -q 'a caso: 8000 cicli uguali' "$LAV/gen-attributo_include/guscio_rb.txt" || bad $LINENO
 [ "$rc_ordine_rtl" -eq 0 ] && [ "$rc_ordine_gus" -eq 0 ] && grep -q 'tb_oc: q 42' "$LAV/corsa-ordine-rtl.log" \
-  && grep -q 'tb_oc: q 42' "$LAV/corsa-ordine-gus.log" || esito=1
+  && grep -q 'tb_oc: q 42' "$LAV/corsa-ordine-gus.log" || bad $LINENO
 [ "$rc_precisione_rtl" -eq 0 ] && [ "$rc_precisione_gus" -eq 0 ] && grep -q 'tb_prec: a 100ns 21 fronti, q 3d' "$LAV/corsa-precisione-rtl.log" \
-  && grep -q 'tb_prec: a 100ns 21 fronti, q 3d' "$LAV/corsa-precisione-gus.log" || esito=1
+  && grep -q 'tb_prec: a 100ns 21 fronti, q 3d' "$LAV/corsa-precisione-gus.log" || bad $LINENO
 [ "$rc_precisione_due_rtl" -eq 0 ] && [ "$rc_precisione_due_gus" -eq 0 ] && grep -q 'tb_prec: a 100ns 40 fronti, q 76' "$LAV/corsa-precisione_due-rtl.log" \
-  && grep -q 'tb_prec: a 100ns 40 fronti, q 76' "$LAV/corsa-precisione_due-gus.log" || esito=1
+  && grep -q 'tb_prec: a 100ns 40 fronti, q 76' "$LAV/corsa-precisione_due-gus.log" || bad $LINENO
 [ "$rc_separati_rtl" -eq 0 ] && [ "$rc_separati_gus" -eq 0 ] && grep -q 'tb_ic: q 43' "$LAV/corsa-separati-rtl.log" \
-  && grep -q 'tb_ic: q 43' "$LAV/corsa-separati-gus.log" || esito=1
-[ "$rc_sep_senza" -ne 0 ] && grep -q 'Cannot find include file' "$LAV/genera-separati-senza-I.log" || esito=1
+  && grep -q 'tb_ic: q 43' "$LAV/corsa-separati-gus.log" || bad $LINENO
+[ "$rc_sep_senza" -ne 0 ] && grep -q 'Cannot find include file' "$LAV/genera-separati-senza-I.log" || bad $LINENO
 uguali() {  # uguali NOME RIGA: chip e guscio costruiti e corsi, tutti e due con la riga
   [ "$(eval echo \$rc_${1}_rtl)" -eq 0 ] && [ "$(eval echo \$rc_${1}_gus)" -eq 0 ] && grep -q "$2" "$LAV/corsa-$1-rtl.log" \
     && grep -q "$2" "$LAV/corsa-$1-gus.log" || { echo "$1: atteso \"$2\" con il chip e con il guscio"; esito=1; }
@@ -792,12 +786,12 @@ uguali verilator_timing 'tb_vt: 5 cicli, q 42'
 uguali eredita 'tb_er: fronti 4065 q e2'
 uguali eredita_prima 'tb_er: fronti 4049 q d2'
 [ "$rc_undefineall_def_rtl" -eq 0 ] && grep -q 'tb_ua: 5 cicli, q 42' "$LAV/corsa-undefineall_def-rtl.log" && [ "$rc_undefineall_def_gus" -ne 0 ] \
-  && grep -q 'FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita' "$LAV/costruisci-undefineall_def-gus.log" || esito=1
+  && grep -q 'FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita' "$LAV/costruisci-undefineall_def-gus.log" || bad $LINENO
 uguali undefineall_ramo 'tb_pa: 20 cicli, q 53'
 uguali undefineall_macro 'tb_pa: 5 cicli, q 44'
 uguali guardia_provata 'tb_gu: q 41'
 [ "$rc_guardia_provata_prima_rtl" -eq 0 ] && grep -q 'tb_gu: q 42' "$LAV/corsa-guardia_provata_prima-rtl.log" \
-  && [ "$rc_guardia_provata_prima_gus" -ne 0 ] && grep -q 'FNX_GUSCIO_FERMO_macro_GU_PASSO_not_the_one_of_the_chip' "$LAV/costruisci-guardia_provata_prima-gus.log" || esito=1
+  && [ "$rc_guardia_provata_prima_gus" -ne 0 ] && grep -q 'FNX_GUSCIO_FERMO_macro_GU_PASSO_not_the_one_of_the_chip' "$LAV/costruisci-guardia_provata_prima-gus.log" || bad $LINENO
 stopped() {  # stopped NAME LINE MESSAGE: the chip runs with LINE, the wrapper does not build and names MESSAGE
   [ "$(eval echo \$rc_${1}_rtl)" -eq 0 ] && grep -q "$2" "$LAV/corsa-$1-rtl.log" && [ "$(eval echo \$rc_${1}_gus)" -ne 0 ] \
     && grep -q "$3" "$LAV/costruisci-$1-gus.log" || { echo "$1: expected chip \"$2\" and the wrapper stopped with $3"; esito=1; }
@@ -991,34 +985,31 @@ done
 [ "$rc_clock_glitch_rtl" -eq 0 ] && grep -q 'tb_ac2: end q 02' "$LAV/corsa-clock_glitch-rtl.log" && [ "$rc_clock_glitch_gus" -ne 0 ] \
   && grep -q 'two rising edges of clk in the same time step' "$LAV/corsa-clock_glitch-gus.log" \
   || { echo "clock_glitch: expected chip 'tb_ac2: end q 02' and the wrapper stopped while running"; esito=1; }
-[ "$rc_im" -ne 0 ] && grep -q '`include "xilinx_defs.vh" non trovato' "$LAV/genera-include_mancante.log" || esito=1
-[ "$rc_mi" -ne 0 ] && grep -q 'un .ifdef con un nome incollato' "$LAV/genera-macro_incollata.log" || esito=1
-[ "$rc_ma" -ne 0 ] && grep -q 'un .ifdef sul parametro nome della macro OPZ' "$LAV/genera-macro_parametro.log" || esito=1
 [ "$rc_serie_header_def_rtl" -eq 0 ] && grep -q 'tb_vs: q 45' "$LAV/corsa-serie_header_def-rtl.log" && [ "$rc_serie_header_def_gus" -ne 0 ] \
-  && grep -q 'FNX_GUSCIO_FERMO_macro_PASSO_not_the_one_of_the_chip' "$LAV/costruisci-serie_header_def-gus.log" || esito=1
-[ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
-grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
-[ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || esito=1
-[ "$rc_ra" -ne 0 ] && grep -q 'corsa "reset attivi aresetn basso, sw_rst alto"' "$LAV/genera-reset_axi.log" || esito=1
-[ "$rc_rl" -ne 0 ] && grep -q 'corsa "reset attivi bassi, reset rari solo nel primo quarto"' "$LAV/genera-reset_lungo.log" || esito=1
-[ "$rc_r4" -ne 0 ] && grep -q 'corsa "reset attivi rst_ni basso, rst_aon_ni basso, trst_ni basso, sw_rst_i alto' "$LAV/genera-reset_quattro.log" || esito=1
-[ "$rc_tm" -ne 0 ] && grep -q 'corsa "reset attivi' "$LAV/genera-timer.log" || esito=1
-[ "$rc_tr" -ne 0 ] && grep -q 'corsa "reset attivi bassi' "$LAV/genera-trappola.log" || esito=1
+  && grep -q 'FNX_GUSCIO_FERMO_macro_PASSO_not_the_one_of_the_chip' "$LAV/costruisci-serie_header_def-gus.log" || bad $LINENO
+[ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || bad $LINENO
+grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || bad $LINENO
+[ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || bad $LINENO
+[ "$rc_ra" -ne 0 ] && grep -q 'corsa "reset attivi aresetn basso, sw_rst alto"' "$LAV/genera-reset_axi.log" || bad $LINENO
+[ "$rc_rl" -ne 0 ] && grep -q 'corsa "reset attivi bassi, reset rari solo nel primo quarto"' "$LAV/genera-reset_lungo.log" || bad $LINENO
+[ "$rc_r4" -ne 0 ] && grep -q 'corsa "reset attivi rst_ni basso, rst_aon_ni basso, trst_ni basso, sw_rst_i alto' "$LAV/genera-reset_quattro.log" || bad $LINENO
+[ "$rc_tm" -ne 0 ] && grep -q 'corsa "reset attivi' "$LAV/genera-timer.log" || bad $LINENO
+[ "$rc_tr" -ne 0 ] && grep -q 'corsa "reset attivi bassi' "$LAV/genera-trappola.log" || bad $LINENO
 [ "$rc_sc_rtl" -eq 0 ] && [ "$rc_sc_gus" -eq 0 ] && grep -q 'tb_scala: a 120ns d 61 q 62' "$LAV/corsa-scala-rtl.log" \
   && grep -q 'tb_scala: a 120ns d 61 q 62' "$LAV/corsa-scala-gus.log" && grep -q 'guscio sc: 12 Vcycle' "$LAV/corsa-scala-gus.log" \
-  || esito=1
-[ "$rc_gn" -eq 0 ] && grep -q "SOLO SULLE USCITE" "$LAV/gen-generato/guscio_gn.txt" || esito=1
-for c in vecchio tipi pos bl; do grep -q "confronto con Verilator a ingressi a caso: .*a caso: 8000 cicli uguali, " "$LAV/gen-$c/guscio_$c.txt" || esito=1; done
-cmp -s "$LAV/traccia-bit_dentro-rtl.txt" "$LAV/traccia-bit_dentro-gus.txt" || esito=1
-[ "$(wc -l < "$LAV/traccia-bit_dentro-rtl.txt")" -eq "$CICLI" ] || esito=1
-for v in bl_corpo bl_sempre bl_funzione bl_xref; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || esito=1; done
-grep -q "cambiano con = nel chip (e nel guscio): \[\]" "$LAV/gen-bl_ombra/guscio_bl.txt" || esito=1
+  || bad $LINENO
+[ "$rc_gn" -eq 0 ] && grep -q "SOLO SULLE USCITE" "$LAV/gen-generato/guscio_gn.txt" || bad $LINENO
+for c in vecchio tipi pos bl; do grep -q "confronto con Verilator a ingressi a caso: .*a caso: 8000 cicli uguali, " "$LAV/gen-$c/guscio_$c.txt" || bad $LINENO; done
+cmp -s "$LAV/traccia-bit_dentro-rtl.txt" "$LAV/traccia-bit_dentro-gus.txt" || bad $LINENO
+[ "$(wc -l < "$LAV/traccia-bit_dentro-rtl.txt")" -eq "$CICLI" ] || bad $LINENO
+for v in bl_corpo bl_sempre bl_funzione bl_xref; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || bad $LINENO; done
+grep -q "cambiano con = nel chip (e nel guscio): \[\]" "$LAV/gen-bl_ombra/guscio_bl.txt" || bad $LINENO
 for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
-  cmp -s "$LAV/traccia-$v-rtl.txt" "$LAV/traccia-$v-gus.txt" || esito=1
-  [ "$(wc -l < "$LAV/traccia-$v-rtl.txt")" -eq "$CICLI" ] || esito=1
+  cmp -s "$LAV/traccia-$v-rtl.txt" "$LAV/traccia-$v-gus.txt" || bad $LINENO
+  [ "$(wc -l < "$LAV/traccia-$v-rtl.txt")" -eq "$CICLI" ] || bad $LINENO
 done
-cmp -s "$LAV/traccia-bl_ombra-rtl.txt" "$LAV/traccia-bl-rtl.txt" && esito=1
-[ "$rc_scrivi_rtl" -eq 0 ] && grep -q 'tb_scrivi: ciclo 2 q 41' "$LAV/corsa-scrivi-rtl.log" || esito=1
-[ "$rc_scrivi_gus" -ne 0 ] && grep -q "l'uscita q e' stata scritta da fuori" "$LAV/corsa-scrivi-gus.log" || esito=1
+cmp -s "$LAV/traccia-bl_ombra-rtl.txt" "$LAV/traccia-bl-rtl.txt" && bad $LINENO
+[ "$rc_scrivi_rtl" -eq 0 ] && grep -q 'tb_scrivi: ciclo 2 q 41' "$LAV/corsa-scrivi-rtl.log" || bad $LINENO
+[ "$rc_scrivi_gus" -ne 0 ] && grep -q "l'uscita q e' stata scritta da fuori" "$LAV/corsa-scrivi-gus.log" || bad $LINENO
 echo "esito: $esito" | tee -a "$LAV/prova_vecchio.txt"
 exit $esito
