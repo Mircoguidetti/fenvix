@@ -127,7 +127,8 @@
 #    Round 32: chip/packed_parameter.sv (packed, ascending, unsigned and struct parameters read by the bench),
 #    chip/escaped_import.sv (an escaped name with // before an import) and chip/keyword_name.v (Verilog 2001 with a
 #    signal `import`): the same lines. chip/shared_names.sv (a signal with the name of an instance of another module,
-#    the second name of a `localparam type`, an enum in one, an array of enums, a function that returns a package type)
+#    the second name of a `localparam type`, an enum in one, an array of enums, a function that returns a package type, a
+#    type that hides one of an imported package)
 #    with a bind that uses each name, chip/packed_parameter.sv with `.K(2.0)`, chip/keyword_name.v with a bind on
 #    `\import `: the wrapper must not build. chip/stops/type_parameter_struct.sv: genera.py must stop. The wrappers of
 #    tree_order, bind_package_names and enum_parameter give no warning of their own with -Wall.
@@ -561,7 +562,7 @@ coppia packed_parameter_real pkp "+define+PKP_P=#(.K(2.0))" "$QUI/chip/packed_pa
 coppia escaped_import esi "" "$QUI/chip/escaped_import.sv" tb_escaped_import "" gen-escaped_import
 coppia keyword_name kwn "" "$QUI/chip/keyword_name.v" tb_keyword_name
 coppia keyword_name_read kwn +define+KWN_READ "$QUI/chip/keyword_name.v" tb_keyword_name "" gen-keyword_name
-SHARED="signal:shn:count type_second:shn_counter:\$bits(cnt_t) type_enum:shn_counter:LRUN enum_array:shn:RUN package_function:shn:next_st(d[0])"
+SHARED="signal:shn:count type_second:shn_counter:\$bits(cnt_t) type_enum:shn_counter:LRUN enum_array:shn:RUN package_function:shn:next_st(d[0]) hidden_type:shn_timer:\$bits(word_t)"
 for x in $SHARED; do
   IFS=: read -r n t e <<< "$x"
   coppia "shared_$n" shn "+define+TARGET=$t +define+EXPR=$e" "$QUI/chip/shared_names.sv" tb_shared_names "" gen-shared_names

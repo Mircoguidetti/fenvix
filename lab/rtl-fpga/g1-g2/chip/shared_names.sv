@@ -1,9 +1,11 @@
 // Names used twice with different meanings, and the kinds of declaration found in round 32: a signal of the top module
 // with the name of an instance of another module (`count`), a second name in one `localparam type`, an enum in a
-// `localparam type`, an array of enums, a function that returns a package type. A bench bind that uses one of them
+// `localparam type`, an array of enums, a function that returns a package type, a type that hides one of an imported
+// package. A bench bind that uses one of them
 // must stop the wrapper: before, it found an implicit net and read 0.
 package shn_pkg;
   typedef enum logic [1:0] {I0, I1, I2} st_t;
+  typedef logic [2:0] word_t;
 endpackage
 module shn_counter(input logic clk, input logic en, output logic [7:0] y);
   localparam type byte_t = logic [7:0], cnt_t = logic [3:0];
@@ -13,7 +15,8 @@ module shn_counter(input logic clk, input logic en, output logic [7:0] y);
   initial begin y = 8'd0; c = '0; s = LIDLE; end
   always @(posedge clk) begin c <= c + 4'd1; s <= LRUN; if (en) y <= y + 8'd1 + {4'd0, c} + {5'd0, s}; end
 endmodule
-module shn_timer(input logic clk, input logic en, output logic [7:0] y);
+module shn_timer import shn_pkg::*; (input logic clk, input logic en, output logic [7:0] y);
+  localparam type byte_t = logic [7:0], word_t = logic [5:0];    // hides the type of the package
   shn_counter count(.clk(clk), .en(en), .y(y));
 endmodule
 module shn(input logic clk, input logic [7:0] d, output logic [7:0] q);

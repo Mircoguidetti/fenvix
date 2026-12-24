@@ -725,7 +725,7 @@ Non pulito: 1 ALTO, 1 MEDIO e alcuni BASSI (`docs/rtl-fpga/g1-g2/gstack/63-...` 
 - **ALTO (gstack ed esterno): un `bind` del banco che usa un nome che il chip importa da un package, o il valore di un
   enum del modulo, trovava nel guscio un filo implicito a 0** (chip `mon idle 1 ok 1`, guscio `mon idle 0 ok 1`; è lo
   stesso effetto dell'ALTO esterno del giro 30, con altri nomi). Ora il modulo del guscio e i segnaposto ripetono gli
-  `import` del modulo del chip, quelli nel suo scope e non quelli dentro funzioni o blocchi (`_module_scope`), e hanno
+  `import` del modulo del chip, quelli nel suo scope e non quelli dentro funzioni o blocchi (`_module_imports`), e hanno
   un'istanza anche con il nome di ogni tipo, valore di enum, `let`, funzione e task dichiarati nel modulo, e dei nomi
   dentro i blocchi `generate`. Con i nomi importati il guscio dà le righe del chip (`chip/bind_package_names.sv`); con i
   nomi propri del modulo non si costruisce e dice quale (`chip/bind_own_names.sv`, 7 forme).
@@ -744,7 +744,7 @@ Non pulito: 1 ALTO, 1 MEDIO e alcuni BASSI (`docs/rtl-fpga/g1-g2/gstack/63-...` 
   non costruisce il guscio (`chip/type_parameter.sv`); un parametro con un tipo enum di un package tiene il tipo
   (`chip/enum_parameter.sv`; BASSO esterno).
 - Quando la copia dell'albero non si può fare (due versioni elaborate dello stesso sotto-modulo con istanze diverse) il
-  resoconto lo dice con il motivo ("NOT COPIED", `chip/sub_versions.v`): resta un limite.
+  resoconto lo dice con il motivo ("NOT COPIED"): era un limite, tolto nel giro 32.
 - BASSI: uscita enum a 2 stati lasciata a X con `--senza` (il guscio non si costruiva mai); un valore `real` nel chip
   ferma `genera.py` con un messaggio (prima il confronto a caso moriva dentro Verilator; con `--senza-confronto` il
   guscio si fa); `prova_vecchio.sh` toglie i log vecchi dalla sua cartella prima di partire; il limite dello stack come
@@ -753,11 +753,55 @@ Non pulito: 1 ALTO, 1 MEDIO e alcuni BASSI (`docs/rtl-fpga/g1-g2/gstack/63-...` 
 
 **Limiti scritti nel giro 31 (BASSI, fermate o testo, mai valori sbagliati).** `$typename` di una porta `int`, `byte` o
 `bit [7:0]` dà nel guscio il vettore `logic` con la stessa larghezza e lo stesso segno, e di un parametro `logic [7:0]`
-dà `bit[7:0]`: tutti gli altri usi danno gli stessi valori (Soluzione: scrivere la parola del tipo com'è nell'albero;
+dà `bit[7:0]` (scritto qui nel giro 31 "tutti gli altri usi danno gli stessi valori": falso per i parametri con un
+intervallo, corretto nel giro 32, sotto; Soluzione per `$typename`: scrivere la parola del tipo com'è nell'albero;
 non fatta perché serve solo a chi stampa il nome del tipo). Un chip con una porta che si chiama come il suo package
 (`input mode::mode_t mode`) ferma `genera.py`: come modulo in cima non lo costruisce Verilator stesso ("VARSCOPE 'mode'
 has the same name as instance"), quindi il confronto a caso non si può fare; con `--senza-confronto` il guscio si fa.
 Un parametro di tipo che usa un `localparam` scritto nella stessa intestazione ferma `genera.py`.
+
+### Giro 32 (24/12)
+
+Non pulito: 2 ALTO, 4 MEDIO e alcuni BASSI (`docs/rtl-fpga/g1-g2/gstack/65-...` e `66-...`), quasi tutti dello stesso
+tipo dei giri 30 e 31. **Cambio di metodo nel generatore, non solo nella prova:** fino al giro 31 `genera.py` aveva un
+elenco dei tipi di nome da coprire (segnali, costanti, tipi, valori di enum...) e ogni giro ne trovava uno che mancava.
+Ora non c'è più un elenco:
+
+- **Nomi:** ogni parola scritta nel testo di un modulo del chip (dopo il preprocessore) che non è una parola del
+  linguaggio ha un'istanza con quel nome nel guscio, tolti solo i nomi che il guscio ha davvero: quelli dei package che
+  il modulo usa, dei moduli, e delle istanze copiate in quello stesso modulo (`_marked_names`). In più ci sono sempre i nomi
+  dichiarati nel modulo, letti dall'albero che Verilator fa del sorgente prima di togliere quello che non si usa
+  (`source_names`), anche se un package ha lo stesso nome (difetto trovato dalla prova a caso nuova: chip 6, guscio 1), e
+  i valori di enum che il testo non scrive (`R[2:4]`). Così un `bind` che usa un nome interno non può
+  trovare un filo implicito a 0. `chip/shared_names.sv`: il segnale `count` con un'istanza `count` in un altro modulo
+  (ALTO), il secondo nome di un `localparam type`, l'enum scritto in un `localparam type`, l'array di enum, la funzione
+  che rende un tipo di un package.
+- **Parametri del chip in cima (ALTO):** il guscio li dichiara con il tipo elaborato, con intervalli, dimensioni, segno e
+  tipo del package (`chip/packed_parameter.sv`, righe uguali anche per `TAB[1]`, `MSK[7]`, `MAXV > -1`, `CFG.b`). Un
+  parametro senza tipo cambiato con lo stesso valore ma reale (`#(.K(2.0))`, MEDIO) ferma il guscio con il nome.
+- **Albero delle istanze (MEDIO):** ogni versione elaborata di un sotto-modulo è copiata con le sue istanze, e un
+  parametro in più nel segnaposto (`FNX_GUSCIO_V`) dice a Verilator quali istanze sono la stessa versione: le istanze
+  legate partono nell'ordine del chip (`chip/sub_versions.v`: 3 larghezze, 2 versioni con istanze diverse, un ciclo con
+  `if (i == 1) ... else`, 17 istanze nello stesso ordine). Il limite "due versioni con istanze diverse" non c'è più.
+- **Nome con escape con `//` dentro (MEDIO):** non è più preso per un commento (`chip/escaped_import.sv`).
+- BASSI: un parametro di tipo con una struct, un enum o una union scritti lì ferma `genera.py` con un messaggio
+  (`chip/stops/type_parameter_struct.sv`: la copia sarebbe un altro tipo, e il guscio non si costruirebbe mai); il
+  confronto a caso gira in un processo suo, così un valore stringa o `real` che fa morire Verilator diventa un messaggio
+  di `genera.py`; ogni nome che comincia con `fnx_` o `FNX_` ferma `genera.py`; un chip Verilog 2001 con un segnale
+  `import` non è più fermato (`chip/keyword_name.v`); con `-Wall` il guscio non ha avvisi suoi (prima fermavano la
+  costruzione).
+- **`fuzz_scope.py` più severa:** esce con 0 solo se tutti i chip danno righe uguali (prima bastava un chip uguale); 34
+  forme di dichiarazione, anche nel sotto-modulo, con nomi in comune fra i due moduli; 6 elenchi di parametri con forme
+  diverse; versioni diverse dei sotto-moduli; tolta la forma "un'istanza sola", mai valida in Verilator. Risultati
+  sotto, "Prova a caso dei nomi interni".
+
+**Limiti scritti nel giro 32.** (1) Una funzione dentro un blocco `generate` letta con il suo percorso (`g.f(d)`) non
+costruisce il guscio con il messaggio di Verilator "Can't find definition of 'f' in dotted task/function: 'g.f'": dice il
+nome, ma non `FNX_GUSCIO`. (2) Con un nome che contiene `//` il confronto a caso della fase 1 si ferma
+("ValueError"), quindi serve `--senza-confronto`. (3) Un nome scritto in un modulo del chip ferma il `bind` anche se
+nel chip non è una dichiarazione (per esempio il nome di una porta di un sotto-modulo usato solo in `.nome(...)`):
+con il chip quel `bind` prende un filo implicito, con un avviso; il guscio si ferma. È una fermata in più, mai un valore
+sbagliato.
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 

@@ -154,10 +154,14 @@ def porte_da_verilog(file_v, top):
     verilator = _verilator()
     with tempfile.TemporaryDirectory() as d:
         r = subprocess.run([verilator, '--json-only', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', top,
-                            '-Mdir', d, *_cartelle(file_v), *file_v], capture_output=True, text=True)
+                            *SOURCE_TREE, '-Mdir', d, *_cartelle(file_v), *file_v], capture_output=True, text=True)
         if r.returncode:
             raise ErroreGuscio(f'Verilator --json-only (segno delle porte) si è fermato: {r.stderr[-500:]}')
         albero = json.load(open(os.path.join(d, f'V{top}.tree.json')))
+        source = [x for x in os.listdir(d) if x.endswith('_cellsort.tree.json')]
+        if len(source) != 1:
+            raise ErroreGuscio('Verilator did not write its tree of the source (form not proven)')
+        source = json.load(open(os.path.join(d, source[0])))
     tipi, moduli = {}, []
 
     def visita(n):
@@ -201,7 +205,41 @@ def porte_da_verilog(file_v, top):
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
     return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi), \
-        {**internals(albero, top, tipi, packages), 'enums': enums}
+        {**internals(albero, top, tipi, packages), 'enums': enums, 'declared': source_names(source)}
+
+
+# Verilator writes also its tree of the source, before it elaborates the parameters and drops what is not used
+SOURCE_TREE = ['--dumpi-tree-json', '1', '--dumpi-V3LinkLevel', '3']
+
+
+def source_names(tree):
+    """{module or interface name: the names it declares}, from Verilator's tree of the source (SOURCE_TREE): of every
+    kind, used or not, in its generate blocks too, and not the ones local to a function, a class or a procedural
+    block, which its scope does not have."""
+    refs = ('PORT', 'PIN', 'CONST', 'PARSEREF', 'PACKAGEIMPORT', 'PACKAGEEXPORT', 'MEMBERDTYPE', 'MODULE', 'IFACE')
+    closed = ('FUNC', 'TASK', 'LET', 'CLASS', 'PROPERTY', 'SEQUENCE', 'BEGIN', 'FORK', 'INITIAL', 'INITIALSTATIC', 'FINAL')
+    out = {}
+
+    def visit(n, names):
+        if isinstance(n, list):
+            for v in n:
+                visit(v, names)
+        elif isinstance(n, dict):
+            t, x = n.get('type', ''), n.get('name')
+            if t in ('MODULE', 'IFACE'):
+                names = out.setdefault(_module_name(n), set())
+            elif t in ('PACKAGE', 'PROGRAM'):
+                return
+            if names is not None and isinstance(x, str) and x and '__typeimp' not in x and \
+                    not t.endswith(('DTYPE', 'REF')) and t not in refs:
+                names.add(x)
+            if t in closed or t.startswith('ALWAYS'):
+                return
+            for v in n.values():
+                if isinstance(v, (list, dict)):
+                    visit(v, names)
+    visit(tree, None)
+    return out
 
 
 def _package_names(tree):
@@ -1452,9 +1490,10 @@ def _marked_names(name, text, elements, inside):
     has in the chip and not in the wrapper, a bind finds an implicit net equal to 0 (rounds 30, 31 and 32, HIGH, each
     time for another kind of name), so here there is no list of kinds: every name written in the module gets a marker,
     except the ones the wrapper has too: those of the packages the module names (repeated with their imports) and the
-    modules' own names. The names Verilator's tree says are declared in the module get one in any case, and so do enum
-    literals that are not written, `R[2:4]`."""
-    known = inside['names'].get(name, [])
+    modules' own names. The names that Verilator says are declared in the module get one in any case, also when a
+    package has them too (found by fuzz_scope.py: a `localparam type p2_t` with the name of a package type, chip 6,
+    wrapper 1), and so do enum literals that are not written, `R[2:4]`."""
+    known = [*inside['names'].get(name, []), *sorted(inside['declared'].get(name, ()))]
     written = _words(text)
     texts = {n: _words(x) for k, n, x, *_r in elements if k == 'package'}
     todo, packages = [n for n in texts if n in written], set()
@@ -2076,7 +2115,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                             f'`FNX_GUSCIO_FERMO_la_guardia_{g}_e_definita_ma_la_macro_{n}_'
                             f'{"non_e_definita" if v else "e_definita"}', '`endif']
             guardie.append('`endif')
-    interni = interni or {'params': [], 'names': {}, 'enums_in_modules': set(), 'package_names': set(), 'mirror': None}
+    interni = interni or {'params': [], 'names': {}, 'declared': {}, 'enums_in_modules': set(), 'package_names': set(), 'mirror': None}
     params, mirror = interni['params'], interni['mirror']
     paths = mirror['paths'] if mirror else {}
     elements = direttive[7] if direttive is not None and len(direttive) > 7 else []

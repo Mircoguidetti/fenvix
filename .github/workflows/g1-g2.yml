@@ -1,0 +1,56 @@
+# The G1-G2 tests (lab/rtl-fpga/g1-g2) split in parts on free standard machines: each line of github/jobs.txt is a part.
+# Starts only when jobs.txt changes. No artifacts: the results are in the printed lines.
+name: g1-g2
+on:
+  push:
+    branches: [claude/agenti, claude/project-thread-wjeslg]
+    paths:
+      - lab/rtl-fpga/g1-g2/github/jobs.txt
+permissions:
+  contents: read
+concurrency:
+  group: g1-g2-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "parts=$(python3 -c "import json;print(json.dumps([x.strip() for x in open('lab/rtl-fpga/g1-g2/github/jobs.txt') if x.strip()]))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: &tools |
+            ~/strumenti/circt
+            ~/strumenti/venv
+            ~/strumenti/dl
+            ~/strumenti/inst
+            ~/strumenti/finti
+            ~/strumenti/src-picorv32
+            ~/strumenti/src-verilator/test_regress/t/uvm
+          key: &key g1-g2-tools-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          bash lab/rtl-fpga/g1-g2/github/run.sh tools
+  part:
+    needs: tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        part: ${{ fromJSON(needs.tools.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: *tools
+          key: *key
+      - run: bash lab/rtl-fpga/g1-g2/github/run.sh "${{ matrix.part }}"
