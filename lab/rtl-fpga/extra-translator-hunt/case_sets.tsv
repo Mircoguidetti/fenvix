@@ -4,3 +4,11 @@ casez_before	normal	0/1	0	0	0	0	0	0	729	0	0	0
 casez_three	normal	0/1	0	0	0	0	0	0	6561	0	0	0
 casez_latch	normal	0/1	0	0	0	0	0	0	729	0	0	0
 casez_hold	normal	0/1	0	0	0	0	0	0	729	0	0	0
+casez_hold_three	normal	0/1	0	0	0	0	0	0	6561	0	0	0
+inside	normal	0/1	0	0	0	0	0	0	729	0	0	0
+case	normal	0/1	0	0	0	0	0	0	64	0	0	0
+case_x	normal	0/1	0	0	0	0	0	0	729	0	0	0
+one_hot	normal	0/1	0	0	0	0	0	0	729	0	0	0
+wide	normal	0/1	0	0	0	0	0	0	729	0	0	0
+list	normal	0/1	0	0	0	0	0	0	6561	0	0	0
+piece	normal	0/1	0	0	0	0	0	0	729	0	0	0

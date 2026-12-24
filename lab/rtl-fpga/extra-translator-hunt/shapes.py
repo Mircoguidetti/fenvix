@@ -1,20 +1,13 @@
 """Every small shape of statements (assignments, if, if-else, jumps), in every kind of process, through front/check.py.
 
-  python3 -I shapes.py [-j PROCESSES] [-n SIZE] [-k KIND,...] [-s SECONDS] [-p PART/PARTS] [-hold or -Os] [-o TABLE]
-Nothing here is random. A shape of size N has N statements; all of them up to SIZE are tried. PACK shapes, each one with its own process and its own output, make a circuit; when
-a circuit is not plainly equal its shapes are tried again one by one, and only those verdicts are printed (not "two answers": there the translator does warn). -hold and -Os: see run.py. -o adds a line for each kind to TABLE."""
-import argparse
-import concurrent.futures
+  python3 -I shapes.py [options of packs.py]
+Nothing here is random: all the shapes of 1 to 5 statements, or of 6 in the groups that end with _6. Each one has its own process and its own output."""
 import os
 import sys
-import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import run  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packs  # noqa: E402
 
-PACK = 12
-OUTCOMES = [o for o, _ in run.OUTCOMES] + ["slow", "broken"]
 # A: an assignment, J: a jump, (i S): an if, (e S S): an if with an else. The conditions are c[0], c[1]... in the order of the text
 
 
@@ -77,48 +70,19 @@ KINDS = {   # name -> (does it have jumps, the text of a process; @: number of t
 }
 
 
-def circuit(top, kind, shapes):
-    body = []
-    for k, s in enumerate(shapes): body.append("  " + KINDS[kind][1](lambda assign, jump="", s=s: text(s, assign, jump, [0, 0])).replace("@(posedge", "\1").replace("@", str(k)).replace("\1", "@(posedge") + "\n")
-    ports = ", ".join(f"output logic [7:0] q{k}" for k in range(len(shapes)))
+def circuit(top, group, some):
+    make = KINDS[group.removesuffix("_6")][1]
+    body = ["  " + make(lambda assign, jump="", s=s: text(s, assign, jump, [0, 0])).replace("@(posedge", "\1").replace("@", str(k)).replace("\1", "@(posedge") + "\n" for k, s in enumerate(some)]
+    ports = ", ".join(f"output logic [7:0] q{k}" for k in range(len(some)))
     return f"module {top}(input clk, r, input [7:0] a, b, c, input [79:0] l, {ports});\n" + "".join(body) + "endmodule\n"
 
 
-def check(name, kind, shapes):
-    folder = os.path.join(run.OUT, "shapes"); os.makedirs(folder, exist_ok=True); path = os.path.join(folder, name + ".sv")
-    with open(path, "w") as h: h.write(circuit(name, kind, shapes))
-    return run.judge(("shapes", name, "r" if kind == "reset" else "-", "clk=2", path))[5:]
+def pieces(group):
+    jumps = KINDS[group.removesuffix("_6")][0]
+    return [s for n in ([6] if group.endswith("_6") else range(1, 6)) for s in lists(n, jumps) if count(s, "if") and count(s, "A") and (not jumps or count(s, "J"))]
 
 
-def job(kind, number, shapes, end):
-    if time.time() > end: return None
-    outcome, line = check(f"{kind}_{number}", kind, shapes)
-    if outcome == "equal" and "NOTE" not in line: return [(s, "equal", "") for s in shapes]
-    out = [(s, *check(f"{kind}_{number}_{k}", kind, [s])) for k, s in enumerate(shapes)]
-    if outcome not in {o for _, o, _ in out} | {"equal"}: out.append(("pack", outcome, line))   # none of its shapes does it alone: the pack is the circuit to look at
-    return out
+def show(s): return "".join(x if isinstance(x, str) else f"if({show(x[1])})" + (f"else({show(x[2])})" if x[0] == "e" else "") for x in s)
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("-j", type=int, default=4); ap.add_argument("-n", type=int, default=5); ap.add_argument("-k", default=",".join(KINDS)); ap.add_argument("-s", type=float, default=1e9)
-    ap.add_argument("-p", default="0/1"); ap.add_argument("-hold", action="store_true"); ap.add_argument("-Os", action="store_true"); ap.add_argument("-o"); o = ap.parse_args()
-    judge = "-hold" if o.hold else "-Os" if o.Os else ""; end = time.time() + o.s; part, parts = map(int, o.p.split("/")); lines = []
-    if judge: run.other_judge(judge)
-    with concurrent.futures.ThreadPoolExecutor(o.j) as pool:
-        for kind in o.k.split(","):
-            jumps = KINDS[kind][0]; shapes = [s for n in range(1, o.n + 1) for s in lists(n, jumps) if count(s, "if") and count(s, "A") and (not jumps or count(s, "J")) and count(s, "if") <= 5]
-            packs = [shapes[k:k + PACK] for k in range(0, len(shapes), PACK)][part::parts]; score, missed = {}, 0
-            for f in concurrent.futures.as_completed([pool.submit(job, kind, k * parts + part, p, end) for k, p in enumerate(packs)]):
-                if f.result() is None: missed += 1; continue
-                for s, outcome, line in f.result():
-                    noted = outcome == "equal" and "NOTE" in line; score[outcome] = score.get(outcome, 0) + 1
-                    if outcome not in ("equal", "two answers"): print(f"{kind}\t{s}\t{outcome}\t{line[:300]}", flush=True)
-                    if noted: score["(with a note)"] = score.get("(with a note)", 0) + 1
-            print("#", kind, f"shapes={len(shapes)}", " ".join(f"{k}={v}" for k, v in sorted(score.items())), f"circuits not tried={missed}", flush=True)
-            lines.append("\t".join([kind, judge or "normal", str(o.n), o.p, *(str(score.get(k, 0)) for k in OUTCOMES), str(missed)]))
-    if o.o:
-        new = not os.path.exists(o.o)
-        with open(o.o, "a") as h: h.write(("\t".join(["kind", "judge", "size", "part", *OUTCOMES, "circuits not tried"]) + "\n" if new else "") + "".join(x + "\n" for x in lines))
-
-
-if __name__ == "__main__": main()
+if __name__ == "__main__": packs.main("shapes", [*KINDS, *(f"{k}_6" for k in KINDS)], pieces, circuit, 12, show=show, resets=("reset", "reset_6"))
