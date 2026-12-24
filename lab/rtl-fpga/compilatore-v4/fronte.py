@@ -24,7 +24,7 @@ from legalizza import CAMPI_REG
 
 HIGHER = 1.1                                      # how much `spread_memories` raises the ceiling of the operations when nothing fits under it
 SPLIT_STEPS = 1000                                # how many times `spread_memories` may take a group of memories back before it gives up
-SEARCHES = ((lambda x: -max(x[0]), False), (lambda x: -sum(x[0]), False), (lambda x: -sum(x[0]), True))    # order of the groups, `fullest` of `_spread`
+WIDE = 16384                                      # with N 1 a memory of more words gives twice the room to every core of its FPGA (`dividi4.parole_per_core`)
 
 
 class ErroreFronte(Exception):
@@ -127,20 +127,21 @@ def memory_groups(g, d):
 
 
 def spread_memories(g, d, fits):
-    """another partition where the memories of each FPGA have room, or None if none of the SEARCHES finds one. At most so many operations in an FPGA:
+    """another partition where the memories of each FPGA have room, or None if neither search finds one. First the groups with a WIDE memory,
+    which can make room for others, then those with most words. At most so many operations in an FPGA:
     first HIGHER times the average, or what is needed anyway; then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
     groups, free = memory_groups(g, d)
     top = sum(free) + sum(n for _w, _k, n, _h in groups)
-    for order, fullest in SEARCHES:
-        groups.sort(key=order)
-        where = _spread(groups, free, d.F, fits, top, fullest)          # is there any at all?
+    groups.sort(key=lambda x: (max(x[0]) <= WIDE, -sum(x[0])))
+    for stay in (True, False):
+        where = _spread(groups, free, d.F, fits, top, stay)             # is there any at all?
         if where:
             break
     else:
         return None
     ceiling = max(HIGHER * top / d.F, *free, min(free) + max(n for _w, _k, n, _h in groups))
     while ceiling < top:
-        level = _spread(groups, free, d.F, fits, ceiling, fullest)
+        level = _spread(groups, free, d.F, fits, ceiling, stay)
         if level:
             where = level
             break
@@ -148,14 +149,16 @@ def spread_memories(g, d, fits):
     return {**d.blocco_pozzo, **{key: p for (_w, keys, _n, _h), p in zip(groups, where) for key in keys}}
 
 
-def _spread(groups, free, F, fits, ceiling, fullest):
-    """-> the FPGA of each group, or None. Each one stays where it is if it can, if not it goes where there are fewer words (fullest: always where there are
-    more); when one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times."""
+def _spread(groups, free, F, fits, ceiling, stay):
+    """-> the FPGA of each group, or None. Each one stays where it is if it can, if not it goes where there are fewer words. Without `stay` it does not matter
+    where they are: those with a WIDE memory go where there are fewer words, the others where there are more.
+    When one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times."""
     there, load = [[] for _ in range(F)], list(free)
 
     def choices(i):                                           # the best at the end
-        home = groups[i][3]
-        return sorted(range(F), key=(lambda p: (-sum(there[p]), p)) if fullest else lambda p: (p != home, sum(there[p]), p), reverse=True)
+        words, _keys, _size, home = groups[i]
+        sign = 1 if stay or max(words) > WIDE else -1
+        return sorted(range(F), key=lambda p: (stay and p != home, sign * sum(there[p]), p), reverse=True)
     where, open_, steps = [], [choices(0)], 0
     while len(where) < len(groups):
         words, _keys, size, _home = groups[len(where)]
@@ -198,7 +201,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
     d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
     if not divisione:
         there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
-        if not all(map(fits, there)):
+        if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
             detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
             other = spread_memories(g, d, fits)
             if other:

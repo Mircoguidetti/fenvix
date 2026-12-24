@@ -73,9 +73,9 @@ def main():
         print(f'{N} | {n} | {dict(c)}')
     print(full_core())
     table = collections.defaultdict(collections.Counter)
-    for _a, (fill, c) in P.PR.in_processi(splits, [(x, range(s, s + 20)) for x in (.5, .8, .9, .92, .94, .97) for s in range(1000, 1200, 20)], x.processes):
+    for _a, (fill, c) in P.PR.in_processi(splits, [(x, range(s, s + 20)) for x in (.8, .9, .92, .94, .97) for s in range(3000, 3300, 20)], x.processes):
         table[fill] += c
-    print('words in the cores with memory of all the FPGAs | 200 groups of memories that have room')
+    print('words in the cores with memory of all the FPGAs | 300 cases that have room')
     for fill, c in sorted(table.items()):
         print(f'{fill:.0%} | {dict(c)}')
     found = [y for _a, some in P.PR.in_processi(level, [range(s, s + 250) for s in range(1000, 7000, 250)], x.processes) for y in some]

@@ -47,13 +47,19 @@
 [faults] all FPGAs legalized in a single process; more processes at once than requested; --processi 0 accepted
 > Un file per FPGA, poi si lavora una FPGA per processo (memoria).
 
-[faults] memories not moved between FPGAs; memories not moved between FPGAs, on the command line; memories moved between FPGAs: the biggest group first, not the biggest memory; memories moved without those that they write; memories moved without what reads them; memories moved between FPGAs: none stays where it was; memories moved between FPGAs: to the one with most words; memories moved between FPGAs: the first try only; memories moved between FPGAs: more changed choices
-> Se in una FPGA le memorie non ci stanno, prima di rifiutare si rifà la divisione fra le FPGA, dal gruppo con la memoria più grande in giù: ogni memoria, con quello che la legge e quello che scrive, resta dov'è se ci sta, se no va dove ci sono meno parole; quando una non entra si cambia l'ultima scelta, fino a 1.000 volte.
+[faults] memories not moved between FPGAs; memories not moved between FPGAs, on the command line; memories moved without those that they write; memories moved without what reads them
+> Se in una FPGA le memorie non ci stanno, prima di rifiutare si rifà la divisione fra le FPGA, un gruppo alla volta: le memorie che devono restare insieme, con quello che le legge e quello che scrivono.
 
-[faults] memories moved between FPGAs: only the first search; memories moved between FPGAs: no search by the words of the group; memories moved between FPGAs: no search in the fullest FPGA
-> Se così non si trova si cerca altre due volte, dal gruppo con più parole in tutto in giù: prima allo stesso modo, poi mettendo ogni gruppo dove ci sono più parole.
+[faults] memories moved between FPGAs: those of more than 16,384 words not first; memories moved between FPGAs: the biggest memory first, not the biggest group
+> Prima i gruppi con una memoria oltre 16.384 parole (con N = 1 danno il doppio del posto a tutta la loro FPGA), poi quelli con più parole in tutto.
 
-[faults] memories moved between FPGAs: the operations do not count; memories moved between FPGAs: only the operations of the memories count; memories moved between FPGAs: the first ceiling is the average; memories moved between FPGAs: the ceiling grows three times at once
+[faults] memories moved between FPGAs: none stays where it was; memories moved between FPGAs: to the one with most words; memories moved between FPGAs: the first try only; memories moved between FPGAs: more changed choices; memories moved between FPGAs: only the second search; memories moved between FPGAs: the second search first
+> Ogni gruppo resta dov'è se ci sta, se no va dove ci sono meno parole; quando uno non entra si cambia l'ultima scelta, fino a 1.000 volte.
+
+[faults] memories moved between FPGAs: only the first search; memories moved between FPGAs: the second search puts the big ones together; memories moved between FPGAs: the second search spreads all of them
+> Se così non si trova si cerca una seconda volta, senza guardare dov'erano: i gruppi con una memoria oltre 16.384 parole dove ci sono meno parole, gli altri dove ce ne sono di più.
+
+[faults] memories moved between FPGAs: the operations do not count; memories moved between FPGAs: only the operations of the memories count; memories moved between FPGAs: the first ceiling is the average; memories moved between FPGAs: the ceiling grows three times at once; memories moved between FPGAs: the operations kept level only in the first search
 > Le operazioni si tengono in parti uguali: un tetto per ogni FPGA, da 1,1 volte la media in su (o da quello che serve comunque), il 10 % alla volta, finché una divisione si trova.
 
 [faults] memories moved also in a split given by hand
@@ -107,7 +113,7 @@
 [faults] second arrangement: the instructions do not count; second arrangement: the first ceiling is the average; second arrangement: only the first ceiling; second arrangement: the ceiling grows three times at once; second arrangement: other instructions in the core do not count; second arrangement: the fullest core first
 > Le istruzioni si tengono in parti uguali: un tetto per ogni core, contando anche quelle che ha già, da 1,1 volte la media in su, il 10 % alla volta, finché una sistemazione si trova; ogni memoria va nel core più vuoto.
 
-[faults] program too long: no second arrangement; too many registers: no second arrangement; second try only with N 1; second try only with one FPGA; second try also where a seed fits; second try after any refusal; second try: not on the command line; second try: only the first seed; second try: only the first seed, on the command line
+[faults] program too long: no second arrangement; too many registers: no second arrangement; second try only with N 1; second try only with one FPGA; second try also where a seed fits; second try after any refusal; second try: not on the command line; second try: only the first seed; second try: only the first seed, on the command line; second try: not with a memory without instructions
 > Lo stesso si prova, con tutti i semi, nelle FPGA dove nessun seme ci sta perché un core ha troppe istruzioni o troppi registri.
 
 [not a rule] what the refusal means

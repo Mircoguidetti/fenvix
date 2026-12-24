@@ -632,15 +632,16 @@ def tied_memories(groups, idle=(), ops=0):
 
 
 def read_and_written(r):
-    """memories of many widths, read straight at a register and written with operations of their own: the operations of a group are also before what is written."""
+    """memories of many widths, read straight at an input or a register and written with operations of their own: the operations of a group are also before what is written."""
     f = fnx.Fnx()
     f.nome, f.clock = 'read_and_written', 'clk'
     i = f.registro('i', 8, 1)
     f.prossimo(i, f.op('add', 8, [i, i]))
+    a = f.ingresso('a', 8)
     for j in range(r.randint(2, 5)):
         w = r.randint(1, 70)
         m, x = f.memoria(f'm{j}', w, r.randint(2, 200), f'm{j}'), f.registro(f'r{j}', w, j)
-        f.prossimo(x, f.op('memr', w, [m, i]))
+        f.prossimo(x, f.op('memr', w, [m, r.choice([a, i])]))
         for _ in range(r.randint(1, 3)):
             f.scrivi(m, f.op('extract', 1, [i], [r.randrange(8)]), i, f.op('add', w, [f.op('xor', w, [x, x]), x]))
         f.uscita(f'o{j}', x)
@@ -936,6 +937,7 @@ def level_memories(_s=0):
             ('one idle, N 4', many_memories([], [32000], 900), 1, O(4, 4, 4, (1,)), 0),
             ('too long, N 1', many_memories([13458, 10068], [], 508), 1, O(2, 1, 1, (1,)), 1),
             ('too long, N 4', many_memories([19224, 1811, 30466], [], 414), 1, O(8, 1, 4, (1,)), 1),
+            ('too long, N 4, one idle', many_memories([19224, 1811, 30466], [100], 414), 1, O(8, 1, 4, (1,)), 1),
             ('too long, two FPGAs', many_memories([13458, 10068] * 2, [], 1016), 2, O(2, 1, 1, (1,)), 1),
             ('too many registers, N 4', many_memories([20856, 8616, 1138, 21732], [], 174, True), 1, O(8, 1, 4, (1,)), 1),
             ('too many registers, only the second seed fits', many_memories([12892, 13967], [], 256, True), 1, O(2, 1, 1, (1, 2, 3)), 3)):
@@ -1045,29 +1047,32 @@ def ceilings(_s=0):
 def sure_split(s, fill):
     """groups of memories cut from the memory cores of F FPGAs, so an arrangement exists. -> (groups, F, options)"""
     r = random.Random(s)
-    F, M, N, shape = r.choice([2, 3, 4, 8]), r.choice([1, 2, 4]), r.choice([1, 4]), s % 4
-    room, cut = int((32768 if N > 1 else 16384) * fill), []
-    if shape == 0:                                            # small ones, all as big as the others, and a bank of them that stay together
-        size = r.choice([900, 1000, 1900, 2000, 4000])
-        there = room // size * M
-        bank = r.randint(there // 3 + 1, there)
-        cut = [([size] * bank, 0)] + [([size], p) for p in range(F) for _ in range(there - bank * (p == 0))]
-        cut[0] = ([size - 100 * (s % 8 == 0)] * bank, 0)
-    for p in range(F if shape else 0):
-        words = []
-        for _ in range(M):
-            if shape == 1:                                    # two or three in each core
-                sizes = [r.uniform(.6, 1) for _ in range(r.choice([2, 3]))]
-                words += [int(room * x / sum(sizes)) for x in sizes]
+    F, M, N, same, size, cut = r.choice([2, 3, 4, 8]), r.choice([1, 2, 4]), r.choice([1, 4]), r.choice([None, 0, 1, 2, 3]), r.choice([500, 900, 1000, 1900, 4000]), []
+    for p in range(F):
+        wide, shape, words = N == 1 and r.random() < .4, r.randrange(4) if same is None else same, []
+        room = int((32768 if N > 1 or wide else 16384) * fill)
+        for q in range(M):
+            left = room
+            if wide and q == 0:                               # the memory that gives twice the room to its FPGA
+                words.append(r.randint(16385, max(16385, room)))
+                left -= words[0]
+            if left < 10:
+                continue
+            if shape == 0:                                    # all as big as the others
+                words += [size] * (left // size)
+            elif shape == 1:                                  # up to three in each core
+                sizes = [r.uniform(.6, 1) for _ in range(r.choice([1, 2, 3]))]
+                words += [max(1, int(left * x / sum(sizes))) for x in sizes]
             elif shape == 2:                                  # any size
-                cuts = sorted(r.sample(range(1, room), r.choice([0, 2, 19])))
-                words += [b - a for a, b in zip([0, *cuts], [*cuts, room])]
+                cuts = sorted(r.sample(range(1, left), min(left - 1, r.choice([0, 2, 19]))))
+                words += [b - a for a, b in zip([0, *cuts], [*cuts, left])]
             else:                                             # a big one and many small
-                big, size = int(room * r.uniform(.4, .75)), r.choice([300, 900, 1500])
-                words += [big] + [size] * ((room - big) // size)
+                big, small = max(1, int(left * r.uniform(.4, .75))), r.choice([300, 900, 1500])
+                words += [big] + [small] * ((left - big) // small)
         r.shuffle(words)
+        together = r.choice([1, 1, 2] if shape == 1 else [1, 1, 5, 30, 200])       # up to so many that must stay in the same FPGA
         while words:
-            n = 1 if shape == 1 else r.choice([1, 1, 5, 30])
+            n = r.choice([1, together])
             cut.append((words[:n], p))
             words = words[n:]
     home = r.choice([lambda p: p, lambda _p: r.randrange(F), lambda _p: 0])                          # where they start: as cut, anywhere, all in one
@@ -1076,9 +1081,18 @@ def sure_split(s, fill):
     return groups, F, C.Opzioni(N * M, 1, N)
 
 
+def bank_beside(s):
+    """N 1: a bank that stays together and fits only beside a memory of more than 16,384 words, which is somewhere else; and single ones. -> like `sure_split`"""
+    r = random.Random(s)
+    k, F, size, single, big = r.choice([2, 4]), r.choice([2, 3]), r.choice([500, 900, 1500, 1800]), r.choice([1000, 2000]), r.choice([17000, 20000, 24000])
+    bank = [size] * int((32768 * k * .85 - big) // size)
+    singles = [[single]] * int(16384 // single * k * (F - 1) * r.uniform(.5, .9))
+    return [(w, [('m', f'm{j}')], 10, h) for j, (w, h) in enumerate(zip([[big], bank, *singles], [0, 1, *(r.randrange(F) for _ in singles)]))], F, C.Opzioni(k, 1, 1)
+
+
 def split_found(a):
     """does `spread_memories` find a split of `sure_split`? -> 'found', 'not found' or 'SBAGLIATO'"""
-    groups, F, o = sure_split(*a)
+    groups, F, o = sure_split(*a) if len(a) == 2 else bank_beside(*a)
     real = fronte.memory_groups
     fronte.memory_groups = lambda _g, _d: (list(groups), [0] * F)
     try:
@@ -1091,18 +1105,38 @@ def split_found(a):
     return 'found' if all(map(o.fits, there)) else 'SBAGLIATO'
 
 
+def split_uno(s):
+    """§3.2: memories that have room in the FPGAs are not refused, whatever their shape."""
+    what = split_found((s,) if s % 5 == 4 else (s, (.5, .7, .8, .9)[s % 5]))
+    return collections.Counter({what: 1} if what == 'found' else {'SBAGLIATO': 1, f'seme {s}: {what}': 1})
+
+
+FEW_SPLITS = 4, 14, 19, 63, 139, 164, 254, 359, 434, 463                   # quick ones, that the first search alone or another order do not find
+
+
 def sure_splits(_s=0):
-    """§3.2: up to 90 % full, memories that have room are not refused, whatever their shape."""
-    count = collections.Counter(split_found((s, (.5, .7, .8, .9)[s // 4 % 4])) for s in range(400))
-    count.update(split_found((s, .9)) for s in (1081, 1109))   # found only by the third search
-    count['SBAGLIATO'] += count['not found']
-    real, groups = fronte.memory_groups, [([900] * 32, [('m', 'bank')], 1, 0)] + [([1000], [('m', f'm{j}')], 1, j % 4) for j in range(40)]
-    try:                                                      # a bank that comes last in the first search: 3 of its 10 neighbours fit beside it, only the other 7 move
+    """§3.2: a few cases of `split_uno`, and what each search asks. The others are in `room`."""
+    count = sum(map(split_uno, FEW_SPLITS), collections.Counter())
+    real, spread, asked = fronte.memory_groups, fronte._spread, []
+    groups = [([900] * 32, [('m', 'bank')], 1, 0)] + [([1000], [('m', f'm{j}')], 1, j % 4) for j in range(40)]
+    try:                                                      # 3 of the 10 neighbours of the bank fit beside it, only the other 7 move
         fronte.memory_groups = lambda _g, _d: (list(groups), [0] * 4)
         after = fronte.spread_memories(None, types.SimpleNamespace(F=4, blocco_pozzo={}), C.Opzioni(2, 2, 4).fits)
         count['only those that must move' if sum(after[keys[0]] != home for _w, keys, _n, home in groups) == 7 else 'SBAGLIATO'] += 1
+        some = [([9], 'c'), ([5, 5], 'b'), ([16384, 1], 'a'), ([16385], 'wide'), ([20000, 1], 'wider'), ([9000, 9000], 'tied')]
+        fronte.memory_groups = lambda _g, _d: ([(w, [n], 10, 0) for w, n in some], [0, 0])
+        for first in (1, 2, 3):                               # the first call that finds something: the ceilings after it ask in the same way
+            asked.clear()
+            fronte._spread = lambda groups, _free, _F, _fits, _ceiling, stay, first=first: asked.append((*(k[0] for _w, k, _n, _h in groups), stay)) or ([0] * 6 if len(asked) == first else None)
+            fronte.spread_memories(None, types.SimpleNamespace(F=2, blocco_pozzo={}), None)
+            order = ('wider', 'wide', 'tied', 'a', 'b', 'c')
+            right = [(*order, True), (*order, False)][:first] + ([(*order, first == 1)] * 7 if first < 3 else [])
+            count['searches in order' if asked == right else 'SBAGLIATO'] += 1
+        fronte._spread = spread                               # without `stay`: the wide ones apart, the others together
+        where = fronte._spread([([20000], 0, 1, 1), ([20000], 0, 1, 1), ([9000], 0, 1, 0), ([100], 0, 1, 1)], [0] * 3, 3, lambda _w, _limit: True, 9, False)
+        count['where the second search puts them' if where == [0, 1, 0, 0] else 'SBAGLIATO'] += 1
     finally:
-        fronte.memory_groups = real
+        fronte.memory_groups, fronte._spread = real, spread
     return count
 
 
@@ -1130,7 +1164,8 @@ def split_memories(_s=0):
             r = random.Random(s)
             F, n = r.randint(2, 3), r.randint(1, 6)
             groups = sorted(((sorted((r.randint(1, 60) for _ in range(r.randint(1, 2))), reverse=True), [('m', f'm{j}'), ('r', f'r{j}')], r.randint(1, 50), r.randrange(F))
-                             for j in range(n)), key=lambda x: (-max(x[0]), x[1]))
+                             for j in range(n)), key=lambda x: (max(x[0]) <= 40, -sum(x[0])))
+            fronte.WIDE = 40
             free = [r.randint(0, 40) for _ in range(F)]       # operations of no group
             fronte.memory_groups = lambda _g, _d, groups=groups, free=free: (groups, free)
             fits = lambda words, _limit=None, s=s: sum(words) <= (100 if s % 2 or max(words) <= 40 else 150)           # like N 1: a big memory brings more room
@@ -1160,11 +1195,11 @@ def split_memories(_s=0):
         count['1,000 changed choices'] += fronte.SPLIT_STEPS == dividi4.FEW_STEPS == 1000
         for steps in range(10):
             fronte.SPLIT_STEPS = steps
-            found = fronte._spread(groups, [0, 0], 2, fits, 5, False)
+            found = fronte._spread(groups, [0, 0], 2, fits, 5, True)
             count['the limit counts the changed choices' if (found is not None) == (steps >= 5) and set(tried) == {steps} else 'SBAGLIATO'] += 1
             tried.clear()
     finally:
-        fronte.memory_groups, fronte.SPLIT_STEPS = real, 1000
+        fronte.memory_groups, fronte.SPLIT_STEPS, fronte.WIDE = real, 1000, 16384
     O = C.Opzioni
     for name, f, F, o in (
             ('used and idle', *room_case(9)[:3]), ('four FPGAs', *room_case(17)[:3]),
@@ -2442,10 +2477,15 @@ GUASTI = [                                                    # (nome, regola de
     ('second try: not on the command line', '3.4', testo(C, 'r, nome = compila_una(q, o, seme, passi, tab, level)', 'r, nome = compila_una(q, o, seme, passi, tab, False)'), disk_again),
     ('second arrangement: the first ceiling is the average', '3.4', testo(dividi4, 'busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k)', 'busy, sum(g.pesi) / k)'), ceilings),
     ('memories not moved between FPGAs, on the command line', '3.2', testo(C, 'processi=processi, detto=detto, fits=o.fits)', 'processi=processi, detto=detto)'), disk_again),
-    ('memories moved between FPGAs: the biggest group first, not the biggest memory', '3.2', testo(fronte, '(lambda x: -max(x[0]), False), ', ''), split_memories),
-    ('memories moved between FPGAs: only the first search', '3.2', testo(fronte, ', (lambda x: -sum(x[0]), False), (lambda x: -sum(x[0]), True))', ',)'), sure_splits),
-    ('memories moved between FPGAs: no search by the words of the group', '3.2', testo(fronte, '(lambda x: -sum(x[0]), False), ', ''), sure_splits),
-    ('memories moved between FPGAs: no search in the fullest FPGA', '3.2', testo(fronte, ', (lambda x: -sum(x[0]), True))', ')'), sure_splits),
+    ('memories moved between FPGAs: those of more than 16,384 words not first', '3.2', testo(fronte, '(max(x[0]) <= WIDE, -sum(x[0]))', '-sum(x[0])'), sure_splits),
+    ('memories moved between FPGAs: the biggest memory first, not the biggest group', '3.2', testo(fronte, '(max(x[0]) <= WIDE, -sum(x[0]))', '-max(x[0])'), sure_splits),
+    ('memories moved between FPGAs: only the first search', '3.2', testo(fronte, 'for stay in (True, False):', 'for stay in (True,):'), sure_splits),
+    ('memories moved between FPGAs: only the second search', '3.2', testo(fronte, 'for stay in (True, False):', 'for stay in (False,):'), sure_splits),
+    ('memories moved between FPGAs: the second search first', '3.2', testo(fronte, 'for stay in (True, False):', 'for stay in (False, True):'), sure_splits),
+    ('memories moved between FPGAs: the second search puts the big ones together', '3.2', testo(fronte, 'sign = 1 if stay or max(words) > WIDE else -1', 'sign = 1 if stay else -1'), sure_splits),
+    ('memories moved between FPGAs: the second search spreads all of them', '3.2', testo(fronte, 'sign = 1 if stay or max(words) > WIDE else -1', 'sign = 1'), sure_splits),
+    ('memories moved between FPGAs: the operations kept level only in the first search', '3.2', testo(fronte, 'while ceiling < top:', 'while ceiling < top and stay:'), sure_splits),
+    ('second try: not with a memory without instructions', '3.4', testo(dividi4, "    try:\n        if level:\n            raise ErroreDividi(LEVEL)\n        return _memorie_o8", "    try:\n        if level and not sole:\n            raise ErroreDividi(LEVEL)\n        return _memorie_o8"), level_memories),
     ('memories moved between FPGAs: the operations do not count', '3.2', testo(fronte, 'if load[p] + size <= ceiling and fits(', 'if fits('), split_memories),
     ('memories moved between FPGAs: only the operations of the memories count', '3.2', testo(fronte, 'steps = [], [choices(0)], 0\n    while len', 'steps = [], [choices(0)], 0\n    load = [0] * F\n    while len'), split_memories),
     ('memories moved between FPGAs: the first ceiling is the average', '3.2', testo(fronte, 'max(HIGHER * top / d.F,', 'max(top / d.F,'), ceilings),
@@ -2454,8 +2494,8 @@ GUASTI = [                                                    # (nome, regola de
     ('no second arrangement with more FPGAs, N > 1', '3.4', testo(dividi4, "        return _memorie_o8(g, pezzo, k, M, gruppi, sole)\n    except ErroreDividi as e:\n", "        return _memorie_o8(g, pezzo, k, M, gruppi, sole)\n    except ErroreDividi as e:\n        if any(x['nome'].startswith('x:') for x in W.ingressi.values()):\n            raise\n"), split_memories),
     ('memories not moved between FPGAs', '3.2', testo(fronte, '            if other:\n', '            if False:\n'), split_memories),
     ('memories moved without what reads them', '3.2', testo(fronte, 'for (_w, keys, _n, _h), p in zip(groups, where) for key in keys', 'for (_w, keys, _n, _h), p in zip(groups, where) for key in keys[:1]'), split_memories),
-    ('memories moved between FPGAs: none stays where it was', '3.2', testo(fronte, 'else lambda p: (p != home, sum(there[p]), p)', 'else lambda p: (sum(there[p]), p)'), split_memories),
-    ('memories moved between FPGAs: to the one with most words', '3.2', testo(fronte, 'else lambda p: (p != home, sum(there[p]), p)', 'else lambda p: (p != home, -sum(there[p]), p)'), split_memories),
+    ('memories moved between FPGAs: none stays where it was', '3.2', testo(fronte, '(stay and p != home, sign', '(sign'), split_memories),
+    ('memories moved between FPGAs: to the one with most words', '3.2', testo(fronte, 'sign * sum(there[p]), p)', '-sum(there[p]), p)'), split_memories),
     ('memories moved between FPGAs: the first try only', '3.2', testo(fronte, 'if not where or steps > SPLIT_STEPS:', 'if True:'), split_memories),
     ('memories moved between FPGAs: more changed choices', '3.2', testo(fronte, 'SPLIT_STEPS = 1000 ', 'SPLIT_STEPS = 3000 '), split_memories),
     ('memories moved also in a split given by hand', '3.2', testo(fronte, 'if not divisione:', 'if True:'), split_memories),
@@ -2645,6 +2685,8 @@ def main():
         male += ['riparto'] * bool(c['SBAGLIATO'] or not c['riparti con istruzioni spostate'])
     if vuole('room'):
         c = gira(x.processi, room_uno, x.da, max(100, x.quanti // 10), 'P2, chips made to have room for their memories')
+        male += ['room'] * bool(c['SBAGLIATO'])
+        c = gira(x.processi, split_uno, x.da, x.quanti, 'P2, groups of memories that have room in the FPGAs')
         male += ['room'] * bool(c['SBAGLIATO'])
     if vuole('disco'):
         c = gira(x.processi, disco_uno, x.da, max(100, x.quanti // 10), 'P2, la strada della riga di comando contro quella in memoria')

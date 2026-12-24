@@ -152,7 +152,7 @@ def _repack(W, g, pezzo, k, places, room, refusal):
             busy[b] += g.pesi[v]
     where, stopped = _pack(sizes, places, room)                 # is there an arrangement at all?
     if where is None:
-        raise ErroreDividi(f'{refusal} (none found in {PACK_STEPS} steps: there may be one)' if stopped else str(refusal))
+        raise ErroreDividi(f'{refusal} (none found in {PACK_STEPS} steps: there may be one)' if stopped and sum(sizes) <= len(places) * room else str(refusal))
     where = _level(sizes, weights, places, room, busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k) or where
     pezzo, mem = list(pezzo), dict(zip(order, where))
     for m, v in g.memoria_di.items():                           # all the LLD and LST of a memory are one vertex
