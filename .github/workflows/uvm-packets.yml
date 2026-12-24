@@ -1,0 +1,78 @@
+# UVM packets (docs/rtl-fpga/uvm-packets/PIANO.md): the same runs with today's bench and with the packets, on the three chips.
+# Starts at every push of the trigger file; its lines are the parts to run (3x3, 3x3f, 5x5, lr10-AGENTS). Free standard machines, at most 6.
+# The chip Verilog has no license: it is downloaded on the machine and never printed or uploaded; the logs hold only counts, hashes and
+# the messages of the bench.
+name: uvm-packets
+on:
+  push:
+    branches: [claude/agenti, claude/project-thread-jv8p6b]
+    paths:
+      - lab/rtl-fpga/uvm-packets/ci-trigger.txt
+permissions:
+  contents: read
+concurrency:
+  group: uvm-packets
+jobs:
+  parts:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "list=$(grep -E '^(3x3f?|5x5|lr10-[0-9]+)$' lab/rtl-fpga/uvm-packets/ci-trigger.txt | python3 -I -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+  run:
+    needs: parts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        part: ${{ fromJSON(needs.parts.outputs.list) }}
+    env:
+      DEST: /home/runner/strumenti
+      FNX_STRUMENTI: /home/runner/strumenti
+      DEMO: /home/runner/parendi
+      R: lab/rtl-fpga/uvm-reference-bench
+      P: lab/rtl-fpga/uvm-packets
+    steps:
+      - uses: actions/checkout@v4
+      - name: packages, disk and swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q autoconf bison clang lld llvm python3-venv make g++ perl
+          sudo fallocate -l 24G /swap-fnx && sudo chmod 600 /swap-fnx && sudo mkswap /swap-fnx && sudo swapon /swap-fnx
+          free -g; df -h / | tail -1; nproc
+      - name: tools
+        run: bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
+      - name: chip and program
+        run: |
+          case ${{ matrix.part }} in
+            3x3)   bash $R/prepare.sh BigRocket3x3CoreMeshConfig "$HOME/chip"; N=6;;
+            3x3f)  bash $R/prepare.sh BigRocket3x3CoreMeshConfig "$HOME/chip" faulty; N=6;;
+            5x5)   bash $R/prepare.sh BigRocket5x5CoreMeshConfig "$HOME/chip"; N=22;;
+            lr10*) bash $R/prepare.sh BigRocket10x10CoreMeshConfig "$HOME/chip"; N=97;;
+          esac
+          python3 -I $R/sw/make_hex.py "$HOME/program.hex" $N 3
+          sha256sum "$HOME/program.hex"
+      - name: build
+        run: |
+          case ${{ matrix.part }} in lr10-*) export JOBS=2; T=${{ matrix.part }}; T=$((${T#lr10-} - 2));; *) T=;; esac
+          time bash $P/build.sh both "$HOME/chip" "$HOME/out" $T > "$RUNNER_TEMP/build.log" 2>&1 && rc=0 || rc=$?
+          grep -cE '^%Warning' "$RUNNER_TEMP/build.log" || true
+          grep -E '^%Error|^- Verilator: Wall' "$RUNNER_TEMP/build.log" | cut -c1-160 || true
+          free -g; exit $rc
+      - name: run
+        run: |
+          (while sleep 300; do date -u +%T; free -m | sed -n 2p; done) &
+          export LIMIT=12000
+          case ${{ matrix.part }} in
+            3x3)    bash $P/check_live.sh "$HOME/out" "$HOME/program.hex" "1 2 4 8" "1 2 3" 0 "$HOME/result.txt";;
+            3x3f)   bash $P/check_live.sh "$HOME/out" "$HOME/program.hex" "1 2 4 8" 1 "1 2 3 4 5 6 7" "$HOME/result.txt";;
+            5x5)    bash $P/check_live.sh "$HOME/out" "$HOME/program.hex" "14 22 24" "1 2 3" 0 "$HOME/result.txt";;
+            lr10-*) T=${{ matrix.part }}; bash $P/check_live.sh "$HOME/out" "$HOME/program.hex" ${T#lr10-} 1 0 "$HOME/result.txt" +WINDOW=120000 +MAX_OPEN=300000;;
+          esac
+          cat "$HOME/result.txt"
+          ! grep -q DIFFER "$HOME/result.txt" && grep -q '| SAME' "$HOME/result.txt"
