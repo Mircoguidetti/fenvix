@@ -1,0 +1,4 @@
+hour,2.268
+short_run,1h,2.27,cap 2.25h,5.10
+small_engine,20h,45.36,cap 30h,68.04
+total_with_synthesis,57-68,cap,93

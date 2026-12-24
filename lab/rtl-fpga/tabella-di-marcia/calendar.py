@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Calendar of the roadmap. Counts calendar days, day 0 = evening of 25/12/2026. Durations are ESTIMATES (works.csv).
 Way 1: recursive visit, start = latest end of the works it waits for. Way 2 is calendar.awk (repeated relaxation).
+An other list of works can be given as argument (works-late-use.csv: the 32 vCPU are used only in stage 5).
 Two cases: plan (days) and trouble (days + trouble). Also: latest day for the quota without moving the 5.5x number."""
-import csv, datetime, functools, os
+import csv, datetime, functools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-W = {r["id"]: r for r in csv.DictReader(open(os.path.join(HERE, "works.csv")))}
+W = {r["id"]: r for r in csv.DictReader(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "works.csv")))}
 DAY0 = datetime.date(2026, 12, 25)
 
 

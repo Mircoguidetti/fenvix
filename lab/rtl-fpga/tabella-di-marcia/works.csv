@@ -16,7 +16,11 @@ V1,4,2,S1 M1,Verilator measured by us on lr10 on a big rented CPU (2 days of wai
 T1,14,0.5,L2 V1,30 syntheses in blocks; trouble = wait for a yes
 T2,7,0,T1 H1,tests on 1 real FPGA
 T3,2.5,0,T2,reviews of phase 3
-X1,4,0,,exchange measured on 8 real FPGAs (needs the 192 vCPU quota)
+Q1,2,1,,second short run on 1 FPGA with the public AWS image: active barrier and repeatability (barrier.c to be added to the kit; review and yes)
+QK,3,2,E3,small CL with the exchange and few cores for 1 FPGA: kit and AFI script and small loader and host side playing the other FPGAs
+Q2,4,3,QK V1,one synthesis of the small CL then about 20 h on 1 real FPGA
+QR,7,14,Q1 Q2,192 vCPU asked again with the 32 in use: wait for AWS (the first answer took 4.2 days)
+X1,4,0,QR,exchange measured on 8 real FPGAs (needs the 192 vCPU quota)
 F1,7,0.5,T3 X1,20 syntheses for 8 FPGAs; trouble = wait for a yes
 F2,7,21,F1,THE 5.5x NUMBER on 8 FPGAs; trouble = below 5.5x and one turn of compiler work
 F3,2,0,F2,reviews of phase 4

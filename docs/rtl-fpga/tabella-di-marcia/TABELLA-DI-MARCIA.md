@@ -10,8 +10,8 @@ Questo documento mette in fila i lavori di `PIANO-v4.md` e dice chi li fa. Non c
 - **Il 5,5× si prova in un punto solo: la tappa 6.** Prima ci sono solo stime e controlli che evitano di spendere per niente.
 - **Sulla carta oggi il motore ci arriva:** da 7,8 a 10,5 volte a 250 MHz (STIMATO). Vale se il circuito regge il clock, se 324 core stanno in ogni FPGA, se lo scambio fra le 8 FPGA dura quanto stimato (2,7-6,4 µs), se passa la revisione il programma nuovo che manda i dati prima, e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
 - **Con un banco UVM il cliente vede meno velocità del motore da solo** (§3): con un motore da 5,5× e i pacchetti UVM, circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (STIMATO). È la domanda aperta per Mirco.
-- **Quando:** il numero vero verso il **10 febbraio 2027** se tutto va liscio, verso il **14 marzo** con un intoppo nei punti più a rischio. Prodotto pronto: 1 marzo, o 3 aprile (STIMATO). I 4 mesi della tua regola finiscono il 16 aprile.
-- **La cosa più urgente che puoi fare solo tu:** la quota AWS per 8 FPGA. Ne servono 192, il 21/12 ne avevi 32. Per tenere il 10 febbraio serve entro il **23 gennaio**; per misurare lo scambio prima di spendere 299 € servirebbe già il **30 dicembre**. Dopo il 23, ogni giorno sposta il numero di un giorno. Se AWS dice no o non risponde, le alternative sono in §4.
+- **Quando:** il numero vero verso il **10 febbraio 2027** se tutto va liscio, verso il **18 marzo** con un intoppo nei punti più a rischio. Prodotto pronto: 1 marzo, o 6 aprile (STIMATO). I 4 mesi della tua regola finiscono il 16 aprile.
+- **La quota AWS per 8 FPGA:** AWS ha dato 32 vCPU il 19/12, e per averne 192 prima bisogna usare le 32 (lo dice Mirco: risposta chiusa, non si chiede più). 32 vCPU sono una FPGA. Quindi le usiamo **subito, con lavoro che serve comunque**: una corsa breve verso il 27/12, poi il nostro motore piccolo su una FPGA vera verso l'8/01, e si richiedono le 192. Così il 10 febbraio regge (STIMATO); usandole solo nella tappa 5 si va al 14 febbraio, e con gli intoppi il prodotto va oltre i 4 mesi. Strada, costi e alternative in `QUOTA-AWS.md`.
 
 ## 2. Le tappe
 Ogni tappa finisce con una prova. Se la prova non passa non si va avanti a spendere: si usa la riga "se va male".
@@ -22,6 +22,7 @@ Ogni tappa finisce con una prova. Se la prova non passa non si va avanti a spend
 | 2 | **Sintesi di prova del core v4** | 27/12 | il clock vero del core | una correzione e una seconda sintesi, poi la strada B, che sulla carta arriva anche lei | **Mirco lancia e raccoglie**, Claude legge e applica la regola già scritta |
 | 3 | **Motore completo sulla carta:** scambio collegato, programma host, compilatore finale, lr10 con la sua memoria e un programma vero dentro il motore | 07/01 | lr10 dal reset dà gli stessi risultati di Verilator, e sta nei limiti del core | altri semi. Se non ci sta ancora, **decide Mirco** (per esempio meno core) | Claude |
 | 4 | **Cancello del 5,5× sulla carta:** sintesi alla taglia di lr10, e Verilator misurato da noi (§3) | 04/01 | clock vero × programma vero ≥ 5,5 volte Verilator | le 30 sintesi non partono. Prima si corregge gratis il punto lento; se non basta **decide Mirco** | **Mirco dice sì alla spesa e lancia**, Claude fa il conto |
+| 4b | **Usare le 32 vCPU, poi richiedere le 192** (`QUOTA-AWS.md`) | uso 08/01, risposta verso il 15/01, scambio su 8 FPGA 19/01 | il motore piccolo e lo scambio girano su una F2 vera, e AWS dà le 192 | 48 vCPU (due FPGA), Oregon, supporto AWS, e più uso con la tappa 5 | **sì alle ore da Mirco**, che manda anche la domanda. Claude prepara tutto |
 | 5 | **Una FPGA vera:** 30 sintesi a blocchi, poi PicoRV32 e Rocket sulla scheda | 27/01 | stessi risultati di Verilator a ogni ciclo | catena della fase 3 | **sì alla spesa e accesso AWS da Mirco** |
 | 6 | **Otto FPGA: IL NUMERO** | **10/02**, revisioni 12/02 | **≥ 5,5×, misurato come in §3** | si lavora sul compilatore e si rimisura, fino al 16/04. Poi decide Mirco | **quota 192, sì alla spesa e accesso AWS da Mirco** |
 | 7 | **UVM sul motore vero** | 22/02 | stesso esito del banco con Verilator e con le FPGA; banco compreso, almeno **2,45×** Verilator e costo più basso, sul test di riferimento (8 ore, chip come lr10: è l'obiettivo 2 del piano) | si alleggeriscono ancora i pacchetti. Sotto 2,45× **decide Mirco** | **sì alla spesa e accesso AWS da Mirco** |
@@ -66,7 +67,7 @@ Perché il Piano B conta: su 280 aziende guardate, 18 nominano Verilator e 83 no
 Il motore non passa i 250 MHz: dove ne servono di più, il 5,5× non c'è.
 
 Con 140 MHz il 3× sulla carta c'è quasi sempre, il 5,5× no. **Proposta: per far partire le 30 sintesi conta il 5,5×, non i 140 MHz del 3×.** Con i numeri di oggi vuol dire circa 177 MHz, con uno scambio fra FPGA sotto circa 9-10 µs. Il conto si rifà nella tappa 4 con i numeri veri.
-**Rischio da sapere prima di pagare la tappa 5:** il piano voleva misurare lo scambio su 8 FPGA prima delle 30 sintesi. Se la quota arriva entro il 30/12 si fa così. Se no, le 30 sintesi (299 €) partono con lo scambio stimato, e lo scrivo accanto alla domanda.
+**Rischio da sapere prima di pagare la tappa 5:** il piano voleva misurare lo scambio su 8 FPGA prima delle 30 sintesi. Le 192 arrivano verso il 15/01 e lo scambio su 8 FPGA si misura verso il 19/01: a quel punto le 30 sintesi, partite il 4/01, sono **quasi tutte pagate**. Il freno vero è prima: dopo i primi 2 blocchi (10 sintesi, circa 100 €) ci si ferma e si guarda Q2, cioè lo scambio su **una** FPGA vera (verso l'8/01). Se Q2 va male, le altre 20 non partono. Resta il rischio di 8 FPGA insieme; aspettare anche quello costerebbe circa 10 giorni (numero verso il 21/02).
 
 **Come si misura nella tappa 6** (deciso da Claude, da rivedere):
 - chip lr10 (97 core), acceso dal reset con un programma vero, su una f2.48xlarge;
@@ -103,9 +104,10 @@ Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi ca
 
 | Quando | Cosa | Costo STIMATO, tetto |
 | --- | --- | --- |
-| **Adesso** | dire cosa ha risposto AWS sulla quota da 192 | 0 € |
+| **Adesso** | sì a usare le 32 vCPU: corsa breve e circa 20 ore su una FPGA (`QUOTA-AWS.md`) | circa 48 €, tetto 73 €. Le 20 ore si tolgono dalla tappa 5; la sintesi che serve (9-20 €) è dentro le 5 già approvate, ma dopo non resta riserva |
+| Verso l'8/01 | mandare ad AWS il testo pronto per le 192 | 0 € |
 | **Quando puoi** | il 5,5× vale per il motore da solo, o anche con UVM? (§3) | 0 € |
-| Se AWS dice no o tace | sì a rifare la domanda ogni 7 giorni, a chiederla anche per l'Oregon, o a un mese di supporto AWS | 0 €, il supporto 33 € |
+| Se AWS dice ancora no | sì a chiedere 48, poi l'Oregon, poi un mese di supporto AWS | 0 € la domanda; misura con 2 FPGA 17,80 €; supporto 33 € |
 | 25/12, 18-20 | lanciare la sintesi, controllo dopo 2 ore | 8,40 €, tetto 17,40 €. Già approvata |
 | 26/12 mattina | raccogliere entro le 11:35 se lanci alle 18, entro le 13:35 se lanci alle 20. Se dice che non è finita, rilanciare lo stesso comando. Alle 12:20 (o 14:20) la macchina si cancella e i dati si perdono. Valgono gli orari che stampa il lancio | dentro la riga sopra |
 | Se la prima sintesi va male | lanciare la seconda, dopo la correzione | 9-20 €, dentro le 5 |
@@ -124,7 +126,7 @@ Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi ca
 | Metà febbraio | sì ai minuti di GitHub Actions per la prova in CI | da vedere |
 | Prima del lancio | prezzo, chi firma le vendite (AWS Marketplace), "live" | – |
 
-Totale stimato delle fasi: 1.752 € con IVA, più le 5 sintesi (fino a 75 €) e Verilator (19 €). Con i circa 110 € in più della prova UVM fa circa 1.956 €. Il tetto con tutte le riserve è circa 4.022 € (i 110 € sono una stima, non un tetto). Restano fuori P2 su AWS (tetto 12 €), il supporto AWS (33 €) e le voci "da vedere" e "da chiedere" (`PIANO-v4.md` §7).
+Totale stimato delle fasi: 1.752 € con IVA, più le 5 sintesi (fino a 75 €) e Verilator (19 €). Con i circa 110 € in più della prova UVM e la corsa breve sulle 32 vCPU (2,30 €, tetto 5,10 €) fa circa 1.958 €. Il tetto con tutte le riserve è circa 4.027 € (i 110 € sono una stima, non un tetto). Restano fuori P2 su AWS (tetto 12 €), il supporto AWS (33 €) e le voci "da vedere" e "da chiedere" (`PIANO-v4.md` §7).
 **Per disturbarti meno (proposta):** un sì per fase copre tutta la fase fino al suo tetto; se il tetto si avvicina mi fermo. E le 30 sintesi vanno a blocchi da 5: se il core è già a posto dopo 10, le altre non si pagano.
 Restano sempre tue: toccare un thread che sta lavorando (messaggi, interruzioni, riavvii), cancellazioni, messaggi a persone o aziende, pagine pubbliche, `main`, cambio di prodotto o di cliente.
 
@@ -154,7 +156,7 @@ Restano nel piano, ma non devono rubare tempo alle tappe 1-7:
 ## 7. Cosa ho verificato / cosa NON ho verificato
 - **Verificato nei file del ramo:** stato dei 4 lavori, regole della sintesi, costi, dipendenze. Date e clock rifatti in due modi, con lo stesso risultato (`lab/rtl-fpga/tabella-di-marcia/`).
 - **STIMATO:** tutte le date. Vengono dalle durate di `PIANO-v4.md`; alcune, che il piano non ha, sono mie (chiusura di compilatore, UVM e traduttore, memoria di lr10 nel motore, banco di riferimento, coda degli invii nelle LUT, attesa dei tuoi sì). Finora il lavoro sul motore è andato molto più veloce del piano, UVM più lento.
-- **NON verificato:** il clock vero, se 324 core ci stanno, lo scambio con 8 FPGA, lr10 con un programma vero, un banco UVM vero sul nostro motore, quanto alleggeriscono i pacchetti, la velocità di Verilator su una macchina di oggi, la risposta di AWS dopo il 21/12.
+- **NON verificato:** il clock vero, se 324 core ci stanno, lo scambio con 8 FPGA, lr10 con un programma vero, un banco UVM vero sul nostro motore, quanto alleggeriscono i pacchetti, la velocità di Verilator su una macchina di oggi, quanto uso delle 32 vCPU basta ad AWS per darne 192.
 - **Le date non contano** una fase bloccata a lungo, né il passaggio alla strada B (circa 5 giorni in più per lo scambio veloce).
 
 ## 8. Revisioni
@@ -168,3 +170,5 @@ gstack 1.114.1.0 (commit 225af30), letto e seguito a mano; revisore esterno = un
 | 4, solo correzioni | – | – | 0 / 0 / 1 / 2 **PULITO** (`gstack/08`) | corretti tutti: totale con i 110 €, una cella UVM, una virgola. Aggiunte le regole di Mirco del 24/12 su thread, gstack e lavori da far partire |
 | 5, versione breve | – | – | 0 / 1 / 2 / 1 (`gstack/09`) | corretti tutti in `SINTESI.md`: domanda aperta sul 5,5× con UVM, condizioni del 7,8-10,5×, misura dello scambio e altri sì, costo più basso |
 | 6, versione breve | – | – | 0 / 0 / 0 / 1 **PULITO** (`gstack/10`) | corretto: accesso AWS per le tappe 5-8 |
+| 7, quota AWS | – | 0 / 1 / 5 / 3 (`gstack/11`) | 0 / 1 / 1 / 4 (`gstack/12`) | corretti tutti: freno sulle 30 sintesi spostato a Q2, immagine FPGA e S3, ordine dei lavori, confronto con l'uso tardi rifatto, sintesi senza riserva, totali |
+| 8, quota AWS | – | – | 0 / 0 / 0 / 1 **PULITO** (`gstack/13`) | corretto: aspettare lo scambio su 8 FPGA costa 10 giorni, non 14 |

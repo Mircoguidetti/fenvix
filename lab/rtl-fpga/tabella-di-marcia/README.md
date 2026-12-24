@@ -9,4 +9,6 @@ python3 -I clock55.py > clock55.txt                   # times Verilator and cloc
 awk -f clock55.awk ../compilatore-v4/unfinished/part2/logs/batches-measure.txt > clock55-awk.txt   # way 2, new programs
 ```
 
+`works-late-use.csv` is the same calendar with the 32 vCPU used only in stage 5: `python3 -I calendar.py works-late-use.csv > calendar-late-use.txt` (way 2: `awk -F, -f calendar.awk works-late-use.csv`). `quota32.py` and `quota32.awk`: cost of the early use, two ways.
+
 `python3 -I uvm55.py > uvm55.txt` and `awk -f uvm55.awk`: speed seen by a customer with a UVM bench, two ways.
