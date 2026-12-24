@@ -113,13 +113,17 @@ class bench_test extends uvm_test;
   endfunction
   function void report_phase(uvm_phase phase);
     string s = $sformatf("agents %0d, cores %0d, laps %0d | requests: memory %0d", cfg.agents, cfg.cores, cfg.laps, env.mem.mon.requests);
-    int unsigned quiet = 0;
+    int unsigned quiet = 0, upgrades = 0;
     if (env.mmio != null) s = {s, $sformatf(", mmio %0d", env.mmio.mon.requests)};
     foreach (env.tile[i]) begin
       s = {s, $sformatf(", core %0d %0d (%0d back)", i, env.tile[i].mon.requests, env.tile[i].mon.gives)};
+      upgrades += env.tile[i].mon.upgrades;
       if (env.tile[i].mon.longest_quiet > quiet) quiet = env.tile[i].mon.longest_quiet;
     end
-    `uvm_info("REQUESTS", s, UVM_NONE)
+    `uvm_info("REQUESTS", $sformatf("%s | reader to writer: %0d", s, upgrades), UVM_NONE)
     `uvm_info("QUIET", $sformatf("longest silence: memory %0d cycles, cores %0d; window %0d", env.mem.mon.longest_quiet, quiet, cfg.window), UVM_NONE)
+    if (env.mem.mon.longest_quiet > quiet) quiet = env.mem.mon.longest_quiet;
+    if (env.sb.done && 2 * quiet > cfg.window)
+      `uvm_warning("QUIET", $sformatf("+WINDOW=%0d is less than twice the longest silence, use at least %0d", cfg.window, 2 * quiet))
   endfunction
 endclass

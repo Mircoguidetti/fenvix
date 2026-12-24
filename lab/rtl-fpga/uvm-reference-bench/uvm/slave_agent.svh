@@ -7,7 +7,6 @@ class tl_req extends uvm_sequence_item;
   bit [63:0] data[$];
   bit [7:0]  mask[$];
   int unsigned cycle;                       // when the request was complete
-  bit [63:0] answer[$];                     // data of the answer, filled in by the monitor
   `uvm_object_utils(tl_req)
   function new(string name = "tl_req"); super.new(name); endfunction
   function bit is_put(); return opcode inside {3'd0, 3'd1}; endfunction
@@ -32,6 +31,7 @@ virtual class bench_monitor extends uvm_monitor;
   bit watching = 1;                         // cleared when this agent may go quiet
   bit abort = 0;                            // a request never closed: the run must stop
   int unsigned longest_quiet = 0;
+  int unsigned windows = 0;                 // windows checked
   protected int unsigned last_req, win_start, win_reqs = 0;
   protected bit started = 0;
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
@@ -48,9 +48,11 @@ virtual class bench_monitor extends uvm_monitor;
   function void traffic_check();            // once per cycle
     if (!watching) return;
     if (bif.cycle - win_start < cfg.window) return;
+    windows++;
     if (win_reqs == 0) begin
       `uvm_error("TRAFFIC", $sformatf("%s: no request from cycle %0d to %0d%s", who, win_start, bif.cycle,
                  started ? "" : ", and none before"))
+      if (bif.cycle - last_req > longest_quiet) longest_quiet = bif.cycle - last_req;
       watching = 0;                         // one message is enough
     end
     win_start = bif.cycle; win_reqs = 0;
@@ -82,6 +84,7 @@ class slave_monitor extends bench_monitor;
   task run_phase(uvm_phase phase);
     tl_req r, q;
     int a_left = 0, d_left = 0;
+    bit [7:0] lanes;
     forever begin
       @(vif.mon);
       if (bif.reset) continue;
@@ -100,6 +103,10 @@ class slave_monitor extends bench_monitor;
                      || vif.mon.a_address != r.address)
           bad("control changed inside a burst on channel A");
         if (vif.mon.a_corrupt) bad("corrupt on channel A");
+        // bytes of this beat that the request covers: PutFullData and Get must name them all, PutPartialData only some of them
+        lanes = r.size >= 3 ? 8'hff : 8'((1 << (1 << r.size)) - 1) << r.address[2:0];
+        if (r.opcode == 3'd1 ? (vif.mon.a_mask & ~lanes) != 0 : vif.mon.a_mask != lanes)
+          bad($sformatf("mask %02h on opcode %0d, size %0d, address %08h", vif.mon.a_mask, r.opcode, r.size, r.address));
         r.data.push_back(vif.mon.a_data); r.mask.push_back(vif.mon.a_mask);
         a_left--;
         if (a_left == 0) begin
@@ -115,7 +122,6 @@ class slave_monitor extends bench_monitor;
           d_left = q.is_put() ? 1 : tl_req::beats(4'(q.size));
           if (vif.mon.d_opcode != (q.is_put() ? 3'd0 : 3'd1) || vif.mon.d_size != q.size) bad("answer of the wrong kind");
         end
-        q.answer.push_back(vif.mon.d_data);
         d_left--;
         if (d_left == 0) begin open.delete(int'(q.source)); done_ap.write(q); end
       end
