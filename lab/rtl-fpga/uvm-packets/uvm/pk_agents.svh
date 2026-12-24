@@ -14,6 +14,7 @@ endclass
 
 class pk_tile_monitor extends tile_monitor;
   `uvm_component_utils(pk_tile_monitor)
+  int told = -1;                            // cycle of the last message about an old request
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);     // no interface to the chip
     if (!uvm_config_db#(bench_cfg)::get(this, "", "cfg", cfg)) `uvm_fatal("CFG", "missing cfg")
@@ -90,7 +91,10 @@ class pk_tile_monitor extends tile_monitor;
         32: say(r.cycle, "D: corrupt");
         33: say(r.cycle, $sformatf("E: GrantAck for sink %0d without a Grant", x.e_sink));
         34: `uvm_error("TRAFFIC", $sformatf("%s: no request from cycle %0d to %0d%s", who, x.window_from, r.cycle, x.started ? "" : ", and none before"))
-        35, 36, 37, 38: if (!abort) too_old(x.age_channel == 1 ? "A" : x.age_channel == 2 ? "B" : x.age_channel == 3 ? "C" : "D", x.age_addr, x.age_since);
+        35, 36, 37, 38: if (told != r.cycle) begin     // one message a check, like today: also while the last requests drain
+          told = r.cycle;
+          too_old(x.age_channel == 1 ? "A" : x.age_channel == 2 ? "B" : x.age_channel == 3 ? "C" : "D", x.age_addr, x.age_since);
+        end
         default: `uvm_error("CAPACITY", $sformatf("%s, cycle %0d: more Probes open than the logic can follow", who, r.cycle))
       endcase
   endfunction

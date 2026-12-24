@@ -1,0 +1,5 @@
+agents 1: today 19.762 fixed 14.968 L 1.382 Ua 0.735 Ub 7.726 alone 0.320 | engine 3.0x: 2.35-2.68 | engine 5.5x: 3.81-4.28 | only (a) 3.0x: 2.58-3.00 | only (a) 5.5x: 4.66-5.40 | alone 3.0x: 2.59-3.02 | alone 5.5x: 4.72-5.49
+agents 4: today 31.167 fixed 14.458 L 3.381 Ua 1.033 Ub 9.827 alone 0.432 | engine 3.0x: 2.30-2.64 | engine 5.5x: 3.63-4.11 | only (a) 3.0x: 2.56-3.03 | only (a) 5.5x: 4.61-5.44 | alone 3.0x: 2.59-3.07 | alone 5.5x: 4.70-5.57
+agents 8: today 33.515 fixed 15.380 L 7.373 Ua 1.176 Ub 9.816 alone 0.525 | engine 3.0x: 2.29-2.69 | engine 5.5x: 3.63-4.19 | only (a) 3.0x: 2.55-3.13 | only (a) 5.5x: 4.58-5.60 | alone 3.0x: 2.58-3.17 | alone 5.5x: 4.68-5.75
+agents 14: today 43.426 fixed 17.075 L 14.063 Ua 1.369 Ub 8.225 alone 0.670 | engine 3.0x: 2.33-2.83 | engine 5.5x: 3.75-4.49 | only (a) 3.0x: 2.54-3.30 | only (a) 5.5x: 4.54-5.87 | alone 3.0x: 2.57-3.35 | alone 5.5x: 4.64-6.04
+agents 22: today 56.912 fixed 17.054 L 21.883 Ua 1.788 Ub 10.515 alone 0.828 | engine 3.0x: 2.26-2.69 | engine 5.5x: 3.55-4.14 | only (a) 3.0x: 2.52-3.31 | only (a) 5.5x: 4.46-5.83 | alone 3.0x: 2.55-3.39 | alone 5.5x: 4.60-6.11

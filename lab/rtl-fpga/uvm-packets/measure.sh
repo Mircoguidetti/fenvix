@@ -4,9 +4,9 @@
 #   REC_DIR     short_1, short_22 and long_1, long_22 (.bin .stim) recorded with 1 and with 22 agents, short.hex, long.hex.
 #               The long ones are for base, logic and packets, whose differences are small.
 # Each repetition runs every bench once, in an order that turns and is mirrored in the next repetition; logic runs twice (logicB is the
-# test of the noise). One program at a time. No list of operations and no other files while the clock runs.
+# test of the noise). idle = the program with UVM, not started. One program at a time. No list of operations and no other files while the clock runs.
 set -uo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); B=$1; R=$2; OUT=$3; REPS=$4; AG=$5; read -ra KINDS <<< "${6:-baseS today fixed base packets logic logicB}"
+HERE=$(cd "$(dirname "$0")" && pwd); B=$1; R=$2; OUT=$3; REPS=$4; AG=$5; read -ra KINDS <<< "${6:-baseS today fixed base packets idle logic logicB}"
 [ -s "$OUT" ] || echo "rep,place,agents,bench,recording,ns,cycles,host_ns,all_cycles,stops,ring_reads,records,bytes_up,bytes_down,load" > "$OUT"
 rows() { python3 -I -c "import os, struct, sys; f = open(sys.argv[1], 'rb'); m, o, i, _ = struct.unpack('<4I', f.read(16)); print((os.path.getsize(sys.argv[1]) - 16) // 4 // (o + i))" "$1"; }
 for ((rep = 0; rep < REPS; rep++)); do
@@ -21,11 +21,12 @@ for ((rep = 0; rep < REPS; rep++)); do
         today) len=short; extra=+UVM_TESTNAME=logged_test;;
         fixed) len=short;;
         baseS) len=short; dir=$B/base;;
-        packets) dir=$B/packets_$T;;
+        packets|idle) dir=$B/packets_$T;;
         logic|logicB) dir=$B/logic_$T;;
       esac
       rec=$R/${len}_$r; end=$(($(rows "$rec.bin") - 300))
-      [[ $k != base* && $k != logic* ]] || extra="+STOP_AT=$((end + 1))"
+      [[ $k != base* && $k != logic* && $k != idle ]] || extra="+STOP_AT=$((end + 1))"
+      [ $k != idle ] || extra="$extra +NO_UVM=1"
       [[ $k != base* ]] || extra="$extra +NO_INPUTS"
       load=$(cut -d' ' -f1 /proc/loadavg)
       # shellcheck disable=SC2086

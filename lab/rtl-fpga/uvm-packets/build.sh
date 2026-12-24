@@ -5,6 +5,7 @@
 #         today   replay of a recording, today's bench exactly as it is in uvm-reference-bench (list of operations added)
 #         fixed   replay, today's bench corrected so that it sleeps while nothing happens on the ports
 #         packets replay, packets and UVM        logic  replay, synthesizable half without UVM        base  replay alone
+#         uvm     UVM alone, fed with the packets written by a run with +TRACE
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); BU=$HERE/../uvm-reference-bench/uvm
 KIND=$1; D=$(cd "$2" && pwd); mkdir -p "$3"; O=$(cd "$3" && pwd); NT=$(cat "$D/tiles.txt"); PT=${4:-$NT}
@@ -25,12 +26,13 @@ case $KIND in
   both)    F="+define+PK_BOTH +define+PK_UVM $UVM $TYPES $BENCH $HOST $HERE/uvm/pk_pkg.sv $RTL $CHIP $HERE/tb/pk_taps.sv $HERE/tb/tb_pk.sv $HERE/tb/pk_record.sv";;
   packets) F="+define+PK_UVM $UVM $TYPES $BENCH $HOST $HERE/uvm/pk_pkg.sv $RTL $CHIP $HERE/tb/pk_taps.sv $HERE/tb/tb_pk.sv";;
   logic)   F="+define+PK_LOGIC $TYPES $HOST $RTL $CHIP $HERE/tb/pk_taps.sv $HERE/tb/tb_pk.sv";;
+  uvm)     F="$UVM $TYPES $BENCH $HOST $HERE/uvm/pk_pkg.sv $HERE/tb/tb_uvm.sv";;
   base)    F="+define+PK_BASE $TYPES $CHIP $HERE/tb/tb_pk.sv";;
   today)   F="$UVM $TYPES $BENCH $HERE/uvm/pk_log_pkg.sv $BU/tb.sv $CHIP";;
   fixed)   F="+define+PK_UVM $UVM $TYPES $BENCH $HERE/uvm/pk_fixed_pkg.sv $CHIP $HERE/tb/tb_fixed.sv";;
   *) echo "unknown kind $KIND"; exit 2;;
 esac
-CPP="$HERE/tb/replay.cpp"; case $KIND in both|packets|logic) CPP="$CPP $HERE/tb/pk_host.cpp";; esac
+CPP="$HERE/tb/replay.cpp"; [ "$KIND" != uvm ] || CPP=; case $KIND in both|packets|logic|uvm) CPP="$CPP $HERE/tb/pk_host.cpp";; esac
 # chip flags as in uvm-reference-bench/build.sh; the C++ at -O1 for the real chip (as there), -O2 for the replays, which are measured
 verilator --cc --exe --main --timing --output-groups $([ "$KIND" = both ] && echo 32 || echo 8) -Mdir "$O/obj" -O3 --x-assign 0 --top-module tb \
   -Wno-fatal -Wno-lint -Wno-style -Wno-WIDTH -Wno-MULTIDRIVEN -Wno-BLKANDNBLK +define+NTILES="$NT" +define+PK_TILES="$PT" \

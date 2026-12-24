@@ -30,5 +30,10 @@ package pk_sim;
   import "DPI-C" function int  pk_limit();
   import "DPI-C" function bit  pk_draining();
   import "DPI-C" function void pk_uvm_time(longint ns);
+  import "DPI-C" function void pk_trace_open(string file);
+  import "DPI-C" function void pk_trace(int stub_done, int stub_code, input int open_n [130], input stats_t stats [130]);
+  import "DPI-C" function void pk_trace_close();
+  import "DPI-C" function int  pk_feed_open(string file);
+  import "DPI-C" function int  pk_feed(output int cycle, output int stub_done, output int stub_code, output int open_n [130], output stats_t stats [130]);
   import "DPI-C" function void pk_report(int cycles);
 endpackage

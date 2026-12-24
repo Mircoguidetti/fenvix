@@ -1,0 +1,5 @@
+tiles 0: 2072 operations, 186 registers, 32 memories
+tiles 2: 4226 operations, 424 registers, 40 memories
+tiles 6: 8507 operations, 900 registers, 56 memories
+tiles 12: 14927 operations, 1614 registers, 80 memories
+tiles 20: 23488 operations, 2566 registers, 112 memories

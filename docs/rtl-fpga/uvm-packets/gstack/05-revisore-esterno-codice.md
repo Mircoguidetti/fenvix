@@ -25,8 +25,8 @@ porta 8 parole; non parla della risposta, né degli indirizzi storti. `corrupt.p
 
 | Prova (8 agenti) | Riferimento | Pacchetti |
 | --- | --- | --- |
-| lettura, ciclo 30000, misura 6, indirizzo `80000008`: ultima parola, ciclo 30021 | `00140b13c15a8a93` | `020004b7f1402473` |
-| scrittura, ciclo 30000, misura 6, `80010008`, 8ª parola `8888`: una lettura **regolare** più tardi, ciclo 64655 | `8888` | `d38170bf82b73ef0` |
+| lettura, ciclo 30000, misura 6, indirizzo `80000008`: ultima parola, ciclo 30021 | `(valore tolto)` | `(valore tolto)` |
+| scrittura, ciclo 30000, misura 6, `80010008`, 8ª parola `8888`: una lettura **regolare** più tardi, ciclo 64655 | `8888` | `(valore tolto)` |
 | lettura, ciclo 30000, misura 7, `80000080` | parole 9-16 = blocco dopo | parole 9-16 = di nuovo lo stesso blocco (8 cicli diversi) |
 
 `compare.py`: `ANSWERS TO THE CHIP DIFFER at cycle 30020`. Con il chip acceso, quella lettura regolare può dare errori `DATA` diversi (questo non l'ho visto: serve il chip acceso).

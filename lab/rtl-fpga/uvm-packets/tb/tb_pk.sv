@@ -50,6 +50,11 @@ module tb;
   // ---- the synthesizable half
   int          agents = 0, max_open = 100000, window = 50000;
   bit          packets = 1;
+  `ifdef PK_LOGIC
+  bit          alone = 1;                   // no UVM: the records are thrown away
+  `else
+  bit          alone = 0;                   // +NO_UVM=1: UVM is in the program but is not started, for the measurement
+  `endif
   logic        ack = 0, draining = 0;
   logic [31:0] limit = 0, l_cycle, l_code;
   wire         stop, idle, l_done;
@@ -61,6 +66,7 @@ module tb;
     void'($value$plusargs("AGENTS=%d", agents));
     void'($value$plusargs("MAX_OPEN=%d", max_open));
     void'($value$plusargs("WINDOW=%d", window));
+    void'($value$plusargs("NO_UVM=%d", alone));
   `ifdef PK_BOTH
     void'($value$plusargs("PACKETS=%d", packets));
   `endif
@@ -82,6 +88,7 @@ module tb;
   // ---- the host at a stop: all its work is between two clock edges, as if the chip were waiting.
   // The program goes into the memory before the first cycle.
   bit [63:0] image [8192];
+  bit        tracing = 0;                   // +TRACE=FILE: the packets, for tb/tb_uvm.sv
   initial begin
     string file;
     if ($value$plusargs("PROGRAM=%s", file)) $readmemh(file, image);
@@ -92,9 +99,8 @@ module tb;
       u_logic.u_mem.b6.u_ram.ram[i] = i < 1024 ? image[8*i+6] : 0;  u_logic.u_mem.b7.u_ram.ram[i] = i < 1024 ? image[8*i+7] : 0;
     end
     if ($value$plusargs("STIM=%s", file) && packets && pk_table(file) == 0) begin $display("BAD STIM TABLE %s", file); $finish; end
-  `ifdef PK_LOGIC
-    pk_fill_from_table(0); pk_fill_from_table(1); pk_run(32'h7fffffff, 0);
-  `endif
+    if (alone) begin pk_fill_from_table(0); pk_fill_from_table(1); pk_run(32'h7fffffff, 0); end
+    if ($value$plusargs("TRACE=%s", file)) begin tracing = 1; pk_trace_open(file); end
     #2 if (packets) pull();
   end
   function automatic void pull();
@@ -117,16 +123,19 @@ module tb;
       t = pk_clock();                       // all that follows is work of the host: reading the rings, UVM, writing the tables
       pk_stop_begins(int'(pk_sim::cycle));
       pk_sim::push = ~pk_sim::push;         // the taps push in this instant
-      #1 -> pk_sim::ready;                     // UVM works in this instant
-  `ifdef PK_LOGIC
-      pk_fill_from_table(0); pk_fill_from_table(1);
-  `endif
+      #1;
+      if (tracing) pk_trace(int'(l_done), int'(l_code), pk_sim::open_n, pk_sim::stats);
+      -> pk_sim::ready;                     // UVM works in this instant
+      if (alone) begin pk_fill_from_table(0); pk_fill_from_table(1); end
       #1 pull();
       pk_uvm_time(pk_clock() - t);
       ack = 1;
     end
   end
-  final if (packets) pk_report(int'(l_cycle));
+  final begin
+    if (packets) pk_report(int'(l_cycle));
+    if (tracing) pk_trace_close();
+  end
 `endif
 
 `ifdef PK_BASE
@@ -217,7 +226,7 @@ module tb;
     uvm_config_db#(virtual tl_slave_if)::set(uvm_root::get(), "uvm_test_top.env.mmio*", "vif", mem);
   `endif
     uvm_config_db#(int)::set(uvm_root::get(), "*", "ntiles", `NTILES);
-    run_test(packets ? "pk_test" : "logged_test");
+    if (!alone) run_test(packets ? "pk_test" : "logged_test");
   end
 `endif
 endmodule

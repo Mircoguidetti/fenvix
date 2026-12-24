@@ -1,7 +1,5 @@
 3x3
 3x3f
 5x5
-lr10-22
-patches-8
 patches-1
-run 6: after the first review of the code
+patches-8

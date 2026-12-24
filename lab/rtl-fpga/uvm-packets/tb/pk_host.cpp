@@ -200,6 +200,51 @@ int pk_limit() {                            // the chip also stops before the st
     return (int)std::min<uint64_t>(t, test_limit);
 }
 svBit pk_draining() { return draining; }
+// ---- the packets of a run in a file, to give them again to UVM alone (tb/tb_uvm.sv): what the taps pushed at each stop
+struct Stop {
+    uint32_t cycle, stub_done, stub_code, count, last_slot[2], open_n[130], stats[130][5];
+    uint64_t freed[2];
+};
+static FILE *trace = nullptr;
+static std::vector<Stop> fed;
+static std::vector<Rec> fed_recs;
+static size_t fed_stop = 0, fed_rec = 0;
+void pk_trace_open(const char *file) {
+    trace = fopen(file, "wb");
+    if (!trace) { fprintf(stderr, "cannot write %s\n", file); exit(1); }
+}
+void pk_trace(int stub_done, int stub_code, const int *open_n, const svBitVecVal *stats) {
+    Stop s;
+    memset(&s, 0, sizeof s);
+    s.cycle = now; s.stub_done = stub_done; s.stub_code = stub_code; s.count = recs.size();
+    memcpy(s.open_n, open_n, sizeof s.open_n); memcpy(s.stats, stats, sizeof s.stats);
+    for (int b = 0; b < 2; b++) { s.freed[b] = bus[b].freed; s.last_slot[b] = bus[b].last_slot; }
+    fwrite(&s, sizeof s, 1, trace); fwrite(recs.data(), sizeof(Rec), recs.size(), trace);
+}
+void pk_trace_close() { if (trace && fclose(trace)) { fprintf(stderr, "packets not written\n"); exit(1); } }
+int pk_feed_open(const char *file) {        // all in memory before the clock starts
+    FILE *f = fopen(file, "rb");
+    Stop s;
+    if (!f) return 0;
+    while (fread(&s, sizeof s, 1, f) == 1) {
+        size_t n = fed_recs.size();
+        fed.push_back(s); fed_recs.resize(n + s.count);
+        if (fread(&fed_recs[n], sizeof(Rec), s.count, f) != s.count) return 0;
+    }
+    fclose(f);
+    return (int)fed.size();
+}
+int pk_feed(int *cycle, int *stub_done, int *stub_code, int *open_n, svBitVecVal *stats) {
+    if (fed_stop == fed.size()) return 0;
+    const Stop &s = fed[fed_stop++];
+    pk_stop_begins(s.cycle);
+    recs.assign(fed_recs.begin() + fed_rec, fed_recs.begin() + fed_rec + s.count);
+    fed_rec += s.count; records += s.count;
+    for (int b = 0; b < 2; b++) { bus[b].freed = s.freed[b]; bus[b].last_slot = s.last_slot[b]; }
+    *cycle = s.cycle; *stub_done = s.stub_done; *stub_code = s.stub_code;
+    memcpy(open_n, s.open_n, sizeof s.open_n); memcpy(stats, s.stats, sizeof s.stats);
+    return 1;
+}
 void pk_uvm_time(long long ns) { uvm_ns += ns; worst_ns = std::max<uint64_t>(worst_ns, ns); }
 void pk_report(int cycles) {
     printf("PACKETS cycles %d stops %llu ring_reads %llu records %llu bytes_up %llu bytes_down %llu uvm_ns %llu worst_stop_ns %llu\n", cycles,
