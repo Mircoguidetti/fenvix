@@ -7,8 +7,8 @@ Compito: `lab/rtl-fpga/scambio-pcim/`, un altro pezzo della traduzione del codic
 - **Verificato leggendo tutto il codice** delle due cartelle, `core-v4/prove4.py`, `rtl4.py`, `motore4.py`: le otto trappole dell'incarico sono vere, più quelle dalla 9 alla 14 qui sotto.
 - **Verificato nei sorgenti di Verilator 5.054** (`src/V3EmitCFunc.cpp`): il valore di partenza di un registro senza `rst` usa un numero ricavato dal nome del segnale e da quello del modulo.
 - **Verificato con grep su tutto il ramo:** fuori dalle due cartelle nominano lo scambio solo `.github/workflows/exchange-shell.yml` e documenti (`PIANO-v4.md`, `CONFRONTO-D4.md`,
-  `PIANO-lotti-invii.md`, quest'ultimo da non toccare).
-- **NON verificato:** al momento del piano non è tradotto niente e non è girata nessuna prova. Se e di quanto cambiano cicli e lotti con i nomi nuovi non si sa: lo dice la prova.
+  `PIANO-lotti-invii.md`, quest'ultimo da non toccare, e 5 file di `project-files-archive/`, che sono storia e restano com'erano).
+- **Dopo il piano:** che cosa è girato e con che esito sta in [traduzione/CONSEGNA.md](traduzione/CONSEGNA.md) e nei file dei risultati, non qui.
 - **NON verificato:** niente di nuovo sul comportamento dello scambio e sull'hardware vero. Questo lavoro non li cambia.
 
 ## Cosa cambia e cosa no
@@ -51,7 +51,8 @@ Variabili d'ambiente: `FNXS_CARTELLA` diventa `FNXS_BUILD` in tutti e due i lati
    - tolti commenti e testi, stessi simboli, numeri e parole del linguaggio, nello stesso ordine; nomi uno a uno in ogni file, e fra i file per i nomi che li legano (porte, API, chiavi);
    - stessi `%` nei testi con lo stesso ordine; per Python stesso albero, con lo stesso controllo dei nomi; dove un file Python cambia di più (tabella dei guasti) si confronta il valore, non il testo;
    - le trappole da 1 a 14, una per una;
-   - **il programma si prova da solo:** rimette un nome vecchio in un file alla volta, e deve accorgersene ogni volta. Un controllo che non si è mai visto fallire non conta.
+   - i nomi uniti o divisi apposta sono in `exceptions.py`, uno per uno, con il motivo (fra questi `wait_us`, che in `exchange_platform.c` c'era già come funzione); i testi che cambiano in `changed_texts.txt`: uno fuori lista è un errore;
+   - **il programma si prova da solo:** rimette un nome vecchio in un file alla volta, e deve accorgersene ogni volta (dove la stessa parola è anche un'altra cosa nel file, se ne accorge il compilatore o Python: `compare.py` elenca quei casi). Un controllo che non si è mai visto fallire non conta.
 4. **Numeri a valori fissi (trappola 3).** Due copie di tutto il ramo fuori dal repository, codice vecchio e codice nuovo, tutte e due con `Verilated::randReset(0)` e `--x-assign 0 --x-initial 0`;
    `prove.py` intero in tutte e due. I numeri devono essere **identici**: corse, cicli, lotti, crediti, riletture, programmi. Queste due modifiche vivono solo nelle copie.
 5. **I banchi sono svegli.** Un'uscita rovinata apposta in `v_uscita`: devono fallire `prove.py vere` (`all_tests.py real`) e i gruppi `plain` e `cores` di `exchange-shell`.
@@ -60,15 +61,17 @@ Variabili d'ambiente: `FNXS_CARTELLA` diventa `FNXS_BUILD` in tutti e due i lati
 ## Quando è riuscito
 | Prova | Prima | Dopo |
 | --- | --- | --- |
-| Confronto del codice | - | 0 differenze non spiegate; ogni nome vecchio rimesso viene visto |
+| Confronto del codice | - | 0 differenze non spiegate; ogni nome vecchio rimesso viene visto dal confronto, o dal compilatore nei casi che `compare.py` elenca |
 | Prove a valori fissi, vecchio contro nuovo | da fare, prima volta | numeri identici in ogni riga |
 | Tutte le prove dello scambio | `risultati/prove.txt`, `durata.txt` | stesse righe, corse, programmi, saltati; 0 sbagliati |
 | 137 guasti dello scambio | `risultati/guasti.txt` | gli stessi, uno per uno, con lo stesso esito |
 | `run_tests.py` di `exchange-shell` | `results/tests.txt`, fino a "ALL PASSED in 1495 s"; per `lint`, `tap`, `cl`, `host` le righe in fondo | stesse righe, corse, programmi |
 | 91 guasti di `run_faults.py` | `results/faults.txt` | gli stessi, uno per uno |
 | Celle di Yosys | `risultati/stima-yosys.txt` | uguali; se no si spiega con la causa trovata |
-| Pagine grandi vere su GitHub | già passate | passano con il nuovo `fnxs_host.h` |
-| Parole italiane rimaste | - | solo quelle dell'elenco "non cambia" |
+| Banchi svegli: un'uscita rovinata in `v_output` | - | falliscono `all_tests.py real` e i gruppi `plain` e `cores` |
+| Un guasto in `exchange_shell.sv` (trappola 4) | - | fallisce il gruppo `cores` |
+| Pagine grandi vere su GitHub | già passate | passano con il nuovo `fnxs_host.h`. Girano solo dopo il push su `claude/agenti`: il lavoro si dice riuscito solo quando sono verdi. Se falliscono: si legge la riga, si corregge subito con un altro commit; se la causa non si trova in giornata, si torna indietro con `git revert` del commit del codice |
+| Parole italiane rimaste | - | solo quelle dell'elenco "non cambia", delle trappole 1, 2 e 8-11 e i nomi del core; elenco intero in `gstack/09-traduzione/unchanged.txt` |
 
 Nelle prove normali cicli, lotti, crediti, riletture, accessi e secondi **possono** cambiare (trappola 3). Il "prima" è già misurato e non si rifà. Se un conto che doveva restare uguale cambia, si cerca la causa: non si aggiusta il conto.
 
@@ -97,4 +100,5 @@ Un giro = skill gstack `plan-eng-review` (1.114.1.0, commit 225af30) e un reviso
 
 | Giro | `plan-eng-review` | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
-| 1 | da fare | da fare | |
+| 1 | non fatta in questo giro | 0 / 0 / 0 / 3 PULITO (`gstack/10`) | corretti tutti e tre |
+| 2 | 0 / 0 / 0 / 4 PULITO (`gstack/12`), sul piano corretto e a codice già scritto | il giro 2 del codice (`gstack/12`) | corretti tutti e quattro. **Piano chiuso** |

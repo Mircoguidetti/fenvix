@@ -1,0 +1,10 @@
+# Codice inglese dello scambio con il core v4 di prima (commit a4461ab7, quello delle prove del 23/12): all_tests.py real, seme e valori di partenza normali.
+# Cicli, lotti e riletture sono quelli del codice italiano in 53f8414d:lab/rtl-fpga/scambio-pcim/risultati/prove.txt.
+ok    real v4 machines, circuits: 31 programs, 29 skipped (they do not compile for these sizes), 0 wrong, 874956 cycles, 3039 lots with the host, 5642 rereads
+ok    real v4 machines, dense: 100 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 3321377 cycles, 13535 lots with the host, 42874 rereads
+ok    real v4 machines, crashes: 60 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2700495 cycles, 8604 lots with the host, 18128 rereads
+ok    real v4 machines, starts: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 915236 cycles, 2912 lots with the host, 8801 rereads
+ok    real v4 machines, outputs: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 386681 cycles, 870 lots with the host, 0 rereads
+ok    real v4 machines, inputs: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 906234 cycles, 2076 lots with the host, 0 rereads
+ok    real v4 machines, host crashed and cores without `rst` (fault on purpose): caught 8 times out of 8
+ALL GOOD in 108 s with 3 processes

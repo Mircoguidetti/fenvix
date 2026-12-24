@@ -1,0 +1,17 @@
+bound,0 of 60,4.9%
+bound,1 of 60,7.7%
+bound,0 of 12,22.1%
+bound,0 of 100,3.0%
+bound,0 of 300,1.0%
+bound,0 of 60 at the second exam,5.9%
+bound,0 of 8 large at the second exam,31.2%,with the split 36.8%
+alarm,more than 12 stops of 25 if the true share is 1 in 3,4%
+pass,1% stop,gate of 50 91%,exam of 60 88%
+pass,2% stop,gate of 50 74%,exam of 60 66%
+pass,3% stop,gate of 50 56%,exam of 60 46%
+pass,5% stop,gate of 50 28%,exam of 60 19%
+pass,10% stop,gate of 50 3%,exam of 60 1%
+fix,plan,18 chips stop,2 large,12 days
+fix,trouble,40 chips stop,4 large,26 days
+prepare,first 25 2.7 days,other 125 4.3 days with 2 threads,exam and reserve 6.9 days with 2 threads
+fpga,246 euro,with second exam 369,cap 591
