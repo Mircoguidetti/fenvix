@@ -1,2 +1,2 @@
-sample2
-run 1, 2: sample.tsv; run 3: sample2.tsv, OpenCores (24/12/2026)
+sample again
+run 1, 2: sample.tsv; run 3: sample2.tsv, OpenCores; run 4: again the designs of sample.tsv that nobody had read, now also with slang (24/12/2026)

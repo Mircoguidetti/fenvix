@@ -25,12 +25,16 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
   top is only a piece or a mock: 35th, 49th, 62nd and 69th.
 - **Rule 2, memories.** `synth` turns each writable memory bit into a flip-flop. A chip above 150,000 cells whose logic alone is below is called
   "large by memory" and counts neither as medium nor as large. When logic plus memory bits pass 300,000 the full run is skipped and the number has a ~ (`cells.py`).
-  The build of Yosys is the native 0.60+8 of OSS CAD Suite 2025-12-05: on 20 chips it gives the same cells as the wasm 0.60, on one (AXI DMA) one cell more.
+  The build of Yosys is the native 0.60+8 of OSS CAD Suite 2025-12-05: on the 19 chips measured with both, 18 have the same cells
+  as with the wasm 0.60 and one (AXI DMA) has one cell more (`results/readers.tsv`).
 - **Rule 2, tops without outputs.** Rocket and Gemmini run a program and have one output that does not depend on it, so Yosys would remove everything.
   Their instances are marked `keep`.
 - **Rule 4.** The large chips expose only their registers instead of every signal. On the one-core Rocket the digest is the same both ways (a47a75492e853173).
 - **Rule 5, when inputs change.** Only on even ticks, while the main clock is low. Changing them together with the edge gave wrong handshakes in the first runs.
-- **Rule 5, sequences.** Random numbers alone never start a chip behind a bus, so 13 chips have short sequences or a memory that answers (`chips.py`, `bus.h`).
+- **Rule 5, sequences.** Random numbers alone never start a chip behind a bus, so 15 chips have short sequences or a memory that answers (`chips.py`, `bus.h`).
   Some need the later resets further apart than 400 ticks, or none. The number is in `chips.py` for each chip.
 - **Rule 5, seeds.** Rocket and Gemmini have only clock and reset: seeds 1 and 3 are the same run. Their second program is not written yet.
-- **The Rocket.** The first one built had one core; the plan says 64. The list now runs the one with 64 cores.
+- **The Rocket.** The first one built had one core; the plan says 64. The list now runs the one with 64 cores. With the program of the single core only 16%
+  of the bits moved, because all cores wrote the same lines of memory: the program for many cores has fewer stores, addresses that depend on the core, and
+  page tables written by core 0 alone. A chip this big starts slowly, so it runs for 300,000 ticks.
+- "Large by memory" is a class that the plan does not have: decided by Claude, to be reviewed.
