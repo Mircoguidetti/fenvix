@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (80 casi fissi in `cases/`, sezioni "Giro 35" e "Giro 36"): tutti questi casi
+  confronta il testo delle sue macro (99 casi fissi in `cases/`, sezioni "Giro 35", "Giro 36" e "Giro 37"): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -111,9 +111,8 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
 | `prova_pico.sh`, `banco/tb_pico_porte.sv`, `esadecimale.py` | prova di G1 su PicoRV32 con i banchi di G0 |
 | `prova_semi.py`, `risultati/semi.txt` | quante volte il confronto a ingressi a caso prende un guasto noto, cambiando il seme |
 | `directives.py` | le direttive e le macro del chip ripetute nel guscio, e la prova con il preprocessore (giro 35) |
-| `prova_casi.sh`, `cases/round35/`, `cases/round36/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35 e 36) |
+| `prova_casi.sh`, `cases/round35/`, `cases/round36/`, `cases/round37/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35-37) |
 | `prova_lettore.py`, `cases/lettore_safe.txt` | errori messi apposta nel lettore delle direttive (giri 35 e 36) |
-| `prova_lettore.py` | errori messi apposta nel lettore di `directives.py`: `genera.py` si deve fermare |
 | `rifai_g12.sh` | tutte le prove da una cartella nuova |
 
 ## Come funziona il guscio generato
@@ -968,6 +967,37 @@ un attributo; un segnale con il commento `/*verilator public*/` scritto da un `a
 leggere l'header. (4) I nomi di modulo come li scrive Yosys (`\$_DFF_P_`) con un valore iniziale fermano il convertitore della fase 1
 ("registro senza valore iniziale"), non il guscio.
 
+### Giro 37 (24/12)
+
+**Pulito**: 0 CRITICO e 0 ALTO dai quattro specialisti gstack e dal revisore esterno (`docs/rtl-fpga/g1-g2/gstack/76-...` e
+`77-...`). I MEDI sono corretti, con un caso in `cases/round37/` per ognuno:
+
+- Una direttiva `` `line `` messa nel package copiato poteva spezzare un operatore o un nome fatto da una macro (`operator_macro`,
+  `name_macro_package`). Nato nel giro 36.
+- Le macro costanti con una stringa si confrontavano per valore, e Verilator perde i byte `\000` e la forma `\"`: due testi diversi
+  sembravano uguali. Ora anche i bit devono essere uguali (`string_value_*`).
+- Un commento `// synopsys full_case` del chip non arrivava nel guscio dentro un package (`case_comment`). Un package con prototipi,
+  `import "DPI-C"` o `typedef class` fermava `genera.py` (`package_functions`, `package_prototypes`).
+- Tre header che si includono fra loro (`headers_three`): il lavoro cresceva in modo esponenziale. Anche i chip veri con molti header sono più
+  veloci: `riscv_csr_regfile` 17 s, `e203_exu_oitf` 12 s, `mor1kx_pic` 7 s (solo la parte delle direttive).
+- Con `-Wall` il package copiato dava avvisi che il chip non dà (`wall_package`).
+- Trovato dalla prova a caso su GitHub Actions, non dai revisori: con uno `specparam` nel chip e `--public-flat-rw` Verilator 5.054
+  scrive un C++ che non si compila, e la misura del tempo 0 fermava `genera.py`. Con quell'opzione il chip non si costruisce in nessun
+  banco, quindi la seconda misura ora si salta, solo per quell'errore (`specparam`).
+
+**Limiti scritti nel giro 37** (nessuno dà un valore sbagliato dopo il tempo 0). (1) Una costante che arriva all'uscita da un filo di un sotto-modulo,
+con Verilator `-O0`: al tempo 0 il banco può leggere 0 dal chip e 1 dal guscio; per lo standard è una corsa fra processi. (2) `genera.py` si
+ferma per colpa del convertitore o del banco della fase 1, non del guscio: porte o registri con `__` nel nome o con un nome con escape, porte
+con il nome di una parola del C++ (`template`), intervalli con un indice negativo (`[2:-1]`), `parameter string` nel modulo in cima, blocchi
+`specify`. Un chip con uno `specparam` ferma il confronto a ingressi a caso di `genera.py`: il messaggio dice di usare `--senza-confronto`. (3) Con un
+linguaggio vecchio per tutti i file (`--default-language 1364-2005`) il guscio, che è SystemVerilog, non si costruisce. (4) L'ordine fra le righe
+di due `always @(uscita)` diversi del banco può cambiare. (5) Il limite 3 del giro 36 vale anche quando prima c'è il guscio di un altro chip
+che usa lo stesso header (per esempio `registers.svh` di PULP o `prim_assert.sv` di OpenTitan): il guscio si ferma. (6) Il limite 2 (`__FILE__`) vale anche
+per il file del chip, che si chiama come è stato dato a `genera.py`. (7) Nei testi delle macro che non sono costanti le stringhe si confrontano
+per valore, quindi `"\101"` e `"A"` sono uguali. (8) Un header che manca quando gira `genera.py`, in un ramo non preso, e che da solo prova una
+macro: `genera.py` non può saperlo; il guscio si ferma se il banco poi lo trova (`missing_header_found`), e `prova_lettore.py` tiene i tre errori
+di quel punto nel suo elenco.
+
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
 Numeri della corsa di `rifai_g12.sh` (sezione sotto); le prime corse a mano hanno dato gli stessi.
@@ -1004,7 +1034,7 @@ Nota: `largo` diviso su 2 FPGA ha 0 scambi (il compilatore mette tutto su un FPG
 guscio è provato con PicoRV32 (91 scambi, sotto).
 
 **G1, segno e nomi (`prova_segno.sh`, 5.000 cicli):** `chip/segno.v` ha 5 porte `signed` (lette dal sorgente: `a`,
-`b`, `k`, `m`, `s`), un'uscita costante `k` (nel guscio `output reg signed [15:0] k = 16'hbeef`) e una porta chiamata `g`; il banco
+`b`, `k`, `m`, `s`), un'uscita costante `k` (nel guscio `assign k = 16'hbeef;`, controllata a ogni fronte) e una porta chiamata `g`; il banco
 collega le uscite a fili più larghi. Guscio generato: stessa traccia del chip in Verilator; guscio dello stesso FNX-IR
 con `--nessun-segno`: diversa in tutte le 5.000 righe (riga 1: `m` = -3 arriva al banco come `fffd` dal chip e dal
 guscio con il segno, come `00fd` dal guscio senza; `k` come `ffffbeef` contro `0000beef`).
@@ -1216,7 +1246,8 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 33 | NON PULITO: 0 CRITICO, 2 ALTO, 4 MEDIO, BASSI (`.../67-review-giro33.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 3 MEDIO, 1 BASSO (`.../68-revisore-esterno-giro33.md`) | ALTO: parametro cambiato con lo stesso numero in un'altra larghezza; blocchi con lo stesso nome (sezione "Giro 33"). |
 | 34 | NON PULITO: 0 CRITICO, 2 ALTO, 5 MEDIO, BASSI (`.../69-review-giro34.md`) | NON PULITO: 0 CRITICO, 2 ALTO, 2 MEDIO, 3 BASSO (`.../70-revisore-esterno-giro34.md`) | ALTI: uscite costanti a 0 al tempo 0 (nato dal giro 33) e macro di un header cambiata dal banco (vecchio). Cambio di metodo: il tempo 0 si misura con il chip (sezione "Giro 34"). |
 | 35 | NON PULITO: 0 CRITICO, 1 ALTO, alcuni MEDIO e BASSO (`.../71-review-giro35.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../72-revisore-esterno-giro35.md`) | ALTI: `timescale` in un header già letto dal banco (vecchio, dello stesso tipo dei giri 18-34) e nome base delle celle di una netlist (nato dal giro 34). Cambio di metodo: il guscio ripete le direttive del chip (sezione "Giro 35"). |
-| 36 | NON PULITO: 0 CRITICO, 2 ALTO, 9 MEDIO, una decina di BASSO (`.../74-review-giro36.md`) | PULITO: 0 CRITICO, 0 ALTO, 5 MEDIO, 1 BASSO (`.../75-revisore-esterno-giro36.md`) | ALTI, nati dal giro 35: macro del banco fatta con un'altra macro che il chip cambia; `__LINE__` in una macro usata in un package (sezione "Giro 36"). Il metodo resta; i contesti provati da `genera.py` e le prove sono più larghi. |
+| 36 | NON PULITO: 0 CRITICO, 2 ALTO, 11 MEDIO, una decina di BASSO (`.../74-review-giro36.md`) | PULITO: 0 CRITICO, 0 ALTO, 5 MEDIO, 1 BASSO (`.../75-revisore-esterno-giro36.md`) | ALTI, nati dal giro 35: macro del banco fatta con un'altra macro che il chip cambia; `__LINE__` in una macro usata in un package (sezione "Giro 36"). Il metodo resta; i contesti provati da `genera.py` e le prove sono più larghi. |
+| 37 | PULITO: 0 CRITICO, 0 ALTO, circa 8 MEDIO, una decina di BASSO (`.../76-review-giro37.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../77-revisore-esterno-giro37.md`) | MEDI corretti (sezione "Giro 37"); le correzioni passano da un revisore nuovo (giro 38). |
 
 ## Rifatto da zero
 

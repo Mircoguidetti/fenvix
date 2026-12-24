@@ -4,7 +4,7 @@
 # --json-only); nosegno = guscio generato dallo stesso FNX-IR con --nessun-segno (porte senza segno, cioè il guscio di
 # prima della correzione). rtl e gus devono dare la stessa traccia (banco/tb_segno.sv collega le uscite a fili più
 # larghi: il valore arriva esteso con il segno della porta); nosegno deve dare una traccia diversa, se no il banco non
-# vede il segno. Controlla anche che `k` sia nel guscio un'uscita costante (valore nella dichiarazione e controllo a ogni fronte), non un registro, e che la porta
+# vede il segno. Controlla anche che `k` sia nel guscio un'uscita costante (`assign` e controllo a ogni fronte), non un registro, e che la porta
 # `g` (il nome del chandle del guscio di prima) vada. Infine (revisione gstack del giro 1, M1) un chip scritto a mano
 # nel FNX-IR con il nome del registro di uscita pieno di caratteri speciali (`"`, `\`, `?`, un byte di controllo),
 # generato in una cartella con spazio e virgolette: il guscio si deve costruire e dare q = d del ciclo prima

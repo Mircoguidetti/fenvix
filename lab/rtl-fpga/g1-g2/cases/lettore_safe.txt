@@ -22,9 +22,6 @@ chip/header_macros/hmc.v _first_lost cond 3
 chip/header_macros/hmc.v _lost leaf 7
 chip/header_macros/hmc.v _lost leaf 9
 chip/header_macros/hmc.v _short leaf 9
-chip/header_untaken_branch/hh.v _first_lost cond 0
-chip/header_untaken_branch/hh.v _lost leaf 0
-chip/header_untaken_branch/hh.v _other_condition cond 0
 chip/undefineall_ramo.v _as_text leaf 5
 cases/round36/bench_macro/chip.v _as_text leaf 2
 cases/round36/bench_macro/chip.v _as_text leaf 4
@@ -49,3 +46,8 @@ cases/round36/package_between/pb.sv _as_text leaf 10
 cases/round36/package_between/pb.sv _as_text leaf 13
 cases/round36/package_between/pb.sv _as_text leaf 2
 cases/round36/package_between/pb.sv _lost leaf 8
+# not harmless, but no context can find them (`missed`): the chip has an `include of a header that is not there when genera.py
+# runs, in a branch not taken, and only that header tests HH_B. The case missing_header_found (cases/round37) covers it.
+chip/header_untaken_branch/hh.v _first_lost cond 0
+chip/header_untaken_branch/hh.v _lost leaf 0
+chip/header_untaken_branch/hh.v _other_condition cond 0

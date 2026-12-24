@@ -228,11 +228,11 @@ def chip(r, seed):
     if own.random() < 0.2:
         n = own.choice(order)
         files[n] = files[n].rstrip('\n')
-    new_forms(random.Random(f'{seed} round 37'), files, order)
+    new_forms(random.Random(f'{seed} round 37'), files)
     return files, order, 'fz'
 
 
-def new_forms(new, files, order):
+def new_forms(new, files):
     """Forms of round 37, put in the chip: they add to q, or give the output `one`."""
     t, head, inside, add = files['fz.v'], [], [], []
     if new.random() < 0.3:

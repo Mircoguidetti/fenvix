@@ -888,15 +888,20 @@ def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
         launcher = os.path.join(os.path.dirname(_verilator()), 'verilator')
 
         def measure(seeds, *options):
+            obj = os.path.join(d, 'obj' + ''.join(options))     # a second build in the same folder can fail
             r = subprocess.run([launcher, '--binary', *TEMPO_BANCO, '-Wno-fatal', '-Wno-lint', '-Wno-style', '--x-initial',
                                 'unique', '-CFLAGS', '-O0', '-j', '2', '--top-module', 'fnx_time_zero', '-Mdir',
-                                os.path.join(d, 'obj'), *options, chip, probe], capture_output=True, text=True, errors='replace')
+                                obj, *options, chip, probe], capture_output=True, text=True, errors='replace')
+            if r.returncode and options and re.search(r'^Vfnx_time_zero\w*\.(?:cpp|h):\d+:\d+: error: ', r.stdout + r.stderr, re.M):
+                # the compiler refuses what Verilator writes for the chip with this option (5.054: a `specparam`):
+                # no bench builds the chip with it, so there is nothing to be equal to
+                return [{}]
             if r.returncode:
                 raise ErroreGuscio(f'the probe of the outputs at time 0 does not build: {_primo_errore(r.stdout + r.stderr)}')
             runs = []
             for seed in range(seeds):
                 random = ['+verilator+rand+reset+2', f'+verilator+seed+{seed}'] if seed else []
-                r = subprocess.run([os.path.join(d, 'obj', 'Vfnx_time_zero'), *random], capture_output=True, text=True,
+                r = subprocess.run([os.path.join(obj, 'Vfnx_time_zero'), *random], capture_output=True, text=True,
                                    errors='replace')
                 got = {int(k): (int(x, 16), int(y, 16), int(c)) for k, x, y, c in
                        re.findall(r'^FNX_TIME_ZERO (\d+) (\w+) (\w+) (\d+)$', r.stdout, re.M)}
@@ -1814,9 +1819,10 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           'endmodule']
     module = '\n'.join(r)
     # the wrapper's own style (one file with more modules, `=` at an edge, a trial value of a macro) gives no warning
-    # with -Wall, where a warning stops the build (external reviewer of round 32, LOW)
+    # with -Wall, where a warning stops the build (external reviewer of round 32, LOW), nor what a copied package
+    # declares only for the chip (round 37, MEDIUM)
     head = ['/* verilator lint_save */', *[f'/* verilator lint_off {x} */' for x in (
-        'DECLFILENAME', 'BLKSEQ', 'PROCASSINIT', 'SIMILARNAME', 'REDEFMACRO')]]
+        'DECLFILENAME', 'BLKSEQ', 'PROCASSINIT', 'SIMILARNAME', 'REDEFMACRO', 'UNUSEDPARAM', 'UNUSEDSIGNAL')]]
     if direttive is None:
         text = '\n'.join([*head, module]) + '\n'
     else:
@@ -1829,7 +1835,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             # MEDIUM: two chips with a `helper` of their own, the bench got the first one's for both)
             mark = f'FNX_GUSCIO_FERMO_{"interface" if k == "interface" else "package" if k == "package" else "module"}_' \
                 f'{_safe(n)}_also_defined_by_the_bench'
-            digest = hashlib.sha256((D._squeeze(x) + bodies[i]).encode(errors='surrogateescape')).hexdigest()[:12]
+            digest = hashlib.sha256((D._tokens(x) + bodies[i]).encode(errors='surrogateescape')).hexdigest()[:12]
             text = text.replace(mark, f'{mark}_{digest}')
     return text + '/* verilator lint_restore */\n'
 

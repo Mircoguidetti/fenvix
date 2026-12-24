@@ -60,7 +60,7 @@ class Leaf:
 class Cond:
     """An `ifdef .. `endif: branches [(its directive as written, nodes)], the last one `else (added if it is missing)."""
     def __init__(self):
-        self.branches, self.first, self.header = [], None, None
+        self.branches, self.header = [], None
 
 
 def _stop(text):
@@ -124,7 +124,7 @@ class Reader:
         for c in self.folders:
             q = os.path.join(c, name)
             if os.path.isfile(q):
-                self.shown.setdefault(os.path.abspath(q), re.sub(r'\A(?:\./+)+', '', name) if c == '.' else q)
+                self.shown.setdefault(os.path.abspath(q), re.sub(r'\A(?:\./+)+', '', q))
                 return os.path.abspath(q)
 
     def path(self, f):
@@ -181,7 +181,8 @@ class Reader:
             at = m.end()
             name = m.group('tick')
             if m.group('comment'):
-                keep = re.match(r'/[/*]\s*verilator\b', m.group(0))       # with its lines, for `__LINE__
+                # the comments Verilator reads (V3PreProc.cpp, `comment`), with their lines, for `__LINE__
+                keep = re.match(r'/[/*]\s*(?:[vV]erilator|synopsys|cadence|pragma|ambit synthesis)', m.group(0))
                 buf.append((m.group(0) if keep else ' ' + '\n' * m.group(0).count('\n')) + ('' if at < len(t) else '\n'))
                 continue
             if m.group('word') and m.group(0) in SPLIT:
@@ -329,6 +330,9 @@ def _quoted(s):
     return f'""" {s} """'
 
 
+VALUE = re.compile(rf'localparam FNX_GUSCIO_FERMO_[\w$]*?_value_\d+ = (?:{STRING}|[^;"])*;', re.S)
+# strings and numbers, alone or in `{ }: a text that is a constant
+CONSTANT = re.compile(rf"""(?:{STRING}|\d*'[sS]?[bodhBODH][0-9a-fA-F_xXzZ?]+|\d[\d_]*|[\s,{{}}()])*""", re.S)
 CHECK = re.compile(rf'localparam string FNX_GUSCIO_FERMO_[\w$]*?_text_(\d+) =\s*(""" .*? """|"(?:\\.|[^"\\])*")\s*;', re.S)
 
 
@@ -339,6 +343,23 @@ def _squeeze(text):
     """A text after `verilator -E`, without spaces (strings keep theirs: round 36, MEDIUM), `verilator` comments and
     directives (see Skeleton.order_of)."""
     return PASSED.sub(lambda m: m.group(1) or '', text)
+
+
+def _joins(a, b):
+    """True if two characters written one after the other can be parts of one word or of one operator."""
+    def kind(c):
+        return 'word' if re.match(r"[\w$'`\\]", c) else '' if c.isspace() or c in '()[]{},;"' else 'operator'
+    return bool(a and b and kind(a) and (kind(a) == kind(b) or "'" in a + b))
+
+
+def _tokens(text):
+    """A text after `verilator -E` with one space where it separates two parts of a word or of an operator (`| |` is not
+    `||`: round 37, MEDIUM) and no other; the comments Verilator reads stay."""
+    parts = []
+    for i, x in enumerate(re.split(rf'({STRING})', text)):
+        parts.append(x if i % 2 else re.sub(r'\s+', ' ', x))
+    t = ''.join(parts)
+    return re.sub(rf'({STRING})| ', lambda m: m.group(1) or (' ' if _joins(t[m.start() - 1:m.start()], t[m.end():m.end() + 1]) else ''), t)
 
 
 class Skeleton:
@@ -366,6 +387,7 @@ class Skeleton:
 
     def measure(self):
         """The chip with a mark before each piece: which branches are taken, where the text of each piece is."""
+        self.coded = {}
         while True:
             out = self.run(self.write('marks.v', ''.join(self.marked(t) for t in self.reader.trees)))
             clean, last, self.at, self.taken = [], 0, {}, set()
@@ -477,7 +499,9 @@ class Skeleton:
         if node.kind == 'use' and node.id in self.at:
             return not self.effect(node)
         if node.again is not None and not node.nodes:
-            return any(self.code(x) for x in node.again)
+            if id(node.again) not in self.coded:     # once: headers can include each other (round 37, MEDIUM)
+                self.coded[id(node.again)] = any(self.code(x) for x in node.again)
+            return self.coded[id(node.again)]
         return node.kind != 'dir'
 
     def touched(self, x):
@@ -652,11 +676,11 @@ class Skeleton:
         elif copy and x.kind != 'missing':
             if package and x.kind == 'use' and self.by_owner(x):
                 self.check(x)
-            glued = self.out and isinstance(self.out[-1], str) and re.search(r'[\w$]\Z', self.out[-1])
+            glued = package and _joins(self.text[max(self.at[x.id] - 1, 0):self.at[x.id]], self.region(x)[:1])
             if package and not glued:       # `__LINE__ and `__FILE__ in a macro, and the messages of $error, are the chip's
                 self.put(self.line_of(x))
             elif package and x.kind == 'use' and self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}:
-                _stop(f'macro {x.name}, with `__LINE__ or `__FILE__, written after a name without a space')
+                _stop(f'macro {x.name}, with `__LINE__ or `__FILE__, written after a name or an operator without a space')
             self.put(x.raw + x.after)
         if x.kind == 'use' and x.id in self.at and not self.effect(x) and not package:
             self.check(x)
@@ -739,12 +763,18 @@ class Skeleton:
         if position:
             self.put(('line',))
         self.line('`undef FNX_STR\n`undef FNX_QUOTES')
+        text = self.region(x).strip() if x.kind == 'use' else ''
+        value = '"' in text and '"""' not in text and CONSTANT.fullmatch(text) is not None
+        if value:       # \" and \000 are lost in a string: a constant is compared as bits too (round 37, MEDIUM)
+            self.line(f'`line 1 "FNX_GUSCIO_FERMO_macro_{name}_not_the_one_of_the_chip" 0')
+            self.line(f'localparam {self.string_name(x.id, name, "value")} = {{"", {raw}}};')
+            self.put(('line',))
         if self.keywords:
             self.line('`end_keywords')
-        self.checks.append((x.id, name, self.package_of[inside.id][0] if inside else None))
+        self.checks.append((x.id, name, self.package_of[inside.id][0] if inside else None, text if value else None))
 
-    def string_name(self, k, name):
-        return f'FNX_GUSCIO_FERMO_macro_{name}_{self.top}_text_{k}'
+    def string_name(self, k, name, kind='text'):
+        return f'FNX_GUSCIO_FERMO_macro_{name}_{self.top}_{kind}_{k}'
 
     def name_check(self, x, n, message=None, macro=None):
         key = ('name', n, macro or n)
@@ -777,7 +807,9 @@ class Skeleton:
         """True if a piece of package i begins between two of its items (if this is wrong the wrapper does not build)."""
         text = re.sub(rf'{STRING}|/\*.*?\*/|{MIXED}[^\n]*', ' ', self.text[self.elements[i][2]:self.at[x.id]], flags=re.S)
         text = re.sub(rf'\b(end\w*)\s*:\s*{NAME}', r'\1', text)
-        opened = len(re.findall(r'[(\[{]|\b(?:function|task|class|begin|case|covergroup|property|sequence)\b', text))
+        # one line without a body: a prototype, a forward declaration
+        text = re.sub(r'\b(?:typedef\s+class|import|export|extern|pure\s+virtual)\b[^;]*;', ';', text)
+        opened = len(re.findall(r'[(\[{]|\b(?:function|task|class|begin|(?:rand)?case[xz]?|covergroup|property|sequence)\b', text))
         closed = len(re.findall(r'[)\]}]|\bend(?:function|task|class|case|group|property|sequence)?\b', text))
         return opened == closed and re.search(r'(?:;|\}|\bend\w*)\s*\Z', text) is not None
 
@@ -808,9 +840,13 @@ class Skeleton:
         the modules (a module there would add its time precision to the simulation's): Verilator 5.054 takes them
         (MISURATO; `controlla_costruzione` builds the wrapper)."""
         r = []
-        for k, name, i in self.checks:
+        for k, name, i, value in self.checks:
             scope = '' if i is None else f'{self.elements[i][1]}::'
-            r += [f'  if ({scope}{self.string_name(k, name)} != {self.expected.get(k, _quoted(str()))}) begin : fnx_stop_{k}',
+            other = f'{scope}{self.string_name(k, name)} != {self.expected.get(k, _quoted(str()))}'
+            if value is not None:
+                bits, chip = scope + self.string_name(k, name, 'value'), f'{{"", {value}}}'
+                other = f'$bits({bits}) != $bits({chip}) || {bits} != {chip} || {other}'
+            r += [f'  if ({other}) begin : fnx_stop_{k}',
                   f'    FNX_GUSCIO_FERMO_macro_{name}_not_the_one_of_the_chip fnx_stop();', '  end']
         return r
 
@@ -855,7 +891,17 @@ class Skeleton:
         def define(n, v=' 8\'d77'):
             return f'`define {n}{v}\n'
         out = [('nothing', '', [])]
-        for n in names:
+        # the names the chip's text or an `ifdef depends on, one by one; the others (a header with thousands of constants)
+        # only change the macros at the end, 16 at a time (round 37, LOW: minutes)
+        needed = tested.union(*(reader.closure(x.raw) for x in reader.leaves if x.kind in ('use', 'include') and x.id in self.at))
+        alone = [n for n in names if n in needed]
+        rest = [n for n in names if n not in needed]
+        groups = [rest[i:i + 16] for i in range(0, len(rest), 16)]
+        for g in groups:
+            out += [(f'{" ".join(g)} defined', ''.join(map(define, g)), []), (f'-D {" ".join(g)}', '', [f"-D{n}=8'd77" for n in g]),
+                    (f'{" ".join(g)} defined empty', ''.join(define(n, '') for n in g), []),
+                    (f'all but {" ".join(g)}', ''.join(define(n) for n in names if n not in g), [])]
+        for n in alone:
             out += [(f'{n} defined', define(n), []), (f'-D{n}', '', [f"-D{n}=8'd77"]), (f'{n} defined empty', define(n, ''), [])]
         for n in sorted(set(names) & builtin):
             out.append((f'-U{n}', '', [f'-U{n}']))
@@ -864,7 +910,7 @@ class Skeleton:
         free = [n for n in names if n not in guards]
         out += [('all defined', ''.join(map(define, names)), []), ('all -D', '', [f'-D{n}' for n in names]),
                 ('all but the guards', ''.join(map(define, free)), []), ('all but the guards -D', '', [f'-D{n}' for n in free])]
-        out += [(f'all but {n}', ''.join(define(x) for x in names if x != n), []) for n in names]
+        out += [(f'all but {n}', ''.join(define(x) for x in names if x != n), []) for n in alone]
         r = random.Random(1)
         for _ in range(min(len(names), 30)):
             two = r.sample(names, min(r.choice((2, 2, 3)), len(names)))
@@ -889,9 +935,10 @@ class Skeleton:
         out += [(f'{h.strip()} before', h, []) for h in headers]
         if headers:
             out += [('all headers before', both, []), ('all headers and a time scale before', both + '`timescale 1us/10ns\n', [])]
-            for n in sorted(reader.defines):
-                out += [(f'all headers before, then {n} changed', both + f'`undef {n}\n' + define(n), []),
-                        (f'all headers before, then {n} removed', both + f'`undef {n}\n', [])]
+            for g in [[n] for n in alone if n in reader.defines] + groups:
+                gone = both + ''.join(f'`undef {n}\n' for n in g if n in reader.defines)
+                out += [(f'all headers before, then {" ".join(g)} changed', gone + ''.join(map(define, g)), []),
+                        (f'all headers before, then {" ".join(g)} removed', gone, [])]
         out.append(('a time scale before', '`timescale 1us/10ns\n', []))
         return out
 
@@ -902,7 +949,7 @@ class Skeleton:
         wrapper = self.write('wrapper.sv', self.render(self.items, mark=lambda i: f'FNX_MARK_{i}'))
         packages = [i for i, x in enumerate(self.elements) if x[0] == 'package']
         empty = self.write('empty.v', '\n')
-        base = _squeeze(self.text)
+        base = _tokens(self.base)
         folders = [f'-I{c}' for c in self.reader.folders]
 
         def one(numbered):
@@ -915,13 +962,13 @@ class Skeleton:
                 chip = text(self.files)
             except ErroreGuscio:
                 return 'no chip', label
-            same = _squeeze(chip) == base
+            same = _tokens(chip) == base
             try:
                 got = text([wrapper])
             except ErroreGuscio as e:
                 return ('false stop' if same else 'stop'), f'{label}: {e}'
             strings = self.strings(got)
-            outside = CHECK.sub('', got)
+            outside = VALUE.sub('', CHECK.sub('', got))
             if '`FNX_GUSCIO_FERMO_' in got or self.unit_items(outside) or \
                     any(got.count(f' FNX_MARK_{i} ') != 1 for i in packages) or any(strings.get(str(k)) != self.expected[k] for k, *_x in self.checks):
                 return ('false stop' if same else 'stop'), label
@@ -930,7 +977,7 @@ class Skeleton:
             if self.order_of(chip) != self.order_of(got):
                 return 'wrong', f'{label}: other directives around the modules: {self.order_of(chip)} {self.order_of(got)}'
             for i in packages:
-                a, b = (_squeeze(self.package_text(t, i).replace(f' FNX_MARK_{i} ', '')) for t in (chip, outside))
+                a, b = (_tokens(self.package_text(t, i).replace(f' FNX_MARK_{i} ', '')) for t in (chip, outside))
                 if a != b:
                     return 'wrong', f'{label}: other text in package {self.elements[i][1]}'
             ends = [[x for x in last_list(self.run(*args, *folders, '--dump-defines', pre, *files, empty))
