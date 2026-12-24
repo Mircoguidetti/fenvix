@@ -19,14 +19,16 @@ parameter values, whose contents depend on them. Then
    must be the same, in the same order. The bench also has binds with no connection that print %m.
 
 Classes for a reference: chip_no (the chip does not accept it: no reference), stop (the wrapper does not build and
-says a FNX_GUSCIO name or "Found definition of 'N' as a CELL", or, for a function called through its generate block,
+says a FNX_GUSCIO name or "Found definition of 'N' as a GENBLOCK", or, for a function called through its generate block,
 "Can't find definition of 'F' in dotted task/function: 'G.F'"), stop_unnamed (it does not build, with another
-message: a written limit), both (it goes in the bench of step 2). For a chip: genera_stop, same, WRONG (the lines
-differ), WRONG_BUILD (step 2 does not build with the wrapper). WRONG and WRONG_BUILD are defects; the other classes
-except `same` mean that something was not compared.
+message: a written limit), both (it goes in the bench of step 2). For a chip: genera_stop, same, other_order (the same
+lines in another order: the order in which bound instances start is the simulator's choice, RISULTATI.md round 33),
+WRONG (the lines differ), WRONG_BUILD (step 2 does not build with the wrapper).
+3. up to two parameters of the top module are overridden, with the same value in another width, sign or type or with
+another value: the same classes (since round 33: an 8-bit -3 for -3 passed, and the chip changed).
 
 Usage: fuzz_scope.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [-j 3] [--items a,b,...]
-Writes WORK/summary.txt and prints the counts. Exit 0 only if every chip is `same` and no reference is stop_unnamed.
+Writes WORK/summary.txt and prints the counts. Exit 0 only if every class is chip_no, stop, both, same or other_order.
 """
 import argparse
 import concurrent.futures
@@ -84,6 +86,10 @@ ITEMS = {
     'loop_if': (['for (genvar i = 0; i < 4; i = i + 1) begin : li§', '  if (i == #) begin : ka',
                  '    fs_mid u(.clk(clk), .a(d), .y());', '  end else begin : kb',
                  '    fs_leaf u(.clk(clk), .a(d), .y());', '  end', 'end'], ['li§[0].kb.u.y']),
+    'if_same': (['if (# > 2) begin : is§', '  fs_leaf u(.clk(clk), .a(d), .y());', 'end else begin : is§',
+                 '  fs_mid u(.clk(clk), .a(d), .y());', 'end'], ['is§.u.y']),
+    'loop_same': (['for (genvar i = 0; i < 3; i = i + 1) begin : lq§', '  if (i == #) fs_mid u(.clk(clk), .a(d), .y());',
+                   '  else fs_leaf u(.clk(clk), .a(d), .y());', 'end'], ['lq§[0].genblk1.u.y']),
     'type_list': (['localparam type p§_t = logic [#:0], o§_t = logic [2:0];'], ['$bits(p§_t)', '$bits(o§_t)', "o§_t'(d)"]),
     'type_enum': (['localparam type c§_t = enum logic [2:0] {CA§ = 3\'d#, CB§ = 3\'d7};'], ['CA§', 'CB§', '$bits(c§_t)']),
     'enum_array': (['typedef enum logic [2:0] {ZA§ = 3\'d#, ZB§ = 3\'d7} z§_t;', 'typedef z§_t [1:0] zz§_t;'],
@@ -92,9 +98,16 @@ ITEMS = {
                 ["fp§(2'd1)", 'fp§']),
     'gen_fun': (['if (1) begin : gf§', '  function automatic logic [7:0] ff§(input logic [7:0] a); return a + 8\'d#; endfunction',
                  'end'], ['ff§(d)', 'gf§.ff§(d)']),
+    'struct': (['struct packed {logic [2:0] sm; logic [1:0] sn;} sv§;', 'assign sv§ = d[4:0];'],
+               ['sv§.sm', 'sv§']),
+    'enum_var': (['typedef enum logic [1:0] {EV§, EW§} ev§_t;', 'ev§_t ve§;', 'always @(posedge clk) ve§ <= EW§;'],
+                 ['ve§.name()', 've§', 've§ == EW§']),
+    'named_block': (['logic [7:0] no§;', 'always @(posedge clk) begin : nb§', '  logic [7:0] nv;', "  nv = d + 8'd#;",
+                     '  no§ <= nv;', 'end'], ['nb§.nv', 'no§']),
     'escaped': (['wire [7:0] \\x//§  = d + 8\'d#; wire [7:0] xx§ = d;'], ['\\x//§ ', 'xx§']),
 }
-TREE = {'inst', 'mid', 'array_up', 'array_down', 'loop_up', 'loop_down', 'loop_step', 'loop_if'}    # not in the leaf
+TREE = {'inst', 'mid', 'array_up', 'array_down', 'loop_up', 'loop_down', 'loop_step', 'loop_if',
+        'if_same', 'loop_same'}    # not in the leaf
 NOT_IN_LEAF = TREE | {'mem'}  # the converter does not take a memory in a generate block (v0 limit)
 # declarations of parameters of the top module: text, references
 PARAMETERS = [
@@ -104,6 +117,7 @@ PARAMETERS = [
     ("parameter logic [0:7] TP = 8'h41, parameter logic [3:0][7:0] TQ = 32'h04030201", ['TP[0]', 'TQ[1]', 'TQ', 'TP']),
     ('parameter int unsigned TU = 7, parameter bit [3:0] TB = 5', ['TU > -1', '-TB', '$bits(TB)', 'TU']),
     ("parameter TN = 2, TM = 4'd9, parameter byte TC = -5", ['TN / 4', 'TM', '$bits(TM)', 'TC', 'TC < 0']),
+    ("parameter TN = -3, TM = 4 | 1, TK = ~4'd6, parameter TS = TN * 2", ['TN / 2', 'TM', '$bits(TK)', 'TS < 0', 'TK']),
     ("parameter fs_pkg::pe_t [1:0] TA = {fs_pkg::PE2, fs_pkg::PE1}, parameter integer TI = -4",
      ['TA[1]', 'TA', 'TI', 'TI > 0']),
 ]
@@ -128,7 +142,24 @@ LEAF_REFS = ['LK', 'LEB', 'st == LEA', '$bits(le_t)', 'st', 'a', 'y', 'PA', 'PE1
              'LP', '$bits(LT)', '$bits(LU)', '$bits(LD)']
 
 
-STOP = r"FNX_GUSCIO\w*|Found definition of '[^']*' as a CELL|Can't find definition of '[^']*' in dotted task/function"
+# (parameter, value) that a bench gives again in other widths, signs and types: the chip's logic changes with some
+VALUES = {'TP = 3': ('TP', 3), "TP = -8'sd3": ('TP', -3), "TP = 8'h41": ('TP', 65), 'TU = 7': ('TU', 7), 'TB = 5': ('TB', 5),
+          'TN = 2': ('TN', 2), "TM = 4'd9": ('TM', 9), 'TC = -5': ('TC', -5), 'TN = -3': ('TN', -3), 'TM = 4 | 1': ('TM', 5),
+          "TK = ~4'd6": ('TK', 9), 'TS = TN * 2': ('TS', -6), 'TI = -4': ('TI', -4)}
+
+
+def overrides(r, par):
+    """Two random (parameter, expression) of the top module: the default value in another form, or another value."""
+    xs = [v for k, v in VALUES.items() if re.search(re.escape(k) + r'\b', par)]
+    out = []
+    for n, v in r.sample(xs, min(2, len(xs))):
+        out.append((n, r.choice([str(v), f"{'-' if v < 0 else ''}8'sd{abs(v)}", f"32'h{v & 0xffffffff:x}", f"8'h{v & 255:x}",
+                                 f"4'd{v & 15}", f'{v} + 0', f'{v}.0', f"16'({v})", f"{v % 1000}'d1" if v > 0 else "'0",
+                                 str(v + 1)])))
+    return out
+
+
+STOP = r"FNX_GUSCIO\w*|Found definition of '[^']*' as a GENBLOCK|Can't find definition of '[^']*' in dotted "
 
 
 def declarations(r, kinds):
@@ -143,7 +174,7 @@ def declarations(r, kinds):
 
 
 def chip(r, items):
-    """-> (chip text, references in the top scope, references in the leaf scope)."""
+    """-> (chip text, references in the top scope, references in the leaf scope, overrides of its parameters)."""
     def imports():
         x = r.choice(IMPORTS)
         return (x, '') if r.random() < 0.5 else ('', x)
@@ -154,6 +185,7 @@ def chip(r, items):
         return kinds
     head, body = imports()
     par, par_refs = r.choice([('', []), *PARAMETERS])
+    par_names = [v[0] for k, v in VALUES.items() if re.search(re.escape(k) + r'\b', par)]
     lines, refs = declarations(r, subset(items, 0.3) or [r.choice(items)])
     refs = PKG_REFS + par_refs + refs
     own, own_refs = declarations(r, subset([k for k in items if k not in NOT_IN_LEAF], 0.15))
@@ -191,15 +223,16 @@ def chip(r, items):
             lines[i] = version(x)
         mid = [x if 'fs_leaf' not in x else x.replace('fs_leaf ', f'fs_leaf #(.LP({r.randint(1, 4)})) ') for x in mid]
     top = [f"module fs {head} {f'#({par}) ' if par else ''}(input logic clk, input logic [7:0] d, output logic [7:0] q);", f'  {body}', *lines,
-           "  initial q = 8'd0;", '  always @(posedge clk) q <= q + d;', 'endmodule']
+           *[f'  localparam logic [7:0] fs_k{x} = {x} / 4;' for x in par_names], f"  initial q = 8'd{r.choice([0, 9])};",
+           f"  always @(posedge clk) q <= q + d{''.join(f' + fs_k{x}' for x in par_names)};", 'endmodule']
     mods = [leaf, mid, sub]
     parts = [*mods, top] if r.random() < 0.6 else [top, *mods]
-    return PACKAGES + '\n'.join('\n'.join(x) for x in parts) + '\n', refs, LEAF_REFS + own_refs
+    return PACKAGES + '\n'.join('\n'.join(x) for x in parts) + '\n', refs, LEAF_REFS + own_refs, overrides(r, par)
 
 
 def references(refs, leaf, has):
     """-> [(form, expression)], each written in the bench by line()."""
-    out = [('bind', x) for x in refs] + [('read', x) for x in refs if re.match(r'[A-Za-z_][\w.\[\]]*\Z', x)]
+    out = [('bind', x) for x in refs] + [('read', x) for x in refs if re.match(r'[A-Za-z_][\w.\[\]]*(\(\))?\Z', x)]
     out += [('up', x) for x in refs if re.match(r'[A-Za-z_][\w]*\Z', x)]
     if re.search(r'fs_(leaf|mid) .*\(\.clk', has.split('module fs ')[1].split('endmodule')[0]):
         out += [('leaf', x) for x in leaf] + [('leafc', x) for x in leaf]
@@ -218,7 +251,7 @@ def line(j, form, x):
     return [f'module fs_up{j}; initial #17 $display("{j} up %m %0d", {x}); endmodule'], f'bind fs fs_up{j} u_u{j}();'
 
 
-def bench(refs):
+def bench(refs, over=None):
     mods, body = [], []
     for j, (form, x) in refs:
         m, b = line(j, form, x)
@@ -230,7 +263,10 @@ def bench(refs):
                       '  initial #17 $display("%0d %m %0d", ID, x);', 'endmodule',
                       'module fs_mon; initial $display("mon %m"); endmodule', *mods,
                       'module tb;', "  logic clk = 0; logic [7:0] d = 8'd3; logic [7:0] q;",
-                      '  fs dut(.clk(clk), .d(d), .q(q));', '  always #5 clk = ~clk;', *body,
+                      f"  fs {f'#(.{over[0]}({over[1]})) ' if over else ''}dut(.clk(clk), .d(d), .q(q));",
+                      *([f'  initial #1 $display("{over[0]} %0d %0d %0d", dut.{over[0]}, $bits(dut.{over[0]}), dut.{over[0]} < 0);']
+                        if over else []),
+                      '  always @(q) $display("%0t q changes to %0d", $time, q);', '  always #5 clk = ~clk;', *body,
                       '  bind fs_leaf fs_mon u_mon();', '  bind fs_mid fs_mon u_mon();', '  bind fs fs_mon u_mon();',
                       '  initial begin #12 d = 8\'d8; #20 $display("q %0d", q); $finish; end', 'endmodule']) + '\n'
 
@@ -256,12 +292,32 @@ def build_run(d, name, srcs, extra=()):
     return x.returncode, [y for y in x.stdout.splitlines() if y and not y.startswith(('-', 'guscio '))]
 
 
+def compare(d, name, text, sv, lib):
+    """One bench with the chip and with the wrapper -> (class, note)."""
+    open(os.path.join(d, f'{name}.sv'), 'w').write(text)
+    c, cout = build_run(d, f'{name}-chip', ['fs.sv', f'{name}.sv'])
+    w, wout = build_run(d, f'{name}-wrap', [*sv, 'gen/guscio_fs.cpp', os.path.join(HERE, 'guscio_comune.cpp'),
+                                            os.path.join(HERE, 'nomi.cpp'), f'{name}.sv'],
+                        ['-CFLAGS', f'-I{HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}', '-LDFLAGS',
+                         '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
+    if c != 0:
+        return 'chip_bench_fails', str(cout)[-200:]
+    if w != 0:
+        return 'WRONG_BUILD', str(wout)[-300:].replace('\n', ' ')
+    if cout == wout:
+        return 'same', f'{len(cout)} lines'
+    if sorted(cout) == sorted(wout):
+        return 'other_order', f'{len(cout)} lines'
+    i = next((i for i, (a, b) in enumerate(zip(cout, wout)) if a != b), min(len(cout), len(wout)))
+    return 'WRONG', f'line {i}: chip {cout[i:i + 1]} wrapper {wout[i:i + 1]}'
+
+
 def one_seed(seed, genera, work, lib, items):
     r = random.Random(seed)
     d = os.path.join(work, f's{seed}')
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
-    text, refs, leaf = chip(r, items)
+    text, refs, leaf, overs = chip(r, items)
     open(os.path.join(d, 'fs.sv'), 'w').write(text)
     g = subprocess.run([PYTHON, '-I', genera, '--top', 'fs', '--verilog', 'fs.sv', '-o', 'gen', '--senza-confronto'],
                        capture_output=True, text=True, cwd=d)
@@ -285,21 +341,19 @@ def one_seed(seed, genera, work, lib, items):
             both.append((j, (form, x)))
         os.remove(os.path.join(d, tb))
         res.append((seed, f'{form} {x}', cls, e.splitlines()[0][:160] if cls == 'stop_unnamed' and e else ''))
-    open(os.path.join(d, 'tb.sv'), 'w').write(bench(both))
-    c, cout = build_run(d, 'chip', ['fs.sv', 'tb.sv'])
-    w, wout = build_run(d, 'wrap', [*sv, 'gen/guscio_fs.cpp', os.path.join(HERE, 'guscio_comune.cpp'),
-                                    os.path.join(HERE, 'nomi.cpp'), 'tb.sv'],
-                        ['-CFLAGS', f'-I{HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}', '-LDFLAGS',
-                         '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
-    if c != 0:
-        res.append((seed, 'chip', 'chip_bench_fails', str(cout)[-200:]))
-    elif w != 0:
-        res.append((seed, 'chip', 'WRONG_BUILD', str(wout)[-300:].replace('\n', ' ')))
-    elif cout == wout:
-        res.append((seed, 'chip', 'same', f'{len(cout)} lines, {len(both)} references'))
-    else:
-        i = next((i for i, (a, b) in enumerate(zip(cout, wout)) if a != b), min(len(cout), len(wout)))
-        res.append((seed, 'chip', 'WRONG', f'line {i}: chip {cout[i:i + 1]} wrapper {wout[i:i + 1]}'))
+    res.append((seed, 'chip', *compare(d, 'tb', bench(both), sv, lib)))
+    for j, (n, v) in enumerate(overs):
+        tb = f'over{j}.sv'
+        open(os.path.join(d, tb), 'w').write(bench([], (n, v)))
+        c, _e = lint(d, ['fs.sv', tb])
+        w, e = lint(d, [*sv, tb]) if c == 0 else (0, '')
+        if c:
+            cls, note = 'chip_no', ''
+        elif w:
+            cls, note = ('stop' if re.search(STOP, e) else 'stop_unnamed'), e.splitlines()[0][:160] if e else ''
+        else:
+            cls, note = compare(d, f'over{j}', bench([], (n, v)), sv, lib)
+        res.append((seed, f'override {n} {v}', cls, note))
     return res
 
 
@@ -323,12 +377,13 @@ def main():
         for res in ex.map(lambda k: one_seed(k, os.path.abspath(x.genera), work, lib, x.items.split(',')),
                           range(first, last + 1)):
             for seed, what, cls, note in res:
-                k = ('chip ' if what == 'chip' else 'reference ') + cls
+                k = (what if what == 'chip' else 'override' if what.startswith('override') else 'reference') + ' ' + cls
                 counts[k] = counts.get(k, 0) + 1
                 s.write(f's{seed} | {what} | {cls} | {note}\n')
             s.flush()
     print('\n'.join(f'{k}: {v}' for k, v in sorted(counts.items())))
-    return 0 if {k for k in counts if k.startswith('chip ')} == {'chip same'} and not counts.get('reference stop_unnamed') else 1
+    bad = [k for k in counts if k.split()[1] in ('genera_stop', 'chip_bench_fails', 'stop_unnamed', 'WRONG', 'WRONG_BUILD')]
+    return 1 if bad or not counts.get('chip same') else 0
 
 
 if __name__ == '__main__':

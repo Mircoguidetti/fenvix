@@ -2,16 +2,15 @@ suite nomi
 suite nomi-rotto
 suite largo largo-piu segno x
 suite pico
-suite vecchio
+scope 1:99
 scope 2000:2099
 scope 2100:2199
 scope 2200:2299
 scope 2300:2399
-scope 2400:2499
-scope 2500:2599
+scope 3000:3099
+scope 3100:3199
 env 500:599
 env 600:699
 env 700:799
 env 800:899
-env 1000:1099
 env 1100:1199

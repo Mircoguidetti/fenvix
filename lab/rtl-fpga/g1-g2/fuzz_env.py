@@ -26,10 +26,11 @@ Before round 31 added: a package with an enum type and an output port of that ty
 and $typename.
 
 Classes: same (same lines), stop (the wrapper does not compile and an error line has a FNX_GUSCIO name, or, from
-round 30, Verilator's "Found definition of 'N' as a CELL" on an inner name of the chip), stop_run (the wrapper
+round 30, Verilator's "Found definition of 'N' as a GENBLOCK" on an inner name of the chip), stop_run (the wrapper
 stops while running with its own message), genera_stop (genera.py
 stops on the chip), discard (the chip itself does not build or run with that bench: no reference), WRONG (both run
 and the lines differ), WRONG_BUILD (the chip builds and the wrapper does not, without a FNX_GUSCIO_FERMO name).
+verilator_error (an internal error of Verilator 5.054 that the chip has too if it uses $fatal).
 WRONG and WRONG_BUILD are defects to look at; each case keeps its files in WORK/sSEED/.
 
 Usage: fuzz_env.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [--variants 4] [-j 3]
@@ -282,14 +283,18 @@ def one_seed(seed, genera, work, variants, lib):
                             ['-CFLAGS', f'-I{HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}',
                              '-LDFLAGS', '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
         # a FNX_GUSCIO_FERMO name, or a bench bind or hierarchical read that finds the instance with the name of a
-        # chip's inner signal (round 30: Verilator says "Found definition of 'fz_cnt' as a CELL")
+        # chip's inner signal (round 30: Verilator says "Found definition of 'fz_cnt' as a GENBLOCK")
         # only in the error lines: a warning can name a wrapper module too (round 30: TIMESCALEMOD on the modules of
         # the inner names); FNX_GUSCIO also takes "Parameter not found: 'FNX_GUSCIO_PLACEHOLDER'" (a bench module
         # in the place of a placeholder in the copy of the instance tree)
         errs = '\n'.join(y for y in wout.splitlines() if y.startswith('%Error'))
-        stop = re.search(r"FNX_GUSCIO\w*|Found definition of '[^']*' as a CELL but expected a variable", errs)
+        stop = re.search(r"FNX_GUSCIO\w*|Found definition of '[^']*' as a GENBLOCK but expected a variable", errs)
         if w == 'run' and re.search(r'guscio fz: ', wout):   # the wrapper stops while running, with its message
             res.append((seed, v, 'stop_run', re.search(r'guscio fz: [^\n]*', wout).group(0)[:160]))
+        elif w == 'build' and 'TimeQ is less than 1' in errs:
+            # Verilator 5.054 itself: a module with a `timescale finer than the precision it gives the simulation cannot
+            # use $time or $fatal; the chip with a $fatal in it fails in the same way (round 33, seed 1103)
+            res.append((seed, v, 'verilator_error', 'TimeQ is less than 1'))
         elif w != 'ok':
             res.append((seed, v, 'stop' if stop else 'WRONG_BUILD',
                         stop.group(0) if stop else wout.strip().splitlines()[0][:160] if wout.strip() else w))

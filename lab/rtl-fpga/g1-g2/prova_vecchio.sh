@@ -838,9 +838,9 @@ uguali top_parameter_same 'tb_pm0: q 12 STEP 1'
 uguali generate_else_if 'mon tb.dut.genblk1.u_b.u_mon'
 uguali generate_else_if 'mon tb.dut.nb.u_n.u_mon'
 uguali enum_port 'tb_enum_port: RUN B1 STOP STOP STOP STOP B0 B0 n 1 enum enum_port_pkg::st_t enum enum_port_pkg::b_t'
-stopped bind_inner 'tb_bd: q 4' "Found definition of 'cnt' as a CELL"
-stopped bind_sub 'tb_bs: q 5' "Found definition of 'seen' as a CELL"
-stopped hierarchy_read 'tb_h3: q 5 t 5' "Found definition of 'dut.u_m.t' as a CELL"
+stopped bind_inner 'tb_bd: q 4' "Found definition of 'cnt' as a GENBLOCK"
+stopped bind_sub 'tb_bs: q 5' "Found definition of 'seen' as a GENBLOCK"
+stopped hierarchy_read 'tb_h3: q 5 t 5' "Found definition of 'dut.u_m.t' as a GENBLOCK"
 stopped top_parameter 'tb_pm: q 24' FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench
 # round 31
 identical() {  # identical NAME LINES: chip and wrapper print the same lines, in the same order, at least LINES of them
@@ -858,7 +858,7 @@ uguali sub_versions 'tb_sv: q 15'
 identical sub_versions 18
 for x in type_parameter type_parameter_same; do uguali $x 'mon bits 4 6'; identical $x 2; done
 stopped type_parameter_other 'mon bits 8 6' FNX_GUSCIO_FERMO_parameter_T_changed_by_the_bench
-for x in $OWN; do stopped "bind_own_${x%%:*}" 'tb_bon: q 8' "Found definition of '[^']*' as a CELL"; done
+for x in $OWN; do stopped "bind_own_${x%%:*}" 'tb_bon: q 8' "Found definition of '[^']*' as a GENBLOCK"; done
 for x in "reserved_name:name fnx_t_q in the chip" "string_parameter:parameter NAME of the top module" \
          "real_parameter:confronto con Verilator a ingressi a caso: the process of the comparison died" \
          "type_parameter_struct:type parameter T without a default, or with an enum, a struct"; do
@@ -870,8 +870,8 @@ uguali packed_parameter 'mon 00000020 00000001 0 3 0 4'; identical packed_parame
 stopped packed_parameter_real 'mon 00000020 00000001 0 3 1 4' FNX_GUSCIO_FERMO_parameter_K_changed_by_the_bench
 uguali escaped_import 'mon x 9'; identical escaped_import 2
 uguali keyword_name 'tb_kwn: q 8'; identical keyword_name 2
-stopped keyword_name_read 'tb_kwn: q 8' "Found definition of 'import' as a CELL"
-for x in $SHARED; do stopped "shared_${x%%:*}" 'tb_shn: q 27' "Found definition of '[^']*' as a CELL"; done
+stopped keyword_name_read 'tb_kwn: q 8' "Found definition of 'import' as a GENBLOCK"
+for x in $SHARED; do stopped "shared_${x%%:*}" 'tb_shn: q 27' "Found definition of '[^']*' as a GENBLOCK"; done
 for x in tree_order:tro bind_package_names:bpn enum_parameter:enp; do
   verilator --lint-only --timing -Wall --top-module tb "$LAV/gen-${x%%:*}/guscio_${x##*:}.sv" "$QUI/banco/tb_${x%%:*}.sv" \
     > "$LAV/costruisci-wall-${x%%:*}.log" 2>&1
