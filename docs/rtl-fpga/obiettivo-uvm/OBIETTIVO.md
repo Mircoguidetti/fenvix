@@ -3,6 +3,9 @@
 Base di `../PIANO-v4.md` §2 (obiettivo 2) e fase 5 ("Pacchetti UVM"). Se i due testi non sono d'accordo vale il piano.
 Tutti i conti: `lab/rtl-fpga/obiettivo-uvm/soglie.py`, rifatti in un secondo modo in `soglie.awk` (uscite uguali).
 
+**Aggiornamento del 24/12/2026:** le soglie di costo del §3 (2,45× compresa) sono superate da `COSTO-CLIENTE.md`, che usa la compilazione di lr10 misurata.
+Il 2,45× è un pareggio, non un risparmio. La condizione di lancio resta quella scritta nel piano finché Mirco non decide.
+
 **Cosa vendiamo e a chi (solo per questo obiettivo):** ore di simulazione RTL più veloci del simulatore che il cliente usa
 oggi, ad aziende con chip grandi e test UVM che durano ore o giorni.
 
