@@ -36,7 +36,7 @@ Euro con IVA, disco e indirizzo compresi (STIMATO, prezzi del listino AWS del 24
 La tabella di marcia parla di una c7i e di circa 19 €. **Consiglio: c8a.** Sulle macchine gratuite di GitHub, con 4 thread, l'AMD ha fatto 4.520 cicli al secondo e l'Intel 2.190 (MISURATO su un altro chip, `verilator-veloce/RISULTATI-MULTITHREAD.md`). Con la sola c7i rischiamo un Verilator troppo lento e un 5,5× troppo facile, che un cliente smonterebbe subito.
 
 ## 3. Prima di accendere
-1. Il lavoro 1 (lr10 con il programma vero nel motore) conferma lo stesso programma, `mt-mm_32`, e lo stesso ultimo ciclo, 451.524. Se cambiano, si cambiano in un posto solo di `bench.sh`.
+1. **Fatto (24/12):** il programma e i cicli sono quelli del lavoro 1 (lr10 con il programma vero nel modello del motore). Il chip originale in Verilator del lavoro 1 usa lo stesso commit di Parendi (46cb8a77), lo stesso `mt-mm_32` (impronta 0cc13ba3…) e la stessa memoria da 64 KiB, e dà lo stesso ultimo ciclo, 451.524, con gli stessi accessi e le stesse impronte. Il modello del motore è uguale a quello sui 40 segnali dei due bus, in tutti i 451.521 cicli confrontati, e nella memoria finale; nel suo conteggio finisce al 453.354, perché il reset dura di più. Nel kit non cambia niente. Fonte: commit 2ea5d561, `lab/rtl-fpga/lr10-program/`. **Per il 5,5×** dal lato del motore va usato il programma compilato con la memoria: oggi 2.862 cicli del motore per ciclo del chip, con un solo tentativo per FPGA, non i 2.556 di un lr10 senza memoria.
 2. Nessuna sintesi accesa: la macchina usa tutta la quota. Il comando controlla da solo e si ferma.
 3. Il sì di Mirco alla spesa e alla macchina.
 

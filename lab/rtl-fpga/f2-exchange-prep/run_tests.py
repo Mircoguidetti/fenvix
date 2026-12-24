@@ -95,7 +95,7 @@ def platform(pool, quick):
     for j in jobs:
         j.result()
     exe = os.path.join(to, 'platform_test')
-    must(['gcc', '-fsanitize=address,undefined', '-Wl,--wrap=fpga_dma_mem_map', *objects, '-lpthread', '-o', exe], 'platform test: link')
+    must(['gcc', '-fsanitize=address,undefined', '-Wl,--wrap=fpga_dma_mem_map,--wrap=fpga_dma_mem_unmap', *objects, '-lpthread', '-o', exe], 'platform test: link')
     names = re.findall(r'CASE\((\w+)\)', re.sub('#define.*', '', open(os.path.join(TESTS, 'platform_test.c')).read()))
 
     def one(n):

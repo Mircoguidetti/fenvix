@@ -28,6 +28,6 @@ ${list:-nessuna}"
   must ec2 delete-fpga-image --fpga-image-id "$FNX_AFI"
   ours
   ! awk '{print $1, $2}' <<<"$OUT" | grep -E "^$FNX_AFI " | grep -qv unavailable || die "l'immagine $FNX_AFI risulta ancora: ricontrolla fra qualche minuto"
-  echo "== IMMAGINE CANCELLATA: $FNX_AFI. Immagini nostre rimaste: $(grep -cv unavailable <<<"$OUT" | sed 's/^$/0/')"
+  echo "== IMMAGINE CANCELLATA: $FNX_AFI. Immagini nostre rimaste: $(grep '^afi-' <<<"$OUT" | grep -cv unavailable)"
 }
 main "$@"

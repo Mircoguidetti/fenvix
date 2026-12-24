@@ -44,8 +44,11 @@ static void expect_error(struct mx_config c, const char *words) {
   check_released();
 }
 
-/* fpga_dma_mem_map, with an error where the test wants it (linked with --wrap) */
-static int map_calls, map_fail_at, map_same_at;
+/* fpga_dma_mem_map with an error where the test wants it, and fpga_dma_mem_unmap that looks if the real FPGA is still on (linked with --wrap) */
+static int map_calls, map_fail_at, map_same_at, map_zero_at, unmapped_on;
+int __real_fpga_dma_mem_unmap(uint64_t *va, size_t size);
+int __wrap_fpga_dma_mem_unmap(uint64_t *va, size_t size);
+int __wrap_fpga_dma_mem_unmap(uint64_t *va, size_t size) { unmapped_on += fake->fpga[0].on; return __real_fpga_dma_mem_unmap(va, size); }
 int __real_fpga_dma_mem_map(int fd, size_t size, uint64_t *va, uint64_t *pa);
 int __wrap_fpga_dma_mem_map(int fd, size_t size, uint64_t *va, uint64_t *pa);
 int __wrap_fpga_dma_mem_map(int fd, size_t size, uint64_t *va, uint64_t *pa) {
@@ -53,6 +56,7 @@ int __wrap_fpga_dma_mem_map(int fd, size_t size, uint64_t *va, uint64_t *pa) {
   if (++map_calls == map_fail_at) return 7;
   int r = __real_fpga_dma_mem_map(fd, size, va, pa);
   if (map_calls == map_same_at) *pa = before;
+  if (map_calls == map_zero_at) *pa = 0;
   before = *pa;
   return r;
 }
@@ -90,6 +94,8 @@ static struct toy {
   int real, running, in_flight[200];
   uint16_t run;
   uint32_t k, sent, early[200][VCYCLES];       /* Vcycle under way; the lots of k up to this one have gone; arrivals */
+  int owed[200], steps;                        /* credits are given back once every 7 steps: a sender with too many copies in flight is seen */
+  enum { GOOD, WRONG_RUN, ONE_MORE_LOT, LOST_CREDIT, WRONG_BELL } wrong;         /* what a broken FPGA would do, once */
   uint64_t us;
 } toy;
 static int toy_lot(int arrival, int other, int number) {
@@ -129,9 +135,13 @@ static void toy_step(void) {
         }
         toy.early[i][l.k]++;
       }
-      peers_give_back(&toy.board, toy.real, p, (uint16_t)(rec.lot[i].from < 0 ? i : rec.lot[i].at_sender));
+      CHECK(++toy.owed[i] <= COPIES);
     }
     while (peers_take_credit(&toy.board, toy.real, p, &number)) { int i = toy_lot(0, p, number); CHECK(i >= 0); if (i >= 0) toy.in_flight[i]--; }
+  }
+  if (toy.steps++ % 7 == 0) for (uint32_t i = 0; i < rec.h.lots; i++) for (; toy.owed[i]; toy.owed[i]--) {
+    if (toy.wrong == LOST_CREDIT && toy.k == VCYCLES) { toy.wrong = GOOD; continue; }
+    peers_give_back(&toy.board, toy.real, rec.lot[i].from < 0 ? 8 : rec.lot[i].from, (uint16_t)(rec.lot[i].from < 0 ? (int)i : rec.lot[i].at_sender));
   }
   while (toy.running && toy.k < VCYCLES) {
     static uint8_t d[FNXS_MAX_LINES * 64];
@@ -142,7 +152,7 @@ static void toy_step(void) {
       const struct rec_lot *t = &rec.lot[toy.sent];
       if (t->from != toy.real) continue;
       for (int e = 0; e < t->entries; e++) { uint16_t v = value(toy.sent, toy.k, (uint32_t)e); memcpy(d + 2 * e, &v, 2); }
-      if (toy.in_flight[toy.sent] >= COPIES || peers_send(&toy.board, toy.real, t->to < 0 ? 8 : t->to, (uint16_t)(t->to < 0 ? (int)toy.sent : t->at_receiver), toy.run, toy.k, (unsigned)(t->entries + 31) / 32, d) != 1) break;
+      if (toy.in_flight[toy.sent] >= COPIES || peers_send(&toy.board, toy.real, t->to < 0 ? 8 : t->to, (uint16_t)(t->to < 0 ? (int)toy.sent : t->at_receiver), (uint16_t)(toy.run + (toy.wrong == WRONG_RUN)), toy.k, (unsigned)(t->entries + 31) / 32, d) != 1) break;
       toy.in_flight[toy.sent]++;
     }
     if (toy.sent < rec.h.lots) break;
@@ -155,6 +165,12 @@ static int toy_load(void *c, uint16_t run) { (void)c; (void)run; toy.k = toy.sen
 static int toy_start(void *c, uint16_t run) { (void)c; toy.run = run; toy.running = 1; return 0; }
 static int toy_check(void *c) {
   (void)c;
+  if (toy.wrong == ONE_MORE_LOT) for (uint32_t i = 0; i < rec.h.lots; i++) if (rec.lot[i].from == toy.real && rec.lot[i].to >= 0) {
+    static const uint8_t d[FNXS_MAX_LINES * 64];
+    CHECK(peers_send(&toy.board, toy.real, rec.lot[i].to, (uint16_t)rec.lot[i].at_receiver, toy.run, VCYCLES - 1, (unsigned)(rec.lot[i].entries + 31) / 32, d) == 1);
+    toy.wrong = GOOD;
+    return 0;
+  }
   for (int i = 0; i < 100; i++) toy_step();
   for (int i = 0; i < 200; i++) if (toy.in_flight[i]) return -1;
   return toy.k == VCYCLES ? 0 : -1;
@@ -169,6 +185,7 @@ static void begin(int n, int real) {           /* open, on, ready to replay */
   CHECK(fnxs_turn_on(&m.host) == 0);
   CHECK(replay_open(&rep, &rec, &m.peers, &m.host, real) == 0);
 }
+static void repair(void) { memset(toy.in_flight, 0, sizeof toy.in_flight); memset(toy.owed, 0, sizeof toy.owed); toy.wrong = GOOD; }
 static void end(void) { replay_close(&rep); CHECK(mx_close(&m) == 0); toy_exchange(); CHECK(!fake->fpga[0].on); check_released(); }
 
 /* ------------------------------------------------------------------ the cases */
@@ -195,8 +212,8 @@ static void order(void) {                      /* the real one is off before any
   CHECK(strstr(fake->log, "off:0") && strstr(fake->log, "map:0") && strstr(fake->log, "map:1"));
   CHECK(strstr(fake->log, "off:0") < strstr(fake->log, "map:0") && strstr(fake->log, "map:0") < strstr(fake->log, "map:1"));
   CHECK(fnxs_turn_on(&m.host) == 0);
-  fake->unmapped_files = 0;
-  CHECK(mx_close(&m) == 0 && !fake->fpga[0].on && fake->unmapped_files == 5);
+  fake->unmapped_files = unmapped_on = 0;
+  CHECK(mx_close(&m) == 0 && !fake->fpga[0].on && fake->unmapped_files == 5 && unmapped_on == 0);
   for (int i = 1; i <= 3; i++) { snprintf(path, sizeof path, "%s/fake-%d", rings, i); CHECK(access(path, F_OK) == 0); }                  /* never deleted */
   check_released();
 }
@@ -236,7 +253,9 @@ static void pages(void) {                      /* what can go wrong with the pag
   for (map_fail_at = 1; map_fail_at <= 5; map_fail_at++) { map_calls = 0; expect_error(config(4, 0), "cannot map"); }
   map_fail_at = 0; map_calls = 0; map_same_at = 4;
   expect_error(config(4, 0), "the same physical page");
-  map_same_at = 0;
+  map_same_at = map_calls = 0; map_zero_at = 4;                                 /* only the page of a fake: xs_open has already accepted its own */
+  expect_error(config(4, 0), "physical address 0x0 ");
+  map_zero_at = 0;
   fake->pa_zero = 1; expect_error(config(4, 0), "physical address"); fake->pa_zero = 0;
   fake->not_hugetlbfs = 1; expect_error(config(4, 0), "hugetlbfs"); fake->not_hugetlbfs = 0;
   CHECK(opens(config(4, 0)) == 0 && mx_close(&m) == 0);
@@ -323,6 +342,16 @@ static void faults(void) {
   rep.run_offset = 1;                          /* the toy machine throws away the lots of another run: it waits for ever */
   CHECK(replay_many(&rep, &board, 1, 1, 100000) == 0 && strstr(rep.error, "nothing moves"));
   end();
+  static const struct { int kind; const char *words; } broken[] = {{WRONG_RUN, "has run 2, not 1"}, {ONE_MORE_LOT, "after the end: lot"}, {LOST_CREDIT, "nothing moves"}, {WRONG_BELL, "errors 0x20 in register 4"}};
+  for (int i = 0; i < 4; i++) {                /* the listed FPGA itself is broken, in the only round there is */
+    begin(3, 0);
+    toy.wrong = broken[i].kind;
+    toy_exchange();
+    if (toy.wrong == WRONG_BELL) toy.board.fpga[0].way[1].head += 9;           /* it says it has read lines that nobody has written */
+    CHECK(replay_many(&rep, &board, 1, 1, 100000) == 0 && strstr(rep.error, broken[i].words));
+    repair();
+    end();
+  }
   for (uint32_t i = 0; i < rec.h.messages; i += 7) {                            /* one word of the recording changed: seen, whoever sent it */
     const struct rec_lot *t = &rec.lot[rec.message[i].lot];
     if (t->from != 0 && t->to != 0) continue;
