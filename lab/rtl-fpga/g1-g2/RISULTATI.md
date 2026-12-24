@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (145 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 42"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
+  confronta il testo delle sue macro (148 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 43"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -1056,7 +1056,7 @@ Lo specialista gstack ha anche provato 182 forme di chip (pilotaggi, reti specia
 **Pulito**: 0 CRITICO e 0 ALTO dallo specialista gstack e dal revisore esterno (`.../84-...` e `85-...`); 1 MEDIO e 5 BASSO. Con 4 casi in `cases/round41/`:
 
 - Un commento `timing_off` prima di un package (MEDIO, c'era già): i ritardi dei suoi task non contano nel chip e contavano nel guscio (chip `5 q 0`, guscio `8 q 11`). Ora il package copiato ha lo stato del chip
-  (`timing_off_before_package`).
+  (`timing_off_before_package`; dal giro 43 `genera.py` si ferma).
 - Un commento per Verilator con dentro un altro commento, e `public_flat_rw @(...)`, in un `ifdef` (`comment_in_comment`, `public_with_event_*`).
 
 **Limiti** (fermate di `genera.py` con il loro messaggio): `$exit` in un task che nessuno chiama; `#(10ns)` fra parentesi, che ha la stessa forma di un parametro; un `lint_restore` dentro un package il cui `lint_save` è prima.
@@ -1064,8 +1064,15 @@ Lo specialista gstack ha anche provato 182 forme di chip (pilotaggi, reti specia
 ### Giro 42 (24/12)
 
 Rilettura delle 20 righe corrette nel giro 41 (un revisore nuovo, con la lista di gstack): **pulito** (0 CRITICO, 0 ALTO), con 1 MEDIO nato in quelle righe (`.../86-...`). Lo stato di `timing_off` in Verilator ricomincia a
-ogni file e `lint_save`/`lint_restore` lo salvano insieme agli avvisi: il guscio non lo sapeva, e un package di un altro file perdeva i suoi ritardi (chip `10 q 3`, guscio `5 q 0`). Ora avvisi e
-ritardi si seguono insieme, file per file (`timing_off_other_file`, `timing_off_restored`, `timing_on_restored`). Un commento `public_flat_rw` con un testo dopo conta sempre (`public_with_text_in_ifdef`).
+ogni file e `lint_save`/`lint_restore` lo salvano insieme agli avvisi: il guscio non lo sapeva, e un package di un altro file perdeva i suoi ritardi (chip `10 q 3`, guscio `5 q 0`). Un commento `public_flat_rw` con un testo dopo conta sempre (`public_with_text_in_ifdef`).
+
+### Giro 43 (24/12)
+
+Un revisore nuovo sulle correzioni del giro 42: **pulito** (0 CRITICO, 0 ALTO), 2 MEDIO e 2 BASSO (`.../87-...`), ancora sullo stato di `timing_off` (un header che finisce, un `lint_save` a metà fra package e chip).
+**Cambio di metodo:** tre giri di fila sullo stesso punto rarissimo, quindi il guscio non insegue più quello stato. Se il chip ha un commento `timing_off` **e** un suo package ha ritardi o attese, `genera.py` si ferma e lo dice
+(casi `timing_*` in `cases/round41/`); senza ritardi nel package va come prima (`timing_off_no_waits`).
+
+**Limite** (solo con `-Wall`, mai un valore): un `lint_off` scritto in un header vale, per il package copiato dopo, anche se l'header è finito; e un `lint_save` aperto in un file e chiuso in un altro non si segue.
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
@@ -1322,6 +1329,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 40 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 4 BASSO (`.../82-review-giro40.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO (`.../83-revisore-esterno-giro40.md`) | Lo stesso ALTO: i controlli non guardavano interface e package. Corretto (sezione "Giro 40"). |
 | 41 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`.../84-review-giro41.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`.../85-revisore-esterno-giro41.md`) | MEDIO corretto (sezione "Giro 41"). |
 | 42 | (solo il revisore qui a destra, con la lista di gstack: 20 righe) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../86-revisore-giro42.md`) | MEDIO e BASSO corretti (sezione "Giro 42"). |
+| 43 | (solo il revisore qui a destra, con la lista di gstack: 30 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../87-revisore-giro43.md`) | Terzo giro sullo stesso punto: cambiato metodo, `genera.py` si ferma (sezione "Giro 43"). |
 
 ## Rifatto da zero
 

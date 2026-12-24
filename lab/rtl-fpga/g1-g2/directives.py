@@ -574,6 +574,13 @@ class Skeleton:
         for x in leaves:
             if x.name == 'define' and x.arg in self.owned and x.raw not in self.flags.setdefault(x.arg, []):
                 self.flags[x.arg].append(x.raw)
+        # `timing_off` ends with its file or header, with a lint_restore, or with `timing_on`: the copied packages would have to follow
+        # all of them (rounds 41 to 43, MEDIUM), so a chip that needs it stops
+        plain = re.sub(STRING, '', self.text)
+        if re.search(r'/\*verilator\s+timing_off\b', plain):
+            for k, n, a, b in self.elements:
+                if k == 'package' and re.search(r'[#@]|\bwait\b', re.sub(rf'{STRING}|/\*.*?\*/', '', self.text[a:b], flags=re.S)):
+                    _stop(f'package {n} has delays or waits and the chip has a `timing_off` comment')
         self.starts, self.package_of = {}, {}
         for i, (k, n, a, b) in enumerate(self.elements):
             first = self.order[bisect.bisect_right(self.offsets, a) - 1]
@@ -700,7 +707,7 @@ class Skeleton:
             self.check(y, x)
         if package and x.id == next(iter(j for j in self.order if self.package_of.get(j, (None,))[0] == package[0])):
             # the package gives the warnings it gives in the chip, and its comments do not touch the wrapper's own (round 39, MEDIUM)
-            self.line('/* verilator lint_save */' + self.comment_state(x))
+            self.line('/* verilator lint_save */' + self.lint_off(x))
         if package and x.id == package[1]:
             self.put(('mark', package[0]))
         copy = package or x.id in self.unit_time
@@ -746,20 +753,19 @@ class Skeleton:
             for y in self.places.get(('after', package[0]), ()):
                 self.check(y)
 
-    def comment_state(self, x):
-        """The `verilator comments that give, where a piece begins, the state the chip's own comments have left there: the warnings
-        switched off, and the delays (`timing_off). As in Verilator each file starts again, and lint_save and lint_restore keep
-        both (rounds 41 and 42, MEDIUM)."""
+    def lint_off(self, x):
+        """The comments that switch off, where a piece begins, the warnings the chip's comments have switched off there (each
+        file starts again). Only for -Wall: a header that switches one off keeps it off here after its end."""
         off, saved = set(), []
-        for m in re.finditer(rf'{STRING}|/\*verilator\s+(lint|timing)_(off|on|save|restore)\b([^*]*)\*/', self.text[self.file_start:self.at[x.id]], re.S):
-            names = {'timing_off'} if m.group(1) == 'timing' else {f'lint_off {n}' for n in re.findall(r'\w+', m.group(3) or '')}
-            if m.group(2) == 'save':
+        for m in re.finditer(rf'{STRING}|/\*verilator\s+lint_(off|on|save|restore)\b([^*]*)\*/', self.text[self.file_start:self.at[x.id]], re.S):
+            names = set(re.findall(r'\w+', m.group(2) or ''))
+            if m.group(1) == 'save':
                 saved.append(off)
-            elif m.group(2) == 'restore' and saved:
+            elif m.group(1) == 'restore' and saved:
                 off = saved.pop()
-            elif m.group(2) in ('off', 'on'):
-                off = off | names if m.group(2) == 'off' else off - names
-        return ''.join(f' /* verilator {n} */' for n in sorted(off))
+            elif m.group(1) in ('off', 'on'):
+                off = off | names if m.group(1) == 'off' else off - names
+        return ''.join(f' /* verilator lint_off {n} */' for n in sorted(off))
 
     def directive(self, x, package):
         owned = x.name == 'define' and x.arg in self.owned

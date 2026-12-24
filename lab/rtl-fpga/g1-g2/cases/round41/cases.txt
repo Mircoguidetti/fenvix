@@ -1,10 +1,13 @@
 # name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
 # as in ../round35/cases.txt
-timing_off_before_package|timing_off|h1|h1.sv|tb_h1.sv|||same
+timing_off_before_package|timing_off|h1|h1.sv|tb_h1.sv|||genera has delays or waits and the chip has a `timing_off`
 comment_in_comment|comments|p2|p2.sv|tb_p2.sv|-DDBG||same
 public_with_event_in_ifdef|comments|r1|r1.sv|tb_r1.sv|||same
 public_with_event_other|comments|r1|r1.sv|tb_r1.sv|-DDBG||stop FNX_GUSCIO_FERMO_la_macro_DBG_e_definita
-timing_off_restored|timing_off|a1|a1.sv|tb_a1.sv|||same
-timing_on_restored|timing_off|a3|a3.sv|tb_a3.sv|||same
+timing_off_restored|timing_off|a1|a1.sv|tb_a1.sv|||genera has delays or waits and the chip has a `timing_off`
+timing_on_restored|timing_off|a3|a3.sv|tb_a3.sv|||genera has delays or waits and the chip has a `timing_off`
 public_with_text_in_ifdef|comments|c1|c1.sv|tb_c1.sv|||same
-timing_off_other_file|timing_off|e1|e1_reg.sv+e1.sv|tb_e1.sv|||same
+timing_off_other_file|timing_off|e1|e1_reg.sv+e1.sv|tb_e1.sv|||genera has delays or waits and the chip has a `timing_off`
+timing_off_in_header|timing_off|i1|i1.sv|tb_i1.sv|||genera has delays or waits and the chip has a `timing_off`
+timing_off_in_package_header|timing_off|i4|i4.sv|tb_i4.sv|||genera has delays or waits and the chip has a `timing_off`
+timing_off_no_waits|timing_off|tn|tn.sv|tb_tn.sv|||same
