@@ -1,46 +1,90 @@
-# 1. The eight modules of the compiler, before the last four tests were added (57 minutes, 4 processes)
-mutants: 918, listed in mutants.txt 165, to try 753
-NOT SEEN: documento | parte | constant + 1 | 0
-NOT SEEN: compila4 | Opzioni.__init__ | constant + 1 | 2048 #2
-NOT SEEN: dividi4 | _a_mano | LtE -> Lt | len(pesi) <= k
-NOT SEEN: compila4 | compila_su_disco | constant + 1 | 4
-NOT SEEN: registri4 | _scansione | constant + 1 | 1
-NOT SEEN: dividi4 | _memorie_n | without the minus | -mp[1]
-NOT SEEN: dividi4 | dividi | without term 2 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2))
-NOT SEEN: fronte | _caselle | call removed | q.non_lette.append((rn, j))
-NOT SEEN: dividi4 | _pezzi | without term 2 | passi == 2 and esporta
-NOT SEEN: processi | in_processi | call removed | p.terminate()
-NOT SEEN: registri4 | sistema | line removed | info['spostate'] += mosse
-NOT SEEN: compila4 | Opzioni.__init__ | constant + 1 | 3
-NOT SEEN: registri4 | _riparti | constant + 1 | 0 #6
-NOT SEEN: registri4 | sistema | constant + 1 | 0 #9
-NOT SEEN: registri4 | _riparti | if never | ora < -ng - 1e-09
-NOT SEEN: fronte | prepara | negated | False
-NOT SEEN: compila4 | scegli | constant + 1 | 300
-NOT SEEN: registri4 | sistema | constant + 1 | 2048
-NOT SEEN: tempi | libreria | call removed | os.makedirs(COSTRUITI, exist_ok=True)
-NOT SEEN: fronte | _caselle | if never | len(q.esporta) != len(casella[q.p])
-NOT SEEN: dividi4 | dividi | without term 3 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2))
-NOT SEEN: processi | _figlio | constant + 1 | 0 #2
-NOT SEEN: dividi4 | _memorie_n | if never | p > o8.W_MEM
-NOT SEEN: registri4 | sistema | Gt -> GtE | b > Rn
-NOT SEEN: processi | in_processi | call removed | la.close()
-NOT SEEN: fronte | prepara | Gt -> GtE | processi > 1
-NOT SEEN: compila4 | main | negated | True #3
-NOT SEEN: compila4 | compila_su_disco | without term 2 | r and {k: v for k, v in r.items()}
-NOT SEEN: fronte | _una | constant + 1 | 4
-NOT SEEN: processi | in_processi | call removed | p.join() #3
-NOT SEEN: registri4 | _Conti.__init__ | constant + 1 | 32 #2
-NOT SEEN: registri4 | _Conti.__init__ | constant + 1 | 1 #5
-mutants seen by: {'limiti': 91, 'caso': 316, 'opzioni': 68, 'riparto': 95, 'nobody': 32, 'rimedi': 50, 'disco': 15, 'dies': 3, 'catene': 28, 'divisione': 8, 'uguale': 9, 'disco_ferma': 7, 'mano': 14, 'comando': 4, 'processi': 10, 'morti': 2, 'loading': 1}
-
-# 2. Of those not seen above, 28 went to mutants.txt with their reason; the other four, tried again with the new tests:
-seen by caso: registri4 | sistema | line removed | info['spostate'] += mosse
-seen by limiti: dividi4 | _memorie_n | without the minus | -mp[1]
-seen by limiti (never ends): compila4 | Opzioni.__init__ | constant + 1 | 2048 #2
-seen by processi (never ends): processi | in_processi | call removed | la.close()
-
-# 3. The checker controlla4.py, with the final tests (6 minutes, 4 processes)
-mutants: 441, listed in mutants.txt 37, to try 404
-mutants seen by: {'errors': 395, 'limiti': 6, 'command line': 3}
-ALL GOOD
+# The final run: every change to the eight modules of the compiler and to controlla4.py, also those already listed in mutants.txt
+# (--include-listed; 3 h 11 min, 4 processes, with other work on the same machine). After this run mutants.txt was brought up to date: the 80
+# listed changes that a test notices were taken out, and the only one not seen went in with its reason. 325 - 80 + 1 = 246, the "nobody" below.
+Thu Dec 24 00:29:23 UTC 2026
+mutants: 3162, listed in mutants.txt 325, to try 3162
+listed, but a test notices (golden): registri4 | _riparti | constant + 1 | 0 | mosse, mossi = (0, set())
+listed, but a test notices (golden): registri4 | _riparti | without term 2 | scelta is None or q < scelta[0] | if scelta is None or q < scelta[0]:
+listed, but a test notices (golden): registri4 | _Conti.__init__ | Eq -> NotEq | z.tipo == 'op' | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio')))
+listed, but a test notices (golden): registri4 | _Conti.__init__ | constant + 1 | 1 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #3
+listed, but a test notices (golden): fronte | prepara | constant + 1 | 0 | r.info.update(lette=0, non_lette=0, caselle=[0])
+listed, but a test notices (golden): registri4 | _Conti.__init__ | constant + 1 | 1 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32))
+listed, but a test notices (golden): fronte | prepara | constant + 1 | 0 | r.info.update(lette=0, non_lette=0, caselle=[0]) #3
+listed, but a test notices (golden (TypeError)): compila4 | compila_una | call removed | info.pop('piano')
+listed, but a test notices (golden): dividi4 | _pezzi | constant + 1 | 0 | return ([0] * nv, 0, len(urg)) #2
+listed, but a test notices (golden): registri4 | sistema | if never | not nuovi | if not nuovi:
+listed, but a test notices (golden): compila4 | Opzioni.__init__ | constant + 1 | 1 | def __init__(self, NX, NY, N=4, semi=(1, 2, 3), passi=(2,), L=14, R=2048, Rn=256, tieni_parole=False, sposta=False):
+listed, but a test notices (golden): controlla4 | controlla_fpga | without term 3 | v is not None and (c, r) not in stato and ((p, c, r) not in host) and (fine(c, r) != v) | if v is not None and (c, r) not in stato and ((p, c, r) not in host) and (fine(c, r) != v):
+listed, but a test notices (golden): controlla4 | controlla_fpga | always the first | posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+listed, but a test notices (golden): registri4 | sistema | constant + 1 | 0 | info['registri'] = max(P.parti.values(), key=sum, default=(0, 0, 0)) #3
+listed, but a test notices (golden): fronte | _caselle | sorted -> list | sorted(chieste.get(rn, ())) | for j in sorted(chieste.get(rn, ())):
+listed, but a test notices (golden): dividi4 | _pezzi | without term 1 | k == 1 or nv <= 1 | if k == 1 or nv <= 1:
+listed, but a test notices (golden): registri4 | _riparti | LtE -> Lt | D.salti(c, d, NX, NY) <= V | vicini = [d for d in range(NX * NY) if d != c and D.salti(c, d, NX, NY) <= V]
+listed, but a test notices (golden): controlla4 | controlla_fpga | without term 2 | posto[0] == p and posto != v['padrone'][j] | if posto[0] == p and posto != v['padrone'][j]:
+listed, but a test notices (golden): registri4 | sistema | Is -> IsNot | info['registri_prima'] is None | if info['registri_prima'] is None:
+NOT SEEN: registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
+listed, but a test notices (golden): compila4 | Opzioni.__init__ | constant + 1 | 2 | def __init__(self, NX, NY, N=4, semi=(1, 2, 3), passi=(2,), L=14, R=2048, Rn=256, tieni_parole=False, sposta=False):
+listed, but a test notices (golden): dividi4 | _pezzi | if never | k == 1 or nv <= 1 | if k == 1 or nv <= 1:
+listed, but a test notices (golden): controlla4 | - | constant + 1 | 6 | MAX = 6
+listed, but a test notices (golden): registri4 | sistema | negated | False | da_ripartire, nuovi = ([], False)
+listed, but a test notices (golden): fronte | _caselle | call removed | q.non_lette.append((rn, j))
+listed, but a test notices (golden): registri4 | sistema | constant + 1 | 0 | info['registri'] = max(P.parti.values(), key=sum, default=(0, 0, 0))
+listed, but a test notices (golden): registri4 | sistema | Sub -> Add | P.prima[z.dest, z.x] - T.durata(z, L) - MARGINI[margine[z.dest]] | testa[z.n] = max(0, P.prima[z.dest, z.x] - T.durata(z, L) - MARGINI[margine[z.dest]])
+listed, but a test notices (golden): controlla4 | controlla_fpga | without term 2 | N and N > 1 and W.memorie | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+listed, but a test notices (golden): registri4 | _riparti | min <-> max | max(u[0] / (R - Rn), u[1] / Rn, sum(u) / R) | q = (max(u[0] / (R - Rn), u[1] / Rn, sum(u) / R), d)
+listed, but a test notices (golden): controlla4 | controlla_fpga | Gt -> GtE | N > 1 | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+listed, but a test notices (golden): registri4 | _riparti | constant + 1 | 0 | while coda and C.eccesso(C.usa[c]) > 0:
+listed, but a test notices (golden): tempi | tempi | constant + 1 | 1 | P.vcpl = 1
+listed, but a test notices (golden): registri4 | sistema | constant + 1 | 0 | info['registri'] = max(P.parti.values(), key=sum, default=(0, 0, 0)) #2
+listed, but a test notices (golden): dividi4 | _pezzi | if never | len(fermi) == nv | if len(fermi) == nv:
+listed, but a test notices (golden): registri4 | _riparti | constant + 1 | 0 | q = (max(u[0] / (R - Rn), u[1] / Rn, sum(u) / R), d)
+listed, but a test notices (golden): registri4 | _riparti | without the minus | -ora | heapq.heappush(coda, (-ora, quante, i))
+listed, but a test notices (opzioni (TypeError)): compila4 | main | negated | True | a.add_argument('--uscita', required=True)
+listed, but a test notices (golden): controlla4 | controlla_fpga | NotEq -> Eq | x != xd | filo = (x, y, x != xd, q)
+listed, but a test notices (golden): controlla4 | controlla_fpga.assegna | without term 2 | (c, r) in ruolo and ruolo[c, r] != (nome, valore) | if (c, r) in ruolo and ruolo[c, r] != (nome, valore):
+listed, but a test notices (golden): registri4 | _riparti.guadagno | Sub -> Add | C.eccesso(C.usa[c]) - C.eccesso(C.dopo(c, d[c])) | return C.eccesso(C.usa[c]) - C.eccesso(C.dopo(c, d[c]))
+listed, but a test notices (golden): registri4 | - | constant + 1 | 60 | MARGINI = (200, 60, 15, 0)
+listed, but a test notices (golden): controlla4 | controlla_fpga.valore | negated | False | x = (nomi('costante', init.get((c, r), 0)), False)
+listed, but a test notices (golden): fronte | prepara | constant + 1 | 0 | r.stati = {x['nome']: (x['larghezza'], x['init'], 0) for x in f.regs.values()}
+listed, but a test notices (golden): controlla4 | controlla_fpga.valore | negated | False | x = (ruolo[c, r][0], False)
+listed, but a test notices (golden): compila4 | Opzioni.__init__ | constant + 1 | 4 | def __init__(self, NX, NY, N=4, semi=(1, 2, 3), passi=(2,), L=14, R=2048, Rn=256, tieni_parole=False, sposta=False):
+listed, but a test notices (golden): registri4 | _riparti | constant + 1 | 1 | q = (max(u[0] / (R - Rn), u[1] / Rn, sum(u) / R), d)
+listed, but a test notices (golden): registri4 | sistema | min <-> max | max(P.parti.values(), key=sum, default=(0, 0, 0)) | info['registri'] = max(P.parti.values(), key=sum, default=(0, 0, 0))
+listed, but a test notices (golden): registri4 | _riparti | without the minus | -ng | if ora < -ng - 1e-09:
+listed, but a test notices (golden): controlla4 | controlla_fpga | constant + 1 | 1 | err['place in an undeclared core'].append((*posto[1:], n))
+listed, but a test notices (golden): dividi4 | _pezzi | constant + 1 | 0 | return (*D._kahypar(g, k, seme, eps), 0)
+listed, but a test notices (golden): registri4 | _scansione | constant + 1 | 1 | for inizio, x, fine in sorted(vite, key=lambda v: (v[0], v[1])):
+listed, but a test notices (golden): registri4 | _riparti | Sub -> Add | R - Rn | q = (max(u[0] / (R - Rn), u[1] / Rn, sum(u) / R), d)
+listed, but a test notices (opzioni (ErroreCompila4)): processi | in_processi | call removed | p.join() #2
+listed, but a test notices (golden): fronte | prepara | always the first | h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None | r.pezzi = [h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None for h, _e in pezzi]
+listed, but a test notices (golden): controlla4 | controlla_fpga | call removed | host.add(tuple(posto))
+listed, but a test notices (golden): registri4 | _riparti | call removed | heapq.heappush(coda, (-ora, quante, i))
+listed, but a test notices (golden): registri4 | sistema | constant + 1 | 1 | m = margine.get(c, -1)
+listed, but a test notices (golden): registri4 | _Conti.__init__ | constant + 1 | 1 | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio')))
+listed, but a test notices (golden): controlla4 | controlla_fpga | constant + 1 | 1 | err['registro oltre R'].append((*posto[1:], n))
+listed, but a test notices (golden): controlla4 | controlla_fpga | negated | False | scrivi(c, v['rd'], t, t + L, _nome(nomi, nome, v, ops, None, (m, v['base'] - b)), False)
+listed, but a test notices (golden): registri4 | sistema | constant + 1 | 1 | margine[c] = m + 1
+listed, but a test notices (golden): compila4 | sposta_finche_scende | without the minus | -p | p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))
+listed, but a test notices (golden): compila4 | Opzioni.__init__ | negated | False | def __init__(self, NX, NY, N=4, semi=(1, 2, 3), passi=(2,), L=14, R=2048, Rn=256, tieni_parole=False, sposta=False):
+listed, but a test notices (comando): processi | _figlio | if never | _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
+listed, but a test notices (golden): registri4 | _riparti | if never | ora < -ng - 1e-09 | if ora < -ng - 1e-09:
+listed, but a test notices (golden): registri4 | _riparti | constant + 1 | 0 | return (div, 0)
+listed, but a test notices (golden): registri4 | sistema | if never | info['registri_prima'] is None | if info['registri_prima'] is None:
+listed, but a test notices (golden): compila4 | Opzioni.__init__ | constant + 1 | 3 | def __init__(self, NX, NY, N=4, semi=(1, 2, 3), passi=(2,), L=14, R=2048, Rn=256, tieni_parole=False, sposta=False):
+listed, but a test notices (comando): compila4 | - | call removed | main()
+listed, but a test notices (golden): registri4 | _Conti.__init__ | without the filter | z.tipo == 'op' | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio')))
+listed, but a test notices (golden): controlla4 | controlla_fpga | min <-> max | min(fine, b + ppv) | dove = [(b, n, ppv) for b, fine, ppv, n in basi.get(c, ()) if b <= v['base'] < min(fine, b + ppv)]
+listed, but a test notices (golden): registri4 | sistema | Sub -> Add | P.prima[z.dest, z.x] - T.durata(z, L) | testa[z.n] = max(0, P.prima[z.dest, z.x] - T.durata(z, L) - MARGINI[margine[z.dest]])
+listed, but a test notices (dies (il processo di ('dividi4', 120) è morto (codice -11): di solito è finita la memo)): dividi4 | _pezzi | without term 2 | len(vs) <= k or not archi_u | if len(vs) <= k or not archi_u:
+listed, but a test notices (golden): fronte | prepara | constant + 1 | 0 | r.info.update(lette=0, non_lette=0, caselle=[0]) #2
+listed, but a test notices (golden): compila4 | ordine | without the minus | -r['passi'] | return (r['vcpl'], r['ultimo_xsend'], -r['passi'], r['seme'])
+listed, but a test notices (golden): registri4 | - | constant + 1 | 15 | MARGINI = (200, 60, 15, 0)
+listed, but a test notices (golden (TypeError)): compila4 | sposta_una | call removed | info.pop('piano')
+listed, but a test notices (golden): dividi4 | _pezzi | constant + 1 | 0 | return (_a_mano(g.pesi, k), 0, len(urg))
+listed, but a test notices (golden): controlla4 | controlla_fpga | without term 1 | posto[0] != p or fine(posto[1], posto[2]) != v | if posto[0] != p or fine(posto[1], posto[2]) != v:
+listed, but a test notices (comando): processi | _figlio | without term 1 | _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
+listed, but a test notices (dies (il processo di ('dividi4', 114) è morto (codice -11): di solito è finita la memo)): dividi4 | _pezzi | without the filter | len(p) >= 2 | archi_u = [p for p in ([num[x] for x in pin if x in num] for pin in archi) if len(p) >= 2]
+mutants seen by: {'golden': 2444, 'rimedi': 211, 'limiti': 65, 'nobody': 246, 'loading': 19, 'processi': 9, 'caso': 36, 'disco_ferma': 14, 'riparto': 10, 'dies': 11, 'opzioni': 66, 'mano': 4, 'command line': 6, 'errors': 3, 'catene': 5, 'disco': 3, 'comando': 7, 'divisione': 2, 'morti': 1}
+NOT SEEN: registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
+FAILED
+Thu Dec 24 03:40:53 UTC 2026
