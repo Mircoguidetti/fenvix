@@ -5,7 +5,7 @@ Aggiornato il 24/12/2026. Thread "Tradurre lo scambio in inglese".
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** il codice inglese è lo stesso programma di quello italiano (sotto, le prove).
 - **NON verificato:** niente di nuovo sulla shell vera di AWS né sul clock. La traduzione non cambia i limiti già scritti in `RISULTATI-scambio.md`.
-- **Pagine grandi vere:** girano su GitHub solo dopo il push su `claude/agenti`; l'esito è nella corsa del workflow `exchange-shell`, non qui.
+- **Pagine grandi vere:** passate su GitHub sul codice in inglese (corsa 51573415564, commit 4859d6b3): tutti i controlli a posto, 9 guasti su 9 visti.
 
 ## Fatto
 `lab/rtl-fpga/scambio-pcim/` è in inglese: file, moduli, segnali, funzioni, commenti, messaggi, risultati. `lab/rtl-fpga/exchange-shell/` usa i nomi nuovi. La cartella, i formati in memoria, i registri e le porte verso il core non cambiano.
