@@ -1,0 +1,129 @@
+# run_tests.py on GitHub Actions, free standard machines. The programs on the whole CL and the bridge: run 51645191649 (commit a7b7e45f); the core
+# alone: run 51657250141 (commit 940e037d). rtl/ is the same in both.
+
+$ run_tests.py --part 0/2 rest
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 561974 cycles, 1296 lots with the host
+ok    sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 59406 cycles, 84 lots with the host
+ok    stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 336143 cycles, 594 lots with the host
+ok    crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 307619 cycles, 408 lots with the host
+ok    commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 317023 cycles, 493 lots with the host
+ok    no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 56255 cycles, 112 lots with the host
+ok    full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4999755 cycles, 605 lots with the host
+ok    held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2234445 cycles, 877 lots with the host
+ok    large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 589706 cycles, 160 lots with the host
+ok    fault, full no rst: 8 times seen, 0 not
+ALL PASSED, part 0/2: rest, 276 s
+
+$ run_tests.py --part 0/3 cores
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    circuits: 13 programs, 7 skipped (they do not compile for these sizes), 0 wrong, 569137 cycles, 1575 lots with the host
+ok    dense: 34 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1630034 cycles, 5108 lots with the host
+ok    crashes: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1339830 cycles, 2519 lots with the host
+ok    starts: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 375094 cycles, 953 lots with the host
+ok    outputs: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 140281 cycles, 207 lots with the host
+ok    inputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 570460 cycles, 673 lots with the host
+ok    fault, no rst: 3 times seen, 0 not
+ALL PASSED, part 0/3: cores, 61 s
+
+$ run_tests.py --part 1/2 rest
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 48833 cycles, 90 lots with the host
+ok    mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 578786 cycles, 1322 lots with the host
+ok    stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 274866 cycles, 515 lots with the host
+ok    crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 351309 cycles, 384 lots with the host
+ok    commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 374780 cycles, 702 lots with the host
+ok    no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 36200 cycles, 89 lots with the host
+ok    full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 5649011 cycles, 567 lots with the host
+ok    large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 289944 cycles, 10 lots with the host
+ok    held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2621643 cycles, 839 lots with the host
+ok    fault, full no rst: 8 times seen, 0 not
+ALL PASSED, part 1/2: rest, 226 s
+
+$ run_tests.py --part 1/3 cores
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    circuits: 9 programs, 11 skipped (they do not compile for these sizes), 0 wrong, 251807 cycles, 675 lots with the host
+ok    dense: 33 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1657863 cycles, 4569 lots with the host
+ok    crashes: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1460861 cycles, 2832 lots with the host
+ok    starts: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 491151 cycles, 1038 lots with the host
+ok    outputs: 7 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 246085 cycles, 324 lots with the host
+ok    inputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 477993 cycles, 687 lots with the host
+ok    fault, no rst: 3 times seen, 0 not
+ALL PASSED, part 1/3: cores, 84 s
+
+$ run_tests.py --part 2/3 cores
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    circuits: 9 programs, 11 skipped (they do not compile for these sizes), 0 wrong, 372392 cycles, 789 lots with the host
+ok    dense: 33 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1519392 cycles, 3858 lots with the host
+ok    crashes: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1589949 cycles, 3248 lots with the host
+ok    starts: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 441238 cycles, 921 lots with the host
+ok    outputs: 7 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 215109 cycles, 339 lots with the host
+ok    inputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 470166 cycles, 711 lots with the host
+ok    fault, no rst: 2 times seen, 0 not
+ALL PASSED, part 2/3: cores, 47 s
+
+$ run_tests.py lint bridge reset port whole
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    lint: lint of the F2 top with the v4 core and the exchange: passed (0 warnings, all in the files of AWS or in the N4 register file)
+ok    the tests of core-v4-shell/prove_ponte.py on the bridge: a caso: 104715 letture (5076649 battute), 52888 scritture, 9755547 accessi OCL, 5442 reset, tutto giusto; 18 prove dirette passate; w 4096 B 527 cicli, w 8192 B 1042 cicli, r 4096 B 563 cicli, r 8192 B 1125 cicli; prove a caso: 28 programmi x 3 Vcycle uguali al modello (traccia, stato, XDMA), tempo massimo di una transazione dal suo invio 1138 cicli (limite 2.000), 201 s
+ok    register 0x30 and bit 4 of 0x08: 79375 resets of the cores, 17755 with something lost and 2457 with an open write, all seen, 28826 with nothing around, 95439 reads of 0x30, 18840 of registers and 38288 of errors that must stay, 232 resets of the shell, 952618 OCL accesses, 149147 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79096 resets of the cores, 17486 with something lost and 2563 with an open write, all seen, 29315 with nothing around, 94373 reads of 0x30, 18396 of registers and 38947 of errors that must stay, 248 resets of the shell, 946876 OCL accesses, 146831 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79083 resets of the cores, 17644 with something lost and 2503 with an open write, all seen, 28839 with nothing around, 94546 reads of 0x30, 18271 of registers and 37928 of errors that must stay, 260 resets of the shell, 946787 OCL accesses, 148004 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79778 resets of the cores, 17609 with something lost and 2547 with an open write, all seen, 27482 with nothing around, 95899 reads of 0x30, 18574 of registers and 39663 of errors that must stay, 242 resets of the shell, 954976 OCL accesses, 152634 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 80070 resets of the cores, 17682 with something lost and 2589 with an open write, all seen, 29678 with nothing around, 96413 reads of 0x30, 18720 of registers and 39259 of errors that must stay, 267 resets of the shell, 961877 OCL accesses, 145341 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79962 resets of the cores, 17856 with something lost and 2655 with an open write, all seen, 27987 with nothing around, 96359 reads of 0x30, 18694 of registers and 38240 of errors that must stay, 223 resets of the shell, 960806 OCL accesses, 150424 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 81369 resets of the cores, 18069 with something lost and 2589 with an open write, all seen, 29730 with nothing around, 98035 reads of 0x30, 19059 of registers and 38833 of errors that must stay, 253 resets of the shell, 977244 OCL accesses, 147467 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79161 resets of the cores, 17623 with something lost and 2581 with an open write, all seen, 28737 with nothing around, 95032 reads of 0x30, 18452 of registers and 38196 of errors that must stay, 239 resets of the shell, 953042 OCL accesses, 148176 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 78785 resets of the cores, 17448 with something lost and 2493 with an open write, all seen, 28851 with nothing around, 94791 reads of 0x30, 18212 of registers and 37237 of errors that must stay, 283 resets of the shell, 943209 OCL accesses, 147132 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 78427 resets of the cores, 17197 with something lost and 2544 with an open write, all seen, 27832 with nothing around, 93700 reads of 0x30, 18334 of registers and 37766 of errors that must stay, 245 resets of the shell, 938781 OCL accesses, 147734 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79485 resets of the cores, 17667 with something lost and 2588 with an open write, all seen, 28335 with nothing around, 94965 reads of 0x30, 18241 of registers and 38045 of errors that must stay, 262 resets of the shell, 950085 OCL accesses, 149539 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 78649 resets of the cores, 17556 with something lost and 2642 with an open write, all seen, 27544 with nothing around, 94782 reads of 0x30, 18316 of registers and 39308 of errors that must stay, 231 resets of the shell, 945866 OCL accesses, 150420 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 80360 resets of the cores, 17907 with something lost and 2501 with an open write, all seen, 29184 with nothing around, 96222 reads of 0x30, 18821 of registers and 39648 of errors that must stay, 254 resets of the shell, 964714 OCL accesses, 148968 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 80951 resets of the cores, 18139 with something lost and 2500 with an open write, all seen, 29568 with nothing around, 96649 reads of 0x30, 18952 of registers and 38773 of errors that must stay, 281 resets of the shell, 970300 OCL accesses, 148426 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79973 resets of the cores, 17956 with something lost and 2562 with an open write, all seen, 28589 with nothing around, 96119 reads of 0x30, 18833 of registers and 39134 of errors that must stay, 274 resets of the shell, 961120 OCL accesses, 148292 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 78537 resets of the cores, 17261 with something lost and 2549 with an open write, all seen, 29234 with nothing around, 94172 reads of 0x30, 18264 of registers and 36664 of errors that must stay, 234 resets of the shell, 941210 OCL accesses, 147987 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79651 resets of the cores, 17707 with something lost and 2554 with an open write, all seen, 28339 with nothing around, 95965 reads of 0x30, 18591 of registers and 38689 of errors that must stay, 245 resets of the shell, 957707 OCL accesses, 150913 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 80266 resets of the cores, 17850 with something lost and 2605 with an open write, all seen, 28911 with nothing around, 96374 reads of 0x30, 18465 of registers and 38689 of errors that must stay, 262 resets of the shell, 963315 OCL accesses, 149841 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 78021 resets of the cores, 17324 with something lost and 2559 with an open write, all seen, 26433 with nothing around, 92909 reads of 0x30, 18072 of registers and 38958 of errors that must stay, 267 resets of the shell, 932982 OCL accesses, 151988 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 78149 resets of the cores, 17187 with something lost and 2409 with an open write, all seen, 30084 with nothing around, 94218 reads of 0x30, 18201 of registers and 37839 of errors that must stay, 248 resets of the shell, 938321 OCL accesses, 145484 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 78892 resets of the cores, 17617 with something lost and 2530 with an open write, all seen, 27820 with nothing around, 94157 reads of 0x30, 18477 of registers and 38823 of errors that must stay, 236 resets of the shell, 943167 OCL accesses, 150093 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 81330 resets of the cores, 18032 with something lost and 2595 with an open write, all seen, 28966 with nothing around, 97451 reads of 0x30, 18854 of registers and 39265 of errors that must stay, 271 resets of the shell, 976984 OCL accesses, 150369 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79481 resets of the cores, 17594 with something lost and 2491 with an open write, all seen, 28250 with nothing around, 95584 reads of 0x30, 18544 of registers and 38129 of errors that must stay, 269 resets of the shell, 953465 OCL accesses, 148685 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08: 79368 resets of the cores, 17708 with something lost and 2587 with an open write, all seen, 28364 with nothing around, 95414 reads of 0x30, 18251 of registers and 38603 of errors that must stay, 247 resets of the shell, 950087 OCL accesses, 150141 PCIS bursts
+ok    the host port of the machine: 152209 letture, 10992 avvii, comandi dopo l'avvio: 5332 rifiutati e 947 presi, 5854 reset
+ok    the host port of the machine: 151233 letture, 11049 avvii, comandi dopo l'avvio: 5300 rifiutati e 935 presi, 5964 reset
+ok    the host port of the machine: 153481 letture, 11080 avvii, comandi dopo l'avvio: 5323 rifiutati e 907 presi, 5967 reset
+ok    the host port of the machine: 150269 letture, 10979 avvii, comandi dopo l'avvio: 5373 rifiutati e 899 presi, 5836 reset
+ok    fault, a row at random when LLD and LST meet on it: 20 programs, 20 wrong (20 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 44 s; quarters (0, {'NX': 1, 'NY': 1, 'L': 3, 'DP': 1, 'CN': 1, 'NLOT': 32, 'DT': 2}): DifferenzaRTL: ciclo vero 12, FPGA 0 (Vcycle 0 ciclo 7): effetti diversi dal modello: modello [p core 0 100 = 0]; RT
+ALL PASSED, part 0/1: lint bridge reset port whole, 333 s
+
+$ run_tests.py --part 0/2 model whole
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    the core alone, model: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 497 s
+ok    fault, a row at random when LLD and LST meet on it: 20 programs, 20 wrong (20 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 57 s; quarters (0, {'NX': 1, 'NY': 1, 'L': 3, 'DP': 1, 'CN': 1, 'NLOT': 32, 'DT': 2}): DifferenzaRTL: ciclo vero 12, FPGA 0 (Vcycle 0 ciclo 7): effetti diversi dal modello: modello [p core 0 100 = 0]; RT
+ALL PASSED, part 0/2: model whole, 554 s
+
+$ run_tests.py --part 0/2 pair
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    the core alone, pair: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 882 s
+ALL PASSED, part 0/2: pair, 882 s
+
+$ run_tests.py --part 0/2 random
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    the core alone, random: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 502 s
+ALL PASSED, part 0/2: random, 503 s
+
+$ run_tests.py --part 1/2 model
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    the core alone, model: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 236 s
+ALL PASSED, part 1/2: model, 236 s
+
+$ run_tests.py --part 1/2 pair
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    the core alone, pair: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 747 s
+ALL PASSED, part 1/2: pair, 747 s
+
+$ run_tests.py --part 1/2 random
+ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+ok    the core alone, random: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 225 s
+ALL PASSED, part 1/2: random, 225 s
