@@ -32,4 +32,6 @@ for name, p in checks.items():
     print(f'{name} | fired in {len(hit)} runs, the packets say the same in {good}')
 protocol = sum(not k.startswith(('age', 'window')) for k in checks)
 print(f'{protocol} protocol checks, {len(checks) - protocol} ages and windows; never seen the same: {never}')
+quiet = sum('| OK |' in h and not kinds.strip() for h, kinds in lines)
+print(f'{len(lines)} runs, {sum("| OK |" in h for h, _ in lines)} the same; in {quiet} of these no error at all')
 sys.exit(never > 0)

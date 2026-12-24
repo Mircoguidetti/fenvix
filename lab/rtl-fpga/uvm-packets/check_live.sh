@@ -26,4 +26,4 @@ export -f one
 for n in $AG; do for s in $SE; do for f in $FA; do echo "$n $s $f"; done; done; done | xargs -P "${PAR:-4}" -L1 bash -c 'one "$@"' _ > "$OUT"
 same=$(grep -c '| SAME' "$OUT"); all=$(grep -c '^agents' "$OUT"); want=$(($(wc -w <<< "$AG") * $(wc -w <<< "$SE") * $(wc -w <<< "$FA")))
 echo "same: $same  not same: $((all - same))  of $want"
-[ "$same" = "$want" ]
+[ "$want" -gt 0 ] && [ "$same" = "$want" ]

@@ -5,6 +5,7 @@
 # answers to the chip are compared too, then removed. PAR runs at the same time; ONLY=REGEX chooses some patches.
 set -uo pipefail
 export HERE=$(cd "$(dirname "$0")" && pwd) T=$1 O=$2 P=$3 REC=$4 HEX=$5 N=$6; OUT=$7
+[ -n "${O// }" ] || { echo "no bench to compare with today's"; exit 1; }
 export MAX=$(( $(python3 -I -c "import os, struct, sys; f = open(sys.argv[1], 'rb'); m, o, i, _ = struct.unpack('<4I', f.read(16)); print((os.path.getsize(sys.argv[1]) - 16) // 4 // (o + i))" "$REC.bin") + 4000 ))
 one() {
   IFS='|' read -r name plus why <<< "$1"
