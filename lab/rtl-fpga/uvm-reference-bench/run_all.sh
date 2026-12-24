@@ -24,8 +24,8 @@ python3 -I sw/make_hex.py "$W/t22_3.hex" 22 3
   for s in 1 2; do echo "8 $s +MEM_LAT=0 +STALL=0"; echo "8 $s +MEM_LAT=200 +STALL=50"; done; } | matrix 3x3 t6_3.hex 3x3-good.txt
 for f in 0 1 2 3 4 5 6 7; do for n in 1 2 4 8; do echo "$n 1 +FAULT=$f +MAX_CYCLES=300000"; done; done | matrix 3x3f t6_3.hex 3x3-faults.txt
 for n in 14 22 24; do for s in 1 2 3; do echo "$n $s"; done; done | matrix 5x5 t22_3.hex 5x5-good.txt
-for d in 3x3 5x5; do grep -hoE '\[(QUIET|CHECKS)\].*' "$W/$d"/logs/*.log | sort | uniq -c | sed "s/^ */$d x/"; done > "$R/checks-and-silence.txt"
+for d in 3x3 5x5; do grep -hoE '\[(QUIET|CHECKS)\] [a-z].*' "$W/$d"/logs/*.log | sort | uniq -c | sed "s/^ */$d x/"; done > "$R/checks-and-silence.txt"
 { ls uvm/*.sv* sw/* ./*.py ./*.sh; echo "$W/t6_3.hex"; echo "$W/t22_3.hex"; } | xargs sha256sum | sed "s|$W/||" > "$R/sha256.txt"
 
-# what must be true; one test per line with its own exit, because "set -e" ignores a failure inside "a && b" or after "!"
-bash check_results.sh "$R"
+python3 -I check_results.py "$R"
+bash test_check_results.sh "$R" | tee "$R/checker-test.txt"

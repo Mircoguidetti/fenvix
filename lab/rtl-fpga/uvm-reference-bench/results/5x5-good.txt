@@ -1,0 +1,9 @@
+PASS | agents 14 | seed 1 | defaults | test finished at cycle 133587 | errors 0 fatal 0 warnings 0 | | walltime 162.235 s allocated 39 MB | exit 0
+PASS | agents 14 | seed 2 | defaults | test finished at cycle 134648 | errors 0 fatal 0 warnings 0 | | walltime 161.957 s allocated 39 MB | exit 0
+PASS | agents 14 | seed 3 | defaults | test finished at cycle 134125 | errors 0 fatal 0 warnings 0 | | walltime 157.366 s allocated 39 MB | exit 0
+PASS | agents 22 | seed 1 | defaults | test finished at cycle 133587 | errors 0 fatal 0 warnings 0 | | walltime 158.050 s allocated 41 MB | exit 0
+PASS | agents 22 | seed 2 | defaults | test finished at cycle 134648 | errors 0 fatal 0 warnings 0 | | walltime 167.014 s allocated 41 MB | exit 0
+PASS | agents 22 | seed 3 | defaults | test finished at cycle 134125 | errors 0 fatal 0 warnings 0 | | walltime 165.003 s allocated 41 MB | exit 0
+PASS | agents 24 | seed 1 | defaults | test finished at cycle 133587 | errors 0 fatal 0 warnings 0 | | walltime 164.781 s allocated 41 MB | exit 0
+PASS | agents 24 | seed 2 | defaults | test finished at cycle 134648 | errors 0 fatal 0 warnings 0 | | walltime 162.063 s allocated 41 MB | exit 0
+PASS | agents 24 | seed 3 | defaults | test finished at cycle 134125 | errors 0 fatal 0 warnings 0 | | walltime 175.364 s allocated 41 MB | exit 0

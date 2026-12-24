@@ -1,0 +1,40 @@
+3x3 x1 [CHECKS] protocol on | coherence            on (10864) | data private and shared (5570, shared 120, private read back 3598, write-backs 3769) | results  on (7) | traffic on (5 windows)
+3x3 x2 [CHECKS] protocol on | coherence            on (10877) | data private and shared (5570, shared 119, private read back 3600, write-backs 3750) | results  on (7) | traffic on (3 windows)
+3x3 x1 [CHECKS] protocol on | coherence            on (10881) | data private and shared (5576, shared 126, private read back 3599, write-backs 3773) | results  on (7) | traffic on (3 windows)
+3x3 x1 [CHECKS] protocol on | coherence            on (10882) | data private and shared (5570, shared 119, private read back 3599, write-backs 3744) | results  on (7) | traffic on (3 windows)
+3x3 x1 [CHECKS] protocol on | coherence            on (10887) | data private and shared (5579, shared 126, private read back 3600, write-backs 3774) | results  on (7) | traffic on (5 windows)
+3x3 x1 [CHECKS] protocol on | coherence            on (10888) | data private and shared (5578, shared 128, private read back 3600, write-backs 3759) | results  on (7) | traffic on (3 windows)
+3x3 x1 [CHECKS] protocol on | coherence            on (3632) | data       private only (1820, shared 0, private read back 1200, write-backs 1266) | results  on (7) | traffic on (3 windows)
+3x3 x1 [CHECKS] protocol on | coherence            on (3633) | data       private only (1820, shared 0, private read back 1200, write-backs 1261) | results  on (7) | traffic on (3 windows)
+3x3 x1 [CHECKS] protocol on | coherence            on (3634) | data       private only (1820, shared 0, private read back 1200, write-backs 1270) | results  on (7) | traffic on (3 windows)
+3x3 x3 [CHECKS] protocol on | coherence           off (0) | data                off (0, shared 0, private read back 0, write-backs 0) | results  on (7) | traffic on (3 windows)
+3x3 x3 [CHECKS] protocol on | coherence           off (0) | data                off (0, shared 0, private read back 0, write-backs 0) | results off (0) | traffic on (3 windows)
+3x3 x2 [QUIET] longest silence: memory 1433 cycles, cores 0; window 50000
+3x3 x1 [QUIET] longest silence: memory 1433 cycles, cores 10107; window 50000
+3x3 x1 [QUIET] longest silence: memory 1433 cycles, cores 2422; window 50000
+3x3 x2 [QUIET] longest silence: memory 1446 cycles, cores 9425; window 50000
+3x3 x2 [QUIET] longest silence: memory 1457 cycles, cores 0; window 50000
+3x3 x1 [QUIET] longest silence: memory 1457 cycles, cores 10190; window 50000
+3x3 x1 [QUIET] longest silence: memory 1457 cycles, cores 2785; window 50000
+3x3 x2 [QUIET] longest silence: memory 1489 cycles, cores 0; window 50000
+3x3 x1 [QUIET] longest silence: memory 1489 cycles, cores 2368; window 50000
+3x3 x1 [QUIET] longest silence: memory 1489 cycles, cores 9489; window 50000
+3x3 x1 [QUIET] longest silence: memory 1664 cycles, cores 10654; window 50000
+3x3 x1 [QUIET] longest silence: memory 1667 cycles, cores 11402; window 50000
+5x5 x1 [CHECKS] protocol on | coherence            on (4816) | data       private only (2280, shared 0, private read back 1440, write-backs 1497) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (4832) | data       private only (2280, shared 0, private read back 1440, write-backs 1529) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (4885) | data       private only (2280, shared 0, private read back 1440, write-backs 1505) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (8069) | data       private only (3800, shared 0, private read back 2400, write-backs 2516) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (8096) | data       private only (3800, shared 0, private read back 2400, write-backs 2471) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (8168) | data       private only (3800, shared 0, private read back 2400, write-backs 2498) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (8876) | data private and shared (4656, shared 496, private read back 2640, write-backs 2796) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (8920) | data private and shared (4680, shared 514, private read back 2640, write-backs 2738) | results  on (23) | traffic on (2 windows)
+5x5 x1 [CHECKS] protocol on | coherence            on (8986) | data private and shared (4699, shared 541, private read back 2640, write-backs 2777) | results  on (23) | traffic on (2 windows)
+5x5 x1 [QUIET] longest silence: memory 1561 cycles, cores 11811; window 50000
+5x5 x1 [QUIET] longest silence: memory 1561 cycles, cores 22768; window 50000
+5x5 x1 [QUIET] longest silence: memory 1561 cycles, cores 23355; window 50000
+5x5 x1 [QUIET] longest silence: memory 1997 cycles, cores 11859; window 50000
+5x5 x2 [QUIET] longest silence: memory 1997 cycles, cores 24889; window 50000
+5x5 x1 [QUIET] longest silence: memory 2356 cycles, cores 16367; window 50000
+5x5 x1 [QUIET] longest silence: memory 2356 cycles, cores 17394; window 50000
+5x5 x1 [QUIET] longest silence: memory 2356 cycles, cores 6703; window 50000

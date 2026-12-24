@@ -1,0 +1,10 @@
+test_done at cycle 453354 (451519 after the reset fell)
+model: 453359 cycles in 3910 s, 115.9 per second
+last piece: 3359 cycles in 31.7 s, 105.9 per second; registers changed 50562 of 172243, memories changed 2536 of 9773
+EQUAL: 451521 cycles from cycle 1834 (reference 4), 40 outputs, 19 of them change; test_done at cycle 453354 (reference 451524), value 1
+EQUAL memory: fingerprint 400aef3865d9d447, 8192 words, 16 changed by the program
+== fast engine against the reference (the last window goes to the end of the run)
+SAME state after cycles 0 to 59: 5853408 bytes, e47bea35356e98b7
+SAME state after cycles 220000 to 220059: 5853408 bytes, 713b3d73b11dfc02
+SAME state after cycles 450000 to 453358: 5853408 bytes, 02ab4b492e9cf2a2
+== memory of the model while it runs (/proc/PID/status): VmHWM 1934184 kB, VmRSS 1434308 kB
