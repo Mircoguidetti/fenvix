@@ -143,7 +143,6 @@ def faults(folder, seed, n):
     return f'{rec.n} FPGAs: ' + ', '.join(seen)
 
 
-FAULT = {'does not look at the CRC': 1, 'does not look at the session': 2}     # only a bad message shows it: this fault of the fakes, never put right
 UNSEEN = {'does not look at the room in the ring': 'the lots in flight take 24 lines at most, the ring has 2048',
           'the credit before the lot is used': 'the place is read long before the next copy can come'}
 
@@ -151,17 +150,13 @@ UNSEEN = {'does not look at the room in the ring': 'the lots in flight take 24 l
 def broken(folder, seed, n, which):
     """The real circuit broken in one way of record_replay.BROKEN (0: as it is), replayed as a user would (REPLAY_TRIALS rounds, nobody slow), every FPGA in
     turn the real one: says how many times it is seen, and at least once it must be. The program matters: 32 3 is stopped by its stop lot after 2 Vcycles,
-    too few for the credits; the others never stop by themselves"""
-    rec = rr.Recorded(folder, 'dense', int(seed), int(n), VCYCLES)
+    too few for the credits; the others never stop by themselves; `early 2` is record_replay.early"""
+    rec = rr.Recorded(folder, 'early' if seed == 'early' else 'dense', 0 if seed == 'early' else int(seed), int(n), VCYCLES)
+    seed = 0 if seed == 'early' else int(seed)
     name = (None, *rr.BROKEN)[int(which)]
     seen, tried, why = 0, [(real, every) for real in range(rec.n) for every in (1, 200)], ''
     for real, every in tried:
-        p = rr.Replay(rec, real, int(seed), every=every, broken=name)
-        if name in FAULT:                      # a right circuit stops here (group `faults`): going on is the wrong thing to do
-            p.how('fault', FAULT[name], (real + 1) % rec.n, 1, 0)
-            rounds, e = p.many(3, 1)
-            seen += p.count('faults') > 0 and rounds == 3
-            continue
+        p = rr.Replay(rec, real, seed, every=every, broken=name)
         rounds, e = p.many(TRIALS, 1)
         seen += rounds < TRIALS
         why = why or e

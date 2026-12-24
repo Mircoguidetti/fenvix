@@ -1,0 +1,174 @@
+chip vecchio, 3000 cicli: porte signed: ['m']; intervalli diversi da [w-1:0]: ['r', 's']
+vecchio-rtl: 3002 righe, sha256 673cdd88a617c923; prima riga: t0 5a 81
+chip tipi, 3000 cicli: porte signed: ['qs']; intervalli diversi da [w-1:0]: ['a', 'qa', 'qb', 'qe', 'qs', 'qt']
+tipi-rtl: 3000 righe, sha256 c28d756b62e7eeab; prima riga: 1 00 00 1 0 d 0 10000101
+vecchio-rtl, tempo 1: t1 5a 81 3c fd 11001; righe con m < 0: 1726
+vecchio-gus: traccia uguale
+vecchio-intervalli: traccia diversa, prima riga diversa: < t1 5a 81 3c fd 11001
+vecchio-senza-inizio: uscita 1, guscio vecchio: al tempo 0 l'uscita q non vale il valore iniziale del suo regist
+tipi-gus: traccia uguale
+tipi-intervalli con il banco intero: uscita 99 (99 = non si costruisce), Illegal bit or array select; type does not have a bit range, or bad dimension
+tipi-intervalli senza dut.q1[0]: traccia diversa, prima riga diversa: < 1 00 00 1 0 d 0 1000011
+tipi-rtl, righe con qs < 0: 1501
+pos: module pos (  input wire clk,  output reg [7:0] q = 8'h0,  input wire [7:0] d,  output reg [7:0] k = 8'h77,  output reg 
+pos-rtl: 3000 righe; pos-gus: traccia uguale; pos-intervalli (ordine clock, ingressi, uscite): traccia diversa, prima riga diversa: < 1 77 77 0
+scrivik-rtl (force su k): uscita 0, 3 ad 01 1; scrivik-gus: uscita 1, guscio pos: l'uscita costante k e' stata scritta da fuori (scrittura gerarchica 
+scrivi0-rtl (q scritta al tempo 0): uscita 0, tb_scrivi: ciclo 1 q 41 tb_scrivi: ciclo 2 q 42 ; scrivi0-gus: uscita 1, guscio vecchio: al tempo 0 l'uscita q non vale il valore iniziale del suo regist
+bl: uscite che cambiano con = nel chip (e nel guscio): ['q']; bl-rtl: 3000 righe, riga 4: 4 04 06 06; bl-gus: traccia uguale; bl-intervalli (q scritta con <=): traccia diversa, prima riga diversa: < 1 01 00 00
+ar (reset asincrono interno): genera.py uscita 1, genera.py: un blocco di ar ha più di un fronte (reset asincrono o due clock): il FNX-IR v
+ar_xref (lo stesso con nomi gerarchici): genera.py uscita 1, genera.py: un blocco di ar ha più di un fronte (reset asincrono o due clock): il FNX-IR v
+mem_fuori (avviso H6): genera.py uscita 1, avviso del convertitore: memoria mem: scrittura con un indice Verilog più largo della mem
+mem_fuori con --accetta-rapporto: genera.py uscita 1, ciclo 9: memoria mem[6] diversa (il confronto a ingressi a caso vede la differenza)
+mem_fuori con --accetta-rapporto e --senza-confronto: genera.py uscita 0, 1 righe nel modulo, resoconto: ACCETTATO con --accetta-rapporto
+sva (asserzione nel chip): genera.py uscita 1, scartata dal convertitore, nel chip ha un effetto che il guscio non ha: verif.clocked_asse
+bit_fuori (indice che può uscire): genera.py uscita 1, 2 righe trovate nel sorgente
+unico (unique case): genera.py uscita 1, case unique (sorgente f,9:12,9:16): asserzione implicita che il chip in Verilator controll
+tagliato: genera.py uscita 1, ciclo 3: registro q diverso su bit stretti: interprete 0x0, verilator 0x1 
+caso_pieno: genera.py uscita 0
+bl_corpo con il confronto: genera.py uscita 1, Verilator del confronto non si costruisce
+bl_corpo senza: NON FATTO, --senza-confronto; vecchio: confronto con Verilator a ingressi a caso: reset riconosciuti ['rst'] (prima di ogni corsa
+reset_ni: genera.py uscita 1, corsa "reset attivi bassi", seme 10): ciclo 37
+reset_axi: genera.py uscita 1, corsa "reset attivi aresetn basso, sw_rst alto", seme 12): ciclo 22
+reset_lungo: genera.py uscita 1, corsa "reset attivi bassi, reset rari solo nel primo quarto", seme 11): ciclo 2287
+reset_quattro: genera.py uscita 1, corsa "reset attivi rst_ni basso, rst_aon_ni basso, trst_ni basso, sw_rst_i alto", seme 36): ciclo 36
+timer: genera.py uscita 1, corsa "reset attivi alti, reset rari solo nel primo quarto", seme 9): ciclo 2839
+trappola: genera.py uscita 1, corsa "reset attivi bassi", seme 10): ciclo 2716
+unico_tutti: genera.py uscita 0
+macro_banco con +define+LUNGO: chip uscita 0, tb_mb: 20 cicli, q 41, a 200000; guscio costruito uscita 1, FNX_GUSCIO_FERMO_la_macro_LUNGO_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+macro_header (banco prima, stesso header): chip uscita 0, tb_mh: 5 cicli, q 51; guscio uscita 0, tb_mh: 5 cicli, q 51
+macro_header con l'header già letto e MH_VELOCE tolta: chip uscita 0, tb_mh: 5 cicli, q 52; guscio costruito uscita 1, FNX_GUSCIO_FERMO_la_guardia_CFG_MH_VH_e_definita_ma_la_macro_MH_VELOCE_non_e_definita
+macro_tolta (file prima con la stessa macro): chip uscita 0, tb_mt: q 41, MT_PIU non definita; guscio uscita 0, tb_mt: q 41, MT_PIU non definita
+macro_serie con i define: chip uscita 0, tb_ms: q 45; guscio costruito uscita 1, FNX_GUSCIO_FERMO_la_macro_PASSO_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+macro_dentro con i define: chip uscita 0, tb_md: q 42; guscio costruito uscita 1, FNX_GUSCIO_FERMO_la_macro_FPGA_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+macro_corpo con i define: chip uscita 0, tb_mc: q 42; guscio costruito uscita 1, FNX_GUSCIO_FERMO_la_macro_GRANDE_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+registro_fisso: chip tb_rb: dopo la scrittura di 01 q 11 tb_rb: dopo la scrittura di 04 q 00 ; guscio guscio rb: 5 Vcycle tb_rb: dopo la scrittura di 01 q 11 tb_rb: dopo la scrittura di 04 q 00 
+unita: chip tb_tu: a 120ns d 41 q 42 t=120000 ; guscio guscio tu: 12 Vcycle tb_tu: a 120ns d 41 q 42 t=120000 
+spinta: chip tb_ud: d 41 q 41 ; guscio guscio ud: 12 Vcycle tb_ud: d 41 q 41 
+stella_spazio: chip tb_rc: q 5a p 3c ; guscio guscio rc: 4 Vcycle tb_rc: q 5a p 3c 
+unita_dentro: chip tb_tu: a 120ns d 41 q 42 t=120000 ; guscio guscio tu: 12 Vcycle tb_tu: a 120ns d 41 q 42 t=120000 
+attributo_tre: chip tb_rb: dopo la scrittura di 01 q 11 tb_rb: dopo la scrittura di 04 q 00 ; guscio guscio rb: 5 Vcycle tb_rb: dopo la scrittura di 01 q 11 tb_rb: dopo la scrittura di 04 q 00 
+macro_banco: chip tb_mb: 5 cicli, q 51, a 50000 ; guscio guscio mb: 5 Vcycle tb_mb: 5 cicli, q 51, a 50000 
+macro_verilator: chip tb_mv: q 41 ; guscio guscio mv: 4 Vcycle tb_mv: q 41 
+macro_serie: chip tb_ms: q 41 ; guscio guscio ms: 4 Vcycle tb_ms: q 41 
+macro_dentro: chip tb_md: q 41 ; guscio guscio md: 4 Vcycle tb_md: q 41 
+macro_corpo: chip tb_mc: q 41 ; guscio guscio mc: 4 Vcycle tb_mc: q 41 
+attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita 0, che il simulatore ignora: 2 tolti
+ordine: chip uscita 0, tb_oc: q 42; guscio uscita 0, tb_oc: q 42 
+precisione: chip uscita 0, tb_prec: a 100ns 21 fronti, q 3d; guscio uscita 0, tb_prec: a 100ns 21 fronti, q 3d 
+precisione_due: chip uscita 0, tb_prec: a 100ns 40 fronti, q 76; guscio uscita 0, tb_prec: a 100ns 40 fronti, q 76 
+separati: chip uscita 0, tb_ic: q 43; guscio uscita 0, tb_ic: q 43 
+precisione_dentro: chip uscita 0, tb_prec: a 100ns 21 fronti, q 3d; guscio uscita 0, tb_prec: a 100ns 21 fronti, q 3d FNX_GUSCIO_FERMO_inner_name_clk_of_the_chip_used_by_the_bench
+tempo_coda: chip uscita 0, tb_prec: a 100ns 25 fronti, q 49; guscio uscita 0, tb_prec: a 100ns 25 fronti, q 49 
+tempo_defs: chip uscita 0, tb_prec: a 100ns 25 fronti, q 49; guscio uscita 0, tb_prec: a 100ns 25 fronti, q 49 
+tempo_resetall: chip uscita 0, tb_prec: a 100ns 21 fronti, q 3d; guscio uscita 0, tb_prec: a 100ns 21 fronti, q 3d 
+parole: chip uscita 0, tb_bk: q 42; guscio uscita 0, tb_bk: q 42 
+serie_header: chip uscita 0, tb_vs: q 41; guscio uscita 0, tb_vs: q 41 
+cartella_lavoro: chip uscita 0, tb_ord2: q 45; guscio uscita 0, tb_ord2: q 45 
+undefineall: chip uscita 0, tb_ua: 5 cicli, q 41; guscio uscita 0, tb_ua: 5 cicli, q 41 
+undefineall_def: chip uscita 0, tb_ua: 5 cicli, q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+undefineall_coda: chip uscita 0, tb_ub: 5 cicli, q 44; guscio uscita 0, tb_ub: 5 cicli, q 44 
+resetall_spinta: chip uscita 0, tb_nd: 5 cicli, q 40; guscio uscita 0, tb_nd: 5 cicli, q 40 
+verilator_timing: chip uscita 0, tb_vt: 5 cicli, q 42; guscio uscita 0, tb_vt: 5 cicli, q 42 
+eredita: chip uscita 0, tb_er: fronti 4065 q e2; guscio uscita 0, tb_er: fronti 4065 q e2 
+eredita_prima: chip uscita 0, tb_er: fronti 4049 q d2; guscio uscita 0, tb_er: fronti 4049 q d2 
+undefineall_ramo: chip uscita 0, tb_pa: 20 cicli, q 53; guscio uscita 0, tb_pa: 20 cicli, q 53 
+undefineall_macro: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 0, tb_pa: 5 cicli, q 44 
+guardia_provata: chip uscita 0, tb_gu: q 41; guscio uscita 0, tb_gu: q 41 
+guardia_provata_prima: chip uscita 0, tb_gu: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_GU_CFG_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+macro_name_next_line: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+macro_name_next_line_def: chip uscita 0, tb_ca: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+macro_name_from_macro: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+macro_name_from_macro_def: chip uscita 0, tb_ca: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+guard_untaken: chip uscita 0, tb_gu2: q 41; guscio uscita 0, tb_gu2: q 41 
+guard_untaken_before: chip uscita 0, tb_gu2: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_GU_CFG_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+guard_around_include: chip uscita 0, tb_xg: q 41; guscio uscita 0, tb_xg: q 41 
+guard_around_include_before: chip uscita 0, tb_xg: q 41; guscio uscita 0, tb_xg: q 41 
+guard_around_include_def: chip uscita 0, tb_xg: q 45; guscio uscita 1,  FNX_GUSCIO_FERMO_macro_X_PASSO_overridden_by_a_command_line_define
+undef_in_macro: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 0, tb_pa: 5 cicli, q 44 
+comment_backslash_param: chip uscita 0, tb_ma: q 41; guscio uscita 0, tb_ma: q 41 
+comment_backslash_param_def: chip uscita 0, tb_ma: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+directive_in_string: chip uscita 0, tb_ma: q 41; guscio uscita 0, tb_ma: q 41 
+directive_in_string_def: chip uscita 0, tb_ma: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_MS_PASSO_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+endmodule_same_line: chip uscita 0, tb_riga: q 40; guscio uscita 0, tb_riga: q 40 
+comment_backslash_macro: chip uscita 0, tb_cm2: q 41; guscio uscita 0, tb_cm2: q 41 
+header_untaken_branch: chip uscita 0, tb_hh: q 41; guscio uscita 0, tb_hh: q 41 
+header_untaken_branch_def: chip uscita 0, tb_hh: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_HH_A_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+guard_other_header: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+guard_other_header_before: chip uscita 0, tb_ca: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_A_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+guard_tested_next_line: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+guard_tested_next_line_before: chip uscita 0, tb_ca: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_CFG_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+three_names: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+three_names_def: chip uscita 0, tb_ca: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_NA_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+pasted_name: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+pasted_name_def: chip uscita 0, tb_ca: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+line_macro: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+protect_comment: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 0, tb_pa: 5 cicli, q 44 
+undef_last_file: chip uscita 0, tb_pa: 20 cicli, q 57; guscio uscita 0, tb_pa: 20 cicli, q 57 
+redefined_at_end: chip uscita 0, tb_rd: q 41; guscio uscita 0, tb_rd: q 41 
+redefined_at_end_def: chip uscita 0, tb_rd: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_macro_PASSO_overridden_by_a_command_line_define
+state_after_chip: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 0, tb_pa: 5 cicli, q 44 
+state_after_chip_before: chip uscita 0, tb_pa: 20 cicli, q 53; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_TB_LUNGO_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+two_files_redefine: chip uscita 0, tb_wt: q 43; guscio uscita 0, tb_wt: q 43 
+verilator_macro: chip uscita 0, tb_cv: q 41; guscio uscita 0, tb_cv: q 41 
+verilator_macro_def: chip uscita 0, tb_cv: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+define_value_at_end: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 0, tb_pa: 5 cicli, q 44 
+define_value_at_end_def: chip uscita 0, tb_pa: 20 cicli, q 53; guscio uscita 1,  FNX_GUSCIO_FERMO_macro_SEL_overridden_by_a_command_line_define
+define_in_body: chip uscita 0, tb_ld3: 5 cycles, q 05; guscio uscita 0, tb_ld3: 5 cycles, q 05 
+verilator_timing_name: chip uscita 0, tb_vt: q 41; guscio uscita 0, tb_vt: q 41 
+verilator_timing_name_def: chip uscita 0, tb_vt: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_VERILATOR_TIMING_non_e_definita_nel_banco_ma_il_guscio_e_fatto_con
+verilator_name: chip uscita 0, tb_vb: q 41; guscio uscita 0, tb_vb: q 41 
+verilator_name_def: chip uscita 0, tb_vb: q 42; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_VERILATOR_non_e_definita_nel_banco_ma_il_guscio_e_fatto_con
+directive_after_endmodule: chip uscita 0, tb_ud: y 01 q 03; guscio uscita 0, tb_ud: y 01 q 03 
+verilator_macro_value: chip uscita 0, tb_cv: q 41; guscio uscita 0, tb_cv: q 41 
+verilator_macro_value_def: chip uscita 0, tb_cv: q 45; guscio uscita 1,  FNX_GUSCIO_FERMO_macro_SV_COV_OK_overridden_by_a_command_line_define
+define_after_chip: chip uscita 0, tb_pa: 20 cicli, q 53; guscio uscita 0, tb_pa: 20 cicli, q 53 
+define_after_chip_before: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_TB_LUNGO_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+unused_macro_left: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+unused_macro_left_before: chip uscita 0, tb_ca: q 41; guscio uscita 0, tb_ca: q 41 
+macro_body_define: chip uscita 0, tb_pa: 5 cicli, q 44; guscio uscita 0, tb_pa: 5 cicli, q 44 
+module_name_clash: chip uscita 0, tb_md2: q 41; guscio uscita 0, tb_md2: q 41 
+module_name_clash_before: chip uscita 0, tb_md2: q 50; guscio uscita 1,  FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench
+FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench
+comment_body_define: chip uscita 0, tb_cb: AAA defined, q 41; guscio uscita 0, tb_cb: AAA defined, q 41 
+undef_body_line: chip uscita 0, tb_ub: TB_N not defined, q 41; guscio uscita 0, tb_ub: TB_N not defined, q 41 
+undef_body_line_before: chip uscita 0, tb_ub: TB_N not defined, q 41; guscio uscita 0, tb_ub: TB_N not defined, q 41 
+end_label: chip uscita 0, tb_md2: q 41; guscio uscita 0, tb_md2: q 41 
+escaped_sub: chip uscita 0, tb_md2: q 41; guscio uscita 0, tb_md2: q 41 
+body_empty_last_line: chip uscita 0, tb_bs2: width 8 d 40 q 43; guscio uscita 0, tb_bs2: width 8 d 40 q 43 
+package_import: chip uscita 0, tb_pk: q 41 K 01; guscio uscita 0, tb_pk: q 41 K 01 
+package_import_full: chip uscita 0, tb_pk2: q 41 expected 41; guscio uscita 0, tb_pk2: q 41 expected 41 
+chip_package: chip uscita 0, tb_tipi_pk: qa 05; guscio uscita 0, tb_tipi_pk: qa 05 
+clock_glitch: chip uscita 0, tb_ac2: q 01 at 45; guscio uscita 1,  
+guard_bench_value: chip uscita 0, tb_gb: GB_VH=[ ] q 41; guscio uscita 0, tb_gb: GB_VH=[ ] q 41 
+guard_bench_value_before: chip uscita 0, tb_gb: GB_VH=[A] q 41; guscio uscita 1,  FNX_GUSCIO_FERMO_la_macro_GB_VH_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+package_timescale: chip uscita 0, tb_wt: q 41 at 3030000; guscio uscita 0, tb_wt: q 41 at 3030000 
+end_label_directive: chip uscita 0, tb_ud5: q 41 y 1; guscio uscita 0, tb_ud5: q 41 y 1 
+comment_directive: chip uscita 0, tb_ud5: q 41 y 1; guscio uscita 0, tb_ud5: q 41 y 1 
+bind_inner: chip uscita 0, tb_bd: q 4; guscio uscita 1,  
+bind_sub: chip uscita 0, tb_bs: q 5; guscio uscita 1,  
+bind_sub_nc: chip uscita 0, tb_bs: q 5; guscio uscita 0, tb_bs: q 5 
+hierarchy: chip uscita 0, tb_h: q 5; guscio uscita 0, tb_h: q 5 
+hierarchy_read: chip uscita 0, tb_h3: q 5 t 5; guscio uscita 1,  
+top_parameter: chip uscita 0, tb_pm: q 24; guscio uscita 1,  FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench
+top_parameter_same: chip uscita 0, tb_pm0: q 12 STEP 1; guscio uscita 0, tb_pm0: q 12 STEP 1 
+generate_else_if: chip uscita 0, tb_ei: q 5; guscio uscita 0, tb_ei: q 5 
+enum_port: chip uscita 0, tb_enum_port: RUN B1 STOP STOP STOP STOP B0 B0 n 1 enum enum_port_pkg::st_t enum enum_port_pkg::b_t; guscio uscita 0, tb_enum_port: RUN B1 STOP STOP STOP STOP B0 B0 n 1 enum enum_port_pkg::st_t enum enum_port_pkg::b_t 
+separati senza -I: genera.py uscita 1, Cannot find include file: 'ic_cfg.vh'
+include_mancante: genera.py uscita 1, non trovato
+macro_incollata: genera.py uscita 1, un `ifdef con un nome incollato (`ifdef USA_``...) nella macro OPZ
+macro_parametro: genera.py uscita 1, un `ifdef sul parametro nome della macro OPZ
+serie_header con +define+PASSO=8'h05: chip uscita 0, tb_vs: q 45; guscio costruito uscita 1, FNX_GUSCIO_FERMO_la_macro_PASSO_e_definita_nel_banco_ma_il_guscio_e_fatto_senza
+caso_pieno: full_case`/`parallel_case` negli attributi, che il simulatore ignora: 2 tolti
+scala: rtl uscita 0, tb_scala: a 120ns d 61 q 62; gus uscita 0, tb_scala: a 120ns d 61 q 62
+generato: genera.py uscita 0, SOLO SULLE USCITE (i nomi dei registri non si traducono
+bit_dentro: niente che vada diverso; bit_dentro-rtl: 3000 righe; gus: traccia uguale
+bl_corpo: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del chip: 4 04 06 06; gus: traccia uguale
+bl_sempre: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del chip: 4 04 06 06; gus: traccia uguale
+bl_ombra: uscite che cambiano con = nel chip (e nel guscio): []; riga 4 del chip: 4 04 09 09; gus: traccia uguale
+bl_funzione: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del chip: 4 04 06 06; gus: traccia uguale
+bl_xref: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del chip: 4 09 09 09; gus: traccia uguale
+scrivi-rtl: uscita 0, 4 righe, ultima: tb_scrivi: ciclo 4 q 43
+scrivi-gus: uscita 1, guscio vecchio: l'uscita q e' stata scritta da fuori (scrittura gerarchica o force): il su
+round 28 stops: unit_import 1, unit_localparam 1, macro_call_ifdef 1
+round 29 stops: unit_import_sameline 1, indirect_call_ifdef 1
+esito: 0

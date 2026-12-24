@@ -68,6 +68,10 @@ class World:
         assert "TestFailed" not in self.out and "Unknown options" not in self.out, self.out
         return p.returncode
 
+    def objects_run(self):
+        """The name of the only run in the bucket."""
+        return next(k.split("/")[1] for k in self.objects() if k.startswith("results/"))
+
     def state(self, change=None):
         path = os.path.join(self.aws, "state.json")
         s = json.load(open(path)) if os.path.exists(path) else {}
@@ -580,13 +584,66 @@ exit "$code"
 def test_machine_too_much(w):
     """More than S3 takes in one file: the big files stay out, by name, and the rest is saved. A name with odd characters is only a name."""
     started(w)
-    run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="big", FNX_S3_LIMIT="1000000", FNX_BIG="500000")
+    run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="big", FNX_S3_LIMIT="1000000")
     assert "restano fuori 1 file" in w.lines, w.lines
     done = next(k for k in w.objects() if k.endswith("results.tar.gz"))
     with tarfile.open(blob(w, done)) as t:
         names = t.getnames()
         assert "out/made_by_run" in names and "out/big[1]*.bin" not in names and t.extractfile("out/left-out.txt").read() == b"out/big[1]*.bin\n", names
     w.run("collect.sh", ok=True, says="1 file troppo grandi NON sono stati salvati")
+    # and when no file is big, but they are many: as many as fit, the smallest first
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
+    run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="many", FNX_S3_LIMIT="1000000")
+    done = next(k for k in w.objects() if k.endswith("results.tar.gz"))
+    assert os.path.getsize(blob(w, done)) < 1000000
+    with tarfile.open(blob(w, done)) as t:
+        names = t.getnames()
+        out = t.extractfile("out/left-out.txt").read().decode().split()
+    kept = [f"out/part{i}" for i in range(1, 21) if f"out/part{i}" in names]
+    assert "out/progress.txt" in names and "out/made_by_run" in names and len(kept) >= 7 and sorted(kept + out) == sorted(f"out/part{i}" for i in range(1, 21)), names
+    assert kept == [f"out/part{i}" for i in range(1, len(kept) + 1)], kept
+
+
+def test_folder_too_small(w):
+    """The results do not fit in the folder of CloudShell: it says so, they stay in the bucket, and the rest of the command goes on."""
+    w.create()
+    w.console("FNX|START|now\n")
+    launch(w)
+    run_machine(w)
+    w.state(lambda s: (s["machines"][machine(w)["id"]].update(state="terminated"), s["volumes"].clear()))
+    small = w.dir + "/small"
+    os.makedirs(small)
+    with open(small + "/df", "w") as f:
+        f.write("#!/bin/bash\necho Avail; echo 1000\n")
+    os.chmod(small + "/df", 0o755)
+    w.run("collect.sh", ok=False, says="NON scaricati", PATH=f"{small}:{w.env['PATH']}")
+    assert "alarm" not in " ".join(w.left()) and not any(k.endswith("COLLECTED") for k in w.objects()), w.out
+    # another folder does not outlive the session of CloudShell: they are not marked until somebody says that they have them
+    run = w.objects_run()
+    w.run("collect.sh", ok=False, says="sparisce a fine sessione", FNX_FOLDER=w.dir + "/other")
+    assert os.path.exists(f"{w.dir}/other/fnx-f2x-{run}/results.tar.gz")
+    w.run("storage.sh", "delete", ok=False, says="non sono mai stati scaricati")
+    w.run("collect.sh", ok=True, says="segnati come presi", FNX_PRESI=run)
+    w.run("collect.sh", ok=True, says="già scaricati")
+    w.run("collect.sh", ok=True, says="impronta giusta", FNX_RISCARICA=run)
+    # and one that is already there does not take the room of itself
+    size = os.path.getsize(f"{w.home}/fnx-f2x-{run}/results.tar.gz")
+    with open(small + "/df", "w") as f:
+        f.write(f"#!/bin/bash\necho Avail; echo {1000000 + 1}\n")
+    assert size > 1
+    w.run("collect.sh", ok=True, says="impronta giusta", FNX_RISCARICA=run, PATH=f"{small}:{w.env['PATH']}")
+
+
+def test_delete_names_everything(w):
+    """What would be lost is named, all of it, before the yes that throws it away and also after."""
+    w.create()
+    keys = ["dcp/20261224-aaaaaaaaaaaa/a.tar", "dcp/20261224-bbbbbbbbbbbb/b.tar", "results/one/results.tar.gz", "results/two/partial.tar.gz"]
+    w.state(lambda s: s["buckets"][w.bucket()]["objects"].update({k: {"size": 1} for k in keys}))
+    names = [keys[0], keys[1], "results/one", "results/two"]
+    for given, stops in (({}, True), ({"FNX_BUTTA_SINTESI": "si"}, True), ({"FNX_BUTTA_RISULTATI": "si"}, True), ({"FNX_BUTTA_SINTESI": "si", "FNX_BUTTA_RISULTATI": "si"}, False)):
+        w.run("storage.sh", "delete", ok=not stops, says="non ho cancellato niente" if stops else "CANCELLATO TUTTO", **given)
+        assert all(n in w.out for n in names), w.out
+        assert not stops or len(w.objects()) >= 4
 
 
 def test_bucket_still_listed(w):

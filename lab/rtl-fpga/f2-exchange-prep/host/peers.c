@@ -136,9 +136,10 @@ static void close_header(uint8_t *message, unsigned lines) {                   /
 /* the message goes to memory wrong, and right later (or never) */
 static void spoil(struct peer *f, struct peer_way *w, uint8_t *message, uint32_t lines) {
   memcpy(f->repair.d, message, 64 * (size_t)lines);
-  f->repair.ring = w->out; f->repair.pos = w->tail; f->repair.lines = lines; f->repair.wait = f->fault.repair_after;
+  f->repair.ring = w->out; f->repair.to = f->fault.to; f->repair.pos = w->tail; f->repair.lines = lines; f->repair.wait = f->fault.repair_after;
   if (f->fault.kind == PEERS_BAD_CRC) message[20] ^= 1;
   if (f->fault.kind == PEERS_OLD_SESSION) { put16(message + 2, f->reg[FNXS_R_SESSION] - 1); close_header(message, lines - 1); }
+  if (f->fault.kind == PEERS_OLD_PLACE) { put32(message + 4, ((w->tail - ring_lines(f)) & MASK24) | get32(message + 4) >> 24 << 24); close_header(message, lines - 1); }
   if (f->fault.kind != PEERS_BELL_FIRST) write_lines(w->out, ring_lines(f), w->tail, message, lines);
   f->fault.kind = PEERS_GOOD;
   f->faults++;
@@ -239,6 +240,17 @@ void peers_flush(struct peers *s, int me) {
   if (f->repair.wait && --f->repair.wait == 0) write_lines(f->repair.ring, ring_lines(f), f->repair.pos, f->repair.d, f->repair.lines);
   f->bell_turn = (f->bell_turn + 1) % 9;                                       /* an FPGA repeats its last bell, one participant at a time */
   if (active(f, f->bell_turn)) ring_bell(f, &f->way[f->bell_turn]);
+}
+
+int peers_repair(struct peers *s, int me) {
+  struct peer *f = &s->fpga[me];
+  if (!is_on(f) || !f->repair.wait) return 0;
+  struct peer_way *w = &f->way[f->repair.to];
+  look(f, w);
+  if (ahead(w->freed, f->repair.pos)) return -1;
+  f->repair.wait = 0;
+  write_lines(f->repair.ring, ring_lines(f), f->repair.pos, f->repair.d, f->repair.lines);
+  return 0;
 }
 
 int peers_idle(const struct peers *s, int me) {

@@ -1,0 +1,15 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+# as in ../round35/cases.txt
+net_delay|net_delay|d8|d8.v|tb_d8.sv|||genera a delay on a net
+net_delay_input|net_delay|d9|d9.v|tb_d9.sv|||genera a delay on a net
+time_value|time_value|tg|tg.v|tb_tg.sv|||genera a time used as a value
+text_round_brackets|text_values|s3|s3b.v|tb_s3.sv|||same
+text_round_brackets_other|text_values|s3|s3b.v|tb_s3.sv||pre3.v|stop FNX_GUSCIO_FERMO_macro_VER_not_the_one_of_the_chip
+text_with_x_and_z|text_values|x1|x1.v|tb_x1.sv|||same
+timescale_in_string|text_values|s2|s2.v|tb_s2.sv|||same
+exponent_from_macro|text_values|s1|s1.sv|tb_s1.sv|||same
+undefineall_after_escaped|text_values|ua|ua.v|tb_ua.sv|||genera an `undefineall after macro NET
+wall_comment_after_package|warnings_around_package|wa|wa.sv|tb_wa.sv|WALL||same
+wall_comment_before_package|warnings_around_package|wb|wb.sv|tb_wb.sv|WALL||same
+case_comment_in_ifdef|text_values|fc|fc.v|tb_fc.sv|||same
+case_comment_in_ifdef_other|text_values|fc|fc.v|tb_fc.sv|-DFULL||stop FNX_GUSCIO_FERMO_la_macro_FULL_e_definita

@@ -30,7 +30,7 @@ Il traduttore nuovo (`lab/rtl-fpga/traduttore-radice/front`, usato senza cambiar
 
 **Traduzione intera, con quell'istruzione neutralizzata** (`full.py`): i segnali da fuori che fanno partire qualcosa sono 5 (clock principale, clock e selezione della porta SPI, reset, ricezione UART) e si trovano in 3 minuti, con 6,8 GB. Poi si ferma: il file con l'ordine dei processi (2,6 GB) non si apre entro 13 GiB di memoria (`MemoryError`, MISURATO). Quanta ne serve, e se dopo il chip si traduce, non si sa ancora.
 
-**Manca anche il modo di caricare il programma.** Il file preparato da `prepare.sh` è il chip senza banco: ROM, flash e OTP partono vuote, e il segnale di PASS sta nel banco di Verilator (`chip_sim_tb.sv`), che non traduciamo. Per O2 servono le memorie riempite da file, che aspettano il sì di Mirco (tabella di marcia, entro il 7/01), e un modo di leggere l'esito dal chip.
+**Manca anche il modo di caricare il programma.** Il file preparato da `prepare.sh` è il chip senza banco: ROM, flash e OTP partono vuote, e il segnale di PASS sta nel banco di Verilator (`chip_sim_tb.sv`), che non traduciamo. Per O2 servono le memorie riempite da file, riaperte con il sì di Mirco del 24/12, partite lo stesso giorno e non ancora finite, e un modo di leggere l'esito dal chip.
 
 Poi viene il confronto con Verilator, non ancora provato.
 
@@ -41,7 +41,7 @@ Per la prova si usa la versione del chip che OpenTitan fa per Verilator, `chip_e
 
 ## 4. Quante FPGA
 **Non lo sappiamo ancora.** Il conto delle porte con Yosys non è finito in 23 minuti, e l'abbiamo fermato. Il numero che serve davvero sono le operazioni del nostro motore (lr10 ne ha 2,45 milioni su 8 FPGA), e si ha solo quando il chip si traduce: è il passo O3.
-Le memorie contano: 1 MiB di flash e 128 KiB di memoria principale sono più di quello che sta in un core del motore (64 KiB): vanno divise fra più core o messe fuori, e nessuno l'ha ancora fatto su questo chip.
+Le memorie contano: 1 MiB di flash e 128 KiB di memoria principale sono più di quello che sta in un core del motore (64 KiB): vanno divise fra più core, e oggi il compilatore si ferma con un messaggio (`legalizza.py`, più di 32.768 parole da 16 bit). Con i bit di controllo la flash sono 131.072 parole da 76 bit, cioè 655.360 parole nostre: **almeno 20 core solo per lei**, e altri 3 per la memoria principale (39 bit per parola). È un lavoro della tabella di marcia dal 24/12, stimato in 3 giorni.
 
 ## 5. Quali programmi girano senza VCS
 - Nella cartella principale dei test (`sw/device/tests/BUILD`) 178 programmi su 221 dichiarano anche Verilator, senza UVM.
@@ -63,7 +63,7 @@ Per avvicinarsi di più: far pesare anche da noi la copertura, e togliere il ban
 | --- | --- | --- | --- |
 | **O1a. Verilator:** i due programmi compilati e fatti girare, velocità misurata | **FATTO il 24/12** (`RISULTATI-O1a.md`) | 0 € | i due programmi finiscono con "PASS", con cicli e tempo scritti |
 | **O1b. Traduzione intera** fino in fondo, o fino a un motivo di arresto che non sia la memoria | dopo O1a, quando il thread del traduttore legge l'albero con meno memoria (oggi oltre 13 GiB) | 0 € | numero di operazioni, oppure l'elenco dei motivi con un circuito piccolo per ognuno |
-| **O2. Traduttore:** le forme che mancano, le memorie riempite da file e la lettura dell'esito | dopo che il traduttore è pulito (tappa 1) **e dopo il sì di Mirco alle memorie da file**. Le corregge il suo thread, non questo | 0 € | stesso chip, stesse immagini di ROM, flash e OTP: uguale a Verilator sui due programmi, fino a PASS |
+| **O2. Traduttore:** le forme che mancano, le memorie riempite da file, quelle grandi divise fra più core e la lettura dell'esito | dopo che il traduttore è pulito (tappa 1) e con due lavori della tabella di marcia: memorie da file (partite il 24/12; per cominciare bastano le copie) e memorie più grandi di 64 KiB (in copia 04/01, o 07/01; nei file veri 10/01, o 21/01, STIMATO). In più il traduttore deve leggere l'albero con meno memoria. Ogni pezzo lo fa il suo thread, non questo | 0 € | stesso chip, stesse immagini di ROM, flash e OTP: uguale a Verilator sui due programmi, fino a PASS |
 | **O3. Sulla carta:** cicli del motore, FPGA che servono, memorie | dopo O2 e dopo la tappa 3 (per il solo numero di operazioni basta O1b) | 0 € | una stima dei nostri cicli al secondo, con l'intervallo |
 | **O4. Sulle FPGA** | dopo O3, con i clock fatti dentro il chip e le memorie grandi già provati sul modello; poi dopo la tappa 5 se sta in una FPGA, dopo la tappa 6 se ne servono di più | ore di F2, **da stimare in O3, con un sì di Mirco** | stesso risultato di Verilator e velocità misurata |
 

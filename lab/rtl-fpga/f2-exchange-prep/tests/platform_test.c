@@ -95,7 +95,8 @@ static struct toy {
   uint16_t run, loaded;                        /* the run under way; the one it has been loaded for: its lots may come before the start */
   uint32_t k, sent, early[200][VCYCLES];       /* Vcycle under way; the lots of k up to this one have gone; arrivals */
   int owed[200], steps;                        /* credits are given back once every 7 steps: a sender with too many copies in flight is seen */
-  enum { GOOD, WRONG_RUN, ONE_MORE_LOT, LOST_CREDIT, WRONG_BELL, NO_CREDITS, BROKEN_MESSAGE, ODD_HEADER } wrong;         /* what a broken FPGA would do */
+  enum { GOOD, WRONG_RUN, ONE_MORE_LOT, LOST_CREDIT, WRONG_BELL, NO_CREDITS, BROKEN_MESSAGE, ODD_HEADER, WAITS_TOO_LONG, OVER_BELL, OVER_RING } wrong;         /* what a broken FPGA would do */
+  uint32_t came_ahead;                         /* lots of k from a fake that had not had all those of k - 1 */
   int ahead;                                   /* it does not wait for the others: only the credits hold it back */
   uint64_t us;
 } toy;
@@ -135,6 +136,9 @@ static void toy_step(void) {
           if (v != value((uint32_t)i, l.k, (uint32_t)e)) { toy.running = 0; return; }                  /* a wrong value: this machine goes no further */
         }
         toy.early[i][l.k]++;
+        int before = 0;                        /* it has not yet had every lot of this one of k - 1 */
+        for (uint32_t j = 0; j < rec.h.lots; j++) before |= rec.lot[j].from == toy.real && rec.lot[j].to == p && l.k > toy.k + (j < toy.sent);
+        toy.came_ahead += before != 0;
       }
       CHECK(++toy.owed[i] <= COPIES);
     }
@@ -148,6 +152,7 @@ static void toy_step(void) {
     static uint8_t d[FNXS_MAX_LINES * 64];
     int complete = 1;
     for (uint32_t i = 0; i < rec.h.lots; i++) if (rec.lot[i].to == toy.real) complete &= toy.ahead || toy.k == 0 || toy.early[i][toy.k - 1] == 1;
+    for (uint32_t i = 0; toy.wrong == WAITS_TOO_LONG && i < rec.h.lots; i++) if (rec.lot[i].to == toy.real && rec.lot[i].from >= 0) complete &= toy.early[i][toy.k] == 1;
     if (!complete) break;
     for (; toy.sent < rec.h.lots; toy.sent++) {
       const struct rec_lot *t = &rec.lot[toy.sent];
@@ -160,12 +165,14 @@ static void toy_step(void) {
     toy.sent = 0;
     toy.k++;
   }
+  if (toy.wrong == OVER_BELL && toy.k == VCYCLES) memset(m.host.virt[1] + fnxs_bell_offset(m.host.a) + 16, 0, 8);          /* that of 2 for 1 */
   peers_flush(&toy.board, toy.real);
 }
 static int toy_load(void *c, uint16_t run) { (void)c; toy.loaded = run; toy.running = 0; toy.k = toy.sent = 0; memset(toy.early, 0, sizeof toy.early); return 0; }
 static int toy_start(void *c, uint16_t run) { (void)c; toy.run = run; toy.running = 1; return 0; }
 static int toy_check(void *c) {
   (void)c;
+  if (toy.wrong == OVER_RING) m.host.virt[1][fnxs_ring_offset(m.host.a, 2) + 12345] = 1;                    /* the ring from 2 to 1 */
   if (toy.wrong == ODD_HEADER) CHECK(peers_send(&toy.board, toy.real, 1, 5, 0, 0, 0, NULL) == 1);            /* credits only, and yet a lot */
   if (toy.wrong == BROKEN_MESSAGE) toy.board.fpga[toy.real].fault = (struct peer_fault){PEERS_BAD_CRC, 1, 0};
   if (toy.wrong == ONE_MORE_LOT || toy.wrong == BROKEN_MESSAGE) for (uint32_t i = 0; i < rec.h.lots; i++) if (rec.lot[i].from == toy.real && rec.lot[i].to >= 0) {
@@ -331,10 +338,15 @@ static void faults(void) {
     CHECK(replay_many(&rep, &board, 2, 1, 100000) == 2);
     m.peers.fpga[2].fault = (struct peer_fault){kind[i], 0, repaired ? 50 : 0};
     CHECK(replay_many(&rep, &board, 2, 3, 100000) == (repaired ? 2u : 0u));
-    CHECK(m.peers.fpga[2].faults == 1 && toy.board.fpga[0].reg[22] > 0);        /* it reread */
+    CHECK(m.peers.fpga[2].faults >= 1 && toy.board.fpga[0].reg[22] > 0);        /* it reread */
     if (!repaired) CHECK(strstr(rep.error, "nothing moves"));
     end();
   }
+  begin(3, 0);                                 /* the first rounds have nine wrong messages of their own, and no other round has any */
+  CHECK(replay_many(&rep, &board, 70, 1, 100000) == 70);
+  CHECK(m.peers.fpga[1].faults + m.peers.fpga[2].faults == 9 && toy.board.fpga[0].reg[22] >= 9);
+  CHECK(toy.came_ahead > 0);
+  end();
   begin(3, 0);
   m.peers.fpga[1].fault = (struct peer_fault){PEERS_LOST_CREDIT, 0, 0};
   CHECK(replay_many(&rep, &board, 2, 1, 100000) < 2 && rep.error[0]);
@@ -348,7 +360,8 @@ static void faults(void) {
   CHECK(replay_many(&rep, &board, 1, 1, 100000) == 0 && strstr(rep.error, "nothing moves"));
   end();
   static const struct { int kind; const char *words; } broken[] = {{WRONG_RUN, "has run 2, not 1"}, {ONE_MORE_LOT, "after the end: lot"}, {LOST_CREDIT, "nothing moves"}, {WRONG_BELL, "errors 0x20 in register 4"},
-    {BROKEN_MESSAGE, "after the end: FPGA 1 cannot read"}, {ODD_HEADER, "not 0 where it should be"}};
+    {BROKEN_MESSAGE, "after the end: FPGA 1 cannot read"}, {ODD_HEADER, "not 0 where it should be"},
+    {WAITS_TOO_LONG, "nothing moves"}, {OVER_BELL, "over a bell that is not its own: for FPGA 1, place 2"}, {OVER_RING, "in a ring that is not its own: for FPGA 1, place 2, line 192"}};
   for (unsigned i = 0; i < sizeof broken / sizeof *broken; i++) {                /* the listed FPGA itself is broken, in the only round there is */
     begin(3, 0);
     toy.wrong = broken[i].kind;

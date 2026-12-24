@@ -1,0 +1,1 @@
+module tb; reg clk=0; reg [7:0] d=3; wire [7:0] q; k1 u(clk,d,q); always #5 clk=~clk; always @(posedge clk) d<=d+7; initial begin repeat(4) begin @(negedge clk); $display("q=%h",q); end  $finish; end endmodule

@@ -93,7 +93,7 @@ L'esame vale solo con **60 chip con un esito vero** (uguale, sbagliato o fermo),
 | **Controllo di gennaio sul 5,5×** (tappa 4: sintesi alla taglia di lr10) | 04/01, 14/01 | se dice no **ci si ferma qui** e si lavora solo su quello |
 | **CL.** Lista degli altri 245, più 120 di scorta | 09/01, 18/01 | controllo di gennaio passato e C1 finito |
 | **CP, CQ.** Preparare gli altri 125 di lavoro, poi i 120 di esame e riserva (solo Verilator) | 21/01, 06/02 | CL |
-| **C2.** Chip 26-100, anche dal compilatore e dal modello del motore | 22/01, 13/02 | memorie riempite da file riaperte |
+| **C2.** Chip 26-100, anche dal compilatore e dal modello del motore | 22/01, 13/02 | memorie riempite da file e memorie più grandi di 64 KiB, tutte e due nei file veri (10/01, o 21/01) |
 | **CG. Chip 101-150 e cancello:** l'esame si apre solo se questi 50, **alla prima corsa**, danno 0 sbagliati e al massimo 1 fermo. Se no altri 50 nuovi, dalla scorta | 27/01, 04/03 | C2 |
 | **CU, CV.** Prima la lista dei banchi UVM, poi 10 di lavoro, poi 15 messi via per esame e riserva | 22/01, 20/02 | controllo di gennaio passato |
 | **C4.** I 150 sulla FPGA vera. I loro 10 banchi UVM ci girano subito dopo, durante la tappa 7 | 15/02, 28/03 | **5,5× misurato e rivisto** (12/02, 20/03) e sì ai soldi |
@@ -147,5 +147,5 @@ Scrive solo in una cartella nuova, `lab/rtl-fpga/chip-campaign/`. Legge la lista
 
 ## Cosa serve da Mirco
 1. Un sì per far partire C0, gratis.
-2. Entro il 7 gennaio, un sì a riaprire le memorie riempite da file, dentro il lavoro fermato il 22/12: senza, C2 non parte.
+2. Riaprire le memorie riempite da file, dentro il lavoro fermato il 22/12: **sì di Mirco, 24/12**. C2 parte quando funzionano. Il lavoro è partito il 24/12.
 3. Solo dopo il 5,5× misurato, un sì ai 246 € delle FPGA (tetto 591 €).

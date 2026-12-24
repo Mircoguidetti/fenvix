@@ -1,0 +1,12 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+# as in ../round35/cases.txt
+interface_delay|interface_delay|ifd|ifd.sv|tb_ifd.sv|||genera iface bus_if: a delay on a net
+interface_delay_modport|interface_delay|f8|f8.sv|tb_f8.sv|||genera iface f8_bus: a delay on a net
+package_index|package_checks|pks|pks.sv|tb_pks.sv|||genera indice che può uscire
+package_unique|package_checks|pkf|pkf.sv|tb_pkf.sv|||genera asserzione implicita
+interface_index|package_checks|p6|p6.sv|tb_p6.sv|||genera indice che può uscire
+package_not_called|package_checks|pq|pq.sv|tb_pq.sv|||same
+exit_in_chip|exit_in_chip|ex|ex.sv|tb_ex.sv|||genera $exit in the chip
+lint_restore_after_package|lint_restore|pp|pp.sv|tb_pp.sv|||same
+harmless_comment_in_ifdef|comments|c1|c1.sv|tb_c1.sv|-DDBG||same
+units_not_values|comments|tm|tm.sv|tb_tm.sv|||same
