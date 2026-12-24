@@ -58,3 +58,9 @@ fault("tap-bmc", "st-r", T, "assign s_rvalid  = st == ANSWER_READ;", "assign s_r
 fault("tap-bmc", "reset", T, "m_awvalid <= 1'b0; m_wvalid <= 1'b0; m_arvalid <= 1'b0;\n    end else begin", "m_awvalid <= 1'b0; m_wvalid <= 1'b0;\n    end else begin", "a_reset")
 fault("tap-time-prove", "stuck-w", T, "end else if (aw_here && w_here) begin", "end else if (aw_here && w_here && !ar_here) begin", "a_w_time", mode="bmc", depth=80, engine=BMC)
 fault("tap-time-prove", "stuck-r", T, "end else if (write_ends && ahead != 2'd0)", "end else if (write_ends && ahead == 2'd1)", "a_r_time", mode="bmc", depth=80, engine=BMC)
+
+# ================================================================ fnxs_send
+X, P = "scambio-pcim/rtl/", "extra-exchange-formal/props/"
+SEND = dict(top="send_props", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_props.sv"])
+job("send-bmc", **SEND, mode="bmc", depth=25, engine=BMC)
+job("send-cover", **SEND, mode="cover", depth=40, engine=BMC)

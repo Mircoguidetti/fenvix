@@ -10,4 +10,4 @@ git diff --cached --quiet || git commit -qm "$1
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_019uqWp76CDKuPf9coh3gzzV"
-git push -q -u origin "$B"; git log --oneline | head -1
+git push -q -u origin "$B"; git log --oneline -1

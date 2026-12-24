@@ -1,4 +1,6 @@
 name	mode	depth	engine	status	seconds	note
+send-bmc	bmc	25	smtbmc bitwuzla	FAIL	10.1	a_crc
+send-cover	cover	40	smtbmc bitwuzla	ERROR	0.6	
 skid-bmc	bmc	20	smtbmc bitwuzla	PASS	0.6	
 skid-cover	cover	12	smtbmc bitwuzla	PASS	0.3	
 skid-w577-prove	prove	0	abc pdr	PASS	33.3	

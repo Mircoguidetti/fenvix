@@ -42,13 +42,15 @@ def run(job, fault=None):
     defs = " ".join(f"-D{k}={v}" for k, v in job.get("defs", {}).items())
     prm = "".join(f"chparam -set {k} {v} {job['top']}\n" for k, v in job.get("params", {}).items())
     keep = (fault or {}).get("expect") or job.get("only")
-    only = ""
+    only = "".join(f"chformal -assert -remove c:{k} c:*.{k} %u\n" for k in job.get("without", []))
     if keep:
         sel = " ".join(f"c:{k} c:*.{k} %u" + (" %u" if i else "") for i, k in enumerate(keep if isinstance(keep, list) else [keep]))
-        only = f"select -assert-min 1 {sel}\nselect -set keep {sel}\nchformal -assert -remove c:* @keep %d\n"
+        only += f"select -assert-min 1 {sel}\nselect -set keep {sel}\nchformal -assert -remove c:* @keep %d\n"
     read = job.get("read", "read_verilog -sv")
     script = (f"{read} {defs} -I. {' '.join(names)}\n{prm}prep -flatten -top {job['top']}\n{only}"
-              + job.get("post", "") + "opt -full\nopt_clean -purge\n")
+              + "opt -full\nopt_clean -purge\nchtype -set $shift t:$shiftx\nsetundef -undriven -anyseq\nopt_clean -purge\n")
+    if job.get("zinit"):                         # registers and memories without a reset start at 0 (as they do in an FPGA), not at any value
+        script += "memory_map\nopt -full\nsetundef -init -zero\nopt -full\nopt_clean -purge\n"
     sby = (f"[options]\nmode {mode}\n" + (f"depth {depth}\n" if mode != "prove" or "smtbmc" in engine else "")
            + (job.get("options", ""))
            + f"timeout {job.get('timeout', 1800)}\n[engines]\n{engine}\n[script]\n{script}\n[files]\n"
@@ -60,9 +62,10 @@ def run(job, fault=None):
     (d / "log.txt").write_text(log)
     s = time.time() - t
     status = (re.findall(r"DONE \((\w+)", log) or ["ERROR"])[-1]
-    seen = sorted(set(re.findall(r"(?:Assert failed in|assertion) \S+: (\S+)", log)))
-    unreached = sorted(set(re.findall(r"Unreached cover statement at \S+: (\S+)", log)))
-    reached = len(set(re.findall(r"[Rr]eached cover statement (?:in step \d+ )?at \S+: (\S+)|Reached cover statement in step \d+ at \S+ \((\S+)\)", log)))
+    seen = sorted(set(re.findall(r"failed assertion \S+?\.(\w+) at", log)))
+    unreached = sorted(set(re.findall(r"unreached cover statement \S+?\.(\w+) at", log, re.I)))
+    deep = d / "work" / "engine_0" / "logfile.txt"
+    frames = re.findall(r"^\s*(\d+) \+ :", deep.read_text(), re.M) if "bmc3" in engine and deep.exists() else []
     if fault:
         ok = status == "FAIL"
         note = f"must be seen by {fault['expect']}"
@@ -70,7 +73,7 @@ def run(job, fault=None):
         ok = status == job.get("want", "PASS")
         note = " ".join(seen + (["UNREACHED"] + unreached if unreached else []))
         if status in ("UNKNOWN", "TIMEOUT", "ERROR"):
-            st = re.findall(r"(?:step|frame|k =)\s*(\d+)", log)
+            st = frames or re.findall(r"(?:step|frame|k =)\s*(\d+)", log)
             note += f" last step {st[-1]}" if st else ""
     return dict(name=name, mode=mode, depth=depth, engine=engine, status=status, ok=ok, seconds=round(s, 1), note=note)
 
