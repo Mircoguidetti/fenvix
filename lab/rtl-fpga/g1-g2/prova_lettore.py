@@ -7,9 +7,9 @@ own chain (`chip_directives`) must stop, or write the same wrapper as without th
 wrapper and does not stop is tried again with many more bench contexts (`deep`: every two macros together, defined with
 a value, with no value and with -D): the wrapper must still stop, or be right, in each of them (`safe`: it only stops in more
 benches than it needs, or the directive counts for nothing here). If those contexts find a difference, the contexts of
-every day are too few: `missed`, and this test exits with 1. It does so also for a `safe` mistake that is not in
-cases/lettore_safe.txt (which also names three `missed` ones no context can find; each one there was looked at: round 36, MEDIUM, a `prove` that says nothing left this test green)
-and for a mistake that breaks the program.
+every day are too few: `missed`. This test exits with 1 for a `safe` or `missed` mistake that is not in
+cases/lettore_safe.txt with the same kind (each one there was looked at: round 36, MEDIUM, a `prove` that says nothing
+left this test green), and for a mistake that breaks the program.
 Usage: python -I prova_lettore.py [-j N] [CHIP ...]   (CHIP: TOP:FILE[:FILE...]; without, the list CHIPS)"""
 import collections
 import concurrent.futures as cf
@@ -179,9 +179,9 @@ def main():
             print(k, t)
     print(f'{len(results)} mistakes on {len(chips)} chips:', ', '.join(f'{v} {k}' for k, v in sorted(count.items())))
     known = {x.strip() for x in open(os.path.join(HERE, 'cases', 'lettore_safe.txt')) if x[0] != '#'}
-    new = [t for k, t in results if k in ('safe', 'missed') and t.split(':')[0] not in known]
+    new = [t for k, t in results if k in ('safe', 'missed') and f'{k} {t.split(":")[0]}' not in known]
     for t in new:
-        print('NOT IN cases/lettore_safe.txt', t)
+        print('NOT IN cases/lettore_safe.txt with this kind:', t)
     raise SystemExit(1 if new or count['broken'] or not count['stop'] else 0)
 
 

@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (99 casi fissi in `cases/`, sezioni "Giro 35", "Giro 36" e "Giro 37"): tutti questi casi
+  confronta il testo delle sue macro (114 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 38"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -111,7 +111,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
 | `prova_pico.sh`, `banco/tb_pico_porte.sv`, `esadecimale.py` | prova di G1 su PicoRV32 con i banchi di G0 |
 | `prova_semi.py`, `risultati/semi.txt` | quante volte il confronto a ingressi a caso prende un guasto noto, cambiando il seme |
 | `directives.py` | le direttive e le macro del chip ripetute nel guscio, e la prova con il preprocessore (giro 35) |
-| `prova_casi.sh`, `cases/round35/`, `cases/round36/`, `cases/round37/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35-37) |
+| `prova_casi.sh`, `cases/round35/`, `cases/round36/`, `cases/round37/`, `cases/round38/` | casi fissi delle direttive, delle macro, delle netlist e delle uscite al tempo 0 (giri 35-37) |
 | `prova_lettore.py`, `cases/lettore_safe.txt` | errori messi apposta nel lettore delle direttive (giri 35 e 36) |
 | `rifai_g12.sh` | tutte le prove da una cartella nuova |
 
@@ -970,7 +970,7 @@ leggere l'header. (4) I nomi di modulo come li scrive Yosys (`\$_DFF_P_`) con un
 ### Giro 37 (24/12)
 
 **Pulito**: 0 CRITICO e 0 ALTO dai quattro specialisti gstack e dal revisore esterno (`docs/rtl-fpga/g1-g2/gstack/76-...` e
-`77-...`). I MEDI sono corretti, con un caso in `cases/round37/` per ognuno:
+`77-...`). I MEDI sono corretti, con i casi in `cases/round37/`, tranne uno che è il limite 1 qui sotto:
 
 - Una direttiva `` `line `` messa nel package copiato poteva spezzare un operatore o un nome fatto da una macro (`operator_macro`,
   `name_macro_package`). Nato nel giro 36.
@@ -985,7 +985,7 @@ leggere l'header. (4) I nomi di modulo come li scrive Yosys (`\$_DFF_P_`) con un
   scrive un C++ che non si compila, e la misura del tempo 0 fermava `genera.py`. Con quell'opzione il chip non si costruisce in nessun
   banco, quindi la seconda misura ora si salta, solo per quell'errore (`specparam`).
 
-**Limiti scritti nel giro 37** (nessuno dà un valore sbagliato dopo il tempo 0). (1) Una costante che arriva all'uscita da un filo di un sotto-modulo,
+**Limiti scritti nel giro 37** (nessuno dà un valore sbagliato dopo il tempo 0, tranne il 7). (1) Una costante che arriva all'uscita da un filo di un sotto-modulo,
 con Verilator `-O0`: al tempo 0 il banco può leggere 0 dal chip e 1 dal guscio; per lo standard è una corsa fra processi. (2) `genera.py` si
 ferma per colpa del convertitore o del banco della fase 1, non del guscio: porte o registri con `__` nel nome o con un nome con escape, porte
 con il nome di una parola del C++ (`template`), intervalli con un indice negativo (`[2:-1]`), `parameter string` nel modulo in cima, blocchi
@@ -994,9 +994,27 @@ linguaggio vecchio per tutti i file (`--default-language 1364-2005`) il guscio, 
 di due `always @(uscita)` diversi del banco può cambiare. (5) Il limite 3 del giro 36 vale anche quando prima c'è il guscio di un altro chip
 che usa lo stesso header (per esempio `registers.svh` di PULP o `prim_assert.sv` di OpenTitan): il guscio si ferma. (6) Il limite 2 (`__FILE__`) vale anche
 per il file del chip, che si chiama come è stato dato a `genera.py`. (7) Nei testi delle macro che non sono costanti le stringhe si confrontano
-per valore, quindi `"\101"` e `"A"` sono uguali. (8) Un header che manca quando gira `genera.py`, in un ramo non preso, e che da solo prova una
+per valore, quindi `"\101"` e `"A"` sono uguali (stessi bit), e `{"a","b",q}` e `{"a\",\"b",q}` sembrano uguali e non lo sono: **questo è
+l'unico caso conosciuto di valore sbagliato in silenzio**, e vuole un banco che ridefinisce una macro del chip con le virgolette spostate così
+(dal giro 38; `\000` invece si confronta). (8) Un header che manca quando gira `genera.py`, in un ramo non preso, e che da solo prova una
 macro: `genera.py` non può saperlo; il guscio si ferma se il banco poi lo trova (`missing_header_found`), e `prova_lettore.py` tiene i tre errori
 di quel punto nel suo elenco.
+
+### Giro 38 (24/12)
+
+Rilettura delle correzioni del giro 37: **pulito** (0 CRITICO, 0 ALTO da tre specialisti gstack e dal revisore esterno, `.../78-...` e `79-...`), ma con 5
+MEDI, quattro nati proprio in quelle correzioni e tutti e quattro fermate senza motivo. Corretti, con 15 casi in `cases/round38/`:
+
+- Un `ifdef` che cambia solo una direttiva o un commento `lint_off` fermava `genera.py`: il confronto fra i contesti ora guarda il testo senza le direttive (che si
+  confrontano a parte) e senza i commenti che non cambiano il chip (`lint_in_ifdef`, `timescale_guard_alone`, `lint_in_package_ifdef`).
+- Macro con `__FILE__`, o che sono un elenco (`"T", 8`): il confronto sui bit le scriveva come una costante sola. Ora si confrontano i bit del **testo** della macro, che è
+  sempre una stringa sola, e il valore solo per una costante vera (`file_macro*`, `list_*`). Così si prende anche `\000` in una macro che non è costante: era un valore sbagliato in
+  silenzio, c'era già prima (`bits_of_text_other`: chip `q 3 6 9 12`, guscio `q 4 8 12 0`; ora il guscio non si costruisce).
+- L'espressione regolare delle costanti poteva non finire mai (`constant_and_name`): tolta.
+- Un commento per Verilator dopo `endpackage` (`comment_after_package`); un numero come `` `MAJ.5 `` e una macro vuota in mezzo a un operatore, in un package.
+- `prova_lettore.py` accettava ogni errore dell'elenco anche se diventava più grave: ora ogni riga ha il suo tipo.
+
+Limite: un commento per Verilator sopra la guardia di un header fa rileggere l'header a ogni `include` (14 header che si includono tutti: 12 s invece di 2).
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
@@ -1248,6 +1266,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 35 | NON PULITO: 0 CRITICO, 1 ALTO, alcuni MEDIO e BASSO (`.../71-review-giro35.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../72-revisore-esterno-giro35.md`) | ALTI: `timescale` in un header già letto dal banco (vecchio, dello stesso tipo dei giri 18-34) e nome base delle celle di una netlist (nato dal giro 34). Cambio di metodo: il guscio ripete le direttive del chip (sezione "Giro 35"). |
 | 36 | NON PULITO: 0 CRITICO, 2 ALTO, 11 MEDIO, una decina di BASSO (`.../74-review-giro36.md`) | PULITO: 0 CRITICO, 0 ALTO, 5 MEDIO, 1 BASSO (`.../75-revisore-esterno-giro36.md`) | ALTI, nati dal giro 35: macro del banco fatta con un'altra macro che il chip cambia; `__LINE__` in una macro usata in un package (sezione "Giro 36"). Il metodo resta; i contesti provati da `genera.py` e le prove sono più larghi. |
 | 37 | PULITO: 0 CRITICO, 0 ALTO, circa 8 MEDIO, una decina di BASSO (`.../76-review-giro37.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../77-revisore-esterno-giro37.md`) | MEDI corretti (sezione "Giro 37"); le correzioni passano da un revisore nuovo (giro 38). |
+| 38 | PULITO: 0 CRITICO, 0 ALTO, 4 MEDIO, 5 BASSO (`.../78-review-giro38.md`) | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO, 1 BASSO (`.../79-revisore-esterno-giro38.md`) | MEDI, quasi tutti fermate senza motivo nate nel giro 37, corretti (sezione "Giro 38"). |
 
 ## Rifatto da zero
 

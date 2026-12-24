@@ -3,9 +3,8 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato (MISURATO, Verilator 5.054, sul commit `91d4c8fc`): i difetti qui sotto, ognuno con chip, banco e uscita del chip e
-  del guscio. I casi sono ora in `lab/rtl-fpga/g1-g2/cases/round37/`.
-- NON verificato dagli specialisti: `prova_vecchio.sh` intera, `rifai_g12.sh`, PicoRV32. Girano su GitHub Actions: l'esito è in
-  `lab/rtl-fpga/g1-g2/RISULTATI.md`, "Rifatto da zero".
+  del guscio. I casi sono in `lab/rtl-fpga/g1-g2/cases/round37/`, tranne quelli scritti nei limiti.
+- NON verificato dagli specialisti: `prova_vecchio.sh` intera, `rifai_g12.sh`, PicoRV32.
 
 ## Skill e modo
 

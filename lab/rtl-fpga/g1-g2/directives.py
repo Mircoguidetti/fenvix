@@ -330,9 +330,8 @@ def _quoted(s):
     return f'""" {s} """'
 
 
-VALUE = re.compile(rf'localparam FNX_GUSCIO_FERMO_[\w$]*?_value_\d+ = (?:{STRING}|[^;"])*;', re.S)
-# strings and numbers, alone or in `{ }: a text that is a constant
-CONSTANT = re.compile(rf"""(?:{STRING}|\d*'[sS]?[bodhBODH][0-9a-fA-F_xXzZ?]+|\d[\d_]*|[\s,{{}}()])*""", re.S)
+VALUE = re.compile(rf'localparam FNX_GUSCIO_FERMO_[\w$]*?_(?:value|bits)_\d+ = (?:{STRING}|[^;"])*;', re.S)
+NUMBER = r"\d+'[sS]?[bodhBODH][0-9a-fA-F_xXzZ?]+"
 CHECK = re.compile(rf'localparam string FNX_GUSCIO_FERMO_[\w$]*?_text_(\d+) =\s*(""" .*? """|"(?:\\.|[^"\\])*")\s*;', re.S)
 
 
@@ -345,11 +344,28 @@ def _squeeze(text):
     return PASSED.sub(lambda m: m.group(1) or '', text)
 
 
+def _chip_text(text):
+    """A text after `verilator -E` without the directives and the `verilator` comments that change nothing in the chip
+    (`full_case` and `parallel_case` do: round 37), a space in their place: see Skeleton.prove."""
+    return _tokens(PASSED.sub(lambda m: m.group(0) if m.group(1) or '_case' in m.group(0) else ' ', text))
+
+
+def _constant(text):
+    """True if a text is one constant with a string: a string, or `{ }` around strings and numbers with a width (round 38,
+    MEDIUM: a list of arguments is not an expression)."""
+    text = re.sub(rf'{STRING}|{NUMBER}', '""', text) if '"' in text else ''
+    while text != '""':
+        text, n = re.subn(r'\{\s*""(?:\s*,\s*"")*\s*\}', '""', text)
+        if not n:
+            return False
+    return True
+
+
 def _joins(a, b):
     """True if two characters written one after the other can be parts of one word or of one operator."""
     def kind(c):
         return 'word' if re.match(r"[\w$'`\\]", c) else '' if c.isspace() or c in '()[]{},;"' else 'operator'
-    return bool(a and b and kind(a) and (kind(a) == kind(b) or "'" in a + b))
+    return bool(a and b and kind(a) and (kind(a) == kind(b) or "'" in a + b or '.' in a + b))
 
 
 def _tokens(text):
@@ -539,7 +555,7 @@ class Skeleton:
                 p = self.order.index(first), self.order.index(last)
                 whole = self.text[self.at[first]:self.next[last]]
                 end = next((j for j in self.order[p[0]:p[1] + 1] if self.region(leaves[j]).lstrip().startswith('endpackage')), None)
-                if whole.strip() != self.text[a:b].strip() or end is None:
+                if re.sub(r'/\*verilator.*?\*/|\s+', '', whole) != re.sub(r'/\*verilator.*?\*/|\s+', '', self.text[a:b]) or end is None:
                     _stop(f'package {n}: it does not begin and end with its own pieces')
                 for j in self.order[p[0]:p[1] + 1]:
                     self.package_of[j] = i, end, last
@@ -676,7 +692,8 @@ class Skeleton:
         elif copy and x.kind != 'missing':
             if package and x.kind == 'use' and self.by_owner(x):
                 self.check(x)
-            glued = package and _joins(self.text[max(self.at[x.id] - 1, 0):self.at[x.id]], self.region(x)[:1])
+            # the first character that comes, also after a macro without text (round 38, LOW)
+            glued = package and _joins(self.text[max(self.at[x.id] - 1, 0):self.at[x.id]], self.text[self.at[x.id]:][:1])
             if package and not glued:       # `__LINE__ and `__FILE__ in a macro, and the messages of $error, are the chip's
                 self.put(self.line_of(x))
             elif package and x.kind == 'use' and self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}:
@@ -760,18 +777,23 @@ class Skeleton:
         if position:        # `__LINE__ and `__FILE__ in the text: always the same ones
             self.line('`line 1 "chip" 0')
         self.line(f'localparam string {self.string_name(x.id, name)} = {raw if x.name != "define" and self.literal(x) else f"`FNX_STR({raw})"};')
+        text = self.region(x).strip() if x.kind == 'use' else ''
+        bits = '"' in text and '"""' not in text and not self.literal(x)
+        if bits:        # a `string` loses \000: the bits of the text are compared too (rounds 37 and 38, MEDIUM)
+            if position:
+                self.line('`line 1 "chip" 0')
+            self.line(f'localparam {self.string_name(x.id, name, "bits")} = {{"", `FNX_STR({raw})}};')
         if position:
             self.put(('line',))
         self.line('`undef FNX_STR\n`undef FNX_QUOTES')
-        text = self.region(x).strip() if x.kind == 'use' else ''
-        value = '"' in text and '"""' not in text and CONSTANT.fullmatch(text) is not None
-        if value:       # \" and \000 are lost in a string: a constant is compared as bits too (round 37, MEDIUM)
+        value = not position and '"""' not in text and _constant(text)
+        if value:       # \" is " in the text: a constant is compared as bits too (round 37, MEDIUM)
             self.line(f'`line 1 "FNX_GUSCIO_FERMO_macro_{name}_not_the_one_of_the_chip" 0')
             self.line(f'localparam {self.string_name(x.id, name, "value")} = {{"", {raw}}};')
             self.put(('line',))
         if self.keywords:
             self.line('`end_keywords')
-        self.checks.append((x.id, name, self.package_of[inside.id][0] if inside else None, text if value else None))
+        self.checks.append((x.id, name, self.package_of[inside.id][0] if inside else None, text if value else None, bits))
 
     def string_name(self, k, name, kind='text'):
         return f'FNX_GUSCIO_FERMO_macro_{name}_{self.top}_{kind}_{k}'
@@ -840,12 +862,13 @@ class Skeleton:
         the modules (a module there would add its time precision to the simulation's): Verilator 5.054 takes them
         (MISURATO; `controlla_costruzione` builds the wrapper)."""
         r = []
-        for k, name, i, value in self.checks:
+        for k, name, i, value, bits in self.checks:
             scope = '' if i is None else f'{self.elements[i][1]}::'
             other = f'{scope}{self.string_name(k, name)} != {self.expected.get(k, _quoted(str()))}'
-            if value is not None:
-                bits, chip = scope + self.string_name(k, name, 'value'), f'{{"", {value}}}'
-                other = f'$bits({bits}) != $bits({chip}) || {bits} != {chip} || {other}'
+            for kind, chip in (('bits', self.expected.get(k) if bits else None), ('value', value)):
+                if chip is not None:
+                    mine, chip = scope + self.string_name(k, name, kind), f'{{"", {chip}}}'
+                    other = f'$bits({mine}) != $bits({chip}) || {mine} != {chip} || {other}'
             r += [f'  if ({other}) begin : fnx_stop_{k}',
                   f'    FNX_GUSCIO_FERMO_macro_{name}_not_the_one_of_the_chip fnx_stop();', '  end']
         return r
@@ -949,12 +972,12 @@ class Skeleton:
         wrapper = self.write('wrapper.sv', self.render(self.items, mark=lambda i: f'FNX_MARK_{i}'))
         packages = [i for i, x in enumerate(self.elements) if x[0] == 'package']
         empty = self.write('empty.v', '\n')
-        base = _tokens(self.base)
+        base = _chip_text(self.base)
         folders = [f'-I{c}' for c in self.reader.folders]
 
         def one(numbered):
-            i, (label, before, args) = numbered
-            pre = self.write(f'before_{i}.v', before + '\nFNXP_END\n')
+            i_context, (label, before, args) = numbered
+            pre = self.write(f'before_{i_context}.v', before + '\nFNXP_END\n')
 
             def text(files):
                 return self.run(*args, *folders, pre, *files).split('FNXP_END', 1)[1]
@@ -962,7 +985,9 @@ class Skeleton:
                 chip = text(self.files)
             except ErroreGuscio:
                 return 'no chip', label
-            same = _tokens(chip) == base
+            if '`timescale' in _chip_text(chip):        # a time scale Verilator does not take (it can come from a -D)
+                return 'no chip', label
+            same = _chip_text(chip) == base
             try:
                 got = text([wrapper])
             except ErroreGuscio as e:
@@ -977,7 +1002,8 @@ class Skeleton:
             if self.order_of(chip) != self.order_of(got):
                 return 'wrong', f'{label}: other directives around the modules: {self.order_of(chip)} {self.order_of(got)}'
             for i in packages:
-                a, b = (_tokens(self.package_text(t, i).replace(f' FNX_MARK_{i} ', '')) for t in (chip, outside))
+                # with nothing around it the package has the chip's comments for Verilator too
+                a, b = ((_chip_text if i_context else _tokens)(self.package_text(t, i).replace(f' FNX_MARK_{i} ', '')) for t in (chip, outside))
                 if a != b:
                     return 'wrong', f'{label}: other text in package {self.elements[i][1]}'
             ends = [[x for x in last_list(self.run(*args, *folders, '--dump-defines', pre, *files, empty))
