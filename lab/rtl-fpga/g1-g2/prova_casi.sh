@@ -1,8 +1,8 @@
 #!/bin/bash
-# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 37 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
+# G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 39 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
 # chip and the wrapper are built with the same bench, the same Verilator options and the same file before them, in the
 # folder of the case, with relative file names. The wrapper must print the lines of the chip and end with the same code,
-# or not build and say the name in the table; the chip must always run and print something. Options for genera.py are in
+# or not build and say the name in the table, or genera.py must stop with the text after `genera`; the chip must always run and print something. Options for genera.py are in
 # the file genera.args of the folder. A folder that no table names is an error. Exits with 1 if a case is not as expected.
 # Usage: bash prova_casi.sh WORK [REGEX of the names]
 set -uo pipefail
@@ -32,6 +32,8 @@ one() {
   [ "$o" = WALL ] && o='' vl=$VL_WALL       # with every warning, and a warning stops the build
   for t in $chips; do c+=("$t"); done
   for t in $tops; do
+    [[ "$want" = genera\ * ]] && { if grep -qF -- "${want#genera }" "$WORK/gen-${f//\//-}-$t.log" && [ -e "$WORK/gen-${f//\//-}-$t.failed" ]; then
+      echo "$n: ok, $want"; else echo "$n: WRONG, genera.py does not stop as expected: $(tail -1 "$WORK/gen-${f//\//-}-$t.log" | cut -c1-300)"; fi; return; }
     [ -e "$WORK/gen-${f//\//-}-$t.failed" ] && { echo "$n: WRONG, genera.py stops: $(tail -1 "$WORK/gen-${f//\//-}-$t.log" | cut -c1-300)"; return; }
     g+=("$WORK/gen-${f//\//-}-$t/guscio_$t.sv" "$WORK/gen-${f//\//-}-$t/guscio_$t.cpp")
   done

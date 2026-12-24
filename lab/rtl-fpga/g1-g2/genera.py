@@ -206,6 +206,11 @@ def porte_da_verilog(file_v, top):
                 enums[n['name']] = e
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
+    for m in moduli:        # the converter forgets the delay of a net (round 39, HIGH; the other delays stop it)
+        for n in [*(x for x in _nodi(m.get('stmtsp'), ('VAR',)) if x.get('delayp')),
+                  *(x for x in _nodi(m.get('stmtsp'), ('ASSIGNW',)) if any(True for _d in _nodi(x.get('timingControlp'), ('DELAY',))))]:
+            raise ErroreGuscio(f'module {m.get("name")}: a delay on a net or on an assign ({n.get("name") or n.get("loc")}): the wrapper has no '
+                               f'delays inside a cycle')
     return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi), \
         {**internals(albero, top, tipi, packages, escaped), 'enums': enums, 'declared': source_names(source),
          'continuous': {n: v for n, v in _continuous(cima[0], source, top).items() if n in porte}}

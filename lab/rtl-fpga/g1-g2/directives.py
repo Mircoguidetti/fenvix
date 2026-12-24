@@ -344,18 +344,28 @@ def _squeeze(text):
     return PASSED.sub(lambda m: m.group(1) or '', text)
 
 
+# what changes nothing in the chip, once the times are not in its text (TIME); all the rest counts (round 39, MEDIUM)
+HARMLESS = re.compile(rf'({STRING})|/\*verilator\s+(?:lint_|tracing_|coverage_|public|(?:no_)?inline_|split_var|isolate_|hier_|unroll_)[^*]*\*/|' +
+                      '|'.join(rf'`{k}{v}(?![\w$])' for k, v in PASS.items() if k not in ('default_nettype', 'unconnected_drive', 'nounconnected_drive')) +
+                      r'|`default_nettype\s+(?:none|wire)(?![\w$])', re.S)
+# a comment in the chip files that counts
+CASE_COMMENT = r'/[/*]\s*(?:[vV]erilator\s+timing_|(?:[vV]erilator|synopsys|cadence|pragma|ambit synthesis)\b[^\n]*?_case)'
+# a number with a unit, whose value depends on the time scale; after a # it is a delay
+TIME = re.compile(rf"""({STRING}|\btime(?:unit|precision)\b[^;]*;)|(?<![\w.$'#])\d[\d_]*(?:\.[\d_]+)?[munpf]?s(?![\w$])|\$time(?:unit|precision)\b""", re.S)
+
+
 def _chip_text(text):
-    """A text after `verilator -E` without the directives and the `verilator` comments that change nothing in the chip
-    (`full_case` and `parallel_case` do: round 37), a space in their place: see Skeleton.prove."""
-    return _tokens(PASSED.sub(lambda m: m.group(0) if m.group(1) or '_case' in m.group(0) else ' ', text))
+    """A text after `verilator -E` without the directives and the comments that change nothing in the chip, a space in
+    their place: see Skeleton.prove."""
+    return _tokens(HARMLESS.sub(lambda m: m.group(1) or ' ', text))
 
 
 def _constant(text):
-    """True if a text is one constant with a string: a string, or `{ }` around strings and numbers with a width (round 38,
+    """True if a text is one constant with a string: a string, or `{ }` and `( )` around strings and numbers with a width (round 38,
     MEDIUM: a list of arguments is not an expression)."""
     text = re.sub(rf'{STRING}|{NUMBER}', '""', text) if '"' in text else ''
     while text != '""':
-        text, n = re.subn(r'\{\s*""(?:\s*,\s*"")*\s*\}', '""', text)
+        text, n = re.subn(r'\{\s*""(?:\s*,\s*"")*\s*\}|\(\s*""\s*\)', '""', text)
         if not n:
             return False
     return True
@@ -386,6 +396,9 @@ class Skeleton:
         self.top, self.run, self.unit_items, self.reader = top, run, unit_items, Reader(files, folders)
         self.files, self.dir = list(files), tempfile.TemporaryDirectory(prefix='fnx_dir_')
         self.base = run(*self.files)
+        time = next((m.group(0) for m in TIME.finditer(HARMLESS.sub(lambda m: m.group(1) or ' ', self.base)) if not m.group(1)), None)
+        if time:        # the engine has its value with one time scale, a bench can leave another (round 39, MEDIUM)
+            _stop(f'{time}: a time used as a value changes with the `timescale, and the wrapper cannot follow it')
         self.measure()
         self.elements = []
         self.unit = unit_items(self.text, self.elements)
@@ -511,14 +524,15 @@ class Skeleton:
         if isinstance(node, Cond):
             return any(self.code(x) for _h, ns in node.branches for x in ns)
         if node.kind == 'text':
-            return bool(re.sub(r'//[^\n]*|/\*.*?\*/', '', node.raw, flags=re.S).strip())
+            return bool(re.sub(r'//[^\n]*|/\*.*?\*/', lambda m: '_' if re.match(CASE_COMMENT, m.group(0)) else '', node.raw, flags=re.S).strip())
         if node.kind == 'use' and node.id in self.at:
             return not self.effect(node)
         if node.again is not None and not node.nodes:
             if id(node.again) not in self.coded:     # once: headers can include each other (round 37, MEDIUM)
                 self.coded[id(node.again)] = any(self.code(x) for x in node.again)
             return self.coded[id(node.again)]
-        return node.kind != 'dir'
+        return node.kind != 'dir' or node.name in ('unconnected_drive', 'nounconnected_drive') or \
+            node.name == 'default_nettype' and not re.search(r'\s(?:none|wire)$', node.raw.strip())
 
     def touched(self, x):
         """The macro names a directive can change; None = all."""
@@ -641,7 +655,7 @@ class Skeleton:
         """A guarded header with packages and no other chip text, and no macro to compare in them: if it was read before
         the wrapper, by another wrapper of a chip with the same header, the package is the same if its mark is (the
         wrapper's module reads it); a package of the bench has no mark and stops the build."""
-        return c.header and all(x.kind == 'dir' or x.id in self.package_of and x.kind != 'use' for x in _walk(c.branches[0][1])
+        return c.header and all(x.id in self.package_of and x.kind != 'use' for x in _walk(c.branches[0][1])
                                 if self.code(x))
 
     @staticmethod
@@ -669,6 +683,9 @@ class Skeleton:
                     self.check(y)
         for y in self.places.get(x.id, ()):
             self.check(y, x)
+        if package and x.id == next(iter(j for j in self.order if self.package_of.get(j, (None,))[0] == package[0])):
+            # the package gives the warnings it gives in the chip, and its comments do not touch the wrapper's own (round 39, MEDIUM)
+            self.line('/* verilator lint_save */' + ''.join(f' /* verilator lint_off {n} */' for n in self.lint_off(x)))
         if package and x.id == package[1]:
             self.put(('mark', package[0]))
         copy = package or x.id in self.unit_time
@@ -695,7 +712,8 @@ class Skeleton:
             if package and x.kind == 'use' and self.by_owner(x):
                 self.check(x)
             # the first character that comes, also after a macro without text (round 38, LOW)
-            glued = package and _joins(self.text[max(self.at[x.id] - 1, 0):self.at[x.id]], self.text[self.at[x.id]:][:1])
+            before = self.text[max(self.at[x.id] - 9, 0):self.at[x.id]]
+            glued = package and (_joins(before[-1:], self.text[self.at[x.id]:][:1]) or re.search(r'\d[eE][+-]$', before))
             if package and not glued:       # `__LINE__ and `__FILE__ in a macro, and the messages of $error, are the chip's
                 self.put(self.line_of(x))
             elif package and x.kind == 'use' and self.reader.closure(x.raw) & {'__LINE__', '__FILE__'}:
@@ -704,10 +722,23 @@ class Skeleton:
         if x.kind == 'use' and x.id in self.at and not self.effect(x) and not package:
             self.check(x)
         if package and x.id == package[2]:
-            self.line('')
+            self.line('\n/* verilator lint_restore */')
             self.put(('line',))
             for y in self.places.get(('after', package[0]), ()):
                 self.check(y)
+
+    def lint_off(self, x):
+        """The warnings that the chip's comments have switched off where a piece begins."""
+        off, saved = set(), []
+        for m in re.finditer(rf'{STRING}|/\*verilator\s+lint_(off|on|save|restore)\b([^*]*)\*/', self.text[:self.at[x.id]], re.S):
+            names = set(re.findall(r'\w+', m.group(2) or ''))
+            if m.group(1) == 'save':
+                saved.append(off)
+            elif m.group(1) == 'restore' and saved:
+                off = saved.pop()
+            elif m.group(1) in ('off', 'on'):
+                off = off | names if m.group(1) == 'off' else off - names
+        return sorted(off)
 
     def directive(self, x, package):
         owned = x.name == 'define' and x.arg in self.owned
@@ -872,7 +903,7 @@ class Skeleton:
             for kind, chip in (('bits', self.expected.get(k) if bits else None), ('value', value)):
                 if chip is not None:
                     mine, chip = scope + self.string_name(k, name, kind), f'{{"", {chip}}}'
-                    other = f'$bits({mine}) != $bits({chip}) || {mine} != {chip} || {other}'
+                    other = f'$bits({mine}) != $bits({chip}) || {mine} !== {chip} || {other}'
             r += [f'  if ({other}) begin : fnx_stop_{k}',
                   f'    FNX_GUSCIO_FERMO_macro_{name}_not_the_one_of_the_chip fnx_stop();', '  end']
         return r
@@ -989,7 +1020,7 @@ class Skeleton:
                 chip = text(self.files)
             except ErroreGuscio:
                 return 'no chip', label
-            if '`timescale' in _chip_text(chip):        # a time scale Verilator does not take (it can come from a -D)
+            if '`timescale' in re.sub(STRING, '', _chip_text(chip)):        # a time scale Verilator does not take (it can come from a -D)
                 return 'no chip', label
             same = _chip_text(chip) == base
             try:

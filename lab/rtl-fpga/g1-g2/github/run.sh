@@ -25,7 +25,7 @@ case $kind in
   scope) "$DEST/venv/bin/python" -I "$G/fuzz_scope.py" --genera "$G/genera.py" --work "$WORK/scope" --seeds "$arguments" -j "$J" || rc=$?
          grep -v '| same \|| stop \|| both \|| chip_no ' "$WORK/scope/summary.txt" | cut -c1-600 || true;;
   env)   "$DEST/venv/bin/python" -I "$G/fuzz_env.py" --genera "$G/genera.py" --work "$WORK/env" --seeds "$arguments" -j "$J" || rc=$?
-         grep ' WRONG\| GENERA_ERROR' "$WORK/env/summary.txt" | cut -c1-600 || true;;
+         grep ' WRONG\| GENERA_ERROR\| PROOF_STOP' "$WORK/env/summary.txt" | cut -c1-600 || true;;
   *) echo "unknown part: $1"; exit 2;;
 esac
 echo "part \"$1\": exit $rc, $(( $(date +%s) - t0 )) s"
