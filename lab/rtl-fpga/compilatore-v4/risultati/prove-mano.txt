@@ -8,13 +8,14 @@ P1, trees moved on bigger chips: {'as in phase 2, shorter': 3, 'same Vcycle: the
 P2, C++ library: {'library built once': 2}
 P2, files of an earlier run: {'nothing old is left': 4}
 P2, malformed document: {'malformed document: not written': 2}
-P2, memories that are hard to place: {'packed': 1212, 'no arrangement': 788, 'fullest place first': 1210, 'idle memories where there is most room': 1, 'stops after the written steps': 1, 'the limit counts the changed choices': 2, 'compiled after a second arrangement': 10, 'refused, and it says why': 2}
+P2, memories that are hard to place: {'packed': 1212, 'no arrangement': 788, 'fullest place first': 1210, 'idle memories where there is most room': 1, 'full to the last word': 1, 'stops after the written steps': 1, 'the limit counts the changed choices': 2, 'compiled after a second arrangement': 10, 'refused, and it says why': 2}
 P2, instructions of the memories kept level: {'level': 500, 'compiled and equal': 7}
-P2, what moves together with a memory: {'operations of no group': 60, 'the biggest memory first': 60, 'group': 101}
-P2, room for the memories, against every arrangement: {'room': 2272, 'under the ceiling': 3554, 'nothing under the ceiling': 2446, 'no room': 728}
+P2, what moves together with a memory: {'operations of no group': 60, 'group': 146}
+P2, room for the memories, against every arrangement: {'room': 2351, 'under the ceiling': 3646, 'nothing under the ceiling': 2354, 'no room': 649, 'the limit arrives': 1}
 P2, ceilings: {'cores': 3, 'FPGAs': 4}
+P2, groups of memories that have room in the FPGAs: {'found': 402, 'only those that must move': 1}
 P2, who gets the second try: {'once': 3, 'again': 3}
 P2, instructions already in the cores: {'level with the others': 1}
-P2, memories moved between FPGAs: {'split': 1243, 'no split': 257, 'stays if it can': 723, 'the limit counts the changed choices': 2, 'moved, compiled and equal': 5, 'compiled and equal': 1, 'no split: refused, and it says so': 1, 'given split: refused as it is': 1}
+P2, memories moved between FPGAs: {'split': 1243, 'no split': 257, 'stays if it can': 723, '1,000 changed choices': 1, 'the limit counts the changed choices': 10, 'moved, compiled and equal': 6, 'compiled and equal': 1, 'no split: refused, and it says so': 1, 'given split: refused as it is': 1}
 P2, ai limiti del core: {'rifiutati con il motivo di ogni seme': 6, 'al limite, compilati e uguali': 10, 'N qualunque su più righe': 3, 'constant output alone': 2, 'posti fissi giusti': 45, 'fixed places on every small torus': 1, 'posti sul toro meglio del caso': 2, 'fixed instruction moved: refused': 1, 'istruzioni senza legami in parti uguali': 3, 'urgent work without connections': 4, 'ultima porta chiusa': 9, 'ingresso x:a con una FPGA': 1, 'nome riservato rifiutato': 1, 'caselle al limite': 2, 'too many slots in one FPGA only': 2, 'programma proprio al limite': 2, 'memoria proprio al limite': 4, 'divisione sbagliata rifiutata': 2, 'parametri sbagliati rifiutati': 17}
 TUTTO BENE
