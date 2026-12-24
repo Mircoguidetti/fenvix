@@ -1,0 +1,2 @@
+//C clk=2
+module x_btb(input clk, input rst_n, input [31:0] pc, input [31:0] tg, input up, output [31:0] nx, output h); reg [31:0] t [0:511]; reg [20:0] g [0:511]; reg v [0:511]; reg [1:0] c [0:511]; wire [8:0] i = pc[10:2]; integer k; always @(posedge clk or negedge rst_n) if (!rst_n) for (k = 0; k < 512; k = k + 1) begin v[k] <= 0; c[k] <= 1; end else if (up) begin t[i] <= tg; g[i] <= pc[31:11]; v[i] <= 1; c[i] <= tg[0] ? (c[i] == 3 ? 3 : c[i] + 1) : (c[i] == 0 ? 0 : c[i] - 1); end assign h = v[i] & g[i] == pc[31:11] & c[i][1]; assign nx = h ? t[i] : pc + 4; endmodule

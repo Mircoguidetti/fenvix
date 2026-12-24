@@ -1,0 +1,305 @@
+1 | stop: memo_1.m0: bits at a position that changes, written by more than one process | -: 
+2 | stop: memo_2.m2: bits at a position that changes, written by more than one process | -: 
+3 | same: 0 differenze (9 registers, 0 memories, 141 operations, 54% of the bits moved) | two answers: {'plain': 1161, 'O0': 1161, 'O3': 1161, 'pub': 0, 'x0': 1161, 'nolp': 1161} first: tick 1 o0 ours ['0x0'] verilator ['0x31162427'] | 9 regs 0 mems, 47% moved
+4 | stop: memo_4.m0: bits at a position that changes, written by more than one process | -: 
+5 | same: [clk=2@0,clk2=6@1] 0 differenze (20 registers, 0 memories, 439 operations, 79% of the bits moved) | same: 20 regs 0 mems, 56% moved
+6 | same: 0 differenze (18 registers, 0 memories, 277 operations, 37% of the bits moved) | same: 18 regs 0 mems, 22% moved
+7 | same: 0 differenze (14 registers, 0 memories, 148 operations, 87% of the bits moved) | same: 14 regs 0 mems, 41% moved
+8 | same: [clk=2@0,clk2=6@1] 0 differenze (37 registers, 0 memories, 671 operations, 86% of the bits moved) | same: 37 regs 0 mems, 13% moved
+9 | same: 0 differenze (35 registers, 1 memories, 339 operations; 1 values that depend on the order that Verilator gives to the processes, 92% of the bits moved) | same: 35 regs 1 mems, 19% moved
+10 | same: 0 differenze (37 registers, 0 memories, 540 operations, 98% of the bits moved) | same: 37 regs 0 mems, 23% moved
+11 | same: 0 differenze (8 registers, 1 memories, 158 operations, 45% of the bits moved) | same: 8 regs 1 mems, 31% moved
+12 | same: 0 differenze (52 registers, 1 memories, 455 operations, 85% of the bits moved) | same: 52 regs 1 mems, 10% moved
+13 | same: 0 differenze (11 registers, 1 memories, 434 operations; 1 values that depend on the order that Verilator gives to the processes, 83% of the bits moved) | same: 11 regs 1 mems, 22% moved
+14 | same: 0 differenze (3 registers, 1 memories, 158 operations, 28% of the bits moved) | same: 3 regs 1 mems, 25% moved
+15 | same: 0 differenze (14 registers, 1 memories, 599 operations; 1 values that depend on the order that Verilator gives to the processes, 91% of the bits moved) | same: 14 regs 1 mems, 46% moved
+16 | stop: memo_16.m1: bits at a position that changes, written by more than one process | -: 
+17 | same: [clk=2@0,clk2=6@1] 0 differenze (16 registers, 1 memories, 167 operations, 94% of the bits moved) | same: 16 regs 1 mems, 37% moved
+18 | stop: memo_18.m0: bits at a position that changes, written by more than one process | -: 
+19 | same: 0 differenze (1 registers, 2 memories, 52 operations, 20% of the bits moved) | same: 1 regs 2 mems, 11% moved
+20 | same: 0 differenze (34 registers, 0 memories, 358 operations, 95% of the bits moved) | same: 34 regs 0 mems, 34% moved
+21 | same: 0 differenze (53 registers, 0 memories, 1047 operations, 89% of the bits moved) | two answers: {'plain': 7, 'O0': 7, 'O3': 7, 'pub': 0, 'x0': 7, 'nolp': 7} first: tick 2 ox ours ['0x2'] verilator ['0x8002'] | 53 regs 0 mems, 25% moved
+22 | stop: memo_22.m0: bits at a position that changes, written by more than one process | -: 
+23 | same: [clk=2@0,clk2=6@1] 0 differenze (18 registers, 0 memories, 504 operations, 69% of the bits moved) | same: 18 regs 0 mems, 20% moved
+24 | same: 0 differenze (18 registers, 0 memories, 207 operations, 51% of the bits moved) | same: 18 regs 0 mems, 11% moved
+25 | same: 0 differenze (41 registers, 0 memories, 448 operations, 86% of the bits moved) | two answers: {'plain': 638, 'O0': 638, 'O3': 638, 'pub': 0, 'x0': 638, 'nolp': 638} first: tick 3 ox ours ['0x1'] verilator ['0x90001'] | 41 regs 0 mems, 23% moved
+26 | same: 0 differenze (19 registers, 0 memories, 200 operations, 48% of the bits moved) | two answers: {'plain': 190, 'O0': 190, 'O3': 190, 'pub': 0, 'x0': 190, 'nolp': 190} first: tick 22 o0 ours ['0x0'] verilator ['0xab979bf7'] | 19 regs 0 mems, 36% moved
+27 | stop: memo_27.m0: bits at a position that changes, written by more than one process | -: 
+28 | same: 0 differenze (65 registers, 0 memories, 1159 operations, 94% of the bits moved) | two answers: {'plain': 41, 'O0': 41, 'O3': 41, 'pub': 0, 'x0': 41, 'nolp': 41} first: tick 31 o3 ours ['0x2'] verilator ['0x30113'] | 65 regs 0 mems, 35% moved
+29 | same: 0 differenze (7 registers, 1 memories, 108 operations, 79% of the bits moved) | same: 7 regs 1 mems, 6% moved
+30 | same: 0 differenze (14 registers, 1 memories, 273 operations, 71% of the bits moved) | same: 14 regs 1 mems, 44% moved
+31 | same: [clk=2@0,clk2=6@1] 0 differenze (12 registers, 2 memories, 155 operations; 1 values that depend on the order that Verilator gives to the processes, 34% of the bits moved) | same: 12 regs 2 mems, 9% moved
+32 | same: 0 differenze (1 registers, 1 memories, 213 operations, 37% of the bits moved) | same: 1 regs 1 mems, 2% moved
+33 | stop: memo_33.m0: bits at a position that changes, written by more than one process | -: 
+34 | same: [clk=2@0,clk2=6@1] 0 differenze (7 registers, 1 memories, 254 operations; 1 values that depend on the order that Verilator gives to the processes, 49% of the bits moved) | same: 7 regs 1 mems, 1% moved
+35 | same: 0 differenze (15 registers, 1 memories, 169 operations, 88% of the bits moved) | same: 15 regs 1 mems, 31% moved
+36 | same: 0 differenze (12 registers, 1 memories, 418 operations, 77% of the bits moved) | same: 12 regs 1 mems, 7% moved
+37 | same: 0 differenze (9 registers, 0 memories, 77 operations, 41% of the bits moved) | same: 9 regs 0 mems, 14% moved
+38 | same: 0 differenze (4 registers, 0 memories, 53 operations, 35% of the bits moved) | same: 4 regs 0 mems, 14% moved
+39 | same: 0 differenze (1 registers, 1 memories, 106 operations, 25% of the bits moved) | same: 1 regs 1 mems, 11% moved
+40 | same: 0 differenze (11 registers, 0 memories, 182 operations, 87% of the bits moved) | two answers: {'plain': 414, 'O0': 414, 'O3': 414, 'pub': 0, 'x0': 414, 'nolp': 414} first: tick 1 o0 ours ['0x10001'] verilator ['0x1'] | 11 regs 0 mems, 18% moved
+41 | same: 0 differenze (19 registers, 0 memories, 226 operations, 56% of the bits moved) | same: 19 regs 0 mems, 9% moved
+42 | same: 0 differenze (12 registers, 1 memories, 431 operations, 62% of the bits moved) | two answers: {'plain': 280, 'O0': 280, 'O3': 280, 'pub': 0, 'x0': 280, 'nolp': 280} first: tick 4 ox ours ['0x183'] verilator ['0x393'] | 12 regs 1 mems, 18% moved
+43 | stop: memo_43.m0: bits at a position that changes, written by more than one process | -: 
+44 | same: 0 differenze (17 registers, 0 memories, 231 operations; 1 values that depend on the order that Verilator gives to the processes, 73% of the bits moved) | same: 17 regs 0 mems, 34% moved
+45 | same: 0 differenze (35 registers, 1 memories, 348 operations, 84% of the bits moved) | same: 35 regs 1 mems, 5% moved
+46 | same: 0 differenze (9 registers, 0 memories, 97 operations, 63% of the bits moved) | two answers: {'plain': 164, 'O0': 164, 'O3': 164, 'pub': 0, 'x0': 164, 'nolp': 164} first: tick 8 o1 ours ['0x0'] verilator ['0x2'] | 9 regs 0 mems, 16% moved
+47 | same: 0 differenze (1 registers, 2 memories, 132 operations, 61% of the bits moved) | same: 1 regs 2 mems, 47% moved
+48 | same: [clk=2@0,clk2=6@1] 0 differenze (43 registers, 0 memories, 521 operations, 92% of the bits moved) | same: 43 regs 0 mems, 22% moved
+49 | stop: memo_49.m0: bits at a position that changes, written by more than one process | -: 
+50 | same: 0 differenze (48 registers, 1 memories, 309 operations; 1 values that depend on the order that Verilator gives to the processes, 93% of the bits moved) | same: 48 regs 1 mems, 39% moved
+51 | stop: memo_51.m0: bits at a position that changes, written by more than one process | -: 
+52 | same: 0 differenze (9 registers, 2 memories, 187 operations, 56% of the bits moved) | same: 9 regs 2 mems, 45% moved
+53 | same: 0 differenze (11 registers, 1 memories, 207 operations; 1 values that depend on the order that Verilator gives to the processes, 30% of the bits moved) | same: 11 regs 1 mems, 6% moved
+54 | stop: memo_54.m0: bits at a position that changes, written by more than one process | -: 
+55 | same: 0 differenze (2 registers, 0 memories, 62 operations, 19% of the bits moved) | same: 2 regs 0 mems, 15% moved
+56 | same: 0 differenze (23 registers, 1 memories, 444 operations, 83% of the bits moved) | two answers: {'plain': 42, 'O0': 42, 'O3': 42, 'pub': 0, 'x0': 42, 'nolp': 42} first: tick 2 o2 ours ['0x710000'] verilator ['0x0'] | 23 regs 1 mems, 46% moved
+57 | same: 0 differenze (4 registers, 1 memories, 115 operations; 1 values that depend on the order that Verilator gives to the processes, 59% of the bits moved) | same: 4 regs 1 mems, 49% moved
+58 | stop: memo_58.m0: bits at a position that changes, written by more than one process | -: 
+59 | stop: memo_59.m1: bits at a position that changes, written by more than one process | -: 
+60 | stop: memo_60.m0: bits at a position that changes, written by more than one process | -: 
+61 | same: 0 differenze (2 registers, 0 memories, 18 operations, 19% of the bits moved) | same: 2 regs 0 mems, 4% moved
+62 | same: 0 differenze (36 registers, 0 memories, 594 operations, 83% of the bits moved) | two answers: {'plain': 17, 'O0': 17, 'O3': 17, 'pub': 0, 'x0': 17, 'nolp': 17} first: tick 47 o2 ours ['0x6c37fc815b'] verilator ['0x6c01bfbf01'] | 36 regs 0 mems, 21% moved
+63 | same: [clk=2@0,clk2=6@1] 0 differenze (20 registers, 0 memories, 410 operations, 74% of the bits moved) | same: 20 regs 0 mems, 35% moved
+64 | same: 0 differenze (18 registers, 0 memories, 206 operations, 84% of the bits moved) | same: 18 regs 0 mems, 48% moved
+65 | same: 0 differenze (6 registers, 0 memories, 73 operations, 23% of the bits moved) | same: 6 regs 0 mems, 14% moved
+66 | same: 0 differenze (21 registers, 1 memories, 326 operations, 36% of the bits moved) | same: 21 regs 1 mems, 14% moved
+67 | same: 0 differenze (16 registers, 2 memories, 311 operations; 1 values that depend on the order that Verilator gives to the processes, 82% of the bits moved) | two answers: {'plain': 1471, 'O0': 1474, 'O3': 1471, 'pub': 0, 'x0': 1471, 'nolp': 1471} first: tick 33 rr ours ['0xbd389d5d'] verilator ['0xbd38acf6'] | 16 regs 2 mems, 64% moved
+68 | same: 0 differenze (6 registers, 0 memories, 112 operations, 72% of the bits moved) | same: 6 regs 0 mems, 61% moved
+69 | same: 0 differenze (19 registers, 1 memories, 170 operations, 22% of the bits moved) | same: 19 regs 1 mems, 10% moved
+70 | same: 0 differenze (9 registers, 1 memories, 90 operations, 95% of the bits moved) | same: 9 regs 1 mems, 19% moved
+71 | same: [clk=2@0,clk2=6@1] 0 differenze (16 registers, 1 memories, 226 operations; 1 values that depend on the order that Verilator gives to the processes, 44% of the bits moved) | same: 16 regs 1 mems, 23% moved
+72 | same: 0 differenze (4 registers, 0 memories, 125 operations, 61% of the bits moved) | same: 4 regs 0 mems, 19% moved
+73 | same: 0 differenze (1 registers, 1 memories, 96 operations, 37% of the bits moved) | same: 1 regs 1 mems, 32% moved
+74 | same: 0 differenze (4 registers, 1 memories, 95 operations, 52% of the bits moved) | same: 4 regs 1 mems, 51% moved
+75 | same: 0 differenze (1 registers, 1 memories, 68 operations, 54% of the bits moved) | same: 1 regs 1 mems, 0% moved
+76 | same: 0 differenze (3 registers, 2 memories, 269 operations; 1 values that depend on the order that Verilator gives to the processes, 47% of the bits moved) | same: 3 regs 2 mems, 37% moved
+77 | same: 0 differenze (4 registers, 1 memories, 139 operations, 24% of the bits moved) | same: 4 regs 1 mems, 2% moved
+78 | same: 0 differenze (5 registers, 1 memories, 69 operations, 45% of the bits moved) | same: 5 regs 1 mems, 33% moved
+79 | stop: memo_79.m0: bits at a position that changes, written by more than one process | -: 
+80 | same: 0 differenze (41 registers, 1 memories, 362 operations, 92% of the bits moved) | same: 41 regs 1 mems, 52% moved
+81 | stop: memo_81.m0: bits at a position that changes, written by more than one process | -: 
+82 | same: 0 differenze (19 registers, 0 memories, 291 operations, 87% of the bits moved) | same: 19 regs 0 mems, 34% moved
+83 | same: 0 differenze (6 registers, 0 memories, 155 operations, 66% of the bits moved) | same: 6 regs 0 mems, 27% moved
+84 | same: [clk=2@0,clk2=6@1] 0 differenze (40 registers, 1 memories, 176 operations, 80% of the bits moved) | same: 40 regs 1 mems, 6% moved
+85 | same: 0 differenze (26 registers, 0 memories, 249 operations, 98% of the bits moved) | same: 26 regs 0 mems, 38% moved
+86 | same: 0 differenze (1 registers, 1 memories, 46 operations, 53% of the bits moved) | same: 1 regs 1 mems, 37% moved
+87 | same: 0 differenze (9 registers, 0 memories, 146 operations, 58% of the bits moved) | same: 9 regs 0 mems, 24% moved
+88 | same: 0 differenze (79 registers, 0 memories, 2469 operations, 93% of the bits moved) | same: 79 regs 0 mems, 10% moved
+89 | same: 0 differenze (1 registers, 1 memories, 144 operations, 72% of the bits moved) | same: 1 regs 1 mems, 42% moved
+90 | same: 0 differenze (24 registers, 0 memories, 332 operations, 91% of the bits moved) | same: 24 regs 0 mems, 31% moved
+91 | same: 0 differenze (34 registers, 0 memories, 299 operations, 93% of the bits moved) | same: 34 regs 0 mems, 26% moved
+92 | same: 0 differenze (18 registers, 1 memories, 84 operations, 66% of the bits moved) | same: 18 regs 1 mems, 23% moved
+93 | same: 0 differenze (33 registers, 0 memories, 342 operations, 87% of the bits moved) | two answers: {'plain': 25, 'O0': 25, 'O3': 25, 'pub': 0, 'x0': 25, 'nolp': 25} first: tick 86 o1 ours ['0x0'] verilator ['0xd8'] | 33 regs 0 mems, 24% moved
+94 | same: 0 differenze (29 registers, 0 memories, 357 operations, 55% of the bits moved) | same: 29 regs 0 mems, 12% moved
+95 | same: 0 differenze (9 registers, 0 memories, 229 operations, 65% of the bits moved) | same: 9 regs 0 mems, 27% moved
+96 | same: 0 differenze (43 registers, 1 memories, 478 operations; 2 values that depend on the order that Verilator gives to the processes, 85% of the bits moved) | same: 43 regs 1 mems, 17% moved
+97 | same: 0 differenze (11 registers, 0 memories, 185 operations, 90% of the bits moved) | same: 11 regs 0 mems, 27% moved
+98 | stop: memo_98.m0: bits at a position that changes, written by more than one process | -: 
+99 | same: 0 differenze (1 registers, 1 memories, 63 operations, 11% of the bits moved) | same: 1 regs 1 mems, 9% moved
+100 | same: 0 differenze (18 registers, 1 memories, 122 operations, 76% of the bits moved) | same: 18 regs 1 mems, 43% moved
+101 | same: [clk=2@0,clk2=6@1] 0 differenze (12 registers, 0 memories, 107 operations, 67% of the bits moved) | same: 12 regs 0 mems, 15% moved
+102 | same: 0 differenze (16 registers, 1 memories, 263 operations, 52% of the bits moved) | same: 16 regs 1 mems, 21% moved
+103 | same: [clk=2@0,clk2=6@1] 0 differenze (55 registers, 0 memories, 1349 operations, 88% of the bits moved) | same: 55 regs 0 mems, 14% moved
+104 | same: 0 differenze (9 registers, 1 memories, 145 operations, 60% of the bits moved) | same: 9 regs 1 mems, 17% moved
+105 | same: 0 differenze (1 registers, 1 memories, 67 operations, 36% of the bits moved) | same: 1 regs 1 mems, 26% moved
+106 | same: 0 differenze (9 registers, 0 memories, 132 operations, 96% of the bits moved) | same: 9 regs 0 mems, 60% moved
+107 | same: 0 differenze (15 registers, 0 memories, 240 operations, 97% of the bits moved) | same: 15 regs 0 mems, 7% moved
+108 | same: 0 differenze (23 registers, 0 memories, 381 operations, 75% of the bits moved) | same: 23 regs 0 mems, 8% moved
+109 | same: 0 differenze (9 registers, 1 memories, 148 operations, 64% of the bits moved) | two answers: {'plain': 86, 'O0': 86, 'O3': 86, 'pub': 0, 'x0': 86, 'nolp': 86} first: tick 9 ox ours ['0x1f22cfa49'] verilator ['0x1002e4ba9c1'] | 9 regs 1 mems, 38% moved
+110 | same: 0 differenze (28 registers, 0 memories, 312 operations; 1 values that depend on the order that Verilator gives to the processes, 74% of the bits moved) | two answers: {'plain': 92, 'O0': 92, 'O3': 92, 'pub': 0, 'x0': 92, 'nolp': 92} first: tick 130 o3 ours ['0x1'] verilator ['0x0'] | 28 regs 0 mems, 32% moved
+111 | same: 0 differenze (17 registers, 0 memories, 247 operations, 77% of the bits moved) | same: 17 regs 0 mems, 48% moved
+112 | same: 0 differenze (11 registers, 0 memories, 184 operations, 50% of the bits moved) | same: 11 regs 0 mems, 26% moved
+113 | same: 0 differenze (1 registers, 2 memories, 100 operations, 47% of the bits moved) | same: 1 regs 2 mems, 22% moved
+114 | same: 0 differenze (12 registers, 0 memories, 124 operations, 81% of the bits moved) | same: 12 regs 0 mems, 29% moved
+115 | same: 0 differenze (2 registers, 1 memories, 82 operations, 35% of the bits moved) | same: 2 regs 1 mems, 22% moved
+116 | same: 0 differenze (3 registers, 1 memories, 145 operations, 12% of the bits moved) | same: 3 regs 1 mems, 8% moved
+117 | same: 0 differenze (1 registers, 0 memories, 21 operations, 14% of the bits moved) | same: 1 regs 0 mems, 7% moved
+118 | same: 0 differenze (21 registers, 0 memories, 232 operations, 74% of the bits moved) | same: 21 regs 0 mems, 23% moved
+119 | same: 0 differenze (10 registers, 0 memories, 273 operations, 72% of the bits moved) | two answers: {'plain': 89, 'O0': 89, 'O3': 89, 'pub': 0, 'x0': 89, 'nolp': 89} first: tick 85 o1 ours ['0x4646af'] verilator ['0x142af'] | 10 regs 0 mems, 48% moved
+120 | same: 0 differenze (8 registers, 2 memories, 80 operations; 1 values that depend on the order that Verilator gives to the processes, 57% of the bits moved) | same: 8 regs 2 mems, 35% moved
+121 | same: 0 differenze (7 registers, 0 memories, 132 operations; 1 values that depend on the order that Verilator gives to the processes, 31% of the bits moved) | same: 7 regs 0 mems, 16% moved
+122 | stop: memo_122.m2: bits at a position that changes, written by more than one process | -: 
+123 | same: 0 differenze (19 registers, 0 memories, 2693 operations, 96% of the bits moved) | same: 19 regs 0 mems, 18% moved
+124 | same: 0 differenze (8 registers, 0 memories, 161 operations, 66% of the bits moved) | two answers: {'plain': 1311, 'O0': 1311, 'O3': 1311, 'pub': 0, 'x0': 1311, 'nolp': 1311} first: tick 2 o0 ours ['0x19ef44ba'] verilator ['0x19efb4ba'] | 8 regs 0 mems, 49% moved
+125 | same: 0 differenze (1 registers, 1 memories, 23 operations, 21% of the bits moved) | same: 1 regs 1 mems, 19% moved
+126 | same: 0 differenze (23 registers, 0 memories, 211 operations, 69% of the bits moved) | same: 23 regs 0 mems, 15% moved
+127 | stop: memo_127.m0: bits at a position that changes, written by more than one process | -: 
+128 | same: 0 differenze (14 registers, 0 memories, 135 operations, 37% of the bits moved) | same: 14 regs 0 mems, 4% moved
+129 | same: 0 differenze (1 registers, 0 memories, 33 operations, 5% of the bits moved) | same: 1 regs 0 mems, 4% moved
+130 | same: 0 differenze (13 registers, 0 memories, 105 operations, 32% of the bits moved) | same: 13 regs 0 mems, 10% moved
+131 | same: 0 differenze (40 registers, 1 memories, 896 operations, 86% of the bits moved) | same: 40 regs 1 mems, 21% moved
+132 | same: 0 differenze (18 registers, 0 memories, 268 operations, 76% of the bits moved) | same: 18 regs 0 mems, 30% moved
+133 | same: 0 differenze (1 registers, 1 memories, 21 operations, 32% of the bits moved) | same: 1 regs 1 mems, 30% moved
+134 | same: 0 differenze (23 registers, 1 memories, 215 operations, 83% of the bits moved) | same: 23 regs 1 mems, 22% moved
+135 | same: 0 differenze (7 registers, 0 memories, 82 operations, 20% of the bits moved) | same: 7 regs 0 mems, 13% moved
+136 | stop: memo_136.m0: bits at a position that changes, written by more than one process | -: 
+137 | same: 0 differenze (16 registers, 0 memories, 422 operations; 1 values that depend on the order that Verilator gives to the processes, 65% of the bits moved) | same: 16 regs 0 mems, 45% moved
+138 | stop: memo_138.m0: bits at a position that changes, written by more than one process | -: 
+139 | same: 0 differenze (16 registers, 0 memories, 213 operations, 72% of the bits moved) | same: 16 regs 0 mems, 22% moved
+140 | same: 0 differenze (9 registers, 0 memories, 263 operations, 89% of the bits moved) | same: 9 regs 0 mems, 33% moved
+141 | same: 0 differenze (11 registers, 1 memories, 192 operations; 1 values that depend on the order that Verilator gives to the processes, 66% of the bits moved) | same: 11 regs 1 mems, 27% moved
+142 | stop: memo_142.m1: bits at a position that changes, written by more than one process | -: 
+143 | same: [clk=2@0,clk2=6@1] 0 differenze (2 registers, 1 memories, 148 operations, 12% of the bits moved) | same: 2 regs 1 mems, 5% moved
+144 | same: 0 differenze (38 registers, 1 memories, 389 operations, 85% of the bits moved) | two answers: {'plain': 69, 'O0': 69, 'O3': 69, 'pub': 0, 'x0': 69, 'nolp': 69} first: tick 106 o1 ours ['0x2'] verilator ['0x1'] | 38 regs 1 mems, 26% moved
+145 | same: 0 differenze (2 registers, 1 memories, 83 operations, 35% of the bits moved) | same: 2 regs 1 mems, 30% moved
+146 | stop: memo_146.m1: bits at a position that changes, written by more than one process | -: 
+147 | same: 0 differenze (4 registers, 0 memories, 144 operations, 42% of the bits moved) | same: 4 regs 0 mems, 9% moved
+148 | same: 0 differenze (28 registers, 0 memories, 338 operations, 74% of the bits moved) | same: 28 regs 0 mems, 40% moved
+149 | same: 0 differenze (12 registers, 1 memories, 131 operations, 74% of the bits moved) | same: 12 regs 1 mems, 31% moved
+150 | stop: memo_150.m2: bits at a position that changes, written by more than one process | -: 
+151 | same: 0 differenze (20 registers, 0 memories, 577 operations, 55% of the bits moved) | same: 20 regs 0 mems, 24% moved
+152 | same: [clk=2@0,clk2=6@1] 0 differenze (8 registers, 0 memories, 119 operations, 42% of the bits moved) | same: 8 regs 0 mems, 26% moved
+153 | same: 0 differenze (2 registers, 2 memories, 64 operations, 67% of the bits moved) | same: 2 regs 2 mems, 29% moved
+154 | stop: memo_154.m1: bits at a position that changes, written by more than one process | -: 
+155 | same: 0 differenze (36 registers, 1 memories, 953 operations, 82% of the bits moved) | same: 36 regs 1 mems, 24% moved
+156 | same: 0 differenze (1 registers, 0 memories, 76 operations, 14% of the bits moved) | same: 1 regs 0 mems, 12% moved
+157 | same: 0 differenze (1 registers, 1 memories, 101 operations, 84% of the bits moved) | same: 1 regs 1 mems, 9% moved
+158 | same: 0 differenze (2 registers, 2 memories, 87 operations; 2 values that depend on the order that Verilator gives to the processes, 42% of the bits moved) | same: 2 regs 2 mems, 15% moved
+159 | same: 0 differenze (40 registers, 0 memories, 269 operations, 72% of the bits moved) | same: 40 regs 0 mems, 34% moved
+160 | same: 0 differenze (7 registers, 0 memories, 100 operations, 52% of the bits moved) | same: 7 regs 0 mems, 18% moved
+161 | same: 0 differenze (35 registers, 0 memories, 263 operations, 73% of the bits moved) | same: 35 regs 0 mems, 5% moved
+162 | same: 0 differenze (1 registers, 1 memories, 122 operations, 34% of the bits moved) | same: 1 regs 1 mems, 26% moved
+163 | same: 0 differenze (19 registers, 0 memories, 418 operations, 98% of the bits moved) | same: 19 regs 0 mems, 63% moved
+164 | same: 0 differenze (1 registers, 1 memories, 47 operations, 45% of the bits moved) | same: 1 regs 1 mems, 21% moved
+165 | same: 0 differenze (86 registers, 0 memories, 763 operations, 75% of the bits moved) | same: 86 regs 0 mems, 6% moved
+166 | stop: memo_166.m1: bits at a position that changes, written by more than one process | -: 
+167 | same: 0 differenze (21 registers, 0 memories, 246 operations, 48% of the bits moved) | same: 21 regs 0 mems, 11% moved
+168 | same: 0 differenze (1 registers, 1 memories, 136 operations, 54% of the bits moved) | same: 1 regs 1 mems, 53% moved
+169 | same: 0 differenze (3 registers, 0 memories, 35 operations, 73% of the bits moved) | same: 3 regs 0 mems, 34% moved
+170 | same: 0 differenze (25 registers, 1 memories, 458 operations, 89% of the bits moved) | same: 25 regs 1 mems, 71% moved
+171 | same: 0 differenze (10 registers, 1 memories, 112 operations; 1 values that depend on the order that Verilator gives to the processes, 71% of the bits moved) | same: 10 regs 1 mems, 1% moved
+172 | same: 0 differenze (6 registers, 0 memories, 83 operations, 60% of the bits moved) | same: 6 regs 0 mems, 20% moved
+173 | same: 0 differenze (5 registers, 0 memories, 45 operations, 18% of the bits moved) | same: 5 regs 0 mems, 7% moved
+174 | same: 0 differenze (10 registers, 0 memories, 284 operations, 68% of the bits moved) | same: 10 regs 0 mems, 50% moved
+175 | stop: memo_175.m2: bits at a position that changes, written by more than one process | -: 
+176 | same: 0 differenze (2 registers, 2 memories, 153 operations, 35% of the bits moved) | same: 2 regs 2 mems, 20% moved
+177 | same: 0 differenze (15 registers, 0 memories, 122 operations, 65% of the bits moved) | same: 15 regs 0 mems, 16% moved
+178 | same: 0 differenze (6 registers, 1 memories, 99 operations, 38% of the bits moved) | two answers: {'plain': 271, 'O0': 271, 'O3': 271, 'pub': 0, 'x0': 271, 'nolp': 271} first: tick 29 o1 ours ['0x0'] verilator ['0x4d18b84e'] | 6 regs 1 mems, 23% moved
+179 | same: 0 differenze (8 registers, 2 memories, 142 operations, 77% of the bits moved) | same: 8 regs 2 mems, 24% moved
+180 | same: 0 differenze (19 registers, 1 memories, 263 operations; 1 values that depend on the order that Verilator gives to the processes, 72% of the bits moved) | same: 19 regs 1 mems, 37% moved
+181 | same: 0 differenze (4 registers, 0 memories, 62 operations, 43% of the bits moved) | same: 4 regs 0 mems, 23% moved
+182 | same: 0 differenze (11 registers, 0 memories, 121 operations, 40% of the bits moved) | same: 11 regs 0 mems, 16% moved
+183 | same: 0 differenze (2 registers, 1 memories, 88 operations, 43% of the bits moved) | same: 2 regs 1 mems, 42% moved
+184 | same: 0 differenze (5 registers, 0 memories, 95 operations, 37% of the bits moved) | same: 5 regs 0 mems, 13% moved
+185 | same: 0 differenze (4 registers, 0 memories, 86 operations, 53% of the bits moved) | same: 4 regs 0 mems, 43% moved
+186 | same: 0 differenze (10 registers, 1 memories, 250 operations, 56% of the bits moved) | same: 10 regs 1 mems, 10% moved
+187 | same: 0 differenze (10 registers, 0 memories, 141 operations, 66% of the bits moved) | same: 10 regs 0 mems, 41% moved
+188 | same: 0 differenze (37 registers, 1 memories, 1027 operations, 91% of the bits moved) | two answers: {'plain': 17, 'O0': 17, 'O3': 17, 'pub': 0, 'x0': 17, 'nolp': 17} first: tick 12 o3 ours ['0x40004'] verilator ['0x0'] | 37 regs 1 mems, 24% moved
+189 | same: 0 differenze (17 registers, 0 memories, 368 operations; 1 values that depend on the order that Verilator gives to the processes, 91% of the bits moved) | same: 17 regs 0 mems, 24% moved
+190 | same: 0 differenze (1 registers, 1 memories, 45 operations, 18% of the bits moved) | same: 1 regs 1 mems, 17% moved
+191 | stop: memo_191.m0: bits at a position that changes, written by more than one process | -: 
+192 | same: 0 differenze (7 registers, 0 memories, 42 operations, 68% of the bits moved) | same: 7 regs 0 mems, 50% moved
+193 | same: 0 differenze (22 registers, 1 memories, 525 operations; 1 values that depend on the order that Verilator gives to the processes, 89% of the bits moved) | same: 22 regs 1 mems, 39% moved
+194 | same: 0 differenze (9 registers, 0 memories, 168 operations, 12% of the bits moved) | same: 9 regs 0 mems, 3% moved
+195 | same: 0 differenze (1 registers, 1 memories, 26 operations, 11% of the bits moved) | same: 1 regs 1 mems, 2% moved
+196 | same: 0 differenze (1 registers, 2 memories, 170 operations, 37% of the bits moved) | same: 1 regs 2 mems, 24% moved
+197 | same: 0 differenze (5 registers, 0 memories, 147 operations, 91% of the bits moved) | same: 5 regs 0 mems, 25% moved
+198 | same: [clk=2@0,clk2=6@1] 0 differenze (7 registers, 2 memories, 99 operations; 1 values that depend on the order that Verilator gives to the processes, 33% of the bits moved) | same: 7 regs 2 mems, 4% moved
+199 | same: 0 differenze (1 registers, 2 memories, 54 operations, 42% of the bits moved) | same: 1 regs 2 mems, 42% moved
+200 | same: 0 differenze (28 registers, 0 memories, 313 operations, 89% of the bits moved) | two answers: {'plain': 437, 'O0': 437, 'O3': 437, 'pub': 0, 'x0': 437, 'nolp': 437} first: tick 1 ox ours ['0x4f9bc0'] verilator ['0xe51bc0'] | 28 regs 0 mems, 39% moved
+201 | same: 0 differenze (32 registers, 0 memories, 349 operations, 83% of the bits moved) | same: 32 regs 0 mems, 38% moved
+202 | same: 0 differenze (19 registers, 1 memories, 158 operations, 60% of the bits moved) | same: 19 regs 1 mems, 20% moved
+203 | same: 0 differenze (1 registers, 2 memories, 115 operations, 78% of the bits moved) | same: 1 regs 2 mems, 29% moved
+204 | same: 0 differenze (2 registers, 1 memories, 38 operations, 18% of the bits moved) | same: 2 regs 1 mems, 10% moved
+205 | same: 0 differenze (10 registers, 0 memories, 62 operations, 86% of the bits moved) | same: 10 regs 0 mems, 31% moved
+206 | same: 0 differenze (19 registers, 0 memories, 109 operations, 49% of the bits moved) | same: 19 regs 0 mems, 11% moved
+207 | same: 0 differenze (66 registers, 0 memories, 976 operations, 95% of the bits moved) | same: 66 regs 0 mems, 43% moved
+208 | same: 0 differenze (36 registers, 2 memories, 539 operations, 94% of the bits moved) | same: 36 regs 2 mems, 6% moved
+209 | same: [clk=2@0,clk2=6@1] 0 differenze (20 registers, 1 memories, 370 operations; 1 values that depend on the order that Verilator gives to the processes, 53% of the bits moved) | same: 20 regs 1 mems, 27% moved
+210 | same: 0 differenze (6 registers, 1 memories, 43 operations, 17% of the bits moved) | same: 6 regs 1 mems, 7% moved
+211 | same: 0 differenze (28 registers, 0 memories, 737 operations; 1 values that depend on the order that Verilator gives to the processes, 97% of the bits moved) | same: 28 regs 0 mems, 60% moved
+212 | stop: memo_212.m1: bits at a position that changes, written by more than one process | -: 
+213 | same: [clk=2@0,clk2=6@1] 0 differenze (14 registers, 0 memories, 229 operations, 55% of the bits moved) | same: 14 regs 0 mems, 14% moved
+214 | same: 0 differenze (17 registers, 1 memories, 310 operations; 1 values that depend on the order that Verilator gives to the processes, 94% of the bits moved) | same: 17 regs 1 mems, 9% moved
+215 | same: 0 differenze (2 registers, 1 memories, 58 operations, 45% of the bits moved) | same: 2 regs 1 mems, 35% moved
+216 | same: 0 differenze (15 registers, 0 memories, 151 operations, 47% of the bits moved) | same: 15 regs 0 mems, 22% moved
+217 | same: 0 differenze (57 registers, 0 memories, 562 operations, 80% of the bits moved) | same: 57 regs 0 mems, 3% moved
+218 | same: 0 differenze (1 registers, 1 memories, 252 operations, 85% of the bits moved) | same: 1 regs 1 mems, 62% moved
+219 | same: 0 differenze (8 registers, 0 memories, 146 operations, 43% of the bits moved) | same: 8 regs 0 mems, 26% moved
+220 | same: 0 differenze (35 registers, 0 memories, 415 operations, 86% of the bits moved) | same: 35 regs 0 mems, 9% moved
+221 | same: 0 differenze (11 registers, 0 memories, 172 operations, 73% of the bits moved) | same: 11 regs 0 mems, 49% moved
+222 | same: 0 differenze (37 registers, 0 memories, 657 operations, 74% of the bits moved) | same: 37 regs 0 mems, 41% moved
+223 | stop: memo_223.m0: bits at a position that changes, written by more than one process | -: 
+224 | stop: memo_224.m0: bits at a position that changes, written by more than one process | -: 
+225 | stop: memo_225.m0: bits at a position that changes, written by more than one process | -: 
+226 | same: 0 differenze (1 registers, 1 memories, 95 operations, 19% of the bits moved) | same: 1 regs 1 mems, 12% moved
+227 | same: 0 differenze (1 registers, 1 memories, 87 operations, 29% of the bits moved) | same: 1 regs 1 mems, 28% moved
+228 | same: 0 differenze (3 registers, 1 memories, 105 operations, 42% of the bits moved) | same: 3 regs 1 mems, 24% moved
+229 | same: 0 differenze (22 registers, 0 memories, 355 operations, 87% of the bits moved) | two answers: {'plain': 543, 'O0': 543, 'O3': 543, 'pub': 0, 'x0': 543, 'nolp': 543} first: tick 46 ox ours ['0x649a5ad009d906'] verilator ['0x6684a71a99b906'] | 22 regs 0 mems, 63% moved
+230 | same: 0 differenze (14 registers, 1 memories, 204 operations, 71% of the bits moved) | same: 14 regs 1 mems, 32% moved
+231 | same: 0 differenze (1 registers, 1 memories, 122 operations, 40% of the bits moved) | same: 1 regs 1 mems, 4% moved
+232 | same: 0 differenze (20 registers, 0 memories, 138 operations, 63% of the bits moved) | same: 20 regs 0 mems, 16% moved
+233 | same: 0 differenze (19 registers, 1 memories, 220 operations, 67% of the bits moved) | same: 19 regs 1 mems, 37% moved
+234 | same: 0 differenze (22 registers, 0 memories, 265 operations, 85% of the bits moved) | same: 22 regs 0 mems, 60% moved
+235 | same: 0 differenze (10 registers, 1 memories, 135 operations; 1 values that depend on the order that Verilator gives to the processes, 55% of the bits moved) | two answers: {'plain': 84, 'O0': 84, 'O3': 84, 'pub': 0, 'x0': 84, 'nolp': 84} first: tick 10 ox ours ['0x0'] verilator ['0x4'] | 10 regs 1 mems, 11% moved
+236 | same: 0 differenze (27 registers, 0 memories, 246 operations; 1 values that depend on the order that Verilator gives to the processes, 91% of the bits moved) | same: 27 regs 0 mems, 14% moved
+237 | same: 0 differenze (7 registers, 0 memories, 77 operations; 1 values that depend on the order that Verilator gives to the processes, 74% of the bits moved) | same: 7 regs 0 mems, 52% moved
+238 | same: 0 differenze (18 registers, 0 memories, 146 operations, 77% of the bits moved) | same: 18 regs 0 mems, 15% moved
+239 | stop: memo_239.m0: bits at a position that changes, written by more than one process | -: 
+240 | same: 0 differenze (36 registers, 1 memories, 497 operations, 94% of the bits moved) | two answers: {'plain': 25, 'O0': 25, 'O3': 25, 'pub': 0, 'x0': 25, 'nolp': 25} first: tick 1 o1 ours ['0x4c'] verilator ['0x3fa8'] | 36 regs 1 mems, 68% moved
+241 | same: 0 differenze (31 registers, 0 memories, 340 operations, 97% of the bits moved) | same: 31 regs 0 mems, 14% moved
+242 | same: 0 differenze (15 registers, 1 memories, 264 operations; 1 values that depend on the order that Verilator gives to the processes, 82% of the bits moved) | same: 15 regs 1 mems, 28% moved
+243 | same: 0 differenze (8 registers, 0 memories, 270 operations, 64% of the bits moved) | same: 8 regs 0 mems, 45% moved
+244 | stop: memo_244.m0: bits at a position that changes, written by more than one process | -: 
+245 | same: 0 differenze (1 registers, 2 memories, 139 operations, 14% of the bits moved) | same: 1 regs 2 mems, 4% moved
+246 | same: 0 differenze (6 registers, 0 memories, 67 operations, 86% of the bits moved) | same: 6 regs 0 mems, 79% moved
+247 | same: 0 differenze (10 registers, 1 memories, 204 operations, 21% of the bits moved) | same: 10 regs 1 mems, 6% moved
+248 | same: 0 differenze (4 registers, 2 memories, 127 operations, 42% of the bits moved) | same: 4 regs 2 mems, 6% moved
+249 | same: 0 differenze (1 registers, 1 memories, 51 operations, 17% of the bits moved) | same: 1 regs 1 mems, 17% moved
+250 | same: 0 differenze (35 registers, 2 memories, 883 operations; 1 values that depend on the order that Verilator gives to the processes, 87% of the bits moved) | same: 35 regs 2 mems, 27% moved
+251 | same: 0 differenze (8 registers, 0 memories, 214 operations, 23% of the bits moved) | same: 8 regs 0 mems, 21% moved
+252 | same: 0 differenze (10 registers, 0 memories, 75 operations, 12% of the bits moved) | same: 10 regs 0 mems, 2% moved
+253 | stop: memo_253.m1: bits at a position that changes, written by more than one process | -: 
+254 | same: 0 differenze (5 registers, 1 memories, 47 operations, 38% of the bits moved) | same: 5 regs 1 mems, 33% moved
+255 | same: 0 differenze (20 registers, 0 memories, 164 operations, 78% of the bits moved) | same: 20 regs 0 mems, 25% moved
+256 | same: 0 differenze (4 registers, 1 memories, 73 operations, 89% of the bits moved) | same: 4 regs 1 mems, 50% moved
+257 | stop: memo_257.m1: bits at a position that changes, written by more than one process | -: 
+258 | same: 0 differenze (1 registers, 1 memories, 107 operations, 18% of the bits moved) | same: 1 regs 1 mems, 16% moved
+259 | same: [clk=2@0,clk2=6@1] 0 differenze (42 registers, 0 memories, 438 operations; 1 values that depend on the order that Verilator gives to the processes, 90% of the bits moved) | same: 42 regs 0 mems, 74% moved
+260 | same: 0 differenze (3 registers, 1 memories, 409 operations, 74% of the bits moved) | same: 3 regs 1 mems, 49% moved
+261 | same: 0 differenze (40 registers, 0 memories, 490 operations, 97% of the bits moved) | same: 40 regs 0 mems, 16% moved
+262 | same: [clk=2@0,clk2=6@1] 0 differenze (35 registers, 0 memories, 650 operations, 69% of the bits moved) | same: 35 regs 0 mems, 9% moved
+263 | same: 0 differenze (8 registers, 0 memories, 144 operations, 15% of the bits moved) | same: 8 regs 0 mems, 8% moved
+264 | stop: memo_264.m2: bits at a position that changes, written by more than one process | -: 
+265 | stop: memo_265.m1: bits at a position that changes, written by more than one process | -: 
+266 | same: 0 differenze (52 registers, 0 memories, 1372 operations, 32% of the bits moved) | same: 52 regs 0 mems, 19% moved
+267 | same: 0 differenze (9 registers, 0 memories, 243 operations, 41% of the bits moved) | same: 9 regs 0 mems, 14% moved
+268 | same: 0 differenze (2 registers, 1 memories, 109 operations, 46% of the bits moved) | same: 2 regs 1 mems, 41% moved
+269 | same: 0 differenze (1 registers, 1 memories, 71 operations, 4% of the bits moved) | same: 1 regs 1 mems, 0% moved
+270 | same: 0 differenze (9 registers, 0 memories, 106 operations, 55% of the bits moved) | same: 9 regs 0 mems, 26% moved
+271 | same: 0 differenze (14 registers, 1 memories, 162 operations, 63% of the bits moved) | same: 14 regs 1 mems, 13% moved
+272 | same: 0 differenze (31 registers, 0 memories, 391 operations, 81% of the bits moved) | same: 31 regs 0 mems, 32% moved
+273 | stop: memo_273.m0: bits at a position that changes, written by more than one process | -: 
+274 | same: 0 differenze (10 registers, 0 memories, 207 operations, 66% of the bits moved) | same: 10 regs 0 mems, 32% moved
+275 | same: 0 differenze (7 registers, 0 memories, 95 operations, 45% of the bits moved) | same: 7 regs 0 mems, 6% moved
+276 | stop: memo_276.m0: bits at a position that changes, written by more than one process | -: 
+277 | same: 0 differenze (1 registers, 1 memories, 26 operations, 39% of the bits moved) | same: 1 regs 1 mems, 12% moved
+278 | same: 0 differenze (45 registers, 0 memories, 1432 operations, 90% of the bits moved) | same: 45 regs 0 mems, 29% moved
+279 | same: [clk=2@0,clk2=6@1] 0 differenze (3 registers, 1 memories, 180 operations, 33% of the bits moved) | same: 3 regs 1 mems, 15% moved
+280 | same: 0 differenze (5 registers, 0 memories, 146 operations, 60% of the bits moved) | same: 5 regs 0 mems, 17% moved
+281 | stop: memo_281.m0: bits at a position that changes, written by more than one process | -: 
+282 | same: 0 differenze (2 registers, 1 memories, 63 operations, 21% of the bits moved) | same: 2 regs 1 mems, 7% moved
+283 | same: 0 differenze (52 registers, 0 memories, 817 operations, 94% of the bits moved) | two answers: {'plain': 241, 'O0': 241, 'O3': 241, 'pub': 0, 'x0': 241, 'nolp': 241} first: tick 3 o0 ours ['0x3f20'] verilator ['0x45'] | 52 regs 0 mems, 22% moved
+284 | stop: memo_284.m0: bits at a position that changes, written by more than one process | -: 
+285 | same: 0 differenze (12 registers, 0 memories, 243 operations; 1 values that depend on the order that Verilator gives to the processes, 65% of the bits moved) | same: 12 regs 0 mems, 45% moved
+286 | same: 0 differenze (6 registers, 0 memories, 174 operations, 48% of the bits moved) | same: 6 regs 0 mems, 21% moved
+287 | same: 0 differenze (34 registers, 0 memories, 393 operations, 97% of the bits moved) | same: 34 regs 0 mems, 66% moved
+288 | same: [clk=2@0,clk2=6@1] 0 differenze (32 registers, 1 memories, 606 operations, 99% of the bits moved) | same: 32 regs 1 mems, 7% moved
+289 | stop: memo_289.m1: bits at a position that changes, written by more than one process | -: 
+290 | stop: memo_290.m1: bits at a position that changes, written by more than one process | -: 
+291 | same: 0 differenze (8 registers, 0 memories, 141 operations, 38% of the bits moved) | two answers: {'plain': 146, 'O0': 146, 'O3': 146, 'pub': 0, 'x0': 146, 'nolp': 146} first: tick 15 o1 ours ['0x2'] verilator ['0x45'] | 8 regs 0 mems, 22% moved
+292 | same: 0 differenze (108 registers, 0 memories, 1186 operations, 61% of the bits moved) | same: 108 regs 0 mems, 6% moved
+293 | same: 0 differenze (4 registers, 0 memories, 71 operations, 29% of the bits moved) | same: 4 regs 0 mems, 11% moved
+294 | same: 0 differenze (12 registers, 0 memories, 53 operations, 59% of the bits moved) | same: 12 regs 0 mems, 19% moved
+295 | same: 0 differenze (11 registers, 0 memories, 110 operations, 47% of the bits moved) | same: 11 regs 0 mems, 2% moved
+296 | stop: memo_296.m0: bits at a position that changes, written by more than one process | -: 
+297 | same: 0 differenze (1 registers, 0 memories, 156 operations, 18% of the bits moved) | same: 1 regs 0 mems, 12% moved
+298 | same: 0 differenze (6 registers, 0 memories, 49 operations, 66% of the bits moved) | two answers: {'plain': 112, 'O0': 112, 'O3': 112, 'pub': 0, 'x0': 112, 'nolp': 112} first: tick 16 ox ours ['0x10000'] verilator ['0x4090000'] | 6 regs 0 mems, 53% moved
+299 | same: [clk=2@0,clk2=6@1] 0 differenze (2 registers, 3 memories, 141 operations, 49% of the bits moved) | same: 2 regs 3 mems, 32% moved
+300 | same: 0 differenze (5 registers, 2 memories, 142 operations; 1 values that depend on the order that Verilator gives to the processes, 24% of the bits moved) | two answers: {'plain': 27, 'O0': 27, 'O3': 27, 'pub': 0, 'x0': 27, 'nolp': 27} first: tick 334 ox ours ['0x1d2'] verilator ['0x1e'] | 5 regs 2 mems, 11% moved
+301 | same: 0 differenze (10 registers, 0 memories, 167 operations, 24% of the bits moved) | same: 10 regs 0 mems, 7% moved
+302 | same: 0 differenze (7 registers, 0 memories, 110 operations, 64% of the bits moved) | same: 7 regs 0 mems, 16% moved
+303 | same: 0 differenze (20 registers, 0 memories, 312 operations, 22% of the bits moved) | two answers: {'plain': 260, 'O0': 260, 'O3': 260, 'pub': 0, 'x0': 260, 'nolp': 260} first: tick 32 o0 ours ['0x1'] verilator ['0x0'] | 20 regs 0 mems, 8% moved
+304 | same: 0 differenze (1 registers, 1 memories, 149 operations, 92% of the bits moved) | same: 1 regs 1 mems, 23% moved
+305 | same: [clk=2@0,clk2=6@1] 0 differenze (25 registers, 0 memories, 347 operations; 1 values that depend on the order that Verilator gives to the processes, 81% of the bits moved) | same: 25 regs 0 mems, 30% moved

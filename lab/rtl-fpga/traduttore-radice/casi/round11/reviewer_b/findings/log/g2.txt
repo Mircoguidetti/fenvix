@@ -1,0 +1,398 @@
+1	same	mossi 73 regs 5 mem 0 nodi 191 fermi  raced 0
+2	same	mossi 66 regs 15 mem 0 nodi 562 fermi  raced 0
+3	same	mossi 90 regs 6 mem 0 nodi 87 fermi  raced 0
+4	same	mossi 54 regs 20 mem 0 nodi 368 fermi  raced 0
+5	same	mossi 143 regs 8 mem 0 nodi 263 fermi  raced 0
+6	same	mossi 286 regs 14 mem 0 nodi 756 fermi  raced 0
+7	same	mossi 133 regs 10 mem 0 nodi 193 fermi  raced 0
+8	same	mossi 313 regs 13 mem 0 nodi 511 fermi  raced 0
+9	same	mossi 238 regs 9 mem 0 nodi 102 fermi  raced 0
+10	same	mossi 203 regs 10 mem 0 nodi 814 fermi  raced 0
+11	same	mossi 130 regs 19 mem 0 nodi 716 fermi  raced 0
+12	same	mossi 77 regs 19 mem 0 nodi 459 fermi  raced 0
+13	same	mossi 228 regs 9 mem 0 nodi 331 fermi  raced 0
+14	same	mossi 71 regs 10 mem 0 nodi 297 fermi  raced 0
+15	same	mossi 229 regs 17 mem 0 nodi 443 fermi  raced 0
+16	same	mossi 230 regs 10 mem 0 nodi 158 fermi  raced 0
+17	same	mossi 258 regs 14 mem 0 nodi 195 fermi  raced 0
+18	same	mossi 184 regs 9 mem 0 nodi 154 fermi  raced 0
+19	noref	Internal Error: /tmp/rev_g11_b/work/g2_19.sv:14:188: ../V3Broken.cpp:184: Broken link in node (or something without maybePointedTo): 'v3Global.widthMinUsage() == VWidthMinUsage::VERILOG_WIDTH && width
+20	same	mossi 31 regs 11 mem 0 nodi 124 fermi  raced 0
+21	same	mossi 274 regs 15 mem 0 nodi 556 fermi  raced 0
+22	same	mossi 185 regs 11 mem 0 nodi 289 fermi  raced 0
+23	same	mossi 90 regs 9 mem 0 nodi 202 fermi  raced 0
+24	same	mossi 89 regs 7 mem 0 nodi 167 fermi  raced 0
+25	same	mossi 244 regs 8 mem 0 nodi 415 fermi  raced 0
+26	same	mossi 44 regs 17 mem 0 nodi 186 fermi  raced 0
+27	same	mossi 35 regs 4 mem 0 nodi 80 fermi  raced 0
+28	same	mossi 99 regs 15 mem 0 nodi 243 fermi  raced 0
+29	same	mossi 199 regs 14 mem 0 nodi 395 fermi  raced 0
+30	same	mossi 36 regs 11 mem 0 nodi 151 fermi  raced 0
+31	same	mossi 15 regs 5 mem 0 nodi 449 fermi  raced 0
+32	same	mossi 77 regs 9 mem 0 nodi 288 fermi  raced 0
+33	same	mossi 106 regs 14 mem 0 nodi 363 fermi  raced 0
+34	same	mossi 160 regs 15 mem 0 nodi 1070 fermi  raced 0
+35	same	mossi 124 regs 8 mem 0 nodi 187 fermi  raced 0
+36	same	mossi 30 regs 10 mem 0 nodi 150 fermi  raced 0
+37	same	mossi 37 regs 8 mem 0 nodi 33 fermi  raced 0
+38	same	mossi 72 regs 10 mem 0 nodi 363 fermi  raced 0
+39	same	mossi 224 regs 15 mem 0 nodi 1873 fermi  raced 0
+40	same	mossi 60 regs 2 mem 0 nodi 189 fermi  raced 0
+41	same	mossi 161 regs 13 mem 0 nodi 158 fermi  raced 0
+42	same	mossi 37 regs 8 mem 0 nodi 259 fermi  raced 0
+43	same	mossi 124 regs 12 mem 0 nodi 532 fermi  raced 0
+44	same	mossi 52 regs 16 mem 0 nodi 254 fermi  raced 0
+45	same	mossi 66 regs 7 mem 0 nodi 122 fermi  raced 0
+46	same	mossi 50 regs 11 mem 0 nodi 98 fermi  raced 0
+47	same	mossi 47 regs 8 mem 0 nodi 210 fermi  raced 0
+48	same	mossi 45 regs 7 mem 0 nodi 275 fermi  raced 0
+49	same	mossi 205 regs 11 mem 0 nodi 830 fermi  raced 0
+50	same	mossi 159 regs 7 mem 0 nodi 235 fermi  raced 0
+51	same	mossi 133 regs 14 mem 0 nodi 1001 fermi  raced 1
+52	same	mossi 34 regs 13 mem 0 nodi 395 fermi  raced 0
+53	same	mossi 42 regs 9 mem 0 nodi 467 fermi  raced 0
+54	same	mossi 93 regs 10 mem 0 nodi 227 fermi  raced 0
+55	same	mossi 157 regs 11 mem 0 nodi 150 fermi  raced 0
+56	same	mossi 82 regs 9 mem 0 nodi 547 fermi  raced 0
+57	same	mossi 93 regs 6 mem 0 nodi 256 fermi  raced 0
+58	same	mossi 67 regs 11 mem 0 nodi 262 fermi  raced 0
+59	same	mossi 71 regs 10 mem 0 nodi 622 fermi  raced 0
+60	same	mossi 93 regs 16 mem 0 nodi 200 fermi  raced 0
+61	noref	c++: /tmp/rev_g11_b/tmp/j_k33v11x4/serie/Vt___024root__0.cpp:346:5: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+62	same	mossi 99 regs 14 mem 0 nodi 495 fermi  raced 0
+63	same	mossi 157 regs 13 mem 0 nodi 188 fermi  raced 0
+64	same	mossi 132 regs 10 mem 0 nodi 257 fermi  raced 0
+65	same	mossi 101 regs 5 mem 0 nodi 100 fermi  raced 0
+66	same	mossi 101 regs 12 mem 0 nodi 155 fermi  raced 0
+67	same	mossi 179 regs 4 mem 0 nodi 122 fermi  raced 0
+68	same	mossi 51 regs 4 mem 0 nodi 76 fermi  raced 0
+69	same	mossi 133 regs 6 mem 0 nodi 371 fermi  raced 0
+70	same	mossi 53 regs 12 mem 0 nodi 588 fermi  raced 0
+71	same	mossi 69 regs 4 mem 0 nodi 316 fermi  raced 0
+72	same	mossi 59 regs 17 mem 0 nodi 302 fermi  raced 0
+73	same	mossi 249 regs 11 mem 0 nodi 407 fermi  raced 0
+74	same	mossi 142 regs 7 mem 0 nodi 228 fermi  raced 0
+75	same	mossi 40 regs 11 mem 0 nodi 237 fermi  raced 0
+76	same	mossi 217 regs 12 mem 0 nodi 564 fermi  raced 0
+77	same	mossi 110 regs 11 mem 0 nodi 181 fermi  raced 0
+78	same	mossi 128 regs 14 mem 0 nodi 353 fermi  raced 0
+79	same	mossi 29 regs 17 mem 0 nodi 761 fermi  raced 0
+80	same	mossi 344 regs 10 mem 0 nodi 140 fermi  raced 0
+81	same	mossi 68 regs 5 mem 0 nodi 95 fermi  raced 0
+82	same	mossi 18 regs 3 mem 0 nodi 259 fermi  raced 0
+83	same	mossi 72 regs 5 mem 0 nodi 255 fermi  raced 0
+84	same	mossi 12 regs 5 mem 0 nodi 73 fermi  raced 0
+85	same	mossi 19 regs 5 mem 0 nodi 158 fermi  raced 0
+86	noref	c++: /tmp/rev_g11_b/tmp/j_dqn78jxe/serie/Vt___024root__0.cpp:386:13: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+87	noref	c++: /tmp/rev_g11_b/tmp/j_i1w4hx3r/serie/Vt___024root__0.cpp:149:21: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+88	same	mossi 171 regs 5 mem 0 nodi 442 fermi  raced 0
+89	same	mossi 117 regs 6 mem 0 nodi 443 fermi  raced 0
+90	same	mossi 93 regs 8 mem 0 nodi 141 fermi  raced 0
+91	same	mossi 42 regs 10 mem 0 nodi 107 fermi  raced 0
+92	same	mossi 130 regs 15 mem 0 nodi 410 fermi  raced 0
+93	same	mossi 247 regs 15 mem 0 nodi 570 fermi  raced 0
+94	same	mossi 91 regs 7 mem 0 nodi 152 fermi  raced 0
+95	same	mossi 42 regs 10 mem 0 nodi 556 fermi  raced 0
+96	same	mossi 124 regs 11 mem 0 nodi 874 fermi  raced 0
+97	same	mossi 31 regs 5 mem 0 nodi 475 fermi  raced 0
+98	same	mossi 72 regs 10 mem 0 nodi 146 fermi  raced 0
+99	same	mossi 107 regs 11 mem 0 nodi 146 fermi  raced 0
+100	same	mossi 183 regs 17 mem 0 nodi 831 fermi  raced 0
+101	same	mossi 21 regs 4 mem 0 nodi 159 fermi  raced 0
+102	same	mossi 447 regs 15 mem 0 nodi 299 fermi  raced 0
+103	same	mossi 136 regs 16 mem 0 nodi 329 fermi  raced 0
+104	same	mossi 63 regs 16 mem 0 nodi 268 fermi  raced 0
+105	noref	c++: /tmp/rev_g11_b/tmp/j_verfbpw0/serie/Vt___024root__0.cpp:403:9: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+106	same	mossi 57 regs 5 mem 0 nodi 155 fermi  raced 0
+107	same	mossi 175 regs 7 mem 0 nodi 100 fermi  raced 0
+108	same	mossi 41 regs 13 mem 0 nodi 270 fermi  raced 0
+109	same	mossi 122 regs 11 mem 0 nodi 153 fermi  raced 0
+110	same	mossi 54 regs 14 mem 0 nodi 239 fermi  raced 0
+111	same	mossi 30 regs 11 mem 0 nodi 452 fermi  raced 0
+112	same	mossi 103 regs 13 mem 0 nodi 262 fermi  raced 0
+113	same	mossi 168 regs 9 mem 0 nodi 202 fermi  raced 0
+114	same	mossi 390 regs 17 mem 0 nodi 768 fermi  raced 0
+115	same	mossi 18 regs 6 mem 0 nodi 39 fermi  raced 0
+116	same	mossi 177 regs 10 mem 0 nodi 471 fermi  raced 0
+117	same	mossi 151 regs 17 mem 0 nodi 206 fermi  raced 0
+200	same	mossi 21 regs 1 mem 0 nodi 34 raced 0
+201	same	mossi 61 regs 3 mem 0 nodi 402 raced 0
+202	same	mossi 96 regs 7 mem 0 nodi 482 raced 0
+203	same	mossi 326 regs 18 mem 0 nodi 468 raced 0
+204	same	mossi 32 regs 7 mem 0 nodi 71 raced 0
+205	same	mossi 234 regs 18 mem 0 nodi 380 raced 0
+206	same	mossi 190 regs 13 mem 0 nodi 1256 raced 0
+207	same	mossi 36 regs 6 mem 0 nodi 726 raced 0
+208	same	mossi 190 regs 18 mem 0 nodi 458 raced 0
+209	same	mossi 123 regs 10 mem 0 nodi 190 raced 0
+210	same	mossi 11 regs 5 mem 0 nodi 62 raced 0
+211	same	mossi 69 regs 11 mem 0 nodi 204 raced 0
+212	same	mossi 98 regs 20 mem 0 nodi 463 raced 0
+213	same	mossi 31 regs 5 mem 0 nodi 179 raced 0
+214	same	mossi 116 regs 14 mem 0 nodi 285 raced 0
+215	same	mossi 232 regs 13 mem 0 nodi 241 raced 0
+216	same	mossi 68 regs 17 mem 0 nodi 329 raced 0
+217	same	mossi 139 regs 9 mem 0 nodi 94 raced 0
+218	same	mossi 99 regs 3 mem 0 nodi 81 raced 0
+219	same	mossi 81 regs 8 mem 0 nodi 306 raced 0
+220	same	mossi 49 regs 9 mem 0 nodi 282 raced 0
+221	same	mossi 23 regs 8 mem 0 nodi 118 raced 0
+222	same	mossi 93 regs 7 mem 0 nodi 334 raced 0
+223	same	mossi 66 regs 9 mem 0 nodi 336 raced 0
+224	same	mossi 126 regs 13 mem 0 nodi 375 raced 0
+225	same	mossi 126 regs 11 mem 0 nodi 623 raced 0
+226	same	mossi 103 regs 1 mem 0 nodi 54 raced 0
+227	same	mossi 39 regs 10 mem 0 nodi 216 raced 0
+228	same	mossi 177 regs 9 mem 0 nodi 486 raced 0
+229	same	mossi 12 regs 5 mem 0 nodi 53 raced 0
+230	same	mossi 87 regs 11 mem 0 nodi 109 raced 0
+231	same	mossi 29 regs 7 mem 0 nodi 296 raced 0
+232	same	mossi 123 regs 13 mem 0 nodi 529 raced 0
+233	same	mossi 221 regs 17 mem 0 nodi 607 raced 0
+234	same	mossi 71 regs 8 mem 0 nodi 203 raced 0
+235	same	mossi 52 regs 13 mem 0 nodi 152 raced 0
+236	same	mossi 121 regs 10 mem 0 nodi 211 raced 0
+237	same	mossi 111 regs 6 mem 0 nodi 181 raced 0
+238	same	mossi 89 regs 8 mem 0 nodi 148 raced 0
+239	same	mossi 60 regs 8 mem 0 nodi 213 raced 0
+240	same	mossi 126 regs 7 mem 0 nodi 107 raced 0
+241	same	mossi 105 regs 17 mem 0 nodi 498 raced 0
+242	same	mossi 216 regs 5 mem 0 nodi 122 fermi  raced 0
+243	same	mossi 208 regs 9 mem 0 nodi 320 fermi  raced 0
+244	same	mossi 130 regs 6 mem 0 nodi 346 fermi  raced 0
+245	same	mossi 113 regs 16 mem 0 nodi 401 fermi  raced 0
+246	same	mossi 39 regs 10 mem 0 nodi 279 fermi  raced 0
+247	same	mossi 264 regs 15 mem 0 nodi 378 fermi  raced 0
+248	same	mossi 194 regs 17 mem 0 nodi 563 fermi  raced 0
+249	same	mossi 86 regs 6 mem 0 nodi 405 fermi  raced 0
+250	same	mossi 205 regs 11 mem 0 nodi 249 fermi  raced 0
+251	same	mossi 190 regs 10 mem 0 nodi 454 fermi  raced 1
+252	same	mossi 154 regs 6 mem 0 nodi 445 fermi  raced 0
+253	noref	c++: /tmp/rev_g11_b/tmp/j_3tjlmai6/serie/Vt___024root__0.cpp:643:13: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+254	same	mossi 31 regs 6 mem 0 nodi 400 fermi  raced 0
+255	same	mossi 138 regs 8 mem 0 nodi 100 fermi  raced 0
+256	noref	c++: /tmp/rev_g11_b/tmp/j_fj5l8qk9/serie/Vt___024root__0.cpp:730:13: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+257	same	mossi 171 regs 8 mem 0 nodi 334 fermi  raced 0
+258	same	mossi 69 regs 7 mem 0 nodi 91 fermi  raced 0
+259	same	mossi 126 regs 11 mem 0 nodi 1058 fermi  raced 0
+260	same	mossi 72 regs 12 mem 0 nodi 756 fermi  raced 0
+261	same	mossi 42 regs 7 mem 0 nodi 160 fermi  raced 0
+262	noref	c++: /tmp/rev_g11_b/tmp/j_hyhe71we/serie/Vt___024root__0.cpp:715:21: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+263	same	mossi 146 regs 6 mem 0 nodi 281 fermi  raced 0
+264	same	mossi 33 regs 7 mem 0 nodi 167 fermi  raced 0
+265	same	mossi 244 regs 13 mem 0 nodi 577 fermi  raced 0
+266	same	mossi 225 regs 9 mem 0 nodi 900 fermi  raced 0
+267	same	mossi 86 regs 9 mem 0 nodi 473 fermi  raced 0
+268	same	mossi 224 regs 13 mem 0 nodi 897 fermi  raced 0
+269	same	mossi 29 regs 8 mem 0 nodi 102 fermi  raced 0
+270	same	mossi 61 regs 16 mem 0 nodi 257 raced 0
+271	same	mossi 149 regs 15 mem 0 nodi 520 raced 0
+272	same	mossi 57 regs 16 mem 0 nodi 262 raced 0
+273	same	mossi 62 regs 5 mem 0 nodi 133 raced 0
+274	same	mossi 44 regs 9 mem 0 nodi 498 raced 0
+275	same	mossi 60 regs 10 mem 0 nodi 141 raced 0
+276	same	mossi 41 regs 6 mem 0 nodi 170 raced 0
+277	same	mossi 214 regs 15 mem 0 nodi 596 raced 0
+278	same	mossi 27 regs 7 mem 0 nodi 68 raced 0
+279	same	mossi 149 regs 17 mem 0 nodi 248 raced 0
+280	same	mossi 73 regs 14 mem 0 nodi 309 raced 0
+281	same	mossi 30 regs 7 mem 0 nodi 291 raced 0
+282	same	mossi 167 regs 13 mem 0 nodi 371 raced 0
+283	same	mossi 120 regs 10 mem 0 nodi 558 raced 1
+284	same	mossi 324 regs 7 mem 0 nodi 948 raced 0
+285	same	mossi 48 regs 13 mem 0 nodi 178 raced 0
+286	same	mossi 42 regs 6 mem 0 nodi 159 raced 0
+287	same	mossi 31 regs 7 mem 0 nodi 383 raced 0
+288	same	mossi 182 regs 18 mem 0 nodi 269 raced 0
+289	same	mossi 124 regs 13 mem 0 nodi 368 raced 0
+290	same	mossi 36 regs 22 mem 0 nodi 189 raced 0
+291	same	mossi 86 regs 11 mem 0 nodi 423 raced 0
+292	same	mossi 20 regs 8 mem 0 nodi 56 raced 0
+293	same	mossi 65 regs 10 mem 0 nodi 145 raced 0
+294	same	mossi 97 regs 8 mem 0 nodi 348 raced 0
+295	same	mossi 245 regs 10 mem 0 nodi 624 raced 0
+296	same	mossi 85 regs 13 mem 0 nodi 827 raced 0
+297	same	mossi 48 regs 4 mem 0 nodi 124 raced 0
+298	same	mossi 83 regs 12 mem 0 nodi 607 fermi  raced 0
+299	same	mossi 98 regs 10 mem 0 nodi 409 fermi  raced 0
+300	same	mossi 215 regs 14 mem 0 nodi 688 fermi  raced 0
+301	same	mossi 112 regs 12 mem 0 nodi 221 fermi  raced 0
+302	same	mossi 285 regs 7 mem 0 nodi 362 fermi  raced 0
+303	same	mossi 69 regs 15 mem 0 nodi 585 fermi  raced 0
+304	same	mossi 343 regs 13 mem 0 nodi 704 fermi  raced 0
+305	same	mossi 137 regs 4 mem 0 nodi 95 fermi  raced 0
+306	same	mossi 69 regs 19 mem 0 nodi 293 fermi  raced 0
+307	noref	verilator: %Error: Internal Error: /tmp/rev_g11_b/work/g2_307.sv:18:66: ../V3DfgPeephole.cpp:1752: input of shift narrow
+308	same	mossi 196 regs 5 mem 0 nodi 109 fermi  raced 0
+309	same	mossi 95 regs 18 mem 0 nodi 254 fermi  raced 0
+310	same	mossi 112 regs 9 mem 0 nodi 201 fermi  raced 0
+311	noref	c++: /tmp/rev_g11_b/tmp/j_sg4wg_51/serie/Vt___024root__0.cpp:246:5: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+312	same	mossi 61 regs 6 mem 0 nodi 333 fermi  raced 0
+313	same	mossi 94 regs 18 mem 0 nodi 404 fermi  raced 0
+314	same	mossi 54 regs 14 mem 0 nodi 238 fermi  raced 0
+315	same	mossi 287 regs 13 mem 0 nodi 629 fermi  raced 0
+316	same	mossi 129 regs 12 mem 0 nodi 441 fermi  raced 0
+317	same	mossi 233 regs 5 mem 0 nodi 104 fermi  raced 0
+318	same	mossi 372 regs 14 mem 0 nodi 569 fermi  raced 0
+319	same	mossi 29 regs 7 mem 0 nodi 82 fermi  raced 0
+320	same	mossi 80 regs 17 mem 0 nodi 1084 fermi  raced 0
+321	same	mossi 149 regs 10 mem 0 nodi 497 fermi  raced 0
+322	noref	c++: /tmp/rev_g11_b/tmp/j_z8za9t0r/serie/Vt___024root__0.cpp:230:9: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+323	same	mossi 165 regs 8 mem 0 nodi 150 fermi  raced 0
+324	same	mossi 104 regs 11 mem 0 nodi 630 fermi  raced 0
+325	same	mossi 32 regs 6 mem 0 nodi 88 fermi  raced 0
+326	same	mossi 159 regs 3 mem 0 nodi 100 raced 0
+327	same	mossi 135 regs 8 mem 0 nodi 190 raced 0
+328	same	mossi 171 regs 11 mem 0 nodi 484 raced 0
+329	same	mossi 154 regs 14 mem 0 nodi 362 raced 0
+330	same	mossi 110 regs 6 mem 0 nodi 257 raced 0
+331	same	mossi 344 regs 12 mem 0 nodi 181 raced 0
+332	same	mossi 181 regs 10 mem 0 nodi 218 raced 0
+333	same	mossi 128 regs 15 mem 0 nodi 765 raced 0
+334	same	mossi 25 regs 5 mem 0 nodi 37 raced 0
+335	same	mossi 22 regs 7 mem 0 nodi 629 raced 0
+336	same	mossi 92 regs 7 mem 0 nodi 129 raced 0
+337	same	mossi 20 regs 2 mem 0 nodi 90 raced 0
+338	same	mossi 79 regs 7 mem 0 nodi 739 raced 0
+339	same	mossi 74 regs 15 mem 0 nodi 652 raced 0
+340	same	mossi 179 regs 5 mem 0 nodi 504 raced 0
+341	same	mossi 161 regs 9 mem 0 nodi 148 raced 0
+342	same	mossi 318 regs 13 mem 0 nodi 760 raced 0
+343	same	mossi 140 regs 14 mem 0 nodi 311 raced 0
+344	same	mossi 353 regs 16 mem 0 nodi 200 raced 0
+345	same	mossi 73 regs 15 mem 0 nodi 204 raced 0
+346	same	mossi 163 regs 10 mem 0 nodi 154 raced 0
+347	same	mossi 161 regs 9 mem 0 nodi 130 raced 0
+348	same	mossi 78 regs 8 mem 0 nodi 249 raced 0
+349	same	mossi 182 regs 6 mem 0 nodi 121 raced 0
+350	same	mossi 28 regs 8 mem 0 nodi 135 raced 0
+351	same	mossi 73 regs 10 mem 0 nodi 188 raced 0
+352	same	mossi 55 regs 9 mem 0 nodi 318 raced 0
+353	same	mossi 160 regs 19 mem 0 nodi 885 raced 0
+354	same	mossi 8 regs 3 mem 0 nodi 52 raced 0
+355	same	mossi 139 regs 7 mem 0 nodi 195 raced 0
+356	same	mossi 202 regs 4 mem 0 nodi 154 raced 0
+357	same	mossi 137 regs 8 mem 0 nodi 308 raced 0
+358	same	mossi 59 regs 9 mem 0 nodi 122 raced 0
+359	same	mossi 91 regs 17 mem 0 nodi 312 raced 0
+360	same	mossi 136 regs 10 mem 0 nodi 627 raced 0
+361	same	mossi 60 regs 13 mem 0 nodi 308 raced 0
+362	same	mossi 91 regs 14 mem 0 nodi 240 raced 0
+363	same	mossi 34 regs 12 mem 0 nodi 118 raced 0
+364	same	mossi 119 regs 7 mem 0 nodi 746 raced 0
+365	same	mossi 119 regs 13 mem 0 nodi 125 raced 0
+366	same	mossi 90 regs 11 mem 0 nodi 373 raced 0
+367	same	mossi 82 regs 11 mem 0 nodi 208 raced 0
+368	same	mossi 83 regs 5 mem 0 nodi 198 raced 0
+369	same	mossi 341 regs 14 mem 0 nodi 664 raced 0
+370	same	mossi 20 regs 3 mem 0 nodi 1272 raced 0
+371	same	mossi 187 regs 15 mem 0 nodi 251 raced 0
+372	same	mossi 174 regs 3 mem 0 nodi 329 raced 0
+373	same	mossi 47 regs 4 mem 0 nodi 57 raced 0
+374	same	mossi 90 regs 7 mem 0 nodi 488 raced 0
+375	same	mossi 123 regs 7 mem 0 nodi 233 raced 0
+376	same	mossi 166 regs 6 mem 0 nodi 513 raced 0
+377	same	mossi 84 regs 14 mem 0 nodi 349 raced 0
+378	same	mossi 130 regs 13 mem 0 nodi 464 raced 0
+379	same	mossi 21 regs 4 mem 0 nodi 174 raced 0
+380	same	mossi 282 regs 17 mem 0 nodi 830 raced 0
+381	same	mossi 129 regs 16 mem 0 nodi 332 raced 0
+382	same	mossi 149 regs 12 mem 0 nodi 152 raced 0
+383	same	mossi 207 regs 14 mem 0 nodi 453 raced 0
+384	same	mossi 93 regs 7 mem 0 nodi 135 raced 0
+385	same	mossi 195 regs 16 mem 0 nodi 163 raced 0
+386	same	mossi 44 regs 10 mem 0 nodi 180 raced 0
+387	same	mossi 259 regs 17 mem 0 nodi 390 raced 0
+388	same	mossi 250 regs 10 mem 0 nodi 386 raced 0
+389	same	mossi 255 regs 8 mem 0 nodi 422 raced 0
+390	noref	Internal Error: /tmp/rev_g11_b/work/g2_390.sv:14:193: ../V3Broken.cpp:184: Broken link in node (or something without maybePointedTo): 'v3Global.widthMinUsage() == VWidthMinUsage::VERILOG_WIDTH && widt
+391	same	mossi 204 regs 15 mem 0 nodi 347 raced 0
+392	same	mossi 69 regs 5 mem 0 nodi 129 raced 0
+393	same	mossi 69 regs 9 mem 0 nodi 124 raced 0
+394	same	mossi 25 regs 12 mem 0 nodi 105 raced 0
+395	same	mossi 92 regs 12 mem 0 nodi 181 raced 0
+396	same	mossi 271 regs 9 mem 0 nodi 255 raced 0
+397	same	mossi 260 regs 5 mem 0 nodi 513 raced 0
+398	same	mossi 158 regs 12 mem 0 nodi 426 raced 0
+399	same	mossi 44 regs 11 mem 0 nodi 176 raced 0
+400	same	mossi 82 regs 13 mem 0 nodi 923 raced 0
+401	same	mossi 91 regs 4 mem 0 nodi 70 raced 0
+402	same	mossi 9 regs 6 mem 0 nodi 81 raced 0
+403	same	mossi 30 regs 11 mem 0 nodi 171 raced 0
+404	same	mossi 300 regs 11 mem 0 nodi 442 raced 0
+405	same	mossi 80 regs 4 mem 0 nodi 409 raced 0
+406	same	mossi 97 regs 15 mem 0 nodi 919 raced 0
+407	same	mossi 200 regs 5 mem 0 nodi 91 raced 0
+408	same	mossi 26 regs 6 mem 0 nodi 360 raced 0
+409	same	mossi 175 regs 8 mem 0 nodi 144 raced 0
+410	same	mossi 133 regs 14 mem 0 nodi 348 raced 0
+411	same	mossi 25 regs 4 mem 0 nodi 70 raced 0
+412	same	mossi 11 regs 5 mem 0 nodi 148 raced 0
+413	same	mossi 73 regs 10 mem 0 nodi 328 raced 0
+414	same	mossi 197 regs 15 mem 0 nodi 320 raced 0
+415	same	mossi 47 regs 8 mem 0 nodi 303 raced 0
+416	same	mossi 72 regs 12 mem 0 nodi 707 raced 0
+417	noref	il modello si e' fermato: -6 *** stack smashing detected ***: terminated
+
+418	same	mossi 14 regs 11 mem 0 nodi 439 raced 0
+419	same	mossi 39 regs 13 mem 0 nodi 248 raced 0
+420	same	mossi 31 regs 14 mem 0 nodi 452 raced 0
+421	same	mossi 218 regs 10 mem 0 nodi 195 raced 0
+422	same	mossi 110 regs 11 mem 0 nodi 176 raced 0
+423	same	mossi 85 regs 5 mem 0 nodi 442 raced 0
+424	same	mossi 112 regs 10 mem 0 nodi 810 raced 0
+425	same	mossi 222 regs 12 mem 0 nodi 412 raced 0
+426	same	mossi 147 regs 8 mem 0 nodi 228 raced 0
+427	same	mossi 17 regs 3 mem 0 nodi 30 raced 0
+428	same	mossi 109 regs 18 mem 0 nodi 775 raced 0
+429	same	mossi 28 regs 10 mem 0 nodi 208 raced 0
+430	same	mossi 192 regs 9 mem 0 nodi 490 raced 0
+431	same	mossi 119 regs 9 mem 0 nodi 430 raced 0
+432	same	mossi 169 regs 12 mem 0 nodi 567 raced 0
+433	same	mossi 47 regs 5 mem 0 nodi 158 raced 0
+434	same	mossi 52 regs 10 mem 0 nodi 291 raced 0
+435	same	mossi 78 regs 5 mem 0 nodi 108 raced 0
+436	same	mossi 27 regs 7 mem 0 nodi 131 raced 0
+437	same	mossi 116 regs 10 mem 0 nodi 715 raced 0
+438	same	mossi 51 regs 10 mem 0 nodi 436 raced 0
+439	same	mossi 44 regs 7 mem 0 nodi 202 raced 0
+440	same	mossi 123 regs 14 mem 0 nodi 716 raced 0
+441	same	mossi 65 regs 15 mem 0 nodi 426 raced 0
+442	same	mossi 92 regs 11 mem 0 nodi 219 raced 0
+443	same	mossi 103 regs 10 mem 0 nodi 130 raced 0
+444	same	mossi 77 regs 12 mem 0 nodi 189 raced 0
+445	same	mossi 177 regs 15 mem 0 nodi 201 raced 0
+446	same	mossi 87 regs 11 mem 0 nodi 136 raced 0
+447	same	mossi 90 regs 10 mem 0 nodi 212 raced 0
+448	same	mossi 59 regs 9 mem 0 nodi 229 raced 0
+449	same	mossi 215 regs 12 mem 0 nodi 408 raced 0
+450	same	mossi 24 regs 9 mem 0 nodi 228 raced 0
+451	same	mossi 53 regs 12 mem 0 nodi 135 raced 0
+452	same	mossi 42 regs 12 mem 0 nodi 405 fermi  raced 0
+453	same	mossi 202 regs 12 mem 0 nodi 257 fermi  raced 0
+454	same	mossi 118 regs 7 mem 0 nodi 117 fermi  raced 0
+455	same	mossi 196 regs 14 mem 0 nodi 372 fermi  raced 0
+456	same	mossi 115 regs 6 mem 0 nodi 705 fermi  raced 0
+457	same	mossi 279 regs 18 mem 0 nodi 494 fermi  raced 0
+458	same	mossi 20 regs 5 mem 0 nodi 173 fermi  raced 0
+459	same	mossi 29 regs 7 mem 0 nodi 200 fermi  raced 0
+460	same	mossi 103 regs 7 mem 0 nodi 109 fermi  raced 0
+461	same	mossi 44 regs 5 mem 0 nodi 62 fermi  raced 0
+462	same	mossi 139 regs 10 mem 0 nodi 114 fermi  raced 0
+463	noref	c++: /tmp/rev_g11_b/tmp/j_gcjqblrv/serie/Vt___024root__0.cpp:328:13: error: ‘VL_SHIFTL_WII’ was not declared in this scope; did you mean ‘VL_SHIFTL_WWI’?
+464	same	mossi 102 regs 13 mem 0 nodi 159 fermi  raced 0
+465	same	mossi 28 regs 9 mem 0 nodi 88 fermi  raced 0
+466	same	mossi 46 regs 8 mem 0 nodi 96 raced 0
+467	same	mossi 287 regs 11 mem 0 nodi 626 raced 0
+468	same	mossi 45 regs 13 mem 0 nodi 293 raced 0
+469	same	mossi 130 regs 8 mem 0 nodi 200 raced 0
+470	same	mossi 58 regs 7 mem 0 nodi 358 raced 0
+471	same	mossi 139 regs 13 mem 0 nodi 407 raced 0
+472	same	mossi 104 regs 6 mem 0 nodi 240 raced 0
+473	same	mossi 62 regs 15 mem 0 nodi 297 raced 0
+474	same	mossi 61 regs 9 mem 0 nodi 94 raced 0
+475	same	mossi 136 regs 8 mem 0 nodi 329 raced 0
+476	same	mossi 87 regs 9 mem 0 nodi 200 raced 0
+477	same	mossi 101 regs 17 mem 0 nodi 244 raced 0
+478	noref	Internal Error: /tmp/rev_g11_b/work/g2_478.sv:14:30: ../V3Broken.cpp:184: Broken link in node (or something without maybePointedTo): 'v3Global.widthMinUsage() == VWidthMinUsage::VERILOG_WIDTH && width
+479	same	mossi 23 regs 12 mem 0 nodi 506 raced 0

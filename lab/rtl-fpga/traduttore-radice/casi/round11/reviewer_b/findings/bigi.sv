@@ -1,0 +1,1 @@
+module bigi(input clk, input [12:0] a, input [7:0] d, input we, output reg [7:0] q); reg [7:0] m [0:8191]; integer i; initial for (i = 0; i < 8192; i = i + 1) m[i] = i[7:0] ^ 8'h5a; always @(posedge clk) begin if (we) m[a] <= d; q <= m[a]; end endmodule

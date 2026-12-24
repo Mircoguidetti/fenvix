@@ -1,0 +1,1 @@
+module ma3(input clk, input [1:0] a, input [1:0] b, input [1:0] x, input [3:0] d, input [3:0] e, input wa, input wb, output [3:0] q);  reg [3:0] m [0:3]; always @(posedge clk) if (wa) m[a] <= d; always @(negedge clk) if (wb) m[b][1:0] <= e; assign q = m[x]; endmodule

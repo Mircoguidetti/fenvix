@@ -1,0 +1,2 @@
+//C clk=2
+module q_loop100(input clk, input [127:0] be, input [127:0] d, input [1:0] a, input [1:0] ra, input inc, output [127:0] q, output reg [127:0] r); reg [127:0] m [0:3]; always @(posedge clk) begin for (int i = 0; i < 128; i++) if (be[i]) m[a][i] <= d[i]; if (inc) m[ra] <= m[ra] + 1; end assign q = m[ra]; always @(posedge clk) for (int i = 0; i < 128; i++) r[i] <= r[(i + 7) % 128] ^ d[i]; endmodule

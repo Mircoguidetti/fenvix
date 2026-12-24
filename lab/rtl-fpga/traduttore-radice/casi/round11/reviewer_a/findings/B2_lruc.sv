@@ -1,0 +1,1 @@
+module lruc(input clk, rst, input hit, input [1:0] way, output reg [1:0] vict); reg [1:0] age [0:3]; integer i; always @(posedge clk) if (rst) for (i=0;i<4;i=i+1) age[i] <= i; else if (hit) for (i=0;i<4;i=i+1) if (i==way) age[i] <= 0; else if (age[i] < age[way]) age[i] <= age[i]+1; always @* begin vict = 0; for (i=0;i<4;i=i+1) if (age[i]==3) vict = i[1:0]; end endmodule

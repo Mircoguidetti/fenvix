@@ -1,0 +1,1 @@
+module pa6(input clk, input [1:0] s, input [7:0] d, output reg [7:0] q, output reg [7:0] w); always @(posedge clk) begin unique case (s) 2'd0: q <= d; 2'd1: q <= d + 1; endcase unique if (s[0]) w <= d; else if (s[1]) w <= ~d; end endmodule

@@ -1,0 +1,1 @@
+module dv5(input clk, input rst_n, input [7:0] d, output reg [7:0] q, output reg [7:0] n); reg div; wire ck = ~div; always @(posedge clk or negedge rst_n) if (!rst_n) div <= 0; else div <= ~div; always @(posedge ck or negedge rst_n) if (!rst_n) begin q <= 0; n <= 0; end else begin q <= d; n <= n + 1; end endmodule

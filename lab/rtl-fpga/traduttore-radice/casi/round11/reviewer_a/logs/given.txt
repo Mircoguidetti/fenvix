@@ -1,0 +1,594 @@
+991000000 order | same: 0 differenze (21 registers, 0 memories, 96 operations, 100% of the bits moved)
+991000001 corners | usual: 
+991000002 clocks | same: 0 differenze (17 registers, 0 memories, 73 operations, 100% of the bits moved)
+991000003 order | usual: 
+991000004 corners | usual: 
+991000005 clocks | usual: 
+991000006 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000007 corners | same: 0 differenze (19 registers, 0 memories, 432 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000008 clocks | same: 0 differenze (11 registers, 1 memories, 36 operations, 100% of the bits moved)
+991000009 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000010 corners | usual: 
+991000011 clocks | usual: 
+991000012 order | usual: 
+991000013 corners | usual: 
+991000014 clocks | usual: 
+991000015 order | usual: 
+991000016 corners | usual: 
+991000017 clocks | usual: 
+991000018 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000019 corners | usual: 
+991000020 clocks | same: 0 differenze (16 registers, 1 memories, 79 operations, 93% of the bits moved)
+991000021 order | usual: 
+991000022 corners | usual: 
+991000023 clocks | usual: 
+991000024 order | usual: 
+991000025 corners | usual: 
+991000026 clocks | usual: 
+991000027 order | usual: 
+991000028 corners | usual: 
+991000029 clocks | same: 0 differenze (17 registers, 0 memories, 96 operations, 100% of the bits moved)
+991000030 order | usual: 
+991000031 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000032 clocks | same: 0 differenze (16 registers, 0 memories, 36 operations, 100% of the bits moved)
+991000033 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000034 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000035 clocks | usual: 
+991000036 order | stop: case_991000036.k1: a loop of logic that starts a process
+991000037 corners | usual: 
+991000038 clocks | usual: 
+991000039 order | usual: 
+991000040 corners | usual: 
+991000041 clocks | same: 0 differenze (16 registers, 0 memories, 54 operations, 100% of the bits moved)
+991000042 order | usual: 
+991000043 corners | usual: 
+991000044 clocks | usual: 
+991000045 order | usual: 
+991000046 corners | same: 0 differenze (12 registers, 0 memories, 68 operations; 1 values that depend on the order that Verilator gives to the processes, 58% of the bits moved)
+991000047 clocks | same: 0 differenze (17 registers, 0 memories, 79 operations, 100% of the bits moved)
+991000048 order | usual: 
+991000049 corners | usual: 
+991000050 clocks | same: 0 differenze (17 registers, 0 memories, 55 operations, 100% of the bits moved)
+991000051 order | usual: 
+991000052 corners | usual: 
+991000053 clocks | usual: 
+991000054 order | usual: 
+991000055 corners | usual: 
+991000056 clocks | usual: 
+991000057 order | usual: 
+991000058 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000059 clocks | same: 0 differenze (15 registers, 0 memories, 42 operations, 91% of the bits moved)
+991000060 order | usual: 
+991000061 corners | usual: 
+991000062 clocks | same: 0 differenze (9 registers, 0 memories, 31 operations, 100% of the bits moved)
+991000063 order | same: 0 differenze (14 registers, 0 memories, 42 operations; 5 values that depend on the order that Verilator gives to the processes, 91% of the bits moved)
+991000064 corners | same: 0 differenze (18 registers, 0 memories, 46 operations, 88% of the bits moved)
+991000065 clocks | usual: 
+991000066 order | usual: 
+991000067 corners | same: 0 differenze (14 registers, 0 memories, 46 operations, 100% of the bits moved)
+991000068 clocks | usual: 
+991000069 order | usual: 
+991000070 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000071 clocks | usual: 
+991000072 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000073 corners | same: 0 differenze (19 registers, 0 memories, 151 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000074 clocks | same: 0 differenze (22 registers, 0 memories, 79 operations, 100% of the bits moved)
+991000075 order | usual: 
+991000076 corners | usual: 
+991000077 clocks | usual: 
+991000078 order | usual: 
+991000079 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000080 clocks | same: 0 differenze (19 registers, 0 memories, 86 operations, 100% of the bits moved)
+991000081 order | usual: 
+991000082 corners | usual: 
+991000083 clocks | same: 0 differenze (10 registers, 0 memories, 42 operations, 100% of the bits moved)
+991000084 order | usual: 
+991000085 corners | same: 0 differenze (17 registers, 0 memories, 262 operations; 2 values that depend on the order that Verilator gives to the processes, 85% of the bits moved)
+991000086 clocks | usual: 
+991000087 order | usual: 
+991000088 corners | same: 0 differenze (20 registers, 0 memories, 140 operations, 100% of the bits moved)
+991000089 clocks | usual: 
+991000090 order | usual: 
+991000091 corners | usual: 
+991000092 clocks | usual: 
+991000093 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000094 corners | usual: 
+991000095 clocks | same: 0 differenze (25 registers, 1 memories, 137 operations, 100% of the bits moved)
+991000096 order | same: 0 differenze (17 registers, 1 memories, 97 operations, 73% of the bits moved)
+991000097 corners | usual: 
+991000098 clocks | usual: 
+991000099 order | usual: 
+991000100 corners | usual: 
+991000101 clocks | same: 0 differenze (18 registers, 0 memories, 104 operations, 100% of the bits moved)
+991000102 order | usual: 
+991000103 corners | usual: 
+991000104 clocks | same: 0 differenze (11 registers, 0 memories, 28 operations, 96% of the bits moved)
+991000105 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000106 corners | usual: 
+991000107 clocks | usual: 
+991000108 order | usual: 
+991000109 corners | same: 0 differenze (23 registers, 0 memories, 268 operations, 100% of the bits moved)
+991000110 clocks | same: 0 differenze (13 registers, 1 memories, 50 operations, 100% of the bits moved)
+991000111 order | usual: 
+991000112 corners | usual: 
+991000113 clocks | same: 0 differenze (21 registers, 1 memories, 74 operations; 1 values that depend on the order that Verilator gives to the processes, 96% of the bits moved)
+991000114 order | usual: 
+991000115 corners | same: 0 differenze (14 registers, 0 memories, 50 operations, 100% of the bits moved)
+991000116 clocks | same: 0 differenze (17 registers, 0 memories, 51 operations, 100% of the bits moved)
+991000117 order | usual: 
+991000118 corners | usual: 
+991000119 clocks | same: 0 differenze (13 registers, 0 memories, 54 operations, 100% of the bits moved)
+991000120 order | usual: 
+991000121 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000122 clocks | usual: 
+991000123 order | usual: 
+991000124 corners | usual: 
+991000125 clocks | usual: 
+991000126 order | usual: 
+991000127 corners | usual: 
+991000128 clocks | usual: 
+991000129 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000130 corners | same: 0 differenze (13 registers, 1 memories, 168 operations, 92% of the bits moved)
+991000131 clocks | same: 0 differenze (16 registers, 1 memories, 64 operations, 100% of the bits moved)
+991000132 order | usual: 
+991000133 corners | same: 0 differenze (15 registers, 0 memories, 94 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000134 clocks | usual: 
+991000135 order | usual: 
+991000136 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000137 clocks | usual: 
+991000138 order | usual: 
+991000139 corners | same: 0 differenze (26 registers, 0 memories, 145 operations, 100% of the bits moved)
+991000140 clocks | same: 0 differenze (17 registers, 0 memories, 74 operations, 96% of the bits moved)
+991000141 order | stop: case_991000141.k8: a loop of logic that starts a process
+991000142 corners | usual: 
+991000143 clocks | usual: 
+991000144 order | usual: 
+991000145 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000146 clocks | usual: 
+991000147 order | usual: 
+991000148 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000149 clocks | usual: 
+991000150 order | usual: 
+991000151 corners | usual: 
+991000152 clocks | usual: 
+991000153 order | same: 0 differenze (11 registers, 0 memories, 33 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000154 corners | usual: 
+991000155 clocks | same: 0 differenze (11 registers, 0 memories, 71 operations, 100% of the bits moved)
+991000156 order | usual: 
+991000157 corners | usual: 
+991000158 clocks | usual: 
+991000159 order | same: 0 differenze (23 registers, 2 memories, 173 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000160 corners | usual: 
+991000161 clocks | usual: 
+991000162 order | usual: 
+991000163 corners | usual: 
+991000164 clocks | usual: 
+991000165 order | usual: 
+991000166 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000167 clocks | usual: 
+991000168 order | usual: 
+991000169 corners | usual: 
+991000170 clocks | usual: 
+991000171 order | same: 0 differenze (17 registers, 0 memories, 74 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000172 corners | same: 0 differenze (8 registers, 0 memories, 21 operations, 89% of the bits moved)
+991000173 clocks | usual: 
+991000174 order | usual: 
+991000175 corners | usual: 
+991000176 clocks | usual: 
+991000177 order | usual: 
+991000178 corners | same: 0 differenze (9 registers, 0 memories, 25 operations, 78% of the bits moved)
+991000179 clocks | same: 0 differenze (15 registers, 1 memories, 71 operations, 100% of the bits moved)
+991000180 order | usual: 
+991000181 corners | usual: 
+991000182 clocks | same: 0 differenze (10 registers, 1 memories, 54 operations, 89% of the bits moved)
+991000183 order | usual: 
+991000184 corners | same: 0 differenze (22 registers, 2 memories, 207 operations; 4 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000185 clocks | usual: 
+991000186 order | usual: 
+991000187 corners | usual: 
+991000188 clocks | same: 0 differenze (9 registers, 0 memories, 21 operations, 97% of the bits moved)
+991000189 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000190 corners | usual: 
+991000191 clocks | same: 0 differenze (20 registers, 0 memories, 89 operations, 87% of the bits moved)
+991000192 order | usual: 
+991000193 corners | same: 0 differenze (18 registers, 0 memories, 134 operations; 1 values that depend on the order that Verilator gives to the processes, 98% of the bits moved)
+991000194 clocks | usual: 
+991000195 order | usual: 
+991000196 corners | usual: 
+991000197 clocks | same: 0 differenze (16 registers, 1 memories, 59 operations, 100% of the bits moved)
+991000198 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000199 corners | usual: 
+991000200 clocks | same: 0 differenze (18 registers, 1 memories, 65 operations, 100% of the bits moved)
+991000201 order | usual: 
+991000202 corners | usual: 
+991000203 clocks | usual: 
+991000204 order | usual: 
+991000205 corners | same: 0 differenze (19 registers, 0 memories, 478 operations; 3 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000206 clocks | usual: 
+991000207 order | usual: 
+991000208 corners | same: 0 differenze (13 registers, 1 memories, 122 operations, 100% of the bits moved)
+991000209 clocks | same: 0 differenze (16 registers, 0 memories, 58 operations, 96% of the bits moved)
+991000210 order | usual: 
+991000211 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000212 clocks | usual: 
+991000213 order | usual: 
+991000214 corners | stop: case_991000214.m5: made with = by a clocked process and read by another one (the order is not defined)
+991000215 clocks | same: 0 differenze (17 registers, 1 memories, 105 operations, 100% of the bits moved)
+991000216 order | usual: 
+991000217 corners | usual: 
+991000218 clocks | usual: 
+991000219 order | same: 0 differenze (12 registers, 0 memories, 60 operations; 1 values that depend on the order that Verilator gives to the processes, 91% of the bits moved)
+991000220 corners | usual: 
+991000221 clocks | same: 0 differenze (17 registers, 0 memories, 51 operations, 100% of the bits moved)
+991000222 order | same: 0 differenze (11 registers, 0 memories, 48 operations, 100% of the bits moved)
+991000223 corners | usual: 
+991000224 clocks | usual: 
+991000225 order | usual: 
+991000226 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000227 clocks | usual: 
+991000228 order | usual: 
+991000229 corners | same: 0 differenze (17 registers, 1 memories, 289 operations, 98% of the bits moved)
+991000230 clocks | same: 0 differenze (18 registers, 0 memories, 88 operations, 100% of the bits moved)
+991000231 order | usual: 
+991000232 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000233 clocks | same: 0 differenze (19 registers, 0 memories, 78 operations, 100% of the bits moved)
+991000234 order | usual: 
+991000235 corners | usual: 
+991000236 clocks | usual: 
+991000237 order | usual: 
+991000238 corners | usual: 
+991000239 clocks | same: 0 differenze (17 registers, 0 memories, 141 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000240 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000241 corners | usual: 
+991000242 clocks | same: 0 differenze (10 registers, 0 memories, 33 operations, 97% of the bits moved)
+991000243 order | usual: 
+991000244 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000245 clocks | same: 0 differenze (14 registers, 0 memories, 67 operations, 100% of the bits moved)
+991000246 order | usual: 
+991000247 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000248 clocks | usual: 
+991000249 order | usual: 
+991000250 corners | usual: 
+991000251 clocks | usual: 
+991000252 order | usual: 
+991000253 corners | usual: 
+991000254 clocks | usual: 
+991000255 order | same: 0 differenze (13 registers, 0 memories, 55 operations; 2 values that depend on the order that Verilator gives to the processes, 70% of the bits moved)
+991000256 corners | usual: 
+991000257 clocks | usual: 
+991000258 order | usual: 
+991000259 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000260 clocks | usual: 
+991000261 order | usual: 
+991000262 corners | same: 0 differenze (19 registers, 1 memories, 276 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000263 clocks | usual: 
+991000264 order | usual: 
+991000265 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000266 clocks | usual: 
+991000267 order | usual: 
+991000268 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000269 clocks | usual: 
+991000270 order | usual: 
+991000271 corners | usual: 
+991000272 clocks | usual: 
+991000273 order | usual: 
+991000274 corners | usual: 
+991000275 clocks | same: 0 differenze (20 registers, 0 memories, 68 operations, 100% of the bits moved)
+991000276 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000277 corners | usual: 
+991000278 clocks | same: 0 differenze (18 registers, 2 memories, 73 operations, 100% of the bits moved)
+991000279 order | usual: 
+991000280 corners | same: 0 differenze (28 registers, 0 memories, 149 operations; 2 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000281 clocks | usual: 
+991000282 order | usual: 
+991000283 corners | usual: 
+991000284 clocks | usual: 
+991000285 order | usual: 
+991000286 corners | stop: case_991000286.k6: a loop of logic that starts a process
+991000287 clocks | same: 0 differenze (18 registers, 0 memories, 66 operations, 91% of the bits moved)
+991000288 order | usual: 
+991000289 corners | same: 0 differenze (9 registers, 0 memories, 32 operations, 100% of the bits moved)
+991000290 clocks | usual: 
+991000291 order | usual: 
+991000292 corners | usual: 
+991000293 clocks | same: 0 differenze (17 registers, 1 memories, 93 operations, 95% of the bits moved)
+991000294 order | usual: 
+991000295 corners | usual: 
+991000296 clocks | same: 0 differenze (15 registers, 2 memories, 67 operations, 100% of the bits moved)
+991000297 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000298 corners | usual: 
+991000299 clocks | usual: 
+991000300 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000301 corners | usual: 
+991000302 clocks | same: 0 differenze (12 registers, 1 memories, 64 operations, 90% of the bits moved)
+991000303 order | usual: 
+991000304 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000305 clocks | same: 0 differenze (19 registers, 1 memories, 111 operations, 100% of the bits moved)
+991000306 order | stop: case_991000306.z4: written with both = and <=, and it starts processes
+991000307 corners | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000308 clocks | usual: 
+991000309 order | usual: 
+991000310 corners | usual: 
+991000311 clocks | usual: 
+991000312 order | usual: 
+991000313 corners | usual: 
+991000314 clocks | same: 0 differenze (16 registers, 1 memories, 93 operations, 95% of the bits moved)
+991000315 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000316 corners | usual: 
+991000317 clocks | usual: 
+991000318 order | same: 0 differenze (17 registers, 0 memories, 85 operations, 100% of the bits moved)
+991000319 corners | usual: 
+991000320 clocks | usual: 
+991000321 order | usual: 
+991000322 corners | usual: 
+991000323 clocks | same: 0 differenze (14 registers, 0 memories, 80 operations, 100% of the bits moved)
+991000324 order | broken: ValueError('not enough values to unpack (expected 2, got 1)') clocks:36 < judge:55 < once:149
+991000325 clocks | same: 0 differenze (18 registers, 0 memories, 59 operations, 100% of the bits moved)
+991000326 order | usual: 
+991000327 corners | usual: 
+991000328 mom2 | same: 0 differenze (5 registers, 1 memories, 22 operations, 88% of the bits moved)
+991000329 wild | same: 0 differenze (17 registers, 0 memories, 157 operations, 83% of the bits moved)
+991000330 clocks | same: 0 differenze (17 registers, 2 memories, 51 operations, 100% of the bits moved)
+991000331 order | same: 0 differenze (18 registers, 1 memories, 145 operations; 1 values that depend on the order that Verilator gives to the processes, 95% of the bits moved)
+991000332 corners | usual: 
+991000333 mom2 | usual: 
+991000334 wild | usual: 
+991000335 clocks | same: 0 differenze (21 registers, 1 memories, 56 operations, 100% of the bits moved)
+991000336 order | usual: 
+991000337 corners | same: 0 differenze (19 registers, 0 memories, 91 operations, 95% of the bits moved)
+991000338 mom2 | usual: 
+991000339 wild | usual: 
+991000340 clocks | usual: 
+991000341 order | usual: 
+991000342 corners | usual: 
+991000343 mom2 | usual: 
+991000344 wild | same: 0 differenze (12 registers, 0 memories, 73 operations, 76% of the bits moved)
+991000345 clocks | usual: 
+991000346 order | same: 0 differenze (17 registers, 0 memories, 76 operations, 100% of the bits moved)
+991000347 corners | usual: 
+991000348 mom2 | same: 0 differenze (11 registers, 0 memories, 47 operations, 90% of the bits moved)
+991000349 wild | same: 0 differenze (10 registers, 0 memories, 55 operations, 85% of the bits moved)
+991000350 clocks | same: 0 differenze (22 registers, 1 memories, 87 operations, 100% of the bits moved)
+991000351 order | same: 0 differenze (19 registers, 0 memories, 86 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000352 corners | stop: case_991000352.ram2_e: made with = by a clocked process and read by another one (the order is not defined)
+991000353 mom2 | usual: 
+991000354 wild | same: 0 differenze (10 registers, 0 memories, 32 operations, 96% of the bits moved)
+991000355 clocks | usual: 
+991000356 order | same: 0 differenze (13 registers, 0 memories, 33 operations, 94% of the bits moved)
+991000357 corners | same: 0 differenze (12 registers, 0 memories, 26 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000358 mom2 | usual: 
+991000359 wild | usual: 
+991000360 clocks | usual: 
+991000361 order | same: 0 differenze (14 registers, 0 memories, 36 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000362 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000363 mom2 | usual: 
+991000364 wild | same: 0 differenze (20 registers, 0 memories, 200 operations; 2 values that depend on the order that Verilator gives to the processes, 92% of the bits moved)
+991000365 clocks | same: 0 differenze (16 registers, 0 memories, 105 operations, 100% of the bits moved)
+991000366 order | usual: 
+991000367 corners | stop: case_991000367.z4: made with both = and <= by a clocked process and read by another one
+991000368 mom2 | same: 0 differenze (13 registers, 0 memories, 47 operations; 1 values that depend on the order that Verilator gives to the processes, 91% of the bits moved)
+991000369 wild | same: 0 differenze (10 registers, 0 memories, 86 operations, 100% of the bits moved)
+991000370 clocks | usual: 
+991000371 order | same: 0 differenze (17 registers, 0 memories, 60 operations; 4 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000372 corners | same: 0 differenze (15 registers, 0 memories, 63 operations, 100% of the bits moved)
+991000373 mom2 | usual: 
+991000374 wild | same: 0 differenze (13 registers, 0 memories, 85 operations; 1 values that depend on the order that Verilator gives to the processes, 89% of the bits moved)
+991000375 clocks | usual: 
+991000376 order | usual: 
+991000377 corners | usual: 
+991000378 mom2 | usual: 
+991000379 wild | usual: 
+991000380 clocks | same: 0 differenze (13 registers, 0 memories, 73 operations, 100% of the bits moved)
+991000381 order | usual: 
+991000382 corners | usual: 
+991000383 mom2 | usual: 
+991000384 wild | usual: 
+991000385 clocks | same: 0 differenze (20 registers, 2 memories, 112 operations, 100% of the bits moved)
+991000386 order | usual: 
+991000387 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000388 mom2 | usual: 
+991000389 wild | usual: 
+991000390 clocks | usual: 
+991000391 order | usual: 
+991000392 corners | usual: 
+991000393 mom2 | same: 0 differenze (9 registers, 0 memories, 43 operations, 90% of the bits moved)
+991000394 wild | usual: 
+991000395 clocks | usual: 
+991000396 order | same: 0 differenze (15 registers, 0 memories, 55 operations, 100% of the bits moved)
+991000397 corners | usual: 
+991000398 mom2 | same: 0 differenze (8 registers, 0 memories, 24 operations, 90% of the bits moved)
+991000399 wild | usual: 
+991000400 clocks | usual: 
+991000401 order | stop: case_991000401.k2: a loop of logic that starts a process
+991000402 corners | usual: 
+991000403 mom2 | usual: 
+991000404 wild | same: 0 differenze (7 registers, 0 memories, 46 operations, 54% of the bits moved)
+991000405 clocks | usual: 
+991000406 order | same: 0 differenze (11 registers, 0 memories, 32 operations, 90% of the bits moved)
+991000407 corners | usual: 
+991000408 mom2 | same: 0 differenze (8 registers, 0 memories, 49 operations, 90% of the bits moved)
+991000409 wild | usual: 
+991000410 clocks | usual: 
+991000411 order | stop: case_991000411.k1: a loop of logic that goes into another loop or closes a latch
+991000412 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000413 mom2 | same: 0 differenze (14 registers, 0 memories, 87 operations; 2 values that depend on the order that Verilator gives to the processes, 90% of the bits moved)
+991000414 wild | same: 0 differenze (5 registers, 0 memories, 30 operations, 65% of the bits moved)
+991000415 clocks | same: 0 differenze (18 registers, 0 memories, 73 operations, 98% of the bits moved)
+991000416 order | same: 0 differenze (21 registers, 1 memories, 164 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000417 corners | usual: 
+991000418 mom2 | same: 0 differenze (8 registers, 0 memories, 51 operations, 90% of the bits moved)
+991000419 wild | usual: 
+991000420 clocks | same: 0 differenze (10 registers, 0 memories, 34 operations, 100% of the bits moved)
+991000421 order | same: 0 differenze (27 registers, 2 memories, 262 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000422 corners | same: 0 differenze (19 registers, 0 memories, 38 operations, 100% of the bits moved)
+991000423 mom2 | usual: 
+991000424 wild | same: 0 differenze (11 registers, 0 memories, 65 operations; 1 values that depend on the order that Verilator gives to the processes, 83% of the bits moved)
+991000425 clocks | usual: 
+991000426 order | usual: 
+991000427 corners | usual: 
+991000428 mom2 | same: 0 differenze (6 registers, 0 memories, 29 operations; 1 values that depend on the order that Verilator gives to the processes, 90% of the bits moved)
+991000429 wild | same: 0 differenze (12 registers, 0 memories, 36 operations, 80% of the bits moved)
+991000430 clocks | same: 0 differenze (17 registers, 1 memories, 79 operations, 100% of the bits moved)
+991000431 order | same: 0 differenze (10 registers, 0 memories, 22 operations, 100% of the bits moved)
+991000432 corners | stop: case_991000432.k4: a loop of logic that starts a process
+991000433 mom2 | usual: 
+991000434 wild | usual: 
+991000435 clocks | usual: 
+991000436 order | same: 0 differenze (10 registers, 1 memories, 77 operations, 100% of the bits moved)
+991000437 corners | usual: 
+991000438 mom2 | usual: 
+991000439 wild | same: 0 differenze (12 registers, 0 memories, 74 operations, 80% of the bits moved)
+991000440 clocks | same: 0 differenze (15 registers, 0 memories, 58 operations, 85% of the bits moved)
+991000441 order | usual: 
+991000442 corners | usual: 
+991000443 mom2 | usual: 
+991000444 wild | usual: 
+991000445 clocks | same: 0 differenze (21 registers, 0 memories, 76 operations, 100% of the bits moved)
+991000446 order | same: 0 differenze (17 registers, 1 memories, 142 operations; 2 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000447 corners | usual: 
+991000448 mom2 | usual: 
+991000449 wild | usual: 
+991000450 clocks | same: 0 differenze (14 registers, 0 memories, 39 operations, 100% of the bits moved)
+991000451 order | usual: 
+991000452 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000453 mom2 | usual: 
+991000454 wild | same: 0 differenze (13 registers, 0 memories, 139 operations; 1 values that depend on the order that Verilator gives to the processes, 92% of the bits moved)
+991000455 clocks | usual: 
+991000456 order | usual: 
+991000457 corners | usual: 
+991000458 mom2 | usual: 
+991000459 wild | usual: 
+991000460 clocks | same: 0 differenze (19 registers, 0 memories, 44 operations, 100% of the bits moved)
+991000461 order | usual: 
+991000462 corners | usual: 
+991000463 mom2 | usual: 
+991000464 wild | usual: 
+991000465 clocks | same: 0 differenze (13 registers, 0 memories, 68 operations, 100% of the bits moved)
+991000466 order | usual: 
+991000467 corners | usual: 
+991000468 mom2 | usual: 
+991000469 wild | usual: 
+991000470 clocks | same: 0 differenze (15 registers, 0 memories, 68 operations, 83% of the bits moved)
+991000471 order | usual: 
+991000472 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000473 mom2 | usual: 
+991000474 wild | usual: 
+991000475 clocks | same: 0 differenze (17 registers, 1 memories, 102 operations, 100% of the bits moved)
+991000476 order | same: 0 differenze (15 registers, 0 memories, 55 operations; 3 values that depend on the order that Verilator gives to the processes, 92% of the bits moved)
+991000477 corners | same: 0 differenze (18 registers, 1 memories, 490 operations, 100% of the bits moved)
+991000478 mom2 | same: 0 differenze (10 registers, 0 memories, 43 operations, 90% of the bits moved)
+991000479 wild | same: 0 differenze (12 registers, 0 memories, 49 operations; 1 values that depend on the order that Verilator gives to the processes, 85% of the bits moved)
+991000480 clocks | same: 0 differenze (15 registers, 0 memories, 46 operations, 100% of the bits moved)
+991000481 order | same: 0 differenze (14 registers, 1 memories, 76 operations, 100% of the bits moved)
+991000482 corners | usual: 
+991000483 mom2 | usual: 
+991000484 wild | usual: 
+991000485 clocks | same: 0 differenze (13 registers, 1 memories, 70 operations, 100% of the bits moved)
+991000486 order | usual: 
+991000487 corners | usual: 
+991000488 mom2 | usual: 
+991000489 wild | usual: 
+991000490 clocks | usual: 
+991000491 order | usual: 
+991000492 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000493 mom2 | usual: 
+991000494 wild | same: 0 differenze (16 registers, 0 memories, 110 operations, 90% of the bits moved)
+991000495 clocks | usual: 
+991000496 order | usual: 
+991000497 corners | usual: 
+991000498 mom2 | usual: 
+991000499 wild | usual: 
+991000500 clocks | usual: 
+991000501 order | usual: 
+991000502 corners | usual: 
+991000503 mom2 | usual: 
+991000504 wild | same: 0 differenze (11 registers, 0 memories, 88 operations; 2 values that depend on the order that Verilator gives to the processes, 90% of the bits moved)
+991000505 clocks | usual: 
+991000506 order | usual: 
+991000507 corners | usual: 
+991000508 mom2 | usual: 
+991000509 wild | same: 0 differenze (15 registers, 0 memories, 186 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000510 clocks | same: 0 differenze (14 registers, 0 memories, 55 operations, 100% of the bits moved)
+991000511 order | usual: 
+991000512 corners | usual: 
+991000513 mom2 | usual: 
+991000514 wild | usual: 
+991000515 clocks | same: 0 differenze (18 registers, 0 memories, 69 operations, 99% of the bits moved)
+991000516 order | usual: 
+991000517 corners | usual: 
+991000518 mom2 | usual: 
+991000519 wild | same: 0 differenze (12 registers, 0 memories, 53 operations; 1 values that depend on the order that Verilator gives to the processes, 76% of the bits moved)
+991000520 clocks | usual: 
+991000521 order | same: 0 differenze (11 registers, 0 memories, 39 operations; 1 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000522 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000523 mom2 | usual: 
+991000524 wild | usual: 
+991000525 clocks | usual: 
+991000526 order | usual: 
+991000527 corners | usual: 
+991000528 mom2 | usual: 
+991000529 wild | usual: 
+991000530 clocks | usual: 
+991000531 order | usual: 
+991000532 corners | usual: 
+991000533 mom2 | usual: 
+991000534 wild | same: 0 differenze (7 registers, 0 memories, 32 operations, 82% of the bits moved)
+991000535 clocks | same: 0 differenze (17 registers, 1 memories, 53 operations, 96% of the bits moved)
+991000536 order | usual: 
+991000537 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000538 mom2 | usual: 
+991000539 wild | usual: 
+991000540 clocks | usual: 
+991000541 order | same: 0 differenze (21 registers, 1 memories, 148 operations; 2 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000542 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000543 mom2 | usual: 
+991000544 wild | same: 0 differenze (4 registers, 0 memories, 8 operations, 87% of the bits moved)
+991000545 clocks | usual: 
+991000546 order | usual: 
+991000547 corners | usual: 
+991000548 mom2 | usual: 
+991000549 wild | same: 0 differenze (9 registers, 0 memories, 64 operations, 47% of the bits moved)
+991000550 clocks | same: 0 differenze (15 registers, 0 memories, 67 operations, 83% of the bits moved)
+991000551 order | stop: case_991000551.k4: a loop of logic that starts a process
+991000552 corners | usual: 
+991000553 mom2 | same: 0 differenze (9 registers, 0 memories, 12 operations, 95% of the bits moved)
+991000554 wild | same: 0 differenze (10 registers, 0 memories, 90 operations; 3 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000555 clocks | usual: 
+991000556 order | same: 0 differenze (17 registers, 1 memories, 129 operations, 100% of the bits moved)
+991000557 corners | same: 0 differenze (22 registers, 2 memories, 456 operations; 2 values that depend on the order that Verilator gives to the processes, 100% of the bits moved)
+991000558 mom2 | usual: 
+991000559 wild | same: 0 differenze (12 registers, 0 memories, 173 operations, 92% of the bits moved)
+991000560 clocks | same: 0 differenze (15 registers, 1 memories, 106 operations, 100% of the bits moved)
+991000561 order | same: 0 differenze (12 registers, 0 memories, 40 operations, 100% of the bits moved)
+991000562 corners | stop: $sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator
+991000563 mom2 | usual: 
+991000564 wild | usual: 
+991000565 clocks | same: 0 differenze (14 registers, 2 memories, 84 operations, 100% of the bits moved)
+991000566 order | usual: 
+991000567 corners | same: 0 differenze (11 registers, 1 memories, 70 operations, 100% of the bits moved)
+991000568 mom2 | usual: 
+991000569 wild | usual: 
+991000570 clocks | usual: 
+991000571 order | usual: 
+991000572 corners | usual: 
+991000573 mom2 | usual: 
+991000574 wild | usual: 
+991000575 clocks | same: 0 differenze (13 registers, 0 memories, 38 operations, 100% of the bits moved)
+991000576 order | usual: 
+991000577 corners | usual: 
+991000578 mom2 | usual: 
+991000579 wild | same: 0 differenze (11 registers, 0 memories, 107 operations, 85% of the bits moved)
+991000580 clocks | usual: 
+991000581 order | usual: 
+991000582 corners | usual: 
+991000583 mom2 | same: 0 differenze (9 registers, 0 memories, 58 operations, 90% of the bits moved)
+991000584 wild | usual: 
+991000585 clocks | same: 0 differenze (14 registers, 0 memories, 95 operations, 100% of the bits moved)
+991000586 order | usual: 
+991000587 corners | same: 0 differenze (19 registers, 0 memories, 214 operations, 100% of the bits moved)
+991000588 mom2 | usual: 
+991000589 wild | same: 0 differenze (18 registers, 0 memories, 171 operations; 1 values that depend on the order that Verilator gives to the processes, 80% of the bits moved)
+991000590 clocks | same: 0 differenze (24 registers, 0 memories, 109 operations, 100% of the bits moved)
+991000591 order | usual: 
+991000592 corners | same: 0 differenze (31 registers, 0 memories, 695 operations, 100% of the bits moved)
+991000593 mom2 | same: 0 differenze (13 registers, 0 memories, 57 operations; 2 values that depend on the order that Verilator gives to the processes, 91% of the bits moved)

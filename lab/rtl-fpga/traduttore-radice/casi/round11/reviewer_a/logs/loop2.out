@@ -1,0 +1,91 @@
+SEEDS 44 85 {'same/same': 41, 'stop/-': 1}
+{'made with = by a clocked process and read by another one (the order is not defin': 1}
+SEEDS 28 66 {'same/same': 39}
+{}
+28 | same: 0 differenze (65 registers, 0 memories, 1159 operations, 94% of the bits moved) | two answers: {'plain': 41, 'O0': 41, 'O3': 41, 'pub': 0, 'x0': 41, 'nolp': 41} first: tick 31 o3 ours ['0x2'] verilator ['0x30113'] | 65 regs 0 mems, 35% moved
+40 | same: 0 differenze (11 registers, 0 memories, 182 operations, 87% of the bits moved) | two answers: {'plain': 414, 'O0': 414, 'O3': 414, 'pub': 0, 'x0': 414, 'nolp': 414} first: tick 1 o0 ours ['0x10001'] verilator ['0x1'] | 11 regs 0 mems, 18% moved
+42 | same: 0 differenze (12 registers, 1 memories, 431 operations, 62% of the bits moved) | two answers: {'plain': 280, 'O0': 280, 'O3': 280, 'pub': 0, 'x0': 280, 'nolp': 280} first: tick 4 ox ours ['0x183'] verilator ['0x393'] | 12 regs 1 mems, 18% moved
+46 | same: 0 differenze (9 registers, 0 memories, 97 operations, 63% of the bits moved) | two answers: {'plain': 164, 'O0': 164, 'O3': 164, 'pub': 0, 'x0': 164, 'nolp': 164} first: tick 8 o1 ours ['0x0'] verilator ['0x2'] | 9 regs 0 mems, 16% moved
+56 | same: 0 differenze (23 registers, 1 memories, 444 operations, 83% of the bits moved) | two answers: {'plain': 42, 'O0': 42, 'O3': 42, 'pub': 0, 'x0': 42, 'nolp': 42} first: tick 2 o2 ours ['0x710000'] verilator ['0x0'] | 23 regs 1 mems, 46% moved
+62 | same: 0 differenze (36 registers, 0 memories, 594 operations, 83% of the bits moved) | two answers: {'plain': 17, 'O0': 17, 'O3': 17, 'pub': 0, 'x0': 17, 'nolp': 17} first: tick 47 o2 ours ['0x6c37fc815b'] verilator ['0x6c01bfbf01'] | 36 regs 0 mems, 21% moved
+67 | same: 0 differenze (16 registers, 2 memories, 311 operations; 1 values that depend on the order that Verilator gives to the processes, 82% of the bits moved) | two answers: {'plain': 1471, 'O0': 1474, 'O3': 1471, 'pub': 0, 'x0': 1471, 'nolp': 1471} first: tick 33 rr ours ['0xbd389d5d'] verilator ['0xbd38acf6'] | 16 regs 2 mems, 64% moved
+SEEDS 27 67 {'stop/-': 9, 'same/two answers': 7, 'same/same': 25}
+{'bits at a position that changes, written by more than one process': 9}
+SEEDS 547 597 {'same/same': 51}
+{}
+SEEDS 75 119 {'same/same': 45}
+{}
+SEEDS 86 133 {'same/same': 48}
+{}
+SEEDS 67 107 {'same/same': 41}
+{}
+93 | same: 0 differenze (33 registers, 0 memories, 342 operations, 87% of the bits moved) | two answers: {'plain': 25, 'O0': 25, 'O3': 25, 'pub': 0, 'x0': 25, 'nolp': 25} first: tick 86 o1 ours ['0x0'] verilator ['0xd8'] | 33 regs 0 mems, 24% moved
+109 | same: 0 differenze (9 registers, 1 memories, 148 operations, 64% of the bits moved) | two answers: {'plain': 86, 'O0': 86, 'O3': 86, 'pub': 0, 'x0': 86, 'nolp': 86} first: tick 9 ox ours ['0x1f22cfa49'] verilator ['0x1002e4ba9c1'] | 9 regs 1 mems, 38% moved
+SEEDS 68 109 {'same/same': 37, 'stop/-': 3, 'same/two answers': 2}
+{'bits at a position that changes, written by more than one process': 3}
+645 | same: 0 differenze (11 registers, 0 memories, 68 operations; 1 values that depend on the order that Verilator gives to the processes, 93% of the bits moved) | two answers: {'plain': 275, 'O0': 507, 'O3': 275, 'pub': 0, 'x0': 275, 'nolp': 275} first: tick 5 o_r5_1 ours ['0x0'] verilator ['0x1'] | 11 regs 0 mems, 65% moved
+SEEDS 598 645 {'same/same': 45, 'stop/-': 2, 'same/two answers': 1}
+{'a loop of logic without a register': 1, '[clk=@,sel=@] wild_.c_: a loop of logic without a register': 1}
+SEEDS 120 157 {'same/same': 38}
+{}
+SEEDS 134 176 {'same/same': 43}
+{}
+SEEDS 108 148 {'same/same': 41}
+{}
+110 | same: 0 differenze (28 registers, 0 memories, 312 operations; 1 values that depend on the order that Verilator gives to the processes, 74% of the bits moved) | two answers: {'plain': 92, 'O0': 92, 'O3': 92, 'pub': 0, 'x0': 92, 'nolp': 92} first: tick 130 o3 ours ['0x1'] verilator ['0x0'] | 28 regs 0 mems, 32% moved
+119 | same: 0 differenze (10 registers, 0 memories, 273 operations, 72% of the bits moved) | two answers: {'plain': 89, 'O0': 89, 'O3': 89, 'pub': 0, 'x0': 89, 'nolp': 89} first: tick 85 o1 ours ['0x4646af'] verilator ['0x142af'] | 10 regs 0 mems, 48% moved
+124 | same: 0 differenze (8 registers, 0 memories, 161 operations, 66% of the bits moved) | two answers: {'plain': 1311, 'O0': 1311, 'O3': 1311, 'pub': 0, 'x0': 1311, 'nolp': 1311} first: tick 2 o0 ours ['0x19ef44ba'] verilator ['0x19efb4ba'] | 8 regs 0 mems, 49% moved
+144 | same: 0 differenze (38 registers, 1 memories, 389 operations, 85% of the bits moved) | two answers: {'plain': 69, 'O0': 69, 'O3': 69, 'pub': 0, 'x0': 69, 'nolp': 69} first: tick 106 o1 ours ['0x2'] verilator ['0x1'] | 38 regs 1 mems, 26% moved
+SEEDS 110 149 {'same/two answers': 4, 'same/same': 30, 'stop/-': 6}
+{'bits at a position that changes, written by more than one process': 6}
+648 | same: 0 differenze (4 registers, 0 memories, 77 operations, 85% of the bits moved) | two answers: {'plain': 5, 'O0': 0, 'O3': 5, 'pub': 0, 'x0': 5, 'nolp': 5} first: tick 0 o_r5_0 ours ['0xe'] verilator ['0x0'] | 4 regs 0 mems, 78% moved
+SEEDS 646 685 {'same/same': 39, 'same/two answers': 1}
+{}
+SEEDS 158 192 {'same/same': 35}
+{}
+207 | same: 0 differenze (20 registers, 0 memories, 676 operations; 1 values that depend on the order that Verilator gives to the processes, 79% of the bits moved) | two answers: {'plain': 1, 'O0': 0, 'O3': 1, 'pub': 0, 'x0': 1, 'nolp': 1} first: tick 376 rr ours ['0x0'] verilator ['0x7'] | 20 regs 0 mems, 27% moved
+SEEDS 177 212 {'same/same': 35, 'same/two answers': 1}
+{}
+SEEDS 149 183 {'same/same': 35}
+{}
+178 | same: 0 differenze (6 registers, 1 memories, 99 operations, 38% of the bits moved) | two answers: {'plain': 271, 'O0': 271, 'O3': 271, 'pub': 0, 'x0': 271, 'nolp': 271} first: tick 29 o1 ours ['0x0'] verilator ['0x4d18b84e'] | 6 regs 1 mems, 23% moved
+188 | same: 0 differenze (37 registers, 1 memories, 1027 operations, 91% of the bits moved) | two answers: {'plain': 17, 'O0': 17, 'O3': 17, 'pub': 0, 'x0': 17, 'nolp': 17} first: tick 12 o3 ours ['0x40004'] verilator ['0x0'] | 37 regs 1 mems, 24% moved
+SEEDS 150 190 {'stop/-': 4, 'same/same': 35, 'same/two answers': 2}
+{'bits at a position that changes, written by more than one process': 4}
+SEEDS 686 726 {'same/same': 40, 'stop/-': 1}
+{'[clk=@,clk=@] wild_.r_: made with = by a clocked process and read by another one': 1}
+SEEDS 193 226 {'same/same': 34}
+{}
+SEEDS 213 249 {'same/same': 37}
+{}
+SEEDS 184 217 {'same/same': 34}
+{}
+200 | same: 0 differenze (28 registers, 0 memories, 313 operations, 89% of the bits moved) | two answers: {'plain': 437, 'O0': 437, 'O3': 437, 'pub': 0, 'x0': 437, 'nolp': 437} first: tick 1 ox ours ['0x4f9bc0'] verilator ['0xe51bc0'] | 28 regs 0 mems, 39% moved
+229 | same: 0 differenze (22 registers, 0 memories, 355 operations, 87% of the bits moved) | two answers: {'plain': 543, 'O0': 543, 'O3': 543, 'pub': 0, 'x0': 543, 'nolp': 543} first: tick 46 ox ours ['0x649a5ad009d906'] verilator ['0x6684a71a99b906'] | 22 regs 0 mems, 63% moved
+SEEDS 191 229 {'stop/-': 5, 'same/same': 32, 'same/two answers': 2}
+{'bits at a position that changes, written by more than one process': 5}
+756 | same: 0 differenze (11 registers, 0 memories, 107 operations; 1 values that depend on the order that Verilator gives to the processes, 91% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 o_r3_0 ours ['0x7'] verilator ['0x0'] | 11 regs 0 mems, 65% moved
+763 | same: [clk=2@0,sel=6@1] 0 differenze (12 registers, 0 memories, 131 operations; 2 values that depend on the order that Verilator gives to the processes, 97% of the bits moved) | two answers: {'plain': 27, 'O0': 0, 'O3': 27, 'pub': 0, 'x0': 27, 'nolp': 27} first: tick 1 o_r6_1 ours ['0x0'] verilator ['0x1'] | 12 regs 0 mems, 93% moved
+SEEDS 727 763 {'same/same': 35, 'same/two answers': 2}
+{}
+SEEDS 227 260 {'same/same': 34}
+{}
+SEEDS 250 287 {'same/same': 38}
+{}
+SEEDS 218 251 {'same/same': 34}
+{}
+235 | same: 0 differenze (10 registers, 1 memories, 135 operations; 1 values that depend on the order that Verilator gives to the processes, 55% of the bits moved) | two answers: {'plain': 84, 'O0': 84, 'O3': 84, 'pub': 0, 'x0': 84, 'nolp': 84} first: tick 10 ox ours ['0x0'] verilator ['0x4'] | 10 regs 1 mems, 11% moved
+240 | same: 0 differenze (36 registers, 1 memories, 497 operations, 94% of the bits moved) | two answers: {'plain': 25, 'O0': 25, 'O3': 25, 'pub': 0, 'x0': 25, 'nolp': 25} first: tick 1 o1 ours ['0x4c'] verilator ['0x3fa8'] | 36 regs 1 mems, 68% moved
+SEEDS 230 268 {'same/same': 31, 'same/two answers': 2, 'stop/-': 6}
+{'bits at a position that changes, written by more than one process': 6}
+785 | same: [clk=2@0,clk2=6@1,sel=10@3] 0 differenze (16 registers, 0 memories, 135 operations; 1 values that depend on the order that Verilator gives to the processes, 72% of the bits moved) | two answers: {'plain': 25, 'O0': 0, 'O3': 25, 'pub': 0, 'x0': 25, 'nolp': 25} first: tick 23 o_r5_1 ours ['0x9'] verilator ['0x5'] | 16 regs 0 mems, 52% moved
+786 | no reference: Internal Error: /tmp/rev_g11_a/c/wild/wild_786.sv:2:13: ../V3DfgSynthesize.cpp:1050: Different default drivers | noref: Internal Error: /tmp/rev_g11_a/c/wild/wild_786.sv:2:13: ../V3DfgSynthesize.cpp:1050: Different default drivers
+SEEDS 764 803 {'same/same': 37, 'same/two answers': 1, 'no reference/noref': 1, 'stop/-': 1}
+{'[clk=@,sel=@] wild_.c_: a loop of logic without a register': 1}
+SEEDS 261 294 {'same/same': 34}
+{}
+294 | two answers: [clk=2@0,clk2=6@1] DIFFERENZA tick 25: register memq_294.m0[0]: ours 0x1, Verilator 0x6032f079c500000001 / DIFFERENZA tick 25: register memq_294.m0[1]: ours 0x9e963072a70f010f6a, Verilator 0xf010f6a ( | same: 4 regs 0 mems, 32% moved
+SEEDS 288 327 {'same/same': 39, 'two answers/same': 1}
+{}
+SEEDS 252 287 {'same/same': 36}
+{}

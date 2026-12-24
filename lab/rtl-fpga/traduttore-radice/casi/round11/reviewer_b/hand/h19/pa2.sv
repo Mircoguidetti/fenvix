@@ -1,0 +1,1 @@
+module pa2(input clk, input a, input [7:0] d, output reg [7:0] y, output [7:0] z); reg [7:0] c = 0; always @(posedge clk) begin c = c + d; y <= $sampled(c); end assign z = $past(c, 2, , @(posedge clk)); endmodule

@@ -1,0 +1,1 @@
+module sfe(input clk, input [7:0] d, input [7:0] e, output reg [7:0] y, output reg [7:0] z); reg [7:0] t; task f(input [7:0] x, output [7:0] r); begin if (x[0]) t = x; r = t ^ 8'h0f; end endtask always @* begin f(d, y); f(e, z); end endmodule

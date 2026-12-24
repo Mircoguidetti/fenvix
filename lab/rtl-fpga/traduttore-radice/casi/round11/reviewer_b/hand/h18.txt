@@ -1,0 +1,18 @@
+//== x_rf2048
+module x_rf2048(input clk, input rst, input we, input [10:0] wa, ra, rb, input [31:0] d, output [31:0] q, output reg [31:0] p); reg [31:0] m [0:2047]; integer i; always @(posedge clk) if (rst) for (i = 0; i < 2048; i = i + 1) m[i] <= 0; else if (we) m[wa] <= d; assign q = m[ra]; always @(posedge clk) p <= m[rb]; endmodule
+//== x_cam
+module x_cam(input clk, input rst, input we, input [7:0] wa, input [31:0] k, output reg hit, output reg [7:0] ix); reg [31:0] t [0:255]; reg [255:0] v; integer i; always @(posedge clk) if (rst) v <= 0; else if (we) begin t[wa] <= k; v[wa] <= 1; end always @* begin hit = 0; ix = 0; for (i = 0; i < 256; i = i + 1) if (v[i] && t[i] == k) begin hit = 1; ix = i; end end endmodule
+//== x_sort
+module x_sort(input clk, input [127:0] d, output reg [127:0] q); integer i, j; reg [7:0] a [0:15]; reg [7:0] t; always @* begin for (i = 0; i < 16; i = i + 1) a[i] = d[8*i +: 8]; for (i = 0; i < 16; i = i + 1) for (j = 0; j < 15 - i; j = j + 1) if (a[j] > a[j+1]) begin t = a[j]; a[j] = a[j+1]; a[j+1] = t; end end always @(posedge clk) for (i = 0; i < 16; i = i + 1) q[8*i +: 8] <= a[i]; endmodule
+//== x_xbar
+module x_xbar(input clk, input [1023:0] d, input [159:0] s, output reg [1023:0] q); integer i; always @(posedge clk) for (i = 0; i < 32; i = i + 1) q[32*i +: 32] <= d[32*s[5*i +: 5] +: 32]; endmodule
+//== x_scatter
+module x_scatter(input clk, input [31:0] v, input [159:0] s, input [255:0] d, output reg [255:0] q); integer i; always @(posedge clk) for (i = 0; i < 32; i = i + 1) if (v[i]) q[8*s[5*i +: 5] +: 8] <= d[8*i +: 8]; endmodule
+//== x_mul
+module x_mul(input clk, input [63:0] a, b, output reg [127:0] p); integer i; reg [127:0] s; always @* begin s = 0; for (i = 0; i < 64; i = i + 1) if (b[i]) s = s + ({64'd0, a} << i); end always @(posedge clk) p <= s; endmodule
+//== x_div
+module x_div(input clk, input [63:0] a, b, output reg [63:0] q, output reg [63:0] r); integer i; reg [64:0] t; reg [63:0] qq; always @* begin t = 0; for (i = 63; i >= 0; i = i - 1) begin t = {t[63:0], a[i]}; if (t >= b) begin t = t - b; qq[i] = 1; end else qq[i] = 0; end end always @(posedge clk) begin q <= qq; r <= t; end endmodule
+//== x_btb
+module x_btb(input clk, input rst_n, input [31:0] pc, input [31:0] tg, input up, output [31:0] nx, output h); reg [31:0] t [0:511]; reg [20:0] g [0:511]; reg v [0:511]; reg [1:0] c [0:511]; wire [8:0] i = pc[10:2]; integer k; always @(posedge clk or negedge rst_n) if (!rst_n) for (k = 0; k < 512; k = k + 1) begin v[k] <= 0; c[k] <= 1; end else if (up) begin t[i] <= tg; g[i] <= pc[31:11]; v[i] <= 1; c[i] <= tg[0] ? (c[i] == 3 ? 3 : c[i] + 1) : (c[i] == 0 ? 0 : c[i] - 1); end assign h = v[i] & g[i] == pc[31:11] & c[i][1]; assign nx = h ? t[i] : pc + 4; endmodule
+//== x_rob
+module x_rob(input clk, input rst, input [3:0] v, input [23:0] ix, input [127:0] d, input [5:0] rd, output reg [31:0] q, output reg [63:0] done); reg [31:0] m [0:63]; integer i; always @(posedge clk) if (rst) done <= 0; else for (i = 0; i < 4; i = i + 1) if (v[i]) begin m[ix[6*i +: 6]] <= d[32*i +: 32]; done[ix[6*i +: 6]] <= 1; end always @(posedge clk) q <= m[rd]; endmodule

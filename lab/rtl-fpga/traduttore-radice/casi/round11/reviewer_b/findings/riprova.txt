@@ -1,0 +1,175 @@
+== B1_event (TOP b_event, clk=2)
+  mio giudice : stop line 2: a process that starts on EVENT is not supported
+  check.py    :  FERMATO: line 2: a process that starts on EVENT is not supported
+  FRONT_PLAIN :  FERMATO: line 2: a process that starts on EVENT is not supported
+== B2_force (TOP b_force, clk=2)
+  mio giudice : stop line 2: ASSIGNFORCE is not supported
+  check.py    :  FERMATO: line 2: ASSIGNFORCE is not supported
+  FRONT_PLAIN :  FERMATO: line 2: ASSIGNFORCE is not supported
+== B3_funzione_statica_due_usi (TOP v_sf1, clk=2)
+  mio giudice : stop v_sf1.f__Vstatic__t: written both on a clock edge and by a combinational process
+  check.py    :  FERMATO: v_sf1.f__Vstatic__t: written both on a clock edge and by a combinational process
+  FRONT_PLAIN :  FERMATO: v_sf1.f__Vstatic__t: written both on a clock edge and by a combinational process
+== C1_a_assert (TOP a_assert, clk=2)
+  mio giudice : DIFF seed 1: err tick 23: nostro 0x0 Verilator 0x1 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (1 registers, 0 memories, 1 operations, 50% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (1 registers, 0 memories, 1 operations, 50% of the bits moved)
+== C1_f_pa5 (TOP pa5, clk=2)
+  mio giudice : DIFF seed 1: fail tick 9: nostro 0x0 Verilator 0x1 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (1 registers, 0 memories, 1 operations, 94% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (1 registers, 0 memories, 1 operations, 94% of the bits moved)
+== C1_g_pa4 (TOP pa4, clk=2)
+  mio giudice : DIFF seed 1: n tick 5: nostro 0x0 Verilator 0xff | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (1 registers, 0 memories, 2 operations, 50% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (1 registers, 0 memories, 2 operations, 50% of the bits moved)
+== C1_s_act (TOP s_act, clk=2)
+  mio giudice : DIFF seed 1: n tick 4: nostro 0x0 Verilator 0x1 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (1 registers, 0 memories, 1 operations, 33% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (1 registers, 0 memories, 1 operations, 33% of the bits moved)
+== C1_s_act2 (TOP s_act2, clk=2)
+  mio giudice : DIFF seed 1: bad tick 15: nostro 0x0 Verilator 0x1 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (1 registers, 0 memories, 1 operations, 66% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (1 registers, 0 memories, 1 operations, 66% of the bits moved)
+== C1_s_comb (TOP s_comb, clk=2)
+  mio giudice : DIFF seed 1: ill tick 1: nostro 0x0 Verilator 0x1 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (0 registers, 0 memories, 15 operations, 80% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (0 registers, 0 memories, 15 operations, 80% of the bits moved)
+== C1_s_pass (TOP s_pass, clk=2)
+  mio giudice : DIFF seed 1: ok tick 2: nostro 0x0 Verilator 0x1 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (0 registers, 0 memories, 1 operations, 0% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (0 registers, 0 memories, 1 operations, 0% of the bits moved)
+== C2a_due_scrittori_iff (TOP i_a, clk=2)
+  mio giudice : DIFF seed 1: q tick 1: nostro 0x1 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | DIFFERENZA tick 3: register i_a.q: ours 0x0, Verilator 0x1 (114 in all)
+  FRONT_PLAIN :  | DIFFERENZA tick 3: register i_a.q: ours 0x0, Verilator 0x1 (114 in all)
+== C2b_ram_due_porte_iff (TOP l_a, clk=2)
+  mio giudice : DIFF seed 1: qa tick 11: nostro 0x1 Verilator 0x77; qb tick 11: nostro 0x1 Verilator 0x77 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | DIFFERENZA tick 5: memory l_a.mem[0]: ours 0x7b, Verilator 0xeb / DIFFERENZA tick 8: memory l_a.mem[3]: ours 0x1, Verilator 0x13 / DIFFERENZA tick 32: memory l_a.mem[1]: ours 0xbf, Verilator 0xb3 / DIFFERENZA tick 46: memory l_a.mem[2]: ours 0x9b, Verilator 0x37 (107 in all)
+  FRONT_PLAIN :  | DIFFERENZA tick 5: memory l_a.mem[0]: ours 0x7b, Verilator 0xeb / DIFFERENZA tick 8: memory l_a.mem[3]: ours 0x1, Verilator 0x13 / DIFFERENZA tick 32: memory l_a.mem[1]: ours 0xbf, Verilator 0xb3 / DIFFERENZA tick 46: memory l_a.mem[2]: ours 0x9b, Verilator 0x37 (107 in all)
+== C3a_latch_con_clock_suo (TOP u_latclk, clk=6,clk2=2)
+  mio giudice : same mossi 16 regs 4 mem 0 nodi 2 fermi clk2 raced 0
+  check.py    :  | 0 differenze (4 registers, 0 memories, 2 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (4 registers, 0 memories, 2 operations, 100% of the bits moved)
+== C3b_due_latch_un_clock (TOP u_msl, clk=2)
+  mio giudice : same mossi 16 regs 5 mem 0 nodi 6 fermi clk raced 0
+  check.py    :  | 0 differenze (5 registers, 0 memories, 6 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (5 registers, 0 memories, 6 operations, 100% of the bits moved)
+== C3c_latch_scrittura_wck (TOP u_latmem, clk=2,wck=4)
+  mio giudice : same mossi 16 regs 5 mem 0 nodi 9 fermi wck raced 0
+  check.py    :  | 0 differenze (5 registers, 0 memories, 9 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (5 registers, 0 memories, 9 operations, 100% of the bits moved)
+== H1_icg_sommatore (TOP H1_icg_sommatore, clk=2)
+  mio giudice : same mossi 7 regs 2 mem 0 nodi 229 fermi  raced 0
+  check.py    : non finito in 40 s
+  FRONT_PLAIN : non finito in 40 s
+== H1b_icg_arbitro (TOP H1b_icg_arbitro, clk=2)
+  mio giudice (con la correzione): same
+  check.py    : fermato da me dopo 85 s, uscita 124
+== M1_int_verilator (TOP c_int3, clk=2)
+  mio giudice : DIFF seed 1: m2 tick 1: nostro 0x7fffffff Verilator 0xffffffff; mask tick 65: nostro 0xffffff Verilator 0xffffffff | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (2 registers, 0 memories, 9 operations; 468 values that the C++ of Verilator does not define, or gets wrong (Runner.junk), 75% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (2 registers, 0 memories, 9 operations; 468 values that the C++ of Verilator does not define, or gets wrong (Runner.junk), 75% of the bits moved)
+== M2a_reset_alto_clock_diretto (TOP d_rsthi, clk=2)
+  mio giudice : same mossi 8 regs 1 mem 0 nodi 3 fermi  raced 0
+  check.py    :  | 0 differenze (1 registers, 0 memories, 3 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (1 registers, 0 memories, 3 operations, 100% of the bits moved)
+== M2b_reset_alto_due_clock (TOP d_two, clk=2,clk2=10@3)
+  mio giudice : same mossi 16 regs 2 mem 0 nodi 6 fermi  raced 0
+  check.py    :  | 0 differenze (2 registers, 0 memories, 6 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (2 registers, 0 memories, 6 operations, 100% of the bits moved)
+== M2c_reset_alto_icg (TOP d_rsthi_icg, clk=2)
+  mio giudice : same mossi 8 regs 1 mem 0 nodi 8 fermi  raced 0
+  check.py    :  | 0 differenze (1 registers, 0 memories, 8 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (1 registers, 0 memories, 8 operations, 100% of the bits moved)
+== M3a_registro_128_rovesciato (TOP r_rev, clk=2)
+  mio giudice : due seed 1: r tick 1: nostro 0x61606436db4ffcbb6eec116e1df61006 Verilator 0x1680b8eadc7cbcd6eec116e1df61006 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (2 registers, 0 memories, 386 operations, 88% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 1: output r: ours 0xea7b5bf55eb561a4216363698b529b4a, Verilator 0xb8a21124c873a720216363698b529b4a (298 in all)
+== M3b_registro_72 (TOP r_72, clk=2)
+  mio giudice : due seed 1: r tick 1: nostro 0xdb6eec116e1df61006 Verilator 0xd76eec116e1df61006 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  | 0 differenze (2 registers, 0 memories, 218 operations, 81% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 1: output r: ours 0x5e216363698b529b4a, Verilator 0xca216363698b529b4a (298 in all)
+== M4_memoria_reset_e_seconda_porta (TOP p_tdprst, clk=2)
+  mio giudice : due seed 1: qa tick 17: nostro 0xc0 Verilator 0x18 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (6 registers, 0 memories, 50 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 3: output qa: ours 0x0, Verilator 0x20 (20 in all)
+== M4b_tre_scrittori_stesso_clock (TOP mb7, clk=2)
+  mio giudice : due seed 1: q tick 51: nostro 0xf Verilator 0x7 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (7 registers, 1 memories, 71 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 8: output q: ours 0x8, Verilator 0xc (47 in all)
+== M5a_latch_letto_e_riscritto (TOP sgc, clk=2)
+  mio giudice : due seed 1: q tick 15: nostro 0xe0 Verilator 0x4 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (4 registers, 0 memories, 7 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 3: output q: ours 0x94, Verilator 0x84 (70 in all)
+== M5b_funzione_statica_da_registri (TOP sga, clk=2)
+  mio giudice : due seed 1: y tick 14: nostro 0xe0 Verilator 0x4 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (3 registers, 0 memories, 9 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 2: output y: ours 0x94, Verilator 0x84 (70 in all)
+== M5c_funzione_statica_da_ingressi (TOP sfd, clk=2)
+  mio giudice : due seed 1: y tick 4: nostro 0x0 Verilator 0x62 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'altro'}
+  check.py    :  | DIFFERENZA tick 1: output y: ours 0x82, Verilator 0xf (97 in all)
+  FRONT_PLAIN :  | DIFFERENZA tick 1: output y: ours 0x82, Verilator 0xf (97 in all)
+== M6a_regfile_a_latch (TOP e_rflatch, clk=2)
+  mio giudice : stop e_rflatch.mem: a loop of logic without a register
+  check.py    :  FERMATO: e_rflatch.mem: a loop of logic without a register
+  FRONT_PLAIN :  FERMATO: e_rflatch.mem: a loop of logic without a register
+== M6b_regfile_a_latch_impacchettato (TOP e_rflatchp, clk=2)
+  mio giudice : same mossi 8 regs 5 mem 0 nodi 40 fermi  raced 0
+  check.py    :  | 0 differenze (5 registers, 0 memories, 46 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (5 registers, 0 memories, 46 operations, 100% of the bits moved)
+== M7a_tabella_5000_voci (TOP rom5000, clk=2)
+  mio giudice : stop __Vconstpool.CONSARRAY_0: array of 5001 x 16 bits that cannot be a memory, read with an index that changes
+  check.py    :  FERMATO: __Vconstpool.CONSARRAY_0: array of 5001 x 16 bits that cannot be a memory, read with an index that changes
+  FRONT_PLAIN :  FERMATO: __Vconstpool.CONSARRAY_0: array of 5001 x 16 bits that cannot be a memory, read with an index that changes
+== M7b_ram_con_primo_contenuto (TOP f_ramx, clk=2)
+  mio giudice : stop f_ramx.m: array of 4096 x 32 bits whose first contents are not all 0 (FNX-IR has no place for them)
+  check.py    :  FERMATO: f_ramx.m: array of 4096 x 32 bits whose first contents are not all 0 (FNX-IR has no place for them)
+  FRONT_PLAIN :  FERMATO: f_ramx.m: array of 4096 x 32 bits whose first contents are not all 0 (FNX-IR has no place for them)
+== M7c_memoria_4096x32_con_reset (TOP f_bigmemrst, clk=2)
+  mio giudice : stop f_bigmemrst.m: array of 4096 x 32 bits written in too many ways
+  check.py    :  FERMATO: f_bigmemrst.m: array of 4096 x 32 bits written in too many ways
+  FRONT_PLAIN :  FERMATO: f_bigmemrst.m: array of 4096 x 32 bits written in too many ways
+== M7d_clock_da_catena_in_array (TOP f_stage_clk, clk=2)
+  mio giudice : stop f_stage_clk.s: a loop of logic that starts a process
+  check.py    :  FERMATO: f_stage_clk.s: a loop of logic that starts a process
+  FRONT_PLAIN :  FERMATO: f_stage_clk.s: a loop of logic that starts a process
+== M7e_clock_da_catena_in_vettore (TOP f_split, clk=2)
+  mio giudice : stop f_split.v: a loop of logic that starts a process
+  check.py    :  FERMATO: f_split.v: a loop of logic that starts a process
+  FRONT_PLAIN :  FERMATO: f_split.v: a loop of logic that starts a process
+== M7f_sva_ripetizione (TOP s_seq, clk=2)
+  mio giudice : stop line 2: CEXPR is not supported
+  check.py    :  FERMATO: line 2: CEXPR is not supported
+  FRONT_PLAIN :  FERMATO: line 2: CEXPR is not supported
+== M7g_clocking_block (TOP pa3, clk=2)
+  mio giudice : stop line 1: process ALWAYSOBSERVED is not supported
+  check.py    :  FERMATO: line 1: process ALWAYSOBSERVED is not supported
+  FRONT_PLAIN :  FERMATO: line 1: process ALWAYSOBSERVED is not supported
+== M8a_divisore_che_parte_da_1 (TOP dv3, clk=2)
+  mio giudice : due seed 1: n tick 0: nostro 0x1 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (5 registers, 0 memories, 8 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 0: output n: ours 0x1, Verilator 0x0 (300 in all)
+== M8b_clock_diviso_rovesciato (TOP dv4, clk=2)
+  mio giudice : due seed 1: n tick 0: nostro 0x1 Verilator 0x0 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (5 registers, 0 memories, 8 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 0: output n: ours 0x1, Verilator 0x0 (300 in all)
+== M8c_con_reset_uguale (TOP dv5, clk=2)
+  mio giudice : same mossi 15 regs 7 mem 0 nodi 25 fermi  raced 0
+  check.py    :  | 0 differenze (7 registers, 0 memories, 25 operations, 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (7 registers, 0 memories, 25 operations, 100% of the bits moved)
+== P1_funzione_senza_valore (TOP v_noret2, clk=2)
+  mio giudice : due seed 1: z tick 7: nostro 0xb Verilator 0x0 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'serie'}
+  check.py    :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 11: register v_noret2.z: ours 0xc, Verilator 0x0 (332 in all)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 11: register v_noret2.z: ours 0xc, Verilator 0x0 (332 in all)
+== P2_selezione_oltre_la_fine (TOP a_wide, clk=2)
+  mio giudice : due seed 1: w tick 2: nostro 0x2 Verilator 0x18000002 | varianti {'O0': 'altro', 'O3': 'serie', 'pub': 'altro'}
+  check.py    :  | 0 differenze (4 registers, 0 memories, 28 operations; 118 values that the C++ of Verilator does not define, or gets wrong (Runner.junk), 100% of the bits moved)
+  FRONT_PLAIN :  | 0 differenze (4 registers, 0 memories, 28 operations; 118 values that the C++ of Verilator does not define, or gets wrong (Runner.junk), 100% of the bits moved)
+== P3_c_int1 (TOP c_int1, clk=2)
+  mio giudice : due seed 1: y tick 2: nostro 0x7ffff Verilator 0xffffffff | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (0 registers, 0 memories, 6 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 0: output y: ours 0xfff, Verilator 0xffffffff (255 in all)
+== P4_clock_derivato_gia_a_1 (TOP P4_clock_derivato_gia_a_1, clk=2)
+  mio giudice : due seed 1: o tick 0: nostro 0x6 Verilator 0x7 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+  check.py    :  | 0 differenze (3 registers, 0 memories, 5 operations, 100% of the bits moved)
+  FRONT_PLAIN :  VERILATOR HA DUE RISPOSTE: DIFFERENZA tick 0: output o: ours 0x6, Verilator 0x7 (300 in all)

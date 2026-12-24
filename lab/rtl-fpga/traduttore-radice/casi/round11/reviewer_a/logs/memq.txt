@@ -1,0 +1,455 @@
+1 | same: 0 differenze (6 registers, 0 memories, 69 operations, 39% of the bits moved) | same: 6 regs 0 mems, 25% moved
+2 | same: 0 differenze (29 registers, 0 memories, 321 operations, 53% of the bits moved) | same: 29 regs 0 mems, 17% moved
+3 | same: 0 differenze (15 registers, 2 memories, 269 operations, 26% of the bits moved) | same: 15 regs 2 mems, 5% moved
+4 | same: 0 differenze (20 registers, 1 memories, 209 operations; 1 values that depend on the order that Verilator gives to the processes, 88% of the bits moved) | same: 20 regs 1 mems, 25% moved
+5 | same: [clk=2@0,clk2=6@1] 0 differenze (3 registers, 1 memories, 221 operations, 92% of the bits moved) | same: 3 regs 1 mems, 30% moved
+6 | same: 0 differenze (1 registers, 1 memories, 137 operations, 55% of the bits moved) | same: 1 regs 1 mems, 55% moved
+7 | same: 0 differenze (2 registers, 1 memories, 245 operations, 30% of the bits moved) | same: 2 regs 1 mems, 16% moved
+8 | same: 0 differenze (31 registers, 0 memories, 297 operations, 78% of the bits moved) | same: 31 regs 0 mems, 21% moved
+9 | same: 0 differenze (2 registers, 1 memories, 41 operations, 14% of the bits moved) | same: 2 regs 1 mems, 6% moved
+10 | same: [clk=2@0,clk2=6@1] 0 differenze (2 registers, 3 memories, 101 operations, 75% of the bits moved) | same: 2 regs 3 mems, 31% moved
+11 | same: [clk=2@0,clk2=6@1] 0 differenze (7 registers, 1 memories, 113 operations, 63% of the bits moved) | same: 7 regs 1 mems, 19% moved
+12 | same: 0 differenze (3 registers, 1 memories, 69 operations, 89% of the bits moved) | same: 3 regs 1 mems, 32% moved
+13 | same: 0 differenze (7 registers, 0 memories, 60 operations, 11% of the bits moved) | same: 7 regs 0 mems, 1% moved
+14 | same: 0 differenze (12 registers, 0 memories, 145 operations, 77% of the bits moved) | same: 12 regs 0 mems, 61% moved
+15 | same: 0 differenze (9 registers, 0 memories, 160 operations, 61% of the bits moved) | same: 9 regs 0 mems, 3% moved
+16 | same: 0 differenze (8 registers, 1 memories, 134 operations, 44% of the bits moved) | same: 8 regs 1 mems, 23% moved
+17 | same: 0 differenze (6 registers, 1 memories, 130 operations; 2 values that depend on the order that Verilator gives to the processes, 52% of the bits moved) | same: 6 regs 1 mems, 5% moved
+18 | same: [clk=2@0,clk2=6@1] 0 differenze (13 registers, 0 memories, 161 operations, 80% of the bits moved) | same: 13 regs 0 mems, 52% moved
+19 | same: 0 differenze (2 registers, 0 memories, 15 operations, 15% of the bits moved) | same: 2 regs 0 mems, 0% moved
+20 | same: 0 differenze (34 registers, 0 memories, 412 operations, 82% of the bits moved) | same: 34 regs 0 mems, 25% moved
+21 | same: 0 differenze (16 registers, 0 memories, 72 operations, 83% of the bits moved) | same: 16 regs 0 mems, 40% moved
+22 | same: 0 differenze (20 registers, 0 memories, 183 operations, 71% of the bits moved) | same: 20 regs 0 mems, 15% moved
+23 | same: 0 differenze (6 registers, 1 memories, 191 operations, 80% of the bits moved) | same: 6 regs 1 mems, 40% moved
+24 | same: 0 differenze (21 registers, 0 memories, 182 operations, 24% of the bits moved) | same: 21 regs 0 mems, 6% moved
+25 | same: 0 differenze (21 registers, 2 memories, 167 operations, 68% of the bits moved) | same: 21 regs 2 mems, 21% moved
+26 | same: 0 differenze (31 registers, 0 memories, 303 operations; 1 values that depend on the order that Verilator gives to the processes, 95% of the bits moved) | two answers: {'plain': 5, 'O0': 0, 'O3': 5, 'pub': 0, 'x0': 5, 'nolp': 5} first: tick 68 o3 ours ['0x4'] verilator ['0xd64348d3'] | 31 regs 0 mems, 41% moved
+27 | same: 0 differenze (132 registers, 0 memories, 2054 operations, 86% of the bits moved) | same: 132 regs 0 mems, 28% moved
+28 | same: 0 differenze (8 registers, 1 memories, 228 operations, 62% of the bits moved) | same: 8 regs 1 mems, 38% moved
+29 | same: 0 differenze (20 registers, 2 memories, 376 operations, 77% of the bits moved) | same: 20 regs 2 mems, 20% moved
+30 | same: 0 differenze (9 registers, 2 memories, 246 operations, 64% of the bits moved) | same: 9 regs 2 mems, 30% moved
+31 | same: [clk=2@0,clk2=6@1] 0 differenze (3 registers, 2 memories, 216 operations, 88% of the bits moved) | same: 3 regs 2 mems, 32% moved
+32 | same: 0 differenze (4 registers, 1 memories, 140 operations, 48% of the bits moved) | same: 4 regs 1 mems, 42% moved
+33 | same: 0 differenze (13 registers, 0 memories, 275 operations, 67% of the bits moved) | same: 13 regs 0 mems, 36% moved
+34 | same: 0 differenze (35 registers, 0 memories, 274 operations, 85% of the bits moved) | same: 35 regs 0 mems, 53% moved
+35 | same: 0 differenze (8 registers, 1 memories, 138 operations, 62% of the bits moved) | same: 8 regs 1 mems, 14% moved
+36 | same: 0 differenze (20 registers, 1 memories, 156 operations, 63% of the bits moved) | same: 20 regs 1 mems, 36% moved
+37 | same: 0 differenze (29 registers, 1 memories, 428 operations, 86% of the bits moved) | same: 29 regs 1 mems, 23% moved
+38 | same: 0 differenze (3 registers, 1 memories, 110 operations, 23% of the bits moved) | same: 3 regs 1 mems, 20% moved
+39 | same: 0 differenze (1 registers, 1 memories, 82 operations, 92% of the bits moved) | same: 1 regs 1 mems, 76% moved
+40 | same: 0 differenze (1 registers, 2 memories, 65 operations, 41% of the bits moved) | same: 1 regs 2 mems, 28% moved
+41 | same: 0 differenze (34 registers, 0 memories, 1185 operations, 85% of the bits moved) | same: 34 regs 0 mems, 43% moved
+42 | same: 0 differenze (2 registers, 1 memories, 180 operations, 36% of the bits moved) | same: 2 regs 1 mems, 25% moved
+43 | same: 0 differenze (1 registers, 1 memories, 39 operations, 22% of the bits moved) | same: 1 regs 1 mems, 17% moved
+44 | same: 0 differenze (9 registers, 0 memories, 69 operations, 68% of the bits moved) | same: 9 regs 0 mems, 22% moved
+45 | same: 0 differenze (25 registers, 0 memories, 237 operations, 59% of the bits moved) | same: 25 regs 0 mems, 19% moved
+46 | stop: memq_46.m2: made with = by a clocked process and read by another one (the order is not defined) | -: 
+47 | same: 0 differenze (2 registers, 1 memories, 159 operations, 31% of the bits moved) | same: 2 regs 1 mems, 21% moved
+48 | same: 0 differenze (17 registers, 1 memories, 147 operations, 39% of the bits moved) | same: 17 regs 1 mems, 28% moved
+49 | same: 0 differenze (15 registers, 2 memories, 100 operations, 71% of the bits moved) | same: 15 regs 2 mems, 8% moved
+50 | same: 0 differenze (1 registers, 1 memories, 41 operations, 20% of the bits moved) | same: 1 regs 1 mems, 10% moved
+51 | same: 0 differenze (22 registers, 0 memories, 200 operations, 65% of the bits moved) | same: 22 regs 0 mems, 33% moved
+52 | same: 0 differenze (2 registers, 2 memories, 131 operations, 54% of the bits moved) | same: 2 regs 2 mems, 41% moved
+53 | same: 0 differenze (14 registers, 0 memories, 657 operations, 95% of the bits moved) | same: 14 regs 0 mems, 27% moved
+54 | same: 0 differenze (1 registers, 1 memories, 43 operations, 41% of the bits moved) | same: 1 regs 1 mems, 13% moved
+55 | same: 0 differenze (14 registers, 0 memories, 189 operations, 73% of the bits moved) | same: 14 regs 0 mems, 20% moved
+56 | same: 0 differenze (3 registers, 1 memories, 118 operations, 30% of the bits moved) | same: 3 regs 1 mems, 12% moved
+57 | same: 0 differenze (22 registers, 1 memories, 169 operations, 72% of the bits moved) | same: 22 regs 1 mems, 27% moved
+58 | same: [clk=2@0,clk2=6@1] 0 differenze (6 registers, 0 memories, 172 operations, 90% of the bits moved) | same: 6 regs 0 mems, 8% moved
+59 | same: 0 differenze (10 registers, 0 memories, 279 operations, 93% of the bits moved) | same: 10 regs 0 mems, 29% moved
+60 | same: 0 differenze (1 registers, 1 memories, 67 operations, 51% of the bits moved) | same: 1 regs 1 mems, 1% moved
+61 | same: 0 differenze (12 registers, 1 memories, 225 operations, 73% of the bits moved) | same: 12 regs 1 mems, 58% moved
+62 | same: 0 differenze (14 registers, 0 memories, 234 operations, 53% of the bits moved) | same: 14 regs 0 mems, 35% moved
+63 | same: 0 differenze (17 registers, 0 memories, 157 operations, 66% of the bits moved) | same: 17 regs 0 mems, 22% moved
+64 | same: 0 differenze (5 registers, 1 memories, 248 operations, 72% of the bits moved) | same: 5 regs 1 mems, 28% moved
+65 | same: 0 differenze (15 registers, 1 memories, 176 operations; 1 values that depend on the order that Verilator gives to the processes, 59% of the bits moved) | same: 15 regs 1 mems, 34% moved
+66 | same: 0 differenze (11 registers, 2 memories, 155 operations, 58% of the bits moved) | same: 11 regs 2 mems, 35% moved
+67 | same: 0 differenze (23 registers, 0 memories, 284 operations, 84% of the bits moved) | same: 23 regs 0 mems, 18% moved
+68 | same: 0 differenze (11 registers, 0 memories, 235 operations, 51% of the bits moved) | same: 11 regs 0 mems, 31% moved
+69 | same: 0 differenze (5 registers, 1 memories, 71 operations; 1 values that depend on the order that Verilator gives to the processes, 64% of the bits moved) | same: 5 regs 1 mems, 38% moved
+70 | same: 0 differenze (11 registers, 1 memories, 213 operations, 32% of the bits moved) | same: 11 regs 1 mems, 13% moved
+71 | same: [clk=2@0,clk2=6@1] 0 differenze (28 registers, 1 memories, 477 operations, 92% of the bits moved) | same: 28 regs 1 mems, 27% moved
+72 | same: [clk=2@0,clk2=6@1] 0 differenze (7 registers, 0 memories, 86 operations, 41% of the bits moved) | same: 7 regs 0 mems, 29% moved
+73 | same: 0 differenze (34 registers, 0 memories, 132 operations, 91% of the bits moved) | same: 34 regs 0 mems, 6% moved
+74 | same: [clk=2@0,clk2=6@1] 0 differenze (3 registers, 1 memories, 85 operations, 34% of the bits moved) | same: 3 regs 1 mems, 26% moved
+75 | same: 0 differenze (7 registers, 1 memories, 108 operations; 1 values that depend on the order that Verilator gives to the processes, 14% of the bits moved) | same: 7 regs 1 mems, 3% moved
+76 | same: 0 differenze (3 registers, 2 memories, 92 operations, 90% of the bits moved) | same: 3 regs 2 mems, 10% moved
+77 | same: 0 differenze (3 registers, 2 memories, 145 operations; 1 values that depend on the order that Verilator gives to the processes, 66% of the bits moved) | same: 3 regs 2 mems, 40% moved
+78 | same: 0 differenze (3 registers, 2 memories, 99 operations, 85% of the bits moved) | same: 3 regs 2 mems, 43% moved
+79 | same: 0 differenze (4 registers, 0 memories, 144 operations, 53% of the bits moved) | same: 4 regs 0 mems, 0% moved
+80 | same: 0 differenze (36 registers, 0 memories, 431 operations, 92% of the bits moved) | same: 36 regs 0 mems, 26% moved
+81 | same: 0 differenze (50 registers, 0 memories, 1088 operations, 94% of the bits moved) | same: 50 regs 0 mems, 23% moved
+82 | same: 0 differenze (86 registers, 0 memories, 595 operations, 88% of the bits moved) | same: 86 regs 0 mems, 22% moved
+83 | same: 0 differenze (1 registers, 1 memories, 207 operations, 77% of the bits moved) | same: 1 regs 1 mems, 65% moved
+84 | same: [clk=2@0,clk2=6@1] 0 differenze (8 registers, 1 memories, 106 operations, 25% of the bits moved) | same: 8 regs 1 mems, 16% moved
+85 | same: 0 differenze (53 registers, 0 memories, 900 operations, 89% of the bits moved) | same: 53 regs 0 mems, 35% moved
+86 | same: 0 differenze (1 registers, 1 memories, 106 operations, 30% of the bits moved) | same: 1 regs 1 mems, 8% moved
+87 | same: 0 differenze (38 registers, 0 memories, 509 operations, 90% of the bits moved) | same: 38 regs 0 mems, 28% moved
+88 | same: 0 differenze (66 registers, 0 memories, 1318 operations, 37% of the bits moved) | same: 66 regs 0 mems, 19% moved
+89 | same: 0 differenze (17 registers, 1 memories, 182 operations; 1 values that depend on the order that Verilator gives to the processes, 88% of the bits moved) | same: 17 regs 1 mems, 14% moved
+90 | same: 0 differenze (1 registers, 1 memories, 72 operations, 67% of the bits moved) | same: 1 regs 1 mems, 40% moved
+91 | same: 0 differenze (3 registers, 1 memories, 100 operations, 43% of the bits moved) | same: 3 regs 1 mems, 17% moved
+92 | same: 0 differenze (10 registers, 0 memories, 178 operations, 75% of the bits moved) | same: 10 regs 0 mems, 54% moved
+93 | same: 0 differenze (1 registers, 1 memories, 52 operations, 8% of the bits moved) | same: 1 regs 1 mems, 4% moved
+94 | same: 0 differenze (34 registers, 2 memories, 496 operations, 62% of the bits moved) | same: 34 regs 2 mems, 10% moved
+95 | same: 0 differenze (73 registers, 0 memories, 505 operations, 96% of the bits moved) | same: 73 regs 0 mems, 57% moved
+96 | same: 0 differenze (10 registers, 0 memories, 180 operations, 56% of the bits moved) | same: 10 regs 0 mems, 20% moved
+97 | same: 0 differenze (9 registers, 0 memories, 118 operations, 84% of the bits moved) | same: 9 regs 0 mems, 33% moved
+98 | same: 0 differenze (5 registers, 0 memories, 89 operations, 65% of the bits moved) | same: 5 regs 0 mems, 29% moved
+99 | same: [clk=2@0,clk2=6@1] 0 differenze (27 registers, 0 memories, 319 operations, 68% of the bits moved) | same: 27 regs 0 mems, 23% moved
+100 | same: 0 differenze (11 registers, 1 memories, 353 operations; 1 values that depend on the order that Verilator gives to the processes, 49% of the bits moved) | same: 11 regs 1 mems, 8% moved
+101 | same: 0 differenze (2 registers, 1 memories, 50 operations, 16% of the bits moved) | same: 2 regs 1 mems, 8% moved
+102 | same: 0 differenze (19 registers, 1 memories, 349 operations, 73% of the bits moved) | same: 19 regs 1 mems, 28% moved
+103 | same: 0 differenze (10 registers, 0 memories, 251 operations, 40% of the bits moved) | same: 10 regs 0 mems, 16% moved
+104 | same: 0 differenze (68 registers, 0 memories, 889 operations, 91% of the bits moved) | same: 68 regs 0 mems, 13% moved
+105 | same: [clk=2@0,clk2=6@1] 0 differenze (15 registers, 1 memories, 142 operations, 83% of the bits moved) | same: 15 regs 1 mems, 40% moved
+106 | same: [clk=2@0,clk2=6@1] 0 differenze (9 registers, 0 memories, 250 operations, 92% of the bits moved) | same: 9 regs 0 mems, 68% moved
+107 | same: 0 differenze (3 registers, 1 memories, 182 operations; 1 values that depend on the order that Verilator gives to the processes, 35% of the bits moved) | same: 3 regs 1 mems, 22% moved
+108 | same: 0 differenze (1 registers, 1 memories, 86 operations, 36% of the bits moved) | same: 1 regs 1 mems, 1% moved
+109 | same: 0 differenze (13 registers, 0 memories, 159 operations, 39% of the bits moved) | same: 13 regs 0 mems, 18% moved
+110 | same: 0 differenze (12 registers, 0 memories, 207 operations, 69% of the bits moved) | same: 12 regs 0 mems, 18% moved
+111 | same: 0 differenze (3 registers, 2 memories, 117 operations, 26% of the bits moved) | same: 3 regs 2 mems, 16% moved
+112 | same: 0 differenze (8 registers, 2 memories, 119 operations, 51% of the bits moved) | same: 8 regs 2 mems, 14% moved
+113 | same: [clk=2@0,clk2=6@1] 0 differenze (20 registers, 0 memories, 172 operations, 76% of the bits moved) | same: 20 regs 0 mems, 7% moved
+114 | same: [clk=2@0,clk2=6@1] 0 differenze (2 registers, 1 memories, 241 operations, 62% of the bits moved) | same: 2 regs 1 mems, 53% moved
+115 | same: 0 differenze (2 registers, 0 memories, 33 operations, 61% of the bits moved) | same: 2 regs 0 mems, 54% moved
+116 | same: 0 differenze (1 registers, 1 memories, 24 operations, 86% of the bits moved) | same: 1 regs 1 mems, 52% moved
+117 | same: 0 differenze (30 registers, 0 memories, 202 operations, 68% of the bits moved) | same: 30 regs 0 mems, 7% moved
+118 | same: [clk=2@0,clk2=6@1] 0 differenze (7 registers, 1 memories, 148 operations, 53% of the bits moved) | same: 7 regs 1 mems, 24% moved
+119 | same: 0 differenze (4 registers, 2 memories, 121 operations; 1 values that depend on the order that Verilator gives to the processes, 33% of the bits moved) | same: 4 regs 2 mems, 21% moved
+120 | same: 0 differenze (2 registers, 1 memories, 64 operations, 48% of the bits moved) | same: 2 regs 1 mems, 32% moved
+121 | same: 0 differenze (7 registers, 0 memories, 96 operations, 61% of the bits moved) | same: 7 regs 0 mems, 19% moved
+122 | same: 0 differenze (1 registers, 1 memories, 115 operations, 35% of the bits moved) | same: 1 regs 1 mems, 31% moved
+123 | same: [clk=2@0,clk2=6@1] 0 differenze (2 registers, 1 memories, 51 operations, 27% of the bits moved) | same: 2 regs 1 mems, 2% moved
+124 | same: 0 differenze (2 registers, 2 memories, 104 operations, 33% of the bits moved) | same: 2 regs 2 mems, 17% moved
+125 | same: 0 differenze (19 registers, 0 memories, 647 operations, 77% of the bits moved) | same: 19 regs 0 mems, 28% moved
+126 | same: 0 differenze (8 registers, 0 memories, 159 operations, 69% of the bits moved) | same: 8 regs 0 mems, 36% moved
+127 | same: 0 differenze (4 registers, 3 memories, 113 operations; 1 values that depend on the order that Verilator gives to the processes, 53% of the bits moved) | same: 4 regs 3 mems, 3% moved
+128 | same: 0 differenze (1 registers, 2 memories, 102 operations, 62% of the bits moved) | same: 1 regs 2 mems, 56% moved
+129 | same: 0 differenze (18 registers, 0 memories, 137 operations, 63% of the bits moved) | same: 18 regs 0 mems, 10% moved
+130 | same: 0 differenze (5 registers, 2 memories, 110 operations; 1 values that depend on the order that Verilator gives to the processes, 61% of the bits moved) | same: 5 regs 2 mems, 22% moved
+131 | same: 0 differenze (2 registers, 2 memories, 129 operations, 42% of the bits moved) | same: 2 regs 2 mems, 25% moved
+132 | same: 0 differenze (7 registers, 0 memories, 102 operations, 40% of the bits moved) | same: 7 regs 0 mems, 27% moved
+133 | same: 0 differenze (5 registers, 0 memories, 82 operations, 90% of the bits moved) | same: 5 regs 0 mems, 82% moved
+134 | same: [clk=2@0,clk2=6@1] 0 differenze (15 registers, 0 memories, 290 operations, 98% of the bits moved) | same: 15 regs 0 mems, 27% moved
+135 | same: 0 differenze (36 registers, 2 memories, 446 operations, 75% of the bits moved) | same: 36 regs 2 mems, 32% moved
+136 | same: 0 differenze (1 registers, 1 memories, 59 operations, 47% of the bits moved) | same: 1 regs 1 mems, 22% moved
+137 | same: 0 differenze (1 registers, 1 memories, 15 operations, 21% of the bits moved) | same: 1 regs 1 mems, 20% moved
+138 | same: 0 differenze (2 registers, 1 memories, 118 operations, 43% of the bits moved) | same: 2 regs 1 mems, 2% moved
+139 | same: 0 differenze (7 registers, 1 memories, 211 operations, 55% of the bits moved) | same: 7 regs 1 mems, 31% moved
+140 | same: 0 differenze (8 registers, 0 memories, 196 operations, 61% of the bits moved) | same: 8 regs 0 mems, 13% moved
+141 | same: 0 differenze (42 registers, 0 memories, 880 operations, 95% of the bits moved) | same: 42 regs 0 mems, 86% moved
+142 | same: [clk=2@0,clk2=6@1] 0 differenze (28 registers, 1 memories, 508 operations, 94% of the bits moved) | same: 28 regs 1 mems, 58% moved
+143 | same: 0 differenze (15 registers, 1 memories, 264 operations; 1 values that depend on the order that Verilator gives to the processes, 52% of the bits moved) | same: 15 regs 1 mems, 16% moved
+144 | same: 0 differenze (5 registers, 1 memories, 108 operations, 56% of the bits moved) | same: 5 regs 1 mems, 0% moved
+145 | same: 0 differenze (10 registers, 1 memories, 206 operations, 60% of the bits moved) | same: 10 regs 1 mems, 30% moved
+146 | same: 0 differenze (23 registers, 0 memories, 322 operations, 80% of the bits moved) | same: 23 regs 0 mems, 15% moved
+147 | same: 0 differenze (2 registers, 2 memories, 175 operations, 11% of the bits moved) | same: 2 regs 2 mems, 8% moved
+148 | same: 0 differenze (35 registers, 0 memories, 556 operations, 88% of the bits moved) | same: 35 regs 0 mems, 24% moved
+149 | same: 0 differenze (3 registers, 1 memories, 298 operations, 72% of the bits moved) | same: 3 regs 1 mems, 4% moved
+150 | same: [clk=2@0,clk2=6@1] 0 differenze (44 registers, 0 memories, 525 operations, 74% of the bits moved) | same: 44 regs 0 mems, 26% moved
+151 | same: 0 differenze (1 registers, 2 memories, 154 operations, 48% of the bits moved) | same: 1 regs 2 mems, 38% moved
+152 | same: 0 differenze (1 registers, 1 memories, 153 operations, 18% of the bits moved) | same: 1 regs 1 mems, 16% moved
+153 | same: 0 differenze (22 registers, 0 memories, 539 operations, 60% of the bits moved) | same: 22 regs 0 mems, 21% moved
+154 | same: 0 differenze (21 registers, 1 memories, 330 operations, 89% of the bits moved) | same: 21 regs 1 mems, 23% moved
+155 | same: 0 differenze (4 registers, 0 memories, 23 operations, 10% of the bits moved) | same: 4 regs 0 mems, 10% moved
+156 | same: 0 differenze (6 registers, 0 memories, 130 operations, 20% of the bits moved) | same: 6 regs 0 mems, 11% moved
+157 | same: 0 differenze (9 registers, 0 memories, 172 operations, 60% of the bits moved) | same: 9 regs 0 mems, 39% moved
+158 | same: 0 differenze (3 registers, 0 memories, 22 operations, 22% of the bits moved) | same: 3 regs 0 mems, 9% moved
+159 | same: 0 differenze (20 registers, 1 memories, 294 operations, 90% of the bits moved) | same: 20 regs 1 mems, 59% moved
+160 | same: 0 differenze (66 registers, 0 memories, 971 operations, 98% of the bits moved) | same: 66 regs 0 mems, 42% moved
+161 | same: 0 differenze (17 registers, 0 memories, 498 operations, 79% of the bits moved) | same: 17 regs 0 mems, 43% moved
+162 | same: 0 differenze (19 registers, 0 memories, 412 operations, 55% of the bits moved) | same: 19 regs 0 mems, 16% moved
+163 | same: 0 differenze (34 registers, 0 memories, 531 operations, 86% of the bits moved) | same: 34 regs 0 mems, 21% moved
+164 | same: [clk=2@0,clk2=6@1] 0 differenze (36 registers, 0 memories, 303 operations, 93% of the bits moved) | same: 36 regs 0 mems, 13% moved
+165 | same: 0 differenze (10 registers, 1 memories, 157 operations, 62% of the bits moved) | same: 10 regs 1 mems, 25% moved
+166 | same: 0 differenze (11 registers, 0 memories, 133 operations, 74% of the bits moved) | same: 11 regs 0 mems, 53% moved
+167 | same: 0 differenze (4 registers, 0 memories, 33 operations, 27% of the bits moved) | same: 4 regs 0 mems, 21% moved
+168 | same: 0 differenze (4 registers, 1 memories, 108 operations, 50% of the bits moved) | same: 4 regs 1 mems, 10% moved
+169 | same: 0 differenze (15 registers, 0 memories, 155 operations, 96% of the bits moved) | same: 15 regs 0 mems, 54% moved
+170 | same: 0 differenze (2 registers, 2 memories, 236 operations, 30% of the bits moved) | same: 2 regs 2 mems, 18% moved
+171 | same: 0 differenze (12 registers, 1 memories, 215 operations, 48% of the bits moved) | same: 12 regs 1 mems, 3% moved
+172 | same: 0 differenze (33 registers, 0 memories, 333 operations, 95% of the bits moved) | same: 33 regs 0 mems, 44% moved
+173 | same: 0 differenze (68 registers, 0 memories, 845 operations, 83% of the bits moved) | same: 68 regs 0 mems, 22% moved
+174 | same: 0 differenze (1 registers, 1 memories, 118 operations, 51% of the bits moved) | same: 1 regs 1 mems, 12% moved
+175 | same: 0 differenze (9 registers, 1 memories, 123 operations, 73% of the bits moved) | same: 9 regs 1 mems, 24% moved
+176 | same: 0 differenze (28 registers, 0 memories, 258 operations, 81% of the bits moved) | same: 28 regs 0 mems, 36% moved
+177 | same: 0 differenze (10 registers, 0 memories, 124 operations, 75% of the bits moved) | same: 10 regs 0 mems, 53% moved
+178 | same: 0 differenze (1 registers, 1 memories, 124 operations, 62% of the bits moved) | same: 1 regs 1 mems, 62% moved
+179 | same: 0 differenze (7 registers, 0 memories, 113 operations, 66% of the bits moved) | same: 7 regs 0 mems, 45% moved
+180 | same: 0 differenze (36 registers, 2 memories, 450 operations, 83% of the bits moved) | same: 36 regs 2 mems, 60% moved
+181 | same: 0 differenze (9 registers, 0 memories, 128 operations, 91% of the bits moved) | same: 9 regs 0 mems, 81% moved
+182 | same: 0 differenze (10 registers, 0 memories, 266 operations, 74% of the bits moved) | same: 10 regs 0 mems, 38% moved
+183 | same: 0 differenze (7 registers, 1 memories, 102 operations; 1 values that depend on the order that Verilator gives to the processes, 75% of the bits moved) | same: 7 regs 1 mems, 35% moved
+184 | same: 0 differenze (1 registers, 2 memories, 132 operations, 76% of the bits moved) | same: 1 regs 2 mems, 56% moved
+185 | same: 0 differenze (1 registers, 2 memories, 95 operations, 66% of the bits moved) | same: 1 regs 2 mems, 44% moved
+186 | same: 0 differenze (9 registers, 0 memories, 99 operations, 61% of the bits moved) | same: 9 regs 0 mems, 7% moved
+187 | same: 0 differenze (10 registers, 0 memories, 240 operations, 70% of the bits moved) | same: 10 regs 0 mems, 33% moved
+188 | same: [clk=2@0,clk2=6@1] 0 differenze (12 registers, 0 memories, 168 operations, 73% of the bits moved) | same: 12 regs 0 mems, 47% moved
+189 | same: 0 differenze (6 registers, 0 memories, 66 operations, 55% of the bits moved) | same: 6 regs 0 mems, 21% moved
+190 | same: 0 differenze (69 registers, 1 memories, 597 operations, 86% of the bits moved) | same: 69 regs 1 mems, 32% moved
+191 | same: 0 differenze (33 registers, 0 memories, 240 operations, 77% of the bits moved) | same: 33 regs 0 mems, 20% moved
+192 | same: 0 differenze (12 registers, 0 memories, 194 operations, 45% of the bits moved) | same: 12 regs 0 mems, 12% moved
+193 | same: 0 differenze (42 registers, 0 memories, 1077 operations, 89% of the bits moved) | same: 42 regs 0 mems, 27% moved
+194 | same: [clk=2@0,clk2=6@1] 0 differenze (30 registers, 1 memories, 228 operations, 98% of the bits moved) | same: 30 regs 1 mems, 58% moved
+195 | same: 0 differenze (8 registers, 1 memories, 166 operations; 1 values that depend on the order that Verilator gives to the processes, 47% of the bits moved) | same: 8 regs 1 mems, 7% moved
+196 | same: 0 differenze (1 registers, 1 memories, 140 operations, 23% of the bits moved) | same: 1 regs 1 mems, 16% moved
+197 | same: 0 differenze (7 registers, 0 memories, 108 operations, 34% of the bits moved) | same: 7 regs 0 mems, 12% moved
+198 | same: 0 differenze (18 registers, 0 memories, 236 operations, 46% of the bits moved) | same: 18 regs 0 mems, 7% moved
+199 | same: 0 differenze (4 registers, 1 memories, 106 operations; 1 values that depend on the order that Verilator gives to the processes, 57% of the bits moved) | same: 4 regs 1 mems, 52% moved
+200 | same: 0 differenze (2 registers, 1 memories, 60 operations, 46% of the bits moved) | same: 2 regs 1 mems, 42% moved
+201 | same: 0 differenze (41 registers, 0 memories, 447 operations; 1 values that depend on the order that Verilator gives to the processes, 76% of the bits moved) | same: 41 regs 0 mems, 26% moved
+202 | same: 0 differenze (3 registers, 3 memories, 172 operations, 68% of the bits moved) | same: 3 regs 3 mems, 42% moved
+203 | same: 0 differenze (11 registers, 0 memories, 175 operations, 67% of the bits moved) | same: 11 regs 0 mems, 51% moved
+204 | same: 0 differenze (29 registers, 0 memories, 236 operations, 66% of the bits moved) | same: 29 regs 0 mems, 11% moved
+205 | same: 0 differenze (1 registers, 1 memories, 50 operations, 62% of the bits moved) | same: 1 regs 1 mems, 20% moved
+206 | same: 0 differenze (2 registers, 0 memories, 39 operations, 17% of the bits moved) | same: 2 regs 0 mems, 10% moved
+207 | same: 0 differenze (20 registers, 0 memories, 676 operations; 1 values that depend on the order that Verilator gives to the processes, 79% of the bits moved) | two answers: {'plain': 1, 'O0': 0, 'O3': 1, 'pub': 0, 'x0': 1, 'nolp': 1} first: tick 376 rr ours ['0x0'] verilator ['0x7'] | 20 regs 0 mems, 27% moved
+208 | same: 0 differenze (1 registers, 1 memories, 84 operations, 57% of the bits moved) | same: 1 regs 1 mems, 20% moved
+209 | same: 0 differenze (14 registers, 0 memories, 187 operations, 21% of the bits moved) | same: 14 regs 0 mems, 3% moved
+210 | same: 0 differenze (28 registers, 1 memories, 236 operations, 70% of the bits moved) | same: 28 regs 1 mems, 8% moved
+211 | same: 0 differenze (50 registers, 0 memories, 389 operations, 92% of the bits moved) | same: 50 regs 0 mems, 8% moved
+212 | same: 0 differenze (2 registers, 2 memories, 122 operations, 45% of the bits moved) | same: 2 regs 2 mems, 14% moved
+213 | same: [clk=2@0,clk2=6@1] 0 differenze (12 registers, 0 memories, 169 operations, 100% of the bits moved) | same: 12 regs 0 mems, 49% moved
+214 | same: 0 differenze (1 registers, 2 memories, 175 operations, 86% of the bits moved) | same: 1 regs 2 mems, 70% moved
+215 | same: 0 differenze (36 registers, 1 memories, 282 operations, 73% of the bits moved) | same: 36 regs 1 mems, 6% moved
+216 | same: 0 differenze (3 registers, 1 memories, 82 operations, 27% of the bits moved) | same: 3 regs 1 mems, 17% moved
+217 | same: 0 differenze (18 registers, 0 memories, 140 operations, 79% of the bits moved) | same: 18 regs 0 mems, 32% moved
+218 | same: 0 differenze (10 registers, 1 memories, 126 operations, 56% of the bits moved) | same: 10 regs 1 mems, 35% moved
+219 | same: [clk=2@0,clk2=6@1] 0 differenze (11 registers, 2 memories, 172 operations, 93% of the bits moved) | same: 11 regs 2 mems, 41% moved
+220 | same: 0 differenze (7 registers, 0 memories, 101 operations, 58% of the bits moved) | same: 7 regs 0 mems, 25% moved
+221 | same: 0 differenze (17 registers, 0 memories, 366 operations, 25% of the bits moved) | same: 17 regs 0 mems, 10% moved
+222 | same: 0 differenze (19 registers, 0 memories, 238 operations, 57% of the bits moved) | same: 19 regs 0 mems, 37% moved
+223 | same: 0 differenze (14 registers, 1 memories, 325 operations, 66% of the bits moved) | same: 14 regs 1 mems, 26% moved
+224 | same: 0 differenze (1 registers, 1 memories, 104 operations, 40% of the bits moved) | same: 1 regs 1 mems, 39% moved
+225 | same: [clk=2@0,clk2=6@1] 0 differenze (14 registers, 0 memories, 135 operations, 29% of the bits moved) | same: 14 regs 0 mems, 2% moved
+226 | same: 0 differenze (34 registers, 1 memories, 255 operations, 92% of the bits moved) | same: 34 regs 1 mems, 41% moved
+227 | same: 0 differenze (3 registers, 2 memories, 118 operations, 44% of the bits moved) | same: 3 regs 2 mems, 38% moved
+228 | same: 0 differenze (8 registers, 0 memories, 116 operations, 81% of the bits moved) | same: 8 regs 0 mems, 46% moved
+229 | same: 0 differenze (69 registers, 0 memories, 705 operations, 97% of the bits moved) | same: 69 regs 0 mems, 27% moved
+230 | same: 0 differenze (19 registers, 1 memories, 237 operations, 96% of the bits moved) | same: 19 regs 1 mems, 43% moved
+231 | same: 0 differenze (3 registers, 1 memories, 197 operations, 84% of the bits moved) | same: 3 regs 1 mems, 52% moved
+232 | same: [clk=2@0,clk2=6@1] 0 differenze (8 registers, 0 memories, 61 operations, 50% of the bits moved) | same: 8 regs 0 mems, 13% moved
+233 | same: 0 differenze (39 registers, 0 memories, 473 operations; 1 values that depend on the order that Verilator gives to the processes, 59% of the bits moved) | same: 39 regs 0 mems, 16% moved
+234 | same: 0 differenze (8 registers, 1 memories, 148 operations; 1 values that depend on the order that Verilator gives to the processes, 84% of the bits moved) | same: 8 regs 1 mems, 25% moved
+235 | same: 0 differenze (1 registers, 3 memories, 197 operations, 87% of the bits moved) | same: 1 regs 3 mems, 49% moved
+236 | same: 0 differenze (8 registers, 0 memories, 113 operations, 39% of the bits moved) | same: 8 regs 0 mems, 19% moved
+237 | same: 0 differenze (20 registers, 0 memories, 368 operations, 97% of the bits moved) | same: 20 regs 0 mems, 63% moved
+238 | same: 0 differenze (2 registers, 0 memories, 30 operations, 24% of the bits moved) | same: 2 regs 0 mems, 4% moved
+239 | same: 0 differenze (12 registers, 0 memories, 157 operations; 1 values that depend on the order that Verilator gives to the processes, 51% of the bits moved) | same: 12 regs 0 mems, 28% moved
+240 | same: [clk=2@0,clk2=6@1] 0 differenze (36 registers, 0 memories, 648 operations, 87% of the bits moved) | same: 36 regs 0 mems, 29% moved
+241 | same: 0 differenze (38 registers, 1 memories, 263 operations, 88% of the bits moved) | same: 38 regs 1 mems, 33% moved
+242 | same: 0 differenze (2 registers, 1 memories, 128 operations, 36% of the bits moved) | same: 2 regs 1 mems, 20% moved
+243 | same: 0 differenze (3 registers, 3 memories, 194 operations; 1 values that depend on the order that Verilator gives to the processes, 44% of the bits moved) | same: 3 regs 3 mems, 32% moved
+244 | same: 0 differenze (10 registers, 0 memories, 186 operations, 68% of the bits moved) | same: 10 regs 0 mems, 9% moved
+245 | same: 0 differenze (7 registers, 0 memories, 118 operations, 65% of the bits moved) | same: 7 regs 0 mems, 53% moved
+246 | same: 0 differenze (17 registers, 0 memories, 100 operations, 91% of the bits moved) | same: 17 regs 0 mems, 24% moved
+247 | same: 0 differenze (36 registers, 0 memories, 526 operations, 86% of the bits moved) | same: 36 regs 0 mems, 49% moved
+248 | same: 0 differenze (6 registers, 0 memories, 62 operations, 36% of the bits moved) | same: 6 regs 0 mems, 22% moved
+249 | same: 0 differenze (3 registers, 2 memories, 135 operations; 1 values that depend on the order that Verilator gives to the processes, 76% of the bits moved) | same: 3 regs 2 mems, 74% moved
+250 | same: 0 differenze (3 registers, 1 memories, 98 operations, 60% of the bits moved) | same: 3 regs 1 mems, 52% moved
+251 | same: 0 differenze (20 registers, 0 memories, 181 operations, 43% of the bits moved) | same: 20 regs 0 mems, 17% moved
+252 | same: 0 differenze (9 registers, 0 memories, 175 operations, 92% of the bits moved) | same: 9 regs 0 mems, 19% moved
+253 | same: 0 differenze (1 registers, 1 memories, 68 operations, 37% of the bits moved) | same: 1 regs 1 mems, 15% moved
+254 | same: 0 differenze (3 registers, 0 memories, 30 operations, 12% of the bits moved) | same: 3 regs 0 mems, 8% moved
+255 | same: 0 differenze (13 registers, 0 memories, 120 operations, 75% of the bits moved) | same: 13 regs 0 mems, 44% moved
+256 | same: 0 differenze (2 registers, 2 memories, 183 operations, 26% of the bits moved) | same: 2 regs 2 mems, 18% moved
+257 | same: 0 differenze (1 registers, 1 memories, 122 operations, 28% of the bits moved) | same: 1 regs 1 mems, 27% moved
+258 | same: 0 differenze (5 registers, 0 memories, 67 operations, 38% of the bits moved) | same: 5 regs 0 mems, 27% moved
+259 | same: 0 differenze (1 registers, 2 memories, 169 operations, 36% of the bits moved) | same: 1 regs 2 mems, 32% moved
+260 | same: 0 differenze (19 registers, 1 memories, 75 operations, 45% of the bits moved) | same: 19 regs 1 mems, 11% moved
+261 | same: [clk=2@0,clk2=6@1] 0 differenze (9 registers, 0 memories, 185 operations; 1 values that depend on the order that Verilator gives to the processes, 96% of the bits moved) | same: 9 regs 0 mems, 14% moved
+262 | same: 0 differenze (7 registers, 1 memories, 94 operations, 66% of the bits moved) | same: 7 regs 1 mems, 35% moved
+263 | same: 0 differenze (13 registers, 0 memories, 405 operations, 45% of the bits moved) | same: 13 regs 0 mems, 15% moved
+264 | same: 0 differenze (9 registers, 1 memories, 296 operations, 85% of the bits moved) | same: 9 regs 1 mems, 48% moved
+265 | same: 0 differenze (11 registers, 2 memories, 262 operations; 1 values that depend on the order that Verilator gives to the processes, 66% of the bits moved) | same: 11 regs 2 mems, 8% moved
+266 | same: 0 differenze (2 registers, 2 memories, 102 operations, 44% of the bits moved) | same: 2 regs 2 mems, 31% moved
+267 | same: 0 differenze (3 registers, 2 memories, 84 operations, 56% of the bits moved) | same: 3 regs 2 mems, 44% moved
+268 | same: 0 differenze (1 registers, 1 memories, 63 operations, 28% of the bits moved) | same: 1 regs 1 mems, 19% moved
+269 | same: 0 differenze (34 registers, 0 memories, 401 operations, 86% of the bits moved) | same: 34 regs 0 mems, 5% moved
+270 | same: 0 differenze (15 registers, 1 memories, 329 operations; 1 values that depend on the order that Verilator gives to the processes, 57% of the bits moved) | same: 15 regs 1 mems, 12% moved
+271 | same: 0 differenze (4 registers, 1 memories, 273 operations, 19% of the bits moved) | same: 4 regs 1 mems, 8% moved
+272 | same: 0 differenze (4 registers, 0 memories, 47 operations, 31% of the bits moved) | same: 4 regs 0 mems, 10% moved
+273 | same: 0 differenze (19 registers, 0 memories, 282 operations, 24% of the bits moved) | same: 19 regs 0 mems, 11% moved
+274 | same: 0 differenze (22 registers, 1 memories, 293 operations, 68% of the bits moved) | same: 22 regs 1 mems, 20% moved
+275 | same: 0 differenze (9 registers, 1 memories, 200 operations, 45% of the bits moved) | same: 9 regs 1 mems, 25% moved
+276 | same: 0 differenze (18 registers, 1 memories, 195 operations, 76% of the bits moved) | same: 18 regs 1 mems, 11% moved
+277 | same: 0 differenze (3 registers, 2 memories, 223 operations; 2 values that depend on the order that Verilator gives to the processes, 7% of the bits moved) | same: 3 regs 2 mems, 2% moved
+278 | same: 0 differenze (18 registers, 0 memories, 87 operations, 66% of the bits moved) | same: 18 regs 0 mems, 9% moved
+279 | same: 0 differenze (18 registers, 0 memories, 244 operations, 78% of the bits moved) | same: 18 regs 0 mems, 40% moved
+280 | same: 0 differenze (20 registers, 0 memories, 112 operations, 87% of the bits moved) | same: 20 regs 0 mems, 32% moved
+281 | same: 0 differenze (13 registers, 2 memories, 222 operations, 91% of the bits moved) | same: 13 regs 2 mems, 19% moved
+282 | same: 0 differenze (21 registers, 1 memories, 343 operations, 53% of the bits moved) | same: 21 regs 1 mems, 17% moved
+283 | same: 0 differenze (6 registers, 0 memories, 53 operations, 55% of the bits moved) | same: 6 regs 0 mems, 43% moved
+284 | same: 0 differenze (19 registers, 0 memories, 821 operations, 91% of the bits moved) | same: 19 regs 0 mems, 27% moved
+285 | same: 0 differenze (10 registers, 1 memories, 235 operations, 58% of the bits moved) | same: 10 regs 1 mems, 28% moved
+286 | same: 0 differenze (2 registers, 1 memories, 52 operations, 45% of the bits moved) | same: 2 regs 1 mems, 28% moved
+287 | same: 0 differenze (9 registers, 1 memories, 68 operations, 66% of the bits moved) | same: 9 regs 1 mems, 47% moved
+288 | same: 0 differenze (26 registers, 1 memories, 379 operations, 80% of the bits moved) | same: 26 regs 1 mems, 25% moved
+289 | same: 0 differenze (19 registers, 0 memories, 204 operations, 76% of the bits moved) | same: 19 regs 0 mems, 24% moved
+290 | same: 0 differenze (4 registers, 0 memories, 39 operations, 40% of the bits moved) | same: 4 regs 0 mems, 10% moved
+291 | same: [clk=2@0,clk2=6@1] 0 differenze (11 registers, 1 memories, 167 operations, 46% of the bits moved) | same: 11 regs 1 mems, 36% moved
+292 | same: 0 differenze (19 registers, 0 memories, 203 operations, 72% of the bits moved) | same: 19 regs 0 mems, 11% moved
+293 | same: 0 differenze (1 registers, 1 memories, 214 operations, 92% of the bits moved) | same: 1 regs 1 mems, 8% moved
+294 | two answers: [clk=2@0,clk2=6@1] DIFFERENZA tick 25: register memq_294.m0[0]: ours 0x1, Verilator 0x6032f079c500000001 / DIFFERENZA tick 25: register memq_294.m0[1]: ours 0x9e963072a70f010f6a, Verilator 0xf010f6a ( | same: 4 regs 0 mems, 32% moved
+295 | same: 0 differenze (9 registers, 1 memories, 199 operations, 60% of the bits moved) | same: 9 regs 1 mems, 21% moved
+296 | same: 0 differenze (17 registers, 0 memories, 163 operations, 72% of the bits moved) | same: 17 regs 0 mems, 45% moved
+297 | same: 0 differenze (17 registers, 0 memories, 280 operations, 71% of the bits moved) | same: 17 regs 0 mems, 11% moved
+298 | same: 0 differenze (19 registers, 1 memories, 262 operations, 88% of the bits moved) | same: 19 regs 1 mems, 32% moved
+299 | same: [clk=2@0,clk2=6@1] 0 differenze (3 registers, 2 memories, 123 operations, 50% of the bits moved) | same: 3 regs 2 mems, 15% moved
+300 | same: 0 differenze (23 registers, 0 memories, 271 operations, 90% of the bits moved) | same: 23 regs 0 mems, 18% moved
+301 | same: 0 differenze (8 registers, 1 memories, 133 operations, 41% of the bits moved) | same: 8 regs 1 mems, 29% moved
+302 | same: 0 differenze (20 registers, 0 memories, 154 operations; 1 values that depend on the order that Verilator gives to the processes, 81% of the bits moved) | same: 20 regs 0 mems, 54% moved
+303 | same: [clk=2@0,clk2=6@1] 0 differenze (17 registers, 1 memories, 397 operations; 1 values that depend on the order that Verilator gives to the processes, 70% of the bits moved) | same: 17 regs 1 mems, 25% moved
+304 | same: 0 differenze (8 registers, 1 memories, 98 operations, 25% of the bits moved) | same: 8 regs 1 mems, 9% moved
+305 | same: 0 differenze (7 registers, 1 memories, 65 operations, 40% of the bits moved) | same: 7 regs 1 mems, 18% moved
+306 | same: 0 differenze (22 registers, 0 memories, 154 operations, 72% of the bits moved) | same: 22 regs 0 mems, 28% moved
+307 | same: 0 differenze (13 registers, 0 memories, 148 operations, 42% of the bits moved) | same: 13 regs 0 mems, 42% moved
+308 | same: 0 differenze (19 registers, 0 memories, 324 operations; 1 values that depend on the order that Verilator gives to the processes, 77% of the bits moved) | same: 19 regs 0 mems, 46% moved
+309 | same: 0 differenze (2 registers, 1 memories, 108 operations, 15% of the bits moved) | same: 2 regs 1 mems, 13% moved
+310 | same: 0 differenze (9 registers, 0 memories, 121 operations, 26% of the bits moved) | same: 9 regs 0 mems, 11% moved
+311 | same: 0 differenze (19 registers, 1 memories, 178 operations, 79% of the bits moved) | same: 19 regs 1 mems, 49% moved
+312 | same: 0 differenze (1 registers, 1 memories, 77 operations, 67% of the bits moved) | same: 1 regs 1 mems, 63% moved
+313 | same: 0 differenze (10 registers, 1 memories, 52 operations, 77% of the bits moved) | same: 10 regs 1 mems, 38% moved
+314 | same: 0 differenze (11 registers, 0 memories, 79 operations, 69% of the bits moved) | same: 11 regs 0 mems, 10% moved
+315 | same: 0 differenze (14 registers, 0 memories, 184 operations, 40% of the bits moved) | same: 14 regs 0 mems, 16% moved
+316 | same: 0 differenze (10 registers, 0 memories, 123 operations, 77% of the bits moved) | same: 10 regs 0 mems, 29% moved
+317 | same: 0 differenze (31 registers, 0 memories, 297 operations, 87% of the bits moved) | same: 31 regs 0 mems, 7% moved
+318 | same: 0 differenze (14 registers, 0 memories, 136 operations, 46% of the bits moved) | same: 14 regs 0 mems, 17% moved
+319 | same: 0 differenze (2 registers, 2 memories, 108 operations, 46% of the bits moved) | same: 2 regs 2 mems, 6% moved
+320 | same: [clk=2@0,clk2=6@1] 0 differenze (20 registers, 0 memories, 398 operations; 1 values that depend on the order that Verilator gives to the processes, 46% of the bits moved) | same: 20 regs 0 mems, 14% moved
+321 | same: 0 differenze (5 registers, 0 memories, 29 operations, 74% of the bits moved) | same: 5 regs 0 mems, 32% moved
+322 | same: 0 differenze (35 registers, 0 memories, 193 operations, 84% of the bits moved) | same: 35 regs 0 mems, 30% moved
+323 | same: 0 differenze (1 registers, 1 memories, 273 operations, 64% of the bits moved) | same: 1 regs 1 mems, 60% moved
+324 | same: 0 differenze (2 registers, 0 memories, 27 operations, 22% of the bits moved) | same: 2 regs 0 mems, 10% moved
+325 | same: [clk=2@0,clk2=6@1] 0 differenze (15 registers, 0 memories, 509 operations, 98% of the bits moved) | same: 15 regs 0 mems, 43% moved
+326 | same: [clk=2@0,clk2=6@1] 0 differenze (21 registers, 0 memories, 279 operations; 1 values that depend on the order that Verilator gives to the processes, 80% of the bits moved) | same: 21 regs 0 mems, 27% moved
+327 | same: 0 differenze (36 registers, 0 memories, 728 operations, 56% of the bits moved) | same: 36 regs 0 mems, 30% moved
+328 | same: 0 differenze (1 registers, 1 memories, 98 operations, 39% of the bits moved) | same: 1 regs 1 mems, 16% moved
+329 | same: 0 differenze (19 registers, 0 memories, 443 operations, 77% of the bits moved) | same: 19 regs 0 mems, 41% moved
+330 | same: 0 differenze (9 registers, 0 memories, 296 operations, 72% of the bits moved) | same: 9 regs 0 mems, 32% moved
+331 | same: 0 differenze (2 registers, 2 memories, 58 operations, 61% of the bits moved) | same: 2 regs 2 mems, 11% moved
+332 | same: 0 differenze (1 registers, 1 memories, 127 operations, 41% of the bits moved) | same: 1 regs 1 mems, 26% moved
+333 | same: 0 differenze (9 registers, 0 memories, 91 operations, 61% of the bits moved) | same: 9 regs 0 mems, 20% moved
+334 | same: 0 differenze (3 registers, 1 memories, 130 operations, 51% of the bits moved) | same: 3 regs 1 mems, 43% moved
+335 | same: 0 differenze (7 registers, 0 memories, 111 operations, 61% of the bits moved) | same: 7 regs 0 mems, 38% moved
+336 | same: 0 differenze (3 registers, 1 memories, 100 operations, 64% of the bits moved) | same: 3 regs 1 mems, 50% moved
+337 | same: 0 differenze (1 registers, 1 memories, 54 operations, 22% of the bits moved) | same: 1 regs 1 mems, 14% moved
+338 | same: 0 differenze (9 registers, 1 memories, 291 operations, 67% of the bits moved) | same: 9 regs 1 mems, 19% moved
+339 | same: 0 differenze (8 registers, 0 memories, 106 operations, 27% of the bits moved) | same: 8 regs 0 mems, 13% moved
+340 | same: 0 differenze (9 registers, 0 memories, 206 operations, 69% of the bits moved) | same: 9 regs 0 mems, 52% moved
+341 | same: 0 differenze (8 registers, 1 memories, 44 operations, 47% of the bits moved) | same: 8 regs 1 mems, 23% moved
+342 | same: 0 differenze (19 registers, 0 memories, 229 operations, 64% of the bits moved) | same: 19 regs 0 mems, 34% moved
+343 | same: 0 differenze (1 registers, 1 memories, 37 operations, 22% of the bits moved) | same: 1 regs 1 mems, 17% moved
+344 | same: 0 differenze (1 registers, 1 memories, 16 operations, 4% of the bits moved) | same: 1 regs 1 mems, 4% moved
+345 | same: 0 differenze (3 registers, 1 memories, 162 operations, 52% of the bits moved) | same: 3 regs 1 mems, 25% moved
+346 | same: 0 differenze (53 registers, 0 memories, 405 operations, 91% of the bits moved) | same: 53 regs 0 mems, 29% moved
+347 | same: 0 differenze (18 registers, 0 memories, 196 operations, 94% of the bits moved) | same: 18 regs 0 mems, 88% moved
+348 | same: 0 differenze (27 registers, 0 memories, 310 operations, 57% of the bits moved) | same: 27 regs 0 mems, 11% moved
+349 | same: 0 differenze (10 registers, 0 memories, 229 operations, 55% of the bits moved) | same: 10 regs 0 mems, 34% moved
+350 | same: 0 differenze (17 registers, 1 memories, 245 operations, 34% of the bits moved) | same: 17 regs 1 mems, 9% moved
+351 | same: [clk=2@0,clk2=6@1] 0 differenze (19 registers, 1 memories, 194 operations, 62% of the bits moved) | same: 19 regs 1 mems, 32% moved
+352 | same: 0 differenze (7 registers, 0 memories, 167 operations, 47% of the bits moved) | same: 7 regs 0 mems, 33% moved
+353 | same: 0 differenze (3 registers, 2 memories, 160 operations, 55% of the bits moved) | same: 3 regs 2 mems, 51% moved
+354 | same: 0 differenze (12 registers, 1 memories, 108 operations, 85% of the bits moved) | same: 12 regs 1 mems, 29% moved
+355 | stop: [clk=2@0,clk2=6@1] memq_355.m0: made with = by a clocked process and read by another one (the order is not defined) | -: 
+356 | same: 0 differenze (26 registers, 1 memories, 357 operations; 1 values that depend on the order that Verilator gives to the processes, 97% of the bits moved) | same: 26 regs 1 mems, 45% moved
+357 | same: 0 differenze (23 registers, 0 memories, 364 operations, 61% of the bits moved) | same: 23 regs 0 mems, 20% moved
+358 | same: 0 differenze (10 registers, 0 memories, 213 operations; 1 values that depend on the order that Verilator gives to the processes, 36% of the bits moved) | same: 10 regs 0 mems, 14% moved
+359 | same: 0 differenze (35 registers, 1 memories, 209 operations, 80% of the bits moved) | same: 35 regs 1 mems, 5% moved
+360 | same: 0 differenze (1 registers, 1 memories, 129 operations, 34% of the bits moved) | same: 1 regs 1 mems, 25% moved
+361 | same: [clk=2@0,clk2=6@1] 0 differenze (19 registers, 1 memories, 367 operations, 63% of the bits moved) | same: 19 regs 1 mems, 15% moved
+362 | same: 0 differenze (3 registers, 2 memories, 106 operations; 2 values that depend on the order that Verilator gives to the processes, 62% of the bits moved) | same: 3 regs 2 mems, 37% moved
+363 | same: 0 differenze (1 registers, 1 memories, 75 operations, 38% of the bits moved) | same: 1 regs 1 mems, 17% moved
+364 | same: 0 differenze (3 registers, 1 memories, 48 operations, 48% of the bits moved) | same: 3 regs 1 mems, 6% moved
+365 | same: 0 differenze (10 registers, 0 memories, 66 operations, 15% of the bits moved) | same: 10 regs 0 mems, 2% moved
+366 | same: [clk=2@0,clk2=6@1] 0 differenze (10 registers, 1 memories, 167 operations, 58% of the bits moved) | same: 10 regs 1 mems, 31% moved
+367 | same: 0 differenze (15 registers, 1 memories, 132 operations, 71% of the bits moved) | same: 15 regs 1 mems, 35% moved
+368 | same: 0 differenze (1 registers, 1 memories, 168 operations, 84% of the bits moved) | same: 1 regs 1 mems, 37% moved
+369 | same: 0 differenze (10 registers, 0 memories, 349 operations, 72% of the bits moved) | same: 10 regs 0 mems, 36% moved
+370 | same: 0 differenze (6 registers, 0 memories, 99 operations, 23% of the bits moved) | same: 6 regs 0 mems, 10% moved
+371 | same: 0 differenze (9 registers, 1 memories, 161 operations, 59% of the bits moved) | same: 9 regs 1 mems, 20% moved
+372 | same: 0 differenze (7 registers, 1 memories, 78 operations, 72% of the bits moved) | same: 7 regs 1 mems, 12% moved
+373 | same: 0 differenze (18 registers, 1 memories, 357 operations, 72% of the bits moved) | same: 18 regs 1 mems, 51% moved
+374 | same: 0 differenze (1 registers, 1 memories, 32 operations, 25% of the bits moved) | same: 1 regs 1 mems, 10% moved
+375 | same: 0 differenze (43 registers, 0 memories, 560 operations, 71% of the bits moved) | same: 43 regs 0 mems, 43% moved
+376 | same: 0 differenze (1 registers, 1 memories, 76 operations, 38% of the bits moved) | same: 1 regs 1 mems, 12% moved
+377 | same: 0 differenze (9 registers, 0 memories, 31 operations, 65% of the bits moved) | same: 9 regs 0 mems, 16% moved
+378 | same: 0 differenze (1 registers, 1 memories, 34 operations, 12% of the bits moved) | same: 1 regs 1 mems, 6% moved
+379 | same: 0 differenze (3 registers, 1 memories, 56 operations, 61% of the bits moved) | same: 3 regs 1 mems, 44% moved
+380 | same: 0 differenze (35 registers, 0 memories, 394 operations, 72% of the bits moved) | same: 35 regs 0 mems, 36% moved
+381 | same: 0 differenze (14 registers, 0 memories, 220 operations, 49% of the bits moved) | same: 14 regs 0 mems, 26% moved
+382 | same: 0 differenze (1 registers, 1 memories, 176 operations, 36% of the bits moved) | same: 1 regs 1 mems, 20% moved
+383 | same: 0 differenze (3 registers, 3 memories, 377 operations; 1 values that depend on the order that Verilator gives to the processes, 56% of the bits moved) | same: 3 regs 3 mems, 37% moved
+384 | same: 0 differenze (1 registers, 1 memories, 39 operations, 32% of the bits moved) | same: 1 regs 1 mems, 4% moved
+385 | same: 0 differenze (24 registers, 1 memories, 145 operations, 49% of the bits moved) | same: 24 regs 1 mems, 11% moved
+386 | same: 0 differenze (11 registers, 0 memories, 289 operations, 50% of the bits moved) | same: 11 regs 0 mems, 17% moved
+387 | same: 0 differenze (7 registers, 1 memories, 74 operations, 39% of the bits moved) | same: 7 regs 1 mems, 20% moved
+388 | same: 0 differenze (10 registers, 1 memories, 164 operations; 1 values that depend on the order that Verilator gives to the processes, 64% of the bits moved) | same: 10 regs 1 mems, 21% moved
+389 | same: 0 differenze (28 registers, 0 memories, 595 operations; 1 values that depend on the order that Verilator gives to the processes, 88% of the bits moved) | same: 28 regs 0 mems, 25% moved
+390 | same: 0 differenze (21 registers, 1 memories, 187 operations, 76% of the bits moved) | same: 21 regs 1 mems, 2% moved
+391 | same: 0 differenze (16 registers, 0 memories, 242 operations, 78% of the bits moved) | same: 16 regs 0 mems, 28% moved
+392 | same: 0 differenze (6 registers, 1 memories, 108 operations, 30% of the bits moved) | same: 6 regs 1 mems, 14% moved
+393 | same: 0 differenze (4 registers, 1 memories, 99 operations, 46% of the bits moved) | same: 4 regs 1 mems, 32% moved
+394 | same: 0 differenze (8 registers, 1 memories, 115 operations, 57% of the bits moved) | same: 8 regs 1 mems, 39% moved
+395 | same: 0 differenze (34 registers, 0 memories, 879 operations, 86% of the bits moved) | same: 34 regs 0 mems, 49% moved
+396 | same: 0 differenze (54 registers, 0 memories, 1716 operations, 89% of the bits moved) | same: 54 regs 0 mems, 23% moved
+397 | same: 0 differenze (35 registers, 0 memories, 430 operations, 57% of the bits moved) | same: 35 regs 0 mems, 28% moved
+398 | same: 0 differenze (3 registers, 3 memories, 165 operations, 55% of the bits moved) | same: 3 regs 3 mems, 12% moved
+399 | same: 0 differenze (8 registers, 1 memories, 77 operations, 71% of the bits moved) | same: 8 regs 1 mems, 30% moved
+400 | same: 0 differenze (48 registers, 0 memories, 766 operations, 57% of the bits moved) | same: 48 regs 0 mems, 8% moved
+401 | same: 0 differenze (34 registers, 0 memories, 5813 operations, 99% of the bits moved) | same: 34 regs 0 mems, 76% moved
+402 | same: 0 differenze (4 registers, 1 memories, 105 operations, 86% of the bits moved) | same: 4 regs 1 mems, 85% moved
+403 | same: 0 differenze (10 registers, 0 memories, 181 operations, 29% of the bits moved) | same: 10 regs 0 mems, 10% moved
+404 | same: 0 differenze (3 registers, 1 memories, 52 operations, 91% of the bits moved) | same: 3 regs 1 mems, 12% moved
+405 | same: [clk=2@0,clk2=6@1] 0 differenze (11 registers, 0 memories, 160 operations, 74% of the bits moved) | same: 11 regs 0 mems, 33% moved
+406 | same: 0 differenze (2 registers, 1 memories, 109 operations, 51% of the bits moved) | same: 2 regs 1 mems, 36% moved
+407 | same: 0 differenze (1 registers, 2 memories, 146 operations, 80% of the bits moved) | same: 1 regs 2 mems, 53% moved
+408 | same: 0 differenze (7 registers, 1 memories, 148 operations, 30% of the bits moved) | same: 7 regs 1 mems, 3% moved
+409 | same: 0 differenze (8 registers, 0 memories, 143 operations, 43% of the bits moved) | same: 8 regs 0 mems, 31% moved
+410 | same: 0 differenze (34 registers, 0 memories, 230 operations, 66% of the bits moved) | same: 34 regs 0 mems, 27% moved
+411 | same: [clk=2@0,clk2=6@1] 0 differenze (8 registers, 1 memories, 169 operations, 36% of the bits moved) | same: 8 regs 1 mems, 2% moved
+412 | same: 0 differenze (2 registers, 1 memories, 471 operations, 28% of the bits moved) | same: 2 regs 1 mems, 9% moved
+413 | same: 0 differenze (21 registers, 0 memories, 255 operations, 77% of the bits moved) | same: 21 regs 0 mems, 11% moved
+414 | same: 0 differenze (27 registers, 0 memories, 301 operations, 96% of the bits moved) | same: 27 regs 0 mems, 37% moved
+415 | same: 0 differenze (9 registers, 0 memories, 83 operations, 57% of the bits moved) | same: 9 regs 0 mems, 2% moved
+416 | same: 0 differenze (10 registers, 1 memories, 106 operations, 75% of the bits moved) | same: 10 regs 1 mems, 33% moved
+417 | same: 0 differenze (25 registers, 1 memories, 313 operations; 1 values that depend on the order that Verilator gives to the processes, 88% of the bits moved) | two answers: {'plain': 15, 'O0': 15, 'O3': 15, 'pub': 0, 'x0': 15, 'nolp': 15} first: tick 1 o3 ours ['0x0'] verilator ['0x3b'] | 25 regs 1 mems, 46% moved
+418 | same: 0 differenze (35 registers, 0 memories, 1093 operations, 90% of the bits moved) | same: 35 regs 0 mems, 63% moved
+419 | same: 0 differenze (7 registers, 1 memories, 187 operations; 1 values that depend on the order that Verilator gives to the processes, 44% of the bits moved) | same: 7 regs 1 mems, 12% moved
+420 | same: 0 differenze (13 registers, 0 memories, 194 operations, 51% of the bits moved) | same: 13 regs 0 mems, 27% moved
+421 | same: 0 differenze (35 registers, 0 memories, 474 operations, 85% of the bits moved) | same: 35 regs 0 mems, 11% moved
+422 | same: [clk=2@0,clk2=6@1] 0 differenze (10 registers, 0 memories, 115 operations, 79% of the bits moved) | same: 10 regs 0 mems, 4% moved
+423 | same: 0 differenze (4 registers, 0 memories, 64 operations, 89% of the bits moved) | same: 4 regs 0 mems, 33% moved
+424 | same: 0 differenze (7 registers, 0 memories, 63 operations, 91% of the bits moved) | same: 7 regs 0 mems, 49% moved
+425 | same: 0 differenze (26 registers, 0 memories, 368 operations, 80% of the bits moved) | same: 26 regs 0 mems, 38% moved
+426 | same: 0 differenze (7 registers, 2 memories, 170 operations, 63% of the bits moved) | same: 7 regs 2 mems, 10% moved
+427 | same: 0 differenze (6 registers, 1 memories, 85 operations, 40% of the bits moved) | same: 6 regs 1 mems, 17% moved
+428 | same: 0 differenze (10 registers, 1 memories, 293 operations, 83% of the bits moved) | same: 10 regs 1 mems, 65% moved
+429 | same: 0 differenze (13 registers, 0 memories, 259 operations, 95% of the bits moved) | same: 13 regs 0 mems, 4% moved
+430 | same: 0 differenze (4 registers, 0 memories, 86 operations, 39% of the bits moved) | same: 4 regs 0 mems, 26% moved
+431 | same: 0 differenze (12 registers, 0 memories, 130 operations, 40% of the bits moved) | same: 12 regs 0 mems, 23% moved
+432 | same: 0 differenze (22 registers, 0 memories, 265 operations, 87% of the bits moved) | same: 22 regs 0 mems, 36% moved
+433 | same: 0 differenze (3 registers, 1 memories, 234 operations; 1 values that depend on the order that Verilator gives to the processes, 69% of the bits moved) | same: 3 regs 1 mems, 35% moved
+434 | same: 0 differenze (3 registers, 1 memories, 145 operations; 1 values that depend on the order that Verilator gives to the processes, 67% of the bits moved) | same: 3 regs 1 mems, 26% moved
+435 | same: 0 differenze (10 registers, 0 memories, 136 operations, 59% of the bits moved) | same: 10 regs 0 mems, 28% moved
+436 | same: 0 differenze (1 registers, 1 memories, 58 operations, 31% of the bits moved) | same: 1 regs 1 mems, 29% moved
+437 | same: 0 differenze (6 registers, 0 memories, 122 operations, 80% of the bits moved) | same: 6 regs 0 mems, 26% moved
+438 | same: [clk=2@0,clk2=6@1] 0 differenze (31 registers, 1 memories, 1031 operations, 97% of the bits moved) | same: 31 regs 1 mems, 44% moved
+439 | same: 0 differenze (1 registers, 1 memories, 114 operations, 22% of the bits moved) | same: 1 regs 1 mems, 21% moved
+440 | same: 0 differenze (1 registers, 1 memories, 41 operations, 16% of the bits moved) | same: 1 regs 1 mems, 1% moved
+441 | same: 0 differenze (37 registers, 0 memories, 792 operations; 1 values that depend on the order that Verilator gives to the processes, 88% of the bits moved) | same: 37 regs 0 mems, 47% moved
+442 | same: 0 differenze (7 registers, 1 memories, 94 operations, 42% of the bits moved) | same: 7 regs 1 mems, 16% moved
+443 | same: 0 differenze (6 registers, 2 memories, 109 operations; 1 values that depend on the order that Verilator gives to the processes, 38% of the bits moved) | same: 6 regs 2 mems, 4% moved
+444 | same: 0 differenze (3 registers, 1 memories, 250 operations, 25% of the bits moved) | same: 3 regs 1 mems, 18% moved
+445 | same: 0 differenze (2 registers, 0 memories, 55 operations, 13% of the bits moved) | same: 2 regs 0 mems, 11% moved
+446 | same: 0 differenze (14 registers, 0 memories, 99 operations, 32% of the bits moved) | same: 14 regs 0 mems, 19% moved
+447 | same: 0 differenze (1 registers, 2 memories, 224 operations, 48% of the bits moved) | same: 1 regs 2 mems, 30% moved
+448 | stop: memq_448.m1: made with = by a clocked process and read by another one (the order is not defined) | -: 
+449 | same: 0 differenze (19 registers, 0 memories, 220 operations, 84% of the bits moved) | same: 19 regs 0 mems, 56% moved
+450 | same: 0 differenze (17 registers, 0 memories, 70 operations, 62% of the bits moved) | same: 17 regs 0 mems, 22% moved
+451 | same: 0 differenze (13 registers, 0 memories, 376 operations, 74% of the bits moved) | same: 13 regs 0 mems, 25% moved
+452 | same: 0 differenze (7 registers, 0 memories, 152 operations, 69% of the bits moved) | same: 7 regs 0 mems, 45% moved
+453 | same: 0 differenze (18 registers, 0 memories, 355 operations; 1 values that depend on the order that Verilator gives to the processes, 95% of the bits moved) | same: 18 regs 0 mems, 43% moved
+454 | same: 0 differenze (2 registers, 2 memories, 184 operations, 68% of the bits moved) | same: 2 regs 2 mems, 56% moved
+455 | same: 0 differenze (2 registers, 2 memories, 59 operations, 33% of the bits moved) | same: 2 regs 2 mems, 21% moved

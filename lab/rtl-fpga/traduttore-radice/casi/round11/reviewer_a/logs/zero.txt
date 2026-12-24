@@ -1,0 +1,160 @@
+1 | same: 0 differenze (18 registers, 0 memories, 58 operations, 100% of the bits moved) | same: 18 regs 0 mems, 100% moved
+2 | same: 0 differenze (10 registers, 0 memories, 34 operations, 92% of the bits moved) | same: 10 regs 0 mems, 50% moved
+3 | same: 0 differenze (7 registers, 0 memories, 13 operations, 84% of the bits moved) | same: 7 regs 0 mems, 46% moved
+4 | same: 0 differenze (13 registers, 0 memories, 45 operations, 93% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c1 ours ['0x3'] verilator ['0x2'] | 13 regs 0 mems, 61% moved
+5 | same: 0 differenze (9 registers, 1 memories, 29 operations, 100% of the bits moved) | same: 9 regs 1 mems, 90% moved
+6 | same: 0 differenze (16 registers, 0 memories, 54 operations, 100% of the bits moved) | same: 16 regs 0 mems, 100% moved
+7 | same: 0 differenze (11 registers, 0 memories, 29 operations, 96% of the bits moved) | same: 11 regs 0 mems, 69% moved
+8 | same: 0 differenze (21 registers, 0 memories, 81 operations, 100% of the bits moved) | same: 21 regs 0 mems, 100% moved
+9 | same: 0 differenze (12 registers, 1 memories, 37 operations, 85% of the bits moved) | same: 12 regs 1 mems, 46% moved
+10 | same: 0 differenze (9 registers, 2 memories, 29 operations, 100% of the bits moved) | same: 9 regs 2 mems, 100% moved
+11 | same: 0 differenze (17 registers, 0 memories, 48 operations, 100% of the bits moved) | same: 17 regs 0 mems, 100% moved
+12 | same: 0 differenze (18 registers, 0 memories, 57 operations, 94% of the bits moved) | same: 18 regs 0 mems, 87% moved
+13 | same: 0 differenze (16 registers, 0 memories, 74 operations, 100% of the bits moved) | same: 16 regs 0 mems, 100% moved
+14 | same: 0 differenze (12 registers, 0 memories, 47 operations, 84% of the bits moved) | same: 12 regs 0 mems, 60% moved
+15 | same: 0 differenze (6 registers, 1 memories, 9 operations, 80% of the bits moved) | same: 6 regs 1 mems, 30% moved
+16 | same: 0 differenze (8 registers, 0 memories, 25 operations, 96% of the bits moved) | noref: verilator: %Error: Internal Error: /tmp/rev_g11_a/c/zero/zero_16.sv:14:18: ../V3Delayed.cpp:1329: <= assignment in non-clocked block, should have been converted in V3Active
+   14 |  always @(w1) k0 <= k0 + 1;
+      |                  ^~
+                        ... See the manual at https://verilator.org/verila
+17 | same: 0 differenze (12 registers, 0 memories, 35 operations, 100% of the bits moved) | same: 12 regs 0 mems, 100% moved
+18 | same: 0 differenze (12 registers, 1 memories, 38 operations, 100% of the bits moved) | same: 12 regs 1 mems, 76% moved
+19 | same: 0 differenze (11 registers, 2 memories, 35 operations, 100% of the bits moved) | same: 11 regs 2 mems, 100% moved
+20 | same: 0 differenze (11 registers, 1 memories, 46 operations, 100% of the bits moved) | same: 11 regs 1 mems, 90% moved
+21 | same: 0 differenze (10 registers, 1 memories, 28 operations, 81% of the bits moved) | same: 10 regs 1 mems, 61% moved
+22 | stop: zero_22.k2: a loop of logic without a register | -: 
+23 | same: 0 differenze (13 registers, 0 memories, 52 operations, 100% of the bits moved) | same: 13 regs 0 mems, 80% moved
+24 | same: 0 differenze (18 registers, 0 memories, 69 operations, 100% of the bits moved) | same: 18 regs 0 mems, 100% moved
+25 | same: 0 differenze (15 registers, 0 memories, 48 operations, 100% of the bits moved) | same: 15 regs 0 mems, 100% moved
+26 | same: 0 differenze (19 registers, 1 memories, 90 operations, 100% of the bits moved) | same: 19 regs 1 mems, 100% moved
+27 | same: 0 differenze (9 registers, 1 memories, 29 operations, 100% of the bits moved) | same: 9 regs 1 mems, 100% moved
+28 | same: 0 differenze (6 registers, 1 memories, 23 operations, 95% of the bits moved) | same: 6 regs 1 mems, 60% moved
+29 | same: 0 differenze (16 registers, 0 memories, 83 operations, 97% of the bits moved) | same: 16 regs 0 mems, 93% moved
+30 | same: 0 differenze (10 registers, 0 memories, 35 operations, 92% of the bits moved) | same: 10 regs 0 mems, 61% moved
+31 | same: 0 differenze (13 registers, 1 memories, 66 operations, 100% of the bits moved) | same: 13 regs 1 mems, 76% moved
+32 | same: 0 differenze (10 registers, 0 memories, 18 operations, 92% of the bits moved) | same: 10 regs 0 mems, 61% moved
+33 | same: 0 differenze (18 registers, 0 memories, 142 operations, 100% of the bits moved) | two answers: {'plain': 14, 'O0': 0, 'O3': 14, 'pub': 0, 'x0': 14, 'nolp': 14} first: tick 0 c1 ours ['0x6'] verilator ['0x3'] | 18 regs 0 mems, 76% moved
+34 | same: 0 differenze (13 registers, 0 memories, 53 operations, 100% of the bits moved) | same: 13 regs 0 mems, 100% moved
+35 | same: 0 differenze (17 registers, 0 memories, 69 operations, 100% of the bits moved) | same: 17 regs 0 mems, 100% moved
+36 | same: 0 differenze (11 registers, 1 memories, 57 operations, 100% of the bits moved) | same: 11 regs 1 mems, 92% moved
+37 | same: 0 differenze (6 registers, 0 memories, 14 operations, 95% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c0 ours ['0x3'] verilator ['0x2'] | 6 regs 0 mems, 60% moved
+38 | same: 0 differenze (15 registers, 1 memories, 97 operations, 100% of the bits moved) | same: 15 regs 1 mems, 76% moved
+39 | same: 0 differenze (9 registers, 0 memories, 34 operations, 92% of the bits moved) | same: 9 regs 0 mems, 61% moved
+40 | same: 0 differenze (14 registers, 0 memories, 51 operations, 92% of the bits moved) | same: 14 regs 0 mems, 20% moved
+41 | same: 0 differenze (14 registers, 1 memories, 40 operations, 100% of the bits moved) | same: 14 regs 1 mems, 93% moved
+42 | same: 0 differenze (12 registers, 0 memories, 47 operations, 100% of the bits moved) | same: 11 regs 0 mems, 100% moved
+43 | same: 0 differenze (15 registers, 0 memories, 41 operations, 100% of the bits moved) | same: 15 regs 0 mems, 100% moved
+44 | same: 0 differenze (10 registers, 0 memories, 38 operations, 100% of the bits moved) | same: 10 regs 0 mems, 100% moved
+45 | same: 0 differenze (18 registers, 1 memories, 78 operations, 100% of the bits moved) | same: 18 regs 1 mems, 100% moved
+46 | same: 0 differenze (16 registers, 0 memories, 61 operations, 100% of the bits moved) | same: 16 regs 0 mems, 100% moved
+47 | same: 0 differenze (10 registers, 1 memories, 37 operations, 100% of the bits moved) | same: 10 regs 1 mems, 100% moved
+48 | same: 0 differenze (7 registers, 1 memories, 30 operations, 100% of the bits moved) | same: 7 regs 1 mems, 100% moved
+49 | same: 0 differenze (11 registers, 0 memories, 39 operations, 96% of the bits moved) | same: 11 regs 0 mems, 92% moved
+50 | same: 0 differenze (11 registers, 0 memories, 35 operations, 100% of the bits moved) | same: 11 regs 0 mems, 100% moved
+51 | same: 0 differenze (10 registers, 1 memories, 25 operations, 93% of the bits moved) | same: 10 regs 1 mems, 87% moved
+52 | same: 0 differenze (15 registers, 0 memories, 59 operations, 100% of the bits moved) | same: 15 regs 0 mems, 100% moved
+53 | same: 0 differenze (11 registers, 0 memories, 54 operations, 100% of the bits moved) | same: 11 regs 0 mems, 90% moved
+54 | same: 0 differenze (6 registers, 0 memories, 12 operations, 81% of the bits moved) | same: 6 regs 0 mems, 30% moved
+55 | same: 0 differenze (8 registers, 0 memories, 22 operations, 93% of the bits moved) | same: 8 regs 0 mems, 62% moved
+56 | same: 0 differenze (7 registers, 0 memories, 20 operations, 85% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c1 ours ['0x0'] verilator ['0x3'] | 7 regs 0 mems, 70% moved
+57 | same: 0 differenze (7 registers, 1 memories, 55 operations, 100% of the bits moved) | same: 7 regs 1 mems, 100% moved
+58 | same: 0 differenze (18 registers, 0 memories, 57 operations, 100% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c2 ours ['0x0'] verilator ['0x3'] | 18 regs 0 mems, 87% moved
+59 | same: 0 differenze (17 registers, 1 memories, 61 operations, 100% of the bits moved) | same: 17 regs 1 mems, 100% moved
+60 | same: 0 differenze (12 registers, 0 memories, 30 operations, 94% of the bits moved) | same: 12 regs 0 mems, 50% moved
+61 | same: 0 differenze (16 registers, 1 memories, 71 operations, 100% of the bits moved) | same: 16 regs 1 mems, 100% moved
+62 | same: 0 differenze (17 registers, 2 memories, 67 operations, 100% of the bits moved) | same: 17 regs 2 mems, 100% moved
+63 | same: 0 differenze (17 registers, 0 memories, 56 operations, 100% of the bits moved) | same: 17 regs 0 mems, 100% moved
+64 | same: 0 differenze (13 registers, 0 memories, 35 operations, 97% of the bits moved) | same: 13 regs 0 mems, 75% moved
+65 | same: 0 differenze (9 registers, 0 memories, 23 operations, 90% of the bits moved) | same: 9 regs 0 mems, 70% moved
+66 | stop: zero_66.k1: a loop of logic without a register | -: 
+67 | same: 0 differenze (4 registers, 0 memories, 9 operations, 95% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c1 ours ['0x7'] verilator ['0x4'] | 4 regs 0 mems, 50% moved
+68 | same: 0 differenze (15 registers, 0 memories, 59 operations, 100% of the bits moved) | same: 15 regs 0 mems, 100% moved
+69 | same: 0 differenze (20 registers, 0 memories, 80 operations, 100% of the bits moved) | same: 20 regs 0 mems, 100% moved
+70 | same: 0 differenze (17 registers, 0 memories, 115 operations, 100% of the bits moved) | same: 17 regs 0 mems, 90% moved
+71 | same: 0 differenze (17 registers, 0 memories, 126 operations, 100% of the bits moved) | same: 17 regs 0 mems, 100% moved
+72 | same: 0 differenze (8 registers, 0 memories, 14 operations, 96% of the bits moved) | noref: verilator: %Error: Internal Error: /tmp/rev_g11_a/c/zero/zero_72.sv:16:18: ../V3Delayed.cpp:1329: <= assignment in non-clocked block, should have been converted in V3Active
+   16 |  always @(w2) k2 <= k2 + d;
+      |                  ^~
+                        ... See the manual at https://verilator.org/verila
+73 | same: 0 differenze (12 registers, 0 memories, 32 operations, 100% of the bits moved) | two answers: {'plain': 4, 'O0': 0, 'O3': 4, 'pub': 0, 'x0': 4, 'nolp': 4} first: tick 0 c3 ours ['0x0'] verilator ['0x1'] | 12 regs 0 mems, 93% moved
+74 | same: 0 differenze (12 registers, 0 memories, 30 operations, 94% of the bits moved) | same: 12 regs 0 mems, 81% moved
+75 | same: 0 differenze (11 registers, 0 memories, 56 operations, 100% of the bits moved) | same: 11 regs 0 mems, 100% moved
+76 | same: 0 differenze (9 registers, 1 memories, 31 operations, 95% of the bits moved) | noref: verilator: %Error: Internal Error: /tmp/rev_g11_a/c/zero/zero_76.sv:17:18: ../V3Delayed.cpp:1329: <= assignment in non-clocked block, should have been converted in V3Active
+   17 |  always @(w2) k1 <= k1 + d;
+      |                  ^~
+                        ... See the manual at https://verilator.org/verila
+77 | same: 0 differenze (9 registers, 0 memories, 30 operations, 100% of the bits moved) | same: 9 regs 0 mems, 90% moved
+78 | same: 0 differenze (10 registers, 0 memories, 36 operations, 92% of the bits moved) | same: 10 regs 0 mems, 76% moved
+79 | same: 0 differenze (16 registers, 0 memories, 60 operations, 100% of the bits moved) | same: 16 regs 0 mems, 100% moved
+80 | same: 0 differenze (8 registers, 1 memories, 39 operations, 100% of the bits moved) | same: 8 regs 1 mems, 100% moved
+81 | same: 0 differenze (6 registers, 0 memories, 18 operations, 95% of the bits moved) | same: 6 regs 0 mems, 60% moved
+82 | same: 0 differenze (9 registers, 0 memories, 19 operations, 96% of the bits moved) | same: 9 regs 0 mems, 75% moved
+83 | same: 0 differenze (15 registers, 0 memories, 67 operations, 100% of the bits moved) | same: 15 regs 0 mems, 100% moved
+84 | same: 0 differenze (13 registers, 1 memories, 45 operations, 100% of the bits moved) | same: 13 regs 1 mems, 100% moved
+85 | same: 0 differenze (14 registers, 0 memories, 54 operations, 100% of the bits moved) | same: 14 regs 0 mems, 93% moved
+86 | same: 0 differenze (14 registers, 0 memories, 38 operations, 100% of the bits moved) | same: 14 regs 0 mems, 68% moved
+87 | same: 0 differenze (11 registers, 2 memories, 45 operations, 96% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c2 ours ['0x1'] verilator ['0x0'] | 11 regs 2 mems, 69% moved
+88 | same: 0 differenze (11 registers, 1 memories, 49 operations, 90% of the bits moved) | same: 11 regs 1 mems, 81% moved
+89 | same: 0 differenze (7 registers, 1 memories, 20 operations, 100% of the bits moved) | same: 7 regs 1 mems, 100% moved
+90 | same: 0 differenze (10 registers, 1 memories, 36 operations, 92% of the bits moved) | same: 10 regs 1 mems, 60% moved
+91 | same: 0 differenze (11 registers, 0 memories, 36 operations, 94% of the bits moved) | same: 11 regs 0 mems, 80% moved
+92 | same: 0 differenze (14 registers, 0 memories, 46 operations, 100% of the bits moved) | same: 14 regs 0 mems, 100% moved
+93 | same: 0 differenze (9 registers, 1 memories, 41 operations, 100% of the bits moved) | same: 9 regs 1 mems, 100% moved
+94 | same: 0 differenze (19 registers, 0 memories, 87 operations, 100% of the bits moved) | same: 19 regs 0 mems, 100% moved
+95 | same: 0 differenze (10 registers, 0 memories, 27 operations, 100% of the bits moved) | same: 10 regs 0 mems, 100% moved
+96 | same: 0 differenze (18 registers, 1 memories, 80 operations, 100% of the bits moved) | same: 18 regs 1 mems, 100% moved
+97 | same: 0 differenze (13 registers, 2 memories, 35 operations, 97% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c1 ours ['0x3'] verilator ['0x0'] | 13 regs 2 mems, 75% moved
+98 | same: 0 differenze (9 registers, 1 memories, 33 operations, 100% of the bits moved) | same: 9 regs 1 mems, 100% moved
+99 | same: 0 differenze (20 registers, 0 memories, 69 operations, 100% of the bits moved) | same: 20 regs 0 mems, 100% moved
+100 | same: 0 differenze (15 registers, 0 memories, 67 operations, 91% of the bits moved) | same: 15 regs 0 mems, 70% moved
+101 | same: 0 differenze (11 registers, 1 memories, 30 operations, 100% of the bits moved) | same: 11 regs 1 mems, 81% moved
+102 | same: 0 differenze (11 registers, 0 memories, 43 operations, 96% of the bits moved) | same: 11 regs 0 mems, 93% moved
+103 | same: 0 differenze (7 registers, 0 memories, 10 operations, 88% of the bits moved) | same: 7 regs 0 mems, 23% moved
+104 | same: 0 differenze (7 registers, 1 memories, 32 operations, 100% of the bits moved) | same: 7 regs 1 mems, 100% moved
+105 | same: 0 differenze (9 registers, 0 memories, 30 operations, 95% of the bits moved) | same: 9 regs 0 mems, 90% moved
+106 | same: 0 differenze (6 registers, 0 memories, 18 operations, 84% of the bits moved) | same: 6 regs 0 mems, 23% moved
+107 | same: 0 differenze (22 registers, 0 memories, 96 operations, 100% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c3 ours ['0x1'] verilator ['0x2'] | 22 regs 0 mems, 93% moved
+108 | same: 0 differenze (15 registers, 0 memories, 55 operations, 100% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c0 ours ['0x3'] verilator ['0x2'] | 15 regs 0 mems, 100% moved
+109 | same: 0 differenze (22 registers, 1 memories, 81 operations, 100% of the bits moved) | same: 22 regs 1 mems, 100% moved
+110 | same: 0 differenze (15 registers, 0 memories, 47 operations, 95% of the bits moved) | same: 15 regs 0 mems, 87% moved
+111 | same: 0 differenze (12 registers, 0 memories, 34 operations, 95% of the bits moved) | same: 12 regs 0 mems, 61% moved
+112 | same: 0 differenze (12 registers, 0 memories, 45 operations, 100% of the bits moved) | same: 12 regs 0 mems, 100% moved
+113 | same: 0 differenze (6 registers, 0 memories, 16 operations, 90% of the bits moved) | same: 6 regs 0 mems, 80% moved
+114 | same: 0 differenze (13 registers, 1 memories, 47 operations, 92% of the bits moved) | same: 13 regs 1 mems, 53% moved
+115 | same: 0 differenze (10 registers, 0 memories, 58 operations, 100% of the bits moved) | same: 10 regs 0 mems, 100% moved
+116 | same: 0 differenze (27 registers, 0 memories, 85 operations, 100% of the bits moved) | same: 27 regs 0 mems, 100% moved
+117 | same: 0 differenze (11 registers, 1 memories, 36 operations, 100% of the bits moved) | same: 11 regs 1 mems, 100% moved
+118 | same: 0 differenze (14 registers, 0 memories, 41 operations, 100% of the bits moved) | same: 14 regs 0 mems, 81% moved
+119 | same: 0 differenze (9 registers, 1 memories, 57 operations, 100% of the bits moved) | same: 8 regs 1 mems, 100% moved
+120 | same: 0 differenze (12 registers, 0 memories, 44 operations, 100% of the bits moved) | same: 12 regs 0 mems, 100% moved
+121 | same: 0 differenze (8 registers, 1 memories, 21 operations, 89% of the bits moved) | two answers: {'plain': 1, 'O0': 0, 'O3': 1, 'pub': 0, 'x0': 1, 'nolp': 1} first: tick 0 c1 ours ['0x3'] verilator ['0x2'] | 8 regs 1 mems, 53% moved
+122 | same: 0 differenze (16 registers, 0 memories, 49 operations, 94% of the bits moved) | same: 16 regs 0 mems, 84% moved
+123 | same: 0 differenze (13 registers, 0 memories, 66 operations, 100% of the bits moved) | same: 13 regs 0 mems, 100% moved
+124 | same: 0 differenze (21 registers, 0 memories, 61 operations, 100% of the bits moved) | same: 21 regs 0 mems, 100% moved
+125 | same: 0 differenze (8 registers, 0 memories, 20 operations, 96% of the bits moved) | same: 8 regs 0 mems, 69% moved
+126 | same: 0 differenze (17 registers, 0 memories, 48 operations, 100% of the bits moved) | same: 17 regs 0 mems, 92% moved
+127 | same: 0 differenze (14 registers, 0 memories, 65 operations, 90% of the bits moved) | same: 14 regs 0 mems, 53% moved
+128 | same: 0 differenze (10 registers, 0 memories, 41 operations, 100% of the bits moved) | same: 10 regs 0 mems, 84% moved
+129 | same: 0 differenze (11 registers, 1 memories, 29 operations, 100% of the bits moved) | same: 11 regs 1 mems, 100% moved
+130 | same: 0 differenze (11 registers, 0 memories, 42 operations, 100% of the bits moved) | same: 11 regs 0 mems, 100% moved
+131 | same: 0 differenze (8 registers, 0 memories, 37 operations, 100% of the bits moved) | same: 8 regs 0 mems, 100% moved
+132 | same: 0 differenze (5 registers, 0 memories, 16 operations, 78% of the bits moved) | same: 5 regs 0 mems, 60% moved
+133 | same: 0 differenze (10 registers, 0 memories, 28 operations, 100% of the bits moved) | same: 10 regs 0 mems, 100% moved
+134 | same: 0 differenze (11 registers, 0 memories, 28 operations, 91% of the bits moved) | same: 11 regs 0 mems, 43% moved
+135 | same: 0 differenze (14 registers, 0 memories, 78 operations, 100% of the bits moved) | same: 14 regs 0 mems, 100% moved
+136 | same: 0 differenze (15 registers, 0 memories, 61 operations, 100% of the bits moved) | same: 15 regs 0 mems, 76% moved
+137 | same: 0 differenze (6 registers, 0 memories, 22 operations, 82% of the bits moved) | same: 6 regs 0 mems, 69% moved
+138 | same: 0 differenze (17 registers, 0 memories, 83 operations, 100% of the bits moved) | same: 17 regs 0 mems, 62% moved
+139 | same: 0 differenze (18 registers, 1 memories, 69 operations, 100% of the bits moved) | same: 18 regs 1 mems, 100% moved
+140 | same: 0 differenze (9 registers, 1 memories, 27 operations, 96% of the bits moved) | same: 9 regs 1 mems, 69% moved
+141 | same: 0 differenze (13 registers, 0 memories, 44 operations, 100% of the bits moved) | same: 13 regs 0 mems, 62% moved
+142 | same: 0 differenze (10 registers, 1 memories, 19 operations, 94% of the bits moved) | two answers: {'plain': 800, 'O0': 0, 'O3': 800, 'pub': 0, 'x0': 800, 'nolp': 800} first: tick 0 c0 ours ['0x1'] verilator ['0x0'] | 10 regs 1 mems, 15% moved
+143 | same: 0 differenze (14 registers, 1 memories, 58 operations, 100% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c1 ours ['0x1'] verilator ['0x0'] | 14 regs 1 mems, 100% moved
+144 | same: 0 differenze (9 registers, 0 memories, 24 operations, 100% of the bits moved) | two answers: {'plain': 400, 'O0': 0, 'O3': 400, 'pub': 0, 'x0': 400, 'nolp': 400} first: tick 0 c2 ours ['0x3'] verilator ['0x0'] | 9 regs 0 mems, 100% moved
+145 | same: 0 differenze (8 registers, 0 memories, 23 operations, 96% of the bits moved) | same: 8 regs 0 mems, 46% moved
+146 | same: 0 differenze (20 registers, 0 memories, 70 operations, 100% of the bits moved) | same: 20 regs 0 mems, 100% moved
+147 | same: 0 differenze (12 registers, 1 memories, 35 operations, 90% of the bits moved) | same: 12 regs 1 mems, 46% moved
+148 | same: 0 differenze (10 registers, 0 memories, 35 operations, 91% of the bits moved) | same: 10 regs 0 mems, 46% moved
+149 | same: 0 differenze (15 registers, 1 memories, 49 operations, 94% of the bits moved) | same: 15 regs 1 mems, 87% moved
+150 | same: 0 differenze (8 registers, 0 memories, 20 operations, 90% of the bits moved) | same: 8 regs 0 mems, 80% moved
+151 | same: 0 differenze (7 registers, 0 memories, 20 operations, 95% of the bits moved) | same: 7 regs 0 mems, 90% moved

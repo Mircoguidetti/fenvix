@@ -1,0 +1,42 @@
+SEEDS 71 206 {'same/-': 121, 'stop/-': 15}
+{'a loop of logic that starts a process': 9, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 4, 'a loop of logic that changes in the middle of a tick, before a process that read': 2}
+261 | same: [clk=2@0,clk2=6@1] 0 differenze (11 registers, 0 memories, 59 operations; 1 values that depend on the order that Verilator gives to the processes, 85% of the bits moved) | two answers: {'plain': 267, 'O0': 0, 'O3': 267, 'pub': 0, 'x0': 267, 'nolp': 267} first: tick 11 o_r6_2 ours ['0x2'] verilator ['0x1'] | 11 regs 0 mems, 73% moved
+SEEDS 223 268 {'same/same': 45, 'same/two answers': 1}
+{}
+SEEDS 207 339 {'same/-': 115, 'stop/-': 18}
+{'a loop of logic that starts a process': 16, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 2}
+SEEDS 269 317 {'same/same': 48, 'stop/-': 1}
+{'[clk=@,rst_n=@] wild_.c_: a loop of logic without a register': 1}
+SEEDS 340 472 {'same/-': 120, 'stop/-': 13}
+{'a loop of logic that starts a process': 8, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 5}
+331 | same: [clk=2@0,clk2=6@1] 0 differenze (10 registers, 0 memories, 97 operations; 2 values that depend on the order that Verilator gives to the processes, 100% of the bits moved) | two answers: {'plain': 14, 'O0': 14, 'O3': 14, 'pub': 0, 'x0': 14, 'nolp': 14} first: tick 11 o_r5_0 ours ['0xf'] verilator ['0x7'] | 9 regs 0 mems, 88% moved
+338 | same: [clk=2@0,rst_n=6@1] 0 differenze (11 registers, 0 memories, 118 operations; 5 values that depend on the order that Verilator gives to the processes, 100% of the bits moved) | two answers: {'plain': 32, 'O0': 0, 'O3': 32, 'pub': 0, 'x0': 32, 'nolp': 32} first: tick 1 o_r3_0 ours ['0xf'] verilator ['0x7'] | 11 regs 0 mems, 100% moved
+342 | same: 0 differenze (8 registers, 0 memories, 44 operations; 3 values that depend on the order that Verilator gives to the processes, 55% of the bits moved) | two answers: {'plain': 57, 'O0': 195, 'O3': 57, 'pub': 0, 'x0': 57, 'nolp': 57} first: tick 12 o_r3_0 ours ['0x1'] verilator ['0x0'] | 8 regs 0 mems, 42% moved
+345 | same: 0 differenze (12 registers, 0 memories, 115 operations; 1 values that depend on the order that Verilator gives to the processes, 97% of the bits moved) | two answers: {'plain': 48, 'O0': 0, 'O3': 48, 'pub': 0, 'x0': 48, 'nolp': 48} first: tick 5 o_r6_2 ours ['0x0'] verilator ['0x1'] | 8 regs 0 mems, 85% moved
+SEEDS 318 358 {'same/same': 36, 'same/two answers': 4, 'stop/-': 1}
+{'a loop of logic without a register': 1}
+SEEDS 473 616 {'same/-': 126, 'stop/-': 18}
+{'a loop of logic that starts a process': 10, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 5, '[clk=@,sel=@] mom_.x: a loop of logic that starts a process': 2, '[clk=@,en=@] mom_.x: a loop of logic that starts a process': 1}
+366 | same: [clk=2@0,rst_n=6@1] 0 differenze (10 registers, 0 memories, 161 operations; 2 values that depend on the order that Verilator gives to the processes, 100% of the bits moved) | two answers: {'plain': 266, 'O0': 266, 'O3': 266, 'pub': 0, 'x0': 266, 'nolp': 266} first: tick 29 o_r3_0 ours ['0x0'] verilator ['0x2'] | 10 regs 0 mems, 100% moved
+404 | same: 0 differenze (9 registers, 0 memories, 85 operations; 1 values that depend on the order that Verilator gives to the processes, 82% of the bits moved) | two answers: {'plain': 65, 'O0': 0, 'O3': 65, 'pub': 0, 'x0': 65, 'nolp': 65} first: tick 5 o_r6_1 ours ['0x0'] verilator ['0x1'] | 9 regs 0 mems, 52% moved
+SEEDS 359 408 {'same/same': 47, 'same/two answers': 2, 'stop/-': 1}
+{'[clk=@,clk=@,sel=@] wild_.c_: a loop of logic without a register': 1}
+SEEDS 617 759 {'same/-': 129, 'stop/-': 14}
+{'a loop of logic that starts a process': 7, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 5, '[clk=@,sel=@] mom_.x: a loop of logic that starts a process': 1, '[clk=@,en=@] mom_.x: a loop of logic that starts a process': 1}
+SEEDS 409 455 {'same/same': 46, 'stop/-': 1}
+{'a loop of logic without a register': 1}
+SEEDS 760 899 {'same/-': 119, 'stop/-': 21}
+{'a loop of logic that starts a process': 13, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 5, '[clk=@,en=@] mom_.x: a loop of logic that starts a process': 1, '[clk=@,rst_n=@,sel=@] mom_.x: a loop of logic that starts a process': 1, '[clk=@,sel=@] mom_.x: a loop of logic that starts a process': 1}
+460 | same: [clk=2@0,clk2=6@1] 0 differenze (11 registers, 0 memories, 62 operations, 68% of the bits moved) | two answers: {'plain': 800, 'O0': 0, 'O3': 800, 'pub': 0, 'x0': 800, 'nolp': 800} first: tick 0 o_r5_0 ours ['0x0'] verilator ['0x1'] | 11 regs 0 mems, 11% moved
+463 | same: [clk=2@0,clk2=6@1] 0 differenze (15 registers, 0 memories, 66 operations; 1 values that depend on the order that Verilator gives to the processes, 85% of the bits moved) | two answers: {'plain': 22, 'O0': 0, 'O3': 22, 'pub': 0, 'x0': 22, 'nolp': 22} first: tick 9 o_r5_0 ours ['0x2'] verilator ['0x0'] | 15 regs 0 mems, 65% moved
+496 | no reference: Internal Error: /tmp/rev_g11_a/c/wild/wild_496.sv:4:13: ../V3DfgSynthesize.cpp:1050: Different default drivers | noref: Internal Error: /tmp/rev_g11_a/c/wild/wild_496.sv:4:13: ../V3DfgSynthesize.cpp:1050: Different default drivers
+SEEDS 456 499 {'same/same': 40, 'stop/-': 1, 'same/two answers': 2, 'no reference/noref': 1}
+{'a loop of logic without a register': 1}
+SEEDS 900 1051 {'same/-': 126, 'stop/-': 26}
+{'a loop of logic that starts a process': 21, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 2, '$sampled, $past or $rose of a wire that changes together with an input or a cloc': 1, '[clk=@,sel=@] mom_.x: a loop of logic that starts a process': 1, '[clk=@,rst_n=@] mom_.x: a loop of logic that starts a process': 1}
+502 | same: [clk=2@0,sel=6@1] 0 differenze (11 registers, 0 memories, 92 operations; 1 values that depend on the order that Verilator gives to the processes, 82% of the bits moved) | two answers: {'plain': 64, 'O0': 0, 'O3': 64, 'pub': 0, 'x0': 64, 'nolp': 64} first: tick 23 o_r6_0 ours ['0x6'] verilator ['0xe'] | 11 regs 0 mems, 69% moved
+524 | same: [clk=2@0,clk2=6@1] 0 differenze (8 registers, 0 memories, 73 operations; 2 values that depend on the order that Verilator gives to the processes, 100% of the bits moved) | two answers: {'plain': 12, 'O0': 0, 'O3': 12, 'pub': 0, 'x0': 12, 'nolp': 12} first: tick 2 o_r5_0 ours ['0x2'] verilator ['0x3'] | 8 regs 0 mems, 100% moved
+SEEDS 500 546 {'same/same': 44, 'same/two answers': 2, 'stop/-': 1}
+{'a loop of logic without a register': 1}
+SEEDS 1052 1168 {'same/-': 107, 'stop/-': 10}
+{'a loop of logic that starts a process': 6, '[clk=@,en=@] mom_.x: a loop of logic that changes in the middle of a tick, befor': 1, '[clk=@,en=@,rst_n=@] mom_.x: a loop of logic that starts a process': 1, '[clk=@,clk=@] mom_.x: a loop of logic that starts a process': 1, '[clk=@,sel=@] mom_.x: a loop of logic that starts a process': 1}

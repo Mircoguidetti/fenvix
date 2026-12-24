@@ -1,0 +1,1 @@
+module mb5(input clk, input [2:0] a, input [2:0] b, input [3:0] d, input [3:0] e, output [3:0] q); reg v2 = 0; always @(posedge clk) v2 <= ~v2; reg [3:0] m4 [0:2]; always @(posedge v2) begin if (~d[0]) m4[(a[1:0] % 3)][1:0] <= (d - e); if (a[2]) m4[(a[1:0] % 3)][3:2] <= d; end always @(posedge v2) m4[d[1:0]] <= e; assign q = m4[a[1:0]]; endmodule

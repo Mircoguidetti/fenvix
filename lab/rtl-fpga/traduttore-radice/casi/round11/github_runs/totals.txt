@@ -1,0 +1,119 @@
+=== run 51499229899
+15 parts
+known {'same': 3011, 'stop': 51, 'no reference': 46} 3108 not as expected 0
+public {'same': 1307, 'stop': 137, 'skipped': 63, 'different': 1, 'no reference': 36, 'partial': 4, 'same, with values that Verilator does not define': 1} 1549
+fuzz 5000000 {'same': 34109, 'stop': 213, 'different': 11, 'broken': 1, 'two answers': 3, 'no reference': 662, 'slow': 1} 35000
+   generator clocks {'same': 4932, 'stop': 68} 5000
+   generator constants {'no reference': 68, 'same': 4932} 5000
+   generator expressions {'no reference': 50, 'same': 4942, 'stop': 8} 5000
+   generator hard_indexes {'no reference': 4, 'same': 2495, 'slow': 1} 2500
+   generator indexes {'no reference': 2, 'same': 4998} 5000
+   generator order {'broken': 1, 'different': 11, 'same': 2371, 'stop': 114, 'two answers': 3} 2500
+   generator parameters {'no reference': 538, 'same': 4439, 'stop': 23} 5000
+   generator structure {'same': 5000} 5000
+sample iverilog {'skipped': 3870, 'same': 166, 'stop': 20, 'no reference': 7} 4063
+sample sv-tests {'skipped': 833} 833
+sample transfuzz {'same': 2396, 'two answers': 7, 'stop': 94, 'different': 2} 2499
+sample verilator {'skipped': 2909, 'no reference': 7, 'same': 167, 'stop': 25, 'partial': 1} 3109
+sample verismith {'same': 2476} 2476
+sample vloghammer {'same': 2229, 'different': 1} 2230
+sample vtr {'skipped': 227, 'same': 322, 'stop': 5, 'slow': 3} 557
+sample yosys {'same': 53, 'skipped': 180, 'stop': 4} 237
+sample without ChiBench {'skipped': 8019, 'no reference': 14, 'same': 7809, 'stop': 148, 'partial': 1, 'two answers': 7, 'different': 3, 'slow': 3} 16004
+mutants {}
+regress {} lost 0
+public plain {} 0
+
+=== run 51507030077
+15 parts
+known {'same': 3016, 'stop': 56, 'no reference': 46, 'partial': 1} 3119 not as expected 0
+public {'same': 1300, 'stop': 144, 'skipped': 60, 'partial': 5, 'no reference': 39, 'same, with values that Verilator does not define': 1} 1549
+fuzz 6000000 {'same': 40337, 'stop': 1112, 'no reference': 732, 'different': 6, 'two answers': 1} 42188
+   generator chain {'no reference': 118, 'same': 3927, 'stop': 641, 'different': 1} 4687
+   generator clocks {'same': 4681, 'stop': 7} 4688
+   generator constants {'no reference': 57, 'same': 4631} 4688
+   generator expressions {'no reference': 48, 'same': 4625, 'stop': 12, 'two answers': 1, 'different': 1} 4687
+   generator hard_indexes {'no reference': 16, 'same': 4672} 4688
+   generator indexes {'same': 4684, 'no reference': 4} 4688
+   generator order {'different': 4, 'same': 4256, 'stop': 427} 4687
+   generator parameters {'no reference': 489, 'same': 4173, 'stop': 25} 4687
+   generator structure {'same': 4688} 4688
+sample iverilog {'skipped': 4056, 'same': 176, 'stop': 22, 'no reference': 7} 4261
+sample sv-tests {'skipped': 882} 882
+sample transfuzz {'same': 2417, 'stop': 198, 'two answers': 1} 2616
+sample verilator {'skipped': 3087, 'no reference': 6, 'same': 178, 'stop': 25, 'partial': 1} 3297
+sample verismith {'same': 2632} 2632
+sample vloghammer {'same': 2363, 'stop': 1} 2364
+sample vtr {'skipped': 238, 'same': 331, 'stop': 3, 'no reference': 1} 573
+sample yosys {'same': 53, 'skipped': 175, 'stop': 3} 231
+sample without ChiBench {'skipped': 8438, 'no reference': 14, 'same': 8150, 'stop': 252, 'partial': 1, 'two answers': 1} 16856
+mutants {'seen': 629, 'not seen': 24, 'nothing to see': 79}
+regress {'circuits': 8156} lost 0
+public plain {} 0
+
+=== run 51513467307
+16 parts
+known {'same': 3224, 'stop': 63, 'no reference': 48, 'two answers': 2, 'partial': 1} 3338 not as expected 0
+public {'same': 1388, 'stop': 153, 'skipped': 64, 'partial': 5, 'no reference': 41, 'same, with values that Verilator does not define': 1} 1652
+fuzz 7000000 {'same': 42943, 'no reference': 761, 'stop': 1286, 'broken': 2, 'different': 4, 'two answers': 4} 45000
+fuzz 7100000 {'same': 18115, 'stop': 1882, 'two answers': 2, 'different': 1} 20000
+fuzz 7200000 {'same': 8191, 'stop': 1552, 'no reference': 255, 'different': 1, 'two answers': 1} 10000
+fuzz 7400000 {'same': 8232, 'no reference': 139, 'stop': 241, 'two answers': 388} 9000
+   generator chain {'no reference': 391, 'same': 12877, 'stop': 2486, 'two answers': 241, 'different': 4, 'broken': 1} 16000
+   generator clocks {'same': 5961, 'stop': 16, 'two answers': 22, 'broken': 1} 6000
+   generator constants {'no reference': 75, 'same': 5925} 6000
+   generator expressions {'no reference': 50, 'same': 5940, 'stop': 10} 6000
+   generator hard_indexes {'no reference': 12, 'same': 5988} 6000
+   generator indexes {'same': 6000} 6000
+   generator order {'same': 23435, 'stop': 2435, 'two answers': 128, 'different': 2} 26000
+   generator parameters {'no reference': 627, 'same': 5359, 'stop': 14} 6000
+   generator structure {'same': 5996, 'two answers': 4} 6000
+sample ChiBench {'skipped': 2433, 'same': 1452, 'stop': 86, 'no reference': 24, 'partial': 4, 'two answers': 1} 4000
+sample iverilog {'skipped': 4417, 'same': 188, 'stop': 24, 'no reference': 7} 4636
+sample sv-tests {'skipped': 960} 960
+sample transfuzz {'same': 2637, 'stop': 226, 'two answers': 1} 2864
+sample verilator {'skipped': 3368, 'no reference': 7, 'same': 194, 'stop': 32, 'partial': 1} 3602
+sample verismith {'same': 2868} 2868
+sample vloghammer {'same': 2595, 'stop': 1} 2596
+sample vtr {'skipped': 263, 'same': 372, 'stop': 3, 'no reference': 1} 639
+sample yosys {'same': 56, 'skipped': 197, 'stop': 4} 257
+sample without ChiBench {'skipped': 9205, 'no reference': 15, 'same': 8910, 'stop': 290, 'partial': 1, 'two answers': 1} 18422
+mutants {'seen': 676, 'rare': 6, 'not seen': 8, 'nothing to see': 86}
+regress {'circuits': 8700} lost 0
+public plain {'same': 1388, 'stop': 153, 'skipped': 64, 'partial': 5, 'no reference': 41, 'same, with values that Verilator does not define': 1} 1652
+
+=== run 51530703716
+16 parts
+known {'same': 3276, 'stop': 73, 'no reference': 48, 'two answers': 5, 'partial': 1} 3403 not as expected 1
+public {'same': 1385, 'stop': 153, 'skipped': 64, 'partial': 5, 'no reference': 41, 'same, with values that Verilator does not define': 1, 'two answers': 3} 1652
+fuzz 8000000 {'same': 28604, 'stop': 884, 'no reference': 509, 'two answers': 2, 'different': 1} 30000
+fuzz 8100000 {'same': 8952, 'stop': 1048} 10000
+fuzz 8200000 {'same': 8251, 'stop': 1521, 'no reference': 224, 'two answers': 4} 10000
+fuzz 8300000 {'same': 13148, 'two answers': 1531, 'stop': 1321} 16000
+fuzz 8400000 {'same': 10314, 'stop': 1890} 12204
+fuzz 8500000 {'same': 9603, 'two answers': 711, 'stop': 1890} 12204
+   generator chain {'no reference': 298, 'same': 10996, 'stop': 2033, 'two answers': 6, 'different': 1} 13334
+   generator clocks {'same': 3330, 'stop': 4} 3334
+   generator constants {'no reference': 53, 'same': 3280} 3333
+   generator corners {'same': 13148, 'stop': 1321, 'two answers': 1531} 16000
+   generator expressions {'no reference': 36, 'same': 3296, 'stop': 1} 3333
+   generator hard_indexes {'no reference': 8, 'same': 3325} 3333
+   generator indexes {'same': 3333} 3333
+   generator moments {'same': 19917, 'stop': 3780, 'two answers': 711} 24408
+   generator order {'same': 11932, 'stop': 1402} 13334
+   generator parameters {'no reference': 338, 'same': 2982, 'stop': 13} 3333
+   generator structure {'same': 3333} 3333
+sample ChiBench {'skipped': 2433, 'same': 1449, 'stop': 85, 'no reference': 24, 'two answers': 4, 'partial': 4, 'slow': 1} 4000
+sample iverilog {'skipped': 4417, 'same': 188, 'stop': 24, 'no reference': 7} 4636
+sample sv-tests {'skipped': 960} 960
+sample transfuzz {'same': 2626, 'stop': 225, 'two answers': 13} 2864
+sample verilator {'skipped': 3368, 'no reference': 7, 'same': 194, 'stop': 31, 'partial': 1, 'slow': 1} 3602
+sample verismith {'same': 2868} 2868
+sample vloghammer {'same': 2574, 'two answers': 21, 'stop': 1} 2596
+sample vtr {'skipped': 263, 'same': 372, 'stop': 3, 'no reference': 1} 639
+sample yosys {'same': 56, 'skipped': 197, 'stop': 4} 257
+sample without ChiBench {'skipped': 9205, 'no reference': 15, 'same': 8878, 'stop': 288, 'partial': 1, 'slow': 1, 'two answers': 34} 18422
+mutants {'seen': 684, 'rare': 5, 'not seen': 7, 'nothing to see': 64}
+regress {'circuits': 8700} lost 0
+public plain {} 0
+

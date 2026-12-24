@@ -1,0 +1,1 @@
+module dv2(input clk, input rst_n, input [7:0] d, output reg [7:0] q, output reg [7:0] n); reg div = 1; wire ck = div; initial n = 0; always @(posedge clk) div <= ~div; always @(posedge ck) begin q <= d; n <= n + 1; end endmodule

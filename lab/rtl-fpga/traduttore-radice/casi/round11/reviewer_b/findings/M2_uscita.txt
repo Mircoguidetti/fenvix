@@ -1,0 +1,5 @@
+d_rsthi | da zero: same | reset gia' attivo al primo eval: due seed 1: q tick 0: nostro 0xa5 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+d_rsthi_div | da zero: same | reset gia' attivo al primo eval: due seed 1: q tick 0: nostro 0x11 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+d_two | da zero: same | reset gia' attivo al primo eval: due seed 1: q tick 0: nostro 0xa5 Verilator 0x0; p tick 0: nostro 0x77 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+d_rsthi_icg | da zero: same | reset gia' attivo al primo eval: due seed 1: q tick 0: nostro 0xa5 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+d_rstlo_icg | da zero: same | reset gia' attivo al primo eval: same mossi 8 regs 2 mem 0 nodi 9 fermi  raced 0
