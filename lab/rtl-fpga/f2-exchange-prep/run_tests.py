@@ -29,7 +29,7 @@ OURS = ('mixed_platform', 'peers', 'replay')
 CASES = ('registers', 'wrong-address', 'bad-crc', 'old-session', 'bell-first', 'lost-credit', 'slow', 'off-halfway', 'fake-off', 'refusals')
 QUICK_REPLAY = ('matrix circuit 1 2', 'matrix dense 3 3', 'faults 3 3', 'halfway 3 3', 'credits 22 2')
 REPLAY = (*QUICK_REPLAY, 'matrix circuit 3 2', 'matrix dense 0 2', 'matrix dense 1 4', 'matrix dense 7 5', 'matrix dense 5 6', 'matrix dense 9 7', 'matrix dense 4 8', 'matrix dense 6 8',
-          'faults 5 6', 'halfway 5 6', 'long 3 3 200', 'long 5 6 150')
+          'faults 5 6', 'halfway 5 6', 'credits 3 3', 'credits 1 4', 'credits 5 6', 'long 3 3 200', 'long 5 6 150')
 GROUPS = ('lint', 'aws', 'platform', 'peers', 'replay', 'sweep')
 STRICT = ['-Wall', '-Wextra', '-Werror']
 

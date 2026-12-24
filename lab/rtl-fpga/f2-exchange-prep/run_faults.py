@@ -108,10 +108,14 @@ FAULTS = [
     (COLLECT, 'aws:collect_with_two_buckets', 'signs "$id" "$run" "$5"', 'signs "$id" "$run" "${FNX_BUCKET:-$5}"', 'the signs of a run looked for in another bucket'),
     (COLLECT, 'aws:collect_does_not_know', 'if [ $LISTED = no ]; then', 'if false; then', 'not finished, says somebody who does not know'),
     # the replay and the fakes again: what a wrong FPGA does without a wrong value
-    (R, 'platform', 'if (++r->held[i] > (int)r->rec->h.copies)', 'if (0)', 'an FPGA that ignores the credits unseen'),
+    (R, 'platform', 'if (copies > r->rec->h.copies)', 'if (0)', 'an FPGA that ignores the credits unseen'),
     (R, 'platform', 'return who < 9 ? wrong(', 'return 0 ? wrong(', 'a last message that cannot be read unseen'),
     (R, 'platform', '== ~0ull ? wrong(r, "the board has failed") : 0', '== ~0ull ? (r->error[0] = 0) : 0', 'a board that has failed unseen'),
     (R, 'platform', 'if (p != r->real && r->peers->fpga[p].odd)', 'if (0)', 'a header with something where the contract wants 0 unseen'),
+    (R, 'platform', 'if (round < 9 || round % 64 == 0) r->keeper = choose_keeper(r);', 'if (0) r->keeper = choose_keeper(r);', 'nobody keeps the credits: an FPGA that ignores them goes by'),
+    (R, 'platform', 'uint32_t copies = still_here(r, p, (uint32_t)i) + 1;', 'uint32_t copies = still_here(r, p, (uint32_t)i) + 2;', 'a right FPGA stopped'),
+    (R, 'platform', '  uint64_t n = r->host->rereads;', '  uint64_t n = 0; return n;', 'the rereads not told'),
+    (R, 'platform', '{\n  r->error[0] = 0;\n', '{\n', 'the error of the time before told again'),
     (P, 'peers', '  for (int i = 24; i < 32; i++) any |= t[i];\n', '', 'the free bytes of the header not looked at'),
 ]
 
