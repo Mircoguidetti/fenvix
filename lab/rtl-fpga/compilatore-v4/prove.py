@@ -1096,6 +1096,13 @@ def sure_splits(_s=0):
     count = collections.Counter(split_found((s, (.5, .7, .8, .9)[s // 4 % 4])) for s in range(400))
     count.update(split_found((s, .9)) for s in (1081, 1109))   # found only by the third search
     count['SBAGLIATO'] += count['not found']
+    real, groups = fronte.memory_groups, [([900] * 32, [('m', 'bank')], 32, 0)] + [([1000], [('m', f'm{j}')], 1, j % 4) for j in range(40)]
+    try:                                                      # a bank that comes last in the first search: 3 of its 10 neighbours fit beside it, only the other 7 move
+        fronte.memory_groups = lambda _g, _d: (list(groups), [0] * 4)
+        after = fronte.spread_memories(None, types.SimpleNamespace(F=4, blocco_pozzo={}), C.Opzioni(2, 2, 4).fits)
+        count['only those that must move' if sum(after[keys[0]] != home for _w, keys, _n, home in groups) == 7 else 'SBAGLIATO'] += 1
+    finally:
+        fronte.memory_groups = real
     return count
 
 
@@ -2437,7 +2444,7 @@ GUASTI = [                                                    # (nome, regola de
     ('memories not moved between FPGAs, on the command line', '3.2', testo(C, 'processi=processi, detto=detto, fits=o.fits)', 'processi=processi, detto=detto)'), disk_again),
     ('memories moved between FPGAs: the biggest group first, not the biggest memory', '3.2', testo(fronte, '(lambda x: -max(x[0]), False), ', ''), split_memories),
     ('memories moved between FPGAs: only the first search', '3.2', testo(fronte, ', (lambda x: -sum(x[0]), False), (lambda x: -sum(x[0]), True))', ',)'), sure_splits),
-    ('memories moved between FPGAs: no search by the words of the group', '3.2', testo(fronte, '(lambda x: -sum(x[0]), False), ', ''), split_memories),
+    ('memories moved between FPGAs: no search by the words of the group', '3.2', testo(fronte, '(lambda x: -sum(x[0]), False), ', ''), sure_splits),
     ('memories moved between FPGAs: no search in the fullest FPGA', '3.2', testo(fronte, ', (lambda x: -sum(x[0]), True))', ')'), sure_splits),
     ('memories moved between FPGAs: the operations do not count', '3.2', testo(fronte, 'if load[p] + size <= ceiling and fits(', 'if fits('), split_memories),
     ('memories moved between FPGAs: only the operations of the memories count', '3.2', testo(fronte, 'steps = [], [choices(0)], 0\n    while len', 'steps = [], [choices(0)], 0\n    load = [0] * F\n    while len'), split_memories),
