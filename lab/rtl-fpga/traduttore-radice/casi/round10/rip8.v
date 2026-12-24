@@ -1,0 +1,1 @@
+module rip8(input clk, input rst_n, output [8-1:0] q); reg [8-1:0] r; genvar i; generate for (i = 0; i < 8; i = i + 1) begin : g wire ck; if (i == 0) assign ck = clk; else assign ck = ~r[i-1]; always @(posedge ck or negedge rst_n) if (!rst_n) r[i] <= 0; else r[i] <= ~r[i]; end endgenerate assign q = r; endmodule

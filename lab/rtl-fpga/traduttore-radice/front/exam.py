@@ -24,7 +24,7 @@ def main(logs):
                 if outcome == "skipped": count[outcome] += 1; continue
                 if mark in marks: count["copy of a module already seen"] += 1; continue
                 marks.add(mark); moved = re.search(r"(\d+)% of the bits moved", text)
-                if outcome == "same" and moved and int(moved.group(1)) < 50 and "(0 registers, 0 memories, 0 operations" not in text: outcome = "same, little tested"
+                if outcome == "same" and moved and int(moved.group(1)) < 50: outcome = "same, little tested"
                 count[outcome] += 1; count["same, with values that Verilator does not define"] += "does not define" in text
                 if outcome == "stop": stops[reason(text)] += 1
                 if outcome in ("different", "broken", "slow", "two answers", "partial"): bad.append(f"{outcome}: {name} {top} | {text[:300]}")

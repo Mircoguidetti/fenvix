@@ -40,7 +40,7 @@ def clocks(text):
 def periods(names):
     """the periods that a circuit is tried with when nobody gives them. The edges of two clocks may never come together, always, or one time out of two"""
     names = sorted(names); one = {n: (2, 0) for n in names[:1]}
-    return [{**one, **{n: x for n in names[1:]}} for x in ((6, 1), (2, 0), (4, 0))] if len(names) > 1 else [one]
+    return [{**one, **{n: x[k % len(x)] for k, n in enumerate(names[1:])}} for x in (((6, 1), (10, 3), (6, 2)), ((2, 0),), ((4, 0), (6, 0), (10, 1)))] if len(names) > 1 else [one]
 
 
 def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS, spoil=None):
@@ -77,15 +77,23 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     try: net, fnx = translation(False, True)
     except tree.Stop as e: return "stop", str(e)
     mistake = spoil(fnx) if spoil else ""; outside = {n: x for n, x in net.clocks.items() if n in net.inputs.values()}
-    ref = bench.Reference(folder, net, fnx, outside, CACHE)
+    ref = bench.Reference(folder, net, fnx, outside, CACHE); resets = {net.port(n) for n in resets or ()}
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
-    def compare(ref, watch=True, runs=runs, late=()):
+    def compare(ref, watch=True, runs=runs, late=(), follow=False):
         """the differences, and how many of them have no value of their own in the C++ of Verilator"""
-        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter, lowered, junk, late)]
+        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter, lowered, junk, late, follow)]
         found = go(None)
         if found and not spoil: found = go(translation(True, watch))
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
+
+    def outputs_only(options, public):
+        """the differences of the outputs with a model made in another way, from the same inputs"""
+        other = tempfile.mkdtemp(prefix="front_")
+        try:
+            tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); second.state = []
+            return [x for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False) if x[1] == "output"]
+        finally: shutil.rmtree(other, ignore_errors=True)
     found, undefined = compare(ref); again = found
     if spoil: return "different" if found else "same", f"{mistake}|{found[:1]}"
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then this circuit has no value of its own
@@ -97,12 +105,13 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             except tree.NoReference: pass
             finally: shutil.rmtree(other, ignore_errors=True)
             if not again: break
-    elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
-    if not found and PLAIN and not undefined:
-        other = tempfile.mkdtemp(prefix="front_")
-        try: tree.verilator(files, top, other, defines, public=None); second = bench.Reference(other, net, fnx, outside, CACHE); second.state = []; found = compare(second, True, [(3, False, False), (9, False, False)])[0]   # only the outputs
-        finally: shutil.rmtree(other, ignore_errors=True)
+        try:
+            if again and not undefined and outputs_only([], True) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
+        except tree.NoReference: pass
+    elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+    if not found and (PLAIN or ref.cleaned) and not undefined: found = outputs_only([], None); again = []   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
     note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)" if undefined else ""
+    if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
     if net.raced: note += f"; {len(net.raced)} values that depend on the order that Verilator gives to the processes"
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
     if found:

@@ -1,7 +1,8 @@
 """Values of the circuit as a graph without repetitions: the same operation on the same arguments is one node.
 A node is (operation, width, arguments, numbers). The operations are those of FNX-IR (fase1/fnxir/ops.py, the only place where their meaning is
 written), plus the leaves that moment.py and netlist.py replace: "ref" (bits of a variable
-not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), those of Moment, and "junk" (Runner.junk)."""
+not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), "sampled" (its argument as it was when the evaluation of
+Verilator began), those of Moment, and "junk" (Runner.junk)."""
 import os
 import sys
 
@@ -235,15 +236,15 @@ class Graph:
             stack.pop()
         return memo[node]
 
-    def support(self, node, memo=None):
-        """leaves that a node depends on, elements of memories included"""
+    def support(self, node, memo=None, sampled=True):
+        """leaves that a node depends on, elements of memories included; without `sampled`, not those that it reads only with $sampled"""
         out, seen, stack = set(), set() if memo is None else memo, [node]
         while stack:
             i = stack.pop()
             if i in seen: continue
             seen.add(i); op, _, args, _ = self.nodes[i]
             if op != "const" and (not args or op in ("aref", "memr")): out.add(i)
-            stack += args
+            if sampled or op != "sampled": stack += args
         return out
 
     def replace(self, node, memo):
@@ -256,9 +257,19 @@ class Graph:
             missing = [a for a in args if a not in memo]
             if missing: stack += missing; continue
             new = [memo[a] for a in args]
-            memo[i] = i if new == list(args) else (self.make if op in ("memr", "aref") else self.op)(op, w, new, numbers)
+            memo[i] = i if new == list(args) else (self.make if op in ("memr", "aref", "sampled") else self.op)(op, w, new, numbers)
             stack.pop()
         return memo[node]
+
+    def plain(self, node):
+        """the node without "sampled": to put it inside of another one"""
+        stack, seen, memo = [node], set(), {}
+        while stack:
+            i = stack.pop(); op, _, args, _ = self.nodes[i]
+            if i in seen: continue
+            seen.add(i); stack += args
+            if op == "sampled": memo[i] = args[0]
+        return self.replace(node, memo) if memo else node
 
     def never(self, node):
         """True if a 1 bit node is surely 0: all the values of its leaves are tried, when they are few"""

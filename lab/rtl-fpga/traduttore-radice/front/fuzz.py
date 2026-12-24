@@ -1,7 +1,8 @@
 """Random circuits through the translator and against Verilator.
 
   python3 -I fuzz.py COUNT SEED [PART/PARTS] [JOBS] [GENERATOR]     prints the circuits that are not equal, one reason for each kind of stop, and the totals
-A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks, gen_order and gen_chain, that puts the others together."""
+A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks, gen_order and gen_chain, that puts the others together. gen_corners
+and gen_moments come only when they are asked for; the second one is not made of chances, and it needs all of its seeds, `fuzz.py all SEED PART/PARTS JOBS moments`."""
 import collections
 import os
 import random
@@ -17,6 +18,8 @@ import check  # noqa: E402
 import gen_chain  # noqa: E402
 import gen_clocks  # noqa: E402
 import gen_constants  # noqa: E402
+import gen_corners  # noqa: E402
+import gen_moments  # noqa: E402
 import gen_order  # noqa: E402
 import gen_parameters  # noqa: E402
 import gen_structure  # noqa: E402
@@ -35,21 +38,22 @@ GENERATORS = {
     "hard_indexes": lambda n, r: genera2.modulo(n, r, "mix3", 3),
     "chain": lambda n, r: gen_chain.module(n, r, piece),
 }
+TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
 
 def piece(name, r):
     """a circuit of one of the other generators, the ones with clocks more often"""
-    return GENERATORS[r.choice(["clocks", "order", "structure"] * 2 + [k for k in GENERATORS if k != "chain"])](name, r)
+    return GENERATORS[r.choice(["clocks", "order", "structure"] * 2 + [k for k in TURNS if k != "chain"])](name, r)
 
 
 def circuit(seed, kind=None):
     """(name of the generator, name of the circuit, text)"""
-    kind = kind or list(GENERATORS)[seed % len(GENERATORS)]; name = f"case_{seed}"
+    kind = kind or TURNS[seed % len(TURNS)]; name = f"case_{seed}"
     return kind, name, GENERATORS[kind](name, random.Random(f"{kind}{seed}"))
 
 
 def main(a):
-    count, seed = int(a[0]), int(a[1]); part, parts = map(int, (a[2] if len(a) > 2 else "0/1").split("/")); kind = a[4] if len(a) > 4 else None
+    count, seed = len(gen_moments.ALL) if a[0] == "all" else int(a[0]), int(a[1]); part, parts = map(int, (a[2] if len(a) > 2 else "0/1").split("/")); kind = a[4] if len(a) > 4 else None
     total, reasons, start, undefined = collections.Counter(), collections.Counter(), time.time(), 0; seeds = [s for s in range(seed, seed + count) if (s - seed) % parts == part]
     with tempfile.TemporaryDirectory(prefix="fuzz_") as d, ThreadPoolExecutor(int(a[3]) if len(a) > 3 else os.cpu_count()) as pool:
         def one(s):

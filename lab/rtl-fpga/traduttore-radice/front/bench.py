@@ -150,10 +150,11 @@ class Reference:
         tree = net.tree; members = Members(folder)
         self.clocks = clocks; self.inputs = [(n, net.shape(v)) for v, n in net.inputs.items()]; self.outputs = [(n, net.shape(v)) for v, n in net.outputs.items()]
         where = {v: members.place(n, d.get("origName", "")) for v, (n, d) in tree.variables.items()}
-        live = {v for v, _ in net.live}; kept = {v for v, _ in net.state_ids} | set(net.memory_ids) | {v for v in net.registers if v not in live and v not in net.memories and v not in net.mixed}   # the last ones always hold their first value
+        live = {v for v, _ in net.live}; kept = {v for v, _ in net.state_ids} | set(net.memory_ids) | {v for v in net.registers if v not in live and v not in net.memory_ids and v not in net.mixed}   # the last ones always hold their first value
         public = lambda v: tree.variables[v][1].get("isSigPublic")   # noqa: E731   not those that Verilator has added, nor the wires that nobody has declared
         self.state = [v for v in kept if where[v] and (public(v) or v in net.latches)]; self.state.sort(key=lambda v: net.names[v])
-        self.missing = sorted(net.names[v] for v in {*net.registers, *(net.latches & kept)} if v not in self.state and (public(v) or v in net.latches))   # registers of the source that nobody compares
+        helper = lambda v: net.names[v].split(".")[-1].startswith("__V") and v not in {x for x, _ in net.state_ids}   # noqa: E731   a variable that Verilator adds to swap two values, and that nobody reads later
+        self.missing = sorted(net.names[v] for v in {*net.registers, *(net.latches & kept)} if v not in self.state and (public(v) or v in net.latches) and not helper(v))   # registers of the source that nobody compares
         self.unkept = sorted((v for v in {*net.latches, *kept} if v not in self.state and where[v]), key=lambda v: net.names[v])   # read but not compared: latches that the translation does not need as registers, and registers that Verilator has added
         self.ins, self.outs, self.layout, self.latches = (Layout(x) for x in ([s for _, s in self.inputs], [s for _, s in self.outputs], [net.shape(v) for v in self.state], [net.shape(v) for v in self.unkept]))
         members_of = {n: where[v] for v, n in [*net.inputs.items(), *net.outputs.items()]}
@@ -356,16 +357,17 @@ class Side:
         self.v2.i.imposta({}); self.settle()
 
 
-def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=None, late=()):
+def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=None, late=(), follow=False):
     """[(tick, kind, name, ours, theirs)]. junk: a second translation (net, fnx) made with Runner.junk; when all the bits that differ depend on its extra inputs, the kind
-    of the difference is "undefined". late: registers (variable, element) and memories that are not compared (see Netlist.watch)"""
+    of the difference is "undefined". late: registers (variable, element) and memories that are not compared (see Netlist.watch); follow: every tick starts from the state of
+    Verilator, because one of those may have got a value that Verilator does not define, and nobody has seen it"""
     r = random.Random(seed); out = []; ref.start()
     data = [(x, s.width) for n, s in ref.inputs if n not in fnx.clocks and n not in ref.clocks for x in ports(n, s)]
     ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None
 
     def given(k):
         d = {}
-        for n, w in data: d[n] = chosen_value(r, w, ref.aims.get(n)) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter else 0.05))   # a reset changes rarely, so that the circuit also runs
+        for n, w in data: d[n] = chosen_value(r, w, ref.aims.get(n)) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
         return d
 
     def outputs(x):
@@ -385,7 +387,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             if mine == words or v in late: continue
             for j, (a, x) in enumerate(zip(mine, words)):
                 if a not in (None, x) and (v, j) not in late: found.append(("memory" if v in net.memory_ids else "register", net.names[v] + (f"[{j}]" if net.shape(v).dims else ""), (v, j), a, x))
-        if found: ours.align(theirs)
+        if found or follow and k >= 0: ours.align(theirs)
         if k < 0: found = [x for x in found if x[2][0] not in net.unset]   # before the first tick some variables have no value yet
         return found, theirs
 
@@ -406,8 +408,8 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
         if scatter and k:   # the circuit goes on from a state chosen at random, with the clocks still where the last tick has left them
             old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}
             for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
-                if v in net.memories and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
-                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memories and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.get(net.state_ids.get((v, j)))) for j in range(words)]
+                if v in net.memory_ids and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
+                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.get(net.state_ids.get((v, j)))) for j in range(words)]
             ref.write_state(new); new = ref.read_state()
             for side in (ours, second) if second else (ours,): side.align(new)
         for u in range(last + 1, t):

@@ -22,6 +22,8 @@ Con `FRONT_PLAIN=1` ogni circuito uguale si confronta anche con Verilator lancia
 
 `tree.py`, `execute.py`, `graph.py`, `schedule.py` (l'ordine dei processi, letto dall'albero di Verilator), `moment.py`, `netlist.py` sono il traduttore; `bench.py` e `check.py` sono il giudice.
 I generatori scritti qui: `gen_clocks.py` (clock e reset), `gen_order.py` (dove conta l'ordine dei processi), `gen_chain.py` (collega circuiti degli altri generatori).
+Due si chiamano per nome: `gen_corners.py` (`fuzz.py QUANTI SEME PARTE/PARTI PROCESSI corners`: `$past`, divisioni negli indici, blocchi spenti, tre clock) e `gen_moments.py`
+(`fuzz.py all SEME PARTE/PARTI PROCESSI moments`: tutte le 12.204 combinazioni fra modi di scrivere e di leggere un segnale).
 
 Casi: `casi/known.tsv` è l'elenco con l'esito atteso. `casi/giro8/` e `casi/giro9/` sono i file dei revisori; `casi/clocks/`, `casi/order/`, `casi/chain/` quelli usciti dalle prove a caso.
 
