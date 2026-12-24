@@ -1,0 +1,352 @@
+## banco/memoria.h
+0 // Fake host memory, seen by several FPGAs through the PCIM, and referee of the rules of the bus (SCAMBIO.md §5).
+1 // From phase 3a it takes the selectable latencies and the snapshot of the data at the moment of the read; in addition: many IDs, answers in
+2 // scattered order and mixed, random `ready`, limited rate, writes that are seen late, out of order and in pieces, SLVERR.
+3 // An error of the referee is an error of the test. The timing is the one measured in 3a only in the "duration" test.
+4 // one generator only per test: same seed, same test
+6 // read latency from table M1 of 3a, instead of between lr0 and lr1
+7 // only with `measured`: latencies times k, plus `extra` cycles (8 FPGAs together and the other socket, ESTIMATED in otto.py)
+8 // read: from the address to the first data
+9 // write response
+10 // how long after the last data a write is seen
+11 // the writes of one FPGA are seen in the order in which they left
+12 // a line is seen in pieces of 8 bytes
+13 // answers in scattered order and mixed between IDs
+14 // `ready` high in ready/8 of the cycles
+15 // the shell takes a write address only when it sees its data: AXI4 allows it
+16 // how many it takes at once
+17 // lines per cycle and per FPGA
+18 // address on the bus of the first byte
+19 // when it is seen -> what
+20 // count of lines written and freed, kept by the referee
+21 // data arrived before their address
+22 // response: when, what
+23 // the read that is answering
+24 // signals of the cycle before, for the rule "still until ready arrives"
+25 // after how many writes / reads to give SLVERR (-1 never)
+26 // addresses given so far, at the cycle before and at the one before that; how many they were when the module said `idle`
+27 // layout: the referee needs it to know whose address each one is
+28 // address of the zone of every reader (9)
+29 // [writer][reader]
+30 // last bell rung
+31 // for the direct cases: the first line written by FPGA 0 to 1 is seen after 600 cycles; the second read of lines by 1 lasts 3,000 cycles
+32 // the shell takes no write addresses, or no write data
+33 // SLVERR with credible data instead of 0xEE. `breaks`: does this read (FPGA, ID, address) go wrong? `lie`: changes its true data
+34 "cycle "
+36 // start of the cycle: the writes that are seen from now on
+37 // M1 of 3a (corsa-21-12.txt l. 20-26): cycles for n lines, minus the n lines themselves
+38 // the host writes its bell: the referee needs it to know which places are free
+39 // inputs of the module, before the edge
+40 // after eval, before the edge: handshakes and rules
+41 "FPGA %d: RREADY or BREADY low"
+42 "FPGA %d: AW changes while it waits"
+43 "FPGA %d: AR changes while it waits"
+44 "FPGA %d: W changes while it waits"
+45 // the data may pass before their address, but not leave before it rises
+46 "FPGA %d: write data without an address"
+47 "FPGA %d: WVALID missing for 16 cycles"
+48 "FPGA %d: wrong AWSIZE or AWBURST"
+49 "FPGA %d: different AWID"
+50 "FPGA %d: burst not aligned"
+51 "FPGA %d: write across 4 KB"
+52 "FPGA %d: write out of place at 0x%lx"
+53 "FPGA %d: write with the modules stopped"
+54 "FPGA %d: more than 32 outstanding writes"
+55 "FPGA %d: wrong ARSIZE or ARBURST"
+56 "FPGA %d: read not aligned"
+57 "FPGA %d: read across 4 KB"
+58 "FPGA %d: ARID %d already outstanding"
+59 "FPGA %d: read out of place at 0x%lx"
+60 "FPGA %d: read with the modules stopped"
+61 "FPGA %d: more than 32 outstanding reads"
+62 // RREADY is always high
+63 // a bell
+64 "FPGA %d: bell out of place"
+65 "FPGA %d: AWADDR 0x%lx is not the first byte written (WSTRB %016lx)"
+66 "FPGA %d: rings itself"
+67 "FPGA %d: rings in place %d"
+68 "FPGA %d: bell for %d with tail %u and %lu lines written"
+69 "FPGA %d: head goes back"
+70 "FPGA %d: said `idle`, and then rings something new"
+71 // a line of a ring: always the next one, and in a place already read
+72 "FPGA %d: writes in ring %d of %d"
+73 "FPGA %d: said `idle`, and then writes a line"
+74 "FPGA %d: WSTRB not full"
+75 "FPGA %d: line out of order in the ring of %d"
+76 "FPGA %d: line on a place not yet read by %d"
+77 "FPGA %d: wrong WLAST"
+78 // what the status register says, read at every cycle: `idle` tells of two cycles ago. `input`: since then the machine has given something
+79 "FPGA %d: talks to the machine while off"
+80 "FPGA %d: says `stopped` with something outstanding"
+## banco/banco.cpp
+0 // Bench of the exchange: 1-8 fnxs_exchange modules, fake machines (random lots and credits), the real host part (fnxs_host.h) and the
+1 // fake memory with the referee of the bus (memory.h). Every lot and every credit must arrive once only, right, in order for each pair.
+2 //   bench <family> <first seed> <how many> [word=value ...]      one line for every failed run, one for the summary; exits with 1 if any fails
+3 "Vfnxs_exchange.h"
+6 "memory.h"
+7 // word=value, to change a family by hand
+8 // channels per pair, lots per channel, lines at most, copies
+9 // delay at most, and at least, of a credit; gaps in tx: 0-8 out of 8
+10 // rx_pronto: how many times out of 256 it stalls, and for how long at most
+11 // cycles between two loops of the host; a long pause, now and then
+12 // the FPGA also sends to itself
+13 // turn-offs in the middle of the traffic
+14 // lines: 0 = random; arrival: of the last lot
+15 // number of the lot -> channel, for the receiver and for the sender
+16 // from when a lot arrives to when its sender has the credit, at most
+17 // for the "duration" test
+18 // the fake machine of one FPGA
+19 // when, to whom, number
+20 // lines and credits given by hand, wrong ones too (direct cases)
+21 // the registers without `rst` start at random
+22 // the zones, in random order and with holes: a wrong address is seen
+23 // the memory is dirty at the start
+24 // 4 cycles per µs: 1 ms = 4,000
+25 "cycle "
+28 // machines just loaded: all the credits, nothing travelling
+29 "unknown lot "
+30 " at "
+31 "from "
+32 " to "
+34 "lot never sent, or arrived twice"
+35 "lot out of order or wrong header"
+36 "wrong data"
+37 "unknown credit at "
+38 "one credit too many at "
+39 // once high it stays high until tx_pronto
+40 "while off, FPGA "
+41 " talks to the machine"
+42 "lot started again halfway"
+43 "lines arriving out of order at "
+44 // the status is looked at on every free cycle
+45 // one loop of the host program
+46 "error of the host "
+47 "turn-on failed"
+48 "stopped never comes"
+49 "stopped with something outstanding"
+50 "bench: a write is seen after 1 ms"
+51 // go until everything has arrived, or for up to `enough` cycles
+52 "stuck:"
+56 // everything still: status, errors and counters
+57 "status "
+58 " at the end of FPGA "
+59 "errors "
+60 " at the end of FPGA "
+61 "half a lot at the end"
+62 "counters: messages or lines sent do not add up"
+63 "counters: messages or lines received do not add up"
+64 // if the writes are seen in order, the bell always arrives after its lines: nothing to read again
+65 "rereads with the memory in order"
+66 "the host still has credits to give back"
+67 // the headers left in the rings: what the contract says is "0" is 0
+68 "header with bytes that had to be 0"
+69 // ------------------------------------------------------------------ the families of random tests
+70 "reorder"
+71 "far"
+72 // rereads with old answers that arrive after the new ones
+73 "rxready"
+74 "full"
+75 // ring of 512 lines, long lots, a slow reader
+76 "self"
+77 "stop"
+78 "self"
+79 // the `active` bit of the FPGA itself set by hand, while off: it must change nothing
+80 // AFI loaded again: the registers start from 0 and the session repeats
+81 // `stopped` is high again one cycle after `rst`: here the host reads without delay, on the board it does not
+82 // a new host program
+83 // rst and loading of the cores
+84 "duration.h"
+85 "direct.h"
+86 "duration"
+87 "usage: bench <family> <first seed> <how many> [word=value ...]\n"
+89 "direct"
+90 "FAIL %s %lu: %s\n"
+91 "%s %lu-%lu: %lu runs, %lu wrong, %lu cycles, %lu lots, %lu credits, %lu rereads\n"
+## banco/durata.h
+0 // How long the exchange lasts, with the latencies and rates MEASURED in 3a on one FPGA (k = 1, extra = 0), or with those ESTIMATED for 8 FPGAs
+1 // together and the other socket (k = 1.5, extra = 101 cycles = 404 ns, conto/otto.py). A write is seen after 55 cycles: write and read back
+2 // 343 cycles minus the read of one line 288 (corsa-21-12.txt).  bench duration <k> <extra> <file with 8 x 8 numbers of 16-bit words> <laps>
+3 // one channel for every {from, to, lines}, with `copies` lots; then turn on
+4 // polls already queued, at a random phase
+5 "FAIL %s: %s\n"
+6 "%-34s total %5.0f-%5.0f (mean %5.0f)"
+7 "  from the last line out: first one in %5.0f-%5.0f, last %5.0f-%5.0f"
+8 "  lines per cycle and per FPGA %.3f"
+10 "k %.2f, extra %d cycles, %d laps\n"
+11 "one lot of "
+12 " lines"
+15 "8 FPGAs, one cycle of the program"
+16 // 4 lots per pair, 4 copies: the credits are not the limit
+17 "rate: 8 FPGAs, 7 x 80 lots of 20"
+## banco/vera.cpp
+0 // 1 to 8 real v4 machines, each with its exchange, the fake memory (memory.h) and the real host program (fnxs_host.h): inputs,
+1 // outputs, stop words and credits all go through the rings. The comparison with the C++ model of the v4 core is done by real_cores.py.
+2 "Vreal_cores_top.h"
+5 "memory.h"
+6 // {k, lot} -> lines, of the current run
+7 "cycle "
+11 // one cycle of FPGA f alone, with the bus still: it serves the long loads through the host port
+12 "host port: no answer to a write"
+13 "host port: no answer to a read"
+15 // ------------------------------------------------------------------ the host program
+16 "turn-on"
+17 "stopped never comes"
+18 "stopped with something outstanding"
+19 // `stopped` is high again one cycle after `rst`: here the host reads without delay, on the board it does not
+20 "the host got a lot that is not its own"
+21 "lot for the host with the wrong lines"
+22 "one credit too many at the host"
+23 "error of the host "
+24 // ------------------------------------------------------------------ run
+25 "machine stuck"
+27 " stopped with j = "
+28 ", the model with "
+29 "error set in machine "
+30 // ISA §5.6: no copy travelling, anywhere
+31 "errors of the exchange "
+32 "the transport does not empty"
+35 // the host program crashes: all its state is lost. The new one turns off, gives rst to the cores (and loads the AFI again, if asked) and turns on.
+36 // `no_rst`: the fault of rule 8, it must make the test fail
+## banco/dirette.h
+0 // Direct cases: one per number. Each one puts the exchange in a precise situation and writes what it expects.
+1 "the lines given by hand do not get in"
+2 // after an error: rule 9, with rst and loading
+3 // registers: values read back, writes forbidden while on, turn-on before `stopped`
+4 "identity or version"
+5 "on or session"
+6 "address read back"
+7 "written while on: error 0 missing"
+8 "written while on: it changed"
+9 "bit 0 does not clear"
+10 "register 7 can be written while on too"
+11 "bench: something must be outstanding"
+12 "turned on before stopped: error 0 missing"
+13 "turned on before stopped"
+14 // a lost write: error 1, then 6 because the reader reads again forever; rule 9 puts it right
+15 "BRESP: error 1 missing"
+16 // a read gone wrong: error 2, it is read again and everything arrives
+17 "RRESP: error 2 missing, or there are others"
+18 // lines and credits for somebody who is not there: error 3, discarded, the rest goes on
+19 "line for somebody who is not there: error 3 missing"
+20 "credit for somebody who is not there: error 3 missing"
+21 // badly made lots: error 4, they are discarded whole, those after them arrive
+22 "line skipped"
+23 "line skipped, and then the right ones"
+24 "lot that does not start from 0"
+25 "two lots mixed"
+26 "k changed halfway"
+27 "lot number changed halfway"
+28 "run changed halfway"
+29 "destination changed halfway"
+30 "it ends in a lot for itself"
+31 "lot of 256 lines"
+32 // impossible bells: error 5, ignored, and the traffic does not notice
+33 "impossible head: error 5 missing"
+34 "impossible tail: error 5 missing"
+35 // wrong session: nothing
+36 "a bell of another session counts"
+37 // the bell says to read, but the lines are never there: error 6, after 2-3 ms
+38 "error 6: missing, or not between 2 and 3 times 2^18 cycles"
+39 // the last bell is lost (or an old one covers it), then silence: the repetition puts it right
+40 "bench: the bell was not seen"
+41 "the lost bell is not repeated"
+42 // an old answer arrives after new lines on the same place of the buffer
+43 // FPGA 1 receives from 0: the first message is not seen at once, so it fails; the second read of the span takes 3,000 cycles.
+44 "bench: the case did not come up"
+45 // credits: 16 together, the same number several times, alone, and the wait of register 7
+46 "credits lost or doubled"
+47 "credits-only messages: too many or too few"
+48 // CRC-32C: the known value, with and without the instruction of the processor; the table of the RTL is tested by every run
+50 "CRC-32C of the known value"
+51 // one byte at a time it does not use the instruction
+52 "CRC: the two ways do not give the same value"
+53 // latency: a lot of 8 lines with the measured timing arrives within 640 cycles (design §4: 640-740 ESTIMATED)
+54 "a lot alone takes too long"
+55 // `head` is given back every quarter of a ring even if there is nothing else to say (here the credits come back very late)
+56 // 160 lots, 3,360 lines in a ring of 512: without it, one would wait for the repetition (4,096 cycles)
+57 "slow flow with the small ring: "
+58 // many lines for itself with a machine that stalls: the short queue does not overflow
+59 // many lots of one line and a receiver almost always stalled: the queue of ready lots (64) fills up before the buffer
+60 // a CL that does not answer: the shell gives 0xFFFFFFFF, which is neither `stopped` nor `on`
+61 "an FPGA that does not answer passes for stopped"
+62 "an FPGA that does not answer passes for on"
+63 "it does not stop"
+64 "it turns on with another identity"
+65 "it turns on with another version"
+66 // one that does not hear the command stays stopped: they are not all on
+67 "an FPGA that does not turn on passes for on"
+68 // turned off with an address that the shell has not taken yet and nothing else outstanding: it is not stopped
+69 "stopped with a write address waiting"
+70 "it does not stop"
+71 // the session goes up at every turn-on, the same in all of them: one more than the highest, and after 0xFFFF it goes back to 1
+72 "session"
+73 // register 7: how often a poll, how long a credit waits
+74 "wait of a credit"
+75 "cadence of the polls"
+76 // messages with the right CRC and one wrong field, and bells of the other session or impossible: neither the FPGA nor the host takes them
+77 // `bad`: 1 magic, 2 session, 3 sender, 4 credits, 5 lines past the tail, 0 right
+78 "the host believes a wrong bell"
+79 "error of the host for an impossible bell"
+80 "the host takes a wrong message"
+81 "bench: the right message does not pass"
+82 "the FPGA takes a wrong message"
+83 "bench: the right message does not pass"
+84 "bench: no reread"
+85 // one reread, then everything arrives and silence for more than 3 x 2^18 cycles: no error 6. Meanwhile one bell every 512 cycles
+86 "one bell every 512 cycles"
+87 "error 6 without a reason"
+88 "bench: no reread"
+89 // register 23: a lot ready and the ring full, every cycle counts
+90 // the host does not read
+91 "cycles without room: "
+92 "bench: register 23 not cleared"
+93 // the credits alone get their turn even with the channel always full of lots for somebody else
+94 "a credit alone waits "
+95 " cycles"
+96 // a new program with fewer FPGAs than the one before: they are all turned off; without `all` it does not say "stopped"
+97 "an FPGA that is not used stays on"
+98 "an FPGA that is not used and does not stop passes"
+99 "a forgotten `all` passes"
+100 // the host: more than 255 lines do not go, and the one after does
+101 "the host sends 256 lines"
+102 // `head` is given back every quarter of a ring, not later
+103 "slow"
+104 "lines read and not told: "
+105 // the same for the host
+106 "towards the host, slow flow with the small ring: "
+107 // `idle` also waits for the lines for itself that the machine has not taken yet
+108 "`idle` with lines queued for itself"
+109 // very slow responses: at most 32 outstanding writes (the referee checks it)
+110 // a shell that takes the address only when it sees the data,
+111 // one credit for 1 and one for 2, from 0, in two awkward cases
+112 // 0 turns off with W still and the two messages queued: each one arrives where it must
+113 "turned off with messages queued"
+114 // machine 1 takes no lines, the ring from 0 to 1 is full: the credit for 2 goes all the same, the one for 1 does not
+115 "bench: the ring is not full"
+116 "a full ring stops the credits for the others"
+117 // a shell that takes very few reads at once: slow, but everything arrives
+118 // `idle` halfway through a lot is not true, not even if the machine stops there
+119 "`idle` halfway through a lot"
+120 // more than 1,024 credits each way: the queues of the host wrap around
+121 // the host does not turn on if an FPGA is not stopped or if its own numbers are wrong, and touches nothing
+122 "it turns on again without turning off"
+123 "a wrong `a` passes"
+124 "a wrong `n` passes"
+125 "it turns on with an FPGA of the machine still on"
+126 "it touched something"
+127 // a new program with fewer FPGAs: nobody writes any more to those of before
+128 // the two queues of the host full (1,024 credits): error bit 1, nothing is lost
+129 "the queue to give back fills up too early"
+130 "one credit too many to give back passes"
+131 "queue of the credits got back full: the error is missing"
+132 "a credit lost or out of order"
+133 "credits lost with the queue full"
+134 // the reader goes round the participants: six send all the time, 7 one lot at a time and it does not wait for them to finish
+135 "a sender waits for the others to finish"
+136 // SLVERR with credible data: they are discarded all the same. A header, a line, a poll
+137 // the credit goes back to 0 in a message of one line only; the lines from 64 on arrive in a read without a header
+138 "a line with SLVERR passes"
+139 "a header with SLVERR passes"
+140 // the ring from 0 to 1 is full and 1 is stalled; a poll with SLVERR tells 0 that 1 has read everything: if it believes it, it writes over
+141 "bench: the case did not come up"
+142 "no such case"

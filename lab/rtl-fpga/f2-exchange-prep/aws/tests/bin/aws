@@ -1,0 +1,5 @@
+#!/bin/bash
+# The real AWS CLI with the network replaced: see fake_aws.py. FNX_AWSCLI: folder of a venv with awscli==1.46.3.
+# The proxy that does not exist is a second lock: if the replacement did not work, nothing would reach AWS.
+export HTTPS_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 NO_PROXY="" no_proxy="" AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null
+exec "$FNX_AWSCLI/bin/python" -I "$(dirname "$0")/../fake_aws.py" "$@"

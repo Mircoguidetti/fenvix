@@ -27,13 +27,13 @@ SDK = os.path.join(os.environ.get('AWS_FPGA', '/home/claude/ext/aws-fpga'), 'sdk
 AWS_CL = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 TESTS = os.path.join(HERE, 'tests')
 EX_RTL = os.path.join(patches.EXCHANGE, 'rtl')
-EXCHANGE = [os.path.join(EX_RTL, f'fnxs_{n}.sv') for n in ('scambio', 'manda', 'ricevi')]
+EXCHANGE = [os.path.join(EX_RTL, f'fnxs_{n}.sv') for n in ('exchange', 'send', 'receive')]
 OURS = [os.path.join(RTL, f'exchange_{n}.sv') for n in ('shell', 'ocl_tap', 'skid')]
 F3 = os.path.join(patches.LAB, 'fase3')
 CL = [os.path.join(F3, 'rtl', 'fnx.vlt'), os.path.join(patches.LAB, 'n4-memoria', 'banco-diviso', 'rf_diviso_rete256_lutram.v'),
       *(os.path.join(F3, 'rtl', f'fnx_{n}.sv') for n in ('nodo', 'core', 'macchina', 'cl'))]
 GROUPS = ('lint', 'skid', 'tap', 'cl', 'host', 'bench', 'duration', 'plain', 'cores')
-os.environ['FNXS_CARTELLA'] = os.path.join(BUILD, 'cores')           # before anybody imports vera.py
+os.environ['FNXS_BUILD'] = os.path.join(BUILD, 'cores')              # before anybody imports real_cores.py
 
 
 def run(cmd, **k):
@@ -154,18 +154,18 @@ def host(pool, quick):
 def exchange_bench(pool):
     copy = os.path.join(BUILD, 'bench-source')
     patches.exchange_bench(copy)
-    build = lambda x: verilate('bench-' + x[0], 'bench_top', [*EXCHANGE, *OURS, os.path.join(TESTS, 'bench_top.sv')], os.path.join(copy, 'banco', 'banco.cpp'),
+    build = lambda x: verilate('bench-' + x[0], 'bench_top', [*EXCHANGE, *OURS, os.path.join(TESTS, 'bench_top.sv')], os.path.join(copy, 'bench', 'bench.cpp'),
                                f"-GPOS0=24'h{x[1]}", '-I' + EX_RTL, '-CFLAGS', f'-O2 -std=c++17 -msse4.2 -DPOS0=0x{x[1]} -I{TESTS}')
     return dict(zip('np', pool.map(build, (('n', '000000'), ('p', 'FFFE00')))))
 
 
 def bench(pool, quick):
-    """the families and the 43 direct cases of scambio-pcim/prove.py, same seeds and numbers"""
+    """the families and the 43 direct cases of scambio-pcim/all_tests.py, same seeds and numbers"""
     sys.path.insert(0, patches.EXCHANGE)
-    import prove
+    import all_tests
     exe = exchange_bench(pool)
-    jobs = [(c, 'dirette', n, 1) for c in 'np' for n in range(1, prove.N_DIRETTE + 1)]
-    jobs += [(c, f, s, min(q, s0 + n - s)) for c, f, s0, n, q in prove.CASO for n in [max(q, n // 10) if quick else n] for s in range(s0, s0 + n, q)]
+    jobs = [(c, 'direct', n, 1) for c in 'np' for n in range(1, all_tests.N_DIRECT + 1)]
+    jobs += [(c, f, s, min(q, s0 + n - s)) for c, f, s0, n, q in all_tests.RANDOM for n in [max(q, n // 10) if quick else n] for s in range(s0, s0 + n, q)]
     total, bad, wrong = {}, {}, []
 
     def one(x):
@@ -179,40 +179,40 @@ def bench(pool, quick):
         if done is None:
             continue
         r, t = done
-        m = re.search(r'(\d+) corse, (\d+) male, (\d+) cicli, (\d+) lotti, (\d+) crediti, (\d+) riletture', t)
+        m = re.search(r'(\d+) runs, (\d+) wrong, (\d+) cycles, (\d+) lots, (\d+) credits, (\d+) rereads', t)
         v = [int(x) for x in m.groups()] if m else [n, n, 0, 0, 0, 0]
-        k = ('direct cases' if f == 'dirette' else f) + (', positions about to wrap' if c == 'p' else '')
+        k = ('direct cases' if f == 'direct' else f) + (', positions about to wrap' if c == 'p' else '')
         total[k] = [x + y for x, y in zip(total.get(k, [0] * 6), v)]
-        bad.setdefault(k, []).extend(x for x in t.splitlines() if x.startswith('MALE') or not m)
+        bad.setdefault(k, []).extend(x for x in t.splitlines() if x.startswith('FAIL') or not m)
     return [(f'exchange bench through exchange_shell, {k}', v[1] == 0, f'{v[0]} runs, {v[1]} wrong, {v[2]} cycles, {v[3]} lots, {v[4]} credits, {v[5]} rereads'
              + ''.join('\n    ' + x for x in bad[k][:3])) for k, v in total.items()]
 
 
 def duration(pool, quick):
-    """scambio-pcim's `durata` with and without exchange_shell: same seeds, same latencies"""
+    """scambio-pcim's `duration` with and without exchange_shell: same seeds, same latencies"""
     sys.path.insert(0, patches.EXCHANGE)
-    import prove
+    import all_tests
     exe = os.path.join(BUILD, 'bench-n', 'bench')
     if not os.path.exists(exe):
         exe = exchange_bench(pool)['n']
     plain = os.path.join(BUILD, 'without')
-    r, t = run(['bash', os.path.join(patches.EXCHANGE, 'costruisci.sh'), plain])
+    r, t = run(['bash', os.path.join(patches.EXCHANGE, 'build.sh'), plain])
     if r:
         return [('duration: build', False, t)]
     lines, ok = [], True
     with tempfile.TemporaryDirectory() as d:
         jobs = []
-        for name, path in (('Rocket, 64 cores, k 96 (A2-k96-a-a0.txt)', prove.A2), ('lr10 (compila-10x10-senza-morti-k266.txt)', prove.LR10)):
+        for name, path in (('Rocket, 64 cores, k 96 (A2-k96-a-a0.txt)', all_tests.A2), ('lr10 (compila-10x10-senza-morti-k266.txt)', all_tests.LR10)):
             f = os.path.join(d, os.path.basename(path))
             with open(f, 'w') as g:
                 g.write('\n'.join(x.split(' ', 1)[1].strip() for x in open(path) if x.startswith('coppie_da_')))
             jobs += [(name, w, k, x, f) for k, x in (('1', '0'), ('1.5', '101')) for w in ('without', 'with')]
         rows = {}
-        for (name, w, k, x, _f), (r, t) in zip(jobs, pool.map(lambda j: run([exe if j[1] == 'with' else os.path.join(plain, 'banco'), 'durata', j[2], j[3], j[4], '3' if quick else '10']), jobs)):
-            ok &= r == 0 and 'MALE' not in t
+        for (name, w, k, x, _f), (r, t) in zip(jobs, pool.map(lambda j: run([exe if j[1] == 'with' else os.path.join(plain, 'bench'), 'duration', j[2], j[3], j[4], '3' if quick else '10']), jobs)):
+            ok &= r == 0 and 'FAIL' not in t
             lines += [f'# {name}, {w} exchange_shell', *t.splitlines()]
             for y in t.splitlines():
-                m = re.match(r'(.+?)\s+tutto\s+(\d+)-\s*(\d+) \(media\s+(\d+)\)', y)
+                m = re.match(r'(.+?)\s+total\s+(\d+)-\s*(\d+) \(mean\s+(\d+)\)', y)
                 if m:
                     rows.setdefault((name.split(',')[0].split(' ')[0], k, m[1]), {})[w] = [int(m[i]) for i in (2, 3, 4)]
     out = [(f'duration: {n}, k {k}: {what}', len(v) == 2, ' -> '.join(f'{v[w][0]}-{v[w][1]} (mean {v[w][2]})' for w in ('without', 'with') if w in v) + ' cycles')
@@ -229,21 +229,21 @@ DURATION, FIRST = [], False
 def real_cores(shell, quick, processes):
     import cores
     sys.path.insert(0, patches.EXCHANGE)
-    import prove
-    jobs = [(shell, q, s) for q, n in prove.VERE for s in range(max(4, n // 10) if quick else n)]
+    import all_tests
+    jobs = [(shell, q, s) for q, n in all_tests.REAL for s in range(max(4, n // 10) if quick else n)]
     total, bad = {}, []
     with concurrent.futures.ProcessPoolExecutor(processes) as e:
         for q, s, c, err in e.map(cores.one, jobs):
             v = total.setdefault(q, [0] * 6)
-            for i, x in enumerate((c.get('programmi', 0), c.get('saltati', 0), err is not None, c.get('cicli', 0), c.get('lotti', 0), c.get('riletture', 0))):
+            for i, x in enumerate((c.get('programmi', 0), c.get('saltati', 0), err is not None, c.get('cicli', 0), c.get('lotti', 0), c.get('rereads', 0))):
                 v[i] += x
             if err:
                 bad.append(f'{q} {s}: {err}')
     what = 'v4 cores (HR = 1, DT = 2) ' + ('through exchange_shell and exchange_platform.c' if shell else 'on the exchange alone')
-    names = {'circuiti': 'circuits', 'densi': 'dense', 'cadute': 'host crashes', 'partenze': 'starts', 'uscite': 'outputs', 'ingressi': 'inputs'}
+    names = {'circuits': 'circuits', 'dense': 'dense', 'crashes': 'host crashes', 'starts': 'starts', 'outputs': 'outputs', 'inputs': 'inputs'}
     out = [(f'{what}, {names[q]}', v[2] == 0, f'{v[0]} programs, {v[1]} skipped (they do not compile for these sizes), {v[2]} wrong, {v[3]} cycles, {v[4]} lots with the host, {v[5]} rereads')
            for q, v in total.items() if q in names]
-    v = total['senza rst']
+    v = total['no rst']
     out.append((f'{what}: the fault "no core reset after a crash"', v[2] == 0, f'seen {v[0]} times of {v[0] + v[2]}'))
     n = [sum(v[i] for q, v in total.items() if q in names) for i in range(3)]
     return out + [(f'{what}, in all', not bad, f'{n[0]} programs, {n[2]} wrong, {n[1]} skipped' + ''.join('\n    ' + x for x in bad[:4]))]

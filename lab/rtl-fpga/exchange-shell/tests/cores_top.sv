@@ -1,5 +1,5 @@
 // One FPGA of the "real cores" test: the v4 machine, configured as in the CL (HR = 1, DT = 2), attached to exchange_shell as it will be in
-// the CL. The two resets are separate (contract, rule 7). Same ports as scambio-pcim/banco/vera_top.sv, with the OCL in place of the
+// the CL. The two resets are separate (contract, rule 7). Same ports as scambio-pcim/bench/real_cores_top.sv, with the OCL in place of the
 // register port.
 module cores_top #(
   parameter int NX = 2, parameter int NY = 2, parameter int L = 4, parameter int W = 64, parameter int DP = 2, parameter int DT = 1, parameter int HR = 0,

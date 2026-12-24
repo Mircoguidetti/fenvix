@@ -1,0 +1,36 @@
+# Rocket with 64 cores, k 96 (A2-k96-a-a0.txt)
+k 1.00, extra 0 cycles, 10 laps
+one lot of 1 lines                 total   535-  580 (mean   559)  from the last line out: first one in   535-  580, last   535-  580
+one lot of 8 lines                 total   595-  630 (mean   613)  from the last line out: first one in   581-  616, last   588-  623
+one lot of 20 lines                total   634-  666 (mean   648)  from the last line out: first one in   596-  628, last   615-  647
+one lot of 64 lines                total   869-  901 (mean   883)  from the last line out: first one in   743-  775, last   806-  838
+one lot of 255 lines               total  1702- 1745 (mean  1728)  from the last line out: first one in  1194- 1237, last  1448- 1491
+8 FPGAs, one cycle of the program  total   791-  819 (mean   804)  from the last line out: first one in   446-  475, last   652-  680
+rate: 8 FPGAs, 7 x 80 lots of 20   total 16580-16707 (mean 16660)  lines per cycle and per FPGA 0.672
+# Rocket with 64 cores, k 96 (A2-k96-a-a0.txt)
+k 1.50, extra 101 cycles, 10 laps
+one lot of 1 lines                 total  1037- 1129 (mean  1074)  from the last line out: first one in  1037- 1129, last  1037- 1129
+one lot of 8 lines                 total  1115- 1184 (mean  1143)  from the last line out: first one in  1101- 1170, last  1108- 1177
+one lot of 20 lines                total  1160- 1210 (mean  1178)  from the last line out: first one in  1122- 1172, last  1141- 1191
+one lot of 64 lines                total  1471- 1506 (mean  1489)  from the last line out: first one in  1345- 1380, last  1408- 1443
+one lot of 255 lines               total  2532- 2564 (mean  2546)  from the last line out: first one in  2024- 2056, last  2278- 2310
+8 FPGAs, one cycle of the program  total  1384- 1426 (mean  1410)  from the last line out: first one in   964- 1006, last  1245- 1287
+rate: 8 FPGAs, 7 x 80 lots of 20   total 24881-25068 (mean 24964)  lines per cycle and per FPGA 0.449
+# lr10 (compila-10x10-senza-morti-k266.txt)
+k 1.00, extra 0 cycles, 10 laps
+one lot of 1 lines                 total   535-  580 (mean   559)  from the last line out: first one in   535-  580, last   535-  580
+one lot of 8 lines                 total   595-  630 (mean   613)  from the last line out: first one in   581-  616, last   588-  623
+one lot of 20 lines                total   634-  666 (mean   648)  from the last line out: first one in   596-  628, last   615-  647
+one lot of 64 lines                total   869-  901 (mean   883)  from the last line out: first one in   743-  775, last   806-  838
+one lot of 255 lines               total  1702- 1745 (mean  1728)  from the last line out: first one in  1194- 1237, last  1448- 1491
+8 FPGAs, one cycle of the program  total   644-  661 (mean   652)  from the last line out: first one in   508-  536, last   611-  628
+rate: 8 FPGAs, 7 x 80 lots of 20   total 16580-16707 (mean 16660)  lines per cycle and per FPGA 0.672
+# lr10 (compila-10x10-senza-morti-k266.txt)
+k 1.50, extra 101 cycles, 10 laps
+one lot of 1 lines                 total  1037- 1129 (mean  1074)  from the last line out: first one in  1037- 1129, last  1037- 1129
+one lot of 8 lines                 total  1115- 1184 (mean  1143)  from the last line out: first one in  1101- 1170, last  1108- 1177
+one lot of 20 lines                total  1160- 1210 (mean  1178)  from the last line out: first one in  1122- 1172, last  1141- 1191
+one lot of 64 lines                total  1471- 1506 (mean  1489)  from the last line out: first one in  1345- 1380, last  1408- 1443
+one lot of 255 lines               total  2532- 2564 (mean  2546)  from the last line out: first one in  2024- 2056, last  2278- 2310
+8 FPGAs, one cycle of the program  total  1159- 1203 (mean  1179)  from the last line out: first one in  1001- 1064, last  1126- 1170
+rate: 8 FPGAs, 7 x 80 lots of 20   total 24881-25068 (mean 24964)  lines per cycle and per FPGA 0.449

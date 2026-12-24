@@ -12,3 +12,5 @@ awk -f clock55.awk ../compilatore-v4/unfinished/part2/logs/batches-measure.txt >
 `works-late-use.csv` is the same calendar with the 32 vCPU used only in stage 5: `python3 -I calendar.py works-late-use.csv > calendar-late-use.txt` (way 2: `awk -F, -f calendar.awk works-late-use.csv`). `quota32.py` and `quota32.awk`: cost of the early use, two ways.
 
 `python3 -I uvm55.py > uvm55.txt` and `awk -f uvm55.awk`: speed seen by a customer with a UVM bench, two ways.
+
+`campaign.py` and `campaign.awk`: confidence of the exam, days to fix and FPGA cost of the campaign on 150 work chips and the exam on 60, two ways (`campaign.txt`).
