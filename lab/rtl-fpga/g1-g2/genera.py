@@ -2329,7 +2329,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     if mirror and mirror['top']:
         r.append('  // The chip\'s instances, generate blocks and instance arrays with the same names, each instance a '
                  'placeholder (see _mirror): a bench bind into a chip module makes the same instances')
-        r += mirror['top']
+        r += ['  /* verilator lint_save */ /* verilator lint_off UNUSEDSIGNAL */', *mirror['top'],
+              '  /* verilator lint_restore */']
     if elements:
         # A bench module, interface or package with the name of one of the chip's own (a library cell, a helper):
         # Verilator keeps the first one it reads (MODDUP is only a warning, MISURATO), so with the chip the bench's or

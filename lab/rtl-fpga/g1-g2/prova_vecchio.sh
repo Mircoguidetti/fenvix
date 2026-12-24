@@ -923,7 +923,8 @@ uguali guard_state 'tb_gst: LONG'; identical guard_state 2
 uguali guard_state_header 'tb_gst: LONG'; identical guard_state_header 2
 stopped guard_state_a 'tb_gst: A' FNX_GUSCIO_FERMO_la_macro_GST_A_VH_e_definita
 stopped guard_state_b 'tb_gst: q 41' FNX_GUSCIO_FERMO_la_guardia_GST_B_VH_e_definita_ma_la_macro_GST_LONG_non_e_definita
-for x in tree_order:tro bind_package_names:bpn enum_parameter:enp initial_outputs:iou sub_versions:sv; do
+for x in tree_order:tro bind_package_names:bpn enum_parameter:enp initial_outputs:iou sub_versions:sv \
+         same_block_names:sbn netlist_names:nln parameter_width:pwd; do
   verilator --lint-only --timing -Wall --top-module tb "$LAV/gen-${x%%:*}/guscio_${x##*:}.sv" "$QUI/banco/tb_${x%%:*}.sv" \
     > "$LAV/costruisci-wall-${x%%:*}.log" 2>&1
   ! grep -A1 '^%' "$LAV/costruisci-wall-${x%%:*}.log" | grep "gen-${x%%:*}/guscio_" \
