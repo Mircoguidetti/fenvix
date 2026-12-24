@@ -258,6 +258,9 @@ ha quattro punti da correggere:
 | Correggere il documento della fase 0 con i quattro punti sopra, guida per l'account; gstack e revisore | 0,5 g | testo breve, fonti già lette oggi |
 | Mirco crea l'account (paid plan) e le chiavi; invio delle due domande di quota (F 192 vCPU, Standard 64 vCPU) | 0,5 g | moduli standard; il tempo dipende da Mirco |
 
+**Risposta di AWS (19/12/2026), chiusa: 32 vCPU F, cioè una FPGA; le 192 solo dopo aver usato le 32 (Mirco). Non si chiede più a
+Mirco. Vale la strada di `tabella-di-marcia/QUOTA-AWS.md`; la catena qui sotto resta come elenco di alternative.**
+
 **Catena se la quota F2 arriva più bassa o tardi (dalla meno cara alla più cara):**
 - B: domanda in parallelo in us-west-2, con il sì di Mirco (Oregon ha le F2, RIPORTATO, [AWS 11/2025](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-ec2-f2-instances-four-additional-aws-regions/)),
   stessi passi; 0 €, +0 g;
