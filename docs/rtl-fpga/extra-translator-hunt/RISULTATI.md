@@ -12,9 +12,12 @@ Lavoro in corso. Traduttore provato: commit `1502b58d`.
 - Verificato (MISURATO il 24/12/2026): i circuiti di `lab/rtl-fpga/extra-translator-hunt/cases/`, uno per volta con `front/check.py`. L'esito di ognuno sta in `results.tsv`.
 - Verificato: gli stessi circuiti con due giudici cambiati, in una copia fuori dal repository: `-Os` compila il C++ come lo compila un cliente, `-hold` tiene fermi quasi tutti gli ingressi a ogni passo.
 - Verificato: ognuno degli undici errori è stato rifatto da un lettore nuovo, che ha ricevuto solo il file e il comando e ha usato un suo banco di prova.
-- In parte: sei prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case.
+- In parte: sette prove sistematiche, senza niente di casuale. Le tabelle in fondo dicono quali gruppi sono finiti. `sweep.py`: coppie "come si fa un valore, come si usa". `orders.py`: coppie di processi. `drivers.py`: un vettore scritto a pezzi da tre processi. `two_writers.py`: due processi con clock che scrivono parti diverse della stessa variabile. `shapes.py`: forme di if e salti. `bit_trees.py`: espressioni di bit singoli. `case_sets.py`: insiemi di voci di case.
 - In parte: gli errori che noi e Verilator 5.054 facciamo uguali. Il giudice non li può vedere, perché il traduttore parte dall'albero di Verilator. Li ho cercati in un altro modo e ne ho trovati tre: vedi "Sbagli che facciamo uguali alla 5.054".
 - NON verificato: circuiti grandi. Qui sono tutti piccoli. Quanto spesso queste forme compaiano in un chip vero non l'ho misurato: i chip pubblici non si potevano aprire.
+- Verificato: la caccia vede gli errori che ci sono. `test_hunt.py` li ritrova tutti, anche nascosti fra pezzi giusti.
+- Verificato: i circuiti anche con Verilator a due thread, `-threads`, per gli argomenti in `results-threads.tsv`.
+- NON verificato: circuiti con ritardi (`#1`) come li vede un cliente che accende `--timing`. Il giudice li toglie, come fa il traduttore.
 - Le cause dentro Verilator vengono dalla lettura del codice e dal C++ prodotto. Verilator non è stato corretto e ricompilato.
 
 ## Errori, dal più grave
@@ -255,6 +258,40 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
 | **totale** | 1016 | 816 | 90 | 11 | 64 | 31 | 3 | 1 |
 
+### Con Verilator a due thread, `-threads` (`results-threads.tsv`)
+
+| argomento | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| assegnamenti parziali | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
+| array a più dimensioni | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
+| funzioni e task | 23 | 18 | 0 | 0 | 3 | 0 | 2 | 0 |
+| generate e parametri | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| case con ? e z | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reset asincroni | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| più clock | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch | 18 | 16 | 0 | 0 | 2 | 0 | 0 | 0 |
+| memorie | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
+| valori iniziali | 18 | 16 | 0 | 1 | 1 | 0 | 0 | 0 |
+| interfacce e package | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| forme rare (enum, primitive, porte) | 47 | 42 | 0 | 1 | 4 | 0 | 0 | 0 |
+| riscritture tarde di Verilator | 54 | 46 | 0 | 2 | 5 | 0 | 0 | 1 |
+| elementi di memoria: spostamenti e confronti | 107 | 77 | 26 | 4 | 0 | 0 | 0 | 0 |
+| elementi di memoria in vettori larghi | 22 | 17 | 5 | 0 | 0 | 0 | 0 | 0 |
+| elementi di memoria: prodotti e somme | 18 | 16 | 2 | 0 | 0 | 0 | 0 | 0 |
+| cicli di più di 64 giri | 19 | 13 | 5 | 1 | 0 | 0 | 0 | 0 |
+| liste di sensibilità e blocchi combinatori | 39 | 23 | 13 | 0 | 2 | 1 | 0 | 0 |
+| costanti che si scoprono tardi | 58 | 37 | 2 | 0 | 0 | 19 | 0 | 0 |
+| vettori che dipendono da se stessi | 32 | 21 | 0 | 0 | 11 | 0 | 0 | 0 |
+| valori estremi: divisioni, conteggi, spostamenti enormi | 40 | 27 | 2 | 1 | 6 | 4 | 0 | 0 |
+| conti fra costanti in variabili locali | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reti a più guide, istanze, nomi | 28 | 22 | 0 | 0 | 4 | 2 | 0 | 0 |
+| ordine delle scritture con <= | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch e blocchi che si leggono a vicenda | 18 | 7 | 0 | 0 | 11 | 0 | 0 | 0 |
+| letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
+| altre forme: ritardi, assert, bind, pattern, eventi | 52 | 40 | 0 | 0 | 8 | 4 | 0 | 0 |
+| un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 839 | 675 | 63 | 11 | 57 | 30 | 2 | 1 |
+
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 
 | larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
@@ -286,7 +323,8 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | latch, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
 | same_edge, giudice normale | 1706 | 1450 | 0 | 136 | 120 | 0 | 0 | 0 |
 | other_edge, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 6818 | 6562 | 0 | 136 | 120 | 0 | 0 | 0 |
+| derived, giudice normale | 1704 | 1560 | 0 | 0 | 144 | 0 | 0 | 0 |
+| **totale** | 8522 | 8122 | 0 | 136 | 264 | 0 | 0 | 0 |
 
 ### Prova sistematica, due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`) (`two_writers.tsv`)
 
@@ -294,7 +332,8 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 |---|---|---|---|---|---|---|---|---|
 | same_edge, giudice normale, solo in parte | 458 | 440 | 0 | 18 | 0 | 0 | 0 | 0 |
 | other_edge, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 913 | 895 | 0 | 18 | 0 | 0 | 0 | 0 |
+| clock2, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 1368 | 1350 | 0 | 18 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, tutte le forme piccole di if e salti (`shapes.py`) (`shapes.tsv`)
 
@@ -311,7 +350,8 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | disable, giudice normale | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
 | disable_edge, giudice normale | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
 | break, giudice normale | 294 | 293 | 0 | 1 | 0 | 0 | 0 | 0 |
-| **totale** | 2100 | 1993 | 0 | 107 | 0 | 0 | 0 | 0 |
+| continue, giudice normale | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
+| **totale** | 2394 | 2234 | 0 | 160 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`) (`bit_trees.tsv`)
 

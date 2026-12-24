@@ -62,6 +62,7 @@ PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`
 def main():
     parts = ["### Con il giudice normale (`results.tsv`)", topics("results.tsv"), "### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)", topics("results-Os.tsv")]
     if os.path.exists(os.path.join(HERE, "results-hold.tsv")): parts += ["### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)", topics("results-hold.tsv")]
+    if os.path.exists(os.path.join(HERE, "results-threads.tsv")): parts += ["### Con Verilator a due thread, `-threads` (`results-threads.tsv`)", topics("results-threads.tsv")]
     for name, what in (("sweep.tsv", "coppie \"come si fa un valore, come si usa\""), ("sweep-constants.tsv", "costanti che arrivano da un campo, una porta o un vettore"), ("sweep-Os.tsv", "le stesse coppie con il C++ compilato come da un cliente, `-Os`")):
         if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", sweep(name)]
     for name, what in PACKS.items():
