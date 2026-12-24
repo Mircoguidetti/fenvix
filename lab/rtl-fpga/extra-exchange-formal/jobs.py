@@ -212,14 +212,14 @@ job("send-tcover", **ST, defs={"COVER": 1}, without=["a_*"], mode="cover", depth
 # ================================================================ the core v4: raccolta
 C4 = "core-v4/rtl/"
 RAC = dict(top="raccolta_props", files=[C4 + "fnx4_raccolta.sv", P + "raccolta_props.sv"], read="read_slang --threads 1 --top raccolta_props")
-job("raccolta-bmc", **RAC, mode="bmc", depth=20, engine="smtbmc yices")
-job("raccolta-cover", **RAC, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC)
+job("raccolta-bmc", **RAC, mode="bmc", depth=20, engine="smtbmc yices", timeout=5400)
+job("raccolta-cover", **RAC, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 CON = dict(top="consegna_props", files=[C4 + "fnx4_consegna.sv", P + "consegna_props.sv"], read="read_slang --threads 1 --top consegna_props")
-job("consegna-bmc", **CON, mode="bmc", depth=20, engine="smtbmc yices")
-job("consegna-cover", **CON, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC)
+job("consegna-bmc", **CON, mode="bmc", depth=20, engine="smtbmc yices", timeout=5400)
+job("consegna-cover", **CON, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 PAS = dict(top="passo_props", files=[C4 + "fnx4_passo.sv", P + "passo_props.sv"], read="read_slang --threads 1 --top passo_props")
-job("passo-bmc", **PAS, mode="bmc", depth=30, engine="smtbmc yices")
-job("passo-cover", **PAS, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine="smtbmc yices")
+job("passo-bmc", **PAS, mode="bmc", depth=30, engine="smtbmc yices", timeout=5400)
+job("passo-cover", **PAS, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine="smtbmc yices", timeout=3600)
 
 # faults of the three modules of the core v4: (job, file, [(name, text, broken text, property, depth)])
 for _job, _file, _list in [

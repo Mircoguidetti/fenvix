@@ -94,6 +94,8 @@ def main():
     if out.exists():
         for line in out.read_text().splitlines()[1:]:
             old[line.split("\t")[0]] = line
+    now = {f"{f['job']}--{f['name']}" for f in J.FAULTS} if faults else set(by)
+    old = {k: v for k, v in old.items() if k in now}            # a check that was taken away takes its line with it
     bad = 0
     with cf.ThreadPoolExecutor(n) as ex:
         for r in cf.as_completed([ex.submit(run, j, f) for j, f in todo]):
