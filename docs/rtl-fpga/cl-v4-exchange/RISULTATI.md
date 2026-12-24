@@ -23,7 +23,7 @@ Parole: **CL** è la parte nostra dentro la FPGA di AWS; **ponte** è il pezzo d
 | 1 | i 271 programmi "core v4 vero" dalla CL intera, da 1 a 4 FPGA, passando solo dalle porte della shell | **271 giusti, 0 sbagliati**, 13,8 milioni di cicli, 31.026 lotti con l'host. Altri 29 non si compilano per queste misure: è così anche nella prova di partenza |
 | 1 | misure (`DP`, `CN`, `NLOT`...) cambiabili dal top, con i valori di oggi se non dette | sì: provate con due gruppi di misure diverse, e rilette dai registri quando non si dice niente |
 | 2 | `prove4.py` intero con il core nuovo, contro il modello | **2.022 programmi, 0 sbagliati**, più 20 fatti apposta (240 coppie di quarti, vedi sotto) |
-| 2 | gli stessi programmi con core nuovo e core di oggi affiancati: registri e uscite a ogni ciclo, memorie una riga per ciclo | @PAIR@ |
+| 2 | gli stessi programmi con core nuovo e core di oggi affiancati: registri e uscite a ogni ciclo, memorie una riga per ciclo | gli stessi 2.042, **0 differenze** |
 | 2 | gli stessi programmi con una memoria che dà a caso la parola letta mentre la si scrive | gli stessi 2.042, **0 sbagliati** |
 | 3 | le prove del ponte di oggi sul ponte nuovo | tutte passate |
 | 3 | registro nuovo 0x30 e bit 4 di 0x08, 24 semi da 10 milioni di cicli | 0 errori |
