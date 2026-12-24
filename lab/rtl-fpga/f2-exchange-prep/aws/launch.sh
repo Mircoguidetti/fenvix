@@ -66,16 +66,25 @@ turn_on() {                                                                   # 
       case "$out" in *DryRunOperation*) break;; *"Invalid IAM Instance Profile"*) [ $i -lt 6 ] && { echo "  profilo $ROLE non ancora pronto, aspetto"; sleep "$WAIT_S"; continue; };; esac
       case "$out" in *OptInRequired*) die "manca l'abbonamento Marketplace all'immagine FPGA Developer";; *) die "prova a secco: $out";; esac
     done
-    out=$(aws ec2 run-instances "${args[@]}" --query 'Instances[0].InstanceId' --output text 2>"$T/err")
-    [[ "$out" =~ ^i-[0-9a-f]+$ ]] && { ID=$out; echo "  $z: accesa"; return; }
-    out="$out $(cat "$T/err")"
+    for i in 1 2 3 4; do                                                      # a lost answer: the same token gives back the same machine, never a second one
+      out=$(aws ec2 run-instances "${args[@]}" --query 'Instances[0].InstanceId' --output text 2>"$T/err")
+      [[ "$out" =~ ^i-[0-9a-f]+$ ]] && { ID=$out; echo "  $z: accesa"; return; }
+      out="$out $(cat "$T/err")"
+      case "$out" in *InsufficientInstanceCapacity*|*Unsupported*|*VcpuLimitExceeded*) break;; esac
+      echo "  $z: AWS non ha risposto bene, richiedo la stessa macchina"; sleep "$WAIT_S"
+    done
     case "$out" in
       *InsufficientInstanceCapacity*|*Unsupported*) echo "  $z: nessun posto, provo la zona seguente"; continue;;
       *VcpuLimitExceeded*) die "la quota delle macchine F non basta per una $TYPE (servono 24 vCPU)";;
     esac
-    # any other answer: the machine may be on all the same
-    ours; [ -z "$OUT" ] || { ID=$(head -1 <<<"$OUT"); echo "  $z: AWS ha risposto con un errore, ma la macchina c'è"; return; }
-    die "accensione: $out"
+    # any other answer: the machine may be on all the same, and a new one is not in the lists at once
+    for i in 1 2 3 4; do
+      ours; [ -z "$OUT" ] || { ID=$(head -1 <<<"$OUT"); echo "  $z: AWS ha risposto con un errore, ma la macchina c'è"; return; }
+      sleep "$WAIT_S"
+    done
+    die "accensione: $out
+LA MACCHINA POTREBBE ESSERE ACCESA LO STESSO, senza l'allarme. Fra 5 minuti, e di nuovo fra 30, controlla con questo comando (se c'è, le rimette l'allarme):
+$(again collect.sh)"
   done
   die "nessuna zona ha posto per una $TYPE adesso: riprova più tardi (non si è speso niente)"
 }
@@ -108,18 +117,19 @@ $(again collect.sh)"
     terminate "$ID" && die "macchina terminata, corsa non partita" || die "terminazione NON confermata. Subito: $(again collect.sh)"
   fi
   echo "allarme $ALARM_PREFIX$ID: la termina da fuori circa $CAP_MIN min dopo l'accensione"
-  local i lines
+  local i
   echo "== attendo la partenza (al più $START_MAX_MIN min)"
   for i in $(seq 1 $((START_MAX_MIN * 2))); do
-    sleep "$WAIT_S"; lines=$(console "$ID")
-    if grep -q '^FNX|END|' <<<"$lines"; then echo "$lines"; die "la corsa si è fermata subito. Adesso:
+    sleep "$WAIT_S"; signs "$ID" "$RUN"
+    if grep -q '^FNX|END|' <<<"$SAID"; then echo "$SAID"; die "la corsa si è fermata subito. Adesso:
 $(again collect.sh)"; fi
-    if grep -q '^FNX|START|' <<<"$lines"; then
+    if [ $STARTED = yes ]; then
       echo "== CORSA PARTITA. Finisce al più tardi il $(italian_time $(($(date +%s) + CAP_MIN * 60))) (ora italiana) e la macchina si cancella da sola."
       echo "I risultati restano nel deposito $BUCKET finché non lanci il comando qui sopra."; exit 0
     fi
   done
-  console "$ID" | tail -5
+  [ $KNOWN = yes ] || die "AWS non risponde: non so se la corsa è partita. La macchina resta accesa, con l'allarme. Fra qualche minuto:
+$(again collect.sh)"
   echo "ERRORE: la corsa non è partita in $START_MAX_MIN min: termino la macchina"
   terminate "$ID" && die "macchina terminata" || die "terminazione NON confermata. Subito: $(again collect.sh)"
 }

@@ -9,6 +9,7 @@ case "$1/${FAKE_PREPARE:-}/${FAKE_RUN:-}" in
   run/*/deaf) trap '' TERM; go 1; while :; do sleep 1; done;;
   run/*/forever) i=0; while :; do i=$((i + 1)); go $i; sleep 1; done;;
   run/*/fail) go 1; exit 7;;
+  run/*/escaped) go 1; setsid bash -c 'while :; do date >> "$FNX_OUT/monitor.log"; sleep 0.0123; done' & sleep 1; exit 0;;
   run/*/child) go 1; sleep 98765 & exit 0;;
   run/*) for i in 1 2 3; do go $i; sleep 0.2; done; echo "$FNX_AGFI" > "$FNX_OUT/made_by_run";;
 esac
