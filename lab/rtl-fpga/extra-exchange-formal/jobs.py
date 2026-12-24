@@ -69,7 +69,8 @@ IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "s
 job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=26, engine=BMC)
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla")
 
-RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove")
+RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove",
+            uses={"i_hd2": ["i_pc0"], "i_hd3": ["i_pc0", "pl.i_cf1", "i_hd2"], "i_ld": ["i_hd1", "i_hd2", "i_hd3"], "i_hc2": ["i_hp1", "i_hp2"]})
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **RIND, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
@@ -119,3 +120,15 @@ job("send-again", top="send_again", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv
 ST = dict(top="send_time", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_time.sv"], read="read_slang --threads 1 --top send_time")
 job("send-time", **ST, mode="bmc", depth=82, options="skip 81\n", engine="smtbmc --nopresat bitwuzla", timeout=3600)
 job("send-tcover", **ST, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=80, engine="smtbmc --nopresat bitwuzla", timeout=3600)
+
+# ================================================================ the core v4: raccolta
+C4 = "core-v4/rtl/"
+RAC = dict(top="raccolta_props", files=[C4 + "fnx4_raccolta.sv", P + "raccolta_props.sv"], read="read_slang --threads 1 --top raccolta_props")
+job("raccolta-bmc", **RAC, mode="bmc", depth=20, engine="smtbmc yices")
+job("raccolta-cover", **RAC, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC)
+CON = dict(top="consegna_props", files=[C4 + "fnx4_consegna.sv", P + "consegna_props.sv"], read="read_slang --threads 1 --top consegna_props")
+job("consegna-bmc", **CON, mode="bmc", depth=20, engine="smtbmc yices")
+job("consegna-cover", **CON, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC)
+PAS = dict(top="passo_props", files=[C4 + "fnx4_passo.sv", P + "passo_props.sv"], read="read_slang --threads 1 --top passo_props")
+job("passo-bmc", **PAS, mode="bmc", depth=30, engine="smtbmc yices")
+job("passo-cover", **PAS, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine="smtbmc yices")

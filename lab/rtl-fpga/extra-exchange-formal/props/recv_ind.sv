@@ -15,7 +15,7 @@ module recv_ind (
   input logic [2:0] me, input logic [3:0] ring_a, wp, input logic [15:0] session, cadence, input logic [8:0] active, input logic [37:0] high,
   input logic [5:0] sel0, sel1, input logic [23:0] never_t, never_h, input logic [3:0] ci
 );
-  localparam int BB = `BB, NID = `NID, WS = BB + 7;
+  localparam int BB = `BB, NID = `NID;
   logic [8:0][63:0] ring; logic [63:0] my_bell;
   always_comb begin for (int p = 0; p < 9; p++) ring[p] = {high, 4'(p), 22'd0}; my_bell = {high, 4'd15, 22'd0}; end
   logic quiet, o_v, o_last, cred_v, e_rresp, e_bell, e_stuck, n_message, n_line, n_reread, m_arvalid;
@@ -115,28 +115,32 @@ module recv_ind (
       end else i_none: assert (!in1 && !in2 && !in3 && !in4);
     end
   end
-  // the queue of the reads, in the order of the places: element 0 is the one being checked, 1-32 those of `qf`, 33 what ASK is about to ask for
+  // the queue of the reads, in the order of the places: element 0 is the one being checked, 1-NID those of `qf`, M what ASK is about to ask for. bs: first place
   typedef struct packed { logic v; logic [3:0] p; logic ep; logic [23:0] pos; logic [15:0] rest; } next_t;
-  logic [32:0] live; next_t S [0:32]; logic [6:0] sl [0:32]; next_t N [0:33]; logic [WS-1:0] back [0:33]; logic [8:0] cur_later [0:33];
+  localparam int M = NID + 1;                    // at most NID reads are in the queue
+  logic [NID:0] live; next_t S [0:NID]; logic [6:0] sl [0:NID]; next_t N [0:M]; logic [BB:0] bs [1:M]; logic [8:0] cur_later [0:M];
   function automatic logic is_active(input logic [3:0] p); is_active = p < 4'd9 && active[p]; endfunction
   assign live[0] = dut.q_v, sl[0] = q_left;
   assign S[0] = {1'b1, dut.q_p, dut.q_ep, dut.t_pos[dut.q_t] + 24'(dut.q_i), dut.q_rest};
   wire asking = dut.cs == 2'd2 || dut.cs == 2'd3;
-  assign N[33] = {asking && dut.c_rest != 0, dut.c_p, dut.ep_req[dut.c_p], dut.c_pos, dut.c_rest};
-  assign back[33] = '0;
-  for (genvar s = 1; s <= 32; s++) begin : qs
+  assign N[M] = {asking && dut.c_rest != 0, dut.c_p, dut.ep_req[dut.c_p], dut.c_pos, dut.c_rest};
+  assign bs[M] = dut.w;
+  for (genvar s = 1; s <= NID; s++) begin : qs
     wire [4:0] a = dut.qr[4:0] + 5'(s - 1);
     assign live[s] = 6'(s - 1) < qn;
     assign sl[s] = dut.qf[a][22:16];
+    assign bs[s] = live[s] ? base[qid(a)] : dut.w;
     assign S[s] = {1'b1, dut.qf[a][32:29], dut.qf[a][28], dut.t_pos[qid(a)], dut.qf[a][15:0]};
     always_comb if (started && live[s]) begin
       i_qid: assert (qid(a) < 5'(NID) && dut.busy[qid(a)] && where[qid(a)] == {1'b0, a} && sl[s] == len[qid(a)] && dut.t_p[qid(a)] == S[s].p);
-      i_base: assert (WS'(dut.w - base[qid(a)]) == back[s]);
+      i_base: assert (bs[s] + (BB+1)'(sl[s]) == bs[s+1] && sl[s] != 0 && sl[s] <= 7'd64);
+    end
+    for (genvar u = 1; u < s; u++) begin : ord         // the places of a read come after those of every read before it
+      always_comb if (started && live[s]) i_ord: assert ((BB+1)'(dut.w - bs[s]) < (BB+1)'(dut.w - bs[u]));
     end
   end
   function automatic logic stale(input next_t n); stale = n.ep != dut.ep_now[n.p]; endfunction
-  for (genvar s = 0; s <= 32; s++) begin : ch
-    assign back[s] = back[s+1] + (live[s] ? WS'(sl[s]) : '0);
+  for (genvar s = 0; s <= NID; s++) begin : ch
     assign N[s] = live[s] ? S[s] : N[s+1];
     // reads later in the queue of the same participant are current as soon as one is
     assign cur_later[s+1] = cur_later[s] | (live[s] && !stale(S[s]) ? 9'd1 << S[s].p : 9'd0);
@@ -159,7 +163,7 @@ module recv_ind (
     if (dut.free_v) i_free: assert (dut.free_t < 5'(NID) && dut.busy[dut.free_t] && where[dut.free_t] == 6'd33);
     if (dut.q_v) i_q: assert (dut.q_t < 5'(NID) && dut.busy[dut.q_t] && where[dut.q_t] == 6'd32 && dut.q_len == len[dut.q_t] && dut.q_i < dut.q_len && dut.t_p[dut.q_t] == dut.q_p
                               && base[dut.q_t] + (BB+1)'(dut.q_i) == ak && dut.q_i <= dut.t_done[dut.q_t]);
-    i_ak: assert (dut.q_a == ak[BB-1:0] && back[0] == WS'(occ));
+    i_ak: assert (dut.q_a == ak[BB-1:0] && ak + (BB+1)'(dut.q_v ? q_left : 7'd0) == bs[1] && occ <= (BB+1)'(1 << BB) && (BB+1)'(dut.w - bs[1]) <= occ && (!dut.q_v || (BB+1)'(dut.w - bs[1]) < occ));
     i_id: assert (!dut.id_v || (dut.id < 5'(NID) && (dut.cs != 2'd3 || !dut.busy[dut.id])));
     i_wr: assert (dut.w - dut.r <= (BB+1)'(1 << BB));
     if (dut.cs != 2'd0) i_cp: assert (is_active(dut.c_p));
@@ -185,9 +189,9 @@ module recv_ind (
   end
 
   // ================================================================ positions of `wp`: from the head to the tail, nothing skipped
-  wire [23:0] pn [0:33];
-  assign pn[33] = dut.req[wp];
-  for (genvar s = 0; s <= 32; s++) begin : po
+  wire [23:0] pn [0:M];
+  assign pn[M] = dut.req[wp];
+  for (genvar s = 0; s <= NID; s++) begin : po
     wire here = live[s] && S[s].p == wp && !stale(S[s]);
     assign pn[s] = here ? S[s].pos : pn[s+1];
     always_comb if (started && here) i_pn: assert (S[s].pos + 24'(sl[s]) == pn[s+1]);
@@ -262,7 +266,7 @@ module recv_ind (
   wire as_line = takes && k_now && dut.midway, as_head = takes && k_now && !dut.midway && !dut.k_header_bad;
   wire flush = takes && !as_line && !as_head && dut.k_last;
   wire pop = (!dut.d_v || (dut.d_reads && dut.d_rest == 1)) && dut.cw != dut.cr;
-  logic [WS-1:0] sum_c; logic [BB:0] pc [0:16];
+  logic [BB:0] pc [0:16];
   logic [15:0][BB:0] cst;                              // first place of every entry of `cf`
   wire [4:0] cn = dut.cw - dut.cr;
   assign pc[16] = ak - (BB+1)'(dut.k_v) - dut.pend;      // start of what is not yet in `cf`
@@ -270,14 +274,17 @@ module recv_ind (
   for (genvar i = 0; i < 16; i++) begin : pl
     wire [3:0] a = dut.cr[3:0] + 4'(i);
     assign pc[i] = 5'(i) < cn ? cst[a] : pc[16];
-    always_comb if (started && 5'(i) < cn) i_cf1: assert (dut.cf[a][BB:0] != 0 && cst[a] + dut.cf[a][BB:0] == pc[i+1]);
+    always_comb if (started && 5'(i) < cn) begin
+      i_cf1: assert (dut.cf[a][BB:0] != 0 && cst[a] + dut.cf[a][BB:0] == pc[i+1]);
+      i_cf2: assert ((BB+1)'(ak - pc[i+1]) < (BB+1)'(ak - pc[i]) && (BB+1)'(ak - pc[i]) <= (BB+1)'(ak - pc[0]) && (BB+1)'(ak - pc[16]) <= (BB+1)'(ak - pc[i]));
+    end
   end
-  always_comb begin sum_c = '0; for (int i = 0; i < 16; i++) if (5'(i) < cn) sum_c = sum_c + WS'(dut.cf[dut.cr[3:0] + 4'(i)][BB:0]); end
   wire [BB:0] d_left = dut.d_v ? dut.d_rest : '0;
   wire [BB:0] keep = ak - dut.r;
   always_comb if (started && p_on) begin
     i_cn: assert (cn <= 5'd15 && (!dut.verify || cn <= 5'd14));
-    i_sum: assert (WS'(keep) == WS'(d_left) + sum_c + WS'(dut.pend) + WS'(dut.k_v));
+    i_pmax: assert (dut.pend <= (BB+1)'(1 << BB));
+    i_tail: assert ((BB+1)'(ak - pc[16]) == dut.pend + (BB+1)'(dut.k_v) && (BB+1)'(ak - pc[16]) <= (BB+1)'(ak - pc[0]) && (BB+1)'(ak - pc[0]) <= keep);
     i_pc0: assert (dut.r + d_left == pc[0]);
     i_keep: assert (keep <= dut.w - dut.r);
     if (dut.d_v) i_d: assert (dut.d_rest != 0);
@@ -378,14 +385,18 @@ module recv_ind (
     if (dut.midway) i_mpos: assert (NK.pos == m_pos + 24'(dut.pend));
     if (!p_on) i_off: assert (!h0 && !l1 && !c_act);
     i_h0: assert ((!h0 || st[0] == PP || (good[0] && st[0] >= C)) && (!l1 || st[1] == PP || (good[1] && st[1] >= C)) && (!l1 || h0));
-    if (h0 && st[0] == PP) i_hp: assert ((dut.midway || dut.verify) && ta[0] == ak - (BB+1)'(dut.k_v) - dut.pend && dut.v_p == tp[0] && dut.m_n == n0 && !terr[0] && hdr_ok(td[0], tpos[0], tp[0]) && m_pos == tpos[0]
-                                                 && dut.m_u == (crc_line(td[0]) ^ dut.crc_field(td[0][191:160]) ^ ~td[0][191:160]));
+    if (h0 && st[0] == PP) begin
+      i_hp1: assert ((dut.midway || dut.verify) && ta[0] == ak - (BB+1)'(dut.k_v) - dut.pend);
+      i_hp2: assert (dut.v_p == tp[0] && dut.m_n == n0 && m_pos == tpos[0]);
+      i_hp3: assert (!terr[0] && hdr_ok(td[0], tpos[0], tp[0]));
+      i_hp4: assert (dut.m_u == (crc_line(td[0]) ^ dut.crc_field(td[0][191:160]) ^ ~td[0][191:160]));
+    end
     if (h0 && st[0] >= C) i_hc: assert (!terr[0] && hdr_ok(td[0], tpos[0], tp[0]));
     if (h0 && st[0] == C) i_hc2: assert (pc[4'(tc[0] - dut.cr[3:0])] == ta[0] && dut.cf[tc[0]][BB:0] == (BB+1)'(n0) + 1'b1);
-    if (h0 && st[0] == DD) i_hd: assert (dut.d_header && dut.r == ta[0] && dut.d_rest == (BB+1)'(n0) + 1'b1);
+    if (h0 && st[0] == DD) begin i_hd1: assert (dut.d_header); i_hd2: assert (dut.r == ta[0]); i_hd3: assert (dut.d_rest == (BB+1)'(n0) + 1'b1); end
     if (h0 && st[0] == XX) i_hx: assert (dut.x_header);
     if (l1) begin
-      i_l: assert (li < n0 && ta[1] == ta[0] + (BB+1)'(li) + 1'b1 && tp[1] == tp[0] && tpos[1] == tpos[0] + 24'(li) + 24'd1);
+      i_l: assert ((st[0] == PP) == (st[1] == PP) && (st[0] != C || st[1] == C) && li < n0 && ta[1] == ta[0] + (BB+1)'(li) + 1'b1 && tp[1] == tp[0] && tpos[1] == tpos[0] + 24'(li) + 24'd1);
       if (st[1] == PP) i_lp: assert (st[0] == PP && li < m_seen && (!terr[1] || dut.spoiled));
       else i_le: assert (!terr[1]);
       if (st[1] == C) i_lc: assert (st[0] == C && tc[0] == tc[1]);
