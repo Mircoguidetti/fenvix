@@ -29,6 +29,9 @@ Due si chiamano per nome: `gen_corners.py` (`fuzz.py QUANTI SEME PARTE/PARTI PRO
 
 Dal giro 11 anche `gen_rare.py` (`rare`), `gen_init.py` (`init`) e `gen_zero.py` (`zero`): asserzioni con un'azione, più scrittori, latch con un clock loro, valori al tempo zero.
 
+Dal giro 12 `gen_twice.py` (`twice`, `refused`): tutti i processi di due istruzioni che possono leggere una variabile prima di scriverla. E i 25 generatori scritti dai revisori, in `casi/round12/generators/`
+(i nomi sono in `fuzz.py`, `REVIEWERS`). `FRONT_PLAIN=all` confronta anche con Verilator senza ottimizzazioni (`-O0`).
+
 Casi: `casi/known.tsv` è l'elenco con l'esito atteso. `casi/giro8/` e `casi/giro9/` sono i file dei revisori; `casi/clocks/`, `casi/order/`, `casi/chain/` quelli usciti dalle prove a caso.
 
 La corsa su GitHub (`.github/workflows/traduttore-radice.yml`) parte quando cambia `github/corsa.txt`, una riga per prova.

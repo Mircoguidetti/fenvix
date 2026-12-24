@@ -1,4 +1,4 @@
-> **Rilievi chiusi (24/12/2026).** Rapporto salvato così come l'ha scritto il revisore, sul codice `312ce890`. Ogni rilievo è stato rifatto da chi scrive il codice: tutti confermati, tutti corretti nel commit che aggiunge questo file. La correzione deve ancora passare da revisori nuovi. I file citati in `/tmp/rev_g12_a/` sono in `lab/rtl-fpga/traduttore-radice/casi/round12/` (`reviewer_a/`, `tools_a/`).
+> **Rilievi chiusi (24/12/2026).** Rapporto salvato così come l'ha scritto il revisore, sul codice `312ce890`. Ogni rilievo è stato rifatto da chi scrive il codice: tutti confermati. Corretti nel commit `1502b58d`, ma la seconda lettura (`gstack/25`) ha trovato che C2 e M1 erano corretti solo in parte e B2 non lo era: chiusi con il commit `60e0f115` e con l'aggiornamento del piano. La correzione deve ancora passare da revisori nuovi. I file citati in `/tmp/rev_g12_a/` sono in `lab/rtl-fpga/traduttore-radice/casi/round12/` (`reviewer_a/`, `tools_a/`).
 
 # Giro 12, revisore A: traduttore da Verilog a FNX-IR (commit `312ce890`)
 

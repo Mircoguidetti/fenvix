@@ -1,4 +1,4 @@
-> **Rilievi chiusi (24/12/2026).** Rapporto salvato così come l'ha scritto il revisore, sul codice `312ce890`. Ogni rilievo è stato rifatto da chi scrive il codice: tutti confermati, tutti corretti nel commit che aggiunge questo file. La correzione deve ancora passare da revisori nuovi. I file citati in `/tmp/rev_g12_b/` sono in `lab/rtl-fpga/traduttore-radice/casi/round12/` (`reviewer_b/`, `tools_b/`).
+> **Rilievi chiusi (24/12/2026).** Rapporto salvato così come l'ha scritto il revisore, sul codice `312ce890`. Ogni rilievo è stato rifatto da chi scrive il codice: tutti confermati. Corretti nel commit `1502b58d`, ma la seconda lettura (`gstack/26` e `27`) ha trovato che A1 (tabelle con due processi che scrivono) e M2 (lista dentro una macro o con un ramo costante) erano corretti solo in parte: chiusi con il commit `60e0f115`. La correzione deve ancora passare da revisori nuovi. I file citati in `/tmp/rev_g12_b/` sono in `lab/rtl-fpga/traduttore-radice/casi/round12/` (`reviewer_b/`, `tools_b/`).
 
 # Revisione esterna giro 12, revisore B (24/12/2026)
 

@@ -1,11 +1,10 @@
-# Round 11: NOT FINISHED (24/12/2026)
+# Round 11: closed (24/12/2026)
 
-**Nothing in this folder has been accepted yet.** These are the raw files of the two reviewers of round 11 (code of commit `70f3ff82`) and of the fourth run on GitHub,
-saved so that they are not lost with the machine they were written on. The findings are **open**: the critical and high ones have been seen again on one circuit each, the medium and low ones have not been checked; they are not corrected in `front/`, the counterexamples are not in
-`casi/known.tsv`, and the corrections of reviewer A have been tried only in a copy, on about one known case out of five.
+The files of the two reviewers of round 11 (code of commit `70f3ff82`) and of the fourth run on GitHub. All the critical and high findings, and `chain_8003987`, are corrected in `front/` (commits `b9dcf793`, `ca172406`,
+`312ce890`), and their circuits are in `casi/known.tsv`. What was left as a limit is in section 3 of the plan.
 
 Reports: `docs/rtl-fpga/traduttore-radice/gstack/21-review-giro11.md` (reviewer A) and `22-revisore-esterno-giro11.md` (reviewer B).
-Where to start again: `docs/rtl-fpga/traduttore-radice/CONSEGNA.md`.
+Where the work is now: `docs/rtl-fpga/traduttore-radice/CONSEGNA.md`.
 
 | Folder | What it is |
 | --- | --- |
