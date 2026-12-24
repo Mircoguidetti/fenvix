@@ -149,8 +149,9 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
 | valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
 | blocchi quasi uguali | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| altre forme: ritardi, assert, bind, pattern, eventi | 52 | 40 | 0 | 0 | 8 | 4 | 0 | 0 |
 | un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 964 | 775 | 90 | 12 | 56 | 27 | 3 | 1 |
+| **totale** | 1016 | 815 | 90 | 12 | 64 | 31 | 3 | 1 |
 
 ### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)
 
@@ -190,8 +191,9 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
 | valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
 | blocchi quasi uguali | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| altre forme: ritardi, assert, bind, pattern, eventi | 52 | 40 | 0 | 0 | 8 | 4 | 0 | 0 |
 | un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 964 | 772 | 93 | 12 | 56 | 27 | 3 | 1 |
+| **totale** | 1016 | 812 | 93 | 12 | 64 | 31 | 3 | 1 |
 
 ### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)
 
@@ -231,8 +233,9 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 | letture e scritture nello stesso istante | 25 | 19 | 5 | 1 | 0 | 0 | 0 | 0 |
 | valori all'inizio | 19 | 14 | 0 | 0 | 5 | 0 | 0 | 0 |
 | blocchi quasi uguali | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| altre forme: ritardi, assert, bind, pattern, eventi | 52 | 40 | 0 | 0 | 8 | 4 | 0 | 0 |
 | un vettore scritto a pezzi da più blocchi | 13 | 10 | 3 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 964 | 776 | 90 | 11 | 56 | 27 | 3 | 1 |
+| **totale** | 1016 | 816 | 90 | 11 | 64 | 31 | 3 | 1 |
 
 ### Prova sistematica, coppie "come si fa un valore, come si usa" (`sweep.tsv`)
 

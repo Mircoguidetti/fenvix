@@ -15,7 +15,7 @@ TOPICS = {"signs_widths": "segni e larghezze", "partial_assign": "assegnamenti p
           "tables_and_order": "tabelle, case e ordine delle scritture", "corner_values": "valori estremi: divisioni, conteggi, spostamenti enormi",
           "known_operands": "conti fra costanti in variabili locali", "nets_and_names": "reti a più guide, istanze, nomi", "delayed_writes": "ordine delle scritture con <=", "latch_order": "latch e blocchi che si leggono a vicenda", "wire_inside": "fili letti dopo aver cambiato il registro con =",
           "wire_before": "fili letti prima di cambiare il registro con =", "races": "letture e scritture nello stesso istante", "start_order": "valori all'inizio",
-          "twins": "blocchi quasi uguali", "parts": "un vettore scritto a pezzi da più blocchi"}
+          "twins": "blocchi quasi uguali", "other_syntax": "altre forme: ritardi, assert, bind, pattern, eventi", "parts": "un vettore scritto a pezzi da più blocchi"}
 
 
 def rows(name):
@@ -55,14 +55,14 @@ def packs(name):
     return table("gruppo", lines + [("**totale**", tally((k, int(r[k])) for r in done for k in kinds))])
 
 
-PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`)", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
+PACKS = {"orders.tsv": "coppie di processi che si leggono a vicenda (`orders.py`)", "two_writers.tsv": "due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`)", "drivers.tsv": "un vettore scritto a pezzi da tre processi (`drivers.py`)", "shapes.tsv": "tutte le forme piccole di if e salti (`shapes.py`)",
          "bit_trees.tsv": "espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`)", "case_sets.tsv": "insiemi di voci di case (`case_sets.py`)"}
 
 
 def main():
     parts = ["### Con il giudice normale (`results.tsv`)", topics("results.tsv"), "### Con il C++ compilato come da un cliente, `-Os` (`results-Os.tsv`)", topics("results-Os.tsv")]
     if os.path.exists(os.path.join(HERE, "results-hold.tsv")): parts += ["### Con quasi tutti gli ingressi fermi a ogni passo, `-hold` (`results-hold.tsv`)", topics("results-hold.tsv")]
-    for name, what in (("sweep.tsv", "coppie \"come si fa un valore, come si usa\""), ("sweep-constants.tsv", "costanti che arrivano da un campo, una porta o un vettore")):
+    for name, what in (("sweep.tsv", "coppie \"come si fa un valore, come si usa\""), ("sweep-constants.tsv", "costanti che arrivano da un campo, una porta o un vettore"), ("sweep-Os.tsv", "le stesse coppie con il C++ compilato come da un cliente, `-Os`")):
         if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", sweep(name)]
     for name, what in PACKS.items():
         if os.path.exists(os.path.join(HERE, name)): parts += [f"### Prova sistematica, {what} (`{name}`)", packs(name)]

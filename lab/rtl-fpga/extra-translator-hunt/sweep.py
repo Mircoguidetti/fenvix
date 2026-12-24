@@ -1,8 +1,8 @@
 """Every pair (how a value is made, how it is used), for every way the value can travel between the two and for many widths, through front/check.py.
 
-  python3 -I sweep.py [-j PROCESSES] [-c CARRIER,...] [-w WIDTH,...] [-k] [-s SECONDS] [-o TABLE]
+  python3 -I sweep.py [-j PROCESSES] [-c CARRIER,...] [-w WIDTH,...] [-k] [-Os] [-s SECONDS] [-o TABLE]
 Nothing here is random: a circuit holds PACK pairs, all with different makers (equal ones would be merged by Verilator). When a circuit is not plainly equal its pairs are tried
-again one by one, and only those verdicts are printed. The circuits are written in OUT/sweep (OUT: $HUNT_OUT or /tmp/translator-hunt). -k takes CONSTANT and AGAINST: constants that only the last passes of Verilator can see, because they travel in a field or an element. -s stops after so many seconds.
+again one by one, and only those verdicts are printed. The circuits are written in OUT/sweep (OUT: $HUNT_OUT or /tmp/translator-hunt). -k takes CONSTANT and AGAINST: constants that only the last passes of Verilator can see, because they travel in a field or an element. -Os compiles the C++ of Verilator as a customer does (see run.py). -s stops after so many seconds.
 -o keeps in TABLE how many pairs had each outcome, for every carrier and width that was tried to the end."""
 import argparse
 import concurrent.futures
@@ -107,7 +107,8 @@ def job(carrier, w, number, pairs, end):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("-j", type=int, default=4); ap.add_argument("-c", default=",".join(CARRY)); ap.add_argument("-w", default=",".join(map(str, WIDTHS))); ap.add_argument("-s", type=float, default=1e9)
-    ap.add_argument("-o"); ap.add_argument("-k", action="store_true"); o = ap.parse_args(); end = time.time() + o.s; score, full, cut, missed = {}, {}, set(), 0
+    ap.add_argument("-o"); ap.add_argument("-k", action="store_true"); ap.add_argument("-Os", action="store_true"); o = ap.parse_args(); end = time.time() + o.s; score, full, cut, missed = {}, {}, set(), 0
+    if o.Os: run.other_judge("-Os")
     with concurrent.futures.ThreadPoolExecutor(o.j) as pool:
         jobs = {pool.submit(job, c, w, k, pairs, end): (c, w) for w in map(int, o.w.split(",")) for c in o.c.split(",") for k, pairs in enumerate(packs(o.k))}
         for f in concurrent.futures.as_completed(jobs):

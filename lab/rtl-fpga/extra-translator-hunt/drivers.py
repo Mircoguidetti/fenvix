@@ -26,7 +26,10 @@ KINDS = {
 ORDERS = {"".join(map(str, p)): p for p in itertools.permutations(range(3))}
 
 
-def pieces(group): return itertools.product(KINDS, repeat=3)
+KNOWN = ("comb", "long_loop")   # they write their part before they read another one: findings/comb_chain.sv, already found
+
+
+def pieces(group): return ((a, b, c) for a in KINDS for b in KINDS for c in KINDS if b not in KNOWN and c not in KNOWN)
 
 
 def circuit(top, group, some):
