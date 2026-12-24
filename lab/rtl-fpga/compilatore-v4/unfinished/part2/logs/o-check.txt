@@ -1,0 +1,23 @@
+check: 35 s
+       12  came out: a batch across a cut
+      155  came out: a batch of more than 255 rows
+     1211  came out: a batch of the wrong type, without words, or between the wrong FPGAs
+     1549  came out: a period different from that of the instructions
+      388  came out: a word emitted after the last cut
+      670  came out: a word that is not the one of its places
+      170  came out: a word that no XSEND emits
+      229  came out: a word twice for the same FPGA
+      103  came out: batches not in the order of the line
+       32  came out: more batches than asked between two FPGAs
+      155  came out: more than 1,024 rows in one direction
+      465  came out: other options than those asked
+      718  came out: places different from the exchanges of the program
+      155  came out: too many steps of collection
+      155  came out: too many values in the queue of a core
+      171  came out: words not in order of emission
+     1651  came out: words that no batch carries
+     1438  came out: wrong cuts
+     4312  damaged batches
+      155  programs
+   all that is needed happened
+ALL GOOD

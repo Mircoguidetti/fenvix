@@ -1,0 +1,355 @@
+# Every line here is measured, not only explained: `coverage_check.py reasons` compares it with the code of today on the chips that reach it.
+
+# Changes only the report or a message: times, memory, numbers written and never used, cut text.
+compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
+compila4 | _lavoro | constant + 1 | 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
+compila4 | compila_su_disco | without argument default | json.dump(rapporto, h, indent=1, default=str)
+compila4 | compila_su_disco | without the last | r.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
+compila4 | main | negated | True | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambda *b: print(*b, flush=True))
+compila4 | scegli | constant + 1 | 300 | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
+registri4 | scegli | line removed | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
+
+# Changes only what an error message says.
+compila4 | compila_su_disco | without the last argument | PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}') | for _a, (p, e, conti[p], porta[p], s) in PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}'):
+compila4 | compila_su_disco | without the last argument | PR.in_processi(_lavoro, lavori, processi, chi) | for _a, r in PR.in_processi(_lavoro, lavori, processi, chi):
+compila4 | compila_su_disco.fai | without the last argument | PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}') | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
+compila4 | scegli | slice without upper | r['errore'][:300] | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
+controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in FPGA vuote'] = sorted(vuote)
+controlla4 | controlla_fpga | slice without upper | male[:MAX] | err[f'larghezza sbagliata o nome mancante: {cosa}'].append(male[:MAX])
+controlla4 | controlla_scambi | slice without upper | sorted(set(where) - set(range(doc['F'])))[:MAX] | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
+controlla4 | controlla_scambi | sorted -> list | sorted(set(where) - set(range(doc['F']))) | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
+fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+
+# Changes only when the progress lines appear on the screen.
+compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambd
+
+# Choice among equals: which of two equally long FPGAs is tried first. The plan does not say.
+compila4 | sposta_finche_scende | without element 2 | (scelti[p]['vcpl'], -p) | p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))
+
+# Choice among equals: which of two memories of the same size is placed first. The plan does not say.
+dividi4 | _memorie_n | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+
+# Choice among equals: which of two memories of the same size, or of two cores with the same words, comes first. The plan does not say.
+dividi4 | _memorie_n | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
+dividi4 | _memorie_n | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+
+# Cleanup: `disco` looks for every old file; the last one listed by the system is the lock itself, or a working file that nobody reads.
+compila4 | togli_vecchi | without the last | os.listdir(lav) | vecchi += [os.path.join(lav, n) for n in os.listdir(lav) if n.startswith(('cand-', 'fpga', 'unito'))]
+
+# Cleanup: the lock file closes by itself with the error.
+compila4 | togli_vecchi | call removed | blocco.close()
+
+# Cleanup: the system closes pipes and processes by itself when the child ends; nobody reads the exit code.
+processi | _figlio | call removed | tubo.close()
+processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
+processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre: #3
+processi | in_processi | call removed | p.join()
+processi | in_processi | call removed | p.join() #3
+processi | in_processi | call removed | tubo.close()
+processi | in_processi | negated | False | qui, la = ctx.Pipe(duplex=False)
+processi | in_processi | without argument duplex | ctx.Pipe(duplex=False) | qui, la = ctx.Pipe(duplex=False)
+processi | in_processi | without the last | vivi.values() | for p, _x in vivi.values():
+processi | in_processi | without the last | vivi.values() | for p, _x in vivi.values(): #2
+
+# Double guard: `Opzioni` has already refused these parameters (`limiti`, 16 cases).
+dividi4 | dividi | if never | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+dividi4 | dividi | without term 1 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+dividi4 | dividi | without term 2 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+dividi4 | dividi | without term 3 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+dividi4 | dividi | without term 4 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+
+# Estimate of which instructions are worth moving and in which order (§3.6 b), too small a change to move anything on the chips tried. Registers are assigned and counted again after every move, and a core beyond the limits is refused (`guarda_registri`, `caso`).
+registri4 | - | constant + 1 | 200 | MARGINI = (200, 60, 15, 0)
+registri4 | _Conti.__init__ | constant + 1 | 1 | self.peso_op = sum((a for a, _b in P.picco.values())) / max(1, n_op)
+registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32))
+registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #2
+registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #3
+registri4 | _Conti.__init__ | if always | d['nome'] != 'SET' | if d['nome'] != 'SET':
+registri4 | _Conti.__init__ | without the last | P.nodi | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio')))
+registri4 | _Conti.__init__ | without the last | P.nodi | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio'))) #2
+registri4 | _Conti.delta | if always | d['rd'] is not None | if d['rd'] is not None:
+registri4 | _Conti.delta | if always | x in meno | if x in meno:
+registri4 | _gruppi | LtE -> Lt | sum((len(g.gruppi[v]) for v in vs)) <= S | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+registri4 | _gruppi | call removed | visti.add((vs, a))
+registri4 | _gruppi | if always | x in next_di | if x in next_di:
+registri4 | _gruppi | without term 1 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+registri4 | _gruppi | without term 2 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+registri4 | _gruppi | without term 4 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+registri4 | _gruppi | without the last | P.nodi | for z in P.nodi:
+registri4 | _gruppi | without the last | vs | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+registri4 | _riparti | Gt -> GtE | C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
+registri4 | _riparti | Gt -> GtE | C.eccesso(C.usa[c]) > 0 | while coda and C.eccesso(C.usa[c]) > 0:
+registri4 | _riparti | GtE -> Gt | C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
+registri4 | _riparti | Lt -> LtE | ora < -ng - 1e-09 | if ora < -ng - 1e-09:
+registri4 | _riparti | Lt -> LtE | q < scelta[0] | if scelta is None or q < scelta[0]:
+registri4 | _riparti | LtE -> Lt | ora <= 1e-09 | if ora <= 1e-09:
+registri4 | _riparti | Sub -> Add | C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
+registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
+registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)): #2
+registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)): #3
+registri4 | _riparti | if never | C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
+registri4 | _riparti | if never | not mosse | if not mosse:
+registri4 | _riparti | if never | ora <= 1e-09 | if ora <= 1e-09:
+registri4 | _riparti | line removed | continue #2
+registri4 | _riparti | line removed | continue #5
+registri4 | _riparti | sorted -> list | sorted((q for v in vs for q in g.gruppi[v])) | istr = [sorted((q for v in vs for q in g.gruppi[v])) for vs, _a in gruppi]
+registri4 | _riparti | without term 1 | d != c and D.salti(c, d, NX, NY) <= V | vicini = [d for d in range(NX * NY) if d != c and D.salti(c, d, NX, NY) <= V]
+registri4 | _riparti | without term 2 | coda and C.eccesso(C.usa[c]) > 0 | while coda and C.eccesso(C.usa[c]) > 0:
+registri4 | _riparti | without the filter | a != c | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
+registri4 | _riparti.guadagno | always the first | gruppi[i][1] if gruppi[i][1] is not None else -1 | d = C.delta(istr[i], gruppi[i][1] if gruppi[i][1] is not None else -1)
+registri4 | _riparti.guadagno | constant + 1 | 1 | d = C.delta(istr[i], gruppi[i][1] if gruppi[i][1] is not None else -1) #3
+
+# Guard against something that cannot happen today: FPGAs compiled with different parameters (there is one option), an FNX-W without the LUT table.
+controlla4 | atteso | Mult: only the left side | [0] * 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+controlla4 | atteso | Mult: only the right side | [0] * 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+controlla4 | atteso | without the last argument | getattr(W, 'tabella', [0] * 32) | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+documento | parte | Mult: only the left side | [0] * 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+documento | parte | Mult: only the right side | [0] * 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+documento | parte | constant + 1 | 0 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+documento | parte | constant + 1 | 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+documento | parte | without the last argument | getattr(W, 'tabella', [0] * 32) | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+documento | unisci | if never | len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1 | if len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1:
+
+# Guard against something that cannot happen today: KaHyPar moving a fixed vertex, a value in two parts of the bank, a memory that is too large and was already refused (`dividi._memorie`, `_memorie_n`).
+dividi4 | _memorie_n | if never | p > o8.W_MEM | if p > o8.W_MEM:
+dividi4 | _pezzi | without the last | fermi.items() | if any((pezzo[v] != b for v, b in fermi.items())):
+documento | parte | if never | max(uso.values(), default=0) > W_core | if max(uso.values(), default=0) > W_core:
+documento | parte | min <-> max | max(uso.values(), default=0) | if max(uso.values(), default=0) > W_core:
+registri4 | scegli | if never | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
+registri4 | scegli | without term 1 | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
+registri4 | scegli | without term 2 | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
+
+# Guard against something that cannot happen today: a word to send without an owner in that FPGA.
+fronte | _caselle | if never | len(q.esporta) != len(casella[q.p]) | if len(q.esporta) != len(casella[q.p]):
+
+# How long before its read a delayed `SEND` arrives: the plan says "later", not how much. The program is still checked.
+registri4 | sistema | constant + 1 | 0 | testa[z.n] = max(0, P.prima[z.dest, z.x] - T.durata(z, L) - MARGINI[margine[z.dest]])
+
+# Leave for programs this compiler does not write: it never reuses the register of an input or of an arrival within the Vcycle.
+controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r) in host:
+
+# Never gets there: defaults of internal arguments. The command line passes them all, and `opzioni` checks its defaults.
+dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03):
+dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03): #2
+fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
+fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
+registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+
+# Only for the tests: an FPGA run alone does not look at how many FPGAs there are.
+documento | da_sola | constant + 1 | 1 | return _documento([q], 1, scambi=[{'fpga': 0, 'casella': s, 'destinazioni': []} for s in sorted(q['caselle'].values())], registri={n: {'w': v['w'], 'padrone': z(v['padrone']), 'copie': [z(x) for x in 
+
+# Only memory: the parts are freed before the check instead of after.
+compila4 | compila_su_disco | line removed | del parti
+
+# Same content: a copy of the same dictionary, or the dictionary itself.
+compila4 | compila_su_disco | without term 2 | r and {k: v for k, v in r.items()} | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
+
+# Same content: how the report is laid out.
+compila4 | compila_su_disco | constant + 1 | 1 | json.dump(rapporto, h, indent=1, default=str)
+
+# Same content: version of the format Python uses to write a working file.
+compila4 | _fronte | constant + 1 | 4 | pickle.dump(fr.fpga[p], h, protocol=4)
+compila4 | _lavoro | constant + 1 | 4 | pickle.dump(r, h, protocol=4)
+compila4 | compila_su_disco | constant + 1 | 4 | pickle.dump((doc, prog), h, protocol=4)
+fronte | _una | constant + 1 | 4 | pickle.dump(W, fh, protocol=4)
+
+# Same error, later: the remaining processes end by themselves before the error comes out.
+processi | in_processi | call removed | p.terminate()
+
+# Same program: an FPGA with nothing in it is treated as one with zero instructions.
+fronte | prepara | without term 1 | h.nodi or h.regs or h.mems or h.uscite or h.ingressi | r.pezzi = [h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None for h, _e in pezzi]
+fronte | prepara | without term 4 | h.nodi or h.regs or h.mems or h.uscite or h.ingressi | r.pezzi = [h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None for h, _e in pezzi]
+
+# Same refusal: `compila_su_disco`, which takes the same lock, repeats it right after.
+compila4 | main | call removed | sys.exit(f'NON COMPILATO: {e}')
+
+# Same result by another path: with few vertices, or all fixed, KaHyPar or `_a_mano` give the same partition.
+dividi4 | _a_mano | LtE -> Lt | len(pesi) <= k | if len(pesi) <= k:
+dividi4 | _a_mano | if never | len(pesi) <= k | if len(pesi) <= k:
+dividi4 | _pezzi | LtE -> Lt | nv <= 1 | if k == 1 or nv <= 1:
+dividi4 | _pezzi | without term 2 | k == 1 or nv <= 1 | if k == 1 or nv <= 1:
+
+# Same result on all tori up to 24 x 24 and N up to 12 (counted): the missing places are taken in the first row, where the sign does not matter.
+dividi4 | posti_memoria | Add -> Sub | c % NX + passo * (c // NX) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+dividi4 | posti_memoria | FloorDiv: only the left side | c // NX | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+dividi4 | posti_memoria | Mod: only the left side | (c % NX + passo * (c // NX)) % N | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+dividi4 | posti_memoria | Mod: only the left side | c % NX | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+dividi4 | posti_memoria | Mult: only the right side | passo * (c // NX) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+dividi4 | posti_memoria | without the last | range(k) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+
+# Same result, slower: the graph is rebuilt at every round.
+registri4 | sistema | without term 1 | g or D.Grafo(W) | g = g or D.Grafo(W)
+
+# Same result, slower: the times and the registers of phase 2 are computed too, and thrown away.
+tempi | nodi | line removed | CAL._calendario = CAL._registri = lambda *_a: None
+
+# Same result: -1 and -2 both mean "never read"; the minimum of two equal numbers.
+registri4 | _vite | Gt -> GtE | z.t > ultima.get(q, -1) | if z.t > ultima.get(q, -1):
+registri4 | _vite | Lt -> LtE | z.t < prima.get(q, INF) | if z.t < prima.get(q, INF):
+registri4 | _vite | constant + 1 | 1 | fine = INF if z.scrive in uscite else max(z.t, ultima.get((z.core, z.scrive), -1))
+registri4 | _vite | constant + 1 | 1 | if z.t > ultima.get(q, -1):
+registri4 | _vite | without the last argument | ultima.get((z.core, z.scrive), -1) | fine = INF if z.scrive in uscite else max(z.t, ultima.get((z.core, z.scrive), -1))
+
+# Same result: None is never among the words a slot carries.
+controlla4 | controlla_scambi | without term 1 | nj is None or nj not in porta.get(o, {}).get(k, ()) | if nj is None or nj not in porta.get(o, {}).get(k, ()):
+
+# Same result: `OR` of two equal operands, first or second.
+controlla4 | _nome | constant + 1 | 0 | return ops[0]
+
+# Same result: `ctypes` without `errno`, which nobody reads.
+processi | - | negated | True | _libc = ctypes.CDLL(None, use_errno=True)
+processi | - | without argument use_errno | ctypes.CDLL(None, use_errno=True) | _libc = ctypes.CDLL(None, use_errno=True)
+
+# Same result: `presi` marked with None is never read; a value read later has already been written.
+controlla4 | controlla_fpga.scrivi | NotIn -> In | (c, r) not in ora | if (c, r) not in ora:
+controlla4 | controlla_fpga.scrivi | call removed | presi.setdefault((c, r), None)
+controlla4 | controlla_fpga.scrivi | if always | (c, r) not in ora | if (c, r) not in ora:
+controlla4 | controlla_fpga.scrivi | if never | (c, r) not in ora | if (c, r) not in ora:
+controlla4 | controlla_fpga.scrivi | without the last argument | presi.setdefault((c, r), None)
+
+# Same result: `sorted` keeps the order of equal elements, which is already the one of the core number.
+controlla4 | posti_con_memoria | without element 2 | ((c % NX + passo * (c // NX)) % N != 0, c) | ordine = sorted(range(NX * NY), key=lambda c: ((c % NX + passo * (c // NX)) % N != 0, c))
+
+# Same result: a `SET` reads no registers.
+fronte | valori_letti | without the filter | d['nome'] != 'SET' | letti = {d[c] for d in W.istr if d['nome'] != 'SET' for c in CAMPI_REG if c in d}
+
+# Same result: a core with an initial value also has a program, or an owner or an input that the other terms count.
+documento | parte | BitOr: only the left side | set(prog) | set(init) | core = set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values())
+documento | parte | BitOr: only the left side | set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values()) | core = set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values())
+
+# Same result: a core without memories uses 0 or 1 words, always below the limit.
+documento | parte | constant + 1 | 0 | if max(uso.values(), default=0) > W_core:
+
+# Same result: a default that every caller overrides, or the same value computed again.
+compila4 | compila | without the last argument | controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab) | errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
+compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
+controlla4 | atteso | constant + 1 | 0 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+controlla4 | atteso | constant + 1 | 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+controlla4 | controlla | line removed | tab = tab or ISA.leggi_tabella()
+controlla4 | controlla | negated | True | def controlla(doc, istruzioni, Ws, N=None, tolte=True, tab=None):
+controlla4 | controlla | without term 1 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
+controlla4 | controlla | without term 2 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
+controlla4 | controlla | without the last argument | controlla_fpga(doc, istruzioni, p, W, N, tab, tolte, scambi) | e, conti[p], porta[p] = controlla_fpga(doc, istruzioni, p, W, N, tab, tolte, scambi)
+controlla4 | controlla_fpga | always the second | scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']} | scambi = scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']}
+controlla4 | controlla_fpga | negated | True | def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=None):
+controlla4 | controlla_fpga | without term 1 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
+controlla4 | controlla_fpga.valore | negated | False | def valore(c, r, t, riporto=False):
+controlla4 | controlla_scambi | negated | True | def controlla_scambi(doc, porta, stati, tolte=True):
+fronte | prepara | without argument alfa | DF.dividi_fpga(g, F, alfa=alfa) | d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
+fronte | prepara | without argument alfa | DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo) | d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
+tempi | tempi | line removed | P.vcpl = 1
+
+# Same result: a memory written on one side only is an error either way.
+controlla4 | controlla_fpga | without the last argument | fatte.get(m, []) | if fatte.get(m, []) != scritture.get(m, []):
+controlla4 | controlla_fpga | without the last argument | scritture.get(m, []) | if fatte.get(m, []) != scritture.get(m, []):
+
+# Same result: an `LST` has no result: its name goes under None, which nobody reads.
+controlla4 | atteso | line removed | continue
+
+# Same result: an instruction without a result has no words to update; a `SEND` is never in that count.
+registri4 | _Conti.sposta | always the first | self.parole_del.get(d['rd'], ()) if d['rd'] is not None else () | for y in self.parole_del.get(d['rd'], ()) if d['rd'] is not None else ():
+registri4 | _gruppi | without term 2 | z.core == c and z.tipo == 'op' | if z.core == c and z.tipo == 'op':
+
+# Same result: arguments that `prctl` ignores for this option.
+processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre: #2
+processi | _figlio | without the last argument | _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
+
+# Same result: core and cycle never repeat, so the rest of the element is never compared.
+controlla4 | controlla_fpga | slice without upper | x[:2] | lista.sort(key=lambda x: x[:2])
+controlla4 | controlla_fpga | without argument key | lista.sort(key=lambda x: x[:2])
+
+# Same result: every negative number means "no destination core".
+tempi | tempi | constant + 1 | 1 | core, dest = (i32((z.core for z in zs)), i32((z.dest if z.tipo in RETE else -1 for z in zs)))
+
+# Same result: if a core does not fit and the other two limits are respected, the network is the full one; and if pipeline, constants and the whole network fit in the bank, the pipeline fits in its part.
+registri4 | sistema | Gt -> GtE | b > Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+registri4 | sistema | Sub -> Add | R - Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+registri4 | sistema | without term 1 | b > Rn and a <= R - Rn and (a + k + Rn <= R) | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+registri4 | sistema | without term 2 | b > Rn and a <= R - Rn and (a + k + Rn <= R) | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+
+# Same result: legalization in a child process or in this one.
+fronte | prepara | Gt -> GtE | processi > 1 | if cartella and processi > 1:
+fronte | prepara | without term 1 | cartella and processi > 1 | if cartella and processi > 1:
+fronte | prepara | without term 2 | cartella and processi > 1 | if cartella and processi > 1:
+
+# Same result: legalization writes on disk, nobody reads what comes back.
+fronte | _una | returns None | return W
+
+# Same result: no instruction has `None` as its number.
+registri4 | _gruppi | without term 1 | q is None or q not in g.vertice | if q is None or q not in g.vertice:
+
+# Same result: one job only, so one process only.
+compila4 | compila_su_disco.fai | constant + 1 | 1 | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
+
+# Same result: one process per FPGA has already ended when the loop starts: the loop only throws the results away.
+fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+
+# Same result: the fields of an instruction are always listed in the same order.
+controlla4 | _nome | sorted -> list | sorted(campi) | return nomi(nome, *((c, campi[c]) for c in sorted(campi) if c not in REGISTRI and c not in ('nome', 'rd', 'mem', 'i', 'base')), *ops)
+
+# Same result: the names and the slots are already in this order.
+documento | da_sola | sorted -> list | sorted(q['caselle'].values()) | return _documento([q], 1, scambi=[{'fpga': 0, 'casella': s, 'destinazioni': []} for s in sorted(q['caselle'].values())], registri={n: {'w': v['w'], 'padrone': z(v['padrone']), 'copie': [z(x) for x in 
+documento | da_sola | sorted -> list | sorted({rn for rn, _j in q['arrivi']}) | for rn in sorted({rn for rn, _j in q['arrivi']}):
+documento | unisci | sorted -> list | sorted(caselle) | scambi = {k: [] for k in sorted(caselle)}
+
+# Same result: the order of the copies and of the cores is already this one, a core that does not fit is refused by the caller, and the total is a number nobody reads here.
+registri4 | scegli | BitOr: only the left side | set(fp) | set(vp) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
+registri4 | scegli | BitOr: only the left side | set(fp) | set(vp) | set(fn) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
+registri4 | scegli | line removed | continue
+registri4 | scegli | sorted -> list | sorted(fn.get(c, ())) | a, b, k = (sorted(fp.get(c, ())), sorted(fn.get(c, ())), sorted(P.cost.get(c, ())))
+registri4 | scegli | sorted -> list | sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
+registri4 | scegli | without the last | P.parti.items() | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
+
+# Same result: `prepara`, the only one that calls it with a file, always gives a name.
+fronte | _una | if never | nome is None | if nome is None:
+
+# Same result: the place of the owner is written right after, on top of the one of the copy.
+registri4 | _Conti._posti | without the filter | c != padrone | return {**{c: (1, 1) for c in lettori if c != padrone}, padrone: (0, 1)}
+
+# Same result: the value and the core never repeat in the same cycle, so the rest of the key is never looked at.
+registri4 | _scansione | without argument key | sorted(vite, key=lambda v: (v[0], v[1])) | for inizio, x, fine in sorted(vite, key=lambda v: (v[0], v[1])):
+
+# Same result: the value is always written before it is read.
+fronte | Fronte.__init__ | line removed | self.chip = None
+
+# Same result: the value is overwritten before it is read.
+fronte | Fronte.__init__ | constant + 1 | 1 | self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = (1, [], {}, None, [], {})
+
+# Same result: these are the only errors that a moved tree can give.
+compila4 | sposta_una | without argument errori | SP.sposta(W, r['div'], prova, errori=NON_STA) | div, (x, _n, info), inf = SP.sposta(W, r['div'], prova, errori=NON_STA)
+
+# Same result: they all start from the same load.
+dividi4 | _a_mano | constant + 1 | 0 | carico, parti = ([0] * k, [])
+
+# Same result: traffic counts double for everyone, and the places on the torus do not change.
+dividi4 | dividi | constant + 1 | 1 | traffico[pezzo[src], b] += 1
+
+# Same result: two instructions of the same core never start in the same cycle, and -1 and -2 both mean "never".
+controlla4 | controlla_fpga | GtE -> Gt | ultima_lld.get(m, -1) >= t | if ultima_lld.get(m, -1) >= t:
+controlla4 | controlla_fpga | constant + 1 | 1 | if ultima_lld.get(m, -1) >= t:
+controlla4 | controlla_fpga | constant + 1 | 2 | lista.sort(key=lambda x: x[:2])
+
+# Same result: with N 1 every core has memory, and without memories nobody looks at the cores that have it.
+controlla4 | controlla_fpga | without term 1 | N and N > 1 and W.memorie | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+controlla4 | controlla_fpga | without term 3 | N and N > 1 and W.memorie | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+
+# Same result: with no cores to rebalance, the rebalance moves nothing.
+registri4 | sistema | without term 1 | da_ripartire and riparti | if da_ripartire and riparti:
+
+# Same result: without words to export there are no urgent instructions.
+dividi4 | _pezzi | without term 2 | passi == 2 and esporta | urg = RD.urgenti(W, esporta) if passi == 2 and esporta else set()
+
+# The C++ library is rebuilt, or not kept: same code, only slower.
+tempi | - | without the last argument | os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4') | COSTRUITI = os.environ.get('FNX_COSTRUITI', os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4'))
+tempi | libreria | negated | True | os.makedirs(COSTRUITI, exist_ok=True)
+tempi | libreria | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+tempi | libreria | without argument check | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+tempi | libreria | without argument exist_ok | os.makedirs(COSTRUITI, exist_ok=True)
+
+# The Vcycle of a single instruction lasts at least L >= 1 cycles: with L 1 and one instruction it would be 2 instead of 1.
+tempi | tempi | constant + 1 | 1 | P.vcpl = max(1, int((t + coda).max()))
+
+# Same result: `male` is already in core order (`sistema` builds it from a sorted list), and `sorted` keeps the order of equal keys, so the core number as a second key changes nothing.
+registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
