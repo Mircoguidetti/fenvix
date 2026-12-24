@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Proof by induction, one query per property instead of one for all. Usage: ind.py JOB [-j N] [-k K] [-t seconds] [-s solver] [--show net,net] [name ...]
+
+1. Base: sby, bounded check of every property of the job from the reset, K + 1 cycles.
+2. Step: from any K consecutive states where EVERY property and every assumption of the job holds, each property holds in the next state too.
+   Both together prove every property for any number of cycles. The queries of step 2 are independent, so they run in parallel; they all start from
+   the same hypothesis, so nothing is assumed about the state being proved except the assumptions on the environment.
+Runs itself again under the Python of OSS CAD Suite, whose smtio.py does the talking with the solver. Results: results/induction/JOB.tsv"""
+import os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+suite = Path(shutil.which("yosys-smtbmc")).resolve().parent.parent
+if "FV_INNER" not in os.environ:
+    os.environ["FV_INNER"] = "1"
+    os.execv(str(suite / "bin" / "tabbypy3"), ["tabbypy3", *sys.argv])
+sys.path.insert(0, str(suite / "share/yosys/python3"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import multiprocessing as mp
+import run as R
+
+
+def make_solver(smt2, top, k, solver, limit):
+    from smtio import SmtIo, SmtOpts
+    so = SmtOpts(); so.solver = solver; so.unroll = solver in ("bitwuzla", "yices"); so.timeinfo = False; so.timeout = limit; so.logic = None
+    smt = SmtIo(opts=so)
+    asserts = []
+    for line in smt2.read_text().splitlines():
+        smt.write(line)
+        m = re.match(r"; yosys-smt2-assert (\d+) (\S+)", line)
+        if m:
+            asserts.append((int(m[1]), m[2]))
+    for s in range(k + 1):
+        smt.write(f"(declare-fun s{s} () |{top}_s|)")
+        smt.write(f"(assert (|{top}_u| s{s}))"); smt.write(f"(assert (|{top}_h| s{s}))"); smt.write(f"(assert (not (|{top}_is| s{s})))")
+        if s:
+            smt.write(f"(assert (|{top}_t| s{s-1} s{s}))")
+        if s < k:
+            smt.write(f"(assert (|{top}_a| s{s}))")
+    return smt, asserts
+
+
+def prove(a):
+    smt2, top, k, solver, limit, name, ids, show = a
+    t = time.time()
+    try:
+        smt, _ = make_solver(smt2, top, k, solver, limit)
+        smt.write("(assert (or false " + " ".join(f"(not (|{top}_a {i}| s{k}))" for i in ids) + "))")
+        r = smt.check_sat(["sat", "unsat", "unknown", "timeout"])
+    except BaseException as e:
+        return name, f"error {e!r}"[:80], time.time() - t, ""
+    text = ""
+    if r == "sat" and show:
+        for net in show:
+            try:
+                path = smt.get_path(top, net)
+                text += f"{net[-26:]:>26} " + " ".join(f"{smt.bv2hex(smt.get(smt.net_expr(top, f's{s}', path))):>10}" for s in range(k + 1)) + "\n"
+            except BaseException:
+                text += f"{net[-26:]:>26} ?\n"
+    try:
+        smt.p_close()
+    except BaseException:
+        pass
+    return name, {"unsat": "proved", "sat": "NOT INDUCTIVE"}.get(r, r), time.time() - t, text
+
+
+def main():
+    a = sys.argv[1:]
+    opt = {"-j": "4", "-k": "1", "-t": "600", "-s": "bitwuzla", "--show": ""}
+    for o in opt:
+        if o in a:
+            i = a.index(o); opt[o] = a[i + 1]; del a[i:i + 2]
+    only, each = "--step-only" in a, "--each" in a      # --each: one query per copy of a property inside a loop
+    a = [x for x in a if x not in ("--step-only", "-v", "--each")]
+    job = dict([j for j in R.J.JOBS if j["name"] == a[0]][0])
+    k = int(opt["-k"])
+    top = job["top"]
+    lines = []
+    if not only:
+        b = dict(job, name=job["name"] + "-base", mode="bmc", depth=k + 2, engine="smtbmc --keep-going bitwuzla", timeout=1200)
+        r = R.run(b)
+        print("base", r["status"], r["seconds"], r["note"], flush=True)
+        if r["status"] != "PASS":
+            log = R.BUILD / b["name"] / "work" / "logfile.txt"
+            print("\n".join(x[:200] for x in log.read_text().splitlines() if "ERROR" in x or "Assert failed" in x or "error:" in x)[:2500])
+            return 1
+        lines.append(f"(base, {k + 2} cycles)\tproved\t{r['seconds']}")
+    smt2 = R.BUILD / (job["name"] + "-base") / "work" / "model" / "design_smt2.smt2"
+    groups = {}
+    for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
+        groups.setdefault(m[2] if each else re.sub(r"\[\d+\]", "", m[2]), []).append(int(m[1]))
+    wanted = {g: i for g, i in groups.items() if len(a) == 1 or any(re.search(x, g) for x in a[1:])}
+    bad = 0
+    with mp.get_context("spawn").Pool(int(opt["-j"])) as pool:
+        for name, res, s, text in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], int(opt["-t"]), g, i, [x for x in opt["--show"].split(",") if x]) for g, i in wanted.items()]):
+            if res != "proved":
+                bad += 1
+                print(f"{name} {res} {s:.1f}s\n{text}", flush=True, end="")
+            elif s > 30 or "-v" in sys.argv:
+                print(f"{name} proved, slow {s:.1f}s", flush=True)
+            lines.append(f"{name}\t{res}\t{s:.1f}")
+    print(f"{job['name']}: {len(wanted)} properties, {bad} not proved")
+    if len(a) == 1 and not only:
+        out = Path(__file__).resolve().parent / "results" / "induction"
+        out.mkdir(exist_ok=True)
+        (out / f"{job['name']}.tsv").write_text(f"property\tresult (k = {k}, {opt['-s']})\tseconds\n" + "\n".join([lines[0]] + sorted(lines[1:])) + "\n")
+    return bad != 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
