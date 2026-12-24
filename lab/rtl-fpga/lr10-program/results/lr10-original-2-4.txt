@@ -1,0 +1,14 @@
+BigRocket10x10CoreMeshConfig verilator 385 s, verilator: exit 0, 384.8 s, peak 7182 MiB
+BigRocket10x10CoreMeshConfig C++ 2135 s
+== BigRocket10x10CoreMeshConfig mt-mm_2
+@               16274: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 16274 cycles in 77.871 seconds (0.209)
+N4A4 SIZE 8192 max_addr 2895 letture 192 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 50f44b1fd67392a8
+run: exit 0, 77.9 s, peak 60 MiB
+== BigRocket10x10CoreMeshConfig mt-mm_4
+@               17717: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 17717 cycles in 76.375 seconds (0.232)
+N4A4 SIZE 8192 max_addr 2919 letture 216 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 79668651c5436780
+run: exit 0, 76.4 s, peak 61 MiB

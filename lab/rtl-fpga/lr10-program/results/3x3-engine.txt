@@ -1,0 +1,17 @@
+400 cycles in 4.7 s, 84.6 per second; registers changed 1573 of 13847
+exit 3
+400 cycles in 1.5 s, 258.7 per second; registers changed 1573 of 13847, memories changed 45 of 780
+exit 3
+SAME 400
+2000 cycles in 22.8 s, 87.8 per second; registers changed 4705 of 13847
+exit 3
+2000 cycles in 8.2 s, 244.3 per second; registers changed 4705 of 13847, memories changed 216 of 780
+exit 3
+SAME 2000
+test_done at cycle 3898 (3520 after the reset fell)
+3903 cycles in 45.8 s, 85.2 per second; registers changed 5086 of 13847
+exit 0
+SAME end
+SAME state as the reference after 400 cycles, engine of the second version
+SAME state as the reference after 2000 cycles, engine of the second version
+SAME state as the reference at the end, engine of the second version

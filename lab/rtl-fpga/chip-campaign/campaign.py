@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds, runs and measures the chips of chips.py with the rules of RULES.md, in Verilator and Yosys only.
 
-  python3 campaign.py run  [CHIP ...]     build and run: seeds 1, 2, 3 and seed 1 again; writes results/run.tsv
+  python3 campaign.py run  [CHIP ...]     build and run: seeds 1, 2, 3 and seed 1 again; writes results/run.tsv (SEEDS=4 runs them together)
   python3 campaign.py size [CHIP ...]     cells with Yosys 0.60; writes results/size.tsv
 The tools come from lab/rtl-fpga/installa.sh (source /home/claude/strumenti/ambiente.sh first)."""
 import concurrent.futures
@@ -14,6 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cells  # noqa: E402
+from registers import registers  # noqa: E402
 from chips import CHIPS  # noqa: E402
 
 SRC = os.environ.get("CHIPS", "/home/claude/chips")
@@ -46,56 +47,6 @@ def sources(chip):
             elif x.startswith("+define+"): flags.append(x)
             elif os.path.basename(x) not in c.get("skip", []): files.append(os.path.join(SRC, base, x))
     return [os.path.join(SRC, f) for f in files], [os.path.join(SRC, f) for f in folders], flags
-
-
-def registers(tree, out):
-    """module and name of every variable written on a clock edge, from the tree of Verilator"""
-    with open(tree) as f: data = json.load(f)
-    found, var = set(), {}
-
-    def targets(n):
-        """variables written by the left side of an assignment; an index only reads"""
-        if isinstance(n, list):
-            for x in n: yield from targets(x)
-            return
-        if n.get("type") == "VARREF": yield n
-        for k, v in n.items():
-            if k in ("bitp", "lsbp") or not isinstance(v, list): continue
-            yield from targets(v)
-
-    def variables(n):
-        if isinstance(n, list):
-            for x in n: variables(x)
-            return
-        if n.get("type") == "VAR": var[n["addr"]] = n["name"]
-        for v in n.values():
-            if isinstance(v, list): variables(v)
-
-    def walk(n, module, edge):
-        if isinstance(n, list):
-            for x in n: walk(x, module, edge)
-            return
-        kind = n.get("type")
-        if kind in ("MODULE", "IFACE", "PACKAGE"): module = n.get("origName", n["name"])
-        if kind == "ALWAYS": edge = any(s.get("edgeType") in ("POS", "NEG", "BOTH") for s in senses(n.get("sentreep", n.get("sensesp", []))))
-        if kind == "ASSIGNDLY" or kind == "ASSIGN" and edge:
-            for r in targets(n["lhsp"]): 
-                name = var.get(r.get("varp"), r["name"]).split("__DOT__")[-1]
-                # firtool names _GEN the automatic variables inside its clocked blocks: they hold nothing from one cycle to the next
-                if kind == "ASSIGNDLY" or not re.fullmatch(r"_GEN(_\d+)?", name): found.add((module, name))
-        for v in n.values():
-            if isinstance(v, list): walk(v, module, edge)
-
-    def senses(n):
-        if isinstance(n, list):
-            for x in n: yield from senses(x)
-            return
-        if n.get("type") == "SENITEM": yield n
-        for v in n.values():
-            if isinstance(v, list): yield from senses(v)
-    variables(data["modulesp"]); walk(data["modulesp"], "", False)
-    with open(out, "w") as f: f.write("".join(f"{m} {v}\n" for m, v in sorted(found)))
-    return len(found)
 
 
 def ports(header, chip):
@@ -150,7 +101,7 @@ def build(chip):
     shown = ["--public-flat-rw"]
     if c.get("only_registers"):
         shown = [d + "/registers.vlt"]
-        with open(d + "/registers.txt") as f, open(shown[0], "w") as g: g.write("`verilator_config\n" + "".join('public_flat_rd -module "{}" -var "{}"\n'.format(*l.split()) for l in f))
+        with open(d + "/registers.txt") as f, open(shown[0], "w") as g: g.write("`verilator_config\n" + "".join(sorted({'public_flat_rd -module "{}" -var "{}"\n'.format(*l.split()[:2]) for l in f})))
     call([*common, *shown, "--cc", "--vpi", "--Mdir", d + "/obj", "--output-split", "20000"], d + "/verilate.log", limit)
     inc, listed = ports(d + "/obj/Vt.h", chip)
     with open(d + "/obj/ports.inc", "w") as f: f.write(inc)
@@ -161,19 +112,23 @@ def build(chip):
 
 def run(chip):
     try:
-        build(chip); c = CHIPS[chip]; out = []
-        for seed in (1, 2, 3, 1):
-            r = subprocess.run([os.path.join(WORK, chip, "chip"), str(seed), str(c.get("ticks", TICKS)), "registers.txt", str(c.get("sample", 1)), str(c.get("reset_every", 400))], cwd=os.path.join(WORK, chip), capture_output=True, text=True, timeout=c.get("limit", 900))
+        build(chip); c = CHIPS[chip]; d = os.path.join(WORK, chip)
+
+        def one(turn):
+            seed = (1, 2, 3, 1)[turn]
+            r = subprocess.run([os.path.join(d, "chip"), str(seed), str(c.get("ticks", TICKS)), "registers.txt", str(c.get("sample", 1)), str(c.get("reset_every", 400))], cwd=d, capture_output=True, text=True, timeout=c.get("limit", 900))
             if r.returncode or not r.stdout.strip(): raise Failed(f"seed {seed}: exit {r.returncode} {r.stderr[-150:]!r}")
-            out.append(json.loads(r.stdout.strip().split("\n")[-1]))
-            with open(os.path.join(WORK, chip, f"still{seed}.txt"), "w") as f: f.write(r.stderr)
-        dead = sum(c.get("constant", {}).values())
-        share = [round(100 * x["moved"] / (x["bits"] - dead)) if x["bits"] > dead else 0 for x in out[:3]]
+            if turn < 3:
+                with open(os.path.join(d, f"still{seed}.txt"), "w") as f: f.write(r.stderr)
+            return json.loads(r.stdout.strip().split("\n")[-1])
+        with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("SEEDS", "1"))) as pool: out = list(pool.map(one, range(4)))
+        share = [f"{100 * x['moved'] / x['bits']:.1f}" for x in out[:3]]
         stable = out[0]["digest"] == out[3]["digest"]
-        state = "unstable" if not stable else "ready" if min(share) >= 50 else "moves too little"
-        return [chip, state, out[0]["bits"] - dead, "/".join(map(str, share)), out[0]["memory_bits"], out[0]["ticks"], " ".join(x["digest"] for x in out[:3])]
-    except Failed as e: return [chip, "does not build", "", "", "", "", str(e).replace("\t", " ").replace(SRC, "")]
-    except subprocess.TimeoutExpired: return [chip, "too slow", "", "", "", "", ""]
+        state = "unstable" if not stable else "registers not found" if any(x["lost"] for x in out) else "ready" if all(2 * x["moved"] >= x["bits"] for x in out[:3]) else "moves too little"
+        used = "/".join(f"{100 * x['memory_words_used_bits'] / x['memory_bits']:.0f}" for x in out[:3]) if out[0]["memory_bits"] else ""
+        return [chip, state, out[0]["bits"], "/".join(share), out[0]["memory_bits"], used, out[0]["ticks"], " ".join(x["digest"] for x in out[:3])]
+    except Failed as e: return [chip, "does not build", "", "", "", "", "", str(e).replace("\t", " ").replace(SRC, "")]
+    except subprocess.TimeoutExpired: return [chip, "too slow", "", "", "", "", "", ""]
 
 
 def size(chip):
@@ -200,7 +155,7 @@ def size(chip):
 
 def main():
     what, names = sys.argv[1], sys.argv[2:] or list(CHIPS)
-    head = {"run": ["chip", "state", "register_bits", "moved_percent_seeds_1_2_3", "memory_bits", "ticks", "digests_or_error"], "size": ["chip", "cells", "group", "logic_cells", "memory_bits", "reader", "error"]}[what]
+    head = {"run": ["chip", "state", "register_bits", "moved_percent_seeds_1_2_3", "memory_bits", "memory_words_not_zero_percent", "ticks", "digests_or_error"], "size": ["chip", "cells", "group", "logic_cells", "memory_bits", "reader", "error"]}[what]
     os.makedirs(HERE + "/results", exist_ok=True); path = f"{HERE}/results/{what}.tsv"; old = {}
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "2"))) as pool:
         for row in pool.map({"run": run, "size": size}[what], names):
