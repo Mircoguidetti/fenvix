@@ -1,0 +1,7 @@
+# NAME|FOLDER|TOP|CHIP|BENCH|OPTIONS|FILES BEFORE|EXPECTED (prova_casi.sh)
+ifdef_on_macro_call|ifdef_on_call|fn|fn.v|tb_fn.sv|||same
+ifdef_on_macro_call_defined|ifdef_on_call|fn|fn.v|tb_fn.sv|-DUSE_FAST||stop FNX_GUSCIO_FERMO_la_macro_USE_FAST_e_definita
+ifdef_on_indirect_call|ifdef_on_call|ic|ic.v|tb_ic.sv|||same
+ifdef_on_indirect_call_defined|ifdef_on_call|ic|ic.v|tb_ic.sv|-DFAST_ON||stop FNX_GUSCIO_FERMO_la_macro_FAST_ON_e_definita
+macro_defined_with_itself|ifdef_on_call|moi|moi.v|tb_moi.sv|||same
+macro_defined_with_itself_defined|ifdef_on_call|moi|moi.v|tb_moi.sv|-DMOI_A=3||same

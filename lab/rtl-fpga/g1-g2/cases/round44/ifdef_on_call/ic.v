@@ -1,4 +1,3 @@
-// round 29 (gstack, MEDIUM: an ifdef on a macro call through another macro; genera.py must stop)
 // an `ifdef on a macro whose body is a macro call that pastes its argument (the tested name is written nowhere)
 `define USE(x) x``_ON
 `define SEL `USE(FAST)

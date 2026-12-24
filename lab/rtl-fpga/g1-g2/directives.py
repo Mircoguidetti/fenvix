@@ -576,11 +576,11 @@ class Skeleton:
                 self.flags[x.arg].append(x.raw)
         # `timing_off` ends with its file or header, with a lint_restore, or with `timing_on`: the copied packages would have to follow
         # all of them (rounds 41 to 43, MEDIUM), so a chip that needs it stops
-        plain = re.sub(STRING, '', self.text)
-        if re.search(r'/\*verilator\s+timing_off\b', plain):
+        plain = lambda text, more='': re.sub(rf'\\\S+|{STRING}{more}', ' ', text, flags=re.S)
+        if re.search(r'/\*verilator\s+timing_off\b', plain(self.text)):
             for k, n, a, b in self.elements:
-                if k == 'package' and re.search(r'[#@]|\bwait\b', re.sub(rf'{STRING}|/\*.*?\*/', '', self.text[a:b], flags=re.S)):
-                    _stop(f'package {n} has delays or waits and the chip has a `timing_off` comment')
+                if k == 'package' and re.search(r'[#@]|\b(wait|fork)\b', plain(self.text[a:b], r'|/\*.*?\*/')):
+                    _stop(f'package {n} has delays, waits or a fork and the chip has a `timing_off` comment')
         self.starts, self.package_of = {}, {}
         for i, (k, n, a, b) in enumerate(self.elements):
             first = self.order[bisect.bisect_right(self.offsets, a) - 1]

@@ -40,7 +40,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   stesso nome), dal giro 30 anche package con il suo `timescale`, direttive dopo un'etichetta, `bind` del banco nel
   chip e nei suoi sotto-moduli (collegati o no), letture gerarchiche e parametri del chip cambiati dal banco, e la
   prova a caso `fuzz_env.py` (sezione "Prova a caso dell'ambiente"); dal giro 35 il guscio ripete le direttive del chip e
-  confronta il testo delle sue macro (148 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 43"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
+  confronta il testo delle sue macro (157 casi fissi in `cases/`, sezioni "Giro 35"-"Giro 44"; girano su GitHub Actions con `prova_casi.sh`): tutti questi casi
   danno le righe del chip o fermano il guscio. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
@@ -427,7 +427,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   compila e dice quale (`FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench`; errore vero anche con `-Wno-fatal` e
   `-Wno-PINNOTFOUND`, MISURATO); un `primitive`, un `config` o un `checker` nel chip fermano `genera.py`; (3) MEDIO: un
   `` `ifdef `` sul risultato di una macro con argomenti (`` `ifdef `USE(FAST) ``) ferma `genera.py`
-  (`chip/macro_call_ifdef.v`); (4) MEDIO, trovato da tutti e due: l'elenco di `--dump-defines` si tagliava male quando
+  (`chip/macro_call_ifdef.v`, ora `cases/round44/ifdef_on_call/fn.v`: si confronta); (4) MEDIO, trovato da tutti e due: l'elenco di `--dump-defines` si tagliava male quando
   una riga del corpo di una macro comincia con `define (`chip/define_in_body.v`, `chip/macro_body_define.v`): ora un
   elemento nuovo comincia solo se la riga prima non finisce con `\`; (5) MEDIO: le macro di Verilator si tolgono anche
   con `-U` (`-UVERILATOR`) e `VERILATOR_TIMING` con `--no-timing`, e ora si misurano così (`chip/verilator_name.v`,
@@ -459,7 +459,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   import ...`` uscito da una macro) sfuggiva all'arresto del giro 28 (chip `q 44`, guscio `q 41`): ora ogni direttiva
   si toglie solo con i suoi argomenti (`DIRECTIVE_ARGS`), e il resto della riga conta (`chip/unit_import_sameline.sv`
   ferma `genera.py`); (3) MEDIO gstack: un `ifdef su una macro che, attraverso altre macro, chiama una macro con
-  argomenti (`` `define SEL `USE(FAST) ``, `` `ifdef `SEL ``) ora ferma `genera.py` (`chip/indirect_call_ifdef.v`);
+  argomenti (`` `define SEL `USE(FAST) ``, `` `ifdef `SEL ``) ora ferma `genera.py` (`chip/indirect_call_ifdef.v`, ora `cases/round44/ifdef_on_call/ic.v`: si confronta);
   (4) MEDIO esterno: il segnaposto del package non aveva i nomi del package, e un banco che lo importa vedeva il suo
   `K` (chip `K 01`, guscio `K 09`): ora il guscio ha il package del chip stesso (il suo testo dopo `verilator -E`) con
   in più il segno `FNX_GUSCIO_FERMO_package_N_also_defined_by_the_bench` (`chip/package_import.sv`; anche un banco
@@ -1074,6 +1074,15 @@ Un revisore nuovo sulle correzioni del giro 42: **pulito** (0 CRITICO, 0 ALTO), 
 
 **Limite** (solo con `-Wall`, mai un valore): un `lint_off` scritto in un header vale, per il package copiato dopo, anche se l'header è finito; e un `lint_save` aperto in un file e chiuso in un altro non si segue.
 
+### Giro 44 (24/12)
+
+Un revisore nuovo sulla fermata del giro 43: **pulito** (0 CRITICO, 0 ALTO), 2 MEDIO e 1 BASSO (`.../88-...`). La fermata non vedeva un `fork` (che con `timing_off` diventa `begin`) né un ritardo dopo un nome come `\w"`:
+corretti (`timing_off_fork`, `timing_off_fork_in_class`, `timing_off_escaped_name`). **Limite** (il BASSO): con `timing_off` nel chip ogni `#` di un package conta come ritardo, anche quello di `class C #(...)`: `genera.py` si ferma.
+
+**Prove intere su GitHub Actions (commit `cf0acf4f`, giro 40):** `nomi`, `largo`, `largo-piu`, `segno`, `x`, `nomi-rotto`, `pico` e `lettore` passano. `vecchio` e `casi` fallivano per 4 attese vecchie, non per valori diversi:
+tre chip per cui `genera.py` doveva fermarsi (un `` `ifdef `` su una chiamata di macro, una macro definita con sé stessa) ora si confrontano e danno le stesse righe, anche con la macro definita dal banco o con la fermata col suo nome
+(`cases/round44/`); e `empty_macro_in_operator` ha un `full_case` in una funzione di package, che dal giro 40 è nel resoconto (ora la prova usa `--accetta-rapporto`).
+
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 
 Numeri della corsa di `rifai_g12.sh` (sezione sotto); le prime corse a mano hanno dato gli stessi.
@@ -1330,6 +1339,7 @@ lì. I casi fermati non dicono se fermarsi serviva davvero (se il chip cambiava)
 | 41 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`.../84-review-giro41.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`.../85-revisore-esterno-giro41.md`) | MEDIO corretto (sezione "Giro 41"). |
 | 42 | (solo il revisore qui a destra, con la lista di gstack: 20 righe) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../86-revisore-giro42.md`) | MEDIO e BASSO corretti (sezione "Giro 42"). |
 | 43 | (solo il revisore qui a destra, con la lista di gstack: 30 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../87-revisore-giro43.md`) | Terzo giro sullo stesso punto: cambiato metodo, `genera.py` si ferma (sezione "Giro 43"). |
+| 44 | (solo il revisore qui a destra, con la lista di gstack: 25 righe) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO (`.../88-revisore-giro44.md`) | MEDIO corretti, BASSO scritto come limite (sezione "Giro 44"). |
 
 ## Rifatto da zero
 

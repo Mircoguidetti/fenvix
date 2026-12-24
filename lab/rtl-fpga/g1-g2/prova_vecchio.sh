@@ -91,16 +91,16 @@
 #    without them, chip/line_macro.v, chip/protect_comment/, chip/undef_last_file/ and chip/two_files_redefine/: chip
 #    and wrapper must give the same line. chip/define_value_at_end.v (also with +define+SEL=VERILATOR)
 #    and chip/state_after_chip.v (also after a file that defines TB_LUNGO): the same line.
-#    Round 28: chip/unit_import.sv, chip/unit_localparam.sv (declarations outside the modules) and
-#    chip/macro_call_ifdef.v (`ifdef on a macro call): genera.py must stop. chip/verilator_timing_name.v with
+#    Round 28: chip/unit_import.sv, chip/unit_localparam.sv (declarations outside the modules):
+#    genera.py must stop. chip/verilator_timing_name.v with
 #    --no-timing, chip/verilator_name.v with -UVERILATOR, chip/verilator_macro_value.v with +define+SV_COV_OK=8'd5: the chip
 #    changes and the wrapper must not build; the same chips without them, chip/define_after_chip.v (also after a file
 #    that defines TB_LUNGO), chip/define_in_body.v, chip/directive_after_endmodule.v, chip/unused_macro_left.v (also
 #    after its file before), chip/macro_body_define.v and chip/module_name_clash.v: chip and wrapper must give the
 #    same line; chip/module_name_clash.v after a bench file with its own module inc8: the chip changes and the wrapper
 #    must not build.
-#    Round 29: chip/unit_import_sameline.sv (a declaration after a directive on one line) and
-#    chip/indirect_call_ifdef.v (`ifdef on a macro call through another macro): genera.py must stop.
+#    Round 29: chip/unit_import_sameline.sv (a declaration after a directive on one line):
+#    genera.py must stop.
 #    chip/comment_body_define.v, chip/undef_body_line.v (also after a file that defines TB_N), chip/end_label.v,
 #    chip/escaped_sub.v, chip/body_empty_last_line.v, chip/package_import.sv (benches that import the chip package)
 #    and chip/tipi.v with a bench that uses its package: chip and wrapper must give the same line.
@@ -503,7 +503,7 @@ coppia verilator_macro cv "" "$QUI/chip/verilator_macro.v" tb_verilator_macro
 coppia define_value_at_end pa "" "$QUI/chip/define_value_at_end.v" tb_undef_last_file
 coppia define_value_at_end_def pa "+define+SEL=VERILATOR" "$QUI/chip/define_value_at_end.v" tb_undef_last_file "" gen-define_value_at_end
 # round 28
-for x in unit_import:ip:sv unit_localparam:un:sv macro_call_ifdef:fn:v; do
+for x in unit_import:ip:sv unit_localparam:un:sv; do
   IFS=: read -r n t e <<< "$x"
   "$PY" -I "$QUI/genera.py" --top "$t" --verilog "$QUI/chip/$n.$e" -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1
   eval "rc_gen_$n=$?"
@@ -524,7 +524,7 @@ coppia macro_body_define pa "" "$QUI/chip/macro_body_define.v" tb_macro_body_def
 coppia module_name_clash md "" "$QUI/chip/module_name_clash.v" tb_module_name_clash
 coppia module_name_clash_before md "" "$QUI/chip/module_name_clash.v" tb_module_name_clash "$QUI/banco/before_module_name_clash.sv" gen-module_name_clash
 # round 29
-for x in unit_import_sameline:ip:sv indirect_call_ifdef:ic:v; do
+for x in unit_import_sameline:ip:sv; do
   IFS=: read -r n t e <<< "$x"
   "$PY" -I "$QUI/genera.py" --top "$t" --verilog "$QUI/chip/$n.$e" -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1
   eval "rc_gen_$n=$?"
@@ -594,7 +594,7 @@ for x in a b header; do
   coppia "guard_state_$x" gst "$GS" "$QUI/chip/guard_state/gst.v" tb_guard_state "$QUI/banco/before_guard_state_$x.sv" gen-guard_state
 done
 for x in reserved_name:rs:v string_parameter:sp:sv real_parameter:rp:v type_parameter_struct:tps:sv \
-         parameter_enum_type:pet:sv type_parameter_body:tpb:sv macro_of_itself:moi:v \
+         parameter_enum_type:pet:sv type_parameter_body:tpb:sv \
          comb_constant:cbc:v initial_only:ino:v netlist_versions:nmv:v netlist_generate:nmb:v; do
   IFS=: read -r n t e <<< "$x"
   pool gen_job "$n" "rc_gen_$n" --top "$t" --verilog "$QUI/chip/stops/$n.$e" -o "$LAV/gen-$n"
@@ -844,9 +844,7 @@ for n in unit_import unit_localparam; do
   [ "$(eval echo \$rc_gen_$n)" -ne 0 ] && grep -q 'declarations outside the modules' "$LAV/genera-$n.log" \
     || { echo "$n: expected genera.py to stop (declarations outside the modules)"; esito=1; }
 done
-[ "$rc_gen_macro_call_ifdef" -ne 0 ] && grep -q 'an `ifdef on a macro call' "$LAV/genera-macro_call_ifdef.log" \
-  || { echo "macro_call_ifdef: expected genera.py to stop"; esito=1; }
-echo "round 28 stops: unit_import $rc_gen_unit_import, unit_localparam $rc_gen_unit_localparam, macro_call_ifdef $rc_gen_macro_call_ifdef" | tee -a "$LAV/prova_vecchio.txt"
+echo "round 28 stops: unit_import $rc_gen_unit_import, unit_localparam $rc_gen_unit_localparam" | tee -a "$LAV/prova_vecchio.txt"
 uguali define_in_body 'tb_ld3: 5 cycles, q 05'
 uguali verilator_timing_name 'tb_vt: q 41'
 stopped verilator_timing_name_def 'tb_vt: q 42' FNX_GUSCIO_FERMO_la_macro_VERILATOR_TIMING_non_e_definita
@@ -864,9 +862,7 @@ uguali module_name_clash 'tb_md2: q 41'
 stopped module_name_clash_before 'tb_md2: q 50' FNX_GUSCIO_FERMO_module_inc8_also_defined_by_the_bench
 [ "$rc_gen_unit_import_sameline" -ne 0 ] && grep -q 'declarations outside the modules' "$LAV/genera-unit_import_sameline.log" \
   || { echo "unit_import_sameline: expected genera.py to stop (declarations outside the modules)"; esito=1; }
-[ "$rc_gen_indirect_call_ifdef" -ne 0 ] && grep -q 'an `ifdef on a macro call' "$LAV/genera-indirect_call_ifdef.log" \
-  || { echo "indirect_call_ifdef: expected genera.py to stop"; esito=1; }
-echo "round 29 stops: unit_import_sameline $rc_gen_unit_import_sameline, indirect_call_ifdef $rc_gen_indirect_call_ifdef" | tee -a "$LAV/prova_vecchio.txt"
+echo "round 29 stops: unit_import_sameline $rc_gen_unit_import_sameline" | tee -a "$LAV/prova_vecchio.txt"
 uguali comment_body_define 'tb_cb: AAA defined, q 41'
 uguali comment_body_define 'tb_cb: BUS_W not defined'
 uguali undef_body_line 'tb_ub: TB_N not defined, q 41'
@@ -920,7 +916,6 @@ for x in "reserved_name:name fnx_t_q in the chip" "string_parameter:parameter NA
          "type_parameter_struct:type parameter T without a default, or with an enum, a struct" \
          "parameter_enum_type:parameter P of the top module: the wrapper cannot write its type" \
          "type_parameter_body:a type parameter declared outside the" \
-         "macro_of_itself:chip macros: the chip leaves MOI_A defined with itself" \
          "comb_constant:output ready is 0 in Verilator at the end of time 0, 1 in the engine" \
          "initial_only:output id is 5 in Verilator before the chip's .initial. blocks too, but it changes at time 0" \
          "netlist_versions:the instance tree of the chip has a form that the wrapper cannot copy: instances ar" \

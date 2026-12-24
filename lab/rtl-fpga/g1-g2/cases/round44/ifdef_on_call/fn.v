@@ -1,4 +1,4 @@
-// round 28 (external, MEDIUM: an ifdef on a macro call; genera.py must stop)
+// an `ifdef on a macro call (round 28: genera.py stopped; now the wrapper stops only if the tested name is defined)
 // the tested name is made by a function-like macro that pastes its argument
 `define USE(x) USE_``x
 `define OPZ `ifdef `USE(FAST) 8'd2 `else 8'd1 `endif
