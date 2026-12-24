@@ -385,3 +385,8 @@ compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, 
 
 # Cleanup: the process has already sent its result and ends by itself.
 processi | in_processi | call removed | p.join() #2
+
+# Same result: the order in which independent checks are made; only the order of the messages could change.
+controlla4 | controlla_fpga | the first two swapped | (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values( | for tutti, cosa in (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values() if not d['nome'].st
+controlla4 | controlla_fpga | the first two swapped | ((padroni, 'padrone'), (copie, 'copia')) | for lista_, cosa in ((padroni, 'padrone'), (copie, 'copia')):
+compila4 | Opzioni.__init__ | the first two swapped | ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(p | for bene, cosa in ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(passi) <= {1, 2}), f'se

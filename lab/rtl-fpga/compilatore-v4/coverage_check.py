@@ -744,7 +744,12 @@ class Mutant(ast.NodeTransformer):
             for i in range(len(x.elts)):
                 if self.hit(x, f'without element {i + 1}'):
                     x.elts = x.elts[:i] + x.elts[i + 1:]
-                    break
+                    return
+            self.swapped(x)
+
+    def swapped(self, x):                                     # what comes first in a key, or in the values of a loop
+        if isinstance(x, ast.Tuple) and len(x.elts) > 1 and self.hit(x, 'the first two swapped'):
+            x.elts[:2] = x.elts[1::-1]
 
     def visit_If(self, n):
         self.generic_visit(n)
@@ -764,6 +769,8 @@ class Mutant(ast.NodeTransformer):
         self.generic_visit(n)
         if self.hit(n.iter, 'without the last'):
             n.iter = _all_but_last(n.iter)
+        else:
+            self.swapped(n.iter)
         return n
 
     def visit_ExceptHandler(self, n):

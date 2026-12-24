@@ -882,12 +882,13 @@ def memory_packing(_s=0):
             ([14833, 13288, 9182, 11031, 10551], [], 4, 2, None), ([], [11960, 11960, 10977, 10977, 10158], 4, 2, None),
             ([10000] * 3, [], 2, 1, 'le memorie (30000 parole) non stanno in 2 core da 16384 parole'),        # N 1: one URAM is enough for the biggest one
             ([], [4000 + 7 * j for j in range(30)] + [20000] * 10, 10, 1, None),       # it fits only if the biggest go first
+            ([], [2000 + 91 * j for j in range(30)], 4, 1, 'le memorie (99585 parole) non stanno in 4 core da 16384 parole'),         # many steps, but no room at all
             ([], big, 40, 4, 'none found in 100000 steps: there may be one')):
         f, o = chip_memorie(len(used + idle), used + idle, len(used)), C.Opzioni(NX, 1, N, (1, 2), L=3)
         try:
             doc, prog, _i = C.compila(f, 1, o, tieni_stato=True)
         except C.ErroreCompila4 as e:
-            right = why and str(e).count(why) == 2
+            right = why and str(e).count(why) == 2 and ('may be one' in why) == ('may be one' in str(e))
             count['refused, and it says why' if right else 'SBAGLIATO'] += 1
             count[f'{used} {idle}: {str(e)[:200]}'] += not right
             continue
@@ -938,7 +939,7 @@ def level_memories(_s=0):
             ('too long, N 1', many_memories([13458, 10068], [], 508), 1, O(2, 1, 1, (1,)), 1),
             ('too long, N 4', many_memories([19224, 1811, 30466], [], 414), 1, O(8, 1, 4, (1,)), 1),
             ('too long, N 4, one idle', many_memories([19224, 1811, 30466], [100], 414), 1, O(8, 1, 4, (1,)), 1),
-            ('too long, two FPGAs', many_memories([13458, 10068] * 2, [], 1016), 2, O(2, 1, 1, (1,)), 1),
+            ('too long, two FPGAs, with both ways to split', many_memories([13458, 10068] * 2, [], 1016), 2, O(2, 1, 1, (1,), (2, 1)), 2),
             ('too many registers, N 4', many_memories([20856, 8616, 1138, 21732], [], 174, True), 1, O(8, 1, 4, (1,)), 1),
             ('too many registers, only the second seed fits', many_memories([12892, 13967], [], 256, True), 1, O(2, 1, 1, (1, 2, 3)), 3)):
         try:
@@ -1205,6 +1206,7 @@ def split_memories(_s=0):
             ('used and idle', *room_case(9)[:3]), ('four FPGAs', *room_case(17)[:3]),
             ('read together, N 1: they need the room of the big one', tied_memories([[11000] * 3, [20000]]), 2, O(2, 1, 1, (1,))),
             ('a bank of small ones that stay together', tied_memories([[900] * 32] + [[1000]] * 40, (), 60), 4, O(2, 2, 4, (1,))),
+            ('the same with eight FPGAs', tied_memories([[900] * 32] + [[1000]] * 80, (), 60), 8, O(2, 2, 4, (1,))),
             ('written one from the other', tied_memories([[5000, 1250]] * 4, [30000]), 2, O(4, 1, 4, (1,))),
             ('many operations each', tied_memories([[x] for x in (1000, 2000, 500, 500, 500, 1000, 1000, 500, 1000, 1000, 1000, 500)], [16383, 10536, 9580, 12492], 1500), 2, O(4, 1, 4, (1,))),
             ('second arrangement in two FPGAs', many_memories([9000, 8000, 7000, 6000] * 2, [23000, 24000] * 2), 2, O(4, 2, 2, (1,)))):
@@ -1217,13 +1219,19 @@ def split_memories(_s=0):
         moved = any('moved' in x for x in said)
         count[('moved, compiled and equal' if moved else 'compiled and equal') if e is None else 'SBAGLIATO'] += 1
         count[f'{name}: {e}'] += e is not None
-    count['SBAGLIATO'] += count['moved, compiled and equal'] < 6 or not count['1,000 changed choices']
+    count['SBAGLIATO'] += count['moved, compiled and equal'] < 7 or not count['1,000 changed choices']
     said = []                                                 # too many words for all the FPGAs: the partition of before, and the refusal says why
     try:
         C.compila(many_memories([30000] * 3, []), 2, O(4, 1, 4, (1,)), detto=said.append)
         count['SBAGLIATO'] += 1
     except C.ErroreCompila4 as x:
         count['no split: refused, and it says so' if 'non stanno' in str(x) and any('no partition found' in y for y in said) else 'SBAGLIATO'] += 1
+    said = []                                                 # a memory too big for a core: another partition cannot help
+    try:
+        C.compila(many_memories([40000, 100], []), 2, O(2, 1, 1, (1,)), detto=said.append)
+        count['SBAGLIATO'] += 1
+    except fronte.legalizza.ErroreLegalizza as x:
+        count['too big for a core: refused at once' if '40000' in str(x) and not any('partition' in y for y in said) else 'SBAGLIATO'] += 1
     f = many_memories([16000] * 4, [])                        # a split given by hand is not changed: the refusal says for which FPGA
     try:
         C.compila(f, 4, O(4, 2, 8, (1,)), divisione=lambda g: DF.dividi_fpga(g, 4, a_caso=random.Random(1)))
