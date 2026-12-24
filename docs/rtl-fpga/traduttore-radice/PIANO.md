@@ -14,7 +14,7 @@ memorie, bit per bit, in 3 corse da 150 tick, due delle quali rimettono **stati 
 | --- | --- | --- | --- | --- | --- |
 | File scritti da altri, 9 raccolte (gli stessi 1.651 della prima strada) | 1.651 | 1.383 | 164 | **0** | 104 |
 | di cui codice vero (ChiBench) | 300 | 278 | 12 | **0** | 10 |
-| Casi noti, tutti (forme, costrutti, 8 giri di revisori) | 3.240 | KNOWN_SAME | KNOWN_STOP | **0** | KNOWN_REST |
+| Casi noti, tutti (forme, costrutti, 8 giri di revisori) | 3.240 | 3.126 | 66 | **0** | 48 |
 | Circuiti a caso, sette generatori | 1.400 | 1.345 | 28 | **1, corretto** | 26 |
 | Circuiti a caso, generatore dei clock, dopo la correzione | 400 | 366 | 34 | **0** | 0 |
 
@@ -108,11 +108,11 @@ bit di uscite e registri si muove è "poco provato" e non entra fra i confrontat
 visti fra quelli che cambiano qualcosa.
 
 ### 5.2 Le raccolte intere (lotto di lavoro)
-Tutti i file di Yosys, Verilator, ivtest, sv-tests, VTR, VlogHammer, Verismith e TransFuzz (circa 18.000), più 4.000 file di ChiBench: posti 0-4.000 dell'ordine a caso con seme 20261223
+Tutti i file di Yosys, Verilator, ivtest, sv-tests, VTR, VlogHammer, Verismith e TransFuzz (19.041 dopo aver tolto quelli già visti e i doppioni), più 4.000 file di ChiBench: posti 0-4.000 dell'ordine a caso con seme 20261223
 (`sample.py`). Si guarda, si corregge, si rifà finché è a 0.
 
 ### 5.3 L'esame: codice vero mai aperto
-Posti da 4.000 in poi dello stesso ordine, quindi mai visti da nessuno, un modulo a caso per file, finché i confrontati sono almeno **3.000** (circa 10.000 file: STIMATO, il 43% dei file ha un
+Posti da 4.000 in poi dello stesso ordine, quindi mai visti da nessuno, un modulo a caso per file, finché i confrontati sono almeno **3.000** (circa 10.000 file dei 42.866 di ChiBench con testo diverso: STIMATO, il 43% dei file ha un
 modulo utile e circa l'85% passa). Si apre **una volta sola**, quando 5.1 e 5.2 sono a 0. **Vale la prima corsa.** 0 errori su 3.000 vuol dire, con sicurezza al 95%, meno di 1 modulo
 sbagliato su 1.000 fra quelli come ChiBench. Anche un solo errore: si toglie la causa, si rifà tutto, e serve un secondo esame con i posti dopo (il limite diventa 1,23 su 1.000). I
 doppioni si tolgono con l'impronta del file e del modulo; i file di ivtest dentro ChiBench non si usano.
@@ -151,7 +151,7 @@ Totale che manca: circa 19 h (STIMATO).
 | Prova | Qui (4 processori) | Su GitHub (16 macchine gratuite) | Scelta |
 | --- | --- | --- | --- |
 | 40.000 circuiti a caso | circa 100 min | circa 7 min più 1-6 di strumenti | **GitHub** |
-| Raccolte intere, 22.000 file | circa 60 min | circa 5 min più strumenti e file | **GitHub** |
+| Raccolte intere, 23.000 file | circa 60 min | circa 5 min più strumenti e file | **GitHub** |
 | Esame, 10.000 file | circa 25 min | circa 3 min più strumenti | **GitHub**, così resta il registro pubblico della prima corsa |
 | Casi noti, 3.240 | circa 13 min | circa 1 min più strumenti | qui i toccati, GitHub tutti |
 | Chip interi, N5, velocità | 1 h | nessun guadagno: pochi casi grandi | qui |

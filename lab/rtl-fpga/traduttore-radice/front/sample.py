@@ -59,7 +59,7 @@ def order(places, seed, work):
             if not l: continue
             blob, path = l.split()[2], l.split("\t", 1)[1]; full = f"{name}/{path}"
             if full in old: blobs.add(blob)
-            elif path.startswith(prefix) and path.endswith((".v", ".sv")) and "ivtest" not in path: found.append((full, name, path, blob))   # the tests of ivtest are a collection of their own
+            elif path.startswith(prefix) and path.endswith((".v", ".sv")) and not (name == "chimera" and "ivtest" in path): found.append((full, name, path, blob))   # chimera has copies of the ivtest of iverilog
     out = []
     for full, name, path, blob in sorted(found):
         if blob not in blobs: blobs.add(blob); out.append((full, name, path))

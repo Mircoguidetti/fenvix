@@ -274,7 +274,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, other=No
 
     def given(k):
         d = {}
-        for n, w in data: d[n] = random_value(r, w) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < 0.05)   # a reset changes rarely
+        for n, w in data: d[n] = random_value(r, w) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter else 0.05))   # a reset changes rarely, so that the circuit also runs
         return d
 
     def outputs(k, x):
