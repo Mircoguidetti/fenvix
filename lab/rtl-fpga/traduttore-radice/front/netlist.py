@@ -171,13 +171,21 @@ class Netlist:
         """the variables that process p writes and then reads, for Verilator only its own business (see written_first), of which it uses bits that belong to others, or to nobody"""
         g, end, seen, out = self.g, p.end, set(), set(); mine = self.written_first(p) & {*end.now, *end.array_now} & self.written(p.node, "RD")
         nodes = [g.extract(x, low, w) for v, x in end.now.items() for low, w in p.runner.writes.get(v, ())] + [y for log in end.array_now.values() for x in log for y in (x.cond, x.address, x.data)] if mine else []
+        whole = {v: self.joined(p.runner.writes.get(v, ())) for v in mine}
         for i in {i for x in nodes for i in g.support(x, seen)}:
             op, w, _, (v, *low) = g.nodes[i]
             if op not in ("ref", "aref") or v not in mine or v in out: continue
             low, w = (low[0], w) if low else (0, self.shape(v).width * self.shape(v).words())
-            for a, n in sorted(p.runner.writes.get(v, ())):
-                if a <= low < a + n: low, w = a + n, low + w - a - n
-            if w > 0: out.add(v)
+            if not any(a <= low and low + w <= b for a, b in whole[v]): out.add(v)
+        return out
+
+    @staticmethod
+    def joined(ranges):
+        """[(from, to)] of some (low, width), those that touch each other as one"""
+        out = []
+        for a, n in sorted(ranges):
+            if out and a <= out[-1][1]: out[-1] = (out[-1][0], max(out[-1][1], a + n))
+            else: out.append((a, a + n))
         return out
 
     def closers(self, v):
