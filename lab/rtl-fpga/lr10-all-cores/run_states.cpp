@@ -16,7 +16,9 @@ int main(int argc, char **argv) {
         int64_t head[4] = {};
         s.read((char *)head, sizeof head);
         if (!s || head[0] != 0x53455441545358 || head[1] < 1) throw Trouble{"not a file of states.py"};
-        Macchina m(leggi(text));
+        Programma read;
+        try { read = leggi(text); } catch (Errore &e) { throw Trouble{"not a whole .fnxm: " + e.testo}; }      // a cut file is not a fault seen
+        Macchina m(std::move(read));
         const Programma &p = m.p;
         size_t registers = 0;
         for (auto &x : p.registri) registers += x.parole.size();
