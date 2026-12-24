@@ -1,0 +1,182 @@
+1	same	mossi 9 regs 5 mem 0 nodi 10 raced 0
+2	stop	g6_2.m3: bits at a position that changes, written by more than one process
+3	stop	g6_3.m3: bits at a position that changes, written by more than one process
+4	same	mossi 5 regs 6 mem 0 nodi 43 raced 0
+5	same	mossi 45 regs 12 mem 1 nodi 86 raced 0
+6	stop	g6_6.m6: bits at a position that changes, written by more than one process
+7	same	mossi 52 regs 14 mem 3 nodi 158 raced 0
+8	due	seed 8: o tick 15: nostro 0xd524010115 Verilator 0xd524010105 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+9	same	mossi 7 regs 3 mem 0 nodi 43 raced 0
+10	same	mossi 22 regs 10 mem 1 nodi 96 raced 0
+11	same	mossi 41 regs 11 mem 1 nodi 89 raced 0
+12	stop	g6_12.m6: bits at a position that changes, written by more than one process
+13	due	seed 13: o tick 5: nostro 0x12cf60000 Verilator 0x12cf60001 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+14	due	seed 14: o tick 10: nostro 0xd989 Verilator 0xd939 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+15	same	mossi 7 regs 6 mem 1 nodi 29 raced 0
+16	same	mossi 27 regs 23 mem 1 nodi 296 raced 0
+17	same	mossi 15 regs 10 mem 1 nodi 72 raced 0
+18	same	mossi 20 regs 15 mem 1 nodi 232 raced 0
+19	stop	g6_19.m8: bits at a position that changes, written by more than one process
+20	same	mossi 8 regs 2 mem 0 nodi 26 raced 0
+21	same	mossi 6 regs 14 mem 0 nodi 77 raced 0
+22	same	mossi 21 regs 10 mem 0 nodi 64 raced 0
+23	same	mossi 4 regs 3 mem 0 nodi 17 raced 0
+24	same	mossi 17 regs 17 mem 1 nodi 91 raced 0
+25	due	seed 25: o tick 41: nostro 0x500400 Verilator 0x900400 | varianti {'O0': 'altro', 'O3': 'serie', 'pub': 'nostro'}
+26	stop	g6_26.m7: bits at a position that changes, written by more than one process
+27	stop	g6_27.m8: bits at a position that changes, written by more than one process
+28	same	mossi 8 regs 4 mem 0 nodi 28 raced 0
+29	same	mossi 22 regs 9 mem 0 nodi 81 raced 0
+30	same	mossi 13 regs 11 mem 2 nodi 68 raced 0
+31	same	mossi 25 regs 15 mem 1 nodi 120 raced 0
+32	same	mossi 9 regs 3 mem 0 nodi 10 raced 0
+33	DIFF	seed 33: o tick 22: nostro 0x125 Verilator 0x120 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+34	same	mossi 28 regs 12 mem 0 nodi 60 raced 0
+35	same	mossi 8 regs 11 mem 0 nodi 58 raced 0
+36	same	mossi 11 regs 4 mem 1 nodi 38 raced 0
+37	stop	g6_37.m3: bits at a position that changes, written by more than one process
+38	stop	g6_38.m8: bits at a position that changes, written by more than one process
+39	stop	g6_39.m7: bits at a position that changes, written by more than one process
+40	stop	g6_40.m7: bits at a position that changes, written by more than one process
+41	same	mossi 32 regs 5 mem 1 nodi 16 raced 0
+42	same	mossi 48 regs 22 mem 1 nodi 310 raced 0
+43	same	mossi 25 regs 18 mem 0 nodi 78 raced 0
+44	same	mossi 6 regs 2 mem 0 nodi 14 raced 0
+45	same	mossi 4 regs 2 mem 0 nodi 13 raced 0
+46	same	mossi 24 regs 2 mem 1 nodi 42 raced 0
+47	same	mossi 13 regs 10 mem 1 nodi 79 raced 0
+48	same	mossi 13 regs 5 mem 2 nodi 77 raced 0
+49	same	mossi 6 regs 7 mem 0 nodi 62 raced 0
+50	stop	g6_50.m4: bits at a position that changes, written by more than one process
+51	same	mossi 20 regs 17 mem 1 nodi 128 raced 0
+52	stop	g6_52.m3: bits at a position that changes, written by more than one process
+53	same	mossi 22 regs 14 mem 1 nodi 171 raced 0
+54	same	mossi 54 regs 15 mem 2 nodi 112 raced 0
+55	due	seed 55: o tick 3: nostro 0x144046 Verilator 0x144096 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+56	same	mossi 21 regs 12 mem 0 nodi 116 raced 0
+57	due	seed 57: o tick 18: nostro 0x201 Verilator 0x200 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+58	same	mossi 16 regs 4 mem 1 nodi 22 raced 0
+59	same	mossi 18 regs 5 mem 2 nodi 90 raced 0
+60	same	mossi 38 regs 24 mem 1 nodi 221 raced 0
+61	same	mossi 36 regs 10 mem 2 nodi 75 raced 0
+62	same	mossi 8 regs 1 mem 0 nodi 1 raced 0
+63	same	mossi 1 regs 3 mem 0 nodi 8 raced 0
+64	stop	g6_64.m2: bits at a position that changes, written by more than one process
+65	DIFF	seed 65: o tick 7: nostro 0xebb300 Verilator 0xabb300 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+66	due	seed 66: o tick 14: nostro 0x160601f Verilator 0x159591f | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+67	stop	g6_67.m3: bits at a position that changes, written by more than one process
+68	same	mossi 32 regs 7 mem 1 nodi 35 raced 0
+69	same	mossi 4 regs 2 mem 0 nodi 29 raced 0
+70	same	mossi 36 regs 9 mem 2 nodi 133 raced 0
+71	same	mossi 47 regs 18 mem 2 nodi 143 raced 0
+72	same	mossi 12 regs 9 mem 2 nodi 73 raced 0
+73	due	seed 73: o tick 83: nostro 0x2 Verilator 0xfe | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+74	stop	g6_74.m8: bits at a position that changes, written by more than one process
+75	same	mossi 13 regs 15 mem 0 nodi 84 raced 0
+76	same	mossi 20 regs 7 mem 0 nodi 37 raced 0
+77	same	mossi 20 regs 8 mem 1 nodi 87 raced 0
+78	same	mossi 24 regs 10 mem 0 nodi 57 raced 0
+79	same	mossi 17 regs 9 mem 1 nodi 58 raced 0
+80	same	mossi 30 regs 25 mem 0 nodi 496 raced 0
+81	due	seed 81: o tick 42: nostro 0xa082065 Verilator 0xa080065 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+82	same	mossi 14 regs 19 mem 0 nodi 177 raced 0
+83	same	mossi 24 regs 12 mem 0 nodi 230 raced 0
+84	same	mossi 28 regs 10 mem 1 nodi 82 raced 0
+85	same	mossi 25 regs 8 mem 1 nodi 47 raced 0
+86	same	mossi 13 regs 5 mem 0 nodi 29 raced 0
+87	due	seed 87: o tick 7: nostro 0x4005140 Verilator 0x403cf00 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+88	stop	g6_88.m5: bits at a position that changes, written by more than one process
+89	same	mossi 9 regs 3 mem 0 nodi 31 raced 0
+90	due	seed 90: o tick 35: nostro 0x32c80000 Verilator 0x6180000 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+91	same	mossi 37 regs 17 mem 2 nodi 220 raced 0
+92	same	mossi 9 regs 5 mem 1 nodi 17 raced 0
+93	same	mossi 24 regs 17 mem 0 nodi 106 raced 0
+94	same	mossi 19 regs 9 mem 0 nodi 44 raced 0
+95	same	mossi 12 regs 6 mem 0 nodi 23 raced 0
+96	same	mossi 6 regs 6 mem 2 nodi 81 raced 0
+97	due	seed 97: o tick 5: nostro 0x10000000f0 Verilator 0x1000000000 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'altro'}
+98	same	mossi 9 regs 13 mem 2 nodi 70 raced 0
+99	same	mossi 33 regs 6 mem 0 nodi 65 raced 0
+100	stop	g6_100.m3: bits at a position that changes, written by more than one process
+101	same	mossi 14 regs 5 mem 0 nodi 22 raced 0
+102	stop	g6_102.m3: bits at a position that changes, written by more than one process
+103	same	mossi 9 regs 8 mem 1 nodi 53 raced 0
+104	due	seed 104: o tick 107: nostro 0x406000e025 Verilator 0x406000e02d | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+105	same	mossi 6 regs 1 mem 0 nodi 29 raced 0
+106	due	seed 106: o tick 17: nostro 0x10000 Verilator 0x10008 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'altro'}
+107	same	mossi 5 regs 7 mem 1 nodi 18 raced 0
+108	same	mossi 34 regs 22 mem 0 nodi 392 raced 0
+109	due	seed 109: o tick 12: nostro 0x6180000 Verilator 0x180000 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'altro'}
+110	DIFF	seed 110: o tick 61: nostro 0xe3 Verilator 0xe1 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+111	due	seed 111: o tick 177: nostro 0x10400 Verilator 0x10405 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+112	same	mossi 20 regs 5 mem 2 nodi 27 raced 0
+113	same	mossi 13 regs 13 mem 1 nodi 58 raced 0
+114	same	mossi 9 regs 10 mem 0 nodi 100 raced 0
+115	stop	g6_115.m5: bits at a position that changes, written by more than one process
+116	same	mossi 8 regs 2 mem 0 nodi 16 raced 0
+117	due	seed 117: o tick 2: nostro 0x4 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+118	stop	g6_118.m6: bits at a position that changes, written by more than one process
+119	due	seed 120: o tick 125: nostro 0x953000 Verilator 0x9530e0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+120	same	mossi 6 regs 1 mem 2 nodi 36 raced 0
+121	same	mossi 5 regs 3 mem 0 nodi 15 raced 0
+122	same	mossi 4 regs 7 mem 0 nodi 46 raced 0
+123	same	mossi 19 regs 11 mem 1 nodi 89 raced 0
+124	same	mossi 33 regs 21 mem 1 nodi 147 raced 0
+125	due	seed 125: o tick 3: nostro 0x21801 Verilator 0x20100021801 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+126	same	mossi 8 regs 1 mem 0 nodi 26 raced 0
+127	same	mossi 5 regs 5 mem 0 nodi 9 raced 0
+128	same	mossi 1 regs 11 mem 0 nodi 26 raced 0
+129	same	mossi 33 regs 13 mem 2 nodi 71 raced 0
+130	same	mossi 24 regs 21 mem 0 nodi 231 raced 0
+131	same	mossi 5 regs 2 mem 0 nodi 4 raced 0
+132	due	seed 132: o tick 74: nostro 0x168b Verilator 0x1a8b | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+133	same	mossi 46 regs 8 mem 1 nodi 78 raced 0
+134	due	seed 134: o tick 20: nostro 0xb36f Verilator 0x36f | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+135	same	mossi 33 regs 11 mem 0 nodi 63 raced 0
+136	due	seed 136: o tick 11: nostro 0x47a60100000000 Verilator 0x47a6c300000000 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+137	same	mossi 9 regs 1 mem 1 nodi 6 raced 0
+138	same	mossi 8 regs 14 mem 0 nodi 108 raced 0
+139	due	seed 139: o tick 9: nostro 0x600 Verilator 0xf000000600 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+140	same	mossi 6 regs 6 mem 0 nodi 38 raced 0
+141	same	mossi 28 regs 13 mem 2 nodi 71 raced 0
+142	same	mossi 6 regs 2 mem 0 nodi 20 raced 0
+143	same	mossi 18 regs 0 mem 2 nodi 30 raced 0
+144	same	mossi 46 regs 15 mem 1 nodi 135 raced 0
+145	same	mossi 6 regs 0 mem 1 nodi 30 raced 0
+146	stop	g6_146.m1: bits at a position that changes, written by more than one process
+147	same	mossi 41 regs 7 mem 2 nodi 86 raced 0
+148	same	mossi 19 regs 6 mem 1 nodi 52 raced 0
+149	same	mossi 18 regs 15 mem 0 nodi 72 raced 0
+150	same	mossi 9 regs 8 mem 0 nodi 45 raced 0
+151	due	seed 151: o tick 37: nostro 0x9e Verilator 0x1009e | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+152	stop	g6_152.m3: bits at a position that changes, written by more than one process
+153	same	mossi 17 regs 4 mem 1 nodi 41 raced 0
+154	same	mossi 25 regs 4 mem 1 nodi 58 raced 0
+155	stop	g6_155.m1: bits at a position that changes, written by more than one process
+156	same	mossi 7 regs 9 mem 0 nodi 37 raced 0
+157	same	mossi 9 regs 5 mem 0 nodi 52 raced 0
+158	same	mossi 5 regs 8 mem 0 nodi 23 raced 0
+159	same	mossi 6 regs 4 mem 0 nodi 7 raced 0
+160	same	mossi 18 regs 2 mem 2 nodi 52 raced 0
+161	same	mossi 27 regs 17 mem 2 nodi 111 raced 0
+162	due	seed 162: o tick 75: nostro 0x60 Verilator 0x40 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+163	due	seed 163: o tick 11: nostro 0x80 Verilator 0x27080 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+164	stop	g6_164.m1: bits at a position that changes, written by more than one process
+165	same	mossi 18 regs 4 mem 1 nodi 43 raced 0
+166	same	mossi 1 regs 2 mem 0 nodi 6 raced 0
+167	same	mossi 9 regs 1 mem 1 nodi 6 raced 0
+168	due	seed 168: o tick 1: nostro 0x15d8000006 Verilator 0x15d8000002 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+169	stop	g6_169.m8: bits at a position that changes, written by more than one process
+170	same	mossi 2 regs 8 mem 0 nodi 18 raced 0
+171	same	mossi 8 regs 11 mem 0 nodi 98 raced 0
+172	stop	g6_172.m6: bits at a position that changes, written by more than one process
+173	same	mossi 6 regs 9 mem 0 nodi 119 raced 0
+174	due	seed 174: o tick 43: nostro 0x0 Verilator 0x40 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+175	stop	g6_175.m2: bits at a position that changes, written by more than one process
+176	same	mossi 49 regs 7 mem 3 nodi 78 raced 0
+177	stop	g6_177.m3: bits at a position that changes, written by more than one process
+178	same	mossi 40 regs 12 mem 1 nodi 87 raced 0
+179	stop	g6_179.m3: bits at a position that changes, written by more than one process
+180	due	seed 180: o tick 7: nostro 0x438c0 Verilator 0x438e3 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+181	same	mossi 28 regs 10 mem 0 nodi 57 raced 0
+182	same	mossi 25 regs 14 mem 0 nodi 80 raced 0

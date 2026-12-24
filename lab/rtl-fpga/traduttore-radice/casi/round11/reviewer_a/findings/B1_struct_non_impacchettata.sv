@@ -1,0 +1,1 @@
+module unpstruct(input clk, input rst, input [7:0] a, input v, output [7:0] o, output ov); typedef struct { logic v; logic [7:0] d; } s_t; s_t s, n; always_comb begin n = s; if (v) begin n.v = 1; n.d = a; end end always_ff @(posedge clk) if (rst) begin s.v <= 0; s.d <= 0; end else s <= n; assign o = s.d; assign ov = s.v; endmodule

@@ -1,0 +1,2 @@
+//C clk=2
+module b_cntones(input clk, input [63:0] d, output reg [6:0] n, output reg [5:0] lz, output reg [63:0] rev, output reg [31:0] crc); integer i; always @(posedge clk) begin n = 0; lz = 0; for (i = 0; i < 64; i = i + 1) begin n = n + d[i]; if (d[i]) lz = 63 - i; rev[i] <= d[63 - i]; end crc = 32'hffffffff; for (i = 0; i < 64; i = i + 1) crc = {crc[30:0], 1'b0} ^ ({32{crc[31] ^ d[i]}} & 32'h04C11DB7); end endmodule

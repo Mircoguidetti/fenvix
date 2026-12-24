@@ -1,0 +1,563 @@
+1000	same	mossi 25 regs 36 mem 0 nodi 224 fermi  raced 0
+1001	same	mossi 43 regs 31 mem 1 nodi 260 fermi  raced 0
+1002	same	mossi 64 regs 39 mem 2 nodi 253 fermi  raced 0
+1003	same	mossi 51 regs 26 mem 3 nodi 129 fermi  raced 0
+1004	same	mossi 35 regs 27 mem 1 nodi 162 fermi  raced 0
+1005	same	mossi 24 regs 32 mem 0 nodi 234 fermi  raced 0
+1006	same	mossi 37 regs 35 mem 1 nodi 211 fermi  raced 0
+1007	same	mossi 13 regs 24 mem 0 nodi 139 fermi  raced 0
+1008	same	mossi 34 regs 23 mem 0 nodi 115 fermi  raced 0
+1009	same	mossi 25 regs 30 mem 0 nodi 205 fermi  raced 0
+1010	same	mossi 57 regs 64 mem 2 nodi 573 fermi  raced 0
+1011	same	mossi 23 regs 20 mem 1 nodi 97 fermi  raced 0
+1012	same	mossi 50 regs 47 mem 1 nodi 250 fermi  raced 0
+1013	same	mossi 50 regs 38 mem 2 nodi 172 fermi  raced 0
+1014	same	mossi 28 regs 15 mem 1 nodi 77 fermi  raced 0
+1015	same	mossi 20 regs 15 mem 0 nodi 87 fermi  raced 0
+1016	same	mossi 34 regs 20 mem 1 nodi 150 fermi  raced 0
+1017	same	mossi 44 regs 38 mem 2 nodi 252 fermi  raced 0
+1018	same	mossi 29 regs 51 mem 2 nodi 348 fermi  raced 0
+1019	same	mossi 19 regs 18 mem 0 nodi 95 fermi  raced 0
+1020	same	mossi 14 regs 8 mem 0 nodi 223 fermi  raced 0
+1021	same	mossi 30 regs 40 mem 1 nodi 198 fermi  raced 0
+1022	same	mossi 27 regs 25 mem 1 nodi 128 fermi  raced 0
+1023	same	mossi 34 regs 25 mem 1 nodi 110 fermi  raced 0
+1024	same	mossi 47 regs 35 mem 1 nodi 282 fermi  raced 0
+1025	same	mossi 29 regs 24 mem 1 nodi 108 fermi  raced 0
+1026	same	mossi 30 regs 30 mem 1 nodi 200 fermi  raced 0
+1027	stop	g3_1027.u_lq11.m: a loop of logic without a register
+1028	same	mossi 58 regs 39 mem 3 nodi 239 fermi  raced 0
+1029	same	mossi 20 regs 26 mem 1 nodi 154 fermi  raced 0
+1030	same	mossi 36 regs 40 mem 2 nodi 266 fermi  raced 0
+1031	same	mossi 37 regs 48 mem 0 nodi 429 fermi  raced 0
+1032	same	mossi 40 regs 35 mem 2 nodi 259 fermi  raced 0
+1033	same	mossi 49 regs 36 mem 1 nodi 174 fermi  raced 0
+1034	same	mossi 42 regs 41 mem 1 nodi 366 fermi  raced 0
+1035	same	mossi 24 regs 22 mem 0 nodi 134 fermi  raced 0
+1036	same	mossi 42 regs 29 mem 3 nodi 175 fermi  raced 0
+1037	same	mossi 38 regs 19 mem 1 nodi 81 fermi  raced 0
+1038	same	mossi 39 regs 52 mem 5 nodi 270 fermi  raced 0
+1039	same	mossi 21 regs 20 mem 1 nodi 90 fermi  raced 0
+1040	same	mossi 24 regs 17 mem 0 nodi 129 fermi  raced 0
+1041	same	mossi 29 regs 27 mem 0 nodi 185 fermi  raced 0
+1042	same	mossi 50 regs 50 mem 0 nodi 239 fermi  raced 0
+1043	same	mossi 39 regs 39 mem 1 nodi 214 fermi  raced 0
+1044	same	mossi 39 regs 42 mem 1 nodi 215 fermi  raced 0
+1045	same	mossi 33 regs 27 mem 2 nodi 137 fermi clk raced 0
+1046	same	mossi 36 regs 44 mem 1 nodi 276 fermi  raced 0
+1047	same	mossi 33 regs 16 mem 2 nodi 80 fermi  raced 0
+1048	same	mossi 51 regs 28 mem 1 nodi 148 fermi  raced 0
+1049	same	mossi 46 regs 39 mem 2 nodi 219 fermi  raced 0
+1050	same	mossi 12 regs 18 mem 1 nodi 69 fermi  raced 0
+1051	same	mossi 32 regs 19 mem 1 nodi 98 fermi  raced 0
+1052	same	mossi 31 regs 28 mem 1 nodi 137 fermi  raced 0
+1053	same	mossi 30 regs 15 mem 1 nodi 96 fermi  raced 0
+1054	due	seed 1054: o tick 0: nostro 0x2000001fe00 Verilator 0x20000000000 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1055	same	mossi 30 regs 44 mem 0 nodi 236 fermi  raced 0
+1056	same	mossi 23 regs 33 mem 3 nodi 169 fermi  raced 0
+1057	same	mossi 27 regs 30 mem 0 nodi 165 fermi  raced 0
+1058	same	mossi 41 regs 27 mem 1 nodi 132 fermi  raced 0
+1059	same	mossi 18 regs 24 mem 1 nodi 121 fermi  raced 0
+1060	same	mossi 58 regs 53 mem 2 nodi 294 fermi  raced 0
+1061	same	mossi 30 regs 23 mem 0 nodi 205 fermi  raced 0
+1062	same	mossi 19 regs 27 mem 1 nodi 178 fermi  raced 0
+1063	same	mossi 30 regs 25 mem 0 nodi 112 fermi  raced 0
+1064	same	mossi 38 regs 33 mem 2 nodi 268 fermi  raced 0
+1065	same	mossi 40 regs 34 mem 3 nodi 141 fermi  raced 0
+1066	same	mossi 51 regs 36 mem 1 nodi 254 fermi  raced 0
+1067	same	mossi 60 regs 43 mem 2 nodi 348 fermi  raced 0
+1068	same	mossi 40 regs 13 mem 3 nodi 110 fermi  raced 0
+1069	same	mossi 42 regs 23 mem 3 nodi 146 fermi  raced 0
+1070	same	mossi 44 regs 35 mem 1 nodi 343 fermi  raced 1
+1071	same	mossi 23 regs 23 mem 0 nodi 83 fermi  raced 0
+1072	same	mossi 23 regs 24 mem 1 nodi 95 fermi  raced 0
+1073	due	seed 1073: o tick 0: nostro 0x41c0100 Verilator 0x4000100 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1074	same	mossi 17 regs 4 mem 1 nodi 19 fermi  raced 0
+1075	same	mossi 38 regs 28 mem 1 nodi 174 fermi  raced 0
+1076	same	mossi 36 regs 27 mem 0 nodi 170 fermi  raced 0
+1077	same	mossi 40 regs 61 mem 0 nodi 403 fermi  raced 0
+1078	same	mossi 49 regs 33 mem 4 nodi 178 fermi  raced 0
+1079	same	mossi 45 regs 20 mem 1 nodi 110 fermi  raced 0
+1080	same	mossi 24 regs 12 mem 0 nodi 78 fermi  raced 0
+1081	same	mossi 29 regs 25 mem 0 nodi 103 fermi  raced 0
+1082	same	mossi 37 regs 25 mem 0 nodi 185 fermi  raced 0
+1083	same	mossi 29 regs 39 mem 0 nodi 189 fermi  raced 0
+1084	same	mossi 30 regs 27 mem 1 nodi 162 fermi  raced 0
+1085	same	mossi 27 regs 19 mem 0 nodi 115 fermi  raced 0
+1086	same	mossi 36 regs 31 mem 0 nodi 216 fermi  raced 0
+1087	same	mossi 36 regs 33 mem 0 nodi 196 fermi  raced 0
+1088	same	mossi 27 regs 50 mem 0 nodi 290 fermi  raced 0
+1089	same	mossi 11 regs 13 mem 0 nodi 44 fermi  raced 0
+1090	same	mossi 28 regs 18 mem 2 nodi 92 fermi  raced 0
+1091	same	mossi 34 regs 36 mem 0 nodi 171 fermi  raced 0
+1092	same	mossi 52 regs 52 mem 1 nodi 374 fermi  raced 0
+1093	same	mossi 46 regs 40 mem 2 nodi 232 fermi  raced 0
+1094	same	mossi 28 regs 15 mem 1 nodi 113 fermi  raced 0
+1095	same	mossi 46 regs 35 mem 1 nodi 181 fermi  raced 0
+1096	same	mossi 41 regs 45 mem 2 nodi 232 fermi  raced 0
+1097	same	mossi 21 regs 25 mem 0 nodi 112 fermi  raced 0
+1098	same	mossi 45 regs 38 mem 0 nodi 219 fermi  raced 0
+1099	same	mossi 43 regs 48 mem 2 nodi 326 fermi  raced 0
+1100	same	mossi 73 regs 54 mem 4 nodi 370 fermi  raced 0
+1101	same	mossi 36 regs 34 mem 0 nodi 162 fermi  raced 0
+1102	same	mossi 14 regs 18 mem 0 nodi 82 fermi  raced 0
+1103	same	mossi 38 regs 20 mem 1 nodi 97 fermi  raced 0
+1104	same	mossi 22 regs 30 mem 0 nodi 154 fermi  raced 0
+1105	same	mossi 44 regs 33 mem 2 nodi 163 fermi  raced 0
+1106	same	mossi 47 regs 32 mem 1 nodi 166 fermi  raced 0
+1107	same	mossi 43 regs 39 mem 2 nodi 339 fermi  raced 0
+1108	same	mossi 38 regs 34 mem 1 nodi 237 fermi  raced 0
+1109	stop	g3_1109.u_lq4.m: a loop of logic without a register
+1110	same	mossi 18 regs 17 mem 0 nodi 77 fermi  raced 0
+1111	stop	g3_1111.u_lq2.m: a loop of logic without a register
+1112	same	mossi 35 regs 25 mem 1 nodi 133 fermi  raced 0
+1113	same	mossi 27 regs 23 mem 3 nodi 118 fermi  raced 0
+1114	same	mossi 44 regs 30 mem 2 nodi 163 fermi  raced 0
+1115	same	mossi 47 regs 32 mem 1 nodi 163 fermi  raced 0
+1116	same	mossi 12 regs 38 mem 2 nodi 241 fermi  raced 0
+1117	same	mossi 39 regs 22 mem 2 nodi 142 fermi  raced 0
+1118	same	mossi 50 regs 35 mem 2 nodi 221 fermi  raced 0
+1119	same	mossi 52 regs 28 mem 2 nodi 181 fermi  raced 0
+1120	same	mossi 61 regs 51 mem 1 nodi 260 fermi  raced 0
+1121	same	mossi 27 regs 23 mem 0 nodi 86 fermi  raced 0
+1122	same	mossi 58 regs 43 mem 3 nodi 235 fermi  raced 0
+1123	same	mossi 57 regs 48 mem 1 nodi 257 fermi  raced 0
+1124	same	mossi 31 regs 29 mem 1 nodi 121 fermi  raced 0
+1125	same	mossi 68 regs 51 mem 4 nodi 315 fermi  raced 0
+1126	same	mossi 43 regs 50 mem 2 nodi 313 fermi  raced 0
+1127	same	mossi 44 regs 35 mem 2 nodi 219 fermi  raced 1
+1128	same	mossi 39 regs 19 mem 2 nodi 117 fermi  raced 0
+1200	same	mossi 41 regs 27 mem 1 nodi 171 raced 0
+1201	same	mossi 43 regs 46 mem 0 nodi 231 raced 0
+1202	same	mossi 71 regs 44 mem 4 nodi 255 raced 0
+1203	due	seed 1203: o tick 0: nostro 0x3fc000 Verilator 0x0 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1204	same	mossi 60 regs 29 mem 2 nodi 167 raced 0
+1205	same	mossi 29 regs 47 mem 1 nodi 309 raced 0
+1206	same	mossi 12 regs 11 mem 1 nodi 48 raced 0
+1207	same	mossi 31 regs 26 mem 3 nodi 144 raced 0
+1208	same	mossi 26 regs 28 mem 0 nodi 131 raced 0
+1209	same	mossi 25 regs 22 mem 0 nodi 191 raced 0
+1210	same	mossi 41 regs 41 mem 1 nodi 308 raced 0
+1211	same	mossi 13 regs 13 mem 0 nodi 39 raced 0
+1212	same	mossi 14 regs 18 mem 0 nodi 76 raced 0
+1213	same	mossi 64 regs 48 mem 3 nodi 251 raced 0
+1214	stop	g3_1214.u_lq3.m: a loop of logic without a register
+1215	same	mossi 21 regs 25 mem 1 nodi 135 raced 0
+1216	same	mossi 16 regs 18 mem 0 nodi 113 raced 0
+1217	same	mossi 64 regs 53 mem 1 nodi 354 raced 0
+1218	same	mossi 32 regs 34 mem 0 nodi 207 raced 0
+1219	same	mossi 32 regs 28 mem 0 nodi 151 raced 0
+1220	same	mossi 56 regs 53 mem 0 nodi 268 raced 0
+1221	same	mossi 28 regs 31 mem 1 nodi 186 raced 0
+1222	same	mossi 32 regs 44 mem 2 nodi 258 raced 0
+1223	same	mossi 36 regs 36 mem 0 nodi 210 raced 0
+1224	same	mossi 15 regs 14 mem 0 nodi 68 raced 0
+1225	same	mossi 56 regs 50 mem 2 nodi 285 raced 0
+1226	same	mossi 30 regs 30 mem 0 nodi 136 raced 0
+1227	same	mossi 35 regs 24 mem 1 nodi 236 raced 0
+1228	same	mossi 20 regs 48 mem 1 nodi 257 raced 0
+1229	same	mossi 13 regs 15 mem 1 nodi 62 raced 0
+1230	same	mossi 47 regs 21 mem 1 nodi 123 raced 0
+1231	same	mossi 47 regs 41 mem 0 nodi 295 raced 0
+1232	same	mossi 60 regs 29 mem 2 nodi 172 raced 0
+1233	same	mossi 39 regs 23 mem 1 nodi 104 raced 0
+1234	same	mossi 54 regs 48 mem 1 nodi 232 raced 0
+1235	same	mossi 43 regs 39 mem 0 nodi 199 raced 0
+1236	same	mossi 35 regs 37 mem 0 nodi 271 raced 0
+1237	same	mossi 41 regs 32 mem 2 nodi 206 raced 0
+1238	same	mossi 46 regs 45 mem 0 nodi 307 raced 0
+1239	same	mossi 19 regs 20 mem 0 nodi 99 raced 0
+1240	same	mossi 45 regs 36 mem 2 nodi 227 raced 0
+1241	same	mossi 30 regs 15 mem 1 nodi 66 raced 0
+1242	same	mossi 23 regs 31 mem 1 nodi 185 raced 0
+1243	same	mossi 42 regs 24 mem 1 nodi 199 raced 0
+1244	same	mossi 28 regs 17 mem 1 nodi 71 raced 0
+1245	same	mossi 41 regs 39 mem 0 nodi 159 raced 0
+1246	same	mossi 44 regs 33 mem 2 nodi 181 raced 0
+1247	same	mossi 18 regs 5 mem 1 nodi 38 raced 0
+1248	same	mossi 45 regs 34 mem 2 nodi 159 raced 0
+1249	same	mossi 30 regs 40 mem 0 nodi 478 raced 0
+1250	same	mossi 29 regs 17 mem 0 nodi 243 raced 0
+1251	same	mossi 14 regs 18 mem 0 nodi 141 raced 0
+1252	same	mossi 24 regs 25 mem 1 nodi 154 raced 0
+1253	stop	memory written before the first clock edge
+1254	same	mossi 30 regs 22 mem 0 nodi 102 raced 0
+1255	same	mossi 35 regs 19 mem 1 nodi 125 raced 0
+1256	same	mossi 50 regs 44 mem 0 nodi 490 raced 0
+1257	same	mossi 38 regs 16 mem 2 nodi 87 raced 0
+1258	same	mossi 66 regs 22 mem 3 nodi 152 raced 0
+1259	same	mossi 46 regs 37 mem 0 nodi 330 raced 0
+1260	same	mossi 27 regs 27 mem 2 nodi 117 raced 0
+1261	same	mossi 29 regs 37 mem 1 nodi 200 raced 0
+1262	same	mossi 64 regs 44 mem 0 nodi 303 raced 0
+1263	same	mossi 62 regs 19 mem 2 nodi 120 raced 0
+1264	same	mossi 32 regs 29 mem 1 nodi 118 raced 0
+1265	same	mossi 46 regs 30 mem 0 nodi 120 raced 0
+1266	same	mossi 47 regs 39 mem 1 nodi 277 raced 0
+1267	same	mossi 49 regs 52 mem 2 nodi 439 raced 0
+1268	same	mossi 36 regs 26 mem 0 nodi 125 raced 0
+1269	same	mossi 12 regs 16 mem 2 nodi 86 raced 0
+1270	same	mossi 63 regs 38 mem 1 nodi 293 raced 0
+1271	same	mossi 50 regs 48 mem 1 nodi 293 raced 0
+1272	same	mossi 36 regs 39 mem 0 nodi 170 raced 0
+1273	same	mossi 33 regs 28 mem 0 nodi 196 raced 0
+1274	same	mossi 29 regs 24 mem 1 nodi 119 raced 0
+1275	same	mossi 35 regs 20 mem 2 nodi 92 raced 0
+1276	same	mossi 29 regs 42 mem 2 nodi 187 raced 0
+1277	same	mossi 53 regs 19 mem 3 nodi 86 raced 0
+1278	same	mossi 18 regs 12 mem 1 nodi 59 raced 0
+1279	same	mossi 40 regs 23 mem 2 nodi 142 raced 0
+1280	same	mossi 49 regs 43 mem 0 nodi 236 raced 0
+1281	same	mossi 19 regs 14 mem 0 nodi 155 raced 0
+1282	same	mossi 55 regs 59 mem 3 nodi 377 raced 0
+1283	same	mossi 15 regs 30 mem 0 nodi 137 raced 0
+1284	same	mossi 31 regs 36 mem 0 nodi 279 raced 0
+1285	same	mossi 47 regs 44 mem 1 nodi 506 raced 0
+1286	same	mossi 20 regs 14 mem 1 nodi 54 raced 0
+1287	same	mossi 43 regs 37 mem 1 nodi 171 raced 0
+1288	same	mossi 24 regs 19 mem 1 nodi 82 raced 0
+1289	same	mossi 12 regs 16 mem 0 nodi 50 raced 0
+1290	same	mossi 43 regs 26 mem 0 nodi 153 raced 0
+1291	stop	g3_1291.u_lq2.m: a loop of logic without a register
+1292	same	mossi 29 regs 23 mem 0 nodi 142 raced 0
+1293	same	mossi 41 regs 23 mem 0 nodi 155 raced 0
+1294	same	mossi 27 regs 41 mem 1 nodi 261 raced 0
+1295	same	mossi 34 regs 28 mem 2 nodi 121 raced 0
+1296	same	mossi 38 regs 26 mem 3 nodi 201 raced 0
+1297	same	mossi 42 regs 39 mem 0 nodi 341 raced 0
+1298	same	mossi 58 regs 32 mem 4 nodi 224 raced 0
+1299	same	mossi 16 regs 16 mem 0 nodi 72 raced 0
+1300	same	mossi 57 regs 54 mem 2 nodi 326 raced 0
+1301	same	mossi 20 regs 21 mem 0 nodi 110 raced 0
+1302	same	mossi 56 regs 27 mem 2 nodi 146 raced 0
+1303	same	mossi 30 regs 12 mem 1 nodi 76 raced 0
+1304	same	mossi 22 regs 31 mem 0 nodi 265 raced 0
+1305	same	mossi 39 regs 27 mem 3 nodi 111 raced 0
+1306	same	mossi 29 regs 24 mem 0 nodi 153 raced 0
+1307	same	mossi 30 regs 18 mem 0 nodi 86 raced 0
+1308	same	mossi 32 regs 23 mem 0 nodi 87 raced 0
+1309	same	mossi 30 regs 21 mem 1 nodi 151 raced 0
+1310	same	mossi 37 regs 14 mem 1 nodi 109 raced 0
+1311	same	mossi 47 regs 36 mem 2 nodi 272 raced 0
+1312	same	mossi 32 regs 45 mem 2 nodi 244 raced 0
+1313	same	mossi 27 regs 17 mem 0 nodi 137 raced 0
+1314	same	mossi 45 regs 34 mem 0 nodi 194 raced 0
+1315	same	mossi 38 regs 30 mem 2 nodi 150 raced 0
+1316	same	mossi 34 regs 12 mem 2 nodi 78 raced 0
+1317	same	mossi 49 regs 44 mem 1 nodi 261 raced 0
+1318	same	mossi 57 regs 48 mem 2 nodi 284 raced 0
+1319	same	mossi 34 regs 15 mem 2 nodi 63 raced 0
+1320	same	mossi 61 regs 43 mem 2 nodi 267 raced 0
+1321	same	mossi 32 regs 37 mem 1 nodi 224 raced 0
+1322	same	mossi 50 regs 41 mem 3 nodi 326 raced 0
+1323	same	mossi 24 regs 18 mem 1 nodi 109 raced 0
+1324	same	mossi 37 regs 26 mem 1 nodi 286 raced 0
+1325	same	mossi 28 regs 34 mem 1 nodi 172 raced 0
+1326	same	mossi 42 regs 42 mem 0 nodi 186 raced 0
+1327	same	mossi 46 regs 34 mem 2 nodi 167 raced 0
+1328	same	mossi 44 regs 36 mem 1 nodi 181 raced 0
+1329	same	mossi 45 regs 22 mem 1 nodi 101 raced 0
+1330	same	mossi 30 regs 22 mem 1 nodi 89 raced 0
+1331	same	mossi 34 regs 29 mem 1 nodi 161 raced 0
+1332	same	mossi 42 regs 35 mem 2 nodi 198 raced 0
+1333	same	mossi 66 regs 43 mem 3 nodi 256 raced 0
+1334	same	mossi 47 regs 59 mem 1 nodi 391 raced 0
+1335	same	mossi 33 regs 31 mem 1 nodi 137 raced 0
+1336	same	mossi 32 regs 41 mem 1 nodi 219 raced 0
+1337	same	mossi 42 regs 48 mem 2 nodi 278 raced 0
+1338	same	mossi 28 regs 7 mem 3 nodi 129 raced 0
+1339	same	mossi 33 regs 32 mem 1 nodi 185 raced 0
+1340	same	mossi 42 regs 45 mem 0 nodi 292 raced 0
+1341	same	mossi 53 regs 25 mem 4 nodi 138 raced 0
+1342	same	mossi 41 regs 40 mem 0 nodi 214 raced 1
+1343	same	mossi 48 regs 33 mem 1 nodi 149 raced 0
+1344	same	mossi 42 regs 32 mem 1 nodi 186 raced 0
+1345	same	mossi 28 regs 24 mem 2 nodi 123 raced 0
+1346	same	mossi 35 regs 20 mem 2 nodi 198 raced 0
+1347	same	mossi 38 regs 23 mem 1 nodi 122 raced 0
+1348	same	mossi 37 regs 33 mem 1 nodi 316 raced 2
+1349	same	mossi 46 regs 25 mem 0 nodi 223 raced 0
+1350	same	mossi 22 regs 12 mem 1 nodi 72 raced 0
+1351	same	mossi 19 regs 13 mem 0 nodi 47 raced 0
+1352	same	mossi 30 regs 24 mem 0 nodi 142 raced 0
+1353	same	mossi 17 regs 17 mem 0 nodi 73 raced 0
+1354	same	mossi 30 regs 27 mem 2 nodi 144 raced 0
+1355	same	mossi 56 regs 35 mem 1 nodi 192 raced 0
+1356	same	mossi 22 regs 17 mem 0 nodi 84 raced 0
+1357	same	mossi 17 regs 25 mem 0 nodi 106 raced 0
+1358	same	mossi 40 regs 34 mem 2 nodi 181 raced 0
+1359	same	mossi 28 regs 17 mem 1 nodi 97 raced 0
+1360	same	mossi 28 regs 27 mem 0 nodi 205 raced 0
+1361	same	mossi 19 regs 33 mem 0 nodi 236 raced 1
+1362	same	mossi 39 regs 47 mem 1 nodi 255 raced 0
+1363	same	mossi 25 regs 10 mem 0 nodi 50 raced 0
+1364	same	mossi 39 regs 21 mem 2 nodi 115 raced 0
+1365	same	mossi 56 regs 37 mem 3 nodi 211 raced 0
+1366	same	mossi 45 regs 46 mem 4 nodi 336 raced 0
+1367	same	mossi 20 regs 22 mem 0 nodi 110 raced 0
+1368	same	mossi 45 regs 51 mem 1 nodi 323 raced 0
+1369	same	mossi 24 regs 17 mem 1 nodi 110 raced 0
+1370	same	mossi 40 regs 25 mem 0 nodi 119 raced 0
+1371	same	mossi 28 regs 31 mem 1 nodi 200 raced 0
+1372	same	mossi 36 regs 26 mem 0 nodi 165 raced 0
+1373	same	mossi 39 regs 46 mem 1 nodi 346 raced 0
+1374	same	mossi 19 regs 23 mem 0 nodi 109 raced 0
+1375	same	mossi 50 regs 40 mem 1 nodi 677 raced 0
+1376	same	mossi 17 regs 14 mem 0 nodi 84 raced 0
+1377	same	mossi 49 regs 42 mem 2 nodi 298 raced 0
+1378	same	mossi 40 regs 32 mem 0 nodi 151 raced 0
+1379	same	mossi 37 regs 35 mem 1 nodi 199 raced 0
+1380	same	mossi 24 regs 20 mem 1 nodi 167 raced 0
+1381	same	mossi 41 regs 29 mem 1 nodi 271 raced 0
+1382	same	mossi 51 regs 22 mem 3 nodi 113 raced 0
+1383	same	mossi 52 regs 27 mem 3 nodi 231 raced 0
+1384	same	mossi 24 regs 11 mem 0 nodi 89 raced 0
+1385	same	mossi 33 regs 12 mem 2 nodi 57 raced 0
+1386	same	mossi 18 regs 12 mem 2 nodi 56 raced 0
+1387	same	mossi 47 regs 50 mem 1 nodi 273 raced 0
+1388	stop	g3_1388.u_lq6.m: a loop of logic without a register
+1389	same	mossi 41 regs 30 mem 2 nodi 185 raced 0
+1390	same	mossi 44 regs 47 mem 1 nodi 317 raced 0
+1391	same	mossi 41 regs 19 mem 2 nodi 147 raced 0
+1392	same	mossi 38 regs 28 mem 1 nodi 131 raced 0
+1393	same	mossi 43 regs 32 mem 1 nodi 156 raced 0
+1394	same	mossi 30 regs 43 mem 2 nodi 348 raced 0
+1395	same	mossi 66 regs 42 mem 2 nodi 287 raced 0
+1396	same	mossi 36 regs 37 mem 3 nodi 222 raced 0
+1397	same	mossi 42 regs 37 mem 1 nodi 161 raced 0
+1398	same	mossi 27 regs 41 mem 1 nodi 407 raced 0
+1399	same	mossi 13 regs 12 mem 0 nodi 37 raced 0
+1400	same	mossi 25 regs 24 mem 0 nodi 213 raced 0
+1401	same	mossi 70 regs 64 mem 2 nodi 392 raced 0
+1402	same	mossi 43 regs 41 mem 2 nodi 194 raced 0
+1403	same	mossi 40 regs 15 mem 1 nodi 81 raced 0
+1404	same	mossi 43 regs 25 mem 1 nodi 300 raced 0
+1405	same	mossi 30 regs 32 mem 1 nodi 223 raced 0
+1406	same	mossi 34 regs 32 mem 0 nodi 159 raced 0
+1407	same	mossi 14 regs 15 mem 0 nodi 96 raced 0
+1408	same	mossi 33 regs 17 mem 0 nodi 75 raced 0
+1409	same	mossi 50 regs 49 mem 0 nodi 363 raced 0
+1410	same	mossi 55 regs 25 mem 2 nodi 267 raced 0
+1411	same	mossi 55 regs 38 mem 1 nodi 293 raced 0
+1412	same	mossi 12 regs 14 mem 0 nodi 60 raced 0
+1413	same	mossi 33 regs 11 mem 2 nodi 156 raced 0
+1414	same	mossi 37 regs 27 mem 2 nodi 142 raced 0
+1415	same	mossi 48 regs 35 mem 0 nodi 204 raced 0
+1416	same	mossi 78 regs 41 mem 2 nodi 234 raced 0
+1417	same	mossi 51 regs 35 mem 1 nodi 320 raced 0
+1418	same	mossi 56 regs 39 mem 1 nodi 323 raced 0
+1419	same	mossi 41 regs 44 mem 0 nodi 283 raced 0
+1420	same	mossi 50 regs 44 mem 2 nodi 325 raced 0
+1421	same	mossi 36 regs 30 mem 2 nodi 145 raced 0
+1422	same	mossi 29 regs 16 mem 0 nodi 79 raced 0
+1423	same	mossi 30 regs 27 mem 0 nodi 133 raced 0
+1424	same	mossi 53 regs 38 mem 0 nodi 177 raced 0
+1425	same	mossi 31 regs 23 mem 1 nodi 288 raced 0
+1426	same	mossi 34 regs 32 mem 0 nodi 251 raced 0
+1427	same	mossi 58 regs 37 mem 3 nodi 203 raced 0
+1428	same	mossi 53 regs 38 mem 1 nodi 337 raced 0
+1429	same	mossi 34 regs 22 mem 0 nodi 106 raced 0
+1430	same	mossi 30 regs 21 mem 0 nodi 214 raced 0
+1431	same	mossi 57 regs 38 mem 1 nodi 267 raced 0
+1432	same	mossi 13 regs 35 mem 1 nodi 222 raced 0
+1433	same	mossi 25 regs 25 mem 1 nodi 207 raced 0
+1434	same	mossi 48 regs 32 mem 1 nodi 197 raced 0
+1435	same	mossi 41 regs 19 mem 2 nodi 147 raced 0
+1436	same	mossi 35 regs 28 mem 0 nodi 157 raced 0
+1437	same	mossi 51 regs 40 mem 4 nodi 365 raced 0
+1438	same	mossi 49 regs 24 mem 1 nodi 271 raced 0
+1439	same	mossi 63 regs 45 mem 1 nodi 333 raced 0
+1440	same	mossi 30 regs 17 mem 2 nodi 89 raced 0
+1441	same	mossi 12 regs 13 mem 1 nodi 62 raced 0
+1442	same	mossi 43 regs 29 mem 0 nodi 133 raced 0
+1443	same	mossi 51 regs 26 mem 2 nodi 290 raced 0
+1444	same	mossi 25 regs 19 mem 1 nodi 105 raced 0
+1445	same	mossi 45 regs 33 mem 0 nodi 154 raced 0
+1446	same	mossi 29 regs 30 mem 2 nodi 162 raced 0
+1447	same	mossi 50 regs 30 mem 3 nodi 266 raced 0
+1448	same	mossi 26 regs 22 mem 1 nodi 277 raced 0
+1449	same	mossi 46 regs 52 mem 3 nodi 350 raced 0
+1450	same	mossi 46 regs 36 mem 2 nodi 177 raced 0
+1451	same	mossi 54 regs 58 mem 2 nodi 274 raced 0
+1452	same	mossi 35 regs 36 mem 1 nodi 219 raced 0
+1453	same	mossi 34 regs 41 mem 2 nodi 247 raced 0
+1454	same	mossi 17 regs 18 mem 1 nodi 83 raced 0
+1455	same	mossi 51 regs 50 mem 2 nodi 321 raced 0
+1456	same	mossi 38 regs 30 mem 1 nodi 138 raced 0
+1457	same	mossi 35 regs 27 mem 0 nodi 221 raced 0
+1458	same	mossi 31 regs 29 mem 1 nodi 124 raced 0
+1459	same	mossi 56 regs 34 mem 2 nodi 226 raced 0
+1460	same	mossi 63 regs 32 mem 3 nodi 347 raced 0
+1461	same	mossi 50 regs 54 mem 2 nodi 246 raced 0
+1462	same	mossi 40 regs 27 mem 0 nodi 170 raced 0
+1463	same	mossi 32 regs 18 mem 1 nodi 96 raced 0
+1464	same	mossi 51 regs 49 mem 2 nodi 306 raced 0
+1465	same	mossi 38 regs 38 mem 1 nodi 216 raced 0
+1466	same	mossi 33 regs 20 mem 0 nodi 86 raced 0
+1467	same	mossi 50 regs 48 mem 1 nodi 257 raced 0
+1468	same	mossi 33 regs 48 mem 0 nodi 219 raced 0
+1469	same	mossi 20 regs 22 mem 0 nodi 108 raced 1
+1470	same	mossi 34 regs 27 mem 0 nodi 230 raced 0
+1471	same	mossi 32 regs 33 mem 0 nodi 163 raced 0
+1472	same	mossi 75 regs 45 mem 1 nodi 332 raced 0
+1473	same	mossi 47 regs 35 mem 1 nodi 219 raced 0
+1474	same	mossi 28 regs 30 mem 2 nodi 161 raced 0
+1475	same	mossi 21 regs 9 mem 0 nodi 38 raced 0
+1476	same	mossi 43 regs 33 mem 1 nodi 429 raced 0
+1477	same	mossi 29 regs 27 mem 1 nodi 157 raced 0
+1478	same	mossi 32 regs 34 mem 0 nodi 210 raced 0
+1479	same	mossi 15 regs 23 mem 1 nodi 134 raced 0
+1480	same	mossi 38 regs 28 mem 1 nodi 133 raced 0
+1481	same	mossi 56 regs 47 mem 1 nodi 301 raced 2
+1482	same	mossi 44 regs 43 mem 1 nodi 270 raced 0
+1483	same	mossi 48 regs 45 mem 1 nodi 237 raced 0
+1484	same	mossi 61 regs 24 mem 3 nodi 122 raced 0
+1485	same	mossi 42 regs 47 mem 1 nodi 346 raced 0
+1486	same	mossi 60 regs 32 mem 1 nodi 209 raced 0
+1487	same	mossi 40 regs 47 mem 1 nodi 364 raced 0
+1488	same	mossi 39 regs 29 mem 2 nodi 203 raced 0
+1489	same	mossi 52 regs 25 mem 1 nodi 153 raced 0
+1490	same	mossi 32 regs 47 mem 1 nodi 331 raced 0
+1491	same	mossi 30 regs 40 mem 0 nodi 271 raced 0
+1492	same	mossi 46 regs 24 mem 1 nodi 149 raced 0
+1493	same	mossi 40 regs 29 mem 1 nodi 166 raced 0
+1494	same	mossi 31 regs 36 mem 0 nodi 180 raced 0
+1495	same	mossi 36 regs 29 mem 1 nodi 224 raced 0
+1496	same	mossi 35 regs 32 mem 0 nodi 275 raced 0
+1497	same	mossi 33 regs 31 mem 0 nodi 268 raced 0
+1498	same	mossi 27 regs 25 mem 1 nodi 135 raced 0
+1499	same	mossi 38 regs 29 mem 3 nodi 148 raced 0
+1500	same	mossi 52 regs 32 mem 2 nodi 146 raced 0
+1501	same	mossi 45 regs 33 mem 0 nodi 294 raced 0
+1502	same	mossi 44 regs 31 mem 1 nodi 253 raced 0
+1503	same	mossi 32 regs 23 mem 0 nodi 200 raced 0
+1504	same	mossi 35 regs 38 mem 0 nodi 216 raced 0
+1505	same	mossi 29 regs 16 mem 0 nodi 125 raced 0
+1506	same	mossi 63 regs 38 mem 1 nodi 300 raced 0
+1507	same	mossi 28 regs 26 mem 3 nodi 122 raced 0
+1508	same	mossi 36 regs 31 mem 2 nodi 252 raced 0
+1509	same	mossi 31 regs 33 mem 1 nodi 225 raced 0
+1510	same	mossi 54 regs 24 mem 2 nodi 162 raced 0
+1511	same	mossi 46 regs 34 mem 0 nodi 173 raced 0
+1512	due	seed 1512: o tick 7: nostro 0x42000160000 Verilator 0x942000160000 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1513	same	mossi 39 regs 38 mem 2 nodi 293 raced 0
+1514	same	mossi 15 regs 17 mem 0 nodi 64 raced 0
+1515	same	mossi 31 regs 39 mem 0 nodi 413 raced 1
+1516	same	mossi 28 regs 6 mem 1 nodi 124 raced 0
+1517	same	mossi 35 regs 52 mem 1 nodi 270 raced 0
+1518	same	mossi 27 regs 19 mem 1 nodi 154 raced 0
+1519	same	mossi 14 regs 39 mem 0 nodi 278 raced 0
+1520	same	mossi 48 regs 44 mem 1 nodi 276 raced 0
+1521	same	mossi 35 regs 24 mem 1 nodi 129 raced 0
+1522	same	mossi 13 regs 24 mem 0 nodi 90 raced 0
+1523	same	mossi 63 regs 35 mem 3 nodi 207 raced 0
+1524	same	mossi 30 regs 17 mem 2 nodi 91 raced 0
+1525	same	mossi 53 regs 41 mem 3 nodi 378 raced 0
+1526	same	mossi 37 regs 21 mem 1 nodi 114 raced 0
+1527	same	mossi 32 regs 34 mem 0 nodi 169 raced 0
+1528	same	mossi 49 regs 39 mem 1 nodi 208 raced 0
+1529	same	mossi 43 regs 34 mem 2 nodi 174 raced 0
+1530	same	mossi 5 regs 26 mem 1 nodi 114 raced 0
+1531	stop	g3_1531.u_lq5.m: a loop of logic without a register
+1532	same	mossi 47 regs 42 mem 0 nodi 264 raced 0
+1533	same	mossi 28 regs 10 mem 1 nodi 40 raced 0
+1534	same	mossi 70 regs 50 mem 1 nodi 351 raced 0
+1535	same	mossi 38 regs 34 mem 1 nodi 263 raced 0
+1536	same	mossi 14 regs 8 mem 0 nodi 58 raced 0
+1537	same	mossi 27 regs 22 mem 1 nodi 99 raced 0
+1538	same	mossi 21 regs 20 mem 1 nodi 89 raced 0
+1539	same	mossi 32 regs 31 mem 0 nodi 169 raced 0
+1540	stop	g3_1540.u_lq6.m: a loop of logic without a register
+1541	same	mossi 34 regs 33 mem 2 nodi 206 raced 0
+1542	same	mossi 39 regs 34 mem 2 nodi 154 raced 0
+1543	same	mossi 27 regs 32 mem 0 nodi 137 raced 0
+1544	same	mossi 23 regs 20 mem 0 nodi 117 raced 0
+1545	stop	g3_1545.u_lq1.m: a loop of logic without a register
+1546	same	mossi 48 regs 35 mem 3 nodi 237 raced 0
+1547	same	mossi 45 regs 30 mem 1 nodi 204 raced 4
+1548	same	mossi 57 regs 59 mem 1 nodi 370 raced 0
+1549	same	mossi 30 regs 8 mem 2 nodi 58 raced 0
+1550	same	mossi 38 regs 38 mem 1 nodi 265 raced 0
+1551	same	mossi 43 regs 27 mem 2 nodi 222 raced 0
+1552	same	mossi 41 regs 16 mem 2 nodi 110 raced 0
+1553	same	mossi 29 regs 38 mem 2 nodi 260 raced 0
+1554	same	mossi 36 regs 26 mem 1 nodi 116 raced 0
+1555	same	mossi 51 regs 30 mem 3 nodi 225 raced 0
+1556	same	mossi 30 regs 17 mem 1 nodi 186 raced 0
+1557	same	mossi 45 regs 24 mem 2 nodi 136 raced 0
+1558	due	seed 1558: o tick 0: nostro 0x7000 Verilator 0x0 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1559	same	mossi 62 regs 42 mem 3 nodi 295 raced 0
+1560	same	mossi 51 regs 32 mem 1 nodi 353 raced 0
+1561	same	mossi 22 regs 23 mem 1 nodi 125 raced 0
+1562	same	mossi 25 regs 35 mem 1 nodi 296 raced 0
+1563	same	mossi 31 regs 12 mem 1 nodi 131 raced 0
+1564	same	mossi 35 regs 21 mem 1 nodi 138 raced 0
+1565	same	mossi 32 regs 58 mem 1 nodi 368 raced 0
+1566	same	mossi 27 regs 18 mem 1 nodi 134 raced 0
+1567	same	mossi 45 regs 33 mem 2 nodi 162 raced 0
+1568	same	mossi 40 regs 31 mem 1 nodi 154 raced 0
+1569	same	mossi 28 regs 26 mem 0 nodi 146 raced 0
+1570	same	mossi 34 regs 22 mem 1 nodi 186 raced 0
+1571	same	mossi 51 regs 44 mem 2 nodi 278 raced 0
+1572	same	mossi 28 regs 15 mem 1 nodi 69 raced 0
+1573	same	mossi 40 regs 38 mem 3 nodi 246 raced 0
+1574	same	mossi 31 regs 23 mem 2 nodi 152 raced 0
+1575	same	mossi 79 regs 48 mem 4 nodi 298 raced 0
+1576	same	mossi 28 regs 22 mem 1 nodi 157 raced 0
+1577	same	mossi 27 regs 10 mem 1 nodi 61 raced 0
+1578	same	mossi 65 regs 48 mem 0 nodi 271 raced 0
+1579	same	mossi 51 regs 39 mem 1 nodi 267 raced 0
+1580	same	mossi 11 regs 9 mem 0 nodi 38 raced 0
+1581	same	mossi 27 regs 17 mem 0 nodi 94 raced 0
+1582	same	mossi 42 regs 25 mem 3 nodi 160 raced 0
+1583	same	mossi 40 regs 33 mem 1 nodi 164 raced 0
+1584	same	mossi 16 regs 9 mem 0 nodi 65 raced 0
+1585	same	mossi 30 regs 24 mem 1 nodi 97 raced 0
+1586	same	mossi 25 regs 19 mem 2 nodi 115 raced 0
+1587	same	mossi 54 regs 46 mem 1 nodi 226 raced 0
+1588	stop	g3_1588.u_lq9.m: a loop of logic without a register
+1589	same	mossi 18 regs 24 mem 0 nodi 121 raced 0
+1590	stop	g3_1590.u_lq1.m: a loop of logic without a register
+1591	same	mossi 30 regs 24 mem 2 nodi 106 raced 0
+1592	same	mossi 38 regs 29 mem 0 nodi 185 raced 0
+1593	same	mossi 36 regs 40 mem 0 nodi 315 raced 0
+1594	same	mossi 39 regs 39 mem 1 nodi 206 raced 0
+1595	same	mossi 30 regs 33 mem 0 nodi 293 raced 0
+1596	same	mossi 52 regs 29 mem 2 nodi 221 raced 0
+1597	same	mossi 64 regs 41 mem 3 nodi 212 raced 0
+1598	same	mossi 41 regs 37 mem 0 nodi 207 raced 0
+1599	same	mossi 62 regs 26 mem 2 nodi 155 raced 0
+1600	same	mossi 58 regs 38 mem 3 nodi 271 raced 0
+1601	same	mossi 29 regs 45 mem 1 nodi 595 raced 0
+1602	same	mossi 40 regs 65 mem 2 nodi 635 raced 0
+1603	same	mossi 40 regs 33 mem 2 nodi 254 raced 0
+1604	same	mossi 48 regs 50 mem 1 nodi 328 raced 0
+1605	same	mossi 60 regs 35 mem 1 nodi 202 raced 0
+1606	same	mossi 29 regs 15 mem 3 nodi 97 raced 0
+1607	same	mossi 33 regs 39 mem 1 nodi 376 raced 0
+1608	same	mossi 12 regs 12 mem 0 nodi 53 raced 0
+1609	same	mossi 51 regs 30 mem 3 nodi 156 raced 0
+1610	same	mossi 50 regs 38 mem 3 nodi 286 raced 0
+1611	same	mossi 24 regs 19 mem 0 nodi 118 raced 0
+1612	same	mossi 35 regs 16 mem 1 nodi 178 raced 0
+1613	same	mossi 35 regs 34 mem 0 nodi 160 raced 0
+1614	same	mossi 56 regs 31 mem 2 nodi 232 raced 0
+1615	same	mossi 17 regs 23 mem 1 nodi 287 raced 0
+1616	same	mossi 26 regs 19 mem 1 nodi 104 raced 0
+1617	same	mossi 40 regs 40 mem 0 nodi 254 raced 0
+1618	same	mossi 30 regs 39 mem 0 nodi 269 raced 0
+1619	same	mossi 39 regs 17 mem 1 nodi 100 raced 0
+1620	same	mossi 30 regs 32 mem 2 nodi 202 raced 0
+1621	same	mossi 42 regs 26 mem 1 nodi 150 raced 0
+1622	same	mossi 21 regs 14 mem 0 nodi 67 raced 0
+1623	same	mossi 30 regs 20 mem 1 nodi 118 raced 0
+1624	same	mossi 39 regs 28 mem 1 nodi 138 raced 0
+1625	same	mossi 29 regs 15 mem 0 nodi 73 raced 0
+1626	same	mossi 48 regs 40 mem 2 nodi 241 raced 0
+1627	same	mossi 34 regs 37 mem 0 nodi 163 raced 0
+1628	same	mossi 48 regs 44 mem 3 nodi 297 raced 0
+1629	same	mossi 9 regs 21 mem 1 nodi 133 raced 0
+1630	same	mossi 56 regs 37 mem 3 nodi 314 raced 0
+1631	stop	g3_1631.u_lq1.m: a loop of logic without a register
+1632	same	mossi 72 regs 61 mem 4 nodi 282 raced 0
+1633	same	mossi 31 regs 24 mem 0 nodi 114 raced 0

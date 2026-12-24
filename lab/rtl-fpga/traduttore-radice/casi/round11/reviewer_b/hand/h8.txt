@@ -1,0 +1,14 @@
+//== i_a
+module i_a(input clk, input en, input clr, input a, output reg q); always @(posedge clk iff en) q <= a; always @(posedge clk) if (clr) q <= ~q; endmodule
+//== i_b
+module i_b(input clk, input en, input clr, input a, output reg q); wire e = clk ^ en; always @(posedge clk iff e) q <= a; always @(posedge clk) if (clr) q <= ~q; endmodule
+//== i_c
+module i_c(input clk, input en, input clr, input a, input b, output reg q); reg s1, s5; always @(posedge clk iff en) q <= s5 ^ a; always @(posedge clk) if (s1 & s5) q <= ~q; always @* if (clk) s1 = a; always @(b) s5 = s1; endmodule
+//== i_d
+module i_d(input clk, input en, input clr, input a, input b, output reg q); reg s1; always @(posedge clk iff en) q <= b ^ a; always @(posedge clk) if (s1) q <= ~q; always @* if (clk) s1 = a; endmodule
+//== i_e
+module i_e(input clk, input en, input a, input b, output reg q); reg s5; always @(posedge clk iff en) q <= s5 ^ a; always @(posedge clk) if (a & s5) q <= ~q; always @(b) s5 = a; endmodule
+//== i_f
+module i_f(input clk, input en, input a, input b, output reg q); reg s5; always @(posedge clk iff en) q <= s5 ^ a; always @(posedge clk) if (a & s5) q <= ~q; always @(posedge b) s5 = a; endmodule
+//== i_g
+module i_g(input clk, input en, input a, input b, output reg q); reg s5; always @(posedge clk) if (en) q <= s5 ^ a; always @(posedge clk) if (a & s5) q <= ~q; always @(b) s5 = a; endmodule

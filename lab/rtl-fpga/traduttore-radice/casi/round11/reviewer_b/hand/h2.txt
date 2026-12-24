@@ -1,0 +1,95 @@
+//== b_x
+module b_x(input clk, input [2:0] s, input [7:0] a, input [7:0] b, output reg [7:0] y, output reg [7:0] q, output z, output [3:0] t);
+ always @* case (s) 0: y = a; 1: y = b; 2: y = a + b; 3: y = 8'bxxxx_1010; default: y = 8'hxx; endcase
+ always @(posedge clk) if (s == 7) q <= 'x; else q <= y ^ a; assign z = s[0] ? 1'bx : a[0]; assign t = s[1] ? {2'bx1, a[1:0]} : 4'bz;
+endmodule
+//== b_xcase
+module b_xcase(input clk, input [3:0] s, output reg [3:0] y, output reg [3:0] c, output e);
+ always @* begin y = 0; casex (s) 4'b1x0x: y = 1; 4'bxx11: y = 2; 4'b0???: y = 3; default: y = 4; endcase end
+ always @(posedge clk) case (s) 4'b1x00: c <= 1; 4'b0z11: c <= 2; default: c <= s; endcase assign e = s === 4'b1x0x;
+endmodule
+//== b_event
+module b_event(input clk, input [3:0] d, output reg [3:0] q, output reg [3:0] p); event ev; always @(posedge clk) begin q <= d; if (d[0]) -> ev; end always @(ev) p <= q + 1; endmodule
+//== b_delays
+`timescale 1ns/1ps
+module b_delays(input clk, input rst_n, input [3:0] d, output reg [3:0] q, output [3:0] w); always @(posedge clk or negedge rst_n) if (!rst_n) q <= #1 0; else q <= #1 d; assign #2 w = q ^ d; endmodule
+//== b_strparam
+module b_u #(parameter MODE = "SLOW", parameter real F = 50.0e6, parameter integer B = 115200)(input clk, input rst, output reg tick); localparam integer D = $rtoi(F / B / 40.0); reg [15:0] c; generate if (MODE == "FAST") begin always @(posedge clk) if (rst) begin c <= 0; tick <= 0; end else if (c == D - 1) begin c <= 0; tick <= 1; end else begin c <= c + 1; tick <= 0; end end else always @(posedge clk) tick <= ~rst; endgenerate endmodule
+module b_strparam(input clk, input rst, output a, output b); b_u #(.MODE("FAST")) u(clk, rst, a); b_u v(clk, rst, b); endmodule
+//== b_twoedge2
+module b_twoedge2(input clk, input a, input b, input [3:0] d, output reg [3:0] q); always @(posedge a or posedge b) if (a) q <= d; else q <= ~d; endmodule
+//== b_setrst
+module b_setrst(input clk, input rst_n, input set_n, input d, input [3:0] v, output reg q, output reg [3:0] l); always @(posedge clk or negedge rst_n or negedge set_n) if (!rst_n) q <= 0; else if (!set_n) q <= 1; else q <= d; always @(posedge clk or posedge v[0]) if (v[0]) l <= v; else l <= l + 1; endmodule
+//== b_ff_arr
+module b_ff_arr(input clk, input rst_n, input [1:0] wa, ra, input [7:0] d, input we, output [7:0] q, output [31:0] all);
+ logic [3:0][7:0] r; always_ff @(posedge clk or negedge rst_n) if (!rst_n) r <= '{default: 8'h11}; else if (we) r[wa] <= d; else r[wa][ra +: 4] <= d[3:0]; assign q = r[ra]; assign all = r; endmodule
+//== b_nbamix
+module b_nbamix(input clk, input [7:0] d, input [2:0] i, input [2:0] j, output reg [7:0] q, output reg [7:0] r, output reg [7:0] t);
+ always @(posedge clk) begin q <= d; q[i] <= ~d[i]; q[j +: 2] <= 2'b10; {r[7:4], t[3:0]} <= {r[3:0], d[7:4]}; {t[4 + i[1:0]], r[j[1:0]]} <= d[1:0]; end endmodule
+//== b_memrst
+module b_memrst(input clk, input rst_n, input we, input [3:0] wa, input [3:0] ra, input [7:0] d, output reg [7:0] q); reg [7:0] m [0:15]; integer i; always @(posedge clk or negedge rst_n) if (!rst_n) begin for (i = 0; i < 16; i = i + 1) m[i] <= i * 3; q <= 0; end else begin if (we) m[wa] <= d; q <= m[ra]; end endmodule
+//== b_rom
+module b_rom(input clk, input [3:0] a, output reg [15:0] q, output [15:0] w); reg [15:0] rom [0:15]; integer i; initial begin for (i = 0; i < 16; i = i + 1) rom[i] = i * i * 257 + 3; rom[7] = 16'hdead; end always @(posedge clk) q <= rom[a]; assign w = rom[~a]; endmodule
+//== b_foreach
+module b_foreach(input clk, input [7:0] d [0:3], output logic [9:0] sum, output logic [7:0] mx, output logic [1:0] ix);
+ always_comb begin sum = 0; mx = 0; ix = 0; foreach (d[k]) begin sum += d[k]; if (d[k] > mx) begin mx = d[k]; ix = k[1:0]; end end end endmodule
+//== b_ops
+module b_ops(input [7:0] a, input [7:0] b, output [15:0] o); assign o = {a -> b, a <-> b, a !=? 8'b1x1x_x0x0, &a, ~|b, ~^a, ^~b, !a, a && b, a || !b, a == b, a >= b, 1'(a + b), 2'(a), |(a & ~b)}; endmodule
+//== b_incr
+module b_incr(input clk, input [3:0] d, output reg [7:0] q, output reg [7:0] n); integer k; always @(posedge clk) begin k = d; q <= k++ + ++k; n = k--; n += d; n <<= 1; n ^= 8'h55; n -= k; end endmodule
+//== b_fnout
+module b_fnout(input clk, input [7:0] a, input [7:0] b, output reg [7:0] s, output reg c, output reg [7:0] m); function automatic logic add(input [7:0] x, y, output [7:0] z); logic t; {t, z} = x + y; return t; endfunction task automatic mm(input [7:0] x, y, inout [7:0] z); if (x > z) z = x; if (y > z) z = y; endtask
+ reg [7:0] tmp; always @(posedge clk) begin c <= add(a, b, tmp); s <= tmp; tmp = 8'd100; mm(a, b, tmp); m <= tmp; end endmodule
+//== b_bigcase
+module b_bigcase(input clk, input [31:0] insn, input [31:0] a, b, output reg [31:0] y, output reg ill); always @* begin ill = 0; y = 0; casez (insn) 32'b0000000??????????000?????0110011: y = a + b; 32'b0100000??????????000?????0110011: y = a - b; 32'b0000000??????????001?????0110011: y = a << b[4:0]; 32'b0000000??????????010?????0110011: y = $signed(a) < $signed(b); 32'b0000000??????????101?????0110011: y = a >> b[4:0]; 32'b0100000??????????101?????0110011: y = $signed(a) >>> b[4:0]; 32'b?????????????????000?????0010011: y = a + {{20{insn[31]}}, insn[31:20]}; 32'b?????????????????????????0110111: y = {insn[31:12], 12'd0}; default: ill = 1; endcase end endmodule
+//== b_fifo
+module b_fifo #(parameter W = 8, D = 5)(input clk, input rst_n, input push, input pop, input [W-1:0] din, output [W-1:0] dout, output full, output empty, output reg [$clog2(D+1)-1:0] cnt);
+ reg [W-1:0] mem [D-1:0]; reg [$clog2(D)-1:0] wp, rp; assign full = cnt == D; assign empty = cnt == 0; assign dout = mem[rp]; wire do_w = push & ~full, do_r = pop & ~empty;
+ always @(posedge clk or negedge rst_n) if (!rst_n) begin wp <= 0; rp <= 0; cnt <= 0; end else begin if (do_w) begin mem[wp] <= din; wp <= (wp == D-1) ? 0 : wp + 1; end if (do_r) rp <= rp == D-1 ? 0 : rp + 1'b1; cnt <= cnt + do_w - do_r; end endmodule
+//== b_afifo clk=2,rclk=6@1
+module b_afifo(input clk, input rclk, input rst_n, input push, input pop, input [7:0] din, output [7:0] dout, output full, output empty);
+ reg [7:0] mem [0:7]; reg [3:0] wb, wg, rb, rg, wg1, wg2, rg1, rg2; wire [3:0] wbn = wb + (push & ~full), rbn = rb + (pop & ~empty); assign dout = mem[rb[2:0]]; assign empty = rg == wg2; assign full = wg == {~rg2[3:2], rg2[1:0]};
+ always @(posedge clk) if (push & ~full) mem[wb[2:0]] <= din;
+ always @(posedge clk or negedge rst_n) if (!rst_n) {wb, wg, rg1, rg2} <= 0; else begin wb <= wbn; wg <= wbn ^ (wbn >> 1); rg1 <= rg; rg2 <= rg1; end
+ always @(posedge rclk or negedge rst_n) if (!rst_n) {rb, rg, wg1, wg2} <= 0; else begin rb <= rbn; rg <= rbn ^ (rbn >> 1); wg1 <= wg; wg2 <= wg1; end endmodule
+//== b_uart
+module b_uart(input clk, input rst, input start, input [7:0] data, output reg tx, output busy); parameter DIV = 5; reg [2:0] st; reg [7:0] sh; reg [3:0] dv; reg [2:0] bitn; assign busy = st != 0; always @(posedge clk) if (rst) begin st <= 0; tx <= 1; dv <= 0; bitn <= 0; end else case (st) 0: if (start) begin st <= 1; sh <= data; dv <= DIV - 1; tx <= 0; end 1: if (dv == 0) begin dv <= DIV - 1; tx <= sh[0]; sh <= {1'b0, sh[7:1]}; bitn <= bitn + 1; if (&bitn) st <= 2; end else dv <= dv - 1; 2: if (dv == 0) begin tx <= 1; dv <= DIV - 1; st <= 3; end else dv <= dv - 1; 3: if (dv == 0) st <= 0; else dv <= dv - 1; default: st <= 0; endcase endmodule
+//== b_spi
+module b_spi(input clk, input rst_n, input go, input [7:0] d, input miso, output sck, output mosi, output reg cs, output reg [7:0] rx); reg [7:0] sh; reg [3:0] n; reg sckq; assign sck = sckq; assign mosi = sh[7]; always @(posedge clk or negedge rst_n) if (!rst_n) begin cs <= 1; sckq <= 0; n <= 0; sh <= 0; end else if (cs) begin if (go) begin cs <= 0; sh <= d; n <= 8; end end else begin sckq <= ~sckq; if (sckq) begin sh <= {sh[6:0], 1'b0}; n <= n - 1; if (n == 1) cs <= 1; end end always @(posedge sck or negedge rst_n) if (!rst_n) rx <= 0; else rx <= {rx[6:0], miso}; endmodule
+//== b_clkmux clk=2,clk2=6@1
+module b_clkmux(input clk, input clk2, input rst_n, input sel, input [3:0] d, output reg [3:0] q); reg [1:0] s0, s1; always @(negedge clk or negedge rst_n) if (!rst_n) s0 <= 2'b11; else s0 <= {s0[0], ~sel & ~s1[1]}; always @(negedge clk2 or negedge rst_n) if (!rst_n) s1 <= 0; else s1 <= {s1[0], sel & ~s0[1]}; wire g = (clk & s0[1]) | (clk2 & s1[1]); always @(posedge g or negedge rst_n) if (!rst_n) q <= 0; else q <= q + d; endmodule
+//== b_rstsync clk=2,clk2=6@2
+module b_rstsync(input clk, input clk2, input rst_n, input [3:0] d, output reg [3:0] a, output reg [3:0] b); reg [1:0] r1, r2; always @(posedge clk or negedge rst_n) if (!rst_n) r1 <= 0; else r1 <= {r1[0], 1'b1}; always @(posedge clk2 or negedge rst_n) if (!rst_n) r2 <= 0; else r2 <= {r2[0], 1'b1}; always @(posedge clk or negedge r1[1]) if (!r1[1]) a <= 4'd9; else a <= a + d; always @(posedge clk2 or negedge r2[1]) if (!r2[1]) b <= 4'd6; else b <= b ^ a; endmodule
+//== b_pwm
+module b_pwm(input clk, input rst, input [3:0] duty, output o, output oc); reg [3:0] c; always @(posedge clk or posedge rst) if (rst) c <= 0; else c <= c + 1; assign o = c < duty; reg oq; always @(posedge clk) oq <= o; assign oc = oq & clk; endmodule
+//== b_genfor
+module b_genfor(input clk, input [7:0] a, b, input cin, output [8:0] s, output reg [7:0] p); wire [8:0] c; assign c[0] = cin; genvar i; for (i = 0; i < 8; i = i + 1) begin : fa wire t = a[i] ^ b[i]; assign s[i] = t ^ c[i]; assign c[i+1] = (a[i] & b[i]) | (t & c[i]); if (i % 2) always @(posedge clk) p[i] <= t; else always @(negedge clk) p[i] <= ~t; end assign s[8] = c[8]; endmodule
+//== b_wideshift
+module b_wideshift(input clk, input rst, input [15:0] d, input [6:0] n, output reg [127:0] q, output [127:0] l, output [127:0] r, output signed [127:0] ra, output [15:0] x); always @(posedge clk) if (rst) q <= 0; else q <= {q[111:0], d}; assign l = q << n; assign r = q >> n; assign ra = $signed(q) >>> n; assign x = q[n[6:4] * 16 +: 16]; endmodule
+//== b_initwire
+module b_initwire(input clk, output reg [3:0] a, output reg b, output [3:0] c); initial begin a = 7; b = 1; end assign c = a + b; always @(posedge clk) begin a <= a + 3; b <= ^a; end endmodule
+//== b_combmem
+module b_combmem(input clk, input [2:0] a, input [2:0] b, input [7:0] d, output reg [7:0] y, output [7:0] z); reg [7:0] t [0:7]; always @* begin for (int i = 0; i < 8; i++) t[i] = d + i; t[a] = 8'hff; y = t[b]; end assign z = t[3]; endmodule
+//== b_latchmem
+module b_latchmem(input clk, input we, input [1:0] a, input [7:0] d, input [1:0] ra, output [7:0] q); reg [7:0] m [0:3]; always_latch if (we & ~clk) m[a] = d; assign q = m[ra]; endmodule
+//== b_neg
+module b_neg(input signed [4:0] a, input signed [6:0] b, output signed [11:0] x, output [11:0] y, output signed [11:0] z, output [7:0] w); assign x = -a * b; assign y = {a, b} - a; assign z = (a > b) ? a : b; assign w = $unsigned(a) + b; endmodule
+//== b_dispfin
+module b_dispfin(input clk, input [3:0] d, output reg [3:0] q); integer f; always @(posedge clk) begin q <= d; $display("%d", d); $write("x"); if (d == 3) $strobe("%h", q); end final $display("end"); endmodule
+//== b_mulseq
+module b_mulseq(input clk, input rst_n, input start, input [15:0] a, b, output reg [31:0] p, output reg done); reg [4:0] n; reg [31:0] m; reg [15:0] r; always @(posedge clk or negedge rst_n) if (~rst_n) begin n <= 0; p <= 0; done <= 0; end else begin done <= 0; if (start) begin n <= 16; m <= a; r <= b; p <= 0; end else if (|n) begin if (r[0]) p <= p + m; m <= m << 1; r <= r >> 1; n <= n - 5'd1; done <= n == 1; end end endmodule
+//== b_cntones
+module b_cntones(input clk, input [63:0] d, output reg [6:0] n, output reg [5:0] lz, output reg [63:0] rev, output reg [31:0] crc); integer i; always @(posedge clk) begin n = 0; lz = 0; for (i = 0; i < 64; i = i + 1) begin n = n + d[i]; if (d[i]) lz = 63 - i; rev[i] <= d[63 - i]; end crc = 32'hffffffff; for (i = 0; i < 64; i = i + 1) crc = {crc[30:0], 1'b0} ^ ({32{crc[31] ^ d[i]}} & 32'h04C11DB7); end endmodule
+//== b_inout
+module b_pad(inout p, input oe, input o, output i); assign p = oe ? o : 1'bz; assign i = p; endmodule
+module b_inout(input clk, input [1:0] oe, input [1:0] o, output [1:0] i, output reg q); wire p; b_pad u0(p, oe[0], o[0], i[0]); b_pad u1(p, oe[1], o[1], i[1]); always @(posedge clk) q <= p; endmodule
+//== b_supply
+module b_supply(input a, input en, output y, output z, output [1:0] w); supply1 vdd; supply0 gnd; assign y = a & vdd | gnd; wire n; pullup (n); bufif0 (n, a, en); assign z = n; assign (strong1, weak0) w[0] = a; assign (weak1, weak0) w[1] = 1; assign w[1] = en ? a : 1'bz; endmodule
+//== b_alwaysff_multi
+module b_alwaysff_multi(input clk, input [7:0] d, input [1:0] e, output reg [7:0] q); always @(posedge clk) if (e[0]) q[3:0] <= d[3:0]; always @(posedge clk) if (e[1]) q[7:4] <= d[7:4]; endmodule
+//== b_automod
+module b_automod(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] arr [4]; always_ff @(posedge clk) begin arr[0] <= a; for (int i = 1; i < 4; i++) arr[i] <= arr[i-1]; end assign y = arr[3]; endmodule
+//== b_force
+module b_force(input clk, input [3:0] a, input f, output reg [3:0] y); always @(posedge clk) y <= a; always @(posedge f) force y = 4'd3; always @(negedge f) release y; endmodule
+//== b_procassign
+module b_procassign(input clk, input clr, input [3:0] a, output reg [3:0] y); always @(clr) if (clr) assign y = 0; else deassign y; always @(posedge clk) y <= a; endmodule

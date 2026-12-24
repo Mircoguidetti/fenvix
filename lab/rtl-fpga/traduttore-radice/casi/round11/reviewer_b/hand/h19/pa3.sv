@@ -1,0 +1,1 @@
+module pa3(input clk, input a, input [7:0] d, output reg [7:0] y, output reg [7:0] n); default clocking cb @(posedge clk); input d; endclocking initial n = 0; always @(posedge clk) y <= cb.d; always @(cb) n <= n + 1; endmodule

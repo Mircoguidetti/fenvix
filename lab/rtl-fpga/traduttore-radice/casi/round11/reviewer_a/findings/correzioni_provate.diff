@@ -1,0 +1,76 @@
+--- repo/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-24 06:54:44.658518893 +0000
++++ fix2/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-24 08:31:20.744385538 +0000
+@@ -67,7 +67,7 @@
+         for v, (n, d) in tree.variables.items():
+             if not d.get("isPrimaryIO"): continue
+             if d.get("direction") not in ("INPUT", "OUTPUT"): raise Stop(f"port {n}: direction {d.get('direction')} is not supported")
+-            clean = re.sub(r"[^\w$.]", "_", n.strip()); s = tree.shape(d["dtypep"]); mine = lambda x: ports(x, s) if s else [x]   # noqa: E731, B023   \\clk[0] becomes clk_0_: FNX-IR has no other characters
++            clean = re.sub(r"^(?=[\d$.])", "_", re.sub(r"[^\w$.]", "_", n.strip())); s = tree.shape(d["dtypep"]); mine = lambda x: ports(x, s) if s else [x]   # noqa: E731, B023   \\clk[0] becomes clk_0_: FNX-IR has no other characters
+             while taken & set(mine(clean)): clean += "_"
+             taken |= set(mine(clean)); (self.inputs if d["direction"] == "INPUT" else self.outputs)[v] = clean
+         self.clocks = {self.port(n): x for n, x in clocks.items()}
+@@ -158,11 +158,14 @@
+                 if i in memo: return memo[i]
+                 op, w, args, numbers = g.nodes[i]
+                 if op == "junk": r = g.const(0, w)
++                elif op == "mux" and (c := g.value(go(args[0]))) is not None: r = go(args[1] if c else args[2])   # the other path may read what it has not written
+                 elif op in ("ref", "aref"):
+                     v = numbers[0]
+                     if v in self.inputs or v in wires: raise Stop(f"{what}: an `initial` that reads {self.names[v]}, which is not a register")
+                     if op == "ref" and (self.tree.variables[v][1].get("noCReset") or self.tree.variables[v][1].get("noReset")): raise Stop(f"{what}: an `initial` that reads {self.names[v]} before it has a value")
+-                    r = g.const(0, w) if op == "ref" else self.constant_element(v, go(args[0]), w)
++                    size = self.shape(v).width
++                    if op == "aref": r = self.constant_element(v, go(args[0]), w)
++                    else: r = g.const((self.init_array[v].get(numbers[1] // size, 0) >> numbers[1] % size) & (1 << w) - 1 if v in tables else 0, w)   # an element of a table at a constant position
+                 else: r = self.division(i, [go(a) for a in args]) if op in ("divu", "divs") else g.op(op, w, [go(a) for a in args], numbers) if args else i
+                 memo[i] = r; return r
+             r = go(node)
+@@ -175,6 +178,7 @@
+             if value and value["type"] in ("CONSARRAY", "INITARRAY") and v not in driven:
+                 words = {}
+                 if self.flat_array(value, d["dtypep"], 0, words): self.init_array[v] = words
++        tables = self.tables = {v: dict(x) for v, x in self.init_array.items()}   # they have their value from the very beginning
+         for v, x in values.items(): self.init[v] = settle(x, self.names[v])
+ 
+         def fill(log, v, target=self.init_array):
+@@ -199,7 +203,7 @@
+         def go(i):
+             if i not in memo:
+                 op, w, args, numbers = g.nodes[i]
+-                memo[i] = g.const(value >> numbers[1], w) if op == "ref" and numbers[0] == var else g.op(op, w, [go(a) for a in args], numbers) if args and op != "aref" else i
++                memo[i] = g.const(value >> numbers[1], w) if op in ("ref", "keep") and numbers[0] == var else g.op(op, w, [go(a) for a in args], numbers) if args and op != "aref" else i
+             return memo[i]
+         return go(node)
+ 
+@@ -321,6 +325,12 @@
+                 if not own or not self.keeps(x, own, v, low): continue
+                 if g.never(self.reached(x, set(own), {})): p.end.now[v] = g.insert(p.end.now[v], g.replace(x, {i: g.const(0, g.width(i)) for i in own}), low)
+                 else: self.latches.add(v)
++        for v in p.end.array_now:   # an array of latches (a register file made of latches): the elements that some path leaves alone keep their value
++            s = self.shape(v)
++            if s.words() * s.width > MAX_ARRAY_BITS: continue
++            for low, w in sorted({(k * s.width, s.width) for a, n in p.runner.writes.get(v, ()) for k in range(a // s.width, (a + n - 1) // s.width + 1)}):
++                x = self.driven(p, v, low, w); own = [i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v]
++                if own and self.keeps(x, own, v, low) and not g.never(self.reached(x, set(own), {})): self.latches.add(v); break
+ 
+     def reached(self, x, own, memo):
+         """1 bit: the value of node x may come from one of the nodes in `own`"""
+@@ -691,7 +701,7 @@
+     def value_before(self, i):
+         """value of a leaf before the first evaluation"""
+         op, w, args, numbers = self.g.nodes[i]; v = numbers[0]; s = self.shape(v); low = numbers[1] if op == "ref" else self.g.compute(args[0], {}, self.value_before) * w
+-        x = self.declared_array.get(v, {}).get(low // s.width, 0) >> low % s.width if s.dims else self.declared.get(v, 0) >> low
++        x = (self.declared_array.get(v) or self.tables.get(v, {})).get(low // s.width, 0) >> low % s.width if s.dims else self.declared.get(v, 0) >> low
+         return x & (1 << w) - 1
+ 
+     def find_levels(self):
+@@ -761,6 +771,9 @@
+         while self.read_latches - self.checked: self.check_latch(min(self.read_latches - self.checked))
+         for v, others in self.cycles:   # Verilator keeps the old value of the wire where it cuts the loop: the others follow it
+             if {self.names[x] for x in (v, *others)} & self.schedule().cuts != {self.names[v]}: raise Stop(f"{self.names[v]}: a loop of logic through a latch, that Verilator cuts somewhere else")
++        for v, ps in self.owners.items():   # the same bits, written at the same edge by two processes: the standard does not say who is the last one
++            hit = lambda p, q: set(p.senses) & set(q.senses) and any(a < c + d and c < a + b for a, b in p.runner.writes[v] for c, d in q.runner.writes[v])   # noqa: B023, E731
++            if any(p.node is not q.node and hit(p, q) for i, p in enumerate(ps) for q in ps[:i]): self.raced.add(v)
+         f = self.emit(); self.check_loops(); return f
+ 
+     def follows_level(self):

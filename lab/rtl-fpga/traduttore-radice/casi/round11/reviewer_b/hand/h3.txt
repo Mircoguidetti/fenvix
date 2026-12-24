@@ -1,0 +1,31 @@
+//== c_int1 -
+module c_int1(input [7:0] a, input [7:0] b, input [4:0] n, output [31:0] y); wire [31:0] t = ~{31'd0, a != b}; assign y = ~{31'd0, a != b} >> n; endmodule
+//== c_int2 -
+module c_int2(input [7:0] a, input [7:0] b, input [4:0] n, output [31:0] y, output z); assign y = (~(a != b)) >> n; assign z = -(a != b) < 32'd5; endmodule
+//== c_int3
+module c_int3(input clk, input [7:0] a, input [7:0] b, output reg [31:0] mask, output reg [31:0] m2); always @(posedge clk) begin mask <= (32'd0 - (a == b)) >> 8; m2 <= ~(a < b) >> 1; end endmodule
+//== c_sel200
+module c_sel200(input clk, input [199:0] a, input [7:0] s, output reg [7:0] y, output reg [31:0] z, output reg [3:0] n); always @(posedge clk) begin y <= a[s +: 8]; z <= a[s -: 32]; n <= a[{s[7:2], 2'b0} +: 4]; end endmodule
+//== c_sel72
+module c_sel72(input clk, input [71:0] a, input [6:0] s, output reg [7:0] y, output reg [15:0] z); always @(posedge clk) begin y <= a[s +: 8]; z <= a[s +: 16]; end endmodule
+//== c_sel40
+module c_sel40(input clk, input [39:0] a, input [5:0] s, output reg [7:0] y, output reg [31:0] z); always @(posedge clk) begin y <= a[s +: 8]; z <= a[s +: 32]; end endmodule
+//== c_sel96a
+module c_sel96a(input clk, input [95:0] a, input [3:0] s, output reg [7:0] y); always @(posedge clk) y <= a[8*s +: 8]; endmodule
+//== c_sel100b
+module c_sel100b(input clk, input [99:0] a, input [4:0] s, output reg [7:0] y, output reg [15:0] z); always @(posedge clk) begin y <= a[8*s +: 8]; z <= a[{s, 2'b0} +: 16]; end endmodule
+//== c_wrsel
+module c_wrsel(input clk, input [7:0] d, input [6:0] s, output reg [99:0] q, output reg [39:0] p, output reg [19:0] r); always @(posedge clk) begin q[s +: 8] <= d; p[s[5:0] +: 8] <= d; r[s[4:0] +: 8] <= d; end endmodule
+//== c_shl32
+module c_shl32(input clk, input [31:0] a, input [5:0] n, input [6:0] m, output reg [39:0] y, output reg [63:0] z, output reg [31:0] w, output reg [99:0] v); always @(posedge clk) begin y <= a << n; z <= a << m; w <= a << n; v <= a << m; end endmodule
+//== c_bitsel
+module c_bitsel(input clk, input [99:0] a, input [6:0] i, input [71:0] b, input [19:0] c, output reg x, output reg y, output reg z); always @(posedge clk) begin x <= a[i]; y <= b[i]; z <= c[i[4:0]]; end endmodule
+//== c_arroor
+module c_arroor(input clk, input [3:0] i, input we, input [7:0] d, output reg [7:0] y, output [7:0] z); reg [7:0] m [0:9]; reg [7:0] k [0:2][0:2]; always @(posedge clk) begin if (we) begin m[i] <= d; k[i[3:2]][i[1:0]] <= d; end y <= m[i]; end assign z = k[i[1:0]][i[3:2]]; endmodule
+//== c_divs -
+module c_divs(input signed [31:0] a, input signed [31:0] b, input signed [15:0] c, input signed [63:0] e, input signed [63:0] f, output signed [31:0] q, output signed [31:0] r, output signed [15:0] s, output signed [63:0] t, output signed [79:0] w, output [79:0] x);
+ assign q = a / b; assign r = a % b; assign s = c / $signed(16'hffff); assign t = e / f; assign w = $signed({e, c}) / $signed({f[40:0], c}); assign x = {e, c} % {f[20:0], a}; endmodule
+//== c_shwide -
+module c_shwide(input [31:0] a, input [39:0] n, input [69:0] m, input signed [31:0] sa, output [31:0] y, output [31:0] z, output signed [31:0] w, output [69:0] v, output signed [69:0] u); assign y = a << n; assign z = a >> m; assign w = sa >>> n; assign v = m >> n; assign u = $signed(m) >>> m; endmodule
+//== c_cmpint -
+module c_cmpint(input [7:0] a, b, input [15:0] c, d, output [5:0] o, output [31:0] s, output [31:0] t); assign o[0] = -(a == b) > 32'd7; assign o[1] = (~(a < b)) < 32'hfffffff0; assign o[2] = ((a == b) - (c == d)) >= 32'd2; assign o[3] = (a == b) - 32'd1 > 32'd100; assign o[5:4] = 0; assign s = ((a == b) - 1) >> 4; assign t = ((a < b) + ~(c < d)) / 32'd3; endmodule

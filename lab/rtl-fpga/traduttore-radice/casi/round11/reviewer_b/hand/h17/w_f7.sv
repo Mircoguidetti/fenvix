@@ -1,0 +1,2 @@
+//C clk=2
+module w_f7(input clk, input [3:0] d, input [3:0] e, output [3:0] z, output [3:0] y); function [3:0] f(input [3:0] x); case (x[2:0]) 0: f = 1; 1: f = 2; 3: f = 9; 6: f = x; endcase endfunction assign z = f(d); assign y = f(e); endmodule

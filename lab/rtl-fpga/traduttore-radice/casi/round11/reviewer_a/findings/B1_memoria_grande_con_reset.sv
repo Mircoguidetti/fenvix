@@ -1,0 +1,1 @@
+module memrst(input clk, rst, we, input [11:0] a, input [31:0] d, output reg [31:0] q); reg [31:0] m [0:4095]; integer i; always @(posedge clk) begin if (rst) for (i=0;i<4096;i=i+1) m[i] <= 0; else if (we) m[a] <= d; q <= m[a]; end endmodule

@@ -1,0 +1,32 @@
+//== v_sf1
+module v_sf1(input clk, input [7:0] d, output [7:0] y, output reg [7:0] q); function [7:0] f(input [7:0] x); reg [7:0] t; begin if (x[0]) t = x; f = t ^ 8'h0f; end endfunction assign y = f(d); always @(posedge clk) q <= f(d + 1); endmodule
+//== v_sf2
+module v_sf2(input clk, input [7:0] d, input [7:0] e, output reg [7:0] y, output reg [7:0] z); function automatic [7:0] f(input [7:0] x); reg [7:0] t; begin if (x[0]) t = x; f = t ^ 8'h0f; end endfunction always @* begin y = f(d); z = f(e) + f(d); end endmodule
+//== v_sf3
+module v_sf3(input clk, input [7:0] d, input [7:0] e, output reg [7:0] y, output reg [7:0] z); function [7:0] f(input [7:0] x); reg [7:0] t; begin if (x[0]) t = x; f = t ^ 8'h0f; end endfunction always @* begin y = f(d); z = f(e) + f(d); end endmodule
+//== v_auto
+module v_auto(input clk, input [7:0] d, output reg [7:0] y, output reg [7:0] z); always @(posedge clk) begin : b automatic logic [7:0] t; for (int i = 0; i < 3; i++) begin automatic logic [7:0] u; if (d[i]) u = d + i; t = t + u; end y <= t; end always @(posedge clk) begin : c reg [7:0] s; if (d[7]) s = d; z <= s; end endmodule
+//== v_noret
+module v_noret(input [3:0] d, output [3:0] y); function automatic [3:0] f(input [3:0] x); if (x > 7) f = x - 1; endfunction assign y = f(d); endmodule
+//== v_noret2
+module v_noret2(input clk, input [3:0] d, output [3:0] y, output reg [3:0] z); function [3:0] f(input [3:0] x); if (x > 7) f = x - 1; endfunction assign y = f(d); always @(posedge clk) z <= f(d ^ 1); endmodule
+//== v_taskst
+module v_taskst(input clk, input [3:0] d, output reg [3:0] y, output reg [3:0] z); task t(input [3:0] x, output [3:0] o); reg [3:0] n; begin if (x[0]) n = n + 1; o = n; end endtask always @(posedge clk) begin t(d, y); end always @(negedge clk) t(~d, z); endmodule
+//== v_taskst2
+module v_taskst2(input clk, input [3:0] d, output reg [3:0] y, output reg [3:0] z); task t(input [3:0] x, output [3:0] o); reg [3:0] n; begin if (x[0]) n = n + 1; o = n; end endtask always @(posedge clk) begin t(d, y); t(d >> 1, z); end endmodule
+//== v_init2
+module v_init2(input clk, input [3:0] d, output reg [3:0] y, output reg [3:0] z, output reg [3:0] w); integer i; reg [3:0] m [0:3]; initial begin y = 3; z <= y + 1; for (i = 0; i < 4; i = i + 1) m[i] = i ^ 2; w = m[2]; end always @(posedge clk) begin y <= y + d; z <= z ^ y; w <= m[d[1:0]]; end endmodule
+//== v_latinit
+module v_latinit(input clk, input en, input [3:0] d, output reg [3:0] y, output reg [3:0] q); initial y = 4'd9; always @* if (en) y = d; always @(posedge clk) q <= y; endmodule
+//== v_combinit
+module v_combinit(input clk, input [3:0] d, output reg [3:0] y, output reg [3:0] q); initial y = 4'd9; always @(d) y = d + 1; always @(posedge clk) q <= y; endmodule
+//== v_incomplete
+module v_incomplete(input clk, input [3:0] a, input [3:0] b, output reg [3:0] y, output reg [3:0] q); always @(a) y = a + b; always @(posedge clk) q <= y; endmodule
+//== v_increg
+module v_increg(input clk, input [3:0] a, input [3:0] b, output reg [3:0] y, output reg [3:0] q); reg [3:0] r; always @(posedge clk) r <= a; always @(r or b[0]) y = r + b; always @(posedge clk) q <= y; endmodule
+//== v_dispside
+module v_dispside(input clk, input [3:0] a, output reg [3:0] q); integer n = 0; function integer f(input integer x); begin n = n + 1; f = x; end endfunction always @(posedge clk) begin $display("%d", f(a)); q <= n; end endmodule
+//== v_retval
+module v_retval(input clk, input [3:0] a, input b, output reg [3:0] q, output reg [3:0] c); function automatic logic f(input [3:0] x, output logic [3:0] y); y = x + 1; return x[0]; endfunction logic [3:0] t; always @(posedge clk) begin t = 0; if (b && f(a, t)) q <= t; else q <= 0; c <= t; end endmodule
+//== v_sidemod
+module v_sidemod(input clk, input [3:0] a, input b, output reg [3:0] q, output reg [3:0] n); initial n = 0; function logic f(input [3:0] x); n = n + 1; return x[0]; endfunction always @(posedge clk) q <= (b && f(a)) ? a : ~a; endmodule

@@ -1,0 +1,14 @@
+//== l_a
+module l_a(input clk, input we_a, input we_b, input [1:0] aa, input [1:0] ab, input [7:0] da, input [7:0] db, output reg [7:0] qa, output reg [7:0] qb); logic [7:0] mem [0:3]; always_ff @(posedge clk iff we_a) mem[aa] <= da; always_ff @(posedge clk iff we_b) mem[ab] <= db; always_ff @(posedge clk) begin qa <= mem[aa]; qb <= mem[ab]; end endmodule
+//== l_b
+module l_b(input clk, input rst_n, input we_a, input we_b, input [1:0] aa, input [1:0] ab, input [7:0] da, input [7:0] db, output [7:0] qa); logic [7:0] mem [0:3]; always_ff @(posedge clk iff we_a) mem[aa] <= da; always_ff @(posedge clk) if (we_b) mem[ab] <= db; assign qa = mem[aa]; endmodule
+//== l_c
+module l_c(input clk, input we, input [3:0] a, input [3:0] ra, input [7:0] d, output reg [7:0] q); logic [7:0] m0 [0:7]; always_ff @(posedge clk iff we & ~a[3]) m0[a[2:0]] <= d; always_ff @(posedge clk iff we & a[3]) m0[a[2:0]] <= ~d; always_ff @(posedge clk) q <= m0[ra[2:0]]; endmodule
+//== l_d
+module l_d(input clk, input rst_n, input we_a, input we_b, input [1:0] aa, input [1:0] ab, input [7:0] da, input [7:0] db, output [7:0] qa); logic [7:0] mem [0:3]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) for (int i = 0; i < 4; i++) mem[i] <= 0; else if (we_a) mem[aa] <= da; always_ff @(posedge clk iff we_b) mem[ab] <= db; assign qa = mem[aa]; endmodule
+//== l_e
+module l_e(input clk, input set, input clr, output reg f); always_ff @(posedge clk iff set) f <= 1'b1; always_ff @(posedge clk iff clr) f <= 1'b0; endmodule
+//== l_f clk=2,clk2=4
+module l_f(input clk, input clk2, input set, input clr, output reg f); always_ff @(posedge clk iff set) f <= 1'b1; always_ff @(posedge clk2 iff clr) f <= 1'b0; endmodule
+//== l_g
+module l_g(input clk, input rst, input inc, input dec, output reg [7:0] n); always @(posedge clk iff inc) n <= n + 1; always @(posedge clk iff dec) n <= n - 1; endmodule

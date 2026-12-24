@@ -1,0 +1,58 @@
+//== q_dep1
+module q_dep1(input clk, input we, input [0:0] a, input [7:0] d, output [7:0] q, output reg [7:0] r); reg [7:0] m [0:0]; always @(posedge clk) begin if (we) m[a] <= d; r <= m[a]; end assign q = m[0]; endmodule
+//== q_dep1b
+module q_dep1b(input clk, input we, input [3:0] a, input [7:0] d, output [7:0] q); reg [7:0] m [2:2]; always @(posedge clk) if (we) m[a] <= d; assign q = m[a]; endmodule
+//== q_bitarr
+module q_bitarr(input clk, input we, input [3:0] a, input d, output q, output [15:0] all); reg m [0:15]; always @(posedge clk) if (we) m[a] <= d; assign q = m[~a]; genvar i; for (i = 0; i < 16; i++) assign all[i] = m[i]; endmodule
+//== q_3d
+module q_3d(input clk, input we, input [1:0] a, b, c, input [7:0] d, output [7:0] q, output reg [7:0] s); logic [7:0] m [0:2][0:1][0:2]; always_ff @(posedge clk) if (we) m[a][b[0]][c] <= d; assign q = m[c][a[0]][b]; always_comb begin s = 0; foreach (m[i, j, k]) s ^= m[i][j][k]; end endmodule
+//== q_pk3
+module q_pk3(input clk, input [1:0] i, input [1:0] j, input [3:0] d, output logic [3:0] q, output logic [35:0] all); logic [2:0][2:0][3:0] p; always_ff @(posedge clk) p[i][j] <= d; assign q = p[j][i]; assign all = p; endmodule
+//== q_sarr
+module q_sarr(input clk, input rst, input [2:0] i, input [15:0] d, output [15:0] q, output logic any); typedef struct packed { logic v; logic [2:0] id; logic [2:0][3:0] x; } e_t; e_t t [0:4]; always_ff @(posedge clk) if (rst) for (int k = 0; k < 5; k++) t[k].v <= 0; else begin t[i].v <= d[0]; t[i].x[d[2:1]] <= d[6:3]; if (d[15]) t[d[9:7]].id <= d[12:10]; end assign q = t[i]; always_comb begin any = 0; for (int k = 0; k < 5; k++) any |= t[k].v; end endmodule
+//== q_str
+module q_str(input clk, input [2:0] i, output reg [7:0] c, output [39:0] s); localparam [8*5-1:0] H = "hello"; assign s = H ^ {5{8'h20}}; always @(posedge clk) c <= H[8*(4 - (i % 5)) +: 8]; endmodule
+//== q_empty
+module q_empty(input clk, input a); endmodule
+//== q_const
+module q_const(input clk, output [3:0] y = 4'd9, output reg [2:0] z = 3'd5, output w); assign w = 1'b1; endmodule
+//== q_patab
+module q_patab(input clk, input [2:0] i, input [1:0] j, output reg [7:0] q, output [11:0] r); localparam int T [5] = '{3, -7, 100, 255, 1}; typedef struct packed {logic [3:0] a; logic [7:0] b;} s_t; localparam s_t S [3] = '{'{1, 2}, '{3, 4}, '{5, 6}}; always @(posedge clk) q <= T[i]; assign r = S[j]; endmodule
+//== q_instarr
+module qs(input c, input [1:0] a, input en, output reg [1:0] y); always @(posedge c) if (en) y <= a; endmodule
+module q_instarr(input clk, input [7:0] a, input [3:0] en, output [7:0] y); qs u[3:0](.c(clk), .a(a), .en(en), .y(y)); endmodule
+//== q_pkgvar
+package pv; logic [3:0] g; function automatic logic [3:0] nx(logic [3:0] x, logic [3:0] k = 4'd3); return x + k; endfunction endpackage
+module q_pkgvar(input clk, input [3:0] a, output [3:0] y, output reg [3:0] z); always @(posedge clk) pv::g <= pv::nx(a); assign y = pv::g; always @(posedge clk) z <= pv::nx(.x(pv::g), .k(a)); endmodule
+//== q_xmr
+module qx(input clk); reg [3:0] r; reg [3:0] s; always @(posedge clk) s <= r; endmodule
+module q_xmr(input clk, input [3:0] a, output [3:0] y); qx u(clk); always @(posedge clk) u.r <= a; assign y = u.s; endmodule
+//== q_side
+module q_side(input clk, input [7:0] d, output reg [31:0] q); reg [7:0] m [0:3]; integer i; always @(posedge clk) begin i = 0; m[i++] = d; m[i++] = d + 1; m[i] = m[i - 1] ^ m[0]; m[3] = i; q <= {m[0], m[1], m[2], m[3]}; end endmodule
+//== q_case1
+module q_case1(input clk, input [3:0] r, output reg [1:0] g, output reg v); always @(posedge clk) begin v <= 1; case (1'b1) r[0]: g <= 0; r[1]: g <= 1; r[2] & ~r[3]: g <= 2; r[3]: g <= 3; default: v <= 0; endcase end endmodule
+//== q_casein
+module q_casein(input [7:0] d, output reg [2:0] y); always_comb case (d) inside 8'd1, 8'd2: y = 1; [8'd10:8'd20]: y = 2; 8'b1???_??01: y = 3; [8'h80:$]: y = 4; default: y = 0; endcase endmodule
+//== q_lhsstream
+module q_lhsstream(input clk, input [15:0] d, output reg [7:0] a, output reg [7:0] b, output reg [15:0] c); always @(posedge clk) begin {<<4{a, b}} <= d; {>>{c}} <= {d[7:0], d[15:8]}; end endmodule
+//== q_concdyn
+module q_concdyn(input clk, input [2:0] i, input [1:0] j, input [15:0] d, output reg [15:0] q, output reg [7:0] r); reg [3:0] m [0:3]; always @(posedge clk) begin {q[{i, 1'b0} +: 2], m[j], r[i]} <= d[6:0]; r[7:4] <= m[i[1:0]]; end endmodule
+//== q_ifacefn
+interface sbus(input clk); logic [7:0] a, d; logic we; logic [7:0] m [0:3]; function automatic logic [7:0] rd(input [1:0] x); return m[x]; endfunction always_ff @(posedge clk) if (we) m[a[1:0]] <= d; modport mst(output a, d, we, import rd); endinterface
+module qm(sbus.mst s, input [7:0] x, output [7:0] y); assign s.a = x; assign s.d = x * 3; assign s.we = x[7]; assign y = s.rd(x[3:2]); endmodule
+module q_ifacefn(input clk, input [7:0] x, output [7:0] y); sbus b(clk); qm u(b, x, y); endmodule
+//== q_unpstream
+module q_unpstream(input [31:0] d, output logic [7:0] y [4]); always_comb begin {>>{y}} = d; end endmodule
+//== q_arrcmp
+module q_arrcmp(input clk, input [3:0] a [0:3], input [3:0] b [0:3], output reg e, output reg [3:0] s [0:1]); always @(posedge clk) begin e <= a == b; s <= a[1:2]; end endmodule
+//== q_arrred
+module q_arrred(input [7:0] a [0:3], output [7:0] s, output [7:0] x, output [7:0] o); assign s = a.sum(); assign x = a.xor(); assign o = a.or() with (item & 8'h0f); endmodule
+//== q_typep
+module qt #(parameter type T = logic [3:0], parameter int N = 2)(input clk, input T d, output T q); T p [N]; always_ff @(posedge clk) begin p[0] <= d; for (int i = 1; i < N; i++) p[i] <= p[i-1]; end assign q = p[N-1]; endmodule
+module q_typep(input clk, input [11:0] d, output [11:0] q); typedef struct packed {logic [7:0] a; logic [3:0] b;} t; qt #(.T(t), .N(3)) u(clk, d, q); endmodule
+//== q_big1
+module q_big1(input clk, input [1023:0] d, input [9:0] i, output reg [1023:0] q, output reg [31:0] x, output y); always @(posedge clk) begin q <= {d[511:0], d[1023:512]} ^ (q << 1); x <= q[i[9:5] * 32 +: 32]; end assign y = ^q; endmodule
+//== q_loop100
+module q_loop100(input clk, input [127:0] be, input [127:0] d, input [1:0] a, input [1:0] ra, input inc, output [127:0] q, output reg [127:0] r); reg [127:0] m [0:3]; always @(posedge clk) begin for (int i = 0; i < 128; i++) if (be[i]) m[a][i] <= d[i]; if (inc) m[ra] <= m[ra] + 1; end assign q = m[ra]; always @(posedge clk) for (int i = 0; i < 128; i++) r[i] <= r[(i + 7) % 128] ^ d[i]; endmodule
+//== q_arr_nba
+module q_arr_nba(input clk, input rst_n, input [2:0] i, input [7:0] d, input en, output [7:0] q, output [7:0] z); reg [7:0] m [0:99], n [0:99]; always @* begin n = m; if (en) n[i] = d; end always @(posedge clk or negedge rst_n) if (!rst_n) for (int k = 0; k < 100; k++) m[k] <= k; else begin m <= n; m[5] <= d; if (d[0]) m[i] <= 8'hee; end assign q = m[i]; assign z = m[99]; endmodule

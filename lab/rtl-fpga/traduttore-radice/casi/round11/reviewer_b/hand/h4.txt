@@ -1,0 +1,12 @@
+//== d_rsthi
+module d_rsthi(input clk, input rst, input [7:0] d, output reg [7:0] q); always @(posedge clk or posedge rst) if (rst) q <= 8'hA5; else q <= d; endmodule
+//== d_rsthi_icg
+module d_rsthi_icg(input clk, input rst, input en, input [7:0] d, output reg [7:0] q); reg l; always_latch if (!clk) l = en & ~rst; wire g = clk & l; always @(posedge g or posedge rst) if (rst) q <= 8'hA5; else q <= q + d; endmodule
+//== d_rsthi_div
+module d_rsthi_div(input clk, input rst, input [7:0] d, output reg [7:0] q); reg [1:0] c; always @(posedge clk or posedge rst) if (rst) c <= 0; else c <= c + 1; always @(posedge c[1] or posedge rst) if (rst) q <= 8'h11; else q <= q + d; endmodule
+//== d_rstlo
+module d_rstlo(input clk, input rst_n, input [7:0] d, output reg [7:0] q); always @(posedge clk or negedge rst_n) if (!rst_n) q <= 8'hA5; else q <= d; endmodule
+//== d_rstlo_icg
+module d_rstlo_icg(input clk, input rst_n, input en, input [7:0] d, output reg [7:0] q); reg l; always_latch if (!clk) l = en & rst_n; wire g = clk & l; always @(posedge g or negedge rst_n) if (!rst_n) q <= 8'hA5; else q <= q + d; endmodule
+//== d_two clk=2,clk2=10@3
+module d_two(input clk, input clk2, input rst, input [7:0] d, output reg [7:0] q, output reg [7:0] p); always @(posedge clk or posedge rst) if (rst) q <= 8'hA5; else q <= d; always @(posedge clk2 or posedge rst) if (rst) p <= 8'h77; else p <= q; endmodule

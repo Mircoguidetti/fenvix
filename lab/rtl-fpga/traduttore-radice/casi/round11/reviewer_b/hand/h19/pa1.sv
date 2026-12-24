@@ -1,0 +1,1 @@
+module pa1(input clk, input a, input [7:0] d, output reg [7:0] y, output reg r, output reg f, output reg s, output reg [7:0] y2); always @(posedge clk) begin y <= $past(d); r <= $rose(a); f <= $fell(a); s <= $stable(d); y2 <= $past(d, 3); end endmodule

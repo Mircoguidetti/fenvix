@@ -1,0 +1,620 @@
+/tmp/racc/yosys/tests/hana/test_simulation_inc.v	f6_test	same	mossi 8 regs 0 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/memories/shared_ports.v	test	same	mossi 32 regs 1 mem 1 nodi 29 fermi  raced 0
+/tmp/racc/yosys/tests/simple/generate.v	gen_test7	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/sat/expose_dff.v	test4	same	mossi 3 regs 1 mem 0 nodi 7 fermi  raced 0
+/tmp/racc/yosys/tests/simple/values.v	test_const	same	mossi 26 regs 0 mem 0 nodi 33 fermi  raced 0
+/tmp/racc/yosys/tests/simple_abc9/abc9.v	abc9_test037	stop	abc9_test037.o: a loop of logic without a register
+/tmp/racc/yosys/tests/lut/map_not.v	top	noref	/tmp/racc/yosys/tests/lut/map_not.v:1:13: syntax error, unexpected '.'
+/tmp/racc/yosys/tests/memories/read_two_mux.v	top	same	mossi 8 regs 1 mem 1 nodi 4 fermi  raced 0
+/tmp/racc/yosys/tests/simple/string_format.v	string_format_top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/hana/test_simulation_seq.v	f2_test	same	mossi 1 regs 1 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/abc_new/openroad/cells_sim.v	DFFRSN	same	mossi 1 regs 3 mem 0 nodi 10 fermi  raced 0
+/tmp/racc/yosys/tests/arch/common/mux.v	mux16	same	mossi 1 regs 0 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/memories/trans_sdp.v	top	same	mossi 8 regs 1 mem 1 nodi 5 fermi  raced 0
+/tmp/racc/yosys/tests/various/shregmap.v	shregmap_variable_test	noref	/tmp/racc/yosys/tests/various/shregmap.v:15:8: syntax error, unexpected ${pli-system}
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_arbiter.v	arbiter	same	mossi 4 regs 8 mem 0 nodi 97 fermi  raced 0
+/tmp/racc/yosys/tests/arch/common/dffs.v	dffe	same	mossi 1 regs 1 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/techmap/dfflibmap_dffsr_mixedpol-sim.v	dffsr_mixedpol	same	mossi 2 regs 2 mem 0 nodi 9 fermi  raced 0
+/tmp/racc/yosys/tests/various/fib.v	gold	stop	gold.fib0: an `initial` that reads gold.off, which is not a register
+/tmp/racc/yosys/tests/techmap/recursive_map.v	sub	noref	/tmp/racc/yosys/tests/techmap/recursive_map.v:3:5: Cannot find file containing module: 'bar'
+/tmp/racc/yosys/tests/errors/syntax_err06.v	a	noref	/tmp/racc/yosys/tests/errors/syntax_err06.v:4:6: End label 'label2' does not match begin label 'label1'
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_counter_tb.v	testbench	noref	/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_counter_tb.v:34:16: Define or directive not defined: '`outfile'
+/tmp/racc/yosys/tests/simple/hierdefparam.v	hierdefparam_top	noref	/tmp/racc/yosys/tests/simple/hierdefparam.v:7:25: Unsupported: defparam with arrayed instance
+/tmp/racc/yosys/tests/various/abc9.v	abc9_test032	same	mossi 1 regs 2 mem 0 nodi 6 fermi  raced 0
+/tmp/racc/yosys/tests/various/const_func_block_var.v	top	same	mossi 0 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/sim/tb/tb_aldffe.v	tb_aldffe	noref	/tmp/racc/yosys/tests/sim/tb/tb_aldffe.v:10:2: Cannot find file containing module: 'aldffe'
+/tmp/racc/yosys/tests/simple/func_width_scope.v	func_width_scope_top	noref	/tmp/racc/yosys/tests/simple/func_width_scope.v:17:37: Constant function may not be declared under generate (IEEE 1800-2023 13.4.3)
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_first_counter.v	first_counter	same	mossi 4 regs 1 mem 0 nodi 5 fermi  raced 0
+/tmp/racc/yosys/tests/memlib/memlib_wide_sdp.v	RAM_WIDE_SDP	same	mossi 1 regs 2 mem 0 nodi 39 fermi  raced 0
+/tmp/racc/yosys/tests/opt/opt_rmdff_sat.v	top	same	mossi 5 regs 1 mem 0 nodi 6 fermi  raced 0
+/tmp/racc/yosys/tests/various/memory_word_as_index.v	gold	stop	gold.out: an `initial` that reads gold.sel, which is not a register
+/tmp/racc/yosys/tests/arch/common/lutram.v	lutram_1w3r	same	mossi 24 regs 3 mem 1 nodi 3 fermi  raced 0
+/tmp/racc/yosys/tests/memlib/memlib_multilut.v	LUT_MULTI	same	mossi 16 regs 0 mem 1 nodi 8 fermi  raced 0
+/tmp/racc/yosys/tests/sim/adffe.v	adffe	same	mossi 1 regs 1 mem 0 nodi 5 fermi  raced 0
+/tmp/racc/yosys/tests/memories/read_arst.v	top	same	mossi 8 regs 1 mem 1 nodi 5 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_tidbits_asyn_reset.v	asyn_reset	same	mossi 1 regs 1 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/yosys/tests/arch/common/counter.v	top	same	mossi 8 regs 1 mem 0 nodi 5 fermi  raced 0
+/tmp/racc/yosys/tests/simple/macros.v	test_comment_in_macro	same	mossi 2 regs 0 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/memories/wide_read_async.v	test	same	mossi 29 regs 0 mem 1 nodi 13 fermi  raced 0
+/tmp/racc/yosys/tests/simple/localparam_attr.v	uut_localparam_attr	same	mossi 1 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/errors/syntax_err09.v	a	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/simple/genblk_port_shadow.v	genblock_port_shadow_top	same	mossi 0 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_parity_using_assign.v	parity_using_assign	same	mossi 1 regs 0 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/yosys/tests/verilog/genblk_case.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/arch/analogdevices/mul_unsigned.v	mul_unsigned	same	mossi 15 regs 7 mem 0 nodi 6 fermi  raced 0
+/tmp/racc/yosys/tests/hana/test_simulation_or.v	f6_test	same	mossi 1 regs 0 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/hana/test_simulation_decoder.v	f7_test	same	mossi 37 regs 0 mem 0 nodi 135 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_tidbits_fsm_using_function.v	fsm_using_function	same	mossi 2 regs 3 mem 0 nodi 32 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_simple_if.v	simple_if	same	mossi 0 regs 1 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/various/constmsk_testmap.v	my_opt_reduce_or	noref	/tmp/racc/yosys/tests/various/constmsk_testmap.v:2:26: syntax error, unexpected '.'
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_tri_buf.v	tri_buf	same	mossi 1 regs 0 mem 0 nodi 3 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_gray_counter.v	gray_counter	same	mossi 7 regs 1 mem 0 nodi 10 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_decoder_2to4_gates.v	decoder_2to4_gates	same	mossi 4 regs 0 mem 0 nodi 7 fermi  raced 0
+/tmp/racc/yosys/tests/errors/syntax_err12.v	a	noref	/tmp/racc/yosys/tests/errors/syntax_err12.v:5:9: Unsupported: Interfaced port on top level module
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_first_counter_tb.v	testbench	noref	/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_first_counter_tb.v:9:17: Define or directive not defined: '`outfile'
+/tmp/racc/yosys/tests/various/sub.v	sub	same	mossi 1 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/various/json_param_defaults.v	json_param_defaults	same	mossi 7 regs 0 mem 0 nodi 3 fermi  raced 0
+/tmp/racc/yosys/tests/opt/opt_hier_unconnected.v	top	same	mossi 1 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/errors/syntax_err03.v	a	noref	/tmp/racc/yosys/tests/errors/syntax_err03.v:3:11: syntax error, unexpected ']', expecting ':'
+/tmp/racc/yosys/tests/sim/tb/tb_dlatchsr.v	tb_dlatchsr	noref	/tmp/racc/yosys/tests/sim/tb/tb_dlatchsr.v:8:2: Cannot find file containing module: 'dlatchsr'
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_one_hot_cnt.v	one_hot_cnt	same	mossi 8 regs 1 mem 0 nodi 6 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_n_out_primitive.v	n_out_primitive	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/sim/dffe.v	dffe	same	mossi 1 regs 1 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/various/dynamic_part_select/latch_002_gate.v	latch_002_gate	same	mossi 46 regs 4 mem 0 nodi 23 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_bus_con.v	bus_con	same	mossi 8 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_mux_using_case.v	mux_using_case	same	mossi 1 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_comment.v	addbit	same	mossi 0 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/various/dynamic_part_select/reset_test.v	reset_test	same	mossi 30 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/yosys/tests/arch/common/blockrom.v	sync_rom	same	mossi 8 regs 1 mem 0 nodi 1280 fermi  raced 0
+/tmp/racc/yosys/tests/simple/vloghammer.v	test10	same	mossi 1 regs 0 mem 0 nodi 8 fermi  raced 0
+/tmp/racc/yosys/tests/memlib/memlib_block_tdp.v	RAM_BLOCK_TDP	same	mossi 2 regs 8 mem 0 nodi 59 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_tidbits_syn_reset.v	syn_reset	same	mossi 1 regs 1 mem 0 nodi 3 fermi  raced 0
+/tmp/racc/yosys/tests/arch/common/latches.v	latchsr	same	mossi 1 regs 5 mem 0 nodi 9 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_which_clock.v	which_clock	same	mossi 1 regs 1 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_task_global.v	task_global	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/verilog/bug656.v	top	same	mossi 6 regs 0 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/yosys/tests/fmt/always_display.v	m	noref	/tmp/racc/yosys/tests/fmt/always_display.v:15:4: syntax error, unexpected $display
+/tmp/racc/yosys/tests/opt/opt_share_large_pmux_part.v	opt_share_test	same	mossi 16 regs 0 mem 0 nodi 23 fermi  raced 0
+/tmp/racc/yosys/tests/arch/common/logic.v	top	noref	/tmp/racc/yosys/tests/arch/common/logic.v:8:24: Syntax error: '~&' is not a 'nand' binary operator, but a unary '~ &'
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_parallel_crc.v	parallel_crc_ccitt	same	mossi 16 regs 1 mem 0 nodi 52 fermi  raced 0
+/tmp/racc/yosys/tests/verilog/local_include.v	top	noref	/tmp/racc/yosys/tests/verilog/local_include.v:1:10: Cannot find include file: 'temp_foo.v'
+/tmp/racc/yosys/tests/fmt/roundtrip.v	m	noref	/tmp/racc/yosys/tests/fmt/roundtrip.v:1:27: Define or directive not defined: '`SIGN'
+/tmp/racc/yosys/tests/svinterfaces/svinterface_at_top_wrapper.v	svinterface_at_top_wrapper	noref	/tmp/racc/yosys/tests/svinterfaces/svinterface_at_top_wrapper.v:27:5: syntax error, unexpected '.', expecting ')'
+/tmp/racc/yosys/tests/techmap/dlatchlibmap_dlatchsr_mixedpol-sim.v	dlatchsr_mixedpol	same	mossi 2 regs 5 mem 0 nodi 10 fermi  raced 0
+/tmp/racc/yosys/tests/techmap/bug5495.v	simple	same	mossi 1 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_decoder.v	decoder	same	mossi 8 regs 0 mem 0 nodi 33 fermi  raced 0
+/tmp/racc/yosys/tests/simple/genblk_order.v	genblk_order_top	same	mossi 0 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/simple/wandwor.v	wandwor_test1	stop	X: bits 0 to 3 are driven by 2 processes
+/tmp/racc/yosys/tests/arch/common/memory_attributes/attributes_test.v	distributed_ram_manual_syn	same	mossi 8 regs 1 mem 1 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/simple/repwhile.v	repwhile_test001	same	mossi 28 regs 0 mem 0 nodi 84 fermi  raced 0
+/tmp/racc/yosys/tests/fmt/always_comb_tb.v	tb	noref	/tmp/racc/yosys/tests/fmt/always_comb_tb.v:4:5: Cannot find file containing module: 'top'
+/tmp/racc/yosys/tests/simple/func_recurse.v	func_recurse_top	same	mossi 4 regs 0 mem 0 nodi 3 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_tidbits_nonblocking.v	nonblocking	same	mossi 1 regs 2 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/simple/multiplier.v	Multiplier_2D	same	mossi 8 regs 0 mem 0 nodi 112 fermi  raced 0
+/tmp/racc/yosys/tests/sat/splice.v	test	same	mossi 16 regs 0 mem 0 nodi 9 fermi  raced 0
+/tmp/racc/yosys/tests/memories/no_implicit_en.v	test	same	mossi 32 regs 1 mem 1 nodi 20 fermi  raced 0
+/tmp/racc/yosys/tests/hana/test_simulation_nor.v	f4_test	same	mossi 1 regs 0 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/yosys/tests/simple/named_genblk.v	named_genblk_top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_dff_async_reset.v	dff_async_reset	same	mossi 1 regs 2 mem 0 nodi 6 fermi  raced 0
+/tmp/racc/yosys/tests/sim/aldffe.v	aldffe	same	mossi 4 regs 2 mem 0 nodi 6 fermi  raced 0
+/tmp/racc/yosys/tests/various/lcov.v	top	same	mossi 13 regs 3 mem 0 nodi 50 fermi  raced 0
+/tmp/racc/yosys/tests/various/dynamic_part_select/forloop_select.v	forloop_select	same	mossi 16 regs 2 mem 0 nodi 129 fermi  raced 0
+/tmp/racc/yosys/tests/various/dynamic_part_select/latch_002.v	latch_002	same	mossi 64 regs 4 mem 0 nodi 62 fermi  raced 0
+/tmp/racc/yosys/tests/simple/specify.v	test_specify	stop	line 3: constant 1.0 is not a number of two values
+/tmp/racc/yosys/tests/asicworld/code_verilog_tutorial_explicit.v	explicit	same	mossi 0 regs 1 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/simple/module_scope_case.v	module_scope_case_top	same	mossi 1 regs 2 mem 0 nodi 7 fermi  raced 0
+/tmp/racc/yosys/tests/sim/tb/tb_sdff.v	tb_sdff	noref	/tmp/racc/yosys/tests/sim/tb/tb_sdff.v:8:2: Cannot find file containing module: 'sdff'
+/tmp/racc/yosys/tests/asicworld/code_tidbits_wire_example.v	wire_example	same	mossi 1 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/memlib/memlib_lut.v	RAM_LUT	same	mossi 8 regs 0 mem 1 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/fmt/always_full_tb.v	always_full_tb	noref	/tmp/racc/yosys/tests/fmt/always_full.v:8:3: Unknown $display-like format code: '%+'
+/tmp/racc/yosys/tests/hana/test_simulation_mux.v	f6_test	same	mossi 1 regs 0 mem 0 nodi 39 fermi  raced 0
+/tmp/racc/yosys/tests/errors/syntax_err07.v	a	noref	/tmp/racc/yosys/tests/errors/syntax_err07.v:4:15: syntax error, unexpected INTEGER NUMBER, expecting ',' or ';'
+/tmp/racc/yosys/tests/asicworld/code_specman_switch_fabric.v	switch_fabric	same	mossi 54 regs 12 mem 0 nodi 28 fermi  raced 0
+/tmp/racc/yosys/tests/arch/common/mul.v	top	same	mossi 12 regs 0 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/yosys/tests/sim/dff.v	dff	same	mossi 1 regs 1 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/simple/paramods.v	pm_test3	same	mossi 12 regs 0 mem 0 nodi 7 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_encoder_using_if.v	encoder_using_if	same	mossi 4 regs 0 mem 0 nodi 62 fermi  raced 0
+/tmp/racc/yosys/tests/sim/undriven_replay.v	undriven_replay	same	mossi 1 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/memories/wide_write.v	test	same	mossi 8 regs 0 mem 1 nodi 17 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_lfsr_updown.v	lfsr_updown	same	mossi 9 regs 1 mem 0 nodi 28 fermi  raced 0
+/tmp/racc/yosys/tests/sim/dffsr.v	dffsr	same	mossi 1 regs 2 mem 0 nodi 8 fermi  raced 0
+/tmp/racc/yosys/tests/hana/test_parse2synthtrans.v	f9_test	same	mossi 1 regs 2 mem 0 nodi 6 fermi  raced 0
+/tmp/racc/yosys/tests/sim/tb/tb_adffe.v	tb_adffe	noref	/tmp/racc/yosys/tests/sim/tb/tb_adffe.v:9:2: Cannot find file containing module: 'adffe'
+/tmp/racc/yosys/tests/sim/tb/tb_aldff.v	tb_aldff	noref	/tmp/racc/yosys/tests/sim/tb/tb_aldff.v:9:2: Cannot find file containing module: 'aldff'
+/tmp/racc/yosys/tests/rtlil/everything.v	use_param	same	mossi 0 regs 0 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/simple/carryadd.v	carryadd	same	mossi 8 regs 0 mem 0 nodi 57 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_hdl_models_GrayCounter.v	GrayCounter	same	mossi 4 regs 2 mem 0 nodi 12 fermi  raced 0
+/tmp/racc/yosys/tests/sat/ram_memory.v	ram_memory	same	mossi 8 regs 4097 mem 0 nodi 20492 fermi  raced 0
+/tmp/racc/yosys/tests/fmt/always_full.v	always_full	noref	/tmp/racc/yosys/tests/fmt/always_full.v:8:3: Unknown $display-like format code: '%+'
+/tmp/racc/yosys/tests/memories/issue00710.v	top	same	mossi 8 regs 2 mem 1 nodi 9 fermi  raced 0
+/tmp/racc/yosys/tests/simple/mem2reg.v	mem2reg_test6	same	mossi 4 regs 0 mem 0 nodi 8 fermi  raced 0
+/tmp/racc/yosys/tests/hana/test_simulation_nand.v	f5_test	same	mossi 1 regs 0 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/yosys/tests/arch/analogdevices/asym_ram_sdp_write_wider.v	asym_ram_sdp_write_wider	same	mossi 3 regs 3 mem 1 nodi 16 fermi  raced 0
+/tmp/racc/yosys/tests/memories/wide_read_trans.v	test	same	mossi 31 regs 1 mem 1 nodi 33 fermi  raced 0
+/tmp/racc/yosys/tests/svinterfaces/svinterface_at_top_tb.v	svinterface_at_top_tb	noref	/tmp/racc/yosys/tests/svinterfaces/svinterface_at_top_tb.v:21:3: Cannot find file containing module: 'TopModule'
+/tmp/racc/yosys/tests/simple/loop_var_shadow.v	loop_var_shadow_top	same	mossi 0 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/hana/test_simulation_shifter.v	f10_test	same	mossi 8 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/opt/opt_share_mux_tree.v	opt_share_test	same	mossi 16 regs 0 mem 0 nodi 13 fermi  raced 0
+/tmp/racc/yosys/tests/simple/param_attr.v	uut_param_attr	same	mossi 1 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/sat/asserts.v	test	noref	/tmp/racc/yosys/tests/sat/asserts.v:13:1: Concurrent assertion has no clock (IEEE 1800-2023 16.16)
+/tmp/racc/yosys/tests/lut/map_cmp.v	top	noref	/tmp/racc/yosys/tests/lut/map_cmp.v:5:13: syntax error, unexpected '.'
+/tmp/racc/yosys/tests/opt/opt_share_extend.v	opt_share_test	same	mossi 16 regs 0 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/yosys/tests/arch/nexus/blockram_dc.v	sync_ram_sdp_dc	same	mossi 8 regs 1 mem 1 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/arch/ice40/spram.v	top	noref	/tmp/racc/yosys/tests/arch/ice40/spram.v:19:3: Procedural assignment to wire, perhaps intended var (IEEE 1800-2023 6.5): 'read_data'
+/tmp/racc/yosys/tests/techmap/clockgate_wide.v	dffe_wide_11	same	mossi 4 regs 1 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/sat/counters-repeat.v	counter2	same	mossi 0 regs 3 mem 0 nodi 192 fermi  raced 0
+/tmp/racc/yosys/tests/opt/opt_hier_test1.v	top	same	mossi 0 regs 0 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/arch/ecp5/rom.v	top	noref	/tmp/racc/yosys/tests/arch/ecp5/rom.v:9:5: Procedural assignment to wire, perhaps intended var (IEEE 1800-2023 6.5): 'data'
+/tmp/racc/yosys/tests/asicworld/code_tidbits_reg_combo_example.v	reg_combo_example	same	mossi 1 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/yosys/tests/simple/constpower.v	constpower	same	mossi 0 regs 0 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/yosys/tests/simple/fsm.v	fsm_test	same	mossi 4 regs 6 mem 0 nodi 65 fermi  raced 0
+/tmp/racc/yosys/tests/arch/quicklogic/qlf_k6n10f/meminit.v	top	same	mossi 0 regs 5 mem 0 nodi 2067 fermi  raced 0
+/tmp/racc/yosys/tests/memories/simple_sram_byte_en.v	generic_sram_byte_en	same	mossi 32 regs 2 mem 1 nodi 31 fermi  raced 0
+/tmp/racc/yosys/tests/various/setundef_selection_undriven.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/asicworld/code_tidbits_fsm_using_single_always.v	fsm_using_single_always	same	mossi 2 regs 3 mem 0 nodi 28 fermi  raced 0
+/tmp/racc/yosys/tests/simple/func_block.v	func_block_top	same	mossi 95 regs 0 mem 0 nodi 53 fermi  raced 0
+/tmp/racc/yosys/tests/opt/opt_share_add_sub.v	opt_share_test	same	mossi 16 regs 0 mem 0 nodi 3 fermi  raced 0
+/tmp/racc/yosys/tests/simple/process.v	uart	same	mossi 5 regs 2 mem 0 nodi 9 fermi  raced 0
+/tmp/racc/yosys/tests/opt/opt_hier_simple1.v	top	same	mossi 2 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/yosys/tests/sdc/alu_sub.v	wrapper	same	mossi 8 regs 5 mem 0 nodi 17 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr2728812a.v	sum_test	noref	/tmp/racc/iverilog/ivtest/ivltests/pr2728812a.v:16:19: Event control statement in this location requires --timing
+/tmp/racc/iverilog/ivtest/ivltests/sv_extern_method_in_class_fail.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_property_cassign_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_class_property_cassign_fail.v:21:14: Automatic lifetime variable not allowed in continuous assignment (IEEE 1800-2023 6.21): 'x'
+/tmp/racc/iverilog/ivtest/ivltests/pr905.v	bug	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh1384.v	test	stop	line 23: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_virtual_func_types.v	test	stop	line 81: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_cast_type_parameter_scope.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_extern_method_default.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_extern_method_default.v:15:11: Missing argument on non-defaulted argument 'a' in function call to FUNC 'd'
+/tmp/racc/iverilog/ivtest/ivltests/setuphold_hdl_ref_condition_fail.v	tb	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr910.v	MULT32	stop	line 15: process ALWAYSPOSTPONED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/unsized_signed_in_unsigned_expr.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/func_return_uarray.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh14.v	bug	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/enum_method_two_state_values.v	test	stop	line 45: NEQN is not supported
+/tmp/racc/iverilog/ivtest/ivltests/galan.v	stim	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1515168.v	extension_bug	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1528093.v	main	stop	line 9: constant 5.0 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/module_port_typedef_vector.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_var_block.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_ap_uarray_fail1.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_ap_uarray_fail1.v:9:9: Assignment pattern with too many elements
+/tmp/racc/iverilog/ivtest/ivltests/struct3.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_darray_assign_fail6.v	test	stop	variable test.d2: its type is not made of bits (real, string, class, queue, unpacked struct)
+/tmp/racc/iverilog/ivtest/ivltests/constfunc13.v	constfunc13	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_vif_nb_auto.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_vif_nb_auto.v:13:12: Delayed assignment in a non-inlined function/task requires --timing
+/tmp/racc/iverilog/ivtest/ivltests/pr1932444.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr567.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/pr567.v:3:18: CONST '1'h0' unexpected in assignment to unpacked array
+/tmp/racc/iverilog/ivtest/ivltests/pr1831724.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh1143a.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_foreach_dynamic_class_array.v	test	stop	line 23: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/pr1703959.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/ca_func.v	example	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1489570.v	bug	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/udp_ansi_initial_reg.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/automatic_events2.v	automatic_events	noref	/tmp/racc/iverilog/ivtest/ivltests/automatic_events2.v:27:3: Fork statements require --timing
+/tmp/racc/iverilog/ivtest/ivltests/func_return_uarray_2d.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/nb_ec_pv2.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/nb_ec_pv2.v:17:20: Unsupported: repeat event control
+/tmp/racc/iverilog/ivtest/ivltests/casesynth8.v	mux	same	mossi 3 regs 0 mem 0 nodi 17 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/readmemh5.v	main	noref	/tmp/racc/iverilog/ivtest/ivltests/readmemh5.v:35:5: $readmemh loading non-variable
+/tmp/racc/iverilog/ivtest/ivltests/assign_deq.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr3098439a.v	test	stop	line 12: SFORMAT is not supported
+/tmp/racc/iverilog/ivtest/ivltests/udp_output_reg.v	test	same	mossi 0 regs 1 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/scaled_real.v	main	noref	/tmp/racc/iverilog/ivtest/ivltests/scaled_real.v:4:14: syntax error, unexpected IDENTIFIER
+/tmp/racc/iverilog/ivtest/ivltests/setuphold_negative_window_hdl.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/setuphold_negative_window_hdl.v:21:5: Unsupported or unknown PLI call: '$shc_watch'
+/tmp/racc/iverilog/ivtest/ivltests/pr3054101h.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_darray_delete.v	test	stop	line 12: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_prop_shadow1.v	test	stop	line 20: CRESET with a type that is not a vector
+/tmp/racc/iverilog/ivtest/ivltests/inside_synth3.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/net_queue_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/net_queue_fail.v:5:8: Net 'x' data type must be 4-state integral or array/union/struct of such (IEEE 1800-2023 6.7.1)
+/tmp/racc/iverilog/ivtest/ivltests/pr1985582_std.v	top	stop	line 9: TIMED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/task_scope2.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_package_empty_item.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1696137.v	ExplodedArrays1	slow	piu' di 25 s
+/tmp/racc/iverilog/ivtest/ivltests/pr1752823b.v	top	stop	line 5: constant 0.0 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_cast_nonclass_fail.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/setup_hold_hdl_units.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/setup_hold_hdl_units.v:65:5: Unsupported or unknown PLI call: '$sh_watch'
+/tmp/racc/iverilog/ivtest/ivltests/comp1001_fail3.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/writememh2.v	main	stop	line 36: WRITEMEM is not supported
+/tmp/racc/iverilog/ivtest/ivltests/wait_condition_real_constant.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/wait_condition_real_constant.v:11:5: Wait statements require --timing
+/tmp/racc/iverilog/ivtest/ivltests/pr1701889.v	top	stop	line 5: constant 1.0 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/sv_type_identifier_parameter_type_decl_name.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_lval_concat_mixed.v	test	stop	line 44: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/real_op_fail.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/real_op_fail.v:5:13: syntax error, unexpected rand
+/tmp/racc/iverilog/ivtest/ivltests/br_gh99d.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_interface_identifier_member_name.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh105b.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr2202706c.v	top	stop	line 12: VALUEPLUSARGS is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_ps_type_cast2.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_interface_port_forwarding.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/escape2b.v	part2	DIES	Exception('ingresso sconosciuto 6A_A') jd.py:233 < jd.py:278 < jd.py:354
+/tmp/racc/iverilog/ivtest/ivltests/sv_extern_method_typedef.v	test	stop	line 34: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/setup_hold_cond_data.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/setup_hold_cond_data.v:23:5: Unsupported or unknown PLI call: '$sh_watch'
+/tmp/racc/iverilog/ivtest/ivltests/rl_pow.v	top	stop	line 9: constant 1.0 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_rtoi.v	vhdl_rtoi_testbench	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_rtoi.v:23:13: Can't resolve module reference: 'vhdl_rtoi'
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_return.v	test	stop	line 17: CRESET with a type that is not a vector
+/tmp/racc/iverilog/ivtest/ivltests/pr1812297.v	ftop	noref	/tmp/racc/iverilog/ivtest/ivltests/pr1812297.v:24:27: Can't find definition of scope/variable: 'ttop'
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_nandg_bit.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_nandg_bit.v:48:3: Cannot find file containing module: 'nand_gate'
+/tmp/racc/iverilog/ivtest/ivltests/br_gh1321.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1978358c.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh782a.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/br_gh782a.v:5:10: Cannot find include file: 'ivltests/br_gh782a.vi'
+/tmp/racc/iverilog/ivtest/ivltests/setuphold_delayed_data_burst.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/setuphold_delayed_data_burst.v:15:9: Unsupported or unknown PLI call: '$my_monitor'
+/tmp/racc/iverilog/ivtest/ivltests/automatic_static_block.v	automatic_static_block	stop	automatic_static_block.clk: a loop of logic without a register
+/tmp/racc/iverilog/ivtest/ivltests/sv_darray_copy_empty1.v	test	stop	line 6: CRESET with a type that is not a vector
+/tmp/racc/iverilog/ivtest/ivltests/recovery_cond_data_fail.v	tb	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr2119622.v	shift	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/genvar_loop_decl_port_expr.v	port	noref	Specified --top-module 'port' was not found in design.
+/tmp/racc/iverilog/ivtest/ivltests/comment1.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_queue_prop_elem.v	test	stop	line 62: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sched2.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr2809288.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/pr2809288.v:5:5: Non-genvar used in generate for: 'i'
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_cast_prop.v	test	stop	line 41: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/br_gh127e.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/br_gh127e.v:21:12: Unsupported: Inout port connection 'out' to inout signal requires 2 bits, but connection's VARREF 'o1' generates 1 bits.
+/tmp/racc/iverilog/ivtest/ivltests/contrib8.3.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/contrib8.3.v:22:1: Cannot find file containing module: 'MUX_REG_8x8'
+/tmp/racc/iverilog/ivtest/ivltests/mix_reset.v	main	same	mossi 0 regs 1 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sdw_instmod1.v	main	same	mossi 0 regs 2 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/vlog95_port_alias_instance.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/vlog95_port_alias_instance.v:30:15: Unsupported tristate construct: ARG
+/tmp/racc/iverilog/ivtest/ivltests/modulus.v	top	same	mossi 0 regs 1 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/random.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/enum_ports.v	test_unit	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/line_directive.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr987.v	main	noref	/tmp/racc/iverilog/ivtest/ivltests/pr987.v:17:11: Support for disable by name of task or block requires --timing
+/tmp/racc/iverilog/ivtest/ivltests/sdf_interconnect_increment_subtract.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sdf_interconnect_increment_subtract.v:17:10: Unsupported or unknown PLI call: '$accum_check'
+/tmp/racc/iverilog/ivtest/ivltests/br918a.v	br918a	noref	/tmp/racc/iverilog/ivtest/ivltests/br918a.v:10:31: Unsupported: Assignments with signal strength with LHS of type: SEL
+/tmp/racc/iverilog/ivtest/ivltests/pr530b.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/bitsel8.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/task_nonansi_fail7.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/task_nonansi_fail7.v:9:17: Duplicate declaration of signal: 'x'
+/tmp/racc/iverilog/ivtest/ivltests/pr2922063.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/enum_next.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/spar_in_gen_if.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/spar_in_gen_if.v:4:7: Expecting expression to be constant, but variable isn't const: 'sparam'
+/tmp/racc/iverilog/ivtest/ivltests/sv_end_labels_unnamed.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_end_labels_unnamed.v:7:9: syntax error, unexpected ':'
+/tmp/racc/iverilog/ivtest/ivltests/sv_extern_method_package.v	m	stop	line 30: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/br_gh99i.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/vpi_callback_object_values1.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/vpi_callback_object_values1.v:8:5: Unsupported or unknown PLI call: '$watch_value'
+/tmp/racc/iverilog/ivtest/ivltests/pr531b.v	example	stop	line 22: process ALWAYSPOSTPONED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/setuphold_cond_negedge.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/setuphold_cond_negedge.v:12:1: Unsupported or unknown PLI call: '$shc_population'
+/tmp/racc/iverilog/ivtest/ivltests/check_constant_7.v	top_module	noref	/tmp/racc/iverilog/ivtest/ivltests/check_constant_7.v:7:9: Expecting expression to be constant, but variable isn't const: 'N'
+/tmp/racc/iverilog/ivtest/ivltests/sv_named_type_typedef_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_named_type_typedef_fail.v:4:11: Can't find typedef/interface: 'missing_type'
+/tmp/racc/iverilog/ivtest/ivltests/pr2848986.v	top	stop	variable top.evt: its type is not made of bits (real, string, class, queue, unpacked struct)
+/tmp/racc/iverilog/ivtest/ivltests/sv_function_call_unit_import_precedence.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_task_call_object_shadow.v	test	stop	line 25: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_typedef_darray_base3.v	test	stop	line 17: CMETHODHARD is not supported
+/tmp/racc/iverilog/ivtest/ivltests/pr1992729.v	main	stop	line 17: constant 2.0 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/pr2801134.v	top	stop	top.yl: an `initial` that reads top.y, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_prop_nest_real1.v	test	stop	line 20: CRESET with a type that is not a vector
+/tmp/racc/iverilog/ivtest/ivltests/constfunc8.v	constfunc8	noref	/tmp/racc/iverilog/ivtest/ivltests/constfunc8.v:10:7: syntax error, unexpected IDENTIFIER-for-type
+/tmp/racc/iverilog/ivtest/ivltests/sv_type_identifier_module_name.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/struct2.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_deferred_assert2.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/scanf3.v	main	stop	line 10: SSCANF is not supported
+/tmp/racc/iverilog/ivtest/ivltests/automatic_error14.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr3366217a.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/pr3366217a.v:3:28: Enum value exceeds width of enum type (IEEE 1800-2023 6.19)
+/tmp/racc/iverilog/ivtest/ivltests/vpi_class_array_pattern_prefix.v	test	stop	line 24: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_vif_null.v	test	stop	line 18: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_queue_oob_real.v	test	stop	line 10: CMETHODHARD is not supported
+/tmp/racc/iverilog/ivtest/ivltests/writememb1.v	main	noref	/tmp/racc/iverilog/ivtest/ivltests/writememb1.v:36:7: Unsupported LHS tristate construct: ARRAYSEL
+/tmp/racc/iverilog/ivtest/ivltests/named_event_negedge_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/named_event_negedge_fail.v:8:5: Event control statement in this location requires --timing
+/tmp/racc/iverilog/ivtest/ivltests/sdf_interconnect_increment.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sdf_interconnect_increment.v:28:12: Unsupported or unknown PLI call: '$check_increment_paths'
+/tmp/racc/iverilog/ivtest/ivltests/pr2029336.v	testbench	stop	line 47: FOPEN is not supported
+/tmp/racc/iverilog/ivtest/ivltests/pr2951657.v	m	stop	m.x: read and written with <= in the same `initial`
+/tmp/racc/iverilog/ivtest/ivltests/rtran.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/rtran.v:9:7: Unsupported: Verilog 1995 gate primitive: rtran
+/tmp/racc/iverilog/ivtest/ivltests/br_gh130a.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/br_gh130a.v:8:16: Implicit conversion to enum 'enum test.enum_type' from 'bit[31:0]' (IEEE 1800-2023 6.19.3)
+/tmp/racc/iverilog/ivtest/ivltests/ca_pow_synth.v	top	stop	line 11: constant 0.0 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/br1029a.v	top	stop	line 4: constant 0.40000000000000002 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/pr2590274b.v	w_time	noref	/tmp/racc/iverilog/ivtest/ivltests/pr2590274b.v:11:48: Unsupported or unknown PLI call: '$abstime'
+/tmp/racc/iverilog/ivtest/ivltests/resolv1.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/recrem_hdl_history.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/recrem_hdl_history.v:3:10: Cannot find include file: 'ivltests/recrem_cells.vh'
+/tmp/racc/iverilog/ivtest/ivltests/unary_nor.v	main	stop	main.error: an `initial` that reads main.result, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/iint_test.v	ibyte_test	stop	line 33: RAND is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_constructor_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_class_constructor_fail.v:12:9: Missing argument on non-defaulted argument 'x' in function call to FUNC 'new'
+/tmp/racc/iverilog/ivtest/ivltests/for3.16A.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/task_return_fail2.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/task_return_fail2.v:9:7: Return isn't legal under fork (IEEE 1800-2023 9.2.3)
+/tmp/racc/iverilog/ivtest/ivltests/br918d.v	br918d	noref	/tmp/racc/iverilog/ivtest/ivltests/br918d.v:8:34: Unsupported: Assignments with signal strength with LHS of type: SEL
+/tmp/racc/iverilog/ivtest/ivltests/sdf4.v	tb	stop	line 26: process ALWAYSPOSTPONED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sdf_interconnect_accumulated_state.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sdf_interconnect_accumulated_state.v:18:12: Unsupported or unknown PLI call: '$accum_check'
+/tmp/racc/iverilog/ivtest/ivltests/fdisplay3.v	fdisplay3	noref	/tmp/racc/iverilog/ivtest/ivltests/fdisplay3.v:28:17: Can't find definition of variable: 'fdisplay3'
+/tmp/racc/iverilog/ivtest/ivltests/sv_queue_oob_string.v	test	stop	line 10: CMETHODHARD is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_queue_find_locators_ext.v	top	stop	line 17: CMETHODHARD is not supported
+/tmp/racc/iverilog/ivtest/ivltests/pullupdown2.v	pullupdown	stop	pullupdown.error: an `initial` that reads pullupdown.pull_up_1, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/land4.v	main	stop	line 41: process ALWAYSPOSTPONED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_interface_port_unmodported_missing_type_fail.v	bus_user	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_interface_port_unmodported_missing_type_fail.v:8:4: Can't find typedef/interface: 'missing_if'
+/tmp/racc/iverilog/ivtest/ivltests/br917d.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_prop_class_name.v	test	stop	line 25: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/pr509.v	example	noref	/tmp/racc/iverilog/ivtest/ivltests/pr509.v:7:15: Wire inputs its own output, creating circular logic (wire x=x)
+/tmp/racc/iverilog/ivtest/ivltests/sv_darray_nest4.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/integer5.v	test	stop	test.error: an `initial` that reads test.result1, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/sv_streaming_concat_split_fail.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_var_module_inout2.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_var_module_inout2.v:4:13: Input/output/inout does not appear in port list: 'x'
+/tmp/racc/iverilog/ivtest/ivltests/sv_timeunit_prec3c.v	check3	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_vif_port.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_vif_port.v:55:14: Unsupported tristate construct: MEMBERSEL 'undriven' in function getEnExprBasedOnOriginalp
+/tmp/racc/iverilog/ivtest/ivltests/sv_byte_array_string1.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/specparam_override_fail.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/specparam_override_fail.v:13:25: Instance attempts to override 'BODY' as a parameter, but it is a variable
+/tmp/racc/iverilog/ivtest/ivltests/sv_queue_vec_bounded.v	top	stop	line 30: constant \"/tmp/racc/iverilog/ivtest/ivltests/sv_queue_vec_bounded.v\" is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/attrib_expr.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/param_eq3.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/struct8.v	main	stop	main.bar: read and written with <= in the same `initial`
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_static_queue_darray.v	test	stop	line 23: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/ga_xor.v	main	stop	main.error: an `initial` that reads main.out, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/simparam.v	lower	noref	/tmp/racc/iverilog/ivtest/ivltests/simparam.v:20:14: Unsupported or unknown PLI call: '$simparam'
+/tmp/racc/iverilog/ivtest/ivltests/parpkg_test3.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh792.v	test	stop	line 19: assignment to a WILDCARDSEL
+/tmp/racc/iverilog/ivtest/ivltests/signed1.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/clkgen_net.v	clkgen	noref	/tmp/racc/iverilog/ivtest/ivltests/clkgen_net.v:16:4: Support for disable by name of task or block requires --timing
+/tmp/racc/iverilog/ivtest/ivltests/sv_type_identifier_module_forward_instance.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh1793b.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/assign_op_signed7.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/credence20041209.v	vtest	stop	line 36: ADDD is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_extern_method_port_dir_fail.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/bitp1.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1832097a.v	test	stop	line 13: ASSIGNFORCE is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_cast_darray.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_cast_darray.v:20:21: Unsupported: static cast to 'bit[63:0]' from 'byte$[]'
+/tmp/racc/iverilog/ivtest/ivltests/paired_timing_gate_signed_sdf.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/paired_timing_gate_signed_sdf.v:40:5: Unsupported or unknown PLI call: '$shc_watch'
+/tmp/racc/iverilog/ivtest/ivltests/sv_type_identifier_named_constructor_argument.v	test	stop	line 25: CRESET with a type that is not a vector
+/tmp/racc/iverilog/ivtest/ivltests/sv_pure_virtual_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_pure_virtual_fail.v:8:31: Illegal to have 'pure virtual' in non-virtual class (IEEE 1800-2023 8.21)
+/tmp/racc/iverilog/ivtest/ivltests/struct_packed_sysfunct.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_named_arg_func_fail4.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_named_arg_func_fail4.v:12:18: syntax error, unexpected INTEGER NUMBER, expecting '.'
+/tmp/racc/iverilog/ivtest/ivltests/sv_unit1a.v	test1	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_unit1a.v:4:1: Unsupported: `default_nettype of other than none or wire: '`default_nettype tri1'
+/tmp/racc/iverilog/ivtest/ivltests/sv_queue_ap_method.v	test	stop	line 19: CMETHODHARD is not supported
+/tmp/racc/iverilog/ivtest/ivltests/setuphold_sdf_cond_exact.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/setuphold_sdf_cond_exact.v:17:1: Unsupported or unknown PLI call: '$shc_exact_set'
+/tmp/racc/iverilog/ivtest/ivltests/dumpvars.v	submod	stop	submod.a: an `initial` that reads submod.b, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/struct3b.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh1122.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/br_gh1122.v:11:12: Unsupported: Verilog 1995 gate primitive: tranif0
+/tmp/racc/iverilog/ivtest/ivltests/inout2.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_type_identifier_hier_queue_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_type_identifier_hier_queue_fail.v:11:32: Syntax error: Range ':', '+:' etc are not allowed in the instance part of a dotted reference
+/tmp/racc/iverilog/ivtest/ivltests/sv_var_for.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_test4.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_test4.v:4:4: Cannot find file containing module: 'dummy'
+/tmp/racc/iverilog/ivtest/ivltests/sv_named_arg_func4.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr3366217i.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/setup_hold_cond_condition_only.v	tb	noref	/tmp/racc/iverilog/ivtest/ivltests/setup_hold_cond_condition_only.v:22:5: Unsupported or unknown PLI call: '$sh_watch'
+/tmp/racc/iverilog/ivtest/ivltests/analog2.v	main	noref	/tmp/racc/iverilog/ivtest/ivltests/analog2.v:2:3: syntax error, unexpected IDENTIFIER
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_expr1.v	main	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_expr1.v:6:4: Cannot find file containing module: 'subtract'
+/tmp/racc/iverilog/ivtest/ivltests/urand_r3.v	top	stop	line 6: process ALWAYSPOSTPONED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/pr2605006.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br1001.v	topmod	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_statement_label_multiple_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_statement_label_multiple_fail.v:7:15: syntax error, unexpected ':'
+/tmp/racc/iverilog/ivtest/ivltests/module_nonansi_enum1.v	test	same	mossi 0 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr547.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/timing_delayed_bit_ports.v	tb	stop	tb.failed: an `initial` that reads tb.wa1, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/setup_cond_reference_fail.v	tb	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_real.v	vhdl_real_testbench	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_real.v:23:13: Can't resolve module reference: 'vhdl_real'
+/tmp/racc/iverilog/ivtest/ivltests/land2.v	land2	noref	/tmp/racc/iverilog/ivtest/ivltests/land2.v:63:11: Event control statement in this location requires --timing
+/tmp/racc/iverilog/ivtest/ivltests/br_gh889.v	tb	stop	line 21: process ALWAYSPOSTPONED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_uadd23_bit.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_uadd23_bit.v:43:3: Cannot find file containing module: 'uadd23'
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_not23_bit.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_not23_bit.v:37:3: Cannot find file containing module: 'not23'
+/tmp/racc/iverilog/ivtest/ivltests/con_tri.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/unary_minus2.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_gh418.v	m	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/always3.1.1E.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/always3.1.10A.v	main	stop	line 27: a process that starts on EVENT is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_foreach4.v	main	stop	line 81: CNEW is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_class_param_static_recurse_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_class_param_static_recurse_fail.v:11:12: Exceeded maximum --module-recursion-depth of 100
+/tmp/racc/iverilog/ivtest/ivltests/sv_darray_last_read_fail.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/sv_darray_last_read_fail.v:8:23: Unsupported: Unbounded ('$') outside of queue or string operations
+/tmp/racc/iverilog/ivtest/ivltests/implicit-port1.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/wreal.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/wreal.v:56:20: Can't find typedef/interface: 'wreal'
+/tmp/racc/iverilog/ivtest/ivltests/defparam2.v	target	noref	/tmp/racc/iverilog/ivtest/ivltests/defparam2.v:17:22: Unsupported: defparam with arrayed instance
+/tmp/racc/iverilog/ivtest/ivltests/wait_fork.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/wait_fork.v:8:5: Fork statements require --timing
+/tmp/racc/iverilog/ivtest/ivltests/constconcat1.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/constconcat1.v:78:9: Unsupported tristate construct (not in propagation graph): VARREF 'm'
+/tmp/racc/iverilog/ivtest/ivltests/sv_named_arg_func2.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/fork_join_dis.v	top	noref	/tmp/racc/iverilog/ivtest/ivltests/fork_join_dis.v:36:5: Support for disable by name of task or block requires --timing
+/tmp/racc/iverilog/ivtest/ivltests/generate_timeunit.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/generate_timeunit.v:9:5: syntax error, unexpected timeunit
+/tmp/racc/iverilog/ivtest/ivltests/br1025.v	bug	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr707.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1717361.v	adding	same	mossi 0 regs 2 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/br_ml20181012b.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/br_ml20181012b.v:3:5: Unsized packed dimension '[]' is only legal in a DPI import (IEEE 1800-2023 A.2.2.1)
+/tmp/racc/iverilog/ivtest/ivltests/implicit_cast5.v	implicit_cast	stop	line 102: constant -7.0 is not a number of two values
+/tmp/racc/iverilog/ivtest/ivltests/pr2986497.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/time3.v	main	same	mossi 0 regs 2 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/dotinid.v	m	same	mossi 0 regs 0 mem 0 nodi 1 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1690058.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pow_unsigned_base_signed_exp.v	test	stop	test.failed: an `initial` that reads test.w8, which is not a register
+/tmp/racc/iverilog/ivtest/ivltests/modpath_timezero_edge.v	test	stop	line 30: TIME is not supported
+/tmp/racc/iverilog/ivtest/ivltests/sv_ap_uarray_single1.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_enum_method_case_width.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/hold_cond_data_fail.v	tb	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/partsel_invalid_idx5.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/partsel_invalid_idx5.v:9:16: Can't find definition of variable: 'does_not_exist'
+/tmp/racc/iverilog/ivtest/ivltests/br_gh435.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr487.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/casesynth7.v	mux	same	mossi 3 regs 6 mem 0 nodi 25 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/vhdl_xorg_stdlogic.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/vhdl_xorg_stdlogic.v:83:3: Cannot find file containing module: 'xor_gate'
+/tmp/racc/iverilog/ivtest/ivltests/br_gh1323_top.v	br_gh1323_top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/sv_const1.v	test	stop	variable test.x: its type is not made of bits (real, string, class, queue, unpacked struct)
+/tmp/racc/iverilog/ivtest/ivltests/pr1988302.v	main	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pr1623097.v	top	stop	line 17: process ALWAYSPOSTPONED is not supported
+/tmp/racc/iverilog/ivtest/ivltests/uwire_fail2.v	top	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/pow_reg_signed.v	test	stop	line 16: POWD is not supported
+/tmp/racc/iverilog/ivtest/ivltests/binary_nand_nor1.v	test	noref	/tmp/racc/iverilog/ivtest/ivltests/binary_nand_nor1.v:7:33: Syntax error: '~&' is not a 'nand' binary operator, but a unary '~ &'
+/tmp/racc/iverilog/ivtest/ivltests/sv_assign_pattern_keyed_init.v	test	same	mossi 0 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/iverilog/ivtest/ivltests/initmod.v	main	stop	line 35: too many steps, or a loop whose number of rounds is not constant
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/stereovision0.v	sv_chip0_hierarchy_no_mem	same	mossi 148 regs 2155 mem 0 nodi 3621 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_37.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_37.v:958:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Large_Designs/MLP/shared_verilog/noc_router_adapter_block.v	noc_router_adapter_block	same	mossi 0 regs 9 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/clstm_like.large.v	C_LSTM_datapath	slow	piu' di 25 s
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_015bits.v	adder_top	same	mossi 16 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/opencores/verilog/rc4.v	rc4	slow	piu' di 25 s
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_star/verilog/traffic_generator.v	traffic_generator	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_star/verilog/traffic_generator.v:30:1: Cannot find file containing module: 'fir'
+/tmp/racc/vtr/vtr_flow/benchmarks/fpu/softlogic/dscg.v	dscg	same	mossi 63 regs 656 mem 0 nodi 13146 fermi  raced 16
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios_proxy/proxy.8.v	xor_module	same	mossi 1 regs 1 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_024.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/simple_32_noc_star/verilog/traffic_generator.v	traffic_generator	same	mossi 9 regs 2 mem 0 nodi 8 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_016bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_016bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_054bits.v	adder_top	same	mossi 55 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_002bits.v	adder_top	same	mossi 3 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_031bits.v	adder_top	same	mossi 32 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_045bits.v	adder_top	same	mossi 46 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_nearest_neighbor/verilog/traffic_generator.v	traffic_generator	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_nearest_neighbor/verilog/traffic_generator.v:30:1: Cannot find file containing module: 'fir'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_154bits.v	adder_top	same	mossi 155 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_034.v	surround_with_regs	same	mossi 28 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_053bits.v	adder_top	same	mossi 54 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_111.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_088.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 18 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios_proxy/proxy.7.v	fsm	stop	fsm.next_state: made with both = and <= by a clocked process and read by another one
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/arm_core.v	arm_core	same	mossi 154 regs 248 mem 16 nodi 3644 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_093.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 22 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_22.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_22.v:639:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/vexriscv/VexRiscvFullNoMmuNoCache.v	VexRiscvFullNoMmuNoCache	same	mossi 93 regs 146 mem 1 nodi 1265 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/conv_layer.v	conv_layer	same	mossi 0 regs 1027 mem 56 nodi 4642 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_051bits.v	adder_top	same	mossi 52 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_048bits.v	adder_top	same	mossi 49 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/summary/pipelined_fft_64.v	USFFT64_2B	same	mossi 6 regs 159 mem 3 nodi 1098 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_32_noc_clique/verilog/traffic_processor.v	traffic_processor	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_32_noc_clique/verilog/traffic_processor.v:33:1: Cannot find file containing module: 'sha1'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_001bits.v	adder_top	same	mossi 2 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_31.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_31.v:810:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_13.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_13.v:464:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_034bits.v	adder_top	same	mossi 35 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_124.v	surround_with_regs	same	mossi 29 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/simple_64_noc_star/verilog/simple_64_noc_star.v	simple_64_noc_star	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/simple_64_noc_star/verilog/simple_64_noc_star.v:723:1: Mixing positional and .*/named instantiation connection (IEEE 1800-2023 23.3.2)
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_006bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_006bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_32_noc_star/verilog/complex_32_noc_star.v	complex_32_noc_star	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_32_noc_star/verilog/complex_32_noc_star.v:402:1: Mixing positional and .*/named instantiation connection (IEEE 1800-2023 23.3.2)
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_150bits.v	adder_top	same	mossi 151 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_074.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 14 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_040bits.v	adder_top	same	mossi 41 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_128bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_128bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/fpu/hardlogic/dscg.v	dscg	noref	/tmp/racc/vtr/vtr_flow/benchmarks/fpu/hardlogic/dscg.v:57:1: Cannot find file containing module: 'fpu_add'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/cmu_DFT/verilog/64-16bit-fixed-JACM.v	memMod	same	mossi 16 regs 1 mem 1 nodi 1 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_018bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_018bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_007bits.v	adder_top	same	mossi 8 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_009bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_009bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/vexriscv/VexRiscvLinuxBalanced.v	VexRiscvLinuxBalanced	same	mossi 36 regs 438 mem 8 nodi 2889 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_004bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_004bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_064bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_064bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_15.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_15.v:494:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_091.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 18 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_pipe_44.v	fir	same	mossi 19 regs 134 mem 0 nodi 294 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/multipliers/mult_9x9.v	mult_nxn	same	mossi 18 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_058.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_001.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_024bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_024bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/bwave_like.fixed.large.v	sp_ram	same	mossi 32 regs 1 mem 1 nodi 1 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_4_noc_1D_chain/verilog/complex_4_noc_1D_chain.v	complex_4_noc_1D_chain	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_4_noc_1D_chain/verilog/complex_4_noc_1D_chain.v:126:1: Mixing positional and .*/named instantiation connection (IEEE 1800-2023 23.3.2)
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_100bits.v	adder_top	same	mossi 101 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_128bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_128bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_024bits.v	adder_top	same	mossi 25 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_64_noc_clique/verilog/traffic_processor.v	traffic_processor	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_64_noc_clique/verilog/traffic_processor.v:33:1: Cannot find file containing module: 'sha1'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_113.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_nearest_neighbor/verilog/traffic_processor.v	traffic_processor	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_nearest_neighbor/verilog/traffic_processor.v:33:1: Cannot find file containing module: 'sha1'
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/reduction_layer.v	reduction_layer	same	mossi 17 regs 134 mem 1 nodi 1346 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/single_wire.v	top	same	mossi 1 regs 0 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_26.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_26.v:717:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Large_Designs/MLP/MLP_2_phase_optimization/MLP_2_phase_optimization_step_1/verilog/mlp_two_phase_optimization_step_one.v	mlp_two_phase_optimization_step_one	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Large_Designs/MLP/MLP_2_phase_optimization/MLP_2_phase_optimization_step_1/verilog/mlp_two_phase_optimization_step_one.v:274:1: Mixing positional and .*/named ins
+/tmp/racc/vtr/vtr_flow/benchmarks/vexriscv/VexRiscvThreeStagesMDfast.v	StreamFifoLowLatency	same	mossi 36 regs 2 mem 0 nodi 18 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_108bits.v	adder_top	same	mossi 109 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_011.v	surround_with_regs	same	mossi 29 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_028bits.v	adder_top	same	mossi 29 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_046.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_032bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_032bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/stereovision3.v	sv_chip3_hierarchy_no_mem	same	mossi 14 regs 20 mem 0 nodi 319 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/adder_4bit/adder_4bit.v	top	same	mossi 5 regs 0 mem 0 nodi 20 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/multipliers/mult_7x7.v	mult_nxn	same	mossi 14 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_114.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/dual_clock_counters/dual_clock_counters.v	top	same	mossi 8 regs 2 mem 0 nodi 14 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_012bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_012bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/simple_16_noc_1D_chain/verilog/traffic_generator.v	traffic_generator	same	mossi 9 regs 2 mem 0 nodi 8 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/vexriscv/VexRiscvThreeStages.v	StreamFifoLowLatency	same	mossi 36 regs 2 mem 0 nodi 18 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_005bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_005bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/open_cores/verilog/processed_files/output/pipelined_fft_64.v	USFFT64_2B	same	mossi 6 regs 159 mem 3 nodi 1098 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_32.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_32.v:801:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_156bits.v	adder_top	same	mossi 157 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_065bits.v	adder_top	same	mossi 66 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_008bits.v	adder_top	same	mossi 9 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_64_noc_clique/verilog/spread_64_noc_clique.v	spread_64_noc_clique	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_64_noc_clique/verilog/spread_64_noc_clique.v:868:1: Mixing positional and .*/named instantiation connection (IEEE 1800-2023 23.3.2)
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/simple_64_noc_star/verilog/traffic_generator.v	traffic_generator	same	mossi 9 regs 2 mem 0 nodi 8 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_068bits.v	adder_top	same	mossi 69 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_136bits.v	adder_top	same	mossi 137 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/microbenchmarks/complex_mult_20.v	complex_mult_20	same	mossi 82 regs 2 mem 0 nodi 16 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_042.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_020bits.v	adder_top	same	mossi 21 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_005bits.v	adder_top	same	mossi 6 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_46.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_46.v:1111:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_013bits.v	adder_top	same	mossi 14 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/mkDelayWorker32B.v	mkDelayWorker32B	noref	/tmp/racc/vtr/vtr_flow/benchmarks/verilog/mkDelayWorker32B.v:6497:1: Cannot find file containing module: 'dual_port_ram'
+/tmp/racc/vtr/vtr_flow/benchmarks/vexriscv/VexRiscvLinuxBalancedSmp.v	VexRiscvLinuxBalancedSmp	same	mossi 10 regs 477 mem 9 nodi 3172 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_021bits.v	adder_top	same	mossi 22 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_099.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 18 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_49.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_49.v:1192:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_075bits.v	adder_top	same	mossi 76 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/freecores/mips_16.v	mips_16_core_top	same	mossi 8 regs 13 mem 1 nodi 220 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_pipe_21.v	fir	same	mossi 19 regs 67 mem 0 nodi 148 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_41.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_41.v:1036:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_27.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_27.v:741:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/vexriscv/VexRiscvFull.v	VexRiscvFull	same	mossi 8 regs 387 mem 9 nodi 2330 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/simple_8_noc_1D_chain/verilog/traffic_generator.v	traffic_generator	same	mossi 9 regs 2 mem 0 nodi 8 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_12.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_12.v:431:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/fpu/softlogic/fir.v	fir	same	mossi 32 regs 580 mem 0 nodi 11575 fermi  raced 14
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/multiclock_output_and_latch.v	multiclock_output_and_latch	same	mossi 1 regs 3 mem 0 nodi 9 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_046bits.v	adder_top	same	mossi 47 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_8_noc_1D_chain/verilog/traffic_generator.v	traffic_generator	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_8_noc_1D_chain/verilog/traffic_generator.v:30:1: Cannot find file containing module: 'fir'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_43.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_43.v:1066:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_013bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_013bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_112bits.v	adder_top	same	mossi 113 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_032bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_032bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_010bits.v	adder_top	same	mossi 11 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_022bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_022bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/shared_verilog/noc_router_adapter_block.v	noc_router_adapter_block	same	mossi 0 regs 9 mem 0 nodi 0 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_084bits.v	adder_top	same	mossi 85 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_087.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_017.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/raygentop_nolatches.v	paj_raygentop_hierarchy_no_mem	noref	/tmp/racc/vtr/vtr_flow/benchmarks/verilog/raygentop_nolatches.v:519:1: Cannot find file containing module: 'single_port_ram'
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/shared_verilog/master_interface.v	master_interface	same	mossi 39 regs 16 mem 0 nodi 42 fermi  raced 1
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/summary/rc4.v	rc4	slow	piu' di 25 s
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_014bits.v	adder_top	same	mossi 15 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_140bits.v	adder_top	same	mossi 141 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/regfile_4x8/regfile_4x8.v	top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/regfile_4x8/regfile_4x8.v:25:28: Dotted reference to instance that refers to missing module/interface: 'dual_port_ram'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_043.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 22 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_138bits.v	adder_top	same	mossi 139 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_42.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_42.v:1042:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_127.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 18 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_2_noc_1D_chain/verilog/complex_2_noc_1D_chain.v	complex_2_noc_1D_chain	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_2_noc_1D_chain/verilog/complex_2_noc_1D_chain.v:96:1: Mixing positional and .*/named instantiation connection (IEEE 1800-2023 23.3.2)
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_090bits.v	adder_top	same	mossi 91 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/shared_verilog/register.v	register	same	mossi 32 regs 1 mem 0 nodi 2 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_026bits.v	adder_top	same	mossi 27 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_64_noc_2D_chain/verilog/traffic_processor.v	traffic_processor	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/spread_64_noc_2D_chain/verilog/traffic_processor.v:33:1: Cannot find file containing module: 'sha1'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_037.v	surround_with_regs	same	mossi 30 regs 2 mem 0 nodi 12 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_048bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_048bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/fpu/softlogic/bgm.v	bgm	same	mossi 32 regs 1617 mem 0 nodi 32635 fermi  raced 40
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_028bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_2L_028bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_34.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_34.v:895:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_022bits.v	adder_top	same	mossi 23 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_131bits.v	adder_top	same	mossi 132 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_009bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_009bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_2_noc_1D_chain/verilog/traffic_generator.v	traffic_generator	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_2_noc_1D_chain/verilog/traffic_generator.v:30:1: Cannot find file containing module: 'fir'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_123bits.v	adder_top	same	mossi 124 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Large_Designs/MLP/shared_verilog/simple_dispatcher.v	dispatcher	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Large_Designs/MLP/shared_verilog/simple_dispatcher.v:188:1: Cannot find file containing module: 'single_port_ram'
+/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/mult_8x8/mult_8x8.v	top	same	mossi 16 regs 3 mem 0 nodi 26 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/seq_fsm_detect/seq_fsm_detect.v	top	same	mossi 1 regs 1 mem 0 nodi 14 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/tpu_like.small.ws.v	top	same	mossi 288 regs 2697 mem 34 nodi 9965 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_star/verilog/complex_64_noc_star.v	complex_64_noc_star	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_star/verilog/complex_64_noc_star.v:479:1: Version control conflict marker in file
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_10.v	fir	same	mossi 19 regs 17 mem 0 nodi 59 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/fpu/hardlogic/bgm.v	bgm	noref	/tmp/racc/vtr/vtr_flow/benchmarks/fpu/hardlogic/bgm.v:99:1: Cannot find file containing module: 'fpu_mul'
+/tmp/racc/vtr/vtr_flow/benchmarks/vexriscv/MuraxDhrystoneReady.v	Murax	stop	line 1891: RAND is not supported
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_025.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 11 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_52.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_52.v:1227:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/ch_intrinsics.v	memset	noref	/tmp/racc/vtr/vtr_flow/benchmarks/verilog/ch_intrinsics.v:32:26: Dotted reference to instance that refers to missing module/interface: 'single_port_ram'
+/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/sp_ram_8x8/sp_ram_8x8.v	top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/func_sim/sp_ram_8x8/sp_ram_8x8.v:21:29: Dotted reference to instance that refers to missing module/interface: 'single_port_ram'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_089bits.v	adder_top	same	mossi 90 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_062.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Large_Designs/MLP/MLP_2/verilog/mlp_2.v	mlp_2	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Large_Designs/MLP/MLP_2/verilog/mlp_2.v:383:1: Mixing positional and .*/named instantiation connection (IEEE 1800-2023 23.3.2)
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_pipe_42.v	fir	same	mossi 19 regs 129 mem 0 nodi 282 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_017bits.v	adder_top	same	mossi 18 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_152bits.v	adder_top	same	mossi 153 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_pipe_15.v	fir	same	mossi 19 regs 47 mem 0 nodi 107 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_089.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 14 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/simple_32_noc_star/verilog/traffic_processor.v	traffic_processor	same	mossi 33 regs 2 mem 0 nodi 11 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_047bits.v	adder_top	same	mossi 48 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_120.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/attention_layer.v	adder_fp	noref	/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/attention_layer.v:167:9: syntax error, unexpected soft, expecting '('
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_021.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_022bits.v	adder_tree_top	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/adder_trees/verilog/adder_tree_3L_022bits.v:4:2: syntax error, unexpected INTEGER NUMBER
+/tmp/racc/vtr/vtr_flow/benchmarks/microbenchmarks/d_flip_flop.v	d_flip_flop	noref	/tmp/racc/vtr/vtr_flow/benchmarks/microbenchmarks/d_flip_flop.v:12:9: Procedural assignment to wire, perhaps intended var (IEEE 1800-2023 6.5): 'd'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_059.v	surround_with_regs	same	mossi 29 regs 2 mem 0 nodi 15 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_116.v	surround_with_regs	same	mossi 28 regs 2 mem 0 nodi 20 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_139bits.v	adder_top	same	mossi 140 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_star/verilog/traffic_processor.v	traffic_processor	noref	/tmp/racc/vtr/vtr_flow/benchmarks/noc/Synthetic_Designs/complex_64_noc_star/verilog/traffic_processor.v:33:1: Cannot find file containing module: 'sha1'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_105bits.v	adder_top	same	mossi 106 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_039.v	surround_with_regs	same	mossi 30 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_027.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_117.v	surround_with_regs	same	mossi 31 regs 2 mem 0 nodi 19 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/multless_consts/verilog/mult_019.v	surround_with_regs	same	mossi 29 regs 2 mem 0 nodi 11 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/open_cores/verilog/processed_files/output/rc4.v	rc4	slow	piu' di 25 s
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_24.v	fir	noref	/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_nopipe_24.v:669:10: Input/output/inout does not appear in port list: 'clk'
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/FIR_filters/verilog/fir_pipe_20.v	fir	same	mossi 19 regs 62 mem 0 nodi 139 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_132bits.v	adder_top	same	mossi 133 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/arithmetic/generated_circuits/figure_8/verilog/adder_087bits.v	adder_top	same	mossi 88 regs 3 mem 0 nodi 4 fermi  raced 0
+/tmp/racc/vtr/vtr_flow/benchmarks/verilog/koios/robot_rl.v	robot_maze	same	mossi 182 regs 564 mem 48 nodi 2425 fermi  raced 0

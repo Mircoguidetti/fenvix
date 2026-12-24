@@ -1,0 +1,2 @@
+//C clk=2
+module x_sort(input clk, input [127:0] d, output reg [127:0] q); integer i, j; reg [7:0] a [0:15]; reg [7:0] t; always @* begin for (i = 0; i < 16; i = i + 1) a[i] = d[8*i +: 8]; for (i = 0; i < 16; i = i + 1) for (j = 0; j < 15 - i; j = j + 1) if (a[j] > a[j+1]) begin t = a[j]; a[j] = a[j+1]; a[j+1] = t; end end always @(posedge clk) for (i = 0; i < 16; i = i + 1) q[8*i +: 8] <= a[i]; endmodule

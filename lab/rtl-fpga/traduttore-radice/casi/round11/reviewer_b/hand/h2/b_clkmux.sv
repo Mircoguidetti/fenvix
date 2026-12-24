@@ -1,0 +1,2 @@
+//C clk=2,clk2=6@1
+module b_clkmux(input clk, input clk2, input rst_n, input sel, input [3:0] d, output reg [3:0] q); reg [1:0] s0, s1; always @(negedge clk or negedge rst_n) if (!rst_n) s0 <= 2'b11; else s0 <= {s0[0], ~sel & ~s1[1]}; always @(negedge clk2 or negedge rst_n) if (!rst_n) s1 <= 0; else s1 <= {s1[0], sel & ~s0[1]}; wire g = (clk & s0[1]) | (clk2 & s1[1]); always @(posedge g or negedge rst_n) if (!rst_n) q <= 0; else q <= q + d; endmodule

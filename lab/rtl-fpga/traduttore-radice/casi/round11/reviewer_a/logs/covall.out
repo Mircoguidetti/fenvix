@@ -1,0 +1,21 @@
+{'ok': 406, 'stop': 12, 'noref': 8} {'tree.py': 818, 'netlist.py': 9394, 'execute.py': 3579, 'graph.py': 2586, 'moment.py': 1853, 'schedule.py': 923}
+{'ok': 416, 'stop': 5, 'noref': 5} {'tree.py': 818, 'netlist.py': 9492, 'execute.py': 3653, 'graph.py': 2597, 'moment.py': 1875, 'schedule.py': 923}
+{'ok': 408, 'stop': 10, 'noref': 7} {'tree.py': 818, 'netlist.py': 9577, 'execute.py': 3946, 'graph.py': 2597, 'moment.py': 1875, 'schedule.py': 954}
+{'ok': 415, 'noref': 4, 'stop': 6} {'tree.py': 819, 'netlist.py': 9610, 'execute.py': 3991, 'graph.py': 2648, 'moment.py': 1883, 'schedule.py': 954}
+{'ok': 411, 'stop': 9, 'noref': 5} {'tree.py': 824, 'netlist.py': 9666, 'execute.py': 3999, 'graph.py': 2648, 'moment.py': 1893, 'schedule.py': 954}
+{'ok': 408, 'noref': 6, 'stop': 11} {'tree.py': 824, 'netlist.py': 9667, 'execute.py': 4010, 'graph.py': 2648, 'moment.py': 1893, 'schedule.py': 954}
+{'ok': 405, 'stop': 10, 'noref': 10} {'tree.py': 824, 'netlist.py': 9691, 'execute.py': 4019, 'graph.py': 2648, 'moment.py': 1893, 'schedule.py': 954}
+{'ok': 363, 'stop': 1} {'tree.py': 824, 'netlist.py': 9731, 'execute.py': 4019, 'graph.py': 2650, 'moment.py': 1904, 'schedule.py': 954}
+{'ok': 296, 'stop': 43} {'tree.py': 824, 'netlist.py': 9783, 'execute.py': 4026, 'graph.py': 2650, 'moment.py': 1904, 'schedule.py': 955}
+{'ok': 354} {'tree.py': 824, 'netlist.py': 9783, 'execute.py': 4026, 'graph.py': 2650, 'moment.py': 1904, 'schedule.py': 955}
+{'ok': 321, 'noref': 9} {'tree.py': 824, 'netlist.py': 9783, 'execute.py': 4026, 'graph.py': 2650, 'moment.py': 1904, 'schedule.py': 955}
+{'ok': 410, 'noref': 6} {'tree.py': 824, 'netlist.py': 9783, 'execute.py': 4026, 'graph.py': 2650, 'moment.py': 1904, 'schedule.py': 955}
+{'ok': 121, 'noref': 13} {'tree.py': 824, 'netlist.py': 9783, 'execute.py': 4026, 'graph.py': 2650, 'moment.py': 1904, 'schedule.py': 955}
+{'ok': 394} {'tree.py': 824, 'netlist.py': 9783, 'execute.py': 4026, 'graph.py': 2655, 'moment.py': 1904, 'schedule.py': 955}
+{'ok': 206, 'noref': 1} {'tree.py': 825, 'netlist.py': 9783, 'execute.py': 4026, 'graph.py': 2661, 'moment.py': 1904, 'schedule.py': 955}
+{'ok': 122, 'stop': 21, 'noref': 3} {'tree.py': 825, 'netlist.py': 9785, 'execute.py': 4026, 'graph.py': 2661, 'moment.py': 1933, 'schedule.py': 955}
+{'ok': 284, 'stop': 26} {'tree.py': 825, 'netlist.py': 9874, 'execute.py': 4026, 'graph.py': 2662, 'moment.py': 1948, 'schedule.py': 961}
+{'ok': 342, 'stop': 47} {'tree.py': 825, 'netlist.py': 9874, 'execute.py': 4026, 'graph.py': 2662, 'moment.py': 1948, 'schedule.py': 961}
+{'ok': 413, 'stop': 10, 'noref': 3} {'tree.py': 825, 'netlist.py': 9906, 'execute.py': 4219, 'graph.py': 2662, 'moment.py': 1948, 'schedule.py': 961}
+{'ok': 328, 'noref': 3} {'tree.py': 825, 'netlist.py': 9906, 'execute.py': 4229, 'graph.py': 2662, 'moment.py': 1948, 'schedule.py': 961}
+FINE

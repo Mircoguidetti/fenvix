@@ -1,0 +1,1 @@
+module ma7(input clk, input [1:0] a, input [1:0] b, input [1:0] x, input [3:0] d, input [3:0] e, input wa, input wb, output [3:0] q);  reg [3:0] m [0:3]; always @(posedge clk) begin if (wa) m[a][1:0] <= d; if (wb) m[a][3:2] <= d; end always @(negedge clk) for (int i = 0; i < 2; i++) if (d[i]) m[b][2*i +: 2] <= e >> i; assign q = m[x]; endmodule

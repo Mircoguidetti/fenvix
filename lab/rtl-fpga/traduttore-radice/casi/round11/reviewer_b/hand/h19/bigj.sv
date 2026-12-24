@@ -1,0 +1,1 @@
+module bigj(input clk, input [14:0] a, input [7:0] d, input we, output reg [7:0] q); reg [7:0] m [0:32767]; integer i; initial for (i = 0; i < 32768; i = i + 1) m[i] = 8'h0; always @(posedge clk) begin if (we) m[a] <= d; q <= m[a]; end endmodule

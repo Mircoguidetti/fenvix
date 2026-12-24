@@ -1,0 +1,1 @@
+module sfb(input clk, input [7:0] d, input [7:0] e, output reg [7:0] y, output reg [7:0] z); reg [7:0] t; always @* begin if (d[0]) t = d; y = t ^ 8'h0f; if (e[0]) t = e; z = t; if (d[0]) t = d; z = z + t; end endmodule

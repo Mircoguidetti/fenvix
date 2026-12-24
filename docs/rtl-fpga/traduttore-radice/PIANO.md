@@ -5,6 +5,9 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
+> **Stato al 24/12/2026, 09:00 UTC: NON FINITO, con difetti gravi aperti.** Il giro 11 di revisione ha trovato 5 critici e 1 alto, non ancora corretti; la quarta corsa ha un circuito
+> sbagliato. Da dove ripartire: `CONSEGNA.md`. Finché quei rilievi sono aperti, gli "0 sbagliati in silenzio" qui sotto valgono solo per i circuiti provati, non per il Verilog in generale.
+
 ## Cosa ha verificato / cosa NON ha verificato
 
 Verificato (MISURATO il 24/12/2026 su GitHub, corsa 51513467307, commit `3b92586d`, tutte e 16 le parti finite, Verilator 5.054 non modificato; "uguale" = 0 differenze su uscite,
@@ -22,8 +25,11 @@ registri e memorie, bit per bit, in 3 corse da 150 tick, due delle quali rimetto
 - **Quella corsa non è pulita: 6 diversi e 2 guasti, il criterio 5.1 non era raggiunto.** Dei 6 diversi, 4 hanno una causa vera (la condizione `iff` che passa da un anello di logica), uno era un
   falso allarme del banco (`2 ** n` oltre 32 bit) e uno un circuito a due risposte. I 2 guasti: un clock rimasto senza registri. Un settimo sbagliato, della stessa causa, era uscito nella
   corsa prima (51507030077, circuito `6011560`) in una parte non finita, e qui non era scritto. Il giro 10 di revisione ha trovato le stesse cause e un'altra (`$past`, `$rose` e `$sampled` in un
-  processo che parte da un clock fatto dentro). **Sono tutte corrette** e sono fra i casi noti (`casi/round10/`, 62 circuiti). La corsa con il codice corretto è la quarta: i suoi numeri vanno
-  qui sopra appena finisce.
+  processo che parte da un clock fatto dentro). **Sono tutte corrette** e sono fra i casi noti (`casi/round10/`, 62 circuiti).
+- **Quarta corsa, con quel codice** (51530703716, commit `52ee9a48`, 16 parti su 16 finite): 90.408 circuiti a caso: 78.872 uguali, 8.554 fermati, **1 diverso**, 0 guasti, 2.248 due risposte,
+  733 senza riferimento. Raccolte 18.422: 8.878 uguali, 288 fermati, 0 diversi. ChiBench 4.000: 1.449 uguali, 85 fermati, 0 diversi. Casi noti 3.403: 1 esito inatteso (uno che prima passava ora si ferma).
+  8.700 prove di N5: 0 perse. Errori messi apposta, 760: 684 visti, 5 rari, 7 non visti, 64 che non cambiano niente. Le due risposte sono di più perché 28.204 circuiti a caso e tutte le raccolte
+  si confrontano anche con il Verilator di un cliente. **Non è pulita**: il circuito diverso e il caso inatteso sono in `CONSEGNA.md`.
 - Le 395 "due risposte": 388 vengono dai 9.000 circuiti confrontati anche con il Verilator che userebbe un cliente (sezione 4).
 - Per confronto, sugli stessi 1.651 file il convertitore di oggi ne fa passare 424, ne sbaglia 8 in silenzio e ne ferma 879
   (`PIANO-v1-due-lettori.md`, sezione 5.4). Sul codice vero: 102 su 300 oggi, 278 su 300 con questo.
@@ -221,3 +227,4 @@ Tutte STIMATE.
 | 8 | `gstack/15`: 5 critici, 3 alti, 4 medi, 4 bassi | `gstack/16`: 5 cause di valore sbagliato e 2 falsi allarmi del banco | non pulito, sempre lo stesso tipo di problema: **cambiato metodo**. I 2.055 file dei due revisori sono in `casi/giro8/` e con la strada nuova nessuno è sbagliato |
 | 9 | `gstack/17`: 5 critici, 1 alto, 6 medi, 4 bassi | `gstack/18`: 5 critici, 3 medi, 5 bassi | non pulito. Quattro cause vere, tutte sull'**ordine** fra processi (clock fatti con `=`, due scritture della stessa memoria, anelli di logica, un latch), e tre punti ciechi del banco (moduli tenuti separati, registri mai scritti, clock che non salivano mai insieme). **Cambiato metodo:** l'ordine non si deduce più, si legge da Verilator; un generatore apposta per l'ordine e uno che unisce i circuiti; il banco conta a parte quello che non confronta |
 | 10 | `gstack/19`: 2 critici, 2 alti, 4 medi, 5 bassi | `gstack/20`: 2 alti, 3 medi, 6 bassi; 0 sbagliati su 4.124 circuiti uguali provati da lui | non pulito. Le due cause critiche sono dello stesso tipo del giro 9 (quale valore si vede a metà dell'istante): **cambiato metodo**, dal caso a tutte le combinazioni (`gen_moments.py`). Gli altri generatori non scrivevano `$past`, divisioni negli indici e blocchi spenti: ora li scrive `gen_corners.py`. Tutti i rilievi corretti, nessuno respinto |
+| 11 | `gstack/21`: 2 critici, 0 alti, 5 medi, 5 bassi | `gstack/22`: 3 critici, 1 alto, 8 medi, 3 bassi; 4.257 circuiti suoi, 4.141 uguali, 112 due risposte, 4 diversi | **non pulito, rilievi aperti.** Sono di tipi nuovi (tabelle costanti al tempo zero, asserzioni con un'azione, più scrittori con `iff`, un clock che comanda solo latch, tempo che esplode), non quelli dei giri 9 e 10. Da ricontrollare e correggere: `CONSEGNA.md` |

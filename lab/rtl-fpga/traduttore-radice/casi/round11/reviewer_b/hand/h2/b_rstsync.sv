@@ -1,0 +1,2 @@
+//C clk=2,clk2=6@2
+module b_rstsync(input clk, input clk2, input rst_n, input [3:0] d, output reg [3:0] a, output reg [3:0] b); reg [1:0] r1, r2; always @(posedge clk or negedge rst_n) if (!rst_n) r1 <= 0; else r1 <= {r1[0], 1'b1}; always @(posedge clk2 or negedge rst_n) if (!rst_n) r2 <= 0; else r2 <= {r2[0], 1'b1}; always @(posedge clk or negedge r1[1]) if (!r1[1]) a <= 4'd9; else a <= a + d; always @(posedge clk2 or negedge r2[1]) if (!r2[1]) b <= 4'd6; else b <= b ^ a; endmodule

@@ -1,0 +1,1 @@
+module sff(input clk, input [7:0] d, output reg [7:0] y, output reg [7:0] n); reg [7:0] c = 0; function [7:0] f(input [7:0] x); reg [7:0] t; begin if (x[0]) t = x; f = t; end endfunction always @(posedge clk) y <= f(d); always @(posedge clk) n <= f(d + 1); endmodule

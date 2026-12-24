@@ -1,0 +1,2 @@
+//C clk=2
+module b_mulseq(input clk, input rst_n, input start, input [15:0] a, b, output reg [31:0] p, output reg done); reg [4:0] n; reg [31:0] m; reg [15:0] r; always @(posedge clk or negedge rst_n) if (~rst_n) begin n <= 0; p <= 0; done <= 0; end else begin done <= 0; if (start) begin n <= 16; m <= a; r <= b; p <= 0; end else if (|n) begin if (r[0]) p <= p + m; m <= m << 1; r <= r >> 1; n <= n - 5'd1; done <= n == 1; end end endmodule

@@ -1,0 +1,1 @@
+module pa5(input clk, input rst_n, input [7:0] d, output reg [7:0] q, output reg fail); property p; @(posedge clk) disable iff (!rst_n) d[0] |=> d[1]; endproperty initial fail = 0; always @(posedge clk) q <= d; a1: assert property (p) else fail <= 1'b1; endmodule

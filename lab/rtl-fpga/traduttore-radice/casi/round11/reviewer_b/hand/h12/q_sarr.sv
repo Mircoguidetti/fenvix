@@ -1,0 +1,2 @@
+//C clk=2
+module q_sarr(input clk, input rst, input [2:0] i, input [15:0] d, output [15:0] q, output logic any); typedef struct packed { logic v; logic [2:0] id; logic [2:0][3:0] x; } e_t; e_t t [0:4]; always_ff @(posedge clk) if (rst) for (int k = 0; k < 5; k++) t[k].v <= 0; else begin t[i].v <= d[0]; t[i].x[d[2:1]] <= d[6:3]; if (d[15]) t[d[9:7]].id <= d[12:10]; end assign q = t[i]; always_comb begin any = 0; for (int k = 0; k < 5; k++) any |= t[k].v; end endmodule

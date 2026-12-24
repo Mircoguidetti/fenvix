@@ -1,0 +1,1 @@
+module pa4(input clk, input a, input [7:0] d, output reg [7:0] n); reg [7:0] c = 0; always @(posedge clk) c <= c + d; initial n = 0; always @(posedge clk) if (c[0]) begin chk: assert (c[1]) n <= n + 1; else begin n <= n - 1; $error("x"); end end endmodule

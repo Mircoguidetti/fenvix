@@ -1,0 +1,1100 @@
+1	due	seed 1: o tick 9: nostro 0x300 Verilator 0x0 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+2	same	mossi 2 regs 3 mem 0 nodi 9 fermi  raced 0
+3	same	mossi 5 regs 4 mem 0 nodi 18 fermi clk2 raced 0
+4	same	mossi 11 regs 19 mem 0 nodi 73 fermi  raced 1
+5	same	mossi 7 regs 6 mem 0 nodi 29 fermi  raced 0
+6	same	mossi 5 regs 19 mem 0 nodi 61 fermi  raced 1
+7	same	mossi 8 regs 9 mem 0 nodi 39 fermi  raced 0
+8	same	mossi 11 regs 17 mem 0 nodi 140 fermi  raced 2
+9	same	mossi 3 regs 10 mem 0 nodi 28 fermi  raced 2
+10	same	mossi 7 regs 13 mem 0 nodi 65 fermi clk raced 1
+11	same	mossi 1 regs 6 mem 0 nodi 22 fermi clk,clk2 raced 0
+12	same	mossi 7 regs 12 mem 0 nodi 54 fermi clk raced 0
+13	same	mossi 4 regs 7 mem 0 nodi 28 fermi  raced 0
+14	slow	piu' di 60 s
+15	same	mossi 4 regs 8 mem 0 nodi 68 fermi  raced 0
+16	same	mossi 2 regs 10 mem 0 nodi 47 fermi  raced 0
+17	same	mossi 4 regs 4 mem 0 nodi 17 fermi clk raced 0
+18	same	mossi 9 regs 11 mem 0 nodi 33 fermi  raced 0
+19	same	mossi 6 regs 10 mem 0 nodi 33 fermi  raced 1
+20	same	mossi 7 regs 8 mem 0 nodi 24 fermi  raced 2
+21	same	mossi 12 regs 3 mem 0 nodi 19 fermi clk raced 0
+22	same	mossi 13 regs 11 mem 0 nodi 39 fermi  raced 0
+23	same	mossi 7 regs 18 mem 0 nodi 84 fermi  raced 1
+24	same	mossi 7 regs 13 mem 0 nodi 62 fermi  raced 1
+25	same	mossi 2 regs 7 mem 0 nodi 29 fermi  raced 0
+26	same	mossi 6 regs 10 mem 0 nodi 34 fermi clk raced 0
+27	same	mossi 11 regs 18 mem 0 nodi 133 fermi  raced 1
+28	same	mossi 2 regs 7 mem 0 nodi 19 fermi  raced 0
+29	stop	registers that start each other more than 32 times in the same tick
+30	same	mossi 4 regs 16 mem 0 nodi 165 fermi  raced 1
+31	same	mossi 0 regs 9 mem 0 nodi 49 fermi  raced 0
+32	same	mossi 5 regs 13 mem 0 nodi 57 fermi clk2 raced 0
+33	same	mossi 3 regs 7 mem 0 nodi 38 fermi  raced 0
+34	same	mossi 10 regs 6 mem 0 nodi 48 fermi  raced 1
+35	same	mossi 2 regs 7 mem 0 nodi 27 fermi  raced 1
+36	same	mossi 14 regs 12 mem 0 nodi 48 fermi  raced 0
+37	same	mossi 5 regs 5 mem 0 nodi 24 fermi  raced 1
+38	same	mossi 4 regs 4 mem 0 nodi 14 fermi  raced 0
+39	same	mossi 13 regs 13 mem 0 nodi 42 fermi  raced 1
+40	same	mossi 10 regs 3 mem 0 nodi 13 fermi  raced 0
+41	same	mossi 9 regs 9 mem 0 nodi 36 fermi  raced 1
+42	same	mossi 9 regs 7 mem 0 nodi 25 fermi  raced 0
+43	same	mossi 9 regs 9 mem 0 nodi 32 fermi  raced 0
+44	same	mossi 13 regs 17 mem 0 nodi 96 fermi  raced 2
+45	stop	registers that start each other more than 32 times in the same tick
+46	same	mossi 15 regs 9 mem 0 nodi 38 fermi  raced 2
+47	same	mossi 2 regs 5 mem 0 nodi 25 fermi clk raced 1
+48	same	mossi 4 regs 8 mem 0 nodi 43 fermi  raced 1
+49	same	mossi 2 regs 8 mem 0 nodi 20 fermi  raced 0
+50	same	mossi 9 regs 10 mem 0 nodi 31 fermi  raced 0
+51	same	mossi 11 regs 16 mem 0 nodi 68 fermi  raced 1
+52	same	mossi 3 regs 4 mem 0 nodi 20 fermi  raced 0
+53	same	mossi 13 regs 12 mem 0 nodi 37 fermi clk2 raced 0
+54	same	mossi 1 regs 9 mem 0 nodi 29 fermi  raced 1
+55	same	mossi 9 regs 12 mem 0 nodi 48 fermi  raced 2
+56	same	mossi 6 regs 12 mem 0 nodi 53 fermi  raced 0
+57	same	mossi 2 regs 5 mem 0 nodi 23 fermi  raced 0
+58	same	mossi 5 regs 4 mem 0 nodi 22 fermi clk,clk2 raced 0
+59	same	mossi 9 regs 10 mem 0 nodi 25 fermi clk2 raced 0
+60	slow	piu' di 60 s
+61	same	mossi 7 regs 19 mem 0 nodi 78 fermi  raced 2
+62	stop	registers that start each other more than 32 times in the same tick
+63	same	mossi 4 regs 11 mem 0 nodi 53 fermi  raced 0
+64	same	mossi 10 regs 15 mem 0 nodi 81 fermi clk2 raced 0
+65	same	mossi 2 regs 6 mem 0 nodi 19 fermi  raced 0
+66	same	mossi 4 regs 7 mem 0 nodi 22 fermi  raced 0
+67	same	mossi 8 regs 9 mem 0 nodi 34 fermi  raced 0
+68	same	mossi 10 regs 13 mem 0 nodi 56 fermi  raced 0
+69	same	mossi 8 regs 11 mem 0 nodi 29 fermi  raced 2
+70	due	seed 70: o tick 0: nostro 0x205 Verilator 0x20d | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+71	same	mossi 3 regs 15 mem 0 nodi 49 fermi clk2 raced 0
+72	same	mossi 7 regs 8 mem 0 nodi 32 fermi  raced 3
+73	same	mossi 16 regs 14 mem 0 nodi 44 fermi  raced 1
+74	same	mossi 13 regs 8 mem 0 nodi 40 fermi clk2 raced 1
+75	same	mossi 8 regs 11 mem 0 nodi 55 fermi  raced 0
+100	same	mossi 6 regs 7 mem 0 nodi 13 fermi  raced 0
+101	same	mossi 1 regs 12 mem 0 nodi 59 fermi clk raced 2
+102	same	mossi 10 regs 9 mem 0 nodi 30 fermi clk2 raced 0
+103	same	mossi 11 regs 14 mem 0 nodi 70 fermi  raced 2
+104	same	mossi 5 regs 19 mem 0 nodi 100 fermi  raced 2
+105	same	mossi 10 regs 11 mem 0 nodi 34 fermi  raced 0
+106	same	mossi 9 regs 11 mem 0 nodi 50 fermi clk2 raced 0
+107	same	mossi 6 regs 9 mem 0 nodi 15 fermi  raced 0
+108	same	mossi 11 regs 9 mem 0 nodi 39 fermi  raced 0
+109	same	mossi 4 regs 6 mem 0 nodi 42 fermi  raced 0
+110	same	mossi 5 regs 8 mem 0 nodi 26 fermi  raced 0
+111	slow	piu' di 25 s
+112	same	mossi 4 regs 4 mem 0 nodi 22 fermi clk2 raced 0
+113	due	seed 113: o tick 5: nostro 0x2410 Verilator 0x2450 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+114	same	mossi 12 regs 7 mem 0 nodi 20 fermi  raced 0
+115	same	mossi 8 regs 8 mem 0 nodi 29 fermi  raced 0
+116	same	mossi 2 regs 8 mem 0 nodi 20 fermi  raced 0
+117	same	mossi 4 regs 9 mem 0 nodi 28 fermi  raced 0
+118	same	mossi 8 regs 10 mem 0 nodi 30 fermi  raced 0
+119	stop	registers that start each other more than 32 times in the same tick
+120	same	mossi 11 regs 14 mem 0 nodi 70 fermi  raced 0
+121	same	mossi 6 regs 15 mem 0 nodi 39 fermi  raced 2
+122	same	mossi 10 regs 6 mem 0 nodi 18 fermi clk raced 0
+123	slow	piu' di 25 s
+124	same	mossi 5 regs 16 mem 0 nodi 71 fermi  raced 2
+125	same	mossi 4 regs 6 mem 0 nodi 14 fermi  raced 0
+126	same	mossi 2 regs 5 mem 0 nodi 22 fermi  raced 1
+127	same	mossi 8 regs 14 mem 0 nodi 92 fermi  raced 1
+128	same	mossi 6 regs 10 mem 0 nodi 30 fermi  raced 0
+129	same	mossi 0 regs 9 mem 0 nodi 48 fermi  raced 1
+130	same	mossi 8 regs 10 mem 0 nodi 54 fermi  raced 1
+131	same	mossi 2 regs 7 mem 0 nodi 26 fermi clk2 raced 0
+132	same	mossi 12 regs 14 mem 0 nodi 64 fermi  raced 1
+133	same	mossi 3 regs 7 mem 0 nodi 22 fermi  raced 0
+134	same	mossi 3 regs 13 mem 0 nodi 79 fermi  raced 0
+135	same	mossi 10 regs 9 mem 0 nodi 39 fermi  raced 2
+136	same	mossi 7 regs 9 mem 0 nodi 40 fermi  raced 0
+137	same	mossi 16 regs 8 mem 0 nodi 39 fermi  raced 0
+138	same	mossi 6 regs 6 mem 0 nodi 27 fermi  raced 0
+139	same	mossi 11 regs 9 mem 0 nodi 38 fermi  raced 2
+140	same	mossi 6 regs 13 mem 0 nodi 60 fermi clk2 raced 1
+141	stop	registers that start each other more than 32 times in the same tick
+142	same	mossi 14 regs 9 mem 0 nodi 39 fermi  raced 2
+143	due	seed 143: o tick 0: nostro 0x7 Verilator 0x3 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+144	same	mossi 8 regs 12 mem 0 nodi 44 fermi  raced 3
+145	same	mossi 5 regs 9 mem 0 nodi 40 fermi  raced 1
+146	same	mossi 6 regs 6 mem 0 nodi 27 fermi  raced 0
+147	same	mossi 12 regs 8 mem 0 nodi 43 fermi  raced 0
+148	slow	piu' di 25 s
+149	same	mossi 4 regs 9 mem 0 nodi 37 fermi clk raced 0
+150	same	mossi 9 regs 14 mem 0 nodi 44 fermi clk2 raced 0
+151	same	mossi 7 regs 6 mem 0 nodi 23 fermi clk raced 0
+152	same	mossi 7 regs 11 mem 0 nodi 46 fermi  raced 1
+153	slow	piu' di 25 s
+200	same	mossi 3 regs 4 mem 0 nodi 10 fermi  raced 0
+201	same	mossi 8 regs 15 mem 0 nodi 64 fermi  raced 2
+202	stop	registers that start each other more than 32 times in the same tick
+203	same	mossi 11 regs 8 mem 0 nodi 30 fermi  raced 2
+204	same	mossi 3 regs 9 mem 0 nodi 28 fermi  raced 0
+205	same	mossi 4 regs 6 mem 0 nodi 26 fermi  raced 2
+206	same	mossi 7 regs 11 mem 0 nodi 30 fermi  raced 0
+207	same	mossi 1 regs 10 mem 0 nodi 49 fermi  raced 1
+208	same	mossi 9 regs 7 mem 0 nodi 29 fermi  raced 1
+209	same	mossi 7 regs 8 mem 0 nodi 35 fermi  raced 0
+210	same	mossi 11 regs 8 mem 0 nodi 35 fermi  raced 0
+211	same	mossi 1 regs 10 mem 0 nodi 44 fermi  raced 1
+212	due	seed 212: o tick 20: nostro 0x42 Verilator 0x40 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+213	same	mossi 5 regs 12 mem 0 nodi 40 fermi  raced 0
+214	same	mossi 11 regs 7 mem 0 nodi 25 fermi  raced 0
+215	same	mossi 8 regs 12 mem 0 nodi 76 fermi  raced 1
+216	same	mossi 4 regs 1 mem 0 nodi 8 fermi  raced 0
+217	stop	registers that start each other more than 32 times in the same tick
+218	stop	registers that start each other more than 32 times in the same tick
+219	same	mossi 6 regs 2 mem 0 nodi 10 fermi clk,clk2 raced 0
+220	same	mossi 0 regs 12 mem 0 nodi 64 fermi clk raced 2
+221	same	mossi 7 regs 13 mem 0 nodi 53 fermi  raced 1
+222	same	mossi 8 regs 10 mem 0 nodi 47 fermi  raced 1
+223	same	mossi 5 regs 9 mem 0 nodi 46 fermi  raced 2
+224	same	mossi 6 regs 7 mem 0 nodi 27 fermi  raced 0
+225	same	mossi 8 regs 15 mem 0 nodi 48 fermi  raced 1
+226	stop	registers that start each other more than 32 times in the same tick
+227	same	mossi 4 regs 14 mem 0 nodi 78 fermi  raced 3
+228	same	mossi 10 regs 8 mem 0 nodi 24 fermi  raced 0
+229	same	mossi 5 regs 8 mem 0 nodi 26 fermi  raced 0
+230	same	mossi 4 regs 8 mem 0 nodi 39 fermi  raced 2
+231	same	mossi 2 regs 4 mem 0 nodi 22 fermi  raced 0
+232	same	mossi 7 regs 2 mem 0 nodi 9 fermi  raced 1
+233	same	mossi 12 regs 8 mem 0 nodi 47 fermi  raced 2
+234	stop	registers that start each other more than 32 times in the same tick
+235	same	mossi 4 regs 4 mem 0 nodi 10 fermi  raced 0
+236	due	seed 236: o tick 10: nostro 0xb6 Verilator 0x1b7 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+237	same	mossi 9 regs 7 mem 0 nodi 17 fermi  raced 0
+238	stop	registers that start each other more than 32 times in the same tick
+239	same	mossi 11 regs 11 mem 0 nodi 49 fermi clk raced 0
+240	same	mossi 7 regs 11 mem 0 nodi 50 fermi  raced 0
+241	same	mossi 2 regs 5 mem 0 nodi 18 fermi  raced 0
+242	same	mossi 4 regs 4 mem 0 nodi 15 fermi  raced 1
+243	same	mossi 9 regs 7 mem 0 nodi 37 fermi  raced 0
+244	same	mossi 9 regs 5 mem 0 nodi 15 fermi clk raced 0
+245	same	mossi 4 regs 1 mem 0 nodi 6 fermi clk2 raced 0
+246	due	seed 246: o tick 0: nostro 0x3 Verilator 0xb | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+247	same	mossi 8 regs 12 mem 0 nodi 52 fermi clk2 raced 1
+248	stop	registers that start each other more than 32 times in the same tick
+249	same	mossi 12 regs 9 mem 0 nodi 41 fermi  raced 1
+250	stop	registers that start each other more than 32 times in the same tick
+251	same	mossi 8 regs 5 mem 0 nodi 29 fermi clk,clk2 raced 0
+252	same	mossi 8 regs 8 mem 0 nodi 26 fermi  raced 0
+253	same	mossi 8 regs 16 mem 0 nodi 70 fermi  raced 4
+254	same	mossi 10 regs 12 mem 0 nodi 49 fermi  raced 0
+255	same	mossi 8 regs 12 mem 0 nodi 56 fermi clk2 raced 0
+256	same	mossi 4 regs 4 mem 0 nodi 18 fermi  raced 0
+257	same	mossi 6 regs 6 mem 0 nodi 17 fermi  raced 1
+258	same	mossi 3 regs 10 mem 0 nodi 24 fermi clk raced 0
+259	same	mossi 11 regs 12 mem 0 nodi 52 fermi  raced 1
+260	same	mossi 0 regs 9 mem 0 nodi 25 fermi clk2 raced 0
+261	same	mossi 7 regs 7 mem 0 nodi 28 fermi  raced 0
+262	same	mossi 7 regs 4 mem 0 nodi 13 fermi  raced 0
+263	same	mossi 5 regs 9 mem 0 nodi 20 fermi  raced 0
+264	same	mossi 11 regs 14 mem 0 nodi 47 fermi clk2 raced 0
+265	same	mossi 1 regs 15 mem 0 nodi 40 fermi  raced 0
+266	same	mossi 0 regs 9 mem 0 nodi 15 fermi  raced 0
+267	same	mossi 8 regs 13 mem 0 nodi 58 fermi clk raced 1
+268	same	mossi 5 regs 13 mem 0 nodi 31 fermi  raced 1
+269	stop	registers that start each other more than 32 times in the same tick
+270	same	mossi 11 regs 8 mem 0 nodi 32 fermi  raced 1
+271	same	mossi 1 regs 9 mem 0 nodi 24 fermi  raced 1
+272	same	mossi 6 regs 7 mem 0 nodi 40 fermi  raced 1
+273	same	mossi 3 regs 6 mem 0 nodi 13 fermi  raced 0
+274	same	mossi 13 regs 13 mem 0 nodi 76 fermi  raced 1
+275	same	mossi 3 regs 10 mem 0 nodi 47 fermi  raced 0
+276	same	mossi 12 regs 8 mem 0 nodi 28 fermi  raced 0
+277	same	mossi 17 regs 14 mem 0 nodi 71 fermi  raced 1
+278	same	mossi 0 regs 3 mem 0 nodi 9 fermi  raced 0
+279	stop	registers that start each other more than 32 times in the same tick
+280	same	mossi 11 regs 10 mem 0 nodi 31 fermi  raced 2
+281	same	mossi 3 regs 11 mem 0 nodi 42 fermi  raced 2
+282	stop	registers that start each other more than 32 times in the same tick
+283	same	mossi 9 regs 10 mem 0 nodi 29 fermi  raced 2
+284	same	mossi 10 regs 11 mem 0 nodi 43 fermi clk2 raced 0
+285	same	mossi 5 regs 8 mem 0 nodi 51 fermi  raced 0
+286	same	mossi 7 regs 9 mem 0 nodi 41 fermi  raced 0
+287	same	mossi 5 regs 9 mem 0 nodi 33 fermi  raced 1
+288	same	mossi 7 regs 12 mem 0 nodi 57 fermi  raced 1
+289	same	mossi 1 regs 9 mem 0 nodi 30 fermi clk raced 0
+290	same	mossi 9 regs 9 mem 0 nodi 27 fermi  raced 0
+291	same	mossi 8 regs 8 mem 0 nodi 37 fermi clk2 raced 0
+292	same	mossi 8 regs 16 mem 0 nodi 145 fermi  raced 1
+293	same	mossi 6 regs 13 mem 0 nodi 32 fermi  raced 0
+294	same	mossi 12 regs 6 mem 0 nodi 23 fermi  raced 0
+295	same	mossi 7 regs 9 mem 0 nodi 36 fermi  raced 0
+296	stop	registers that start each other more than 32 times in the same tick
+297	same	mossi 9 regs 7 mem 0 nodi 22 fermi  raced 0
+298	same	mossi 8 regs 5 mem 0 nodi 19 fermi clk2 raced 0
+299	same	mossi 4 regs 6 mem 0 nodi 15 fermi  raced 0
+300	same	mossi 1 regs 8 mem 0 nodi 36 fermi clk2 raced 1
+301	same	mossi 4 regs 8 mem 0 nodi 26 fermi  raced 0
+302	same	mossi 11 regs 20 mem 0 nodi 99 fermi  raced 1
+303	stop	registers that start each other more than 32 times in the same tick
+304	stop	registers that start each other more than 32 times in the same tick
+305	same	mossi 4 regs 6 mem 0 nodi 14 fermi clk2 raced 0
+306	same	mossi 14 regs 8 mem 0 nodi 43 fermi clk2 raced 0
+307	same	mossi 13 regs 12 mem 0 nodi 56 fermi  raced 0
+308	stop	registers that start each other more than 32 times in the same tick
+309	stop	registers that start each other more than 32 times in the same tick
+310	stop	g5_310.s7: made with = by a clocked process and read by another one (the order is not defined)
+311	stop	registers that start each other more than 32 times in the same tick
+312	same	mossi 6 regs 11 mem 0 nodi 70 fermi clk2 raced 2
+313	same	mossi 1 regs 12 mem 0 nodi 60 fermi  raced 1
+314	same	mossi 8 regs 7 mem 0 nodi 20 fermi  raced 1
+315	same	mossi 2 regs 1 mem 0 nodi 5 fermi clk,clk2 raced 0
+316	same	mossi 7 regs 10 mem 0 nodi 26 fermi clk raced 0
+317	same	mossi 8 regs 20 mem 0 nodi 348 fermi  raced 1
+318	same	mossi 6 regs 10 mem 0 nodi 53 fermi  raced 0
+319	same	mossi 5 regs 3 mem 0 nodi 11 fermi  raced 0
+320	same	mossi 5 regs 12 mem 0 nodi 60 fermi  raced 1
+321	due	seed 321: o tick 3: nostro 0x3d47 Verilator 0x3f47 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+322	same	mossi 16 regs 9 mem 0 nodi 31 fermi  raced 0
+323	same	mossi 12 regs 15 mem 0 nodi 62 fermi  raced 0
+324	same	mossi 15 regs 17 mem 0 nodi 114 fermi  raced 3
+325	same	mossi 6 regs 11 mem 0 nodi 53 fermi  raced 0
+326	same	mossi 3 regs 9 mem 0 nodi 28 fermi  raced 0
+327	same	mossi 9 regs 5 mem 0 nodi 17 fermi clk2 raced 0
+328	stop	registers that start each other more than 32 times in the same tick
+329	same	mossi 9 regs 8 mem 0 nodi 33 fermi  raced 1
+330	same	mossi 10 regs 15 mem 0 nodi 71 fermi  raced 1
+331	same	mossi 11 regs 12 mem 0 nodi 101 fermi clk raced 0
+332	same	mossi 8 regs 7 mem 0 nodi 33 fermi  raced 1
+333	same	mossi 6 regs 9 mem 0 nodi 35 fermi  raced 1
+334	same	mossi 5 regs 9 mem 0 nodi 60 fermi  raced 0
+335	same	mossi 4 regs 8 mem 0 nodi 45 fermi  raced 1
+336	same	mossi 7 regs 3 mem 0 nodi 10 fermi  raced 1
+337	same	mossi 7 regs 9 mem 0 nodi 31 fermi  raced 0
+338	due	seed 338: o tick 4: nostro 0x580 Verilator 0x5b8 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+339	same	mossi 5 regs 4 mem 0 nodi 15 fermi clk raced 0
+340	same	mossi 7 regs 5 mem 0 nodi 14 fermi  raced 0
+341	stop	registers that start each other more than 32 times in the same tick
+342	stop	registers that start each other more than 32 times in the same tick
+343	same	mossi 2 regs 9 mem 0 nodi 34 fermi clk2 raced 0
+344	same	mossi 9 regs 11 mem 0 nodi 25 fermi  raced 0
+345	same	mossi 7 regs 9 mem 0 nodi 41 fermi clk2 raced 0
+346	same	mossi 15 regs 14 mem 0 nodi 57 fermi  raced 1
+347	same	mossi 8 regs 14 mem 0 nodi 76 fermi  raced 0
+348	same	mossi 10 regs 13 mem 0 nodi 30 fermi  raced 1
+349	same	mossi 1 regs 6 mem 0 nodi 24 fermi  raced 0
+350	same	mossi 8 regs 6 mem 0 nodi 25 fermi  raced 0
+351	same	mossi 5 regs 5 mem 0 nodi 18 fermi  raced 0
+352	same	mossi 7 regs 12 mem 0 nodi 42 fermi  raced 0
+353	same	mossi 11 regs 12 mem 0 nodi 39 fermi  raced 0
+354	same	mossi 5 regs 11 mem 0 nodi 49 fermi  raced 2
+355	same	mossi 13 regs 8 mem 0 nodi 32 fermi  raced 1
+356	same	mossi 13 regs 13 mem 0 nodi 61 fermi  raced 0
+357	due	seed 357: o tick 1: nostro 0x22 Verilator 0x26 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+358	same	mossi 10 regs 12 mem 0 nodi 72 fermi  raced 4
+400	same	mossi 11 regs 6 mem 0 nodi 25 raced 0
+401	same	mossi 6 regs 6 mem 0 nodi 17 raced 0
+402	same	mossi 11 regs 12 mem 0 nodi 53 raced 0
+403	same	mossi 8 regs 5 mem 0 nodi 25 raced 1
+404	same	mossi 2 regs 2 mem 0 nodi 9 raced 0
+405	same	mossi 3 regs 6 mem 0 nodi 31 raced 0
+406	same	mossi 15 regs 13 mem 0 nodi 56 raced 1
+407	same	mossi 9 regs 5 mem 0 nodi 23 raced 1
+408	DIFF	seed 408: o tick 235: nostro 0x251 Verilator 0x255 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'serie'}
+409	same	mossi 13 regs 15 mem 0 nodi 70 raced 0
+410	same	mossi 7 regs 4 mem 0 nodi 17 raced 0
+411	same	mossi 6 regs 7 mem 0 nodi 26 raced 0
+412	same	mossi 2 regs 14 mem 0 nodi 51 raced 1
+413	same	mossi 0 regs 6 mem 0 nodi 23 raced 0
+414	same	mossi 11 regs 15 mem 0 nodi 183 raced 0
+415	same	mossi 9 regs 11 mem 0 nodi 46 raced 1
+416	same	mossi 3 regs 8 mem 0 nodi 28 raced 0
+417	same	mossi 10 regs 17 mem 0 nodi 90 raced 2
+418	same	mossi 6 regs 14 mem 0 nodi 41 raced 1
+419	same	mossi 4 regs 13 mem 0 nodi 65 raced 0
+420	stop	registers that start each other more than 32 times in the same tick
+421	same	mossi 11 regs 11 mem 0 nodi 28 raced 0
+422	same	mossi 10 regs 12 mem 0 nodi 54 raced 1
+423	same	mossi 13 regs 9 mem 0 nodi 34 raced 0
+424	same	mossi 5 regs 3 mem 0 nodi 6 raced 0
+425	same	mossi 12 regs 12 mem 0 nodi 34 raced 3
+426	same	mossi 6 regs 6 mem 0 nodi 22 raced 0
+427	same	mossi 3 regs 4 mem 0 nodi 14 raced 1
+428	same	mossi 10 regs 8 mem 0 nodi 59 raced 0
+429	same	mossi 3 regs 8 mem 0 nodi 32 raced 0
+430	stop	registers that start each other more than 32 times in the same tick
+431	same	mossi 8 regs 12 mem 0 nodi 36 raced 0
+432	same	mossi 6 regs 11 mem 0 nodi 46 raced 0
+433	same	mossi 7 regs 11 mem 0 nodi 44 raced 0
+434	same	mossi 6 regs 6 mem 0 nodi 16 raced 1
+435	same	mossi 7 regs 11 mem 0 nodi 83 raced 2
+436	same	mossi 11 regs 12 mem 0 nodi 68 raced 2
+437	same	mossi 4 regs 8 mem 0 nodi 18 raced 0
+438	stop	registers that start each other more than 32 times in the same tick
+439	stop	registers that start each other more than 32 times in the same tick
+440	same	mossi 3 regs 9 mem 0 nodi 88 raced 1
+441	same	mossi 9 regs 14 mem 0 nodi 79 raced 3
+442	stop	registers that start each other more than 32 times in the same tick
+443	same	mossi 8 regs 10 mem 0 nodi 52 raced 0
+444	same	mossi 10 regs 14 mem 0 nodi 50 raced 0
+445	same	mossi 5 regs 6 mem 0 nodi 24 raced 2
+446	same	mossi 9 regs 12 mem 0 nodi 54 raced 0
+447	same	mossi 9 regs 9 mem 0 nodi 41 raced 0
+448	stop	registers that start each other more than 32 times in the same tick
+449	stop	registers that start each other more than 32 times in the same tick
+450	same	mossi 10 regs 16 mem 0 nodi 65 raced 1
+451	stop	registers that start each other more than 32 times in the same tick
+452	same	mossi 8 regs 11 mem 0 nodi 38 raced 2
+453	same	mossi 6 regs 4 mem 0 nodi 9 raced 0
+454	same	mossi 11 regs 6 mem 0 nodi 29 raced 0
+455	same	mossi 2 regs 12 mem 0 nodi 48 raced 2
+456	same	mossi 7 regs 13 mem 0 nodi 82 raced 0
+457	same	mossi 8 regs 13 mem 0 nodi 71 raced 1
+458	same	mossi 10 regs 14 mem 0 nodi 69 raced 1
+459	same	mossi 8 regs 13 mem 0 nodi 90 raced 1
+460	same	mossi 8 regs 9 mem 0 nodi 25 raced 0
+461	same	mossi 8 regs 10 mem 0 nodi 38 raced 0
+462	stop	registers that start each other more than 32 times in the same tick
+463	same	mossi 4 regs 9 mem 0 nodi 27 raced 1
+464	due	seed 464: o tick 0: nostro 0x13 Verilator 0x3 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+465	same	mossi 4 regs 14 mem 0 nodi 67 raced 0
+466	same	mossi 6 regs 12 mem 0 nodi 117 raced 1
+467	stop	registers that start each other more than 32 times in the same tick
+468	same	mossi 2 regs 7 mem 0 nodi 24 raced 0
+469	same	mossi 2 regs 12 mem 0 nodi 48 raced 1
+470	same	mossi 9 regs 14 mem 0 nodi 64 raced 1
+471	same	mossi 5 regs 2 mem 0 nodi 10 raced 0
+472	same	mossi 5 regs 8 mem 0 nodi 33 raced 2
+473	due	seed 473: o tick 13: nostro 0xe6 Verilator 0xe7 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+474	stop	registers that start each other more than 32 times in the same tick
+475	stop	registers that start each other more than 32 times in the same tick
+476	same	mossi 8 regs 6 mem 0 nodi 26 raced 0
+477	same	mossi 10 regs 8 mem 0 nodi 40 raced 1
+478	same	mossi 18 regs 15 mem 0 nodi 90 raced 2
+479	same	mossi 5 regs 2 mem 0 nodi 13 raced 0
+480	same	mossi 16 regs 6 mem 0 nodi 26 raced 1
+481	same	mossi 9 regs 7 mem 0 nodi 24 raced 0
+482	same	mossi 14 regs 8 mem 0 nodi 37 raced 0
+483	due	seed 483: o tick 1: nostro 0xca Verilator 0x8a | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+484	same	mossi 2 regs 4 mem 0 nodi 13 raced 0
+485	same	mossi 8 regs 9 mem 0 nodi 45 raced 1
+486	same	mossi 5 regs 3 mem 0 nodi 9 raced 0
+487	same	mossi 10 regs 12 mem 0 nodi 74 raced 0
+488	same	mossi 11 regs 11 mem 0 nodi 53 raced 0
+489	same	mossi 12 regs 14 mem 0 nodi 41 raced 0
+490	stop	registers that start each other more than 32 times in the same tick
+491	same	mossi 0 regs 2 mem 0 nodi 8 raced 0
+492	same	mossi 5 regs 7 mem 0 nodi 22 raced 0
+493	same	mossi 5 regs 7 mem 0 nodi 27 raced 0
+494	same	mossi 14 regs 14 mem 0 nodi 101 raced 2
+495	same	mossi 11 regs 11 mem 0 nodi 46 raced 0
+496	same	mossi 11 regs 13 mem 0 nodi 48 raced 1
+497	same	mossi 8 regs 4 mem 0 nodi 19 raced 0
+498	same	mossi 2 regs 5 mem 0 nodi 15 raced 0
+499	same	mossi 12 regs 8 mem 0 nodi 23 raced 0
+500	same	mossi 10 regs 10 mem 0 nodi 18 raced 0
+501	same	mossi 4 regs 2 mem 0 nodi 12 raced 0
+502	stop	registers that start each other more than 32 times in the same tick
+503	same	mossi 3 regs 9 mem 0 nodi 28 raced 1
+504	same	mossi 7 regs 9 mem 0 nodi 28 raced 0
+505	same	mossi 10 regs 10 mem 0 nodi 45 raced 0
+506	same	mossi 5 regs 1 mem 0 nodi 1 raced 0
+507	same	mossi 10 regs 11 mem 0 nodi 45 raced 0
+508	same	mossi 6 regs 15 mem 0 nodi 52 raced 3
+509	same	mossi 5 regs 5 mem 0 nodi 13 raced 0
+510	same	mossi 11 regs 14 mem 0 nodi 42 raced 0
+511	stop	registers that start each other more than 32 times in the same tick
+512	due	seed 512: o tick 0: nostro 0x1 Verilator 0x481 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+513	same	mossi 8 regs 8 mem 0 nodi 33 raced 0
+514	same	mossi 4 regs 5 mem 0 nodi 23 raced 0
+515	same	mossi 4 regs 9 mem 0 nodi 31 raced 3
+516	same	mossi 8 regs 3 mem 0 nodi 17 raced 0
+517	stop	registers that start each other more than 32 times in the same tick
+518	stop	registers that start each other more than 32 times in the same tick
+519	same	mossi 5 regs 8 mem 0 nodi 23 raced 0
+520	same	mossi 5 regs 2 mem 0 nodi 12 raced 0
+521	same	mossi 1 regs 7 mem 0 nodi 23 raced 0
+522	same	mossi 4 regs 13 mem 0 nodi 46 raced 0
+523	stop	registers that start each other more than 32 times in the same tick
+524	same	mossi 8 regs 15 mem 0 nodi 95 raced 1
+525	same	mossi 12 regs 10 mem 0 nodi 55 raced 0
+526	stop	registers that start each other more than 32 times in the same tick
+527	stop	registers that start each other more than 32 times in the same tick
+528	same	mossi 3 regs 9 mem 0 nodi 37 raced 2
+529	stop	registers that start each other more than 32 times in the same tick
+530	same	mossi 5 regs 3 mem 0 nodi 9 raced 2
+531	same	mossi 14 regs 11 mem 0 nodi 36 raced 0
+532	same	mossi 3 regs 5 mem 0 nodi 15 raced 2
+533	same	mossi 8 regs 10 mem 0 nodi 44 raced 1
+534	stop	registers that start each other more than 32 times in the same tick
+535	stop	registers that start each other more than 32 times in the same tick
+536	same	mossi 15 regs 12 mem 0 nodi 50 raced 3
+537	same	mossi 6 regs 5 mem 0 nodi 24 raced 0
+538	same	mossi 14 regs 6 mem 0 nodi 20 raced 0
+539	same	mossi 6 regs 6 mem 0 nodi 17 raced 0
+540	same	mossi 4 regs 9 mem 0 nodi 28 raced 0
+541	same	mossi 6 regs 14 mem 0 nodi 46 raced 1
+542	same	mossi 1 regs 7 mem 0 nodi 22 raced 0
+543	same	mossi 11 regs 19 mem 0 nodi 100 raced 2
+544	same	mossi 3 regs 8 mem 0 nodi 23 raced 0
+545	same	mossi 3 regs 6 mem 0 nodi 17 raced 0
+546	same	mossi 4 regs 12 mem 0 nodi 53 raced 0
+547	same	mossi 8 regs 6 mem 0 nodi 33 raced 0
+548	same	mossi 7 regs 3 mem 0 nodi 11 raced 0
+549	same	mossi 9 regs 13 mem 0 nodi 81 raced 0
+550	same	mossi 6 regs 10 mem 0 nodi 38 raced 1
+551	same	mossi 4 regs 11 mem 0 nodi 44 raced 1
+552	same	mossi 3 regs 12 mem 0 nodi 51 raced 2
+553	same	mossi 4 regs 7 mem 0 nodi 29 raced 0
+554	same	mossi 1 regs 8 mem 0 nodi 50 raced 0
+555	same	mossi 6 regs 8 mem 0 nodi 20 raced 0
+556	same	mossi 7 regs 4 mem 0 nodi 15 raced 0
+557	due	seed 557: o tick 20: nostro 0x152 Verilator 0x173 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+558	same	mossi 5 regs 14 mem 0 nodi 58 raced 0
+559	same	mossi 8 regs 9 mem 0 nodi 30 raced 0
+560	same	mossi 0 regs 11 mem 0 nodi 90 raced 0
+561	same	mossi 4 regs 6 mem 0 nodi 22 raced 1
+562	same	mossi 11 regs 12 mem 0 nodi 49 raced 0
+563	same	mossi 4 regs 11 mem 0 nodi 37 raced 2
+564	same	mossi 3 regs 2 mem 0 nodi 7 raced 0
+565	stop	registers that start each other more than 32 times in the same tick
+566	same	mossi 12 regs 17 mem 0 nodi 78 raced 1
+567	same	mossi 10 regs 13 mem 0 nodi 73 raced 1
+568	same	mossi 7 regs 12 mem 0 nodi 44 raced 0
+569	stop	registers that start each other more than 32 times in the same tick
+570	same	mossi 6 regs 3 mem 0 nodi 13 raced 1
+571	same	mossi 11 regs 10 mem 0 nodi 27 raced 0
+572	same	mossi 3 regs 11 mem 0 nodi 41 raced 0
+573	same	mossi 5 regs 8 mem 0 nodi 50 raced 2
+574	same	mossi 21 regs 15 mem 0 nodi 70 raced 0
+575	same	mossi 12 regs 12 mem 0 nodi 60 raced 2
+576	same	mossi 13 regs 9 mem 0 nodi 29 raced 0
+577	same	mossi 9 regs 9 mem 0 nodi 29 raced 0
+578	same	mossi 11 regs 7 mem 0 nodi 23 raced 1
+579	same	mossi 10 regs 16 mem 0 nodi 63 raced 1
+580	same	mossi 10 regs 13 mem 0 nodi 45 raced 1
+581	same	mossi 6 regs 12 mem 0 nodi 41 raced 3
+582	same	mossi 10 regs 9 mem 0 nodi 40 raced 0
+583	same	mossi 16 regs 13 mem 0 nodi 67 raced 1
+584	same	mossi 7 regs 6 mem 0 nodi 25 raced 0
+585	same	mossi 10 regs 13 mem 0 nodi 56 raced 1
+586	same	mossi 8 regs 7 mem 0 nodi 22 raced 1
+587	stop	registers that start each other more than 32 times in the same tick
+588	same	mossi 4 regs 9 mem 0 nodi 41 raced 1
+589	same	mossi 9 regs 9 mem 0 nodi 53 raced 0
+590	same	mossi 10 regs 10 mem 0 nodi 60 raced 0
+591	same	mossi 9 regs 7 mem 0 nodi 54 raced 1
+592	stop	g5_592.s2: made with = by a clocked process and read by another one (the order is not defined)
+593	same	mossi 13 regs 13 mem 0 nodi 59 raced 1
+594	stop	registers that start each other more than 32 times in the same tick
+595	stop	registers that start each other more than 32 times in the same tick
+596	same	mossi 6 regs 3 mem 0 nodi 12 raced 0
+597	same	mossi 11 regs 13 mem 0 nodi 80 raced 1
+598	same	mossi 9 regs 9 mem 0 nodi 28 raced 0
+599	same	mossi 1 regs 3 mem 0 nodi 15 raced 1
+600	same	mossi 0 regs 8 mem 0 nodi 32 raced 1
+601	same	mossi 10 regs 10 mem 0 nodi 30 raced 1
+602	same	mossi 7 regs 15 mem 0 nodi 147 raced 2
+603	same	mossi 4 regs 10 mem 0 nodi 38 raced 1
+604	same	mossi 8 regs 14 mem 0 nodi 54 raced 0
+605	same	mossi 14 regs 14 mem 0 nodi 57 raced 2
+606	same	mossi 6 regs 15 mem 0 nodi 66 raced 1
+607	same	mossi 2 regs 13 mem 0 nodi 34 raced 1
+608	same	mossi 15 regs 10 mem 0 nodi 69 raced 2
+609	same	mossi 6 regs 16 mem 0 nodi 79 raced 1
+610	same	mossi 18 regs 14 mem 0 nodi 53 raced 1
+611	same	mossi 6 regs 5 mem 0 nodi 16 raced 0
+612	same	mossi 7 regs 17 mem 0 nodi 83 raced 1
+613	same	mossi 4 regs 10 mem 0 nodi 49 raced 0
+614	same	mossi 3 regs 13 mem 0 nodi 39 raced 0
+615	same	mossi 8 regs 8 mem 0 nodi 23 raced 2
+616	same	mossi 1 regs 4 mem 0 nodi 20 raced 0
+617	stop	registers that start each other more than 32 times in the same tick
+618	stop	registers that start each other more than 32 times in the same tick
+619	same	mossi 10 regs 9 mem 0 nodi 30 raced 0
+620	same	mossi 6 regs 6 mem 0 nodi 19 raced 1
+621	due	seed 622: o tick 3: nostro 0x3e Verilator 0x32 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+622	same	mossi 5 regs 9 mem 0 nodi 31 raced 0
+623	same	mossi 11 regs 8 mem 0 nodi 49 raced 1
+624	same	mossi 4 regs 10 mem 0 nodi 43 raced 1
+625	same	mossi 7 regs 7 mem 0 nodi 52 raced 1
+626	stop	registers that start each other more than 32 times in the same tick
+627	stop	registers that start each other more than 32 times in the same tick
+628	same	mossi 9 regs 13 mem 0 nodi 36 raced 0
+629	same	mossi 10 regs 11 mem 0 nodi 65 raced 0
+630	same	mossi 8 regs 7 mem 0 nodi 46 raced 0
+631	same	mossi 3 regs 11 mem 0 nodi 39 raced 0
+632	same	mossi 7 regs 10 mem 0 nodi 60 raced 1
+633	same	mossi 4 regs 4 mem 0 nodi 10 raced 0
+634	same	mossi 6 regs 12 mem 0 nodi 41 raced 0
+635	same	mossi 13 regs 11 mem 0 nodi 47 raced 0
+636	same	mossi 4 regs 17 mem 0 nodi 131 raced 2
+637	same	mossi 5 regs 7 mem 0 nodi 33 raced 0
+638	same	mossi 4 regs 11 mem 0 nodi 43 raced 0
+639	same	mossi 11 regs 20 mem 0 nodi 88 raced 1
+640	same	mossi 4 regs 5 mem 0 nodi 24 raced 1
+641	same	mossi 6 regs 7 mem 0 nodi 21 raced 0
+642	same	mossi 6 regs 7 mem 0 nodi 26 raced 0
+643	same	mossi 12 regs 9 mem 0 nodi 33 raced 1
+644	same	mossi 9 regs 4 mem 0 nodi 26 raced 0
+645	same	mossi 6 regs 11 mem 0 nodi 33 raced 2
+646	due	seed 646: o tick 5: nostro 0x9 Verilator 0xd | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+647	same	mossi 18 regs 14 mem 0 nodi 73 raced 1
+648	same	mossi 9 regs 6 mem 0 nodi 32 raced 0
+649	same	mossi 2 regs 5 mem 0 nodi 14 raced 1
+650	same	mossi 7 regs 16 mem 0 nodi 60 raced 3
+651	same	mossi 1 regs 6 mem 0 nodi 34 raced 0
+652	same	mossi 6 regs 5 mem 0 nodi 15 raced 0
+653	same	mossi 6 regs 6 mem 0 nodi 19 raced 0
+654	same	mossi 3 regs 9 mem 0 nodi 24 raced 0
+655	same	mossi 9 regs 12 mem 0 nodi 61 raced 1
+656	same	mossi 12 regs 17 mem 0 nodi 66 raced 1
+657	same	mossi 6 regs 9 mem 0 nodi 42 raced 0
+658	same	mossi 6 regs 9 mem 0 nodi 28 raced 0
+659	same	mossi 7 regs 10 mem 0 nodi 62 raced 2
+660	same	mossi 10 regs 6 mem 0 nodi 23 raced 0
+661	same	mossi 5 regs 6 mem 0 nodi 33 raced 0
+662	same	mossi 8 regs 17 mem 0 nodi 63 raced 0
+663	same	mossi 9 regs 15 mem 0 nodi 76 raced 2
+664	same	mossi 8 regs 17 mem 0 nodi 87 raced 1
+665	due	seed 665: o tick 17: nostro 0x13a7d Verilator 0x12a7d | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+666	same	mossi 14 regs 20 mem 0 nodi 122 raced 3
+667	same	mossi 6 regs 8 mem 0 nodi 12 raced 0
+668	same	mossi 4 regs 13 mem 0 nodi 48 raced 0
+669	same	mossi 11 regs 8 mem 0 nodi 28 raced 0
+670	same	mossi 6 regs 17 mem 0 nodi 84 raced 2
+671	same	mossi 6 regs 7 mem 0 nodi 23 raced 0
+672	same	mossi 10 regs 10 mem 0 nodi 28 raced 0
+673	same	mossi 9 regs 17 mem 0 nodi 88 raced 1
+674	same	mossi 16 regs 14 mem 0 nodi 47 raced 1
+675	same	mossi 5 regs 7 mem 0 nodi 17 raced 0
+676	same	mossi 10 regs 14 mem 0 nodi 102 raced 1
+677	same	mossi 13 regs 14 mem 0 nodi 73 raced 0
+678	same	mossi 4 regs 18 mem 0 nodi 118 raced 3
+679	same	mossi 5 regs 13 mem 0 nodi 57 raced 2
+680	same	mossi 3 regs 3 mem 0 nodi 12 raced 0
+681	same	mossi 11 regs 9 mem 0 nodi 35 raced 0
+682	stop	registers that start each other more than 32 times in the same tick
+683	same	mossi 3 regs 5 mem 0 nodi 18 raced 0
+684	same	mossi 4 regs 9 mem 0 nodi 42 raced 0
+685	stop	registers that start each other more than 32 times in the same tick
+686	same	mossi 2 regs 7 mem 0 nodi 25 raced 1
+687	same	mossi 8 regs 19 mem 0 nodi 85 raced 2
+688	same	mossi 9 regs 8 mem 0 nodi 35 raced 1
+689	same	mossi 6 regs 11 mem 0 nodi 64 raced 0
+690	same	mossi 3 regs 11 mem 0 nodi 27 raced 0
+691	same	mossi 5 regs 13 mem 0 nodi 36 raced 0
+692	same	mossi 9 regs 14 mem 0 nodi 44 raced 0
+693	same	mossi 8 regs 18 mem 0 nodi 70 raced 1
+694	same	mossi 9 regs 7 mem 0 nodi 21 raced 0
+695	same	mossi 13 regs 9 mem 0 nodi 22 raced 0
+696	same	mossi 4 regs 9 mem 0 nodi 41 raced 0
+697	same	mossi 10 regs 14 mem 0 nodi 62 raced 1
+698	same	mossi 4 regs 2 mem 0 nodi 8 raced 0
+699	same	mossi 4 regs 6 mem 0 nodi 23 raced 0
+700	same	mossi 3 regs 4 mem 0 nodi 8 raced 0
+701	same	mossi 7 regs 11 mem 0 nodi 56 raced 0
+702	same	mossi 3 regs 3 mem 0 nodi 13 raced 0
+703	same	mossi 4 regs 3 mem 0 nodi 9 raced 1
+704	due	seed 704: o tick 1: nostro 0x4f80 Verilator 0x8f83 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+705	same	mossi 9 regs 9 mem 0 nodi 32 raced 1
+706	same	mossi 7 regs 10 mem 0 nodi 32 raced 0
+707	same	mossi 14 regs 16 mem 0 nodi 61 raced 5
+708	same	mossi 4 regs 20 mem 0 nodi 86 raced 2
+709	same	mossi 9 regs 7 mem 0 nodi 23 raced 1
+710	same	mossi 6 regs 10 mem 0 nodi 29 raced 1
+711	same	mossi 11 regs 8 mem 0 nodi 46 raced 0
+712	same	mossi 6 regs 8 mem 0 nodi 21 raced 0
+713	same	mossi 9 regs 13 mem 0 nodi 43 raced 1
+714	same	mossi 4 regs 12 mem 0 nodi 47 raced 0
+715	due	seed 715: o tick 0: nostro 0x28 Verilator 0x2e | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+716	due	seed 716: o tick 0: nostro 0x2cb Verilator 0x24b | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+717	same	mossi 12 regs 10 mem 0 nodi 58 raced 0
+718	same	mossi 4 regs 11 mem 0 nodi 54 raced 1
+719	same	mossi 6 regs 4 mem 0 nodi 13 raced 0
+720	same	mossi 15 regs 11 mem 0 nodi 33 raced 1
+721	same	mossi 2 regs 5 mem 0 nodi 26 raced 0
+722	stop	registers that start each other more than 32 times in the same tick
+723	same	mossi 6 regs 11 mem 0 nodi 62 raced 2
+724	same	mossi 1 regs 7 mem 0 nodi 24 raced 1
+725	same	mossi 9 regs 7 mem 0 nodi 24 raced 0
+726	same	mossi 13 regs 12 mem 0 nodi 58 raced 0
+727	same	mossi 10 regs 15 mem 0 nodi 103 raced 3
+728	same	mossi 14 regs 9 mem 0 nodi 35 raced 0
+729	same	mossi 13 regs 8 mem 0 nodi 29 raced 1
+730	same	mossi 14 regs 6 mem 0 nodi 24 raced 1
+731	same	mossi 1 regs 9 mem 0 nodi 36 raced 0
+732	same	mossi 1 regs 12 mem 0 nodi 53 raced 0
+733	same	mossi 2 regs 8 mem 0 nodi 24 raced 0
+734	same	mossi 9 regs 3 mem 0 nodi 10 raced 0
+735	same	mossi 2 regs 9 mem 0 nodi 30 raced 0
+736	same	mossi 13 regs 7 mem 0 nodi 31 raced 0
+737	same	mossi 12 regs 11 mem 0 nodi 39 raced 0
+738	same	mossi 10 regs 12 mem 0 nodi 39 raced 0
+739	same	mossi 4 regs 4 mem 0 nodi 9 raced 0
+740	same	mossi 11 regs 14 mem 0 nodi 55 raced 0
+741	same	mossi 4 regs 18 mem 0 nodi 129 raced 1
+742	same	mossi 2 regs 14 mem 0 nodi 50 raced 1
+743	same	mossi 7 regs 14 mem 0 nodi 54 raced 0
+744	same	mossi 5 regs 5 mem 0 nodi 18 raced 0
+745	same	mossi 3 regs 5 mem 0 nodi 23 raced 0
+746	same	mossi 5 regs 9 mem 0 nodi 37 raced 0
+747	same	mossi 10 regs 13 mem 0 nodi 94 raced 2
+748	same	mossi 3 regs 8 mem 0 nodi 22 raced 1
+749	same	mossi 6 regs 8 mem 0 nodi 27 raced 0
+750	same	mossi 12 regs 10 mem 0 nodi 34 raced 2
+751	stop	registers that start each other more than 32 times in the same tick
+752	same	mossi 12 regs 16 mem 0 nodi 102 raced 1
+753	same	mossi 14 regs 10 mem 0 nodi 38 raced 1
+754	same	mossi 7 regs 16 mem 0 nodi 71 raced 0
+755	same	mossi 12 regs 14 mem 0 nodi 68 raced 2
+756	same	mossi 9 regs 13 mem 0 nodi 82 raced 2
+757	same	mossi 10 regs 16 mem 0 nodi 60 raced 0
+758	due	seed 758: o tick 0: nostro 0x94 Verilator 0x4 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+759	same	mossi 2 regs 3 mem 0 nodi 13 raced 0
+760	stop	registers that start each other more than 32 times in the same tick
+761	same	mossi 11 regs 9 mem 0 nodi 37 raced 0
+762	same	mossi 1 regs 14 mem 0 nodi 83 raced 2
+763	same	mossi 2 regs 5 mem 0 nodi 15 raced 0
+764	same	mossi 9 regs 7 mem 0 nodi 27 raced 2
+765	same	mossi 13 regs 10 mem 0 nodi 29 raced 0
+766	same	mossi 15 regs 12 mem 0 nodi 59 raced 0
+767	same	mossi 4 regs 10 mem 0 nodi 59 raced 1
+768	same	mossi 11 regs 14 mem 0 nodi 140 raced 3
+769	same	mossi 12 regs 14 mem 0 nodi 59 raced 1
+770	same	mossi 7 regs 9 mem 0 nodi 43 raced 0
+771	stop	registers that start each other more than 32 times in the same tick
+772	due	seed 772: o tick 18: nostro 0x62 Verilator 0x2 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+773	same	mossi 8 regs 8 mem 0 nodi 20 raced 0
+774	stop	registers that start each other more than 32 times in the same tick
+775	stop	registers that start each other more than 32 times in the same tick
+776	same	mossi 6 regs 6 mem 0 nodi 34 raced 0
+777	same	mossi 4 regs 3 mem 0 nodi 10 raced 0
+778	same	mossi 9 regs 12 mem 0 nodi 83 raced 0
+779	same	mossi 3 regs 8 mem 0 nodi 24 raced 0
+780	due	seed 780: o tick 11: nostro 0xa08 Verilator 0xa0c | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+781	same	mossi 12 regs 14 mem 0 nodi 60 raced 0
+782	stop	registers that start each other more than 32 times in the same tick
+783	stop	registers that start each other more than 32 times in the same tick
+784	same	mossi 6 regs 5 mem 0 nodi 23 raced 0
+785	same	mossi 9 regs 16 mem 0 nodi 87 raced 5
+786	same	mossi 6 regs 16 mem 0 nodi 61 raced 2
+787	same	mossi 2 regs 5 mem 0 nodi 36 raced 0
+788	same	mossi 10 regs 13 mem 0 nodi 73 raced 0
+789	same	mossi 9 regs 13 mem 0 nodi 63 raced 1
+790	same	mossi 7 regs 12 mem 0 nodi 68 raced 1
+791	same	mossi 8 regs 10 mem 0 nodi 36 raced 0
+800	same	mossi 3 regs 10 mem 0 nodi 44 raced 2
+801	same	mossi 6 regs 9 mem 0 nodi 27 raced 0
+802	same	mossi 5 regs 6 mem 0 nodi 22 raced 0
+803	due	seed 803: o tick 13: nostro 0x30f1 Verilator 0x30f3 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+804	same	mossi 5 regs 9 mem 0 nodi 31 raced 0
+805	same	mossi 12 regs 12 mem 0 nodi 33 raced 2
+806	same	mossi 3 regs 8 mem 0 nodi 40 raced 1
+807	stop	registers that start each other more than 32 times in the same tick
+808	same	mossi 6 regs 6 mem 0 nodi 19 raced 0
+809	stop	registers that start each other more than 32 times in the same tick
+810	stop	registers that start each other more than 32 times in the same tick
+811	same	mossi 12 regs 15 mem 0 nodi 49 raced 0
+812	stop	registers that start each other more than 32 times in the same tick
+813	same	mossi 4 regs 1 mem 0 nodi 6 raced 2
+814	same	mossi 3 regs 10 mem 0 nodi 22 raced 0
+815	same	mossi 8 regs 17 mem 0 nodi 51 raced 0
+816	same	mossi 7 regs 7 mem 0 nodi 37 raced 1
+817	same	mossi 4 regs 4 mem 0 nodi 19 raced 0
+818	same	mossi 1 regs 15 mem 0 nodi 88 raced 1
+819	same	mossi 14 regs 9 mem 0 nodi 44 raced 1
+820	same	mossi 3 regs 7 mem 0 nodi 23 raced 0
+821	stop	registers that start each other more than 32 times in the same tick
+822	same	mossi 8 regs 11 mem 0 nodi 25 raced 0
+823	same	mossi 8 regs 12 mem 0 nodi 54 raced 0
+824	same	mossi 4 regs 9 mem 0 nodi 32 raced 0
+825	same	mossi 1 regs 3 mem 0 nodi 23 raced 0
+826	same	mossi 4 regs 1 mem 0 nodi 7 raced 0
+827	same	mossi 3 regs 3 mem 0 nodi 10 raced 0
+828	same	mossi 7 regs 6 mem 0 nodi 14 raced 0
+829	same	mossi 12 regs 11 mem 0 nodi 68 raced 1
+830	same	mossi 6 regs 15 mem 0 nodi 42 raced 1
+831	same	mossi 11 regs 6 mem 0 nodi 27 raced 0
+832	stop	registers that start each other more than 32 times in the same tick
+833	same	mossi 6 regs 6 mem 0 nodi 16 raced 0
+834	same	mossi 5 regs 6 mem 0 nodi 24 raced 1
+835	same	mossi 5 regs 6 mem 0 nodi 21 raced 0
+836	same	mossi 5 regs 12 mem 0 nodi 79 raced 3
+837	same	mossi 4 regs 5 mem 0 nodi 8 raced 0
+838	same	mossi 8 regs 8 mem 0 nodi 44 raced 2
+839	stop	registers that start each other more than 32 times in the same tick
+840	same	mossi 10 regs 9 mem 0 nodi 39 raced 0
+841	same	mossi 7 regs 7 mem 0 nodi 33 raced 0
+842	due	seed 842: o tick 0: nostro 0x280 Verilator 0x300 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+843	same	mossi 7 regs 9 mem 0 nodi 23 raced 0
+844	same	mossi 5 regs 6 mem 0 nodi 18 raced 0
+845	same	mossi 9 regs 16 mem 0 nodi 53 raced 1
+846	same	mossi 4 regs 5 mem 0 nodi 8 raced 1
+847	same	mossi 6 regs 3 mem 0 nodi 6 raced 1
+848	same	mossi 8 regs 11 mem 0 nodi 41 raced 1
+849	same	mossi 4 regs 9 mem 0 nodi 42 raced 0
+850	same	mossi 4 regs 12 mem 0 nodi 33 raced 1
+851	same	mossi 7 regs 12 mem 0 nodi 64 raced 0
+852	same	mossi 7 regs 10 mem 0 nodi 17 raced 0
+853	same	mossi 2 regs 11 mem 0 nodi 40 raced 1
+854	same	mossi 5 regs 3 mem 0 nodi 15 raced 0
+855	stop	registers that start each other more than 32 times in the same tick
+856	same	mossi 2 regs 15 mem 0 nodi 68 raced 0
+857	same	mossi 7 regs 8 mem 0 nodi 38 raced 0
+858	same	mossi 14 regs 11 mem 0 nodi 56 raced 0
+859	stop	registers that start each other more than 32 times in the same tick
+860	same	mossi 3 regs 6 mem 0 nodi 18 raced 0
+861	same	mossi 4 regs 6 mem 0 nodi 24 raced 0
+862	same	mossi 11 regs 8 mem 0 nodi 32 raced 0
+863	same	mossi 15 regs 15 mem 0 nodi 56 raced 1
+864	same	mossi 3 regs 5 mem 0 nodi 20 raced 0
+865	same	mossi 6 regs 4 mem 0 nodi 15 raced 0
+866	same	mossi 7 regs 10 mem 0 nodi 27 raced 1
+867	same	mossi 12 regs 9 mem 0 nodi 47 raced 1
+868	same	mossi 11 regs 16 mem 0 nodi 70 raced 2
+869	same	mossi 5 regs 7 mem 0 nodi 27 raced 0
+870	stop	registers that start each other more than 32 times in the same tick
+871	same	mossi 19 regs 16 mem 0 nodi 96 raced 2
+872	same	mossi 4 regs 4 mem 0 nodi 22 raced 0
+873	same	mossi 7 regs 4 mem 0 nodi 14 raced 0
+874	same	mossi 4 regs 12 mem 0 nodi 50 raced 1
+875	stop	registers that start each other more than 32 times in the same tick
+876	same	mossi 7 regs 6 mem 0 nodi 20 raced 1
+877	same	mossi 5 regs 9 mem 0 nodi 40 raced 0
+878	same	mossi 4 regs 10 mem 0 nodi 29 raced 0
+879	same	mossi 0 regs 15 mem 0 nodi 71 raced 1
+880	same	mossi 7 regs 9 mem 0 nodi 31 raced 1
+881	same	mossi 14 regs 18 mem 0 nodi 58 raced 1
+882	stop	registers that start each other more than 32 times in the same tick
+883	stop	registers that start each other more than 32 times in the same tick
+884	same	mossi 4 regs 10 mem 0 nodi 44 raced 1
+885	same	mossi 6 regs 11 mem 0 nodi 51 raced 0
+886	same	mossi 9 regs 7 mem 0 nodi 27 raced 0
+887	same	mossi 10 regs 8 mem 0 nodi 26 raced 0
+888	stop	registers that start each other more than 32 times in the same tick
+889	same	mossi 3 regs 6 mem 0 nodi 37 raced 2
+890	same	mossi 3 regs 7 mem 0 nodi 18 raced 0
+891	same	mossi 1 regs 4 mem 0 nodi 22 raced 0
+892	same	mossi 3 regs 3 mem 0 nodi 16 raced 0
+893	same	mossi 6 regs 11 mem 0 nodi 40 raced 1
+894	same	mossi 5 regs 17 mem 0 nodi 87 raced 2
+895	same	mossi 7 regs 7 mem 0 nodi 17 raced 0
+896	stop	registers that start each other more than 32 times in the same tick
+897	same	mossi 9 regs 14 mem 0 nodi 61 raced 1
+898	same	mossi 2 regs 11 mem 0 nodi 46 raced 1
+899	same	mossi 3 regs 5 mem 0 nodi 16 raced 0
+900	same	mossi 4 regs 7 mem 0 nodi 28 raced 1
+901	stop	registers that start each other more than 32 times in the same tick
+902	same	mossi 12 regs 13 mem 0 nodi 78 raced 1
+903	same	mossi 10 regs 7 mem 0 nodi 32 raced 1
+904	stop	registers that start each other more than 32 times in the same tick
+905	same	mossi 7 regs 9 mem 0 nodi 34 raced 2
+906	same	mossi 9 regs 14 mem 0 nodi 97 raced 0
+907	same	mossi 4 regs 5 mem 0 nodi 33 raced 2
+908	same	mossi 10 regs 10 mem 0 nodi 39 raced 0
+909	same	mossi 8 regs 14 mem 0 nodi 77 raced 0
+910	same	mossi 10 regs 14 mem 0 nodi 45 raced 0
+911	stop	registers that start each other more than 32 times in the same tick
+912	same	mossi 4 regs 8 mem 0 nodi 38 raced 0
+913	same	mossi 4 regs 7 mem 0 nodi 26 raced 0
+914	same	mossi 7 regs 9 mem 0 nodi 34 raced 0
+915	same	mossi 4 regs 10 mem 0 nodi 25 raced 0
+916	same	mossi 11 regs 8 mem 0 nodi 36 raced 0
+917	same	mossi 6 regs 5 mem 0 nodi 24 raced 1
+918	same	mossi 13 regs 15 mem 0 nodi 52 raced 2
+919	same	mossi 3 regs 4 mem 0 nodi 15 raced 0
+920	same	mossi 8 regs 8 mem 0 nodi 49 raced 2
+921	same	mossi 2 regs 4 mem 0 nodi 17 raced 0
+922	same	mossi 5 regs 11 mem 0 nodi 34 raced 0
+923	same	mossi 14 regs 12 mem 0 nodi 64 raced 1
+924	due	seed 924: o tick 0: nostro 0x19 Verilator 0x15 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+925	stop	g5_925.s2: made with = by a clocked process and read by another one (the order is not defined)
+926	same	mossi 17 regs 19 mem 0 nodi 90 raced 1
+927	stop	registers that start each other more than 32 times in the same tick
+928	same	mossi 2 regs 6 mem 0 nodi 22 raced 0
+929	same	mossi 9 regs 12 mem 0 nodi 68 raced 1
+930	same	mossi 6 regs 8 mem 0 nodi 23 raced 0
+931	due	seed 931: o tick 5: nostro 0x1c4 Verilator 0x1cc | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+932	same	mossi 10 regs 10 mem 0 nodi 74 raced 1
+933	same	mossi 11 regs 8 mem 0 nodi 32 raced 0
+934	same	mossi 13 regs 15 mem 0 nodi 95 raced 3
+935	stop	registers that start each other more than 32 times in the same tick
+936	same	mossi 5 regs 15 mem 0 nodi 48 raced 2
+937	same	mossi 7 regs 6 mem 0 nodi 24 raced 0
+938	same	mossi 1 regs 3 mem 0 nodi 5 raced 1
+939	same	mossi 13 regs 11 mem 0 nodi 51 raced 1
+940	same	mossi 16 regs 11 mem 0 nodi 66 raced 1
+941	same	mossi 1 regs 8 mem 0 nodi 27 raced 0
+942	stop	registers that start each other more than 32 times in the same tick
+943	due	seed 943: o tick 15: nostro 0x79e Verilator 0x7be | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+944	same	mossi 2 regs 15 mem 0 nodi 42 raced 2
+945	same	mossi 4 regs 5 mem 0 nodi 27 raced 2
+946	due	seed 946: o tick 0: nostro 0xc2 Verilator 0x42 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+947	same	mossi 7 regs 9 mem 0 nodi 39 raced 0
+948	same	mossi 5 regs 4 mem 0 nodi 15 raced 0
+949	same	mossi 9 regs 7 mem 0 nodi 26 raced 0
+950	same	mossi 11 regs 11 mem 0 nodi 75 raced 0
+951	same	mossi 6 regs 7 mem 0 nodi 30 raced 1
+952	same	mossi 2 regs 11 mem 0 nodi 45 raced 1
+953	same	mossi 4 regs 7 mem 0 nodi 18 raced 1
+954	same	mossi 13 regs 17 mem 0 nodi 81 raced 4
+955	same	mossi 6 regs 8 mem 0 nodi 26 raced 0
+956	same	mossi 3 regs 7 mem 0 nodi 29 raced 1
+957	same	mossi 0 regs 4 mem 0 nodi 14 raced 0
+958	stop	registers that start each other more than 32 times in the same tick
+959	same	mossi 5 regs 10 mem 0 nodi 39 raced 0
+960	same	mossi 9 regs 12 mem 0 nodi 68 raced 0
+961	same	mossi 9 regs 9 mem 0 nodi 42 raced 0
+962	same	mossi 12 regs 16 mem 0 nodi 66 raced 1
+963	same	mossi 9 regs 2 mem 0 nodi 17 raced 1
+964	same	mossi 3 regs 12 mem 0 nodi 35 raced 0
+965	same	mossi 12 regs 8 mem 0 nodi 25 raced 1
+966	same	mossi 5 regs 6 mem 0 nodi 19 raced 0
+967	same	mossi 4 regs 7 mem 0 nodi 50 raced 1
+968	same	mossi 7 regs 12 mem 0 nodi 43 raced 0
+969	same	mossi 2 regs 8 mem 0 nodi 20 raced 0
+970	same	mossi 2 regs 7 mem 0 nodi 22 raced 0
+971	same	mossi 0 regs 11 mem 0 nodi 31 raced 0
+972	same	mossi 6 regs 6 mem 0 nodi 24 raced 0
+973	same	mossi 4 regs 7 mem 0 nodi 22 raced 0
+974	same	mossi 7 regs 19 mem 0 nodi 97 raced 1
+975	same	mossi 1 regs 10 mem 0 nodi 46 raced 0
+976	same	mossi 11 regs 10 mem 0 nodi 31 raced 1
+977	same	mossi 8 regs 9 mem 0 nodi 31 raced 0
+978	same	mossi 7 regs 5 mem 0 nodi 15 raced 0
+979	same	mossi 10 regs 15 mem 0 nodi 65 raced 3
+980	same	mossi 7 regs 18 mem 0 nodi 97 raced 1
+981	same	mossi 5 regs 7 mem 0 nodi 22 raced 0
+982	same	mossi 7 regs 7 mem 0 nodi 27 raced 1
+983	same	mossi 13 regs 10 mem 0 nodi 45 raced 1
+984	same	mossi 3 regs 7 mem 0 nodi 30 raced 0
+985	same	mossi 5 regs 4 mem 0 nodi 26 raced 0
+986	same	mossi 6 regs 5 mem 0 nodi 18 raced 1
+987	same	mossi 5 regs 2 mem 0 nodi 9 raced 0
+988	same	mossi 7 regs 2 mem 0 nodi 15 raced 0
+989	same	mossi 5 regs 9 mem 0 nodi 29 raced 0
+990	stop	registers that start each other more than 32 times in the same tick
+991	same	mossi 10 regs 9 mem 0 nodi 32 raced 0
+992	same	mossi 11 regs 11 mem 0 nodi 35 raced 1
+993	same	mossi 3 regs 4 mem 0 nodi 17 raced 0
+994	same	mossi 2 regs 9 mem 0 nodi 23 raced 0
+995	same	mossi 13 regs 13 mem 0 nodi 46 raced 0
+996	due	seed 996: o tick 0: nostro 0x98 Verilator 0x18 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+997	same	mossi 5 regs 9 mem 0 nodi 33 raced 0
+998	same	mossi 10 regs 8 mem 0 nodi 23 raced 0
+999	same	mossi 7 regs 17 mem 0 nodi 78 raced 2
+1000	stop	registers that start each other more than 32 times in the same tick
+1001	stop	registers that start each other more than 32 times in the same tick
+1002	same	mossi 8 regs 11 mem 0 nodi 54 raced 0
+1003	same	mossi 4 regs 10 mem 0 nodi 32 raced 0
+1004	stop	registers that start each other more than 32 times in the same tick
+1005	same	mossi 6 regs 16 mem 0 nodi 105 raced 1
+1006	same	mossi 11 regs 11 mem 0 nodi 61 raced 2
+1007	same	mossi 12 regs 15 mem 0 nodi 45 raced 3
+1008	same	mossi 2 regs 6 mem 0 nodi 23 raced 1
+1009	same	mossi 12 regs 14 mem 0 nodi 54 raced 1
+1010	same	mossi 16 regs 12 mem 0 nodi 46 raced 0
+1011	same	mossi 10 regs 11 mem 0 nodi 54 raced 1
+1012	same	mossi 6 regs 13 mem 0 nodi 66 raced 0
+1013	same	mossi 8 regs 11 mem 0 nodi 33 raced 0
+1014	same	mossi 8 regs 11 mem 0 nodi 67 raced 2
+1015	same	mossi 3 regs 11 mem 0 nodi 37 raced 1
+1016	same	mossi 7 regs 12 mem 0 nodi 82 raced 0
+1017	stop	registers that start each other more than 32 times in the same tick
+1018	same	mossi 8 regs 14 mem 0 nodi 38 raced 0
+1019	same	mossi 7 regs 10 mem 0 nodi 31 raced 2
+1020	same	mossi 8 regs 8 mem 0 nodi 16 raced 0
+1021	same	mossi 11 regs 16 mem 0 nodi 89 raced 1
+1022	stop	registers that start each other more than 32 times in the same tick
+1023	same	mossi 3 regs 9 mem 0 nodi 49 raced 0
+1024	same	mossi 3 regs 9 mem 0 nodi 31 raced 0
+1025	same	mossi 6 regs 7 mem 0 nodi 42 raced 0
+1026	same	mossi 5 regs 9 mem 0 nodi 44 raced 0
+1027	same	mossi 7 regs 3 mem 0 nodi 10 raced 0
+1028	same	mossi 7 regs 10 mem 0 nodi 24 raced 0
+1029	same	mossi 7 regs 13 mem 0 nodi 67 raced 3
+1030	same	mossi 9 regs 14 mem 0 nodi 58 raced 4
+1031	same	mossi 7 regs 19 mem 0 nodi 68 raced 3
+1032	same	mossi 8 regs 8 mem 0 nodi 34 raced 1
+1033	same	mossi 7 regs 12 mem 0 nodi 32 raced 1
+1034	same	mossi 5 regs 9 mem 0 nodi 48 raced 0
+1035	same	mossi 1 regs 7 mem 0 nodi 15 raced 0
+1036	same	mossi 9 regs 14 mem 0 nodi 48 raced 1
+1037	same	mossi 7 regs 13 mem 0 nodi 65 raced 3
+1038	same	mossi 2 regs 3 mem 0 nodi 6 raced 0
+1039	same	mossi 9 regs 16 mem 0 nodi 93 raced 2
+1040	same	mossi 4 regs 12 mem 0 nodi 38 raced 0
+1041	same	mossi 10 regs 8 mem 0 nodi 27 raced 0
+1042	stop	registers that start each other more than 32 times in the same tick
+1043	same	mossi 19 regs 8 mem 0 nodi 53 raced 0
+1044	same	mossi 4 regs 7 mem 0 nodi 24 raced 0
+1045	same	mossi 6 regs 4 mem 0 nodi 13 raced 0
+1046	same	mossi 10 regs 9 mem 0 nodi 48 raced 0
+1047	same	mossi 7 regs 8 mem 0 nodi 49 raced 1
+1048	same	mossi 9 regs 2 mem 0 nodi 21 raced 0
+1049	same	mossi 4 regs 6 mem 0 nodi 22 raced 1
+1050	same	mossi 5 regs 9 mem 0 nodi 47 raced 0
+1051	same	mossi 6 regs 8 mem 0 nodi 30 raced 4
+1052	same	mossi 7 regs 10 mem 0 nodi 43 raced 3
+1053	same	mossi 13 regs 5 mem 0 nodi 16 raced 0
+1054	same	mossi 5 regs 11 mem 0 nodi 54 raced 1
+1055	due	seed 1055: o tick 145: nostro 0xf80 Verilator 0xf86 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+1056	same	mossi 3 regs 11 mem 0 nodi 48 raced 0
+1057	stop	registers that start each other more than 32 times in the same tick
+1058	same	mossi 9 regs 9 mem 0 nodi 28 raced 0
+1059	same	mossi 6 regs 6 mem 0 nodi 19 raced 2
+1060	same	mossi 7 regs 11 mem 0 nodi 32 raced 1
+1061	same	mossi 5 regs 3 mem 0 nodi 11 raced 0
+1062	same	mossi 13 regs 12 mem 0 nodi 46 raced 0
+1063	same	mossi 4 regs 8 mem 0 nodi 34 raced 2
+1064	same	mossi 2 regs 4 mem 0 nodi 12 raced 0
+1065	same	mossi 13 regs 17 mem 0 nodi 69 raced 1
+1066	same	mossi 4 regs 8 mem 0 nodi 25 raced 0
+1067	stop	registers that start each other more than 32 times in the same tick
+1068	same	mossi 5 regs 5 mem 0 nodi 17 raced 0
+1069	same	mossi 4 regs 10 mem 0 nodi 52 raced 0
+1070	stop	registers that start each other more than 32 times in the same tick
+1071	stop	registers that start each other more than 32 times in the same tick
+1072	same	mossi 9 regs 9 mem 0 nodi 31 raced 0
+1073	stop	registers that start each other more than 32 times in the same tick
+1074	same	mossi 6 regs 4 mem 0 nodi 16 raced 0
+1075	same	mossi 5 regs 9 mem 0 nodi 50 raced 1
+1076	same	mossi 3 regs 6 mem 0 nodi 26 raced 0
+1077	same	mossi 6 regs 5 mem 0 nodi 23 raced 1
+1078	same	mossi 4 regs 8 mem 0 nodi 39 raced 1
+1079	same	mossi 10 regs 14 mem 0 nodi 87 raced 0
+1080	due	seed 1080: o tick 1: nostro 0x338a Verilator 0x3381 | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+1081	same	mossi 9 regs 11 mem 0 nodi 43 raced 2
+1082	same	mossi 9 regs 7 mem 0 nodi 42 raced 0
+1083	same	mossi 7 regs 5 mem 0 nodi 21 raced 0
+1084	same	mossi 14 regs 12 mem 0 nodi 60 raced 0
+1085	same	mossi 2 regs 4 mem 0 nodi 18 raced 0
+1086	same	mossi 14 regs 9 mem 0 nodi 22 raced 0
+1087	same	mossi 8 regs 10 mem 0 nodi 65 raced 1
+1088	same	mossi 2 regs 11 mem 0 nodi 27 raced 0
+1089	due	seed 1089: o tick 0: nostro 0x542 Verilator 0x442 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1090	same	mossi 5 regs 4 mem 0 nodi 16 raced 0
+1091	same	mossi 4 regs 6 mem 0 nodi 18 raced 0
+1092	same	mossi 8 regs 11 mem 0 nodi 48 raced 1
+1093	same	mossi 5 regs 4 mem 0 nodi 11 raced 0
+1094	same	mossi 14 regs 8 mem 0 nodi 20 raced 1
+1095	same	mossi 8 regs 10 mem 0 nodi 44 raced 1
+1096	same	mossi 11 regs 15 mem 0 nodi 63 raced 0
+1097	same	mossi 3 regs 5 mem 0 nodi 12 raced 0
+1098	same	mossi 9 regs 9 mem 0 nodi 35 raced 0
+1099	same	mossi 3 regs 5 mem 0 nodi 20 raced 0
+1100	same	mossi 7 regs 8 mem 0 nodi 48 raced 1
+1101	stop	registers that start each other more than 32 times in the same tick
+1102	same	mossi 3 regs 11 mem 0 nodi 24 raced 0
+1103	stop	registers that start each other more than 32 times in the same tick
+1104	same	mossi 7 regs 6 mem 0 nodi 22 raced 1
+1105	same	mossi 4 regs 1 mem 0 nodi 4 raced 0
+1106	same	mossi 5 regs 11 mem 0 nodi 46 raced 1
+1107	same	mossi 5 regs 17 mem 0 nodi 55 raced 1
+1108	same	mossi 10 regs 11 mem 0 nodi 36 raced 1
+1109	same	mossi 4 regs 10 mem 0 nodi 43 raced 1
+1110	stop	registers that start each other more than 32 times in the same tick
+1111	same	mossi 4 regs 5 mem 0 nodi 11 raced 0
+1112	same	mossi 10 regs 7 mem 0 nodi 27 raced 0
+1113	same	mossi 8 regs 3 mem 0 nodi 10 raced 0
+1114	same	mossi 2 regs 6 mem 0 nodi 19 raced 0
+1115	same	mossi 8 regs 20 mem 0 nodi 116 raced 3
+1116	stop	registers that start each other more than 32 times in the same tick
+1117	same	mossi 8 regs 9 mem 0 nodi 50 raced 1
+1118	due	seed 1118: o tick 3: nostro 0x185 Verilator 0x85 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1119	same	mossi 10 regs 11 mem 0 nodi 44 raced 2
+1120	same	mossi 9 regs 7 mem 0 nodi 30 raced 0
+1121	same	mossi 6 regs 6 mem 0 nodi 20 raced 0
+1122	same	mossi 2 regs 11 mem 0 nodi 38 raced 0
+1123	same	mossi 3 regs 7 mem 0 nodi 25 raced 0
+1124	same	mossi 8 regs 12 mem 0 nodi 34 raced 0
+1125	same	mossi 4 regs 3 mem 0 nodi 10 raced 0
+1126	same	mossi 4 regs 11 mem 0 nodi 38 raced 0
+1127	same	mossi 13 regs 16 mem 0 nodi 93 raced 2
+1128	stop	registers that start each other more than 32 times in the same tick
+1129	same	mossi 11 regs 12 mem 0 nodi 56 raced 0
+1130	same	mossi 3 regs 7 mem 0 nodi 39 raced 0
+1131	same	mossi 9 regs 4 mem 0 nodi 18 raced 0
+1132	same	mossi 2 regs 7 mem 0 nodi 30 raced 0
+1133	same	mossi 9 regs 6 mem 0 nodi 24 raced 1
+1134	same	mossi 11 regs 9 mem 0 nodi 37 raced 0
+1135	same	mossi 7 regs 7 mem 0 nodi 31 raced 0
+1136	same	mossi 8 regs 13 mem 0 nodi 85 raced 0
+1137	same	mossi 4 regs 8 mem 0 nodi 36 raced 0
+1138	same	mossi 5 regs 13 mem 0 nodi 90 raced 1
+1139	same	mossi 6 regs 3 mem 0 nodi 10 raced 0
+1140	same	mossi 8 regs 5 mem 0 nodi 18 raced 0
+1141	same	mossi 7 regs 13 mem 0 nodi 57 raced 2
+1142	same	mossi 2 regs 9 mem 0 nodi 33 raced 0
+1143	same	mossi 11 regs 8 mem 0 nodi 27 raced 2
+1144	same	mossi 3 regs 12 mem 0 nodi 56 raced 1
+1145	same	mossi 7 regs 8 mem 0 nodi 52 raced 0
+1146	same	mossi 7 regs 11 mem 0 nodi 83 raced 1
+1147	due	seed 1147: o tick 25: nostro 0x17d Verilator 0x1bd | varianti {'O0': 'serie', 'O3': 'serie', 'pub': 'nostro'}
+1148	same	mossi 11 regs 10 mem 0 nodi 44 raced 0
+1149	same	mossi 13 regs 16 mem 0 nodi 64 raced 2
+1150	stop	registers that start each other more than 32 times in the same tick
+1151	stop	registers that start each other more than 32 times in the same tick
+1152	same	mossi 8 regs 10 mem 0 nodi 41 raced 1
+1153	same	mossi 4 regs 8 mem 0 nodi 18 raced 0
+1154	stop	registers that start each other more than 32 times in the same tick
+1155	stop	registers that start each other more than 32 times in the same tick
+1156	stop	registers that start each other more than 32 times in the same tick
+1157	same	mossi 13 regs 14 mem 0 nodi 88 raced 0
+1158	stop	registers that start each other more than 32 times in the same tick
+1159	same	mossi 4 regs 6 mem 0 nodi 22 raced 0
+1160	stop	registers that start each other more than 32 times in the same tick
+1161	same	mossi 7 regs 13 mem 0 nodi 42 raced 0
+1162	same	mossi 1 regs 9 mem 0 nodi 42 raced 2
+1163	stop	registers that start each other more than 32 times in the same tick
+1164	same	mossi 15 regs 19 mem 0 nodi 122 raced 1
+1165	same	mossi 12 regs 10 mem 0 nodi 71 raced 1
+1166	stop	registers that start each other more than 32 times in the same tick
+1167	same	mossi 3 regs 4 mem 0 nodi 16 raced 0
+1168	same	mossi 7 regs 7 mem 0 nodi 23 raced 0
+1169	same	mossi 5 regs 7 mem 0 nodi 25 raced 0
+1170	same	mossi 12 regs 13 mem 0 nodi 117 raced 2
+1171	same	mossi 7 regs 8 mem 0 nodi 47 raced 0
+1172	same	mossi 6 regs 3 mem 0 nodi 9 raced 0
+1173	same	mossi 13 regs 14 mem 0 nodi 38 raced 0
+1174	same	mossi 5 regs 10 mem 0 nodi 67 raced 0
+1175	same	mossi 11 regs 4 mem 0 nodi 25 raced 0
+1176	same	mossi 1 regs 6 mem 0 nodi 15 raced 0
+1177	same	mossi 11 regs 15 mem 0 nodi 66 raced 3
+1178	same	mossi 8 regs 7 mem 0 nodi 21 raced 0
+1179	same	mossi 3 regs 17 mem 0 nodi 61 raced 2
+1180	stop	registers that start each other more than 32 times in the same tick
+1181	same	mossi 6 regs 8 mem 0 nodi 19 raced 0
+1182	same	mossi 6 regs 7 mem 0 nodi 26 raced 0
+1183	same	mossi 9 regs 13 mem 0 nodi 52 raced 0
+1184	stop	registers that start each other more than 32 times in the same tick
+1185	stop	registers that start each other more than 32 times in the same tick
+1186	same	mossi 7 regs 2 mem 0 nodi 10 raced 0
+1187	same	mossi 5 regs 7 mem 0 nodi 23 raced 1
+1188	same	mossi 5 regs 12 mem 0 nodi 28 raced 0
+1189	stop	registers that start each other more than 32 times in the same tick
+1190	stop	registers that start each other more than 32 times in the same tick
+1191	same	mossi 5 regs 2 mem 0 nodi 12 raced 1
+1192	same	mossi 3 regs 2 mem 0 nodi 8 raced 0
+1193	stop	registers that start each other more than 32 times in the same tick
+1194	same	mossi 3 regs 5 mem 0 nodi 16 raced 0
+1195	same	mossi 1 regs 9 mem 0 nodi 39 raced 1
+1196	same	mossi 7 regs 17 mem 0 nodi 58 raced 0
+1197	same	mossi 6 regs 1 mem 0 nodi 5 raced 0
+1198	same	mossi 3 regs 9 mem 0 nodi 20 raced 0
+1199	same	mossi 7 regs 9 mem 0 nodi 45 raced 2
+1200	same	mossi 14 regs 13 mem 0 nodi 69 raced 2
+1201	same	mossi 7 regs 7 mem 0 nodi 17 raced 0
+1202	due	seed 1202: o tick 24: nostro 0xb36 Verilator 0x336 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1203	same	mossi 7 regs 4 mem 0 nodi 11 raced 0
+1204	same	mossi 11 regs 8 mem 0 nodi 43 raced 0
+1205	same	mossi 14 regs 18 mem 0 nodi 85 raced 1
+1206	same	mossi 11 regs 7 mem 0 nodi 13 raced 1
+1207	same	mossi 10 regs 13 mem 0 nodi 86 raced 1
+1208	same	mossi 7 regs 13 mem 0 nodi 36 raced 0
+1209	same	mossi 9 regs 8 mem 0 nodi 47 raced 0
+1210	same	mossi 6 regs 5 mem 0 nodi 15 raced 0
+1211	same	mossi 5 regs 7 mem 0 nodi 24 raced 0
+1212	due	seed 1212: o tick 3: nostro 0x3c Verilator 0x38 | varianti {'O0': 'nostro', 'O3': 'serie', 'pub': 'nostro'}
+1213	same	mossi 0 regs 6 mem 0 nodi 15 raced 0
+1214	same	mossi 7 regs 9 mem 0 nodi 35 raced 1
+1215	same	mossi 12 regs 13 mem 0 nodi 62 raced 2
+1216	stop	registers that start each other more than 32 times in the same tick
+1217	same	mossi 8 regs 13 mem 0 nodi 69 raced 1
+1218	same	mossi 5 regs 9 mem 0 nodi 26 raced 0
+1219	same	mossi 2 regs 16 mem 0 nodi 62 raced 1

@@ -1,0 +1,1 @@
+cd /tmp/cr/b3/gh/$1; grep -H "^COUNT {" [0-9]*.txt | cut -c1-200; grep -h "^CASE" *.txt | grep -E "\| (different|broken|slow|two answers|partial):|\| [a-z ]*\| (different|broken|slow|two answers|partial)" | cut -c1-${2:-260}; grep -h "not as expected" *.txt | grep -v "expected: 0"

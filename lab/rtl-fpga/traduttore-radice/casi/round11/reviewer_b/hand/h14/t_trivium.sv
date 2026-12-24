@@ -1,0 +1,2 @@
+//C clk=2
+module t_trivium(input clk, input rst, input [79:0] key, input [79:0] iv, input en, output z, output [287:0] st); reg [287:0] s; wire t1 = s[65] ^ s[92], t2 = s[161] ^ s[176], t3 = s[242] ^ s[287]; assign z = t1 ^ t2 ^ t3; assign st = s; always @(posedge clk) if (rst) begin s <= 0; s[79:0] <= key; s[172:93] <= iv; s[287:285] <= 3'b111; end else if (en) begin s[92:0] <= {s[91:0], t3 ^ (s[285] & s[286]) ^ s[68]}; s[176:93] <= {s[175:93], t1 ^ (s[90] & s[91]) ^ s[170]}; s[287:177] <= {s[286:177], t2 ^ (s[174] & s[175]) ^ s[263]}; end endmodule

@@ -1,0 +1,433 @@
+1 | -:  | same: 11 regs 0 mems, 43% moved
+2 | -:  | same: 6 regs 0 mems, 34% moved
+3 | -:  | same: 13 regs 0 mems, 45% moved
+4 | -:  | different: {'plain': 13, 'O0': 112, 'O3': 13, 'pub': 13, 'x0': 13, 'nolp': 13} first: tick 182 o10 ours ['0x0'] verilator ['0x1'] | 6 regs 0 mems, 45% moved
+5 | -:  | same: 6 regs 0 mems, 45% moved
+6 | -:  | same: 8 regs 0 mems, 25% moved
+7 | -:  | different: {'plain': 2, 'O0': 96, 'O3': 2, 'pub': 1, 'x0': 2, 'nolp': 2} first: tick 351 o3 ours ['0x5'] verilator ['0x100000005'] | 8 regs 0 mems, 55% moved
+8 | -:  | same: 10 regs 0 mems, 52% moved
+9 | -:  | same: 9 regs 0 mems, 42% moved
+10 | -:  | different: {'plain': 2, 'O0': 26, 'O3': 2, 'pub': 2, 'x0': 2, 'nolp': 2} first: tick 69 o11 ours ['0x0'] verilator ['0x1'] | 11 regs 0 mems, 48% moved
+11 | -:  | different: {'plain': 21, 'O0': 40, 'O3': 21, 'pub': 22, 'x0': 21, 'nolp': 21} first: tick 27 o2 ours ['0x2'] verilator ['0x3'] | 9 regs 0 mems, 43% moved
+12 | -:  | different: {'plain': 134, 'O0': 172, 'O3': 134, 'pub': 127, 'x0': 134, 'nolp': 134} first: tick 0 o19 ours ['0x0'] verilator ['0x180000000'] | 14 regs 0 mems, 39% moved
+13 | -:  | different: {'plain': 50, 'O0': 159, 'O3': 50, 'pub': 88, 'x0': 50, 'nolp': 50} first: tick 143 o6 ours ['0x0'] verilator ['0x4000'] | 9 regs 0 mems, 54% moved
+14 | -:  | same: 9 regs 0 mems, 37% moved
+15 | -:  | different: {'plain': 11, 'O0': 83, 'O3': 11, 'pub': 11, 'x0': 11, 'nolp': 11} first: tick 12 o23 ours ['0x0'] verilator ['0x1'] | 5 regs 0 mems, 47% moved
+16 | -:  | same: 10 regs 0 mems, 27% moved
+17 | -:  | same: 11 regs 0 mems, 50% moved
+18 | -:  | different: {'plain': 69, 'O0': 74, 'O3': 69, 'pub': 69, 'x0': 69, 'nolp': 69} first: tick 3 o5 ours ['0x67c7eeb2f9c62465'] verilator ['0x67c7eeb2fad40965'] | 8 regs 0 mems, 67% moved
+19 | -:  | same: 10 regs 0 mems, 24% moved
+20 | -:  | same: 12 regs 0 mems, 55% moved
+21 | -:  | different: {'plain': 35, 'O0': 55, 'O3': 35, 'pub': 36, 'x0': 35, 'nolp': 35} first: tick 16 o0 ours ['0xdaa5'] verilator ['0xf94daa5'] | 11 regs 0 mems, 53% moved
+1 | -:  | same: 6 regs 0 mems, 34% moved
+2 | -:  | same: 9 regs 0 mems, 45% moved
+3 | -:  | same: 11 regs 0 mems, 48% moved
+4 | -:  | same: 10 regs 0 mems, 41% moved
+5 | -:  | same: 5 regs 0 mems, 37% moved
+6 | -:  | same: 10 regs 0 mems, 22% moved
+7 | -:  | same: 11 regs 0 mems, 54% moved
+8 | -:  | same: 8 regs 0 mems, 64% moved
+9 | -:  | same: 7 regs 0 mems, 43% moved
+10 | -:  | same: 8 regs 0 mems, 26% moved
+11 | -:  | same: 11 regs 0 mems, 57% moved
+12 | -:  | same: 9 regs 0 mems, 32% moved
+13 | -:  | same: 11 regs 0 mems, 34% moved
+14 | -:  | same: 9 regs 0 mems, 45% moved
+15 | -:  | same: 7 regs 0 mems, 44% moved
+16 | -:  | same: 6 regs 0 mems, 40% moved
+17 | -:  | same: 11 regs 0 mems, 45% moved
+18 | -:  | same: 8 regs 0 mems, 62% moved
+19 | -:  | same: 12 regs 0 mems, 28% moved
+20 | -:  | same: 10 regs 0 mems, 56% moved
+21 | -:  | same: 10 regs 0 mems, 36% moved
+22 | -:  | same: 7 regs 0 mems, 65% moved
+23 | -:  | same: 6 regs 0 mems, 36% moved
+24 | -:  | same: 8 regs 0 mems, 34% moved
+25 | -:  | same: 11 regs 0 mems, 49% moved
+26 | -:  | same: 11 regs 0 mems, 54% moved
+27 | -:  | same: 13 regs 0 mems, 34% moved
+28 | -:  | same: 9 regs 0 mems, 26% moved
+29 | -:  | same: 8 regs 0 mems, 38% moved
+30 | -:  | same: 12 regs 0 mems, 57% moved
+31 | -:  | same: 12 regs 0 mems, 24% moved
+32 | -:  | same: 18 regs 0 mems, 41% moved
+33 | -:  | same: 11 regs 0 mems, 29% moved
+34 | -:  | same: 12 regs 0 mems, 38% moved
+35 | -:  | same: 11 regs 0 mems, 56% moved
+36 | -:  | same: 10 regs 0 mems, 44% moved
+37 | -:  | same: 7 regs 0 mems, 44% moved
+38 | -:  | same: 9 regs 0 mems, 21% moved
+39 | -:  | same: 11 regs 0 mems, 38% moved
+40 | -:  | same: 9 regs 0 mems, 47% moved
+41 | -:  | same: 9 regs 0 mems, 50% moved
+42 | -:  | same: 9 regs 0 mems, 45% moved
+43 | -:  | same: 12 regs 0 mems, 40% moved
+44 | -:  | same: 9 regs 0 mems, 27% moved
+45 | -:  | same: 6 regs 0 mems, 56% moved
+46 | -:  | same: 11 regs 0 mems, 35% moved
+47 | -:  | same: 9 regs 0 mems, 51% moved
+48 | -:  | same: 14 regs 0 mems, 51% moved
+49 | -:  | same: 12 regs 0 mems, 39% moved
+50 | -:  | same: 11 regs 0 mems, 32% moved
+51 | -:  | same: 6 regs 0 mems, 43% moved
+52 | -:  | same: 7 regs 0 mems, 41% moved
+53 | -:  | same: 13 regs 0 mems, 65% moved
+54 | -:  | same: 12 regs 0 mems, 38% moved
+55 | -:  | same: 11 regs 0 mems, 45% moved
+56 | -:  | same: 10 regs 0 mems, 61% moved
+57 | -:  | same: 8 regs 0 mems, 50% moved
+58 | -:  | same: 2 regs 0 mems, 28% moved
+59 | -:  | same: 11 regs 0 mems, 54% moved
+60 | -:  | same: 12 regs 0 mems, 17% moved
+61 | -:  | same: 9 regs 0 mems, 35% moved
+62 | -:  | same: 12 regs 0 mems, 28% moved
+63 | -:  | same: 8 regs 0 mems, 41% moved
+64 | -:  | same: 10 regs 0 mems, 41% moved
+65 | -:  | same: 13 regs 0 mems, 41% moved
+66 | -:  | same: 12 regs 0 mems, 17% moved
+67 | -:  | same: 13 regs 0 mems, 30% moved
+68 | -:  | same: 10 regs 0 mems, 29% moved
+69 | -:  | same: 15 regs 0 mems, 43% moved
+70 | -:  | same: 9 regs 0 mems, 27% moved
+71 | -:  | same: 10 regs 0 mems, 60% moved
+72 | -:  | same: 5 regs 0 mems, 16% moved
+73 | -:  | same: 10 regs 0 mems, 34% moved
+74 | -:  | same: 9 regs 0 mems, 50% moved
+75 | same: 0 differenze (9 registers, 0 memories, 341 operations, 57% of the bits moved) | same: 9 regs 0 mems, 46% moved
+76 | same: 0 differenze (11 registers, 0 memories, 459 operations, 56% of the bits moved) | same: 11 regs 0 mems, 54% moved
+77 | same: 0 differenze (10 registers, 0 memories, 209 operations, 33% of the bits moved) | same: 10 regs 0 mems, 12% moved
+78 | same: 0 differenze (8 registers, 0 memories, 576 operations, 47% of the bits moved) | same: 8 regs 0 mems, 33% moved
+79 | same: 0 differenze (7 registers, 0 memories, 184 operations, 65% of the bits moved) | same: 7 regs 0 mems, 57% moved
+80 | same: 0 differenze (10 registers, 0 memories, 596 operations, 75% of the bits moved) | same: 10 regs 0 mems, 60% moved
+81 | same: 0 differenze (9 registers, 0 memories, 280 operations, 56% of the bits moved) | same: 9 regs 0 mems, 35% moved
+82 | same: 0 differenze (9 registers, 0 memories, 533 operations, 44% of the bits moved) | same: 9 regs 0 mems, 24% moved
+83 | same: 0 differenze (7 registers, 0 memories, 353 operations, 52% of the bits moved) | same: 7 regs 0 mems, 37% moved
+84 | same: 0 differenze (13 registers, 0 memories, 213 operations, 64% of the bits moved) | same: 13 regs 0 mems, 49% moved
+85 | same: 0 differenze (8 registers, 0 memories, 270 operations, 54% of the bits moved) | same: 8 regs 0 mems, 45% moved
+86 | same: 0 differenze (8 registers, 0 memories, 395 operations, 61% of the bits moved) | same: 8 regs 0 mems, 45% moved
+87 | same: 0 differenze (12 registers, 0 memories, 188 operations, 58% of the bits moved) | same: 12 regs 0 mems, 43% moved
+88 | same: 0 differenze (6 registers, 0 memories, 155 operations, 57% of the bits moved) | same: 6 regs 0 mems, 48% moved
+89 | same: 0 differenze (9 registers, 0 memories, 218 operations, 55% of the bits moved) | same: 9 regs 0 mems, 46% moved
+90 | same: 0 differenze (11 registers, 0 memories, 258 operations, 58% of the bits moved) | same: 11 regs 0 mems, 45% moved
+91 | same: 0 differenze (11 registers, 0 memories, 413 operations, 54% of the bits moved) | same: 11 regs 0 mems, 38% moved
+92 | same: 0 differenze (7 registers, 0 memories, 161 operations, 44% of the bits moved) | same: 7 regs 0 mems, 27% moved
+93 | same: 0 differenze (9 registers, 0 memories, 277 operations, 64% of the bits moved) | same: 9 regs 0 mems, 52% moved
+94 | same: 0 differenze (10 registers, 0 memories, 427 operations, 51% of the bits moved) | same: 10 regs 0 mems, 39% moved
+95 | same: 0 differenze (9 registers, 0 memories, 194 operations, 73% of the bits moved) | same: 9 regs 0 mems, 65% moved
+96 | same: 0 differenze (7 registers, 0 memories, 424 operations, 65% of the bits moved) | same: 7 regs 0 mems, 48% moved
+97 | same: 0 differenze (13 registers, 0 memories, 244 operations, 57% of the bits moved) | same: 13 regs 0 mems, 33% moved
+98 | same: 0 differenze (10 registers, 0 memories, 497 operations, 61% of the bits moved) | same: 10 regs 0 mems, 46% moved
+99 | same: 0 differenze (9 registers, 0 memories, 453 operations, 50% of the bits moved) | same: 9 regs 0 mems, 34% moved
+100 | same: 0 differenze (13 registers, 0 memories, 351 operations, 70% of the bits moved) | same: 13 regs 0 mems, 61% moved
+101 | same: 0 differenze (8 registers, 0 memories, 235 operations, 59% of the bits moved) | same: 8 regs 0 mems, 47% moved
+102 | same: 0 differenze (4 registers, 0 memories, 481 operations, 42% of the bits moved) | same: 4 regs 0 mems, 38% moved
+103 | same: 0 differenze (12 registers, 0 memories, 363 operations, 66% of the bits moved) | same: 12 regs 0 mems, 52% moved
+104 | same: 0 differenze (11 registers, 0 memories, 248 operations, 52% of the bits moved) | same: 11 regs 0 mems, 38% moved
+105 | same: 0 differenze (8 registers, 0 memories, 722 operations, 67% of the bits moved) | same: 8 regs 0 mems, 58% moved
+106 | same: 0 differenze (11 registers, 0 memories, 194 operations, 76% of the bits moved) | same: 11 regs 0 mems, 70% moved
+107 | same: 0 differenze (13 registers, 0 memories, 475 operations, 51% of the bits moved) | same: 13 regs 0 mems, 23% moved
+108 | same: 0 differenze (7 registers, 0 memories, 826 operations, 51% of the bits moved) | same: 7 regs 0 mems, 42% moved
+109 | same: 0 differenze (13 registers, 0 memories, 599 operations, 69% of the bits moved) | same: 13 regs 0 mems, 51% moved
+110 | same: 0 differenze (7 registers, 0 memories, 216 operations, 45% of the bits moved) | same: 7 regs 0 mems, 36% moved
+111 | same: 0 differenze (6 registers, 0 memories, 589 operations, 43% of the bits moved) | same: 6 regs 0 mems, 31% moved
+112 | same: 0 differenze (12 registers, 0 memories, 176 operations, 67% of the bits moved) | same: 12 regs 0 mems, 51% moved
+113 | same: 0 differenze (7 registers, 0 memories, 165 operations, 45% of the bits moved) | same: 7 regs 0 mems, 32% moved
+114 | same: 0 differenze (7 registers, 0 memories, 366 operations, 51% of the bits moved) | same: 7 regs 0 mems, 37% moved
+115 | same: 0 differenze (13 registers, 0 memories, 453 operations, 49% of the bits moved) | same: 13 regs 0 mems, 26% moved
+116 | same: 0 differenze (13 registers, 0 memories, 369 operations, 52% of the bits moved) | same: 13 regs 0 mems, 31% moved
+117 | same: 0 differenze (10 registers, 0 memories, 266 operations, 38% of the bits moved) | same: 10 regs 0 mems, 21% moved
+118 | same: 0 differenze (10 registers, 0 memories, 237 operations, 63% of the bits moved) | same: 10 regs 0 mems, 53% moved
+119 | same: 0 differenze (8 registers, 0 memories, 317 operations, 70% of the bits moved) | same: 8 regs 0 mems, 61% moved
+120 | same: 0 differenze (9 registers, 0 memories, 220 operations, 44% of the bits moved) | same: 9 regs 0 mems, 25% moved
+121 | same: 0 differenze (6 registers, 0 memories, 543 operations, 43% of the bits moved) | same: 6 regs 0 mems, 33% moved
+122 | same: 0 differenze (7 registers, 0 memories, 228 operations, 74% of the bits moved) | same: 7 regs 0 mems, 64% moved
+123 | same: 0 differenze (13 registers, 0 memories, 357 operations, 45% of the bits moved) | same: 13 regs 0 mems, 26% moved
+124 | same: 0 differenze (9 registers, 0 memories, 570 operations, 73% of the bits moved) | same: 9 regs 0 mems, 67% moved
+125 | same: 0 differenze (12 registers, 0 memories, 216 operations, 75% of the bits moved) | same: 12 regs 0 mems, 57% moved
+126 | same: 0 differenze (7 registers, 0 memories, 144 operations, 67% of the bits moved) | same: 7 regs 0 mems, 58% moved
+127 | same: 0 differenze (2 registers, 0 memories, 164 operations, 48% of the bits moved) | same: 2 regs 0 mems, 44% moved
+128 | same: 0 differenze (10 registers, 0 memories, 745 operations, 62% of the bits moved) | same: 10 regs 0 mems, 46% moved
+129 | same: 0 differenze (8 registers, 0 memories, 166 operations, 57% of the bits moved) | same: 8 regs 0 mems, 43% moved
+130 | same: 0 differenze (10 registers, 0 memories, 169 operations, 66% of the bits moved) | same: 10 regs 0 mems, 47% moved
+131 | same: 0 differenze (11 registers, 0 memories, 546 operations, 57% of the bits moved) | same: 11 regs 0 mems, 49% moved
+132 | same: 0 differenze (10 registers, 0 memories, 451 operations, 45% of the bits moved) | same: 10 regs 0 mems, 28% moved
+133 | same: 0 differenze (9 registers, 0 memories, 357 operations, 61% of the bits moved) | same: 9 regs 0 mems, 44% moved
+134 | same: 0 differenze (10 registers, 0 memories, 747 operations, 63% of the bits moved) | same: 10 regs 0 mems, 58% moved
+135 | same: 0 differenze (5 registers, 0 memories, 887 operations, 58% of the bits moved) | same: 5 regs 0 mems, 43% moved
+136 | same: 0 differenze (10 registers, 0 memories, 234 operations, 71% of the bits moved) | same: 10 regs 0 mems, 71% moved
+137 | same: 0 differenze (11 registers, 0 memories, 220 operations, 65% of the bits moved) | same: 11 regs 0 mems, 51% moved
+138 | same: 0 differenze (8 registers, 0 memories, 214 operations, 64% of the bits moved) | same: 8 regs 0 mems, 49% moved
+139 | same: 0 differenze (15 registers, 0 memories, 198 operations, 61% of the bits moved) | same: 15 regs 0 mems, 40% moved
+140 | same: 0 differenze (12 registers, 0 memories, 189 operations, 48% of the bits moved) | same: 12 regs 0 mems, 26% moved
+141 | same: 0 differenze (9 registers, 0 memories, 763 operations, 67% of the bits moved) | same: 9 regs 0 mems, 56% moved
+142 | same: 0 differenze (11 registers, 0 memories, 667 operations, 56% of the bits moved) | same: 11 regs 0 mems, 39% moved
+143 | same: 0 differenze (10 registers, 0 memories, 219 operations, 60% of the bits moved) | same: 10 regs 0 mems, 47% moved
+144 | same: 0 differenze (10 registers, 0 memories, 522 operations, 46% of the bits moved) | same: 10 regs 0 mems, 32% moved
+145 | same: 0 differenze (8 registers, 0 memories, 408 operations, 63% of the bits moved) | same: 8 regs 0 mems, 55% moved
+146 | same: 0 differenze (12 registers, 0 memories, 818 operations, 65% of the bits moved) | same: 12 regs 0 mems, 50% moved
+147 | same: 0 differenze (7 registers, 0 memories, 466 operations, 42% of the bits moved) | same: 7 regs 0 mems, 27% moved
+148 | same: 0 differenze (7 registers, 0 memories, 502 operations, 59% of the bits moved) | same: 7 regs 0 mems, 53% moved
+149 | same: 0 differenze (11 registers, 0 memories, 175 operations, 47% of the bits moved) | same: 11 regs 0 mems, 20% moved
+150 | same: 0 differenze (8 registers, 0 memories, 187 operations, 49% of the bits moved) | same: 8 regs 0 mems, 40% moved
+151 | same: 0 differenze (10 registers, 0 memories, 312 operations, 53% of the bits moved) | same: 10 regs 0 mems, 33% moved
+152 | same: 0 differenze (14 registers, 0 memories, 650 operations, 58% of the bits moved) | same: 14 regs 0 mems, 37% moved
+153 | same: 0 differenze (7 registers, 0 memories, 1201 operations, 51% of the bits moved) | same: 7 regs 0 mems, 40% moved
+154 | same: 0 differenze (6 registers, 0 memories, 235 operations, 48% of the bits moved) | same: 6 regs 0 mems, 35% moved
+155 | same: 0 differenze (13 registers, 0 memories, 330 operations, 48% of the bits moved) | same: 13 regs 0 mems, 27% moved
+156 | same: 0 differenze (13 registers, 0 memories, 301 operations, 44% of the bits moved) | same: 13 regs 0 mems, 17% moved
+157 | same: 0 differenze (8 registers, 0 memories, 351 operations, 49% of the bits moved) | same: 8 regs 0 mems, 32% moved
+158 | same: 0 differenze (10 registers, 0 memories, 222 operations, 61% of the bits moved) | same: 10 regs 0 mems, 58% moved
+159 | same: 0 differenze (8 registers, 0 memories, 917 operations, 80% of the bits moved) | same: 8 regs 0 mems, 76% moved
+160 | same: 0 differenze (10 registers, 0 memories, 474 operations, 68% of the bits moved) | same: 10 regs 0 mems, 52% moved
+161 | same: 0 differenze (15 registers, 0 memories, 187 operations, 56% of the bits moved) | same: 15 regs 0 mems, 46% moved
+162 | same: 0 differenze (9 registers, 0 memories, 209 operations, 58% of the bits moved) | same: 9 regs 0 mems, 42% moved
+163 | same: 0 differenze (9 registers, 0 memories, 732 operations, 69% of the bits moved) | same: 9 regs 0 mems, 56% moved
+164 | same: 0 differenze (5 registers, 0 memories, 218 operations, 54% of the bits moved) | same: 5 regs 0 mems, 47% moved
+165 | same: 0 differenze (12 registers, 0 memories, 585 operations, 56% of the bits moved) | same: 12 regs 0 mems, 36% moved
+166 | same: 0 differenze (7 registers, 0 memories, 196 operations, 51% of the bits moved) | same: 7 regs 0 mems, 42% moved
+167 | same: 0 differenze (9 registers, 0 memories, 198 operations, 66% of the bits moved) | same: 9 regs 0 mems, 66% moved
+168 | same: 0 differenze (12 registers, 0 memories, 162 operations, 61% of the bits moved) | same: 12 regs 0 mems, 51% moved
+169 | same: 0 differenze (12 registers, 0 memories, 526 operations, 78% of the bits moved) | same: 12 regs 0 mems, 66% moved
+170 | same: 0 differenze (7 registers, 0 memories, 442 operations, 44% of the bits moved) | same: 7 regs 0 mems, 32% moved
+171 | same: 0 differenze (9 registers, 0 memories, 296 operations, 75% of the bits moved) | same: 9 regs 0 mems, 66% moved
+172 | same: 0 differenze (11 registers, 0 memories, 276 operations, 59% of the bits moved) | same: 11 regs 0 mems, 38% moved
+173 | same: 0 differenze (8 registers, 0 memories, 602 operations, 63% of the bits moved) | same: 8 regs 0 mems, 49% moved
+174 | same: 0 differenze (13 registers, 0 memories, 643 operations, 60% of the bits moved) | same: 13 regs 0 mems, 37% moved
+175 | same: 0 differenze (11 registers, 0 memories, 687 operations, 51% of the bits moved) | same: 11 regs 0 mems, 36% moved
+176 | same: 0 differenze (7 registers, 0 memories, 308 operations, 60% of the bits moved) | same: 7 regs 0 mems, 53% moved
+177 | same: 0 differenze (8 registers, 0 memories, 456 operations, 38% of the bits moved) | same: 8 regs 0 mems, 24% moved
+178 | same: 0 differenze (13 registers, 0 memories, 211 operations, 43% of the bits moved) | same: 13 regs 0 mems, 13% moved
+179 | same: 0 differenze (7 registers, 0 memories, 732 operations, 54% of the bits moved) | same: 7 regs 0 mems, 39% moved
+180 | same: 0 differenze (4 registers, 0 memories, 211 operations, 40% of the bits moved) | same: 4 regs 0 mems, 30% moved
+181 | same: 0 differenze (6 registers, 0 memories, 310 operations, 68% of the bits moved) | same: 6 regs 0 mems, 58% moved
+182 | same: 0 differenze (11 registers, 0 memories, 434 operations, 48% of the bits moved) | same: 11 regs 0 mems, 27% moved
+183 | same: 0 differenze (8 registers, 0 memories, 497 operations, 42% of the bits moved) | same: 8 regs 0 mems, 25% moved
+184 | same: 0 differenze (13 registers, 0 memories, 579 operations, 58% of the bits moved) | same: 13 regs 0 mems, 37% moved
+185 | same: 0 differenze (9 registers, 0 memories, 379 operations, 59% of the bits moved) | same: 9 regs 0 mems, 44% moved
+186 | same: 0 differenze (10 registers, 0 memories, 167 operations, 65% of the bits moved) | same: 10 regs 0 mems, 51% moved
+187 | same: 0 differenze (8 registers, 0 memories, 832 operations, 48% of the bits moved) | same: 8 regs 0 mems, 40% moved
+188 | same: 0 differenze (11 registers, 0 memories, 149 operations, 61% of the bits moved) | same: 11 regs 0 mems, 39% moved
+189 | same: 0 differenze (7 registers, 0 memories, 322 operations, 56% of the bits moved) | same: 7 regs 0 mems, 51% moved
+190 | same: 0 differenze (7 registers, 0 memories, 212 operations, 43% of the bits moved) | same: 7 regs 0 mems, 28% moved
+191 | same: 0 differenze (7 registers, 0 memories, 428 operations, 49% of the bits moved) | same: 7 regs 0 mems, 35% moved
+192 | same: 0 differenze (10 registers, 0 memories, 277 operations, 54% of the bits moved) | same: 10 regs 0 mems, 30% moved
+193 | same: 0 differenze (10 registers, 0 memories, 257 operations, 63% of the bits moved) | same: 10 regs 0 mems, 49% moved
+194 | same: 0 differenze (11 registers, 0 memories, 719 operations, 59% of the bits moved) | same: 11 regs 0 mems, 45% moved
+195 | same: 0 differenze (12 registers, 0 memories, 142 operations, 63% of the bits moved) | same: 12 regs 0 mems, 44% moved
+196 | same: 0 differenze (9 registers, 0 memories, 573 operations, 57% of the bits moved) | same: 9 regs 0 mems, 50% moved
+197 | same: 0 differenze (8 registers, 0 memories, 968 operations, 66% of the bits moved) | same: 8 regs 0 mems, 55% moved
+198 | same: 0 differenze (8 registers, 0 memories, 853 operations, 71% of the bits moved) | same: 8 regs 0 mems, 61% moved
+199 | same: 0 differenze (8 registers, 0 memories, 394 operations, 46% of the bits moved) | same: 8 regs 0 mems, 26% moved
+200 | same: 0 differenze (11 registers, 0 memories, 453 operations, 54% of the bits moved) | same: 11 regs 0 mems, 34% moved
+201 | same: 0 differenze (9 registers, 0 memories, 293 operations, 60% of the bits moved) | same: 9 regs 0 mems, 48% moved
+202 | same: 0 differenze (9 registers, 0 memories, 883 operations, 61% of the bits moved) | same: 9 regs 0 mems, 45% moved
+203 | same: 0 differenze (10 registers, 0 memories, 241 operations, 56% of the bits moved) | same: 10 regs 0 mems, 51% moved
+204 | same: 0 differenze (9 registers, 0 memories, 212 operations, 52% of the bits moved) | same: 9 regs 0 mems, 42% moved
+205 | same: 0 differenze (8 registers, 0 memories, 281 operations, 26% of the bits moved) | same: 8 regs 0 mems, 15% moved
+206 | same: 0 differenze (11 registers, 0 memories, 198 operations, 53% of the bits moved) | same: 11 regs 0 mems, 32% moved
+207 | same: 0 differenze (9 registers, 0 memories, 632 operations, 52% of the bits moved) | same: 9 regs 0 mems, 32% moved
+208 | same: 0 differenze (8 registers, 0 memories, 345 operations, 49% of the bits moved) | same: 8 regs 0 mems, 36% moved
+209 | same: 0 differenze (11 registers, 0 memories, 868 operations, 62% of the bits moved) | same: 11 regs 0 mems, 49% moved
+210 | same: 0 differenze (9 registers, 0 memories, 281 operations, 54% of the bits moved) | same: 9 regs 0 mems, 44% moved
+211 | same: 0 differenze (7 registers, 0 memories, 310 operations, 50% of the bits moved) | same: 7 regs 0 mems, 36% moved
+212 | same: 0 differenze (13 registers, 0 memories, 306 operations, 57% of the bits moved) | same: 13 regs 0 mems, 35% moved
+213 | same: 0 differenze (9 registers, 0 memories, 142 operations, 29% of the bits moved) | same: 9 regs 0 mems, 17% moved
+214 | same: 0 differenze (9 registers, 0 memories, 267 operations, 58% of the bits moved) | same: 9 regs 0 mems, 47% moved
+215 | same: 0 differenze (8 registers, 0 memories, 270 operations, 52% of the bits moved) | same: 8 regs 0 mems, 41% moved
+216 | same: 0 differenze (8 registers, 0 memories, 467 operations, 71% of the bits moved) | same: 8 regs 0 mems, 64% moved
+217 | same: 0 differenze (10 registers, 0 memories, 238 operations, 49% of the bits moved) | same: 10 regs 0 mems, 36% moved
+218 | same: 0 differenze (8 registers, 0 memories, 170 operations, 47% of the bits moved) | same: 8 regs 0 mems, 27% moved
+219 | same: 0 differenze (11 registers, 0 memories, 326 operations, 69% of the bits moved) | same: 11 regs 0 mems, 56% moved
+220 | same: 0 differenze (10 registers, 0 memories, 230 operations, 66% of the bits moved) | same: 10 regs 0 mems, 55% moved
+221 | same: 0 differenze (10 registers, 0 memories, 274 operations, 70% of the bits moved) | same: 10 regs 0 mems, 52% moved
+222 | same: 0 differenze (8 registers, 0 memories, 478 operations, 53% of the bits moved) | same: 8 regs 0 mems, 43% moved
+223 | same: 0 differenze (9 registers, 0 memories, 186 operations, 54% of the bits moved) | same: 9 regs 0 mems, 42% moved
+224 | same: 0 differenze (11 registers, 0 memories, 140 operations, 55% of the bits moved) | same: 11 regs 0 mems, 39% moved
+225 | same: 0 differenze (6 registers, 0 memories, 658 operations, 38% of the bits moved) | same: 6 regs 0 mems, 25% moved
+226 | same: 0 differenze (12 registers, 0 memories, 556 operations, 51% of the bits moved) | same: 12 regs 0 mems, 45% moved
+227 | same: 0 differenze (13 registers, 0 memories, 169 operations, 54% of the bits moved) | same: 13 regs 0 mems, 34% moved
+228 | same: 0 differenze (9 registers, 0 memories, 200 operations, 55% of the bits moved) | same: 9 regs 0 mems, 36% moved
+229 | same: 0 differenze (7 registers, 0 memories, 752 operations, 45% of the bits moved) | same: 7 regs 0 mems, 29% moved
+230 | same: 0 differenze (11 registers, 0 memories, 202 operations, 57% of the bits moved) | same: 11 regs 0 mems, 39% moved
+231 | same: 0 differenze (10 registers, 0 memories, 477 operations, 58% of the bits moved) | same: 10 regs 0 mems, 38% moved
+232 | same: 0 differenze (6 registers, 0 memories, 320 operations, 48% of the bits moved) | same: 6 regs 0 mems, 37% moved
+233 | same: 0 differenze (13 registers, 0 memories, 240 operations, 57% of the bits moved) | same: 13 regs 0 mems, 46% moved
+234 | same: 0 differenze (12 registers, 0 memories, 332 operations, 77% of the bits moved) | same: 12 regs 0 mems, 67% moved
+235 | same: 0 differenze (10 registers, 0 memories, 573 operations, 74% of the bits moved) | same: 10 regs 0 mems, 69% moved
+236 | same: 0 differenze (14 registers, 0 memories, 294 operations, 57% of the bits moved) | same: 14 regs 0 mems, 29% moved
+237 | same: 0 differenze (9 registers, 0 memories, 374 operations, 77% of the bits moved) | same: 9 regs 0 mems, 68% moved
+238 | same: 0 differenze (10 registers, 0 memories, 390 operations, 61% of the bits moved) | same: 10 regs 0 mems, 42% moved
+239 | same: 0 differenze (5 registers, 0 memories, 651 operations, 41% of the bits moved) | same: 5 regs 0 mems, 27% moved
+240 | same: 0 differenze (10 registers, 0 memories, 544 operations, 49% of the bits moved) | same: 10 regs 0 mems, 32% moved
+241 | same: 0 differenze (9 registers, 0 memories, 230 operations, 42% of the bits moved) | same: 9 regs 0 mems, 24% moved
+242 | same: 0 differenze (8 registers, 0 memories, 426 operations, 39% of the bits moved) | same: 8 regs 0 mems, 27% moved
+243 | same: 0 differenze (6 registers, 0 memories, 232 operations, 47% of the bits moved) | same: 6 regs 0 mems, 36% moved
+244 | same: 0 differenze (12 registers, 0 memories, 270 operations, 55% of the bits moved) | same: 12 regs 0 mems, 36% moved
+245 | same: 0 differenze (8 registers, 0 memories, 198 operations, 61% of the bits moved) | same: 8 regs 0 mems, 49% moved
+246 | same: 0 differenze (12 registers, 0 memories, 217 operations, 63% of the bits moved) | same: 12 regs 0 mems, 55% moved
+247 | same: 0 differenze (7 registers, 0 memories, 401 operations, 56% of the bits moved) | same: 7 regs 0 mems, 46% moved
+248 | same: 0 differenze (14 registers, 0 memories, 173 operations, 56% of the bits moved) | same: 14 regs 0 mems, 33% moved
+249 | same: 0 differenze (8 registers, 0 memories, 212 operations, 56% of the bits moved) | same: 8 regs 0 mems, 48% moved
+250 | same: 0 differenze (9 registers, 0 memories, 651 operations, 61% of the bits moved) | same: 9 regs 0 mems, 51% moved
+251 | same: 0 differenze (11 registers, 0 memories, 462 operations, 63% of the bits moved) | same: 11 regs 0 mems, 65% moved
+252 | same: 0 differenze (10 registers, 0 memories, 151 operations, 52% of the bits moved) | same: 10 regs 0 mems, 27% moved
+253 | same: 0 differenze (7 registers, 0 memories, 370 operations, 41% of the bits moved) | same: 7 regs 0 mems, 21% moved
+254 | same: 0 differenze (5 registers, 0 memories, 927 operations, 64% of the bits moved) | same: 5 regs 0 mems, 56% moved
+255 | same: 0 differenze (12 registers, 0 memories, 613 operations, 62% of the bits moved) | same: 12 regs 0 mems, 44% moved
+256 | same: 0 differenze (3 registers, 0 memories, 908 operations, 38% of the bits moved) | same: 3 regs 0 mems, 33% moved
+257 | same: 0 differenze (12 registers, 0 memories, 492 operations, 69% of the bits moved) | same: 12 regs 0 mems, 61% moved
+258 | same: 0 differenze (14 registers, 0 memories, 294 operations, 55% of the bits moved) | same: 14 regs 0 mems, 33% moved
+259 | same: 0 differenze (8 registers, 0 memories, 207 operations, 45% of the bits moved) | same: 8 regs 0 mems, 34% moved
+260 | same: 0 differenze (8 registers, 0 memories, 144 operations, 57% of the bits moved) | same: 8 regs 0 mems, 39% moved
+261 | same: 0 differenze (10 registers, 0 memories, 492 operations, 46% of the bits moved) | same: 10 regs 0 mems, 32% moved
+262 | same: 0 differenze (9 registers, 0 memories, 380 operations, 66% of the bits moved) | same: 9 regs 0 mems, 51% moved
+263 | same: 0 differenze (4 registers, 0 memories, 149 operations, 57% of the bits moved) | same: 4 regs 0 mems, 52% moved
+264 | same: 0 differenze (10 registers, 0 memories, 200 operations, 68% of the bits moved) | same: 10 regs 0 mems, 53% moved
+265 | same: 0 differenze (7 registers, 0 memories, 243 operations, 54% of the bits moved) | same: 7 regs 0 mems, 45% moved
+266 | same: 0 differenze (6 registers, 0 memories, 233 operations, 42% of the bits moved) | same: 6 regs 0 mems, 28% moved
+267 | same: 0 differenze (12 registers, 0 memories, 577 operations, 51% of the bits moved) | same: 12 regs 0 mems, 32% moved
+268 | same: 0 differenze (13 registers, 0 memories, 188 operations, 58% of the bits moved) | same: 13 regs 0 mems, 36% moved
+269 | same: 0 differenze (12 registers, 0 memories, 170 operations, 55% of the bits moved) | same: 12 regs 0 mems, 34% moved
+270 | same: 0 differenze (4 registers, 0 memories, 638 operations, 49% of the bits moved) | same: 4 regs 0 mems, 42% moved
+271 | same: 0 differenze (11 registers, 0 memories, 557 operations, 63% of the bits moved) | same: 11 regs 0 mems, 47% moved
+272 | same: 0 differenze (11 registers, 0 memories, 164 operations, 64% of the bits moved) | same: 11 regs 0 mems, 50% moved
+273 | same: 0 differenze (15 registers, 0 memories, 497 operations, 70% of the bits moved) | same: 15 regs 0 mems, 59% moved
+274 | same: 0 differenze (6 registers, 0 memories, 247 operations, 52% of the bits moved) | same: 6 regs 0 mems, 39% moved
+275 | same: 0 differenze (14 registers, 0 memories, 282 operations, 67% of the bits moved) | same: 14 regs 0 mems, 48% moved
+276 | same: 0 differenze (9 registers, 0 memories, 227 operations, 59% of the bits moved) | same: 9 regs 0 mems, 43% moved
+277 | same: 0 differenze (12 registers, 0 memories, 262 operations, 58% of the bits moved) | same: 12 regs 0 mems, 44% moved
+278 | same: 0 differenze (12 registers, 0 memories, 731 operations, 54% of the bits moved) | same: 12 regs 0 mems, 38% moved
+279 | same: 0 differenze (8 registers, 0 memories, 269 operations, 48% of the bits moved) | same: 8 regs 0 mems, 30% moved
+280 | same: 0 differenze (12 registers, 0 memories, 453 operations, 55% of the bits moved) | same: 12 regs 0 mems, 40% moved
+281 | same: 0 differenze (7 registers, 0 memories, 255 operations, 53% of the bits moved) | same: 7 regs 0 mems, 33% moved
+282 | same: 0 differenze (6 registers, 0 memories, 347 operations, 45% of the bits moved) | same: 6 regs 0 mems, 33% moved
+283 | same: 0 differenze (12 registers, 0 memories, 528 operations, 64% of the bits moved) | same: 12 regs 0 mems, 54% moved
+284 | same: 0 differenze (14 registers, 0 memories, 259 operations, 62% of the bits moved) | same: 14 regs 0 mems, 38% moved
+285 | same: 0 differenze (8 registers, 0 memories, 136 operations, 56% of the bits moved) | same: 8 regs 0 mems, 44% moved
+286 | same: 0 differenze (12 registers, 0 memories, 272 operations, 57% of the bits moved) | same: 12 regs 0 mems, 37% moved
+287 | same: 0 differenze (13 registers, 0 memories, 548 operations, 51% of the bits moved) | same: 13 regs 0 mems, 28% moved
+288 | same: 0 differenze (10 registers, 0 memories, 349 operations, 68% of the bits moved) | same: 10 regs 0 mems, 63% moved
+289 | same: 0 differenze (5 registers, 0 memories, 642 operations, 36% of the bits moved) | same: 5 regs 0 mems, 26% moved
+290 | same: 0 differenze (8 registers, 0 memories, 361 operations, 58% of the bits moved) | same: 8 regs 0 mems, 47% moved
+291 | same: 0 differenze (11 registers, 0 memories, 610 operations, 49% of the bits moved) | same: 11 regs 0 mems, 25% moved
+292 | same: 0 differenze (9 registers, 0 memories, 626 operations, 47% of the bits moved) | same: 9 regs 0 mems, 33% moved
+293 | same: 0 differenze (11 registers, 0 memories, 209 operations, 64% of the bits moved) | same: 11 regs 0 mems, 46% moved
+294 | same: 0 differenze (8 registers, 0 memories, 468 operations, 60% of the bits moved) | same: 8 regs 0 mems, 49% moved
+295 | same: 0 differenze (13 registers, 0 memories, 388 operations, 74% of the bits moved) | same: 13 regs 0 mems, 59% moved
+296 | same: 0 differenze (9 registers, 0 memories, 510 operations, 36% of the bits moved) | same: 9 regs 0 mems, 21% moved
+297 | same: 0 differenze (9 registers, 0 memories, 569 operations, 43% of the bits moved) | same: 9 regs 0 mems, 23% moved
+298 | same: 0 differenze (10 registers, 0 memories, 666 operations, 64% of the bits moved) | same: 10 regs 0 mems, 54% moved
+299 | same: 0 differenze (8 registers, 0 memories, 414 operations, 56% of the bits moved) | same: 8 regs 0 mems, 40% moved
+300 | same: 0 differenze (9 registers, 0 memories, 345 operations, 57% of the bits moved) | same: 9 regs 0 mems, 36% moved
+301 | same: 0 differenze (5 registers, 0 memories, 337 operations, 41% of the bits moved) | same: 5 regs 0 mems, 28% moved
+302 | same: 0 differenze (6 registers, 0 memories, 268 operations, 47% of the bits moved) | same: 6 regs 0 mems, 36% moved
+303 | same: 0 differenze (8 registers, 0 memories, 185 operations, 46% of the bits moved) | same: 8 regs 0 mems, 28% moved
+304 | same: 0 differenze (8 registers, 0 memories, 212 operations, 54% of the bits moved) | same: 8 regs 0 mems, 43% moved
+305 | same: 0 differenze (8 registers, 0 memories, 207 operations, 53% of the bits moved) | same: 8 regs 0 mems, 33% moved
+306 | same: 0 differenze (8 registers, 0 memories, 581 operations, 55% of the bits moved) | same: 8 regs 0 mems, 50% moved
+307 | same: 0 differenze (9 registers, 0 memories, 650 operations, 51% of the bits moved) | same: 9 regs 0 mems, 37% moved
+308 | same: 0 differenze (7 registers, 0 memories, 353 operations, 59% of the bits moved) | same: 7 regs 0 mems, 35% moved
+309 | same: 0 differenze (9 registers, 0 memories, 977 operations, 62% of the bits moved) | same: 9 regs 0 mems, 47% moved
+310 | same: 0 differenze (11 registers, 0 memories, 309 operations, 60% of the bits moved) | same: 11 regs 0 mems, 41% moved
+311 | same: 0 differenze (11 registers, 0 memories, 188 operations, 48% of the bits moved) | same: 11 regs 0 mems, 31% moved
+312 | same: 0 differenze (6 registers, 0 memories, 360 operations, 48% of the bits moved) | same: 6 regs 0 mems, 40% moved
+313 | same: 0 differenze (11 registers, 0 memories, 479 operations, 50% of the bits moved) | same: 11 regs 0 mems, 29% moved
+314 | same: 0 differenze (12 registers, 0 memories, 753 operations, 49% of the bits moved) | same: 12 regs 0 mems, 26% moved
+315 | same: 0 differenze (10 registers, 0 memories, 231 operations, 57% of the bits moved) | same: 10 regs 0 mems, 35% moved
+316 | same: 0 differenze (7 registers, 0 memories, 348 operations, 44% of the bits moved) | same: 7 regs 0 mems, 30% moved
+317 | same: 0 differenze (11 registers, 0 memories, 413 operations, 57% of the bits moved) | same: 11 regs 0 mems, 32% moved
+318 | same: 0 differenze (5 registers, 0 memories, 248 operations, 36% of the bits moved) | same: 5 regs 0 mems, 21% moved
+319 | same: 0 differenze (8 registers, 0 memories, 266 operations, 60% of the bits moved) | same: 8 regs 0 mems, 51% moved
+320 | same: 0 differenze (10 registers, 0 memories, 644 operations, 55% of the bits moved) | same: 10 regs 0 mems, 41% moved
+321 | same: 0 differenze (12 registers, 0 memories, 201 operations, 63% of the bits moved) | same: 12 regs 0 mems, 52% moved
+322 | same: 0 differenze (12 registers, 0 memories, 540 operations, 63% of the bits moved) | same: 12 regs 0 mems, 46% moved
+323 | same: 0 differenze (11 registers, 0 memories, 253 operations, 58% of the bits moved) | same: 11 regs 0 mems, 48% moved
+324 | same: 0 differenze (11 registers, 0 memories, 784 operations, 63% of the bits moved) | same: 11 regs 0 mems, 47% moved
+325 | same: 0 differenze (11 registers, 0 memories, 192 operations, 56% of the bits moved) | same: 11 regs 0 mems, 37% moved
+326 | same: 0 differenze (8 registers, 0 memories, 288 operations, 56% of the bits moved) | same: 8 regs 0 mems, 43% moved
+327 | same: 0 differenze (8 registers, 0 memories, 310 operations, 56% of the bits moved) | same: 8 regs 0 mems, 42% moved
+328 | same: 0 differenze (10 registers, 0 memories, 535 operations, 69% of the bits moved) | same: 10 regs 0 mems, 56% moved
+329 | same: 0 differenze (8 registers, 0 memories, 186 operations, 46% of the bits moved) | same: 8 regs 0 mems, 34% moved
+330 | same: 0 differenze (7 registers, 0 memories, 477 operations, 71% of the bits moved) | same: 7 regs 0 mems, 60% moved
+331 | same: 0 differenze (7 registers, 0 memories, 420 operations, 41% of the bits moved) | same: 7 regs 0 mems, 28% moved
+332 | same: 0 differenze (6 registers, 0 memories, 292 operations, 51% of the bits moved) | same: 6 regs 0 mems, 40% moved
+333 | same: 0 differenze (12 registers, 0 memories, 210 operations, 65% of the bits moved) | same: 12 regs 0 mems, 50% moved
+334 | same: 0 differenze (12 registers, 0 memories, 453 operations, 57% of the bits moved) | same: 12 regs 0 mems, 36% moved
+335 | same: 0 differenze (9 registers, 0 memories, 236 operations, 38% of the bits moved) | same: 9 regs 0 mems, 22% moved
+336 | same: 0 differenze (16 registers, 0 memories, 803 operations, 62% of the bits moved) | same: 16 regs 0 mems, 34% moved
+337 | same: 0 differenze (12 registers, 0 memories, 124 operations, 47% of the bits moved) | same: 12 regs 0 mems, 41% moved
+338 | same: 0 differenze (9 registers, 0 memories, 256 operations, 42% of the bits moved) | same: 9 regs 0 mems, 24% moved
+339 | same: 0 differenze (5 registers, 0 memories, 478 operations, 69% of the bits moved) | same: 5 regs 0 mems, 62% moved
+340 | same: 0 differenze (11 registers, 0 memories, 374 operations, 67% of the bits moved) | same: 11 regs 0 mems, 58% moved
+341 | same: 0 differenze (7 registers, 0 memories, 259 operations, 40% of the bits moved) | same: 7 regs 0 mems, 27% moved
+342 | same: 0 differenze (6 registers, 0 memories, 344 operations, 72% of the bits moved) | same: 6 regs 0 mems, 63% moved
+343 | same: 0 differenze (6 registers, 0 memories, 219 operations, 44% of the bits moved) | same: 6 regs 0 mems, 34% moved
+344 | same: 0 differenze (10 registers, 0 memories, 587 operations, 79% of the bits moved) | same: 10 regs 0 mems, 67% moved
+345 | same: 0 differenze (10 registers, 0 memories, 227 operations, 57% of the bits moved) | same: 10 regs 0 mems, 39% moved
+346 | same: 0 differenze (13 registers, 0 memories, 830 operations, 53% of the bits moved) | same: 13 regs 0 mems, 35% moved
+347 | same: 0 differenze (7 registers, 0 memories, 420 operations, 69% of the bits moved) | same: 7 regs 0 mems, 59% moved
+348 | same: 0 differenze (9 registers, 0 memories, 252 operations, 56% of the bits moved) | same: 9 regs 0 mems, 42% moved
+349 | same: 0 differenze (11 registers, 0 memories, 620 operations, 52% of the bits moved) | same: 11 regs 0 mems, 32% moved
+350 | same: 0 differenze (10 registers, 0 memories, 575 operations, 50% of the bits moved) | same: 10 regs 0 mems, 34% moved
+351 | same: 0 differenze (9 registers, 0 memories, 316 operations, 58% of the bits moved) | same: 9 regs 0 mems, 45% moved
+352 | same: 0 differenze (5 registers, 0 memories, 197 operations, 40% of the bits moved) | same: 5 regs 0 mems, 23% moved
+353 | same: 0 differenze (16 registers, 0 memories, 669 operations, 67% of the bits moved) | same: 16 regs 0 mems, 46% moved
+354 | same: 0 differenze (9 registers, 0 memories, 257 operations, 49% of the bits moved) | same: 9 regs 0 mems, 41% moved
+355 | same: 0 differenze (8 registers, 0 memories, 490 operations, 61% of the bits moved) | same: 8 regs 0 mems, 50% moved
+356 | same: 0 differenze (10 registers, 0 memories, 231 operations, 73% of the bits moved) | same: 10 regs 0 mems, 58% moved
+357 | same: 0 differenze (5 registers, 0 memories, 210 operations, 62% of the bits moved) | same: 5 regs 0 mems, 55% moved
+358 | same: 0 differenze (11 registers, 0 memories, 259 operations, 56% of the bits moved) | same: 11 regs 0 mems, 37% moved
+359 | same: 0 differenze (8 registers, 0 memories, 464 operations, 50% of the bits moved) | same: 8 regs 0 mems, 34% moved
+360 | same: 0 differenze (12 registers, 0 memories, 311 operations, 52% of the bits moved) | same: 12 regs 0 mems, 32% moved
+361 | same: 0 differenze (8 registers, 0 memories, 306 operations, 42% of the bits moved) | same: 8 regs 0 mems, 15% moved
+362 | same: 0 differenze (8 registers, 0 memories, 505 operations, 47% of the bits moved) | same: 8 regs 0 mems, 28% moved
+363 | same: 0 differenze (5 registers, 0 memories, 304 operations, 49% of the bits moved) | same: 5 regs 0 mems, 36% moved
+364 | same: 0 differenze (7 registers, 0 memories, 533 operations, 51% of the bits moved) | same: 7 regs 0 mems, 39% moved
+365 | same: 0 differenze (8 registers, 0 memories, 346 operations, 60% of the bits moved) | same: 8 regs 0 mems, 43% moved
+366 | same: 0 differenze (11 registers, 0 memories, 636 operations, 48% of the bits moved) | same: 11 regs 0 mems, 22% moved
+367 | same: 0 differenze (11 registers, 0 memories, 321 operations, 45% of the bits moved) | same: 11 regs 0 mems, 17% moved
+368 | same: 0 differenze (7 registers, 0 memories, 1111 operations, 41% of the bits moved) | same: 7 regs 0 mems, 31% moved
+369 | same: 0 differenze (6 registers, 0 memories, 381 operations, 76% of the bits moved) | same: 6 regs 0 mems, 72% moved
+370 | same: 0 differenze (13 registers, 0 memories, 835 operations, 53% of the bits moved) | same: 13 regs 0 mems, 31% moved
+371 | same: 0 differenze (8 registers, 0 memories, 152 operations, 60% of the bits moved) | same: 8 regs 0 mems, 49% moved
+372 | same: 0 differenze (7 registers, 0 memories, 483 operations, 64% of the bits moved) | same: 7 regs 0 mems, 56% moved
+373 | same: 0 differenze (12 registers, 0 memories, 444 operations, 50% of the bits moved) | same: 12 regs 0 mems, 45% moved
+374 | same: 0 differenze (11 registers, 0 memories, 279 operations, 49% of the bits moved) | same: 11 regs 0 mems, 28% moved
+375 | same: 0 differenze (6 registers, 0 memories, 208 operations, 49% of the bits moved) | same: 6 regs 0 mems, 38% moved
+376 | same: 0 differenze (11 registers, 0 memories, 420 operations, 44% of the bits moved) | same: 11 regs 0 mems, 26% moved
+377 | same: 0 differenze (11 registers, 0 memories, 517 operations, 52% of the bits moved) | same: 11 regs 0 mems, 25% moved
+378 | same: 0 differenze (12 registers, 0 memories, 546 operations, 55% of the bits moved) | same: 12 regs 0 mems, 36% moved
+379 | same: 0 differenze (11 registers, 0 memories, 350 operations, 52% of the bits moved) | same: 11 regs 0 mems, 32% moved
+380 | same: 0 differenze (11 registers, 0 memories, 268 operations, 63% of the bits moved) | same: 11 regs 0 mems, 46% moved
+381 | same: 0 differenze (10 registers, 0 memories, 572 operations, 70% of the bits moved) | same: 10 regs 0 mems, 64% moved
+382 | same: 0 differenze (8 registers, 0 memories, 453 operations, 48% of the bits moved) | same: 8 regs 0 mems, 31% moved
+383 | same: 0 differenze (7 registers, 0 memories, 206 operations, 55% of the bits moved) | same: 7 regs 0 mems, 43% moved
+384 | same: 0 differenze (7 registers, 0 memories, 304 operations, 48% of the bits moved) | same: 7 regs 0 mems, 36% moved
+385 | same: 0 differenze (8 registers, 0 memories, 346 operations, 46% of the bits moved) | same: 8 regs 0 mems, 35% moved
+386 | same: 0 differenze (14 registers, 0 memories, 357 operations, 58% of the bits moved) | same: 14 regs 0 mems, 41% moved
+387 | same: 0 differenze (8 registers, 0 memories, 262 operations, 64% of the bits moved) | same: 8 regs 0 mems, 54% moved
+388 | same: 0 differenze (8 registers, 0 memories, 324 operations, 72% of the bits moved) | same: 8 regs 0 mems, 63% moved
+389 | same: 0 differenze (9 registers, 0 memories, 321 operations, 36% of the bits moved) | same: 9 regs 0 mems, 24% moved
+390 | same: 0 differenze (8 registers, 0 memories, 669 operations, 42% of the bits moved) | same: 8 regs 0 mems, 24% moved
+391 | same: 0 differenze (14 registers, 0 memories, 411 operations, 63% of the bits moved) | same: 14 regs 0 mems, 48% moved
+392 | same: 0 differenze (8 registers, 0 memories, 320 operations, 39% of the bits moved) | same: 8 regs 0 mems, 29% moved
+393 | same: 0 differenze (8 registers, 0 memories, 265 operations, 48% of the bits moved) | same: 8 regs 0 mems, 36% moved
+394 | same: 0 differenze (12 registers, 0 memories, 338 operations, 58% of the bits moved) | same: 12 regs 0 mems, 46% moved
+395 | same: 0 differenze (6 registers, 0 memories, 175 operations, 73% of the bits moved) | same: 6 regs 0 mems, 65% moved
+396 | same: 0 differenze (9 registers, 0 memories, 608 operations, 71% of the bits moved) | same: 9 regs 0 mems, 65% moved
+397 | same: 0 differenze (7 registers, 0 memories, 214 operations, 63% of the bits moved) | same: 7 regs 0 mems, 48% moved
+398 | same: 0 differenze (8 registers, 0 memories, 469 operations, 59% of the bits moved) | same: 8 regs 0 mems, 41% moved
+399 | same: 0 differenze (10 registers, 0 memories, 216 operations, 66% of the bits moved) | same: 10 regs 0 mems, 50% moved
+400 | same: 0 differenze (15 registers, 0 memories, 299 operations, 68% of the bits moved) | same: 15 regs 0 mems, 53% moved
+401 | same: 0 differenze (9 registers, 0 memories, 788 operations, 46% of the bits moved) | same: 9 regs 0 mems, 26% moved
+402 | same: 0 differenze (9 registers, 0 memories, 205 operations, 63% of the bits moved) | same: 9 regs 0 mems, 48% moved
+403 | same: 0 differenze (4 registers, 0 memories, 670 operations, 47% of the bits moved) | same: 4 regs 0 mems, 37% moved
+404 | same: 0 differenze (9 registers, 0 memories, 772 operations, 51% of the bits moved) | same: 9 regs 0 mems, 45% moved
+405 | same: 0 differenze (10 registers, 0 memories, 409 operations, 66% of the bits moved) | same: 10 regs 0 mems, 55% moved
+406 | same: 0 differenze (8 registers, 0 memories, 165 operations, 59% of the bits moved) | same: 8 regs 0 mems, 45% moved
+407 | same: 0 differenze (7 registers, 0 memories, 609 operations, 47% of the bits moved) | same: 7 regs 0 mems, 36% moved
+408 | same: 0 differenze (5 registers, 0 memories, 568 operations, 89% of the bits moved) | same: 5 regs 0 mems, 86% moved
+409 | same: 0 differenze (6 registers, 0 memories, 551 operations, 51% of the bits moved) | same: 6 regs 0 mems, 43% moved
+410 | same: 0 differenze (11 registers, 0 memories, 377 operations, 57% of the bits moved) | same: 11 regs 0 mems, 37% moved
+411 | same: 0 differenze (9 registers, 0 memories, 196 operations, 57% of the bits moved) | same: 9 regs 0 mems, 42% moved
+412 | same: 0 differenze (5 registers, 0 memories, 205 operations, 43% of the bits moved) | same: 5 regs 0 mems, 38% moved
