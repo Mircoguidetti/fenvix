@@ -8,6 +8,7 @@
 #include <fstream>
 #include <memory>
 #include <random>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -15,7 +16,8 @@
 static uint64_t digest = 1469598103934665603ULL;
 static void mix(uint32_t v) { digest = (digest ^ v) * 1099511628211ULL; }
 
-struct Reg { vpiHandle h; int words; std::vector<uint32_t> first, moved; std::string name; bool memory; };
+struct Reg { vpiHandle h; int words; std::vector<uint32_t> first, moved, real;   // real: the bits written on a clock edge
+   std::string name; bool memory; };
 static std::mt19937_64 rng;
 static uint32_t rnd() { return static_cast<uint32_t>(rng()); }
 
@@ -63,19 +65,27 @@ static void words(vpiHandle array, std::vector<vpiHandle>& out) {
   while (vpiHandle h = it ? vpi_scan(it) : nullptr) { if (vpi_get(vpiType, h) == vpiRegArray) words(h, out); else out.push_back(h); }
 }
 
-static void collect(vpiHandle scope, const std::set<std::string>& want, std::vector<Reg>& regs, std::set<std::string>& seen, const std::string& above) {
+static std::set<std::string> names;   // module and variable, to notice a width that the list does not have
+static int lost = 0;
+
+static void collect(vpiHandle scope, const std::map<std::string, std::vector<uint32_t>>& want, std::vector<Reg>& regs, std::set<std::string>& seen, const std::string& above) {
   if (!seen.insert(vpi_get_str(vpiFullName, scope)).second) return;
   // a generate block has no module of its own: its variables belong to the module above
   const char* def = vpi_get(vpiType, scope) == vpiModule ? vpi_get_str(vpiDefName, scope) : nullptr;
   const std::string module = def && *def ? def : above;
   vpiHandle it = vpi_iterate(vpiReg, scope);
   while (vpiHandle h = it ? vpi_scan(it) : nullptr) {
-    if (!want.count(module + " " + vpi_get_str(vpiName, h))) continue;
-    if (vpi_get(vpiType, h) != vpiRegArray) {   // an unpacked struct has no value for VPI: it is named and left out
-      s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(h, &v); s_vpi_error_info e;
-      if (vpi_chk_error(&e)) { fprintf(stderr, "# not read: %s\n", vpi_get_str(vpiFullName, h)); continue; }
+    const bool array = vpi_get(vpiType, h) == vpiRegArray;
+    const auto real = want.find(module + " " + vpi_get_str(vpiName, h) + " " + std::to_string(array ? 0 : vpi_get(vpiSize, h)));
+    if (real == want.end()) {
+      if (names.count(module + " " + vpi_get_str(vpiName, h))) { fprintf(stderr, "# another width: %s %d\n", vpi_get_str(vpiFullName, h), vpi_get(vpiSize, h)); ++lost; }
+      continue;
     }
-    Reg r; r.h = h; r.memory = vpi_get(vpiType, h) == vpiRegArray; r.words = r.memory ? 0 : (vpi_get(vpiSize, h) + 31) / 32; r.name = vpi_get_str(vpiFullName, h);
+    if (!array) {   // an unpacked struct has no value for VPI: it is named and left out
+      s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(h, &v); s_vpi_error_info e;
+      if (vpi_chk_error(&e)) { fprintf(stderr, "# not read: %s\n", vpi_get_str(vpiFullName, h)); ++lost; continue; }
+    }
+    Reg r; r.h = h; r.memory = array; r.real = real->second; r.words = r.memory ? 0 : (vpi_get(vpiSize, h) + 31) / 32; r.name = vpi_get_str(vpiFullName, h);
     r.first.assign(r.words, 0); r.moved.assign(r.words, 0); regs.push_back(r);
   }
   for (int kind : {vpiModule, vpiInternalScope}) {
@@ -89,12 +99,16 @@ int main(int argc, char** argv) {
   rng.seed(seed);
   auto context = std::make_unique<VerilatedContext>(); context->randReset(0); context->fatalOnError(false); context->fatalOnVpiError(false); context->assertOn(false);
   auto top = std::make_unique<Vt>(context.get(), "TOP");
-  std::set<std::string> want; { std::ifstream f(argv[3]); std::string l; while (std::getline(f, l)) want.insert(l); }
+  std::map<std::string, std::vector<uint32_t>> want;   // "MODULE NAME WIDTH" -> the real bits, 32 at a time from the lowest
+  { std::ifstream f(argv[3]); std::string m, v, w, x;
+    while (f >> m >> v >> w >> x) {
+      std::vector<uint32_t> bits; for (long i = x.size(); i > 0; i -= 8) bits.push_back(std::stoul(x.substr(std::max(0L, i - 8), std::min(8L, i)), nullptr, 16));
+      bits.resize((std::stoi(w) + 31) / 32); want[m + " " + v + " " + w] = bits; names.insert(m + " " + v); } }
   std::vector<Reg> regs; std::set<std::string> seen;
   int again = 0; bool started = false;
   for (int t = 0; t < ticks; ++t) {
     bool reset = seed == 2 ? t >= 8 && t < 20 : t < 12;
-    if (t >= 20 && !again && rnd() % every == 0) again = 5;
+    if (t >= 20 && t % 2 == 0 && !again && rnd() % (every / 2) == 0) again = 4;   // on even ticks, because the inputs change only there
     if (again) { reset = true; --again; }
     drive(top.get(), t, seed, reset);
     top->eval(); context->timeInc(1);
@@ -108,7 +122,7 @@ int main(int argc, char** argv) {
     for (auto& r : regs) {
       if (r.memory) continue;
       s_vpi_value v; v.format = vpiVectorVal; vpi_get_value(r.h, &v);
-      for (int w = 0; w < r.words; ++w) { const uint32_t x = v.value.vector[w].aval; if (!t) r.first[w] = x; r.moved[w] |= x ^ r.first[w]; mix(x); }
+      for (int w = 0; w < r.words; ++w) { const uint32_t x = v.value.vector[w].aval; if (!t) r.first[w] = x; r.moved[w] |= (x ^ r.first[w]) & r.real[w]; mix(x); }
     }
   }
   long bits = 0, moved = 0, memories = 0, membits = 0, memmoved = 0;
@@ -122,13 +136,14 @@ int main(int argc, char** argv) {
       }
       continue;
     }
-    const int size = vpi_get(vpiSize, r.h); int here = 0;
+    int size = 0, here = 0;
     for (uint32_t m : r.moved) here += __builtin_popcount(m);
+    for (uint32_t m : r.real) size += __builtin_popcount(m);
     bits += size; moved += here;
     if (getenv("DUMP")) { s_vpi_value v; v.format = vpiHexStrVal; vpi_get_value(r.h, &v); fprintf(stderr, "= %s %s\n", r.name.c_str(), v.value.str); }   // to see where a chip stopped
     if (here * 2 < size) fprintf(stderr, "%s %d/%d\n", r.name.c_str(), here, size);
   }
-  printf("{\"seed\": %d, \"ticks\": %d, \"registers\": %zu, \"bits\": %ld, \"moved\": %ld, \"memories\": %ld, \"memory_bits\": %ld, \"memory_words_used_bits\": %ld, \"digest\": \"%016llx\"}\n",
-         seed, ticks, regs.size() - memories, bits, moved, memories, membits, memmoved, static_cast<unsigned long long>(digest));
+  printf("{\"seed\": %d, \"ticks\": %d, \"registers\": %zu, \"bits\": %ld, \"moved\": %ld, \"memories\": %ld, \"memory_bits\": %ld, \"memory_words_used_bits\": %ld, \"lost\": %d, \"digest\": \"%016llx\"}\n",
+         seed, ticks, regs.size() - memories, bits, moved, memories, membits, memmoved, lost, static_cast<unsigned long long>(digest));
   top->final();
 }
