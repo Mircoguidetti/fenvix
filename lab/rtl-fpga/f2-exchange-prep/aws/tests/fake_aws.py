@@ -9,6 +9,7 @@ FAKE_FAIL="<Operation>:<n>:<Code>[:after]": the n-th call of that operation in t
 import base64
 import datetime
 import fcntl
+import fnmatch
 import hashlib
 import io
 import json
@@ -77,7 +78,7 @@ def allowed(st, operation, p):
         for doc in role["policies"].values():
             for s in doc["Statement"]:
                 actions = [s["Action"]] if isinstance(s["Action"], str) else s["Action"]
-                if f"s3:{operation}" in actions and any(f"arn:aws:s3:::{p.get('Bucket')}/{p.get('Key')}".startswith(r[:-1]) for r in s["Resource"]):
+                if any(fnmatch.fnmatchcase(f"s3:{operation}", a) for a in actions) and any(f"arn:aws:s3:::{p.get('Bucket')}/{p.get('Key')}".startswith(r[:-1]) for r in s["Resource"]):
                     return True
     return False
 
@@ -412,6 +413,8 @@ def PutMetricAlarm(st, p):
     machine = p["Dimensions"][0]
     need(machine["Name"] == "InstanceId" and p["Namespace"] == "AWS/EC2" and p["MetricName"] == "CPUUtilization", "ValidationError")
     need(p["TreatMissingData"] == "notBreaching" and p["Threshold"] == 0 and p["ComparisonOperator"] == "GreaterThanOrEqualToThreshold", "TestFailed")
+    if st.get("alarm_vanishes"):                                                # accepted, and not there afterwards
+        return {}
     st["alarms"][p["AlarmName"]] = {"machine": machine["Value"], "minutes": length // 60}
     return {}
 

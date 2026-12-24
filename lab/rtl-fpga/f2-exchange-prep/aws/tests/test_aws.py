@@ -340,11 +340,14 @@ def test_launch_goes_wrong(w):
     w.console("")
     launch(w, ok=False, FAKE_FAIL="PutMetricAlarm:*:InternalError", says="allarme non creato")
     assert "macchina terminata" in w.out and len(w.left()) == 3, w.left()
-    w.state(lambda s: s["zones"].update({"us-east-1b": "no room"}))
+    w.state(lambda s: s.update(alarm_vanishes=True))
+    launch(w, ok=False, says="allarme non creato")
+    assert "macchina terminata" in w.out and len(w.left()) == 3, w.left()
+    w.state(lambda s: (s.update(alarm_vanishes=False), s["zones"].update({"us-east-1b": "no room"})))
     launch(w, ok=False, says="nessuna zona ha posto")
     assert len(w.left()) == 3
     # the answer of run-instances is lost: the same machine again, not a second one; lost every time, and the machine not in the lists yet
-    w.state(lambda s: s["zones"].update({"us-east-1a": "room", "us-east-1b": "room"}))
+    w.state(lambda s: (s["zones"].update({"us-east-1a": "room", "us-east-1b": "room"}), s.update(blind=6)))
     n = w.state()["calls"]["RunInstances"]
     w.console("FNX|START|now\n")
     launch(w, says="CORSA PARTITA", FAKE_FAIL=f"RunInstances:{n + 2}:InternalError:after")

@@ -278,16 +278,16 @@ static std::string run_case(const std::string &name) {
     }
     b.traffic = true; EXPECT(b.go()); b.check_end();
   } else if (name == "wrong-address") {                         // the host program writes an address that is not a ring: the fake does not turn on
+    b.traffic = false; b.turn_off();                                                    // good registers, but one: a ring too small, a bell nowhere
+    for (unsigned r : {5u, 9u}) { uint32_t was = peers_read(b.ps.get(), 0, r); peers_write(b.ps.get(), 0, r, r == 5 ? 8u << 8 : 0); peers_write(b.ps.get(), 0, 2, 1);
+      EXPECT(peers_read(b.ps.get(), 0, 3) == 2); peers_write(b.ps.get(), 0, 2, 0); peers_write(b.ps.get(), 0, r, was); }
+    b.ps->bad_address = 0;
     for (int what = 0; what < 3; what++) {
       b.traffic = false; b.turn_off(); b.new_channels(); uint64_t good = b.h.phys[1];
       b.h.phys[1] = what == 0 ? good + 4096 : what == 1 ? good + (1ull << 40) : 0;
       b.mem.on = true; int before = b.ps->bad_address;
       EXPECT(fnxs_turn_on(&b.h) == -1); EXPECT(b.ps->bad_address == before + 1); b.h.phys[1] = good; b.ps->bad_address = 0;
     }
-    b.traffic = false; b.turn_off();                                                    // registers that nobody has written, or a ring too small
-    for (unsigned r : {5u, 9u}) { uint32_t was = peers_read(b.ps.get(), 0, r); peers_write(b.ps.get(), 0, r, r == 5 ? 8u << 8 : 0); peers_write(b.ps.get(), 0, 2, 1);
-      EXPECT(peers_read(b.ps.get(), 0, 3) == 2); peers_write(b.ps.get(), 0, 2, 0); peers_write(b.ps.get(), 0, r, was); }
-    b.ps->bad_address = 0;
     b.start(); b.go(); b.check_end();
   } else if (name == "bad-crc" || name == "old-session" || name == "bell-first") {
     int kind = name == "bad-crc" ? PEERS_BAD_CRC : name == "old-session" ? PEERS_OLD_SESSION : PEERS_BELL_FIRST;
@@ -328,6 +328,11 @@ static std::string run_case(const std::string &name) {
     uint32_t lap; memcpy(&lap, at + 4, 4); lap = (lap & 0xFF000000u) | ((lap - 512) & 0xFFFFFF); memcpy(at + 4, &lap, 4); memset(at + 20, 0, 4);
     uint32_t crc = ~fnxs_crc(fnxs_crc(0xFFFFFFFFu, lot, 64), at, 64); memcpy(at + 20, &crc, 4);
     EXPECT(peers_receive(s, 0, 2, &l) == 0); memcpy(at, keep, 64); EXPECT(peers_receive(s, 0, 2, &l) == 1 && l.lot == 7);
+    // more credits than one message holds: all of them, in order
+    for (uint16_t i = 0; i < 40; i++) EXPECT(peers_give_back(s, 0, 2, (uint16_t)(300 + i)) == 1);
+    peers_flush(s, 0); while (peers_receive(s, 2, 0, &l)) {}
+    uint16_t c; int n = 0, right = 0; while (peers_take_credit(s, 2, 0, &c)) { n++; right = c == 300 + right ? right + 1 : right; }
+    EXPECT(right == 40 && n >= 40);
     // nothing to send: the bell says all the same how far it has read
     for (int i = 0; i < 9; i++) peers_flush(s, 0);
     uint64_t told; memcpy(&told, b.h.virt[2] + fnxs_bell_offset(b.h.a), 8); EXPECT(((told >> 24) & 0xFFFFFF) == b.ps->fpga[0].way[2].head);
