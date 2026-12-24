@@ -61,6 +61,7 @@ static void turn_on(struct peers *s, struct peer *f) {
   memset(&f->reg[COUNT_SENT], 0, 8 * sizeof *f->reg);
   f->reg[FNXS_R_ERRORS] = 0;
   f->repair.wait = 0;
+  f->odd = 0;
   f->reg[FNXS_R_COMMAND] = 1;
 }
 
@@ -172,6 +173,14 @@ int peers_send(struct peers *s, int me, int to, uint16_t lot, uint16_t run, uint
 }
 
 /* ------------------------------------------------------------------ receiving (contract, rules 1 and 3) */
+static int odd_header(const uint8_t *t) {      /* the fields that are 0 in a header written as in the contract */
+  unsigned any = t[18] | t[19];
+  for (int i = 24; i < 32; i++) any |= t[i];
+  for (int i = 32 + 2 * t[17]; i < 64; i++) any |= t[i];
+  for (int i = 8; i < 16 && !t[16]; i++) any |= t[i];                          /* credits only: no lot */
+  return any != 0;
+}
+
 int peers_receive(struct peers *s, int me, int from, struct fnxs_lot *l) {
   struct peer *f = &s->fpga[me];
   if (!is_on(f) || !active(f, from)) return 0;
@@ -196,6 +205,7 @@ int peers_receive(struct peers *s, int me, int from, struct fnxs_lot *l) {
     for (unsigned i = 0; i < credits; i++) w->got[w->got_w++ % PEERS_CREDITS] = (uint16_t)get16(t + 32 + 2 * i);
     w->head = (w->head + 1 + lines) & MASK24;
     f->reg[COUNT_RECEIVED]++; f->reg[COUNT_LINES_IN] += lines;
+    f->odd += (uint64_t)odd_header(t);
     if (((w->head - w->told) & MASK24) >= size / 4) ring_bell(f, w);
     if (!lines) continue;
     l->lot = (uint16_t)get16(t + 8); l->run = (uint16_t)get16(t + 10); l->k = get32(t + 12); l->lines = lines;

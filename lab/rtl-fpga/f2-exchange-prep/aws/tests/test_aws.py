@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tarfile
@@ -30,6 +31,31 @@ class World:
         os.makedirs(self.aws), os.makedirs(self.home)
         self.env = {"PATH": f"{HERE}/bin:{os.environ['PATH']}", "HOME": self.home, "FNX_AWSCLI": os.environ["FNX_AWSCLI"], "FAKE_AWS": self.aws, "FAKE_SHA": SHA,
                     "FNX_SHA": SHA, "FNX_WAIT_S": "0", "LANG": "C.UTF-8"}
+
+    def copy(self):
+        """Another account in the same state."""
+        v = World()
+        shutil.copytree(self.aws, v.aws, dirs_exist_ok=True), shutil.copytree(self.home, v.home, dirs_exist_ok=True)
+        return v
+
+    def processes(self):
+        """What the commands of this test have left running: {pid: command}. Other tests may be going on the same machine."""
+        out = {}
+        for p in glob.glob("/proc/[0-9]*"):
+            try:
+                if os.fsencode(self.dir) in open(p + "/environ", "rb").read():
+                    out[int(p[6:])] = open(p + "/cmdline", "rb").read().replace(b"\0", b" ").decode(errors="replace")
+            except OSError:                                                     # gone, or not ours
+                pass
+        return out
+
+    def end(self):
+        for p in self.processes():
+            try:
+                os.kill(p, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        shutil.rmtree(self.dir, ignore_errors=True)
 
     def run(self, script, *args, ok=None, says="", stdin=True, **env):
         """The way Mirco runs it: the script arrives on the standard input."""
@@ -226,6 +252,8 @@ def test_afi_again(w):
         w.run("delete_afi.sh", ok=True, FNX_AFI=image)
     w.run("make_afi.sh", ok=False, says="non esiste più")                        # the token of the first attempt: AWS may give back the image that was deleted
     w.run("make_afi.sh", ok=True, says="IMMAGINE PRONTA", FNX_RIPROVA="si")
+    w.run("delete_afi.sh", ok=True, FNX_AFI=max(w.state()["images"]))
+    w.run("make_afi.sh", ok=False, says="Rilancia lo stesso comando dopo le", FNX_RIPROVA="si")      # deleted within the hour: AWS gives back that one
 
 
 def test_not_ours(w):
@@ -246,6 +274,10 @@ def test_not_ours(w):
     w.run("storage.sh", "delete", ok=True)
     w.run("storage.sh", "delete", ok=False, says="non è di questi comandi", FNX_BUCKET="fnx-afi-produzione01")
     assert sum("produzione" in x for x in w.left()) == 3 and len(w.left()) == 4, w.left()
+    w.state(lambda s: s["profiles"].update({"fnx-afi-writer": {"roles": [], "tags": {}}}))
+    for args in ("delete", "create"):
+        w.run("storage.sh", args, ok=False, says="un profilo fnx-afi-writer che non è di questi comandi", FNX_SI="si")
+    assert "profile fnx-afi-writer" in w.left()
     w2 = World()
     w2.create()
     w2.state(lambda s: s["machines"].update({"i-0000000000000000a": {"state": "running", "launch": time.time(), "tags": {}, "profile": "fnx-afi-writer", "token": "", "id": "i-0000000000000000a"}}))
@@ -340,11 +372,14 @@ def test_launch_goes_wrong(w):
     w.console("")
     launch(w, ok=False, FAKE_FAIL="PutMetricAlarm:*:InternalError", says="allarme non creato")
     assert "macchina terminata" in w.out and len(w.left()) == 3, w.left()
-    w.state(lambda s: s["zones"].update({"us-east-1b": "no room"}))
+    w.state(lambda s: s.update(alarm_vanishes=True))
+    launch(w, ok=False, says="allarme non creato")
+    assert "macchina terminata" in w.out and len(w.left()) == 3, w.left()
+    w.state(lambda s: (s.update(alarm_vanishes=False), s["zones"].update({"us-east-1b": "no room"})))
     launch(w, ok=False, says="nessuna zona ha posto")
     assert len(w.left()) == 3
     # the answer of run-instances is lost: the same machine again, not a second one; lost every time, and the machine not in the lists yet
-    w.state(lambda s: s["zones"].update({"us-east-1a": "room", "us-east-1b": "room"}))
+    w.state(lambda s: (s["zones"].update({"us-east-1a": "room", "us-east-1b": "room"}), s.update(blind=6)))
     n = w.state()["calls"]["RunInstances"]
     w.console("FNX|START|now\n")
     launch(w, says="CORSA PARTITA", FAKE_FAIL=f"RunInstances:{n + 2}:InternalError:after")
@@ -358,6 +393,11 @@ def test_launch_goes_wrong(w):
     n = w.state()["calls"]["RunInstances"]
     launch(w, ok=False, says="POTREBBE ESSERE ACCESA", FAKE_FAIL=",".join(f"RunInstances:{n + i}:InternalError:after" for i in range(2, 30)))
     assert "collect.sh" in w.out and not w.state()["alarms"]
+    # the same, and AWS does not even answer to "which machines are there"
+    w.state(lambda s: (s["machines"].clear(), s["volumes"].clear(), s.update(blind=0)))
+    n, looks = w.state()["calls"]["RunInstances"], w.state()["calls"]["DescribeInstances"]
+    launch(w, ok=False, says="POTREBBE ESSERE ACCESA", FAKE_FAIL=",".join([f"RunInstances:{n + i}:InternalError:after" for i in range(2, 30)] + [f"DescribeInstances:{looks + i}:InternalError" for i in range(2, 30)]))
+    assert "Non è stato cambiato altro" not in w.out and len([m for m in w.state()["machines"].values() if m["state"] == "running"]) == 1, w.out
     for _ in range(3):
         w.run("collect.sh", ok=True)
     assert len(w.state()["alarms"]) == 1 and len(w.left()) == 6, w.left()         # it puts the alarm back
@@ -417,6 +457,29 @@ def test_collect_leaves_a_live_run(w):
     assert "più di un deposito" in w.out and w.state()["machines"][i]["state"] == "terminated"
 
 
+def test_collect_with_two_buckets(w):
+    """The signs of a run are in the bucket it writes to, whatever the choice for the results; and without S3 the cap still holds."""
+    i = live(w)
+    w.console("")
+    w.state(lambda s: s["buckets"].update({"fnx-afi-aaaaaaaaaaaa": {"objects": {}, "private": True, "tags": {"fnx-prova": "f2-exchange"}, "rules": []}}))
+    w.run("collect.sh", ok=True, says="Non ancora finita", FNX_BUCKET="fnx-afi-aaaaaaaaaaaa")
+    assert w.state()["machines"][i]["state"] == "running"
+    w.state(lambda s: s["machines"][i].update(launch=time.time() - 2000 * 60))
+    w.run("collect.sh", ok=False, says="oltre il tetto", FAKE_FAIL="ListObjectsV2:*:InternalError")
+    assert w.state()["machines"][i]["state"] == "terminated"
+
+
+def test_collect_does_not_know(w):
+    """S3 does not say whether the run has finished: neither does collect.sh, and it asks to be run again at once."""
+    started(w)
+    run_machine(w)
+    n = w.state()["calls"].get("ListObjectsV2", 0) + 1
+    w.run("collect.sh", ok=False, says="non so se ha finito", FAKE_FAIL=f"ListObjectsV2:{n}:InternalError")
+    assert "Non ancora finita" not in w.out and "impronta giusta" in w.out and len(w.state()["alarms"]) == 1, w.out
+    w.run("collect.sh", ok=True, says="ha finito")
+    assert len(w.left()) == 3, w.left()
+
+
 # ---------------------------------------------------------------- the machine
 def run_machine(w, expect="END|ok|salvato", limits="", minute=1, **env):
     """The user data, as the machine runs it. shutdown and poweroff are recorded; a minute lasts one second."""
@@ -464,8 +527,8 @@ def test_machine_brakes(w):
     run_machine(w, "END|ERRORE corsa: code 7|salvato", FAST, 1, FAKE_RUN="fail")
     run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="child")                  # a process left behind does not stay
     run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="escaped")                # nor one that has left the group and goes on writing in the results
-    p = subprocess.run(["pgrep", "-f", "sleep 98765|sleep 0.0123"], capture_output=True, text=True)
-    assert not p.stdout, "a process of the payload is still there"
+    left = [c for c in w.processes().values() if "sleep 98765" in c or "sleep 0.0123" in c]
+    assert not left, f"a process of the payload is still there: {left}"
     assert time.time() - t < 280
 
 
@@ -560,55 +623,53 @@ def test_no_network(w):
 
 
 # ---------------------------------------------------------------- every call fails once
-def scenario_create(w):
-    return lambda **e: w.run("storage.sh", "create", FNX_SI="si", **e)
-
-
-def scenario_delete(w):
+def ready(w):
     w.create()
     w.save("save", w.bucket(), w.build(), "fnx")
+
+
+def imaged(w):
+    ready(w)
     w.run("make_afi.sh", ok=True)
-    return lambda **e: w.run("storage.sh", "delete", **e)
 
 
-def scenario_afi(w):
-    w.create()
-    w.save("save", w.bucket(), w.build(), "fnx")
-    return lambda **e: w.run("make_afi.sh", **e)
+def finished(w):
+    started(w)
+    run_machine(w)
 
 
-def scenario_delete_afi(w):
-    scenario_afi(w)()
-    return lambda **e: w.run("delete_afi.sh", FNX_AFI="afi-%017x" % 1, **e)
+def silent(w):
+    live(w)
+    w.console("")                                                               # the worst case: nothing on the console, only the sign on S3
 
 
-def scenario_launch(w):
+def can_launch(w):
     w.create()
     w.console("FNX|START|now\n")
 
-    def go(**e):
-        rc = launch(w, ok=None, **e)
-        on = [m for m in w.state()["machines"].values() if m["state"] != "terminated"]
-        assert len(on) <= 1, "two machines are on"
-        if on and rc:                                                           # a machine is on after an error: the message must say it, collect.sh must see it
-            assert "collect.sh" in w.out, w.out
-        if on:
-            w.run("collect.sh", ok=True)
-            assert f"fnx-f2x-{on[0]['id']}" in w.state()["alarms"], "a machine without the outside brake"
-        return rc if not on else 0
-    return go
+
+def go_launch(w, **e):
+    rc = launch(w, ok=None, **e)
+    w.mark = len(w.state()["log"])                                              # what comes next is not launch.sh
+    on = [m for m in w.state()["machines"].values() if m["state"] != "terminated"]
+    assert len(on) <= 1, "two machines are on"
+    if on and rc:                                                               # a machine is on after an error: the message must say it, collect.sh must see it
+        assert "collect.sh" in w.out, w.out
+    if on:
+        said = w.out
+        w.run("collect.sh", ok=True)
+        w.out = said
+        assert f"fnx-f2x-{on[0]['id']}" in w.state()["alarms"], "a machine without the outside brake"
+    return rc if not on else 0
 
 
-def scenario_collect(w):
-    started(w)
-    run_machine(w)
-    return lambda **e: w.run("collect.sh", **e)
+def command(script, *args, **more):
+    return lambda w, **e: w.run(script, *args, **more, **e)
 
 
-def scenario_live(w):
-    live(w)
-    w.console("")                                                               # the worst case: nothing on the console, only the sign on S3
-    return lambda **e: w.run("collect.sh", **e)
+SWEEP = {"create": (lambda w: None, command("storage.sh", "create", FNX_SI="si")), "delete": (imaged, command("storage.sh", "delete")), "afi": (ready, command("make_afi.sh")),
+         "delete_afi": (imaged, command("delete_afi.sh", FNX_AFI="afi-%017x" % 1)), "launch": (can_launch, go_launch), "collect": (finished, command("collect.sh")),
+         "live": (silent, command("collect.sh"))}
 
 
 def kind(left):
@@ -616,50 +677,57 @@ def kind(left):
 
 
 def sweep(name):
-    make = globals()["scenario_" + name]
-    w = World()
-    go = make(w)
-    before = len(w.state().get("log", []))
-    calls0 = dict(w.state().get("calls", {}))
-    assert go() == 0, w.out
-    end, done = kind(w.left()), w.state()["log"][before:]
+    prepare, go = SWEEP[name]
+    start = World()
+    prepare(start)
+    w = start.copy()
+    calls0, before = dict(w.state().get("calls", {})), len(w.state().get("log", []))
+    assert go(w) == 0, w.out
+    end, done = kind(w.left()), w.state()["log"][before:getattr(w, "mark", None)]
+    w.end()
     seen, jobs = dict(calls0), []
     for op in done:
         seen[op] = seen.get(op, 0) + 1
         jobs += [(op, seen[op], ""), (op, seen[op], ":after")]
-    base = make.__name__
 
     def one(job):
         op, n, after = job
-        v = World()
-        run = globals()[base](v)
-        rc = run(FAKE_FAIL=f"{op}:{n}:InternalError{after}")
+        v = start.copy()
+        rc = go(v, FAKE_FAIL=f"{op}:{n}:InternalError{after}")
         first = v.out
+        assert v.state()["fired"] == 1, f"{name} {job}: the error did not happen"
         if rc:
             assert "ERRORE" in first, first
         tries = 0
         while rc and tries < 3:
-            rc, tries = run(), tries + 1
+            rc, tries = go(v), tries + 1
         assert rc == 0, f"{name} {job}: it does not recover\n{first}\n----\n{v.out}"
         assert kind(v.left()) == end, f"{name} {job}: left {v.left()} instead of {end}\n{first}\n----\n{v.out}"
-        shutil.rmtree(v.dir)
-        return job
-    return jobs, one
+        v.end()
+    return start, jobs, one
+
+
+def test(f):
+    w = World()
+    try:
+        f(w)
+    finally:
+        w.end()
 
 
 def main():
     names = [a for a in sys.argv[1:] if not a.startswith("--")]
     failed = 0
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "4"))) as pool:
+        starts, work = [], {}
         if "--sweep" in sys.argv:
-            work = {}
-            for name in names or ["create", "delete", "afi", "delete_afi", "launch", "collect", "live"]:
-                jobs, one = sweep(name)
+            for name in names or SWEEP:
+                start, jobs, one = sweep(name)
+                starts.append(start)
                 print(f"{name}: {len(jobs)} errors to try", flush=True)
                 work.update({pool.submit(one, j): (name, j) for j in jobs})
         else:
-            tests = {k: v for k, v in globals().items() if k.startswith("test_") and (not names or k in names or k[5:] in names)}
-            work = {pool.submit(f, World()): k for k, f in tests.items()}
+            work = {pool.submit(test, f): k for k, f in globals().items() if k.startswith("test_") and (not names or k in names or k[5:] in names)}
         for f in concurrent.futures.as_completed(work):
             e = f.exception()
             if e:
@@ -667,6 +735,8 @@ def main():
                 print(f"FAILED {work[f]}: {type(e).__name__}: {e}", flush=True)
             elif "--sweep" not in sys.argv:
                 print(f"ok {work[f]}", flush=True)
+        for start in starts:
+            start.end()
     print(f"{len(work)} tests, {failed} failed")
     sys.exit(bool(failed) or not work)
 

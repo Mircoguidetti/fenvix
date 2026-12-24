@@ -1,0 +1,56 @@
+clock 229.9 MHz, 64 cores; one chip cycle must last at most 19.61 us for 5.5x
+speed|324|1.024|sends at the end, transport of one FPGA|4226 cycles|5.87x|215 MHz|-6 %
+speed|324|1.024|sends at the end, transport for 8|4789 cycles|5.18x|244 MHz|+6 %
+speed|324|1.024|early sends, transport of one FPGA|2948 cycles|8.41x|150 MHz|-35 %
+speed|324|1.024|early sends, transport for 8|3717 cycles|6.67x|190 MHz|-18 %
+speed|324|1.024|limit: the exchange costs nothing|2931 cycles|8.46x|149 MHz|-35 %
+speed|324|1.07|sends at the end, transport of one FPGA|4354 cycles|5.70x|222 MHz|-3 %
+speed|324|1.07|sends at the end, transport for 8|4917 cycles|5.04x|251 MHz|+9 %
+speed|324|1.07|early sends, transport of one FPGA|3080 cycles|8.05x|157 MHz|-32 %
+speed|324|1.07|early sends, transport for 8|3884 cycles|6.38x|198 MHz|-14 %
+speed|324|1.07|limit: the exchange costs nothing|3062 cycles|8.10x|156 MHz|-32 %
+speed|266|1.024|sends at the end, transport of one FPGA|4836 cycles|5.13x|247 MHz|+7 %
+speed|266|1.024|sends at the end, transport for 8|5399 cycles|4.59x|275 MHz|+20 %
+speed|266|1.024|early sends, transport of one FPGA|3578 cycles|6.93x|182 MHz|-21 %
+speed|266|1.024|early sends, transport for 8|4511 cycles|5.50x|230 MHz|+0 %
+speed|266|1.024|limit: the exchange costs nothing|3557 cycles|6.97x|181 MHz|-21 %
+speed|266|1.07|sends at the end, transport of one FPGA|4992 cycles|4.97x|255 MHz|+11 %
+speed|266|1.07|sends at the end, transport for 8|5555 cycles|4.46x|283 MHz|+23 %
+speed|266|1.07|early sends, transport of one FPGA|3738 cycles|6.63x|191 MHz|-17 %
+speed|266|1.07|early sends, transport for 8|4714 cycles|5.26x|240 MHz|+5 %
+speed|266|1.07|limit: the exchange costs nothing|3717 cycles|6.67x|189 MHz|-18 %
+speed|256|1.024|sends at the end, transport of one FPGA|4972 cycles|4.99x|253 MHz|+10 %
+speed|256|1.024|sends at the end, transport for 8|5535 cycles|4.48x|282 MHz|+23 %
+speed|256|1.024|early sends, transport of one FPGA|3717 cycles|6.67x|190 MHz|-18 %
+speed|256|1.024|early sends, transport for 8|4688 cycles|5.29x|239 MHz|+4 %
+speed|256|1.024|limit: the exchange costs nothing|3696 cycles|6.71x|188 MHz|-18 %
+speed|256|1.07|sends at the end, transport of one FPGA|5133 cycles|4.83x|262 MHz|+14 %
+speed|256|1.07|sends at the end, transport for 8|5696 cycles|4.35x|290 MHz|+26 %
+speed|256|1.07|early sends, transport of one FPGA|3884 cycles|6.38x|198 MHz|-14 %
+speed|256|1.07|early sends, transport for 8|4898 cycles|5.06x|250 MHz|+9 %
+speed|256|1.07|limit: the exchange costs nothing|3862 cycles|6.42x|197 MHz|-14 %
+cores per FPGA that lr10 needs just to hold its program: 124
+area|as synthesized|64|BRAM 833.0 51 %|URAM 71 9 %|LUT 126995 12 %
+area|as synthesized|256|BRAM 3233.0 197 %|URAM 263 33 %|LUT 507980 49 %
+area|as synthesized|266|BRAM 3358.0 204 %|URAM 273 34 %|LUT 527823 51 %
+area|as synthesized|324|BRAM 4083.0 248 %|URAM 331 41 %|LUT 642912 62 %
+area|as synthesized|331|BRAM 4170.5 254 %|URAM 338 42 %|LUT 656802 63 %
+most|as synthesized|128
+area|with the exchange module|64|BRAM 849.5 52 %|URAM 71 9 %|LUT 150442 15 %
+area|with the exchange module|256|BRAM 3249.5 198 %|URAM 263 33 %|LUT 531427 51 %
+area|with the exchange module|266|BRAM 3374.5 205 %|URAM 273 34 %|LUT 551270 53 %
+area|with the exchange module|324|BRAM 4099.5 249 %|URAM 331 41 %|LUT 666359 64 %
+area|with the exchange module|331|BRAM 4187.0 255 %|URAM 338 42 %|LUT 680249 66 %
+most|with the exchange module|127
+area|E2: program and data in URAM|64|BRAM 369.5 22 %|URAM 135 17 %|LUT 150442 15 %
+area|E2: program and data in URAM|256|BRAM 1329.5 81 %|URAM 519 65 %|LUT 531427 51 %
+area|E2: program and data in URAM|266|BRAM 1379.5 84 %|URAM 539 67 %|LUT 551270 53 %
+area|E2: program and data in URAM|324|BRAM 1669.5 102 %|URAM 655 82 %|LUT 666359 64 %
+area|E2: program and data in URAM|331|BRAM 1704.5 104 %|URAM 669 84 %|LUT 680249 66 %
+most|E2: program and data in URAM|318
+area|E2 and K1: queue in LUTs|64|BRAM 337.5 21 %|URAM 135 17 %|LUT 150442 15 %
+area|E2 and K1: queue in LUTs|256|BRAM 1201.5 73 %|URAM 519 65 %|LUT 531427 51 %
+area|E2 and K1: queue in LUTs|266|BRAM 1246.5 76 %|URAM 539 67 %|LUT 551270 53 %
+area|E2 and K1: queue in LUTs|324|BRAM 1507.5 92 %|URAM 655 82 %|LUT 666359 64 %
+area|E2 and K1: queue in LUTs|331|BRAM 1539.0 94 %|URAM 669 84 %|LUT 680249 66 %
+most|E2 and K1: queue in LUTs|354

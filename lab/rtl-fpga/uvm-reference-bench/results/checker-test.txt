@@ -14,10 +14,10 @@ exit 1, expected 1 | the check on shared data never worked | NOT AS EXPECTED: 3x
 exit 1, expected 1 | checks file empty | NOT AS EXPECTED: 3x3, runs with a CHECKS line: expected 16, found nothing
 exit 1, expected 1 | ports file empty | NOT AS EXPECTED: ports-3x3-lr10.md, last line: expected ['ports used by the bench that differ: 0'], found nothing
 exit 1, expected 1 | fault 4 seen, then a fatal and a crash | NOT AS EXPECTED: fault 4 with 8 agents: the run ended badly: FAIL | agents 8 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | 
-exit 1, expected 1 | lr10 with 22 agents fails | NOT AS EXPECTED: lr10.txt: not clean: FAIL | agents 22 | seed 1 | +WINDOW=100000 +MAX_OPEN=300000 | test finished at cycle 316253 | errors 0 fatal 0 w
-exit 1, expected 1 | lr10 with many warnings | NOT AS EXPECTED: lr10.txt: not clean: PASS | agents 1 | seed 1 | +WINDOW=100000 +MAX_OPEN=300000 | test finished at cycle 316443 | errors 0 fatal 0 wa
-exit 1, expected 1 | lr10 with other options | NOT AS EXPECTED: lr10.txt, runs: expected [(1, 1, '+WINDOW=100000 +MAX_OPEN=300000'), (8, 1, '+WINDOW=100000 +MAX_OPEN=300000'), (22, 1, '+WINDOW=1000
-exit 1, expected 1 | lr10 did not finish | NOT AS EXPECTED: lr10.txt: not clean: PASS | agents 1 | seed 1 | +WINDOW=100000 +MAX_OPEN=300000 | stopped at cycle 316443 | errors 0 fatal 0 warnings
+exit 1, expected 1 | lr10 with 22 agents fails | NOT AS EXPECTED: lr10.txt: not clean: FAIL | agents 22 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | test finished at cycle 316253 | errors 0 fatal 0 w
+exit 1, expected 1 | lr10 with one warning | NOT AS EXPECTED: lr10.txt: not clean: PASS | agents 8 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | test finished at cycle 316253 | errors 0 fatal 0 wa
+exit 1, expected 1 | lr10 with other options | NOT AS EXPECTED: lr10.txt, runs: expected [(1, 1, '+WINDOW=120000 +MAX_OPEN=300000'), (8, 1, '+WINDOW=120000 +MAX_OPEN=300000'), (22, 1, '+WINDOW=1200
+exit 1, expected 1 | lr10 did not finish | NOT AS EXPECTED: lr10.txt: not clean: PASS | agents 1 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | stopped at cycle 316443 | errors 0 fatal 0 warnings
 exit 1, expected 1 | a good 3x3 run crashed | NOT AS EXPECTED: 3x3-good.txt: not clean: PASS | agents 8 | seed 2 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0
 exit 1, expected 1 | a good 3x3 run names an error | NOT AS EXPECTED: 3x3-good.txt: not clean: PASS | agents 8 | seed 2 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0
 exit 1, expected 1 | no files | NOT AS EXPECTED: 3x3-good.txt: missing

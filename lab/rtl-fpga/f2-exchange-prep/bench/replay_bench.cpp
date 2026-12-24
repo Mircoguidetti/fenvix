@@ -157,7 +157,7 @@ int r_replay_open(void *b) {
 long r_many(void *b, long rounds, int first_run) {
   replay_board o{b, [](void *c, uint16_t r) { return attempt((RealCores *)c, [&](RealCores &x) { return x.load(r); }); }, [](void *c, uint16_t r) { return attempt((RealCores *)c, [&](RealCores &x) { return x.start(r); }); },
                  [](void *c) { return attempt((RealCores *)c, [&](RealCores &x) { return x.check(); }); }, nullptr};
-  // an error of the bus has to stop the loop: the clock says that a lot of time has gone by
+  // an error of the bus stops the round
   o.now_us = [](void *c) -> uint64_t { uint64_t t = 0; if (attempt((RealCores *)c, [&](RealCores &x) { t = x.clock(); return 0; })) return ~0ull; return t; };
   RealCores &x = *(RealCores *)b; RealCores::now = &x; err.clear(); x.rounds_begun = 0; x.rep.error[0] = 0;
   long n = replay_many(&x.rep, &o, (uint32_t)rounds, (uint16_t)first_run, 5000);
@@ -173,6 +173,7 @@ uint64_t r_count(void *b, int i) {
   switch (i) {
     case 0: return x.cycles_running; case 1: return x.rep.lots_checked; case 2: return x.rep.words_checked; case 3: return x.rep.lots_sent;
     case 4: return x.rec.bytes; case 5: return x.rec.h.words; case 6: return x.rec.h.messages; case 7: return x.rec.h.vcycles;
+    case 9: return replay_rereads(&x.rep);
     default: { uint64_t n = 0; for (auto &f : x.m.peers.fpga) if (f.present) n += f.faults; return n; }
   }
 }
