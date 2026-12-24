@@ -1,0 +1,4 @@
+same: 1  not same: 0  of 1
+agents 22 seed 1 fault 0 | SAME: 4 messages, 0 errors or warnings, 9019 operations, sha256 6c57dc34bce1d63d;
+    today:   PASS | today_a22_s1_f0 | agents 22 | seed 1 | test finished at cycle 316253 | errors 0 fatal 0 | | walltime 1123.858 s | exit 0
+    packets: PASS | packets_a22_s1_f0 | agents 22 | seed 1 | test finished at cycle 316253 | errors 0 fatal 0 | | PACKETS cycles 316352 stops 213 ring_reads 1975 records 9019 bytes_up 547651 bytes_down 92404 uvm_ns 125281202 worst_stop_ns 1373760|walltime 1111.659 s | exit 0
