@@ -13,6 +13,12 @@
 - **Costo:** gratis fino a febbraio. Poi le FPGA: circa 246 €, 369 € con un secondo esame, tetto 591 € (STIMATO).
 - **Il punto debole:** i chip grandi pubblici sono pochi. Per il primo esame dovrebbero bastare. **Per un secondo esame oggi non bastano con sicurezza**, e allora il 21 aprile non vale. Il primo passo li misura e ne cerca altri.
 
+## Aggiornamento del 24/12: passo C0 (MISURATO)
+Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Sei giri di revisione, l'ultimo "pulito".
+- **I primi 25 sono pronti in Verilator** (3 piccoli, 18 medi, 4 grandi), con il programma che li lancia e quello che confronta due corse. C1 può partire appena il traduttore è pulito.
+- **I grandi non sono finiti:** 9 misurati da noi più Rocket 64, altri 7 con la sola taglia pubblicata. Ne mancano 15 per arrivare a 32. Cinque misure lunghe girano su GitHub.
+- **I medi pubblici trovati sono pochi:** 6 interi nell'elenco di 137 progetti e 10 su 120 presi a caso da OpenCores, cioè circa 70 in tutto OpenCores (fra 34 e 124). Ne servono 222. Con questi due elenchi non si arriva: va deciso prima di CL (9 gennaio) dove prendere gli altri, o quanto ridurre. Resta la regola già scritta: prima si riduce la scorta, poi il lavoro, mai l'esame.
+
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** cosa abbiamo già provato; date, costi e percentuali rifatti in due modi (`lab/rtl-fpga/tabella-di-marcia/`, `campaign.py` e `campaign.awk`, `calendar.py` e `calendar.awk`); che esistono elenchi pubblici con questi chip (fonti sotto).
 - **NON verificato:** quanti si compilano con Verilator e quanti stanno nelle 8 FPGA; la taglia dei chip senza un numero qui sotto (quelle pubblicate vengono da un altro studio, C0 le rifà); quanti errori troveremo; quanto ci vuole a correggerli. È l'incertezza più grande: il traduttore ha già fatto 11 giri di revisione e l'undicesimo ha trovato ancora 5 errori critici.

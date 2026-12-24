@@ -1,0 +1,14 @@
+26 tests, VCS 276-999 main clock cycles/s, median 309
+15 ROM boot tests: median 299; 11 others: median 574
+all, ours 5 kHz: gain with a bench of 20% 3.8 and 7.6, 50% 1.8 and 3.3
+all, ours 20 kHz: gain with a bench of 20% 4.6 and 13.0, 50% 1.9 and 4.4
+all, ours 64 kHz: gain with a bench of 20% 4.9 and 15.5, 50% 2.0 and 4.8
+all: engine needed for 5 times with packets and a bench of 20%: 2.6 kHz
+others, ours 5 kHz: gain with a bench of 20% 3.2 and 5.2, 50% 1.6 and 2.6
+others, ours 20 kHz: gain with a bench of 20% 4.4 and 10.8, 50% 1.9 and 4.1
+others, ours 64 kHz: gain with a bench of 20% 4.8 and 14.4, 50% 2.0 and 4.7
+others: engine needed for 5 times with packets and a bench of 20%: 4.8 kHz
+fastest, ours 5 kHz: gain with a bench of 20% 2.5 and 3.4, 50% 1.4 and 1.9
+fastest, ours 20 kHz: gain with a bench of 20% 4.0 and 8.5, 50% 1.8 and 3.6
+fastest, ours 64 kHz: gain with a bench of 20% 4.6 and 13.0, 50% 1.9 and 4.4
+fastest: engine needed for 5 times with packets and a bench of 20%: 8.3 kHz

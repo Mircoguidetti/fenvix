@@ -33,6 +33,10 @@ Ogni tappa finisce con una prova. Se la prova non passa non si va avanti a spend
 
 Le tappe 1-4 si sovrappongono: per questo la 4 può chiudere prima della 3 (l'ultimo pezzo della 3 è il programma host, che serve solo alla 5). Dalla 5 in poi vanno in fila, tranne la 7b: i primi 25 chip partono a fine dicembre, gli altri dopo la tappa 4.
 
+**Nella tappa 8, prima della vendita e non prima (deciso da Mirco il 24/12):**
+- rendere privati motore e compilatore; fino al lancio il repository resta pubblico;
+- sostituire KaHyPar (GPL 3, rischio alla consegna al cliente), dopo aver provato Mt-KaHyPar (MIT).
+
 **UVM corre accanto al motore da oggi, non dopo.** È gratis fino alla tappa 7:
 
 | Passo UVM | Fine (STIMATO) | Perché |

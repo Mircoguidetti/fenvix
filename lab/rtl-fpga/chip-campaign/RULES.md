@@ -25,6 +25,8 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
   memories inside; Ternip is large. Spare 1 (DDR3) is small too, so only SHA-512 could come in. The other three places go to the first whole designs of medium
   size in the random draw (`sample.tsv`, seed 20261224, drawn before any measure): SHA3 (21st), OpenSpike (58th), PicoRV32 (82nd). Skipped on the way because the medium
   top is only a piece or a mock: 35th, 40th, 49th, 62nd and 69th.
+  That was on the first measure. The second one found the whole processor of the 62nd (CVE2, grown from Ibex), so by the new measure it would come before PicoRV32.
+  PicoRV32 stays: rule 1 does not let a chip leave for this, and Ibex is already in the list. CVE2 goes to the next list. Decided by Claude, to be reviewed.
 - **Rule 2, memories.** `synth` turns each writable memory bit into a flip-flop. A chip above 150,000 cells whose logic alone is below is called
   "large by memory" and counts neither as medium nor as large. When logic plus memory bits pass 300,000 the full run is skipped and the number has a ~ (`cells.py`).
   The build of Yosys is the native 0.60+8 of OSS CAD Suite 2025-12-05: on the 19 chips measured with both, 18 have the same cells
