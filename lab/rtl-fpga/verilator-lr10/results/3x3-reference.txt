@@ -1,0 +1,5 @@
+# 3x3 (BigRocket3x3CoreMeshConfig, 64 KiB), one thread, options of the paper, Parendi's own VHarness.cpp, g++ 13.3 -Os, 2026-12-24. The speed does not count: other jobs were running.
+@              389456: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 389456 cycles in 68.446 seconds (5.690)
+N4A4 SIZE 8192 max_addr 4935 letture 2328 scritture 80 ultimo_ciclo_scrittura 377725 impronta_scritture 8b7017ce210b3f79 impronta_64KiB d0c0852f3046718b

@@ -1,0 +1,112 @@
+# Risultati: tutto pronto per provare lo scambio su una sola FPGA vera (24/12/2026)
+
+**Sì, i tre pezzi ci sono e passano le prove che si possono fare senza AWS e senza una FPGA.** Sono i comandi per ottenere la nostra immagine FPGA, i freni di spesa per una corsa di circa 20 ore, e il programma che fa la parte delle altre 1-7 FPGA. Spesa: 0 €. Non è stato creato niente su AWS.
+Codice, in inglese: `lab/rtl-fpga/f2-exchange-prep/` (parte da `README.md`). Piano: `PIANO.md`. Le scelte sono "decise da Claude, da rivedere".
+
+## Cosa ha verificato / cosa NON ha verificato
+**Verificato, eseguendo i programmi qui o su GitHub:**
+- i comandi AWS e i freni, contro un AWS finto che ricorda che cosa è stato creato. Davanti c'è la **vera** AWS CLI, e il pacchetto della sintesi lo fa il **vero** script del kit di AWS con un Vivado finto;
+- il modulo dello scambio vero, simulato, con 1-7 FPGA finte: da solo e dietro le porte della shell di AWS;
+- una corsa registrata con 2-8 FPGA simulate e ripetuta con una sola simulata e le altre finte: ogni valore uguale;
+- il programma che accende e spegne, su una macchina finta e sulle pagine di memoria grandi **vere** (GitHub).
+
+**NON verificato, perché serve AWS (una spesa o il sì di Mirco):**
+- che AWS accetti il nostro file e quanto ci mette a fare l'immagine;
+- che nel disco dell'FPGA Developer AMI ci sia il comando `aws`: se manca, `save_dcp.sh check` e `on_machine.sh` si fermano subito, prima di spendere. Si vedrà nella corsa breve Q1;
+- che l'allarme di AWS termini davvero la macchina: finora nessuno l'ha visto scattare;
+- tutto quello che riguarda la FPGA vera: shell, orologio a 250 MHz, tempi del PCIe.
+
+**Cercato e non trovato:** un prezzo per tenere un'immagine FPGA nell'account (pagina F2 di AWS e guida delle AFI).
+
+## 1. Che cosa si crea su AWS e come si cancella
+Ogni comando si lancia solo da Mirco. Il ruolo IAM chiede un sì a parte (`FNX_SI=si`), la macchina un altro (`FNX_SPENDO=si`).
+
+| Che cosa | Chi lo crea | Chi lo cancella |
+| --- | --- | --- |
+| Deposito S3 `fnx-afi-…`, privato | `storage.sh create` | `storage.sh delete`. I file della sintesi scadono da soli dopo 30 giorni |
+| Ruolo e profilo IAM `fnx-afi-writer`: possono solo scrivere in due cartelle di quel deposito | `storage.sh create` | `storage.sh delete` |
+| Immagine FPGA (AFI) | `make_afi.sh` | `delete_afi.sh`, a parte, con il nome scritto a mano |
+| Macchina f2.6xlarge e il suo disco | `launch.sh` | si cancellano da soli; altrimenti l'allarme o `collect.sh` |
+| Allarme `fnx-f2x-…` | `launch.sh` | `collect.sh`, quando la macchina non c'è più |
+| Ruolo di servizio `AWSServiceRoleForCloudWatchEvents` | `launch.sh`, solo se manca | **resta**: è gratis e lo vuole AWS per gli allarmi. Si toglie da IAM, a mano |
+
+`storage.sh delete` si ferma se butterebbe via una sintesi non ancora diventata immagine, o risultati mai scaricati. Non viene creato nessun avviso di spesa ("budget").
+
+## 2. Quanto costa una corsa
+Calcolato in due modi (`cost.py` in dollari al minuto, `cost.awk` in centesimi voce per voce), con lo stesso risultato. Prezzi già usati nel progetto: 1,98 $ l'ora la macchina, 0,08 $ per GB al mese il disco, 0,005 $ l'ora l'indirizzo; cambio 1,0855, IVA 22%.
+
+| Caso | Minuti | Costo |
+| --- | --- | --- |
+| 20 ore di corsa | 1.200 | **45,36 €** |
+| Corsa intera, con preparazione e salvataggio | 1.270 | 48,00 € |
+| Peggior caso, fino al tetto | 1.345 | 50,84 € |
+
+Il limite di QA era 68 €. I freni, dal più vicino: tempo massimo di ogni passo; corsa ferma da 20 minuti; spegnimento a fine lavoro; due spegnimenti programmati al tetto; allarme di AWS da fuori. Una copia parziale dei risultati va su S3 ogni ora.
+
+## 3. Risultati delle prove
+Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
+
+| Prova dell'incarico | Esito |
+| --- | --- |
+| 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | @@PEERS@@ |
+| 2. Corsa registrata e ripetuta: 10 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
+| 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
+| 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
+| 3. La stessa su pagine grandi vere (GitHub Actions, corsa @@RUN@@) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
+| 4. Guasti: CRC sbagliato, sessione vecchia, credito perso, finta lenta, spegnimento a metà, più altri 6 | tutti visti; la finta lenta rallenta e basta |
+| 4. Il circuito vero rotto apposta, un difetto alla volta: i 207 delle liste già fatte per il core e per lo scambio, con 4 programmi. Ognuno si prova con la ripetizione; se passa, si rifà la stessa corsa con tutte le FPGA simulate | @@BROKEN@@ |
+| 5. Comandi AWS e freni | 25 prove, 0 fallite |
+| 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
+| 6. Un difetto alla volta nel nostro codice | 101 difetti, 101 visti |
+
+**Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
+
+Un errore di AWS "prima" vuol dire che il comando non ha avuto effetto; "dopo" che ha avuto effetto ma la risposta si è persa. In tutti i casi rilanciare lo stesso comando arriva alla stessa fine, senza doppioni e senza niente di dimenticato.
+
+## 4. Che cosa va aggiunto ai comandi della sintesi, che sono di altri
+Senza queste righe la sintesi resta una misura e **non** può diventare un'immagine. Valgono per `core-v4-shell/aws/` e `fase3/aws/`; io non li ho toccati.
+1. In `lancia.sh`: `--iam-instance-profile Name=fnx-afi-writer` in `run-instances`, `save_dcp.sh` fra i file da scaricare, e il nome del deposito passato alla macchina.
+2. In `sulla_macchina.sh`, prima della build: `bash save_dcp.sh check <deposito>`. Se dice no, si ferma tutto prima di spendere la sintesi.
+3. Nella riga della build: togliere `--no-encrypt`. AWS non fa un'immagine da un file in chiaro.
+4. Subito dopo la build, prima dello spegnimento: `bash save_dcp.sh save <deposito> $CL fnx`.
+
+La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file: resta valida come misura.
+
+## 5. Limiti
+- Le FPGA finte ripetono una corsa registrata, non calcolano. Venti ore si coprono ripetendo molte volte una corsa corta: un errore che nasce solo dopo milioni di cicli diversi non si vede.
+- Le finte sono più veloci di FPGA vere. La prova dice se la FPGA vera manda i valori giusti e rispetta crediti, campanelli e testate; non dice quanto è veloce lo scambio con 8 FPGA.
+- `launch.sh` e `collect.sh` riconoscono una macchina dalle nostre etichette. Se la risposta di AWS si perde e la macchina tarda a comparire negli elenchi, `launch.sh` lo dice e chiede di rilanciare `collect.sh`, che le rimette l'allarme. Intanto valgono i freni interni.
+- Un bit sbagliato in un valore che il programma non usa non si vede a metà corsa. Nei valori mandati dalla FPGA vera si vede sempre.
+- Una corsa vera deve fare almeno 18 giri. Nei primi 18 un partecipante trattiene i crediti, un altro manda tardi, in metà dei giri i primi lotti arrivano prima della partenza e in 9 giri una finta manda un messaggio sbagliato (CRC, sessione o posizione) che poi corregge. È così che si vede una FPGA che non aspetta o non controlla. Per questo il registro 22 della FPGA vera (le riletture) non è 0 dopo quei giri.
+- Quello che si vede dipende dal programma registrato: conviene ripeterne almeno due, uno lungo e uno che si ferma da solo. Se la FPGA vera riceve lotti solo dall'host, i messaggi sbagliati non ci sono: li mandano le finte.
+- @@HOLES@@
+- I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, i file più grandi restano fuori finché il resto ci sta, e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice.
+- I campi a 0 della testata si controllano nei messaggi per le finte, non in quelli per l'host.
+- Se si cambia core (strada B) si rifà la registrazione.
+- Il programma che `launch.sh` deve lanciare per le 20 ore (carica i core, chiama `replay_many`) non c'è: dipende dal caricatore, che è un altro lavoro.
+
+## 6. Da dire con chiarezza
+Mentre scrivevo l'AWS finto, due comandi di prova sono arrivati per sbaglio all'AWS vero. Erano due letture (`iam get-role`) con credenziali inventate: AWS le ha rifiutate e non è successo niente. Adesso ci sono due blocchi: la chiamata in rete è sostituita, e in più l'indirizzo di uscita è finto.
+
+## 7. Revisione
+Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore esterno nuovo (solo file e domanda; Codex non è installato). Rapporti in `gstack/`. Ordine dei voti: critici / alti / medi / bassi.
+
+| Giro | Skill gstack | Revisore esterno | Dopo |
+| --- | --- | --- | --- |
+| 1, piano | `plan-eng-review`: 0 / 0 / 6 / 6, pulito | 0 / 0 / 4 / 5, pulito | corretti tutti |
+| 2, codice | `review` completa con tutti gli specialisti: 0 / 2 / 4 / 3, **non pulito** | 1 / 1 / 5 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova |
+| 3, codice | `review` completa: 0 / 0 / 4 / 4, pulito | 0 / 3 / 1 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova |
+| 4, codice | `review` completa: 0 / 0 / 1 / 4, pulito | 0 / 1 / 0 / 2, **non pulito** | corretti tutti, ognuno con una prova nuova |
+| 5, codice | `review` completa: 0 / 0 / 0 / 2, pulito | 0 / 1 / 1 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **cambiato metodo** |
+| 6, codice | `review` completa: 0 / 0 / 1 / 2, pulito | 0 / 1 / 3 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **prova automatica allargata** |
+@@ROUND7@@
+
+**Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
+
+**I tre alti del giro 3:** `collect.sh` poteva dire "non ancora finita" di una corsa finita, se AWS perdeva una risposta (adesso dice che non lo sa e chiede di rilanciare); la ripetizione non vedeva una FPGA vera che manda senza aspettare i crediti (adesso la ferma); una prova dei freni trovava un processo lasciato da un'altra prova e falliva sul codice buono.
+
+**L'alto del giro 4:** il controllo sui crediti del giro 3 funzionava solo se qualcuno era lento. Con le finte veloci una FPGA che ignora i crediti faceva 100 giri giusti su 100. Adesso `replay_many` trattiene i crediti da solo.
+
+**L'alto del giro 5 e il cambio di metodo:** la ripetizione dava per buona una FPGA che non aspetta i lotti degli altri. È lo stesso tipo di difetto dei giri 3 e 4: con le finte veloci chi non aspetta non si nota. Invece di correggere un caso alla volta, è nata una prova automatica: il circuito vero rotto in 14 modi scelti da noi.
+
+**L'alto del giro 6:** la ripetizione dava per buona una FPGA che usa un lotto arrivato in anticipo, perché le finte non mandavano mai in anticipo. I 14 modi scelti da noi non bastavano. Adesso la prova usa le 207 rotture delle liste che il progetto aveva già, e il confronto lo fa la macchina intera: se una rottura fa sbagliare la macchina intera e la ripetizione non la vede, la prova fallisce.

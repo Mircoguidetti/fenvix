@@ -1,0 +1,8 @@
+3909 cycles x 1.00: 6.9x at 250, 3.9x at 140, 199 MHz
+3909 cycles x 1.07: 6.4x at 250, 3.6x at 140, 213 MHz
+2571 cycles x 1.00: 10.5x at 250, 5.9x at 140, 131 MHz
+2571 cycles x 1.07: 9.8x at 250, 5.5x at 140, 140 MHz
+4819 cycles x 1.00: 5.6x at 250, 3.1x at 140, 246 MHz
+4819 cycles x 1.07: 5.2x at 250, 2.9x at 140, 263 MHz
+3242 cycles x 1.00: 8.3x at 250, 4.7x at 140, 165 MHz
+3242 cycles x 1.07: 7.8x at 250, 4.4x at 140, 177 MHz

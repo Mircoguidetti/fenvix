@@ -5,6 +5,9 @@
 > stato provato e cosa non ha funzionato). **Primo passo del progetto nuovo, prima di ogni spesa:** verificare i
 > crediti gratuiti (per esempio AWS Activate per startup) e altre offerte gratuite di FPGA.
 
+> **Quota AWS, risposta chiusa (24/12/2026): non chiederla più a Mirco.** AWS ha dato 32 vCPU F (una FPGA) il 19/12; per
+> averne 192 (otto FPGA) prima bisogna usare le 32 (DICHIARATO da Mirco). Strada, costi e date: `tabella-di-marcia/QUOTA-AWS.md`.
+
 Per chi riprende il lavoro in un progetto nuovo, da zero. Leggi tutto questo file, poi `CLAUDE.md` alla radice del
 repo (regole del fondatore, valgono sempre), poi `docs/rtl-fpga/PIANO-v4.md`.
 

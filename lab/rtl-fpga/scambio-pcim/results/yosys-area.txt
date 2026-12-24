@@ -1,0 +1,22 @@
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+# fnxs_exchange, synth_xilinx -flatten -family xcup
+        1   BUFG
+      673   CARRY4
+    13431   FDRE
+       84   FDSE
+     1217   IBUF
+      211   INV
+     4847   LUT2
+     2272   LUT3
+     3409   LUT4
+     6753   LUT5
+     4629   LUT6
+        2   MUXF7
+        1   MUXF8
+     1405   OBUF
+      161   RAM32M16
+       17   RAM64M8
+       33   RAMB18E2
+      113   SRL16E
+module: logic LUT 21910, memory LUT 1537, FF 13515, BRAM36 16.5
+on the VU47P: LUT 1.80% of 1303680, FF 0.52% of 2607360, BRAM36 0.82% of 2016

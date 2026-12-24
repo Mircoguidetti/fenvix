@@ -1,0 +1,7 @@
+# Yosys 0.72, celle prima di map_luts e LUT di logica alla fine. ita = codice italiano, zmanda = italiano con la sola istanza manda chiamata zmanda, sender = italiano con la sola istanza manda chiamata sender
+ita    132607 cells LUT 21815 FF 13515
+sender    132608 cells LUT 21959 FF 13515
+zmanda    132608 cells LUT 21959 FF 13515
+eng    132608 cells LUT 21910 FF 13515
+manda2 (italiano, istanza manda2: stesso ordine)    132607 cells LUT 21815
+a_sender (inglese, istanza a_sender: ordine di prima)    132607 cells LUT 21851 FF 13515

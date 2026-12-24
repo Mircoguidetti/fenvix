@@ -1,0 +1,16 @@
+PASS | agents 8 | seed 1 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0 | | walltime 59.515 s allocated 24 MB | exit 0
+PASS | agents 8 | seed 2 | +MEM_LAT=0 +STALL=0 | test finished at cycle 164565 | errors 0 fatal 0 warnings 0 | | walltime 51.702 s allocated 24 MB | exit 0
+PASS | agents 8 | seed 1 | +MEM_LAT=200 +STALL=50 | test finished at cycle 271697 | errors 0 fatal 0 warnings 0 | | walltime 93.892 s allocated 24 MB | exit 0
+PASS | agents 8 | seed 2 | +MEM_LAT=200 +STALL=50 | test finished at cycle 268581 | errors 0 fatal 0 warnings 0 | | walltime 74.468 s allocated 24 MB | exit 0
+PASS | agents 1 | seed 1 | defaults | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | walltime 53.826 s allocated 22 MB | exit 0
+PASS | agents 1 | seed 2 | defaults | test finished at cycle 171644 | errors 0 fatal 0 warnings 0 | | walltime 59.765 s allocated 22 MB | exit 0
+PASS | agents 1 | seed 3 | defaults | test finished at cycle 170686 | errors 0 fatal 0 warnings 0 | | walltime 51.936 s allocated 22 MB | exit 0
+PASS | agents 2 | seed 1 | defaults | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | walltime 56.639 s allocated 23 MB | exit 0
+PASS | agents 2 | seed 2 | defaults | test finished at cycle 171664 | errors 0 fatal 0 warnings 0 | | walltime 53.425 s allocated 23 MB | exit 0
+PASS | agents 2 | seed 3 | defaults | test finished at cycle 170718 | errors 0 fatal 0 warnings 0 | | walltime 49.031 s allocated 23 MB | exit 0
+PASS | agents 4 | seed 1 | defaults | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | walltime 51.757 s allocated 23 MB | exit 0
+PASS | agents 4 | seed 2 | defaults | test finished at cycle 171664 | errors 0 fatal 0 warnings 0 | | walltime 51.907 s allocated 23 MB | exit 0
+PASS | agents 4 | seed 3 | defaults | test finished at cycle 170718 | errors 0 fatal 0 warnings 0 | | walltime 49.180 s allocated 23 MB | exit 0
+PASS | agents 8 | seed 1 | defaults | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | walltime 46.696 s allocated 24 MB | exit 0
+PASS | agents 8 | seed 2 | defaults | test finished at cycle 171664 | errors 0 fatal 0 warnings 0 | | walltime 59.736 s allocated 24 MB | exit 0
+PASS | agents 8 | seed 3 | defaults | test finished at cycle 170718 | errors 0 fatal 0 warnings 0 | | walltime 59.150 s allocated 24 MB | exit 0

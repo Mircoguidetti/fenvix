@@ -1,0 +1,196 @@
+# Tabella di marcia fino al lancio (24/12/2026)
+
+**Obiettivo (deciso da Mirco, non si ridiscute):** 5,5 volte Verilator, misurato su FPGA vere. Se ci arriva si va live, sotto no.
+**Cosa vendiamo e a chi:** ore di simulazione di chip più veloci, ad aziende con chip grandi. Due clienti: chi oggi usa Verilator, e chi ha test UVM lunghi e paga VCS, che è il concorrente (Mirco, 24/12).
+
+Questo documento mette in fila i lavori di `PIANO-v4.md` e dice chi li fa. Non cambia il piano: dove propone qualcosa di diverso c'è scritto **proposta**.
+
+## 1. In breve
+- **Prima condizione per andare live, la più importante (confermata da Mirco il 24/12):** zero differenze non segnalate rispetto a Verilator, su chip veri e test UVM veri. Finché il prodotto può dare un risultato sbagliato senza dirlo non si vende, neanche a 5,5×.
+- **Condizione 2 (Mirco, 24/12): la prova su chip diversi** (tappa 7b, `PROVA-300-CHIP.md`). Prima solo 25; gli altri dopo il controllo di gennaio sul 5,5×; esame e FPGA dopo il 5,5× misurato. In tutto 150 per correggere e un esame su 60 mai visti, medi e grandi: zero risultati sbagliati e al massimo 1 che si ferma, da correggere prima di vendere. Se non passa non si vende.
+- **Poi servono due prove, tutte e due:** il motore fa almeno 5,5 volte Verilator su 8 FPGA vere (tappa 6), e un banco UVM vero ci gira sopra, con lo stesso esito e almeno 4 volte più veloce del miglior Verilator (tappa 7). La seconda c'è perché Mirco dice che senza UVM si può buttare tutto (24/12).
+- **Il 5,5× si prova in un punto solo: la tappa 6.** Prima ci sono solo stime e controlli che evitano di spendere per niente.
+- **Sulla carta oggi il motore ci arriva:** da 7,8 a 10,5 volte a 250 MHz (STIMATO). Vale se il circuito regge il clock, se 324 core stanno in ogni FPGA, se lo scambio fra le 8 FPGA dura quanto stimato (2,7-6,4 µs), se passa la revisione il programma nuovo che manda i dati prima, e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
+- **Con un banco UVM il cliente vede meno velocità del motore da solo** (§3): con un motore da 5,5× e i pacchetti UVM, circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (STIMATO). **Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo. **Con UVM (Mirco, 24/12 sera, al posto del 2,45×):** il concorrente è VCS. Per andare da un cliente almeno **4×** il miglior Verilator, banco compreso, misurato da noi; per vendere sul chip grande almeno **5× VCS**, banco compreso (`../obiettivo-uvm/VELOCITA-SIMULATORI-A-PAGAMENTO.md`). Con un motore da 5,5× e pacchetti che alleggeriscono il banco 4 volte (ipotesi), il 4× si raggiunge solo se il banco pesa al massimo il 19-27% del tempo (STIMATO).
+- **Quando:** il numero vero verso il **10 febbraio 2027** se tutto va liscio, verso il **18 marzo** con un intoppo nei punti più a rischio. Prodotto pronto: **6 marzo se l'esame sui 60 chip passa al primo colpo, 21 aprile con intoppi e se passa al secondo** (STIMATO; quanto è probabile non lo sa nessuno, e per il secondo esame oggi non ci sono con sicurezza abbastanza chip grandi). Le date di prima, 1 marzo e 6 aprile, non valgono più: c'è la prova sui chip. I 4 mesi della tua regola finiscono il 16 aprile: con intoppi si passano di 5 giorni, e l'esame non si salta per stare nella data. Il 6 marzo il prodotto è pronto, non venduto: sul chip grande si vende solo dopo il 5× contro VCS provato dal primo cliente. Quella prova non ha ancora una data.
+- **La quota AWS per 8 FPGA:** AWS ha dato 32 vCPU il 19/12, e per averne 192 prima bisogna usare le 32 (lo dice Mirco: risposta chiusa, non si chiede più). 32 vCPU sono una FPGA. Quindi le usiamo **subito, con lavoro che serve comunque**: una corsa breve verso il 27/12, poi il nostro motore piccolo su una FPGA vera verso l'8/01, e si richiedono le 192. Così il 10 febbraio regge (STIMATO); usandole solo nella tappa 5 si va al 14 febbraio, e con gli intoppi il prodotto arriva 15 giorni dopo. Strada, costi e alternative in `QUOTA-AWS.md`.
+
+## 2. Le tappe
+Ogni tappa finisce con una prova. Se la prova non passa non si va avanti a spendere: si usa la riga "se va male".
+
+| # | Tappa | Fine (STIMATO) | Prova che la chiude | Se va male | Chi |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Chiudere i 4 lavori aperti:** compilatore, traduttore, UVM fino a G4, traduzione dello scambio | 26/12-01/01 | revisione pulita: zero errori critici o alti | si continua; se due giri trovano lo stesso tipo di errore si cambia metodo | Claude |
+| 2 | **Sintesi di prova del core v4** | 27/12 | il clock vero del core | una correzione e una seconda sintesi, poi la strada B, che sulla carta arriva anche lei | **Mirco lancia e raccoglie**, Claude legge e applica la regola già scritta |
+| 3 | **Motore completo sulla carta:** scambio collegato, programma host, compilatore finale, lr10 con la sua memoria e un programma vero dentro il motore | 07/01 | lr10 dal reset dà gli stessi risultati di Verilator, e sta nei limiti del core | altri semi. Se non ci sta ancora, **decide Mirco** (per esempio meno core) | Claude |
+| 4 | **Cancello del 5,5× sulla carta:** sintesi alla taglia di lr10, e Verilator misurato da noi (§3) | 04/01 | clock vero × programma vero ≥ 5,5 volte Verilator | le 30 sintesi non partono. Prima si corregge gratis il punto lento; se non basta **decide Mirco** | **Mirco dice sì alla spesa e lancia**, Claude fa il conto |
+| 4b | **Usare le 32 vCPU, poi richiedere le 192** (`QUOTA-AWS.md`) | uso 08/01, risposta verso il 15/01, scambio su 8 FPGA 19/01 | il motore piccolo e lo scambio girano su una F2 vera, e AWS dà le 192 | 48 vCPU (due FPGA), Oregon, supporto AWS, e più uso con la tappa 5 | **sì alle ore da Mirco**, che manda anche la domanda. Claude prepara tutto |
+| 5 | **Una FPGA vera:** 30 sintesi a blocchi, poi PicoRV32 e Rocket sulla scheda | 27/01 | stessi risultati di Verilator a ogni ciclo | catena della fase 3 | **sì alla spesa e accesso AWS da Mirco** |
+| 6 | **Otto FPGA: IL NUMERO** | **10/02**, revisioni 12/02 | **≥ 5,5×, misurato come in §3** | si lavora sul compilatore e si rimisura, fino al 16/04. Poi decide Mirco | **quota 192, sì alla spesa e accesso AWS da Mirco** |
+| 7 | **UVM sul motore vero** | 22/02 | stesso esito del banco con Verilator e con le FPGA; banco compreso, almeno **4×** il miglior Verilator e costo più basso, sul test di riferimento (8 ore, chip come lr10: è l'obiettivo 2 del piano). Il **5× contro VCS** si prova dopo, con il primo cliente che ha la licenza, prima di vendergli | si alleggeriscono ancora i pacchetti, o si parte dai test con il banco leggero. Sotto 4× **decide Mirco** | **sì alla spesa e accesso AWS da Mirco** |
+| 7b | **Prova su chip diversi** (`PROVA-300-CHIP.md`): 25 appena il traduttore è pulito, fino a 150 dopo la tappa 4, tutto sul modello e gratis; sulle FPGA solo dopo la tappa 6 | primi 25: 06/01; esame 27/02 | esame su 60 chip mai visti, 12 grandi: 0 sbagliati, al massimo 1 fermo | si corregge la causa, si rifà tutto, secondo esame con altri 60 chip, se i grandi bastano | Claude; **sì al primo passo e poi ai soldi da Mirco** |
+| 8 | **Prodotto e lancio:** riga di comando, CI, prova di un estraneo, sito, vendita | 06/03 | un estraneo lo usa senza aiuto | si corregge dove si è fermato, e si riprova | Claude prepara, **Mirco dice "live"** |
+
+Le tappe 1-4 si sovrappongono: per questo la 4 può chiudere prima della 3 (l'ultimo pezzo della 3 è il programma host, che serve solo alla 5). Dalla 5 in poi vanno in fila, tranne la 7b: i primi 25 chip partono a fine dicembre, gli altri dopo la tappa 4.
+
+**Nella tappa 8, prima della vendita e non prima (deciso da Mirco il 24/12):**
+- rendere privati motore e compilatore; fino al lancio il repository resta pubblico;
+- sostituire KaHyPar (GPL 3, rischio alla consegna al cliente), dopo aver provato Mt-KaHyPar (MIT).
+
+**UVM corre accanto al motore da oggi, non dopo.** È gratis fino alla tappa 7:
+
+| Passo UVM | Fine (STIMATO) | Perché |
+| --- | --- | --- |
+| G1-G4, il guscio che collega il banco al motore | 01/01 | il pezzo senza cui UVM non gira |
+| P0 e P1, dentro G4 | 01/01 | il guscio resta adatto anche a VCS, Xcelium e Questa (Piano B, deciso da Mirco il 19/12) |
+| P2, prova nel simulatore di Vivado | 02/01 | primo simulatore diverso da Verilator. Serve un sì (§4) |
+| Guscio con reset asincrono e più clock | 03/01 | oggi il guscio si ferma lì, e quasi tutti i chip veri li hanno |
+| Scegliere o scrivere il banco UVM di riferimento per lr10 | 07/01, o 18/01 | **oggi non c'è:** è il pezzo più incerto della tappa 7 |
+| U3-U5b, registri interni e casi difficili | 05/01 | i banchi veri li usano |
+| U5, banchi UVM pubblici sul modello gratis | 08/01 | la prima prova vera, **prima** di chiedere i soldi della tappa 6. Oggi dei tre banchi provati solo uno passa il convertitore |
+| **Pacchetti UVM** | 17/01, o 7/02 | sono quelli che alzano la velocità che vede il cliente |
+| **Memorie riempite da file** (sì di Mirco, 24/12), prima in copia e poi nei file veri | partite il 24/12; in copia 27/12, o 29/12; nei file veri 10/01, o 21/01 | molti chip leggono il loro programma da un file all'accensione. In copia non aspettano il programma host; nei file veri sì |
+| **Memorie più grandi di 64 KiB divise fra più core** | in copia 04/01, o 10/01; nei file veri con le memorie da file, 10/01 o 21/01 | un core del motore tiene al massimo 64 KiB, e oggi il compilatore rifiuta una memoria più grande. Serve a OpenTitan e ai chip grandi. Comincia dopo le memorie da file in copia e il compilatore. Stimato 3 giorni, 6 con intoppi (la stima di prima, per due core, era 3-5): può arrivare a 11 senza spostare le altre prove (l'innesto nei file veri va al 14/01), e il lancio si sposta solo oltre i 33 (`calendar.py`). È chiuso quando una memoria da 131.072 × 76 bit con un'immagine è uguale a Verilator dal ciclo 0, con 1 e con 2 FPGA, leggendo e scrivendo ai due lati di ogni confine fra i pezzi. Il limite di `legalizza.py` resta: alzarlo da solo fa perdere i bit alti dell'indirizzo senza avviso. Quanto rallenta il chip non è misurato: il lavoro lo misura, provando la divisione prima e dopo le letture anticipate |
+| Stampa, fine del test, prove RISC-V sul modello | 21/01, dopo il programma host | i test veri le usano. Quel lavoro l'hai fermato tu il 22/12: per questi serve ancora il tuo sì |
+| Guscio sulla FPGA vera | 15/02 | collega il banco alle 8 schede, dentro la tappa 7 |
+| **OpenTitan come misura contro VCS** (`../opentitan/PIANO.md`), da O1a a O3 sul modello | O1a può partire subito; O2 dopo la tappa 1, le memorie da file e le memorie grandi; O3 dopo la tappa 3 | chip vero con le ore di VCS già pubblicate: dice se siamo nell'ordine di grandezza giusto, non prova il 5×. O4, sulle FPGA, dopo la tappa 5 o 6 e solo con un sì di Mirco |
+| P3, prova con VCS, Xcelium o Questa | da decidere | serve una licenza: costo e sì a parte |
+
+Perché il Piano B conta: su 280 aziende guardate, 18 nominano Verilator e 83 nominano UVM o un simulatore a pagamento senza Verilator (`mercato/MERCATO.md`). Il Piano B è la strada per arrivarci, ma **non è provato**: se le licenze del cliente si possono usare su AWS non è verificato, e quante aziende pagherebbero non si sa. Quindi le 83 non sono ancora il nostro mercato.
+
+## 3. Dove e come si prova il 5,5×
+| Momento | Che cosa dice davvero | Prova il 5,5×? |
+| --- | --- | --- |
+| Oggi | 7,8-10,5 volte a 250 MHz sulla carta | no |
+| Tappa 2, sintesi del 25/12 | il clock di 64 core. Il programma lo confronta con 140 MHz, che è la soglia del **3×** | no |
+| Tappa 4, sintesi di lr10 | clock vero con il numero vero di core; lo scambio fra FPGA è ancora stimato | no, ma dice se vale la pena spendere |
+| Tappa 5, una FPGA | che i risultati sono giusti sulla scheda | no |
+| **Tappa 6, otto FPGA** | **la velocità misurata** | **sì, è l'unica** |
+
+**Quanto clock serve per 5,5×** (STIMATO, `lab/rtl-fpga/tabella-di-marcia/clock55.txt`):
+
+| Programma di lr10 | Clock per 5,5× | A 140 MHz faremmo |
+| --- | --- | --- |
+| nuovo, manda i dati prima (non ancora rivisto) | 131-177 MHz | 4,4-5,9× |
+| nuovo, manda i dati alla fine | 199-263 MHz | 2,9-3,9× |
+
+Il motore non passa i 250 MHz: dove ne servono di più, il 5,5× non c'è.
+
+Con 140 MHz il 3× sulla carta c'è quasi sempre, il 5,5× no. **Proposta: per far partire le 30 sintesi conta il 5,5×, non i 140 MHz del 3×.** Con i numeri di oggi vuol dire circa 177 MHz, con uno scambio fra FPGA sotto circa 9-10 µs. Il conto si rifà nella tappa 4 con i numeri veri.
+**Rischio da sapere prima di pagare la tappa 5:** il piano voleva misurare lo scambio su 8 FPGA prima delle 30 sintesi. Le 192 arrivano verso il 15/01 e lo scambio su 8 FPGA si misura verso il 19/01: a quel punto le 30 sintesi, partite il 4/01, sono **quasi tutte pagate**. Il freno vero è prima: dopo i primi 2 blocchi (10 sintesi, circa 100 €) ci si ferma e si guarda Q2, cioè lo scambio su **una** FPGA vera (verso l'8/01). Se Q2 va male, le altre 20 non partono. Resta il rischio di 8 FPGA insieme; aspettare anche quello costerebbe circa 10 giorni (numero verso il 21/02).
+
+**Come si misura nella tappa 6** (deciso da Claude, da rivedere):
+- chip lr10 (97 core), acceso dal reset con un programma vero, su una f2.48xlarge;
+- a ogni ciclo le uscite sono uguali a quelle di Verilator, se no il numero non vale. Il controllo si fa in una corsa a parte, con lo stesso programma; nella corsa a tempo si confronta lo stato finale, così il controllo non rallenta il motore;
+- almeno 3 corse, si prende quella di mezzo. Il tempo di compilazione si scrive accanto, non dentro;
+- il confronto è con **il più veloce fra il Verilator misurato da noi e i 9,27 kHz dell'articolo** (Parendi). Versione, opzioni, numero di thread, programma e cicli si fissano prima di misurare.
+
+**Il numero di Verilator non l'abbiamo mai misurato noi su lr10.** I 9,27 kHz vengono da un articolo, su un server Xeon. Se su una macchina di oggi Verilator facesse 15 kHz, il 5,5× salirebbe da 51 a 82 kHz.
+**Proposta:** misurarlo prima delle 30 sintesi. Una c7i.16xlarge costa 2,856 $ l'ora: 6 ore sono circa 19 € con IVA (STIMATO). Usa tutta la quota normale (64), quindi gira solo quando non c'è una sintesi accesa.
+
+**Primo dato misurato (24/12 sera, `../uvm-packets/RISULTATI.md`):** con 22 agenti il banco di oggi, corretto, costa 17,1 µs per ciclo; con i pacchetti il lavoro di UVM costa 0,8-1,8 µs (da circa 10 a 20 volte meno), o 10,5 con la regola prudente (1,6 volte meno). Con il motore a 5,5× il 4× contro Verilator si raggiunge nel primo caso, non è provato nel secondo. Il banco è misurato in Verilator e portato su lr10 come stima, senza il motore vero.
+
+**Che cosa vede un cliente con UVM** (STIMATO, `uvm55.txt`; contro Verilator con gli stessi pacchetti, il confronto più duro. I pacchetti sono contati come banco 4 volte più leggero, un'ipotesi. Il numero basso è con viaggi lenti fra computer e FPGA):
+
+| Motore | Banco che pesa il 20%: senza pacchetti, con | Banco che pesa il 50%: senza, con |
+| --- | --- | --- |
+| 5,5× | 2,4-2,9×, 4,0-4,3× | 1,6-1,7×, 2,7-2,9× |
+| 7,8× | 2,7-3,3×, 5,0-5,6× | 1,6-1,8×, 3,1-3,3× |
+| 10,5× (il caso migliore di oggi) | 2,9-3,6×, 5,9-6,7× | 1,7-1,8×, 3,4-3,6× |
+
+Il motivo: il banco UVM gira sulla CPU, e quella parte non la accelera nessuna FPGA. Per dare 5,5× **anche con UVM** servirebbe un motore da 7,65-9,30× con il banco al 20%; con il banco al 50% non ci si arriva con nessun motore.
+**Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo; con UVM valgono 4× il miglior Verilator, misurato da noi, per andare da un cliente, e 5× VCS per vendere sul chip grande (prima era 2,45× Verilator, che era solo un pareggio). I numeri si scrivono sempre insieme.
+
+## 4. Chi decide cosa
+**Claude va avanti da solo, senza chiedere:**
+- codice, prove, correzioni, revisioni, misure gratis, documenti, commit sul ramo `claude/agenti`;
+- il passaggio da una tappa gratis alla successiva quando la prova è passata. **Quale lavoro può partire lo dice sempre una sessione gstack**, e se qualcosa può girare si fa girare (regole di Mirco del 24/12);
+- la scelta fra core v4 e strada B, con la regola già scritta;
+- le alternative gratis di ogni fase, tranne quelle elencate sotto;
+- l'innesto del traduttore nel convertitore, dopo una revisione pulita e quando UVM ha finito (**proposta:** prima chiedeva un tuo sì. È gratis e si annulla);
+- le bozze delle pagine del sito, una alla volta.
+
+Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi cambiarla quando vuoi.
+
+**Serve Mirco:**
+
+| Quando | Cosa | Costo STIMATO, tetto |
+| --- | --- | --- |
+| **Adesso** | sì a usare le 32 vCPU: corsa breve e circa 20 ore su una FPGA (`QUOTA-AWS.md`) | circa 48 €, tetto 73 €. Le 20 ore si tolgono dalla tappa 5; la sintesi che serve (9-20 €) è dentro le 5 già approvate, ma dopo non resta riserva |
+| Verso l'8/01 | mandare ad AWS il testo pronto per le 192 | 0 € |
+| Se AWS dice ancora no | sì a chiedere 48, poi l'Oregon, poi un mese di supporto AWS | 0 € la domanda; misura con 2 FPGA 17,80 €; supporto 33 € |
+| 25/12, 18-20 | lanciare la sintesi, controllo dopo 2 ore | 8,40 €, tetto 17,40 €. Già approvata |
+| 26/12 mattina | raccogliere entro le 11:35 se lanci alle 18, entro le 13:35 se lanci alle 20. Se dice che non è finita, rilanciare lo stesso comando. Alle 12:20 (o 14:20) la macchina si cancella e i dati si perdono. Valgono gli orari che stampa il lancio | dentro la riga sopra |
+| Se la prima sintesi va male | lanciare la seconda, dopo la correzione | 9-20 €, dentro le 5 |
+| Dopo la raccolta | sì alla misura di Verilator | circa 19 € |
+| Fine dicembre | sì a P2: un account AMD gratis, oppure AWS | 0 €, oppure 4-7 €, tetto 12 € |
+| Primi di gennaio | sì a riaprire stampa, fine del test e prove RISC-V sul modello | 0 € |
+| Primi di gennaio | la corsia (§6), poi lanciare la sintesi di lr10 | 9-20 €. Già approvata, dentro le 5 da 75 € in tutto; se i 75 € finiscono, o con la corsia, chiede un altro sì |
+| Se capita | lr10 non sta nella FPGA, o il clock non basta | da vedere |
+| Dopo il cancello (tappa 4) | sì alla fase 3: 30 sintesi e una FPGA. Con il sì, un accesso AWS limitato per Claude, **oppure** i comandi li incolli tu | 442 €, tetto 714 € |
+| Quando arriva la quota | sì del giorno alla misura dello scambio su 8 FPGA | 78 €, tetto 129 €. Approvata, si riconferma il giorno stesso |
+| Fine gennaio | sì alla fase 4: otto FPGA | 876 €, tetto 1.436 € |
+| Solo se il numero è sotto 5,5× | sì a rimisurare dopo il lavoro sul compilatore | 267 €, dalla riserva |
+| Metà febbraio | sì alla prova UVM sulle FPGA. I 178 € coprono solo 5 ore di 8 FPGA: tre corse del test da 8 ore ne vogliono circa 10, più Verilator. Sono circa 110 € in più, da confermare allora | 178 € + circa 110 €, tetto 294 € più quelle ore |
+| **Adesso** | sì a preparare i primi 25 chip | 0 € |
+| Fatto | riaprire le memorie riempite da file: **sì di Mirco, 24/12**. Partito il 24/12 in un thread suo | 0 € |
+| Metà febbraio | sì a far girare i chip sulle FPGA vere (tappa 7b) | 246 €, tetto 591 € |
+| Metà febbraio | sì alla prova di un estraneo, e chi è | 178 €, tetto 294 € |
+| Con il primo cliente, dopo il 4× | sì alla prova del 5× contro VCS, e chi paga le ore delle FPGA | 17,80 € l'ora per 8 FPGA; ore da stimare. Fuori dal totale |
+| Solo con il permesso scritto del venditore | P3: licenza di VCS, Xcelium o Questa. Con le condizioni lette il confronto è vietato (`../obiettivo-uvm/VELOCITA-SIMULATORI-A-PAGAMENTO.md`) | da chiedere |
+| Metà febbraio | sì ai minuti di GitHub Actions per la prova in CI | da vedere |
+| Prima del lancio | prezzo, chi firma le vendite (AWS Marketplace), "live" | – |
+
+Totale stimato delle fasi: 1.752 € con IVA, più le 5 sintesi (fino a 75 €) e Verilator (19 €). Con i circa 110 € in più della prova UVM, la corsa breve sulle 32 vCPU (2,30 €, tetto 5,10 €) e la prova sui chip (246 €, tetto 591 €) fa circa 2.204 €. Il tetto con tutte le riserve è circa 4.618 € (i 110 € sono una stima, non un tetto). Restano fuori P2 su AWS (tetto 12 €), il supporto AWS (33 €) e le voci "da vedere" e "da chiedere" (`PIANO-v4.md` §7).
+**Per disturbarti meno (proposta):** un sì per fase copre tutta la fase fino al suo tetto; se il tetto si avvicina mi fermo. E le 30 sintesi vanno a blocchi da 5: se il core è già a posto dopo 10, le altre non si pagano.
+Restano sempre tue: toccare un thread che sta lavorando (messaggi, interruzioni, riavvii), cancellazioni, messaggi a persone o aziende, pagine pubbliche, `main`, cambio di prodotto o di cliente.
+
+## 5. gstack, fase per fase
+gstack ha un giro fisso. Ogni tappa lo fa tutto, e in più passa da un revisore esterno nuovo che vede solo i file.
+
+| Fase di gstack | Comando | Da noi |
+| --- | --- | --- |
+| 1. Idea | `/office-hours` | già fatta (memo del 14/12). Si rifà solo per un'idea nuova |
+| 2. Piano | `/plan-ceo-review`, `/plan-eng-review`, `/plan-design-review` per le pagine | prima di ogni tappa: si scrive la prova che la chiude, poi si costruisce |
+| 3. Costruzione | – | codice in inglese, un lavoro per cartella |
+| 4. Revisione | `/review` completa | giri finché non ci sono errori critici o alti |
+| 5. Prova | `/qa` per sito e riga di comando; per il motore il confronto con Verilator a ogni ciclo | zero differenze |
+| 6. Consegna | `/ship` | commit sul ramo. Pull request e `main` solo con il sì di Mirco |
+| 7. Lancio | `/land-and-deploy`, `/canary` | solo tappa 8, con il "live" di Mirco |
+| Se un lavoro finisce con problemi | la skill adatta, per esempio `/investigate` per un errore, `/plan-ceo-review` per una scelta di prodotto | prima gstack, poi si decide (regola di Mirco del 24/12) |
+| 8. Bilancio | `/retro` | a fine tappa: cosa è cambiato, date e soldi rifatti, questa tabella aggiornata |
+
+gstack qui non è installato: si leggono le sue istruzioni e si seguono (versione 1.114.1.0).
+
+## 6. Lavori che non accorciano la strada
+Restano nel piano, ma non devono rubare tempo alle tappe 1-7:
+- **corsia** (core speciale, 1,08-1,10 volte in più): si decide **prima** della sintesi di lr10, perché dopo quella sintesi andrebbe rifatta. **Proposta:** farla solo se in quel momento manca poco al 5,5×. Costa almeno 8 giorni, più la parte per 8 FPGA mai stimata. Decide Mirco;
+- cocotb, debug sulla FPGA, Dhrystone e CoreMark, confronto con Lotus: dopo il numero;
+- due pezzi piccoli stanno dentro le tappe: il tempo "da modifica a test finito" nella 6 (N8), il pacchetto chiuso che non chiama casa nella 8 (N9).
+
+## 7. Cosa ho verificato / cosa NON ho verificato
+- **Verificato nei file del ramo:** stato dei 4 lavori, regole della sintesi, costi, dipendenze. Date e clock rifatti in due modi, con lo stesso risultato (`lab/rtl-fpga/tabella-di-marcia/`).
+- **STIMATO:** tutte le date. Vengono dalle durate di `PIANO-v4.md`; alcune, che il piano non ha, sono mie (chiusura di compilatore, UVM e traduttore, memoria di lr10 nel motore, banco di riferimento, coda degli invii nelle LUT, attesa dei tuoi sì). Finora il lavoro sul motore è andato molto più veloce del piano, UVM più lento.
+- **NON verificato:** il clock vero, se 324 core ci stanno, lo scambio con 8 FPGA, lr10 con un programma vero, un banco UVM vero sul nostro motore, quanto alleggeriscono i pacchetti con il motore vero (misurato solo in Verilator, §3), la velocità di Verilator su una macchina di oggi, quanto uso delle 32 vCPU basta ad AWS per darne 192.
+- **Le date non contano** una fase bloccata a lungo, né il passaggio alla strada B (circa 5 giorni in più per lo scambio veloce).
+
+## 8. Revisioni
+gstack 1.114.1.0 (commit 225af30), letto e seguito a mano; revisore esterno = un'altra istanza di Claude con solo i file e la domanda. Critici / alti / medi / bassi.
+
+| Giro | plan-ceo-review | plan-eng-review | Revisore esterno | Dopo |
+| --- | --- | --- | --- | --- |
+| 1 | 0 / 2 / 3 / 0 (`gstack/01`) | 0 / 2 / 3 / 2 (`gstack/02`) | 0 / 1 / 4 / 2 (`gstack/03`) | corretti tutti: memoria e programma di lr10, scambio nel cancello e prima delle 20 sintesi, Verilator il più veloce dei due, decisioni di Mirco rimesse a lui, corsia prima della sintesi, coda nelle LUT, quota normale, accesso AWS, tetto, orari. Aggiunta la condizione UVM di Mirco |
+| 2 | 0 / 2 / 1 / 1 (`gstack/04`) | – | 0 / 1 / 2 / 2 (`gstack/05`) | corretti tutti: conti UVM rifatti con la formula di `soglie.py`; obiettivo 2 (2,45×) dentro la tappa 7; aggiunti banco di riferimento, U5, reset asincrono e più clock; alternative per la quota; sì mancanti |
+| 3 | – | 0 / 0 / 2 / 4 **PULITO** (`gstack/06`) | 0 / 0 / 4 / 1 **PULITO** (`gstack/07`) | corretti tutti: due date per la quota, chip che gira da solo, viaggi lenti, guscio su FPGA, Verilator e sintesi mai insieme, ore vere della tappa 7, lavoro fermato da Mirco, Piano B non provato |
+| 4, solo correzioni | – | – | 0 / 0 / 1 / 2 **PULITO** (`gstack/08`) | corretti tutti: totale con i 110 €, una cella UVM, una virgola. Aggiunte le regole di Mirco del 24/12 su thread, gstack e lavori da far partire |
+| 5, versione breve | – | – | 0 / 1 / 2 / 1 (`gstack/09`) | corretti tutti in `SINTESI.md`: domanda aperta sul 5,5× con UVM, condizioni del 7,8-10,5×, misura dello scambio e altri sì, costo più basso |
+| 6, versione breve | – | – | 0 / 0 / 0 / 1 **PULITO** (`gstack/10`) | corretto: accesso AWS per le tappe 5-8 |
+| 7, quota AWS | – | 0 / 1 / 5 / 3 (`gstack/11`) | 0 / 1 / 1 / 4 (`gstack/12`) | corretti tutti: freno sulle 30 sintesi spostato a Q2, immagine FPGA e S3, ordine dei lavori, confronto con l'uso tardi rifatto, sintesi senza riserva, totali |
+| 8, quota AWS | – | – | 0 / 0 / 0 / 1 **PULITO** (`gstack/13`) | corretto: aspettare lo scambio su 8 FPGA costa 10 giorni, non 14 |
+| 9, prova su 300 chip | 0 / 3 / 3 / 3 (`gstack/14`) | – | 0 / 0 / 4 / 4 (`gstack/15`) | corretti tutti: cancello prima dell'esame, 500 chip, 10 UVM tenuti per l'esame, 100 esiti veri, tempi per i chip grandi, costi del secondo esame, memorie da file |
+| 10, prova su 300 chip | – | – | 0 / 0 / 2 / 2 **PULITO** (`gstack/16`) | corretti: UVM anche nella riserva, ondata in più dichiarata, sì alle memorie da file, condizione sul 21 aprile |
+| 11, prova sui chip, seconda versione | 0 / 1 / 8 / 1 (`gstack/17`) | – | 0 / 1 / 5 / 3 (`gstack/18`) | corretti tutti: grandi contati per nome e pochi per un secondo esame, soglie, banchi UVM ridotti a 25, scorta, giorni dei primi 25, reset, frasi per il cliente |
+| 12, prova sui chip, seconda versione | – | – | 0 / 0 / 3 / 5 **PULITO** (`gstack/19`) | corretti tutti: soglia dei medi misurata, scorta di grandi, frasi dopo il secondo esame |
+| 13, prova sui chip, rilettura finale | – | – | 0 / 0 / 0 / 0 **PULITO** (`gstack/20`) | niente da correggere |
+| 14, condizione con UVM contro VCS | 0 / 1 / 5 / 4 (`gstack/21`) | – | 0 / 0 / 2 / 4 **PULITO** | corretti tutti: motore che serve per il 4×, due passaggi separati, prova del 5× senza data né costo, P3 solo con il permesso del venditore |
+| 15, memorie da file e memorie grandi | – | 0 / 0 / 3 / 2 **PULITO** (`gstack/22`) | 0 / 0 / 0 / 2 **PULITO** | corretti tutti: prova di chiusura, velocità da misurare, l'innesto delle memorie grandi insieme a quelle da file, margini 11 e 33 giorni. Rilettura con un revisore nuovo: 0 / 0 / 0 / 2 **PULITO**, corretti |

@@ -22,7 +22,7 @@ module exchange_ocl_tap #(
   input  logic [1:0]  m_bresp, input logic m_bvalid, output logic m_bready,
   output logic [31:0] m_araddr, output logic m_arvalid, input logic m_arready,
   input  logic [31:0] m_rdata, input logic [1:0] m_rresp, input logic m_rvalid, output logic m_rready,
-  // to the registers of fnxs_scambio: one request per cycle, answer on the next cycle
+  // to the registers of fnxs_exchange: one request per cycle, answer on the next cycle
   output logic        c_req, c_we, output logic [6:0] c_addr, output logic [31:0] c_wd, input logic [31:0] c_rd
 );
   typedef enum logic [2:0] {IDLE, OWN, OWN_DATA, PASS_WRITE, PASS_READ, ANSWER_WRITE, ANSWER_READ} state_t;

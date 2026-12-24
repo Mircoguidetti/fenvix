@@ -1,10 +1,10 @@
-// The FPGA-to-FPGA exchange (fnxs_scambio) with the ports of the AWS F2 shell. Same module for the v4 core and for the alternative
+// The FPGA-to-FPGA exchange (fnxs_exchange) with the ports of the AWS F2 shell. Same module for the v4 core and for the alternative
 // core ("road B"): both hand over lots and credits through the same signals.
 // Contract: docs/rtl-fpga/scambio-pcim/SCAMBIO.md. Design: docs/rtl-fpga/exchange-shell/PIANO.md.
 //
 //   shell OCL  -> exchange_ocl_tap -> registers of the exchange at BASE + 4 * register (0x200-0x3FF, 104 used)
 //                                  -> cl_ocl_*: the OCL port of the CL, unchanged
-//   core      <-> fnxs_scambio <-> exchange_skid on the five AXI channels <-> cl_sh_pcim_* / sh_cl_pcim_*
+//   core      <-> fnxs_exchange <-> exchange_skid on the five AXI channels <-> cl_sh_pcim_* / sh_cl_pcim_*
 //
 // Clock: clk_main_a0. `rst_n`: rst_main_n after the two flops of the top. It must never act while the bus is busy, and it is NOT the
 // reset of the core, which stays separate (contract, rule 7).
@@ -15,7 +15,7 @@ module exchange_shell #(
   parameter logic [23:0] POS0 = '0             // tests only: first position in the rings
 ) (
   input  logic         clk, rst_n,
-  // core side: the ports of fnxs_scambio. With the v4 core rx_pronto is tied to 1
+  // core side: the ports of fnxs_exchange. With the v4 core rx_pronto is tied to 1
   input  logic         tx_v, output logic tx_pronto,
   input  logic [7:0]   tx_a, input logic [15:0] tx_lotto, tx_corsa, input logic [31:0] tx_k,
   input  logic [7:0]   tx_riga, input logic tx_ultima, input logic [511:0] tx_d,
@@ -82,7 +82,7 @@ module exchange_shell #(
   logic [2:0]   m_awsize, m_arsize;
   logic [1:0]   m_awburst, m_arburst, m_bresp, m_rresp;
   logic [511:0] m_wdata, m_rdata;
-  fnxs_scambio #(.POS0(POS0)) scambio (.*);
+  fnxs_exchange #(.POS0(POS0)) exchange (.*);
 
   // ---------------------------------------------------------------- one slice per AXI channel
   exchange_skid #(.W(16 + 64 + 8 + 3 + 2)) aw (

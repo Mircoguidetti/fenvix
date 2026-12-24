@@ -1,0 +1,3 @@
+PASS | agents 1 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | test finished at cycle 316443 | errors 0 fatal 0 warnings 0 | | walltime 1089.147 s allocated 102 MB | exit 0
+PASS | agents 8 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | test finished at cycle 316253 | errors 0 fatal 0 warnings 0 | | walltime 1074.327 s allocated 104 MB | exit 0
+PASS | agents 22 | seed 1 | +WINDOW=120000 +MAX_OPEN=300000 | test finished at cycle 316253 | errors 0 fatal 0 warnings 0 | | walltime 1580.028 s allocated 106 MB | exit 0

@@ -1,0 +1,190 @@
+## rtl/fnxs_scambio.sv
+0 // Exchange between FPGAs, started by the FPGAs, through the memory of the host (PCIM). One module per FPGA, between the machine and the bus.
+1 // Contract (format, ports, registers): docs/rtl-fpga/scambio-pcim/SCAMBIO.md. Design: PROGETTO-scambio.md, same folder.
+3 // Here: registers and counters, what the FPGA sends to itself (it turns back without going over the bus), merge of the two outputs.
+4 // `rst` only with the bus stopped: to stop, turn it off (register 2) and wait for `stopped`.
+5 // log2 of the lines of each of the two buffers
+6 // error 6: 2-3 times 2^BS cycles without moving on
+7 // first position in the rings: not 0 only in the tests
+8 // from the machine
+9 // to the machine
+10 // registers: one request per cycle, answer on the next cycle
+11 // AXI4 to the shell (PCIM). AxSIZE = 6, AxBURST = INCR, the rest at 0
+12 // ================================================================ registers
+13 // I am not a participant myself (contract, rule 6)
+14 // errors 1-6 in this cycle
+15 // counters
+16 // these can be written also when on
+18 // ================================================================ to myself: a short queue of lines, and the credits
+19 // ================================================================ the sender and the receiver
+20 // ================================================================ merge: first what comes from myself (it is little: the stop word)
+21 // ================================================================ fixed parts of the bus
+## rtl/fnxs_manda.sv
+0 // Exchange between FPGAs, the sender: lines and credits of the machine -> messages and bells in the memory of the host (AW, W, B).
+1 // Contract: docs/rtl-fpga/scambio-pcim/SCAMBIO.md. Participants: 0-7 the FPGAs, 8 the host.
+3 //   lines -> buffer + CRC -> whole lots -> PREPARE (room in the ring, credits, header) -> ISSUE (AW) -> W
+4 //                               waiting credits ---^                       bells (they go first) ---^
+6 // A message leaves only if the ring has room for all of it. The bell comes after the lines, on the same AWID.
+7 // When `on` goes to 0 no more addresses leave; those already given get their data, the right ones (the bell may already be in the
+8 // queue), then `quiet` rises. A message stopped halfway stays without a bell.
+9 // log2 of the lines of the buffer
+10 // outstanding writes, at most
+11 // first position (not 0 only in the tests)
+12 // nothing outstanding; nothing to send (the repeated bells do not count)
+13 // configuration, still while on
+14 // log2 of the lines of a ring
+15 // without myself
+16 // cycles a credit waits for a message
+17 // lines of the machine for the other participants
+18 // the line is for myself: here we check that the lot is well made, then it turns back
+19 // the lines for myself, one cycle later; a wrong one, and those after it in the same lot, do not pass
+20 // credits to give back to the other participants
+21 // from and to the receiver
+22 // p has read, from my ring towards it, up to here
+23 // where I write the next message for p
+24 // I have read, from the ring of p, up to here
+25 // events: errors and counters
+26 // AXI4, write channels
+28 // log2: ready lots, ready messages, bursts waiting for their data
+29 // everything except the bus starts again at each turn-on
+30 // number of the machine -> participant; 9 = nobody
+31 // the first bit set starting at `from`, going round over 9
+32 // ================================================================ lines of the machine -> buffer
+33 // the credit that has just arrived
+34 // halfway through a lot; the current lot is to be discarded
+35 // the current lot, and the line that must arrive
+36 // next line to write, the start of the lot, next one to read
+37 // the whole lot is discarded (for myself: w = w0)
+38 // 4 lines of margin: those already accepted that `w` does not count yet
+39 // ready lots: written, read
+40 // ---------------------------------------------------------------- CRC of the lines, three stages, and ready lots
+41 // ================================================================ waiting credits: at most 16 per participant
+42 // PREPARE takes all the credits of `t_p`
+43 // sixteen small memories, one per place in the header: this way they are all read together
+44 // ================================================================ PREPARE: one message every 4 cycles
+45 // 1: look first at the credits alone
+46 // the lot at the front, without the participant
+47 // header included
+48 // next position to take
+49 // {credits only, participant, position, lines, first line in the buffer}
+50 // ready messages: written, read by ISSUE, headers read by W
+51 // messages between PREPARE and the queue
+52 // the last attempt of the lot at the front
+53 // a lot and then, if any have expired, some credits
+54 // ---------------------------------------------------------------- header, and its CRC in three stages
+56 // the bytes of the crc are written again
+58 // ================================================================ bells to ring
+59 // ISSUE, below
+60 // new things to say; repetitions
+61 // to be said again before the writer runs out of room
+62 // ================================================================ ISSUE: the addresses
+63 // its header
+64 // bursts waiting for their data, from the cycle in which the address rises (AXI4: WVALID must not wait for AWREADY): {bell, first, beats, first line in the buffer, head and tail or number of the header}
+65 // the bus: turning off does not clear it
+66 // one repetition every 512 cycles, going round the active participants
+67 // ================================================================ W: the data, after their address and in the same order
+68 // the current burst
+## rtl/fnxs_ricevi.sv
+0 // Exchange between FPGAs, the receiver: bells and messages from the memory of the host (AR, R) -> lines and credits for the machine.
+1 // Contract: docs/rtl-fpga/scambio-pcim/SCAMBIO.md. Participants: 0-7 the FPGAs, 8 the host.
+3 //   polls (ID 24-31) -> tail and head of every participant -> ASK: one participant at a time, the whole span (ID 0-23)
+4 //   answers, in any order -> buffer (the place is already reserved) and a summary of every line
+5 //   CHECK: goes through the places in the order in which they were reserved; good -> DELIVER; if not, that participant is read again
+7 // A place is freed only after the check has gone over it, that is after its answer has arrived, even if the line is to be discarded:
+8 // otherwise a late answer would cover new lines already checked.
+9 // log2 of the lines of the buffer
+10 // outstanding reads of lines, at most; the IDs after these belong to the polls
+11 // error 6 goes on after 2-3 times 2^BS cycles
+12 // configuration, still while on
+13 // without myself
+14 // cycles between two polls
+15 // from and to the sender
+16 // p has read, from my ring towards it, up to here
+17 // how far I have written for p
+18 // I have read, from the ring of p, up to here
+19 // to the machine
+20 // events: errors and counters
+21 // AXI4, read channels
+23 // ================================================================ answers: one register, then buffer and summary
+24 // for every outstanding read: first place in the buffer, position, from whom; lines arrived
+25 // arrived; arrived and with the summary written
+26 // {lines, right header, error, crc written, crc of the line}
+27 // ================================================================ polls of the bells
+28 // IDs of the outstanding polls
+29 // polls outstanding or still to be looked at
+30 // session 0 on an error: not valid (see below)
+31 // one bell at a time in three steps: this way the comparison always sees the last value accepted
+32 // p has written, in its ring towards me, up to here
+33 // my place belongs to the host
+34 // how far it moves on
+35 // lines to read: at most one ring
+36 // lines that p can still read
+37 // ================================================================ ASK: the addresses
+38 // generation: `ep_now` changes when a message is not good, `ep_req` catches up with it
+39 // the next line to ask for
+40 // lines of the span still to ask for: the span ends at the end of a message
+41 // places reserved, places freed
+42 // {from whom, generation, ID, lines, rest of the span}
+43 // the reads in the order of the places: at most NID
+44 // after a poll it is the turn of the lines, if there are any: a shell that takes few reads does not stop them
+45 // with poll_n < 8 an ID is free
+46 // CHECK is done with this ID
+47 // polls
+48 // lines
+49 // start again from the message that was not good
+50 // the rest of the span would be discarded
+51 // ================================================================ CHECK
+52 // the summaries are read, one line per cycle, as soon as they are there
+53 // the check can take a line
+54 // lines of the span from this one on
+55 // halfway through a message; it has a line with an error; all the lines seen: does the CRC match?
+56 // the last line of the message is also the last one of the read
+57 // CRC register; what it must be after one more step
+58 // lines looked at and not yet handed to DELIVER
+59 // {to be discarded, lines}
+60 // the participant has a good message; one to be read again
+61 // to be discarded: an old read, or a header that is not good
+62 // error 6: a participant that has been reading again for too long without moving on
+63 // ================================================================ DELIVER: header, then the lines, one per cycle
+64 // the line read from the buffer
+65 // credits to give to the machine
+66 // lines to be discarded
+## banco/vera_top.sv
+0 // One FPGA of the tests: the real v4 machine (core-v4, used from outside) attached to the exchange, as it will be in the CL. The two `rst`
+1 // are separate (contract, rule 7).
+## host/fnxs_host.h
+0 /* Exchange between FPGAs, the host part. Contract: docs/rtl-fpga/scambio-pcim/SCAMBIO.md.\n *\n * One file only, in C. It does not know how the registers are reached nor how the memory is obtained: whoever uses it says so.\n * No traffic function waits: the caller loops. The host must always empty its rings, even while it waits to\n * send (rule 5): it is enough to call fnxs_flush and fnxs_receive often.\n *\n * Order of use (rule 7):  fnxs_turn_off -> (rst and loading of the cores if the transport was not empty, always if the program\n * has just started) -> fnxs_turn_on -> fnxs_send / fnxs_receive / fnxs_give_back / fnxs_take_credit / fnxs_flush. */
+1 /* the host as a participant in the tables; in the ports and in the headers it is 255 */
+2 /* the three things needed from outside */
+3 /* FPGAs of this exchange, 1-8 */
+4 /* FPGAs of the machine that have the module, n-8: fnxs_turn_off turns them all off, even those left\n                                             on by an earlier program and that this one does not use (rule 8). Without it, fnxs_turn_off says -1 */
+5 /* log2 of the lines of a ring, 9-15 */
+6 /* zone of every reader (0-7 FPGAs, 8 host), fnxs_zone_bytes(a) bytes, aligned to fnxs_zone_bytes(a)/2 */
+7 /* its address on the bus */
+8 /* register 7; 0 = the starting values */
+9 /* first position: not 0 only in the tests */
+10 /* state */
+11 /* where I write; how far it has read; where I read; what I have told it */
+12 /* tail of its bell */
+13 /* credits to give back to it */
+14 /* credits it has given back */
+15 /* messages sent, good ones received; attempts that went wrong */
+16 /* bit 0 impossible bell, 1 credit queue full, 2 lot of more than 255 lines */
+17 /* ------------------------------------------------------------------ memory: the zone of a reader */
+18 /* 8 rings, then the bells; A = 11: 2 MiB */
+19 /* the place of the writer in the zone of the reader: the host sits in the place of the FPGA itself */
+20 /* ------------------------------------------------------------------ CRC-32C, without start value nor inversion */
+21 /* how far it moves on; 0 if it is equal or older */
+22 /* after all the lines */
+23 /* ------------------------------------------------------------------ turning on and off (rules 7 and 8) */
+24 /* The status, without the `idle` bit. If the CL does not answer the shell may give all ones (it does so on BAR4, spec l. 219;\n * for the OCL it is not written): that is neither on nor stopped. */
+25 /* Points 1 and 3. 0 = all stopped, the memory can be touched or freed; -1 = one does not stop within 1 s: load the AFI again (or `all` is wrong). */
+26 /* Points 4-6: always clears the memory, writes the registers, turns on. To be called after fnxs_turn_off. 0 = all on;\n * -1 = no, and some may be on: call fnxs_turn_off again before touching the memory. If an FPGA of the machine is not stopped,\n * or `a` (9-15), `n` (1-8) or `all` are wrong, it gives -1 without touching anything. */
+27 /* ------------------------------------------------------------------ traffic */
+28 /* One message to FPGA i, with the credits owed to it. 1 = gone, 0 = no room now, -1 = more than 255 lines: it never goes.\n * lines = 0: credits only. */
+29 /* The next lot from FPGA i, if there is one. 1 = here it is, 0 = none. The credits it brings end up in fnxs_take_credit. */
+30 /* the memory does not have everything yet: try again at the next call */
+31 /* A credit to give back to FPGA i: it goes with the next lot, or with fnxs_flush. 0 = the queue is full (error of the caller). */
+32 /* A credit that FPGA i has given back. 1 = here it is, 0 = none. */
+33 /* Sends by themselves the credits that no lot has carried. To be called at every loop of the program. */
+34 /* The host has no more credits to give back. That the transport is empty is told by the credits returned, of all the lots (ISA v4 §5.6). */

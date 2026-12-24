@@ -75,23 +75,22 @@ e motivi: `obiettivo-uvm/OBIETTIVO.md`.
   Verilator con il banco di oggi e Verilator con gli stessi pacchetti, e il più veloce fra VCS a 1 core e su più core con
   HyperSim (annunciato da Synopsys il 12/11/2026, senza numeri di velocità; DICHIARATO).
 - **In costo:** tutto compreso (macchine, compilazione, attesa dell'ingegnere, nostro prezzo medio di 23 $/h), scrivendo
-  durata, ora di lancio e corse per compilazione. Contro Verilator, per un test da 8 ore su lr10 con 3 corse per compilazione,
-  servono banco compreso circa **2,3-2,4×** se parte alle 9 e **3,8-4,1×** in media sulle ore di lancio (STIMATO). Contro VCS
-  si aggiunge la licenza e la soglia si calcola con i dati veri (P3).
+  durata, ora di lancio e corse per compilazione. Contro Verilator, per un test da 8 ore su lr10 con una corsa per compilazione, serve banco compreso circa **4×** (3,98, `obiettivo-uvm/COSTO-CLIENTE.md`, STIMATO). Contro VCS si aggiunge la licenza: la soglia è 4,3-4,8×, cioè **5×** per stare sicuri (STIMATO).
 - **Cosa ci aspettiamo contro Verilator, con il motore al 3×** (STIMATO, da misurare): con i pacchetti circa 2,5-2,7× se il
   banco oggi pesa il 20% e circa 2,1× se pesa il 50%. **In tempo vinciamo** (senza contare la compilazione: con una corsa
   sola su lr10, contandola, sotto circa 2-4 ore si perde). **In costo, a 23 $/h, solo in un caso stretto:** banco al
   20%, test da circa 3-5 a 8-9 ore lanciati alle 9, 3 corse per compilazione su lr10; con una corsa sola quasi mai. Sui test
   di giorni no, perché di notte nessuno aspetta; sulle regressioni notturne nemmeno regalando il nostro prezzo (servono
-  16,86×, `studi/prezzi/PREZZI.md` §3.3). **Quanto deve fare il motore:** per il test di riferimento almeno 2,69-2,87×. lr10
-  vero è stimato a 4,9-8,6×, alle condizioni scritte nell'obiettivo 1: sulla carta basta, su FPGA non è provato. (Fino al
+  16,86×, `studi/prezzi/PREZZI.md` §3.3). **Quanto deve fare il motore per dare 4× con i pacchetti:** 4,92-5,56× se il banco pesa il 20%, 16-25× se pesa il 50% (STIMATO). lr10 vero è stimato a 4,9-8,6×, alle condizioni scritte nell'obiettivo 1: con il banco al 20% ci si arriva solo se il motore supera circa 5,6×, con il banco al 50% no. Su FPGA non è provato. Con il motore al 3× il 4× non si raggiunge. (Fino al
   22/12 qui c'era un margine da 0,56 a 1,63, stimato dal Rocket a 64 core: lr10 vero scambia molto meno.) I conti di
   questa voce restano con il motore al 3×, il caso prudente: con un motore più veloce il caso in cui si vince in costo si
   allarga, di quanto non è calcolato. Il prezzo lo decide Mirco dopo la fase 4. Contro VCS non si sa.
 - **Raggiunto quando:** su FPGA vera, tempo e costo sono migliori di tutti i confronti qui sopra sul test di riferimento: 8 ore
-  in Verilator, lr10 o un chip della stessa taglia, 3 corse per compilazione, lancio alle 9 (contro Verilator vuol dire circa
-  2,45× banco compreso). Accanto si scrive sempre la media sulle ore di lancio. Senza una licenza si
-  può dire solo "battuto Verilator", mai "battuto VCS": quanto va VCS con UVM non è pubblico.
+  in Verilator, lr10 o un chip della stessa taglia, una corsa per compilazione, lancio alle 9. **Soglie decise da Mirco il
+  24/12/2026, al posto del 2,45× (che era il pareggio):** almeno 4× il miglior Verilator, banco compreso, misurato da noi, per andare
+  da un cliente; almeno 5× VCS sulla corsa, banco compreso, per vendere sul chip grande, misurato dal cliente se la sua
+  licenza lo permette (`obiettivo-uvm/COSTO-CLIENTE.md`, `obiettivo-uvm/VELOCITA-SIMULATORI-A-PAGAMENTO.md`). Accanto si scrive sempre la media sulle ore di lancio. Senza una licenza si
+  può dire solo "battuto Verilator", mai "battuto VCS": quanto va VCS con UVM è pubblico solo su un chip (OpenTitan), e noi lì non siamo misurati.
 - **Se i pacchetti non rendono:** si vende prima a chi fa girare software lungo sul chip, dove il banco pesa poco e il
   3× resta, e UVM viene dopo.
 
@@ -257,6 +256,9 @@ ha quattro punti da correggere:
 | --- | --- | --- |
 | Correggere il documento della fase 0 con i quattro punti sopra, guida per l'account; gstack e revisore | 0,5 g | testo breve, fonti già lette oggi |
 | Mirco crea l'account (paid plan) e le chiavi; invio delle due domande di quota (F 192 vCPU, Standard 64 vCPU) | 0,5 g | moduli standard; il tempo dipende da Mirco |
+
+**Risposta di AWS (19/12/2026), chiusa: 32 vCPU F, cioè una FPGA; le 192 solo dopo aver usato le 32 (Mirco). Non si chiede più a
+Mirco. Vale la strada di `tabella-di-marcia/QUOTA-AWS.md`; la catena qui sotto resta come elenco di alternative.**
 
 **Catena se la quota F2 arriva più bassa o tardi (dalla meno cara alla più cara):**
 - B: domanda in parallelo in us-west-2, con il sì di Mirco (Oregon ha le F2, RIPORTATO, [AWS 11/2025](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-ec2-f2-instances-four-additional-aws-regions/)),
@@ -759,8 +761,7 @@ quella parte del banco in due.
   bilanciato**, senza il modello del motore sulla stessa CPU (il "modo 3" di `lab/rtl-fpga/g0-u0/agenti/`; Verilator nel
   modo 1). Il caso senza pacchetti si rifà insieme: quello già misurato viene da altre CPU, che spostano il costo del
   43-58% (MISURATO, stesso file), abbastanza da coprire gran parte dell'effetto da vedere (circa 2-3 volte con il banco
-  al 20%). Il risultato si confronta con le soglie di
-  `obiettivo-uvm/OBIETTIVO.md` §4, rifatte sulla quota misurata.
+  al 20%). Il risultato si confronta con la soglia del 4× (`obiettivo-uvm/OBIETTIVO.md`, nota in cima), rifatta sulla quota misurata.
 - **Chip e banco di riferimento:** da scegliere come primo passo di quel lavoro; i banchi pubblici di U5 sono su blocchi,
   non su chip interi. Se non c'è un banco UVM pubblico su un chip grande che si possa usare, si scrive il nostro su un
   chip grande che abbiamo già e si dichiara che è nostro. Per la misura a 0 € va bene il Rocket a 64 core; il test di
@@ -887,8 +888,8 @@ numero vero esiste già. Con il calendario della sezione 4 il numero vero arriva
    sonda, anche il contratto FNX-IR con versione nuova, `controlla_porte` e il generatore del guscio; da stimare); a parte, sì a P3 (licenza o account di VCS,
    Xcelium o Questa, con il costo davanti) e alle ore di f2 per far girare P3 sull'host (da stimare con P3).
 11. **Pacchetti UVM (obiettivo 2):** sì alle ore di f2 per la loro prova su FPGA, dopo la fase 4, con il costo davanti (da
-   stimare nel loro piano). Il resto è a 0 €. Per dire "battuto VCS" serve anche il sì a P3 (voce 10), con la
-   misura sul test di riferimento.
+   stimare nel loro piano). Il resto è a 0 €. Per dire "battuto VCS" serve la misura del cliente (§2), oppure
+   il sì a P3 (voce 10) con il permesso scritto del venditore, con la misura sul test di riferimento.
 12. **Core v4 e corsia (fase 3, 23/12):** lanciare la sintesi di prova della v4 quando i comandi sono pronti e la sintesi in corso sul core
    di oggi ha dato il risultato (già approvata, 9-20 €); dopo il calendario di lr10 con la corsia (C5b), sì o no a costruirne il circuito (8 g, 0 €, STIMATO) e a metterlo nella sintesi
    alla taglia di lr10 (9-20 €), **prima** di quella sintesi. Le sintesi le lancia sempre Mirco: anche quella di correzione della v4,

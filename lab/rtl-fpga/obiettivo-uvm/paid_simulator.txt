@@ -1,0 +1,3 @@
+ours 74.2 kHz, 1.46-1.68 times Verilator
+GEM on Gemmini: paid 93-265 kHz, ours 0.28-0.80 times
+Snyder on SweRV: paid 10-21 kHz, ours 3.47-7.30 times

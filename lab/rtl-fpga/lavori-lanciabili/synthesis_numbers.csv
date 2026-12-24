@@ -1,0 +1,32 @@
+name,value,what
+clock_S,238.4,MHz: worst path that only core v4 has
+clock_today,229.9,MHz: worst path of the parts already in today's core
+clock_exchange,232.9,MHz: worst path of collection and delivery
+clock_host,230.5,MHz: worst path of the host port and the rest
+slack_post_opt,-0.345,ns at 250 MHz
+slack_post_phy_opt,-0.398,ns at 250 MHz
+slack_post_place,-0.623,ns at 250 MHz
+slack_post_route,-0.349,ns at 250 MHz
+cores,64,cores in this trial
+cl_lut,126995,LUTs of our part (util_cl)
+cl_lut_avail,1034432,LUTs our part may use
+cl_lutram,29170,LUTs used as memory
+cl_lutram_avail,474024,LUTs our part may use as memory
+cl_ff,55839,registers of our part
+cl_ff_avail,2068864,registers our part may use
+cl_bram,833,block RAM tiles (36 Kb) of our part
+cl_bram_avail,1644,block RAM tiles our part may use
+cl_uram,71,URAMs of our part
+cl_uram_avail,800,URAMs our part may use
+cl_dsp,64,DSPs of our part
+m_ramb36,705,RAMB36 of the machine
+m_ramb18,256,RAMB18 of the machine (half a tile each)
+core_lut,1560,LUTs of core 0
+core_ramb36,11,RAMB36 of core 0
+core_ramb18,3,RAMB18 of core 0
+core_uram,1,URAMs of core 0
+rf_ramb36,4,RAMB36 of the register file inside core 0
+delivery_ramb18,32,RAMB18 of the delivery
+delivery_uram,4,URAMs of the delivery
+collection_ramb18,32,RAMB18 of the collection
+collection_uram,3,URAMs of the collection

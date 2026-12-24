@@ -1,0 +1,31 @@
+# Sizes of the large public designs of lab/rtl-fpga/chip-campaign/large.py that take hours or much memory (docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md, step C0).
+# Free standard runners, one design each; no artifacts: the result is the printed row. Starts only when chip-campaign/github/large.txt changes.
+name: chip-large
+on:
+  push:
+    branches: [claude/agenti]
+    paths: [lab/rtl-fpga/chip-campaign/github/large.txt]
+permissions:
+  contents: read
+concurrency:
+  group: chip-large
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        name: [ara, veer-eh2, caliptra, h265-encoder, nyuzi]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lab/rtl-fpga/chip-campaign
+          persist-credentials: false      # the job reads designs written by others
+      - run: |
+          export CHIPS=$RUNNER_TEMP/chips CHIP_WORK=$RUNNER_TEMP/work YOSYS_GB=14 LIMIT=18000
+          export YOSYS=$CHIPS/tools/oss-cad-suite/bin/yosys SV2V=$CHIPS/tools/sv2v-Linux/sv2v
+          cd lab/rtl-fpga/chip-campaign && bash fetch.sh tools && python3 large.py fetch ${{ matrix.name }} && python3 large.py ${{ matrix.name }}
+          tail -n 25 $CHIP_WORK/large/${{ matrix.name }}/logic.log | cut -c1-300

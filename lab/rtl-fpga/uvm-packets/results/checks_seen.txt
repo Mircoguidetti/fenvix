@@ -1,0 +1,53 @@
+core 0: B: opcode %0d is not Probe | fired in 12 runs, the packets say the same in 11
+core 1: B: Probe with param %0d | fired in 3 runs, the packets say the same in 3
+core 2: B: address %08h, size %0d | fired in 17 runs, the packets say the same in 16
+core 3: B: second Probe of %08h while the first is open | fired in 24 runs, the packets say the same in 6
+core 4: A: address %08h, size %0d | fired in 12 runs, the packets say the same in 10
+core 5: A: source %0d used again while open | fired in 23 runs, the packets say the same in 21
+core 6: A: Acquire with param %0d | fired in 5 runs, the packets say the same in 5
+core 7: A: Acquire of size %0d | fired in 11 runs, the packets say the same in 10
+core 8: A: control changed inside a burst | fired in 5 runs, the packets say the same in 4
+core 9: A: corrupt | fired in 4 runs, the packets say the same in 4
+core 10: C: opcode %0d | fired in 1 runs, the packets say the same in 1
+core 11: C: param %0d | fired in 1 runs, the packets say the same in 1
+core 12: C: address %08h, size %0d | fired in 6 runs, the packets say the same in 5
+core 13: C: ProbeAck of %08h without a Probe | fired in 35 runs, the packets say the same in 33
+core 14: C: source %0d used again while open | fired in 36 runs, the packets say the same in 26
+core 15: C: control changed inside a burst | fired in 64 runs, the packets say the same in 46
+core 16: C: corrupt | fired in 13 runs, the packets say the same in 13
+core 17: C: core keeps more than the Probe of %08h allows | fired in 18 runs, the packets say the same in 4
+core 18: D: ReleaseAck without a Release | fired in 5 runs, the packets say the same in 5
+core 19: D: ReleaseAck of another size | fired in 5 runs, the packets say the same in 5
+core 20: D: opcode %0d, source %0d, without a request | fired in 52 runs, the packets say the same in 48
+core 21: D: answer of another size | fired in 13 runs, the packets say the same in 12
+core 22: D: a write needs AccessAck | fired in 1 runs, the packets say the same in 1
+core 23: D: a read needs AccessAckData | fired in 9 runs, the packets say the same in 9
+core 24: D: a hint needs HintAck | fired in 1 runs, the packets say the same in 1
+core 25: D: an Acquire needs Grant or GrantData | fired in 3 runs, the packets say the same in 3
+core 26: D: Grant with param %0d | fired in 2 runs, the packets say the same in 2
+core 27: D: write permission asked for %08h, not given | fired in 1 runs, the packets say the same in 1
+core 28: D: Grant of %08h without data | fired in 4 runs, the packets say the same in 4
+core 29: D: sink %0d used again while open | fired in 75 runs, the packets say the same in 73
+core 30: D: denied | fired in 2 runs, the packets say the same in 2
+core 31: D: control changed inside a burst | fired in 57 runs, the packets say the same in 55
+core 32: D: corrupt | fired in 4 runs, the packets say the same in 4
+core 33: E: GrantAck for sink %0d without a Grant | fired in 75 runs, the packets say the same in 70
+bus 0: opcode %0d on channel A | fired in 4 runs, the packets say the same in 3
+bus 1: size %0d | fired in 4 runs, the packets say the same in 1
+bus 2: address %08h not aligned to size %0d | fired in 25 runs, the packets say the same in 22
+bus 3: source %0d used again while open | fired in 90 runs, the packets say the same in 88
+bus 4: control changed inside a burst on channel A | fired in 83 runs, the packets say the same in 82
+bus 5: corrupt on channel A | fired in 14 runs, the packets say the same in 14
+bus 6: mask %02h on opcode %0d, size %0d, address %08h | fired in 4 runs, the packets say the same in 4
+bus 7: answer without a request | fired in 87 runs, the packets say the same in 85
+bus 8: answer of the wrong kind | fired in 42 runs, the packets say the same in 42
+test: requests still open after the end | fired in 30 runs, the packets say the same in 15
+age, core, channel A | fired in 17 runs, the packets say the same in 17
+age, core, channel B | fired in 15 runs, the packets say the same in 12
+age, core, channel C | fired in 2 runs, the packets say the same in 2
+age, core, channel D | fired in 3 runs, the packets say the same in 3
+age, bus | fired in 14 runs, the packets say the same in 14
+window, core | fired in 5 runs, the packets say the same in 4
+window, bus | fired in 2 runs, the packets say the same in 2
+44 protocol checks, 7 ages and windows; never seen the same: 0
+882 runs, 857 the same; in 365 of these no error at all

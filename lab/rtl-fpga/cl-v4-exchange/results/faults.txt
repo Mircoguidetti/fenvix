@@ -1,0 +1,193 @@
+# run_faults.py <group>, one group after the other, on the 4 CPUs of the container (rtl/ and run_faults.py of commit 940e037d)
+
+seen     0 wires, fnx4_per_cl.sv, tx_v cut: mirror 0: Difference: cycle 189493: machine stuck
+seen     1 wires, fnx4_per_cl.sv, tx_pronto always 1: held 0: Difference: cycle 309460: FPGA 0: its ring for the host never fills up, or the machine never waits: 129 cycles
+seen     2 wires, fnx4_per_cl.sv, tx_pronto cut: mirror 0: Difference: cycle 189493: machine stuck
+seen     3 wires, fnx4_per_cl.sv, tx_a cut: mirror 0: Difference: cycle 189493: machine stuck
+seen     4 wires, fnx4_per_cl.sv, tx_lotto cut: mirror 0: Difference: cycle 11275: the host got a lot that is not its own
+seen     5 wires, fnx4_per_cl.sv, tx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
+seen     6 wires, fnx4_per_cl.sv, tx_k cut: mirror 0: Difference: cycle 189493: machine stuck
+seen     7 wires, fnx4_per_cl.sv, tx_riga cut: mirror 0: Difference: cycle 189493: machine stuck
+seen     8 wires, fnx4_per_cl.sv, tx_ultima cut: crowded 0: Difference: cycle 19976: lot for the host with the wrong lines
+seen     9 wires, fnx4_per_cl.sv, tx_d cut: mirror 0: Difference: Vcycle 0, output ('u0', 0): machine 27858, model 1000
+seen    10 wires, fnx4_per_cl.sv, rx_v cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    11 wires, fnx4_per_cl.sv, rx_lotto cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    12 wires, fnx4_per_cl.sv, rx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    13 wires, fnx4_per_cl.sv, rx_k cut: mirror 0: Difference: different state, FPGA 0 core 0, address 0x0: machine 32769, model 0
+seen    14 wires, fnx4_per_cl.sv, rx_riga cut: crowded 0: Difference: Vcycle 1, output ('u109', 0): machine 49117, model 65535
+seen    15 wires, fnx4_per_cl.sv, rx_ultima cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    16 wires, fnx4_per_cl.sv, rx_d cut: mirror 0: Difference: different state, FPGA 0 core 3, address 0x3000d0: machine 0, model 64302
+seen    17 wires, fnx4_per_cl.sv, cr_v cut: mirror 0: Difference: cycle 153703: machine stuck
+seen    18 wires, fnx4_per_cl.sv, cr_pronto always 1: dense 21: Difference: cycle 225472: the transport does not empty
+seen    19 wires, fnx4_per_cl.sv, cr_pronto cut: mirror 0: Difference: cycle 11283: one credit too many at the host
+seen    20 wires, fnx4_per_cl.sv, cr_a cut: mirror 0: Difference: cycle 153703: machine stuck
+seen    21 wires, fnx4_per_cl.sv, cr_lotto cut: mirror 0: Difference: vector::_M_range_check: __n (which is 32361) >= this->size() (which is 6)
+seen    22 wires, fnx4_per_cl.sv, cred_v cut: mirror 0: Difference: cycle 153676: machine stuck
+seen    23 wires, fnx4_per_cl.sv, cred_lotto cut: mirror 0: Difference: cycle 153676: machine stuck
+seen    24 wires, fnx4_cl.sv, tx_v cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    25 wires, fnx4_cl.sv, tx_pronto always 1: held 0: Difference: cycle 309460: FPGA 0: its ring for the host never fills up, or the machine never waits: 129 cycles
+seen    26 wires, fnx4_cl.sv, tx_pronto cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    27 wires, fnx4_cl.sv, tx_a cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    28 wires, fnx4_cl.sv, tx_lotto cut: mirror 0: Difference: cycle 11275: the host got a lot that is not its own
+seen    29 wires, fnx4_cl.sv, tx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    30 wires, fnx4_cl.sv, tx_k cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    31 wires, fnx4_cl.sv, tx_riga cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    32 wires, fnx4_cl.sv, tx_ultima cut: crowded 0: Difference: cycle 19976: lot for the host with the wrong lines
+seen    33 wires, fnx4_cl.sv, tx_d cut: mirror 0: Difference: Vcycle 0, output ('u0', 0): machine 59707, model 1000
+seen    34 wires, fnx4_cl.sv, rx_v cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    35 wires, fnx4_cl.sv, rx_lotto cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    36 wires, fnx4_cl.sv, rx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    37 wires, fnx4_cl.sv, rx_k cut: mirror 0: Difference: different state, FPGA 0 core 0, address 0x0: machine 32769, model 0
+seen    38 wires, fnx4_cl.sv, rx_riga cut: crowded 0: Difference: Vcycle 1, output ('u109', 0): machine 49117, model 65535
+seen    39 wires, fnx4_cl.sv, rx_ultima cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    40 wires, fnx4_cl.sv, rx_d cut: mirror 0: Difference: different state, FPGA 0 core 3, address 0x3000d0: machine 0, model 64302
+seen    41 wires, fnx4_cl.sv, cr_v cut: mirror 0: Difference: cycle 153703: machine stuck
+seen    42 wires, fnx4_cl.sv, cr_pronto always 1: dense 21: Difference: cycle 225472: the transport does not empty
+seen    43 wires, fnx4_cl.sv, cr_pronto cut: mirror 0: Difference: cycle 11283: one credit too many at the host
+seen    44 wires, fnx4_cl.sv, cr_a cut: mirror 0: Difference: cycle 153703: machine stuck
+seen    45 wires, fnx4_cl.sv, cr_lotto cut: mirror 0: Difference: vector::_M_range_check: __n (which is 34781) >= this->size() (which is 6)
+seen    46 wires, fnx4_cl.sv, cred_v cut: mirror 0: Difference: cycle 153676: machine stuck
+seen    47 wires, fnx4_cl.sv, cred_lotto cut: mirror 0: Difference: cycle 153676: machine stuck
+seen    48 wires, fnx_cl_f2.sv, tx_v cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    49 wires, fnx_cl_f2.sv, tx_pronto always 1: held 0: Difference: cycle 309460: FPGA 0: its ring for the host never fills up, or the machine never waits: 129 cycles
+seen    50 wires, fnx_cl_f2.sv, tx_pronto cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    51 wires, fnx_cl_f2.sv, tx_a cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    52 wires, fnx_cl_f2.sv, tx_lotto cut: mirror 0: Difference: cycle 11275: the host got a lot that is not its own
+seen    53 wires, fnx_cl_f2.sv, tx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    54 wires, fnx_cl_f2.sv, tx_k cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    55 wires, fnx_cl_f2.sv, tx_riga cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    56 wires, fnx_cl_f2.sv, tx_ultima cut: crowded 0: Difference: cycle 19976: lot for the host with the wrong lines
+seen    57 wires, fnx_cl_f2.sv, tx_d cut: mirror 0: Difference: Vcycle 0, output ('u0', 0): machine 41773, model 1000
+seen    58 wires, fnx_cl_f2.sv, rx_v cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    59 wires, fnx_cl_f2.sv, rx_lotto cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    60 wires, fnx_cl_f2.sv, rx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    61 wires, fnx_cl_f2.sv, rx_k cut: mirror 0: Difference: different state, FPGA 0 core 0, address 0x0: machine 32769, model 0
+seen    62 wires, fnx_cl_f2.sv, rx_riga cut: crowded 0: Difference: Vcycle 1, output ('u109', 0): machine 49117, model 65535
+seen    63 wires, fnx_cl_f2.sv, rx_ultima cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    64 wires, fnx_cl_f2.sv, rx_d cut: mirror 0: Difference: different state, FPGA 0 core 3, address 0x3000d0: machine 0, model 64302
+seen    65 wires, fnx_cl_f2.sv, cr_v cut: mirror 0: Difference: cycle 153703: machine stuck
+seen    66 wires, fnx_cl_f2.sv, cr_pronto always 1: dense 21: Difference: cycle 225472: the transport does not empty
+seen    67 wires, fnx_cl_f2.sv, cr_pronto cut: mirror 0: Difference: cycle 11283: one credit too many at the host
+seen    68 wires, fnx_cl_f2.sv, cr_a cut: mirror 0: Difference: cycle 153703: machine stuck
+seen    69 wires, fnx_cl_f2.sv, cr_lotto cut: mirror 0: Difference: vector::_M_range_check: __n (which is 28417) >= this->size() (which is 6)
+seen    70 wires, fnx_cl_f2.sv, cred_v cut: mirror 0: Difference: cycle 153676: machine stuck
+seen    71 wires, fnx_cl_f2.sv, cred_lotto cut: mirror 0: Difference: cycle 153676: machine stuck
+seen    72 sizes, fnx4_per_cl.sv, DP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 4}
+seen    73 sizes, fnx4_per_cl.sv, DT not passed: sizes 0: NonAdatto: il core costruito ha DT = 2, il programma è fatto per 3
+seen    74 sizes, fnx4_per_cl.sv, CP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 256, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    75 sizes, fnx4_per_cl.sv, XF not passed: sizes 0: NonAdatto: il core costruito ha XF = 512, il programma è fatto per 1024
+seen    76 sizes, fnx4_per_cl.sv, CN not passed: sizes 0: NonAdatto: il core costruito ha CN = 8, il programma è fatto per 1
+seen    77 sizes, fnx4_per_cl.sv, NLOT not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 64, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    78 sizes, fnx4_per_cl.sv, NAG not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 256, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    79 sizes, fnx4_per_cl.sv, NRAC not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 4096, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    80 sizes, fnx4_per_cl.sv, NCON not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 4096, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    81 sizes, fnx4_per_cl.sv, NRIGHE not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 1024, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    82 sizes, fnx4_per_cl.sv, P not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 4096, 'DT': 3, 'DP': 6}
+seen    83 sizes, fnx4_cl.sv, DP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 4}
+seen    84 sizes, fnx4_cl.sv, DT not passed: sizes 0: NonAdatto: il core costruito ha DT = 2, il programma è fatto per 3
+seen    85 sizes, fnx4_cl.sv, CP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 256, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    86 sizes, fnx4_cl.sv, XF not passed: sizes 0: NonAdatto: il core costruito ha XF = 512, il programma è fatto per 1024
+seen    87 sizes, fnx4_cl.sv, CN not passed: sizes 0: NonAdatto: il core costruito ha CN = 8, il programma è fatto per 1
+seen    88 sizes, fnx4_cl.sv, NLOT not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 64, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    89 sizes, fnx4_cl.sv, NAG not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 256, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    90 sizes, fnx4_cl.sv, NRAC not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 4096, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    91 sizes, fnx4_cl.sv, NCON not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 4096, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    92 sizes, fnx4_cl.sv, NRIGHE not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 1024, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    93 sizes, fnx4_cl.sv, P not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 4096, 'DT': 3, 'DP': 6}
+seen    94 sizes, fnx_cl_f2.sv, DP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 4}
+seen    95 sizes, fnx_cl_f2.sv, DT not passed: sizes 0: NonAdatto: il core costruito ha DT = 2, il programma è fatto per 3
+seen    96 sizes, fnx_cl_f2.sv, CP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 256, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen    97 sizes, fnx_cl_f2.sv, XF not passed: sizes 0: NonAdatto: il core costruito ha XF = 512, il programma è fatto per 1024
+seen    98 sizes, fnx_cl_f2.sv, CN not passed: sizes 0: NonAdatto: il core costruito ha CN = 8, il programma è fatto per 1
+seen    99 sizes, fnx_cl_f2.sv, NLOT not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 64, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   100 sizes, fnx_cl_f2.sv, NAG not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 256, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   101 sizes, fnx_cl_f2.sv, NRAC not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 4096, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   102 sizes, fnx_cl_f2.sv, NCON not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 4096, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   103 sizes, fnx_cl_f2.sv, NRIGHE not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 1024, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   104 sizes, fnx_cl_f2.sv, P not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 4096, 'DT': 3, 'DP': 6}
+seen   105 sizes, fnx_cl_f2.sv, NAG in the place of CP: sizes 1: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 512, 'CN': 1, 'NLOT': 32, 'NAG': 512, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 1024, 'NCON': 2048, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   106 sizes, fnx_cl_f2.sv, P in the place of NRAC: sizes 1: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 512, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 2048, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   107 sizes, fnx_cl_f2.sv, NCON in the place of XF: sizes 1: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 512, 'XF': 2048, 'NRIGHE': 512, 'NRAC': 1024, 'NCON': 2048, 'P': 2048, 'DT': 3, 'DP': 6}
+seen   108 large, fnx_cl_f2.sv, another default: large 0: NonAdatto: il core costruito ha CN = 4, il programma è fatto per 8
+seen   109 large, fnx_cl_f2.sv, another default: large 0: NonAdatto: il core costruito ha DT = 3, il programma è fatto per 2
+seen   110 large, fnx_cl_f2.sv, another default: large 0: AssertionError: sizes of the top as it is: {'L': 14, 'NX': 8, 'NY': 8, 'W': 16384, 'CP': 256, 'CN': 8, 'NLOT': 64, 'NAG': 256, 'XF': 512, 'NRIGHE': 1024, 'NRAC': 4096, 'NCON': 4096, 'P': 2048, 'DT': 2, 'DP': 3}, tod
+seen   111 large, fnx_cl_f2.sv, another default: large 0: AssertionError: a core of the top as it is has no memory
+seen   112 machine, fnx4_per_cl.sv, a request on the way when the reset comes is not dropped: the host port of the machine: ERRORE al ciclo 75932: registro del core dopo il reset letto dfd0, atteso 1da0
+seen   113 machine, fnx4_per_cl.sv, a request in the reset is not dropped: it changes nothing: the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)
+seen   114 machine, fnx4_per_cl.sv, the machine is never reset: the host port of the machine: ERRORE al ciclo 71: motore non fermo dopo il reset
+seen   115 machine, fnx4_per_cl.sv, the answer one cycle early: the host port of the machine: ERRORE al ciclo 8: h_ack = 1
+seen   116 machine, fnx4_per_cl.sv, mask of the memories upside down: sizes 0: NonAdatto: il core 0 costruito non ha la memoria, e il programma la usa
+seen   117 machine, fnx4_per_cl.sv, halves of a word exchanged: the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
+seen   118 reset, fnx4_cl.sv, register 0x30 does nothing: register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
+seen   119 reset, fnx4_cl.sv, register 0x30 does nothing, seen by the full exchange: full 8: Difference: cycle 172660: OLD TRAFFIC: 2 messages after the turn-on, nothing was started
+seen   120 reset, fnx4_cl.sv, the shell's reset does not reach the machine: register 0x30 and bit 4 of 0x08: ERROR at cycle 0: the reset of the shell does not reach the machine
+seen   121 reset, fnx4_cl.sv, cores in reset after the reset of the shell: register 0x30 and bit 4 of 0x08: ERROR at cycle 5: 0x30 is 0, the reset of the machine 1
+seen   122 reset, fnx4_cl.sv, 0x30 not cleared by the reset of the shell: register 0x30 and bit 4 of 0x08: ERROR at cycle 37793: 0x30 is 0, the reset of the machine 1
+seen   123 reset, fnx4_cl.sv, the other bits of 0x30 count: register 0x30 and bit 4 of 0x08: ERROR at cycle 16: reset of the machine 1 while 0x30 goes from 0 to 0
+seen   124 reset, fnx4_cl.sv, 0x30 cannot be written 0: register 0x30 and bit 4 of 0x08: ERROR at cycle 205: 0x30 is 0, the reset of the machine 1
+seen   125 reset, fnx4_cl.sv, 0x30 reads 0: register 0x30 and bit 4 of 0x08: ERROR at cycle 177: 0x30 reads 0, it must be 1
+seen   126 reset, fnx4_cl.sv, register in another place: register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
+seen   127 reset, fnx4_cl.sv, register where the tests of today want 0: the tests of core-v4-shell/prove_ponte.py on the bridge: a caso: 104715 letture (5076649 battute), 52888 scritture, 9755547 accessi OCL, 5442 reset, tutto giusto; Traceback (most recent call last):; File "/tmp/cl-v4-faults-h
+seen   128 reset, fnx4_cl.sv, bit 4 of 0x08 not read: register 0x30 and bit 4 of 0x08: ERROR at cycle 244: a request lost in the reset of the cores, and bit 4 is off
+seen   129 reset, fnx4_cl.sv, bit 4 cannot be cleared: register 0x30 and bit 4 of 0x08: ERROR at cycle 3380: bit 4 is on for no reason
+seen   130 reset, fnx4_cl.sv, bit 4 cleared together with bit 3: register 0x30 and bit 4 of 0x08: ERROR at cycle 3163: a request lost in the reset of the cores, and bit 4 is off
+seen   131 reset, fnx4_cl.sv, lost reads of a core not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2582: a request lost in the reset of the cores, and bit 4 is off
+seen   132 reset, fnx4_cl.sv, lost writes of the machine registers not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 3648: a request lost in the reset of the cores, and bit 4 is off
+seen   133 reset, fnx4_cl.sv, reads of the status count as lost: register 0x30 and bit 4 of 0x08: ERROR at cycle 4492: bit 4 is on for no reason
+seen   134 reset, fnx4_cl.sv, requests during the reset not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2582: a request lost in the reset of the cores, and bit 4 is off
+seen   135 reset, fnx4_cl.sv, the request of the same cycle not counted: it changes nothing: a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts
+seen   136 reset, fnx4_cl.sv, requests on their way not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 155487: a request lost in the reset of the cores, and bit 4 is off
+seen   137 reset, fnx4_cl.sv, the last registers of the way not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2603697: a request lost in the reset of the cores, and bit 4 is off
+seen   138 reset, fnx4_cl.sv, an open PCIS write not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 484323: a request lost in the reset of the cores, and bit 4 is off
+seen   139 reset, fnx4_cl.sv, writing 0 counts as a reset: register 0x30 and bit 4 of 0x08: ERROR at cycle 71: bit 4 is on for no reason
+seen   140 reset, fnx4_cl.sv, 0x30 clears the count of the words: register 0x30 and bit 4 of 0x08: ERROR at cycle 261606: 0xc reads 0, it must be 0x18
+seen   141 reset, fnx4_cl.sv, 0x30 clears the registers of the indirect access: register 0x30 and bit 4 of 0x08: ERROR at cycle 1603: 0x10 reads 0, it must be 0x8000000a
+seen   142 reset, fnx4_cl.sv, 0x30 clears the other errors: register 0x30 and bit 4 of 0x08: ERROR at cycle 7173: 0x08 reads 0x10, the errors 0x1 are gone and nobody cleared them
+seen   143 top, fnx_cl_f2.sv, the exchange is never reset: mirror 0: Difference: cycle 7: bus | cycle 7: FPGA 0: write data without an address
+seen   144 top, fnx_cl_f2.sv, the exchange thinks that the machine takes nothing: mirror 0: Difference: cycle 11050: one credit too many at the host
+seen   145 top, fnx_cl_f2.sv, a wire too narrow: lint: rtl/ and sources.txt: as they should be; %Warning-WIDTHEXPAND: 145/rtl/fnx_cl_f2.sv:88:18: Input port connection 'tx_a' expects 8 bits on the pin connection, but pin connection's VARREF 'tx_a
+seen   146 ocl, fnx_cl_f2.sv, ocl_awaddr cut between exchange and bridge: mirror 0: NonAdatto: il core costruito ha L = 0, il programma è fatto per 4
+seen   147 ocl, fnx_cl_f2.sv, ocl_awvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
+seen   148 ocl, fnx_cl_f2.sv, ocl_wdata cut between exchange and bridge: mirror 0: NonAdatto: il core costruito ha L = 195, il programma è fatto per 4
+seen   149 ocl, fnx_cl_f2.sv, ocl_wvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
+seen   150 ocl, fnx_cl_f2.sv, ocl_araddr cut between exchange and bridge: mirror 0: Difference: cycle 29: fnxh_apri: 6
+seen   151 ocl, fnx_cl_f2.sv, ocl_arvalid cut between exchange and bridge: mirror 0: Difference: cycle 200017: fnxh_apri: 1
+seen   152 ocl, fnx_cl_f2.sv, ocl_awready cut between exchange and bridge: commands 2: NonAdatto: il core costruito ha L = 0, il programma è fatto per 4
+seen   153 ocl, fnx_cl_f2.sv, ocl_wready cut between exchange and bridge: commands 0: NonAdatto: il core costruito ha CN = 4, il programma è fatto per 8
+seen   154 ocl, fnx_cl_f2.sv, ocl_bvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
+seen   155 ocl, fnx_cl_f2.sv, ocl_arready cut between exchange and bridge: mirror 0: Difference: cycle 27: fnxh_apri: 6
+seen   156 ocl, fnx_cl_f2.sv, ocl_rdata cut between exchange and bridge: mirror 0: Difference: cycle 29: fnxh_apri: 6
+seen   157 ocl, fnx_cl_f2.sv, ocl_rvalid cut between exchange and bridge: mirror 0: Difference: cycle 200017: fnxh_apri: 1
+seen   158 ocl, fnx_cl_f2.sv, ocl_bresp cut between exchange and bridge: commands 0: Difference: cycle 8584: read: error 1, OCL: bresp diverso da OKAY
+seen   159 ocl, fnx_cl_f2.sv, ocl_rresp cut between exchange and bridge: mirror 0: Difference: cycle 20: fnxh_apri: 1
+seen   160 ocl, fnx_cl_f2.sv, ocl_bready always 1 between exchange and bridge: it changes nothing: the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)
+seen   161 ocl, fnx_cl_f2.sv, ocl_rready always 1 between exchange and bridge: it changes nothing: the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)
+seen   162 core, fnx4_core.sv, a write fills the whole row: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 25 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
+seen   163 core, fnx4_core.sv, a write beyond the memory is not dropped: the core alone, pair: different: mem_q; 5 programs, 1 wrong (1 because the circuit differs), 2073 cycles, 1184 writes, 48 pairs of quarters, 64 s; quarters (1, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero
+seen   164 core, fnx4_core.sv, the row of a write moved by one bit: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 27 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
+seen   165 core, fnx4_core.sv, the row of a read moved by one bit: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 21 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 36, FPGA 0 (Vcycle 0 cic
+seen   166 core, fnx4_core.sv, read where it writes: the core alone, model: 53 programs, 1 wrong (1 because the circuit differs), 587446 cycles, 63136 writes, 240 pairs of quarters, 82 s; limiti (1,): DifferenzaRTL: ciclo vero 10, FPGA 0 (Vcycle 0 ciclo 4): effetti diversi dal
+seen   167 core, fnx4_core.sv, quarters upside down in the writes: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 21 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
+seen   168 core, fnx4_core.sv, the quarter of the write in place of the one of the read: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 21 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 88, FPGA 0 (Vcycle 1 cic
+seen   169 core, fnx4_core.sv, the quarter not kept until the row arrives: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 22 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 88, FPGA 0 (Vcycle 1 cic
+seen   170 core, fnx4_core.sv, the first word beyond the memory is not 0: the core alone, pair: different: mem_q; different: mem_q; different: mem_q; different: mem_q; 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 21 s; quarters (0, {'NX': 2, 'NY': 2
+seen   171 core, fnx4_core.sv, beyond the memory it does not read 0: the core alone, pair: different: mem_q; different: mem_q; different: mem_q; different: mem_q; 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 26 s; quarters (0, {'NX': 2, 'NY': 2
+seen   172 core, fnx4_core.sv, the last row missing when W is not a multiple of 4: the core alone, model: 53 programs, 1 wrong (1 because the circuit differs), 587446 cycles, 63136 writes, 240 pairs of quarters, 92 s; limiti (1,): DifferenzaRTL: stato diverso, FPGA 0 core 0 memoria 0 onf['DP'], **par) ~~~~
+seen   173 core, fnx4_core.sv, something else than 0 beyond the memory: the core alone, pair: different: mem_q; different: mem_q; different: mem_q; different: mem_q; 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 16 s; quarters (0, {'NX': 2, 'NY': 2
+
+core: ok     nothing changed, tests model pair: every test passes
+core: 12 faults as they should be of 12, part 0/1, 1091 s
+large: ok     nothing changed, tests large:0: every test passes
+large: 4 faults as they should be of 4, part 0/1, 316 s
+machine: ok     nothing changed, tests port mirror:0 sizes:0: every test passes
+machine: 6 faults as they should be of 6, part 0/1, 66 s
+ocl: ok     nothing changed, tests mirror:0 commands: every test passes
+ocl: 16 faults as they should be of 16, part 0/1, 271 s
+reset: ok     nothing changed, tests reset full:8 bridge: every test passes
+reset: 25 faults as they should be of 25, part 0/1, 164 s
+sizes: ok     nothing changed, tests sizes:0 sizes: every test passes
+sizes: 36 faults as they should be of 36, part 0/1, 447 s
+top: ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 crashes lint: every test passes
+top: 3 faults as they should be of 3, part 0/1, 147 s
+wires: ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 dense:21 starts:2: every test passes
+wires: 72 faults as they should be of 72, part 0/1, 898 s

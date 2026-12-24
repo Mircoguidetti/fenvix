@@ -35,10 +35,10 @@ memoria host ► AR/R ► sguardi (ID 24-31) ► coda e letto di ogni partecipan
 ```
 | File | Cosa |
 | --- | --- |
-| `rtl/fnxs_scambio.sv` | il modulo: registri, contatori, ritorno verso sé stesso, unione delle due uscite |
-| `rtl/fnxs_manda.sv` | righe e crediti della macchina → messaggi e campanelli (AW, W, B) |
-| `rtl/fnxs_ricevi.sv` | sguardi, letture, riordino, controllo, consegna (AR, R) |
-| `rtl/fnxs_crc.svh` | tabella del CRC per una riga da 512 bit, scritta da `rtl/genera_crc.py` e controllata da una prova |
+| `rtl/fnxs_exchange.sv` | il modulo: registri, contatori, ritorno verso sé stesso, unione delle due uscite |
+| `rtl/fnxs_send.sv` | righe e crediti della macchina → messaggi e campanelli (AW, W, B) |
+| `rtl/fnxs_receive.sv` | sguardi, letture, riordino, controllo, consegna (AR, R) |
+| `rtl/fnxs_crc.svh` | tabella del CRC per una riga da 512 bit, scritta da `rtl/make_crc.py` e controllata da una prova |
 | `host/fnxs_host.h` | la parte host, in C: disposizione degli anelli, manda, ricevi, crediti. La usa il banco, e la userà il programma host |
 
 **Chi manda.** Le righe entrano nel buffer mentre si calcola il CRC. Con `tx_ultima` il lotto va in fila; se una riga era fuori ordine si butta tutto il lotto. Il messaggio parte se nell'anello c'è posto per tutto; la testata prende i crediti che aspettano per quel
@@ -67,14 +67,14 @@ permette 512 / 420 = 1,22 righe per ciclo, sopra le 0,79 di 12,60 GB/s: il buffe
 *Se servisse meno:* leggere le righe insieme ai campanelli, senza aspettarli, toglie una lettura (288 cicli) e costa banda. Non si fa adesso: sul Rocket a 64 core il periodo non migliora sotto X = 1.700 (`quota-scambio/RISULTATI.md` §3).
 
 ## 5. Prove
-**Memoria host finta (`banco/`), nuova:** riprende dalla 3a le latenze a scelta e la fotografia dei dati, e aggiunge quello che serve qui: più FPGA e host sulla stessa memoria; risposte in ordine sparso e mescolate fra ID; `ready` a caso su ogni canale; banda di
+**Memoria host finta (`bench/`), nuova:** riprende dalla 3a le latenze a scelta e la fotografia dei dati, e aggiunge quello che serve qui: più FPGA e host sulla stessa memoria; risposte in ordine sparso e mescolate fra ID; `ready` a caso su ogni canale; banda di
 lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori ordine, a metà lotto** (il campanello prima delle righe) **e a pezzi da 8 byte dentro una riga**; errori `SLVERR`. Fa da arbitro delle regole del §5 del contratto: un ID già in volo, più di 32 letture, un confine di 4 KB,
 `WSTRB` sbagliato, un `AWADDR` che non è il primo byte scritto, un segnale che cambia mentre `valid` aspetta, `RREADY` o `BREADY` basso, `WVALID` che manca per più di 16 cicli dopo l'indirizzo (la shell ne dà 2.000), una scrittura fuori dalla memoria data o su un posto non ancora letto sono errori della prova.
 
 | Prova | Cosa guarda |
 | --- | --- |
 | a caso | 1-8 FPGA più l'host, lotti a caso (1-255 righe), crediti, ritardi, sessioni, A 9-15: ogni riga e ogni credito arriva una volta sola, giusto, in ordine per coppia |
-| me stesso | tutti e 9 i bit `attivo` a 1, l'host suona una volta e tace: il suo campanello resta, il lotto di fermata verso sé stessa arriva |
+| me stesso | tutti e 9 i bit `active` a 1, l'host suona una volta e tace: il suo campanello resta, il lotto di fermata verso sé stessa arriva |
 | risposte lontane | riletture con letture fra 20 e 2.000 cicli, righe che si vedono fino a 3.000 cicli dopo, lotti da 1-20 righe, almeno 100 corse; e un caso diretto: un messaggio che fallisce, dietro una lettura da 2.000 cicli, righe nuove in 20 cicli, consegna fermata da `rx_pronto` finché arriva la risposta vecchia, almeno 512 righe da leggere dopo il fallimento (il buffer deve fare il giro): nessuna risposta vecchia copre righe nuove (con un guasto apposta che toglie l'attesa) |
 | fuori ordine | campanello visto prima delle righe: riletture > 0 e dati giusti; due campanelli dello stesso posto invertiti e poi silenzio: arriva tutto lo stesso |
 | `rx_pronto` a caso | la macchina che riceve si ferma per tempi corti a caso: niente perso, `RREADY` sempre alto |
