@@ -92,8 +92,10 @@ FAULTS += [('core', K, 'model pair', a, b, c) for a, b, c in (
     ("mem_oltre <= m_ra >= 16'(W)", "mem_oltre <= 1'b0", 'beyond the memory it does not read 0'),
     ('RIGHE = (W + 3) / 4', 'RIGHE = W / 4', 'the last row missing when W is not a multiple of 4'),
     ("mem_q = mem_oltre ? 16'd0 : mem_riga", "mem_q = mem_oltre ? 16'd1 : mem_riga", 'something else than 0 beyond the memory'))]
+# nothing changed: every test used above passes, so what they see is the fault
+FAULTS.append(('core', K, ' '.join(dict.fromkeys(t for f in FAULTS for t in f[2].split())), 'endmodule', 'endmodule', 'nothing changed'))
 # no fault at all: the circuit does the same, and here is why. They must go unseen
-SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
+SAME = {'nothing changed': 'the copy is the circuit', **{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
         'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
         'the request of the same cycle not counted': 'a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts'}
 

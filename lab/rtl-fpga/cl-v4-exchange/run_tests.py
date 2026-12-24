@@ -51,11 +51,11 @@ def alone(group, pool, shares, quick, processes):
         good, text = bridge.old_tests(('--caso', '1') if quick else ())
         say(good, 'the tests of core-v4-shell/prove_ponte.py on the bridge', text[-1200:].replace('\n', '; '))
     elif group == 'whole' and k == 0:
-        good, text = core_alone('random whole', ['quarters'])
-        say(not good and '20 programs, 20 wrong (20 because the circuit differs)' in text, 'fault, a row at random when LLD and LST meet on it', text[:300])
+        good, text = core_alone('random whole', ['--only', 'quarters'])
+        say(not good and '20 programs, 20 wrong (20 because the circuit differs)' in text and 'does not build' not in text, 'fault, a row at random when LLD and LST meet on it', text[:300])
     elif group in ('model', 'pair', 'random'):
         for only in (FEW, ('densi', 'senza memoria')) if quick else ((),):
-            good, text = core_alone(group, ['--part', f'{k}/{n}', '--processes', str(processes), *(['--first'] if quick else []), *only])
+            good, text = core_alone(group, ['--part', f'{k}/{n}', '--processes', str(processes), *(['--first'] if quick else []), *(['--only', *only] if only else [])])
             say(good, f'the core alone, {group}', text[:900])
             if not good:
                 break

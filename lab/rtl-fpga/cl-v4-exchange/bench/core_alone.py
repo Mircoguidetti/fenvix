@@ -4,7 +4,7 @@ its bench, which compares every write, every output and the whole state with the
   pair    the new core with the one of today inside, same inputs and same contents at the start: every register, every output and the word read are
           compared at every cycle, the contents of the memories one row per cycle, over and over
   random  a core whose memories give anything for the words read and written in the same cycle, as a URAM may do; the other quarters of the row are right
-and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters, in a Vcycle and across two.
+and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters.
 The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
 import argparse
 import collections
@@ -29,7 +29,7 @@ import rtl4  # noqa: E402
 
 RTL = os.environ.get('XCL_RTL', os.path.join(ROOT, 'rtl'))
 CIRCUITS = ('model', 'pair', 'random')
-PROGRAMS = 1528                                                      # those of prove4.py today
+PROGRAMS = 2022                                                      # those of prove4.py today
 
 REGISTERS = '''c_coda c_n c_testa cas_q coda finito im_primo im_q im_ultimo im_vq inj_dst inj_rd inj_v inj_val mem_q par pc plen q_cas q_ctl q_sp rd_doppi resto
 s1_base s1_core s1_f s1_imm s1_k s1_k2 s1_lo s1_op s1_par s1_rd s1_v s1_w st_chi st_rd st_t st_val testa testa_v x_r x_testa x_w'''.split()
@@ -168,11 +168,14 @@ if __name__ == '__main__':
     a.add_argument('--part', default='0/1')
     a.add_argument('--processes', type=int, default=4)
     a.add_argument('--first', action='store_true', help='stop at the first error')
-    a.add_argument('groups', nargs='*')
+    a.add_argument('--only', nargs='+', help='these groups')
     a = a.parse_args()
     t0 = time.time()
-    c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.groups, a.first)
-    unlike = sum('DifferenzaRTL: ' in x for x in wrong)              # the circuit runs, and does something else
+    c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.only, a.first)
+    absent = [x for x in wrong if re.search(r': (RuntimeError|DifferenzaRTL: banco): ', x)]    # no compiler, or the bench cannot use this circuit
+    unlike = sum('DifferenzaRTL: ' in x for x in wrong if x not in absent)                     # the circuit runs, and does something else
+    if absent:
+        print(f'does not build: {len(absent)} programs never ran')
     print(f'{c["cases"]} programs, {len(wrong)} wrong ({unlike} because the circuit differs), {c["cicli"]} cycles, {c["effetti"]} writes, {c["pairs"]} pairs of quarters, {time.time() - t0:.0f} s')
-    print(*(re.sub(r'\s+', ' ', x)[:700] for x in wrong[:3]), sep='\n')
+    print(*(re.sub(r'\s+', ' ', x)[:700] for x in (absent or wrong)[:3]), sep='\n')
     sys.exit(bool(wrong))

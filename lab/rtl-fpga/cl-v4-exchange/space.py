@@ -94,6 +94,9 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--save', action='store_true')
     a = a.parse_args()
+    changed = make_rtl.check()
+    if changed:
+        sys.exit('\n'.join(changed))
     with multiprocessing.get_context('fork').Pool(3) as pool:
         res = {x[0]: x[1:] for x in pool.imap_unordered(one, [*WHOLE, *CORES], chunksize=1)}
     lines, bad = ['# Yosys 0.72, synth_xilinx -family xcup without -uram: MEASURED with Yosys, an ESTIMATE for Vivado',
