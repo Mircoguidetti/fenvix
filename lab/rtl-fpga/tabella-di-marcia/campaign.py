@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numbers of the campaign on 300 chips. All inputs are ESTIMATES except where noted. Way 2 is campaign.awk."""
+"""Numbers of the campaign on 150 work chips and the exam. All inputs are ESTIMATES except where noted. Way 2 is campaign.awk."""
 from math import comb
 
 
@@ -13,25 +13,44 @@ def bound(bad, n):
     return 100 * lo
 
 
-for bad, n in ((0, 100), (2, 100), (0, 200), (2, 200), (0, 300)):
-    print(f"bound,{bad} of {n},{bound(bad, n):.2f}%")
-for rate in (1, 2, 3, 5, 10):           # chance that at most 2 of 100 new chips stop, by true share of chips that stop
-    q = rate / 100
-    print(f"pass,{rate}% stop,{100 * sum(comb(100, k) * q**k * (1 - q)**(100 - k) for k in range(3)):.0f}%")
-# chips that stop at first run, wave by wave (25, 75, 100, 100 chips): assumed shares
-for name, shares in (("plan", (32, 15, 8, 2)), ("trouble", (32, 30, 20, 10))):
-    stops = sum(n * s / 100 for n, s in zip((25, 75, 100, 100), shares))
-    print(f"fix,{name},{stops:.0f} chips stop,{stops / 2:.0f} days at half a day each")
-print(f"prepare,275 chips,{275 * 0.25 / 8:.1f} days,200 chips,{200 * 0.25 / 8:.1f} days")
+for bad, n in ((0, 60), (1, 60), (0, 12), (0, 100), (0, 300)):
+    print(f"bound,{bad} of {n},{bound(bad, n):.1f}%")
+second = 100 * (1 - (1 - 0.95 ** 0.5) ** (1 / 60))           # passed at the second try: the 5% is split in two
+print(f"bound,0 of 60 at the second exam,{second:.1f}%")
+print(f"bound,0 of 8 large at the second exam,{bound(0, 8):.1f}%,with the split {100 * (1 - (1 - 0.95 ** 0.5) ** (1 / 8)):.1f}%")
+alarm = 100 * sum(comb(25, k) * (1 / 3) ** k * (2 / 3) ** (25 - k) for k in range(13, 26))
+print(f"alarm,more than 12 stops of 25 if the true share is 1 in 3,{alarm:.0f}%")
+
+
+def at_most_one(n, q):
+    return 100 * ((1 - q) ** n + n * q * (1 - q) ** (n - 1))
+
+
+for rate in (1, 2, 3, 5, 10):           # chance of at most 1 stop, by true share of chips that stop
+    print(f"pass,{rate}% stop,gate of 50 {at_most_one(50, rate / 100):.0f}%,exam of 60 {at_most_one(60, rate / 100):.0f}%")
+# (chips, share that stops at first run, large among those that stop): assumed; half a day per cause, two days if large
+for name, waves in (("plan", ((25, 32, 2), (75, 12, 0), (50, 2, 0))), ("trouble", ((25, 32, 2), (75, 30, 0), (50, 20, 2)))):
+    stops = sum(n * s / 100 for n, s, _ in waves)
+    large = sum(b for _, _, b in waves)
+    print(f"fix,{name},{stops:.0f} chips stop,{large} large,{(stops - large) / 2 + large * 2:.0f} days")
+MIX = {"first25": (3, 18, 4), "work": (20, 122, 8), "exam": (0, 48, 12), "reserve": (0, 52, 8), "sample": (4, 18, 8)}
+
+
+def hours(mix):
+    return mix[0] * 0.25 + mix[1] * 0.5 + mix[2] * 3
+
+
+rest = hours(MIX["work"]) - hours(MIX["first25"])
+print(f"prepare,first 25 {hours(MIX['first25']) / 8:.1f} days,other 125 {rest / 16:.1f} days with 2 threads,exam and reserve {(hours(MIX['exam']) + hours(MIX['reserve'])) / 16:.1f} days with 2 threads")
 ONE = (1.98 + 300 * 0.08 / 730 + 0.005) / 1.0855 * 1.22     # euro/hour, as quota32.py
 EIGHT = 15.84 / 1.0855 * 1.22                                # euro/hour, f2.48xlarge
 
 
-def fpga(chips):
-    """1 chip in 20 needs 8 FPGAs for 20 minutes, the others 1 FPGA for 10 minutes."""
-    return chips * 19 / 20 * 10 / 60 * ONE + chips / 20 * 20 / 60 * EIGHT
+def fpga(*mixes):
+    """Large chips: 20 minutes on 8 FPGAs. The others: 10 minutes on 1 FPGA."""
+    return sum((MIX[m][0] + MIX[m][1]) / 6 * ONE + MIX[m][2] / 3 * EIGHT for m in mixes)
 
 
-plan = fpga(300 + 100 + 50)              # work chips, exam, sample of 50 repeated after the last fix
-more = fpga(100 + 50)                    # second exam and its sample
+plan = fpga("work", "exam", "sample")
+more = fpga("reserve", "sample")
 print(f"fpga,{plan:.0f} euro,with second exam {plan + more:.0f},cap {1.6 * (plan + more):.0f}")

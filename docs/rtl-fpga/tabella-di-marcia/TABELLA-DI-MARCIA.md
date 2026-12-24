@@ -7,12 +7,12 @@ Questo documento mette in fila i lavori di `PIANO-v4.md` e dice chi li fa. Non c
 
 ## 1. In breve
 - **Prima condizione per andare live, la più importante (confermata da Mirco il 24/12):** zero differenze non segnalate rispetto a Verilator, su chip veri e test UVM veri. Finché il prodotto può dare un risultato sbagliato senza dirlo non si vende, neanche a 5,5×.
-- **Condizione 2 (Mirco, 24/12): la prova su 300 chip diversi** (tappa 7b, `PROVA-300-CHIP.md`). Alla fine un esame su 100 chip mai visti: zero risultati sbagliati e al massimo 2 chip che si fermano, da correggere prima di vendere. Se non passa non si vende.
+- **Condizione 2 (Mirco, 24/12): la prova su chip diversi** (tappa 7b, `PROVA-300-CHIP.md`). Prima solo 25; gli altri dopo il controllo di gennaio sul 5,5×; esame e FPGA dopo il 5,5× misurato. In tutto 150 per correggere e un esame su 60 mai visti, medi e grandi: zero risultati sbagliati e al massimo 1 che si ferma, da correggere prima di vendere. Se non passa non si vende.
 - **Poi servono due prove, tutte e due:** il motore fa almeno 5,5 volte Verilator su 8 FPGA vere (tappa 6), e un banco UVM vero ci gira sopra, con lo stesso esito e più veloce che in Verilator (tappa 7). La seconda c'è perché Mirco dice che senza UVM si può buttare tutto (24/12).
 - **Il 5,5× si prova in un punto solo: la tappa 6.** Prima ci sono solo stime e controlli che evitano di spendere per niente.
 - **Sulla carta oggi il motore ci arriva:** da 7,8 a 10,5 volte a 250 MHz (STIMATO). Vale se il circuito regge il clock, se 324 core stanno in ogni FPGA, se lo scambio fra le 8 FPGA dura quanto stimato (2,7-6,4 µs), se passa la revisione il programma nuovo che manda i dati prima, e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
 - **Con un banco UVM il cliente vede meno velocità del motore da solo** (§3): con un motore da 5,5× e i pacchetti UVM, circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (STIMATO). **Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo, più UVM ad almeno 2,45×.
-- **Quando:** il numero vero verso il **10 febbraio 2027** se tutto va liscio, verso il **18 marzo** con un intoppo nei punti più a rischio. Prodotto pronto: **6 marzo se l'esame sui 100 chip passa al primo colpo, 21 aprile con intoppi e se passa al secondo** (STIMATO; quanto è probabile non lo sa nessuno). Le date di prima, 1 marzo e 6 aprile, non valgono più: c'è la prova sui chip. I 4 mesi della tua regola finiscono il 16 aprile: con intoppi si passano di 5 giorni, e l'esame non si salta per stare nella data.
+- **Quando:** il numero vero verso il **10 febbraio 2027** se tutto va liscio, verso il **18 marzo** con un intoppo nei punti più a rischio. Prodotto pronto: **6 marzo se l'esame sui 60 chip passa al primo colpo, 21 aprile con intoppi e se passa al secondo** (STIMATO; quanto è probabile non lo sa nessuno, e per il secondo esame oggi non ci sono con sicurezza abbastanza chip grandi). Le date di prima, 1 marzo e 6 aprile, non valgono più: c'è la prova sui chip. I 4 mesi della tua regola finiscono il 16 aprile: con intoppi si passano di 5 giorni, e l'esame non si salta per stare nella data.
 - **La quota AWS per 8 FPGA:** AWS ha dato 32 vCPU il 19/12, e per averne 192 prima bisogna usare le 32 (lo dice Mirco: risposta chiusa, non si chiede più). 32 vCPU sono una FPGA. Quindi le usiamo **subito, con lavoro che serve comunque**: una corsa breve verso il 27/12, poi il nostro motore piccolo su una FPGA vera verso l'8/01, e si richiedono le 192. Così il 10 febbraio regge (STIMATO); usandole solo nella tappa 5 si va al 14 febbraio, e con gli intoppi il prodotto arriva 15 giorni dopo. Strada, costi e alternative in `QUOTA-AWS.md`.
 
 ## 2. Le tappe
@@ -28,10 +28,10 @@ Ogni tappa finisce con una prova. Se la prova non passa non si va avanti a spend
 | 5 | **Una FPGA vera:** 30 sintesi a blocchi, poi PicoRV32 e Rocket sulla scheda | 27/01 | stessi risultati di Verilator a ogni ciclo | catena della fase 3 | **sì alla spesa e accesso AWS da Mirco** |
 | 6 | **Otto FPGA: IL NUMERO** | **10/02**, revisioni 12/02 | **≥ 5,5×, misurato come in §3** | si lavora sul compilatore e si rimisura, fino al 16/04. Poi decide Mirco | **quota 192, sì alla spesa e accesso AWS da Mirco** |
 | 7 | **UVM sul motore vero** | 22/02 | stesso esito del banco con Verilator e con le FPGA; banco compreso, almeno **2,45×** Verilator e costo più basso, sul test di riferimento (8 ore, chip come lr10: è l'obiettivo 2 del piano) | si alleggeriscono ancora i pacchetti. Sotto 2,45× **decide Mirco** | **sì alla spesa e accesso AWS da Mirco** |
-| 7b | **Prova su 300 chip** (`PROVA-300-CHIP.md`). Corre da subito accanto al motore, sul modello, gratis; sulle FPGA solo alla fine | esame 27/02 | esame su 100 chip mai visti: 0 sbagliati, al massimo 2 fermi | si corregge la causa, si rifà tutto, secondo esame con altri 100 chip | Claude; **sì alla prova e poi ai soldi da Mirco** |
+| 7b | **Prova su chip diversi** (`PROVA-300-CHIP.md`): 25 appena il traduttore è pulito, fino a 150 dopo la tappa 4, tutto sul modello e gratis; sulle FPGA solo dopo la tappa 6 | primi 25: 06/01; esame 27/02 | esame su 60 chip mai visti, 12 grandi: 0 sbagliati, al massimo 1 fermo | si corregge la causa, si rifà tutto, secondo esame con altri 60 chip, se i grandi bastano | Claude; **sì al primo passo e poi ai soldi da Mirco** |
 | 8 | **Prodotto e lancio:** riga di comando, CI, prova di un estraneo, sito, vendita | 06/03 | un estraneo lo usa senza aiuto | si corregge dove si è fermato, e si riprova | Claude prepara, **Mirco dice "live"** |
 
-Le tappe 1-4 si sovrappongono: per questo la 4 può chiudere prima della 3 (l'ultimo pezzo della 3 è il programma host, che serve solo alla 5). Dalla 5 in poi vanno in fila, tranne la 7b, che corre da subito.
+Le tappe 1-4 si sovrappongono: per questo la 4 può chiudere prima della 3 (l'ultimo pezzo della 3 è il programma host, che serve solo alla 5). Dalla 5 in poi vanno in fila, tranne la 7b: i primi 25 chip partono a fine dicembre, gli altri dopo la tappa 4.
 
 **UVM corre accanto al motore da oggi, non dopo.** È gratis fino alla tappa 7:
 
@@ -123,15 +123,15 @@ Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi ca
 | Fine gennaio | sì alla fase 4: otto FPGA | 876 €, tetto 1.436 € |
 | Solo se il numero è sotto 5,5× | sì a rimisurare dopo il lavoro sul compilatore | 267 €, dalla riserva |
 | Metà febbraio | sì alla prova UVM sulle FPGA. I 178 € coprono solo 5 ore di 8 FPGA: tre corse del test da 8 ore ne vogliono circa 10, più Verilator. Sono circa 110 € in più, da confermare allora | 178 € + circa 110 €, tetto 294 € più quelle ore |
-| **Adesso** | sì alla prova su 300 chip | 0 € per cominciare |
-| Entro il 7/01 | sì a riaprire le memorie riempite da file: senza, almeno 40 chip restano fermi | 0 € |
-| Metà febbraio | sì a far girare i chip sulle FPGA vere (tappa 7b) | 295 €, tetto 630 € |
+| **Adesso** | sì a preparare i primi 25 chip | 0 € |
+| Entro il 7/01 | sì a riaprire le memorie riempite da file: senza, dopo i primi 25 ci si ferma | 0 € |
+| Metà febbraio | sì a far girare i chip sulle FPGA vere (tappa 7b) | 246 €, tetto 591 € |
 | Metà febbraio | sì alla prova di un estraneo, e chi è | 178 €, tetto 294 € |
 | Quando vuoi | P3: licenza di VCS, Xcelium o Questa | da chiedere |
 | Metà febbraio | sì ai minuti di GitHub Actions per la prova in CI | da vedere |
 | Prima del lancio | prezzo, chi firma le vendite (AWS Marketplace), "live" | – |
 
-Totale stimato delle fasi: 1.752 € con IVA, più le 5 sintesi (fino a 75 €) e Verilator (19 €). Con i circa 110 € in più della prova UVM, la corsa breve sulle 32 vCPU (2,30 €, tetto 5,10 €) e la prova sui chip (295 €, tetto 630 €) fa circa 2.253 €. Il tetto con tutte le riserve è circa 4.657 € (i 110 € sono una stima, non un tetto). Restano fuori P2 su AWS (tetto 12 €), il supporto AWS (33 €) e le voci "da vedere" e "da chiedere" (`PIANO-v4.md` §7).
+Totale stimato delle fasi: 1.752 € con IVA, più le 5 sintesi (fino a 75 €) e Verilator (19 €). Con i circa 110 € in più della prova UVM, la corsa breve sulle 32 vCPU (2,30 €, tetto 5,10 €) e la prova sui chip (246 €, tetto 591 €) fa circa 2.204 €. Il tetto con tutte le riserve è circa 4.618 € (i 110 € sono una stima, non un tetto). Restano fuori P2 su AWS (tetto 12 €), il supporto AWS (33 €) e le voci "da vedere" e "da chiedere" (`PIANO-v4.md` §7).
 **Per disturbarti meno (proposta):** un sì per fase copre tutta la fase fino al suo tetto; se il tetto si avvicina mi fermo. E le 30 sintesi vanno a blocchi da 5: se il core è già a posto dopo 10, le altre non si pagano.
 Restano sempre tue: toccare un thread che sta lavorando (messaggi, interruzioni, riavvii), cancellazioni, messaggi a persone o aziende, pagine pubbliche, `main`, cambio di prodotto o di cliente.
 
@@ -179,3 +179,6 @@ gstack 1.114.1.0 (commit 225af30), letto e seguito a mano; revisore esterno = un
 | 8, quota AWS | – | – | 0 / 0 / 0 / 1 **PULITO** (`gstack/13`) | corretto: aspettare lo scambio su 8 FPGA costa 10 giorni, non 14 |
 | 9, prova su 300 chip | 0 / 3 / 3 / 3 (`gstack/14`) | – | 0 / 0 / 4 / 4 (`gstack/15`) | corretti tutti: cancello prima dell'esame, 500 chip, 10 UVM tenuti per l'esame, 100 esiti veri, tempi per i chip grandi, costi del secondo esame, memorie da file |
 | 10, prova su 300 chip | – | – | 0 / 0 / 2 / 2 **PULITO** (`gstack/16`) | corretti: UVM anche nella riserva, ondata in più dichiarata, sì alle memorie da file, condizione sul 21 aprile |
+| 11, prova sui chip, seconda versione | 0 / 1 / 8 / 1 (`gstack/17`) | – | 0 / 1 / 5 / 3 (`gstack/18`) | corretti tutti: grandi contati per nome e pochi per un secondo esame, soglie, banchi UVM ridotti a 25, scorta, giorni dei primi 25, reset, frasi per il cliente |
+| 12, prova sui chip, seconda versione | – | – | 0 / 0 / 3 / 5 **PULITO** (`gstack/19`) | corretti tutti: soglia dei medi misurata, scorta di grandi, frasi dopo il secondo esame |
+| 13, prova sui chip, rilettura finale | – | – | 0 / 0 / 0 / 0 **PULITO** (`gstack/20`) | niente da correggere |
