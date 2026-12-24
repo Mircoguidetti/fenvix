@@ -26,7 +26,7 @@ module send_ind (
   logic [2:0] me_q; logic [3:0] ring_q, wp_q; logic [15:0] ses_q, cw_q; logic [8:0] act_q; logic [37:0] high_q;
   always_ff @(posedge clk) begin me_q <= me; ring_q <= ring_a; wp_q <= wp; ses_q <= session; cw_q <= credit_wait; act_q <= active; high_q <= high; end
   always_comb begin
-    if (started) assume (me == me_q && ring_a == ring_q && wp == wp_q && session == ses_q && credit_wait == cw_q && active == act_q && high == high_q);
+    if (started) assume (me == me_q && ring_a == ring_q && wp == wp_q && session == ses_q && active == act_q && high == high_q);
     assume (rst == !started);
     assume (ring_a >= 4'd9 && ring_a <= 4'd15);
     assume (!active[me] && wp < 4'd9 && active[wp]);
@@ -48,7 +48,7 @@ module send_ind (
   wire [14:0] a_i = m_awaddr[20:6];
   wire [23:0] a_after = 24'(a_i) + 24'(m_awlen) + 24'd1;
   wire a_ours = raise && a_p == wp;
-  typedef struct packed { logic bell; logic [3:0] p; logic [7:0] len; logic [23:0] pos; logic first; logic [8:0] rest; logic [47:0] c; logic [23:0] prev; } burst_t;
+  typedef struct packed { logic bell; logic [3:0] p; logic [7:0] len; logic [23:0] pos; logic first; logic [8:0] rest; logic [47:0] c; logic [23:0] prev; logic [1:0] tag; } burst_t;
   logic [23:0] aw_pos;
   wire [23:0] aw_pos_n = a_ours && !a_bell ? aw_pos + 24'(m_awlen) + 24'd1 : aw_pos;
   // `first` and `rest` (lines of the same message still without an address) are taken from the module when the address appears
@@ -56,8 +56,9 @@ module send_ind (
   localparam int FC = 48, FW = FC + BB, FB = FW + 7;           // fields of dut.ff: content, line, beats, first, bell
   wire [FB+1:0] last_ff = dut.ff[last_f[2:0]];
   logic [23:0] hd_last;                        // wp: the head in the last bell whose address has appeared
+  logic [1:0] iss_tag;                         // of the last burst given to the queue: before (0), in (1), after (2) the message that is followed, group 4
   burst_t q_in;
-  always_comb begin q_in.bell = a_bell; q_in.p = a_p; q_in.len = m_awlen; q_in.pos = aw_pos; q_in.first = last_ff[FB]; q_in.c = last_ff[47:0]; q_in.prev = hd_last; q_in.rest = dut.es == 2'd2 && !dut.e_first ? dut.e_rest : 9'd0; end
+  always_comb begin q_in.bell = a_bell; q_in.p = a_p; q_in.len = m_awlen; q_in.pos = aw_pos; q_in.first = last_ff[FB]; q_in.c = last_ff[47:0]; q_in.prev = hd_last; q_in.tag = iss_tag; q_in.rest = dut.es == 2'd2 && !dut.e_first ? dut.e_rest : 9'd0; end
   burst_t fifo [0:15]; logic [3:0] qr; logic [4:0] q_n;
   wire wb = m_wvalid && m_wready;
   logic [6:0] n_aw, n_wl, n_out; logic [7:0] beat;
@@ -176,6 +177,8 @@ module send_ind (
   // what the outside sees
   always_comb if (started) begin
     a_aw_stable: assert (!was_aw || (m_awvalid && m_awaddr == was_awaddr && m_awlen == was_awlen));
+    if (!on) a_cr_off: assert (!cr_pronto);
+    if (started && !p_on) a_cleared: assert (!tx_pronto && !self_v);
     a_aw_limit: assert (!raise || n_out < 7'd32);
     if (m_wvalid) begin a_w_after: assert (q_n != 0 || raise); a_w_last: assert (m_wlast == (beat == cur.len)); a_w_strb: assert (m_wstrb == (cur.bell ? 64'hFF << {me, 3'd0} : '1)); end
     if (quiet) a_quiet: assert (!m_awvalid && !m_wvalid && n_out == 0 && !on);
@@ -325,4 +328,255 @@ module send_ind (
       a_h_zero: assert (D[159:144] == 0 && D[255:192] == 0 && D[143:136] <= 8'd16);
     end
   end
+  // ================================================================ group 4: the lots of the machine, as the contract reads them
+  function automatic logic [3:0] who(input logic [7:0] a); who = a == 8'd255 ? 4'd8 : a < 8'd8 ? a[3:0] : 4'd9; endfunction
+  logic mid, bad; logic [7:0] l_a, l_next; logic [15:0] l_lot, l_run; logic [31:0] l_k;
+  wire known = is_active(who(tx_a));
+  wire right = tx_riga != 8'd255 && (mid ? tx_riga == l_next && tx_a == l_a && tx_lotto == l_lot && tx_corsa == l_run && tx_k == l_k : tx_riga == 8'd0);
+  wire dropping = mid && bad;                  // a line was wrong: the rest of the lot goes too
+  logic x_v, x_good, x_self, x_elot, x_eoff, x2_elot, x2_eoff, x_ecr;
+  always_ff @(posedge clk) begin
+    x_v <= tx && on; x_good <= !dropping && right && !tx_self && known; x_self <= tx && on && !dropping && right && tx_self;
+    x_elot <= tx && on && !dropping && !right; x_eoff <= tx && on && !dropping && right && !tx_self && !known;
+    x_ecr <= on && cr && !is_active(who(cr_a)); x2_elot <= x_elot; x2_eoff <= x_eoff || x_ecr;
+    if (!on) begin mid <= 1'b0; bad <= 1'b0; end
+    else if (tx) begin
+      mid <= !tx_ultima; bad <= !tx_ultima && (dropping || !right || !(known || tx_self)); l_next <= tx_riga + 8'd1;
+      if (!mid) begin l_a <= tx_a; l_lot <= tx_lotto; l_run <= tx_corsa; l_k <= tx_k; end
+    end
+  end
+  wire fresh = dut.i_v && !dut.midway;
+  always_comb if (started) begin
+    i_iv: assert (dut.i_v == x_v);
+    i_spec: assert (mid == (dut.i_v ? !dut.i_last : dut.midway) && bad == (dut.i_v ? !dut.i_last && (dut.discard || !dut.i_right || !dut.i_known) : dut.discard)
+                    && (!dut.discard || dut.midway));
+    if (mid) i_spec2: assert (l_next == (dut.i_v ? dut.i_line + 8'd1 : dut.l_line)
+                              && {l_a, l_lot, l_run, l_k} == (fresh ? {dut.i_a, dut.i_lot, dut.i_run, dut.i_k} : {dut.l_a, dut.l_lot, dut.l_run, dut.l_k}));
+    if (dut.i_v) a_accept: assert (dut.i_good == x_good);        // taken into the buffer exactly when the contract says so
+    i_x: assert (x_elot == (dut.i_v && !dut.discard && !dut.i_right) && x_eoff == (dut.i_v && !dut.discard && dut.i_right && !dut.i_known) && x_ecr == (dut.c0_v && !dut.c0_known));
+    a_self: assert (self_v == x_self);
+    a_e_lot: assert (e_lot == (x2_elot && p_on) || !on);
+    a_e_off: assert (e_off == (x2_eoff && p_on) || !on);
+  end
+  logic [592:0] x_l;
+  always_ff @(posedge clk) x_l <= {tx_lotto, tx_corsa, tx_k, tx_riga, tx_ultima, tx_d, 8'd0};
+  always_comb if (started && self_v) a_self_d: assert ({self_lot, self_run, self_k, self_line, self_last, self_d, 8'd0} == x_l);
+
+  // ---------------------------------------------------------------- lines waiting, record by record. R: lines read from the buffer; w0: end of the last whole lot
+  localparam int WS = BB + 6;
+  logic [BB:0] R, lo;                          // since the turn-on: lines read from the buffer, lines on the bus
+  wire w_data = m_wvalid && !F[0].bell && !(F[0].first && beat == 0), s_data = dut.s_v && !dut.s_bell && !dut.s_first;
+  always_ff @(posedge clk) begin
+    R <= rst || quiet ? '0 : R + (BB+1)'(dut.buf_en); lo <= rst || quiet ? '0 : lo + (BB+1)'(w_data && m_wready);
+  end
+  wire [8:0] n_g = dut.g_v && !dut.g_bell ? 9'(dut.g_rest) - 9'(dut.g_first) : 9'd0;
+  wire [8:0] n_e = e_msg ? dut.e_rest - 9'(dut.e_first) : 9'd0;
+  wire [8:0] n_f [0:7], n_m [0:3], n_l [0:63];
+  wire [1:0] t_f [0:7];
+  for (genvar i = 0; i < 8; i++) begin : nf
+    wire [2:0] a = dut.fr[2:0] + 3'(i);
+    assign n_f[i] = 4'(i) < f_n && !dut.ff[a][FB+1] ? 9'(dut.ff[a][FW +: 7]) - 9'(dut.ff[a][FB]) : 9'd0;
+    assign t_f[i] = 4'(i) < f_n ? F[x_f + 5'(i)].tag : 2'd3;
+  end
+  for (genvar i = 0; i < 4; i++) begin : nm
+    wire [1:0] a = dut.mr[1:0] + 2'(i);
+    assign n_m[i] = 3'(i) < m_todo ? dut.mf[a][BB +: 9] - 9'd1 : 9'd0;
+  end
+  for (genvar i = 0; i < 64; i++) begin : nl
+    wire [5:0] a = 6'(i) - dut.dr[5:0];
+    assign n_l[i] = 7'(a) < lots ? 9'(dut.lf[i][32+BB +: 8]) : 9'd0;
+  end
+  wire [8:0] n_z1 = dut.z1_v ? dut.z1_m[BB +: 9] - 9'd1 : 9'd0, n_z2 = dut.z2_v ? dut.z2_m[BB +: 9] - 9'd1 : 9'd0, n_z3 = dut.z3_v ? dut.z3_m[BB +: 9] - 9'd1 : 9'd0;
+  wire [8:0] n_y1 = dut.y1_end ? 9'(dut.y1_l[BB +: 8]) : 9'd0, n_y2 = dut.y2_end ? 9'(dut.y2_l[BB +: 8]) : 9'd0, n_y3 = dut.y3_end ? 9'(dut.y3_l[BB +: 8]) : 9'd0;
+  logic [WS-1:0] sum_f, sum_m, sum_l;
+  always_comb begin
+    sum_f = '0; for (int i = 0; i < 8; i++) sum_f = sum_f + WS'(n_f[i]);
+    sum_m = '0; for (int i = 0; i < 4; i++) sum_m = sum_m + WS'(n_m[i]);
+    sum_l = '0; for (int i = 0; i < 64; i++) sum_l = sum_l + WS'(n_l[i]);
+  end
+  wire [WS-1:0] upto_m = WS'(n_g) + sum_f + WS'(n_e) + sum_m;
+  wire [WS-1:0] upto_l = upto_m + WS'(n_z3) + WS'(n_z2) + WS'(n_z1) + sum_l;
+  wire [BB:0] left_all = dut.w0 - R;
+  always_comb if (started) begin
+    i_R: assert (R == lo + (BB+1)'(w_data) + (BB+1)'(s_data));
+    if (norm) begin
+      i_r: assert (dut.r == R);
+      i_total: assert (WS'(left_all) == upto_l + WS'(n_y3) + WS'(n_y2) + WS'(n_y1));
+      i_wpos: assert (dut.w - dut.w0 == (dut.midway && !dut.discard ? (BB+1)'(dut.l_line) : '0));
+      i_fullw: assert (dut.w - R <= (BB+1)'(1 << BB));
+      i_full: assert ((!dut.tx_pronto || dut.w - R <= (BB+1)'((1 << BB) - 4)) && dut.w - R + (BB+1)'(dut.i_v) <= (BB+1)'((1 << BB) - 2) && left_all <= dut.w - R);
+    end
+    if (!p_on && p_quiet) i_zero2: assert (R == 0 && lo == 0);
+  end
+
+  // ================================================================ group 5: one line, or one credit, followed from the machine to the bus
+  // `kind` 0: a line of a lot (any lot, any line, any participant); 1: a credit for wp. It is picked once, at any time.
+  typedef enum logic [3:0] {NONE, CUR, Y1, Y2, Y3, LF, C0, CM, Z1, Z2, Z3, MF, E, BUS, DONE} loc_t;
+  loc_t loc; logic kind;
+  logic [511:0] td; logic [15:0] t_lot, t_run, cv; logic [31:0] t_k, t_s; logic [3:0] t_p; logic [7:0] t_i, tn; logic t_last;
+  logic [BB:0] ts; logic [5:0] tl; logic [1:0] tm; logic [3:0] ci; logic [4:0] tc; logic [8:0] mr_c;
+  logic [31:0] f1, f2, f3; logic fv1, fv2, fv3; logic [511:0] d1, d2;
+  wire issue = dut.issue_ok && !dut.clear && (dut.es == 2'd1 || dut.es == 2'd2);
+  wire tl_front = dut.dr[5:0] == tl;
+  logic p_tag1; logic [15:0] h_lot, h_run; logic [31:0] h_k;
+  wire hdr_beat = wb && !cur.bell && !in_msg;
+  wire over = hdr_beat ? cur.tag == 2'd1 && D[135:128] == 0 : wb && !cur.bell && p_tag1 && h_i + 8'd1 == h_n;
+  function automatic logic [31:0] crc_line(input logic [511:0] d); crc_line = dut.crc_join(dut.crc_pieces(d)); endfunction
+  always_ff @(posedge clk) begin
+    if (hdr_beat) begin p_tag1 <= cur.tag == 2'd1; h_lot <= D[79:64]; h_run <= D[95:80]; h_k <= D[127:96]; end
+    if (issue) iss_tag <= loc == E ? 2'd1 : loc == BUS || loc == DONE ? 2'd2 : 2'd0;
+    if (dut.buf_en && F[x_g].tag == 2'd1) mr_c <= mr_c + 9'd1;
+    f2 <= f1; f3 <= f2; fv2 <= fv1; fv3 <= fv2; d1 <= dut.i_d; d2 <= d1;
+    if (dut.i_good) begin f1 <= dut.crc_advance(dut.midway ? f1 : 32'hFFFF_FFFF) ^ crc_line(dut.i_d); fv1 <= 1'b1; end
+    if (rst || !p_on) begin fv1 <= 1'b0; fv2 <= 1'b0; fv3 <= 1'b0; end
+    if (rst) begin loc <= NONE; kind <= pick; p_tag1 <= 1'b0; iss_tag <= '0; mr_c <= '0; end
+    else begin
+      case (loc)
+        NONE: if (!on) begin end else if (!kind && dut.i_good && pick) begin
+            loc <= dut.i_last ? Y1 : CUR; td <= dut.i_d; t_p <= dut.i_p; t_lot <= dut.i_lot; t_run <= dut.i_run; t_k <= dut.i_k; t_i <= dut.i_line;
+            t_last <= dut.i_last; tn <= dut.i_line + 8'd1; ts <= dut.w0;
+          end else if (kind && cr && who(cr_a) == wp && pick) begin loc <= C0; cv <= cr_lotto; t_p <= wp; end
+        CUR: if (dut.i_v) begin tn <= dut.i_line + 8'd1; if (!dut.i_good) loc <= NONE; else if (dut.i_last) loc <= Y1; end
+        Y1: begin loc <= Y2; t_s <= f1; end
+        Y2: loc <= Y3;
+        Y3: begin loc <= LF; tl <= dut.dw[5:0]; end
+        LF: if (dut.take && dut.t_data && tl_front) begin loc <= Z1; tc <= dut.cr_n[t_p]; end
+        C0: if (dut.c0_writes) begin loc <= CM; ci <= dut.cr_n[wp][3:0]; end
+        CM: if (dut.take && dut.t_p == wp) begin loc <= Z1; tc <= dut.cr_n[t_p]; t_s <= dut.t_data ? dut.t_s : 32'hFFFF_FFFF; tn <= dut.t_data ? dut.t_n : 8'd0; end
+        Z1: loc <= Z2;
+        Z2: loc <= Z3;
+        Z3: begin loc <= MF; tm <= dut.mw[1:0]; end
+        MF: if (dut.es == 2'd0 && dut.bells_due == 0 && dut.mr[1:0] == tm) loc <= E;
+        E: if (issue && dut.e_rest == 9'(dut.e_len)) loc <= over ? DONE : BUS;
+        BUS: if (over) loc <= DONE;
+        default: ;
+      endcase
+      // turned off: what has not reached the bus is lost (contract, rule 7)
+      if (!on && loc != NONE && loc != BUS && loc != DONE) loc <= loc == E && !dut.e_first && !quiet ? BUS : DONE;
+      if (quiet && loc == BUS) loc <= DONE;
+    end
+  end
+  logic x_cr; always_ff @(posedge clk) x_cr <= cr && on;
+  wire kl = !kind, tracked = loc != NONE && loc != DONE, on_bus = loc == E || loc == BUS;
+  function automatic logic rec_ok(input logic [BL-1:0] l); rec_ok = l == {t_p, t_lot, t_run, t_k, tn, ts[BB-1:0]}; endfunction
+  function automatic logic hok0(input logic [511:0] h);        // what the header must say
+    hok0 = h[135:128] == tn && h[143:136] == 8'(tc) && (kind ? h[256 + 16*ci +: 16] == cv && h[143:136] > 8'(ci) : h[127:64] == {t_k, t_run, t_lot} && (5'(ci) < tc || h[256 + 16*ci +: 16] == 0)); endfunction
+  function automatic logic hok(input logic [511:0] h);
+    hok = hok0(h) && h[191:160] == ~(crc_line({h[511:192], 32'd0, h[159:0]}) ^ dut.crc_advance(t_s)); endfunction
+  function automatic logic m_ok(input logic [BM-1:0] m); m_ok = m[BB+33 +: 4] == t_p && m[BB +: 9] == 9'(tn) + 9'd1 && (kind || m[BB-1:0] == ts[BB-1:0]); endfunction
+  // the first burst of the message among those whose data have not started or are being read
+  logic any; logic [8:0] U; logic [WS-1:0] prior_f, prior_m, prior_l;
+  always_comb begin
+    any = 1'b0; U = loc == E ? n_e : on_bus ? 9'd0 : 9'(tn);
+    for (int i = 7; i >= 0; i--) if (t_f[i] == 2'd1) begin any = 1'b1; U = n_f[i] + F[x_f + 5'(i)].rest; end
+    if (dut.g_v && F[x_g].tag == 2'd1) begin any = 1'b1; U = n_g + F[x_g].rest; end
+    prior_f = dut.g_v && F[x_g].tag != 0 ? '0 : WS'(n_g);
+    for (int i = 0; i < 8; i++) if (t_f[i] == 2'd0) prior_f = prior_f + WS'(n_f[i]);
+    prior_m = '0; for (int i = 0; i < 4; i++) if (2'(i) < tm - dut.mr[1:0]) prior_m = prior_m + WS'(n_m[i]);
+    prior_l = '0; for (int i = 0; i < 64; i++) if (6'(i) - dut.dr[5:0] < tl - dut.dr[5:0]) prior_l = prior_l + WS'(n_l[i]);
+  end
+  logic [WS-1:0] prior;
+  always_comb case (loc)
+    Y1: prior = upto_l + WS'(n_y3) + WS'(n_y2);
+    Y2: prior = upto_l + WS'(n_y3);
+    Y3: prior = upto_l;
+    LF: prior = upto_m + WS'(n_z3) + WS'(n_z2) + WS'(n_z1) + prior_l;
+    Z1: prior = upto_m + WS'(n_z3) + WS'(n_z2);
+    Z2: prior = upto_m + WS'(n_z3);
+    Z3: prior = upto_m;
+    MF: prior = WS'(n_g) + sum_f + WS'(n_e) + prior_m;
+    default: prior = prior_f;
+  endcase
+  wire whole = tracked && kl && loc != CUR;    // the line belongs to a finished lot
+  wire [BB:0] ta = ts + (BB+1)'(t_i), te = ts + (BB+1)'(tn);
+  wire wd1 = w_data && F[0].tag == 2'd1, sd1 = s_data && F[x_s].tag == 2'd1;
+  always_comb if (started) begin
+    i_loc: assert (loc <= DONE);
+    if (loc == NONE || !on_bus && loc != DONE) i_mr0: assert (mr_c == 0 && !p_tag1);
+    if (loc == CUR) i_cur: assert (dut.midway && !dut.discard && {t_p, t_lot, t_run, t_k} == {participant_of(dut.l_a), dut.l_lot, dut.l_run, dut.l_k} && ts == dut.w0 && t_i < dut.l_line && tn == dut.l_line && !t_last);
+    if (tracked) i_norm: assert (norm && p_on || loc == BUS);
+    if (whole) i_ti: assert (t_i < tn && t_last == (t_i + 8'd1 == tn) && is_active(t_p));
+    if (kind && tracked) i_kp: assert (t_p == wp);
+    if (loc == Y1) i_t_y1: assert (dut.y1_end && rec_ok(dut.y1_l) && fv1);
+    if (loc == Y2) i_t_y2: assert (dut.y2_end && rec_ok(dut.y2_l) && fv2 && t_s == f2);
+    if (loc == Y3) i_t_y3: assert (dut.y3_end && rec_ok(dut.y3_l) && dut.y3_s == t_s);
+    if (loc == LF) i_t_lf: assert (7'(6'(tl - dut.dr[5:0])) < lots && rec_ok(dut.lf[tl][32 +: BL]) && dut.lf[tl][31:0] == t_s);
+    if (loc == C0) i_t_c0: assert (dut.c0_v && dut.c0_p == wp && dut.c0_l == cv);
+    if (loc == CM) i_t_cm: assert (5'(ci) < dut.cr_n[wp]);
+    if (loc == Z1) i_t_z1: assert (dut.z1_v && m_ok(dut.z1_m) && hok0(dut.z1_h) && dut.z1_s == t_s);
+    if (dut.z1_v) i_z1c: assert (dut.z1_h[191:160] == 0);
+    if (loc == Z2) i_t_z2: assert (dut.z2_v && m_ok(dut.z2_m) && hok0(dut.z2_h) && dut.z2_s == dut.crc_advance(t_s) && dut.z2_p == dut.crc_pieces(dut.z2_h) && dut.z2_h[191:160] == 0);
+    if (loc == Z3) i_t_z3: assert (dut.z3_v && m_ok(dut.z3_m) && hok({dut.z3_h[511:192], dut.z3_c, dut.z3_h[159:0]}));
+    if (loc == MF) i_t_mf: assert (3'(2'(tm - dut.mr[1:0])) < m_todo && m_ok(dut.mf[tm]) && hok(dut.hf[tm]));
+    if (loc == E) i_t_e: assert (e_msg && dut.e_p == t_p && (dut.e_first ? hok(dut.hf[dut.e_h]) && dut.e_rest == 9'(tn) + 9'd1 && (kind || dut.e_w == ts[BB-1:0]) : dut.e_rest <= 9'(tn) && (kind || dut.e_w == te[BB-1:0] - BB'(dut.e_rest))));
+    if (dut.g_v && F[x_g].tag == 2'd1) i_t_g: assert (!dut.g_bell && (!dut.g_first || hok(dut.hf[dut.g_c[1:0]])) && (kind || n_g == 0 || dut.g_w == te[BB-1:0] - F[x_g].rest[BB-1:0] - n_g[BB-1:0]));
+    if (dut.s_v && dut.s_first && F[x_s].tag == 2'd1) i_t_s: assert (hok(dut.s_h));
+    if (m_wvalid && F[0].first && beat == 0 && F[0].tag == 2'd1) i_t_w: assert (hok(D));
+    if (in_msg && p_tag1) i_t_port: assert (on_bus && h_n == tn && (kind || {h_k, h_run, h_lot} == {t_k, t_run, t_lot}));
+    if (dut.y1_v) i_y1s: assert (fv1 && dut.y1_p == dut.crc_pieces(d1) && f1 == (dut.crc_advance(dut.y1_first ? 32'hFFFF_FFFF : f2) ^ crc_line(d1)) && (dut.y1_first || fv2));
+    else if (fv1) i_y1h: assert (f1 == f2 && fv2);
+    if (dut.y2_v) i_y2s: assert (fv2 && dut.y2_b == crc_line(d2) && f2 == (dut.crc_advance(dut.y2_first ? 32'hFFFF_FFFF : f3) ^ crc_line(d2)) && (dut.y2_first || fv3));
+    else if (fv2) i_y2h: assert (f2 == f3 && fv3);
+    if (fv3) i_y3s: assert (dut.y3_s == f3);
+    if (dut.midway && !dut.discard && dut.l_a != {5'd0, me}) i_fv: assert (fv1);
+    if (dut.i_v) i_selfa: assert (dut.i_self == (dut.i_a == {5'd0, me}));
+    if (whole && (norm || any)) begin
+      i_where: assert (WS'((BB+1)'(te - R)) == prior + WS'(U));
+      if (on_bus) i_mrc: assert (mr_c + U == 9'(tn) && (mr_c == 0 || prior == 0));
+    end
+    if (whole && norm) i_before: assert ((BB+1)'(te - R) <= left_all);
+    if (kl && tracked && (loc == CUR || mr_c <= 9'(t_i))) i_td: assert (dut.buf_m[ta[BB-1:0]] == td);
+    if (sd1 && kl && mr_c == 9'(t_i) + 9'd1) i_td_q: assert (dut.buf_q == td);
+    if (wd1 && kl && mr_c == 9'(t_i) + 9'd1 + 9'(sd1)) i_td_w: assert (D == td);
+    if (on_bus) i_port_n: assert (mr_c == (in_msg && p_tag1 ? 9'(h_i) : 9'd0) + 9'(wd1) + 9'(sd1));
+    if (wd1) i_wd1: assert (in_msg && p_tag1);
+    if (sd1 && !w_data) i_sd1: assert (m_wvalid && F[0].tag == 2'd1 || in_msg && p_tag1);
+  end
+  function automatic logic [3:0] participant_of(input logic [7:0] a); participant_of = who(a); endfunction
+  for (genvar g = 0; g < 16; g++) begin : cm_v
+    always_comb if (started && loc == CM && ci == 4'(g)) i_t_cmv: assert (dut.g_cr[g].m[wp] == cv);
+  end
+  for (genvar i = 0; i < 8; i++) begin : tf
+    wire [2:0] a = dut.fr[2:0] + 3'(i);
+    wire [BB-1:0] w = dut.ff[a][FC +: BB];
+    always_comb if (started && t_f[i] == 2'd1) i_t_f: assert (!dut.ff[a][FB+1] && (!dut.ff[a][FB] || hok(dut.hf[dut.ff[a][1:0]])) && (kind || n_f[i] == 0 || w == te[BB-1:0] - F[x_f + 5'(i)].rest[BB-1:0] - n_f[i][BB-1:0]));
+  end
+  logic seen;                                  // the message is somewhere between its address and its last beat
+  always_comb begin seen = in_msg && p_tag1; for (int j = 0; j < 12; j++) if (5'(j) < N && F[j].tag == 2'd1) seen = 1'b1; end
+  for (genvar j = 0; j < 12; j++) begin : tg
+    always_comb if (started && 5'(j) < N) begin
+      i_tag: assert ((on_bus || loc == DONE || F[j].tag == 0) && F[j].tag != 2'd3 && (loc != E || F[j].tag != 2'd2) && (loc != E || !dut.e_first || F[j].tag == 0));
+      if (5'(j) + 5'd1 < N) i_tags: assert (F[j].tag <= F[j+1].tag && (F[j].tag != 2'd1 || F[j+1].tag != 2'd1 || !F[j+1].first) && (F[j].rest == 0 || F[j].tag == F[j+1].tag));
+      if (F[j].tag == 2'd1) i_mine: assert (on_bus && !F[j].bell && F[j].p == t_p && 9'(F[j].len) + 9'(!F[j].first) + F[j].rest <= 9'(tn) && (!F[j].first || 9'(F[j].len) + F[j].rest == 9'(tn)));
+    end
+  end
+  always_comb if (started) begin
+    if (N != 0 && norm && loc == E && !dut.e_first) i_lasttag: assert (F[N-1].tag == 2'd1);
+    if (norm && loc == BUS) i_seen: assert (seen);
+    if (norm && e_msg && !dut.e_first) i_etag: assert ((loc == E) == (N != 0 ? F[N-1].tag == 2'd1 : in_msg && p_tag1));     // the message being given addresses is the one followed, or not, on the bus too
+    if (norm && loc == E && !dut.e_first) i_seen2: assert (seen);
+    if (in_msg && p_tag1 && N != 0 && h_left != 0) i_ptag: assert (F[0].tag == 2'd1 && !(F[0].first && beat == 0));
+    if (N != 0 && beat != 0) i_ptag2: assert (!F[0].first || p_tag1 == (F[0].tag == 2'd1));
+    if (N != 0 && in_msg) i_ptag3: assert (p_tag1 == (F[0].tag == 2'd1));
+    // ---- what the outside sees
+    if (wb && !cur.bell && in_msg && p_tag1 && kl && h_i == t_i) begin
+      a_line_data: assert (D == td);
+      a_line_head: assert (cur.p == t_p && {h_k, h_run, h_lot} == {t_k, t_run, t_lot});
+      a_line_last: assert ((h_i + 8'd1 == h_n) == t_last);
+    end
+    if (hdr_beat && cur.tag == 2'd1) begin
+      if (kl) a_h_lot: assert (D[127:64] == {t_k, t_run, t_lot} && D[135:128] == tn && cur.p == t_p);
+      else a_cr_value: assert (D[256 + 16*ci +: 16] == cv && 8'(ci) < D[143:136] && cur.p == wp);
+      a_cr_n: assert (D[143:136] == 8'(tc));                    // tc: how many were waiting when the message was made
+      if (kl && 5'(ci) >= tc) a_cr_zero: assert (D[256 + 16*ci +: 16] == 0);
+      a_crc: assert (D[191:160] == ~(crc_line({D[511:192], 32'd0, D[159:0]}) ^ dut.crc_advance(t_s)));
+    end
+    if (idle && p_on && !x_cr) a_idle: assert (loc == NONE || loc == BUS || loc == DONE);     // "nothing to send": all has been given to the bus
+    if (idle && p_on) a_idle_lines: assert (left_all == 0 || N != 0);
+  end
+
+  // ---------------------------------------------------------------- credits: none made up, none doubled. `cr_in`: credits of wp taken since the last message for wp
+  logic [5:0] cr_in;
+  always_ff @(posedge clk) cr_in <= rst || !on ? '0 : (dut.take && dut.t_p == wp ? '0 : cr_in) + 6'(dut.c0_writes && dut.c0_p == wp);
+  always_comb if (started) i_cr_in: assert (cr_in == 6'(dut.cr_n[wp]));
 endmodule

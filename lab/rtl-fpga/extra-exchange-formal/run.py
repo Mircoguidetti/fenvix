@@ -47,7 +47,9 @@ def run(job, fault=None):
         sel = " ".join(f"c:{k} c:*.{k} %u" + (" %u" if i else "") for i, k in enumerate(keep if isinstance(keep, list) else [keep]))
         only += f"select -assert-min 1 {sel}\nselect -set keep {sel}\nchformal -assert -remove c:* @keep %d\n"
     read = job.get("read", "read_verilog -sv")
-    script = (f"{read} {defs} -I. {' '.join(names)}\n{prm}prep -flatten -top {job['top']}\n{only}"
+    # stubs: their outputs become free inputs before anything is optimised, so that everybody sees the same value
+    free = f"hierarchy -top {job['top']}\nproc\nsetundef -undriven -anyseq\n" if job.get("stubs") else ""
+    script = (f"{read} {defs} -I. {' '.join(names)}\n{prm}{free}prep -flatten -top {job['top']}\n{only}"
               + "opt -full\nopt_clean -purge\nchtype -set $shift t:$shiftx\nsetundef -undriven -anyseq\nopt_clean -purge\n")
     if job.get("zinit"):                         # registers and memories without a reset start at 0 (as they do in an FPGA), not at any value
         script += "memory_map\nopt -full\nsetundef -init -zero\nopt -full\nopt_clean -purge\n"

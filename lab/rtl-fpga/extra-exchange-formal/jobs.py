@@ -67,3 +67,10 @@ job("send-cover", **SEND, mode="cover", depth=40, engine=BMC)
 
 IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ind.sv"], read="read_slang --threads 1 --top send_ind", mode="prove")
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla")
+
+RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove")
+job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
+job("recv-ind8", **RIND, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
+
+job("exchange-ind", top="exchange_ind", files=[X + "fnxs_exchange.sv", P + "exchange_stubs.sv", P + "exchange_ind.sv"], read="read_slang --threads 1 --top exchange_ind", mode="prove", stubs=True,
+    depth=2, engine="smtbmc --keep-going bitwuzla")

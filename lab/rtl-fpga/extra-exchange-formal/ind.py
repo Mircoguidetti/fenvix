@@ -4,7 +4,8 @@
 1. Base: sby, bounded check of every property of the job from the reset, K + 1 cycles.
 2. Step: from any K consecutive states where EVERY property and every assumption of the job holds, each property holds in the next state too.
    Both together prove every property for any number of cycles. The queries of step 2 are independent, so they run in parallel; they all start from
-   the same hypothesis, so nothing is assumed about the state being proved except the assumptions on the environment.
+   the same hypothesis. About the state being proved the i_* properties (the inner invariants) assume nothing but the environment; the a_* properties
+   (what the outside sees) may also use the i_* ones in that same state: they are proved apart, never from an a_* of the same state, so there is no circle.
 Runs itself again under the Python of OSS CAD Suite, whose smtio.py does the talking with the solver. Results: results/induction/JOB.tsv"""
 import os, re, shutil, subprocess, sys, time
 from pathlib import Path
@@ -40,11 +41,13 @@ def make_solver(smt2, top, k, solver, limit):
 
 
 def prove(a):
-    smt2, top, k, solver, limit, name, ids, show = a
+    smt2, top, k, solver, limit, name, ids, show, inner = a
     t = time.time()
     try:
         smt, _ = make_solver(smt2, top, k, solver, limit)
         smt.write("(assert (or false " + " ".join(f"(not (|{top}_a {i}| s{k}))" for i in ids) + "))")
+        if name.split(".")[-1].startswith("a_"):
+            smt.write("(assert (and true " + " ".join(f"(|{top}_a {i}| s{k})" for i in inner) + "))")
         r = smt.check_sat(["sat", "unsat", "unknown", "timeout"])
     except BaseException as e:
         return name, f"error {e!r}"[:80], time.time() - t, ""
@@ -89,9 +92,10 @@ def main():
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
         groups.setdefault(m[2] if each else re.sub(r"\[\d+\]", "", m[2]), []).append(int(m[1]))
     wanted = {g: i for g, i in groups.items() if len(a) == 1 or any(re.search(x, g) for x in a[1:])}
+    inner = [i for g, v in groups.items() if g.split(".")[-1].startswith("i_") for i in v]
     bad = 0
     with mp.get_context("spawn").Pool(int(opt["-j"])) as pool:
-        for name, res, s, text in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], int(opt["-t"]), g, i, [x for x in opt["--show"].split(",") if x]) for g, i in wanted.items()]):
+        for name, res, s, text in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], int(opt["-t"]), g, i, [x for x in opt["--show"].split(",") if x], inner) for g, i in wanted.items()]):
             if res != "proved":
                 bad += 1
                 print(f"{name} {res} {s:.1f}s\n{text}", flush=True, end="")
