@@ -1,3 +1,4 @@
+// NOT USED any more: first harness of the sender, bounded checks only. Replaced by send_ind.sv, which proves the same things for any number of cycles.
 // fnxs_send between a machine that may do anything with its lines (also wrong ones), a receiver side that moves `head_to` and `head_from`
 // forward as the contract says, and an AXI4 slave with free READY and free delays.
 // One participant (`wp`), one of its lines (`wn`), one of its credits (`wc`) are followed; they are constants of any value, so what holds for

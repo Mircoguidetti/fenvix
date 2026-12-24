@@ -61,10 +61,6 @@ fault("tap-time-prove", "stuck-r", T, "end else if (write_ends && ahead != 2'd0)
 
 # ================================================================ fnxs_send
 X, P = "scambio-pcim/rtl/", "extra-exchange-formal/props/"
-SEND = dict(top="send_props", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_props.sv"])
-job("send-bmc", **SEND, mode="bmc", depth=25, engine=BMC)
-job("send-cover", **SEND, mode="cover", depth=40, engine=BMC)
-
 IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ind.sv"], read="read_slang --threads 1 --top send_ind", mode="prove")
 job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=26, engine=BMC)
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla")
@@ -74,6 +70,84 @@ RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P 
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **RIND, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
+
+# every fault: (name, text, broken text, the property that must see it, depth). The property is checked from the reset, all the others are taken away
+S = "fnxs_send.sv"
+for _name, _old, _new, _exp, _depth in [
+    ("aw-stable", "if (m_awready) m_awvalid <= 1'b0;", "m_awvalid <= 1'b0;", "a_aw_stable", 24),
+    ("cr-off", "assign cr_pronto = !c0_v && !clear;", "assign cr_pronto = !c0_v;", "a_cr_off", 8),
+    ("cleared", "tx_pronto <= !clear && used_lines", "tx_pronto <= used_lines", "a_cleared", 8),
+    ("w-after", "g_v <= fw != fr;", "g_v <= 1'b1;", "a_w_after", 24),
+    ("w-last", "wire           g_last = g_rest == 7'd1;", "wire           g_last = g_rest <= 7'd2;", "a_w_last", 24),
+    ("w-strb", "s_bell ? 64'hFF << {me, 3'd0}", "s_bell ? 64'hFF", "a_w_strb", 24),
+    ("quiet", "&& !m_wvalid && outstanding == 0;", "&& !m_wvalid;", "a_quiet", 24),
+    ("quiet-stays", "&& !g_v && !s_v && !m_wvalid && outstanding == 0;", "&& !g_v && !s_v && !m_wvalid && (outstanding == 0 || m_bvalid);", "a_quiet_stays", 24),
+    ("aw-on", "if (clear) begin\n      es <= E_CHOOSE; to_ring", "if (rst) begin\n      es <= E_CHOOSE; to_ring", "a_aw_on", 24),
+    ("aw-known", "(i_p != 4'd9 && active[i_p]);", "(i_p != 4'd9);", "a_aw_known", 26),
+    ("aw-bell", "e_base | {58'd0, me, 3'd0}", "e_base | {58'd0, 3'd0, me}", "a_aw_bell", 24),
+    ("aw-ring", "in_ring = pos & ((24'd1 << a) - 24'd1);", "in_ring = pos | (24'd1 << a);", "a_aw_ring", 24),
+    ("aw-4k", "wire [6:0]    al_4k = 7'd64 - {1'b0, e_pos[5:0]};", "wire [6:0]    al_4k = 7'd64;", "a_aw_4k", 100),
+    ("w-stable", "wire           moves = !m_wvalid || m_wready;", "wire           moves = 1'b1;", "a_w_stable", 24),
+    ("head-true", "{BB{1'b0}}, head_from[e_p], tail_told[e_p]}", "{BB{1'b0}}, head_from[e_p] + 24'd1, tail_told[e_p]}", "a_head_true", 24),
+    ("bell-head", "{BB{1'b0}}, head_from[e_p], tail_told[e_p]}", "{BB{1'b0}}, head_from[e_p] ^ 24'h100, tail_told[e_p]}", "a_bell_head", 26),
+    ("aw-place", "tail[t_p] <= tail[t_p] + 24'(t_lines);", "tail[t_p] <= tail[t_p] + 24'(t_lines) + 24'd1;", "a_aw_place", 32),
+    ("tail-step", "tail[t_p] <= tail[t_p] + 24'(t_lines);", "tail[t_p] <= tail[t_p] + 24'd300;", "a_tail_step", 20),
+    ("tail-room", "tail[t_p] <= tail[t_p] + 24'(t_lines);", "tail[t_p] <= tail[t_p] - 24'(t_lines);", "a_tail_room", 20),
+    ("bell-tail", "tail_told[e_p] <= e_pos + 24'(e_len);", "tail_told[e_p] <= e_pos + 24'(e_len) + 24'd1;", "a_bell_tail", 30),
+    ("bell-session", "s_h <= g_bell ? {8{session, g_c}}", "s_h <= g_bell ? {8{16'd1, g_c}}", "a_bell_session", 24),
+    ("h-fixed", "64'd0, 5'd0, me, tail[t_p], session", "64'd0, 8'd0, tail[t_p], session", "a_h_fixed", 24),
+    ("h-zero", "{cr_all, 64'd0, 32'd0, 16'd0,", "{cr_all, 64'd0, 32'd0, 16'd1,", "a_h_zero", 24),
+    ("accept", "i_right = i_line != 8'd255 && (midway", "i_right = (midway", "a_accept", 6),
+    ("self", "assign self_v = i_v && i_self && !discard && i_right;", "assign self_v = i_v && i_self && !discard;", "a_self", 6),
+    ("e-lot", "e_lot  <= !clear && i_v && !discard && !i_right;", "e_lot  <= !clear && i_v && !i_right;", "a_e_lot", 8),
+    ("e-off", " || (c0_v && !c0_known));\n    if (clear) begin midway", ");\n    if (clear) begin midway", "a_e_off", 8),
+    ("self-d", "assign {self_lot, self_run, self_k,", "assign {self_run, self_lot, self_k,", "a_self_d", 6),
+    ("line-data", "if (!g_first) g_w <= g_w + 1'b1;", "g_w <= g_w + 1'b1;", "a_line_data", 28),
+    ("line-head", "t_data ? {t_k, t_run, t_lot} : 64'd0", "t_data ? {t_k, t_lot, t_run} : 64'd0", "a_line_head", 28),
+    ("line-last", "i_line + 8'd1, w0[BB-1:0]};", "i_line + 8'd2, w0[BB-1:0]};", "a_line_last", 28),
+    ("h-lot", "t_data ? {t_k, t_run, t_lot} : 64'd0", "t_data ? {t_k, 16'd0, t_lot} : 64'd0", "a_h_lot", 28),
+    ("cr-value", "4'(g)) m[c0_p] <= c0_l;", "4'(g)) m[c0_p] <= cr_lotto;", "a_cr_value", 28),
+    ("cr-n", "(cr_n[c0_p] != 5'd16 && !(take && t_p == c0_p)));", "cr_n[c0_p] != 5'd16);", "a_cr_n", 32),
+    ("cr-zero", "5'(g) < cr_n[t_p] ? m[t_p] : 16'd0;", "m[t_p];", "a_cr_zero", 28),
+    ("crc", "z3_c <= ~(crc_join(z2_p) ^ z2_s);", "z3_c <= crc_join(z2_p) ^ z2_s;", "a_crc", 28),
+    ("idle", "&& z_n == 0 && mw == mr && es != E_LINES", "&& z_n == 0 && es != E_LINES", "a_idle", 28),
+    ("idle-lines", "&& !y3_end && dw == dr && !c0_v", "&& !y3_end && !c0_v", "a_idle_lines", 28)]:
+    fault("send-ind", _name, S, _old, _new, _exp, mode="bmc", depth=_depth, engine=BMC)
+R = "fnxs_receive.sv"
+for _name, _old, _new, _exp, _depth in [
+    ("ar-stable", "if (m_arready) m_arvalid <= 1'b0;", "m_arvalid <= 1'b0;", "a_ar_stable", 10),
+    ("ar-id", "if (!busy[i]) begin id <= 5'(i); id_v <= 1'b1; end", "begin id <= 5'(i); id_v <= 1'b1; end", "a_ar_id", 26),
+    ("quiet", "assign quiet = !on && !m_arvalid && outstanding == 0;", "assign quiet = !on && !m_arvalid;", "a_quiet", 12),
+    ("quiet-stays", "wire           poll_goes = !clear && ar_ok", "wire           poll_goes = !rst && ar_ok", "a_quiet_stays", 12),
+    ("ar-on", "wire           poll_goes = !clear && ar_ok", "wire           poll_goes = !rst && ar_ok", "a_ar_on", 12),
+    ("ar-poll", "m_araddr <= my_bell; m_arlen", "m_araddr <= my_bell | 64'd64; m_arlen", "a_ar_poll", 10),
+    ("ar-known", "c_base <= ring[c_p];", "c_base <= ring[c_p + 4'd1];", "a_ar_known", 26),
+    ("ar-ring", "c_pos & (ring_size - 24'd1), 6'd0}", "c_pos | ring_size, 6'd0}", "a_ar_ring", 26),
+    ("ar-4k", "c_len <= c_rest > 16'(al_4k) ? al_4k : c_rest[6:0];", "c_len <= c_rest > 16'd64 ? 7'd64 : c_rest[6:0];", "a_ar_4k", 30),
+    ("tail-true", "tail[who(3'(i), me)] <= g_c[i][23:0]; else", "tail[who(3'(i), me)] <= g_c[i][23:0] + 24'd1; else", "a_tail_true", 16),
+    ("head-to-true", "head_to[who(3'(i), me)] <= g_c[i][47:24]; else", "head_to[who(3'(i), me)] <= g_c[i][47:24] - 24'd1; else", "a_head_to_true", 16),
+    ("head-to", "if (g_dl[i] <= g_ol[i])", "if (1'b1)", "a_head_to", 16),
+    ("ar-place", "req[c_p] <= c_pos + 24'(c_len); c_rest", "req[c_p] <= c_pos + 24'(c_len) + 24'd1; c_rest", "a_ar_place", 26),
+    ("ar-told", "c_rest <= 16'(tail[c_p] - req[c_p]);", "c_rest <= 16'(tail[c_p] - req[c_p]) + 16'd1;", "a_ar_told", 26),
+    ("head-from", "n_message <= 1'b1; moves_on[v_p] <= 1'b1;", "n_message <= v_last; moves_on[v_p] <= 1'b1;", "a_head_from", 32),
+    ("only-good", "if (v_last) begin cf[cw[LC-1:0]] <= {1'b1, pend};", "if (v_last) begin cf[cw[LC-1:0]] <= {1'b0, pend};", "a_only_good", 32),
+    ("o-data", "buf_m[r1_a] <= r1_d;", "buf_m[r1_a] <= m_rdata;", "a_o_data", 34),
+    ("o-head", "h_line <= h_line + 8'd1;\n        end", "end", "a_o_head", 34),
+    ("o-place", "r1_a = t_base[r1_t] + BB'(r1_i);", "r1_a = t_base[r1_t] - BB'(r1_i);", "a_o_data", 34),
+    ("o-checked", "spoiled <= spoiled || k_err;", "spoiled <= 1'b0;", "a_o_checked", 34),
+    ("o-session", "r1_d[31:16] == session && ", "", "a_o_checked", 34),
+    ("crc", "wire           v_good = !spoiled && crc_advance(m_s) == m_u;", "wire           v_good = !spoiled;", "a_crc", 32),
+    ("head-msg", "+ 24'(m_n) + 24'd1;", "+ 24'(m_n);", "a_head_msg", 40),
+    ("crc-step", "m_s <= crc_advance(m_s) ^ k_b;", "m_s <= crc_advance(m_s ^ k_b);", "a_crc_step", 32),
+    ("crc-start", "m_s <= 32'hFFFF_FFFF; m_u", "m_s <= 32'd0; m_u", "a_crc_start", 30),
+    ("crc-hold", "assign k_en = !verify && cf_room;", "assign k_en = cf_room;", "a_crc_hold", 32),
+    ("o-stable", ": o_v && !o_ready);", ": 1'b0);", "a_o_stable", 36),
+    ("cred-stable", "if (cred_v && cred_pronto) begin cr_n", "if (cred_v) begin cr_n", "a_cred_stable", 34),
+    ("cleared", "d_v <= 1'b0; x_v <= 1'b0; o_v <= 1'b0; r <= '0;", "d_v <= 1'b0; x_v <= 1'b0; r <= '0;", "a_cleared", 36),
+    ("cred-over", "x_q[140:136] != 0 && cr_n != 0 :", "1'b0 :", "a_cred_over", 36),
+    ("cred", "cr_l <= {16'd0, cr_l[15:1]};", "", "a_cred", 36),
+    ("cred-all", "cr_n <= x_q[140:136]; cr_l", "cr_n <= {1'b0, x_q[139:136]}; cr_l", "a_cred_all", 36)]:
+    fault("recv-ind8", _name, R, _old, _new, _exp, mode="bmc", depth=_depth, engine=BMC)
 
 job("exchange-ind", top="exchange_ind", files=[X + "fnxs_exchange.sv", P + "exchange_stubs.sv", P + "exchange_ind.sv"], read="read_slang --threads 1 --top exchange_ind", mode="prove", stubs=True,
     depth=2, engine="smtbmc --keep-going bitwuzla")
@@ -112,9 +186,10 @@ for _name, _old, _new, _exp in [
     fault("exchange-ind", _name, E, _old, _new, _exp, mode="bmc", depth=22, engine=BMC)
 
 RT = dict(top="recv_time", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_time.sv"], read="read_slang --threads 1 --top recv_time")
-job("recv-time", **RT, mode="bmc", depth=75, options="skip 72\n", only=["a_all_out"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
-job("recv-clean", **RT, mode="bmc", depth=30, only=["a_clean"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
-job("recv-tcover", **RT, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=73, engine=BMC, timeout=3600)
+for _ms, _ln in [(5, 5), (10, 5), (10, 0), (5, 10), (10, 10), (9, 6)]:     # messages and lines of each: 1x1, 2x1, 2x0, 1x2, 2x2; the host 2x1 and the other 1x2
+    job(f"recv-time-{_ms}-{_ln}", **RT, defs={"MS": _ms, "LN": _ln, "TV": 8, "TN": 60}, mode="bmc", depth=70, options="skip 69\n", only=["a_all_out"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
+job("recv-clean", **RT, defs={"MS": 10, "LN": 5}, mode="bmc", depth=40, only=["a_clean"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
+job("recv-tcover", **RT, defs={"COVER": 1, "MS": 10, "LN": 5, "TV": 8, "TN": 60}, without=["a_*"], mode="cover", depth=69, engine=BMC, timeout=3600)
 JOBS.append({**[j for j in JOBS if j["name"] == "exchange-ind"][0], "name": "exchange-ind-cover", "mode": "cover", "depth": 24, "engine": BMC, "defs": {"COVER": 1}, "without": ["a_*", "i_*"]})
 job("send-again", top="send_again", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_again.sv"], read="read_slang --threads 1 --top send_again", mode="prove", depth=2, engine=BMC)
 ST = dict(top="send_time", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_time.sv"], read="read_slang --threads 1 --top send_time")

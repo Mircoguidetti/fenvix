@@ -11,9 +11,16 @@
 `endif
 module recv_time (
   input logic clk, rst, ar_wait, r_wait, o_wait,
-  input logic [1:0][1:0] msgs, lines, input logic [1:0][5:0][4:0] seen_at, input logic [1:0][4:0] bell_at
+  input logic [1:0][1:0] msgs_i, lines_i, input logic [1:0][5:0][4:0] seen_at, input logic [1:0][4:0] bell_at
 );
   localparam int NID = 24;
+  // how many messages and lines: any (0-2), or fixed by the job (MS, LN: a digit in base 4 for the host and one for participant 1), which is much faster
+  wire [1:0][1:0] msgs, lines;
+`ifdef MS
+  assign msgs = 4'(`MS), lines = 4'(`LN);
+`else
+  assign msgs = msgs_i, lines = lines_i;
+`endif
   function automatic logic [3:0] part(input logic i); part = i ? 4'd8 : 4'd1; endfunction
   logic [8:0][63:0] ring; always_comb for (int p = 0; p < 9; p++) ring[p] = {38'd1, 4'(p), 22'd0};
   wire [63:0] my_bell = {38'd1, 4'd15, 22'd0};

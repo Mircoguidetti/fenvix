@@ -312,6 +312,12 @@ module send_ind (
       if (dut.ps == 2'd3 && dut.t_p == wp) i_fits: assert (dut.t_used + 24'(dut.t_lines) <= ring_size);
     end
   end
+  // what the receiver of this FPGA takes for granted about `tail_to` (its harness, recv_ind.sv, assumes exactly this)
+  logic [23:0] p_tail; always_ff @(posedge clk) p_tail <= tail_to[wp];
+  always_comb if (started && p_on) begin
+    a_tail_step: assert (tail_to[wp] - p_tail <= 24'd256);
+    a_tail_room: assert (tail_to[wp] - head_to[wp] <= ring_size);
+  end
   always_comb if (started) begin
     if (a_ours && a_bell) a_head_true: assert (hf_now - q_in.c[47:24] <= ring_size);     // never beyond what has been read
     if (a_ours && !a_bell) begin
