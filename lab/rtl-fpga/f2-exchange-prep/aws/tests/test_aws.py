@@ -577,6 +577,27 @@ exit "$code"
         assert ("non riuscito" in w.lines) == codes.startswith("2"), w.lines
 
 
+def test_machine_too_much(w):
+    """More than S3 takes in one file: the big files stay out, by name, and the rest is saved. A name with odd characters is only a name."""
+    started(w)
+    run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="big", FNX_S3_LIMIT="1000000", FNX_BIG="500000")
+    assert "restano fuori 1 file" in w.lines, w.lines
+    done = next(k for k in w.objects() if k.endswith("results.tar.gz"))
+    with tarfile.open(blob(w, done)) as t:
+        names = t.getnames()
+        assert "out/made_by_run" in names and "out/big[1]*.bin" not in names and t.extractfile("out/left-out.txt").read() == b"out/big[1]*.bin\n", names
+    w.run("collect.sh", ok=True, says="1 file troppo grandi NON sono stati salvati")
+
+
+def test_bucket_still_listed(w):
+    """AWS goes on listing a deleted bucket for a while: https://repost.aws/knowledge-center/s3-listing-deleted-bucket"""
+    w.create()
+    w.state(lambda s: s.update(ghost_lists=3))
+    w.run("storage.sh", "delete", ok=True, says="CANCELLATO TUTTO")
+    w.create()
+    assert len(w.left()) == 3 and "deposito creato" in w.out, w.out
+
+
 def test_machine_files(w):
     """A file different from the one of the launch: no run."""
     started(w)

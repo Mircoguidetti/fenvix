@@ -52,12 +52,12 @@ Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 | 2. Corsa registrata e ripetuta: 10 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
 | 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
 | 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
-| 3. La stessa su pagine grandi vere (GitHub Actions, corsa 51592980797) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
+| 3. La stessa su pagine grandi vere (GitHub Actions, corsa @@RUN@@) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
 | 4. Guasti: CRC sbagliato, sessione vecchia, credito perso, finta lenta, spegnimento a metà, più altri 6 | tutti visti; la finta lenta rallenta e basta |
-| 4. Un core vero, cambiato apposta perché ignori i crediti | visto in 53 prove su 53 (4 programmi, 2-6 FPGA, ogni FPGA a turno); quello giusto non viene mai fermato |
-| 5. Comandi AWS e freni | 21 prove, 0 fallite |
+| 4. Il circuito vero rotto apposta in 14 modi, uno alla volta (non aspetta i crediti, i lotti, il lotto di fine; salta il CRC; campanello troppo avanti…) | @@BROKEN@@ |
+| 5. Comandi AWS e freni | 23 prove, 0 fallite |
 | 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
-| 6. Un difetto alla volta nel nostro codice | 91 difetti, 91 visti |
+| 6. Un difetto alla volta nel nostro codice | 95 difetti, 95 visti |
 
 **Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
 
@@ -77,7 +77,9 @@ La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file
 - Le finte sono più veloci di FPGA vere. La prova dice se la FPGA vera manda i valori giusti e rispetta crediti, campanelli e testate; non dice quanto è veloce lo scambio con 8 FPGA.
 - `launch.sh` e `collect.sh` riconoscono una macchina dalle nostre etichette. Se la risposta di AWS si perde e la macchina tarda a comparire negli elenchi, `launch.sh` lo dice e chiede di rilanciare `collect.sh`, che le rimette l'allarme. Intanto valgono i freni interni.
 - Un bit sbagliato in un valore che il programma non usa non si vede a metà corsa. Nei valori mandati dalla FPGA vera si vede sempre.
-- Una corsa vera deve fare almeno 9 giri: in ognuno un partecipante diverso trattiene i crediti, ed è così che si vede una FPGA che non li aspetta.
+- Una corsa vera deve fare almeno 18 giri: in ognuno un partecipante diverso trattiene i crediti, un altro manda tardi e in metà dei giri i primi lotti arrivano prima della partenza. È così che si vede una FPGA che non aspetta. Quello che si vede dipende anche dal programma registrato: conviene ripeterne almeno due, uno lungo e uno che si ferma da solo.
+- Due rotture del circuito non si vedono, perché con questi programmi non fanno danni: il credito ridato prima di aver usato il lotto (il posto viene letto molto prima che possa arrivare la copia dopo) e il controllo dello spazio nell'anello (i lotti in viaggio non lo riempiono mai: nei programmi provati al massimo 24 righe di dati, e l'anello ne ha 2.048). La seconda la coprono le prove con lotti a caso del punto 1.
+- I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, i file oltre 100 MB restano fuori e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice.
 - I campi a 0 della testata si controllano nei messaggi per le finte, non in quelli per l'host.
 - Se si cambia core (strada B) si rifà la registrazione.
 - Il programma che `launch.sh` deve lanciare per le 20 ore (carica i core, chiama `replay_many`) non c'è: dipende dal caricatore, che è un altro lavoro.
@@ -94,10 +96,13 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | 2, codice | `review` completa con tutti gli specialisti: 0 / 2 / 4 / 3, **non pulito** | 1 / 1 / 5 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova |
 | 3, codice | `review` completa: 0 / 0 / 4 / 4, pulito | 0 / 3 / 1 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova |
 | 4, codice | `review` completa: 0 / 0 / 1 / 4, pulito | 0 / 1 / 0 / 2, **non pulito** | corretti tutti, ognuno con una prova nuova |
-@@ROUND5@@
+| 5, codice | `review` completa: 0 / 0 / 0 / 2, pulito | 0 / 1 / 1 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **cambiato metodo** |
+@@ROUND6@@
 
 **Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
 
 **I tre alti del giro 3:** `collect.sh` poteva dire "non ancora finita" di una corsa finita, se AWS perdeva una risposta (adesso dice che non lo sa e chiede di rilanciare); la ripetizione non vedeva una FPGA vera che manda senza aspettare i crediti (adesso la ferma); una prova dei freni trovava un processo lasciato da un'altra prova e falliva sul codice buono.
 
 **L'alto del giro 4:** il controllo sui crediti del giro 3 funzionava solo se qualcuno era lento. Con le finte veloci una FPGA che ignora i crediti faceva 100 giri giusti su 100. Adesso `replay_many` trattiene i crediti da solo.
+
+**L'alto del giro 5 e il cambio di metodo:** la ripetizione dava per buona una FPGA che non aspetta i lotti degli altri. È lo stesso tipo di difetto dei giri 3 e 4: con le finte veloci chi non aspetta non si nota. Invece di correggere un caso alla volta, adesso c'è una prova automatica per tutta la classe: 14 modi di rompere il circuito vero, e per ognuno la ripetizione deve accorgersene o il motivo per cui non può è scritto nei limiti.

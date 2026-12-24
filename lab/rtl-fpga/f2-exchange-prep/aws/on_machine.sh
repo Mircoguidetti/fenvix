@@ -5,6 +5,8 @@
 #   <payload> prepare      drivers, huge pages, FPGA image $FNX_AGFI. Exit code not 0: no run
 #   <payload> run          the run. It must add something to $FNX_OUT/progress.txt at least every STALL_MIN minutes, or it is stopped.
 #   everything it leaves in $FNX_OUT goes to S3: a copy every PARTIAL_EVERY_MIN, and all of it at the end, however the run ends.
+#   S3 takes 5 GB in one file: when the archive is bigger, the files over 100 MB stay out and are lost with the machine (their names go in
+#   left-out.txt). A payload with big results must keep them under 100 MB each and 5 GB in all, compressed.
 #   To stop it: SIGTERM to all its processes, SIGKILL 60 s later. On SIGTERM it should turn the exchange off (contract, rule 8).
 # Prints FNX|... lines on the console of the machine, which launch.sh and collect.sh read.
 D=${FNX_DIR:-/root/fnx}; mkdir -p "$D/files" "$D/out"; exec >> "$D/on_machine.log" 2>&1
@@ -17,7 +19,15 @@ now() { echo $(($(date +%s) - T0)); }
 say() { echo "FNX|$*" | cut -c1-300 | tee -a "$FNX_LOG" >> "$FNX_CON"; }
 s3() { FNX_SAVE_MAX_S=$1 bash "$D/files/save_dcp.sh" "${@:2}"; }              # s3 <max seconds> check|put ...
 
-pack() { tar -czf "$1" -C "$D" out; [ $? -le 1 ]; }                          # 1: a file changed while it was read; the archive is there
+S3_LIMIT=${FNX_S3_LIMIT:-5000000000}; BIG=${FNX_BIG:-100000000}               # other values only in the tests
+pack() { # pack <archive>. tar 1: a file changed while it was read; the archive is there
+  : > "$D/left-out.txt"; rm -f "$FNX_OUT/left-out.txt"
+  tar -czf "$1" -C "$D" out; [ $? -le 1 ] || return 1
+  [ "$(stat -c %s "$1")" -ge "$S3_LIMIT" ] || return 0
+  (cd "$D" && find out -type f -size "+${BIG}c") > "$D/left-out.txt"; cp "$D/left-out.txt" "$FNX_OUT/"
+  say "ERRORE|risultati troppo grandi per S3|restano fuori $(grep -c . "$D/left-out.txt") file, elenco in left-out.txt"
+  tar -czf "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out; [ $? -le 1 ]
+}
 
 finish() { # finish <outcome>: results on S3, then off. If S3 does not take them: try again for HOLD_MIN, never past the cap
   local outcome=$1 saved=no hold end=$((OFF_AFTER_MIN * MIN_S))
@@ -26,7 +36,7 @@ finish() { # finish <outcome>: results on S3, then off. If S3 does not take them
   save() { # save <seconds for each file>: what is already done is not done again
     if [ ! -s "$D/DONE" ]; then
       pack "$D/results.tar.gz" || { say "ERRORE|archivio dei risultati non riuscito"; : > "$D/partial.tar.gz"; return 1; }          # room on the disk for the next time
-      printf 'sha256=%s\nsize=%s\noutcome=%s\nseconds=%s\ncommit=%s\nagfi=%s\n' "$(sha256sum "$D/results.tar.gz" | cut -c1-64)" "$(stat -c %s "$D/results.tar.gz")" "$outcome" "$(now)" "$FNX_SHA" "${FNX_AGFI:-}" > "$D/DONE"
+      printf 'sha256=%s\nsize=%s\noutcome=%s\nseconds=%s\ncommit=%s\nagfi=%s\nleft_out=%s\n' "$(sha256sum "$D/results.tar.gz" | cut -c1-64)" "$(stat -c %s "$D/results.tar.gz")" "$outcome" "$(now)" "$FNX_SHA" "${FNX_AGFI:-}" "$(grep -c . "$D/left-out.txt")" > "$D/DONE"
     fi
     s3 "$1" put "$FNX_BUCKET" "$D/results.tar.gz" "results/$FNX_RUN/results.tar.gz" && s3 "$1" put "$FNX_BUCKET" "$D/DONE" "results/$FNX_RUN/DONE"
   }

@@ -91,16 +91,38 @@ FUNCTIONS = {'r_new': (P, [I, I, U64, P, I]), 'r_error': (ctypes.c_char_p, []), 
 _LIB = {}
 
 
-def library(conf, W, lim, broken=False):
-    """broken: a machine that sends without looking at the credits"""
+CORE, EXCHANGE = 'core-v4/rtl/', 'scambio-pcim/rtl/'
+BROKEN = {             # the real circuit with one thing wrong: what an FPGA that misbehaves would do
+    'sends without credits': (CORE + 'fnx4_passo.sv', 'lib_credito = occupati[lv] < q_max;', "lib_credito = 1'b1;"),
+    'one copy more than the credits': (CORE + 'fnx4_passo.sv', 'lib_credito = occupati[lv] < q_max;', 'lib_credito = occupati[lv] <= q_max;'),
+    'does not wait for the lots': (CORE + 'fnx4_passo.sv', ' || (pronti[lv] != 0);', " || 1'b1;"),
+    'does not wait for the stop lot': (CORE + 'fnx4_passo.sv', '(!ha_fermata || f_v[j[0]])', "1'b1"),
+    'ends without its last lots': (CORE + 'fnx4_passo.sv', 'cons_ferma && attesi == 0', "cons_ferma"),
+    'does not look at the stop word': (CORE + 'fnx4_passo.sv', '|(ferm_w & maschera)', "1'b0"),
+    'a lot before its turn is used at once': (CORE + 'fnx4_consegna.sv', "aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);", "aperto <= 1'b1;"),
+    'lots before the start are thrown away': (CORE + 'fnx4_consegna.sv', "nuova <= !d_corsa[15] && d_corsa != 0;", "nuova <= 1'b0;"),
+    'two credits for a lot': (CORE + 'fnx4_consegna.sv', "+ {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};", "+ {1'b0, ef.v && ef.ultimo && ef.l == LB'(i), 1'b0};"),
+    'the credit before the lot is used': (CORE + 'fnx4_consegna.sv', "{2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};", "{2'b0, esce && sl == LB'(i)};"),
+    'the bell tells one line too many': (EXCHANGE + 'fnxs_receive.sv', "head_from[v_p] <= head_from[v_p] + 24'(m_n) + 24'd1;", "head_from[v_p] <= head_from[v_p] + 24'(m_n) + 24'd2;"),
+    'does not look at the CRC': (EXCHANGE + 'fnxs_receive.sv', 'wire           v_good = !spoiled && crc_advance(m_s) == m_u;', 'wire           v_good = !spoiled;'),
+    'does not look at the session': (EXCHANGE + 'fnxs_receive.sv', "r1_d[31:16] == session && r1_d[55:32]", 'r1_d[55:32]'),
+    'does not look at the room in the ring': (EXCHANGE + 'fnxs_send.sv', "wire          t_full = t_used + 24'(t_lines) > (24'd1 << ring_a);", "wire          t_full = 1'b0;"),
+}
+
+
+def library(conf, W, lim, broken=None):
+    """broken: a name of BROKEN"""
     r4 = rtl4
     par = dict({k: conf[k] for k in ('NX', 'NY', 'L', 'DP')}, W=W, HR=1, **{r4.PARAMETRI[k]: v for k, v in lim.items() if k in r4.PARAMETRI})
-    source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI if not (broken and n == 'fnx4_passo.sv')),
+    source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI),
               *(os.path.join(real_cores.RTL, n) for n in ('fnxs_exchange.sv', 'fnxs_send.sv', 'fnxs_receive.sv')),
               *(os.path.join(cores.RTL, n) for n in cores.OURS), *(os.path.join(SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
     if broken:
-        source.insert(2, os.path.join(BUILD, 'no-credits', 'fnx4_passo.sv'))
-        patches.write(source[2], patches.patched(os.path.join(r4.RTL, 'fnx4_passo.sv'), [('lib_credito = occupati[lv] < q_max;', "lib_credito = 1'b1;")]))
+        path, old, new = BROKEN[broken]
+        i = next(i for i, x in enumerate(source) if os.path.basename(x) == os.path.basename(path))
+        text = patches.patched(source[i], [(old, new)])
+        source[i] = os.path.join(BUILD, 'broken-' + broken.replace(' ', '-'), os.path.basename(path))
+        patches.write(source[i], text)
     bench = os.path.join(patches.EXCHANGE, 'bench')
     c_files = [os.path.join(cores.HOST, 'exchange_platform.c'), *(os.path.join(HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
     others = [os.path.join(ROOT, 'bench', 'replay_bench.cpp'), os.path.join(bench, 'memory.h'), *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
@@ -174,7 +196,7 @@ class Recorded:
 class Replay:
     """One FPGA of a Recorded, simulated, and the others fake."""
 
-    def __init__(self, rec, real, seed, times=None, every=None, a=11, turn_on=True, broken=False):
+    def __init__(self, rec, real, seed, times=None, every=None, a=11, turn_on=True, broken=None):
         r = random.Random(f'replay {seed} {real}')
         self.rec, self.real, self.v, self.b = rec, real, library(rec.conf, rec.m.p.W, rec.car.lim, broken), None
         self.times, self.a = times or real_cores.random_times(r), a

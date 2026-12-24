@@ -109,7 +109,9 @@ def bucket(st, p):
 
 
 def ListBuckets(st, p):
-    return {"Buckets": [{"Name": b, "CreationDate": stamp()} for b in sorted(st["buckets"])]}
+    ghosts = st.get("ghosts", [])                                               # just deleted, and still in the list for a few times
+    st["ghosts"] = [[b, n - 1] for b, n in ghosts if n > 1]
+    return {"Buckets": [{"Name": b, "CreationDate": stamp()} for b in sorted([*st["buckets"], *(b for b, _ in ghosts)])]}
 
 
 def CreateBucket(st, p):
@@ -186,6 +188,7 @@ def DeleteObject(st, p):
 def DeleteBucket(st, p):
     need(not bucket(st, p)["objects"], "BucketNotEmpty")
     del st["buckets"][p["Bucket"]]
+    st["ghosts"] = [[p["Bucket"], st.get("ghost_lists", 0)]] if st.get("ghost_lists") else []
     return {}
 
 
