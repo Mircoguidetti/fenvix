@@ -1,8 +1,12 @@
 # Contratto `SCAMBIO.md` v1: lo scambio fra FPGA avviato dalle FPGA (PCIM), 23/12/2026
 
 Padrone: questo lavoro (fase 3, passo 3 di `PIANO-v4.md`), finché il pezzo non entra nella CL. Il codice che lo segue: `lab/rtl-fpga/scambio-pcim/`
-(`rtl/fnxs_scambio.sv` la parte FPGA, `host/fnxs_host.h` la parte host). Come è fatto dentro e come è provato: `PROGETTO-scambio.md`.
+(`rtl/fnxs_exchange.sv` la parte FPGA, `host/fnxs_host.h` la parte host). Come è fatto dentro e come è provato: `PROGETTO-scambio.md`.
 Vale per il core v4 e per la strada B (il core di oggi che manda mentre calcola): §6.
+
+**Parole di questo contratto e nomi nel codice**, che dal 24/12/2026 è in inglese (il formato e i numeri non cambiano; tutti i nomi in `NOMI-inglese.md`): anello = `ring`, campanello = `bell`, `coda` = `tail`, `letto` = `head`,
+`segno` = `FNXS_MAGIC`, `sessione` = `session`, `righe` = `lines`, `lotto` = `lot`, `corsa` = `run`, `acceso` = `on` (`FNXS_ON`), `fermo` = `stopped` (`FNXS_STOPPED`), niente da mandare = `idle` (`FNXS_IDLE`), rilettura = `reread`, sguardo = `poll`.
+Le porte verso il core (`tx_*`, `rx_*`, `cr_*`, `cred_*`) tengono i nomi del core v4.
 
 ## 1. L'idea in breve
 Ogni coppia ordinata (chi manda, chi riceve) ha un **anello** di righe da 64 B nella memoria dell'host. Chi manda ci scrive **messaggi**: una riga di testata più
@@ -67,7 +71,7 @@ Perché una riga in più e non bit rubati ai dati: le 32 parole riempiono la rig
 6. **Me stesso non è un partecipante.** Righe e crediti che una FPGA manda a sé stessa (la fermata, ISA v4 §5.1) tornano sempre indietro dentro il modulo. Il suo +6 (§5) si ignora, e il modulo
    non scrive e non suona mai a sé stesso: nella sua riga di campanelli il posto n è dell'host.
 7. **Accendere e spegnere, in quest'ordine.** Ogni accensione usa una sessione nuova.
-   1. Spegnere tutte le FPGA **della macchina**, anche quelle che questo programma non usa e che uno di prima può aver lasciato accese (registro 2 a 0; nella parte host il campo `tutte`), e aspettare `fermo` da tutte (registro 3 uguale a 2: se la CL non risponde la shell può dare `0xFFFFFFFF`, come fa sul BAR4, spec r. 219, e non vuol dire ferma; per l'OCL non è scritto). Da spento `tx_pronto`, `cr_pronto`, `rx_v` e `cred_v` sono 0, e il modulo butta quello che ha dentro.
+   1. Spegnere tutte le FPGA **della macchina**, anche quelle che questo programma non usa e che uno di prima può aver lasciato accese (registro 2 a 0; nella parte host il campo `all`), e aspettare `fermo` da tutte (registro 3 uguale a 2: se la CL non risponde la shell può dare `0xFFFFFFFF`, come fa sul BAR4, spec r. 219, e non vuol dire ferma; per l'OCL non è scritto). Da spento `tx_pronto`, `cr_pronto`, `rx_v` e `cred_v` sono 0, e il modulo butta quello che ha dentro.
    2. Se il trasporto non era vuoto (ISA v4 §5.6: di ogni lotto, **compresi quelli mandati dall'host**, sono tornati tutti i crediti), lotti e crediti in viaggio **si sono persi**: `rst` a **tutti** i core, prima di riaccendere. Il `rst` del core è **separato**
       da quello del modulo, che non si azzera mai con letture o scritture in volo.
    3. Aspettare 1 ms (una scrittura potrebbe vedersi dopo `BRESP`, §7). Solo adesso la memoria si può azzerare o liberare.
@@ -80,7 +84,7 @@ Perché una riga in più e non bit rubati ai dati: le 32 parole riempiono la rig
 9. **Dopo un errore 1, 2, 3, 4 o 6 la corsa non vale:** l'host rifà la regola 7 dal punto 1, con `rst` e caricamento. Una riga persa (errore 1) non torna: chi legge la rilegge finché non si spegne. Se `fermo` non arriva entro 1 s
    il bus è scaduto e si ricarica l'AFI (spec della shell r. 304).
 
-## 5. Il modulo `fnxs_scambio`
+## 5. Il modulo `fnxs_exchange`
 Un solo clock, lo stesso della CL (`clk_main_a0`); `rst` attivo alto.
 
 | Gruppo | Segnali | Note |
@@ -99,7 +103,7 @@ Un solo clock, lo stesso della CL (`clk_main_a0`); `rst` attivo alto.
 | 0 | identità `0x464E5853` ("FNXS"), sola lettura |
 | 1 | versione del formato (1), sola lettura |
 | 2 | comando: bit 0 `acceso`. Da 0 a 1 fa ripartire tutto da `pos` 0. Vale solo da `fermo` |
-| 3 | stato: bit 0 acceso; bit 1 `fermo` (niente in volo sul bus: solo da spento); bit 2 niente da mandare: righe, crediti e campanelli nuovi sono già stati dati al bus, cioè `AWVALID` si è alzato (quelli ripetuti non contano) |
+| 3 | stato: bit 0 acceso; bit 1 `fermo` (niente in volo sul bus: solo da spento); bit 2 niente da mandare: righe, crediti e campanelli nuovi sono già stati dati al bus, cioè `AWVALID` si è alzato (quelli ripetuti non contano). Con un registro fra il modulo e la shell (`exchange_shell`) vuol dire "dati al registro": alla shell `AWVALID` può alzarsi un po' dopo. Nessuna regola di questo contratto ci si appoggia |
 | 4 | errori (i bit scritti a 1 si spengono): 0 registro scritto da acceso (tranne 2, 4 e 7, che si possono sempre scrivere; 1 nel registro 2 da acceso non fa niente), o accensione prima di `fermo`: la scrittura si ignora; 1 `BRESP` diverso da 0; 2 `RRESP` diverso da 0; 3 riga o credito per un partecipante non attivo (buttati); 4 lotto uscito male dalla macchina (righe non in ordine o mescolate, o più di 255: **il lotto si butta tutto**, fino al primo `tx_ultima` compreso; di un lotto per sé stessa si buttano la riga sbagliata e quelle dopo); 5 campanello impossibile (`coda` o `letto` oltre l'anello: ignorato); 6 un partecipante che rilegge da 2-3 ms senza andare avanti (più del ritardo ammesso al §7) |
 | 5 | bit 2-0 numero di questa FPGA; bit 11-8 A |
 | 6 | sessione (16 bit) |
@@ -113,7 +117,7 @@ Un solo clock, lo stesso della CL (`clk_main_a0`); `rst` attivo alto.
 - **un campanello** è una battuta sola: `AWADDR` = riga dei campanelli + 8 × posto, cioè l'indirizzo vero del primo byte scritto (ERRATA r. 10; AWS fa così in `sde_wb.sv` r. 480 e 655), `AWLEN` = 0, `AWSIZE` = 6, `WSTRB` = 0xFF << (8 × posto);
 - **mai due letture in volo con lo stesso `ARID`, e al più 32 in volo** (ERRATA): il modulo usa `ARID` 0-23 per le righe e 24-31 per i campanelli, e accetta le risposte in
   qualunque ordine, anche mescolate;
-- `RREADY` e `BREADY` sempre alti: una lettura parte solo se il suo posto nel buffer c'è già. `WVALID` si alza pochi cicli dopo `AWVALID`, **senza aspettare `AWREADY`** (AXI4, IHI0022K A3.5.1: chi manda non può aspettarlo, chi riceve può aspettare `WVALID`): i dati sono già nel modulo. Quindi il limite di 8 µs dipende solo dalla shell.
+- `RREADY` e `BREADY` sempre alti: una lettura parte solo se il suo posto nel buffer c'è già. `WVALID` si alza pochi cicli dopo `AWVALID`, **senza aspettare `AWREADY`** (AXI4, IHI0022K A3.5.1: chi manda non può aspettarlo, chi riceve può aspettare `WVALID`): i dati sono già nel modulo. Questo vale alle porte `m_*` del modulo: con un registro per canale in mezzo (`exchange_shell`) il dato può arrivare alla shell prima del suo indirizzo, e AXI4 lo permette. Quindi il limite di 8 µs dipende solo dalla shell.
 
 ## 6. La strada B
 Il formato non dice niente su come il core fa le righe. Per la strada B, che riceve a motore fermo:

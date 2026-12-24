@@ -1,3 +1,31 @@
+# Due pezzi della stessa corsa di prove.py: il primo si è fermato ai core veri (mancava un file nella copia), poi `prove.py vere durata`. Per questo "durata: 4 casi" c'è due volte e i secondi sono solo del secondo pezzo.
+bene  verilator --lint-only -Wall 
+bene  fnxs_crc.svh è quello che scrive genera_crc.py 
+bene  fnxs_host.h in C11 senza avvisi 
+bene  fnxs_host.h in C11 con SSE4.2 senza avvisi 
+bene  fnxs_host.h in C++17 senza avvisi 
+bene  dirette: 43 corse, 0 sbagliate, 3076808 cicli, 5063 lotti, 5141 crediti, 5 riletture
+bene  dirette (giro della posizione): 43 corse, 0 sbagliate, 3076808 cicli, 5063 lotti, 5141 crediti, 5 riletture
+bene  caso: 400 corse, 0 sbagliate, 23491923 cicli, 234834 lotti, 234834 crediti, 18575 riletture
+bene  ordine: 100 corse, 0 sbagliate, 5041795 cicli, 23621 lotti, 23621 crediti, 58418 riletture
+bene  lontane: 100 corse, 0 sbagliate, 41074570 cicli, 90572 lotti, 90572 crediti, 36585 riletture
+bene  rxpronto: 100 corse, 0 sbagliate, 9255273 cicli, 60738 lotti, 60738 crediti, 6836 riletture
+bene  pieno: 60 corse, 0 sbagliate, 8255866 cicli, 5768 lotti, 5768 crediti, 218 riletture
+bene  mestesso: 60 corse, 0 sbagliate, 4042895 cicli, 9985 lotti, 9985 crediti, 439 riletture
+bene  spegni: 100 corse, 0 sbagliate, 18568029 cicli, 94006 lotti, 88731 crediti, 105574 riletture
+bene  caso (giro della posizione): 100 corse, 0 sbagliate, 6614451 cicli, 67888 lotti, 67888 crediti, 4417 riletture
+bene  ordine (giro della posizione): 40 corse, 0 sbagliate, 2303998 cicli, 9666 lotti, 9666 crediti, 24693 riletture
+bene  spegni (giro della posizione): 30 corse, 0 sbagliate, 4517906 cicli, 28355 lotti, 26891 crediti, 20807 riletture
+bene  durata: 4 casi
+bene  durata: 4 casi
+bene  macchine v4 vere, circuiti: 31 programmi, 29 saltati (non compilano con queste misure), 0 sbagliati, 869518 cicli, 3039 lotti con l'host, 4927 riletture
+bene  macchine v4 vere, densi: 100 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 3293484 cicli, 13530 lotti con l'host, 38517 riletture
+bene  macchine v4 vere, cadute: 60 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 2688235 cicli, 8593 lotti con l'host, 17851 riletture
+bene  macchine v4 vere, partenze: 30 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 900474 cicli, 2912 lotti con l'host, 8924 riletture
+bene  macchine v4 vere, uscite: 20 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 386855 cicli, 870 lotti con l'host, 0 riletture
+bene  macchine v4 vere, ingressi: 30 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 897951 cicli, 2075 lotti con l'host, 0 riletture
+bene  macchine v4 vere, host caduto e core senza `rst` (guasto apposta): preso 8 volte su 8
+TUTTO BENE in 141 s con 4 processi
 # Rocket a 64 core, k 96 (A2-k96-a-a0.txt)
 k 1.00, extra 0 cicli, 10 giri
 un lotto da 1 righe                tutto   535-  580 (media   559)  dall'ultima riga uscita: prima entrata   535-  580, ultima   535-  580

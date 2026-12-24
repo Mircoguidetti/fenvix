@@ -15,7 +15,7 @@ Codice, in inglese: `lab/rtl-fpga/exchange-shell/` (parte da `README.md`). Piano
 ## 1. Che cosa c'è
 | File | Che cosa fa |
 | --- | --- |
-| `rtl/exchange_shell.sv` | avvolge `fnxs_scambio`: registri sull'OCL, bus sulle porte `cl_sh_pcim_*` / `sh_cl_pcim_*` di `cl_ports.vh` |
+| `rtl/exchange_shell.sv` | avvolge `fnxs_exchange`: registri sull'OCL, bus sulle porte `cl_sh_pcim_*` / `sh_cl_pcim_*` di `cl_ports.vh` |
 | `rtl/exchange_ocl_tap.sv` | sta sull'OCL davanti alla CL: 0x200-0x3FF allo scambio, il resto passa uguale. La CL non cambia |
 | `rtl/exchange_skid.sv` | il registro in mezzo, uno per canale |
 | `host/exchange_platform.{h,c}` | `xs_open` e `xs_close`: lucchetto, elenco delle FPGA, spegnimento di tutte, file degli anelli, bus master |
@@ -72,8 +72,8 @@ La banda scende di meno dell'1% (16.660 → 16.785 cicli per lo stesso traffico)
 **Da fare da chi tiene quei file (non li ho toccati):**
 - **CL:** un bit di comando per il `rst` dei soli core, separato da quello del modulo (contratto, regola 7).
 - **`CL.md` §2:** 0x200-0x3FF ai registri dello scambio: 0x200 + 4 × registro, 104 registri fino a 0x39C, poi si legge 0. Una scrittura con `WSTRB` non pieno non fa niente. È una proposta.
-- **`SCAMBIO.md` §5, registro 3, bit 2:** con il registro in mezzo "già dati al bus" vuol dire "dati al registro", non "`AWVALID` alzato sulla shell". Nessuna regola ci si appoggia.
-- **`SCAMBIO.md` riga 116 (`WVALID` dopo `AWVALID`):** alle porte della shell non vale più. Con un registro per canale il dato di un gruppo può arrivare prima del suo indirizzo (MISURATO dai due revisori: 1-2 gruppi alla volta, mai senza il modulo). AXI4 lo permette, e l'esempio di AWS ha lo stesso registro su ogni canale.
+- **`SCAMBIO.md` §5, registro 3, bit 2** (scritto nel contratto il 24/12): con il registro in mezzo "già dati al bus" vuol dire "dati al registro", non "`AWVALID` alzato sulla shell". Nessuna regola ci si appoggia.
+- **`SCAMBIO.md` §5, `WVALID` dopo `AWVALID`** (scritto nel contratto il 24/12): alle porte della shell non vale più. Con un registro per canale il dato di un gruppo può arrivare prima del suo indirizzo (MISURATO dai due revisori: 1-2 gruppi alla volta, mai senza il modulo). AXI4 lo permette, e l'esempio di AWS ha lo stesso registro su ogni canale.
 - **Programma host:** `xs_open` va chiamata prima di riservare molta memoria. La funzione di AWS che prende gli indirizzi fissa in RAM tutta la memoria che il programma ha in quel momento (MISURATO: 512 MiB riservati e mai usati diventano 529 MB occupati).
 - **Sintesi:** se il registro in mezzo tiene basso il clock, al suo posto va `axi_register_slice` di Xilinx: cambia solo `exchange_skid.sv`.
 

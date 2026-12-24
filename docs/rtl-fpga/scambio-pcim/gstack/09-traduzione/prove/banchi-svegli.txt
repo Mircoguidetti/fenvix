@@ -1,0 +1,45 @@
+# exchange_bench: v_output rovinata apposta (w[0] ^= 1). all_tests.py real --quick
+FAIL  real v4 machines, circuits: 0 programs, 2 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  real v4 machines, dense: 0 programs, 0 skipped (they do not compile for these sizes), 10 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  real v4 machines, crashes: 0 programs, 0 skipped (they do not compile for these sizes), 6 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  real v4 machines, starts: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  real v4 machines, outputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  real v4 machines, inputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+ok    real v4 machines, host crashed and cores without `rst` (fault on purpose): caught 4 times out of 4
+FAIL: 32 in 38 s with 4 processes
+1
+# la stessa, run_tests.py plain cores --quick
+FAIL  v4 cores (HR = 1, DT = 2) on the exchange alone, circuits: 0 programs, 2 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) on the exchange alone, dense: 0 programs, 0 skipped (they do not compile for these sizes), 10 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) on the exchange alone, host crashes: 0 programs, 0 skipped (they do not compile for these sizes), 6 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) on the exchange alone, starts: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) on the exchange alone, outputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) on the exchange alone, inputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+ok    v4 cores (HR = 1, DT = 2) on the exchange alone: the fault "no core reset after a crash": seen 4 times of 4
+FAIL  v4 cores (HR = 1, DT = 2) on the exchange alone, in all: 0 programs, 32 wrong, 2 skipped
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, circuits: 0 programs, 2 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, dense: 0 programs, 0 skipped (they do not compile for these sizes), 10 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, host crashes: 0 programs, 0 skipped (they do not compile for these sizes), 6 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, starts: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, outputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, inputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c: the fault "no core reset after a crash": seen 4 times of 4
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, in all: 0 programs, 32 wrong, 2 skipped
+FAILED: 14 in 115 s with 4 processes
+1
+# in exchange_shell.sv m_awsize e m_awburst scambiati. run_tests.py cores --quick
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, circuits: 0 programs, 2 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, dense: 0 programs, 0 skipped (they do not compile for these sizes), 10 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, host crashes: 0 programs, 0 skipped (they do not compile for these sizes), 6 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, starts: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, outputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, inputs: 0 programs, 0 skipped (they do not compile for these sizes), 4 wrong, 0 cycles, 0 lots with the host, 0 rereads
+ok    v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c: the fault "no core reset after a crash": seen 4 times of 4
+FAIL  v4 cores (HR = 1, DT = 2) through exchange_shell and exchange_platform.c, in all: 0 programs, 32 wrong, 2 skipped
+    circuits 0: Difference: cycle 8591: bus | cycle 8591: FPGA 0: wrong AWSIZE or AWBURST
+    circuits 1: Difference: cycle 8348: bus | cycle 8348: FPGA 0: wrong AWSIZE or AWBURST
+    circuits 3: Difference: cycle 8348: bus | cycle 8348: FPGA 0: wrong AWSIZE or AWBURST
+    circuits 5: Difference: cycle 8348: bus | cycle 8348: FPGA 0: wrong AWSIZE or AWBURST
+      [cores: 66 s]
+FAILED: 7 in 66 s with 4 processes
+1

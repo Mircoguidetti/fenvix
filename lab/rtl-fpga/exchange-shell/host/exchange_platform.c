@@ -45,7 +45,7 @@ static void write_register(void *ctx, int fpga, unsigned reg, uint32_t v) {
   if (fpga_pci_poke(m->bar[fpga], XS_REGISTERS + 4 * reg, v) != 0) m->register_errors++;
   /* On and off: the next read must see it. PCIe keeps the order; what the shell does between its write and read channels is not
    * documented, so one read is spent to let the write land. */
-  if (reg == FNXS_R_COMANDO) (void)read_register(ctx, fpga, FNXS_R_ID);
+  if (reg == FNXS_R_COMMAND) (void)read_register(ctx, fpga, FNXS_R_ID);
 }
 
 static void wait_us(void *ctx, unsigned us) {
@@ -119,7 +119,7 @@ static int list_fpgas(struct xs_machine *m, const struct xs_config *c, const cha
       fpga_pci_detach(bar);
       return fail(m, "slot %d does not answer on BAR0: load its AFI again", slot);
     }
-    if (id != FNXS_IDENTITA) { fpga_pci_detach(bar); continue; }                   /* an AFI without the exchange */
+    if (id != FNXS_IDENTITY) { fpga_pci_detach(bar); continue; }                   /* an AFI without the exchange */
     device[m->attached] = info.spec.map[FPGA_APP_PF];
     m->slot[m->attached] = slot;
     m->bar[m->attached++] = bar;
@@ -176,8 +176,8 @@ static int map_ring(struct xs_machine *m, const char *dir, int reader) {
   if (pa == 0 || pa % XS_PAGE != 0) return fail(m, "%s: physical address 0x%llx is not usable (root is needed)", path, (unsigned long long)pa);
   /* on an error node[] stays -1 */
   (void)syscall(SYS_get_mempolicy, &m->node[reader], NULL, 0ul, (void *)(uintptr_t)m->va[reader], (unsigned long)(MPOL_F_NODE | MPOL_F_ADDR));
-  m->host.vir[reader] = (uint8_t *)(uintptr_t)m->va[reader];
-  m->host.fis[reader] = pa;
+  m->host.virt[reader] = (uint8_t *)(uintptr_t)m->va[reader];
+  m->host.phys[reader] = pa;
   return 0;
 }
 
@@ -202,20 +202,20 @@ static void release(struct xs_machine *m) {
   for (int i = 0; i < 9; i++) {
     if (m->va[i]) (void)fpga_dma_mem_unmap(&m->va[i], XS_PAGE);
     if (m->ring_fd[i] >= 0) close(m->ring_fd[i]);
-    m->va[i] = 0; m->ring_fd[i] = -1; m->host.vir[i] = NULL; m->host.fis[i] = 0;
+    m->va[i] = 0; m->ring_fd[i] = -1; m->host.virt[i] = NULL; m->host.phys[i] = 0;
   }
   while (m->attached > 0) fpga_pci_detach(m->bar[--m->attached]);
-  m->host.n = m->host.tutte = 0;            /* fnxs_accendi refuses to start on a closed machine */
+  m->host.n = m->host.all = 0;            /* fnxs_turn_on refuses to start on a closed machine */
   if (m->lock_fd >= 0) close(m->lock_fd);
   m->lock_fd = -1;
 }
 
 static int stop_all(struct xs_machine *m) {
   int len = 0;
-  if (fnxs_spegni(&m->host) == 0) return 0;
+  if (fnxs_turn_off(&m->host) == 0) return 0;
   len = snprintf(m->error, sizeof m->error, "FPGAs that do not stop, load their AFI again: slot");
-  for (int i = 0; i < m->host.tutte && len < (int)sizeof m->error; i++)
-    if (fnxs_stato(&m->host, i) != FNXS_FERMO) len += snprintf(m->error + len, sizeof m->error - (size_t)len, " %d", m->slot[i]);
+  for (int i = 0; i < m->host.all && len < (int)sizeof m->error; i++)
+    if (fnxs_status(&m->host, i) != FNXS_STOPPED) len += snprintf(m->error + len, sizeof m->error - (size_t)len, " %d", m->slot[i]);
   return -1;
 }
 
@@ -231,11 +231,11 @@ static int open_steps(struct xs_machine *m, const struct xs_config *c) {
   /* 2 */
   if (find_fpgas(m, c, pci_dir, device)) return -1;
   m->host.p.ctx = m;
-  m->host.p.leggi = read_register;
-  m->host.p.scrivi = write_register;
-  m->host.p.aspetta_us = wait_us;
+  m->host.p.read = read_register;
+  m->host.p.write = write_register;
+  m->host.p.wait_us = wait_us;
   m->host.n = c->fpgas;
-  m->host.tutte = m->attached;
+  m->host.all = m->attached;
   m->host.a = a;
   /* 3. before touching the files: mapping a file writes in it, and an FPGA left on is still using it */
   if (stop_all(m)) return -1;

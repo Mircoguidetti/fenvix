@@ -6,7 +6,7 @@ Nothing here has run on a real F2 yet.
 
 | File | What it is |
 | --- | --- |
-| `rtl/exchange_shell.sv` | the module to put in the CL: `fnxs_scambio`, its registers on the OCL, its AXI on the PCIM ports |
+| `rtl/exchange_shell.sv` | the module to put in the CL: `fnxs_exchange`, its registers on the OCL, its AXI on the PCIM ports |
 | `rtl/exchange_ocl_tap.sv` | sits on the OCL in front of the CL: 0x200-0x3FF to the exchange, the rest goes through unchanged |
 | `rtl/exchange_skid.sv` | the register slice, one per PCIM channel |
 | `host/exchange_platform.{h,c}` | finds the FPGAs, turns them all off, maps the rings, turns the bus masters on, fills in `struct fnxs_host` |
@@ -29,7 +29,7 @@ struct xs_machine m;
 struct xs_config c = {.fpgas = 8, .machine_fpgas = 8};
 if (xs_open(&m, &c)) die(m.error);        /* every FPGA is off, the rings are mapped */
 /* reset every core here: that bit belongs to the CL */
-if (fnxs_accendi(&m.host)) die("...");    /* then load the cores, then fnxs_manda, fnxs_ricevi, ... */
+if (fnxs_turn_on(&m.host)) die("...");    /* then load the cores, then fnxs_send, fnxs_receive, ... */
 xs_close(&m);
 ```
 Call `xs_open` before reserving a lot of memory: the AWS call that maps the rings locks in RAM everything the program has.

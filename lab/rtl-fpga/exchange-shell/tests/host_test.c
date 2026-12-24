@@ -33,8 +33,8 @@ static void check_released(void) {
   CHECK(fake->bars_open == 0);
   CHECK(open_files() == files_before);
   CHECK(m.lock_fd == -1);
-  for (int i = 0; i < 9; i++) CHECK(m.ring_fd[i] == -1 && m.va[i] == 0 && !m.host.vir[i]);
-  CHECK(fnxs_accendi(&m.host) == -1);
+  for (int i = 0; i < 9; i++) CHECK(m.ring_fd[i] == -1 && m.va[i] == 0 && !m.host.virt[i]);
+  CHECK(fnxs_turn_on(&m.host) == -1);
 }
 static void expect_error(struct xs_config c, const char *words) {
   CHECK(opens(c) == -1);
@@ -46,19 +46,19 @@ static const char *at(const char *word) { const char *p = strstr(fake->log, word
 static void normal(void) {
   fake_new(3, dir);
   CHECK(opens(config(3)) == 0);
-  CHECK(m.host.n == 3 && m.host.tutte == 3 && m.host.a == 11);
+  CHECK(m.host.n == 3 && m.host.all == 3 && m.host.a == 11);
   for (int i = 0; i < 3; i++) {
     CHECK(m.slot[i] == i);
     CHECK(fake_command(i) == (0x0140 | 6));                    /* memory and bus master on, the other bits as they were */
-    CHECK(m.host.fis[i] == 0x4000000000ull + ((uint64_t)(8 - i) << 22));
+    CHECK(m.host.phys[i] == 0x4000000000ull + ((uint64_t)(8 - i) << 22));
   }
-  CHECK(m.host.fis[8] == 0x4000000000ull);
-  CHECK(m.host.vir[3] == NULL && m.host.vir[8] != NULL);
-  for (int i = 0; i < 9; i++) if (m.host.vir[i]) memset(m.host.vir[i], 0x5A, XS_PAGE);              /* every byte is ours */
-  CHECK(fnxs_accendi(&m.host) == 0);
+  CHECK(m.host.phys[8] == 0x4000000000ull);
+  CHECK(m.host.virt[3] == NULL && m.host.virt[8] != NULL);
+  for (int i = 0; i < 9; i++) if (m.host.virt[i]) memset(m.host.virt[i], 0x5A, XS_PAGE);              /* every byte is ours */
+  CHECK(fnxs_turn_on(&m.host) == 0);
   for (int i = 0; i < 3; i++) {
     CHECK(fake->fpga[i].on);
-    CHECK(fake->fpga[i].reg[8] == (uint32_t)(m.host.fis[i] + (1 << 20)) && fake->fpga[i].reg[9] == 0x40);
+    CHECK(fake->fpga[i].reg[8] == (uint32_t)(m.host.phys[i] + (1 << 20)) && fake->fpga[i].reg[9] == 0x40);
   }
   CHECK(xs_close(&m) == 0);
   for (int i = 0; i < 3; i++) CHECK(!fake->fpga[i].on);
@@ -73,7 +73,7 @@ static void order(void) {                                      /* the memory bit
   CHECK(at("map:0") < at("map:1") && at("map:1") < at("map:8") && at("map:8") < at("command:46"));
   CHECK(strstr(fake->log, "off:0 id:0") != NULL);              /* a read right after the command, to push it in */
   fake->log[0] = 0;
-  CHECK(fnxs_accendi(&m.host) == 0);
+  CHECK(fnxs_turn_on(&m.host) == 0);
   CHECK(strstr(fake->log, "on:0 id:0") != NULL);
   xs_close(&m);
 }
@@ -83,7 +83,7 @@ static void fewer_rings(void) {                                /* a = 9: same fi
   c = config(1);
   c.a = 9;
   CHECK(opens(c) == 0 && m.host.a == 9);
-  CHECK(fnxs_accendi(&m.host) == 0);
+  CHECK(fnxs_turn_on(&m.host) == 0);
   xs_close(&m);
 }
 static void bad_configuration(void) {
@@ -102,7 +102,7 @@ static void skipped_slots(void) {                              /* cleared, and a
   fake->fpga[2].afi = AFI_OTHER;
   fake->fpga[2].reg[0] = 0x464E5833u;                          /* "FNX3", the CL of phase 3 */
   CHECK(opens(config(2)) == 0);
-  CHECK(m.host.tutte == 2 && m.slot[0] == 1 && m.slot[1] == 3);
+  CHECK(m.host.all == 2 && m.slot[0] == 1 && m.slot[1] == 3);
   CHECK(fake_command(0) == 0x0140);
   CHECK(fake->describe_of_empty == 0);
   CHECK(fake->bars_open == 2);
@@ -162,7 +162,7 @@ static void one_left_on(void) {                                /* rule 8: an FPG
   fake_new(4, dir);
   for (int i = 0; i < 4; i++) { fake->fpga[i].on = 1; fake->fpga[i].reg[3] = 5; }
   CHECK(opens(config(1)) == 0);
-  CHECK(m.host.n == 1 && m.host.tutte == 4);
+  CHECK(m.host.n == 1 && m.host.all == 4);
   for (int i = 0; i < 4; i++) CHECK(!fake->fpga[i].on);
   CHECK(fake->mapped_while_on == 0);
   xs_close(&m);
@@ -173,7 +173,7 @@ static void never_stops(void) {
   expect_error(config(1), "load their AFI again: slot 2");
   CHECK(!strstr(fake->log, "map") && fake->mapped_while_on == 0);
   fake_new(2, dir);                                            /* and while closing: said, and the rest is released */
-  CHECK(opens(config(2)) == 0 && fnxs_accendi(&m.host) == 0);
+  CHECK(opens(config(2)) == 0 && fnxs_turn_on(&m.host) == 0);
   fake->fpga[1].never_stops = 1;
   CHECK(xs_close(&m) == -1 && strstr(m.error, "slot 1") && !strstr(m.error, "slot 0"));
   check_released();
@@ -213,19 +213,19 @@ static void configuration_space(void) {
 }
 static void reload(void) {                                     /* the AFI is loaded again: registers at reset, bus master and memory off */
   fake_new(2, dir);
-  CHECK(opens(config(2)) == 0 && fnxs_accendi(&m.host) == 0);
-  CHECK(m.host.sessione == 1);
+  CHECK(opens(config(2)) == 0 && fnxs_turn_on(&m.host) == 0);
+  CHECK(m.host.session == 1);
   CHECK(xs_close(&m) == 0);
   fake_reload(1);
   CHECK(opens(config(2)) == 0);
   CHECK(fake_command(1) == 0x0146);
-  CHECK(fnxs_accendi(&m.host) == 0 && m.host.sessione == 2);   /* one more than the highest */
+  CHECK(fnxs_turn_on(&m.host) == 0 && m.host.session == 2);   /* one more than the highest */
   fake->fpga[1].never_stops = 1;                               /* rule 9: it does not stop; close, load, open */
   CHECK(xs_close(&m) == -1);
   check_released();
   fake->fpga[1].never_stops = 0;
   fake_reload(1);
-  CHECK(opens(config(2)) == 0 && fnxs_accendi(&m.host) == 0);
+  CHECK(opens(config(2)) == 0 && fnxs_turn_on(&m.host) == 0);
   xs_close(&m);
 }
 static void nodes(void) {
@@ -252,11 +252,11 @@ static void register_errors(void) {
   fake_new(1, dir);
   CHECK(opens(config(1)) == 0 && m.register_errors == 0);
   fake->peek_errors = 1;
-  CHECK(m.host.p.leggi(m.host.p.ctx, 0, 0) == 0xFFFFFFFFu);
+  CHECK(m.host.p.read(m.host.p.ctx, 0, 0) == 0xFFFFFFFFu);
   CHECK(m.register_errors == 1);
-  CHECK(m.host.p.leggi(m.host.p.ctx, 0, 0) == FNXS_IDENTITA && m.register_errors == 1);
+  CHECK(m.host.p.read(m.host.p.ctx, 0, 0) == FNXS_IDENTITY && m.register_errors == 1);
   fake->peek_errors = 3;                                       /* an unreadable state is not "stopped" */
-  CHECK(fnxs_spegni(&m.host) == 0 && fake->peek_errors == 0);
+  CHECK(fnxs_turn_off(&m.host) == 0 && fake->peek_errors == 0);
   xs_close(&m);
 }
 static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (double)t.tv_sec * 1e6 + (double)t.tv_nsec / 1e3; }
@@ -267,7 +267,7 @@ static void waits(void) {
     fake->interrupted_sleeps = 3;
     fake->sleeps = 0;
     double t = now();
-    m.host.p.aspetta_us(m.host.p.ctx, us);
+    m.host.p.wait_us(m.host.p.ctx, us);
     CHECK(now() - t >= us);
     CHECK(fake->sleeps == 4);
   }
@@ -290,8 +290,8 @@ static pid_t start_program(int fpgas) {
   fflush(stdout);
   pid_t pid = fork();
   if (pid == 0) {
-    int good = opens(config(fpgas)) == 0 && fnxs_accendi(&m.host) == 0;
-    if (good) memset(m.host.vir[0] + 4096, 0x77, 4096);
+    int good = opens(config(fpgas)) == 0 && fnxs_turn_on(&m.host) == 0;
+    if (good) memset(m.host.virt[0] + 4096, 0x77, 4096);
     ok = good ? 'y' : 'n';
     if (write(ready[1], &ok, 1) != 1) _exit(2);
     pause();
@@ -330,9 +330,9 @@ static void killed(void) {
   CHECK(opens(config(1)) == 0);                                /* the next one uses fewer FPGAs */
   CHECK(fake->mapped_while_on == 0);
   CHECK(!fake->fpga[1].on && !fake->fpga[2].on);
-  CHECK(m.host.vir[0][4096] == 0x77);                          /* the same memory */
-  CHECK(fnxs_accendi(&m.host) == 0 && m.host.sessione == 2);
-  CHECK(m.host.vir[0][4096] == 0);
+  CHECK(m.host.virt[0][4096] == 0x77);                          /* the same memory */
+  CHECK(fnxs_turn_on(&m.host) == 0 && m.host.session == 2);
+  CHECK(m.host.virt[0][4096] == 0);
   xs_close(&m);
 }
 

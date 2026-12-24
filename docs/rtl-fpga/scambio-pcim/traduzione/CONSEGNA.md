@@ -1,31 +1,35 @@
 # Consegna: traduzione in inglese dello scambio fra FPGA
 
-Aggiornato il 24/12/2026, 08:50 UTC. Thread "Traduzione dello scambio fra FPGA".
+Aggiornato il 24/12/2026. Thread "Tradurre lo scambio in inglese".
 
-## A che punto è
-- **Fatto:** letto tutto il codice di `scambio-pcim/` e `exchange-shell/`; verificate le otto trappole dell'incarico, trovate altre sei; scritto il piano; bozza dei nomi.
-- **Non fatto:** revisione del piano, traduzione, prove, documenti. **Nel codice non è cambiato niente:** `lab/rtl-fpga/scambio-pcim/` e `exchange-shell/` sul ramo sono quelli di prima e funzionano.
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato:** il codice inglese è lo stesso programma di quello italiano (sotto, le prove).
+- **NON verificato:** niente di nuovo sulla shell vera di AWS né sul clock. La traduzione non cambia i limiti già scritti in `RISULTATI-scambio.md`.
+- **Pagine grandi vere:** girano su GitHub solo dopo il push su `claude/agenti`; l'esito è nella corsa del workflow `exchange-shell`, non qui.
 
-## File
-- [INCARICO.md](INCARICO.md): il testo dell'incarico, con le otto trappole.
-- [../PIANO-traduzione.md](../PIANO-traduzione.md): il piano, da rivedere.
-- [../NOMI-inglese.md](../NOMI-inglese.md): bozza dei nomi.
-- `../gstack/09-traduzione/lex.py`, `names.py`: i primi due attrezzi (divide i sorgenti in pezzi; elenca i nomi per file).
+## Fatto
+`lab/rtl-fpga/scambio-pcim/` è in inglese: file, moduli, segnali, funzioni, commenti, messaggi, risultati. `lab/rtl-fpga/exchange-shell/` usa i nomi nuovi. La cartella, i formati in memoria, i registri e le porte verso il core non cambiano.
+Nomi vecchi e nuovi: [../NOMI-inglese.md](../NOMI-inglese.md).
 
-## Prossimo passo
-1. Revisione del piano: skill gstack `plan-eng-review` completa e un revisore esterno nuovo, giri fino a "pulito". **Il codice si traduce solo dopo.**
-2. Poi l'ordine è quello di "Come" nel piano: tabelle e traduzione, `compare.py`, confronto a valori fissi, prova dei banchi svegli, prove e guasti, Yosys, documenti, revisione del codice, un solo commit con tutto il codice, pagine grandi su GitHub.
+| Prova | Esito |
+| --- | --- |
+| Stesso codice, pezzo per pezzo (`compare.py`) | 26 file, 59.616 pezzi, 8 programmi Python, 228 guasti: 0 differenze |
+| Vecchio contro nuovo a valori di partenza fissi, tutte le prove | numeri identici in ogni riga, tranne i secondi: [italiano](../gstack/09-traduzione/prove/valori-fissi-italiano.txt), [inglese](../gstack/09-traduzione/prove/valori-fissi-inglese.txt) |
+| Banchi svegli | un'uscita rovinata e un guasto nel modulo per la shell fanno fallire le prove che devono: [righe](../gstack/09-traduzione/prove/banchi-svegli.txt) |
+| Tutte le prove dello scambio | 0 sbagliate, 712 s; stesse righe, corse, programmi e saltati di prima (`results/tests.txt`) |
+| 137 guasti dello scambio | 137 presi su 137, 1.590 s; uno per uno la stessa prova e lo stesso ciclo di prima. Cambia solo un indirizzo rovinato nel guasto 26 (`results/faults.txt`) |
+| Prove di `exchange-shell` | tutte passate, 917 s; ogni conto uguale a prima, cicli compresi (`results/tests.txt`) |
+| 91 guasti di `exchange-shell` | 91 visti su 91, 708 s; uno per uno la stessa prova di prima (`results/faults.txt`) |
+| Area con Yosys | LUT di logica 21.910 invece di 21.815 (+0,4 %), FF, BRAM e LUT di memoria uguali. Non è il circuito: il conto di Yosys dipende dai nomi, soprattutto dall'ordine dei due blocchi ([prova](../gstack/09-traduzione/prove/yosys-nomi.txt)) |
 
-## Comandi per ripartire
-Tutto fuori dal repository, sul ramo `claude/agenti`:
-```
-R=$PWD                                                    # la copia del ramo
-bash $R/lab/rtl-fpga/installa.sh                          # Verilator 5.054, circa 20-30 minuti; poi: . ~/strumenti/ambiente.sh
-bash $R/lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh            # cl_ports.vh, in ~/ext/aws-fpga-f3
-python3 -m venv ~/strumenti/venv-yosys
-~/strumenti/venv-yosys/bin/pip install --only-binary :all: yowasp-yosys==0.72.0.0.post1310
-git clone --depth 1 https://github.com/garrytan/gstack ~/ext/gstack    # 1.114.1.0, commit 225af30
-python3 -B $R/docs/rtl-fpga/scambio-pcim/gstack/09-traduzione/names.py $R/lab/rtl-fpga/scambio-pcim
-```
-SDK di AWS al commit c0671419, con `AWS_FPGA` che lo indica: passo "the AWS SDK" di `.github/workflows/exchange-shell.yml`. Prove di oggi, prima della traduzione: `LEGGIMI.md` di `scambio-pcim` e `README.md` di `exchange-shell`.
-Regola del percorso: `FNXS_CARTELLA` e `XS_BUILD` vanno messe fuori dal repository.
+Nei core veri dello scambio cicli, lotti e riletture sono diversi da quelli salvati il 23/12 (in tutto meno dell'1 %, le riletture di un gruppo fino al 17 %): dopo quella corsa è cambiato il core v4. Il codice inglese con il core di allora dà gli stessi numeri di prima, tutti ([righe](../gstack/09-traduzione/prove/core-di-prima.txt)). La trappola 3, i numeri che cambiano con i nomi, qui non si è vista.
+
+## Revisione
+Quattro giri, tutti PULITI (critici / alti / medi / bassi): piano 0/0/0/3 e 0/0/0/4; codice giro 1 gstack 0/0/1/1 ed esterno 0/0/2/3; giro 2 0/0/2/3. Rapporti: `gstack/10`, `11`, `12`. Giro 3, un revisore nuovo rilegge le correzioni: 0/0/1/3, corretti. Giro 4, un altro revisore rilegge i documenti finali e rifà il confronto: 0/0/0/1, corretto.
+
+## Per chi continua
+- Il core v4, `compilatore-v4/` e gli altri pezzi restano in italiano: non erano in questo lavoro.
+- Chi usa la parte host cambia i nomi delle funzioni con la tabella "Interfaccia per l'host" di `NOMI-inglese.md`.
+- Rifare il confronto: `git archive 53f8414d lab/rtl-fpga | tar -x -C <cartella nuova>`, poi `python3 -B docs/rtl-fpga/scambio-pcim/gstack/09-traduzione/compare.py <cartella nuova>/lab/rtl-fpga lab/rtl-fpga`.
+  Vale finché il codice è quello di questo commit: chi lo cambia dopo non deve tenerlo uguale all'italiano.
+- Prove: `README.md` delle due cartelle. `FNXS_BUILD` e `XS_BUILD` fuori dal repository.

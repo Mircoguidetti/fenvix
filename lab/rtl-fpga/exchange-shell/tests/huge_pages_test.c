@@ -35,10 +35,10 @@ static void killed(const struct xs_config *c) {
   if (pid == 0) {
     if (xs_open(&m, c)) { printf("  %s\n", m.error); fflush(stdout); _exit(1); }
     for (int k = 0; k < 3; k++) {
-      pa[file[k]] = m.host.fis[file[k]];
-      for (size_t i = 0; i < XS_PAGE; i++) m.host.vir[file[k]][i] = pattern(file[k], i);
+      pa[file[k]] = m.host.phys[file[k]];
+      for (size_t i = 0; i < XS_PAGE; i++) m.host.virt[file[k]][i] = pattern(file[k], i);
     }
-    m.host.p.scrivi(m.host.p.ctx, 1, FNXS_R_COMANDO, 1);        /* on, and nobody turns it off */
+    m.host.p.write(m.host.p.ctx, 1, FNXS_R_COMMAND, 1);        /* on, and nobody turns it off */
     kill(getpid(), SIGKILL);
   }
   int status;
@@ -57,16 +57,16 @@ static void killed(const struct xs_config *c) {
   for (int k = 0; k < 3; k++) {
     int f = file[k];
     size_t wrong = 0;
-    CHECK(m.host.fis[f] != 0 && m.host.fis[f] % XS_PAGE == 0);
-    CHECK(m.host.fis[f] == pa[f]);                             /* the same physical page */
-    for (size_t i = 4; i < XS_PAGE; i++) wrong += m.host.vir[f][i] != pattern(f, i);
+    CHECK(m.host.phys[f] != 0 && m.host.phys[f] % XS_PAGE == 0);
+    CHECK(m.host.phys[f] == pa[f]);                             /* the same physical page */
+    for (size_t i = 4; i < XS_PAGE; i++) wrong += m.host.virt[f][i] != pattern(f, i);
     CHECK(wrong == 0);
-    CHECK(*(uint32_t *)(void *)m.host.vir[f] == 0);            /* fact 1 of the plan: the SDK writes 4 bytes. That is why the FPGAs go off first */
+    CHECK(*(uint32_t *)(void *)m.host.virt[f] == 0);            /* fact 1 of the plan: the SDK writes 4 bytes. That is why the FPGAs go off first */
     CHECK(m.node[f] >= 0);
-    printf("  ring %d: physical 0x%llx, node %d\n", f, (unsigned long long)m.host.fis[f], m.node[f]);
+    printf("  ring %d: physical 0x%llx, node %d\n", f, (unsigned long long)m.host.phys[f], m.node[f]);
   }
-  CHECK(m.host.fis[0] != m.host.fis[1] && m.host.fis[1] != m.host.fis[8] && m.host.fis[0] != m.host.fis[8]);
-  CHECK(fnxs_accendi(&m.host) == 0);
+  CHECK(m.host.phys[0] != m.host.phys[1] && m.host.phys[1] != m.host.phys[8] && m.host.phys[0] != m.host.phys[8]);
+  CHECK(fnxs_turn_on(&m.host) == 0);
   CHECK(xs_close(&m) == 0);
   CHECK(before - free_pages() == 3);                           /* closing keeps the files too */
 }

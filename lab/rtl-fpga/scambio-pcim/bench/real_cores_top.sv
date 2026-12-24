@@ -1,6 +1,6 @@
-// Una FPGA delle prove: la macchina v4 vera (core-v4, usata da fuori) attaccata allo scambio, come sarà nella CL. I due `rst` sono
-// separati (contratto, regola 7).
-module vera_top #(
+// One FPGA of the tests: the real v4 machine (core-v4, used from outside) attached to the exchange, as it will be in the CL. The two `rst`
+// are separate (contract, rule 7).
+module real_cores_top #(
   parameter int NX = 2, parameter int NY = 2, parameter int L = 4, parameter int W = 64, parameter int DP = 2, parameter int DT = 1,
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
   parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter logic [2047:0] SENZA_MEM = '0
@@ -24,11 +24,11 @@ module vera_top #(
   logic [31:0] tx_k, rx_k;
   logic [511:0] tx_d, rx_d;
   fnx4_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC),
-                  .NCON(NCON), .NRIGHE(NRIGHE), .SENZA_MEM(SENZA_MEM)) macchina (
+                  .NCON(NCON), .NRIGHE(NRIGHE), .SENZA_MEM(SENZA_MEM)) machine (
     .clk, .rst(rst_core), .h_req, .h_we, .h_addr, .h_wd, .h_ack, .h_rd,
     .tx_v, .tx_pronto, .tx_a, .tx_lotto, .tx_corsa, .tx_k, .tx_riga, .tx_ultima, .tx_d,
     .rx_v, .rx_lotto, .rx_corsa, .rx_k, .rx_riga, .rx_ultima, .rx_d,
     .cr_v, .cr_pronto, .cr_a, .cr_lotto, .cred_v, .cred_lotto, .o_stato, .o_errore, .o_j,
     .o_av(), .o_fine(), .t_wep(), .t_wen(), .t_mwe(), .t_xwe(), .t_wap(), .t_wan(), .t_wdp(), .t_wdn(), .t_mwa(), .t_mwd(), .t_xval());
-  fnxs_scambio scambio (.rx_pronto(1'b1), .*);
+  fnxs_exchange exchange (.rx_pronto(1'b1), .*);
 endmodule

@@ -1,0 +1,384 @@
+"exchange-shell/run_tests.py: '(.+?)\\\\s+tutto\\\\s+(\\\\d+)-\\\\s*(\\\\d+) \\\\(media\\\\s+(\\\\d+)\\\\)' -> '(.+?)\\\\s+total\\\\s+(\\\\d+)-\\\\s*(\\\\d+) \\\\(mean\\\\s+(\\\\d+)\\\\)'"
+"exchange-shell/run_tests.py: '(\\\\d+) corse, (\\\\d+) male, (\\\\d+) cicli, (\\\\d+) lotti, (\\\\d+) crediti, (\\\\d+) riletture' -> '(\\\\d+) runs, (\\\\d+) wrong, (\\\\d+) cycles, (\\\\d+) lots, (\\\\d+) credits, (\\\\d+) rereads'"
+"exchange-shell/run_tests.py: 'FNXS_CARTELLA' -> 'FNXS_BUILD'"
+"exchange-shell/run_tests.py: 'MALE' -> 'FAIL'"
+"exchange-shell/run_tests.py: 'banco' -> 'bench'"
+"exchange-shell/run_tests.py: 'banco.cpp' -> 'bench.cpp'"
+"exchange-shell/run_tests.py: 'cadute' -> 'crashes'"
+"exchange-shell/run_tests.py: 'circuiti' -> 'circuits'"
+"exchange-shell/run_tests.py: 'costruisci.sh' -> 'build.sh'"
+"exchange-shell/run_tests.py: 'densi' -> 'dense'"
+"exchange-shell/run_tests.py: 'dirette' -> 'direct'"
+"exchange-shell/run_tests.py: 'durata' -> 'duration'"
+"exchange-shell/run_tests.py: 'ingressi' -> 'inputs'"
+"exchange-shell/run_tests.py: 'manda' -> 'send'"
+"exchange-shell/run_tests.py: 'partenze' -> 'starts'"
+"exchange-shell/run_tests.py: 'ricevi' -> 'receive'"
+"exchange-shell/run_tests.py: 'riletture' -> 'rereads'"
+"exchange-shell/run_tests.py: 'scambio' -> 'exchange'"
+"exchange-shell/run_tests.py: 'senza rst' -> 'no rst'"
+"exchange-shell/run_tests.py: 'uscite' -> 'outputs'"
+"exchange-shell/tests/cores.py: 'banco' -> 'bench'"
+"exchange-shell/tests/cores.py: 'cadute' -> 'crashes'"
+"exchange-shell/tests/cores.py: 'fnxs_manda.sv' -> 'fnxs_send.sv'"
+"exchange-shell/tests/cores.py: 'fnxs_ricevi.sv' -> 'fnxs_receive.sv'"
+"exchange-shell/tests/cores.py: 'fnxs_scambio.sv' -> 'fnxs_exchange.sv'"
+"exchange-shell/tests/cores.py: 'memoria.h' -> 'memory.h'"
+"exchange-shell/tests/cores.py: 'senza rst' -> 'no rst'"
+"exchange-shell/tests/cores.py: 'vera.cpp' -> 'real_cores.cpp'"
+"exchange-shell/tests/cores.py: 'vera_top' -> 'real_cores_top'"
+"exchange-shell/tests/cores.py: 'vera_top.sv' -> 'real_cores_top.sv'"
+"exchange-shell/tests/patches.py: 'banco' -> 'bench'"
+"exchange-shell/tests/patches.py: 'banco.cpp' -> 'bench.cpp'"
+"exchange-shell/tests/patches.py: 'dirette.h' -> 'direct.h'"
+"exchange-shell/tests/patches.py: 'durata.h' -> 'duration.h'"
+"exchange-shell/tests/patches.py: 'memoria.h' -> 'memory.h'"
+"exchange-shell/tests/patches.py: 'vera.cpp' -> 'real_cores.cpp'"
+"exchange-shell/tests/patches.py: 'vera_top.sv' -> 'real_cores_top.sv'"
+"scambio-pcim/banco/vera.py: ', indirizzo ' -> ', address '"
+"scambio-pcim/banco/vera.py: ', modello ' -> ', model '"
+"scambio-pcim/banco/vera.py: ', uscita ' -> ', output '"
+"scambio-pcim/banco/vera.py: ': macchina ' -> ': machine '"
+"scambio-pcim/banco/vera.py: 'FNXS_CARTELLA' -> 'FNXS_BUILD'"
+"scambio-pcim/banco/vera.py: 'Vvera_top__ALL.a' -> 'Vreal_cores_top__ALL.a'"
+"scambio-pcim/banco/vera.py: 'cadute' -> 'crashes'"
+"scambio-pcim/banco/vera.py: 'circuiti' -> 'circuits'"
+"scambio-pcim/banco/vera.py: 'costruito' -> 'build'"
+"scambio-pcim/banco/vera.py: 'densi' -> 'dense'"
+"scambio-pcim/banco/vera.py: 'fnxs_manda.sv' -> 'fnxs_send.sv'"
+"scambio-pcim/banco/vera.py: 'fnxs_ricevi.sv' -> 'fnxs_receive.sv'"
+"scambio-pcim/banco/vera.py: 'fnxs_scambio.sv' -> 'fnxs_exchange.sv'"
+"scambio-pcim/banco/vera.py: 'libvera.so' -> 'libreal_cores.so'"
+"scambio-pcim/banco/vera.py: 'lucchetto' -> 'lock'"
+"scambio-pcim/banco/vera.py: 'memoria.h' -> 'memory.h'"
+"scambio-pcim/banco/vera.py: 'parola della fermata ' -> 'word of the stop '"
+"scambio-pcim/banco/vera.py: 'partenze' -> 'starts'"
+"scambio-pcim/banco/vera.py: 'stato diverso, FPGA ' -> 'different state, FPGA '"
+"scambio-pcim/banco/vera.py: 'uscite' -> 'outputs'"
+"scambio-pcim/banco/vera.py: 'v_accendi' -> 'v_turn_on'"
+"scambio-pcim/banco/vera.py: 'v_cade' -> 'v_crash'"
+"scambio-pcim/banco/vera.py: 'v_conto' -> 'v_count'"
+"scambio-pcim/banco/vera.py: 'v_corsa' -> 'v_run'"
+"scambio-pcim/banco/vera.py: 'v_errore' -> 'v_error'"
+"scambio-pcim/banco/vera.py: 'v_leggi' -> 'v_read'"
+"scambio-pcim/banco/vera.py: 'v_leggi_tanti' -> 'v_read_many'"
+"scambio-pcim/banco/vera.py: 'v_libera' -> 'v_free'"
+"scambio-pcim/banco/vera.py: 'v_lotti' -> 'v_lots'"
+"scambio-pcim/banco/vera.py: 'v_nuovo' -> 'v_new'"
+"scambio-pcim/banco/vera.py: 'v_passa' -> 'v_pass'"
+"scambio-pcim/banco/vera.py: 'v_prepara' -> 'v_prepare'"
+"scambio-pcim/banco/vera.py: 'v_scritture' -> 'v_writes'"
+"scambio-pcim/banco/vera.py: 'v_svuota' -> 'v_drain'"
+"scambio-pcim/banco/vera.py: 'v_uscita' -> 'v_output'"
+"scambio-pcim/banco/vera.py: 'vera-' -> 'real_cores-'"
+"scambio-pcim/banco/vera.py: 'vera.cpp' -> 'real_cores.cpp'"
+"scambio-pcim/banco/vera.py: 'vera_top' -> 'real_cores_top'"
+"scambio-pcim/banco/vera.py: 'vera_top.sv' -> 'real_cores_top.sv'"
+"scambio-pcim/guasti.py: ' guasti presi su ' -> ' faults caught out of '"
+"scambio-pcim/guasti.py: ' volte: ' -> ' times: '"
+"scambio-pcim/guasti.py: '--processi' -> '--processes'"
+"scambio-pcim/guasti.py: ': esce con ' -> ': exits with '"
+"scambio-pcim/guasti.py: ': non finisce in 120 s' -> ': does not finish in 120 s'"
+"scambio-pcim/guasti.py: 'MALE ' -> 'FAIL '"
+"scambio-pcim/guasti.py: 'SCAPPATO ' -> 'ESCAPED  '"
+"scambio-pcim/guasti.py: 'banco' -> 'bench'"
+"scambio-pcim/guasti.py: 'caso' -> 'random'"
+"scambio-pcim/guasti.py: 'costruisci.sh' -> 'build.sh'"
+"scambio-pcim/guasti.py: 'dirette' -> 'direct'"
+"scambio-pcim/guasti.py: 'guasti.txt' -> 'faults.txt'"
+"scambio-pcim/guasti.py: 'guasto ' -> 'fault '"
+"scambio-pcim/guasti.py: 'guasto' -> 'fault'"
+"scambio-pcim/guasti.py: 'lontane' -> 'far'"
+"scambio-pcim/guasti.py: 'mestesso' -> 'self'"
+"scambio-pcim/guasti.py: 'nessuna prova se ne accorge' -> 'no test notices'"
+"scambio-pcim/guasti.py: 'non si costruisce: ' -> 'does not build: '"
+"scambio-pcim/guasti.py: 'numeri' -> 'numbers'"
+"scambio-pcim/guasti.py: 'ordine' -> 'reorder'"
+"scambio-pcim/guasti.py: 'pieno' -> 'full'"
+"scambio-pcim/guasti.py: 'preso    ' -> 'caught   '"
+"scambio-pcim/guasti.py: 'preso ' -> 'caught '"
+"scambio-pcim/guasti.py: 'risultati' -> 'results'"
+"scambio-pcim/guasti.py: 'rtl/fnxs_manda.sv' -> 'rtl/fnxs_send.sv'"
+"scambio-pcim/guasti.py: 'rtl/fnxs_ricevi.sv' -> 'rtl/fnxs_receive.sv'"
+"scambio-pcim/guasti.py: 'rtl/fnxs_scambio.sv' -> 'rtl/fnxs_exchange.sv'"
+"scambio-pcim/guasti.py: 'rxpronto' -> 'rxready'"
+"scambio-pcim/guasti.py: 'spegni' -> 'stop'"
+"scambio-pcim/prove.py: '  durata: ' -> '  duration: '"
+"scambio-pcim/prove.py: '  macchine v4 vere, ' -> '  real v4 machines, '"
+"scambio-pcim/prove.py: '  macchine v4 vere, host caduto e core senza `rst` (guasto apposta): preso ' -> '  real v4 machines, host crashed and cores without `rst` (fault on purpose): caught '"
+"scambio-pcim/prove.py: ' (giro della posizione)' -> ' (wrap of the position)'"
+"scambio-pcim/prove.py: ' casi' -> ' cases'"
+"scambio-pcim/prove.py: ' cicli, ' -> ' cycles, '"
+"scambio-pcim/prove.py: ' corse, ' -> ' runs, '"
+"scambio-pcim/prove.py: ' crediti, ' -> ' credits, '"
+"scambio-pcim/prove.py: ' lotti, ' -> ' lots, '"
+"scambio-pcim/prove.py: ' processi' -> ' processes'"
+"scambio-pcim/prove.py: ' programmi, ' -> ' programs, '"
+"scambio-pcim/prove.py: ' riletture' -> ' rereads'"
+"scambio-pcim/prove.py: ' s con ' -> ' s with '"
+"scambio-pcim/prove.py: ' saltati (non compilano con queste misure), ' -> ' skipped (they do not compile for these sizes), '"
+"scambio-pcim/prove.py: ' sbagliate, ' -> ' wrong, '"
+"scambio-pcim/prove.py: ' sbagliati, ' -> ' wrong, '"
+"scambio-pcim/prove.py: ' senza avvisi' -> ' without warnings'"
+"scambio-pcim/prove.py: ' volte su ' -> ' times out of '"
+"scambio-pcim/prove.py: '(\\\\d+) corse, (\\\\d+) male, (\\\\d+) cicli, (\\\\d+) lotti, (\\\\d+) crediti, (\\\\d+) riletture' -> '(\\\\d+) runs, (\\\\d+) wrong, (\\\\d+) cycles, (\\\\d+) lots, (\\\\d+) credits, (\\\\d+) rereads'"
+"scambio-pcim/prove.py: '--processi' -> '--processes'"
+"scambio-pcim/prove.py: '--veloce' -> '--quick'"
+"scambio-pcim/prove.py: 'C11 con SSE4.2' -> 'C11 with SSE4.2'"
+"scambio-pcim/prove.py: 'FNXS_CARTELLA' -> 'FNXS_BUILD'"
+"scambio-pcim/prove.py: 'MALE  macchine v4, ' -> 'FAIL  v4 machines, '"
+"scambio-pcim/prove.py: 'MALE' -> 'FAIL'"
+"scambio-pcim/prove.py: 'MALE: ' -> 'FAIL: '"
+"scambio-pcim/prove.py: 'Rocket a 64 core, k 96 (A2-k96-a-a0.txt)' -> 'Rocket with 64 cores, k 96 (A2-k96-a-a0.txt)'"
+"scambio-pcim/prove.py: 'TUTTO BENE' -> 'ALL GOOD'"
+"scambio-pcim/prove.py: 'banco' -> 'bench'"
+"scambio-pcim/prove.py: 'bene' -> 'ok  '"
+"scambio-pcim/prove.py: 'cadute' -> 'crashes'"
+"scambio-pcim/prove.py: 'caso' -> 'random'"
+"scambio-pcim/prove.py: 'circuiti' -> 'circuits'"
+"scambio-pcim/prove.py: 'costruisci.sh' -> 'build.sh'"
+"scambio-pcim/prove.py: 'costruito' -> 'build'"
+"scambio-pcim/prove.py: 'densi' -> 'dense'"
+"scambio-pcim/prove.py: 'dirette' -> 'direct'"
+"scambio-pcim/prove.py: 'durata' -> 'duration'"
+"scambio-pcim/prove.py: 'durata.txt' -> 'duration.txt'"
+"scambio-pcim/prove.py: 'fnxs_crc.svh è quello che scrive genera_crc.py' -> 'fnxs_crc.svh is what make_crc.py writes'"
+"scambio-pcim/prove.py: 'fnxs_manda.sv' -> 'fnxs_send.sv'"
+"scambio-pcim/prove.py: 'fnxs_ricevi.sv' -> 'fnxs_receive.sv'"
+"scambio-pcim/prove.py: 'fnxs_scambio' -> 'fnxs_exchange'"
+"scambio-pcim/prove.py: 'fnxs_scambio.sv' -> 'fnxs_exchange.sv'"
+"scambio-pcim/prove.py: 'genera_crc.py' -> 'make_crc.py'"
+"scambio-pcim/prove.py: 'gruppi' -> 'groups'"
+"scambio-pcim/prove.py: 'ingressi' -> 'inputs'"
+"scambio-pcim/prove.py: 'lontane' -> 'far'"
+"scambio-pcim/prove.py: 'mestesso' -> 'self'"
+"scambio-pcim/prove.py: 'nessun avviso' -> 'no warnings'"
+"scambio-pcim/prove.py: 'ordine' -> 'reorder'"
+"scambio-pcim/prove.py: 'partenze' -> 'starts'"
+"scambio-pcim/prove.py: 'pieno' -> 'full'"
+"scambio-pcim/prove.py: 'prove.txt' -> 'tests.txt'"
+"scambio-pcim/prove.py: 'riletture' -> 'rereads'"
+"scambio-pcim/prove.py: 'risultati' -> 'results'"
+"scambio-pcim/prove.py: 'rxpronto' -> 'rxready'"
+"scambio-pcim/prove.py: 'senza rst' -> 'no rst'"
+"scambio-pcim/prove.py: 'spegni' -> 'stop'"
+"scambio-pcim/prove.py: 'statiche' -> 'static'"
+"scambio-pcim/prove.py: 'uscite' -> 'outputs'"
+"scambio-pcim/prove.py: 'vere' -> 'real'"
+"scambio-pcim/rtl/genera_crc.py: '// 8 pezzi da 64 bit: il primo stadio. Il secondo è lo XOR dei pezzi (crc_unisci).\\nfunction automatic logic [255:0] crc_pezzi(input logic [511:0] d);\\n  for (int j = 0; j < 32; j++)\\n    for (int g = 0; g < 8; g++) crc_pezzi[j*8 + g] = ^(CRC_M[j*512 + g*64 +: 64] & d[g*64 +: 64]);\\nendfunction\\nfunction automatic logic [31:0] crc_unisci(input logic [255:0] p);\\n  for (int j = 0; j < 32; j++) crc_unisci[j] = ^p[j*8 +: 8];\\nendfunction\\n// il registro spostato di una riga: M·{0, s}\\nfunction automatic logic [31:0] crc_avanti(input logic [31:0] s);\\n  for (int j = 0; j < 32; j++) crc_avanti[j] = ^(CRC_M[j*512 +: 32] & s);\\nendfunction\\n// il contributo dei byte 20-23 di una riga: serve a togliere dalla testata letta il suo campo crc\\nfunction automatic logic [31:0] crc_campo(input logic [31:0] c);\\n  for (int j = 0; j < 32; j++) crc_campo[j] = ^(CRC_M[j*512 + 160 +: 32] & c);\\nendfunction' -> '// 8 pieces of 64 bits: the first stage. The second one is the XOR of the pieces (crc_join).\\nfunction automatic logic [255:0] crc_pieces(input logic [511:0] d);\\n  for (int j = 0; j < 32; j++)\\n    for (int g = 0; g < 8; g++) crc_pieces[j*8 + g] = ^(CRC_M[j*512 + g*64 +: 64] & d[g*64 +: 64]);\\nendfunction\\nfunction automatic logic [31:0] crc_join(input logic [255:0] p);\\n  for (int j = 0; j < 32; j++) crc_join[j] = ^p[j*8 +: 8];\\nendfunction\\n// the register moved by one line: M·{0, s}\\nfunction automatic logic [31:0] crc_advance(input logic [31:0] s);\\n  for (int j = 0; j < 32; j++) crc_advance[j] = ^(CRC_M[j*512 +: 32] & s);\\nendfunction\\n// the contribution of bytes 20-23 of a line: it serves to take its crc field out of the header that was read\\nfunction automatic logic [31:0] crc_field(input logic [31:0] c);\\n  for (int j = 0; j < 32; j++) crc_field[j] = ^(CRC_M[j*512 + 160 +: 32] & c);\\nendfunction'"
+"scambio-pcim/rtl/genera_crc.py: '// Scritto da genera_crc.py: non si cambia a mano. CRC-32C di una riga da 512 bit, bit j = ^(M[j] & riga), M[j] = CRC_M[512*j +: 512].' -> '// Written by make_crc.py: not to be changed by hand. CRC-32C of a 512-bit line, bit j = ^(M[j] & line), M[j] = CRC_M[512*j +: 512].'"
+"scambio-pcim/rtl/genera_crc.py: 'localparam logic [16383:0] CRC_M = {        // M[31] in alto' -> 'localparam logic [16383:0] CRC_M = {        // M[31] at the top'"
+'scambio-pcim/banco/banco.cpp: " a " -> " at "'
+'scambio-pcim/banco/banco.cpp: " a " -> " to "'
+'scambio-pcim/banco/banco.cpp: " alla fine della FPGA " -> " at the end of FPGA "'
+'scambio-pcim/banco/banco.cpp: " parla con la macchina" -> " talks to the machine"'
+'scambio-pcim/banco/banco.cpp: "%s %lu-%lu: %lu corse, %lu male, %lu cicli, %lu lotti, %lu crediti, %lu riletture\\n" -> "%s %lu-%lu: %lu runs, %lu wrong, %lu cycles, %lu lots, %lu credits, %lu rereads\\n"'
+'scambio-pcim/banco/banco.cpp: "MALE %s %lu: %s\\n" -> "FAIL %s %lu: %s\\n"'
+'scambio-pcim/banco/banco.cpp: "Vfnxs_scambio.h" -> "Vfnxs_exchange.h"'
+'scambio-pcim/banco/banco.cpp: "accensione non riuscita" -> "turn-on failed"'
+'scambio-pcim/banco/banco.cpp: "banco: una scrittura si vede dopo 1 ms" -> "bench: a write is seen after 1 ms"'
+'scambio-pcim/banco/banco.cpp: "bloccata:" -> "stuck:"'
+'scambio-pcim/banco/banco.cpp: "ciclo " -> "cycle "'
+'scambio-pcim/banco/banco.cpp: "contatori: messaggi o righe mandate non tornano" -> "counters: messages or lines sent do not add up"'
+'scambio-pcim/banco/banco.cpp: "contatori: messaggi o righe ricevute non tornano" -> "counters: messages or lines received do not add up"'
+'scambio-pcim/banco/banco.cpp: "credito sconosciuto a " -> "unknown credit at "'
+'scambio-pcim/banco/banco.cpp: "da " -> "from "'
+'scambio-pcim/banco/banco.cpp: "da spento la FPGA " -> "while off, FPGA "'
+'scambio-pcim/banco/banco.cpp: "dati sbagliati" -> "wrong data"'
+'scambio-pcim/banco/banco.cpp: "dirette" -> "direct"'
+'scambio-pcim/banco/banco.cpp: "dirette.h" -> "direct.h"'
+'scambio-pcim/banco/banco.cpp: "durata" -> "duration"'
+'scambio-pcim/banco/banco.cpp: "durata.h" -> "duration.h"'
+'scambio-pcim/banco/banco.cpp: "errore dell\'host " -> "error of the host "'
+'scambio-pcim/banco/banco.cpp: "errori " -> "errors "'
+'scambio-pcim/banco/banco.cpp: "fermo con qualcosa in volo" -> "stopped with something outstanding"'
+'scambio-pcim/banco/banco.cpp: "fermo non arriva" -> "stopped never comes"'
+'scambio-pcim/banco/banco.cpp: "l\'host ha ancora crediti da ridare" -> "the host still has credits to give back"'
+'scambio-pcim/banco/banco.cpp: "lontane" -> "far"'
+'scambio-pcim/banco/banco.cpp: "lotto a metà alla fine" -> "half a lot at the end"'
+'scambio-pcim/banco/banco.cpp: "lotto fuori ordine o testata sbagliata" -> "lot out of order or wrong header"'
+'scambio-pcim/banco/banco.cpp: "lotto mai mandato, o arrivato due volte" -> "lot never sent, or arrived twice"'
+'scambio-pcim/banco/banco.cpp: "lotto ricominciato a metà" -> "lot started again halfway"'
+'scambio-pcim/banco/banco.cpp: "lotto sconosciuto " -> "unknown lot "'
+'scambio-pcim/banco/banco.cpp: "memoria.h" -> "memory.h"'
+'scambio-pcim/banco/banco.cpp: "mestesso" -> "self"'
+'scambio-pcim/banco/banco.cpp: "ordine" -> "reorder"'
+'scambio-pcim/banco/banco.cpp: "pieno" -> "full"'
+'scambio-pcim/banco/banco.cpp: "righe non in ordine in arrivo a " -> "lines arriving out of order at "'
+'scambio-pcim/banco/banco.cpp: "riletture con la memoria in ordine" -> "rereads with the memory in order"'
+'scambio-pcim/banco/banco.cpp: "rxpronto" -> "rxready"'
+'scambio-pcim/banco/banco.cpp: "spegni" -> "stop"'
+'scambio-pcim/banco/banco.cpp: "stato " -> "status "'
+'scambio-pcim/banco/banco.cpp: "testata con dei byte che dovevano essere 0" -> "header with bytes that had to be 0"'
+'scambio-pcim/banco/banco.cpp: "un credito di troppo a " -> "one credit too many at "'
+'scambio-pcim/banco/banco.cpp: "uso: banco <famiglia> <primo seme> <quanti> [parola=valore ...]\\n" -> "usage: bench <family> <first seed> <how many> [word=value ...]\\n"'
+'scambio-pcim/banco/dirette.h: " cicli" -> " cycles"'
+'scambio-pcim/banco/dirette.h: "BRESP: manca l\'errore 1" -> "BRESP: error 1 missing"'
+'scambio-pcim/banco/dirette.h: "CRC-32C del valore noto" -> "CRC-32C of the known value"'
+'scambio-pcim/banco/dirette.h: "CRC: le due strade non danno lo stesso valore" -> "CRC: the two ways do not give the same value"'
+'scambio-pcim/banco/dirette.h: "RRESP: manca l\'errore 2, o ce ne sono altri" -> "RRESP: error 2 missing, or there are others"'
+'scambio-pcim/banco/dirette.h: "`a` sbagliato passa" -> "a wrong `a` passes"'
+'scambio-pcim/banco/dirette.h: "`n` sbagliato passa" -> "a wrong `n` passes"'
+'scambio-pcim/banco/dirette.h: "`niente` a metà di un lotto" -> "`idle` halfway through a lot"'
+'scambio-pcim/banco/dirette.h: "`niente` con delle righe in fila per sé stessa" -> "`idle` with lines queued for itself"'
+'scambio-pcim/banco/dirette.h: "`tutte` dimenticato passa" -> "a forgotten `all` passes"'
+'scambio-pcim/banco/dirette.h: "acceso o sessione" -> "on or session"'
+'scambio-pcim/banco/dirette.h: "acceso prima di fermo" -> "turned on before stopped"'
+'scambio-pcim/banco/dirette.h: "acceso prima di fermo: manca l\'errore 0" -> "turned on before stopped: error 0 missing"'
+'scambio-pcim/banco/dirette.h: "attesa di un credito" -> "wait of a credit"'
+'scambio-pcim/banco/dirette.h: "banco: il campanello non si è visto" -> "bench: the bell was not seen"'
+'scambio-pcim/banco/dirette.h: "banco: il caso non si è presentato" -> "bench: the case did not come up"'
+'scambio-pcim/banco/dirette.h: "banco: il messaggio giusto non passa" -> "bench: the right message does not pass"'
+'scambio-pcim/banco/dirette.h: "banco: l\'anello non è pieno" -> "bench: the ring is not full"'
+'scambio-pcim/banco/dirette.h: "banco: nessuna rilettura" -> "bench: no reread"'
+'scambio-pcim/banco/dirette.h: "banco: registro 23 non azzerato" -> "bench: register 23 not cleared"'
+'scambio-pcim/banco/dirette.h: "banco: serve qualcosa in volo" -> "bench: something must be outstanding"'
+'scambio-pcim/banco/dirette.h: "cadenza degli sguardi" -> "cadence of the polls"'
+'scambio-pcim/banco/dirette.h: "cicli senza posto: " -> "cycles without room: "'
+'scambio-pcim/banco/dirette.h: "coda dei crediti avuti piena: manca l\'errore" -> "queue of the credits got back full: the error is missing"'
+'scambio-pcim/banco/dirette.h: "coda impossibile: manca l\'errore 5" -> "impossible tail: error 5 missing"'
+'scambio-pcim/banco/dirette.h: "corsa cambiata a metà" -> "run changed halfway"'
+'scambio-pcim/banco/dirette.h: "crediti persi con la coda piena" -> "credits lost with the queue full"'
+'scambio-pcim/banco/dirette.h: "crediti persi o doppi" -> "credits lost or doubled"'
+'scambio-pcim/banco/dirette.h: "credito per chi non c\'è: manca l\'errore 3" -> "credit for somebody who is not there: error 3 missing"'
+'scambio-pcim/banco/dirette.h: "destinazione cambiata a metà" -> "destination changed halfway"'
+'scambio-pcim/banco/dirette.h: "due lotti mescolati" -> "two lots mixed"'
+'scambio-pcim/banco/dirette.h: "errore 6 senza motivo" -> "error 6 without a reason"'
+'scambio-pcim/banco/dirette.h: "errore 6: manca, o non fra 2 e 3 volte 2^18 cicli" -> "error 6: missing, or not between 2 and 3 times 2^18 cycles"'
+'scambio-pcim/banco/dirette.h: "errore dell\'host per un campanello impossibile" -> "error of the host for an impossible bell"'
+'scambio-pcim/banco/dirette.h: "ferma con un indirizzo di scrittura in attesa" -> "stopped with a write address waiting"'
+'scambio-pcim/banco/dirette.h: "finisce in un lotto per sé stessa" -> "it ends in a lot for itself"'
+'scambio-pcim/banco/dirette.h: "flusso lento con l\'anello piccolo: " -> "slow flow with the small ring: "'
+'scambio-pcim/banco/dirette.h: "ha toccato qualcosa" -> "it touched something"'
+'scambio-pcim/banco/dirette.h: "identità o versione" -> "identity or version"'
+'scambio-pcim/banco/dirette.h: "il bit 0 non si spegne" -> "bit 0 does not clear"'
+'scambio-pcim/banco/dirette.h: "il campanello perso non si ripete" -> "the lost bell is not repeated"'
+'scambio-pcim/banco/dirette.h: "il registro 7 si scrive anche da acceso" -> "register 7 can be written while on too"'
+'scambio-pcim/banco/dirette.h: "indirizzo riletto" -> "address read back"'
+'scambio-pcim/banco/dirette.h: "k cambiato a metà" -> "k changed halfway"'
+'scambio-pcim/banco/dirette.h: "l\'host crede a un campanello sbagliato" -> "the host believes a wrong bell"'
+'scambio-pcim/banco/dirette.h: "l\'host manda 256 righe" -> "the host sends 256 lines"'
+'scambio-pcim/banco/dirette.h: "l\'host prende un messaggio sbagliato" -> "the host takes a wrong message"'
+'scambio-pcim/banco/dirette.h: "la FPGA prende un messaggio sbagliato" -> "the FPGA takes a wrong message"'
+'scambio-pcim/banco/dirette.h: "la coda da rendere si riempie prima" -> "the queue to give back fills up too early"'
+'scambio-pcim/banco/dirette.h: "le righe date a mano non entrano" -> "the lines given by hand do not get in"'
+'scambio-pcim/banco/dirette.h: "lento" -> "slow"'
+'scambio-pcim/banco/dirette.h: "letto impossibile: manca l\'errore 5" -> "impossible head: error 5 missing"'
+'scambio-pcim/banco/dirette.h: "lotto che non parte da 0" -> "lot that does not start from 0"'
+'scambio-pcim/banco/dirette.h: "lotto da 256 righe" -> "lot of 256 lines"'
+'scambio-pcim/banco/dirette.h: "messaggi di soli crediti: troppi o troppo pochi" -> "credits-only messages: too many or too few"'
+'scambio-pcim/banco/dirette.h: "non si ferma" -> "it does not stop"'
+'scambio-pcim/banco/dirette.h: "numero di lotto cambiato a metà" -> "lot number changed halfway"'
+'scambio-pcim/banco/dirette.h: "prova che non c\'è" -> "no such case"'
+'scambio-pcim/banco/dirette.h: "riga per chi non c\'è: manca l\'errore 3" -> "line for somebody who is not there: error 3 missing"'
+'scambio-pcim/banco/dirette.h: "riga saltata" -> "line skipped"'
+'scambio-pcim/banco/dirette.h: "riga saltata, e poi quelle giuste" -> "line skipped, and then the right ones"'
+'scambio-pcim/banco/dirette.h: "righe lette e non dette: " -> "lines read and not told: "'
+'scambio-pcim/banco/dirette.h: "scritto da acceso: manca l\'errore 0" -> "written while on: error 0 missing"'
+'scambio-pcim/banco/dirette.h: "scritto da acceso: è cambiato" -> "written while on: it changed"'
+'scambio-pcim/banco/dirette.h: "sessione" -> "session"'
+'scambio-pcim/banco/dirette.h: "si accende con un\'altra identità" -> "it turns on with another identity"'
+'scambio-pcim/banco/dirette.h: "si accende con un\'altra versione" -> "it turns on with another version"'
+'scambio-pcim/banco/dirette.h: "si accende con una FPGA della macchina ancora accesa" -> "it turns on with an FPGA of the machine still on"'
+'scambio-pcim/banco/dirette.h: "si riaccende senza spegnere" -> "it turns on again without turning off"'
+'scambio-pcim/banco/dirette.h: "spenta con dei messaggi in fila" -> "turned off with messages queued"'
+'scambio-pcim/banco/dirette.h: "un anello pieno ferma i crediti per gli altri" -> "a full ring stops the credits for the others"'
+'scambio-pcim/banco/dirette.h: "un campanello di un\'altra sessione conta" -> "a bell of another session counts"'
+'scambio-pcim/banco/dirette.h: "un campanello ogni 512 cicli" -> "one bell every 512 cycles"'
+'scambio-pcim/banco/dirette.h: "un credito di troppo da rendere passa" -> "one credit too many to give back passes"'
+'scambio-pcim/banco/dirette.h: "un credito perso o fuori ordine" -> "a credit lost or out of order"'
+'scambio-pcim/banco/dirette.h: "un credito solo aspetta " -> "a credit alone waits "'
+'scambio-pcim/banco/dirette.h: "un lotto da solo ci mette troppo" -> "a lot alone takes too long"'
+'scambio-pcim/banco/dirette.h: "un mittente aspetta che gli altri abbiano finito" -> "a sender waits for the others to finish"'
+'scambio-pcim/banco/dirette.h: "una FPGA che non risponde passa per accesa" -> "an FPGA that does not answer passes for on"'
+'scambio-pcim/banco/dirette.h: "una FPGA che non risponde passa per ferma" -> "an FPGA that does not answer passes for stopped"'
+'scambio-pcim/banco/dirette.h: "una FPGA che non si accende passa per accesa" -> "an FPGA that does not turn on passes for on"'
+'scambio-pcim/banco/dirette.h: "una FPGA che non si usa e non si ferma passa" -> "an FPGA that is not used and does not stop passes"'
+'scambio-pcim/banco/dirette.h: "una FPGA che non si usa resta accesa" -> "an FPGA that is not used stays on"'
+'scambio-pcim/banco/dirette.h: "una riga con SLVERR passa" -> "a line with SLVERR passes"'
+'scambio-pcim/banco/dirette.h: "una testata con SLVERR passa" -> "a header with SLVERR passes"'
+'scambio-pcim/banco/dirette.h: "verso l\'host, flusso lento con l\'anello piccolo: " -> "towards the host, slow flow with the small ring: "'
+'scambio-pcim/banco/durata.h: "  dall\'ultima riga uscita: prima entrata %5.0f-%5.0f, ultima %5.0f-%5.0f" -> "  from the last line out: first one in %5.0f-%5.0f, last %5.0f-%5.0f"'
+'scambio-pcim/banco/durata.h: "  righe per ciclo e per FPGA %.3f" -> "  lines per cycle and per FPGA %.3f"'
+'scambio-pcim/banco/durata.h: " righe" -> " lines"'
+'scambio-pcim/banco/durata.h: "%-34s tutto %5.0f-%5.0f (media %5.0f)" -> "%-34s total %5.0f-%5.0f (mean %5.0f)"'
+'scambio-pcim/banco/durata.h: "8 FPGA, un ciclo del programma" -> "8 FPGAs, one cycle of the program"'
+'scambio-pcim/banco/durata.h: "MALE %s: %s\\n" -> "FAIL %s: %s\\n"'
+'scambio-pcim/banco/durata.h: "banda: 8 FPGA, 7 x 80 lotti da 20" -> "rate: 8 FPGAs, 7 x 80 lots of 20"'
+'scambio-pcim/banco/durata.h: "k %.2f, extra %d cicli, %d giri\\n" -> "k %.2f, extra %d cycles, %d laps\\n"'
+'scambio-pcim/banco/durata.h: "un lotto da " -> "one lot of "'
+'scambio-pcim/banco/memoria.h: "FPGA %d: AR cambia mentre aspetta" -> "FPGA %d: AR changes while it waits"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: ARID %d già in volo" -> "FPGA %d: ARID %d already outstanding"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: ARSIZE o ARBURST sbagliato" -> "FPGA %d: wrong ARSIZE or ARBURST"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: AW cambia mentre aspetta" -> "FPGA %d: AW changes while it waits"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: AWADDR 0x%lx non è il primo byte scritto (WSTRB %016lx)" -> "FPGA %d: AWADDR 0x%lx is not the first byte written (WSTRB %016lx)"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: AWID diverso" -> "FPGA %d: different AWID"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: AWSIZE o AWBURST sbagliato" -> "FPGA %d: wrong AWSIZE or AWBURST"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: RREADY o BREADY basso" -> "FPGA %d: RREADY or BREADY low"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: W cambia mentre aspetta" -> "FPGA %d: W changes while it waits"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: WLAST sbagliato" -> "FPGA %d: wrong WLAST"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: WSTRB non pieno" -> "FPGA %d: WSTRB not full"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: WVALID manca da 16 cicli" -> "FPGA %d: WVALID missing for 16 cycles"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: campanello fuori posto" -> "FPGA %d: bell out of place"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: campanello per %d con coda %u e %lu righe scritte" -> "FPGA %d: bell for %d with tail %u and %lu lines written"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: dato di scrittura senza indirizzo" -> "FPGA %d: write data without an address"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: dice `fermo` con qualcosa in volo" -> "FPGA %d: says `stopped` with something outstanding"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: ha detto `niente`, e poi scrive una riga" -> "FPGA %d: said `idle`, and then writes a line"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: ha detto `niente`, e poi suona una cosa nuova" -> "FPGA %d: said `idle`, and then rings something new"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: letto torna indietro" -> "FPGA %d: head goes back"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: lettura a moduli fermi" -> "FPGA %d: read with the modules stopped"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: lettura fuori posto a 0x%lx" -> "FPGA %d: read out of place at 0x%lx"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: lettura non allineata" -> "FPGA %d: read not aligned"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: lettura oltre 4 KB" -> "FPGA %d: read across 4 KB"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: parla con la macchina da spenta" -> "FPGA %d: talks to the machine while off"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: più di 32 letture in volo" -> "FPGA %d: more than 32 outstanding reads"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: più di 32 scritture in volo" -> "FPGA %d: more than 32 outstanding writes"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: raffica non allineata" -> "FPGA %d: burst not aligned"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: riga fuori ordine nell\'anello di %d" -> "FPGA %d: line out of order in the ring of %d"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: riga su un posto non ancora letto da %d" -> "FPGA %d: line on a place not yet read by %d"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: scrittura a moduli fermi" -> "FPGA %d: write with the modules stopped"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: scrittura fuori posto a 0x%lx" -> "FPGA %d: write out of place at 0x%lx"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: scrittura oltre 4 KB" -> "FPGA %d: write across 4 KB"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: scrive nell\'anello %d di %d" -> "FPGA %d: writes in ring %d of %d"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: suona a sé stessa" -> "FPGA %d: rings itself"'
+'scambio-pcim/banco/memoria.h: "FPGA %d: suona nel posto %d" -> "FPGA %d: rings in place %d"'
+'scambio-pcim/banco/memoria.h: "ciclo " -> "cycle "'
+'scambio-pcim/banco/vera.cpp: " ferma con j = " -> " stopped with j = "'
+'scambio-pcim/banco/vera.cpp: ", il modello con " -> ", the model with "'
+'scambio-pcim/banco/vera.cpp: "Vvera_top.h" -> "Vreal_cores_top.h"'
+'scambio-pcim/banco/vera.cpp: "accensione" -> "turn-on"'
+'scambio-pcim/banco/vera.cpp: "all\'host un lotto che non è suo" -> "the host got a lot that is not its own"'
+'scambio-pcim/banco/vera.cpp: "ciclo " -> "cycle "'
+'scambio-pcim/banco/vera.cpp: "errore acceso nella macchina " -> "error set in machine "'
+'scambio-pcim/banco/vera.cpp: "errore dell\'host " -> "error of the host "'
+'scambio-pcim/banco/vera.cpp: "errori dello scambio " -> "errors of the exchange "'
+'scambio-pcim/banco/vera.cpp: "fermo con qualcosa in volo" -> "stopped with something outstanding"'
+'scambio-pcim/banco/vera.cpp: "fermo non arriva" -> "stopped never comes"'
+'scambio-pcim/banco/vera.cpp: "il trasporto non si vuota" -> "the transport does not empty"'
+'scambio-pcim/banco/vera.cpp: "lotto per l\'host con le righe sbagliate" -> "lot for the host with the wrong lines"'
+'scambio-pcim/banco/vera.cpp: "macchina bloccata" -> "machine stuck"'
+'scambio-pcim/banco/vera.cpp: "memoria.h" -> "memory.h"'
+'scambio-pcim/banco/vera.cpp: "porta dell\'host: manca la risposta a una lettura" -> "host port: no answer to a read"'
+'scambio-pcim/banco/vera.cpp: "porta dell\'host: manca la risposta a una scrittura" -> "host port: no answer to a write"'
+'scambio-pcim/banco/vera.cpp: "un credito di troppo all\'host" -> "one credit too many at the host"'
+'scambio-pcim/costruisci.sh: QUI -> HERE'
+'scambio-pcim/costruisci.sh: banco -> bench'
+'scambio-pcim/costruisci.sh: costruisci -> build'
+'scambio-pcim/costruisci.sh: fnxs_manda -> fnxs_send'
+'scambio-pcim/costruisci.sh: fnxs_ricevi -> fnxs_receive'
+'scambio-pcim/costruisci.sh: fnxs_scambio -> fnxs_exchange'
+'scambio-pcim/prove.py: " lotti con l\'host, " -> \' lots with the host, \''
+'scambio-pcim/prove.py: \'il guasto "senza rst" passa\' -> \'the fault "no rst" passes\''
+'scambio-pcim/stima_yosys.sh: LUT -> logic'
+'scambio-pcim/stima_yosys.sh: LUT -> memory'
+'scambio-pcim/stima_yosys.sh: QUI -> HERE'
+'scambio-pcim/stima_yosys.sh: fnxs_manda -> fnxs_send'
+'scambio-pcim/stima_yosys.sh: fnxs_ricevi -> fnxs_receive'
+'scambio-pcim/stima_yosys.sh: fnxs_scambio -> fnxs_exchange'
+'scambio-pcim/stima_yosys.sh: logica -> LUT'
+'scambio-pcim/stima_yosys.sh: memoria -> LUT'
+'scambio-pcim/stima_yosys.sh: modulo -> module'
+'scambio-pcim/stima_yosys.sh: risultati -> results'
+'scambio-pcim/stima_yosys.sh: stima -> yosys'
+'scambio-pcim/stima_yosys.sh: the line printf " sulla VU47P : LUT % . 2f % % di 1303680 , FF % . 2f % % di 2607360 , BRAM36 % . 2f % % di 2016 \\ n " , 100 * ( l + m ) / 1303680 , 100 * f / 2607360 , 100 * b / 2016 } \' m . stat -> printf " on the VU47P : LUT % . 2f % % of 1303680 , FF % . 2f % % of 2607360 , BRAM36 % . 2f % % of 2016 \\ n " , 100 * ( l + m ) / 1303680 , 100 * f / 2607360 , 100 * b / 2016 } \' m . stat'
+'scambio-pcim/stima_yosys.sh: yosys -> area'

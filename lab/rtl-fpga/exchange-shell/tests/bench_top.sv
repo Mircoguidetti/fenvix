@@ -1,4 +1,4 @@
-// exchange_shell for the bench of scambio-pcim: the shell side of the PCIM keeps the names of fnxs_scambio (m_*), so the memory and the
+// exchange_shell for the bench of scambio-pcim: the shell side of the PCIM keeps the names of fnxs_exchange (m_*), so the memory and the
 // bus referee of that bench plug in unchanged. The OCL to the CL answers with a constant. `probe` is register 3, seen every cycle.
 module bench_top #(
   parameter logic [23:0] POS0 = '0
@@ -49,7 +49,7 @@ module bench_top #(
     .cl_sh_pcim_arqos(arqos), .cl_sh_pcim_aruser(aruser), .cl_sh_pcim_arvalid(m_arvalid), .sh_cl_pcim_arready(m_arready),
     .sh_cl_pcim_rid(m_rid), .sh_cl_pcim_rdata(m_rdata), .sh_cl_pcim_rresp(m_rresp), .sh_cl_pcim_rlast(m_rlast),
     .sh_cl_pcim_rvalid(m_rvalid), .cl_sh_pcim_rready(m_rready), .*);
-  always_ff @(posedge clk) probe <= {dut.scambio.niente, dut.scambio.fermo, dut.scambio.acceso};
+  always_ff @(posedge clk) probe <= {dut.exchange.idle, dut.exchange.stopped, dut.exchange.on};
   assign i_awvalid = dut.m_awvalid;
   assign i_awready = dut.m_awready;
   assign fixed_bad = |{awcache, awqos, arcache, arqos, awprot, arprot, awlock, arlock, awuser, aruser, wid, wuser};
