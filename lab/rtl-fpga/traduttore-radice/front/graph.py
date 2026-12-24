@@ -1,7 +1,8 @@
 """Values of the circuit as a graph without repetitions: the same operation on the same arguments is one node.
 A node is (operation, width, arguments, numbers). The operations are those of FNX-IR (fase1/fnxir/ops.py, the only place where their meaning is
 written), plus the leaves that moment.py and netlist.py replace: "ref" (bits of a variable
-not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), those of Moment, and "junk" (Runner.junk)."""
+not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), "sampled" (its argument as it was when the evaluation of
+Verilator began), those of Moment, and "junk" (Runner.junk)."""
 import os
 import sys
 
@@ -9,15 +10,19 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from ops import OPS  # noqa: E402
 
 TRIED = 10   # bits of the leaves, at most, when all their values are tried
+CHOICES = 8  # bits of a position, at most, when all the places that it can take are listed
 COMMUTATIVE = {"and", "or", "xor", "add", "mul", "eq", "ne"}
 
 
 def ones(w): return (1 << w) - 1
 
 
+def words(w): return (w + 15) // 16   # registers of the engine
+
+
 class Graph:
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown = {}, [], {}, 0
+        self.index, self.nodes, self.nevers, self.unknown, self.parts = {}, [], {}, 0, {}
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -78,10 +83,37 @@ class Graph:
                 if values[2] == 1: return self.op("or", 1, [self.invert(c), x])
             if self.nodes[x][0] == "mux" and self.nodes[x][2][0] == c: return self.op("mux", w, [c, self.nodes[x][2][1], y])
             if self.nodes[y][0] == "mux" and self.nodes[y][2][0] == c: return self.op("mux", w, [c, x, self.nodes[y][2][2]])
+            if w == 1 and self.invert(x) == y: return self.op("xor", 1, [c, y])
+            cheap = lambda b: words(w) > 1 or self.nodes[b][0] == "xor" and self.value(self.nodes[b][2][1]) == 1   # noqa: E731   (the opposite of a condition costs one more operation)
+            if self.nodes[x][0] == "mux":   # two choices with the same value on one side are one choice
+                b, p, q = self.nodes[x][2]
+                if q == y: return self.op("mux", w, [self.both(c, b), p, y])
+                if p == y and cheap(b): return self.op("mux", w, [self.both(c, self.invert(b)), q, y])
+            if self.nodes[y][0] == "mux":
+                b, p, q = self.nodes[y][2]
+                if p == x: return self.op("mux", w, [self.either(c, b), x, q])
+                if q == x and cheap(b): return self.op("mux", w, [self.either(c, self.invert(b)), x, p])
         elif op == "extract": return self.extract(a, numbers[0], w)
         elif op == "concat": return self.concat(args)
         elif op == "repl" and w == self.width(a): return a
+        if w == 1 and op in ("and", "or"):
+            for x, c in (args, args[::-1]):   # (c ? p : q) & c is p & c: the latch of a clock gate, seen when it is closed
+                n, plain = self.nodes[x], self.nodes[c]
+                if n[0] == "mux" and n[2][0] in (c, plain[2][0] if plain[0] == "xor" and self.value(plain[2][1]) == 1 else c): return self.op(op, 1, [n[2][1 if (n[2][0] == c) == (op == "and") else 2], c])
+            (x, low, n, want), (y, low2, n2, want2) = (self.test(i, op == "and") for i in args)   # bits of the same node that must have a value (and), or not have it (or): one comparison
+            if x == y and low2 + n2 == low: low, n, want, low2, n2, want2 = low2, n2, want2, low, n, want
+            if x == y and low + n == low2: return self.op("eq" if op == "and" else "ne", 1, [self.extract(x, low, n + n2), self.const(want | want2 << n, n + n2)])
         return self.make(op, w, args, numbers)
+
+    def test(self, i, equal):
+        """(node, low, width, value) if the 1 bit node i says that these bits of the node are (or, without `equal`, are not) worth that value"""
+        want = int(equal); op, _, args, numbers = self.nodes[i]
+        if op == "xor" and self.value(args[1]) == 1: want ^= 1; op, _, args, numbers = self.nodes[args[0]]
+        if op == "extract": return args[0], numbers[0], 1, want
+        if op == ("eq" if want else "ne") and self.value(args[1]) is not None and want == equal:
+            x, w = args[0], self.width(args[0])
+            return (self.nodes[x][2][0], self.nodes[x][3][0], w, self.value(args[1])) if self.nodes[x][0] == "extract" else (x, 0, w, self.value(args[1]))
+        return i, 0, 0, 0
 
     def invert(self, a): w = self.width(a); return self.op("xor", w, [a, self.const(ones(w), w)])
 
@@ -102,7 +134,41 @@ class Graph:
                 if a0 < a1: out.append(self.extract(x, a0 - high, a1 - a0))
             return self.concat(out)
         if op == "repl" and self.width(args[0]) == 1: return self.op("repl", w, [args[0]])
+        if op in ("shru", "and", "or", "xor", "mux"):
+            key = (a, low, w)
+            if key not in self.parts: self.parts[key] = self.choose(*args, low, w) if op == "shru" else self.inner(op, args, low, w)
+            if self.parts[key] is not None: return self.parts[key]
         return self.make("extract", w, (a,), (low,))
+
+    def inner(self, op, args, low, w):
+        """some bits of an operation that works bit by bit, as the same operation on fewer bits; None if that needs more than one new node"""
+        before = len(self.nodes); r = self.op(op, w, [*args[:op == "mux"], *(self.extract(x, low, w) for x in args[op == "mux":])])
+        return r if sum(n[0] != "const" for n in self.nodes[before:]) <= 1 else None
+
+    def places(self, amount, wide):
+        """for a position made at run time in a node of `wide` bits: (its bits that may change, node that is 1 if it is past the end, [position for each value of
+        those bits, the first one is the highest]), None if there are too many"""
+        fixed, bits, past = 0, [], self.const(0, 1)
+        for k in range(self.width(amount)):
+            b = self.extract(amount, k, 1); v = self.value(b)
+            if v is None and 1 << k < wide: bits.append((k, b))
+            elif v is None: past = self.either(past, b)
+            else: fixed |= v << k
+        if len(bits) > CHOICES: return None
+        return [b for _, b in bits[::-1]], past, [fixed + sum((n >> j & 1) << k for j, (k, _) in enumerate(bits)) for n in range(1 << len(bits))]
+
+    def choose(self, x, amount, low, w):
+        """w bits of x from `amount` + low up, as a tree of choices, if in the engine it costs less than moving all of x (one of the elements of a vector, or a table)"""
+        wide = self.width(x); found = self.places(amount, wide)
+        if found is None: return None
+        bits, past, at = found; row = [self.extract(x, p + low, w) if p + low < wide else self.const(0, w) for p in at]
+        for b in bits[::-1]: row = [self.op("mux", w, [b, row[k + 1], row[k]]) for k in range(0, len(row), 2)]
+        r = self.op("mux", w, [past, self.const(0, w), row[0]]); cost, seen, stack = 0, {x, amount, *bits}, [r]
+        while stack:
+            i = stack.pop()
+            if i in seen or self.value(i) is not None: continue
+            seen.add(i); cost += words(self.width(i)); stack += self.nodes[i][2]
+        step = wide // len(at); return r if cost < 8 + 0.65 * len(at) * min(step, w + 4) else None
 
     def push(self, a, low, w, memo):
         """like extract, but it goes through the operations that work bit by bit: needed when a variable depends on other bits of itself"""
@@ -170,15 +236,15 @@ class Graph:
             stack.pop()
         return memo[node]
 
-    def support(self, node, memo=None):
-        """leaves that a node depends on, elements of memories included"""
+    def support(self, node, memo=None, sampled=True):
+        """leaves that a node depends on, elements of memories included; without `sampled`, not those that it reads only with $sampled"""
         out, seen, stack = set(), set() if memo is None else memo, [node]
         while stack:
             i = stack.pop()
             if i in seen: continue
             seen.add(i); op, _, args, _ = self.nodes[i]
             if op != "const" and (not args or op in ("aref", "memr")): out.add(i)
-            stack += args
+            if sampled or op != "sampled": stack += args
         return out
 
     def replace(self, node, memo):
@@ -191,9 +257,19 @@ class Graph:
             missing = [a for a in args if a not in memo]
             if missing: stack += missing; continue
             new = [memo[a] for a in args]
-            memo[i] = i if new == list(args) else (self.make if op in ("memr", "aref") else self.op)(op, w, new, numbers)
+            memo[i] = i if new == list(args) else (self.make if op in ("memr", "aref", "sampled") else self.op)(op, w, new, numbers)
             stack.pop()
         return memo[node]
+
+    def plain(self, node):
+        """the node without "sampled": to put it inside of another one"""
+        stack, seen, memo = [node], set(), {}
+        while stack:
+            i = stack.pop(); op, _, args, _ = self.nodes[i]
+            if i in seen: continue
+            seen.add(i); stack += args
+            if op == "sampled": memo[i] = args[0]
+        return self.replace(node, memo) if memo else node
 
     def never(self, node):
         """True if a 1 bit node is surely 0: all the values of its leaves are tried, when they are few"""
@@ -221,6 +297,14 @@ class Graph:
     def insert_at(self, old, new, low):
         """the same with a position that is a node; bits past the end are lost, like VL_ASSIGNSEL of Verilator"""
         if self.value(low) is not None: return self.insert(old, new, self.value(low))
-        w = self.width(old); wide = self.fit(new, w)
+        w, wn = self.width(old), self.width(new); found = self.places(low, w)
+        if found is not None:
+            bits, past, at = found
+            if all(p + wn <= q for p, q in zip(at, at[1:])) and len(at) * (3 + words(wn)) < 16 + 1.3 * w:   # elements that do not touch each other: each one is the new value or the old one. It costs less than moving a mask over all of them
+                index = self.concat(bits) if bits else self.const(0, 1); inside = self.invert(past)
+                for k, p in enumerate(at):
+                    if p < w: old = self.insert(old, self.op("mux", wn, [self.both(inside, self.op("eq", 1, [index, self.const(k, max(len(bits), 1))])), new, self.extract(self.extend(old, max(w, p + wn)), p, wn)]), p)
+                return old
+        wide = self.fit(new, w)
         mask = self.op("shl", w, [self.const(ones(self.width(new)), w), low])
         return self.op("or", w, [self.op("and", w, [old, self.invert(mask)]), self.op("shl", w, [wide, low])])

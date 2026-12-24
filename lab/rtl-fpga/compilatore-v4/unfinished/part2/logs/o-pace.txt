@@ -1,0 +1,5 @@
+pace: 14 s
+     1046  decided by a loop of more FPGAs
+     1500  same as running them
+   all that is needed happened
+ALL GOOD

@@ -25,8 +25,9 @@ import tree  # noqa: E402
 CACHE = os.environ.get("FRONT_CACHE", os.path.join(tempfile.gettempdir(), "front-cache"))
 TICKS = 150
 LARGE = 1 << 18      # words of memory
+PLAIN = os.environ.get("FRONT_PLAIN")   # also against a model without public variables, that Verilator puts in order in its own way: a difference only there is "two answers"
 RUNS = [(3, False, False), (5, True, False), (7, True, True)]   # seed, random states, through abbassa.py
-MEMORY = 6 << 30     # bytes that the process of a circuit may use
+MEMORY = 3 << 30     # bytes that the process of a circuit may use: four of them stay within 16 GB
 
 
 def clocks(text):
@@ -39,7 +40,7 @@ def clocks(text):
 def periods(names):
     """the periods that a circuit is tried with when nobody gives them. The edges of two clocks may never come together, always, or one time out of two"""
     names = sorted(names); one = {n: (2, 0) for n in names[:1]}
-    return [{**one, **{n: x for n in names[1:]}} for x in ((6, 1), (2, 0), (4, 0))] if len(names) > 1 else [one]
+    return [{**one, **{n: x[k % len(x)] for k, n in enumerate(names[1:])}} for x in (((6, 1), (10, 3), (6, 2)), ((2, 0),), ((4, 0), (6, 0), (10, 1)))] if len(names) > 1 else [one]
 
 
 def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS, spoil=None):
@@ -76,15 +77,23 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     try: net, fnx = translation(False, True)
     except tree.Stop as e: return "stop", str(e)
     mistake = spoil(fnx) if spoil else ""; outside = {n: x for n, x in net.clocks.items() if n in net.inputs.values()}
-    ref = bench.Reference(folder, net, fnx, outside, CACHE)
+    ref = bench.Reference(folder, net, fnx, outside, CACHE); resets = {net.port(n) for n in resets or ()}
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
-    def compare(ref, watch=True, runs=runs, late=()):
+    def compare(ref, watch=True, runs=runs, late=(), follow=False):
         """the differences, and how many of them have no value of their own in the C++ of Verilator"""
-        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter, lowered, junk, late)]
+        def go(junk): return [x for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter, lowered, junk, late, follow)]
         found = go(None)
         if found and not spoil: found = go(translation(True, watch))
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
+
+    def outputs_only(options, public):
+        """the differences of the outputs with a model made in another way, from the same inputs"""
+        other = tempfile.mkdtemp(prefix="front_")
+        try:
+            tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); second.state = []
+            return [x for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False) if x[1] == "output"]
+        finally: shutil.rmtree(other, ignore_errors=True)
     found, undefined = compare(ref); again = found
     if spoil: return "different" if found else "same", f"{mistake}|{found[:1]}"
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then this circuit has no value of its own
@@ -96,8 +105,13 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             except tree.NoReference: pass
             finally: shutil.rmtree(other, ignore_errors=True)
             if not again: break
-    elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+        try:
+            if again and not undefined and outputs_only([], True) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
+        except tree.NoReference: pass
+    elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+    if not found and (PLAIN or ref.cleaned) and not undefined: found = outputs_only([], None); again = []   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
     note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)" if undefined else ""
+    if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
     if net.raced: note += f"; {len(net.raced)} values that depend on the order that Verilator gives to the processes"
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
     if found:
@@ -112,17 +126,28 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
 FORK = threading.Lock()   # a child must not get the open pipes of the others: the one that waits for them would see them close too late
 
 
+ALONE = threading.Lock()
+
+
 def apart(limit, *args, **named):
-    """judge in a process of its own: the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory. (outcome, details, seconds)"""
+    """judge in a process of its own: (outcome, details, seconds). A circuit that needs more time or memory gets four times the time and twice the memory, one at a time"""
+    start = time.time(); outcome, details = once(limit, MEMORY, *args, **named)
+    if outcome == "slow" or outcome == "no reference" and details == tree.DIES:
+        with ALONE: outcome, details = once(4 * limit, 2 * MEMORY, *args, **named)
+    return outcome, details, round(time.time() - start, 1)
+
+
+def once(limit, memory, *args, **named):
+    """the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory"""
     start = time.time()
     with FORK:
         read, write = os.pipe(); child = os.fork()
         if child: os.close(write)
     if not child:
         try:
-            os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY)); quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
+            os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (memory, memory)); quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
             try: r = judge(*args, **named)
-            except MemoryError: r = "slow", f"more than {MEMORY >> 30} GB of memory"
+            except MemoryError: r = "slow", f"more than {memory >> 30} GB of memory"
             except Exception as e: r = "broken", repr(e)[:200] + " " + " < ".join(f"{f.name}:{f.lineno}" for f in reversed(traceback.extract_tb(e.__traceback__)[-3:]))
             with open(write, "w") as h: json.dump(r, h)
         finally: os._exit(0)
@@ -134,7 +159,7 @@ def apart(limit, *args, **named):
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
     status = os.waitpid(child, 0)[1]; text = b"".join(parts)
     outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
-    return outcome, details.replace("\n", " "), round(time.time() - start, 1)
+    return outcome, details.replace("\n", " ")
 
 
 WORDS = {"same": "|", "partial": "|", "different": "|", "two answers": "VERILATOR HA DUE RISPOSTE:", "stop": "FERMATO:", "no reference": "SENZA RIFERIMENTO:"}

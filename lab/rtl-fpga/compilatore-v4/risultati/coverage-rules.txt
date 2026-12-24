@@ -1,2 +1,2 @@
-rules: 64 pieces of §3, 55 with their faults (161 different), 9 that are not rules
+rules: 65 pieces of §3, 56 with their faults (178 different), 9 that are not rules
 ALL GOOD

@@ -33,8 +33,9 @@ Due compilazioni insieme con lo stesso `--uscita` non si possono fare: la second
 all'inizio, anche se poi un parametro è fuori dai limiti. Resta solo se la riga di comando è scritta male (opzione che non esiste, `--passi 3`): in quel
 caso il compilatore non parte.
 
-Una memoria che nessuna istruzione legge o scrive (capita con `--tieni-stato-morto`) va nel core con memoria più vuoto, dalla più grande in giù. Se
-queste memorie riempiono quasi tutto (nel caso trovato, il 98 %), il compilatore può dire che non stanno anche se un'altra sistemazione c'è: servono più core.
+Le memorie si sistemano dalla più grande in giù, ognuna in un core con memoria dove c'è posto, senza provare tutte le sistemazioni. Con poche memorie grandi
+rispetto al core il compilatore può quindi dire che non stanno anche se un'altra sistemazione c'è. Visto con 5 memorie da un terzo di core l'una in 2 core: pieni al 90 % se le istruzioni
+le usano, all'85 % se non le usa nessuna (capita con `--tieni-stato-morto`). Il motivo è scritto; si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo).
 
 ## File
 | File | Che cosa fa |
@@ -52,25 +53,37 @@ queste memorie riempiono quasi tutto (nel caso trovato, il 98 %), il compilatore
 | `esegui_grande.py` | lo stesso confronto contro il chip di partenza, con modello e interprete uno dopo l'altro, per i chip troppo grandi per l'interprete di serie (lr10 intero) |
 | `rocket_piccolo.py` | il Rocket piccolo della fase 1 in FNX-IR, per P3 |
 | `prove.py` | prove automatiche: circuiti a caso, confronto con la fase 2, stato morto, guasti |
-| `coverage_check.py` | prova che le prove bastano: regole del piano, errori del controllo, righe del codice cambiate a macchina (sotto) |
+| `golden.py`, `golden.txt` | impronte fissate di quello che il compilatore produce oggi su 553 casi (sotto) |
+| `coverage_check.py` | cerca regole, controlli e istruzioni del codice che nessuna prova guarda (sotto) |
 | `rules.txt` | tutto il §3 del piano a pezzi, ognuno con i guasti che lo rompono o il motivo per cui non è una regola |
-| `mutants.txt` | i cambiamenti del codice che nessuna prova vede, ognuno con il motivo per cui non è un errore |
+| `mutants.txt` | i cambiamenti del codice che nessuna prova vede, ognuno misurato (`reasons`) e con il motivo |
 | `confronto_passi.py` | due passi contro uno, dal rapporto di una compilazione con `--anche-un-passo` |
 | `misura_c64.py` | il Rocket a 64 core del confronto (contatori impacchettati, divisione di A2) |
 
 Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, `o8-memorie`) si usa da fuori: nessun file loro cambia.
 
 ## Prove
-`python prove.py` (circa 7 minuti con 4 processi) le fa tutte; `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti` o `guasti` una
-sola. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
+`python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte; `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti`, `golden` o
+`guasti` una sola. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
 opzione e uccide il processo a metà.
 
-`python coverage_check.py` prova che `prove.py` basta. Esce con un errore se qualcosa manca.
+`golden` (un quarto di minuto) ricompila 553 casi piccoli e confronta l'impronta di tutto quello che si vede da fuori: programma, documento, candidati, file
+scritti, rapporto, messaggi, rifiuti, codice d'uscita, e che cosa dice il controllo su programmi rovinati. Dice che il compilatore non fa più quello che
+faceva quando è stato rivisto; se è giusto lo dicono le altre prove. Dopo un cambiamento voluto: `python golden.py --write`, guardare quali casi sono cambiati
+e scrivere nel commit perché proprio quelli. Le impronte valgono con gli strumenti di `ambiente.sh`.
+
+`python coverage_check.py` cerca quello che `prove.py` non guarda. Esce con un errore se trova qualcosa.
 
 | Parte | Che cosa fa fallire | Tempo (4 processi) |
 | --- | --- | --- |
-| `rules` | una frase del §3 cambiata o nuova, una regola senza un guasto in `prove.py`, un guasto che nessuna regola nomina | un attimo |
+| `rules` | una frase del §3 cambiata o nuova, una regola senza un guasto in `prove.py`, un guasto che nessuna regola nomina. Guarda l'abbinamento: che un guasto rompa tutta la regola lo decide chi lo scrive | un attimo |
 | `errors` | un errore di `controlla4.py` che non esce mai; un programma rovinato che il controllo accetta e il modello della ISA no | un quarto di minuto |
-| `mutants` | una condizione, un confine, una costante, un segno o una chiamata che si può cambiare senza che una prova se ne accorga, se non è in `mutants.txt` con il motivo | circa un'ora; `--modules registri4` ne prova uno solo |
+| `mutants` | un'istruzione che si può cambiare (togliere, saltare, con un termine, un argomento o un elemento in meno, con un altro confine, segno o costante: l'elenco è nella classe `Mutant`) senza che una prova se ne accorga, se non è in `mutants.txt` con il motivo; una prova che fallisce anche senza cambiamenti | circa 3 ore (3 h 11 min, con altre misure in corso); `--modules registri4` ne prova uno solo |
+| `reasons` | una riga di `mutants.txt` che un effetto ce l'ha: ognuna si confronta con il compilatore di oggi su altri circuiti che passano davvero da lì (tutti se sono al più 2.500, se no 1.000). Il circuito che la smentisce va in `FOUND` di `golden.py` e la riga esce dall'elenco | circa un'ora e mezza |
+
+`mutants` usa meno circuiti di `prove.py` (per esempio 40 di `riparto` invece di 500): se una riga gli sfugge, la prova intera può vederla.
 
 Chi cambia il §3 del piano aggiorna `rules.txt`; chi cambia il codice rilancia `mutants` sul modulo cambiato.
+
+`controlla4.py` guarda anche la forma del documento (core o caselle scritti due volte, FPGA e registri che non esistono, parole in più o in meno), ma chi la guarda tutta è il
+modello della ISA, che rilegge il documento quando si scrive il file.

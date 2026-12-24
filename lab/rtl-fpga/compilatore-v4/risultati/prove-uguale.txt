@@ -1,6 +1,7 @@
-P1, opzioni spente contro il compilatore della fase 2: 8 s
+P1, opzioni spente contro il compilatore della fase 2: 20 s
+        8  same, with trees moved
       400  uguali
-      155  uguali con F = 1
-      124  uguali con F > 1, default partition
-      121  uguali con F > 1, random partition
+      128  uguali con F = 1
+      141  uguali con F > 1, default partition
+      131  uguali con F > 1, random partition
 TUTTO BENE

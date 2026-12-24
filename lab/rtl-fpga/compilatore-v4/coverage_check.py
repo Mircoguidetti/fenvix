@@ -5,12 +5,15 @@
            (That the faults are caught is proved by `prove.py guasti`.)
   errors   every error type written in `controlla4.py` really comes out when finished programs are damaged on purpose, and no damaged program
            that gives different results passes the check.
-  mutants  every condition, boundary, constant, sign and call of the compiler is changed by machine, one at a time: either a test notices, or
-           the change is listed in `mutants.txt` with the reason why it is not an error. A mutant neither seen nor listed, or a line of
-           `mutants.txt` that no longer matches the code: fails.
+  mutants  every statement and every operation of the compiler is changed by machine, one at a time, in the ways listed in `Mutant`: either a test
+           notices, or the change is listed in `mutants.txt` with the reason why it is not an error. A mutant neither seen nor listed, or a line
+           of `mutants.txt` that no longer matches the code: fails. So does a test that fails without any change. Texts of messages are left out.
+  reasons  the lines of `mutants.txt` are claims ("this change has no effect"): each one is compared with the code of today on hundreds of other
+           small chips that really reach that line (all of them, if it is reached rarely). One chip where anything differs: fails, and says which
+           (it goes into `FOUND` of golden.py, and the line out of `mutants.txt`).
 
-Usage: python coverage_check.py [rules | errors | mutants | all] [--processes 4] [--include-listed] [--modules compila4 ...]
-Exits with 1 on failure. `rules` is instant, `errors` takes a quarter of a minute, `mutants` about an hour with 4 processes.
+Usage: python coverage_check.py [rules | errors | mutants | reasons | all] [--processes 4] [--include-listed] [--modules compila4 ...]
+Exits with 1 on failure. `rules` is instant, `errors` takes a quarter of a minute, `mutants` about three hours with 4 processes, `reasons` about one and a half.
 """
 import argparse
 import ast
@@ -30,6 +33,7 @@ import time
 
 import prove as P
 import controlla4
+import golden
 import isa as ISA
 import modello_rif
 import processi as PR
@@ -100,7 +104,9 @@ def error_types():
 DAMAGES = ('init', 'init beyond R', 'instruction', 'register', 'carry', 'memory base', 'wait', 'swapped', 'Vcycle', 'place of a slot', 'slot missing a place',
            'empty slot', 'owner', 'owner elsewhere', 'copy', 'missing copy', 'missing register', 'width', 'name', 'place of an input', 'place of an output',
            'missing output', 'memory', 'missing memory', 'memory elsewhere', 'table', 'missing core', 'P', 'extra FPGA', 'SEND', 'same slot', 'extra SEND', 'extra SET', 'same SET',
-           'renamed register', 'renamed LLD register', 'LLD after LST', 'idle slot', 'core outside the torus')
+           'renamed register', 'renamed LLD register', 'LLD after LST', 'idle slot', 'core outside the torus',
+           'one more word', 'one word less', 'unknown input', 'core twice', 'unknown FPGA', 'negative register', 'short table', 'place twice', 'slot twice',
+           'one word elsewhere')
 
 
 def _all_places(doc):
@@ -291,6 +297,56 @@ def damage(kind, doc, prog, r):
             places[:] = [[p[0], k, p[2]] if tuple(p[:2]) == fc else p for p in places]
         for m in doc['memorie'].values():
             m['core'] = k if (m['fpga'], m['core']) == fc else m['core']
+    elif kind in ('one more word', 'one word less', 'one word elsewhere'):      # of an input or of an output
+        v = [x['parole'] for where in ('uscite', 'ingressi') for x in doc[where].values()]
+        words = r.choice(v)
+        if kind == 'one more word':
+            words.append(copy.deepcopy(words[-1]))
+        elif kind == 'one word less':
+            words.pop()
+        else:
+            v = [x['parole'] for x in doc['uscite'].values()]
+            if not v:
+                return None
+            words = r.choice(v)
+            place, i = words[r.randrange(len(words))], r.randrange(2)
+            place[i] = (place[i] + 1) % (doc['F'] + 1 if i == 0 else doc['NX'] * doc['NY'] + 1)
+    elif kind == 'unknown input':
+        doc['ingressi']['nobody'] = {'w': 16, 'parole': [[[core['fpga'], core['core'], doc['R'] - 1]]]}
+    elif kind == 'core twice':
+        doc['core'].append(copy.deepcopy(core))
+    elif kind == 'unknown FPGA':
+        which = r.choice(['core', 'registri', 'memorie', 'scambi'])
+        if which == 'core':
+            doc['core'].append(dict(copy.deepcopy(core), fpga=r.choice([-1, doc['F']])))
+        elif which == 'registri':
+            v = [ps for x in doc['registri'].values() for ps in x['copie']]
+            if not v:
+                return None
+            r.choice(v)[0][0] = doc['F']
+        elif not doc[which]:
+            return None
+        elif which == 'memorie':
+            doc['memorie'][r.choice(sorted(doc['memorie']))]['fpga'] = doc['F']
+        else:
+            doc['scambi'].append({'fpga': doc['F'], 'casella': 0, 'destinazioni': []})
+    elif kind == 'negative register':
+        v = [p for places in _all_places(doc) for p in places]
+        if r.random() < .3:
+            core['init'].append([-1, 5])
+        else:
+            r.choice(v)[2] = -1
+    elif kind == 'short table':
+        core['tabella'] = core['tabella'][:-1]
+    elif kind in ('place twice', 'slot twice'):
+        v = [s for s in doc['scambi'] if s['destinazioni']]
+        if not v:
+            return None
+        s = r.choice(v)
+        if kind == 'slot twice':
+            doc['scambi'].append(copy.deepcopy(s))
+        else:
+            s['destinazioni'].append(list(s['destinazioni'][0]))
     elif kind == 'LLD after LST':
         x = pick(lambda n: n == 'LST')
         y = [i for i, w in enumerate(prog[x[0]]) if ISA.decodifica(P.TAB, w)[0] == 'LLD' and i < x[1]] if x else None
@@ -471,6 +527,50 @@ def memories_in_wrong_cores():
     return count
 
 
+def write_to_a_memory_only_read():
+    """a wait that becomes an `LST` into a memory that the chip only reads: nothing else changes, and it must be refused."""
+    count, f = collections.Counter(), P.chip_memorie(2, 16, written=1)
+    doc, prog, info = P.C.compila(f, 1, P.C.Opzioni(1, 1, 1, (1,)))
+    program, base = prog[0, 0], doc['memorie']['m1']['base']
+    read = [ISA.decodifica(P.TAB, w) for w in program]
+    last = max(i for i, (n, _v) in enumerate(read) if n in ('LLD', 'LST'))
+    i = next(i for i, (n, _v) in enumerate(read) if i > last and n == 'NOP')
+    program[i:i + 1] = [ISA.codifica(P.TAB, 'LST', a=read[last][1]['a'], b=read[last][1]['a'], c=read[last][1]['a'], base=base)] + \
+        [ISA.codifica(P.TAB, 'NOP', n=read[i][1]['n'] - 1)] * (read[i][1]['n'] > 1)
+    e = controlla4.controlla(doc, prog, {0: info['fronte'].fpga[0].W}, 1, True, P.TAB)[0]
+    ok = e == {0: {'scritture in memoria diverse o in altro ordine': ['m1']}}
+    count['writes to a memory that is only read' if ok else 'SBAGLIATO'] += 1
+    count[f'seed -: a write to a memory that is only read: {e}'] += not ok
+    return count
+
+
+def places_in_unknown_fpga():
+    """the last place of every list of a document, and every core, memory and slot, moved to an FPGA that does not exist: the check of the exchanges,
+    alone, says so."""
+    count, base = collections.Counter(), None
+    for s in range(200):                                      # the first program with everything: copies, slots, inputs, outputs, memories
+        f, F, o, kw = P.caso(s)
+        try:
+            base, _prog, info = P.C.compila(f, F, o, **kw)
+        except (P.morti.ErroreMorti, P.C.ErroreCompila4):
+            continue
+        if all(base[k] for k in ('scambi', 'ingressi', 'uscite', 'memorie')) and any(x['copie'] for x in base['registri'].values()):
+            break
+    initial = {x['nome']: x['init'] for q in info['fronte'].fpga if q for x in q.W.stato.values()}
+    places = lambda d: [ps for ps in _all_places(d) if ps and not any(ps is x['destinazioni'] for x in d['scambi'])]      # those have their own error
+    changes = [lambda d, i=i: places(d)[i].__setitem__(-1, [d['F'], *places(d)[i][-1][1:]]) for i in range(len(places(base)))]
+    changes += [lambda d, i=i, k=k: (d[k][i] if k != 'memorie' else list(d[k].values())[i]).update(fpga=d['F'])
+                for k in ('core', 'memorie', 'scambi') for i in range(len(base[k]))]
+    for i, change in enumerate(changes):
+        doc = copy.deepcopy(base)
+        change(doc)
+        e = controlla4.controlla_scambi(doc, {}, initial, not o.tieni_parole)
+        named = e.get('FPGA that does not exist') == [[doc['F']]]
+        count['places in an FPGA that does not exist' if named else 'SBAGLIATO'] += 1
+        count[f'seed -: place {i} in an FPGA that does not exist: {e}'] += not named
+    return count
+
+
 def came_out(count):
     """{error type: how many times it came out}."""
     return {t: sum(n for k, n in count.items() if k.startswith('error: ') and re.fullmatch(t, k[7:])) for t in error_types()}
@@ -482,6 +582,8 @@ def all_errors(processes, say=print):
         count.update(c)
     count.update(split_carry(range(60)))
     count.update(memories_in_wrong_cores())
+    count.update(write_to_a_memory_only_read())
+    count.update(places_in_unknown_fpga())
     out = came_out(count)
     say(f'errors: {count["damaged programs"]} damaged programs, {count["no error, same results"]} without errors and with the same results; '
         f'{count["split carry chains"]} split carry chains refused; '
@@ -500,27 +602,50 @@ def fast_errors():
     count.update(errors(range(-4, 0), 40))
     count.update(split_carry(range(24)))
     count.update(memories_in_wrong_cores())
+    count.update(write_to_a_memory_only_read())
+    count.update(places_in_unknown_fpga())
     count['SBAGLIATO'] += not all(came_out(count).values())
     return count
 
 
 # ---- mutants ----
 
+COSMETIC = {'help', 'description', 'formatter_class', 'metavar', 'flush', 'encoding', 'protocol', 'indent', 'secondi', 'secondi_sposta', 'memoria', 'detto'}
 OPERATORS = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In,
          ast.Is: ast.IsNot, ast.IsNot: ast.Is}
 
 
+def _all_but_last(x):
+    return ast.copy_location(ast.parse(f'list({ast.unparse(x)})[:-1]', mode='eval').body, x)
+
+
 class Mutant(ast.NodeTransformer):
-    """applies mutation number k (none with k = -1). `names`: the name of each one, stable when only other lines of the file change:
-    function | what changes | original text, and a number if that function has more than one like it."""
+    """applies mutation number k (none with k = -1). `names`: the name of each one: function | what changes | original text | statement it is in,
+    and a number if that statement has more than one like it. It is stable when only other statements change."""
 
     def __init__(self, k=-1):
-        self.k, self.names, self.counts, self.path = k, [], collections.Counter(), []
+        self.k, self.names, self.counts, self.path, self.line, self.touched, self.statements = k, [], collections.Counter(), [], '', set(), {}
+        self.spans = []                                       # the lines of each mutation
+
+    def visit(self, n):
+        if not isinstance(n, ast.stmt):
+            return super().visit(n)
+        before = self.line, self.now if hasattr(self, 'now') else None
+        body = [f for f in ('body', 'orelse', 'handlers', 'finalbody') if hasattr(n, f)]
+        self.line = ' '.join(ast.unparse(n).split('\n', 1)[0].split()) if body else ' '.join(ast.unparse(n).split())
+        self.now = n.lineno, self.line
+        self.statements[self.now] = type(n).__name__
+        r = super().visit(n)
+        self.line, self.now = before
+        return r
 
     def hit(self, node, what):
-        name = f'{".".join(self.path) or "-"} | {what} | {" ".join(ast.unparse(node).split())[:160]}'
+        text = ' '.join(ast.unparse(node).split())
+        name = f'{".".join(self.path) or "-"} | {what} | {text[:160]}' + (f' | {self.line[:200]}' if text != self.line else '')
+        self.touched.add(self.now)
         self.counts[name] += 1
         self.names.append(name + (f' #{self.counts[name]}' if self.counts[name] > 1 else ''))
+        self.spans.append(range(node.lineno, node.end_lineno + 1))
         return len(self.names) - 1 == self.k
 
     def visit_JoinedStr(self, n):                             # texts and messages are left alone
@@ -540,10 +665,10 @@ class Mutant(ast.NodeTransformer):
 
     def visit_Compare(self, n):
         self.generic_visit(n)
-        if len(n.ops) == 1 and type(n.ops[0]) in OPERATORS:
-            b = OPERATORS[type(n.ops[0])]
-            if self.hit(n, f'{type(n.ops[0]).__name__} -> {b.__name__}'):
-                n.ops = [b()]
+        for i, op in enumerate(n.ops):
+            b = OPERATORS[type(op)]
+            if self.hit(n, f'{type(op).__name__} -> {b.__name__}' + (f' in place {i + 1}' if len(n.ops) > 1 else '')):
+                n.ops[i] = b()
         return n
 
     def visit_BoolOp(self, n):
@@ -555,12 +680,20 @@ class Mutant(ast.NodeTransformer):
         return n
 
     def visit_BinOp(self, n):
+        if ast.unparse(n.left) == 'time.time()':              # how long it took
+            return n
         self.generic_visit(n)
         for a, b in ((ast.Add, ast.Sub), (ast.Sub, ast.Add)):
             if isinstance(n.op, a) and not isinstance(n.left, (ast.Constant, ast.JoinedStr)):
                 if self.hit(n, f'{a.__name__} -> {b.__name__}'):
                     n.op = b()
                 break
+        else:
+            if not isinstance(n.left, (ast.Constant, ast.JoinedStr)) or isinstance(n.op, (ast.Mult, ast.LShift)):
+                if self.hit(n, f'{type(n.op).__name__}: only the left side'):
+                    return n.left
+                if isinstance(n.op, (ast.Mult, ast.BitAnd, ast.BitOr, ast.Mod)) and self.hit(n, f'{type(n.op).__name__}: only the right side'):
+                    return n.right
         return n
 
     def visit_Constant(self, n):
@@ -574,19 +707,100 @@ class Mutant(ast.NodeTransformer):
         self.generic_visit(n)
         if isinstance(n.func, ast.Name) and n.func.id in ('min', 'max') and self.hit(n, 'min <-> max'):
             n.func.id = {'min': 'max', 'max': 'min'}[n.func.id]
+        if isinstance(n.func, ast.Name) and n.func.id == 'sorted' and self.hit(n, 'sorted -> list'):
+            return ast.copy_location(ast.Call(ast.Name('list', ast.Load()), n.args, []), n)
+        for i, x in enumerate(n.keywords):
+            if x.arg and x.arg not in COSMETIC and self.hit(n, f'without argument {x.arg}'):
+                n.keywords = n.keywords[:i] + n.keywords[i + 1:]
+                break
+        if len(n.args) > 1 and not isinstance(n.args[-1], ast.Starred) and self.hit(n, 'without the last argument'):
+            n.args = n.args[:-1]
         return n
 
     def visit_UnaryOp(self, n):
         self.generic_visit(n)
         if isinstance(n.op, ast.USub) and not isinstance(n.operand, ast.Constant) and self.hit(n, 'without the minus'):
             return n.operand
+        if isinstance(n.op, ast.Not) and self.hit(n, 'without the not'):
+            return n.operand
         return n
+
+    def visit_Subscript(self, n):
+        self.generic_visit(n)
+        if isinstance(n.slice, ast.Slice):
+            for side in ('lower', 'upper'):
+                if getattr(n.slice, side) is not None and self.hit(n, f'slice without {side}'):
+                    setattr(n.slice, side, None)
+        return n
+
+    def visit_Lambda(self, n):                                # the keys of a choice: each part of them counts
+        self.generic_visit(n)
+        self.shorter(n, 'body')
+        return n
+
+    def shorter(self, n, field):
+        x = getattr(n, field)
+        if isinstance(x, ast.Tuple) and len(x.elts) > 1:
+            for i in range(len(x.elts)):
+                if self.hit(x, f'without element {i + 1}'):
+                    x.elts = x.elts[:i] + x.elts[i + 1:]
+                    break
 
     def visit_If(self, n):
         self.generic_visit(n)
-        if self.hit(n.test, 'if never'):
+        for value in (False, True):
+            if self.hit(n.test, 'if always' if value else 'if never'):
+                n.test = ast.copy_location(ast.Constant(value), n)
+                break
+        return n
+
+    def visit_While(self, n):
+        self.generic_visit(n)
+        if self.hit(n.test, 'while never'):
             n.test = ast.copy_location(ast.Constant(False), n)
         return n
+
+    def visit_For(self, n):
+        self.generic_visit(n)
+        if self.hit(n.iter, 'without the last'):
+            n.iter = _all_but_last(n.iter)
+        return n
+
+    def visit_ExceptHandler(self, n):
+        self.generic_visit(n)
+        if self.hit(n.type or n, 'not caught'):
+            n.body = [ast.copy_location(ast.Raise(), n)]
+        return n
+
+    def visit_With(self, n):
+        self.generic_visit(n)
+        if all(x.optional_vars is None for x in n.items) and self.hit(n.items[0].context_expr, 'with removed'):
+            return n.body
+        return n
+
+    def visit_Return(self, n):
+        self.generic_visit(n)
+        if n.value is not None and not (isinstance(n.value, ast.Constant) and n.value.value is None):
+            if self.hit(n, 'returns None'):
+                n.value = ast.copy_location(ast.Constant(None), n)
+            else:
+                self.shorter(n, 'value')
+        return n
+
+    def visit_Assign(self, n):
+        if self.path and self.hit(n, 'line removed'):         # outside the functions the name would be missing: nothing would load
+            return ast.copy_location(ast.Pass(), n)
+        self.generic_visit(n)
+        return n
+
+    def visit_Delete(self, n):
+        return ast.copy_location(ast.Pass(), n) if self.hit(n, 'line removed') else n
+
+    def visit_Break(self, n):
+        return ast.copy_location(ast.Pass(), n) if self.hit(n, 'line removed') else n
+
+    def visit_Continue(self, n):
+        return self.visit_Break(n)
 
     def visit_IfExp(self, n):
         self.generic_visit(n)
@@ -597,6 +811,8 @@ class Mutant(ast.NodeTransformer):
 
     def visit_comprehension(self, n):
         self.generic_visit(n)
+        if self.hit(n.iter, 'without the last'):
+            n.iter = _all_but_last(n.iter)
         for i, x in enumerate(n.ifs):
             if self.hit(x, 'without the filter'):
                 n.ifs = n.ifs[:i] + n.ifs[i + 1:]
@@ -629,29 +845,44 @@ def mutations(module):
     return m.names
 
 
+def untouched(module):
+    """the statements that no mutation touches: (line, text). Left out: definitions, imports, docstrings, `raise`, messages, `try`."""
+    m = Mutant()
+    m.visit(_tree(module))
+    return sorted(x for x, kind in m.statements.items() if x not in m.touched and kind not in ('FunctionDef', 'ClassDef', 'Import', 'ImportFrom', 'Raise', 'Try'))
+
+
 def _tests(module):
     """the tests, in pieces: first those that usually notice at once."""
     once = lambda f: lambda: f()
+    fixed = golden.CHECKER if module == 'controlla4' else golden.names()
+    for n in golden.FOUND:
+        yield 'golden', lambda n=n: golden.check([n])
+    for n in fixed[:50]:
+        yield 'golden', lambda n=n: golden.check([n])
     if module == 'controlla4':
+        for n in fixed[50:]:
+            yield 'golden', lambda n=n: golden.check([n])
         yield 'errors', fast_errors
         yield 'limiti', once(P.limiti)
         for s in range(0, 60, 5):
             yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
         yield 'command line', once(P.riga_di_comando)
         return
-    for s in range(12):
-        yield 'caso', lambda s=s: P.caso_uno(s)
-    for name, f in (('mano', P.a_mano), ('limiti', P.limiti), ('catene', P.catene), ('processi', P.process_counts),
-                    ('processi', P.killed_process), ('opzioni', P.opzioni), ('morti', lambda: P.prova_morti([]))):
+    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('moves', P.moves),
+                    ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
         yield name, once(f)
-    for name, f, start, a in (('uguale', P.uguale_uno, 0, 80), ('caso', P.caso_uno, 12, 300), ('divisione', P.divisione_uno, 0, 3), ('riparto', P.riparto_uno, 0, 100),
-                           ('disco', P.disco_uno, 0, 30), ('disco_ferma', P.disco_ferma, 0, 25)):
+    for n in fixed[50:]:
+        yield 'golden', lambda n=n: golden.check([n])
+    for name, f, start, a in (('uguale', P.uguale_uno, 0, 40), ('caso', P.caso_uno, 0, 100), ('divisione', P.divisione_uno, 0, 1), ('riparto', P.riparto_uno, 0, 40),
+                           ('disco', P.disco_uno, 0, 10), ('disco_ferma', P.disco_ferma, 0, 8)):
         for s in range(start, a):
             yield name, lambda f=f, s=s: f(s)
-    for s in (105, 216):                                      # network full: exactly full of copies; too many constants for delays to be enough
+    for s in (105, 216, 238):                                 # network full: exactly full of copies; too many constants for delays to be enough; full to the last register
         yield 'riparto', lambda s=s: P.riparto_uno(s)
-    yield 'rimedi', once(P.rimedi)
-    yield 'comando', once(P.riga_di_comando)
+    for s in (16, 35):                                        # memories in the wrong cores, seen only on disk
+        yield 'disco_ferma', lambda s=s: P.disco_ferma(s)
+    yield 'disco', lambda: P.disco_uno(12)                    # refused after a run that worked: the list of what was taken out goes away too
 
 
 class _Timeout(BaseException):
@@ -723,6 +954,9 @@ def mutants(processes, modules, include_listed=False, say=print):
     wrong = [f'listed but not in the code: {n}' for n in listed if n.split(' | ')[0] in modules and n not in every]
     wrong += [f'without a reason: {n}' for n, x in listed.items() if not x]
     todo = [n for n in every if include_listed or n not in listed]
+    for (m, _k), (seen, _sec) in PR.in_processi(_alone, [(m, -1) for m in modules], processes):      # if a test already fails, every mutant would seem to be seen
+        if seen:
+            return [f'{m}: a test fails without any change ({seen}): nothing can be said about the mutants']
     say(f'mutants: {len(every)}, listed in mutants.txt {sum(n in listed for n in every)}, to try {len(todo)}')
     random.Random(0).shuffle(todo)
     who = collections.Counter()
@@ -739,9 +973,93 @@ def mutants(processes, modules, include_listed=False, say=print):
     return wrong
 
 
+# ---- the reasons of mutants.txt, measured ----
+
+GROUND = {**dict.fromkeys(MODULES, [f'random {s}' for s in range(200, 9000)] + [f'rich {s}' for s in range(200, 1200)]),      # not those `golden` already has
+          'controlla4': [f'checker {s}' for s in range(60, 460)]}
+ON_DISK = [f'command {s}' for s in range(60, 140)]            # lines that only the command line runs
+MOST, RARE = 1000, 2500                                       # chips for one line; all of them if no more than RARE reach it
+
+
+def reached(name):
+    """-> (name, fingerprint of today, {module: lines run}). The lines run by other processes are not seen."""
+    files, lines, m = {x.__file__: n for n, x in MODULES.items()}, collections.defaultdict(set), sys.monitoring
+
+    def line(code, number):
+        if code.co_filename in files:
+            lines[files[code.co_filename]].add(number)
+        return m.DISABLE                                      # once per line is enough
+    m.use_tool_id(m.COVERAGE_ID, 'reached')
+    m.register_callback(m.COVERAGE_ID, m.events.LINE, line)
+    m.set_events(m.COVERAGE_ID, m.events.LINE)
+    try:
+        return golden.fingerprint(name), dict(lines)
+    finally:
+        m.set_events(m.COVERAGE_ID, 0)
+        m.free_tool_id(m.COVERAGE_ID)
+        m.restart_events()
+
+
+def _reached_some(names):
+    return [(n, *reached(n)) for n in names]
+
+
+def differs(a):
+    """a changed line against the fingerprints of today. -> name of the first chip where something differs, or None."""
+    module, k, today = a
+    os.dup2(os.open(os.devnull, os.O_WRONLY), 2)
+    resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
+    exec(compile(ast.fix_missing_locations(Mutant(k).visit(_tree(module))), MODULES[module].__file__, 'exec'), MODULES[module].__dict__)      # noqa: S102
+    signal.signal(signal.SIGALRM, _ring)
+    for n, fixed in today:
+        signal.alarm(120)
+        try:
+            if golden.fingerprint(n) != fixed:
+                return n
+        except BaseException as e:                            # noqa: B902
+            return f'{n} ({type(e).__name__})'
+    signal.alarm(0)
+    return None
+
+
+def _differs_alone(a):
+    try:
+        return list(PR.in_processi(differs, [a], 1))[0][1]
+    except PR.ErroreProcesso as e:
+        return f'dies ({str(e)[:80]})'
+
+
+def reasons(processes, modules, say=print, listed=None):
+    listed, wrong, jobs = listed or read_mutants(), [], []
+    ground = sorted({n for m in modules for n in GROUND[m]} | set(ON_DISK))
+    random.Random(0).shuffle(ground)                          # the same number of heavy ones in each piece
+    today, by_line = {}, collections.defaultdict(list)
+    for _a, some in PR.in_processi(_reached_some, [ground[i::200] for i in range(200)], processes):
+        for n, fingerprint, lines in some:
+            today[n] = fingerprint
+            for m, numbers in lines.items():
+                for x in numbers:
+                    by_line[m, x].append(n)
+    for m in modules:
+        every = Mutant()
+        every.visit(_tree(m))
+        for k, (n, span) in enumerate(zip(every.names, every.spans)):
+            if f'{m} | {n}' in listed:
+                there = sorted({c for x in span for c in by_line[m, x]})
+                some = (there if len(there) <= RARE else random.Random(k).sample(there, MOST)) or ON_DISK + GROUND[m][:300]      # run by another process, or on loading
+                jobs.append(((m, k, [(c, today[c]) for c in some]), f'{m} | {n}', len(there)))
+    say(f'reasons: {len(jobs)} lines of mutants.txt, on {len(ground)} chips')
+    found = {id(a): (name, there) for a, name, there in jobs}
+    for a, seen in PR.in_processi(_differs_alone, [a for a, _n, _t in jobs], processes, lambda a: found[id(a)][0]):
+        name, there = found[id(a)]
+        say(f'{"DIFFERS on " + seen if seen else "the same"} ({len(a[2])} tried, {there or "none seen to"} reach it): {name}')
+        wrong += [f'listed, but {seen} differs: {name}'] if seen else []
+    return wrong
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('which', nargs='?', default='all', choices=['rules', 'errors', 'mutants', 'all'])
+    a.add_argument('which', nargs='?', default='all', choices=['rules', 'errors', 'mutants', 'reasons', 'all'])
     a.add_argument('--processes', type=int, default=4)
     a.add_argument('--include-listed', action='store_true', help='also try the mutants of mutants.txt')
     a.add_argument('--modules', nargs='+', default=list(MODULES), choices=list(MODULES))
@@ -755,6 +1073,8 @@ def main():
         wrong += all_errors(x.processes)
     if x.which in ('mutants', 'all'):
         wrong += mutants(x.processes, x.modules, x.include_listed, lambda *b: print(*b, flush=True))
+    if x.which in ('reasons', 'all'):
+        wrong += reasons(x.processes, x.modules, lambda *b: print(*b, flush=True))
     print('\n'.join(wrong + ['ALL GOOD' if not wrong else 'FAILED']))
     sys.exit(bool(wrong))
 

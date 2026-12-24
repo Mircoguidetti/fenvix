@@ -1,0 +1,715 @@
+diff --git a/docs/rtl-fpga/compilatore-v4/PIANO-compilatore-v4.md b/docs/rtl-fpga/compilatore-v4/PIANO-compilatore-v4.md
+index 11cd8ace..fabb8e65 100644
+--- a/docs/rtl-fpga/compilatore-v4/PIANO-compilatore-v4.md
++++ b/docs/rtl-fpga/compilatore-v4/PIANO-compilatore-v4.md
+@@ -52,7 +52,9 @@ registri restano. Se D4 dice core di oggi, la prima parte è il suo compilatore
+ 4. **Divisione fra i core** (`dividi4.py`). Primo passo: KaHyPar divide in k parti le sole istruzioni urgenti (da cui dipende un `XSEND`). Secondo: tutto il resto, con quelle
+    ferme. Senza istruzioni urgenti (F = 1) resta un passo solo, uguale a oggi. Poi le memorie vanno in k // N core fissi (O8), con N parametro. N = 1 è la macchina di oggi e segue la strada di oggi (`dividi._memorie`,
+    e `dividi._posti` fino a 8 core): `posti_memoria` di O8 con 1 non è definita. Una memoria senza `LLD` né `LST` (capita con lo stato morto tenuto; O8 lì si ferma) va in un core con memoria
+-   dove c'è posto, contando le sue parole. Senza memorie N non conta; con memorie e meno di N core: errore.
++   dove c'è posto, contando le sue parole. Se così le memorie non ci stanno, prima di rifiutare si sistemano da capo tutte insieme, usate e no, dalla più grande in giù, ognuna nel core più pieno dove c'è posto
++   (N = 1: in tutti i core; N > 1: nei k // N con memoria), con le loro istruzioni; quando una non entra si cambia l'ultima scelta. Si rifiuta se non esiste nessuna sistemazione, o dopo 100.000 scelte cambiate, e allora l'errore lo dice.
++   Senza memorie N non conta; con memorie e meno di N core: errore.
+    N può essere qualunque intero da 1: i posti di O8 per 2, 4 e 8 (sono quelli misurati), per gli altri il passo 1 (`x + y` multiplo di N), non misurato.
+    **Il toro è un parametro (NX × NY) e i core sono tutti: k = NX · NY.** Il caricatore v4 vuole lo stesso toro del core costruito; con la regola di oggi k = 96 darebbe un toro 10 × 10 con 4 posti vuoti,
+    diversi a ogni compilazione. Così non ci sono posti vuoti. Casi piccoli (meno vertici che core,
+@@ -83,7 +85,7 @@ registri restano. Se D4 dice core di oggi, la prima parte è il suo compilatore
+ | P3 | Chip veri: PicoRV32 con il firmware intero; Rocket piccolo, F 1, 4, 8; 3x3 di lr10, F 8, da stati a caso | come P2. I Rocket con lo stato tenuto, o con `--osserva`. Ogni prova scrive quanti registri e memorie ha confrontato e quanti cambiano: zero non passa |
+ | P4 | Stato morto: funzione contro `togli_morti.py`; 3x3 con e senza | stesso file; stesse uscite; chip senza uscite vere rifiutato |
+ | P5 | Controllo scritto a parte che rilegge il **programma finito** (documento e parole), senza dati: ogni registro porta il **nome del valore** che contiene, si seguono le istruzioni ciclo per ciclo e si confronta con il FNX-W preso **prima** di togliere le parole non lette. Guarda: (1) parti del banco, `LLD`/`LST` solo nel core della loro memoria (e quello è un core con memoria), lunghezza, letture e scritture in volo, effetti entro VCPL, collegamenti e arrivi della rete; (2) il **riporto**: chi lo legge lo trova in un registro scritto nello stesso core dall'istruzione che lo fa, mai da un `SEND` (che lo azzera, ISA §4); codice, costanti, `#base` e voce della tabella delle LUT di ogni istruzione (entrano nel nome del valore); (3) valori iniziali di padroni, copie, arrivi e costanti; (4) a fine Vcycle: padroni e copie **nella stessa FPGA** con il loro `next`, uscite col loro valore, costanti ancora al loro posto; (5) ogni casella scritta una volta e con il `next` della parola che chi la riceve usa (è la copia nelle altre FPGA: la riempie lo scambio dopo il Vcycle, ISA §6), letta da qualcuno se le parole non lette si tolgono; (6) per ogni memoria tutte le `LLD` prima della prima `LST`, e le `LST` nell'ordine del FNX-W | 0 errori, su ogni programma di P2, P3, P7 e P8 |
+-| P6 | Guasti messi apposta nel codice nuovo, almeno uno per ogni regola del §3, compresi "numero della parola preso dalla posizione" (questo deve prenderlo anche P5 da solo), "registro di un'uscita riusato", "`LLD` dopo una `LST`", "`LST` in ordine sbagliato", "costante cambiata", "`#base` sbagliata", "valore iniziale di un arrivo sbagliato", "catena di riporto spezzata", "`LLD` in un altro core" (da soli anche questi) e "un tetto solo". In più `coverage_check.py`: ogni frase del §3 ha un guasto o il motivo per cui non è una regola; ogni errore del controllo P5 esce davvero; ogni istruzione del compilatore, cambiata a macchina nei modi elencati nella classe `Mutant`, è vista da una prova, o è scritta in `mutants.txt` con il motivo. E `golden.py`: quello che esce da 542 casi è uguale, impronta per impronta, a quello fissato | tutti presi; `coverage_check.py` e `golden.py` passano |
++| P6 | Guasti messi apposta nel codice nuovo, almeno uno per ogni regola del §3, compresi "numero della parola preso dalla posizione" (questo deve prenderlo anche P5 da solo), "registro di un'uscita riusato", "`LLD` dopo una `LST`", "`LST` in ordine sbagliato", "costante cambiata", "`#base` sbagliata", "valore iniziale di un arrivo sbagliato", "catena di riporto spezzata", "`LLD` in un altro core" (da soli anche questi) e "un tetto solo". In più `coverage_check.py`: ogni frase del §3 ha un guasto o il motivo per cui non è una regola; ogni errore del controllo P5 esce davvero; ogni istruzione del compilatore, cambiata a macchina nei modi elencati nella classe `Mutant`, è vista da una prova, o è scritta in `mutants.txt` con il motivo. E `golden.py`: quello che esce da 555 casi è uguale, impronta per impronta, a quello fissato | tutti presi; `coverage_check.py` e `golden.py` passano |
+ | P7 | Rocket a 64 core con i contatori impacchettati e la divisione di oggi fra le FPGA (compilazione a0 di A2), toro 12 × 8, N 4 e N 1, **con `--tieni-stato-morto`** (il confronto è con il chip intero); eseguito 300 cicli contro l'interprete, scrivendo quanti registri e memorie cambiano | sta nei limiti, stato giusto, VCPL al più 3.781 con 3 semi (5 % sopra 3.601, stesso caso in due passi, 3 semi, FPGA per FPGA, senza scambio: `divisione-urgenti/risultati/oggi-a0/periodo-meglio.txt`) |
+ | P8 | lr10 senza stato morto, 8 FPGA, toro 18 × 18 (324 core: ci sta nei 331 del caso prudente), N 4. In più **ogni FPGA eseguita da sola** nel modello v2 contro l'interprete del suo pezzo: parole `x:` come ingressi a caso, registri che partono da valori a caso | sta nei limiti, P5 pulito, ogni FPGA uguale all'interprete. Se non ci sta in tempo o memoria si scrive quante FPGA e quanti cicli |
+ 
+diff --git a/docs/rtl-fpga/compilatore-v4/RISULTATI-compilatore-v4.md b/docs/rtl-fpga/compilatore-v4/RISULTATI-compilatore-v4.md
+index 7f2527ca..4ad1332c 100644
+--- a/docs/rtl-fpga/compilatore-v4/RISULTATI-compilatore-v4.md
++++ b/docs/rtl-fpga/compilatore-v4/RISULTATI-compilatore-v4.md
+@@ -1,6 +1,6 @@
+ # Compilatore v4, prima parte: risultati (24/12/2026)
+ 
+-**Stato: corretti i rilievi del giro 8 con un terzo cambio di metodo (§4), giro 9 in corso.** Nessun difetto trovato nel compilatore.
++**Stato: corretti i rilievi del giro 9, giro 10 in corso.** Nessun programma sbagliato trovato. Il giro 9 ha trovato chip validi rifiutati per come si sistemavano le memorie: corretto nel compilatore (§4).
+ 
+ **Esito: la prima parte c'è e passa le prove del piano.** Da un FNX-IR esce un programma ISA v2 per 1-8 FPGA, con stato morto tolto, parole che
+ nessuno legge non mandate, divisione fra i core in due passi con 3 divisioni, memorie in 1 core su N e registri in due parti.
+@@ -14,7 +14,7 @@ Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se
+ 
+ ## Cosa ha verificato / cosa NON ha verificato
+ - **Verificato:** i programmi girano sul modello dell'ISA v2 della fase 3 e danno a ogni ciclo le uscite, i registri e le memorie dell'interprete del
+-  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 181 guasti messi apposta nel codice, tutti presi, e un programma che cerca quello che le prove non guardano (P6; i suoi limiti sono nel §4).
++  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 193 guasti messi apposta nel codice, tutti presi, e un programma che cerca quello che le prove non guardano (P6; i suoi limiti sono nel §4).
+ - **NON verificato:**
+   - **La velocità vera.** Il VCPL (cicli di un Vcycle) è quello del calendario. Clock, trasporto fra le FPGA e scambio non ci sono: qui lo scambio è a fine Vcycle e non è contato.
+   - **I core per FPGA** (12 × 8 per il 64 core, 18 × 18 per lr10) sono parametri, non misure: li decidono le sintesi.
+@@ -27,13 +27,13 @@ Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se
+ | --- | --- | --- |
+ | P1 | Opzioni spente contro il compilatore della fase 2 | **passa**: 400 circuiti su 400 (128 con F = 1, 272 con F > 1), stesso VCPL e stesse istruzioni agli stessi cicli. Con F > 1 la divisione fra le FPGA è a caso, uguale per tutti e due, in 131; in 141 ognuno fa la sua, quella di serie. In 8 si spostano anche gli alberi. In nessuno è partito un rimedio |
+ | P2 | Circuiti a caso contro l'interprete | **passa**: 2.400 circuiti, 2.059 eseguiti, 0 sbagliati. 341 rifiutati: 292 perché nessun rimedio dei registri bastava (R è piccolo apposta, da 16 in su), 49 senza stato vivo. Il confronto è con il chip di partenza, e in 399 circuiti ogni FPGA gira anche da sola. Rimedio (a) provato in 138 e indispensabile in 70, rimedio (b) in 113, parole tolte in 509, alberi spostati in 38, scelta decisa dall'ultimo `XSEND` in 64 |
+-| P2 | Prove mirate | **passano**: registro di 3 parole letto in una sola (6 su 6); ai bordi (troppe istruzioni, troppa memoria, meno di N core, nessuna memoria, N 3, parametri fuori dall'ISA) si compila giusto o si rifiuta con il motivo di ogni seme; lavoro urgente in parti uguali e semi diversi (100 su 100); due tetti in ogni core dopo un riparto; chi va a quale rimedio, e i conti di padroni, copie e arrivi dei `SEND` uguali ai registri veri, e nessun ingresso o costante contato dove non c'è (642 riparti); chip che stanno solo con un rimedio, uno per (a) con R 2.048 e Rn 256 e 10 a caso; catene di 60 mux raccolte come nella fase 2 e anche quando dei registri morti ne leggono i gradini; memorie senza istruzioni dove c'è posto; N 3 e 5 su tori con più righe; ritardati solo i `SEND` verso un core che non stava (19.504 controllati nei 2.400 circuiti, contando anche quelli rifiutati); strada su disco contro strada in memoria (240 circuiti: 211 programmi uguali, 29 rifiuti uguali, tutti i candidati rimasti su disco), anche con programmi guasti, che si fermano in tutte e due senza lasciare un file; ogni opzione della riga di comando; al più i processi insieme chiesti; processo ucciso a metà |
++| P2 | Prove mirate | **passano**: registro di 3 parole letto in una sola (6 su 6); ai bordi (troppe istruzioni, troppa memoria, meno di N core, nessuna memoria, N 3, parametri fuori dall'ISA) si compila giusto o si rifiuta con il motivo di ogni seme; lavoro urgente in parti uguali e semi diversi (100 su 100); due tetti in ogni core dopo un riparto; chi va a quale rimedio, e i conti di padroni, copie e arrivi dei `SEND` uguali ai registri veri, e nessun ingresso o costante contato dove non c'è (642 riparti); chip che stanno solo con un rimedio, uno per (a) con R 2.048 e Rn 256 e 10 a caso; catene di 60 mux raccolte come nella fase 2 e anche quando dei registri morti ne leggono i gradini; memorie senza istruzioni dove c'è posto; memorie che stanno solo sistemandole da capo (10 chip, compilati ed eseguiti; la ricerca contro tutte le sistemazioni possibili di 2.000 casi piccoli); N 3 e 5 su tori con più righe; ritardati solo i `SEND` verso un core che non stava (19.504 controllati nei 2.400 circuiti, contando anche quelli rifiutati); strada su disco contro strada in memoria (240 circuiti: 211 programmi uguali, 29 rifiuti uguali, tutti i candidati rimasti su disco), anche con programmi guasti, che si fermano in tutte e due senza lasciare un file; ogni opzione della riga di comando; al più i processi insieme chiesti; processo ucciso a metà |
+ | P3 | Chip veri | **passa**, tabella sotto |
+ | P4 | Stato morto contro `togli_morti.py` | **passa**: stesso testo su 57 circuiti a caso (in altri 3 non resta stato: `morti.py` si ferma, come vuole il piano, mentre `togli_morti.py` scrive un chip vuoto), PicoRV32, 3x3 e lr10 intero (12.631 fra registri e memorie tolti, stesso sha256). Il 3x3 **con** lo stato morto: VCPL 3.399 invece di 2.094 (un seme, senza `--sposta`, tutti e due). Con e senza, le uscite sono quelle del chip: 60 cicli con ingressi e registri a caso ogni 10, uguali all'interprete; delle 20 uscite ne cambiano 17 senza stato morto e 12 con (`p4-3x3-a-caso.txt`). Dal reset, in 100 cicli, è uguale ma non cambia nessuna uscita: lì contano solo registri e memorie |
+ | P5 | Controllo a parte del programma finito | **0 errori** su ogni programma di P2, P3, P7 e P8. Gira a ogni compilazione e ferma |
+-| P6 | Uscita uguale a quella rivista (`golden.py`, nuovo) | **passa**: 553 casi piccoli, tutto quello che si vede da fuori (programma, documento, candidati, file, righe stampate, motivi dei rifiuti, risposte del controllo) uguale impronta per impronta a quello fissato. Non dice se è giusto: dice che non è cambiato. Dura un quarto di minuto |
+-| P6 | Guasti messi apposta | **passa**: 181 su 181 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
+-| P6 | Che cosa le prove non guardano (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 65 pezzi: 56 hanno i guasti che li rompono, 9 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 20.130 programmi finiti rovinati apposta fanno uscire tutti i suoi 48 tipi di errore; i 1.278 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** 3.162 cambiamenti a macchina, uno alla volta: 2.946 visti da una prova; gli altri 216 stanno in `mutants.txt`, e per ognuno si è misurato che non cambia niente su tutti i circuiti provati che passano da lì (da 39 a 2.068: `coverage-reasons.txt`). Il log dei cambiamenti finisce con `FAILED` per una riga che mancava dall'elenco, aggiunta dopo: è spiegato lì |
++| P6 | Uscita uguale a quella rivista (`golden.py`, nuovo) | **passa**: 555 casi piccoli, tutto quello che si vede da fuori (programma, documento, candidati, file, righe stampate, motivi dei rifiuti, risposte del controllo) uguale impronta per impronta a quello fissato. Non dice se è giusto: dice che non è cambiato. Dura un quarto di minuto |
++| P6 | Guasti messi apposta | **passa**: 193 su 193 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
++| P6 | Che cosa le prove non guardano (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 67 pezzi: 58 hanno i guasti che li rompono, 9 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 20.130 programmi finiti rovinati apposta fanno uscire tutti i suoi 48 tipi di errore; i 1.278 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** 3.162 cambiamenti a macchina, uno alla volta: 2.946 visti da una prova; gli altri 216 stanno in `mutants.txt`, e per ognuno si è misurato che non cambia niente su tutti i circuiti provati che passano da lì (da 39 a 2.068: `coverage-reasons.txt`). Il log dei cambiamenti finisce con `FAILED` per una riga che mancava dall'elenco, aggiunta dopo: è spiegato lì |
+ | P7 | Rocket a 64 core, 8 FPGA, toro 12 × 8 | **passa**: VCPL **3.603** con N 4, 3.594 con N 1; soglia 3.781 (§2) |
+ | P8 | lr10 senza stato morto, 8 FPGA, toro 18 × 18, N 4 | **passa**: sta nei limiti, VCPL **2.556**, 0 errori del controllo, ogni FPGA da sola e la macchina intera uguali all'interprete. I due passi costano +1,2 %: non costano (§3) |
+ 
+@@ -101,13 +101,24 @@ di revisione rilegge tutto il codice, e i giri sul codice sono qui sotto. Voti:
+ | 6 | 0 / 1 / 1 / 1 NON PULITO (`gstack/16`) | 0 / 1 / 0 / 2 NON PULITO (`gstack/16b`) | cambio di metodo (sotto): le quattro prove mancanti, poi `coverage_check.py`, che ha trovato altre regole senza prova e tre controlli mancanti in `controlla4.py`. 47 guasti nuovi |
+ | 7 | 0 / 1 / 3 / 3 NON PULITO (`gstack/17`) | 0 / 5 / 5 / 2 NON PULITO (`gstack/17b`) | secondo cambio di metodo (sotto): uscite fissate (`golden.py`), cambiamenti a macchina da 1.359 a 3.162, più severo il controllo del programma finito. 9 guasti nuovi. Il compilatore non è cambiato |
+ | 8 | 0 / 1 / 2 / 3 NON PULITO (`gstack/18`) | 0 / 0 / 3 / 2 PULITO (`gstack/18b`) | terzo cambio di metodo (sotto): i motivi di `mutants.txt` si misurano invece di leggerli (`coverage_check.py reasons`). Prova nuova sullo spostamento di alberi, 8 guasti nuovi. Il compilatore non è cambiato |
++| 9 | 0 / 0 / 1 / 4 PULITO (`gstack/19`) | 0 / 1 / 2 / 4 NON PULITO (`gstack/19b`) | **cambiato il compilatore** (`dividi4.py`): prima di rifiutare un chip perché le memorie non ci stanno, prova a sistemarle da capo. 12 guasti nuovi e 4 prove nuove (sotto) |
+ 
+ In nessun giro è stato trovato un programma sbagliato uscito da una corsa normale.
+ 
++### Dopo il giro 9: chip validi rifiutati
++Il revisore esterno ha trovato un difetto vero, non più una prova mancante: **il compilatore rifiutava chip che ci stavano**, anche con le memorie piene al 21 % (8 memorie da 3.000 parole usate e una da 30.000 che nessuno usa, in 8 core da 32.768).
++Il LEGGIMI diceva "dalla più grande in giù", ma il codice metteva prima tutte quelle usate. Non usciva niente di sbagliato: usciva un rifiuto.
++- **Corretto (§3.4).** Se la sistemazione di prima non basta, si rifà da capo con tutte le memorie insieme, dalla più grande in giù, tornando sulle scelte fatte. Si rifiuta solo se nessuna sistemazione esiste, o dopo 100.000 scelte cambiate, e allora lo si dice. I 9 chip rifiutati portati dai revisori nei giri 8 e 9 ora compilano e girano come l'interprete.
++- **Che cosa non cambia.** Il codice nuovo parte solo dove prima c'era un rifiuto: i 553 casi fissati danno tutti la stessa impronta di prima, e PicoRV32 ricompilato è uguale byte per byte. Le misure di P3, P7 e P8 valgono ancora.
++- **Che cosa resta.** Con N 1 un core ha una sola URAM se la memoria più grande ci sta: è la regola della fase 2, scritta nel piano (§3.7) e ora nel LEGGIMI con un esempio.
++- **Medi.** Il controllo che ferma un programma guasto è provato anche con due processi; un documento malformato non si scrive, con la sua prova; quattro righe di `mutants.txt` avevano un effetto: ora le vede una prova e sono uscite dall'elenco.
++- **`reasons` più preciso.** Vede anche le righe che girano nei processi della riga di comando e quelle eseguite al caricamento. Quelle dove non passa nessun circuito le segna a parte: per quelle vale solo il motivo scritto, non una misura.
++- **Bassi.** Corretti numeri e frasi, nel LEGGIMI i comandi con cui escono i numeri e il limite su divisione e resto; un circuito fisso per lo spostamento su più di due FPGA.
++
+ ### Dopo il giro 8: terzo cambio di metodo
+ Il giro 8 non ha trovato difetti nel compilatore né programmi sbagliati. Ha trovato una regola provata a metà e, per la terza volta, **motivi falsi in `mutants.txt`**: "questo cambiamento non ha effetto" era scritto a mano e riletto a mano.
+ - **`coverage_check.py reasons`** adesso lo misura: ogni riga di `mutants.txt` si confronta con il compilatore di oggi su altri circuiti che passano davvero da quella riga: tutti se sono al più 2.500, se no 1.000 a caso; 380 se la riga gira in un altro processo o al caricamento, dove non si vede chi ci passa. Delle 246 righe, 11 un effetto ce l'avevano, comprese quelle trovate dai due revisori: i circuiti che lo mostrano sono entrati in `golden.py` (553 casi invece di 542). Altre 19 le vede una prova nuova. Ne restano 216, senza una differenza in 201.433 confronti.
+-- **Alto, §3.8, spostamento di alberi "come oggi"** (gstack): il guasto di prima cambiava i tre parametri insieme e di molto, e uno più piccolo sfuggiva. La prova nuova (`moves`) guarda che i parametri siano quelli della fase 2, qualunque siano, e su cinque circuiti dove contano che esca lo stesso programma. Un guasto per ogni parametro, 8 su 8 presi.
++- **Alto, §3.8, spostamento di alberi "come oggi"** (gstack): il guasto di prima cambiava i tre parametri insieme e di molto, e uno più piccolo sfuggiva. La prova nuova (`moves`) guarda che i parametri siano quelli della fase 2, qualunque siano, e su cinque circuiti dove contano che esca la stessa cosa: su quattro lo stesso programma, sul quinto lo stesso Vcycle (a parità resta la divisione di prima, come dice il piano). Un guasto per ogni parametro, 8 su 8 presi.
+ - **Medi.** A parità di Vcycle con una FPGA la fase 2 può tenere la divisione spostata, il v4 tiene quella di prima: programma giusto e lungo uguale, ora scritto nel piano e provato. Il limite sulle memorie grandi vale per tutte le memorie, non solo per quelle senza istruzioni: corretto nel LEGGIMI, con i numeri. Una prova lancia davvero due compilazioni insieme con lo stesso nome.
+ - **Trovato da noi, misurando:** se il compilatore muore nell'istante in cui fa partire un processo, è la seconda guardia di `processi.py` a fermare il figlio. L'elenco la dava per inutile; ora ha la sua prova.
+ - **Bassi.** Il log della ricompilazione di PicoRV32; "cambiamenti" e non "istruzioni"; la libreria costruita in una cartella vuota; `--passi 3`; i posti in una FPGA che non esiste. Trovato da noi: con più processi i motivi di un rifiuto escono nell'ordine in cui finiscono i candidati, e `golden.py` adesso non ne tiene conto.
+diff --git a/lab/rtl-fpga/compilatore-v4/LEGGIMI.md b/lab/rtl-fpga/compilatore-v4/LEGGIMI.md
+index 92ebcea3..2a53bfbf 100644
+--- a/lab/rtl-fpga/compilatore-v4/LEGGIMI.md
++++ b/lab/rtl-fpga/compilatore-v4/LEGGIMI.md
+@@ -33,9 +33,15 @@ Due compilazioni insieme con lo stesso `--uscita` non si possono fare: la second
+ all'inizio, anche se poi un parametro è fuori dai limiti. Resta solo se la riga di comando è scritta male (opzione che non esiste, `--passi 3`): in quel
+ caso il compilatore non parte.
+ 
+-Le memorie si sistemano dalla più grande in giù, ognuna in un core con memoria dove c'è posto, senza provare tutte le sistemazioni. Con poche memorie grandi
+-rispetto al core il compilatore può quindi dire che non stanno anche se un'altra sistemazione c'è. Visto con 5 memorie da un terzo di core l'una in 2 core: pieni al 90 % se le istruzioni
+-le usano, all'85 % se non le usa nessuna (capita con `--tieni-stato-morto`). Il motivo è scritto; si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo).
++Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con N > 1 prima quelle usate da un'istruzione (`o8.py`), poi le altre dove c'è più posto. Se così non ci stanno, si
++sistemano da capo tutte insieme, dalla più grande in giù, e quando una non entra si cambiano le scelte fatte: il programma può venire più lungo, ma il chip si compila. Il rifiuto dice sempre il motivo:
++- "le memorie non stanno": nessuna sistemazione esiste. Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo);
++- "none found in 100000 steps: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio.
++
++Con `--memorie-ogni 1` ogni core ha una sola URAM (16.384 parole) se la memoria più grande ci sta, come nella fase 2: tre memorie da 10.000 parole in 2 core si rifiutano, e con
++`--memorie-ogni 2` in 4 core compilano (2 core da 32.768 parole).
++
++La divisione e il resto (`divu`, `modu` e simili) non ci sono: è un limite della fase 2 (`docs/rtl-fpga/fase2/LEGALIZZAZIONE.md`, L6). Il compilatore si ferma con `NON COMPILATO`, una traccia di Python e, nell'ultima riga, il motivo.
+ 
+ ## File
+ | File | Che cosa fa |
+@@ -63,11 +69,11 @@ le usano, all'85 % se non le usa nessuna (capita con `--tieni-stato-morto`). Il
+ Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, `o8-memorie`) si usa da fuori: nessun file loro cambia.
+ 
+ ## Prove
+-`python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte; `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti`, `golden` o
++`python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte (i numeri di `risultati/` escono con `uguale --quanti 1600`, `riparto --quanti 1600`, `caso --quanti 2400`, `disco --quanti 2400`, `guasti` e `guasti --da 5000`); `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti`, `golden` o
+ `guasti` una sola. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
+ opzione e uccide il processo a metà.
+ 
+-`golden` (un quarto di minuto) ricompila 553 casi piccoli e confronta l'impronta di tutto quello che si vede da fuori: programma, documento, candidati, file
++`golden` (un quarto di minuto) ricompila 555 casi piccoli e confronta l'impronta di tutto quello che si vede da fuori: programma, documento, candidati, file
+ scritti, rapporto, messaggi, rifiuti, codice d'uscita, e che cosa dice il controllo su programmi rovinati. Dice che il compilatore non fa più quello che
+ faceva quando è stato rivisto; se è giusto lo dicono le altre prove. Dopo un cambiamento voluto: `python golden.py --write`, guardare quali casi sono cambiati
+ e scrivere nel commit perché proprio quelli. Le impronte valgono con gli strumenti di `ambiente.sh`.
+@@ -78,8 +84,8 @@ e scrivere nel commit perché proprio quelli. Le impronte valgono con gli strume
+ | --- | --- | --- |
+ | `rules` | una frase del §3 cambiata o nuova, una regola senza un guasto in `prove.py`, un guasto che nessuna regola nomina. Guarda l'abbinamento: che un guasto rompa tutta la regola lo decide chi lo scrive | un attimo |
+ | `errors` | un errore di `controlla4.py` che non esce mai; un programma rovinato che il controllo accetta e il modello della ISA no | un quarto di minuto |
+-| `mutants` | un'istruzione che si può cambiare (togliere, saltare, con un termine, un argomento o un elemento in meno, con un altro confine, segno o costante: l'elenco è nella classe `Mutant`) senza che una prova se ne accorga, se non è in `mutants.txt` con il motivo; una prova che fallisce anche senza cambiamenti | circa 3 ore (3 h 11 min, con altre misure in corso); `--modules registri4` ne prova uno solo |
+-| `reasons` | una riga di `mutants.txt` che un effetto ce l'ha: ognuna si confronta con il compilatore di oggi su altri circuiti che passano davvero da lì (tutti se sono al più 2.500, se no 1.000). Il circuito che la smentisce va in `FOUND` di `golden.py` e la riga esce dall'elenco | circa un'ora e mezza |
++| `mutants` | un'istruzione che si può cambiare (togliere, saltare, con un termine, un argomento o un elemento in meno, con un altro confine, segno o costante intera: l'elenco è nella classe `Mutant`) senza che una prova se ne accorga, se non è in `mutants.txt` con il motivo; una prova che fallisce anche senza cambiamenti | circa 3 ore (3 h 11 min, con altre misure in corso); `--modules registri4` ne prova uno solo |
++| `reasons` | una riga di `mutants.txt` che un effetto ce l'ha: ognuna si confronta con il compilatore di oggi su altri circuiti che passano davvero da lì (tutti se sono al più 2.500, se no 1.000). Le righe dove non passa nessun circuito sono segnate `NOT REACHED`: per quelle vale solo il motivo scritto. Il circuito che la smentisce va in `FOUND` di `golden.py` e la riga esce dall'elenco | circa un'ora e mezza |
+ 
+ `mutants` usa meno circuiti di `prove.py` (per esempio 40 di `riparto` invece di 500): se una riga gli sfugge, la prova intera può vederla.
+ 
+diff --git a/lab/rtl-fpga/compilatore-v4/coverage_check.py b/lab/rtl-fpga/compilatore-v4/coverage_check.py
+index 5845b39c..fddb1c78 100644
+--- a/lab/rtl-fpga/compilatore-v4/coverage_check.py
++++ b/lab/rtl-fpga/compilatore-v4/coverage_check.py
+@@ -869,7 +869,7 @@ def _tests(module):
+             yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
+         yield 'command line', once(P.riga_di_comando)
+         return
+-    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('moves', P.moves),
++    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document), ('packing', P.memory_packing), ('moves', P.moves),
+                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
+         yield name, once(f)
+     for n in fixed[50:]:
+@@ -981,8 +981,14 @@ ON_DISK = [f'command {s}' for s in range(60, 140)]            # lines that only
+ MOST, RARE = 1000, 2500                                       # chips for one line; all of them if no more than RARE reach it
+ 
+ 
+-def reached(name):
+-    """-> (name, fingerprint of today, {module: lines run}). The lines run by other processes are not seen."""
++def _serial(fun, jobs, _processes, _name=str):
++    """in place of `in_processi`: the same work in this process, where the lines run are seen."""
++    for x in jobs:
++        yield x, fun(x)
++
++
++def lines_run(action):
++    """-> (what `action` returns, {module: lines run in this process})."""
+     files, lines, m = {x.__file__: n for n, x in MODULES.items()}, collections.defaultdict(set), sys.monitoring
+ 
+     def line(code, number):
+@@ -993,13 +999,31 @@ def reached(name):
+     m.register_callback(m.COVERAGE_ID, m.events.LINE, line)
+     m.set_events(m.COVERAGE_ID, m.events.LINE)
+     try:
+-        return golden.fingerprint(name), dict(lines)
++        return action(), dict(lines)
+     finally:
+         m.set_events(m.COVERAGE_ID, 0)
+         m.free_tool_id(m.COVERAGE_ID)
+         m.restart_events()
+ 
+ 
++def _load(module):
++    """runs the file of a module in a copy: what is there is not changed."""
++    exec(compile(_tree(module), MODULES[module].__file__, 'exec'), dict(MODULES[module].__dict__))      # noqa: S102
++
++
++def reached(name):
++    """-> (name, fingerprint of today, {module: lines run}). For the command line also the lines that its processes run."""
++    fingerprint, lines = lines_run(lambda: golden.fingerprint(name))
++    if name.startswith('command'):
++        real, PR.in_processi = PR.in_processi, _serial
++        try:
++            for module, numbers in lines_run(lambda: golden.fingerprint(name))[1].items():
++                lines[module] = lines.get(module, set()) | numbers
++        finally:
++            PR.in_processi = real
++    return fingerprint, lines
++
++
+ def _reached_some(names):
+     return [(n, *reached(n)) for n in names]
+ 
+@@ -1034,6 +1058,7 @@ def reasons(processes, modules, say=print, listed=None):
+     ground = sorted({n for m in modules for n in GROUND[m]} | set(ON_DISK))
+     random.Random(0).shuffle(ground)                          # the same number of heavy ones in each piece
+     today, by_line = {}, collections.defaultdict(list)
++    loading = {m: lines_run(lambda m=m: _load(m))[1][m] for m in modules}                               # run once, before every chip: default values, constants
+     for _a, some in PR.in_processi(_reached_some, [ground[i::200] for i in range(200)], processes):
+         for n, fingerprint, lines in some:
+             today[n] = fingerprint
+@@ -1045,15 +1070,18 @@ def reasons(processes, modules, say=print, listed=None):
+         every.visit(_tree(m))
+         for k, (n, span) in enumerate(zip(every.names, every.spans)):
+             if f'{m} | {n}' in listed:
+-                there = sorted({c for x in span for c in by_line[m, x]})
+-                some = (there if len(there) <= RARE else random.Random(k).sample(there, MOST)) or ON_DISK + GROUND[m][:300]      # run by another process, or on loading
++                there = ground if loading[m] & set(span) else sorted({c for x in span for c in by_line[m, x]})
++                some = (there if len(there) <= RARE else random.Random(k).sample(there, MOST)) or ON_DISK + GROUND[m][:300]
+                 jobs.append(((m, k, [(c, today[c]) for c in some]), f'{m} | {n}', len(there)))
+     say(f'reasons: {len(jobs)} lines of mutants.txt, on {len(ground)} chips')
+-    found = {id(a): (name, there) for a, name, there in jobs}
++    found, count = {id(a): (name, there) for a, name, there in jobs}, collections.Counter()
+     for a, seen in PR.in_processi(_differs_alone, [a for a, _n, _t in jobs], processes, lambda a: found[id(a)][0]):
+         name, there = found[id(a)]
+-        say(f'{"DIFFERS on " + seen if seen else "the same"} ({len(a[2])} tried, {there or "none seen to"} reach it): {name}')
++        what = 'DIFFERS on ' + seen if seen else 'the same' if there else 'NOT REACHED, only explained'
++        count[what.split(' on ')[0]] += 1
++        say(f'{what} ({len(a[2])} tried, {there or "none"} reach it): {name}')
+         wrong += [f'listed, but {seen} differs: {name}'] if seen else []
++    say(f'reasons: {dict(count)}')
+     return wrong
+ 
+ 
+diff --git a/lab/rtl-fpga/compilatore-v4/dividi4.py b/lab/rtl-fpga/compilatore-v4/dividi4.py
+index 4bc67b31..9752c7dd 100644
+--- a/lab/rtl-fpga/compilatore-v4/dividi4.py
++++ b/lab/rtl-fpga/compilatore-v4/dividi4.py
+@@ -3,6 +3,7 @@
+ 1. KaHyPar divide in k parti uguali le sole istruzioni urgenti, quelle da cui dipende un `XSEND` (`../quota-scambio/ridividi.py`).
+ 2. KaHyPar divide tutto, con quelle ferme. Senza istruzioni urgenti, o con passi=1, c'è un passo solo, uguale a `dividi.dividi`.
+ 3. Le memorie: N = 1 come oggi (`dividi._memorie`); N > 1 solo in k // N core in posti fissi (`../o8-memorie/o8.py`).
++   Where these two say that the memories do not fit, `_repack` looks for another arrangement before the refusal.
+ 4. I posti sul toro: come oggi (tutte le disposizioni fino a 8 core, poi la ricerca locale), con i core con memoria fermi nei loro posti.
+ """
+ import collections
+@@ -16,6 +17,8 @@ import ridividi as RD
+ from compila import parole_per_core
+ from dividi import ErroreDividi
+ 
++PACK_STEPS = 100000                              # how many times `_pack` may take a memory back before it gives up
++
+ 
+ def posti_memoria(NX, NY, N):
+     """core con memoria: k // N posti fissi, che dipendono solo dal toro e da N (la FPGA è già sintetizzata). Per N 2, 4 e 8 sono quelli di O8."""
+@@ -70,6 +73,55 @@ def _pezzi(W, g, esporta, k, seme, passi, eps, eps_u):
+     return pezzo, km1, len(urg)
+ 
+ 
++def _pack(words, places, room):
++    """-> ([place of each memory], False), (None, False) when no arrangement exists, (None, True) when the steps ran out.
++
++    words: from the biggest down. Each one goes to the fullest place that has room; when one does not fit, the last choice changes."""
++    left = {b: room for b in places}
++
++    def choices(p):                                             # the fullest at the end; equally full places are the same choice
++        return [b for _l, b in sorted({left[b]: b for b in places if left[b] >= p}.items(), reverse=True)]
++
++    where, open_, steps = [], [choices(words[0])], 0
++    while True:
++        if open_[-1]:
++            b = open_[-1].pop()
++            left[b] -= words[len(where)]
++            where.append(b)
++            if len(where) == len(words):
++                return where, False
++            open_.append(choices(words[len(where)]))
++        else:
++            open_.pop()
++            steps += 1
++            if not where or steps > PACK_STEPS:
++                return None, bool(where)
++            b = where.pop()
++            left[b] += words[len(where)]
++
++
++def _repack(W, g, pezzo, places, room, refusal):
++    """all the memories together, with or without instructions, in `places`. -> (parts, {memory: part}); `refusal` again if they do not fit."""
++    words = {m: d['P'] * d['n'] for m, d in W.memorie.items()}
++    order = sorted(words, key=lambda m: (-words[m], m))
++    where, stopped = _pack([words[m] for m in order], places, room)
++    if where is None:
++        raise ErroreDividi(f'{refusal} (none found in {PACK_STEPS} steps: there may be one)' if stopped else str(refusal))
++    pezzo, mem = list(pezzo), dict(zip(order, where))
++    for m, v in g.memoria_di.items():                           # all the LLD and LST of a memory are one vertex
++        pezzo[v] = mem[m]
++    return pezzo, mem
++
++
++def _memorie_1(W, g, pezzo, k):
++    """memories in every part. -> (new parts, {memory: part})."""
++    room, new = parole_per_core(W), list(pezzo)
++    try:
++        return new, D._memorie(W, g, new, k, room)              # it changes `new`
++    except ErroreDividi as e:
++        return _repack(W, g, pezzo, range(k), room, e)
++
++
+ def _memorie_n(W, g, pezzo, k, N):
+     """memorie solo in k // N parti. -> (parti nuove, {memoria: parte}, insieme delle parti con memoria)."""
+     M = k // N
+@@ -85,6 +137,18 @@ def _memorie_n(W, g, pezzo, k, N):
+             gruppi[g.memoria_di[m]] += p
+         else:
+             sole[m] = p
++    try:
++        return _memorie_o8(g, pezzo, k, M, gruppi, sole)
++    except ErroreDividi as e:
++        weight = collections.Counter()
++        for v in gruppi:
++            weight[pezzo[v]] += g.pesi[v]
++        con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]   # the parts that O8 takes
++        return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))
++
++
++def _memorie_o8(g, pezzo, k, M, gruppi, sole):
++    """first the memories with instructions, as O8 does, then the others where there is most room."""
+     pezzo, con = o8.assegna({v: (p, g.pesi[v]) for v, p in gruppi.items()}, g, pezzo, k, M)
+     uso = collections.Counter()
+     for v, p in gruppi.items():
+@@ -109,7 +173,7 @@ def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03):
+         pezzo, mem, con = _memorie_n(W, g, pezzo, k, N)
+         fissi = posti_memoria(NX, NY, N)
+     else:
+-        mem = D._memorie(W, g, pezzo, k, parole_per_core(W))
++        pezzo, mem = _memorie_1(W, g, pezzo, k)
+     traffico = collections.Counter()
+     for _v, pin, src in g.archi:                                # un invio per (valore, parte che lo usa), come `dividi.dividi`
+         for b in {pezzo[x] for x in pin} - {pezzo[src]}:
+diff --git a/lab/rtl-fpga/compilatore-v4/golden.py b/lab/rtl-fpga/compilatore-v4/golden.py
+index 80b2e4c0..ae07c191 100644
+--- a/lab/rtl-fpga/compilatore-v4/golden.py
++++ b/lab/rtl-fpga/compilatore-v4/golden.py
+@@ -108,6 +108,11 @@ def edges():
+         'wide memory too big': (P.wide_memories(1, 0, 11000), 1, O(4, 1, 2), {}),
+         'unlinked urgent work': (P.unlinked(16), 2, O(2, 2, 1), {}),
+         'unlinked urgent work, two cores': (P.unlinked(14), 2, O(2, 1, 1), {}),
++        'one instruction, L 1': (P.one_instruction(), 1, O(1, 1, 1, (1,), L=1), {}),
++        'memories placed again, N 4': (M(9, [3000] * 8 + [30000], 8), 1, O(8, 4, 4, (1,)), dict(tieni_stato=True)),
++        'memories placed again, N 2': (M(5, [14833, 13288, 9182, 11031, 10551]), 1, O(4, 1, 2, (1,)), {}),
++        'memories placed again, N 1': (M(4, [8400, 8200, 4300, 4100]), 1, O(2, 1, 1, (1,)), {}),
++        'idle memories placed again, N 1': (M(16, [8300, 8200] + [4150] * 14, 0), 1, O(8, 1, 1, (1,)), dict(tieni_stato=True)),
+         'memories, one core': (M(2, 20000), 1, O(1, 1, 1), {}),
+         'memories, one core each': (M(2, 20000), 1, O(2, 1, 1), {}),
+         'memories, N 2': (M(2, 10000), 1, O(2, 1, 2), {}),
+@@ -230,7 +235,7 @@ def names():
+ 
+ 
+ # Chips that `coverage_check.py reasons` found: each one shows that a change of the code thought to have no effect has one.
+-FOUND = ['random 1107', 'random 1263', 'random 3083', 'random 4002', 'random 4641', 'random 6315', 'random 7254', 'random 8539',
++FOUND = ['random 1107', 'random 1217', 'random 1263', 'random 3083', 'random 4002', 'random 4641', 'random 6315', 'random 7254', 'random 8539',
+          'checker 202', 'checker 228', 'checker 315']
+ 
+ 
+diff --git a/lab/rtl-fpga/compilatore-v4/golden.txt b/lab/rtl-fpga/compilatore-v4/golden.txt
+index 3b82a16c..97a88841 100644
+--- a/lab/rtl-fpga/compilatore-v4/golden.txt
++++ b/lab/rtl-fpga/compilatore-v4/golden.txt
+@@ -22,6 +22,11 @@ edge wide idle memories that do not | refused/29aa844f12d5df6e/refused/aa1f2f7ac
+ edge wide memory too big | refused/8f1dcb6f53ccbd54/refused/737bdac1424bd27b
+ edge unlinked urgent work | 293caac5c3b61322/67f8c6ef835a794b/59983c3737be85d3/39ed302019da87af
+ edge unlinked urgent work, two cores | fde82c761c241077/2369baf4d5c9d0f9/0fcd7326ec899ca5/8124e8e3b45000d1
++edge one instruction, L 1 | cbfd1fbf653fd293/ad4edcc177fc3281/a10b819527a44a1a/917ab8b60a7e8d66
++edge memories placed again, N 4 | 2d14a85a29ac1d99/efc6236f6a8b5348/2a5b57c5e01e5957/6aea169dd5c24494
++edge memories placed again, N 2 | 9e13528bac913ee7/7f8d77c2b67a93f1/a3fc3a97b5a904b0/9d6529f40de76df3
++edge memories placed again, N 1 | 1d27a631e99c9c5a/53a8bd060f1efe6c/a3bab7b897d65f58/408e53adbf9f13ae
++edge idle memories placed again, N 1 | 98836b17082a0fc6/bfed30e39579c430/77ef21b699d1723f/fc15a05ad9b5e0e6
+ edge memories, one core | refused/7c05237da700b914/refused/0a93ab1d1c771156
+ edge memories, one core each | 98b6a2f1d52ec204/9f4ae849b96e044a/7df31bdfdc57722d/6d4eee43d511a0e4
+ edge memories, N 2 | 250684197dd8a18a/fa43d472d7321476/c5f639602d35b0db/fe8937ef1b5a2e1a
+@@ -478,6 +483,7 @@ random 197 | bea7f6a166c9ed21/713ce3d9c9149b0a
+ random 198 | 9544cf84cd2fee00/5aef16266a1950b3
+ random 199 | refused/d6f6dc912872577f
+ random 1107 | refused/5b7796f996de6b86
++random 1217 | f3a2121ca965438f/5911c26566a26163
+ random 1263 | a78ef447b35b8360/3b898d3df7f2c6da
+ random 3083 | bdaeb97ea209c66b/366cabc229daf192
+ random 4002 | refused/7b6db0cf04b381eb
+diff --git a/lab/rtl-fpga/compilatore-v4/mutants.txt b/lab/rtl-fpga/compilatore-v4/mutants.txt
+index 9a456bbb..322e8616 100644
+--- a/lab/rtl-fpga/compilatore-v4/mutants.txt
++++ b/lab/rtl-fpga/compilatore-v4/mutants.txt
+@@ -1,4 +1,4 @@
+-# Every line here is measured, not only explained: `coverage_check.py reasons` compares it with the code of today on the chips that reach it.
++# `coverage_check.py reasons` compares every line here with the code of today on the chips that reach it, and marks NOT REACHED the lines that no chip reaches: for those the reason below is all there is.
+ 
+ # Changes only the report or a message: times, memory, numbers written and never used, cut text.
+ compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
+@@ -27,14 +27,11 @@ compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita,
+ compila4 | sposta_finche_scende | without element 2 | (scelti[p]['vcpl'], -p) | p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))
+ 
+ # Choice among equals: which of two memories of the same size is placed first. The plan does not say.
+-dividi4 | _memorie_n | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
++dividi4 | _memorie_o8 | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+ 
+ # Choice among equals: which of two memories of the same size, or of two cores with the same words, comes first. The plan does not say.
+-dividi4 | _memorie_n | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
+-dividi4 | _memorie_n | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+-
+-# Cleanup: `disco` looks for every old file; the last one listed by the system is the lock itself, or a working file that nobody reads.
+-compila4 | togli_vecchi | without the last | os.listdir(lav) | vecchi += [os.path.join(lav, n) for n in os.listdir(lav) if n.startswith(('cand-', 'fpga', 'unito'))]
++dividi4 | _memorie_o8 | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
++dividi4 | _memorie_o8 | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+ 
+ # Cleanup: the lock file closes by itself with the error.
+ compila4 | togli_vecchi | call removed | blocco.close()
+@@ -343,13 +340,8 @@ dividi4 | _pezzi | without term 2 | passi == 2 and esporta | urg = RD.urgenti(W,
+ 
+ # The C++ library is rebuilt, or not kept: same code, only slower.
+ tempi | - | without the last argument | os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4') | COSTRUITI = os.environ.get('FNX_COSTRUITI', os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4'))
+-tempi | libreria | negated | True | os.makedirs(COSTRUITI, exist_ok=True)
+ tempi | libreria | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+ tempi | libreria | without argument check | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+-tempi | libreria | without argument exist_ok | os.makedirs(COSTRUITI, exist_ok=True)
+-
+-# The Vcycle of a single instruction lasts at least L >= 1 cycles: with L 1 and one instruction it would be 2 instead of 1.
+-tempi | tempi | constant + 1 | 1 | P.vcpl = max(1, int((t + coda).max()))
+ 
+ # Same result: `male` is already in core order (`sistema` builds it from a sorted list), and `sorted` keeps the order of equal keys, so the core number as a second key changes nothing.
+ registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
+diff --git a/lab/rtl-fpga/compilatore-v4/prove.py b/lab/rtl-fpga/compilatore-v4/prove.py
+index b060053c..5a1306c3 100644
+--- a/lab/rtl-fpga/compilatore-v4/prove.py
++++ b/lab/rtl-fpga/compilatore-v4/prove.py
+@@ -4,10 +4,12 @@ Uso: python prove.py [caso | uguale | mano | morti | divisione | riparto | disco
+ Esce con 1 se una prova non passa.
+ """
+ import argparse
++import ast
+ import collections
+ import contextlib
+ import inspect
+ import io
++import itertools
+ import json
+ import multiprocessing
+ import os
+@@ -486,11 +488,12 @@ def divisione_uno(s):
+ 
+ def chip_memorie(quante, profondita, lette=None, written=None):
+     """`quante` memorie da 16 bit; solo le prime `lette` (di serie tutte) hanno istruzioni, le altre non le legge e non le scrive nessuno.
+-    written: only the first ones are written, the others are only read."""
++    written: only the first ones are written, the others are only read. `profondita` may be a list, one for each memory."""
++    depths = profondita if isinstance(profondita, list) else [profondita] * quante
+     f = fnx.Fnx()
+     f.nome, f.clock = 'memorie', 'clk'
+     i = f.registro('i', 15, 0)
+-    mem = [f.memoria(f'm{j}', 16, profondita, f'm{j}') for j in range(quante)][:lette]
++    mem = [f.memoria(f'm{j}', 16, depth, f'm{j}') for j, depth in enumerate(depths)][:lette]
+     v = f.op('const', 16, [], [1])
+     for m in mem:
+         v = f.op('add', 16, [v, f.op('memr', 16, [m, i])])
+@@ -567,6 +570,14 @@ def wide_memories(live, idle, depth, w=48):
+     return fnx.leggi_testo(f.testo())
+ 
+ 
++def one_instruction():
++    """no state: one operation between two inputs."""
++    f = fnx.Fnx()
++    f.nome, f.clock = 'one_instruction', 'clk'
++    f.uscita('o', f.op('and', 16, [f.ingresso('a', 16), f.ingresso('b', 16)]))
++    return fnx.leggi_testo(f.testo())
++
++
+ def constant_only():
+     """a chip whose only output is a constant, like our Rocket chips: without --osserva nothing is alive."""
+     f = fnx.Fnx()
+@@ -682,11 +693,15 @@ def moves(_s=0):
+ 
+ 
+ def library_from_nothing(_s=0):
+-    """the C++ library is built in a folder that does not exist yet, once, and the file is used again after that."""
++    """the C++ library is built once, in a folder that does not exist yet or that is empty, and the file is used again after that."""
++    return _library(True) + _library(False)
++
++
++def _library(new_folder):
+     count, before = collections.Counter(), (tempi.COSTRUITI, tempi._so)
+     with tempfile.TemporaryDirectory() as d:
+         try:
+-            tempi.COSTRUITI, tempi._so = os.path.join(d, 'new', 'folder'), None
++            tempi.COSTRUITI, tempi._so = os.path.join(d, 'new', 'folder') if new_folder else d, None
+             first = tempi.libreria()
+             files = os.listdir(tempi.COSTRUITI)
+             when = [os.stat(os.path.join(tempi.COSTRUITI, x)).st_mtime_ns for x in files]
+@@ -700,6 +715,112 @@ def library_from_nothing(_s=0):
+     return count
+ 
+ 
++def memory_packing(_s=0):
++    """§3.4: the memories are refused only when no arrangement exists, or after the written number of steps.
++    `_pack` against every arrangement of 2,000 small cases, then chips that the first arrangement refuses."""
++    count = collections.Counter()
++    for s in range(2000):
++        rng = random.Random(s)
++        places, n = rng.randint(1, 3), rng.randint(1, 7)
++        words = sorted((rng.randint(1, 100 if s % 2 else 60) for _ in range(n)), reverse=True)
++        fits = lambda where: all(sum(w for w, b in zip(words, where) if b == q) <= 100 for q in range(places))
++        exists = any(fits(w) for w in itertools.product(range(places), repeat=n))
++        where, stopped = dividi4._pack(words, range(places), 100)
++        right = not stopped and (where is not None) == exists and (where is None or fits(where))
++        count[('packed' if exists else 'no arrangement') if right else 'SBAGLIATO'] += 1
++        # with room to spare the biggest go first, each in the fullest place that has room for it: written again here
++        left, first = [100] * places, []
++        for w in words:
++            b = min((b for b in range(places) if left[b] >= w), key=lambda b: left[b], default=None)
++            if b is None:
++                break
++            left[b] -= w
++            first.append(b)
++        if len(first) == n:
++            load = lambda x: sorted(sum(w for w, b in zip(words, x) if b == q) for q in range(places))
++            count['fullest place first' if where and load(where) == load(first) else 'SBAGLIATO'] += 1
++    big = sorted((9000 + 130 * j for j in range(30)), reverse=True)     # 326,550 words in ten cores of 32,768
++    count['stops after the written steps' if dividi4._pack(big, range(10), 32768) == (None, True) else 'SBAGLIATO'] += 1
++    limit = dividi4.PACK_STEPS
++    try:
++        for dividi4.PACK_STEPS, stopped in ((0, True), (1, False)):                                   # one place, two memories: one choice to change
++            count['the limit counts the changed choices' if dividi4._pack([60, 60], [0], 100) == (None, stopped) else 'SBAGLIATO'] += 1
++    finally:
++        dividi4.PACK_STEPS = limit
++    for used, idle, NX, N, why in (                           # why: None if it must compile, else a piece of the refusal
++            ([3000] * 8, [30000], 32, 4, None), ([4000] * 4, [30000], 16, 4, None), ([10000] * 4, [30000], 16, 4, None), ([4000] * 2, [30000], 8, 4, None),
++            ([], [8300, 8200] + [4150] * 14, 8, 1, None), ([8400, 8200, 4300, 4100], [], 2, 1, None), ([], [9000] * 3 + [7000] * 3, 3, 1, None),
++            ([14833, 13288, 9182, 11031, 10551], [], 4, 2, None), ([], [11960, 11960, 10977, 10977, 10158], 4, 2, None),
++            ([10000] * 3, [], 2, 1, 'le memorie (30000 parole) non stanno in 2 core da 16384 parole'),        # N 1: one URAM is enough for the biggest one
++            ([], [4000 + 7 * j for j in range(30)] + [20000] * 10, 10, 1, None),       # it fits only if the biggest go first
++            ([], big, 40, 4, 'none found in 100000 steps: there may be one')):
++        f, o = chip_memorie(len(used + idle), used + idle, len(used)), C.Opzioni(NX, 1, N, (1, 2), L=3)
++        try:
++            doc, prog, _i = C.compila(f, 1, o, tieni_stato=True)
++        except C.ErroreCompila4 as e:
++            right = why and str(e).count(why) == 2
++            count['refused, and it says why' if right else 'SBAGLIATO'] += 1
++            count[f'{used} {idle}: {str(e)[:200]}'] += not right
++            continue
++        e = 'compiled' if why else esegui(f, doc, prog, 30, 1, python=True)
++        count['compiled after a second arrangement' if e is None else 'SBAGLIATO'] += 1
++        count[f'{used} {idle}: {e}'] += e is not None
++    return count
++
++
++def old_files(_s=0):
++    """`togli_vecchi` leaves nothing of an earlier run, whatever the order in which the folder lists its files."""
++    count, listed = collections.Counter(), os.listdir
++    for place in range(4):                                    # the lock file, which stays, is listed at each place
++        with tempfile.TemporaryDirectory() as d:
++            out = os.path.join(d, 'x')
++            os.makedirs(out + '.lavoro')
++            old = ['x.fnxp.json', 'x.fnxp.bin', 'x.rapporto.json', 'x.tolti.txt'] + [os.path.join('x.lavoro', n) for n in ('cand-7-6-2.pkl', 'fpga7.pkl', 'unito.pkl')]
++            for n in old:
++                open(os.path.join(d, n), 'w', encoding='utf-8').close()
++
++            def in_order(folder, place=place):
++                names = sorted(listed(folder))
++                names.remove('occupato')
++                return names[:place] + ['occupato'] + names[place:]
++            os.listdir = in_order
++            try:
++                C.togli_vecchi(out).close()
++            finally:
++                os.listdir = listed
++            left = sorted(listed(d) + listed(out + '.lavoro'))
++        count['nothing old is left' if left == ['occupato', 'x.lavoro'] else 'SBAGLIATO'] += 1
++    return count
++
++
++def malformed_document(_s=0):
++    """§3.9: a document that the model of the ISA refuses is not written, even if the check of the program accepts it (a start value given twice)."""
++    count, real = collections.Counter(), documento.unisci
++
++    def twice(*a):
++        doc, prog = real(*a)
++        core = next(x for x in doc['core'] if x['init'])
++        core['init'] = core['init'][:1] + core['init']
++        return doc, prog
++    documento.unisci = twice
++    try:
++        for s, processes in ((3, 1), (4, 2)):
++            f, F, o, kw = caso(s)
++            with tempfile.TemporaryDirectory() as d:
++                try:
++                    C.compila_su_disco(None, os.path.join(d, 'x'), F, o, processi=processes, detto=lambda *_: None, f=f, **kw)
++                    e = 'no error'
++                except modello_rif.ErroreModello as x:
++                    e = str(x)
++                written = [n for n in os.listdir(d) if '.fnxp.' in n or n.endswith('.rapporto.json')]
++            right = 'ripetuto' in e and not written
++            count['malformed document: not written' if right else 'SBAGLIATO'] += 1
++            count[f'seed {s}: {e}, written {written}'] += not right
++    finally:
++        documento.unisci = real
++    return count
++
++
+ def limiti():
+     """§3.4 e §3.7, ai bordi: quello che ci sta compila e gira come l'interprete, quello che non ci sta si rifiuta con il motivo di ogni seme."""
+     conta = collections.Counter()
+@@ -1117,6 +1238,7 @@ def disco_ferma(s):
+     stessi errori, senza lasciare un programma scritto."""
+     conta = collections.Counter()
+     f, F, o, kw = caso(s)
++    by_part = lambda e: {k: v for k, v in ast.literal_eval(e.split(': ', 1)[1]).items()} if e.startswith('controllo del programma finito: {') else e
+     nomi = ('costante cambiata', 'una destinazione della casella manca', 'memorie nei primi core invece che nei posti fissi')
+     for nome, metti in [(g[0], g[2]) for g in GUASTI if g[0] in nomi] + [('parole tenute', _parole_tenute)]:
+         togli = metti()
+@@ -1132,7 +1254,7 @@ def disco_ferma(s):
+                         if strada == 'memoria':
+                             C.compila(f, F, o, **kw)
+                         else:
+-                            C.compila_su_disco(None, os.path.join(d, 'x'), F, o, detto=lambda *_: None, f=f, **kw)
++                            C.compila_su_disco(None, os.path.join(d, 'x'), F, o, processi=1 + s % 2, detto=lambda *_: None, f=f, **kw)
+                         e = 'nessun errore'
+                     except C.ErroreCompila4 as x:
+                         e = str(x)
+@@ -1140,7 +1262,7 @@ def disco_ferma(s):
+                 if scritti:
+                     conta['SBAGLIATO'] += 1
+                     conta[f'seme {s}, {nome}: il programma guasto è rimasto scritto, {scritti}'] += 1
+-                if e != attesi:
++                if by_part(e) != by_part(attesi):             # with two processes the FPGAs end in any order
+                     conta['SBAGLIATO'] += 1
+                     conta[f'seme {s}, {nome}, {strada}: {e[:150]}, attesi {attesi[:150]}'] += 1
+         except morti.ErroreMorti:
+@@ -1712,7 +1834,7 @@ GUASTI = [                                                    # (nome, regola de
+     ('scelto il candidato più lungo', '3.7', testo(C, 'scelti[p] = min(buoni, key=ordine)', 'scelti[p] = max(buoni, key=ordine)'), caso_uno),
+     ('a parità vince l\'ultimo XSEND più tardi', '3.7', testo(C, "return r['vcpl'], r['ultimo_xsend'],", "return r['vcpl'], -r['ultimo_xsend'],"), caso_uno),
+     ('limite del programma tolto', '3.7', testo(documento, 'if len(x) > P_MAX}', 'if False}'), lambda _s: limiti()),
+-    ('limite della memoria tolto', '3.7', testo(dividi4, 'mem = D._memorie(W, g, pezzo, k, parole_per_core(W))', 'mem = D._memorie(W, g, pezzo, k, 1 << 20)'), lambda _s: limiti()),
++    ('limite della memoria tolto', '3.7', testo(dividi4, 'room, new = parole_per_core(W), list(pezzo)', 'room, new = 1 << 20, list(pezzo)'), lambda _s: limiti()),
+     ('spostata la FPGA più svelta', '3.8', testo(C, "p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))", "p = min(vive, key=lambda p: (scelti[p]['vcpl'], -p))"), caso_uno),
+     ('spostamento tenuto anche se peggiora', '3.8', testo(C, "    if info['vcpl'] >= r['vcpl']:\n        return None\n", "    info['vcpl'] += 1\n"), caso_uno),
+     ('riparto: un tetto solo', '3.6', testo(registri4, 'return max(0, a - self.tetti[0]) + max(0, b - self.tetti[1]) + max(0, a + b + k - self.tetti[2])', 'return max(0, a + b + k - self.tetti[2])'), riparto_uno),
+@@ -1853,6 +1975,19 @@ GUASTI = [                                                    # (nome, regola de
+     ('trees moved together with the memories', '3.8', testo(C.SP, 'if vs & con_mem or vs & gia:', 'if vs & gia:'), nei_semi(caso_uno, 142)),
+     ('urgent work without connections given to KaHyPar', '3.4', testo(dividi4, 'if len(vs) <= k or not archi_u:', 'if len(vs) <= k:'), lambda _s: limiti()),
+     ('another P in the document', '3.9', testo(documento, "'P': P_MAX", "'P': 65535"), caso_uno),
++    ('N 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return _repack(W, g, pezzo, range(k), room, e)', 'raise'), memory_packing),
++    ('N > 1: no second arrangement of the memories', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))', 'raise'), memory_packing),
++    ('second arrangement: in all the cores', '3.4', testo(dividi4, 'return (*_repack(W, g, pezzo, con, o8.W_MEM, e), set(con))', 'return (*_repack(W, g, pezzo, range(k), o8.W_MEM, e), set(con))'), memory_packing),
++    ('second arrangement: only the memories move, not their instructions', '3.4', testo(dividi4, '        pezzo[v] = mem[m]\n', '        pass\n'), memory_packing),
++    ('second arrangement: the first try only', '3.4', testo(dividi4, 'if not where or steps > PACK_STEPS:', 'if True:'), memory_packing),
++    ('second arrangement: the smallest first', '3.4', testo(dividi4, 'order = sorted(words, key=lambda m: (-words[m], m))', 'order = sorted(words, key=lambda m: (words[m], m))'), memory_packing),
++    ('second arrangement: the emptiest core first', '3.4', testo(dividi4, 'if left[b] >= p}.items(), reverse=True)]', 'if left[b] >= p}.items())]'), memory_packing),
++    ('second arrangement: ten times the steps', '3.4', testo(dividi4, 'PACK_STEPS = 100000', 'PACK_STEPS = 1000000'), memory_packing),
++    ('second arrangement: it gives up without saying so', '3.4', testo(dividi4, 'return None, bool(where)', 'return None, False'), memory_packing),
++    ('trees moved on two FPGAs at most', '3.8', testo(C, '        if p in provate:', '        if p in provate or len(provate) == 2:'), nei_semi(caso_uno, 1217)),
++    ('on disk with more processes the errors of an FPGA are lost', '3.9', testo(C, '            if e:\n                errori', '            if e and processi == 1:\n                errori'), disco_ferma),
++    ('a malformed document is written', '3.9', testo(C, '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n',
++     "        with __import__('unittest.mock').mock.patch.object(modello_rif, 'Programma'):\n            modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n"), malformed_document),
+     ('from the second round on, a network full of copies is delayed', '3.6', testo(registri4, 'if solo_rete and copie < Rn and', 'if solo_rete and (copie < Rn or passo > 1) and'), riparto_uno),
+ ]
+ 
+@@ -1963,6 +2098,15 @@ def main():
+         c = library_from_nothing()
+         print('P2, C++ library:', dict(+c))
+         male += ['library'] * bool(c['SBAGLIATO'])
++        c = old_files()
++        print('P2, files of an earlier run:', dict(+c))
++        male += ['old files'] * bool(c['SBAGLIATO'])
++        c = malformed_document()
++        print('P2, malformed document:', dict(+c))
++        male += ['malformed document'] * bool(c['SBAGLIATO'])
++        c = memory_packing()
++        print('P2, memories that are hard to place:', dict(+c))
++        male += ['memory packing'] * bool(c['SBAGLIATO'])
+         c = limiti()
+         print('P2, ai limiti del core:', dict(+c))
+         male += ['limiti'] * bool(c['SBAGLIATO'])
+diff --git a/lab/rtl-fpga/compilatore-v4/rules.txt b/lab/rtl-fpga/compilatore-v4/rules.txt
+index 96509c25..6a0f048f 100644
+--- a/lab/rtl-fpga/compilatore-v4/rules.txt
++++ b/lab/rtl-fpga/compilatore-v4/rules.txt
+@@ -83,6 +83,12 @@
+ [faults] memorie senza istruzioni non contate; memorie senza istruzioni nel core 0; memorie senza istruzioni sempre nel primo core con memoria; memories without instructions: those already placed do not count; idle memories counted in entries instead of words
+ > Una memoria senza `LLD` né `LST` (capita con lo stato morto tenuto; O8 lì si ferma) va in un core con memoria dove c'è posto, contando le sue parole.
+ 
++[faults] N 1: no second arrangement of the memories; N > 1: no second arrangement of the memories; second arrangement: the smallest first; second arrangement: the emptiest core first; second arrangement: in all the cores; second arrangement: only the memories move, not their instructions; second arrangement: the first try only
++> Se così le memorie non ci stanno, prima di rifiutare si sistemano da capo tutte insieme, usate e no, dalla più grande in giù, ognuna nel core più pieno dove c'è posto (N = 1: in tutti i core; N > 1: nei k // N con memoria), con le loro istruzioni; quando una non entra si cambia l'ultima scelta.
++
++[faults] second arrangement: ten times the steps; second arrangement: it gives up without saying so
++> Si rifiuta se non esiste nessuna sistemazione, o dopo 100.000 scelte cambiate, e allora l'errore lo dice.
++
+ [faults] senza memorie N conta
+ > Senza memorie N non conta;
+ 
+@@ -170,7 +176,7 @@
+ [faults] the same seed for all the FPGAs
+ > Con lo scambio a fine Vcycle scegliere FPGA per FPGA è ottimo, perché il VCPL della macchina è il massimo delle FPGA.
+ 
+-[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta; trees moved with other parameters than today; trees moved with S=64; trees moved with S=127; trees moved with S=256; trees moved with V=3; trees moved with V=5; trees moved with passi=2; trees moved with passi=7; trees moved with passi=9
++[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta; trees moved with other parameters than today; trees moved with S=64; trees moved with S=127; trees moved with S=256; trees moved with V=3; trees moved with V=5; trees moved with passi=2; trees moved with passi=7; trees moved with passi=9; trees moved on two FPGAs at most
+ > 8. **Spostamento di alberi** (`sposta.py`) sulla FPGA più lenta, come oggi,
+ 
+ [faults] spostamento di alberi: il riparto cambia la divisione sotto; spostamento di alberi: il riparto si fa anche quando non si deve; spostamento di alberi: se non può partire si ferma tutto; trees moved together with the memories
+@@ -185,10 +191,10 @@
+ [faults] ISA version 1 in the document; always Rn 256 in the document; una larghezza cambiata nel documento; una destinazione della casella manca; caselle scambiate fra due parole; valore iniziale di un arrivo preso dalla parola 0; costante cambiata; base della memoria sbagliata; limite delle caselle tolto; esce un programma fatto con altri candidati; a core with only a constant output is not declared
+ > 9. **Documento e programma** (`documento.py`): ISA v2, F FPGA, `Rn`, `scambi`.
+ 
+-[faults] the program is not written; un SEND verso un core che non esiste
++[faults] the program is not written; a malformed document is written; un SEND verso un core che non esiste
+ > Scritto con `fase3/modello/modello_rif.scrivi_file`, che rifiuta un documento malformato ma non guarda i tempi:
+ 
+-[faults] gli errori del controllo non fermano; su disco gli errori di una FPGA si perdono; su disco gli errori degli scambi si perdono; su disco il controllo non sa N; su disco il controllo non si fa; programma scritto prima del controllo; il programma vecchio resta
++[faults] gli errori del controllo non fermano; su disco gli errori di una FPGA si perdono; on disk with more processes the errors of an FPGA are lost; su disco gli errori degli scambi si perdono; su disco il controllo non sa N; su disco il controllo non si fa; programma scritto prima del controllo; il programma vecchio resta
+ > per quelli c'è il controllo a parte (P5), che gira a **ogni** compilazione.
+ 
+ [faults] the command line ignores --L; the command line ignores --R; the command line ignores --Rn; the command line ignores --F; the command line ignores --memorie-ogni; la riga di comando ignora i semi; un Rn fuori dai limiti accettato

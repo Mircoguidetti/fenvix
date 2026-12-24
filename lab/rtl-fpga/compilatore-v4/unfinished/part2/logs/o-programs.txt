@@ -1,0 +1,16 @@
+programs: 110 s
+      753  F > 1
+       52  at its own pace: longer
+        7  at its own pace: longer by more than 3 %
+      495  at its own pace: shorter
+      106  fixes of the registers with early XSENDs
+      107  more than one batch for a pair
+       15  nothing alive
+      725  programs different from that of today
+      157  refused, as without --exchange
+      828  run
+      698  shorter period
+       23  shorter period, trees moved
+       27  trees moved
+   all that is needed happened
+ALL GOOD

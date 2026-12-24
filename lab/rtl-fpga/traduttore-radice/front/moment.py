@@ -1,7 +1,8 @@
 """The circuit at one moment: the level of the clocks, the inputs, what the registers are worth. Every wire follows from these, and it is worked out only when
 somebody reads it: a circuit is stopped only for what it really uses, and a loop is a loop only if a bit really depends on itself.
 Leaves of the nodes that come out: ("in", name) an input now, ("was", name) the same input at the tick before, ("clock", name) level of a clock, ("state", variable,
-element) what a register holds, ("memr") an element of a memory, ("keep") bits that a `<=` leaves alone when more than one process writes the variable."""
+element) what a register holds, ("memr") an element of a memory, ("keep") bits that a `<=` leaves alone when more than one process writes the variable, ("past", node) what
+$sampled gave in the evaluation that the tick before has left to finish, ("mixed", node) a $sampled that may have two values."""
 from execute import Write, after
 from tree import Stop
 
@@ -15,16 +16,32 @@ class Loop(Exception):
 
 
 class Moment:
-    def __init__(self, net, clock, inputs, values=None, logs=None, earlier=None, first=False, inside=None, outer=None, forced=None):
+    def __init__(self, net, clock, inputs, values=None, logs=None, earlier=None, first=False, inside=None, outer=None, forced=None, sample=None):
         """clock: {name: node}. inputs: "in", "was", "zero" or "any" (nothing is known of inputs and registers any more). values: {(variable, element): node} of the registers
         that are not worth what they hold any more. logs: {memory: [Write]} already done. earlier: the moment before, where latches have their old value.
         first: the very first evaluation, when the registers are worth their initial value. inside, outer: for the value of one latch, see latch().
-        forced: {(variable, element): (when, constant)} for the registers that have only been set to one constant, None for the others that have changed"""
+        forced: {(variable, element): (when, constant)} for the registers that have only been set to one constant, None for the others that have changed.
+        sample: the moment just before Verilator began the evaluation that this one belongs to; "before" if that was in the tick before, None if there is not one"""
         self.net, self.g, self.clock, self.inputs, self.values, self.logs, self.earlier, self.first = net, net.g, clock, inputs, values or {}, logs or {}, earlier, first
-        self.inside, self.outer, self.forced = inside, outer, forced or {}
-        self.done, self.open, self.found, self.inner, self.opening, self.latched = {}, set(), {}, {}, set(), {}
+        self.inside, self.outer, self.forced, self.sample = inside, outer, forced or {}, sample
+        self.done, self.open, self.found, self.inner, self.opening, self.latched, self.copies = {}, set(), {}, {}, set(), {}, {}
+        self.frozen = False   # the latches still have the value of the moment before, whatever happens to the inputs
 
-    def change(self, clock=None, inputs=None): return Moment(self.net, {**self.clock, **(clock or {})}, inputs or self.inputs, self.values, self.logs, self, self.first, forced=self.forced)
+    def change(self, clock=None, inputs=None):
+        """clocks or inputs change: a new evaluation of Verilator"""
+        return Moment(self.net, {**self.clock, **(clock or {})}, inputs or self.inputs, self.values, self.logs, self, self.first, forced=self.forced, sample=self)
+
+    def sampled(self, node):
+        """$sampled of an expression: Verilator copies the variables in it at the beginning of the evaluation, when the inputs are already the new ones and nothing else has
+        moved. A wire that it has not kept as a variable is worked out from those copies: if that is not the same as its old value, the result depends on its options"""
+        g, w = self.g, self.g.width(node)
+        if self.sample == "before": return g.make("past", w, (), (node,))
+        if self.sample is None: raise Stop("$sampled, $past or $rose in the very first evaluation of the circuit")
+        if self.sample is self: return self.resolve(node)
+        if node not in self.copies:
+            new = self.sample.change(self.clock, self.inputs); new.frozen = True; x = new.resolve(node)
+            self.copies[node] = x if x == Views(self.sample, dict.fromkeys(self.net.inputs, new)).resolve(node) else g.make("mixed", w, (), (node,))
+        return self.copies[node]
 
     # ---------- leaves
     def input(self, name, w): return self.g.const(0, w) if self.inputs == "zero" else self.g.make({"in": "in", "was": "was", "any": "fresh"}[self.inputs], w, (), (name,))
@@ -57,6 +74,7 @@ class Moment:
                 missing = [x for x in nexts if x not in done]
                 if missing: self.enter(i, stack); stack += missing; continue
                 self.found.pop(i, None); done[i] = g.concat([done[x] for x in nexts]); self.open.discard(i); stack.pop(); continue
+            if op == "sampled": done[i] = self.sampled(args[0]); stack.pop(); continue
             if op == "mux":   # only the side that is chosen, when that is known
                 if args[0] not in done: stack.append(args[0]); continue
                 c = g.value(done[args[0]])
@@ -130,6 +148,7 @@ class Moment:
     # ---------- latches
     def latch(self, v, low, w):
         """bits of a wire that on some path keeps its old value: what its logic gives when its own bits, read inside it, are worth what they were at the moment before"""
+        if self.frozen: return self.earlier.latch(v, low, w)
         top = self.outer or self
         if self.inside == v:
             others = {self.g.nodes[x][3][0] for x in self.open} - {v}
@@ -146,7 +165,7 @@ class Moment:
         """what the logic of a latch gives at this moment; the leaves ("held", v, position) stand for its old bits"""
         if v in self.opening: raise Loop(v)
         self.opening.add(v)
-        if v not in self.inner: self.inner[v] = Moment(self.net, self.clock, self.inputs, self.values, self.logs, self.earlier, self.first, v, self)
+        if v not in self.inner: self.inner[v] = Moment(self.net, self.clock, self.inputs, self.values, self.logs, self.earlier, self.first, v, self, sample=self.sample)
         try: return self.inner[v].resolve(self.net.definition(v, low, w))
         finally: self.opening.discard(v)
 
@@ -167,7 +186,7 @@ class Moment:
                 when = forced.get((v, k)) if (v, k) in values else (g.const(0, 1), x)
                 forced[v, k] = (g.either(when[0], f), x) if when and when[1] == x and g.value(x) is not None else None
                 values[v, k] = g.mux(f, x, old)
-        return Moment(net, self.clock, self.inputs, values, logs, self, self.first, forced=forced)
+        return Moment(net, self.clock, self.inputs, values, logs, self, self.first, forced=forced, sample=self.sample)
 
     def joined(self, log, new, start):
         """the writes of a memory with some more; one at the same address as the one before, in the same step (byte lanes, one process for each), becomes one with it"""
@@ -209,7 +228,7 @@ class Moment:
 class Views(Moment):
     """a moment as one process sees it: some of the variables that it reads itself are those of another moment, where the = of the processes that run before it have arrived"""
 
-    def __init__(self, base, views): super().__init__(base.net, base.clock, base.inputs, base.values, base.logs, base.earlier, base.first, forced=base.forced); self.base, self.views = base, views
+    def __init__(self, base, views): super().__init__(base.net, base.clock, base.inputs, base.values, base.logs, base.earlier, base.first, forced=base.forced, sample=base.sample); self.base, self.views = base, views
 
     def of(self, v): return self.views.get(v, self.base)
 

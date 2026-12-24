@@ -1,4 +1,4 @@
-P6, guasti: 543 s
+P6, guasti: 516 s
    preso     3 divisione accettata per un altro chip: {'presi': 3, 'prove': 3}
    preso     3 divisione accettata per un altro numero di FPGA: {'presi': 3, 'prove': 3}
    preso     3 la riga di comando ignora --divisione: {'presi': 3, 'prove': 3}
@@ -23,16 +23,18 @@ P6, guasti: 543 s
    preso     3.1 il chip si compila con lo stato morto, ma si dice tolto: {'presi': 106, 'prove': 300}
    preso     3.1 la riga di comando ignora --osserva: {'presi': 3, 'prove': 3}
    preso     3.1 nessuna uscita dipende da uno stato, e si va avanti: {'presi': 3, 'prove': 3}
+   preso     3.1 nothing alive: it stops without saying so: {'presi': 3, 'prove': 3}
+   preso     3.1 removed memories are not written in the file: {'presi': 26, 'prove': 120}
    preso     3.1 si osserva uno stato che non c'è, senza dirlo: {'presi': 3, 'prove': 3}
    preso     3.1 stato morto: il next dei registri vivi non si segue: {'rifiutati': 21, 'si ferma (ErroreFnx)': 169, 'presi': 169, 'programmi': 110}
    preso     3.1 stato morto: le scritture delle memorie vive non si seguono: {'programmi': 172, 'si ferma (ErroreFnx)': 102, 'presi': 102, 'rifiutati': 26}
    preso     3.1 the command line ignores --tieni-stato-morto: {'presi': 3, 'prove': 3}
    preso     3.2 --processi 0 accepted: {'presi': 3, 'prove': 3}
-   preso     3.2 LUT non fuse: {'presi': 114, 'prove': 300}
+   preso     3.2 LUT non fuse: {'presi': 124, 'prove': 300}
    preso     3.2 all FPGAs legalized in a single process: {'presi': 3, 'prove': 3}
    preso     3.2 catene di mux non raccolte: {'presi': 3, 'prove': 3}
-   preso     3.2 default FPGA partition: balances something else: {'presi': 20, 'prove': 300}
-   preso     3.2 default FPGA partition: random instead of KaHyPar: {'presi': 81, 'prove': 300}
+   preso     3.2 default FPGA partition: balances something else: {'presi': 18, 'prove': 300}
+   preso     3.2 default FPGA partition: random instead of KaHyPar: {'presi': 94, 'prove': 300}
    preso     3.2 letture anticipate: divisione rifatta senza quella di prima: {'si ferma (KeyError)': 211, 'presi': 211, 'programmi': 71, 'rifiutati': 18}
    preso     3.2 more processes at once than requested: {'presi': 3, 'prove': 3}
    preso     3.2 parole non bilanciate: {'presi': 51, 'prove': 300}
@@ -45,13 +47,15 @@ P6, guasti: 543 s
    preso     3.3 the command line ignores --tieni-parole: {'presi': 3, 'prove': 3}
    preso     3.3 un `next` non conta come lettura: {'programmi': 222, 'si ferma (KeyError)': 41, 'presi': 41, 'rifiutati': 37}
    preso     3.3 un'uscita non conta come lettura: {'programmi': 244, 'rifiutati': 38, 'si ferma (ErroreCompila4)': 18, 'presi': 18}
+   preso     3.4 F 1: with two steps the partition differs from today: {'presi': 2, 'prove': 300}
    preso     3.4 KaHyPar does not see all the nets of the urgent work: {'presi': 36, 'prove': 36}
    preso     3.4 N 1: local search placement with 8 cores: {'presi': 36, 'prove': 36}
    preso     3.4 N 1: still exhaustive placement with 9 cores: {'presi': 36, 'prove': 36}
    preso     3.4 a malformed torus is accepted: {'presi': 3, 'prove': 3}
    preso     3.4 catena di riporto spezzata: {'programmi': 263, 'presi dal controllo a parte': 110, 'presi': 110, 'eseguiti e diversi': 67, 'rifiutati': 37}
-   preso     3.4 con N 1 le memorie per la strada di N > 1: {'presi': 50, 'prove': 300}
+   preso     3.4 con N 1 le memorie per la strada di N > 1: {'presi': 54, 'prove': 300}
    preso     3.4 con le memorie, meno di N core si accettano: {'presi': 3, 'prove': 3}
+   preso     3.4 idle memories counted in entries instead of words: {'presi': 3, 'prove': 3}
    preso     3.4 il primo passo della divisione non si fa: {'presi': 36, 'prove': 36}
    preso     3.4 il seme non conta: {'presi': 36, 'prove': 36}
    preso     3.4 istruzioni senza legami, tutte nel primo core: {'presi': 3, 'prove': 3}
@@ -73,10 +77,11 @@ P6, guasti: 543 s
    preso     3.4 un core del toro resta vuoto: {'presi': 36, 'prove': 36}
    preso     3.4 un passo solo, ma scritto come due: {'presi': 32, 'prove': 36}
    preso     3.4 una LLD in un altro core: {'programmi': 259, 'presi dal controllo a parte': 148, 'presi': 148, 'eseguiti e diversi': 35, 'rifiutati': 41}
-   preso     3.4 with F 1 two steps differ from today: {'presi': 205, 'prove': 300}
+   preso     3.4 urgent work without connections given to KaHyPar: {'presi': 3, 'prove': 3}
+   preso     3.4 with F 1 two steps differ from today: {'presi': 202, 'prove': 300}
    preso     3.5 LLD dopo una LST: {'programmi': 260, 'rifiutati': 40, 'presi dal controllo a parte': 44, 'presi': 44, 'eseguiti e diversi': 10}
    preso     3.5 LST in ordine sbagliato: {'programmi': 262, 'presi dal controllo a parte': 48, 'presi': 48, 'eseguiti e diversi': 6, 'rifiutati': 38}
-   preso     3.5 gli arrivi non sono pronti dal ciclo 0: {'presi': 280, 'prove': 300}
+   preso     3.5 gli arrivi non sono pronti dal ciclo 0: {'presi': 282, 'prove': 300}
    preso     3.5 un SEND dura un ciclo meno del vero: {'programmi': 260, 'rifiutati': 40, 'presi dal controllo a parte': 51, 'presi': 51, 'eseguiti e diversi': 51}
    preso     3.5 un risultato si legge un ciclo prima: {'programmi': 258, 'presi dal controllo a parte': 254, 'presi': 254, 'eseguiti e diversi': 254, 'rifiutati': 42}
    preso     3.6 al più 3 giri di rimedi invece di 8: {'presi': 46, 'prove': 300}
@@ -84,8 +89,9 @@ P6, guasti: 543 s
    preso     3.6 copies in the pipeline part: {'presi': 226, 'prove': 300}
    preso     3.6 costanti prima nella rete: {'presi': 253, 'prove': 300}
    preso     3.6 costanti sopra i registri della rete: {'programmi': 260, 'presi dal controllo a parte': 6, 'presi': 6, 'eseguiti e diversi': 6, 'rifiutati': 40}
-   preso     3.6 il rimedio a anche per chi ha la pipeline piena: {'presi': 9, 'prove': 300}
-   preso     3.6 il rimedio a anche per chi ha troppe copie: {'presi': 8, 'prove': 300}
+   preso     3.6 from the second round on, a network full of copies is delayed: {'presi': 3, 'prove': 300}
+   preso     3.6 il rimedio a anche per chi ha la pipeline piena: {'presi': 18, 'prove': 300}
+   preso     3.6 il rimedio a anche per chi ha troppe copie: {'presi': 10, 'prove': 300}
    preso     3.6 ingressi nella parte della rete: {'presi': 264, 'prove': 300}
    preso     3.6 moved instructions are not counted: {'presi': 19, 'prove': 300}
    preso     3.6 owners in the network part: {'presi': 260, 'prove': 300}
@@ -138,9 +144,20 @@ P6, guasti: 543 s
    preso     3.8 spostata la FPGA più svelta: {'presi': 54, 'prove': 300}
    preso     3.8 su disco lo spostamento non si tiene: {'presi': 3, 'prove': 120}
    preso     3.8 the command line ignores --sposta: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved together with the memories: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with S=127: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with S=256: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with S=64: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with V=3: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with V=5: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with other parameters than today: {'presi': 11, 'prove': 300}
+   preso     3.8 trees moved with passi=2: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with passi=7: {'presi': 3, 'prove': 3}
+   preso     3.8 trees moved with passi=9: {'presi': 3, 'prove': 3}
    preso     3.9 ISA version 1 in the document: {'presi': 260, 'prove': 300}
    preso     3.9 a core with only a constant output is not declared: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
    preso     3.9 always Rn 256 in the document: {'presi': 260, 'prove': 300}
+   preso     3.9 another P in the document: {'presi': 260, 'prove': 300}
    preso     3.9 base della memoria sbagliata: {'programmi': 260, 'presi dal controllo a parte': 21, 'presi': 21, 'eseguiti e diversi': 12, 'rifiutati': 40}
    preso     3.9 caselle scambiate fra due parole: {'programmi': 260, 'presi dal controllo a parte': 158, 'presi': 158, 'eseguiti e diversi': 138, 'rifiutati': 40}
    preso     3.9 costante cambiata: {'programmi': 260, 'presi dal controllo a parte': 226, 'presi': 226, 'eseguiti e diversi': 140, 'rifiutati': 40}

@@ -1,5 +1,16 @@
-# one run per line: known | fuzz COUNT SEED [GENERATOR] | public LIST | sample PLACES FROM-TO SEED | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
+# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
 known
+fuzz all 8400000 moments
+fuzz 30000 8000000
+fuzz 10000 8100000 order
+fuzz 10000 8200000 chain
+mutants 200 8600000
+graph 3000 8700000
+regress
+plain on
 public ../raccolte/esiti/prova-piccola-oggi.tsv
-fuzz 40000 5000000
+sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223
+fuzz 16000 8300000 corners
+fuzz all 8500000 moments
+plain off

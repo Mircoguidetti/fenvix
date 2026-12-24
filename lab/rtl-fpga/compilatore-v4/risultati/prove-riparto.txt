@@ -1,5 +1,6 @@
-P2, rimedio b: due tetti in ogni core: 10 s
-      200  chi va al rimedio b, controllato
+P2, rimedio b: due tetti in ogni core: 19 s
+      642  chi va al rimedio b, controllato
+      442  chi va al rimedio b, controllato dopo il primo giro
       642  riparti
       454  riparti con istruzioni spostate
 TUTTO BENE

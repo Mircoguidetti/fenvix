@@ -10,14 +10,24 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | --- | --- |
 | `python3 -I check.py FILE.v TOP RESET\|- CLOCK=PERIODO` | traduce un circuito e lo confronta con Verilator |
 | `python3 -I known.py [PARTE/PARTI] [PROCESSI] [write]` | rifà tutti i casi noti (`casi/known.tsv`) e stampa quelli con un esito diverso da quello scritto |
-| `python3 -I fuzz.py QUANTI SEME [PARTE/PARTI] [PROCESSI] [GENERATORE]` | circuiti a caso, sette generatori |
+| `python3 -I fuzz.py QUANTI SEME [PARTE/PARTI] [PROCESSI] [GENERATORE]` | circuiti a caso, nove generatori (a turno: decide il seme) |
 | `python3 -I public.py ELENCO.tsv CARTELLA` | un elenco di file scritti da altri |
 | `python3 -I sample.py RACCOLTA/CARTELLA DA-A SEME LAVORO` | un lotto a caso di una raccolta intera, un modulo per file; `exam.py REGISTRO...` fa i totali senza doppioni |
-| `python3 -I mutants.py QUANTI SEME` | errori messi apposta nella traduzione: il banco li deve vedere |
+| `python3 -I mutants.py QUANTI SEME [PARTE/PARTI] [PROCESSI] [FILE.v,ALTRO.v TOP]` | errori messi apposta nella traduzione: il banco li deve vedere |
+| `python3 -I regress.py [PARTE/PARTI] [PROCESSI]` | le prove a caso di N5 (`n5-clock/fuzz/esiti`): quello che oggi passa deve passare |
+| `python3 -I test_graph.py [QUANTI] [SEME]` | le semplificazioni di `graph.py` contro le operazioni semplici, su espressioni a caso |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 
-`tree.py`, `execute.py`, `graph.py`, `moment.py`, `netlist.py` sono il traduttore; `bench.py` è il giudice. `casi/giro8/` sono i file dei due revisori del giro 8, `casi/clocks/` i casi
-piccoli usciti dalle prove a caso sui clock.
+Con `FRONT_PLAIN=1` ogni circuito uguale si confronta anche con Verilator lanciato come farebbe un cliente (senza variabili pubbliche), solo sulle uscite.
+
+`tree.py`, `execute.py`, `graph.py`, `schedule.py` (l'ordine dei processi, letto dall'albero di Verilator), `moment.py`, `netlist.py` sono il traduttore; `bench.py` e `check.py` sono il giudice.
+I generatori scritti qui: `gen_clocks.py` (clock e reset), `gen_order.py` (dove conta l'ordine dei processi), `gen_chain.py` (collega circuiti degli altri generatori).
+Due si chiamano per nome: `gen_corners.py` (`fuzz.py QUANTI SEME PARTE/PARTI PROCESSI corners`: `$past`, divisioni negli indici, blocchi spenti, tre clock) e `gen_moments.py`
+(`fuzz.py all SEME PARTE/PARTI PROCESSI moments`: tutte le 12.204 combinazioni fra modi di scrivere e di leggere un segnale).
+
+Casi: `casi/known.tsv` è l'elenco con l'esito atteso. `casi/giro8/` e `casi/giro9/` sono i file dei revisori; `casi/clocks/`, `casi/order/`, `casi/chain/` quelli usciti dalle prove a caso.
+
+La corsa su GitHub (`.github/workflows/traduttore-radice.yml`) parte quando cambia `github/corsa.txt`, una riga per prova.
 
 ## La prima strada (due lettori, superata)
 

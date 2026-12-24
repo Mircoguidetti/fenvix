@@ -87,12 +87,16 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
     scambi = scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']}
     nxt, uscite, scritture = atteso(W, nomi)
     cores = {c['core']: c for c in doc['core'] if c['fpga'] == p}
-    if any(c >= NX * NY for c in cores):
-        err['core outside the torus'].append(max(cores))
+    if any(not 0 <= c < NX * NY for c in cores):
+        err['core outside the torus'].append(sorted(cores)[:MAX])
+    if len(cores) != sum(c['fpga'] == p for c in doc['core']):
+        err['core declared twice'].append(p)
+    if any(len(c['tabella']) != 32 for c in cores.values()):
+        err['a table without 32 entries'].append(p)
 
     # 1. che cosa deve esserci in ogni registro all'inizio del Vcycle, e i valori iniziali
     init = {(c, r): v for c, x in cores.items() for r, v in x['init']}
-    if any(r >= R for _c, r in init):
+    if any(not 0 <= r < R for _c, r in init):
         err['registro oltre R'].append(p)
     ruolo = {}                                                # (core, registro) -> (nome del valore, valore iniziale o None)
 
@@ -103,7 +107,7 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
         if (c, r) in ruolo and ruolo[c, r] != (nome, valore):
             err['due valori nello stesso registro'].append((c, r, cosa))
         ruolo[c, r] = (nome, valore)
-        if r >= R:
+        if not 0 <= r < R:
             err['registro oltre R'].append((c, r, cosa))
         if c not in cores:
             err['place in an undeclared core'].append((c, r, cosa))
@@ -140,7 +144,11 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
             if posto[0] == p and tuple(posto) not in qui:
                 err['casella verso un posto che non è una copia'].append((o, s, posto))
     host = set(qui)
+    words = {d['nome']: len(d['parole']) for d in W.ingressi.values()}
     for n, v in doc['ingressi'].items():
+        here = any(x[0] == p for places in v['parole'] for x in places)
+        if (n in words or here) and len(v['parole']) != words.get(n):         # an input with other words, or that the chip does not have
+            err['input with other words, or not in the chip'].append(n)
         for j, posti in enumerate(v['parole']):
             for posto in posti:
                 nome = nomi('stato', n[len(COPIA):], j) if n.startswith(COPIA) else nomi('ingresso', n, j)
@@ -302,12 +310,14 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
         if v is not None and (c, r) not in stato and (p, c, r) not in host and fine(c, r) != v:
             err['costante persa a fine Vcycle'].append((c, r))
     for n, attesi in uscite.items():
+        if n in doc['uscite'] and len(doc['uscite'][n]['parole']) != len(attesi):
+            err['uscita sbagliata'].append((n, len(doc['uscite'][n]['parole']), len(attesi)))
         for j, (posto, v) in enumerate(zip(doc['uscite'].get(n, {'parole': []})['parole'], attesi)):
             if posto[0] != p or fine(posto[1], posto[2]) != v:
                 err['uscita sbagliata'].append((n, j))
             elif posto[1] not in cores:
                 err['place in an undeclared core'].append((*posto[1:], n))
-            elif posto[2] >= R:
+            elif not 0 <= posto[2] < R:
                 err['registro oltre R'].append((*posto[1:], n))
     if {n for n, v in doc['uscite'].items() if any(x[0] == p for x in v['parole'])} != set(uscite):
         err['uscite in più o in meno'].append(p)
@@ -334,6 +344,13 @@ def controlla_scambi(doc, porta, stati, tolte=True):
     stesso modo del programma, se ne accorge `controlla_fpga` di chi legge: lì il valore voluto viene dal FNX-W."""
     err = collections.defaultdict(list)
     di_chi = {}
+    where = [c['fpga'] for c in doc['core']] + [m['fpga'] for m in doc['memorie'].values()] + [s['fpga'] for s in doc['scambi']]
+    where += [x[0] for v in doc['registri'].values() for places in [v['padrone'], *v['copie']] for x in places]
+    where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
+    if any(not 0 <= f < doc['F'] for f in where):
+        err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
+    if len({(s['fpga'], s['casella']) for s in doc['scambi']}) != len(doc['scambi']):
+        err['slot listed twice'].append(len(doc['scambi']))
     for n, v in doc['registri'].items():
         for copia in v['copie']:
             for j, x in enumerate(copia):
@@ -344,6 +361,8 @@ def controlla_scambi(doc, porta, stati, tolte=True):
         o, k = s['fpga'], s['casella']
         if tolte and not s['destinazioni']:
             err['casella che non va a nessuno'].append((o, k))
+        if len(set(map(tuple, s['destinazioni']))) != len(s['destinazioni']):
+            err['slot with the same place twice'].append((o, k))
         for x in s['destinazioni']:
             nj = di_chi.get(tuple(x))
             if nj is None or nj not in porta.get(o, {}).get(k, ()):

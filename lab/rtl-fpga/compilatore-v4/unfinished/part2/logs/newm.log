@@ -1,0 +1,4 @@
+Counter({'check_batches': 518, 'batches': 327, 'compila4': 272, 'tempi': 20, 'registri4': 8})
+batches without changes: (None, 46.86686658859253)
+check_batches without changes: (None, 46.7108838558197)
+compila4 without changes: ('opzioni', 7.358739852905273)

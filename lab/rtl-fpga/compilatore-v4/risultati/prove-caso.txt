@@ -1,4 +1,4 @@
-P2, circuiti a caso contro l'interprete: 29 s
+P2, circuiti a caso contro l'interprete: 67 s
      1577  F > 1
      1129  FPGA eseguite anche da sole
       851  N > 1 con memorie
