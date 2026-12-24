@@ -91,7 +91,7 @@ def sources(c, repo):
 
 
 def measure(name):
-    c = LARGE[name]; repo = os.path.join(BIG, c["folder"]); d = f"{WORK}/{name}"; limit = c.get("limit", 3000)
+    c = LARGE[name]; repo = os.path.join(BIG, c["folder"]); d = f"{WORK}/{name}"; limit = int(os.environ.get("LIMIT", c.get("limit", 3000)))
     subprocess.run(["rm", "-rf", d]); os.makedirs(d)      # or the reason of an old run could end up in the row
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); files = []
     try:

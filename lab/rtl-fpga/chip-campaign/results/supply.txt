@@ -1,0 +1,18 @@
+design list: 137 looked at of 137; no Verilog 30, not measured 31, small 41, medium 23, large 4, large by memory 8; medium and whole 6
+OpenCores: 120 looked at of 835; no Verilog 66, not measured 9, small 30, medium 15, large 0, large by memory 0; medium and whole 10
+  in the whole list: about 70; formula 34-124, drawing 37-118
+
+Large names (logic cells; * is not in the 31 names of the plan):
+  large, published only: 7
+    Snitch 1,500,000; NVDLA 500,000; Nyuzi 400,000; Eyeriss v2 300,000; NNgen network 170,000; Coral NPU 157,000; Vortex 156,000
+  measured, large: 9
+    OpenC910 3,634,308; Gemmini 1,288,459; h265-encoder 780,799 *; CVA6 470,941; OpenC906 412,781 *; Project Zipline 344,620 *; VeeR EL2 257,960 *; Ternip 254,690 *; BlackParrot 199,089
+  measured, large by memory: 1
+    VeeR EH1 148,042 *
+  measured, large, kept apart: 1
+    fabric_team fpga250 463,985 *
+  measured, medium: 1
+    VeriGPU 21,147
+  not known: 19
+    Ara; BOOM; Caliptra; ESP; HERO; MemPool; OpenPiton; OpenTitan; PULPissimo; Rocket, 64 cores; Tenstorrent; VTA; VeeR EH2; X-HEEP; XiangShan; bsg_manycore; garnet; openwifi; vroom
+  large for sure 9, with the published ones 16; needed 28, with spares 32: 16 missing, to find among 19 names not known yet and new ones

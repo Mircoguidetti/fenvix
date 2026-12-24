@@ -67,4 +67,4 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
   "not comparable", never "equal"; if a signal or a register bit is only on one side, or the trace says that it could not read one, the answer is "equal only in part", with every name.
   Four exit codes: equal 0, different 1, not comparable 2, in part 3. In step C1 our side has to write the same file.
   Known limit: on the six chips whose registers are sampled every 4 to 200 ticks, a register that is wrong only between two samples, without any output showing it, is not seen.
-  `test_compare.py` puts one mistake at a time in registers, outputs and memories of every chip and wants exactly that tick and that signal, then tries cut traces and 35 written by hand. Run of 24/12: 231 mistakes in 30 chips and 120 cuts, all seen.
+  `test_compare.py` puts one mistake at a time in registers, outputs and memories of every chip and wants exactly that tick and that signal, then tries cut traces and 41 written by hand. Run of 24/12: 231 mistakes in 30 chips and 120 cuts, all seen.

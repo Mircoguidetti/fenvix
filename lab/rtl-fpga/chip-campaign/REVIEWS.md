@@ -66,4 +66,13 @@ Method changed after this round, because the comparison is the piece that must n
 | medium | with submodules, a failed download could still replace a good row | a failure never replaces a measure |
 | low | the number of mistakes tried was not the one of the committed test | from the test itself |
 
-`test_compare.py` now also has 35 traces written by hand, both ways round, and random cuts.
+`test_compare.py` now also has 41 traces written by hand, both ways round, and random cuts.
+
+## Round 5 (24/12/2026, new reviewer): "pulito", 0 critical, 0 high, 1 medium, 1 low
+
+It tried 4,000 pairs of random traces against a comparison of its own, and flipped 82 real bits inside running chips: always the right tick and signal. It ran one whole seed of the 64-core Rocket: same row.
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | a trace that goes on after its last tick, even cut, was accepted | refused; six more cases in `test_compare.py` |
+| low | `trace ... LAST` stopped one tick before | it stops at LAST |

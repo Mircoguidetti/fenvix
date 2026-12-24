@@ -140,7 +140,7 @@ def run(chip):
 
 def trace(chip, seed, path, last=None):
     c = CHIPS[chip]; d = os.path.join(WORK, chip)
-    subprocess.run([d + "/chip", seed, last or str(c.get("ticks", TICKS)), "registers.txt", str(c.get("sample", 1)), str(c.get("reset_every", 400))], cwd=d, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={**os.environ, "TRACE": os.path.abspath(path)})
+    subprocess.run([d + "/chip", seed, str(int(last) + 1) if last else str(c.get("ticks", TICKS)), "registers.txt", str(c.get("sample", 1)), str(c.get("reset_every", 400))], cwd=d, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={**os.environ, "TRACE": os.path.abspath(path)})
 
 
 def samples(path):
@@ -153,18 +153,20 @@ def samples(path):
                 if ended: raise Cut("it goes on after its end")
                 if not l.endswith("\n"): raise Cut("it is cut")
                 if p[0] in ("=", "!", "sample") and tick is not None: raise Cut("a line of the head after the first tick")
-                if p[0] == "sample": head["sample"] = (int(p[1]), int(p[2]))
+                if p[0] == "sample":
+                    _, every, last = p
+                    if head["sample"]: raise Cut("two lines `sample`")
+                    head["sample"] = (int(every), int(last))
                 elif p[0] == "!": head["holes"].append(l[2:].strip())
                 elif p[0] == "=":
                     _, number, kind, width, name, mask = p; signal = (kind, name, int(width)); mask = int(mask, 16)
                     if number in names or signal in head["signals"] or kind not in ("in", "out", "reg", "mem") or mask >> int(width): raise Cut("a signal that is there twice or is not well written")
                     names[number] = signal; head["signals"][signal] = mask
                 elif p[0] == "@":
-                    if tick is None:
-                        if not head["sample"]: raise Cut("no line `sample`")
-                        yield head
-                    else: yield tick, new
+                    if not head["sample"]: raise Cut("no line `sample`")
+                    if len(p) != 2 or int(p[1]) > head["sample"][1]: raise Cut("a tick after the last one, or not well written")
                     if int(p[1]) != (0 if tick is None else tick + 1): raise Cut("a tick is missing")
+                    yield head if tick is None else (tick, new)
                     tick, new = int(p[1]), {}
                 elif l == "end\n": ended = True
                 else:
@@ -191,7 +193,7 @@ def compare(one, two):
     for x in sorted(both):
         if left["signals"][x] != right["signals"][x]: print(f"bits not compared, only one side has them: {x[0]} {x[1]} [{x[2]}] {left['signals'][x] ^ right['signals'][x]:x}"); partial = True
     step, last = left["sample"]; now = [{}, {}]; waiting = set(); looked = 0
-    for x, y in zip(a, b):      # both start at 0, miss no tick and end at the same one, or samples() refuses them
+    for x, y in zip(a, b, strict=True):      # both start at 0, miss no tick and end at the same one, or samples() refuses them
         tick = x[0]; now[0].update(x[1]); now[1].update(y[1]); waiting |= both & (x[1].keys() | y[1].keys())
         kinds = {"in", "out"} | ({"reg"} if tick % step == 0 or tick == last else set()) | ({"mem"} if tick == last else set())
         if tick == 0 or tick == last: due = {s for s in both if s[0] in kinds}      # also the signals that never had a value
