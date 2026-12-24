@@ -1,5 +1,5 @@
 # lr10 with all 97 cores at work (docs/rtl-fpga/lr10-all-cores/PIANO.md): free standard machines, at most 6 together.
-# Starts only when this file or the trigger file changes. ci-trigger.txt says the stage: "size" (five machines) or "checks" (four).
+# Starts only when this file or the trigger file changes. ci-trigger.txt says the stage: "size" (one machine), "others" (four) or "checks" (four).
 # The chip Verilog has no license: every machine downloads it and builds everything by itself; only logs and fingerprints come out.
 name: lr10-all-cores
 on:
@@ -27,7 +27,8 @@ jobs:
       - id: read
         run: |
           case "$(head -1 lab/rtl-fpga/lr10-all-cores/ci-trigger.txt)" in
-            "stage: size") echo 'jobs=["size","states","3x3-checks","3x3-faults-1","3x3-faults-2"]' >> "$GITHUB_OUTPUT";;
+            "stage: size") echo 'jobs=["size"]' >> "$GITHUB_OUTPUT";;
+            "stage: others") echo 'jobs=["states","3x3-checks","3x3-faults-1","3x3-faults-2"]' >> "$GITHUB_OUTPUT";;
             "stage: checks") echo 'jobs=["speed-1","speed-2","speed-4","model"]' >> "$GITHUB_OUTPUT";;
             *) echo "unknown stage"; exit 1;;
           esac
@@ -37,7 +38,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 4
       matrix:
         job: ${{ fromJSON(needs.stage.outputs.jobs) }}
     env:

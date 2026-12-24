@@ -35,7 +35,11 @@ one() { # pair, program
   awk -v p="$1" -v x="$2" '/^TIMED/ {print "RUN", p, x, $7, $5} /^WINDOW/ {v = $3; if (!k++) lo = hi = v; if (v < lo) lo = v; if (v > hi) hi = v}
     END {if (k) print "  windows of 50,000 cycles: " lo " to " hi " kHz"}' "$f"; }
 for ((p = 1; p <= pairs; p++)); do
+  # the free machines stop after 6 hours: from the fourth pair on, only if it fits (SECONDS counts from the start of this script)
+  ((p <= 3 || SECONDS + last < ${TIME_LIMIT:-18000})) || { echo "no time for pair $p"; break; }
+  last=$SECONDS
   if ((p % 2)); then one $p A && one $p B; else one $p B && one $p A; fi || exit 1
+  last=$((SECONDS - last))
 done | tee "$WORK/speed-$n.txt"
 [ "${PIPESTATUS[0]}" = 0 ] || exit 1
 python3 -I "$HERE/speed_report.py" "$WORK/speed-$n.txt" "$n"

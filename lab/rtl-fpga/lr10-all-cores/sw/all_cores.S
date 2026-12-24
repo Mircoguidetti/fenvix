@@ -291,6 +291,19 @@ verdict:
   addi t3, t0, 8
   mv   a1, s2
 6:
+  # The mmio area is 1 KiB and then starts again: two words for every core fit up to 63 cores. For more, make_program.py assembles the other
+  # form, cycles * 2^32 + instructions in one word. Only report programs run this loop; both forms have the same length, so that a program
+  # and its report version have the same code everywhere else.
+.if PACKED
+  ld   t5, 0(t2)
+  ld   t6, 0(t4)
+  slli t5, t5, 32
+  add  t5, t5, t6
+  sd   t5, 0(t3)
+  addi t2, t2, 8
+  addi t4, t4, 8
+  addi t3, t3, 8
+.else
   ld   t5, 0(t2)
   sd   t5, 0(t3)
   ld   t5, 0(t4)
@@ -298,6 +311,7 @@ verdict:
   addi t2, t2, 8
   addi t4, t4, 8
   addi t3, t3, 16
+.endif
   addi a1, a1, -1
   bnez a1, 6b
   fence

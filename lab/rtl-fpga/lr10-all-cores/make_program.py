@@ -1,8 +1,9 @@
 """Builds the program where every core works: 8,192 words of 64 bits for $readmemh and for the load port.
 
-Usage: python3 -I make_program.py OUT.hex CORES LAPS REPS [--report] [--wrong CORE]
+Usage: python3 -I make_program.py OUT.hex CORES LAPS REPS [--report [--packed]] [--wrong CORE]
 The expected result of every core is worked out here, without the chip, and put in the program: core 0 compares.
 --report: at the end core 0 also sends cycles and useful instructions of every core (read_report.py); same run up to there.
+  With more than 63 cores, or with --packed, both numbers of a core go in one word: the mmio area is 1 KiB.
 --wrong: one bit of the expected result of that core is changed (CORE = CORES: of the total): the test must not end with 1.
 Needs clang with riscv64, ld.lld and llvm-objcopy.
 """
@@ -92,9 +93,9 @@ def result(core, cores, laps, reps):
     return acc
 
 
-def code():
+def code(packed=False):
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(['clang', '--target=riscv64', '-march=rv64gc', '-mabi=lp64d', '-mno-relax', '-c', f'{HERE}/sw/all_cores.S', '-o', f'{d}/t.o'], check=True)
+        subprocess.run(['clang', '--target=riscv64', '-march=rv64gc', '-mabi=lp64d', '-mno-relax', f'-Wa,-defsym,PACKED={int(packed)}', '-c', f'{HERE}/sw/all_cores.S', '-o', f'{d}/t.o'], check=True)
         subprocess.run(['ld.lld', '-Ttext=0x80000000', '-e', '_start', f'{d}/t.o', '-o', f'{d}/t.elf'], check=True)
         subprocess.run(['llvm-objcopy', '-O', 'binary', '-j', '.text', f'{d}/t.elf', f'{d}/t.bin'], check=True)
         with open(f'{d}/t.bin', 'rb') as h:
@@ -107,6 +108,7 @@ def main():
     for n in ('cores', 'laps', 'reps'):
         p.add_argument(n, type=int)
     p.add_argument('--report', action='store_true')
+    p.add_argument('--packed', action='store_true')
     p.add_argument('--wrong', type=int, default=-1)
     a = p.parse_args()
     if not (1 <= a.cores <= 120 and 2 <= a.laps <= 4 and a.reps >= 8 and a.reps % 8 == 0 and -1 <= a.wrong <= a.cores):
@@ -114,6 +116,11 @@ def main():
     if a.cores <= 64 and 64 % a.cores == 0:
         p.error('with this number of cores the last word belongs to a core: it must stay unread')
     text = code()
+    if a.report and (a.packed or a.cores > 63):
+        plain, text = text, code(packed=True)
+        different = [i for i in range(len(plain)) if plain[i] != text[i]] if len(plain) == len(text) else [0, len(text)]
+        if different[-1] - different[0] > 32:
+            raise SystemExit('the report version differs from the program outside its own loop')
     if len(text) > CODE_LIMIT:
         raise SystemExit(f'code is {len(text)} bytes, the limit is {CODE_LIMIT}')
     results = [result(h, a.cores, a.laps, a.reps) for h in range(a.cores)]

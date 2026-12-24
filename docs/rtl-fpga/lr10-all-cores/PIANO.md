@@ -22,7 +22,7 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 
 **I risultati attesi** li calcola `make_program.py` senza il chip e li mette nel programma. Secondo calcolo, indipendente: il chip stesso in Verilator, che finisce con 1 solo se sono uguali. Prova contraria: con un valore atteso cambiato apposta deve finire con un numero diverso da 1.
 
-**Giri e M** (`choose_size.sh`): M è il più piccolo fra 128, 256, 512 e 1.024 che su lr10, con 2 giri, passa la soglia. Poi 3 giri se passano ancora la soglia entro 300.000 cicli, se no 2 (mai meno: un dato privato si rilegge solo dal secondo giro). Lo stesso programma in tutte le prove su lr10. Una corsa che finisce male ferma tutto: non vuol dire "programma troppo piccolo".
+**Giri e M** (`choose_size.sh`): M è il più piccolo fra 1.024, 1.280, 1.536 e 2.048 che su lr10, con 2 giri, passa la soglia. La lista era 128-1.024: cambiata il 24/12 dopo la prima corsa su lr10, dove con M 128 i core finiscono 0,06 istruzioni utili per ciclo, perché in 97 si contendono la cache comune. La soglia non è cambiata. Poi 3 giri se passano ancora la soglia entro 300.000 cicli (non si prova se già 2 giri sono più lunghi), se no 2 (mai meno: un dato privato si rilegge solo dal secondo giro). Lo stesso programma in tutte le prove su lr10. Una corsa che finisce male ferma tutto: non vuol dire "programma troppo piccolo".
 
 **Programma corto per il 3x3:** 2 giri e M 32, sotto la soglia. Serve ai guasti, che sono più di cento corse.
 
@@ -44,7 +44,7 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 ## 3. La velocità di Verilator (regola fissata prima di misurare)
 - Eseguibile: configurazione "guida" di `verilator-lr10/` (stesse opzioni, stesso `harness.cpp`, clang 18), uno per 1, 2 e 4 thread. Lo stesso eseguibile per i due programmi.
 - Un solo modo di mettere i thread: "fissato" (`numactl`, un core vero per thread, poi i gemelli).
-- 4 coppie intere, dal reset alla fine, in ordine alternato: A B, B A, A B, B A. A = `mt-mm_32`, B = programma nuovo. Una coppia vale solo se le due corse finiscono al ciclo giusto con le impronte giuste.
+- 4 coppie intere (3 se la quarta non sta nelle 6 ore della macchina, e si scrive), dal reset alla fine, in ordine alternato: A B, B A, A B, B A. A = `mt-mm_32`, B = programma nuovo. Una coppia vale solo se le due corse finiscono al ciclo giusto con le impronte giuste.
 - Per ogni coppia: velocità di B diviso velocità di A. Si scrive ogni rapporto e la mediana.
 - **Scarto fra corse uguali** = la più veloce diviso la più lenta dello stesso programma, meno 1; vale il più grande dei due programmi.
 - **Si avvisa il coordinatore** se, con un numero qualunque di thread, la mediana dista da 1 più del 10% **e** più dello scarto; **oppure** se tutti e 4 i rapporti distano da 1 più del 10% dalla stessa parte. La seconda parte serve quando la macchina rallenta piano piano: lo scarto cresce, i rapporti no.

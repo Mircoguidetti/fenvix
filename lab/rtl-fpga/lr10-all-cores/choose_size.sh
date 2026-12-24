@@ -1,11 +1,13 @@
 #!/bin/bash
 # lr10, published chip in Verilator, one thread: picks laps and repetitions with the rule of PIANO.md (section 1), then runs the program that
-# all the other checks use. The rule: the fewest repetitions, among 128, 256, 512 and 1024, with which every core finishes at least 0.25
-# useful instructions per cycle in 2 laps; then 3 laps, if they still do and end within 300,000 cycles. Then a program that expects a wrong
+# all the other checks use. The rule: the fewest repetitions, among 1024, 1280, 1536 and 2048 (REPS), with which every core finishes at least 0.25
+# useful instructions per cycle in 2 laps; then 3 laps, if they still do and end within 300,000 cycles (not tried if 2 laps are longer).
+# On lr10 128 repetitions gave 0.06, and from that 512 would give 0.16: smaller sizes are not tried again.
+# Then a program that expects a wrong
 # result from the last core. A run that does not end well stops everything: it is not a program that is too small.
 # Usage: bash choose_size.sh OUT     OUT/obj/VMain: built by lr10-program/count_cycles.sh. Writes OUT/expected.txt and prints it.
 set -uo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); out=$1; cores=${CORES:-97}
+HERE=$(cd "$(dirname "$0")" && pwd); out=$1; cores=${CORES:-97}; read -ra sizes <<< "${REPS:-1024 1280 1536 2048}"
 trial() { # laps, repetitions -> exit 0 busy enough, 3 not enough, 1 anything else
   local t=$out/try-$1-$2 said
   python3 -I "$HERE/make_program.py" "$t.hex" "$cores" "$1" "$2" --report && bash "$HERE/run_published.sh" "$out" "$t.hex" "$t.bus" || return 1
@@ -15,18 +17,21 @@ set -m      # every trial is a process group of its own, so that those no longer
 m=""; declare -A pid
 end_trials() { local r; for r in "${!pid[@]}"; do kill -- -"${pid[$r]}" 2>/dev/null; done; }
 stop() { echo "STOP: $*"; end_trials; exit 1; }
-for r in 128 256 512 1024; do trial 2 $r > "$out/try-2-$r.log" 2>&1 & pid[$r]=$!; done      # one thread each
-for r in 128 256 512 1024; do
+for r in "${sizes[@]}"; do trial 2 $r > "$out/try-2-$r.log" 2>&1 & pid[$r]=$!; done      # one thread each
+for r in "${sizes[@]}"; do
   wait "${pid[$r]}"; code=$?; echo "== 2 laps, $r repetitions: $code"; cat "$out/try-2-$r.log"
   [ $code = 0 ] && { m=$r; break; }
   [ $code = 3 ] || stop "this run did not end well"
 done
 [ -n "$m" ] || stop "no size keeps the cores busy enough"
 end_trials
-laps=2; trial 3 "$m" > "$out/try-3-$m.log" 2>&1; code=$?; echo "== 3 laps, $m repetitions: $code"; cat "$out/try-3-$m.log"
-[ $code = 0 ] || [ $code = 3 ] || stop "this run did not end well"
-end=$(sed -n 's/.*first mmio write at cycle \([0-9]*\);.*/\1/p' "$out/try-3-$m.log")
-[ $code = 0 ] && [ "$end" -le 300000 ] && laps=3
+end() { sed -n 's/.*first mmio write at cycle \([0-9]*\);.*/\1/p' "$out/try-$1-$m.log"; }
+laps=2
+if [ "$(end 2)" -le 300000 ]; then
+  trial 3 "$m" > "$out/try-3-$m.log" 2>&1; code=$?; echo "== 3 laps, $m repetitions: $code"; cat "$out/try-3-$m.log"
+  [ $code = 0 ] || [ $code = 3 ] || stop "this run did not end well"
+  [ $code = 0 ] && [ "$(end 3)" -le 300000 ] && laps=3
+fi
 echo "chosen: $laps laps, $m repetitions"; t=$out/program
 python3 -I "$HERE/make_program.py" "$t.hex" "$cores" "$laps" "$m" || exit 1
 python3 -I "$HERE/make_program.py" "$t-wrong.hex" "$cores" "$laps" "$m" --wrong $((cores - 1)) || exit 1
