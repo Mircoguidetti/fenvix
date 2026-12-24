@@ -83,7 +83,7 @@ def programs(jobs, pool, quick):
                 return
     for g, v in total.items():
         what = f'{v["n"]} times seen, {v["wrong"]} not' if g in MUST_FAIL else f'{v["n"]} programs, {v["skipped"]} skipped (they do not compile for these sizes), {v["wrong"]} wrong, {v["cycles"]} cycles, {v["lots"]} lots with the host'
-        say(not v['wrong'], ('fault, ' if g in MUST_FAIL else '') + g, what + ''.join(f'; {k}: {n}' for k, n in sorted(v['notes'].items())))
+        say(v['n'] and not v['wrong'], ('fault, ' if g in MUST_FAIL else '') + g, what + ''.join(f'; {k}: {n}' for k, n in sorted(v['notes'].items())))
 
 
 def main():
