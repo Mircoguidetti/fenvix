@@ -505,8 +505,8 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   delle istanze del chip, con gli stessi nomi, i blocchi `generate` (anche quelli senza nome, `genblk2`), i cicli
   (`g[0]`, `g[1]`) e gli array di istanze, e ogni istanza è un segnaposto: lo stesso numero di istanze legate, con gli
   stessi percorsi e nello stesso ordine (`chip/hierarchy.v`, `chip/bind_sub.v`, righe uguali). Quando due versioni
-  elaborate dello stesso modulo hanno istanze diverse (parametri che le cambiano) o un nome che la copia non sa
-  scrivere, il guscio resta come prima (`fnx_dup_N`, un'istanza per segnaposto): lì un `bind` senza collegamenti in
+  elaborate dello stesso modulo hanno istanze diverse (parametri che le cambiano) o una forma che la copia non sa
+  scrivere (dal giro 31 il resoconto lo dice), il guscio resta come prima (`fnx_dup_N`, un'istanza per segnaposto): lì un `bind` senza collegamenti in
   un sotto-modulo resta un limite. Soluzione: dare al segnaposto dei parametri per ogni cosa che cambia fra le
   versioni (un blocco che c'è o no: `if (FNX_HAS_gx) begin : gx`; i limiti di un ciclo; il modulo di un'istanza in un
   `if`/`else` con lo stesso nome di blocco) e passarli nella copia dell'albero, così il percorso non prende blocchi in
@@ -516,8 +516,8 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   dal banco (`#(.STEP(5))`, `#(5)`, `defparam`) passava con `-Wno-PINNOTFOUND` (chip `q 24`, guscio `q 8`): ora il
   modulo del guscio ha i parametri del chip con lo stesso nome, ordine e valore (quello elaborato) e non si
   costruisce se il banco ne cambia uno (`FNX_GUSCIO_FERMO_parameter_STEP_changed_by_the_bench`); con lo stesso
-  valore, o letto (`dut.STEP`), passa (`chip/top_parameter.v`). Un parametro di tipo del chip in cima, o un nome del
-  chip che comincia con `fnx_` o `FNX_`, ferma `genera.py`. Il revisore esterno ha detto anche, leggendo il codice e
+  valore, o letto (`dut.STEP`), passa (`chip/top_parameter.v`). Un nome del
+  chip che comincia con `fnx_` o `FNX_` ferma `genera.py` (per i parametri di tipo vedi il giro 31). Il revisore esterno ha detto anche, leggendo il codice e
   senza prova, che `stop_run` di `fuzz_env.py` poteva contare un `$fatal` del banco: la classe chiede il messaggio
   `guscio fz:` del guscio, che i banchi della prova non stampano mai (lasciato così, scritto). `fuzz_env.py` ha le
   forme nuove (package con il suo `timescale` e un task con un ritardo, prima o dopo il modulo; direttiva dopo
@@ -591,8 +591,8 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   con `--no-timing` ferma il guscio con il nome della macro). Le sonde vedono quello che Verilator fa con i file del chip in questo
   ordine; un banco che dà i file in un altro ordine non è provato (aperto, revisore esterno del giro 23). Un banco
   che legge segnali interni del chip (`dut.u_core.pc`) o li collega in un `bind` non si costruisce con il guscio (dal
-  giro 30 il guscio ha un'istanza con ogni nome interno: prima un `bind` collegato trovava un filo implicito a 0,
-  revisore esterno del giro 30, ALTO): fermata, non valori diversi. `uvm_hdl_read` su un percorso del chip legge per
+  giro 30 il guscio ha un'istanza con ogni nome interno, dal giro 31 anche per tipi, valori di enum, `let` e funzioni:
+  prima un `bind` collegato trovava un filo implicito a 0, revisori esterni dei giri 30 e 31, ALTI): fermata, non valori diversi. `uvm_hdl_read` su un percorso del chip legge per
   nome mentre gira, e nel guscio non trova il segnale (errore mentre gira; non provato con UVM, aperto). Se un `include` non si trova da qui (anche in un ramo che non si
   prende), o se Verilator legge un file che qui non si è letto, dal giro 25 `genera.py` si ferma ("macro del chip:
   `include ... non trovato ... forma non provata"): nei giri 20-24 in quel caso si controllavano tutte le macro provate,
@@ -689,7 +689,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   chip non usa o quando la copia non si può fare, e il controllo del segno legge il segnaposto dal suo percorso
   (`u_m.u_l.FNX_GUSCIO_FERMO_...`); i segnaposto prima del modulo in cima stanno prima del modulo del guscio, con le
   direttive del chip fra uno e l'altro, e ogni segnaposto è fra `lint_save` e `lint_restore`; `genera.py` si ferma su
-  un parametro di tipo del chip in cima, su un parametro con un valore che non sa scrivere (non intero e non reale) e
+  un parametro con un valore che non sa scrivere (non intero e non reale; con un reale serve `--senza-confronto`) e
   su un nome del chip che comincia con `fnx_` o `FNX_`; un banco che cambia un parametro del chip o collega in un
   `bind` un nome interno non si costruisce più (prima passava). Le
   porte, i comandi di prima e gli altri file generati non cambiano: PicoRV32 ha lo stesso `.fnxm`. Chip prima
@@ -717,6 +717,47 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   `.fnxm`; MISURATO). `prova_vecchio.sh` fa girare 4 casi indipendenti alla volta (`FNX_POOL=1` per uno alla volta) e
   `rifai_g12.sh` lancia insieme le prove indipendenti: nessuna prova tolta. Facoltativo: `OBJCACHE=ccache`.
 - `run_case.sh` (prima fuori dal repository): un banco con il chip e con il guscio, stessi file e opzioni.
+
+### Giro 31 (24/12)
+
+Non pulito: 1 ALTO, 1 MEDIO e alcuni BASSI (`docs/rtl-fpga/g1-g2/gstack/63-...` e `64-...`). Corretti:
+
+- **ALTO (gstack ed esterno): un `bind` del banco che usa un nome che il chip importa da un package, o il valore di un
+  enum del modulo, trovava nel guscio un filo implicito a 0** (chip `mon idle 1 ok 1`, guscio `mon idle 0 ok 1`; è lo
+  stesso effetto dell'ALTO esterno del giro 30, con altri nomi). Ora il modulo del guscio e i segnaposto ripetono gli
+  `import` del modulo del chip, quelli nel suo scope e non quelli dentro funzioni o blocchi (`_module_scope`), e hanno
+  un'istanza anche con il nome di ogni tipo, valore di enum, `let`, funzione e task dichiarati nel modulo, e dei nomi
+  dentro i blocchi `generate`. Con i nomi importati il guscio dà le righe del chip (`chip/bind_package_names.sv`); con i
+  nomi propri del modulo non si costruisce e dice quale (`chip/bind_own_names.sv`, 7 forme).
+- **MEDIO (gstack ed esterno): ordine delle istanze** di un `bind` senza collegamenti con array `[0:N]` e cicli che
+  scendono: la copia dell'albero segue l'ordine del chip, e scrive anche i cicli con un passo diverso da 1
+  (`chip/tree_order.sv`, 37 istanze, righe uguali nello stesso ordine).
+- **Cambio di metodo.** I giri 30 e 31 hanno trovato tre volte lo stesso tipo di difetto (nomi interni del chip visti
+  dal banco), quindi invece di un altro giro uguale c'è `fuzz_scope.py`: scrive chip a caso con 26 forme di
+  dichiarazione, 5 combinazioni di `import`, parametri e istanze, prova ogni nome in 6 forme (`bind` nel chip, in
+  un'istanza sola, nel sotto-modulo con e senza una porta, lettura gerarchica, nome letto da dentro il modulo legato)
+  e confronta le righe. Ha trovato altri quattro difetti che nessun revisore aveva visto, tutti corretti: un ciclo
+  `for (genvar i = ...)`, la forma più comune, faceva buttare via tutta la copia dell'albero in silenzio (e con più di
+  un'istanza nel ciclo `genera.py` moriva con un errore interno di Python); `$bits(tipo)`
+  di un tipo del modulo dava 1, anche di un parametro di tipo di un sotto-modulo; un `let` dava 0; un parametro di tipo del chip in cima non fermava niente (qui sotto era scritto che lo faceva).
+- **Parametri:** un parametro di tipo del chip in cima è ripetuto nel guscio com'è scritto, e un banco che lo cambia
+  non costruisce il guscio (`chip/type_parameter.sv`); un parametro con un tipo enum di un package tiene il tipo
+  (`chip/enum_parameter.sv`; BASSO esterno).
+- Quando la copia dell'albero non si può fare (due versioni elaborate dello stesso sotto-modulo con istanze diverse) il
+  resoconto lo dice con il motivo ("NOT COPIED", `chip/sub_versions.v`): resta un limite.
+- BASSI: uscita enum a 2 stati lasciata a X con `--senza` (il guscio non si costruiva mai); un valore `real` nel chip
+  ferma `genera.py` con un messaggio (prima il confronto a caso moriva dentro Verilator; con `--senza-confronto` il
+  guscio si fa); `prova_vecchio.sh` toglie i log vecchi dalla sua cartella prima di partire; il limite dello stack come
+  lo alza il programma che avvia Verilator; `run_case.sh` rifà il motore se il suo sorgente cambia; il messaggio del
+  confronto che non si costruisce comincia dal primo errore; provati gli arresti mai provati (`chip/stops/`).
+
+**Limiti scritti nel giro 31 (BASSI, fermate o testo, mai valori sbagliati).** `$typename` di una porta `int`, `byte` o
+`bit [7:0]` dà nel guscio il vettore `logic` con la stessa larghezza e lo stesso segno, e di un parametro `logic [7:0]`
+dà `bit[7:0]`: tutti gli altri usi danno gli stessi valori (Soluzione: scrivere la parola del tipo com'è nell'albero;
+non fatta perché serve solo a chi stampa il nome del tipo). Un chip con una porta che si chiama come il suo package
+(`input mode::mode_t mode`) ferma `genera.py`: come modulo in cima non lo costruisce Verilator stesso ("VARSCOPE 'mode'
+has the same name as instance"), quindi il confronto a caso non si può fare; con `--senza-confronto` il guscio si fa.
+Un parametro di tipo che usa un `localparam` scritto nella stessa intestazione ferma `genera.py`.
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
 

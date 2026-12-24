@@ -1,7 +1,7 @@
 #!/bin/bash
 # G1-G2: tutte le prove da una cartella nuova. Scrive CARTELLA/risultato.txt ed esce con 1 se una prova non dà
 # l'esito atteso (prova_nomi.py passa; prova_nomi.py --rotto passa solo se la versione rotta è presa su ogni chip
-# con copie; prova_largo.sh, prova_largo_piu.sh, prova_segno.sh, prova_x.sh, prova_vecchio.sh e prova_pico.sh passano).
+# con copie; prova_largo.sh, prova_largo_piu.sh, prova_segno.sh, prova_x.sh, prova_vecchio.sh e prova_pico.sh passano; fuzz_scope.py non trova righe diverse).
 # Tempo: circa 28-47 minuti su 4 core (MISURATO il 22/12: 1932 s dopo il giro 3, 1876 s dopo il giro 5, 2073 s dopo il giro 6, 1988 s dopo il giro 7, 2209 s dopo il giro 8, 2019 s dopo il giro 9, 2461 s dopo il giro 10 con il confronto a ingressi a caso, 2335 s dopo il giro 11, 2100 s dopo il giro 12, 1738 s dopo il giro 13, 1696 s dopo il giro 14, 1708 s dopo il giro 15, 2093 s dopo il giro 16, 2791 s dopo il giro 17 con la macchina più carica, 2120 s dopo il giro 18, 2148 s dopo il giro 19, 2169 s dopo il giro 20, 2299 s dopo il giro 21, 2334 s dopo il giro 22).
 # Dal 24/12 (prima del giro 31) le prove che non dipendono una dall'altra girano insieme, e prova_vecchio.sh fa girare 4
 # casi alla volta: i tempi sopra sono della corsa in fila.
@@ -35,8 +35,9 @@ passo x passa bash "$QUI/prova_x.sh" "$W/x" 3000 &
 passo pico passa bash "$QUI/prova_pico.sh" "$W/pico" &
 wait
 passo vecchio passa bash "$QUI/prova_vecchio.sh" "$W/vecchio" 3000
+passo scope passa python3 -I "$QUI/fuzz_scope.py" --genera "$QUI/genera.py" --work "$W/scope" --seeds 1:24 -j 4
 compgen -G "$W/failed-*" > /dev/null && e=1
-[ "$(grep -c 'come atteso: si' "$R")" -eq 8 ] || e=1
+[ "$(grep -c 'come atteso: si' "$R")" -eq 9 ] || e=1
 {
   echo "--- prova_nomi"; cat "$W/nomi/prova_nomi.txt"
   echo "--- prova_nomi --rotto"; cat "$W/nomi-rotto/prova_nomi-rotto.txt"
@@ -45,6 +46,7 @@ compgen -G "$W/failed-*" > /dev/null && e=1
   echo "--- prova_segno"; cat "$W/segno/prova_segno.txt"
   echo "--- prova_x"; cat "$W/x/prova_x.txt"
   echo "--- prova_vecchio"; cat "$W/vecchio/prova_vecchio.txt"
+  echo "--- fuzz_scope (seeds 1:24)"; cat "$W/scope.log"
   echo "--- prova_pico"; cat "$W/pico/prova_pico.txt"
   echo "esito: $e"
 } >> "$R"

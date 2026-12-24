@@ -173,7 +173,8 @@ def confronta(file_v, top, f, cartella=None, cicli=8000, seme=7):
         so1 = V.compila(list(file_v), top, os.path.join(cartella, 'v1'), ingr, usc, f.clock, x_assign='1',
                         x_initial='unique')
     except V.ErroreVerilator as e:
-        raise ErroreConfronto(f'Verilator del confronto non si costruisce: {str(e)[-400:]}')
+        t = str(e)      # from the first error (the end has only notes)
+        raise ErroreConfronto(f'Verilator del confronto non si costruisce: {t[max(t.find("%Error"), 0):][:400]}')
     rst = ingressi_reset(ingr)
     corse = [('a caso', None, 0)]
     if rst:

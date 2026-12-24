@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Random test of what a bench can reach inside the chip by name (G1, change of method after review rounds 30 and 31).
+
+Rounds 30 and 31 found the same kind of defect three times: a bench `bind` (or a hierarchical read) uses a name of
+the chip's scope that the wrapper does not have, and Verilator makes an implicit net equal to 0 instead of stopping
+(signals, constants, enum literals, package names seen with an `import`), or the copy of the instance tree gives the
+bound instances in another order. This script writes random chips made of every kind of declaration we know, asks
+for each name in every form we know, and compares the chip with the wrapper.
+
+For each seed: one random chip (a subset of the ITEMS below, random imports, random instance arrays and generate
+loops up, down and with a step), genera.py once, then
+1. each reference (a bind connection into the top or into a sub-module, a hierarchical read, a name used from inside
+   the bound module) is tried alone with `verilator --lint-only` on the chip and on the wrapper;
+2. the references both sides accept go in one bench, built and run with the chip and with the wrapper: the lines
+   must be the same, in the same order. The bench also has binds with no connection that print %m.
+
+Classes for a reference: chip_no (the chip does not accept it: no reference), stop (the wrapper does not build and
+says a FNX_GUSCIO name or "Found definition of 'N' as a CELL"), stop_unnamed (it does not build, with another
+message: a written limit), both (it goes in the bench of step 2). For a chip: genera_stop, same, WRONG (the lines
+differ), WRONG_BUILD (step 2 does not build with the wrapper). WRONG and WRONG_BUILD are defects.
+
+Usage: fuzz_scope.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [-j 3] [--items a,b,...]
+Writes WORK/summary.txt and prints the counts. Exit 1 if there is a WRONG or WRONG_BUILD, or if nothing was compared.
+"""
+import argparse
+import concurrent.futures
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fuzz_env import ENGINE, HERE, PYTHON, TOOLS, VL  # noqa: E402
+
+BIN = os.path.join(TOOLS, 'inst', 'bin', 'verilator_bin')
+ENV = {**os.environ, 'VERILATOR_ROOT': os.path.realpath(os.path.join(TOOLS, 'inst', 'share', 'verilator'))}
+
+# kind: (declaration lines, [expressions that use it]); § is a number that makes the names unique, # a small value
+ITEMS = {
+    'wire': (['wire [7:0] w§ = d + 8\'d#;'], ['w§', 'w§ + 8\'d1', 'w§[3:0]']),
+    'reg': (['reg [7:0] r§ = 8\'d#;', 'always @(posedge clk) r§ <= r§ + 8\'d1;'], ['r§', '{r§[0], r§[7:1]}']),
+    'mem': (['reg [7:0] m§ [0:3];', 'always @(posedge clk) m§[d[1:0]] <= d;'], ['m§[1]']),
+    'integer': (['integer n§ = #;', 'always @(posedge clk) n§ <= n§ + 1;'], ['n§[7:0]', 'n§']),
+    'localparam': (['localparam LP§ = #;'], ['LP§', 'd == LP§']),
+    'localparam_t': (['localparam logic [7:0] LT§ = 8\'d#;'], ['LT§']),
+    'specparam': (['specparam SP§ = #;'], ['SP§']),
+    'genvar': (['genvar gv§;'], ['gv§']),
+    'enum': (['typedef enum logic [2:0] {EA§ = 3\'d#, EB§ = 3\'d7} e§_t;', 'e§_t es§;',
+              'always @(posedge clk) es§ <= d[0] ? EA§ : EB§;'], ['EA§', 'es§ == EB§', '$bits(e§_t)', 'e§_t\'(3\'d7)']),
+    'enum_unused': (['typedef enum logic [2:0] {UA§ = 3\'d#, UB§ = 3\'d7} u§_t;'], ['UA§', 'UB§']),
+    'enum_anon': (['enum logic [2:0] {NA§ = 3\'d#, NB§ = 3\'d7} ns§;', 'always @(posedge clk) ns§ <= NB§;'],
+                  ['NA§', 'ns§ == NB§']),
+    'enum_range': (['typedef enum logic [2:0] {R§[2:4]} x§_t;'], ['R§3', 'R§2']),
+    'enum_struct': (['typedef struct packed {enum logic [2:0] {SA§ = 3\'d#, SB§ = 3\'d7} f; logic [1:0] g;} s§_t;'],
+                    ['SA§', '$bits(s§_t)']),
+    'localparam_type': (['localparam type d§_t = logic [#:0];'], ['$bits(d§_t)', 'd§_t\'(d)']),
+    'typedef': (['typedef logic [4:0] t§_t;'], ['$bits(t§_t)', 't§_t\'(d)']),
+    'function': (['function automatic logic [7:0] f§(input logic [7:0] a); return a + 8\'d#; endfunction'],
+                 ['f§(d)', 'f§(8\'d1)', 'f§']),
+    'let': (['let l§ = d + 8\'d#;'], ['l§', 'l§()']),
+    'gen_if': (['if (1) begin : g§', '  wire [7:0] gw = d + 8\'d#;', '  localparam GP = #;',
+                '  typedef enum logic [1:0] {GA§, GB§} gt_t;', 'end'], ['g§.gw', 'g§.GP', 'GB§', 'gw']),
+    'gen_import': (['if (1) begin : gi§', '  import fs_pkg2::*;', '  wire [7:0] gz = P2A;', 'end'],
+                   ['P2A', 'gi§.gz', 'P2EB']),
+    'fun_import': (['function automatic logic [7:0] fi§(); import fs_pkg2::P2A; return P2A; endfunction'], ['P2A']),
+    'inst': (['wire [7:0] iy§;', 'fs_leaf u§(.clk(clk), .a(d), .y(iy§));'], ['iy§', 'u§.y', 'u§.LK', 'u§.LEB']),
+    'mid': (['wire [7:0] dy§;', 'fs_mid v§(.clk(clk), .a(d), .y(dy§));'], ['dy§', 'v§.b.t', 'v§.y']),
+    'array_up': (['fs_leaf au§ [0:2] (.clk(clk), .a(d), .y());'], ['au§[1].y']),
+    'array_down': (['fs_leaf ad§ [3:1] (.clk(clk), .a(d), .y());'], ['ad§[1].y']),
+    'loop_up': (['for (genvar i = 0; i < 3; i = i + 1) begin : lu§', '  fs_leaf u(.clk(clk), .a(d), .y());', 'end'],
+                ['lu§[1].u.y']),
+    'loop_down': (['for (genvar i = 3; i >= 1; i = i - 1) begin : ld§', '  fs_leaf u [1:0] (.clk(clk), .a(d), .y());',
+                   'end'], ['ld§[3].u[0].y']),
+    'loop_step': (['for (genvar i = 6; i >= 0; i = i - 2) begin : ls§', '  if (1) begin : k',
+                   '    fs_leaf u(.clk(clk), .a(d), .y());', '  end', 'end'], ['ls§[2].k.u.y']),
+}
+PACKAGES = '''package fs_pkg;
+  localparam logic [7:0] PA = 8'd5;
+  parameter PB = 9;
+  typedef enum logic [1:0] {PE0, PE1, PE2} pe_t;
+  typedef logic [5:0] pt_t;
+  function automatic logic [7:0] pf(input logic [7:0] a); return a + PA; endfunction
+endpackage
+package fs_pkg2;
+  localparam logic [7:0] P2A = 8'd6;
+  typedef enum logic [1:0] {P2EA, P2EB} p2_t;
+  localparam logic [7:0] PA = 8'd44;
+endpackage
+'''
+PKG_REFS = ['PA', 'PB', 'PE1', 'd[1:0] == PE2', '$bits(pt_t)', '$bits(pe_t)', 'pf(d)', 'P2A', 'P2EB', 'fs_pkg::PA',
+            'fs_pkg2::PA']
+IMPORTS = ['', '', 'import fs_pkg::*;', 'import fs_pkg::PA, fs_pkg::PE1;', 'import fs_pkg::*; import fs_pkg2::*;',
+           'import fs_pkg::PA; import fs_pkg2::*;', 'import fs_pkg::*, fs_pkg2::P2A;']
+LEAF_REFS = ['LK', 'LEB', 'st == LEA', '$bits(le_t)', 'st', 'a', 'y', 'PA', 'PE1', 'P2A', 'll',
+             'LP', '$bits(LT)', '$bits(LU)', '$bits(LD)']
+
+
+def chip(r, items):
+    """-> (chip text, references in the top scope, references in the leaf scope)."""
+    def imports():
+        x = r.choice(IMPORTS)
+        return (x, '') if r.random() < 0.5 else ('', x)
+    kinds = [k for k in items if r.random() < 0.4] or [r.choice(items)]
+    r.shuffle(kinds)
+    head, body = imports()
+    lines, refs = [], list(PKG_REFS)
+    par = r.choice(['', '#(parameter TP = 3, parameter type TT = logic [TP:0], parameter pe_t TE = fs_pkg::PE1) '
+                    .replace('pe_t', 'fs_pkg::pe_t'), '#(parameter signed [7:0] TP = -8\'sd3) '])
+    if par:
+        refs += ['TP', 'TP + 1'] + (['$bits(TT)', "TT'(d)", 'TE'] if 'TT' in par else [])
+    for j, k in enumerate(kinds):
+        decl, uses = ITEMS[k]
+        v = str(r.randint(1, 5))
+        lines += ['  ' + x.replace('§', str(j)).replace('#', v) for x in decl]
+        refs += [x.replace('§', str(j)) for x in uses]
+    lh, lb = imports()
+    let = r.random() < 0.3
+    leaf_par = r.random() < 0.4
+    leaf = [f"module fs_leaf {lh} {'#(parameter LP = 2, parameter type LT = logic [6:0], LU = logic [1:0]) ' if leaf_par else ''}(input logic clk, input logic [7:0] a, output logic [7:0] y);", f'  {lb}',
+            *(['  localparam type LD = logic [9:0];'] if leaf_par else []), "  localparam LK = 3;", "  typedef enum logic [1:0] {LEA, LEB} le_t;", '  le_t st;',
+            *(['  let ll = a + 8\'d2;'] if let else []),
+            '  always @(posedge clk) begin st <= a[0] ? LEB : LEA; y <= a + LK; end', 'endmodule']
+    mid = ['module fs_mid(input logic clk, input logic [7:0] a, output logic [7:0] y);',
+           '  if (1) begin : b', '    logic [7:0] t;', '    fs_leaf w(.clk(clk), .a(a), .y(t));', '  end',
+           '  fs_leaf z [0:1] (.clk(clk), .a(a), .y());', '  assign y = b.t;', 'endmodule']
+    top = [f"module fs {head} {par}(input logic clk, input logic [7:0] d, output logic [7:0] q);", f'  {body}', *lines,
+           "  initial q = 8'd0;", '  always @(posedge clk) q <= q + d;', 'endmodule']
+    mods = [leaf, mid]
+    parts = [*mods, top] if r.random() < 0.6 else [top, *mods]
+    return PACKAGES + '\n'.join('\n'.join(x) for x in parts) + '\n', refs, list(LEAF_REFS)
+
+
+def references(r, refs, leaf, has):
+    """-> [(form, expression)], each written in the bench by line()."""
+    out = [('bind', x) for x in refs] + [('read', x) for x in refs if re.match(r'[A-Za-z_][\w.\[\]]*\Z', x)]
+    out += [('up', x) for x in refs if re.match(r'[A-Za-z_][\w]*\Z', x)]
+    out += [('bindi', x) for x in r.sample(refs, min(4, len(refs)))]
+    if 'fs_leaf' in has:
+        out += [('leaf', x) for x in leaf] + [('leafc', x) for x in leaf]
+    return out
+
+
+def line(j, form, x):
+    if form == 'bind':
+        return [], f'bind fs fs_monc #({j}) u_c{j}(.clk(clk), .x({x}));'
+    if form == 'bindi':      # one instance only
+        return [], f'bind fs : tb.dut fs_monc #({j}) u_c{j}(.clk(clk), .x({x}));'
+    if form == 'leaf':
+        return [], f'bind fs_leaf fs_monc #({j}) u_c{j}(.clk(clk), .x({x}));'
+    if form == 'leafc':      # no port of the chip module in the connections
+        return [], f'bind fs_leaf fs_monx #({j}) u_c{j}(.x({x}));'
+    if form == 'read':
+        return [], f'initial #17 $display("{j} read %0d", dut.{x});'
+    return [f'module fs_up{j}; initial #17 $display("{j} up %m %0d", {x}); endmodule'], f'bind fs fs_up{j} u_u{j}();'
+
+
+def bench(refs):
+    mods, body = [], []
+    for j, (form, x) in refs:
+        m, b = line(j, form, x)
+        mods += m
+        body.append('  ' + b)
+    return '\n'.join(['module fs_monc #(parameter ID = 0) (input logic clk, input logic [31:0] x);',
+                      '  always @(negedge clk) $display("%0d %m %0d", ID, x);', 'endmodule',
+                      'module fs_monx #(parameter ID = 0) (input logic [31:0] x);',
+                      '  initial #17 $display("%0d %m %0d", ID, x);', 'endmodule',
+                      'module fs_mon; initial $display("mon %m"); endmodule', *mods,
+                      'module tb;', "  logic clk = 0; logic [7:0] d = 8'd3; logic [7:0] q;",
+                      '  fs dut(.clk(clk), .d(d), .q(q));', '  always #5 clk = ~clk;', *body,
+                      '  bind fs_leaf fs_mon u_mon();', '  bind fs_mid fs_mon u_mon();', '  bind fs fs_mon u_mon();',
+                      '  initial begin #12 d = 8\'d8; #20 $display("q %0d", q); $finish; end', 'endmodule']) + '\n'
+
+
+def lint(d, srcs):
+    x = subprocess.run([BIN, '--lint-only', '--timing', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', 'tb',
+                        *srcs], capture_output=True, text=True, cwd=d, env=ENV)
+    return x.returncode, '\n'.join(y for y in x.stderr.splitlines() if y.startswith('%Error'))
+
+
+def build_run(d, name, srcs, extra=()):
+    o = os.path.join(d, f'obj-{name}')
+    b = subprocess.run([*VL, '-Mdir', o, *srcs, *extra], capture_output=True, text=True, cwd=d)
+    open(os.path.join(d, f'build-{name}.log'), 'w').write(b.stdout + b.stderr)
+    if b.returncode:
+        return None, b.stdout + b.stderr
+    try:
+        x = subprocess.run([os.path.join(o, 'Vtb')], capture_output=True, text=True, cwd=d, timeout=60)
+    except subprocess.TimeoutExpired:
+        return None, 'timeout'
+    shutil.rmtree(o, ignore_errors=True)
+    open(os.path.join(d, f'run-{name}.log'), 'w').write(x.stdout + x.stderr)
+    return x.returncode, [y for y in x.stdout.splitlines() if y and not y.startswith(('-', 'guscio '))]
+
+
+def one_seed(seed, genera, work, lib, items):
+    r = random.Random(seed)
+    d = os.path.join(work, f's{seed}')
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    text, refs, leaf = chip(r, items)
+    open(os.path.join(d, 'fs.sv'), 'w').write(text)
+    g = subprocess.run([PYTHON, '-I', genera, '--top', 'fs', '--verilog', 'fs.sv', '-o', 'gen', '--senza-confronto'],
+                       capture_output=True, text=True, cwd=d)
+    open(os.path.join(d, 'genera.log'), 'w').write(g.stdout + g.stderr)
+    if g.returncode:
+        why = [y for y in (g.stdout + g.stderr).splitlines() if y.startswith('genera.py:')]
+        return [(seed, 'chip', 'genera_stop', (why or ['?'])[0][:200])]
+    sv = [os.path.join('gen', 'guscio_fs.sv')]
+    res, both = [], []
+    for j, (form, x) in enumerate(references(r, refs, leaf, text)):
+        tb = f'ref{j}.sv'
+        open(os.path.join(d, tb), 'w').write(bench([(j, (form, x))]))
+        c, _e = lint(d, ['fs.sv', tb])
+        w, e = lint(d, [*sv, tb]) if c == 0 else (0, '')
+        if c:
+            cls = 'chip_no'
+        elif w:
+            cls = 'stop' if re.search(r"FNX_GUSCIO\w*|Found definition of '[^']*' as a CELL", e) else 'stop_unnamed'
+        else:
+            cls = 'both'
+            both.append((j, (form, x)))
+        os.remove(os.path.join(d, tb))
+        res.append((seed, f'{form} {x}', cls, e.splitlines()[0][:160] if cls == 'stop_unnamed' and e else ''))
+    open(os.path.join(d, 'tb.sv'), 'w').write(bench(both))
+    c, cout = build_run(d, 'chip', ['fs.sv', 'tb.sv'])
+    w, wout = build_run(d, 'wrap', [*sv, 'gen/guscio_fs.cpp', os.path.join(HERE, 'guscio_comune.cpp'),
+                                    os.path.join(HERE, 'nomi.cpp'), 'tb.sv'],
+                        ['-CFLAGS', f'-I{HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}', '-LDFLAGS',
+                         '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
+    if c != 0:
+        res.append((seed, 'chip', 'chip_bench_fails', str(cout)[-200:]))
+    elif w != 0:
+        res.append((seed, 'chip', 'WRONG_BUILD', str(wout)[-300:].replace('\n', ' ')))
+    elif cout == wout:
+        res.append((seed, 'chip', 'same', f'{len(cout)} lines, {len(both)} references'))
+    else:
+        i = next((i for i, (a, b) in enumerate(zip(cout, wout)) if a != b), min(len(cout), len(wout)))
+        res.append((seed, 'chip', 'WRONG', f'line {i}: chip {cout[i:i + 1]} wrapper {wout[i:i + 1]}'))
+    return res
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('--genera', required=True)
+    a.add_argument('--work', required=True)
+    a.add_argument('--seeds', required=True)
+    a.add_argument('--items', default=','.join(ITEMS))
+    a.add_argument('-j', type=int, default=3)
+    x = a.parse_args()
+    work = os.path.abspath(x.work)
+    lib = os.path.join(work, 'lib')
+    os.makedirs(lib, exist_ok=True)
+    sha = subprocess.run(['sha256sum', ENGINE], capture_output=True, text=True).stdout.split()[0]
+    subprocess.run(['g++', '-std=c++17', '-O2', '-shared', '-fPIC', f'-DSORGENTE_SHA="{sha}"', ENGINE, '-o',
+                    os.path.join(lib, 'libmotore.so')], check=True)
+    first, last = (int(y) for y in x.seeds.split(':'))
+    counts = {}
+    with open(os.path.join(work, 'summary.txt'), 'w') as s, concurrent.futures.ThreadPoolExecutor(x.j) as ex:
+        for res in ex.map(lambda k: one_seed(k, os.path.abspath(x.genera), work, lib, x.items.split(',')),
+                          range(first, last + 1)):
+            for seed, what, cls, note in res:
+                k = ('chip ' if what == 'chip' else 'reference ') + cls
+                counts[k] = counts.get(k, 0) + 1
+                s.write(f's{seed} | {what} | {cls} | {note}\n')
+            s.flush()
+    print('\n'.join(f'{k}: {v}' for k, v in sorted(counts.items())))
+    return 1 if counts.get('chip WRONG') or counts.get('chip WRONG_BUILD') or not counts.get('chip same') else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
