@@ -6,7 +6,8 @@
 Questo documento mette in fila i lavori di `PIANO-v4.md` e dice chi li fa. Non cambia il piano: dove propone qualcosa di diverso c'è scritto **proposta**.
 
 ## 1. In breve
-- **Per andare live servono due prove, tutte e due:** il motore fa almeno 5,5 volte Verilator su 8 FPGA vere (tappa 6), e un banco UVM vero ci gira sopra, con lo stesso esito e più veloce che in Verilator (tappa 7). La seconda c'è perché Mirco dice che senza UVM si può buttare tutto (24/12).
+- **Prima condizione per andare live, la più importante (confermata da Mirco il 24/12):** zero differenze non segnalate rispetto a Verilator, su chip veri e test UVM veri. Finché il prodotto può dare un risultato sbagliato senza dirlo non si vende, neanche a 5,5×.
+- **Poi servono due prove, tutte e due:** il motore fa almeno 5,5 volte Verilator su 8 FPGA vere (tappa 6), e un banco UVM vero ci gira sopra, con lo stesso esito e più veloce che in Verilator (tappa 7). La seconda c'è perché Mirco dice che senza UVM si può buttare tutto (24/12).
 - **Il 5,5× si prova in un punto solo: la tappa 6.** Prima ci sono solo stime e controlli che evitano di spendere per niente.
 - **Sulla carta oggi il motore ci arriva:** da 7,8 a 10,5 volte a 250 MHz (STIMATO). Vale se il circuito regge il clock, se 324 core stanno in ogni FPGA, se lo scambio fra le 8 FPGA dura quanto stimato (2,7-6,4 µs), se passa la revisione il programma nuovo che manda i dati prima, e se il chip gira da solo, senza un banco che interviene a ogni ciclo.
 - **Con un banco UVM il cliente vede meno velocità del motore da solo** (§3): con un motore da 5,5× e i pacchetti UVM, circa 4 volte se il banco pesa il 20% del tempo, circa 2,8 se pesa il 50% (STIMATO). **Deciso da Mirco il 24/12:** il 5,5× vale per il motore da solo, più UVM ad almeno 2,45×.
