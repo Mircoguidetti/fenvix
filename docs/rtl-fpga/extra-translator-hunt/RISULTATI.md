@@ -60,6 +60,18 @@ Non sono nella tabella, perché qui noi e Verilator 5.054 diamo lo stesso numero
 
 Il primo è confermato anche da Icarus 12 (`$bits` 1). L'ultimo l'ha trovato Icarus, e succede perché Verilator non ha il valore `z` quando il circuito gira: l'ultimo Verilator fa uguale.
 
+**Il confronto con Icarus, per intero.** Dei 1.016 circuiti Icarus ne esegue 824 insieme a Verilator (`results-icarus.tsv`, programma `other_simulator.py`). Contano quelli che per il giudice sono uguali: 683. Di questi 630 sono uguali anche in Icarus e 53 no. Li ho guardati a mano uno per uno:
+
+| Perché Icarus è diverso | Quanti | Circuiti |
+|---|---|---|
+| Sbaglio comune a noi e alla 5.054: è la tabella qui sopra | 12 | 8 `cv_div_*`, `ko_div_by_one`, `g_untyped_width`, `nn_param_untyped`, `c_casez_var` |
+| La radice degli errori 5-8, che nel banco di Icarus si vede in altri circuiti: sbaglia Verilator, il nostro valore è giusto | 19 | 12 `int_types/e_*`, 5 `signs_widths/int_*`, `io_mul_add`, `io_average` |
+| Lo standard non fissa l'ordine: tempo zero, clock fatti con la logica, due scritture sullo stesso bit | 7 | `i_clk_like_reg`, `r_gated`, `ra_clock_inverted`, `ra_blocking_then_edge`, `so_edge_initial_write`, `nba_overlap`, `dw_concat` |
+| Icarus parte da `x`, o l'indice è fuori dal vettore | 6 | `a2d`, `a_oob_wideidx`, `ko_part_over`, `c_nested_case_reg`, `se_case_sel`, `to_table_state` |
+| Sbaglia Icarus, o resta a un valore vecchio | 9 | `g_width_expr`, `rf_union`, `rf_signed_packed`, `rf_bits_fn`, `se_foreach_rev`, `sn_feedback_alias`, `sn_feedback_latch`, `wi_comb_twice`, `wi_comb_read_before` |
+
+NON verificati con Icarus: 192 circuiti che lui o il banco non accettano, 132 dei quali uguali per il giudice.
+
 ### Errore 1: due righe eseguite al contrario
 
 - 252 differenze. Il blocco fa `seen <= next` e poi `count = count + step`, con `next` uguale a `count + 1`. Quando `next` viene letto, `count` non è ancora cambiato: il valore giusto è uno solo, quello vecchio.
@@ -425,10 +437,10 @@ Sono escluse apposta le coppie con la forma degli errori 1 e 4.
 |---|---|---|---|---|---|---|---|---|
 | comb, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
 | latch, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
-| same_edge, giudice normale | 1706 | 1450 | 0 | 136 | 120 | 0 | 0 | 0 |
 | other_edge, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
 | derived, giudice normale | 1704 | 1560 | 0 | 0 | 144 | 0 | 0 | 0 |
-| **totale** | 8522 | 8122 | 0 | 136 | 264 | 0 | 0 | 0 |
+| same_edge, giudice normale | 1704 | 1450 | 0 | 134 | 120 | 0 | 0 | 0 |
+| **totale** | 8520 | 8122 | 0 | 134 | 264 | 0 | 0 | 0 |
 
 Gruppi non provati: `gated`, `any_change`, `clock2`, `clock2_together`, `one_process`, `edges`.
 
@@ -438,10 +450,10 @@ Gruppi non provati: `gated`, `any_change`, `clock2`, `clock2_together`, `one_pro
 |---|---|---|---|---|---|---|---|---|
 | other_edge, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
 | clock2, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
-| clock2_together, giudice normale, solo in parte | 458 | 440 | 0 | 18 | 0 | 0 | 0 | 0 |
 | reset_too, giudice normale, solo in parte | 459 | 440 | 0 | 19 | 0 | 0 | 0 | 0 |
 | same_edge, giudice normale, solo in parte | 455 | 440 | 0 | 15 | 0 | 0 | 0 | 0 |
-| **totale** | 2282 | 2230 | 0 | 52 | 0 | 0 | 0 | 0 |
+| clock2_together, giudice normale, solo in parte | 455 | 440 | 0 | 15 | 0 | 0 | 0 | 0 |
+| **totale** | 2279 | 2230 | 0 | 49 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, un vettore scritto a pezzi da tre processi (`drivers.py`) (`drivers.tsv`)
 

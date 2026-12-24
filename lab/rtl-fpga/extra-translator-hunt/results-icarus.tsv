@@ -1,0 +1,1017 @@
+circuit	outcome	what was seen	in results.tsv
+arrays/a2d	DIFF	57% of the bits known; o at line 12: Icarus 10000000, Verilator 00000000; p at line 22: Icarus 11101011, Verilator 00000000	equal
+arrays/a3d_mixed	same	78% of the bits known; 	equal
+arrays/a_eq	norun	Icarus: /tmp/hunt-iv2/arrays/a_eq.sv:4: error: Array m needs an array index here.	equal
+arrays/a_foreach	norun	Icarus: /tmp/hunt-iv2/arrays/a_foreach.sv:4: error: A reference to a wire or reg (`i') is not allowed in a constant expression.	equal
+arrays/a_index_of_index	same	33% of the bits known; 	equal
+arrays/a_neg_range	same	62% of the bits known; 	equal
+arrays/a_offset	same	30% of the bits known; 	equal
+arrays/a_oob_npo2	same	71% of the bits known; 	equal
+arrays/a_oob_wideidx	DIFF	58% of the bits known; o at line 27: Icarus 11111111, Verilator 10001010; p at line 30: Icarus 00000000, Verilator 10000000	equal
+arrays/a_packed_asc	norun	Icarus: mp/hunt-iv2/arrays/a_packed_asc.sv:3: error: A reference to a wire or reg (`j') is not allowed in a constant expression.	equal
+arrays/a_packed_multi	norun	Icarus: /hunt-iv2/arrays/a_packed_multi.sv:3: error: A reference to a wire or reg (`j') is not allowed in a constant expression.	equal
+arrays/a_port	norun	a port that is not a vector	equal
+arrays/a_port_2d	norun	a port that is not a vector	equal
+arrays/a_port_desc	norun	a port that is not a vector	equal
+arrays/a_reduce	norun	Icarus: /tmp/hunt-iv2/arrays/a_reduce.sv:3: syntax error	equal
+arrays/a_size1	same	71% of the bits known; 	equal
+arrays/a_slice	norun	Icarus: /tmp/hunt-iv2/arrays/a_slice.sv:3: error: cannot perform a part select on array m.	equal
+arrays/a_sorted	norun	a port that is not a vector	equal
+arrays/a_table	norun	Icarus: /tmp/hunt-iv2/arrays/a_table.sv:2: error: localparam must have a value.	equal
+arrays/a_table_func	norun	Icarus: /tmp/hunt-iv2/arrays/a_table_func.sv:2: error: the number of indices (1) is greater than the number of dimensions (0).	equal
+arrays/a_table_nested_default	norun	Icarus: /tmp/hunt-iv2/arrays/a_table_nested_default.sv:2: error: localparam must have a value.	equal
+arrays/a_table_struct	norun	Icarus: /tmp/hunt-iv2/arrays/a_table_struct.sv:2: error: localparam must have a value.	equal
+arrays/a_table_var_init	norun	Icarus: /tmp/hunt-iv2/arrays/a_table_var_init.sv:2: syntax error	equal
+arrays/a_table_var_noinit	same	100% of the bits known; 	equal
+arrays/a_table_x	norun	Icarus: /tmp/hunt-iv2/arrays/a_table_x.sv:2: error: localparam must have a value.	equal
+arrays/a_whole_copy	norun	Icarus: /tmp/hunt-iv2/arrays/a_whole_copy.sv:3: sorry: Assignment to an entire array or to an array slice is not yet supported.	equal
+arrays/a_wide_elem	same	98% of the bits known; 	equal
+async_resets/r_blocking	same	100% of the bits known; 	equal
+async_resets/r_both_edges_rst	same	50% of the bits known; 	equal
+async_resets/r_clk_in_body	same	99% of the bits known; 	equal
+async_resets/r_data_as_reset	same	76% of the bits known; 	equal
+async_resets/r_gated	DIFF	100% of the bits known; q at line 0: Icarus 0011, Verilator 0000	equal
+async_resets/r_gen	same	93% of the bits known; 	equal
+async_resets/r_iff	norun	Icarus: /tmp/hunt-iv2/async_resets/r_iff.sv:1: syntax error	equal
+async_resets/r_low	same	97% of the bits known; 	equal
+async_resets/r_mem	same	99% of the bits known; 	equal
+async_resets/r_nonconst	same	99% of the bits known; 	equal
+async_resets/r_partial	same	98% of the bits known; 	equal
+async_resets/r_selfclear	same	0% of the bits known; 	equal
+async_resets/r_sync_async_mix	same	98% of the bits known; 	equal
+async_resets/r_two	same	99% of the bits known; 	equal
+async_resets/r_two_mixed	same	79% of the bits known; 	equal
+async_resets/r_vec_edge	same	90% of the bits known; 	equal
+async_resets/r_wrong_order	same	100% of the bits known; 	equal
+case_xz/c_case_big	same	100% of the bits known; 	equal
+case_xz/c_case_expr_items	same	100% of the bits known; 	equal
+case_xz/c_case_widths	same	100% of the bits known; 	equal
+case_xz/c_case_z_plain	same	100% of the bits known; 	equal
+case_xz/c_casez	same	100% of the bits known; 	equal
+case_xz/c_casez_var	DIFF	100% of the bits known; o at line 21: Icarus 01, Verilator 11	equal
+case_xz/c_full_parallel	same	99% of the bits known; 	equal
+case_xz/c_inside	norun	Icarus: /tmp/hunt-iv2/case_xz/c_inside.sv:2: syntax error	equal
+case_xz/c_inside_signed	norun	Icarus: /tmp/hunt-iv2/case_xz/c_inside_signed.sv:1: sorry: "inside" expressions not supported yet.	equal
+case_xz/c_nested_case_reg	DIFF	74% of the bits known; s at line 4: Icarus 11x0, Verilator 0001	equal
+case_xz/c_tri_mux	same	75% of the bits known; 	equal
+case_xz/c_tri_pull	same	100% of the bits known; 	equal
+case_xz/c_unique	norun	Icarus: /tmp/hunt-iv2/case_xz/c_unique.sv:1: syntax error	equal
+case_xz/c_unique_incomplete	norun	Icarus printed 240 lines, Verilator 0 (code 1)	equal
+case_xz/c_unique_nodef	norun	Icarus printed 240 lines, Verilator 0 (code 1)	equal
+case_xz/c_wor	same	100% of the bits known; 	equal
+case_xz/c_x_assign	same	35% of the bits known; 	equal
+case_xz/c_x_eqcase	norun	Verilator: %Error-UNSUPPORTED: /tmp/other_y4_tzhux/tb.sv:5:30: Unsupported: tristate in top-level IO: 'd'	equal
+clocks/k_as_data	same	19% of the bits known; 	equal
+clocks/k_both_edges	same	0% of the bits known; 	equal
+clocks/k_clk_out	same	99% of the bits known; 	equal
+clocks/k_ddr	same	97% of the bits known; 	equal
+clocks/k_div	same	0% of the bits known; 	equal
+clocks/k_div_bit	same	0% of the bits known; 	equal
+clocks/k_edge_kw	same	0% of the bits known; 	equal
+clocks/k_expr_event	same	99% of the bits known; 	equal
+clocks/k_gate_and	same	0% of the bits known; 	equal
+clocks/k_gate_mem	same	0% of the bits known; 	equal
+clocks/k_gate_or	same	0% of the bits known; 	equal
+clocks/k_inv	same	98% of the bits known; 	equal
+clocks/k_mem_dual	same	90% of the bits known; 	equal
+clocks/k_mem_neg	same	83% of the bits known; 	equal
+clocks/k_mux	same	0% of the bits known; 	equal
+clocks/k_nba_chain_delta	same	14% of the bits known; 	equal
+clocks/k_neg_only	same	0% of the bits known; 	equal
+clocks/k_pulse	same	0% of the bits known; 	equal
+clocks/k_ripple	same	0% of the bits known; 	equal
+clocks/k_three	same	0% of the bits known; 	equal
+clocks/k_toggle_cdc	same	0% of the bits known; 	equal
+clocks/k_two	same	0% of the bits known; 	equal
+clocks/k_two_same	same	0% of the bits known; 	equal
+clocks/k_unused_input_clk	same	99% of the bits known; 	equal
+clocks/k_vector_clk	same	0% of the bits known; 	equal
+corner_values/cv_case_over_const	same	100% of the bits known; 	equal
+corner_values/cv_concat_signed_shift	same	99% of the bits known; 	equal
+corner_values/cv_concat_signed_shift2	same	98% of the bits known; 	equal
+corner_values/cv_countbits_100	same	100% of the bits known; 	stopped
+corner_values/cv_countbits_128	DIFF	100% of the bits known; z at line 0: Icarus 10000000, Verilator 01100000	stopped
+corner_values/cv_countbits_40	same	100% of the bits known; 	stopped
+corner_values/cv_countbits_64	same	100% of the bits known; 	stopped
+corner_values/cv_countbits_96	DIFF	100% of the bits known; z at line 0: Icarus 01011110, Verilator 00111110; both at line 0: Icarus 01100000, Verilator 01000000	stopped
+corner_values/cv_countones_96	same	100% of the bits known; 	equal
+corner_values/cv_div_cond_const	DIFF	100% of the bits known; q at line 0: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000; r at line 6: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000	equal
+corner_values/cv_div_cond_same	DIFF	100% of the bits known; q at line 0: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000; w at line 0: Icarus 0000000000000000000000000000000000000000, Verilator 0000000000000000000000000000000000000000	equal
+corner_values/cv_div_field	same	100% of the bits known; 	two answers
+corner_values/cv_div_if	DIFF	99% of the bits known; q at line 0: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000	unwarned
+corner_values/cv_div_loop	same	98% of the bits known; 	unwarned
+corner_values/cv_div_min32	DIFF	80% of the bits known; q at line 30: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000	equal
+corner_values/cv_div_min32_pick	DIFF	100% of the bits known; q at line 0: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000; z at line 0: Icarus 1, Verilator 0	equal
+corner_values/cv_div_min33	same	100% of the bits known; 	equal
+corner_values/cv_div_min64	DIFF	85% of the bits known; q at line 96: Icarus 0000000000000000000000000000000000000000, Verilator 0000000000000000000000000000000000000000	equal
+corner_values/cv_div_min8	same	75% of the bits known; 	equal
+corner_values/cv_div_min80	same	100% of the bits known; 	equal
+corner_values/cv_div_min_reg	DIFF	98% of the bits known; q at line 16: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000; w at line 16: Icarus 0000000000000000000000000000000000000000, Verilator 0000000000000000000000000000000000000000	equal
+corner_values/cv_div_neg_arg	DIFF	100% of the bits known; q at line 0: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000	equal
+corner_values/cv_div_table	DIFF	100% of the bits known; q at line 9: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000	equal
+corner_values/cv_div_wide_ctx	same	100% of the bits known; 	equal
+corner_values/cv_div_zero	same	100% of the bits known; 	equal
+corner_values/cv_mul_min	same	100% of the bits known; 	equal
+corner_values/cv_neg_min	same	100% of the bits known; 	equal
+corner_values/cv_self_ashr	same	100% of the bits known; 	equal
+corner_values/cv_self_ashr_const	same	100% of the bits known; 	stopped
+corner_values/cv_shift_33bit_amount	same	100% of the bits known; 	equal
+corner_values/cv_shift_33bit_concat	norun	Verilator: %Error: Verilator internal fault, sorry. Suggest trying --debug --gdbbt	no reference
+corner_values/cv_shift_33bit_late	norun	Verilator: %Error: Verilator internal fault, sorry. Suggest trying --debug --gdbbt	no reference
+corner_values/cv_shift_33bit_sel	norun	Verilator: %Error: Verilator internal fault, sorry. Suggest trying --debug --gdbbt	no reference
+corner_values/cv_shift_33bit_var	same	100% of the bits known; 	equal
+corner_values/cv_shift_33bit_var_wide	same	100% of the bits known; 	equal
+corner_values/cv_shift_33bit_wide	norun	Verilator: %Error: Verilator internal fault, sorry. Suggest trying --debug --gdbbt	no reference
+corner_values/cv_shift_65bit_var	same	100% of the bits known; 	equal
+corner_values/cv_top_word_ones	same	98% of the bits known; 	equal
+corner_values/cv_top_word_ones_comb	same	100% of the bits known; 	equal
+corner_values/cv_xor_mask	same	100% of the bits known; 	equal
+delayed_writes/dw_bits_loop	same	97% of the bits known; 	equal
+delayed_writes/dw_concat	DIFF	96% of the bits known; q at line 31: Icarus 11010011, Verilator 11001001	equal
+delayed_writes/dw_enable_chain	norun	a port that is not a vector	equal
+delayed_writes/dw_function_loop	same	97% of the bits known; 	equal
+delayed_writes/dw_index_blocking	same	97% of the bits known; 	equal
+delayed_writes/dw_index_changes	same	0% of the bits known; 	equal
+delayed_writes/dw_mem_and_latch	same	0% of the bits known; 	equal
+delayed_writes/dw_queue_2d	same	98% of the bits known; 	equal
+delayed_writes/dw_queue_nested	same	0% of the bits known; 	equal
+delayed_writes/dw_queue_order	same	79% of the bits known; 	equal
+delayed_writes/dw_queue_partial	same	62% of the bits known; 	equal
+delayed_writes/dw_queue_partial_mix	same	69% of the bits known; 	equal
+delayed_writes/dw_queue_whole	same	98% of the bits known; 	equal
+delayed_writes/dw_queue_wide	same	95% of the bits known; 	equal
+delayed_writes/dw_reset_loop	same	99% of the bits known; 	equal
+delayed_writes/dw_same_twice	same	90% of the bits known; 	equal
+delayed_writes/dw_same_twice_vec	same	96% of the bits known; 	equal
+delayed_writes/dw_scalar_loop	same	99% of the bits known; 	equal
+delayed_writes/dw_shift_loop	same	52% of the bits known; 	equal
+delayed_writes/dw_sort_loop	same	0% of the bits known; 	equal
+delayed_writes/dw_struct	norun	Icarus: /tmp/hunt-iv2/delayed_writes/dw_struct.sv:1: syntax error	equal
+delayed_writes/dw_swap	same	85% of the bits known; 	equal
+delayed_writes/dw_two_blocks_elements	same	97% of the bits known; 	equal
+delayed_writes/dw_two_clocks_mem	same	84% of the bits known; 	equal
+delayed_writes/dw_two_clocks_vec	same	0% of the bits known; 	equal
+delayed_writes/dw_value_blocking	same	97% of the bits known; 	equal
+functions_tasks/f_arr_arg	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_arr_arg.sv:3: sorry: Subroutine ports with unpacked dimensions are not yet supported.	equal
+functions_tasks/f_arr_ret	norun	Icarus: /hunt-iv2/functions_tasks/f_arr_ret.sv:2: error: the number of indices (1) is greater than the number of dimensions (0).	equal
+functions_tasks/f_class_static	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_class_static.sv:2: syntax error	equal
+functions_tasks/f_default_args	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_default_args.sv:3: syntax error	equal
+functions_tasks/f_disable	same	99% of the bits known; 	equal
+functions_tasks/f_forever_break	norun	Icarus: tmp/hunt-iv2/functions_tasks/f_forever_break.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	stopped
+functions_tasks/f_noinline	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_noinline.sv:3: syntax error	equal
+functions_tasks/f_noinline_side	norun	Icarus: tmp/hunt-iv2/functions_tasks/f_noinline_side.sv:3: sorry: Overriding the default variable lifetime is not yet supported.	partial
+functions_tasks/f_noinline_static	same	99% of the bits known; 	partial
+functions_tasks/f_out_partsel	same	67% of the bits known; 	equal
+functions_tasks/f_output_alias	same	0% of the bits known; 	equal
+functions_tasks/f_recursive	same	100% of the bits known; 	equal
+functions_tasks/f_ref	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_ref.sv:2: sorry: Reference ports not supported yet.	equal
+functions_tasks/f_repeat	same	100% of the bits known; 	stopped
+functions_tasks/f_return_loop	same	100% of the bits known; 	equal
+functions_tasks/f_side_cond	same	11% of the bits known; 	equal
+functions_tasks/f_side_shortcircuit	same	19% of the bits known; 	equal
+functions_tasks/f_signed_ret	same	100% of the bits known; 	equal
+functions_tasks/f_static_init	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_static_init.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+functions_tasks/f_static_keep	same	97% of the bits known; 	equal
+functions_tasks/f_task_nba	same	97% of the bits known; 	equal
+functions_tasks/f_void_loop	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_void_loop.sv:2: syntax error	equal
+functions_tasks/f_while	norun	Icarus: /tmp/hunt-iv2/functions_tasks/f_while.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	stopped
+generate_params/g_case_gen	same	100% of the bits known; 	equal
+generate_params/g_defparam	same	100% of the bits known; 	equal
+generate_params/g_hier_ref	same	49% of the bits known; 	equal
+generate_params/g_if_scope	same	100% of the bits known; 	equal
+generate_params/g_inst_array	same	99% of the bits known; 	equal
+generate_params/g_multi_clk_gen	same	0% of the bits known; 	equal
+generate_params/g_param_array	norun	Icarus: /tmp/hunt-iv2/generate_params/g_param_array.sv:1: syntax error	equal
+generate_params/g_param_struct	norun	Icarus: /tmp/hunt-iv2/generate_params/g_param_struct.sv:1: syntax error	equal
+generate_params/g_prefix	same	100% of the bits known; 	equal
+generate_params/g_real_param	norun	Icarus: /tmp/hunt-iv2/generate_params/g_real_param.sv:1: error: Cast base expression must be a vector type.	equal
+generate_params/g_recursive_mod	same	100% of the bits known; 	equal
+generate_params/g_string_param	same	100% of the bits known; 	equal
+generate_params/g_type_param	same	99% of the bits known; 	equal
+generate_params/g_untyped_width	DIFF	100% of the bits known; b3 at line 0: Icarus 00000001, Verilator 00100000; s at line 0: Icarus 0101, Verilator 0001	equal
+generate_params/g_width_expr	DIFF	100% of the bits known; o at line 0: Icarus 00011101, Verilator 00001101	equal
+initial_values/i_always_static_auto	norun	Icarus: hunt-iv2/initial_values/i_always_static_auto.sv:1: sorry: Overriding the default variable lifetime is not yet supported.	equal
+initial_values/i_array_nested	norun	Icarus: -iv2/initial_values/i_array_nested.sv:1: sorry: Assignment to an entire array or to an array slice is not yet supported.	equal
+initial_values/i_clk_like_reg	DIFF	100% of the bits known; n at line 0: Icarus 0111, Verilator 1000	equal
+initial_values/i_comb_from_init	same	100% of the bits known; 	equal
+initial_values/i_const_reg	same	50% of the bits known; 	equal
+initial_values/i_decl	same	100% of the bits known; 	equal
+initial_values/i_event_at_zero	same	90% of the bits known; 	two answers
+initial_values/i_final_and_static	same	99% of the bits known; 	equal
+initial_values/i_function	same	100% of the bits known; 	equal
+initial_values/i_function_state	same	0% of the bits known; 	equal
+initial_values/i_int_unset	same	88% of the bits known; 	equal
+initial_values/i_nba_in_init	same	100% of the bits known; 	equal
+initial_values/i_neg_first	same	99% of the bits known; 	equal
+initial_values/i_order	same	100% of the bits known; 	equal
+initial_values/i_real	same	100% of the bits known; 	stopped
+initial_values/i_struct	norun	Icarus: /tmp/hunt-iv2/initial_values/i_struct.sv:1: syntax error	equal
+initial_values/i_wide	same	100% of the bits known; 	equal
+initial_values/i_xinit	same	0% of the bits known; 	equal
+int_overflow/io_abs_diff	same	97% of the bits known; 	equal
+int_overflow/io_average	DIFF	83% of the bits known; q at line 58: Icarus 10000000000000000000000010111010, Verilator 00000000000000000000000010111010	equal
+int_overflow/io_average_cut	same	94% of the bits known; 	equal
+int_overflow/io_cat_bytes	same	96% of the bits known; 	equal
+int_overflow/io_cat_bytes_wide	same	92% of the bits known; 	equal
+int_overflow/io_cat_top	same	93% of the bits known; 	equal
+int_overflow/io_cat_wide	same	95% of the bits known; 	equal
+int_overflow/io_checksum	same	42% of the bits known; 	equal
+int_overflow/io_loop_sum	norun	Icarus: /tmp/hunt-iv2/int_overflow/io_loop_sum.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+int_overflow/io_mul_acc	same	0% of the bits known; 	equal
+int_overflow/io_mul_add	DIFF	85% of the bits known; z at line 37: Icarus 0, Verilator 1	equal
+int_overflow/io_mul_cmp_const	same	92% of the bits known; 	equal
+int_overflow/io_mul_high	same	93% of the bits known; 	equal
+int_overflow/io_mul_shift_wire	DIFF	96% of the bits known; q at line 19: Icarus 00000000000000001111111111111110, Verilator 11111111111111111111111111111110	unwarned
+int_overflow/io_mul_top	same	97% of the bits known; 	equal
+int_overflow/io_mul_wide	DIFF	98% of the bits known; q at line 19: Icarus 0101011101101111101000000000000000000000, Verilator 0101011101101111101000000000000000000000	unwarned
+int_overflow/io_shl_top	same	98% of the bits known; 	equal
+int_overflow/io_square	same	89% of the bits known; 	equal
+int_types/e_add_after	DIFF	97% of the bits known; q at line 55: Icarus 01000000000000000000000011001111, Verilator 00000000000000000000000011001111	equal
+int_types/e_add_const	same	95% of the bits known; 	equal
+int_types/e_andnot	same	92% of the bits known; 	equal
+int_types/e_cat	same	80% of the bits known; 	equal
+int_types/e_cat_low	same	98% of the bits known; 	equal
+int_types/e_cmp_diff	DIFF	85% of the bits known; q at line 7: Icarus 0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111111111111	equal
+int_types/e_countones	same	100% of the bits known; 	equal
+int_types/e_div3	same	93% of the bits known; 	equal
+int_types/e_elem_bit	same	73% of the bits known; 	equal
+int_types/e_elem_not	same	73% of the bits known; 	equal
+int_types/e_elem_shr	same	97% of the bits known; 	equal
+int_types/e_elem_xor	DIFF	72% of the bits known; q at line 1: Icarus 000xxxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111111110111	equal
+int_types/e_eq64	same	85% of the bits known; 	equal
+int_types/e_ext40_not	same	99% of the bits known; 	equal
+int_types/e_ext40_shl	same	97% of the bits known; 	equal
+int_types/e_ext64	same	87% of the bits known; 	equal
+int_types/e_ext64_add	same	80% of the bits known; 	equal
+int_types/e_ext64_cat	same	90% of the bits known; 	equal
+int_types/e_ext_cat_bits	same	90% of the bits known; 	equal
+int_types/e_ext_mul64	same	30% of the bits known; 	equal
+int_types/e_gt_sel	same	3% of the bits known; 	equal
+int_types/e_gte_mux	DIFF	93% of the bits known; q at line 37: Icarus 1, Verilator 0	equal
+int_types/e_lt64	same	85% of the bits known; 	equal
+int_types/e_lt_cat	same	40% of the bits known; 	equal
+int_types/e_lt_const	same	73% of the bits known; 	equal
+int_types/e_lt_shl	same	95% of the bits known; 	equal
+int_types/e_lt_two	DIFF	77% of the bits known; q at line 67: Icarus 0, Verilator 1	equal
+int_types/e_lt_zero_diff	same	77% of the bits known; 	equal
+int_types/e_mod8	same	95% of the bits known; 	equal
+int_types/e_mux_elems	DIFF	89% of the bits known; q at line 1: Icarus 0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111110001100	equal
+int_types/e_mux_mix	DIFF	93% of the bits known; q at line 10: Icarus 0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111111000000	unwarned
+int_types/e_mux_zero	DIFF	97% of the bits known; q at line 33: Icarus 01111111111111111111111110010011, Verilator 11111111111111111111111110010011	unwarned
+int_types/e_neg_sel	same	97% of the bits known; 	equal
+int_types/e_not_cat	same	91% of the bits known; 	equal
+int_types/e_onehot	same	100% of the bits known; 	equal
+int_types/e_redor_wide	same	82% of the bits known; 	equal
+int_types/e_redxor	same	95% of the bits known; 	equal
+int_types/e_rep	same	98% of the bits known; 	equal
+int_types/e_rot	DIFF	87% of the bits known; q at line 220: Icarus 11111111111111111111111111101111, Verilator 11111111111111111111111111111111	equal
+int_types/e_sel_of_diff	DIFF	99% of the bits known; q at line 43: Icarus 00000000000000000000000000001111, Verilator 11111111111111111111111111111111	equal
+int_types/e_sel_top	same	94% of the bits known; 	equal
+int_types/e_shl	same	89% of the bits known; 	equal
+int_types/e_shl_shr	same	85% of the bits known; 	equal
+int_types/e_shr_or	DIFF	91% of the bits known; q at line 1: Icarus 0000xxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111111111111	equal
+int_types/e_shr_shr	DIFF	94% of the bits known; q at line 16: Icarus 00000111111111111111111111111111, Verilator 11111111111111111111111111111111	equal
+int_types/e_shr_var	DIFF	96% of the bits known; q at line 70: Icarus 01111111111111111111111111111110, Verilator 11111111111111111111111111111110	equal
+int_types/e_shr_var_wide	same	90% of the bits known; 	equal
+int_types/e_signed_lt	same	87% of the bits known; 	equal
+int_types/e_wide_cat	same	84% of the bits known; 	equal
+int_types/e_wide_eq	same	98% of the bits known; 	equal
+int_types/e_wide_lt	DIFF	99% of the bits known; q at line 3: Icarus 01111111111111111111111111111111, Verilator 11111111111111111111111111111111	equal
+int_types/w_c_bit	same	69% of the bits known; 	equal
+int_types/w_c_cat	same	91% of the bits known; 	equal
+int_types/w_c_catsel	DIFF	87% of the bits known; q at line 1: Icarus 0000xxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_c_eq	DIFF	78% of the bits known; q at line 52: Icarus 1, Verilator 0	unwarned
+int_types/w_c_ext	same	97% of the bits known; 	equal
+int_types/w_c_lt	DIFF	68% of the bits known; q at line 103: Icarus 0, Verilator 1	unwarned
+int_types/w_c_ltw	DIFF	72% of the bits known; q at line 73: Icarus 0, Verilator 1	unwarned
+int_types/w_c_mod	same	52% of the bits known; 	equal
+int_types/w_c_sel	same	82% of the bits known; 	equal
+int_types/w_c_sel_hi	same	84% of the bits known; 	equal
+int_types/w_c_selvar	same	81% of the bits known; 	two answers
+int_types/w_c_shift	DIFF	83% of the bits known; q at line 34: Icarus 0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_c_signed	same	87% of the bits known; 	equal
+int_types/w_c_var	DIFF	88% of the bits known; q at line 157: Icarus 00000000000000000000000000000001, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_d_bit	same	50% of the bits known; 	equal
+int_types/w_d_cat	same	97% of the bits known; 	equal
+int_types/w_d_catsel	DIFF	75% of the bits known; q at line 94: Icarus 00001111111111111111111111111110, Verilator 11111111111111111111111111111110	unwarned
+int_types/w_d_eq	DIFF	88% of the bits known; q at line 34: Icarus 1, Verilator 0	unwarned
+int_types/w_d_ext	same	97% of the bits known; 	equal
+int_types/w_d_lt	DIFF	78% of the bits known; q at line 52: Icarus 0, Verilator 1	unwarned
+int_types/w_d_ltw	DIFF	58% of the bits known; q at line 100: Icarus 1, Verilator 0	unwarned
+int_types/w_d_mod	same	84% of the bits known; 	equal
+int_types/w_d_sel	same	70% of the bits known; 	equal
+int_types/w_d_sel_hi	same	97% of the bits known; 	equal
+int_types/w_d_selvar	same	72% of the bits known; 	two answers
+int_types/w_d_shift	DIFF	75% of the bits known; q at line 46: Icarus 0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, Verilator 11111111111111111111111110100001	unwarned
+int_types/w_d_signed	same	92% of the bits known; 	equal
+int_types/w_d_var	DIFF	91% of the bits known; q at line 28: Icarus 00000000000000000000000000000011, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_n_bit	same	100% of the bits known; 	equal
+int_types/w_n_cat	same	99% of the bits known; 	equal
+int_types/w_n_catsel	DIFF	96% of the bits known; q at line 0: Icarus 0000111111111111111111111111xxxx, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_n_eq	DIFF	100% of the bits known; q at line 0: Icarus 1, Verilator 0	unwarned
+int_types/w_n_ext	same	98% of the bits known; 	equal
+int_types/w_n_lt	DIFF	89% of the bits known; q at line 25: Icarus 0, Verilator 1	unwarned
+int_types/w_n_ltw	DIFF	89% of the bits known; q at line 25: Icarus 0, Verilator 1	unwarned
+int_types/w_n_mod	same	84% of the bits known; 	equal
+int_types/w_n_sel	same	99% of the bits known; 	equal
+int_types/w_n_sel_hi	same	100% of the bits known; 	equal
+int_types/w_n_selvar	same	86% of the bits known; 	two answers
+int_types/w_n_shift	DIFF	97% of the bits known; q at line 0: Icarus 0111111111111111111111111xxxxxxx, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_n_signed	same	99% of the bits known; 	equal
+int_types/w_n_var	DIFF	99% of the bits known; q at line 3: Icarus 0111111111111111111111111xxxxxxx, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_x_bit	same	96% of the bits known; 	equal
+int_types/w_x_cat	same	97% of the bits known; 	equal
+int_types/w_x_catsel	DIFF	92% of the bits known; q at line 45: Icarus 00001111111111111111111111110000, Verilator 11111111111111111111111111110000	unwarned
+int_types/w_x_eq	DIFF	97% of the bits known; q at line 7: Icarus 1, Verilator 0	unwarned
+int_types/w_x_ext	same	98% of the bits known; 	equal
+int_types/w_x_lt	DIFF	90% of the bits known; q at line 25: Icarus 0, Verilator 1	unwarned
+int_types/w_x_ltw	DIFF	80% of the bits known; q at line 46: Icarus 1, Verilator 0	unwarned
+int_types/w_x_mod	same	97% of the bits known; 	equal
+int_types/w_x_sel	same	87% of the bits known; 	equal
+int_types/w_x_sel_hi	same	93% of the bits known; 	equal
+int_types/w_x_selvar	same	88% of the bits known; 	two answers
+int_types/w_x_shift	DIFF	90% of the bits known; q at line 64: Icarus 01111111111111111111111111111111, Verilator 11111111111111111111111111111111	unwarned
+int_types/w_x_signed	same	97% of the bits known; 	equal
+int_types/w_x_var	DIFF	98% of the bits known; q at line 36: Icarus 01111111111111111111111111111101, Verilator 11111111111111111111111111111101	unwarned
+int_wide/iw_cat	same	99% of the bits known; 	equal
+int_wide/iw_cat_diff	same	100% of the bits known; 	equal
+int_wide/iw_cat_neg	same	100% of the bits known; 	equal
+int_wide/iw_cat_not	same	100% of the bits known; 	equal
+int_wide/iw_cat_reg	same	99% of the bits known; 	equal
+int_wide/iw_cat_wire	same	100% of the bits known; 	equal
+int_wide/iw_elem16	same	89% of the bits known; 	equal
+int_wide/iw_mux	same	93% of the bits known; 	equal
+int_wide/iw_part	DIFF	92% of the bits known; q at line 58: Icarus 0000000000000000000000000000000000000000, Verilator 0000000000000000000000000000000000000000	unwarned
+int_wide/iw_part_comb	same	90% of the bits known; 	unwarned
+int_wide/iw_part_quad	same	68% of the bits known; 	equal
+int_wide/iw_part_var	same	98% of the bits known; 	equal
+int_wide/iw_quad	same	90% of the bits known; 	equal
+int_wide/iw_rep	DIFF	84% of the bits known; q at line 40: Icarus 1111111111111111111111101001010000000001, Verilator 1111111111111111111111101001010000000001	unwarned
+int_wide/iw_sel_word	same	98% of the bits known; 	equal
+int_wide/iw_sext	same	100% of the bits known; 	equal
+int_wide/iw_sext_narrow	same	100% of the bits known; 	equal
+int_wide/iw_shl	same	87% of the bits known; 	equal
+int_wide/iw_signed_shift	same	100% of the bits known; 	equal
+int_wide/iw_signed_shift_var	same	100% of the bits known; 	equal
+int_wide/iw_struct	same	90% of the bits known; 	unwarned
+int_wide/iw_struct_comb	same	98% of the bits known; 	unwarned
+interfaces_packages/gates_udp	same	86% of the bits known; 	equal
+interfaces_packages/hier_up	same	0% of the bits known; 	equal
+interfaces_packages/if_array	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_array.sv:2: syntax error	equal
+interfaces_packages/if_array_inst	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_array_inst.sv:2: syntax error	equal
+interfaces_packages/if_generic	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_generic.sv:2: syntax error	equal
+interfaces_packages/if_inout_port_expr	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_inout_port_expr.sv:2: syntax error	equal
+interfaces_packages/if_modport	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_modport.sv:2: syntax error	equal
+interfaces_packages/if_nested	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_nested.sv:2: error: Module instantiations are not allowed in interfaces.	equal
+interfaces_packages/if_param_type	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_param_type.sv:2: syntax error	equal
+interfaces_packages/if_task	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/if_task.sv:2: syntax error	equal
+interfaces_packages/lib_celldefine	same	74% of the bits known; 	equal
+interfaces_packages/pk_import	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/pk_import.sv:2: syntax error	equal
+interfaces_packages/pk_unit_scope	same	99% of the bits known; 	equal
+interfaces_packages/pk_var	norun	Icarus: /tmp/hunt-iv2/interfaces_packages/pk_var.sv:2: syntax error	equal
+known_operands/ko_clog2	same	100% of the bits known; 	equal
+known_operands/ko_cmp_mixed	same	100% of the bits known; 	equal
+known_operands/ko_div_by_one	DIFF	100% of the bits known; r at line 21: Icarus 10000000000000000000000000000000, Verilator 00000000000000000000000000000000	equal
+known_operands/ko_div_min_80	same	100% of the bits known; 	equal
+known_operands/ko_div_signs	same	100% of the bits known; 	equal
+known_operands/ko_div_zero	same	40% of the bits known; 	equal
+known_operands/ko_div_zero_num	same	0% of the bits known; 	equal
+known_operands/ko_div_zero_wide	same	40% of the bits known; 	equal
+known_operands/ko_extend	same	100% of the bits known; 	equal
+known_operands/ko_func_args	same	100% of the bits known; 	equal
+known_operands/ko_index_over	same	66% of the bits known; 	equal
+known_operands/ko_index_reg	norun	Icarus: /tmp/hunt-iv2/known_operands/ko_index_reg.sv:1: sorry: Overriding the default variable lifetime is not yet supported.	equal
+known_operands/ko_loop_index	same	100% of the bits known; 	equal
+known_operands/ko_mod_min	same	100% of the bits known; 	equal
+known_operands/ko_mod_pow2	same	100% of the bits known; 	equal
+known_operands/ko_mul_signed	same	100% of the bits known; 	equal
+known_operands/ko_onehot_const	same	100% of the bits known; 	equal
+known_operands/ko_part_over	DIFF	89% of the bits known; w at line 3: Icarus 1111010010000000, Verilator 0001010010000000; r at line 9: Icarus 11111xxx, Verilator 00000111	equal
+known_operands/ko_part_over_reg	norun	Icarus: tmp/hunt-iv2/known_operands/ko_part_over_reg.sv:1: sorry: Overriding the default variable lifetime is not yet supported.	equal
+known_operands/ko_pow_neg	same	90% of the bits known; 	equal
+known_operands/ko_pow_unsigned	same	100% of the bits known; 	equal
+known_operands/ko_pow_var_exp	same	87% of the bits known; 	equal
+known_operands/ko_replicate	same	100% of the bits known; 	equal
+known_operands/ko_shift_big	same	100% of the bits known; 	equal
+known_operands/ko_ternary_x	same	77% of the bits known; 	equal
+latch_order/lo_array_enable	same	96% of the bits known; 	equal
+latch_order/lo_array_enable_wire	DIFF	92% of the bits known; y at line 18: Icarus 01111111, Verilator 10101100	stopped
+latch_order/lo_chain_block	DIFF	100% of the bits known; l at line 0: Icarus 10000000, Verilator 00000000; k at line 0: Icarus 01111111, Verilator 11111111	stopped
+latch_order/lo_clock_gate	same	0% of the bits known; 	equal
+latch_order/lo_clock_gate_block	same	11% of the bits known; 	equal
+latch_order/lo_function	same	0% of the bits known; 	equal
+latch_order/lo_loop_block	DIFF	100% of the bits known; y at line 6: Icarus 11000101, Verilator 01000101; l at line 6: Icarus 10000000, Verilator 00000000	stopped
+latch_order/lo_port_vector	DIFF	98% of the bits known; w at line 6: Icarus 01111001011110010, Verilator 00001111100011111	stopped
+latch_order/lo_reg_enable	DIFF	97% of the bits known; y at line 9: Icarus 10000101, Verilator 00000101; l at line 9: Icarus 10000000, Verilator 00000000	stopped
+latch_order/lo_shared_block	same	96% of the bits known; 	stopped
+latch_order/lo_shared_block2	DIFF	92% of the bits known; y at line 42: Icarus 00110000, Verilator 11101010; l at line 42: Icarus 10110000, Verilator 01101010	stopped
+latch_order/lo_shared_star	same	93% of the bits known; 	equal
+latch_order/lo_struct	norun	Icarus: /tmp/hunt-iv2/latch_order/lo_struct.sv:1: error: s.v Unable to member-select unresolved wires.	stopped
+latch_order/lo_two_latches	DIFF	99% of the bits known; y at line 3: Icarus 11100110, Verilator 10001110; k at line 3: Icarus 01011111, Verilator 00000111; l at line 12: Icarus 00000000, Verilator 00000111	stopped
+latch_order/lo_two_latches_block	same	99% of the bits known; 	equal
+latch_order/lo_unpacked	norun	Icarus: /tmp/hunt-iv2/latch_order/lo_unpacked.sv:1: error: Unable to assign words of unresolved wire array.	stopped
+latch_order/lo_unpacked_chain	norun	Icarus: /tmp/hunt-iv2/latch_order/lo_unpacked_chain.sv:1: error: Unable to assign words of unresolved wire array.	stopped
+latch_order/lo_unpacked_latch_array	same	100% of the bits known; 	equal
+latches/l_array_dyn	same	96% of the bits known; 	equal
+latches/l_case	same	97% of the bits known; 	equal
+latches/l_chain	same	100% of the bits known; 	equal
+latches/l_clk	same	99% of the bits known; 	equal
+latches/l_clkn	same	97% of the bits known; 	equal
+latches/l_en_from_reg	same	0% of the bits known; 	equal
+latches/l_loopback	same	0% of the bits known; 	equal
+latches/l_nba	same	98% of the bits known; 	equal
+latches/l_nor_sr	norun	Command '['/tmp/iv.sh', '/tmp/hunt-iv2/latches/l_nor_sr.sv', '/tmp/other_vuhd_7on/tb.sv']' timed out after 200 seconds	stopped
+latches/l_pair	same	0% of the bits known; 	stopped
+latches/l_partial_struct	same	99% of the bits known; 	equal
+latches/l_regfile	same	91% of the bits known; 	equal
+latches/l_reset	same	100% of the bits known; 	equal
+latches/l_simple	same	100% of the bits known; 	equal
+latches/l_sr	same	100% of the bits known; 	equal
+latches/l_ternary	same	99% of the bits known; 	equal
+latches/l_two_clk	same	49% of the bits known; 	equal
+latches/l_wide	same	60% of the bits known; 	equal
+late_constants/lc_amount_big	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_amount_big.sv:4:43: Value too wide for 32-bits expected in this context 64'hffff	no reference
+late_constants/lc_amount_wide	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_amount_wide.sv:4:59: Value too wide for 32-bits expected in this context 100'h10	no reference
+late_constants/lc_amount_wide_l	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_amount_wide_l.sv:4:59: Value too wide for 32-bits expected in this context 100'h	no reference
+late_constants/lc_cat_masks	same	100% of the bits known; 	equal
+late_constants/lc_cmp	same	100% of the bits known; 	equal
+late_constants/lc_cmp_ones	same	100% of the bits known; 	equal
+late_constants/lc_div_one	same	100% of the bits known; 	equal
+late_constants/lc_div_pow	same	100% of the bits known; 	equal
+late_constants/lc_div_pow_wide	same	100% of the bits known; 	equal
+late_constants/lc_index	same	100% of the bits known; 	equal
+late_constants/lc_index_past	same	50% of the bits known; 	equal
+late_constants/lc_masks	same	100% of the bits known; 	equal
+late_constants/lc_mod_pow	same	100% of the bits known; 	equal
+late_constants/lc_mod_pow_wide	same	100% of the bits known; 	equal
+late_constants/lc_msb	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_msb.sv:4:35: Value too wide for 32-bits expected in this context 40'h10000001f	no reference
+late_constants/lc_mul_pow	same	100% of the bits known; 	equal
+late_constants/lc_mul_pow_wide	same	100% of the bits known; 	equal
+late_constants/lc_mux_const	same	100% of the bits known; 	equal
+late_constants/lc_neg	same	100% of the bits known; 	equal
+late_constants/lc_ones	same	100% of the bits known; 	equal
+late_constants/lc_part	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_part.sv:3:35: Value too wide for 32-bits expected in this context 40'h100000003	no reference
+late_constants/lc_pow2	DIFF	100% of the bits known; q at line 0: Icarus 0000100000000000000000000000000000000000, Verilator 0000000000000000000000000000000000001000	unwarned
+late_constants/lc_pow2_32	same	100% of the bits known; 	equal
+late_constants/lc_pow2_40	DIFF	100% of the bits known; q at line 0: Icarus 0000000000000000000000000000000000000000, Verilator 0000000010000000000000000000000000000000	unwarned
+late_constants/lc_pow2_wide	same	100% of the bits known; 	equal
+late_constants/lc_pow_exp0	same	100% of the bits known; 	equal
+late_constants/lc_pow_exp1	same	100% of the bits known; 	equal
+late_constants/lc_pow_one	same	100% of the bits known; 	equal
+late_constants/lc_red	same	100% of the bits known; 	equal
+late_constants/lc_rep	same	100% of the bits known; 	equal
+late_constants/lc_sdiv	same	100% of the bits known; 	equal
+late_constants/lc_sdiv_neg	same	100% of the bits known; 	equal
+late_constants/lc_sext	same	100% of the bits known; 	equal
+late_constants/lc_shift_sel_all	same	100% of the bits known; 	equal
+late_constants/lc_shift_width	same	100% of the bits known; 	equal
+late_constants/lc_shift_width_l	same	100% of the bits known; 	equal
+late_constants/lc_shl	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shl.sv:3:35: Value too wide for 32-bits expected in this context 40'h100000003	no reference
+late_constants/lc_shl_cat	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shl_cat.sv:3:35: Value too wide for 32-bits expected in this context 40'h1000000	no reference
+late_constants/lc_shl_op	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shl_op.sv:3:35: Value too wide for 32-bits expected in this context 40'h10000000	no reference
+late_constants/lc_shl_sel	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shl_sel.sv:3:35: Value too wide for 32-bits expected in this context 40'h1000000	no reference
+late_constants/lc_shl_wide	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shl_wide.sv:3:35: Value too wide for 32-bits expected in this context 40'h100000	no reference
+late_constants/lc_shr	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr.sv:3:35: Value too wide for 32-bits expected in this context 40'h100000003	no reference
+late_constants/lc_shr_cat	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_cat.sv:3:35: Value too wide for 32-bits expected in this context 40'h1000000	no reference
+late_constants/lc_shr_cat3	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_cat3.sv:3:35: Value too wide for 32-bits expected in this context 40'h100000	no reference
+late_constants/lc_shr_mux	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_mux.sv:3:35: Value too wide for 32-bits expected in this context 40'h1000000	no reference
+late_constants/lc_shr_op	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_op.sv:3:35: Value too wide for 32-bits expected in this context 40'h10000000	no reference
+late_constants/lc_shr_sel	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_sel.sv:3:35: Value too wide for 32-bits expected in this context 40'h1000000	no reference
+late_constants/lc_shr_shr	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_shr.sv:3:35: Value too wide for 32-bits expected in this context 40'h1000000	no reference
+late_constants/lc_shr_sum	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_sum.sv:3:35: Value too wide for 32-bits expected in this context 40'h1000000	no reference
+late_constants/lc_shr_wide	norun	Verilator: %Error: /tmp/hunt-iv2/late_constants/lc_shr_wide.sv:3:35: Value too wide for 32-bits expected in this context 40'h100000	no reference
+late_constants/lc_smod	same	100% of the bits known; 	equal
+late_constants/lc_smul	same	100% of the bits known; 	equal
+late_constants/lc_sra	same	100% of the bits known; 	equal
+late_constants/lc_sra64	same	100% of the bits known; 	equal
+late_constants/lc_sra_over	same	100% of the bits known; 	equal
+late_constants/lc_sra_wide	same	100% of the bits known; 	equal
+late_constants/lc_sra_width	same	100% of the bits known; 	equal
+late_constants/lc_stream	norun	Icarus: /tmp/hunt-iv2/late_constants/lc_stream.sv:5: syntax error	equal
+late_rewrites/cat_neg_reduced	same	100% of the bits known; 	equal
+late_rewrites/cat_shift_high	same	100% of the bits known; 	equal
+late_rewrites/cat_shift_low	same	100% of the bits known; 	equal
+late_rewrites/cat_shift_mid	same	99% of the bits known; 	equal
+late_rewrites/cat_sub_low	same	100% of the bits known; 	equal
+late_rewrites/countbits_exact	DIFF	100% of the bits known; r at line 0: Icarus 00000000000000000000000001011111, Verilator 00000000000000000000000001000000	stopped
+late_rewrites/countbits_wide	DIFF	100% of the bits known; s at line 0: Icarus 00000000000000000000000010000000, Verilator 00000000000000000000000001100000	stopped
+late_rewrites/dirty_temp_and	norun	Icarus: /tmp/hunt-iv2/late_rewrites/dirty_temp_and.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+late_rewrites/dirty_temp_func	same	99% of the bits known; 	equal
+late_rewrites/dirty_temp_mux	norun	Icarus: /tmp/hunt-iv2/late_rewrites/dirty_temp_mux.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+late_rewrites/dirty_temp_shift	norun	Icarus: /tmp/hunt-iv2/late_rewrites/dirty_temp_shift.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+late_rewrites/div_pow2_signed	same	100% of the bits known; 	equal
+late_rewrites/div_signed_edges	same	100% of the bits known; 	equal
+late_rewrites/div_signed_wide	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_cat	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_direct	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_left	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_msb	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_right	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_sel	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_signed	same	100% of the bits known; 	equal
+late_rewrites/huge_shift_wide	same	100% of the bits known; 	equal
+late_rewrites/merge_and_cond	same	99% of the bits known; 	equal
+late_rewrites/merge_and_mask	same	98% of the bits known; 	equal
+late_rewrites/merge_array_block	same	99% of the bits known; 	equal
+late_rewrites/merge_changed_cond	same	47% of the bits known; 	equal
+late_rewrites/merge_struct_block	norun	Icarus: /tmp/hunt-iv2/late_rewrites/merge_struct_block.sv:2: sorry: Unpacked structs not supported.	stopped
+late_rewrites/merge_struct_write	norun	Icarus: /tmp/hunt-iv2/late_rewrites/merge_struct_write.sv:2: sorry: Unpacked structs not supported.	stopped
+late_rewrites/mul_pow2	same	100% of the bits known; 	equal
+late_rewrites/not_compare_ext	same	100% of the bits known; 	equal
+late_rewrites/not_compare_uses	same	100% of the bits known; 	equal
+late_rewrites/onehot_wide	same	100% of the bits known; 	equal
+late_rewrites/pow2_port	same	100% of the bits known; 	equal
+late_rewrites/pow2_quad_wire	same	100% of the bits known; 	equal
+late_rewrites/pow2_signed	same	100% of the bits known; 	stopped
+late_rewrites/pow2_wide_direct	same	100% of the bits known; 	equal
+late_rewrites/pow2_wide_wire	same	100% of the bits known; 	equal
+late_rewrites/red_xor_one	same	100% of the bits known; 	equal
+late_rewrites/red_xor_one_local	norun	Icarus: tmp/hunt-iv2/late_rewrites/red_xor_one_local.sv:3: sorry: Overriding the default variable lifetime is not yet supported.	equal
+late_rewrites/red_xor_signed	same	100% of the bits known; 	equal
+late_rewrites/sext_bit	same	100% of the bits known; 	equal
+late_rewrites/sext_bit_func	same	100% of the bits known; 	equal
+late_rewrites/sext_bit_local	norun	Icarus: /tmp/hunt-iv2/late_rewrites/sext_bit_local.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+late_rewrites/sext_two	same	100% of the bits known; 	equal
+late_rewrites/stream_left	norun	Icarus: /tmp/hunt-iv2/late_rewrites/stream_left.sv:2: sorry: Streaming concatenation not supported.	equal
+late_rewrites/stream_wire	norun	Icarus: /tmp/hunt-iv2/late_rewrites/stream_wire.sv:2: syntax error	equal
+late_rewrites/top_word_data	DIFF	96% of the bits known; n at line 4: Icarus 0000010, Verilator 0001110; lt at line 79: Icarus 0, Verilator 1	two answers
+late_rewrites/top_word_down	DIFF	96% of the bits known; n at line 4: Icarus 0000001, Verilator 0011011; lt at line 64: Icarus 0, Verilator 1	two answers
+late_rewrites/top_word_ones	same	97% of the bits known; 	equal
+late_rewrites/top_word_ones_big	DIFF	100% of the bits known; n at line 21: Icarus 0101010, Verilator 1000100; sh at line 21: Icarus 1111011111111000110100111100110100100111, Verilator 1111011111111000110100111100110100100111	broken
+late_rewrites/top_word_ones_blocking	same	100% of the bits known; 	equal
+late_rewrites/wide_shift_amount	same	100% of the bits known; 	equal
+late_rewrites/wide_shift_amount_cut	same	100% of the bits known; 	equal
+late_rewrites/wide_shift_amount_sel	same	100% of the bits known; 	equal
+long_loops/ll_blocking_mem	same	0% of the bits known; 	equal
+long_loops/ll_break	norun	Icarus: /tmp/hunt-iv2/long_loops/ll_break.sv:2: sorry: break statements not supported.	equal
+long_loops/ll_clear_then_set	same	98% of the bits known; 	equal
+long_loops/ll_comb_count	same	100% of the bits known; 	equal
+long_loops/ll_crc	norun	Icarus: /tmp/hunt-iv2/long_loops/ll_crc.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+long_loops/ll_last_wins	same	0% of the bits known; 	unwarned
+long_loops/ll_nested	same	0% of the bits known; 	equal
+long_loops/ll_partial_elem	same	86% of the bits known; 	equal
+long_loops/ll_priority	same	99% of the bits known; 	equal
+long_loops/ll_read_after	norun	Icarus: /tmp/hunt-iv2/long_loops/ll_read_after.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	unwarned
+long_loops/ll_reset	same	98% of the bits known; 	equal
+long_loops/ll_set_then_clear	same	43% of the bits known; 	equal
+long_loops/ll_shift_bits	DIFF	40% of the bits known; q at line 34: Icarus xxxxxxxxxxxxxxxxxxxxxxxxxxxx111111111100, Verilator 0000000000000000000000000000000000000000	two answers
+long_loops/ll_shift_mem	same	0% of the bits known; 	equal
+long_loops/ll_struct_mem	norun	Icarus: /hunt-iv2/long_loops/ll_struct_mem.sv:3: sorry: Assignment to an entire array or to an array slice is not yet supported.	equal
+long_loops/ll_swap	same	0% of the bits known; 	unwarned
+long_loops/ll_task	same	0% of the bits known; 	unwarned
+long_loops/ll_two_clocks	same	0% of the bits known; 	equal
+long_loops/ll_two_regs	same	0% of the bits known; 	unwarned
+memories/m_1bit	same	52% of the bits known; 	equal
+memories/m_addr_glitch	same	93% of the bits known; 	equal
+memories/m_addr_reg	same	94% of the bits known; 	equal
+memories/m_be	same	69% of the bits known; 	equal
+memories/m_be_big	same	80% of the bits known; 	equal
+memories/m_big	same	81% of the bits known; 	equal
+memories/m_big_npo2	same	1% of the bits known; 	equal
+memories/m_block_wfirst	same	92% of the bits known; 	equal
+memories/m_cond_index	same	89% of the bits known; 	equal
+memories/m_fifo	same	97% of the bits known; 	equal
+memories/m_five_ports	same	98% of the bits known; 	equal
+memories/m_init_file_like	same	99% of the bits known; 	equal
+memories/m_oob_big	same	32% of the bits known; 	equal
+memories/m_rmw_two	same	0% of the bits known; 	equal
+memories/m_shift	same	95% of the bits known; 	equal
+memories/m_signed	same	93% of the bits known; 	equal
+memories/m_two_wr_same	same	96% of the bits known; 	equal
+memories/m_wfirst	same	79% of the bits known; 	equal
+memories/m_wide_word	same	85% of the bits known; 	equal
+nets_and_names/nn_alias_port	norun	/tmp/hunt-iv2/nets_and_names/nn_alias_port.sv:1:11: Unsupported: complex ports (IEEE 1800-2023 23.2.2.1/2)	no reference
+nets_and_names/nn_bufif	same	100% of the bits known; 	equal
+nets_and_names/nn_edge_t0	same	100% of the bits known; 	equal
+nets_and_names/nn_event_t0	same	100% of the bits known; 	equal
+nets_and_names/nn_gen_alternatives	same	100% of the bits known; 	equal
+nets_and_names/nn_gen_names	same	99% of the bits known; 	equal
+nets_and_names/nn_inst_array	same	100% of the bits known; 	equal
+nets_and_names/nn_inst_array_down	same	100% of the bits known; 	equal
+nets_and_names/nn_inst_array_slice	norun	Icarus: /tmp/hunt-iv2/nets_and_names/nn_inst_array_slice.sv:2: error: Array cannot be indexed by a range.	stopped
+nets_and_names/nn_inst_array_unpacked	norun	Icarus: /tmp/hunt-iv2/nets_and_names/nn_inst_array_unpacked.sv:2: error: Array i needs an array index here.	equal
+nets_and_names/nn_out_expr	same	100% of the bits known; 	equal
+nets_and_names/nn_param_shadow	same	100% of the bits known; 	equal
+nets_and_names/nn_param_sign	same	100% of the bits known; 	equal
+nets_and_names/nn_param_untyped	DIFF	100% of the bits known; r at line 0: Icarus 00000000000000000000000000000001, Verilator 00000000000000000000000000100000; s at line 0: Icarus 00000000000000000000000000001100, Verilator 00000000000000000000000000100000	equal
+nets_and_names/nn_port_widths	same	100% of the bits known; 	equal
+nets_and_names/nn_pull	same	100% of the bits known; 	equal
+nets_and_names/nn_shadow	same	100% of the bits known; 	equal
+nets_and_names/nn_strong_const	same	100% of the bits known; 	equal
+nets_and_names/nn_strong_weak	norun	/tmp/hunt-iv2/nets_and_names/nn_strong_weak.sv:1:159: Unsupported: Unable to resolve unequal strength specifier	no reference
+nets_and_names/nn_tri_bus	same	100% of the bits known; 	equal
+nets_and_names/nn_tri_inout	same	100% of the bits known; 	equal
+nets_and_names/nn_tri_part	same	100% of the bits known; 	equal
+nets_and_names/nn_triand	same	100% of the bits known; 	equal
+nets_and_names/nn_unconnected	same	100% of the bits known; 	equal
+nets_and_names/nn_wand_whole	same	100% of the bits known; 	equal
+nets_and_names/nn_wor_bits	DIFF	100% of the bits known; q at line 0: Icarus 0110, Verilator 0000; r at line 0: Icarus 0010, Verilator 0110	stopped
+nets_and_names/nn_wor_ports	DIFF	100% of the bits known; q at line 9: Icarus 1111, Verilator 1011	stopped
+nets_and_names/nn_wor_same_bit	DIFF	100% of the bits known; q at line 0: Icarus 11, Verilator 01	stopped
+other_syntax/os_alias	norun	/tmp/hunt-iv2/other_syntax/os_alias.sv:1:95: Unsupported: Operand of alias statement is not a variable reference	no reference
+other_syntax/os_always_no_list	norun	/tmp/hunt-iv2/other_syntax/os_always_no_list.sv:1:88: Event control statement in this location requires --timing	no reference
+other_syntax/os_array_param	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_array_param.sv:1: error: localparam must have a value.	equal
+other_syntax/os_array_param_2d	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_array_param_2d.sv:1: error: localparam must have a value.	equal
+other_syntax/os_assert_comb	same	100% of the bits known; 	equal
+other_syntax/os_assert_immediate	same	99% of the bits known; 	equal
+other_syntax/os_assert_pass	same	100% of the bits known; 	equal
+other_syntax/os_assert_property	norun	Icarus:  sorry: concurrent_assertion_item not supported. Try -gno-assertions or -gsupported-assertions to turn this message off.	equal
+other_syntax/os_assume	same	100% of the bits known; 	equal
+other_syntax/os_bind	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_bind.sv:3: syntax error	equal
+other_syntax/os_clocking	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_clocking.sv:1: syntax error	equal
+other_syntax/os_config_time	same	99% of the bits known; 	equal
+other_syntax/os_const_array_out	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_const_array_out.sv:1: error: localparam must have a value.	equal
+other_syntax/os_cover	norun	Icarus:  sorry: concurrent_assertion_item not supported. Try -gno-assertions or -gsupported-assertions to turn this message off.	equal
+other_syntax/os_display_effect	same	100% of the bits known; 	equal
+other_syntax/os_dly_assign	same	100% of the bits known; 	equal
+other_syntax/os_dly_block	same	99% of the bits known; 	equal
+other_syntax/os_dly_gate	same	100% of the bits known; 	equal
+other_syntax/os_dly_macro	same	98% of the bits known; 	equal
+other_syntax/os_dly_mixed	same	98% of the bits known; 	equal
+other_syntax/os_dly_nb	same	98% of the bits known; 	equal
+other_syntax/os_dly_wire	same	99% of the bits known; 	equal
+other_syntax/os_dly_zero	same	99% of the bits known; 	equal
+other_syntax/os_edge_word	same	100% of the bits known; 	equal
+other_syntax/os_event	same	100% of the bits known; 	stopped
+other_syntax/os_event_nb	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_event_nb.sv:1: vvp.tgt sorry: ->> is not currently supported.	stopped
+other_syntax/os_expression_edge	same	100% of the bits known; 	equal
+other_syntax/os_finish	same	100% of the bits known; 	equal
+other_syntax/os_initial_forever	norun	/tmp/hunt-iv2/other_syntax/os_initial_forever.sv:1:105: Event control statement in this location requires --timing	no reference
+other_syntax/os_initial_wait_edges	norun	/tmp/hunt-iv2/other_syntax/os_initial_wait_edges.sv:1:111: Event control statement in this location requires --timing	no reference
+other_syntax/os_localparam_function	same	100% of the bits known; 	equal
+other_syntax/os_parallel_case	norun	Icarus printed 240 lines, Verilator 0 (code 1)	equal
+other_syntax/os_pattern_default	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_pattern_default.sv:1: syntax error	equal
+other_syntax/os_pattern_index	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_pattern_index.sv:1: syntax error	equal
+other_syntax/os_pattern_packed	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_pattern_packed.sv:1: syntax error	equal
+other_syntax/os_pattern_repeat	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_pattern_repeat.sv:1: syntax error	equal
+other_syntax/os_pattern_type	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_pattern_type.sv:1: syntax error	equal
+other_syntax/os_plusargs	same	100% of the bits known; 	stopped
+other_syntax/os_priority_case	norun	Icarus printed 240 lines, Verilator 0 (code 1)	equal
+other_syntax/os_queue	same	99% of the bits known; 	stopped
+other_syntax/os_random	DIFF	99% of the bits known; q at line 1: Icarus 00010010000101010011010100100100, Verilator 01011111101000100100010001010000	stopped
+other_syntax/os_reduce_count	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_reduce_count.sv:1: syntax error	stopped
+other_syntax/os_reduce_sum	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_reduce_sum.sv:1: syntax error	equal
+other_syntax/os_reduce_with	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_reduce_with.sv:1: syntax error	stopped
+other_syntax/os_specify	same	100% of the bits known; 	equal
+other_syntax/os_string_bits	same	100% of the bits known; 	equal
+other_syntax/os_string_case	same	100% of the bits known; 	equal
+other_syntax/os_time	same	99% of the bits known; 	stopped
+other_syntax/os_unique_case_miss	norun	Icarus printed 240 lines, Verilator 4 (code 1)	equal
+other_syntax/os_unique_case_overlap	norun	Icarus printed 240 lines, Verilator 0 (code 1)	equal
+other_syntax/os_unique_if	norun	Icarus: /tmp/hunt-iv2/other_syntax/os_unique_if.sv:1: syntax error	equal
+other_syntax/os_vector_edge	same	100% of the bits known; 	equal
+partial_assign/blocking_then_nba_bits	same	99% of the bits known; 	equal
+partial_assign/comb_default_bits	same	100% of the bits known; 	equal
+partial_assign/concat_lhs	same	84% of the bits known; 	equal
+partial_assign/concat_swap	same	97% of the bits known; 	equal
+partial_assign/latch_bits	same	85% of the bits known; 	equal
+partial_assign/mem_blocking_rmw	same	0% of the bits known; 	equal
+partial_assign/mem_part_dyn	same	64% of the bits known; 	equal
+partial_assign/mem_part_loop	same	85% of the bits known; 	equal
+partial_assign/mem_same_elem_twice	same	97% of the bits known; 	equal
+partial_assign/minus_colon	same	99% of the bits known; 	equal
+partial_assign/nba_dyn_lanes	same	91% of the bits known; 	equal
+partial_assign/nba_in_loop_shift	same	95% of the bits known; 	equal
+partial_assign/nba_overlap	DIFF	89% of the bits known; q at line 40: Icarus 0xxxxxxx111x00000100010100001011, Verilator 10000000111000000100010100001011	equal
+partial_assign/nba_to_comb_mem	same	100% of the bits known; 	equal
+partial_assign/neg_index_write	same	72% of the bits known; 	equal
+partial_assign/nested_sel	norun	Icarus: artial_assign/nested_sel.sv:2: error: All but the final index in a chain of indices must be a single value, not a range.	equal
+partial_assign/past_end_write	same	98% of the bits known; 	equal
+partial_assign/reset_partial	same	86% of the bits known; 	equal
+partial_assign/split_assigns	same	100% of the bits known; 	equal
+partial_assign/stream_lhs	norun	Icarus: /tmp/hunt-iv2/partial_assign/stream_lhs.sv:2: syntax error	equal
+partial_assign/stream_wide	norun	Icarus: /tmp/hunt-iv2/partial_assign/stream_wide.sv:2: syntax error	equal
+partial_assign/undriven_bits	same	49% of the bits known; 	equal
+parts/parts_both_in_if	norun	Icarus: /tmp/hunt-iv2/parts/parts_both_in_if.sv:3: error: x['sd7:'sd4]Part select is double-driving unresolved wire.	equal
+parts/parts_carry	norun	Icarus: parts_carry.sv:5: sorry: constant selects in always_* processes are not currently supported (all bits will be included).	equal
+parts/parts_chain	norun	Icarus: /tmp/hunt-iv2/parts/parts_chain.sv:5: error: x['sd7:'sd4]Part select is double-driving unresolved wire.	unwarned
+parts/parts_chain_output	norun	Icarus: /tmp/hunt-iv2/parts/parts_chain_output.sv:4: error: x['sd7:'sd4]Part select is double-driving unresolved wire.	unwarned
+parts/parts_grant	norun	Icarus: parts_grant.sv:5: sorry: constant selects in always_* processes are not currently supported (all bits will be included).	equal
+parts/parts_instance	norun	Icarus: /tmp/hunt-iv2/parts/parts_instance.sv:4: error: x['sd7:'sd4]Part select is double-driving unresolved wire.	unwarned
+parts/parts_next_state	norun	Icarus: /tmp/hunt-iv2/parts/parts_next_state.sv:4: error: n['sd7:'sd1]Part select is double-driving unresolved wire.	equal
+parts/parts_pipeline	norun	Icarus: /tmp/hunt-iv2/parts/parts_pipeline.sv:4: error: x['sd7:'sd4]Part select is double-driving unresolved wire.	equal
+parts/parts_read_first	same	100% of the bits known; 	equal
+parts/parts_struct	norun	Icarus: /tmp/hunt-iv2/parts/parts_struct.sv:5: error: x.mid Unable to member-select unresolved wires.	equal
+parts/parts_two	norun	Icarus: /tmp/hunt-iv2/parts/parts_two.sv:3: error: x['sd7:'sd4]Part select is double-driving unresolved wire.	equal
+parts/parts_unpacked	norun	Icarus: /tmp/hunt-iv2/parts/parts_unpacked.sv:4: error: Unable to assign words of unresolved wire array.	equal
+parts/parts_written_first	same	100% of the bits known; 	equal
+races/ra_blocking_enable	DIFF	95% of the bits known; q at line 22: Icarus 00000111, Verilator 00000110	unwarned
+races/ra_blocking_enable_vector	DIFF	88% of the bits known; q at line 46: Icarus 00000000, Verilator 00000001	unwarned
+races/ra_blocking_index	same	0% of the bits known; 	unwarned
+races/ra_blocking_pulse	same	0% of the bits known; 	equal
+races/ra_blocking_then_edge	DIFF	98% of the bits known; r at line 31: Icarus 00000010, Verilator 00000000	equal
+races/ra_clock_as_data	same	99% of the bits known; 	equal
+races/ra_clock_as_data_gate	same	94% of the bits known; 	equal
+races/ra_clock_direct	same	99% of the bits known; 	equal
+races/ra_clock_inverted	DIFF	99% of the bits known; q at line 1: Icarus 10000001, Verilator 10000000	equal
+races/ra_clock_latch	same	99% of the bits known; 	equal
+races/ra_clock_latch_high	same	99% of the bits known; 	equal
+races/ra_derived_blocking	same	49% of the bits known; 	equal
+races/ra_derived_nonblocking	same	49% of the bits known; 	equal
+races/ra_derived_wire	same	49% of the bits known; 	equal
+races/ra_enable_glitch	same	98% of the bits known; 	equal
+races/ra_latch_own_wire	same	98% of the bits known; 	equal
+races/ra_other_block_wire	DIFF	98% of the bits known; q at line 7: Icarus 10000001, Verilator 00000000	two answers
+races/ra_other_block_wire_clock2	same	99% of the bits known; 	equal
+races/ra_reset_as_data	same	99% of the bits known; 	equal
+races/ra_reset_value_wire	same	96% of the bits known; 	equal
+races/ra_same_block_other_var	same	99% of the bits known; 	equal
+races/ra_task_blocking	DIFF	99% of the bits known; q at line 7: Icarus 00000000, Verilator 11111111	unwarned
+races/ra_toggle_event	same	0% of the bits known; 	equal
+races/ra_two_edges	same	0% of the bits known; 	equal
+races/ra_wire_own_blocking_port	DIFF	98% of the bits known; q at line 4: Icarus 00001010, Verilator 01000000	unwarned
+rare_forms/rf_always_star_gap	same	100% of the bits known; 	equal
+rare_forms/rf_array_2d	norun	Icarus: mp/hunt-iv2/rare_forms/rf_array_2d.sv:3: sorry: Assignment to an entire array or to an array slice is not yet supported.	equal
+rare_forms/rf_array_pattern	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_array_pattern.sv:3: syntax error	equal
+rare_forms/rf_array_slice	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_array_slice.sv:3: error: cannot perform a part select on array m.	equal
+rare_forms/rf_array_whole	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_array_whole.sv:3: syntax error	equal
+rare_forms/rf_bits_fn	DIFF	100% of the bits known; q at line 0: Icarus 00000000000000000000000000011100, Verilator 00000000000000000000000001001100	equal
+rare_forms/rf_case_eq	same	100% of the bits known; 	equal
+rare_forms/rf_concat_lhs	same	76% of the bits known; 	equal
+rare_forms/rf_concat_swap	same	96% of the bits known; 	equal
+rare_forms/rf_defparam	same	100% of the bits known; 	equal
+rare_forms/rf_enum_bad	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_enum_bad.sv:2: internal error: cannot synthesize expression: <netenum=0x561419829620>	equal
+rare_forms/rf_enum_methods	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_enum_methods.sv:3: internal error: cannot synthesize expression: <netenum=0x55decc1a5580>	equal
+rare_forms/rf_force	same	99% of the bits known; 	stopped
+rare_forms/rf_gates	same	100% of the bits known; 	equal
+rare_forms/rf_generate_case	same	100% of the bits known; 	equal
+rare_forms/rf_hier_ref	same	98% of the bits known; 	two answers
+rare_forms/rf_initial_loop	same	100% of the bits known; 	equal
+rare_forms/rf_inside	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_inside.sv:1: sorry: "inside" expressions not supported yet.	equal
+rare_forms/rf_let	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_let.sv:1: sorry: let declarations (s) are not currently supported.	equal
+rare_forms/rf_mintypmax	same	100% of the bits known; 	equal
+rare_forms/rf_neg_array	same	96% of the bits known; 	equal
+rare_forms/rf_neg_range	same	100% of the bits known; 	equal
+rare_forms/rf_nested_mux_lhs	same	98% of the bits known; 	equal
+rare_forms/rf_offset_range	same	97% of the bits known; 	equal
+rare_forms/rf_packed_dims	norun	Icarus: rare_forms/rf_packed_dims.sv:3: error: A reference to a wire or reg (`i['sd1]') is not allowed in a constant expression.	equal
+rare_forms/rf_past	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_past.sv:1: Error: System task/function $past() is not defined by any module.	equal
+rare_forms/rf_past2	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_past2.sv:1: Error: System task/function $past() is not defined by any module.	equal
+rare_forms/rf_power	same	100% of the bits known; 	equal
+rare_forms/rf_power_neg	same	91% of the bits known; 	equal
+rare_forms/rf_proc_assign	same	99% of the bits known; 	stopped
+rare_forms/rf_real	same	100% of the bits known; 	equal
+rare_forms/rf_signed_packed	DIFF	100% of the bits known; r at line 9: Icarus 1111111111111111, Verilator 0000000000001111	equal
+rare_forms/rf_stream_unpack	norun	Icarus: /tmp/hunt-iv2/rare_forms/rf_stream_unpack.sv:1: sorry: Streaming concatenation not supported.	stopped
+rare_forms/rf_strength	same	100% of the bits known; 	equal
+rare_forms/rf_string_param	same	100% of the bits known; 	equal
+rare_forms/rf_struct_array	norun	Icarus: are_forms/rf_struct_array.sv:3: error: A reference to a wire or reg (`i['sd1]') is not allowed in a constant expression.	equal
+rare_forms/rf_supply	same	100% of the bits known; 	equal
+rare_forms/rf_tri0_bus	same	100% of the bits known; 	equal
+rare_forms/rf_tristate	same	100% of the bits known; 	equal
+rare_forms/rf_type_param	same	100% of the bits known; 	equal
+rare_forms/rf_udp_comb	same	100% of the bits known; 	equal
+rare_forms/rf_udp_seq	same	99% of the bits known; 	equal
+rare_forms/rf_union	DIFF	85% of the bits known; r at line 0: Icarus 0111, Verilator 1111	equal
+rare_forms/rf_unsized	same	100% of the bits known; 	equal
+rare_forms/rf_unsized_carry	same	100% of the bits known; 	equal
+rare_forms/rf_up_range	same	100% of the bits known; 	equal
+rare_forms/rf_wired	DIFF	100% of the bits known; q at line 3: Icarus 00000001, Verilator 00000011; r at line 6: Icarus 10000010, Verilator 10000000	stopped
+self_dependent/sd_add_low	same	100% of the bits known; 	equal
+self_dependent/sd_add_whole	same	0% of the bits known; 	stopped
+self_dependent/sd_always	same	100% of the bits known; 	equal
+self_dependent/sd_always_one	same	100% of the bits known; 	equal
+self_dependent/sd_array	same	100% of the bits known; 	equal
+self_dependent/sd_compare	same	100% of the bits known; 	equal
+self_dependent/sd_cond	same	100% of the bits known; 	stopped
+self_dependent/sd_ext	norun	Icarus printed 240 lines, Verilator 0 (code 1)	stopped
+self_dependent/sd_ext_chain	same	100% of the bits known; 	equal
+self_dependent/sd_gray	same	100% of the bits known; 	equal
+self_dependent/sd_gray_step	same	100% of the bits known; 	equal
+self_dependent/sd_gray_wide	same	100% of the bits known; 	equal
+self_dependent/sd_mul_whole	same	0% of the bits known; 	stopped
+self_dependent/sd_mux_chain	same	100% of the bits known; 	equal
+self_dependent/sd_neg	same	0% of the bits known; 	stopped
+self_dependent/sd_packed2d	same	100% of the bits known; 	equal
+self_dependent/sd_priority	same	100% of the bits known; 	equal
+self_dependent/sd_reduce	same	100% of the bits known; 	equal
+self_dependent/sd_rep	same	100% of the bits known; 	equal
+self_dependent/sd_ripple	same	100% of the bits known; 	equal
+self_dependent/sd_shl	same	100% of the bits known; 	equal
+self_dependent/sd_shr	norun	Icarus printed 240 lines, Verilator 0 (code 1)	stopped
+self_dependent/sd_signed_mix	same	100% of the bits known; 	equal
+self_dependent/sd_sra	same	100% of the bits known; 	stopped
+self_dependent/sd_sra1	same	100% of the bits known; 	stopped
+self_dependent/sd_sra_over	same	100% of the bits known; 	stopped
+self_dependent/sd_sub_whole	same	0% of the bits known; 	stopped
+self_dependent/sd_two_alias	same	100% of the bits known; 	equal
+self_dependent/sd_two_vectors	same	100% of the bits known; 	equal
+self_dependent/sd_var_index	same	100% of the bits known; 	equal
+self_dependent/sd_wide_cond	same	100% of the bits known; 	equal
+self_dependent/sd_wide_sra	same	100% of the bits known; 	stopped
+sensitivity/sn_alias_both	same	0% of the bits known; 	equal
+sensitivity/sn_edge_of_bit	same	0% of the bits known; 	equal
+sensitivity/sn_edge_of_expr	same	0% of the bits known; 	equal
+sensitivity/sn_edge_same_twice	same	0% of the bits known; 	equal
+sensitivity/sn_feedback	same	100% of the bits known; 	equal
+sensitivity/sn_feedback_alias	DIFF	100% of the bits known; z at line 0: Icarus 00000000, Verilator 10000000	equal
+sensitivity/sn_feedback_latch	DIFF	98% of the bits known; z at line 6: Icarus 10000001, Verilator 11101100	equal
+sensitivity/sn_iff_alias	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_alias.sv:1: syntax error	unwarned
+sensitivity/sn_iff_alias_edges	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_alias_edges.sv:1: syntax error	unwarned
+sensitivity/sn_iff_alias_plain	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_alias_plain.sv:1: syntax error	equal
+sensitivity/sn_iff_and_plain	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_and_plain.sv:1: syntax error	equal
+sensitivity/sn_iff_edges	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_edges.sv:1: syntax error	equal
+sensitivity/sn_iff_inverted	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_inverted.sv:1: syntax error	unwarned
+sensitivity/sn_iff_port	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_port.sv:1: syntax error	unwarned
+sensitivity/sn_iff_reset	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_reset.sv:1: syntax error	equal
+sensitivity/sn_iff_same	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_same.sv:1: syntax error	equal
+sensitivity/sn_iff_two	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_iff_two.sv:1: syntax error	equal
+sensitivity/sn_iff_wide	norun	Internal Error: /tmp/hunt-iv2/sensitivity/sn_iff_wide.sv:1:8: ../V3FuncOpt.cpp:268: Inconsistent assignment	no reference
+sensitivity/sn_list_partial	same	100% of the bits known; 	equal
+sensitivity/sn_partial_array	same	100% of the bits known; 	equal
+sensitivity/sn_partial_bits	same	100% of the bits known; 	equal
+sensitivity/sn_partial_chain	same	100% of the bits known; 	unwarned
+sensitivity/sn_partial_comb	same	100% of the bits known; 	equal
+sensitivity/sn_partial_cond	same	50% of the bits known; 	equal
+sensitivity/sn_partial_gen	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_partial_gen.sv:2: error: reg x; cannot be driven by primitives or continuous assignment.	equal
+sensitivity/sn_partial_idx	same	100% of the bits known; 	stopped
+sensitivity/sn_partial_reg	same	99% of the bits known; 	equal
+sensitivity/sn_star_mem	same	93% of the bits known; 	equal
+sensitivity/sn_star_task	same	0% of the bits known; 	equal
+sensitivity/sn_two_blocks_bits	same	100% of the bits known; 	unwarned
+sensitivity/sn_two_blocks_call	same	100% of the bits known; 	unwarned
+sensitivity/sn_two_blocks_case	norun	Icarus: /tmp/hunt-iv2/sensitivity/sn_two_blocks_case.sv:4: syntax error	unwarned
+sensitivity/sn_two_blocks_chain	DIFF	100% of the bits known; y at line 0: Icarus 0000000111000110, Verilator 0000000000000101	different
+sensitivity/sn_two_blocks_index	norun	Command '['/tmp/iv.sh', '/tmp/hunt-iv2/sensitivity/sn_two_blocks_index.sv', '/tmp/other_w8xxcuzy/tb.sv']' timed out afte	stopped
+sensitivity/sn_two_blocks_mem	same	85% of the bits known; 	unwarned
+sensitivity/sn_two_blocks_reg	DIFF	99% of the bits known; y at line 1: Icarus 00001000, Verilator 00000001	unwarned
+sensitivity/sn_two_blocks_star	same	100% of the bits known; 	unwarned
+sensitivity/sn_two_blocks_sum	same	100% of the bits known; 	unwarned
+sensitivity/sn_two_blocks_unpacked	same	100% of the bits known; 	equal
+side_effects/se_and_short	same	11% of the bits known; 	equal
+side_effects/se_assign_expr	norun	Icarus: /tmp/hunt-iv2/side_effects/se_assign_expr.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+side_effects/se_case_calls	same	49% of the bits known; 	equal
+side_effects/se_case_sel	DIFF	49% of the bits known; q at line 4: Icarus 00000100, Verilator 00000010	equal
+side_effects/se_disable	norun	Icarus: /tmp/hunt-iv2/side_effects/se_disable.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+side_effects/se_do_while	norun	Icarus: /tmp/hunt-iv2/side_effects/se_do_while.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+side_effects/se_fn_reads_later	same	100% of the bits known; 	equal
+side_effects/se_foreach_rev	DIFF	99% of the bits known; q at line 1: Icarus 11111111, Verilator 00000000; z at line 1: Icarus 111, Verilator 000	equal
+side_effects/se_implies	same	19% of the bits known; 	equal
+side_effects/se_loop_bound	norun	Icarus: /tmp/hunt-iv2/side_effects/se_loop_bound.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+side_effects/se_mux	same	0% of the bits known; 	equal
+side_effects/se_op_assign	same	49% of the bits known; 	equal
+side_effects/se_op_assign_index	same	37% of the bits known; 	equal
+side_effects/se_or_short	same	11% of the bits known; 	equal
+side_effects/se_order_args	same	0% of the bits known; 	equal
+side_effects/se_out_args	same	0% of the bits known; 	equal
+side_effects/se_out_index	same	0% of the bits known; 	equal
+side_effects/se_out_same	same	99% of the bits known; 	equal
+side_effects/se_postinc	same	0% of the bits known; 	equal
+side_effects/se_postinc_twice	same	99% of the bits known; 	equal
+side_effects/se_preinc_index	same	70% of the bits known; 	equal
+side_effects/se_recursive_const	same	100% of the bits known; 	equal
+side_effects/se_ref	norun	Icarus: /tmp/hunt-iv2/side_effects/se_ref.sv:2: sorry: Reference ports not supported yet.	partial
+side_effects/se_return_mid	same	100% of the bits known; 	equal
+side_effects/se_static_fn	same	0% of the bits known; 	equal
+side_effects/se_static_init	norun	Icarus: /tmp/hunt-iv2/side_effects/se_static_init.sv:2: sorry: Overriding the default variable lifetime is not yet supported.	equal
+side_effects/se_task_comb	same	100% of the bits known; 	equal
+side_effects/se_task_return	norun	Icarus: /tmp/hunt-iv2/side_effects/se_task_return.sv:2: error: Cannot "return" from tasks.	equal
+side_effects/se_var_then_call	same	0% of the bits known; 	equal
+side_effects/se_width_args	same	99% of the bits known; 	equal
+signs_widths/bitop_tree	same	100% of the bits known; 	equal
+signs_widths/carry_context	same	100% of the bits known; 	equal
+signs_widths/casts	same	100% of the bits known; 	equal
+signs_widths/const_folds	same	100% of the bits known; 	equal
+signs_widths/div_signs	same	100% of the bits known; 	equal
+signs_widths/inc_exprs	same	99% of the bits known; 	equal
+signs_widths/int_auto_shr	norun	Icarus: /tmp/hunt-iv2/signs_widths/int_auto_shr.sv:4: sorry: Overriding the default variable lifetime is not yet supported.	unwarned
+signs_widths/int_cond	DIFF	93% of the bits known; h at line 9: Icarus 0000000001111111111111111xxxxxxx, Verilator 11111111111111111111111111111111	equal
+signs_widths/int_div	DIFF	55% of the bits known; lt at line 40: Icarus 0, Verilator 1	equal
+signs_widths/int_func_shr	DIFF	80% of the bits known; q at line 85: Icarus 01111111111111111111111111001011, Verilator 11111111111111111111111111001011	unwarned
+signs_widths/int_mul	same	96% of the bits known; 	equal
+signs_widths/int_mul_wire	same	75% of the bits known; 	equal
+signs_widths/int_not_wire	DIFF	100% of the bits known; lt at line 0: Icarus 0, Verilator 1	equal
+signs_widths/int_port_shr	DIFF	92% of the bits known; h at line 19: Icarus 01111111111111111011000010000110, Verilator 11111111111111111011000010000110	unwarned
+signs_widths/int_reg_shr	DIFF	93% of the bits known; q at line 70: Icarus 00111111111111111111111111111111, Verilator 11111111111111111111111111111111	equal
+signs_widths/int_shl_shr	same	93% of the bits known; 	equal
+signs_widths/int_sum	same	83% of the bits known; 	equal
+signs_widths/int_to_64	same	84% of the bits known; 	equal
+signs_widths/int_wire_div8	DIFF	87% of the bits known; q at line 31: Icarus 00011111111111111111111111110000, Verilator 11111111111111111111111111110000	unwarned
+signs_widths/int_wire_lt	DIFF	84% of the bits known; q at line 40: Icarus 0, Verilator 1; g at line 40: Icarus 1, Verilator 0	equal
+signs_widths/int_wire_shr	DIFF	85% of the bits known; q at line 58: Icarus 00001111111111111111111111111111, Verilator 11111111111111111111111111111111	unwarned
+signs_widths/mixed_sign_cmp	same	100% of the bits known; 	equal
+signs_widths/neg_literals	same	100% of the bits known; 	equal
+signs_widths/pow_all	same	99% of the bits known; 	equal
+signs_widths/shift_by_wide	same	100% of the bits known; 	equal
+signs_widths/sshift_ctx	same	100% of the bits known; 	equal
+signs_widths/sshift_wide	same	100% of the bits known; 	equal
+signs_widths/unbased	same	100% of the bits known; 	equal
+start_order/so_comb_no_input	same	0% of the bits known; 	equal
+start_order/so_decl_chain	same	99% of the bits known; 	equal
+start_order/so_decl_forward	same	99% of the bits known; 	equal
+start_order/so_edge_at_start	same	100% of the bits known; 	equal
+start_order/so_edge_initial_write	DIFF	100% of the bits known; q at line 0: Icarus 00000001, Verilator 00000100	equal
+start_order/so_initial_comb	same	50% of the bits known; 	stopped
+start_order/so_initial_function	same	90% of the bits known; 	equal
+start_order/so_initial_input	same	100% of the bits known; 	stopped
+start_order/so_initial_two	same	100% of the bits known; 	equal
+start_order/so_initial_two_reversed	same	0% of the bits known; 	equal
+start_order/so_initial_wire	same	100% of the bits known; 	stopped
+start_order/so_initial_wire_decl	same	100% of the bits known; 	stopped
+start_order/so_latch_start	same	100% of the bits known; 	equal
+start_order/so_param_table	norun	Icarus: /tmp/hunt-iv2/start_order/so_param_table.sv:1: error: localparam must have a value.	equal
+start_order/so_reset_inside	same	99% of the bits known; 	equal
+start_order/so_reset_start	same	100% of the bits known; 	equal
+start_order/so_static_function	same	99% of the bits known; 	equal
+start_order/so_static_local	same	99% of the bits known; 	equal
+start_order/so_wire_decl_value	same	0% of the bits known; 	stopped
+struct_union/st_array	norun	Icarus: /struct_union/st_array.sv:5: assert: elab_expr.cc:2487: failed assertion base_index.size()+1 == net->packed_dimensions()	equal
+struct_union/st_enum	norun	Icarus: /tmp/hunt-iv2/struct_union/st_enum.sv:4: internal error: cannot synthesize expression: <netenum=0x557a76209e20>	equal
+struct_union/st_enum_bad	norun	Icarus: /tmp/hunt-iv2/struct_union/st_enum_bad.sv:3: syntax error	equal
+struct_union/st_enum_wide	same	100% of the bits known; 	stopped
+struct_union/st_func	norun	Icarus: /tmp/hunt-iv2/struct_union/st_func.sv:3: syntax error	equal
+struct_union/st_nested	norun	Icarus: hunt-iv2/struct_union/st_nested.sv:4: error: A reference to a wire or reg (`k') is not allowed in a constant expression.	equal
+struct_union/st_packed_array	norun	Icarus: uct_union/st_packed_array.sv:4: error: A reference to a wire or reg (`d['sd0]') is not allowed in a constant expression.	equal
+struct_union/st_pattern	norun	/tmp/hunt-iv2/struct_union/st_pattern.sv:5:35: Assignment pattern key is not a constant expression (IEEE 1800-2023 10.9)	no reference
+struct_union/st_signed_member	same	99% of the bits known; 	equal
+struct_union/st_unpacked	norun	Icarus: /tmp/hunt-iv2/struct_union/st_unpacked.sv:2: sorry: Unpacked structs not supported.	stopped
+struct_union/un_tagged_views	norun	Icarus: v2/struct_union/un_tagged_views.sv:4: error: A reference to a wire or reg (`k') is not allowed in a constant expression.	equal
+tables_and_order/to_case_const	same	100% of the bits known; 	equal
+tables_and_order/to_case_false	norun	Icarus printed 240 lines, Verilator 0 (code 1)	equal
+tables_and_order/to_case_hold	same	99% of the bits known; 	equal
+tables_and_order/to_case_mem	same	93% of the bits known; 	equal
+tables_and_order/to_case_nested	same	100% of the bits known; 	equal
+tables_and_order/to_case_overlap	same	100% of the bits known; 	equal
+tables_and_order/to_case_partial	same	100% of the bits known; 	equal
+tables_and_order/to_case_side	norun	Icarus: /tmp/hunt-iv2/tables_and_order/to_case_side.sv:1: sorry: Overriding the default variable lifetime is not yet supported.	equal
+tables_and_order/to_case_signed	same	100% of the bits known; 	equal
+tables_and_order/to_case_true	same	100% of the bits known; 	equal
+tables_and_order/to_case_vars	same	100% of the bits known; 	equal
+tables_and_order/to_case_wide	same	100% of the bits known; 	equal
+tables_and_order/to_loop_bits	same	87% of the bits known; 	two answers
+tables_and_order/to_loop_life	norun	Icarus: /tmp/hunt-iv2/tables_and_order/to_loop_life.sv:1: sorry: break statements not supported.	equal
+tables_and_order/to_loop_mem_blocking	norun	Icarus: nt-iv2/tables_and_order/to_loop_mem_blocking.sv:1: sorry: Overriding the default variable lifetime is not yet supported.	equal
+tables_and_order/to_loop_queue	same	84% of the bits known; 	equal
+tables_and_order/to_loop_queue_2d	same	0% of the bits known; 	equal
+tables_and_order/to_loop_queue_same	same	0% of the bits known; 	equal
+tables_and_order/to_loop_return	same	100% of the bits known; 	equal
+tables_and_order/to_mem_2d	same	76% of the bits known; 	equal
+tables_and_order/to_mem_blocking	same	99% of the bits known; 	equal
+tables_and_order/to_mem_same	same	97% of the bits known; 	equal
+tables_and_order/to_mem_wide	same	60% of the bits known; 	equal
+tables_and_order/to_reorder	same	100% of the bits known; 	equal
+tables_and_order/to_split_chain	same	95% of the bits known; 	equal
+tables_and_order/to_split_order	same	96% of the bits known; 	equal
+tables_and_order/to_split_task	same	98% of the bits known; 	equal
+tables_and_order/to_split_temp	same	97% of the bits known; 	equal
+tables_and_order/to_table_comb	same	100% of the bits known; 	equal
+tables_and_order/to_table_reg	same	94% of the bits known; 	equal
+tables_and_order/to_table_self	same	0% of the bits known; 	equal
+tables_and_order/to_table_signed	same	100% of the bits known; 	equal
+tables_and_order/to_table_state	DIFF	99% of the bits known; s at line 1: Icarus 000, Verilator 001; busy at line 7: Icarus 1, Verilator 0; done at line 7: Icarus 0, Verilator 1	equal
+twins/tw_blocking	same	100% of the bits known; 	equal
+twins/tw_clock_gates	same	98% of the bits known; 	equal
+twins/tw_edges	same	99% of the bits known; 	equal
+twins/tw_expression	same	100% of the bits known; 	equal
+twins/tw_init	same	100% of the bits known; 	equal
+twins/tw_init_feedback	same	100% of the bits known; 	equal
+twins/tw_init_plain	same	100% of the bits known; 	equal
+twins/tw_init_wire	same	100% of the bits known; 	equal
+twins/tw_instances	same	100% of the bits known; 	equal
+twins/tw_latch	same	100% of the bits known; 	equal
+twins/tw_latch_blocks	same	92% of the bits known; 	equal
+twins/tw_memories	norun	Icarus: /tmp/hunt-iv2/twins/tw_memories.sv:1: sorry: Assignment to an entire array or to an array slice is not yet supported.	equal
+twins/tw_never	same	99% of the bits known; 	equal
+twins/tw_partial	same	100% of the bits known; 	equal
+twins/tw_reset_value	same	99% of the bits known; 	equal
+twins/tw_same_name_scope	same	100% of the bits known; 	equal
+twins/tw_width	same	100% of the bits known; 	equal
+wire_before/wb_always_comb	DIFF	99% of the bits known; y at line 4: Icarus 00000000, Verilator 00101010	unwarned
+wire_before/wb_bits	same	99% of the bits known; 	equal
+wire_before/wb_both_blocking	same	99% of the bits known; 	equal
+wire_before/wb_both_nonblocking	same	99% of the bits known; 	equal
+wire_before/wb_condition	DIFF	80% of the bits known; y at line 46: Icarus 00000111, Verilator 10001111	unwarned
+wire_before/wb_function	DIFF	99% of the bits known; y at line 1: Icarus 10000001, Verilator 00000001	unwarned
+wire_before/wb_guarded	DIFF	99% of the bits known; y at line 4: Icarus 00000001, Verilator 10100010	unwarned
+wire_before/wb_instance	DIFF	99% of the bits known; y at line 1: Icarus 00000001, Verilator 10000001	unwarned
+wire_before/wb_loop	DIFF	99% of the bits known; y at line 1: Icarus 00000001, Verilator 00000010	unwarned
+wire_before/wb_memory_no_wire	same	85% of the bits known; 	equal
+wire_before/wb_memory_pointer	DIFF	89% of the bits known; q at line 25: Icarus 00000000, Verilator 00000110	unwarned
+wire_before/wb_memory_read	DIFF	77% of the bits known; q at line 49: Icarus 00001100, Verilator 00000000	unwarned
+wire_before/wb_next_state	DIFF	99% of the bits known; s at line 1: Icarus 00, Verilator 01; done at line 4: Icarus 0, Verilator 1	unwarned
+wire_before/wb_no_wire	same	99% of the bits known; 	equal
+wire_before/wb_reset	DIFF	75% of the bits known; y at line 64: Icarus 00000001, Verilator 00000000	unwarned
+wire_before/wb_same	DIFF	99% of the bits known; y at line 4: Icarus 00000000, Verilator 11111111	unwarned
+wire_before/wb_same_if	DIFF	97% of the bits known; y at line 7: Icarus 00000001, Verilator 01110111	unwarned
+wire_before/wb_shift	same	99% of the bits known; 	equal
+wire_before/wb_two_regs	DIFF	99% of the bits known; y at line 1: Icarus 00000000, Verilator 00000001	unwarned
+wire_before/wb_via_local	DIFF	99% of the bits known; y at line 1: Icarus 00000001, Verilator 00000101	unwarned
+wire_inside/wi_comb_chain	same	100% of the bits known; 	equal
+wire_inside/wi_comb_if	same	100% of the bits known; 	equal
+wire_inside/wi_comb_partial	same	100% of the bits known; 	equal
+wire_inside/wi_comb_partial_twice	same	100% of the bits known; 	equal
+wire_inside/wi_comb_read_before	DIFF	100% of the bits known; y at line 0: Icarus 00000001, Verilator 00000000	equal
+wire_inside/wi_comb_twice	DIFF	100% of the bits known; y at line 0: Icarus 00000110, Verilator 00000001	equal
+wire_inside/wi_edge_array	same	99% of the bits known; 	unwarned
+wire_inside/wi_edge_bits	same	99% of the bits known; 	equal
+wire_inside/wi_edge_blocking	same	99% of the bits known; 	unwarned
+wire_inside/wi_edge_blocking_two	same	0% of the bits known; 	unwarned
+wire_inside/wi_edge_clear	same	99% of the bits known; 	unwarned
+wire_inside/wi_edge_comb_block	DIFF	98% of the bits known; q at line 4: Icarus 10000001, Verilator 11011110	unwarned
+wire_inside/wi_edge_function	same	99% of the bits known; 	unwarned
+wire_inside/wi_edge_loop	same	0% of the bits known; 	unwarned
+wire_inside/wi_edge_port	DIFF	99% of the bits known; q at line 4: Icarus 10000011, Verilator 10000110	unwarned
+wire_inside/wi_edge_two_blocks	same	0% of the bits known; 	equal
+wire_inside/wi_initial	same	100% of the bits known; 	equal
+wire_inside/wi_latch	same	99% of the bits known; 	equal
+wire_inside/wi_star_twice	same	100% of the bits known; 	equal

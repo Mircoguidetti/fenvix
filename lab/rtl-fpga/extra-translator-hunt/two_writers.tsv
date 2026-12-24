@@ -1,6 +1,6 @@
 group	judge	part	unwarned	two answers	stopped	no reference	different	partial	equal	slow	broken	circuits not tried
 other_edge	normal	0/4	0	0	0	0	0	0	455	0	0	0
 clock2	normal	0/4	0	0	0	0	0	0	455	0	0	0
-clock2_together	normal	0/4	0	18	0	0	0	0	440	0	0	0
 reset_too	normal	0/4	0	19	0	0	0	0	440	0	0	0
 same_edge	normal	0/4	0	15	0	0	0	0	440	0	0	0
+clock2_together	normal	0/4	0	15	0	0	0	0	440	0	0	0

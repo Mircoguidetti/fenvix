@@ -4,7 +4,7 @@ Ogni giro è un'altra istanza di Claude, nuova, con solo i file e la domanda, se
 
 | Giro | Commit letto | Critici | Alti | Medi | Bassi | Esito |
 |---|---|---|---|---|---|---|
-| 1 | la consegna delle 19:30 UTC circa | 0 | 0 | 4 | 6 | pulito |
+| 1 | un commit prima di `4c7b6ad9`, che contiene le correzioni | 0 | 0 | 4 | 6 | pulito |
 | 2 | `babcf36e` | 0 | 0 | 1 | 2 | pulito |
 
 ## Giro 1
