@@ -28,16 +28,25 @@ and $typename.
 Since round 34: a file before the chip that includes the chip's header and then gives one of its macros another value,
 and a second header, with a guard, that gives STEP a value, always or if nobody did (its guard can be defined by hand too).
 
+Round 36 (the wrapper repeats the chip's directives, directives.py) added, from generators of their own that really
+change with the seed (the ones of rounds 31 and 34 took a word of the generator's state that hardly does): strings in
+macro values and in a macro of the header (also with a backslash, which the wrapper cannot compare), an `ifdef in the
+arguments of a macro, the sub-module opened and closed by macros and in a file of its own, `begin_keywords, a chip file
+without a last newline, an `include of a missing file in a branch not taken, a `timescale in the second header, that
+header read inside the module, and a `timescale after the header in the file before the chip.
+
 Classes: same (same lines), stop (the wrapper does not compile and an error line has a FNX_GUSCIO name, or, from
 round 30, Verilator's "Found definition of 'N' as a GENBLOCK" on an inner name of the chip), stop_run (the wrapper
 stops while running with its own message), genera_stop (genera.py
 stops on the chip), discard (the chip itself does not build or run with that bench: no reference), WRONG (both run
 and the lines differ), WRONG_BUILD (the chip builds and the wrapper does not, without a FNX_GUSCIO_FERMO name).
 verilator_error (an internal error of Verilator 5.054 that the chip has too if it uses $fatal).
-WRONG and WRONG_BUILD are defects to look at; each case keeps its files in WORK/sSEED/.
+GENERA_ERROR (genera.py ends with a Python error).
+WRONG, WRONG_BUILD and GENERA_ERROR are defects to look at; each case keeps its files in WORK/sSEED/.
 
 Usage: fuzz_env.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [--variants 4] [-j 3]
-Writes WORK/summary.txt (one line per case) and prints the counts. Exit 1 if there is a WRONG or WRONG_BUILD.
+Writes WORK/summary.txt (one line per case) and prints the counts. Exit 1 if there is one of
+them, or no case with the same lines.
 """
 import argparse
 import concurrent.futures
@@ -56,7 +65,7 @@ ENGINE = os.path.join(HERE, '..', 'fase2', 'modello', 'motore.cpp')
 
 NAMES = ['A', 'B', 'STEP', 'SEL', 'H_VH', 'TB_LONG', 'VERILATOR', 'SV_COV_OK', 'A_ON']
 # mostly numbers, so that most chips build; a macro name, a bare name and nothing now and then
-VALUES = ["8'd1", "8'd2", "8'd3", "8'd5", "8'd9"] * 3 + ['`A', '`B', 'A', 'STEP', '']
+VALUES = ["8'd1", "8'd2", "8'd3", "8'd5", "8'd9"] * 3 + ['`A', '`B', 'A', 'STEP', '', '"A"', '{4\'d2, 4\'d1}']
 
 
 def directives(r, depth=0, n=None):
@@ -117,7 +126,7 @@ def use_of(x):
     return f'`ifdef {x} $display("{x}=%s", `FZ_STR(`{x})); `else $display("no {x}"); `endif'
 
 
-def chip(r):
+def chip(r, seed):
     """-> (files {name: text}, chip file names in order, top)."""
     files = {}
     head = directives(r)
@@ -130,8 +139,8 @@ def chip(r):
     param = r.random() < 0.3
     cnt = r.random() < 0.4
     pkg_after = pkg and r.random() < 0.4
-    # an own generator, so the seeds of the earlier rounds still make the same chips
-    enum = pkg and not pkg_after and random.Random(r.getstate()[1][0]).random() < 0.6
+    own = random.Random(f'{seed} chip')
+    enum = pkg and not pkg_after and own.random() < 0.6
     end_dir = r.choice(['', '', '', ' `default_nettype wire', ' `unconnected_drive pull1', ' `nounconnected_drive',
                         ' `timescale 1us/1ns'])
     pkg_lines = []
@@ -149,10 +158,17 @@ def chip(r):
                                "`resetall localparam [7:0] FZ_UNIT = 8'd4;"]))
     if pkg and not pkg_after:
         lines += pkg_lines
+    sub_lines, macro_sub, sub_file = [], own.random() < 0.3, own.random() < 0.3
     if sub:
-        lines += ['module fz_sub(input [7:0] a, output [7:0] y);', "  assign y = a + 8'd16;",
-                  'endmodule' + (' : fz_sub' if label else '') +
-                  r.choice(['', ' /*verilator lint_off UNUSEDSIGNAL*/']) + r.choice(['', end_dir])]
+        sub_lines = ['module fz_sub(input [7:0] a, output [7:0] y);', "  assign y = a + 8'd16;",
+                     'endmodule' + (' : fz_sub' if label else '') +
+                     r.choice(['', ' /*verilator lint_off UNUSEDSIGNAL*/']) + r.choice(['', end_dir])]
+        if macro_sub:
+            sub_lines = ['`define FZ_MOD(n) module n(input [7:0] a, output [7:0] y);', '`define FZ_END endmodule',
+                         '`define FZ_NAME(x) fz_``x', '`FZ_MOD(`FZ_NAME(sub))', *sub_lines[1:-1],
+                         '`FZ_END' + sub_lines[-1][len('endmodule'):]]
+        if not sub_file:
+            lines += sub_lines
     lines += [f"module fz{' #(parameter [7:0] P = 8' + chr(39) + 'd1)' if param else ''}"
               f"(input clk, input [7:0] d, output reg [7:0] q{', output fz_pkg::e_t e' if enum else ''});", *body,
               '`ifdef STEP', '  localparam [7:0] K = `STEP;', '`else', "  localparam [7:0] K = 8'd1;", '`endif',
@@ -163,26 +179,52 @@ def chip(r):
         lines += ["  reg [7:0] fz_cnt = 8'h00;", "  always @(posedge clk) fz_cnt <= fz_cnt + 8'd1;"]
     if enum:
         lines += ['  initial e = fz_pkg::E1;', '  always @(posedge clk) e <= fz_pkg::e_t\'(d[7:6] + e + 2\'d1);']
+    pick, log, inside = own.random() < 0.25, own.random() < 0.3, own.random() < 0.15
+    if pick:
+        lines = ['`define FZ_PICK(a) a', '`define FZ_SEL(n, a, b) `ifdef n a `else b `endif', *lines]
+    if log:
+        lines += ['  always @(posedge clk) begin `FZ_LOG("q")', '  end']
+        lines = [own.choice(['`define FZ_LOG(m) if (0) $display("%s", m);', '`define FZ_LOG(m) if (0) $display("%s\\n", m);']),
+                 *lines] if own.random() < 0.5 else lines
     lines += ["  initial q = 8'h00;", '  always @(posedge clk) q <= y + K + J' + (' + fz_pkg::PK' if pkg else '') +
-              (' + P' if param else '') + ';',
+              (' + P' if param else '') + (own.choice([
+                  " + `FZ_PICK(`ifdef A 8'd1 `else 8'd2 `endif)", f" + `FZ_SEL({own.choice(NAMES)}, 8'd1, 8'd2)"]) if pick else '') +
+              ';',
               'endmodule' + (' : fz' if label else '') + end_dir, *(pkg_lines if pkg_after else []), *tail]
     files['fz.v'] = '\n'.join(lines) + '\n'
     # the header, included by some chips and some benches (with a guard)
     files['fz_h.vh'] = '\n'.join(['`ifndef H_VH', '`define H_VH', *directives(r, n=r.randint(1, 3)), '`endif']) + '\n'
-    # an own generator, so the seeds of the earlier rounds still make the same chips
-    own = random.Random(r.getstate()[1][1])
-    if own.random() < 0.4:
+    if log or own.random() < 0.4:
         step = own.choice(["`define STEP 8'd6", "`define STEP 8'd6", "`ifndef STEP\n`define STEP 8'd6\n`endif"])
-        files['fz_g.vh'] = f'`ifndef G_VH\n`define G_VH\n{step}\n`define G_ONLY 1\n`endif\n'
-        files['fz.v'] = '`include "fz_g.vh"\n' + files['fz.v']
+        extra = [own.choice(['`timescale 1ns/1ps', '`timescale 1us/1ns'])] if own.random() < 0.3 else []
+        if log and '`define FZ_LOG' not in files['fz.v']:
+            extra.append(own.choice(['`define FZ_LOG(m) if (0) $display("%s", m);',
+                                     '`define FZ_LOG(m) \\\n  if (0) $display("%s\\n", m);']))
+        files['fz_g.vh'] = '\n'.join(['`ifndef G_VH', '`define G_VH', step, '`define G_ONLY 1', *extra, '`endif']) + '\n'
+        if inside:      # read inside the module, before its first line
+            at = files['fz.v'].index('\n', files['fz.v'].index('output reg [7:0] q')) + 1
+            files['fz.v'] = files['fz.v'][:at] + '`include "fz_g.vh"\n' + files['fz.v'][at:]
+        else:
+            files['fz.v'] = '`include "fz_g.vh"\n' + files['fz.v']
     order = ['fz.v']
     if r.random() < 0.2:   # a second chip file after the first one
         files['fz2.v'] = '\n'.join(directives(r, n=r.randint(1, 3))) + '\n'
         order.append('fz2.v')
+    if sub and sub_file:
+        files['fz_sub.v'] = '\n'.join(sub_lines) + '\n'
+        order.insert(own.choice([0, len(order)]), 'fz_sub.v')
+    if own.random() < 0.15:
+        files['fz.v'] = '`ifdef FZ_VENDOR\n`include "fz_vendor_missing.vh"\n`endif\n' + files['fz.v']
+    if not pkg and own.random() < 0.15:
+        for n in order:
+            files[n] = f'`begin_keywords "{own.choice(["1364-2005", "1800-2009"])}"\n' + files[n] + '`end_keywords\n'
+    if own.random() < 0.2:
+        n = own.choice(order)
+        files[n] = files[n].rstrip('\n')
     return files, order, 'fz'
 
 
-def bench(r, sub_clash, pkg, feats=()):
+def bench(r, own, sub_clash, pkg, feats=()):
     """-> (before file text or None, bench text, extra Verilator options)."""
     before = None
     if r.random() < 0.6:
@@ -192,14 +234,15 @@ def bench(r, sub_clash, pkg, feats=()):
         if pkg and r.random() < 0.3:
             b += ['package fz_pkg;', "  localparam [7:0] PK = 8'd7;", 'endpackage']
         before = '\n'.join(b) + '\n'
-    own = random.Random(r.getstate()[1][1])     # round 34
     k = own.random()
     if k < 0.3:
         h = 'fz_g.vh' if 'header2' in feats and own.random() < 0.7 else 'fz_h.vh'
-        x = 'STEP' if h == 'fz_g.vh' and own.random() < 0.7 else own.choice(NAMES)
+        x = own.choice(['STEP', 'STEP', 'STEP', 'G_ONLY', *(['FZ_LOG(m)'] if 'log' in feats else [])]) \
+            if h == 'fz_g.vh' and own.random() < 0.7 else own.choice(NAMES)
         lines = [f'`include "{h}"',
-                 *([f'`undef {x}'] if own.random() < 0.7 else []),
-                 *([f'`define {x} {own.choice(VALUES)}'] if own.random() < 0.8 else [])]
+                 *([f'`undef {x.partition("(")[0]}'] if own.random() < 0.7 else []),
+                 *([f'`define {x} {own.choice(VALUES) if "(" not in x else ""}'] if own.random() < 0.6 else []),
+                 *([own.choice(['`timescale 1ns/1ps', '`timescale 10ns/1ns'])] if own.random() < 0.3 else [])]
         before = (before or '') + '\n'.join(lines) + '\n'
     elif k < 0.4 and 'header2' in feats:
         before = (before or '') + '\n'.join(f'`define {x}' for x in own.choice([['G_VH'], ['G_VH', 'H_VH'],
@@ -270,21 +313,22 @@ def one_seed(seed, genera, work, variants, lib):
     d = os.path.join(work, f's{seed}')
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
-    files, order, top = chip(r)
+    files, order, top = chip(r, seed)
     for n, t in files.items():
         open(os.path.join(d, n), 'w').write(t)
     g = subprocess.run([PYTHON, '-I', genera, '--top', top, '--verilog', *order, '-o', 'gen'], capture_output=True,
                        text=True, cwd=d)
     open(os.path.join(d, 'genera.log'), 'w').write(g.stdout + g.stderr)
     res = []
-    sub_clash = 'module fz_sub' in files['fz.v']
+    everything = '\n'.join(files.values())
+    sub_clash = 'fz_sub s(' in files['fz.v']
     pkg = 'package fz_pkg' in files['fz.v']
     for v in range(variants):
-        feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'module fz_sub'),
+        feats = {f for f, s in (('param', '#(parameter [7:0] P'), ('cnt', 'fz_cnt'), ('sub', 'fz_sub s('), ('log', '`FZ_LOG('),
                                    ('header2', '`include "fz_g.vh"'),
                                    ('enum', 'output fz_pkg::e_t e'))
-                 if s in files['fz.v']}
-        before, tb, opts = bench(r, sub_clash, pkg, feats)
+                 if s in everything}
+        before, tb, opts = bench(r, random.Random(f'{seed} bench {v}'), sub_clash, pkg, feats)
         pre = []
         if before is not None:
             open(os.path.join(d, f'before{v}.sv'), 'w').write(before)
@@ -294,6 +338,9 @@ def one_seed(seed, genera, work, variants, lib):
         c, cout = build_run(d, f'chip{v}', pre + order + [f'tb{v}.sv'], opts)
         if c != 'ok':
             res.append((seed, v, 'discard', c))
+            continue
+        if g.returncode and 'Traceback' in g.stderr:
+            res.append((seed, v, 'GENERA_ERROR', g.stderr.strip().splitlines()[-1][:160]))
             continue
         if g.returncode:
             why = [y for y in (g.stdout + g.stderr).splitlines() if y.startswith('genera.py:')]
@@ -354,7 +401,7 @@ def main():
                 s.write(f's{seed} v{v} {cls} {note}\n')
                 s.flush()
     print(' '.join(f'{k} {v}' for k, v in sorted(counts.items())))
-    return 1 if counts.get('WRONG') or counts.get('WRONG_BUILD') else 0
+    return 1 if not counts.get('same') or any(counts.get(k) for k in ('WRONG', 'WRONG_BUILD', 'GENERA_ERROR')) else 0
 
 
 if __name__ == '__main__':

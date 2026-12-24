@@ -4,11 +4,15 @@ suite nomi-rotto
 suite largo largo-piu segno x
 suite pico
 scope 1:99
-scope 4000:4099
-scope 4100:4199
-scope 4200:4299
-env 5100:5149
-env 5150:5199
-env 5200:5249
-env 5250:5299
-env 5300:5349
+scope 4300:4399
+scope 4400:4499
+env 6000:6049
+env 6050:6099
+env 6100:6149
+env 6150:6199
+env 6200:6249
+env 6250:6299
+env 6300:6349
+env 6350:6399
+env 6400:6449
+env 6450:6499
