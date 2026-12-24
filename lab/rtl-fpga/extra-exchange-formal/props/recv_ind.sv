@@ -340,6 +340,7 @@ module recv_ind (
         default: ;
       endcase
     end
+    (* keep *) wire [4:0] case_ti = ti[t];             // some proofs go case by case over it
     wire [6:0] arr = dut.t_arrived[ti[t]], don = dut.t_done[ti[t]];
     wire in4 = dut.r4_v && dut.r4_t == ti[t];
     wire [BB:0] tbk = dut.w - base[ti[t]];

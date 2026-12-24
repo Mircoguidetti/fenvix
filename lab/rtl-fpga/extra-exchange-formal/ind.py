@@ -167,11 +167,14 @@ def main():
     for g in [g for g in wanted if g in known]:
         lines.append(f"{g}\tproved\t{known[g]}")
     # `near` of the job: {name: (patterns in the state before, patterns in the same state)}: the hypotheses which are surely needed for this property, given to
-    # the solver from the beginning. The patterns are for the full names; # is the number of the copy (the first one, for loops inside loops)
+    # the solver from the beginning. The patterns are for the full names; # is the number of the copy, @ that of the inner loop
     full = [(m[2], int(m[1])) for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M)]
     def near(g):
-        n = re.search(r"\[(\d+)\]", g)
-        return tuple([i for h, i in full if any(re.fullmatch(x.replace("#", n[1] if n else r"\d+"), h) for x in p)] for p in job.get("near", {}).get(bare(g), ((), ())))
+        n = re.findall(r"\[(\d+)\]", g) or [r"\d+"]
+        return tuple([i for h, i in full if any(re.fullmatch(x.replace("#", n[0]).replace("@", n[-1]), h) for x in p)] for p in job.get("near", {}).get(bare(g), ((), ())))
+    def split(g):
+        c = job.get("cases", {}).get(bare(g))
+        return c and (c[0].replace("#", (re.findall(r"\[(\d+)\]", g) or [""])[0]), c[1])
     copies = {}
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
         copies.setdefault(bare(m[2]), {}).setdefault(m[2], []).append(int(m[1]))
@@ -182,7 +185,7 @@ def main():
         todo = [(g, i, first) for g, i in wanted.items() if g not in known]
         while todo:
             again = []
-            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g), job.get("cases", {}).get(bare(g))) for g, i, t in todo]):
+            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g), split(g)) for g, i, t in todo]):
                 if res not in ("proved", "NOT INDUCTIVE") and dict((g, t) for g, i, t in todo)[name] < last:
                     again += [(c, i, last) for c, i in (copies[name].items() if len(copies.get(name, {})) > 1 else [(name, wanted[name])]) if c not in known]
                     lines += [f"{c}\tproved\t{known[c]}" for c in copies.get(name, {}) if c in known]

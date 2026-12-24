@@ -507,8 +507,8 @@ module send_ind (
     if (loc == Y2) i_t_y2: assert (dut.y2_end && rec_ok(dut.y2_l) && fv2 && t_s == f2);
     if (loc == Y3) i_t_y3: assert (dut.y3_end && rec_ok(dut.y3_l) && dut.y3_s == t_s);
     if (loc == LF) i_t_lf: assert (7'(6'(tl - dut.dr[5:0])) < lots && rec_ok(dut.lf[tl][32 +: BL]) && dut.lf[tl][31:0] == t_s);
-    if (loc == C0) i_t_c0: assert (dut.c0_v && dut.c0_p == wp && dut.c0_l == cv);
-    if (loc == CM) i_t_cm: assert (5'(ci) < dut.cr_n[wp]);
+    if (loc == C0) i_t_c0: assert (kind && dut.c0_v && dut.c0_p == wp && dut.c0_l == cv);
+    if (loc == CM) i_t_cm: assert (kind && 5'(ci) < dut.cr_n[wp]);
     if (loc == Z1) i_t_z1: assert (dut.z1_v && m_ok(dut.z1_m) && hok0(dut.z1_h) && dut.z1_s == t_s);
     if (dut.z1_v) i_z1c: assert (dut.z1_h[191:160] == 0);
     if (loc == Z2) i_t_z2: assert (dut.z2_v && m_ok(dut.z2_m) && hok0(dut.z2_h) && dut.z2_s == dut.crc_advance(t_s) && dut.z2_p == dut.crc_pieces(dut.z2_h) && dut.z2_h[191:160] == 0);
