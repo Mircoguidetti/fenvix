@@ -50,7 +50,7 @@ Conta come chip un progetto intero con una sua funzione. Non contano un pezzo, u
 
 **Ci sono abbastanza chip?**
 - **Medi: non lo so ancora.** Ne servono 222, e fino a 120 di scorta. Dei 10 misurati, 9 sono medi, ma li avevamo scelti noi. C0 ne misura 40 presi a caso dagli elenchi; se non bastano si riduce prima la scorta, poi il lavoro, mai l'esame. Uno studio ha usato 247 progetti Verilog e SystemVerilog e 48 Chisel ([MHRC-Bench](https://arxiv.org/html/2601.03708v1)); Open MPW di Google ne ha circa 250 ([Google](https://opensource.googleblog.com/2022/05/Build+Open+Silicon+with+Google.html)).
-- **Grandi: bastano per un esame, forse non per due.** Ne servono 20 fino al primo esame e 28 con la riserva. Ho 31 nomi:
+- **Grandi: bastano per un esame, forse non per due.** Ne servono 20 fino al primo esame e 28 con la riserva. Ho 31 nomi. Dal 24/12 OpenTitan serve come misura (`../opentitan/PIANO.md`): occupa uno degli 8 posti di lavoro e non può stare in un esame. Restano 30 nomi per gli altri 27 posti:
   - 9 con la taglia pubblicata: Snitch (1,5 milioni di celle), Gemmini, NVDLA (500.000, solo alcune parti), BlackParrot, Nyuzi, Eyeriss v2, una rete neurale di NNgen, Coral NPU, Vortex ([HighTide](https://arxiv.org/pdf/2606.04126));
   - 22 da misurare: Rocket a 64 core (nostro), CVA6, OpenPiton, OpenTitan, Caliptra, Ara, VeeR, bsg_manycore, ESP, HERO, PULPissimo, X-HEEP, VeriGPU, vroom, garnet, VTA, openwifi, XiangShan ([elenco](https://github.com/apsarras/awesome-opensource-hardware)); BOOM, MemPool, OpenC910 e Tenstorrent, che in quell'elenco non ci sono. lr10 non conta: è un Rocket con più core;
   - XiangShan forse non ci sta: ha 6,2 milioni di nodi ([GSIM](https://arxiv.org/html/2508.02236v1)) e noi ne reggiamo circa 5-6 milioni. Altri cadranno.

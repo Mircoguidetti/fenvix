@@ -1,0 +1,4 @@
+processes: {'initial': 4819, 'edge': 14045, 'comb': 368909}
+bits written on an edge, memories included: 12871777
+23	initial	VALUEPLUSARGS is not supported	line 260241
+edges: 24457 different conditions that start processes

@@ -24,7 +24,7 @@ OpenTitan, un chip aperto, pubblica i tempi delle sue prove fatte con VCS ([rapp
 | 20 kHz | 4,4×; 10,8× | 1,9×; 4,1× |
 | 64 kHz | 4,8×; 14,4× | 2,0×; 4,7× |
 
-"Con i pacchetti" vuol dire banco 4 volte più leggero, per noi e per VCS: mai misurato. La tabella conta solo la corsa. La compilazione è a parte, e nei test da 2 ore pesa molto; le soglie di `COSTO-CLIENTE.md` la contano già.
+"Con i pacchetti" vuol dire banco 4 volte più leggero, per noi e per VCS: è un'ipotesi. La tabella conta solo la corsa. La compilazione è a parte, e nei test da 2 ore pesa molto; le soglie di `COSTO-CLIENTE.md` la contano già. **Primo dato misurato (24/12 sera, `../uvm-packets/RISULTATI.md`):** con 22 agenti il banco di oggi, corretto, costa 17,1 µs per ciclo; con i pacchetti il lavoro di UVM costa 0,8-1,8 µs (da circa 10 a 20 volte meno), o 10,5 con la regola prudente (1,6 volte meno). Con il motore a 5,5× il 4× contro Verilator si raggiunge nel primo caso, non è provato nel secondo. Il banco è misurato in Verilator e portato su lr10 come stima, senza il motore vero.
 
 **Che cosa vuol dire:** contano il peso del banco e la velocità del motore.
 - Senza pacchetti, con un banco al 20% o più, 5 volte non si raggiunge con nessun motore.
@@ -57,12 +57,14 @@ I kHz di GEM non si confrontano con i nostri: il loro Verilator fa 2,5 kHz su Ge
 | Rifare i chip di GEM | solo in parte: il loro OpenPiton è un progetto interno di NVIDIA, e le configurazioni degli altri non sono scritte |
 | Simulatore di AMD (xsim) | gratis: prova che il collegamento funziona, non dice la velocità di VCS |
 
-## Proposta sulla condizione di lancio con UVM (la decide Mirco)
+## Condizione di lancio con UVM (sì di Mirco, 24/12/2026, 18:50)
 **5 volte VCS sulla corsa, banco UVM compreso e compilazione esclusa, su un chip grande.** La compilazione è già contata nella soglia. Dal lancio al risultato, con la compilazione di lr10, sono circa 2,7 volte a 4 ore e 3,5 a 8 ore: al cliente si dicono tutti e due i numeri. Sostituisce il 2,45× contro Verilator. Vale per 8 FPGA, test da 4 a 8 ore, una corsa per compilazione, a 23 $/h. Fuori da qui la soglia cambia: circa 7-8 volte a 2 ore, 5-6 a 10 ore, 10-12 a 24 ore; su una FPGA, con test da 4 ore, 2,3-2,4 volte. VCS vuol dire il più veloce che il cliente può usare: a 1 core o su più core con HyperSim, con il banco di oggi o con gli stessi pacchetti nostri.
 
 Sono due passaggi:
-1. **Per andare da un cliente:** 4 volte il miglior Verilator, banco UVM compreso, misurato da noi su FPGA vera, e almeno 5 volte il suo VCS nel nostro conto, fatto con i suoi tempi e con il peso del suo banco, se la sua licenza gli permette di dirli. Sotto la soglia non ci presentiamo.
-2. **Per vendere:** 5 volte misurate da lui, in privato, se la sua licenza lo permette.
+1. **Per andare da un cliente:** 4 volte il miglior Verilator, banco UVM compreso, misurato da noi su FPGA vera. Sotto il 4× non ci presentiamo.
+2. **Per vendere sul chip grande:** 5 volte VCS, banco compreso, misurate da lui, in privato, se la sua licenza lo permette. Se non lo permette il 5× resta non provato: non si vende, e decide Mirco.
+
+Fra i due passaggi (deciso da Claude, da rivedere): se il cliente può darci i suoi tempi e il peso del suo banco, facciamo prima il conto in casa. Se non dà 5×, la prova non si propone.
 
 Che cosa controllare prima, in quest'ordine:
 1. la nostra velocità su una FPGA vera;
