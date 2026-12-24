@@ -66,7 +66,8 @@ job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla")
 
 RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove",
-            uses={"i_hd2": ["i_pc0"], "i_hd3": ["i_pc0", "pl.i_cf1", "i_hd2"], "i_ld": ["i_hd1", "i_hd2", "i_hd3"], "i_hc2": ["i_hp1", "i_hp2"]})
+            uses={"i_hd2": ["i_pc0"], "i_hd3": ["i_pc0", "pl.i_cf1", "i_hd2"], "i_ld": ["i_hd1", "i_hd2", "i_hd3"], "i_hc2": ["i_hp1", "i_hp2"],
+                  "id.i_bk2": ["id.i_bk", "id.i_where", "id.i_arr", "id.i_fin", "id.i_len", "i_q", "i_ak"]})
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **RIND, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
@@ -207,3 +208,54 @@ job("consegna-cover", **CON, defs={"COVER": 1}, without=["a_*"], mode="cover", d
 PAS = dict(top="passo_props", files=[C4 + "fnx4_passo.sv", P + "passo_props.sv"], read="read_slang --threads 1 --top passo_props")
 job("passo-bmc", **PAS, mode="bmc", depth=30, engine="smtbmc yices")
 job("passo-cover", **PAS, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine="smtbmc yices")
+
+# faults of the three modules of the core v4: (job, file, [(name, text, broken text, property, depth)])
+for _job, _file, _list in [
+    ("raccolta-bmc", "fnx4_raccolta.sv", [
+        ("when", "(rel == 0 && ta > p_quando)", "(rel == 0 && ta >= p_quando)", "a_when", 8),
+        ("step", "if (parte && finale) kw <= kw + 1;", "if (parte) kw <= kw + 1;", "a_step", 10),
+        ("lag", "- ((parte && finale) ? 3'sd1 : 3'sd0);", ";", "a_lag", 14),
+        ("stable", "wire  scorre = !tx_v || tx_pronto;", "wire  scorre = 1'b1;", "a_stable", 12),
+        ("row", "wire  ultima_r = (riga + 1'b1) ==", "wire  ultima_r = riga ==", "a_row", 12),
+        ("lot", "tx_lotto <= d_capo[fl_lotto][23:8];", "tx_lotto <= 16'(fl_lotto);", "a_lot", 12),
+        ("real", "wire  c_e = fw != fr;", "wire  c_e = 1'b1;", "a_real", 8),
+        ("k", "{corsa, b_k, b_inizio, b_lotto}", "{corsa, kw, b_inizio, b_lotto}", "a_k", 14),
+        ("word", "? testa[DT][p.corsie", "? x_testa[p.corsie", "a_word", 14),
+        ("word-row", "b_ind <= inizio[a_lotto] + HB'(a_riga);", "b_ind <= inizio[a_lotto];", "a_word", 14),
+        ("pops", " && pu[45 + 18*i]) togli", ") togli", "a_pops", 10),
+        ("empty", "&& !in_viaggio && !a_v && !b_v;", "&& !in_viaggio && !a_v;", "a_empty", 12)]),
+    ("consegna-bmc", "fnx4_consegna.sv", [
+        ("exit-real", "assign ce[i] = quanti[i] != 0;", "assign ce[i] = 1'b1;", "a_exit_real", 10),
+        ("whole", "wire i_fine = i_v && i_ultima;", "wire i_fine = i_v;", "a_whole", 12),
+        ("enters", "(d_k == 1 && s_tipo != T_STATO);", "(d_k == 1);", "a_enters", 14),
+        ("enters-state", "wire cambiato = stato != stato_q || j_su_q;", "wire cambiato = j_su_q;", "a_enters", 14),
+        ("thrown", "wire butta = decide && !nuova && vecchia;", "wire butta = decide && vecchia;", "a_thrown", 12),
+        ("one-way", "wire entra = decide && !nuova && !vecchia && aperto;", "wire entra = decide && !nuova && aperto;", "a_one_way", 12),
+        ("word", "c_copia <= sc[0] ^ (s_tipo == T_STATO);", "c_copia <= sc[0];", "a_word", 18),
+        ("word-row", "HB'(pu[9:0]));", "HB'(0));", "a_word", 18),
+        ("ready", "assign pronto_stato = ef.stato;", "assign pronto_stato = 1'b0;", "a_ready", 18),
+        ("ends", "assign pronto_v = ef.v && ef.ultimo && !ef.ferm;", "assign pronto_v = ef.v && !ef.ferm;", "a_ends", 18),
+        ("stop", "{e2.ferm ? 5'd0 : e2_par[i], 4'b0}", "{e2_par[i], 4'b0}", "a_stop", 18),
+        ("quiet", "assign ferma = fase != CONSEGNA && !scrive && !entra;", "assign ferma = fase != CONSEGNA && !entra;", "a_quiet", 20),
+        ("only", "e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];", "e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto;", "a_only", 18),
+        ("cr-owed", "wire [2:0] su = {2'b0, butta && sl", "wire [2:0] su = {2'b0, esce && sl", "a_cr_owed", 18),
+        ("cr-known", "cr_lotto <= d_capo[cc[LB-1:0]][23:8];", "cr_lotto <= d_capo[sl][23:8];", "a_cr_known", 18),
+        ("cr-stable", "else if (!cr_v || cr_pronto) begin\n      cr_v", "else begin\n      cr_v", "a_cr_stable", 18),
+        ("places", "assign e_arrivo = i_fine && quanti[i_l] == q_max;", "assign e_arrivo = i_fine && quanti[i_l] + 3'd1 == q_max;", "a_places", 12)]),
+    ("passo-bmc", "fnx4_passo.sv", [
+        ("state", "wire via = stato == CORSA && (", "wire via = stato != FERMO && (", "a_state", 12),
+        ("order", "t <= via_fine ? '0 : t + 1'b1;", "t <= t + 1'b1;", "a_order", 16),
+        ("arrived", "|| (pronti[lv] != 0);", "|| 1'b1;", "a_arrived", 20),
+        ("arrived-once", "pr_giu = prende && lv", "pr_giu = 1'b0 && lv", "a_arrived", 24),
+        ("credit", "occupati[lv] < q_max;", "occupati[lv] <= q_max;", "a_credit", 22),
+        ("pause", "(HMAX > 1) ? HMAX - 1 : 0;", "0;", "a_pause", 16),
+        ("fine", "wire via_fine = via && t", "wire via_fine = t", "a_fine", 14),
+        ("close", "(!ha_fermata || f_v[j[0]]);", "1'b1;", "a_close", 16),
+        ("word", "parola <= f_w[j[0]];", "parola <= f_w[!j[0]];", "a_word", 18),
+        ("end", "(n_corsa + 1 == n_vcycle);", "(n_corsa == n_vcycle);", "a_end", 18),
+        ("drained", "&& cons_ferma && attesi == 0)", "&& cons_ferma)", "a_drained", 24),
+        ("ap", "if (j_ap_su) j_ap <= j_ap + 1;", "", "a_ap", 24),
+        ("ready", "else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;", "", "a_ready", 30),
+        ("active", "attivo <= attivo_d;", "attivo <= av_d;", "a_active", 14)])]:
+    for _name, _old, _new, _exp, _depth in _list:
+        fault(_job, _name, _file, _old, _new, _exp, depth=_depth)

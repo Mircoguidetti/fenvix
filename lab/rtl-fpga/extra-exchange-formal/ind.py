@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Proof by induction, one query per property instead of one for all. Usage: ind.py JOB [-j N] [-k K] [-t seconds] [-s solver] [--show net,net] [name ...]
+"""Proof by induction, one query per property instead of one for all. Usage: ind.py JOB [-j N] [-k K] [-t seconds] [-1 seconds of the first round] [-s solver] [--show net,net] [name ...]
 
 1. Base: sby, bounded check of every property of the job from the reset, K + 1 cycles.
 2. Step: from any K consecutive states where EVERY property and every assumption of the job holds, each property holds in the next state too.
@@ -84,7 +84,7 @@ def prove_with(a):
 
 def main():
     a = sys.argv[1:]
-    opt = {"-j": "4", "-k": "1", "-t": "600", "-s": "yices,bitwuzla", "--show": ""}
+    opt = {"-j": "4", "-k": "1", "-t": "600", "-1": "75", "-s": "yices,bitwuzla", "--show": ""}
     for o in opt:
         if o in a:
             i = a.index(o); opt[o] = a[i + 1]; del a[i:i + 2]
@@ -105,35 +105,53 @@ def main():
         lines.append(f"(base, {k + 2} cycles)\tproved\t{r['seconds']}")
     smt2 = R.BUILD / (job["name"] + "-base") / "work" / "model" / "design_smt2.smt2"
     groups = {}
+    bare = lambda g: re.sub(r"\[\d+\]", "", g)
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
-        groups.setdefault(m[2] if each else re.sub(r"\[\d+\]", "", m[2]), []).append(int(m[1]))
+        groups.setdefault(m[2] if each else bare(m[2]), []).append(int(m[1]))
     wanted = {g: i for g, i in groups.items() if len(a) == 1 or any(re.search(x, g) for x in a[1:])}
     # what is proved is kept, by the hash of the whole model: a run that stopped goes on from where it was; any change of the design starts again
     cache = R.BUILD / "cache" / f"{hashlib.sha256(smt2.read_bytes()).hexdigest()[:32]}-k{k}.tsv"
     cache.parent.mkdir(exist_ok=True)
     known = dict((x.split("\t")[0], x.split("\t")[1]) for x in cache.read_text().splitlines()) if cache.exists() and not each else {}
-    for g in [g for g in wanted if g in known]:
-        lines.append(f"{g}\tproved\t{known[g]}")
     inner = [i for g, v in groups.items() if g.split(".")[-1].startswith("i_") for i in v]
     # `uses` of the job: this property may use those others in the same state too. Sound because there is no circle: checked here
     uses = job.get("uses", {})
+    names = {bare(g) for g in groups}
     def depth(g, seen=()):
-        assert g in groups and g not in seen and (not g.split(".")[-1].startswith("a_") or not seen), f"circle or unknown name: {g}"
+        assert g in names and g not in seen and (not g.split(".")[-1].startswith("a_") or not seen), f"circle or unknown name: {g}"
         return [depth(u, seen + (g,)) for u in uses.get(g, [])]
     for g in uses:
         depth(g)
-    bad = 0
+    used = lambda g: [n for u in uses.get(bare(g), []) for h, v in groups.items() if bare(h) == u for n in v]
+    for g in [g for g in wanted if g in known]:
+        lines.append(f"{g}\tproved\t{known[g]}")
+    copies = {}
+    for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
+        copies.setdefault(bare(m[2]), {}).setdefault(m[2], []).append(int(m[1]))
+    bad, last = 0, int(opt["-t"])
+    first = min(last, int(opt["-1"]))
+    # two rounds: a short one, then what is left with all the time, the properties inside a loop one copy at a time
     with mp.get_context("spawn").Pool(int(opt["-j"])) as pool:
-        for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], int(opt["-t"]), g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, [n for u in uses.get(g, []) for n in groups[u]]) for g, i in wanted.items() if g not in known]):
-            if res != "proved":
-                bad += 1
-                print(f"{name} {res} {s:.1f}s\n{text}", flush=True, end="")
-            elif s > 30 or "-v" in sys.argv:
-                print(f"{name} proved, slow {s:.1f}s", flush=True)
-            lines.append(f"{name}\t{res}\t{s:.1f}")
-            if res == "proved" and not each:
-                with cache.open("a") as f:
-                    f.write(f"{name}\t{s:.1f}\n")
+        todo = [(g, i, first) for g, i in wanted.items() if g not in known]
+        while todo:
+            again = []
+            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g)) for g, i, t in todo]):
+                if res not in ("proved", "NOT INDUCTIVE") and dict((g, t) for g, i, t in todo)[name] < last:
+                    again += [(c, i, last) for c, i in (copies[name].items() if len(copies.get(name, {})) > 1 else [(name, wanted[name])]) if c not in known]
+                    lines += [f"{c}\tproved\t{known[c]}" for c in copies.get(name, {}) if c in known]
+                    continue
+                if res != "proved":
+                    bad += 1
+                    print(f"{name} {res} {s:.1f}s\n{text}", flush=True, end="")
+                elif s > 30 or "-v" in sys.argv:
+                    print(f"{name} proved, slow {s:.1f}s", flush=True)
+                lines.append(f"{name}\t{res}\t{s:.1f}")
+                if res == "proved" and not each:
+                    with cache.open("a") as f:
+                        f.write(f"{name}\t{s:.1f}\n")
+            if again:
+                print(f"second round: {len(again)} queries", flush=True)
+            todo = again
     print(f"{job['name']}: {len(wanted)} properties, {bad} not proved")
     if len(a) == 1 and not only:
         out = Path(__file__).resolve().parent / "results" / "induction"

@@ -110,7 +110,7 @@ module recv_ind (
         i_arr: assert (8'(arr) + 8'(in1) == (ar ? 8'd0 : 8'(got[i])) && 8'(dut.t_done[i]) + 8'(in2) + 8'(in3) + 8'(in4) == 8'(arr));
         i_where: assert (where[i] < 6'd32 ? 5'(where[i][4:0] - dut.qr[4:0]) < qn && qid(where[i][4:0]) == 5'(i) : where[i] == 6'd32 ? dut.q_v && dut.q_t == 5'(i) : where[i] == 6'd33 && dut.free_v && dut.free_t == 5'(i));
         i_fin: assert (where[i] != 6'd33 || (arr == len[i] && dut.t_done[i] == len[i]));
-        i_bk: assert (bk <= (BB+1)'((1 << BB) + 64) && (where[i] >= 6'd32 || bk <= occ - (BB+1)'(dut.q_v ? q_left : 7'd0)));
+        i_bk: assert (bk <= (BB+1)'((1 << BB) + 64) && bk >= (BB+1)'(len[i]) && (where[i] >= 6'd32 || bk <= occ - (BB+1)'(dut.q_v ? q_left : 7'd0)));
         if (arr != len[i]) i_bk2: assert (bk - (BB+1)'(arr) <= occ);
       end else i_none: assert (!in1 && !in2 && !in3 && !in4);
     end
