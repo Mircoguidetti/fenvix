@@ -1,0 +1,8 @@
+module m2(input clk, input [7:0] a, output logic [7:0] y, output logic [7:0] z, output logic o);
+  logic [7:0] t; logic [50:0] c, d, e;
+  function automatic [7:0] f(input [7:0] x, input [1:0] n); if (n != 0) f = f(x, n - 2'd1) + 1; else f = t ^ x; endfunction
+  always_comb begin y = 0; t = a; z = t; end
+  always_comb begin e = c ^ {50+1{a[1]}}; c = {d[50-1:0], a[0]}; end
+  always_comb d = e;
+  assign o = d[50];
+endmodule

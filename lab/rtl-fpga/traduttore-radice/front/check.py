@@ -100,7 +100,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         """the differences of the outputs with the model in this folder, whose registers are not looked at. tidy: but the bits past their width are taken away, as in the first comparison"""
         second = bench.Reference(folder, net, fnx, outside, CACHE); second.unseen = tidy
         if not tidy: second.state = []
-        return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined else None) if x[1] == "output"]
+        return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined or net.empty else None) if x[1] == "output"]
 
     def outputs_only(options, public):
         """the same with a model made in another way, from the same inputs"""
@@ -111,10 +111,27 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     def shared(found):
         """those of these differences with another model that the first model has too, in the same tick, and the one without optimizations as well: there it is not that model that is different, it is us"""
         for theirs in (lambda: outputs_of(folder, True)), (lambda: outputs_only(["-O0"], True)):
-            if found: mine = {(x[0], x[2]) for x in theirs()}; found = [x for x in found if (x[0], x[2]) in mine]
+            try: mine = {(x[0], x[2]) for x in theirs()} if found else ()
+            except tree.NoReference: continue   # a model that is not there excuses nothing
+            found = [x for x in found if (x[0], x[2]) in mine]
         return found
+
+    def differences(found, note=""):
+        lines = {}
+        for k, kind, n, ours, theirs, _ in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
+        return lines, (f"{mistake}|" if spoil else "") + " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
+
+    def without(options):
+        """the differences of a model without public variables, that nobody can look inside of. It may be the only one that never ends or stops the program: then this is what the circuit gets"""
+        warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
+        if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
+        else: so_far("two answers" if warned else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
+        found = outputs_only(options, None)
+        if found: lines, text = differences(found, note); so_far("two answers" if warned and net.explained(lines) else "unwarned", text)
+        return found, shared(found)
     found, undefined = compare(ref); again = found
     if spoil and not found: return "same", f"{mistake}|"
+    if found: so_far("different", differences(found)[1])   # nothing that another model does may lose it
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then they have no value of their own. What else that model has in its own way does not matter
         for options, public in ((["-O0"], True), ([], False)):
@@ -134,23 +151,28 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             if again and wrong and left <= alone and not undefined and wrong <= {x[2] for x in outputs_only([], True)} and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
-    if not found and (PLAIN or ref.cleaned): found = outputs_only([], None); again = shared(found)   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
-    if not found and WITHOUT: found = outputs_only(["-O0"], None); again = shared(found)
+    if not found and (PLAIN or ref.cleaned): found, again = without([])   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
+    if not found and WITHOUT: found, again = without(["-O0"])
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
     if undefined: note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk){note}"   # first: the lists of results keep only the beginning of a long text
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
     if ref.hidden: note += "; no states chosen at random, because there is a latch that cannot be read"
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
     if found:
-        lines = {}
-        for k, kind, n, ours, theirs, _ in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
-        text = " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
-        if spoil: text = f"{mistake}|{text}"
+        lines, text = differences(found, note)
         return "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", text
     if undefined and not warned: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
     return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)
+
+
+def so_far(outcome, details):
+    """what the circuit gets if the process ends here: the C++ of another model may stop it at any moment"""
+    if SAY: SAY((outcome, details))
+
+
+SAY = None   # only in the process of one circuit
 
 
 FORK = threading.Lock()   # a child must not get the open pipes of the others: the one that waits for them would see them close too late
@@ -168,7 +190,8 @@ def apart(limit, *args, **named):
 
 
 def once(limit, memory, *args, **named):
-    """the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory"""
+    """the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory. The process sends one line for each `so_far`, and the last one is the outcome"""
+    global SAY
     start = time.time()
     with FORK:
         read, write = os.pipe(); child = os.fork()
@@ -176,10 +199,11 @@ def once(limit, memory, *args, **named):
     if not child:
         try:
             os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (memory, memory)); quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
+            h = open(write, "w"); SAY = lambda r: print(json.dumps(r), file=h, flush=True)   # noqa: SIM115
             try: r = judge(*args, **named)
             except MemoryError: r = "slow", f"more than {memory >> 30} GB of memory"
             except Exception as e: r = "broken", repr(e)[:200] + " " + " < ".join(f"{f.name}:{f.lineno}" for f in reversed(traceback.extract_tb(e.__traceback__)[-3:]))
-            with open(write, "w") as h: json.dump(r, h)
+            SAY(r)
         finally: os._exit(0)
     parts = []
     while select.select([read], [], [], max(0, start + limit - time.time()))[0]:
@@ -188,7 +212,7 @@ def once(limit, memory, *args, **named):
     os.close(read); late = not parts or parts[-1] != b""
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
     status = os.waitpid(child, 0)[1]; text = b"".join(parts)
-    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
+    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text.splitlines()[-1]) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
     return outcome, details.replace("\n", " ")
 
 
@@ -197,8 +221,8 @@ WORDS = {"same": "|", "partial": "|", "different": "|", "unwarned": "DUE RISPOST
 
 def main(a):
     if len(a) < 3: print(__doc__); return
-    outcome, text = judge([os.path.abspath(f) for f in a[0].split(",")], a[1], [] if a[2] == "-" else a[2].split(","), a[3] if len(a) > 3 and a[3] != "-" else None, [d for d in (a[4] if len(a) > 4 else "").split("|") if d])
-    print(a[0], WORDS[outcome], text.replace("\n", " "))
+    outcome, text = once(1 << 20, 1 << 36, [os.path.abspath(f) for f in a[0].split(",")], a[1], [] if a[2] == "-" else a[2].split(","), a[3] if len(a) > 3 and a[3] != "-" else None, [d for d in (a[4] if len(a) > 4 else "").split("|") if d])
+    print(a[0], WORDS.get(outcome, "GUASTO:"), text.replace("\n", " "))
 
 
 if __name__ == "__main__": main(sys.argv[1:])

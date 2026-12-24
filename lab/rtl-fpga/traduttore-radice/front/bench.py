@@ -175,7 +175,9 @@ class Reference:
         if not os.path.exists(path + ".so"):   # the same circuit with other periods has the same model
             with open(path + ".cpp", "w") as h: h.write(text)
             include, header, lib = runtime(cache); run(["g++", *FLAGS, "-include", header, "-shared", f"-I{folder}", *include, path + ".cpp", lib, f"-Wl,-rpath,{os.path.dirname(lib)}", "-o", path + ".so"])
-        self.lib = ctypes.CDLL(path + ".so", mode=ctypes.RTLD_LOCAL); self.lib.make.restype = ctypes.c_void_p
+        try: self.lib = ctypes.CDLL(path + ".so", mode=ctypes.RTLD_LOCAL)
+        except OSError as e: raise NoReference("the C++ of Verilator asks for a function that is not there (`import \"DPI-C\"`): " + str(e).split(": ", 1)[-1][:100]) from None
+        self.lib.make.restype = ctypes.c_void_p
         for f in ("eval", "settle", "inputs", "outputs", "state", "latches", "set_state"): getattr(self.lib, f).argtypes = [ctypes.c_void_p] + ([ctypes.c_void_p] if f not in ("eval", "settle") else [])
 
         self.ones, self.zeros, self.widths, self.cleaned = {}, {}, {**{x: s.width for n, s in self.outputs for x in ports(n, s)}, **self.registers}, 0
@@ -301,8 +303,9 @@ SAMPLES = 64   # values tried in the extra inputs to see which bits they change
 TWINS = 24
 
 
-def some(r, w):
-    """a value for an extra input. Often one bit alone: 1 << 40 is 1 << 8 in the C++ of an x86"""
+def some(r, w, inputs=()):
+    """a value for an extra input. Often one bit alone: 1 << 40 is 1 << 8 in the C++ of an x86. Sometimes the one of an input, because nobody finds by chance the only value for which `a == junk`"""
+    if inputs and r.random() < .3: return r.choice(sorted(inputs)) & (1 << w) - 1
     return random_value(r, w) if r.random() < .6 else 1 << r.randrange(w) if r.random() < .8 else 0
 
 
@@ -358,11 +361,10 @@ class Side:
 
     def changing(self, saved, inputs, found, r):
         """{where: bits that change with the extra inputs}, for the differences found at a tick that starts from `saved`; it leaves the state as it was"""
-        first, out = None, {where: 0 for _, _, where, _, _ in found}
+        first, out = {where: a for _, _, where, a, _ in found}, {where: 0 for _, _, where, _, _ in found}   # first: ours, that has the value of the standard in the place of the extra inputs
         for k in range(SAMPLES + max(w for _, w in self.junk) if self.junk else 0):   # at the end every bit alone, one after the other
-            values = self.step({**inputs, **{n: some(r, w) if k < SAMPLES else 1 << (k - SAMPLES) % w for n, w in self.junk}}); now = {w: values[w] if kind == "output" else self.value(*w) for kind, _, w, _, _ in found}
+            values = self.step({**inputs, **{n: some(r, w, {*inputs.values()}) if k < SAMPLES else 1 << (k - SAMPLES) % w for n, w in self.junk}}); now = {w: values[w] if kind == "output" else self.value(*w) for kind, _, w, _, _ in found}
             if self.v2: self.load(saved)
-            first = first or now
             for w, x in now.items(): out[w] |= (x or 0) ^ (first[w] or 0)
             if not any((a ^ b) & ~out[w] for _, _, w, a, b in found): break
         return out
@@ -402,11 +404,11 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
 
     def outputs(x):
         """[(kind, name, where, ours, theirs)] of the outputs that differ"""
-        first, before = None, {}
+        before, a = {}, ours.outputs(x)
         for k, t in enumerate(twins):   # the first copy has all 0 and the second all 1; then eight pairs of opposite values, so that no bit stays the same by chance, and some of the special ones
-            before = {n: -k & (1 << w) - 1 if k < 2 else some(other, w) if k >= 18 else before[n] ^ (1 << w) - 1 if k % 2 else other.getrandbits(w) for n, w in t.junk}; y = t.step({**x, **before}); first = first or y
-            for n, v in y.items(): loose[n] = loose.get(n, 0) | v ^ first[n]
-        a, theirs = ours.outputs(x), ref.read_outputs()
+            before = {n: -k & (1 << w) - 1 if k < 2 else some(other, w, {*x.values()}) if k >= 18 else before[n] ^ (1 << w) - 1 if k % 2 else other.getrandbits(w) for n, w in t.junk}; y = t.step({**x, **before})
+            for n in a.keys() & y.keys(): loose[n] = loose.get(n, 0) | y[n] ^ a[n]   # ours is one of them: the value of the standard may be the only one that no copy has
+        theirs = ref.read_outputs()
         for n, v in theirs.items(): ref.note(n, v)
         found = [("undefined" if not (v ^ a[n]) & ~loose.get(n, 0) else "output", n, n, a[n], v) for n, v in theirs.items() if v != a[n]]; loose.clear(); return found
 

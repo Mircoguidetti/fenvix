@@ -13,6 +13,8 @@ SILENT = {"COMMENT", "DISPLAY", "FINISH", "STOP", "FFLUSH", "DUMPCTL", "FCLOSE",
 MAX_STEPS = 400_000
 MAX_OPEN = 1024     # rounds of a loop that may stop at any of them, because its condition is not a constant
 MAX_DEPTH = 100     # functions inside functions
+MAX_COLUMN = 1 << 14   # bits of a vector where the places of a column are looked for one by one
+INT64 = "a value of 32 bits made of conditions or of elements of arrays, taken to a wider one"   # an `int` in the C++ of Verilator with -O0: a negative one brings its ones along
 MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written by different processes
 MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
@@ -69,6 +71,7 @@ class Runner:
         self.junk = junk
         self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
+        self.columns = {}     # Netlist.columns
         self.strides = {}     # vector -> set of (k, r, width): written at positions that are r more than a multiple of 2**k
         self.lanes = {}       # array -> set of (low, width) that some path may write inside any of its elements
         self.kinds = {}       # variable -> set of "=" and "<="
@@ -81,6 +84,7 @@ class Runner:
         self.after = {}       # {variable read here: those that had already been written with = at that moment}
         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
+        self.elsewhere = set()   # read here, and written before in the text, but on another path
         self.partly, self.pieces = set(), set()   # partly: those that combinational logic has read as a whole when it had written only some of their bits; pieces: the nodes read only for a constant part of them
         self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
@@ -193,6 +197,7 @@ class Runner:
             if t == "SHIFTL" and g.width(a) < w: a = g.extend(a, w)
             self.check(n, w, a)
             if t in ("SHIFTRS", "SHIFTRSOVR") and w > 64 and (1 << g.width(b) if g.value(b) is None else g.value(b) + 1) > w: self.strange(n, "a signed value of more than 64 bits shifted right by more than its width")
+            if t in ("SHIFTRS", "SHIFTRSOVR") and g.width(b) > 32: self.strange(n, "a signed value shifted right by an amount of more than 32 bits, that Verilator gets wrong when only some bits of the result are used")   # VL_SHIFTRS_IIW looks at the bits of the output, not of the value
             r = g.op(SHIFT[t], w, [a, b])
             if t == "SHIFTL" and bits <= 32 < w and g.width(b) > 5 and g.value(b) is None and self.strange(n, "a value of 32 bits that may be shifted left by 32 or more"): r = g.mux(g.op("uge", 1, [b, g.const(32, g.width(b))]), self.unknown(w), r)
             if t == "SHIFTR" and w == 32 and is_int(left, self) and self.strange(n, "a negated condition shifted right"):
@@ -209,6 +214,7 @@ class Runner:
         if t in ("EXTEND", "EXTENDS"):
             a, w = self.expr(n["lhsp"][0], st), self.width(n)
             if g.width(a) > w: raise Stop(f"{place(n)}: extension from {g.width(a)} to {w} bits")
+            if t == "EXTEND" and g.width(a) == 32 < w and is_int(n["lhsp"][0], self) and self.strange(n, INT64): return g.concat([self.unknown(w - 32), a])
             return g.extend(a, w, t == "EXTENDS")
         if t == "NOT": return self.same(n, g.invert(self.expr(n["lhsp"][0], st)))
         if t == "NEGATE": a = self.expr(n["lhsp"][0], st); return self.same(n, g.op("sub", g.width(a), [g.const(0, g.width(a)), a]))
@@ -223,6 +229,7 @@ class Runner:
             a = self.expr(n["lhsp"][0], st); r = g.extract(a, 0, 1)
             for k in range(1, g.width(a)): r = g.op("xor", 1, [r, g.extract(a, k, 1)])
             return self.out(n, r)
+        if t == "CONCAT" and self.width(n["rhsp"][0]) == 32 and is_int(n["rhsp"][0], self) and self.strange(n, INT64): a, b = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st); return self.same(n, g.concat([self.unknown(g.width(a)), b]))
         if t == "CONCAT": return self.same(n, g.concat([self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st)]))
         if t == "REPLICATE":
             a, k = self.expr(n.get("srcp", n.get("lhsp"))[0], st), g.value(self.expr(n.get("countp", n.get("rhsp"))[0], st))
@@ -250,7 +257,7 @@ class Runner:
             for k in range(g.width(a)): r = g.mux(g.extract(a, k, 1), g.const(k + 1, w), r)
             return r
         if t == "EXPRSTMT" and not self.conditional:   # some statements, then a value
-            around = self.around; self.apart(n, around); r = self.block(n.get("stmtsp", []), st); self.around = around
+            self.apart(n); r = self.block(n.get("stmtsp", []), st)
             if r is None or r.path != st.path: raise Stop(f"{place(n)}: a jump inside an expression")
             if r is not st: st.now, st.later, st.array_now, st.array_later, st.bound = r.now, r.later, r.array_now, r.array_later, r.bound
             return self.expr(n["resultp"][0], st)
@@ -294,7 +301,9 @@ class Runner:
         if s.dims: raise Stop(f"{place(n)}: whole array {name} used as a value")
         if v.get("valuep") and v.get("isParam"): raise Stop(f"{place(n)}: parameter {name} that is not a constant")
         for _, where in self.loops: self.turning[where][0].add(var)
-        if var not in st.now: self.seen(var)
+        if var not in st.now:
+            self.seen(var)
+            if self.logic and var in self.writes: self.elsewhere.add(var)
         elif var not in self.halfway and any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var], self.clean.setdefault(var, set()))): self.halfway.add(var)
         if self.logic and var in self.halfway and var not in self.partly and id(n) not in self.pieces and (var not in st.now or any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var]))): self.partly.add(var)
         return self.value(st, var)
@@ -312,6 +321,8 @@ class Runner:
         var = self.variable(n); s = self.shape(var); index = index[::-1]
         if len(index) != len(s.dims): raise Stop(f"{place(n)}: {n['name']} used with {len(index)} indexes of {len(s.dims)}")
         self.seen(var)
+        if self.logic and var in self.writes and var not in st.array_now: self.elsewhere.add(var)
+        for _, where in self.loops: self.turning[where][0].add(var)
         if len(index) == 1: return var, self.shorter(index[0], s.dims[0])
         w = s.words().bit_length() + 1; address = g.const(0, w)
         for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
@@ -368,7 +379,7 @@ class Runner:
 
     def statement(self, n, st):
         t, g = n["type"], self.g
-        self.steps += 1; self.around = n["condp"][0] if n.get("condp") else n
+        self.steps += 1
         if self.steps > MAX_STEPS: raise Stop(f"{place(n)}: too many steps, or a loop whose number of rounds is not constant")
         if t in ("ASSIGN", "ASSIGNW", "ASSIGNDLY"):
             s = self.tree.shape(n["lhsp"][0].get("dtypep"))
@@ -426,14 +437,16 @@ class Runner:
         if len(self.frames) >= MAX_DEPTH: raise Stop(f"{place(n)}: functions inside functions without a constant end")
         self.calls += 1; frame = {}
         for x in (*taken, *f.get("varsp", []), *local_variables(f.get("stmtsp", []))): frame[x["addr"]] = Local(f"{x['name']}@{self.calls}", x["dtypep"])
+        if any(x["addr"] in old for old in self.frames for x in taken if x.get("direction") in ("OUTPUT", "INOUT") and not x["name"].endswith("__Vfuncrtn")): self.strange(n, "an output of a task that calls itself: with -O0 all its calls share one variable")
         for x, a in zip(taken, given):
             v = frame[x["addr"]]
             if self.shape(v).dims: raise Stop(f"{place(n)}: array given to a function")
-            if x.get("direction") in ("INPUT", "INOUT", "REF", "CONSTREF"): st.now[v] = g_fit(self.g, self.expr(a, st), self.shape(v).width, n)
+            if x.get("direction") in ("REF", "CONSTREF"): raise Stop(f"{place(n)}: `ref` argument of a function that stays a function (it calls itself, or it has `no_inline_task`)")
+            if x.get("direction") in ("INPUT", "INOUT"): st.now[v] = g_fit(self.g, self.expr(a, st), self.shape(v).width, n)
         self.frames.append(frame); st = self.block(f.get("stmtsp", []), st); inside = self.frames.pop()
         if st is None: raise Stop(f"{place(n)}: jump out of a function")
         for x, a in zip(taken, given):
-            if x.get("direction") in ("OUTPUT", "INOUT", "REF"): self.assign(a, self.value(st, inside[x["addr"]]), st, False)
+            if x.get("direction") in ("OUTPUT", "INOUT"): self.assign(a, self.value(st, inside[x["addr"]]), st, False)
         for v in inside.values(): st.now.pop(v, None); st.array_now.pop(v, None); self.writes.pop(v, None); self.kinds.pop(v, None)
         return st
 
@@ -533,8 +546,10 @@ class Runner:
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
             if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
             first, last = (low, low + w) if known else (self.lowest(at), self.furthest(at) + g.width(value))
-            self.strides.setdefault(var, set()).add((*((64, low) if known else self.steady(at)), w))
-            if first < s.width: self.note(var, first, min(last, s.width) - first, later)
+            k, r = (64, low) if known else self.steady(at); self.strides.setdefault(var, set()).add((k, r, w))
+            if self.logic and not known and w < 1 << k and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
+                for x in range(first + (r - first) % (1 << k), min(last, s.width), 1 << k): self.note(var, x, min(w, s.width - x), later)
+            elif first < s.width: self.note(var, first, min(last, s.width) - first, later)
             (st.later if later else st.now)[var] = new
             if not later: st.bound |= {var}
             for _, where in self.loops if later else (): self.turning[where][1].add(var)
@@ -544,11 +559,12 @@ class Runner:
             fixed = at is None or g.value(at) is not None; start = g.value(at) if fixed and at is not None else 0; size = min(w, s.width - start) if fixed and at is not None else s.width   # the bits of the element
             if size > 0:
                 self.lanes.setdefault(var, set()).add((start, size)); split = v is None and size < s.width and self.logic and s.words() <= MAX_LANES
-                first, last = (0, s.words()) if self.logic else (self.lowest(address), min(g.highest(address) + 1, s.words()))
+                first, last = self.lowest(address), min(g.highest(address) + 1, s.words())
                 for k in range(s.words()) if split else (v,) if v is not None or first < last else (): self.note(var, *((k * s.width + start, size) if k is not None else (first * s.width, (last - first) * s.width)), later)   # for a latch or a wire the other bits of each element may belong to other processes
             log = st.array_later if later else st.array_now
             if not later: st.bound |= {var}
             if later and self.loops: self.unordered.add(var)
+            for _, where in self.loops if later and v is not None else (): self.turning[where][1].add(var)   # with constant indexes a small array is many plain variables for Verilator
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written
                 self.partial.add(var)
                 if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
@@ -571,11 +587,11 @@ class Runner:
         if op != "add": return 0, 0
         parts = [self.steady(a) for a in args]; k = min(x for x, _ in parts); return k, sum(r for _, r in parts) & (1 << k) - 1
 
-    def apart(self, n, around):
-        """a function that stays inside of an expression and writes a variable that the rest of the expression uses: in the C++ of Verilator the compiler chooses what comes first"""
-        made = {x["varScopep"] for x in walk(n) if x["type"] == "VARREF" and x.get("access") != "RD" and x.get("varScopep") and not re.search(r"__V(func|task)_", x.get("name", ""))}; own = {id(x) for x in walk(n)} if made else ()
-        for x in walk(around) if made else ():
-            if x["type"] == "VARREF" and x.get("varScopep") in made and id(x) not in own: raise Stop(f"{place(n)}: a function that writes {x['name']}, in an expression that uses it too: the C++ of Verilator does not say what comes first")
+    def apart(self, n):
+        """statements that stay inside of an expression may write only the variables of their own function. For any other one the C++ compiler chooses if the rest of the expression reads it before
+        or after, and the pass `life` of Verilator 5.054 loses the change when the whole statement is written again. What a function that stays a function writes: Netlist.behind"""
+        for x in walk(n):
+            if x["type"] == "VARREF" and x.get("access") != "RD" and x.get("varScopep") and not re.search(r"__V(func|task)_", x.get("name", "")): raise Stop(f"{place(n)}: a function or an operator that changes {x['name']} inside of an expression: the C++ of Verilator does not say what comes first, and may lose the change")
 
     def lowest(self, i):
         """a position is never below this: an element of a table at a constant row and a column that changes"""
@@ -616,6 +632,7 @@ def is_int(n, runner):
     t, side = n["type"], lambda k: is_int(n[k][0], runner)
     if t in COMPARE or t in ("REDOR", "REDAND", "LOGNOT", "LOGAND", "LOGOR", "LOGEQ"): return True
     if t == "ARRAYSEL": return runner.width(n) <= 16
+    if t == "REPLICATE": x = n.get("srcp", n.get("lhsp"))[0]; return runner.width(x) == 1 and is_int(x, runner)   # VL_REPLICATE_IOI(x) is -(x)
     if t in ("EXTEND", "NOT", "NEGATE", "SHIFTL", "SHIFTR"): return side("lhsp")
     if t in ("AND", "OR", "XOR", "ADD", "SUB", "MUL"): return side("lhsp") and side("rhsp")
     return t == "COND" and side("thenp") and side("elsep")

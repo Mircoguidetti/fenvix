@@ -3,6 +3,8 @@ A node is (operation, width, arguments, numbers). The operations are those of FN
 written), plus the leaves that moment.py and netlist.py replace: "ref" (bits of a variable
 not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), "sampled" (its argument as it was when the evaluation of
 Verilator began), those of Moment, and "junk" (Runner.junk)."""
+import bisect
+import itertools
 import os
 import sys
 
@@ -28,7 +30,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops = {}, [], {}, 0, {}, {}; self.tables, self.cells = {}, 0
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.ends = {}, [], {}, 0, {}, {}, {}; self.tables, self.cells = {}, 0
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -143,19 +145,21 @@ class Graph:
         if op == "const": return self.const(numbers[0] >> low, w)
         if op == "extract": return self.extract(args[0], numbers[0] + low, w)
         if op in ("ref", "keep"): return self.make(op, w, (), (numbers[0], numbers[1] + low))
-        if op == "concat":
-            out, high = [], wa
-            for x in args:
-                high -= (wx := self.width(x))
-                a0, a1 = max(low, high), min(low + w, high + wx)
-                if a0 < a1: out.append(self.extract(x, a0 - high, a1 - a0))
-            return self.concat(out)
+        if op == "concat": return self.concat([self.extract(*x) for x in self.pieces(a, low, w)])
         if op == "repl" and self.width(args[0]) == 1: return self.op("repl", w, [args[0]])
         if op in ("shru", "and", "or", "xor", "mux"):
             key = (a, low, w)
             if key not in self.parts: self.parts[key] = self.choose(*args, low, w) if op == "shru" else self.inner(op, args, low, w)
             if self.parts[key] is not None: return self.parts[key]
         return self.make("extract", w, (a,), (low,))
+
+    def pieces(self, a, low, w):
+        """[(part, from, width)]: what bits low..low+w-1 of a concatenation are made of, from the highest. A table written one bit at a time has thousands of parts: they are not gone through one by one"""
+        args = self.nodes[a][2]
+        if a not in self.ends: self.ends[a] = [*itertools.accumulate(self.width(x) for x in reversed(args))]   # where each part ends, from the lowest one
+        ends, out, k = self.ends[a], [], bisect.bisect_right(self.ends[a], low); at = ends[k - 1] if k else 0
+        while at < low + w: a0, a1 = max(low, at), min(low + w, ends[k]); out.append((args[-1 - k], a0 - at, a1 - a0)); at = ends[k]; k += 1
+        return out[::-1]
 
     def inner(self, op, args, low, w):
         """some bits of an operation that works bit by bit, as the same operation on fewer bits; None if that needs more than one new node"""
@@ -202,12 +206,7 @@ class Graph:
             elif op == "extract": r = self.push(args[0], numbers[0] + low, w, memo)
             elif op == "repl":
                 n = self.width(args[0]); r = self.concat([self.push(args[0], max(low - k * n, 0), min(low + w, (k + 1) * n) - max(low, k * n), memo) for k in reversed(range(low // n, (low + w - 1) // n + 1))])
-            else:
-                out, high = [], wa
-                for x in args:
-                    high -= (wx := self.width(x)); a0, a1 = max(low, high), min(low + w, high + wx)
-                    if a0 < a1: out.append(self.push(x, a0 - high, a1 - a0, memo))
-                r = self.concat(out)
+            else: r = self.concat([self.push(*x, memo) for x in self.pieces(a, low, w)])
             memo[key] = r; return r
         return self.extract(a, low, w)
 

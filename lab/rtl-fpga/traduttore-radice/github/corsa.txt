@@ -1,74 +1,97 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# tenth run (24/12/2026): the corrections of round 12, fourth pass; all seeds new, gen_mix and 15 more generators, and again the 36,057 circuits that the earlier runs had called two answers, with the corrected judge
+# eleventh run (25/12/2026): the corrections of round 12, seventh pass, and of the tenth run; all seeds new, 24 more generators written by the reviewers; the 36,057 circuits of two_answers.txt were judged again by the tenth run
 known
 public ../raccolte/esiti/prova-piccola-oggi.tsv
 plain off
 regress
 plain all
-fuzz again two_answers.txt
-fuzz 27380 10000000 twice
-fuzz 27380 20000000 twice
-fuzz 24000 30000000 refused
-fuzz 16000 61000000 mix
-fuzz 2000 61100000 gx
-fuzz 2000 61200000 gy
-fuzz 2000 61300000 y_deep
-fuzz 2000 61400000 y_mem
-fuzz 2000 61500000 y_nest
-fuzz 2000 61600000 z_arr
-fuzz 2000 61700000 z_dfg
-fuzz 2000 61800000 q_a
-fuzz 2000 61900000 q_b
-fuzz 2000 62000000 q_c
-fuzz 2000 62100000 q_d
-fuzz 2000 62200000 q_e
-fuzz 2000 62300000 q_f
-fuzz 2000 62400000 q_g
-fuzz 2000 62500000 q_h
-fuzz 1600 62600000 gcase
-fuzz 1600 62700000 gev
-fuzz 3000 62800000 gjump
-fuzz 3000 62900000 glat
-fuzz 1600 63000000 gmix
-fuzz 1600 63100000 garr
-fuzz 1600 63200000 gblk
-fuzz 1600 63300000 gclk
-fuzz 1600 63400000 gcom
-fuzz 1600 63500000 gloop
-fuzz 1600 63600000 gpart
-fuzz 1600 63700000 x_cond
-fuzz 1600 63800000 x_jump
-fuzz 1600 63900000 x_lane
-fuzz 1600 64000000 g_beh
-fuzz 1600 64100000 g_ev
-fuzz 1600 64200000 g_mem
-fuzz 1600 64300000 g_quiet
-fuzz 1600 64400000 g_smp
-fuzz 1600 64500000 g_sys
-fuzz 1600 64600000 n_arr
-fuzz 1600 64700000 n_arr2
-fuzz 1600 64800000 n_clk
-fuzz 1600 64900000 n_cpu
-fuzz 1600 65000000 n_half
-fuzz 1600 65100000 n_init
-fuzz 1600 65200000 n_tab
-fuzz 1600 65300000 n_wide
-fuzz 1600 65400000 a_jump
-fuzz 1600 65500000 b_types
-fuzz 1600 65600000 c_multi
-fuzz 1600 65700000 c_small
-fuzz 800 65800000 h_idx
-fuzz 1600 65900000 e_std
-fuzz 5000 66000000 order
-fuzz 5000 66100000 rare
+fuzz 27380 110000000 twice
+fuzz 27380 120000000 twice
+fuzz 16000 130000000 refused
+fuzz 16000 160100000 mix
+fuzz 2000 160200000 gx
+fuzz 2000 160300000 gy
+fuzz 2000 160400000 y_deep
+fuzz 2000 160500000 y_mem
+fuzz 2000 160600000 y_nest
+fuzz 2000 160700000 z_arr
+fuzz 2000 160800000 z_dfg
+fuzz 2000 160900000 q_a
+fuzz 2000 161000000 q_b
+fuzz 2000 161100000 q_c
+fuzz 2000 161200000 q_d
+fuzz 2000 161300000 q_e
+fuzz 2000 161400000 q_f
+fuzz 2000 161500000 q_g
+fuzz 2000 161600000 q_h
+fuzz 1600 161700000 gcase
+fuzz 1600 161800000 gev
+fuzz 3000 161900000 gjump
+fuzz 3000 162000000 glat
+fuzz 1600 162100000 gmix
+fuzz 1600 162200000 garr
+fuzz 1600 162300000 gblk
+fuzz 1600 162400000 gclk
+fuzz 1600 162500000 gcom
+fuzz 1600 162600000 gloop
+fuzz 1600 162700000 gpart
+fuzz 1600 162800000 x_cond
+fuzz 1600 162900000 x_jump
+fuzz 1600 163000000 x_lane
+fuzz 1600 163100000 g_beh
+fuzz 1600 163200000 g_ev
+fuzz 1600 163300000 g_mem
+fuzz 1600 163400000 g_quiet
+fuzz 1600 163500000 g_smp
+fuzz 1600 163600000 g_sys
+fuzz 1600 163700000 n_arr
+fuzz 1600 163800000 n_arr2
+fuzz 1600 163900000 n_clk
+fuzz 1600 164000000 n_cpu
+fuzz 1600 164100000 n_half
+fuzz 1600 164200000 n_init
+fuzz 1600 164300000 n_tab
+fuzz 1600 164400000 n_wide
+fuzz 1600 164500000 a_jump
+fuzz 1600 164600000 b_types
+fuzz 1600 164700000 c_multi
+fuzz 1600 164800000 c_small
+fuzz 800 164900000 h_idx
+fuzz 1600 165000000 e_std
+fuzz 5000 165100000 order
+fuzz 5000 165200000 rare
+fuzz 1600 165300000 pa_mix
+fuzz 1600 165400000 rb_a
+fuzz 1600 165500000 rb_b
+fuzz 1600 165600000 rb_c
+fuzz 1600 165700000 rb_d
+fuzz 1600 165800000 rb_e
+fuzz 1600 165900000 rb_g
+fuzz 1600 166000000 gz
+fuzz 1600 166100000 gy2
+fuzz 1600 166200000 va
+fuzz 1600 166300000 vb
+fuzz 1600 166400000 vc
+fuzz 1600 166500000 vd
+fuzz 1600 166600000 w_int
+fuzz 1600 166700000 w_sub
+fuzz 1600 166800000 w_fx
+fuzz 1600 166900000 w_str
+fuzz 1600 167000000 gc7
+fuzz 1600 167100000 b_gr
+fuzz 1600 167200000 b_gs
+fuzz 1600 167300000 b_gt
+fuzz 1600 167400000 ra_clk
+fuzz 1600 167500000 ra_own
+fuzz 1600 167600000 ra_two
 plain on
-mutants 400 66200000
-graph 3000 66300000
-fuzz all 66400000 moments
-fuzz 2000 66500000 init
-fuzz 2000 66600000 zero
-fuzz 16000 66700000
-fuzz 8000 66800000 chain
-fuzz 8000 66900000 corners
+mutants 400 167700000
+graph 3000 167800000
+fuzz all 167900000 moments
+fuzz 2000 168000000 init
+fuzz 2000 168100000 zero
+fuzz 16000 168200000
+fuzz 8000 168300000 chain
+fuzz 8000 168400000 corners
 sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223
