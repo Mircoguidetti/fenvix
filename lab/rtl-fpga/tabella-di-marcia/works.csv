@@ -1,23 +1,25 @@
 id,days,trouble,after,what
-S1,1,3,,trial synthesis of core v4 (Mirco launches 25/12); trouble = one fix and a second synthesis
-S2,0.5,0,S1,read the result: core v4 or road B
+S1,0,0,,trial synthesis of core v4: DONE 24/12 (229.9 MHz; numbers from screenshots)
+S2,0,0,S1,core v4 kept over road B: DONE 24/12 with the four clocks (reading of the whole file still to come)
 A1,1,0,,compiler v4: first part closed
 A2,1,0,A1,compiler v4: batches and early sends reviewed
 A3,5,0,A2 S2,compiler v4: XRCV and v4 format and tests on the circuit
-E1,1,0,,exchange translated to English
-E2,2,0,S2 E1,exchange joined to the CL; memories in URAM
-E3,3,0,E2,slower clock in the CL
+E1,0,0,,exchange translated to English: DONE 24/12
+E2,0,0,S2 E1,exchange joined to the CL and memories in URAM: DONE 24/12 in new folders
+EB,1,1,E2,changes of E2 carried back to the real files and AWS commands corrected (started 24/12); no paid synthesis before this
+E3,3,0,E2,slower clock in the CL: built in a new folder (started 24/12)
+EG,1,0,E3 EB K1,slower clock joined to the real files and AWS commands
 H1,9.5,0,E2,host program for v4
-K1,1,0,E2,queue of the XSEND in LUTs (BRAM at 324 cores) and real memory mask
+K1,1,0,EB,queue of the XSEND in LUTs (BRAM at 324 cores) and real memory mask
 M1,4,5,,lr10 with its memory and a program inside the engine: from reset and equal to Verilator
 L1,1,0,A3 M1,lr10 compiled in the final form and checked against the limits of the core
-L2,1.5,3,L1 E3 K1 V1,synthesis at the size of lr10 (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
+L2,1.5,3,L1 EB K1 EG V1,synthesis at the size of lr10 (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
 V1,4,2,S1 M1,Verilator measured by us on lr10 on a big rented CPU (2 days of wait for the yes and 2 of work); never with a synthesis on
 T1,14,0.5,L2 V1,30 syntheses in blocks; trouble = wait for a yes
 T2,7,0,T1 H1,tests on 1 real FPGA
 T3,2.5,0,T2,reviews of phase 3
 Q1,2,1,,second short run on 1 FPGA with the public AWS image: active barrier and repeatability (barrier.c to be added to the kit; review and yes)
-QK,3,2,E3,small CL with the exchange and few cores for 1 FPGA: kit and AFI script and small loader and host side playing the other FPGAs
+QK,3,2,EG,small CL with the exchange and few cores for 1 FPGA: kit and AFI script and small loader and host side playing the other FPGAs
 Q2,4,3,QK V1,one synthesis of the small CL then about 20 h on 1 real FPGA
 QR,7,14,Q1 Q2,192 vCPU asked again with the 32 in use: wait for AWS (the first answer took 4.2 days)
 X1,4,0,QR,exchange measured on 8 real FPGAs (needs the 192 vCPU quota)
@@ -29,7 +31,10 @@ U2,5,3,U1,UVM G3-G4
 U3,4,2,U2,UVM U3 U4 U5b
 R1,5,5,,translator without silent errors
 R2,3,2,R1 U3,translator joined to the converter and whole chips
-D1,7,0,H1,$display $finish memories from files
+MF,2,2,,memories filled from files: built and tested in copies (started 24/12)
+MJ,2,2,MF R2 A3 BM H1,memories filled from files and memories above 64 KiB: joined to the real files one owner at a time; the translator opens last
+BM,3,3,MF A3,memories above 64 KiB split among more cores: built and tested in copies (OpenTitan has 1 MiB of flash and 128 KiB of SRAM)
+D1,7,0,H1,$display $finish (the 7 days counted the memories too: kept on the safe side)
 D2,7,0,D1,riscv-tests and benchmarks on the model
 BR,6,6,U2,reference UVM bench for lr10 chosen or written (first: which chip and bench)
 RA,1.5,1.5,U2,shell with asynchronous reset and more than one clock
@@ -45,7 +50,7 @@ C1,7,3,C0 R1,campaign: first 25 chips through translator and interpreter and mod
 CL,3,1,C1 L2,campaign: list of the other 245 chips and 120 spare; starts only if the 5.5x still holds on paper
 CP,4.3,3,CL,campaign: the other 125 work chips prepared by two threads
 CQ,6.9,4,CP,campaign: the 120 chips of exam and reserve prepared by two threads (Verilator only)
-C2,8,10,CP R2 A3 D1,campaign: chips 26-100 through translator and compiler and engine model; causes fixed
+C2,8,10,CP R2 A3 MJ,campaign: chips 26-100 through translator and compiler and engine model; causes fixed
 CG,5,14,C2,campaign: chips 101-150 and gate before the exam; trouble = two more waves of 50 new chips
 CU,6,10,U5 L2,campaign: own list first then 10 work chips with a UVM bench; two threads
 CV,8,10,CU,campaign: 15 more chips with a UVM bench: 10 for the exam and 5 for the reserve (Verilator only); two threads

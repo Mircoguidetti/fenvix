@@ -1,9 +1,10 @@
-"""G1: prima di scrivere il guscio, il chip in Verilator contro il suo FNX-IR nell'interprete della fase 1, con ingressi
+r"""G1: prima di scrivere il guscio, il chip in Verilator contro il suo FNX-IR nell'interprete della fase 1, con ingressi
 a caso, ciclo per ciclo (revisori del giro 10). Il convertitore della fase 1 accetta alcune cose che traduce in modo
 diverso da Verilator senza dirlo (indici con segno o già tagliati da Verilator, l'attributo `(* full_case *)` quando G1 lo deve tenere, e altre
 trovate un giro dopo l'altro): nella fase 1 le prendeva questo confronto, dietro il guscio non c'era. Qui si usa lo
 stesso confronto della fase 1 (`fase1/banco/confronto.py`, due Verilator con x-assign 0 e 1, uscite, registri e memorie
-dopo ogni fronte), così com'è, da fuori; cambia solo il banco: ingressi a caso su tutte le porte.
+dopo ogni fronte), da fuori; cambiano il banco (ingressi a caso su tutte le porte) e come si leggono da Verilator i nomi
+con una `\` (ModelloVerilator qui sotto).
 
 confronta(file_v, top, f, cartella=None, cicli=8000, seme=7) -> testo per il resoconto (anche i bit mai confrontati in
 modo stretto, perché X in Verilator); ErroreConfronto alla prima differenza o se
@@ -122,13 +123,44 @@ def _prefisso(sims, ingr, rst, seme):
             sim.fronte()
 
 
+class ModelloVerilator(V.ModelloVerilator):
+    """The phase 1 model, that also reads the state of a chip with escaped names: VPI gives `TOP.b1.\\cnt_reg[0] .Q`,
+    with a space, and phase 1 splits the line at the spaces (found on the netlists of round 34: ValueError, genera.py
+    stopped unless --senza-confronto). The names are given as the FNX-IR writes them, `TOP.b1.cnt_reg[0].Q`; if two
+    become the same, a register of the FNX-IR could be compared with another one of the chip: only the outputs are compared
+    then (_una_corsa)."""
+
+    def stato_grezzo(self):
+        rows = []
+        for x in self.lib.vl_stato().decode().split('\n'):
+            m = re.fullmatch(r'R (.+) ([0-9a-fA-F]+)|M (.+) (-?\d+) (-?\d+)((?: -?\d+:[0-9a-fA-F]+)*)', x)
+            if m:
+                rows.append((m.group(1) or m.group(3), m))
+            elif x:
+                raise V.ErroreVerilator(f'state of the chip in Verilator: line not understood: {x[:200]}')
+        plain = [re.sub(r'\\(\S+) ', r'\1', n) for n, _m in rows]
+        if len(set(plain)) != len(plain):
+            two = next(n for n in plain if plain.count(n) > 1)
+            raise Differenza(f'copertura dei nomi: two registers of the chip have the name {two}')
+        regs, mems, self.cifre = {}, {}, {}     # as in phase 1: values, and the hexadecimal digits of each name
+        for n, (_n, m) in zip(plain, rows):
+            if m.group(1):
+                regs[n] = int(m.group(2), 16)
+                self.cifre[n] = {len(m.group(2))}
+            else:
+                words = [y.split(':') for y in m.group(6).split()]
+                mems[n] = (int(m.group(4)), int(m.group(5)), {int(k): int(v, 16) for k, v in words})
+                self.cifre[n] = {len(v) for _k, v in words}
+        return regs, mems
+
+
 def _una_corsa(so0, so1, cartella, nome, top, f, ingr, usc, banco, cicli, rst=()):
     """una corsa con due Verilator nuovi (copie delle librerie: ogni copia caricata ha il suo stato)"""
     c0, c1 = os.path.join(cartella, f'v0-{nome}.so'), os.path.join(cartella, f'v1-{nome}.so')
     shutil.copy(so0, c0)
     shutil.copy(so1, c1)
-    vl0 = V.ModelloVerilator(c0, top, ingr, usc, f.clock)
-    vl1 = V.ModelloVerilator(c1, top, ingr, usc, f.clock, rand_reset=1)
+    vl0 = ModelloVerilator(c0, top, ingr, usc, f.clock)
+    vl1 = ModelloVerilator(c1, top, ingr, usc, f.clock, rand_reset=1)
     try:
         try:
             it = interprete.Interprete(f, 'generato')
@@ -142,8 +174,8 @@ def _una_corsa(so0, so1, cartella, nome, top, f, ingr, usc, banco, cicli, rst=()
         vl1.chiudi()
         shutil.copy(so0, c0 + '2')
         shutil.copy(so1, c1 + '2')
-        vl0 = V.ModelloVerilator(c0 + '2', top, ingr, usc, f.clock)
-        vl1 = V.ModelloVerilator(c1 + '2', top, ingr, usc, f.clock, rand_reset=1)
+        vl0 = ModelloVerilator(c0 + '2', top, ingr, usc, f.clock)
+        vl1 = ModelloVerilator(c1 + '2', top, ingr, usc, f.clock, rand_reset=1)
         banco.r = random.Random(banco.seme)
         it = interprete.Interprete(f, 'generato')
         _prefisso((it, vl0, vl1), ingr, rst, banco.seme)
@@ -173,7 +205,8 @@ def confronta(file_v, top, f, cartella=None, cicli=8000, seme=7):
         so1 = V.compila(list(file_v), top, os.path.join(cartella, 'v1'), ingr, usc, f.clock, x_assign='1',
                         x_initial='unique')
     except V.ErroreVerilator as e:
-        raise ErroreConfronto(f'Verilator del confronto non si costruisce: {str(e)[-400:]}')
+        t = str(e)      # from the first error (the end has only notes)
+        raise ErroreConfronto(f'Verilator del confronto non si costruisce: {t[max(t.find("%Error"), 0):][:400]}')
     rst = ingressi_reset(ingr)
     corse = [('a caso', None, 0)]
     if rst:

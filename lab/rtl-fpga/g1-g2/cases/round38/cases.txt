@@ -1,0 +1,17 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+# as in ../round35/cases.txt
+lint_in_ifdef|lint_in_ifdef|a2|a2.v|tb_a2.sv|||same
+timescale_guard_alone|timescale_guard|b1|b1.v|tb.sv|||same
+bits_of_text|bits_of_text|f4|f4.v|tb_f4.sv|||same
+bits_of_text_other|bits_of_text|f4|f4.v|tb_f4.sv||pre4.v|stop FNX_GUSCIO_FERMO_macro_MAGIC_not_the_one_of_the_chip
+file_macro|file_macro|f6|f6.v|tb_f6.sv|||same
+file_macro_package|file_macro|ff|ff.sv|tb_ff.sv|||same
+list_of_arguments|list_macro|e1|e1.v|tb_e1.sv|||same
+list_macro_round|list_macro|e2|e2.v|tb_e2.sv|||same
+list_macro_comma|list_macro|e3|e3.v|tb_e3.sv|||same
+list_macro_first|list_macro|e4|e4.v|tb_e4.sv|||same
+constant_and_name|constant_and_name|slow|slow.v|tb_slow.sv|||same
+comment_after_package|comment_after_package|k1|k1.sv|tb_k1.sv|||same
+lint_in_package_ifdef|comment_after_package|p8|p8.sv|tb_p8.sv|||same
+real_from_macro|comment_after_package|rl|real.sv|tb_rl.sv|||same
+empty_macro_in_operator|empty_macro_in_operator|p1|p1.sv|tb_p1.sv|||same

@@ -1,0 +1,75 @@
+# lab/rtl-fpga/cl-v4-exchange: the CL with the v4 core and the FPGA-to-FPGA exchange, tested as a whole from the ports of the F2 shell, and the
+# faults put in on purpose. Each line of github/run.txt is a command for one machine. Free standard runners, at most 6 together, no artifacts, no
+# secrets: the result is in the printed lines. Starts only when github/run.txt changes.
+name: cl-v4-exchange
+on:
+  push:
+    branches: [claude/agenti, claude/project-thread-0nuq40]
+    paths:
+      - lab/rtl-fpga/cl-v4-exchange/github/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: cl-v4-exchange
+  cancel-in-progress: true
+env:
+  AWS_COMMIT: c0671419010779e0ebcc136987ba2c8fd167b063
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      commands: ${{ steps.list.outputs.commands }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          echo "commands=$(python3 -I -c "import json; print(json.dumps([x.strip() for x in open('lab/rtl-fpga/cl-v4-exchange/github/run.txt') if x.strip() and x[0] != '#']))")" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/install.log" 2>&1 || { tail -20 "$RUNNER_TEMP/install.log"; exit 1; }
+  run:
+    needs: tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        command: ${{ fromJSON(needs.tools.outputs.commands) }}
+    name: ${{ matrix.command }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - name: tools, and the files of AWS at the commit the project uses
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/install.log" 2>&1 || { tail -20 "$RUNNER_TEMP/install.log"; exit 1; }
+          bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh "$HOME/aws-fpga-f3"
+          git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$HOME/aws-fpga"
+          git -C "$HOME/aws-fpga" sparse-checkout set sdk/userspace
+          git -C "$HOME/aws-fpga" checkout -q "$AWS_COMMIT"
+      - name: ${{ matrix.command }}
+        working-directory: lab/rtl-fpga/cl-v4-exchange
+        run: |
+          export DEST="$HOME/strumenti" AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" XCL_BUILD="$HOME/build"
+          source "$DEST/ambiente.sh"
+          grep -m1 'model name' /proc/cpuinfo; nproc; verilator --version | grep -F 5.054
+          python3 ${{ matrix.command }}
