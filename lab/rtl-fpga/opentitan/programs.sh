@@ -12,9 +12,11 @@ targets=(); for t in $tests; do targets+=("//sw/device/tests:${t}_sim_verilator"
 bin=$(./bazelisk.sh info --define DISABLE_VERILATOR_BUILD=true bazel-bin 2> /dev/null)
 for t in $tests; do
   s=$bin/sw/device/tests/${t}_sim_verilator.bash; cp -L "$s" "$out/"; cat "$s"
-  # every image that the test script names, and the ELF and the disassembly of the program
+  # every image that the test script names, and the ELF of the program
   grep -oE '[A-Za-z0-9_./-]+\.vmem' "$s" | sort -u | while read -r f; do
     for r in "$s.runfiles/lowrisc_opentitan/$f" "$bin/$f" "$f"; do [ ! -e "$r" ] || { cp -L "$r" "$out/"; break; }; done; done
-  find "$bin/sw/device/tests/" -maxdepth 1 -name "${t}*sim_verilator*" \( -name '*.elf' -o -name '*.dis' -o -name '*.vmem' \) -exec cp -L {} "$out/" \;
+  find "$bin/sw/device/tests/" -maxdepth 1 -name "${t}*sim_verilator*" \( -name '*.elf' -o -name '*.vmem' \) -exec cp -L {} "$out/" \;
 done
-cd "$out"; ls -l; sha256sum ./* | tee SHA256SUMS
+cd "$out"; ls -l
+# printed for images_from_log.py: the disassembly is large and stays out
+for f in *.vmem *.elf; do echo "FILE-BEGIN $f $(sha256sum < "$f" | cut -d' ' -f1)"; xz -9e -c "$f" | base64 -w 200; echo "FILE-END $f"; done

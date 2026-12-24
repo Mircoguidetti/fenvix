@@ -1,6 +1,7 @@
 # Compiles two test programs of OpenTitan for its Verilator bench, with the tools of OpenTitan (docs/rtl-fpga/opentitan/PIANO.md, O1a).
 # Done here because the network of the working container does not reach the Bazel servers. Starts when run.txt changes.
-# Only the memory images, their ELF files and disassembly are uploaded (OpenTitan, Apache-2.0): none of them enters this repository.
+# The memory images (OpenTitan, Apache-2.0) are printed in the log as base64, because artifacts cannot be read from the working container:
+# lab/rtl-fpga/opentitan/images_from_log.py takes them out and checks their sha256. None of them enters this repository.
 name: opentitan
 on:
   push:
@@ -22,8 +23,3 @@ jobs:
           df -h / | tail -1; nproc; free -g | sed -n 2p
       - name: programs
         run: bash lab/rtl-fpga/opentitan/programs.sh "$RUNNER_TEMP/ot" "$RUNNER_TEMP/images"
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: opentitan-programs
-          path: ${{ runner.temp }}/images
