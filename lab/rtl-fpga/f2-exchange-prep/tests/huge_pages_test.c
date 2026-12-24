@@ -43,6 +43,7 @@ static void exchange(void) {
     if (to == FNXS_HOST) continue;
     peers_give_back(&m.peers, to, s, 77);
     peers_flush(&m.peers, to);
+    CHECK(peers_receive(&m.peers, s, to, &l) == 0);            /* a message with the credit and no lot */
     CHECK(peers_take_credit(&m.peers, s, to, &number) == 1 && number == 77);
   }
 }
