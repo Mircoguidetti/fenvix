@@ -1096,7 +1096,7 @@ def sure_splits(_s=0):
     count = collections.Counter(split_found((s, (.5, .7, .8, .9)[s // 4 % 4])) for s in range(400))
     count.update(split_found((s, .9)) for s in (1081, 1109))   # found only by the third search
     count['SBAGLIATO'] += count['not found']
-    real, groups = fronte.memory_groups, [([900] * 32, [('m', 'bank')], 32, 0)] + [([1000], [('m', f'm{j}')], 1, j % 4) for j in range(40)]
+    real, groups = fronte.memory_groups, [([900] * 32, [('m', 'bank')], 1, 0)] + [([1000], [('m', f'm{j}')], 1, j % 4) for j in range(40)]
     try:                                                      # a bank that comes last in the first search: 3 of its 10 neighbours fit beside it, only the other 7 move
         fronte.memory_groups = lambda _g, _d: (list(groups), [0] * 4)
         after = fronte.spread_memories(None, types.SimpleNamespace(F=4, blocco_pozzo={}), C.Opzioni(2, 2, 4).fits)
