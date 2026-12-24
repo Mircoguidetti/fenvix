@@ -1,9 +1,10 @@
-"""G1: prima di scrivere il guscio, il chip in Verilator contro il suo FNX-IR nell'interprete della fase 1, con ingressi
+r"""G1: prima di scrivere il guscio, il chip in Verilator contro il suo FNX-IR nell'interprete della fase 1, con ingressi
 a caso, ciclo per ciclo (revisori del giro 10). Il convertitore della fase 1 accetta alcune cose che traduce in modo
 diverso da Verilator senza dirlo (indici con segno o già tagliati da Verilator, l'attributo `(* full_case *)` quando G1 lo deve tenere, e altre
 trovate un giro dopo l'altro): nella fase 1 le prendeva questo confronto, dietro il guscio non c'era. Qui si usa lo
 stesso confronto della fase 1 (`fase1/banco/confronto.py`, due Verilator con x-assign 0 e 1, uscite, registri e memorie
-dopo ogni fronte), così com'è, da fuori; cambia solo il banco: ingressi a caso su tutte le porte.
+dopo ogni fronte), da fuori; cambiano il banco (ingressi a caso su tutte le porte) e come si leggono da Verilator i nomi
+con una `\` (ModelloVerilator qui sotto).
 
 confronta(file_v, top, f, cartella=None, cicli=8000, seme=7) -> testo per il resoconto (anche i bit mai confrontati in
 modo stretto, perché X in Verilator); ErroreConfronto alla prima differenza o se

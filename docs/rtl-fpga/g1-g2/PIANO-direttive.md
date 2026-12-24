@@ -9,7 +9,15 @@
 - Verificato: un modulo che manca, dentro un `if` generate, ferma la costruzione con il nostro nome.
 - Letto da gstack `plan-eng-review` e da un revisore esterno (versione 1: 1 ALTO uguale per tutti e due, 4 MEDI per uno, BASSI):
   i casi sono in fondo. Questa è la versione 2.
-- NON verificato: il resto è un piano. Le ore sono STIMATE.
+- **Fatto il 24/12** (`directives.py`, `genera.py`). Il codice è diverso dal piano in questi punti, tutti provati da
+  `prova_casi.sh`: (1) nessun modulo `fnx_env_CHIP`: un modulo in più cambia la precisione del tempo della simulazione
+  (terzo revisore), quindi i confronti stanno nel modulo del guscio e le stringhe fuori dai moduli; (2) la stringa è
+  scritta con `` `"`FNX_QUOTES x `FNX_QUOTES`" ``, che Verilator legge in un pezzo solo (MISURATO, e letto in
+  `V3PreLex.l`): vanno anche `\`, `//` e `/*` nelle stringhe, e il controllo su chi ha definito la macro resta solo per i
+  nomi con escape e le tre virgolette; (3) `__LINE__` e `__FILE__` si confrontano con `` `line 1 "chip" 0 `` davanti;
+  (4) un header con la guardia che ha solo dei package può essere già letto da un altro guscio, se il package è lo stesso.
+- Le revisioni del piano sono in `gstack/73-piano-direttive-revisioni.md`. NON verificato qui: i numeri delle prove sono in
+  `lab/rtl-fpga/g1-g2/RISULTATI.md`, sezione "Giro 35". Le ore scritte sotto erano STIMATE.
 
 ## Problema
 
