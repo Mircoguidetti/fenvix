@@ -69,10 +69,12 @@ RIND = dict(top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P 
             uses={"i_hd2": ["i_pc0"], "i_hd3": ["i_pc0", "pl.i_cf1", "i_hd2"], "i_ld": ["i_hd1", "i_hd2", "i_hd3"], "i_hc2": ["i_hp1", "i_hp2"],
                   "id.i_bk": ["id.i_first", "id.i_done", "id.i_where", "id.i_len", "i_q", "i_ak"],
                   "id.i_bk2": ["id.i_first", "id.i_done", "id.i_where", "id.i_arr", "id.i_fin", "id.i_len", "i_q", "i_ak"],
-                  "tr.far.i_far": ["id.pair.i_pair", "tr.i_q1"]})
+                  "tr.far.i_far": ["id.pair.i_pair", "tr.i_q1"]},
+            near={"id.i_first": ([r"id\[#\]\.(pair\[\d+\]\.i_pair|i_first|i_where|i_len|i_bk)", r"id\[\d+\]\.pair\[#\]\.i_pair", r"qs\[[12]\]\.i_(qid|base)", "i_ak", "i_q", "i_qn"], [])},
+            cases={"id.i_first": ("case_q1", range(24))})
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
-job("recv-ind8", **RIND, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
+job("recv-ind8", **{**RIND, "cases": {"id.i_first": ("case_q1", range(8))}}, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
 
 # every fault: (name, text, broken text, the property that must see it, depth). The property is checked from the reset, all the others are taken away
 S = "fnxs_send.sv"

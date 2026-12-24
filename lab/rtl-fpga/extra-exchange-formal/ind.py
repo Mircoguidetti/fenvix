@@ -58,7 +58,7 @@ def guard():
 
 def prove(a):
     """The solvers one after the other: 30 seconds for each of them but the last, which has all the time (8 seconds in the second round, where bitwuzla is almost always the one)."""
-    solvers, total = a[3].split(","), 0
+    solvers, total = a[3].split(",") if not a[-1] else ["bitwuzla"], 0
     for x in solvers:
         signal.alarm(a[4] + 90)
         res = prove_with((*a[:3], x, a[4] if x == solvers[-1] else min(30, a[4]) if a[4] <= 75 else 8, *a[5:]))
@@ -72,7 +72,7 @@ def prove(a):
 def prove_with(a):
     """One property. The solver starts without the hypotheses; when it finds a counterexample, those that the counterexample breaks are added, and so on.
     "No counterexample" with some of the hypotheses is also true with all of them; a counterexample which breaks none is a real one (of the step)."""
-    smt2, top, k, solver, limit, name, ids, show, everything, inner, uses, near = a
+    smt2, top, k, solver, limit, name, ids, show, everything, inner, uses, near, cases = a
     t = time.time()
     text, r, n, smt = "", "error", 0, None
     try:
@@ -82,14 +82,28 @@ def prove_with(a):
         left += [f"(|{top}_a {i}| s{k})" for i in (inner if name.split(".")[-1].startswith("a_") else uses)]
         for x in [f"(|{top}_a {i}| s{s})" for s in range(k) for i in near[0]] + [f"(|{top}_a {i}| s{k})" for i in near[1]]:
             left.remove(x); smt.write(f"(assert {x})")
+        # `cases`: the query is split by the value of a signal in the state before: every value, then "none of them", so that nothing is left out
+        todo = [None]
+        if cases:
+            e = smt.net_expr(top, "s0", [cases[0]])
+            w = smt.net_width(top, [cases[0]])
+            each = [f"(= {e} #b{v:0{w}b})" for v in cases[1]]
+            todo = each + ["(not (or " + " ".join(each) + "))"]
         while True:
+            if todo[0]:
+                smt.write("(push 1)"); smt.write(f"(assert {todo[0]})")
             r = smt.check_sat(["sat", "unsat", "unknown", "timeout"]) if time.time() - t < limit else "timeout"
+            if r == "unsat" and len(todo) > 1:
+                smt.write("(pop 1)"); todo.pop(0)
+                continue
             if r != "sat":
                 break
             broken = {x for x, v in zip(left, smt.get_list(left)) if v == "false"}
             if not broken:
                 break
             n += len(broken)
+            if todo[0]:
+                smt.write("(pop 1)")
             for x in left:
                 if x in broken:
                     smt.write(f"(assert {x})")
@@ -152,9 +166,12 @@ def main():
     used = lambda g: [n for u in uses.get(bare(g), []) for h, v in groups.items() if bare(h) == u for n in v]
     for g in [g for g in wanted if g in known]:
         lines.append(f"{g}\tproved\t{known[g]}")
-    # `near` of the job: for this property, the hypotheses which are surely needed: given to the solver from the beginning ({name: (in the state before, in the same state)})
-    ids_of = lambda names: [n for u in names for h, v in groups.items() if bare(h) == u for n in v]
-    near = lambda g: tuple(ids_of(x) for x in job.get("near", {}).get(bare(g), ((), ())))
+    # `near` of the job: {name: (patterns in the state before, patterns in the same state)}: the hypotheses which are surely needed for this property, given to
+    # the solver from the beginning. The patterns are for the full names; # is the number of the copy (the first one, for loops inside loops)
+    full = [(m[2], int(m[1])) for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M)]
+    def near(g):
+        n = re.search(r"\[(\d+)\]", g)
+        return tuple([i for h, i in full if any(re.fullmatch(x.replace("#", n[1] if n else r"\d+"), h) for x in p)] for p in job.get("near", {}).get(bare(g), ((), ())))
     copies = {}
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
         copies.setdefault(bare(m[2]), {}).setdefault(m[2], []).append(int(m[1]))
@@ -165,7 +182,7 @@ def main():
         todo = [(g, i, first) for g, i in wanted.items() if g not in known]
         while todo:
             again = []
-            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g)) for g, i, t in todo]):
+            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g), job.get("cases", {}).get(bare(g))) for g, i, t in todo]):
                 if res not in ("proved", "NOT INDUCTIVE") and dict((g, t) for g, i, t in todo)[name] < last:
                     again += [(c, i, last) for c, i in (copies[name].items() if len(copies.get(name, {})) > 1 else [(name, wanted[name])]) if c not in known]
                     lines += [f"{c}\tproved\t{known[c]}" for c in copies.get(name, {}) if c in known]

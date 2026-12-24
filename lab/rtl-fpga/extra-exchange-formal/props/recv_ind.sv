@@ -93,6 +93,7 @@ module recv_ind (
   end
   function automatic logic [4:0] qid(input logic [4:0] s); qid = dut.qf[s][27:23]; endfunction
   wire [5:0] qn = dut.qw - dut.qr;
+  (* keep *) wire [4:0] case_q1 = qid(dut.qr[4:0]);         // the first read of the queue: some proofs go case by case over it (ind.py, `cases`)
   wire [6:0] q_left = dut.q_len - dut.q_i;
   logic [5:0] n_busy;
   always_comb begin n_busy = '0; for (int i = 0; i < NID; i++) n_busy = n_busy + 6'(dut.busy[i]); end
