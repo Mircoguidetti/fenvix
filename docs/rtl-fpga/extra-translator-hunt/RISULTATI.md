@@ -245,12 +245,13 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 
 | larghezza | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
 |---|---|---|---|---|---|---|---|---|
+| 5 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 16 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 32 bit | 14400 | 14328 | 72 | 0 | 0 | 0 | 0 | 0 |
 | 33 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 64 bit | 14400 | 14400 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 70 bit | 15840 | 15840 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 76320 | 76248 | 72 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 92160 | 92088 | 72 | 0 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, costanti che arrivano da un campo, una porta o un vettore (`sweep-constants.tsv`)
 
@@ -269,7 +270,34 @@ Gli argomenti con gli elementi di memoria sono fatti apposta per l'errore trovat
 |---|---|---|---|---|---|---|---|---|
 | comb, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
 | latch, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **totale** | 3408 | 3408 | 0 | 0 | 0 | 0 | 0 | 0 |
+| same_edge, giudice normale | 1706 | 1450 | 0 | 136 | 120 | 0 | 0 | 0 |
+| other_edge, giudice normale | 1704 | 1704 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 6818 | 6562 | 0 | 136 | 120 | 0 | 0 | 0 |
+
+### Prova sistematica, due processi con clock che scrivono parti diverse di una variabile (`two_writers.py`) (`two_writers.tsv`)
+
+| gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| same_edge, giudice normale, solo in parte | 458 | 440 | 0 | 18 | 0 | 0 | 0 | 0 |
+| other_edge, giudice normale, solo in parte | 455 | 455 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **totale** | 913 | 895 | 0 | 18 | 0 | 0 | 0 | 0 |
+
+### Prova sistematica, tutte le forme piccole di if e salti (`shapes.py`) (`shapes.tsv`)
+
+| gruppo | provati | uguali | **diversi senza avviso** | due risposte, con avviso | fermati | rifiutati da Verilator | uguali solo in parte | prova non riuscita |
+|---|---|---|---|---|---|---|---|---|
+| comb, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| comb_two, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| latch, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| edge, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| edge_blocking, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reset, giudice normale | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| return, giudice normale | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
+| return_edge, giudice normale | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
+| disable, giudice normale | 294 | 241 | 0 | 53 | 0 | 0 | 0 | 0 |
+| disable_edge, giudice normale | 294 | 294 | 0 | 0 | 0 | 0 | 0 | 0 |
+| break, giudice normale | 294 | 293 | 0 | 1 | 0 | 0 | 0 | 0 |
+| **totale** | 2100 | 1993 | 0 | 107 | 0 | 0 | 0 | 0 |
 
 ### Prova sistematica, espressioni con tre bit singoli, il gruppo è la larghezza (`bit_trees.py`) (`bit_trees.tsv`)
 
