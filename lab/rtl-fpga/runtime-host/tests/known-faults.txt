@@ -1,0 +1,50 @@
+Faults that no test can catch, because the result does not change or because the case cannot be provoked here.
+One per line, with a tab between fields: file, which one of the lines written the same way, the line as it was, as it becomes, reason.
+derived.c	1	for (uint32_t i = na > nb ? na : nb; i--;) {	for (uint32_t i = na >= nb ? na : nb; i--;) {	when they are equal it is the same number
+derived.c	1	if (k > w) k = w;	if (k >= w) k = w;	when they are equal it is the same number
+json.c	1	char c = l->p < l->n ? l->d->t[l->p] : 0;	char c = l->p <= l->n ? l->d->t[l->p] : 0;	already at the end: the next check rejects the document anyway
+json.c	1	if (d->n >= UINT32_MAX) return (uint32_t)fail(l, "document too big");	if (0) return (uint32_t)fail(l, "document too big");	needs a document larger than 4 GB
+json.c	1	if (d->x[object].type != J_OBJECT) return 0;	;	the children of a list have the whole document as their key: it equals none of the names looked up
+json.c	1	if (l->p - p0 > UINT32_MAX) return fail(l, "number too long");	;	needs a document larger than 4 GB
+json.c	1	if (l->p < l->n && (t[l->p] == '+' || t[l->p] == '-')) l->p++;	if (l->p <= l->n && (t[l->p] == '+' || t[l->p] == '-')) l->p++;	already at the end: the next check rejects the document anyway
+json.c	1	if (l->p >= l->n || t[l->p] != '"') return fail(l, "a quoted text is needed");	if (l->p > l->n || t[l->p] != '"') return fail(l, "a quoted text is needed");	already at the end: the next check rejects the document anyway
+json.c	1	if (l->p >= l->n || t[l->p] != ':') return fail(l, "the colon is missing");	if (l->p > l->n || t[l->p] != ':') return fail(l, "the colon is missing");	already at the end: the next check rejects the document anyway
+json.c	1	if (l->p >= l->n) return fail(l, "text without an end");	;	past the end the UTF-8 check has no more bytes and rejects the document anyway
+json.c	1	return h ^ h >> 32;	return h ^ h << 32;	only changes how the names spread in the table
+json.c	1	size_t cap = d->cap ? 2 * d->cap : 256;	size_t cap = d->cap ? 2 + d->cap : 256;	only changes how much memory is requested ahead, or how many times
+json.c	1	static int out_of_memory(struct reader *l) { l->outcome = 2; return 0; }	static int out_of_memory(struct reader *l) { l->outcome = 2; return -1; }	the error stays recorded in l->outcome: the caller goes on for a while, but the document is rejected anyway with the first text
+program.c	1	c->cconst = cap;	;	only changes how much memory is requested ahead, or how many times
+program.c	1	c->off = 0;	c->off = 1;	only changes how much memory is requested ahead, or how many times
+program.c	1	else if (!(*t = malloc((size_t)length + 1))) e = fnx_no_memory(rt);	else if (!(*t = malloc((size_t)length + 0))) e = fnx_no_memory(rt);	for an empty file the C library of Linux still gives a valid pointer; elsewhere it could give NULL
+program.c	1	fnx_sha256_start(&h);                             /* the fingerprint of the program: the JSON holds the sha256 of the binary */	;	the fingerprint is another number, but still a different one for every program
+program.c	1	for (; s->x[h]; h = (h + 1) & (s->m - 1))	for (; s->x[h]; h = (h - 1) & (s->m - 1))	searches backwards instead of forwards, but always in the same direction
+program.c	1	for (k = o[i] + 1; k < (X(o[i]).next ? X(o[i]).next : D->n); k++) nplaces += X(k).type == J_LIST && X(k).n == 3;	for (k = o[i] + 1; k < (X(o[i]).next ? X(o[i]).next : D->n); k++) nplaces += X(k).type == J_LIST || X(k).n == 3;	only changes how much memory is requested ahead, or how many times
+program.c	1	for (size_t n = 0, v = 1; v <= l; v++)        /* in file order inside each level */	for (size_t n = 0, v = 0; v <= l; v++)        /* in file order inside each level */	one more pass that finds nothing
+program.c	1	for (uint32_t i = 0; i < 2; i++)              /* how many places in all: at most one for each list of three */	for (uint32_t i = 0; i <= 2; i++)              /* how many places in all: at most one for each list of three */	only changes how much memory is requested ahead, or how many times
+program.c	1	if (r) v[n++] = (uint32_t)r;	if (!(r)) v[n++] = (uint32_t)r;	adds zero words at the top, which the next line removes; the carry already has its word
+program.c	1	if (z->w > c->w) c->w = z->w;	if (z->w >= c->w) c->w = z->w;	when they are equal it is the same number
+program.c	1	int rule, kk[3] = {0, 0, 0};	int rule, kk[3] = {0, 1, 0};	initial value that is never read as it is
+program.c	1	return (size_t)(h ^ h >> 29);	return (size_t)(h ^ h << 29);	only changes how the names spread in the table
+program.c	1	return p < q ? -1 : p > q;	return p < q ? -1 : p >= q;	two equal items: there are none here, or their order does not matter
+program.c	1	return x->reg != y->reg ? (x->reg < y->reg ? -1 : 1) : x->bit < y->bit ? -1 : x->bit > y->bit;	return x->reg != y->reg ? (x->reg < y->reg ? -1 : 1) : x->bit <= y->bit ? -1 : x->bit > y->bit;	two equal items: there are none here, or their order does not matter
+program.c	1	rt->last = calloc(rt->nwin + 1, sizeof *rt->last);	rt->last = calloc(rt->nwin + 0, sizeof *rt->last);	for zero words the C library of Linux still gives a valid pointer; elsewhere it could give NULL
+program.c	1	uint32_t *level_of, l = 0;	uint32_t *level_of, l = 1;	one more pass that finds nothing
+program.c	1	uint32_t l = 0;	uint32_t l = 1;	all the levels go up by one: the order is the same
+program.c	1	uint64_t h = 1469598103934665603u + (uint64_t)scope;	uint64_t h = 1469598103934665603u - (uint64_t)scope;	only changes how the names spread in the table
+program.c	1	uint64_t w = 0;	uint64_t w = 1;	falls off the top after eight shifts
+program.c	1	va_end(a);	;	does nothing on x86-64
+program.c	1	x->fetch = c->nfetch;	;	the registers of the previous cones are copied too, and then overwritten: slower, same result
+state.c	1	else if (length < HEADER + 32 || fread(t, 1, HEADER, i) != HEADER || memcmp(t, "FNXFOTO1", 8))	else if (length < HEADER - 32 || fread(t, 1, HEADER, i) != HEADER || memcmp(t, "FNXFOTO1", 8))	a file this short is then rejected for its length
+state.c	1	fnxrt_snap *f = m > (SIZE_MAX / 2 - sizeof *f) / 4 ? NULL : calloc(1, sizeof *f + 4 * m);	fnxrt_snap *f = m >= (SIZE_MAX / 2 - sizeof *f) / 4 ? NULL : calloc(1, sizeof *f + 4 * m);	needs a snapshot as large as the whole memory
+state.c	1	for (size_t k = 0; k < m; k++) f->v[k] = (uint32_t)get(p + 4 * k, 4);	for (size_t k = 0; k <= m; k++) f->v[k] = (uint32_t)get(p + 4 * k, 4);	the structure ends with 4 bytes of padding: the extra word is there
+state.c	1	for (uint32_t i = 0; i < rt->nmem && !e; i++) e = write_memory(rt, &rt->mem[i], 0, rt->mem[i].entries, f->v + rt->mem[i].off);	for (uint32_t i = 0; i <= rt->nmem && !e; i++) e = write_memory(rt, &rt->mem[i], 0, rt->mem[i].entries, f->v + rt->mem[i].off);	the extra memory is all zero: zero entries, nothing to write
+state.c	1	l->cap = cap;	;	only changes how much memory is requested ahead, or how many times
+state.c	1	long length = 0;	long length = 1;	initial value that is never read as it is
+state.c	1	return x->f != y->f ? (x->f < y->f ? -1 : 1) : x->a < y->a ? -1 : x->a > y->a;	return x->f != y->f ? (x->f <= y->f ? -1 : 1) : x->a < y->a ? -1 : x->a > y->a;	two equal items: there are none here, or their order does not matter
+state.c	1	rt->touched[r - rt->reg] = 1;	rt->touched[r - rt->reg] = 0;	the register is written twice; the right value wins because the qsort of glibc does not swap equal items
+state.c	1	size_t cap = 2 * (l->n + extra);	size_t cap = 2 + (l->n + extra);	only changes how much memory is requested ahead, or how many times
+state.c	1	size_t m = 0;	size_t m = 1;	initial value that is never read as it is
+state.c	1	size_t nt = 0, words = 0;	size_t nt = 0, words = 1;	only changes how much memory is requested ahead, or how many times
+state.c	1	uint64_t nc = 0;	uint64_t nc = 1;	initial value that is never read as it is
+json.c	2	return 0;	return -1;	the error stays recorded in l->outcome: the document is rejected anyway with the first text
+state.c	1	for (uint32_t i = 0; i < rt->nreg; i++)	for (uint32_t i = 0; i <= rt->nreg; i++)	the extra entry of rt->reg is always there and is 0: width 0, so nothing to check

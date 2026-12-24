@@ -1,0 +1,35 @@
+# The host part of the FPGA-to-FPGA exchange on real huge pages (lab/rtl-fpga/exchange-shell, test 8 of docs/rtl-fpga/exchange-shell/PIANO.md):
+# it reserves pages and mounts a hugetlbfs, which the development container cannot do. Free standard runner, about 3 minutes, no artifacts:
+# the result is in the printed lines. Starts only for the files it tests.
+name: exchange-shell
+on:
+  push:
+    branches: [claude/agenti]
+    paths:
+      - lab/rtl-fpga/exchange-shell/host/**
+      - lab/rtl-fpga/exchange-shell/tests/huge_pages*
+      - lab/rtl-fpga/exchange-shell/tests/fake_sdk.*
+      - lab/rtl-fpga/exchange-shell/tests/redirect.h
+      - .github/workflows/exchange-shell.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  huge-pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lab/rtl-fpga/exchange-shell
+            lab/rtl-fpga/scambio-pcim/host
+      - name: the AWS SDK, at the commit the project uses
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$RUNNER_TEMP/aws-fpga"
+          git -C "$RUNNER_TEMP/aws-fpga" sparse-checkout set sdk/userspace
+          git -C "$RUNNER_TEMP/aws-fpga" checkout -q c0671419010779e0ebcc136987ba2c8fd167b063
+      - name: huge pages
+        run: |
+          uname -r; lscpu | grep -E "Model name|NUMA node\(s\)"
+          bash lab/rtl-fpga/exchange-shell/tests/huge_pages.sh "$RUNNER_TEMP/aws-fpga" --faults

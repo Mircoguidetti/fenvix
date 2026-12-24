@@ -44,7 +44,7 @@ tutti i bit delle 13 uscite uguali a ogni ciclo, reset compreso (MISURATO).
 | Q11 le 5 `mem_la_*` | sempre 0 sul guscio, come dichiarato a `genera.py`: il limite di oggi |
 | Q12 test che non esiste | segnato come errore |
 | Q13 due test in fila nella stessa simulazione | passano, chip e guscio uguali in tutti e due |
-| Q14 i test di K0 `banco_discesa` e `sonda`, senza cambiarli | passano; subito dopo il fronte si legge il valore vecchio 307.385 volte su 307.385, come sul chip |
+| Q14 i test di K0 `bench_falling` e `probe`, senza cambiarli | passano; subito dopo il fronte si legge il valore vecchio 307.385 volte su 307.385, come sul chip |
 | Q15 nessun reset | diverso, vedi sotto |
 
 **Controprove:** dopo le prove, il programma prende gli esiti veri, ne sbaglia apposta un campo alla volta e li ridà al
@@ -83,8 +83,9 @@ OMIT= bash lab/rtl-fpga/cocotb-k1/rerun.sh CARTELLA_NUOVA COMMIT   # dopo G3, qu
 se G3 ci conterà anche le sue anteprime, `rerun.sh` lo segnala e il conto va tenuto a parte.
 
 File: `test_k1.py` i test, `fingerprints.py` i bit controllati, `k1.py` costruzione, corse, giudizio e controprove, `on_top.sv`
-per Q9, `Makefile` per Q6, `risultati/` esiti e versioni. Il codice di K1 è in inglese; `banco.py` e `test_pico.py` di K0 sono
-usati così come sono.
+per Q9, `Makefile` per Q6, `risultati/` esiti e versioni. Il codice di K1 è in inglese; `bench.py` e `test_pico.py` di K0 sono
+usati così come sono. K0 è stato tradotto in inglese dopo queste corse: nei risultati salvati i suoi valori hanno ancora i nomi di
+prima (`cicli`, `testo`, `banco_discesa`, ...), la tabella è in `docs/rtl-fpga/cocotb-k0/PIANO-traduzione.md`.
 
 ## Revisioni
 
