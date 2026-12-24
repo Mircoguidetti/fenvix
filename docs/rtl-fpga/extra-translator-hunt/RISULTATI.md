@@ -70,6 +70,8 @@ Il primo è confermato anche da Icarus 12 (`$bits` 1). L'ultimo l'ha trovato Ica
 | Icarus parte da `x`, o l'indice è fuori dal vettore | 6 | `a2d`, `a_oob_wideidx`, `ko_part_over`, `c_nested_case_reg`, `se_case_sel`, `to_table_state` |
 | Sbaglia Icarus, o resta a un valore vecchio | 9 | `g_width_expr`, `rf_union`, `rf_signed_packed`, `rf_bits_fn`, `se_foreach_rev`, `sn_feedback_alias`, `sn_feedback_latch`, `wi_comb_twice`, `wi_comb_read_before` |
 
+Nella seconda riga tre circuiti, `int_wire_lt`, `int_not_wire` e `io_mul_add`, per il giudice sono uguali senza nessuna nota: il difetto si vede solo quando Verilator compila il circuito insieme al suo banco. È lo stesso dell'errore 7, e chi simula così lo incontra.
+
 NON verificati con Icarus: 192 circuiti che lui o il banco non accettano, 132 dei quali uguali per il giudice.
 
 ### Errore 1: due righe eseguite al contrario
