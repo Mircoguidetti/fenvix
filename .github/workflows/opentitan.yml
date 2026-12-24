@@ -36,7 +36,7 @@ jobs:
     env:
       DEST: /home/runner/strumenti
       B: lab/rtl-fpga/opentitan
-      VARIANTS: fast-t4      # run 5 measured fast-t1 fast-t2 fast-t4 opentitan-t4 on this kind of machine, without the profile
+      VARIANTS: fast-t4      # run 5 measured fast-t1 fast-t2 fast-t4 opentitan-t4 on a Xeon 8573C; GitHub may give another CPU: compare fast-cp only with the fast-t4 of the same run
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

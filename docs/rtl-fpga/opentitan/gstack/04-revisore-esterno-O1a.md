@@ -8,4 +8,4 @@ Un'altra istanza di Claude, nuova, con solo i file e la domanda (Codex non è in
 - BASSO: `others` negativo non dichiarato.
 - BASSO: tempi di costruzione sbagliati in basso (1 minuto, non 1,5).
 
-Tutti corretti; la rilettura delle correzioni è nel giro 2.
+Tutti corretti; la rilettura delle correzioni è il giro 3 di `../RISULTATI-O1a.md`.

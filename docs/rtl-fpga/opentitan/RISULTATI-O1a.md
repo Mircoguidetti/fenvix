@@ -81,7 +81,8 @@ Uguali nei due: `AST_BYPASS_CLK`, `IBEX_CUSTOM_PMP_RESET_VALUES`, `PRIM_DEFAULT_
 ## Revisione
 | Giro | gstack | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
-| 1, codice | 0 / 0 / 3 / 4 (`gstack/02`) | – | corretti tutti, provati con simulatori finti |
+| 1, codice | 0 / 0 / 3 / 4 (`gstack/02`) | – | corretti tutti, provati con simulatori finti; su GitHub `measure.sh` si è poi fermato con gawk (corsa 6), corretto dopo |
 | 2, risultati | 0 / 0 / 4 / 3 (`gstack/03`) | 0 / 0 / 2 / 3 (`gstack/04`) | corretti tutti |
+| 3, correzioni | – | 0 / 0 / 0 / 4 **PULITO** | corretti con il testo del revisore |
 
 I voti sono critici / alti / medi / bassi.
