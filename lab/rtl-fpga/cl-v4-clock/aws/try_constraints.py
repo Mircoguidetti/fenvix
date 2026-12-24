@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""The constraints of the crossing on the netlist of Yosys, with a fake Vivado: every line must find real registers and every crossing must have a limit.
+   try_constraints.py [--save]     rc 1 if they do not pass, or if one of the faults on purpose does
+MEASURED on the Yosys netlist; that the real Vivado reads the same names is not known until the first synthesis, and check_crossings.tcl stops it if not."""
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.dont_write_bytecode = True
+sys.path[:0] = [ROOT, os.path.join(ROOT, 'bench')]
+import crossings  # noqa: E402
+import make_clock  # noqa: E402
+
+TCLSH = shutil.which('tclsh8.6') or shutil.which('tclsh') or '/home/claude/strumenti/inst-tcl/bin/tclsh8.6'
+
+
+def run(d, name, xdc, cells, mhz, asked=None, extra=''):
+    """(rc, output): the fake Vivado with the MMCM at `mhz` and the check that asks for `asked`"""
+    paths = {k: os.path.join(d, f'{name}.{k}') for k in ('xdc', 'cells', 'extra')}
+    for k, text in (('xdc', xdc), ('cells', cells), ('extra', extra)):
+        with open(paths[k], 'w', encoding='utf-8') as f:
+            f.write(text)
+    mult, div = make_clock.mmcm(mhz)
+    r = subprocess.run([TCLSH, os.path.join(HERE, 'fake_vivado.tcl'), paths['cells'], str(float(mult)), str(float(div)), paths['xdc'], os.path.join(HERE, 'check_crossings.tcl'), str(asked or mhz),
+                        *([paths['extra']] if extra else [])], capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('--save', action='store_true')
+    a = a.parse_args()
+    lines, good = [], []
+
+    def say(ok, text):
+        good.append(ok)
+        lines.append(('ok    ' if ok else 'WRONG ') + text)
+        print(lines[-1][:400], flush=True)
+    with tempfile.TemporaryDirectory(prefix='constraints-') as d:
+        net = crossings.Net(crossings.netlist(os.path.join(ROOT, 'rtl')))
+        found = crossings.crossings(net)
+        crossings.write_cells(net, found, os.path.join(d, 'cells'))
+        cells = open(os.path.join(d, 'cells'), encoding='utf-8').read()
+        for mhz in ('200', '187.5', '225', '250'):
+            rc, out = run(d, 'good', make_clock.xdc(mhz, 1), cells, mhz)
+            say(rc == 0 and 'CROSSING OK' in out and 'CRITICAL' not in out, f'{mhz} MHz: {out}')
+        xdc = make_clock.xdc('200', 1)
+        rows = [x for x in xdc.splitlines() if x and x[0] != '#']
+        # one line missing at a time; the skew has two lines, for the two directions: the check in Vivado sees them only when both are missing
+        for i, row in enumerate(rows):
+            if row.startswith(('set_bus_skew', 'set_false_path')):
+                continue
+            rc, out = run(d, 'missing', xdc.replace(row, ''), cells, '200')
+            say(rc == 1 and 'WRONG' in out, f'without <{row[:60]}...>: {out.splitlines()[0]}')
+        rc, out = run(d, 'skew', re.sub(r'(?m)^set_bus_skew.*$', '', xdc), cells, '200')
+        say(rc == 1 and 'skew' in out, f'without the skew: {out.splitlines()[0]}')
+        drop = lambda pattern, new: re.sub(pattern, new, cells, flags=re.M)
+        for what, args in {
+            'no constraints at all': dict(xdc='', cells=cells, mhz='200'),
+            'the constraints of 200 MHz, the MMCM at 225': dict(xdc=xdc, cells=cells, mhz='225', asked='200'),
+            'the core clock does not exist': dict(xdc=xdc, cells=cells, mhz='200', extra='set core_period 0'),
+            'a set_clock_groups that hides everything': dict(xdc=xdc + 'set_clock_groups -asynchronous\n', cells=cells, mhz='200'),
+            'a set_false_path on the rows': dict(xdc=xdc + 'set_false_path -to [get_cells -hierarchical -filter {NAME =~ *g_queues.u_tx/out_reg*}]\n', cells=cells, mhz='200'),
+            'a wire that goes round the queues': dict(xdc=xdc, cells=cells + 'path u_crossing/g_queues.u_control/st_reg[0] u_crossing/g_queues.u_control/in_reset_reg\n', mhz='200'),
+            'registers with other names': dict(xdc=xdc, cells=drop(r'/meta_reg', '/first_reg'), mhz='200'),
+            'no ASYNC_REG': dict(xdc=xdc, cells=drop(r'^(cell \S+/settled_reg\S* \S+) 1$', r'\1 0'), mhz='200'),
+            'a limit without -datapath_only': dict(xdc=xdc.replace(' -datapath_only', ''), cells=cells, mhz='200'),
+        }.items():
+            rc, out = run(d, 'fault', **args)
+            wrong = [x for x in out.splitlines() if 'CROSSING WRONG' in x]
+            say(rc == 1 and bool(wrong), f'{what}: {wrong[0] if wrong else out[-200:]}')
+    lines.append(f'{"ALL PASSED" if all(good) else "NOT PASSED"}: {len(good)} cases')
+    print(lines[-1])
+    if a.save:
+        with open(os.path.join(ROOT, 'results', 'constraints.txt'), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+    sys.exit(not all(good))
+
+
+if __name__ == '__main__':
+    main()
