@@ -1,7 +1,7 @@
-# python prove.py riparto --quanti 1600 --processi 2
-P2, rimedio b: due tetti in ogni core: 10 s
-      642  chi va al rimedio b, controllato
-      442  chi va al rimedio b, controllato dopo il primo giro
-      642  riparti
-      454  riparti con istruzioni spostate
+# python prove.py riparto --quanti 1600
+P2, rimedio b: due tetti in ogni core: 6 s
+      894  chi va al rimedio b, controllato
+      628  chi va al rimedio b, controllato dopo il primo giro
+      894  riparti
+      587  riparti con istruzioni spostate
 TUTTO BENE

@@ -1,23 +1,23 @@
-# python prove.py caso --quanti 2400 --processi 4
-P2, circuiti a caso contro l'interprete: 33 s
-     1577  F > 1
-     1129  FPGA eseguite anche da sole
-      851  N > 1 con memorie
-    19504  SEND ritardati, controllati
+# python prove.py caso --quanti 2400
+P2, circuiti a caso contro l'interprete: 36 s
+     1579  F > 1
+     1133  FPGA eseguite anche da sole
+      853  N > 1 con memorie
+    30133  SEND ritardati, controllati
        38  alberi spostati
       605  core con costanti anche nella rete
-     3760  core pieni fino all'ultimo registro
-      896  due passi con lavoro urgente
-     2059  eseguiti
-      741  letture anticipate
-      509  parole non lette tolte
+     4987  core pieni fino all'ultimo registro
+      897  due passi con lavoro urgente
+     2061  eseguiti
+      742  letture anticipate
+      510  parole non lette tolte
        19  rifiutato: dopo 8 giri
-      273  rifiutato: nessun rimedio
+      271  rifiutato: nessun rimedio
        49  rifiutato: nessuno stato arriva a un'uscita
-      138  rimedio a, SEND ritardati
-       70  rimedio a, senza non sta
-      113  rimedio b, istruzioni spostate
+      139  rimedio a, SEND ritardati
+       67  rimedio a, senza non sta
+      114  rimedio b, istruzioni spostate
        64  scelta decisa dall'ultimo XSEND
-       59  schedules with 8 rounds
-      926  stato morto tolto
+       72  schedules with 8 rounds
+      927  stato morto tolto
 TUTTO BENE

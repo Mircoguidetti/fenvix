@@ -1,4 +1,4 @@
-# python prove.py room --quanti 1600 --processi 4
-P2, chips made to have room for their memories: 111 s
+# python prove.py room --quanti 1600
+P2, chips made to have room for their memories: 105 s
       160  compiled and equal
 TUTTO BENE
