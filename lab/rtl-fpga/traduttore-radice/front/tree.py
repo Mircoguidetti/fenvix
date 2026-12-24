@@ -24,9 +24,10 @@ class NoReference(Exception):
 
 def verilator(files, top, folder, defines=(), options=(), passes=("V3Active", "V3Sched"), public=True):
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
-    turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if there are none: many GB for a large circuit)"""
+    turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if there are none: many GB for a large circuit).
+    public None: the options that somebody who only wants a fast model would give"""
     dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "3")] if passes else ["--dumpi-tree-json", "9"]
-    cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *OPTIONS[not public:], *options, *dumps, "--top-module", top, "--prefix", "Vt",
+    cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *(OPTIONS if public else OPTIONS[1:] if public is False else OPTIONS[1:-1]), *options, *dumps, "--top-module", top, "--prefix", "Vt",
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if r.returncode:

@@ -70,7 +70,8 @@ def modules(path):
     """names of the modules of a file with an input and an output, for Verilator"""
     folder = tempfile.mkdtemp(prefix="modules_")
     try:
-        cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--json-only", "--Mdir", folder, "-Wno-lint", "-Wno-style", "-Wno-fatal", "-Wno-MULTITOP", "--no-timing", f"-I{os.path.dirname(path)}", path]
+        cmd = ["prlimit", f"--as={check.MEMORY}", os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--json-only",   # it never ends, and takes all the memory, for two files of its own tests
+               "--Mdir", folder, "-Wno-lint", "-Wno-style", "-Wno-fatal", "-Wno-MULTITOP", "--no-timing", f"-I{os.path.dirname(path)}", path]
         try: r = subprocess.run(cmd, capture_output=True, timeout=60)
         except subprocess.TimeoutExpired: return []
         found = glob.glob(os.path.join(folder, "*.tree.json"))

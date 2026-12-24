@@ -25,6 +25,7 @@ import tree  # noqa: E402
 CACHE = os.environ.get("FRONT_CACHE", os.path.join(tempfile.gettempdir(), "front-cache"))
 TICKS = 150
 LARGE = 1 << 18      # words of memory
+PLAIN = os.environ.get("FRONT_PLAIN")   # also against a model without public variables, that Verilator puts in order in its own way: a difference only there is "two answers"
 RUNS = [(3, False, False), (5, True, False), (7, True, True)]   # seed, random states, through abbassa.py
 MEMORY = 3 << 30     # bytes that the process of a circuit may use: four of them stay within 16 GB
 
@@ -97,6 +98,10 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             finally: shutil.rmtree(other, ignore_errors=True)
             if not again: break
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+    if not found and PLAIN and not undefined:
+        other = tempfile.mkdtemp(prefix="front_")
+        try: tree.verilator(files, top, other, defines, public=None); second = bench.Reference(other, net, fnx, outside, CACHE); second.state = []; found = compare(second, True, [(3, False, False), (9, False, False)])[0]   # only the outputs
+        finally: shutil.rmtree(other, ignore_errors=True)
     note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk)" if undefined else ""
     if net.raced: note += f"; {len(net.raced)} values that depend on the order that Verilator gives to the processes"
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"

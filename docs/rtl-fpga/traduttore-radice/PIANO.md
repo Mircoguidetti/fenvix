@@ -55,20 +55,26 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 
 | File di `front/` | Cosa fa | Righe |
 | --- | --- | --- |
-| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi | 144 |
-| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 477 |
+| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi | 149 |
+| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 543 |
 | `graph.py` | le operazioni, con le semplificazioni | 226 |
-| `moment.py` | quanto valgono i fili in un momento del tick | 186 |
-| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 782 |
-| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 409 |
-| `known.py`, `public.py`, `fuzz.py`, `gen_clocks.py`, `mutants.py`, `sample.py`, `exam.py` | le prove | 640 |
+| `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 139 |
+| `moment.py` | quanto valgono i fili in un momento del tick | 218 |
+| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.027 |
+| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 546 |
+| `known.py`, `public.py`, `fuzz.py`, `gen_clocks.py`, `gen_order.py`, `gen_chain.py`, `mutants.py`, `regress.py`, `sample.py`, `exam.py`, `cost.py` | le prove | 771 |
 
 **Regole.**
 - R1. **Mai indovinare.** Un nodo dell'albero che il traduttore non conosce ferma con riga e motivo. Non c'è un ramo "altrimenti".
-- R2. Una corsa fra processi (un filo scritto con `=` in un processo con clock e letto da un altro sullo stesso fronte; due processi che scrivono gli stessi bit) non ha
-  un ordine definito né nello standard né in Verilator: si ferma con un messaggio.
+- R2. **L'ordine fra i processi si legge, non si indovina.** Quando un processo con clock scrive con `=` un filo che un altro legge sullo stesso fronte, o due processi scrivono gli stessi
+  bit, lo standard non dice chi viene prima, ma Verilator un ordine lo sceglie sempre. Lo leggiamo dal suo albero del passo `sched`, della stessa corsa (`schedule.py`), e facciamo lo stesso.
+  Se nell'albero le istruzioni di un processo non si trovano, o due processi sono mescolati, ci si ferma. Quanti valori dipendono da quest'ordine è scritto accanto al risultato.
+- R2b. **Valori di passaggio.** Quando la logica gira in tondo (anche solo per Verilator, che guarda le variabili intere e non i bit) il suo modello la ripassa più volte e i fili hanno per un
+  attimo un valore sbagliato. Se quel filo fa partire un processo, chiude un latch o entra in un altro giro, il valore di passaggio può restare dentro: ci si ferma. MISURATO: spegnendo questo controllo,
+  su 880 circuiti a caso del generatore dell'ordine 15 danno un valore diverso da Verilator, e il controllo li aveva segnalati tutti e 15. Ne ferma anche altri che sarebbero giusti (sui
+  152 file TransFuzz riprovati: 10).
 - R3. Più clock: prima si prova il modo in cui ogni clock va per conto suo (circuito più piccolo); se una sola condizione non è **dimostrata** si rifà da capo con il modo generale,
-  dove ogni fronte di ogni clock è un tick. Nessuna condizione si dà per buona perché "di solito è così": l'unico errore trovato nei 1.400 circuiti a caso era una di queste.
+  dove ogni fronte di ogni clock è un tick. Nessuna condizione si dà per buona perché "di solito è così": uno degli errori trovati con i circuiti a caso era una di queste.
 - R4. Dove il C++ di Verilator non ha un valore suo (bit oltre la fine di un vettore largo, spostamenti più larghi del tipo C++) o ha un errore provato (`~(a != b) >> n` a 32 bit: il
   suo C++ fa entrare degli uno, lo standard vuole zeri) il traduttore dà il valore dello standard. Questi valori si riconoscono **per costruzione**: una seconda traduzione mette lì
   un numero diverso, e solo se le nostre due traduzioni non sono d'accordo la differenza si conta a parte, con il numero di circuiti scritto accanto al risultato.
@@ -81,9 +87,13 @@ e testi circa 25, `$random` 5, `$time`, code). Quelle che possono capitare in un
 | Forma | Quante (su 300 di codice vero) | Cosa serve |
 | --- | --- | --- |
 | porta `inout` sul modulo più alto | 4 | separare la porta in tre (entra, esce, abilita): Verilator ha già l'opzione |
-| `=` in un processo con clock, letto da un altro sullo stesso fronte | 3 | leggere l'ordine che Verilator ha scelto, dall'albero del passo `sched` |
+| `=` in un processo con clock, letto da un altro sullo stesso fronte | 3 | **fatto** il 24/12: l'ordine si legge dall'albero (R2) |
 | anello di registri che si fanno partire a vicenda | 1 | niente: va guardato caso per caso |
 | memoria scritta a pezzi in troppi modi, `assign` dentro un `always`, confronto fra numeri con la virgola, costante con la virgola | 1 l'una | lavoro normale |
+
+Fermate nuove, aggiunte dopo il giro 9 perché lì il risultato dipende da come Verilator è fatto dentro (contate sui circuiti a caso, che ne sono pieni apposta; quante nel codice vero lo dice la
+tabella in cima): un registro scritto in un punto con `=` e in un altro con `<=` e letto da un altro processo; gli anelli di logica della regola R2b; una memoria scritta prima del primo fronte di
+clock; una divisione `x / x` che Verilator ha fuso con un'altra uguale.
 
 In più: caricare la memoria da file (`$readmemh`) non è nei conti, perché i file che toccano il computer si saltano per sicurezza. Per i chip veri serve ed è nella sezione 5.4.
 
@@ -93,7 +103,12 @@ In più: caricare la memoria da file (`$readmemh`) non è nei conti, perché i f
 - A ogni tick si confrontano tutte le uscite prima del fronte e tutti i registri e le memorie dopo. Una differenza si annota e poi si rimette il valore di Verilator, così un errore
   non ne nasconde un altro.
 - Tre corse: ingressi a caso; stato a caso in tutti i registri e le memorie a ogni tick; stato a caso passando anche da `abbassa.py` (la strada vera fino al motore).
-- I nomi non confrontati (registri che Verilator toglie dal suo C++) si stampano, `NOT COMPARED`.
+- I nomi non confrontati si stampano, `NOT COMPARED`, e il circuito va in una colonna a parte ("in parte"), non fra gli uguali.
+- **Verilator che dà due risposte.** Per confrontare i registri il riferimento li tiene tutti pubblici, e questo cambia l'ordine di qualche processo. Quando c'è una differenza si rifà il confronto con Verilator
+  senza ottimizzazioni e senza variabili pubbliche: se una delle due dà i nostri valori, il circuito non ha un risultato solo e si conta a parte. Al contrario, `FRONT_PLAIN` confronta anche un circuito uguale
+  con il Verilator che userebbe un cliente, solo sulle uscite: MISURATO su 412 file di altri, 0 differenze; su 200 circuiti a caso 9: 7 con una
+  corsa fra processi, 1 con `0 / 0`, 1 con un clock fatto da un ingresso che vale già 1 al primo istante.
+- Un circuito che supera 60 secondi o 3 GB si rifà da solo con 4 volte il tempo e 6 GB; se non basta è "lento" e la prova non è superata.
 - **Limite dichiarato:** lettore e riferimento sono lo stesso programma. Se Verilator legge male un file, noi lo leggiamo male allo stesso modo e la prova non lo vede. Per Mirco è la
   scelta giusta: chi passa da Verilator a noi vuole **lo stesso risultato di Verilator**. Gli errori noti di Verilator sono pubblici e li corregge chi lo mantiene.
 
@@ -103,8 +118,9 @@ Conta come errore: *diverso* e *guasto* (il traduttore muore). "Senza riferiment
 bit di uscite e registri si muove è "poco provato" e non entra fra i confrontati.
 
 ### 5.1 Casi noti e circuiti a caso
-`known.py`: tutti i 3.240 circuiti noti, con l'esito scritto in `casi/known.tsv`. `fuzz.py`: **40.000 circuiti a caso mai usati** (semi da 1.000.000), sette generatori a turno.
-**Criterio:** 0 diversi e 0 guasti. Uno diverso: si trova la causa, si corregge, e si rifanno 40.000 circuiti con semi nuovi. `mutants.py`: 200 circuiti con 4 errori ciascuno, almeno 95%
+`known.py`: tutti i circuiti noti, con l'esito scritto in `casi/known.tsv`. `fuzz.py`: **45.000 circuiti a caso mai usati**, nove generatori a turno (gli ultimi due: `gen_order.py`, dove l'ordine dei
+processi conta, e `gen_chain.py`, che collega fra loro da 2 a 4 circuiti degli altri).
+**Criterio:** 0 diversi e 0 guasti. Uno diverso: si trova la causa, si corregge, e si rifanno tutti con semi nuovi. `mutants.py`: 200 circuiti con 4 errori ciascuno, almeno 95%
 visti fra quelli che cambiano qualcosa.
 
 ### 5.2 Le raccolte intere (lotto di lavoro)
@@ -164,7 +180,7 @@ I file degli altri sono dati: si danno a Verilator, non si eseguono; quelli che 
 
 | Piano | Quando | Cosa | Stima |
 | --- | --- | --- | --- |
-| B1 | una forma dell'albero torna sbagliata più volte | leggere l'albero di un passo più avanti (`sched`), dove anche l'ordine dei processi è deciso | 3-5 g |
+| B1 | l'ordine dei processi torna sbagliato in un altro giro di revisione | non ricostruire più il tick: eseguire con i simboli direttamente le funzioni `_eval*` dell'albero `sched`, cioè il programma stesso di Verilator. L'ordine è giusto per costruzione, anelli compresi. Costa un circuito più grande e più lavoro per le memorie | 3-5 g |
 | B2 | il FNX-IR nuovo costa troppe operazioni | passare le operazioni dal semplificatore del compilatore del motore prima di contarle, o tenere le porte di clock come oggi | 2-4 g |
 | B3 | Verilator cambia il formato dell'albero | si resta su 5.054, che è la versione del riferimento; si aggiorna quando serve, rifacendo le prove | 1-2 g a versione |
 
@@ -179,3 +195,4 @@ Tutte STIMATE.
 | --- | --- | --- | --- |
 | 1-7 | vedi `PIANO-v1-due-lettori.md` | | prima strada |
 | 8 | `gstack/15`: 5 critici, 3 alti, 4 medi, 4 bassi | `gstack/16`: 5 cause di valore sbagliato e 2 falsi allarmi del banco | non pulito, sempre lo stesso tipo di problema: **cambiato metodo**. I 2.055 file dei due revisori sono in `casi/giro8/` e con la strada nuova nessuno è sbagliato |
+| 9 | `gstack/17`: 5 critici, 1 alto, 6 medi, 4 bassi | `gstack/18`: 5 critici, 3 medi, 5 bassi | non pulito. Quattro cause vere, tutte sull'**ordine** fra processi (clock fatti con `=`, due scritture della stessa memoria, anelli di logica, un latch), e tre punti ciechi del banco (moduli tenuti separati, registri mai scritti, clock che non salivano mai insieme). **Cambiato metodo:** l'ordine non si deduce più, si legge da Verilator; un generatore apposta per l'ordine e uno che unisce i circuiti; il banco conta a parte quello che non confronta |

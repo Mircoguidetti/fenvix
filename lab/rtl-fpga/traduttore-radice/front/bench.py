@@ -5,6 +5,7 @@ circuit is compared also in states that random inputs would never reach.
 Some bits have no value of their own in the C++ of Verilator (Runner.junk). A second translation has an extra input, "junk~N", in the place of each of them: a bit
 that differs from Verilator is excused only if it changes when, from the same state and with the same inputs, only those extra inputs change."""
 import array
+import collections
 import ctypes
 import glob
 import hashlib
@@ -161,6 +162,7 @@ class Reference:
                           "inputs": " ".join(f"in(p, {members_of[n]});" for n, _ in self.inputs), "outputs": " ".join(f"out(p, {members_of[n]});" for n, _ in self.outputs),
                           "state": " ".join(f"out(p, {where[v]});" for v in self.state), "latches": " ".join(f"out(p, {where[v]});" for v in self.unkept), "set": " ".join(f"in(p, {where[v]});" for v in self.state)}
         self.registers = {(v, k): net.shape(v).width for v, k in net.live if v in self.state}
+        self.aims = aimed(fnx)
         path = os.path.join(folder, "bench-" + hashlib.sha1(text.encode()).hexdigest()[:10])
         if not os.path.exists(path + ".so"):   # the same circuit with other periods has the same model
             with open(path + ".cpp", "w") as h: h.write(text)
@@ -236,6 +238,43 @@ def random_value(r, w):
     if k < 0.65: return r.getrandbits(w)
     if k < 0.75: return r.getrandbits(w) & r.getrandbits(w) & r.getrandbits(w)
     return (r.choice((0, 0, 0, 1 << w, 1 << w, 1 << w - 1)) + r.choice((0, 0, 0, 1, -1, 2, -2))) & (1 << w) - 1
+
+
+def aimed(fnx, limit=20000):
+    """{input or register: [(mask, bits)]}: the values that the circuit compares it with. Chosen at random, a state of 8 bits with one bit on, or an instruction, would almost
+    never come up. It only chooses what is tried: the values that come out are always compared with Verilator"""
+    leaves = {**{i: n for i, n, _ in fnx.ingressi}, **{i: i for i in fnx.regs}}; out, seen = collections.defaultdict(set), set()
+
+    def aim(i, low, w, value, found):
+        """what the leaves need for the w bits of node i from `low` on to be `value`; each side of a mux is a choice of its own, and so is each leaf"""
+        if i in leaves: found.setdefault(leaves[i], [0, 0]); found[leaves[i]][0] |= ((1 << w) - 1) << low; found[leaves[i]][1] |= value << low; return
+        op, _, args, numbers = fnx.nodi[i]
+        if op == "extract": aim(args[0], low + numbers[0], w, value, found)
+        elif op == "concat":
+            at = 0
+            for a in reversed(args):
+                n = fnx.larghezze[a]; first, last = max(low, at), min(low + w, at + n)
+                if first < last: aim(a, first - at, last - first, value >> first - low & (1 << last - first) - 1, found)
+                at += n
+        elif op == "mux" and (i, low, w, value) not in seen and len(seen) < limit:
+            seen.add((i, low, w, value))
+            for a in args[1:]: keep(a, low, w, value)
+
+    def keep(*what):
+        found = {}; aim(*what, found)
+        for leaf, x in found.items(): out[leaf].add(tuple(x))
+    for op, _, args, _ in fnx.nodi.values():
+        if op in ("eq", "ne", "ult", "ule", "slt", "sle"):
+            for a, b in (args, args[::-1]):
+                if fnx.nodi.get(a, "?")[0] == "const" and fnx.nodi.get(b, "?")[0] != "const": keep(b, 0, fnx.larghezze[b], fnx.nodi[a][3][0])
+    return {leaf: sorted(x) for leaf, x in out.items()}
+
+
+def chosen_value(r, w, aims):
+    """random_value, half of the times with the bits of one of the aims"""
+    x = random_value(r, w)
+    if aims and r.random() < 0.5: mask, bits = r.choice(aims); x = x & ~mask | bits
+    return x
 
 
 SAMPLES = 64   # values tried in the extra inputs to see which bits they change
@@ -326,7 +365,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
 
     def given(k):
         d = {}
-        for n, w in data: d[n] = random_value(r, w) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter else 0.05))   # a reset changes rarely, so that the circuit also runs
+        for n, w in data: d[n] = chosen_value(r, w, ref.aims.get(n)) if n not in resets else ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter else 0.05))   # a reset changes rarely, so that the circuit also runs
         return d
 
     def outputs(x):
@@ -368,7 +407,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}
             for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
                 if v in net.memories and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
-                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memories and (v, j) not in net.live or r.random() < 0.2 else random_value(r, w) for j in range(words)]
+                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memories and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.get(net.state_ids.get((v, j)))) for j in range(words)]
             ref.write_state(new); new = ref.read_state()
             for side in (ours, second) if second else (ours,): side.align(new)
         for u in range(last + 1, t):

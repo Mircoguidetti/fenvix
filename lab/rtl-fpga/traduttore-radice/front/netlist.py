@@ -22,7 +22,7 @@ from moment import MAX_ARRAY_BITS, Loop, Moment, Views  # noqa: E402
 from schedule import Schedule, walk  # noqa: E402
 from tree import Stop, number, place  # noqa: E402
 
-SAMPLES = 16      # values tried to tell two nodes apart
+SAMPLES = 64      # values tried to tell two nodes apart
 MAX_PORTS = 4     # above this an array of registers is not a memory
 NO_CLOCK = "fnx_every_tick"
 MAX_TURNS = 4096  # edges of all the clocks before their pattern starts again
@@ -231,20 +231,26 @@ class Netlist:
         operands equal: when they always have the same value, only its trees can say whether that has happened"""
         g = self.g; op, w, _, (at,) = g.nodes[i]
         a, b = args; x, y = g.value(a), g.value(b)
-        if x != y and None not in (x, y) or x == y and x or a != b and not self.look_alike(a, b): return g.op(op, w, args)
+        if x != y and None not in (x, y) or x == y and x: return g.op(op, w, args)
+        common = self.common(a, b)
+        if common is None: return g.op(op, w, args)
         if self.fates is None: self.fates = self.fate() if self.fate else {}
         found = self.fates.get(at, "mixed")
-        if found == "one": return g.const(1, w)
+        if found == "one" and common: return g.const(1, w)
         if found in ("kept", "zero"): return g.op(op, w, args)
-        raise Stop("division of a value by itself, which Verilator writes as 1 in some places and not in others")
+        raise Stop("division of a value by itself, which Verilator writes as 1 in some places and not in others" if common else "division of 0 by 0, which may be 0 or 1 for Verilator")   # the trees do not say if it was x / x or 0 / x
 
-    def look_alike(self, a, b):
-        """False if a and b are different for some values of their leaves"""
-        r = random.Random(1)
-        for _ in range(SAMPLES):
-            memo = {}
-            if self.g.compute(a, memo, lambda i: r.getrandbits(self.g.width(i))) != self.g.compute(b, memo, lambda i: r.getrandbits(self.g.width(i))): return False
-        return True
+    def common(self, a, b):
+        """None if a and b are different for some values of their leaves, otherwise one of their values, not 0 if there is one"""
+        g, r, found = self.g, random.Random(1), 0
+        if a == b and g.nodes[a][0] in ("in", "state", "was"): return 1
+        for k in range(SAMPLES):
+            def leaf(i):   # half of the bits on, or few of them, or almost all: a value like &a is 0 for almost all the others
+                w = g.width(i); return r.getrandbits(w) if k % 4 < 2 else r.getrandbits(w) & r.getrandbits(w) & r.getrandbits(w) ^ ((1 << w) - 1) * (k % 4 - 2)
+            memo = {}; x = g.compute(a, memo, leaf)
+            if x != g.compute(b, memo, leaf): return None
+            found = found or x
+        return found
 
     # ---------- wires
     def drivers(self, v):
@@ -575,8 +581,13 @@ class Netlist:
         processes, could catch one, and which one depends on the options of Verilator. For Verilator it is a loop also when only the variables go around, and not their bits"""
         g = self.g; states = lambda x: {g.nodes[i][3][0] for i in g.support(x) if g.nodes[i][0] == "state"}   # noqa: E731
         wired = [x for x in self.senses.values() if any(g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] in self.by_variable for i in g.support(x.node))]
-        cuts = {v for v in self.by_variable if self.names[v] in self.schedule().cuts} if wired or self.latches else ()
+        early = [p for p in self.edge if id(p) in self.early]; cuts = {v for v in self.by_variable if self.names[v] in self.schedule().cuts} if wired or self.latches or early else ()
         if not cuts: return
+        moving = {v for p in early for v, k in p.runner.kinds.items() if "=" in k}   # they change while other processes of the same region still have to run; those of the other one come when the loop has settled
+        for p in early:
+            for v in self.direct(p):
+                s = self.shape(v); found = self.cone(g.make("ref", s.width * s.words(), (), (v, 0))) & cuts if v in self.by_variable and self.depends[v] & moving else ()
+                if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that changes in the middle of a tick, before a process that reads it")
         for v in sorted(self.latches, key=self.names.get):
             s = self.shape(v); x = g.make("ref", s.width * s.words(), (), (v, 0)); found = states(self.free.resolve(x)) & self.looped - {v}
             if found: raise Stop(f"{self.names[found.pop()]}: a loop of logic that goes into another loop or into a latch")
@@ -663,7 +674,8 @@ class Netlist:
         for s in self.senses.values():
             s.constant = s.level = False
             if s.clocks or s.kind not in ("POS", "NEG") or s.condition is not None or g.value(s.free) is not None: continue
-            constant, memo = True, self.facts(s.free, s.kind)
+            moving = {v for p in self.edge if id(p) in self.early for v in p.runner.writes}   # what may change between the start of a process and the moment when it runs
+            constant, memo = True, {} if any(g.nodes[i][0] in ("state", "memr") and g.nodes[i][3][0] in moving for i in g.support(s.free)) else self.facts(s.free, s.kind)
             for p in self.edge:
                 if s not in p.senses: continue
                 for v in p.runner.writes:

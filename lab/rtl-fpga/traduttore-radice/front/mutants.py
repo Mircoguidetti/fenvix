@@ -3,7 +3,8 @@
   python3 -I mutants.py COUNT SEED [PART/PARTS] [JOBS]                       circuits from fuzz.py, MISTAKES mistakes in each one
   python3 -I mutants.py COUNT SEED PART/PARTS JOBS FILE.v[,OTHER.v] TOP      COUNT mistakes in one circuit
 Prints every mistake that was not seen, and in how many of STATES random states it changes something (0: the result is the same circuit, there was nothing to
-see), then the totals for each kind."""
+see), then the totals for each kind. A mistake that was not seen is tried again for LONG ticks: "rare" if it is seen then. Those that are still not seen are mostly
+values that nothing reads (the states here are chosen at random also for the registers that the translation adds, and many of them never come up)."""
 import collections
 import copy
 import os
@@ -22,6 +23,8 @@ import fuzz  # noqa: E402
 
 MISTAKES = 4
 STATES = 1000
+LONG = 2500                                                          # ticks of the second look at a mistake that was not seen
+MORE = [(3, False, False), (5, True, False), (15, True, False), (25, True, False)]
 OTHER = {"add": "sub", "sub": "add", "and": "or", "or": "and", "xor": "or", "eq": "ne", "ne": "eq", "ult": "ule", "ule": "ult", "ugt": "uge", "uge": "ugt", "slt": "ult", "sle": "ule", "sgt": "ugt", "sge": "uge",
          "shru": "shl", "shl": "shru", "shrs": "shru", "divu": "modu", "modu": "divu", "divs": "divu", "mods": "modu", "mul": "add"}
 
@@ -71,7 +74,7 @@ def everything(fnx, r):
 
 
 def main(a):
-    count, seed = int(a[0]), int(a[1]); part, parts = map(int, (a[2] if len(a) > 2 else "0/1").split("/")); start, seen, missed, nothing = time.time(), *(collections.Counter() for _ in range(3))
+    count, seed = int(a[0]), int(a[1]); part, parts = map(int, (a[2] if len(a) > 2 else "0/1").split("/")); start, seen, rare, missed, nothing = time.time(), *(collections.Counter() for _ in range(4))
     given = [os.path.abspath(x) for x in a[4].split(",")] if len(a) > 4 else None
     jobs = [(s, k) for s in range(seed, seed + count) if (s - seed) % parts == part for k in range(1 if given else MISTAKES)]
     with tempfile.TemporaryDirectory(prefix="mutants_") as d, ThreadPoolExecutor(int(a[3]) if len(a) > 3 else os.cpu_count()) as pool:
@@ -86,16 +89,19 @@ def main(a):
                 kind = r.choice(sorted(groups)); right = copy.deepcopy(fnx); r.choice(groups[kind])()
                 changed = sum(everything(right, random.Random(n)) != everything(fnx, random.Random(n)) for n in range(STATES))
                 return f"{kind}: {changed}"
-            return s, k, *check.apart(120, f, name, spoil=spoil)
-        for s, k, outcome, text, _ in pool.map(one, jobs):
+            outcome, text, _ = check.apart(120, f, name, spoil=spoil); more = False
+            if outcome == "same" and ": 0|" not in text: more = check.apart(300, f, name, spoil=spoil, ticks=LONG, runs=MORE)[0] == "different"
+            return s, k, outcome, text, more
+        for s, k, outcome, text, more in pool.map(one, jobs):
             kind, _, text = re.sub(r"^\[[^]]*\] ", "", text).partition("|")
             if not text: continue   # not translated
             kind, _, changed = kind.partition(": "); changed = int(changed)
             if outcome == "different": seen[kind] += 1
+            elif more: rare[kind] += 1; print("RARE", s, k, kind, "| only with more ticks; it changes something in", changed, "random states of", STATES, flush=True)
             elif changed: missed[kind] += 1; print("NOT SEEN", s, k, kind, "| it changes something in", changed, "random states of", STATES, flush=True)
             else: nothing[kind] += 1
-    for kind in sorted({*seen, *missed, *nothing}): print("COUNT", kind, "| seen", seen[kind], "| not seen", missed[kind], "| nothing to see", nothing[kind])
-    print("COUNT all | seen", sum(seen.values()), "| not seen", sum(missed.values()), "| nothing to see", sum(nothing.values()), f"| {time.time() - start:.0f} s")
+    for kind in sorted({*seen, *rare, *missed, *nothing}): print("COUNT", kind, "| seen", seen[kind], "| rare", rare[kind], "| not seen", missed[kind], "| nothing to see", nothing[kind])
+    print("COUNT all | seen", sum(seen.values()), "| rare", sum(rare.values()), "| not seen", sum(missed.values()), "| nothing to see", sum(nothing.values()), f"| {time.time() - start:.0f} s")
 
 
 if __name__ == "__main__": main(sys.argv[1:])

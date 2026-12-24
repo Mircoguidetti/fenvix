@@ -3326,3 +3326,14 @@ order/memory_pieces_half_new.sv	memory_pieces_half_new				stop
 expressions/divide_merged.sv	divide_merged				stop
 order/index_shared.sv	index_shared				partial
 order/vector_reset.sv	vector_reset				stop
+order/reset_falls_before_use.sv	reset_falls_before_use				same
+order/case_6021802.sv	case_6021802				same
+order/loop_read_mid_tick.sv	loop_read_mid_tick				stop
+order/case_6005332.sv	case_6005332				same
+order/case_6038848.sv	case_6038848				same
+chain/case_6042437.sv	case_6042437				same
+expressions/case_6021948.sv	case_6021948				same
+expressions/case_6038283.sv	case_6038283				two answers
+expressions/shift_65_bits.sv	shift_65_bits				two answers
+expressions/zero_divided.sv	zero_divided				same
+expressions/zero_by_zero.sv	zero_by_zero				same
