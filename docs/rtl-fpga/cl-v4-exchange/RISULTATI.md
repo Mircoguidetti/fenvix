@@ -1,7 +1,8 @@
 # E2, risultati: lo scambio fra FPGA nel circuito v4, e le memorie dei core nelle URAM (24/12/2026)
 
 **Sì, tutti e due i pezzi funzionano in simulazione.** Lo scambio vero è al posto dell'anello di prova, e programma e dati di ogni core stanno in due URAM. I 271 programmi passano dal circuito intero, 0 sbagliati.
-**Quanto si guadagna (STIMATO con Yosys):** ogni core passa da 21 a 5 Block RAM e prende 2 URAM. Il percorso più lungo non si allunga.
+**Quanto si guadagna (STIMATO):** circa 7,5 Block RAM per core, cioè 480 con 64 core, in cambio di una URAM in più per core. La sintesi vera del 24/12 usava 12,5 Block RAM e 1 URAM per core (RIPORTATO); adesso Yosys ne conta 5 e 2.
+**Velocità (STIMATO):** il percorso più lungo resta quello di oggi, al più l'1 % in più.
 **Che cosa manca:** Vivado. Se il circuito tiene il clock lo dice solo la prossima sintesi, che si paga e non è in questo lavoro.
 
 Codice: `lab/rtl-fpga/cl-v4-exchange/` (in inglese). Piano: `PIANO.md`. Costo: 0 €. Nessun server acceso, nessun file degli altri cambiato.
@@ -21,9 +22,9 @@ Parole: **CL** è la parte nostra dentro la FPGA di AWS; **ponte** è il pezzo d
 | --- | --- | --- |
 | 1 | i 271 programmi "core v4 vero" dalla CL intera, da 1 a 4 FPGA, passando solo dalle porte della shell | **271 giusti, 0 sbagliati**, 13,8 milioni di cicli, 31.026 lotti con l'host. Altri 29 non si compilano per queste misure: è così anche nella prova di partenza |
 | 1 | misure (`DP`, `CN`, `NLOT`...) cambiabili dal top, con i valori di oggi se non dette | sì: provate con due gruppi di misure diverse, e rilette dai registri quando non si dice niente |
-| 2 | `prove4.py` intero con il core nuovo, contro il modello | @MODEL@ |
+| 2 | `prove4.py` intero con il core nuovo, contro il modello | **2.022 programmi, 0 sbagliati**, più 20 fatti apposta (240 coppie di quarti, vedi sotto) |
 | 2 | gli stessi programmi con core nuovo e core di oggi affiancati: registri e uscite a ogni ciclo, memorie una riga per ciclo | @PAIR@ |
-| 2 | gli stessi programmi con una memoria che dà a caso la parola letta mentre la si scrive | @RANDOM@ |
+| 2 | gli stessi programmi con una memoria che dà a caso la parola letta mentre la si scrive | gli stessi 2.042, **0 sbagliati** |
 | 3 | le prove del ponte di oggi sul ponte nuovo | tutte passate |
 | 3 | registro nuovo 0x30 e bit 4 di 0x08, 24 semi da 10 milioni di cicli | 0 errori |
 | 3 | `prove_cl4.py`, gruppo per gruppo | tabella nel §2 |
@@ -52,25 +53,51 @@ Con Yosys il percorso più lungo del core nuovo è 0,92-0,94 volte quello di ogg
 | `anello` | **cade** | provava l'anello da solo, e l'anello non c'è più |
 
 ## 3. I cambi da riportare (nessuno è stato fatto)
-Prima si aspetta che finiscano i thread che leggono quelle cartelle. Le sostituzioni esatte, una per una, sono in `make_rtl.py` (elenchi `CORE`, `BRIDGE`, `TOP`).
+Prima si aspetta che finiscano i thread che leggono quelle cartelle. Le sostituzioni esatte sono in `make_rtl.py` (elenchi `CORE`, `BRIDGE`, `TOP`). I revisori hanno applicato questa lista in una copia del repository e hanno trovato le trappole segnate in grassetto.
 
+**Il circuito**
 | Dove | Che cosa |
 | --- | --- |
-| `core-v4/rtl/fnx4_core.sv` | elenco `CORE`: le due memorie nelle URAM. Tempi e comportamento uguali. **Nel riportarlo resta `mem_q`**, che adesso è un filo e non più un registro |
+| `core-v4/rtl/fnx4_core.sv` | elenco `CORE`: le due memorie nelle URAM. Tempi e comportamento uguali. `mem_q` resta, ma è un filo e non più un registro |
 | `core-v4-shell/rtl/fnx4_per_cl.sv` | il file nuovo, senza anello |
-| `core-v4-shell/rtl/fnx4_cl.sv` | elenco `BRIDGE`. Quel file lo scrive `fai_ponte.py`: i cambi vanno messi lì, o il primo che lo rilancia li cancella |
-| `core-v4-shell/rtl/fnx4_anello.sv`, `prove_cl4.py`, `guasti_cl4.py`, `banco/cl4.py` | l'anello esce dall'elenco dei file; le prove che lo usano si sostituiscono con quelle di qui |
-| `core-v4-shell/sorgenti.txt` | via l'anello, dentro i 6 file dello scambio: `fnxs_send`, `fnxs_receive`, `fnxs_exchange`, `exchange_skid`, `exchange_ocl_tap`, `exchange_shell`. Più `fnxs_crc.svh`, che si include e non si compila da solo |
-| `core-v4-shell/stima_yosys.py`, `tempi_yosys.py` | devono conoscere le URAM (come fa `space.py`): oggi il primo si ferma davanti a una URAM |
-| `core-v4-shell/lint_f2.sh` | il filtro nasconde gli avvisi del top. Adesso il top ha righe nostre: si usa `lint.sh` di qui |
-| `fase3/f2/fnx_cl_f2.sv` | elenco `TOP`. Lo scrive `fai_top.py`, e lo usa ancora la CL della fase 3: meglio una copia per la v4 |
-| `contratti/CL.md` §2 | riga nuova **0x30**; **bit 4** nella riga 0x08; 0x200-0x3FF ai registri dello scambio; la zona 6 della macchina legge 0 |
-| `fase3/host/fnx_cl_mappa.h` | `OCL_RST_CORE 0x30u` e `CLE_RST_CORE 0x10u`. **Attenzione:** `test_cl.py` (`prova_mappa`) vuole gli stessi nomi anche in `fase3/rtl/fnx_cl.sv` e in `CL.md`. O si cambia anche lei, o la v4 ha una mappa sua |
-| comandi AWS (`aws/fai_aws.py`, poi si rifanno i file) | i file dello scambio in `FILE` e `CARTELLE`; il numero dei file attesi si aggiorna da solo |
-| `aws/rapporti.tcl` | nel pezzo `memoria` aggiungere `mem_riga`, `mem_quarto`, `mem_oltre`. **Senza, quei registri finiscono in "altro" e la regola li conta come "solo v4"**, cioè sbaglia. Un pezzo nuovo per `u_exchange`, che oggi finirebbe nel ponte; via il pezzo `anello` |
+| `core-v4-shell/rtl/fnx4_cl.sv` | elenco `BRIDGE`, messo dentro `fai_ponte.py`: quel file lo scrive lui, e il primo che lo rilancia cancellerebbe i cambi |
+| top `fase3/f2/fnx_cl_f2.sv` | elenco `TOP`, in una **copia per la v4**: quello di oggi serve ancora alla CL della fase 3 |
+| `core-v4-shell/sorgenti.txt` | via `fnx4_anello.sv`, dentro `fnxs_crc.svh` (senza, `lint_f2.sh`, `stima_yosys.py` e `prova_rapporti.py` si fermano) e i 6 file dello scambio: `fnxs_send`, `fnxs_receive`, `fnxs_exchange`, `exchange_skid`, `exchange_ocl_tap`, `exchange_shell` |
+
+**I comandi AWS**
+| Dove | Che cosa |
+| --- | --- |
+| `aws/fai_aws.py`, riga 18 (`F2`) | **la più importante: deve puntare alla copia v4 del top.** Il nome è scritto lì a mano. Se resta quello di oggi, la sintesi pagata parte con il top vecchio, senza lo scambio: Verilator lo accetta con soli avvisi. Nello stesso cambio va un controllo che si ferma se il top non contiene `exchange_shell` |
+| `aws/fai_aws.py`, il resto | le cartelle dello scambio in `CARTELLE`; `u_anello` diventa `u_exchange` (righe 141, 198, 234). Poi si rifanno i file |
+| `aws/rapporti.tcl` | i registri nuovi `mem_riga`, `mem_quarto`, `mem_oltre`: senza, finiscono in "altro". Via il pezzo `anello`. Per avere `u_exchange` a parte non basta una riga nella tabella: `pezzo` (riga 91) e `per_pezzi` (riga 166) guardano solo dentro `u_fnx` |
+| `aws/rapporti.tcl`, classe della memoria | **da decidere prima di rilanciare.** Oggi la memoria sta fra i pezzi "uguali nel core di oggi", e con la URAM non è più vero: una URAM lenta non peserebbe sulla regola. La cosa più chiara è un pezzo suo, con il suo numero scritto a parte |
+| `aws/prova_rapporti.py` | gli stessi nomi, e non chiedere più `anello` |
 | **rapporto della prossima sintesi** | contare le URAM **per core** (devono essere 2) e guardare quale porta legge e quale scrive. Nella sintesi del 24/12 una delle due memorie era già in URAM (RIPORTATO) e non si sa quale |
 
-**Per il programma host (H1), il `rst` dei core si fa così:** scambio spento e `fermo` da tutte; scrivere 1 in 0x30 e rileggerlo; scrivere 0 e rileggerlo; aspettare 1 ms; azzerare gli anelli; sessione nuova; solo allora caricare. Se dopo il caricamento il bit 4 di 0x08 è acceso, una richiesta si è persa nel reset: si ricarica. Il circuito non controlla che lo scambio sia spento.
+**Prove e strumenti**
+| Dove | Che cosa |
+| --- | --- |
+| `cl-v4-exchange/make_rtl.py`, `sources.txt` | **nello stesso commit dei cambi:** le sostituzioni non trovano più il testo di prima, e tutte le prove di qui si fermano. `sources.txt` deve puntare ai file veri, con le impronte rifatte, e `GENERATED` si svuota |
+| `prove_cl4.py`, `guasti_cl4.py`, `banco/cl4.py` | si sostituiscono con le prove di qui |
+| `prove_ponte.py`, `banco/macchina_finta.sv`, `banco/banco_porta.cpp` | porte e misure nuove: i cambi giusti sono già in `bench/bridge.py` |
+| `core-v4/guasti4.py`, riga 164 | il guasto "memoria: 6 bit di indirizzo" cerca un testo che non c'è più, e ferma tutta la lista. Va riscritto sulle righe da 64 bit |
+| `stima_yosys.py`, `tempi_yosys.py` | devono conoscere le URAM, come fa `space.py`: oggi il primo si ferma davanti a una URAM. Via il pezzo `anello` |
+| `lint_f2.sh` | il suo filtro nasconde gli avvisi del top, che adesso ha righe nostre: si toglie |
+
+**Registri e programma host**
+| Dove | Che cosa |
+| --- | --- |
+| `contratti/CL.md` §2 | riga nuova **0x30**; **bit 4** nella riga 0x08; 0x200-0x3FF ai registri dello scambio; la zona 6 della macchina legge 0 |
+| `fase3/host/fnx_cl_mappa.h` | `OCL_RST_CORE 0x30u` e `CLE_RST_CORE 0x10u`. **Attenzione:** `test_cl.py` (`prova_mappa`) vuole gli stessi nomi anche in `fase3/rtl/fnx_cl.sv` e in `CL.md`. O si cambia anche lei, o la v4 ha una mappa sua |
+
+**Il `rst` dei core, per il programma host (H1):**
+1. scambio spento, e `fermo` da tutte le FPGA;
+2. scrivere 1 in 0x30 e rileggerlo, scrivere 0 e rileggerlo;
+3. scrivere 0x10 in 0x08 e rileggerlo: spegne il bit 4. **Da solo non si spegne mai**, nemmeno ricaricando;
+4. aspettare 1 ms, azzerare gli anelli, sessione nuova, accendere;
+5. caricare. Se adesso il bit 4 è acceso, una richiesta si è persa nel reset: si riparte dal punto 1.
+
+Il circuito non controlla che lo scambio sia spento.
 
 ## 4. Revisioni
 Un giro = skill gstack completa e un revisore esterno nuovo (altra istanza di Claude, solo file e domanda; Codex non è installato). Rilievi: critici / alti / medi / bassi. I rapporti sono in `gstack/`.
@@ -82,9 +109,13 @@ Un giro = skill gstack completa e un revisore esterno nuovo (altra istanza di Cl
 | Pezzo 1, giro 1 | `review`: 0 / 1 / 1 / 5, non pulito | 0 / 0 / 1 / 3, pulito |
 | Pezzo 1, giro 2 | `review`: 0 / 0 / 1 / 2, pulito | 0 / 0 / 1 / 2, pulito |
 | Pezzo 2, giro 1 | `review`: 0 / 0 / 1 / 1, **pulito** | 0 / 0 / 0 / 1, **pulito** |
+| Risultati, giro 1 | `review`: 0 / 0 / 5 / 3, pulito | 0 / 1 / 5 / 2, **non pulito** |
 @FINAL@
 
-L'unico alto del codice: nessuna prova si accorgeva se la macchina ignorava il "non c'è posto" dello scambio. Il circuito era giusto, la prova no. Adesso c'è, e quei guasti si vedono.
+**L'alto dei risultati:** la lista del §3 non diceva che il top è scritto a mano nei comandi AWS. Seguendola, si pagava una sintesi senza lo scambio. Corretto.
+**L'alto del codice:** nessuna prova si accorgeva se la macchina ignorava il "non c'è posto" dello scambio. Il circuito era giusto, la prova no. Adesso c'è, e quei guasti si vedono.
 I revisori non hanno trovato nessun errore nel circuito.
+
+**Metodo cambiato:** per quattro volte un revisore ha trovato un guasto contato come "visto" anche se il circuito non era partito. Adesso vale solo se la prova dice che cosa il circuito ha sbagliato. In più ogni gruppo di guasti rifà le stesse prove sul circuito senza guasti, che devono passare.
 
 **Un errore nei programmi di prova, trovato da GitHub e non dai revisori:** la prima corsa intera del core da solo non è partita. Il numero dei programmi atteso era sbagliato (1.528 invece di 2.022) e un comando non andava con la versione di Python di GitHub. Corretto e rifatto.

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 2] [--part K/N] [--save] [number | group ...]
 Each fault: a copy of rtl/, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails.
-A signal driven twice goes unseen by Verilator: that fault is in space.py. A copy that no longer builds does not count as seen. --save writes results/faults.txt."""
+A signal driven twice goes unseen by Verilator: that fault is in space.py. A fault counts as seen only if the test says what the circuit did wrong
+(PROOF): a copy that does not build, or a bench that does not start, is not a fault seen. The same tests run on a copy with nothing changed, and must
+pass. --save writes results/faults.txt."""
 import argparse
 import concurrent.futures
 import os
@@ -92,16 +94,17 @@ FAULTS += [('core', K, 'model pair', a, b, c) for a, b, c in (
     ("mem_oltre <= m_ra >= 16'(W)", "mem_oltre <= 1'b0", 'beyond the memory it does not read 0'),
     ('RIGHE = (W + 3) / 4', 'RIGHE = W / 4', 'the last row missing when W is not a multiple of 4'),
     ("mem_q = mem_oltre ? 16'd0 : mem_riga", "mem_q = mem_oltre ? 16'd1 : mem_riga", 'something else than 0 beyond the memory'))]
-# nothing changed: every test used above passes, so what they see is the fault
-FAULTS.append(('core', K, ' '.join(dict.fromkeys(t for f in FAULTS for t in f[2].split())), 'endmodule', 'endmodule', 'nothing changed'))
 # no fault at all: the circuit does the same, and here is why. They must go unseen
-SAME = {'nothing changed': 'the copy is the circuit', **{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
+SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
         'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
         'the request of the same cycle not counted': 'a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts'}
+# what a test says when the circuit ran and did something wrong; for the tests not listed, those of bench/cl_cores.py, the last one
+PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
+         **dict.fromkeys(('model', 'pair', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
 
 
-def one(n, build):
-    group, path, tests, old, new, name = FAULTS[n]
+def one(n, build, fault=None):
+    group, path, tests, old, new, name = fault or FAULTS[n]
     d = os.path.join(build, str(n))
     rtl = os.path.join(d, 'rtl')
     shutil.copytree(os.path.join(HERE, 'rtl'), rtl)
@@ -120,8 +123,8 @@ def one(n, build):
             return False, f'{test} never ends'
         if r.returncode:
             first = next((x for x in r.stdout.splitlines() if x.startswith('WRONG')), '')
-            if not first or test != 'lint' and re.search(r'%Error|does not build|error:', first + r.stderr):
-                return False, 'it does not build: ' + (first + r.stderr)[-500:]
+            if not re.search(PROOF.get(test, PROOF['other']), first) or re.search(r'%Error|does not build|error:', first + r.stderr):
+                return False, 'it does not build, or the test does not start: ' + (first + r.stderr)[-500:]
             shutil.rmtree(d, ignore_errors=True)
             return True, re.sub(r'\s+', ' ', first)[6:230]
     shutil.rmtree(d, ignore_errors=True)
@@ -137,24 +140,33 @@ def main():
     a = a.parse_args()
     k, n = (int(x) for x in a.part.split('/'))
     which = [i for i, f in enumerate(FAULTS) if not a.which or f[0] in a.which or str(i) in a.which][k::n]
+    unknown = set(a.which) - {f[0] for f in FAULTS} - {str(i) for i in range(len(FAULTS))}
+    if unknown or not which:
+        sys.exit(f'no fault to try: {" ".join(sorted(unknown)) or a.part}')
     lines, seen, t0 = [], 0, time.time()
     bad = make_rtl.check()
     if bad:
         sys.exit('\n'.join(bad))
     with tempfile.TemporaryDirectory(prefix='cl-v4-faults-') as build, concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
+        tests = ' '.join(dict.fromkeys(t for i in which for t in FAULTS[i][2].split()))
+        same = pool.submit(one, 'same', build, ('', K, tests, 'endmodule', 'endmodule', ''))
         for i, (ok, text) in zip(which, pool.map(lambda i: one(i, build), which)):
             if FAULTS[i][5] in SAME:
                 ok, text = text == 'every test passes', 'it changes nothing: ' + SAME[FAULTS[i][5]]
             seen += ok
             lines.append(f'{"seen  " if ok else "UNSEEN"} {i:3} {FAULTS[i][0]}, {FAULTS[i][1]}, {FAULTS[i][5]}: {text}')
             print(lines[-1], flush=True)
+        text = same.result()[1]
+    clean = text == 'every test passes'
+    lines.append(f'{"ok    " if clean else "WRONG "} nothing changed, tests {tests}: {text}')
+    print(lines[-1])
     lines.append(f'{seen} faults as they should be of {len(which)}, part {a.part}, {time.time() - t0:.0f} s')
     print(lines[-1])
     if a.save:
         os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
         with open(os.path.join(HERE, 'results', 'faults.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines) + '\n')
-    sys.exit(seen != len(which))
+    sys.exit(seen != len(which) or not clean)
 
 
 if __name__ == '__main__':

@@ -46,7 +46,7 @@ def alone(group, pool, shares, quick, processes):
     k, n = shares
     if group == 'lint':
         r = subprocess.run(['bash', os.path.join(HERE, 'lint.sh'), cl_cores.RTL], capture_output=True, text=True)
-        say(r.returncode == 0, 'lint', (r.stdout or r.stderr).strip()[-600:].replace('\n', '; '))
+        say(r.returncode == 0, 'lint', (r.stdout or r.stderr).strip()[:600].replace('\n', '; '))
     elif group == 'bridge' and k == 0:
         good, text = bridge.old_tests(('--caso', '1') if quick else ())
         say(good, 'the tests of core-v4-shell/prove_ponte.py on the bridge', text[-1200:].replace('\n', '; '))
@@ -95,6 +95,8 @@ def main():
     a.add_argument('groups', nargs='*')
     a = a.parse_args()
     k, n = (int(x) for x in a.part.split('/'))
+    if not 0 <= k < n:
+        sys.exit(f'no part {a.part}')
     names = [g for g, _n in cl_cores.CASES]
     groups = a.groups or [*ALONE, 'cores', 'rest']
     t0 = time.time()
@@ -116,6 +118,8 @@ def main():
     if jobs[k::n]:
         with concurrent.futures.ProcessPoolExecutor(a.processes) as pool:
             programs(jobs[k::n], pool, a.quick)
+    if len(OUT) == 1:
+        say(False, 'nothing ran', 'no test of these groups in this part')
     LINES.append(f'{"ALL PASSED" if all(OUT) else "NOT PASSED"}, part {a.part}: {" ".join(groups)}, {time.time() - t0:.0f} s')
     print(LINES[-1])
     if a.save:

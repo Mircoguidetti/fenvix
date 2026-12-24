@@ -1,13 +1,17 @@
 # One machine for each line (.github/workflows/cl-v4-exchange.yml). A push that changes this file starts them.
-# Everything: run_tests.py cores (3 parts), rest (2), lint bridge reset port whole, model, pair, random (2 each); run_faults.py (7).
-# Run 4: the core alone and its faults. The rest passed in run 3 on the same circuit and has not changed since.
+# Everything: run_tests.py cores (3 parts), rest (2), lint bridge reset port whole, model, pair, random (2 each); run_faults.py (8).
+# Run 5: the core alone, and all the faults with the stricter rule. The programs of run_tests.py on the whole CL passed in run 3, on the same circuit.
 run_tests.py --part 0/2 model whole
 run_tests.py --part 1/2 model
 run_tests.py --part 0/2 pair
 run_tests.py --part 1/2 pair
 run_tests.py --part 0/2 random
 run_tests.py --part 1/2 random
-run_faults.py --part 0/4 core
-run_faults.py --part 1/4 core
-run_faults.py --part 2/4 core
-run_faults.py --part 3/4 core
+run_faults.py --part 0/8
+run_faults.py --part 1/8
+run_faults.py --part 2/8
+run_faults.py --part 3/8
+run_faults.py --part 4/8
+run_faults.py --part 5/8
+run_faults.py --part 6/8
+run_faults.py --part 7/8

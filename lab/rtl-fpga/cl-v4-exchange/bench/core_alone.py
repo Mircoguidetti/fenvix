@@ -147,6 +147,7 @@ def run(circuit, part=(0, 1), processes=4, only=None, first=False):
     whole = circuit == 'random whole'
     use(circuit.split()[0], whole)
     todo = [j for j in jobs('quarters') + jobs('all') if not only or j[0] in only]
+    assert not only or set(only) <= {j[0] for j in todo}, f'groups: {only}'
     assert only or len(todo) == PROGRAMS + 20, f'{len(todo)} programs, not {PROGRAMS + 20}'
     total, errors = collections.Counter(), []
     with multiprocessing.get_context('fork').Pool(processes) as pool:
@@ -172,10 +173,10 @@ if __name__ == '__main__':
     a = a.parse_args()
     t0 = time.time()
     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.only, a.first)
-    absent = [x for x in wrong if re.search(r': (RuntimeError|DifferenzaRTL: banco): ', x)]    # no compiler, or the bench cannot use this circuit
-    unlike = sum('DifferenzaRTL: ' in x for x in wrong if x not in absent)                     # the circuit runs, and does something else
+    absent = [x for x in wrong if not re.search(r': (DifferenzaRTL|AssertionError): (?!banco: )', x)]      # no compiler, or the bench cannot use this circuit
+    unlike = len(wrong) - len(absent)                                # the circuit runs, and does something else
     if absent:
         print(f'does not build: {len(absent)} programs never ran')
     print(f'{c["cases"]} programs, {len(wrong)} wrong ({unlike} because the circuit differs), {c["cicli"]} cycles, {c["effetti"]} writes, {c["pairs"]} pairs of quarters, {time.time() - t0:.0f} s')
     print(*(re.sub(r'\s+', ' ', x)[:700] for x in (absent or wrong)[:3]), sep='\n')
-    sys.exit(bool(wrong))
+    sys.exit(bool(wrong) or not c['cases'])
