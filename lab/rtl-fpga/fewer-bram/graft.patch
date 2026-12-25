@@ -1,0 +1,1630 @@
+diff --git a/lab/rtl-fpga/cl-v4-exchange/bench/cl_cores.py b/lab/rtl-fpga/cl-v4-exchange/bench/cl_cores.py
+index ced03a51..375967f2 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/bench/cl_cores.py
++++ b/lab/rtl-fpga/cl-v4-exchange/bench/cl_cores.py
+@@ -18,6 +18,7 @@ import make_rtl  # noqa: E402
+ 
+ BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
+ RTL = os.environ.get('XCL_RTL')
++PLACES = int(os.environ.get('XCL_PLACES', 0))                          # places in the queue of the XSENDs, in the place of the 512 of the loader
+ AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
+ os.environ['FNXS_BUILD'] = BUILD                                     # before anybody imports real_cores.py
+ os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))
+@@ -31,6 +32,9 @@ INCLUDES = [*filter(None, [RTL]), os.path.join(patches.LAB, 'core-v4-shell', 'rt
+             os.path.join(F3, 'f2'), os.path.join(patches.EXCHANGE, 'rtl')]
+ STUB = os.path.join(AWS, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv')
+ real_cores.FUNCTIONS.update(v_fill=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int64, ctypes.c_int]), v_rule7=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int, ctypes.c_int64]))
++if PLACES:
++    limits_of = prove4.limiti
++    prove4.limiti = lambda conf: dict(dict(XF=PLACES), **limits_of(conf))
+ DEFAULTS = False                                                    # True: the top with its own sizes, no -G at all
+ MORE = {}                                                           # sizes that `lim` does not have
+ _LIB = {}
+@@ -275,7 +279,7 @@ def wide(k):
+ def sizes(seed):
+     """Every size different from the one of today: each must get to the machine. Two sizes that are the same with a seed are not with the other."""
+     global MORE
+-    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=(128, 512)[seed], XF=1024, NRIGHE=512, NRAC=(2048, 1024)[seed], NCON=(1024, 2048)[seed], DT=3)
++    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=(128, 512)[seed], XF=(1024, 256)[seed], NRIGHE=512, NRAC=(2048, 1024)[seed], NCON=(1024, 2048)[seed], DT=3)
+     MORE = dict(P=2048)
+     try:
+         m = program('a_specchio', 7 + seed, dict(want, DP=6, SENZA_MEM=0b10), 2, CP=128)
+diff --git a/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py b/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py
+index 6708edf5..5e9a81a0 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py
++++ b/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py
+@@ -1,14 +1,19 @@
+ """The core with program and data in the URAMs, alone: test 2 of docs/rtl-fpga/cl-v4-exchange/PIANO.md. `core-v4/prove4.py` is used from outside with
+-its bench, which compares every write, every output and the whole state with the C++ model. Four circuits:
++its bench, which compares every write, every output and the whole state with the C++ model. Six circuits:
+   model   the core
+   pair    the core with the one of before the URAMs inside (frozen/before), same inputs and same contents at the start: every register, every output
+           and the word read are compared at every cycle, the contents of the memories one row per cycle, over and over
+   pair-e2 the same with the core of E2 inside (frozen/e2), the one before the queue of the XSENDs went to LUTs: the rows of 64 bits are compared whole
++  pair-k1 the same with the core of K1 inside (frozen/k1), the one before its mailbox could go to LUTs
++  pair-k1-256  the core with a queue of 256 places, and inside the one of K1 with its 512: what is in the two queues must be the same. The programs that
++          the loader refuses because of the queue are written down, and each must need more than 256 places also for `most_in_queue`, which counts them apart
+   random  a core whose memories give anything for the words read and written in the same cycle, as a URAM may do; the other quarters of the row are right
+ and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters.
++`places`, apart: a queue of 256 takes 256 values, and 257 stop with a message, in the loader and in the circuit.
+ The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
+ import argparse
+ import collections
++import itertools
+ import multiprocessing
+ import os
+ import random
+@@ -29,8 +34,10 @@ import prove4  # noqa: E402
+ import rtl4  # noqa: E402
+ 
+ RTL = os.environ.get('XCL_RTL')                                       # a folder whose files take the place of the real ones, for the faults
+-OLD = {'pair': os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv'), 'pair-e2': os.path.join(ROOT, 'frozen', 'e2', 'fnx4_core.sv')}
+-CIRCUITS = ('model', 'pair', 'pair-e2', 'random')
++OLD = {'pair': os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv'), 'pair-e2': os.path.join(ROOT, 'frozen', 'e2', 'fnx4_core.sv'),
++       **dict.fromkeys(('pair-k1', 'pair-k1-256'), os.path.join(ROOT, 'frozen', 'k1', 'fnx4_core.sv'))}
++CIRCUITS = ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random')
++SHORT, LONG = 256, 512                                               # places in the queue: the two that a synthesis may ask for
+ PROGRAMS = 2022                                                      # those of prove4.py today
+ 
+ REGISTERS = '''c_coda c_n c_testa cas_q coda finito im_primo im_q im_ultimo im_vq inj_dst inj_rd inj_v inj_val mem_q par pc plen q_cas q_ctl q_sp rd_doppi resto
+@@ -75,6 +82,24 @@ def pair(new, old, e2=False):
+     return new[:i] + shadow + new[i:] + '\n' + old.replace('module fnx4_core #(', 'module fnx4_core_before #(')
+ 
+ 
++# the new core has 256 places and the old one 512. The pointers of the new one are those of the old one without the highest bit; the values are compared where the
++# queue holds one: k places after the head, one k per cycle. `x_testa` is read at every cycle, from an empty queue too, and then it is whatever was left in that
++# place, which nobody uses: it is compared when the cycle before had a value to read. Before the first `prep_inizio` the pointers are anything
++SHORTER = [('.CP(CP), .XF(XF)) u_before (', f'.CP(CP), .XF({LONG})) u_before ('),
++           ('    u_before.xf = xf;\n', f'    for (int k = 0; k < {LONG}; k++) u_before.xf[k] = xf[k % XF];\n'),
++           ('  int   row = 0;\n', f'''  int   row = 0;
++  logic started = 1'b0, full_head = 1'b0;
++  wire  [9:0] held = u_before.x_w - u_before.x_r;
++  initial if (XF != {SHORT}) $fatal(1, "a queue of %0d places", XF);
++  always_ff @(posedge clk) begin
++    started <= started || prep_inizio; full_head <= started && !prep_inizio && x_w != x_rn;
++    if (started && {{1'b0, x_w - x_r}} != held) begin different <= 1'b1; if (!different) $display("different: values in the queue"); end
++    if (started && 10'(row % XF) < held && xf[8'(x_r + 9'(row % XF))] != u_before.xf[9'(u_before.x_r + 10'(row % XF))]) begin different <= 1'b1; if (!different) $display("different: a value in the queue"); end
++  end
++'''),
++           *((f'    if ({x} != u_before.{x}) ', f'    if ({x} != u_before.{x}[XB:0]) ') for x in ('x_w', 'x_r')),
++           *((f'    if (x_testa != {y}) ', f'    if (full_head && x_testa != {y}) ') for y in ('u_before.x_testa', 'b_x_testa')),
++           (' || xf[row % XF] != u_before.xf[row % XF]', '')]
+ RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= mem[m_ra[2 +: RB]];
+         for (int q = 0; q < 4; q++) if (m_we && m_wa < 16'(W) && m_wa[2 +: RB] == m_ra[2 +: RB] && (m_wa[1:0] == 2'(q) || WHOLE)) mem_riga[16*q +: 16] <= 16'($urandom);
+ '''),
+@@ -87,8 +112,77 @@ BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n
+           '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            if (s[f].chiede')]
+ 
+ 
+-def use(circuit, whole=False):
+-    """prove4.py on that circuit, in this process and in those it starts"""
++LIMITS_OF = prove4.limiti
++REFUSED = []                                                         # (values that the program puts in a queue, what the loader says)
++
++
++def most_in_queue(doc, istr, CN, DT):
++    """The most values in the queue of a core, cycle by cycle, without the tables of the loader and without its sums. At every cycle each core puts its XSEND in
++    its queue; the collection, one step per cycle, takes the row that the oldest head needs, and with it the heads that go in the same row, at most CN; the place is
++    free 4 + DT cycles after the step. The steps are those of the first Vcycle on its own, in that order at every Vcycle: a step waits for the values that it
++    takes and for those of the steps before. Eight Vcycles: the steps end within one, so nothing is behind by more than one"""
++    p, worst = prove4.carica4.MV.Programma(doc, istr), 0
++    for f in range(p.F):
++        uses, sent = collections.defaultdict(list), {}
++        for lot, x in enumerate(x for x in p.lotti if x['da'] == f):
++            for n, v in enumerate(x['voci']):
++                uses[v['casella']].append((lot, n // 32))
++        for (g, c), ii in p.prog.items():
++            for t, (name, v) in ii.items():
++                if g == f and name == 'XSEND':
++                    sent.setdefault(c, []).append((t, v['slot']))
++        heads = {c: sorted((t, slot, list(uses[slot])) for t, slot in x) for c, x in sent.items()}
++        steps, t = [], -1
++        while any(heads.values()):
++            t += 1
++            ready = sorted((x[0][0], c) for c, x in heads.items() if x and x[0][0] <= t)
++            if not ready:
++                continue
++            row, taken = heads[ready[0][1]][0][2][0], []
++            for when, c in ready:
++                if len(taken) < CN and row in heads[c][0][2]:
++                    heads[c][0][2].remove(row)
++                    taken.append((c, when, not heads[c][0][2]))
++                    if not heads[c][0][2]:
++                        heads[c].pop(0)
++            steps.append((max(when for _c, when, _last in taken), [c for c, _when, last in taken if last]))
++        ready = list(itertools.accumulate((when for when, _c in steps), max))
++        inside, at, k, free, puts = collections.Counter(), 0, 0, collections.defaultdict(list), collections.defaultdict(list)
++        for c, x in sent.items():
++            for t, _slot in x:
++                puts[t].append(c)
++        for now in range(8 * p.vcpl if steps else 0):
++            if at == len(steps):
++                at, k = 0, k + 1
++            if ready[at] + k * p.vcpl <= now:
++                free[now + 4 + DT] += steps[at][1]
++                at += 1
++            for c in free.pop(now, ()):
++                inside[c] -= 1
++            for c in puts.get(now % p.vcpl, ()):
++                inside[c] += 1
++                worst = max(worst, inside[c])
++    return worst
++
++
++class Loader(prove4.carica4.Caricatore):
++    """the loader, for the circuit with 256 places whatever it believes; it writes down the programs that it refuses because of the queue. Refusing one that
++    needs no more than 256 places is an error of the loader"""
++    def __init__(self, doc, istr, lim=None):
++        try:
++            super().__init__(doc, istr, lim)
++        except prove4.carica4.NonAdatto as e:
++            if 'in una coda degli XSEND' in str(e) and lim == prove4.limiti(lim):
++                most = most_in_queue(doc, istr, self.lim['CN'], self.lim['DT'])
++                assert most > SHORT, f'the loader refuses a program that has at most {most} values in a queue of {SHORT}: {e}'
++                REFUSED.append(most)
++            raise
++        if self.lim['XF'] == prove4.limiti({})['XF']:
++            self.lim['XF'] = SHORT
++
++
++def use(circuit, whole=False, limit=SHORT):
++    """prove4.py on that circuit, in this process and in those it starts. `limit`: places that the loader believes there are, with a queue of 256"""
+     read = lambda p: open(p, encoding='utf-8').read()
+     new = read(make_rtl.file('fnx4_core.sv', RTL))
+     to = os.path.join(BUILD, f'core-{circuit}{"-whole" * whole}-{os.getpid()}')
+@@ -101,7 +195,9 @@ def use(circuit, whole=False):
+     shutil.copy(os.path.join(C4, 'modello', 'motore4.cpp'), os.path.join(to, 'modello'))
+     bench = read(os.path.join(C4, 'banco', 'banco4.cpp'))
+     if circuit in OLD:
+-        new, bench = pair(new, read(OLD[circuit]), circuit == 'pair-e2'), make_rtl.change(bench, BENCH, 'banco4.cpp')
++        new, bench = pair(new, read(OLD[circuit]), circuit != 'pair'), make_rtl.change(bench, BENCH, 'banco4.cpp')
++        if circuit == 'pair-k1-256':
++            new = make_rtl.change(new, SHORTER, 'the pair of cores')
+     if circuit == 'random':
+         new = make_rtl.change(new, RANDOM, 'the new core')
+         if whole:
+@@ -111,6 +207,9 @@ def use(circuit, whole=False):
+             f.write(text)
+     rtl4.RTL, rtl4.QUI = os.path.join(to, 'rtl'), os.path.join(to, 'banco')
+     rtl4._LIB.clear()
++    if circuit == 'pair-k1-256':
++        prove4.limiti = lambda conf: dict(LIMITS_OF(conf), XF=limit)
++        prove4.carica4.Caricatore = Loader
+     return to
+ 
+ 
+@@ -150,17 +249,29 @@ def jobs(circuit):
+     return [(n, x[0], x[1], x[2] if len(x) > 2 else {}) for n, cases in prove4.prove(1.0).items() for x in cases]
+ 
+ 
+-def run(circuit, part=(0, 1), processes=4, only=None, first=False):
++def one(job):
++    """prove4._uno, and the programs that the loader refused in it because of the queue: a test may leave them out without a word"""
++    REFUSED.clear()
++    name, arg, c, e = prove4._uno(job)
++    return name, arg, c, e, list(REFUSED)
++
++
++def run(circuit, part=(0, 1), processes=4, only=None, first=False, limit=SHORT):
+     """(total of the counts, errors) of prove4.py, or of its groups `only`, and of `quarters`, on that circuit"""
+     whole = circuit == 'random whole'
+-    use(circuit.split()[0], whole)
++    use(circuit.split()[0], whole, limit)
+     todo = [j for j in jobs('quarters') + jobs('all') if not only or j[0] in only]
+     assert not only or set(only) <= {j[0] for j in todo}, f'groups: {only}'
+     assert only or len(todo) == PROGRAMS + 20, f'{len(todo)} programs, not {PROGRAMS + 20}'
+     total, errors = collections.Counter(), []
+     with multiprocessing.get_context('fork').Pool(processes) as pool:
+-        for name, arg, c, e in pool.imap_unordered(prove4._uno, todo[part[0]::part[1]]):
++        for name, arg, c, e, refused in pool.imap_unordered(one, todo[part[0]::part[1]]):
+             total['cases'] += 1
++            for most in refused:
++                total['refused'] += 1
++                print(f'refused by the loader, it needs {most} places: {name} {arg}', flush=True)
++            if e and refused and e.startswith('NonAdatto'):          # `Loader` has already seen that it needs more than 256
++                continue
+             if e:
+                 errors.append(f'{name} {arg}: {e}')
+                 if first:
+@@ -178,13 +289,14 @@ if __name__ == '__main__':
+     a.add_argument('--processes', type=int, default=4)
+     a.add_argument('--first', action='store_true', help='stop at the first error')
+     a.add_argument('--only', nargs='+', help='these groups')
++    a.add_argument('--loader-limit', type=int, default=SHORT, help='pair-k1-256: how many places the loader believes there are')
+     a = a.parse_args()
+     t0 = time.time()
+-    c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.only, a.first)
++    c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.only, a.first, a.loader_limit)
+     absent = [x for x in wrong if not re.search(r': (DifferenzaRTL|AssertionError): (?!banco: )', x)]      # no compiler, or the bench cannot use this circuit
+     unlike = len(wrong) - len(absent)                                # the circuit runs, and does something else
+     if absent:
+         print(f'does not build: {len(absent)} programs never ran')
+-    print(f'{c["cases"]} programs, {len(wrong)} wrong ({unlike} because the circuit differs), {c["cicli"]} cycles, {c["effetti"]} writes, {c["pairs"]} pairs of quarters, {time.time() - t0:.0f} s')
++    print(f'{c["cases"]} programs, {len(wrong)} wrong ({unlike} because the circuit differs), {c["cicli"]} cycles, {c["effetti"]} writes, {c["pairs"]} pairs of quarters{f", {c['refused']} refused because they need more than {SHORT} places" * (a.circuit == "pair-k1-256")}, {time.time() - t0:.0f} s')
+     print(*(re.sub(r'\s+', ' ', x)[:700] for x in (absent or wrong)[:3]), sep='\n')
+     sys.exit(bool(wrong) or not c['cases'])
+diff --git a/lab/rtl-fpga/cl-v4-exchange/bench/mailbox_net.py b/lab/rtl-fpga/cl-v4-exchange/bench/mailbox_net.py
+new file mode 100644
+index 00000000..7cf66f25
+--- /dev/null
++++ b/lab/rtl-fpga/cl-v4-exchange/bench/mailbox_net.py
+@@ -0,0 +1,131 @@
++"""The mailbox read and written in the same cycle at the same place gives the old value: the same as the core of K1.   mailbox_net.py [--fault]
++The attribute that sends the mailbox to the LUTs changes nothing in a simulation of the code, so the code alone proves little: here the core goes through Yosys
++with its mailbox in LUTs, and the NETLIST that comes out, made of the memory cells of the FPGA, runs next to the code of K1 (frozen/k1), all outputs
++compared at every cycle. Random deliveries and XRCV on 4 places, two copies each, and random writes and reads of the host while the core is
++stopped. How many times the two met on the same place is counted: with none the test fails.
++--fault: a mailbox that gives the new value; the test must fail. Only here, to have cells that can be simulated: program of 64 words and registers in
++LUTs too, no local memory, no DSP, a queue of 256."""
++import argparse
++import glob
++import os
++import random
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++
++import core_alone as A
++
++sys.path.insert(0, os.path.join(A.LAB, 'core-v4-shell'))
++import stima_yosys as stima  # noqa: E402
++
++ISA, TAB = A.prove4.ISA, A.prove4.TAB
++CELLS = glob.glob(os.path.join(os.path.dirname(stima.YOSYS), '..', 'lib', 'python3*', 'site-packages', 'yowasp_yosys', 'share', 'xilinx', 'cells_sim.v'))[0]      # what each cell of the FPGA does
++CYCLES, PERIOD, LEAST = 200000, 60, 5000
++BENCH = r'''
++module bench;
++  logic clk = 0; always #1 clk = !clk;
++  logic prep_inizio = 0, prep_fine = 0, attivo = 0, av = 0, fine = 0, j0 = 0, h_v = 0, h_we = 0, arr_v = 0, x_togli = 0, cw_v = 0;
++  logic [8:0] rnd = 0; logic [1:0] h_sp = 0; logic [17:0] h_off = 0; logic [63:0] h_wd = 0; logic [7:0] arr_rd = 0; logic [15:0] arr_val = 0, cw_d = 0; logic [11:0] cw_a = 0;
++  WIRES
++  fnx4_core net (INPUTS, NEW);
++  fnx4_core_before #(.P(64), .MEM(0), .XF(256)) old (INPUTS, OLD);
++  logic [84:0] load [0:LOAD-1];
++  initial $readmemh("load.hex", load);
++  int t = 0, run = 0, met = 0, met_host = 0, reads = 0; logic compare = 0;
++  always @(negedge clk) begin
++    t <= t + 1;
++    {prep_inizio, prep_fine, av, fine, h_v, h_we, cw_v, x_togli, arr_v} <= '0;
++    if (t < LOAD) begin {h_we, h_sp, h_off, h_wd} <= load[t]; h_v <= 1; end
++    else begin
++      run <= run == 2600 ? 0 : run + 1;
++      attivo <= run < 2000;
++      if (run == 0) begin prep_inizio <= 1; j0 <= $urandom_range(1); end
++      if (run == 20) prep_fine <= 1;
++      if (run > 20 && run < 1990) begin
++        av <= 1; fine <= (run - 20) % PERIOD == 0;
++        cw_v <= $urandom_range(3) != 0; cw_a <= 12'($urandom_range(7)); cw_d <= 16'($urandom);
++        x_togli <= old.x_w != old.x_r && !x_togli && $urandom_range(1) == 1;
++      end
++      if (run > 2020) begin                                          // stopped: the host writes, and at the same time the port reads the same place
++        h_v <= 1; h_we <= $urandom_range(1) == 1; h_sp <= 3; h_off <= 18'(8192 + $urandom_range(7)); h_wd <= 64'($urandom);
++      end
++      if (run == 2600) compare <= 1;                                 // by then every place of the queue has been written: before, each core has its own random bits there
++    end
++  end
++  always @(posedge clk) begin
++    if (old.k_we && old.k_wa == old.k_ra) begin
++      if (attivo && old.s1_v && old.s1_op == 5'd25) met <= met + 1;
++      if (!attivo && h_v && t > LOAD) met_host <= met_host + 1;
++    end
++    if (attivo && old.s1_v && old.s1_op == 5'd25) reads <= reads + 1;
++    if (compare && DIFFERENT) begin $display("WRONG at cycle %0d, %0d meetings before", t, met + met_host); $finish; end
++    if (t == LOAD + CYCLES) begin $display("%0d cycles, %0d XRCV, %0d on the place being written in the same cycle; %0d more by the host: every output the same", CYCLES, reads, met, met_host); $finish; end
++  end
++endmodule
++'''
++
++
++def load():
++    """what the host writes before: the program, its length, all the registers, the table and the mailbox"""
++    r, x = random.Random(4), {}
++    for t in range(PERIOD - 16):
++        x[t] = ISA.codifica(TAB, 'XRCV', rd=10 + t % 16, posto=r.randrange(4)) if t % 4 else ISA.codifica(TAB, 'XSEND', slot=t, a=10 + r.randrange(16), u=0)
++    words = [(2, t, w) for t, w in x.items()] + [(3, 32, len(x)), (3, 33, 0)] + [(3, i, r.getrandbits(16)) for i in range(32)]
++    words += [(0, i, r.getrandbits(17)) for i in range(2048)] + [(3, 8192 + i, r.getrandbits(16)) for i in range(512)]
++    return words
++
++
++def run(fault):
++    with open(A.make_rtl.file('fnx4_core.sv', A.RTL), encoding='utf-8') as f:
++        new = f.read()
++    if fault:
++        new = A.make_rtl.change(new, [('cas_q <= cas[k_ra];', 'cas_q <= k_we && k_wa == k_ra ? (attivo ? cw_d : h_wd[15:0]) : cas[k_ra];')], 'the core')
++    d = tempfile.mkdtemp(prefix='mailbox-')
++    try:
++        files = {'fnx4_core.sv': A.make_rtl.change(new, [('(* ram_style = "ultra" *) logic [63:0] im [', '(* ram_style = "distributed" *) logic [63:0] im [')], 'the core'),
++                 'fnx4_alu.sv': open(A.make_rtl.file('fnx4_alu.sv', A.RTL), encoding='utf-8').read()}
++        bank = open(A.make_rtl.file('rf_diviso_rete256_lutram.v', A.RTL), encoding='utf-8').read()
++        old = open(A.OLD['pair-k1'], encoding='utf-8').read().replace('module fnx4_core #(', 'module fnx4_core_before #(')
++        for n, text in {**files, 'bank.v': A.make_rtl.change(bank, [('  reg [D-1:0] m [0:(1<<A)-1];\n  always @(posedge clk) begin\n    if (we) m[wa] <= wd;\n    rd <= m[ra];\n  end\nendmodule\n\nmodule copia_lr_256',
++                                                                      '  (* ram_style = "distributed" *) reg [D-1:0] m [0:(1<<A)-1];\n  always @(posedge clk) begin\n    if (we) m[wa] <= wd;\n    rd <= m[ra];\n  end\nendmodule\n\nmodule copia_lr_256')], 'the registers')}.items():
++            with open(os.path.join(d, n), 'w', encoding='utf-8') as f:
++                f.write(text)
++        stima.yosys(d, 'read_slang --threads 1 --top fnx4_core -GP=64 -GMEM=0 -GXF=256 -GCAS_STYLE="distributed" fnx4_core.sv fnx4_alu.sv bank.v; write_rtlil a.il')
++        stima.yosys(d, 'read_rtlil a.il; synth_xilinx -flatten -nodsp -noiopad -noclkbuf -family xcup -top fnx4_core; write_verilog -noattr net.v')
++        with open(os.path.join(d, 'net.v'), encoding='utf-8') as f:
++            net = f.read()
++        mailbox = re.findall(r'^  (\w+) #\(.*?^  \) (\\cas\.\S+) ', net, re.M | re.S)
++        mailbox = {kind for kind, _name in mailbox if kind.startswith('RAM')}
++        assert mailbox and not any(k.startswith('RAMB') for k in mailbox), f'the mailbox is not in LUTs: {mailbox}'
++        with open(os.path.join(d, 'load.hex'), 'w', encoding='utf-8') as f:
++            words = load()
++            f.write(''.join(f'{1 << 84 | sp << 82 | off << 64 | w:022x}\n' for sp, off, w in words))
++        outputs = [x for x in A.OUTPUTS]
++        ports = re.search(r'\) \(\n(.*?)\n\);', new, re.S)[1]
++        width = {n: w for w, names in re.findall(r'^  output logic +(\[[^\]]*\])? *([\w, ]+?),? *(?://.*)?$', ports, re.M) for n in names.replace(' ', '').split(',')}
++        text = BENCH
++        for k, v in dict(WIRES='\n  '.join(f'wire {width[x]} n_{x}, o_{x};' for x in outputs), INPUTS=', '.join(f'.{x}({x})' for x in A.INPUTS), NEW=', '.join(f'.{x}(n_{x})' for x in outputs),
++                         OLD=', '.join(f'.{x}(o_{x})' for x in outputs), DIFFERENT='{' + ', '.join('n_' + x for x in outputs) + '} != {' + ', '.join('o_' + x for x in outputs) + '}',
++                         LOAD=str(len(words)), CYCLES=str(CYCLES), PERIOD=str(PERIOD)).items():
++            text = re.sub(rf'\b{k}\b', lambda _m, v=v: v, text)
++        for n, x in (('old.sv', old), ('bench.sv', text)):
++            with open(os.path.join(d, n), 'w', encoding='utf-8') as f:
++                f.write(x)
++        A.rtl4._esegui(['verilator', '--binary', '-Wno-fatal', '-Wno-lint', '--x-initial', 'unique', '--x-assign', 'unique', '-j', '2', '--top-module', 'bench', '--Mdir', os.path.join(d, 'obj'),
++                      *(os.path.join(d, n) for n in ('bench.sv', 'old.sv', 'net.v', 'fnx4_alu.sv', 'bank.v')), CELLS])
++        r = subprocess.run([os.path.join(d, 'obj', 'Vbench'), '+verilator+rand+reset+2', '+verilator+seed+7'], cwd=d, capture_output=True, text=True)
++        said = next((x for x in r.stdout.splitlines() if 'cycles,' in x or 'WRONG' in x), r.stdout[-500:] + r.stderr[-500:])
++        met = re.search(r'(\d+) on the place .*?; (\d+) more', said)
++        return bool(met) and int(met[1]) >= LEAST and int(met[2]) >= LEAST, f'mailbox in {" ".join(sorted(mailbox))}: {said}'
++    finally:
++        shutil.rmtree(d, ignore_errors=True)
++
++
++if __name__ == '__main__':
++    a = argparse.ArgumentParser()
++    a.add_argument('--fault', action='store_true')
++    good, text = run(a.parse_args().fault)
++    print(text)
++    sys.exit(not good)
+diff --git a/lab/rtl-fpga/cl-v4-exchange/bench/places.py b/lab/rtl-fpga/cl-v4-exchange/bench/places.py
+new file mode 100644
+index 00000000..dc588ac9
+--- /dev/null
++++ b/lab/rtl-fpga/cl-v4-exchange/bench/places.py
+@@ -0,0 +1,98 @@
++"""A queue of 256 places takes 256 values, and 257 stop with a message: in the loader and in the circuit.   places.py [--loader-limit 512]
++12 cores send about 270 words each, one per cycle, and the collection takes one word per cycle: how many are sent decides how many are in the queue.
++--loader-limit, the fault: a loader that still believes in 512 places. It accepts the program with 257, and the test must fail."""
++import argparse
++import sys
++
++import core_alone as A
++
++prove4, rtl4, C4 = A.prove4, A.rtl4, A.prove4.carica4
++CONF, SHORT, LONG, PLENTY = prove4.CONF[3], A.SHORT, A.LONG, 1024
++
++
++def crowd(n, more):
++    """every core sends `n` words, core 0 `more` others, a value for each place that changes at every Vcycle; every core has a lot of its own, so each step of the collection takes one word"""
++    many = [n + more, *[n] * 11]
++    x = {(0, c): [*((q, 'XSEND', dict(slot=1000 * c + q, a=100 + q)) for q in range(m)), *((m + q, 'ADD', dict(rd=100 + q, a=100 + q, b=600 + q)) for q in range(m))] for c, m in enumerate(many)}
++    lots = [dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1000 * c + q, uscita=[f'o{c}', q]) for q in range(m)]) for c, m in enumerate(many)]
++    doc, istr = prove4.a_mano(CONF, x, lots, vcpl=4000, uscite={f'o{c}': dict(w=16 * m, parole=[[0, c, 100 + q] for q in range(m)]) for c, m in enumerate(many)})
++    for k in doc['core']:
++        k['init'] = [[600 + q, 1000 * k['core'] + 7 * q + 1] for q in range(many[k['core']])]
++    return doc, istr
++
++
++def loader(program, places):
++    return C4.Caricatore(*program, dict(prove4.limiti(CONF), XF=places))
++
++
++def machine(program, places, forced=False):
++    """a circuit with `places`; `forced`: loaded even if the program needs more"""
++    car = loader(program, PLENTY)
++    car.lim['XF'] = places
++    if forced:
++        car.picco = {0: 0}
++    return rtl4.Macchina(car, 1, DP=CONF['DP'])
++
++
++def run(m):
++    """(most values that were in a queue of the circuit, what went wrong or None)"""
++    wrong = None
++    try:
++        m.corsa(3)
++        m.svuota()
++        m.confronta_n1()
++    except rtl4.DifferenzaRTL as e:
++        wrong = str(e)
++    return m.riempimento_max(), wrong
++
++
++def refused(what, text, f):
++    try:
++        f()
++    except C4.NonAdatto as e:
++        assert text in str(e), f'{what}: {e}'
++        return
++    raise AssertionError(f'{what}: not refused')
++
++
++def test(limit):
++    A.use('model')
++    needs = {}                                                       # places that the loader wants: the program
++    for n in range(270, 300):
++        for more in range(4):
++            p = crowd(n, more)
++            needs.setdefault(loader(p, PLENTY).picco[0], p)
++    fits, over = needs[SHORT], needs[SHORT + 1]
++    for p, places in ((fits, SHORT), (over, SHORT + 1)):
++        assert A.most_in_queue(*p, 8, 1) == places, f'{places} values for the loader, {A.most_in_queue(*p, 8, 1)} counted apart'
++    m = machine(fits, SHORT)
++    loader(fits, limit).controlla_misure(lambda a: m.leggi_host(0, a))
++    inside, wrong = run(m)
++    assert not wrong, f'the program that the loader accepts with {SHORT} places: {wrong}'
++    print(f'{SHORT} places needed: accepted, {inside} seen in the queue, every value right')
++    refused(f'{SHORT + 1} places needed, a loader with {SHORT}', 'in una coda degli XSEND', lambda: loader(over, limit))
++    m = machine(fits, SHORT)
++    refused(f'{SHORT + 1} places needed, a loader with {LONG} and a circuit with {SHORT}', f'XF = {SHORT}', lambda: loader(over, LONG).controlla_misure(lambda a: m.leggi_host(0, a)))
++    print(f'{SHORT + 1} places needed: refused by a loader with {SHORT}, and by one with {LONG} when it reads the size of the circuit')
++    # the circuit, whatever the loader thinks: the same programs with as many places as they want, to know what they put in the queue
++    held = {}
++    for places in sorted(needs):
++        if SHORT <= places <= SHORT + 12 and not {SHORT, SHORT + 1} <= {*held}:
++            inside, wrong = run(machine(needs[places], PLENTY))
++            assert not wrong and places - C4.MARGINE_CODA - 1 <= inside <= places, f'{places} for the loader, {inside} in the circuit, {wrong}'
++            held.setdefault(inside, needs[places])
++    inside, wrong = run(machine(held[SHORT], SHORT, True))
++    assert inside == SHORT and not wrong, f'{SHORT} values in the queue: {inside} seen, {wrong}'
++    _inside, wrong = run(machine(held[SHORT + 1], SHORT, True))
++    assert wrong and 'errore acceso' in wrong, f'{SHORT + 1} values in a queue of {SHORT}: the circuit says {wrong}'
++    print(f'the circuit: {SHORT} values really in the queue and every value right; {SHORT + 1}: "{wrong.splitlines()[0]}"')
++
++
++if __name__ == '__main__':
++    a = argparse.ArgumentParser()
++    a.add_argument('--loader-limit', type=int, default=SHORT)
++    a = a.parse_args()
++    try:
++        test(a.loader_limit)
++    except AssertionError as e:
++        sys.exit(f'WRONG: {e}')
+diff --git a/lab/rtl-fpga/cl-v4-exchange/form.py b/lab/rtl-fpga/cl-v4-exchange/form.py
+new file mode 100644
+index 00000000..5c678a75
+--- /dev/null
++++ b/lab/rtl-fpga/cl-v4-exchange/form.py
+@@ -0,0 +1,57 @@
++#!/usr/bin/env python3
++"""Where the mailbox of a core is and how long its queue is, on the circuit that a tool reads and not in the text. The two are chosen in fnx4_sizes.vh and
++nowhere else: from there they go down four levels, and a value lost on the way changes nothing in a simulation (the mailbox does the same in LUTs
++and in a block RAM; a queue of 512 is only longer than one of 256).
++   form.py          the CL 2 x 2 with each of the four forms: rc 1 if a core has not the one of fnx4_sizes.vh. About 1 minute
++XCL_RTL: a folder whose files take the place of the real ones, for the faults. The circuit is read as before a synthesis (core-v4-shell/aws/prova_design.py)."""
++import concurrent.futures
++import itertools
++import os
++import re
++import shutil
++import sys
++import tempfile
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.dont_write_bytecode = True
++sys.path[:0] = [HERE, os.path.join(HERE, '..', 'core-v4-shell', 'aws')]
++import make_rtl  # noqa: E402
++import prova_design  # noqa: E402
++
++FORMS = list(itertools.product((256, 512), ('distributed', 'block')))
++
++
++def text_of(x):
++    """an attribute that comes from a parameter is written as its bits"""
++    return int(x, 2).to_bytes(len(x) // 8, 'big').decode() if x and re.fullmatch('([01]{8})+', x) else x
++
++
++def built(places, style):
++    """{core: (places in its queue, attribute of its queue, attribute of its mailbox, words of its mailbox)}"""
++    with tempfile.TemporaryDirectory(prefix='form-') as d:
++        for f in [*(f for f in make_rtl.cl_files(os.environ.get('XCL_RTL')) if not f.endswith('.vlt')), *(make_rtl.file(os.path.basename(p), os.environ.get('XCL_RTL')) for p, _sha, kind in make_rtl.sources() if kind == 'inc')]:
++            shutil.copy(f, d)
++        shutil.copy(os.path.join(prova_design.AWS, 'hdk/cl/examples/CL_TEMPLATE/design/cl_id_defines.vh'), d)
++        path = os.path.join(d, make_rtl.SIZES)
++        with open(path, encoding='utf-8') as f:
++            text = f.read()
++        for name, value in (('NX', 2), ('NY', 2), ('XF', places), ('CAS_STYLE', f'"{style}"')):
++            text, n = re.subn(rf'^(`define FNX4_{name}) .*$', rf'\1 {value}', text, flags=re.M)
++            assert n == 1, f'FNX4_{name} is in {make_rtl.SIZES} {n} times'
++        with open(path, 'w', encoding='utf-8') as f:
++            f.write(text)
++        cores = prova_design.memorie(prova_design.rete(d))
++    of = lambda y, name: text_of(y[name]['attributes'].get('ram_style')) if name in y else 'not there'
++    return {n: (y.get('xf', {}).get('size'), of(y, 'xf'), of(y, 'cas'), y.get('cas', {}).get('size')) for n, y in cores.items()}
++
++
++def main():
++    with concurrent.futures.ThreadPoolExecutor(2) as pool:
++        got = list(pool.map(lambda x: built(*x), FORMS))
++    bad = [f'asked {places} places and a mailbox "{style}", built {cores}' for (places, style), cores in zip(FORMS, got) if cores != {n: (places, 'distributed', style, 512) for n in range(4)}]
++    print('WRONG form: ' + '; '.join(bad) if bad else f'the {len(FORMS)} forms of queue and mailbox reach the 4 cores of a CL 2 x 2')
++    sys.exit(bool(bad))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/lab/rtl-fpga/cl-v4-exchange/frozen/README.md b/lab/rtl-fpga/cl-v4-exchange/frozen/README.md
+index ae26fda0..48b663c2 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/frozen/README.md
++++ b/lab/rtl-fpga/cl-v4-exchange/frozen/README.md
+@@ -6,6 +6,7 @@ nothing. These copies are only what the real files are compared with:
+ | Folder | What it is | Who reads it |
+ | --- | --- | --- |
+ | `e2/` | the four files that E2 proved, as they were at commit b1b6b9a1 in `cl-v4-exchange/rtl/` | `lab/rtl-fpga/cl-v4-merge/same_as_e2.py`, `../bench/core_alone.py` (`pair-e2`, only the core) |
++| `k1/` | the core of K1, with the queue of the XSENDs in LUTs and the mailbox in half a block RAM, as it was at commit 45449d57 in `core-v4/rtl/` | `../bench/core_alone.py` (`pair-k1`, `pair-k1-256`), `../bench/mailbox_net.py` |
+ | `before/` | core, bridge and machine of the paid synthesis of 24/12/2026, with the test ring and the memories in block RAMs. The ring itself is still `core-v4-shell/rtl/fnx4_anello.sv` | `../bench/core_alone.py` (`pair`), `../space.py`, `lab/rtl-fpga/cl-v4-merge/same_as_e2.py`; `core-v4-shell/aws/test_aws_finto.sh` and `prova_design.py`, which must refuse it |
+ 
+ Their first lines talk about `make_rtl.py`, which wrote them then and does not any more.
+diff --git a/lab/rtl-fpga/cl-v4-exchange/frozen/k1/fnx4_core.sv b/lab/rtl-fpga/cl-v4-exchange/frozen/k1/fnx4_core.sv
+new file mode 100644
+index 00000000..29ed6e8e
+--- /dev/null
++++ b/lab/rtl-fpga/cl-v4-exchange/frozen/k1/fnx4_core.sv
+@@ -0,0 +1,369 @@
++// Core del motore, ISA v4 con un Vcycle alla volta (V = 1). docs/rtl-fpga/isa-v4/ISA-v4.md,
++// docs/rtl-fpga/core-v4/PROGETTO-core-v4.md §2.1. Nasce da fase3/rtl/fnx_core.sv: stessa pipeline e stessi tempi.
++//
++//   ciclo t      emissione: l'istruzione è in `testa`; a, b, c, d vanno alle 4 porte di lettura del banco;
++//   ciclo t+1    registri, ALU; LLD e XRCV chiedono la loro parola (letta alla fine di t+1);
++//   ciclo t+2    stadio 2: qui entrano la parola della memoria e quella della cassetta;
++//   ciclo t+L-1  ultimo stadio: scritture alla fine del ciclo, visibili da t+L; un SEND entra in rete al ciclo t+L;
++//                un XSEND mette il valore nella coda verso la raccolta.
++//
++// Cosa cambia dalla v2:
++//   - i periodi sono attaccati: la lettura del programma riparte da sola, la prima parola va in testa al ciclo `fine`;
++//   - il core emette solo con `av`; quando manca (pausa) la testa resta ferma e tutto il resto va avanti (ISA §5.3);
++//   - i registri delle zone doppie: il bit basso del nome fa XOR con la parità del periodo, entrando in testa (ISA §2.3);
++//   - la cassetta e XRCV; la coda degli XSEND al posto del buffer letto dall'host.
++//
++// Porta dell'host, a motore fermo (`attivo` = 0). Spazi: 0 registri, 1 memoria, 2 programma, 3 controllo: 0-31 tabella
++// delle funzioni, 32 lunghezza del programma, 33 Rd, 34 parole di memoria del core (sola lettura; 0: senza memoria), 8.192 + 2 · posto + copia cassetta. Dato al ciclo dopo la richiesta.
++//
++// Program and local memory are in the URAMs, one each with W = 16,384 and P = 4,096 (docs/rtl-fpga/cl-v4-exchange/RISULTATI.md).
++module fnx4_core #(
++  parameter int L = 14,          // latenza; L >= 3
++  parameter int W = 16384,       // parole della memoria locale
++  parameter bit MEM = 1,         // 0: core senza memoria (il caricatore rifiuta LLD e LST su un core così)
++  parameter int P = 4096,        // parole di programma
++  parameter int CP = 256,        // posti di cassetta (due copie l'uno)
++  parameter int XF = 512         // posti nella coda degli XSEND
++) (
++  input  logic        clk,
++  // dalla macchina
++  input  logic        prep_inizio,   // primo ciclo della preparazione, una volta per corsa
++  input  logic        prep_fine,     // ultimo ciclo della preparazione: prima istruzione in testa
++  input  logic        attivo,        // motore non fermo
++  input  logic        av,            // i core emettono in questo ciclo
++  input  logic        fine,          // con av: è l'ultimo ciclo del periodo
++  input  logic        j0,            // bit basso di j alla partenza della corsa
++  input  logic [8:0]  rnd,           // registri doppi della parte della rete (0 .. 256)
++  // porta dell'host
++  input  logic        h_v, h_we,
++  input  logic [1:0]  h_sp,
++  input  logic [17:0] h_off,
++  input  logic [63:0] h_wd,
++  output logic [63:0] h_rd,
++  // rete
++  output logic        inj_v,
++  output logic [10:0] inj_dst,
++  output logic [7:0]  inj_rd,
++  output logic [15:0] inj_val,
++  input  logic        arr_v,
++  input  logic [7:0]  arr_rd,
++  input  logic [15:0] arr_val,
++  // coda degli XSEND: `x_testa` è il valore più vecchio, `x_togli` lo toglie
++  output logic [15:0] x_testa,
++  input  logic        x_togli,
++  // consegna: scrittura nella cassetta, {posto, copia}
++  input  logic        cw_v,
++  input  logic [11:0] cw_a,
++  input  logic [15:0] cw_d,
++  // segnali veri di scrittura, per il banco di prova
++  output logic        t_wep, t_wen, t_mwe, t_xwe,
++  output logic [10:0] t_wap,
++  output logic [7:0]  t_wan,
++  output logic [16:0] t_wdp, t_wdn,
++  output logic [14:0] t_mwa,
++  output logic [15:0] t_mwd,
++  output logic [15:0] t_xval,
++  // errori
++  output logic        e_vuota,       // la coda del programma era vuota, o il programma è più lungo del periodo
++  output logic        e_piena,       // coda degli XSEND piena: valore perso
++  output logic        e_secca        // la raccolta ha tolto un valore che non c'era
++);
++  localparam int PB = $clog2(P);
++  localparam int CB = $clog2(2 * CP);
++  localparam int XB = $clog2(XF);
++
++  // ---------------------------------------------------------------- codici (isa-v4.csv)
++  localparam logic [4:0] NOP = 0, SET = 1, ADDC = 3, SUBB = 5, GETC = 6, SHL = 12, SHR = 13, SRA = 14, SLICE = 16,
++    MUX = 20, LLD = 21, LST = 22, SEND = 23, XSEND = 24, XRCV = 25, LUT = 30;
++
++  // ---------------------------------------------------------------- zone doppie: quali campi hanno il bit che gira
++  logic [11:0] rd_doppi;                  // Rd del core (0 .. 1.792)
++  function automatic logic doppio(input logic [10:0] r);
++    doppio = ({1'b0, r} < rd_doppi) || (r[10:8] == 3'b111 && {1'b0, r[7:0]} < rnd);
++  endfunction
++  // {rd, a, b, c, d}: il campo è un registro in questa istruzione?
++  function automatic logic [4:0] registri(input logic [63:0] w);
++    logic [4:0] op;
++    op = (w[63:60] == 4'hF) ? LUT : w[63:59];
++    registri[4] = op != NOP && op != LST && op != XSEND;
++    registri[3] = op != NOP && op != SET && op != XRCV;
++    registri[2] = registri[3] && !(op == GETC || op == SHL || op == SHR || op == SRA || op == SLICE || op == LLD ||
++                                   op == SEND || op == XSEND);
++    registri[1] = op == ADDC || op == SUBB || op == MUX || op == LST || op == LUT;
++    registri[0] = op == LUT;
++  endfunction
++
++  // ---------------------------------------------------------------- programma, coda, testa
++  typedef struct packed {
++    logic        primo;                   // prima parola del periodo
++    logic        ultimo;                  // ultima parola del periodo
++    logic [4:0]  gira;                    // campi {rd, a, b, c, d} in una zona doppia
++    logic [63:0] w;
++  } voce_t;
++  (* ram_style = "ultra" *) logic [63:0] im [0:P-1];
++  logic [PB:0] plen;                      // parole di programma (0 .. P)
++  logic [PB:0] pc;
++  logic [63:0] im_q;
++  logic        im_vq, im_primo, im_ultimo;
++  voce_t       coda [0:3];
++  logic [1:0]  c_testa, c_coda;
++  logic [2:0]  c_n;
++  logic [63:0] testa;
++  logic        testa_v;                   // testa porta un'istruzione del programma
++  logic        par;                       // parità del periodo dell'istruzione in testa
++  logic        finito;                    // tutte le parole di questo periodo sono già passate in testa
++  logic [15:0] resto;                     // cicli che restano alla testa (NOP #n dura n cicli)
++
++  wire  [4:0] op_t = (testa[63:60] == 4'hF) ? LUT : testa[63:59];
++  wire        fine_testa = resto <= 16'd1;
++  wire        inizia = prep_fine || (av && fine);                    // dal ciclo dopo comincia un periodo
++  wire        carica = prep_fine || (av && fine_testa);              // la testa è libera alla fine del ciclo
++  wire voce_t prossima = coda[c_testa];
++  wire        togli = carica && (c_n != 0) && (inizia || !prossima.primo);
++  wire [2:0]  credito = c_n + {2'b0, im_vq} - {2'b0, togli};
++  wire        ultima_pc = (pc + 1'b1) == plen;
++  wire        leggi_pr = attivo && !prep_inizio && (plen != 0) && (credito < 3'd4);
++
++  always_ff @(posedge clk) begin
++    if (h_v && h_we && h_sp == 2'd2) im[h_off[PB-1:0]] <= h_wd;
++    im_q <= im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];
++  end
++
++  wire [4:0] im_reg = registri(im_q);
++  voce_t     nuova;
++  always_comb begin
++    nuova.primo = im_primo;
++    nuova.ultimo = im_ultimo;
++    nuova.w = im_q;
++    nuova.gira = im_reg & {doppio(im_q[58:48]), doppio(im_q[47:37]), doppio(im_q[36:26]), doppio(im_q[25:15]),
++                           doppio(im_q[14:4])};
++  end
++
++  wire       par_n = (togli && prossima.primo) ? ~par : par;
++  wire [4:0] giro = prossima.gira & {5{par_n}};
++  always_ff @(posedge clk) begin
++    im_primo <= pc == 0;
++    im_ultimo <= ultima_pc;
++    if (prep_inizio) begin
++      pc <= '0; c_n <= '0; c_testa <= '0; c_coda <= '0; im_vq <= 1'b0;
++      testa <= '0; testa_v <= 1'b0; resto <= 16'd1; par <= ~j0; finito <= 1'b1;
++    end else begin
++      im_vq <= leggi_pr;
++      if (leggi_pr) pc <= ultima_pc ? '0 : pc + 1'b1;
++      if (im_vq) begin coda[c_coda] <= nuova; c_coda <= c_coda + 1'b1; end
++      if (togli) c_testa <= c_testa + 1'b1;
++      c_n <= c_n + {2'b0, im_vq} - {2'b0, togli};
++      par <= par_n;
++      if (togli) begin
++        testa <= prossima.w ^ {15'b0, giro[4], 10'b0, giro[3], 10'b0, giro[2], 10'b0, giro[1], 10'b0, giro[0], 4'b0};
++        testa_v <= 1'b1;
++        finito <= prossima.ultimo;
++        resto <= (prossima.w[63:59] == NOP) ? prossima.w[47:32] : 16'd1;
++      end else if (carica) begin
++        testa <= '0; testa_v <= 1'b0; resto <= 16'd1;                // programma finito: si aspetta il periodo dopo
++      end else if (av) resto <= resto - 1'b1;
++    end
++  end
++  // manca un'istruzione, oppure il periodo ricomincia e il programma non è finito (più lungo di VCPL, anche in mezzo a un NOP)
++  assign e_vuota = (plen != 0) && ((av && fine && !fine_testa) || carica && ((c_n == 0) ? (inizia || !finito) : (inizia && !prossima.primo)));
++
++  // ---------------------------------------------------------------- banco dei registri (N4, così com'è)
++  logic        wep, wen;
++  logic [10:0] wap;
++  logic [7:0]  wan;
++  logic [16:0] wdp, wdn;
++  logic [16:0] rd0, rd1, rd2, rd3;
++  rf_diviso_rete256_lutram u_rf (.clk(clk), .wep(wep), .wap(wap), .wdp(wdp), .wen(wen), .wan(wan), .wdn(wdn),
++    .ra0(attivo ? testa[47:37] : h_off[10:0]), .ra1(testa[36:26]), .ra2(testa[25:15]), .ra3(testa[14:4]),
++    .rd0(rd0), .rd1(rd1), .rd2(rd2), .rd3(rd3));
++
++  // ---------------------------------------------------------------- stadio 1 (ciclo t+1)
++  logic        s1_v, s1_par;
++  logic [4:0]  s1_op;
++  logic [10:0] s1_rd, s1_core;
++  logic [15:0] s1_imm;
++  logic [3:0]  s1_k, s1_k2;
++  logic [4:0]  s1_lo, s1_w, s1_f;
++  logic [14:0] s1_base;
++  always_ff @(posedge clk) begin
++    s1_v <= av && testa_v && (op_t != NOP);
++    s1_op <= op_t;
++    s1_par <= par;
++    s1_rd <= testa[58:48];
++    s1_imm <= testa[47:32];                // SET; XRCV: #posto nei bit 47:37
++    s1_k <= testa[29:26];                  // k di SHL/SHR/SRA (36:26, valore <= 15)
++    s1_k2 <= testa[18:15];                 // k di FSHR (25:15)
++    s1_lo <= testa[30:26];                 // lo (36:26, <= 16)
++    s1_w <= testa[19:15];                  // w (25:15, <= 16)
++    s1_f <= {testa[59], testa[3:0]};
++    s1_base <= testa[14:0];
++    s1_core <= testa[36:26];
++  end
++  wire h_scrive = h_v && h_we && !attivo;  // scritture dell'host, solo a motore fermo
++  logic [15:0] tab_rd;                     // tabella delle funzioni, per l'host
++  logic [16:0] alu;
++  fnx4_alu u_alu (.clk(clk), .tab_we(h_scrive && h_sp == 2'd3 && h_off[17:5] == 0), .tab_a(h_off[4:0]), .tab_wd(h_wd[15:0]), .tab_rd(tab_rd),
++    .s1_op(s1_op), .s1_imm(s1_imm), .s1_k(s1_k), .s1_k2(s1_k2), .s1_lo(s1_lo), .s1_w(s1_w), .s1_f(s1_f),
++    .rd0(rd0), .rd1(rd1), .rd2(rd2), .rd3(rd3), .ris(alu));
++
++  // memoria locale e cassetta: indirizzi allo stadio 1, parola allo stadio 2
++  // local memory: rows of 4 words, the shape of a URAM. Word a is quarter a[1:0] of row a / 4; a write changes one quarter
++  localparam int RIGHE = (W + 3) / 4;
++  localparam int RB = (RIGHE > 1) ? $clog2(RIGHE) : 1;
++  (* ram_style = "ultra" *) logic [63:0] mem [0:RIGHE-1] /*verilator public_flat_rw*/;
++  logic [15:0] cas [0:2*CP-1] /*verilator public_flat_rw*/;
++  wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0];            // base + V[a] (< W in un programma valido)
++  logic [15:0] mem_q, cas_q;
++
++  // ---------------------------------------------------------------- stadi 2 .. L-1
++  // tipo: 0 niente, 1 registro, 2 LLD, 3 LST con predicato 1, 4 SEND, 5 XSEND, 6 XRCV
++  logic [2:0]  st_t   [2:L-1];
++  logic [15:0] st_chi [2:L-1];             // registro, indirizzo o core di arrivo
++  logic [7:0]  st_rd  [2:L-1];             // SEND: registro di arrivo meno 1.792
++  logic [16:0] st_val [2:L-1];
++  logic [2:0]  t1;
++  logic [15:0] chi1;
++  always_comb begin
++    t1 = 3'd0; chi1 = {5'b0, s1_rd};
++    if (s1_v) begin
++      unique case (s1_op)
++        LLD:   t1 = 3'd2;
++        LST:   begin t1 = rd2[0] ? 3'd3 : 3'd0; chi1 = ind; end
++        SEND:  begin t1 = 3'd4; chi1 = {5'b0, s1_core}; end
++        XSEND: t1 = 3'd5;
++        XRCV:  t1 = 3'd6;
++        default: t1 = 3'd1;
++      endcase
++    end
++  end
++  always_ff @(posedge clk) begin
++    st_t[2] <= t1;
++    st_chi[2] <= chi1;
++    st_rd[2] <= s1_rd[7:0];
++    st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : alu;
++  end
++  wire [16:0] val2 = (st_t[2] == 3'd2) ? {1'b0, mem_q} : (st_t[2] == 3'd6) ? {1'b0, cas_q} : st_val[2];
++  wire [2:0]  tip2 = (st_t[2] == 3'd2 || st_t[2] == 3'd6) ? 3'd1 : st_t[2];
++  generate
++    for (genvar i = 3; i <= L - 1; i++) begin : g_st
++      always_ff @(posedge clk) begin
++        st_t[i]   <= (i == 3) ? tip2 : st_t[i-1];
++        st_chi[i] <= st_chi[i-1];
++        st_rd[i]  <= st_rd[i-1];
++        st_val[i] <= (i == 3) ? val2 : st_val[i-1];
++      end
++    end
++  endgenerate
++  localparam int U = L - 1;                // ultimo stadio, ciclo t+L-1
++  wire [2:0]  tu = (U == 2) ? tip2 : st_t[U];
++  wire [16:0] vu = (U == 2) ? val2 : st_val[U];
++
++  // ---------------------------------------------------------------- scritture
++  wire h_reg_w = h_scrive && h_sp == 2'd0;
++  wire h_alta = h_off[10:8] == 3'b111;     // registri 1.792-2.047: parte della rete
++  always_comb begin
++    if (attivo) begin
++      wep = (tu == 3'd1); wap = st_chi[U][10:0]; wdp = vu;
++      wen = arr_v;        wan = arr_rd;          wdn = {1'b0, arr_val};
++    end else begin
++      wep = h_reg_w && !h_alta; wap = h_off[10:0]; wdp = h_wd[16:0];
++      wen = h_reg_w && h_alta;  wan = h_off[7:0];  wdn = h_wd[16:0];
++    end
++  end
++
++  wire        m_we = attivo ? (tu == 3'd3) : (h_scrive && h_sp == 2'd1);
++  wire [15:0] m_wa = attivo ? st_chi[U] : {1'b0, h_off[14:0]};
++  wire [15:0] m_wd = attivo ? vu[15:0] : h_wd[15:0];
++  wire [15:0] m_ra = attivo ? ind : {1'b0, h_off[14:0]};
++  generate
++    if (MEM) begin : g_mem
++      logic [63:0] mem_riga;
++      logic [1:0]  mem_quarto;
++      logic        mem_oltre;
++      always_ff @(posedge clk) begin
++        for (int q = 0; q < 4; q++) if (m_we && m_wa < 16'(W) && m_wa[1:0] == 2'(q)) mem[m_wa[2 +: RB]][16*q +: 16] <= m_wd;
++        mem_riga <= mem[m_ra[2 +: RB]];
++        mem_quarto <= m_ra[1:0];
++        mem_oltre <= m_ra >= 16'(W);
++      end
++      // the word is chosen after the memory. LLD and LST in flight on the same word are forbidden (ISA 2.4), on the same row they are not:
++      // the quarters that are not being written come out right whichever port the URAM serves first
++      assign mem_q = mem_oltre ? 16'd0 : mem_riga[16*mem_quarto +: 16];
++    end else begin : g_senza
++      assign mem_q = 16'd0;
++    end
++  endgenerate
++
++  // cassetta: scrive la consegna (o l'host da fermo), legge XRCV (o l'host da fermo)
++  wire h_cas = h_sp == 2'd3 && h_off[17:12] == 6'd2 && {1'b0, h_off[11:0]} < 13'(2 * CP);   // 8.192 ..
++  wire          k_we = attivo ? cw_v : (h_scrive && h_cas);
++  wire [CB-1:0] k_wa = attivo ? cw_a[CB-1:0] : h_off[CB-1:0];
++  wire [CB-1:0] k_ra = attivo ? {s1_imm[5 +: CB-1], s1_par} : h_off[CB-1:0];
++  always_ff @(posedge clk) begin
++    if (k_we) cas[k_wa] <= attivo ? cw_d : h_wd[15:0];
++    cas_q <= cas[k_ra];
++  end
++
++  // coda degli XSEND: scritta all'ultimo stadio, letta in anticipo (x_testa vale dal secondo ciclo dopo la scrittura)
++  (* ram_style = "distributed" *) logic [15:0] xf [0:XF-1];     // nelle LUT: una Block RAM intera per 512 posti da 16 bit sarebbe quasi vuota
++  logic [XB:0] x_w, x_r;
++  wire         x_we = attivo && tu == 3'd5;
++  wire [XB:0]  x_rn = x_r + {{XB{1'b0}}, x_togli};
++  always_ff @(posedge clk) begin
++    if (x_we) xf[x_w[XB-1:0]] <= vu[15:0];
++    x_testa <= xf[x_rn[XB-1:0]];
++    if (prep_inizio) begin x_w <= '0; x_r <= '0; end
++    else begin
++      x_w <= x_w + {{XB{1'b0}}, x_we};
++      x_r <= x_rn;
++    end
++  end
++  assign e_piena = x_we && (x_w - x_r) == (XB+1)'(XF);
++  assign e_secca = x_togli && x_w == x_r;
++
++  // uscita verso la rete: registrata alla fine di t+L-1, vista dalla rete al ciclo t+L
++  always_ff @(posedge clk) begin
++    inj_v <= attivo && tu == 3'd4;
++    inj_dst <= st_chi[U][10:0];
++    inj_rd <= st_rd[U];
++    inj_val <= vu[15:0];
++  end
++
++  // ---------------------------------------------------------------- controllo: scritto e letto dall'host
++  always_ff @(posedge clk) begin
++    if (h_scrive && h_sp == 2'd3) begin
++      if (h_off == 18'd32) plen <= h_wd[PB:0];
++      else if (h_off == 18'd33) rd_doppi <= h_wd[11:0];
++    end
++  end
++  logic [1:0]  q_sp;
++  logic        q_cas;
++  logic [63:0] q_ctl;
++  always_ff @(posedge clk) begin
++    q_sp <= h_sp;
++    q_cas <= h_cas;
++    if (h_off[17:5] == 0) q_ctl <= {48'b0, tab_rd};
++    else if (h_off == 18'd32) q_ctl <= 64'(plen);
++    else if (h_off == 18'd33) q_ctl <= 64'(rd_doppi);
++    else if (h_off == 18'd34) q_ctl <= MEM ? 64'(W) : '0;
++    else q_ctl <= '0;
++  end
++  always_comb begin
++    unique case (q_sp)
++      2'd0: h_rd = {47'b0, rd0};
++      2'd1: h_rd = {48'b0, mem_q};
++      2'd2: h_rd = im_q;
++      default: h_rd = q_cas ? {48'b0, cas_q} : q_ctl;
++    endcase
++  end
++
++  // traccia: i segnali veri di scrittura
++  assign t_wep = wep && attivo; assign t_wap = wap; assign t_wdp = wdp;
++  assign t_wen = wen && attivo; assign t_wan = wan; assign t_wdn = wdn;
++  assign t_mwe = m_we && attivo; assign t_mwa = m_wa[14:0]; assign t_mwd = m_wd;
++  assign t_xwe = x_we; assign t_xval = vu[15:0];
++
++  initial begin
++    if (L < 3) $fatal(1, "fnx4_core: L = %0d, serve L >= 3", L);
++  end
++endmodule
+diff --git a/lab/rtl-fpga/cl-v4-exchange/run_faults.py b/lab/rtl-fpga/cl-v4-exchange/run_faults.py
+index f09e2fab..240a95ba 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/run_faults.py
++++ b/lab/rtl-fpga/cl-v4-exchange/run_faults.py
+@@ -111,6 +111,21 @@ FAULTS += [('queue', K, 'pair-e2', a, b, c) for a, b, c in (
+     ('x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_r[XB-1:0]]', 'the head of the queue one cycle late'),
+     ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[x_w[XB-1:0]] <= {vu[15:1], vu[16]}', 'one bit of the value wrong in the queue'),
+     ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[{1\'b0, x_w[XB-2:0]}] <= vu[15:0]', 'only half of the queue'))]
++# the same queue with 256 places next to the one of K1 with 512, and a mailbox that is not the one of K1
++FAULTS += [('short queue', K, 'pair-k1-256', a, b, c) for a, b, c in (
++    ('x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_r[XB-1:0]]', 'the head of the queue one cycle late, 256 places'),
++    ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[{1\'b0, x_w[XB-2:0]}] <= vu[15:0]', 'only half of the queue, 256 places'),
++    ("e_piena = x_we && (x_w - x_r) == (XB+1)'(XF)", "e_piena = x_we && (x_w - x_r) >= (XB+1)'(XF / 2)", 'the queue full at half'),
++    ("e_piena = x_we && (x_w - x_r) == (XB+1)'(XF)", "e_piena = x_we && (x_w - x_r) == (XB+1)'(512)", 'full at 512 places whatever they are'))]
++FAULTS += [('mailbox', K, 'pair-k1', a, b, c) for a, b, c in (
++    ('cas_q <= cas[k_ra]', 'cas_q <= k_we && k_wa == k_ra ? (attivo ? cw_d : h_wd[15:0]) : cas[k_ra]', 'the mailbox gives the value written in that cycle'),
++    ('{s1_imm[5 +: CB-1], s1_par}', '{s1_imm[5 +: CB-1], !s1_par}', 'the other copy of the mailbox'),
++    ('cas[k_wa] <= attivo ? cw_d', 'cas[k_wa] <= attivo ? arr_val', 'the mailbox takes the message in place of the lot'))]
++# the form of mailbox and queue, lost at each level: a simulation does the same, only the circuit that the tool reads tells it
++FAULTS += [('form', path, 'form', a, b, c) for path, a, b, c in (
++    (T, 'XF = `FNX4_XF', 'XF = 512', 'the top does not look at the length of the queue'), (T, 'CAS_STYLE = `FNX4_CAS_STYLE', 'CAS_STYLE = "block"', 'the top does not look at the place of the mailbox'),
++    *((p, '.CAS_STYLE(CAS_STYLE)', '.CAS_STYLE()', f'the place of the mailbox stops in {p}') for p in (T, B, M, V)),
++    (K, '(* ram_style = CAS_STYLE *) ', '', 'the mailbox goes where the tool wants'), (K, '(* ram_style = CAS_STYLE *)', '(* ram_style = "distributed" *)', 'the mailbox always in LUTs'))]
+ # the memories that a synthesis will ask for: 32,768 words, in some cores only
+ FAULTS += [('wide', K, 'wide-memory:0', 'RIGHE = (W + 3) / 4', 'RIGHE = W > 16384 ? 4096 : (W + 3) / 4', 'only 16,384 words, one URAM'),
+            ('wide', M, 'wide-memory:0', '.SENZA_MEM(~MEM_MASK)', '.SENZA_MEM(~(MEM_MASK >> 1))', 'the memories one core away')]
+@@ -119,8 +134,8 @@ SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it
+         'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
+         'the request of the same cycle not counted': 'a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts'}
+ # what a test says when the circuit ran and did something wrong; for the tests not listed, those of bench/cl_cores.py, the last one
+-PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
+-         **dict.fromkeys(('model', 'pair', 'pair-e2', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
++PROOF = {'form': r'WRONG form: asked', 'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
++         **dict.fromkeys(('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
+ 
+ 
+ def one(n, build, fault=None):
+diff --git a/lab/rtl-fpga/cl-v4-exchange/run_tests.py b/lab/rtl-fpga/cl-v4-exchange/run_tests.py
+index 964325c3..2761cf4b 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/run_tests.py
++++ b/lab/rtl-fpga/cl-v4-exchange/run_tests.py
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env python3
+ """The tests of the CL with the v4 core and the exchange (docs/rtl-fpga/cl-v4-exchange/PIANO.md §4).
+    run_tests.py [--part K/N] [--processes 4] [--save] [--quick] [group | group:seed ...]
+-Groups: lint bridge reset port, the core with the URAMs alone (model pair pair-e2 random whole: bench/core_alone.py), and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
++Groups: lint bridge reset port, the form of mailbox and queue in the circuit (form: form.py), the core alone (model pair pair-e2 pair-k1 pair-k1-256 random
++whole: bench/core_alone.py; places: bench/places.py; mailbox: bench/mailbox_net.py), and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
+ --part: only a share of the programs, for machines that work together (.github/workflows/cl-v4-exchange.yml). --save: writes results/tests.txt.
+ --quick, for the faults: shorter benches, and it stops at the first thing that is wrong.
+ Before: `bash lab/rtl-fpga/installa.sh`, `source` its ambiente.sh, `bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh`, and sdk/userspace of aws-fpga
+@@ -20,7 +21,9 @@ import bridge  # noqa: E402
+ import cl_cores  # noqa: E402
+ import make_rtl  # noqa: E402
+ 
+-ALONE = ('lint', 'bridge', 'reset', 'port', 'model', 'pair', 'pair-e2', 'random', 'whole')
++ALONE = ('lint', 'bridge', 'reset', 'port', 'form', 'places', 'mailbox', 'model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random', 'whole')
++# tests that are a program of their own: (file, a run with a fault inside, which must fail, and what it must say)
++PROGRAMS = {'form': ('form.py', None, ''), 'places': ('bench/places.py', ['--loader-limit', '512'], '257 places needed, a loader with 256: not refused'), 'mailbox': ('bench/mailbox_net.py', ['--fault'], 'WRONG at cycle')}
+ FEW = ('quarters', 'limiti', 'periodi corti', 'errori', 'rifiuti')      # groups of prove4.py for the faults, before the long ones
+ CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
+ MUST_FAIL = ('no rst', 'full no rst')
+@@ -42,6 +45,11 @@ def core_alone(circuit, args):
+     return r.returncode == 0, (r.stdout + (r.stderr[-900:] if r.returncode else '')).strip().replace('\n', '; ')
+ 
+ 
++def program(file, args=()):
++    r = subprocess.run([sys.executable, os.path.join(HERE, file), *args], capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
++    return r.returncode == 0, (r.stdout + r.stderr[-900:]).strip().replace('\n', '; ')
++
++
+ def alone(group, pool, shares, quick, processes):
+     k, n = shares
+     if group == 'lint':
+@@ -53,12 +61,22 @@ def alone(group, pool, shares, quick, processes):
+     elif group == 'whole' and k == 0:
+         good, text = core_alone('random whole', ['--only', 'quarters'])
+         say(not good and '20 programs, 20 wrong (20 because the circuit differs)' in text and 'does not build' not in text, 'fault, a row at random when LLD and LST meet on it', text[:300])
+-    elif group in ('model', 'pair', 'pair-e2', 'random'):
++    elif group in PROGRAMS and k == 0:
++        file, fault, says = PROGRAMS[group]
++        good, text = program(file)
++        say(good, group, text[:900])
++        if fault and good and not quick:
++            good, text = program(file, fault)
++            say(not good and says in text, f'fault, {group} {" ".join(fault)}', text[-300:])
++    elif group in ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random'):
+         for only in (FEW, ('densi', 'senza memoria')) if quick else ((),):
+             good, text = core_alone(group, ['--part', f'{k}/{n}', '--processes', str(processes), *(['--first'] if quick else []), *(['--only', *only] if only else [])])
+-            say(good, f'the core alone, {group}', text[:900])
++            say(good, f'the core alone, {group}', text[:900] if not good else text[-900:])
+             if not good:
+                 break
++        if group == 'pair-k1-256' and k == 0 and not quick:
++            good, text = core_alone(group, ['--only', 'limiti', '--processes', str(processes), '--loader-limit', '64'])
++            say(not good and 'the loader refuses a program that has at most' in text, 'fault, a loader that believes in 64 places', text[:500])
+     elif group in ('reset', 'port'):
+         exe, seeds, cycles = (bridge.reset_exe(), 2 if quick else 24, 4000000 if quick else 10000000) if group == 'reset' else (bridge.port_exe(), 1 if quick else 4, 1000000 if quick else 5000000)
+         res = list(pool.map(bridge.bench, *zip(*[(exe, s, cycles) for s in range(seeds)][k::n]))) if range(seeds)[k::n] else []
+diff --git a/lab/rtl-fpga/cl-v4-exchange/sources.txt b/lab/rtl-fpga/cl-v4-exchange/sources.txt
+index d14587a4..fd28b3ee 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/sources.txt
++++ b/lab/rtl-fpga/cl-v4-exchange/sources.txt
+@@ -5,11 +5,11 @@ cl core-v4/rtl/fnx4.vlt 5076fab51bebaa27b401684615c56504cbd7cd498c62511b63815b0e
+ cl n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v 08b8d00d2060d61a3e55a410c9fe447044de582b7645860a73084003644a44d0
+ cl fase3/rtl/fnx_nodo.sv 857ef1a181f2b18aeed1d37c4b2c3d4bace991e43d3556befd314f734e2910b3
+ cl core-v4/rtl/fnx4_alu.sv 75ed51ff90b6f1282ca40f711cd05a75104fd610c68e27051506fcbffbd5b45f
+-cl core-v4/rtl/fnx4_core.sv a75171b69e0539a1cd263e01fd8b356c08c5e5ffdb23d8c77efd57db2b21a6db
++cl core-v4/rtl/fnx4_core.sv c76b5816e4d729b07bb967a637f15b42a3bccb77f1293d10fe0e886a859c0f29
+ cl core-v4/rtl/fnx4_passo.sv f65d8ac1afc1a9a9f6ba7ad09cce9df91a4bad881d2dfbdcb451c8cea1d0240a
+ cl core-v4/rtl/fnx4_raccolta.sv 76efa0993e98feb3c8c67372c80e102193d8be48c265680bff1e13526010ff43
+ cl core-v4/rtl/fnx4_consegna.sv fc65d57ff551c4f77acd6d5f82c67e5309341844702ac2feb065a1285c01b45b
+-cl core-v4/rtl/fnx4_macchina.sv 6f67a36ab3887567e2dc88fbe70af7616a3cfde7cf80926efbba4b0704d7a7f8
++cl core-v4/rtl/fnx4_macchina.sv dc01ba56018599fd7aa640f4a1154cfbfdcf28f77641e33196c6f52728e00849
+ inc scambio-pcim/rtl/fnxs_crc.svh b60ddef49fa4a493f8c7f9746da208fbc6ba5681539b46ce78bbc23584a52bf0
+ cl scambio-pcim/rtl/fnxs_send.sv 0232301c62d81200f842dd93a667c7b1353707ec713abec2b69cab43cdbb7f22
+ cl scambio-pcim/rtl/fnxs_receive.sv 55467546715fd7918c170a84fae11979d6a1006b6baaecd163e98a6aa45f7ddd
+@@ -22,14 +22,15 @@ cl core-v4-shell/rtl/fnxk_control.sv ff0044530f775913b6d6b474521e0cc3b80cfb88ecc
+ cl core-v4-shell/rtl/fnxk_flush.sv 74c24136f0562621a5345c57435e7e17e595ec98c18476623d21c960838db055
+ cl core-v4-shell/rtl/fnxk_crossing.sv d4a0573cccc29d624318ccf5734d69001bab9ffebbe305e5c914e1695afa0dcc
+ cl core-v4-shell/rtl/fnxk_clock.sv 4ee808c0449437393de94653da485c394970bbc0fded23c8aeb814ce09a5b412
+-cl core-v4-shell/rtl/fnx4_per_cl.sv 4d9b21bde954aa9b276e5f6a714685c1bd6d75c57c0746d2c7cd5df3051d7f9c
+-cl core-v4-shell/rtl/fnx4_cl.sv b1aabd59da1980889c7edc52e07b768b13ba7df5a6d506d00b81f7d0f09bec68
++cl core-v4-shell/rtl/fnx4_per_cl.sv b1e9e82ef9a307246a55b254c2bc85be3bee0ff45d4a43d09e28cc3b3e0b373b
++cl core-v4-shell/rtl/fnx4_cl.sv 694940109c04326b656977166c831eb61d2e1fcc01d2613d1cda1cb06c80604a
+ inc fase3/f2/fnx_cl_f2_defines.vh 3eb0d79acb4c83baf7eef94d3bd49ecb1b2f4dfa00eee85b901cf587e646a39e
+-inc core-v4-shell/rtl/fnx4_sizes.vh 5f38368d13529b81b57512cd94d7e8b3dee52d81ad6b53cde9a464e61ce4d31e
++inc core-v4-shell/rtl/fnx4_sizes.vh a26094e1fa0c31b674e6ad3da185236eb257e4d8b1e75eb611e56b3525c4d77b
+ inc core-v4-shell/rtl/fnxk_clock_cfg.vh 57fdd23de85a3f48e73d9b0da507db5202c1efbeabaf7fd76ec6e96c300b501f
+-cl core-v4-shell/rtl/fnx_cl_f2.sv e2342a126ab207abbdeb6a5f0e1a867e1522efbf7af92185b27da850822d4c3d
++cl core-v4-shell/rtl/fnx_cl_f2.sv f4585f7e65b0ac51d60028c9bf96bebd54b70977634eb1016d9c518256cd66c1
+ bench cl-v4-exchange/frozen/before/fnx4_core.sv c42df7a71554c3cc812a84522916f6aaa5ff8d79eec8b93e8a807e5e3914ebf1
+ bench cl-v4-exchange/frozen/e2/fnx4_core.sv 2560866ec294e3ceaded31d18806e1696be5cb0d736a6c438248bf34f64d9b27
++bench cl-v4-exchange/frozen/k1/fnx4_core.sv a75171b69e0539a1cd263e01fd8b356c08c5e5ffdb23d8c77efd57db2b21a6db
+ bench cl-v4-exchange/frozen/before/fnx4_cl.sv 51fdc433c81ab21a1d96f2cd527b212193d7bc70c6fb4e1e199d9a5b5242ac38
+ bench cl-v4-exchange/frozen/before/fnx4_per_cl.sv 27ae2d2cfcf684e7e412cd13213cd55c64fe6d5cf32710611fee728c708d480e
+ bench cl-v4-clock/bench/netlist_stubs.sv 04337fa66301c3ebaf5a7852fa5079bd9bf93788b97a31b4189f9a9cbfa22813
+@@ -37,14 +38,14 @@ bench cl-v4-clock/bench/xilinx_models.sv 98ef5e3a3e5e00574f90b92f9c69072294539a6
+ bench core-v4-shell/banco/specchio.py f5d6c4b5409627eb3bb9c8060f57c0aff3bb32acb1ce0c925412ceb2160ca6dd
+ bench core-v4-shell/banco/banco_porta.cpp 96096d49669d4e6f10716aa4ba6acf2f24150e907b441ee080078afa7b369847
+ bench core-v4-shell/banco/banco_ponte.cpp 9a6244e29209800f206463666fc8403d63b120a1ea68a72e47763d37a2d749fd
+-bench core-v4-shell/banco/macchina_finta.sv 28cab90ae945a78dc0b58e9198181ecd6b4596c9d0453f7921faa6032d807196
+-bench core-v4-shell/prove_ponte.py e1a0d134b4547a4fd847a0c7da28a97eb1fd339af44f1e8343738dc3f403711b
++bench core-v4-shell/banco/macchina_finta.sv 08cf59b7b0e0a44bb5fde9d46e1467e3256a55a579de1bf73db1e0101eb0f7a8
++bench core-v4-shell/prove_ponte.py e56c9abd86d83d1fd5cb71de51b9de531ca20ab1a5cc20584a00d39a99829f61
+ bench core-v4/banco/denso4.py 835d6a222d954b03e869f81cf2c270c1f8538da04794e5dcb9b7596d80b44af4
+ bench core-v4/banco/rtl4.py 7e3fee4f56c40d3cc94461b6355d57f11228046c6d52060455a76636b7f169ae
+-bench core-v4/modello/carica4.py f396fe9c4704de45f90fc1a005942969c7e5c419f7ebc67024a50e6d8f3ce7bd
++bench core-v4/modello/carica4.py 0112af72f724e5c8527a883ecdea500bd74a541a77711180619f029f5df3326d
+ bench core-v4/modello/motore4.py 153dec1d6e4ec974d94609cfb45f9aaf601d582142c1f1a8529652eb93d40a65
+ bench core-v4/modello/motore4.cpp 90389ac3db24ce4af6420da285752f2af6f0e15908e3d88750d390dfe07355f8
+-bench core-v4/prove4.py 1fd698aa72a86e36b3e73a89cf018d08383712dba7a9ef43559159ae66cab654
++bench core-v4/prove4.py 24a62536741a2b245f3f540328514decd378875058b8ba16d3beb65fa0a7815a
+ bench core-v4/prove_modello.py 91d0bd7029b49acbb37250f5e4bbda0269aba103a25c9519e36340ecb8a99486
+ bench exchange-shell/tests/cores.py 76df31581a36219261c19cf72dcdc89bfa66bb293854f9da22861cc63f3721c0
+ bench exchange-shell/tests/patches.py e266fa662a6daa92662aba7eb1b55435053d39f13dd24ecac0027a3a39e462fd
+diff --git a/lab/rtl-fpga/cl-v4-exchange/space.py b/lab/rtl-fpga/cl-v4-exchange/space.py
+index 382408b2..b77d8774 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/space.py
++++ b/lab/rtl-fpga/cl-v4-exchange/space.py
+@@ -4,7 +4,8 @@
+ First the top, on the ports of AWS: Yosys must read it and find no signal driven twice or by nobody, which Verilator lets through.
+ Yosys chooses the memory by itself (no -uram): so `ram_style` decides, as in Vivado, and the core of today has none. The circuits come
+ from `core-v4-shell/stima_yosys.py`, the times from `tempi_yosys.py`: a URAM starts and ends paths like a register.
+-Yosys maps the whole CL at once, so a change anywhere moves paths that have nothing to do with it. For this every CL is made four times, with other
++The core comes in two forms: the one of the tests, mailbox in half a block RAM and queue of 512, and the one with fewer block RAMs, mailbox in LUTs and queue of 256
++(fnx4_sizes.vh chooses). Yosys maps the whole CL at once, so a change anywhere moves paths that have nothing to do with it. For this every CL is made four times, with other
+ numbers in the version register (`stima.NEUTRO`): a path that the code makes long is long in all of them."""
+ import argparse
+ import glob
+@@ -33,6 +34,7 @@ OLD = [BEFORE.get(os.path.basename(f), f) for f in NEW] + [REPO(os.path.join(LAB
+ assert len(BEFORE) == 3 and set(BEFORE.values()) < set(OLD)
+ E2 = [REPO(os.path.join(HERE, 'frozen', 'e2', 'fnx4_core.sv')) if os.path.basename(f) == 'fnx4_core.sv' else f for f in NEW]      # the core with the queue in a block RAM
+ CORE = lambda old, new: ('fnx4_core.sv', old, new)
++FEWER = '-GXF=256 -GCAS_STYLE="distributed"'                        # the form with fewer block RAMs
+ PLAIN = lambda name, style='ultra', bits='[63:0]': CORE(f'(* ram_style = "{style}" *) logic {bits} {name} [', f'logic {bits} {name} [')
+ # name: (files, module, parameters, change, is it within the limits?)
+ CORES = {
+@@ -42,18 +44,26 @@ CORES = {
+     'no ram_style on the program': (NEW, 'fnx4_core', '', PLAIN('im'), False),
+     'no ram_style on the data': (NEW, 'fnx4_core', '', PLAIN('mem'), False),
+     'no ram_style on the queue': (NEW, 'fnx4_core', '', PLAIN('xf', 'distributed', '[15:0]'), False),
++    'core, fewer BRAMs': (NEW, 'fnx4_core', FEWER, None, True),
++    'core, fewer BRAMs, queue of 512': (NEW, 'fnx4_core', FEWER.replace('256', '512'), None, True),
++    'fewer, no ram_style on the queue': (NEW, 'fnx4_core', FEWER, PLAIN('xf', 'distributed', '[15:0]'), False),
++    'fewer, no ram_style on the mailbox': (NEW, 'fnx4_core', FEWER, CORE('(* ram_style = CAS_STYLE *) ', ''), False),
+ }
+ TWINS = {'': None, **{f', twin {n}': stima.NEUTRO(n) for n in stima.NUMERI}}
+-WHOLE = {n + t: (files, 'fnx_cl', '-GNX=2 -GNY=2', change, True) for n, files in (('CL 2 x 2', NEW), ('CL of E2', E2), ('CL before', OLD)) for t, change in TWINS.items()}
+-# paths made long on purpose: the first anywhere in the core, the second only at the queue
++WHOLE = {n + t: (files, 'fnx_cl', '-GNX=2 -GNY=2 ' + par, change, True) for n, files, par in (('CL 2 x 2', NEW, ''), ('CL of E2', E2, ''), ('CL before', OLD, ''), ('CL fewer BRAMs', NEW, FEWER))
++         for t, change in TWINS.items()}
++# paths made long on purpose: the first anywhere in the core, the others only at the queue and only at the mailbox
+ SLOW = {
+     'a multiplication after the ALU': (NEW, 'fnx4_core', '', CORE("st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : alu;", "st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : 17'((32'(alu) * 32'(rd1[15:0])) >> 7);"), True),
+     'a multiplication after the queue': (NEW, 'fnx4_core', '', CORE('x_testa <= xf[x_rn[XB-1:0]];', "x_testa <= 16'((32'(xf[x_rn[XB-1:0]]) * 32'(vu)) >> 7);"), True),
++    'a multiplication after the mailbox': (NEW, 'fnx4_core', FEWER, CORE('cas_q <= cas[k_ra];', "cas_q <= 16'((32'(cas[k_ra]) * 32'(vu)) >> 7);"), True),
+ }
+ ALL = {**WHOLE, **CORES, **SLOW}
+ MOST = dict(BRAM36=4.5, URAM=2)                                     # for each core
++MOST_FEWER = dict(BRAM36=4, URAM=2)                                 # with the mailbox in LUTs: what is left is the registers
+ SLOWER = 1.02                                                       # how much longer than before the worst path may be
+ QUEUE = (1.81, 2.41, 3.01)                                          # ns, the paths of the queue measured when it went into LUTs. They may grow as much as the worst path
++MAILBOX = (1.53, 2.03, 2.53)                                        # the same for the mailbox: far from the worst path of the core, which would hide a longer one
+ 
+ 
+ def one_or_why(name):
+@@ -66,16 +76,20 @@ def one_or_why(name):
+         return name, f'{name}: it cannot be made from the real file: {e}'
+ 
+ 
+-def queue(js, module, r):
+-    """the worst path that starts or ends at the queue: its cells and its two counters, the word read and the word at its head"""
++PLACES = {'queue': ('x_testa|x_r|x_w|xf', 'xf'), 'mailbox': ('cas_q|cas', 'cas')}      # signals, memory
++
++
++def at_memory(js, module, r, which):
++    """the worst path that starts or ends at the queue (its cells and its two counters, the word read and the word at its head) or at the mailbox (its cells, the word read)"""
++    signals, memory = PLACES[which]
+     parte, viene, arrivi = r
+     with open(js, encoding='utf-8') as f:
+         nets = json.load(f)['modules'][module]['netnames']
+-    mine = {b for n, x in nets.items() if re.search(r'(^|\.)(x_testa|x_r|x_w|xf)\b', n) and (module == 'fnx4_core' or '.u_core.' in n) for b in x['bits'] if isinstance(b, int)}
++    mine = {b for n, x in nets.items() if re.search(rf'(^|\.)({signals})\b', n) and (module == 'fnx4_core' or '.u_core.' in n) for b in x['bits'] if isinstance(b, int)}
+     regs = {chi[0] for b, (_ns, chi) in parte.items() if b in mine}      # by cell: Yosys takes the name away from most of these registers
+-    ends = [(b, a) for b, a in arrivi if a[0] in regs or re.search(r'(^|\.)xf\.\d', a[0])]
++    ends = [(b, a) for b, a in arrivi if a[0] in regs or re.search(rf'(^|\.){memory}\.\d', a[0])]
+     starts = {b: (ns if chi[0] in regs else -99, chi) for b, (ns, chi) in parte.items()}
+-    assert regs and any(re.search(r'(^|\.)xf\.\d', a[0]) for _b, a in ends), f'{module}: the queue is not in the netlist, or it is not in LUTs'
++    assert regs and any(re.search(rf'(^|\.){memory}\.\d', a[0]) for _b, a in ends), f'{module}: the {which} is not in the netlist, or it is not in LUTs'
+     out = []
+     for wire in tempi.FILI:
+         both = [tempi.peggiori(x, wire).get('', (-99,)) for x in ((starts, viene, arrivi), (parte, viene, ends))]
+@@ -91,7 +105,9 @@ def one(name):
+         r = tempi.rete(os.path.join(d, 'b.json'), module)
+         text = open(os.path.join(d, 'b.stat')).read()
+         wide = stima.larghi(d, r) if module == 'fnx_cl' else None
+-        at_queue = queue(os.path.join(d, 'b.json'), module, r) if name.startswith('CL 2 x 2') or name in ('core', *SLOW) else None
++        of = lambda which: at_memory(os.path.join(d, 'b.json'), module, r, which)
++        at_queue = of('queue') if name.startswith(('CL 2 x 2', 'CL fewer')) or name in ('core', 'core, fewer BRAMs', *SLOW) else None
++        at_mailbox = of('mailbox') if FEWER in par and change is None or name.startswith('CL fewer') or name == [*SLOW][2] else None
+     finally:
+         shutil.rmtree(d, ignore_errors=True)
+     parte, _viene, arrivi = r
+@@ -103,7 +119,7 @@ def one(name):
+         only = {b: x for b, x in parte.items() if x[0] == URAM_NS}
+         w = tempi.peggiori(({**{b: (-99, chi) for b, (_ns, chi) in parte.items()}, **only}, _viene, arrivi), wire).get('')
+         from_uram[wire] = w if w and w[0] > 0 else None
+-    return name, v, [tempi.peggiori(r, wire)[''] for wire in tempi.FILI], ends, from_uram, wide, at_queue
++    return name, v, [tempi.peggiori(r, wire)[''] for wire in tempi.FILI], ends, from_uram, wide, at_queue, at_mailbox
+ 
+ 
+ def ratios(res, name, against):
+@@ -155,9 +171,9 @@ def main():
+     lines.append(f'the top on the ports of AWS: {len(clean)} problems; with a zero of the old PCIM section left there: {"; ".join(broken) or "none"}')
+     if clean or not any('cl_sh_pcim_awvalid' in x for x in broken):
+         bad.append(f'the top: {clean[:3]}, and with the fault {broken[:3]}')
+-    within = lambda v, cores=1: all(v[k] <= m * cores for k, m in MOST.items())
++    within = lambda n: all(res[n][0][k] <= m for k, m in (MOST_FEWER if 'distributed' in ALL[n][2] else MOST).items())
+     for n, (*_x, good) in CORES.items():                            # the real core comes first
+-        if n in res and within(res[n][0]) != good:
++        if n in res and within(n) != good:
+             bad.append(f'{n}: {"over" if good else "within"} the limits')
+     bad += failed
+     new = res['CL 2 x 2']
+@@ -166,10 +182,14 @@ def main():
+         lines.append(f'the 4 cores of the CL 2 x 2 against those of the {o}: {new[0]["BRAM36"] - old[0]["BRAM36"]:+g} BRAM36, {new[0]["URAM"] - old[0]["URAM"]:+d} URAM')
+         if any(new[0][k] - old[0][k] != 4 * (res['core'][0][k] - res[core][0][k]) for k in MOST) or new[0]['URAM'] != 8:
+             bad.append(f'the CL does not agree with its cores: {o}')
++    few, cores = res['CL fewer BRAMs'], res['core, fewer BRAMs']
++    lines.append(f'the CL 2 x 2 with fewer block RAMs against the CL 2 x 2: {few[0]["BRAM36"] - new[0]["BRAM36"]:+g} BRAM36, {few[0]["LUT"] + few[0]["LUTRAM"] - new[0]["LUT"] - new[0]["LUTRAM"]:+d} LUT')
++    if any(few[0][k] - new[0][k] != 4 * (cores[0][k] - res['core'][0][k]) for k in MOST) or few[0]['BRAM36'] - new[0]['BRAM36'] != -2:
++        bad.append('the CL with fewer block RAMs does not agree with its cores')
+     say = lambda x: ' '.join(f'{a:.2f}' for a in x)
+-    for n, before, e2 in (('core', 'core before', 'core of E2'), ('CL 2 x 2', 'CL before', 'CL of E2')):
++    for n, before, e2 in (('core', 'core before', 'core of E2'), ('CL 2 x 2', 'CL before', 'CL of E2'), ('core, fewer BRAMs', 'core before', 'core'), ('CL fewer BRAMs', 'CL before', 'CL 2 x 2')):
+         times, real = ratios(res, n, before)
+-        lines.append(f'{n}: worst path {say(times[0])} times the one before, {say(ratios(res, n, e2)[0][0])} times that of E2' +
++        lines.append(f'{n}: worst path {say(times[0])} times the one before, {say(ratios(res, n, e2)[0][0])} times that of the {e2}' +
+                      (f' (the best of {len(times)} twins, {sum(max(t) <= SLOWER for t in times)} of them within the limit; the one with the real version number {say(real)} times the one before)' if len(times) > 1 else '') + '; from a URAM ' +
+                      ', '.join(f'{x[0]:.2f} ns' for x in res[n][3].values() if x) + f' ({res[n][3][.2][2]} -> {res[n][3][.2][3]}); {res[n][2][0]} wires start at a URAM, {res[n][2][1]} end there')
+         if max(times[0]) > SLOWER:
+@@ -177,11 +197,20 @@ def main():
+         if not all(res[n][2]):
+             bad.append(f'{n}: no path starts or ends at a URAM, so the times mean nothing')
+     at_queue = lambda n: [q[0] / most for q, most in zip(res[n][5], QUEUE)]
+-    for n in ('core', *('CL 2 x 2' + t for t in TWINS)):
++    for n in ('core', 'core, fewer BRAMs', *(cl + t for cl in ('CL 2 x 2', 'CL fewer BRAMs') for t in TWINS)):
+         lines.append(f'{n}: paths of the queue {say(x[0] for x in res[n][5])} ns, {say(at_queue(n))} times those of K1 ({res[n][5][0][2]} -> {res[n][5][0][3]})')
+         if max(at_queue(n)) > SLOWER:
+             bad.append(f'{n}: a path of the queue is {max(at_queue(n)):.2f} times that of K1')
+-    slow, slow_queue = SLOW
++    at_mailbox = lambda n: [q[0] / most for q, most in zip(res[n][6], MAILBOX)]
++    for n in ('core, fewer BRAMs', *('CL fewer BRAMs' + t for t in TWINS)):
++        lines.append(f'{n}: paths of the mailbox {say(x[0] for x in res[n][6])} ns, {say(at_mailbox(n))} times those measured when it went into LUTs ({res[n][6][0][2]} -> {res[n][6][0][3]})')
++        if max(at_mailbox(n)) > SLOWER:
++            bad.append(f'{n}: a path of the mailbox is {max(at_mailbox(n)):.2f} times that measured when it went into LUTs')
++    slow, slow_queue, slow_mailbox = SLOW
++    if slow_mailbox in res:
++        lines.append(f'{slow_mailbox}: paths of the mailbox {say(at_mailbox(slow_mailbox))} times; worst path of the core {say(ratios(res, slow_mailbox, "core")[1])} times')
++        if min(at_mailbox(slow_mailbox)) <= SLOWER:
++            bad.append(f'{slow_mailbox}: not seen')
+     if slow in res:
+         lines.append(f'{slow}: worst path {say(ratios(res, slow, "core before")[1])} times the one before')
+         if min(ratios(res, slow, 'core before')[1]) <= SLOWER:
+@@ -190,11 +219,11 @@ def main():
+         lines.append(f'{slow_queue}: paths of the queue {say(at_queue(slow_queue))} times those of K1')
+         if min(at_queue(slow_queue)) <= SLOWER:
+             bad.append(f'{slow_queue}: not seen')
+-    for o in ('CL before', 'CL of E2'):
+-        if [new[4][i] for i in (0, 1, 2, 4)] != [res[o][4][i] for i in (0, 1, 2, 4)]:            # 3: registers without a name, only counted
+-            bad.append(f'wires to all the cores: {new[4]}, {o} {res[o][4]}')
++    for o, mine in (('CL before', new), ('CL of E2', new), ('CL before', few)):
++        if [mine[4][i] for i in (0, 1, 2, 4)] != [res[o][4][i] for i in (0, 1, 2, 4)]:            # 3: registers without a name, only counted
++            bad.append(f'wires to all the cores: {mine[4]}, {o} {res[o][4]}')
+     lines.append(f'registers that reach all the cores, and paths to the copies of their signals: {"NOT " if any("wires to all" in x for x in bad) else ""}as before and as in E2')
+-    lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'within the limits: at most {MOST["BRAM36"]} BRAM36 and {MOST["URAM"]} URAM for each core, worst path at most {SLOWER} times the one before; '
++    lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'within the limits: at most {MOST["BRAM36"]} BRAM36 ({MOST_FEWER["BRAM36"]} with the mailbox in LUTs) and {MOST["URAM"]} URAM for each core, worst path at most {SLOWER} times the one before; '
+                  f'the {sum(not c[4] for c in CORES.values())} cores that must be over them are, and the {len(SLOW)} slow paths made on purpose are seen')
+     print('\n'.join(lines))
+     if a.save:
+diff --git a/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py b/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
+index 5ecab988..e5601ebd 100644
+--- a/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
++++ b/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
+@@ -25,11 +25,14 @@ QUICK = ['run_tests.py', '--quick', '--processes', '2']
+ # case: (real file, text, faulty text, what it is, tests). A test is a group of run_tests.py, or `space`, or `faults`: run_faults.py, whose copy with
+ # nothing changed must fail too, because it is made from the real files
+ CASES = {
+-    'core': (CORE, '[16*q +: 16] <= m_wd', '[16*(3-q) +: 16] <= m_wd', 'the quarters of a row upside down in the writes', ('model', 'pair', 'pair-e2', 'sizes:0', 'faults')),
+-    'core, queue': (CORE, 'x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_rn[XB-1:0]] ^ 16\'d1', 'a bit of the queue of the XSENDs wrong', ('model', 'pair-e2')),
++    'core': (CORE, '[16*q +: 16] <= m_wd', '[16*(3-q) +: 16] <= m_wd', 'the quarters of a row upside down in the writes', ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'sizes:0', 'faults')),
++    'core, queue': (CORE, 'x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_rn[XB-1:0]] ^ 16\'d1', 'a bit of the queue of the XSENDs wrong', ('model', 'pair-e2', 'pair-k1', 'pair-k1-256')),
++    'core, mailbox': (CORE, '(* ram_style = CAS_STYLE *) ', '', 'the mailbox goes where the tool wants', ('form', 'space')),
++    'core, mailbox value': (CORE, 'cas_q <= cas[k_ra]', 'cas_q <= k_we && k_wa == k_ra ? (attivo ? cw_d : h_wd[15:0]) : cas[k_ra]', 'the mailbox gives the value written in that cycle', ('mailbox', 'pair-k1')),
+     'core, 32,768 words': (CORE, 'RIGHE = (W + 3) / 4', 'RIGHE = W > 16384 ? 4096 : (W + 3) / 4', 'only 16,384 words, one URAM', ('wide-memory:0',)),
+     'sizes': (SHELL + 'fnx4_sizes.vh', '`define FNX4_NX 8', '`define FNX4_NX 7', 'another number of cores', ('large:0',)),
+     'core, memory': (CORE, '(* ram_style = "ultra" *) logic [63:0] mem [', 'logic [63:0] mem [', 'the data are not sent to the URAMs', ('space',)),
++    'top, queue': (SHELL + 'fnx_cl_f2.sv', 'XF = `FNX4_XF', 'XF = 512', 'the top does not look at the length of the queue', ('form',)),
+     'bridge': (SHELL + 'fnx4_cl.sv', "OCL_RST_CORE = 32'h30", "OCL_RST_CORE = 32'h2C", 'the reset of the cores at another address', ('bridge', 'reset', 'full:8')),
+     'machine': (SHELL + 'fnx4_per_cl.sv', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'the halves of a word exchanged', ('port', 'mirror:0')),
+     'top': (SHELL + 'fnx_cl_f2.sv', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire of the exchange too narrow', ('lint', 'mirror:0')),
+diff --git a/lab/rtl-fpga/cl-v4-merge/space_large.py b/lab/rtl-fpga/cl-v4-merge/space_large.py
+index b0300e3d..f868ac11 100644
+--- a/lab/rtl-fpga/cl-v4-merge/space_large.py
++++ b/lab/rtl-fpga/cl-v4-merge/space_large.py
+@@ -1,12 +1,14 @@
+ #!/usr/bin/env python3
+ """K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
+-   space_large.py [--save] [--processes 3]        about 20 minutes; rc 1 if the two ways do not agree
++   space_large.py [--save] [--processes 3] [--fewer 256]        about 20 minutes; rc 1 if the two ways do not agree
++--fewer: the form with the mailbox in LUTs and a queue of 256 or 512 places (fnx4_sizes.vh). With 324 cores it must stay below 90 % of LUTs and block RAMs, both ways.
+ First way: every piece synthesized alone, times how many there are, plus what is left of the whole CL 2 x 2 when its pieces are taken away. The collection
+ and the delivery grow with the cores: they are measured with 64 and 128, and the straight line goes on (it must give back the delivery with 32 and the
+ collection with 256; Yosys has no memory left for the delivery with 256). Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
+ must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange is outside the CL: it is added to both.
+ The memories do not depend on the way Yosys chooses the LUTs, so there the two ways must be equal."""
+ import argparse
++import functools
+ import multiprocessing
+ import os
+ import sys
+@@ -19,7 +21,9 @@ import stima_yosys as stima  # noqa: E402
+ SIZES = ((16, 16), (19, 14), (18, 18))                              # 256, 266, 324 cores
+ # name: (words for each core, one core out of ... has its memory)
+ MEMORY = {'16,384 words in every core': (16384, 1), '16,384 words in 1 core of 4': (16384, 4), '32,768 words in 1 core of 4': (32768, 4)}
+-CHIP = dict(LUT=stima.LUT_LIBERE, BRAM36=stima.BRAM_LIBERE, URAM=stima.URAM_LIBERE)      # those that the shell of AWS leaves free
++CHIP = dict(LUT=stima.LUT_LIBERE, BRAM36=stima.BRAM_LIBERE, URAM=stima.URAM_LIBERE, LUTMEM=474024)      # those that the shell of AWS leaves free; LUTMEM: the LUTs that can
++# be a memory or a shift register, counted by Vivado on 24/12 (lavori-lanciabili/synthesis_numbers.csv). They are in LUT too
++ROOM = 0.90                                                         # of LUTs and block RAMs, with 324 cores and --fewer
+ ASKED = 0.92                                                        # block RAMs with 324 cores: the estimate that the assignment asks to redo
+ VIVADO = 32                                                         # block RAMs of collection and delivery together, counted by Vivado on 24/12 (32 + 32 halves)
+ AGREE = 0.05                                                        # how far the two ways may be on the LUTs
+@@ -43,16 +47,17 @@ for piece, module in CENTRAL.items():
+         P[f'{piece} {n}'] = (V4, module, f'-GN={n} -GDT=2')
+ 
+ 
+-def one(name):
++def one(name, form=''):
+     import shutil
+     import tempfile
+     d = tempfile.mkdtemp(prefix='space-large-')
+     try:
+-        stima.sintetizza(d, *P[name])
++        files, module, par = P[name]
++        stima.sintetizza(d, files, module, f'{par} {form}' if module in ('fnx4_core', 'fnx_cl') else par)
+         v = stima.conta(open(os.path.join(d, 'b.stat'), encoding='utf-8').read())
+     finally:
+         shutil.rmtree(d, ignore_errors=True)
+-    return name, dict(LUT=v['LUT'] + v['LUTRAM'] + v['SRL'], BRAM36=v['BRAM36'], URAM=v['URAM'])
++    return name, dict(LUT=v['LUT'] + v['LUTRAM'] + v['SRL'], BRAM36=v['BRAM36'], URAM=v['URAM'], LUTMEM=v['LUTRAM'] + v['SRL'])
+ 
+ 
+ def add(*terms):
+@@ -63,14 +68,16 @@ def main():
+     a = argparse.ArgumentParser()
+     a.add_argument('--save', action='store_true')
+     a.add_argument('--processes', type=int, default=3)
++    a.add_argument('--fewer', type=int, choices=(256, 512), help='places in the queue; and the mailbox in LUTs')
+     a = a.parse_args()
++    form, each = (f'-GXF={a.fewer} -GCAS_STYLE="distributed"', 4) if a.fewer else ('', 4.5)       # block RAMs of a core
+     order = sorted(P, key=lambda n: ('CL 5' not in n, 'CL 4' not in n, 'collection' not in n and 'delivery' not in n))
+     with multiprocessing.get_context('fork').Pool(a.processes) as pool:
+         r = {}
+-        for n, v in pool.imap_unordered(one, order, chunksize=1):
++        for n, v in pool.imap_unordered(functools.partial(one, form=form), order, chunksize=1):
+             r[n] = v
+             print(n, v, file=sys.stderr, flush=True)
+-    lines, bad = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers',
++    lines, bad = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart' + f'. Mailbox in LUTs, queue of {a.fewer}' * bool(a.fewer),
+                   f'{"":24s}' + ''.join(f'{k:>10s}' for k in CHIP)], []
+     row = lambda n, v: f'{n:24s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
+     lines += [row(n, r[n]) for n in P]
+@@ -120,25 +127,27 @@ def main():
+                 bad.append(f'{n} cores, {name}: the two ways are {100 * (ways[0]["LUT"] / ways[1]["LUT"] - 1):+.1f} % apart on the LUTs')
+             if any(abs(ways[0][k] - ways[1][k]) > 1e-9 for k in ('BRAM36', 'URAM')):
+                 bad.append(f'{n} cores, {name}: the two ways do not have the same memories')
+-            if n == 324 and every == 1:
++            if n == 324 and a.fewer and any(w[k] > ROOM * CHIP[k] for w in ways for k in ('LUT', 'BRAM36')):
++                bad.append(f'{n} cores, {name}: more than {100 * ROOM:.0f} % of LUTs or block RAMs')
++            if n == 324 and every == 1 and not a.fewer:
+                 smaller = ways[0]['BRAM36'] - sum(central(p, n)['BRAM36'] for p in CENTRAL) + VIVADO
+                 lines.append(f'  block RAMs: {100 * ways[0]["BRAM36"] / CHIP["BRAM36"]:.1f} % of the free ones; {100 * smaller / CHIP["BRAM36"]:.1f} % if collection and delivery take '
+                              f'{VIVADO}, as in Vivado on 24/12; the estimate to redo was {100 * ASKED:.0f} %')
+                 if abs(smaller / CHIP['BRAM36'] - ASKED) > 0.01:
+                     bad.append(f'the {100 * ASKED:.0f} % of the assignment is not found again')
+-    # `lancia.sh` stops when these block RAMs are not there, and does not look at the LUTs
+-    launch = lambda n: 4.5 * n + 102
+-    most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'])
++    # what `lancia.sh` counts
++    launch = lambda n: each * n + 102
++    most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'] and add((1, line(n)), (1, r['exchange']))['LUT'] <= CHIP['LUT'])
+     there = add((1, line(most)), (1, r['exchange']))
+-    lines.append(f'the largest that `lancia.sh` lets through, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
+-    if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)) or there['LUT'] > CHIP['LUT']:
+-        bad.append('the count of `lancia.sh` is not this one, or the LUTs end before the block RAMs')
+-    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs and {CHIP["URAM"]} URAMs that the shell leaves free, counted by Vivado on 24/12')
++    lines.append(f'the largest that fits, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
++    if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)):
++        bad.append('the count of `lancia.sh` is not this one')
++    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs, {CHIP["URAM"]} URAMs and {CHIP["LUTMEM"]} LUTs for memories that the shell leaves free, counted by Vivado on 24/12')
+     lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'the two ways agree: same memories, LUTs within {100 * AGREE:.0f} %')
+     print('\n'.join(lines))
+     if a.save:
+         os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
+-        with open(os.path.join(HERE, 'results', 'space_large.txt'), 'w', encoding='utf-8') as f:
++        with open(os.path.join(HERE, 'results', f'space_large{f"_fewer_{a.fewer}" if a.fewer else ""}.txt'), 'w', encoding='utf-8') as f:
+             f.write('\n'.join(lines) + '\n')
+     sys.exit(bool(bad))
+ 
+diff --git a/lab/rtl-fpga/core-v4-shell/banco/macchina_finta.sv b/lab/rtl-fpga/core-v4-shell/banco/macchina_finta.sv
+index 271130c1..8e5a7802 100644
+--- a/lab/rtl-fpga/core-v4-shell/banco/macchina_finta.sv
++++ b/lab/rtl-fpga/core-v4-shell/banco/macchina_finta.sv
+@@ -5,7 +5,7 @@ module fnx_macchina #(
+   parameter logic [2047:0] MEM_MASK = '1, parameter int NPREP = 4, parameter int RIT = 7,
+   // sizes of the v4 machine: not used here
+   parameter int DP = 0, parameter int DT = 0, parameter int CP = 0, parameter int XF = 0, parameter int CN = 0,
+-  parameter int NLOT = 0, parameter int NAG = 0, parameter int NRAC = 0, parameter int NCON = 0, parameter int NRIGHE = 0, parameter int P = 0
++  parameter int NLOT = 0, parameter int NAG = 0, parameter int NRAC = 0, parameter int NCON = 0, parameter int NRIGHE = 0, parameter int P = 0, parameter CAS_STYLE = ""
+ ) (
+   input  logic        clk, rst, h_req, h_we,
+   input  logic [31:0] h_addr,
+diff --git a/lab/rtl-fpga/core-v4-shell/fai_ponte.py b/lab/rtl-fpga/core-v4-shell/fai_ponte.py
+index 15ba79fb..f3bb2854 100644
+--- a/lab/rtl-fpga/core-v4-shell/fai_ponte.py
++++ b/lab/rtl-fpga/core-v4-shell/fai_ponte.py
+@@ -107,7 +107,7 @@ CAMBI = [
+      '''  parameter int NPREP = 4,
+   parameter int DP = 3, parameter int DT = 2,
+   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
+-  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096
++  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096, parameter CAS_STYLE = "block"
+ ) (
+ '''),
+     ('  input  logic          pcis_rready,\n',
+@@ -132,7 +132,8 @@ CAMBI = [
+ '''),
+     ('  fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP)) u_m (\n    .clk(clk), .rst(rst), ',
+      '''  fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP),
+-                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m (
++                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P),
++                 .CAS_STYLE(CAS_STYLE)) u_m (
+     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
+     .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
+     .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),
+diff --git a/lab/rtl-fpga/core-v4-shell/prove_ponte.py b/lab/rtl-fpga/core-v4-shell/prove_ponte.py
+index 4bbd207e..b88142ec 100644
+--- a/lab/rtl-fpga/core-v4-shell/prove_ponte.py
++++ b/lab/rtl-fpga/core-v4-shell/prove_ponte.py
+@@ -37,7 +37,7 @@ PORTE = '''  output logic        tx_v, input logic tx_pronto,
+   input  logic        cred_v, input logic [15:0] cred_lotto,
+ '''
+ ZITTE = "  assign {tx_v, tx_a, tx_lotto, tx_corsa, tx_k, tx_riga, tx_ultima, tx_d, cr_v, cr_a, cr_lotto} = '0;\n"
+-MISURE = ''.join(f', parameter int {x} = 0' for x in 'DP DT CP XF CN NLOT NAG NRAC NCON NRIGHE P'.split())
++MISURE = ''.join(f', parameter int {x} = 0' for x in 'DP DT CP XF CN NLOT NAG NRAC NCON NRIGHE P'.split()) + ', parameter CAS_STYLE = ""'
+ RIT = int(re.search(r'localparam int RIT = (\d+);', open(PONTE).read())[1])
+ OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
+ # quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli
+diff --git a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv b/lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv
+index df663661..38c741cd 100644
+--- a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv
++++ b/lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv
+@@ -21,7 +21,7 @@ module fnx_cl #(
+   parameter int NPREP = 4,
+   parameter int DP = 3, parameter int DT = 2,
+   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
+-  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096
++  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096, parameter CAS_STYLE = "block"
+ ) (
+   input  logic          clk,
+   input  logic          rst_n,
+@@ -127,7 +127,8 @@ module fnx_cl #(
+   // per il PCIS p_va segue le letture in viaggio, una per ciclo al più)
+ 
+   fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP),
+-                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m (
++                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P),
++                 .CAS_STYLE(CAS_STYLE)) u_m (
+     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
+     .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
+     .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),
+diff --git a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv b/lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv
+index f672f88a..35836dcd 100644
+--- a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv
++++ b/lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv
+@@ -16,7 +16,8 @@ module fnx_macchina #(
+   parameter int DT = 2,                        // registers between collection or delivery and the cores, each way
+   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
+   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
+-  parameter int NRIGHE = 1024, parameter int P = 4096
++  parameter int NRIGHE = 1024, parameter int P = 4096,
++  parameter CAS_STYLE = "block"                // where the mailboxes are: "block" or "distributed"
+ ) (
+   input  logic        clk,
+   input  logic        rst,                     // of the machine only: the shell's, or bit 0 of OCL register 0x30
+@@ -57,7 +58,7 @@ module fnx_macchina #(
+   end
+ 
+   fnx4_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .SENZA_MEM(~MEM_MASK), .DP(DP), .DT(DT), .HR(1), .CP(CP), .XF(XF), .CN(CN),
+-                  .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m4 (
++                  .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P), .CAS_STYLE(CAS_STYLE)) u_m4 (
+     .clk(clk), .rst(m_rst), .h_req(v_req), .h_we(n_we), .h_addr(n_addr), .h_wd(n_wd), .h_ack(h_ack), .h_rd(h_rd),
+     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k),
+     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d),
+diff --git a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_sizes.vh b/lab/rtl-fpga/core-v4-shell/rtl/fnx4_sizes.vh
+index 1a8f2ad6..e6ce8c15 100644
+--- a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_sizes.vh
++++ b/lab/rtl-fpga/core-v4-shell/rtl/fnx4_sizes.vh
+@@ -4,7 +4,11 @@
+ //   NX, NY      cores in each direction, 1 .. 255, at most 2,048 in all
+ //   W           words of 16 bits in the memory of a core: a power of 2, 1,024 .. 32,768
+ //   MEM_MASK    bit n = 1: core n has its memory (compilatore-v4: memory_mask.py)
++//   XF          places in the queue of the XSENDs of a core: 256 or 512. The loader reads it from register 19
++//   CAS_STYLE   where the mailbox of a core is: "block" (half a block RAM) or "distributed" (LUTs)
+ `define FNX4_NX 8
+ `define FNX4_NY 8
+ `define FNX4_W 16384
+ `define FNX4_MEM_MASK {2048{1'b1}}
++`define FNX4_XF 512
++`define FNX4_CAS_STYLE "block"
+diff --git a/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv b/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv
+index 2405dc4a..72f21995 100644
+--- a/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv
++++ b/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv
+@@ -39,8 +39,9 @@ module fnx_cl_f2
+       parameter int W = `FNX4_W,
+       parameter logic [2047:0] MEM_MASK = `FNX4_MEM_MASK,
+       parameter int DP = 3, parameter int DT = 2,
+-      parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
++      parameter int CP = 256, parameter int XF = `FNX4_XF, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
+       parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096,
++      parameter CAS_STYLE = `FNX4_CAS_STYLE,
+       parameter int CROSSING = `FNXK_CROSSING
+     )
+     (
+@@ -159,7 +160,7 @@ module fnx_cl_f2
+     .ocl_rready(x_ocl_rready), .*);
+ 
+   fnx_cl #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK),
+-           .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_fnx (
++           .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P), .CAS_STYLE(CAS_STYLE)) u_fnx (
+     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
+     .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
+     .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),
+diff --git a/lab/rtl-fpga/core-v4/modello/carica4.py b/lab/rtl-fpga/core-v4/modello/carica4.py
+index f161273e..3c363a0d 100644
+--- a/lab/rtl-fpga/core-v4/modello/carica4.py
++++ b/lab/rtl-fpga/core-v4/modello/carica4.py
+@@ -283,7 +283,8 @@ class Caricatore:
+             v = leggi(a_macchina(Z_REG, reg))
+             for nome, bit in campi:
+                 c[nome], v = v & (1 << bit) - 1, v >> bit
+-        vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0))
++        vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0),
++                     XF=max(self.picco.values(), default=0))         # the places that this program needs, not the limit of the loader: the circuit has 256 or 512
+         for n, x in c.items():
+             if n == 'DP':                                       # non cambia i valori: serve a scegliere X (`scambio_massimo`)
+                 continue
+diff --git a/lab/rtl-fpga/core-v4/prove4.py b/lab/rtl-fpga/core-v4/prove4.py
+index e1e62db4..8a168afb 100644
+--- a/lab/rtl-fpga/core-v4/prove4.py
++++ b/lab/rtl-fpga/core-v4/prove4.py
+@@ -993,10 +993,11 @@ def caso_rifiuti(_seme, conf):
+     assert reg[m3] == lim['NRAC'] | lim['NCON'] << 16 | 4096 << 32 | lim['DT'] << 48 | conf['DP'] << 56, hex(reg[m3])
+     car.controlla_misure(reg.get)
+     uguali = [(m1, 0), (m1, 8), (m1, 16), (m2, 0), (m3, 48)]
+-    almeno = [(m1, 24), (m1, 40), (m2, 8), (m2, 16), (m2, 32), (m2, 48), (m3, 0), (m3, 16)]
++    almeno = [(m1, 24), (m1, 40), (m2, 8), (m2, 16), (m2, 48), (m3, 0), (m3, 16)]
+     casi = [(a, reg[a] + s * (1 << b), False) for a, b in uguali for s in (1, -1)] + \
+            [(a, reg[a] - (1 << b), False) for a, b in almeno] + [(a, reg[a] + (1 << b), True) for a, b in almeno] + \
+-           [(m3, reg[m3] ^ 1 << 56, True), (a_core(0, carica4.SP_CTL, carica4.CTL_MEM), 0, True)]     # DP non cambia i valori; il core 0 non usa la memoria
++           [(m2, reg[m2] + (256 - lim['XF'] << 32), True),          # XF: contano i posti che il programma usa, qui nessuno, e non il limite di chi carica
++            (m3, reg[m3] ^ 1 << 56, True), (a_core(0, carica4.SP_CTL, carica4.CTL_MEM), 0, True)]     # DP non cambia i valori; il core 0 non usa la memoria
+     for a, v, bene in casi:
+         try:
+             car.controlla_misure({**reg, a: v}.get)
+@@ -1049,8 +1050,18 @@ def caso_rifiuti(_seme, conf):
+         dd, istr = a_mano(conf, ii, ll, uscite=usc, vcpl=2000)
+         for k in dd['core']:
+             k['init'] = [[1, 5]]
+-        pieno = carica4.Caricatore(dd, istr, limiti(conf)).picco[0]
++        car = carica4.Caricatore(dd, istr, limiti(conf))
++        pieno = car.picco[0]
+         assert pieno > 8, pieno
++        # la coda del circuito si legge dal registro 19: bastano i posti che il programma usa, uno di meno no
++        coda = lambda posti: {**reg, m2: reg[m2] + (posti - lim['XF'] << 32)}.get
++        car.controlla_misure(coda(pieno))
++        try:
++            car.controlla_misure(coda(pieno - 1))
++        except carica4.NonAdatto as e:
++            assert f'XF = {pieno - 1}' in str(e), e
++        else:
++            raise AssertionError('accettato un programma che riempie la coda del circuito')
+         rifiuta(dd, istr, 'coda degli XSEND', dict(XF=1 << (pieno - 1).bit_length() - 1))
+         rifiuta(dict(dd, vcpl=n + L + 1), istr, 'ritardo cresce')
+         m = macchina(dd, istr, conf, 0)                         # il conto è giusto: mai oltre
+diff --git a/lab/rtl-fpga/core-v4/rtl/fnx4_core.sv b/lab/rtl-fpga/core-v4/rtl/fnx4_core.sv
+index 29ed6e8e..45d26c38 100644
+--- a/lab/rtl-fpga/core-v4/rtl/fnx4_core.sv
++++ b/lab/rtl-fpga/core-v4/rtl/fnx4_core.sv
+@@ -23,7 +23,8 @@ module fnx4_core #(
+   parameter bit MEM = 1,         // 0: core senza memoria (il caricatore rifiuta LLD e LST su un core così)
+   parameter int P = 4096,        // parole di programma
+   parameter int CP = 256,        // posti di cassetta (due copie l'uno)
+-  parameter int XF = 512         // posti nella coda degli XSEND
++  parameter int XF = 512,        // posti nella coda degli XSEND
++  parameter CAS_STYLE = "block"  // the mailbox: "block" in half a block RAM, "distributed" in the LUTs. Same cycles, same values
+ ) (
+   input  logic        clk,
+   // dalla macchina
+@@ -211,7 +212,7 @@ module fnx4_core #(
+   localparam int RIGHE = (W + 3) / 4;
+   localparam int RB = (RIGHE > 1) ? $clog2(RIGHE) : 1;
+   (* ram_style = "ultra" *) logic [63:0] mem [0:RIGHE-1] /*verilator public_flat_rw*/;
+-  logic [15:0] cas [0:2*CP-1] /*verilator public_flat_rw*/;
++  (* ram_style = CAS_STYLE *) logic [15:0] cas [0:2*CP-1] /*verilator public_flat_rw*/;
+   wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0];            // base + V[a] (< W in un programma valido)
+   logic [15:0] mem_q, cas_q;
+ 
+diff --git a/lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv b/lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
+index fc39baa9..d630cbba 100644
+--- a/lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
++++ b/lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
+@@ -34,7 +34,8 @@ module fnx4_macchina #(
+   parameter int HR = 0,                     // 1: registri sulla porta dell'host, due all'andata e tre al ritorno
+   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
+   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
+-  parameter int NRIGHE = 1024, parameter int P = 4096
++  parameter int NRIGHE = 1024, parameter int P = 4096,
++  parameter CAS_STYLE = "block"             // where the mailboxes are: "block" or "distributed" (LUTs), see fnx4_core.sv
+ ) (
+   input  logic        clk, rst,
+   input  logic        h_req, h_we,
+@@ -244,7 +245,7 @@ module fnx4_macchina #(
+         assign {k_req, k_we, k_addr, k_wd} = {d_core[n], d_we, d_addr[19:0], d_wd};
+         assign c_rd[n] = k_rd;
+       end
+-      fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF)) u_core (
++      fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF), .CAS_STYLE(CAS_STYLE)) u_core (
+         .clk(clk), .prep_inizio(k_prep_inizio), .prep_fine(k_prep_fine), .attivo(k_attivo), .av(k_av), .fine(k_fine), .j0(k_j0),
+         .rnd(k_rnd), .h_v(k_req && !k_attivo), .h_we(k_we), .h_sp(k_addr[19:18]), .h_off(k_addr[17:0]), .h_wd(k_wd),
+         .h_rd(k_rd),
+@@ -332,4 +333,10 @@ module fnx4_macchina #(
+   if (NLOT > 64 || NRIGHE > 65535 || NX * NY > 2048 || CN < 1 || CN > 8 || XF < 2 || XF != 1 << $clog2(XF) || DT < 1 || DP < 1) begin : g_misure
+     $fatal(1, "fnx4_macchina: misure impossibili. NLOT al più 64, NRIGHE 65.535, 2.048 core, CN da 1 a 8, XF potenza di 2 e almeno 2, DT e DP almeno 1");
+   end
++  // a style with another name is ignored by the tools, without a word: the mailbox would go anywhere
++  /* verilator lint_off WIDTHEXPAND */
++  if (CAS_STYLE != "block" && CAS_STYLE != "distributed") begin : g_cassetta
++    $fatal(1, "fnx4_macchina: CAS_STYLE must be block or distributed");
++  end
++  /* verilator lint_on WIDTHEXPAND */
+ endmodule
