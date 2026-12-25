@@ -35,6 +35,7 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` ther
     python3 tests/pico.py --cl                  # ... and a piece of it on the whole CL
     python3 tests/map.py                        # test 6: every number of fnx_v4_map.h tried on the circuit
     python3 tests/map.py --change               # ... and changed one at a time: the tests must see it
+    python3 tests/credits.py                    # what waiting for the credits costs
     python3 tests/faults.py                     # test 7: errors put in a copy of our sources, one at a time: all must be seen
 
 The long ones run on free machines of GitHub, one for each line of `github/run.txt`, when that file changes (`.github/workflows/host-v4.yml`).

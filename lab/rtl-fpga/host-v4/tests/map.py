@@ -201,8 +201,8 @@ def crowd(conf, n):
 
 
 def group_queue():
-    """the room that a queue of XSENDs needs: a program for which 8 places are just enough, and one that wants 9.
-    The first one wants 9 already if a place becomes free one cycle later: so the number is not larger than it has to be"""
+    """the room that a queue of XSENDs needs: a program for which 8 places are just enough, and one that wants 9. The margin is the one of the
+    Python loader, a place more than these programs use: with one more again the first one would want 9"""
     conf = dict(SMALL, CN=1, XF=8)
 
     def program(n, others):
@@ -225,10 +225,10 @@ def group_queue():
             p = program(n, others)
             found.setdefault((peak(*p), peak(*p, later=1)), p)
     limit(found[8, 9], found[9, 10], conf, found[9, 10], runs=((4, 0), (1, 0)))
-    # the queues of the two circuits that are built: 256 places, all used, and more than 256 in the one of 512
+    # the queues of the two circuits that are built: 256 places, all used also without the place of margin, and more than 256 in the one of 512
     for conf, most in (cl.CONFS[1], 256), (cl.CONFS[0], 300):
-        at = max((p for p in (crowd(conf, n) for n in range(290, 420)) if peak(*p) <= most), key=lambda p: peak(*p))
-        assert peak(*at) == most, peak(*at)
+        at = max((p for p in (crowd(conf, n) for n in range(290, 420)) if peak(*p) <= most), key=lambda p: (peak(*p), peak(*p, later=-1)))
+        assert (peak(*at), peak(*at, later=-1)) == (most, most), (peak(*at), peak(*at, later=-1))
         if most == 256:
             limit(at, next(p for p in (crowd(conf, n) for n in range(290, 420)) if peak(*p) == most + 1), conf, ref=at, runs=((3, 0), (1, 0)))
         else:

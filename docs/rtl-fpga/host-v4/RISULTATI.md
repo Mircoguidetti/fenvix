@@ -9,7 +9,7 @@ Le scelte sono "decise da Claude, da rivedere".
 Parole: **CL** è la parte nostra dentro la FPGA di AWS; **shell** è la parte di AWS che le sta attorno; **lotto** è un pacco di dati, **credito** il permesso di mandarne un altro; **anello** è la memoria dell'host dove passano i lotti; **guasto** è un errore messo apposta per vedere se le prove lo trovano; **DMA** è la strada veloce per i blocchi di dati.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **MISURATO in simulazione (Verilator 5.054), sul circuito che sta oggi su `claude/agenti`** (due orologi, innesto dei 324 core, commit 121dcd01): tutte le prove del §1. Dopo quel commit sul ramo è cambiato solo `small-cl`, che qui non entra.
+- **MISURATO in simulazione (Verilator 5.054), sul circuito che sta oggi su `claude/agenti`** (due orologi, innesto dei 324 core, commit 121dcd01): tutte le prove del §1 che passano dalla CL. Caricatore e sequenze del modello (prove 1 e 2) e il firmware intero (prova 5) girano invece sulla porta di prova o sul modello C++ del core. Dopo quel commit sul ramo è cambiato solo `small-cl`, che qui non entra.
 - **MISURATO anche sul circuito di E2** (b1b6b9a1, un orologio solo): sequenze a caso, reset, mappa.
 - **LETTO nel codice:** il driver XDMA di AWS (come tratta le pagine di memoria e gli errori a metà), le funzioni della shell, `CL.md`, `SCAMBIO.md`, ISA v4.
 - **NON verificabile gratis:** la F2, la shell e il driver veri: tempi, ordine degli accessi, allineamento della memoria che il driver chiede per il DMA, quanto va veloce.
@@ -20,17 +20,17 @@ Ogni prova guarda il circuito o la libreria costruiti, mai il testo di un file.
 
 | # | Prova | Esito |
 | --- | --- | --- |
-| 1 | il caricatore in C contro `carica4.py`, bit per bit, stessi sì e stessi no | **8.659 programmi, 0 differenze**: 5.974 rotti apposta, 1.680 con misure del core diverse, il resto buoni o al limite. Ognuno degli 88 controlli di Python è scattato almeno una volta. In più 297 volte la memoria negata: errore pulito |
-| 2 | sequenze a caso sul modello, 1-3 FPGA | **3.000 sequenze giuste** (5.220 programmi), 2.990 fotografie prese con lotti in viaggio |
+| 1 | il caricatore in C contro `carica4.py`, bit per bit, stessi sì e stessi no | **8.659 programmi, 0 differenze**: 5.974 rotti apposta, 1.680 con misure del core diverse, il resto buoni o al limite. **Altri 201 hanno apposta una risposta diversa, o Python non li prova:** 12 li accetta Python e noi no, mai il contrario; l'elenco è nel `README.md`. Dei 90 controlli di Python 88 sono scattati almeno una volta, gli altri 2 qui non possono scattare. In più 297 volte la memoria negata: errore pulito |
+| 2 | sequenze a caso sul modello, 1-3 FPGA | **3.000 sequenze giuste** (5.220 programmi), 2.990 fotografie prese con ingressi già chiesti al banco e non ancora usati |
 | 3 | la CL intera, solo dalle porte della shell, 1-3 FPGA, host svelto e lento, altro programma dopo una fermata e dopo un errore | **200 sequenze giuste**, più 100 con accessi persi e 60 con l'orologio perso. Sul circuito di E2 altre 200 |
-| 3 | un accesso perso in ogni punto fra l'apertura e la prima corsa | **4.016 casi:** 2.555 finiscono giusti, 1.461 con un errore chiaro, 0 con un valore sbagliato |
-| 4 | `reset` con lo scambio pieno | **48 casi giusti**, e 48 sul circuito di E2. Passi saltati: vedi sotto |
+| 3 | un accesso perso in ogni punto fra l'apertura e la prima corsa | **4.016 casi** (2.008 punti, ognuno con un accesso perso e con 4 ms di silenzio): 2.555 finiscono giusti, 1.461 con un errore chiaro, 0 con un valore sbagliato |
+| 4 | `reset` con lo scambio pieno | **48 `reset` giusti** in 24 casi, e altrettanti sul circuito di E2. Passi saltati: vedi sotto |
 | 5 | PicoRV32, una FPGA | firmware intero sul modello; **3.000 cicli sulla CL intera**, uscite uguali all'interprete a ogni ciclo |
 | 6 | mappa dei registri, in un file solo (`include/fnx_v4_map.h`) | 67 numeri provati sul circuito; **131 cambi apposta su 131 visti** |
 | 7 | memoria (ASan e UBSan) su caricatore, sequenze e CL | 0 errori |
-| 7 | guasti nel nostro codice, uno alla volta | **131 su 131 visti**. Un altro non cambia niente (vedi sotto) |
+| 7 | guasti nel nostro codice, uno alla volta | **131 su 131 visti**. Altri 9 tipi nessuna prova li può vedere: non cambiano i risultati, al più un errore arriva più tardi, con un testo più povero, o è un errore falso dopo due pause lunghe. L'elenco con i motivi è in fondo ai guasti in `tests/faults.py` |
 | 8 | 3, 4 e 6 rifatte sul circuito di oggi, con il banco a due orologi | fatto: sono i numeri di questa tabella |
-| 9 | gstack e revisore esterno | §4 |
+| 9 | gstack e revisore esterno | §5 |
 
 **I passi del `reset`.** Lasciare acceso lo scambio, non fermare i core, lasciarli fermi, non azzerare gli anelli, non pulire gli errori, non aspettare il millisecondo: ognuno, saltato da solo, fa fallire la prova. L'unico che non cambia niente è non guardare `fermo` prima di fermare i core: il passo dopo lo guarda di nuovo da solo.
 
@@ -41,15 +41,29 @@ Ogni prova guarda il circuito o la libreria costruiti, mai il testo di un file.
 - **Orologio dei core (registro 0x34).** Quando apre, il programma aspetta fino a 1 ms che ci sia. Se manca, si perde, o è diverso fra due FPGA, c'è un errore che dice di ricaricare l'AFI. Nessun reset nuovo da togliere.
 - **Un registro che dà tutti 1 non è creduto:** è quello che la shell risponde quando un accesso scade. Si rilegge fino a 8 volte.
 - **Le scritture si controllano:** una scrittura scaduta la shell la butta senza dirlo. I registri si rileggono, i blocchi si contano con il contatore 0x0C.
-- **Un altro programma vuole sempre un `reset`,** e lo fa la libreria. Il motivo è nel §3.
+- **Un altro programma vuole sempre un `reset`,** e lo fa la libreria. Il motivo è nel §4.
 - **Un caso raro di errore falso:** se una scheda ha già il contatore 0x0C a 4.294.967.295 quando si apre, il programma dice che non risponde e chiede di ricaricare l'AFI. Non dà mai valori sbagliati.
 - **Fuori da questo lavoro, come deciso:** memorie riempite da file, stampe, fine del test, accensione su AWS.
 
-## 3. Che cosa abbiamo trovato nel lavoro degli altri (non toccato)
+## 3. Quanto costa aspettare i crediti (MISURATO in simulazione, `tests/credits.py`)
+Cicli veri dei core divisi per il periodo del programma: 1,00 vuol dire che non si aspetta mai. Una FPGA, 200 cicli del chip, ingressi e uscite a ogni ciclo. Il programma host qui guarda gli anelli di continuo, quindi il numero dice solo quanto pesa il viaggio.
+
+| Memoria dell'host | Periodo | Q = 1 | Q = 2 | Q = 4 |
+| --- | --- | --- | --- | --- |
+| risponde subito | 80 | 2,29 | 1,23 | 1,03 |
+| risponde subito | 1.000 | 1,00 | 1,00 | 1,00 |
+| legge in 200-800 cicli, scrive in 0-100 | 80 | 11,09 | 5,89 | 2,95 |
+| legge in 200-800 cicli, scrive in 0-100 | 1.000 | 1,03 | 1,01 | 1,01 |
+| legge in 200-800 cicli, scrive in 0-1.500 | 80 | 24,18 | 12,28 | 6,37 |
+| legge in 200-800 cicli, scrive in 0-1.500 | 1.000 | 1,93 | 1,05 | 1,01 |
+
+**In breve:** con periodi di circa 1.000 cicli e Q = 4 si perde l'1 %. Con periodi cortissimi e l'host che parla a ogni ciclo si va molto più piano. I tempi veri di AWS si sapranno solo sulla F2.
+
+## 4. Che cosa abbiamo trovato nel lavoro degli altri (non toccato)
 1. **`core-v4/rtl/fnx4_raccolta.sv`, il conto `rel`.** Con un programma che non manda lotti (`n_passi` = 0) il conto sale a ogni ciclo e non scende. Se poi si carica un altro programma senza `reset`, la raccolta parte mentre lo si scrive e manda lotti falsi (MISURATO, `gstack/04b` M1). Correzione proposta: tenerlo fermo quando `n_passi` è 0. Finché non c'è, basta il `reset` che facciamo.
 2. **`carica4.py`, margine della coda degli XSEND.** È più largo di un posto del necessario (con L = 3 ne basta uno in meno). Si perde un posto su 256 o 512, niente di sbagliato. Noi facciamo uguale, perché i due caricatori devono dire la stessa cosa.
 
-## 4. Le revisioni
+## 5. Le revisioni
 Ogni giro ha due revisori: la skill gstack completa e un revisore esterno nuovo, che riceve solo i file e la domanda. Rapporti in `gstack/`. Numeri: critici / alti / medi / bassi.
 
 | Pezzo | Rapporti | gstack | esterno |
@@ -65,5 +79,6 @@ Ogni giro ha due revisori: la skill gstack completa e un revisore esterno nuovo,
 | giro 5 | 09 | 1/1/0/2 | 0/1/1/2 |
 | giro 6 | 10 | 0/0/1/1 **pulito** | 0/0/1/0 **pulito** |
 | giro 7 | 11 | 0/0/0/3 **pulito** | 0/0/0/0 **pulito** |
+| giro 8, ultime correzioni e questo documento | 12 | 0/0/2/5 **pulito** | 0/0/0/3 **pulito** |
 
 I critici erano tutti nella porta e quasi sempre dello stesso tipo: un accesso perso dalla shell che poteva dare un valore sbagliato senza errore. Per questo c'è anche una prova che perde un accesso in ogni punto dell'apertura e del caricamento. I rilievi provati sono corretti, o scritti qui con il motivo.
