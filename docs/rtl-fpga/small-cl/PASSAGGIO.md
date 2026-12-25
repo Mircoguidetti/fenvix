@@ -34,12 +34,12 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | `python3 tests/on_the_circuit.py good CARTELLA` | 9 minuti | 60 su 60 |
 | `python3 tests/on_the_circuit.py faults CARTELLA` | 6 minuti | 47 su 47 |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
-| `python3 tests/test_commands.py` | circa 15 minuti | 31 gruppi su 31, con la forma 512 e `bram`; vedi sotto |
+| `python3 tests/test_commands.py` | circa 15 minuti | 32 gruppi su 32, con la forma 512 e `bram`; vedi sotto |
 | `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram"` | 1-2 minuti | passa |
 
 Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
 
-**Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 47 su 47 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` vuole che la coda degli invii risulti di `FNX_CODA` posti in tutti i core del circuito finito (caso `coda`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
+**Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 47 su 47 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` guarda la coda degli invii nel circuito finito: se in un core ha un numero di posti diverso da `FNX_CODA` il file non è buono (caso `coda`); se Vivado ha cambiato nome a quel registro e non si può contare, lo scrive e basta (caso `coda_ignota`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
 
 ## 3. Che cosa manca
 1. Prova 1: `python3 tests/test_recordings.py CARTELLA` (circa 20 minuti).
@@ -50,7 +50,7 @@ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule upd
 ## 4. Se il motore cambia forma
 | Resta valido | Va rifatto |
 | --- | --- |
-| Pezzo E: non guarda dentro il circuito. Se cambiano i comandi di `core-v4-shell/aws` o di `f2-exchange-prep/aws`, `make_commands.py` si ferma e dice quale riga non torna | Le registrazioni e la forma: un comando, se cambiano solo i numeri di `shape.json` |
+| Pezzo E: guarda dentro il circuito solo per contare i core e i posti della coda. Se cambiano i comandi di `core-v4-shell/aws` o di `f2-exchange-prep/aws`, `make_commands.py` si ferma e dice quale riga non torna | Le registrazioni e la forma: un comando, se cambiano solo i numeri di `shape.json` |
 | Il modo: una FPGA vera in mezzo a FPGA finte, le parole sigillate con forma e impronte, il rifiuto prima di toccare la scheda | I programmi che arrivano ai limiti (`shape_programs.py`): ogni limite nuovo ne vuole uno nuovo |
 | Il banco con i due orologi e i guasti della porta AWS (scrittura persa, orologio perso, lettura tutta a 1, driver assente) | `board.c`, se cambiano i registri o le zone di memoria del core |
 | `run.c`: giri, conti, stop, riassunto | La parte di `board.c` e del banco che conosce lo scambio, se lo scambio cambia |
