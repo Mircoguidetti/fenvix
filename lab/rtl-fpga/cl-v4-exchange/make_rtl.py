@@ -15,6 +15,7 @@ LAB = os.path.normpath(os.path.join(HERE, '..'))
 SOURCES = os.path.join(HERE, 'sources.txt')
 SHELL = 'core-v4-shell'
 TOP = f'{SHELL}/rtl/fnx_cl_f2.sv'
+SIZES = 'fnx4_sizes.vh'                                               # included by the top
 NOT_OF_AWS = {'core-v4/rtl/fnx4.vlt'}                                # for Verilator only
 
 LIMITS = ('CP', 'XF', 'CN', 'NLOT', 'NAG', 'NRAC', 'NCON', 'NRIGHE', 'P')
@@ -37,14 +38,14 @@ def sources():
 
 
 def file(name, faulty=None):
-    """the file of the CL with this name; the one in the folder `faulty`, if it is there"""
+    """the file of the CL with this name, one that it includes too; the one in the folder `faulty`, if it is there"""
     if faulty and not os.path.isdir(faulty):
         raise SystemExit(f'XCL_RTL: {faulty} is not a folder')         # or the tests would pass on the real circuit, without a word
-    unknown = {*(os.listdir(faulty) if faulty else ())} - {os.path.basename(p) for p, _s, kind in sources() if kind == 'cl'}
+    unknown = {*(os.listdir(faulty) if faulty else ())} - {os.path.basename(p) for p, _s, kind in sources() if kind != 'bench'}
     if unknown or faulty and not os.listdir(faulty):
         raise SystemExit(f'XCL_RTL: {sorted(unknown) or "nothing"} in {faulty}: no file of the CL that can be replaced has this name')
     path = os.path.join(faulty, name) if faulty else ''
-    return path if path and os.path.exists(path) else next(os.path.join(LAB, p) for p, _s, kind in sources() if kind == 'cl' and os.path.basename(p) == name)
+    return path if path and os.path.exists(path) else next(os.path.join(LAB, p) for p, _s, kind in sources() if kind != 'bench' and os.path.basename(p) == name)
 
 
 def cl_files(faulty=None):

@@ -184,6 +184,11 @@ class Unreadable(Exception):
     """The file does not say how the run ended: nothing may be decided, and above all nothing relaunched, from it."""
 
 
+def as_printed(text):
+    """what a console or a copy can change is left out: accented letters, tabs, double blanks"""
+    return re.sub('[^ -~\n]', '', re.sub('[ \t]+', ' ', text))
+
+
 def fingerprint(text):
     """of the FNX lines before the last one, like `fine` in aws/sulla_macchina.sh. Accented letters, tabs, double blanks and blanks at the end are left out, because a console or a copy
     can change them"""
@@ -193,6 +198,7 @@ def fingerprint(text):
 
 def read_run(text):
     """(verdict or None if the numbers decide, [S, oggi, scambio, host, and memoria=... if the run has it] or None, why)"""
+    as_it_is, text = text, as_printed(text)
     lines = [m[1].strip().split('|') for m in re.finditer(r'^[ \t]*(FNX\|.*)', text, re.M)]
 
     def of(*start):
@@ -209,7 +215,7 @@ def read_run(text):
         raise Unreadable(f'le righe FNX nel file sono {len(lines)}, la corsa ne ha scritte {said[0] if said else "?"}. Si riprende tutto il RIASSUNTO di raccogli.sh; se mancano anche lì, '
                          'non si rilancia la sintesi: decide Claude con gstack')
     mark = [x[9:] for x in of('FINE')[0] if x.startswith('impronta=')]
-    if mark != [fingerprint(text)]:
+    if mark != [fingerprint(as_it_is)]:
         raise Unreadable('le righe FNX non sono quelle scritte dalla macchina (impronta diversa o mancante): una riga è rovinata. Si riprende tutto il RIASSUNTO di raccogli.sh; se è '
                          'rovinata anche lì, non si rilancia la sintesi: decide Claude con gstack')
     for x in of('regola'):
@@ -242,8 +248,18 @@ def from_run(text, repeats):
         verdict, numbers, why = read_run(text)
     except Unreadable as e:
         return f'NON SI DECIDE NIENTE: {e}'
+    text = as_printed(text)
     which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
-    return f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n' + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
+    head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
+    # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
+    if 'il circuito non ha la taglia chiesta' in text:
+        return head + 'NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). Non si rilancia la sintesi: decide Claude con gstack'
+    cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
+    if cores - {64} and verdict != NO_NUMBERS:
+        named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
+        clocks = [f'{n} {x} MHz' for n, x in named] + [x.replace('memoria=', 'memoria nelle URAM ') + ' MHz' for x in (numbers or ())[4:]]
+        return head + f'{", ".join(clocks) or verdict}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
+    return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
 
 
 def check_runs():
@@ -313,13 +329,31 @@ def check_runs():
         printed = f'== macchina i-0: attendo FNX|FINE (al più 10 min)\n== RIASSUNTO i-0 (da incollare in chat)\n{whole}\nCONTROLLO: righe FNX arrivate 5 di 5: complete\n== controllo finale\n'
         assert from_run(printed, '1') == from_run(printed.replace('\n', '  \r\n'), '1') == from_run(whole, '1')
         answer, rows = from_run(whole, '1'), whole.splitlines(keepends=True)
-        damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))]
+        assert all(from_run(whole.replace(' ', blank), '1') == answer for blank in ('  ', '\t')), answer      # what the fingerprint lets through
+        damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))] + [whole.replace(' ', ' \u200b')]
         for other in damaged:
             assert from_run(other, '1').startswith(('NON SI DECIDE NIENTE: ', answer)), (other, answer)
     assert from_run(run(good), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1))) and 'memoria' not in from_run(run(good), '1')
     for memory, value in (('170.5', 170.5), ('250.0', 250)):
         assert from_run(run(final + numbers('190.0', routed, memory=f'|memoria={memory}')), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1, value))), memory
     assert from_run(run(final + numbers('190.0', routed, memory='|memoria=?')), '0').splitlines()[-1].startswith('memoria nelle URAM non trovata')
+    # another number of cores: the clocks and no verdict. With 64, or with the lines of before, nothing changes
+    built = lambda n: f'FNX|taglia_costruita|chiesti {n} core, 9 con la memoria di 32768 parole|contati {n} core, 9 con la memoria, 99 URAM\n'
+    many, same = (from_run(run(built(n) + final + numbers('190.0', routed, memory='|memoria=150.0')), '1') for n in (324, 64))
+    assert 'solo v4 130.0 MHz' in many and 'memoria nelle URAM 150.0 MHz' in many and 'NON SI DECIDE NIENTE' in many and not re.search('SOTTO|strada B|V4:', many), many
+    assert same.endswith('\n'.join(risposta(130, 200, 210, 190, 1, 150))), same
+    # Vivado stops before there is a placed circuit: only the cores asked for are there
+    asked = lambda x, y: f'FNX|taglia|{x} x {y} core|32768 parole|maschera 41\n'
+    for end in (stopped + 'ERROR: [Place 30-487] x', 'FNX|build|tempo_scaduto|1000min|dcp: post_opt'):
+        many, same = (from_run(run(asked(*size) + end), '1') for size in ((18, 18), (8, 8)))
+        assert 'NON SI DECIDE NIENTE CON LA TABELLA' in many and 'ne ha 324.' in many and 'NON RIESCE' in many and 'strada B' not in many, many
+        assert same.endswith(main(['non-riesce', '1'])), same
+    for old, new in ((' x ', '  x '), (' x ', ' x\t'), (' core', ' \u200bcore')):          # what the fingerprint lets through
+        assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
+    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
+    assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
+    assert 'ne ha 64 o 324.' in from_run(run(asked(18, 18) + built(64) + final + numbers('190.0', routed)), '1')
+    assert 'SENZA NUMERI: si corregge' in from_run(run(asked(18, 18) + 'FNX|build|codice_1|3min|dcp:'), '1')
     with tempfile.TemporaryDirectory() as d:
         name = os.path.join(d, 'corsa.txt')
         with open(name, 'w', encoding='utf-8') as f:

@@ -9,7 +9,7 @@
    oggetti non si può trasformare in lista. Poi i casi storti: DCP mancanti, una ricerca che fallisce, un registro sconosciuto, un gruppo
    sbagliato, il tempo che finisce a metà.
 3. La shell di AWS, che nella rete di Yosys non c'è, con celle scritte a mano: resta nella classe host, anche quando parla con lo scambio.
-4. Il conto dei core e delle URAM, anche con un core o una memoria in meno.
+4. Il conto dei core e delle URAM, anche con un core o una memoria in meno, e il confronto con la taglia chiesta: diversa è un errore.
 5. Le stesse prove con rapporti.tcl rotto apposta (GUASTI): devono fallire tutte.
 
 Uso: python3 prova_rapporti.py
@@ -68,7 +68,13 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('la shell sparisce da host', 'tieni PEGGIO $vero', 'tieni PEGGIO $c'),
           ('i percorsi delle URAM non si cercano', 'REF_NAME =~ SRL* || REF_NAME =~ URAM*}', 'REF_NAME =~ SRL*}'),
           ('una URAM per pezzo, comunque', 'incr uram($k,$p)', 'set uram($k,$p) 1'),
-          ('i core sono sempre quelli chiesti', '[array size core]', '4'))
+          ('i core sono sempre quelli chiesti', '|core contati=[array size core]', '|core contati=4'),
+          ('la taglia costruita copiata dal comando', '|contati [array size core] core, $trovati con', '|contati $chiesti core, $con con'),
+          ('una taglia diversa non è un errore', '  if {[llength $male]} { error', '  if {0} { error'),
+          ('un core in più o in meno va bene', '$c != ($k < $chiesti)', '0'),
+          ('ogni core con le stesse memorie', '($m >> $k) & 1 ? $dati : 0', '$d'),
+          ('una URAM di dati, comunque', 'max(1, $parole / 16384)', '1'),
+          ('la maschera letta al contrario', '($m >> $k) & 1 ?', '($m >> ($chiesti - 1 - $k)) & 1 ?'))
 
 
 def atteso(modulo, segnale, indice=None):
@@ -173,11 +179,12 @@ proc report_route_status {args} { global STRADE
   return [lindex $STRADE [lsearch {ROUTED_FULLY ERRORS_IN_ROUTES} [lindex $args end]]] }
 proc get_pins {args} { if {$::GUASTO eq {pins}} { error finto }; lassign $args - c - f
   # la porta A legge e la B scrive
-  if {[string match {REF_PIN_NAME =~ DOUT_A\* && IS_CONNECTED} $f]} { return {p1 p2 p3} }; if {[string match {REF_PIN_NAME == RDB_WR_?} $f]} { return "$c/[lindex $f 2]" }; return {} }
+  if {[string match {REF_PIN_NAME =~ DOUT_A\* && IS_CONNECTED} $f]} { return {p1 p2 p3} }; if {[string match {REF_PIN_NAME == RDB_WR_?} $f]} { return "$c/[lindex $f 2]" }
+  if {$f eq {REF_PIN_NAME =~ ADDR_A*}} { return "$c/ADDR_A\[0\] $c/ADDR_A\[1\] $c/ADDR_A\[2\]" }; return {} }
 proc get_property {p o} { global ORD REF
   if {$p eq "NAME"} { return $o }
   if {$p eq "REF_NAME"} { return [dict get $REF $o] }
-  if {$p eq "LOGIC_VALUE"} { return [expr {[string match */RDB_WR_A $o] ? "zero" : "unknown"}] }
+  if {$p eq "LOGIC_VALUE"} { return [expr {[string match */RDB_WR_A $o] || [string match {*ADDR_A\[2\]} $o] ? "zero" : "unknown"}] }
   set k [lsearch {STARTPOINT_PIN ENDPOINT_PIN SLACK REQUIREMENT} $p]
   set r {}
   foreach x $o { if {$k >= 0} { lappend r [lindex $ORD [string range $x 1 end] $k] } else { lappend r 7 } }
@@ -202,8 +209,8 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
 '''
 
 
-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL):
-    """rapporti.tcl con quei percorsi: le righe FNX."""
+def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f'):
+    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera"""
     with tempfile.TemporaryDirectory() as t:
         for d in dcp:
             with open(os.path.join(t, f'fnx_cl_f2.fnx.{d}.dcp'), 'w') as f:
@@ -212,7 +219,7 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
             graffe = lambda x: '{' + x + '}'
             f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset STRADE {graffe(strade)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset ORD {\n'
                     + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} 4.000' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
-                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita]\nsource {tcl}\n')
+                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia}]\nsource {tcl}\n')
         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
@@ -363,25 +370,47 @@ def shell(pezzo, percorsi, tcl=TCL):
 
 def memorie(pezzo, percorsi, tcl=TCL):
     """i core e le loro URAM contati nel circuito, anche quando ne manca uno"""
-    def dice(cell):
-        return [x.removeprefix('FNX|memorie|') for x in corri(cell, percorsi, tcl=tcl) if x.startswith('FNX|memorie|')]
+    def dice(cell, chiesta='2 2 16384 f'):
+        """le righe delle memorie, quella della taglia, e che cosa non va: se qualcosa non va, la riga della regola conta un errore"""
+        righe = corri(cell, percorsi, tcl=tcl, taglia=chiesta)
+        male = [x.partition('|taglia|')[2] for x in righe if x.startswith('FNX|rapporti_errore|taglia|')]
+        finale = next(x for x in righe if x.startswith('FNX|regola|finale|'))
+        assert f'|errori={len(male)}|' in finale and ended(righe) == ('unreadable' if male else None), (male, finale)
+        return [x.removeprefix('FNX|memorie|') for x in righe if x.startswith('FNX|memorie|')], next((x for x in righe if x.startswith('FNX|taglia_costruita|')), ''), ' '.join(male)
     r = random.Random(1)
     cell = tipi(pezzo, r)
     core = lambda k: f'/g_core[{k}].'
     dati = re.compile(r'(mem)_reg_uram_\d+$')
-    porte = 'g_core[0].u_core/im_reg_uram_0|porta A: uscite collegate 3, RDB_WR zero|porta B: uscite collegate 0, RDB_WR unknown'
-    # tutto giusto; 32.768 parole, cioè due URAM di dati; un core in meno; i dati del core 2 non sono nelle URAM; nemmeno il programma del core 1
-    casi = ((cell, 4, '4 core con 2 (programma 1, dati 1)', '0|'),
-            (tipi(pezzo, r, 2), 4, '4 core con 3 (programma 1, dati 2)', '0|'),
-            ({n: x for n, x in cell.items() if core(3) not in n}, 3, '3 core con 2 (programma 1, dati 1)', '0|'),
-            ({n: x for n, x in cell.items() if not (core(2) in n and dati.search(n))}, 4, '1 core con 1 (programma 1, dati 0), 3 core con 2 (programma 1, dati 1)', '1|2'),
-            ({n: x for n, x in cell.items() if not (core(1) in n and '/im_reg_uram' in n)}, 4, '1 core con 1 (programma 0, dati 1), 3 core con 2 (programma 1, dati 1)', '0|'))
-    for c, quanti, urams, senza in casi:
-        righe = dice(c)
+    porte = 'g_core[0].u_core/im_reg_uram_0|porta A: uscite collegate 3, RDB_WR zero, indirizzo 2 bit|porta B: uscite collegate 0, RDB_WR unknown, indirizzo 0 bit'
+    doppi = tipi(pezzo, r, 2)
+    senza2 = {n: x for n, x in cell.items() if not (core(2) in n and dati.search(n))}
+    tre = {n: x for n, x in cell.items() if core(3) not in n}
+    uno, due = '4 core con 2 (programma 1, dati 1)', '1 core con 1 (programma 1, dati 0), 3 core con 2 (programma 1, dati 1)'
+    # tutto giusto; 32.768 parole, cioè due URAM di dati; un core in meno; i dati del core 2 non sono nelle URAM; nemmeno il programma del core 1.
+    # E di ognuno: la taglia chiesta, i core con la memoria e le URAM che si contano, e che cosa si deve leggere se non è quella chiesta
+    casi = ((cell, 4, uno, '0|', '2 2 16384 f', '4 con la memoria, 8', ''),
+            (cell, 4, uno, '0|', '4 1 1024 f', '4 con la memoria, 8', ''),
+            (doppi, 4, '4 core con 3 (programma 1, dati 2)', '0|', '2 2 32768 f', '4 con la memoria, 12', ''),
+            (senza2, 4, due, '1|2', '2 2 16384 b', '3 con la memoria, 7', ''),
+            (doppi, 4, '4 core con 3 (programma 1, dati 2)', '0|', '2 2 16384 f', '4 con la memoria, 12', 'core 0: URAM 1+2, attese 1+1; core 1'),
+            ({n: x for n, x in doppi.items() if not (core(2) in n and n.endswith('mem_reg_uram_1'))}, 4, '1 core con 2 (programma 1, dati 1), 3 core con 3 (programma 1, dati 2)', '0|',
+             '2 2 32768 f', '4 con la memoria, 11', 'chiesta: core 2: URAM 1+1, attese 1+2'),
+            (tre, 3, '3 core con 2 (programma 1, dati 1)', '0|', '2 2 16384 f', '3 con la memoria, 6', 'chiesta: core 3 assente'),
+            (cell, 4, uno, '0|', '3 1 16384 7', '4 con la memoria, 8', 'chiesta: core 3 in più'),
+            (senza2, 4, due, '1|2', '2 2 16384 f', '3 con la memoria, 7', 'chiesta: core 2: URAM 1+0, attese 1+1'),
+            (senza2, 4, due, '1|2', '2 2 16384 d', '3 con la memoria, 7', 'chiesta: core 1: URAM 1+1, attese 1+0; core 2: URAM 1+0, attese 1+1'),
+            ({n: x for n, x in cell.items() if not (core(1) in n and '/im_reg_uram' in n)}, 4, '1 core con 1 (programma 0, dati 1), 3 core con 2 (programma 1, dati 1)', '0|',
+             '2 2 16384 f', '4 con la memoria, 7', 'chiesta: core 1: URAM 0+1, attese 1+1'))
+    for c, quanti, urams, senza, chiesta, contate, detto in casi:
+        righe, taglia, male = dice(c, chiesta)
         assert righe[:2] == [f'core contati={quanti}|URAM per core: {urams}', f'core senza dati in URAM={senza}'], righe
         assert any(x.endswith(porte) for x in righe[2:]) and all('porta A: ' in x and '|porta B: ' in x for x in righe[2:]), righe
+        nx, ny, parole, maschera = chiesta.split()
+        assert taglia == f'FNX|taglia_costruita|chiesti {int(nx) * int(ny)} core, {int(maschera, 16).bit_count()} con la memoria di {parole} parole|contati {quanti} core, {contate} URAM', taglia
+        assert detto in male and bool(detto) == bool(male), (detto, male)
+    assert dice(cell, '2 2 16384')[2] == 'taglia chiesta non passata'
     n = next(n for n in cell if n.endswith('/x_w_reg'))
-    assert any('URAM in un altro pezzo: coda' in x for x in dice({**cell, n: 'URAM288'}))
+    assert any('URAM in un altro pezzo: coda' in x for x in dice({**cell, n: 'URAM288'})[0])
 
 
 def main():
@@ -449,7 +478,7 @@ def main():
         righe = corri(cell, percorsi, guasto=broken)
         assert any('rapporti_errore' in x or 'clock assente' in x for x in righe) and ended(righe) == reads, broken
     righe = corri(cell, percorsi, guasto='pins')
-    assert any('rapporti_errore|memorie|' in x for x in righe) and righe[-2].endswith('errori=0|post_route: collegato tutto') and ended(righe) is None, righe[-4:]
+    assert any('rapporti_errore|porte|' in x for x in righe) and righe[-2].endswith('errori=0|post_route: collegato tutto') and ended(righe) is None, righe[-4:]
     # registro sconosciuto: conta come solo v4 e si dice il nome
     n = PREF + 'u_m/u_m4/u_nuovo/x_reg[0]'
     p2, per2 = {**pezzo, n: 'altro'}, percorsi + [(per['banco'][0] + '/C', n + '/D', -9.0), (n + '/C', per['banco'][1] + '/D', -8.5)]

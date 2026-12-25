@@ -19,6 +19,7 @@ os.environ.setdefault('FNXS_BUILD', os.path.join(BUILD, 'cores'))              #
 sys.path.insert(0, SHELL_TESTS)
 import cores  # noqa: E402
 import patches  # noqa: E402
+import programs  # noqa: E402
 
 real_cores = cores.real_cores
 C4, prove4, rtl4 = real_cores.C4, real_cores.prove4, real_cores.rtl4
@@ -112,6 +113,8 @@ BROKEN = {             # the real circuit with one thing wrong: what an FPGA tha
     'the state opens one Vcycle early': (CORE + 'fnx4_consegna.sv', "(d_k == 1 && s_tipo != T_STATO);", "(d_k == 1);"),
     'does not look at the position': (EXCHANGE + 'fnxs_receive.sv', "r1_d[55:32] == t_pos[r1_t] + 24'(r1_i)", "1'b1"),
     'does not look at the room in the ring': (EXCHANGE + 'fnxs_send.sv', "wire          t_full = t_used + 24'(t_lines) > (24'd1 << ring_a);", "wire          t_full = 1'b0;"),
+    'the pause lasts one cycle': (CORE + 'fnx4_passo.sv', '(HMAX > 1) ? HMAX - 1 : 0', '0'),
+    'does not look at the CRC of the credits alone': (EXCHANGE + 'fnxs_receive.sv', 'crc_advance(m_s) == m_u;', '(m_n == 0 || crc_advance(m_s) == m_u);'),
 }
 
 
@@ -164,108 +167,15 @@ def library(conf, W, lim, broken=None):
 
 
 # ------------------------------------------------------------------ a program, its recording, its replay
-def early(c, V=400):
-    """2 FPGAs: 0 sends its state at the beginning of the Vcycle and reads that of 1 at the end; 1 waits for the host, reads the state of 0 late and sends at
-    the end. So the lot of k from 0 finds 1 still in k - 1, and must wait (ISA v4 §5.2)."""
-    L = c['L']
-    zero = [(0, 'ADD', dict(rd=10, a=10, b=1)), (L, 'XSEND', dict(slot=0, a=10)), (V - 4 * L, 'XRCV', dict(rd=20, posto=0)), (V - 3 * L, 'ADD', dict(rd=11, a=11, b=20))]
-    one = [(V - 6 * L, 'XRCV', dict(rd=20, posto=0)), (V - 6 * L + 1, 'XRCV', dict(rd=21, posto=1)), (V - 5 * L, 'ADD', dict(rd=12, a=11, b=20)), (V - 5 * L + 1, 'ADD', dict(rd=11, a=11, b=20)),
-           (V - 4 * L + 1, 'XSEND', dict(slot=1, a=11)), (V - 3 * L + 2, 'XSEND', dict(slot=2, a=12))]
-    lots = [dict(tipo='stato', da=0, a=1, scadenza=0, voci=[dict(casella=0, stato=['b', 0], posti=[[0, 0]])]),
-            dict(tipo='stato', da=1, a=0, scadenza=V - 5 * L, voci=[dict(casella=1, stato=['a', 0], posti=[[0, 0]])]),
-            dict(tipo='ingresso', da='host', a=1, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 1]])]),
-            dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2, uscita=['o', 0])])]
-    doc, code = prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=L), {(0, 0): zero, (1, 0): one}, lots, F=2, Q=2, vcpl=V, ingr=dict(i=dict(w=16)), uscite=dict(o=dict(w=16, parole=[[1, 0, 12]])),
-                              registri=dict(b=dict(w=16, padrone=[[0, 0, 10]], copie=[]), a=dict(w=16, padrone=[[1, 0, 11]], copie=[]), c=dict(w=16, padrone=[[0, 0, 11]], copie=[])),
-                              cassetta={(1, 0): [[0, 5]], (0, 0): [[0, 3]]})
-    first = {(0, 0): [[10, 5], [11, 1]], (1, 0): [[11, 3]]}
-    for x in doc['core']:
-        x['init'] = [[1, 7919], *first.get((x['fpga'], x['core']), [])]
-    return doc, code
-
-
-def long_lots(c, N=1056, IN=40, OUT=70, V=4500):
-    """2 FPGAs, and lots of 33 lines, as many as 6 cores can take: more than the 8-20 of the big circuits (a Rocket of 64 cores), and more than a counter of 5 bits.
-    The random programs have at most 12 entries in a lot. Each FPGA adds to its N registers those that the other has sent; 0 also adds a long input, 1 also gives a
-    long output. The Vcycle is long too, and 1 sends at its end: counters of 10 and of 12 bits are not enough."""
-    nc, regs, lots, boxes, init = c['NX'] * c['NY'], {}, [], {}, {}
-    code = {(f, core): [] for f in (0, 1) for core in range(nc)}
-    first = lambda f, q: 1000 * f + 3 * q + 1                                  # noqa: E731
-    top, R = -(-N // nc), 20                                                   # the places of the state in a core; its registers start from R, those before are used in turn
-    adds = lambda f, core, k: code[f, core].extend([(300 + 2 * k, 'XRCV', dict(rd=2 + k % 16, posto=k)), (315 + 2 * k, 'ADD', dict(rd=R + k, a=R + k, b=2 + k % 16))])      # noqa: E731
-    sends = (1000, V - 500)
-    for f in (0, 1):
-        for q in range(N):
-            core, k = q % nc, q // nc
-            adds(f, core, k)
-            code[f, core].append((sends[f] + 2 * k, 'XSEND', dict(slot=2000 * f + q, a=R + k)))
-            boxes.setdefault((f, core), []).append([k, first(1 - f, q)])
-            init.setdefault((f, core), [[1, 7919]]).append([R + k, first(f, q)])
-            regs[f'r{f}_{q}'] = dict(w=16, padrone=[[f, core, R + k]], copie=[])
-        lots.append(dict(tipo='stato', da=f, a=1 - f, scadenza=290, voci=[dict(casella=2000 * f + q, stato=[f'r{f}_{q}', 0], posti=[[q % nc, q // nc]]) for q in range(N)]))
-    for q in range(IN):                                                        # after the state, in the same way
-        core, k = q % nc, top + q // nc
-        adds(0, core, k)
-        init[0, core].append([R + k, 0])
-        regs[f'i{q}'] = dict(w=16, padrone=[[0, core, R + k]], copie=[])
-    lots.append(dict(tipo='ingresso', da='host', a=0, scadenza=290, voci=[dict(ingresso=['i', q], posti=[[q % nc, top + q // nc]]) for q in range(IN)]))
-    for q in range(OUT):
-        core, k = q % nc, q // nc
-        code[1, core] += [(sends[1] - 99 + 2 * k, 'ADD', dict(rd=R + top + k, a=R + k, b=1)), (sends[1] + 1 + 2 * k, 'XSEND', dict(slot=5000 + q, a=R + top + k))]
-    lots.append(dict(tipo='uscita', da=1, a='host', voci=[dict(casella=5000 + q, uscita=['o', q]) for q in range(OUT)]))
-    doc, code = prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=2, Q=2, vcpl=V, registri=regs, cassetta=boxes, ingr=dict(i=dict(w=16 * IN)),
-                              uscite=dict(o=dict(w=16 * OUT, parole=[[1, q % nc, R + top + q // nc] for q in range(OUT)])))
-    for x in doc['core']:
-        x['init'] = init[x['fpga'], x['core']]
-    return doc, code
-
-
-def many_lots(c, F=8, PER=8, V=700):
-    """8 FPGAs that run on, and 57 lots in each direction of each one (the circuit takes 64): 8 for each of the others and one of the host. The random programs of 8 FPGAs
-    have at most 18. Each lot is one register: the sum of what it was and of the value that came in the lot of the same number from the same FPGA."""
-    nc, regs, lots, boxes, init = c['NX'] * c['NY'], {}, [], {}, {}
-    code = {(f, core): [] for f in range(F) for core in range(nc)}
-    first = lambda f, q: 100 * f + 7 * q + 1                                   # noqa: E731
-    others = {f: [(g, i) for i in range(PER) for g in range(F) if g != f] for f in range(F)}
-    for f in range(F):
-        for q, (g, i) in enumerate(others[f]):
-            core, k = q % nc, q // nc
-            there = others[g].index((f, i))                                    # the same lot, seen from the other one
-            half = 60 if i < PER // 2 else 380                                 # half of them are read early and sent late, the others the other way round
-            code[f, core] += [(half + 2 * k, 'XRCV', dict(rd=100 + k, posto=k)), (half + 40 + 2 * k, 'ADD', dict(rd=20 + k, a=20 + k, b=100 + k)),
-                              (half + 100 + 2 * k, 'XSEND', dict(slot=100 * f + q, a=20 + k))]
-            boxes.setdefault((f, core), []).append([k, first(g, there)])
-            init.setdefault((f, core), [[1, 7919]]).append([20 + k, first(f, q)])
-            regs[f'r{f}_{q}'] = dict(w=16, padrone=[[f, core, 20 + k]], copie=[])
-            lots.append(dict(tipo='stato', da=f, a=g, scadenza=half - 10, voci=[dict(casella=100 * f + q, stato=[f'r{f}_{q}', 0], posti=[[there % nc, there // nc]])]))
-        code[f, 0] += [(61, 'XRCV', dict(rd=200, posto=200)), (101, 'ADD', dict(rd=201, a=201, b=200)), (620, 'ADD', dict(rd=202, a=201, b=20)), (640, 'XSEND', dict(slot=1000 + f, a=202))]
-        init[f, 0].append([201, 0])
-        regs[f'i{f}'] = dict(w=16, padrone=[[f, 0, 201]], copie=[])
-        lots.append(dict(tipo='ingresso', da='host', a=f, scadenza=50, voci=[dict(ingresso=[f'i{f}_in', 0], posti=[[0, 200]])]))
-        lots.append(dict(tipo='uscita', da=f, a='host', voci=[dict(casella=1000 + f, uscita=[f'o{f}', 0])]))
-    doc, code = prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=F, Q=2, vcpl=V, registri=regs, cassetta=boxes, ingr={f'i{f}_in': dict(w=16) for f in range(F)},
-                              uscite={f'o{f}': dict(w=16, parole=[[f, 0, 202]]) for f in range(F)})
-    for x in doc['core']:
-        x['init'] = init[x['fpga'], x['core']]
-    return doc, code
-
-
-VCYCLES = {'early': 70, 'long': 12, 'many': 20}                                            # early: more than a counter of 6 bits; the others: as many as the test asks
-
-
 class Recorded:
-    """One run of a program (`early`, `long`, `many`, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
+    """One run of a program (one of programs.py, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
 
     def __init__(self, folder, kind, seed, n, vcycles, conf=None, bus=None):
-        r, vcycles = random.Random(f'record {kind} {seed} {n}'), VCYCLES.get(kind, vcycles)
-        self.conf = conf or (dict(NX=3, NY=2, L=4, DP=2, DT=2) if kind == 'long' else real_cores.CONF[seed % len(real_cores.CONF)])
+        r, vcycles = random.Random(f'record {kind} {seed} {n}'), programs.OURS[kind][1] if kind in programs.OURS else vcycles
+        self.conf = conf or (programs.OURS[kind][2] if kind in programs.OURS else real_cores.CONF[seed % len(real_cores.CONF)])
         c = self.conf
-        if kind == 'early':
-            doc, code = early(c)
-        elif kind == 'long':
-            doc, code = long_lots(c)
-        elif kind == 'many':
-            doc, code = many_lots(c)
+        if kind in programs.OURS:
+            doc, code = programs.OURS[kind][0](c)
         elif kind == 'dense':
             doc, code, _ = prove4.denso4.genera(seed, NX=c['NX'], NY=c['NY'], L=c['L'], fermata=r.random() < .8, densita=r.choice([1, .9]), F=n)
         else:
@@ -275,11 +185,11 @@ class Recorded:
         index = lambda x: -1 if x == 'host' else x                             # noqa: E731
         self.sizes = dict(fpgas=m.p.F, vcycles=0, period=m.p.vcpl, lines=max((len(x['voci']) + 31) // 32 for x in m.p.lotti), copies=m.p.Q,
                           received=max(sum(index(x['a']) == f for x in m.p.lotti) for f in range(m.p.F)), sent=max(sum(index(x['da']) == f for x in m.p.lotti) for f in range(m.p.F)))
-        self.mask = r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
+        self.mask = 0xFFFF if kind == 'stop' else r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
         m.corsa(vcycles, ingressi=prove4.ingressi(m, seed), maschera=self.mask)
         m.svuota()
         self.asked, self.done = vcycles, m.fatti
-        self.sizes['vcycles'] = m.fatti
+        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, delivery=max(map(len, m.car.consegna.values())), collection=max(map(len, m.car.raccolta.values())))
         self.path = os.path.join(folder, f'{kind}-{seed}-{n}.fnxr')
         m._bene(m.v.v_save(m.b, self.path.encode(), self.done, self.mask))
         m.confronta_n1()

@@ -23,17 +23,19 @@
 // sono; le righe 99-149 (PCIS e OCL spenti) sono sostituite dalla CL della fase 3 (rtl/fnx_cl.sv). Il file del
 // template non è cambiato.
 // This is the top of the v4 machine, changed by hand from then on (the one of phase 3 is still fase3/f2/fnx_cl_f2.sv). The PCIM section
-// (all zeros) gave way to exchange_shell, the OCL goes through it, and the sizes of the v4 machine are parameters.
+// (all zeros) gave way to exchange_shell, the OCL goes through it, and the sizes of the v4 machine are parameters: the four that a synthesis chooses come from fnx4_sizes.vh.
 //====================================================================================
+
+`include "fnx4_sizes.vh"
 
 module fnx_cl_f2
     #(
       parameter EN_DDR = 0,
       parameter EN_HBM = 0,
-      parameter int NX = 8, parameter int NY = 8,
+      parameter int NX = `FNX4_NX, parameter int NY = `FNX4_NY,
       parameter int L = 14,
-      parameter int W = 16384,
-      parameter logic [2047:0] MEM_MASK = '1,
+      parameter int W = `FNX4_W,
+      parameter logic [2047:0] MEM_MASK = `FNX4_MEM_MASK,
       parameter int DP = 3, parameter int DT = 2,
       parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
       parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096

@@ -10,10 +10,10 @@ the real folders (`core-v4/rtl/`, `core-v4-shell/rtl/`, `docs/rtl-fpga/cl-v4-mer
 | `make_rtl.py` | the list of the files for the tests. `--check`: none has changed since the hashes were written, and the files of the CL are those that go to AWS (`core-v4-shell/sorgenti.txt`). Without arguments, after a change made on purpose: writes the hashes again. It does not make any circuit any more |
 | `frozen/` | copies that are **not** the circuit: see its README |
 | `run_tests.py`, `run_faults.py` | the tests, and the faults that they must see. The long ones run on GitHub Actions: one machine for each line of `github/run.txt` |
-| `space.py` | Yosys: block RAMs, URAMs, longest path, signals driven twice in the top |
+| `space.py` | Yosys: block RAMs, URAMs, longest path against the core before the URAMs and the one of E2, the paths of the queue, signals driven twice in the top |
 | `lint.sh` | the top on the ports of AWS, with no warning from our files |
 | `XCL_RTL` | a folder: a file in it takes the place of the real one with the same name. It is how one fault at a time is tried |
-| `bench/` | `cl_cores.py`, `cl_patches.py`, `cl_top.sv`: programs on 1 to 4 whole CLs. `core_alone.py`: the core. `bridge.py`, `reset_bench.cpp`: the bridge and register 0x30 |
+| `bench/` | `cl_cores.py`, `cl_patches.py`, `cl_top.sv`: programs on 1 to 4 whole CLs. `core_alone.py`: the core, against the model and side by side with the two cores before it (`pair`: before the URAMs; `pair-e2`: before the queue went to LUTs). `bridge.py`, `reset_bench.cpp`: the bridge and register 0x30 |
 | `results/` | last run of each |
 
 New in the registers of the CL (OCL): **0x30**, bit 0 = 1 holds machine and cores in reset, the bridge and the exchange go on. The host writes 1, reads it

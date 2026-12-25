@@ -1,0 +1,37 @@
+# GitHub Actions run 51620239675, commit 889d1d62, job 3x3-checks
+0 low SEEN: DIFFERENT: cycle 31, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/frontend/s2_btb_resp_bits_entry
+0 many SEEN: DIFFERENT: cycle 3, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/frontend/s2_btb_resp_bits_entry
+0 random NOT SEEN
+1 low NOT SEEN
+1 many NOT SEEN
+1 random NOT SEEN
+2 low SEEN: DIFFERENT: cycle 30, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/egress_unit_2_to_3/q/enq_ptr_value
+2 many SEEN: DIFFERENT: cycle 3, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/egress_unit_2_to_3/q/enq_ptr_value
+2 random SEEN: DIFFERENT: cycle 30, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/egress_unit_2_to_3/q/enq_ptr_value
+3 low NOT SEEN
+3 many SEEN: DIFFERENT: cycle 49, 5 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_15/routers/input_unit_2_from_16/states_3_vc_sel_1_3
+3 random NOT SEEN
+4 low NOT SEEN
+4 many NOT SEEN
+4 random NOT SEEN
+5 low NOT SEEN
+5 many NOT SEEN
+5 random NOT SEEN
+6 low SEEN: DIFFERENT: cycle 25, 5 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_4/routers/egress_unit_1_to_8/q/ram_ext/Memory
+6 many SEEN: DIFFERENT: cycle 1, 5 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_4/routers/egress_unit_1_to_8/q/ram_ext/Memory
+6 random SEEN: DIFFERENT: cycle 10, 5 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_4/routers/egress_unit_1_to_8/q/ram_ext/Memory
+7 low SEEN: DIFFERENT: cycle 20, 3 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_7/routers/output_unit_0_to_16/states_4_occupied
+7 many SEEN: DIFFERENT: cycle 3, 3 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_7/routers/input_unit_0_from_16/states_4_vc_sel_3_0
+7 random SEEN: DIFFERENT: cycle 13, 2 words, first in anticipa/29384
+8 low NOT SEEN
+8 many NOT SEEN
+8 random NOT SEEN
+9 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/frontend/btb/stack_1
+9 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/frontend/btb/stack_1
+9 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/frontend/btb/stack_1
+10 low NOT SEEN
+10 many NOT SEEN
+10 random NOT SEEN
+11 low NOT SEEN
+11 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_1/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_7_valid_0
+11 random NOT SEEN

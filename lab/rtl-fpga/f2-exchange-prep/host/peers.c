@@ -168,7 +168,7 @@ int peers_send(struct peers *s, int me, int to, uint16_t lot, uint16_t run, uint
   for (uint32_t i = 0; i < credits; i++) put16(message + 32 + 2 * i, w->give[w->give_r++ % PEERS_CREDITS]);
   if (lines) memcpy(message + 64, data, 64 * (size_t)lines);
   close_header(message, lines);
-  int bad = f->fault.kind != PEERS_GOOD && f->fault.kind != PEERS_LOST_CREDIT && f->fault.to == to && !f->repair.wait;
+  int bad = f->fault.kind != PEERS_GOOD && f->fault.kind != PEERS_LOST_CREDIT && f->fault.to == to && !f->repair.wait && (!f->fault.only_credits || !lines);
   if (bad) spoil(f, w, message, lines + 1);
   else write_lines(w->out, ring_lines(f), w->tail, message, lines + 1);
   w->tail = (w->tail + 1 + lines) & MASK24;

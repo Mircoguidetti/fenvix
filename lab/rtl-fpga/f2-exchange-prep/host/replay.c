@@ -151,8 +151,10 @@ void replay_begin(struct replay *r, uint16_t run) {
     r->session = r->host->session;
     memset(r->rung, 0, sizeof r->rung);
     memset(r->in_flight, 0, r->rec->h.lots * sizeof(int));
+    memset(r->moved, 0, sizeof r->moved);
   }
-  r->keeper = r->late = r->teller = -1; r->kept_n = 0; r->last_moment = 0;
+  if (r->wrong_credits == 2 && r->peers->fpga[r->teller].fault.only_credits) r->peers->fpga[r->teller].fault = (struct peer_fault){0};           /* it has sent none */
+  r->keeper = r->late = r->teller = -1; r->kept_n = 0; r->last_moment = r->wrong_credits = 0;
   for (int p = 0; p < 9; p++) { r->next[p] = r->whole[p] = r->stops[p] = 0; memset(r->have[p], 0, r->vcycles * sizeof(uint32_t)); count_whole(r, p); }
   for (size_t i = 0; i < (size_t)r->vcycles * r->rec->h.lots; i++) r->expected[i] &= ~ARRIVED;
 }
@@ -199,6 +201,7 @@ static int arrived(struct replay *r, int p, const struct fnxs_lot *l) {
   if (copies > r->rec->h.copies) return wrong(r, "lot %d for %s, Vcycle %u: %u copies without a credit, %u allowed", i, name(p, s), l->k, copies, r->rec->h.copies);
   *seat |= ARRIVED;
   r->have[p][l->k]++;
+  r->moved[p][1] += 1 + l->lines;
   r->stops[p] += t->type == STOP_LOT;
   count_whole(r, p);
   r->lots_checked++; r->words_checked += (uint64_t)t->entries;
@@ -228,6 +231,10 @@ static int last_moment(const struct replay *r, uint32_t k) {
 static int send_some(struct replay *r, int p) {
   uint8_t d[FNXS_MAX_LINES * 64];
   int sent = 0;
+  if (p == r->teller && r->wrong_credits == 1 && r->next[p] >= r->wrong_at) {
+    r->peers->fpga[p].fault = (struct peer_fault){.kind = r->wrong_kind, .to = r->real, .repair_after = UINT32_MAX, .only_credits = 1, .flip = r->wrong_bit};
+    r->wrong_credits = 2;
+  }
   for (; r->next[p] < r->todo_n[p]; r->next[p]++, sent++) {
     const struct rec_message *m = &r->rec->message[r->todo[p][r->next[p]]];
     const struct rec_lot *t = &r->rec->lot[m->lot];
@@ -238,12 +245,13 @@ static int send_some(struct replay *r, int p) {
     if (r->in_flight[m->lot] >= (int)r->rec->h.copies) break;
     memset(d + 64 * (size_t)(lines - 1), 0xAD, 64);
     memcpy(d, r->rec->word + m->word, 2 * (size_t)t->entries);
-    int wrong_one = p == r->teller && r->next[p] == r->wrong_at;
-    if (wrong_one) r->peers->fpga[p].fault = (struct peer_fault){r->wrong_kind, r->real, UINT32_MAX, r->wrong_bit};
+    int wrong_one = p == r->teller && !r->wrong_credits && r->next[p] == r->wrong_at;
+    if (wrong_one) r->peers->fpga[p].fault = (struct peer_fault){.kind = r->wrong_kind, .to = r->real, .repair_after = UINT32_MAX, .flip = r->wrong_bit};
     int gone = p == FNXS_HOST ? fnxs_send(r->host, r->real, number, run, m->k, lines, d) : peers_send(r->peers, p, r->real, number, run, m->k, lines, d);
     if (gone < 0) return wrong(r, "a lot of the recording cannot be sent: is the exchange on?");
     if (!gone) { if (wrong_one) r->peers->fpga[p].fault.kind = PEERS_GOOD; break; }
     r->in_flight[m->lot]++;
+    r->moved[p][0] += 1 + lines;
     r->lots_sent++;
   }
   return sent;
@@ -370,7 +378,7 @@ static uint32_t first_from(const struct replay *r, int p, uint32_t k) {
  * of the way. The wrong one not in the rounds with lots before the start, where it would stay wrong for too long */
 static void choose_trial(struct replay *r, uint32_t trial) {
   static const int kinds[3] = {PEERS_BAD_CRC, PEERS_OLD_SESSION, PEERS_OLD_PLACE};
-  static const unsigned bits[3] = {13, 34, 28};                                /* of the CRC; of the last line; of the CRC */
+  static const unsigned bits[4] = {13, 34, 28, 5};                             /* of the CRC; of the last line; of the CRC; of the CRC of a message of credits alone */
   if (!trial) { r->next_keeper = r->next_late = r->next_teller = 0; (void)next_one(r, &r->next_keeper, gets); }                   /* one ahead of the late one */
   r->keeper = next_one(r, &r->next_keeper, gets);                              /* each of the two goes round all of its own, whatever the other does */
   r->late = next_one(r, &r->next_late, sends);
@@ -378,7 +386,8 @@ static void choose_trial(struct replay *r, uint32_t trial) {
   if (trial < REPLAY_TRIALS && trial % 2 == 0) r->teller = next_one(r, &r->next_teller, fake_sends);
   if (r->teller >= 0) {
     r->wrong_kind = kinds[trial / 2 % 3];
-    r->wrong_bit = bits[trial / 6 % 3];
+    r->wrong_bit = bits[trial / 6 % 4];
+    r->wrong_credits = trial / 6 % 4 == 3;
     r->wrong_at = first_from(r, r->teller, r->vcycles / 3);
     if (r->wrong_at == r->todo_n[r->teller]) r->wrong_at = 0;
   }
@@ -436,6 +445,15 @@ static int look_longer(struct replay *r, const struct replay_board *b, uint64_t 
   } while (now - start < REPLAY_QUIET_US || (who < 9 && now - start < stall_us));
   char s[16];
   return who < 9 ? wrong(r, "%s cannot read a message that the real one has sent", name(who, s)) : 0;
+}
+
+uint64_t replay_positions(const struct replay *r) {
+  uint64_t least = ~0ull;
+  for (int p = 0; p < 9; p++) {
+    if (sends(r, p) && r->moved[p][0] < least) least = r->moved[p][0];
+    if (gets(r, p) && r->moved[p][1] < least) least = r->moved[p][1];
+  }
+  return least == ~0ull ? 0 : least;
 }
 
 uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t rounds, uint16_t first_run, uint64_t stall_us) {

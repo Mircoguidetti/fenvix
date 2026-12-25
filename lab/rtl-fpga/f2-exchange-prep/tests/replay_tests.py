@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The jobs of the group `replay` of run_tests.py; each one is a program of its own.
+   replay_tests.py far                             the position in the rings goes over 16 bits: 200 rounds
    replay_tests.py sizes                           the programs of circuit_faults.py reach the sizes of the big circuits and of the contract
    replay_tests.py matrix <kind> <seed> <fpgas>       every FPGA in turn is the simulated one, 5 rounds over the turn of the run number
    replay_tests.py long <seed> <fpgas> <rounds>       many rounds in a row, exchange never turned off; prints cycles and memory
@@ -17,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import record_replay as rr  # noqa: E402
 
-VCYCLES, TRIALS = 30, 18                   # TRIALS: REPLAY_TRIALS of replay.h
+VCYCLES, TRIALS = 30, 24                   # TRIALS: REPLAY_TRIALS of replay.h
 HEADER, LOT, MESSAGE = struct.Struct('<10I'), struct.Struct('<6i'), struct.Struct('<3I')
 
 
@@ -44,6 +45,20 @@ def sizes(folder):
     import circuit_faults
     need(not circuit_faults.sizes(), 'the recorded programs are too small')
     return 'the recorded programs reach the sizes wanted'
+
+
+def far(folder):
+    """a fault that only many rounds show, because the position in the rings goes on from round to round; the right circuit goes as far"""
+    import circuit_faults
+    name = 'ours, 16 bits of the position in the ring'
+    rr.BROKEN[name] = circuit_faults.all_faults()[name]
+    rec, out = rr.Recorded(folder, 'long', 0, 2, VCYCLES), []
+    for broken in (name, None):
+        p = rr.Replay(rec, 0, 1, every=200, broken=broken)
+        out.append(p.many(200, 1)[0])
+        p.stop() if out[-1] == 200 else None
+    need(TRIALS < out[0] < 200 and out[1] == 200, f'rounds: {out}')
+    return f'16 bits of the position: stopped at round {out[0]}; the right circuit goes on for {out[1]}'
 
 
 def matrix(folder, kind, seed, n):
@@ -158,9 +173,9 @@ UNSEEN = {'does not look at the room in the ring': 'the lots in flight take 24 l
 def broken(folder, seed, n, which):
     """The real circuit broken in one way of record_replay.BROKEN (0: as it is), replayed as a user would (REPLAY_TRIALS rounds, nobody slow), every FPGA in
     turn the real one: says how many times it is seen, and at least once it must be. The program matters: 32 3 is stopped by its stop lot after 2 Vcycles,
-    too few for the credits; the others never stop by themselves; `early 2`, `long 2` and `many 8` are those of record_replay.py"""
-    rec = rr.Recorded(folder, seed if seed in ('early', 'long', 'many') else 'dense', 0 if seed in ('early', 'long', 'many') else int(seed), int(n), VCYCLES)
-    seed = 0 if seed in ('early', 'long', 'many') else int(seed)
+    too few for the credits; the others never stop by themselves; `early 2`, `long 2`, `pauses 2`, `many 8` are those of programs.py"""
+    rec = rr.Recorded(folder, seed if seed in rr.programs.OURS else 'dense', 0 if seed in rr.programs.OURS else int(seed), int(n), VCYCLES)
+    seed = 0 if seed in rr.programs.OURS else int(seed)
     name = (None, *rr.BROKEN)[int(which)]
     seen, tried, why = 0, [(real, every) for real in range(rec.n) for every in (1, 200)], ''
     for real, every in tried:
@@ -195,7 +210,7 @@ def halfway(folder, seed, n):
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as d:
         try:
-            print('ok   ', {'matrix': matrix, 'sizes': sizes, 'long': long, 'faults': faults, 'broken': broken, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
+            print('ok   ', {'matrix': matrix, 'far': far, 'sizes': sizes, 'long': long, 'faults': faults, 'broken': broken, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
         except rr.Difference as e:
             print('FAIL ', *sys.argv[1:], str(e)[:700])
             sys.exit(1)

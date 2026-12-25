@@ -30,7 +30,6 @@ exchange, credits for a participant that is off
 exchange, bells repeated also to who is not there
 exchange, error 6 never
 exchange, false error 6: who went ahead stays marked
-core, consegna: lotto senza posti
 
 [halfway] acts only when the exchange or the cores are stopped with something on its way: the replay stops when nothing moves, and loads the cores again
 exchange, `idle` in the middle of a lot
@@ -48,15 +47,12 @@ core, consegna: ferma a metà dei passi
 core, consegna: ferma non guarda i registri verso i core
 core, consegna: prende la corsa vecchia
 core, copie in viaggio perse all'avvio
-core, fermata: resta per dopo
-core, parola della fermata non tenuta
-core, ingressi fermi aspettati
 core, raccolta: vuota con un passo in viaggio
 core, scolo: non aspetta la consegna
 core, scolo: non aspetta la pipeline
 core, scolo: non aspetta la raccolta
 
-[never so full] a queue, a buffer or a count that the programs, with at most Q copies of each lot, do not fill
+[never so full] a queue, a buffer or a count that the programs, with at most Q copies of each lot, do not fill; when it is full the values are wrong, or lots are lost
 exchange, message without room in the ring
 exchange, one credit more than 16
 exchange, more than 8 polls
@@ -71,6 +67,7 @@ exchange, `rx_pronto` ignored at the output
 exchange, `rx_pronto` ignored in the delivery
 core, agenda: due periodi avanti
 core, raccolta: copie oltre Q
+core, raccolta: una copia sola
 core, raccolta: fila dei lotti corta
 core, uscita: riga persa se la porta non è pronta
 
@@ -89,9 +86,6 @@ exchange, the credits alone leave only when there are no lots
 exchange, the credits for who has no room stop the others
 exchange, the polls always go before the lines
 exchange, the reader does not go round the participants
-core, pausa di un ciclo solo
-core, pausa: il conto non si carica
-core, raccolta: una copia sola
 
 [the bus] breaks a rule of the bus that the simulated memory forgives when its referee is silent: the real shell is what a real FPGA is tried with
 exchange, WLAST out of place
@@ -103,12 +97,16 @@ core, consegna: apre gli ingressi un periodo dopo
 core, consegna: decide coi confronti di prima (j)
 core, consegna: decide coi confronti di prima (j, ingressi)
 core, consegna: decide coi confronti di prima (stato, corsa)
-core, fine del periodo un ciclo prima
 core, raccolta: fine del periodo e ultimo passo insieme
 
-[too big] wants more than these circuits can take, or a run of more than 65,536 Vcycles
+[too long] wants a run of more than 65,536 Vcycles: a recording is much shorter, and each round starts again from 0
 core, N a 16 bit
 core, consegna: k senza giro
-core, consegna: 1.024 passi
-core, consegna: primo passo a 8 bit
-core, raccolta: 2.048 passi
+
+[many rounds] seen after more rounds than the first: the position goes on from round to round. A real run goes on until replay_positions() has passed 1 << 24;
+# here `replay_tests.py far` shows it with 200 rounds
+ours, 16 bits of the position in the ring
+
+[not used] the replay never uses or never reads it: still inputs; the register with the stop word, that the host already has from its lot
+core, ingressi fermi aspettati
+core, parola della fermata non tenuta
