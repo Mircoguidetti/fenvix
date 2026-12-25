@@ -4,7 +4,8 @@ The formula is uvm-packets/uvm_verdict.py, not changed. Today's bench and the lo
 UVM, by the rule written before measuring (PIANO.md, section 5): (d), processor time of the whole UVM program; middle = median; worst = highest repetition
 with today's bench at its lowest. (a), the work at the stops only, is printed beside. Trips and bytes are the measured ones of this link,
 plus one trip for each stop: in the FPGA the cycle with ack = 1 may need a trip of its own.
-Two values for Verilator on lr10 without a bench: 107.87 us per cycle (9.27 kHz, from a paper) and 50.25 (19.9 kHz, measured on AWS with 64 cores on 25/12/2026).
+Two values for Verilator on lr10 without a bench: 107.87 us per cycle (9.27 kHz, from a paper) and 50.10 (19.96 kHz, measured on a server with 64 cores:
+docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md, 25/12/2026). Engine: 2.8 and 3.4 are today's estimates at 210 and 250 MHz of the same sheet, 5.5 the goal.
 """
 import csv
 import importlib.util
@@ -15,8 +16,8 @@ import sys
 
 UP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'uvm-packets')
 OPS_LR10, READ, WRITE, GOAL = 2416819, 1600.0, 1900.0, 4.0       # as in uvm-packets/analyze.py
-CHIPS = (('9.27 kHz', 107.87), ('19.9 kHz', 1000 / 19.9))
-ENGINES = (2.8, 3.0, 5.5)                                        # times Verilator without a bench, each time against the same value of Verilator
+CHIPS = (('9.27 kHz', 107.87), ('19.96 kHz', 1000 / 19.96))
+ENGINES = (2.8, 3.4, 5.5)                                        # times Verilator without a bench, each time against the same value of Verilator
 
 
 spec = importlib.util.spec_from_file_location('uvm_verdict', f'{UP}/uvm_verdict.py')
