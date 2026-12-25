@@ -32,6 +32,8 @@ bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k not in (
 m = re.fullmatch(r"2048'h([0-9a-f]{1,512})", v['FNX_MASCHERA'])
 bad += [f"FNX_MASCHERA={v['FNX_MASCHERA'][:40]}: ci vuole 2048'h e poi cifre esadecimali minuscole"] * (not m and bool(v['FNX_MASCHERA']))
 bad += [f"FNX_MHZ={v['FNX_MHZ']}: ci vuole un numero con al più un decimale, come 200 o 187.5"] * (not re.fullmatch(r'[1-9][0-9]{2}([.][1-9])?', v['FNX_MHZ']) and bool(v['FNX_MHZ']))
+c = os.environ.get('FNX_MMCM_CASCADE', '')
+bad += [f'FNX_MMCM_CASCADE={c}: ci vuole 1, oppure niente'] * (c not in ('', '0', '1'))
 if not bad:
     x, y, w, mask = int(v['FNX_CORE_X']), int(v['FNX_CORE_Y']), int(v['FNX_PAROLE']), int(m[1], 16)
     con, uram = bin(mask).count('1'), x * y + bin(mask).count('1') * max(1, w // 16384)
@@ -42,7 +44,7 @@ if not bad:
     bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
     bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
-print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM')
+print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + ('; generatore del clock: posto libero (FNX_MMCM_CASCADE=1)' if c == '1' else ''))
 sys.exit(bool(bad))
 EOP
 echo "== 1. file della corsa al commit $FNX_SHA"

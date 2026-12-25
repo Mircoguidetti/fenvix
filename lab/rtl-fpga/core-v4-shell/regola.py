@@ -99,8 +99,8 @@ ORDER = ("Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifa
          'finale della regola manca, non ha i numeri o ha errori= diverso da 0, o la build è stata fermata dal tempo massimo: il programma si ferma e lo dice, '
          'non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e '
          'collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
-         'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE, tranne quando non riesce a piazzare il generatore del clock dei core (MMCM), che è '
-         'SENZA NUMERI; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA '
+         'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE, tranne quando non riesce a piazzare i clock: '
+         'se è il generatore del clock dei core (MMCM) ed era senza FNX_MMCM_CASCADE=1 è SENZA NUMERI, se no il programma si ferma e non si decide niente; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA '
          'NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.')
 # The exception to "one attempt, then B": the same words in the other two documents
 EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
@@ -146,21 +146,26 @@ def count_used(repeats):
     return f'conto usato: {repeats} sintesi rifatte dopo la prima andata male, questa compresa (si cambia con il numero in fondo al comando)'
 
 
+def not_usable(aws, passaggio):
+    """what is wrong around the cores, '' if nothing"""
+    slow = [] if aws is None or aws >= TETTO else [f'il clock di AWS arriva a {aws:g} MHz e deve tenerne {TETTO}']
+    return ' e '.join(slow + ['un percorso fra i due clock arriva dopo il suo limite (righe FNX|passaggio)'] * (passaggio == 'lento'))
+
+
 def risposta(s, oggi, scambio, host, repeats=0, memoria=None, clock=TETTO, aws=None, passaggio=None):
     """le righe da leggere"""
     n = (s, oggi, scambio)
     clock = Fraction(str(clock))
     e = esito(*n, clock)
-    unusable = aws is not None and aws < TETTO or passaggio == 'lento'
+    where = not_usable(aws, passaggio)
     # the shared pieces hold all that was asked: nobody knows how much more road B would do
     only_up_to = e == V4 and clock < TETTO and max(oggi, scambio) >= clock and Fraction(str(s)) < SOGLIA * TETTO
     host_slowest = host is not None and host < min(*n, clock)
     r = ['regola del 95 %: {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in conti(*n, clock))), f'{e}: {next_step(e, host_slowest, repeats)}', count_used(repeats)]
     if only_up_to:
         r[1] = f'{e} fino a {float(clock):g} MHz: {next_step(e, host_slowest, repeats)}. Più su non si sa: i pezzi che avrebbe anche la B tengono tutta la frequenza chiesta, e Vivado lì smette'
-    if unusable:
-        where = [f'il clock di AWS arriva a {aws:g} MHz e deve tenerne {TETTO}'] * (aws is not None and aws < TETTO) + ['un percorso fra i due clock arriva dopo il suo limite (righe FNX|passaggio)'] * (passaggio == 'lento')
-        r[1:3] = [f'{OTHER}: {STEPS[OTHER, None, None]}', f'{" e ".join(where)}: {UNUSABLE}{e}']
+    if where:
+        r[1:3] = [f'{OTHER}: {STEPS[OTHER, None, None]}', f'{where}: {UNUSABLE}{e}']
     memory_slowest = memoria is not None and memoria < min(*n, clock, *[host] * (host is not None))
     if memory_slowest:
         r.append(MEMORY_NOTE + (". Fra gli altri lo è la porta dell'host" if host_slowest else '') + ': Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero')
@@ -197,6 +202,9 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None, clock=TETTO, aws=N
     else:
         r.append(f'almeno {SERVONO} MHz: bastano per 3 volte Verilator con i numeri di oggi')
     return r
+
+
+CLOCK_PLACE = r'ERROR: \[Place .*(MMCM|BUFG|u_clock|clk_core|clk_main_a0|clk_hbm_ref|[Cc]lock (region|partition|source|net|placer))'
 
 
 class Unreadable(Exception):
@@ -262,13 +270,24 @@ def read_run(text):
     if of('build', 'tempo_scaduto'):
         return FAILED, None, 'la build si è fermata al tempo massimo'
     errors = ['|'.join(x[2:]) for x in of('build_errore')]
-    if any(re.match(r'ERROR: \[Place .*MMCM', x) for x in errors):    # where the generator of the clock goes says nothing about the core
-        return NO_NUMBERS, None, 'Vivado non riesce a piazzare il generatore del clock dei core: si rilancia con FNX_MMCM_CASCADE=1'
+    clocks = [x for x in errors if re.match(CLOCK_PLACE, x)]        # where the clocks go says nothing about the core
+    if clocks:
+        cascade = any('cascade of the MMCM on' in '|'.join(x) for x in of('clock_kit'))
+        if all('MMCM' in x for x in clocks) and not cascade:
+            return NO_NUMBERS, None, 'Vivado non riesce a piazzare il generatore del clock dei core: si rilancia con FNX_MMCM_CASCADE=1'
+        raise Unreadable(f'Vivado non riesce a piazzare i clock{" e FNX_MMCM_CASCADE=1 c\'era già" if cascade else ""}: {clocks[0][:150]}. Non dice niente sul core e non conta come tentativo. '
+                         'La stessa corsa finirebbe uguale: non si rilancia, decide Claude con gstack')
     if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', x) for x in errors):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
     if unrouted:
         return FAILED, None, 'il circuito instradato non è collegato tutto'
     return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
+
+
+def hold_note(text):
+    """a path that arrives too early does not depend on the frequency: Vivado must have none"""
+    slack = re.findall(r'FNX\|tempi_tutto\|hold\|[^\n]*slack_ns=(-[0-9.]+)', text)
+    return f'\nATTENZIONE: un percorso arriva troppo presto (hold, {slack[-1]} ns): i numeri valgono per scegliere il core, ma questo circuito non funziona a nessuna frequenza e non si usa' if slack else ''
 
 
 def from_run(text, repeats):
@@ -285,9 +304,11 @@ def from_run(text, repeats):
     cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
     if cores - {64} and verdict != NO_NUMBERS:
         named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
-        clocks = [f'{n} {x} MHz' for n, x in named] + [EXTRA[k].format(x) for k, _, x in (y.partition('=') for y in (numbers or ())[4:])]
-        return head + f'{", ".join(clocks) or verdict}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
-    return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
+        extra = dict(y.split('=') for y in (numbers or ())[4:])
+        clocks = [f'{n} {x} MHz' for n, x in named] + [EXTRA[k].format(x) for k, x in extra.items()]
+        bad = not_usable(float(extra['aws']) if 'aws' in extra else None, extra.get('passaggio'))
+        return head + f'{", ".join(clocks) or verdict}{bad and f"\n{bad}: quel circuito non si può usare, qualunque sia il core. Si corregge lì"}{hold_note(text) * bool(numbers)}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
+    return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)]) + hold_note(text) * bool(numbers)
 
 
 def check_runs():
@@ -376,6 +397,22 @@ def check_runs():
         assert from_run(run(text), '1').startswith('NON SI DECIDE NIENTE: nella riga finale manca'), text
     out = from_run(run(stopped + 'ERROR: [Place 30-718] Sub-optimal placement for an MMCM-BUFG pair\nFNX|build_errore|ERROR: [Place 30-99] Placer failed'), '1')
     assert '\nSENZA NUMERI: ' in out and 'FNX_MMCM_CASCADE=1' in out and 'strada B' not in out, out
+    kit = 'FNX|clock_kit|constraints in cl_timing_user.xdc, check after the synthesis and before the placement, set_clock_groups removed, cascade of the MMCM on\n'
+    mmcm = 'ERROR: [Place 30-718] Sub-optimal placement for an MMCM-BUFG pair'
+    split = 'ERROR: [Place 30-678] Failed to do clock region partitioning: failed to resolve clock partition contention for clock source x'
+    for text, there in ((kit + stopped + mmcm, True), (stopped + split, False), (stopped + 'ERROR: [Place 30-1] BUFGCE u_clock/x', False), (stopped + mmcm + '\nFNX|build_errore|' + split, False)):
+        out = from_run(run(text), '1')
+        assert out.startswith('NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock') and "c'era già" in out.split(': ERROR')[0] if there else "c'era già" not in out, out
+        assert 'si rilancia con' not in out and 'non si rilancia' in out and 'strada B' not in out, out
+    # too early: said with every number of cores, and nothing else changes
+    early = 'FNX|tempi_tutto|hold|gruppo=clk_core|slack_ns=-0.350\n'
+    for before in ('', built(324)):
+        plain, out = from_run(run(before + two()), '1'), from_run(run(before + early + two()), '1')
+        assert 'ATTENZIONE' not in plain and '(hold, -0.350 ns)' in out and set(plain.splitlines()) < set(out.splitlines()) and len(out.splitlines()) == len(plain.splitlines()) + 1, out
+        assert from_run(run(before + early.replace('-0', '0') + two()), '1') == plain
+    for args, said in ((dict(aws='215.0', crossing='lento'), ('215 MHz', 'FNX|passaggio')), (dict(aws='249.9'), ('249.9 MHz',)), ({}, ())):
+        out = from_run(run(built(324) + two(**args)), '1')
+        assert all(x in out for x in said) and ('quel circuito non si può usare' in out) == bool(said) and 'NON SI DECIDE NIENTE CON LA TABELLA' in out, out
     out = from_run(run(built(324) + two()), '1')
     assert 'chiesti 200.0 MHz' in out and 'clock di AWS 250.0 MHz' in out and 'passaggio fra i due clock ok' in out, out
     many, same = (from_run(run(built(n) + final + numbers('190.0', routed, memory='|memoria=150.0')), '1') for n in (324, 64))

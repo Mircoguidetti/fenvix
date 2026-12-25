@@ -9,6 +9,7 @@ set exceptions {}
 set skews {}
 set skew_slack "Slack (MET) :  1.0ns"
 set path_slack 0.5
+set late_from {clk_main_a0 clk_core}                            ;# the clock from which the paths have that slack
 set groups 0
 set f [open $cells_file]
 while {[gets $f line] >= 0} {
@@ -54,7 +55,7 @@ proc get_property {name object} {
     STARTPOINT_PIN { return [lindex $object 0] }
     ENDPOINT_PIN { return [lindex $object 1] }
     EXCEPTION { return [lindex $object 2] }
-    SLACK { return $::path_slack }
+    SLACK { return [expr {$::clock_of([lindex $object 0]) in $::late_from ? $::path_slack : 0.5}] }
     REQUIREMENT { return [expr {[regexp {Path ([0-9.]+)ns} [lindex $object 2] -> ns] ? $ns : 4.0}] }
     default { fail "property $name not known" }
   }

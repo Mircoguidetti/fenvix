@@ -76,6 +76,8 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('i percorsi fra i due clock nel conto', '-max_paths 20000 -nworst 1 -setup -from $clk -to $clk', '-max_paths 20000 -nworst 1 -setup -to $clk'),
           ('il clock di AWS non si guarda', 'clk_main_a0 lato_aws ', ''),
           ('il clock di AWS è quello dei core', 'clk_main_a0 lato_aws ', 'clk_core lato_aws '),
+          ('il limite del clock di AWS è sempre un periodo', '250.0 * $req / ($req - $sl)', '1000.0 / ($req - $sl)'),
+          ('un limite di due periodi rispettato conta come lento', 'if {$sl >= 0} { set aws 250.0 } elseif', 'if'),
           ('i core si contano fino a 250', 'min($CHIESTI, $m)', 'min(250.0, $m)'),
           ("l'host si conta fino a 250", 'min($CHIESTI, $host)', 'min(250.0, $host)'),
           ('i vincoli sbagliati non sono un errore', '  if {[llength $male]} { error "il passaggio', '  if {0} { error "il passaggio'),
@@ -243,8 +245,9 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
 '''
 
 
-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f', male=(), tardi=()):
-    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera. `male`, `tardi`: quello che dice il controllo del passaggio"""
+def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f', male=(), tardi=(), richiesto=None):
+    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera. `male`, `tardi`: quello che dice il controllo del passaggio. `richiesto`: il limite dei
+    percorsi del clock di AWS, se non è 4 ns"""
     with tempfile.TemporaryDirectory() as t:
         for d in dcp:
             with open(os.path.join(t, f'fnx_cl_f2.fnx.{d}.dcp'), 'w') as f:
@@ -254,7 +257,7 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
             graffe = lambda x: '{' + x + '}'
             f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset STRADE {graffe(strade)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset CLK {\n'
                     + '\n'.join(f'{graffe(n)} {clock(n)}' for n in {*cell, *(x.rpartition('/')[0] for p in percorsi for x in p[:2])}) + '\n}\nset ORD {\n'
-                    + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} {4 + ((a, b, s) in core):.3f}' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
+                    + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} {5 if (a, b, s) in core else richiesto or 4:.3f}' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
                     + f'set MALE [list {" ".join(map(graffe, male))}]\nset TARDI [list {" ".join(map(graffe, tardi))}]\n'
                     + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia} {CHIESTI}]\nsource {tcl}\n')
         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
@@ -404,6 +407,11 @@ def due_clock(pezzo, percorsi, tcl=TCL):
         solo_aws = 'clk_core' not in (da, a)
         assert numeri(righe) == prima | ({'aws': f'{mhz(-9.0, 4):.1f}'} if solo_aws else {}), (da, a, prima, numeri(righe))
         assert any(x.startswith('FNX|percorso|aws|') and 'slack_ns=-9.000|' in x for x in righe) == solo_aws, (da, a)
+    # a mano: un limite di mezzo periodo o di due, che nella shell di AWS può esserci. Se è rispettato sono 250 MHz, se no manca in proporzione
+    for limite, slack, vuole in ((8, 0.05, '250.0'), (4, 0, '250.0'), (2, 0.01, '250.0'), (2, -0.3, '217.4'), (8, -0.8, '227.3'), (4, -0.1, '243.9')):
+        soli = [p for p in percorsi if 'clk_main_a0' not in map(clock, (x.rpartition('/')[0] for x in p[:2]))]
+        righe = corri(cell, soli + [(cella['shell'] + '/C', cella['shell'] + '/D', slack)], tcl=tcl, richiesto=limite)
+        assert numeri(righe)['aws'] == vuole, (limite, slack, vuole, numeri(righe))
     tutti = numeri(corri(cell, [(a, b, 0.5) for a, b, _s in percorsi], tcl=tcl))      # tutto più veloce del chiesto: conta il chiesto, 250 per AWS
     assert [tutti[k] for k in ('clock', 'S', 'oggi', 'scambio', 'memoria', 'host', 'aws')] == [f'{CHIESTI}.0'] * 6 + ['250.0'], tutti
     righe = corri(cell, percorsi, tcl=tcl, male=('un filo senza limite', 'x' * 400))
