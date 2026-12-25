@@ -2,7 +2,8 @@
 LOG: the log of a job of uvm-bench-wrapper.yml, or a file with the output of compare.py and the lines of runs.sh ("chip " or "wrapper "
 in front). Writes RESULTS/4c-wrapper.txt and RESULTS/4c-lines.txt. A run that was cut off (its machine was given back: `NO END` in
 the row of compare.py) is left out and named here, but only if it was the same up to there: a run that was already different stays in the
-file, and so does the line of a wrapper that fell by itself. Exit 0 only if each of the 32 runs is there once and is the same, with one line for each side."""
+file, and so does the line of a wrapper that fell by itself. Exit 0 only if each of the 32 runs is there once and is the same, with one line for each side. That the two
+lines say the same, and what the reference bench has saved, is looked at by check_results.py, that decides on the proof."""
 import re
 import sys
 

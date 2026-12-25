@@ -1,6 +1,6 @@
 """Test of collect_faults.py with made-up logs. Usage: python3 -I collect_faults_test.py      (the folders are made in a temporary one)
 One run was cut off and done again in a second log: the 32 runs are good only if it was the same up to the cut. Then every row and every line,
-one at a time, is left out, written twice (as another run that ended the same way), or left out while the next one is written twice."""
+one at a time, is left out, written twice (as another run that ended the same way), or left out while the next one is written twice; and every row is made different, or of other agents."""
 import os
 import subprocess
 import sys
@@ -57,7 +57,12 @@ for part, x in (('row', rows), ('line', lines)):
         for name, y in (('left out', x[:i] + x[i + 1:]), ('twice', x + [twice]), ('left out, another twice', x[:i] + x[i + 1:] + [twice])):
             if collect([*(y if part == 'row' else rows), SIDE, *(y if part == 'line' else lines)]):
                 wrong.append(f'{part} {i} {name}')
+for i, (n, f) in enumerate(RUNS):
+    others = rows[:i] + rows[i + 1:]
+    for name, y in (('different', row((n, f), 'DIFFERENT at line 3 of 9 and 9, first fingerprint that differs: 1000')), ('of other agents', row((n % 8 * 2 or 1, f)).replace('a a', 'd d'))):
+        if collect([*others, y, SIDE, *lines]):
+            wrong.append(f'row {i} {name}')
 results.append(not wrong)
-print(f'{"ok" if not wrong else "FAIL"} {3 * (len(rows) + len(lines))} rows or lines left out or twice {wrong[:5] or ""}')
+print(f'{"ok" if not wrong else "FAIL"} {3 * (len(rows) + len(lines)) + 2 * len(rows)} rows or lines left out, twice, different or of other agents {wrong[:5] or ""}')
 print(f'{"PASS" if all(results) else "FAIL"}: {sum(results)} of {len(results)}')
 sys.exit(not all(results))

@@ -5,7 +5,7 @@
 Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chiama il motore; **impronta** = un numero calcolato da tutte le porte a ogni ciclo: due corse con la stessa impronta hanno avuto gli stessi valori su tutte le porte; **guasto 0** = nessun guasto, è la corsa di controllo.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato, facendo girare tutto:** la tabella qui sotto. I file sono in `lab/rtl-fpga/uvm-bench-wrapper/results/`; `check_results.py` li rilegge uno per uno, e `check_results_test.py` lo prova con 63 file sbagliati apposta: li trova tutti. `collect_faults_test.py` prova chi riunisce le corse fatte su macchine diverse, con 294 casi: li riconosce tutti.
+- **Verificato, facendo girare tutto:** la tabella qui sotto. I file sono in `lab/rtl-fpga/uvm-bench-wrapper/results/`; `check_results.py` li rilegge uno per uno, e `check_results_test.py` lo prova con 63 file sbagliati apposta: li trova tutti. `collect_faults_test.py` prova chi riunisce le corse fatte su macchine diverse, con 358 casi: li riconosce tutti.
 - **NON verificato:**
   - **la velocità del motore.** Qui il motore è un programma in C++ che imita quello vero, dentro lo stesso computer. I tempi della prova 6 dicono quanto costa il guscio così, e non vanno mai citati come velocità del prodotto;
   - lr10 (97 core) e il 5×5 sul guscio: solo il chip a 6 core;
@@ -54,6 +54,7 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
 | Risultati e ultime correzioni | 4 | PULITO 0/0/3/4 | PULITO 0/0/0/3 |
 | Rilettura delle correzioni | 5 | PULITO 0/0/0/2 | (lo stesso revisore nuovo ha seguito la skill) |
 | Ultime correzioni piccole | 6 | PULITO 0/0/0/1 | (un altro revisore nuovo, con la skill) |
+| Il programma che riunisce le corse | 7 | PULITO 0/0/1/1 | (un altro revisore nuovo, con la skill) |
 
 Numeri: critici / alti / medi / bassi. Tutti i rilievi sono corretti. I rapporti sono in `gstack/`. gstack è clonato e non installato, e Codex non c'è: il secondo parere è sempre un'altra istanza di Claude, con solo i file e la domanda.
 

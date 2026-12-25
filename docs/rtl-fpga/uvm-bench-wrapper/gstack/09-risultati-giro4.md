@@ -28,3 +28,10 @@ Nel diff completo verso `claude/agenti`: nessun segreto, nessun dato privato, ne
 Un altro revisore nuovo con la skill gstack `review`. **PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO:** `collect_faults.py` contava le righe invece di guardare quali corse erano, e due anomalie opposte si compensavano (`check_results.py` se ne accorgeva).
 
 **Metodo cambiato.** È il quarto rilievo di fila sullo stesso programmino, che riunisce le corse di 4c. Invece di correggere un caso alla volta, ora confronta l'elenco esatto delle 32 corse e dei 64 verdetti, e `collect_faults_test.py` prova da solo tutta la classe: ogni riga tolta, doppia, o tolta con un'altra doppia (288 casi), più 6 casi di corse interrotte. Lo script di prima ne sbaglia una parte, quello nuovo nessuno. I file dei risultati escono identici.
+
+## Giro 7, il programma che riunisce le corse (`c67df792..ad1fd499`)
+Un altro revisore nuovo con la skill. **PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO.** Il programma è giusto; i rilievi sono sulla prova e sulla descrizione:
+- MEDIO: nessun caso provava da sola una riga diversa, né una riga con altri agenti. Aggiunti, uno per ogni corsa: 64 casi in più, 358 in tutto. Controllo: togliendo dal programma la condizione "è uguale", o il confronto degli agenti, ora la prova fallisce.
+- BASSO: che i due verdetti dicano la stessa cosa lo guarda `check_results.py`, non questo programma. Scritto nella descrizione.
+
+Qui ci si ferma, come dice la regola sui giri: tre giri di fila hanno trovato solo dettagli dello stesso programma di servizio, ora coperti dalla prova automatica. Il giudizio sulla prova 4c lo dà `check_results.py`, che ha fermato tutti i casi trovati.
