@@ -1,20 +1,23 @@
-suite vecchio
-suite nomi
-suite nomi-rotto
-suite largo largo-piu segno x
+suite classi
+comb 500:539
+comb 540:579
+comb 580:619
+comb 180:219
+comb 220:259
+comb 260:299
+comb 300:339
+comb 340:379
+comb 380:419
+comb 420:459
+comb 460:499
+scope 4700:4750
+env 13700:13749
+env 13750:13799
+casi ^g3_
+casi ^[a-fh]|^g[^3]
+casi ^[i-z]
+suite cone cone-rotto comb-rotto tristate tristate-no
 suite pico
-suite casi
-suite lettore
-scope 1:99
-scope 4500:4599
-scope 4600:4699
-env 13200:13249
-env 13250:13299
-env 13300:13349
-env 13350:13399
-env 13400:13449
-env 13450:13499
-env 13500:13549
-env 13550:13599
-env 13600:13649
-env 13650:13699
+suite vecchio
+suite nomi nomi-rotto
+suite largo largo-piu segno x lettore

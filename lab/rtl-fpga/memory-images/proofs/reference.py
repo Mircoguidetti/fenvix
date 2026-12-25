@@ -146,7 +146,7 @@ def prove(c, work, cycles):
         out['errors'].append(f'images {found}, expected {c.images}')
     if set(found) != set(c.images):
         return out
-    inputs = stimuli(ref, cycles, c.name)
+    inputs = stimuli(ref, min(cycles, c.cycles), c.name)
     a, out['latches'], missing = trace(v2, net, ref, inputs)
     out['errors'] += judge([c.path], c.name)
     if missing:

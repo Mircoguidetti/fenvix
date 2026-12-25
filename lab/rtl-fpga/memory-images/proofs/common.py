@@ -7,7 +7,9 @@ A circuit says in its first lines what is expected:
   // loadable: MEMORY                             the option --loadable of the translator
   // early: N                                     at least N reads moved ahead with two FPGAs
   // outside: 1                                   the first address of the early read is out of the memory
-  // stop: TEXT                                   it must not be translated, and the message holds TEXT"""
+  // stop: TEXT                                   it must not be translated, and the message holds TEXT
+  // cycles: N                                    no more cycles than these: with big memories the trace is large
+  // road: again|moved NAME=N ...                 only for a compiler with --exchange: with these options it must take its second try, or its second partition"""
 import json
 import os
 import re
@@ -22,7 +24,7 @@ class Circuit:
         self.path, self.name = path, os.path.splitext(os.path.basename(path))[0]
         with open(path, encoding='utf-8') as h:
             head = dict(re.findall(r'^// (\w+): (.*)$', h.read(), re.M))
-        unknown = set(head) - {'about', 'image', 'second', 'loadable', 'early', 'outside', 'stop'}
+        unknown = set(head) - {'about', 'image', 'second', 'loadable', 'early', 'outside', 'stop', 'cycles', 'road'}
         if unknown or 'about' not in head:
             raise ValueError(f'{path}: header {sorted(unknown)}')
         full = lambda n: f'{self.name}.{n}'
@@ -30,6 +32,7 @@ class Circuit:
         self.second = head['second'].split() if 'second' in head else None
         self.loadable = [full(m) for m in head.get('loadable', '').split()]
         self.early, self.outside, self.stop = int(head.get('early', 0)), 'outside' in head, head.get('stop')
+        self.cycles, self.road = int(head.get('cycles', 1 << 30)), head['road'].split() if 'road' in head else None
 
 
 def circuits(names=()):

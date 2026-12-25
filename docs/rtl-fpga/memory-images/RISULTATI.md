@@ -2,6 +2,8 @@
 
 **In breve.** Sì, funziona da un capo all'altro, in copia. Un circuito con `$readmemh` o `$readmemb` passa dal traduttore, dal compilatore (1 e 2 FPGA) e dai modelli, ed è uguale a Verilator dal ciclo 0. Lo stesso programma compilato gira con un altro file senza ricompilare. Dove cambiare il file darebbe valori sbagliati, il programma lo dice e si ferma. **Niente è stato ancora innestato:** le modifiche sono pronte, divise per padrone, e il traduttore apre per ultimo.
 
+Le modifiche portate sui file di oggi, e che cosa manca per innestarle, sono in [PREPARAZIONE-INNESTO.md](PREPARAZIONE-INNESTO.md); questa pagina resta sui file del commit c63cefc3.
+
 La regola è in [PIANO.md](PIANO.md). I programmi, i circuiti e i comandi sono in `lab/rtl-fpga/memory-images/` (`README.md`).
 
 ## Cosa ha verificato / cosa NON ha verificato

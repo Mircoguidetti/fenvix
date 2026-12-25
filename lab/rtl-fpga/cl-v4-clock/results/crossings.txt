@@ -1,0 +1,37 @@
+row of a queue       clk_main_a0 -> clk_core        66  mem u_crossing.g_queues.u_ask.mem -> u_crossing.g_queues.u_ask.out
+row of a queue          clk_core -> clk_main_a0     18  mem u_crossing.g_queues.u_b.mem -> u_crossing.g_queues.u_b.out
+row of a queue       clk_main_a0 -> clk_core        94  mem u_crossing.g_queues.u_cmd.mem -> u_crossing.g_queues.u_cmd.out
+row of a queue          clk_core -> clk_main_a0     24  mem u_crossing.g_queues.u_cr.mem -> u_crossing.g_queues.u_cr.out
+row of a queue       clk_main_a0 -> clk_core        16  mem u_crossing.g_queues.u_cred.mem -> u_crossing.g_queues.u_cred.out
+row of a queue          clk_core -> clk_main_a0    531  mem u_crossing.g_queues.u_rdata.mem -> u_crossing.g_queues.u_rdata.out
+row of a queue          clk_core -> clk_main_a0     34  mem u_crossing.g_queues.u_rsp.mem -> u_crossing.g_queues.u_rsp.out
+row of a queue       clk_main_a0 -> clk_core       585  mem u_crossing.g_queues.u_rx.mem -> u_crossing.g_queues.u_rx.out
+row of a queue          clk_core -> clk_main_a0    593  mem u_crossing.g_queues.u_tx.mem -> u_crossing.g_queues.u_tx.out
+row of a queue       clk_main_a0 -> clk_core       577  mem u_crossing.g_queues.u_wdata.mem -> u_crossing.g_queues.u_wdata.out
+locked                      none -> clk_main_a0      1  mmcm LOCKED -> u_crossing.g_queues.u_control.u_locked.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_ask.u_r.from -> u_crossing.g_queues.u_ask.u_r.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_ask.u_w.from -> u_crossing.g_queues.u_ask.u_w.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_b.u_r.from -> u_crossing.g_queues.u_b.u_r.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_b.u_w.from -> u_crossing.g_queues.u_b.u_w.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_cmd.u_r.from -> u_crossing.g_queues.u_cmd.u_r.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_cmd.u_w.from -> u_crossing.g_queues.u_cmd.u_w.u_in.meta
+reset of the MMCM    clk_main_a0 -> none             1  u_crossing.g_queues.u_control.restart -> mmcm RST
+register             clk_main_a0 -> clk_core         1  u_crossing.g_queues.u_control.u_hold.from -> u_crossing.g_queues.u_control.u_hold.u_in.meta
+register                clk_core -> clk_main_a0      1  u_crossing.g_queues.u_control.u_in_reset.from -> u_crossing.g_queues.u_control.u_in_reset.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_cr.u_r.from -> u_crossing.g_queues.u_cr.u_r.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_cr.u_w.from -> u_crossing.g_queues.u_cr.u_w.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0     10  u_crossing.g_queues.u_cred.u_r.from -> u_crossing.g_queues.u_cred.u_r.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core        10  u_crossing.g_queues.u_cred.u_w.from -> u_crossing.g_queues.u_cred.u_w.u_in.meta
+register                clk_core -> clk_main_a0      1  u_crossing.g_queues.u_flush.u_ask.from -> u_crossing.g_queues.u_flush.u_ask.u_in.meta
+register             clk_main_a0 -> clk_core         1  u_crossing.g_queues.u_flush.u_done.from -> u_crossing.g_queues.u_flush.u_done.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_rdata.u_r.from -> u_crossing.g_queues.u_rdata.u_r.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_rdata.u_w.from -> u_crossing.g_queues.u_rdata.u_w.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_rsp.u_r.from -> u_crossing.g_queues.u_rsp.u_r.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_rsp.u_w.from -> u_crossing.g_queues.u_rsp.u_w.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_rx.u_r.from -> u_crossing.g_queues.u_rx.u_r.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_rx.u_w.from -> u_crossing.g_queues.u_rx.u_w.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_tx.u_r.from -> u_crossing.g_queues.u_tx.u_r.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_tx.u_w.from -> u_crossing.g_queues.u_tx.u_w.u_in.meta
+pointer of a queue      clk_core -> clk_main_a0      6  u_crossing.g_queues.u_wdata.u_r.from -> u_crossing.g_queues.u_wdata.u_r.u_in.meta
+pointer of a queue   clk_main_a0 -> clk_core         6  u_crossing.g_queues.u_wdata.u_w.from -> u_crossing.g_queues.u_wdata.u_w.u_in.meta
+2672 bits cross, 36 groups, 25 receiving chains; registers and memories: 416 on clk_main_a0, 732 on clk_core; 0 wrong

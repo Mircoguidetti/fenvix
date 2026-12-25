@@ -2,7 +2,7 @@
 # G1: the cases in cases/*/cases.txt (reviewers of rounds 35 to 45 and of docs/rtl-fpga/g1-g2/PIANO-direttive.md): the
 # chip and the wrapper are built with the same bench, the same Verilator options and the same file before them, in the
 # folder of the case, with relative file names. The wrapper must print the lines of the chip and end with the same code,
-# or not build and say the name in the table, or genera.py must stop with the text after `genera`; the chip must always
+# or not build and say the name in the table (`stop NAME`), or stop while it runs with that text (`fatal TEXT`), or genera.py must stop with the text after `genera`; the chip must always
 # run and print something. A chip of more files is a.v+b.v. Options for genera.py are in the file genera.args of the
 # folder. A folder that no table names is an error. Exits with 1 if a case is not as expected.
 # Usage: bash prova_casi.sh WORK [REGEX of the names]
@@ -48,15 +48,17 @@ one() {
   done
   # shellcheck disable=SC2086
   $vl "${how[@]}" $o -I. -Mdir "$w/chip" ${pre:+"$pre"} "${c[@]}" "$tb" > "$w/chip.log" 2>&1 && {
-    timeout 60 "$w/chip/$x" > "$w/chip.txt" 2>&1; crc=$?; a=$(grep -v '^- ' "$w/chip.txt"); }
+    timeout 60 "$w/chip/$x" > "$w/chip.txt" 2> "$w/chip.err"; crc=$?; a=$(cat "$w/chip.txt" "$w/chip.err" | grep -v '^- '); }
   [ "$crc" -lt 124 ] && [ -n "$a" ] || { echo "$n: WRONG, the chip does not run"; return; }
   [ -n "$stops" ] && { echo "$stops"; return; }
   # shellcheck disable=SC2086
   if $vl "${how[@]}" $o -I. -Mdir "$w/wrapper" ${pre:+"$pre"} "${g[@]}" "$HERE/guscio_comune.cpp" "$HERE/nomi.cpp" "${LINK[@]}" "$tb" > "$w/wrapper.log" 2>&1; then
-    timeout 60 "$w/wrapper/$x" > "$w/wrapper.txt" 2>&1; rc=$?; b=$(grep -v '^- \|^guscio .* Vcycle' "$w/wrapper.txt")
-    if [ "$want" = same ] && [ "$a" = "$b" ] && [ "$rc" = "$crc" ]; then echo "$n: ok, same: $(tail -1 <<< "$a")"
+    timeout 60 "$w/wrapper/$x" > "$w/wrapper.txt" 2> "$w/wrapper.err"; rc=$?
+    b=$(cat "$w/wrapper.txt" "$w/wrapper.err" | grep -v '^- \|^guscio .* Vcycle')
+    if [[ "$want" = fatal\ * ]] && [ "$rc" -ne 0 ] && grep -qF -- "${want#fatal }" <<< "$b"; then echo "$n: ok, $want"
+    elif [ "$want" = same ] && [ "$a" = "$b" ] && [ "$rc" = "$crc" ]; then echo "$n: ok, same: $(tail -1 <<< "$a")"
     else echo "$n: WRONG, expected \"$want\", chip \"$(tail -1 <<< "$a")\" wrapper \"$(tail -1 <<< "$b")\", exit $crc and $rc"; fi
-  elif [ "$want" != same ] && grep '^%Error' "$w/wrapper.log" | grep -qF -- "${want#stop }"; then echo "$n: ok, $want"
+  elif [[ "$want" = stop\ * ]] && grep '^%Error' "$w/wrapper.log" | grep -qF -- "${want#stop }"; then echo "$n: ok, $want"
   else echo "$n: WRONG, expected \"$want\", the wrapper does not build: $(grep -m1 '^%Error' "$w/wrapper.log" | cut -c1-300)"; fi
 }
 pool() { while [ "$(jobs -rp | wc -l)" -ge "$J" ]; do wait -n; done; "$@" & }

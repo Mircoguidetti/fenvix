@@ -1,0 +1,54 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+g3_mix|mix|mix|mix.v|tb.sv|||same
+g3_mix_flat|mix|mix|mix.v|tb.sv|--public-flat-rw||same
+g3_mix_no_dfg|mix|mix|mix.v|tb.sv|-fno-dfg||same
+g3_edges_nba|edges|e|e.v|tb_nba.sv|||same
+g3_edges_same_instant|edges|e|e.v|tb_same_instant.sv|||same
+g3_edges_wait|edges|e|e.v|tb_wait.sv|||same
+g3_edges_wait_flat|edges|e|e.v|tb_wait.sv|--public-flat-rw||same
+g3_loop|loop|source stage|source.v stage.v|tb.sv|||same
+g3_loop_flat|loop|source stage|source.v stage.v|tb.sv|--public-flat-rw||same
+g3_types|types|t|t.sv|tb.sv|||same
+g3_clock_out|clock_out|div cnt|div.v cnt.v|tb.sv|||same
+g3_clock_out_flat|clock_out|div cnt|div.v cnt.v|tb.sv|--public-flat-rw||same
+g3_zero|at_zero|z|z.v|tb_z.sv|||same
+g3_zero_flat|at_zero|z|z.v|tb_z.sv|--public-flat-rw||same
+g3_zero_initial|at_zero|zi|zi.v|tb_zi.sv|||same
+g3_zero_initial_flat|at_zero|zi|zi.v|tb_zi.sv|--public-flat-rw||same
+g3_zero_always|at_zero|zc|zc.v|tb_zc.sv|||same
+g3_zero_always_flat|at_zero|zc|zc.v|tb_zc.sv|--public-flat-rw||same
+g3_force_logic|forced|f|f.v|tb_y.sv|||fatal output y written by the bench
+g3_force_logic_no_assert|forced|f|f.v|tb_y.sv|--no-assert||fatal output y written by the bench
+g3_force_register|forced|f|f.v|tb_q.sv|||fatal l'uscita q e' stata scritta da fuori
+g3_no_edge|no_clock_change|k|k.v|main.cpp|||same
+g3_memory_end|memory_end|m|m.v|tb.sv|||same
+g3_wall|no_clock_change|k|k.v|main.cpp|WALL||same
+g3_blocking|blocking|eq|eq.v|tb.sv|||genera scritta con '=' in un blocco con fronte
+g3_constant_behind|constant_behind|cb|cb.v|tb.sv|||same
+g3_constant_behind_no_timing|constant_behind|cb|cb.v|tb.sv|--no-timing||same
+g3_constant_behind_flat|constant_behind|cb|cb.v|tb.sv|--public-flat-rw||same
+g3_mix_two_fpga|mix_two_fpga|mix|../mix/mix.v|../mix/tb.sv|||same
+g3_tri_state|tri_state|spis|miso.v|tb_miso.sv|||genera can be z (tri-state)
+g3_tri_state_open_drain|tri_state|scl_o|scl.v|tb_scl.sv|||genera can be z (tri-state)
+g3_tri_state_bufif|tri_state|bufo|buf.v|tb_buf.sv|||genera can be z (tri-state)
+g3_tri_state_inside|tri_state|z1|inside.v|tb_inside.sv|||same
+g3_zero_kept|time_zero_forms|d1|d1.v|tb_d1.sv|||same
+g3_zero_wide|time_zero_forms|d2|d2.v|tb_d2.sv|||same
+g3_zero_two_forms|time_zero_forms|p_c|p_c.sv|tb_pc.sv|||same
+g3_zero_two_forms_flat|time_zero_forms|p_c|p_c.sv|tb_pc.sv|--public-flat-rw||same
+g3_force_release_behind|forced|g|g.v|tb_g.sv|||fatal output q written by the bench
+g3_clock_as_data|clock_as_data|gck|gck.v|tb_gck.sv|||genera clock
+g3_tri_state_spi|tri_state|spi|spi.v|tb_spi.sv|||genera can be z (tri-state)
+g3_tri_state_edge|tri_state|a|e3.sv|tb_a.sv|||genera can be z (tri-state)
+g3_tri_state_nested|tri_state|pad|pad.v|tb_pad.sv|||genera can be z (tri-state)
+g3_tri_state_pullup|pull|a|h_pullup.v|tb_h.sv|||genera can be z (tri-state)
+g3_force_constant|constant_read|k|k.v|tb_k.sv|||fatal output mask written by the bench
+g3_idle|idle|i1|i1.v|tb_i1.sv|||same
+g3_idle_arbiter|idle|a5|a5.v|tb_a5.sv|||same
+g3_idle_arbiter_flat|idle|a5|a5.v|tb_a5.sv|--public-flat-rw||same
+g3_changes_priority_if|first_changes|pe2|pe2.v|tb_pe2.sv|||same
+g3_changes_casez_valid|first_changes|s1|s1.v|tb_s1.sv|||same
+g3_changes_arbiter|first_changes|s3|s3.v|tb_s3.sv|||same
+g3_changes_fsm|first_changes|fs1|fs1.v|tb_fs1.sv|||same
+g3_changes_fsm_flat|first_changes|fs1|fs1.v|tb_fs1.sv|--public-flat-rw||same
+g3_force_constant_zero|constant_read|fc|fc.v|tb_fc.sv|||fatal output mask written by the bench

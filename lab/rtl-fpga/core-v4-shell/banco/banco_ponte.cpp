@@ -34,6 +34,7 @@ int main(int argc, char **argv) {
     Verilated::randReset(2);
     Verilated::randSeed(atoi(argv[1]) + 1);
     Vfnx_cl d;
+    d.write_ahead = 0;                          // no write waits in front of the bridge: there is no crossing here
     // PCIS: una transazione offerta (indirizzo), una presa
     bool offerta = false, presa = false;
     Transazione o{}, p{};

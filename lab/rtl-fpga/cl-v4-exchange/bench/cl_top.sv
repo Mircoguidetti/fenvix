@@ -2,6 +2,7 @@
 // folders already use: ocl_* and pcis_* for the fake shell of phase 3 (fase3/banco/piattaforma_cl.cpp), m_* for the fake host memory and
 // referee of the bus (scambio-pcim/bench/memory.h). Only names change here: no logic but `fixed_bad`.
 // With -DDEFAULTS the top is built with its own sizes: they are the ones the synthesis uses, and nothing here may cover them.
+// Here one clock only, CROSSING(0). The same programs with two clocks, the circuit as it is built: cl-v4-clock/, which changes the marked lines.
 module cl_top
 `ifndef DEFAULTS
 #(
@@ -47,8 +48,10 @@ module cl_top
   assign fixed_bad = |{awcache, awqos, arcache, arqos, awprot, arprot, awlock, arlock, awuser, aruser, wid, wuser};
 
   fnx_cl_f2
-`ifndef DEFAULTS
-    #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(~SENZA_MEM), .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC),
+`ifdef DEFAULTS
+    #(.CROSSING(0))
+`else
+    #(.CROSSING(0), .NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(~SENZA_MEM), .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC),
       .NCON(NCON), .NRIGHE(NRIGHE), .P(P))
 `endif
   top (

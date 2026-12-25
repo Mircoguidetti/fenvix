@@ -1,0 +1,15 @@
+# One machine for each line, at most 4 together (.github/workflows/memory-images.yml). A push that changes this file on the branch of the work starts them.
+# The kinds are those of run.sh, where the commits of the day are too. Everything, for a graft:
+#   exchange: --part K/3 cores (3), --part K/2 rest (2), --part K/2 model (2), lint bridge reset port whole; lane: tests.py, proofs.py p2 p3 p5 p6 p9;
+#   g4: small; host: cl.py reset.py map.py pico.py
+# Run 3: on the common branch with the clock grafted (c09ba66b). The lines of host and of proofs.py have been run by hand on the same files.
+g4 small
+lane tests.py
+exchange lint bridge reset port whole
+exchange --part 0/3 cores
+exchange --part 1/3 cores
+exchange --part 2/3 cores
+exchange --part 0/2 rest
+exchange --part 1/2 rest
+exchange --part 0/2 model
+exchange --part 1/2 model

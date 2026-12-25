@@ -1,7 +1,8 @@
 # The CL with the v4 core and the exchange between FPGAs
 
 The circuit that goes in the F2: the exchange (`exchange-shell/`, `scambio-pcim/`) in the place of the test ring, and program and local memory of
-every core in the URAMs. Plan and results, in Italian: `docs/rtl-fpga/cl-v4-exchange/`. **The circuit is not here any more:** since 24/12/2026 it is in
+every core in the URAMs. Since 25/12/2026 the cores have their own clock (`cl-v4-clock/`): here the crossing is off (`CROSSING=0`), so there is one clock and
+every cycle is as before; the same programs with the two clocks run there. Plan and results, in Italian: `docs/rtl-fpga/cl-v4-exchange/`. **The circuit is not here any more:** since 24/12/2026 it is in
 the real folders (`core-v4/rtl/`, `core-v4-shell/rtl/`, `docs/rtl-fpga/cl-v4-merge/`), and these tests read it there. Here are its tests, and frozen copies to compare it with.
 
 | File | What it is |
