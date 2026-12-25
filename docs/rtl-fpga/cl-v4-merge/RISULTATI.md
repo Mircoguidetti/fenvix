@@ -93,8 +93,22 @@ MISURATO con Yosys, STIMATO per Vivado, in ns con fili da 0,2 / 0,3 / 0,4 ns (`s
 Il core da solo è il 6-8 % più lento di quello di E2, e uguale a quello di prima di E2. Il percorso va dai registri al risultato dell'ALU (`u_rf` → `st_val`) e **non passa dalla coda**. Il livello di logica in più lo sceglie Yosys: nello stesso core di K1, con la coda nelle LUT, basta un cambio che con quel percorso non c'entra (una moltiplicazione dopo la coda, o le memorie dei dati senza `ram_style`) e il percorso torna a 4,72 / 5,42 / 6,12, come in E2.
 I percorsi della coda arrivano a 1,81 / 2,41 / 3,01 ns, meno della metà del più lungo. `space.py` li controlla da soli: se crescono più del 2 % la prova fallisce. Due percorsi allungati apposta li vede. Il limite, 2 % più del circuito di prima, non è stato alzato.
 
+### Quanto costa adesso, con 8 × 8 core
+MISURATO con Yosys, STIMATO per Vivado (`stima_yosys.py`): 180.127 LUT (13,8 % del chip; con il core di E2 erano 164.267), **390 Block RAM (23,2 % di quelle libere; erano 422)** e 128 URAM (16 %). Nessuna classe di percorsi è oltre il suo limite in tutte e quattro le CL gemelle.
+
 ### 256, 266 e 324 core
-**in corso [LARGE]**
+MISURATO con Yosys sui pezzi, STIMATO per Vivado (`cl-v4-merge/space_large.py`, esito in `cl-v4-merge/results/space_large.txt`). Block RAM e URAM sono in percento di quelle che la shell di AWS lascia libere (1.680 e 800), le LUT di tutte quelle del chip: quante ne tiene la shell qui non si sa.
+
+| Core | LUT, due modi | Block RAM | URAM, memoria ovunque | URAM, memoria in 1 su 4 (16.384 / 32.768 parole) |
+| --- | --- | --- | --- | --- |
+| 16 × 16 = 256 | 48,9 % / 50,4 % | 1.254 = 74,6 % | 512 = 64,0 % | 320 = 40,0 % / 384 = 48,0 % |
+| 19 × 14 = 266 | 53,8 % / 52,3 % | 1.299 = 77,3 % | 532 = 66,5 % | 332 = 41,5 % / 398 = 49,8 % |
+| 18 × 18 = 324 | 64,5 % / 63,3 % | **1.560 = 92,9 %** | 648 = 81,0 % | 405 = 50,6 % / 486 = 60,8 % |
+
+- **Il 92 % dell'incarico, a 324 core, è confermato: 92,9 %.** Ci sta, ma sopra la soglia del 90 % che usiamo nelle nostre stime (`stima_yosys.py`): che Vivado ci riesca lo dice solo la sintesi. Il limite sono le Block RAM, non le URAM né le LUT.
+- **I due modi.** Il primo somma i pezzi. Il secondo prolunga la retta fra due CL intere, 3 × 3 e 5 × 5. Danno le stesse memorie, e LUT entro il 3,2 %.
+- **Sono conti prolungati, non sintesi intere.** Yosys ha 4 GB e una CL di 6 × 6 non ci passa. Le rette ridanno i pezzi e le CL misurati a parte entro il 3,3 % sulle LUT, e uguali sulle memorie.
+- Il conto con cui `lancia.sh` si ferma (4,5 Block RAM per core più 102) è lo stesso di questa tabella. A 350 core, il massimo che lascia partire, le Block RAM sono al 99,8 %: per il conto ci stanno, che Vivado ci riesca non è detto.
 
 **Una possibilità, non fatta:** Rocket e lr10 hanno usato al più 85 e 60 posti dei 512 della coda (RIPORTATO). Una coda più corta costerebbe meno LUT, ma varrebbe solo per i chip provati. Il valore resta 512.
 
