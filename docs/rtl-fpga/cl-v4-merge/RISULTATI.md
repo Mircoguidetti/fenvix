@@ -57,7 +57,39 @@ Quindi nessuna classe è lenta per colpa del codice, ma il margine è poco: con 
 Con 8 × 8 core: 164.267 LUT (12,6 % del chip), 422 Block RAM (25,1 % di quelle libere), 128 URAM (16 %). Per core: 5 Block RAM e 2 URAM, come in E2; prima erano 21 e 0.
 
 ## 2. K1
-In corso: circuito e comandi sono scritti, mancano le prove lunghe e la revisione.
+**La coda.** La coda degli invii (`XSEND`) di ogni core stava in una Block RAM quasi vuota: 512 posti da 16 bit. Adesso sta nelle LUT. È cambiata una riga del core: la lettura ha ancora il suo registro, quindi i tempi in cicli sono gli stessi.
+**La taglia.** Core in x, core in y, parole di memoria per core e maschera delle memorie si scrivono nel comando di lancio. `lancia.sh` non ha valori di riserva: se un numero manca, è scritto male o la maschera nomina un core che non c'è, si ferma prima di chiamare AWS. La macchina li scrive in `fnx4_sizes.vh`, da cui il top prende le sue misure, e i rapporti li contano nel circuito costruito: se sono diversi da quelli chiesti è un errore, e la regola non decide.
+
+| # | Prova dell'incarico | Esito |
+| --- | --- | --- |
+| 3 | la cartella che leggerebbe Vivado, aperta con Yosys senza dargli parametri (`prova_design.py`) | due taglie, 4 × 2 core con 32.768 parole e 2 × 5 con 8.192: core in x e in y, parole, ed elenco dei core con memoria **sono quelli chiesti**; 12 errori messi apposta, visti. Fra questi il valore giusto nel file ma non usato dal top |
+| 3 | rapporti (`prova_rapporti.py`) | core, URAM e core con memoria contati nella rete; 16 errori messi apposta, visti, compreso il numero copiato dal comando |
+| 3 | comandi (`test_aws_finto.sh`, `test_macchina.sh`, `test_collect.py`) | **in corso [AWS]** |
+| 6 | i 2.022 programmi, contro il modello | **in corso [MODEL]** |
+| 6 | il core affiancato a quello di E2, a ogni ciclo | **in corso [PAIR]** |
+| 6 | guasti del core, lista intera (`guasti4.py`) | **in corso [G4]** |
+| 6 | guasti della CL, 9 in più sulla coda, sulla taglia e su 32.768 parole | **in corso [FAULTS]** |
+| 6 | Yosys, per core | **4,5 Block RAM** (erano 5) e 2 URAM; 1.380 LUT di logica invece di 1.324, e 640 LUT usate come memoria invece di 448: 248 LUT in più in tutto |
+| 7 | la maschera | uguale a quella di `memory_mask.py` in 3.523 casi, rifatta da capo dalla sua regola (`memory_mask_check.py`) |
+| 7 | URAM con 8 × 8 core, memoria in 1 su 4 | **80** con 16.384 parole e **96** con 32.768, come nel conto a mano (64 + 16, 64 + 32), e nei core giusti. Due errori apposta, visti |
+| 7 | 32.768 parole, memoria in 2 core su 8 | 6 programmi giusti; il caricatore rifiuta quello che usa la memoria di un core che non ce l'ha |
+| 8 | 256, 266 e 324 core | tabella qui sotto |
+
+### Il percorso più lungo
+MISURATO con Yosys, STIMATO per Vivado, in ns con fili da 0,2 / 0,3 / 0,4 ns (`space.py`):
+
+| | K1 | E2 | prima di E2 |
+| --- | --- | --- | --- |
+| core da solo | 5,02 / 5,82 / 6,62 | 4,72 / 5,42 / 6,12 | 5,02 / 5,82 / 6,62 |
+| **in corso [SPACE]**
+
+Il core da solo è il 6-8 % più lento di quello di E2, e uguale a quello di prima di E2. Il percorso va dai registri al risultato dell'ALU (`u_rf` → `st_val`) e **non passa dalla coda**. Il livello di logica in più lo sceglie Yosys: nello stesso core di K1, con la coda nelle LUT, basta un cambio che con quel percorso non c'entra (una moltiplicazione dopo la coda, o le memorie dei dati senza `ram_style`) e il percorso torna a 4,72 / 5,42 / 6,12, come in E2.
+I percorsi della coda arrivano a 1,81 / 2,41 / 3,01 ns, meno della metà del più lungo. `space.py` li controlla da soli, e due percorsi allungati apposta li vede. Il limite, 2 % più del circuito di prima, non è stato alzato.
+
+### 256, 266 e 324 core
+**in corso [LARGE]**
+
+**Una possibilità, non fatta:** Rocket e lr10 hanno usato al più 85 e 60 posti dei 512 della coda (RIPORTATO). Una coda più corta costerebbe meno LUT, ma varrebbe solo per i chip provati. Il valore resta 512.
 
 ## 3. Revisioni
 Skill gstack `review` completa, e un revisore esterno nuovo ogni volta, con solo i file e la domanda (altra istanza di Claude: Codex non è installato). Rapporti in `gstack/`. Quelle del piano sono in `PIANO.md`.
