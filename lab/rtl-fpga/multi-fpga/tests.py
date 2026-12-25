@@ -242,6 +242,8 @@ def spoil(kind, doc, streams, r):
     elif kind == 'slot':
         w = r.choice(r.choice([x for x in state if x['da'] == b['da']])['voci'])
         v['casella'], w['casella'] = w['casella'], v['casella']
+    elif kind == 'slot twice':
+        v['casella'] = r.choice([z['casella'] for x in state if x['da'] == b['da'] for z in x['voci'] if z['stato'] != v['stato']])
     elif kind == 'word':
         w = r.choice(r.choice([x for x in state if x['a'] == b['a']])['voci'])
         v['stato'], w['stato'] = w['stato'], v['stato']
@@ -285,7 +287,7 @@ def spoil(kind, doc, streams, r):
         x[0] = r.choice([t for t in range(x[0]) if t not in {y[0] for y in streams[at]}])
 
 
-KINDS = ('deadline', 'slot', 'word', 'place', 'missing place', 'sender', 'receiver', 'first value', 'no first value', 'old value', 'another value', 'late word', 'early XRCV', 'word twice')
+KINDS = ('deadline', 'slot', 'word', 'place', 'missing place', 'sender', 'receiver', 'first value', 'no first value', 'old value', 'another value', 'late word', 'early XRCV', 'word twice', 'slot twice')
 
 
 def spoiled_case(seed):
@@ -319,6 +321,8 @@ def spoiled_case(seed):
                 raise Different(f'spoiled ({kind}): the contract sees a word that leaves too late, the check does not')
         if kind == 'word twice' and not errors:
             raise Different('a word twice for the same FPGA is accepted')
+        if kind == 'slot twice' and 'a slot for two words of state' not in str(errors):
+            raise Different('two words in the same slot, and the check does not say so')
         if errors:
             seen[f'{kind}: seen by the check'] += 1
         elif q:                                             # nobody complains: then it must work
@@ -358,8 +362,11 @@ def dense(seed, n, depth):
 
 # cases of `rules` with a length measured once, by hand: ((circuit, its arguments), FPGAs, cores, X, cycles, how many of them are there only for the batches)
 KNOWN = {1: ((ring, 64), 1, (8, 4), 5, 32, 3),              # the engine wants 32 cycles to collect and deliver, the computation 29
-         2: ((dense, 229, 64, 4), 8, (2, 2), 20, 58, 0)}     # with 7 deadlines there are too many batches (66 cycles), with 3 there are not
-NATIVE_WINS = {6: (69, 59, 71), 7: (9, 61, 71)}             # case of `rules`: circuit, cycles with the lane chosen by the native scheduler too, cycles without it
+         2: ((dense, 229, 64, 4), 8, (2, 2), 20, 58, 0),     # with 7 deadlines there are too many batches (66 cycles), with 3 there are not
+         10: ((dense, 34, 64, 2), 8, (2, 2), 20, 50, 6)}     # 6 cycles more for the batches are better than fewer deadlines (60)
+# more cases of `rules`: circuit, cycles with the lane chosen by both schedulers, cycles with the one of the lane compiler alone
+LANES = {6: (69, 59, 71), 7: (9, 61, 71), 8: (13, 60, 60),   # in the third the native choice alone gives 65
+         9: (72, 72, 72)}                                   # here an FPGA is shorter without the lane: with it, 75
 FULL = {3: (9014, 5), 4: (9022, 4), 5: (9021, 3)}           # case of `rules`: circuit, registers of the network
 
 
@@ -407,8 +414,8 @@ def rules_case(seed):
         compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 5))
         same('6 Vcycles more: (cycles, pauses)', six_more(p, seed, X), (6 * p.doc['vcpl'], 0))
         seen['programs of a known length'] += 1
-    if seed in NATIVE_WINS:
-        c, *want = NATIVE_WINS[seed]
+    if seed in LANES:
+        c, *want = LANES[seed]
         made = [C.compile_chip(circuits.circuit(c), 2, C.Options(2, 2, 1, (1,), 20, 6, 3, 4, True, transport=5, search=x), keep_dead_state=True) for x in (NATIVE, SHORT)]
         same('cycles with and without the choice of the native scheduler', [p.report['cycles'] for p in made], want)
         for p in made:
@@ -576,9 +583,16 @@ def folder_again(f, F, d, chip, seen):
     fresh = {}
     for file in (chip, name):
         fresh[file] = program(file, tempfile_in(d))
+    for third in range(1000, 1050):                         # and one that has nothing in common but the names of the files of the folder
+        g = circuits.circuit(third)
+        with open(another := os.path.join(d, f'{third}.fnx'), 'w', encoding='utf-8') as h:
+            h.write(g.testo())
+        if not g.take_images()[1] and type(new := program(another, tempfile_in(d))) is not str:
+            fresh[another] = new
+            break
     if fresh[chip] == fresh[name] or str in map(type, fresh.values()):
         return
-    for file in (chip, name, chip):
+    for file in (chip, name, chip, another, chip):
         same('a folder used by two chips', program(file, work), fresh[file])
     write = work_folder._write
 

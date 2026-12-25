@@ -50,9 +50,8 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the Vcycle is always guaranteed', C, "guaranteed=bound is not None and bound <= o.exchange and", "guaranteed=bound is not None and"),
     ('the longest exchange is short', C, "loader.scambio_massimo(o.transport, o.ports)", "loader.scambio_massimo(0, o.ports)"),
     ('the engine may have too much work', C, "if not loader.lavoro_di_troppo:", "if True:"),
-    ('a program that is too short is refused', C, "need = needed(loader)", "raise CompileError('too short')"),
-    ('a Vcycle longer than the batches need', C, "vcpl=need if need", "vcpl=need + 1 if need"),
-    ('the Vcycle grows in big steps', C, "least = doc['vcpl'] + 1", "least = doc['vcpl'] + 7"),
+    ('a program that is too short is refused', C, "doc = dict(doc, vcpl=max(needed(loader), doc['vcpl']))", "break"),
+    ('a Vcycle longer than the batches need', C, "vcpl=max(needed(loader),", "vcpl=max(needed(loader) + 1,"),
     ('fewer deadlines are never tried', C, "sorted({o.levels, min(o.levels, 3), 1}, reverse=True)", "[o.levels]"),
     ('fewer deadlines, and the first program is kept', C, "new[-1]['cycles'] < best[-1]['cycles']", "False"),
     ('nothing says that the host has more to write', C, "if fr.reads and not fr.images:", "if False:"),
@@ -66,7 +65,7 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the lane is taken even when it does not help', P, "min([best, *ways], key", "min(ways, key"),
     ('the native scheduler numbers the instructions wrong', N, "return {ks[i] for i in", "return {ks[i - 1] for i in"),
     ('the native scheduler does not know the inputs', N, "            source[x] = INPUT\n", "            pass\n"),
-    ('the first values in the lane are not looked for', C, "cores = [*out.doc['core'], *(", "cores = [*out.doc['core'], *() and ("),
+    ('the first values in the lane are not looked for', C, "cores = [*out.doc['core'], *(", "cores = [*out.doc['core']] or [*("),
     ('the second number forgets an exchange', C, "2 * o.exchange + HOST - first_input", "o.exchange + HOST - first_input"),
     ('the second number forgets the steps of a pause', C, "else reactive + step - 1", "else reactive"),
     ('a batch has the deadline of its last reader', E, "scadenza=min(to.received[w][0] for", "scadenza=max(to.received[w][0] for"),
@@ -75,7 +74,7 @@ FAULTS = (                                                  # (what is wrong, fi
     ('no first value in the cassettes', E, "cassette[c].append([q, first_values(*w)])", "cassette[c].append([q, 0])"),
     ('the places of an FPGA have the number of FPGA 0', E, "place = self.p, lambda x: [self.p, *x[1:]]", "place = self.p, lambda x: [0, *x[1:]]"),
     ('the places of a batch in the wrong core', E, "at[1].append([c, q])", "at[1].append([0, q])"),
-    ('X is not the one asked for', C, "deadline, cycles, Q, o.exchange)", "deadline, cycles, Q, max(1, o.exchange - 1))"),
+    ('X is not the one asked for', C, "shortest, QUEUES[0], o.exchange)", "shortest, QUEUES[0], max(1, o.exchange - 1))"),
     ('the check: any first value is good', V, "if first.get(c, {}).get(q) != verify_program.word_of(self.whole['first'][n], j):", "if False:"),
     ('the check: any value in the slot is good', V, "elif self.sent.pop(s) != self.next.get(w):", "elif self.sent.pop(s) is None:"),
     ('the check: a word may leave late', V, "if t + self.L + self.whole['X'] > self.end + deadline:", "if False:"),
@@ -119,6 +118,8 @@ def attempt(fault):
                                      cwd=copy, capture_output=True, text=True, timeout=300)
             except subprocess.TimeoutExpired:
                 return proof, NEVER_ENDS
+            if any(x in run.stderr + run.stdout for x in ('SyntaxError', 'NameError', 'ImportError')):
+                return 'NOT THERE', 'the fault does not even run'
             if run.returncode:
                 lines = (run.stdout + run.stderr).strip().split('\n')
                 return proof, next((x for x in lines if x.startswith('seed')), lines[-1])[:200]

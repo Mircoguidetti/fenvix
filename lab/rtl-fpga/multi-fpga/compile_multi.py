@@ -178,20 +178,18 @@ def needed(loader):
     return max(max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) for f in range(loader.p.F))
 
 
-def fit(doc, words, data, tries=30):
+def fit(doc, words, data):
     """-> (document, contract program, loader), with a longer Vcycle when the batches need it"""
-    why = 'the engine would stop at every Vcycle'
-    for _ in range(tries):
+    for _ in range(3):                                      # the second time is enough, unless a longer Vcycle needs more work
         try:
             p, loader = compile_lane.load(doc, words, data)
             if not loader.lavoro_di_troppo:
                 return doc, p, loader
-            least = doc['vcpl'] + 1
+            why = loader.lavoro_di_troppo
         except CompileError as e:
-            why, least = e, doc['vcpl'] * 17 // 16 + 1      # too big whatever its length? If not, the next try does not raise
+            why = e                                         # too big whatever its length? If not, this does not raise
             _p, loader = compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)
-        need = needed(loader)
-        doc = dict(doc, vcpl=need if need > doc['vcpl'] else least)
+        doc = dict(doc, vcpl=max(needed(loader), doc['vcpl']))
         if doc['vcpl'] > compile_lane.LONGEST:
             break
     raise CompileError(f'no Vcycle is long enough for the batches: {why}')
