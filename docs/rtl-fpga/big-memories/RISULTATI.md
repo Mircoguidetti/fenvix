@@ -12,35 +12,48 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 - **la velocità va rimisurata dopo A3** (il formato v4 nel compilatore): qui è contata in cicli della FPGA per ciclo del chip (VCPL), dal compilatore di oggi, su un chip solo (PicoRV32);
 - memorie più grandi di quello che sta in **una** FPGA: tutti i pezzi di una memoria stanno insieme, e se i core con memoria non bastano il compilatore si ferma con un messaggio;
 - la corsia con più di una FPGA: nessun compilatore la scrive ancora;
+- una FPGA sola di un programma con una memoria tagliata (`esegui.py --fpga` del compilatore): si ferma, non è adattata. Il programma intero gira;
 - i guasti sulle righe che non abbiamo cambiato (`coverage_check.py mutants` del compilatore, tre ore): li rifà il padrone dopo l'innesto, come per le memorie da file.
 
 ## Le prove
 | # | Prova | Risultato |
 | --- | --- | --- |
-| 1 | 131.072 × 76 bit con un'immagine contro Verilator 5.054, 300 cicli dal ciclo 0, letture e scritture ai due lati di ogni confine | 0 differenze: compilatore v4 e fase 2 con 1 e 2 FPGA, corsia con 1. Con 2 FPGA c'è una lettura anticipata della memoria divisa |
-| 2 | 11 circuiti, uno per forma (fra cui profondità dispari, più porte, scritture a byte, solo lettura, indirizzo stretto, sola larghezza, due memorie grandi, senza immagine) | @VERILOG@ |
-| 2b | circuiti a caso con banchi da 2 a 64 voci, tutte le voci toccate | @SMALL@ |
+| 1 | 131.072 × 76 bit con un'immagine contro Verilator 5.054, 200 cicli dal ciclo 0, letture e scritture ai due lati di ogni confine; la memoria intera confrontata a metà e alla fine | 0 differenze: compilatore v4 e fase 2 con 1 e 2 FPGA, corsia con 1. Con 2 FPGA c'è una lettura anticipata della memoria divisa |
+| 2 | 11 circuiti, uno per forma (fra cui profondità dispari, più porte, scritture a byte, solo lettura, indirizzo stretto, sola larghezza, due memorie grandi, senza immagine) | 55 programmi (compilatore v4 e fase 2 con 1 e 2 FPGA, corsia), 200 o 300 cicli, la memoria intera a metà e alla fine: 0 differenze |
+| 2b | circuiti a caso con banchi da 2 a 64 voci, tutte le voci toccate | interprete 5.300 circuiti, compilatore v4 66, fase 2 66, corsia 66, fase 3 6: 0 sbagliati |
 | 2c | chi non chiede il taglio, e chi lo chiede ma non rimette insieme i pezzi | tutti fermi con un messaggio (29 casi; 21 chiamate di `prepara` trovate nel repository) |
+| 2d | con una memoria in ogni core, tante piccole e una grande a pezzi: se il posto c'è si trova (`placement.py`) | 20.000 elenchi a caso, 0 sbagliati; senza memorie tagliate la risposta è quella di prima |
 | 3 | da fuori una memoria sola: guscio UVM e nomi, libreria dell'host (lettura, deposito a cavallo dei confini, fotografia, seconda immagine, anche con i controlli di memoria del compilatore C), modello del core v4, `run_model` di lr10 | 0 errori |
 | 3b | 18 documenti con i pezzi sbagliati, davanti a 4 lettori | tutti rifiutati |
 | 3c | i lettori di ieri davanti a un programma nuovo (fase 2, fase 3, C++, nomi UVM, host, v4, v5) e quelli di oggi che non conoscono i pezzi (`carica4`, `chip4`, `fast_run`) | tutti fermi |
 | 4 | un secondo file senza ricompilare | uguale a Verilator rilanciato con quel file, in ogni strada della prova 1 e 2 |
 | 5 | velocità | tabella sotto |
-| 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | @SAME@ |
+| 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | 178 circuiti del traduttore, 157 si traducono: 0 diversi, compresi i rifiuti; quello con una memoria grande è contato a parte |
 | 6b | le prove che le cartelle toccate hanno già, dopo ogni modifica | @OWNERS@ |
 | 7 | guasti messi apposta, uno alla volta: pezzo sbagliato, confine spostato di uno, immagine nel pezzo accanto, bit alto perso, fetta scambiata, abilitazione persa | 35 guasti, 35 visti per il motivo giusto |
+| 7b | la libreria dell'host: ogni guasto possibile in ogni riga nuova, con le prove sue, che ora hanno anche memorie a pezzi | @HOST@ |
 | 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati |
 
 ## Quanto rallenta
 PicoRV32 con la memoria dentro, griglia di 12 × 8 core, memorie in un core su 4, dieci semi. Il numero è la mediana dei cicli della FPGA per un ciclo del chip: più basso è meglio. Da un seme all'altro cambia del 5-10%, quindi differenze più piccole non dicono niente.
 
-@SPEED@
+| Memoria | 1 FPGA | 2 FPGA, taglio dopo (scelto) | 2 FPGA, taglio prima | sola su una FPGA, dopo | sola su una FPGA, prima |
+| --- | --- | --- | --- | --- | --- |
+| 64 KiB | 533 | 612,5 | – | 578,5 | – |
+| 64 KiB tagliata per prova | 533 (+0%) | 606 (-1%) | 564,5 (-8%) | 578,5 (+0%) | 578,5 (+0%) |
+| 128 KiB | 566 (+6%) | 616,5 (+1%) | 597 (-3%) | 636 (+10%) | 636 (+10%) |
+| 256 KiB | 602 (+13%) | 616,5 (+1%) | 613,5 (+0%) | 636 (+10%) | 657,5 (+14%) |
+| 1 MiB | 663 (+24%) | 632 (+3%) | 720 (+18%) | 636 (+10%) | 735 (+27%) |
+
+"Sola su una FPGA": il processore da una parte e la memoria dall'altra, il caso in cui le letture anticipate contano di più. Fra parentesi quanto più della memoria da 64 KiB nella stessa colonna.
 
 - **Tagliare in due la stessa memoria da 64 KiB** non costa niente con 1 FPGA (533 e 533): costa la memoria più grande, che vuole più core e più messaggi.
 - **Taglio dopo o prima delle letture anticipate.** Dopo (la scelta fatta) è meglio con 1 MiB e 2 FPGA (632 contro 720) e alla pari nelle altre misure vere: il suo caso peggiore è 616,5 contro 597 a 128 KiB, il 3%, meno della differenza fra due semi. "Prima" vince del 7% solo sulla memoria da 64 KiB tagliata per prova, che nella realtà non si taglia. La scelta resta.
 
 ## Trovato strada facendo
 - **La libreria dell'host rifiutava un programma buono:** una memoria larga ma con meno di 32.768 voci (sola larghezza), se nessun core del programma usa tutta la sua memoria. Trovato dalla prova 3 e corretto.
+- **Con una memoria in ogni core (il modo di serie del compilatore della corsia) le piccole prendevano i core vuoti uno alla volta** e per un pezzo pieno non ne restava nessuno: rifiutato un chip che stava in un quarto dello spazio. Trovato dal revisore e corretto; vale solo quando c'è una memoria tagliata, così gli altri circuiti hanno lo stesso programma di prima.
+- **Tre prove di altri cercavano righe che abbiamo cambiato** e si sarebbero fermate dopo l'innesto (guasti dell'host, guasti della fase 2, un guasto del compilatore con i lotti). Trovato da gstack; adattate, e ora un programma (`owners_faults.py`) controlla tutti gli elenchi di guasti del progetto.
 - **Il compilatore con i lotti conta le parole di ogni memoria per spargerle fra le FPGA:** una memoria grande va contata pezzo per pezzo, se no non cerca. È nella modifica 2 riscritta per lui.
 - Il modello C++ dentro la prova copia tutte le memorie a ogni ciclo: con memorie da 1 MiB è lento quando gli si chiede lo stato intero. Non cambia i valori.
 

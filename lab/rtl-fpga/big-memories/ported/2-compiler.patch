@@ -1,5 +1,5 @@
 diff --git a/lab/rtl-fpga/compilatore-v4/compila4.py b/lab/rtl-fpga/compilatore-v4/compila4.py
-index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..0365ffeb50cc2236a7bab8b8602ae41260f3162b 100644
+index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f263721c96 100644
 --- a/lab/rtl-fpga/compilatore-v4/compila4.py
 +++ b/lab/rtl-fpga/compilatore-v4/compila4.py
 @@ -40,6 +40,7 @@ import morti
@@ -36,17 +36,16 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..0365ffeb50cc2236a7bab8b8602ae412
      nome_fnx, f, uscita, lav, F, o, tieni_stato, osserva, divisione, processi, detto = a
      if f is None:
          with open(nome_fnx, encoding='utf-8') as h:
-@@ -361,7 +363,8 @@ def _fronte(a):
+@@ -361,7 +363,7 @@ def _fronte(a):
              detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {memorie(f)}')
          with open(uscita + '.tolti.txt', 'w', encoding='utf-8') as h:
              h.write(''.join(n + '\n' for n in tolti))
 -        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits, images=True)
-+        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits, images=True,
-+                           split=True)
++        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, split=True, processi=processi, detto=detto, fits=o.fits, images=True)
      except (morti.ErroreMorti, fronte.ErroreFronte, PR.ErroreProcesso) as e:
          return e
      if fr.divisione is not None:
-@@ -377,7 +380,7 @@ def _fronte(a):
+@@ -377,7 +379,7 @@ def _fronte(a):
          h.write(fr.chip.testo())
      with open(os.path.join(lav, 'stati.json'), 'w', encoding='utf-8') as h:
          json.dump(fr.stati, h)
@@ -55,7 +54,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..0365ffeb50cc2236a7bab8b8602ae412
  
  
  def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
-@@ -391,7 +394,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+@@ -391,7 +393,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                                    lambda _a: 'divisione fra le FPGA')
          if isinstance(r, Exception):
              raise r
@@ -64,7 +63,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..0365ffeb50cc2236a7bab8b8602ae412
          detto(f'fronte: parole lette {info_f["lette"]}, non lette {info_f["non_lette"]}, caselle {info_f["caselle"]}; {time.time() - t0:.0f} s')
  
          def some_candidates(some, level):
-@@ -425,6 +428,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+@@ -425,6 +427,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                  parti[p], sends[p] = x['parte'], x['sends']
                  words.update(words_of(parti[p]))
              doc, prog = documento.unisci(parti, F, stati)
@@ -309,6 +308,39 @@ index b6b8f3cc245a65fcc0bc5859e89df14ce5fa36bb..59932cc67814eaaab8ea5cfa280b5f3a
      doc = program_images.attach(doc, images, derived.cones(f, letture))
      program_images.check(doc, f, images, letture)
      coppie = collections.Counter()
+diff --git a/lab/rtl-fpga/fase2/compilatore/dividi.py b/lab/rtl-fpga/fase2/compilatore/dividi.py
+index e2d85ad968482b9785e828cd0474325103fcc262..fca2caef96482acc88675a49a52048de9612e4d9 100644
+--- a/lab/rtl-fpga/fase2/compilatore/dividi.py
++++ b/lab/rtl-fpga/fase2/compilatore/dividi.py
+@@ -11,7 +11,8 @@ import collections
+ import itertools
+ import os
+ 
+-from legalizza import CAMPI_REG
++from legalizza import CAMPI_REG           # anche il percorso di fase1/fnxir
++import split_memories
+ 
+ INI = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'dl', 'km1_kKaHyPar_sea20.ini')
+ TUTTE_LE_DISPOSIZIONI = 40320            # oltre, ricerca locale: scambi e spostamenti su core liberi (C1-bis)
+@@ -143,6 +144,18 @@ def _memorie(W, g, pezzo, k, W_parole):
+         dove[m] = dest
+         if m in g.memoria_di:
+             pezzo[g.memoria_di[m]] = dest
++    if any(split_memories.MARK in d['nome'] for d in W.memorie.values()):
++        # i pezzi di una memoria tagliata riempiono un core intero, e qui sopra le memorie piccole prendono i core vuoti uno alla volta: da capo, la più
++        # grande per prima. Solo con memorie tagliate: gli altri circuiti hanno lo stesso programma di prima, anche fra i semi che non ci stavano
++        uso = collections.Counter()
++        for m in sorted(parole, key=lambda m: -parole[m]):
++            if uso[dove[m]] + parole[m] > W_parole:
++                dove[m] = min(range(k), key=lambda q: uso[q])
++            uso[dove[m]] += parole[m]
++            if m in g.memoria_di:
++                pezzo[g.memoria_di[m]] = dove[m]
++        if max(uso.values()) <= W_parole:
++            return dove
+     raise ErroreDividi(f'le memorie ({sum(parole.values())} parole) non stanno in {k} core da {W_parole} parole')
+ 
+ 
 diff --git a/lab/rtl-fpga/fase2/compilatore/program_images.py b/lab/rtl-fpga/fase2/compilatore/program_images.py
 index f1ff10bb4f7c2dd60d7c6591db7739cf198643bd..a042dd40fb837b4ccfe0b44da58afa03d447d040 100644
 --- a/lab/rtl-fpga/fase2/compilatore/program_images.py
@@ -346,6 +378,21 @@ index f1ff10bb4f7c2dd60d7c6591db7739cf198643bd..a042dd40fb837b4ccfe0b44da58afa03
      alive = {n: x for n, x in images.items() if n in doc['memorie']}
      if not alive:
          if doc['isa'] >= 100 or 'immagini' in doc:
+diff --git a/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py b/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py
+index 2054fb905f9ed23adefb4d1115b8359af30e314f..238bc55b39b7facae7efe9a16d77d876f9a1d62b 100644
+--- a/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py
++++ b/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py
+@@ -80,8 +80,8 @@ GUASTI = {
+                                               "    if False:\n        return f, info"),
+     'F > 1: catene contate ma non applicate': ('compila_fpga', "        f, info_catene = catene_mux.catene_mux(f)",
+                                                 "        _g, info_catene = catene_mux.catene_mux(f)"),
+-    'prepara senza catene': ('compila_fpga', "    if catene:\n        f, _i = catene_mux.catene_mux(f)\n    W = legalizza",
+-                             "    if False:\n        f, _i = catene_mux.catene_mux(f)\n    W = legalizza"),
++    'prepara senza catene': ('compila_fpga', "    if catene:\n        f, _i = catene_mux.catene_mux(f)\n    if split",
++                             "    if False:\n        f, _i = catene_mux.catene_mux(f)\n    if split"),
+     'controllo dell impronta tolto': ('compila_fpga', "if divisione is not None and d.impronta != DF.impronta(g):",
+                                       "if False:"),
+ }
 diff --git a/lab/rtl-fpga/fase3/programmi/compila_v2.py b/lab/rtl-fpga/fase3/programmi/compila_v2.py
 index 520e9957d1cc795a8b160275200131f2e644bd4d..13d561523aac288bf43656cf907e158f85d36487 100644
 --- a/lab/rtl-fpga/fase3/programmi/compila_v2.py

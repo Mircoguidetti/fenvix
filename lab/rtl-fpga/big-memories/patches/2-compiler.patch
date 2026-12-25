@@ -276,6 +276,39 @@ index b6b8f3cc245a65fcc0bc5859e89df14ce5fa36bb..59932cc67814eaaab8ea5cfa280b5f3a
      doc = program_images.attach(doc, images, derived.cones(f, letture))
      program_images.check(doc, f, images, letture)
      coppie = collections.Counter()
+diff --git a/lab/rtl-fpga/fase2/compilatore/dividi.py b/lab/rtl-fpga/fase2/compilatore/dividi.py
+index e2d85ad968482b9785e828cd0474325103fcc262..fca2caef96482acc88675a49a52048de9612e4d9 100644
+--- a/lab/rtl-fpga/fase2/compilatore/dividi.py
++++ b/lab/rtl-fpga/fase2/compilatore/dividi.py
+@@ -11,7 +11,8 @@ import collections
+ import itertools
+ import os
+ 
+-from legalizza import CAMPI_REG
++from legalizza import CAMPI_REG           # anche il percorso di fase1/fnxir
++import split_memories
+ 
+ INI = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'dl', 'km1_kKaHyPar_sea20.ini')
+ TUTTE_LE_DISPOSIZIONI = 40320            # oltre, ricerca locale: scambi e spostamenti su core liberi (C1-bis)
+@@ -143,6 +144,18 @@ def _memorie(W, g, pezzo, k, W_parole):
+         dove[m] = dest
+         if m in g.memoria_di:
+             pezzo[g.memoria_di[m]] = dest
++    if any(split_memories.MARK in d['nome'] for d in W.memorie.values()):
++        # i pezzi di una memoria tagliata riempiono un core intero, e qui sopra le memorie piccole prendono i core vuoti uno alla volta: da capo, la più
++        # grande per prima. Solo con memorie tagliate: gli altri circuiti hanno lo stesso programma di prima, anche fra i semi che non ci stavano
++        uso = collections.Counter()
++        for m in sorted(parole, key=lambda m: -parole[m]):
++            if uso[dove[m]] + parole[m] > W_parole:
++                dove[m] = min(range(k), key=lambda q: uso[q])
++            uso[dove[m]] += parole[m]
++            if m in g.memoria_di:
++                pezzo[g.memoria_di[m]] = dove[m]
++        if max(uso.values()) <= W_parole:
++            return dove
+     raise ErroreDividi(f'le memorie ({sum(parole.values())} parole) non stanno in {k} core da {W_parole} parole')
+ 
+ 
 diff --git a/lab/rtl-fpga/fase2/compilatore/program_images.py b/lab/rtl-fpga/fase2/compilatore/program_images.py
 index f1ff10bb4f7c2dd60d7c6591db7739cf198643bd..a042dd40fb837b4ccfe0b44da58afa03d447d040 100644
 --- a/lab/rtl-fpga/fase2/compilatore/program_images.py
@@ -313,6 +346,21 @@ index f1ff10bb4f7c2dd60d7c6591db7739cf198643bd..a042dd40fb837b4ccfe0b44da58afa03
      alive = {n: x for n, x in images.items() if n in doc['memorie']}
      if not alive:
          if doc['isa'] >= 100 or 'immagini' in doc:
+diff --git a/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py b/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py
+index 2054fb905f9ed23adefb4d1115b8359af30e314f..238bc55b39b7facae7efe9a16d77d876f9a1d62b 100644
+--- a/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py
++++ b/lab/rtl-fpga/fase2/compilatore/test/test_guasti_fpga.py
+@@ -80,8 +80,8 @@ GUASTI = {
+                                               "    if False:\n        return f, info"),
+     'F > 1: catene contate ma non applicate': ('compila_fpga', "        f, info_catene = catene_mux.catene_mux(f)",
+                                                 "        _g, info_catene = catene_mux.catene_mux(f)"),
+-    'prepara senza catene': ('compila_fpga', "    if catene:\n        f, _i = catene_mux.catene_mux(f)\n    W = legalizza",
+-                             "    if False:\n        f, _i = catene_mux.catene_mux(f)\n    W = legalizza"),
++    'prepara senza catene': ('compila_fpga', "    if catene:\n        f, _i = catene_mux.catene_mux(f)\n    if split",
++                             "    if False:\n        f, _i = catene_mux.catene_mux(f)\n    if split"),
+     'controllo dell impronta tolto': ('compila_fpga', "if divisione is not None and d.impronta != DF.impronta(g):",
+                                       "if False:"),
+ }
 diff --git a/lab/rtl-fpga/fase3/programmi/compila_v2.py b/lab/rtl-fpga/fase3/programmi/compila_v2.py
 index 520e9957d1cc795a8b160275200131f2e644bd4d..13d561523aac288bf43656cf907e158f85d36487 100644
 --- a/lab/rtl-fpga/fase3/programmi/compila_v2.py

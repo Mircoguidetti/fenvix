@@ -18,13 +18,15 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OWNERS = [('fase1/test', 'test_lettore.py'), ('fase2/compilatore/test', 'test_anticipa.py'), ('fase2/compilatore/test', 'test_compila.py'), ('fase2/compilatore/test', 'test_compila_fpga.py'),
+          ('fase2/compilatore/test', 'test_guasti_fpga.py'),
           ('fase2/motore/test', 'test_modello.py'), ('fase2/modello/test', 'test_doppio.py'), ('fase2/modello/test', 'test_guasti_cpp.py'),
           ('fase3/modello/test', 'test_modello.py'), ('fase3/modello/test', 'test_doppio.py'), ('fase3/modello/test', 'test_v2.py'), ('fase3/modello/test', 'test_guasti_cpp.py'),
           ('compilatore-v4', 'prove.py mano'), ('compilatore-v4', 'prove.py morti'), ('compilatore-v4', 'prove.py comando'), ('compilatore-v4', 'prove.py disco'),
           ('isa-v4', 'prove_v4.py --programmi 8'), ('isa-v4', 'guasti_v4.py'), ('corsia-v4', 'prove_v5.py --veloce --processi 1 P6 P7'), ('lane-compiler', 'tests.py'),
           ('g1-g2', 'prova_nomi.py NEW'), ('core-v4', 'prove_modello.py'), ('runtime-host', 'tests/run_tests.py')]
 # these break one line at a time and take twenty minutes each: before, and after the last change that touches the files they read (fase1, fase2, fase3: 3; isa-v4: 5)
-LONG = {'fase2/modello/test/test_guasti_cpp.py': (0, 3), 'fase3/modello/test/test_guasti_cpp.py': (0, 3), 'isa-v4/guasti_v4.py': (0, 5)}
+# (fase2/compilatore: 2)
+LONG = {'fase2/compilatore/test/test_guasti_fpga.py': (0, 2), 'fase2/modello/test/test_guasti_cpp.py': (0, 3), 'fase3/modello/test/test_guasti_cpp.py': (0, 3), 'isa-v4/guasti_v4.py': (0, 5)}
 BIG = [f'verilog {r} {F} {c}' for c in ('shell', 'no_image') for r, F in (('v4', 1), ('v4', 2), ('p2', 1), ('p2', 2), ('lane', 1))] + ['outside uvm 1 shell', 'outside uvm 2 shell_plain', 'outside host 2 shell', 'outside v4 shell']
 
 
@@ -44,6 +46,7 @@ def main():
     p.add_argument('--at')
     p.add_argument('--no-owners', action='store_true', help='only the big memories')
     p.add_argument('--only-owners', action='store_true', help='only the tests of the owners')
+    p.add_argument('--tests', default='', help='of the tests of the owners only those with this regular expression in the name')
     a = p.parse_args()
     os.makedirs(a.scratch)
     stages, trees, todo = [int(x) for x in a.stages.split(',')], {}, []
@@ -53,7 +56,7 @@ def main():
         subprocess.run([sys.executable, '-I', os.path.join(HERE, '..', 'build_tree.py'), tree, *only, *(['--at', a.at] if a.at else [])], check=True, stdout=subprocess.DEVNULL)
         subprocess.run(['make', '-s', '-C', os.path.join(tree, 'lab', 'rtl-fpga', 'runtime-host')], check=True)
         if not a.no_owners:
-            todo += [(n, f'{d}/{t}', t.replace('NEW', os.path.join(a.scratch, f'new{n}')).split(), os.path.join(tree, 'lab', 'rtl-fpga', d)) for d, t in OWNERS if n in LONG.get(f'{d}/{t}', stages)]
+            todo += [(n, f'{d}/{t}', t.replace('NEW', os.path.join(a.scratch, f'new{n}')).split(), os.path.join(tree, 'lab', 'rtl-fpga', d)) for d, t in OWNERS if n in LONG.get(f'{d}/{t}', stages) and re.search(a.tests, f'{d}/{t}')]
         for k, x in enumerate(BIG if n and not a.only_owners else ()):
             kind, *more = x.split()
             work = os.path.join(a.scratch, f'big{n}', str(k))

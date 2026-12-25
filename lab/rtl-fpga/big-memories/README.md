@@ -17,6 +17,7 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
     cd proofs
     $P -I verilog.py /tmp/tree /tmp/work all                       # 1, 2, 4: ../circuits against Verilator, two images, 1 and 2 FPGAs
     $P -I small.py /tmp/tree ir 0 5000 /tmp/small                  # 2b: random circuits with tiny banks; also v4, p2, v2, lane
+    $P -I placement.py /tmp/tree /tmp/before                       # 2c: a memory in every core: if there is place it is found
     $P -I callers.py /tmp/tree /tmp/work                           # 2c: who does not ask for the cut stops
     $P -I outside.py /tmp/tree /tmp/work all /tmp/before           # 3: UVM, host, model of the v4, malformed documents, readers of yesterday
     $P -I runner.py /tmp/tree /tmp/runner                          # 3: lr10-program/run_model.cpp
@@ -24,6 +25,8 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
     $P -I same.py /tmp/tree /tmp/before /tmp/same --one-in 24      # 6: nothing changes without a big memory
     $P -I faults.py /tmp/tree /tmp/work                            # 7: one broken line at a time
     $P -I stages.py /tmp/work /tmp/stages                          # 6b, 8: the changes one after the other, with the tests that the folders already have
+    $P -I owners_faults.py /tmp/tree                               # 8: the faults that the project puts in its files still find their line
+    for k in 1 2 3 4; do $P -I owners_faults.py /tmp/tree --host $k/4; done     # 8: every fault in every new line of the host library
     bash ../graft_check.sh /tmp/graft                              # 8: do they fit on the branches of today?
 
 Each program says at its top what it does and exits with 1 if something is wrong. `github/run.sh` runs the long ones on a free machine.
@@ -44,6 +47,10 @@ Each program says at its top what it does and exits with 1 if something is wrong
 | 4 UVM | `g1-g2` | `outside.py uvm`: `errors: []` |
 | 5 core v4 and lane | v4 format | `verilog.py lane`, `outside.py v4`: `errors: []` |
 | 6 host | host | `outside.py host` and `documents host`, also with the sanitizers: `errors: []` |
+
+## What stops with a big memory
+`esegui.py --fpga P` of `compilatore-v4`, which runs one FPGA alone from its own working files: there the pieces are not yet one memory, and it says that the memory is in the
+chip and not in the program. The whole program runs. The readers of before these changes stop as soon as they open the program.
 
 ## Files
 | File | What it is |

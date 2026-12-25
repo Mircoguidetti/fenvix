@@ -8,7 +8,8 @@
 interpreter of phase 1 next to it. The addresses come from a short list: both sides of every boundary of 32,768 entries, the first and the last entry, entries that differ
 only in the high bits, entries past the end. So what is read has often been written: it is counted, and a boundary where that has not happened on both sides is an error.
 The other steps compile the circuit once, with the ordinary banks, and run the SAME program with the contents A and then B: outputs and registers at every cycle, the whole
-memories in the middle and at the end. Each step prints one line of JSON and exits with 1 if anything is wrong."""
+memories in the middle and at the end; the Python model of phase 2 only the first 30 cycles, without the memories. `cycles` in the line says how many, for A and for B:
+[cycles, after which ones the memories, cycles of the Python model]. Each step prints one line of JSON and exits with 1 if anything is wrong."""
 import concurrent.futures
 import ctypes
 import json
@@ -23,6 +24,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 CIRCUITS = os.path.join(HERE, '..', 'circuits')
 BANK = 32768
+SLOW = 30                                                           # cycles of the Python model, which copies the whole state at each one
 
 
 class Circuit:
@@ -185,7 +187,10 @@ def compare(tr, run, where, cycles, final=True):
         o, rs, ms = run(tr['inputs'][k], look)
         out += [f'{where}: cycle {k}: {n} {got.get(n)}, Verilator {v}' for want, got in ((tr['outputs'][k], o), (tr['registers'][k], rs)) for n, v in want.items() if got.get(n) != v]
         for n, v in (tr['memories'][str(k)] if look else {}).items():
-            out += [f'{where}: after cycle {k}: {n}[{e}] {a}, Verilator {b}' for e, (a, b) in enumerate(zip(ms.get(n) or [None] * len(v), v)) if a != b][:3]
+            got = ms.get(n) or []
+            if len(got) != len(v):
+                out.append(f'{where}: after cycle {k}: {n} has {len(got)} entries, Verilator {len(v)}')
+            out += [f'{where}: after cycle {k}: {n}[{e}] {a}, Verilator {b}' for e, (a, b) in enumerate(zip(got, v)) if a != b][:3]
         if out:
             break
     return out[:4]
@@ -250,8 +255,9 @@ def compiled(tree, work, c, route, F):
             s = slow.vcycle()                                                                            # noqa: B023
             return s['uscite'], s['registri'], s['memorie']
         errors += compare(tr, cpp, f'{x}, C++', 10 ** 9)
+        out.setdefault('cycles', []).append([len(tr['inputs']), sorted(map(int, tr['memories'])), SLOW])
         short = dict(tr, memories={})
-        errors += compare(short, python, f'{x}, python', 30)
+        errors += compare(short, python, f'{x}, python', SLOW)
         end = slow.p.memories_with_images()[0]
         if set(end) != set(c.full):
             errors.append('names')
@@ -275,7 +281,7 @@ def lane(root, work, c):
     import fnx
     import modello_v5 as V5
     import paths
-    here, t, cycles, errors, out = os.path.join(work, c.name), time.time(), 6, [], {'circuit': c.name, 'route': 'lane', 'F': 1}
+    here, t, errors, out = os.path.join(work, c.name), time.time(), [], {'circuit': c.name, 'route': 'lane', 'F': 1}
     with open(os.path.join(here, 'v0.fnx'), encoding='utf-8') as h:
         f = fnx.leggi_testo(h.read(), images=True)
     for with_lane in (True, False):
@@ -290,10 +296,13 @@ def lane(root, work, c):
                     q = q.load_image(n, os.path.join(here, 'B', n.split('.')[1] + '.hex'))
             m = (V5 if isa in (5, 105) else paths.MODEL4).Macchina(q)
 
-            def run(y, _look):
+            def run(y, look):
                 m.corsa(1, ingressi=lambda _k: {n: v for n, v in y.items() if n in q.ingressi})          # noqa: B023
-                return {n: m.leggi_uscita(n) for n in q.uscite}, {n: m.leggi_registro(n) for n in q.registri}, None      # noqa: B023
-            errors += compare(dict(load(os.path.join(here, x + '.trace.json')), memories={}), run, f'{x}, isa {isa}', cycles)
+                return {n: m.leggi_uscita(n) for n in q.uscite}, {n: m.leggi_registro(n) for n in q.registri}, \
+                    {n: m.leggi_memoria(n) for n in c.full} if look else None                                                                    # noqa: B023
+            tr = load(os.path.join(here, x + '.trace.json'))
+            errors += compare(tr, run, f'{x}, isa {isa}', 10 ** 9)
+            out.setdefault('cycles', []).append([len(tr['inputs']), sorted(map(int, tr['memories']))])
     return {**out, 'seconds': round(time.time() - t), 'errors': errors}
 
 
