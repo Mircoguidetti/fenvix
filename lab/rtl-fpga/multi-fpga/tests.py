@@ -28,12 +28,16 @@ import circuits
 import compile_multi as C
 import deadlines
 import fast_multi
+import fnx
 import images
 import interprete
+import lane_choice
 import modello_v5 as V5
 import verify_multi
+import work_folder
 
-SHORT = types.SimpleNamespace(rounds=3, step_rounds=1, steps=6, patience=3)
+SHORT = types.SimpleNamespace(rounds=3, step_rounds=1, steps=6, patience=3, native=None)
+NATIVE = types.SimpleNamespace(rounds=3, step_rounds=1, steps=2, patience=2, native=lane_choice.Options(5, 20, 2, 5, 2))        # the choice of the native scheduler too
 
 
 class Different(AssertionError):
@@ -50,7 +54,7 @@ def options(r, with_lane):
     L = r.choice([3, 5, 9, 14])
     return C.Options(NX, NY, r.choice([n for n in (1, 2, 4) if n <= NX * NY]), r.sample(range(1, 6), r.choice([1, 2])), r.choice([1, 5, 20, 60, 150, 400]),
                      L, r.choice([2, 3] if L > 3 else [2]) if with_lane else 4, r.choice([1, 4, 9]), with_lane, r.choice([0, 3]), r.choice([1, 2, 3, 7, 7]),
-                     transport=5, search=SHORT, network=r.choice([256, 256, 256, 6, 3]))
+                     transport=5, network=r.choice([256, 256, 256, 6, 3]), search=r.choice([SHORT, NATIVE]))
 
 
 def machine_of(p, seed, **kw):
@@ -147,6 +151,14 @@ def fast(f, p, seed, r):
         same(f'fast machine, Vcycle {k}: memories', got, {d['nome']: list(rif.M[i]) for i, d in f.mems.items() if d['nome'] in got})
 
 
+def refusal(e, o):
+    """what a refused circuit counts as: only the reasons that these circuits can have, any other is an error"""
+    text = str(e)
+    if not ('no output depends on a register or a memory' in text or 'input words are needed, and the cores have' in text or o.network < C.emit_v5.RN and 'CompileError: registers: core' in text):
+        raise Different(f'refused: {text[:250]}')
+    return {f'refused: {re.sub("[0-9]+", "#", text)[:70]}': 1}
+
+
 def random_case(seed):
     r, seen = random.Random(f'multi {seed}'), collections.Counter()
     f, F, with_lane = circuits.circuit(seed), r.choice([1, 2, 2, 3, 4, 4, 6, 8]), seed % 2 == 1
@@ -155,10 +167,9 @@ def random_case(seed):
     if seed % 7 == 2 and f.mems:
         f = f.with_images({d['nome']: images.Image({i: r.getrandbits(d['larghezza']) for i in range(d['profondita'])}, r.random() < .5) for d in f.mems.values() if r.random() < .8})
     try:
-        o = options(r, with_lane)
-        p = C.compile_chip(f, F, o, keep_dead_state=seed % 3 > 0)
+        p = C.compile_chip(f, F, o := options(r, with_lane), keep_dead_state=seed % 3 > 0)
     except C.CompileError as e:
-        return {f'refused: {re.sub("[0-9]+", "#", str(e))[:70]}': 1}
+        return refusal(e, o)
     situations(p, seen)
     seen['cores with SENDs that wait for a register'] += p.delayed
     seen['programs with the lane' if p.doc['isa'] % 100 == 5 else 'programs without the lane'] += 1
@@ -166,6 +177,7 @@ def random_case(seed):
     seen['memories with a first content, the lane and early reads'] += p.doc['isa'] == 105 and p.report['early_reads'] > 0
     X, facts = p.doc['X'], p.report
     same('X', X, o.exchange)
+    same('is it said that the host has more to write', any('one cycle early' in w for w in facts['warnings']), facts['early_reads'] > 0 and p.doc['isa'] < 100)
     compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 1, 4))
     work = p.doc['isa'] < 100 and C.compile_lane.load(p.doc, p.words, p.data)[1].lavoro_di_troppo
     if facts['credit']['held'] > facts['credit']['room'] or work:
@@ -319,6 +331,35 @@ def spoiled_case(seed):
 
 
 # ---------------------------------------------------------------------------------------------------- rules
+def ring(n):
+    """`n` registers of 64 bits, each one takes the value of the next, and all go out: little to compute, many words for the engine"""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'ring', 'clk'
+    regs = [f.registro(f'r{i}', 64, i) for i in range(n)]
+    for i, x in enumerate(regs):
+        f.prossimo(x, regs[(i + 1) % n])
+        f.uscita(f'o{i}', x)
+    return fnx.leggi_testo(f.testo())
+
+
+def dense(seed, n, depth):
+    """`n` registers of 16 bits, and each one reads several of the others: every FPGA sends to all the others"""
+    f, r = fnx.Fnx(), random.Random(seed)
+    f.nome, f.clock = 'dense', 'clk'
+    regs = [f.registro(f'r{i}', 16, i) for i in range(n)]
+    for x in regs:
+        v = f.op('xor', 16, [x, r.choice(regs)])
+        for _ in range(r.randint(0, depth)):
+            v = f.op(r.choice(['add', 'xor', 'sub']), 16, [v, r.choice(regs)])
+        f.prossimo(x, v)
+    f.uscita('o', regs[0])
+    return fnx.leggi_testo(f.testo())
+
+
+# cases of `rules` with a length measured once, by hand: ((circuit, its arguments), FPGAs, cores, X, cycles, how many of them are there only for the batches)
+KNOWN = {1: ((ring, 64), 1, (8, 4), 5, 32, 3),              # the engine wants 32 cycles to collect and deliver, the computation 29
+         2: ((dense, 229, 64, 4), 8, (2, 2), 20, 58, 0)}     # with 7 deadlines there are too many batches (66 cycles), with 3 there are not
+NATIVE_WINS = {6: (69, 59, 71), 7: (9, 61, 71)}             # case of `rules`: circuit, cycles with the lane chosen by the native scheduler too, cycles without it
 FULL = {3: (9014, 5), 4: (9022, 4), 5: (9021, 3)}           # case of `rules`: circuit, registers of the network
 
 
@@ -358,10 +399,25 @@ def rules_case(seed):
     if n > 1 and any(new[w] != top for w in d if d[w] == top):
         raise Different(f'levels: the latest deadline is lost: {d} -> {new}')
 
+    if seed in KNOWN:
+        (make, *args), F, torus, X, *want = KNOWN[seed]
+        f = make(*args)
+        p = C.compile_chip(f, F, C.Options(*torus, 1, (1,), X, 5, 2, 4, levels=7, rounds=2, transport=5, search=SHORT), keep_dead_state=True)
+        same('cycles, and how many for the batches', [p.report['cycles'], p.report['longer_for_the_batches']], want)
+        compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 5))
+        same('6 Vcycles more: (cycles, pauses)', six_more(p, seed, X), (6 * p.doc['vcpl'], 0))
+        seen['programs of a known length'] += 1
+    if seed in NATIVE_WINS:
+        c, *want = NATIVE_WINS[seed]
+        made = [C.compile_chip(circuits.circuit(c), 2, C.Options(2, 2, 1, (1,), 20, 6, 3, 4, True, transport=5, search=x), keep_dead_state=True) for x in (NATIVE, SHORT)]
+        same('cycles with and without the choice of the native scheduler', [p.report['cycles'] for p in made], want)
+        for p in made:
+            compare(circuits.circuit(c), p, seed, machine_of(p, seed, ritardo=(20, 20)), (3, 5))
+        seen['lanes chosen by the native scheduler'] += 1
     if seed in FULL:                                        # a network too small for the first schedule: with SENDs that leave later it fits
         r, network = random.Random(f'delay {FULL[seed][0]}'), FULL[seed][1]
         o = options(r, FULL[seed][0] % 2 == 1)
-        o.network = network
+        o.network, o.search = network, SHORT
         f = circuits.circuit(FULL[seed][0])
         p = C.compile_chip(f, 2, o, keep_dead_state=True)
         if not p.delayed:
@@ -373,8 +429,8 @@ def rules_case(seed):
     f, o = circuits.circuit(seed), options(r, seed % 20 == 10)
     try:
         p = C.compile_chip(f, r.choice([2, 3, 4]), o, keep_dead_state=True)
-    except C.CompileError:
-        return seen
+    except C.CompileError as e:
+        return seen | refusal(e, o)
     for at, x in p.placed.items():
         part = p.front.parts[at]
         graph = C.placement.Search(part, C.placement.compila4.senza_non_lette(part), x.div, o, o.exchange, p.deadline).graph(x.fast)
@@ -499,6 +555,86 @@ def same_case(seed):
     return seen | {'schedules with a first cycle': 1}
 
 
+def folder_again(f, F, d, chip, seen):
+    """a work folder that is not good any more: another chip with the same names, a compilation that stops half way, a folder that moved, other sources"""
+    import os
+    work, o = os.path.join(d, 'work2'), C.Options(2, 2, 1, (1,), 30, 6)
+    os.makedirs(work)
+    with open(chip, encoding='utf-8') as h:
+        text = h.read()
+    other = re.sub(r'\b(add|and|or|xor|sub)\b', lambda m: dict(add='sub', sub='add', xor='or', **{'and': 'xor', 'or': 'and'})[m[1]], text)
+    name = os.path.join(d, 'other.fnx')
+    with open(name, 'w', encoding='utf-8') as h:
+        h.write(other)
+
+    def program(file, folder):
+        try:
+            p = C.compile_chip(file, F, o, keep_dead_state=True, folder=folder)
+        except C.CompileError as e:
+            return str(e)
+        return json.dumps(p.doc), p.words, p.data
+    fresh = {}
+    for file in (chip, name):
+        fresh[file] = program(file, tempfile_in(d))
+    if fresh[chip] == fresh[name] or str in map(type, fresh.values()):
+        return
+    for file in (chip, name, chip):
+        same('a folder used by two chips', program(file, work), fresh[file])
+    write = work_folder._write
+
+    def stop(file, x):
+        if file.endswith('front.pkl'):
+            raise KeyboardInterrupt
+        return write(file, x)
+    work_folder._write = stop
+    try:
+        program(name, work)                                 # its FPGAs are written, and then it is killed
+        raise Different('nothing was written again for another chip')
+    except KeyboardInterrupt:
+        pass
+    finally:
+        work_folder._write = write
+    same('a folder after a compilation that was stopped', program(chip, work), fresh[chip])
+    here = os.getcwd()
+    try:
+        os.chdir(d)
+        program(name, 'work2')                              # by a relative name, from two places
+        os.makedirs(os.path.join(d, 'elsewhere', 'work2'))
+        os.chdir(os.path.join(d, 'elsewhere'))
+        same('a folder of another chip with the same relative name', program(chip, 'work2'), fresh[chip])
+        same('a folder by its relative name', program(name, os.path.join('..', 'work2')), fresh[name])
+    finally:
+        os.chdir(here)
+    known = {os.path.abspath(x) for x in work_folder.source_files()}
+    loaded = {os.path.abspath(m.__file__) for m in list(sys.modules.values()) if getattr(m, '__file__', None) and os.path.abspath(m.__file__).startswith(lane.LAB + os.sep)}
+    ours = {os.path.join(lane.HERE, x) for x in os.listdir(lane.HERE)}
+    same('modules in use that the folder does not count', sorted(x for x in loaded - known - ours), [])
+    sources, files = work_folder.source_files, [chip]       # one more source: everything is made again
+    work_folder.source_files = lambda: sources() + files
+    try:
+        before = os.stat(os.path.join(work, 'front.pkl')).st_mtime_ns
+        same('a folder made by other sources', program(name, work), fresh[name])
+        if os.stat(os.path.join(work, 'front.pkl')).st_mtime_ns == before:
+            raise Different('the sources changed and the folder was used as it was')
+    finally:
+        work_folder.source_files = sources
+    part = next(x for x in os.listdir(work) if x.startswith('part'))
+    with open(os.path.join(work, part), 'r+b') as h:        # and a file that somebody else changed: an error, not another program
+        h.write(b'x')
+    work_folder.source_files = lambda: sources() + files
+    try:
+        if 'has changed' not in program(name, work):
+            raise Different('a file of the folder was changed and nobody noticed')
+    finally:
+        work_folder.source_files = sources
+    seen['folders used again after a change'] += 1
+
+
+def tempfile_in(d):
+    import tempfile
+    return tempfile.mkdtemp(dir=d)
+
+
 def files_case(seed):
     """the command line with files, two processes and a folder used twice, against the same compilation in memory; then `run_chip.py`"""
     import contextlib
@@ -515,8 +651,8 @@ def files_case(seed):
         with open(chip, 'w', encoding='utf-8') as h:
             h.write(f.testo())
         seen, reports = collections.Counter(), []
-        for X, new in ((30, True), (30, False), (90, False)):
-            args = [chip, '--fpgas', str(F), '--torus', '2x2', '--memories-every', '1', '--seeds', '1', '2', '--exchange', str(X), '--L', '6', '--processes', '2',
+        for X, new, processes in ((30, True, 2), (30, False, 1), (90, False, 1)):       # a process for each step of each FPGA takes seconds to start
+            args = [chip, '--fpgas', str(F), '--torus', '2x2', '--memories-every', '1', '--seeds', '1', '2', '--exchange', str(X), '--L', '6', '--processes', str(processes),
                     '--work', os.path.join(d, 'work'), '--out', name, *(['--lane'] if with_lane else [])]
             before = {x.name: x.stat().st_mtime_ns for x in os.scandir(os.path.join(d, 'work'))} if not new else {}
             said = io.StringIO()
@@ -542,6 +678,7 @@ def files_case(seed):
         if run.returncode and 'non cambia niente' not in run.stderr and not (reports[-1]['early_reads'] and 'early reads' in run.stderr):
             raise Different(f'run_chip.py: {(run.stdout + run.stderr)[-300:]}')
         seen['programs that run_chip.py says equal'] += not run.returncode
+        folder_again(f, F, d, chip, seen)
         seen['compilations with files'] += 3
     return seen
 
@@ -553,9 +690,10 @@ NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only i
                     'cores with SENDs that wait for a register', 'a test bench that answers to the outputs', 'a test bench that answers takes just the cycles said',
                     'a Vcycle longer for the batches', 'memories with a first content, the lane and early reads'),
          'spoiled': ('spoiled programs', *(f'{k}: seen by the check' for k in KINDS)),
-         'files': ('programs that run_chip.py says equal', 'compilations with files'),
+         'files': ('programs that run_chip.py says equal', 'compilations with files', 'folders used again after a change'),
          'same': ('the same', 'schedules with a first cycle'),
-         'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter', 'cores with SENDs that wait for a register'),
+         'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter', 'cores with SENDs that wait for a register',
+                   'programs of a known length', 'lanes chosen by the native scheduler'),
          'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                      'no pause after the first Vcycle', 'guaranteed', 'not guaranteed')}
 
@@ -587,7 +725,7 @@ def main():
                 wrong.append((seed, error))
                 print(f'seed {seed}: {error}', flush=True)
                 if x.first_only:
-                    pool.shutdown(wait=False, cancel_futures=True)
+                    pool.shutdown(cancel_futures=True)
                     return 1
     for k in sorted(seen):
         print(f'{seen[k]:7d}  {k}')

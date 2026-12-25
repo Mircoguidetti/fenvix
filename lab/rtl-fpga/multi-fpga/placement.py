@@ -1,15 +1,20 @@
 """One FPGA split between its cores and the lane, for one seed of KaHyPar. Its answers stay in the work folder (`compile_multi.saved_place`) as long as this
 file and what it uses do not change: so what looks at the exchange, the deadlines or the registers is not here.
 """
+import types
+
 import lane
 import compila4
 import dividi4
+import lane_choice
 from calendario import ErroreCalendario
 from dividi import ErroreDividi
 from lane import compile_lane, lane_registers
 from multi_graph import Behind, MultiGraph
 
 DOES_NOT_FIT = (ErroreCalendario, lane.ScheduleStuck, lane.GraphError, compile_lane.CompileError, lane_registers.LaneFull)
+
+SMALL = 20000                                           # instructions of an FPGA; below, both ways of choosing the lane are tried
 
 
 class Search(lane.search.Search):
@@ -33,6 +38,12 @@ class Search(lane.search.Search):
         return MultiGraph(self.part, self.W, lane.with_lane(self.div, instructions), self.L, self.Lf, self.Sc, self.exchange, self.deadline)
 
 
+    def first_choice(self, base):
+        """the instructions that the search starts from: the ones of the native scheduler, or of the lane compiler when it has none"""
+        found = self.o.native and lane_choice.choose(self.part, self.W, self.div, self, self.o.native)
+        return self.chains.close(found[0]) if found else super().first_choice(base)
+
+
 class Placed:
     """an FPGA with its instructions in the cores: `div`, and `fast`, those in the lane"""
 
@@ -48,8 +59,11 @@ def place(part, o, seed):
         s = Search(part, W, div, o, 0, {})
         best = s.without_lane()
         if o.lane:
-            fast = s.with_lane(best)
-            best = fast if fast.vcpl < best.vcpl else best
+            ways = [s.with_lane(best)]
+            if o.search.native and len(W.istr) < SMALL:
+                s.o = types.SimpleNamespace(**dict(vars(o.search), native=None))
+                ways.append(s.with_lane(best))
+            best = min([best, *ways], key=lambda x: x.vcpl)
     except (ErroreDividi, *DOES_NOT_FIT) as e:
         return f'seed {seed}: {type(e).__name__}: {e}'
     graph = s.graph(best.instructions)

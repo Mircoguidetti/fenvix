@@ -15,8 +15,9 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(LAB))
-PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120))     # until the first that does not pass
-M, C, D, E, V, H = 'multi_graph.py', 'compile_multi.py', 'deadlines.py', 'emit_multi.py', 'verify_multi.py', 'lane.py'
+PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120), ('files', 0, 2))     # until the first that does not pass
+M, C, D, E, V, H, W = 'multi_graph.py', 'compile_multi.py', 'deadlines.py', 'emit_multi.py', 'verify_multi.py', 'lane.py', 'work_folder.py'
+N, P = 'lane_choice.py', 'placement.py'
 FAULTS = (                                                  # (what is wrong, file, text, its replacement)
     ('the XRCV does not wait for its batch', M, "self.deadline.get(where[z.scrive], 0) if self.arrives(z) else 0", "0"),
     ('the XSEND does not know the exchange', M, "return d + max(0, self.X - self.deadline.get(self.state_slots[z.dest], 0)) if self.leaves(z) else d", "return d"),
@@ -50,6 +51,21 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the longest exchange is short', C, "loader.scambio_massimo(o.transport, o.ports)", "loader.scambio_massimo(0, o.ports)"),
     ('the engine may have too much work', C, "if not loader.lavoro_di_troppo:", "if True:"),
     ('a program that is too short is refused', C, "need = needed(loader)", "raise CompileError('too short')"),
+    ('a Vcycle longer than the batches need', C, "vcpl=need if need", "vcpl=need + 1 if need"),
+    ('the Vcycle grows in big steps', C, "least = doc['vcpl'] + 1", "least = doc['vcpl'] + 7"),
+    ('fewer deadlines are never tried', C, "sorted({o.levels, min(o.levels, 3), 1}, reverse=True)", "[o.levels]"),
+    ('fewer deadlines, and the first program is kept', C, "new[-1]['cycles'] < best[-1]['cycles']", "False"),
+    ('nothing says that the host has more to write', C, "if fr.reads and not fr.images:", "if False:"),
+    ('the folder is good for any chip', W, "if old != key:", "if False:"),
+    ('the folder of a compilation that was stopped is good', W, "            os.remove(name)\n", "            pass\n"),
+    ('the folder does not look at the sources', W, "_sha(source_files()), F,", "F,"),
+    ('a file of the folder can be another one', W, "if _digest(data) != digest:", "if False:"),
+    ('the splits of another chip are good', W, "sources, part[1])", "sources)"),
+    ('the native scheduler never chooses', P, "return self.chains.close(found[0]) if found else", "return"),
+    ('the lane chosen by the lane compiler is not tried', P, "len(W.istr) < SMALL", "False"),
+    ('the lane is taken even when it does not help', P, "min([best, *ways], key", "min(ways, key"),
+    ('the native scheduler numbers the instructions wrong', N, "return {ks[i] for i in", "return {ks[i - 1] for i in"),
+    ('the native scheduler does not know the inputs', N, "            source[x] = INPUT\n", "            pass\n"),
     ('the first values in the lane are not looked for', C, "cores = [*out.doc['core'], *(", "cores = [*out.doc['core'], *() and ("),
     ('the second number forgets an exchange', C, "2 * o.exchange + HOST - first_input", "o.exchange + HOST - first_input"),
     ('the second number forgets the steps of a pause', C, "else reactive + step - 1", "else reactive"),
@@ -66,6 +82,10 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the check: a word twice for one FPGA', V, "if (n, j, b['a']) in self.sent_to:", "if False:"),
     ('the check: a slot for two words', V, "if self.carried.setdefault(v['casella'], (n, j)) != (n, j):", "self.carried.setdefault(v['casella'], (n, j))\n                    if False:"),
 )
+
+
+HANGING = 0                                                 # faults that make the compiler itself loop
+NEVER_ENDS = 'never ends'                                   # counted apart: a proof that hangs for a reason of its own would look like this
 
 
 def tree(root):
@@ -93,12 +113,12 @@ def attempt(fault):
                 return 'NOT THERE', f'{text.count(old)} times in {file}: {old}'
             with open(os.path.join(copy, file), 'w', encoding='utf-8') as f:
                 f.write(text.replace(old, new))
-        for proof, first, count in PROOFS:
+        for proof, first, count in sorted(PROOFS, key=lambda x: x[0] != 'files') if fault and fault[1] == W else PROOFS:
             try:
                 run = subprocess.run([sys.executable, '-B', 'tests.py', proof, '--from', str(first), '--count', str(count), '--processes', '1', '--first-only', '--no-needs'],
                                      cwd=copy, capture_output=True, text=True, timeout=300)
             except subprocess.TimeoutExpired:
-                return proof, 'never ends'
+                return proof, NEVER_ENDS
             if run.returncode:
                 lines = (run.stdout + run.stderr).strip().split('\n')
                 return proof, next((x for x in lines if x.startswith('seed')), lines[-1])[:200]
@@ -114,14 +134,15 @@ def main():
     wrong = attempt(None)
     if wrong:
         sys.exit(f'the copy without faults does not pass: {wrong}')
-    escaped = 0
+    escaped = hung = 0
     with cf.ThreadPoolExecutor(x.processes) as pool:
         for fault, seen in zip(todo, pool.map(attempt, todo)):
             bad = seen is None or seen[0] == 'NOT THERE'
             escaped += bad
+            hung += not bad and seen[1] == NEVER_ENDS
             print('ESCAPED' if bad else 'seen   ', fault[0], '|', *(seen or ()), flush=True)
-    print(f'{len(todo)} faults, {escaped} escaped')
-    return int(bool(escaped))
+    print(f'{len(todo)} faults, {escaped} escaped, {hung} never end: read them one by one')
+    return int(bool(escaped or hung > HANGING))
 
 
 if __name__ == '__main__':

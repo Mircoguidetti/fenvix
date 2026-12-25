@@ -13,45 +13,46 @@ needs two exchanges more: `cycles_reactive` (ISA-v4.md §5.5).
 """
 import argparse
 import concurrent.futures as cf
-import hashlib
+import gc
 import json
 import multiprocessing
 import os
-import pickle
 import sys
 import tempfile
 import time
+import types
 
 import lane
 import compila4
 import deadlines
-import dividi4
 import emit_multi
 import fnx
 import fronte
+import lane_choice
 import modello_v5
-import morti
 import placement
 import program_images
 import registri4
 import verify_multi
 from lane import compile_lane, emit_v5, lane_registers, paths
-from legalizza import ErroreLegalizza
 from placement import DOES_NOT_FIT, Search, place
+from work_folder import front_end, place_jobs, read_part, saved_front, saved_place
 
 CompileError, CheckFailed = compile_lane.CompileError, compile_lane.CheckFailed
 SHARES = (0.5, 0.35, 0.7, 1)             # how late a word may arrive, as a part of the Vcycle: each one is tried
 MARGINS = (200, 60, 15, 0)              # how many cycles before its first reader a delayed SEND may arrive, at most (as in registri4.py)
 HOST = 1                                # cycles in which a test bench makes the inputs from the outputs, at least
 QUEUES = (2, 3, 4)                      # copies of a batch on their way (Q); the loader of the built core stops at 4
+SEARCH = types.SimpleNamespace(**vars(lane.search.DEFAULTS), native=lane_choice.Options())          # how the instructions of the lane are looked for
 
 
 class Options:
     def __init__(self, NX, NY, every=1, seeds=(1,), exchange=1, L=14, Lf=4, Sc=4, lane=False, rounds=10, levels=deadlines.LEVELS, shares=SHARES,
-                 transport=None, back=None, depth=lane.DEPTH, search=lane.search.DEFAULTS, network=emit_v5.RN, ports=2):
+                 transport=None, back=None, depth=lane.DEPTH, search=SEARCH, network=emit_v5.RN, ports=2):
         for good, what in ((NX >= 1 and NY >= 1 and NX * NY <= compile_lane.CORES, f'torus {NX}x{NY}'), (every >= 1, f'memories in one core out of {every}'),
                            (seeds, 'no seeds'), (exchange >= 1, f'exchange {exchange}: at least 1 (ISA-v4.md §5.4)'), (L >= 3, f'L {L}: the core wants at least 3'),
                            (not lane or 2 <= Lf < L, f'Lf {Lf}: from 2 to L - 1 = {L - 1}'),
+                           (transport is None or transport >= 0, f'transport {transport}'), (back is None or back >= 0, f'back {back}'), (ports >= 0, f'ports {ports}'),
                            (1 <= levels <= deadlines.LEVELS, f'levels {levels}: from 1 to {deadlines.LEVELS}'),
                            (1 <= network <= emit_v5.RN, f'network {network}: from 1 to {emit_v5.RN} registers')):
             if not good:
@@ -115,38 +116,16 @@ class First:
 
 
 # ---------------------------------------------------------------------------------------------------- all of them
-class Parts:
-    """the FPGAs of a chip, in memory or in files that are read when they are needed (big chips: one FPGA at a time)"""
-
-    def __init__(self, parts):
-        self.parts = parts                                  # for each FPGA: a `fronte.Fpga`, the name of its file, or None when it is empty
-
-    def __getitem__(self, p):
-        return _read(self.parts[p])
-
-    def __iter__(self):
-        return (self[p] for p in range(len(self.parts)))
-
-    def live(self):
-        return [p for p, q in enumerate(self.parts) if q]
-
-
-def _read(part):
-    if not isinstance(part, str):
-        return part
-    with open(part, 'rb') as f:
-        return pickle.load(f)
-
-
-def _write(name, x):
-    with open(name + '.tmp', 'wb') as f:
-        pickle.dump(x, f, protocol=4)
-    os.replace(name + '.tmp', name)
-
-
 def _call(a):
+    """the graph of an FPGA is made of millions of objects, and none of them refers back to itself: to look for such cycles would take most of the time"""
     f, part, rest = a
-    return f(_read(part), *rest)
+    collector = gc.isenabled()
+    gc.disable()
+    try:
+        return f(read_part(part), *rest)
+    finally:
+        if collector:
+            gc.enable()
 
 
 class Team:
@@ -246,84 +225,9 @@ def assemble(parts, F, deadline, o):
     reactive = cycles if reactive <= cycles else reactive + step - 1        # the engine waits in steps (ISA-v4.md §5.3): one is not full, in each Vcycle
     facts = dict(cycles=cycles, longer_for_the_batches=cycles - shortest, exchange=o.exchange, exchange_tolerated=min(late, default=None), exchange_bound=bound,
                  guaranteed=bound is not None and bound <= o.exchange and doc['isa'] % 100 == 4, cycles_reactive=reactive,
-                 queue_copies=doc['Q'], credit=dict(held=held, room=room), warnings=loader.avvisi,
+                 queue_copies=doc['Q'], credit=dict(held=held, room=room), warnings=list(loader.avvisi),
                  batches=sum(b['tipo'] == 'stato' for b in doc['lotti']), deadlines=sorted({b['scadenza'] for b in doc['lotti'] if b['tipo'] == 'stato'}))
     return doc, words, data, p, facts
-
-
-class Front:
-    """the chip after the front end: `parts`, `first` {register: first value}, `removed` (state that no output needs), and what the first contents of the memories want"""
-
-
-def front_end(f, F, o, keep_dead_state=False, partition=None, folder=None, processes=1, tell=lambda *_: None):
-    """`f`: the FNX-IR, or the name of its file. With a `folder` the FPGAs go there"""
-    if isinstance(f, str):
-        with open(f, encoding='utf-8') as h:
-            f = fnx.leggi_testo(h.read(), images=True)
-    if isinstance(partition, str):
-        partition = fronte.divisione_da_file(partition, F)
-    f, images = f.take_images()
-    out = Front()
-    out.removed = []
-    try:
-        if not keep_dead_state:
-            f, out.removed = morti.togli(f)
-        images = {n: x for n, x in images.items() if n not in set(out.removed)}
-        fr = fronte.prepara(f.with_images(images) if images else f, F, partition, cartella=folder, processi=processes, detto=tell, images=True,
-                            fits=lambda words, limit=None: dividi4.memories_fit(words, o.NX * o.NY, o.every, limit))
-    except morti.ErroreMorti:
-        raise CompileError('no output depends on a register or a memory: use --keep-dead-state') from None
-    except (ErroreLegalizza, fronte.ErroreFronte) as e:
-        raise CompileError(str(e)) from None
-    out.first, out.exchanged = {n: init for n, (_w, init, _p) in fr.stati.items()}, fr.info['lette']
-    out.images, out.derived, out.reads, out.chip = fr.images, fr.derivati, fr.letture, fr.di if fr.images else None
-    out.parts = Parts(fr.fpga)
-    if folder:
-        names = [q and os.path.join(folder, f'part{q.p}.pkl') for q in fr.fpga]
-        for name, q in zip(names, fr.fpga):
-            if q:
-                _write(name, q)
-        out.parts = Parts(names)
-    return out
-
-
-def _sha(*names):
-    h = hashlib.sha256()
-    for n in names:
-        with open(n, 'rb') as f:
-            h.update(hashlib.file_digest(f, 'sha256').digest())
-    return h.hexdigest()[:16]
-
-
-def _sources(*folders):
-    return sorted(os.path.join(d, x) for d in folders for x in os.listdir(d) if x.endswith(('.py', '.cpp')))
-
-
-def saved_front(chip, F, o, keep_dead_state, partition, folder, processes):
-    """`front_end` in a process of its own, which gives its memory back; or what an earlier compilation of the same chip left in the folder"""
-    own = [] if partition else [o.NX * o.NY, o.every]       # only the search of a partition looks at the cores
-    key = [_sha(chip, *([partition] if partition else []), *_sources(paths.LAB + '/compilatore-v4', paths.LAB + '/fase1', paths.LAB + '/fase3/modello')), F, keep_dead_state, *own]
-    name = os.path.join(folder, 'front.pkl')
-    if os.path.exists(name):
-        old, front = _read(name)
-        if old == key:
-            return front
-    with cf.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('spawn')) as pool:
-        front = pool.submit(front_end, chip, F, o, keep_dead_state, partition, folder, processes).result()
-    _write(name, (key, front))
-    return front
-
-
-def saved_place(part, o, seed, folder):
-    """`place`, or what it answered before: the exchange and the deadlines do not count here"""
-    key = _sha(os.path.join(folder, f'part{part.p}.pkl'), *(os.path.join(lane.HERE, x) for x in ('lane.py', 'multi_graph.py', 'placement.py')), *_sources(lane.LANE, paths.LAB + '/compilatore-v4'))
-    name = os.path.join(folder, f'placed{part.p}-{o.NX}x{o.NY}-{o.every}-{o.L}-{o.Lf}-{o.Sc}-{int(o.lane)}-{seed}-{key}.pkl')
-    if not os.path.exists(name):
-        _write(name, place(part, o, seed))
-    out = _read(name)
-    if not isinstance(out, str):
-        out.behind.X = o.exchange
-    return out
 
 
 def build(team, F, o, count, made, first, refused, tell):
@@ -355,7 +259,7 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
     fr = saved_front(f, F, o, keep_dead_state, partition, folder, processes) if folder else front_end(f, F, o, keep_dead_state, partition, tell=tell)
     first, live, team = First(fr.first), fr.parts.live(), Team(fr.parts, processes)
     tell(f'front end: words between the FPGAs {fr.exchanged}; {time.time() - t0:.0f} s')
-    jobs = [(p, (o, s, folder) if folder else (o, s)) for s in o.seeds for p in live]
+    jobs = place_jobs(fr.parts, live, o, folder) if folder else [(p, (o, s)) for s in o.seeds for p in live]
     made, refused = {p: [] for p in live}, []
     for (p, _a), x in zip(jobs, team.run(saved_place if folder else place, jobs)):
         (refused if isinstance(x, str) else made[p]).append(x)
@@ -397,6 +301,9 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
         except (program_images.ImagesError, lane.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
             raise CheckFailed(f'first contents of the memories: {e}') from None
     out.deadline, out.placed, out.every, out.delayed = deadline, placed, o.every, sum(q.delayed for q in parts)
+    if fr.reads and not fr.images:                          # the contract has a list for them (`derivati`) only with first contents
+        facts['warnings'].append(f'{len(fr.reads)} registers hold a read of a memory made one cycle early: a host that writes the registers or the memories of this program while it stands still '
+                                 'has to write those too (ISA-v4.md §6.3), and the program does not say how')
     out.report = dict(isa=out.doc['isa'], fpgas=F, **facts, seeds={p: x.seed for p, x in placed.items()}, computation={p: x.computation for p, x in placed.items()},
                       tried=tried, refused=refused, counts=counts, words_between_fpgas=fr.exchanged, early_reads=len(fr.reads),
                       dead_state_removed=len(fr.removed), torus=[o.NX, o.NY], memories_every=o.every, latencies=dict(L=o.L, Lf=o.Lf, Sc=o.Sc), stop_word=False,
@@ -429,6 +336,8 @@ def main(argv=None):
         compile_lane.remove_old(x.out)
         if not 1 <= x.fpgas <= 8:
             raise CompileError(f'{x.fpgas} FPGAs: from 1 to 8')
+        if x.processes < 1:
+            raise CompileError(f'{x.processes} processes')
         o = Options(NX, NY, x.memories_every, x.seeds, x.exchange, x.L, lane=x.lane, transport=x.transport)
         with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(x.out))) as own:
             if x.work:

@@ -16,10 +16,15 @@ The output is an `isa` = 4 program, or 5 with the lane. It uses `compilatore-v4/
 | `emit_multi.py` | one document for all the FPGAs, with the batches |
 | `verify_multi.py` | the check of the finished program, written apart: it follows the name of every value through the batches too |
 | `placement.py` | one FPGA split between its cores and the lane |
+| `lane_choice.py` | which instructions go to the lane, chosen by the native scheduler of `corsia-lr10` |
+| `work_folder.py` | what takes long and can be used again (`--work FOLDER`), with what it was made from |
 | `compile_multi.py` | everything together, and the report |
 | `fast_multi.py`, `run_chip.py` | a finished program run fast, against the interpreter of the chip |
-| `tests.py`, `faults.py` | the proofs: `python tests.py random`, `spoiled`, `circuit` (Verilator), `rules`, `same`; `python faults.py` |
+| `tests.py`, `faults.py` | the proofs: `python tests.py random`, `spoiled`, `circuit` (Verilator), `rules`, `same`, `files`; `python faults.py` |
 
 In the report: `cycles`, the Vcycle with the exchange inside; `exchange_tolerated`, how long the exchange may be before the engine waits; `exchange_bound` (with
 `--transport`), the longest exchange that the circuit can make with that transport; `guaranteed`, whether the bound is within the exchange asked for;
 `cycles_reactive`, the Vcycle when the test bench needs the outputs of a cycle to choose the inputs of the next one.
+
+Limits, all said by the tools: `run_chip.py` refuses a chip with first contents in its memories and a program with early reads (`early_reads` in the report). A host that
+writes registers or memories of a program with early reads while it stands still has to write those too (`warnings`).

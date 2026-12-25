@@ -4,7 +4,8 @@
 
 Every output, register and memory of every cycle. Inputs are random at every cycle, registers every `--every` cycles (0: only at the start); a value depends
 only on seed, cycle and name. CHIP.fnx is the chip given to the compiler. The registers of the chip that are not in the program have to be in
-NAME.removed.txt. A program with early reads (`early_reads` in its report) is refused: `tests.py random` runs those. `--held`: {name: value} of inputs and registers that keep that value (lr10: a reset that stays low, `lr10-all-cores/random_states.py`).
+NAME.removed.txt. A program with early reads (`early_reads` in its report), or a chip with first contents in its memories, is refused:
+`tests.py random` runs those. `--held`: {name: value} of inputs and registers that keep that value (lr10: a reset that stays low, `lr10-all-cores/random_states.py`).
 The two runs go one after the other, each in a process of its own; the comparison is `compilatore-v4/esegui_grande.py`, which fails also when nothing changes.
 """
 import argparse
@@ -20,6 +21,7 @@ import anticipa
 import esegui
 import esegui_grande as big
 import fast_multi
+import fnx
 
 
 def hold(held):
@@ -56,6 +58,9 @@ def main():
     a.add_argument('--every', type=int, default=10)
     a.add_argument('--held')
     x = a.parse_args()
+    with open(x.chip, encoding='utf-8') as f:
+        if fnx.leggi_testo(f.read(), images=True).images:
+            sys.exit('memories with a first content: this comparison cannot be made')
     held = json.load(open(x.held, encoding='utf-8')) if x.held else {}
     with open(x.name + '.removed.txt', encoding='utf-8') as f:
         removed = set(f.read().split('\n')) - {''}

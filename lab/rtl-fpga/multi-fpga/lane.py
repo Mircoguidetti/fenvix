@@ -34,6 +34,16 @@ HEADS = (
      '            out.push_back({z, t[z] - t[from[best]] - cost[best]});'),
     ('        out.push_back({z, t[z]});\n        return out;', '        out.push_back({z, t[z] - HEAD[z]});\n        return out;'))
 
+
+def built_folder():
+    """where the C++ programs go once they are built; nobody else may write there"""
+    folder = _schedule.BUILT
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    if os.stat(folder).st_uid != os.getuid() or os.stat(folder).st_mode & 0o022:
+        raise PermissionError(f'{folder}: other users can write here, so nothing is used from it')
+    return folder
+
+
 _schedule = modello_v5.copia_privata(os.path.join(LANE, 'schedule.py'), 'schedule_with_heads')
 search = modello_v5.copia_privata(os.path.join(LANE, 'search.py'), 'search_with_heads')
 ScheduleStuck, DEPTH = _schedule.ScheduleStuck, _schedule.DEPTH
@@ -48,8 +58,7 @@ def _source():
         if text.count(old) != 1:
             raise RuntimeError(f'schedule.cpp has changed: {old!r}')
         text = text.replace(old, new)
-    os.makedirs(_schedule.BUILT, mode=0o700, exist_ok=True)
-    name = os.path.join(_schedule.BUILT, f'schedule-heads-{os.getpid()}.cpp')
+    name = os.path.join(built_folder(), f'schedule-heads-{os.getpid()}.cpp')
     with open(name, 'w', encoding='utf-8') as f:
         f.write(text)
     return name
