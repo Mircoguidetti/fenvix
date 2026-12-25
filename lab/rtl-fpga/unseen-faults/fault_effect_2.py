@@ -141,6 +141,11 @@ class File:
                     if kind == 'REG':
                         self.given[q] = ('reg ' + name, i % words, min(16, w - 16 * (i % words)))
         tag('MEM')
+        self.memories = {}                                  # core -> (base, entries, words of one entry, bits in its last word)
+        for _ in range(num()[0]):
+            next(t)
+            core, w, entries, per, base = num(5)
+            self.memories.setdefault(core, []).append((base, entries, per, w - 16 * (per - 1)))
 
 
 class Run:
@@ -338,6 +343,15 @@ def judge(f, line, broken):
                 hit = net.same(p, q)
                 if hit != FALSE:
                     rules += [(hit ^ 1, net.odd(y, z) ^ 1) for y, z in zip(v, w)]
+    # the last word of an entry has nothing above the width of the memory; written out address by address, and left out (more answers "effect") if they are many
+    for (c, address), value in reads.items():
+        for base, entries, per, bits in f.memories.get(c, ()):
+            if bits == 16 or entries > 512:
+                continue
+            for e in range(entries):
+                hit = net.same(address, word(base + e * per + per - 1, 17))
+                if hit != FALSE:
+                    rules += [(hit ^ 1, y ^ 1) for y in value[bits:]]
     solver = Solver(name='cadical195')
     seen, todo = set(), [x >> 1 for x in tell] + [x >> 1 for y in rules for x in y] + [a.wrong >> 1]
 

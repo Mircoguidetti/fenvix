@@ -141,7 +141,7 @@ def judge(p, wired, fault, seconds, zero_memory, broken=''):
         if p.ops[p.e[i][2]] == 'LLD':
             near[i] = [j for j in memory_rows if p.ops[p.e[j][2]] == 'LST' and p.e[j][1] == p.e[i][1] and p.e[j][0] < p.e[i][0] < p.e[j][0] + p.L
                        and (i in reached or j in reached)]
-    need, todo = set(), list(ends) + [i for i in reached if p.ops[p.e[i][2]] in ('LLD', 'LST')] + [j for i, x in near.items() if x for j in (i, *x)]
+    need, todo = set(), [k, *ends] + [i for i in reached if p.ops[p.e[i][2]] in ('LLD', 'LST')] + [j for i, x in near.items() if x for j in (i, *x)]
     while todo:                                             # everything those depend on
         i = todo.pop()
         if i not in need:

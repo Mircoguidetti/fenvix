@@ -30,7 +30,7 @@ _start:
 maps:                       # where a virtual or physical address can start
   .dword 0x80000000, 0, 0xffffffffc0000000, 0x140000000, 0x3fe00000, 0xffffffffffe00000, 0x200000, 0x80000000
 devices:                    # page numbers for the large pages
-  .dword 0x80000, 0, 0x60000, 0x2000, 0xc000, 0x10000, 0x80200, 0x7fe00
+  .dword 0x80000, 0, 0x60000, 0x2000, 0x60200, 0x80000, 0x80200, 0x7fe00
 .macro next                 # xorshift64
   slli t0, s0, 13
   xor  s0, s0, t0
@@ -178,7 +178,7 @@ again:
   address x11, 26, 17
   address x12, 50, 29
   address x13, 53, 35
-  li   x14, 0x40010000      # the boot ROM
+  li   x14, 0x40100000      # the boot ROM
   bits x15, 40, 12
   slli x15, x15, 3
   add  x14, x14, x15

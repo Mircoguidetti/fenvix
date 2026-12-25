@@ -1,1 +1,2 @@
-run 1: 20,000 states, 20 faults
+run 2, with the corrections of the first review: 20,000 other states, the same 20 faults
+seed: 2

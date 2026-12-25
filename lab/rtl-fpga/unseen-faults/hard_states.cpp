@@ -52,6 +52,8 @@ int main(int argc, char **argv) {
         long count = std::stol(opt["--states"]), first = std::stol(opt["--first"]), drop = std::stol(opt["--drop"]);
         Chip chip(argv[2]);
         std::string text = slurp(argv[1]);
+        auto print = [](const std::string &s) { uint64_t h = 0xcbf29ce484222325; for (unsigned char x : s) h = (h ^ x) * 0x100000001b3; return h; };      // FNV-1a
+        printf("files: program %016llx, chip %016llx\n", (unsigned long long)print(text), (unsigned long long)print(slurp(argv[2])));
         Programma read;
         try { read = leggi(text); } catch (Errore &e) { throw Trouble{"not a whole .fnxm: " + e.testo}; }
         std::string().swap(text);
@@ -88,13 +90,19 @@ int main(int argc, char **argv) {
                 for (auto &c : x.copie) { l.place = place(c[j]); if (l.place != compared.back().place) put.push_back(l); }
             }
         }
+        for (size_t i = 0, j = 0; i < put.size(); i++) {      // before any state: what the registers, copies too, hold when the machine is switched on
+            while (compared[j].limb != put[i].limb || compared[j].shift != put[i].shift) j++;
+            if (m.V[put[i].place] != (uint16_t)(chip.v[put[i].limb] >> put[i].shift)) { printf("DIFFERENT without faults: another value at the start in %s\n", word_name[j].c_str()); return 1; }
+        }
         for (auto &x : reg) if (!known.count(x.first) && !removed.count(x.first)) throw Trouble{"register of the chip neither in the program nor removed: " + x.first};
         for (auto &x : p.ingressi) {
             uint32_t at = link(input, x.nome, x.w, x.parole.size());
             for (size_t j = 0; j < x.parole.size(); j++) for (auto &q : x.parole[j]) put.push_back({place(q), at + (uint32_t)j / 4, (uint8_t)(16 * (j % 4))});
         }
         if (p.uscite.size() != chip.outputs.size()) throw Trouble{"another number of outputs"};
+        std::set<std::string> shown;
         for (auto &x : p.uscite) {
+            if (!shown.insert(x.nome).second) throw Trouble{"the same output twice: " + x.nome};
             uint32_t at = link(output, x.nome, x.w, x.parole.size());
             for (size_t j = 0; j < x.parole.size(); j++) { compared.push_back({0, at + (uint32_t)j / 4, (uint8_t)(16 * (j % 4))}); word_name.push_back(x.nome); }
         }

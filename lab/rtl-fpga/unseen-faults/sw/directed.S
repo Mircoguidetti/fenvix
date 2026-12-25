@@ -30,6 +30,80 @@ _start:
 .if PART == 1
   li   s8, 0                # lap
 lap:
+  li   t0, 171              # the boot ROM, a sixth for each core, another sixth at every lap
+  add  t1, s1, s8
+  li   t2, 6
+  remu t1, t1, t2
+  slli t1, t1, 3
+  li   t2, 0x100000
+  add  t1, t1, t2
+3:ld   a0, 0(t1)
+  addi t1, t1, 48
+  addi t0, t0, -1
+  bnez t0, 3b
+  li   s3, 0                # divisions: a of every width by b of every width
+4:next
+  srl  t1, s0, s3
+  li   t2, 11
+  mul  t2, t2, s3
+  add  t2, t2, s8
+  next
+  srl  t2, s0, t2
+  divu a0, t1, t2
+  rem  a1, t1, t2
+  divuw a2, t2, t1
+  remw a3, t1, t2
+  mulhsu a4, t1, t2
+  mul  a5, t1, t2
+  mul  a6, t2, t1
+  mulw a7, t1, t2
+  addi s3, s3, 1
+  li   t0, 64
+  bltu s3, t0, 4b
+  li   s3, 24               # float divisions and roots
+5:next
+  fmv.d.x f1, s0
+  next
+  fmv.d.x f2, s0
+  fdiv.d f3, f1, f2
+  fabs.d f4, f1
+  fsqrt.d f5, f4
+  fcvt.s.w f6, s0
+  srli t1, s0, 32
+  fcvt.s.w f7, t1
+  fdiv.s f8, f6, f7
+  fabs.s f9, f6
+  fsqrt.s f10, f9
+  next                      # quotients below the smallest normal number, by a little and by a lot
+  srli t1, s0, 12
+  li   t2, 24
+  add  t2, t2, s3
+  slli t2, t2, 52
+  or   t1, t1, t2
+  fmv.d.x f1, t1
+  srli t1, t1, 1            # and the divisor from 2^1 to 2^96
+  slli t1, t1, 16
+  srli t1, t1, 16
+  slli t2, s3, 2
+  addi t2, t2, 1024
+  slli t2, t2, 52
+  or   t1, t1, t2
+  fmv.d.x f2, t1
+  fdiv.d f3, f1, f2
+  srli t1, s0, 41
+  slli t2, s3, 23
+  or   t1, t1, t2
+  fmv.w.x f6, t1
+  srli t1, s0, 18
+  slli t1, t1, 41
+  srli t1, t1, 41
+  addi t2, s3, 127
+  slli t2, t2, 23
+  or   t1, t1, t2
+  fmv.w.x f7, t1
+  fdiv.s f8, f6, f7
+  addi s3, s3, -1
+  bnez s3, 5b
   li   s3, 1019             # float to integer
 1:slli t1, s3, 52
   next
@@ -51,6 +125,8 @@ lap:
   fcvt.w.d  a0, f2, rdn
   fcvt.l.d  a0, f2, rne
   fcvt.lu.d a0, f2, rtz
+  fcvt.wu.d a0, f2, rne     # just below -1/2 it becomes -1, which no unsigned number is
+  fcvt.lu.d a0, f2, rne
   fcvt.s.d  f3, f1
   fcvt.w.s  a0, f3, rne
   fcvt.lu.s a0, f3, rup
@@ -81,55 +157,14 @@ lap:
   addi s3, s3, 1
   li   t0, 53
   bltu s3, t0, 2b
-  li   t0, 171              # the boot ROM, a sixth for each core, another sixth at every lap
-  add  t1, s1, s8
-  li   t2, 6
-  remu t1, t1, t2
-  slli t1, t1, 3
-  li   t2, 0x10000
-  add  t1, t1, t2
-3:ld   a0, 0(t1)
-  addi t1, t1, 48
-  addi t0, t0, -1
-  bnez t0, 3b
-  li   s3, 0                # divisions: a of every width by b of every width
-4:next
-  srl  t1, s0, s3
-  li   t2, 11
-  mul  t2, t2, s3
-  add  t2, t2, s8
-  next
-  srl  t2, s0, t2
-  divu a0, t1, t2
-  rem  a1, t1, t2
-  divuw a2, t2, t1
-  remw a3, t1, t2
-  mulhsu a4, t1, t2
-  addi s3, s3, 1
-  li   t0, 64
-  bltu s3, t0, 4b
-  li   s3, 24               # float divisions and roots
-5:next
-  fmv.d.x f1, s0
-  next
-  fmv.d.x f2, s0
-  fdiv.d f3, f1, f2
-  fabs.d f4, f1
-  fsqrt.d f5, f4
-  fcvt.s.w f6, s0
-  srli t1, s0, 32
-  fcvt.s.w f7, t1
-  fdiv.s f8, f6, f7
-  fabs.s f9, f6
-  fsqrt.s f10, f9
-  addi s3, s3, -1
-  bnez s3, 5b
   addi s8, s8, 1
   j    lap
-trap:
+trap:                       # none is expected; the instruction is skipped
+  csrw mscratch, t0
   csrr t0, mepc
   addi t0, t0, 4
   csrw mepc, t0
+  csrr t0, mscratch
   mret
 .else
   li   t0, -1               # PMP 0 allows everything: the others only make the pages be seen as different
@@ -271,12 +306,16 @@ trap:
   and  t1, t1, s0
   ori  t1, t1, 0x1f
   csrw pmpcfg0, t1
-  li   t2, 0x20000000
+  li   t2, 0x1ff80000       # around 0x80000000: some within 4 KiB of it, some a few times 2 MiB away
   .irp n, 1,2,3,4,5,6,7
   srli t1, s0, 4 * \n
-  slli t1, t1, 64 - 10 - 2 * \n
-  srli t1, t1, 64 - 10 - 2 * \n
-  or   t1, t1, t2
+  slli t1, t1, 64 - 9 - 2 * \n
+  srli t1, t1, 64 - 9 - 2 * \n
+  srli t0, s0, 40 + \n
+  andi t0, t0, 7
+  slli t0, t0, 18
+  add  t1, t1, t0
+  add  t1, t1, t2
   csrw pmpaddr\n, t1
   .endr
   sfence.vma
@@ -284,5 +323,5 @@ trap:
   mret
 .align 3
 large:
-  .dword 0x80000, 0, 0x2000, 0xc000, 0x10000, 0x60000, 0x80200, 0x7fe00, 0x200, 0x400, 0x3e00, 0x80000, 0x100000, 0x20000, 0xfe00
+  .dword 0x80000, 0, 0x2000, 0x7fe00, 0x80200, 0x60000, 0x60200, 0x5fe00, 0x200, 0x80000, 0x2200, 0x1e00, 0x100000, 0x20000, 0x7fc00
 .endif

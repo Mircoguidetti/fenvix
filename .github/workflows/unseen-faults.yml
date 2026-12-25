@@ -1,6 +1,6 @@
 # The tests of lab/rtl-fpga/unseen-faults on lr10 (docs/rtl-fpga/unseen-faults/PIANO.md): four free standard machines, a quarter of the states each.
 # Starts only when this file or the trigger file changes. The chip Verilog has no license: every machine downloads it and builds everything by itself;
-# only logs come out.
+# only logs come out. The trigger file says the seed of the states.
 name: unseen-faults
 on:
   push:
@@ -50,7 +50,7 @@ jobs:
       - name: tools
         run: bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
       - name: lr10
-        run: bash lab/rtl-fpga/unseen-faults/check_lr10.sh ${{ matrix.part }} "$RUNNER_TEMP/out"
+        run: bash lab/rtl-fpga/unseen-faults/check_lr10.sh ${{ matrix.part }} "$RUNNER_TEMP/out" "$(sed -n 's/^seed: //p' lab/rtl-fpga/unseen-faults/ci-trigger.txt)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

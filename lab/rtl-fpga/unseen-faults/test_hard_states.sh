@@ -31,18 +31,73 @@ for n in ult shift; do
   echo "ok: chip.h with a wrong $n is found by the engine and by the interpreter"
 done
 # 3. a compiled program with a fault is not equal; a cut one is not compared
-python3 -I "$HERE/pick_faults.py" "$P" --one "$(sed -n 2p "$L")" "$T/bad.fnxm"
+python3 -I "$HERE/pick_faults.py" "$P" --one "$(grep -m1 "^$(awk '/ SEEN, first at state 0:/ && /^21-/ {print $1; exit}' "$HERE/results/training-and-old-states.txt") " "$L")" "$T/bad.fnxm"
 "$H" "$T/bad.fnxm" "$C" --states 200 --style paths:1000 > "$T/3" && fail "a faulty program is equal" || [ $? = 1 ] || fail "$(cat "$T/3")"
 head -c 3000000 "$P" > "$T/cut.fnxm"
 "$H" "$T/cut.fnxm" "$C" --states 2 > "$T/3c" && fail "a cut program is equal" || [ $? = 4 ] || fail "$(cat "$T/3c")"
 bash "$HERE/hard_states.sh" "$T/bad" "$T/bad.fnxm" "$C" 200 2 > "$T/3s" && fail "hard_states.sh accepts a faulty program" || true
-echo "ok: a faulty program is DIFFERENT, a cut one is not compared"
+# a register, and only a copy of a register, that start from another value; an output twice in place of another
+python3 -I - "$P" "$T" <<'EOP'
+import sys
+rows = open(sys.argv[1], encoding='ascii').read().split('\n')
+at = lambda x: next(i for i, r in enumerate(rows) if r.startswith(x + ' '))      # noqa: E731
+cores, regs, outs = at('CORE'), at('REG'), at('OUT')
+
+
+def start(core, reg, name):                                 # one more pair "register value" among those of that core, or another value for the pair
+    x, i = list(rows), cores
+    t = ' '.join(x[cores + 1:at('E')]).split()
+    out, k = [], 0
+    for c in range(int(x[cores].split()[1])):
+        head, n = t[k:k + 34], int(t[k + 34])
+        pairs = dict(zip(t[k + 35:k + 35 + 2 * n:2], t[k + 36:k + 36 + 2 * n:2]))
+        k += 35 + 2 * n
+        if c == core:
+            pairs[str(reg)] = str(int(pairs.get(str(reg), '0')) ^ 1)
+        out.append(' '.join(head + [str(len(pairs))] + [y for p in pairs.items() for y in p]))
+    assert k == len(t)
+    open(f'{sys.argv[2]}/{name}.fnxm', 'w', encoding='ascii').write('\n'.join(x[:i + 1] + out + x[at('E'):]))
+
+
+one = next(r.split() for r in rows[regs + 1:] if int(r.split()[3]) > 0 and int(r.split()[2]) == 1)      # NAME w words copies, then core and register of each
+start(int(one[4]), int(one[5]), 'start')
+start(int(one[6]), int(one[7]), 'start-copy')
+rows[outs + 2] = rows[outs + 1]
+open(f'{sys.argv[2]}/twice.fnxm', 'w', encoding='ascii').write('\n'.join(rows))
+EOP
+for n in start start-copy; do
+  "$H" "$T/$n.fnxm" "$C" --states 2 > "$T/3v" && fail "$n: another value at the start goes unnoticed" || [ $? = 1 ] && grep -q "another value at the start" "$T/3v" || fail "$(cat "$T/3v")"
+done
+"$H" "$T/twice.fnxm" "$C" --states 2 > "$T/3o" && fail "an output twice goes unnoticed" || grep -q "the same output twice" "$T/3o" || fail "$(cat "$T/3o")"
+echo "ok: a faulty program is DIFFERENT, a cut one is not compared; a wrong start of a register or of a copy, and an output twice, are found"
 # 4. cone.h says what the engine says, for every fault at every state; with one wrong instruction the engine finds it out
 for i in 0 1 2; do "$H" "$P" "$C" --states 25 --first $((i * 25)) --style paths:1000 --seed 8 --drop 0 --check --faults "$L" > "$T/4$i" & p[i]=$!; done
 "$T/or/run" "$P" "$C" --states 25 --style paths:1000 --seed 8 --drop 0 --check --faults "$L" > "$T/4or" && fail "a wrong cone.h goes unnoticed" || true
 for i in 0 1 2; do wait "${p[i]}" || fail "$(tail -1 "$T/4$i")"; tail -1 "$T/4$i"; done
 grep -q "the engine sees it and cone.h does not\|seen only" "$T/4or" || fail "$(tail -1 "$T/4or")"
 echo "ok: cone.h with a wrong OR is found: $(tail -1 "$T/4or")"
+python3 -I - "$P" > "$T/borrow.list" <<'EOP'
+import sys
+rows = open(sys.argv[1], encoding='ascii').read().split('\n')      # subtractions whose borrow somebody reads, with the two sides exchanged
+ops = next(r for r in rows if r.startswith('OPS ')).split()[2:]
+first, last, found = next(i for i, r in enumerate(rows) if r.startswith('E ')) + 1, {}, {}
+for i in range(first, first + int(rows[first - 1].split()[1])):
+    _t, core, op, rd, a, b, c, *_ = rows[i].split()
+    name = ops[int(op)]
+    w = last.get((core, c if name in ('ADDC', 'SUBB') else a if name == 'GETC' else None))
+    if w is not None and ops[int(rows[w].split()[2])] == 'SUB':
+        found[w] = 1
+    if name not in ('NOP', 'LST', 'SEND', 'XSEND'):
+        last[core, rd] = i
+for n, i in enumerate(sorted(found)[::len(found) // 40][:40]):
+    x = rows[i].split()
+    if x[4] != x[5]:
+        print(f'6-{n} {i - first} a={x[5]} b={x[4]}')
+EOP
+"$H" "$P" "$C" --states 15 --style paths:1000 --seed 8 --drop 0 --check --faults "$T/borrow.list" > "$T/4b" || fail "$(tail -1 "$T/4b")"
+"$T/borrow/run" "$P" "$C" --states 15 --style paths:1000 --seed 8 --drop 0 --check --faults "$T/borrow.list" > "$T/4w" && fail "a cone.h without the borrow goes unnoticed" || true
+grep -q "the engine sees it and cone.h does not" "$T/4w" || fail "$(tail -1 "$T/4w")"
+echo "ok: cone.h without the borrow is found: $(tail -1 "$T/4w")"
 # 5. merge.py wants all the pieces, once
 bash "$HERE/hard_states.sh" "$T/pieces" "$P" "$C" 40 4 --faults "$L" > /dev/null
 python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[1-4].log > /dev/null || fail "merge.py refuses four good pieces"
@@ -50,4 +105,8 @@ python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[1-4].log > /dev/null || fail "merg
 ! python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[1-4].log "$T/pieces.1.log" > /dev/null 2>&1 || fail "merge.py accepts a piece twice"
 sed '0,/^21-/{/^21-/d}' "$T/pieces.2.log" > "$T/short.log"
 ! python3 -I "$HERE/merge.py" 0 40 "$T/pieces.1.log" "$T/short.log" "$T"/pieces.[34].log > /dev/null 2>&1 || fail "merge.py accepts a list with a fault less"
-echo "ok: merge.py stops with a piece missing, twice, or with a fault less"
+sed '/^21-/,$d' "$T/pieces.1.log" > "$T/short.log"
+! python3 -I "$HERE/merge.py" 0 40 "$T/short.log" "$T"/pieces.[2-4].log > /dev/null 2>&1 || fail "merge.py accepts a first piece without its faults"
+sed 's/^files: program ./files: program x/' "$T/pieces.3.log" > "$T/other.log"
+! python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[12].log "$T/other.log" "$T/pieces.4.log" > /dev/null 2>&1 || fail "merge.py accepts a piece of another program"
+echo "ok: merge.py stops with a piece missing, twice, with a fault less, without the faults, or of another program"

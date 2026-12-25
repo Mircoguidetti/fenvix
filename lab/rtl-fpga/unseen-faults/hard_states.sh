@@ -11,7 +11,7 @@ HERE=$(cd "$(dirname "$0")" && pwd); W=${W:-/tmp/lr10p}
 out=$1; program=$2; chip=$3; states=$4; jobs=$5; shift 5
 first=0; [ "${1:-}" != --first ] || { first=$2; shift 2; }
 mkdir -p "$(dirname "$out")"; run=$W/hard_states
-new=0; for f in hard_states.cpp chip.h cone.h states.h ../lr10-program/run_model.cpp; do [ "$run" -nt "$HERE/$f" ] || new=1; done
+new=0; for f in hard_states.cpp chip.h cone.h states.h ../lr10-program/run_model.cpp ../lr10-program/stimulus.h ../fase3/modello/motore.cpp; do [ "$run" -nt "$HERE/$f" ] || new=1; done
 [ $new = 0 ] || g++ -std=c++17 -O3 -march=native -Wall -Wno-unused-function -Wno-subobject-linkage -pthread "$HERE/hard_states.cpp" -o "$run"
 rm -f "$out".[0-9]*.log "$out.txt"
 [[ " $* " == *" --style "* ]] || set -- --style paths:1000 "$@"

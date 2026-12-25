@@ -9,7 +9,7 @@ export PROGRAMS=${PROGRAMS:-"mt-mm_2 short"}
 rm -rf "$D"; mkdir -p "$D"
 one() {
   set -uo pipefail
-  label=$1; bad=$D/$label.fnxm; python3 -I "$HERE/pick_faults.py" "$P" --one "$(awk -v l="$label" '$1 == l' "$list")" "$bad"
+  label=$1; bad=$D/$label-$2.fnxm; python3 -I "$HERE/pick_faults.py" "$P" --one "$(awk -v l="$label" '$1 == l' "$list")" "$bad"
   if [ "$2" = states ]; then
     for s in random low many; do
       said=$("$W/run_states" "$bad" "$W/3x3/states-$s.bin"); case $? in 0) echo "$label $s no";; 1) echo "$label $s SEEN";; *) echo "$label $s TROUBLE $said";; esac
