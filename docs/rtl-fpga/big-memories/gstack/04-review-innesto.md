@@ -9,6 +9,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 1 | lettore gstack | 0 / 0 / 1 / 3 | 3 corretti, 1 scritto nei limiti |
 | 1 | revisore esterno A | 0 / 0 / 2 / 1 | **pulito**; corretti tutti |
 | 2 | revisore esterno B | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
+| 3 | revisore esterno C | 0 / 0 / 1 / 2 | **pulito**; corretti tutti |
 
 Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella libreria.
 
@@ -24,7 +25,7 @@ Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella 
 2. MEDIO: documenti superati. **Corretti** i nostri; la tabella di marcia e il piano di OpenTitan sono di altri: segnalati.
 3. BASSO: la ricetta di `memory-images/README.md` per `faults.py` non valeva più. **Corretta.**
 
-**Cambio di metodo.** I programmi che leggono il programma compilato per conto loro erano già spuntati tre volte (`attach_engine.cpp`, `hard_states.cpp`, `host-v4`), trovati uno a uno. Ora c'è `proofs/readers.py`: trova chi nomina la sezione delle memorie del file `.fnxm`, gli dà una memoria intera, che deve leggere, e una a pezzi, dove si deve fermare dicendo perché; poi compila tutti i programmi C++ che usano `motore.cpp`.
+**Cambio di metodo.** I programmi che leggono il programma compilato per conto loro erano già spuntati tre volte (`attach_engine.cpp`, `hard_states.cpp`, `host-v4`), trovati uno a uno. Ora c'è `proofs/readers.py`: trova chi nomina la sezione delle memorie del file `.fnxm`, gli dà una memoria intera, che deve leggere, e una a pezzi, dove si deve fermare dicendo perché; poi compila i programmi C++ che usano `motore.cpp`, tranne i due banchi di `fase3/banco`.
 
 ## Giro 2
 **Revisore B**, sulle correzioni. I tre programmi corretti sono giusti; gli errori erano nella prova nuova e nei testi.
@@ -33,3 +34,9 @@ Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella 
 3. BASSO: `readers.py` era nel blocco di comandi sbagliato. **Corretto.**
 4. BASSO: una frase di RISULTATI superata ("restano 5 guasti"). **Corretta.**
 5. BASSO: l'intestazione di `run.sh` non diceva l'eccezione di `exchange`. **Corretta.**
+
+## Giro 3
+**Revisore C**, sulle correzioni e sul documento.
+1. MEDIO: `readers.py` non trovava ancora un lettore scritto con un'espressione regolare o in awk. Era il secondo giro con lo stesso tipo di problema: **cambiato metodo**. Non cerca più un modo di scrivere: guarda ogni programma che contiene la parola `MEM`, anche se git non lo ha ancora, e ognuno deve essere in un elenco con il motivo. Provato con i lettori finti dei due revisori.
+2. BASSO: i due banchi di `fase3/banco` non vengono compilati, e il testo diceva "tutti". **Corretto** il testo, e la prova ora fallisce se cominciano a guardare le memorie.
+3. BASSO: due righe della tabella non dicevano dei guasti già dichiarati. **Corrette.**

@@ -26,8 +26,8 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 | chip vero 3×3 (6 core RISC-V), `hard_states.sh`: motore contro interprete da stati difficili | 20.000 stati, 0 differenze; `test_hard_states.sh` passa |
 | lo stesso chip con l'attacco a UVM (`uvm-attach/check.sh`), con Verilator accanto a ogni ciclo nelle corse buone | uguale al banco di oggi: 3 corse buone su 3, 7 con un guasto su 7; tutte e 10 con le stesse impronte salvate prima dell'innesto |
 | prove dei padroni prima e dopo (`every_test.py`, 75) | nessuna ha smesso di passare. Tre su GitHub si fermavano prima e dopo perché lì manca la storia di git: rifatte qui, passano |
-| guasti in ogni riga nuova: compilatore, corsia, libreria dell'host | 93, 10 e 255: nessuno sfuggito |
-| guasti in **ogni** riga di `fronte`, `compila4`, `controlla4`; guasti già scritti (`prove.py guasti`) | 2.336, tutti visti; tutto bene |
+| guasti in ogni riga nuova: compilatore, corsia, libreria dell'host | 93, 10 e 255: nessuno sfuggito. 6 del compilatore e 6 dell'host non si possono vedere, e sono già negli elenchi dei padroni con il motivo |
+| guasti in **ogni** riga di `fronte`, `compila4`, `controlla4`; guasti già scritti (`prove.py guasti`) | 2.336 provati, tutti visti; altri 104 sono già dichiarati in `mutants.txt` con il motivo; tutto bene |
 | corsia (`lane-compiler/README.md`): `tests.py`, P1, P2, P3, P5, P6, P9 | tutte passate (`tests.py` 49 su 49) |
 | corsia, PicoRV32 intero (P1, P5, P6, P7, P8) | uguale a Verilator per 621.533 cicli, fino a "ok" |
 | corsia, Rocket piccolo intero (P1, P5, P7, P8); `g4/prova_g4.sh` | @@ROCKET@@ |
@@ -42,7 +42,7 @@ Corse su GitHub: 51826867341 (fermata da me quando restavano solo prove già fat
 ## Che cosa ha trovato questo innesto
 Le sei modifiche sono entrate come erano, tranne una frase di `ISA.md` rimessa al suo posto a mano. Ma dopo le prove in copia erano arrivati programmi nuovi, che non conoscevano le memorie a pezzi:
 - **`uvm-attach/attach_engine.cpp` e `unseen-faults/hard_states.cpp` non si sarebbero più compilati.** Il primo ora sa leggere e scrivere i pezzi; il secondo si ferma e lo dice.
-- **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: cerca chi nomina la sezione delle memorie di quel file, e fallisce se ne spunta uno nuovo; e compila tutti i programmi C++ che usano `motore.cpp`. Non trova chi leggesse quella sezione senza scriverne il nome.
+- **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: cerca chi nomina la sezione delle memorie di quel file (`MEM`), e fallisce se ne spunta uno nuovo; e compila i programmi C++ che usano `motore.cpp`, tranne i due banchi di `fase3/banco`, dove controlla che non guardino le memorie. Non trova chi leggesse quella sezione senza scriverne il nome.
 - **`host-v4`** ora dice perché rifiuta una memoria a pezzi, con la sua prova e il suo guasto.
 
 ## Che cosa cambia per chi lavora nel ramo comune

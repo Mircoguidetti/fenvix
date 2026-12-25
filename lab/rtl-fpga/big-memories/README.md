@@ -36,15 +36,15 @@ Until change 7 of `memory-images` is in the real files, a proof that starts from
 
     $P -I ../memory-images/build_tree.py /tmp/before --at bb6db3f5 --front --only 7   # the last commit before the graft; for `same.py` alone, any commit to compare with
     $P -I ../memory-images/build_tree.py /tmp/tree --at HEAD --front --only 7
-    $P -I proofs/readers.py /tmp/tree /tmp/readers                 # 3d: who reads a .fnxm by itself stops on a memory in pieces; who uses motore.cpp compiles
+    $P -I proofs/readers.py /tmp/tree /tmp/readers                 # 3d: who reads a .fnxm by itself stops on a memory in pieces; who uses motore.cpp compiles (not the two benches of fase3/banco)
 
 Then `verilog.py`, `small.py`, `callers.py`, `outside.py` (its BEFORE has to be of before the graft: its readers must not know the pieces), `runner.py`, `placement.py`, `same.py` and `faults.py`, as above.
 Not `stages.py` and `graft_check.sh`, which are about the graft, and not `owners_faults.py`: it looks at what a tree changes over its last commit, and here nothing is changed. That one, and the
 tests of the owners before and after, go through `github/run.sh "graft compiler 1/1"`, `lane-faults 1/1`, `host-faults 1/2`, `every 1/4`, ..., which makes the right trees; `github/parts.txt` is
 the list of what a push starts.
 
-Who changes `lane-compiler`, or a file that it reads, runs its proofs again and `python sources.py write`; for `cl-v4-exchange` the same with `make_rtl.py`. `readers.py` finds a new program that reads a
-`.fnxm` by itself: it has to know the pieces, or stop.
+Who changes `lane-compiler`, or a file that it reads, runs its proofs again and `python sources.py write`; for `cl-v4-exchange` the same with `make_rtl.py`. `readers.py` stops on a new program that has
+the word MEM, the name of the section of the memories in a `.fnxm`: if it reads that file it has to know the pieces, or stop; then it goes in one of the lists there.
 
 | Change | Owner | Proof, and what it must say |
 | --- | --- | --- |
