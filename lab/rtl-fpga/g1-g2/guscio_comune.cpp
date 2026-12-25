@@ -19,8 +19,10 @@
 
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <map>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -46,8 +48,27 @@ struct Porta {
     long x_visti = 0;
 };
 
+struct Name {
+    FnxgName d;
+    int entry = -1, words = 0;
+};
+
+struct Guscio;
+std::vector<Guscio *> g_open;           // the wrappers with a table of names
+bool g_hdl_linked = false;
+
 struct Guscio {
     std::string chip, errore;
+    // U3: see guscio_comune.h
+    std::string path;
+    std::map<std::string, Name> names;
+    int (*moment)() = nullptr;
+    int (*refresh)() = nullptr;
+    void (*stop)(const char *) = nullptr;
+    svScope scope = nullptr;
+    std::map<int, std::vector<uint16_t>> written;       // registers written by the bench since the last Vcycle
+    std::vector<uint16_t> before, now;                  // the whole state before the last Vcycle; after it
+    bool have_before = false, have_now = false;
     void *m = nullptr, *n = nullptr;
     std::vector<Porta> in, out;
     std::vector<uint16_t> parole;
@@ -55,6 +76,8 @@ struct Guscio {
     uint64_t vcycle = 0;
     bool x_ferma = false;
     ~Guscio() {
+        for (size_t i = 0; i < g_open.size(); i++)
+            if (g_open[i] == this) { g_open.erase(g_open.begin() + (long)i); break; }
         if (m) fnxm_libera(m);
         if (n) fnxn_libera(n);
     }
@@ -127,7 +150,9 @@ bool leggi_uscite(Guscio *g, svBitVecVal **o) {
     for (size_t k = 0; k < g->out.size(); k++) {
         Porta &p = g->out[k];
         g->parole.assign((size_t)p.np, 0);
-        if (fnxn_leggi(g->n, g->m, p.voce, 0, g->parole.data())) {
+        auto w = g->written.find(p.voce);
+        if (w != g->written.end()) g->parole = w->second;       // an entry read from the picture does not show it yet
+        else if (fnxn_leggi(g->n, g->m, p.voce, 0, g->parole.data())) {
             g->errore = "uscita " + p.nome + ": " + fnxn_errore(g->n);
             return false;
         }
@@ -154,9 +179,185 @@ bool leggi_uscite(Guscio *g, svBitVecVal **o) {
     return true;
 }
 
+// the whole state now: the picture of the last Vcycle and what the bench has written since
+void picture(Guscio *g, std::vector<uint16_t> &out) {
+    out.resize((size_t)fnxm_parole_stato(g->m));
+    fnxm_stato(g->m, out.data());
+    for (auto &w : g->written)
+        memcpy(out.data() + fnxn_offset(g->n, w.first), w.second.data(), w.second.size() * sizeof(uint16_t));
+}
+
+std::string g_why;                      // reason of the last access that was not done
+
+int no(const std::string &text) { g_why = text; return 0; }
+
+// PATH, PATH[i], PATH[a:b] -> the name and the numbers; false if the brackets are not of this form. A name can have
+// brackets of its own (generate blocks, escaped names), so the whole text is looked for first
+bool split(const std::string &s, std::string &name, std::vector<std::string> &inside) {
+    name = s;
+    inside.clear();
+    while (!name.empty() && name.back() == ']') {
+        size_t a = name.rfind('[');
+        if (a == std::string::npos || a == 0) return false;
+        inside.insert(inside.begin(), name.substr(a + 1, name.size() - a - 2));
+        name.resize(a);
+    }
+    return true;
+}
+
+bool number(const std::string &s, long &x) {
+    char *end = nullptr;
+    if (s.empty() || !(isdigit((unsigned char)s[0]) || (s[0] == '-' && s.size() > 1))) return false;
+    x = strtol(s.c_str(), &end, 10);
+    return !*end && x > -2147483647L && x < 2147483647L;
+}
+
+// a function of the wrapper module, in the scope of its instance
+template <class F> auto in_scope(Guscio *g, F f) {
+    svScope old = svSetScope(g->scope);
+    auto x = f();
+    svSetScope(old);
+    return x;
+}
+
 }  // namespace
 
 extern "C" {
+
+void fnxg_hdl_linked() { g_hdl_linked = true; }
+
+int fnxg_names(void *gg, const char *path, const FnxgName *names, int n, int (*moment)(), int (*refresh)(),
+               void (*stop)(const char *)) {
+    Guscio *g = (Guscio *)gg;
+    if (!moment || !refresh || !stop) { g->errore = "the functions exported by the wrapper module are not linked"; return 1; }
+    g->path = path; g->moment = moment; g->refresh = refresh; g->stop = stop;
+    g->scope = svGetScope();
+    for (int k = 0; k < n; k++) {
+        Name x;
+        x.d = names[k];
+        x.entry = fnxn_trova_esatto(g->n, x.d.engine);
+        int type = 0, w = 0, depth = 0;
+        const char *nn = nullptr;
+        if (x.entry >= 0) fnxn_descrivi(g->n, x.entry, &type, &w, &x.words, &depth, &nn);
+        if (x.entry < 0 || type != (x.d.memory ? FNXN_MEM : FNXN_REG) || w != x.d.width ||
+            (x.d.memory && depth != std::abs(x.d.first - x.d.last) + 1)) {
+            g->errore = std::string("name ") + x.d.path + ": not the same in the .fnxm file";
+            return 1;
+        }
+        g->names[x.d.path] = x;
+    }
+    g_open.push_back(g);
+    return 0;
+}
+
+int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const char **why) {
+    static std::string text;
+    auto done = [&](int x) { text = g_why; *why = text.c_str(); return x; };
+    g_why.clear();
+    if (!path || !*path) return done(no("empty path"));
+    const std::string p = path;
+    Guscio *g = nullptr;
+    for (auto *x : g_open)
+        if (p.size() > x->path.size() && p.compare(0, x->path.size(), x->path) == 0 && p[x->path.size()] == '.' &&
+            (!g || x->path.size() > g->path.size())) g = x;
+    if (!g)
+        return done(no(p + ": not inside a chip that the engine runs (made with genera.py --backdoor)"));
+    const std::string rest = p.substr(g->path.size() + 1);
+    std::string name;
+    std::vector<std::string> inside;
+    auto it = g->names.find(rest);
+    if (it == g->names.end()) {
+        // the shortest cut of brackets that gives a name: `g[1].r[3]` is bit 3 of `g[1].r`
+        if (split(rest, name, inside)) {
+            std::string longer = name;
+            for (size_t k = 0; k <= inside.size(); k++) {
+                auto j = g->names.find(longer);
+                if (j != g->names.end()) { it = j; inside.erase(inside.begin(), inside.begin() + (long)k); break; }
+                if (k < inside.size()) longer += "[" + inside[k] + "]";
+            }
+        }
+    }
+    if (what == FNXG_FORCE || what == FNXG_RELEASE) {
+        no(p + ": force and release are not possible on a chip that the engine runs");
+        std::string t = g_why;
+        in_scope(g, [&] { g->stop(t.c_str()); return 0; });
+        g_why = t;
+        return done(0);
+    }
+    if (it == g->names.end())
+        return done(no(p + ": not a register or a memory of the engine (a wire, a port, a register that the translation "
+                           "removed because it is always a constant, or a wrong name)"));
+    const Name &x = it->second;
+    const FnxgName &d = x.d;
+    long entry = 0;
+    if (d.memory) {
+        if (inside.empty()) return what == FNXG_CHECK ? done(1) : done(no(p + ": a whole memory, give one word: [index]"));
+        long i;
+        if (!number(inside[0], i) || i < std::min(d.first, d.last) || i > std::max(d.first, d.last))
+            return done(no(p + ": the index of the memory must be a number from " + std::to_string(d.first) + " to " +
+                           std::to_string(d.last)));
+        entry = d.reversed ? d.last - i : i - std::min(d.first, d.last);
+        if (entry < 0) entry = -entry;
+        inside.erase(inside.begin());
+    }
+    // the bits: low .. low + width - 1 of the register
+    long low = 0, width = d.width;
+    if (inside.size() > 1) return done(no(p + ": more than one bit or slice"));
+    if (inside.size() == 1) {
+        long a, b;
+        size_t c = inside[0].find(':');
+        bool ok = c == std::string::npos ? number(inside[0], a) && number(inside[0], b)
+                                         : number(inside[0].substr(0, c), a) && number(inside[0].substr(c + 1), b);
+        bool down = d.left >= d.right;
+        if (d.left < 0 && d.right < 0) return done(no(p + ": bits of this register cannot be chosen (not a simple range)"));
+        if (!ok || std::min(a, b) < std::min(d.left, d.right) || std::max(a, b) > std::max(d.left, d.right) ||
+            (a != b && (a > b) != down))
+            return done(no(p + ": bits outside the range [" + std::to_string(d.left) + ":" + std::to_string(d.right) + "]"));
+        low = down ? b - d.right : d.right - b;
+        width = std::labs(a - b) + 1;
+    }
+    if (what == FNXG_CHECK) return done(1);
+    if (!value) return done(no(p + ": no value"));
+    if (width > limit)
+        return done(no(p + ": " + std::to_string(width) + " bits, the bench gives room for " + std::to_string(limit) +
+                       " (+define+UVM_HDL_MAX_WIDTH=<value>)"));
+    int moment = in_scope(g, g->moment);
+    std::vector<uint16_t> v((size_t)x.words);
+    if (moment == 2) {
+        if (!g->have_before) return done(no(p + ": the state before this edge was not kept"));
+        memcpy(v.data(), g->before.data() + fnxn_offset(g->n, x.entry) + entry * x.words, v.size() * sizeof(uint16_t));
+    } else if (d.memory) {
+        if (!g->have_now) { picture(g, g->now); g->have_now = true; }
+        memcpy(v.data(), g->now.data() + fnxn_offset(g->n, x.entry) + entry * x.words, v.size() * sizeof(uint16_t));
+    } else if (g->written.count(x.entry)) v = g->written[x.entry];
+    else if (fnxn_leggi(g->n, g->m, x.entry, 0, v.data())) return done(no(fnxn_errore(g->n)));
+    if (what == FNXG_READ) {
+        // the bits of `value` above the width are left as they are, as uvm_hdl_verilator.c does
+        for (long c = 0; c < (width + 31) / 32; c++) value[c].aval = value[c].bval = 0;
+        for (long i = 0; i < width; i++)
+            if (v[(size_t)(low + i) / 16] >> ((low + i) % 16) & 1) value[i / 32].aval |= 1u << (i % 32);
+        return done(1);
+    }
+    if (d.memory) return done(no(p + ": a memory cannot be written from outside, the engine has no function for it"));
+    if (d.no_write) return done(no(p + ": this register can be read but not written: " + d.no_write));
+    if (moment)
+        return done(no(p + ": written at an edge of the clock, before the registers are updated: the chip would mix old and "
+                           "new values there. Write it after the update or at another moment, for example at the falling edge"));
+    for (long i = 0; i < width; i++) {
+        uint32_t bit = 1u << (i % 32);
+        if (value[i / 32].bval & bit) return done(no(p + ": X or Z in the value, the engine has only 0 and 1"));
+        uint16_t &w = v[(size_t)(low + i) / 16];
+        uint16_t one = (uint16_t)(1u << ((low + i) % 16));
+        w = (uint16_t)(value[i / 32].aval & bit ? w | one : w & ~one);
+    }
+    if (fnxn_scrivi(g->n, g->m, x.entry, v.data())) return done(no(fnxn_errore(g->n)));
+    g->written[x.entry] = v;
+    g->have_now = false;
+#ifndef FNXG_NO_REFRESH     // for the tests only: the outputs keep the old value
+    if (in_scope(g, g->refresh)) return done(no(p + ": " + g->errore));
+#endif
+    return done(1);
+}
 
 void *fnxg_apri(const char *file, const char *chip, const char *sha_atteso, int n_in, const char *const *nomi_in,
                 const int *w_in, int n_out, const char *const *nomi_out, const int *w_out, const int *tipo_out) {
@@ -222,11 +423,17 @@ int fnxg_ciclo(void *gg, const svLogicVecVal *const *in, svBitVecVal **o) {
             return 1;
         }
     }
+    if (g_hdl_linked && !g->names.empty()) {     // a bench can read the registers between the edge and the `<=`
+        picture(g, g->before);
+        g->have_before = true;
+    }
     if (fnxm_vcycle(g->m)) {
         g->errore = "Vcycle " + std::to_string(g->vcycle) + ": " + fnxm_errore(g->m);
         return 1;
     }
     g->vcycle++;
+    g->written.clear();
+    g->have_now = false;
     return leggi_uscite(g, o) ? 0 : 1;
 }
 

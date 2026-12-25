@@ -269,6 +269,12 @@ int fnxn_da_foto(void *nn, int i) {
     return i >= 0 && i < (int)n->voci.size() && n->voci[i].da_foto;
 }
 
+// where entry i starts in the picture of the state (fnxm_stato); -1 for an input or an entry that is not there
+long fnxn_offset(void *nn, int i) {
+    Nomi *n = (Nomi *)nn;
+    return i >= 0 && i < (int)n->voci.size() && n->voci[i].tipo != FNXN_IN ? n->voci[i].offset : -1;
+}
+
 // legge la voce i (per una memoria, la voce `voce`) in parole[0 .. np-1], parola 0 = bit 0..15; 0 = fatto
 int fnxn_leggi(void *nn, void *m, int i, long voce, uint16_t *parole) {
     Nomi *n = (Nomi *)nn;
