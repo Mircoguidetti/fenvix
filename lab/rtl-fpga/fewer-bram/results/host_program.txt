@@ -182,3 +182,19 @@ RIGHT
       30 sequences
 8 s
 RIGHT
+
+== tests/map.py: every number of fnx_v4_map.h on the circuit, queue of 512 places
+right  runs
+right  vcpl
+right  q
+right  rows
+right  built
+right  queue
+right  ring
+right  deliver
+right  states
+right  cycle
+right  errors
+right  cl
+right  rereads
+RIGHT

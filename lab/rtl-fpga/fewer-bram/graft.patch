@@ -1371,7 +1371,7 @@ index 382408b2..7564415b 100644
      print('\n'.join(lines))
      if a.save:
 diff --git a/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py b/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
-index 5ecab988..e1d21f82 100644
+index 5ecab988..cc77f03e 100644
 --- a/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
 +++ b/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
 @@ -25,11 +25,14 @@ QUICK = ['run_tests.py', '--quick', '--processes', '2']
@@ -1400,6 +1400,17 @@ index 5ecab988..e1d21f82 100644
      said = [x for x in r.stdout.splitlines() if x.startswith({'space': 'NOT PASSED', 'faults': 'WRONG  nothing changed'}.get(name, 'WRONG'))]
      if r.returncode and not said:
          raise RuntimeError(f'{name} stops: {(r.stdout + r.stderr)[-600:]}')
+@@ -61,7 +64,9 @@ def test(root, name):
+ def proof(name):
+     """what a test must say, so that a circuit that does not build is not a fault seen"""
+     if name == 'space':
+-        return r'\bcore: over the limits'
++        return r'\bcore(, fewer BRAMs)?: over the limits'
++    if name == 'mailbox':
++        return r'WRONG at cycle \d+, \d+ meetings before'
+     return run_faults.PROOF['model'] if name == 'faults' else run_faults.PROOF.get(name, run_faults.PROOF['other'])
+ 
+ 
 diff --git a/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py b/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py
 index 912ca0b2..3434163e 100644
 --- a/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py
@@ -1794,6 +1805,18 @@ index b0300e3d..bf8ce7f0 100644
              f.write('\n'.join(lines) + '\n')
      sys.exit(bool(bad))
  
+diff --git a/lab/rtl-fpga/compilatore-v4/test_batches.py b/lab/rtl-fpga/compilatore-v4/test_batches.py
+index 731c2c35..71360954 100644
+--- a/lab/rtl-fpga/compilatore-v4/test_batches.py
++++ b/lab/rtl-fpga/compilatore-v4/test_batches.py
+@@ -712,6 +712,7 @@ def masks(s):
+     for p in range(F):
+         c4 = carica4
+         v = c4.Caricatore.__new__(c4.Caricatore)
++        v.picco = {}
+         v.lim, v.istr, v.p = dict(c4.LIMITI), {}, types.SimpleNamespace(L=o.L, NX=o.NX, NY=o.NY, W=doc['W'])
+         v.usa_mem = {c for (q, c), i in P.sequenza(prog).items() if q == p and any(n in ('LLD', 'LST') for _t, n, _v in i)}
+         v.usa_mem |= {m['core'] for m in doc['memorie'].values() if m['fpga'] == p}
 diff --git a/lab/rtl-fpga/core-v4-shell/LEGGIMI.md b/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
 index 172cf57e..4b45b0c3 100644
 --- a/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
@@ -2626,7 +2649,7 @@ index a8c87474..b270e91f 100644
  fi
  # le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo
 diff --git a/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh b/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
-index 469eaf1c..484d4065 100644
+index 469eaf1c..f1ddd2ca 100644
 --- a/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
 +++ b/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
 @@ -55,7 +55,7 @@ case "\$*" in
@@ -2638,6 +2661,15 @@ index 469eaf1c..484d4065 100644
  corri() { AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
  controlla() { grep -qF -- "$2" <<<"$1" || { echo "MANCA ($3): $2"; ok=0; }; }
  # caso 1: abbonamento mancante -> si ferma prima di accendere
+@@ -177,7 +177,7 @@ O=$(HOME=$T/home FNX_SHA=0123456789abcdef FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1
+ UD=$(sed -n 's/^solo user-data: //p' <<<"$O")
+ if [ -f "$UD" ]; then
+   [ $(wc -c < $UD) -lt 16000 ] || { echo "ERRATO: user-data oltre 16 KB"; ok=0; }
+-  grep -n '' $UD | grep -m1 -E 'shutdown -h|curl' | grep -q 'shutdown -h +\$TETTO_MIN' || { echo "ERRATO: lo shutdown non viene prima del download"; ok=0; }
++  grep -m1 -E 'shutdown -h|curl' $UD | grep -q 'shutdown -h +\$TETTO_MIN' || { echo "ERRATO: lo shutdown non viene prima del download"; ok=0; }
+   grep -q 'poweroff -f' $UD || { echo "MANCA: poweroff -f nello user-data"; ok=0; }
+   grep -qF 'sleep ${FNX_FRENO_S:-$((TETTO_MIN*60))}; poweroff -f' $UD || { echo "MANCA: secondo freno dopo TETTO_MIN minuti"; ok=0; }
+   grep -q 'TETTO_MIN=1100 FNX_SHA=0123456789abcdef' $UD || { echo "MANCA: tetto e commit nello user-data"; ok=0; }
 @@ -220,13 +220,14 @@ controlla "$O" "oltre il limite dell'allarme" tetto-lungo; [ $rc = 1 ] || { echo
  # caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
  # blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
@@ -3146,6 +3178,19 @@ index fc39baa9..d630cbba 100644
 +  end
 +  /* verilator lint_on WIDTHEXPAND */
  endmodule
+diff --git a/lab/rtl-fpga/lane-compiler/sources.txt b/lab/rtl-fpga/lane-compiler/sources.txt
+index 6e750b84..c809f518 100644
+--- a/lab/rtl-fpga/lane-compiler/sources.txt
++++ b/lab/rtl-fpga/lane-compiler/sources.txt
+@@ -19,7 +19,7 @@ c0c90345c714f6df40d5afc1a52d9a7d5f58aefdffc627acc1a37ebf88514992  lab/rtl-fpga/c
+ a740ba0173715d4a2125246e5fd23548160d6d7e7590ed84dd986b82fe07c611  lab/rtl-fpga/compilatore-v4/prove.py
+ 0ccda79df8996cc415c4ef8afc5bae7037d501af803368ab49b769c898868ee7  lab/rtl-fpga/compilatore-v4/registri4.py
+ 0aa0718362267bf7f95e449de9468000a2f362796a615443c08b4a4ec0db0524  lab/rtl-fpga/compilatore-v4/tempi.py
+-f396fe9c4704de45f90fc1a005942969c7e5c419f7ebc67024a50e6d8f3ce7bd  lab/rtl-fpga/core-v4/modello/carica4.py
++0112af72f724e5c8527a883ecdea500bd74a541a77711180619f029f5df3326d  lab/rtl-fpga/core-v4/modello/carica4.py
+ 3fce0c844d8f27b73ad489a43af536e4b8d70fd2ae2b281ca94b4fa93371cd1a  lab/rtl-fpga/corsia-calendario/calendario_corsia.py
+ 9c83dc95f4f7e59d0164c0bdc53ae42aac6bab67dfdc693d44618d2ca1667e1f  lab/rtl-fpga/corsia-calendario/registri/calendario_vincolato.py
+ 8ee225bd1e80a567ce7e295c56ec94cada58489115e23a819b25353011657a62  lab/rtl-fpga/corsia-calendario/registri/corsia.v
 diff --git a/lab/rtl-fpga/lavori-lanciabili/less_bram.py b/lab/rtl-fpga/lavori-lanciabili/less_bram.py
 index 0ec20fc0..43f751d2 100644
 --- a/lab/rtl-fpga/lavori-lanciabili/less_bram.py

@@ -1,0 +1,16 @@
+The quick tests of the other folders that use the changed files, in a copy (base 5bbe2b14 and graft.patch), 25/12/2026
+
+== cl-v4-clock: make_rtl.py --check
+the files of the CL, of the tests and of frozen/: as they should be
+
+== cl-v4-clock: run_tests.py --quick lint wires connections same headers bridge
+ALL PASSED, part 0/1: lint wires connections same headers bridge, 382 s
+
+== exchange-shell: run_tests.py --quick lint plain cores
+ALL PASSED in 396 s with 1 processes
+
+== scambio-pcim: all_tests.py --quick static real
+ALL GOOD in 157 s with 1 processes
+
+== f2-exchange-prep: run_tests.py --quick lint replay
+ALL PASSED in 365 s with 2 processes

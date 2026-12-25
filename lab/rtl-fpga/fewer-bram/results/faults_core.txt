@@ -1,4 +1,4 @@
-guasti4.py, the faults of the core, on the circuit of graft.patch (base 73e28dc2), 25/12/2026
+guasti4.py, the faults of the core, 25/12/2026. Run 51738864761: graft.patch of 8af49cfb on base 18214cd9; the 12 done here: base 73e28dc2. core-v4/ is identical in the two, and in the graft
 GitHub Actions, run 51738864761, 4 processes: the first 167 lines. Then the four processes stood still together for two hours, until the limit of 3 hours.
 The other 12 one process at a time, here: the four that stood still are caught too, in 29-182 s each: it was the test program, not the circuit.
 
