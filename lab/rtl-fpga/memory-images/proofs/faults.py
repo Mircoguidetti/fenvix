@@ -45,6 +45,10 @@ FAULTS = {
                                                   [('circuits chain rom_reg shell', '3 circuits, 3 wrong')]),
     'an early read in a chain takes the register of before': ([(DERIVED, "out[n] = known[n] = word(", "known.setdefault(n, 0)\n        out[n] = word(")],
                                                               [('circuits chain', 'at cycle 0 it is not the word')]),
+    'an address in two words is read half': ([(IMAGES, "for j, (f, c, r) in enumerate(doc['registri'][n]['padrone']))", "for j, (f, c, r) in enumerate(doc['registri'][n]['padrone'][:1]))")],
+                                             [('circuits wide_early', r"B, python: \[\(0, 'wide_early.q'")]),
+    'an operation of an address with its two sides swapped': ([(DERIVED, '            got = [get(a) for a in args]\n', '            got = [get(a) for a in (args if op == "mux" else args[::-1])]\n')],
+                                                              [('circuits wide_early', 'at cycle 0 it is not the word that the memory has there')]),
     'first address out of the memory': ([(DERIVED, "word(d['memoria'], get(d['indirizzo'])[0])", "word(d['memoria'], get(d['indirizzo'])[0] % 4)")], [('circuits outside', 'at cycle 0 it is not the word that the memory has there')]),
     'one early read is not in `derivati`': ([(DERIVED, '    return out\n\n\ndef check', '    return out[1:]\n\n\ndef check')], [('circuits chain', "KeyError: 'anticipa|not one for each early read")]),
     # what may change and what may not
