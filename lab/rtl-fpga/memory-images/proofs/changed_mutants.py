@@ -14,7 +14,7 @@ MODULES = ['compila4', 'documento', 'fronte']
 
 
 def folder(tree):
-    return os.path.join(os.path.abspath(tree), 'lab', 'rtl-fpga', 'compilatore-v4')
+    return os.path.join(tree, 'lab', 'rtl-fpga', 'compilatore-v4')
 
 
 def names(tree):
@@ -25,8 +25,8 @@ def names(tree):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('tree')
-    p.add_argument('base')
+    p.add_argument('tree', type=os.path.abspath)
+    p.add_argument('base', type=os.path.abspath)
     p.add_argument('--processes', type=int, default=4)
     a = p.parse_args()
     old = {f'{m} | {n}' for m, ns in names(a.base).items() for n in ns}
