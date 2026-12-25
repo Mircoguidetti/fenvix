@@ -26,7 +26,7 @@ bits 31-16 the frequency in tenths of MHz; 0 without the crossing. After a reset
 bit 0: 100 us, up to 400 if the generator has to be started again; after 1 ms without it the clock is not there. With
 the clock lost every other register of the bridge reads `0xBAADC1DF`, the registers of the exchange (0x200-0x3FF) go on, and the PCIS answers with an
 error, which **the shell of AWS does not pass on to the host**: reads give all ones and a DMA says that all is well. So the host reads 0x34 after a DMA,
-and before it uses the data: only `bit 0 = 1, bit 1 = 0` makes them good.
+and before it uses the data: only `bit 0 = 1, bit 1 = 0` makes them good (but see `Not covered`, below).
 
 **When 0x34 says that the clock was lost** the results of the run are to be thrown away. The host turns the exchange off, waits until its registers say it has
 stopped (they still answer), and loads the image again: only a reset of the shell brings the cores back, and the host has no command for it on F2.

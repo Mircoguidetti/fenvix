@@ -20,17 +20,17 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 ## 1. Le prove dell'incarico
 | # | Prova | Esito |
 | --- | --- | --- |
-| 1 | i 271 programmi dalla CL intera con due clock, a 250, 225, 200, 187,5 MHz e a caso | **IN CORSO** su GitHub (corsa 51708785134) |
-| 1b | passaggio spento: uguale a E2, ogni uscita a ogni ciclo | **IN CORSO** su GitHub (corsa 51708785134) |
-| 2 | il passaggio da solo, ≥ 100 milioni di cicli | **IN CORSO** su GitHub (corsa 51708785134) |
+| 1 | i 271 programmi dalla CL intera con due clock, a 250, 225, 200, 187,5 MHz e a caso | **IN CORSO** su GitHub (corsa 51717119246) |
+| 1b | passaggio spento: uguale a E2, ogni uscita a ogni ciclo | **IN CORSO** su GitHub (corsa 51717119246) |
+| 2 | il passaggio da solo, ≥ 100 milioni di cicli | **IN CORSO** su GitHub (corsa 51717119246) |
 | 3 | lista dei fili fra i due clock | 2.672 bit, 36 gruppi, 25 catene di arrivo, **0 fuori dai moduli del passaggio**; 21 errori messi apposta, 21 visti |
 | 3b | ogni porta attorno al passaggio va dove deve | 205 collegamenti, 7.071 bit, tutti giusti |
-| 4 | spegnimento, `rst` dei core, sessione nuova con lo scambio pieno; reset della shell a metà trasferimento; clock perso | **IN CORSO** su GitHub (corsa 51708785134) |
-| 4b | clock perso in ogni ciclo attorno a un reset della shell | 15.816 casi, tutti quelli possibili fra 12 cicli prima e 200 dopo, con sei durate del reset, tre modi di fermarsi e quattro frequenze: **0 sbagliati** |
+| 4 | spegnimento, `rst` dei core, sessione nuova con lo scambio pieno; reset della shell a metà trasferimento; clock perso | **IN CORSO** su GitHub (corsa 51717119246) |
+| 4b | clock perso in ogni ciclo attorno a un reset della shell | 15.816 casi, tutti quelli possibili fra 12 cicli prima e 200 dopo, con sei durate del reset, tre modi di fermarsi e quattro frequenze: **0 sbagliati**. In 158 casi il clock si perde nei 4 cicli (16 ns) prima che le code si aprano: lì 0x34 dice "perso" e serve ricaricare l'immagine, come per un clock perso durante la corsa |
 | 5 | vincoli per Vivado e controllo che si ferma | 49 casi su 49 con Vivado finto: senza clock dei core, senza un limite, con una frequenza diversa o con un filo escluso si ferma |
 | 6 | `lint.sh` con le porte AWS vere | passa con il passaggio acceso e spento, 0 avvisi nei nostri file |
 | 7 | tempo in più | tabella al punto 2 |
-| 8 | guasti nei file nuovi | **IN CORSO** su GitHub (corsa 51708785134) |
+| 8 | guasti nei file nuovi | **IN CORSO** su GitHub (corsa 51717119246) |
 | 9 | dopo l'innesto | **non fatta: aspetta K1** |
 | 10 | revisioni | punto 4 |
 
@@ -73,10 +73,10 @@ La shell di AWS chiude una richiesta dopo 8 µs. A 170 MHz si arriva a circa 6,7
 | circuito, 1 | 0 / 1 / 4 / 2 | 0 / 1 / 0 / 3 | non pulito, corretto |
 | circuito, 2 | 0 / 0 / 2 / 5 | 0 / 0 / 3 / 4 | **pulito**; medi e bassi corretti |
 | correzioni e documenti, 3 | 0 / 1 / 1 / 5 | 0 / 1 / 2 / 2 | non pulito, corretto |
-| correzioni, 4 | in corso | in corso | in corso |
+| correzioni, 4 | 0 / 0 / 2 / 1 | 0 / 0 / 1 / 2 | **pulito**; medi e bassi corretti |
 
 Rapporti in `gstack/`. Skill: `plan-eng-review` per il piano, `review` completa per il circuito. Codex non è installato: il revisore esterno è un'altra istanza di Claude, che riceve solo i file e la domanda.
-**I due rilievi alti sul circuito:** se il clock si perdeva vicino al reset della shell il generatore non ripartiva più (ora ci riprova); la prova 1b falliva sempre per una variabile rimasta accesa (corretta). **L'alto del terzo giro:** lo stesso tipo di difetto in una finestra di pochi cicli da 4 ns. Se il clock si perdeva mentre finiva un reset della shell, il circuito lo dava per perso e non ripartiva più: 0x34 lo diceva, ma serviva ricaricare l'immagine. Ora "perso" vale solo a code aperte; prima si ricomincia da capo. Era il secondo dello stesso tipo, quindi **ho cambiato metodo**: una prova nuova fa tutti i casi uno per uno (4b), e il banco a caso adesso rifiuta quel "perso". Quattro casi rossi su GitHub erano invece un errore del banco di prova. **Un difetto vero trovato dalle prove su GitHub:** 0x30 rispondeva prima che le code fossero riaperte (17 casi); ora la risposta aspetta.
+**I due rilievi alti sul circuito:** se il clock si perdeva vicino al reset della shell il generatore non ripartiva più (ora ci riprova); la prova 1b falliva sempre per una variabile rimasta accesa (corretta). **L'alto del terzo giro:** lo stesso tipo di difetto, durante tutta la partenza dopo un reset della shell (circa 0,45 µs). Se il clock si perdeva lì, il circuito lo dava per perso e non ripartiva più: 0x34 lo diceva, ma serviva ricaricare l'immagine. Ora "perso" vale solo a code aperte (restano gli ultimi 16 ns, prova 4b); prima si ricomincia da capo. Era il secondo dello stesso tipo, quindi **ho cambiato metodo**: una prova nuova fa tutti i casi uno per uno (4b), e il banco a caso adesso rifiuta quel "perso". Quattro casi rossi su GitHub erano invece un errore del banco di prova. **Un difetto vero trovato dalle prove su GitHub:** 0x30 rispondeva prima che le code fossero riaperte (17 casi); ora la risposta aspetta.
 **Rilievo non corretto, con il motivo:** i nomi nei vincoli potrebbero prendere anche una LUT; a quel punto della sintesi non ci sono ancora LUT, e il controllo dopo guarda solo i registri.
 
 ## 5. Che cosa manca
