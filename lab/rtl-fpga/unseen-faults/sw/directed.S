@@ -4,8 +4,8 @@
 #           float divisions and roots
 #   PART 2  supervisor mode with virtual memory: calls and returns in 96 small pages, sfence.vma of one page, pages of 2 MiB and 1 GiB onto memory,
 #           devices and nothing, and the PMP moving under them
-# Page table: 0x80001000 root, 0x80002000 second level, 0x80003000 small pages; every core writes the same words. 0x80004000-0x8000bfff: returns at 0x100
-# of every page. 0x8000c000: 64 bytes for every core.
+# Page table: 0x80001000 root, 0x80002000 second level, 0x80003000 small pages. 0x80004000-0x8000bfff: returns, at 0x100 of every
+# page. 0x8000c000: 64 bytes for every core.
 .globl _start
 .macro next                 # xorshift64
   slli t0, s0, 13
@@ -171,8 +171,10 @@ trap:                       # none is expected; the instruction is skipped
   csrw pmpaddr0, t0
   li   t0, 0x1f
   csrw pmpcfg0, t0
-  li   t1, 0x80003000       # small pages: 512 onto the 8 with the returns, a global one every two
-  li   t2, 0
+  slli t1, s1, 3            # small pages: 256 onto the 8 with the returns, a global one every two; each core writes one in six
+  li   t2, 0x80003000
+  add  t1, t1, t2
+  mv   t2, s1
 1:andi t3, t2, 7
   li   t0, 0x80004
   add  t3, t3, t0
@@ -182,9 +184,9 @@ trap:                       # none is expected; the instruction is skipped
   or   t3, t3, t0
   ori  t3, t3, 0xcf
   sd   t3, 0(t1)
-  addi t1, t1, 8
-  addi t2, t2, 1
-  li   t0, 512
+  addi t1, t1, 48
+  addi t2, t2, 6
+  li   t0, 256
   bltu t2, t0, 1b
   li   t1, 0x80002000       # second level: the small ones, then 2 MiB from the list
   li   t0, 0x20000c01
@@ -230,6 +232,27 @@ trap:                       # none is expected; the instruction is skipped
   csrw mepc, t0
   mret                      # to supervisor mode, same addresses
 lap:
+  li   s4, 12               # the large pages, with another PMP every time
+6:next
+  ecall                     # PMP from s0, and sfence.vma
+  li   s3, 1
+7:slli t1, s3, 21
+  li   t0, 0x4100
+  add  t2, t1, t0
+  ld   a0, 0(t2)
+  jalr t2
+  addi s3, s3, 1
+  li   t0, 7
+  bltu s3, t0, 7b
+  li   t2, 0x40004100
+  jalr t2
+  li   t2, 0xc0004100
+  jalr t2
+  li   t2, 0x140004100
+  ld   a0, 0(t2)
+  jalr t2
+  addi s4, s4, -1
+  bnez s4, 6b
   li   s4, 3                # three times over 32 small pages, calls in each, then one page is forgotten
   next
   srli s5, s0, 20
@@ -259,27 +282,6 @@ lap:
   sfence.vma t1, t2
   addi s4, s4, -1
   bnez s4, 4b
-  li   s4, 4                # the large pages, with another PMP every time
-6:next
-  ecall                     # PMP 1 to 7 from s0, and sfence.vma
-  li   s3, 1
-7:slli t1, s3, 21
-  li   t0, 0x4100
-  add  t2, t1, t0
-  ld   a0, 0(t2)
-  jalr t2
-  addi s3, s3, 1
-  li   t0, 16
-  bltu s3, t0, 7b
-  li   t2, 0x40004100
-  jalr t2
-  li   t2, 0xc0004100
-  jalr t2
-  li   t2, 0x140004100
-  ld   a0, 0(t2)
-  jalr t2
-  addi s4, s4, -1
-  bnez s4, 6b
   j    lap
 .align 2
 trap:
@@ -290,6 +292,8 @@ trap:
   li   t1, 1                # a fetch that fails: back to the caller
   beq  t0, t1, 9f
   li   t1, 12
+  beq  t0, t1, 9f
+  li   t1, 2                # or finds zeros, where there is an address but no memory
   beq  t0, t1, 9f
   csrr t0, mepc
   addi t0, t0, 4
@@ -302,8 +306,13 @@ trap:
 8:csrr t0, mepc
   addi t0, t0, 4
   csrw mepc, t0
-  li   t1, 0x1f1f1f1f1f1f1f00
-  and  t1, t1, s0
+  srli t1, s0, 50           # one of 2 and 3 alone, on: with all of them on, every page is cut by somebody
+  andi t1, t1, 8
+  addi t1, t1, 16
+  srli t2, s0, 55
+  andi t2, t2, 0x1f
+  ori  t2, t2, 8            # up to an address, or a power of two
+  sll  t1, t2, t1
   ori  t1, t1, 0x1f
   csrw pmpcfg0, t1
   li   t2, 0x1ff80000       # around 0x80000000: some within 4 KiB of it, some a few times 2 MiB away
@@ -323,5 +332,5 @@ trap:
   mret
 .align 3
 large:
-  .dword 0x80000, 0, 0x2000, 0x7fe00, 0x80200, 0x60000, 0x60200, 0x5fe00, 0x200, 0x80000, 0x2200, 0x1e00, 0x100000, 0x20000, 0x7fc00
+  .dword 0x80000, 0x7fe00, 0x80200, 0x80400, 0x80000, 0x60000, 0, 0x2000, 0x60200, 0x5fe00, 0x200, 0x2200, 0x1e00, 0x100000, 0x20000
 .endif
