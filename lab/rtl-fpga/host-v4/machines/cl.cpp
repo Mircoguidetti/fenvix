@@ -1,0 +1,348 @@
+// The whole CL (`fnx_cl_f2`, every FPGA one of its own) in Verilator, under src/cl.c, src/aws.c and exchange-shell's exchange_platform.c as they are:
+// here are the AWS SDK and the few calls to the system that they make. Below: the fake shell of phase 3 (fase3/banco/piattaforma_cl.cpp) for
+// BAR0 and the DMA, the fake host memory with the referee of the bus (scambio-pcim/bench/memory.h) for the rings. Built by tests/circuit.py.
+//
+// There is one clock only, the cycles of the simulation, seen as 250 ns each: what waits 1 ms waits 4,000 cycles. No exception: these
+// functions are called by C. What is wrong is written in `wrong`, and from then on every access fails.
+#include "Vfnx_cl.h"
+#include "verilated.h"
+#include "../include/fnx_cl.h"
+#include "../include/fnx_v4_map.h"
+#include "memory.h"
+#include "piattaforma.h"
+#include "piattaforma_cl.h"
+#include <algorithm>
+#include <fpga_dma_mem.h>
+#include <fpga_mgmt.h>
+#include <fpga_pci.h>
+#include <linux/magic.h>
+#include <memory>
+#include <sys/stat.h>
+#include <sys/vfs.h>
+#include <unistd.h>
+
+double sc_time_stamp() { return 0; }
+
+namespace {
+constexpr int NS = 250;                                             // of a cycle
+constexpr int FILES = 100000;                                       // the first number of a file of the DMA: + 16 * slot + 1 if it comes from the card
+constexpr uint32_t EXCHANGE = V4_CL_EXCHANGE;
+enum { NONE, STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED };                // what can go wrong during a run
+
+struct Bench {
+    int lead, all, used, a, pace;                                   // lead: slots before the first one, without the exchange
+    bool cleared;                                                   // those slots: nothing loaded, or an AFI without the exchange
+    Rng rng;
+    Memory mem;
+    std::vector<std::unique_ptr<Vfnx_cl>> x;
+    std::vector<Vfnx_cl *> pointers;
+    std::string dir, lock, wrong;
+    int only = -1;                                                  // the FPGA whose clock runs, -1: all
+    uint64_t bus_from = 0, jump = 0;                                // before that cycle the outputs of a CL just reset are anything; ns skipped
+    uint16_t session = 0;
+    bool on[8] = {}, stopped[8] = {};
+    uint64_t held[8] = {};                                          // cycles in which the machine had a line for the exchange, which had no room
+    std::vector<uint32_t> lengths;
+    uint32_t n = 0;                                                 // the last N written in FPGA 0
+    uint64_t calls = 0, resets = 0, waited = 0;                     // waited: longest wait asked with the exchange off, ns
+    int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0;
+    uint64_t happened = 0, looked[8] = {};                          // cycle of the trouble; of the last look at the errors of the exchange
+    bool dead[8] = {}, refused = false;
+
+    Bench(int lead_, bool cleared_, int all_, int used_, int a_, uint64_t seed, const Timing &t, int pace_)
+        : lead(lead_), all(all_), used(used_), a(a_), pace(pace_), cleared(cleared_), rng(seed), mem((size_t)9 * XS_PAGE, 0x4000000000ull, rng) {
+        Verilated::randReset(2);
+        Verilated::randSeed((int)(seed % 0x7FFFFFFE) + 1);
+        mem.t = t;
+        for (auto &b : mem.m) b = (uint8_t)rng.g();
+        for (int f = 0; f < all; f++) {
+            x.emplace_back(new Vfnx_cl);
+            pointers.push_back(x[f].get());
+        }
+        char name[] = "/tmp/host-v4-cl-XXXXXX";
+        if (!mkdtemp(name)) { bad("mkdtemp"); return; }
+        dir = name;
+        lock = dir + "/lock";
+        load_afi();
+        finta_collega(all, pointers.data(), [](void *q, int f) { auto &b = *(Bench *)q; if (b.only >= 0) b.alone(f); else b.step(); }, this);
+        finta_opzioni(seed, 0);
+    }
+    ~Bench() {
+        for (auto &v : x) v->final();
+        if (!dir.empty() && system(("rm -rf " + dir).c_str())) perror("rm");
+    }
+    void bad(const std::string &s) { if (wrong.empty()) wrong = "cycle " + std::to_string(mem.cycle) + ": " + s; }
+
+    // ---- the machine room
+    std::string device(int slot) const { char s[40]; snprintf(s, sizeof s, "/0000:%02x:00.0", 0x34 + slot); return dir + s; }
+    // an AFI just loaded: the reset pin of the shell, memory and bus master off in the PCI configuration, whatever in the unused inputs
+    void load_afi() {
+        for (auto &v : x) {
+            v->rst_n = 0;
+            v->ocl_awvalid = v->ocl_wvalid = v->ocl_bready = v->ocl_arvalid = v->ocl_rready = 0;
+            v->pcis_awvalid = v->pcis_wvalid = v->pcis_bready = v->pcis_arvalid = v->pcis_rready = 0;
+        }
+        bus_from = mem.cycle + 6;
+        for (int i = 0; i < 6; i++) step();
+        for (auto &v : x) v->rst_n = 1;
+        for (int i = 0; i < 4; i++) step();
+        for (int s = 0; s < lead + all; s++) {
+            uint8_t c[64] = {0};
+            mkdir(device(s).c_str(), 0700);
+            FILE *o = fopen((device(s) + "/config").c_str(), "w");
+            if (!o || fwrite(c, 1, 64, o) != 64 || fclose(o)) bad("config");
+        }
+        for (int f = 0; f < 8; f++) on[f] = false, stopped[f] = true;
+    }
+    bool bus_master(int f) const {
+        uint8_t c[8] = {0};
+        FILE *i = fopen((device(lead + f) + "/config").c_str(), "r");
+        if (!i) return false;
+        bool good = fread(c, 1, 8, i) == 8 && (c[4] & 6) == 6;
+        fclose(i);
+        return good;
+    }
+
+    // ---- time
+    uint64_t now() const { return mem.cycle * NS + jump; }
+    void alone(int f) {                                             // one cycle of FPGA f, with the bus still: for the long loads
+        auto &v = *x[f];
+        v.clk = 0;
+        v.m_awready = v.m_wready = v.m_arready = v.m_bvalid = v.m_rvalid = 0;
+        v.eval();
+        v.clk = 1;
+        v.eval();
+    }
+    void step() {
+        mem.advance();
+        if (mem.on) for (int f = 0; f < used; f++) {                // the referee must know what the host has read
+            uint64_t v;
+            memcpy(&v, &mem.m[(size_t)f * XS_PAGE + fnxs_bell_offset(a) + 8 * (size_t)f], 8);
+            if (v >> 48 == session) mem.host_bell(f, v);
+        }
+        if (trouble == STUCK && !happened && --countdown <= 0) mem.aw_shut = mem.w_shut = true, happened = mem.cycle;
+        for (int f = 0; f < all; f++) {
+            auto &v = *x[f];
+            v.clk = 0;
+            mem.drive(f, &v);
+            v.eval();
+            if (mem.cycle > bus_from) {
+                mem.sample(f, &v);
+                if (v.fixed_bad) bad("a signal tied to 0 moves");
+                held[f] += v.held;
+            }
+            v.clk = 1;
+            v.eval();
+        }
+        if (!happened && ((trouble == WRITE_ERROR && mem.p[victim].spoil_w < 0) || (trouble == READ_ERROR && mem.p[victim].spoil_r < 0))) happened = mem.cycle;
+        if (mem.errors) bad("bus: " + mem.first_error);
+    }
+    void relax() {
+        for (uint64_t i = 1 + rng(pace); i; i--) step();
+        if (happened || --countdown > 0) return;
+        if (trouble == COMMAND && access(victim, V4_CL_DIRECT + 4 * V4_R_STATE) == V4_RUNNING) {                // a command to a machine that runs
+            pf_ocl_scrivi(V4_CL_DIRECT + 4 * V4_R_VCPL, 7);
+            if (access(victim, V4_CL_DIRECT + 4 * V4_R_ERRORS)) happened = mem.cycle;
+        } else if (trouble == CL_ERROR) half_a_word(victim), happened = mem.cycle;
+        else if (trouble == DEAD) dead[victim] = true, happened = mem.cycle;
+        else if (trouble == REFUSED) refused = true, happened = mem.cycle;
+    }
+
+    // ---- what the program does
+    uint32_t access(int f, uint32_t offset) {
+        uint32_t v = 0;
+        if (pf_scegli(f) || pf_ocl_leggi(offset, &v)) bad(std::string("OCL: ") + finta_errore());
+        return v;
+    }
+    void half_a_word(int f) {                                       // a lane of the PCIS written by half: bit 0 of the errors of the CL
+        uint32_t w = 5;
+        if (pf_scegli(f) || pf_bar4_scrivi(8, &w, 4)) bad(std::string("PCIS: ") + finta_errore());
+    }
+    int peek(int slot, uint32_t offset, uint32_t *v) {
+        const int f = slot - lead;
+        calls++;
+        *v = 0;
+        if (f < 0) return 0;                                        // an AFI without the exchange
+        if (!wrong.empty() || refused) return 1;
+        if (dead[f]) return *v = UINT32_MAX, 0;
+        *v = access(f, offset);
+        if (offset == EXCHANGE + 4 * FNXS_R_STATUS && (*v & ~(uint32_t)FNXS_IDLE) == FNXS_STOPPED) {
+            if (!mem.is_empty(f)) bad("FPGA " + std::to_string(f) + " says it has stopped with something outstanding");
+            stopped[f] = true;
+            if (std::count(on, on + all, true) == 0 && std::count(stopped, stopped + all, false) == 0) mem.on = false;
+        }
+        if (offset == EXCHANGE + 4 * FNXS_R_ERRORS) looked[f] = mem.cycle;
+        return !wrong.empty();
+    }
+    int poke(int slot, uint32_t offset, uint32_t v) {
+        const int f = slot - lead;
+        calls++;
+        if (f < 0) { bad("write in a slot without the exchange"); return 1; }
+        if (!wrong.empty() || refused) return 1;
+        if (dead[f]) return 0;
+        if (offset == EXCHANGE + 4 * FNXS_R_SESSION) session = (uint16_t)v;
+        if (offset == EXCHANGE + 4 * FNXS_R_COMMAND) {
+            if (v & 1) {
+                if (f >= used) bad("an FPGA that is not of this program is turned on");
+                if (!bus_master(f)) bad("bus master off");
+                if (std::count(on, on + all, true) == 0) {
+                    uint64_t phys[9];
+                    for (int i = 0; i < 9; i++) phys[i] = mem.base + (uint64_t)i * XS_PAGE;
+                    mem.layout(used, a, 0, phys);
+                    mem.on = true;
+                }
+                on[f] = true;
+                stopped[f] = false;
+            } else on[f] = false;
+        }
+        if (!f && offset == V4_CL_DIRECT + 4 * V4_R_N) n = v;
+        if (!f && offset == V4_CL_DIRECT + 4 * V4_R_START) lengths.push_back(n);
+        if (!f && offset == V4_CL_RESET && v) resets++;
+        if (pf_scegli(f) || pf_ocl_scrivi(offset, v)) bad(std::string("OCL: ") + finta_errore());
+        return !wrong.empty();
+    }
+    // the driver: now and then a signal interrupts it, or it moves less than it should
+    ssize_t dma(int file, void *data, size_t bytes, uint64_t address, bool from_card) {
+        const int f = (file - FILES) / 16 - lead;
+        calls++;
+        if (f < 0 || f >= all || (file - FILES) % 16 != from_card) { bad("DMA on file " + std::to_string(file)); return -1; }
+        if (bytes > V4_DMA_MOST) bad("a DMA of " + std::to_string(bytes) + " bytes");
+        if (address % 8 || address >> 21 != (address + bytes - 1) >> 21) bad("a DMA over two spaces");
+        if (!wrong.empty() || refused || dead[f]) return errno = EIO, -1;
+        if (rng.chance(1, 16)) return errno = EINTR, -1;
+        if (!from_card && half > 0) half--, half_a_word(f);
+        if (!from_card && drop > 0) return drop--, (ssize_t)bytes;    // it says that it has written, and nothing has arrived
+        if (bytes > 8 && rng.chance(1, 8)) bytes = 8 * (size_t)rng.between(1, bytes / 8);
+        only = rng.chance(1, 8) ? -1 : f;                           // most of the times the others stand still, to save time
+        if (pf_scegli(f) || pf_dma(from_card, data, bytes, address)) bad(std::string("DMA: ") + finta_errore());
+        only = -1;
+        return wrong.empty() ? (ssize_t)bytes : -1;
+    }
+};
+Bench *B;
+
+fpga_pci_resource_map sdk_device(int slot, int function) {
+    fpga_pci_resource_map d;
+    memset(&d, 0, sizeof d);
+    d.bus = (uint8_t)(0x34 + slot);
+    d.func = (uint8_t)function;
+    return d;
+}
+}  // namespace
+
+// ------------------------------------------------------------------ the AWS SDK (fpga_dma.h is not C++), and the system (bench_redirect.h)
+extern "C" {
+int fpga_mgmt_init(void) { return 0; }
+int fpga_mgmt_close(void) { return 0; }
+int fpga_pci_get_all_slot_specs(struct fpga_slot_spec *spec, int size) {
+    for (int s = 0; s < B->lead + B->all && s < size; s++) for (int f = 0; f < 2; f++) spec[s].map[f] = sdk_device(s, f);
+    return 0;
+}
+int fpga_mgmt_describe_local_image(int slot, struct fpga_mgmt_image_info *info, uint32_t) {
+    info->status = slot < B->lead && B->cleared ? FPGA_STATUS_CLEARED : FPGA_STATUS_LOADED;
+    info->spec.map[FPGA_APP_PF] = sdk_device(slot, 0);
+    return 0;
+}
+int fpga_pci_attach(int slot, int, int, uint32_t, pci_bar_handle_t *h) { *h = slot; return 0; }
+int fpga_pci_detach(pci_bar_handle_t) { return 0; }
+int fpga_pci_peek(pci_bar_handle_t h, uint64_t offset, uint32_t *v) { return B->peek(h, (uint32_t)offset, v); }
+int fpga_pci_poke(pci_bar_handle_t h, uint64_t offset, uint32_t v) { return B->poke(h, (uint32_t)offset, v); }
+int fpga_dma_open_queue(int, int slot, int, bool is_read) { return FILES + 16 * slot + is_read; }
+int fpga_dma_mem_map(int fd, size_t, uint64_t *va, uint64_t *pa) {
+    char link[64], path[600];
+    snprintf(link, sizeof link, "/proc/self/fd/%d", fd);
+    ssize_t n = readlink(link, path, sizeof path - 1);
+    if (n < 0) return 1;
+    path[n] = 0;
+    const char *name = strrchr(path, '/') + 1;                      // ring-host, ring-<slot>
+    const int i = !strcmp(name, "ring-host") ? 8 : atoi(name + 5) - B->lead;
+    if (i < 0 || (i >= B->used && i != 8)) return B->bad(std::string("a ring that nobody needs: ") + name), 1;
+    *va = (uint64_t)(uintptr_t)&B->mem.m[(size_t)i * XS_PAGE];
+    *pa = B->mem.base + (uint64_t)i * XS_PAGE;
+    memset((void *)(uintptr_t)*va, 0, 4);                           // like the real one
+    return 0;
+}
+int fpga_dma_mem_unmap(uint64_t *va, size_t) { *va = 0; return 0; }
+int bench_fstatfs(int, struct statfs *fs) { memset(fs, 0, sizeof *fs); fs->f_type = HUGETLBFS_MAGIC; fs->f_bsize = XS_PAGE; return 0; }
+int bench_clock_gettime(clockid_t, struct timespec *t) { uint64_t n = B->now(); t->tv_sec = (time_t)(n / 1000000000); t->tv_nsec = (long)(n % 1000000000); return 0; }
+int bench_clock_nanosleep(clockid_t, int, const struct timespec *t, struct timespec *) {
+    const uint64_t until = (uint64_t)t->tv_sec * 1000000000 + (uint64_t)t->tv_nsec, before = B->now();
+    if (std::count(B->dead, B->dead + 8, true)) { B->step(); if (B->now() < until) B->jump += until - B->now(); }     // a whole second for each: skipped
+    while (B->now() < until) B->step();
+    if (!B->mem.on) B->waited = std::max(B->waited, until - before);
+    return 0;
+}
+ssize_t bench_pread(int fd, void *data, size_t n, off_t address) { return B->dma(fd, data, n, (uint64_t)address, true); }
+ssize_t bench_pwrite(int fd, const void *data, size_t n, off_t address) { return B->dma(fd, (void *)data, n, (uint64_t)address, false); }
+int bench_close(int fd) { return fd >= FILES ? 0 : close(fd); }
+void bench_pause(void) { B->relax(); }
+
+// ------------------------------------------------------------------ for the tests
+void *bench_new(int lead, int cleared, int all, int used, int a, uint64_t seed, const double *t, int pace) {
+    Timing q;
+    q.lr0 = (uint32_t)t[0]; q.lr1 = (uint32_t)t[1]; q.v1 = (uint32_t)t[2]; q.in_order = t[3] != 0; q.pieces = t[4] != 0; q.ready = (uint32_t)t[5]; q.measured = t[6] != 0;
+    if (q.measured) { q.rate_r = 0.79; q.rate_w = 0.894; q.lw0 = q.lw1 = 52; }
+    return B = new Bench(lead, cleared != 0, all, used, a, seed, q, pace);
+}
+void bench_free(Bench *b) { delete b; if (b == B) B = nullptr; }
+const char *bench_wrong(Bench *b) { return b->wrong.c_str(); }
+void bench_config(Bench *b, struct xs_config *c) {
+    *c = xs_config{};
+    c->fpgas = b->used;
+    c->machine_fpgas = b->lead + b->all;
+    c->a = b->a;
+    c->ring_dir = c->pci_dir = b->dir.c_str();
+    c->lock_path = b->lock.c_str();
+}
+void bench_pace(Bench *b, int pace) { b->pace = pace; }
+void bench_pass(Bench *b, int cycles) { for (int i = 0; i < cycles; i++) b->step(); }
+void bench_load_afi(Bench *b) { b->load_afi(); }
+// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: longest wait with the exchange off, ns
+uint64_t bench_count(Bench *b, int i) { return i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : b->waited; }
+long bench_lengths(Bench *b, uint32_t *out, long most) {
+    long n = 0;
+    for (uint32_t v : b->lengths) if (n < most) out[n++] = v;
+    b->lengths.clear();
+    return n;
+}
+void bench_trouble(Bench *b, int kind, int countdown, int victim) {
+    b->trouble = kind; b->countdown = countdown; b->victim = victim; b->happened = 0;
+    b->mem.aw_shut = b->mem.w_shut = b->refused = false;
+    std::fill(b->dead, b->dead + 8, false);
+    for (auto &p : b->mem.p) p.spoil_w = p.spoil_r = -1;
+    if (kind == WRITE_ERROR) b->mem.p[victim].spoil_w = countdown;
+    if (kind == READ_ERROR) b->mem.p[victim].spoil_r = countdown;
+}
+// did it happen? 2: yes, but so late that the program may not have seen it
+int bench_happened(Bench *b) {
+    if (!b->happened) return 0;
+    if (b->trouble == STUCK) return b->mem.cycle > b->happened + 60000 ? 1 : 2;
+    if (b->trouble == WRITE_ERROR || b->trouble == READ_ERROR) return b->looked[b->victim] > b->happened + 2000 ? 1 : 2;
+    return 1;
+}
+void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next blocks sent with the DMA are lost
+void bench_half(Bench *b, int writes) { b->half = writes; }         // before each of the next blocks: an error of the CL
+uint32_t bench_register(Bench *b, int f, uint32_t offset) { return b->access(f, offset); }
+void bench_poke(Bench *b, int f, uint32_t offset, uint32_t v) { if (pf_scegli(f) || pf_ocl_scrivi(offset, v)) b->bad("OCL"); }
+// The host does nothing until every FPGA has a message for it and no room (register 23 of the exchange grows) and its machine has waited for
+// 200 cycles. 0 if it happens within `limit` cycles
+int bench_fill(Bench *b, int64_t limit) {
+    const uint64_t end = b->mem.cycle + (uint64_t)limit;
+    std::fill(b->held, b->held + 8, 0);
+    for (int f = 0; f < b->used;) {
+        uint32_t c = b->access(f, EXCHANGE + 4 * 23);
+        for (int i = 0; i < 200; i++) b->step();
+        if (b->access(f, EXCHANGE + 4 * 23) >= c + 200 && b->held[f] >= 200) f++;
+        else if (b->mem.cycle > end || !b->wrong.empty()) return 1;
+    }
+    return 0;
+}
+// the program dies: the kernel closes its files, nobody turns off anything
+void bench_die(Bench *, fnx_cl *cl) {
+    auto *m = (xs_machine *)(void *)cl;                             // the first member
+    close(m->lock_fd);
+    for (int fd : m->ring_fd) if (fd >= 0) close(fd);
+    memset(m, 0xA5, sizeof *m);
+    free(cl);
+}
+}
