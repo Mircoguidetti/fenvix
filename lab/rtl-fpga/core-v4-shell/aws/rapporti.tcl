@@ -1,6 +1,9 @@
 # Sintesi di prova del core v4: risorse e tempi pezzo per pezzo (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §4).
-# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali>
+# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali> <MHz dei core>
 # La parte che apre i DCP e quella delle risorse sono le stesse di fase3/aws/rapporti.tcl. In più, sull'ultimo DCP che si apre:
+# - ci sono due clock: quello dei core, alla frequenza chiesta a lancia.sh, e quello di AWS, a 250 MHz. I pezzi e le classi valgono per il primo; del
+#   secondo (lo scambio fra le FPGA, il lato AWS del passaggio, la shell) si tiene solo il peggiore. I percorsi da un clock all'altro non entrano nei
+#   conti: hanno un limite loro, e check_crossings.tcl guarda che ci sia e che sia rispettato;
 # - ogni registro e memoria della CL va in un pezzo (dal nome); ogni percorso in una classe: host, memoria, solo_v4, oggi, scambio;
 # - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio, oggi e memoria, se poi il tempo finisse;
 # - poi, per ogni pezzo di arrivo, il percorso peggiore di ogni classe; le due strade si controllano a vicenda;
@@ -10,6 +13,8 @@
 # - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
+set CHIESTI [lindex $argv 8]
+source [file join [file dirname [info script]] check_crossings.tcl]
 file mkdir $out
 puts "FNX|rapporti|[version -short]"
 # riga per riga: se il tempo massimo ferma Vivado, quello che è già scritto resta
@@ -96,6 +101,7 @@ proc pezzo {nome} {
   }
   if {[regexp {^(?:.*/)?u_fnx/} $nome]} { return ponte }
   if {[regexp {^(?:.*/)?u_exchange/} $nome]} { return exchange }
+  if {[regexp {^(?:.*/)?CL/(?:u_crossing|u_clock)/} $nome]} { return passaggio }
   if {[regexp {^(?:.*/)?CL/(.*)$} $nome -> n] && ![string match SH_DDR/* $n]} {
     if {[regexp "^(?:[reg {rst_n_q|rst_n_qq}])$" $n]} { return ponte }
     return altro
@@ -104,7 +110,7 @@ proc pezzo {nome} {
 }
 # le classi (piano §4). `memoria`: parte o arriva in una delle due memorie grandi di un core, che sono nelle URAM: un numero a parte, fuori dalla
 # regola. `oggi`: parte e arriva in pezzi che ci sono uguali nel core di oggi; `scambio`: gli altri che avrebbe anche la strada B, cioè raccolta,
-# consegna e scambio fra le FPGA. Questi due insieme sono i "comuni".
+# consegna e il lato dei core del passaggio. Questi due insieme sono i "comuni". Lo scambio fra le FPGA va al clock di AWS e non è in nessuna classe.
 set DA_MEM {memoria programma}
 set DA_V4 {passo cassetta coda altro}
 set A_V4 {stato passo emissione cassetta coda altro}   ;# emissione anche dallo stato: nella v4 il credito della fila guarda se comincia il periodo
@@ -133,25 +139,48 @@ proc errore {dove e} { incr ::sbagli; puts "FNX|rapporti_errore|$dove|[string ra
 
 proc tieni {tab cl sl req} { upvar #0 $tab T; if {![info exists T($cl)] || $sl < [lindex $T($cl) 0]} { set T($cl) [list $sl $req] } }
 
-# prima strada: i 20.000 arrivi peggiori, ognuno con il suo percorso peggiore, in classe uno per uno
+# prima strada: i 20.000 arrivi peggiori dei core, ognuno con il suo percorso peggiore, in classe uno per uno
 proc generale {clk} {
   global PEGGIO GENERALE
-  foreach p [get_timing_paths -max_paths 20000 -nworst 1 -setup -to $clk] {
+  foreach p [get_timing_paths -max_paths 20000 -nworst 1 -setup -from $clk -to $clk] {
     set sl [get_property SLACK $p]
     if {$sl eq ""} continue
     set da [get_property STARTPOINT_PIN $p]; set a [get_property ENDPOINT_PIN $p]; set req [get_property REQUIREMENT $p]
-    set pd [pezzo $da]; set pa [pezzo $a]; set c [classe $pd $pa]; set vero $c
-    if {$pd eq "shell" || $pa eq "shell"} { set c shell }              ;# sta nella classe host, ma si conta a parte: la seconda strada non la cerca
+    set c [classe [pezzo $da] [pezzo $a]]
     incr n($c)
     if {![info exists GENERALE($c)] || $sl < [lindex $GENERALE($c) 0]} { set q($c) "[corto $da] -> [corto $a]" }
-    tieni GENERALE $c $sl $req; tieni PEGGIO $vero $sl $req
+    tieni GENERALE $c $sl $req; tieni PEGGIO $c $sl $req
   }
-  foreach c {solo_v4 oggi scambio memoria host shell} {
+  foreach c {solo_v4 oggi scambio memoria host} {
     if {![info exists n($c)]} { puts "FNX|generale|$c|nessuno fra gli arrivi peggiori"; continue }
     lassign $GENERALE($c) sl req
     puts "FNX|generale|$c|$n($c) arrivi|slack_ns=$sl|mhz=[mhz $req $sl]"
     puts "FNX|generale_da_a|$c|$q($c)"
   }
+}
+
+# il clock di AWS: deve tenere 250 MHz, e basta sapere il percorso peggiore
+proc lato_aws {clk} {
+  set p [get_timing_paths -max_paths 1 -nworst 1 -setup -from $clk -to $clk]
+  if {![llength $p]} { error "nessun percorso" }
+  set p [lindex $p 0]
+  riga_percorso aws $p
+  tieni PEGGIO aws [get_property SLACK $p] [get_property REQUIREMENT $p]
+}
+
+# il passaggio fra i due clock: i limiti ci sono tutti, e il clock dei core è quello chiesto? Se no è un errore, perché gli altri numeri non dicono
+# niente. Se i limiti ci sono e non sono rispettati i numeri valgono, ma il circuito così non si può usare
+proc passaggio {} {
+  global CHIESTI circuito PASSAGGIO
+  set PASSAGGIO ?
+  set male [fnxk_check $CHIESTI]
+  foreach x [lrange $male 0 7] { puts "FNX|passaggio|sbagliato|[string range $x 0 230]" }
+  if {[llength $male]} { error "il passaggio fra i due clock non ha i limiti giusti: [llength $male] cose" }
+  puts "FNX|passaggio|i limiti ci sono tutti, i core vanno a $CHIESTI MHz"
+  if {![string match post_route* $circuito]} { return }
+  set tardi [fnxk_late]
+  foreach x [lrange $tardi 0 7] { puts "FNX|passaggio|in ritardo|[string range $x 0 230]" }
+  set PASSAGGIO [expr {[llength $tardi] ? "lento" : "ok"}]
 }
 
 # seconda strada: il peggiore da un gruppo di celle a un altro. Senza -quiet: con quello un errore di Vivado sembrerebbe "nessuno"
@@ -176,13 +205,14 @@ proc per_pezzi {} {
   foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ SRL* || REF_NAME =~ URAM*}] {
     set n [get_property NAME $c]
     set p [pezzo $n]
-    if {$p eq "shell"} { continue }                                        ;# la guarda l'altra strada
+    if {$p in {shell exchange}} { continue }                               ;# vanno al clock di AWS
+    if {![regexp {(?:^|/)u_fnx/} $n] && [get_clocks -quiet -of_objects $c] ne "clk_core"} { continue }   ;# il passaggio ha un lato per clock
     lappend CELLE($p) $c
     if {$p eq "altro" && [llength $CELLE(altro)] <= 5} { puts "FNX|non_riconosciuto|[corto $n]" }
   }
   set r {}; foreach p [lsort [array names CELLE]] { lappend r "$p=[llength $CELLE($p)]" }
   puts "FNX|pezzi|[join $r { }]"
-  set miei {stato passo emissione banco alu stadi rete errori cassetta coda raccolta consegna exchange porta altro}      ;# senza le memorie
+  set miei {stato passo emissione banco alu stadi rete errori cassetta coda raccolta consegna passaggio porta altro}      ;# senza le memorie
   set v4 [unisci {*}$DA_V4]
   set non_v4 {}; set resto {}; set err_oggi {}
   foreach p $miei {
@@ -295,23 +325,32 @@ proc instradamento {nome} {
 }
 
 proc regola {nome} {
-  global PEGGIO sbagli circuito
+  global PEGGIO sbagli circuito CHIESTI PASSAGGIO
+  # ogni numero dei core si conta al più la frequenza chiesta: quando un percorso la tiene, Vivado smette di migliorarlo
   foreach c {solo_v4 oggi scambio} {
     if {![info exists PEGGIO($c)]} { puts "FNX|regola|$nome|manca la classe $c: il conto non si può fare|errori=$sbagli|$circuito"; return }
     set m [mhz [lindex $PEGGIO($c) 1] [lindex $PEGGIO($c) 0]]
     if {$m eq "?"} { puts "FNX|regola|$nome|clock di $c non letto|errori=$sbagli|$circuito"; return }
-    set v($c) [expr {min(250.0, $m)}]
+    set v($c) [expr {min($CHIESTI, $m)}]
   }
   set comune [expr {min($v(oggi), $v(scambio))}]
   # la porta dell'host non entra nei conti (è uguale in tutte le strade), ma la v4 costruita va al più così: regola.py lo dice
   set host ?
   if {[info exists PEGGIO(host)]} { set host [mhz [lindex $PEGGIO(host) 1] [lindex $PEGGIO(host) 0]] }
-  if {$host ne "?"} { set host [format %.1f [expr {min(250.0, $host)}]] }
+  if {$host ne "?"} { set host [format %.1f [expr {min($CHIESTI, $host)}]] }
   # le memorie nelle URAM: fuori dalla regola, perché la B non le ha uguali, ma un clock che le tiene ferme vale per tutto il circuito
   set mem ?
   if {[info exists PEGGIO(memoria)]} { set mem [mhz [lindex $PEGGIO(memoria) 1] [lindex $PEGGIO(memoria) 0]] }
-  if {$mem ne "?"} { set mem [format %.1f [expr {min(250.0, $mem)}]] }
-  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|memoria=%s|host=%s|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) $mem $host \
+  if {$mem ne "?"} { set mem [format %.1f [expr {min($CHIESTI, $mem)}]] }
+  # il lato di AWS deve tenere 250: non entra nei conti, ma se non li tiene il circuito non si può usare
+  set aws ?
+  # il percorso peggiore può essere della shell, con un limite di mezzo periodo o di due: conta quanto manca, in proporzione al suo limite.
+  # Se manca anche solo un millesimo di ns non sono 250
+  if {[info exists PEGGIO(aws)] && [string is double -strict [lindex $PEGGIO(aws) 0]]} {
+    lassign $PEGGIO(aws) sl req
+    if {$sl >= 0} { set aws 250.0 } elseif {[string is double -strict $req] && $req > 0} { set aws [format %.1f [expr {min(249.9, 250.0 * $req / ($req - $sl))}]] }
+  }
+  puts [format "FNX|regola|%s|clock=%.1f|S=%.1f|oggi=%.1f|scambio=%.1f|memoria=%s|host=%s|aws=%s|passaggio=%s|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $CHIESTI $v(solo_v4) $v(oggi) $v(scambio) $mem $host $aws $PASSAGGIO \
     [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli $circuito]
 }
 
@@ -331,18 +370,16 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
       if {[llength $p]} { puts "FNX|tempi_tutto|$tipo|gruppo=[get_property GROUP $p]|slack_ns=[get_property SLACK $p]" }
     }
   } e]} { avviso tempi_tutto $e }
-  set c {}
-  if {[catch {
-    set c [get_clocks -quiet clk_main_a0]
-    if {![llength $c]} { incr sbagli; puts "FNX|percorso|clk_main_a0|clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" } else {
-      set pm [get_timing_paths -max_paths 1 -nworst 1 -setup -to $c]
-      if {[llength $pm]} { riga_percorso clk_main_a0 $pm }
-    }
-  } e]} { errore clk_main_a0 $e }
-  if {[llength $c]} {
-    if {[catch {generale $c} e]} { errore generale $e }
-    if {[catch {regola {dai 20.000 arrivi peggiori}} e]} { errore regola $e }
+  set PASSAGGIO ?
+  if {[catch passaggio e]} { errore passaggio $e }
+  foreach {clk cosa} {clk_main_a0 lato_aws clk_core generale} {
+    if {[catch {
+      set c [get_clocks -quiet $clk]
+      if {![llength $c]} { error "clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" }
+      $cosa $c
+    } e]} { errore $clk $e }
   }
+  if {[catch {regola {dai 20.000 arrivi peggiori}} e]} { errore regola $e }
   if {[catch per_pezzi e]} { errore per_pezzi $e }
   if {[catch memorie e]} { errore memorie $e }
   if {[catch taglia e]} { errore taglia $e }

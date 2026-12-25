@@ -1,0 +1,1 @@
+module s3(input clk, input [7:0] r, input [1:0] s, input en, output [3:0] g); reg [7:0] q=0; always @(posedge clk) q<=q+r; assign g = r[0]?4'b0001:r[1]?4'b0010:r[2]?4'b0100:r[3]?4'b1000:4'b0; endmodule

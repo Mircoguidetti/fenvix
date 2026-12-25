@@ -1,0 +1,1 @@
+module s1(input clk, input [7:0] r, input [1:0] s, input en, output reg [2:0] y, output reg v, output [7:0] o); reg [7:0] q=0; always @(posedge clk) q<=q+r; assign o=q; always @* begin v=1; casez(r) 8'b???????1:y=0; 8'b??????10:y=1; 8'b?????100:y=2; 8'b????1000:y=3; default: begin y=7; v=0; end endcase end endmodule

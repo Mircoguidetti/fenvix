@@ -1,0 +1,78 @@
+# bench.sh from the first stage to the last on the 3x3 chip, 25/12/2026, 2 threads, on a computer with 4 CPUs busy with other tests: every result is
+# right (cycle and fingerprints). The SPEEDS AND THE RATIOS MEAN NOTHING.
+FNX|machine|Intel(R) Xeon(R) Processor @ 2.10GHz|4 cpu|4 cores|260 MiB (1 instance)|15 GB|1 numa
+FNX|tools|Verilator 5.054 2026-11-01 rev v5.054|g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0|Ubuntu clang version 18.1.3 (1ubuntu1)|6.18.44-fc-v5705
+FNX|prepared|3x3|448 files|sources and program as expected
+FNX|verilated|guide-2|31s|allocated 617.133 MB
+FNX|compiled|guide-2|37s
+FNX|RUN|scan|guide|2|pinned|17.9018|21.7552|ok|first=18.1943 min=17.6229 max=18.1943
+FNX|RUN|scan|guide|2|auto|20.6415|18.8676|ok|first=20.9117 min=20.0738 max=21.6936
+FNX|RUN|select|guide|2|auto|24.2524|16.0585|ok|first=21.5475 min=21.5475 max=27.3447
+FNX|RUN|select|guide|2|auto|23.2558|16.7467|ok|first=24.3622 min=20.5772 max=25.4975
+FNX|RUN|select|guide|2|auto|20.7899|18.7330|ok|first=22.7894 min=19.7170 max=22.7894
+FNX|RUN|select|guide|2|pinned|21.4063|18.1935|ok|first=21.5334 min=18.8699 max=24.3847
+FNX|RUN|select|guide|2|pinned|23.4383|16.6163|ok|first=24.0629 min=21.5580 max=26.9090
+FNX|RUN|select|guide|2|pinned|24.6001|15.8316|ok|first=27.8067 min=22.1308 max=28.2981
+FNX|chosen|threads and placement|guide 2 pinned 23.4383
+FNX|verilated|paper-2|29s|allocated 616.879 MB
+FNX|verilated|profgen-2|27s|allocated 617.570 MB
+FNX|compiled|paper-2|90s
+FNX|RUN|options|paper|2|pinned|17.4735|22.2884|ok|first=18.6061 min=16.4835 max=18.6061
+FNX|RUN|options|paper|2|pinned|15.6472|24.8899|ok|first=16.4858 min=16.1350 max=17.0979
+FNX|RUN|options|paper|2|pinned|14.0623|27.6951|ok|first=11.0091 min=11.0091 max=16.9704
+FNX|compiled|guide-gcc-2|133s
+FNX|RUN|options|guide-gcc|2|pinned|19.9354|19.5359|ok|first=17.1768 min=17.1768 max=25.2842
+FNX|RUN|options|guide-gcc|2|pinned|14.4679|26.9188|ok|first=16.6666 min=11.8884 max=19.9516
+FNX|RUN|options|guide-gcc|2|pinned|19.4509|20.0226|ok|first=21.7649 min=16.7063 max=23.0758
+FNX|compiled|profgen-2|33s
+FNX|trial|profgen-2|19.1719s
+FNX|verilated|thread-pgo-2|34s|allocated 617.109 MB
+FNX|compiled|thread-pgo-2|35s
+FNX|RUN|options|thread-pgo|2|pinned|21.7473|17.9083|ok|first=22.6224 min=20.6550 max=22.6224
+FNX|RUN|options|thread-pgo|2|pinned|22.1263|17.6016|ok|first=22.9408 min=21.2840 max=22.9408
+FNX|RUN|options|thread-pgo|2|pinned|22.4072|17.3809|ok|first=22.8380 min=20.6801 max=25.2005
+FNX|compiled|ccgen-2|49s
+FNX|trial|ccgen-2|19.7367s
+FNX|full-pgo starts from guide
+FNX|compiled|full-pgo-2|47s
+FNX|RUN|options|full-pgo|2|pinned|23.5345|16.5483|ok|first=24.0671 min=22.7861 max=24.1025
+FNX|RUN|options|full-pgo|2|pinned|25.3671|15.3529|ok|first=27.3348 min=24.4652 max=27.3348
+FNX|RUN|options|full-pgo|2|pinned|24.7883|15.7114|ok|first=26.1810 min=21.8782 max=27.7687
+FNX|RUN|control|guide|2|pinned|16.4169|23.7229|ok|first=25.1034 min=11.8175 max=25.1034
+FNX|RUN|final|full-pgo|2|pinned|15.4547|25.2000|ok|first=13.0209 min=10.7644 max=24.8342
+FNX|RUN|final|full-pgo|2|pinned|17.2999|22.5121|ok|first=15.5138 min=14.5698 max=21.1805
+FNX|RUN|final|full-pgo|2|pinned|22.0690|17.6473|ok|first=17.7916 min=17.7916 max=26.3948
+FNX|RUN|final|full-pgo|2|pinned|19.9339|19.5374|ok|first=22.5535 min=17.0989 max=25.7718
+FNX|RUN|final|full-pgo|2|pinned|17.9699|21.6728|ok|first=15.6531 min=14.8758 max=19.8811
+FNX|NUMBER|17.9699 kHz|full-pgo|2|pinned|median of 5 new runs|min 15.4547|max 22.0690
+FNX|REFERENCE|24.7883 kHz|the highest of the medians of this run and 9.27|5.5x = 136.34 kHz
+FNX|NO_PROFILES|guide 2 pinned 23.4383
+FNX|PAPER|paper 2 pinned 15.6472
+FNX|UNSTEADY|the number may be too low|guide-2-pinned 16.4169-24.6001, guide-2-auto 20.6415-24.2524, paper-2-pinned 14.0623-17.4735, guide-gcc-2-pinned 14.4679-19.9354, full-pgo-2-pinned 15.4547-25.3671
+FNX|MISSING|nothing
+FNX|ALLCORES|PAIR|1|full-pgo|2|pinned|A|25.7129|15.1464|ok|first=23.6895 min=21.1843 max=32.2077
+FNX|ALLCORES|PAIR|1|full-pgo|2|pinned|B|22.9227|10.0919|ok|first=21.9836 min=21.1705 max=24.3712
+FNX|ALLCORES|PAIR|2|full-pgo|2|pinned|B|23.8787|9.6879|ok|first=27.1801 min=21.5890 max=27.2293
+FNX|ALLCORES|PAIR|2|full-pgo|2|pinned|A|25.9549|15.0051|ok|first=22.4225 min=22.4225 max=30.8745
+FNX|ALLCORES|PAIR|3|full-pgo|2|pinned|A|24.4291|15.9424|ok|first=22.9612 min=19.2435 max=33.0259
+FNX|ALLCORES|PAIR|3|full-pgo|2|pinned|B|27.8356|8.3108|ok|first=29.8490 min=23.2685 max=29.8490
+FNX|ALLCORES|PAIR|4|full-pgo|2|pinned|B|29.5552|7.8272|ok|first=30.9765 min=28.9509 max=30.9765
+FNX|ALLCORES|PAIR|4|full-pgo|2|pinned|A|29.5777|13.1672|ok|first=27.8583 min=27.8583 max=32.6331
+FNX|ALLCORES|PAIR|5|full-pgo|2|pinned|A|28.2527|13.7848|ok|first=28.4952 min=24.1310 max=32.3217
+FNX|ALLCORES|PAIR|5|full-pgo|2|pinned|B|26.0234|8.8895|ok|first=29.4788 min=23.6169 max=29.4788
+FNX|ALLCORES|PAIR|1|guide|2|pinned|A|23.7379|16.4066|ok|first=20.3986 min=20.3986 max=26.4850
+FNX|ALLCORES|PAIR|1|guide|2|pinned|B|22.7899|10.1508|ok|first=22.2294 min=21.3386 max=23.2950
+FNX|ALLCORES|PAIR|2|guide|2|pinned|B|24.2615|9.5351|ok|first=26.6154 min=23.4047 max=26.6154
+FNX|ALLCORES|PAIR|2|guide|2|pinned|A|27.4354|14.1954|ok|first=27.3937 min=24.7929 max=29.3969
+FNX|ALLCORES|PAIR|3|guide|2|pinned|A|23.9233|16.2794|ok|first=22.3899 min=21.2589 max=28.0161
+FNX|ALLCORES|PAIR|3|guide|2|pinned|B|24.7304|9.3543|ok|first=27.3095 min=23.3021 max=27.3095
+FNX|ALLCORES|PAIR|4|guide|2|pinned|B|22.2388|10.4023|ok|first=17.2484 min=17.2484 max=27.5608
+FNX|ALLCORES|PAIR|4|guide|2|pinned|A|23.6703|16.4534|ok|first=28.6825 min=20.9538 max=28.6825
+FNX|ALLCORES|PAIR|5|guide|2|pinned|A|22.1948|17.5472|ok|first=22.7873 min=20.7213 max=23.7079
+FNX|ALLCORES|PAIR|5|guide|2|pinned|B|21.1088|10.9592|ok|first=21.0622 min=20.2071 max=22.3155
+FNX|ALLCORES|SPEED|full-pgo-2-pinned|one core works 25.9549 kHz|all cores work 26.0234 kHz
+FNX|ALLCORES|RATIO|full-pgo-2-pinned|0.891 0.920 1.139 0.999 0.921|median -7.9%|NOT DECIDED: the runs are too far apart
+FNX|ALLCORES|SPEED|guide-2-pinned|one core works 23.7379 kHz|all cores work 22.7899 kHz
+FNX|ALLCORES|RATIO|guide-2-pinned|0.960 0.884 1.034 0.940 0.951|median -4.9%|NOT DECIDED: the runs are too far apart
+FNX|ALLCORES|REFERENCE|26.0234 kHz|the highest of the reference above and of the medians of both programs here|5.5x = 143.13 kHz
+FNX|ALLCORES|MISSING|nothing
