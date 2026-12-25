@@ -94,7 +94,7 @@ barrier_good() { # barrier_good <file>: both barriers, among 8 threads, all the 
 }
 barrier() {
   local i stop=$(($(date +%s) + BARRIER_MIN * MIN_S)) left rc
-  gcc -O2 -pthread -o "$D/barriera" "$LAB/fase3a/banco/barriera.c" > "$D/barriera.log" 2>&1 || { say "ERRORE|barriera non compilata: $(grep -m1 error "$D/barriera.log" | cut -c1-150)"; return; }
+  limit "$GCC_MIN" gcc -O2 -pthread -o "$D/barriera" "$LAB/fase3a/banco/barriera.c" > "$D/barriera.log" 2>&1 || { say "ERRORE|barriera non compilata: $(grep -m1 error "$D/barriera.log" | cut -c1-150)"; return; }
   for i in 1 2 3; do
     left=$((stop - $(date +%s))); [ $left -gt 0 ] || { say "ERRORE|barriera $i: tempo finito"; return; }
     timeout -k 5 $left stdbuf -oL "$D/barriera" $BARRIER_ARGS > "$D/barriera-$i.txt" 2>&1; rc=$?      # line by line: a run cut short keeps the first number
@@ -123,9 +123,9 @@ pages() {                                                                     # 
 link_host() {                                                                 # the host files of the 20-hour run, against the real library of AWS
   local s=$A/sdk/userspace f o=(); mkdir -p "$D/link"; echo 'int main(void) { return 0; }' > "$D/link/main.c"
   for f in exchange-shell/host/exchange_platform f2-exchange-prep/host/mixed_platform f2-exchange-prep/host/peers f2-exchange-prep/host/replay; do
-    gcc -std=c11 -O2 -msse4.2 -Wall -Wextra -I"$s/include" -c "$LAB/$f.c" -o "$D/link/${f##*/}.o" || return 1; o+=("$D/link/${f##*/}.o")
+    limit 1 gcc -std=c11 -O2 -msse4.2 -Wall -Wextra -I"$s/include" -c "$LAB/$f.c" -o "$D/link/${f##*/}.o" || return 1; o+=("$D/link/${f##*/}.o")
   done
-  gcc "$D/link/main.c" "${o[@]}" -L"$s/lib" -lfpga_mgmt -lrt -lpthread -o "$D/link/host"
+  limit 1 gcc "$D/link/main.c" "${o[@]}" -L"$s/lib" -lfpga_mgmt -lrt -lpthread -o "$D/link/host"
 }
 fakes() {
   local a b; limit "$FAKES_MIN" bash "$LAB/f2-exchange-prep/tests/huge_pages.sh" "$A" --build-only > "$D/fakes.log" 2>&1; a=$?
@@ -137,7 +137,7 @@ fakes() {
 
 # ------------------------------------------------------------------ the run
 say "START|$(date -u +%FT%TZ)|$(curl -sf -m 2 http://169.254.169.254/latest/meta-data/instance-type 2>/dev/null || echo '?')|commit=${FNX_SHA:0:12}"
-HOLD_MIN=60                                                                   # until limits.sh is here
+HOLD_MIN=90                                                                   # until limits.sh is here
 IFS=';' read -ra PRINTS <<<"${FNX_PRINTS:-}"; N=0; STOP=$(($(date +%s) + 300))
 for c in "${PRINTS[@]}"; do
   read -r h f <<<"$c"; [ -n "${f:-}" ] || continue

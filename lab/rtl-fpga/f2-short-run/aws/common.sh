@@ -8,7 +8,7 @@ RAW=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
 
 only_one() {                                                                  # only_one <command>: closing a page does not always stop what runs in it, and two copies would spoil the trial
   exec 9> "$HOME/.fnx-short-$1.lock"
-  ! command -v flock > /dev/null || flock -n 9 || { echo "ERRORE: $1 sta già girando in un'altra pagina di CloudShell. Aspetta che finisca (al più 40 minuti), poi rilancia."; exit 1; }
+  python3 -c 'import fcntl; fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)' 2>/dev/null || { echo "ERRORE: $1 sta già girando in un'altra pagina di CloudShell. Aspetta che finisca (al più 45 minuti), poi rilancia."; exit 1; }
 }
 die() { echo "ERRORE: $*" >&2; exit 1; }
 again() { echo "export FNX_SHA=$FNX_SHA${2:+ $2}; curl -fsSL $RAW/lab/rtl-fpga/f2-short-run/aws/$1 | bash"; }     # the line to paste

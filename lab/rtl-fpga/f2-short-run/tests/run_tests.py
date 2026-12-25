@@ -318,8 +318,9 @@ def test_machine_changed_file():
     assert f'ERRORE|file {f} mancante o diverso dal commit' in text and '|file|rows=' in text and 'immagine|' not in text, text
     text = w.machine(FAKE_CHANGED=P + '/aws/on_machine.sh')
     assert 'on_machine.sh mancante o diverso' in text, text
-    w.wait(10)
+    w.wait(40)                                                                # launch.sh said within 60 minutes
     w.run('collect.sh', True, ['mancante o diverso', '1 errori'])
+    verdict(w, 'RIUSCITA')
     w.nothing_left()
     w.end()
 
@@ -716,7 +717,7 @@ def test_static():
     assert not d, f'the measuring program is not that of December 21: {d}'
     t = {k: int(v) for k, v in re.findall(r'^([A-Z_]+)=(\d+)$', open(KIT + '/aws/limits.sh').read(), re.M)}
     load, m = t['IMAGE_MIN'], t['MEASURE_MIN']
-    worst = 5 + t['FETCH_MIN'] + t['GIT_MIN'] + t['SDK_MIN'] + t['GCC_MIN'] + 2 * (load + m) + m + load + t['XDMA_MIN'] + m + load + m + t['BARRIER_MIN'] + 2 * t['AWSCLI_MIN'] + t['PAGES_MIN'] + t['FAKES_MIN']
+    worst = 5 + t['FETCH_MIN'] + t['GIT_MIN'] + t['SDK_MIN'] + t['GCC_MIN'] + 2 * (load + m) + m + load + t['XDMA_MIN'] + m + load + m + t['BARRIER_MIN'] + 2 * t['AWSCLI_MIN'] + t['PAGES_MIN'] + t['FAKES_MIN'] + t['GCC_MIN'] + 5
     assert worst < t['CAP_MIN'], f'{worst} min of steps, cap {t["CAP_MIN"]}'
     assert t['ALARM_READY_MIN'] + t['JUDGE_MIN'] < t['TEST_NEEDS_MIN'] < t['HOLD_MIN'] < t['CAP_MIN']
     a = subprocess.run([sys.executable, KIT + '/aws/cost.py'], capture_output=True, text=True).stdout

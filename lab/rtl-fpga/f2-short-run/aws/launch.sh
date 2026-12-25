@@ -28,8 +28,8 @@ timeout -k 5 300 curl -fsSL --retry 5 -m 60 $RAW/$P/on_machine.sh -o on_machine.
 [ "\$(sha256sum on_machine.sh 2>/dev/null | cut -c1-64)" = $h ] && exec bash on_machine.sh
 echo "FNX|START|\$(date -u +%FT%TZ)|user-data" >> \$CON
 echo "FNX|ERRORE|on_machine.sh mancante o diverso dal commit" >> \$CON
-echo "FNX|END|0min|file|rows=3|errors=1|off=\$((\$(date +%s) + 3600))" >> \$CON
-shutdown -h +60
+echo "FNX|END|0min|file|rows=3|errors=1|off=\$((\$(date +%s) + $((HOLD_MIN * 60))))" >> \$CON
+shutdown -h +$HOLD_MIN
 END
   [ "$(wc -c < "$T/user-data.sh")" -lt 16000 ] || die "user-data oltre 16 KB: troppi file in files.txt"
 }
