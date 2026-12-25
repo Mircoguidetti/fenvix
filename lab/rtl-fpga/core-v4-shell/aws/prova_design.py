@@ -160,7 +160,14 @@ def main():
         print('\n'.join('ERRORE: ' + x for x in male) or f'design: lo scambio vero c\'è, l\'anello no, la taglia è {a.taglia}')
         return bool(male)
     with ThreadPoolExecutor(2) as ex:
-        (design, tutto), (altra, tutta) = ex.map(prepara, TAGLIE)
+        pronte = [ex.submit(prepara, t) for t in TAGLIE]
+    try:
+        (design, tutto), (altra, tutta) = (p.result() for p in pronte)
+    except RuntimeError:
+        for p in pronte:
+            if not p.exception():
+                shutil.rmtree(p.result()[1], ignore_errors=True)
+        raise
 
     def rotto(nome):
         fai, atteso = GUASTI[nome]

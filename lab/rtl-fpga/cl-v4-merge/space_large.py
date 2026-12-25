@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
    space_large.py [--save] [--processes 3]        about 10 minutes; rc 1 if the two ways do not agree
-First way: every piece synthesized alone at its true size (the collection and the delivery with N cores, not 64), times how many there are, plus what is
-left of the whole CL 2 x 2 when its pieces are taken away. Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
+First way: every piece synthesized alone, times how many there are, plus what is left of the whole CL 2 x 2 when its pieces are taken away. The collection
+and the delivery grow with the cores: they are measured with 64 and 128, and the straight line goes on (it must give back the delivery with 32 and the
+collection with 256; Yosys has no memory left for the delivery with 256). Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
 must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange is outside the CL: it is added to both.
 The memories do not depend on the way Yosys chooses the LUTs, so there the two ways must be equal."""
 import argparse
@@ -30,8 +31,11 @@ for x, y in sorted((FEW, MANY, *BACK)):
 for x, y in ((2, 2), *SIZES):
     P[f'node of {x}'] = (V4, 'fnx_nodo', f'-GNX={x}')
     P[f'pass {x} x {y}'] = (V4, 'fnx4_passo', f'-GDP=3 -GHMAX={x + y - 2}')
-    P[f'collection {x * y}'] = (V4, 'fnx4_raccolta', f'-GN={x * y} -GDT=2')
-    P[f'delivery {x * y}'] = (V4, 'fnx4_consegna', f'-GN={x * y} -GDT=2')
+CENTRAL = {'collection': 'fnx4_raccolta', 'delivery': 'fnx4_consegna'}
+LINE, KNOWN = (64, 128), (('delivery', 32), ('collection', 256))    # cores: the two of the line, and what it must give back
+for piece, module in CENTRAL.items():
+    for n in (4, *LINE, *(n for p, n in KNOWN if p == piece)):
+        P[f'{piece} {n}'] = (V4, module, f'-GN={n} -GDT=2')
 
 
 def one(name):
@@ -65,7 +69,18 @@ def main():
                   f'{"":24s}' + ''.join(f'{k:>10s}' for k in CHIP)], []
     row = lambda n, v: f'{n:24s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
     lines += [row(n, r[n]) for n in P]
-    pieces = lambda x, y: ((x * y, r[f'node of {x}']), (1, r[f'pass {x} x {y}']), (1, r[f'collection {x * y}']), (1, r[f'delivery {x * y}']))
+
+    def central(piece, n):
+        a, b = (r[f'{piece} {x}'] for x in LINE)
+        return {k: a[k] + (b[k] - a[k]) * (n - LINE[0]) / (LINE[1] - LINE[0]) for k in CHIP}
+    lines.append('')
+    for piece, n in KNOWN:
+        back, true = central(piece, n), r[f'{piece} {n}']
+        off = back['LUT'] / true['LUT'] - 1
+        lines.append(f'the line of the {piece} gives the one with {n} cores back: LUT {100 * off:+.1f} %, BRAM36 {back["BRAM36"]:g} instead of {true["BRAM36"]:g}')
+        if abs(off) > AGREE or any(abs(back[k] - true[k]) > 1e-9 for k in ('BRAM36', 'URAM')):
+            bad.append(f'the line does not give the {piece} with {n} cores back')
+    pieces = lambda x, y: ((x * y, r[f'node of {x}']), (1, r[f'pass {x} x {y}']), *((1, r[f'{p} {x * y}'] if x * y == 4 else central(p, x * y)) for p in CENTRAL))
     left = add((1, r['CL 2 x 2']), (-4, r['core']), *((-n, v) for n, v in pieces(2, 2)))
     whole = lambda size: r[f'CL {size[0]} x {size[1]}']
     few = FEW[0] * FEW[1]

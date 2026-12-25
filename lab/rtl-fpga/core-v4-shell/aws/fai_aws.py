@@ -322,11 +322,16 @@ proc get_timing_paths {args} { return s1 }
         ('return u_m/nodo_3/r_q_reg/C', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C', 1),
         ('return u_m/nodo_4/d_reg/D', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D', 1),
         ('FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \\', 'FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \\', 1),
-        ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt rotta py_collegamento', 1),
+        ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta py_collegamento', 1),
+        # Vivado stops before there is a placed circuit: nothing counts its cores, only those asked for are written
+        ('      [ $M = fino_phys_opt ] &&', '      [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }\n      [ $M = fino_phys_opt ] &&', 1),
+        ('if vuole fino_phys_opt; then', 'if vuole fino_opt; then MODO_BUILD=fino_opt corri fino_opt\n'
+         '  ha fino_opt "FNX|build_errore|ERROR: [Place 30-487] finto"; ha fino_opt "FNX|taglia|$CX x $CY core|"; non_ha fino_opt "FNX|taglia_costruita|"; righe_giuste fino_opt; fatto fino_opt; fi\n'
+         'if vuole fino_phys_opt; then', 1),
         ('FNX|file|11 file', f'FNX|file|{N} file', 1),
         # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
         ('fatto() { [', '''verdict() { local want got A=$RADICE/''' + MIO + '''
-  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count

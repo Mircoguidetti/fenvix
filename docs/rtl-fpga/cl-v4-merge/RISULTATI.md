@@ -68,7 +68,7 @@ Due cose i rapporti non le vedono, i lati (4 × 2 e 2 × 4 sono uguali) e le par
 | 3 | rapporti (`prova_rapporti.py`) | core, URAM e core con memoria contati nella rete; 16 errori messi apposta, visti, compreso il numero copiato dal comando |
 | 3 | comandi (`test_aws_finto.sh`, `test_macchina.sh`, `test_collect.py`) | passano tutti. 51 taglie mancanti, scritte male, impossibili o troppo grandi: si ferma ogni volta prima di chiamare AWS; 3 al limite partono (14 × 25 = 350 core parte, 13 × 27 = 351 no) |
 | 4 | `regola.py --prova` | passa; le righe della sintesi del 24/12 danno le stesse frasi di prima |
-| 6 | i 2.022 programmi, contro il modello | 2.022 programmi più 20 fatti apposta, **0 sbagliati**; lo stesso affiancato al core di prima di E2 e con le memorie che partono a caso **[RANDOM]** |
+| 6 | i 2.022 programmi, contro il modello | 2.022 programmi più 20 fatti apposta, **0 sbagliati**; lo stesso affiancato al core di prima di E2 e con le memorie che partono a caso: 0 sbagliati |
 | 6 | il core affiancato a quello di E2, a ogni ciclo | gli stessi 2.042 programmi, 13,8 milioni di cicli, **nessuna differenza**; una coda sbagliata apposta si vede |
 | 6 | guasti del core, lista intera (`guasti4.py`) | **179 presi su 179** |
 | 6 | guasti della CL, 9 in più sulla coda, sulla taglia e su 32.768 parole | **in corso [FAULTS]** |
@@ -107,3 +107,4 @@ Skill gstack `review` completa, e un revisore esterno nuovo ogni volta, con solo
 | Riporto | 3, `c093175a`, solo le correzioni | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | **pulito per tutti e due**, corretti i due bassi (una frase, e `XCL_RTL` su una cartella vuota). Due giri di fila senza niente di grave: chiuso. Le due correzioni le rilegge la revisione di K1 |
 | K1 | 1, `3f236309` | 0 / 0 / 3 / 2 | 0 / 1 / 0 / 1 | non pulito per il revisore esterno, corretti tutti. L'alto: `lancia.sh` guardava solo le URAM, e lasciava partire una macchina a pagamento con più core di quanti ne tengono le Block RAM |
 | K1 | 2, `187ee8ad` | 0 / 0 / 1 / 3 | 0 / 1 / 0 / 0 | non pulito per il revisore esterno, corretti tutti. L'alto, visto da tutti e due: con 324 core, se Vivado si ferma prima di piazzare, `regola.py` usava ancora la tabella dei 64 e poteva dire "strada B" |
+| K1 | 3, `1a405848`, solo le correzioni | 0 / 0 / 0 / 2 | 0 / 0 / 1 / 3 | **pulito per tutti e due**, corretti anche il medio e i bassi. Il medio: con uno spazio in più nella riga della taglia, `regola.py` tornava alla tabella dei 64 core |
