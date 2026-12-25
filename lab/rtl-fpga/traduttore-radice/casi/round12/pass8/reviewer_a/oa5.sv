@@ -1,0 +1,1 @@
+module oa5(input clk, input i, input [1:0] j, input [7:0] d, e, input [1:0] we, output logic [7:0] y); logic [7:0] m [4]; always_ff @(posedge clk) if (we[0]) m[{1'b0,i}] <= d; always_ff @(posedge clk) if (we[1]) m[{1'b1,i}] <= m[j]; assign y = m[j]; endmodule

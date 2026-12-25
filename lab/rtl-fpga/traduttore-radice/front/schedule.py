@@ -44,9 +44,10 @@ class Schedule:
             if n["type"] == "SENITEM" and n.get("edgeType") == "HYBRID": self.cuts |= {self.names.get(x.get("varScopep"), x["name"]) for x in walk(n) if x["type"] == "VARREF"}
         if "act" in bodies: self.follow(bodies["act"].get("stmtsp", []), functions); self.act = len(self.steps)   # the steps of the region `act`, that come before the others
         if "nba" in bodies: self.follow(bodies["nba"].get("stmtsp", []), functions)
-        self.writers, self.families = {}, {}   # name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
+        self.writers, self.families, self.placed, self.known = {}, {}, {}, {}   # placed: (name, place in the source) -> steps; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
         for k, s in enumerate(self.steps):
             for x in s.writes: self.writers.setdefault(x, []).append(k)
+            for x in s.assigned: self.placed.setdefault(x, set()).add(k)
         for x in self.writers:
             y = re.sub(DELAYED + r"[A-Za-z0-9_]*?__(?=\w)", r"\1", x)
             while True:
@@ -61,11 +62,17 @@ class Schedule:
             elif n["type"] == "STMTEXPR" and n["exprp"][0]["type"] == "CCALL": self.steps += [Step(x, functions, self.names) for x in functions[n["exprp"][0]["funcp"]].get("stmtsp", []) if x["type"] not in ("COMMENT", "VAR")]
             else: self.steps.append(Step(n, functions, self.names))
 
+    def done(self, name, places, later=False):
+        """numbers of the steps where a process, that has its statements at these places of the source, writes a variable, or what Verilator has made of it. later: not the variable itself"""
+        key = name, frozenset(places), later   # the processes of a `generate for` are all at the same places
+        if key not in self.known: self.known[key] = {k for x in self.families.get(name, ()) if not later or x != name for y in places for k in self.placed.get((x, y), ()) if x in self.steps[k].writes}
+        return self.known[key]
+
     def of(self, names, places):
         """numbers of the steps where a process writes these variables; places: where its statements are in the source. None if some of them cannot be found"""
         out = set()
         for name in names:
-            mine = {k for x in self.families.get(name, ()) for k in self.writers[x] if any(y == x and place in places for y, place in self.steps[k].assigned)}
+            mine = self.done(name, places)
             if not mine: return None
             out |= mine
         return frozenset(out)
@@ -73,8 +80,7 @@ class Schedule:
     def at(self, name, places, later):
         """numbers of the steps where a process works out what it writes in a variable, None if they are not found. later: written with <= (then the step that copies the
         new value into the variable does not count)"""
-        found = {k for x in self.families.get(name, ()) if not later or x != name for k in self.writers[x] if any(y == x and place in places for y, place in self.steps[k].assigned)}
-        return frozenset(found) or self.of([name], places)
+        return frozenset(self.done(name, places, later)) or self.of([name], places)
 
     def turns(self, name, processes):
         """for every process (its places in the source) the step where it writes `name`; None if they are not all found, one after the other"""

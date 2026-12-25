@@ -1,0 +1,1 @@
+module t(input clk, input [3:0][7:0] x, output logic [31:0] y, output logic [31:0] z); logic [7:0] m [4]; always_ff @(posedge clk) for (int i=0;i<4;i++) m[i]<=x[i]; assign y={>>{m}}; typedef logic [7:0] b4[4]; assign z = 32'(m) ^ {<<8{m}}; endmodule

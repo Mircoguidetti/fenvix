@@ -4,9 +4,12 @@ import glob
 import json
 import os
 import re
+import resource
 import shutil
 import subprocess
 import tempfile
+
+import cxx
 
 OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-fno-life-post"]   # what the reference of the project uses; the pass LifePost is off because with public variables Verilator 5.054 gives wrong values there (casi/giro9/F_lifepost.sv)
 KEYWORDS = {"integer": 32, "int": 32, "time": 64, "longint": 64, "shortint": 16, "byte": 8, "logic": 1, "bit": 1, "LOGIC_IMPLICIT": 1, "genvar": 32, "integer2state": 32, "chandle": None, "CData": 8, "SData": 16, "IData": 32, "QData": 64}
@@ -22,7 +25,7 @@ class NoReference(Exception):
     """Verilator itself does not accept the circuit"""
 
 
-def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", "V3Active", "V3Sched"), public=True):
+def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", "V3Active", "V3Sched", "V3Cast"), public=True):
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
     turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if there are none: many GB for a large circuit).
     public None: the options that somebody who only wants a fast model would give"""
@@ -31,27 +34,33 @@ def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", 
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if r.returncode:
+        if any(os.path.getsize(f) >= resource.getrlimit(resource.RLIMIT_FSIZE)[0] > 0 for f in glob.glob(os.path.join(folder, "*.tree*"))): raise MemoryError("the tree that Verilator writes is too large")
         m = re.search(r"%Error[^\n]*?: ([^\n]*)", r.stderr)
         raise NoReference(m.group(1)[:200] if m and not re.search(r"Verilator threw signal|Command Failed", m.group(0)) else DIES)
     return folder
 
 
-def loops_left(files, top, defines=()):
-    """the places of the loops that are still loops after the pass `unroll`, with the options of a customer: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
-    comments in the source). With --public-flat-rw no loop is unrolled, not even a plain `for (int i...)`, and `life-post` is wrong on all of them: section 3 of the plan says it once for all"""
+def customer(files, top, defines=(), options=()):
+    """(places of the loops, tree) of a model without public variables. The loops are those that are still loops after the pass `unroll`: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
+    comments in the source). With --public-flat-rw no loop is unrolled, not even a plain `for (int i...)`, and `life-post` is wrong on all of them: section 3 of the plan says it once for all.
+    The tree is the one after the last pass, from which the C++ comes: see cxx.py"""
     folder = tempfile.mkdtemp(prefix="front_")
     try:
-        verilator(files, top, folder, defines, ["--lint-only"], ("V3Unroll",), None)
-        with open(glob.glob(os.path.join(folder, "Vt_*_unroll.tree.json"))[0]) as h: return {x["loc"] for x in walk(json.load(h)) if x["type"] == "LOOP"}
+        verilator(files, top, folder, defines, options, ("V3Unroll", "V3Cast"), None)
+        return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"}, Tree(dumped(folder, "cast"))
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
+def dumped(folder, name):
+    """the tree after this pass"""
+    found = glob.glob(os.path.join(folder, f"Vt_*_{name}.tree.json"))
+    if len(found) != 1: raise Stop(f"the tree of Verilator after the pass `{name}` is not there")
+    with open(found[0]) as h: return json.load(h)
+
+
 def load(folder, source=None):
-    """source: (files, top, defines), for `Tree.loops`"""
-    found = glob.glob(os.path.join(folder, "Vt_*_active.tree.json"))
-    if len(found) != 1: raise Stop("the tree of Verilator after the pass `active` is not there")
-    with open(found[0]) as h: t = Tree(json.load(h))
-    t.folder = folder; t.source = source
+    """source: (files, top, defines), for `Tree.doubts`"""
+    t = Tree(dumped(folder, "active")); t.folder = folder; t.source = source
     return t
 
 
@@ -59,9 +68,7 @@ def forgotten(t, n):
     """the variables that process n reads and that are not in its list of signals, `always @(a or b)`, as it is in the source: Verilator starts from the list, but it may already know that some of
     these variables never change, and then it makes plain logic of the process. None if it has no list"""
     if t.forgotten is None:
-        t.forgotten = {}; found = glob.glob(os.path.join(t.folder, "Vt_*_linkwith.tree.json"))
-        if len(found) != 1: raise Stop("the tree of Verilator after the pass `linkwith` is not there")
-        with open(found[0]) as h: early = json.load(h)
+        t.forgotten = {}; early = dumped(t.folder, "linkwith")
         fixed = {x["addr"] for x in walk(early) if x["type"] == "VAR" and (x.get("isParam") or x.get("varType") == "GENVAR")}
         called = {x["addr"]: x for x in walk(early) if x["type"] in ("FUNC", "TASK")}
 
@@ -110,7 +117,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = None   # what is worked out only when it is needed
 
     def __init__(self, root):
         self.root, self.at, self.folder, self.schedule, self.controlled = root, {}, None, None, False   # controlled: the circuit turns its assertions on and off ($asserton, $assertoff...). schedule: see Netlist.schedule
@@ -134,8 +141,20 @@ class Tree:
 
     def loops(self):
         """the places of the loops that the Verilator of a customer leaves as loops; None if the source is not known"""
-        if self.left is None and self.source: self.left = loops_left(*self.source)
-        return self.left
+        self.doubts(); return self.left
+
+    def doubts(self):
+        """{(line, what): (models, names)}: where the C++ of Verilator is not worth what its tree says (cxx.py), in the model of a customer, in the same one without optimizations and in the one with public variables"""
+        if self.unsure is None:
+            self.unsure = {}
+            if not self.source: return self.unsure
+            for model, options in (("", ()), ("only with public variables", None), ("only with -O0", ["-O0"])):
+                if options is None: t = Tree(dumped(self.folder, "cast"))
+                else:
+                    loops, t = customer(*self.source, options)
+                    if not model: self.left = loops
+                for x, names in cxx.Reader(t).bad.items(): models, found = self.unsure.setdefault(x, ([], set())); models.append(model); found |= names
+        return self.unsure
 
     def struct(self, d):
         while d.get("type") in SKIPPED: d = self.at.get(self.below(d), {})

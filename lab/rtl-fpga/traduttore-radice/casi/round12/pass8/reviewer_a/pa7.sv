@@ -1,0 +1,1 @@
+module pa7(input clk, input [2:0] i,j, input we, input [7:0] b, input [15:0] d, input [31:0] e, output logic [95:0] y); logic [15:0] m[8]; always_ff @(posedge clk) if (we) m[i] <= d; assign y = {b, 32'(m[i]-m[j]), 24'(b), e}; endmodule

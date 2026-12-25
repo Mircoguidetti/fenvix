@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, output logic [126:0] y); function automatic logic [95:0] f(input logic [31:0] x, w); return {64'hffff_ffff_ffff_ffff, x/w}; endfunction always_ff @(posedge clk) y <= 127'(65'(f(a,b|1))); endmodule

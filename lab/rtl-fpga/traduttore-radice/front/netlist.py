@@ -12,6 +12,7 @@ import random
 import re
 import sys
 from copy import copy
+from math import gcd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "n5-clock", "fnxir2"))
@@ -163,7 +164,7 @@ class Netlist:
         if self.empty: out.append((f"a function that never gives its result: Verilator leaves there whatever was in memory: {first(self.empty)}", called(self.empty)))
         high = [(p, self.g.nodes[i][3][0]) for p in self.edge if len(p.senses) > 1 for s in p.senses if s.kind == "POS" and not s.clocks and not s.first for i in self.g.support(s.free) if self.g.nodes[i][0] == "in"]
         if high: out.append((f"resets that are active when high: they have to start from 0 ({first({n for _, n in high})})", set()))   # it explains nothing: on the bench every input starts from 0
-        wide = {v for p in self.edge for v in p.runner.writes if self.shape(v).width > 64 and "<=" in p.runner.kinds[v] and v in p.runner.reads and any(low % self.shape(v).width or w % self.shape(v).width for low, w in p.runner.writes[v])}
+        wide = {v for p in self.edge for v in p.runner.writes if self.shape(v).width > 64 and "<=" in p.runner.kinds[v] and v in (p.runner.taken if self.shape(v).dims else p.runner.reads) and any(low % self.shape(v).width or w % self.shape(v).width for low, w in p.runner.writes[v])}
         if wide: out.append((f"registers of more than 64 bits written in pieces that depend on themselves, where Verilator is wrong with some options: {first(self.names[v] for v in wide)}", wide))
         again = [(where, v) for p in self.edge if p.runner for where, (read, late) in p.runner.turning.items() if late for v in late & self.seen_through(read)]
         left = self.tree.loops() if again else None; again = {v for where, v in again if left is None or where in left}
@@ -177,6 +178,10 @@ class Netlist:
         if twice: out.append((f"a variable that a process reads on one path and writes before, in the text, on another one: Verilator may not run the process again when its old value changes: {first({f'{self.names[v]} at {place(p.node)}' for p in twice for v in p.again})}", written(twice)))
         if lost: out.append((f"a latch in a vector or an array of which the same process always writes other bits: the pass `dfg` of Verilator 5.054 loses what the latch takes: {first(self.names[v] for v in lost)}", lost))
         if foreign: out.append((f"a vector or an array that a process writes in part and then reads as a whole, or in bits that it does not write itself: Verilator may take them from before, or lose them: {first({f'{self.names[v]} at {place(p.node)}' for p, v in foreign})}", written(p for p, _ in foreign)))
+        lines = {}   # number of the line -> processes that have something there
+        for p in everybody:
+            for x in {place({"loc": y}) for y in self.places(p) if y}: lines.setdefault(x, []).append(p)
+        for (line, what), (models, names) in self.tree.doubts().items(): out.append((f"{line}: {what}" + (f" ({models[0]})" if "" not in models else ""), written(lines[line]) if line in lines else {*self.names}))
         texts = {}
         for p in everybody:
             for x in p.runner.odd | (p.runner.jumped if not p.senses else set()): texts.setdefault(x, []).append(p)
@@ -339,7 +344,7 @@ class Netlist:
         if p.end is not None: return p
         behind = self.behind(p) if p.senses or p.logic else ()
         if behind: raise Stop(f"{place(p.node)}: a function that stays a function (it calls itself, or it has `no_inline_task`) reads or writes {min(self.names[v] for v in behind)} by itself: Verilator does not see it when it puts the logic in order")
-        r = p.runner = self.runner(); r.logic = not p.senses
+        r = p.runner = self.runner(); r.logic = not p.senses; r.common = {v for v, ps in self.makers.items() if len(ps) > 1}
         end = r.block(p.node.get("stmtsp", []), State(self.g.const(1, 1)))
         if end is None: raise Stop(f"{place(p.node)}: a process that never ends")
         if r.samples and not p.senses: raise Stop(f"{place(p.node)}: $sampled, $past or $rose outside of the processes that start on an edge")
@@ -510,10 +515,11 @@ class Netlist:
 
     def cuts(self, v, low, w):
         """[(from, to, process or None)] that covers the bits asked"""
-        found = [(max(a, low), min(b, low + w), p) for a, b, p in self.drivers(v) if a < low + w and b > low]
-        points = sorted({low, low + w, *(x for a, b, _ in found for x in (a, b))}); out = []
+        found = sorted(((max(a, low), min(b, low + w), p) for a, b, p in self.drivers(v) if a < low + w and b > low), key=lambda x: x[0])[::-1]
+        points = sorted({low, low + w, *(x for a, b, _ in found for x in (a, b))}); out, near = [], []   # near: those that have begun and not ended
         for a, b in zip(points, points[1:]):
-            who = {id(p): p for x, y, p in found if x <= a and b <= y}
+            while found and found[-1][0] <= a: near.append(found.pop())
+            near = [x for x in near if x[1] >= b]; who = {id(p): p for _, _, p in near}
             if len(who) > 1: raise Stop(f"{self.names[v]}: bits {a} to {b - 1} are driven by {len(who)} processes")
             p = next(iter(who.values()), None)
             if out and out[-1][2] is p: out[-1] = (out[-1][0], b, p)
@@ -722,7 +728,7 @@ class Netlist:
             self.run(p)
             for v in self.mixed: p.runner.writes.pop(v, None)
             for v in p.runner.writes: owners.setdefault(v, []).append(p)
-        self.owners = owners
+        self.owners, self.whole = owners, {}
         self.shared = {v for v, ps in owners.items() if len(ps) > 1}
         self.assigned = {v for v, ps in owners.items() if any("=" in p.runner.kinds[v] for p in ps)}   # written with = on an edge
         for v, ps in owners.items():
@@ -789,7 +795,7 @@ class Netlist:
             if len(first) < len(parts) and any(v in q.runner.writes for x, r in parts if x == "nba" for v in self.direct(r) for q in first): raise Stop(f"{place(p.node)}: a process that Verilator cuts in two parts, with one that needs the other")
         for p in edge:
             if id(p) in self.early and any("<=" in x for x in p.runner.kinds.values()): p.late = p.part({v for v, x in p.runner.kinds.items() if "<=" in x})
-        self.edge = edge; self.owners.clear(); self.reading.clear(); self.directly.clear()
+        self.edge = edge; self.owners.clear(); self.whole.clear(); self.reading.clear(); self.directly.clear()
         for p in self.edge:
             for v in p.runner.writes: self.owners.setdefault(v, []).append(p)
         self.shared = {v for v, ps in self.owners.items() if len(ps) > 1}
@@ -885,7 +891,8 @@ class Netlist:
         for v in self.shared:
             if (v in self.assigned) != (kind == "="): continue
             ps = [p for p in self.owners[v] if id(p) in on]
-            if v not in self.raced and any(self.clash(p, q, v, on, m) for a, p in enumerate(ps) for q in ps[a + 1:]): self.raced.add(v)
+            pairs = self.meeting(ps, v) if len(ps) > 1 else ()
+            if v not in self.raced and any(self.clash(p, q, v, on, m) for p, q in pairs): self.raced.add(v)
             if v in self.assigned:
                 if len(set().union(*(p.runner.kinds[v] for p in self.owners[v]))) > 1: raise Stop(f"{self.names[v]}: written with = by a process and with <= by another one")
                 turns = self.turns(v) if len(ps) > 1 else None
@@ -894,17 +901,29 @@ class Netlist:
                 continue
             turns = self.turns(v) if len(ps) > 1 and not {id(x) for x in ps} & self.early else None
             if turns and not self.shape(v).dims: out[v] = turns; continue
-            for a, p in enumerate(ps):
-                for q in ps[a + 1:]:
-                    if self.shape(v).dims and not any(v in o.runner.unordered for o in self.owners[v]) and not {id(p), id(q)} & (self.early | self.unsure): continue   # these writes are committed in the order of the source
-                    if self.lanes(p, q, v) or g.never(g.both(on[id(p)], on[id(q)])): continue   # lanes: different bits of every element
-                    for low, w in p.runner.writes[v]:
-                        for low2, w2 in q.runner.writes[v]:
-                            a0, a1 = max(low, low2), min(low + w, low2 + w2)
-                            if a0 >= a1 or v in out or not self.shape(v).dims and g.never(g.both(g.both(on[id(p)], on[id(q)]), g.both(self.touches(p, v, a0, a1 - a0, m), self.touches(q, v, a0, a1 - a0, m)))): continue
-                            if not turns: raise Stop(f"{self.names[v]}: written by more than one process on the same edge (the order is not defined)")
-                            out[v] = turns
+            ordered = pairs and self.shape(v).dims and not any(v in o.runner.unordered for o in self.owners[v])   # these writes are committed in the order of the source
+            for p, q in pairs:
+                if ordered and not {id(p), id(q)} & (self.early | self.unsure): continue
+                if self.lanes(p, q, v) or g.never(g.both(on[id(p)], on[id(q)])): continue   # lanes: different bits of every element
+                for low, w in p.runner.writes[v]:
+                    for low2, w2 in q.runner.writes[v]:
+                        a0, a1 = max(low, low2), min(low + w, low2 + w2)
+                        if a0 >= a1 or v in out or not self.shape(v).dims and g.never(g.both(g.both(on[id(p)], on[id(q)]), g.both(self.touches(p, v, a0, a1 - a0, m), self.touches(q, v, a0, a1 - a0, m)))): continue
+                        if not turns: raise Stop(f"{self.names[v]}: written by more than one process on the same edge (the order is not defined)")
+                        out[v] = turns
         return out
+
+    def divided_up(self, v):
+        """a plain vector of which every process writes bits of its own, at places that never change"""
+        if v not in self.whole: self.whole[v] = v in self.shared and not self.shape(v).dims and v not in self.memories and not self.meeting(self.owners[v], v)
+        return self.whole[v]
+
+    def meeting(self, ps, v):
+        """the pairs of these processes, in their order, that may write some of the same bits of v: a register file with a process for each row has none, and thousands of rows make millions of pairs"""
+        ends, out = [], set()   # ends: (where a range ends, process) of those that are still open
+        for low, end, k in sorted((low, end, k) for k, p in enumerate(ps) for low, end in self.joined(p.runner.writes[v])):
+            ends = [x for x in ends if x[0] > low]; out |= {(min(k, j), max(k, j)) for _, j in ends if j != k}; ends.append((end, k))
+        return [(ps[a], ps[b]) for a, b in sorted(out)]
 
     def clash(self, p, q, v, on, m):
         """two processes may write the same bits of v in the same tick: the standard does not say who is the last one"""
@@ -921,7 +940,7 @@ class Netlist:
     @staticmethod
     def columns(r, v):
         """Runner.strides of a vector, with the constant places that touch each other put together: a row written one bit at a time is one place"""
-        if v not in r.columns: x = r.strides.get(v, ()); r.columns[v] = [(64, low, end - low) for low, end in Netlist.joined({(low, w) for k, low, w in x if k == 64})] + [y for y in x if y[0] != 64]
+        if v not in r.columns: x = r.strides.get(v, ()); r.columns[v] = [(0, low, end - low) for low, end in Netlist.joined({(low, w) for n, low, w in x if n == 0})] + [y for y in x if y[0]]
         return r.columns[v]
 
     @staticmethod
@@ -929,8 +948,11 @@ class Netlist:
         """True if two processes write different bits of the elements of array v, whatever the elements are (a memory with a process for each byte), or different columns of a table made of one vector"""
         a, b = p.runner.lanes.get(v), q.runner.lanes.get(v); c, d = Netlist.columns(p.runner, v), Netlist.columns(q.runner, v)
 
-        def far(k, r, w, k2, r2, w2):
-            size = 1 << min(k, k2); r %= size; r2 %= size; return r + w <= r2 and r2 + w2 <= size or r2 + w2 <= r and r + w <= size
+        def far(n, r, w, n2, r2, w2):
+            size = gcd(n, n2)
+            if size: r %= size; r2 %= size
+            else: size = r + w + r2 + w2
+            return r + w <= r2 and r2 + w2 <= size or r2 + w2 <= r and r + w <= size
         if c and d and not a and not b: return all(far(*x, *y) for x in c for y in d)
         return bool(a and b) and all(x + n <= y or y + m <= x for x, n in a for y, m in b)
 
@@ -1230,8 +1252,7 @@ class Netlist:
         for v, others in self.cycles:   # Verilator keeps the old value of the wire where it cuts the loop: the others follow it
             if {self.names[x] for x in (v, *others)} & self.schedule().cuts != {self.names[v]}: raise Stop(f"{self.names[v]}: a loop of logic through a latch, that Verilator cuts somewhere else")
         for v, ps in self.owners.items():   # the same bits, written at the same edge by two processes: the standard does not say who is the last one
-            hit = lambda p, q: set(p.senses) & set(q.senses) and not self.lanes(p, q, v) and any(a < c + d and c < a + b for a, b in p.runner.writes[v] for c, d in q.runner.writes[v])   # noqa: B023, E731
-            if any(p.node is not q.node and hit(p, q) for i, p in enumerate(ps) for q in ps[:i]): self.raced.add(v)
+            if any(p.node is not q.node and set(p.senses) & set(q.senses) and not self.lanes(p, q, v) and any(a < c + d and c < a + b for a, b in p.runner.writes[v] for c, d in q.runner.writes[v]) for p, q in self.meeting(ps, v)): self.raced.add(v)
         f = self.emit(); self.check_loops()
         for p in self.comb:
             taken = self.foreign(p, True) if p.end else ()

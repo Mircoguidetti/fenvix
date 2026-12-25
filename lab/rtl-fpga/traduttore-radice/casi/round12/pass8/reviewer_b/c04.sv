@@ -1,0 +1,3 @@
+package p; typedef struct packed {logic v; logic [7:0] d;} rq_t; typedef struct packed {logic r; logic [7:0] q;} rs_t; endpackage
+module m import p::*; (input clk, input rq_t i, output rs_t o, output rq_t di, input rs_t do_); always_comb begin di=i; di.d=i.d+1; o.r=do_.r & i.v; o.q=do_.q; end endmodule
+module t import p::*; (input clk, input v, input [7:0] d, input r, output logic [7:0] q, output logic rr); rq_t a[4]; rs_t b[4]; assign a[0]='{v,d}; assign b[3]='{r&a[3].v, a[3].d}; for (genvar g=0;g<3;g++) m u(clk,a[g],b[g],a[g+1],b[g+1]); always_ff @(posedge clk) begin q<=b[0].q; rr<=b[0].r; end endmodule

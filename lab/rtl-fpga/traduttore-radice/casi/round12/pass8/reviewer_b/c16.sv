@@ -1,0 +1,1 @@
+module t(input clk, input sg, input [31:0] a,b, output logic [63:0] p, output logic [31:0] q, r); logic signed [32:0] x,y; assign x={sg&a[31],a}, y={sg&b[31],b}; always_ff @(posedge clk) begin p<=64'(x*y); q<= b==0?'1:sg?$signed(a)/$signed(b):a/b; r<=b==0?a:sg?$signed(a)%$signed(b):a%b; end endmodule

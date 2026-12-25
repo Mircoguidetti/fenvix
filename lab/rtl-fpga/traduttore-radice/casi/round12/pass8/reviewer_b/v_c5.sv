@@ -1,0 +1,1 @@
+module t(input clk, input signed [31:0] a, output logic [99:0] y); function automatic logic [69:0] sx(input logic [31:0] x); return {38'h3f_ffff_ffff, x}; endfunction always_ff @(posedge clk) y <= {sx(a) , 30'd0} ; endmodule

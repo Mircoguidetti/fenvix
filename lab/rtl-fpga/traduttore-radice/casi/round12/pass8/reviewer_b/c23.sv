@@ -1,0 +1,1 @@
+module t(input clk, rst, input [2:0] op, input [7:0] d, output logic [7:0] top, output logic [2:0] sp, output logic err); logic [7:0] st[8]; always_ff @(posedge clk) begin err<=0; if (rst) sp<=0; else case (op) 1: if (&sp) err<=1; else begin st[sp]<=d; sp<=sp+1; end 2: if (sp==0) err<=1; else sp<=sp-1; 3: st[sp-1]<=st[sp-1]+st[sp-2]; endcase end assign top=st[sp-3'd1]; endmodule

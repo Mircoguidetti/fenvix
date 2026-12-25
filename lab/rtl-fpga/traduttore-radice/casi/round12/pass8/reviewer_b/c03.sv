@@ -1,0 +1,1 @@
+module t(input clk, rst, input a,b, output logic [2:0] o); localparam I=0,R=1,D=2; logic [2:0] s,n; always_comb begin n='0; case (1'b1) s[I]: if (a) n[R]=1; else n[I]=1; s[R]: if (b) n[D]=1; else n[R]=1; s[D]: n[I]=1; default: n[I]=1; endcase end always_ff @(posedge clk) if (rst) begin s<='0; s[I]<=1; end else s<=n; assign o=s; endmodule

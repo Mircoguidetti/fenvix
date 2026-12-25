@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [126:0] y); function automatic logic [64:0] f(); return 65'({64'hffff_ffff_ffff_ffff, 32'h8000_0000 / 32'(a | 8'h1)}); endfunction always @(posedge clk) y <= 127'(f()); endmodule

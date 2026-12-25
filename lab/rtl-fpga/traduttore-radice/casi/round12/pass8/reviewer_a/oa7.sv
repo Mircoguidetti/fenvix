@@ -1,0 +1,1 @@
+module oa7(input clk, input [1:0] i, j, input [23:0] d, input [2:0] we, output logic [23:0] y); logic [3:0][2:0][7:0] m; for (genvar g=0; g<3; g++) always_comb begin m[0][g]=d[7:0]; m[1][g]=3; m[2][g]=d[23:16]; m[3][g]=9; if (we[g]) m[i][g] = d[g*8 +: 8]; end assign y = m[j]; endmodule

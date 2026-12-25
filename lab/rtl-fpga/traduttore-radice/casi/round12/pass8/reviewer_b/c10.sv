@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] q, output logic [7:0] w); logic [7:0] sh [4]; assign sh[0]=a; always_ff @(posedge clk) begin sh[1]<=sh[0]; sh[2]<=sh[1]; sh[3]<=sh[2]; end assign q=sh[3]; assign w='0; endmodule

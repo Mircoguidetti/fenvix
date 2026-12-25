@@ -22,14 +22,14 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 Ogni circuito uguale si confronta anche con Verilator lanciato come farebbe un cliente (senza variabili pubbliche), solo sulle uscite; `FRONT_PLAIN=0` lo spegne. Se i due Verilator non sono d'accordo e il
 traduttore non ha dato un avviso, l'esito è `unwarned` e conta come errore.
 
-`tree.py`, `execute.py`, `graph.py`, `schedule.py` (l'ordine dei processi, letto dall'albero di Verilator), `moment.py`, `netlist.py` sono il traduttore; `bench.py` e `check.py` sono il giudice.
+`tree.py`, `execute.py`, `graph.py`, `schedule.py` (l'ordine dei processi, letto dall'albero di Verilator), `moment.py`, `netlist.py` e `cxx.py` (gli errori del C++ di Verilator, letti dal suo ultimo albero) sono il traduttore; `bench.py` e `check.py` sono il giudice.
 I generatori scritti qui: `gen_clocks.py` (clock e reset), `gen_order.py` (dove conta l'ordine dei processi), `gen_chain.py` (collega circuiti degli altri generatori).
 Due si chiamano per nome: `gen_corners.py` (`fuzz.py QUANTI SEME PARTE/PARTI PROCESSI corners`: `$past`, divisioni negli indici, blocchi spenti, tre clock) e `gen_moments.py`
 (`fuzz.py all SEME PARTE/PARTI PROCESSI moments`: tutte le 12.204 combinazioni fra modi di scrivere e di leggere un segnale).
 
 Dal giro 11 anche `gen_rare.py` (`rare`), `gen_init.py` (`init`) e `gen_zero.py` (`zero`): asserzioni con un'azione, più scrittori, latch con un clock loro, valori al tempo zero.
 
-Dal giro 12 `gen_twice.py` (`twice`, `refused`): tutti i processi di due istruzioni che possono leggere una variabile prima di scriverla. Sono 136.900, un `if` può guardare anche le variabili del processo. `gen_mix.py` (`mix`): tutti i modi di scrivere insieme a tutti i modi di uscire da un `if` o da un ciclo. E i 73 generatori scritti dai revisori, in `casi/round12/generators/`
+Dal giro 12 `gen_twice.py` (`twice`, `refused`): tutti i processi di due istruzioni che possono leggere una variabile prima di scriverla. Sono 136.900, un `if` può guardare anche le variabili del processo. `gen_mix.py` (`mix`): tutti i modi di scrivere insieme a tutti i modi di uscire da un `if` o da un ciclo. E i 79 generatori scritti dai revisori, in `casi/round12/generators/`
 (i nomi sono in `fuzz.py`, `REVIEWERS`). `FRONT_PLAIN=all` confronta anche con Verilator senza ottimizzazioni (`-O0`).
 
 Casi: `casi/known.tsv` è l'elenco con l'esito atteso. `casi/giro8/` e `casi/giro9/` sono i file dei revisori; `casi/clocks/`, `casi/order/`, `casi/chain/` quelli usciti dalle prove a caso.

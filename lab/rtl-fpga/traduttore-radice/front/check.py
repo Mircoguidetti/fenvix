@@ -28,6 +28,7 @@ LARGE = 1 << 18      # words of memory
 PLAIN = os.environ.get("FRONT_PLAIN", "1") != "0"   # also against a model without public variables, that Verilator puts in order in its own way: a difference only there is "two answers"
 WITHOUT = os.environ.get("FRONT_PLAIN") == "all"   # also against a model without the optimizations of Verilator. There x / x is 0 for x = 0; with them it is 1, as here, and when it has become 1 before the tree is read nobody can write a note
 RUNS = [(3, False, False), (5, True, False), (7, True, True)]   # seed, random states, through abbassa.py
+FILE = 4 << 30       # bytes of one file: the tree that Verilator writes grows with the square of the processes that write one vector
 MEMORY = 3 << 30     # bytes that the process of a circuit may use: four of them stay within 16 GB
 
 
@@ -125,7 +126,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         """the differences of a model without public variables, that nobody can look inside of. It may be the only one that never ends or stops the program: then this is what the circuit gets"""
         warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
         if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
-        else: so_far("two answers" if warned else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
+        else: so_far("two answers" if warned and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
         found = outputs_only(options, None)
         if found: lines, text = differences(found, note); so_far("two answers" if warned and net.explained(lines) else "unwarned", text)
         return found, shared(found)
@@ -134,7 +135,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     if found: so_far("different", differences(found)[1])   # nothing that another model does may lose it
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then they have no value of their own. What else that model has in its own way does not matter
-        for options, public in ((["-O0"], True), ([], False)):
+        for options, public in ((["-O0"], True), ([], False), (["-fno-dfg"], True)):
             other = tempfile.mkdtemp(prefix="front_"); names = lambda xs: {x[2] for x in xs[0]}   # noqa: E731
             try:
                 tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); can = second.shows(ref, left)
@@ -192,16 +193,16 @@ def apart(limit, *args, **named):
 def once(limit, memory, *args, **named):
     """the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory. The process sends one line for each `so_far`, and the last one is the outcome"""
     global SAY
-    start = time.time()
+    start = time.time(); folder = tempfile.mkdtemp(prefix="circuit_")   # a child that is killed leaves everything there
     with FORK:
         read, write = os.pipe(); child = os.fork()
         if child: os.close(write)
     if not child:
         try:
-            os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (memory, memory)); quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
+            os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (memory, memory)); resource.setrlimit(resource.RLIMIT_FSIZE, (FILE, FILE)); tempfile.tempdir = os.environ["TMPDIR"] = folder; quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
             h = open(write, "w"); SAY = lambda r: print(json.dumps(r), file=h, flush=True)   # noqa: SIM115
             try: r = judge(*args, **named)
-            except MemoryError: r = "slow", f"more than {memory >> 30} GB of memory"
+            except MemoryError as e: r = "slow", str(e) or f"more than {memory >> 30} GB of memory"
             except Exception as e: r = "broken", repr(e)[:200] + " " + " < ".join(f"{f.name}:{f.lineno}" for f in reversed(traceback.extract_tb(e.__traceback__)[-3:]))
             SAY(r)
         finally: os._exit(0)
@@ -211,7 +212,7 @@ def once(limit, memory, *args, **named):
         if not parts[-1]: break
     os.close(read); late = not parts or parts[-1] != b""
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
-    status = os.waitpid(child, 0)[1]; text = b"".join(parts)
+    status = os.waitpid(child, 0)[1]; shutil.rmtree(folder, ignore_errors=True); text = b"".join(parts)
     outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text.splitlines()[-1]) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
     return outcome, details.replace("\n", " ")
 

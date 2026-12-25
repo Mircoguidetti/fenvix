@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] crc, output [63:0] p, q, output [31:0] r); function automatic [63:0] f2(); return 64'd2; endfunction wire [63:0] b2=f2(); assign p=b2**crc[5:0]; assign q=$signed(b2)**crc[11:6]; assign r=2**crc[3:0]; endmodule

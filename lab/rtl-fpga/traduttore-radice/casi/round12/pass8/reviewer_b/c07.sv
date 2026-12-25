@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] we, input [1:0] i, input [8:0] d, output logic [3:0][2:0][2:0] m, output logic [8:0] o); for (genvar b=0;b<3;b++) begin : l always_ff @(posedge clk) if (we[b]) m[i][b] <= d[b*3+:3]; end assign o=m[i]; endmodule

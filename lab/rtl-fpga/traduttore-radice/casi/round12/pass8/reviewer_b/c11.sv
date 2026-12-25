@@ -1,0 +1,1 @@
+module t(input clk, rst, input [7:0] d, input v, output logic [7:0] q, output logic e); logic [2:0][7:0] p; logic [2:0] pv; always_ff @(posedge clk) begin if (rst) pv<='0; else begin pv<={pv[1:0],v}; end p<={p[1:0],d}; end always_comb {e,q}={pv[2],p[2]}; endmodule

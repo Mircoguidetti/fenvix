@@ -1,0 +1,3 @@
+module t(input clk,input ld,input [31:0] row,input [5:0] ra,output [31:0] o); logic [31:0] g[32];
+for(genvar y=0;y<32;y++) for(genvar x=0;x<32;x++) begin : c wire [3:0] n = g[(y+31)%32][x]+g[(y+1)%32][x]+g[y][(x+1)%32]+g[y][(x+31)%32]+g[(y+1)%32][(x+1)%32]+g[(y+1)%32][(x+31)%32]+g[(y+31)%32][(x+1)%32]+g[(y+31)%32][(x+31)%32];
+always_ff @(posedge clk) if(ld) g[y][x]<= y==0 ? row[x] : g[(y+31)%32][x]; else g[y][x]<= n==3 || (n==2 && g[y][x]); end assign o=g[ra[4:0]]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] q); generate genvar i; for (i=0;i<8;i=i+1) begin : b reg r; if (i==0) begin always @(posedge clk) r<=a[0]; end else begin always @(posedge clk) r<=b[i-1].r^a[i]; end assign q[i]=r; end endgenerate endmodule

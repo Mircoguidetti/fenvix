@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [126:0] y); logic [31:0] q; always_comb q = 32'h8000_0000 / {24'd0, a[7:1], 1'b1}; always_ff @(posedge clk) begin y[31:0]<=q; y[64:32]<=33'h1_ffff_ffff; y[126:65]<='0; end endmodule

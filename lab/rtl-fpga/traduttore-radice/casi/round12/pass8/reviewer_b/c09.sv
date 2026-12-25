@@ -1,0 +1,1 @@
+module t(input clk, rst, input [3:0] v, input [3:0][3:0] id, output logic [15:0] bz, output logic [3:0] st); logic [15:0] n; always_comb begin n=bz; st='0; for (int i=0;i<4;i++) begin st[i]=n[id[i]]; if (v[i] && !st[i]) n[id[i]]=1'b1; end end always_ff @(posedge clk) bz <= rst?'0:n; endmodule

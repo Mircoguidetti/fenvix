@@ -1,0 +1,1 @@
+module t #(parameter N=512)(input clk, rst_n, input [N-1:0] s, c, input [$clog2(N)-1:0] a, output logic [N-1:0] q, output logic o); for (genvar g=0;g<N;g++) always_ff @(posedge clk or negedge rst_n) if (!rst_n) q[g]<=0; else q[g] <= s[g] | (q[g] & ~c[g]); assign o=q[a]; endmodule

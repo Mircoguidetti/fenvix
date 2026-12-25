@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] en, input [7:0] d, output logic [3:0][7:0] q); wire [3:0] g; logic [3:0] l; for (genvar i=0;i<4;i++) begin always_latch if (!clk) l[i]=en[i]; assign g[i]=clk&l[i]; always_ff @(posedge g[i]) q[i]<=d+8'(i); end endmodule

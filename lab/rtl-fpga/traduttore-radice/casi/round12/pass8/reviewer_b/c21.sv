@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s, input [7:0] a,b,c, output logic [7:0] y, z); always_comb begin y=a; z=b; unique if (s==0) y=b; else if (s==1) {y,z}={c,a}; else if (s==2) y=c; else z=c; end endmodule

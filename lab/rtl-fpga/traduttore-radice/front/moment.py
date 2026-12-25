@@ -24,7 +24,7 @@ class Moment:
         sample: the moment just before Verilator began the evaluation that this one belongs to; "before" if that was in the tick before, None if there is not one"""
         self.net, self.g, self.clock, self.inputs, self.values, self.logs, self.earlier, self.first = net, net.g, clock, inputs, values or {}, logs or {}, earlier, first
         self.inside, self.outer, self.forced, self.sample = inside, outer, forced or {}, sample
-        self.done, self.open, self.found, self.inner, self.opening, self.latched, self.copies = {}, set(), {}, {}, set(), {}, {}
+        self.done, self.open, self.found, self.inner, self.opening, self.latched, self.copies, self.olds = {}, set(), {}, {}, set(), {}, {}, {}
         self.frozen = False   # the latches still have the value of the moment before, whatever happens to the inputs
 
     def change(self, clock=None, inputs=None):
@@ -170,16 +170,26 @@ class Moment:
         try: return self.inner[v].resolve(self.net.definition(v, low, w))
         finally: self.opening.discard(v)
 
-    def held(self, v, low, w): return self.earlier.latch(v, low, w) if self.earlier else self.words(v, low, w, lambda k: self.stored(v, k))
+    def held(self, v, low, w):
+        """what these bits of a latch were worth at the moment before"""
+        if (v, low, w) not in self.olds: self.olds[v, low, w] = self.earlier.latch(v, low, w) if self.earlier else self.words(v, low, w, lambda k: self.stored(v, k))
+        return self.olds[v, low, w]
 
     # ---------- registers
     def step(self, fired, kind=None, order=None):
         """the moment after some processes have run together; fired: [(process, node that is 1 when it runs, what is known then, moment that it has seen)] in the order of
         the tree. kind: "=" or "<=" when only the variables written in that way change. order: {variable: {process: place}} for the variables whose writers have another order"""
         net, g, values, logs, forced = self.net, self.g, dict(self.values), dict(self.logs), dict(self.forced); order = order or {}
+        shares = {}   # vector -> {(from, width): bits} of the processes that write bits of their own: put together at the end, because a vector rebuilt for each of its bits takes a time that grows with the square
         jobs = [(p, f, memo, seen, v) for p, f, facts, seen in fired for memo in (dict(facts),) for v in p.runner.writes if not kind or kind in p.runner.kinds[v]]
+        fired_once = len({id(p) for p, *_ in fired}) == len(fired)
         for p, f, memo, seen, v in sorted(jobs, key=lambda j: order.get(j[4], {}).get(id(j[0]), -1)):
             if v in net.memories: logs[v] = self.joined(logs.get(v, ()), seen.memory_writes(p, v, f, logs.get(v, ())), len(self.logs.get(v, ()))); continue
+            if net.divided_up(v) and fired_once:
+                s = shares.setdefault(v, {}); x = net.next_value(p, v, 0)
+                for low, end in net.joined(p.runner.writes[v]):
+                    y = self.keep(seen.resolve(g.extract(x, low, end - low)), values, (set(), {})); s[low, end - low] = g.mux(f, g.replace(y, memo) if memo else y, g.extract(self.value(v, 0), low, end - low))
+                continue
             kept = set(), {}
             for k in net.elements(p, v):
                 x, old = seen.resolve(net.next_value(p, v, k)), values.get((v, k)); old = self.stored(v, k) if old is None else old
@@ -188,6 +198,11 @@ class Moment:
                 when = forced.get((v, k)) if (v, k) in values else (g.const(0, 1), x)
                 forced[v, k] = (g.either(when[0], f), x) if when and when[1] == x and g.value(x) is not None else None
                 values[v, k] = g.mux(f, x, old)
+        for v, s in shares.items():
+            old, at, out = self.value(v, 0), 0, []
+            for low, w in sorted(s): out += [g.extract(old, at, low - at)] * (low > at); out.append(s[low, w]); at = low + w
+            if at < g.width(old): out.append(g.extract(old, at, g.width(old) - at))
+            values[v, 0], forced[v, 0] = g.concat(out[::-1]), None
         return Moment(net, self.clock, self.inputs, values, logs, self, self.first, forced=forced, sample=self.sample)
 
     def joined(self, log, new, start):

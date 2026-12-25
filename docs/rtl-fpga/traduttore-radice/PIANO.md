@@ -5,7 +5,7 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
-> **Stato al 24/12/2026, 23:30 UTC: i difetti noti sono corretti, manca un giro di revisione pulito.** Le prime sette letture del giro 12 non erano pulite (la settima: due critici, dieci alti) e i loro rilievi sono corretti; l'ottava è da fare.
+> **Stato al 25/12/2026, 01:30 UTC: i difetti noti sono corretti, manca un giro di revisione pulito.** Le prime otto letture del giro 12 non erano pulite (l'ottava: zero critici, sette alti) e i loro rilievi sono corretti; la nona è da fare.
 > A che punto è ogni cosa: `CONSEGNA.md`. Finché il giro 12 non è pulito gli "0 sbagliati in silenzio" qui sotto valgono per i circuiti provati, non per il Verilog in generale.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -47,6 +47,7 @@ registri e memorie, bit per bit, in 3 corse da 150 tick, due delle quali rimetto
   99 ne hanno meno, 15 da 1 a 6 in più. Su 117 senza clock: 5.775 contro 6.399 (-9,8%).
 - Grandezza: 64 PicoRV32 insieme (11.905 registri, 90.608 operazioni): Verilator 31 s, traduttore 13 s (con il misuratore acceso), 359 MB. Con 16 (2.977 registri) 7 s e 0,9 s: cresce
   un po' più che in proporzione. Quando i pezzi con un clock loro sono tanti cresce di più (dalla settima lettura): 4.000 istanze di un registro 32 s, 8.000 istanze 62 s (prima 224); una tabella di 128 x 128 bit con un processo per riga 17 s (prima 234).
+  Un processo per bit o per riga (dall'ottava lettura): vettore di 2.048 bit 3,4 s (prima 248), array di 1.024 righe 1,6 s (prima 28), banco di 256 registri con 4 byte ciascuno circa 2 s (prima 54), tabella 64 x 64 con un processo per bit 15 s (prima non finiva). Resta lenta una tabella **in logica** con un `always_comb` per colonna: 64 x 64 in 57 s.
 - Dove si è cercato se esiste già: `docs/rtl-fpga/`, `lab/rtl-fpga/`, git log del ramo. Nessun altro lavoro del progetto legge l'albero di Verilator.
 
 NON verificato (lo misura questa prova): chip interi oltre a PicoRV32; codice scritto da altri mai aperto (l'esame, sezione 5.3); quanto è veloce
@@ -75,13 +76,14 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 
 | File di `front/` | Cosa fa | Righe |
 | --- | --- | --- |
-| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 198 |
-| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 662 |
+| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 217 |
+| `cxx.py` | dove il C++ di Verilator non vale quello che dice il suo albero (dall'ottava lettura) | 185 |
+| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 672 |
 | `graph.py` | le operazioni, con le semplificazioni (anche quelle che fanno costare meno il circuito nel motore) | 417 |
-| `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 125 |
-| `moment.py` | quanto valgono i fili in un momento del tick | 239 |
-| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.573 |
-| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 687 |
+| `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 131 |
+| `moment.py` | quanto valgono i fili in un momento del tick | 254 |
+| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.594 |
+| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 688 |
 | `cost.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `known.py`, `mutants.py`, `public.py`, `regress.py`, `sample.py`, `test_graph.py` | le prove | 1.521 |
 
 **Regole.**
@@ -106,7 +108,9 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
   primo fronte; reset attivi alti che devono partire da 0; registri oltre 64 bit scritti a pezzi che dipendono da sé stessi; `initial` che legge quello che un altro scrive dopo; variabili di funzione lette
   prima di avere un valore; letture e scritture oltre la fine; spostamenti troppo larghi; `0 / 0`; un latch nello stesso vettore di ciò che lo chiude; un latch in un vettore di cui lo stesso processo scrive sempre altri bit (il passo `dfg` di Verilator lo perde);
   un vettore scritto e poi riletto nello stesso processo anche in bit di altri; un salto (`return`, `break`...) da dentro un `if`; un processo con una lista di segnali incompleta che Verilator prende per logica;
-  un registro scritto con `<=` e riletto in un ciclo che Verilator tiene come ciclo (il passo `life-post` lo scrive subito); un filo letto in un processo con clock dopo aver scritto con `=` ciò di cui è fatto; una condizione, o un elemento di array, che fa un valore di 32 bit portato a più di 32 (`d & {32{op == 2}}` con `d` di 64 bit: sbaglia solo `-O0`); l'`output` di un task che richiama sé stesso (sbaglia solo `-O0`); uno spostamento `>>>` di una quantità più larga di 32 bit; una variabile letta su una strada e scritta prima, nel testo, su un'altra; una variabile con un valore da un `initial` e un altro da logica diventata costante. Una differenza con il Verilator di un cliente **senza** avviso conta come errore (sezione 5).
+  un registro scritto con `<=` e riletto in un ciclo che Verilator tiene come ciclo (il passo `life-post` lo scrive subito); un filo letto in un processo con clock dopo aver scritto con `=` ciò di cui è fatto; l'`output` di un task che richiama sé stesso (sbaglia solo `-O0`); uno spostamento `>>>` di una quantità più larga di 32 bit; una variabile letta su una strada e scritta prima, nel testo, su un'altra; una variabile con un valore da un `initial` e un altro da logica diventata costante. Una differenza con il Verilator di un cliente **senza** avviso conta come errore (sezione 5).
+  **Dall'ottava lettura c'è un controllo solo per gli errori del C++** (`cxx.py`), al posto di un avviso per ogni forma: legge l'ultimo albero di Verilator (passo `cast`), da cui il C++ esce operatore per operatore, e segue le regole del C++ sui tipi. Trova: un `int` negativo spostato a
+  destra o portato a 64 bit (`{op, diff[31]}` con `diff` differenza di due elementi piccoli di un array); un conto fatto su 32 bit dove ne servono 64 (`base ** n` con la base che vale 2); una parola di un vettore letta prima di averla scritta. Lo fa su tre modelli: quello di un cliente, lo stesso con `-O0`, quello con le variabili pubbliche; l'avviso dice quale sbaglia.
 - R6. **Asserzioni.** Sono accese, come le ha un cliente: se l'azione di un'asserzione scrive una variabile, la scrittura c'è. Quelle che solo stampano o fermano la simulazione (`$display`, `$error`, `$stop`,
   `$fatal`, `$finish`) non entrano nel circuito. Se il circuito le accende e le spegne da solo (`$asserton`, `$assertoff`, `$assertcontrol`) ci si ferma.
 - R7. **Un pezzo del traduttore che nessun circuito ha mai usato non traduce: si ferma.** `covered.py` elenca i pezzi mai eseguiti; quelli che Verilator non produce mai sono stati tolti o sono diventati una fermata.
@@ -141,7 +145,9 @@ finire oltre la fine di un elemento di array più largo di 64 bit (Verilator scr
 essere scritto in un latch, o in un processo con clock che parte prima degli altri; una variabile `const` (l'albero di Verilator non ne dice il tipo; `localparam` e `parameter` passano); un `initial` che riempie più di 131.072 posti con un
 ciclo (troppi passi); `$monitor`.
 Dalla settima lettura: una funzione che non dà mai il suo risultato, letta da qualcuno (in Verilator resta quello che c'era in memoria); due latch in fila nello stesso vettore o array (`lat[0]` aperto da `!clk`, `lat[1]` da `clk`): il messaggio dice "loop";
-un blocco di logica che scrive una riga di una tabella fatta di un vettore solo e la rilegge (`n[g] = d; if (n[g][7]) n[g][j] = 1;`). Un `specparam` si traduce, ma con le variabili pubbliche il C++ di Verilator non si compila e il banco dice "senza riferimento".
+un blocco di logica che scrive una riga di una tabella fatta di un vettore solo e la rilegge (`n[g] = d; if (n[g][7]) n[g][j] = 1;`). Un `specparam` che nessuno legge si traduce (letto in un'espressione è un numero con la virgola, e ci si ferma), ma con le variabili pubbliche il C++ di Verilator non si compila e il banco dice "senza riferimento".
+Dall'ottava lettura: `{>>{...}}` fra un array e un vettore; `wand` e `wor`, e le primitive (`primitive`) con memoria (il messaggio dice "driven by 2 processes"); `$strobe`; `.next()` e `.prev()` su un `enum` con valori grandi, e un ciclo che va avanti con `.next` ed esce con `break`; una tabella
+in un vettore solo, scritta da un processo per colonna, se l'indice della riga può andare oltre la fine (3 righe con un indice di 2 bit): l'indirizzo ricomincia da capo e può finire in un'altra colonna.
 Un avviso di troppo che resta: "a function that never gives its result" su una funzione che richiama sé stessa, chiamata sotto un `if` in un latch.
 **`--public-flat-rw`:** con questa opzione Verilator non apre nessun ciclo e il suo passo `life-post` sbaglia i registri scritti con `<=` e riletti in **ogni** ciclo, anche `for (int i...)`. Il traduttore non dà un avviso per questo: chi usa quell'opzione
 deve aggiungere `-fno-life-post`. Il riferimento del banco la aggiunge.
@@ -195,7 +201,7 @@ dello stesso tipo: quale valore si vede a metà dell'istante. Si rifà con due s
 visti fra quelli che cambiano qualcosa. **Tutti** i circuiti si confrontano anche con il Verilator di un cliente (è la regola; `FRONT_PLAIN=0` lo spegne solo per le prove di N5), e quanti hanno due risposte si scrive.
 Dal giro 11 tre generatori in più: `gen_rare.py` (asserzioni con un'azione, più scrittori con `iff`, latch aperti da un clock loro, clock dietro a logica profonda), `gen_init.py` e `gen_zero.py` (tempo zero).
 
-Dal giro 12: i 73 generatori scritti dai revisori (`casi/round12/generators/`; `e_std.py` viene dallo standard, non dal nostro codice) e `gen_twice.py`. Il difetto critico trovato nelle prime due letture era lo stesso:
+Dal giro 12: i 79 generatori scritti dai revisori (`casi/round12/generators/`; `e_std.py` viene dallo standard, non dal nostro codice) e `gen_twice.py`. Il difetto critico trovato nelle prime due letture era lo stesso:
 una variabile letta prima che ogni strada l'abbia scritta. **Cambiato metodo:** `gen_twice.py` scrive tutti i processi di due istruzioni (più altri a caso di tre e quattro) e li esegue due volte con tutti i valori: sa senza
 chiedere al traduttore quali hanno un risultato solo. La terza lettura ha mostrato che le condizioni erano solo ingressi: ora sono anche le variabili del processo stesso, e i processi passano **da 16.900 a 136.900**. Nessuno può dare un
 valore diverso da Verilator senza avviso: quelli con un risultato solo (37.088) devono essere uguali o fermarsi (si fermano i latch che si chiudono da soli), gli altri (99.812) quasi sempre si fermano.
@@ -235,7 +241,7 @@ riesce:** l'esame trova errori due volte di fila. Allora si dice a Mirco quanti,
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Traduttore, banco, generatori | fatto, circa 11 h | 5.422 righe, 2.208 sono prove e banco |
+| Traduttore, banco, generatori | fatto, circa 11 h | 5.679 righe, 2.209 sono prove e banco |
 | Raccolte ed esame (`sample.py`, `exam.py`, workflow) e correzioni | 6 h | 3-4 forme nuove da 1 h l'una (finora circa 1 ogni 1.000 circuiti nuovi, tutte nei clock e nei reset) |
 | Chip interi: elenchi dei file, `inout`, `$readmemh`, correzioni | 6 h | i 22 chip hanno cartelle diverse |
 | Regressioni N5 e conto delle operazioni | 3 h | i programmi di N5 ci sono, cambia solo il traduttore |
@@ -287,3 +293,4 @@ Tutte STIMATE.
 | 12, quinta lettura | `gstack/34`: 1 alto, 2 medi, 2 bassi; `gstack/36` (lettore a parte): 2 alti, 4 medi, 2 bassi | `gstack/35`: 1 alto, 4 medi | non pulito: 0 critici, 2 alti diversi (uno, trovato da tutti e tre, nato con la correzione della quarta). Corretti. **Cambiato metodo** per l'avviso sui cicli: prima il traduttore indovinava quali cicli Verilator lascia, ora glielo chiede; 6 generatori nuovi |
 | 12, sesta lettura | `gstack/37`: 1 alto, 2 medi, 2 bassi; `gstack/39` (lettore a parte): 3 alti, 3 medi, 1 basso | `gstack/38`: 2 alti, 3 medi, 5 bassi | non pulito: 0 critici, 6 alti diversi, uno nato con la correzione della quinta. Il solo valore nostro sbagliato era la funzione che cambia un segnale dentro `'{...}`. Corretti. `mutants.py` dall'ottava corsa non contava gli errori non visti: quei numeri non valgono e si rifanno. 9 generatori nuovi |
 | 12, settima lettura | `gstack/40`: 1 critico, 5 alti, 3 medi, 2 bassi; `gstack/42` (lettore a parte): 1 critico, 5 alti, 2 bassi | `gstack/41`: 2 alti, 3 bassi; circa 2.000 circuiti suoi, nessun valore sbagliato rispetto allo standard | non pulito: 2 critici e 10 alti diversi. I 2 critici e 3 alti sono ancora le funzioni che restano funzioni o che cambiano un segnale dentro un'espressione, come nella quinta e nella sesta: **cambiato metodo**, invece di un controllo per ogni forma una regola sola senza eccezioni (sezione 3). Sui casi noti ferma in più solo 18 circuiti, tutti scritti dai revisori per quel difetto. Corretti; 9 generatori nuovi |
+| 12, ottava lettura | `gstack/43`: 3 alti, 2 medi, 2 bassi; `gstack/45` (lettore a parte): 1 alto, 1 medio, 7 bassi | `gstack/44`: 4 alti, 2 medi; circa 1.750 circuiti suoi, nessun valore sbagliato rispetto allo standard | non pulito: 0 critici e 7 alti diversi. Quattro alti sono errori del C++ di Verilator di cui mancava l'avviso, e uno (il giudice che scusava troppo) era nato da un avviso della settima: ogni lettura trovava una forma nuova. **Cambiato metodo**: non più un avviso per ogni forma, ma un controllo solo (`cxx.py`) sull'ultimo albero di Verilator. Dà l'avviso su tutti i circuiti dei revisori che ne avevano bisogno, e ha tolto anche avvisi falsi. Due alti erano tempo: corretti |

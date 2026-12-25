@@ -1,0 +1,1 @@
+module cols32(input clk, input [4:0] i, j, input [31:0] we, input [31:0] d, output logic [31:0] q); logic [31:0][31:0] m; for (genvar g=0; g<32; g++) always_comb begin for (int r=0;r<32;r++) m[r][g] = d[(r+g)%32]; if (we[g]) m[i][g] = 1; end assign q = m[j]; endmodule

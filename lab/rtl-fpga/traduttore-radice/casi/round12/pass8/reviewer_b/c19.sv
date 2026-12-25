@@ -1,0 +1,1 @@
+module t #(parameter string M="FAST", parameter real F=2.5, localparam int K=int'(F*4))(input clk, input [7:0] a, output logic [7:0] q); if (M=="FAST") begin always_ff @(posedge clk) q<=a+K; end else assign q=0; endmodule

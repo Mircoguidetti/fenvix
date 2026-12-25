@@ -1,0 +1,1 @@
+module sa3(input clk, input [7:0] a, b, input [31:0] e, output logic [43:0] y, z); wire [31:0] t = ~32'(a==b); assign y = {12'(e), t} >> 11; wire [43:0] u = {12'(e), t}; assign z = {4'd0, u[43:4]}; endmodule

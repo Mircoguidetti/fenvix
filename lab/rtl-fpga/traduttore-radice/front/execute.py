@@ -1,6 +1,8 @@
 """Runs the statements of one process with nodes of the graph in place of numbers. What the process does is exactly what is written in the tree of
 Verilator: every operation has its own node there, with the widths and the signs already decided."""
+import functools
 import re
+from math import gcd
 
 from graph import ones
 from tree import Stop, number, place, walk
@@ -14,7 +16,6 @@ MAX_STEPS = 400_000
 MAX_OPEN = 1024     # rounds of a loop that may stop at any of them, because its condition is not a constant
 MAX_DEPTH = 100     # functions inside functions
 MAX_COLUMN = 1 << 14   # bits of a vector where the places of a column are looked for one by one
-INT64 = "a value of 32 bits made of conditions or of elements of arrays, taken to a wider one"   # an `int` in the C++ of Verilator with -O0: a negative one brings its ones along
 MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written by different processes
 MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
@@ -72,9 +73,10 @@ class Runner:
         self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.columns = {}     # Netlist.columns
-        self.strides = {}     # vector -> set of (k, r, width): written at positions that are r more than a multiple of 2**k
+        self.strides = {}     # vector -> set of (n, r, width): written at positions that are r more than a multiple of n, or at r if n is 0
         self.lanes = {}       # array -> set of (low, width) that some path may write inside any of its elements
         self.kinds = {}       # variable -> set of "=" and "<="
+        self.taken = set()    # arrays with an element that has been read, not only written
         self.reads = set()    # variables that were read before being written here
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
@@ -86,6 +88,7 @@ class Runner:
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
         self.elsewhere = set()   # read here, and written before in the text, but on another path
         self.partly, self.pieces = set(), set()   # partly: those that combinational logic has read as a whole when it had written only some of their bits; pieces: the nodes read only for a constant part of them
+        self.common = set()   # variables that other processes write too
         self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
         self.logic = False    # it runs a combinational process
@@ -214,7 +217,6 @@ class Runner:
         if t in ("EXTEND", "EXTENDS"):
             a, w = self.expr(n["lhsp"][0], st), self.width(n)
             if g.width(a) > w: raise Stop(f"{place(n)}: extension from {g.width(a)} to {w} bits")
-            if t == "EXTEND" and g.width(a) == 32 < w and is_int(n["lhsp"][0], self) and self.strange(n, INT64): return g.concat([self.unknown(w - 32), a])
             return g.extend(a, w, t == "EXTENDS")
         if t == "NOT": return self.same(n, g.invert(self.expr(n["lhsp"][0], st)))
         if t == "NEGATE": a = self.expr(n["lhsp"][0], st); return self.same(n, g.op("sub", g.width(a), [g.const(0, g.width(a)), a]))
@@ -229,7 +231,6 @@ class Runner:
             a = self.expr(n["lhsp"][0], st); r = g.extract(a, 0, 1)
             for k in range(1, g.width(a)): r = g.op("xor", 1, [r, g.extract(a, k, 1)])
             return self.out(n, r)
-        if t == "CONCAT" and self.width(n["rhsp"][0]) == 32 and is_int(n["rhsp"][0], self) and self.strange(n, INT64): a, b = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st); return self.same(n, g.concat([self.unknown(g.width(a)), b]))
         if t == "CONCAT": return self.same(n, g.concat([self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st)]))
         if t == "REPLICATE":
             a, k = self.expr(n.get("srcp", n.get("lhsp"))[0], st), g.value(self.expr(n.get("countp", n.get("rhsp"))[0], st))
@@ -312,7 +313,7 @@ class Runner:
         self.reads.add(var)
         if not isinstance(var, Local): self.after.setdefault(var, set()).update(v for v, k in self.kinds.items() if "=" in k and not isinstance(v, Local))
 
-    def array(self, n, st):
+    def array(self, n, st, writing=False):
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
         g, index = self.g, []
         while n["type"] == "ARRAYSEL": index.append(self.expr(n["bitp"][0], st)); n = n["fromp"][0]
@@ -322,7 +323,9 @@ class Runner:
         if len(index) != len(s.dims): raise Stop(f"{place(n)}: {n['name']} used with {len(index)} indexes of {len(s.dims)}")
         self.seen(var)
         if self.logic and var in self.writes and var not in st.array_now: self.elsewhere.add(var)
-        for _, where in self.loops: self.turning[where][0].add(var)
+        if not writing:
+            self.taken.add(var)
+            for _, where in self.loops: self.turning[where][0].add(var)
         if len(index) == 1: return var, self.shorter(index[0], s.dims[0])
         w = s.words().bit_length() + 1; address = g.const(0, w)
         for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
@@ -456,7 +459,7 @@ class Runner:
         t, g, s = n["type"], self.g, self.tree.shape(n.get("dtypep"))
         if s is None or not s.dims or s.words() > MAX_WHOLE: raise Stop(f"{place(n)}: whole array {n.get('name', t)} used as a value")
         if t == "CRESET": return [g.const(0, s.width)] * s.words()   # --x-initial 0
-        if t == "VARREF": var, places = self.places(n); return [self.element(st, var, a) for a in places]
+        if t == "VARREF": var, places = self.places(n); self.taken.add(var); return [self.element(st, var, a) for a in places]
         raise Stop(f"{place(n)}: array made by a {t}")
 
     def places(self, n):
@@ -546,15 +549,15 @@ class Runner:
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
             if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
             first, last = (low, low + w) if known else (self.lowest(at), self.furthest(at) + g.width(value))
-            k, r = (64, low) if known else self.steady(at); self.strides.setdefault(var, set()).add((k, r, w))
-            if self.logic and not known and w < 1 << k and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
-                for x in range(first + (r - first) % (1 << k), min(last, s.width), 1 << k): self.note(var, x, min(w, s.width - x), later)
+            every, r = (0, low) if known else self.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
+            if self.logic and var in self.common and not known and w < every and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
+                for x in range(first + (r - first) % every, min(last, s.width), every): self.note(var, x, min(w, s.width - x), later)
             elif first < s.width: self.note(var, first, min(last, s.width) - first, later)
             (st.later if later else st.now)[var] = new
             if not later: st.bound |= {var}
             for _, where in self.loops if later else (): self.turning[where][1].add(var)
         elif t == "ARRAYSEL":
-            var, address = self.array(n, st); s = self.shape(var); v = g.value(address)
+            var, address = self.array(n, st, True); s = self.shape(var); v = g.value(address)
             if v is not None and v >= s.words(): return
             fixed = at is None or g.value(at) is not None; start = g.value(at) if fixed and at is not None else 0; size = min(w, s.width - start) if fixed and at is not None else s.width   # the bits of the element
             if size > 0:
@@ -577,15 +580,22 @@ class Runner:
         else: raise Stop(f"{place(n)}: assignment to a {t}")
 
     def steady(self, i):
-        """(k, the last k bits of a position), for the bits that never change: the column of a table when only the row does"""
+        """(n, r) if a position is always r more than a multiple of n: the column of a table when only the row changes. n = 0: it is always r; n = 1: nothing is known"""
         g = self.g; op, w, args, numbers = g.nodes[i]
-        if op == "const": return w, numbers[0]
+        if op == "const": return 0, numbers[0]
         if op == "concat":
-            k, r = self.steady(args[-1])
-            if k == g.width(args[-1]) and len(args) > 1: k2, r2 = self.steady(args[-2]); return k + k2, r2 << k | r
-            return k, r
-        if op != "add": return 0, 0
-        parts = [self.steady(a) for a in args]; k = min(x for x, _ in parts); return k, sum(r for _, r in parts) & (1 << k) - 1
+            n, r = 0, 0
+            for a in args: n2, r2 = self.steady(a); n, r = self.plus((n << g.width(a), r << g.width(a)), (n2, r2))
+            return n, r
+        if op == "mux": (n, r), (n2, r2) = self.steady(args[1]), self.steady(args[2]); n = gcd(n, n2, abs(r - r2)); return n, r % n if n else r
+        if op == "extract" and numbers[0] == 0: x, top = self.steady(args[0]), g.highest(args[0])
+        elif op == "add": x, top = functools.reduce(self.plus, (self.steady(a) for a in args)), sum(g.highest(a) for a in args)
+        elif op == "mul" and any(g.value(a) for a in args): c, a = sorted(args, key=lambda a: g.value(a) is None); c = g.value(c); (n, r), top = self.steady(a), c * g.highest(a); x = n * c, r * c
+        else: return 1, 0
+        n = x[0] if top < 1 << w else gcd(x[0], 1 << w); return n, x[1] % n if n else x[1]   # what goes past the end comes in again from 0
+
+    @staticmethod
+    def plus(a, b): n = gcd(a[0], b[0]); return n, (a[1] + b[1]) % n if n else a[1] + b[1]
 
     def apart(self, n):
         """statements that stay inside of an expression may write only the variables of their own function. For any other one the C++ compiler chooses if the rest of the expression reads it before

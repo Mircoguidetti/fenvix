@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a[4], input [1:0] s, output logic [7:0] y, output logic [7:0] mx); function automatic logic [7:0] mxf(input logic [7:0] v[4]); mxf=v[0]; for (int i=1;i<4;i++) if (v[i]>mxf) mxf=v[i]; endfunction assign mx=mxf(a); always_ff @(posedge clk) y<=a[s]; endmodule

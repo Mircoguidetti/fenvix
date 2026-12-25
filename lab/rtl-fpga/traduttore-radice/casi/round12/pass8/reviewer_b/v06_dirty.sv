@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] i, output o, output logic p); logic [64:0] a,b; logic c; assign o = 1'((a + b) >> 64) ^ c; always @(posedge clk) begin a<={i[0],32'b0,i}; b<={i[1],32'b0,~i}; c<=i[2]; p<=o; end endmodule

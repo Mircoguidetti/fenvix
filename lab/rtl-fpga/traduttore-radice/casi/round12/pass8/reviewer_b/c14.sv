@@ -1,0 +1,1 @@
+module t(input clk, rst, output logic [3:0] a, output logic [15:0] h); logic [3:0] l; always_ff @(posedge clk) begin if (rst) l<=4'h1; else l<={l[2:0],l[3]^l[2]}; end always_comb begin h='0; h[l]=1; a=l; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input signed [31:0] d, input signed [62:0] e, input [6:0] s, output [7:0] y, z, output [39:0] w); wire [63:0] sh=64'(s); wire [95:0] sx=96'(s); assign y=8'(d>>>sh); assign z=8'(d>>>sx); assign w=40'(e>>>sh); endmodule

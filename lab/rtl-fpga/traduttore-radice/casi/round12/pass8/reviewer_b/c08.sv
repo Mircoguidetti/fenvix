@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] we, input [1:0] i, input [26:0] d, output logic [26:0] o); logic [26:0] m [4]; for (genvar b=0;b<3;b++) begin : l always_ff @(posedge clk) if (we[b]) m[i][b*9+:9] <= d[b*9+:9]; end always_ff @(posedge clk) o<=m[i]; endmodule

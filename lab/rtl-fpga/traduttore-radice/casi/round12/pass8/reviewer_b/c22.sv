@@ -1,0 +1,2 @@
+module dp #(parameter A=10,W=16)(input clka,clkb,input wea, input [A-1:0] aa,ab, input [W-1:0] d, output reg [W-1:0] qa,qb); reg [W-1:0] ram[(1<<A)-1:0]; integer i; initial for (i=0;i<(1<<A);i=i+1) ram[i]={W{1'b0}}; always @(posedge clka) begin if (wea) ram[aa]<=d; qa<=ram[aa]; end always @(posedge clkb) qb<=ram[ab]; endmodule
+module t(input clk, input we, input [9:0] a,b, input [15:0] d, output [15:0] q,r); dp u(.clka(clk),.clkb(~clk),.wea(we),.aa(a),.ab(b),.d(d),.qa(q),.qb(r)); endmodule

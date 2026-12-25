@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output [3:0] x, output [3:0] b, output [7:0] s); assign b = signed'(x) >>> 2; assign x = {a[2:0], b[3]}; wire logic [7:0] q; assign q = {signed'(-{2'b0, q[1:0]}) >>> 2, q[7:6], a[1:0]}; assign s=q; endmodule
