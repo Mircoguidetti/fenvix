@@ -205,19 +205,28 @@ def main():
         target = [g for g in wanted if g.split(".")[-1] in e]
         assert target, f"no property {e}"
         with mp.get_context("spawn").Pool(1, guard) as pool:
+            def leave(code):                    # not through the pool's own way out, which now and then never ends
+                sys.stdout.flush()
+                for p in pool._pool:
+                    p.kill()
+                os._exit(code)
             every, limit = sorted(x for v in groups.values() for x in v), int(opt["-t"])
-            ask = lambda name, ids, near: pool.apply_async(prove, [(smt2, top, k, opt["-s"], limit, name, ids, [], every, inner, [], near, None)]).get(limit + 150)     # a worker that dies never answers
+            def ask(name, ids, near):
+                try:
+                    return pool.apply_async(prove, [(smt2, top, k, opt["-s"], limit, name, ids, [], every, inner, [], near, None)]).get(limit + 150)
+                except mp.TimeoutError:         # a worker that dies never answers, and the pool cannot be closed either
+                    print("NOT SEEN (the solver died)"); leave(1)
             hint = [g for g in groups if opt["--hint"] and bare(g).split(".")[-1] in opt["--hint"].split(",")]
             for g in target + hint:             # the property meant for the fault, then the inner one where it is likely to be seen
                 res = ask(g, wanted[g], ((), ()))
                 if res[1] == "NOT INDUCTIVE":
-                    print(f"SEEN by {g}" + ("" if g in target else f", not by {'/'.join(target)}")); return 0
+                    print(f"SEEN by {g}" + ("" if g in target else f", not by {'/'.join(target)}")); leave(0)
             res = ask(ANY, every, (every, []))  # else the proof breaks in what it rests on
             broken = sorted({bare(h) for h, i in full if str(i) in res[3].split(",")})
             hit = [h for h in broken if h.split(".")[-1] in e]       # the target breaks too, but together with an inner one
             say = f"SEEN by {' '.join(hit)}, together with {' '.join(h for h in broken if h not in hit)}" if hit else f"SEEN by {' '.join(broken[:6])}, not by {'/'.join(target)}"
             print(say if res[1] == "NOT INDUCTIVE" else f"NOT SEEN ({res[1]})")
-        return 0
+            leave(0)
     bad, last = 0, int(opt["-t"])
     first = min(last, int(opt["-1"]))
     # two rounds: a short one, then what is left with all the time, the properties inside a loop one copy at a time

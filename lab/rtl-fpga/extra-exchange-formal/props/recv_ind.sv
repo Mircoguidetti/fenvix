@@ -429,6 +429,8 @@ module recv_ind (
   wire same_h = dut.h_lot == td[0][79:64] && dut.h_run == td[0][95:80] && dut.h_k == td[0][127:96] && dut.h_n == n0;
   wire [BB:0] i_x = xa - ta[0] - 1'b1, i_r = dut.r - ta[0] - 1'b1;
   always_comb if (started) begin
+    if (dut.verify) i_vr: assert (dut.m_rest == 0);
+    if (dut.verify && dut.v_p == wp) i_vp: assert ((kh ? k_pos : pn[0]) == m_pos + 24'(dut.pend));      // the next line of p is the one after the message
     if (dut.midway) i_mpos: assert (NK.pos == m_pos + 24'(dut.pend));
     if (!p_on) i_off: assert (!h0 && !l1 && !c_act);
     i_h0: assert ((!h0 || st[0] == PP || (good[0] && st[0] >= C)) && (!l1 || st[1] == PP || (good[1] && st[1] >= C)) && (!l1 || h0));
