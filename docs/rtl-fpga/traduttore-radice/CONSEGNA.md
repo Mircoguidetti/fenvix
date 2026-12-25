@@ -116,5 +116,5 @@ python3 -I fuzz.py 200 11000000 0/1 4 twice         # processi che rileggono le 
 **Corsa su GitHub:** parte da sola quando un push cambia `github/corsa.txt` o `github/parti.json` (40 parti, 16 insieme). Per leggerla: `casi/round11/tools/pull.sh NUMERO` scarica i registri, `tot.py NUMERO` fa i totali, `bad.sh NUMERO` stampa le righe
 non uguali (cambiare prima i percorsi `/tmp/cr/b3` dentro). I totali sono in `casi/round11/github_runs/totals.txt` (corse 1-5) e `casi/round12/github_runs/totals.txt` (dalla 6).
 
-**Regole da non dimenticare:** scrivere solo in `lab/rtl-fpga/traduttore-radice/` e `docs/rtl-fpga/traduttore-radice/`; non toccare `converti.py`, `n5-clock/`, `g1-g2/`, `g0-u0/`, `fase1/`; Verilator non si modifica;
+**Regole da non dimenticare:** scrivere solo in `lab/rtl-fpga/traduttore-radice/` e `docs/rtl-fpga/traduttore-radice/` (e, se il ramo cambia nome, la riga `branches:` di `.github/workflows/traduttore-radice.yml`); non toccare `converti.py`, `n5-clock/`, `g1-g2/`, `g0-u0/`, `fase1/`; Verilator non si modifica;
 i file di ChiBench dal numero 4.000 in poi (ordine con seme 20261223) non si aprono prima dell'esame.

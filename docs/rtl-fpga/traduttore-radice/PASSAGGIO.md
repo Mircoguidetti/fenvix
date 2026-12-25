@@ -58,7 +58,7 @@ I tre `.diff` hanno in comune il contatore (9) e la riga di `about` (8): si appl
 - **Molte parti saranno "failure" ed è previsto.** È la prima volta che i casi noti si giudicano anche contro `-O0`: circuiti segnati `same` in `known.tsv` diventano `two answers` con un avviso giusto (12 nelle prime 4 parti). Quelle righe
   (`CASE ... | two answers instead of same`) vanno guardate e l'esito in `known.tsv` va riscritto. **Si riscrivono solo le righe `two answers instead of same`.** Le altre sono rilievi aperti: l'esito atteso resta com'è.
   **Da qui in poi gli esiti di `known.tsv` valgono con `FRONT_PLAIN=all`**, come li giudicano `corsa.txt` e `corsa_intera.txt`: dopo averli riscritti, `known.py` da solo (modo normale) darà degli "instead of" che non sono errori. `env.sh` accende `FRONT_PLAIN=all`.
-- **Righe da non riscrivere, già viste:** `round12/pass10/reviewer_a/w04.sv` (rilievo 11) e `v14.sv` (rilievo 12); `round12/pass9/reviewer_b/v_g3_comb.sv` è `unwarned` invece di `two answers`. È il rilievo 5: con `reviewer_b.diff` torna `two answers` (provato da chi ha riletto questo file). L'esito atteso non va cambiato.
+- **Righe da non riscrivere, già viste:** `round12/pass10/reviewer_a/w04.sv` (rilievo 11) e `v14.sv` (rilievo 12), e quando usciranno `pos_800400009.sv` e `pos_800400014.sv` (rilievo 12, secondo `gstack/57`); `round12/pass9/reviewer_b/v_g3_comb.sv` è `unwarned` invece di `two answers`. È il rilievo 5: con `reviewer_b.diff` torna `two answers` (provato da chi ha riletto questo file). L'esito atteso non va cambiato.
 - Ogni push che cambia `github/corsa.txt` o `github/parti.json` fa partire una corsa nuova e **cancella quella in corso sullo stesso ramo**. I semi usati non si riusano.
 
 ## I prossimi passi, in ordine
@@ -92,7 +92,7 @@ Se il repository non sta in `/home/claude/fenvix`: `export FENVIX=CARTELLA` prim
 | `pass.py FILE TOP` | dice quale passo di Verilator, spento, toglie la differenza con il modello di un cliente |
 | `snap.sh NOME`, `cmpo.py A B` | traduce tutti i casi noti (circa 20 minuti) in `/tmp/o2_NOME.txt` con una copia di `front/` (usa `outs2.py`), poi `python3 /tmp/cmpo.py /tmp/o2_A.txt /tmp/o2_B.txt` confronta. Alla fine il file deve avere 6.305 righe; se cambia solo il nome del registro in un messaggio di fermata non è una differenza; se resta vuoto, guardare `/tmp/o2_NOME.err`. Una copia di `front/` messa altrove ha bisogno di `n5-clock` e `fase1` due cartelle sopra: `snap.sh` fa i collegamenti |
 | `add11.py ELENCO USCITA` | giudica righe nel formato di `known.tsv` e ci scrive l'esito |
-| `un.py`, `kl.py`, `ed.py`, `corsa.py`, `doc_piano.py` | quali nomi non hanno avviso; rigiudica righe di `known.tsv` (`write` riscrive l'esito: **mai** per le righe "written over" e "no witness", che hanno bisogno di `known.py`); sostituzioni esatte; riscrive `corsa.txt` (**prima** cambiare lì semi, elenco e seconda riga); rimette i numeri di righe in `PIANO.md` |
+| `un.py`, `kl.py`, `ed.py`, `corsa.py`, `doc_piano.py` | quali nomi non hanno avviso; rigiudica righe di `known.tsv` (`write` riscrive l'esito: **mai** per le righe "written over" e "no witness", che si giudicano con `known.py`, anche lì senza `write`); sostituzioni esatte; riscrive `corsa.txt` (**prima** cambiare lì semi, elenco e seconda riga); rimette i numeri di righe in `PIANO.md` |
 
 ## Trappole che non sono scritte altrove
 
