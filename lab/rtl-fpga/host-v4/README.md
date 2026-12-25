@@ -2,7 +2,7 @@
 
 The core of the host program (`../runtime-host`) knows names, snapshots, deposits and benches; this folder knows the machine: it checks an
 ISA v4 program (V = 1), builds the words that load it, finds the alternating places, runs it with batches and credits, on 1-8 FPGAs.
-Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`. Contract: `docs/rtl-fpga/isa-v4/ISA-v4.md`. Exchange: `docs/rtl-fpga/scambio-pcim/SCAMBIO.md`.
+Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` there. Contract: `docs/rtl-fpga/isa-v4/ISA-v4.md`. Exchange: `docs/rtl-fpga/scambio-pcim/SCAMBIO.md`.
 
 | File | What |
 | --- | --- |
