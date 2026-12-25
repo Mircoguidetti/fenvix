@@ -125,7 +125,7 @@ index d311887beb52f685eef1aba8b342ebab6af7f21d..37daa94b4766f50b52ee8e08a7ad11af
          yield name, once(f)
      for n in fixed[50:]:
 diff --git a/lab/rtl-fpga/compilatore-v4/fronte.py b/lab/rtl-fpga/compilatore-v4/fronte.py
-index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b8070c63075 100644
+index cb97e0ddedb731880761adc6e3256aebc965acf1..260e1da48fc6368181cf5a9da2b6fc201d7f4255 100644
 --- a/lab/rtl-fpga/compilatore-v4/fronte.py
 +++ b/lab/rtl-fpga/compilatore-v4/fronte.py
 @@ -23,6 +23,7 @@ import dividi_fpga as DF
@@ -136,15 +136,7 @@ index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b80
  from legalizza import CAMPI_REG
  
  
-@@ -48,6 +49,7 @@ class Fronte:
-     def __init__(self):
-         self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = 1, [], {}, None, [], {}
-         self.images, self.letture, self.derivati, self.di = {}, {}, [], None    # contenuto delle memorie, letture anticipate, come rifarle, il FNX-IR da cui sono prese
-+        self.big = {}                                                      # le memorie tagliate: chi unisce le parti le riunisce (`split_memories.join`)
-         self.chip = None                                                   # il FNX-IR che si divide: con i registri delle letture anticipate
- 
- 
-@@ -71,14 +73,16 @@ def divisione_da_file(nome, F):
+@@ -71,14 +72,16 @@ def divisione_da_file(nome, F):
      return divisione
  
  
@@ -165,7 +157,7 @@ index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b80
      if nome is None:
          return W
      with open(nome, 'wb') as fh:
-@@ -93,6 +97,14 @@ def valori_letti(W):
+@@ -93,6 +96,14 @@ def valori_letti(W):
      return letti | {x for _n, _w, xs in W.uscite for x in xs}
  
  
@@ -180,7 +172,7 @@ index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b80
  def memory_groups(g, d):
      """what moves between FPGAs together with a memory: -> ([(words of each memory, sinks, operations, FPGA)], operations of nobody in each FPGA). Two
      sinks are together when both read the same memory in their cone, as in `dividi_fpga`. First the group with the biggest memory: with N 1 it decides how
-@@ -122,7 +134,7 @@ def memory_groups(g, d):
+@@ -122,7 +133,7 @@ def memory_groups(g, d):
                  father[find(key)] = find(DF.chiave(g, 'm', g.nodi[x][2][0]))
      words, together = collections.defaultdict(list), collections.defaultdict(list)
      for x in g.mems.values():
@@ -189,7 +181,7 @@ index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b80
      for key, values in sinks:
          together[find(key)].append((key, values))
      groups, free = [], [set(x) for x in d.ops]
-@@ -233,12 +245,14 @@ def con_contenuto(r):
+@@ -233,12 +244,14 @@ def con_contenuto(r):
          return h and h.with_images({d['nome']: fisse[d['nome']] for d in h.mems.values() if d['nome'] in fisse})
      r.chip, r.pezzi = metti(r.chip), [metti(h) for h in r.pezzi]
      for q in r.fpga:
@@ -207,11 +199,11 @@ index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b80
      divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
      cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
      fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
-@@ -247,10 +261,11 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+@@ -247,10 +260,11 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
      if images:
          f, r.images = f.take_images()                                          # i passi lavorano sul circuito senza contenuto; `con_contenuto` lo rimette
      f, r.info['catene'] = catene_mux.catene_mux(f)
-+    r.big = split_memories.big(f) if split else {}
++    r.big = split_memories.big(f)
      if F == 1:
          r.pezzi, r.chip = [f], f
          r.stati = {x['nome']: (x['larghezza'], x['init'], 0) for x in f.regs.values()}
@@ -220,16 +212,18 @@ index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b80
          r.info.update(lette=0, non_lette=0, caselle=[0])
          con_contenuto(r)
          return r
-@@ -262,7 +277,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+@@ -262,8 +276,8 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
          g, letture = ANT.anticipa(f, solo=separate_reads(f))
      d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
      if not divisione:
 -        there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
+-        if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
 +        there = [[w for i, x in g.mems.items() if d.fpga_mem[i] == p for w in words_of(x)] for p in range(F)]
-         if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
++        if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # no room for one alone: nothing to look for
              detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
              other, tried = spread_memories(g, d, fits), [(g, d)]
-@@ -294,7 +309,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+             few = letture if other else separate_reads(f)
+@@ -294,7 +308,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
      vive = [p for p in range(F) if r.pezzi[p] is not None]
      if cartella and processi > 1:
          nomi = {p: os.path.join(cartella, f'w{p}.pkl') for p in vive}
@@ -238,7 +232,7 @@ index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b80
              pass
          Ws = {}
          for p in vive:
-@@ -302,7 +317,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+@@ -302,7 +316,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
                  Ws[p] = pickle.load(fh)
              os.remove(nomi[p])
      else:

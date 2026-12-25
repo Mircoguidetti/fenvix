@@ -20,18 +20,18 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 | --- | --- | --- |
 | 1 | 131.072 × 76 bit con un'immagine contro Verilator 5.054, 200 cicli dal ciclo 0, letture e scritture ai due lati di ogni confine; la memoria intera confrontata a metà e alla fine | 0 differenze: compilatore v4 e fase 2 con 1 e 2 FPGA, corsia con 1. Con 2 FPGA c'è una lettura anticipata della memoria divisa |
 | 2 | 11 circuiti, uno per forma (fra cui profondità dispari, più porte, scritture a byte, solo lettura, indirizzo stretto, sola larghezza, due memorie grandi, senza immagine) | 55 programmi (compilatore v4 e fase 2 con 1 e 2 FPGA, corsia), 200 o 300 cicli, la memoria intera a metà e alla fine: 0 differenze |
-| 2b | circuiti a caso con banchi da 2 a 64 voci, tutte le voci toccate | interprete 5.300 circuiti, compilatore v4 66, fase 2 66, corsia 66, fase 3 6: 0 sbagliati |
+| 2b | circuiti a caso con banchi da 2 a 64 voci, tutte le voci toccate | interprete 5.300 circuiti, compilatore v4 466, fase 2 466, corsia @LANE@, fase 3 6: 0 sbagliati |
 | 2c | chi non chiede il taglio, e chi lo chiede ma non rimette insieme i pezzi | tutti fermi con un messaggio (29 casi; 21 chiamate di `prepara` trovate nel repository) |
-| 2d | con una memoria in ogni core, tante piccole e una grande a pezzi: se il posto c'è si trova (`placement.py`) | 20.000 elenchi a caso, 0 sbagliati; senza memorie tagliate la risposta è quella di prima |
+| 2d | con una memoria in ogni core, tante piccole e una grande a pezzi: se le piccole riempiono al massimo metà del posto che resta, il posto si trova (`placement.py`). Con i core quasi pieni il compilatore può fermarsi anche se un incastro c'è: ferma, non sbaglia | 20.000 elenchi a caso, 0 sbagliati; senza memorie tagliate la risposta è quella di prima |
 | 3 | da fuori una memoria sola: guscio UVM e nomi, libreria dell'host (lettura, deposito a cavallo dei confini, fotografia, seconda immagine, anche con i controlli di memoria del compilatore C), modello del core v4, `run_model` di lr10 | 0 errori |
 | 3b | 18 documenti con i pezzi sbagliati, davanti a 4 lettori | tutti rifiutati |
 | 3c | i lettori di ieri davanti a un programma nuovo (fase 2, fase 3, C++, nomi UVM, host, v4, v5) e quelli di oggi che non conoscono i pezzi (`carica4`, `chip4`, `fast_run`) | tutti fermi |
 | 4 | un secondo file senza ricompilare | uguale a Verilator rilanciato con quel file, in ogni strada della prova 1 e 2 |
 | 5 | velocità | tabella sotto |
-| 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | 178 circuiti del traduttore, 157 si traducono: 0 diversi, compresi i rifiuti; quello con una memoria grande è contato a parte |
-| 6b | le prove che le cartelle toccate hanno già, dopo ogni modifica | @OWNERS@ |
+| 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | 1.130 circuiti del traduttore, 1.042 si traducono, 31 con un'immagine: 0 diversi, compresi i rifiuti; l'unico con una memoria grande è contato a parte |
+| 6b | le prove che le cartelle toccate hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), tutte prima e dopo (`every_test.py`) | @OWNERS@ |
+| 6c | un guasto alla volta in ogni riga nuova, visto dalle prove che restano ai padroni (`owners_faults.py`) | compilatore @COMP@; corsia 10 su 10; host @HOST@ |
 | 7 | guasti messi apposta, uno alla volta: pezzo sbagliato, confine spostato di uno, immagine nel pezzo accanto, bit alto perso, fetta scambiata, abilitazione persa | 35 guasti, 35 visti per il motivo giusto |
-| 7b | la libreria dell'host: ogni guasto possibile in ogni riga nuova, con le prove sue, che ora hanno anche memorie a pezzi | @HOST@ |
 | 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati |
 
 ## Quanto rallenta
@@ -53,7 +53,7 @@ PicoRV32 con la memoria dentro, griglia di 12 × 8 core, memorie in un core su 4
 ## Trovato strada facendo
 - **La libreria dell'host rifiutava un programma buono:** una memoria larga ma con meno di 32.768 voci (sola larghezza), se nessun core del programma usa tutta la sua memoria. Trovato dalla prova 3 e corretto.
 - **Con una memoria in ogni core (il modo di serie del compilatore della corsia) le piccole prendevano i core vuoti uno alla volta** e per un pezzo pieno non ne restava nessuno: rifiutato un chip che stava in un quarto dello spazio. Trovato dal revisore e corretto; vale solo quando c'è una memoria tagliata, così gli altri circuiti hanno lo stesso programma di prima.
-- **Tre prove di altri cercavano righe che abbiamo cambiato** e si sarebbero fermate dopo l'innesto (guasti dell'host, guasti della fase 2, un guasto del compilatore con i lotti). Trovato da gstack; adattate, e ora un programma (`owners_faults.py`) controlla tutti gli elenchi di guasti del progetto.
+- **Alcune prove di altri si sarebbero fermate dopo l'innesto:** cercavano una riga cambiata (guasti dell'host, della fase 2, del compilatore con i lotti, 5 righe di `mutants.txt`) o ricordavano il rifiuto di ieri (una riga di `golden.txt` su 553). Trovato dalle revisioni; adattate tutte, e ora due programmi lo controllano da soli.
 - **Il compilatore con i lotti conta le parole di ogni memoria per spargerle fra le FPGA:** una memoria grande va contata pezzo per pezzo, se no non cerca. È nella modifica 2 riscritta per lui.
 - Il modello C++ dentro la prova copia tutte le memorie a ogni ciclo: con memorie da 1 MiB è lento quando gli si chiede lo stato intero. Non cambia i valori.
 
@@ -70,7 +70,7 @@ Sei modifiche in `lab/rtl-fpga/big-memories/patches/`, da applicare in ordine **
 | 6 | libreria dell'host | programma host |
 
 **Come sta oggi** (`graft_check.sh`, 25/12, ramo comune 18214cd9):
-- sul ramo comune con le modifiche 1-6 delle memorie da file entrano tutte e sei; nessun conflitto nuovo con i nove rami provati;
+- sul ramo comune con le modifiche 1-6 delle memorie da file entrano tutte e sei; con i nove rami provati un solo conflitto nuovo, una riga di `golden.txt` con il compilatore con i lotti, già risolto nella modifica riscritta per lui;
 - sul compilatore con i lotti (33cb4d88), dove andranno davvero, la 2 non entra in `compila4.py` e `fronte.py`: è già riscritta in `ported/2-compiler.patch`, entra, e sopra passano 28 prove contro Verilator e 40 circuiti a caso (0 sbagliati);
 - la 7 delle memorie da file (il traduttore) non entra ancora, per conto suo: è già noto al suo thread. Senza la 7 le memorie grandi **senza** immagine funzionano lo stesso.
 

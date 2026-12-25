@@ -126,7 +126,7 @@ index 9e1f2281ec13d13d2c910a90aa99d985f0b748f3..408dbf7739f7683f4ee1c50552930a24
          yield name, once(f)
      for n in fixed[50:]:
 diff --git a/lab/rtl-fpga/compilatore-v4/fronte.py b/lab/rtl-fpga/compilatore-v4/fronte.py
-index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94c75140bf 100644
+index 10491e092f482e04f8ba080f2e19b57532814e3a..ee4fb9fb8faed8944373eeddc957a649e3409976 100644
 --- a/lab/rtl-fpga/compilatore-v4/fronte.py
 +++ b/lab/rtl-fpga/compilatore-v4/fronte.py
 @@ -20,6 +20,7 @@ import dividi_fpga as DF
@@ -137,15 +137,7 @@ index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94
  from legalizza import CAMPI_REG
  
  
-@@ -40,6 +41,7 @@ class Fronte:
-     def __init__(self):
-         self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = 1, [], {}, None, [], {}
-         self.images, self.letture, self.derivati, self.di = {}, {}, [], None    # contenuto delle memorie, letture anticipate, come rifarle, il FNX-IR da cui sono prese
-+        self.big = {}                                                      # le memorie tagliate: chi unisce le parti le riunisce (`split_memories.join`)
-         self.chip = None                                                   # il FNX-IR che si divide: con i registri delle letture anticipate
- 
- 
-@@ -62,14 +64,16 @@ def divisione_da_file(nome, F):
+@@ -62,14 +63,16 @@ def divisione_da_file(nome, F):
      return divisione
  
  
@@ -166,7 +158,7 @@ index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94
      if nome is None:
          return W
      with open(nome, 'wb') as fh:
-@@ -92,12 +96,14 @@ def con_contenuto(r):
+@@ -92,12 +95,14 @@ def con_contenuto(r):
          return h and h.with_images({d['nome']: fisse[d['nome']] for d in h.mems.values() if d['nome'] in fisse})
      r.chip, r.pezzi = metti(r.chip), [metti(h) for h in r.pezzi]
      for q in r.fpga:
@@ -184,11 +176,11 @@ index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94
      divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
      cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì."""
      r = Fronte()
-@@ -105,10 +111,11 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+@@ -105,10 +110,11 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
      if images:
          f, r.images = f.take_images()                                          # i passi lavorano sul circuito senza contenuto; `con_contenuto` lo rimette
      f, r.info['catene'] = catene_mux.catene_mux(f)
-+    r.big = split_memories.big(f) if split else {}
++    r.big = split_memories.big(f)
      if F == 1:
          r.pezzi, r.chip = [f], f
          r.stati = {x['nome']: (x['larghezza'], x['init'], 0) for x in f.regs.values()}
@@ -197,7 +189,7 @@ index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94
          r.info.update(lette=0, non_lette=0, caselle=[0])
          con_contenuto(r)
          return r
-@@ -134,7 +141,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+@@ -134,7 +140,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
      vive = [p for p in range(F) if r.pezzi[p] is not None]
      if cartella and processi > 1:
          nomi = {p: os.path.join(cartella, f'w{p}.pkl') for p in vive}
@@ -206,7 +198,7 @@ index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94
              pass
          Ws = {}
          for p in vive:
-@@ -142,7 +149,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+@@ -142,7 +148,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
                  Ws[p] = pickle.load(fh)
              os.remove(nomi[p])
      else:

@@ -13,7 +13,7 @@ import sys
 import time
 
 F2, F3, V4 = 'fase2/compilatore/test', 'fase3/modello/test', 'compilatore-v4'
-TESTS = [('fase1/test', f'test_{x}.py') for x in ('lettore', 'operazioni', 'memorie', 'istanze', 'errori', 'albero_c0', 'divisore', 'banco', 'misura')]
+TESTS = [('fase1/test', 'test_lettore.py')]
 TESTS += [(F2, f'test_{x}.py') for x in ('anticipa', 'casi_fase1', 'catene_mux', 'compila', 'compila_fase1', 'compila_fpga', 'costo', 'legalizza', 'registri', 'sposta', 'guasti_compila',
                                          'guasti_fpga', 'guasti_legalizza', 'guasti_registri', 'guasti_sposta')]
 TESTS += [('fase2/motore/test', f'test_{x}.py') for x in ('isa', 'modello', 'guasti')]
@@ -27,7 +27,8 @@ TESTS += [('core-v4', 'prove_modello.py'), ('core-v4', 'prove4.py --veloce --pro
           ('g1-g2', 'prova_segno.sh NEW')]
 TESTS += [('lane-compiler', 'tests.py')] + [('lane-compiler', f'proofs.py {p} --processes 2 --count {n}') for p, n in (('p1', 60), ('p2', 60), ('p3', 40), ('p5', 40), ('p6', 40), ('p9', 8))]
 TESTS += [('runtime-host', 'tests/run_tests.py --processes 2')]
-LEFT_OUT = {'fase1/prova_*, fase2/modello/prova_*, fase3/programmi/prova_v2.py, test_confronto_verilator.py, g1-g2/prova_pico.sh and prova_vecchio.sh': 'they want PicoRV32 or Rocket translated and compiled',
+LEFT_OUT = {'fase1/test, the others': 'no file they read has changed: change 1 only adds split_memories.py, that nobody there uses',
+            'fase1/prova_*, fase2/modello/prova_*, fase3/programmi/prova_v2.py, test_confronto_verilator.py, g1-g2/prova_pico.sh and prova_vecchio.sh': 'they want PicoRV32 or Rocket translated and compiled',
             'lr10-program/*.sh and faults.py': 'they want LR10; run_model.cpp is in runner.py',
             'compilatore-v4/prove.py guasti, coverage_check.py mutants, lane-compiler/mutations.py, runtime-host/tests/faults.py': 'owners_faults.py: every text is still there, and every new line is broken'}
 
@@ -59,12 +60,10 @@ def main():
         with open(out + '.log', encoding='utf-8', errors='replace') as h:
             last = (h.read().strip().split('\n') or [''])[-1]
         return code, last[:170], round(time.time() - began)
-    jobs = [(i, t, side) for i, t in enumerate(tests) for side in ('before', 'after')]
+    both = lambda x: [one((*x, side)) for side in ('before', 'after')]                      # one after the other: many write in the same place of /tmp
     bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
-        done = pool.map(one, jobs)
-        for _i, t, _side in jobs[::2]:
-            x, y = next(done), next(done)
+        for t, (x, y) in zip(tests, pool.map(both, enumerate(tests))):
             wrong = y[0] != 0 and x[0] == 0
             bad += wrong
             print('BAD' if wrong else 'OK ' if y[0] == 0 else 'fails in both', '/'.join(t), f'{x[2]} s, {y[2]} s:', y[1], *([f'(before: {x[0]}, {x[1]}; now {y[0]})'] if y[0] else []), flush=True)

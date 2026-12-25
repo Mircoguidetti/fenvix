@@ -35,6 +35,9 @@ def build(folder, base, only, at):
     r = subprocess.run([sys.executable, '-I', os.path.join(HERE, '..', 'memory-images', 'build_tree.py'), folder, *(['--at', at] if at else [])])
     if r.returncode:
         sys.exit(r.returncode)
+    objects = os.path.abspath(os.path.join(HERE, git(HERE, 'rev-parse', '--git-common-dir').decode().strip(), 'objects'))
+    with open(os.path.join(folder, '.git', 'objects', 'info', 'alternates'), 'w', encoding='utf-8') as h:       # some tests of the compiler read old commits of the project
+        h.write(objects + '\n')
     git(folder, 'add', '-A')
     git(folder, '-c', 'user.name=build_tree', '-c', 'user.email=build_tree@localhost', 'commit', '-q', '-m', 'memory images')
     for i, (name, _paths) in enumerate(PATCHES, 1):
