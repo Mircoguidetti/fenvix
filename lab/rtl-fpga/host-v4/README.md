@@ -26,11 +26,18 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`. Contract: `docs/rtl-fpga/isa
     python3 src/make_isa_table.py --check
     python3 tests/loader.py                     # test 1: ours against the Python loader
     python3 tests/runs.py                       # test 2: random sequences on the C++ model of the core, 1-3 FPGAs
+    python3 tests/cl.py                         # test 3: random sequences on the whole CL, only from the ports of the shell
+    python3 tests/reset.py                      # test 4: the reset with the exchange full
     python3 tests/pico.py                       # test 5: PicoRV32, its whole firmware on the model
+    python3 tests/pico.py --cl                  # ... and a piece of it on the whole CL
+    python3 tests/map.py                        # test 6: every number of fnx_v4_map.h tried on the circuit
+    python3 tests/map.py --change               # ... and changed one at a time: the tests must see it
     python3 tests/faults.py                     # test 7: errors put in a copy of our sources, one at a time: all must be seen
 
 With the sanitizers: `FNXRT_LIB=$PWD/build/tests-asan.so LD_PRELOAD="$(gcc -print-file-name=libasan.so) $(gcc -print-file-name=libubsan.so)"
 PYTHONMALLOC=malloc ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1 python3 tests/loader.py --programs 3 --broken 600`.
+The tests on the CL need `AWS_FPGA` (sdk/userspace of aws-fpga at c0671419) and the sources of the shell (`fase3/f2/prendi_aws_cl.sh`).
+`HOST_V4_SOURCES` is another folder with our `src/` and `include/`, for the faults.
 For `runs.py` also `HOST_V4_MODEL=$PWD/build/model-asan.so`. Before `pico.py`: `source /home/claude/strumenti/ambiente.sh` (`installa.sh`).
 Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).
 

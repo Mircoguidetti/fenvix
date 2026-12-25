@@ -34,6 +34,7 @@ int v4_errors(fnx_v4 *v) {
     uint32_t bit = 0;
     TRY(get(v, f, V4_R_ERRORS, &e));
     if (!e) continue;
+    TRY(v->port.check(v->port.x, v->err));      /* a card that no longer answers gives all ones: the backend knows it, and says what to do */
     while (bit < 7 && !(e >> bit & 1)) bit++;
     return v4_fail(v, FNXRT_EMACHINE, "FPGA %u: errors %02x of the machine: %s", f, (unsigned)e, what[bit]);
   }
@@ -198,7 +199,10 @@ static int look(struct run *r) {
       r->seen[f][i] = (uint32_t)x[i];
     }
     done = (uint32_t)x[1] - (uint32_t)r->c->j0;
-    if (done > r->end) return v4_fail(v, FNXRT_EMACHINE, "FPGA %u is at cycle %u, the run ends at %u", f, (uint32_t)x[1], (uint32_t)(r->c->j0 + r->end));
+    if (done > r->end) {
+      TRY(v4_errors(v));
+      return v4_fail(v, FNXRT_EMACHINE, "FPGA %u is at cycle %u, the run ends at %u", f, (uint32_t)x[1], (uint32_t)(r->c->j0 + r->end));
+    }
     if (done < least) least = done;
     if (done != r->end || x[0] != V4_STOPPED) stopped = 0;
   }
@@ -288,7 +292,10 @@ int v4_drain(fnx_v4 *v) {
     TRY(nothing_leaves(v, &nothing));
     if (nothing) return v4_errors(v);
     if (some) since = v->port.now(v->port.x);
-    else if (v->port.now(v->port.x) - since > v->o.wait_ns) return v4_fail(v, FNXRT_ETIMEOUT, "some batches never end their journey");
+    else if (v->port.now(v->port.x) - since > v->o.wait_ns) {
+      TRY(v4_errors(v));
+      return v4_fail(v, FNXRT_ETIMEOUT, "some batches never end their journey");
+    }
     v->port.relax(v->port.x);
   }
 }

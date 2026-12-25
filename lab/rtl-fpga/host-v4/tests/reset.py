@@ -92,6 +92,17 @@ def case(i):
                     if x := machine.same(s.ref, always=True):
                         raise AssertionError(x)
                     tally[f'resets with the exchange full, {title}, {"ended" if ended else "running"}'] += 1
+                cl.not_written(s, 3)
+                s.load()
+                s.check_same()
+                # the sessions start again from 1 with the AFI, and in the rings there are messages of session 1: the program before had one only
+                for _ in range(2):
+                    s.reopen('loads the AFI')
+                    s.close()
+                    s = cl.Scenario(i, r, p, machine, folder)
+                    s.run(r.randint(1, 4))
+                    s.check_same()
+                tally['AFIs loaded with full rings of the same session'] += 1
             finally:
                 s.close()
             machine.close()

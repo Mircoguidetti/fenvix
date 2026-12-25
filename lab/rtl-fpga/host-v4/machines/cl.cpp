@@ -45,7 +45,7 @@ struct Bench {
     std::vector<uint32_t> lengths;
     uint32_t n = 0;                                                 // the last N written in FPGA 0
     uint64_t calls = 0, resets = 0, cleaned = 0;                    // cleaned: when the errors of a CL were last cleared, ns
-    int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0;
+    int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0, refuse = 0;
     uint32_t identity = 0;                                          // not 0: what every CL says it is
     uint64_t happened = 0, looked[8] = {};                          // cycle of the trouble; of the last look at the errors of the exchange
     bool dead[8] = {}, refused = false;
@@ -193,6 +193,7 @@ struct Bench {
         if (f < 0) { bad("write in a slot without the exchange"); return 1; }
         if (!wrong.empty() || refused) return 1;
         if (dead[f]) return 0;
+        if (!f && offset == EXCHANGE + 4 * FNXS_R_CADENCE && refuse > 0) return refuse--, 1;       // the exchange would work without it too
         if (offset == EXCHANGE + 4 * FNXS_R_SESSION) session = (uint16_t)v;
         if (offset == EXCHANGE + 4 * FNXS_R_COMMAND) {
             if (v & 1) {
@@ -356,6 +357,7 @@ int bench_happened(Bench *b) {
     return 1;
 }
 void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next blocks sent with the DMA are lost
+void bench_refuse(Bench *b, int writes) { b->refuse = writes; }     // the next times that the exchange is turned on, one of its registers cannot be written
 void bench_half(Bench *b, int writes) { b->half = writes; }         // before each of the next blocks: an error of the CL
 void bench_identity(Bench *b, uint32_t v) { b->identity = v; }
 void bench_error(Bench *b, int f) { b->half_a_word(f); }            // an error of the CL, now

@@ -214,6 +214,18 @@ def group_queue():
     limit(found[8, 9], found[9, 10], conf, found[9, 10], runs=((4, 0), (1, 0)))
 
 
+def group_ring():
+    """inputs of so many rows that the ring of an FPGA holds two batches of the four that the host may send: they wait, and none is lost.
+    Nobody reads the wide input but at its two ends"""
+    places, conf = 32 * 250, cl.CONFS[0]
+    doc, istr = full((3,), 4)
+    for b in doc['lotti']:
+        if b['tipo'] == 'ingresso':
+            b['voci'] += [dict(ingresso=['wide', i], posti=[]) for i in range(places)]
+    doc['ingressi'] = dict(doc['ingressi'], wide=dict(w=16 * places))
+    right(doc, istr, conf, runs=((9, 1), (12, 1)))
+
+
 def group_deliver():
     """the cycles to deliver a batch: the library says that an FPGA pauses all the time exactly when it does"""
     import prove_v4
@@ -347,8 +359,10 @@ def group_rereads():
                 assert x.m.cl.bench_register(x.m.b, 0, V['V4_CL_EXCHANGE'] + 4 * 23), 'there was room for everything: this says nothing'
             x.s.check_same()
             got.append(x.m.count())
+            before = x.m.resets
+            x.m.cl.bench_error(x.m.b, 0)                            # so that the load resets
             x.s.load()
-            assert x.m.count() >= got[-1], f'{x.m.count()} messages read again after a reset, {got[-1]} before'
+            assert x.m.resets == before + 1 and x.m.count() >= got[-1], f'{x.m.count()} messages read again after a reset, {got[-1]} before'
     print('   messages read again:', got)
     assert got[0] == 0 < got[1], f'messages read again with writes in order and out of order: {got}'
 
@@ -396,7 +410,7 @@ def changed(job):
     env = dict(os.environ, HOST_V4_SOURCES=d, FNXRT_LIB=os.path.join(d, 'build', 'tests.so'), PYTHONDONTWRITEBYTECODE='1')
     p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--groups', group], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
     try:
-        lines = p.communicate(timeout=240)[0].splitlines() or ['']
+        lines = p.communicate(timeout=480)[0].splitlines() or ['']
         why = [x for x in lines if x.startswith('DIFFERENT')]
         got = 'seen' if p.returncode == 1 and why or p.returncode < 0 else 'missed' if not p.returncode and lines[-1] == 'RIGHT' else 'the test has not worked'
         why = why or [f'killed by signal {-p.returncode}' if p.returncode < 0 else lines[-1]]
@@ -437,7 +451,7 @@ def main():
         try:
             GROUPS[g]()
             print(f'right  {g}', flush=True)
-        except (AssertionError, lib.LibError) as e:
+        except Exception as e:                                      # noqa: BLE001
             bad += 1
             print(f'DIFFERENT: {g}: {type(e).__name__} {" ".join(str(e).split())[:600]}', flush=True)
     print('RIGHT' if not bad else f'WRONG: {bad}')

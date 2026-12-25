@@ -6,7 +6,9 @@
 - run: the whole firmware with the reactive bench of phase 1 on the machines of `machines/model.cpp`; outputs at every cycle and the state by
   name now and then are those of the interpreter of phase 1, which knows nothing of the ISA; text, final value and cycles are the known ones.
 
-Usage: python3 pico.py [--cycles 700000]"""
+With --cl a piece of the firmware runs on E2's whole CL in Verilator instead, as in cl.py.
+
+Usage: python3 pico.py [--cycles 700000] [--cl [--cycles 3000]]"""
 import argparse
 import os
 import random
@@ -124,22 +126,33 @@ def main():
     import loader
     import runs
     a = argparse.ArgumentParser()
-    a.add_argument('--cycles', type=int, default=700000)
+    a.add_argument('--cycles', type=int)
+    a.add_argument('--cl', action='store_true')
     a = a.parse_args()
+    a.cycles = a.cycles or (3000 if a.cl else 700000)
     doc, istr, f, firmware = build()
     assert loader.compare('PicoRV32', doc, istr, loader.sizes_of(doc, {})) == 'good'
     print('loader: the same image as the Python one')
     p = chip.Program('PicoRV32', doc, istr, {})
-    m = runs.Machine(random.Random(5), 1, p.sizes(), 1000000000)
-    runs.SO.model_pace(m.m, 3, 30, 1)
+    if a.cl:
+        import cl
+        sizes = cl.sizes_of(p.car)
+        print('on the CL with', ' '.join(f'{k}={v}' for k, v in sizes.items()), flush=True)
+        m = cl.Machine(random.Random(5), 1, sizes, wait_ns=1000000000)
+        m.cl.bench_pace(m.b, 40)
+    else:
+        m = runs.Machine(random.Random(5), 1, p.sizes(), 1000000000)
+        runs.SO.model_pace(m.m, 3, 30, 1)
     name = os.path.join(WORK, 'v4')
     p.write(name)
     rt = lib.Rt(name, m.backend)
     m.program(p)
     rt.load()
     print(f'names: {same_names(rt, f)}, with their widths and depths, as in the FNX-IR')
-    got, looks, t = run(rt, f, firmware, a.cycles, say=True)
+    got, looks, t = run(rt, f, firmware, a.cycles, 50 if a.cl else 20000, say=True)
     print(f'{rt.cycle()} cycles in {t:.0f} s: outputs equal to the interpreter at each one, {looks} looks at the whole state; firmware {got}')
+    if a.cl:
+        m.check()
     rt.close()
     m.close()
     if a.cycles > EXPECTED['cycles']:

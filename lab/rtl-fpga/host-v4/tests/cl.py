@@ -31,9 +31,10 @@ SMALL = dict(NX=2, NY=1, L=3, DP=2, DT=2)
 STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED, BELL = range(1, 9)
 TROUBLES = {STUCK: (lib.ETIMEOUT, 'nothing moves'), WRITE_ERROR: (lib.EMACHINE, 'of the exchange'), READ_ERROR: (lib.EMACHINE, 'of the exchange'),
             COMMAND: (lib.EMACHINE, 'a command while it was running'), CL_ERROR: (lib.EMACHINE, 'errors 0x1 of the CL'),
-            DEAD: (lib.EMACHINE, 'does not answer|the run ends at|errors ff'), REFUSED: (lib.EBACKEND, 'cannot be'),
+            DEAD: (lib.EMACHINE, 'does not answer'), REFUSED: (lib.EBACKEND, 'cannot be'),
             BELL: (lib.EMACHINE, 'a bell that cannot be')}
 ERR = 2048
+ONLY = []                                                           # --trouble: only this one
 
 
 class Config(C.Structure):
@@ -47,7 +48,7 @@ def library(sizes):
     for name, returns, takes in (('bench_new', V, [I, I, I, I, I, u64, V, I]), ('bench_free', None, [V]), ('bench_wrong', C.c_char_p, [V]), ('bench_config', None, [V, V]),
                                  ('bench_pace', None, [V, I]), ('bench_pass', None, [V, I]), ('bench_stagger', None, [V, I]), ('bench_load_afi', None, [V]), ('bench_count', u64, [V, I]),
                                  ('bench_lengths', C.c_long, [V, V, C.c_long]), ('bench_trouble', None, [V, I, I, I]), ('bench_happened', I, [V]), ('bench_relax', None, [V]),
-                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
+                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
                                  ('bench_fill', I, [V, C.c_int64]), ('bench_fill_at_start', None, [V, C.c_int64]), ('bench_filled', I, [V]), ('bench_die', None, [V, V]),
                                  ('fnx_cl_open', I, [V, V, C.c_char_p]), ('fnx_cl_port', None, [V, V]), ('fnx_cl_close', I, [V, V, C.c_char_p])):
         f = getattr(so, name)
@@ -239,13 +240,24 @@ def dead_load(s):
     s.check_same()
 
 
+def not_written(s, n):
+    """a register of the exchange that cannot be written while it is turned on, in n loads in a row: at a reset, so there must be one"""
+    s.f.cl.bench_error(s.f.b, 0)
+    s.f.cl.bench_refuse(s.f.b, n)
+    code, why = L.fnxrt_load(s.rt.r), L.fnxrt_error(s.rt.r).decode()
+    assert code == (0 if n < 3 else lib.EBACKEND), f'{n} loads with a register not written: {code} {why}'
+    assert n < 3 or 'cannot be reached' in why, why
+
+
 def bad_loads(s, r):
     """loads that go wrong once, twice, three times in a row"""
-    m, n, lost = s.f, r.randint(1, 3), r.random() < .5
+    m, n, how = s.f, r.randint(1, 3), r.choice(['a lost block', 'an error of the CL', 'a register not written'])
     if s.broken:
         s.load()
     # a lost block spoils a whole attempt; an error of the CL is seen at the end of one, with all the ones before it
-    if lost:
+    if how == 'a register not written':
+        not_written(s, n)
+    elif how == 'a lost block':
         m.cl.bench_drop(m.b, n)
         code = L.fnxrt_load(s.rt.r)
         why = L.fnxrt_error(s.rt.r).decode()
@@ -258,7 +270,7 @@ def bad_loads(s, r):
         m.cl.bench_half(m.b, 0)
         assert code == (0 if n < 3 else lib.EMACHINE), f'{n} loads with an error of the CL: {code} {why}'
         assert n < 3 or 'of the CL' in why, why
-    s.tally[f'loads gone wrong: {n}'] += 1
+    s.tally[f'loads gone wrong, {how}: {n}'] += 1
     s.load()
     s.check_same()
 
@@ -295,7 +307,7 @@ def sequence(seed, steps):
                         machine.new_pace()
                         x = r.random()
                         if x < .12:
-                            kind = r.choice([k for k in TROUBLES if k != STUCK or p.doc['lotti']])
+                            kind = ONLY[0] if ONLY else r.choice([k for k in TROUBLES if k != STUCK or p.doc['lotti']])
                             s.trouble(kind, r.randint(1, 12) if kind in (WRITE_ERROR, READ_ERROR) else r.randint(1, 1500) if kind == STUCK else r.randint(1, 8),
                                       {TROUBLES[kind][0]}, TROUBLES[kind][1])
                         elif x < .17:
@@ -375,8 +387,10 @@ def main():
     a.add_argument('--first', type=int, default=0)
     a.add_argument('--steps', type=int, default=10)
     a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--trouble', type=int, choices=list(TROUBLES))
     a.add_argument('--one', action='store_true')
     a = a.parse_args()
+    ONLY[:] = [a.trouble] if a.trouble else []
     t0 = time.time()
     chip.motore4.libreria()                                         # built once, before the processes
     return tell(*all_of([(i, a.steps) for i in range(a.first, a.first + a.sequences)], many, a), t0)

@@ -34,7 +34,7 @@ def model():
     V, I = C.c_void_p, C.c_int
     for name, returns, takes in (('new', V, [u32, V, u32, I, I, I]), ('free', None, [V]), ('port', None, [V, V]), ('program', I, [V, V, C.c_long, V, V]),
                                  ('wanted', None, [V, I, V, V, C.c_long]), ('trouble', None, [V, I, I, I]), ('fired', I, [V]), ('wrong', C.c_char_p, [V]),
-                                 ('calls', u64, [V]), ('resets', I, [V]), ('lengths', C.c_long, [V, V, C.c_long]), ('same', I, [V, V, C.c_char_p, C.c_size_t]),
+                                 ('calls', u64, [V]), ('resets', I, [V]), ('lengths', C.c_long, [V, V, C.c_long]), ('same', I, [V, V, C.c_char_p, C.c_size_t]), ('core', I, [V, I, I, V, C.c_char_p, C.c_size_t]),
                                  ('pace', None, [V, I, I, I]), ('nap', None, [V, u32]), ('sizes', None, [V, V])):
         f = getattr(so, 'model_' + name)
         f.restype, f.argtypes = returns, takes

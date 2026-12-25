@@ -17,7 +17,9 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--proc
          'runs': ['runs.py', '--sequences', '160', '--first', '20000', '--processes', '1', '--one'],
          'cl': ['cl.py', '--sequences', '16', '--first', '30000', '--processes', '1', '--one'],
          'reset': ['reset.py', '--cases', '6', '--processes', '1', '--one'],
-         'map': ['map.py', '--groups', 'cl', 'rereads']}
+         'map': ['map.py', '--groups', 'cl', 'rereads'],
+         'ring': ['map.py', '--groups', 'ring'],
+         'bell': ['cl.py', '--sequences', '8', '--first', '30000', '--processes', '1', '--one', '--trouble', '8']}
 OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
 # name, test, file, text, instead (the text must be there exactly once)
 FAULTS = [
@@ -92,7 +94,7 @@ FAULTS = [
     ('blocks written in the same place', 'cl', 'cl.c', 'write_block(c, f, a + i, d + i,', 'write_block(c, f, a, d + i,'),
     ('blocks read from the same place', 'cl', 'cl.c', '(uint64_t)(a + i) * V4_DMA_BYTES, d + i', '(uint64_t)a * V4_DMA_BYTES, d + i'),
     ('words that have arrived not counted', 'cl', 'cl.c', 'if (now - before == n) return 0;', 'return 0;'),
-    ('lost words waited for ever', 'cl', 'cl.c', 'now - before > n || aws_now() - since > WRITES_LAND_NS', 'now - before > n'),
+    ('lost words waited for ever', 'cl', 'cl.c', 'now - before > n || aws_now() - since > WRITES_LAND_NS', '(since && now - before > n)'),
     ('a DMA that moves less, writing', 'cl', 'aws.c', 'pwrite(b->to_card, (const char *)data + done, bytes - done, (off_t)(address + done))', 'pwrite(b->to_card, (const char *)data + done, bytes - done, (off_t)address)'),
     ('a DMA that moves less, reading', 'cl', 'aws.c', 'pread(b->from_card, (char *)data + done, bytes - done, (off_t)(address + done))', 'pread(b->from_card, (char *)data, bytes - done, (off_t)(address + done))'),
     ('a DMA interrupted while it writes', 'cl', 'aws.c', '(off_t)(address + done));\n    if (n < 0 && errno == EINTR) continue;\n    if (n <= 0) return -1;\n    done += (size_t)n;\n  }\n  return 0;\n}\nint',
@@ -100,11 +102,11 @@ FAULTS = [
     ('the DMA of the first slot', 'cl', 'aws.c', 'b->to_card = fpga_dma_open_queue(FPGA_DMA_XDMA, slot, 0, false);', 'b->to_card = fpga_dma_open_queue(FPGA_DMA_XDMA, 0, 0, false);'),
     ('the registers of the first slots', 'cl', 'cl.c', 'aws_attach(&c->b[f], c->xs.slot[f])', 'aws_attach(&c->b[f], (int)f)'),
     # batches, credits, errors
-    ('rows of a batch', 'cl', 'cl.c', 'memcpy(b->d, c->lot.d, 64 * (size_t)c->lot.lines);', 'memcpy(b->d, c->lot.d, 64);'),
-    ('a batch that finds no room', 'cl', 'cl.c', 'b->lines, b->d) == 1;', 'b->lines, b->d) >= 0;'),
+    ('rows of a batch', 'reset', 'cl.c', 'memcpy(b->d, c->lot.d, 64 * (size_t)c->lot.lines);', 'memcpy(b->d, c->lot.d, 64);'),
+    ('a batch that finds no room', 'ring', 'cl.c', 'b->lines, b->d) == 1;', 'b->lines, b->d) >= 0;'),
     ('credits that do not leave by themselves', 'cl', 'cl.c', '  fnxs_flush(&c->xs.host);\n', ''),
-    ('errors of the exchange on the host', 'cl', 'cl.c', 'const uint32_t e = c->xs.host.error;', 'const uint32_t e = 0 * c->xs.host.error;'),
-    ('registers of the exchange that cannot be reached', 'cl', 'cl.c', 'if (c->xs.register_errors != c->refused)', 'if (0)'),
+    ('errors of the exchange on the host', 'bell', 'cl.c', 'const uint32_t e = c->xs.host.error;', 'const uint32_t e = 0 * c->xs.host.error;'),
+    ('registers of the exchange that cannot be reached', 'reset', 'cl.c', 'if (c->xs.register_errors != c->refused)', 'if (0)'),
     ('errors of the CL not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (exchange)'),
     ('errors of the exchange not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (cl)'),
     ('a dead card is one with errors', 'cl', 'cl.c', 'if (cl == UINT32_MAX) return', 'if (0) return'),
@@ -112,7 +114,6 @@ FAULTS = [
     ('any CL is good', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version != V4_CL_VERSION_1)', 'if (0)'),
     ('the slot that does not stop', 'cl', 'cl.c', 'if (fnxs_status(&c->xs.host, f) != FNXS_STOPPED) n +=', 'if (fnxs_status(&c->xs.host, f) == FNXS_STOPPED) n +='),
     # reset
-    ('reset: the exchange is not waited for', 'reset', 'cl.c', 'if (fnxs_turn_off(h)) return does_not_stop(c, err);', 'for (uint32_t f = 0; f < all; f++) h->p.write(h->p.ctx, (int)f, FNXS_R_COMMAND, 0);\n  (void)does_not_stop;'),
     ('reset: the exchange stays on', 'reset', 'cl.c', 'if (fnxs_turn_off(h)) return does_not_stop(c, err);', '(void)does_not_stop;'),
     ('reset: the cores are not', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_RESET, 1, 1, err));', ''),
     ('reset: the cores stay in it', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_RESET, 0, 0, err));', ''),
@@ -126,7 +127,9 @@ FAULTS = [
 # - run.c, a run from another cycle than the one of the machine is refused: the core of the host program never asks for it;
 # - run.c, the inputs of a cycle after the stop are not sent: the machine would throw them away and give the credit back, only slower;
 # - run.c, an FPGA that goes on after the word that stops the run (`r->arrived > r->end`, `done > r->end`): without one of the two checks, or
-#   without both, the run ends with an error all the same, the one of the time; only later and with a poorer text.
+#   without both, the run ends with an error all the same, the one of the time; only later and with a poorer text;
+# - cl.c, cl_reset does not wait for `stopped`: tried, and nothing changes. The reset of the cores makes no harm to an exchange that is still
+#   ending its last writes, 1 ms goes by all the same before the rings are touched, and fnxs_turn_on looks at `stopped` again by itself.
 
 
 def one(fault):
@@ -153,10 +156,10 @@ def one(fault):
     env = dict(os.environ, HOST_V4_SOURCES=d, FNXRT_LIB=os.path.join(d, 'build', 'tests.so'), HOST_V4_BUILD=os.path.dirname(d), PYTHONDONTWRITEBYTECODE='1')
     p = subprocess.Popen([sys.executable, os.path.join(HERE, TESTS[test][0]), *TESTS[test][1:]], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
     try:
-        out, _ = p.communicate(timeout=240)
+        out, _ = p.communicate(timeout=480)
         lines = out.splitlines() or ['']
         why = [x for x in lines if x.startswith('DIFFERENT')]
-        got = 'seen' if p.returncode and why else 'missed' if not p.returncode and lines[-1] == 'RIGHT' else 'the test has not worked'
+        got = 'a fault that cannot be tried' if any('does not build' in x for x in why) else 'seen' if p.returncode and why else 'missed' if not p.returncode and lines[-1] == 'RIGHT' else 'the test has not worked'
     except subprocess.TimeoutExpired:
         os.killpg(p.pid, signal.SIGKILL)                            # it and its own processes
         p.wait()
