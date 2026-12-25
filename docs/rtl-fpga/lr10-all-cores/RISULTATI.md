@@ -1,6 +1,6 @@
 # lr10 con tutti i 97 core al lavoro, nel modello del motore (25/12/2026)
 
-**Sì, funziona.** lr10 intero, compilato per 8 FPGA, esegue nel modello un programma che fa lavorare tutti i 97 core, dal reset alla fine. In tutti i 491.400 cicli i 40 segnali dei due bus sono uguali a quelli del chip pubblicato eseguito da Verilator: 0 differenze, e alla fine la memoria è uguale. **La velocità di Verilator con 1 thread non cambia** (+0,6%); con 4 thread non si vede una differenza oltre la soglia, ma le corse uguali fra loro ballano del 19%; con 2 thread SPEED2BREVE. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
+**Sì, funziona.** lr10 intero, compilato per 8 FPGA, esegue nel modello un programma che fa lavorare tutti i 97 core, dal reset alla fine. In tutti i 491.400 cicli i 40 segnali dei due bus sono uguali a quelli del chip pubblicato eseguito da Verilator: 0 differenze, e alla fine la memoria è uguale. **La velocità di Verilator con 1 thread non cambia** (+0,6%); con 2 e con 4 thread non si vede una differenza oltre la soglia, ma su queste macchine corse uguali ballano del 30% e del 19%. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, a startup di chip. Qui non ci sono numeri di mercato né la velocità del prodotto.
 
@@ -82,12 +82,12 @@ Stesso eseguibile e stessa macchina per i due programmi, 4 coppie di corse inter
 | Thread | I 4 rapporti | Mediana | Scarto fra corse uguali | Esito con la regola del piano |
 | --- | --- | --- | --- | --- |
 | 1 | 1,005 1,007 1,007 1,005 | 1,006 | 0,2% | non cambia (+0,6%) |
-| 2 | in corso | | | |
+| 2 | 1,182 0,983 0,962 1,039 | 1,011 | 30,2% | sotto la soglia, ma con molto rumore: una differenza più piccola di circa il 30% qui non si può escludere |
 | 4 | 1,108 1,099 1,014 1,021 | 1,060 | 18,8% | sotto la soglia, ma con molto rumore: una differenza più piccola di circa il 19% qui non si può escludere |
 
 - **Che cosa vuol dire per il 5,5×:** la misura vera può usare `mt-mm_32`, un programma pubblicato che un cliente può rifare. Con 1 thread la prova è netta. Con tanti thread su un server lo dirà solo la misura a pagamento.
-- **La differenza, se c'è, è a nostro favore, e va detto.** In tutte le 8 coppie Verilator è più lento con `mt-mm_32` che con il programma nuovo: 0,6% con 1 thread, 6% di mediana con 4 (dentro il rumore). Se il 6% fosse vero, un 5,5× misurato con `mt-mm_32` sarebbe 5,2× con tutti i core al lavoro. Per questo consiglio di aggiungere alla misura a pagamento anche qualche corsa con questo programma.
-- Le velocità assolute (circa 0,41 kHz con 1 thread, circa 0,8 con 4) sono di macchine gratuite: non sono il numero del 5,5×.
+- **La differenza, se c'è, è a nostro favore, e va detto.** In 10 coppie su 12 Verilator è più lento con `mt-mm_32` che con il programma nuovo. Di mediana: 0,6% con 1 thread (tutte e 4 le coppie), 1,1% con 2 e 6% con 4, questi due dentro il rumore. Se il 6% fosse vero, un 5,5× misurato con `mt-mm_32` sarebbe 5,2× con tutti i core al lavoro. Per questo consiglio di aggiungere alla misura a pagamento anche qualche corsa con questo programma.
+- Le velocità assolute (circa 0,41 kHz con 1 thread, 0,63 con 2, 0,8 con 4) sono di macchine gratuite: non sono il numero del 5,5×.
 
 ## 6. Che cosa si è rotto per strada
 - **Il rapporto di prova scriveva troppo.** La prima corsa su lr10 si è fermata: la versione che conta le istruzioni scriveva oltre l'area mmio, che è di 1 KiB, e il chip la leggeva come fine del test. Con 6 core non succedeva. Corretto; il programma delle prove non è cambiato (stessa impronta).
@@ -99,7 +99,7 @@ Stesso eseguibile e stessa macchina per i due programmi, 4 coppie di corse inter
 | Prova | Stato |
 | --- | --- |
 | 1. programma in Verilator, 3x3 e lr10 | **fatta** |
-| 2. velocità di Verilator con 1, 2 e 4 thread | fatta con 1 e 4 thread; con 2 è in corso |
+| 2. velocità di Verilator con 1, 2 e 4 thread | **fatta**: netta con 1 thread, con molto rumore con 2 e 4 |
 | 3. 3x3 nel modello, ogni ciclo e stato finale | **fatta** |
 | 4. lr10 intero nel modello | **fatta** |
 | 5. lr10 compilato da stati a caso | **fatta** |
