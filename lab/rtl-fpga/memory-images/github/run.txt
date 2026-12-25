@@ -2,13 +2,5 @@
 # The kinds are those of run.sh, where the commits of the day are too. Everything, for a graft:
 #   exchange: --part K/3 cores (3), --part K/2 rest model pair pair-e2 pair-k1 random (2 each), --part K/4 pair-k1-256 (4), and the short ones together;
 #   lane: tests.py, proofs.py p1 p2 p3 p5 p6 p9, mutations.py --part K/N; g4: small; host: the commands of host-v4/github/run.txt
-# Run 7: graft B again, with the correction that run 6 (51811269030) asked for in core-v4-shell/banco/specchio.py: what stopped there, and the faults of host-v4.
-exchange --part 0/2 rest
-exchange --part 1/2 rest
-exchange form places mailbox
-host faults.py --part 0 6
-host faults.py --part 1 6
-host faults.py --part 2 6
-host faults.py --part 3 6
-host faults.py --part 4 6
-host faults.py --part 5 6
+# Run 8: only the two groups that runs 6 (51811269030) and 7 (51818973578) stopped at for a path of yosys that run.sh did not give; the rest passed there.
+exchange form mailbox

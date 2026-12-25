@@ -19,7 +19,7 @@ aws() {
     python3 -m venv "$FNX_STRUMENTI/venv-yosys"      # only for the groups `form` and `mailbox`
     "$FNX_STRUMENTI/venv-yosys/bin/pip" install -q --only-binary :all: yowasp-yosys==0.72.0.0.post1310 yowasp-runtime==1.96 wasmtime==47.0.1 click==8.5.1 platformdirs==4.16.0
     "$FNX_STRUMENTI/venv-yosys/bin/yowasp-yosys" -V      # the first start compiles it: many at once break its file
-    export AWS_FPGA_CL=$HOME/aws-fpga-f3 AWS_FPGA=$HOME/aws-fpga XCL_BUILD=$HOME/build
+    export FNX_YOSYS=$FNX_STRUMENTI/venv-yosys/bin/yowasp-yosys AWS_FPGA_CL=$HOME/aws-fpga-f3 AWS_FPGA=$HOME/aws-fpga XCL_BUILD=$HOME/build
 }
 case $kind in
   exchange)
