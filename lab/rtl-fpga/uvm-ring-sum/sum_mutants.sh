@@ -19,9 +19,10 @@ for f, old, new in zip(a[::3], a[1::3], a[2::3]):
 P
   JOBS=2 bash "$d/build.sh" sums "$L" 2 "$d/out" > "$d/build.log" 2>&1 || { echo "$n: NOT BUILT"; return; }
   r=; v="NOT FOUND"
-  for m in 0 1 2 3; do       # found: a false alarm or a missed fault, not a program that does not start; in mode 3 seed 5, where the table of a bus soon has no place left
-    "$d/out/sum_test" $m $((m == 3 ? 5 : 3)) 60000 3000 > "$d/$m.txt" 2>&1 || true
-    a=$(grep -c 'FALSE ALARM' "$d/$m.txt" || true); k=$(grep -cE 'MISSED [1-9]' "$d/$m.txt" || true); [ "$a$k" = 00 ] || v=found; r="$r mode $m: $a false alarms, $k kinds of fault missed;"
+  for x in "0 3 60000" "1 3 60000" "2 3 60000" "3 1 300000" "3 2 300000" "3 4 300000" "3 5 300000"; do      # a bus with no place left (mode 3) goes wrong only now and then
+    [ "$v ${x% * *}" != "found 3" ] || break
+    "$d/out/sum_test" $x 3000 > "$d/out.txt" 2>&1 || true        # found: a false alarm or a missed fault, not a program that does not start
+    a=$(grep -c 'FALSE ALARM' "$d/out.txt" || true); k=$(grep -cE 'MISSED [1-9]' "$d/out.txt" || true); [ "$a$k" = 00 ] || v=found; r="$r mode ${x%% *}: $a false alarms, $k kinds of fault missed;"
   done
   "$d/out/sum_test" vector < "$W/vector.txt" > /dev/null 2>&1 || r="$r check_sum.py not the same"
   echo "$n: $v |$r"
@@ -30,16 +31,16 @@ export -f one
 python3 -I "$HERE/check_sum.py" | grep VECTOR > "$W/vector.txt"
 export BASE_DIR
 {
-m() { printf '%s\0' "$@"; for ((i = $#; i < 7; i++)); do printf '\0'; done; }      # up to two changes
+m() { printf '%s\0' "$@"; for ((i = $#; i < 10; i++)); do printf '\0'; done; }      # up to three changes
 m message_not_closed rtl/pk_ring_sum.sv "first ? sum : run" "run"
 m long_message rtl/pk_ring_sum.sv "over ? sum : words" "words"
 m long_request rtl/pk_ring_sum.sv "over ? 64'd0 : words" "words"
 m no_bypass rtl/pk_ring_sum.sv "now ? closed : stored" "stored"
 m capacity pk_attach.cpp ">> 11 & 1" ">> 12 & 1"
 # the same mistake in the logic and in the reader: no false alarm, the faults must say it
-m no_name rtl/pk_ring_sum.sv "{NAME, id, RING}" "{NAME, 16'd0}" ring_sum.h "(uint64_t)(agent & 255) << 8 | (uint64_t)ring" "0 * (uint64_t)(agent + ring)"
+m no_name rtl/pk_ring_sum.sv "{NAME, id, RING}" "{NAME, 16'd0}" rtl/pk_ring_sum.sv "{NAME, id, 8'd0}" "{NAME, 16'd0}" ring_sum.h "(uint64_t)(agent & 255) << 8 | (uint64_t)ring" "0 * (uint64_t)(agent + ring)"
 m no_data rtl/pk_ring_sum.sv "has ? add64(from, data) : from" "from" ring_sum.h "if (mask >> j & 1) s = add64" "if (0) s = add64"
 m no_mask rtl/pk_ring_sum.sv "run, word[71:64])" "run, 8'd0)" ring_sum.h "add8(s, banks[3 * b + 2])" "add8(s, 0)"
 m no_order rtl/pk_ring_sum.sv "add64(from, data)" "from ^ data" ring_sum.h "s = add64(s, two(data + 2 * j))" "s ^= two(data + 2 * j)"
-} | xargs -0 -n7 -P "${PAR:-2}" bash -c 'one "$@"' _ | sort | tee "$W/mutants.txt"
+} | xargs -0 -n10 -P "${PAR:-2}" bash -c 'one "$@"' _ | sort | tee "$W/mutants.txt"
 [ "$(grep -c ': found' "$W/mutants.txt")" = 9 ]
