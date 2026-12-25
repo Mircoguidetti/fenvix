@@ -1,0 +1,28 @@
+# lab/rtl-fpga/small-cl: does what the rented machine downloads compile on its system, Rocky Linux 8.10 with gcc 8? One free standard runner, a few minutes. No keys, no
+# artifacts, nothing is created on AWS: the result is in the printed lines.
+name: small-cl-rocky8
+on:
+  push:
+    branches: [claude/project-thread-idjol7]
+    paths:
+      - lab/rtl-fpga/small-cl/tests/rocky8.sh
+      - lab/rtl-fpga/small-cl/aws/small_payload.sh
+      - lab/rtl-fpga/small-cl/aws/small-sources.tar.xz
+      - .github/workflows/small-cl-rocky8.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: small-cl-rocky8
+jobs:
+  rocky8:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lab/rtl-fpga/small-cl
+      - name: compile in Rocky Linux 8.10
+        run: |
+          docker run --rm -v "$PWD/lab/rtl-fpga/small-cl:/in:ro" rockylinux/rockylinux:8.10 bash -c '
+            dnf -q -y install gcc make git xz tar diffutils which procps-ng findutils > /dev/null && bash /in/tests/rocky8.sh /in/aws'

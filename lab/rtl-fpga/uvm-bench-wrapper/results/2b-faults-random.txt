@@ -1,0 +1,11 @@
+same | mode 2 seed 2 cycles 50000 fault 0 | 7d3e17057c71e265 7d3e17057c71e265 | engine 0 and 50000 | outputs 4789d154ae4da125 | mem 978 requests 1776 answers, mmio 209 requests 209 answers, core 0 286 requests
+same | mode 2 seed 2 cycles 50000 fault 1 | 0ee10acb3a3c81de 0ee10acb3a3c81de | engine 0 and 50000 | outputs d63f98c8ea5077ac | mem 830 requests 1600 answers, mmio 187 requests 187 answers, core 0 270 requests
+same | mode 2 seed 2 cycles 50000 fault 2 | 263b5aae65c2eb8a 263b5aae65c2eb8a | engine 0 and 50000 | outputs 5571de35d8c4e2bd | mem 560 requests 1204 answers, mmio 201 requests 201 answers, core 0 235 requests
+same | mode 2 seed 2 cycles 50000 fault 3 | c06cca3fc2ffbe00 c06cca3fc2ffbe00 | engine 0 and 50000 | outputs 554a15cb97ee37fd | mem 978 requests 1776 answers, mmio 209 requests 209 answers, core 0 286 requests
+same | mode 2 seed 2 cycles 50000 fault 4 | e226c78fa8a0cf09 e226c78fa8a0cf09 | engine 0 and 50000 | outputs 9b9356cc5d4b6ebd | mem 978 requests 1776 answers, mmio 209 requests 209 answers, core 0 286 requests
+same | mode 2 seed 2 cycles 50000 fault 5 | 21632cf94297d3ba 21632cf94297d3ba | engine 0 and 50000 | outputs 08304eafe2917482 | mem 949 requests 1859 answers, mmio 166 requests 166 answers, core 0 300 requests
+same | mode 2 seed 2 cycles 50000 fault 6 | 64d024d4b9a36952 64d024d4b9a36952 | engine 0 and 50000 | outputs 544927408549d5a5 | mem 978 requests 1776 answers, mmio 209 requests 209 answers, core 0 286 requests
+same | mode 2 seed 2 cycles 50000 fault 7 | 17efd7db2b81057e 17efd7db2b81057e | engine 0 and 50000 | outputs d99b916dc988b627 | mem 954 requests 1773 answers, mmio 209 requests 209 answers, core 0 286 requests
+side A: chip fault sources 4379d5d37b268690 program 07211709b0f4237a
+side B: wrapper engine-program 1d851034bfa7b873 systemverilog 7111b9ce39c9b8ed c++ e4457fabca31fa95
+ALL THE SAME: 8 of 8

@@ -60,7 +60,7 @@ struct Bench {
     uint64_t bus_from = 0, writes = 0, held = 0;
     int real = 0, n = 0;
     uint16_t session = 0;
-    long pokes = 0, peeks = 0, to_card = 0, from_card = 0, starts = 0;
+    long pokes = 0, written = 0, peeks = 0, to_card = 0, from_card = 0, starts = 0;
     int soon = -1;                                                  // cycles until the trouble of this round
     bool dead = false, look_at_clock = false, answered_ones = false;
 
@@ -219,6 +219,7 @@ struct Bench {
     }
     int poke(uint32_t offset, uint32_t v) {
         if (!wrong.empty()) return 1;
+        written++;
         if (dead) return 0;
         if (has("lose_poke") && offset == (uint32_t)number("lose_poke")) {
             const long which = second("lose_poke");
@@ -287,6 +288,7 @@ struct Bench {
     }
     void end() {
         const uint32_t status = access(EXCHANGE + 4 * FNXS_R_STATUS);
+        printf("BENCH|asked|writes %ld, reads %ld, DMA %ld and %ld, cycles %llu\n", written, peeks, to_card, from_card, (unsigned long long)mem.cycle);
         const uint64_t before = writes;
         for (int i = 0; i < 20000; i++) step();
         printf("BENCH|end|exchange %s|%llu writes after it|cycles %llu|clock %#x|held %llu\n", dead || broken ? "not to be asked" : (status & ~(uint32_t)FNXS_IDLE) == FNXS_STOPPED ? "stopped" : "ON",

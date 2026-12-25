@@ -37,7 +37,7 @@ PORTE = '''  output logic        tx_v, input logic tx_pronto,
   input  logic        cred_v, input logic [15:0] cred_lotto,
 '''
 ZITTE = "  assign {tx_v, tx_a, tx_lotto, tx_corsa, tx_k, tx_riga, tx_ultima, tx_d, cr_v, cr_a, cr_lotto} = '0;\n"
-MISURE = ''.join(f', parameter int {x} = 0' for x in 'DP DT CP XF CN NLOT NAG NRAC NCON NRIGHE P'.split())
+MISURE = ''.join(f', parameter int {x} = 0' for x in 'DP DT CP XF CN NLOT NAG NRAC NCON NRIGHE P'.split()) + ', parameter CAS_STYLE = ""'
 RIT = int(re.search(r'localparam int RIT = (\d+);', open(PONTE).read())[1])
 OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
 # quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli

@@ -1,0 +1,5 @@
+late | FAIL | agents 8 | seed 1 | +MAX_CYCLES=200000 | no end | errors 50 51 52 fatal 0 0 0 warnings 0 0 0 | [DATA] 1 [PROTOCOL] 45 [TRAFFIC] 6| exit 0 | engine 100028 of 100028 cycles | every cycle
+mem_address | FAIL | agents 8 | seed 1 | +MAX_CYCLES=200000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [PROTOCOL] 1| exit 0 | engine 171085 of 171085 cycles | DEFECT cycles 1
+mem_data | FAIL | agents 8 | seed 1 | +MAX_CYCLES=200000 | test finished at cycle 171056 | errors 2 fatal 0 warnings 0 | [DATA] 2| exit 0 | engine 171085 of 171085 cycles | DEFECT cycles 1
+core_port | FAIL | agents 8 | seed 1 | +MAX_CYCLES=200000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [DATA] 1| exit 0 | engine 171085 of 171085 cycles | DEFECT cycles 1
+side B: wrapper engine-program 2af4b93941ec0ec9 systemverilog 6ae4bc4cc7802dd1 c++ e9fd53b0ec22f6fb

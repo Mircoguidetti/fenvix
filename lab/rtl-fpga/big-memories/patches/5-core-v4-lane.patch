@@ -1,0 +1,181 @@
+diff --git a/lab/rtl-fpga/isa-v4/guasti_v4.py b/lab/rtl-fpga/isa-v4/guasti_v4.py
+index 3619f16a0ba702a52c3dd99dc623a6a47853b21f..2f3b11b2f378560fbd8629168cd5cc8337dc176d 100644
+--- a/lab/rtl-fpga/isa-v4/guasti_v4.py
++++ b/lab/rtl-fpga/isa-v4/guasti_v4.py
+@@ -142,7 +142,7 @@ GUASTI = [
+     ('ingressi fermi creduti buoni dopo una corsa a flusso', 'm', "self.pronti = self.fermi or self.senza_ingressi", "self.pronti = True"),
+     ('ingressi fermi scritti solo nel primo lotto', 'm', "        for x in self.p.lotti:\n            if x['tipo'] == 'ingresso':",
+      "        for x in [x for x in self.p.lotti if x['tipo'] == 'ingresso'][:1]:\n            if True:"),
+-    ('LST in una parola di nessuna memoria', 'm', "x['base'] <= ind < x['fine'] for x in p.mem", "ind >= 0 for x in p.mem"),
++    ('LST in una parola di nessuna memoria', 'm', "x['base'] <= ind < x['fine'] for x in p._pez", "ind >= 0 for x in p._pez"),
+     ('copie larghe guardate solo nella prima parola', 'm', "for p, q in zip(copia, x['padrone'])), f'{n}: copia e",
+      "for p, q in list(zip(copia, x['padrone']))[:1]), f'{n}: copia e"),
+     ('copie: guardata solo la prima', 'm', "            for copia in x['copie']:\n                esige(all(base",
+diff --git a/lab/rtl-fpga/isa-v4/modello_v4.py b/lab/rtl-fpga/isa-v4/modello_v4.py
+index d62cc5587f2cdbfb950369fd374c6a5d5b821931..84e1e9c283fe5fd5a43a7f6d5387983bde4af616 100644
+--- a/lab/rtl-fpga/isa-v4/modello_v4.py
++++ b/lab/rtl-fpga/isa-v4/modello_v4.py
+@@ -22,6 +22,7 @@ import isa as ISA                                                              #
+ sys.path.append(os.path.join(QUI, '..', 'fase1', 'fnxir'))
+ import derived as DERIVATI                                                     # noqa: E402  (come images.py)
+ import images as IMMAGINI                                                      # noqa: E402
++import split_memories                                                          # noqa: E402
+ 
+ ISA.INTERVALLI.update({'u': (0, 1), 'posto': (0, 0x7FF)})
+ TABELLA = os.path.join(QUI, '..', '..', '..', 'docs', 'rtl-fpga', 'isa-v4', 'isa-v4.csv')
+@@ -90,6 +91,8 @@ class Programma:
+             self._leggi(doc, istruzioni)
+         except IMMAGINI.ImageError as e:
+             raise ErroreV4(f'immagini del programma: {e}') from None
++        except split_memories.SplitError as e:
++            raise ErroreV4(f'documento malformato: {e}') from None
+         except (KeyError, TypeError, IndexError, ValueError, AttributeError) as e:
+             raise ErroreV4(f'documento malformato: {type(e).__name__} {e}') from None
+ 
+@@ -157,15 +160,17 @@ class Programma:
+                 self._nome_posti(proprie, n, 16 * len(proprie), self.posti_stato, self.posti_stato)
+         for n, x in self.uscite.items():                        # §8: due uscite possono stare nello stesso posto
+             self._nome_posti(x['parole'], n, x['w'], self.posti_uscita, self.posti_stato)
+-        for n, x in self._memorie.items():
++        self._pezzi = {n: dict(x) for n, x in split_memories.flat(self._memorie).items()}       # una memoria divisa: i suoi pezzi, uno per uno
++        for n, x in self._pezzi.items():
+             y = (x['fpga'], x['core'])
+             esige(y in self.core and x['w'] >= 1 and x['profondita'] >= 1 and x['parole_per_voce'] == parole_di(x['w']),
+                   f'memoria {n}: forma sbagliata')
+             x['fine'] = x['base'] + x['parole_per_voce'] * x['profondita']
+             esige(0 <= x['base'] and x['fine'] <= self.W, f'memoria {n} fuori dalla memoria locale')
+-            for m, z in self._memorie.items():
++            for m, z in self._pezzi.items():
+                 esige(m == n or 'fine' not in z or (z['fpga'], z['core']) != y or x['fine'] <= z['base']
+                       or z['fine'] <= x['base'], f'memorie {m} e {n} sovrapposte')
++        self._memorie = split_memories.regroup(self._memorie, self._pezzi)
+         self.condizioni = doc.get('condizioni', [])             # §8: nome del bit i della parola della fermata
+         esige(len(set(self.condizioni)) == len(self.condizioni) <= 16, 'condizioni ripetute o più di 16')
+         for n, x in self.pacchi.items():                        # §8: un registro RTL che è un pezzo di un altro
+@@ -387,9 +392,11 @@ class Fpga:
+         memorie, immagini = p.memories_with_images()
+         for n, x in immagini.images.items():                    # §8: il contenuto iniziale; le altre memorie partono da 0
+             d = memorie[n]
+-            for i, v in x.words.items() if d['fpga'] == f else ():
+-                b = d['base'] + i * d['parole_per_voce']
+-                self.M[d['core']][b:b + d['parole_per_voce']] = [v >> 16 * q & M16 for q in range(d['parole_per_voce'])]
++            for i, v in x.words.items():
++                for q in range(d['parole_per_voce']):
++                    pezzo, b = split_memories.place(d, i, q)
++                    if pezzo['fpga'] == f:
++                        self.M[pezzo['core']][b] = v >> 16 * q & M16
+         self.j = 0                                              # Vcycle nello stadio 0 (o il prossimo, da fermo)
+         self.stato, self.pausa, self.pause, self.t = FERMO, 0, 0, 0
+         self.corsa_n, self.avvio = 0, None                      # corsa in cui è; ciclo vero in cui parte la prossima
+@@ -597,7 +604,7 @@ class Fpga:
+             esige(ind < p.W, f'{dove}: indirizzo {ind} fuori dalla memoria')
+             self.mvolo[(c, ind)] = T + L
+             if cv & 1:
+-                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p.memories_with_images()[0].values()),
++                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p._pezzi.values()),
+                       f'{dove}: scrive la parola {ind}, che non è di nessuna memoria (§2.5)')
+                 esige(self.mletto.get((c, ind), k) <= k, f'{dove}: un Vcycle dopo ha già letto questa parola (§2.4)')
+                 self.mscritto[(c, ind)] = k
+@@ -879,12 +886,21 @@ class Macchina:
+     def leggi_memoria(self, nome):
+         self.j                                                  # a motore non fermo è un errore
+         x = self.p.memories_with_images()[0][nome]
+-        m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
+-        v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
++        if 'pezzi' in x:
++            v = split_memories.whole(x, lambda y, a, quante: self.fpga[y['fpga']].M[y['core']][a:a + quante])
++        else:
++            m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
++            v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
+         esige(all(y >> x['w'] == 0 for y in v), f'{nome}: bit accesi sopra la larghezza {x["w"]}')
+         return v
+ 
+     def _scrivi_voci(self, x, prima, valori):
++        if 'pezzi' in x:
++            for q, v in enumerate(valori):
++                for i in range(x['parole_per_voce']):
++                    y, a = split_memories.place(x, prima + q, i)
++                    self.fpga[y['fpga']].M[y['core']][a] = v >> 16 * i & M16
++            return
+         m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
+         for q, v in enumerate(valori):
+             b = x['base'] + (prima + q) * n
+@@ -931,7 +947,7 @@ class Macchina:
+         self.pronti = self.senza_ingressi
+         for g in self.fpga:
+             for c in g.nuclei:
+-                nomi = {q for x in p.memories_with_images()[0].values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
++                nomi = {q for x in p._pezzi.values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
+                 for q in set(range(p.W)) - nomi:                # parole di nessuna memoria (§2.5)
+                     g.M[c][q] = self.rnd.getrandbits(16)
+                 for r in range(p.R):
+diff --git a/lab/rtl-fpga/lane-compiler/compile_lane.py b/lab/rtl-fpga/lane-compiler/compile_lane.py
+index ba7404d61baa6f94c98443a857806d19b3b47f44..ff18a45d5b74e3f7865690b75b9e0d6b88a9f2f6 100644
+--- a/lab/rtl-fpga/lane-compiler/compile_lane.py
++++ b/lab/rtl-fpga/lane-compiler/compile_lane.py
+@@ -24,6 +24,7 @@ import morti
+ import program_images
+ import registri4
+ import search
++import split_memories
+ import verify_program
+ from calendario import ErroreCalendario
+ from dividi import ErroreDividi
+@@ -61,7 +62,7 @@ def front_end(f, F=1, keep_dead_state=False):
+         except morti.ErroreMorti:
+             raise CompileError('no output depends on a register or a memory: use --keep-dead-state') from None
+     try:
+-        return fronte.prepara(f, 1).fpga[0].W, removed
++        return fronte.prepara(f, 1, split=True).fpga[0].W, removed
+     except (ErroreLegalizza, fronte.ErroreFronte) as e:
+         raise CompileError(str(e)) from None
+ 
+@@ -110,14 +111,19 @@ def check(doc, words, data, W, every):
+     return p, counts
+ 
+ 
+-def with_images(p, f, images):
+-    """puts the first contents of the memories in a program already checked, and reads it back. One FPGA: no read is moved ahead"""
+-    p.doc = program_images.attach(p.doc, images, [])
++def whole_memories(p, f, images, removed):
++    """puts together the pieces of the memories bigger than a core and the first contents of the memories, in a program already checked piece by piece, and
++    reads it back. One FPGA: no read is moved ahead"""
+     try:
++        cut = {n: x for n, x in split_memories.big(f).items() if n not in removed}
++        if cut:
++            p.doc = dict(p.doc, memorie=split_memories.join(p.doc['memorie'], cut))
++            p.machine = modello_v5.Programma(p.doc, p.words, p.data) if p.doc['isa'] == 5 else paths.MODEL4.Programma(p.doc, p.words)
++        p.doc = program_images.attach(p.doc, images, [])
+         program_images.check(p.doc, f, images, {})
+         if 'immagini' in p.doc:
+             p.machine = modello_v5.Programma(p.doc, p.words, p.data, images=True) if p.doc['isa'] == 105 else paths.MODEL4.Programma(p.doc, p.words, images=True)
+-    except (program_images.ImagesError, paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
++    except (split_memories.SplitError, program_images.ImagesError, paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
+         raise CheckFailed(f'first contents of the memories: {e}') from None
+ 
+ 
+@@ -190,7 +196,7 @@ def compile_chip(f, NX, NY, every=1, seeds=(1,), lane=True, keep_dead_state=Fals
+         raise CompileError('no seed fits: ' + '; '.join(f'seed {r["seed"]}: {r["refused"]}' for r in rows))
+     vcpl, seed, p, found, others, enough, refused = min(made, key=lambda x: x[:2])
+     p.removed = removed
+-    with_images(p, f, images)
++    whole_memories(p, f, images, removed)
+     if len(found) == 1:                                      # the same seed the other way, to say what the lane gives
+         found = shortest_that_fit(others, every, depth, enough, refused) | found
+     cycles = {kind: q.doc['vcpl'] for kind, q in found.items()}
+diff --git a/lab/rtl-fpga/lane-compiler/tests.py b/lab/rtl-fpga/lane-compiler/tests.py
+index d87605f19ceea4f4701ed689690295a5d52bc86c..42a2fdfa6c900b963eaf745bcbfc4a9f92155dcb 100644
+--- a/lab/rtl-fpga/lane-compiler/tests.py
++++ b/lab/rtl-fpga/lane-compiler/tests.py
+@@ -346,7 +346,10 @@ def test_no_seed_fits_says_why_for_each():
+     with changed(search.Search, first_choice=lambda self, base: set()):
+         raises(C.CompileError, 'registers: core 0 needs', C.compile_chip, many, 1, 1, 1, (1,), lane=False, options=only_schedule)
+     memory = chip(lambda f: f.uscita('o', f.op('memr', 16, [f.memoria('m', 16, 40000, 'm'), f.ingresso('i', 16)])))
+-    raises(C.CompileError, '32.768', C.compile_chip, memory, 1, 1)
++    raises(C.CompileError, '40000 parole) non stanno in 1 core', C.compile_chip, memory, 1, 1)
++    for lane, model in (True, V5), (False, paths.MODEL4):                # with a second core it is cut in two
++        p = C.compile_chip(memory, 2, 1, keep_dead_state=True, lane=lane)
++        assert 'pezzi' in p.doc['memorie']['m'] and type(p.machine) is model.Programma, (lane, p.doc['isa'])
+ 
+ 
+ def test_a_seed_without_a_placement():

@@ -1,4 +1,4 @@
-# Contratto ISA del motore, versione 4 (revisione 4.2): due Vcycle in volo (23/12/2026)
+# Contratto ISA del motore, versione 4 (revisione 4.3): due Vcycle in volo (24/12/2026)
 
 Stato: **proposta scritta e provata su un modello e, per V = 1, su un core RTL in simulazione; non ancora adottata** (revisione: §14; cambi: §15). Il core e il modello C++ di oggi seguono la
 versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
@@ -329,7 +329,7 @@ periodo j:
   ogni FPGA** il numero dell'ultima corsa dell'host (0 la prima volta): una FPGA non ancora partita lo confronta con
   quello dei lotti, e con un numero qualunque butterebbe quelli buoni.
 - Il **caricamento** di un programma scrive istruzioni e tabelle, tutti i registri (0, tranne quelli di `init`), le
-  cassette (S(0) nella copia 0), le memorie a 0, j = 0 e il numero di corsa. Prima l'host aspetta che il trasporto sia
+  cassette (S(0) nella copia 0), le memorie a 0 (poi le immagini, §6 punto 5), j = 0 e il numero di corsa. Prima l'host aspetta che il trasporto sia
   vuoto: per ogni lotto le copie partite sono tante quante quelle di cui è tornato il credito. Il conto lo legge in ogni
   FPGA (§6.1).
 - Un lotto con il numero di una corsa vecchia si butta. Uno con il numero di una corsa più nuova di quella di chi riceve
@@ -354,12 +354,18 @@ Sostituisce il testo proposto in `fase3/CL-bozza.md` ("Testo proposto per l'ISA"
      (`fase2/compilatore/anticipa.py`). Dopo un gruppo di depositi l'host li rifà **tutti**, nell'ordine del file: calcola
      l'indirizzo dai registri letti per nome, legge quella parola e la deposita (0 se l'indirizzo è fuori dalla memoria).
      Senza, il circuito riparte con il valore vecchio. Lo fa il programma dell'host: il core non cambia.
+   - **quali memorie:** solo quelle in `loadable` (§8). Le altre si rifiutano: un valore calcolato dal loro contenuto potrebbe non essere
+     in `derivati`, e nessuno se ne accorgerebbe. I registri si depositano come prima.
 4. **Fotografia:** j, i registri RTL e le uscite O(j − 1) per nome, e le memorie. I temporanei non servono (provato
    riempiendoli di valori a caso prima di ripartire). Il **ripristino**, in quest'ordine: carica il programma con le sue
    costanti, scrive j e il numero di corsa in ogni FPGA, poi i registri (derivati compresi: hanno un nome anche loro), le
    uscite nella copia di j − 1 e le memorie. Prima j, perché decide la copia.
    La fotografia non ha quello che sta nell'host: la memoria del banco di prova, i gruppi di ingressi già calcolati e il
    valore degli ingressi fermi, che vanno riscritti (§5.5).
+   Si rimette solo una fotografia intera: se manca un registro ci si ferma. Con le immagini (`isa` = 104) il ripristino vuole anche una
+   fotografia vera dello stesso programma, non cambiata a mano. Un programma senza immagini non porta i dati per accorgersene: limite noto.
+5. **Immagine** (il contenuto iniziale di una memoria, `ISA.md` §8.1): dopo il caricamento e prima del ciclo 0 l'host scrive le parole di
+   `immagini`. Una data da fuori prende il posto di tutto il contenuto, vuole il nome in `loadable`, e poi rifà tutti i `derivati`.
 
 ## 7. Codifica
 - `u` è il bit 0, tranne in `LLD` (bit 15: lì il bit 0 è di `#base`). In v2 quei bit valevano sempre 0.
@@ -386,7 +392,11 @@ Come in v2, con questi cambi nel JSON:
   derivato che viene dopo, né sé stesso. `nodi` è il cono dell'indirizzo, che `anticipa.py` ha già in mano: una lista di
   [operazione FNX-IR, larghezza, argomenti, interi], in ordine. Un argomento, e `indirizzo`, è ["r", nome del registro],
   ["k", costante] o ["n", indice in `nodi`]. (Il modello usa le operazioni dell'ISA invece di quelle FNX-IR, perché i
-  suoi circuiti di prova sono scritti così.)
+  suoi circuiti di prova sono scritti così. **Da `isa` = 104 valgono solo le operazioni FNX-IR**, anche nel modello.);
+- `loadable`: i nomi delle memorie che si possono riscrivere, da un deposito o con un'immagine. Chi scrive il programma garantisce che ogni valore calcolato
+  prima della corsa dal loro contenuto è in `derivati`. Con `isa` = 4 può mancare, e allora non se ne può riscrivere nessuna. Una lista
+  `derivati` vuota non basta: può voler dire solo che chi ha scritto il programma non la riempie;
+- `isa` = 104: il programma ha delle immagini, con le chiavi di `ISA.md` §8.1.
 
 **Posti in comune.** Due uscite possono stare nello stesso posto, e la copia di un registro largo può usare parole del suo
 padrone: il compilatore di oggi fa tutte e due le cose. Un posto di stato non può essere anche di un altro registro né di
@@ -536,3 +546,4 @@ scritto interpreti loro, che danno gli stessi risultati del modello (tranne il b
 | 4 | 22/12/2026 | prima versione, nove giri di revisione (§14) |
 | 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); costo delle `XRCV` misurato, 1,7-3,6 % invece di 0,6 %, con la regola di dividere i valori fra i core (§9, §12); lo scambio dentro la macchina è quello con i core di arrivo veri, non i 381-788 cicli di `scambio-a2.txt`, che li mette a caso (§9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e la media delle `XRCV`, quindi per §9 non vale più (anche dove il suo `LEGGIMI.md` dice "i conti di §9"). Avviso: nessun altro lavoro usa questo contratto oggi (lo dice il coordinatore, 22/12); il cambio gli arriva con la consegna |
 | 4.2 | 23/12/2026 | **solo testo, nessuna regola** (§9): dove finiscono gli invii è misurato sul Rocket a 64 core; aggiunto il guadagno sulla v2 che manda durante il calcolo con i calendari completi; il confronto con i numeri stimati si chiama ora `CONFRONTO-D4-stime.md`. Il campo `isa` resta 4 |
+| 4.3 | 24/12/2026 | **memorie riempite da file** (§6 punti 3, 4 e 5, §8): campo `loadable`, senza il quale una memoria non si può depositare; `isa` = 104 per i programmi con immagini; il ripristino vuole tutti i registri. Un programma senza immagini resta `isa` = 4 e gira come prima; per depositare in una memoria va riscritto con `loadable` |

@@ -1,10 +1,10 @@
 c1852eea6c174270b531c6f0c9d94d64edd96958e32f38d90c2a0ed6bb011c64  docs/rtl-fpga/contratti/isa.csv
-627d131049c9cc338090651842cff42aabb3d2ebe80130d58b1239925c1e02f7  docs/rtl-fpga/corsia-v4/CORSIA-v4.md
+4a56d0ebc07e5f883a21bbb252db7a5a3c6614badd9310478c915a82624c1fae  docs/rtl-fpga/corsia-v4/CORSIA-v4.md
 454754dc52d9453a20573e24a8d615dc2c541c0e389d1cc4caab015ddaf8505b  docs/rtl-fpga/corsia-v4/corsia-v4.csv
 b4414b319f2cdf4a85efdacce9a3c56756fc612d5f3ef9cf3f8b537897415f13  docs/rtl-fpga/corsia-v4/prova/corsia_isa.py
 839cc1e86da7416cc4f7c6ff77f773b3236598cf9e2f0112812593d93b7a4a34  docs/rtl-fpga/corsia-v4/prova/prove.py
 26c24bbc1484d7ee397143098515d17912e2c5b7181110b5242a98d57821daae  docs/rtl-fpga/corsia-v4/prova/tb_parole.sv
-e0f1a258929c5f398ca69cb4488e75b915e91401d84761797b824ab1817aaca4  docs/rtl-fpga/isa-v4/ISA-v4.md
+f1eb05e08998e0c6b77d9838f39e9f0e3fe0f8993aa069ffd2aa27c5f61393ba  docs/rtl-fpga/isa-v4/ISA-v4.md
 dfb52c4e6ccacbd9cdaf56daeb0a77b2d21004c8a6a02876a0199f47ab7050da  docs/rtl-fpga/isa-v4/isa-v4.csv
 bf62441e6286eca494e785cff436b9b21c52d8b83826c241d9f1ab9ae8e70dc8  lab/rtl-fpga/compilatore-v4/batches.py
 945c8593e2b1467655851137c3d1ed298392844dc34f761a6e891a6e1ab12f77  lab/rtl-fpga/compilatore-v4/check_batches.py
@@ -19,7 +19,7 @@ c0c90345c714f6df40d5afc1a52d9a7d5f58aefdffc627acc1a37ebf88514992  lab/rtl-fpga/c
 a740ba0173715d4a2125246e5fd23548160d6d7e7590ed84dd986b82fe07c611  lab/rtl-fpga/compilatore-v4/prove.py
 0ccda79df8996cc415c4ef8afc5bae7037d501af803368ab49b769c898868ee7  lab/rtl-fpga/compilatore-v4/registri4.py
 0aa0718362267bf7f95e449de9468000a2f362796a615443c08b4a4ec0db0524  lab/rtl-fpga/compilatore-v4/tempi.py
-f396fe9c4704de45f90fc1a005942969c7e5c419f7ebc67024a50e6d8f3ce7bd  lab/rtl-fpga/core-v4/modello/carica4.py
+4c98ce4e304c2716cfe66ec741863ea1039d7f4f786eeb8bfe722f55ed5d7428  lab/rtl-fpga/core-v4/modello/carica4.py
 3fce0c844d8f27b73ad489a43af536e4b8d70fd2ae2b281ca94b4fa93371cd1a  lab/rtl-fpga/corsia-calendario/calendario_corsia.py
 9c83dc95f4f7e59d0164c0bdc53ae42aac6bab67dfdc693d44618d2ca1667e1f  lab/rtl-fpga/corsia-calendario/registri/calendario_vincolato.py
 8ee225bd1e80a567ce7e295c56ec94cada58489115e23a819b25353011657a62  lab/rtl-fpga/corsia-calendario/registri/corsia.v
@@ -27,7 +27,7 @@ f1d612bdc5c57addb8de24b69baa5399eb8d5e914689d796e71c607f96f292f8  lab/rtl-fpga/c
 a94137d4009d2e80231dd85c15936e910a6b12d1b5ee29b20631920ff8320dfe  lab/rtl-fpga/corsia-calendario/registri/prova_corsia.py
 e0fb7916dfc86997a6c0b60c34e4d0e24a2ed08225a8a4ec1c92cee500d084ee  lab/rtl-fpga/corsia-lr10/corsia.cpp
 e30a40735a833fd8a28bcd93810597eb1f8cbcc3be10db293257eb123701a015  lab/rtl-fpga/corsia-lr10/corsia_lr10.py
-03f09fdb1c31c61f2dbcb8fdf84b638a25965eb087b56fb765a29665b8e4d0b8  lab/rtl-fpga/corsia-v4/modello_v5.py
+20ec69bad6f420afac4f64c071987c18e2e461c42c93a548aca0a6eec60fe80c  lab/rtl-fpga/corsia-v4/modello_v5.py
 69a69a41daabd3d2d010f6aee06898cd48525363fe1c7c37f39d0a134ec11589  lab/rtl-fpga/fase1/banco/banco_pico.py
 7105e65e824d2634eb1915465ffe7c292b75913b3a96977e35215d668226e840  lab/rtl-fpga/fase1/banco/confronto.py
 4a010575123d98172ddf50f44dc07c7779e4a6f29c231646949dd3d6a8908eb0  lab/rtl-fpga/fase1/banco/firmware/aiuti.c
@@ -67,7 +67,7 @@ e48a41cfbf02c857a98f79a617c3609e5b73174ca67ab66253c6ecccd9c66120  lab/rtl-fpga/f
 a078b2fd141b49ffb4c69874b50294178bd1ad30944ceecf80a330f2040969e6  lab/rtl-fpga/fase3/modello/modello_rif.py
 f57638e832cd35287603c869c6a6b90a3582955689852922625e77e09a585cc1  lab/rtl-fpga/fase3/modello/veloce.py
 0a47a02b51e73fd18d9ec6c1f6457391e3405f2b62e15dbee5213f572e4459c4  lab/rtl-fpga/fase3/programmi/compila_v2.py
-65a0521fca44812a3357913075c26d966712c699aa14bfbdf34e78b8b9dc994f  lab/rtl-fpga/isa-v4/modello_v4.py
+5ba946315e46beeab198d392cb96241086f084b055fd81cbd13e3bf95743e2aa  lab/rtl-fpga/isa-v4/modello_v4.py
 84c0b7060a60ef197306e3700dc7d05a4dd61bd1f9e23fbddd4c4a75dc28e75d  lab/rtl-fpga/luce-giro4/corsia/corsia.py
 7edd1058eca03d796774700cba0c8af2908d47332ce74f6716d9cca6f3eda9b8  lab/rtl-fpga/o8-memorie/lr10.py
 4572ac95c5b91731cd0267068791cf38ed4d3c057dcbbd9e2ce50e9b08e8b7e8  lab/rtl-fpga/o8-memorie/misura.py

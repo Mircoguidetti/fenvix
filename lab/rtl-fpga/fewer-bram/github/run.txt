@@ -1,0 +1,9 @@
+# One machine for each line (.github/workflows/fewer-bram.yml): the folder of lab/rtl-fpga in the copy, then the command. A push that changes this file starts
+# them, on this branch only. At most 4 together.
+# Run 2, on base 5bbe2b14: what run 1 (51738864761) did with an older patch or did not finish. The rest of run 1 passed on this same circuit: RISULTATI.md.
+cl-v4-merge python3 fault_in_real_file.py clean
+cl-v4-merge python3 fault_in_real_file.py "core, mailbox" "core, mailbox value"
+cl-v4-merge python3 fault_in_real_file.py "core, 32,768 words" "core, memory"
+cl-v4-merge python3 fault_in_real_file.py core "core, queue"
+cl-v4-merge python3 fault_in_real_file.py sizes "top, queue"
+cl-v4-exchange python3 space.py

@@ -49,7 +49,9 @@ typedef struct {
   int (*program)(void *x, const struct fnx_json *doc, const uint64_t *instructions, size_t n, char *err);
   /* what the backend has to say that is not an error, one line each. May be missing, or return NULL */
   const char *(*warnings)(void *x);
-  int (*load)(void *x, char *err);                                                 /* everything; then the cycle is 0 */
+  /* everything; then the cycle is 0. It does not have to know about images (isa 104): the memories may stay at 0, right after the core writes `immagini` with
+   * write() and puts the derived registers right */
+  int (*load)(void *x, char *err);
   int (*read)(void *x, uint32_t fpga, uint32_t a, uint32_t *d, uint32_t n, char *err);    /* n words in a row, with the engine stopped */
   int (*write)(void *x, uint32_t fpga, uint32_t a, const uint32_t *d, uint32_t n, char *err);
   int (*write_cycle)(void *x, uint64_t j, char *err);

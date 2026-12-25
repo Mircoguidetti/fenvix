@@ -30,6 +30,7 @@ STILL = ("  aws_relax();\n  const uint64_t now = aws_now();\n  if (s->loop_ns", 
   if (waits && !once) { once = 1; const uint64_t t = aws_now(); while (aws_now() - t < 240000000) aws_relax(); }
   const uint64_t now = aws_now();
   if (s->loop_ns""")
+NOT_OFF = ('  if (mx_close(&s->m)) bad', '  static int times;\n  if (mx_close(&s->m) || !times++) bad')
 CLOCK_AFTER_READ = ('from %#x has failed", n, address);\n  TRY(clock_is_there(s));', 'from %#x has failed", n, address);')
 
 
@@ -120,6 +121,7 @@ def faults(rec):
         ('another AFI: DP', 'short', of(early), '', {'board.c': [('!= THE_DP)', '!= THE_DP + 1)')]}, 'the circuit has DP = 3', 1),
         ('the computer stands still for 4 ms: written, and done again', 'short', of(early), '', {'board.c': [STILL]}, r'disturbed: (.|\n)*SMALL\|short\|OK(.|\n)*by the computer\|1\|longest pause in a round 240', 0),
         ('the same, and in that round the state is wrong', 'short', of(early), f'shift_dma={wrong:x}', {'board.c': [STILL]}, r'FAILURE: (.|\n)*state at the end', 1),
+        ('the same, and after that round the exchange does not stop: a failure, and it goes on with the AFI loaded again', 'short', of(early), '', {'board.c': [STILL, NOT_OFF]}, r'disturbed: (.|\n)*FAILURE: the exchange does not stop(.|\n)*rounds right 2[4-9]', 1),
         ('there is no driver for the DMA', 'short', of(early), 'no_driver=1', None, 'is the xdma driver loaded', 1),
         ('the shell takes no more writes', 'short', of(early), 'stuck=3', None, 'nothing moves(.|\n)*do not stop, load their AFI again', 1),
         ('the shell takes no more writes, the AFI is loaded again: the next recordings are right', 'short', of('early-0-2'), 'stuck=3', None, r'calls 2\|rounds right 2[4-9]', 1),
@@ -193,6 +195,9 @@ def main():
                 why = 'the referee has something to say'
             bad += bool(why)
             said = next((x for x in text.splitlines() if x.startswith(('FAILURE', 'BENCH|WRONG'))), next((x for x in text.splitlines() if 'compared' in x), ''))
+            asked = [re.search(p, text) for p in (r'rounds right (\d+)', r'positions\|(\d+) lines', r'BENCH\|asked\|(.*)')]
+            if a.what == 'good' and all(asked):                                # for cost.py --counted
+                said += '|asked: rounds {}, lines {}, {}'.format(*(x[1] for x in asked))
             print(f'{"NO" if why else "ok"} {name} ({t:.0f} s): {why or said[:260]}', flush=True)
             if why:
                 print(text[-1800:], flush=True)

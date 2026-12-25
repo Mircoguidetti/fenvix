@@ -279,7 +279,11 @@ static int whole_call(struct job *j, uint32_t rounds, uint16_t first_run) {
     uint32_t regs[4];
     board_state(&G.board, regs);
     const int lost = regs[0] != ((uint32_t)THE_MHZ10 << 16 | 1);
-    if (let_go() || lost) if (load_afi_again()) { G.broken = 1; say("the FPGA is lost and its AFI cannot be loaded again"); return -1; }
+    const int still_on = let_go();
+    /* the computer may be excused for a round, the circuit never: this stays a failure whatever the round was */
+    if (still_on) failure("the exchange does not stop");
+    else if (lost && o == DISTURBED) failure("the FPGA has been lost after a round disturbed by the computer");
+    if (still_on || lost) if (load_afi_again()) { G.broken = 1; say("the FPGA is lost and its AFI cannot be loaded again"); return -1; }
     if (G.failures >= MOST_FAILURES) { say("%d failures: enough", MOST_FAILURES); return -1; }
     if (o == WRONG) return 1;
     if (tries == MOST_RETRIES) { failure("the computer has disturbed the same call too many times"); return 1; }

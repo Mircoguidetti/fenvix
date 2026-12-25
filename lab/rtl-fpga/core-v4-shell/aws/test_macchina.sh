@@ -7,7 +7,7 @@
 # ls-files, dnf, shutdown, poweroff. I finti scrivono DCP e rapporti finti secondo il caso.
 # Uso: bash test_macchina.sh [caso ...]   (senza argomenti tutti i casi)
 set -uo pipefail
-read -r CX CY PAROLE MASCHERA MHZ <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; MASCHERA="2048'h$MASCHERA"
+read -r CX CY PAROLE MASCHERA MHZ CODA CASSETTA <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; CODA=${CODA:-256}; CASSETTA=${CASSETTA:-lut}; MASCHERA="2048'h$MASCHERA"
 QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/../../../.." && pwd)
 COMMIT=c0671419010779e0ebcc136987ba2c8fd167b063
 BASE=${FNX_KIT_BASE:-/tmp/p10/af-p10}
@@ -27,6 +27,7 @@ VERA_LFS=$(command -v git-lfs)
 # wget a parte in $T/wgetbin, che il caso "senza wget" toglie dal PATH) ---
 mkdir -p $T/bin $T/wgetbin $T/viv/bin $T/viv/data/xsim $T/vecchio
 echo "; xsim.ini finto" > $T/viv/data/xsim/xsim.ini
+printf '#!/bin/sh\necho "[    1.0] Out of memory: Killed process 1 (prima) total-vm:1kB"; cat %s/dmesg.log 2>/dev/null; exit 0\n' $T > $T/bin/dmesg
 for c in shutdown poweroff; do printf '#!/bin/sh\necho "%s $*" >> %s/freni.log\n' $c $T > $T/bin/$c; done
 cat > $T/bin/curl <<EOS
 #!/bin/bash
@@ -75,6 +76,7 @@ case "$SRC" in
     [ -f ./build_all.tcl ] || { echo "ERROR: [Common 17-69] Command failed: File 'build_all.tcl' does not exist"; exit 1; }
     [ -n "${CL_DIR:-}" ] && [ -n "${BUILD_TAG:-}" ] || { echo "ERROR: CL_DIR o BUILD_TAG mancanti"; exit 1; }
     { for k in $(seq 20); do echo "CRITICAL WARNING: [Constraints 18-1056] finto"; done; echo "CRITICAL WARNING: [Route 35-7] finto"; } > $LOGF
+    for k in 9000.500 41234.567 40000.1; do echo "x_design: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = $k ; gain = 0.000 ; free physical = 9 ; free virtual = 9"; done >> $LOGF
     [ -f $T/vincoli_sbagliati ] && { echo "FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks" >> $LOGF; echo "ERROR: [Common 17-39] finto"; exit 1; }
     sed -n "s/^fnxk_check_or_stop \([0-9.]*\) {\(.*\)}$/FNXK CROSSING OK (\2): cores at \1 MHz/p" synth_fnx_cl_f2.tcl build_level_1_cl.tcl >> $LOGF
     K=$CL_DIR/build/checkpoints; R=$CL_DIR/build/reports; mkdir -p $K $R
@@ -82,7 +84,9 @@ case "$SRC" in
     for s in post_synth post_link post_opt post_place post_phys_opt; do
       echo "DCP $s" > $K/fnx_cl_f2.$BUILD_TAG.$s.dcp
       [ $s = post_opt ] && printf 'Slack (VIOLATED) :        -0.312ns  (required time - arrival time)\n' > $R/fnx_cl_f2.$BUILD_TAG.post_opt_timing.rpt
-      [ $M = lenta ] && [ $s = post_place ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
+      [ $M = lenta ] && [ $s = post_place ] && { echo "[ 9999.2] Out of memory: Killed process 2 (altro) total-vm:1kB" >> $T/dmesg.log; sleep 600 & echo $! >> $T/pid_finti; wait; }
+      [ $M = memoria ] && [ $s = post_opt ] && echo "[ 9999.1] Out of memory: Killed process $$ (vivado) total-vm:70000000kB, anon-rss:62000000kB" >> $T/dmesg.log
+      [ $M = memoria ] || [ $M = uccisa ] && [ $s = post_opt ] && kill -9 $$
       [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }
       [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair" >> $LOGF; exit 1; }
       [ $M = fino_phys_opt ] && [ $s = post_phys_opt ] && { echo "ERROR: [Route 35-1] finto" >> $LOGF; exit 1; }
@@ -94,7 +98,7 @@ case "$SRC" in
     exit 0;;
   */rapporti.tcl)
     [ -f $T/rapporti_lento ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
-    { echo "set argv [list $*]"; echo "set DESIGN $T/af/hdk/cl/examples/fnx_cl_f2/design"; echo "source $T/stub.tcl"; echo "source $SRC"; } > $T/rapporti_avvio.tcl
+    { echo "set argv [list $*]"; echo "set T $T; set DESIGN $T/af/hdk/cl/examples/fnx_cl_f2/design"; echo "source $T/stub.tcl"; echo "source $SRC"; } > $T/rapporti_avvio.tcl
     exec __TCLSH__ $T/rapporti_avvio.tcl;;
   *) echo "vivado finto: -source $SRC inatteso"; exit 1;;
 esac
@@ -126,6 +130,7 @@ proc get_cells {args} { set r {}
   set m 0x[misura MEM_MASK]; set dati [expr {max(1, [misura W] / 16384)}]
   for {set k 0} {$k < [misura NX] * [misura NY]} {incr k} {
     lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/im_reg_uram_0"
+    set c "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core"; lappend r $c/cas_reg_[expr {([misura CAS_STYLE] eq {"block"}) != [file exists $::T/forma_sbagliata] ? {bram} : {lutram}}]_0 $c/xf_reg_lutram_0 "$c/x_w_reg\[[expr {[misura XF] == 256 ? 8 : 9}]\]"
     for {set j 0} {(($m >> $k) & 1) && $j < $dati} {incr j} { lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/g_mem.mem_reg_uram_$j" } }
   return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
 proc get_pins {args} { return pin }
@@ -136,7 +141,7 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
 proc get_clocks {args} { return [lindex $args end] }
 proc get_property {p o} {
   if {$p eq "NAME"} { return $o }
-  if {$p eq "REF_NAME"} { return [expr {[string match *_uram_* $o] ? "URAM288" : "FDRE"}] }
+  if {$p eq "REF_NAME"} { return [expr {[string match *_uram_* $o] ? "URAM288" : [string match *_bram_* $o] ? "RAMB18E2" : [string match *_lutram_* $o] ? "RAM64M8" : "FDRE"}] }
   if {$p eq "LOGIC_VALUE"} { return zero }
   switch $p { SLACK {if {$o eq "s2"} {return 0.100}; return -0.250} REQUIREMENT {return [expr {$o eq "s2" ? 4.000 : 5.333}]} GROUP {return clk_main_a0} LOGIC_LEVELS {return 12}
     DATAPATH_DELAY {return 4.100} STARTPOINT_PIN {return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C} ENDPOINT_PIN {return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D} } }
@@ -173,7 +178,7 @@ mkdir -p $T/sistema; for d in /usr/local/bin /usr/bin /bin; do for f in $d/*; do
 # $1 nome; variabili: REPO (radice da cui copiare i file), MODO_SIM, MODO_BUILD, PY (nuovo|vecchio), LFS (ok|puntatori),
 # DNF (ok|fallisce), SENZA_WGET (0|1), SOLO_SIM (0|1), SHA_SBAGLIATO (0|1)
 corri() {
-  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/vincoli_sbagliati $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
+  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/vincoli_sbagliati $T/forma_sbagliata $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
   rm -f $T/vecchio/python3.11; printf '#!/bin/bash\ncase "$*" in *version_info*) echo 3.6; exit 0;; esac\nexec /usr/bin/python3 "$@"\n' > $T/vecchio/python3.11; chmod +x $T/vecchio/python3.11
   rm -f $T/sistema/wget
   mkdir -p $C/fnx; cp -a $BASE $T/af
@@ -186,10 +191,11 @@ corri() {
   [ "${DNF:-ok}" = lento ] && touch $T/dnf_lento
   [ "${IP_ASSENTI:-0}" = 1 ] && rm -f $T/af/hdk/common/ip/VIVADO_VERSION
   [ "${VINCOLI:-}" = sbagliati ] && touch $T/vincoli_sbagliati
+  [ "${FORMA:-}" = sbagliata ] && touch $T/forma_sbagliata
   [ "${RAPPORTI:-}" = lento ] && touch $T/rapporti_lento
   local R=${REPO:-$RADICE}
   local SORG=$R; [ "${CURL:-}" = lento ] && { touch $T/curl_lento; SORG=""; echo $R > $T/repo_curl; }
-  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
+  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_CODA=$CODA FNX_CASSETTA=$CASSETTA FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
     bash $R/lab/rtl-fpga/core-v4-shell/aws/lancia.sh > $C/lancia.out 2>&1 || { echo "FALLITO ($n): lancia.sh: $(tail -2 $C/lancia.out)"; ok=0; okc=0; return; }
   local UD=$(sed -n 's/^solo user-data: //p' $C/lancia.out)
   [ -n "${REPO:-}" ] && [ "${SHA_SBAGLIATO:-0}" = 1 ] && echo "# cambiato dopo lancia.sh" >> $R/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh
@@ -207,14 +213,14 @@ non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; o
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
 verdict() { local want A=$RADICE/lab/rtl-fpga/core-v4-shell
-  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm|memoria|uccisa) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata|forma) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
   [ $((CX*CY)) != 64 ] && [[ $want = V4 || $want = 'NON RIESCE' ]] && want='NON SI DECIDE NIENTE CON LA TABELLA'
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
 fatto() { verdict $1; [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
-VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli mmcm mmcm_cascata py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
+VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli memoria uccisa forma mmcm mmcm_cascata py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
 if vuole passa; then corri passa
@@ -233,7 +239,9 @@ if vuole passa; then corri passa
   read -r N CON D <<<"$(python3 -c 'import sys; x, y, w = map(int, sys.argv[1:4]); print(x * y, bin(int(sys.argv[4][6:], 16)).count("1"), max(1, w // 16384))' $CX $CY $PAROLE $MASCHERA)"
   ha passa "FNX|taglia|$CX x $CY core|$PAROLE parole|maschera ${MASCHERA#*h}"
   ha passa "FNX|taglia_costruita|chiesti $N core, $CON con la memoria di $PAROLE parole|contati $N core, $CON con la memoria, $((N + CON*D)) URAM"
-  ha passa "FNX|pezzi|alu=1 cassetta=1 memoria=$((CON*D)) passo=1 programma=$N raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
+  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA"; f="coda $CODA in lut, cassetta in $CASSETTA"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
+  ha passa "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|libera al minimo durante la build, MB: "; non_ha passa "non letta|"; non_ha passa "memoria_finita"
+  ha passa "FNX|pezzi|alu=1 cassetta=$((N+1)) coda=$((2*N)) memoria=$((CON*D)) passo=1 programma=$N raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
   [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
@@ -253,7 +261,7 @@ if vuole tempi; then   # tempi massimi brevi (copia del repo con un altro tetto.
   sed -i 's/^BUILD_MAX_MIN=.*/BUILD_MAX_MIN=0.4/' $R2/lab/rtl-fpga/core-v4-shell/aws/tetto.sh
   REPO=$R2 MODO_BUILD=lenta corri tempi
   ha tempi "FNX|build|tempo_scaduto|"; ha tempi "dcp: post_synth post_link post_opt post_place"
-  ha tempi "FNX|tempi|post_place"; non_ha tempi "rapporti_manca|post_synth"
+  ha tempi "FNX|tempi|post_place"; ha tempi "FNX|memoria_finita|build|"; non_ha tempi "build|memoria_finita"; non_ha tempi "rapporti_manca|post_synth"
   ha tempi "FNX|slack|fnx_cl_f2.fnx.post_opt_timing.rpt|Slack (VIOLATED) : -0.312ns"
   # solo i processi finti di questa prova (pid in pid_finti), mai altri (rilievo B1, giro 2)
   vivi=$(for p in $(cat $T/pid_finti 2>/dev/null); do ps -o stat= -p $p 2>/dev/null | grep -qv Z && echo $p; done)   # gli zombie (già morti) non contano
@@ -271,6 +279,14 @@ if vuole violata; then MODO_BUILD=violata corri violata
   ha violata "dcp: post_synth post_link post_opt post_place post_phys_opt post_route.VIOLATED"; ha violata "FNX|tempi|post_route.VIOLATED"
   righe_giuste violata; fatto violata; fi
 
+if vuole memoria; then MODO_BUILD=memoria corri memoria   # il sistema ferma Vivado per la memoria, sotto il programma vero del kit, che esce con 1 come per ogni errore
+  ha memoria "FNX|build|memoria_finita|"; ha memoria "FNX|memoria_finita|build|[ 9999.1] Out of memory: Killed process"; non_ha memoria "(prima)"; ha memoria "FNX|build_uscita|"; ha memoria "Vivado exited with status "
+  ha memoria "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|"; righe_giuste memoria; fatto memoria
+  grep -qF "la memoria della macchina è finita" <<<"$got" || { echo "WRONG (memoria): $got"; ok=0; }; fi
+if vuole uccisa; then MODO_BUILD=uccisa corri uccisa   # ucciso da altro: non è la memoria
+  ha uccisa "FNX|build|codice_1|"; ha uccisa "Vivado exited with status "; non_ha uccisa "memoria_finita"; righe_giuste uccisa; fatto uccisa; fi
+if vuole forma; then FORMA=sbagliata corri forma   # Vivado non segue il consiglio e mette la cassetta altrove
+  ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi
 if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo
   ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi
 if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core

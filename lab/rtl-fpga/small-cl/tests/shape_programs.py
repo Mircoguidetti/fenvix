@@ -1,19 +1,24 @@
 """The programs of f2-exchange-prep that are written for another shape, written again for this one. Each keeps the limit it was made for:
-  l-agenda   the second deadline, at cycle 1,030: with 10 bits of cycle it would be taken for cycle 6
+  l-agenda   the second deadline, at cycle 1,030: with 10 bits of cycle it would be taken for cycle 6. FPGA 1 must be past its cycle 6 when it comes to
+             look at that deadline: so FPGA 0 waits, in the rounds where it sends at the last moment, for what FPGA 1 sends at the end of its Vcycle, and in some of them its second lot is late alone.
+             The deadline of the credit of FPGA 1, at V - L - 2, is past 1,024 too: with 10 bits that one is wrong first
+             The period is short because the simulated board counts a microsecond every cycle: 1,250 with nothing that moves, and the late lot is sent
   l-long     deadlines, XRCV, XSEND and stop after cycle 32,768 and after 61,440 of a period of 65,535
   l-period   a period of 65,535 cycles with one NOP longer than 65,000
   pauses     a pause shorter than NX + NY - 2 makes two messages meet on a link
 The first three had their cycles counted with latency 4: here every wait is written with the latency of the shape."""
 
 
-def agenda(programs, c, V=5000):
+def agenda(programs, c, V=1120):
     L = c['L']
-    a = [(300, 'ADD', dict(rd=10, a=10, b=1)), (301, 'ADD', dict(rd=11, a=11, b=1)), (300 + L, 'XSEND', dict(slot=0, a=10)), (4000, 'XSEND', dict(slot=1, a=11))]
-    b = [(300, 'XRCV', dict(rd=20, posto=0)), (1030, 'XRCV', dict(rd=21, posto=1)), (1030 + L, 'ADD', dict(rd=22, a=22, b=21))]
+    a = [(300, 'ADD', dict(rd=10, a=10, b=1)), (301, 'ADD', dict(rd=11, a=11, b=1)), (300 + L, 'XSEND', dict(slot=0, a=10)), (1040, 'XSEND', dict(slot=1, a=11)),
+         (1060, 'XRCV', dict(rd=20, posto=0)), (1060 + L, 'ADD', dict(rd=23, a=23, b=20))]
+    b = [(300, 'XRCV', dict(rd=20, posto=0)), (1030, 'XRCV', dict(rd=21, posto=1)), (1030 + L, 'ADD', dict(rd=22, a=22, b=21)), (V - L - 2, 'XSEND', dict(slot=2, a=22))]
     lots = [dict(tipo='stato', da=0, a=1, scadenza=(300, 1030)[i], voci=[dict(casella=i, stato=[f'r{i}', 0], posti=[[0, i]])]) for i in (0, 1)]
-    doc, code = programs.real_cores.prove4.a_mano(c, {(0, 0): a, (1, 0): b}, lots, F=2, Q=2, vcpl=V, init=[(1, 7), (10, 100), (11, 200)],
-                                                  registri={**{f'r{i}': dict(w=16, padrone=[[0, 0, 10 + i]], copie=[]) for i in (0, 1)}, 'sum': dict(w=16, padrone=[[1, 0, 22]], copie=[])},
-                                                  cassetta={(1, 0): [[0, 100], [1, 200]]})
+    lots.append(dict(tipo='stato', da=1, a=0, scadenza=1060, voci=[dict(casella=2, stato=['sum', 0], posti=[[0, 0]])]))
+    doc, code = programs.real_cores.prove4.a_mano(c, {(0, 0): a, (1, 0): b}, lots, F=2, Q=2, vcpl=V, init=[(1, 7), (10, 100), (11, 200), (23, 0)],
+                                                  registri={**{f'r{i}': dict(w=16, padrone=[[0, 0, 10 + i]], copie=[]) for i in (0, 1)}, 'sum': dict(w=16, padrone=[[1, 0, 22]], copie=[]), 'back': dict(w=16, padrone=[[0, 0, 23]], copie=[])},
+                                                  cassetta={(1, 0): [[0, 100], [1, 200]], (0, 0): [[0, 0]]})
     next(x for x in doc['core'] if (x['fpga'], x['core']) == (1, 0))['init'] = [[22, 0]]          # an old value read once stays in the sum
     return doc, code
 

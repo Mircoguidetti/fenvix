@@ -1,0 +1,15 @@
+same | t6_3_1_1 | messages 7 and 7 | output 0f2659e27414 0f2659e27414 | engine 0 and 171034 | cycles 171034 fingerprint 0183e347fe44930d
+same | t6_3_1_2 | messages 7 and 7 | output 7b20e62d5b50 7b20e62d5b50 | engine 0 and 171645 | cycles 171645 fingerprint 7fffdd959523fa75
+same | t6_3_1_3 | messages 7 and 7 | output ce740fb7d9db ce740fb7d9db | engine 0 and 170687 | cycles 170687 fingerprint a5e0ca79e9d1c68e
+same | t6_3_2_1 | messages 7 and 7 | output 6b9e3f70d9de 6b9e3f70d9de | engine 0 and 171057 | cycles 171057 fingerprint a8cc46e6e7a211ad
+same | t6_3_2_2 | messages 7 and 7 | output d36ca629f04a d36ca629f04a | engine 0 and 171665 | cycles 171665 fingerprint dca44fcd03feb9fa
+same | t6_3_2_3 | messages 7 and 7 | output b0e7d26f9b87 b0e7d26f9b87 | engine 0 and 170719 | cycles 170719 fingerprint 5c1b443d42b2655a
+same | t6_3_4_1 | messages 7 and 7 | output 3239da54650e 3239da54650e | engine 0 and 171085 | cycles 171085 fingerprint e385e2533a33bcc4
+same | t6_3_4_2 | messages 7 and 7 | output 7251186ca491 7251186ca491 | engine 0 and 171693 | cycles 171693 fingerprint 57cb59b9c5fb1dc5
+same | t6_3_4_3 | messages 7 and 7 | output ace3fd244036 ace3fd244036 | engine 0 and 170747 | cycles 170747 fingerprint b270822f93784c8e
+same | t6_3_8_1 | messages 7 and 7 | output 0141ad74519b 0141ad74519b | engine 0 and 171085 | cycles 171085 fingerprint e385e2533a33bcc4
+same | t6_3_8_2 | messages 7 and 7 | output eebde850ac7a eebde850ac7a | engine 0 and 171693 | cycles 171693 fingerprint 57cb59b9c5fb1dc5
+same | t6_3_8_3 | messages 7 and 7 | output 69496ac0550f 69496ac0550f | engine 0 and 170747 | cycles 170747 fingerprint b270822f93784c8e
+side A: chip orig sources 21e26e6333ab6e42 program 7426bc126741c39e
+side B: wrapper engine-program 2af4b93941ec0ec9 systemverilog 6ae4bc4cc7802dd1 c++ e9fd53b0ec22f6fb
+ALL THE SAME: 12 of 12

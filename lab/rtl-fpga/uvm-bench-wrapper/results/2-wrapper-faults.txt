@@ -1,0 +1,11 @@
+files of the wrapper: 3 of 3
+genera.py reached its end: yes
+random comparison: 5 runs
+run 0: 1000 cycles the same, 13608 registers and 775 memories at every edge, 1% of the bits compared one by one, 7767 names never
+run 1: 1000 cycles the same, 13608 registers and 775 memories at every edge, 4% of the bits compared one by one, 6144 names never
+run 2: 1000 cycles the same, 13608 registers and 775 memories at every edge, 4% of the bits compared one by one, 5628 names never
+run 3: 1000 cycles the same, 13608 registers and 775 memories at every edge, 1% of the bits compared one by one, 8010 names never
+run 4: 1000 cycles the same, 13608 registers and 775 memories at every edge, 1% of the bits compared one by one, 7986 names never
+warnings of the converter, by type: H6 313
+operations dropped by the converter: 0
+wrapper engine-program 1d851034bfa7b873 systemverilog 7111b9ce39c9b8ed c++ e4457fabca31fa95
