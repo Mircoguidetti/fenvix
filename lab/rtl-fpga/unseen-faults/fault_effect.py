@@ -66,6 +66,8 @@ class Program:
         self.memory = {}                            # core -> (name, width, entries, words per entry, base)
         for _ in range(self.n()):
             name, core, *rest = self.word(), *[self.n() for _ in range(5)]
+            if core < 0:                            # ISA.md, section 6: `pezzi`
+                raise NotFollowed('a memory in many cores, not handled here')
             self.memory.setdefault(core, []).append((name, *rest))
         assert self.word() == 'SCAMBI'
         for _ in range(self.n()):

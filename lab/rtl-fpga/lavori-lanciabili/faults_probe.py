@@ -56,7 +56,9 @@ class Program:
                             self.symbol[q] = (name, j, min(16, w - 16 * j))
         assert self.word() == 'MEM'
         for _ in range(self.n()):
-            self.word(), [self.n() for _ in range(5)]
+            _name, core, *_rest = self.word(), *[self.n() for _ in range(5)]
+            if core < 0:                            # ISA.md, section 6: `pezzi`
+                raise ValueError('a memory in many cores, not handled here')
         assert self.word() == 'SCAMBI'
         for _ in range(self.n()):
             self.n(), self.n(), places(self.n())

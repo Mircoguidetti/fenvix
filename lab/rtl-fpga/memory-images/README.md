@@ -19,7 +19,7 @@ written outside the repository. Clone with the whole history: the commits c63cef
     $P -I opening.py /tmp/tree /tmp/base /tmp/work        # F, H: the opening proof (it also runs uvm.py, lane.py, host.py, stops.py, rom_values.py)
     $P -I host_faults.py /tmp/tree /tmp/base              # the faults of runtime-host, on the changed lines
     $P -I prefixes.py /tmp/base /tmp/work /tmp/stages     # I: every stage of the graft, with only the first patches
-    $P -I faults.py /tmp/tree /tmp/base /tmp/work /tmp/pico       # E: one fault at a time
+    $P -I faults.py /tmp/tree /tmp/base /tmp/work /tmp/pico       # E: one fault at a time. Since the graft of big-memories five of its lines are only in the real files: /tmp/tree made with --at, as below
 
 Each program says at its top what it does and exits with 1 if something is wrong.
 

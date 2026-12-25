@@ -1,7 +1,7 @@
 # Big memories: a memory of more than 64 KiB in many cores
 
-The rule and the plan: `docs/rtl-fpga/big-memories/PIANO.md`. The results: `docs/rtl-fpga/big-memories/RISULTATI.md`. Nothing here changes the files of the other
-folders: the changes are in `patches/`, one for each owner, to be applied in the order of their numbers **after** those of `memory-images`.
+The rule and the plan: `docs/rtl-fpga/big-memories/PIANO.md`. The results: `docs/rtl-fpga/big-memories/RISULTATI.md`. The six
+changes are in the real files since 25/12/2026 (`docs/rtl-fpga/big-memories/INNESTO.md`). `patches/` and `ported/` are how they were made and proved on copies.
 
 A memory that does not fit in the 32,768 words of a core is cut in the circuit, just before it becomes words: slices of 16 bits, then banks of 32,768 entries. In the
 compiled program it is still one memory, with `banco` and `pezzi` in the place of `fpga`, `core` and `base` (`ISA.md`, section 6). The rule is in one file,
@@ -19,6 +19,7 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
     $P -I small.py /tmp/tree ir 0 5000 /tmp/small                  # 2b: random circuits with tiny banks; also v4, p2, v2, lane
     $P -I placement.py /tmp/tree /tmp/before                       # 2c: a memory in every core: if there is place it is found
     $P -I callers.py /tmp/tree /tmp/work                           # 2c: who does not ask for the cut stops
+    $P -I readers.py /tmp/tree /tmp/readers                        # 3d: who reads a .fnxm by itself stops on a memory in pieces
     $P -I outside.py /tmp/tree /tmp/work all /tmp/before           # 3: UVM, host, model of the v4, malformed documents, readers of yesterday
     $P -I runner.py /tmp/tree /tmp/runner                          # 3: lr10-program/run_model.cpp
     $P -I speed.py /tmp/tree /tmp/speed --out /tmp/speed.json        # 5: cycles of the FPGA for one cycle of the chip, ten seeds
@@ -31,18 +32,19 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
 
 Each program says at its top what it does and exits with 1 if something is wrong. `github/run.sh` runs the long ones on a free machine.
 
-## When a patch is grafted
-1. First the changes of `memory-images`, from its `ported/`: 1, 2 and 3 are already on the common branch (df35b2e0), 4, 5, 6 and `host-v4.patch` are its graft B (its `PASSAGGIO.md`), which waits for the host program: nothing of these goes in before B. Then `graft_check.sh` with the commits of the day (COMMON, IMAGES, BRANCHES): it says what does not fit.
-2. On the compiler with batches, which is now on the common branch (73e28dc2), change 2 does not fit in `compila4.py` and `fronte.py`: `ported/2-compiler.patch` is the same change written again for it (and `ported/1-rule-contracts.patch` is change 1 with its sentence in the `ISA.md` of today: the other four are those of `patches/`). There
-   `fits` and `spread_memories` count the pieces and not the whole memory. `graft_check.sh` leaves that tree in SCRATCH/today, and the same without these changes in SCRATCH/before:
-   `verilog.py` runs on it with the WORK of the tree above (`v4`, `p2`, `lane`: they start from the translated circuit), and so do `small.py`, `every_test.py` and `owners_faults.py`.
-3. The owner applies the patch with `git apply` and runs what the table says. **Changes 2 and 3 go in the same commit:** with 2 alone `prove.py mano` and `prove.py golden` stop, because they run a big memory on
-   the models of 3.
-4. `memory-images/proofs/faults.py` looks for five lines that changes 3 and 5 write again: `ported/memory-images-faults.patch` puts the new ones.
-5. After 1, 2, 3 and 5 the lane compiler wants its proofs again and `python sources.py write`. `coverage_check.py mutants` of `compilatore-v4` (`fronte`, `compila4`, `controlla4`) was run with change 2 on 73e28dc2 (2,336 faults, `today-mutants` of `github/run.sh`): the two that change 2 hid have a test now;
-   one is not seen without these changes either (`Opzioni.__init__`, the limit of the decimals of `row_cost` moved from 10^9 to 11^9).
+## The proofs on the project of today
+Until change 7 of `memory-images` is in the real files, a proof that starts from Verilog with first contents needs its translator: two trees, as in its README, "How a graft is proved".
 
-| Patch | Owner | Proof, and what it must say |
+    $P -I ../memory-images/build_tree.py /tmp/before --at COMMIT --front --only 7     # any commit to compare with
+    $P -I ../memory-images/build_tree.py /tmp/tree --at HEAD --front --only 7
+
+Then every proof above but `stages.py`, `placement.py`'s comparison with a tree without these changes, and `graft_check.sh`, which are about the graft. `github/run.sh "graft ..."` runs the tests of the
+owners on a checkout, against the commit just before the graft; `github/parts.txt` is the list of what a push starts.
+
+Who changes `lane-compiler`, or a file that it reads, runs its proofs again and `python sources.py write`; for `cl-v4-exchange` the same with `make_rtl.py`. `readers.py` finds a new program that reads a
+`.fnxm` by itself: it has to know the pieces, or stop.
+
+| Change | Owner | Proof, and what it must say |
 | --- | --- | --- |
 | 1 rule and contracts | contracts | `small.py ir`: 0 wrong; the memories still stop in `legalizza` |
 | 2 compiler | compiler | `callers.py`, `same.py`: 0 different; before 3 a big memory compiles and the models of yesterday stop on it |

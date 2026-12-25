@@ -32,14 +32,15 @@ if [ "$what" = graft ]; then
     "$DEST/venv-yosys/bin/yowasp-yosys" -V
     export FNX_YOSYS=$DEST/venv-yosys/bin/yowasp-yosys AWS_FPGA_CL=$HOME/aws-fpga-f3 AWS_FPGA=$HOME/aws-fpga XCL_BUILD=$HOME/build
   }
-  make -s -C "$L/runtime-host"
+  mkdir -p "$S"; make -s -C "$L/runtime-host"
   case $a in
     every) copy before; copy after; "$PY" -I "$HERE/proofs/every_test.py" "$S/before" "$S/after" "$S/every" --part "$b" --jobs 2 ;;
     mutants) cd "$L/compilatore-v4"; "$PY" coverage_check.py mutants --processes 4 --modules fronte compila4 controlla4 --part "$b" "$c" ;;
     guasti) cd "$L/compilatore-v4"; "$PY" prove.py guasti --processi 4 | tail -12 ;;
     compiler | lane-faults | host-faults) copy after; x=${a%-faults}; "$PY" -I "$HERE/proofs/owners_faults.py" "$S/after" "--$x" ${b:-} --jobs 4 ;;
     same) copy before; copy after; "$PY" -I "$HERE/proofs/same.py" "$S/after" "$S/before" "$S/same" --one-in "$b" --jobs 4 ;;
-    exchange) aws; cd "$L/cl-v4-exchange"
+    exchange) [ -n "${GITHUB_ACTIONS:-}" ] || { echo "it writes sources.txt before the tests have passed: only on a machine that is thrown away"; exit 2; }
+      aws; cd "$L/cl-v4-exchange"
       python3 make_rtl.py --check | grep changed || true      # what these tests have not seen: only the changes of the graft
       python3 make_rtl.py > /dev/null                         # only here: the list in the repository is written after the tests have passed
       python3 run_tests.py "${rest[@]}" ;;
