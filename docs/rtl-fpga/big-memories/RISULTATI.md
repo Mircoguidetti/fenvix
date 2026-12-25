@@ -1,0 +1,65 @@
+# Memorie più grandi di 64 KiB: risultati (25/12/2026)
+
+**In breve.** Sì, funziona, in copia. Una memoria da 131.072 × 76 bit con un'immagine, divisa in 20 pezzi, è uguale a Verilator dal ciclo 0, con 1 e con 2 FPGA. Un secondo file si carica senza ricompilare. Da fuori la memoria resta una, con il suo nome. Su PicoRV32 con la memoria dentro, passare da 64 KiB a 1 MiB allunga il ciclo del chip di circa un quarto con 1 FPGA. **Niente è stato innestato:** le modifiche sono pronte, divise in sei, e vanno dopo quelle delle memorie da file.
+
+La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circuiti e comandi sono in `lab/rtl-fpga/big-memories/` (`README.md`).
+
+## Cosa ha verificato / cosa NON ha verificato
+**Verificato, con una prova che si può rilanciare:** quello che è nella tabella qui sotto, sui file del commit c63cefc3 con le sette modifiche di `memory-images` e il traduttore 30076969. In più, le prove dei valori anche sul compilatore nuovo con i lotti (33cb4d88).
+
+**NON verificato:**
+- niente è girato su una FPGA vera, né sul core v4 scritto in Verilog. Il core in Verilog della fase 3 è girato su un circuito solo (`no_image`, 40 cicli: uguale); l'host è provato con una macchina finta;
+- **la velocità va rimisurata dopo A3** (il formato v4 nel compilatore): qui è contata in cicli della FPGA per ciclo del chip (VCPL), dal compilatore di oggi, su un chip solo (PicoRV32);
+- memorie più grandi di quello che sta in **una** FPGA: tutti i pezzi di una memoria stanno insieme, e se i core con memoria non bastano il compilatore si ferma con un messaggio;
+- la corsia con più di una FPGA: nessun compilatore la scrive ancora;
+- i guasti sulle righe che non abbiamo cambiato (`coverage_check.py mutants` del compilatore, tre ore): li rifà il padrone dopo l'innesto, come per le memorie da file.
+
+## Le prove
+| # | Prova | Risultato |
+| --- | --- | --- |
+| 1 | 131.072 × 76 bit con un'immagine contro Verilator 5.054, 300 cicli dal ciclo 0, letture e scritture ai due lati di ogni confine | 0 differenze: compilatore v4 e fase 2 con 1 e 2 FPGA, corsia con 1. Con 2 FPGA c'è una lettura anticipata della memoria divisa |
+| 2 | 11 circuiti, uno per forma (fra cui profondità dispari, più porte, scritture a byte, solo lettura, indirizzo stretto, sola larghezza, due memorie grandi, senza immagine) | @VERILOG@ |
+| 2b | circuiti a caso con banchi da 2 a 64 voci, tutte le voci toccate | @SMALL@ |
+| 2c | chi non chiede il taglio, e chi lo chiede ma non rimette insieme i pezzi | tutti fermi con un messaggio (29 casi; 21 chiamate di `prepara` trovate nel repository) |
+| 3 | da fuori una memoria sola: guscio UVM e nomi, libreria dell'host (lettura, deposito a cavallo dei confini, fotografia, seconda immagine, anche con i controlli di memoria del compilatore C), modello del core v4, `run_model` di lr10 | 0 errori |
+| 3b | 18 documenti con i pezzi sbagliati, davanti a 4 lettori | tutti rifiutati |
+| 3c | i lettori di ieri davanti a un programma nuovo (fase 2, fase 3, C++, nomi UVM, host, v4, v5) e quelli di oggi che non conoscono i pezzi (`carica4`, `chip4`, `fast_run`) | tutti fermi |
+| 4 | un secondo file senza ricompilare | uguale a Verilator rilanciato con quel file, in ogni strada della prova 1 e 2 |
+| 5 | velocità | tabella sotto |
+| 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | @SAME@ |
+| 6b | le prove che le cartelle toccate hanno già, dopo ogni modifica | @OWNERS@ |
+| 7 | guasti messi apposta, uno alla volta: pezzo sbagliato, confine spostato di uno, immagine nel pezzo accanto, bit alto perso, fetta scambiata, abilitazione persa | 35 guasti, 35 visti per il motivo giusto |
+| 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati |
+
+## Quanto rallenta
+PicoRV32 con la memoria dentro, griglia di 12 × 8 core, memorie in un core su 4, dieci semi. Il numero è la mediana dei cicli della FPGA per un ciclo del chip: più basso è meglio. Da un seme all'altro cambia del 5-10%, quindi differenze più piccole non dicono niente.
+
+@SPEED@
+
+- **Tagliare in due la stessa memoria da 64 KiB** non costa niente con 1 FPGA (533 e 533): costa la memoria più grande, che vuole più core e più messaggi.
+- **Taglio dopo o prima delle letture anticipate.** Dopo (la scelta fatta) è meglio con 1 MiB e 2 FPGA (632 contro 720) e alla pari nelle altre misure vere: il suo caso peggiore è 616,5 contro 597 a 128 KiB, il 3%, meno della differenza fra due semi. "Prima" vince del 7% solo sulla memoria da 64 KiB tagliata per prova, che nella realtà non si taglia. La scelta resta.
+
+## Trovato strada facendo
+- **La libreria dell'host rifiutava un programma buono:** una memoria larga ma con meno di 32.768 voci (sola larghezza), se nessun core del programma usa tutta la sua memoria. Trovato dalla prova 3 e corretto.
+- **Il compilatore con i lotti conta le parole di ogni memoria per spargerle fra le FPGA:** una memoria grande va contata pezzo per pezzo, se no non cerca. È nella modifica 2 riscritta per lui.
+- Il modello C++ dentro la prova copia tutte le memorie a ogni ciclo: con memorie da 1 MiB è lento quando gli si chiede lo stato intero. Non cambia i valori.
+
+## La consegna
+Sei modifiche in `lab/rtl-fpga/big-memories/patches/`, da applicare in ordine **dopo** quelle di `memory-images`. La prova di ognuna è nel `README.md` della cartella.
+
+| # | Che cosa | Di chi |
+| --- | --- | --- |
+| 1 | regola (`split_memories.py`, nuovo) e contratti | contratti |
+| 2 | compilatore | thread del compilatore |
+| 3 | modelli Python e C++ | thread del compilatore |
+| 4 | nomi e programma per UVM | `g1-g2` |
+| 5 | modello v4 e compilatore della corsia | chi fa il formato v4 (A3) |
+| 6 | libreria dell'host | programma host |
+
+**Come sta oggi** (`graft_check.sh`, 25/12, ramo comune 18214cd9):
+- sul ramo comune con le modifiche 1-6 delle memorie da file entrano tutte e sei; nessun conflitto nuovo con i nove rami provati;
+- sul compilatore con i lotti (33cb4d88), dove andranno davvero, la 2 non entra in `compila4.py` e `fronte.py`: è già riscritta in `ported/2-compiler.patch`, entra, e sopra passano 28 prove contro Verilator e 40 circuiti a caso (0 sbagliati);
+- la 7 delle memorie da file (il traduttore) non entra ancora, per conto suo: è già noto al suo thread. Senza la 7 le memorie grandi **senza** immagine funzionano lo stesso.
+
+## Revisione
+@REVIEW@

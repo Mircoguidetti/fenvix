@@ -1,0 +1,367 @@
+diff --git a/lab/rtl-fpga/compilatore-v4/compila4.py b/lab/rtl-fpga/compilatore-v4/compila4.py
+index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..0365ffeb50cc2236a7bab8b8602ae41260f3162b 100644
+--- a/lab/rtl-fpga/compilatore-v4/compila4.py
++++ b/lab/rtl-fpga/compilatore-v4/compila4.py
+@@ -40,6 +40,7 @@ import morti
+ import processi as PR
+ import program_images
+ import registri4
++import split_memories
+ import sposta as SP
+ 
+ 
+@@ -287,7 +288,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
+     tolti = []
+     if not tieni_stato:
+         f, tolti = togli_morti(f, osserva)
+-    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits, images=True)
++    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits, images=True, split=True)
+     vive = [q.p for q in fr.fpga if q]
+     set_receivers(fr)
+     ris = candidates(vive, lambda some, level: [r for p in some for passi in o.passi for s in o.semi for r in compila_una(fr.fpga[p], o, s, passi, tab, level)])
+@@ -295,6 +296,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
+         scelti, prima, provate = choose(ris, F, vive, o, lambda p, r, by: sposta_una(fr.fpga[p], r, o, tab, by), only_today)
+         parti = [r and r['parte'] for r in scelti]
+         doc, prog = documento.unisci(parti, F, fr.stati)
++        doc['memorie'] = split_memories.join(doc['memorie'], fr.big)
+         doc = program_images.attach(doc, fr.images, fr.derivati)
+         program_images.check(doc, fr.di, fr.images, fr.letture)
+         errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
+@@ -347,7 +349,7 @@ def togli_vecchi(uscita):
+ 
+ def _fronte(a):
+     """stato morto, divisione fra le FPGA e parole, in un processo a parte: per un chip grande sono 10 GB che si liberano quando finisce.
+-    -> (stati, info, FPGA con lavoro, quanto stato è stato tolto), oppure l'errore da dare a chi compila."""
++    -> (stati, info, FPGA con lavoro, quanto stato è stato tolto, contenuti e letture anticipate, memorie tagliate), oppure l'errore da dare a chi compila."""
+     nome_fnx, f, uscita, lav, F, o, tieni_stato, osserva, divisione, processi, detto = a
+     if f is None:
+         with open(nome_fnx, encoding='utf-8') as h:
+@@ -361,7 +363,8 @@ def _fronte(a):
+             detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {memorie(f)}')
+         with open(uscita + '.tolti.txt', 'w', encoding='utf-8') as h:
+             h.write(''.join(n + '\n' for n in tolti))
+-        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits, images=True)
++        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits, images=True,
++                           split=True)
+     except (morti.ErroreMorti, fronte.ErroreFronte, PR.ErroreProcesso) as e:
+         return e
+     if fr.divisione is not None:
+@@ -377,7 +380,7 @@ def _fronte(a):
+         h.write(fr.chip.testo())
+     with open(os.path.join(lav, 'stati.json'), 'w', encoding='utf-8') as h:
+         json.dump(fr.stati, h)
+-    return fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture)
++    return fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture), fr.big
+ 
+ 
+ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
+@@ -391,7 +394,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+                                   lambda _a: 'divisione fra le FPGA')
+         if isinstance(r, Exception):
+             raise r
+-        stati, info_f, vive, tolti, (images, derivati, di, letture) = r
++        stati, info_f, vive, tolti, (images, derivati, di, letture), big = r
+         detto(f'fronte: parole lette {info_f["lette"]}, non lette {info_f["non_lette"]}, caselle {info_f["caselle"]}; {time.time() - t0:.0f} s')
+ 
+         def some_candidates(some, level):
+@@ -425,6 +428,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+                 parti[p], sends[p] = x['parte'], x['sends']
+                 words.update(words_of(parti[p]))
+             doc, prog = documento.unisci(parti, F, stati)
++            doc['memorie'] = split_memories.join(doc['memorie'], big)
+             doc = program_images.attach(doc, images, derivati)
+             program_images.check(doc, di, images, letture)
+             fatti = [x and (x['p'], x['vcpl']) for x in parti]
+diff --git a/lab/rtl-fpga/compilatore-v4/controlla4.py b/lab/rtl-fpga/compilatore-v4/controlla4.py
+index b3e900e5d755ffe3b1e95391106822d4f3d8dc5e..27ef75819c62edc4f80b9abc1e10b492869f865d 100644
+--- a/lab/rtl-fpga/compilatore-v4/controlla4.py
++++ b/lab/rtl-fpga/compilatore-v4/controlla4.py
+@@ -13,6 +13,7 @@ import collections
+ 
+ import percorsi  # noqa: F401
+ import isa as ISA
++import split_memories
+ 
+ COPIA = 'x:'
+ REGISTRI = ('a', 'b', 'c', 'd')
+@@ -179,7 +180,8 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
+     volo = {}                                                 # (core, registro) -> (ciclo di partenza, ciclo d'arrivo, valore, riporto)
+     presi, letti_host, fili, arrivi, mandate = {}, set(), set(), set(), {}
+     basi = collections.defaultdict(list)
+-    for n, d in doc['memorie'].items():
++    memorie = split_memories.flat(doc['memorie'])            # nel FNX-W i pezzi di una memoria grande sono memorie, con questi nomi
++    for n, d in memorie.items():
+         if d['fpga'] == p:
+             basi[d['core']].append((d['base'], d['base'] + d['parole_per_voce'] * d['profondita'], d['parole_per_voce'], n))
+     core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+@@ -194,7 +196,7 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
+     if sorted(n for v in basi.values() for *_x, n in v) != sorted(d['nome'] for d in W.memorie.values()):
+         err['memorie mancanti o in più'].append(p)
+     for d in W.memorie.values():
+-        m = doc['memorie'].get(d['nome'])
++        m = memorie.get(d['nome'])
+         if m and (m['parole_per_voce'], m['profondita'], m['w']) != (d['n'], d['P'], d['w']):
+             err['memoria con altre misure'].append(d['nome'])
+     fatte, ultima_lld, prima_lst = collections.defaultdict(list), {}, {}
+@@ -344,7 +346,7 @@ def controlla_scambi(doc, porta, stati, tolte=True):
+     stesso modo del programma, se ne accorge `controlla_fpga` di chi legge: lì il valore voluto viene dal FNX-W."""
+     err = collections.defaultdict(list)
+     di_chi = {}
+-    where = [c['fpga'] for c in doc['core']] + [m['fpga'] for m in doc['memorie'].values()] + [s['fpga'] for s in doc['scambi']]
++    where = [c['fpga'] for c in doc['core']] + [m['fpga'] for m in split_memories.flat(doc['memorie']).values()] + [s['fpga'] for s in doc['scambi']]
+     where += [x[0] for v in doc['registri'].values() for places in [v['padrone'], *v['copie']] for x in places]
+     where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
+     if any(not 0 <= f < doc['F'] for f in where):
+diff --git a/lab/rtl-fpga/compilatore-v4/fronte.py b/lab/rtl-fpga/compilatore-v4/fronte.py
+index cb97e0ddedb731880761adc6e3256aebc965acf1..4bd69aa6394ceb43391883734ba46b8070c63075 100644
+--- a/lab/rtl-fpga/compilatore-v4/fronte.py
++++ b/lab/rtl-fpga/compilatore-v4/fronte.py
+@@ -23,6 +23,7 @@ import dividi_fpga as DF
+ import legalizza
+ import lut as LUT
+ import processi as PR
++import split_memories
+ from legalizza import CAMPI_REG
+ 
+ 
+@@ -48,6 +49,7 @@ class Fronte:
+     def __init__(self):
+         self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = 1, [], {}, None, [], {}
+         self.images, self.letture, self.derivati, self.di = {}, {}, [], None    # contenuto delle memorie, letture anticipate, come rifarle, il FNX-IR da cui sono prese
++        self.big = {}                                                      # le memorie tagliate: chi unisce le parti le riunisce (`split_memories.join`)
+         self.chip = None                                                   # il FNX-IR che si divide: con i registri delle letture anticipate
+ 
+ 
+@@ -71,14 +73,16 @@ def divisione_da_file(nome, F):
+     return divisione
+ 
+ 
+-def _parole_scritte(W):
+-    """un FNX-W per FPGA (o per tutto il chip, con F = 1) dopo legalizzazione, bilanciamento e LUT."""
++def _parole_scritte(W, split):
++    """un FNX-W per FPGA (o per tutto il chip, con F = 1) dopo il taglio delle memorie grandi (se split), legalizzazione, bilanciamento e LUT."""
++    if split:
++        W = split_memories.split(W)
+     return LUT.fondi(bilancia.bilancia(legalizza.legalizza(W))[0])[0]
+ 
+ 
+ def _una(argomenti):
+-    p, h, nome = argomenti
+-    W = _parole_scritte(h)
++    p, h, nome, split = argomenti
++    W = _parole_scritte(h, split)
+     if nome is None:
+         return W
+     with open(nome, 'wb') as fh:
+@@ -93,6 +97,14 @@ def valori_letti(W):
+     return letti | {x for _n, _w, xs in W.uscite for x in xs}
+ 
+ 
++def words_of(x):
++    """the words of a memory, one number for each piece when it is bigger than a core (whoever does not ask for the cut stops later, in `legalizza`)"""
++    w, big = legalizza.parole(x['larghezza']), split_memories.BANK
++    if x['profondita'] * w <= split_memories.WORDS:
++        return [x['profondita'] * w]
++    return [min(big, x['profondita'] - e) for e in range(0, x['profondita'], big) for _s in range(w)]
++
++
+ def memory_groups(g, d):
+     """what moves between FPGAs together with a memory: -> ([(words of each memory, sinks, operations, FPGA)], operations of nobody in each FPGA). Two
+     sinks are together when both read the same memory in their cone, as in `dividi_fpga`. First the group with the biggest memory: with N 1 it decides how
+@@ -122,7 +134,7 @@ def memory_groups(g, d):
+                 father[find(key)] = find(DF.chiave(g, 'm', g.nodi[x][2][0]))
+     words, together = collections.defaultdict(list), collections.defaultdict(list)
+     for x in g.mems.values():
+-        words[find(('m', x['nome']))].append(x['profondita'] * legalizza.parole(x['larghezza']))
++        words[find(('m', x['nome']))] += words_of(x)
+     for key, values in sinks:
+         together[find(key)].append((key, values))
+     groups, free = [], [set(x) for x in d.ops]
+@@ -233,12 +245,14 @@ def con_contenuto(r):
+         return h and h.with_images({d['nome']: fisse[d['nome']] for d in h.mems.values() if d['nome'] in fisse})
+     r.chip, r.pezzi = metti(r.chip), [metti(h) for h in r.pezzi]
+     for q in r.fpga:
+-        if q is not None:
+-            q.images = [d['nome'] for d in q.W.memorie.values() if d['nome'] in fisse]
++        if q is not None:                                                  # i nomi del pezzo: in W una memoria grande è già tagliata, con altri nomi
++            q.images = [d['nome'] for d in r.pezzi[q.p].take_images()[0].mems.values() if d['nome'] in fisse]
+ 
+ 
+-def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False):
++def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False,
++            split=False):
+     """images=True: chi chiama sa che f può avere il contenuto iniziale delle memorie, e lo rimette nel programma (`r.images`, `r.derivati`).
++    split=True: le memorie più grandi di un core si tagliano in pezzi; chi chiama li riunisce nel documento con `r.big`. Se no `legalizza` si ferma.
+     divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
+     cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
+     fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
+@@ -247,10 +261,11 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+     if images:
+         f, r.images = f.take_images()                                          # i passi lavorano sul circuito senza contenuto; `con_contenuto` lo rimette
+     f, r.info['catene'] = catene_mux.catene_mux(f)
++    r.big = split_memories.big(f) if split else {}
+     if F == 1:
+         r.pezzi, r.chip = [f], f
+         r.stati = {x['nome']: (x['larghezza'], x['init'], 0) for x in f.regs.values()}
+-        r.fpga = [Fpga(0, _parole_scritte(f), [])]
++        r.fpga = [Fpga(0, _parole_scritte(f, split), [])]
+         r.info.update(lette=0, non_lette=0, caselle=[0])
+         con_contenuto(r)
+         return r
+@@ -262,7 +277,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+         g, letture = ANT.anticipa(f, solo=separate_reads(f))
+     d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
+     if not divisione:
+-        there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
++        there = [[w for i, x in g.mems.items() if d.fpga_mem[i] == p for w in words_of(x)] for p in range(F)]
+         if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
+             detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
+             other, tried = spread_memories(g, d, fits), [(g, d)]
+@@ -294,7 +309,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+     vive = [p for p in range(F) if r.pezzi[p] is not None]
+     if cartella and processi > 1:
+         nomi = {p: os.path.join(cartella, f'w{p}.pkl') for p in vive}
+-        for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
++        for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+             pass
+         Ws = {}
+         for p in vive:
+@@ -302,7 +317,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+                 Ws[p] = pickle.load(fh)
+             os.remove(nomi[p])
+     else:
+-        Ws = {p: _parole_scritte(r.pezzi[p]) for p in vive}
++        Ws = {p: _parole_scritte(r.pezzi[p], split) for p in vive}
+     r.fpga = [Fpga(p, Ws[p], pezzi[p][1]) if p in Ws else None for p in range(F)]
+     _caselle(r, g, tieni_parole)
+     con_contenuto(r)
+diff --git a/lab/rtl-fpga/compilatore-v4/prove.py b/lab/rtl-fpga/compilatore-v4/prove.py
+index 36c9f7d5e17aeaaf980c49373750d32ea73e9db0..87b87c4111ab86cc14284658fe546ad40689b706 100644
+--- a/lab/rtl-fpga/compilatore-v4/prove.py
++++ b/lab/rtl-fpga/compilatore-v4/prove.py
+@@ -2241,10 +2241,10 @@ def opzioni(_s=0):
+             h.write(constant_only().testo())
+         e, _r, _t = corri('--F', 1, '--toro', '2x1')
+         guarda(e and e.startswith('NON COMPILATO') and '--osserva' in e, f'only a constant output: {e}')
+-        with open(chip, 'w', encoding='utf-8') as h:                                       # si ferma già la legalizzazione della fase 2
++        with open(chip, 'w', encoding='utf-8') as h:                                       # due banchi, e un solo core con memoria
+             h.write(chip_memorie(1, 40000).testo())
+         e, _r, _t = corri('--F', 1, '--toro', '2x1', '--memorie-ogni', 2)
+-        guarda(e and e.startswith('NON COMPILATO') and 'memoria m0: 40000 × 1 parole, più di 32.768' in e, f'memoria troppo grande: {e}')
++        guarda(e and e.startswith('NON COMPILATO') and 'non stanno in 1 core da 32768 parole' in e, f'memoria troppo grande: {e}')
+     return conta
+ 
+ 
+diff --git a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
+index b6b8f3cc245a65fcc0bc5859e89df14ce5fa36bb..59932cc67814eaaab8ea5cfa280b5f3aaf538f15 100644
+--- a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
++++ b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
+@@ -40,6 +40,7 @@ import isa as ISA  # noqa: E402
+ import legalizza  # noqa: E402
+ import derived  # noqa: E402
+ import program_images  # noqa: E402
++import split_memories  # noqa: E402
+ 
+ COPIA = 'x:'                 # prefisso degli ingressi che portano un registro di un'altra FPGA
+ 
+@@ -182,10 +183,14 @@ def sposta_piu_lente(Ws, risultati, k, L, tab, lut, compila_=None):
+         risultati[p] = r2
+ 
+ 
+-def prepara(f, catene=True, bil=True):
+-    """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil)."""
++def prepara(f, catene=True, bil=True, split=False):
++    """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil).
++    split=True: le memorie più grandi di un core si tagliano in pezzi; chi lo chiede deve riunirli nel documento (`split_memories.join`). Se no
++    `legalizza` si ferma."""
+     if catene:
+         f, _i = catene_mux.catene_mux(f)
++    if split:
++        f = split_memories.split(f)
+     W = legalizza.legalizza(f)
+     if bil:
+         W, _b = bilancia.bilancia(W)
+@@ -200,8 +205,9 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+     tab = tab or ISA.leggi_tabella()
+     f, images = f.take_images()                              # il contenuto delle memorie torna nel documento alla fine
+     if F == 1:
+-        doc, prog, info = compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
++        doc, prog, info = compila.compila(prepara(f, catene, bil, split=True), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
+                                           sposta=sposta)
++        doc['memorie'] = split_memories.join(doc['memorie'], split_memories.big(f))
+         doc = program_images.attach(doc, images, [])
+         program_images.check(doc, f, images, {})
+         return doc, prog, info
+@@ -252,7 +258,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+         if not (h.nodi or h.regs or h.mems or h.uscite or h.ingressi):
+             Ws.append(None)
+             continue
+-        W = legalizza.legalizza(h)
++        W = legalizza.legalizza(split_memories.split(h))
+         if bil:
+             W, _b = bilancia.bilancia(W)
+         esporta = {}
+@@ -282,6 +288,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+     spostate = sposta_piu_lente(Ws, risultati, k, L, tab, lut) if sposta else []
+     t3 = time.time()
+     doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
++    doc['memorie'] = split_memories.join(doc['memorie'], split_memories.big(f))
+     doc = program_images.attach(doc, images, derived.cones(f, letture))
+     program_images.check(doc, f, images, letture)
+     coppie = collections.Counter()
+diff --git a/lab/rtl-fpga/fase2/compilatore/program_images.py b/lab/rtl-fpga/fase2/compilatore/program_images.py
+index f1ff10bb4f7c2dd60d7c6591db7739cf198643bd..a042dd40fb837b4ccfe0b44da58afa03d447d040 100644
+--- a/lab/rtl-fpga/fase2/compilatore/program_images.py
++++ b/lab/rtl-fpga/fase2/compilatore/program_images.py
+@@ -4,6 +4,7 @@ At the entry `f.take_images()` takes the contents off the circuit, so the passes
+ the document of the program, whose version becomes the one with images. `check` looks at the finished document again, from the circuit, without anything
+ that `attach` and `anticipa` have worked out. A circuit without images gives the document of before, untouched."""
+ import images as IMAGES
++import split_memories
+ from ops import OPS, maschera
+ 
+ 
+@@ -11,8 +12,16 @@ class ImagesError(Exception):
+     pass
+ 
+ 
++def _whole(doc, images):
++    """a memory cut in pieces that nobody has put back together is not one that the compiler has taken away: its image would be lost"""
++    loose = [n for n in images if split_memories.loose(doc['memorie'], n)]
++    if loose:
++        raise ImagesError(f'memories with an image still in pieces, `split_memories.join` is missing: {loose[:3]}')
++
++
+ def attach(doc, images, derived):
+     """images: {memory: Image} of the source circuit; a memory that the compiler has taken away takes its image with it. derived: `derivati`"""
++    _whole(doc, images)
+     images = {n: x for n, x in images.items() if n in doc['memorie']}
+     if not images:
+         return doc
+@@ -22,6 +31,7 @@ def attach(doc, images, derived):
+ 
+ def check(doc, f, images, reads):
+     """f, images: the circuit that `anticipa` has received, without contents, and the contents; reads: {read moved ahead: name of its register}"""
++    _whole(doc, images)
+     alive = {n: x for n, x in images.items() if n in doc['memorie']}
+     if not alive:
+         if doc['isa'] >= 100 or 'immagini' in doc:
+diff --git a/lab/rtl-fpga/fase3/programmi/compila_v2.py b/lab/rtl-fpga/fase3/programmi/compila_v2.py
+index 520e9957d1cc795a8b160275200131f2e644bd4d..13d561523aac288bf43656cf907e158f85d36487 100644
+--- a/lab/rtl-fpga/fase3/programmi/compila_v2.py
++++ b/lab/rtl-fpga/fase3/programmi/compila_v2.py
+@@ -110,12 +110,13 @@ def compila(fnx, k=None, L=14, Rn=256, v2=True, **kw):
+         CAL._registri = ORIGINALE
+     fnx, images = fnx.take_images()
+     try:
+-        W = compila_fpga.prepara(fnx)
++        W = compila_fpga.prepara(fnx, split=True)
+         doc, prog, info = COMPILA.compila(W, k=k, L=L, **kw)
+     finally:
+         CAL._registri = ORIGINALE
+     if v2:
+         doc = dict(doc, isa=2, Rn=Rn)
++    doc = dict(doc, memorie=compila_fpga.split_memories.join(doc['memorie'], compila_fpga.split_memories.big(fnx)))
+     doc = compila_fpga.program_images.attach(doc, images, [])
+     compila_fpga.program_images.check(doc, fnx, images, {})
+     return doc, prog, info

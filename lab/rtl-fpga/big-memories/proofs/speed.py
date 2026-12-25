@@ -1,6 +1,7 @@
 """Proof 5: how much a cut memory slows the chip down. PicoRV32 with its memory inside, from 64 KiB to 1 MiB, compiled for cores in a 12 x 8 grid, memories in one of 4.
 
     python3 -I speed.py TREE WORK [--jobs 3] [--out FILE.json]
+    python3 -I speed.py --table FILE.json              the table of RISULTATI.md: medians, and how much more than 64 KiB
 
 For every size: 1 FPGA; 2 FPGAs divided by the compiler, and 2 FPGAs with the memory on one and the processor on the other (the hardest case: every read goes through the
 exchange, so it is moved ahead). With 2 FPGAs the memory is cut after the early reads, as the compiler does, and before them: there the circuit is cut first, each piece is
@@ -116,7 +117,22 @@ def step(tree, work, *a):
     return json.loads(r.stdout.strip().split('\n')[-1])
 
 
+def table(path):
+    with open(path, encoding='utf-8') as h:
+        rows = {(x['size'], x['F'], x['apart'], x['before']): statistics.median(x['vcpl']) for x in json.load(h)}
+    kinds = [(1, False, False), (2, False, False), (2, False, True), (2, True, False), (2, True, True)]
+    print('| Memoria | 1 FPGA | 2 FPGA, taglio dopo | 2 FPGA, taglio prima | memoria da sola su una FPGA, dopo | la stessa, prima |\n| --- | --- | --- | --- | --- | --- |')
+    for s in SIZES:
+        cells = []
+        for k in kinds:
+            v, first = rows.get((s, *k)), rows['64', k[0], k[1], False]
+            cells.append('–' if v is None else f'{v:g}'.replace('.', ',') + ('' if s == '64' else f' ({100 * (v / first - 1):+.0f}%)'))
+        print(f'| {s.replace("cut", "tagliata")} KiB | ' + ' | '.join(cells) + ' |')
+
+
 def main():
+    if sys.argv[1] == '--table':
+        return table(sys.argv[2])
     tree, work = (os.path.abspath(x) for x in sys.argv[1:3])
     if '--step' in sys.argv:
         a = json.loads(sys.argv[4])
