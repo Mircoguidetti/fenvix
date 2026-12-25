@@ -13,7 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 RTL = os.path.realpath(os.path.join(HERE, '..'))
 C, H, N, D, B = 'g1-g2/guscio_comune.cpp', 'g1-g2/uvm_hdl_fnx.cpp', 'g1-g2/nomi.cpp', 'g1-g2/deposit_check.py', 'g1-g2/list_binds.py'
-G = 'g1-g2/genera.py'
+G, T = 'g1-g2/genera.py', 'g1-g2/firtool_names.py'
 CHIP = {'blocking': ['--top', 'blocking', '--chip', os.path.join(HERE, 'chips', 'blocking.v')],
         'dev1': ['--top', 'dev', '--chip', os.path.join(HERE, 'chips', 'dev.v')],
         'pico': ['--top', 'picorv32', '--chip', os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'src-picorv32', 'picorv32.v')]}
@@ -57,13 +57,17 @@ FAULTS = [
     ('an instance taken for a generate block', D, "f'{engine}{one}/'", "f'{engine}{one}.'", 'rules', 'WRONG: blocking.v: names'),
     ('two variables with one name kept', D, ' if times[0][p] == times[1][e] == 1}', '}', 'rules', 'WRONG: twice'),
     ('a variable of a block taken for the one of the module', D, "before + (f'{block}.' if t == 'BEGIN' and block else f'({block}).')", 'before', 'rules', 'WRONG: shadow: cannot'),
-    ('the second instance of a bind not known', B, 'words -= {*instances, name}', "words -= {cell['origName'], name}", 'binds', 'WRONG: 21 binds'),
-    ('--fnx taken as from FIRRTL', G, "if a.fnx_from != 'firrtl' or not a.rapporto:", 'if False:', 'rules', 'WRONG: --fnx'),
+    ('the second instance of a bind not known', B, 'words -= {*instances, name}', "words -= {cell['origName'], name}", 'binds', 'WRONG: 23 binds'),
+    ('the end of a name before :: taken away', B, '(?![\\w$])(?!\\s*::)', '(?!\\s*::)', 'binds', 'WRONG: 23 binds'),
+    ('.* takes the parameters too', B, "if x.get('varType') == 'PORT'} if bound", "if x.get('varType') in ('PORT', 'GPARAM')} if bound", 'binds', 'WRONG: 23 binds'),
+    ('the names of firtool not used', D, ' if given is None else {e: p for e, p in given.items() if p in names}', '', 'firtool', 'WRONG: the names'),
+    ('a register with an asynchronous reset has a name', T, 'for x in DC._inside(block)) > 1:', 'for x in DC._inside(block)) > 9:', 'rules', 'WRONG: arst'),
+    ('--fnx taken as from FIRRTL', G, 'if not a.firtool_names or not a.rapporto:', 'if False:', 'rules', 'WRONG: --fnx'),
     ('--fnx with a full_case that was kept', G, "        if report.get('attributi_case_tenuti'):", '        if False:', 'rules', 'WRONG: --fnx'),
-    ('a name right after : not seen', B, "(?<![\\w$.`'])(?<!::)", "(?<![\\w$.:`'])", 'binds', 'WRONG: 21 binds'),
-    ('a bind on a register kept', B, "            if not port:\n", '            if False:\n', 'binds', 'WRONG: 21 binds'),
+    ('a name right after : not seen', B, "(?<![\\w$.`'])(?<!::)", "(?<![\\w$.:`'])", 'binds', 'WRONG: 23 binds'),
+    ('a bind on a register kept', B, "            if not port:\n", '            if False:\n', 'binds', 'WRONG: 23 binds'),
     ('a path inside a bound module not seen', B, 'if x.get(\'type\') in (\'VARXREF\', \'FUNCREF\', \'TASKREF\')\n                    for w', "if x.get('type') in ('FUNCREF',)\n                    for w",
-     'binds', 'WRONG: 21 binds'),
+     'binds', 'WRONG: 23 binds'),
     ('a label of an enum not seen', B, 'inner, todo = self.labels(m), list(children(m))', 'inner, todo = set(), list(children(m))', 'binds', 'WRONG: the reason'),
     ('the assertions of a macro not seen', B, "[V._verilator(), '-E', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
     ('the copy not read with the wrapper', B, '    if wrapper:\n', '    if False:\n', 'binds', 'WRONG'),
@@ -105,6 +109,7 @@ def try_one(k, f, a, dirs):
     kind, *more = test.split()
     args = {'random': lambda: ['random_backdoor.py', *CHIP[more[0]], '--gen', os.path.join(tree, more[0]), '--chip-from', os.path.join(a.work, f'chip_{more[0]}')],
             'errors': lambda: ['prova_errors.py', '--errs', f'{tree}/errs', '--early', f'{tree}/early', '--wide', f'{tree}/wide', '--vector', f'{tree}/vector'],
+            'firtool': lambda: ['prova_firtool.py'],
             'rules': lambda: ['prova_rules.py', work],
             'binds': lambda: ['prova_binds.py', '--gen', f'{tree}/chip']}[kind]()
     r = subprocess.run([sys.executable, '-I', os.path.join(here, args[0]), *args[1:], *([] if kind == 'rules' else ['--work', work])], capture_output=True, text=True)

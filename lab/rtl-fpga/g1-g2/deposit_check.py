@@ -226,18 +226,18 @@ def indexes(f, warnings):
     return {r: sorted(x) for r, x in got.items()}, list(dict.fromkeys(others))
 
 
-def table(chip, top, f, program, fnxm, from_verilog, kept=(), rounds=4, writes=8, seed=11, warnings=()):
+def table(chip, top, f, program, fnxm, given, kept=(), rounds=4, writes=8, seed=11, warnings=()):
     """-> ([(path, engine name, memory, width, left, right, first, last, reversed, written with `=`,
     reason not to write or None, warnings at the first write or None)], report). warnings: the ones of the converter's report.
-    kept: see kept_cases; from_verilog: the FNX-IR comes from the converter's Verilog way, which turns over the order of the
+    kept: see kept_cases; given: None if the FNX-IR comes from the converter's Verilog way, which turns over the order of the
     words of a memory declared [0:N]."""
     with tempfile.TemporaryDirectory(prefix='fnx_deposit_') as d:
-        return _table(chip, top, f, program, fnxm, from_verilog, kept, rounds, writes, seed, warnings, d)
+        return _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warnings, d)
 
 
-def _table(chip, top, f, program, fnxm, from_verilog, kept, rounds, writes, seed, warnings, d):
+def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warnings, d):
     tree, paths, names = _tree(chip, top)
-    path_of = {e: p for p, e in names.items()}
+    path_of = {e: p for p, e in names.items()} if given is None else {e: p for e, p in given.items() if p in names}
     inputs = [(n, w) for _i, n, w in f.ingressi]
     outputs = [(n, f.larghezza(v)) for n, v in f.uscite]
     try:
@@ -276,28 +276,23 @@ def _table(chip, top, f, program, fnxm, from_verilog, kept, rounds, writes, seed
     for n, digits in hidden.items():
         if n not in vpi:
             vpi[n], regs[n] = n, digits
-    # firtool gives another name to a register called as a keyword, `reg` -> `reg_0`: a register that has already that name is not
-    # known for sure
     engine = Counter([r['nome'] for r in f.regs.values()] + [m['nome'] for m in f.mems.values()])
-    moved = set() if from_verilog else {e for e in engine if re.sub(r'_\d+$', '', e) in engine and re.sub(r'_\d+$', '', e) not in path_of}
     known, words, lost = [], [], []
     for r in f.regs.values():
         e = r['nome']
         n = vpi.get(path_of.get(e))
-        if r['interno'] or n not in regs or regs[n] != -(-r['larghezza'] // 4) or e not in program.registri or engine[e] != 1 or e in moved:
+        if r['interno'] or n not in regs or regs[n] != -(-r['larghezza'] // 4) or e not in program.registri or engine[e] != 1:
             lost.append(e)
         else:
             known.append((n, e, r['larghezza']))
     for m in f.mems.values():
-        # firtool puts a memory in a module of its own, NAME_ext, with the variable Memory
         e = m['nome']
-        there = {path_of[k] for k in (m['vnome'], e, e + '_ext/Memory') if k in path_of}
-        n = vpi.get(there.pop()) if len(there) == 1 else None
+        n = vpi.get(path_of.get(e))
         if n not in mems or abs(mems[n][0] - mems[n][1]) + 1 != m['profondita'] or mems[n][2] != {-(-m['larghezza'] // 4)} or \
-                e not in program.memorie or engine[e] != 1 or e in moved:
+                e not in program.memorie or engine[e] != 1:
             lost.append(e)
         else:
-            words.append((n, e, m['larghezza'], mems[n][0], mems[n][1], int(from_verilog and mems[n][0] <= mems[n][1])))
+            words.append((n, e, m['larghezza'], mems[n][0], mems[n][1], int(given is None and mems[n][0] <= mems[n][1])))
     twice = [n for n, k in Counter(x[0] for x in known + words).items() if k > 1]
     if twice:
         raise DepositError(f'two registers of the engine for {", ".join(twice)}')

@@ -266,7 +266,8 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
         if (p.size() > x->path.size() && p.compare(0, x->path.size(), x->path) == 0 && p[x->path.size()] == '.' &&
             (!g || x->path.size() > g->path.size())) g = x;
     if (!g)
-        return done(no(p + ": not inside a chip that the engine runs (made with genera.py --backdoor)"));
+        return done(no(p + ": not inside a chip that the engine runs (made with genera.py --backdoor), or the simulation is before the `initial` or after "
+                       "the `final` of its wrapper"));
     const std::string rest = p.substr(g->path.size() + 1);
     std::string name;
     std::vector<std::string> inside;

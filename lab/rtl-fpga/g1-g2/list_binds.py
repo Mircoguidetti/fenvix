@@ -142,7 +142,7 @@ class Bench:
 
     def constants_read(self, m, cell, text, instances):
         """the constants, types and functions of the chip module m that the text of a bind names: the tree has only their value.
-        `.X` and `.*` name what the ports and the parameters of the bound module are called.
+        `.X` names what a port or a parameter of the bound module is called, `.*` what its ports are.
         instances: the names of all the ones that this statement adds"""
         inner, todo = self.labels(m), list(children(m))
         while todo:
@@ -155,10 +155,11 @@ class Bench:
         body = plain(text)
         name = (self.modules.get(cell.get('modp')) or {}).get('origName') or cell['origName']
         body = body[re.compile(rf'\b{re.escape(name)}\b').search(body, body.index('bind') + 4).start():]     # after what the bind is on
-        words = {w for w in re.findall(r"(?<![\w$.`'])(?<!::)[A-Za-z_][\w$]*(?!\s*::)", body)} | set(re.findall(r'\.([A-Za-z_][\w$]*)(?!\s*[\w$(])', body))
+        words, body = set(re.findall(r'\\(\S+)', body)), re.sub(r'\\\S+', '', body)       # the escaped names
+        words |= {w for w in re.findall(r"(?<![\w$.`'])(?<!::)[A-Za-z_][\w$]*(?![\w$])(?!\s*::)", body)} | set(re.findall(r'\.([A-Za-z_][\w$]*)(?!\s*[\w$(])', body))
         if re.search(r'\.\*', body):
             bound = self.modules.get(cell.get('modp'), {})
-            words |= {x.get('origName') for x in children(bound) if x.get('varType') in ('PORT', 'GPARAM')} if bound else set()
+            words |= {x.get('origName') for x in children(bound) if x.get('varType') == 'PORT'} if bound else set()
         words -= {*instances, name}
         got = [f'it names {m["origName"]}.{w}, a constant inside the chip' for w in sorted(words & inner)]
         # what is left must be a port, a parameter, or a name of a package or of the bench outside the modules
@@ -217,7 +218,7 @@ def statement(text, line, column, name):
     """-> (start, end) of the `bind ... ;` with the instance `name` at that place"""
     t = plain(text)
     at = sum(len(x) + 1 for x in t.split('\n')[:line - 1]) + column - 1
-    if t[at:at + len(name)] != name:
+    if not t.startswith((name, '\\' + name), at):
         raise BindError(f'line {line}: the bind of {name} comes from a macro, take it away by hand')
     start = max((m.start() for m in re.finditer(r'(?<![\w$`])bind\b', t[:at])), default=-1)
     end = t.find(';', at)

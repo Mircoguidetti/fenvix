@@ -16,11 +16,12 @@ module a__check(input clk, input [7:0] q); only__ports: assert property (@(posed
 module looks(input clk, input [7:0] x); inner: assert property (@(posedge clk) x != 8'h12) else $display("%0t x", $time); endmodule
 module upward(input clk); up: assert property (@(posedge clk) chip.a != 8'h13) else $display("%0t up", $time); endmodule
 module limit #(parameter LIM = 1) (input clk, input [7:0] q); below: assert property (@(posedge clk) q <= LIM); endmodule
+module star_limit #(parameter MAX = 8'h12) (input clk, input [7:0] q); under: assert property (@(posedge clk) q != MAX) else $display("%0t %m", $time); endmodule
 module TOP_named(input clk, input [7:0] TOP); never: assert property (@(posedge clk) TOP == 8'hff); endmodule
 `define CHECK(NAME, WHAT) NAME: assert property (@(posedge clk) WHAT)
 module labels(input clk, input [7:0] q, input [1:0] v); `CHECK(by_macro, q != 8'(v));
   plain: assert property (@(posedge clk) v == 2); endmodule
-package limits; localparam HIGH = 255; endpackage
+package chosen; localparam HIGH = 255; endpackage
 module nothing; quiet: assert final (1); endmodule
 module holds(input clk, input [7:0] q); looks one(.clk(clk), .x(q)); upward again(clk); endmodule
 `define MACRO_BIND bind chip on_ports from_macro(.clk(clk), .rst(rst), .d(d), .q(q))
@@ -30,9 +31,10 @@ bind chip on_ports turned(.clk(clk), .rst(rst), .d(d), .q(q ^ 8'h01));
 bind chip on_logic #(.W(8)) logic_out(.clk, .y, .even);
 bind chip nothing no_ports();
 bind sub nothing no_ports_sub();
-bind chip limit #(.LIM(limits::HIGH)) from_package(.clk(clk), .q(q));
+bind chip limit #(.LIM(chosen::HIGH)) from_package(.clk(clk), .q(q));
 bind chip on_ports pair_one(.*), pair_two(.clk(clk), .rst(rst), .d(d), .q(q));
 bind chip a__check many [1:0] (.clk(clk), .q({q, d}));
+bind chip star_limit star_parameter(.*), \an.escaped (.*);
 /* bind chip on_ports commented(.*); */
 // from here on all of them look inside the chip
 bind chip looks a_register(.clk(clk), .x(a));

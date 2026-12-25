@@ -20,6 +20,7 @@ WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT',
         ('KEPT', 'no_ports', '', ['quiet']), ('KEPT', 'no_ports_sub', '', ['quiet']), ('KEPT', 'from_package', '', ['below']),
         ('KEPT', 'pair_one', '', PORTS), ('KEPT', 'pair_two', '', PORTS),
         ('KEPT', 'many', '', ['only__ports']),
+        ('KEPT', 'star_parameter', '', ['under']), ('KEPT', 'an.escaped', '', ['under']),
         ('REMOVED', 'a_register', 'chip.a', ['inner']),
         ('REMOVED', 'mixed', 'chip.a', ['inner']), ('REMOVED', 'sub_port', 'sub.r', ['inner']), ('REMOVED', 'by_path', 'chip.a', ['up']),
         ('REMOVED', 'deeper', 'chip.a', ['inner', 'up']), ('REMOVED', 'a_constant', 'chip.TOP', ['below']),
@@ -48,7 +49,7 @@ def main():
     chip, tb, new = os.path.join(B, 'chip.sv'), os.path.join(B, 'tb.sv'), os.path.join(a.work, 'copy')
     got, rest = [], []
     for x in LB.run('chip', [chip], [tb], 'tb', [], new, sv):
-        m = re.fullmatch(r'(KEPT|REMOVED) \S+ bind \w+ \w+ (\w+)(?:: (.*))?', x)
+        m = re.fullmatch(r'(KEPT|REMOVED) \S+ bind \w+ \w+ ([\w.]+)(?:: (.*))?', x)
         if m:
             got.append((m.group(1), m.group(2), m.group(3) or '', []))
         elif x.startswith('    '):

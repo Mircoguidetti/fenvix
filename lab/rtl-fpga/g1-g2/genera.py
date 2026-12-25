@@ -40,7 +40,7 @@ Cosa copre (G1) e cosa no:
   prima differenza il generatore si ferma; `--senza-confronto` lo salta, scritto nel resoconto e nel modulo.
 
 Uso: venv/bin/python -I genera.py --top TOP (--verilog FILE... [--fnx FILE] | --fnx FILE --nessun-segno) -o CARTELLA
-     [--senza A,B] [--F N] [--backdoor] [--rapporto FILE.json] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
+     [--senza A,B] [--F N] [--backdoor [--firtool-names FILE.json]] [--rapporto FILE.json] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
 Scrive in CARTELLA: TOP.fnx, TOP.fnxm, guscio_TOP.sv, guscio_TOP.cpp, guscio_TOP.txt (resoconto). With --backdoor also names_TOP.json (the names that
 a bench reaches).
 """
@@ -2200,7 +2200,7 @@ def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None):
 
 def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rapporto=None, accetta=False, albero=(),
            confronto=None, direttive=None, letti=(), stato=None, interni=None, chip=None, backdoor=None):
-    """backdoor: None, or (the FNX-IR comes from --verilog and not from --fnx, kept of deposit_check.kept_cases): the wrapper gives
+    """backdoor: None, or (the names of --firtool-names, or None if the FNX-IR comes from --verilog; kept of deposit_check.kept_cases): the wrapper gives
     the registers by name (deposit_check.py);
     porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
     bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti), o None se non si sa (senza sorgente);
@@ -2423,7 +2423,7 @@ def main():
     ap.add_argument('--senza-confronto', action='store_true')
     ap.add_argument('--backdoor', action='store_true', help='a bench can read and write the registers by name (uvm_hdl_*, '
                     'uvm_hdl_fnx.cpp): with the table of the names and the check of the writes (deposit_check.py)')
-    ap.add_argument('--fnx-from', choices=['firrtl'], help='with --fnx and --backdoor: the FNX-IR was made from FIRRTL')
+    ap.add_argument('--firtool-names', metavar='FILE.json', help='with --fnx and --backdoor: firtool_names.py for the same FNX-IR')
     ap.add_argument('-I', dest='cartelle', action='append', default=[],
                     help='cartella degli `include (come -I/+incdir+ del banco), cercata prima di quelle dei file del chip')
     a = ap.parse_args()
@@ -2452,12 +2452,18 @@ def main():
     if a.backdoor and a.fnx:
         # the words of a memory `[0:N]` are the other way round in the FNX-IR of the converter's Verilog way, and which `case` keeps
         # its attribute is known only when the converter runs here
-        if a.fnx_from != 'firrtl' or not a.rapporto:
-            ap.error('--backdoor with --fnx needs --rapporto and --fnx-from firrtl, and an FNX-IR made from FIRRTL (g4/fnx_da_firrtl.py): '
+        if not a.firtool_names or not a.rapporto:
+            ap.error('--backdoor with --fnx needs --rapporto and --firtool-names (firtool_names.py), and an FNX-IR made from FIRRTL (g4/fnx_da_firrtl.py): '
                      'for the one that the converter makes from Verilog give --verilog alone')
         if report.get('attributi_case_tenuti'):
             ap.error('--backdoor with --fnx: the report has `full_case` attributes that were kept (attributi_case_tenuti), so the FNX-IR '
                      'comes from Verilog: give --verilog alone')
+        try:
+            given = json.load(open(a.firtool_names))
+            if given['fnx'] != hashlib.sha256(open(a.fnx, 'rb').read()).hexdigest() or given['top'] != a.top:
+                ap.error(f'--firtool-names {a.firtool_names}: it is of another FNX-IR')
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            ap.error(f'--firtool-names {a.firtool_names}: {type(e).__name__}: {e}')
     if not a.verilog and not a.nessun_segno:
         ap.error('con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno')
     try:
@@ -2490,7 +2496,7 @@ def main():
                 return _in_a_child(lambda: CC.confronta([unico], a.top, f, None, a.cicli_confronto))
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti, rapporto,
                      a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None, interni, unico,
-                     (not a.fnx, needed) if a.backdoor else None)
+                     (given['names'] if a.fnx else None, needed) if a.backdoor else None)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))

@@ -7,14 +7,17 @@
 #   falling  assertions and a clocking block after a write at the falling edge: the limit of the plan, and what is right
 #   faults   the faults put on purpose (prova_faults.py)
 #   g3       a UVM test for each case of G3; needs CASES, the folder of `g1-g2/prova_casi.sh CASES '^g3_'`
-# The small Rocket needs SRC, the folder of g4/fnx_da_firrtl.py (chip.sv, chip.fnx, rapporto.json: g4/prova_g4.sh makes it).
+#   firtool  a chip from FIRRTL where firtool gives to a register the name of another one
+# The small Rocket needs SRC, the folder of g4/fnx_da_firrtl.py (chip.sv, chip.fnx, rapporto.json: g4/prova_g4.sh makes it), and
+# FIR, the one with FnxRocketPorte.fir and .anno.json (SRC/../fir if it is not given).
 #   p0p1     P0 (slang reads the wrapper) and P1 (the C side needs only svdpi.h) on wrappers with --backdoor
-# Usage: [CASES=DIR] SRC=DIR bash rifai_uvm.sh FOLDER PART...
+# Usage: [CASES=DIR] SRC=DIR [FIR=DIR] bash rifai_uvm.sh FOLDER PART...
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); mkdir -p "$1"; W=$(cd "$1" && pwd); shift
 TOOLS=${FNX_STRUMENTI:-/home/claude/strumenti}
 source "$TOOLS/ambiente.sh"
 export PY=$TOOLS/venv/bin/python HERE W TOOLS SRC=${SRC:-} CASES=${CASES:-}
+export FIR=${FIR:-$SRC/../fir}
 export PICO=$TOOLS/src-picorv32/picorv32.v
 step() {  # step NAME command...
   local n=$1 t; t=$(date +%s); shift
@@ -31,9 +34,11 @@ C=$HERE/chips; mkdir -p "$W/random"; rm -f "$W"/failed-*
 for part in "$@"; do
   case $part in
     gen) step rocket-chip "$PY" -I "$HERE/reset_at_once.py" "$SRC/chip.sv" "$W/chip_mux.sv"
+      step rocket-names "$PY" -I "$HERE/../g1-g2/firtool_names.py" --top FnxRocketPorte --fir "$FIR/FnxRocketPorte.fir" --anno "$FIR/FnxRocketPorte.anno.json" \
+        --verilog "$SRC/chip.sv" --fnx "$SRC/chip.fnx" -o "$W/rocket-names.json"
       together 4 <<L ;;
 gen dev1 --top dev --verilog $C/dev.v
-gen rocket --top FnxRocketPorte --fnx $SRC/chip.fnx --fnx-from firrtl --verilog $W/chip_mux.sv --rapporto $SRC/rapporto.json --senza-confronto
+gen rocket --top FnxRocketPorte --fnx $SRC/chip.fnx --firtool-names $W/rocket-names.json --verilog $W/chip_mux.sv --rapporto $SRC/rapporto.json --senza-confronto
 gen dev2 --top dev --F 2 --verilog $C/dev.v
 gen c1 --top c1 --verilog $C/c1.v
 gen c2 --top c2 --verilog $C/c2.sv
@@ -62,6 +67,7 @@ random pico2 --top picorv32 --chip $PICO --cycles 3000 --seed 2
 random rocket --top FnxRocketPorte --chip $SRC/chip.sv --cycles 1000
 L
     model) step model "$PY" -I "$HERE/reg_model/prova_reg_model.py" --gen "$W/dev1" --work "$W/model" ;;
+    firtool) step firtool "$PY" -I "$HERE/prova_firtool.py" --work "$W/firtool" ;;
     falling) step falling "$PY" -I "$HERE/binds/prova_falling.py" --gen "$W/chip" --work "$W/falling" ;;
     faults) step faults "$PY" -I "$HERE/prova_faults.py" $(for x in dev1 pico blocking errs early wide vector chip; do echo "--$x $W/${x/pico/pico1}"; done) --work "$W/faults" --jobs 4 ;;
     p0p1) step p0p1 bash "$HERE/prova_p0_p1.sh" "$W/p0p1" "$W"/{dev1,dev2,c2,errs,pico1} ;;

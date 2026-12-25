@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'g1-g2'))
 import deposit_check as DC  # noqa: E402
+import firtool_names as FN  # noqa: E402
 import genera as G  # noqa: E402
 import programma as PR  # noqa: E402
 
@@ -59,13 +60,18 @@ def from_file(work):
         fh.write(f.testo())
     with open(rep, 'w') as fh:
         json.dump(report, fh)
+    plain, other = os.path.join(work, 'plain.json'), os.path.join(work, 'other.json')
+    with open(plain, 'w') as fh, open(other, 'w') as names:
+        json.dump({'scartate': {}, 'avvisi': []}, fh)
+        json.dump({'top': top, 'fnx': '0', 'names': {}}, names)
     base = [sys.executable, '-I', G.__file__, '--top', top, '--verilog', chip, '--fnx', fnx, '--backdoor', '--senza-confronto', '-o', os.path.join(work, 'fnx')]
     ok = True
-    for more, say in (([], '--fnx-from firrtl'), (['--rapporto', rep], '--fnx-from firrtl'), (['--fnx-from', 'firrtl'], '--fnx-from firrtl'),
-                      (['--rapporto', rep, '--fnx-from', 'firrtl'], 'attributi_case_tenuti')):
+    for more, say in (([], 'needs --rapporto'), (['--rapporto', rep], 'needs --rapporto'), (['--firtool-names', rep], 'needs --rapporto'),
+                      (['--rapporto', rep, '--firtool-names', rep], 'attributi_case_tenuti'), (['--rapporto', plain, '--firtool-names', rep], 'KeyError'),
+                      (['--rapporto', plain, '--firtool-names', other], 'another FNX-IR')):
         r = subprocess.run([*base, *more], capture_output=True, text=True)
         ok = ok and r.returncode == 2 and say in r.stderr.split('error:')[-1]
-    return ok, '--fnx with --backdoor: 4 ways stop with their message'
+    return ok, '--fnx with --backdoor: 6 ways stop with their message'
 
 
 def with_equals(c, want):
@@ -90,12 +96,18 @@ def twice(c):
     return not any(p.startswith(('x/y', 'x.y')) for p in names) and 'q' in names, f'twice: two variables with one name have none: {" ".join(sorted(names))}'
 
 
+def late(c):
+    """the registers with an asynchronous reset"""
+    got = FN.asynchronous(*DC._tree(os.path.join(HERE, 'chips', c), 'arst')[:2])
+    return got == {'u.o'}, f'arst: with an asynchronous reset: {" ".join(sorted(got))}'
+
+
 def without(c, found, work):
     """without the rule: what the check with random values finds alone"""
     chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0]
     f, _r, _p = PR.fewest_kept(chip, top)
     p, fnxm, _i = PR.prepara(f, os.path.join(work, top), top)
-    rows, _report = DC.table(chip, top, f, p, fnxm, True, ())
+    rows, _report = DC.table(chip, top, f, p, fnxm, None, ())
     got = {x[0] for x in rows if x[-2] and 'then give different values' in x[-2]}
     return got == found, f'{top}, without the rule: the random check finds {", ".join(sorted(got)) or "none"}'
 
@@ -112,6 +124,7 @@ def main():
         jobs += [pool.submit(with_equals, c, w) for c, w in (('blocking.v', BLOCKING), ('dev.v', set()))]
         jobs.append(pool.submit(with_names, 'blocking.v', NAMES))
         jobs.append(pool.submit(twice, 'rules/twice.sv'))
+        jobs.append(pool.submit(late, 'rules/arst.sv'))
         jobs.append(pool.submit(from_file, work))
         # key32: a register behind a key of 32 bits is not found with random values, so the rule is needed
         jobs += [pool.submit(without, c, w, work) for c, w in (('rules/constants.v', {'sel'}), ('rules/key32.v', {'sel'}))]
