@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The tests of the CL with the clock of the cores apart (docs/rtl-fpga/cl-v4-clock/PIANO.md §5).
    run_tests.py [--part K/N] [--mhz 250,225,200,187.5,random] [--processes 4] [--save NAME] [--quick] [group | group:seed ...]
-Groups without programs: lint, fifo and crossing (the queues and the whole crossing alone, 100 million cycles each), wires (the list of what goes from
+Groups without programs: lint, fifo and crossing (the queues and the whole crossing alone, 100 million cycles each), control (the clock lost at every cycle around a reset of the shell), wires (the list of what goes from
 one clock to the other), connections (every wire of the top around the crossing), constraints, bridge and reset (the bridge alone, as in cl-v4-exchange), start (starts of the machine with PCIS writes under way),
 same (crossing off: cycle by cycle the circuit of cl-v4-exchange), headers (the top built for other frequencies).
 Groups with programs, on the whole CL with two clocks: those of cl-v4-exchange (cores = its 271 programs; rest = the others; or one by its name),
@@ -26,7 +26,7 @@ import clock_cores  # noqa: E402
 import own_rtl  # noqa: E402
 
 RTL, BUILD = clock_cores.RTL, os.environ.get('FNXK_BUILD', '/tmp/cl-v4-clock')
-ALONE = ('lint', 'fifo', 'crossing', 'wires', 'connections', 'constraints', 'bridge', 'reset', 'start', 'same', 'headers')
+ALONE = ('lint', 'fifo', 'crossing', 'control', 'wires', 'connections', 'constraints', 'bridge', 'reset', 'start', 'same', 'headers')
 CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
 MUST_FAIL = ('no rst', 'full no rst')
 SAME = [('mirror', 0), ('mirror', 1), ('circuits', 0), ('circuits', 1), ('dense', 0), ('dense', 1), ('crashes', 0), ('crashes', 1), ('starts', 0), ('full', 0), ('full', 8), ('held', 0),
@@ -47,11 +47,11 @@ def tool(*cmd, env=None):
 
 
 def alone_exe(name):
-    """fifo_alone or crossing_alone, with the model of bits that arrive a cycle late"""
+    """fifo_alone, crossing_alone or control_sweep, with the model of bits that arrive a cycle late"""
     to = os.path.join(BUILD, name)
     shutil.rmtree(to, ignore_errors=True)
     os.makedirs(to)
-    files = ('fnxk_cross.sv',) if name == 'fifo_alone' else ('fnxk_cross.sv', 'fnxk_control.sv', 'fnxk_flush.sv', 'fnxk_crossing.sv')
+    files = dict(fifo_alone=('fnxk_cross.sv',), control_sweep=('fnxk_cross.sv', 'fnxk_control.sv')).get(name) or ('fnxk_cross.sv', 'fnxk_control.sv', 'fnxk_flush.sv', 'fnxk_crossing.sv')
     good, text = tool('verilator', '--cc', '--exe', '--build', '-j', 4, '-O3', '--x-assign', 'unique', '--x-initial', 'unique', '-Wno-fatal', '-DFNXK_JITTER', '--top-module', name, '-Mdir', to,
                       '-CFLAGS', '-O2', *(os.path.join(RTL, f) for f in files), os.path.join(HERE, 'bench', name + '.sv'), os.path.join(HERE, 'bench', name + '.cpp'))
     if not good:
@@ -96,6 +96,10 @@ def alone(group, pool, k, n, quick):
         exe, seeds, cycles = alone_exe(group + '_alone'), 4 if quick else 16, 1000000 if quick else 8000000
         for good, text in pool.map(lambda s: tool(exe, s, cycles), range(seeds)[k::n]):
             say(good, group + ' alone', text[-900:].replace('\n', '; '))
+    elif group == 'control' and k == 0:
+        exe = alone_exe('control_sweep')
+        for good, text in pool.map(lambda s: tool(exe, s, 4), range(4)):
+            say(good, 'the clock lost at every cycle around a reset of the shell', text[-900:].replace('\n', '; '))
     elif group == 'bridge' and k == 0:
         good, text = bridge_tests.old_tests(('--caso', '1') if quick else ())
         say(good, 'the tests of core-v4-shell/prove_ponte.py on the bridge', text[-900:].replace('\n', '; '))

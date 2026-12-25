@@ -1,7 +1,7 @@
 # Yosys 0.72, synth_xilinx -family xcup: MEASURED with Yosys, an ESTIMATE for Vivado
                LUT logic LUT memory     FF  BRAM36  URAM   longest path in ns, wires of 0.2 0.3 0.4 ns
 crossing off           0          0      0       0     0   
-crossing on         1284       1664   2914       0     0   3.23 4.13 5.03  g_queues.u_rsp.r_gray_w[0] -> g_queues.u_ask.r_bin[4]
+crossing on         1286       1664   2914       0     0   3.29 4.39 5.49  g_queues.u_control.st[2] -> g_queues.u_cmd.u_w.from[0]
 one v4 core         1324        448    363       5     2   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
-the crossing takes 2948 LUTs and 2914 registers for each FPGA, 0.23 % of the LUTs of the VU47P, as 1.7 cores; no Block RAM and no URAM; one MMCM and one BUFG
+the crossing takes 2950 LUTs and 2914 registers for each FPGA, 0.23 % of the LUTs of the VU47P, as 1.7 cores; no Block RAM and no URAM; one MMCM and one BUFG
 its longest path is shorter than the one of the core; with the crossing off nothing is left

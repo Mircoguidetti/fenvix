@@ -40,17 +40,20 @@ FAULTS = [                                                           # (group, f
     # start, stop, clock lost
     ('control', C, 'crossing', 'RESET: if (in_reset_f && cnt[9:5] != 0)', "RESET: if (cnt[9:5] != 0)", 'the 250 side does not wait for the core side to be in reset'),
     ('control', C, 'crossing', 'RESET: if (in_reset_f && cnt[9:5] != 0)', 'RESET: if (in_reset_f)', 'trusts what the core side said before the last reset of the shell'),
-    ('control', C, 'crossing', "end else if (&cnt[9:0]) st <= LOST;\n      CLEAR", "end\n      CLEAR", 'waits for ever for a core side with no clock'),
-    ('control', C, 'crossing', "LEAVE: if (!in_reset_f) st <= UP; else if (&cnt[9:0]) st <= LOST;", 'LEAVE: if (!in_reset_f) st <= UP;', 'waits for ever for a core side that does not leave the reset'),
-    ('control', C, 'crossing', 'LEAVE: if (!in_reset_f) st <= UP; else if (&cnt[9:0]) st <= LOST;', 'LEAVE: st <= UP;', 'opens while the core side is still in reset'),
+    ('control', C, 'crossing', "((st == RESET && !in_reset_f) || ", "(", 'waits for ever for a core side with no clock'),
+    ('control', C, 'crossing', " || (st == LEAVE && in_reset_f)", '', 'waits for ever for a core side that does not leave the reset'),
+    ('control', C, 'crossing', 'LEAVE: if (!in_reset_f) st <= UP;', 'LEAVE: st <= UP;', 'opens while the core side is still in reset'),
     ('control', C, 'crossing', "!= 0) begin st <= CLEAR;", "!= 0) begin st <= LEAVE;", 'the 250 side of the queues never cleared'),
     ('control', C, 'crossing', "if (cnt[3]) begin st <= LEAVE;", "if (1'b1) begin st <= LEAVE;", 'one cycle to clear, and no time for the pointers to arrive'),
-    ('control', C, 'crossing ' + LOST, "st == UP) && !locked_f) st <= LOST;", "1'b0) && !locked_f) st <= LOST;", 'a clock lost while running goes unseen'),
+    ('control', C, 'crossing ' + LOST, "UP: if (!locked_f) st <= LOST;", "UP: ;", 'a clock lost while running goes unseen'),
     ('control', C, 'crossing ' + LOST, "if (st == LOST || (st == LOCK && &cnt && !locked_f)) restart <= '1;\n    else if", 'if', 'the generator is not started again'),
-    ('control', C, 'crossing', " || (st == LOCK && &cnt && !locked_f)", '', 'the generator is not started again if the clock is lost near a reset of the shell'),
-    ('control', C, LOST + ' crossing', 'if (restart == 0 && locked_f) begin', 'if (locked_f) begin', 'trusts `locked` while the generator is in reset'),
+    ('control', C, 'control crossing', " || (st == LOCK && &cnt && !locked_f)", '', 'the generator is not started again if the clock is lost near a reset of the shell'),
+    ('control', C, 'control crossing ' + LOST, 'if (restart == 0 && locked_f) begin', 'if (locked_f) begin', 'trusts `locked` while the generator is in reset'),
     ('control', X, RESET, 'parameter int RETRY = 16 ', 'parameter int RETRY = 10 ', 'the generator is reset again before it has had the time to lock'),
-    ('control', C, 'crossing', 'UP, LOST: ;', 'UP: ;\n      LOST: if (locked_f) st <= RESET;', 'a lost clock that comes back is taken as good'),
+    ('control', C, 'control crossing', "begin st <= LOCK; cnt <= '0; restart <= '1; end", 'st <= LOST;', 'a clock lost while starting, or just as the shell resets, stays lost'),
+    ('control', C, 'control crossing', "st <= LOCK; cnt <= '0; restart <= '1; end", "st <= LOCK; cnt <= '0; end", 'back to LOCK without a reset of the generator'),
+    ('control', C, 'control crossing', "(!locked_f || slow)", 'slow', 'a clock lost while starting goes unseen'),
+    ('control', C, 'control crossing', 'LOST: ;', 'LOST: if (locked_f) st <= RESET;', 'a lost clock that comes back is taken as good'),
     ('control', C, 'crossing ' + RESET, 'if (rst_f) begin\n      st <= LOCK;', "if (rst_f && st != UP) begin\n      st <= LOCK;", 'the reset of the shell does nothing while running'),
     ('control', C, 'crossing', '.next_a(rst_f || !(st == LEAVE || st == UP))', '.next_a(rst_f || !(st == LEAVE || st == UP || st == LOST))', 'the core side not in reset when the clock is lost'),
     ('control', C, 'crossing', 'assign dead = st == LOCK || st == LOST;', 'assign dead = st == LOST;', 'no answers while the generator is not ready'),
@@ -181,6 +184,7 @@ for n in ALL:
 # no fault at all: the circuit does the same, and here is why. They must go unseen
 SAME = {
     'the initial value does not reach the sending register': 'the 250 side has its clock from the beginning and writes the right value at the first edge, long before the core side has done anything',
+    'trusts `locked` while the generator is in reset': '`locked` falls a few cycles later, in the first 32 cycles of RESET, with nothing open yet: everything begins again from LOCK, with one more reset of the generator',
     'one cycle to clear, and no time for the pointers to arrive': 'the end of the reset takes as many registers as the pointers to get to the core side, and one more',
     'the core side opens before the 250 side has finished': 'what the machine sends waits in the queue until the 250 side opens; the next 0x30 comes after two accesses of the host',
     'the machine closed one cycle late': 'in that cycle the machine is already going into reset: what it gives is cleared, what it takes is forgotten',
@@ -188,7 +192,7 @@ SAME = {
     'asks on during the reset': 'the state is OPEN one cycle later, and the 250 side is closed anyway',
 }
 FAIL = r' \d+: (Difference|NonAdatto|AssertionError): '
-PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'fifo': r'row \d+ wrong|rows not come out', 'connections': r'connections: WRONG u_\w+\.\w+ is not connected to', 'crossing': r'case \d+, cycle \d+, core period \d+ ps: ', 'wires': r'WRONG ', 'start': r'ERROR at case \d+',
+PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'fifo': r'row \d+ wrong|rows not come out', 'connections': r'connections: WRONG u_\w+\.\w+ is not connected to', 'crossing': r'case \d+, cycle \d+, core period \d+ ps: ', 'control': r'case \d+, reset of \d+ cycles, clock lost', 'wires': r'WRONG ', 'start': r'ERROR at case \d+',
          'same': r': [0-9a-f]{16}/\d+.* and there [0-9a-f]{16}/', 'other': FAIL, 'headers': FAIL}
 
 

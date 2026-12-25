@@ -165,7 +165,8 @@ def sha(path):
 def check():
     bad = [f'rtl/{n} is not what make_rtl.py writes' for n in GENERATED if open(os.path.join(HERE, 'rtl', n), encoding='utf-8').read() != generate(n)]
     if open(SOURCES, encoding='utf-8').read() != text_of_sources():
-        bad.append('sources.txt: a file of another folder has changed since these tests, or the list is another one')
+        there, now = ([x for x in t.splitlines() if x[:1] != '#'] for t in (open(SOURCES, encoding='utf-8').read(), text_of_sources()))
+        bad.append('sources.txt: a file of another folder has changed since these tests, or the list is another one: ' + (', '.join(dict.fromkeys(x.split()[1] for x in [*there, *now] if (x in there) != (x in now))) or 'its order, or its first lines'))
     return bad
 
 

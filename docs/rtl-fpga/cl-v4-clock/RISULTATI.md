@@ -26,7 +26,8 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 | 3 | lista dei fili fra i due clock | 2.672 bit, 36 gruppi, 25 catene di arrivo, **0 fuori dai moduli del passaggio**; 21 errori messi apposta, 21 visti |
 | 3b | ogni porta attorno al passaggio va dove deve | 205 collegamenti, 7.071 bit, tutti giusti |
 | 4 | spegnimento, `rst` dei core, sessione nuova con lo scambio pieno; reset della shell a metà trasferimento; clock perso | **IN CORSO** su GitHub (corsa 51708785134) |
-| 5 | vincoli per Vivado e controllo che si ferma | 46 casi su 46 con Vivado finto: senza clock dei core, senza un limite, con una frequenza diversa o con un filo escluso si ferma |
+| 4b | clock perso in ogni ciclo attorno a un reset della shell | 15.816 casi, tutti quelli possibili fra 12 cicli prima e 200 dopo, con sei durate del reset, tre modi di fermarsi e quattro frequenze: **0 sbagliati** |
+| 5 | vincoli per Vivado e controllo che si ferma | 49 casi su 49 con Vivado finto: senza clock dei core, senza un limite, con una frequenza diversa o con un filo escluso si ferma |
 | 6 | `lint.sh` con le porte AWS vere | passa con il passaggio acceso e spento, 0 avvisi nei nostri file |
 | 7 | tempo in più | tabella al punto 2 |
 | 8 | guasti nei file nuovi | **IN CORSO** su GitHub (corsa 51708785134) |
@@ -34,7 +35,7 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 | 10 | revisioni | punto 4 |
 
 ## 2. Quanto costa
-**Spazio** (Yosys, STIMATO per Vivado): 2.948 LUT e 2.914 registri per FPGA, cioè lo 0,23 % delle LUT della VU47P, come 1,7 core. Nessuna Block RAM e nessuna URAM. In più un generatore di clock. Il percorso più lungo del passaggio è più corto di quello del core. Con il passaggio spento non resta niente.
+**Spazio** (Yosys, STIMATO per Vivado): 2.950 LUT e 2.914 registri per FPGA, cioè lo 0,23 % delle LUT della VU47P, come 1,7 core. Nessuna Block RAM e nessuna URAM. In più un generatore di clock. Il percorso più lungo del passaggio è più corto di quello del core. Con il passaggio spento non resta niente.
 
 **Tempo in più per uno scambio** (MISURATO, 22 programmi; serve al compilatore):
 | Core a | dalla macchina allo scambio, media / peggiore | dallo scambio alla macchina, media / peggiore | un giro completo, peggiore, in cicli dei core |
@@ -47,7 +48,7 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 I crediti fanno gli stessi tempi.
 
 **Caricare dall'host** (MISURATO, cicli da 4 ns):
-| Core a | scrive 4 KB | legge 4 KB | scrive 8 KB | legge 8 KB | la chiamata più lunga |
+| Core a | scrive 4 KB | legge 4 KB | scrive 8 KB | legge 8 KB | la richiesta più lunga |
 | --- | --- | --- | --- | --- | --- |
 | E2, tutto a 250 | 524 | 560 | 1.045 | 1.122 | 4,5 µs |
 | 250 MHz | 533 | 570 | 1.066 | 1.145 | 4,6 µs |
@@ -71,10 +72,11 @@ La shell di AWS chiude una richiesta dopo 8 µs. A 170 MHz si arriva a circa 6,7
 | piano, 1 e 2 | 0 critici, 1 alto, 6 medi e 5 bassi nel primo giro, in tutto | insieme a gstack | pulito al secondo: 4 medi e 7 bassi |
 | circuito, 1 | 0 / 1 / 4 / 2 | 0 / 1 / 0 / 3 | non pulito, corretto |
 | circuito, 2 | 0 / 0 / 2 / 5 | 0 / 0 / 3 / 4 | **pulito**; medi e bassi corretti |
-| correzioni e documenti, 3 | in corso | in corso | in corso |
+| correzioni e documenti, 3 | 0 / 1 / 1 / 5 | 0 / 1 / 2 / 2 | non pulito, corretto |
+| correzioni, 4 | in corso | in corso | in corso |
 
 Rapporti in `gstack/`. Skill: `plan-eng-review` per il piano, `review` completa per il circuito. Codex non è installato: il revisore esterno è un'altra istanza di Claude, che riceve solo i file e la domanda.
-**I due rilievi alti sul circuito:** se il clock si perdeva vicino al reset della shell il generatore non ripartiva più (ora ci riprova ogni 262 µs); la prova 1b falliva sempre per una variabile rimasta accesa (corretta). **Un difetto vero trovato dalle prove su GitHub:** 0x30 rispondeva prima che le code fossero riaperte (17 casi); ora la risposta aspetta.
+**I due rilievi alti sul circuito:** se il clock si perdeva vicino al reset della shell il generatore non ripartiva più (ora ci riprova); la prova 1b falliva sempre per una variabile rimasta accesa (corretta). **L'alto del terzo giro:** lo stesso tipo di difetto in una finestra di pochi cicli da 4 ns. Se il clock si perdeva mentre finiva un reset della shell, il circuito lo dava per perso e non ripartiva più: 0x34 lo diceva, ma serviva ricaricare l'immagine. Ora "perso" vale solo a code aperte; prima si ricomincia da capo. Era il secondo dello stesso tipo, quindi **ho cambiato metodo**: una prova nuova fa tutti i casi uno per uno (4b), e il banco a caso adesso rifiuta quel "perso". Quattro casi rossi su GitHub erano invece un errore del banco di prova. **Un difetto vero trovato dalle prove su GitHub:** 0x30 rispondeva prima che le code fossero riaperte (17 casi); ora la risposta aspetta.
 **Rilievo non corretto, con il motivo:** i nomi nei vincoli potrebbero prendere anche una LUT; a quel punto della sintesi non ci sono ancora LUT, e il controllo dopo guarda solo i registri.
 
 ## 5. Che cosa manca

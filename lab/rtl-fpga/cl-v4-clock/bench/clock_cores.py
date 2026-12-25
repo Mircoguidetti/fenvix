@@ -131,9 +131,9 @@ CLOCK = [
       turn_off();                                      // the exchange has its clock: it stops, with nothing on the bus
       shell_reset();
     } else {
-      int n = 1 + (int)(g() % 20); mem.on = false;
+      int n = 1 + (int)(g() % 20);
       if (kind == 3) { int f = (int)(g() % F); x[f]->locked = 0; clocks[f].broken = true; clocks[f].lock_time = 25000; clocks[f].stops = clocks[f].shell + 1 + g() % 40000; for (uint64_t i = g() % 6; i; i--) step(); }
-      bus_from = mem.cycle + n + 4;
+      mem.on = false; bus_from = mem.cycle + n + 4;       // from here on: until the reset the exchange may use the bus
       for (auto &v : x) { v->rst_n = 0; v->ocl_awvalid = v->ocl_wvalid = v->ocl_bready = v->ocl_arvalid = v->ocl_rready = v->pcis_awvalid = v->pcis_wvalid = v->pcis_bready = v->pcis_arvalid = v->pcis_rready = 0; }
       for (int i = 0; i < n + 4; i++) { if (i == n) for (auto &v : x) v->rst_n = 1; for (auto &p : mem.p) p = {}; step(); }
       for (auto &p : mem.p) p = {};

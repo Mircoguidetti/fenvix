@@ -27,9 +27,11 @@ ok    without <set_bus_skew 4.000 -from  {NAME =~ u_rsp/u_r/from_reg*}] -to  {NA
 ok    without <set_max_delay -datapath_only 4.000 -from  {NAME =~ */mem_reg*}] -to  {NAME =~ */out_reg*}]...>: FNXK CROSSING WRONG (fake): a crossing without a limit: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0] ()
 ok    logic called after a register, on the finished circuit: FNXK CROSSING OK (fake): cores at 200 MHz, every crossing has its limit
 ok    skew not met before the routing, only an estimate: FNXK CROSSING OK (fake): cores at 200 MHz, every crossing has its limit
-ok    asked for off, built without the crossing: FNXK CROSSING OK (fake): no crossing, one clock
-ok    asked for off, built with the crossing: FNXK CROSSING WRONG (fake): the cores must run on the clock of the shell, and there is a crossing
-ok    asked for 250, built without the crossing: FNXK CROSSING WRONG (fake): the crossing is not in the circuit: no u_flush registers
+ok    asked for off, built without the crossing, without its clock: FNXK CROSSING OK (fake): no crossing, one clock
+ok    asked for off, built with the crossing, with its clock: FNXK CROSSING WRONG (fake): the cores must run on the clock of the shell, and there is a crossing
+ok    asked for off, built with the crossing, without its clock: FNXK CROSSING WRONG (fake): the cores must run on the clock of the shell, and there is a crossing
+ok    asked for off, built without the crossing, with its clock: CRITICAL WARNING: set_max_delay -from matches nothing
+ok    asked for 250, built without the crossing, without its clock: FNXK CROSSING WRONG (fake): the crossing is not in the circuit: no u_flush registers
 ok    no constraints at all: FNXK CROSSING WRONG (fake): the clock of the cores is called clk_out_auto, not clk_core: the constraints of the crossing have not been read
 ok    the constraints of 200 MHz, the MMCM at 225: FNXK CROSSING WRONG (fake): the clock of the cores has a period of 4.444444444444445 ns: asked for 200 MHz
 ok    the core clock does not exist: FNXK CROSSING WRONG (fake): the cores have 0 clocks, not one: nothing in them is timed
@@ -39,9 +41,10 @@ ok    a wire that goes round the queues: FNXK CROSSING WRONG (fake): a crossing 
 ok    registers with other names: FNXK CROSSING WRONG (fake): only 0 receiving registers and 2538 bits of rows: names have changed
 ok    no ASYNC_REG: FNXK CROSSING WRONG (fake): without ASYNC_REG: u_crossing/g_queues.u_flush/u_done/u_in/settled_reg[0]
 ok    the skew not met on the finished circuit: FNXK CROSSING WRONG (fake): the bits of a pointer are too far apart: see report_bus_skew
+ok    no report of the skew on the finished circuit: FNXK CROSSING WRONG (fake): report_bus_skew says nothing
 ok    write_xdc that writes nothing, with the file of the last stage still there: FNXK CROSSING WRONG (fake): write_xdc does not give back the constraints
 ok    the delay limit at 400 ns: FNXK CROSSING WRONG (fake): a crossing with a limit of 400.0 ns, not 4.0: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0]
 ok    the delay limit of the rows at 5 ns: FNXK CROSSING WRONG (fake): a crossing with a limit of 5.0 ns, not 4.0: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0]
 ok    the skew limit at 400 ns: FNXK CROSSING WRONG (fake): no limit of 4.0 ns on the skew of the pointer u_tx/u_w
 ok    a limit without -datapath_only: FNXK CROSSING WRONG (fake): a crossing without a limit: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0] (MaxDelay Path 4.000ns)
-ALL PASSED: 46 cases
+ALL PASSED: 49 cases

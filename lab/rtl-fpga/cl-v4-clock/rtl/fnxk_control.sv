@@ -6,7 +6,9 @@
 //            32 cycles: if the shell resets during LEAVE, the core side may be leaving its reset, and what it said before is still on its way
 //   LEAVE    takes the reset away and waits until the core side says it has left it
 //   UP       queues open
-//   LOST     the clock has gone away: like LOCK, but stays so until the next reset of the shell, which also starts the generator again
+//   LOST     the clock has gone away with the queues open, so something may be missing: like LOCK, but stays so until the next reset of the shell
+// Until the queues open there is nothing to lose: if the clock goes away in RESET, CLEAR or LEAVE, the generator is reset and everything begins again
+// from LOCK. The shell may reset just while the clock is going away: then LOCK still sees the old `locked`, and leaves for a moment.
 // The core side learns that it must reset only from here, after the 250 side has closed the queues: so no pointer moves under the eyes of a
 // side that is still reading. The core side has no asynchronous reset; it is born in reset (INIT), before its clock is there.
 module fnxk_control #(
@@ -23,8 +25,10 @@ module fnxk_control #(
   typedef enum logic [2:0] {LOCK, RESET, CLEAR, LEAVE, UP, LOST} state_t;
   state_t     st = LOCK;
   logic       locked_f, in_reset_f, hold_c;
-  logic [RETRY-1:0] cnt = '0;                  // how long in this state; in LOCK it only goes round. RESET and LEAVE: after 1,023 there is no clock, whatever `locked` says
+  logic [RETRY-1:0] cnt = '0;                  // how long in this state; LOCK after a reset of the shell: it only goes round. RESET and LEAVE: after 1,023 there is no clock, whatever `locked` says
   logic [3:0] restart = '0;                    // generator: 15..8 in reset, 7..1 `locked` has time to fall. Not touched by rst_f: a pulse may not be cut
+  wire        starting = st == RESET || st == CLEAR || st == LEAVE;
+  wire        slow = &cnt[9:0] && ((st == RESET && !in_reset_f) || (st == LEAVE && in_reset_f));
   fnxk_level_in u_locked (.clk(clk_f), .d(locked), .q(locked_f));
 
   always_ff @(posedge clk_f) begin
@@ -35,13 +39,14 @@ module fnxk_control #(
       st <= LOCK;
     end else case (st)
       LOCK: if (restart == 0 && locked_f) begin st <= RESET; cnt <= '0; end
-      RESET: if (in_reset_f && cnt[9:5] != 0) begin st <= CLEAR; cnt <= '0; end else if (&cnt[9:0]) st <= LOST;
+      RESET: if (in_reset_f && cnt[9:5] != 0) begin st <= CLEAR; cnt <= '0; end
       CLEAR: if (cnt[3]) begin st <= LEAVE; cnt <= '0; end
-      LEAVE: if (!in_reset_f) st <= UP; else if (&cnt[9:0]) st <= LOST;
-      UP, LOST: ;
+      LEAVE: if (!in_reset_f) st <= UP;
+      UP: if (!locked_f) st <= LOST;
+      LOST: ;
       default: st <= LOCK;
     endcase
-    if (!rst_f && (st == RESET || st == CLEAR || st == LEAVE || st == UP) && !locked_f) st <= LOST;
+    if (!rst_f && starting && (!locked_f || slow)) begin st <= LOCK; cnt <= '0; restart <= '1; end
   end
   assign mmcm_rst = restart[3];
   assign open = st == UP;

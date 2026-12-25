@@ -7,7 +7,8 @@
 //   - a row of before a reset of the cores never comes out once the machine is out of it; nothing is lost but in a reset or with the clock lost;
 //   - the bit that goes with an OCL write says whether a PCIS write was waiting or not finished;
 //   - AXI: what is offered to the shell does not change until it is taken; one answer for each request, reads with all their beats;
-//   - with the clock lost the shell still gets every answer, and it is an error; after a reset of the shell everything works again.
+//   - with the clock lost the shell still gets every answer, and it is an error; after a reset of the shell everything works again;
+//   - a clock lost before the queues have opened is never told as lost: the generator is started again until the queues open.
 // The generator is the one of UG974 and UG572: once `locked` has gone it never comes back by itself, only after a reset given when the input clock is
 // there. The clock is lost at any time, also just before, during and just after a reset of the shell.
 #include <cstdint>
@@ -73,7 +74,7 @@ int main(int argc, char **argv) {
     bool broken = false; u64 input_at = 0; int broken_wait = 0;                     // out of lock, and not reset since; when the input clock is there again
     u64 falls_at = 0, back_at = 0; bool silent = false; bool force_reset = false, never = false, ours = false, was_lost = false; int stays_lost = 0, dead_c = 0, low_c = 1000;   // the generator; see `shell: reset and lock`
     bool lost_in_reset = false, in_mmcm_reset = false, goes_on = false;
-    bool was_open = false, was_closed_f = true;
+    bool was_open = false, was_closed_f = true, opened = false; int silent_wait = 0;       // `opened`: since the last reset of the shell
     int next_event = 300 + rnd(3000);
 
     d.rst_f_n = 0; d.locked = 0; locked_at = cycles + (rnd(8) ? rnd(200) : 5000 + rnd(3000));
@@ -187,7 +188,7 @@ int main(int argc, char **argv) {
         }
         // shell: reset and lock
         if (rst) { if (--reset_left <= 0) { d.rst_f_n = 1; up_wait = 0; if (rnd(3) == 0) { next_event = 1 + rnd(400); force_reset = true; } }
-                   else if (d.locked && !d.mmcm_rst && rnd(60) == 0) { d.locked = 0; broken = true; input_at = cycles + (rnd(2) ? 0 : rnd(6000)); clock_stops = t + 1 + rnd(20000); lost_in_reset = true; count_lost++; } }     // again, while it starts
+                   else if (d.locked && !d.mmcm_rst && rnd(reset_left < 5 ? 10 : 60) == 0) { d.locked = 0; broken = true; input_at = cycles + (rnd(2) ? 0 : rnd(6000)); clock_stops = t + 1 + rnd(20000); lost_in_reset = true; count_lost++; } }     // again, while it starts
         // the generator: in reset `locked` falls after 0 to 3 cycles and the clock may stop; it is good again some time after the reset, sometimes a long
         // time. `silent`: `locked` is high, and the clock is not there or stops while the two sides are talking for the first time
         if (!d.mmcm_rst) in_mmcm_reset = false;
@@ -209,6 +210,8 @@ int main(int argc, char **argv) {
         if (clock_stops && t > clock_stops) { clock_runs = false; clock_stops = 0; never = never || silent; }
         if (d.s_lost && !was_lost && ours) BAD("the reset of the generator, asked by this circuit, is taken for a lost clock");
         was_lost = d.s_lost;
+        opened = !rst && d.rst_f_n && (opened || d.s_open);
+        if (d.s_lost && !opened && d.rst_f_n) BAD("a clock lost near the reset of the shell, or while starting, is taken for one lost while running: nobody would start it again");
         if (rst || !d.rst_f_n) stays_lost = 0;
         else if (d.s_dead && was_open) stays_lost = 1;
         else if (stays_lost && !d.s_dead) BAD("a lost clock is taken as good again without a reset of the shell");
@@ -223,8 +226,12 @@ int main(int argc, char **argv) {
         if (d.s_closed_f && d.s_open && !flushing) BAD("the 250 side closes without a reset of the cores");
         broken_wait = broken && !rst && d.rst_f_n && !stays_lost && !d.s_lost && cycles > input_at ? broken_wait + 1 : 0;
         if (broken_wait > 4096 + 100) BAD("the generator is out of lock and nobody resets it");
-        if (d.rst_f_n && !d.s_open && !stays_lost && !silent && !never && !broken && cycles > locked_at && ++up_wait > 3000) BAD("still not open 3000 cycles after the reset");
-        if (d.s_open) { up_wait = 0; ever = true; }
+        // from when the generator is good, whatever has happened before
+        up_wait = d.rst_f_n && !d.s_open && !stays_lost && !silent && !broken && d.locked && !d.mmcm_rst ? up_wait + 1 : 0;
+        if (up_wait > 3000) BAD("still not open 3000 cycles after the generator is ready");
+        ever |= d.s_open;
+        silent_wait = silent && d.locked && !clock_runs && !rst && d.rst_f_n && !d.mmcm_rst ? silent_wait + 1 : 0;
+        if (silent_wait > 2500) BAD("no clock with `locked` high, and nobody resets the generator");
         // something happens
         if (d.rst_f_n && (ever || never) && --next_event <= 0) {
           next_event = 500 + rnd(4000);

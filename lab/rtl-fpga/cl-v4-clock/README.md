@@ -15,12 +15,13 @@ are used as they are.
 | `run_tests.py`, `run_faults.py` | the tests, and the faults that they must see. The long ones run on GitHub Actions: one machine for each line of `github/run.txt` |
 | `measure_crossing.py`, `space.py`, `measure_forms.py` | what the crossing costs: time, LUTs; the exchange at 250 MHz or on the clock of the cores |
 | `bench/clock_cores.py`, `xilinx_models.sv` | the programs of `cl-v4-exchange` on 1 to 4 whole CLs with two clocks |
+| `bench/control_sweep.*` | the clock lost at every cycle around a reset of the shell |
 | `bench/crossing_alone.*`, `fifo_alone.*`, `start_pcis.*`, `bridge_tests.py` | crossing, queue, starts with PCIS writes under way, bridge |
 | `bench/crossings.py` | the list of every wire that goes from one clock to the other, from the netlist |
 | `bench/top_wires.py` | every port around the crossing goes where it must, from the netlist |
 | `results/` | last run of each |
 
-New register (OCL): **0x34**, read only: bit 0 the cores have their clock and are up, bit 1 the clock was lost (until the next reset of the shell),
+New register (OCL): **0x34**, read only: bit 0 the cores have their clock and are up, bit 1 the clock was lost while the cores were up (until the next reset of the shell),
 bits 31-16 the frequency in tenths of MHz; 0 without the crossing. After a reset of the shell, or a new image, the host waits for
 bit 0: 100 us, up to 400 if the generator has to be started again; after 1 ms without it the clock is not there. With
 the clock lost every other register of the bridge reads `0xBAADC1DF`, the registers of the exchange (0x200-0x3FF) go on, and the PCIS answers with an
