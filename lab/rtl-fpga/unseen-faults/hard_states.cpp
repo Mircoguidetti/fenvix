@@ -114,7 +114,8 @@ int main(int argc, char **argv) {
             if (it == mem.end()) throw Trouble{"memory not in the chip: " + x.nome};
             const Chip::Memory &d = chip.memories[it->second];
             if ((int)d.w != x.w || (int)d.depth != x.prof || x.ppv != (x.w + 15) / 16) throw Trouble{"another size in the chip: " + x.nome};
-            blocks.push_back({(size_t)x.core * p.W + x.base, d.at, (uint32_t)x.prof, (uint32_t)x.ppv, d.words});
+            if (x.divisa) throw Trouble{"a memory in many cores, not handled here: " + x.nome};
+            blocks.push_back({x.dove(p.W, 0, 0), d.at, (uint32_t)x.prof, (uint32_t)x.ppv, d.words});
             known.insert(x.nome);
         }
         for (auto &x : mem) if (!known.count(x.first) && !removed.count(x.first)) throw Trouble{"memory of the chip neither in the program nor removed: " + x.first};

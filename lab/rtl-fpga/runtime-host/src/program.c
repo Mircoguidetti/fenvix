@@ -210,19 +210,69 @@ static int inputs(fnxrt *rt, uint32_t o) {
   return 0;
 }
 
+static uint32_t pieces_of(const struct memory *x) { return ((x->entries - 1) / x->bank + 1) * x->wpe; }
+static uint32_t piece_entries(const struct memory *x, uint32_t k) {      /* the last bank has those that are left */
+  uint32_t left = x->entries - k / x->wpe * x->bank;
+  return left < x->bank ? left : x->bank;
+}
+struct span { uint32_t f, a, n; const char *name; };             /* a stretch of the memory of a core, and of whom it is */
 static int by_place(const void *a, const void *b) {
-  const struct memory *x = *(const struct memory *const *)a, *y = *(const struct memory *const *)b;
+  const struct span *x = a, *y = b;
   uint64_t p = (uint64_t)x->f << 32 | x->a, q = (uint64_t)y->f << 32 | y->a;
   return p < q ? -1 : p > q;
 }
-static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
-  const struct memory **sorted;
+/* a memory cut in pieces, bank by bank and in each bank from the lowest word of an entry */
+static int cut_memory(fnxrt *rt, const struct map *m, uint32_t k, uint32_t list, struct memory *x) {
+  uint32_t n = 0, core, base;
+  if (X(list).type != J_LIST) return INVALID("memory %.300s: pezzi: a list is needed", x->name);
+  if (fnx_json_find(D, k, "fpga") || fnx_json_find(D, k, "core") || fnx_json_find(D, k, "base"))
+    return INVALID("memory %.300s: cut in pieces, and with a place of its own", x->name);
+  if (field(rt, k, x->name, "w", 1, MAX_WIDTH, &x->w) || field(rt, k, x->name, "parole_per_voce", 1, words16(MAX_WIDTH), &x->wpe) ||
+      field(rt, k, x->name, "profondita", 1, INT32_MAX, &x->entries) || field(rt, k, x->name, "banco", 1, 32768, &x->bank)) return -1;
+  if (x->wpe != words16(x->w)) return INVALID("memory %.300s: %u words per entry, but %u bits want %u", x->name, x->wpe, x->w, words16(x->w));
+  if (x->bank & (x->bank - 1)) return INVALID("memory %.300s: a bank of %u entries is not a power of 2", x->name, x->bank);
+  if (X(list).n < 2 || X(list).n != (uint64_t)((x->entries - 1) / x->bank + 1) * x->wpe) return INVALID("memory %.300s: %u pieces are not those of its size", x->name, X(list).n);
+  if (!(x->pieces = calloc(X(list).n, sizeof *x->pieces))) return fnx_no_memory(rt), -1;
+  for (uint32_t i = fnx_json_child(D, list); i; i = X(i).next, n++) {
+    if (X(i).type != J_OBJECT) return INVALID("memory %.300s: a piece has fpga, core, base", x->name);
+    if (field(rt, i, x->name, "fpga", 0, (int64_t)m->F - 1, &x->pieces[n].f) || field(rt, i, x->name, "core", 0, (int64_t)m->core - 1, &core) ||
+        field(rt, i, x->name, "base", 0, (int64_t)m->W - 1, &base)) return -1;
+    if (!m->present[x->pieces[n].f * m->core + core]) return INVALID("memory %.300s: core %u of FPGA %u does not exist", x->name, core, x->pieces[n].f);
+    if (base + piece_entries(x, n) > m->W) return INVALID("memory %.300s: goes past the end of the memory of the core", x->name);
+    x->pieces[n].a = FNX_ADDRESS(core, FNX_SP_MEM, base);
+  }
+  return 0;
+}
+static int overlap(fnxrt *rt) {
+  struct span *s;
+  size_t n = 0, z = 0;
   int e = 0;
+  for (uint32_t i = 0; i < rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;
+  if (n < 2) return 0;
+  if (!(s = malloc(n * sizeof *s))) return fnx_no_memory(rt), -1;
+  for (uint32_t i = 0; i < rt->nmem; i++) {
+    const struct memory *x = &rt->mem[i];
+    if (!x->pieces) s[z++] = (struct span){x->f, x->a, x->wpe * x->entries, x->name};
+    else for (uint32_t k = 0; k < pieces_of(x); k++) s[z++] = (struct span){x->pieces[k].f, x->pieces[k].a, piece_entries(x, k), x->name};
+  }
+  qsort(s, z, sizeof *s, by_place);
+  for (size_t i = 1; i < z && !e; i++)
+    if (s[i - 1].f == s[i].f && s[i - 1].a + s[i - 1].n > s[i].a) e = INVALID("memories %.300s and %.300s overlap", s[i - 1].name, s[i].name);
+  free(s);
+  return e;
+}
+static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
   for (uint32_t k = fnx_json_child(D, o); k; k = X(k).next) {
     struct memory *x = &rt->mem[rt->nmem];
-    uint32_t core, base;
+    uint32_t core, base, pieces = fnx_json_find(D, k, "pezzi");
     x->name = KEY(k);
     x->off = rt->nstate;
+    if (pieces) {
+      rt->nmem++;                                                /* counted at once: its pieces are given back when the program is closed */
+      if (cut_memory(rt, m, k, pieces, x) || add_name(rt, FNXRT_STATE, FNXRT_MEMORY, x->name, rt->nmem - 1)) return -1;
+      rt->nstate += (size_t)words32(x->w) * x->entries;
+      continue;
+    }
     if (field(rt, k, x->name, "fpga", 0, (int64_t)m->F - 1, &x->f) || field(rt, k, x->name, "core", 0, (int64_t)m->core - 1, &core) ||
         field(rt, k, x->name, "base", 0, (int64_t)m->W - 1, &base) || field(rt, k, x->name, "w", 1, 16 * (int64_t)m->W, &x->w) ||
         field(rt, k, x->name, "parole_per_voce", 1, m->W, &x->wpe) || field(rt, k, x->name, "profondita", 1, m->W, &x->entries)) return -1;
@@ -234,15 +284,7 @@ static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
     rt->nstate += (size_t)words32(x->w) * x->entries;
     rt->nmem++;
   }
-  if (rt->nmem < 2) return 0;
-  if (!(sorted = malloc(rt->nmem * sizeof *sorted))) return fnx_no_memory(rt), -1;
-  for (uint32_t i = 0; i < rt->nmem; i++) sorted[i] = &rt->mem[i];
-  qsort(sorted, rt->nmem, sizeof *sorted, by_place);
-  for (uint32_t i = 1; i < rt->nmem && !e; i++)
-    if (sorted[i - 1]->f == sorted[i]->f && sorted[i - 1]->a + sorted[i - 1]->wpe * sorted[i - 1]->entries > sorted[i]->a)
-      e = INVALID("memories %.300s and %.300s overlap", sorted[i - 1]->name, sorted[i]->name);
-  free(sorted);
-  return e;
+  return overlap(rt);
 }
 
 /* ---- first contents of the memories (ISA §8) ---- */
@@ -749,7 +791,7 @@ void fnxrt_close(fnxrt *rt) {
   if (!rt || rt->inside) return;
   fnx_json_free(&rt->doc);
   free(rt->json); free(rt->warnings); free(rt->instr);
-  for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image);
+  for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);
   free(rt->reg); free(rt->parts); free(rt->mem); free(rt->outs); free(rt->ins); free(rt->places); free(rt->names); free(rt->tab);
   free(rt->der); free(rt->order); free(rt->nodes); free(rt->args); free(rt->fetch); free(rt->constants); free(rt->calc); free(rt->cache);
   free(rt->used); free(rt->lmem.x); free(rt->group); free(rt->touched); free(rt->outside); free(rt->held); free(rt->last); free(rt->queue.v);

@@ -80,8 +80,8 @@ GUASTI = {
                                               "    if False:\n        return f, info"),
     'F > 1: catene contate ma non applicate': ('compila_fpga', "        f, info_catene = catene_mux.catene_mux(f)",
                                                 "        _g, info_catene = catene_mux.catene_mux(f)"),
-    'prepara senza catene': ('compila_fpga', "    if catene:\n        f, _i = catene_mux.catene_mux(f)\n    W = legalizza",
-                             "    if False:\n        f, _i = catene_mux.catene_mux(f)\n    W = legalizza"),
+    'prepara senza catene': ('compila_fpga', "    if catene:\n        f, _i = catene_mux.catene_mux(f)\n    if split",
+                             "    if False:\n        f, _i = catene_mux.catene_mux(f)\n    if split"),
     'controllo dell impronta tolto': ('compila_fpga', "if divisione is not None and d.impronta != DF.impronta(g):",
                                       "if False:"),
 }

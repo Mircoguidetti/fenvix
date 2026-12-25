@@ -347,7 +347,7 @@ Sostituisce il testo proposto in `fase3/CL-bozza.md` ("Testo proposto per l'ISA"
 3. **Deposito** (scrivere un registro RTL o una parola di una memoria RTL):
    - registro: si scrivono il padrone, tutte le copie e tutti i posti di cassetta di quel registro nelle altre FPGA,
      sempre nella copia di j, con C = 0. Li elencano la mappa dei nomi e le voci dei lotti di stato (§8);
-   - memoria: la voce i sta nelle parole base + i · `parole_per_voce` e seguenti, come in v2;
+   - memoria: la voce i sta nelle parole base + i · `parole_per_voce` e seguenti, come in v2; se è divisa fra più core (`pezzi`), come in `ISA.md` §6;
    - **pezzo** di un registro impacchettato (come i contatori di A2, `fase3a/a2/impacchetta.py`): l'host legge il
      registro, cambia solo i suoi bit e lo riscrive;
    - **registri derivati:** il compilatore può tenere in un registro una lettura di memoria già fatta per il Vcycle dopo

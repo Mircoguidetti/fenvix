@@ -13,6 +13,7 @@ import collections
 
 import percorsi  # noqa: F401
 import isa as ISA
+import split_memories
 
 COPIA = 'x:'
 REGISTRI = ('a', 'b', 'c', 'd')
@@ -179,7 +180,8 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
     volo = {}                                                 # (core, registro) -> (ciclo di partenza, ciclo d'arrivo, valore, riporto)
     presi, letti_host, fili, arrivi, mandate = {}, set(), set(), set(), {}
     basi = collections.defaultdict(list)
-    for n, d in doc['memorie'].items():
+    memorie = split_memories.flat(doc['memorie'])            # nel FNX-W i pezzi di una memoria grande sono memorie, con questi nomi
+    for n, d in memorie.items():
         if d['fpga'] == p:
             basi[d['core']].append((d['base'], d['base'] + d['parole_per_voce'] * d['profondita'], d['parole_per_voce'], n))
     core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
@@ -194,7 +196,7 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
     if sorted(n for v in basi.values() for *_x, n in v) != sorted(d['nome'] for d in W.memorie.values()):
         err['memorie mancanti o in più'].append(p)
     for d in W.memorie.values():
-        m = doc['memorie'].get(d['nome'])
+        m = memorie.get(d['nome'])
         if m and (m['parole_per_voce'], m['profondita'], m['w']) != (d['n'], d['P'], d['w']):
             err['memoria con altre misure'].append(d['nome'])
     fatte, ultima_lld, prima_lst = collections.defaultdict(list), {}, {}
@@ -344,7 +346,7 @@ def controlla_scambi(doc, porta, stati, tolte=True):
     stesso modo del programma, se ne accorge `controlla_fpga` di chi legge: lì il valore voluto viene dal FNX-W."""
     err = collections.defaultdict(list)
     di_chi = {}
-    where = [c['fpga'] for c in doc['core']] + [m['fpga'] for m in doc['memorie'].values()] + [s['fpga'] for s in doc['scambi']]
+    where = [c['fpga'] for c in doc['core']] + [m['fpga'] for m in split_memories.flat(doc['memorie']).values()] + [s['fpga'] for s in doc['scambi']]
     where += [x[0] for v in doc['registri'].values() for places in [v['padrone'], *v['copie']] for x in places]
     where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
     if any(not 0 <= f < doc['F'] for f in where):

@@ -205,7 +205,8 @@ def prepara(f, cartella, nome, F=1, k=None):
     tab = ISA.leggi_tabella()
     if F == 1:
         g, images = f.take_images()
-        doc, prog, info = compila.compila(compila_fpga.prepara(g), k=k, L=14, tab=tab)
+        doc, prog, info = compila.compila(compila_fpga.prepara(g, split=True), k=k, L=14, tab=tab)
+        doc['memorie'] = compila_fpga.split_memories.join(doc['memorie'], compila_fpga.split_memories.big(g))
         doc = compila_fpga.program_images.attach(doc, images, [])
         compila_fpga.program_images.check(doc, g, images, {})
     else:

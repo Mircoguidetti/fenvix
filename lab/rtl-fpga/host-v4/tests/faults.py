@@ -16,7 +16,7 @@ import circuit  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = os.path.dirname(HERE)
 WORK = os.path.join(os.environ.get('HOST_V4_BUILD', '/tmp/host-v4'), 'faults')
-TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'images', 'machine', '--programs', '4', '--processes', '1'],
+TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'images', 'pieces', 'machine', '--programs', '4', '--processes', '1'],
          'runs': ['runs.py', '--sequences', '160', '--first', '20000', '--processes', '1', '--one'],
          'cl': ['cl.py', '--sequences', '16', '--first', '30000', '--processes', '1', '--one'],
          'reset': ['reset.py', '--cases', '6', '--processes', '1', '--one'],
@@ -47,6 +47,7 @@ FAULTS = [
     ('warning of the most', 'loader', 'image.c', 'else if (most > V)', 'else if (most >= V)'),
     ('warning of the least', 'loader', 'image.c', 'if (least > V)', 'if (least >= V)'),
     ('a program with images is loaded', 'loader', 'check.c', 'if (isa == 104) return', 'if (isa == 104) isa = 4;\n  if (0) return'),
+    ('a memory in pieces is taken for one', 'loader', 'check.c', 'if (fnx_json_find(D, l, "pezzi")) return', 'if (fnx_json_find(D, l, "pezzi")) continue;\n    if (0) return'),
     ('one attempt', 'loader', 'backend.c', '#define ATTEMPTS 3', '#define ATTEMPTS 1'),
     ('no reset before loading', 'loader', 'backend.c', 'if (!v->clean) TRY(v->port.reset(v->port.x, v->err));', ''),
     ('sizes not compared', 'loader', 'backend.c', 'if (memcmp(&s, &v->size, sizeof s))', 'if (0)'),

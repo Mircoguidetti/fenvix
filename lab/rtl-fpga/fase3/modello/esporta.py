@@ -56,7 +56,11 @@ def testo(p, images=False):
         righe.append(f'{_hex(n)} {d["w"]} {len(d["parole"])} 0 {posti(d["parole"])}')
     righe.append(f'MEM {len(memorie)}')
     for n, d in memorie.items():
-        righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
+        if 'pezzi' in d:                           # divisa: -1 al posto del core, poi il banco e i pezzi (core, base)
+            righe.append(f'{_hex(n)} -1 {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["banco"]} {len(d["pezzi"])} ' +
+                         ' '.join(f'{indice[x["fc"]]} {x["base"]}' for x in d['pezzi']))
+        else:
+            righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
     righe.append(f'SCAMBI {len(p.scambi)}')
     for (f, cas), dest in p.scambi.items():
         righe.append(f'{f} {cas} {len(dest)} {posti(dest)}')

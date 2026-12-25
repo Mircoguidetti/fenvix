@@ -178,7 +178,12 @@ struct Nomi {
         long nm = r.n();
         for (long i = 0; i < nm; i++) {
             Voce v; v.tipo = FNXN_MEM; v.nome = da_hex(r.s());
-            long core = r.n(); v.w = (int)r.n(); v.prof = (int)r.n(); v.np = (int)r.n(); r.n();   // base
+            long core = r.n(); v.w = (int)r.n(); v.prof = (int)r.n(); v.np = (int)r.n(); r.n();   // base; se è divisa il banco
+            if (core == -1) {                      // divisa fra più core: nella fotografia è una memoria come le altre, i pezzi li conosce il motore
+                long pezzi = r.n();
+                if (pezzi < 2) throw Errore{"memoria divisa in meno di due pezzi"};
+                for (long j = 0; j < pezzi; j++) { core = r.n(); r.n(); if (core < 0 || core >= ncore) break; }
+            }
             if (core < 0 || core >= ncore || v.np < 1 || v.prof < 1 || v.w <= 16 * (v.np - 1) || v.w > 16 * v.np)
                 throw Errore{"memoria fuori dai limiti"};
             v.offset = parole_stato;
