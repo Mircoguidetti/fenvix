@@ -11,7 +11,7 @@ enum {
   CLOCK = 0x34, CLOCK_UP = 1, CLOCK_LOST = 2,                /* CL.md §2: not in the map of host-v4 yet */
   MOST = V4_DMA_MOST / V4_DMA_BYTES,                         /* words in one call of the DMA */
   LOOKS = 8,                                                 /* at a register just written: if the shell lets a read overtake a write is not documented */
-  UP_NS = 1000000, LAND_NS = 100000000, END_NS = 20000000,   /* the clock is there; words written have arrived; a run ends */
+  UP_NS = 1000000, LAND_NS = 100000000, END_NS = 100000000,  /* the clock is there; words written have arrived; a run ends */
   CLOCK_EVERY_NS = 200000                                    /* 0x34, while a run goes on */
 };
 
