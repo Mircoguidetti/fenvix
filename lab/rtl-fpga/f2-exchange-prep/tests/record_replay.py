@@ -63,6 +63,8 @@ SPY_CORES = [
     ('        travelling[i]++; partway++; c_lots++;\n', '''        travelling[i]++; partway++; c_lots++;
         taped.push_back({(uint32_t)i, next_k, (uint32_t)tape.size()}); tape.insert(tape.end(), d.begin(), d.begin() + o.entries);
 '''),
+    ('x.run(until, limit);', 'x.run(until, limit + longer);'),
+    ('int v_run(void *b,', 'int64_t longer = 0;                    // more cycles before a run is stuck\nvoid v_longer(int64_t n) { longer = n; }\nint v_run(void *b,'),
     ('uint64_t v_count(void *b, int i) {', '''int v_save(void *b, const char *path, uint32_t vcycles, uint32_t mask) {
   return attempt(b, [&](RealCores &x) {
     rec_header h{RECORDING_MAGIC, RECORDING_VERSION, (uint32_t)x.F, (uint32_t)x.Q, (uint32_t)x.lots.size(), vcycles, (uint32_t)x.taped.size(), (uint32_t)x.tape.size(), mask, 0};
@@ -75,6 +77,7 @@ SPY_CORES = [
 uint64_t v_count(void *b, int i) {'''),
 ]
 real_cores.FUNCTIONS['v_save'] = (I, [P, ctypes.c_char_p, U32, U32])
+real_cores.FUNCTIONS['v_longer'] = (None, [ctypes.c_int64])
 _plain = patches.cores_bench
 
 
@@ -93,6 +96,7 @@ FUNCTIONS = {'r_new': (P, [I, I, U64, P, I]), 'r_error': (ctypes.c_char_p, []), 
              'r_recording': (I, [P, ctypes.c_char_p]), 'r_image': (I, [P, L, P, P, U32, I, U32, U32, U32, L, P, P]), 'r_how': (None, [P, I, I, I, I, I]),
              'r_replay_open': (I, [P]), 'r_many': (L, [P, L, I]), 'r_half': (I, [P, I, L]), 'r_count': (U64, [P, I])}
 _LIB = {}
+MOVED = os.environ.get('F2X_MOVED')          # a folder: each replay leaves there which bits of the circuit it has moved (moved.py)
 
 
 CORE, EXCHANGE = 'core-v4/rtl/', 'scambio-pcim/rtl/'
@@ -135,11 +139,12 @@ def library(conf, W, lim, broken=None):
     c_files = [os.path.join(cores.HOST, 'exchange_platform.c'), *(os.path.join(HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
     others = [os.path.join(ROOT, 'bench', 'replay_bench.cpp'), os.path.join(bench, 'memory.h'), *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
               *(os.path.join(SHELL_TESTS, n) for n in ('cores_sdk.h', 'ocl_driver.h', 'cores_redirect.h')), os.path.join(real_cores.RTL, 'fnxs_crc.svh')]
-    key = 'replay-' + real_cores.motore4.sha(*source, *others) + '-' + '-'.join(f'{k}{v}' for k, v in par.items())
+    moved = bool(MOVED) and not broken
+    key = 'replay-' + 'moved-' * moved + real_cores.motore4.sha(*source, *others) + '-' + '-'.join(f'{k}{v}' for k, v in par.items())
     if key in _LIB:
         return _LIB[key]
     # the Verilog part does not change when only the C part does (run_faults.py): it is kept apart
-    model = os.path.join(BUILD, 'model-' + real_cores.motore4.sha(*source, others[-1]) + '-' + '-'.join(f'{k}{v}' for k, v in par.items()))
+    model = os.path.join(BUILD, 'model-' + 'moved-' * moved + real_cores.motore4.sha(*source, others[-1]) + '-' + '-'.join(f'{k}{v}' for k, v in par.items()))
     folder = os.path.join(BUILD, key)
     os.makedirs(folder, exist_ok=True)
     os.makedirs(model, exist_ok=True)
@@ -149,7 +154,7 @@ def library(conf, W, lim, broken=None):
         obj = os.path.join(model, 'obj')
         if not os.path.exists(os.path.join(obj, 'done')):
             shutil.rmtree(obj, ignore_errors=True)
-            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', '--x-assign', 'unique', '--x-initial', 'unique',
+            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', '--x-assign', 'unique', '--x-initial', 'unique', *(['--coverage-toggle', '--coverage-underscore', '--coverage-max-width', '4096'] if moved else []),
                         *(f'-G{k}={v}' if k != 'SENZA_MEM' else f"-G{k}=2048'h{v:x}" for k, v in par.items()), f'-I{real_cores.RTL}', '-CFLAGS', '-fPIC -O2', *source])
             open(os.path.join(obj, 'done'), 'w').close()
         if not os.path.exists(lib):
@@ -158,7 +163,7 @@ def library(conf, W, lim, broken=None):
             for c in c_files:
                 objects.append(os.path.join(folder, os.path.basename(c)[:-1] + 'o'))
                 r4._esegui(['gcc', '-std=c11', '-O2', '-msse4.2', '-fPIC', '-Wall', '-Wextra', '-Werror', '-I', cores.SDK, '-include', os.path.join(SHELL_TESTS, 'cores_redirect.h'), '-c', c, '-o', objects[-1]])
-            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
+            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', *(['-DF2X_MOVED'] if moved else []), '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
                         '-I', cores.SDK, os.path.join(ROOT, 'bench', 'replay_bench.cpp'), *objects, os.path.join(obj, 'Vcores_top__ALL.a'), os.path.join(obj, 'libverilated.a'),
                         '-Wl,-Bsymbolic', '-pthread', '-latomic', '-o', lib + '.tmp'])
             os.replace(lib + '.tmp', lib)
@@ -186,10 +191,13 @@ class Recorded:
         self.sizes = dict(fpgas=m.p.F, vcycles=0, period=m.p.vcpl, lines=max((len(x['voci']) + 31) // 32 for x in m.p.lotti), copies=m.p.Q,
                           received=max(sum(index(x['a']) == f for x in m.p.lotti) for f in range(m.p.F)), sent=max(sum(index(x['da']) == f for x in m.p.lotti) for f in range(m.p.F)))
         self.mask = 0xFFFF if kind == 'stop' else r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
+        m.v.v_longer(2 * m.p.vcpl * vcycles if m.p.vcpl > 20000 else 0)         # core-v4 stops waiting after 40,000 cycles for each Vcycle
         m.corsa(vcycles, ingressi=prove4.ingressi(m, seed), maschera=self.mask)
         m.svuota()
         self.asked, self.done = vcycles, m.fatti
-        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, delivery=max(map(len, m.car.consegna.values())), collection=max(map(len, m.car.raccolta.values())))
+        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, delivery=max(map(len, m.car.consegna.values()), default=0), collection=max(map(len, m.car.raccolta.values()), default=0),
+                          lines_in=max(sum(x.righe * m.p.Q for x in m.car.arrivi[f]) for f in range(m.p.F)), lines_out=max(sum(x.righe * m.p.Q for x in m.car.partenze[f]) for f in range(m.p.F)))
+        self.busy = [f for f in range(self.n) if m.car.arrivi[f] or m.car.partenze[f]]          # the others have nothing to exchange: they cannot be the real one
         self.path = os.path.join(folder, f'{kind}-{seed}-{n}.fnxr')
         m._bene(m.v.v_save(m.b, self.path.encode(), self.done, self.mask))
         m.confronta_n1()

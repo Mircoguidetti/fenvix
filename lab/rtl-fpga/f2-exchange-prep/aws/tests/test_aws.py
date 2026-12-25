@@ -818,7 +818,7 @@ def main():
                 print(f"{name}: {len(jobs)} errors to try", flush=True)
                 work.update({pool.submit(one, j): (name, j) for j in jobs})
         else:
-            work = {pool.submit(test, f): k for k, f in globals().items() if k.startswith("test_") and (not names or k in names or k[5:] in names)}
+            work = {pool.submit(test, f): k for k, f in list(globals().items()) if k.startswith("test_") and (not names or k in names or k[5:] in names)}
         for f in concurrent.futures.as_completed(work):
             e = f.exception()
             if e:

@@ -8,7 +8,7 @@
  *
  * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. The fakes
  * and the host answer at once, and an FPGA that does not wait when it should, or waits when it should not, would go by unseen: so in some rounds, the trials, one participant keeps its
- * credits, one (usually another) stops sending lots, and the first lots come before the start, until nothing moves any more. In nine of the first
+ * credits, one (usually another) stops sending lots, and the first lots come before the start, until nothing moves any more. In twelve of the first
  * rounds a fake also sends one message that is not right yet (CRC, session or position), and puts it right when nothing moves: the real one must
  * read it again, so its register 22 is not 0 after them. Only at the beginning: a host that sleeps 1 ms in that moment gives error 6 (contract, 5).
  * In one trial out of three the fakes send each lot at the last moment and not at the first.
