@@ -23,6 +23,7 @@ import build_tree  # noqa: E402
 IMAGES, DERIVED = 'fase1/fnxir/images.py', 'fase1/fnxir/derived.py'
 PROGRAM, EARLY, MORTI, FRONT = 'fase2/compilatore/program_images.py', 'fase2/compilatore/anticipa.py', 'compilatore-v4/compila4.py', 'compilatore-v4/fronte.py'
 MODEL3, MODEL2, V4, V5 = 'fase3/modello/modello_rif.py', 'fase2/motore/modello_rif.py', 'isa-v4/modello_v4.py', 'corsia-v4/modello_v5.py'
+PHASE2, PHASE3 = 'fase2/compilatore/compila_fpga.py', 'fase3/programmi/compila_v2.py'
 LANE, NETLIST, EXECUTE = 'lane-compiler/compile_lane.py', 'traduttore-radice/front/netlist.py', 'traduttore-radice/front/execute.py'
 # the independent check at the end of the compiler sees these faults first: it is put out to see that the values are seen too
 NO_CHECK = PROGRAM, "    alive = {n: x for n, x in images.items() if n in doc['memorie']}\n", '    return\n    alive = {}\n'
@@ -68,6 +69,11 @@ FAULTS = {
     'only the first image gets to the program, no check': ([(MORTI, ATTACH, 'program_images.attach(doc, dict(list(fr.images.items())[:1]), fr.derivati)'), NO_CHECK], [('circuits two', '1 circuits, 1 wrong')]),
     'the word of an early register is cut to 8 bits': ([(EARLY, "['init'] = valori[nomi[i]]", "['init'] = valori[nomi[i]] & 0xFF")], [('circuits second_partition', 'at cycle 0 it is not the word that the memory has there')]),
     'the compiler stops with words wider than 16 bits': ([(MORTI, '    if q.images:\n', "    if q.images and any(d['w'] > 16 for d in x['memorie'].values()):\n        raise ErroreCompila4('too wide')\n    if q.images:\n")], [('circuits wide', 'too wide')]),
+    # the two compilers of before, that the change 2 opens too
+    'compila_fpga.py with 1 FPGA loses the contents': ([(PHASE2, '        doc = program_images.attach(doc, images, [])\n        program_images.check(doc, f, images, {})\n', '')], [('values 1', 'phase2 source 1 0 0 0 0')]),
+    'compila_fpga.py with 2 FPGAs loses the contents': ([(PHASE2, '    doc = program_images.attach(doc, images, derived.cones(f, letture) if images else [])\n    program_images.check(doc, f, images, letture)\n', '')],
+                                                        [('values 2', 'phase2 source 2 (68|0) 0 0 0')]),
+    'compila_v2.py loses the contents': ([(PHASE3, '    doc = compila_fpga.program_images.attach(doc, images, [])\n    compila_fpga.program_images.check(doc, fnx, images, {})\n', '')], [('values 1', 'phase3 source 1 0 0 0 0')]),
     # who does not know
     'the reader of version 0 lets images through': ([('fase1/fnxir/fnx.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx.leggi_testo 100: did not stop')]),
     'the reader of version 2 lets images through': ([('n5-clock/fnxir2/fnx2.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx2.leggi_testo 102: did not stop')]),

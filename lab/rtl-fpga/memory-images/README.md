@@ -57,12 +57,13 @@ the graft; WORK is the folder of `prove_circuits.py`, `uvm.py`, `lane.py` and `s
 4. After patches 3 and 5 the tests of `cl-v4-exchange` do not start any more: they keep the hashes of four files of `fase3/modello` and of five of 5 (and of
    `contratti/CL.md`, in 6). On the grafted tree the whole `github/run.txt` of that folder again, with `python make_rtl.py` before it to take the new files, then
    the same command in the graft itself: never before the tests have passed. Who works on that circuit at that moment goes first.
-5. Before patch 7: `opening.py` must pass. A file that is not in `proofs/paths.txt` is a new path: it needs a line, with its proof.
+5. Before patch 7: `opening.py` must pass. A file that is not in `proofs/paths.txt` is a new path: it needs a line, with its proof. The tree of today needs the lines of `ported/paths.txt` too:
+   `opening.py --more ported/paths.txt`; at the graft of patch 7 they move to `proofs/paths.txt`.
 
 | Patch | Owner | Proof, and what it must say |
 | --- | --- | --- |
 | 1 contracts, readers, interpreters | translator thread (within R2) | with 2 and 3: `prove_circuits.py`: 0 wrong (it needs 7 in the tree) |
-| 2 compiler | compiler thread | `rom_values.py TREE WORK 1` and `2`: 68 51 34 17, then 1 2 3 4 |
+| 2 compiler | compiler thread | `rom_values.py TREE WORK 1` and `2`: 68 51 34 17, then 1 2 3 4, through the compiler of today and the two of before (`phase2`, `phase3`) |
 | 3 models | compiler thread, together with 2 | the same, and `stops.py`: 0 errors |
 | 4 UVM | `g1-g2` | `uvm.py TREE WORK 1` and `2`: no errors |
 | 5 core v4 and lane | `isa-v4`, `corsia-v4`, `core-v4`, `lane-compiler` | `lane.py`: no errors |
