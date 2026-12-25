@@ -16,7 +16,7 @@
 namespace {
 
 constexpr int PREPARING = 1;                                        // the state between V4_STOPPED and V4_RUNNING
-enum Trouble { NONE, LOST, TWICE, OLD_RUN, NO_SUCH_BATCH, ROWS, FAR, EXTRA_CREDIT, ERROR_BIT, TRANSPORT, PAST_THE_END, STOP_WORD };
+enum Trouble { NONE, LOST, TWICE, OLD_RUN, NO_SUCH_BATCH, ROWS, FAR, EXTRA_CREDIT, ERROR_BIT, TRANSPORT, PAST_THE_END, STOP_WORD, CREDIT_ELSEWHERE };
 
 struct Message { uint64_t at; uint16_t lot, run; uint32_t k; std::vector<uint16_t> d; int batch; };
 struct Credit { uint64_t at; int batch; };
@@ -129,7 +129,7 @@ struct Machine {
         flying[i]++;
         if (b.a >= 0) return way[i].push_back(std::move(x));
         x.lot = (uint16_t)i;
-        if (trouble != NONE && --countdown <= 0 && (trouble != STOP_WORD || not_the_last(b, x))) {
+        if (trouble != NONE && trouble != CREDIT_ELSEWHERE && --countdown <= 0 && (trouble != STOP_WORD || not_the_last(b, x))) {
             const int what = trouble;
             fired = trouble;
             trouble = NONE;
@@ -397,6 +397,14 @@ int p_give_back(void *x, uint32_t f, uint16_t lot, char *) {
 int p_take_credit(void *x, uint32_t f, uint16_t *lot, int *got, char *) {
     Machine *m = M(x);
     *got = 0;
+    if (m->trouble == CREDIT_ELSEWHERE && --m->countdown <= 0)
+        for (size_t i = 0; i < m->back.size(); i++)
+            if (m->m->lotti[i].da < 0 && m->m->lotti[i].a != (int)f && m->flying[i]) {   // spent, and given back by an FPGA that has never had it
+                m->fired = m->trouble;
+                m->trouble = NONE;
+                *lot = (uint16_t)i;
+                return *got = 1, 0;
+            }
     for (size_t i = 0; i < m->back.size(); i++)
         if (m->m->lotti[i].da < 0 && m->m->lotti[i].a == (int)f && !m->back[i].empty() && m->back[i].front().at <= m->time) {
             m->back[i].pop_front();

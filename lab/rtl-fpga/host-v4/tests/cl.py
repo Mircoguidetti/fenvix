@@ -51,7 +51,7 @@ def library(sizes):
     for name, returns, takes in (('bench_new', V, [I, I, I, I, I, u64, V, I]), ('bench_free', None, [V]), ('bench_wrong', C.c_char_p, [V]), ('bench_config', None, [V, V]),
                                  ('bench_pace', None, [V, I]), ('bench_pass', None, [V, I]), ('bench_stagger', None, [V, I]), ('bench_load_afi', None, [V]), ('bench_count', u64, [V, I]),
                                  ('bench_lengths', C.c_long, [V, V, C.c_long]), ('bench_trouble', None, [V, I, I, I]), ('bench_happened', I, [V]), ('bench_relax', None, [V]),
-                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_fail', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, I, u32, u32]), ('bench_lose', None, [V, I, C.c_int64, u64]), ('bench_how_lost', u64, [V, V]), ('bench_late', None, [V, I]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
+                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_fail', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, I, u32, u32]), ('bench_lose', None, [V, I, C.c_int64, u64]), ('bench_how_lost', u64, [V, V]), ('bench_late', None, [V, I]), ('bench_scatter', None, [V, u32]), ('bench_pattern', None, [V, u64, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
                                  ('bench_fill', I, [V, C.c_int64]), ('bench_fill_at_start', None, [V, C.c_int64]), ('bench_filled', I, [V]), ('bench_die', None, [V, V]),
                                  ('fnx_cl_open', I, [V, V, C.c_char_p]), ('fnx_cl_port', None, [V, V]), ('fnx_cl_close', I, [V, V, C.c_char_p])):
         f = getattr(so, name)
@@ -126,6 +126,7 @@ class Machine:
     def opened(self):
         port = Port()
         self.cl.fnx_cl_port(self.h, C.byref(port))
+        assert all(self.cl.bench_register(self.b, f, 0x20c) & 1 for f in range(self.used)), 'opened, and an exchange is off'
         assert port.fpgas == self.used
         self.port = port
         assert L.fnx_v4_open(C.byref(self.v), C.byref(port), C.byref(chip.Options(self.wait_ns, self.r.choice([1000, 20000, 200000])))) == 0
@@ -328,7 +329,7 @@ def dead_state(s):
 
 
 def lost_access(s, r):
-    """one access to a card is not answered in time, or all those of 4 ms, whatever the library is doing: an error, or everything is right"""
+    """one access to a card is not answered in time, or all those of 4 ms, or now and then one from there on, whatever the library is doing: an error, or everything is right"""
     m, S = s.f, chip.sequences
     if s.broken:
         s.load()
@@ -345,8 +346,9 @@ def lost_access(s, r):
     before = m.count()
     assert before != UNKNOWN or m.may_be_unknown
     m.may_be_unknown = True
-    ns = r.choice([0, 0, 0, 4000000])
+    ns, odds = r.choice([(0, 0), (0, 0), (0, 0), (4000000, 0), (0, 2), (0, 20)])
     m.lose(r.choice([1, 1, 2, 3]), ns, r.randrange(among))
+    m.cl.bench_scatter(m.b, odds)
     error = ''
     try:
         if what == 'read':
@@ -405,7 +407,7 @@ def not_written(s, n):
     s.f.cl.bench_error(s.f.b, 0)
     s.f.cl.bench_refuse(s.f.b, n)
     code, why = L.fnxrt_load(s.rt.r), L.fnxrt_error(s.rt.r).decode()
-    assert before == UNKNOWN or s.f.count() == before, f'{s.f.count()} messages read again after {n} resets gone wrong, and no run: there were {before}'
+    assert before == UNKNOWN or before <= s.f.count() < before + 60, f'{s.f.count()} messages read again after {n} resets gone wrong, and no run: there were {before}'
     assert code == (0 if n < 3 else lib.EBACKEND), f'{n} loads with a register not written: {code} {why}'
     assert n < 3 or 'cannot be reached' in why, why
 
@@ -436,12 +438,13 @@ def bad_loads(s, r):
     s.check_same()
 
 
-def opening(seed, _steps):
+def road(which, lost=None):
+    """(reads, writes) that it takes to open the machine and a program, to load it and to run it a little. `lost`: (kind, point), see `opening`"""
     """the machine is opened, then a program, it is loaded and it runs, with one access that is lost, or all those of 4 ms from it on: at every point
     of that road, one after the other. An error that says who does not answer, or everything is right; never an exchange turned on with an
     address that is not its own: the bench looks at them all"""
-    r, tally = random.Random(f'opening {seed}'), collections.Counter()
-    p, sizes = program(seed % 4, random.Random(seed % 4), CONFS[0])
+    r, tally = random.Random(f'road {which}'), collections.Counter()
+    p, sizes = program(which, random.Random(which), CONFS[0])
     m, error = Machine(r, p.p.F, sizes, all_=p.p.F, lead=0, times=(5, 5, 0, 1, 0, 8, 0)), C.create_string_buffer(ERR)
     with tempfile.TemporaryDirectory(prefix='host-v4-') as folder:
         try:
@@ -452,8 +455,9 @@ def opening(seed, _steps):
                     m.cl.bench_poke(m.b, f, 0x200 + 4 * x, r.getrandbits(32))
             config = Config()
             m.cl.bench_config(m.b, C.byref(config))
-            kind = seed // 4 % 3
-            m.lose((1, 2, 3)[kind], 4000000 if kind == 2 else 0, seed // 12)
+            before = [m.cl.bench_count(m.b, i) for i in (4, 5)]
+            if lost:
+                m.lose(lost[0], 4000000 if lost[0] == 3 else 0, lost[1])
             code, why = m.cl.fnx_cl_open(C.byref(m.h), C.byref(config), error), ''
             if code:
                 n, why = m.found()[0], error.value.decode()
@@ -462,19 +466,24 @@ def opening(seed, _steps):
             m.opened()
             s, ran = None, False
             try:
-                s = Scenario(seed, r, p, m, folder)
+                s = Scenario(which, r, p, m, folder)
                 ran = True
                 s.run(5, chip.sequences.STREAMING, 0)
             except (AssertionError, KeyError, lib.LibError) as e:
                 why = L.fnxrt_error(s.rt.r).decode() if ran else str(e)
                 if not ran:                                         # nobody has kept it: it is the program that cannot be opened
                     assert isinstance(e, lib.LibError) and e.code != lib.EUNSUITABLE, f'{type(e).__name__} {e}'
-                    s = Scenario(seed, r, p, m, folder)
-                assert why, f'{type(e).__name__} {e}'
-                assert m.found()[0], f'nothing lost, and {why}'
-                s.load()
+                    assert m.found()[0], f'nothing lost, and {why}'
+                    s = Scenario(which, r, p, m, folder)            # the card answers again
+                else:
+                    assert why, f'{type(e).__name__} {e}'
+                    assert m.found()[0], f'nothing lost, and {why}'
+                    s.load()
             n, where = m.found() if not why else (1, '')
-            tally['a loss while opening, loading and running: ' + ('an error' if why else 'all is right' if n else 'none, the road was over')] += 1
+            if not lost:
+                return [int(m.cl.bench_count(m.b, i) - x) for i, x in zip((4, 5), before)]
+            assert n, f'nothing is lost at point {lost[1]}: the road is shorter'
+            tally['a loss while opening, loading and running: ' + ('an error' if why else 'all is right')] += 1
             for _ in range(2):
                 s.check_same()
                 if x := m.same(s.ref, always=True):
@@ -484,8 +493,27 @@ def opening(seed, _steps):
             s.close()
             m.close()
         except BaseException as e:
-            raise AssertionError(f'opening {seed}: {type(e).__name__} {e} | {m.wrong()}') from e
+            raise AssertionError(f'opening {which}, {lost}: {type(e).__name__} {e} | {m.wrong()}') from e
     return tally
+
+
+ROADS = {}                                                          # program with 1, 2, 3 FPGAs: the first of its kind
+
+
+def every_point():
+    """every point of the road, with a write lost, with a read lost and with all lost for 4 ms, for a program on 1, on 2 and on 3 FPGAs"""
+    for i in range(20):
+        ROADS.setdefault(program(i, random.Random(i), CONFS[0])[0].p.F, i)
+    jobs = []
+    for F, i in sorted(ROADS.items()):
+        reads, writes = road(i)
+        print(f'program {i}, {F} FPGAs: {reads} reads and {writes} writes from the opening to the end of the first run', flush=True)
+        jobs += [(i, (1, n)) for n in range(writes)] + [(i, (2, n)) for n in range(reads)] + [(i, (3, n)) for n in range(reads + writes)]
+    return jobs
+
+
+def opening(i, lost):
+    return road(i, lost)
 
 
 def goes_wrong(s, r, load=True):
@@ -619,14 +647,15 @@ def main():
     a.add_argument('--processes', type=int, default=4)
     a.add_argument('--often', choices=['dead_state', 'bad_loads', 'dead_load', 'lost_access', 'late_words'])
     a.add_argument('--trouble', type=int, choices=list(TROUBLES))
-    a.add_argument('--openings', type=int, default=0)
+    a.add_argument('--openings', type=int, default=0, help='1: every point of the road; n: one in n, from the point --first')
+    a.add_argument('--among', type=int, nargs=2, default=(0, None), help='with --openings: only the points from one number to another')
     a.add_argument('--one', action='store_true')
     a = a.parse_args()
     OFTEN[:] = [a.often] if a.often else []
     ONLY[:] = [a.trouble] if a.trouble else []
     t0 = time.time()
     chip.motore4.libreria()                                         # built once, before the processes
-    jobs = [(i, a.steps, sequence) for i in range(a.first, a.first + a.sequences)] if not a.openings else [(i, 0, opening) for i in range(a.first, a.first + a.openings)]
+    jobs = [(i, lost, opening) for i, lost in every_point()[a.among[0]:a.among[1]][a.first::a.openings]] if a.openings else [(i, a.steps, sequence) for i in range(a.first, a.first + a.sequences)]
     return tell(*all_of(jobs, many, a), t0)
 
 

@@ -24,8 +24,8 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--proc
          'loads': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'bad_loads'],
          'lost': ['cl.py', '--sequences', '24', '--first', '61000', '--processes', '1', '--one', '--often', 'lost_access'],
          'late': ['cl.py', '--sequences', '4', '--first', '71000', '--processes', '1', '--one', '--often', 'late_words'],
-         'opening': ['cl.py', '--openings', '144', '--first', '0', '--processes', '1', '--one'],
-         'addresses': ['cl.py', '--openings', '120', '--first', '168', '--processes', '1', '--one'],
+         'opening': ['cl.py', '--openings', '40', '--first', '7', '--processes', '1', '--one'],
+         'third': ['cl.py', '--openings', '7', '--among', '988', '1090', '--processes', '1', '--one'],
          'programs': ['cl.py', '--sequences', '80', '--first', '60000', '--steps', '1', '--processes', '1', '--one'],
          'bell': ['cl.py', '--sequences', '8', '--first', '30000', '--processes', '1', '--one', '--trouble', '8']}
 OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
@@ -88,6 +88,7 @@ FAULTS = [
     ('the machine believed clean after an error', 'runs', 'run.c', 'if (e) v->clean = 0;\n  else v->j', 'if (!e) v->j'),
     ('no reset before another program', 'runs', 'backend.c', ' && !(e = v->port.reset(v->port.x, err))) v->clean = 1;', ' && !(e = v4_drain(v))) v->clean = 1;'),
     ('no wait before loading', 'runs', 'backend.c', 'if (v->clean && v4_drain(v)) v->clean = 0;\n  for (int', 'for (int'),
+    ('credits of a batch of another FPGA', 'runs', 'run.c', ' || v->p.b[lot].to != f', ''),
     ('the time is over at the first look', 'runs', 'run.c', 'if (r->late) return too_long(r);', 'return too_long(r);'),
     ('the end without the last cycle', 'runs', 'run.c', 'if (done != r->end || x[0] != V4_STOPPED)', 'if (x[0] != V4_STOPPED)'),
     ('a mask that nobody looks at', 'runs', 'run.c', 'if (r->c->mask && !v->p.has_stop) return', 'if (0) return'),
@@ -114,10 +115,15 @@ FAULTS = [
     ('registers of the exchange that cannot be reached', 'reset', 'cl.c', 'return c->xs.register_errors == c->refused ? 0', 'return c ? 0'),
     ('errors of the CL not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (exchange)'),
     ('errors of the exchange not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (cl)'),
-    ('a register that does not answer is believed', 'cl', 'cl.c', 'if (id == UINT32_MAX) return does_not_answer(c, f, err);', 'if (id == UINT32_MAX) return 0;'),
-    ('a register that does not answer is not asked again', 'lost', 'cl.c', 'if (*v != UINT32_MAX || (again && id != UINT32_MAX)) return 0;', 'if (*v != UINT32_MAX || (again >= 0 && id != UINT32_MAX)) return 0;'),
-    ('a count of the words that has not come', 'map', 'cl.c', 'TRY(peek(c, f, V4_CL_WORDS, &before, err));', 'if (aws_peek(&c->b[f], V4_CL_WORDS, &before)) return 1;'),
-    ('a register that is all ones', 'map', 'cl.c', '(again && id != UINT32_MAX)) return 0;', '0) return 0;\n    if (again) return does_not_answer(c, f, err);'),
+    ('a register that does not answer is believed', 'cl', 'cl.c', '  return does_not_answer(c, f, err);\n}\nstatic int write_and_look', '  return 0;\n}\nstatic int write_and_look'),
+    ('a register that does not answer is not asked again', 'lost', 'cl.c', 'for (int i = 0; i < LOOKS; i++) {\n    if (aws_peek', 'for (int i = 0; i < 1; i++) {\n    if (aws_peek'),
+    ('a count of the words that has not come', 'map', 'cl.c', 'if (before == UINT32_MAX || before + n == UINT32_MAX) {', 'if (0) {'),
+    ('a count of the words that ends at all ones', 'map', 'cl.c', 'if (before == UINT32_MAX || before + n == UINT32_MAX) {', 'if (before == UINT32_MAX) {'),
+    ('one word more, when it takes two', 'map', 'cl.c', 'more = n == 1 ? 2 : 1,', 'more = 1,'),
+    ('the word more is not waited for', 'map', 'cl.c', 'TRY(words_arrive(c, f, at, before, more, err));', ''),
+    ('a register that is all ones', 'map', 'cl.c', 'if (e != FNXRT_EMACHINE) return e;', 'return e;'),
+    ('all ones written without counting them', 'map', 'cl.c', '*d < UINT32_MAX) return', '!(*d >> 32)) return'),
+    ('signals that stay blocked', 'cl', 'aws.c', '  (void)pthread_sigmask(SIG_SETMASK, &before, NULL);\n', ''),
     ('any CL is good', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version != V4_CL_VERSION_1)', 'if (0)'),
     ('the slot that does not stop', 'cl', 'cl.c', 'if (fnxs_status(&c->xs.host, f) != FNXS_STOPPED) n +=', 'if (fnxs_status(&c->xs.host, f) == FNXS_STOPPED) n +='),
     # reset
@@ -147,7 +153,8 @@ FAULTS = [
     ('a count unknown that starts again', 'map', 'cl.c', '  if (!c->on || n == FNX_REREADS_UNKNOWN) return n;', '  if (!c->on) return n;'),
     ('messages read again counted twice', 'map', 'cl.c', '  c->on = 0;\n', ''),
     ('no time for the words to arrive', 'late', 'cl.c', '#define WRITES_LAND_NS 100000000u', '#define WRITES_LAND_NS 0u'),
-    ('half of the addresses of the rings not looked at', 'addresses', 'cl.c', '  for (int i = 0; i < LOOKS; i++) if (c', '  if (reg >= 32 && reg % 2) return;\n  for (int i = 0; i < LOOKS; i++) if (c'),
+    ('the registers of the third FPGA not looked at', 'third', 'cl.c', '  for (int i = 0; i < LOOKS; i++) if (c', '  if (f == 2) return;\n  for (int i = 0; i < LOOKS; i++) if (c'),
+    ('half of the addresses of the rings not looked at', 'third', 'cl.c', '  for (int i = 0; i < LOOKS; i++) if (c', '  if (reg >= 32 && reg % 2) return;\n  for (int i = 0; i < LOOKS; i++) if (c'),
     ('the time is looked at after the words', 'late', 'cl.c', '    if (late) return fail', '    if (late | (aws_now() - since > WRITES_LAND_NS)) return fail'),
     ('another program without a reset', 'runs', 'backend.c', '!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))', '!(e = v4_check(v, doc, instructions, n))'),
     ('another program without a reset, on the CL', 'programs', 'backend.c', '!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))', '!(e = v4_check(v, doc, instructions, n))'),
@@ -165,6 +172,9 @@ FAULTS = [
 # - run.c, the time that is over (`late`) is not given back after a batch, or when the registers move, or is compared with the start of the
 #   round: at worst a false error at the second long pause of the host within one wait, see `wait_ns` in fnx_v4.h;
 # - cl.c, the cores of the FPGAs that the program does not use stay in the reset: whoever opens them later resets them all;
+# - cl.c, an exchange that has not been turned on is an error in cl_reset: whatever makes it so has already been seen in the registers;
+# - run.c, where the FPGA that is most behind is (`least`), and the cycle t among the things that move (`x[2]`): they make a run without outputs
+#   go on earlier, and a machine that waits inside a cycle not look still; only the time changes;
 # - cl.c, cl_reset does not wait for `stopped`: tried, and nothing changes. The reset of the cores makes no harm to an exchange that is still
 #   ending its last writes, 1 ms goes by all the same before the rings are touched, and fnxs_turn_on looks at `stopped` again by itself.
 
@@ -208,9 +218,10 @@ def one(fault):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--only', nargs='*', default=[])
+    a.add_argument('--part', type=int, nargs=2, default=(0, 1), help='i n: one fault in n, from the i-th')
     a.add_argument('--processes', type=int, default=4)
     a = a.parse_args()
-    todo = [x for x in FAULTS if not a.only or any(t in x[0] or t == x[1] for t in a.only)]
+    todo = [x for x in FAULTS if not a.only or any(t in x[0] or t == x[1] for t in a.only)][a.part[0]::a.part[1]]
     bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
         # first the library without a fault: a test that fails anyway sees nothing

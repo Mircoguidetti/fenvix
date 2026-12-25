@@ -55,8 +55,12 @@ struct Bench {
     int64_t lose_after = 0;
     uint64_t lose_ns = 0, lose_until = 0, lost = 0;
     uint32_t lost_at = 0;
+    uint64_t pattern = 0;                                           // see bench_pattern
+    uint32_t odds = 0, words_before = 0;
+    uint64_t accesses[2] = {};                                      // reads, writes
     uint32_t old = 0, written = 0;                                  // what there was where the last write to BAR0 went
     int overtaken = 0;                                              // the FPGA of that write, + 1, until something is read
+    bool at_words = false;                                          // the last register read is the count of the words
     int late = 0;                                                   // see bench_late
     int late_now = 0;
     uint32_t words = 0;
@@ -160,6 +164,7 @@ struct Bench {
     }
     void relax() {
         for (uint64_t i = 1 + rng(pace); i; i--) step();
+        if (lost && at_words) jump += 5000000;                      // it waits for words that do not come, 100 ms: in less steps
         if (happened || --countdown > 0) return;
         if (trouble == COMMAND && access(victim, V4_CL_DIRECT + 4 * V4_R_STATE) == V4_RUNNING) {                // a command to a machine that runs
             pf_ocl_scrivi(V4_CL_DIRECT + 4 * V4_R_VCPL, 7);
@@ -187,15 +192,24 @@ struct Bench {
     }
     // the shell ends by itself an access that has waited too long: what is written is thrown away, what is read is all ones, and nobody says so
     bool loses(bool write, uint32_t offset) {
-        if (!(lose & (write ? WRITES : READS)) || lose_after-- > 0) return false;
-        if (lost && (!lose_ns || now() > lose_until)) return false;
+        accesses[write]++;
+        const bool bit = pattern & 1;
+        pattern >>= 1;
+        lost += bit;
+        if (!bit) {
+            if (!(lose & (write ? WRITES : READS)) || lose_after-- > 0) return false;
+            if (lost && (odds ? !rng.chance(1, odds) : !lose_ns || now() > lose_until)) return false;
+        }
         if (!lost++) lost_at = offset | (uint32_t)write << 31, lose_until = now() + lose_ns;
         for (int i = 0; i < 8; i++) step();
         return true;
     }
     int peek(int slot, uint32_t offset, uint32_t *v) {
         const int f = slot - lead;
+        sigset_t blocked;
+        if (pthread_sigmask(SIG_SETMASK, nullptr, &blocked) || sigismember(&blocked, SIGALRM)) bad("the signals are still blocked after a DMA");
         calls++;
+        at_words = offset == V4_CL_WORDS;
         *v = 0;
         if (f < 0) return 0;                                        // an AFI without the exchange
         if (!wrong.empty() || refused) return 1;
@@ -207,6 +221,7 @@ struct Bench {
         if (overtakes) *v = (uint32_t)before;
         if (offset == V4_CL_ID && identity && f == other) *v = identity;
         if (offset == V4_CL_VERSION && version && f == other) *v = version;
+        if (offset == V4_CL_WORDS) *v += words_before;
         if (offset == V4_CL_WORDS && late_now) {                    // some looks later they are there; before the last one the host is still for 200 ms
             *v = words;
             if (!--late_now) jump += 200000000;
@@ -321,7 +336,7 @@ struct Bench {
         }
         if (!from_card && half > 0) half--, half_a_word(f);
         if (!from_card && drop > 0) return drop--, (ssize_t)bytes;    // it says that it has written, and nothing has arrived
-        if (!from_card && late > 0) late--, words = access(f, V4_CL_WORDS), late_now = (int)rng.between(1, 20);
+        if (!from_card && late > 0) late--, words = access(f, V4_CL_WORDS) + words_before, late_now = (int)rng.between(1, 20);
         if (bytes > 8 && rng.chance(1, 8)) bytes = 8 * (size_t)rng.between(1, bytes / 8);
         only = rng.chance(1, 8) ? -1 : f;                           // most of the times the others stand still, to save time
         size_t from = bytes, to = bytes;                            // the words that are lost: all, or some
@@ -416,8 +431,8 @@ void bench_relax(Bench *b) { b->relax(); }
 void bench_stagger(Bench *b, int cycles) { b->stagger = cycles; }
 void bench_pass(Bench *b, int cycles) { for (int i = 0; i < cycles; i++) b->step(); }
 void bench_load_afi(Bench *b) { b->load_afi(); }
-// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: files of the DMA and BAR0 still open
-uint64_t bench_count(Bench *b, int i) { return i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : (uint64_t)b->files; }
+// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: files of the DMA and BAR0 still open; 4, 5: its reads and writes, registers and DMA
+uint64_t bench_count(Bench *b, int i) { return i > 3 ? b->accesses[i - 4] : i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : (uint64_t)b->files; }
 long bench_lengths(Bench *b, uint32_t *out, long most) {
     long n = 0;
     for (uint32_t v : b->lengths) if (n < most) out[n++] = v;
@@ -445,7 +460,11 @@ void bench_refuse(Bench *b, int writes) { b->refuse = writes; }     // the next 
 void bench_half(Bench *b, int writes) { b->half = writes; }         // before each of the next blocks: an error of the CL
 void bench_identity(Bench *b, int f, uint32_t identity, uint32_t version) { b->other = f; b->identity = identity; b->version = version; }
 // after so many accesses of that kind (1: writes, 2: reads, 3: both), registers and DMA, the CL does not answer in time: to one if ns = 0, or for so long
-void bench_lose(Bench *b, int kind, int64_t after, uint64_t ns) { b->lose = kind; b->lose_after = after; b->lose_ns = ns; b->lost = 0; b->lost_at = 0; }
+void bench_lose(Bench *b, int kind, int64_t after, uint64_t ns) { b->lose = kind; b->lose_after = after; b->lose_ns = ns; b->lost = 0; b->lost_at = 0; b->odds = 0; }
+// after the first one, one in `odds` is lost, until bench_lose is called again
+void bench_scatter(Bench *b, uint32_t odds) { b->odds = odds; }
+// of the next 64 accesses, those with their bit at 1 are lost; the words counted by the CL are so many more
+void bench_pattern(Bench *b, uint64_t lost, uint32_t words) { b->pattern = lost; b->words_before = words; }
 uint64_t bench_how_lost(Bench *b, uint32_t *at) { *at = b->lost_at; return b->lost; }          // how many; the first: register, or bit 30 for the DMA; bit 31: a write
 void bench_late(Bench *b, int blocks) { b->late = blocks; }         // the words of the next blocks arrive just after the first look, and then the host is still for a while
 void bench_error(Bench *b, int f) { b->half_a_word(f); }            // an error of the CL, now

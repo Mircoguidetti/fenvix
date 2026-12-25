@@ -42,17 +42,14 @@ static int does_not_answer(const fnx_cl *c, uint32_t f, char *err) {
   return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d) does not answer: load its AFI again", f, c->xs.slot[f]);
 }
 /* An access that the CL does not answer in time is ended by the shell, and nobody says so: a write is thrown away, a read is all ones
- * (AWS_Shell_Interface_Specification.md; How_To_Detect_Shell_Timeout.md). Here, and in cl_read for the DMA, is the only place where a read is
- * believed: all ones are the value of a register only if they come twice, with the identity of the CL in between. */
+ * (AWS_Shell_Interface_Specification.md; How_To_Detect_Shell_Timeout.md). So all ones are never believed, here and in cl_read, however many
+ * times they come: whoever can really find them in a register has another way to know. */
 static int peek(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t *v, char *err) {
-  for (int again = 0;; again = 1) {
-    uint32_t id = UINT32_MAX;
-    int refused = aws_peek(&c->b[f], offset, v);
-    if (!refused && *v == UINT32_MAX) refused = aws_peek(&c->b[f], V4_CL_ID, &id);
-    if (refused) return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): register %#x cannot be read", f, c->xs.slot[f], offset);
-    if (*v != UINT32_MAX || (again && id != UINT32_MAX)) return 0;
-    if (id == UINT32_MAX) return does_not_answer(c, f, err);
+  for (int i = 0; i < LOOKS; i++) {
+    if (aws_peek(&c->b[f], offset, v)) return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): register %#x cannot be read", f, c->xs.slot[f], offset);
+    if (*v != UINT32_MAX) return 0;
   }
+  return does_not_answer(c, f, err);
 }
 static int write_and_look(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, uint32_t wanted, char *err) {
   uint32_t got = ~wanted;
@@ -71,26 +68,39 @@ static int write_register(fnx_cl *c, uint32_t f, uint32_t a, uint32_t v, char *e
   if (a == V4_MACHINE(V4_Z_REG, V4_R_START)) return poke(c, f, direct(a), v, err);
   return write_and_look(c, f, direct(a), v, v, err);
 }
-/* one call, then the words that have arrived are counted: nobody says that the driver comes back only when they are all there */
-static int write_block(fnx_cl *c, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
-  uint32_t before = 0, now = 0;
-  uint64_t since;
-  TRY(peek(c, f, V4_CL_WORDS, &before, err));
-  if (aws_dma_write(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, (size_t)n * V4_DMA_BYTES))
-    return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): the DMA of %u words to %#x has failed", f, c->xs.slot[f], n, a);
-  since = aws_now();
+static int move_words(fnx_cl *c, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
+  if (!aws_dma_write(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, (size_t)n * V4_DMA_BYTES)) return 0;
+  return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): the DMA of %u words to %#x has failed", f, c->xs.slot[f], n, a);
+}
+/* nobody says that the driver comes back only when the words are all there: they are counted */
+static int words_arrive(fnx_cl *c, uint32_t f, uint32_t a, uint32_t before, uint32_t n, char *err) {
+  const uint64_t since = aws_now();
   for (;;) {
     const int late = aws_now() - since > WRITES_LAND_NS;                /* before the count: this process may have been still in between */
-    TRY(peek(c, f, V4_CL_WORDS, &now, err));
-    if (now - before == n) return 0;
-    if (late) return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d): %u words written to %#x, %u have arrived", f, c->xs.slot[f], n, a, now - before);
+    uint32_t now = 0;
+    const int e = peek(c, f, V4_CL_WORDS, &now, err);
+    if (!e && now - before == n) return 0;
+    if (late) return e ? e : fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d): %u words written to %#x, %u have arrived", f, c->xs.slot[f], n, a, now - before);
     aws_relax();
   }
+}
+static int write_block(fnx_cl *c, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
+  uint32_t before = UINT32_MAX;
+  if (peek(c, f, V4_CL_WORDS, &before, err)) before = UINT32_MAX;
+  if (before == UINT32_MAX || before + n == UINT32_MAX) {               /* once every 2^32 words it is so for a card that is well */
+    static const uint64_t nothing[2] = {0};
+    const uint32_t more = n == 1 ? 2 : 1, last = V4_MACHINE(V4_Z_REG, V4_R_ERRORS), at = last + 1 - more;
+    TRY(move_words(c, f, at, nothing, more, err));                      /* the state cannot be written, and a 0 clears no error: only the count goes on */
+    TRY(words_arrive(c, f, at, before, more, err));
+    before += more;
+  }
+  TRY(move_words(c, f, a, d, n, err));
+  return words_arrive(c, f, a, before, n, err);
 }
 
 static int cl_write(void *x, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
   fnx_cl *c = x;
-  if (n == 1 && is_direct(a) && !(*d >> 32)) return write_register(c, f, a, (uint32_t)*d, err);
+  if (n == 1 && is_direct(a) && *d < UINT32_MAX) return write_register(c, f, a, (uint32_t)*d, err);
   for (uint32_t i = 0; i < n; i += MOST) TRY(write_block(c, f, a + i, d + i, n - i < MOST ? n - i : MOST, err));
   return 0;
 }
@@ -98,9 +108,9 @@ static int cl_read(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, cha
   fnx_cl *c = x;
   if (n == 1 && is_direct(a)) {
     uint32_t v = 0;
-    TRY(peek(c, f, direct(a), &v, err));
+    const int e = peek(c, f, direct(a), &v, err);
     *d = v;
-    return 0;
+    if (e != FNXRT_EMACHINE) return e;                                  /* 32 ones: the DMA gives the register with 32 zeros above, or 64 ones */
   }
   for (uint32_t i = 0; i < n; i += MOST)
     if (aws_dma_read(&c->b[f], (uint64_t)(a + i) * V4_DMA_BYTES, d + i, (size_t)(n - i < MOST ? n - i : MOST) * V4_DMA_BYTES))

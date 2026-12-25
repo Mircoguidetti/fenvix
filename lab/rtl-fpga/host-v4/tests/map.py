@@ -5,6 +5,7 @@ and the group of that number must see it.
 Usage: python3 map.py [--groups G…]                          the numbers as they are
        python3 map.py --change [--only NAME…] [--processes 4]"""
 import argparse
+import collections
 import concurrent.futures
 import copy
 import ctypes as C
@@ -343,16 +344,42 @@ def group_cl():
         assert b.bench_register(m, 0, V['V4_CL_ERRORS']) == 0
         x.s.run(3, 0)
         x.s.check_same()
-        # the count of the words is at 0 as after an AFI; a card that does not answer for 4 ms loses one word and the count before it: all ones, + 1, is 0
-        x.m.cl.bench_load_afi(m)
-        assert b.bench_register(m, 0, V['V4_CL_WORDS']) == 0
-        x.m.lose(3, 3000, 0)                                        # as long as two accesses, and then the card answers again
-        code, why = x.m.write(0, 1 << 18, [5])
-        assert x.m.found()[0] > 1 and code == lib.EMACHINE and 'does not answer' in why, f'a word lost with its count: {code} {why}'
         # a register that is really all ones is not a card that does not answer
-        x.m.write(0, 0x80000007, [0xffffffff])
-        assert x.m.read(0, 0x80000007, 1)[0] == 0xffffffff
-        x.m.write(0, 0x80000007, [1])
+        x.m.write(0, 0x80000006, [0xffffffff])
+        assert x.m.read(0, 0x80000006, 1)[0] == 0xffffffff
+        # whatever the accesses that are lost, and wherever the count of the words is, also where it goes around: an error, or what was asked for
+        r, tally = random.Random(6), collections.Counter()
+        for i in range(6000):
+            n, what = r.choice([1, 1, 2, 3]), r.choice(['word', 'word', 'register', 'read', 'count'])
+            words = r.choice([0, 0xffffffff, (-1 - n) & 0xffffffff, (-2 - n) & 0xffffffff, r.getrandbits(32)]) - b.bench_register(m, 0, V['V4_CL_WORDS']) & 0xffffffff
+            pattern = 0 if i % 8 == 0 else r.getrandbits(24) | r.choice([0, 0, 0xff, 0x1ff, 0xffff]) if i % 2 else ((1 << r.randint(1, 8)) - 1) * (1 + (1 << r.randint(9, 20)))
+            new = [r.getrandbits(16) for _ in range(n)]
+            at = 1 << 18 if what in ('word', 'read') else 0x80000006
+            x.m.cl.bench_pattern(m, 0, 0)
+            if what == 'read':
+                assert x.m.write(0, at, new)[0] == 0
+            if what == 'register':
+                new = [r.choice([0, 1, 0xffffffff, 0xfffffffe, r.getrandbits(32)])]
+            b.bench_pattern(m, pattern, words)
+            if what == 'count':
+                x.m.may_be_unknown = True
+                got = x.m.count()
+                assert got == 0 or got == cl.UNKNOWN and pattern, f'{got} messages read again, pattern {pattern:#x}'
+                code = 0
+            elif what == 'read':
+                try:
+                    got, code = list(x.m.read(0, at, n)), 0
+                except AssertionError as e:
+                    got, code = str(e), 1
+                assert got == new if not code else pattern, f'read {got}, there was {new}, pattern {pattern:#x}'
+            else:
+                code, why = x.m.write(0, at, new)
+                b.bench_pattern(m, 0, 0)
+                assert pattern if code else list(x.m.read(0, at, len(new))) == new, f'{what} {new} written: {code} {why}, pattern {pattern:#x}, count {words:#x}'
+            tally[what, 'an error' if code else 'right'] += 1
+        b.bench_pattern(m, 0, 0)
+        x.m.found()
+        print('  ', dict(tally))
 
 
 def group_rereads():
@@ -458,7 +485,7 @@ def changed(job):
 
 def all_changes(a):
     values = numbers(HOST)
-    jobs = [(n, x, SEEN_BY.get(n, 'runs')) for n, v in values.items() for x in changes(n, v) if not a.only or n in a.only]
+    jobs = [(n, x, SEEN_BY.get(n, 'runs')) for n, v in values.items() for x in changes(n, v) if not a.only or n in a.only][a.part[0]::a.part[1]]
     assert set(SEEN_BY) | set(INSTEAD) <= set(values), 'a name that the header does not have'
     bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
@@ -482,6 +509,7 @@ def main():
     a.add_argument('--groups', nargs='*', default=list(GROUPS), choices=list(GROUPS))
     a.add_argument('--change', action='store_true')
     a.add_argument('--only', nargs='*', default=[])
+    a.add_argument('--part', type=int, nargs=2, default=(0, 1), help='i n: with --change, one number in n, from the i-th')
     a.add_argument('--processes', type=int, default=4)
     a = a.parse_args()
     if a.change:

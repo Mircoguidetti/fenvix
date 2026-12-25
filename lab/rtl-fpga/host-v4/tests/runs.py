@@ -26,7 +26,7 @@ NOW = os.path.join(chip.programs.BUILD, f'runs-{os.getpid()}-')
 TROUBLES = {1: (lib.ETIMEOUT, 'nothing moves'), 2: (lib.EMACHINE, 'arrives twice'), 3: (lib.EMACHINE, 'it is of run'), 4: (lib.EMACHINE, 'not in the program'),
             5: (lib.EMACHINE, 'not in the program'), 6: (lib.EMACHINE, 'cannot be'), 7: (lib.EMACHINE, 'nobody has spent'), 8: (lib.EMACHINE, 'errors'),
             9: (lib.EMACHINE, 'the transport has an error'), 10: (lib.EMACHINE, 'cannot be'),
-            11: (lib.EMACHINE, 'cannot be|goes on after|the run ends at|nothing moves')}
+            11: (lib.EMACHINE, 'cannot be|goes on after|the run ends at|nothing moves'), 12: (lib.EMACHINE, 'nobody has spent')}
 
 
 def model():
