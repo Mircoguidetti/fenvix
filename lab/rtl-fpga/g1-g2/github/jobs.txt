@@ -1,11 +1,10 @@
 casi ^g3_
-casi ^[a-h]
+casi ^[a-fh]|^g[^3]
 casi ^[i-z]
-casi ^[^a-z]|^g3$
-suite cone cone-rotto comb-rotto
+suite cone cone-rotto comb-rotto tristate tristate-no
 suite pico
 suite vecchio
-suite nomi
+suite nomi nomi-rotto
 suite largo largo-piu segno x lettore
 comb 100:139
 comb 140:179

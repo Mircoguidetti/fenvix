@@ -32,8 +32,8 @@ BROKEN = {      # kind: (operations, change of the text)
 class Broken(Cone):
     kind = node = None
 
-    def expression(self, i):
-        x = super().expression(i)
+    def expression(self, i, reduced=()):
+        x = super().expression(i, reduced)
         if i != self.node:
             return x
         if self.kind == 'order':

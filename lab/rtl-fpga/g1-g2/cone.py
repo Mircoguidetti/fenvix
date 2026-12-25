@@ -67,12 +67,31 @@ class Cone:
                 f'{len(f.regs)} ({sum(f.larghezze[r] for r in self.registers)} bits of {sum(d["larghezza"] for d in f.regs.values())}), '
                 f'memories {[f.mems[m]["nome"] for m in self.memories]}, inputs {sorted(self.inputs.values())}')
 
-    def expression(self, i):
-        """The value of node i in SystemVerilog. Every operand is an unsigned net of its own width, so the only signed
+    def zero(self, i):
+        """The operand that node i compares with 0, or None."""
+        op, _w, arguments, _k = self.nodes.get(i, ('', 0, (), ()))
+        a = [x for x in arguments if self.nodes.get(x, ('',))[0] != 'const' or self.nodes[x][3][0] % (1 << self.nodes[x][1])]
+        return a[0] if op == 'eq' and len(a) == 1 else None
+
+    def zeros_before(self, i):
+        """The comparisons with 0 that node i depends on, itself included."""
+        seen, todo = set(), [i]
+        while todo:
+            x = todo.pop()
+            if x in self.nodes and x not in seen:
+                seen.add(x)
+                op, _w, arguments, _k = self.nodes[x]
+                todo += arguments[1:] if op == 'memr' else arguments
+        return {x for x in seen if self.zero(x) is not None}
+
+    def expression(self, i, reduced=()):
+        """The value of node i in SystemVerilog (reduced: the comparisons `x == 0` to write as `~|x`). Every operand is an unsigned net of its own width, so the only signed
         operands are the ones cast here, each inside $unsigned() or a comparison: a signed operand next to an unsigned one
         would lose its sign (IEEE 1800-2017 11.8.1)."""
         op, w, arguments, k = self.nodes[i]
         a = [net(x) for x in arguments]
+        if i in reduced:
+            return f'~|{net(self.zero(i))}'
         if op == 'const':
             return f"{w}'h{k[0] % (1 << w):x}"
         if op in BINARY:
@@ -103,7 +122,7 @@ class Cone:
         w = self.f.larghezze[address]
         return yes if depth >= 1 << w else f"{net(address)} < {w}'d{depth} ? {yes} : {no}"
 
-    def declarations(self, variable):
+    def declarations(self, variable, reduced=()):
         """The nets, in order. variable: {register: the wrapper's variable with its value}."""
         f, w = self.f, self.f.larghezze
         r = [f"  reg [{f.mems[m]['larghezza'] - 1}:0] fnx_m_{m} [0:{f.mems[m]['profondita'] - 1}];" for m in self.memories]
@@ -112,7 +131,7 @@ class Cone:
                                        for m in self.memories), '  end']
         r += [f'  wire [{w[x] - 1}:0] {net(x)} = {value};' for x, value in
               [*sorted(self.inputs.items()), *((x, variable[x]) for x in self.registers)]]
-        return r + [f'  wire [{v[1] - 1}:0] {net(i)} = {self.expression(i)};' for i, v in self.nodes.items()]
+        return r + [f'  wire [{v[1] - 1}:0] {net(i)} = {self.expression(i, reduced)};' for i, v in self.nodes.items()]
 
     def updates(self):
         """The writes of the memories at the edge, from the values that the engine gave (fnx_t_NAME), in their order.
