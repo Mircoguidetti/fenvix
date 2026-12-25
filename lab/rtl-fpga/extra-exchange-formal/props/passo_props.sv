@@ -19,9 +19,11 @@ module passo_props #(
 
   logic started = 1'b0; logic [15:0] v_q, m_q; logic [31:0] n_q; logic [2:0] q_q; logic [AB:0] a_q; logic [LB-1:0] wl_q; logic [AB-1:0] we_q; logic fe_q, ha_q;
   always_ff @(posedge clk) begin started <= 1'b1; v_q <= vcpl; m_q <= maschera; n_q <= n_vcycle; q_q <= q_max; a_q <= n_agenda; wl_q <= wl; we_q <= we; fe_q <= fermi; ha_q <= ha_fermata; end
+  logic [1:0] stato_q; always_ff @(posedge clk) stato_q <= rst ? FERMO : stato;
   always_comb begin
     assume (rst == !started);
-    if (started) assume (vcpl == v_q && maschera == m_q && n_vcycle == n_q && q_max == q_q && n_agenda == a_q && wl == wl_q && we == we_q && fermi == fe_q && ha_fermata == ha_q);
+    if (started) assume (vcpl == v_q && q_max == q_q && n_agenda == a_q && wl == wl_q && we == we_q);
+    if (started && !(stato == FERMO && stato_q == FERMO)) assume (maschera == m_q && n_vcycle == n_q && fermi == fe_q && ha_fermata == ha_q);     // chosen by the host for every run
     assume (vcpl >= 16'(L) && q_max >= 3'd1 && q_max <= 3'd4 && n_vcycle != 0 && 32'(n_agenda) <= NAG);
     if (avvio) assume (!attivo && started && !rst);
     if (j_we) assume (stato == FERMO && !avvio);
@@ -45,7 +47,7 @@ module passo_props #(
   logic [NLOT-1:0][7:0] ent; logic [NLOT-1:0][7:0] emi, par, crd; logic [7:0] fer; logic [1:0][15:0] word; logic [31:0] j0;
   logic [NLOT-1:0] first_;                            // the first cycle of the lot is emitted now
   always_comb begin first_ = '0; for (int e = 0; e < NAG; e++) if (e < 32'(n_agenda) && A[e][22] && via && t == A[e][15:0]) first_[lot_(A[e])] = 1'b1; end
-  logic [31:0] jq; logic [1:0] stato_q; always_ff @(posedge clk) begin jq <= j; stato_q <= rst ? FERMO : stato; end
+  logic [31:0] jq; always_ff @(posedge clk) jq <= j;
   wire closes = started && !rst && stato_q == CORSA && j != jq;
   wire [7:0] ap = 8'(j_ap - j0);
   always_ff @(posedge clk) begin
@@ -62,7 +64,7 @@ module passo_props #(
   logic [15:0] nt; always_ff @(posedge clk) nt <= rst || prep_inizio ? 16'd0 : via ? (fine_d ? 16'd0 : t + 16'd1) : nt;     // cycle of the period to emit next
   assign ferm_k0 = j0[0] ^ fer[0];
   always_comb begin
-    if (pronto_v) assume (started && stato != FERMO && !prep_inizio && !(stato == PREP && prep_inizio) && arr[pronto_l] && ent[pronto_l] <= ap + (sta[pronto_l] ? 8'd0 : 8'd1) && (stato != SCOLO || sta[pronto_l]));
+    if (pronto_v) assume (started && stato != FERMO && !prep_inizio && !(stato == PREP && prep_inizio) && arr[pronto_l] && ent[pronto_l] <= ap + (sta[pronto_l] ? 8'd0 : 8'd1));
     if (partito_v) assume (started && lea[partito_l] && par[partito_l] != emi[partito_l]);
     if (cred_v) assume (started && crd[cred_l] != par[cred_l]);
     if (ferm_v) assume (started && ha_fermata && stato != FERMO && !prep_inizio && fer <= ap + 8'd1);
@@ -104,7 +106,7 @@ module passo_props #(
     a_active: assert (attivo || stato == FERMO || stato == PREP);
 `ifdef COVER
     c_wait: cover (via && ran && idle > 8'd5 && jp == 8'd1); c_two: cover (via && t == 0 && idle == 0 && ran && jp == 0 && dut.da_chiudere && ha_fermata); c_stop: cover (closes && stato == SCOLO && jp == 8'd1 && ha_fermata);
-    c_again: cover (prep_inizio && emi[0] != crd[0]); c_early: cover (via && ran && fer > per);
+    c_again: cover (prep_inizio && emi[0] != crd[0]); c_early: cover (via && ran && fer > per); c_late_in: cover (stato == SCOLO && pronto_v && !pronto_stato);
     c_drained: cover (stato == FERMO && stato_q == SCOLO && n_stato != 0);
 `endif
   end

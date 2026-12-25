@@ -1,0 +1,10 @@
+reset of 1 cycles in the middle of a delivery: 2 cycles with a write after its end
+reset of 2 cycles in the middle of a delivery: 1 cycles with a write after its end
+reset of 3 cycles in the middle of a delivery: 0 cycles with a write after its end
+reset of 4 cycles in the middle of a delivery: 0 cycles with a write after its end
+
+with the correction:
+reset of 1 cycles in the middle of a delivery: 0 cycles with a write after its end
+reset of 2 cycles in the middle of a delivery: 0 cycles with a write after its end
+reset of 3 cycles in the middle of a delivery: 0 cycles with a write after its end
+reset of 4 cycles in the middle of a delivery: 0 cycles with a write after its end
