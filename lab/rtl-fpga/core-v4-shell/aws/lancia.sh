@@ -24,7 +24,7 @@ echo "== 1. file della corsa al commit $FNX_SHA"
 # file che la macchina scarica e controlla (percorsi dalla radice del repo); sulla_macchina.sh lo controlla lo user-data
 FILE="$P/aws/tetto.sh
   $P/aws/rapporti.tcl
-  lab/rtl-fpga/fase3/f2/fnx_cl_f2.sv
+  $P/rtl/fnx_cl_f2.sv
   lab/rtl-fpga/fase3/f2/fnx_cl_f2_defines.vh
   lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v
   lab/rtl-fpga/fase3/rtl/fnx_nodo.sv
@@ -34,13 +34,32 @@ FILE="$P/aws/tetto.sh
   lab/rtl-fpga/core-v4/rtl/fnx4_raccolta.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_consegna.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
-  $P/rtl/fnx4_anello.sv
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_receive.sv
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_exchange.sv
+  lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv
+  lab/rtl-fpga/exchange-shell/rtl/exchange_ocl_tap.sv
+  lab/rtl-fpga/exchange-shell/rtl/exchange_shell.sv
   $P/rtl/fnx4_per_cl.sv
   $P/rtl/fnx4_cl.sv"
 for f in $FILE $P/aws/sulla_macchina.sh; do
   # FNX_LOCALE=<radice del repo>: copia locale, solo per le prove su questa macchina (test_aws_finto.sh, test_macchina.sh)
   if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/$f" carico/; else curl -fsSL "$URL/$f" -o carico/$(basename $f); fi
 done
+python3 - carico <<'EOP' || { echo "ERRORE: il circuito da spedire non è quello con lo scambio: non accendo niente"; exit 1; }
+import glob, re, sys
+code = {f.rpartition('/')[2]: re.sub(r'//[^\n]*|/\*.*?\*/', ' ', open(f).read(), flags=re.S) for f in glob.glob(sys.argv[1] + '/*.*v*')}
+bad = [] if re.search(r'\bexchange_shell\s+u_exchange\s*\(', code.get('fnx_cl_f2.sv', '')) else ['fnx_cl_f2.sv non contiene lo scambio (exchange_shell u_exchange)']
+bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive') if not re.search(rf'\bmodule\s+{m}\b', code.get(m + '.sv', ''))]
+bad += [f'{f} è vuoto o non ha un modulo' for f, x in code.items() if f.endswith(('.sv', '.v')) and not re.search(r'\bmodule\s+\w', x)]
+bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
+bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
+bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
+bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
+print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no')
+sys.exit(bool(bad))
+EOP
 for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN; do
   grep -qE "^$v=[0-9]+$" carico/tetto.sh || { echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }
 done

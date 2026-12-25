@@ -1,4 +1,6 @@
-"""La CL con il core v4 e l'anello, vista da Python (PIANO-sintesi-v4.md §3.1).
+"""FERMO dal 24/12/2026, con prove_cl4.py, che era il solo a usarlo: la CL di oggi si prova con lab/rtl-fpga/cl-v4-exchange/bench/cl_cores.py.
+
+La CL con il core v4 e l'anello, vista da Python (PIANO-sintesi-v4.md §3.1).
 
 `Macchina` è il modello C++ della v4 (`core-v4/modello/motore4.py`) che fa rifare ogni corsa anche alla CL, solo attraverso
 OCL e PCIS, con la shell finta e l'host in C della fase 3. Dopo ogni corsa: stato 0, nessun errore (macchina e CL), stesso j,

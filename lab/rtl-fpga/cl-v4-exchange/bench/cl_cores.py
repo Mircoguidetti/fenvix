@@ -1,7 +1,7 @@
 """Programs on 1 to 4 whole CLs, reached only from the ports of the F2 shell and compared with the C++ model of the v4 core.
 
 `scambio-pcim/bench/real_cores.py` and `exchange-shell/tests/cores.py` are used from outside: the programs, the random runs and the comparison are
-theirs. Only the library changes (cl_top.sv, cl_patches.py). XCL_RTL: another folder with the files of ours, for the faults."""
+theirs. Only the library changes (cl_top.sv, cl_patches.py). XCL_RTL: a folder whose files take the place of the real ones, for the faults."""
 import ctypes
 import fcntl
 import os
@@ -17,7 +17,7 @@ sys.path.insert(0, ROOT)
 import make_rtl  # noqa: E402
 
 BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
-RTL = os.environ.get('XCL_RTL', os.path.join(ROOT, 'rtl'))
+RTL = os.environ.get('XCL_RTL')
 AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 os.environ['FNXS_BUILD'] = BUILD                                     # before anybody imports real_cores.py
 os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))

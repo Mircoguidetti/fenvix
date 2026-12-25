@@ -5,11 +5,12 @@ Il core v4 (`../core-v4`) dentro la CL della fase 3, per sapere da Vivado quanto
 
 | File | Cosa |
 | --- | --- |
-| `rtl/fnx4_per_cl.sv` | un modulo `fnx_macchina` con dentro la macchina v4 e l'anello; risponde all'host 7 cicli dopo |
-| `rtl/fnx4_cl.sv` | il ponte di `fase3/rtl/fnx_cl.sv` con le letture chieste in fila. Lo fa `fai_ponte.py`: non si cambia a mano |
-| `rtl/fnx4_anello.sv` | rimanda alla macchina le righe e i crediti che manda (solo per la prova) |
+| `rtl/fnx_cl_f2.sv` | il top per la shell F2, scritto a mano: il ponte con la macchina, e lo scambio fra le FPGA (`../exchange-shell`, `../scambio-pcim`) sulla porta PCIM |
+| `rtl/fnx4_per_cl.sv` | un modulo `fnx_macchina` con dentro la macchina v4 e le porte per lo scambio; risponde all'host 7 cicli dopo |
+| `rtl/fnx4_cl.sv` | il ponte di `fase3/rtl/fnx_cl.sv` con le letture chieste in fila, le porte per lo scambio e le misure, e il reset dei soli core. Lo fa `fai_ponte.py`: non si cambia a mano |
+| `rtl/fnx4_anello.sv` | **non è più nel circuito.** Rimandava alla macchina le righe e i crediti che mandava; lo leggono ancora le prove che confrontano il circuito con quello di prima |
 | `sorgenti.txt` | l'elenco dei file, uno solo per tutti gli strumenti |
-| `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh` e `rapporti.tcl` |
+| `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh` e `rapporti.tcl`. Prima di accendere la macchina `lancia.sh` guarda il circuito che sta per spedire: se non ha dentro lo scambio si ferma |
 | `regola.py` | dai clock della corsa a: v4, B o incerto, e il confronto con 140 MHz |
 | `risultati/` | area e percorso peggiore di ogni pezzo, con Yosys |
 
@@ -19,19 +20,20 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | Comando | Cosa prova | Tempo |
 | --- | --- | --- |
 | `bash lint_f2.sh` | il top con i file veri di AWS | 10 s |
-| `python3 prove_cl4.py` | programmi veri attraverso OCL e PCIS, anello, porta dell'host, comandi vietati, 8 × 8 | 3-16 min, secondo le altre prove in corso |
-| `python3 guasti_cl4.py` | guasti nell'adattatore, nell'anello e nella porta dell'host della macchina | 11-25 min |
+| `python3 ../cl-v4-exchange/run_tests.py --quick` | programmi veri attraverso OCL e PCIS e lo scambio, porta dell'host, comandi vietati, 8 × 8. Prende il posto di `prove_cl4.py`, che si ferma e lo dice | vedi `../cl-v4-exchange/README.md` |
+| `python3 ../cl-v4-exchange/run_faults.py` | guasti nell'involucro, nel ponte, nei fili dello scambio, nella porta dell'host e nel core con le URAM (quelli dentro lo scambio li hanno `../exchange-shell` e `../scambio-pcim`). Prende il posto di `guasti_cl4.py` | come sopra |
 | `python3 fai_ponte.py --controlla` | il ponte è quello generato | 1 s |
 | `python3 prove_ponte.py` | le prove del ponte di P9 sul ponte nuovo, i cicli di una chiamata da 4 e 8 KB, e un banco a caso | 14-28 min, secondo le altre prove in corso |
 | `python3 prove_ponte.py --guasti [--parte K/N]` | guasti nel ponte | 19 min |
-| `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri | 5 s |
+| `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri di tutto il top; `rapporti.tcl` rotto apposta in 10 modi | 25 s |
 | `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
-| `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto | 20 s |
+| `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto; con un circuito senza lo scambio non si accende niente | 25 s |
 | `python3 aws/test_collect.py` | la raccolta in tutte le situazioni: ore, cartelle di altre corse, macchina spenta, errori di AWS | 1 min |
 | `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto | 5 min |
 | `python3 regola.py --prova` | la regola | 1 s |
 | `python3 equivalenze.py` | la logica riscritta ad albero nel core è uguale a prima, per tutti gli ingressi | 5 s |
-| `python3 stima_yosys.py` | area, percorso peggiore di ogni pezzo e di ogni classe, e nessun registro collegato a tutti i core (`tempi_yosys.py`) | 6-9 min |
+| `python3 stima_yosys.py` | area, percorso peggiore di ogni pezzo e di ogni classe, e nessun registro collegato a tutti i core (`tempi_yosys.py`) | 10-13 min |
+| `python3 stima_yosys.py --prova-lenti` | un percorso allungato apposta risulta troppo lento | 6 min |
 | `python3 stima_yosys.py --prova-larghi` | la ricerca dei registri collegati a tutti i core ne trova cinque messi apposta | 9 min |
 
 ## Lancio e raccolta (li fa Mirco, in AWS CloudShell; costi e tempi nel piano, §5)

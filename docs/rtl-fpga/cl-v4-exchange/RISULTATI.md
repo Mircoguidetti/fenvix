@@ -52,8 +52,10 @@ Con Yosys il percorso più lungo del core nuovo è 0,92-0,94 volte quello di ogg
 | `fila` | cambia | la fila piena è adesso lo scambio pieno: `full` e `held`, 32 casi ciascuno |
 | `anello` | **cade** | provava l'anello da solo, e l'anello non c'è più |
 
-## 3. I cambi da riportare (nessuno è stato fatto)
-Prima si aspetta che finiscano i thread che leggono quelle cartelle. Le sostituzioni esatte sono in `make_rtl.py` (elenchi `CORE`, `BRIDGE`, `TOP`). I revisori hanno applicato questa lista in una copia del repository e hanno trovato le trappole segnate in grassetto.
+## 3. I cambi da riportare: **fatti il 24/12/2026**
+Fatti tutti, tranne la mappa del programma host (`fnx_cl_mappa.h`), che è del lavoro H1. Come, e con quali prove: `docs/rtl-fpga/cl-v4-merge/RISULTATI.md`. La cartella `cl-v4-exchange/rtl/`, nominata qui sotto e nel resto di questo documento, adesso è `cl-v4-exchange/frozen/e2/`: è una copia ferma, il circuito sta nelle cartelle vere. Sotto resta la lista com'era.
+
+Le sostituzioni esatte erano in `make_rtl.py` (elenchi `CORE`, `BRIDGE`, `TOP`) al commit b1b6b9a1. I revisori hanno applicato questa lista in una copia del repository e hanno trovato le trappole segnate in grassetto.
 
 **Il circuito**
 | Dove | Che cosa |

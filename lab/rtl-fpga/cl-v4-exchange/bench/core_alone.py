@@ -1,8 +1,8 @@
 """The core with program and data in the URAMs, alone: test 2 of docs/rtl-fpga/cl-v4-exchange/PIANO.md. `core-v4/prove4.py` is used from outside with
 its bench, which compares every write, every output and the whole state with the C++ model. Three circuits:
-  model   the new core
-  pair    the new core with the one of today inside, same inputs and same contents at the start: every register, every output and the word read are
-          compared at every cycle, the contents of the memories one row per cycle, over and over
+  model   the core
+  pair    the core with the one of before the URAMs inside (frozen/before), same inputs and same contents at the start: every register, every output
+          and the word read are compared at every cycle, the contents of the memories one row per cycle, over and over
   random  a core whose memories give anything for the words read and written in the same cycle, as a URAM may do; the other quarters of the row are right
 and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters.
 The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
@@ -27,7 +27,8 @@ import make_rtl  # noqa: E402
 import prove4  # noqa: E402
 import rtl4  # noqa: E402
 
-RTL = os.environ.get('XCL_RTL', os.path.join(ROOT, 'rtl'))
+RTL = os.environ.get('XCL_RTL')                                       # a folder whose files take the place of the real ones, for the faults
+BEFORE = os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv')
 CIRCUITS = ('model', 'pair', 'random')
 PROGRAMS = 2022                                                      # those of prove4.py today
 
@@ -47,7 +48,7 @@ def pair(new, old):
     ports = re.findall(r'^  (input|output)\s+logic\s*(?:\[[^\]]*\])?\s*([\w, ]+?),?\s*(?://.*)?$', old[old.index(') (\n'):old.index('  localparam')], re.M)
     assert [x for d, n in ports if d == 'input' for x in n.replace(' ', '').split(',')] == INPUTS and [x for d, n in ports if d == 'output' for x in n.replace(' ', '').split(',')] == OUTPUTS
     shadow = '''
-  // ---------------------------------------------------------------- bench only: the core of today, side by side
+  // ---------------------------------------------------------------- bench only: the core of before, side by side
   logic different /*verilator public_flat_rd*/ = 1'b0;
   int   row = 0;
 ''' + ''.join(f'  logic [$bits({x})-1:0] b_{x};\n' for x in OUTPUTS) + '''  fnx4_core_before #(.L(L), .W(W), .MEM(MEM), .P(P), .CP(CP), .XF(XF)) u_before (
@@ -78,22 +79,24 @@ RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= m
 BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n    const uint8_t *different;\n'),
          ('                v.mem = dati<uint16_t>(f, co, "mem");\n', '                v.mem = dati<uint16_t>(f, co, "mem");\n                v.different = dati<uint8_t>(f, co, "different");\n'),
          ('            t.clk = 1; t.eval();\n            if (s[f].chiede',
-          '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of today"};\n            if (s[f].chiede')]
+          '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            if (s[f].chiede')]
 
 
 def use(circuit, whole=False):
     """prove4.py on that circuit, in this process and in those it starts"""
     read = lambda p: open(p, encoding='utf-8').read()
-    new = read(os.path.join(RTL, 'fnx4_core.sv'))
+    new = read(make_rtl.file('fnx4_core.sv', RTL))
     to = os.path.join(BUILD, f'core-{circuit}{"-whole" * whole}-{os.getpid()}')
     shutil.rmtree(to, ignore_errors=True)
     shutil.copytree(os.path.join(C4, 'rtl'), os.path.join(to, 'rtl'))
+    for n in os.listdir(os.path.join(to, 'rtl')):
+        shutil.copy(make_rtl.file(n, RTL), os.path.join(to, 'rtl'))
     for n in ('banco', 'modello'):
         os.makedirs(os.path.join(to, n))
     shutil.copy(os.path.join(C4, 'modello', 'motore4.cpp'), os.path.join(to, 'modello'))
     bench = read(os.path.join(C4, 'banco', 'banco4.cpp'))
     if circuit == 'pair':
-        new, bench = pair(new, read(os.path.join(C4, 'rtl', 'fnx4_core.sv'))), make_rtl.change(bench, BENCH, 'banco4.cpp')
+        new, bench = pair(new, read(BEFORE)), make_rtl.change(bench, BENCH, 'banco4.cpp')
     if circuit == 'random':
         new = make_rtl.change(new, RANDOM, 'the new core')
         if whole:

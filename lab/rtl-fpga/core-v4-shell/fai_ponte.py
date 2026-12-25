@@ -2,7 +2,8 @@
 
 Il ponte di oggi vuole la risposta della porta dell'host il ciclo dopo la richiesta. Qui arriva RIT cicli dopo, perché sul filo fra il
 ponte e i core ci sono dei registri (PIANO-sintesi-v4.md §2). Cambia chi aspetta la risposta, e le letture PCIS si chiedono in fila: se
-no ogni battuta costerebbe RIT cicli in più, e una lettura da 8 KB passerebbe gli 8 µs della shell. Ogni cambio è scritto qui sotto
+no ogni battuta costerebbe RIT cicli in più, e una lettura da 8 KB passerebbe gli 8 µs della shell. In più, in fondo alla lista, le porte
+dello scambio fra FPGA e il registro 0x30, che azzera solo macchina e core. Ogni cambio è scritto qui sotto
 (testo di oggi, testo nuovo) e ogni testo deve esserci una volta sola. Se il ponte di oggi cambia, il programma si ferma e lo dice.
 
 Uso: python3 fai_ponte.py              riscrive rtl/fnx4_cl.sv
@@ -98,6 +99,77 @@ CAMBI = [
      '        O_RISPOSTA: if (o_atteso[RIT]) begin           // h_ack e h_rd di questa richiesta\n'),
     ('  // h_ack serve solo a fnx_macchina: la risposta arriva sempre il ciclo dopo la richiesta\n',
      '  // h_ack qui non si usa: la risposta arriva sempre RIT cicli dopo la richiesta\n'),
+    # ---- The exchange between FPGAs (docs/rtl-fpga/cl-v4-exchange/RISULTATI.md): its ports, the sizes of the machine as parameters, register 0x30
+    # (reset of the cores only) and bit 4 of 0x08. These come after the ones above, on the text they give
+    ('''  parameter int NPREP = 4
+) (
+''',
+     '''  parameter int NPREP = 4,
+  parameter int DP = 3, parameter int DT = 2,
+  parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
+  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096
+) (
+'''),
+    ('  input  logic          pcis_rready,\n',
+     '''  input  logic          pcis_rready,
+  // lots and credits between the machine and the exchange (SCAMBIO.md §4)
+  output logic          tx_v, input logic tx_pronto,
+  output logic [7:0]    tx_a, output logic [15:0] tx_lotto, tx_corsa, output logic [31:0] tx_k,
+  output logic [7:0]    tx_riga, output logic tx_ultima, output logic [511:0] tx_d,
+  input  logic          rx_v,
+  input  logic [15:0]   rx_lotto, rx_corsa, input logic [31:0] rx_k,
+  input  logic [7:0]    rx_riga, input logic rx_ultima, input logic [511:0] rx_d,
+  output logic          cr_v, input logic cr_pronto, output logic [7:0] cr_a, output logic [15:0] cr_lotto,
+  input  logic          cred_v, input logic [15:0] cred_lotto,
+'''),
+    ("                          OCL_IND_RLO = 32'h20, OCL_IND_RHI = 32'h24, OCL_MACCH = 32'h40;\n",
+     "                          OCL_IND_RLO = 32'h20, OCL_IND_RHI = 32'h24, OCL_RST_CORE = 32'h30, OCL_MACCH = 32'h40;\n"),
+    ('  wire rst = !rst_n;\n',
+     '''  wire rst = !rst_n;
+  // reset of the machine and its cores only (register 0x30, bit 0): bridge and exchange go on. A level: the host writes 1, reads it back,
+  // writes 0, reads it back. Only with the exchange off and `stopped` (SCAMBIO.md §4, rule 7): nothing here checks it
+  logic rst_core;
+'''),
+    ('  fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP)) u_m (\n    .clk(clk), .rst(rst), ',
+     '''  fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP),
+                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m (
+    .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
+    .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
+    .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),
+    .clk(clk), .rst(rst || rst_core), '''),
+    ('''  logic [3:0]  err;                            // 0 corsia parziale, 1 fuori finestra, 2 avvio rifiutato, 3 burst
+  logic [3:0]  err_set;
+''',
+     '''  logic [4:0]  err;                            // 0 corsia parziale, 1 fuori finestra, 2 avvio rifiutato, 3 burst, 4 request lost in the reset of the cores
+  logic [4:0]  err_set;
+'''),
+    ('  logic [3:0]  err_spegni;\n',
+     '''  logic [4:0]  err_spegni;
+  // bit 4: a write, or a read of a core, that the reset of the cores can throw away. In the machine it goes through RIT registers, so the
+  // ones of the last RIT cycles count too, like a PCIS write not finished yet
+  wire         h_tocca = h_req && (h_we || !h_addr[31]);
+  logic [RIT:1] h_in_viaggio;
+  logic        rst_core_va;                    // this cycle the OCL writes 1 in 0x30
+  always_ff @(posedge clk) h_in_viaggio <= rst ? '0 : {h_in_viaggio[RIT-1:1], h_tocca};
+'''),
+    ('err_spegni = w_d[3:0];\n',
+     '''err_spegni = w_d[4:0];
+    rst_core_va = os == O_LIBERO && aw_ok && w_ok && aw_a == OCL_RST_CORE && w_d[0];
+    if (rst_core && h_tocca) err_set[4] = 1'b1;
+    if (rst_core_va && (h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)) err_set[4] = 1'b1;
+'''),
+    ("      os <= O_LIBERO; aw_ok <= 1'b0; w_ok <= 1'b0; ar_ok <= 1'b0;\n",
+     "      os <= O_LIBERO; aw_ok <= 1'b0; w_ok <= 1'b0; ar_ok <= 1'b0; rst_core <= 1'b0;\n"),
+    ('              OCL_IND_WHI: ind_whi <= w_d;\n',
+     '''              OCL_IND_WHI: ind_whi <= w_d;
+              OCL_RST_CORE: rst_core <= w_d[0];
+'''),
+    ("              OCL_ERRORI: o_rdata <= {28'b0, err};\n",
+     "              OCL_ERRORI: o_rdata <= {27'b0, err};\n"),
+    ('              OCL_IND_RHI: o_rdata <= ind_rhi;\n',
+     '''              OCL_IND_RHI: o_rdata <= ind_rhi;
+              OCL_RST_CORE: o_rdata <= {31'b0, rst_core};
+'''),
 ]
 
 

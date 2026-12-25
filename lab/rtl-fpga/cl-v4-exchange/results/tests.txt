@@ -1,22 +1,36 @@
-# run_tests.py on GitHub Actions, free standard machines. The programs on the whole CL and the bridge: run 51645191649 (commit a7b7e45f); the core
-# alone: run 51657250141 (commit 940e037d). rtl/ is the same in both.
+# On GitHub Actions, free standard machines, one for each command: run 51682277577 (commit 5d21c288), on the circuit in the real folders.
 
-$ run_tests.py --part 0/2 rest
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
-ok    mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 561974 cycles, 1296 lots with the host
+$ run_tests.py --part 0/2 model   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
+ok    the core alone, model: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 352 s
+ALL PASSED, part 0/2: model, 352 s
+
+$ run_tests.py --part 0/2 pair   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
+ok    the core alone, pair: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 875 s
+ALL PASSED, part 0/2: pair, 875 s
+
+$ run_tests.py --part 0/2 random   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
+ok    the core alone, random: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 357 s
+ALL PASSED, part 0/2: random, 357 s
+
+$ run_tests.py --part 0/2 rest   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
 ok    sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 59406 cycles, 84 lots with the host
+ok    mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 561974 cycles, 1296 lots with the host
 ok    stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 336143 cycles, 594 lots with the host
 ok    crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 307619 cycles, 408 lots with the host
 ok    commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 317023 cycles, 493 lots with the host
 ok    no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 56255 cycles, 112 lots with the host
 ok    full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4999755 cycles, 605 lots with the host
 ok    held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2234445 cycles, 877 lots with the host
-ok    large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 589706 cycles, 160 lots with the host
 ok    fault, full no rst: 8 times seen, 0 not
-ALL PASSED, part 0/2: rest, 276 s
+ok    large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 589706 cycles, 160 lots with the host
+ALL PASSED, part 0/2: rest, 469 s
 
-$ run_tests.py --part 0/3 cores
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+$ run_tests.py --part 0/3 cores   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
 ok    circuits: 13 programs, 7 skipped (they do not compile for these sizes), 0 wrong, 569137 cycles, 1575 lots with the host
 ok    dense: 34 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1630034 cycles, 5108 lots with the host
 ok    crashes: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1339830 cycles, 2519 lots with the host
@@ -24,10 +38,25 @@ ok    starts: 10 programs, 0 skipped (they do not compile for these sizes), 0 wr
 ok    outputs: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 140281 cycles, 207 lots with the host
 ok    inputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 570460 cycles, 673 lots with the host
 ok    fault, no rst: 3 times seen, 0 not
-ALL PASSED, part 0/3: cores, 61 s
+ALL PASSED, part 0/3: cores, 78 s
 
-$ run_tests.py --part 1/2 rest
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+$ run_tests.py --part 1/2 model   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
+ok    the core alone, model: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 430 s
+ALL PASSED, part 1/2: model, 430 s
+
+$ run_tests.py --part 1/2 pair   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
+ok    the core alone, pair: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 531 s
+ALL PASSED, part 1/2: pair, 531 s
+
+$ run_tests.py --part 1/2 random   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
+ok    the core alone, random: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 228 s
+ALL PASSED, part 1/2: random, 228 s
+
+$ run_tests.py --part 1/2 rest   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
 ok    sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 48833 cycles, 90 lots with the host
 ok    mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 578786 cycles, 1322 lots with the host
 ok    stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 274866 cycles, 515 lots with the host
@@ -35,13 +64,13 @@ ok    crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wr
 ok    commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 374780 cycles, 702 lots with the host
 ok    no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 36200 cycles, 89 lots with the host
 ok    full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 5649011 cycles, 567 lots with the host
-ok    large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 289944 cycles, 10 lots with the host
 ok    held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2621643 cycles, 839 lots with the host
+ok    large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 289944 cycles, 10 lots with the host
 ok    fault, full no rst: 8 times seen, 0 not
-ALL PASSED, part 1/2: rest, 226 s
+ALL PASSED, part 1/2: rest, 406 s
 
-$ run_tests.py --part 1/3 cores
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+$ run_tests.py --part 1/3 cores   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
 ok    circuits: 9 programs, 11 skipped (they do not compile for these sizes), 0 wrong, 251807 cycles, 675 lots with the host
 ok    dense: 33 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1657863 cycles, 4569 lots with the host
 ok    crashes: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1460861 cycles, 2832 lots with the host
@@ -49,10 +78,10 @@ ok    starts: 10 programs, 0 skipped (they do not compile for these sizes), 0 wr
 ok    outputs: 7 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 246085 cycles, 324 lots with the host
 ok    inputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 477993 cycles, 687 lots with the host
 ok    fault, no rst: 3 times seen, 0 not
-ALL PASSED, part 1/3: cores, 84 s
+ALL PASSED, part 1/3: cores, 76 s
 
-$ run_tests.py --part 2/3 cores
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+$ run_tests.py --part 2/3 cores   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
 ok    circuits: 9 programs, 11 skipped (they do not compile for these sizes), 0 wrong, 372392 cycles, 789 lots with the host
 ok    dense: 33 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1519392 cycles, 3858 lots with the host
 ok    crashes: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1589949 cycles, 3248 lots with the host
@@ -60,12 +89,12 @@ ok    starts: 10 programs, 0 skipped (they do not compile for these sizes), 0 wr
 ok    outputs: 7 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 215109 cycles, 339 lots with the host
 ok    inputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 470166 cycles, 711 lots with the host
 ok    fault, no rst: 2 times seen, 0 not
-ALL PASSED, part 2/3: cores, 47 s
+ALL PASSED, part 2/3: cores, 79 s
 
-$ run_tests.py lint bridge reset port whole
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
+$ run_tests.py lint bridge reset port whole   [success]
+ok    make_rtl.py --check: the files of the CL and of the tests, as they should be
 ok    lint: lint of the F2 top with the v4 core and the exchange: passed (0 warnings, all in the files of AWS or in the N4 register file)
-ok    the tests of core-v4-shell/prove_ponte.py on the bridge: a caso: 104715 letture (5076649 battute), 52888 scritture, 9755547 accessi OCL, 5442 reset, tutto giusto; 18 prove dirette passate; w 4096 B 527 cicli, w 8192 B 1042 cicli, r 4096 B 563 cicli, r 8192 B 1125 cicli; prove a caso: 28 programmi x 3 Vcycle uguali al modello (traccia, stato, XDMA), tempo massimo di una transazione dal suo invio 1138 cicli (limite 2.000), 201 s
+ok    the tests of core-v4-shell/prove_ponte.py on the bridge: a caso: 104715 letture (5076649 battute), 52888 scritture, 9755547 accessi OCL, 5442 reset, tutto giusto; 18 prove dirette passate; w 4096 B 527 cicli, w 8192 B 1042 cicli, r 4096 B 563 cicli, r 8192 B 1125 cicli; prove a caso: 28 programmi x 3 Vcycle uguali al modello (traccia, stato, XDMA), tempo massimo di una transazione dal suo invio 1138 cicli (limite 2.000), 205 s
 ok    register 0x30 and bit 4 of 0x08: 79375 resets of the cores, 17755 with something lost and 2457 with an open write, all seen, 28826 with nothing around, 95439 reads of 0x30, 18840 of registers and 38288 of errors that must stay, 232 resets of the shell, 952618 OCL accesses, 149147 PCIS bursts
 ok    register 0x30 and bit 4 of 0x08: 79096 resets of the cores, 17486 with something lost and 2563 with an open write, all seen, 29315 with nothing around, 94373 reads of 0x30, 18396 of registers and 38947 of errors that must stay, 248 resets of the shell, 946876 OCL accesses, 146831 PCIS bursts
 ok    register 0x30 and bit 4 of 0x08: 79083 resets of the cores, 17644 with something lost and 2503 with an open write, all seen, 28839 with nothing around, 94546 reads of 0x30, 18271 of registers and 37928 of errors that must stay, 260 resets of the shell, 946787 OCL accesses, 148004 PCIS bursts
@@ -94,36 +123,5 @@ ok    the host port of the machine: 152209 letture, 10992 avvii, comandi dopo l'
 ok    the host port of the machine: 151233 letture, 11049 avvii, comandi dopo l'avvio: 5300 rifiutati e 935 presi, 5964 reset
 ok    the host port of the machine: 153481 letture, 11080 avvii, comandi dopo l'avvio: 5323 rifiutati e 907 presi, 5967 reset
 ok    the host port of the machine: 150269 letture, 10979 avvii, comandi dopo l'avvio: 5373 rifiutati e 899 presi, 5836 reset
-ok    fault, a row at random when LLD and LST meet on it: 20 programs, 20 wrong (20 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 44 s; quarters (0, {'NX': 1, 'NY': 1, 'L': 3, 'DP': 1, 'CN': 1, 'NLOT': 32, 'DT': 2}): DifferenzaRTL: ciclo vero 12, FPGA 0 (Vcycle 0 ciclo 7): effetti diversi dal modello: modello [p core 0 100 = 0]; RT
-ALL PASSED, part 0/1: lint bridge reset port whole, 333 s
-
-$ run_tests.py --part 0/2 model whole
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
-ok    the core alone, model: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 497 s
-ok    fault, a row at random when LLD and LST meet on it: 20 programs, 20 wrong (20 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 57 s; quarters (0, {'NX': 1, 'NY': 1, 'L': 3, 'DP': 1, 'CN': 1, 'NLOT': 32, 'DT': 2}): DifferenzaRTL: ciclo vero 12, FPGA 0 (Vcycle 0 ciclo 7): effetti diversi dal modello: modello [p core 0 100 = 0]; RT
-ALL PASSED, part 0/2: model whole, 554 s
-
-$ run_tests.py --part 0/2 pair
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
-ok    the core alone, pair: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 882 s
-ALL PASSED, part 0/2: pair, 882 s
-
-$ run_tests.py --part 0/2 random
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
-ok    the core alone, random: 1021 programs, 0 wrong (0 because the circuit differs), 6584398 cycles, 17253004 writes, 120 pairs of quarters, 502 s
-ALL PASSED, part 0/2: random, 503 s
-
-$ run_tests.py --part 1/2 model
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
-ok    the core alone, model: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 236 s
-ALL PASSED, part 1/2: model, 236 s
-
-$ run_tests.py --part 1/2 pair
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
-ok    the core alone, pair: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 747 s
-ALL PASSED, part 1/2: pair, 747 s
-
-$ run_tests.py --part 1/2 random
-ok    make_rtl.py --check: the generated files, and those of the other folders, as they should be
-ok    the core alone, random: 1021 programs, 0 wrong (0 because the circuit differs), 7219882 cycles, 15311492 writes, 120 pairs of quarters, 225 s
-ALL PASSED, part 1/2: random, 225 s
+ok    fault, a row at random when LLD and LST meet on it: 20 programs, 20 wrong (20 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 40 s; quarters (0, {'NX': 1, 'NY': 1, 'L': 3, 'DP': 1, 'CN': 1, 'NLOT': 32, 'DT': 2}): DifferenzaRTL: ciclo vero 12, FPGA 0 (Vcycle 0 ciclo 7): effetti diversi dal modello: modello [p core 0 100 = 0]; RT
+ALL PASSED, part 0/1: lint bridge reset port whole, 332 s

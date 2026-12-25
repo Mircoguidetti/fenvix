@@ -102,7 +102,7 @@ proc open_checkpoint {f} { set fd [open $f]; set c [read $fd]; close $fd
 proc close_design {} {}
 proc close_project {} {}
 proc report_utilization {args} {
-  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_fnx u_m u_anello u_m4}
+  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_exchange u_fnx u_m u_m4}
     for {set k 0} {$k < 64} {incr k} { lappend r "g_core\[$k\].u_core" u_alu u_rf cp0 "g_core\[$k\].u_nodo" }; lappend r u_consegna u_passo u_raccolta
     foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }
   set f [lindex $args [expr {[lsearch $args -file] + 1}]]; set fd [open $f w]
@@ -115,11 +115,16 @@ proc report_route_status {args} {
   if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "  # of routable nets... : 9 :"; close $fd; return }
   return [expr {[lindex $args end] eq "ROUTED_FULLY"}] }
 proc get_cells {args} { set r {}
-  foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\[0\].u_core/cas_q_reg g_core\[0\].u_core/st_val_reg\[2\]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }; return $r }
+  foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\[0\].u_core/cas_q_reg g_core\[0\].u_core/st_val_reg\[2\]
+    g_core\[0\].u_core/im_reg_uram_0 g_core\[0\].u_core/mem_reg_uram_0} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }
+  return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
+proc get_pins {args} { return pin }
 proc get_timing_paths {args} { return s1 }
 proc get_clocks {args} { return clk_main_a0 }
 proc get_property {p o} {
   if {$p eq "NAME"} { return $o }
+  if {$p eq "REF_NAME"} { return [expr {[string match *_uram_* $o] ? "URAM288" : "FDRE"}] }
+  if {$p eq "LOGIC_VALUE"} { return zero }
   switch $p { SLACK {return -0.250} REQUIREMENT {return 4.000} GROUP {return clk_main_a0} LOGIC_LEVELS {return 12}
     DATAPATH_DELAY {return 4.100} STARTPOINT_PIN {return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C} ENDPOINT_PIN {return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D} } }
 EOS
@@ -197,20 +202,20 @@ VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt rotta py_col
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
 if vuole passa; then corri passa
-  ha passa "FNX|INIZIO|"; ha passa "|m7i.4xlarge|commit=0123456789ab"; ha passa "FNX|file|15 file al commit, impronte giuste"
+  ha passa "FNX|INIZIO|"; ha passa "|m7i.4xlarge|commit=0123456789ab"; ha passa "FNX|file|21 file al commit, impronte giuste"
   ha passa "FNX|vivado_settings|$T/viv/settings64.sh"
   ha passa "|ip=6d32be972e6d (quello fissato)|ip_vivado=2025.2|lfs_puntatori=0/5|shell_dcp=2MB|vivado v2025.2 (64-bit)|python=Python 3."
-  ha passa "design: cl_id_defines.vh fnx4_alu.sv fnx4_anello.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v"
+  [ "$(grep '^FNX|design|' <<<"$CONS")" = "$(printf '%s\n' cl_id_defines.vh exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v | tr '\n' ' ' | fold -sw 240 | sed 's/ *$//; s/^/FNX|design|/')" ] || { echo "ERRATO (passa): file del circuito"; ok=0; okc=0; }
   non_ha passa "FNX|sim"
   ha passa "FNX|build|codice_0|"; ha passa "dcp: post_synth post_link post_opt post_place post_phys_opt post_route"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Constraints 18-1056] finto"
   ha passa "FNX|rapporti|v2025.2 (finto)"; ha passa "FNX|tempi|post_route"
   ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"
   ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"
-  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|host=?|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
+  ha passa "FNX|pezzi|alu=1 cassetta=1 exchange=1 memoria=1 passo=1 programma=1 raccolta=1"; ha passa "FNX|memorie|core contati=1|URAM per core: 1 core con 2 (programma 1, dati 1)"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|memoria=235.3|host=?|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
-  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
+  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
   ha passa "FNX|rapporti_fine"
   ha passa "FNX|util_synth|| CLB LUTs* | 341312 | 0 | 0 | 1303680 | 26.18 |"; ha passa "FNX|util_cl|| CLB LUTs | 0 | 0 | 353000 |"
   ha passa "FNX|slack|fnx_cl_f2.fnx.post_route_timing.rpt|Slack (MET) : 0.051ns"
@@ -223,7 +228,7 @@ if vuole passa; then corri passa
   fatto passa; fi
 
 if vuole tempi; then   # tempi massimi brevi (copia del repo con un altro tetto.sh): build fermata
-  R2=$T/repo; rm -rf $R2; mkdir -p $R2; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
+  R2=$T/repo; rm -rf $R2; mkdir -p $R2; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
   sed -i 's/^BUILD_MAX_MIN=.*/BUILD_MAX_MIN=0.4/' $R2/lab/rtl-fpga/core-v4-shell/aws/tetto.sh
   REPO=$R2 MODO_BUILD=lenta corri tempi
   ha tempi "FNX|build|tempo_scaduto|"; ha tempi "dcp: post_synth post_link post_opt post_place"
@@ -235,7 +240,7 @@ if vuole tempi; then   # tempi massimi brevi (copia del repo con un altro tetto.
   righe_giuste tempi; fatto tempi; fi
 
 if vuole rapporti_tempo; then   # Vivado dei rapporti che non finisce: il passo 6 resta nel suo massimo (qui 6 s)
-  R6=${REPO_RT:-$T/repo6}; [ -n "${REPO_RT:-}" ] || { rm -rf $R6; mkdir -p $R6; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R6; }
+  R6=${REPO_RT:-$T/repo6}; [ -n "${REPO_RT:-}" ] || { rm -rf $R6; mkdir -p $R6; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R6; }
   sed -i 's/^RAPPORTI_MAX_MIN=.*/RAPPORTI_MAX_MIN=0.1/' $R6/lab/rtl-fpga/core-v4-shell/aws/tetto.sh
   t0=$(date +%s); REPO=$R6 RAPPORTI=lento corri rapporti_tempo; dt=$(( $(date +%s) - t0 ))
   [ $dt -lt 300 ] || { echo "ERRATO (rapporti_tempo): la corsa è durata $dt s"; ok=0; okc=0; }
@@ -273,7 +278,7 @@ if vuole ip_assenti; then IP_ASSENTI=1 corri ip_assenti   # senza VIVADO_VERSION
   ha ip_assenti "FNX|ERRORE|kit|IP della CL assenti o di un'altra versione (''): hdk_setup.sh si ferma prima delle variabili delle IP"
   non_ha ip_assenti "FNX|build_inizio"; ha ip_assenti "|kit|righe="; righe_giuste ip_assenti; fatto ip_assenti; fi
 if vuole kit_tempo; then   # dnf che non risponde con KIT_MAX_MIN=1: tutto il passo 2 resta dentro il minuto
-  R5=$T/repo5; rm -rf $R5; mkdir -p $R5; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R5
+  R5=$T/repo5; rm -rf $R5; mkdir -p $R5; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R5
   sed -i 's/^KIT_MAX_MIN=.*/KIT_MAX_MIN=1/' $R5/lab/rtl-fpga/core-v4-shell/aws/tetto.sh
   t0=$(date +%s); REPO=$R5 PY=vecchio DNF=lento corri kit_tempo; dt=$(( $(date +%s) - t0 ))
   [ $dt -lt 150 ] || { echo "ERRATO (kit_tempo): il passo 2 è durato più del suo massimo ($dt s)"; ok=0; okc=0; }
@@ -285,7 +290,7 @@ if vuole wget; then SENZA_WGET=1 corri wget
 if vuole wget_no; then SENZA_WGET=1 DNF=fallisce corri wget_no
   ha wget_no "FNX|ERRORE|wget mancante e non installato"; righe_giuste wget_no; fatto wget_no; fi
 if vuole sha; then   # sulla_macchina.sh cambiato dopo lancia.sh: lo user-data non lo lancia
-  R3=$T/repo3; rm -rf $R3; mkdir -p $R3; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R3
+  R3=$T/repo3; rm -rf $R3; mkdir -p $R3; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R3
   REPO=$R3 SHA_SBAGLIATO=1 corri sha
   ha sha "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit"; ha sha "FNX|FINE|0min|file|righe=3|errori=1"; righe_giuste sha
   fatto sha; fi
@@ -295,7 +300,7 @@ if vuole file_tempo; then   # GitHub che non risponde (il curl finto non rispett
   ha file_tempo "FNX|ERRORE|file"; ha file_tempo "|file|righe="; righe_giuste file_tempo
   for p in $(cat $T/pid_finti 2>/dev/null); do kill $p 2>/dev/null; done; fatto file_tempo; fi
 if vuole file; then   # un file della CL cambiato dopo lancia.sh: si ferma al passo 1
-  R4=$T/repo4; rm -rf $R4; mkdir -p $R4; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R4
+  R4=$T/repo4; rm -rf $R4; mkdir -p $R4; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R4
   REPO=$R4 FILE_SBAGLIATO=1 corri file
   ha file "FNX|ERRORE|file lab/rtl-fpga/core-v4/rtl/fnx4_core.sv mancante o diverso dal commit"; ha file "|file|righe="; righe_giuste file
   non_ha file "FNX|vivado_settings"; fatto file; fi

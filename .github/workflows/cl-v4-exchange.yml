@@ -4,7 +4,7 @@
 name: cl-v4-exchange
 on:
   push:
-    branches: [claude/agenti, claude/project-thread-0nuq40]
+    branches: [claude/agenti, claude/project-thread-0nuq40, claude/project-thread-ky9ml3]
     paths:
       - lab/rtl-fpga/cl-v4-exchange/github/run.txt
 permissions:

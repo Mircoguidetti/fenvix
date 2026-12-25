@@ -2,9 +2,10 @@
 """Test 6 of docs/rtl-fpga/cl-v4-exchange/PIANO.md: block RAMs, URAMs and longest path, from Yosys. It is not Vivado: only an estimate.
    space.py [--save]      about 3 minutes; rc 1 if something is over the limits, or if a circuit that must be over them is not
 First the top, on the ports of AWS: Yosys must read it and find no signal driven twice or by nobody, which Verilator lets through.
-Yosys chooses the memory by itself (no -uram): so `ram_style` decides, as in Vivado, and the core of today has none. `core-v4-shell/stima_yosys.py` and
-`tempi_yosys.py` are used from outside; here a URAM starts and ends paths like a register."""
+Yosys chooses the memory by itself (no -uram): so `ram_style` decides, as in Vivado, and the core of today has none. The circuits come
+from `core-v4-shell/stima_yosys.py`, the times from `tempi_yosys.py`: a URAM starts and ends paths like a register."""
 import argparse
+import glob
 import multiprocessing
 import os
 import re
@@ -20,17 +21,13 @@ import make_rtl  # noqa: E402
 import stima_yosys as stima  # noqa: E402
 import tempi_yosys as tempi  # noqa: E402
 
-# AMD DS923 gives no clock-to-data time for a URAM without output register, only its highest clock: 500 MHz at -2, 0.85 V (table 34, FMAX_NOPIPELINE).
-# So the data are there within 2.0 ns: the longest it can be (a block RAM: 1.02 ns, table 33)
-URAM_NS = 2.0
-tempi.REGISTRI = re.compile(tempi.REGISTRI.pattern + r'|URAM288\w*')
-_before = tempi._uscita
-tempi._uscita = lambda t: URAM_NS if t.startswith('URAM') else _before(t)
-
+URAM_NS = tempi.URAM_NS
 REPO = lambda p: os.path.relpath(p, stima.RADICE)
-RTL = os.environ.get('XCL_RTL', os.path.join(HERE, 'rtl'))
+RTL = os.environ.get('XCL_RTL')                                      # files that take the place of the real ones with the same name
 NEW = [REPO(f) for f in make_rtl.cl_files(RTL) if not re.search(r'\.vlt$|fnxs_|exchange_|fnx_cl_f2', f)]
-OLD = stima.V4
+BEFORE = {os.path.basename(f): REPO(f) for f in glob.glob(os.path.join(HERE, 'frozen', 'before', '*.sv'))}      # the circuit before the exchange, with the ring
+OLD = [BEFORE.get(os.path.basename(f), f) for f in NEW] + [REPO(os.path.join(LAB, 'core-v4-shell', 'rtl', 'fnx4_anello.sv'))]
+assert len(BEFORE) == 3 and set(BEFORE.values()) < set(OLD)
 PLAIN = lambda name: ('fnx4_core.sv', f'(* ram_style = "ultra" *) logic [63:0] {name} [', f'logic [63:0] {name} [')
 # name: (files, module, parameters, change, is it within the limits?)
 CORES = {
@@ -42,6 +39,16 @@ CORES = {
 WHOLE = {'CL 2 x 2': (NEW, 'fnx_cl', '-GNX=2 -GNY=2', None, True), 'CL 2 x 2 of today': (OLD, 'fnx_cl', '-GNX=2 -GNY=2', None, True)}
 MOST = dict(BRAM36=5, URAM=2)                                       # for each core
 SLOWER = 1.02                                                       # how much longer than today's the worst path may be
+
+
+def one_or_why(name):
+    """a broken circuit is made from the real file: if that is not as it should be, the text to break may be missing. The real circuits must still be judged"""
+    try:
+        return one(name)
+    except AssertionError as e:
+        if CORES.get(name, (0, 0, 0, None))[3] is None:
+            raise
+        return name, f'{name}: it cannot be made from the real file: {e}'
 
 
 def one(name):
@@ -98,7 +105,8 @@ def main():
     if changed:
         sys.exit('\n'.join(changed))
     with multiprocessing.get_context('fork').Pool(3) as pool:
-        res = {x[0]: x[1:] for x in pool.imap_unordered(one, [*WHOLE, *CORES], chunksize=1)}
+        res = {x[0]: x[1:] for x in pool.imap_unordered(one_or_why, [*WHOLE, *CORES], chunksize=1)}
+    failed = [res.pop(n)[0] for n in [*res] if len(res[n]) == 1]
     lines, bad = ['# Yosys 0.72, synth_xilinx -family xcup without -uram: MEASURED with Yosys, an ESTIMATE for Vivado',
                   f'{"":30s}{"LUT":>7s}{"FF":>7s}{"BRAM36":>8s}{"URAM":>6s}   worst path in ns, wires of 0.2 0.3 0.4 ns: from -> to'], []
     for n, (v, t, *_rest) in res.items():
@@ -108,9 +116,10 @@ def main():
     if clean or not any('cl_sh_pcim_awvalid' in x for x in broken):
         bad.append(f'the top: {clean[:3]}, and with the fault {broken[:3]}')
     within = lambda v, cores=1: all(v[k] <= m * cores for k, m in MOST.items())
-    for n, (*_x, good) in CORES.items():
-        if within(res[n][0]) != good:
+    for n, (*_x, good) in CORES.items():                            # the real core comes first
+        if n in res and within(res[n][0]) != good:
             bad.append(f'{n}: {"over" if good else "within"} the limits')
+    bad += failed
     new, old = res['CL 2 x 2'], res['CL 2 x 2 of today']
     lines.append(f'the 4 cores of the CL 2 x 2 give back {old[0]["BRAM36"] - new[0]["BRAM36"]:g} BRAM36 and take {new[0]["URAM"] - old[0]["URAM"]} URAM')
     if old[0]['BRAM36'] - new[0]['BRAM36'] != 4 * (res['core of today'][0]['BRAM36'] - res['core with the URAMs'][0]['BRAM36']) or new[0]['URAM'] != 8:

@@ -161,7 +161,7 @@ GUASTI = {
     'consegna: lotto a 4 bit': (K, "i_l <= rx_lotto[LB-1:0]", "i_l <= LB'(rx_lotto[3:0])"),
     'consegna: lotto senza posti': (K, "!e1.ferm && !e1.vuoto && pu", "!e1.ferm && pu"),
     # ------------------------------------------------ limiti e misure
-    'memoria: 6 bit di indirizzo': (C, "mem[m_wa[WB-1:0]] <= m_wd", "mem[WB'(m_wa[5:0])] <= m_wd"),
+    'memoria: 6 bit di indirizzo': (C, "mem[m_wa[2 +: RB]][16*q +: 16] <= m_wd", "mem[RB'(m_wa[5:2])][16*q +: 16] <= m_wd"),
     'programma: 10 bit di pc': (C, "h_off[PB-1:0] : pc[PB-1:0]]", "h_off[PB-1:0] : PB'(pc[9:0])]"),
     'NOP a 12 bit': (C, "prossima.w[47:32] : 16'd1", "16'(prossima.w[43:32]) : 16'd1"),
     'memoria: V[a] a 6 bit': (C, "wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0]", "wire  [15:0] ind = {1'b0, s1_base} + {10'b0, rd0[5:0]}"),

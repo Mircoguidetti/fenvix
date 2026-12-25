@@ -1,8 +1,8 @@
 #!/bin/bash
 # The whole CL (the F2 top, the v4 core, the exchange) on the real port list of AWS: no warning may come from our files, the top included.
-# Same filter as fase3/f2/lint_f2.sh: only the files of AWS and the N4 register file may warn.   lint.sh [folder with rtl/]   rc 0 = passed
+# Same filter as fase3/f2/lint_f2.sh: only the files of AWS and the N4 register file may warn.   lint.sh [folder whose files take the place of the real ones]   rc 0 = passed
 set -euo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); LAB=$(cd "$HERE/.." && pwd); RTL=${1:-$HERE/rtl}
+HERE=$(cd "$(dirname "$0")" && pwd); LAB=$(cd "$HERE/.." && pwd); RTL=${1:-}
 AWS=${AWS_FPGA_CL:-$(bash "$LAB/fase3/f2/prendi_aws_cl.sh")}
 source "${DEST:-/home/claude/strumenti}/ambiente.sh"
 case "$(verilator --version)" in "Verilator 5.054"*) ;; *) echo "ERROR: Verilator 5.054 is needed" >&2; exit 1;; esac
