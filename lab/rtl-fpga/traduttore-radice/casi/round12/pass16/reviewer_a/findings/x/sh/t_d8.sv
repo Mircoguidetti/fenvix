@@ -1,0 +1,1 @@
+module t_d8(input clk, input [7:0] a, b, input [2:0] c, output reg [7:0] y, z); reg [7:0] tmp; always @(posedge clk) begin tmp = a; if (c[0]) tmp = tmp + 1; y <= tmp; end always @(posedge clk) begin tmp = b; if (c[1]) tmp = tmp - 1; z <= tmp; end endmodule

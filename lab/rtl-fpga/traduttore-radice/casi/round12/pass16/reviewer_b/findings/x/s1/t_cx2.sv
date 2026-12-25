@@ -1,0 +1,1 @@
+module t_cx2(input [1:0] s, input [3:0] a, output logic [3:0] y); always_comb begin y = 0; casez (s) 2'b1x: y = a; 2'b0?: y = 4'd7; default: y = 4'd9; endcase end endmodule //S s=0,a=5;s=1;s=2;s=3 //O y //W 7 7 9 9

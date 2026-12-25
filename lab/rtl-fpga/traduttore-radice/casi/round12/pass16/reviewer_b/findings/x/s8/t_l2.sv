@@ -1,0 +1,1 @@
+module t_l2(input a, output [7:0] y, z, output [15:0] w); parameter A = 2.5; localparam int B = A; localparam C = 5 / 2.0; localparam int D = -C; localparam E = $clog2(9) * 1.5; assign y = B; assign z = D; assign w = E; endmodule //S a=0 //O y,z,w //W 3 fd 6

@@ -1,0 +1,1 @@
+module t_c8(input clk, input [7:0] d, output [7:0] q); reg [7:0] pipe [0:3]; integer k; always @(posedge clk) begin pipe[0] <= d; for (k = 1; k < 4; k = k + 1) pipe[k] <= pipe[k-1]; end assign q = pipe[3]; endmodule //S clk=0,d=1;clk=1;clk=0,d=2;clk=1;clk=0;clk=1;clk=0;clk=1;clk=0;clk=1 //O q //W 0 0 0 0 0 0 0 1 1 2

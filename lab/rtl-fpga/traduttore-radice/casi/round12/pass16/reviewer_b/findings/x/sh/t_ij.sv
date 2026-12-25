@@ -1,0 +1,1 @@
+module t_ij(input [7:0] a, output [15:0] y, z, w); function automatic logic signed [7:0] f(input signed [3:0] x, input int y = 3); return x * y; endfunction enum logic signed [2:0] {N = -1, Z = 0} e; assign e = a[0] ? N : Z; assign y = f(a); assign z = e; assign w = f(.y(2), .x(4'hf)); endmodule //S a=15 //O y,z,w //W fffd ffff fffe

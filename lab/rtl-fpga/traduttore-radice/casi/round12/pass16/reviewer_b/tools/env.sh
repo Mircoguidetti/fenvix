@@ -1,0 +1,1 @@
+source /home/claude/strumenti/ambiente.sh; export LD_LIBRARY_PATH=/home/claude/strumenti/inst/lib PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp/rev_g16_b/tmp FRONT=/tmp/rev_g16_b/repo/lab/rtl-fpga/traduttore-radice/front

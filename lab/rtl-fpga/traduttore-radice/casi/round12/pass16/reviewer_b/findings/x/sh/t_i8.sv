@@ -1,0 +1,1 @@
+module t_i8(input signed [7:0] a, input s, output [15:0] y, z); assign y = s ? a : 8'd0; assign z = s ? a : '0; endmodule //S a=249,s=1 //O y,z //W 00f9 ; '0 is unsigned? unbased unsized literal is unsigned -> 00f9

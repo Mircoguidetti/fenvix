@@ -1,0 +1,1 @@
+module t_ca(input clk, input a, b, output reg y); always @(posedge clk) begin y <= a; assert (a | b | 1); end p1: assert property (@(posedge clk) a |-> ##[0:2] 1); c1: cover property (@(posedge clk) a ##1 b); endmodule

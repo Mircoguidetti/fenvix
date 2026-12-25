@@ -1,0 +1,1 @@
+module t_d7(input clk, input [7:0] a, b, input [2:0] c, output reg [7:0] y, z); reg [7:0] tmp; task f(input [7:0] x, output [7:0] r); begin tmp = x ^ 8'h5a; if (c[2]) tmp = tmp + 1; r = tmp; end endtask always @* f(a, y); always @* f(b, z); endmodule

@@ -1,0 +1,1 @@
+module t_i1(input signed [3:0] a, input [7:0] v, output logic y, z); logic [7:0] tb [2]; assign tb = '{8'h0f, 8'h03}; always_comb y = a inside {tb}; localparam logic [7:0] C [2] = '{8'h0f, 8'h03}; assign z = v inside {C}; endmodule //S a=15,v=3;a=3,v=1 //O y,z //W y 1 1 z 1 0

@@ -1,0 +1,1 @@
+module t_z1(input signed [3:0] a, output i, e, w, output logic c, output r); assign i = a inside {8'h0f}; assign e = a == 8'h0f; assign w = a ==? 8'h0f; always_comb case (a) inside 8'h0f: c = 1; default: c = 0; endcase assign r = a inside {[8'h0e:8'h0f]}; endmodule //S a=15;a=5 //O i,e,w,c,r //W all 1 ; all 0

@@ -1,0 +1,13 @@
+module sx1(input [7:0] x, output signed [3:0] o, output [7:0] p); assign o = x[3:0]; assign p = x; endmodule
+module nn(input a, input [1:0] b, output o, output [1:0] q); assign o = ~a; assign q = b + a; endmodule
+module ap(input logic [3:0] m [3:0], output logic [3:0] n [0:3]); assign n = m; endmodule
+module t_o1(input signed [3:0] a, output [7:0] y, z); sx1 u(.x(a), .o(y), .p(z)); endmodule //S a=9 //O y,z //W f9 f9
+module t_o2(input [3:0] a, input [7:0] b, output [3:0] y, output [7:0] z); nn u [0:3] (.a(a), .b(b), .o(y), .q(z)); endmodule //S a=1,b=27 //O y,z //W e 18 (b=00 01 10 11; +a lsb -> 00): 00011000=18
+module t_o3(input [15:0] v, output [15:0] y, z); logic [3:0] a [3:0]; logic [3:0] b [0:3]; logic [3:0] c [0:3]; assign {a[3], a[2], a[1], a[0]} = v; assign b = a; ap u(.m(b), .n(c)); assign y = {b[0], b[1], b[2], b[3]}; assign z = {c[0], c[1], c[2], c[3]}; endmodule //S v=4660 //O y,z //W 1234 1234 (left to left)
+module t_o4(input [15:0] v, input [1:0] i, output [3:0] y, z, output [5:0] w); logic [0:3][3:0] p; logic [0:15] q; assign p = v; assign q = v; assign y = p[i]; assign z = q[i +: 4]; assign w = q[i + 4 -: 3]; endmodule //S v=4660,i=1 //O y,z,w //W 2 ; q=0001 0010 0011 0100 bits1..4=0010=2 ; bits 3..5 = 1 0 0=4
+module t_o5(input [15:0] v, output [15:0] y, z, w); logic [3:0] a [0:3]; logic [7:0] b [2]; assign a = '{v[3:0], v[7:4], v[11:8], v[15:12]}; assign y = {>>{a}}; assign z = {<<4{a}}; assign b = '{v[7:0], v[15:8]}; assign w = {<<{b}}; endmodule //S v=4660 //O y,z,w //W 4321 1234 ; stream b=3412 bitreversed=482c
+module t_o6(input signed [3:0] a, output [7:0] y, z, output signed [7:0] w); function [7:0] f(input [7:0] x); f = x; endfunction function signed [3:0] g(input signed [3:0] x); g = x; endfunction assign y = f(a); assign z = g(a) + 8'd0; assign w = g(a); endmodule //S a=9 //O y,z,w //W f9 09 f9
+module t_o7(input signed [3:0] a, input [1:0] s, output logic [7:0] y); always_comb case (s) 0: y = a[3:0]; 1: y = {a}; 2: y = a; default: y = s[0] ? a : 4'sd1; endcase endmodule //S a=9,s=0;s=1;s=2;s=3 //O y //W 9 9 f9 f9
+module t_o8(input [3:0] a, output [7:0] y, z); typedef struct packed {logic signed [3:0] s; logic [3:0] u;} t; t q; assign q = {a, a}; assign y = q.s; assign z = q.s >>> 1; endmodule //S a=9 //O y,z //W f9 fc
+module t_o9(input [3:0] a, output [7:0] y, z); wire signed [1:0][3:0] p = {a, a}; assign y = p[1]; assign z = p >>> 1; endmodule //S a=9 //O y,z //W 09 (elements unsigned) ; p signed 10011001>>>1 = 11001100 cc
+module t_oa(input [3:0] a, output [7:0] y, z); localparam signed [3:0] P = 4'd9; localparam Q = 4'sd9; localparam byte R = 8'hf0; assign y = P; assign z = Q + R + a; endmodule //S a=0 //O y,z //W f9 : Q+R+a unsigned 8 bits: 09+f0=f9

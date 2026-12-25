@@ -99,6 +99,8 @@ class Runner:
         self.kinds = {}       # variable -> set of "=" and "<="
         self.taken = set()    # arrays with an element that has been read, not only written
         self.reads = set()    # variables that were read before being written here
+        self.sooner = set()   # arrays with an element read before this process has written it
+        self.risks = []       # only for the tree of -O0: (node, "divs", dividend, divisor, 0, path) and (node, "sel", position, width, bits of the vector, path), see Netlist.unfolded
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
@@ -219,6 +221,7 @@ class Runner:
         if t in SAME_WIDTH:
             a, b, w = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st), self.width(n)
             self.check(n, w, a, b)
+            if t == "DIVS" and w in (32, 64) and not self.tree.folder: self.risks.append((n, "divs", a, b, 0, st.path))
             if t == "DIVS" and overflows(g, a, b): self.strange(n, SMALLEST); return a
             if t not in ("DIV", "DIVS"): return g.op(SAME_WIDTH[t], w, [a, b])
             return (g.make if g.value(a) == g.value(b) == 0 else g.op)(SAME_WIDTH[t], w, [a, b], (n["loc"],))   # with its place: Verilator may make 1 of 0 / 0, Netlist.division decides
@@ -306,6 +309,10 @@ class Runner:
         if t == "SAMPLED":   # the value when Verilator began this evaluation: Moment.sampled
             self.samples = True; x = self.expr(n["exprp"][0], State(g.const(1, 1))); return x if g.value(x) is not None else g.make("sampled", g.width(x), (x,))
         if t == "MATCHMASKED": return self.first_match(n, st)
+        if t == "CMETHODHARD" and n.get("name") == "inside" and self.tree.shape(n["fromp"][0].get("dtypep")) and len(n.get("pinsp", [])) == 1:   # `v inside {ARRAY}`: equal to one of its elements
+            values, x = self.whole(n["fromp"][0], st), self.expr(n["pinsp"][0], st)
+            if any(g.width(v) != g.width(x) for v in values): raise Stop(f"{place(n)}: `inside` with an array of another width")
+            return self.out(n, functools.reduce(g.either, [g.op("eq", 1, [x, v]) for v in values]))
         if t == "CEXPR": return self.assertion(n)
         if t == "CRESET": return g.const(0, self.width(n))   # --x-initial 0
         raise Stop(f"{place(n)}: {t} is not supported")
@@ -362,7 +369,8 @@ class Runner:
         self.seen(var)
         if self.logic and var in self.writes and var not in st.array_now: self.elsewhere.add(var)
         if not writing:
-            self.taken.add(var)
+            self.taken.add(var); k = g.value(index[0]) if len(index) == 1 else None; log = st.array_now.get(var)
+            if not log or len(log) < s.words() and not (k is not None and any(g.value(x.address) == k for x in log.touching(g, k))): self.sooner.add(var)
             for _, where in self.loops: self.turning[where][0].add(var)
         if len(index) == 1: return var, self.shorter(index[0], s.dims[0])
         w = s.words().bit_length() + 1; address = g.const(0, w)
@@ -382,7 +390,7 @@ class Runner:
         def leaf(x, w, signed):
             v = known.get(x["loc"]); return None if v is None else (v - (v >> w - 1 << w),) * 2 if signed else (v, v)
         for w, always in standard.fitting(self.tree, n["loc"], standard.number(index), leaf, tuple(sorted(known.items())), standard.outline(self.tree, n)):
-            if here and not always and standard.number(index["lsbp"][0]) == 0:   # always: Verilator may have simplified what it cuts (`4 + x` is x for an array of 4), and nothing of it is left to look at
+            if here and not always and standard.number(index["lsbp"][0]) == 0 and standard.intact(self.tree, n["loc"], here):   # Verilator may have simplified what it cuts (`4 + x` is x for an array of 4), and nothing of it is left to look at
                 a = self.expr(here, st)
                 if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))): continue
             places.add(place(n)); return
@@ -398,6 +406,7 @@ class Runner:
         low = self.expr(n["lsbp"][0], st); (self.pieces.discard if self.g.value(low) is None else self.pieces.add)(id(n["fromp"][0]))   # the index of a loop is a constant too
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
         wa = g.width(a)
+        if not self.tree.folder and wa > 64: self.risks.append((n, "sel", low, w, wa, st.path))
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
             r = g.extract(a, g.value(low), w); return self.unknown(w) if wa > 64 and g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector") else r
         beyond = g.highest(low) + w > wa and not (wa >= w and g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]))) and self.strange(n, "bits that may be read past the end of a vector")

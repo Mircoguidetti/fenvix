@@ -1,0 +1,1 @@
+module t_i7(input clk, input signed [31:0] a, output logic signed [31:0] o); wire signed [31:0] n = 32'h40000000; wire signed [31:0] n2 = ~(n - 1) ^ (n) ; wire signed [31:0] m = ~(n & 0); assign o = n2 / m; endmodule

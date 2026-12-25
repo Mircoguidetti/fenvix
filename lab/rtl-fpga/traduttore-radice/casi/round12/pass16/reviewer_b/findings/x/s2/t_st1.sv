@@ -1,0 +1,1 @@
+module t_st1(input clk, input [3:0] d, output logic [3:0] y); always @(posedge clk) begin : b static logic [3:0] c = 3; c = c + d; y <= c; end endmodule //S clk=0,d=2;clk=1;clk=0;clk=1 //O y //W 0 5 5 7

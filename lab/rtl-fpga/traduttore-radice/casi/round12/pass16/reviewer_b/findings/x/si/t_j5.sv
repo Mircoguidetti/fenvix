@@ -1,0 +1,1 @@
+module t_j5(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] q; always_ff @(posedge clk) q <= a; always_comb begin y = 0; for (int i = 0; i < 8; i++) begin if (!q[i]) continue; y = i; if (i == 5) return; end end endmodule

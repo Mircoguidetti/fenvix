@@ -1,0 +1,1 @@
+module t_n2(input [15:0] v, output logic [15:0] y); logic [3:0] m [4]; always_comb begin y = 0; for (int i = 0; i < 4; i++) m[i] = v[i*4 +: 4]; for (int i = 0; i < 4; i++) y = y ^ (16'(m[i]) << i); end endmodule

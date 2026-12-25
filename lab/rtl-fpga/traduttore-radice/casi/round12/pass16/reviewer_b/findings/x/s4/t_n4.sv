@@ -1,0 +1,1 @@
+module t_n4(input [15:0] v, output logic [4:0] n); logic [4:0] t [5][16]; always_comb begin for (int i = 0; i < 16; i++) t[0][i] = v[i]; for (int l = 1; l < 5; l++) for (int i = 0; i < (16 >> l); i++) t[l][i] = t[l-1][2*i] + t[l-1][2*i+1]; n = t[4][0]; end endmodule

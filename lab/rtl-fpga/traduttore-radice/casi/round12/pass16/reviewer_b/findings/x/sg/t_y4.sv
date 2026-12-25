@@ -1,0 +1,1 @@
+module t_y4(input clk, input [7:0] d, output logic [7:0] y); logic [7:0] m [8]; task shift; for (int k = 7; k > 0; k--) m[k] <= m[k-1]; endtask always_ff @(posedge clk) begin shift; m[0] <= d; end assign y = m[7]; endmodule

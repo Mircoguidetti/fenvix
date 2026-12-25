@@ -1,0 +1,1 @@
+module t_d9(input clk, input [7:0] a, b, input [2:0] c, output reg [7:0] y, z); reg [7:0] l, t; always @* begin if (!clk) l = a; t = l ^ b; if (c[0]) t = t + 1; y = t; end always @* begin t = b; z = t & l; end endmodule

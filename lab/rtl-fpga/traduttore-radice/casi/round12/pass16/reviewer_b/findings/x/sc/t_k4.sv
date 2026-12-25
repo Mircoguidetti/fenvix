@@ -1,0 +1,1 @@
+module t_k4(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] c = 4'd9; wire [3:0] w = c + 1; logic t; assign t = w[0]; always_ff @(posedge t) y <= y + 1; always_ff @(posedge clk) c <= a; endmodule

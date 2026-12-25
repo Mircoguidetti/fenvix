@@ -1,0 +1,1 @@
+module t_n1(input [7:0] a, b, input ci, output logic [7:0] s, output logic co); logic [8:0] c; always_comb begin c[0] = ci; for (int i = 0; i < 8; i++) begin s[i] = a[i] ^ b[i] ^ c[i]; c[i+1] = a[i] & b[i] | c[i] & (a[i] ^ b[i]); end co = c[8]; end endmodule

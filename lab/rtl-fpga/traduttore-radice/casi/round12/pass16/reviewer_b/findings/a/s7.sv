@@ -1,0 +1,17 @@
+module drv(input [3:0] a, output [3:0] o); assign o = a + 1; endmodule
+module t_h1(input clk, input [3:0] a, b, input [1:0] s, output logic [3:0] y, output logic [3:0] z); logic [3:0] aa [4], bb [4], cc [4]; logic en; always_comb begin for (int i = 0; i < 4; i++) begin aa[i] = a + i; bb[i] = a ^ i; cc[i] = b - i; end y = en ? aa[s] ^ bb[s] : cc[s]; en = b[0]; end assign z = cc[0]; endmodule
+module t_i1(input clk, input [2:0] i, input [3:0] d, output [3:0] y); logic [3:0] m [4]; task automatic wr(input [2:0] k, input [3:0] v); m[k] <= v; endtask always_ff @(posedge clk) wr(i, d); assign y = m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_i2(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y, output logic [3:0] z); logic [3:0] m [4]; always_ff @(posedge clk) {m[i], z} <= {d, d}; assign y = m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_i3(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); logic [3:0] m [4]; always @(posedge clk) m[i] += d; assign y = m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_i4(input [2:0] i, input [3:0] d, output logic [3:0] y); logic [3:0] m [4]; task automatic g(input [3:0] v, output [3:0] o); o = v; endtask always_comb begin m = '{default: 0}; g(d, m[i]); y = m[1]; end endmodule //S i=5,d=7 //O y //W 0
+module t_i5(input [2:0] i, input [3:0] d, output logic [3:0] y); function automatic [3:0] f(input [2:0] k, input [3:0] v); logic [3:0] m; m = 0; m[k] = v[0]; return m; endfunction assign y = f(i, d); endmodule //S i=5,d=7 //O y //W 0
+module t_i6(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); typedef struct {logic [3:0] a; logic v;} s_t; typedef struct packed {logic [3:0][3:0] a; logic v;} p_t; p_t p; always_ff @(posedge clk) p.a[i] <= d; assign y = p.a[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+interface ifc; logic [3:0] m [4]; endinterface
+module t_i7(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); ifc x(); always_ff @(posedge clk) x.m[i] <= d; assign y = x.m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_i8(input clk, input [2:0] i, input [7:0] d, output logic [3:0] y); logic [3:0] m [4]; always_ff @(posedge clk) begin for (int k = 0; k < 2; k++) m[i + k] <= d[4*k +: 4]; end assign y = m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_i9(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); logic [3:0] m [4]; always_ff @(posedge clk) m[i][3:2] <= d; assign y = m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_ia(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); logic [3:0] m [4]; always_ff @(posedge clk) m[i]++; assign y = m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_ib(input clk, input [3:0] i, input [3:0] d, output logic [15:0] y); always_ff @(posedge clk) y[{i, 2'b00} +: 4] <= d; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_ic(input clk, input [3:0] i, input [3:0] d, output logic [15:0] y); always_ff @(posedge clk) y[i*4 +: 4] <= d; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_id(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); logic [3:0] m [4]; logic [2:0] k; always_comb k = i; always_ff @(posedge clk) begin automatic int j = k; m[j] <= d; end assign y = m[1]; endmodule //S clk=0,i=5,d=7;clk=1 //O y //W 0 0
+module t_ie(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); logic [1:0][3:0] m [2]; always_ff @(posedge clk) m[i[0]][i[2:1]] <= d; assign y = m[0][0]; endmodule //S clk=0,i=4,d=7;clk=1 //O y //W 0 0

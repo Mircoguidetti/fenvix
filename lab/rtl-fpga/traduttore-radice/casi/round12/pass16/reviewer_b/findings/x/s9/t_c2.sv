@@ -1,0 +1,1 @@
+module t_c2(input clk, input [7:0] a, b, output reg [7:0] p, q, r); integer i; always @(posedge clk) for (i = 0; i < 8; i = i + 1) p[i] <= a[7-i]; always @(posedge clk) for (i = 7; i >= 0; i = i - 1) q[i] <= b[i] ^ a[i]; always @(posedge clk) begin r <= 0; for (i = 0; i < 8; i = i + 1) if (a[i]) r <= i; end endmodule //S clk=0,a=6,b=1;clk=1 //O p,q,r //W 60 7 2

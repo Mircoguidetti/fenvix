@@ -1,0 +1,1 @@
+module t_v5(input clk, input [2:0] a, output logic [2:0] q, output logic [3:0] n); logic [2:0] r; always @(posedge clk) r <= a; always @(r) n = n + 1; assign q = r; initial n = 0; endmodule //S clk=0,a=1;clk=1;clk=0,a=2;clk=1;clk=0;clk=1 //O q,n //W n: 0or? +1 +0 +1 +0 +0

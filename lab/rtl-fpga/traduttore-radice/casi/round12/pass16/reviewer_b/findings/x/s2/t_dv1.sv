@@ -1,0 +1,1 @@
+module t_dv1(input clk, input [3:0] d, output logic [3:0] q, output logic div); logic [3:0] r; initial begin div = 0; r = 0; q = 0; end always @(posedge clk) div = ~div; always @(posedge clk) r <= d; always @(posedge div) q <= r; endmodule //S clk=0,d=5;clk=1;clk=0,d=6;clk=1;clk=0,d=7;clk=1 //O q,div //W q 0 0 0 0 0 6 (the old r)

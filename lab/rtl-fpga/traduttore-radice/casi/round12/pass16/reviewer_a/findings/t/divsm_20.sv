@@ -1,0 +1,23 @@
+module t(input clk, input [63:0] a, input [7:0] d, input [31:0] s, output logic signed [31:0] o);
+ wire off = 0; logic signed [31:0] w; always_comb begin w = $signed(s);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+  w = w + (w >>> 2);
+ end always_ff @(posedge clk) o <= off ? w / 7 : w; endmodule

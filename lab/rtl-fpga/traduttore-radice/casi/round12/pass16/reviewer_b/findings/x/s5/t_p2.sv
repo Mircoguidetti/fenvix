@@ -1,0 +1,1 @@
+module t_p2(input [3:0] a, b, output logic [3:0] y); typedef struct packed {logic [3:0] op; logic en;} c_t; c_t c; always_comb begin c.op = a; y = c.en ? c.op : 0; c.en = |b; end endmodule //S a=5,b=0;b=1;b=0 //O y //W 0 0 5

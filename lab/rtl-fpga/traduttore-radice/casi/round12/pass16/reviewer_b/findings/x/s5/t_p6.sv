@@ -1,0 +1,1 @@
+module t_p6(input [3:0] a, b, output logic [3:0] y, output [3:0] z); logic [3:0] n; function [3:0] f(input [3:0] x); f = x ^ n; endfunction always_comb begin y = f(a); n = b; end assign z = n; endmodule //S a=5,b=0;b=1;b=0 //O y //W 5 5 4

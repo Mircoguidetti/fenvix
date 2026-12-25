@@ -1,0 +1,1 @@
+module t_l1(output [7:0] y, z, w, output v); localparam [3:0] W = 4'd15; localparam M = W + W; localparam N = 4'd15 + 4'd1; localparam O = -4'd1; assign y = M; assign z = N; assign w = O + 0; assign v = O > 0; endmodule //S  //O y,z,w,v //W e 0 f 1

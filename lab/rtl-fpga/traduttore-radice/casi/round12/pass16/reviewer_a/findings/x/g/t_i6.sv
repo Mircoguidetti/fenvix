@@ -1,0 +1,1 @@
+module t_i6(input clk, input signed [31:0] a, output logic signed [31:0] o); logic signed [31:0] n; always_comb begin n = 32'h40000000; n = n << 1; end wire signed [31:0] m = -1; assign o = n / m; endmodule

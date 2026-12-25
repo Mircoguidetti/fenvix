@@ -1,0 +1,1 @@
+module t_s7(input clk, input [2:0] i, input [7:0] d, output logic [7:0] o); logic [7:0] m [4]; always_ff @(posedge clk) for (int k = 0; k < 2; k++) m[i + k] <= d + k; assign o = m[0] ^ m[1]; endmodule

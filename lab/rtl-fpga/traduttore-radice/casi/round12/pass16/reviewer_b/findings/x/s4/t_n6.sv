@@ -1,0 +1,1 @@
+module t_n6(input [15:0] v, output logic [3:0] y); typedef struct packed {logic [7:0] h, l;} p; p x; always_comb begin x.h = v[15:8]; x.l = v[7:0]; y = x.h[3:0] + x.l[7:4]; x = x + 1; y = y + x.l[3:0]; end endmodule

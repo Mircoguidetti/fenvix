@@ -1,0 +1,1 @@
+module t_r3(input [30:0] a0, input signed [16:0] a1, input signed [15:0] a2, output logic signed [31:0] y); logic signed [31:0] v1; logic signed [30:0] v0; always_comb begin v0 = a0; v1 = a1; v1 = a1 / v1[(3'(v0)) +: 7]; y = v1; end endmodule //S a0=2147483647,a1=128975,a2=0 //O y //W 0x489

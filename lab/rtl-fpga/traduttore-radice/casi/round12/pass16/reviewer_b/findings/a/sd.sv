@@ -1,0 +1,9 @@
+module t_s1(input clk, input [3:0] a, output logic [3:0] y); logic [1:0] m [2] = '{2'd1, 2'd0}; wire t = m[0][0]; always_ff @(posedge clk) m[0] <= a; always_ff @(posedge t) y <= y + 1; endmodule
+module t_s2(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] c = 7; function automatic logic f(input logic [3:0] x); return x > 5; endfunction wire t = f(c); always_ff @(posedge clk) c <= a; always_ff @(posedge t or posedge clk) y <= y + 1; endmodule
+module t_s3(input clk, input [3:0] a, output logic [3:0] y); logic q; initial q = 1; logic l = 0; always_latch if (!clk) l = q; wire g = clk | l; always_ff @(posedge g) y <= y + a; always_ff @(posedge clk) q <= a[0]; endmodule
+module t_s4(input clk, input [3:0] a, output logic [3:0] y); wire [7:0] k = 8'h80; wire t = |k; reg r = 0; always @(posedge clk) r <= a[0]; wire u = t & ~r; always_ff @(posedge u) y <= y + 1; endmodule
+module t_s5(input clk, input [3:0] a, output logic [3:0] y, output logic [3:0] z); logic [3:0] c; initial begin c = 1; c = 0; c = 3; end always @(c) z = z + 1; always_ff @(posedge c[1]) y <= y + 1; always_ff @(posedge clk) c <= a; endmodule
+module sub(input clk, input en, output reg q); initial q = 1; always @(posedge clk) if (en) q <= ~q; endmodule
+module t_s6(input clk, input [3:0] a, output logic [3:0] y); wire q1, q2; sub s1(clk, a[0], q1); sub s2(q1, a[1], q2); always_ff @(posedge q2) y <= y + 1; endmodule
+module t_s7(input clk, input [3:0] a, output logic [3:0] y); logic l; initial l = 1; always_latch if (clk) l = a[0]; wire [3:0] w = {4{l}} ^ 4'd6; always_ff @(posedge w[0] or negedge w[1]) y <= y + 3; endmodule
+module t_s8(input clk, input rst_n, input [3:0] a, output logic [3:0] y, output logic o); logic [2:0] por = 0; always_ff @(posedge clk) if (!(&por)) por <= por + 1; wire rn = &por & rst_n; assign o = rn; always_ff @(posedge clk or negedge rn) if (!rn) y <= 4'd9; else y <= y + a; endmodule

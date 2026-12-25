@@ -1,0 +1,1 @@
+module t_pc(input clk, input en, input [31:0] a, output logic signed [31:0] o); logic signed [31:0] y, x; always_comb begin y = -1; x = 32'sh80000000; end always_ff @(posedge clk) if (en) o <= x / y; endmodule

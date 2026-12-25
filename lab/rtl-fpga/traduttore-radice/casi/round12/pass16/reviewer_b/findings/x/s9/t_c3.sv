@@ -1,0 +1,1 @@
+module t_c3(input clk, input [7:0] a, b, output reg [7:0] p, q); integer i; always @(posedge clk) for (i = 0; i < 8; i = i + 1) p[i] <= a[7-i]; always @(*) for (i = 0; i < 8; i = i + 1) q[i] = b[i] ^ a[7-i]; endmodule //S clk=0,a=6,b=1;clk=1 //O p,q //W 60 61

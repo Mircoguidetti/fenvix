@@ -1,0 +1,3 @@
+module t_q1(input [30:0] a0, input signed [16:0] a1, output logic signed [31:0] y, output logic [6:0] d); logic signed [31:0] v1; always_comb begin v1 = a1; d = v1[(3'(a0)) +: 7]; y = 32'd0 | (a1 / v1[(3'(a0)) +: 7]); end endmodule //S a0=7,a1=128975 //O y,d //W 1161 111
+module t_q2(input [2:0] a0, input signed [16:0] a1, input [6:0] d, output logic [31:0] y); assign y = a1 / d; endmodule //S a0=7,a1=128975,d=111 //O y //W 1161 =0x489
+module t_q3(input [2:0] a0, input signed [16:0] a1, output logic [31:0] y); wire [31:0] v = 32'(a1); assign y = a1 / v[a0 +: 7]; endmodule //S a0=7,a1=128975 //O y //W 0x489

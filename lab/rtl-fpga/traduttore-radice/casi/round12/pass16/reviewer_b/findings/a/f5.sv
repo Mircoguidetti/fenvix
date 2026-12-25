@@ -1,0 +1,3 @@
+module t_u1(input signed [7:0] a, output i, r, output logic c); assign i = a inside {[8'h80:8'hbf]}; assign r = a >= 8'h20 && a <= 8'h90; wire j = a inside {[8'h20:8'h90]}; always_comb c = j; endmodule //S a=144;a=64;a=16;a=250 //O i,r,c //W 1 1 1 | 0 1 1 | 0 0 0 | 0 0 0
+module t_u2(input signed [7:0] a, output logic c); always_comb case (a) inside [8'h20:8'h90]: c = 1; default: c = 0; endcase endmodule //S a=144;a=64;a=16;a=250 //O c //W 1 1 0 0
+module t_u3(input signed [3:0] d, output ok); localparam logic [7:0] SPECIAL = 8'h0c; assign ok = d inside {SPECIAL, 8'h01}; endmodule //S d=12;d=1 //O ok //W 1 1

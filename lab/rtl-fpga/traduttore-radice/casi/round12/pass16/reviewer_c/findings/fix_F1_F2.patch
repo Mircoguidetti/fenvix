@@ -1,0 +1,32 @@
+--- front/netlist.py	2026-12-25 15:53:48.905556846 +0000
++++ front_fixed/netlist.py	2026-12-25 16:11:58.164073147 +0000
+@@ -292,7 +292,7 @@
+         if plain is None: return []
+         left = {x["loc"] for x in self.tree.at.values() if x["type"] == "DIVS"}; lost = {x["addr"] for x in plain.at.values() if x["type"] == "DIVS" and x["loc"] not in left}
+         if not lost: return []
+-        made, out, busy = {}, [], set()
++        made, out, busy, ranges = {}, [], set(), {}
+         for a in plain.active:
+             for n in a.get("stmtsp", []):
+                 for x in walk(n):
+@@ -302,7 +302,9 @@
+         def leaf(x, w, signed):
+             v = x.get("varScopep"); from_ = made.get(v, ())
+             if len(from_) != 1 or from_[0] is None or v in busy: return None
+-            busy.add(v); low, high = standard.span(plain, from_[0], leaf); busy.discard(v)
++            
++            if v not in ranges: busy.add(v); ranges[v] = standard.span(plain, from_[0], leaf); busy.discard(v)
++            low, high = ranges[v]
+             if low != high: return None
+             low &= (1 << w) - 1; return (low - (low >> w - 1 << w),) * 2 if signed else (low, low)
+         for a in plain.active:
+--- front/standard.py	2026-12-25 15:53:48.905556846 +0000
++++ front_fixed/standard.py	2026-12-25 16:13:05.820835118 +0000
+@@ -206,6 +206,7 @@
+     elif op in ("EXTEND", "EXTENDS", "SIGNED", "UNSIGNED"): low, high = a, b
+     elif op == "NEGATE": low, high = -b, -a
+     elif op == "COND": low, high = (a, b) if chosen[0] > 0 or chosen[1] < 0 else (c, d) if chosen == (0, 0) else (min(a, c), max(b, d))
++    elif op in SURE and not op.startswith('LOG') and not op.endswith('S') and min(a, c) < 0 and not all(t.struct(t.at.get(n[k][0].get('dtypep'), {})).get('signed') for k in ('lhsp', 'rhsp')): low, high = 0, 1
+     elif op in SURE:
+         (yes, no) = SURE[op](a, b, c, d); low, high = int(yes), int(not no)
+     elif op == "SEL" and number(n["lsbp"][0]) == 0: low, high = a, b

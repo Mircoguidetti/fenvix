@@ -1,0 +1,1 @@
+module t_c7(input clk, input [7:0] d, output reg [7:0] q); reg [7:0] t; task sw; input [7:0] x; begin t = {x[3:0], x[7:4]}; end endtask always @(posedge clk) begin sw(d); q <= t; sw(q); t = t + 1; end endmodule //S clk=0,d=18;clk=1 //O q //W 0 21

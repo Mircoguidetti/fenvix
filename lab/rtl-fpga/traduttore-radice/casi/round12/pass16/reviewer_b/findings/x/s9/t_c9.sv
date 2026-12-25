@@ -1,0 +1,1 @@
+module t_c9(input clk, input [7:0] d, output reg [7:0] q); always @(posedge clk) begin : b integer j; reg [7:0] v; v = d; for (j = 0; j < 8; j = j + 1) begin : l if (v[0] == 0) disable l; q[j] <= v[0]; v = v >> 1; end end endmodule //S clk=0,d=3;clk=1 //O q //W 0 3

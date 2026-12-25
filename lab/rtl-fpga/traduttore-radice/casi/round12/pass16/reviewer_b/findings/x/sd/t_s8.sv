@@ -1,0 +1,2 @@
+module sub(input clk, input en, output reg q); initial q = 1; always @(posedge clk) if (en) q <= ~q; endmodule
+module t_s8(input clk, input rst_n, input [3:0] a, output logic [3:0] y, output logic o); logic [2:0] por = 0; always_ff @(posedge clk) if (!(&por)) por <= por + 1; wire rn = &por & rst_n; assign o = rn; always_ff @(posedge clk or negedge rn) if (!rn) y <= 4'd9; else y <= y + a; endmodule

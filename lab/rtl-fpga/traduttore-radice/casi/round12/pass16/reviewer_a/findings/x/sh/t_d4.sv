@@ -1,0 +1,1 @@
+module t_d4(input clk, input [7:0] a, b, input [2:0] c, output reg [7:0] y, z); reg [7:0] tmp [2]; always @* begin y = 0; if (c[0]) begin tmp[0] = a; tmp[1] = tmp[0] + 1; y = tmp[1]; end end always @* begin z = 0; if (c[1]) begin tmp[0] = b; z = tmp[0]; end end endmodule

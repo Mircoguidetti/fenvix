@@ -1,0 +1,1 @@
+module t_c5(input clk, rst, set, d, output reg q); always @(posedge clk or negedge rst or negedge set) if (!rst) q <= 0; else if (!set) q <= 1; else q <= d; endmodule //S clk=0,rst=1,set=1,d=0;rst=0;set=0;rst=1;clk=1 //O q //W 0 0 0 0 1

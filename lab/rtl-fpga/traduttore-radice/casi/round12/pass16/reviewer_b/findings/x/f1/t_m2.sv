@@ -1,0 +1,1 @@
+module t_m2(input [1:0] sel, input [7:0] a, b, c, output [7:0] y); function [7:0] pick(input [1:0] s); case (s) 0: pick = a; 1: pick = b; 2: pick = c; default: pick = 8'h00; endcase endfunction reg [7:0] q; always @* q = pick(sel); assign y = q; endmodule //S sel=1,a=1,b=2,c=3;b=9;b=20;sel=0;sel=1 //O y //W 2 2 2 1 20

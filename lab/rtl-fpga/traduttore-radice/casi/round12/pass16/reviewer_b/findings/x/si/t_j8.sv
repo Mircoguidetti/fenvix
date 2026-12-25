@@ -1,0 +1,1 @@
+module t_j8(input clk, input [3:0] a, output logic [15:0] y); typedef logic [3:0] nib; nib t [4]; always_ff @(posedge clk) begin t <= '{0: a, 1: t[0], 2: t[1], default: t[2]}; end assign y = {t[3], t[2], t[1], t[0]}; endmodule

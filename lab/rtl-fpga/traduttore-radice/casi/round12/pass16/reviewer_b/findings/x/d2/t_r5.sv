@@ -1,0 +1,1 @@
+module t_r5(input [30:0] a0, input signed [16:0] a1, input signed [15:0] a2, output logic y, z); assign y = (! a2) < (a1 & a0); assign z = !a2; endmodule //S a0=2147483647,a1=128975,a2=0 //O y,z //W 1 1

@@ -1,0 +1,1 @@
+module t_nb1(input clk, input [1:0] i, input [3:0] d, output logic [15:0] y); logic [3:0] m[4]; logic [1:0] k; always @(posedge clk) begin k = i; m[k] <= d; k = k + 1; m[k] <= d + 1; k = 0; end assign y = {m[3], m[2], m[1], m[0]}; endmodule //S clk=0,i=1,d=2;clk=1;clk=0,i=3;clk=1 //O y //W 0 320 320 2323

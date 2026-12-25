@@ -1,0 +1,1 @@
+module t_s8(input clk, input [2:0] i, input [7:0] d, output logic [7:0] o); logic [7:0] m [4]; task wr(input [2:0] a, input [7:0] x); m[a] <= x; endtask always_ff @(posedge clk) wr(i, d); assign o = m[0] ^ m[1]; endmodule

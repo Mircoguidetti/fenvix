@@ -1,0 +1,1 @@
+module t_r1(input [30:0] a0, input signed [16:0] a1, input signed [15:0] a2, output logic signed [31:0] y); logic signed [31:0] v1; logic [15:0] v4; always_comb begin v1 = a1; v4 = a0; v1 = (((~| (a0 & a2)) * 32'($countones({a0, v4}))) | (a1 / v1[(3'(a0)) +: 7])); y = v1; end endmodule //S a0=2147483647,a1=128975,a2=0 //O y //W 0x4af

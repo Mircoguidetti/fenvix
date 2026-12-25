@@ -1,0 +1,1 @@
+module t_w3(input clk, input [3:0] g, output logic [3:0] y); function automatic logic [3:0] f(input logic [3:0] g); for (int i = 0; i < 4; i++) f[i] = ^(g >> i); endfunction always_ff @(posedge clk) y <= f(g); endmodule

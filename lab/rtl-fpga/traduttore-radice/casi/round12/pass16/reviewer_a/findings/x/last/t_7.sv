@@ -1,0 +1,1 @@
+module t_7(input clk, input [7:0] a, output logic [7:0] o); typedef enum logic [2:0] {A = 3'b001, B = 3'b010, C = 3'bxxx} e; e s; always_comb s = a[0] ? A : a[1] ? B : C; always_ff @(posedge clk) if (s == C) o <= 1; else o <= 2; endmodule

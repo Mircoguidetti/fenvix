@@ -1,0 +1,1 @@
+module t_d3(input clk, input [7:0] a, b, input [2:0] c, output reg [7:0] y, z); reg tmp = 1; always @* begin y = 0; if (c[0]) begin tmp = a[1]; y = {8{tmp}}; end end always @* begin z = 0; if (c[1]) begin tmp = b[0]; z = {7{tmp}}; end end reg q; always @(posedge clk or negedge y[0]) if (!y[0]) q <= 0; else q <= a[0]; endmodule

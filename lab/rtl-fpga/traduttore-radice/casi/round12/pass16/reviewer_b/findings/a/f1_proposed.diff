@@ -1,0 +1,2 @@
+23a24
+>         if p["type"] in ("ASSIGNW", "PIN") and hidden(p, at): note("a continuous assignment, or a port, with a function that reads other variables by itself: for the standard it is worked out again only when what is written in it changes, for Verilator and here always", p)

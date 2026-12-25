@@ -1,0 +1,62 @@
+--- a/front/netlist.py	2026-12-25 15:53:46.525765658 +0000
++++ b/front/netlist.py	2026-12-25 16:31:21.986991426 +0000
+@@ -32,7 +32,7 @@
+ NO_CLOCK = "fnx_every_tick"
+ MAX_TURNS = 4096  # edges of all the clocks before their pattern starts again
+ MAX_BEGINNINGS = 81   # ways of choosing the values that some variables have at the very beginning
+-MAX_EMPTY = 4     # wires that are tried as still empty in every combination; when they are more, one by one and all together
++MAX_EMPTY = 8     # wires that are tried as still empty in every combination; when they are more, one by one and all together
+ MAX_LOOKS = 2000   # wires worked out for the values that one signal may start from; after that it may start from anything
+ MAX_SURE = 12     # bits that something may depend on, when all their values are tried to see if it is always the same
+ MAX_ROUNDS = 32   # registers that start other registers, one after the other, in the same tick
+@@ -254,7 +254,7 @@
+         loose = self.undriven()
+         if loose: out.append((f"a wire, or some of its bits, that nothing gives a value to: it is z, or x, for the standard, 0 for Verilator and here: {first(self.names[v] for v in loose)}", set()))
+         twice = set().union(*(p.runner.rewritten for p in self.edge + self.comb if p.runner)); pulses = twice & self.starters() if twice else set()
+-        sooner = [(p, v) for p in self.comb if p.runner and p.node.get("keyword") != "cont_assign" for v in p.runner.reads & p.runner.writes.keys() if v in self.names]
++        sooner = [(p, v) for p in self.comb if p.runner and p.node.get("keyword") != "cont_assign" for v in p.runner.writes.keys() & self.names.keys() if self.shape(v) and v in (p.runner.taken if self.shape(v).dims else p.runner.reads)]
+         waits = {x["loc"] for x in walk(self.tree.written()) if x["type"] == "ASSIGNDLY"} if self.comb else set()
+         late = [(p, v) for p in self.comb for x in (walk(p.node) if waits else ()) if x["type"] == "ASSIGN" and x["loc"] in waits for v in self.tree.touches(x["lhsp"][0], "WR")]; woken = self.starters() if late else ()
+         late = [(p, v) for p, v in late if v in woken or v in self.written(p.node, "RD")]
+@@ -292,7 +292,7 @@
+         if plain is None: return []
+         left = {x["loc"] for x in self.tree.at.values() if x["type"] == "DIVS"}; lost = {x["addr"] for x in plain.at.values() if x["type"] == "DIVS" and x["loc"] not in left}
+         if not lost: return []
+-        made, out, busy = {}, [], set()
++        made, out, busy, seen = {}, [], set(), {}
+         for a in plain.active:
+             for n in a.get("stmtsp", []):
+                 for x in walk(n):
+@@ -302,7 +302,8 @@
+         def leaf(x, w, signed):
+             v = x.get("varScopep"); from_ = made.get(v, ())
+             if len(from_) != 1 or from_[0] is None or v in busy: return None
+-            busy.add(v); low, high = standard.span(plain, from_[0], leaf); busy.discard(v)
++            if v not in seen: busy.add(v); seen[v] = standard.span(plain, from_[0], leaf); busy.discard(v)   # each wire once: two uses of each one in a chain of n are 2 ** n
++            low, high = seen[v]
+             if low != high: return None
+             low &= (1 << w) - 1; return (low - (low >> w - 1 << w),) * 2 if signed else (low, low)
+         for a in plain.active:
+@@ -1521,7 +1522,11 @@
+                     if g.nodes[i][0] != "ref" or k[0] not in self.by_variable or k in still: continue
+                     if k not in made: made[k] = self.definition(*k)
+                     stack.append((k, made[k], False, False))
+-            while bad := [key for key, x, _ in order if still[key] is not None and fixed(x) != still[key]]: still.update(dict.fromkeys(bad))   # a wire that depends on itself was taken for 0: it has to come out as 0
++            again = True
++            while again:
++                again = False
++                for key, x, _ in order:
++                    if still[key] is not None and fixed(x) != still[key]: still[key] = None; again = True   # a wire that depends on itself was taken for 0: it has to come out as 0
+             return fixed(node)
+ 
+         for s in self.senses.values():
+--- a/front/standard.py	2026-12-25 15:53:46.525765658 +0000
++++ b/front/standard.py	2026-12-25 16:17:43.935734724 +0000
+@@ -208,6 +208,7 @@
+     elif op == "COND": low, high = (a, b) if chosen[0] > 0 or chosen[1] < 0 else (c, d) if chosen == (0, 0) else (min(a, c), max(b, d))
+     elif op in SURE:
+         (yes, no) = SURE[op](a, b, c, d); low, high = int(yes), int(not no)
++    elif op == "SEL" and a == b and (at := number(n["lsbp"][0])) is not None: low = high = a >> at & (1 << w) - 1; low = high = low - (low >> w - 1 << w if signed else 0)
+     elif op == "SEL" and number(n["lsbp"][0]) == 0: low, high = a, b
+     elif min(a, c) >= 0:
+         if op == "SHIFTL" and c == d < 64: low, high = a << c, b << c

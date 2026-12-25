@@ -1,0 +1,1 @@
+module t_ar1(input clk, input rst, input [3:0] d, output logic [3:0] q); logic rs; logic [3:0] r; initial begin rs = 0; r = 0; q = 0; end always @(posedge clk) begin rs = rst; r <= d; end always @(posedge rs or posedge clk) if (rs) q <= r; else q <= q + 1; endmodule //S clk=0,d=5,rst=1;clk=1;clk=0,d=6;clk=1;clk=0,d=7,rst=0;clk=1 //O q //W ?

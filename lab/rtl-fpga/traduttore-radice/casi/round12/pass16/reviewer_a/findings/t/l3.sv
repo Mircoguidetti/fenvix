@@ -1,0 +1,2 @@
+module lane #(parameter I = 0) (input clk, input [31:0] d, input [4:0] s, output logic [31:0] q); logic [31:0] m [8]; always_ff @(posedge clk) begin for (int i = 0; i < 8; i++) m[(i + I) % 8] <= i == s ? d : m[(i + I + 1) % 8]; end assign q = m[I % 8]; endmodule
+module t(input clk, input [31:0] d, input [4:0] s, output [31:0] o); wire [31:0] q [128]; for (genvar g = 0; g < 128; g++) lane #(g) u(.clk, .d(g ? q[g-1] : d), .s, .q(q[g])); assign o = q[127]; endmodule

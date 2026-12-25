@@ -41,6 +41,17 @@ def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", 
     return folder
 
 
+def preprocessed(files, defines=()):
+    """the text of the source after `ifdef and `include, as [(line of the file, text)], without comments"""
+    cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "-E", *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
+    out, line = [], 1
+    for x in subprocess.run(cmd, capture_output=True, text=True, errors="replace").stdout.split("\n"):
+        m = re.match(r'`line (\d+) "', x)
+        if m: line = int(m.group(1))
+        else: out.append((line, x)); line += 1
+    return out
+
+
 def customer(files, top, defines=(), options=(), unrolled=True):
     """(places of the loops, tree) of a model without public variables. unrolled: the loops too, whose tree is large; without them, in their place, the tree after the pass `active`. They are those that are still loops after the pass `unroll`: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
     comments in the source). With --public-flat-rw no loop is unrolled, not even a plain `for (int i...)`, and `life-post` is wrong on all of them: section 3 of the plan says it once for all.
@@ -129,7 +140,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = turns = None   # what is worked out only when it is needed
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""

@@ -1,0 +1,1 @@
+module t_a1(input clk, input a, output logic y, output logic s); initial s = 0; always @(posedge clk) s <= ~s; always @(s) y = s ? a : 0; endmodule //S clk=0,a=1;clk=1;a=0;clk=0;clk=1;clk=0;a=1;clk=1;a=0 //O y,s //W y 0 1 1 1 0 0 0 1 1 ... s changes at 2nd,5th,8th; at 8th s=0? recompute: s:0 1 1 1 0 0 0 1 1; y at8= a=1

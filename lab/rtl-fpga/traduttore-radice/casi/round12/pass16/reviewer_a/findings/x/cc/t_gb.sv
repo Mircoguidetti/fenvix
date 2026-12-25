@@ -1,0 +1,1 @@
+module t_gb(input clk, input [7:0] a, output reg [7:0] o); wire [7:0] v [3:0]; genvar i; generate for (i = 0; i < 4; i = i + 1) assign v[i] = a >> i; endgenerate integer k; always @(*) begin o = 0; for (k = 0; k < 4; k = k + 1) o = o + v[k]; end endmodule

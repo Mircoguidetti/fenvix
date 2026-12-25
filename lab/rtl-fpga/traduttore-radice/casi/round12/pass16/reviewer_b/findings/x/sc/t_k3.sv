@@ -1,0 +1,1 @@
+module t_k3(input clk, input [3:0] a, output logic [3:0] y, output logic v); logic [3:0] c; always_ff @(posedge clk) begin c <= c + 1; v <= 0; if (c == a) begin v <= 1; c <= 0; end end always_ff @(posedge v) y <= y + c; endmodule

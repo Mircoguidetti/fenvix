@@ -1,0 +1,1 @@
+module t_i6(input signed [7:0] a, output signed [7:0] y, z, w, output [7:0] m); assign y = a / 8'sd4; assign z = a / 4; assign w = a / 8'd4; assign m = a % 4; endmodule //S a=249 //O y,z,w,m //W ff(-1) ff 3e fd(-3)

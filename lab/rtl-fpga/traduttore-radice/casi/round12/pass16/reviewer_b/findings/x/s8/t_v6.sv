@@ -1,0 +1,1 @@
+module t_v6(input [3:0] a, output logic [3:0] y, output logic [2:0] i); always_comb begin y = 0; for (i = 0; i < 4; i = i + 1) if (a[i]) begin y = i + 1; break; end end endmodule //S a=4;a=0;a=9 //O y,i //W 3 2 | 0 4 | 1 0

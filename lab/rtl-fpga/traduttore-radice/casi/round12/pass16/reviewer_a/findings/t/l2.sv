@@ -1,0 +1,1 @@
+module t(input clk, input [1023:0] a, input [5:0] r, c, output logic [1023:0] o); always_ff @(posedge clk) for (int i = 0; i < 32; i++) for (int j = 0; j < 32; j++) o[(i * 32 + j) % 1024] <= a[(j * 32 + i) % 1024] ^ o[(i * 32 + j + 1) % 1024]; endmodule

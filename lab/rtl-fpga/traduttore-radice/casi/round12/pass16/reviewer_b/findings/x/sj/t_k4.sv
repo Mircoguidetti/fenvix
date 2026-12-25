@@ -1,0 +1,1 @@
+module t_k4(input a, output [15:0] y, z, w); parameter signed P = 8'hff; localparam int X = 8'shff; localparam logic signed [7:0] A = 4'sd9; assign y = P; assign z = X; assign w = A; endmodule //S a=0 //O y,z,w //W ffff ffff fff9

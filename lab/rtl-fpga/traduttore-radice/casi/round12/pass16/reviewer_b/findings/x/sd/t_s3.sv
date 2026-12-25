@@ -1,0 +1,1 @@
+module t_s3(input clk, input [3:0] a, output logic [3:0] y); logic q; initial q = 1; logic l = 0; always_latch if (!clk) l = q; wire g = clk | l; always_ff @(posedge g) y <= y + a; always_ff @(posedge clk) q <= a[0]; endmodule

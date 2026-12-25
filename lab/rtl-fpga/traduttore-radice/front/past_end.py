@@ -4,6 +4,7 @@ bits, and Verilator says over all the inputs which ones go past the end. No comp
   python3 -I past_end.py COUNT SEED [PART/PARTS] [JOBS]      prints the writes without a note, and the totals (a note that was not needed is only counted: it may be careful)"""
 import os
 import random
+import resource
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,7 @@ import check  # noqa: E402
 import netlist  # noqa: E402
 import tree  # noqa: E402
 
+MEMORY = 3 << 30   # for each program
 WRITES, FIRST = 24, 4   # writes in each circuit; line of the first one
 MAIN = '#include "Vt.h"\n#include <cstdio>\nint main() { auto* t = new Vt; unsigned o = 0; for (int x = 0; x < 512; x++) { t->p = x & 7; t->q = x >> 3 & 15; t->r = x >> 7; t->eval(); o |= t->ov; } printf("%u", o); }\n'
 
@@ -35,10 +37,11 @@ def circuits(r):
         size, loop = r.choice((2, 4, 8, 8, 16)), r.random() < .4; e = position(r, r.choice((1, 1, 2, 2, 3)), loop)
         what, where = r.choice(((f"logic [7:0] m{k} [{size}]", "[E]"), (f"logic [7:0] m{k} [{size}]", "[E][3:0]"), (f"logic [{size-1}:0] m{k}", "[E]"), (f"st [{size-1}:0] m{k}", "[E].b"), (f"logic [{size-1}:0][7:0] m{k}", "[E]"),
                                 (f"logic [7:0] m{k} [3][{size}]", "[1][E]")))
-        before = (f"for (int i = 0; i < {r.choice((2, 4, 8))}; i++) " if loop else "") + r.choice(("", "", "", f"if ({position(r, 1, loop)} < {size}) ", f"if ({e} < {size}) ", f"if (r != {r.randrange(4)}) "))
-        lines.append(f"{what}; always_ff @(posedge clk) {before}m{k}{where.replace('E', e)} <= d;"); over.append(f"ov[{k}] = 0; {before}if ({{8'b0, {{{e}}}}} >= {size}) ov[{k}] = 1;")
+        before = (f"if ({r.choice(('p == 3', 'p != 3', 'p >= 3', 'p < 3'))}'h{r.randrange(8)}) " if r.random() < .2 else "") + (f"for (int i = 0; i < {r.choice((2, 4, 8))}; i++) " if loop else "") + r.choice(("", "", "", f"if ({position(r, 1, loop)} < {size}) ", f"if ({e} < {size}) ", f"if (r != {r.randrange(4)}) "))
+        write = f"{before}m{k}{where.replace('E', e)} <= d;"; lines.append(f"{what}; " + (f"task automatic w{k}; {write} endtask always_ff @(posedge clk) w{k}();" if r.random() < .25 else f"always_ff @(posedge clk) {write}")); over.append(f"ov[{k}] = 0; {before}if ({{8'b0, {{{e}}}}} >= {size}) ov[{k}] = 1;")   # as a number without a sign: a negative one is past the end too
         read.append(f"8'(^{{m{k}{'[1]' if '[3][' in what else ''}[p[0]]}})")
-    text = lambda out, last: f"typedef struct packed {{logic a; logic [2:0] b;}} st;\nmodule t(input clk, input [2:0] p, input [3:0] q, input [1:0] r, input [7:0] d, output logic {out});\n localparam K = 3; localparam [3:0] L = 6;\n" + "\n".join(lines) + f"\n{last}\nendmodule\n"   # noqa: E731
+    signs = [r.choice(("", "signed ")) for _ in range(2)]
+    text = lambda out, last: f"typedef struct packed {{logic a; logic [2:0] b;}} st;\nmodule t(input clk, input {signs[0]}[2:0] p, input {signs[1]}[3:0] q, input [1:0] r, input [7:0] d, output logic {out});\n localparam K = 3; localparam [3:0] L = 6;\n" + "\n".join(lines) + f"\n{last}\nendmodule\n"   # noqa: E731
     return text("[7:0] o", f"always_comb o = {' ^ '.join(read)};"), text(f"[{WRITES-1}:0] ov", "always_comb begin " + "\n".join(over) + " end"), lines
 
 
@@ -64,9 +67,12 @@ def one(seed):
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
+def limited(): resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY))   # with some of these circuits Verilator takes all the memory that there is
+
+
 def main(a):
     count, seed = int(a[0]), int(a[1]); part, parts = map(int, a[2].split("/")) if len(a) > 2 else (0, 1); total = [0, 0, 0, 0]
-    with ProcessPoolExecutor(int(a[3]) if len(a) > 3 else 4) as pool:
+    with ProcessPoolExecutor(int(a[3]) if len(a) > 3 else 4, initializer=limited) as pool:
         for *numbers, text in pool.map(one, range(seed + part, seed + count, parts)):
             total = [x + y for x, y in zip(total, numbers)]
             if text: print(text.strip(), flush=True)

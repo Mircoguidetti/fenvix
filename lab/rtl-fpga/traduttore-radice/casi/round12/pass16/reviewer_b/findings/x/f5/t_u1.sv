@@ -1,0 +1,1 @@
+module t_u1(input signed [7:0] a, output i, r, output logic c); assign i = a inside {[8'h80:8'hbf]}; assign r = a >= 8'h20 && a <= 8'h90; wire j = a inside {[8'h20:8'h90]}; always_comb c = j; endmodule //S a=144;a=64;a=16;a=250 //O i,r,c //W 1 1 1 | 0 1 1 | 0 0 0 | 0 0 0

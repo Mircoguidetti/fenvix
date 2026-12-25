@@ -1,0 +1,1 @@
+module t_pa(input clk, input en, input [31:0] a, output logic signed [31:0] o); wire signed [31:0] y [2]; assign y[0] = -1; assign y[1] = 1; wire signed [31:0] x = 32'sh80000000;always_ff @(posedge clk) if (en) o <= x / y[0]; endmodule

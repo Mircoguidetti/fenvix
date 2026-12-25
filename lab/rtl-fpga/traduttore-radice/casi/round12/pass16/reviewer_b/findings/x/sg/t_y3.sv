@@ -1,0 +1,1 @@
+module t_y3(input clk, input [2:0] i, input [7:0] d, output logic [7:0] y); logic [7:0] m [8]; always_ff @(posedge clk) begin for (int k = 0; k < 8; k++) if (k == i) m[k] <= d; end assign y = m[1]; endmodule

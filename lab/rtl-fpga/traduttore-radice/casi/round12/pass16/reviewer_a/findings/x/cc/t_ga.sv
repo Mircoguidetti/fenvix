@@ -1,0 +1,1 @@
+module t_ga(input clk, input [7:0] a, output reg [7:0] o); task inc; output [7:0] r; integer n; begin n = n + 1; r = n; end endtask reg [7:0] t; always @(posedge clk) begin inc(t); o <= t; end endmodule

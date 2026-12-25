@@ -1,0 +1,1 @@
+module t_kb(input clk, input [3:0] a, output logic [3:0] y, output logic p); logic [3:0] s = 5; always_comb begin p = 0; if (s == 5) p = 1; y = s; end always_ff @(posedge clk) if (p) s <= a; endmodule

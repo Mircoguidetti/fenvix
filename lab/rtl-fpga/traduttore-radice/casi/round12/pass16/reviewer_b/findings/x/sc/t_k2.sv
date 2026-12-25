@@ -1,0 +1,1 @@
+module t_k2(input clk, rst, input [3:0] a, output logic [3:0] y); logic r2; always_ff @(posedge clk) r2 <= rst; wire ar = r2 | rst; always_ff @(posedge clk or posedge ar) if (ar) y <= 1; else y <= y + a; endmodule

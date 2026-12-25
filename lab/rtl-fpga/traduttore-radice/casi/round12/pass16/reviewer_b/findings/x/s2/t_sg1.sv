@@ -1,0 +1,1 @@
+module t_sg1(input signed [3:0] a, input [3:0] b, output y, output signed [7:0] z, output [7:0] w); assign y = a < b; assign z = a >>> 1; assign w = (a >>> 1) + b; endmodule //S a=8,b=1;a=15,b=2 //O y,z,w //W y 0 0 ; z fc ff; w 5 9

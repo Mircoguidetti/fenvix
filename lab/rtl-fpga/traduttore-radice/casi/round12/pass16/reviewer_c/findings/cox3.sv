@@ -1,0 +1,13 @@
+module cox3(input clk, input signed [31:0] xi, yi, zi, output logic signed [31:0] o);
+ wire signed [31:0] x0 = xi, y0 = yi, z0 = zi;
+ wire signed [31:0] x1, y1, z1; stage #(0, 32'd843314856) s0(x0, y0, z0, x1, y1, z1);
+ wire signed [31:0] x2, y2, z2; stage #(1, 32'd421657428) s1(x1, y1, z1, x2, y2, z2);
+ wire signed [31:0] x3, y3, z3; stage #(2, 32'd210828714) s2(x2, y2, z2, x3, y3, z3);
+ wire signed [31:0] scale = zi; wire signed [31:0] q = x3 / scale;
+ always_ff @(posedge clk) o <= q;
+endmodule
+module stage #(parameter int I = 0, parameter signed [31:0] T = 0)(input signed [31:0] x, y, z, output signed [31:0] xo, yo, zo);
+ assign xo = z[31] ? x + (y >>> I) : x - (y >>> I);
+ assign yo = z[31] ? y - (x >>> I) : y + (x >>> I);
+ assign zo = z[31] ? z + T : z - T;
+endmodule

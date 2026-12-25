@@ -18,7 +18,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == a-caso ]]; then
     python3 -I "$RADICE/casi/a-caso/corri.py" "$modo" "$quanti" "$seme" "$1/$2" 4 || esito=1; continue
   fi
-  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED", "scale", "past COUNT SEED" (COUNT for each part);
+  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED" (COUNT for each part), "scale", "past COUNT SEED" (COUNT in all, as for fuzz);
   # "plain off", "plain on" (the usual one) or "plain all": the lines after it are not, or are, also compared with a model that has no public variables (check.PLAIN), and with one made with -O0 too (check.WITHOUT)
   if [[ "$elenco" == plain ]]; then if [[ "$modo" == on ]]; then unset FRONT_PLAIN; elif [[ "$modo" == all ]]; then export FRONT_PLAIN=all; else export FRONT_PLAIN=0; fi; continue; fi
   if [[ "$elenco" == known ]]; then python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi

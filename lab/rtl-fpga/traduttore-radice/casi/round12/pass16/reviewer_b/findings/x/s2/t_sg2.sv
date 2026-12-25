@@ -1,0 +1,1 @@
+module t_sg2(input signed [3:0] a, input s, output logic y, output signed [7:0] z); always_comb case (a) -1: y = 1; 4'b1000: y = 1; default: y = 0; endcase assign z = s ? a : 4'sd3; endmodule //S a=15,s=1;a=8;a=7 //O y,z //W case mixed sign: 4'b1000 unsigned so all unsigned 32b: -1=ffffffff vs a=0f -> 0; 8 ->1; 7->0

@@ -1,0 +1,1 @@
+module t_y1(input [7:0] g, input [2:0] k, output [7:0] y); function automatic [7:0] f(input [7:0] g, input [2:0] k); f = 0; for (int i = 0; i < 8; i++) if (i <= k) f[i] = g[7-i]; endfunction assign y = f(g, k); endmodule

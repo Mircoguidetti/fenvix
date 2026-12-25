@@ -1,0 +1,11 @@
+// the reset of a block, made from the status bits of the chip, that the outputs show too
+module t(input clk, input [7:0] a, output logic [7:0] o, output [7:0] led);
+  logic [3:0] ok = 4'hf;                       // supplies and clocks that are good
+  always_ff @(posedge clk) ok <= a[3:0];
+  wire vdd_ok = ok[0], pll_ok = ok[1], ext_ok = ok[2], cfg_ok = ok[3];
+  wire fault = ^(ok + a[3:0]) | (ok[0] & ~a[0]);
+  wire busy  = |(ok & ~a[3:0]) ^ (a[1] & a[2]);
+  wire rst_n = vdd_ok & pll_ok & ext_ok & cfg_ok & ~fault & ~busy;
+  always_ff @(negedge rst_n) o <= o + 1;   // how many resets
+  assign led = {fault, busy, fault ^ busy, fault & a[3], busy | a[4], fault | busy, busy & a[5], fault ^ a[6]};
+endmodule

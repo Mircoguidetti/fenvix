@@ -1,0 +1,1 @@
+module t_i3(input signed [3:0] a, input [5:0] b, output logic y, z); always_comb begin y = 0; unique case (a) 6'd15: y = 1; default: ; endcase z = 0; if (a > b) z = 1; end endmodule //S a=15,b=14 //O y,z //W 1 1

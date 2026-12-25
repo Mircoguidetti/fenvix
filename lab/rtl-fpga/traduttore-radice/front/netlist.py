@@ -6,6 +6,7 @@ Every variable is an input, a register (written by a process that starts on an e
   inputs   the inputs change, and with them the resets that come from outside
   edge     the clock moves: the outputs are read just before, the processes on that edge give the next values
 In a circuit whose edges are all on inputs, `start` leaves everything as it is and costs nothing."""
+import functools
 import itertools
 import os
 import random
@@ -20,7 +21,7 @@ import calendario  # noqa: E402
 import fnx2  # noqa: E402
 from early import early  # noqa: E402
 from execute import SMALLEST, Runner, State, after, overflows  # noqa: E402
-from graph import Graph  # noqa: E402
+from graph import Graph, ones  # noqa: E402
 from moment import MAX_ARRAY_BITS, Loop, Moment, Views  # noqa: E402
 from schedule import TEMPORARY, Schedule  # noqa: E402
 import standard  # noqa: E402
@@ -32,13 +33,19 @@ MAX_PORTS = 4     # above this an array of registers is not a memory
 NO_CLOCK = "fnx_every_tick"
 MAX_TURNS = 4096  # edges of all the clocks before their pattern starts again
 MAX_BEGINNINGS = 81   # ways of choosing the values that some variables have at the very beginning
-MAX_EMPTY = 4     # wires that are tried as still empty in every combination; when they are more, one by one and all together
-MAX_LOOKS = 2000   # wires worked out for the values that one signal may start from; after that it may start from anything
+MAX_EMPTY = 7     # wires that are tried as still empty in every combination; when they are more, one by one, two by two, all together, all but one, and in EMPTY_TRIES combinations at random
+EMPTY_TRIES = 128
+MAX_LOOKS = 6000   # wires worked out for the values that one signal may start from; after that it may start from anything
 MAX_SURE = 12     # bits that something may depend on, when all their values are tried to see if it is always the same
 MAX_ROUNDS = 32   # registers that start other registers, one after the other, in the same tick
 EDGES = {"POS", "NEG", "BOTH", "CHANGED"}
 
 EVERYWHERE = " (in all its models)"   # end of a remark
+
+
+def some(names):
+    """the first three, and how many others there are: who reads has to know that they are not all"""
+    names = sorted(names); return ", ".join(names[:3]) + (f", and {len(names) - 3} more" if len(names) > 3 else "")
 
 
 class Process:
@@ -73,7 +80,7 @@ class Netlist:
         """fate: function that says what Verilator has made of the divisions, {place: word} (tree.divisions); it is called only if needed.
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
-        self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed = clocks, None, None, None, {}, None
+        self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest = clocks, None, None, None, {}, None, None
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
         self.edge, self.comb, self.initial, self.senses, self.statics, self.closed = [], [], [], {}, 0, {}
@@ -92,7 +99,7 @@ class Netlist:
             s = tree.shape(tree.variables[v][1]["dtypep"])
             if s is None: raise Stop(f"port {n}: its type is not made of bits")
             if n in self.clocks and (s.width != 1 or s.dims): raise Stop(f"clock {n}: it is wider than one bit")
-        self.begun, self.leftover, self.unsure_starts, self.divided, self.smallest, self.zeros = [], [], set(), set(), set(), set()   # smallest: places of the divisions that may be of the smallest number by -1; zeros: (place, above, below) of those that may be 0 / 0
+        self.begun, self.leftover, self.unsure_starts, self.divided, self.smallest, self.zeros, self.overflowing = [], [], set(), set(), set(), set(), set()   # overflowing: lines of those that are of the smallest number by -1 for sure; smallest: places of the divisions that may be of the smallest number by -1; zeros: (place, above, below) of those that may be 0 / 0
         self.looped = set()   # wires of a loop of logic, that keep their value like a latch
         self.starts_of, self.by_index, self.touched, self.ends = (None, {}), None, {}, {}   # ends: what `driven` has worked out
         self.fine, self.latches, self.read_latches, self.checked, self.fates, self.push_memo, self.wires, self.looked = False, set(), set(), set(), None, {}, {}, {}
@@ -159,10 +166,10 @@ class Netlist:
 
     def all_remarks(self):
         """[(what whoever uses the circuit has to know, the variables it is about, the models of Verilator that it is about, as in Tree.doubts, or None for any of them)]: the places where the standard leaves a choice, or the C++ of Verilator is wrong, and a model made with other options may have other values"""
-        everybody = [p for p in self.edge + self.comb + self.initial if p.runner]; out = []; first = lambda x: ", ".join(sorted(x)[:3]); written = lambda ps: {v for p in ps for v in p.runner.writes}   # noqa: E731
+        everybody = [p for p in self.edge + self.comb + self.initial if p.runner]; out = []; first = some; written = lambda ps: {v for p in ps for v in p.runner.writes}   # noqa: E731
         called = lambda names: {v for v, n in self.names.items() if n in names}   # noqa: E731
         if self.raced: out.append((f"{len(self.raced)} values that depend on the order that Verilator gives to the processes: {first(self.names[v] for v in self.raced)}", self.raced))
-        if self.begun: out.append((f"processes that start before the first clock edge, because their signal is active from the beginning: {', '.join(self.begun[:3])}", written(p for p in self.edge if place(p.node) in self.begun)))
+        if self.begun: out.append((f"processes that start before the first clock edge, because their signal is active from the beginning: {some(self.begun)}", written(p for p in self.edge if place(p.node) in self.begun)))
         lost = self.lost_starts()
         if lost: out.append((f"processes that start before the first clock edge with -O0, because their signal is active from the beginning; the usual Verilator knows that it never changes and takes them away: {first({x for x, _ in lost})}", {v for _, vs in lost for v in vs}, {"only with -O0"}))
         soon = self.early_reads()
@@ -191,8 +198,9 @@ class Netlist:
             out.append((f"a division of a value by itself, that Verilator has written as 1 before the tree is read, also for 0; with -O0 it may give 0 there: {first(lines)}", written({*lost, *gone}), {"only with -O0"}))
         joined = {x: models for x, a, b in sorted(self.zeros) if x in at and (models := self.tree.gone(x)) and self.always_equal(a, b)}
         if joined: out.append((f"a division of two registers that always have the same value: Verilator may keep only one of them and write 1, also for 0 / 0, that here is 0: {first({place({'loc': x}) for x in joined})}", written(p for x in joined for p in at[x]), set().union(*joined.values())))
-        folded = self.folded()
-        if folded: out.append((f"the smallest number divided by -1, both never changing: Verilator works it out by itself and gives it back, with -O0 it is 0: {first({x for x, _ in folded})}", set().union(*(vs for _, vs in folded)), {"only with -O0"}))
+        for kind, found in self.unfolded().items():
+            what = "the smallest number divided by -1, at least one of the two never changing: Verilator may work it out by itself and give it back, with -O0 it is 0" if kind == "divs" else "bits read past the end of a vector, at a position that never changes: Verilator works them out by itself, with -O0 it reads what lies beyond"
+            out.append((f"{what}: {first({x for x, _ in found})}", set().union(*(vs for _, vs in found)), {"only with -O0"}))
         whole = {place({"loc": x}) for x in self.smallest}
         if whole: out.append((f"a division with a sign, of numbers that change: the smallest number divided by -1 is 0 for Verilator and here, for the standard it is the smallest number again: {first(whole)}", set()))
         tables = {x: models for x in self.smallest if x in at and (models := self.tree.gone(x, True))}
@@ -246,7 +254,7 @@ class Netlist:
             out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), about or (written(lines.get(line, ())) if known else about), set(models)))   # names: None is what goes into no variable, as what is printed. The line only for the variables that Verilator has made for itself: other things may be written on it
         self.wrong = {v for v, models in wrong.items() if len(models) == 3} | kept; texts = {}
         for p in everybody:
-            if any(x.endswith(SMALLEST) for x in p.runner.odd): self.wrong |= p.runner.writes.keys()
+            if any(x.endswith(SMALLEST) for x in p.runner.odd) or any(x and place({"loc": x}) in self.overflowing for x in self.places(p)): self.wrong |= p.runner.writes.keys()
         apart = {}   # where Verilator and this circuit do the same thing, and the standard says another one: these explain no difference
         for p in everybody:
             for x, where in p.runner.against.items(): apart.setdefault(x, set()).update(where)
@@ -254,7 +262,7 @@ class Netlist:
         loose = self.undriven()
         if loose: out.append((f"a wire, or some of its bits, that nothing gives a value to: it is z, or x, for the standard, 0 for Verilator and here: {first(self.names[v] for v in loose)}", set()))
         twice = set().union(*(p.runner.rewritten for p in self.edge + self.comb if p.runner)); pulses = twice & self.starters() if twice else set()
-        sooner = [(p, v) for p in self.comb if p.runner and p.node.get("keyword") != "cont_assign" for v in p.runner.reads & p.runner.writes.keys() if v in self.names]
+        sooner = [(p, v) for p in self.comb if p.runner and p.node.get("keyword") != "cont_assign" for v in p.runner.writes.keys() & self.names.keys() if self.shape(v) and v in (p.runner.sooner if self.shape(v).dims else p.runner.reads)]
         waits = {x["loc"] for x in walk(self.tree.written()) if x["type"] == "ASSIGNDLY"} if self.comb else set()
         late = [(p, v) for p in self.comb for x in (walk(p.node) if waits else ()) if x["type"] == "ASSIGN" and x["loc"] in waits for v in self.tree.touches(x["lhsp"][0], "WR")]; woken = self.starters() if late else ()
         late = [(p, v) for p, v in late if v in woken or v in self.written(p.node, "RD")]
@@ -266,7 +274,7 @@ class Netlist:
         return [(*x, None)[:3] for x in out] + [(x, written(ps), None) for x, ps in sorted(texts.items(), key=lambda x: x[0])]
 
     def fixed(self, v):
-        """some bits of a wire never change, and they are not worth what the `initial` has given them"""
+        """some bits of a wire never change, as far as many values of what they are made of can say, and they are not worth what the `initial` has given them"""
         g = self.g
         for low, w in {x for p in self.by_variable[v] if p.runner for x in p.runner.writes.get(v, ())}:
             try: x = self.free.resolve(g.make("ref", w, (), (v, low)))
@@ -275,8 +283,15 @@ class Netlist:
             for y in g.nodes[x][2] if g.nodes[x][0] == "concat" else (x,):
                 at -= g.width(y)
                 k = g.value(y); bits = sum(map(g.width, leaves := tuple(sorted(g.support(y))))) if k is None else 0
-                if k is None and bits <= MAX_SURE and len(found := set(g.table(y, leaves, bits))) == 1: k = found.pop()   # `en ? 0 : en`: always the same, but not written as a number
-                if k is not None and k != g.value(self.constant_bits(v, at, g.width(y))): return True
+                if k is not None: same = ones(g.width(y))
+                elif bits <= MAX_SURE: found = g.table(y, leaves, bits); k = found[0]; same = functools.reduce(lambda a, b: a & ~(b ^ k), found, ones(g.width(y)))   # `en ? 0 : en`: always the same, but not written as a number
+                else:   # too many to try them all: the bits that some values have never changed
+                    r, k, same = random.Random(1), 0, ones(g.width(y))
+                    for n in range(2 * SAMPLES):
+                        def leaf(i, n=n): w = g.width(i); a, b = r.getrandbits(w), r.getrandbits(w); return (0, ones(w), a, b, a & b, a | b)[n if n < 2 else n % 6]   # noqa: E704
+                        x = g.compute(y, {}, leaf); k = x if n == 0 else k; same &= ~(x ^ k)
+                        if not same: break
+                if (k ^ g.value(self.constant_bits(v, at, g.width(y)))) & same: return True
         return False
 
     def notes(self): return [x for x, *_ in self.remarks()]
@@ -285,35 +300,45 @@ class Netlist:
         """these signals depend on bits read past the end of a vector: every model of Verilator finds there what it has put next to it"""
         good = self.affected({v for x, vs, _ in self.remarks() if "read past the end of a vector" in x for v in vs}); return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
 
-    def folded(self):
-        """[(place, variables)] of the divisions of the smallest number by -1 that Verilator has worked out by itself, following the wires that never change: with -O0 it does not follow them, the circuit does the division
-        and it is 0. The tree of -O0 still has them; both operands have to be able to have those values, and one of them has to be known"""
-        self.tree.doubts(); plain = self.tree.plain
-        if plain is None: return []
-        left = {x["loc"] for x in self.tree.at.values() if x["type"] == "DIVS"}; lost = {x["addr"] for x in plain.at.values() if x["type"] == "DIVS" and x["loc"] not in left}
-        if not lost: return []
-        made, out, busy = {}, [], set()
-        for a in plain.active:
-            for n in a.get("stmtsp", []):
-                for x in walk(n):
-                    if x["type"].startswith("ASSIGN"):
-                        for v in plain.touches(x["lhsp"][0], "WR"): made.setdefault(v, []).append(x["rhsp"][0] if x["lhsp"][0]["type"] == "VARREF" else None)
+    def plainest(self):
+        """the circuit made from the tree of -O0, as far as the first evaluation, or None if it stops: the wires that never change are still there, where the usual Verilator has already put their value"""
+        if self.known_plainest is None:
+            try: other = Netlist(self.tree.plain, self.given, None, False, False, True); other.attempt(other.prepare); self.known_plainest = [other]
+            except (Stop, Loop, RecursionError): self.known_plainest = [None]
+        return self.known_plainest[0]
 
-        def leaf(x, w, signed):
-            v = x.get("varScopep"); from_ = made.get(v, ())
-            if len(from_) != 1 or from_[0] is None or v in busy: return None
-            busy.add(v); low, high = standard.span(plain, from_[0], leaf); busy.discard(v)
-            if low != high: return None
-            low &= (1 << w) - 1; return (low - (low >> w - 1 << w),) * 2 if signed else (low, low)
-        for a in plain.active:
-            for n in a.get("stmtsp", []):
-                inside, called = [n], set()
-                while inside:
-                    for x in walk(inside.pop()):
-                        if x["type"] == "CCALL" and x["funcp"] not in called: called.add(x["funcp"]); inside.append(plain.at[x["funcp"]])
-                        if x.get("addr") not in lost or (w := plain.shape(x["dtypep"]).width) not in (32, 64): continue
-                        above, below = (standard.span(plain, x[k][0], leaf) for k in ("lhsp", "rhsp")); worst = -(1 << w - 1)
-                        if worst in above and below[0] <= -1 <= below[1] and (above[0] == above[1] or below[0] == below[1]): out.append((place(x), self.same_writes(n)))
+    def unfolded(self):
+        """{what: [(place, variables)]} for what Verilator has worked out by itself, following the wires that never change, while with -O0 the C++ of the circuit does it, and finds something else: the smallest number divided
+        by -1 and the bits past the end of a vector. The values are those that this translator finds in the tree of -O0, not what can be read in a single expression"""
+        self.tree.doubts(); plain = self.tree.plain
+        if plain is None: return {}
+        moves = lambda t, x: x["type"] == "SEL" and number(x["lsbp"][0]) is None or x["type"] == "DIVS"   # noqa: E731
+        left = {(x["type"], x["loc"]) for x in self.tree.at.values() if moves(self.tree, x)}; lost = {(x["type"], x["loc"]) for x in plain.at.values() if moves(plain, x)} - left
+        if not lost: return {}
+        other = self.plainest(); out = {}
+        if other is None:   # not known: it may be any of them
+            for a in plain.active:
+                for n in a.get("stmtsp", []): out.setdefault("divs", []).extend((place(x), self.same_writes(n)) for x in walk(n) if x["type"] == "DIVS" and ("DIVS", x["loc"]) in lost)
+            return {k: x for k, x in out.items() if x}
+        g, ours = other.g, {n: v for v, n in self.names.items()}
+
+        def always(x):
+            try: return g.value(x) if g.value(x) is not None else g.value(other.free.resolve(x))
+            except (Stop, Loop): return None
+        everybody = other.edge + other.comb + other.initial; other.known_needs = None   # downstream has to see also those that nobody has needed yet
+        for p in everybody:
+            try: other.run(p) if p.end is None and p.runner is None else None
+            except (Stop, Loop, RecursionError): pass
+        for p in everybody:
+            for n, kind, a, b, size, path in p.runner.risks if p.runner else ():
+                if (n["type"], n["loc"]) not in lost or always(path) == 0: continue
+                x = always(a)
+                if kind == "sel":
+                    if x is None or x + b <= size: continue
+                else:
+                    w = g.width(a); y = always(b)
+                    if x is None and y is None or x not in (None, 1 << w - 1) or y not in (None, (1 << w) - 1): continue
+                out.setdefault(kind, []).append((place(n), self.same_writes(p.node) | {ours[y] for v in other.downstream(other.written(p.node), False) if (y := other.names.get(v)) in ours}))
         return out
 
     def unwitnessed(self, names):
@@ -420,9 +445,7 @@ class Netlist:
             return out
         ours = starts(self.tree); gone = {x for x, n in starts(plain).items() if ours.get(x, 0) < n}
         if not gone: return []
-        begun = None
-        try: other = Netlist(plain, self.given, None, False, False, True); other.attempt(other.prepare); begun = set(other.begun)
-        except Stop: pass   # not known: it may be any of them
+        other = self.plainest(); begun = None if other is None else set(other.begun)   # None: it may be any of them
         return [(place(n), self.same_writes(n)) for a in plain.active for n in a.get("stmtsp", []) if n.get("loc") in gone and (begun is None or place(n) in begun)]
 
     def same_writes(self, n):
@@ -739,7 +762,7 @@ class Netlist:
         if not numbers: return g.op(op, w, args)   # decided already: what is inside an index is resolved twice
         a, b = args; x, y = g.value(a), g.value(b)
         if op == "divs" and w in (32, 64) and x in (None, 1 << w - 1) and y in (None, (1 << w) - 1) and (x is None or y is None) and not g.never(g.both(g.op("eq", 1, [a, g.const(1 << w - 1, w)]), g.op("eq", 1, [b, g.const((1 << w) - 1, w)]))): self.smallest.add(numbers[0])
-        if op == "divs" and overflows(g, a, b): self.divided.add(re.sub(r"\w+,(\d+):.*", r"line \1", numbers[0])); return a
+        if op == "divs" and overflows(g, a, b): x = re.sub(r"\w+,(\d+):.*", r"line \1", numbers[0]); self.divided.add(x); self.overflowing.add(x); return a
         if x != y and None not in (x, y) or x == y and x: return g.op(op, w, args)
         common = self.common(a, b)
         if common is None:
@@ -1521,7 +1544,11 @@ class Netlist:
                     if g.nodes[i][0] != "ref" or k[0] not in self.by_variable or k in still: continue
                     if k not in made: made[k] = self.definition(*k)
                     stack.append((k, made[k], False, False))
-            while bad := [key for key, x, _ in order if still[key] is not None and fixed(x) != still[key]]: still.update(dict.fromkeys(bad))   # a wire that depends on itself was taken for 0: it has to come out as 0
+            again = True
+            while again:   # a wire that depends on itself was taken for 0: it has to come out as 0. One after the other, in their order: a whole row of them goes in one round
+                again = False
+                for key, x, _ in order:
+                    if still[key] is not None and fixed(x) != still[key]: still[key] = None; again = True
             return fixed(node)
 
         for s in self.senses.values():
@@ -1538,8 +1565,11 @@ class Netlist:
                 if len(found) == top or looks[0] > MAX_LOOKS: break
                 found.add(value(s.node, {None: 0, **dict(zip(tuple(names), ks))}))
             wires = [*through]
-            for some in (x for n in range(1, len(wires) + 1) for x in itertools.combinations(wires, n)) if len(wires) <= MAX_EMPTY else [*((x,) for x in wires[:MAX_BEGINNINGS]), wires]:
-                if len(found) == top or looks[0] > MAX_LOOKS: break   # nothing else can come out, or it would take too long to know
+            r, many, more = random.Random(1), len(wires) > MAX_EMPTY, False
+            for some in itertools.chain(((x,) for x in wires), (wires,), (None,), ([y for y in wires if y != x] for x in wires), ([x for x in wires if r.random() < .5] for _ in range(EMPTY_TRIES)), itertools.combinations(wires, 2)) if many else (x for n in range(1, len(wires) + 1) for x in itertools.combinations(wires, n)):
+                more = some is None or many and more
+                if len(found) == top or looks[0] > MAX_LOOKS // (1 + more): break   # nothing else can come out, or it would take too long to know
+                if some is None: continue   # from here on it is only to be surer
                 empty.update(some); found |= {value(s.node, {None: k}) for k in ((0, 1, 2) if names else (0,))}; empty.clear()
             for x in found | ({0, 1} if looks[0] > MAX_LOOKS else set()): yield {s: g.const(x, g.width(s.node))}
 

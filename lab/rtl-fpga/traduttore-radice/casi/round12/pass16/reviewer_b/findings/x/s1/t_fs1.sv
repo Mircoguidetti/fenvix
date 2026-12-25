@@ -1,0 +1,1 @@
+module t_fs1(input clk, input a, input [3:0] d, output logic [3:0] y); function [3:0] f(input x, input [3:0] e); reg [3:0] t; begin if (x) t = e; f = t; end endfunction always @(posedge clk) y <= f(a, d); endmodule //S clk=0,a=1,d=5;clk=1;clk=0,a=0,d=3;clk=1 //O y //W 0 5 5 5

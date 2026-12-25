@@ -1,0 +1,1 @@
+module t_ps1(input clk, input a, output logic q); logic e; always @(posedge clk) e <= a; wire g = clk & e; logic [1:0] n; initial n=0; always @(posedge g) n <= n + 1; assign q = n[0]; endmodule //S clk=0,a=1;clk=1;clk=0;clk=1 //O q //W at first clk: e rises after clk: g rises -> n=1; clk 0;1 -> n=2

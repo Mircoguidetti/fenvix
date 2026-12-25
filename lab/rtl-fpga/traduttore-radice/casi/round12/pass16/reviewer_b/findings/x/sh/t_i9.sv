@@ -1,0 +1,1 @@
+module t_i9(input signed [7:0] a, output [15:0] y, z, w); typedef logic signed [7:0] s8; typedef logic [7:0] u8; assign y = u8'(a); assign z = s8'(8'hf9); assign w = 12'(a); endmodule //S a=249 //O y,z,w //W 00f9 fff9 fff9

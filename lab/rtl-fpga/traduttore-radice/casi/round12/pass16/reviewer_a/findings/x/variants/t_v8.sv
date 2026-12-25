@@ -1,0 +1,1 @@
+module t_v8(input clk, input [31:0] a, b, output logic o, output o2); logic v; initial v = 1; always_comb begin v = 0; if (|a) v = ~|a & |a; end always_ff @(posedge clk) o <= v; assign o2 = v; endmodule

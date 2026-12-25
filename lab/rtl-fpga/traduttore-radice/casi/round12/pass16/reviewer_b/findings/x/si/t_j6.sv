@@ -1,0 +1,1 @@
+module t_j6(input clk, rst, input [7:0] a, output logic [7:0] y, output logic [3:0] n); logic [7:0] mem [16]; logic [3:0] w = 0, r = 0; assign n = w - r; always_ff @(posedge clk) if (rst) begin w <= 0; r <= 0; end else begin if (a[0]) begin mem[w] <= a; w <= w + 1; end if (n != 0 && a[1]) r <= r + 1; end assign y = n == 0 ? 8'hz : mem[r]; endmodule

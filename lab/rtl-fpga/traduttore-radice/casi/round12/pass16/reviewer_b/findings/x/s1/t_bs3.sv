@@ -1,0 +1,1 @@
+module t_bs3(input clk, input [2:0] i, input [3:0] d, output logic [3:0] y); logic [3:0] m[4:7]; initial m = '{default:0}; always_ff @(posedge clk) m[i] <= d; assign y = m[6]; endmodule //S clk=0,i=2,d=15;clk=1;clk=0,i=6;clk=1 //O y //W 0 0 0 f

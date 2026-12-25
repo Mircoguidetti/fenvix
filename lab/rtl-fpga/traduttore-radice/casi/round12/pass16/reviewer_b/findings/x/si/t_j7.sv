@@ -1,0 +1,1 @@
+module t_j7(input [2:0][3:0] a, output logic [3:0] mx, output logic [1:0] ix); always_comb begin mx = a[0]; ix = 0; for (int i = 1; i < $size(a); i++) if (a[i] > mx) begin mx = a[i]; ix = 2'(i); end end endmodule

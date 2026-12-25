@@ -1,0 +1,1 @@
+module t_y2(input clk, input [31:0] d, input [3:0] be, output logic [31:0] q); function automatic logic [31:0] mg(logic [31:0] o, logic [31:0] n, logic [3:0] b); for (int i = 0; i < 4; i++) mg[i*8 +: 8] = b[i] ? n[i*8 +: 8] : o[i*8 +: 8]; endfunction always_ff @(posedge clk) q <= mg(q, d, be); endmodule

@@ -1,0 +1,1 @@
+module t_z4(input signed [3:0] a, output logic i, j); always_comb begin casez (a) 8'b0000_11??: i = 1; default: i = 0; endcase case (a) 8'h0f: j = 1; default: j = 0; endcase end endmodule //S a=15;a=5 //O i,j //W 1 1 ; 0 0

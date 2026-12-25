@@ -1,0 +1,1 @@
+module t_j4(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] m [4]; always_ff @(posedge clk) begin m[0] <= a; for (int i = 1; i < 4; i++) m[i] <= m[i-1]; end always_comb begin y = '0; for (int i = 0; i < 4; i++) y |= {8{m[i] inside {8'd1, [8'd4:8'd9], 8'b1???_0001}}} & m[i]; end endmodule

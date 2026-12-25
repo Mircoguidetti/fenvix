@@ -1,0 +1,1 @@
+module t_q1(input [30:0] a0, input signed [16:0] a1, output logic signed [31:0] y, output logic [6:0] d); logic signed [31:0] v1; always_comb begin v1 = a1; d = v1[(3'(a0)) +: 7]; y = 32'd0 | (a1 / v1[(3'(a0)) +: 7]); end endmodule //S a0=7,a1=128975 //O y,d //W 1161 111

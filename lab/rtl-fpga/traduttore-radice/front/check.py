@@ -162,8 +162,11 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
                 if {x[2] for x in found if x[1] == "output"} <= wrong and all(map(seen, left)) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+    theirs = None   # the outputs where the model of a customer, once it has been looked at, is not worth what ours is
     for options, wanted in (([], PLAIN or ref.cleaned), (["-O0"], WITHOUT)):   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register. Also when there are differences already: the reason of one does not explain another
-        if wanted and not again: more, again = without(options, found); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
+        if wanted and not again:
+            more, again = without(options, found); again = [x for x in again if theirs is None or x[2] in theirs]; theirs = theirs if options else {x[2] for x in more}   # where that model gives our value, the others are only another answer
+            known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
     if undefined: note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk){note}"   # first: the lists of results keep only the beginning of a long text
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"

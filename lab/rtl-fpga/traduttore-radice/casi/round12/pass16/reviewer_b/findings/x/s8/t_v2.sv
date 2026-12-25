@@ -1,0 +1,1 @@
+module t_v2(input clk, en, output logic [3:0] q); logic e; initial begin q = 0; e = 0; end always @(posedge clk) e <= en; always @(posedge clk iff e) q <= q + 1; endmodule //S clk=0,en=1;clk=1;clk=0;clk=1 //O q //W 0 0 0 1

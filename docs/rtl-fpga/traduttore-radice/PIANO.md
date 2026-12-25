@@ -5,7 +5,7 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
-> **Stato al 25/12/2026, 16:00 UTC: manca un giro di revisione pulito.** Le prime quindici letture del giro 12 non erano pulite; i loro rilievi, e quelli di una ricerca a parte, sono corretti. La sedicesima lettura e la corsa su GitHub devono ancora dire se è pulito.
+> **Stato al 25/12/2026, 16:00 UTC: manca un giro di revisione pulito.** Le prime sedici letture del giro 12 non erano pulite; i loro rilievi, e quelli di una ricerca a parte, sono corretti. La diciassettesima lettura e la corsa su GitHub devono ancora dire se è pulito.
 > A che punto è ogni cosa: `CONSEGNA.md`. Finché il giro 12 non è pulito gli "0 sbagliati in silenzio" qui sotto valgono per i circuiti provati, non per il Verilog in generale.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -77,17 +77,17 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 
 | File di `front/` | Cosa fa | Righe |
 | --- | --- | --- |
-| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 255 |
+| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 266 |
 | `cxx.py` | dove il C++ di Verilator non vale quello che dice il suo albero (dall'ottava lettura) | 306 |
-| `standard.py` | dove Verilator, e noi con lui, non fa quello che dice lo standard (dalla dodicesima lettura) | 226 |
+| `standard.py` | dove Verilator, e noi con lui, non fa quello che dice lo standard (dalla dodicesima lettura) | 309 |
 | `early.py` | quali divisioni della sorgente Verilator ha tolto, processo per processo (dall'undicesima lettura) | 105 |
-| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 738 |
+| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 747 |
 | `graph.py` | le operazioni, con le semplificazioni (anche quelle che fanno costare meno il circuito nel motore) | 512 |
 | `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 132 |
 | `moment.py` | quanto valgono i fili in un momento del tick | 255 |
-| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.964 |
-| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 709 |
-| `by_hand.py`, `cost.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `guarded.py`, `known.py`, `mutants.py`, `past_end.py`, `public.py`, `regress.py`, `sample.py`, `scale.py`, `test_graph.py` | le prove | 1.978 |
+| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 1.994 |
+| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 712 |
+| `by_hand.py`, `cost.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `guarded.py`, `known.py`, `mutants.py`, `past_end.py`, `public.py`, `regress.py`, `sample.py`, `scale.py`, `test_graph.py` | le prove | 1.987 |
 
 **Regole.**
 - R1. **Mai indovinare.** Un nodo dell'albero che il traduttore non conosce ferma con riga e motivo. Non c'è un ramo "altrimenti".
@@ -158,7 +158,7 @@ Un avviso di troppo che resta: "a function that never gives its result" su una f
 Dall'undicesima lettura, avvisi e tempi, non fermate: l'avviso "bits that may be written past the end" esce anche se l'indice è protetto da `if (i < N)` (prudente: il valore è giusto). Un circuito di logica grande tutto in un modulo piatto (moltiplicatore 32 x 32 fatto di 1.024 sommatori): la traduzione prende 11 s, il giudizio 138 s, quasi tutti di Verilator con le variabili pubbliche e di g++: è il banco che è lento, non il traduttore.
 Dalla dodicesima lettura: un `initial` che cambia una variabile con `<=` (dopo un `=`, o partendo da 0), se la guarda un latch o un processo che può partire all'inizio (il valore di mezzo può restare dentro); un filo con più guide, se una è una costante (`wire [7:0] w = 0; assign w = a & b;`): Verilator ne toglie una prima del passo che leggiamo. Ci si ferma anche se le due guide danno la stessa costante. Un `initial` che legge una porta legata a una costante: è una corsa al tempo zero. Un ciclo che non finisce mai si ferma con un messaggio, ma dopo qualche minuto.
 Dalla quattordicesima lettura: `{w, w} = 1` si ferma ("assignment to a REPLICATE"). Un processo solo che scrive un vettore grande un bit alla volta: il tempo cresce con il quadrato, 4.096 bit in circa 15-20 s, 8.000 in più di un minuto, e sopra i 9.000 può non bastare la memoria (3 GB). Un indice con il segno e largo giusto (`m[$signed(a[3:0])]`, con 16 posti) non ha l'avviso che per lo standard i numeri negativi sono fuori.
-**Vale per ogni circuito, e non c'è un avviso per ognuno** (scritto dopo la quindicesima lettura): Verilator ha solo 0 e 1, e noi con lui. Dove lo standard dà `x` (un registro mai scritto, una divisione per 0, una lettura fuori da un array, una cifra `x` assegnata) qui c'è 0; un segnale che all'inizio passa da `x` a 0 per lo standard è un fronte in discesa, qui no.
+**Vale per ogni circuito, e non c'è un avviso per ognuno** (scritto dopo la quindicesima lettura): Verilator ha solo 0 e 1, e noi con lui. Dove lo standard dà `x` (un registro mai scritto, una divisione per 0, una lettura fuori da un array, una cifra `x` assegnata) qui c'è di solito 0. Fa eccezione un indice più largo di quello che serve: Verilator ne tiene solo i bit bassi, quindi `v[i + 1]` con 8 posti e `i = 7` legge `v[0]`, e così facciamo noi (in scrittura c'è l'avviso, in lettura no); un segnale che all'inizio passa da `x` a 0 per lo standard è un fronte in discesa, qui no.
 Il segnale che fa partire un processo e che dipende da più di circa 2.000 fili con valori iniziali: non si prova tutto, l'avviso "start before the first clock edge" esce per prudenza.
 Avvisi prudenti, dalla tredicesima lettura: "start before the first clock edge with -O0" esce anche su `wire t = 1; always @(posedge t)`, dove nemmeno `-O0` parte.
 **`--public-flat-rw`:** con questa opzione Verilator non apre nessun ciclo e il suo passo `life-post` sbaglia i registri scritti con `<=` e riletti in **ogni** ciclo, anche `for (int i...)`. Il traduttore non dà un avviso per questo: chi usa quell'opzione
@@ -255,7 +255,7 @@ riesce:** l'esame trova errori due volte di fila. Allora si dice a Mirco quanti,
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Traduttore, banco, generatori | fatto, circa 11 h | 6.316 righe, 2.464 sono prove e banco |
+| Traduttore, banco, generatori | fatto, circa 11 h | righe: tabella della sezione 2 |
 | Raccolte ed esame (`sample.py`, `exam.py`, workflow) e correzioni | 6 h | 3-4 forme nuove da 1 h l'una (finora circa 1 ogni 1.000 circuiti nuovi, tutte nei clock e nei reset) |
 | Chip interi: elenchi dei file, `inout`, `$readmemh`, correzioni | 6 h | i 22 chip hanno cartelle diverse |
 | Regressioni N5 e conto delle operazioni | 3 h | i programmi di N5 ci sono, cambia solo il traduttore |
@@ -315,3 +315,4 @@ Tutte STIMATE.
 | 12, tredicesima lettura | `gstack/58`: 4 alti, 3 bassi; `gstack/60` (lettore a parte): 3 alti, 1 medio, 3 bassi | `gstack/59`: 3 alti, 1 medio, 2 bassi; circa 1.700 circuiti a caso suoi, nessun valore sbagliato | non pulito: 0 critici e 6 alti diversi (4 nati con le correzioni della dodicesima: un guasto e tre tempi). Corretti |
 | 12, quattordicesima lettura | `gstack/61`: 2 alti, 2 medi, 2 bassi; `gstack/63` (lettore a parte): 2 alti, 1 medio, 2 bassi | `gstack/62`: 1 alto, 2 medi, 2 bassi; circa 1.200 circuiti a caso suoi e 680 conti rifatti da un programma a parte, nessun valore sbagliato | non pulito: 0 critici e 4 alti diversi (due tempi, uno nato con le correzioni della tredicesima; due avvisi che mancavano). Corretti; un medio (un vettore grande scritto un bit alla volta) scritto fra i limiti |
 | 12, quindicesima lettura | `gstack/64`: 4 alti, 1 medio, 1 basso; `gstack/66` (lettore a parte): 2 alti, 2 medi, 1 basso | `gstack/65`: 1 alto, 3 medi, 2 bassi; circa 1.000 circuiti a caso suoi, nessun valore sbagliato | non pulito: 0 critici e 7 alti diversi (un guasto e due avvisi sbagliati nati con le correzioni della quattordicesima, un tempo, tre avvisi che mancavano). Corretti. **Cambiato metodo**, perché tre letture di fila hanno trovato soprattutto avvisi che mancano: una prova che conta da sola gli avvisi sulle scritture fuori misura (`past_end.py`), i generatori dei revisori (`p_start`, `p_same`, `p_soc`, `p_odd`), 8 famiglie di tempi in più, e l'elenco di Verilator delle sue differenze dallo standard letto tutto |
+| 12, sedicesima lettura | `gstack/67`: 4 alti, 1 medio, 5 bassi; `gstack/69` (lettore a parte): 4 alti, 1 medio, 3 bassi | `gstack/68`: 2 alti, 4 medi, 1 basso; oltre 130 circuiti a caso confrontati con un calcolatore dello standard scritto da zero, nessun valore diverso da Verilator | non pulito: 0 critici e 7 alti diversi (un tempo e un avviso perso nati con le correzioni della quindicesima, cinque avvisi che mancavano). Corretti. **Cambiato metodo** sui conti costanti: invece di leggere forma per forma quanto vale un'espressione, il traduttore esegue anche l'albero di `-O0` e chiede al suo calcolo quanto vale ogni filo; `past_end.py` prova anche numeri con il segno e scritture dentro un `task`; tre generatori dei revisori e tre misure di tempo in più |

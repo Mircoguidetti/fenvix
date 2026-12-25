@@ -1,0 +1,1 @@
+module t_s5(input clk, input [3:0] a, output logic [3:0] y, output logic [3:0] z); logic [3:0] c; initial begin c = 1; c = 0; c = 3; end always @(c) z = z + 1; always_ff @(posedge c[1]) y <= y + 1; always_ff @(posedge clk) c <= a; endmodule

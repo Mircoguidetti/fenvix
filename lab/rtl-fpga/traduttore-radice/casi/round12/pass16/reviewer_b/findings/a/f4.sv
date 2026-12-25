@@ -1,0 +1,5 @@
+module t_z1(input signed [3:0] a, output i, e, w, output logic c, output r); assign i = a inside {8'h0f}; assign e = a == 8'h0f; assign w = a ==? 8'h0f; always_comb case (a) inside 8'h0f: c = 1; default: c = 0; endcase assign r = a inside {[8'h0e:8'h0f]}; endmodule //S a=15;a=5 //O i,e,w,c,r //W all 1 ; all 0
+module t_z2(input signed [3:0] a, output i, e, w, output logic c, output r); assign i = a inside {8'hff}; assign e = a == 8'hff; assign w = a ==? 8'hff; always_comb case (a) inside 8'hff: c = 1; default: c = 0; endcase assign r = a inside {[8'hfe:8'hff]}; endmodule //S a=15;a=5 //O i,e,w,c,r //W all 0
+module t_z3(input signed [7:0] t, output hot); assign hot = t inside {16'd200, 16'd201}; endmodule //S t=200 //O hot //W 1
+module t_z4(input signed [3:0] a, output logic i, j); always_comb begin casez (a) 8'b0000_11??: i = 1; default: i = 0; endcase case (a) 8'h0f: j = 1; default: j = 0; endcase end endmodule //S a=15;a=5 //O i,j //W 1 1 ; 0 0
+module t_z5(input signed [3:0] a, input [7:0] b, output i, j); assign i = a != b; assign j = a !=? 8'b0000_11??; endmodule //S a=15,b=15 //O i,j //W 0 0

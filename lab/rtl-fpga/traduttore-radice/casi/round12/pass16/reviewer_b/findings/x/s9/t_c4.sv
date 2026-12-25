@@ -1,0 +1,1 @@
+module t_c4(input oe1, oe2, input [7:0] a, b, output [7:0] y); wire [7:0] bus; assign bus = oe1 ? a : 8'bz; assign bus = oe2 ? b : 8'hzz; assign y = bus; endmodule //S oe1=1,oe2=0,a=5,b=9;oe1=0,oe2=1 //O y //W 5 9

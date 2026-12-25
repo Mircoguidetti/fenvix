@@ -1,0 +1,1 @@
+module t_ts2(input clk, input [3:0] d, output logic [3:0] y); logic [3:0] k; initial k = 0; task t(output [3:0] o, input [3:0] v); o = v; k = o + 1; endtask always @(posedge clk) begin t(k, d); y <= k; end endmodule //S clk=0,d=2;clk=1 //O y //W 0 2

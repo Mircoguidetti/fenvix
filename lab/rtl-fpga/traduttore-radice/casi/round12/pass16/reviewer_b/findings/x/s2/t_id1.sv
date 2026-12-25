@@ -1,0 +1,1 @@
+module t_id1(input clk, input a, output logic [3:0] y, output logic [3:0] z); logic [3:0] n; initial begin n = 0; end always @(posedge clk) begin if (a && (n++ > 1)) z <= 1; else z <= 0; y <= n; end endmodule //S clk=0,a=1;clk=1;clk=0;clk=1;clk=0;clk=1;clk=0,a=0;clk=1 //O y,z //W y 0 1 1 2 2 3 3 3; z ..1 at 3rd

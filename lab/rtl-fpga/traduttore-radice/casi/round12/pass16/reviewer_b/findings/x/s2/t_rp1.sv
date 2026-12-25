@@ -1,0 +1,1 @@
+module t_rp1(input clk, output logic [3:0] c, output logic [3:0] s); initial begin c = 0; s = 0; end always @(negedge clk) c[0] = ~c[0]; always @(negedge c[0]) c[1] = ~c[1]; always @(negedge c[1]) c[2] = ~c[2]; always @(negedge clk) s <= c; endmodule //S clk=0;clk=1;clk=0;clk=1;clk=0;clk=1;clk=0 //O c,s //W race

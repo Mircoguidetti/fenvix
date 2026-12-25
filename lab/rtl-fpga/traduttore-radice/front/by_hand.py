@@ -119,7 +119,7 @@ def z2(x, sh): return (sh[0] << 1 | x["a"] & 1) & (1 << 80) - 1
 def cv_div_if(x, r): return 0x80000000 if x["m"] else r[0]   # the smallest number divided by -1: on 32 bits it is the smallest again
 
 
-CASES = {"round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
+CASES = {"round12/pass16/reviewer_c/findings/q8.sv": (lambda x: 1 << 31, "output", "o"), "round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
          "round12/run12/case_268502029.sv": (case_268502029, "register", "o0"), "round12/run13/case_271003368.sv": (case_271003368, "register", "o2"),
          "round12/run12/case_267101557.sv": (case_267101557, "output", "y1"),
          "round12/run14/case_274004442.sv": (case_274004442, "register", "o2"), "round12/run14/case_274003210.sv": (case_274003210, "output", "o1"),

@@ -1,0 +1,5 @@
+module t_y1(input [7:0] g, input [2:0] k, output [7:0] y); function automatic [7:0] f(input [7:0] g, input [2:0] k); f = 0; for (int i = 0; i < 8; i++) if (i <= k) f[i] = g[7-i]; endfunction assign y = f(g, k); endmodule
+module t_y2(input clk, input [31:0] d, input [3:0] be, output logic [31:0] q); function automatic logic [31:0] mg(logic [31:0] o, logic [31:0] n, logic [3:0] b); for (int i = 0; i < 4; i++) mg[i*8 +: 8] = b[i] ? n[i*8 +: 8] : o[i*8 +: 8]; endfunction always_ff @(posedge clk) q <= mg(q, d, be); endmodule
+module t_y3(input clk, input [2:0] i, input [7:0] d, output logic [7:0] y); logic [7:0] m [8]; always_ff @(posedge clk) begin for (int k = 0; k < 8; k++) if (k == i) m[k] <= d; end assign y = m[1]; endmodule
+module t_y4(input clk, input [7:0] d, output logic [7:0] y); logic [7:0] m [8]; task shift; for (int k = 7; k > 0; k--) m[k] <= m[k-1]; endtask always_ff @(posedge clk) begin shift; m[0] <= d; end assign y = m[7]; endmodule
+module t_y5(input [7:0] d, output logic [7:0] y); logic [8:0] c; always_comb begin c = 0; for (int k = 0; k < 8; k++) c[k+1] = c[k] ^ d[k]; y = c[8:1]; end endmodule

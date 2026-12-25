@@ -1,0 +1,1 @@
+module t_n5(input [7:0] v, input [2:0] s, output logic [7:0] y); logic [7:0] st [4]; always_comb begin st[0] = v; for (int i = 0; i < 3; i++) st[i+1] = s[i] ? st[i] << (1 << i) : st[i]; y = st[3]; end endmodule

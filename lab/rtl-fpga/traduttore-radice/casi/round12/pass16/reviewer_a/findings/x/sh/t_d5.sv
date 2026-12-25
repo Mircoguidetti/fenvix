@@ -1,0 +1,1 @@
+module t_d5(input clk, input [7:0] a, b, input [2:0] c, output reg [7:0] y, z); integer i; always @* begin y = 0; for (i = 0; i < 8; i = i + 1) if (a[i]) y = i; end always @* begin z = 0; for (i = 0; i < 4; i = i + 1) z[i] = b[i] ^ b[7-i]; end always @(posedge clk) for (i = 0; i < 2; i = i + 1) ; endmodule

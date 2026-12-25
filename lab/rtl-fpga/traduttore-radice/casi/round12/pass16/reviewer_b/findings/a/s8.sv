@@ -1,0 +1,13 @@
+module t_a1(input clk, input a, output logic y, output logic s); initial s = 0; always @(posedge clk) s <= ~s; always @(s) y = s ? a : 0; endmodule //S clk=0,a=1;clk=1;a=0;clk=0;clk=1;clk=0;a=1;clk=1;a=0 //O y,s //W y 0 1 1 1 0 0 0 1 1 ... s changes at 2nd,5th,8th; at 8th s=0? recompute: s:0 1 1 1 0 0 0 1 1; y at8= a=1
+module t_a2(input a, b, output logic y); function f(input x); f = x & b; endfunction always @(a) y = f(a); endmodule //S a=1,b=0;b=1;a=0;a=1 //O y //W 0 0 0 1
+module t_a3(input a, b, output logic y); task t; y = a & b; endtask always @* t; endmodule //S a=1,b=0;b=1;a=0;a=1 //O y //W never starts
+module t_a4(input a, b, output logic y); wire w = f(a); function f(input x); f = x ^ b; endfunction assign y = w; endmodule //S a=1,b=0;b=1;a=0;a=1 //O y //W 1 1 1 0
+module t_l1(output [7:0] y, z, w, output v); localparam [3:0] W = 4'd15; localparam M = W + W; localparam N = 4'd15 + 4'd1; localparam O = -4'd1; assign y = M; assign z = N; assign w = O + 0; assign v = O > 0; endmodule //S  //O y,z,w,v //W e 0 f 1
+module t_l2(input a, output [7:0] y, z, output [15:0] w); parameter A = 2.5; localparam int B = A; localparam C = 5 / 2.0; localparam int D = -C; localparam E = $clog2(9) * 1.5; assign y = B; assign z = D; assign w = E; endmodule //S a=0 //O y,z,w //W 3 fd 6
+module t_l3(input a, output [7:0] y, z); localparam L = "AB"; localparam K = 'h1_FFFF_FFFF >> 28; assign y = L >> 8; assign z = K; endmodule //S a=0 //O y,z //W 41 1f
+module t_v1(input [1:0] c, input [3:0] d, output logic [3:0] q); initial q = 0; always @(posedge c) q <= q + d; endmodule //S c=0,d=1;c=2;c=3;c=1;c=2;c=1 //O q //W 0 0 1 1 1 2
+module t_v2(input clk, en, output logic [3:0] q); logic e; initial begin q = 0; e = 0; end always @(posedge clk) e <= en; always @(posedge clk iff e) q <= q + 1; endmodule //S clk=0,en=1;clk=1;clk=0;clk=1 //O q //W 0 0 0 1
+module t_v3(input clk, input [3:0] a, output logic [7:0] q); always @(posedge clk) begin q = 0; repeat (a) q = q + 3; end endmodule //S clk=0,a=5;clk=1 //O q //W 0 f
+module t_v4(input en, d, output logic q); wire e = ~en; always @(e) if (e) q = d; endmodule //S en=1,d=1;en=0;d=0;en=1;en=0 //O q //W 0 1 1 1 0
+module t_v5(input clk, input [2:0] a, output logic [2:0] q, output logic [3:0] n); logic [2:0] r; always @(posedge clk) r <= a; always @(r) n = n + 1; assign q = r; initial n = 0; endmodule //S clk=0,a=1;clk=1;clk=0,a=2;clk=1;clk=0;clk=1 //O q,n //W n: 0or? +1 +0 +1 +0 +0
+module t_v6(input [3:0] a, output logic [3:0] y, output logic [2:0] i); always_comb begin y = 0; for (i = 0; i < 4; i = i + 1) if (a[i]) begin y = i + 1; break; end end endmodule //S a=4;a=0;a=9 //O y,i //W 3 2 | 0 4 | 1 0

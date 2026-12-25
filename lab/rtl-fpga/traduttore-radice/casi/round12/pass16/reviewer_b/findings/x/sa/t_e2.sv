@@ -1,0 +1,1 @@
+module t_e2(input clk, input [3:0] a, b, output [3:0] y); function [3:0] g(input [3:0] x); g = x + b; endfunction function [3:0] f(input [3:0] x); f = g(x) ^ 1; endfunction wire [3:0] y = f(a); endmodule

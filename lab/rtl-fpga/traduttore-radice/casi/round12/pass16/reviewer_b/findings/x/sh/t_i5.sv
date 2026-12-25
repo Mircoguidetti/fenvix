@@ -1,0 +1,1 @@
+module t_i5(input signed [7:0] a, b, input [7:0] u, output signed [15:0] y, z, w, v); assign y = a * b; assign z = a * $signed({1'b0, u}); assign w = a * u; assign v = $signed(a * u); endmodule //S a=255,b=254,u=255 //O y,z,w,v //W 2 ; ff01 ; fe01 ; ctx self 8 bits: 01 -> 1

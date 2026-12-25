@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input [5:0] r, c, output logic [7:0] o); logic [7:0] m [4096]; always_ff @(posedge clk) if (a[0]) begin for (int i = 0; i < 64; i++) for (int j = 0; j < 64; j++) m[i * 64 + j] <= i ^ j; end else m[{r, c}] <= a; assign o = m[{c, r}]; endmodule

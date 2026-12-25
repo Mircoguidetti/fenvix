@@ -1,0 +1,1 @@
+module t_rd2(input clk, input [2:0] i, input [7:0] d, output [7:0] y); logic [7:0] m[8]; always_ff @(posedge clk) m[i] <= d; assign y = m[i + 1]; endmodule //S clk=0,i=0,d=9;clk=1;clk=0,i=7 //O y //W 0 0 x

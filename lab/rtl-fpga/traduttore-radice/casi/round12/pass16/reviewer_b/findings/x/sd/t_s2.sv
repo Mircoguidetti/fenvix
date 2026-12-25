@@ -1,0 +1,1 @@
+module t_s2(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] c = 7; function automatic logic f(input logic [3:0] x); return x > 5; endfunction wire t = f(c); always_ff @(posedge clk) c <= a; always_ff @(posedge t or posedge clk) y <= y + 1; endmodule

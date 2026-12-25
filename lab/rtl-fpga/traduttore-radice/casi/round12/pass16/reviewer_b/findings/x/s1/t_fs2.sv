@@ -1,0 +1,1 @@
+module t_fs2(input clk, input a, input [3:0] d, output logic [3:0] y); function [3:0] f(input x); static logic [3:0] c = 2; c = c + 1; f = x ? c : 0; endfunction always @(posedge clk) y <= f(a); endmodule //S clk=0,a=1,d=5;clk=1;clk=0;clk=1 //O y //W 0 3 3 4
