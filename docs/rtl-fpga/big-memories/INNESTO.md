@@ -34,7 +34,7 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 | `g4/prova_g4.sh`, Rocket piccolo nel guscio UVM | 21.540 cicli, 0 diversi dal chip; i tre errori messi apposta si vedono |
 | corsia, P4: guasti in ogni riga del suo compilatore | 1.299: 1.201 visti, 7 non finiscono mai, 17 non si compilano, 74 già dichiarati uguali con il motivo; 0 sfuggiti |
 | `host-v4`: caricatore, 3.000 sequenze sul modello, mappa, 24 reset, PicoRV32 intero, circuito intero (100 sequenze, 100 con accessi persi, PicoRV32 per 3.000 cicli) | tutte giuste |
-| `host-v4`, guasti messi apposta | @@HOST@@ |
+| `host-v4`, guasti messi apposta | 133, 133 visti |
 | scambio (`run_tests.py`), tutti i gruppi | tutti passati, 0 programmi sbagliati |
 | impronte rifatte dopo le prove: `cl-v4-exchange/sources.txt` (4 file cambiati, 2 aggiunti), `lane-compiler/sources.txt` (12 cambiati, 1 aggiunto) | con un file cambiato dopo, i due controlli si fermano |
 
@@ -43,7 +43,7 @@ Corse su GitHub: 51826867341 (fermata da me quando restavano solo prove già fat
 ## Che cosa ha trovato questo innesto
 Le sei modifiche sono entrate come erano, tranne una frase di `ISA.md` rimessa al suo posto a mano. Ma dopo le prove in copia erano arrivati programmi nuovi, che non conoscevano le memorie a pezzi:
 - **`uvm-attach/attach_engine.cpp` e `unseen-faults/hard_states.cpp` non si sarebbero più compilati.** Il primo ora sa leggere e scrivere i pezzi; il secondo si ferma e lo dice.
-- **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: cerca chi nomina la sezione delle memorie di quel file (`MEM`), e fallisce se ne spunta uno nuovo; e compila i programmi C++ che usano `motore.cpp`, tranne i due banchi di `fase3/banco`, dove controlla che non guardino le memorie. Non trova chi leggesse quella sezione senza scriverne il nome.
+- **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: cerca chi nomina la sezione delle memorie di quel file (`MEM`), e fallisce se ne spunta uno nuovo; e compila i programmi C++ che usano `motore.cpp`, tranne i due banchi di `fase3/banco`, dove controlla che non guardino le memorie. È un aiuto, non una garanzia: chi legge quella sezione senza scriverne il nome non lo trova.
 - **`host-v4`** ora dice perché rifiuta una memoria a pezzi, con la sua prova e il suo guasto.
 
 ## Che cosa cambia per chi lavora nel ramo comune

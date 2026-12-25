@@ -3,8 +3,9 @@ from motore.cpp compile with the `Memoria` of today.
 
     python3 -I readers.py TREE WORK          with Verilator in the PATH (ambiente.sh)
 
-1. The readers are looked for among all the programs with the word MEM, the name of the section, anywhere in them: one that is not in the lists below is an error, also if git does not
-have it yet. Not found: who takes the section without writing its name. Who reads the .fnxp.json finds no `core` and no `base` in a cut memory: Python stops by itself, C has the tests of its folder.
+1. Every file of the repository that is not a document, data or Verilog, also if git does not have it yet, is looked at for the word MEM, the name of the section: one that is not in
+the lists below is an error. It is a help for who writes a new reader, not a guarantee: it does not find who takes the section without that word, or puts the word together from pieces.
+Who reads the .fnxp.json finds no `core` and no `base` in a cut memory: Python stops by itself, C has the tests of its folder.
 Two files are made with the compiler: a memory of 1041 bits in one core (all of them must read it), and the same with a few more entries, cut in 66 pieces and the last thing in
 its section: a reader that takes five numbers for each memory and does not look at what follows gives an answer about a memory that is not there.
 2. Who includes motore.cpp, directly or not, is compiled (syntax only): `Memoria` has no `core` and no `base` any more. Not the two benches of fase3/banco, which need a model made
@@ -67,7 +68,7 @@ def write(depth):
 
 def compile_users(errors):
     """every C++ program that includes motore.cpp -> how many"""
-    lines = subprocess.run(['git', '-C', ROOT, 'grep', '-E', '^ *#include "', '--', '*.cpp', '*.cc', '*.h'], capture_output=True, text=True, check=True).stdout.split('\n')
+    lines = subprocess.run(['git', '-C', ROOT, 'grep', '--untracked', '-E', '^ *# *include *"', '--', '*.c', '*.cpp', '*.cc', '*.h', '*.hpp'], capture_output=True, text=True, check=True).stdout.split('\n')
     pairs = [(x.split(':', 1)[0], os.path.basename(x.split('"')[1])) for x in lines if x and not x.startswith('traduttore-radice/')]
     users, new = {'motore.cpp'}, True
     while new:
@@ -96,7 +97,8 @@ def compile_users(errors):
 def main():
     os.makedirs(WORK, exist_ok=True)
     errors, said = [], {}
-    found = subprocess.run(['git', '-C', ROOT, 'grep', '--untracked', '-lw', 'MEM', '--', '*.py', '*.c', '*.h', '*.cpp', '*.cc', '*.awk', '*.sh'], capture_output=True, text=True, check=True).stdout.split()
+    top = subprocess.run(['git', '-C', TREE, 'grep', '--untracked', '-lIE', r'(^|[^A-Za-z0-9_]|\\[nrtfv])MEM($|[^A-Za-z0-9_])'], capture_output=True, text=True, check=True).stdout.split('\n')
+    found = {x.removeprefix('lab/rtl-fpga/') for x in top if x and not re.search(r'\.(md|txt|patch|s?vh?|csv|json|fir|mlir|tcl|xdc|html|fnx)$', x)}
     found = {x for x in found if not x.startswith(('big-memories/', 'traduttore-radice/'))}
     if found != NOT | KNOW | set(STOP):
         errors.append(f'readers of the section MEM: {sorted(found ^ (NOT | KNOW | set(STOP)))}')
