@@ -50,7 +50,8 @@ jobs:
       - name: tools
         run: bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
       - name: lr10
-        run: bash lab/rtl-fpga/unseen-faults/check_lr10.sh ${{ matrix.part }} "$RUNNER_TEMP/out" "$(sed -n 's/^seed: //p' lab/rtl-fpga/unseen-faults/ci-trigger.txt)"
+        run: |
+          bash lab/rtl-fpga/unseen-faults/check_lr10.sh ${{ matrix.part }} "$RUNNER_TEMP/out" "$(sed -n 's/^seed: //p' lab/rtl-fpga/unseen-faults/ci-trigger.txt)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
