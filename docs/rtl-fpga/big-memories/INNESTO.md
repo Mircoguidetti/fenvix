@@ -30,12 +30,13 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 | guasti in **ogni** riga di `fronte`, `compila4`, `controlla4`; guasti già scritti (`prove.py guasti`) | 2.336 provati, tutti visti; altri 104 sono già dichiarati in `mutants.txt` con il motivo; tutto bene |
 | corsia (`lane-compiler/README.md`): `tests.py`, P1, P2, P3, P5, P6, P9 | tutte passate (`tests.py` 49 su 49) |
 | corsia, PicoRV32 intero (P1, P5, P6, P7, P8) | uguale a Verilator per 621.533 cicli, fino a "ok" |
-| corsia, Rocket piccolo intero (P1, P5, P7, P8); `g4/prova_g4.sh` | @@ROCKET@@ |
+| corsia, Rocket piccolo intero (P1, P5, P7, P8) | uguale a Verilator per 24.000 cicli, e le altre passano |
+| `g4/prova_g4.sh`, Rocket piccolo nel guscio UVM | 21.540 cicli, 0 diversi dal chip; i tre errori messi apposta si vedono |
 | corsia, P4: guasti in ogni riga del suo compilatore | 1.299: 1.201 visti, 7 non finiscono mai, 17 non si compilano, 74 già dichiarati uguali con il motivo; 0 sfuggiti |
 | `host-v4`: caricatore, 3.000 sequenze sul modello, mappa, 24 reset, PicoRV32 intero, circuito intero (100 sequenze, 100 con accessi persi, PicoRV32 per 3.000 cicli) | tutte giuste |
 | `host-v4`, guasti messi apposta | @@HOST@@ |
 | scambio (`run_tests.py`), tutti i gruppi | tutti passati, 0 programmi sbagliati |
-| impronte rifatte dopo le prove: `cl-v4-exchange/sources.txt` (4 file cambiati, 2 aggiunti), `lane-compiler/sources.txt` | con un file cambiato dopo, i controlli si fermano |
+| impronte rifatte dopo le prove: `cl-v4-exchange/sources.txt` (4 file cambiati, 2 aggiunti), `lane-compiler/sources.txt` (12 cambiati, 1 aggiunto) | con un file cambiato dopo, i due controlli si fermano |
 
 Corse su GitHub: 51826867341 (fermata da me quando restavano solo prove già fatte qui o da rimettere in fila) e 51850598687.
 
