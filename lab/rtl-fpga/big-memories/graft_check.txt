@@ -1,4 +1,4 @@
-== 1. on the common branch df35b2e0, memory-images carried there by df35b2e0
+== 1. on the common branch 121dcd01, memory-images carried there by df35b2e0
 memory-images carried 4: fits
 memory-images carried 5: fits
 memory-images carried 6: fits
@@ -12,4 +12,3 @@ big-memories 6: fits
 == 2. the running branches, joined with 1
 translator: joins, nothing new in conflict
 host-v4: joins, nothing new in conflict
-block-RAMs: joins, nothing new in conflict

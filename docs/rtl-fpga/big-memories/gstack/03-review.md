@@ -94,3 +94,11 @@ Intanto le modifiche 1, 2 e 3 delle memorie da file sono entrate nel ramo comune
 2. Con l'uscita nuova di `graft_check.sh`, un ramo in conflitto fermava su GitHub anche le prove che non c'entrano. **Corretto:** uscita 2, e le prove partono.
 3. In `RISULTATI.md` l'innesto B delle memorie da file era senza `host-v4.patch`. **Corretto.**
 4. Un segnaposto rimasto in due documenti. **Tolto.**
+
+## Trovato dalle prove dopo il giro 8
+Su GitHub sono finiti i guasti in ogni riga di `fronte`, `compila4` e `controlla4` (2.336), anche in quelle che non ho toccato: 3 non visti.
+1. MEDIO: `fronte.prepara`, l'ultima FPGA lasciata fuori quando si decide se cercare un'altra divisione. Prima si vedeva, con la mia prova adattata no. **Corretto:** la prova mette la memoria prima in una FPGA e poi nell'altra.
+2. MEDIO: `compila_su_disco`, il nome del processo nell'errore. Prima lo vedeva `golden`, con una memoria troppo grande che ora si compila. **Corretto:** la prova usa una divisione, che il compilatore non sa fare.
+3. Il limite di 9 decimali di `--row-cost`: non visto neanche senza le mie modifiche (provato). È scritto nei risultati.
+
+`owners_faults.py` rompe solo le righe nuove e questi due non li poteva vedere: per questo la prova intera è servita, ed è nella riga 6d.

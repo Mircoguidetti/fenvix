@@ -7,8 +7,8 @@
 # Exit: 0, or 1 if a change does not fit, or 2 if they all fit and a running branch is in conflict because of them.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(git -C "$HERE" rev-parse --show-toplevel); S=$1; mkdir -p "$S"; S=$(cd "$S" && pwd); bad=0
-COMMON=${COMMON:-df35b2e0}; IMAGES=${IMAGES:-df35b2e0}
-BRANCHES=${BRANCHES:-"translator:0e81a854 host-v4:86f41502 block-RAMs:a97ec8a1"}
+COMMON=${COMMON:-121dcd01}; IMAGES=${IMAGES:-df35b2e0}
+BRANCHES=${BRANCHES:-"translator:0e81a854 host-v4:60785176"}
 g() { git -c user.name=check -c user.email=check@localhost "$@"; }
 for c in $COMMON $IMAGES $(printf '%s ' $BRANCHES | sed 's/[^ ]*://g'); do git -C "$ROOT" cat-file -e "$c^{commit}" 2> /dev/null || { echo "commit $c is missing: git fetch"; exit 1; }; done
 git -C "$ROOT" worktree add -q --detach "$S/tree" "$COMMON" || exit 1
