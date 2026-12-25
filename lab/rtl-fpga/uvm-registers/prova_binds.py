@@ -78,8 +78,8 @@ def main():
     few = 'bind chip few #(.W(`W)) '
     for name, bind, want in (('width', few + 'm(.clk(clk), .x(q));', 'm'), ('ports', 'bind chip few m(`P);', 'm'), ('array', few + 'm[-1:1][1:0] (.clk(clk), .x(q));', 'm'),
                              ('constant', 'bind chip few #(.W(`L)) m(.clk(clk), .x(q));', ''), ('register', few + 'm(.clk(clk), .x(a));', ''),
-                             # the second one has a name that is also a word of the bench: only the count of the instances sees it
-                             ('two', few + 'm(.clk(clk), .x(q)), W(.clk(clk), .x(y));', ''),
+                             # their names are also words of the bench out of the modules: only the count of the instances sees them
+                             ('two', few + 'P(.clk(clk), .x(q)), W(.clk(clk), .x(y));', ''),
                              ('lines', '`define ALL(N) \\\n  bind chip few N``_c(`P); \\\n  bind chip few N``_d(`P);\n`ALL(one)\n`ALL(two) `ALL(six)', 'one_c one_d six_c six_d two_c two_d'),
                              ('lines_constant', '`define ALL(N) \\\n  bind chip few N``_c(`P); \\\n  bind chip few #(`L) N``_d(`P);\n`ALL(one)', ''),
                              ('twice', '`define N m\n`include "again.svh"\n`undef N\n`define N n\n`include "again.svh"', 'm n')):
