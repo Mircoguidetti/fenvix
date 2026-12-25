@@ -78,7 +78,7 @@ FAULTS = [
     ('the text after the macros not looked at', B, "for x in self.expansion.get((f, line), ()))", 'for x in ())', 'binds', 'BindError: line'),
     ('a macro still in the text taken for the instance', B, "'`' not in x and word", 'word', 'binds', 'WRONG: a bind in a macro of a library'),
     ('the files of a library not read', B, 'if more:\n            try:', 'if False:\n            try:', 'binds', 'BindError: line'),
-    ('the text without the macros not looked at', B, "return re.search(r'`|\\bbind\\b', last) is not None", 'return False', 'binds', 'WRONG: binds in files that'),
+    ('in doubt an instance of the chip', B, '            return False\n        return True', '            return False\n        return False', 'binds', 'WRONG: binds in files that'),
     ('the end of a name before :: taken away', B, '(?![\\w$])(?!\\s*::)', '(?!\\s*::)', 'binds', 'WRONG: 25 binds'),
     ('.* takes the parameters too', B, "if x.get('varType') == 'PORT'} if bound", "if x.get('varType') in ('PORT', 'GPARAM')} if bound", 'binds', 'WRONG: 25 binds'),
     ('the names of firtool not used', D, ' if given is None else {e: p for e, p in given.items() if p in names}', '', 'firtool', 'WRONG: genera.py'),

@@ -155,9 +155,9 @@ class Bench:
 
     def in_bind(self, m, cell):
         """the instance in the module m is of a `bind`. The text after the macros says it, if the instance is there. If not (a file that is
-        read in another order has other macros) it is of the chip only between the start and the end of m, or in a file that is a piece of
-        it (`include) with no `bind` and no macro there. In doubt it is a bind, and `statement` stops"""
-        f, line, column = self.place(cell)
+        read in another order has other macros) it is of the chip only between the start and the end of m. In doubt it is a bind, and
+        `statement` looks for it in the file, and stops if it is not there"""
+        f, line, _column = self.place(cell)
         if any(cell['origName'] in x for x in self.statements.get((f, line), ())):
             return True
         word = re.compile(rf'(?<![\w$]){re.escape(cell["origName"])}(?![\w$])')
@@ -168,10 +168,7 @@ class Bench:
         end = next((x for x in ends if x >= first), 0) if g == f else 0
         if first <= line < end or line == end and not re.search(r'\bbind\b', lines[line - 1]):
             return False
-        # from the `;` before, all the line, without the directives: Verilator puts what a macro gives at the end of its call
-        near = '\n'.join(x for x in lines[max(0, line - 200):line] if not re.match(r'\s*`(ifn?def|elsif|else|endif|include|define|undef|line)\b', x))
-        last = near[near.rfind(';', 0, max(near.rfind('\n'), 0)) + 1:]
-        return re.search(r'`|\bbind\b', last) is not None
+        return True
 
     def name(self, cell):
         """the name of its module in the text: `sized`, not `sized__W8`"""
@@ -359,16 +356,19 @@ def expanded(files, options):
     return got, texts
 
 
+OR = '. If it is an instance of the chip, give its file to --chip'
+
+
 def statement(text, line, column, name):
     """-> (start, end) of the `bind ... ;` with the instance `name` at that place"""
     t = plain(text)
     at = sum(len(x) + 1 for x in t.split('\n')[:line - 1]) + column - 1
     if not t.startswith((name, '\\' + name), at):
-        raise BindError(f'line {line}: the bind of {name} comes from a macro (or its line starts with a comment or has letters with accents), take it away by hand')
+        raise BindError(f'line {line}: the bind of {name} comes from a macro (or its line starts with a comment or has letters with accents), take it away by hand' + OR)
     start = max((m.start() for m in re.finditer(r'(?<![\w$`])bind\b', t[:at])), default=-1)
     end = t.find(';', at)
     if start < 0 or ';' in t[start:at] or end < 0 or '`' in t[start:end]:
-        raise BindError(f'line {line}: the bind of {name} is not a plain `bind ... ;`, take it away by hand')
+        raise BindError(f'line {line}: the bind of {name} is not a plain `bind ... ;`, take it away by hand' + OR)
     return start, end + 1
 
 
