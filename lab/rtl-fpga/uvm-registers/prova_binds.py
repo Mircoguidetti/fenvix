@@ -26,7 +26,7 @@ WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT',
         ('REMOVED', 'deeper', 'chip.a', ['inner', 'up']), ('REMOVED', 'a_constant', 'chip.TOP', ['below']),
         ('REMOVED', 'after_colon', 'chip.TOP', ['below']),
         ('REMOVED', 'a_label', 'chip.RUN', ['by_macro', 'plain']), ('REMOVED', 'star_constant', 'chip.TOP', ['never']), ('REMOVED', 'first', 'names u, which is not a port', ['inner']),
-        ('REMOVED', 'second', 'inside the chip', ['inner'])]
+        ('REMOVED', 'second', 'inside the chip', ['inner']), ('REMOVED', 'conditional', 'chip.a', ['inner'])]
 
 
 def lines(exe):
@@ -84,6 +84,8 @@ def main():
         kept = {x[1] for x in WANT if x[0] == 'KEPT'}
         mine = [[x for x in out[n][1] if any(f'.{k}' in x for k in kept) or x.startswith('end')] for n in ('chip_all', 'wrapper')]
         check(sorted(mine[0]) == sorted(mine[1]), f'the kept assertions print the same {len(mine[0])} lines with all the binds and without the others')
+        after = [[x for x in out[n][1] if 'after_it' in x] for n in ('chip_all', 'wrapper')]
+        check(after[0] == after[1] and len(after[0]) > 1, f'the statement after a bind taken away from an `if` is still there: {len(after[0])} lines')
         said = '\n'.join(out['wrapper'][1])
         for x in ('q is 12', 'q is 23', 'q is 34', 'late fails', 'W 8', 'even'):
             check(x in said, f'"{x}" is printed: the assertion does look')

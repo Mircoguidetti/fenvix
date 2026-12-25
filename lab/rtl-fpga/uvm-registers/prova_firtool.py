@@ -27,8 +27,15 @@ def main():
     with open(f'{w}/none.json', 'w') as fh:
         fh.write('[]')
     run(os.path.join(RTL, 'g4', 'fnx_da_firrtl.py'), FIR, f'{w}/none.json', f'{w}/src')
+    # a register with an asynchronous reset has no name
+    arst = os.path.join(HERE, 'chips', 'rules', 'arst.fir')
+    run(os.path.join(RTL, 'g4', 'fnx_da_firrtl.py'), arst, f'{w}/none.json', f'{w}/arst')
+    run(os.path.join(RTL, 'g1-g2', 'firtool_names.py'), '--top', 'arst', '--fir', arst, '--fnx', f'{w}/arst/chip.fnx', '-o', f'{w}/arst.json')
+    late = json.load(open(f'{w}/arst.json'))
+    if late['names'] or late['without'] != ['u/reg']:
+        sys.exit(f'WRONG: arst: {late}')
     chip = [f'{w}/src/chip.sv', f'{w}/src/chip.fnx']
-    run(os.path.join(RTL, 'g1-g2', 'firtool_names.py'), '--top', 'firtool', '--fir', FIR, '--verilog', chip[0], '--fnx', chip[1], '-o', f'{w}/names.json')
+    run(os.path.join(RTL, 'g1-g2', 'firtool_names.py'), '--top', 'firtool', '--fir', FIR, '--fnx', chip[1], '-o', f'{w}/names.json')
     run(os.path.join(RTL, 'g1-g2', 'genera.py'), '--top', 'firtool', '--verilog', chip[0], '--fnx', chip[1], '--rapporto', f'{w}/src/rapporto.json',
         '--firtool-names', f'{w}/names.json', '--backdoor', '--accetta-rapporto', '-o', f'{w}/gen')
     got = {x['engine']: x['path'] for x in json.load(open(f'{w}/gen/names_firtool.json'))}

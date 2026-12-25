@@ -35,7 +35,7 @@ for part in "$@"; do
   case $part in
     gen) step rocket-chip "$PY" -I "$HERE/reset_at_once.py" "$SRC/chip.sv" "$W/chip_mux.sv"
       step rocket-names "$PY" -I "$HERE/../g1-g2/firtool_names.py" --top FnxRocketPorte --fir "$FIR/FnxRocketPorte.fir" --anno "$FIR/FnxRocketPorte.anno.json" \
-        --verilog "$SRC/chip.sv" --fnx "$SRC/chip.fnx" -o "$W/rocket-names.json"
+        --fnx "$SRC/chip.fnx" -o "$W/rocket-names.json"
       together 4 <<L ;;
 gen dev1 --top dev --verilog $C/dev.v
 gen rocket --top FnxRocketPorte --fnx $SRC/chip.fnx --firtool-names $W/rocket-names.json --verilog $W/chip_mux.sv --rapporto $SRC/rapporto.json --senza-confronto

@@ -51,8 +51,12 @@ bind chip looks first(.clk(clk), .x(q)), second(.clk(clk),
 `ifdef WITH_MACRO
 `MACRO_BIND;
 `endif
+module chosen_by #(parameter IN = 0) (input clk, input [7:0] q);
+  if (IN) bind chip looks conditional(.clk(clk), .x(a));
+  after_it: assert property (@(posedge clk) q != 8'h23) else $display("%0t after_it", $time); endmodule
 module tb; reg clk = 0, rst = 1; reg [7:0] d = 0; wire [7:0] q, y; wire even; integer n;
   chip dut(clk, rst, d, q, y, even);
+  chosen_by #(.IN(1)) with_it(clk, q); chosen_by without_it(clk, q);
   always #5 clk = ~clk;
   initial begin
     #22 rst = 0;

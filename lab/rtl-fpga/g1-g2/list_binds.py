@@ -274,7 +274,8 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
     for f, places in cut.items():
         t = texts[f]
         for a, b in sorted(places, reverse=True):
-            t = t[:a] + '/* bind taken away, see binds.txt */' + '\n' * t.count('\n', a, b) + t[b:]
+            # the `;` stays: `if (X) bind ...;` would take the statement after it
+            t = t[:a] + '/* bind taken away, see binds.txt */;' + '\n' * t.count('\n', a, b) + t[b:]
         new[f] = os.path.join(out, os.path.basename(f))
         if new[f] in list(new.values())[:-1] or os.path.realpath(new[f]) == f:
             raise BindError(f'{new[f]}: two files of the bench with this name, or the bench itself')
