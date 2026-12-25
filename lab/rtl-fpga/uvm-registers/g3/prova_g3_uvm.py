@@ -54,7 +54,7 @@ CHIPS = {
   always @(posedge tick) v.changes[0]++; always @(y) v.changes[1]++;'''},
     'at_zero': {x: '\n' + ZERO.format(top=x) for x in ('z', 'zi', 'zc')},
     'forced': {'f': "in:4 | y:4 q:4 twice:4 | always @(posedge v.do_force) if (FORCED == 0) force dut.y = 4'd7; else force dut.q = 4'd7;",
-               'g': "in:4 | y:4 q:4 | always @(posedge v.do_force) force dut.q = 4'd15; always @(posedge v.do_release) release dut.q;"},
+               'g': "in:4 | y:4 q:4 | always @(posedge v.do_force) force dut.q = 4'd6; always @(posedge v.do_release) release dut.q;"},
     'no_clock_change': {'k': 'a:8 b:8 | sum:8 more:1 q:8'},
     'memory_end': {'m': 'we:1 at:4 d:8 | now:8 other:8'},
     'blocking': {'eq': 'in:8 | y:8 z:8'},
@@ -93,16 +93,20 @@ CONFIG = {
     'g3_force_constant_zero': 'cfg.force_at = 0; cfg.force_time = 3;',
 }
 # (test, folder, top, chip file, options, configuration, what must be true, limit of RISULTATI-g3.md)
+# limit 8 (`#0`) is a defect of Verilator with a bench that writes the port itself (prove/verilator_zero_delay.sv); a UVM driver writes
+# through a virtual interface, and there the chip gives the same lines with the two options (seen 25/12/2026): so they must be the same
 LIMITS = [
     ('limit_1_race', 'mix', 'mix', 'mix.v', '', 'cfg.style = RACE; cfg.items = 200;', 'the chip alone changes with the options'),
     ('limit_1_race_flat', 'mix', 'mix', 'mix.v', '--public-flat-rw', 'cfg.style = RACE; cfg.items = 200;', 'the chip alone changes with the options'),
     ('limit_2_order', 'mix', 'mix', 'mix.v', '', 'cfg.two_monitors = 1;', 'same lines in any order'),
     ('limit_3_one_reader', 'limits', 'one_reader', 'one_reader.v', '', '', 'same but the first line'),
     ('limit_4_chain', 'limits', 'chain', 'chain.v', '', 'cfg.force_at = 51; cfg.force_time = 3;', 'only the outputs while forced differ'),
-    ('limit_8_zero_delay', 'mix', 'mix', 'mix.v', '', 'cfg.style = ZERO_DELAY; cfg.items = 200;', 'the chip alone changes with the options'),
-    ('limit_8_zero_delay_flat', 'mix', 'mix', 'mix.v', '--public-flat-rw', 'cfg.style = ZERO_DELAY; cfg.items = 200;',
-     'the chip alone changes with the options'),
+    ('limit_8_zero_delay', 'mix', 'mix', 'mix.v', '', 'cfg.style = ZERO_DELAY; cfg.items = 200;', 'ZERO'),
+    ('limit_8_zero_delay_flat', 'mix', 'mix', 'mix.v', '--public-flat-rw', 'cfg.style = ZERO_DELAY; cfg.items = 200;', 'ZERO'),
 ]
+# rows of cases.txt that UVM cannot show as they are, with the reason that the run must prove
+WANT = {'g3_constant_behind_no_timing': 'no build NOTIMING',              # UVM itself needs --timing; g3_constant_behind has the same chip
+        'g3_idle_arbiter': 'limit changes at time 0 as the chip with --public-flat-rw'}       # limits 3 and 7
 # limits without a test of their own: where they are seen
 ELSEWHERE = {'5': 'g3_tri_state*', '6': 'Verilator has two states and shows no X', '7': 'g3_zero_kept, g3_idle*, g3_changes_*',
              '9': 'it is the time of genera.py, not a value'}
@@ -115,13 +119,14 @@ def rows():
         if x.strip() and not x.startswith('#'):
             n, folder, tops, files, _bench, options, _before, want = x.rstrip('\n').split('|')
             got.append(dict(name=n, folder=folder, tops=tops.split(), files=[os.path.normpath(os.path.join(CASES, folder, y)) for y in files.split()],
-                            options=options, want=want, config=CONFIG.get(n, '')))
-    left = CONFIG.keys() - {x['name'] for x in got}
+                            options=options, want=WANT.get(n, want), config=CONFIG.get(n, '')))
+    left = (CONFIG.keys() | WANT.keys()) - {x['name'] for x in got}
     if left:
         sys.exit(f'CONFIG has rows that cases.txt has not: {sorted(left)}')
     for n, folder, top, f, options, config, want in LIMITS:
         d = HERE if folder == 'limits' else os.path.join(CASES, folder)
-        got.append(dict(name=n, folder=folder, tops=[top], files=[os.path.join(d, f)], options=options, want=f'limit {want}', config=config))
+        got.append(dict(name=n, folder=folder, tops=[top], files=[os.path.join(d, f)], options=options, config=config,
+                        want='same' if want == 'ZERO' else f'limit {want}'))
     said = set(re.findall(r'(?m)^(\d+)\. ', open(os.path.join(G1, '..', '..', '..', 'docs', 'rtl-fpga', 'g3-g4', 'RISULTATI-g3.md')).read()
                           .split('## Limiti')[1].split('\n## ')[0]))
     here = {x[0].split('_')[1] for x in LIMITS} | ELSEWHERE.keys() | {'4'}
@@ -213,7 +218,13 @@ def build(group, kind, a):
     files = chips if kind == 'chip' else [*wrappers(group, a), os.path.join(G1, 'guscio_comune.cpp'), os.path.join(G1, 'nomi.cpp'), ENGINE,
                                           '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17']
     wall = group['options'] == 'WALL'         # every warning on the chip or the wrapper stops the build; not the ones on UVM and on the bench
-    options = ['-Wall', os.path.join(HERE, 'wall.vlt')] if wall else ['-Wno-lint', '-Wno-style', '-Wno-fatal', *group['options'].split()]
+    if '--public-flat-rw' in group['options']:    # only on the chip or the wrapper: on the classes of UVM the C++ does not build
+        flat = os.path.join(d, f'{kind}.vlt')
+        with open(flat, 'w') as fh:
+            fh.write('`verilator_config\n' + ''.join(f'public_flat_rw -module "{m}" -var "*"\n' for m in sorted(
+                {m for f in files if f.endswith(('.v', '.sv')) for m in re.findall(r'(?m)^\s*module\s+(\w+)', open(f).read())})))
+        files.append(flat)
+    options = ['-Wall', os.path.join(HERE, 'wall.vlt')] if wall else ['-Wno-lint', '-Wno-style', '-Wno-fatal', *group['options'].replace('--public-flat-rw', '').split()]
     r = subprocess.run(['verilator', '--binary', *([] if '--no-timing' in group['options'] else ['--timing']), '-j', '2', '--x-initial', '0',
                         '--x-assign', '0', '--top-module', 'tb', '-Mdir', out, *options, '-CFLAGS', '-O0',
                         UVM, os.path.join(HERE, 'g3_pkg.sv'), *files, os.path.join(d, 'tb.sv')], stdout=open(log, 'w'), stderr=subprocess.STDOUT)
@@ -252,6 +263,12 @@ def judge(row, chip, wrapper, seen):
     n = sum(x != y for x, y in zip(chip[0], lines))
     if 'any order' in want:
         return sorted(chip[0]) == sorted(lines), f'{want}, {n} lines of {len(lines)} in another place'
+    if 'at time 0' in want:         # one count at time 0 may differ, by 1; main() looks for it in the chip with the other options
+        a, b = ([re.sub(r"(changes) '\{.*?\}", r'\1', x) for x in y] for y in (chip[0], lines))
+        x, y = ([int(k, 16) for k in re.findall(r"'h([0-9a-f]+)", z[0])] for z in (chip[0], lines))
+        u, v = ([int(k, 16) for k in re.findall(r"'h([0-9a-f]+)", z[-1])] for z in (chip[0], lines))
+        off = [j - i for i, j in zip(x, y)]
+        return a == b and [j - i for i, j in zip(u, v)] == off and set(off) <= {0, 1}, f'{want}: chip {x[:4]}, wrapper {y[:4]}'
     if 'first line' in want:
         a, b = ([x for x in y if not x.startswith('G3 first')] for y in (chip[0], lines))
         return a == b, f'{want}: chip "{chip[0][0]}", wrapper "{lines[0]}"'
@@ -289,20 +306,28 @@ def main():
             fh.write(bench(g))
         todo += [(g, k) for k in (('chip',) if g['stops'] else ('chip', 'wrapper'))]
     failed = {(g['name'], k): why for (g, k), why in zip(todo, pool.map(lambda x: build(*x, a), todo))}
-    good, seen, report = 0, {}, []
+    good, seen, chips_seen, report = 0, {}, {}, []
     for g in all_groups:
         bad = [f'{k} {failed[g["name"], k]}' for k in ('chip', 'wrapper') if failed.get((g['name'], k))]
         for x in g['rows']:
+            if x['want'].startswith('no build ') and len(bad) == 2 and all(x['want'][9:] in b and 'uvm_pkg' in b for b in bad):
+                report.append((x['name'], True, f'build {g["name"]}: UVM itself does not build with {g["options"]}: ' + x['want'][9:]))
+                continue
             if bad:
                 report.append((x['name'], False, g['name'] + ': ' + '; '.join(bad)))
                 continue
             chip = run(x, g, 'chip', a)
+            chips_seen[x['name']] = chip[0]
             wrapper = None if g['stops'] else run(x, g, 'wrapper', a)
             ok, text = judge(x, chip, wrapper, seen)
             if ok and g['stops']:
                 logs = [f'{a.gens}/gen-g3-{x["folder"]}-{t}' for t in x['tops']]
                 ok = all(os.path.exists(f'{y}.failed') and x['want'][7:] in open(f'{y}.log').read() for y in logs)
             report.append((x['name'], ok, f'build {g["name"]}: {text}'))
+    # the count of g3_idle_arbiter at time 0 must be one that the chip gives with --public-flat-rw
+    if 'g3_idle_arbiter' in seen and 'g3_idle_arbiter_flat' in chips_seen:
+        k = next(i for i, x in enumerate(report) if x[0] == 'g3_idle_arbiter')
+        report[k] = (report[k][0], report[k][1] and seen['g3_idle_arbiter'][1][0] == chips_seen['g3_idle_arbiter_flat'][0], report[k][2])
     for n, ok, text in report:
         good += ok
         print(f'{n}: {"ok" if ok else "WRONG"}, {text}')

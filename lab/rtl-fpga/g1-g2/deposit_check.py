@@ -174,15 +174,35 @@ def _by_path(names, path):
     return {k: n for k, n in got.items() if k not in twice}
 
 
-def table(chip, top, f, program, fnxm, path, from_verilog, kept=(), rounds=4, writes=8, seed=11):
-    """-> ([(path, engine name, memory, width, left, right, first, last, reversed, reason not to write or None)], report).
+def indexes(f, warnings):
+    """{register: memory}: the registers from which something arrives in an index of a memory for which the converter warns that
+    the index can go out of the memory (H6). In the chip alone it may never happen; with a write from outside it can, and then
+    Verilator can write or read a word where the standard has none, and the engine has not. It cannot be stopped without
+    stopping almost every register of a processor, and it needs --accetta-rapporto, so the first write gives a warning."""
+    names = {m['nome']: i for i, m in f.mems.items()}
+    got = {}
+    for x in warnings:
+        m = re.match(r'memoria (.+?): .*\(H6\)', x)
+        if not m or m.group(1) not in names:
+            if '(H6)' in x:
+                raise DepositError(f'warning of the converter not understood: {x[:200]}')
+            continue
+        mem = names[m.group(1)]
+        for i in [n[2][1] for n in f.nodi.values() if n[0] == 'memr' and n[2][0] == mem] + [w[1] for w in f.mems[mem]['scritture']]:
+            got.update(dict.fromkeys(_behind(f, i), m.group(1)))
+    return got
+
+
+def table(chip, top, f, program, fnxm, path, from_verilog, kept=(), rounds=4, writes=8, seed=11, warnings=()):
+    """-> ([(path, engine name, memory, width, left, right, first, last, reversed, reason not to write or None,
+    warning at the first write or None)], report). warnings: the ones of the converter's report.
     kept: see kept_cases; path: genera._path; from_verilog: the FNX-IR comes from the converter's Verilog way, which turns over the order of the
     words of a memory declared [0:N]."""
     with tempfile.TemporaryDirectory(prefix='fnx_deposit_') as d:
-        return _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes, seed, d)
+        return _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes, seed, warnings, d)
 
 
-def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes, seed, d):
+def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes, seed, warnings, d):
     inputs = [(n, w) for _i, n, w in f.ingressi]
     outputs = [(n, f.larghezza(v)) for n, v in f.uscite]
     try:
@@ -238,6 +258,7 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
     never = {e: 'a memory is read one cycle before with an address that depends on it' if e in early else
              'a `full_case` that the converter needs depends on it: a value without a branch goes to the last one'
              for _n, e, _w in known if e in early or e in cases}
+    wide = indexes(f, warnings)
     resets = set(CC.ingressi_reset(inputs))
     spec = [('SO', *sos), ('FNXM', fnxm), ('SEED', seed), ('ROUNDS', rounds, writes, 300)]
     spec += [('IN', n, w, int(n in resets)) for n, w in inputs] + [('OUT', n, w) for n, w in outputs]
@@ -265,9 +286,13 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
     got = []
     for k, (n, e, w) in enumerate(known):
         why = never.get(e) or (f'the chip and the engine then give different values ({bad[k][:200]})' if k in bad else None)
-        got.append((n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, why))
-    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, None) for k, (n, e, w, a, b, x) in enumerate(words)]
-    stops = [(n, why) for n, _e, m, *_x, why in got if why]
+        note = None if why or e not in wide else (
+            f'the index of the memory {wide[e]} depends on this register and can go out of the memory (H6, accepted with '
+            f'--accetta-rapporto): there the chip in Verilator can use another word, the engine does not. Said once, also for the other registers')
+        got.append((n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, why, note))
+    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, None, None) for k, (n, e, w, a, b, x) in enumerate(words)]
+    stops = [(n, why) for n, _e, m, *_x, why, _note in got if why]
     return got, (f'{len(known)} registers and {len(words)} memories by name; {done[0]}; only to read: '
-                 f'{"; ".join(f"{n} ({why})" for n, why in stops) or "none"}; of the engine without a name in the chip: '
+                 f'{"; ".join(f"{n} ({why})" for n, why in stops) or "none"}; with a warning at the first write, an index can go out of its memory: '
+                 f'{sum(bool(x[-1]) for x in got)}; of the engine without a name in the chip: '
                  f'{", ".join(sorted(lost)) or "none"}')

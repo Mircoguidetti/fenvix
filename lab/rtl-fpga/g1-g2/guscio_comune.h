@@ -21,6 +21,7 @@ struct FnxgName {
     int memory, width, left, right;     // left, right: the packed range, for bits and slices (-1, -1: none allowed)
     int first, last, reversed;          // memories: the declared range; reversed: word `last` is entry 0 of the engine
     const char *no_write;               // why a write must stop, nullptr if it may be done
+    const char *note;                   // said once for each chip when a register with it is written, nullptr if nothing
 };
 // moment(): 0 between two edges, 1 an edge of the clock that the wrapper has not seen yet, 2 after it and before the `<=`;
 // refresh(): the outputs and the copies of registers from the engine again; stop(text): $fatal. They are functions that the
@@ -28,7 +29,7 @@ struct FnxgName {
 int fnxg_names(void *g, const char *path, const struct FnxgName *names, int n, int (*moment)(), int (*refresh)(),
                void (*stop)(const char *));                                              // 0 = done
 enum { FNXG_CHECK, FNXG_READ, FNXG_DEPOSIT, FNXG_FORCE, FNXG_RELEASE };
-// 1 = done; 0 = not done, and *why has the reason. limit: the bits of the bench's buffer
+// 1 = done, and *why has a warning or ""; 0 = not done, and *why has the reason. limit: the bits of the bench's buffer
 int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const char **why);
 void fnxg_hdl_linked();                 // called once by uvm_hdl_fnx.cpp: from then on the state before each edge is kept
 }

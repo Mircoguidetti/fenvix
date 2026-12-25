@@ -15,7 +15,7 @@ package uvm_pkg;
   int errors = 0;
   export "DPI-C" function m__uvm_report_dpi;
   function void m__uvm_report_dpi(int severity, string id, string message, int verbosity, string filename, int line);
-    errors++;
-    $display("REPORT %0d %s %s", severity, id, message);
+    if (severity == 1) $fdisplay(32'h8000_0002, "REPORT 1 %s %s", id, message);      // a warning: not in the lines that are compared
+    else begin errors++; $display("REPORT %0d %s %s", severity, id, message); end
   endfunction
 endpackage

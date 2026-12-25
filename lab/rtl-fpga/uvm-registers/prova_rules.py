@@ -2,7 +2,9 @@
 and on some more. For each one the list written here must come out; then, with the rule of the `full_case` taken away, the check
 with random values must find the registers that random values can find (the second net), and the engine must stop the others.
 Usage: venv/bin/python -I prova_rules.py WORK [picorv32.v]"""
+import json
 import os
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -13,7 +15,7 @@ import genera as G  # noqa: E402
 import programma as PR  # noqa: E402
 
 CASES = {'rules/key32.v': {'pre', 'sel'}, 'rules/below.v': None, 'rules/condition.v': {'good', 'm1', 'mode', 'sel'},
-         'rules/labels.v': {'ka', 'kb', 'sel'}, 'rules/arm.v': {'err', 'ph', 'sel'}, 'rules/constants.v': {'sel', 'st'},
+         'rules/labels.v': {'ka', 'kb', 'sel'}, 'rules/arm.v': {'err', 'ph', 'sel'}, 'rules/constants.v': {'sel'},
          'rules/first_value.v': {'sel', 'st'}, 'c1.v': {'mode', 'sel'}, 'dev.v': set()}
 EARLY = {('early.v', 1): set(), ('early.v', 2): {'ptr'}, ('dev.v', 2): {'p'}}
 
@@ -36,13 +38,39 @@ def early(c, fpga, want, work):
                          f'{", ".join(sorted(got)) or "none"}')
 
 
+def behind_an_index(c, want):
+    """the registers that can push an index out of its memory: a warning at the first write"""
+    top = os.path.basename(c)[:-2]
+    f, report = PR.fnx_e_rapporto([os.path.join(HERE, 'chips', c)], top)
+    got = set(DC.indexes(f, report['avvisi']))
+    return got == want, f'{top}: a warning at the first write of: {", ".join(sorted(got)) or "none"}'
+
+
+def from_file(work):
+    """genera.py --fnx --backdoor: rule (b) and the order of the words need the converter, so it must stop"""
+    chip, top = os.path.join(HERE, 'chips', 'rules', 'key32.v'), 'key32'
+    f, report = PR.fnx_e_rapporto([chip], top)
+    fnx, rep = os.path.join(work, 'key32.fnx'), os.path.join(work, 'key32.json')
+    with open(fnx, 'w') as fh:
+        fh.write(f.testo())
+    with open(rep, 'w') as fh:
+        json.dump(report, fh)
+    base = [sys.executable, '-I', G.__file__, '--top', top, '--verilog', chip, '--fnx', fnx, '--backdoor', '--senza-confronto', '-o', os.path.join(work, 'fnx')]
+    ok = True
+    for more, say in (([], '--fnx-from firrtl'), (['--rapporto', rep], '--fnx-from firrtl'), (['--fnx-from', 'firrtl'], '--fnx-from firrtl'),
+                      (['--rapporto', rep, '--fnx-from', 'firrtl'], 'attributi_case_tenuti')):
+        r = subprocess.run([*base, *more], capture_output=True, text=True)
+        ok = ok and r.returncode == 2 and say in r.stderr.split('error:')[-1]
+    return ok, '--fnx with --backdoor: 4 ways stop with their message'
+
+
 def without(c, found, work):
     """without the rule: what the check with random values finds alone"""
     chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c)[:-2]
     f, _r, _p = PR.fewest_kept(chip, top)
     p, fnxm, _i = PR.prepara(f, os.path.join(work, top), top)
     rows, _report = DC.table(chip, top, f, p, fnxm, G._path, True, ())
-    got = {x[0] for x in rows if x[-1] and 'then give different values' in x[-1]}
+    got = {x[0] for x in rows if x[-2] and 'then give different values' in x[-2]}
     return got == found, f'{top}, without the rule: the random check finds {", ".join(sorted(got)) or "none"}'
 
 
@@ -53,6 +81,8 @@ def main():
     with ProcessPoolExecutor(4) as pool:
         jobs = [pool.submit(cannot, c, w) for c, w in {**pico, **CASES}.items()]
         jobs += [pool.submit(early, c, n, w, work) for (c, n), w in EARLY.items()]
+        jobs += [pool.submit(behind_an_index, c, w) for c, w in (('rules/wide.v', {'wp'}), ('dev.v', {'p'}), ('c1.v', set()))]
+        jobs.append(pool.submit(from_file, work))
         # key32: a register behind a key of 32 bits is not found with random values, so the rule is needed
         jobs += [pool.submit(without, c, w, work) for c, w in (('rules/constants.v', {'sel'}), ('rules/key32.v', {'sel'}))]
         for j in jobs:

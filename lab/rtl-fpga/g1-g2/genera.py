@@ -2182,13 +2182,15 @@ def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None):
     r += pre_out + [f'    svBitVecVal *o[] = {{{vett_out or "nullptr"}}};', '    int e = fnxg_ciclo(g, i, o);']
     r += post_out + ['    return e;', '}', '}  // extern "C"']
     if names is not None:
-        # weak: the library builds without them, as before, and fnxg_names stops if the simulator does not give them
-        def row(path, engine, *numbers, why):
-            return f'    {{{testo_c(path)}, {testo_c(engine)}, {", ".join(map(str, numbers))}, {testo_c(why) if why else "nullptr"}}},'
+        # not weak: with a large bench the functions that Verilator makes are in an object of their own in its library, and a
+        # weak name does not take it (seen on the small Rocket)
+        def row(path, engine, *numbers, why, note):
+            texts = ', '.join(testo_c(x) if x else 'nullptr' for x in (why, note))
+            return f'    {{{testo_c(path)}, {testo_c(engine)}, {", ".join(map(str, numbers))}, {texts}}},'
         r += ['', '// the registers and the memories that a bench reaches by name (U3, guscio_comune.h)',
-              'static const FnxgName NAMES[] = {', *[row(*x[:-1], why=x[-1]) for x in names],
-              '    {nullptr, nullptr, 0, 0, 0, 0, 0, 0, 0, nullptr}};', 'extern "C" {',
-              *[f'{t} fnxg_{top}_{n} __attribute__((weak));' for t, n in
+              'static const FnxgName NAMES[] = {', *[row(*x[:-2], why=x[-2], note=x[-1]) for x in names],
+              '    {nullptr, nullptr, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr}};', 'extern "C" {',
+              *[f'{t} fnxg_{top}_{n};' for t, n in
                 (('int', 'moment()'), ('int', 'refresh()'), ('void', 'stop(const char *)'))],
               f'int fnxg_{top}_names(void *g, const char *path) {{',
               f'    return fnxg_names(g, path, NAMES, {len(names)}, fnxg_{top}_moment, fnxg_{top}_refresh, fnxg_{top}_stop);',
@@ -2267,7 +2269,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     names, names_report = None, 'not made (without --backdoor): uvm_hdl_* stops with a message'
     if backdoor is not None:
         try:
-            names, names_report = DC.table(chip, top, f, p, fnxm, _path, *backdoor)
+            names, names_report = DC.table(chip, top, f, p, fnxm, _path, *backdoor, warnings=(rapporto or {}).get('avvisi', ()))
         except DC.DepositError as e:
             raise ErroreGuscio(f'--backdoor: {e}')
 
@@ -2296,7 +2298,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
         fh.write(testo_cpp(top, ingressi, uscite, sha, engine_hidden, names))
     if names is not None:       # the same table for other programs
         with open(os.path.join(cartella, f'names_{top}.json'), 'w') as fh:
-            json.dump([dict(zip(('path', 'engine', 'memory', 'width', 'left', 'right', 'first', 'last', 'reversed', 'no_write'), x))
+            json.dump([dict(zip(('path', 'engine', 'memory', 'width', 'left', 'right', 'first', 'last', 'reversed', 'no_write', 'note'), x))
                        for x in names], fh, indent=0)
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
            f'scambi {len(p.scambi)}',
@@ -2421,6 +2423,7 @@ def main():
     ap.add_argument('--senza-confronto', action='store_true')
     ap.add_argument('--backdoor', action='store_true', help='a bench can read and write the registers by name (uvm_hdl_*, '
                     'uvm_hdl_fnx.cpp): with the table of the names and the check of the writes (deposit_check.py)')
+    ap.add_argument('--fnx-from', choices=['firrtl'], help='with --fnx and --backdoor: the FNX-IR was made from FIRRTL')
     ap.add_argument('-I', dest='cartelle', action='append', default=[],
                     help='cartella degli `include (come -I/+incdir+ del banco), cercata prima di quelle dei file del chip')
     a = ap.parse_args()
@@ -2446,6 +2449,15 @@ def main():
                  'convertitore né l\'albero di Verilator')
     if a.backdoor and not a.verilog:
         ap.error('--backdoor needs --verilog: the names are the ones of the chip in the simulator')
+    if a.backdoor and a.fnx:
+        # the words of a memory `[0:N]` are the other way round in the FNX-IR of the converter's Verilog way, and which `case` keeps
+        # its attribute is known only when the converter runs here
+        if a.fnx_from != 'firrtl' or not a.rapporto:
+            ap.error('--backdoor with --fnx needs --rapporto and --fnx-from firrtl, and an FNX-IR made from FIRRTL (g4/fnx_da_firrtl.py): '
+                     'for the one that the converter makes from Verilog give --verilog alone')
+        if report.get('attributi_case_tenuti'):
+            ap.error('--backdoor with --fnx: the report has `full_case` attributes that were kept (attributi_case_tenuti), so the FNX-IR '
+                     'comes from Verilog: give --verilog alone')
     if not a.verilog and not a.nessun_segno:
         ap.error('con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno')
     try:

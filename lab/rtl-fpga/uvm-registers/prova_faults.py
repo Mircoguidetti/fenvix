@@ -1,0 +1,139 @@
+"""Closing proof 6: faults put on purpose in the new code, one at a time, each in a copy of g1-g2 and uvm-registers. The test in the
+row must fail, and must say why (the text of the row); a fault that no test sees is an error of the tests.
+Usage: venv/bin/python -I prova_faults.py --dev1 DIR --pico DIR --errs DIR --early DIR --wide DIR --chip DIR --work DIR [--only REGEX]
+       [--jobs N]        the DIR of genera.py --backdoor for chips/dev.v, picorv32.v, errs.v, early.v (--F 2), rules/wide.v, binds/chip.sv"""
+import argparse
+import concurrent.futures
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RTL = os.path.realpath(os.path.join(HERE, '..'))
+C, H, N, D, B = 'g1-g2/guscio_comune.cpp', 'g1-g2/uvm_hdl_fnx.cpp', 'g1-g2/nomi.cpp', 'g1-g2/deposit_check.py', 'g1-g2/list_binds.py'
+G = 'g1-g2/genera.py'
+CHIP = {'dev1': ['--top', 'dev', '--chip', os.path.join(HERE, 'chips', 'dev.v')],
+        'pico': ['--top', 'picorv32', '--chip', os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'src-picorv32', 'picorv32.v')]}
+# (name, file, text, the text in its place, test, what the test must print)
+FAULTS = [
+    ('outputs and copies not computed again', C, 'if (in_scope(g, g->refresh))', 'if (false)', 'random dev1', 'DIFFERENT'),
+    ('copies not computed again', 'dev1/guscio_dev.sv', r'(function int fnxg_dev_refresh.*?)    fnx_r_\w+ = fnx_t_fnx_r_\w+;', r'\1', 'random dev1', 'DIFFERENT'),
+    ('outputs not computed again', 'dev1/guscio_dev.sv', r'(function int fnxg_dev_refresh.*?)    q <?= fnx_t_q;|(function int fnxg_dev_refresh.*?)    \w+ = fnx_t_q;',
+     r'\1\2', 'random dev1', 'DIFFERENT'),
+    ('the copies in the engine not written', N, 'for (auto &c : v.copie) {', 'for (auto &c : v.copie) if (false) {', 'random pico', 'DIFFERENT'),      # 53 registers of PicoRV32 have copies
+    ('the new value read right after the edge', C, 'if (moment == 2) {', 'if (false) {', 'errors', 'full edge_read_after: WRONG'),
+    ('a write right after the edge done', C, '    if (moment)\n        return', '    if (false)\n        return', 'errors', 'full edge_after_always: WRONG'),
+    ('the edge not seen before the always', 'errs/guscio_errs.sv', r"clk === 1'b1 && !fnx_high \? 1 : 0", '0', 'errors', 'full edge_before_always: WRONG'),
+    ('no stop in the same instant', 'errs/guscio_errs.sv', r'if \(fnx_was_written && fnx_written == \$realtime\)', 'if (0)', 'errors', 'full edge_same_instant: WRONG'),
+    ('what the bench wrote lost in the state before the edge', C, '    for (auto &w : g->written)\n        memcpy', '    for (auto &w : decltype(g->written)())\n        memcpy',
+     'random dev1', 'DIFFERENT'),
+    ('the words of a memory the other way round', C, 'entry = d.reversed ? d.last - i', 'entry = !d.reversed ? d.last - i', 'random dev1', 'DIFFERENT'),
+    ('the bits the other way round', C, 'low = down ? b - d.right : d.right - b', 'low = down ? b - d.right : a - d.left', 'random dev1', 'DIFFERENT'),
+    ('a wrong range of the words', C, 'i > std::max(d.first, d.last))', 'i > std::max(d.first, d.last) + 1)', 'errors', 'full memory_index: WRONG'),
+    ('no limit of the width', C, 'if (width > limit)', 'if (false)', 'errors', 'full wide_1025: WRONG'),
+    ('X written as 0', C, 'if (value[i / 32].bval & bit) return', 'if (false) return', 'errors', 'full value_x: WRONG'),
+    ('no message', H, 'report(2, name, why);', '(void)name;', 'errors', 'full unknown: WRONG'),
+    ('a read-only register written', C, 'if (d.no_write) return', 'if (false) return', 'errors', 'full early: WRONG'),
+    ('force does not stop', C, 'in_scope(g, [&] { g->stop(t.c_str()); return 0; });', '', 'errors', 'full force: WRONG'),
+    ('no warning for an index', C, 'if (d.note && !g->noted)', 'if (false)', 'errors', 'full index_note: WRONG'),
+    ('the warning every time', C, 'g->noted = true;', '', 'errors', 'full index_note_once: WRONG'),
+    ('rule (a) removed', D, 'def early_addresses(f, program):\n', 'def early_addresses(f, program):\n    return set()\n', 'rules', 'WRONG: early, 2 FPGA'),
+    ('rule (b) removed', D, '    if cases is None or any(', '    return set()\n    if cases is None or any(', 'rules', 'WRONG: key32: cannot'),
+    ('rule (b): only the selector', D, 'got |= {f.regs[sel][\'nome\']} if constant else _behind(f, sel)', "got |= {f.regs[sel]['nome']}", 'rules', 'WRONG: key32: cannot'),
+    ('rule (b): a condition does not count', D, "for y in w] + [arguments[1]] if op == 'memr' else arguments", "for y in w] + [arguments[1]] if op == 'memr' else arguments[1:] if op == 'mux' else arguments", 'rules',
+     'WRONG: condition: cannot'),
+    ('rule (b): the labels not looked at', D, 'for x in choice + labels if x.get(\'type\') == \'VARREF\'', "for x in choice if x.get('type') == 'VARREF'", 'rules', 'WRONG: labels: cannot'),
+    ('rule (b): the first value not looked at', D, "values is not None and f.regs[sel]['init'] in values", 'values is not None', 'rules', 'WRONG: first_value: cannot'),
+    ('rule (b): a variable that is not a register', D, '        return every\n    got = set()', '        return set()\n    got = set()', 'rules', 'WRONG: below: cannot'),
+    ('the random check says nothing', D, "why = never.get(e) or (f'the chip", "why = never.get(e) or (None and f'the chip", 'rules', 'WRONG: constants, without'),
+    ('indexes not looked at', D, '    for x in warnings:\n', '    for x in ():\n', 'rules', 'WRONG: wide: a warning'),
+    ('--fnx taken as from FIRRTL', G, "if a.fnx_from != 'firrtl' or not a.rapporto:", 'if False:', 'rules', 'WRONG: --fnx'),
+    ('--fnx with a full_case that was kept', G, "        if report.get('attributi_case_tenuti'):", '        if False:', 'rules', 'WRONG: --fnx'),
+    ('a bind on a register kept', B, "            if not port:\n", '            if False:\n', 'binds', 'WRONG: 17 binds'),
+    ('a path inside a bound module not seen', B, 'if x.get(\'type\') in (\'VARXREF\', \'FUNCREF\', \'TASKREF\')\n                    for w', "if x.get('type') in ('FUNCREF',)\n                    for w",
+     'binds', 'WRONG: 17 binds'),
+    ('a label of an enum not seen', B, 'inner, todo = self.labels(m), list(children(m))', 'inner, todo = set(), list(children(m))', 'binds', 'WRONG: the reason'),
+    ('the assertions of a macro not seen', B, "[V._verilator(), '-E', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
+    ('the copy not read with the wrapper', B, '    if wrapper:\n', '    if False:\n', 'binds', 'WRONG'),
+]
+
+
+def patched(f, tree, dirs):
+    name, file, old, new, _test, _say = f
+    p = os.path.join(tree, file)
+    s = open(p, errors='surrogateescape').read()
+    if file.endswith('.sv'):
+        s, n = re.subn(old, lambda m: re.sub(r'\\(\d)', lambda k: m.group(int(k.group(1))) or '', new), s, count=1, flags=re.S)
+    else:
+        n, s = s.count(old), s.replace(old, new)
+    if n != 1:
+        return f'the text is there {n} times'
+    with open(p, 'w', errors='surrogateescape') as fh:
+        fh.write(s)
+    return ''
+
+
+def try_one(k, f, a, dirs):
+    name, file, _old, _new, test, say = f
+    tree = os.path.join(a.work, f'{k:02d}')
+    shutil.rmtree(tree, ignore_errors=True)
+    os.makedirs(tree)
+    for x in os.listdir(RTL):
+        if x in ('g1-g2', 'uvm-registers'):
+            shutil.copytree(os.path.join(RTL, x), os.path.join(tree, x), symlinks=True, ignore=shutil.ignore_patterns('__pycache__', 'risultati', 'cases', 'gstack'))
+        elif os.path.isdir(os.path.join(RTL, x)):
+            os.symlink(os.path.join(RTL, x), os.path.join(tree, x))
+    for n in dirs:
+        shutil.copytree(dirs[n], os.path.join(tree, n), ignore=shutil.ignore_patterns('*.fnxp*', '*.e.v'))
+    if file:
+        why = patched(f, tree, dirs)
+        if why:
+            return name, False, why
+    here, work = os.path.join(tree, 'uvm-registers'), os.path.join(tree, 'work')
+    kind, *more = test.split()
+    args = {'random': lambda: ['random_backdoor.py', *CHIP[more[0]], '--gen', os.path.join(tree, more[0]), '--chip-from', os.path.join(a.work, f'chip_{more[0]}')],
+            'errors': lambda: ['prova_errors.py', '--errs', f'{tree}/errs', '--early', f'{tree}/early', '--wide', f'{tree}/wide'],
+            'rules': lambda: ['prova_rules.py', work],
+            'binds': lambda: ['prova_binds.py', '--gen', f'{tree}/chip']}[kind]()
+    r = subprocess.run([sys.executable, '-I', os.path.join(here, args[0]), *args[1:], *([] if kind == 'rules' else ['--work', work])], capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    with open(os.path.join(a.work, f'{k:02d}.txt'), 'w') as fh:
+        fh.write(f'{f}\n{out}')
+    line = next((x for x in out.split('\n') if say in x), '')
+    if not file:
+        return name, r.returncode == 0, out.strip().split('\n')[-1]
+    shutil.rmtree(tree)
+    return name, r.returncode != 0 and bool(line), line or f'exit {r.returncode}, "{say}" not in the output'
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    names = ('dev1', 'pico', 'errs', 'early', 'wide', 'chip')
+    for x in (*names, 'work'):
+        ap.add_argument(f'--{x}', required=True, type=os.path.abspath)
+    ap.add_argument('--only', default='.')
+    ap.add_argument('--jobs', type=int, default=4)
+    a = ap.parse_args()
+    dirs = {n: getattr(a, n) for n in names}
+    os.makedirs(a.work, exist_ok=True)
+    chosen = [(k, f) for k, f in enumerate(FAULTS) if re.search(a.only, f[0])]
+    # without a fault the tests must pass; the runs of the chip are used again
+    good = [('no fault, ' + t, '', '', '', t, '') for t in dict.fromkeys(f[4] for _k, f in chosen) if t != 'rules' and not t.startswith('random')]
+    ok = 0
+    for n in {f[4].split()[1] for _k, f in chosen if f[4].startswith('random')}:
+        r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'random_backdoor.py'), *CHIP[n], '--gen', dirs[n], '--work', os.path.join(a.work, f'chip_{n}')], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f'{n} without a fault: {r.stdout[-300:]}{r.stderr[-300:]}')
+    with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
+        todo = [(90 + k, f) for k, f in enumerate(good)] + chosen
+        for name, seen, line in pool.map(lambda x: try_one(*x, a, dirs), todo):
+            ok += seen
+            print(f'{"seen" if seen else "NOT SEEN"}: {name}: {line[:220]}', flush=True)
+    print(f'{ok} of {len(todo)} as expected ({len(FAULTS)} faults in the list)')
+    sys.exit(ok != len(todo))
+
+
+if __name__ == '__main__':
+    main()

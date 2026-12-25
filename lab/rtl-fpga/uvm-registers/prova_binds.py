@@ -17,10 +17,11 @@ import list_binds as LB  # noqa: E402
 
 PORTS = ['passes', 'fails', 'seen', 'now', 'held', 'late']
 WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT', 'turned', '', PORTS), ('KEPT', 'logic_out', '', ['comb']),
-        ('KEPT', 'no_ports', '', ['quiet']), ('KEPT', 'no_ports_sub', '', ['quiet']), ('REMOVED', 'a_register', 'chip.a', ['inner']),
+        ('KEPT', 'no_ports', '', ['quiet']), ('KEPT', 'no_ports_sub', '', ['quiet']), ('KEPT', 'from_package', '', ['below']),
+        ('REMOVED', 'a_register', 'chip.a', ['inner']),
         ('REMOVED', 'mixed', 'chip.a', ['inner']), ('REMOVED', 'sub_port', 'sub.r', ['inner']), ('REMOVED', 'by_path', 'chip.a', ['up']),
         ('REMOVED', 'deeper', 'chip.a', ['inner', 'up']), ('REMOVED', 'a_constant', 'chip.TOP', ['below']),
-        ('REMOVED', 'star_constant', 'chip.TOP', ['never']), ('REMOVED', 'first', 'the same statement', ['inner']),
+        ('REMOVED', 'a_label', 'chip.RUN', ['by_macro', 'plain']), ('REMOVED', 'star_constant', 'chip.TOP', ['never']), ('REMOVED', 'first', 'names u, which is not a port', ['inner']),
         ('REMOVED', 'second', 'inside the chip', ['inner'])]
 
 
@@ -35,7 +36,7 @@ def main():
     ap.add_argument('--work', required=True, type=os.path.abspath)
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
-    wrong = []
+    wrong, sv = [], [f'{a.gen}/guscio_chip.sv']
 
     def check(ok, text):
         print(('ok: ' if ok else 'WRONG: ') + text)
@@ -43,7 +44,7 @@ def main():
             wrong.append(text)
     chip, tb, new = os.path.join(B, 'chip.sv'), os.path.join(B, 'tb.sv'), os.path.join(a.work, 'copy')
     got, rest = [], []
-    for x in LB.run('chip', [chip], [tb], 'tb', [], new):
+    for x in LB.run('chip', [chip], [tb], 'tb', [], new, sv):
         m = re.fullmatch(r'(KEPT|REMOVED) \S+ bind \w+ \w+ (\w+)(?:: (.*))?', x)
         if m:
             got.append((m.group(1), m.group(2), m.group(3) or '', []))
@@ -60,8 +61,9 @@ def main():
         check(False, 'a bind in a macro stops')
     except LB.BindError as e:
         check('comes from a macro' in str(e), f'a bind in a macro stops: {e}')
-    still = [x for x in LB.run('chip', [chip], [tb], 'tb', ['-DSTILL'], os.path.join(a.work, 'still')) if x.startswith('STILL THERE')]
-    check(len(still) == 1 and 'dut.a' in still[0], 'a read inside the chip out of the binds')
+    still = [x for x in LB.run('chip', [chip], [tb], 'tb', ['-DSTILL'], os.path.join(a.work, 'still'), sv) if x.startswith(('STILL THERE', 'DOES NOT'))]
+    check([x.split()[0] for x in still] == ['STILL', 'DOES', 'DOES'] and 'dut.a' in still[0] and any('dut.st' in x for x in still[1:]),
+          'a read inside the chip out of the binds, and $bits() of a register')
     wrapper = [f'{a.gen}/guscio_chip.sv', f'{a.gen}/guscio_chip.cpp', f'{G1}/guscio_comune.cpp', f'{G1}/nomi.cpp',
                os.path.realpath(f'{G1}/../fase2/modello/motore.cpp'), '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17']
     builds = {'chip_all': [chip, tb], 'chip': [chip, f'{new}/tb.sv'], 'wrapper': [*wrapper, f'{new}/tb.sv'], 'wrapper_all': [*wrapper, tb]}

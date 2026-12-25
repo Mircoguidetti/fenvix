@@ -14,7 +14,7 @@ package g3_pkg;
   import uvm_pkg::*;
 
   // when the inputs change. AFTER: with `=`, 1 and 3 units after the rising edge and 1 after the falling one; NBA: with `<=` at
-  // the edge; INSTANT: twice in the same instant; FREE: every 7 units, whatever the clock does; NO_EDGE: the clock stands still
+  // the edge; INSTANT: twice in the same instant; FREE: every 4 and 6 units, also at the falling edge and while the clock is low or high (never at the rising edge: limit 1); NO_EDGE: the clock stands still
   // for 20 changes; RACE: with `=` at the edge itself (limit 1); ZERO_DELAY: with `=` after a `#0` (limit 8)
   typedef enum {AFTER, NBA, INSTANT, FREE, NO_EDGE, RACE, ZERO_DELAY} style_t;
 
@@ -83,7 +83,7 @@ package g3_pkg;
             #1 cfg.vif.in = ~req.value;
             #0 cfg.vif.in = req.value ^ (req.value >> 1);
           end
-          FREE: #7 cfg.vif.in = req.value;
+          FREE: if (n % 2 == 0) #4 cfg.vif.in = req.value; else #6 cfg.vif.in = req.value;
           NO_EDGE: begin
             #3 cfg.vif.in = req.value;
             if (n >= 20) begin #1 cfg.vif.clk = !cfg.vif.clk; end

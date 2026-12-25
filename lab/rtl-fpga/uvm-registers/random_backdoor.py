@@ -24,7 +24,7 @@ RESET = re.compile(r'(?i)(^|_)(a?rst|a?reset)(_?n|_|$)|^(rst|reset)')
 def bench(top, clock, inputs, outputs, names, a):
     fixed = dict(x.split('=') for x in a.fix)
     text = json.dumps
-    r = ['`timescale 1ns/1ns', 'module tb;', '  import uvm_pkg::*;', f'  reg p_{clock} = 0; integer seed = {a.seed};', '  integer cycle, k, n, w, lo;']
+    r = ['`timescale 1ns/1ns', 'module tb;', '  import uvm_pkg::*;', f'  reg p_{clock} = 0; integer seed = {a.seed};', '  integer cycle, k, n, w, lo, last_written = -1;']
     r += [f'  reg [{w - 1}:0] p_{n} = 0;' for n, w in inputs] + [f'  wire [{w - 1}:0] p_{n};' for n, w in outputs]
     r += [f'  {top} dut({", ".join(f".{n}(p_{n})" for n in [clock, *(n for n, _w in inputs + outputs)])});',
           '  uvm_hdl_data_t v; string s;',
@@ -71,7 +71,7 @@ def bench(top, clock, inputs, outputs, names, a):
           '  task write_one();',
           '    k = $unsigned($random(seed)) % $size(names);',
           '    if (writable[k]) begin',
-          '      s = names[k]; w = width[k];',
+          '      s = names[k]; w = width[k]; last_written = k;',
           '      if (left[k] >= 0 && w > 1) case ($unsigned($random(seed)) % 4)',
           '        0: begin lo = $unsigned($random(seed)) % w; w = 1; s = $sformatf("%s[%0d]", s, left[k] >= right[k] ? right[k] + lo : right[k] - lo); end',
           '        1: begin',
@@ -96,7 +96,8 @@ def bench(top, clock, inputs, outputs, names, a):
           '  // a process, as in UVM: in an `always` block Verilator can run this after the update of the chip, because it does not see',
           '  // that the C function reads the register (MISURATO); the wrapper gives the old value there too',
           '  initial forever begin : at_edge', '    int i; uvm_hdl_data_t x;', f'    @(posedge p_{clock});',
-          '    i = (cycle * 7919) % $size(names);',
+          '    if (cycle % 2) begin #0; #0; end               // before and after the `always` of the wrapper',
+          '    i = last_written >= 0 && cycle % 4 < 2 ? last_written : (cycle * 7919) % $size(names);',
           '    if (!memory[i]) $display("edge %0d %0d %0h", cycle, uvm_hdl_read(names[i], x), low_bits(x, width[i]));',
           '  end',
           '  initial begin',

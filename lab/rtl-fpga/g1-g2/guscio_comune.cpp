@@ -69,6 +69,7 @@ struct Guscio {
     std::map<int, std::vector<uint16_t>> written;       // registers written by the bench since the last Vcycle
     std::vector<uint16_t> before, now;                  // the whole state before the last Vcycle; after it
     bool have_before = false, have_now = false;
+    bool noted = false;                 // the warning of FnxgName::note was given
     void *m = nullptr, *n = nullptr;
     std::vector<Porta> in, out;
     std::vector<uint16_t> parole;
@@ -356,6 +357,7 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
 #ifndef FNXG_NO_REFRESH     // for the tests only: the outputs keep the old value
     if (in_scope(g, g->refresh)) return done(no(p + ": " + g->errore));
 #endif
+    if (d.note && !g->noted) { g->noted = true; g_why = p + ": " + d.note; }
     return done(1);
 }
 
