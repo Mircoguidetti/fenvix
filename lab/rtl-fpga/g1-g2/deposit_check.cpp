@@ -24,7 +24,7 @@
 #include "vpi_user.h"
 
 extern "C" {
-void *fnxm_carica(const char *text);
+void *fnxm_carica_images(const char *text);
 const char *fnxm_errore_caricamento();
 void fnxm_libera(void *m);
 int fnxm_vcycle(void *m);
@@ -113,7 +113,7 @@ struct Rig {
             }
         }
         if (engine) fnxm_libera(engine);
-        engine = fnxm_carica(text.c_str());
+        engine = fnxm_carica_images(text.c_str());
         if (!engine) { printf("STOP %s\n", fnxm_errore_caricamento()); exit(1); }
         state.resize((size_t)fnxm_parole_stato(engine));
     }
