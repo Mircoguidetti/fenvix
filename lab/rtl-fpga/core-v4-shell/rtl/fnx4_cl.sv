@@ -18,7 +18,10 @@ module fnx_cl #(
   parameter int L = 14,
   parameter int W = 16384,
   parameter logic [2047:0] MEM_MASK = '1,
-  parameter int NPREP = 4
+  parameter int NPREP = 4,
+  parameter int DP = 3, parameter int DT = 2,
+  parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
+  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096
 ) (
   input  logic          clk,
   input  logic          rst_n,
@@ -69,6 +72,17 @@ module fnx_cl #(
   output logic          pcis_rlast,
   output logic          pcis_rvalid,
   input  logic          pcis_rready,
+  // lots and credits between the machine and the exchange (SCAMBIO.md §4)
+  output logic          tx_v, input logic tx_pronto,
+  output logic [7:0]    tx_a, output logic [15:0] tx_lotto, tx_corsa, output logic [31:0] tx_k,
+  output logic [7:0]    tx_riga, output logic tx_ultima, output logic [511:0] tx_d,
+  input  logic          rx_v,
+  input  logic [15:0]   rx_lotto, rx_corsa, input logic [31:0] rx_k,
+  input  logic [7:0]    rx_riga, input logic rx_ultima, input logic [511:0] rx_d,
+  output logic          cr_v, input logic cr_pronto, output logic [7:0] cr_a, output logic [15:0] cr_lotto,
+  input  logic          cred_v, input logic [15:0] cred_lotto,
+  output logic          o_rst_core,            // register 0x30, bit 0: who carries the lots must forget the ones of before
+  input  logic          write_ahead,           // with the OCL write in progress: before it a PCIS write was waiting or not finished, out of our sight
   // traccia del banco di prova (le stesse uscite di fnx_macchina; il top F2 le lascia scollegate)
   output logic        o_corre,
   output logic [1:0]  o_stato,
@@ -84,13 +98,17 @@ module fnx_cl #(
   // stessi valori in lab/rtl-fpga/fase3/host/fnx_cl_mappa.h e in CL.md (test_cl.py li confronta)
   localparam logic [31:0] OCL_ID = 32'h00, OCL_VERSIONE = 32'h04, OCL_ERRORI = 32'h08, OCL_PAROLE = 32'h0C,
                           OCL_IND_ADDR = 32'h10, OCL_IND_WLO = 32'h14, OCL_IND_WHI = 32'h18, OCL_IND_CMD = 32'h1C,
-                          OCL_IND_RLO = 32'h20, OCL_IND_RHI = 32'h24, OCL_MACCH = 32'h40;
+                          OCL_IND_RLO = 32'h20, OCL_IND_RHI = 32'h24, OCL_RST_CORE = 32'h30, OCL_MACCH = 32'h40;
   localparam logic [31:0] ID = 32'h464E_5833, VERSIONE = 32'd1;
   localparam logic [1:0] INCR = 2'b01;
   localparam logic [2:0] SIZE64 = 3'd6;
   localparam int RIT = 7;                      // cicli fra una richiesta alla porta e la sua risposta (fnx4_per_cl.sv)
 
   wire rst = !rst_n;
+  // reset of the machine and its cores only (register 0x30, bit 0): bridge and exchange go on. A level: the host writes 1, reads it back,
+  // writes 0, reads it back. Only with the exchange off and `stopped` (SCAMBIO.md §4, rule 7): nothing here checks it
+  logic rst_core;
+  assign o_rst_core = rst_core;
 
   // ---------------------------------------------------------------- porta dell'host e arbitro
   logic        h_req, h_we, h_ack;
@@ -108,8 +126,12 @@ module fnx_cl #(
   // la risposta della porta arriva RIT cicli dopo la richiesta: la prende chi l'ha chiesta (l'OCL la aspetta in O_RISPOSTA;
   // per il PCIS p_va segue le letture in viaggio, una per ciclo al più)
 
-  fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP)) u_m (
-    .clk(clk), .rst(rst), .h_req(h_req), .h_we(h_we), .h_addr(h_addr), .h_wd(h_wd), .h_ack(h_ack), .h_rd(h_rd),
+  fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP),
+                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m (
+    .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
+    .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
+    .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),
+    .clk(clk), .rst(rst || rst_core), .h_req(h_req), .h_we(h_we), .h_addr(h_addr), .h_wd(h_wd), .h_ack(h_ack), .h_rd(h_rd),
     .o_corre(o_corre), .o_stato(o_stato), .o_ciclo(o_ciclo),
     .t_wep(t_wep), .t_wen(t_wen), .t_mwe(t_mwe), .t_xwe(t_xwe), .t_wap(t_wap), .t_wan(t_wan), .t_wdp(t_wdp),
     .t_wdn(t_wdn), .t_mwa(t_mwa), .t_mwd(t_mwd), .t_xslot(t_xslot), .t_xval(t_xval));
@@ -122,11 +144,17 @@ module fnx_cl #(
   /* verilator lint_on UNUSEDSIGNAL */
 
   // ---------------------------------------------------------------- errori e contatore
-  logic [3:0]  err;                            // 0 corsia parziale, 1 fuori finestra, 2 avvio rifiutato, 3 burst
-  logic [3:0]  err_set;
+  logic [4:0]  err;                            // 0 corsia parziale, 1 fuori finestra, 2 avvio rifiutato, 3 burst, 4 request lost in the reset of the cores
+  logic [4:0]  err_set;
   logic [31:0] parole;                         // parole scritte dal PCIS
   logic        parola_scritta;
-  logic [3:0]  err_spegni;
+  logic [4:0]  err_spegni;
+  // bit 4: a write, or a read of a core, that the reset of the cores can throw away. In the machine it goes through RIT registers, so the
+  // ones of the last RIT cycles count too, like a PCIS write not finished yet
+  wire         h_tocca = h_req && (h_we || !h_addr[31]);
+  logic [RIT:1] h_in_viaggio;
+  logic        rst_core_va;                    // this cycle the OCL writes 1 in 0x30
+  always_ff @(posedge clk) h_in_viaggio <= rst ? '0 : {h_in_viaggio[RIT-1:1], h_tocca};
   always_ff @(posedge clk) begin
     if (rst) begin
       err <= '0; parole <= '0;
@@ -257,7 +285,7 @@ module fnx_cl #(
   end
 
   // una scrittura PCIS accettata e non finita, o il cui indirizzo è preso in questo ciclo (per `avvio` dall'OCL)
-  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;
+  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP || write_ahead;
 
   // ---------------------------------------------------------------- ponte OCL
   typedef enum logic [2:0] {O_LIBERO, O_PORTA, O_RISPOSTA, O_BRESP, O_RRESP} o_stato_t;
@@ -304,7 +332,10 @@ module fnx_cl #(
     if (ps == P_LIBERO && pcis_awvalid && (pcis_awburst != INCR || pcis_awsize != SIZE64)) err_set[3] = 1'b1;
     if (ps == P_LIBERO && !pcis_awvalid && pcis_arvalid && (pcis_arburst != INCR || pcis_arsize != SIZE64))
       err_set[3] = 1'b1;
-    if (os == O_LIBERO && aw_ok && w_ok && aw_a == OCL_ERRORI) err_spegni = w_d[3:0];
+    if (os == O_LIBERO && aw_ok && w_ok && aw_a == OCL_ERRORI) err_spegni = w_d[4:0];
+    rst_core_va = os == O_LIBERO && aw_ok && w_ok && aw_a == OCL_RST_CORE && w_d[0];
+    if (rst_core && h_tocca) err_set[4] = 1'b1;
+    if (rst_core_va && (h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)) err_set[4] = 1'b1;
     // `avvio` dall'OCL con una scrittura PCIS non finita: rifiutato
     if (os == O_LIBERO && aw_ok && w_ok && p_scrittura_in_corso &&
         ((e_macch(aw_a) && e_avvio(32'h8000_0000 | 32'(aw_a[5:2]))) ||
@@ -314,7 +345,7 @@ module fnx_cl #(
 
   always_ff @(posedge clk) begin
     if (rst) begin
-      os <= O_LIBERO; aw_ok <= 1'b0; w_ok <= 1'b0; ar_ok <= 1'b0;
+      os <= O_LIBERO; aw_ok <= 1'b0; w_ok <= 1'b0; ar_ok <= 1'b0; rst_core <= 1'b0;
       ind_addr <= '0; ind_wlo <= '0; ind_whi <= '0; ind_rlo <= '0; ind_rhi <= '0; o_rdata <= '0;
       o_q_we <= 1'b0; o_q_addr <= '0; o_q_wd <= '0; o_cmd_lettura <= 1'b0; o_scrive <= 1'b0; o_atteso <= '0;
     end else begin
@@ -335,6 +366,7 @@ module fnx_cl #(
               OCL_IND_ADDR: ind_addr <= w_d;
               OCL_IND_WLO: ind_wlo <= w_d;
               OCL_IND_WHI: ind_whi <= w_d;
+              OCL_RST_CORE: rst_core <= w_d[0];
               OCL_IND_CMD: begin
                 o_q_we <= w_d[0]; o_q_addr <= ind_addr; o_q_wd <= {ind_whi, ind_wlo};
                 o_cmd_lettura <= !w_d[0];
@@ -352,13 +384,14 @@ module fnx_cl #(
             end else unique case (ar_a)
               OCL_ID: o_rdata <= ID;
               OCL_VERSIONE: o_rdata <= VERSIONE;
-              OCL_ERRORI: o_rdata <= {28'b0, err};
+              OCL_ERRORI: o_rdata <= {27'b0, err};
               OCL_PAROLE: o_rdata <= parole;
               OCL_IND_ADDR: o_rdata <= ind_addr;
               OCL_IND_WLO: o_rdata <= ind_wlo;
               OCL_IND_WHI: o_rdata <= ind_whi;
               OCL_IND_RLO: o_rdata <= ind_rlo;
               OCL_IND_RHI: o_rdata <= ind_rhi;
+              OCL_RST_CORE: o_rdata <= {31'b0, rst_core};
               default: o_rdata <= '0;
             endcase
           end

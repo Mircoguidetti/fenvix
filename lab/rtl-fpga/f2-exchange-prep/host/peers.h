@@ -23,6 +23,8 @@ enum { PEERS_GOOD, PEERS_BAD_CRC, PEERS_OLD_SESSION, PEERS_BELL_FIRST, PEERS_LOS
 struct peer_fault {
   int kind, to;
   unsigned repair_after;                       /* the right lines are written after so many peers_flush, or by peers_repair; 0: never */
+  int only_credits;                            /* wait for a message without a lot */
+  unsigned flip;                               /* PEERS_BAD_CRC: the bit that is wrong. 0-31: of the CRC; from 32: of the last line, if there is one */
 };
 
 struct peer_way {                              /* between this fake and one participant */

@@ -1,0 +1,112 @@
+1-0 EFFECT: net of 19914, 258 bits looked at; 2 s
+1-1 EFFECT: net of 7681, 66 bits looked at; 2 s
+1-2 EFFECT: net of 182, 2 bits looked at; 2 s
+1-3 EFFECT: net of 4081, 103 bits looked at; 2 s
+1-4 NO EFFECT: net of 13876, 0 bits looked at, all equal piece by piece; 2 s
+1-5 NO EFFECT: net of 4507, 0 bits looked at, all equal piece by piece; 2 s
+1-6 EFFECT: net of 4697, 6 bits looked at; 2 s
+1-7 EFFECT: net of 1206, 22 bits looked at; 2 s
+1-8 EFFECT: net of 3399, 1 bits looked at; 2 s
+1-9 EFFECT: net of 1005, 7 bits looked at; 2 s
+1-10 NO EFFECT: net of 1445, 0 bits looked at, all equal piece by piece; 2 s
+1-11 EFFECT: net of 8011, 1 bits looked at; 2 s
+2-0 NO EFFECT: net of 139324, 456 bits looked at; 11 s
+2-1 EFFECT: net of 37035, 455 bits looked at; 3 s
+2-2 EFFECT: net of 26436, 424 bits looked at; 3 s
+2-3 EFFECT: net of 7868, 61 bits looked at; 3 s
+2-4 NO EFFECT: net of 26045, 0 bits looked at, all equal piece by piece; 3 s
+2-5 EFFECT: net of 113993, 536 bits looked at; 9 s
+2-6 EFFECT: net of 2210, 67 bits looked at; 2 s
+2-7 EFFECT: net of 2222, 35 bits looked at; 2 s
+2-8 EFFECT: net of 7985, 66 bits looked at; 2 s
+2-9 EFFECT: net of 43322, 1472 bits looked at; 3 s
+2-10 EFFECT: net of 952, 10 bits looked at; 2 s
+2-11 EFFECT: net of 31945, 111 bits looked at; 5 s
+2-12 EFFECT: net of 17105, 19 bits looked at; 3 s
+2-13 EFFECT: net of 780, 1 bits looked at; 2 s
+2-14 NO EFFECT: net of 22020, 0 bits looked at, all equal piece by piece; 2 s
+2-15 EFFECT: net of 7072, 14 bits looked at; 2 s
+2-16 EFFECT: net of 721, 16 bits looked at; 2 s
+2-17 EFFECT: net of 14184, 131 bits looked at; 2 s
+2-18 EFFECT: net of 14727, 26 bits looked at; 2 s
+2-19 EFFECT: net of 578, 19 bits looked at; 3 s
+2-20 EFFECT: net of 6701, 36 bits looked at; 2 s
+2-21 EFFECT: net of 311, 3 bits looked at; 3 s
+2-22 EFFECT: net of 5146, 68 bits looked at; 3 s
+2-23 EFFECT: net of 8009, 1 bits looked at; 2 s
+2-24 NO EFFECT: net of 6973, 0 bits looked at, all equal piece by piece; 2 s
+2-25 EFFECT: net of 45214, 1213 bits looked at; 3 s
+2-26 EFFECT: net of 140, 1 bits looked at; 2 s
+2-27 EFFECT: net of 1502, 130 bits looked at; 2 s
+2-28 EFFECT: net of 1980, 16 bits looked at; 2 s
+2-29 EFFECT: net of 1363, 3 bits looked at; 2 s
+2-30 EFFECT: net of 4520, 1 bits looked at; 2 s
+2-31 EFFECT: net of 1434, 7 bits looked at; 2 s
+2-32 EFFECT: net of 13967, 133 bits looked at; 3 s
+2-33 EFFECT: net of 4983, 32 bits looked at; 2 s
+2-34 EFFECT: net of 703, 1 bits looked at; 2 s
+2-35 EFFECT: net of 641, 1 bits looked at; 2 s
+2-36 EFFECT: net of 1102, 4 bits looked at; 2 s
+2-37 EFFECT: net of 480, 5 bits looked at; 2 s
+2-38 EFFECT: net of 509, 1 bits looked at; 2 s
+2-39 EFFECT: net of 3495, 28 bits looked at; 3 s
+2-40 EFFECT: net of 7530, 1 bits looked at; 3 s
+2-41 EFFECT: net of 2844, 1 bits looked at; 3 s
+2-42 NO EFFECT: net of 5594, 0 bits looked at, all equal piece by piece; 3 s
+2-43 EFFECT: net of 994, 1 bits looked at; 2 s
+2-44 NO EFFECT: net of 25, 0 bits looked at, all equal piece by piece; 2 s
+2-45 NO EFFECT: net of 968, 0 bits looked at, all equal piece by piece; 2 s
+2-46 EFFECT: net of 9360, 1 bits looked at; 2 s
+2-47 EFFECT: net of 45421, 1213 bits looked at; 3 s
+2-48 EFFECT: net of 992, 1 bits looked at; 2 s
+2-49 EFFECT: net of 9468, 16 bits looked at; 2 s
+3-0 EFFECT: net of 69238, 1577 bits looked at; 4 s
+3-1 EFFECT: net of 17602, 155 bits looked at; 3 s
+3-2 EFFECT: net of 374, 16 bits looked at; 2 s
+3-3 EFFECT: net of 15192, 157 bits looked at; 3 s
+3-4 EFFECT: net of 32353, 255 bits looked at; 2 s
+3-5 EFFECT: net of 21995, 196 bits looked at; 3 s
+3-6 EFFECT: net of 6133, 4 bits looked at; 2 s
+3-7 EFFECT: net of 38194, 74 bits looked at; 3 s
+3-8 EFFECT: net of 550, 4 bits looked at; 2 s
+3-9 EFFECT: net of 267, 9 bits looked at; 2 s
+3-10 EFFECT: net of 12706, 5 bits looked at; 2 s
+3-11 EFFECT: net of 10596, 29 bits looked at; 4 s
+3-12 EFFECT: net of 2687, 1 bits looked at; 2 s
+3-13 EFFECT: net of 30798, 58 bits looked at; 3 s
+3-14 EFFECT: net of 8009, 1 bits looked at; 2 s
+3-15 EFFECT: net of 7124, 64 bits looked at; 2 s
+3-16 EFFECT: net of 2347, 8 bits looked at; 2 s
+3-17 EFFECT: net of 1354, 1 bits looked at; 2 s
+3-18 EFFECT: net of 32035, 1928 bits looked at; 2 s
+3-19 EFFECT: net of 9914, 3 bits looked at; 2 s
+3-20 EFFECT: net of 19878, 112 bits looked at; 2 s
+3-21 EFFECT: net of 6139, 48 bits looked at; 2 s
+3-22 EFFECT: net of 5800, 16 bits looked at; 2 s
+3-23 NO EFFECT: net of 5404, 32 bits looked at; 2 s
+3-24 EFFECT: net of 63228, 3902 bits looked at; 3 s
+3-25 EFFECT: net of 6024, 16 bits looked at; 2 s
+3-26 EFFECT: net of 287, 4 bits looked at; 2 s
+3-27 EFFECT: net of 631, 4 bits looked at; 2 s
+3-28 EFFECT: net of 122, 1 bits looked at; 2 s
+3-29 EFFECT: net of 7809, 1 bits looked at; 2 s
+3-30 EFFECT: net of 18909, 7 bits looked at; 2 s
+3-31 EFFECT: net of 145, 3 bits looked at; 2 s
+3-32 NO EFFECT: net of 238, 0 bits looked at, all equal piece by piece; 2 s
+3-33 NO EFFECT: net of 1255, 0 bits looked at, all equal piece by piece; 2 s
+3-34 EFFECT: net of 165, 1 bits looked at; 2 s
+3-35 EFFECT: net of 4277, 1 bits looked at; 2 s
+3-36 EFFECT: net of 4746, 3 bits looked at; 2 s
+3-37 NO EFFECT: net of 7026, 0 bits looked at, all equal piece by piece; 2 s
+3-38 EFFECT: net of 81, 1 bits looked at; 2 s
+3-39 EFFECT: net of 485, 1 bits looked at; 2 s
+3-40 EFFECT: net of 705, 1 bits looked at; 2 s
+3-41 EFFECT: net of 51715, 26 bits looked at; 3 s
+3-42 EFFECT: net of 45479, 1213 bits looked at; 3 s
+3-43 EFFECT: net of 26542, 96 bits looked at; 3 s
+3-44 EFFECT: net of 8931, 16 bits looked at; 2 s
+3-45 EFFECT: net of 45171, 1213 bits looked at; 3 s
+3-46 EFFECT: net of 7818, 2 bits looked at; 2 s
+3-47 EFFECT: net of 9303, 2 bits looked at; 3 s
+3-48 NO EFFECT: net of 11416, 0 bits looked at, all equal piece by piece; 2 s
+3-49 EFFECT: net of 22785, 2 bits looked at; 3 s

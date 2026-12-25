@@ -1,0 +1,106 @@
+# The paths that say they know images (`open`), and those that go around the doors (`aside`): see opening.py, which reads this file.
+# path  class  proofs of opening.py that run it, or `never` and why it can never run an image. A folder ends with `/`.
+
+# circuits
+fase1/fnxir/fnx.py open circuits stops
+fase1/fnxir/interprete.py open circuits
+n5-clock/fnxir2/fnx2.py aside circuits stops
+n5-clock/fnxir2/abbassa.py open circuits
+n5-clock/fnxir2/interprete2.py open circuits
+traduttore-radice/front/netlist.py open circuits
+traduttore-radice/front/execute.py open circuits
+traduttore-radice/front/bench.py open circuits
+traduttore-radice/front/check.py open circuits
+traduttore-radice/front/cost.py open circuits
+traduttore-radice/front/mutants.py open circuits
+fase1/fnxir/a_pezzi.py aside never: it runs a circuit in pieces and reads its memories through `f.mems`, which stops
+isa-v4/genera_v4.py aside never: test circuits made at random with an interpreter of their own; no file and no image comes in
+fase2/debug/debug_a.py aside never: it puts a state of a run back in the interpreter; its circuit comes from the closed door `fnx.leggi_testo`
+fase3a/a2/uguali.py aside never: it puts equal states in two interpreters; its circuits come from the closed door `fnx.leggi_testo`
+idee-fable/knockout.py aside never: it puts equal states in two interpreters; its circuits come from the closed door `fnx.leggi_testo`
+lr10-fnxir/prova_verilator.py aside never: it writes only outside the memories; its circuit comes from the closed door `fnx.leggi_testo`
+lr10-fnxir/uguali_strade.py aside never: it puts equal states in two interpreters; its circuits come from the closed door `fnx.leggi_testo`
+riporti-corsia/prova_esegui.py aside never: made-up programs with random contents that the proof itself writes in both models
+fase1/test/test_albero_c0.py aside never: it compares the lines of two texts made by the closed converter
+fase1/test/test_lettore.py aside never: texts written by hand for the reader of version 0
+n5-clock/fnxir2/test_fnx2.py aside never: texts written by hand for the reader of version 2
+g1-g2/prova_nomi.py aside never: texts of version 0 written by hand
+g1-g2/prova_segno.sh aside never: a text of version 0 written by hand
+traduttore-radice/casi/ aside never: tools of past reviews, with an evaluator of their own; they judge the translator and do not feed any program
+
+# compilers
+fase2/compilatore/program_images.py open values1 values2 uvm1 lane
+fase2/compilatore/compila_fpga.py open values1 values2 circuits uvm1 uvm2
+fase3/programmi/compila_v2.py open values1 circuits
+compilatore-v4/fronte.py open values1 values2
+compilatore-v4/compila4.py open values1 values2 circuits
+lane-compiler/compile_lane.py open lane
+fase2/compilatore/compila.py aside uvm1
+fase2/compilatore/in_fila.py aside never: another order of the instructions, compared and never saved; its circuit comes from the closed doors
+fase2/compilatore/mgen.py aside never: measures of made-up circuits
+compilatore-v4/documento.py aside values1 values2
+compilatore-v4/golden.py aside never: it compares the bytes of the files that compila4.py writes
+compilatore-v4/prove.py open tests_compiler
+compilatore-v4/unfinished/ aside never: a part that was not finished and that no program loads; it goes through the same closed doors
+core-v4/chip/chip4.py aside stops
+fase3/banco/genera.py aside never: programs of isa 2 made at random
+fase3/programmi/prova_v2.py aside never: isa 1 and 2, through the closed door `Programma.da_file`
+
+# models
+fase2/motore/modello_rif.py open uvm1 stops
+fase2/modello/esporta.py open uvm1 uvm2
+fase2/modello/veloce.py open uvm1 stops
+fase2/modello/motore.cpp open uvm1 uvm2 stops
+fase3/modello/modello_rif.py open values1 values2 stops
+fase3/modello/esporta.py open values1 values2
+fase3/modello/veloce.py open values1 values2 stops
+fase3/modello/motore.cpp open values1 values2 stops
+isa-v4/modello_v4.py open lane stops
+corsia-v4/modello_v5.py open lane stops
+core-v4/modello/motore4.py aside stops
+core-v4/modello/motore4.cpp aside never: only motore4.py loads it, and carica4.py stops before
+core-v4/banco/rtl4.py aside never: it only takes a carica4.Caricatore, which stops (stops.py, readers4)
+core-v4-shell/banco/cl4.py aside never: it only takes a carica4.Caricatore, which stops (stops.py, readers4)
+fase3/banco/rtl.py aside stops
+fase3/banco/rtl_cl.py aside stops
+fase3/banco/banco.cpp aside never: only rtl.py loads it, which stops; it takes back whole states, with every register
+fase3/banco/banco_cl.cpp aside never: only rtl_cl.py loads it, which stops; it takes back whole states, with every register
+fase3/banco/test_n1.py aside never: programs of fase3/banco/genera.py, isa 2
+
+# UVM
+g1-g2/programma.py open uvm1 uvm2
+g1-g2/guscio_comune.cpp open uvm1 uvm2
+g1-g2/nomi.cpp aside uvm1 uvm2 stops
+
+# host
+runtime-host/include/fnx_rt.h open host
+runtime-host/src/state.c open host stops
+runtime-host/src/program.c open host stops
+runtime-host/tests/lib.py open host stops
+runtime-host/tests/run_tests.py open host
+runtime-host/tests/sequences.py open host
+runtime-host/tests/fake.py aside host
+
+# tests of the owners: the open ones have a test with images, the others work on programs without
+fase2/modello/test/ aside never: made-up programs of isa 1
+fase2/motore/test/ aside never: made-up programs of isa 1
+fase3/modello/test/ aside never: made-up programs of isa 1 and 2
+isa-v4/prove_v4.py open v4
+corsia-v4/prove_v5.py open tests_v5
+core-v4/prove4.py aside never: made-up programs of isa 4; the loader carica4.py stops the others
+core-v4/prove_modello.py aside never: made-up programs of isa 4; the loader carica4.py stops the others
+core-v4-shell/prove_cl4.py aside never: made-up programs of isa 4; the loader carica4.py stops the others
+lane-compiler/tests.py open tests_lane
+lane-compiler/proofs.py aside never: made-up circuits, through the closed doors
+lane-compiler/chips.py aside never: chips without images, through the closed doors
+lane-compiler/mutations.py aside never: it changes the text of compile_lane.py and runs its tests
+lane-compiler/reference.py aside never: measures of the schedule; the word is the name of a rule, not of a program
+
+# they read a program only to count or to compare
+corsia-calendario/tabella.py aside never: it reads tables of results; the word is the name of a column
+lr10-program/compile.sh aside never: it calls compila4.py and export_program.py
+lr10-program/export_program.py aside never: through the closed doors `Programma.da_file` and `esporta.testo`
+lr10-program/check_memory.py aside never: it looks up where a memory is in a saved state, and runs nothing
+lr10-program/compare_state.py aside never: it looks up where the names are in a saved state, and runs nothing; the circuit comes from the closed door
+o8-memorie/modello.py aside never: it breaks a program on purpose, then runs it through the closed door `Programma.da_file`
+o8-memorie/usati.py aside never: it counts the instructions of saved programs

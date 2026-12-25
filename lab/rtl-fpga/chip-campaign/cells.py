@@ -44,9 +44,9 @@ def reason(log):
 
 
 def last(path, what):
-    """the number of the whole hierarchy: the last block that stat prints, where a dash is zero"""
-    with open(path) as f: found = re.findall(r"^\s+(\d+|-) " + what + r"\s*$", f.read(), re.M)
-    return int(found[-1]) if found and found[-1] != "-" else 0
+    """the number of the whole hierarchy: the last block that stat prints, where a dash is zero. From ten million on stat prints 1.19E+07, three digits only"""
+    with open(path) as f: found = re.findall(r"^\s+(\d+(?:\.\d+)?(?:E\+\d+)?|-) " + what + r"\s*$", f.read(), re.M)
+    return int(float(found[-1])) if found and found[-1] != "-" else 0
 
 
 def reached(files, top):

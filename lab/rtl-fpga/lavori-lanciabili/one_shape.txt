@@ -1,0 +1,21 @@
+many 1: 8 FPGAs, 20 Vcycles, 64 words, 141096 bytes; real 0: 24 of 24; real 1: 24 of 24; real 2: 24 of 24; 187 s
+l-outputs 1: 2 FPGAs, 16 Vcycles, 64 words, 15912 bytes; real 0: 24 of 24; 50 s
+l-queue 1: 2 FPGAs, 8 Vcycles, 64 words, 14440 bytes; real 0: 24 of 24; 56 s
+random 1: 2 FPGAs, 20 Vcycles, 64 words, 3144 bytes; real 0: 24 of 24; real 1: 24 of 24; 125 s
+random 2: NOT POSSIBLE, NonAdatto: R 2048 e Rn 512: il banco dei registri ha R = 2048 e Rn = 256; 0 s
+early 1: 2 FPGAs, 70 Vcycles, 64 words, 4056 bytes; real 0: 24 of 24; real 1: 24 of 24; 127 s
+long 1: 2 FPGAs, 12 Vcycles, 64 words, 130576 bytes; real 0: 24 of 24; real 1: 24 of 24; 146 s
+pauses 1: 2 FPGAs, 30 Vcycles, 64 words, 11140 bytes; real 0: 24 of 24; real 1: 24 of 24; 134 s
+stop 1: 2 FPGAs, 300 Vcycles, 64 words, 668158 bytes; real 0: 24 of 24; real 1: 24 of 24; 178 s
+l-lines 1: 2 FPGAs, 5 Vcycles, 64 words, 163408 bytes; real 0: 24 of 24; 61 s
+l-tables 1: 2 FPGAs, 5 Vcycles, 64 words, 61132 bytes; real 0: 24 of 24; 75 s
+l-lots 1: 2 FPGAs, 16 Vcycles, 64 words, 31784 bytes; real 0: 24 of 24; real 1: 24 of 24; 113 s
+l-first 1: 2 FPGAs, 8 Vcycles, 64 words, 16840 bytes; real 0: 24 of 24; 53 s
+l-agenda 1: NOT POSSIBLE, ErroreV4: FPGA 0 core 0 Vcycle 0 periodo 0 ciclo 310 XSEND {'slot': 0, 'a': 10, 'u': 0}: legge r10 con una scrittura in volo; 0 s
+l-code 1: 2 FPGAs, 4 Vcycles, 64 words, 136 bytes; real 0: 24 of 24; 65 s
+dense 1: 2 FPGAs, 1 Vcycles, 64 words, 936 bytes; real 0: 24 of 24; real 1: 24 of 24; 137 s
+dense 2: 3 FPGAs, 20 Vcycles, 64 words, 7928 bytes; real 0: 24 of 24; real 1: 24 of 24; real 2: 24 of 24; 166 s
+dense 3: 8 FPGAs, 20 Vcycles, 64 words, 47008 bytes; real 0: 24 of 24; real 1: 24 of 24; real 2: 24 of 24; 157 s
+l-long 1: NOT POSSIBLE, ErroreV4: FPGA 0 core 0 Vcycle 0 periodo 0 ciclo 33020 ADD {'rd': 22, 'a': 20, 'b': 21, 'u': 0}: legge r21 con una scrittura in volo; 0 s
+l-index 1: 2 FPGAs, 8 Vcycles, 32768 words, 208 bytes; real 0: 24 of 24; 766 s
+l-period 1: NOT POSSIBLE, ErroreV4: core (0, 0) ciclo 65530 ADD: effetto dell'ultimo stadio dopo la fine del periodo (§2.2); 0 s

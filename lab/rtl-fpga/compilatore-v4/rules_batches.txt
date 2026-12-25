@@ -1,0 +1,158 @@
+# All of §2 of PIANO-lotti-invii.md, in pieces, in the order of the plan: checked by `coverage_check.py rules`.
+# [faults] the rules of the piece are proved by these faults of `test_batches.py`, which break them; [not a rule] the reason.
+
+[not a rule] title
+> ## 2. Le regole
+
+[faults] X counts twice; the exchange does not reach the compiler; the period forgets L
+> 1. **X.** Opzione `--exchange X`, in cicli: quanto passa fra l'arrivo dell'ultimo `XSEND` (emissione + L) e il momento in cui l'altra FPGA può cominciare il Vcycle dopo: raccolta, trasporto e consegna.
+
+[not a rule] says to whoever gives X how to count it
+> Se si dà anche il costo per riga (regola 5), X si dà **senza il tempo in cui chi manda scrive le righe**: se no si conta due volte.
+
+[faults] with X = 0 a cost per row changes the choice; with X = 0 the files have other names
+> Di serie 0: **tutto uguale a oggi, istruzione per istruzione**: con X = 0 si sceglie sempre come oggi, qualunque siano costo e K, e i nomi dei file restano quelli di oggi
+
+[not a rule] what X = 0 means for the v4 ISA
+> (per l'ISA v4 X vale almeno 1: con 0 il file dei lotti descrive il programma di oggi).
+
+[faults] the XSENDs weigh as today; every node weighs more, not only the XSENDs
+> 2. **Tempi.** Un `XSEND` conta come se finisse L + X cicli dopo la sua emissione. Il resto non cambia.
+
+[faults] after a new partition the XSENDs weigh as today; when trees are moved the XSENDs weigh as today
+> Vale anche nei giri dei rimedi dei registri e nello spostamento di alberi.
+
+[faults] the period forgets L; X counts twice; own pace: only the end of the last pair
+> 3. **Periodo** di una FPGA: il più grande fra VCPL e `arrivo + X`, dove `arrivo` è la fine dell'ultimo lotto (regola 5) + L.
+
+[faults] an FPGA that sends nothing waits for the exchange
+> Una FPGA che non manda niente ha periodo VCPL.
+
+[faults] the period is that of the first FPGA
+> Il periodo della macchina è il più grande fra le FPGA: vale se partono tutte insieme, ed è il numero su cui si sceglie.
+
+[faults] own pace: an FPGA does not wait for itself; own pace: the longest wait instead of the mean of the loop; own pace: only the end of the last pair
+> Il rapporto scrive anche il periodo di quando ognuna riparte appena ha i suoi lotti (strada B, `SCAMBIO.md` §6): la media più alta fra i giri di FPGA che si aspettano, con l'arco da o a g che pesa la fine dell'ultimo lotto di quella coppia + L + X e quello da una FPGA a sé stessa il suo VCPL.
+
+[not a rule] follows from the rules before (looked at by `program`); what is not counted, with the measurement
+> Non è mai più lungo dell'altro. Non conta la linea ancora occupata dal Vcycle prima: sui chip veri non succede (235 cicli di righe contro un VCPL di 3.842).
+
+[faults] the exchange is in the VCPL
+> VCPL e periodo restano due numeri separati: il VCPL scritto nel programma è quello del calcolo, ed è con quello che gira la macchina di oggi.
+
+[not a rule] what it costs, with the measurement
+> Con X > 0 può essere più lungo di prima (Rocket, X 2.666: quello della macchina passa da 3.603 a 3.882, sulla FPGA 0): è il prezzo di far partire presto gli invii, e su una macchina che non manda mentre calcola si compila con X = 0.
+
+[faults] the schedule of today is no longer a candidate; the XSENDs weigh as today
+> 4. **Scelta.** Per ogni divisione (seme, uno o due passi) i candidati sono due: il calendario con la coda della regola 2 e **quello di oggi** (X = 0).
+
+[not a rule] why, with the measurement
+> Con X piccolo il primo può essere peggiore (FPGA 7 del Rocket, X 300: 3.535 contro 3.386, MISURATO dai revisori). Costa 3-8 secondi per candidato.
+
+[faults] the shortest VCPL wins, not the shortest period; the same period: the VCPL does not count; the same period: the schedule that sends early wins
+> Per ogni FPGA vince il periodo più corto; a parità l'ordine di oggi (VCPL, ultimo `XSEND`, due passi, seme), poi il calendario di oggi.
+
+[faults] the schedule of today is not looked for where the other fits; the second arrangement covers the files of the first
+> Se il calendario di oggi non sta perché un core è troppo pieno, si riprova con le memorie sistemate in un altro modo (prima parte, §3.4) anche quando quello con X ci sta: se no il programma di oggi non sarebbe fra i candidati.
+
+[faults] trees are moved in the FPGA with the longest VCPL; trees are kept if the VCPL goes down, not the period; moving trees looks at the VCPL; when trees are moved the XSENDs weigh as today; with trees moved, the road of today is not tried
+> **Con `--sposta`** si fanno due strade intere: quella con X, dove lo spostamento lavora sulla FPGA con il periodo più lungo, guarda il periodo e rifà i tempi con la coda del candidato da cui parte; e quella di oggi, scelta e spostamento con X = 0.
+
+[faults] with trees moved, the road of today always wins; the same period of the two roads: that of today loses
+> Si tiene il programma con il periodo della macchina più corto, a parità quello di oggi.
+
+[not a rule] why, with the measurement
+> Senza, il programma con X può uscire più lungo (6 circuiti su 529 e 1 su 434, contati dai revisori).
+
+[faults] moving trees looks at the VCPL; the exchange is in the VCPL
+> `sposta.py` decide sul campo `vcpl`: gli si passa il periodo sotto quel nome, e il candidato tiene i due numeri separati.
+
+[faults] two candidates in the same file; the two roads write the same file
+> Con X > 0 i file dei candidati hanno nel nome anche la coda usata e la strada: se no due candidati della stessa divisione si coprono.
+
+[faults] a word also in a second batch; a word in no batch
+> 5. **Lotti.** Ogni parola mandata sta in un solo lotto per ogni FPGA che la riceve.
+
+[faults] one batch more than allowed; other limits for --batches; another default for --batches
+> Al più K lotti per coppia di FPGA (`--batches K`, di serie 2, deciso dalla misura del §5, al più 7: 7 × 7 = 49 lotti di stato più 9 di fermata e 1 di uscite stanno nei 64 per verso del core v4).
+
+[faults] a line for every pair; the line is always free
+> - **La linea è una per FPGA che manda** (`SCAMBIO.md` §5): i lotti di tutte le coppie passano uno dietro l'altro.
+
+[faults] no header row; rows of 16 words; costs rounded; the cost of a row loses digits; a cost with any number of digits
+> Un lotto occupa la linea per una riga di testata più una riga ogni 32 parole, ognuna `--row-cost` cicli (di serie 0; decimale, al più 9 cifre dopo la virgola e 1.000 cicli, ma i conti si fanno con frazioni esatte, se no i pareggi dipendono dall'arrotondamento).
+
+[faults] one batch more than allowed; one group only; no cuts in a program with many cycles; a word at a cut goes in the next batch
+> - Si tagliano **tutte le coppie negli stessi istanti**: i tagli sono al più K − 1 cicli T1 < T2 < …, e il lotto i di ogni coppia prende le sue parole emesse fra T(i−1) e T(i).
+
+[faults] the batches of a group in another order
+> I lotti dello stesso gruppo vanno in fila per numero di FPGA che riceve.
+
+[faults] the line is always free; the first cut that comes, not the lowest end; the same end with more batches
+> `fine(i) = max(fine(i − 1), ultimo XSEND del gruppo i) + righe del gruppo i · costo`. Si scelgono i tagli con la fine più bassa; a parità, meno lotti.
+
+[faults] with cost 0, batches cut for nothing
+> Con costo 0 esce un lotto per coppia.
+
+[faults] a batch of more than 255 rows where two would do; the same, with cost 0; with cost 0, more batches than asked; the same, with cost 0 and long batches
+> Un lotto non supera 255 righe (8.160 parole) se con K lotti se ne può fare a meno; con costo 0 si taglia solo per questo, all'ultimo ciclo possibile: i gruppi sono i meno possibili, i lotti non sempre.
+
+[not a rule] why
+> Si cerca la fine più bassa anche quando il periodo di quella FPGA lo decide il VCPL: chi riceve può partire prima, e conta nel periodo di quando ognuna riparte appena può.
+
+[not a rule] why, with the measurements
+> - **Perché serve:** con un lotto solo tutte le parole aspettano l'ultima. Sulla FPGA 3 del Rocket la scrittura occupa la linea 157-235 cicli (8.960 B a 14,31 GB/s, e una volta e mezza; STIMATO). La lettura di chi riceve (altri 105-168) è di un'altra FPGA e resta dentro X. Nel caso pesante (X 2.431 più 235 cicli di righe) il periodo è 5.645 con un lotto, 5.459 con due, 5.435 con tre (contato da due revisori, seme 3).
+
+[faults] another distance from the bound
+> - Quanto manca al meglio si vede senza cercarlo: nessun taglio può finire prima dell'ultimo `XSEND` più due righe. Il rapporto scrive la distanza.
+
+[faults] words in the order of the slots; in the same cycle, the last core first
+> 6. **Ordine delle voci.** Dentro un lotto le voci stanno nell'ordine di emissione dei loro `XSEND`; a parità di ciclo per numero di core.
+
+[not a rule] why
+> Senza, la raccolta può passare 4.096 passi (`PROGETTO-core-v4.md` §2.1 punto 5).
+
+[faults] another word in the batches; places missing; the file of the batches is not written
+> 7. **Uscita.** `NOME.batches.json`: X, costo, K, i due periodi, e `lotti` con i nomi di `ISA-v4.md` §8 (`tipo`, `da`, `a`, `voci` con `casella`, `stato`, `posti`). I `posti` sono quelli del programma di oggi: [core, registro].
+
+[faults] batches with a deadline
+> **Senza `scadenza`:** la mette `XRCV`, che rivedrà anche i tagli (con le scadenze quelli in ordine di emissione non sono sempre i migliori).
+
+[not a rule] what does not change: test L1 (`golden.py --against`)
+> Il programma `.fnxp` non cambia formato, quindi caricatore, modello e core di oggi non se ne accorgono.
+
+[faults] without words to send there is a batch all the same
+> Con F = 1, o senza parole da mandare, la lista è vuota.
+
+[faults] the old file of the batches stays; the file of the batches is written before the check
+> `togli_vecchi` toglie anche questo file all'inizio, e lo si scrive solo dopo il controllo: se la compilazione si ferma non resta quello di prima.
+
+[faults] the batches are not checked; in memory, errors of the batches do not stop; on disk, errors of the batches do not stop
+> 8. **Controllo del programma finito**, scritto a parte (`check_batches.py`) e fatto a ogni compilazione, come quello della prima parte.
+
+[faults] the check does not look at the place of a word; the check does not look at the order; the check does not look for missing words; the check does not look for words sent twice; the check does not look at which word it is
+> Legge le istruzioni finite, non il calendario: ogni destinazione degli `scambi` sta in un lotto solo, da e verso le FPGA giuste, con la parola giusta; niente di più; ordine uguale a quello di emissione;
+
+[faults] the check does not count the batches of a pair
+> al più K lotti per coppia;
+
+[faults] batches of any length pass the check; rows counted for one copy
+> al più 255 righe per lotto e 1.024 righe per verso contando Q = 2 copie;
+
+[faults] the check does not look at the periods
+> i due periodi rifatti dalle istruzioni;
+
+[faults] steps against the period of one FPGA; any number of steps passes the check; the collection takes 7 words at a time
+> passi di raccolta al più 4.096 e al più il periodo **della macchina** (non quello della singola FPGA: fermerebbe programmi giusti);
+
+[faults] any queue passes the check; a place in the queue is free at once; the queues are looked at in one Vcycle
+> coda di un core al più 512.
+
+[faults] without --exchange, errors of the batches do not stop; in memory, errors of the batches do not stop; on disk, errors of the batches do not stop
+> Un errore ferma la compilazione, anche con X = 0.
+
+[faults] the limits of the v4 core only warn; the limits stop the program of today too
+> I limiti del solo core v4 (righe, passi, code) **avvisano e basta** con X = 0, perché il programma di oggi non li ha.
+
+[faults] beyond the limits of the v4 core, the program of today is not tried; the same, on disk; an error of the batches gives way to the program of today; any other error gives way to the program of today; the program tried instead is not that of today; the program of today without the first contents of the memories; the program of today without the first contents of the memories, on disk
+> Con X > 0, se il programma scelto supera solo questi limiti, prima di rifiutare si prova quello che uscirebbe con X = 0.

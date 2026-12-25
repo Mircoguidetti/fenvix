@@ -1,4 +1,7 @@
-"""Guasti messi apposta nell'adattatore, nell'anello e nei registri della porta dell'host (HR = 1 in fnx4_macchina.sv): le prove rapide di `prove_cl4.py` se ne devono accorgere.
+"""FERMA dal 24/12/2026: la CL non ha più l'anello, ha lo scambio fra FPGA. I guasti di oggi sono in lab/rtl-fpga/cl-v4-exchange/run_faults.py,
+compresi quelli della porta dell'host in fnx4_macchina.sv, che prima erano solo qui. Il testo resta per la storia della sintesi del 24/12.
+
+Guasti messi apposta nell'adattatore, nell'anello e nei registri della porta dell'host (HR = 1 in fnx4_macchina.sv): le prove rapide di `prove_cl4.py` se ne devono accorgere.
 
 Per ogni guasto: una copia di `rtl/` con un testo cambiato (deve esserci una volta sola), le librerie costruite da lì in una
 cartella a parte, e `prove_cl4.py --rapide`. Senza guasti le stesse prove passano (prima riga). Gli altri guasti del core v4 sono
@@ -6,7 +9,10 @@ in `core-v4/guasti4.py`, quelli del ponte in `prove_ponte.py --guasti`.
 
 Uso: python3 guasti_cl4.py [--processi 4] [--solo TESTO]
 """
-import argparse
+import sys
+sys.exit('guasti_cl4.py is no longer run: the CL has the exchange, not the test ring. Run lab/rtl-fpga/cl-v4-exchange/run_faults.py')
+
+import argparse  # noqa: E402
 import multiprocessing
 import os
 import shutil

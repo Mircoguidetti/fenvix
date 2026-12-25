@@ -1,0 +1,7 @@
+1  2026-12-24  first build of the two programs
+2  2026-12-24  images printed in the log (artifacts cannot be read from the container)
+3  2026-12-24  the images are looked for in the runfiles of the tests
+4  2026-12-24  the search of the images no longer stops the script
+5  2026-12-24  same measures on a GitHub machine, a second kind of CPU
+6  2026-12-24  second kind of CPU again, with the variant compiled on a profile, the fastest
+7  2026-12-24  run 6 stopped: 'load' is a function name in gawk, the awk of the GitHub machine

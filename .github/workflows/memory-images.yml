@@ -1,0 +1,66 @@
+# lab/rtl-fpga/memory-images: the tests of the other jobs on the tree of a graft before it is made. Each line of github/run.txt is a command for one
+# machine. Free standard runners, at most 4 together, no artifacts, no secrets: the result is in the printed lines. Starts only when run.txt changes.
+name: memory-images
+on:
+  push:
+    branches: [claude/project-thread-emz2xv]
+    paths:
+      - lab/rtl-fpga/memory-images/github/run.txt
+permissions:
+  contents: read
+concurrency:
+  group: memory-images
+  cancel-in-progress: true
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      commands: ${{ steps.list.outputs.commands }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          echo "commands=$(python3 -I -c "import json; print(json.dumps([x.strip() for x in open('lab/rtl-fpga/memory-images/github/run.txt') if x.strip() and x[0] != '#']))")" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/install.log" 2>&1 || { tail -20 "$RUNNER_TEMP/install.log"; exit 1; }
+  run:
+    needs: tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        command: ${{ fromJSON(needs.tools.outputs.commands) }}
+    name: ${{ matrix.command }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - name: tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison clang lld llvm
+          DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/install.log" 2>&1 || { tail -20 "$RUNNER_TEMP/install.log"; exit 1; }
+      - name: ${{ matrix.command }}
+        run: |
+          export FNX_STRUMENTI="$HOME/strumenti" DEST="$HOME/strumenti"
+          grep -m1 'model name' /proc/cpuinfo; nproc
+          bash lab/rtl-fpga/memory-images/github/run.sh ${{ matrix.command }}

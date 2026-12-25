@@ -18,6 +18,12 @@ WORK = os.environ.get("CHIP_WORK", "/home/claude/chip-work") + "/large"
 BENDER = os.environ.get("BENDER", ROOT + "/tools/bender/bender")
 VEER = "RV_ROOT=$PWD perl configs/{0}.config -target=default -snapshot=campaign"
 
+# tc_sram of the PULP designs: an asynchronous reset over the whole array makes every bit of it a flip-flop, and gigabytes of them. Without it the array stays a memory, as cells.py wants: its bits are counted as memory bits, no longer as logic cells
+MEMORIES = [("    // write memory array without initialization\n    always_ff @(posedge clk_i or negedge rst_ni)", "    always_ff @(posedge clk_i)"),
+            ("    // write memory array\n    always_ff @(posedge clk_i or negedge rst_ni)", "    always_ff @(posedge clk_i)"), ("        sram <= init_val;\n", ""),
+            # its contents at the start are for simulation, and Yosys needs hours to run the loop (slang skips it: MemPool writes it in another way and does not need this)
+            ("for (int unsigned i = 0; i < NumWords; i++) begin\n      case (SimInit)", "for (int unsigned i = 0; i < 1; i++) begin\n      case (SimInit)")]
+
 LARGE = {
     "openc910": dict(url="https://github.com/XUANTIE-RV/openc910", folder="openc910", top="openC910", head=["C910_RTL_FACTORY/gen_rtl/cpu/rtl/cpu_cfig.h", "C910_RTL_FACTORY/gen_rtl/mmu/rtl/sysmap.h"], roots=["C910_RTL_FACTORY/gen_rtl"]),
     "openc906": dict(url="https://github.com/XUANTIE-RV/openc906", folder="openc906", top="openC906", head=["C906_RTL_FACTORY/gen_rtl/" + x for x in ("cpu/rtl/cpu_cfig.h", "dtu/rtl/aq_dtu_cfig.h", "idu/rtl/aq_idu_cfig.h", "lsu/rtl/aq_lsu_cfig.h", "mmu/rtl/sysmap.h", "tdt/rtl/top/tdt_define.h", "tdt/rtl/top/tdt_dmi_define.h")], roots=["C906_RTL_FACTORY/gen_rtl"]),
@@ -27,11 +33,13 @@ LARGE = {
                      include=["design/include", "design/lib", "design/dmi", "snapshots/campaign"], head=["snapshots/campaign/common_defines.vh"]),
     "veer-eh2": dict(url="https://github.com/chipsalliance/Cores-VeeR-EH2", folder="Cores-VeeR-EH2", top="eh2_veer_wrapper", slang="", limit=14000, define=["VERILATOR"], roots=["design"], prepare=VEER.format("veer"),
                      include=["design/include", "design/lib", "design/dmi", "snapshots/campaign"], head=["snapshots/campaign/common_defines.vh", "snapshots/campaign/eh2_pdef.vh"]),
-    "ara": dict(url="https://github.com/pulp-platform/ara", folder="ara", top="ara_soc", limit=14000, slang="-G NrLanes=4 -G VLEN=4096 -G L2NumWords=1024", patch=[("typedef logic [LOG2_MAX_SEW_BYTE:0] max_sew_byte_t;", ""), ("max_sew_byte_t'(", "4'("), ("$error(\"Error. Supported", "; //"), ("csr_vtype_q.vsew.next()", "vew_e'(csr_vtype_q.vsew + 1)"), ("csr_vtype_q.vsew.prev()", "vew_e'(csr_vtype_q.vsew - 1)"), ("ara_req.emul.next()", "vlmul_e'(ara_req.emul + 1)")], prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t cv64a6_imafdcv_sv39 "
+    # its own config/2_lanes.mk: with 4 lanes Yosys needs more than 14 GB
+    "ara": dict(url="https://github.com/pulp-platform/ara", folder="ara", top="ara_soc", limit=14000, slang="-G NrLanes=2 -G VLEN=2048 -G L2NumWords=1024", patch=[("typedef logic [LOG2_MAX_SEW_BYTE:0] max_sew_byte_t;", ""), ("max_sew_byte_t'(", "4'("), ("$error(\"Error. Supported", "; //"), ("csr_vtype_q.vsew.next()", "vew_e'(csr_vtype_q.vsew + 1)"), ("csr_vtype_q.vsew.prev()", "vew_e'(csr_vtype_q.vsew - 1)"), ("ara_req.emul.next()", "vlmul_e'(ara_req.emul + 1)"), *MEMORIES], prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t cv64a6_imafdcv_sv39 "
                 "-t tech_cells_generic_include_tc_sram -t tech_cells_generic_include_tc_clk -t exclude_first_pass_decoder -t synthesis -t verilator -t tech_cells_generic_exclude_deprecated "
-                "--define NR_LANES=4 --define VLEN=4096 --define ARIANE_ACCELERATOR_PORT=1 --define COMMON_CELLS_ASSERTS_OFF"),
-    "redmule": dict(url="https://github.com/pulp-platform/redmule", folder="redmule", top="redmule_mm_wrap", prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
-    "pulpissimo": dict(url="https://github.com/pulp-platform/pulpissimo", folder="pulpissimo", top="pulpissimo", define=["TOP_PULPISSIMO"], first=[HERE + "/large_tops.sv"], prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t rtl_sim -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
+                "--define NR_LANES=2 --define VLEN=2048 --define ARIANE_ACCELERATOR_PORT=1 --define COMMON_CELLS_ASSERTS_OFF"),
+    "redmule": dict(url="https://github.com/pulp-platform/redmule", folder="redmule", top="redmule_mm_wrap", limit=14000, slang="", skip=r"common_cells.*/mem_to_banks\.sv",      # its AXI blocks bring their own, and nothing else uses this one. Not read yet: its memory port needs a top of ours that gives the sizes
+                    prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
+    "pulpissimo": dict(url="https://github.com/pulp-platform/pulpissimo", folder="pulpissimo", top="pulpissimo", define=["TOP_PULPISSIMO"], first=[HERE + "/large_tops.sv", "hw/vendored_ips/gpio/src/gpio_input_stage_no_clk_gates.sv"], patch=MEMORIES, prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t rtl_sim -t synthesis --define COMMON_CELLS_ASSERTS_OFF"),
     "cva6": dict(url="https://github.com/openhwgroup/cva6", folder="cva6", submodules=["core/cache_subsystem/hpdcache", "core/cvfpu"], top="cva6", slang="", patch=[("CVA6Cfg = config_pkg::cva6_cfg_empty,\n\n    // RVFI PROBES", "CVA6Cfg = build_config_pkg::build_config(cva6_config_pkg::cva6_cfg),\n"),
                  ("rvfi_probes_t = logic,", "rvfi_probes_t = struct packed { `RVFI_PROBES_CSR_T(CVA6Cfg) csr; `RVFI_PROBES_INSTR_T(CVA6Cfg) instr; },"), *((f"assign {x}bufferable", "//") for x in ("mem_req_read_idext_arb.mem_req_", "dcache_write_idx.mem_req_", "hpdcache_req.pma.", "hpdcache_req_pma_o.", "hpicache_req_pma_o.")), *((f"bufferable: {x}", "//") for x in ("ypb_amo_req_i", "ypb_store_req_i", "1'b0,")),      # the cache of this commit does not have that bit
                  ("noc_req_t  = logic", "noc_req_t  = ariane_axi::req_t"), ("noc_resp_t = logic", "noc_resp_t = ariane_axi::resp_t")], first=["corev_apu/tb/ariane_axi_pkg.sv"], include=["core/cache_subsystem/hpdcache/rtl/include"], prepare="git submodule update -q --init --recursive --depth 1 core/cvfpu core/cache_subsystem/hpdcache",
@@ -39,7 +47,22 @@ LARGE = {
     "caliptra": dict(url="https://github.com/chipsalliance/caliptra-rtl", folder="caliptra-rtl", submodules=["submodules/adams-bridge"], top="caliptra_top", limit=14000, slang="", patch=[("    output logic                       jtag_tdoEn,  // JTAG TDO enable\n\n    //SoC AXI Interface\n    axi_if.w_sub s_axi_w_if,\n    axi_if.r_sub s_axi_r_if,", "    output logic                       jtag_tdoEn,  // JTAG TDO enable\n\n"), ("    // AXI Manager INF\n    axi_if.w_mgr m_axi_w_if,\n    axi_if.r_mgr m_axi_r_if,\n\n    // Caliptra Memory Export Interface\n    el2_mem_if.veer_sram_src           el2_mem_export,\n    abr_mem_if.req                     abr_memory_export,", ""),
                      ("    logic        [2:0]          s_axi_active    ;", "    logic        [2:0]          s_axi_active    ;\n    axi_if #(.AW(`CALIPTRA_SLAVE_ADDR_WIDTH(`CALIPTRA_SLAVE_SEL_SOC_IFC)), .DW(`CALIPTRA_AXI_DATA_WIDTH), "
                       ".IW(`CALIPTRA_AXI_ID_WIDTH), .UW(`CALIPTRA_AXI_USER_WIDTH)) s_axi_w_if(.clk, .rst_n(cptra_rst_b)), s_axi_r_if(.clk, .rst_n(cptra_rst_b));\n    axi_if #(.AW(`CALIPTRA_AXI_DMA_ADDR_WIDTH), .DW(CPTRA_AXI_DMA_DATA_WIDTH), "
-                      ".IW(CPTRA_AXI_DMA_ID_WIDTH), .UW(CPTRA_AXI_DMA_USER_WIDTH)) m_axi_w_if(.clk, .rst_n(cptra_rst_b)), m_axi_r_if(.clk, .rst_n(cptra_rst_b));\n    el2_mem_if el2_mem_export(); abr_mem_if abr_memory_export();")], prepare="git submodule update -q --init --depth 1 submodules/adams-bridge", list="sed \"s#\\${CALIPTRA_ROOT}#$PWD#;s#\\${CALIPTRA_PRIM_ROOT}#$PWD/src/caliptra_prim_generic#;s#\\${CALIPTRA_PRIM_MODULE_PREFIX}#caliptra_prim_generic#\" src/integration/config/caliptra_top.vf"),
+                      ".IW(CPTRA_AXI_DMA_ID_WIDTH), .UW(CPTRA_AXI_DMA_USER_WIDTH)) m_axi_w_if(.clk, .rst_n(cptra_rst_b)), m_axi_r_if(.clk, .rst_n(cptra_rst_b));\n    el2_mem_if el2_mem_export(); abr_mem_if abr_memory_export();"),
+                     # slang wants the reset of a flip-flop as a plain name: these become synchronous, the number of registers does not change
+                     *((f"@(posedge clk or negedge hwif_in.{x})", "@(posedge clk)") for x in ("core_only_rst_b", "cptra_pwrgood", "cptra_rst_b", "error_reset_b", "hard_reset_b", "reset_b")),
+                     *((f"foreach(soc_ifc_reg_hwif_in.{x}[i])", f"for (int i = 0; i < $size(soc_ifc_reg_hwif_in.{x}); i++)") for x in ("fuse_manuf_dbg_unlock_token", "fuse_hek_seed")),
+                     *((f"foreach ({x}.data_out[idx])", f"for (int idx = 0; idx < $size({x}.data_out); idx++)") for x in ("hw2reg", "reg2hw"))], prepare="git submodule update -q --init --depth 1 submodules/adams-bridge", list="sed \"s#\\${CALIPTRA_ROOT}#$PWD#;s#\\${CALIPTRA_PRIM_ROOT}#$PWD/src/caliptra_prim_generic#;s#\\${CALIPTRA_PRIM_MODULE_PREFIX}#caliptra_prim_generic#\" src/integration/config/caliptra_top.vf"),
+    # the options of its own config/minpool.mk and config/config.mk: 16 cores (the full MemPool has 256, too many for our machine)
+    "mempool": dict(url="https://github.com/pulp-platform/mempool", folder="mempool", top="mempool_system", limit=14000, slang="",
+                    # links between sub-groups: with one sub-group per group there are none, and slang refuses the empty range [0:1]
+                    patch=[(f"  assign {x}[NumSubGroupsPerGroup-1:1]", "  // ") for x in ("tcdm_sg_master_resp", "tcdm_sg_master_resp_valid", "tcdm_sg_master_resp_ready_o", "tcdm_sg_slave_req", "tcdm_sg_slave_req_valid", "tcdm_sg_slave_req_ready_o")] + MEMORIES + [
+                        # a loop whose steps come from a register has no fixed length for a synthesis tool: the same bits when no sum goes over 32 bits, one step for each core
+                        ("for (int i = ctrl_reg2hw.wake_up_offst.q; i < NumCores; i = i + ctrl_reg2hw.wake_up_strd.q) begin\n        wake_up_mask_d[i] = 1'b1;",
+                         "for (int i = 0; i < NumCores; i++) begin\n        if (ctrl_reg2hw.wake_up_offst.q + i * ctrl_reg2hw.wake_up_strd.q < NumCores) wake_up_mask_d[ctrl_reg2hw.wake_up_offst.q + i * ctrl_reg2hw.wake_up_strd.q] = 1'b1;")],
+                    prepare="BENDER checkout", list="BENDER script flist-plus -t rtl -t synthesis "
+                    "--define COMMON_CELLS_ASSERTS_OFF", define="minpool NUM_CORES=16 NUM_CORES_PER_TILE=4 NUM_DIVSQRT_PER_TILE=1 NUM_GROUPS=4 BANKING_FACTOR=4 L2_BASE=32'd2147483648 L2_SIZE=32'd4194304 L2_BANKS=4 L1_BANK_SIZE=1024 "
+                    "BOOT_ADDR=32'd2684354560 XPULPIMG=1 ZFINX=1 ZQUARTERINX=0 XDIVSQRT=1 SNITCH_TRACE=0 NUM_REDMULE_TILES=0 USE_BURST=0 AXI_DATA_WIDTH=256 RO_LINE_WIDTH=256 DMAS_PER_GROUP=1 AXI_HIER_RADIX=2 AXI_MASTERS_PER_GROUP=1 "
+                    "SEQ_MEM_SIZE=512 XQUEUE_SIZE=0 NUM_SUB_GROUPS_PER_GROUP=1 REMOTE_GROUP_LATENCY_CYCLES=7".split()),
     "verigpu": dict(url="https://github.com/hughperkins/VeriGPU", folder="VeriGPU", top="gpu_die", slang="", patch=[("[adder_width - 1:0]", "[31:0]"), ("[width - 1:0]", "[31:0]"), ("`assert_known(rst);\n        if(~rst)", "if(~rst)"), ("reg [pos_width - 1:0]", "reg [$clog2(float_mant_width * 2) - 1:0]")], roots=["src"], first=["src/generated/mul_pipeline_cycle_24bit_2bpc.sv", "src/generated/mul_pipeline_cycle_32bit_2bpc.sv", "src/mem_small.sv", "src/assert_ignore.sv", "src/float/float_params.sv", "src/op_const.sv", "src/const.sv", "src/int/chunked_add_task.sv", "src/int/chunked_sub_task.sv"], skip="test"),
     "h265-encoder": dict(url="https://github.com/openasic-org/h265-encoder-rtl", folder="h265-encoder-rtl", top="h265enc_top", roots=["rtl", "lib"]),
 }
@@ -57,6 +80,7 @@ COMMITS = {
     "pulpissimo": "bfc3d9a1ef72443464509a22d948f0a6f5b65b4c",
     "cva6": "bc70d82da186048a64b95060fb22f388895a2909",
     "caliptra": "078c5f06133cc31f4c5b192b1dc215796ee4781b",
+    "mempool": "dd93f4641269637de1b877423e41ff713fbc6804",
     "verigpu": "301c7cec9d5598d9c6854fac2314d7009f714760",
     "h265-encoder": "832e564a8e59dd90a18fb7ee8e2ed87d96aa03bc",
 }

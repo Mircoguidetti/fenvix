@@ -1,0 +1,12 @@
+BigRocket3x3CoreMeshConfig: files with asynchronous reset made synchronous: 2
+tiles 6, 435 bits each; output without the added lines = input: yes
+tiles 6: 8507 operations, 900 registers, 56 memories
+PkTop: 188842 operazioni, 14507 registri, 831 memorie, 12 ingressi, 7 uscite
+controllo del programma finito: 0 errori, 332843 istruzioni, 3 s
+VCPL 3336 (per FPGA [2054, 2056, 1708, 2118, 2083, 1653, 1505, 3336], semi [1, 1, 1, 1, 1, 1, 1, 1]); 93 s
+compiled and exported in 100 s
+91404da4bf78b31468132427873b726ce259cc1e52fd025868557aa7ca7a997e  FOLDER/both.fnx
+572eb0a08ac2b4fe0c13fe8a0f52fcebd12740a2d6544b7202515c3492513006  FOLDER/prog.fnxp.json
+f80007cb3522e5d0cd641f5c393c4d6ca5ac40d40f2a71969b4de8e7b1bf23a0  FOLDER/prog.fnxp.bin
+29bae0961a86b5c5e459c8039c3cd4a4b2285960b79c0125a5050027eef9a64b  FOLDER/prog.fnxm
+exit 0

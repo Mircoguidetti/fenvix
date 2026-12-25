@@ -2,7 +2,8 @@
 // cicli e impronta e calcola `tutto` sulle 6 uscite di G0) con in più l'impronta `altre` sulle 7 uscite che il guscio
 // generato riproduce e quello a mano di G0 no: pcpi_valid, pcpi_rs1, pcpi_rs2, trace_valid, trace_data, pcpi_insn, eoi
 // (con il convertitore di oggi 4 registri e 3 costanti nel FNX-IR, pcpi_insn, eoi e trace_data; fino al giro 3 erano 5 e
-// 2), a ogni ciclo, reset compreso. Il chip simulato da Verilator e il chip dietro il guscio generato devono dare le stesse impronte.
+// 2), a ogni ciclo, reset compreso. G3: `logic` is the same on the 5 outputs that are logic after the registers and an
+// input (mem_la_*), read before each edge, after the inputs change and at half cycle, and `changes` counts their changes. Il chip simulato da Verilator e il chip dietro il guscio generato devono dare le stesse impronte.
 module tb;
   localparam int RESET = 8;
   localparam logic [31:0] USCITA = 32'h1000_0000;
@@ -37,6 +38,15 @@ module tb;
   longint unsigned impronta = 64'hcbf29ce484222325;
   longint unsigned tutto = 64'hcbf29ce484222325;
   longint unsigned altre = 64'hcbf29ce484222325;
+  longint unsigned la = 64'hcbf29ce484222325, changes = 0;
+  function automatic void mix_la();
+    la = (la ^ {58'b0, mem_la_read, mem_la_write, mem_la_wstrb}) * 64'h100000001b3;
+    la = (la ^ {32'b0, mem_la_addr}) * 64'h100000001b3;
+    la = (la ^ {32'b0, mem_la_wdata}) * 64'h100000001b3;
+  endfunction
+  always @(posedge clk) begin mix_la(); #2 mix_la(); end
+  always @(negedge clk) mix_la();
+  always @(mem_la_read or mem_la_write or mem_la_addr or mem_la_wdata or mem_la_wstrb) changes++;
   function automatic void mescola(bit [31:0] x);
     for (int b = 0; b < 4; b++) begin impronta ^= x[8*b +: 8]; impronta *= 64'h100000001b3; end
   endfunction
@@ -73,6 +83,7 @@ module tb;
         $display("G0 base: OK");
         $display("G0 traccia: tutto %016h", tutto);
         $display("G1 traccia: altre %016h", altre);
+        $display("G3: logic %016h changes %016h", la, changes);
         $finish;
       end
       if (pronto) pronto = 0;

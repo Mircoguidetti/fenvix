@@ -27,6 +27,7 @@ def abbassa(f, abilitazioni="eq"):
     """f: Fnx2 (già controllato). Ritorna (Fnx v0, informazioni).
     abilitazioni: "eq" = OR di eq(fnx_tick, s) (D3); "maschera" = bit `fnx_tick` di una costante di L bit
     (shru + extract: 2 operazioni per dominio qualunque sia il numero dei suoi tick; misura in T7)."""
+    f, contenuti = f.take_images()
     f.controlla()
     h, attivi = cal.tick_attivi(f.clocks, f.domini_usati())
     n_att = len(attivi)
@@ -119,8 +120,9 @@ def abbassa(f, abilitazioni="eq"):
             g.scrivi(mappa[m], e, mappa[ind], mappa[dato])
     for nome, v in f.uscite:
         g.uscita(nome, mappa[v])
+    g = g.with_images(contenuti)            # stessi nomi di memoria: il contenuto passa com'è
     testo = g.testo()
-    g2 = fnx0.leggi_testo(testo)            # il risultato deve passare il lettore stretto della v0
+    g2 = fnx0.leggi_testo(testo, images=True)            # il risultato deve passare il lettore stretto della v0
     if g2.testo() != testo:
         raise fnx2.ErroreFnx2("abbassa: il testo v0 non torna uguale dal lettore (errore interno)")
     info = {"abilitazioni": abilitazioni, "periodo_comune": h, "tick_attivi": n_att, "contatore_bit": g.larghezza(tick) if tick is not None else 0,
@@ -135,7 +137,7 @@ def main(argv):
     p.add_argument("-o", required=True)
     a = p.parse_args(argv)
     try:
-        f = fnx2.leggi_testo(open(a.ingresso).read())
+        f = fnx2.leggi_testo(open(a.ingresso).read(), images=True)
         g, info = abbassa(f)
     except (fnx2.ErroreFnx2, fnx0.ErroreFnx, cal.ErroreCalendario) as e:
         print(f"ERRORE: {e}", file=sys.stderr)

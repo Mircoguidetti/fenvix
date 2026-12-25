@@ -1,3 +1,4 @@
+# python coverage_check.py errors
 errors: 20130 damaged programs, 1278 without errors and with the same results; 13 split carry chains refused; 251 programs exactly at their limits accepted; 48 error types came out of 48
      8503  .+\ senza\ il\ suo\ next\ a\ fine\ Vcycle
       569  FPGA\ that\ does\ not\ exist

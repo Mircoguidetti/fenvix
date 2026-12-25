@@ -18,9 +18,13 @@ import hashlib
 import json
 import os
 import struct
+import sys
 from collections import defaultdict
 
 import isa as ISA
+
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fase1', 'fnxir'))
+import images as IMMAGINI  # noqa: E402
 
 M16 = 0xFFFF
 
@@ -53,23 +57,50 @@ class Programma:
     parole da 64 bit. Ogni chiave mancante, valore del tipo sbagliato o riferimento a un core che non è nel
     programma è un ErroreModello al caricamento, mai un errore di Python durante la corsa."""
 
-    def __init__(self, doc, istruzioni, tab=None):
+    def __init__(self, doc, istruzioni, tab=None, images=False):
+        """images=True: chi chiama sa che alcune memorie possono avere un contenuto iniziale (ISA §9, versioni da 101 in su)."""
         self.tab = tab or ISA.leggi_tabella()
         try:
-            self._leggi(doc, istruzioni)
+            self._leggi(doc, istruzioni, images)
+        except IMMAGINI.ImageError as e:
+            raise ErroreModello(f'immagini del programma: {e}')
         except (KeyError, TypeError, ValueError, AttributeError) as e:
             raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
 
-    def _leggi(self, doc, istruzioni):
-        if type(doc.get('isa')) is not int or doc['isa'] not in (1, 2):
+    @property
+    def memorie(self):
+        """le memorie, per chi non sa delle immagini: se ce n'è una ci si ferma, invece di partire da 0 in silenzio."""
+        if self.immagini.images:
+            raise ErroreModello(f'memorie con un contenuto iniziale (immagine), qui non gestito: {", ".join(self.immagini.images)}')
+        return self._memorie
+
+    def memories_with_images(self):
+        """-> (le memorie, ProgramImages: immagini, nomi che si possono riempire, letture anticipate)."""
+        return self._memorie, self.immagini
+
+    def load_image(self, nome, percorso, form=None, warn=IMMAGINI.tell):
+        """-> lo stesso programma, non ricompilato, con il file al posto del contenuto della memoria `nome`. Solo prima del ciclo 0: una
+        macchina già creata non cambia."""
+        if not self.immagini.images:
+            raise ErroreModello(f'immagine non caricata: memoria {nome}: il programma non dice che il suo contenuto si può cambiare')
+        try:
+            doc = IMMAGINI.replace_in_document(self._doc, nome, percorso, form, warn)
+        except IMMAGINI.ImageError as e:
+            raise ErroreModello(f'immagine non caricata: {e}')
+        return type(self)(doc, self._istruzioni, self.tab, images=True)
+
+    def _leggi(self, doc, istruzioni, images):
+        if type(doc.get('isa')) is not int or doc['isa'] not in (1, 2, 101, 102):
             raise ErroreModello(f'isa {doc.get("isa")!r}: questo modello esegue le versioni 1 e 2')
-        self.isa = doc['isa']
+        if doc['isa'] > 100 and not images:
+            raise ErroreModello(f'isa {doc["isa"]}: memorie con un contenuto iniziale (immagine), qui non gestito')
+        self.isa = doc['isa']                  # 101 e 102: la 1 e la 2 con le immagini
         for p in PARAMETRI:
             if p not in doc:
                 raise ErroreModello(f'parametro {p} mancante')
             intero(doc[p], f'parametro {p}', 1, TETTI.get(p))
         self.F, self.NX, self.NY, self.R, self.W, self.P, self.L = (doc[p] for p in PARAMETRI)
-        if self.isa == 2:                      # ISA v2 §1: Rn potenza di 2, 1 <= Rn <= R / 2
+        if self.isa % 100 == 2:                # ISA v2 §1: Rn potenza di 2, 1 <= Rn <= R / 2
             if 'Rn' not in doc:
                 raise ErroreModello('parametro Rn mancante (isa = 2)')
             intero(doc['Rn'], 'parametro Rn', 1, self.R // 2)
@@ -123,7 +154,7 @@ class Programma:
                         self._registro(val[n])
                 if nome == 'SEND' and (fc[0], val['core']) not in self.core:
                     raise ErroreModello(f'core {fc}: SEND verso il core {val["core"]}, che non è nel programma')
-                if self.isa == 2:                # ISA v2 §2 punto 5: banco diviso
+                if self.isa % 100 == 2:          # ISA v2 §2 punto 5: banco diviso
                     rete = self.R - self.Rn
                     if nome == 'SEND' and val['rd'] < rete:
                         raise ErroreModello(f'core {fc} ciclo {ciclo} {ISA.testo(nome, val, self.tab)}: un SEND scrive '
@@ -170,7 +201,7 @@ class Programma:
                     raise ErroreModello(f'registro {n}: il posto padrone {x} è scritto dall\'host')
         self.uscite = {n: {'w': intero(v['w'], f'{n}: larghezza', 1), 'parole': [self._posto(d) for d in v['parole']]}
                        for n, v in doc.get('uscite', {}).items()}
-        self.memorie = {}
+        self._memorie = {}
         for n, v in doc.get('memorie', {}).items():
             fc = self._posto_core((v['fpga'], v['core']))
             w = intero(v['w'], f'memoria {n}: larghezza', 1)
@@ -181,11 +212,11 @@ class Programma:
                 raise ErroreModello(f'memoria {n}: parole per voce {ppv} per {w} bit')
             if base + ppv * prof > self.W:
                 raise ErroreModello(f'memoria {n} fuori dalla memoria locale')
-            for m, altra in self.memorie.items():          # due memorie RTL non si sovrappongono
+            for m, altra in self._memorie.items():          # due memorie RTL non si sovrappongono
                 if altra['fc'] == fc and base < altra['base'] + altra['parole_per_voce'] * altra['profondita'] \
                         and altra['base'] < base + ppv * prof:
                     raise ErroreModello(f'memorie {m} e {n} si sovrappongono nel core {fc}')
-            self.memorie[n] = {'fc': fc, 'w': w, 'profondita': prof, 'parole_per_voce': ppv, 'base': base}
+            self._memorie[n] = {'fc': fc, 'w': w, 'profondita': prof, 'parole_per_voce': ppv, 'base': base}
         for nome, voce in list(self.ingressi.items()) + list(self.registri.items()) + list(self.uscite.items()):
             parole = voce['parole'] if 'parole' in voce else voce['padrone']
             if len(parole) != (voce['w'] + 15) // 16:
@@ -193,6 +224,10 @@ class Programma:
             for c in voce.get('copie', []):
                 if len(c) != len(parole):
                     raise ErroreModello(f'{nome}: copia con {len(c)} parole')
+        self.immagini = IMMAGINI.ProgramImages(doc, {n: (d['w'], d['profondita']) for n, d in self._memorie.items()},
+                                               {n: d['w'] for n, d in self.registri.items()})
+        if self.immagini.images:               # servono a load_image
+            self._doc, self._istruzioni = json.loads(json.dumps(doc)), {fc: list(x) for fc, x in istruzioni.items()}
 
     def _posto_core(self, fc):
         f, c = fc
@@ -211,7 +246,7 @@ class Programma:
         return (f, c, r)
 
     @classmethod
-    def da_file(cls, nome, tab=None):
+    def da_file(cls, nome, tab=None, images=False):
         try:
             with open(nome + '.fnxp.json', encoding='utf-8') as f:
                 doc = json.load(f, object_pairs_hook=_senza_doppioni)
@@ -238,7 +273,7 @@ class Programma:
             raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
         if atteso != len(tutte):
             raise ErroreModello(f'il file binario ha {len(tutte) - atteso} istruzioni in più dopo l\'ultimo core')
-        return cls(doc, istruzioni, tab)
+        return cls(doc, istruzioni, tab, images) if images else cls(doc, istruzioni, tab)    # CORSIA-v4 reads its files from here, and does not ask for images
 
 
 def _senza_doppioni(coppie):
@@ -250,12 +285,12 @@ def _senza_doppioni(coppie):
     return d
 
 
-def scrivi_file(nome, doc, istruzioni, tab=None):
+def scrivi_file(nome, doc, istruzioni, tab=None, images=False):
     """Scrive NOME.fnxp.json e NOME.fnxp.bin (ISA.md §8); `doc` non cambia.
 
     Prima controlla tutto come al caricamento (un programma che il modello rifiuterebbe non si scrive). Il JSON porta
     lo sha256 del binario: se uno dei due file resta di una scrittura vecchia, `da_file` se ne accorge."""
-    Programma(doc, istruzioni, tab)
+    Programma(doc, istruzioni, tab, images)
     doc = json.loads(json.dumps(doc))
     tutte = []
     for voce in doc['core']:
@@ -281,6 +316,12 @@ class Macchina:
         self.V = {fc: [0] * prog.R for fc in prog.core}
         self.C = {fc: [0] * prog.R for fc in prog.core}
         self.M = {fc: [0] * prog.W for fc in prog.core}
+        self.memorie, immagini = prog.memories_with_images()
+        for n, x in immagini.images.items():            # il contenuto iniziale; le memorie senza immagine partono da 0
+            d = self.memorie[n]
+            for i, v in x.words.items():
+                for j in range(d['parole_per_voce']):
+                    self.M[d['fc']][d['base'] + i * d['parole_per_voce'] + j] = v >> (16 * j) & M16
         for fc, k in prog.core.items():                 # ISA.md §2 punto 1
             for r, v in k['init']:
                 self.V[fc][r] = v
@@ -515,7 +556,7 @@ class Macchina:
             stato['registri'][n] = self._valore(n, d['w'], d['padrone'])
         for n, d in p.uscite.items():
             stato['uscite'][n] = self._valore(n, d['w'], d['parole'])
-        for n, d in p.memorie.items():
+        for n, d in self.memorie.items():
             fc, ppv, w = d['fc'], d['parole_per_voce'], d['w']
             stato['memorie'][n] = [self._voce(n, j, fc, d['base'] + j * ppv, ppv, w)
                                    for j in range(d['profondita'])]

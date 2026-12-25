@@ -11,7 +11,7 @@
 - **NON verificato:** le memorie dentro i chip. La soglia della metà vale per i registri. Quanto si usano le memorie è scritto a parte, e in alcuni chip è poco (SERV 4-6%, mor1kx 7-9%).
 - **NON verificato:** che le uscite dei chip siano giuste rispetto alla loro specifica. Verilator è il nostro riferimento, non lo controlliamo qui.
 - **NON verificato:** quanti dei 25 il nostro traduttore accetta, e quanti stanno nelle 8 FPGA. È C1 e i passi dopo.
-- **NON finito:** il piano chiede di misurare tutti i 31 nomi grandi. Fin qui ne abbiamo misurati 5: OpenC910, Gemmini, CVA6 e BlackParrot sono grandi, VeriGPU è medio. Altri 7 hanno solo una taglia pubblicata da altri e 19 non li sappiamo ancora. Cinque misure lunghe girano su GitHub (`chip-large.yml`). Gli altri hanno bisogno dei loro programmi per creare i file, o non li abbiamo ancora provati (`names.tsv`, una riga per nome).
+- **NON finito:** il piano chiede di misurare tutti i 31 nomi grandi. Al 25/12 ne abbiamo misurati 9: OpenC910, MemPool (versione da 16 core), Gemmini, Ara (2 corsie), CVA6, PULPissimo, VeeR EH2 e BlackParrot sono grandi, VeriGPU è medio. Snitch e Rocket a 64 core sono grandi contando solo i registri che si sono mossi. Altri 6 hanno solo una taglia pubblicata da altri e 14 non li sappiamo ancora. Caliptra è in misura su GitHub dal 25/12 (`chip-large.yml`). Gli altri hanno bisogno dei loro programmi per creare i file, o non li abbiamo ancora provati (`names.tsv`, una riga per nome).
 - **È un giudizio nostro:** quali chip medi del sorteggio sono progetti interi e quali solo pezzi (`whole.tsv`, una riga di motivo per ciascuno).
 
 ## I 25
@@ -35,16 +35,22 @@ Elenco con indirizzo e versione: `chips.tsv`. Regole scritte prima di provare, e
 - Da un progetto grande si può ricavare più di un chip medio. Non l'ho contato.
 
 **Grandi:** ne servono 28, più 4 di scorta.
-- **9 misurati da noi**, più Rocket 64: OpenC910, Gemmini, l'encoder H.265, CVA6, OpenC906, Zipline, VeeR EL2, Ternip, BlackParrot. Cinque di questi non erano nei 31 nomi del piano.
-- **7 con la sola taglia pubblicata**, da rifare.
-- In tutto 16, o 17 con Rocket. **Ne mancano 15** per arrivare a 32. Restano 18 nomi da misurare e altri da cercare.
+- **13 misurati da noi**: OpenC910, MemPool, Gemmini, Ara, l'encoder H.265, CVA6, OpenC906, PULPissimo, Zipline, VeeR EH2, VeeR EL2, Ternip, BlackParrot. Cinque di questi non erano nei 31 nomi del piano.
+- **2 contati dai registri**, perché Yosys non finisce Rocket a 64 core e non legge Snitch. Nella nostra corsa in Verilator si sono mossi circa 469.000 e 212.000 bit di registro (`results/run.tsv`), e nei 28 chip misurati in tutti e due i modi le celle di logica sono sempre almeno 2,78 volte i bit di registro. La soglia è 150.000 celle.
+- **6 con la sola taglia pubblicata**, da rifare.
+- In tutto 21. **Ne mancano 11** per arrivare a 32. Restano 15 nomi da misurare (14 del piano e RedMulE) e altri da cercare.
+- **Errore nostro, corretto il 25/12:** sopra i 10 milioni Yosys scrive i numeri così: `1.19E+07`. `cells.py` non li leggeva e prendeva il numero di un pezzo più piccolo. Nei risultati che abbiamo ancora sul disco cambia solo la memoria di OpenC910 (11,9 milioni di bit, non 1.048.576), che era già grande. MemPool, misurato la prima volta con l'errore, è stato rifatto: 34,4 milioni di bit e non 65.536, stessa logica. Dei progetti misurati su GitHub (`results/sample.tsv` e `sample2.tsv`) i file non ci sono più, e un numero letto male lì può dare un medio falso. Un controllo non ne trova: in tutte le 113 righe con la corsa completa le celle sono almeno la somma di logica e memoria, e nei medi falsi costruiti apposta no. È un indizio, non una prova: nel chip JPEG dei 25, contato bene, le celle sono meno della somma.
+- **Per leggere Ara, MemPool e PULPissimo** abbiamo tolto l'azzeramento delle loro memorie, che le trasformava in registri. Così i loro bit contano come memoria e non come logica, come per gli altri chip: uno con poca logica risulta "grande solo per le memorie".
+- **Altri cambi ai sorgenti, solo per contare:** le righe che il lettore non accetta, circa 120 in Ara e poche in MemPool e in Caliptra; in PULPissimo i piedini del chip, che sono del costruttore, e un pezzo dell'ingresso nella sua versione per FPGA; in Caliptra l'azzeramento di circa 850 gruppi di registri diventa sincrono, e alcune porte (AXI e memorie) restano dentro senza collegamento, quindi il conto può perdere un po' di logica. Tutto è scritto in `large.py` e `large_tops.sv`.
+- **Ara** con 4 corsie chiede più di 14 GB: è misurata con 2 corsie, che è una sua configurazione (`config/2_lanes.mk`).
+- **RedMulE** non si legge ancora: il lettore rifiuta 10 punti dei suoi sorgenti. Uno è la porta della memoria, che vuole un blocco nostro che le dia le misure.
 - Una FPGA fatta da studenti, da 464.000 celle, è a parte: è grande, ma non sappiamo se una sua corsa vuol dire qualcosa.
 
 ## Il programma che confronta
 
 `campaign.py trace` scrive tutti i segnali di una corsa, `campaign.py compare` ne confronta due e dice il primo passo diverso e quali segnali. `test_compare.py` mette un errore alla volta apposta: 231 errori in 30 chip, visti tutti. In C1 il nostro traduttore deve scrivere lo stesso file.
 
-Le revisioni sono in `REVIEWS.md`: sei giri, l'ultimo "pulito" (zero critici, zero alti).
+Le revisioni sono in `REVIEWS.md`: dieci giri, gli ultimi "puliti" (zero critici, zero alti).
 
 ## Come si rifà
 

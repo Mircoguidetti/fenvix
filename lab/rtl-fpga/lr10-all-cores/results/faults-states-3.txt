@@ -1,0 +1,151 @@
+# GitHub Actions run 51620239675, commit 889d1d62, job 3x3-checks
+0 low SEEN: DIFFERENT: cycle 10, 1 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/frontend/s2_partial_insn
+0 many SEEN: DIFFERENT: cycle 121, 8 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/frontend/fq/elts_0_btb_taken
+0 random NOT SEEN
+1 low NOT SEEN
+1 many NOT SEEN
+1 random NOT SEEN
+2 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/buffer_3_x1_flit_0_b_payload
+2 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/buffer_3_x1_flit_0_b_payload
+2 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/buffer_3_x1_flit_0_b_payload
+3 low NOT SEEN
+3 many NOT SEEN
+3 random NOT SEEN
+4 low NOT SEEN
+4 many NOT SEEN
+4 random NOT SEEN
+5 low NOT SEEN
+5 many NOT SEEN
+5 random NOT SEEN
+6 low NOT SEEN
+6 many NOT SEEN
+6 random NOT SEEN
+7 low NOT SEEN
+7 many SEEN: DIFFERENT: cycle 115, 1 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/frontend/s1_pc
+7 random NOT SEEN
+8 low NOT SEEN
+8 many SEEN: DIFFERENT: cycle 179, 1 words, first in ...tile_prci_domain_2/buffer/x1_c_q/ram_ext/Memory
+8 random NOT SEEN
+9 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/buffer_1_x1_flit_0_b_payload
+9 many SEEN: DIFFERENT: cycle 3, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/buffer_1_x1_flit_0_b_payload
+9 random SEEN: DIFFERENT: cycle 20, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/buffer_1_x1_flit_0_b_payload
+10 low NOT SEEN
+10 many SEEN: DIFFERENT: cycle 12, 1 words, first in ...subsystem_pbus/buffer/x1_a_q/ram_ext/Memory
+10 random NOT SEEN
+11 low NOT SEEN
+11 many NOT SEEN
+11 random NOT SEEN
+12 low NOT SEEN
+12 many NOT SEEN
+12 random NOT SEEN
+13 low SEEN: DIFFERENT: cycle 10, 2 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_mulAddResult_b
+13 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_mulAddResult_b
+13 random SEEN: DIFFERENT: cycle 20, 1 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_mulAddResult_b
+14 low NOT SEEN
+14 many NOT SEEN
+14 random NOT SEEN
+15 low SEEN: DIFFERENT: cycle 11, 3 words, first in ...tile_prci_domain/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+15 many NOT SEEN
+15 random NOT SEEN
+16 low NOT SEEN
+16 many SEEN: DIFFERENT: cycle 20, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_1_from_11/states_2_g
+16 random NOT SEEN
+17 low SEEN: DIFFERENT: cycle 11, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_2_from_13/states_0_vc_sel_3_1
+17 many SEEN: DIFFERENT: cycle 3, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_2_from_13/states_0_vc_sel_3_1
+17 random SEEN: DIFFERENT: cycle 40, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_2_from_13/states_0_vc_sel_3_1
+18 low NOT SEEN
+18 many NOT SEEN
+18 random NOT SEEN
+19 low SEEN: DIFFERENT: cycle 30, 1 words, first in ...tile_prci_domain/tile_reset_domain_tile/frontend/icache/s2_tag_hit_3
+19 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain/tile_reset_domain_tile/frontend/icache/s2_tag_hit_3
+19 random SEEN: DIFFERENT: cycle 41, 1 words, first in ...tile_prci_domain/tile_reset_domain_tile/frontend/icache/s2_tag_hit_3
+20 low NOT SEEN
+20 many NOT SEEN
+20 random NOT SEEN
+21 low NOT SEEN
+21 many SEEN: DIFFERENT: cycle 102, 1 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/core/mem_reg_wdata
+21 random NOT SEEN
+22 low SEEN: DIFFERENT: cycle 0, 3 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_isZero
+22 many SEEN: DIFFERENT: cycle 7, 3 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_isZero
+22 random SEEN: DIFFERENT: cycle 0, 2 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+23 low NOT SEEN
+23 many NOT SEEN
+23 random NOT SEEN
+24 low NOT SEEN
+24 many NOT SEEN
+24 random NOT SEEN
+25 low SEEN: DIFFERENT: cycle 1, 2 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+25 many SEEN: DIFFERENT: cycle 3, 2 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+25 random SEEN: DIFFERENT: cycle 41, 2 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+26 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/ptw/data_1_0
+26 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/ptw/data_1_0
+26 random SEEN: DIFFERENT: cycle 1, 1 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/ptw/data_1_0
+27 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/switch_allocator/arbs_2/lock_0
+27 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/switch_allocator/arbs_2/lock_0
+27 random SEEN: DIFFERENT: cycle 30, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/switch_allocator/arbs_2/lock_0
+28 low SEEN: DIFFERENT: cycle 3, 1 words, first in ...tile_prci_domain_1/tile_reset_domain_tile/frontend/s2_speculative
+28 many SEEN: DIFFERENT: cycle 13, 1 words, first in ...tile_prci_domain_1/tile_reset_domain_tile/frontend/s2_speculative
+28 random SEEN: DIFFERENT: cycle 40, 1 words, first in ...tile_prci_domain_1/tile_reset_domain_tile/frontend/s2_speculative
+29 low NOT SEEN
+29 many SEEN: DIFFERENT: cycle 264, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/core/csr/reg_mstatus_mprv
+29 random NOT SEEN
+30 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/queue/deq_ptr_value
+30 many SEEN: DIFFERENT: cycle 3, 1 words, first in ...subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/queue/deq_ptr_value
+30 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/s3_full
+31 low NOT SEEN
+31 many SEEN: DIFFERENT: cycle 6, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
+31 random SEEN: DIFFERENT: cycle 10, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
+32 low NOT SEEN
+32 many NOT SEEN
+32 random NOT SEEN
+33 low NOT SEEN
+33 many NOT SEEN
+33 random NOT SEEN
+34 low SEEN: DIFFERENT: cycle 20, 1 words, first in ...tile_prci_domain_1/tile_reset_domain_tile/frontend/btb/brIdx_17
+34 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_1/tile_reset_domain_tile/frontend/btb/brIdx_17
+34 random SEEN: DIFFERENT: cycle 30, 1 words, first in ...tile_prci_domain_1/tile_reset_domain_tile/frontend/btb/brIdx_17
+35 low SEEN: DIFFERENT: cycle 51, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+35 many SEEN: DIFFERENT: cycle 9, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+35 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+36 low NOT SEEN
+36 many NOT SEEN
+36 random NOT SEEN
+37 low NOT SEEN
+37 many NOT SEEN
+37 random NOT SEEN
+38 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
+38 many SEEN: DIFFERENT: cycle 1, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
+38 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
+39 low SEEN: DIFFERENT: cycle 10, 1 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/frontend/icache/repl_way_v0_prng/state_6
+39 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/frontend/icache/repl_way_v0_prng/state_6
+39 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/frontend/icache/repl_way_v0_prng/state_6
+40 low NOT SEEN
+40 many SEEN: DIFFERENT: cycle 2, 1 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_6/routers/egress_unit_1_to_12/channel_empty
+40 random NOT SEEN
+41 low SEEN: DIFFERENT: cycle 30, 4 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/input_unit_0_from_12/states_1_vc_sel_1_0
+41 many SEEN: DIFFERENT: cycle 2, 4 words, first in ...subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/input_unit_0_from_12/states_1_vc_sel_1_0
+41 random NOT SEEN
+42 low NOT SEEN
+42 many NOT SEEN
+42 random NOT SEEN
+43 low SEEN: DIFFERENT: cycle 44, 6 words, first in anticipa/19611
+43 many SEEN: DIFFERENT: cycle 6, 6 words, first in anticipa/19611
+43 random SEEN: DIFFERENT: cycle 30, 6 words, first in anticipa/19611
+44 low SEEN: DIFFERENT: cycle 0, 1 words, first in anticipa/15196
+44 many SEEN: DIFFERENT: cycle 0, 1 words, first in anticipa/15196
+44 random SEEN: DIFFERENT: cycle 0, 1 words, first in anticipa/15196
+45 low NOT SEEN
+45 many SEEN: DIFFERENT: cycle 55, 30 words, first in ...tile_prci_domain_4/tile_reset_domain_tile/frontend/fq/elts_0_btb_taken
+45 random NOT SEEN
+46 low NOT SEEN
+46 many NOT SEEN
+46 random SEEN: DIFFERENT: cycle 1, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/core/csr/reg_pmp_2_cfg_a
+47 low SEEN: DIFFERENT: cycle 10, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/fpuOpt/ex_reg_ctrl_typeTagOut
+47 many SEEN: DIFFERENT: cycle 2, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/fpuOpt/ex_reg_ctrl_typeTagOut
+47 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_2/tile_reset_domain_tile/fpuOpt/ex_reg_ctrl_typeTagOut
+48 low NOT SEEN
+48 many NOT SEEN
+48 random NOT SEEN
+49 low SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/core/ex_reg_rs_lsb_0
+49 many SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/core/ex_reg_rs_lsb_0
+49 random SEEN: DIFFERENT: cycle 0, 1 words, first in ...tile_prci_domain_5/tile_reset_domain_tile/core/ex_reg_rs_lsb_0

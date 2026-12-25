@@ -24,5 +24,9 @@ python3 prove4.py                                # tutte; --veloce ne fa un deci
 python3 guasti4.py --solo consegna               # senza --solo li fa tutti
 ```
 
+**Le memorie di un core.** Dal 24/12/2026 programma e dati stanno in due URAM (`ram_style = "ultra"`): i dati in righe da 64 bit, quattro parole per riga, con gli stessi tempi di prima. Il confronto
+a ogni ciclo con il core di prima, e i guasti su queste righe, stanno in `../cl-v4-exchange/` (`bench/core_alone.py`, `run_faults.py`). Dopo un cambio qui si lanciano anche quelle prove, poi `python3 ../cl-v4-exchange/make_rtl.py`
+rifà le impronte.
+
 **Se la fase 3 cambia un pezzo comune.** Banco N4 e nodo arrivano da soli. L'ALU è una copia: `prove4.py alu` fallisce se il testo
 della fase 3 è diverso, e basta ricopiare il blocco in `rtl/fnx4_alu.sv`.

@@ -14,7 +14,7 @@ import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 S = {r['name']: float(r['value']) for r in csv.DictReader(open(HERE / 'synthesis_numbers.csv', encoding='utf-8'))}
-VERILATOR = 9270                # Hz, best Verilator on lr10, from the Parendi paper: not measured by us
+VERILATOR = 9270                # Hz, from the Parendi paper. We measured 19,960 on 25/12/2026 (docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md): this file stays as it was, with a warning in its output
 GOAL = 5.5
 CLOCK = min(S['clock_S'], S['clock_today'], S['clock_exchange'], S['clock_host'], 250)
 L, INSIDE = 14, 693             # latency of the core; exchange inside the machine, high limit (lr10_vero.py)
@@ -87,6 +87,7 @@ def check():
 
 def main():
     check()
+    print('WARNING, 25/12/2026: the times are against Verilator at 9.27 kHz, from a paper. Measured by us it does 19.96: divide the times by 2.15; the MHz must be worked out again, they grow more than that (docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md)')
     print(f'clock {CLOCK:.1f} MHz, 64 cores; one chip cycle must last at most {1e6 / GOAL / VERILATOR:.2f} us for {GOAL}x')
     for cores in CORES:
         for longer, (name, p) in ((x, row) for x in LONGER for row in periods(cores, x).items()):

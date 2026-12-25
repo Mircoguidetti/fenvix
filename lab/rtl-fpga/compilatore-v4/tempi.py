@@ -31,14 +31,17 @@ def libreria():
     return _so
 
 
-def nodi(W, div, L, esporta):
-    """il Piano della fase 2 (nodi, padroni, copie, costanti, ingressi) senza tempi né registri."""
+def nodi(W, div, L, esporta, exchange=0):
+    """il Piano della fase 2 (nodi, padroni, copie, costanti, ingressi) senza tempi né registri. exchange: cicli che contano dopo l'arrivo di un
+    `XSEND` (PIANO-lotti-invii.md §2.2)."""
     vecchi = CAL._calendario, CAL._registri
     CAL._calendario = CAL._registri = lambda *_a: None
     try:
-        return CAL.pianifica(W, div, L, esporta)
+        P = CAL.pianifica(W, div, L, esporta)
     finally:
         CAL._calendario, CAL._registri = vecchi
+    P.exchange = exchange
+    return P
 
 
 def durata(z, L):
@@ -62,7 +65,8 @@ def tempi(P, NX, NY, L, testa=None):
     inizio = np.zeros(n + 1, dtype=np.int32)
     inizio[1:] = np.cumsum(i32(len(z.succ) for z in zs))
     succ, peso = i32(s.n for z in zs for s, _c in z.succ), i32(c for z in zs for _s, c in z.succ)
-    coda, ta = i32(durata(z, L) for z in zs), np.zeros(n, dtype=np.int32)
+    dura, ta = i32(durata(z, L) for z in zs), np.zeros(n, dtype=np.int32)
+    coda = dura + P.exchange * i32(z.tipo == 'xinvio' for z in zs)          # only the order depends on it, not the VCPL
     for i, q in (testa or {}).items():
         ta[i] = q
     prio, t = np.zeros(n, dtype=np.int32), np.zeros(n, dtype=np.int32)
@@ -71,6 +75,6 @@ def tempi(P, NX, NY, L, testa=None):
         raise CAL.ErroreCalendario('dipendenze in cerchio')
     if so.calendario(n, NX, NY, L, _p(core), _p(dest), _p(inizio), _p(succ), _p(peso), _p(ta), _p(prio), _p(t)) < 0:
         raise CAL.ErroreCalendario('nodi mai pronti')
-    P.vcpl = max(1, int((t + coda).max()))
+    P.vcpl = max(1, int((t + dura).max()))
     for z, a, b in zip(zs, t.tolist(), prio.tolist()):
         z.t, z.prio = a, b

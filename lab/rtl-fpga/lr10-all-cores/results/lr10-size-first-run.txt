@@ -1,0 +1,15 @@
+# GitHub Actions run 51620239675, commit 889d1d62, job size: stopped, and why. With more than 63 cores the report wrote past the 1 KiB of mmio, which starts again: core 63's
+# instructions (15597) landed on the address of the end of the test. Only the report version was wrong; corrected after this run.
+BigRocket10x10CoreMeshConfig verilator 250 s, verilator: exit 0, 250.4 s, peak 7182 MiB
+BigRocket10x10CoreMeshConfig C++ 1150 s
+== BigRocket10x10CoreMeshConfig mt-mm_2
+@               16274: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 16274 cycles in 55.512 seconds (0.293)
+N4A4 SIZE 8192 max_addr 2895 letture 192 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 50f44b1fd67392a8
+run: exit 0, 55.5 s, peak 60 MiB
+== 2 laps, 128 repetitions: 1
+original-10x10/try-2-128.hex: code 1072 bytes, 97 cores, 2 laps, 128 repetitions, total 9797, report
+@              255629: Test failed with toHost                15597
+%Error: src/SimMMIOToHostSnooper.sv:43: Verilog $stop
+STOP: this run did not end well

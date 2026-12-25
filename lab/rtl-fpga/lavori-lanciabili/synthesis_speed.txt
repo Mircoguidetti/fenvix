@@ -1,3 +1,4 @@
+WARNING, 25/12/2026: the times are against Verilator at 9.27 kHz, from a paper. Measured by us it does 19.96: divide the times by 2.15; the MHz must be worked out again, they grow more than that (docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md)
 clock 229.9 MHz, 64 cores; one chip cycle must last at most 19.61 us for 5.5x
 speed|324|1.024|sends at the end, transport of one FPGA|4226 cycles|5.87x|215 MHz|-6 %
 speed|324|1.024|sends at the end, transport for 8|4789 cycles|5.18x|244 MHz|+6 %
