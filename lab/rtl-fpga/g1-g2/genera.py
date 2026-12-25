@@ -824,9 +824,9 @@ def _intervallo(n, tipi):
 
 
 # statements that print, stop, write outside or change how the bench prints, in Verilator's last tree (an `assert` or `assume`
-# is there as DISPLAY and STOP; a `cover` prints nothing and is not here); the calls of C functions (DPI) are counted apart
+# is there as DISPLAY and STOP; a `cover` is not here: it does nothing without --coverage-user); the calls of C functions (DPI) are counted apart
 EFFECTS = ('DISPLAY', 'STOP', 'FINISH', 'FOPEN', 'FOPENMCD', 'FCLOSE', 'FFLUSH', 'SYSTEMT', 'SYSTEMF', 'DUMPCTL', 'CSTMT', 'CSTMTUSER',
-           'WRITEMEM', 'STACKTRACET', 'TIMEFORMAT', 'MONITOROFF', 'FSEEK', 'FREWIND', 'FUNGETC', 'ASSERTCTL')
+           'WRITEMEM', 'STACKTRACET', 'TIMEFORMAT', 'MONITOROFF', 'FSEEK', 'FREWIND', 'FUNGETC', 'ASSERTCTL', 'PRINTTIMESCALE')
 
 
 def effects(modules):
@@ -2375,7 +2375,10 @@ def main():
     if a.rapporto and not a.fnx:
         ap.error('--rapporto goes with --fnx: from --verilog the converter gives it')
     if a.rapporto:
-        report = json.load(open(a.rapporto))
+        try:
+            report = json.load(open(a.rapporto))
+        except (OSError, ValueError) as e:
+            ap.error(f'--rapporto {a.rapporto}: {e}')
         if not isinstance(report, dict) or not {'scartate', 'avvisi'} <= set(report):
             ap.error(f'{a.rapporto} is not a report of the converter (it has no `scartate` and `avvisi`)')
     if a.accetta_rapporto and not a.verilog:

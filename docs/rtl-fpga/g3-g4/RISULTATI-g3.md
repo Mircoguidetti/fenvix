@@ -19,6 +19,7 @@ Un'uscita che non è un registro né una costante (per esempio `ready = !full ||
 | Guasti nel guscio (registro in ritardo, scrittura di memoria persa, somma sbagliata, ingresso letto solo al fronte) | `prova_comb_rotto.sh CARTELLA` | 4 su 4 trovati; il guscio giusto dà le 2.304 righe del chip |
 | Chip scritti apposta | `prova_casi.sh CARTELLA '^g3_'` | 53 casi su 53 come previsto |
 | Chip e banchi a caso | `fuzz_comb.py --genera genera.py --work CARTELLA --seeds A:B` | non ancora finita sul codice di adesso (GitHub Actions) |
+| Le classi della prova a caso non nascondono un guscio sbagliato | `prova_classi.py --work CARTELLA` | 771 errori messi apposta in 5 gusci: valori sbagliati di un filo, e registri aggiornati con `=` al fronte. In 62 corse l'errore cambia le righe, e tutte e 62 sono segnate `WRONG` |
 | Uscite che possono essere `z`: `genera.py` deve fermarsi su ognuna che una resistenza del banco fa vedere | `fuzz_tristate.py --seeds 0:1999` e `6000:7999` | 2.384 uscite viste, 2.384 fermate, 0 sfuggite; con il codice prima della correzione ne sfuggivano 28 su 200 chip |
 | La stessa su chip senza `z` | `fuzz_tristate.py --no-z --seeds 0:999` | 1.000 chip, 0 fermate inutili |
 | PicoRV32, 621.533 cicli, le 5 uscite `mem_la_*` lette prima del fronte, 2 unità dopo e a metà ciclo, e i loro cambi contati | `prova_pico.sh CARTELLA` | impronte uguali al chip con 1 e con 2 FPGA (`logic f2789e4b7088e326`, 375.686 cambi); passa anche il banco UVM |

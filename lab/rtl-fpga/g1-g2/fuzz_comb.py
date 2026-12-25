@@ -13,13 +13,11 @@ register, and force an output. One process prints every output at each change of
 Classes as in fuzz_env.py: same, stop, stop_run, genera_stop, discard, WRONG, WRONG_BUILD, GENERA_ERROR, PROOF_STOP, and
 unstable (the lines differ, and the chip alone gives exactly the wrapper's lines when Verilator is given -fno-dfg or
 --public-flat-rw: the order of two processes of the bench woken in the same instant, that Verilator chooses), and
-two classes for the lines that differ and that no option gives, both proven on the case itself:
-  order     in every instant the chip and the wrapper print the same lines, in another order, and the last values of the
-            instant are the same (RISULTATI-g3.md, limit 2)
-  race      the bench changes inputs with `=` in the instant of the edge (limit 1). The wrapper reads all of them new: the
-            chip with the same bench and its clock 1 ps later (after every `=` of the instant, and before the `<=`, made
-            2 ps later) must have, at the end of every instant of the run, exactly the values of the wrapper. If one value
-            is another it is WRONG
+one class for the lines that differ and that no option gives, proven on the case itself:
+  order     in every instant the chip and the wrapper print the same lines (what is read at the edge too), in another order,
+            and the last values of the instant are the same (RISULTATI-g3.md, limit 2)
+There is no class for a bench that changes inputs with `=` in the instant of the edge (limit 1): the two ways tried to recognise that
+race by itself were wrong or could hide a wrong wrapper (G4, rounds 3 and 4). Such a case is WRONG, and a person looks at it.
 The benches have no `#0`: after one, Verilator 5.054 leaves the logic at its old value until the next event, with the chip
 alone too (prove/verilator_zero_delay.sv), and the chip is no reference any more (limit 8).
 WRONG, WRONG_BUILD, GENERA_ERROR and PROOF_STOP are defects to look at.
@@ -305,24 +303,14 @@ def last_values(text):
     return out
 
 
-def late_clock(tb):
-    """the bench, with the clock of the chip after every `=` of the same instant and before its `<=` ($time rounds to 1 ns)"""
-    text, n = re.subn(r'(?m)^  fz dut \((\.\*|\.clk\(clk\))', lambda m: '  reg late = 0; always @(clk) #0.001 late = clk;\n  fz dut (' +
-                      ('.*, .clk(late)' if m[1] == '.*' else '.clk(late)'), tb)
-    assert n == 1
-    return '`timescale 1ns/1ps\n' + text.replace(' <= ', ' <= #0.002 ')
-
-
 def explained(d, v, chip, wrap):
-    """why the lines differ: 'unstable', 'order', 'race' (see the classes at the top) or WRONG"""
+    """why the lines differ: 'unstable', 'order' (see the classes at the top) or WRONG"""
     if wrap in [E.build_run(d, f'chip{v}{"".join(o)}', ['fz.v', f'tb{v}.sv'], o)[1] for o in
                 (['-fno-dfg'], ['--public-flat-rw'], ['-fno-dfg', '--public-flat-rw'])]:
         return 'unstable'
     if instants(chip) == instants(wrap) and last_values(chip) == last_values(wrap):
         return 'order'
-    open(os.path.join(d, f'late{v}.sv'), 'w').write(late_clock(open(os.path.join(d, f'tb{v}.sv')).read()))
-    kind, late = E.build_run(d, f'late{v}', ['fz.v', f'late{v}.sv'], [])
-    return 'race' if kind == 'ok' and last_values(late) == last_values(wrap) else 'WRONG'
+    return 'WRONG'
 
 
 def one_seed(seed, genera, work, variants, lib):

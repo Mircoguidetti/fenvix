@@ -13,7 +13,7 @@
 1. **Convertitore (altro lavoro):** un chip della misura di Rocket dato solo in Verilog riempie la memoria. Causa e misura: `RISULTATI-g4.md`, limite 1. Serve prima del chip vero di un cliente e per la UART di OpenTitan (U5c parte 2).
 2. **Reset asincrono (N5):** Rocket ha 2 moduli così; `genera.py` si ferma e lo dice.
 3. **P2:** decidere se confrontare le macro anche negli altri simulatori (limite 4 di G4).
-4. **`genera.py` è lento sui chip grandi:** 15 minuti sul Rocket grande, quasi tutti nella scelta di `k` del compilatore.
+4. **`genera.py` è lento sui chip grandi:** fino a 15 minuti sul Rocket grande, quasi tutti nella scelta di `k` del compilatore.
 
 5. **`assert` del chip nel motore:** oggi si perdono (vedi sopra). Riguarda anche i clienti: chi ha asserzioni nel chip le vuole vedere. Il piano (U4) tiene solo quelle legate alle porte ed elenca le altre; metterle nel motore è stimato 40-80 ore, dopo.
 
