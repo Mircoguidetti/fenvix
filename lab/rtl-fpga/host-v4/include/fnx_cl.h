@@ -18,7 +18,8 @@ typedef struct fnx_cl fnx_cl;
 int fnx_cl_open(fnx_cl **cl, const struct xs_config *config, char *err);
 void fnx_cl_port(fnx_cl *cl, fnx_port *port);           /* the port is valid until fnx_cl_close */
 /* Turns every FPGA off and releases everything, always. An error if an FPGA does not stop: its AFI must be loaded again before anything
- * else. `rereads`, if not NULL: the messages that were read again since the opening, to be written beside every result (SCAMBIO.md §7) */
+ * else. `rereads`, if not NULL: the messages that were read again since the opening, to be written beside every result (SCAMBIO.md
+ * §7), or FNX_REREADS_UNKNOWN (fnx_port.h) */
 int fnx_cl_close(fnx_cl *cl, uint64_t *rereads, char *err);
 #ifdef __cplusplus
 }

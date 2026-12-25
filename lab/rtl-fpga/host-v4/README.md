@@ -27,6 +27,9 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`. Contract: `docs/rtl-fpga/isa
     python3 tests/loader.py                     # test 1: ours against the Python loader
     python3 tests/runs.py                       # test 2: random sequences on the C++ model of the core, 1-3 FPGAs
     python3 tests/cl.py                         # test 3: random sequences on the whole CL, only from the ports of the shell
+    python3 tests/cl.py --often lost_access     # ... three actions in ten with an access that the shell ends by itself; also dead_state, dead_load, bad_loads, late_words
+    python3 tests/cl.py --trouble 8             # ... of the things that go wrong in a run, only this one (TROUBLES)
+    python3 tests/cl.py --openings 640          # ... a write lost at every point of the opening
     python3 tests/reset.py                      # test 4: the reset with the exchange full
     python3 tests/pico.py                       # test 5: PicoRV32, its whole firmware on the model
     python3 tests/pico.py --cl                  # ... and a piece of it on the whole CL

@@ -346,8 +346,9 @@ class Scenario(sequences.Scenario):
         self.tally['far away'] += 1
         self.check_same()
 
-    def trouble(self, kind, countdown, codes, text='', mask=0):
-        """something goes wrong in the middle of a long run: the library says so, and after a load everything is right"""
+    def trouble(self, kind, countdown, codes, text='', mask=0, load=True):
+        """something goes wrong in the middle of a long run: the library says so, and after a load everything is right. Without the load it is
+        for whoever comes after to find the machine as it is"""
         if self.broken:
             self.load()
         if self.rt.queued():
@@ -367,6 +368,9 @@ class Scenario(sequences.Scenario):
         self.tally['trouble', kind if fired else 0, code] += 1
         if code:
             assert self.rt.run(1)[0] == lib.ESTATE, 'a run after an error, without a load'
+        if not load:
+            self.broken = True
+            return
         before = self.f.resets
         self.load()
         assert fired == 'perhaps' or self.f.resets - before == bool(code), f'{self.f.resets - before} resets to load again after code {code}'

@@ -8,18 +8,19 @@
 #include "../include/fnx_v4_map.h"
 #include "aws.h"
 
-#define FEW 4u                  /* fewer words than this go one by one through the OCL */
 #define MOST (V4_DMA_MOST / V4_DMA_BYTES)       /* words in one call of the DMA */
 #define WRITES_LAND_NS 100000000u               /* a DMA write that has not arrived after this long is lost */
+#define LOOKS 8                 /* at a register just written: if the shell lets a read overtake a write is not documented */
 #define DIRECT 16u              /* registers of the machine with an address of their own on BAR0 */
 
 struct fnx_cl {
-  struct xs_machine xs;         /* registers, rings and DMA of FPGA i are those of slot xs.slot[i] */
+  struct xs_machine xs;         /* first, see write_exchange. Registers, rings and DMA of FPGA i are those of slot xs.slot[i] */
   struct board b[XS_MAX_FPGAS];
   uint64_t rereads;             /* of the times before the last reset */
   int refused;                  /* xs.register_errors at the last reset: it never goes back to 0 */
   uint32_t before[XS_MAX_FPGAS];        /* the errors that the last reset has found in the CL */
   int on;
+  void (*write_unseen)(void *ctx, int f, unsigned reg, uint32_t v);     /* that of xs */
   struct fnxs_lot lot;
 };
 
@@ -41,9 +42,9 @@ static int peek(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t *v, char *err) 
   return aws_peek(&c->b[f], offset, v) ? fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): register %#x cannot be read", f, c->xs.slot[f], offset) : 0;
 }
 static int write_and_look(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, uint32_t wanted, char *err) {
-  uint32_t got = 0;
+  uint32_t got = ~wanted;
   TRY(poke(c, f, offset, v, err));
-  TRY(peek(c, f, offset, &got, err));
+  for (int i = 0; i < LOOKS && got != wanted; i++) TRY(peek(c, f, offset, &got, err));
   return got == wanted ? 0 : fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d): register %#x is %#x after writing %#x", f, c->xs.slot[f], offset, got, v);
 }
 
@@ -51,24 +52,12 @@ static int write_and_look(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, ui
 static int is_direct(uint32_t a) { return a - V4_MACHINE(V4_Z_REG, 0) < DIRECT; }
 static uint32_t direct(uint32_t a) { return V4_CL_DIRECT + 4 * (a - V4_MACHINE(V4_Z_REG, 0)); }
 
-static int write_one(fnx_cl *c, uint32_t f, uint32_t a, uint64_t d, char *err) {
-  if (is_direct(a) && !(d >> 32)) return poke(c, f, direct(a), (uint32_t)d, err);
-  TRY(poke(c, f, V4_CL_ADDRESS, a, err));
-  TRY(poke(c, f, V4_CL_WRITE_LOW, (uint32_t)d, err));
-  TRY(poke(c, f, V4_CL_WRITE_HIGH, (uint32_t)(d >> 32), err));
-  return poke(c, f, V4_CL_COMMAND, V4_CL_WRITE, err);
-}
-static int read_one(fnx_cl *c, uint32_t f, uint32_t a, uint64_t *d, char *err) {
-  uint32_t low = 0, high = 0;
-  if (is_direct(a)) TRY(peek(c, f, direct(a), &low, err));
-  else {
-    TRY(poke(c, f, V4_CL_ADDRESS, a, err));
-    TRY(poke(c, f, V4_CL_COMMAND, V4_CL_READ, err));
-    TRY(peek(c, f, V4_CL_READ_LOW, &low, err));
-    TRY(peek(c, f, V4_CL_READ_HIGH, &high, err));
-  }
-  *d = (uint64_t)high << 32 | low;
-  return 0;
+/* An access to BAR0 that the CL does not answer in time is ended by the shell, and nobody says so: a write is thrown away, a read is all ones
+ * (AWS_Shell_Interface_Specification.md; How_To_Detect_Shell_Timeout.md). So what is written is looked at again, and the words of the cores go
+ * through the DMA also when they are few: there the CL counts those that arrive. Not the start: without it the run does not move. */
+static int write_register(fnx_cl *c, uint32_t f, uint32_t a, uint32_t v, char *err) {
+  if (a == V4_MACHINE(V4_Z_REG, V4_R_START)) return poke(c, f, direct(a), v, err);
+  return write_and_look(c, f, direct(a), v, v, err);
 }
 /* one call, then the words that have arrived are counted: nobody says that the driver comes back only when they are all there */
 static int write_block(fnx_cl *c, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
@@ -79,27 +68,31 @@ static int write_block(fnx_cl *c, uint32_t f, uint32_t a, const uint64_t *d, uin
     return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): the DMA of %u words to %#x has failed", f, c->xs.slot[f], n, a);
   since = aws_now();
   for (;;) {
+    const int late = aws_now() - since > WRITES_LAND_NS;                /* before the count: this process may have been still in between */
     TRY(peek(c, f, V4_CL_WORDS, &now, err));
     if (now - before == n) return 0;
-    if (now - before > n || aws_now() - since > WRITES_LAND_NS)
-      return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d): %u words written to %#x, %u have arrived", f, c->xs.slot[f], n, a, now - before);
+    if (late) return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d): %u words written to %#x, %u have arrived", f, c->xs.slot[f], n, a, now - before);
     aws_relax();
   }
 }
 
 static int cl_write(void *x, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
   fnx_cl *c = x;
-  if (n < FEW) for (uint32_t i = 0; i < n; i++) TRY(write_one(c, f, a + i, d[i], err));
-  else for (uint32_t i = 0; i < n; i += MOST) TRY(write_block(c, f, a + i, d + i, n - i < MOST ? n - i : MOST, err));
+  if (n == 1 && is_direct(a) && !(*d >> 32)) return write_register(c, f, a, (uint32_t)*d, err);
+  for (uint32_t i = 0; i < n; i += MOST) TRY(write_block(c, f, a + i, d + i, n - i < MOST ? n - i : MOST, err));
   return 0;
 }
 static int cl_read(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, char *err) {
   fnx_cl *c = x;
-  if (n < FEW) for (uint32_t i = 0; i < n; i++) TRY(read_one(c, f, a + i, d + i, err));
-  else
-    for (uint32_t i = 0; i < n; i += MOST)
-      if (aws_dma_read(&c->b[f], (uint64_t)(a + i) * V4_DMA_BYTES, d + i, (size_t)(n - i < MOST ? n - i : MOST) * V4_DMA_BYTES))
-        return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): the DMA from %#x has failed", f, c->xs.slot[f], a + i);
+  if (n == 1 && is_direct(a)) {
+    uint32_t v = 0;
+    TRY(peek(c, f, direct(a), &v, err));
+    *d = v;
+    return 0;
+  }
+  for (uint32_t i = 0; i < n; i += MOST)
+    if (aws_dma_read(&c->b[f], (uint64_t)(a + i) * V4_DMA_BYTES, d + i, (size_t)(n - i < MOST ? n - i : MOST) * V4_DMA_BYTES))
+      return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): the DMA from %#x has failed", f, c->xs.slot[f], a + i);
   return 0;
 }
 
@@ -141,10 +134,13 @@ static int cl_flush(void *x, char *err) {
 }
 
 /* ---- errors ---- */
+static int exchange_reached(fnx_cl *c, char *err) {
+  return c->xs.register_errors == c->refused ? 0 : fail(err, FNXRT_EBACKEND, "a register of the exchange cannot be reached");
+}
 static int cl_check(void *x, char *err) {
   fnx_cl *c = x;
   TRY(host_error(c, err));
-  if (c->xs.register_errors != c->refused) return fail(err, FNXRT_EBACKEND, "a register of the exchange cannot be reached");
+  TRY(exchange_reached(c, err));
   for (uint32_t f = 0; f < (uint32_t)c->xs.host.n; f++) {
     uint32_t cl = 0, exchange = 0;
     TRY(peek(c, f, V4_CL_ERRORS, &cl, err));
@@ -157,24 +153,35 @@ static int cl_check(void *x, char *err) {
   return 0;
 }
 
-static int count_rereads(fnx_cl *c, uint64_t *n, char *err) {           /* since the last time that the exchange was turned on */
-  *n = c->xs.host.rereads;
+/* since the opening; FNX_REREADS_UNKNOWN if a card has not answered, now or before a reset, which puts its count back to 0 */
+static uint64_t count_rereads(fnx_cl *c) {
+  uint64_t n = c->rereads;
+  if (!c->on || n == FNX_REREADS_UNKNOWN) return n;
+  n += c->xs.host.rereads;
   for (uint32_t f = 0; f < (uint32_t)c->xs.host.n; f++) {
+    char text[FNX_TEXT];
     uint32_t v = 0;
-    TRY(peek(c, f, V4_CL_EXCHANGE + 4 * V4_X_REREADS, &v, err));
-    if (v != UINT32_MAX) *n += v;               /* a card that does not answer has nothing to tell */
+    if (peek(c, f, V4_CL_EXCHANGE + 4 * V4_X_REREADS, &v, text) || v == UINT32_MAX) return FNX_REREADS_UNKNOWN;
+    n += v;
   }
-  return 0;
+  return n;
 }
 static int cl_rereads(void *x, uint64_t *n, char *err) {
-  fnx_cl *c = x;
-  uint64_t now = 0;
-  if (c->on) TRY(count_rereads(c, &now, err));
-  *n = c->rereads + now;
+  (void)err;
+  *n = count_rereads(x);
   return 0;
 }
 
 /* ---- as just turned on ---- */
+/* The registers of the exchange are written by fnxs_host.h, that does not look at them again: with an address that has been lost the FPGA would
+ * write anywhere in the memory of the host. So it passes from here, and the exchange is not turned on if one of them is not what it should be. */
+static void write_exchange(void *ctx, int f, unsigned reg, uint32_t v) {
+  fnx_cl *c = ctx;                                                      /* that of xs is the machine: the first member */
+  if (reg == FNXS_R_COMMAND && v && c->xs.register_errors != c->refused) return;
+  c->write_unseen(ctx, f, reg, v);
+  for (int i = 0; i < LOOKS; i++) if (c->xs.host.p.read(ctx, f, reg) == v) return;
+  c->xs.register_errors++;
+}
 static int does_not_stop(fnx_cl *c, char *err) {
   size_t n = (size_t)snprintf(err, FNX_TEXT, "the exchange does not stop, load the AFI again: slot");
   for (int f = 0; f < c->xs.host.all && n < FNX_TEXT; f++)
@@ -187,8 +194,8 @@ static int cl_reset(void *x, char *err) {
   fnx_cl *c = x;
   struct fnxs_host *h = &c->xs.host;
   const uint32_t all = (uint32_t)h->all;
-  uint64_t n = 0;
-  if (c->on && !count_rereads(c, &n, err)) c->rereads += n;             /* turning on puts the counters back to 0 */
+  int bad;
+  c->rereads = count_rereads(c);                                        /* turning on puts the counters back to 0 */
   c->on = 0;
   if (fnxs_turn_off(h)) return does_not_stop(c, err);
   for (uint32_t f = 0; f < all; f++) {
@@ -201,7 +208,9 @@ static int cl_reset(void *x, char *err) {
   }
   h->p.wait_us(h->p.ctx, 1000);
   c->refused = c->xs.register_errors;
-  if (fnxs_turn_on(h)) return fail(err, FNXRT_EMACHINE, "the exchange does not turn on");
+  bad = fnxs_turn_on(h);
+  TRY(exchange_reached(c, err));
+  if (bad) return fail(err, FNXRT_EMACHINE, "the exchange does not turn on");
   c->on = 1;
   return cl_check(c, err);
 }
@@ -233,6 +242,8 @@ int fnx_cl_open(fnx_cl **cl, const struct xs_config *config, char *err) {
     free(c);
     return e;
   }
+  c->write_unseen = c->xs.host.p.write;
+  c->xs.host.p.write = write_exchange;
   if ((e = prepare(c, err))) {
     char closing[FNX_TEXT];
     (void)fnx_cl_close(c, NULL, closing);                               /* the first error is the one to tell */
@@ -247,9 +258,8 @@ void fnx_cl_port(fnx_cl *c, fnx_port *p) {
                   .now = cl_now, .relax = cl_relax, .rereads = cl_rereads};
 }
 int fnx_cl_close(fnx_cl *c, uint64_t *rereads, char *err) {
-  uint64_t n = 0;
-  int e = cl_rereads(c, &n, err);
-  if (rereads) *rereads = n;
+  int e = 0;
+  if (rereads) *rereads = count_rereads(c);
   if (xs_close(&c->xs)) e = fail(err, FNXRT_EMACHINE, "%s", c->xs.error);
   for (int f = 0; f < XS_MAX_FPGAS; f++) aws_detach(&c->b[f]);
   free(c);

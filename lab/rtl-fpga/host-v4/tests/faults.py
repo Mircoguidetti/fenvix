@@ -22,6 +22,10 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--proc
          'pause': ['runs.py', '--sequences', '40', '--first', '540', '--processes', '1', '--one'],
          'dead': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'dead_state'],
          'loads': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'bad_loads'],
+         'lost': ['cl.py', '--sequences', '24', '--first', '61000', '--processes', '1', '--one', '--often', 'lost_access'],
+         'late': ['cl.py', '--sequences', '4', '--first', '71000', '--processes', '1', '--one', '--often', 'late_words'],
+         'opening': ['cl.py', '--openings', '60', '--first', '0', '--processes', '1', '--one'],
+         'programs': ['cl.py', '--sequences', '80', '--first', '60000', '--steps', '1', '--processes', '1', '--one'],
          'bell': ['cl.py', '--sequences', '8', '--first', '30000', '--processes', '1', '--one', '--trouble', '8']}
 OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
 # name, test, file, text, instead (the text must be there exactly once)
@@ -92,12 +96,10 @@ FAULTS = [
     ('every output has a place', 'runs', 'places.c', 'return ((fnx_v4 *)x)->p.arrives[output];', 'return (void)x, (void)output, 1;'),
     ('it does not look at the departures', 'runs', 'run.c', 'if (n) return *nothing = 0;', ''),
     # the port towards the real CL: words
-    ('high half of a word through the OCL', 'cl', 'cl.c', 'V4_CL_WRITE_HIGH, (uint32_t)(d >> 32)', 'V4_CL_WRITE_HIGH, 0'),
-    ('high half of a word read through the OCL', 'cl', 'cl.c', '*d = (uint64_t)high << 32 | low;', '*d = low;'),
     ('blocks written in the same place', 'cl', 'cl.c', 'write_block(c, f, a + i, d + i,', 'write_block(c, f, a, d + i,'),
     ('blocks read from the same place', 'cl', 'cl.c', '(uint64_t)(a + i) * V4_DMA_BYTES, d + i', '(uint64_t)a * V4_DMA_BYTES, d + i'),
     ('words that have arrived not counted', 'cl', 'cl.c', 'if (now - before == n) return 0;', 'return 0;'),
-    ('lost words waited for ever', 'cl', 'cl.c', 'now - before > n || aws_now() - since > WRITES_LAND_NS', '(since && now - before > n)'),
+    ('lost words waited for ever', 'cl', 'cl.c', 'aws_now() - since > WRITES_LAND_NS', '(since && now - before > n)'),
     ('a DMA that moves less, writing', 'cl', 'aws.c', 'pwrite(b->to_card, (const char *)data + done, bytes - done, (off_t)(address + done))', 'pwrite(b->to_card, (const char *)data + done, bytes - done, (off_t)address)'),
     ('a DMA that moves less, reading', 'cl', 'aws.c', 'pread(b->from_card, (char *)data + done, bytes - done, (off_t)(address + done))', 'pread(b->from_card, (char *)data, bytes - done, (off_t)(address + done))'),
     ('a DMA interrupted while it writes', 'cl', 'aws.c', '(off_t)(address + done));\n    if (n < 0 && errno == EINTR) continue;\n    if (n <= 0) return -1;\n    done += (size_t)n;\n  }\n  return 0;\n}\nint',
@@ -109,11 +111,11 @@ FAULTS = [
     ('a batch that finds no room', 'ring', 'cl.c', 'b->lines, b->d) == 1;', 'b->lines, b->d) >= 0;'),
     ('credits that do not leave by themselves', 'cl', 'cl.c', '  fnxs_flush(&c->xs.host);\n', ''),
     ('errors of the exchange on the host', 'bell', 'cl.c', 'const uint32_t e = c->xs.host.error;', 'const uint32_t e = 0 * c->xs.host.error;'),
-    ('registers of the exchange that cannot be reached', 'reset', 'cl.c', 'if (c->xs.register_errors != c->refused)', 'if (0)'),
+    ('registers of the exchange that cannot be reached', 'reset', 'cl.c', 'return c->xs.register_errors == c->refused ? 0', 'return c ? 0'),
     ('errors of the CL not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (exchange)'),
     ('errors of the exchange not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (cl)'),
     ('a dead card is one with errors', 'cl', 'cl.c', 'if (cl == UINT32_MAX) return', 'if (0) return'),
-    ('a dead card has read a lot', 'cl', 'cl.c', 'if (v != UINT32_MAX) *n += v;', '*n += v;'),
+    ('a dead card has read a lot', 'cl', 'cl.c', '&v, text) || v == UINT32_MAX)', '&v, text))'),
     ('any CL is good', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version != V4_CL_VERSION_1)', 'if (0)'),
     ('the slot that does not stop', 'cl', 'cl.c', 'if (fnxs_status(&c->xs.host, f) != FNXS_STOPPED) n +=', 'if (fnxs_status(&c->xs.host, f) == FNXS_STOPPED) n +='),
     # reset
@@ -124,16 +126,27 @@ FAULTS = [
     ('reset: the errors stay', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_ERRORS, V4_CL_ALL_ERRORS, 0, err));', ''),
     ('reset: no millisecond', 'reset', 'cl.c', '  h->p.wait_us(h->p.ctx, 1000);\n', ''),
     ('reset: the rings are not cleared', 'reset', OTHERS, 'for (int i = 0; i < 9; i++) if (i < h->n || i == FNXS_HOST) memset(h->virt[i], 0, fnxs_bell_offset(h->a) + 64);', ''),
-    ('reset: the messages read again are forgotten', 'map', 'cl.c', 'if (c->on && !count_rereads(c, &n, err)) c->rereads += n;', '(void)n;'),
+    ('reset: the messages read again are forgotten', 'map', 'cl.c', 'c->rereads = count_rereads(c);', ''),
     # what the reviewers have found
     ('a dead card read with the engine stopped', 'dead', 'backend.c', 'if (w[q] >> STATE_BITS)', 'if (0)'),
     ('a DMA that fails while it reads', 'dead', 'cl.c', 'if (aws_dma_read(&c->b[f]', 'if (0 & aws_dma_read(&c->b[f]'),
-    ('the messages that the host reads again', 'map', 'cl.c', '*n = c->xs.host.rereads;', '*n = 0;'),
-    ('the messages that the FPGAs read again', 'map', 'cl.c', 'if (v != UINT32_MAX) *n += v;', '(void)v;'),
+    ('the messages that the host reads again', 'map', 'cl.c', 'n += c->xs.host.rereads;', ''),
+    ('the messages that the FPGAs read again', 'map', 'cl.c', '    n += v;\n', ''),
     ('reset: only the FPGAs of the program', 'reset', 'cl.c', 'all = (uint32_t)h->all;', 'all = (uint32_t)h->n;'),
     ('reset: the errors of before are not told', 'loads', 'cl.c', 'TRY(peek(c, f, V4_CL_ERRORS, &c->before[f], err));', ''),
     ('any version of the CL is good', 'cl', 'cl.c', ' || version != V4_CL_VERSION_1', ''),
     ('files of the DMA left open', 'cl', 'aws.c', '  if (b->to_card >= 0) close(b->to_card);\n', ''),
+    ('a register written is not looked at', 'lost', 'cl.c', 'return write_and_look(c, f, direct(a), v, v, err);', 'return poke(c, f, direct(a), v, err);'),
+    ('registers looked at only once', 'cl', 'cl.c', '#define LOOKS 8', '#define LOOKS 1'),
+    ('a register of the exchange written is not looked at', 'opening', 'cl.c', '  c->xs.register_errors++;', ''),
+    ('the exchange is turned on with a register that is wrong', 'opening', 'cl.c', 'if (reg == FNXS_R_COMMAND && v && c->xs.register_errors != c->refused) return;', ''),
+    ('only the first word that is read is looked at', 'dead', 'backend.c', 'if (w[q] >> STATE_BITS)', 'if (!q && w[q] >> STATE_BITS)'),
+    ('a count of the messages read again that has not come', 'lost', 'cl.c', '&v, text) || v == UINT32_MAX) return FNX_REREADS_UNKNOWN;', '&v, text) || v == UINT32_MAX) v = 0;'),
+    ('the time is looked at after the words', 'late', 'cl.c', '    if (late) return fail', '    if (late | (aws_now() - since > WRITES_LAND_NS)) return fail'),
+    ('another program without a reset', 'runs', 'backend.c', '!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))', '!(e = v4_check(v, doc, instructions, n))'),
+    ('another program without a reset, on the CL', 'programs', 'backend.c', '!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))', '!(e = v4_check(v, doc, instructions, n))'),
+    ('the CL of the first FPGA only', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version', 'if (f) continue;\n    if (id != V4_CL_IDENTITY || version'),
+    ('BAR0 left attached', 'cl', 'aws.c', '  if (b->bar >= 0) (void)fpga_pci_detach(b->bar);\n', ''),
     ('an error after one pause of the host', 'pause', 'run.c', '    r->late = 1;\n    r->moved = r->polled;\n', '    r->late = 1;\n    r->polled -= v->o.poll_ns;\n'),
 ]
 # Not in the list, because nobody could see them:
@@ -141,8 +154,11 @@ FAULTS = [
 # - run.c, the inputs of a cycle after the stop are not sent: the machine would throw them away and give the credit back, only slower;
 # - run.c, an FPGA that goes on after the word that stops the run (`r->arrived > r->end`, `done > r->end`): without one of the two checks, or
 #   without both, the run ends with an error all the same, the one of the time; only later and with a poorer text;
-# - run.c, the state read before j: it could be harmful if a "stopped" of before the start could still be read, but the machine executes the
-#   start before it answers a read that comes after it;
+# - run.c, the state read before j: it could be harmful if a "stopped" of before the start could still be read. This circuit executes the start
+#   before it answers a read that comes after it; if the shell of AWS keeps that order is not written anywhere (PIANO.md §9), so j is read first;
+# - run.c, the time that is over (`late`) is not given back after a batch, or when the registers move, or is compared with the start of the
+#   round: at worst a false error at the second long pause of the host within one wait, see `wait_ns` in fnx_v4.h;
+# - cl.c, the cores of the FPGAs that the program does not use stay in the reset: whoever opens them later resets them all;
 # - cl.c, cl_reset does not wait for `stopped`: tried, and nothing changes. The reset of the cores makes no harm to an exchange that is still
 #   ending its last writes, 1 ms goes by all the same before the rings are touched, and fnxs_turn_on looks at `stopped` again by itself.
 

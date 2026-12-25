@@ -452,6 +452,8 @@ void model_port(Machine *m, fnx_port *p) {
 // the program that the library will load: its model, the deadlines of its batches, the words of the Python loader
 int model_program(Machine *m, const int64_t *block, long n, const int *deadline, const uint64_t *sizes) {
     try {
+        for (int f = 0; f < (int)m->c.size(); f++)
+            if (m->c[f].state != V4_STOPPED) { m->complain("another program, and FPGA " + std::to_string(f) + " is still running the one before"); return 1; }
         std::copy(sizes, sizes + 3, m->sizes);
         m->program(block, n);
         m->appointments(deadline);

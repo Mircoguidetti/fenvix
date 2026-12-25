@@ -17,6 +17,7 @@ typedef struct {                /* a batch, as it travels */
   uint16_t d[255 * 32];
 } fnx_batch;
 
+#define FNX_REREADS_UNKNOWN UINT64_MAX  /* a card has not answered when it was being counted */
 typedef struct {
   void *x;                      /* the first argument of all of them */
   uint32_t fpgas;               /* those that are open: a program may use fewer */
@@ -34,7 +35,8 @@ typedef struct {
   int (*reset)(void *x, char *err);             /* machines and transport as just turned on: no batch, no credit, no error, no program */
   uint64_t (*now)(void *x);                     /* nanoseconds */
   void (*relax)(void *x);                       /* nothing to do for a moment */
-  int (*rereads)(void *x, uint64_t *n, char *err);     /* messages of the exchange read again because they were not good (SCAMBIO.md §7) */
+  /* messages of the exchange read again because they were not good (SCAMBIO.md §7), or FNX_REREADS_UNKNOWN */
+  int (*rereads)(void *x, uint64_t *n, char *err);
 } fnx_port;
 
 #ifdef __cplusplus

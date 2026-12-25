@@ -154,6 +154,10 @@ def sequence(seed, steps):
                             SO.model_nap(machine.m, 30 if r.random() < .1 else 0)          # longer than the longest wait: nothing must change
                             s.step()
                             SO.model_nap(machine.m, 0)
+                    if n + 1 < programs and r.random() < .5:                              # the next program finds the machine as an error leaves it
+                        kind = r.choice([k for k in TROUBLES if (k != 7 or p.streams) and k != 11])
+                        s.trouble(kind, r.randint(1, 12), {TROUBLES[kind][0]}, TROUBLES[kind][1], load=False)
+                        s.tally['another program after an error, without a load'] += 1
                     tally.update(s.tally)
                 finally:
                     s.close()

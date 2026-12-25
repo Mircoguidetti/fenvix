@@ -46,8 +46,19 @@ struct Bench {
     uint32_t n = 0;                                                 // the last N written in FPGA 0
     uint64_t calls = 0, resets = 0, cleaned = 0;                    // cleaned: when the errors of a CL were last cleared, ns
     int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0, refuse = 0, fail = 0;
-    uint32_t identity = 0, version = 0;                             // not 0: what every CL says it is
-    int files = 0;                                                  // of the DMA, open
+    uint32_t identity = 0, version = 0;                             // not 0: what the CL of FPGA `other` says it is
+    int other = 0;
+    int files = 0;                                                  // of the DMA, and BAR0: open
+    enum { WRITES = 1, READS = 2 };
+    int lose = 0;                                                   // accesses that the CL does not answer in time, see bench_lose
+    int64_t lose_after = 0;
+    uint64_t lose_ns = 0, lose_until = 0, lost = 0;
+    uint32_t lost_at = 0;
+    uint32_t old = 0, written = 0;                                  // what there was where the last write to BAR0 went
+    int overtaken = 0;                                              // the FPGA of that write, + 1, until something is read
+    int late = 0;                                                   // see bench_late
+    bool late_now = false;
+    uint32_t words = 0;
     bool was_reset[8] = {}, was_cleared[8] = {};                    // since the exchange was last turned on: the cores, the errors
     uint64_t happened = 0, looked[8] = {};                          // cycle of the trouble; of the last look at the errors of the exchange
     bool dead[8] = {}, refused = false;
@@ -173,16 +184,28 @@ struct Bench {
         uint32_t w = 5;
         if (pf_scegli(f) || pf_bar4_scrivi(8, &w, 4)) bad(std::string("PCIS: ") + finta_errore());
     }
+    // the shell ends by itself an access that has waited too long: what is written is thrown away, what is read is all ones, and nobody says so
+    bool loses(bool write, uint32_t offset) {
+        if (!(lose & (write ? WRITES : READS)) || lose_after-- > 0) return false;
+        if (lost && (!lose_ns || now() > lose_until)) return false;
+        if (!lost++) lost_at = offset | (uint32_t)write << 31, lose_until = now() + lose_ns;
+        return true;
+    }
     int peek(int slot, uint32_t offset, uint32_t *v) {
         const int f = slot - lead;
         calls++;
         *v = 0;
         if (f < 0) return 0;                                        // an AFI without the exchange
         if (!wrong.empty() || refused) return 1;
-        if (dead[f]) return *v = UINT32_MAX, 0;
+        if (dead[f] || loses(false, offset)) return *v = UINT32_MAX, 0;
+        const uint64_t before = old;                                // sometimes a read overtakes the write just before it
+        const bool overtakes = overtaken == f + 1 && offset == written && rng.chance(1, 4);
         *v = access(f, offset);
-        if (offset == V4_CL_ID && identity) *v = identity;
-        if (offset == V4_CL_VERSION && version) *v = version;
+        overtaken = 0;
+        if (overtakes) *v = (uint32_t)before;
+        if (offset == V4_CL_ID && identity && f == other) *v = identity;
+        if (offset == V4_CL_VERSION && version && f == other) *v = version;
+        if (offset == V4_CL_WORDS && late_now) *v = words, late_now = false, jump += 200000000;         // and then the host is still for 200 ms
         if (offset == EXCHANGE + 4 * FNXS_R_STATUS && (*v & ~(uint32_t)FNXS_IDLE) == FNXS_STOPPED) {
             if (!mem.is_empty(f)) bad("FPGA " + std::to_string(f) + " says it has stopped with something outstanding");
             stopped[f] = true;
@@ -197,6 +220,10 @@ struct Bench {
         if (f < 0) { bad("write in a slot without the exchange"); return 1; }
         if (!wrong.empty() || refused) return 1;
         if (dead[f]) return 0;
+        if (loses(true, offset)) {
+            if (offset == V4_CL_ERRORS && was_reset[f] && !access(f, offset)) was_cleared[f] = true;     // there was nothing to clear
+            return 0;
+        }
         if (!f && offset == EXCHANGE + 4 * FNXS_R_CADENCE && refuse > 0) return refuse--, 1;       // the exchange would work without it too
         if (offset == EXCHANGE + 4 * FNXS_R_SESSION) session = (uint16_t)v;
         if (offset == EXCHANGE + 4 * FNXS_R_COMMAND) {
@@ -218,6 +245,7 @@ struct Bench {
                 stopped[f] = false;
             } else on[f] = false;
         }
+        old = access(f, offset), written = offset, overtaken = f + 1;
         if (!f && offset == V4_CL_DIRECT + 4 * V4_R_N) n = v;
         if (!f && offset == V4_CL_DIRECT + 4 * V4_R_START) lengths.push_back(n);
         if (!f && offset == V4_CL_RESET && v) resets++;
@@ -261,9 +289,18 @@ struct Bench {
         if (rng.chance(1, 16)) return errno = EINTR, -1;
         if (!from_card && half > 0) half--, half_a_word(f);
         if (!from_card && drop > 0) return drop--, (ssize_t)bytes;    // it says that it has written, and nothing has arrived
+        if (!from_card && late > 0) late--, words = access(f, V4_CL_WORDS), late_now = true;
         if (bytes > 8 && rng.chance(1, 8)) bytes = 8 * (size_t)rng.between(1, bytes / 8);
         only = rng.chance(1, 8) ? -1 : f;                           // most of the times the others stand still, to save time
-        if (pf_scegli(f) || pf_dma(from_card, data, bytes, address)) bad(std::string("DMA: ") + finta_errore());
+        size_t from = bytes, to = bytes;                            // the words that are lost: all, or some
+        if (loses(!from_card, 0x40000000)) {
+            from = lose_ns || rng.chance(1, 4) ? 0 : 8 * (size_t)rng(bytes / 8);
+            to = lose_ns || rng.chance(1, 2) ? bytes : 8 * (size_t)rng.between(from / 8 + 1, bytes / 8);
+        }
+        if (pf_scegli(f)) bad(std::string("DMA: ") + finta_errore());
+        for (auto &p : {std::make_pair((size_t)0, from), std::make_pair(to, bytes)})
+            if (p.first < p.second && pf_dma(from_card, (char *)data + p.first, p.second - p.first, address + p.first)) bad(std::string("DMA: ") + finta_errore());
+        if (from_card) memset((char *)data + from, 0xFF, to - from);
         only = -1;
         return wrong.empty() ? (ssize_t)bytes : -1;
     }
@@ -292,8 +329,8 @@ int fpga_mgmt_describe_local_image(int slot, struct fpga_mgmt_image_info *info, 
     info->spec.map[FPGA_APP_PF] = sdk_device(slot, 0);
     return 0;
 }
-int fpga_pci_attach(int slot, int, int, uint32_t, pci_bar_handle_t *h) { *h = slot; return 0; }
-int fpga_pci_detach(pci_bar_handle_t) { return 0; }
+int fpga_pci_attach(int slot, int, int, uint32_t, pci_bar_handle_t *h) { B->files++; *h = slot; return 0; }
+int fpga_pci_detach(pci_bar_handle_t) { B->files--; return 0; }
 int fpga_pci_peek(pci_bar_handle_t h, uint64_t offset, uint32_t *v) { return B->peek(h, (uint32_t)offset, v); }
 int fpga_pci_poke(pci_bar_handle_t h, uint64_t offset, uint32_t v) { return B->poke(h, (uint32_t)offset, v); }
 int fpga_dma_open_queue(int, int slot, int, bool is_read) { B->files++; return FILES + 16 * slot + is_read; }
@@ -316,7 +353,7 @@ int bench_fstatfs(int, struct statfs *fs) { memset(fs, 0, sizeof *fs); fs->f_typ
 int bench_clock_gettime(clockid_t, struct timespec *t) { uint64_t n = B->now(); t->tv_sec = (time_t)(n / 1000000000); t->tv_nsec = (long)(n % 1000000000); return 0; }
 int bench_clock_nanosleep(clockid_t, int, const struct timespec *t, struct timespec *) {
     const uint64_t until = (uint64_t)t->tv_sec * 1000000000 + (uint64_t)t->tv_nsec;
-    if (std::count(B->dead, B->dead + 8, true)) { B->step(); if (B->now() < until) B->jump += until - B->now(); }     // a whole second for each: skipped
+    if (std::count(B->dead, B->dead + 8, true) || (B->lost && until < B->now() + 100000)) { B->step(); if (B->now() < until) B->jump += until - B->now(); }     // a whole second for each: skipped
     while (B->now() < until) B->step();
     return 0;
 }
@@ -347,7 +384,7 @@ void bench_relax(Bench *b) { b->relax(); }
 void bench_stagger(Bench *b, int cycles) { b->stagger = cycles; }
 void bench_pass(Bench *b, int cycles) { for (int i = 0; i < cycles; i++) b->step(); }
 void bench_load_afi(Bench *b) { b->load_afi(); }
-// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: files of the DMA still open
+// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: files of the DMA and BAR0 still open
 uint64_t bench_count(Bench *b, int i) { return i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : (uint64_t)b->files; }
 long bench_lengths(Bench *b, uint32_t *out, long most) {
     long n = 0;
@@ -374,7 +411,11 @@ void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next 
 void bench_fail(Bench *b, int reads) { b->fail = reads; }           // the next reads with the DMA fail, on a card that is well
 void bench_refuse(Bench *b, int writes) { b->refuse = writes; }     // the next times that the exchange is turned on, one of its registers cannot be written
 void bench_half(Bench *b, int writes) { b->half = writes; }         // before each of the next blocks: an error of the CL
-void bench_identity(Bench *b, uint32_t identity, uint32_t version) { b->identity = identity; b->version = version; }
+void bench_identity(Bench *b, int f, uint32_t identity, uint32_t version) { b->other = f; b->identity = identity; b->version = version; }
+// after so many accesses of that kind (1: writes, 2: reads, 3: both), registers and DMA, the CL does not answer in time: to one if ns = 0, or for so long
+void bench_lose(Bench *b, int kind, int64_t after, uint64_t ns) { b->lose = kind; b->lose_after = after; b->lose_ns = ns; b->lost = 0; b->lost_at = 0; }
+uint64_t bench_how_lost(Bench *b, uint32_t *at) { *at = b->lost_at; return b->lost; }          // how many; the first: register, or bit 30 for the DMA; bit 31: a write
+void bench_late(Bench *b, int blocks) { b->late = blocks; }         // the words of the next blocks arrive just after the first look, and then the host is still for a while
 void bench_error(Bench *b, int f) { b->half_a_word(f); }            // an error of the CL, now
 // a word for a core while the cores are being reset: bit 4 of the errors of the CL
 void bench_lost(Bench *b, int f) {

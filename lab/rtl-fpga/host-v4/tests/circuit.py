@@ -103,19 +103,31 @@ def library(sizes):
     c_heads += [here('..', 'scambio-pcim', 'host', 'fnxs_host.h'), os.path.join(host, 'exchange_platform.h')]
     heads = [os.path.join(exchange, 'bench', 'memory.h'), *(os.path.join(MACHINES, '..', 'include', x) for x in ('fnx_cl.h', 'fnx_port.h', 'fnx_v4_map.h')),
              os.path.join(exchange, 'host', 'fnxs_host.h'), os.path.join(LAB, 'exchange-shell', 'host', 'exchange_platform.h')]
+    c_heads += [here('..', 'runtime-host', 'include', x) for x in ('fnx_rt.h', 'fnx_backend.h')]
+    heads += [*(os.path.join(LAB, 'runtime-host', 'include', x) for x in ('fnx_rt.h', 'fnx_backend.h')), os.path.join(f3, 'banco', 'piattaforma_cl.h'), os.path.join(f3, 'host', 'piattaforma.h')]
     # our folder may be a copy: its "../../runtime-host" and "../../exchange-shell" are links there
     flags = ['-fPIC', '-msse4.2', *(['-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all'] if SAN else ['-O2']), '-isystem', SDK]
     bench = os.path.join(BUILD, 'bench-' + key_of([*cpp, *heads, *both], os.path.basename(c), flags))
     folder = os.path.join(BUILD, 'library-' + key_of([*c_files, *c_heads, *both], os.path.basename(bench)))
 
+    def look(compiler, files, *options):
+        """the lists above are those that the names of the folders are made of: whatever else is included would change, and nobody would see it"""
+        listed = {os.path.realpath(x) for x in (*c_files, *c_heads, *cpp, *heads, *both)}
+        said = run(compiler, '-MM', *flags, *options, *files).replace('\\\n', ' ').split()
+        missing = [x for x in map(os.path.realpath, said) if not x.endswith(':') and x.startswith((os.path.realpath(LAB) + '/', os.path.realpath(here('..')) + '/')) and x not in listed]
+        assert not missing, f'included, and not in the lists: {missing}'
+
     def make_bench(to):
         verilated = os.path.join(run('verilator', '--getenv', 'VERILATOR_ROOT'), 'include')
-        run('g++', '-std=c++17', '-r', *flags, '-I', c, '-I', verilated, '-I', os.path.join(verilated, 'vltstd'), '-I', os.path.join(exchange, 'bench'),
-            '-I', os.path.join(f3, 'host'), '-I', os.path.join(f3, 'banco'), *cpp, '-o', os.path.join(to, 'part'))
+        folders = ['-std=c++17', '-I', c, '-I', verilated, '-I', os.path.join(verilated, 'vltstd'), '-I', os.path.join(exchange, 'bench'),
+                   '-I', os.path.join(f3, 'host'), '-I', os.path.join(f3, 'banco')]
+        look('g++', cpp, *folders)
+        run('g++', '-r', *flags, *folders, *cpp, '-o', os.path.join(to, 'part'))
         os.replace(os.path.join(to, 'part'), os.path.join(to, 'bench.o'))
 
     def make(to):
         objects = []
+        look('gcc', c_files, '-include', both[0])
         for x in c_files:
             objects.append(os.path.join(to, os.path.basename(x) + '.o'))
             run('gcc', '-std=c11', '-Wall', '-Wextra', '-Werror', *flags, '-include', both[0], *(['-DBENCH_DMA'] if x.endswith('aws.c') else []), '-c', x, '-o', objects[-1])
