@@ -826,6 +826,8 @@ def _intervallo(n, tipi):
 # statements that print, stop, write outside or change how the bench prints, in Verilator's last tree (an `assert` or `assume`
 # is there as DISPLAY and STOP; a `cover` is not here: it does nothing without --coverage-user); the calls of C functions (DPI) are counted apart.
 # From the classes of V3AstNode*.h (5.054) with isOutputter() true or isPure() false, without what only moves a value
+# and without $readmem (in an `initial` the FNX-IR has it), plusargs, $dist_* and $time: only the comparison with random inputs
+# sees those in another place
 # or is made by Verilator itself (CEXPR: the test of $asserton in front of an assertion)
 EFFECTS = ('DISPLAY', 'STOP', 'FINISH', 'FOPEN', 'FOPENMCD', 'FCLOSE', 'FFLUSH', 'SYSTEMT', 'SYSTEMF', 'DUMPCTL', 'CSTMT', 'CSTMTUSER',
            'WRITEMEM', 'STACKTRACET', 'TIMEFORMAT', 'MONITOROFF', 'FSEEK', 'FREWIND', 'FUNGETC', 'ASSERTCTL', 'PRINTTIMESCALE',

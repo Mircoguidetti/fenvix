@@ -10,8 +10,8 @@ times between two edges, more than once in the same instant, at the edge with `<
 a loop (an input that depends on an output that does not depend on that input), use an output as the clock of its own
 register, and force an output. One process prints every output at each change of one of them, another at each edge.
 
-Classes: same; discard (the bench does not run with the chip); genera_stop (genera.py refuses the chip for one of two known
-reasons, genera_class); stop_run (the bench has a force, the wrapper stops and says so, and before the force the lines are those of the
+Classes: same; discard (the bench does not run with the chip); genera_stop (genera.py refuses the chip for one of the known
+reasons, genera_class); stop_run (the bench has a force, the wrapper stops within a period and says so, and before the force the lines are those of the
 chip); WRONG, WRONG_BUILD, GENERA_ERROR (an error of Python), PROOF_STOP (any other message of genera.py); and
 unstable (the lines differ, and the chip alone gives exactly the wrapper's lines when Verilator is given -fno-dfg or
 --public-flat-rw: the order of two processes of the bench woken in the same instant, that Verilator chooses), and
@@ -306,23 +306,27 @@ def last_values(text):
 
 
 def genera_class(code, err):
-    """the class of a chip that genera.py refuses. Only two stops need no look: a construct that the converter names, and
-    a constant output that changes at time 0 in the chip, which the wrapper cannot do. A Python error, or any other message
-    (one of its own proofs found another value, for example), is a defect to look at"""
+    """the class of a chip that genera.py refuses. The stops that need no look are those seen and read in the first
+    runs: three constructs that the converter names, and a constant output that changes at time 0 in the chip, which the
+    wrapper cannot do. A Python error, or any other message (one of its own proofs found another value, an internal error of
+    the converter), is to be looked at"""
     first = (err.strip().splitlines() or ['?'])[0]
     if code != 1 or not first.startswith('genera.py:') or 'Traceback' in err or \
             re.search(r'genera\.py: .*?\b(?!ErroreConversione)\w+(?:Error|Exception|Interrupt): ', err):
         return 'GENERA_ERROR'
-    known = r"genera\.py: (convertitore o FNX-IR: ErroreConversione: |output \w+ is \w+ in Verilator before the chip's `initial` blocks too, )"
+    known = r"genera\.py: (convertitore o FNX-IR: ErroreConversione: (costrutto che circt-verilog |operazione sconosciuta llhd\.|resta llhd\.process )|" \
+            r"output \w+ is \w+ in Verilator before the chip's `initial` blocks too, )"
     return 'genera_stop' if re.match(known, first) else 'PROOF_STOP'
 
 
 def classify(d, v, chip, kind, wrap):
     """the class of a run of the wrapper: `kind` and `wrap` are its end and its text, `chip` the lines of the chip"""
     if kind == 'run' and 'guscio fz: ' in wrap:
-        # right only for the reason that the bench gives (a force), and if every instant before the force is that of the chip
+        # right only for the reason that the bench gives (a force), at the edge after it at the latest (a period is 10), and if
+        # every instant before the force is that of the chip
         m = re.search(r'(?m)^(\d+) force$', wrap)
-        said = re.search(r'guscio fz: [^\n]*(?:written by the bench \(force\)|scritta da fuori \(scrittura gerarchica o force\))', wrap)
+        at = re.search(r'(?m)^\[(\d+)\] %Fatal: ', wrap)
+        said = m and at and int(at[1]) - int(m[1]) <= 10 and re.search(r'guscio fz: [^\n]*(?:written by the bench \(force\)|scritta da fuori \(scrittura gerarchica o force\))', wrap)
         before = m and [[x for x in t.splitlines() if re.match(r'\d+ ', x) and int(x.split(' ', 1)[0]) < int(m[1])] for t in (chip, wrap)]
         if said and before and (before[0] == before[1] or explained(d, v, *('\n'.join(x) for x in before), int(m[1])) != 'WRONG'):
             return 'stop_run'

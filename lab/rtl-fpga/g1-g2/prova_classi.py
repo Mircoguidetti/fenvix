@@ -7,7 +7,7 @@ wrapper of a seed a defect is put, and each run that is not that of the wrapper 
                               the edge can get the new value, and at the end of the instant every value is right
   SEED:VARIANT:stop           the wrapper stops at the ninth edge for no reason
   SEED:VARIANT:before:NODE    in a bench with a `force`, that makes the wrapper stop: a bit of a node of an output is wrong
-                              until the stop
+                              until the stop; and the text of the right stop with another reason, and 11 units later
   SEED:VARIANT:swap           not in the wrapper but in its lines: the last two changes of an instant in the other order, so
                               that the instant ends with another value; one run for each instant that has two
 The messages of genera.py are tried too (GENERA): its own proofs and Python errors must not be a genera_stop.
@@ -38,6 +38,8 @@ def lines(text):
 GENERA = [      # (exit code, message, class)
     (1, 'genera.py: convertitore o FNX-IR: ErroreConversione: operazione sconosciuta llhd.prb alla riga MLIR 83 (J2)', 'genera_stop'),
     (1, "genera.py: output o0 is 96a2 in Verilator before the chip's `initial` blocks too, but it changes at time 0", 'genera_stop'),
+    (1, "genera.py: convertitore o FNX-IR: ErroreConversione: Q5: controllo senza l'albero di Verilator (errore interno)", 'PROOF_STOP'),
+    (1, 'genera.py: convertitore o FNX-IR: ErroreConversione: circt-opt è fallito (-11): Stack dump', 'PROOF_STOP'),
     (1, 'genera.py: confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi', 'PROOF_STOP'),
     (1, 'genera.py: output o1 has 1 in Verilator at the end of time 0, 0 in the engine', 'PROOF_STOP'),
     (1, "genera.py: compilatore del motore: KeyError: 'n17'", 'GENERA_ERROR'),
@@ -105,6 +107,10 @@ def one(work, name):
         out = lines(x.stdout) if x.returncode == 0 else x.stdout + x.stderr
         got = lines(out), x.returncode
         kind = F.classify(d, int(v), chip, 'run' if x.returncode else 'ok', out)
+        if where[0] == 'before' and bad < 0:    # the right stop, with another reason or later: not a stop_run
+            for text in (re.sub(r'guscio fz: .*', 'guscio fz: no reason', out), re.sub(r'(?m)^\[(\d+)\] %Fatal', lambda m: f'[{int(m[1]) + 11}] %Fatal', out)):
+                assert text != out
+                count[F.classify(d, int(v), chip, 'run', text)] += 1
         if bad < 0:
             right, right_class = got, kind
         else:
