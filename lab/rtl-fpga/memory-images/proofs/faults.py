@@ -4,7 +4,8 @@
 
 WORK, PICO: the folders left by prove_circuits.py (and uvm.py, lane.py) and by pico_reference.py on the good TREE; they are only read. For every fault: a copy of
 TREE with the line changed, the proofs that have to fail, and the text that must be in what they say. A fault that nobody sees, or that is seen for another
-reason, is an error. Exits with 1 if there is one."""
+reason, is an error. Exits with 1 if there is one.
+--graft N: TREE has only the changes 1..N, and 7 (build_tree.py --at GRAFTED --front --only 7): the faults in the files of those, with the proofs that work there."""
 import argparse
 import concurrent.futures
 import os
@@ -16,6 +17,9 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+import build_tree  # noqa: E402
+
 IMAGES, DERIVED = 'fase1/fnxir/images.py', 'fase1/fnxir/derived.py'
 PROGRAM, EARLY, MORTI, FRONT = 'fase2/compilatore/program_images.py', 'fase2/compilatore/anticipa.py', 'compilatore-v4/compila4.py', 'compilatore-v4/fronte.py'
 MODEL3, MODEL2, V4, V5 = 'fase3/modello/modello_rif.py', 'fase2/motore/modello_rif.py', 'isa-v4/modello_v4.py', 'corsia-v4/modello_v5.py'
@@ -24,6 +28,8 @@ LANE, NETLIST, EXECUTE = 'lane-compiler/compile_lane.py', 'traduttore-radice/fro
 NO_CHECK = PROGRAM, "    alive = {n: x for n, x in images.items() if n in doc['memorie']}\n", '    return\n    alive = {}\n'
 ZERO_START = EARLY, '    if images:\n        valori', '    if False:\n        valori'
 LOST = PROGRAM, "    if not images:\n        return doc\n", '    return doc\n'
+ATTACH = 'program_images.attach(doc, fr.images, fr.derivati)'
+ATTACH_ON_DISK = '            doc = program_images.attach(doc, images, derivati)\n'
 STALE = IMAGES, '    for n, v in new.items():\n', '    for n, v in ():\n'
 
 # name: (changes, [(proof, text that it must say)])
@@ -53,6 +59,11 @@ FAULTS = {
     'the working files of the compiler can be filled again': ([(FRONT, 'fisse = {n: x.fixed() for', 'fisse = {n: x for')], [('stops', 'image on chip.fnx: did not stop')]),
     'the new image is put over the old one': ([(IMAGES, '        return Image(words, True, form,', '        return Image({**self.words, **words}, True, form,')], [('circuits written read_only two', r"'written.mem\[4\]', 51, 0(.|\n)*3 circuits, 3 wrong")]),
     'a memory asked for is treated as the others': ([(NETLIST, 'self.imaged = {x.var for x in self.files} | self.asked', 'self.imaged = {x.var for x in self.files}')], [('circuits outside_rom', "images {}, expected {'outside_rom.mem': 'loadable'}")]),
+    # a compiler carried to other files by hand
+    'only the first image gets to the program': ([(MORTI, ATTACH, 'program_images.attach(doc, dict(list(fr.images.items())[:1]), fr.derivati)')], [('circuits two', 'images lost')]),
+    'only the first image gets to the program, no check': ([(MORTI, ATTACH, 'program_images.attach(doc, dict(list(fr.images.items())[:1]), fr.derivati)'), NO_CHECK], [('circuits two', '1 circuits, 1 wrong')]),
+    'the word of an early register is cut to 8 bits': ([(EARLY, "['init'] = valori[nomi[i]]", "['init'] = valori[nomi[i]] & 0xFF")], [('circuits second_partition', 'at cycle 0 it is not the word that the memory has there')]),
+    'the compiler stops with words wider than 16 bits': ([(MORTI, '    if q.images:\n', "    if q.images and any(d['w'] > 16 for d in x['memorie'].values()):\n        raise ErroreCompila4('too wide')\n    if q.images:\n")], [('circuits wide', 'too wide')]),
     # who does not know
     'the reader of version 0 lets images through': ([('fase1/fnxir/fnx.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx.leggi_testo 100: did not stop')]),
     'the reader of version 2 lets images through': ([('n5-clock/fnxir2/fnx2.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx2.leggi_testo 102: did not stop')]),
@@ -92,6 +103,20 @@ FAULTS = {
     'an `if` around the call is forgotten': ([(EXECUTE, 'g.value(st.path) == 1, before', 'True, before'), (EXECUTE, 'log.add(Write(st.path, g.const(k, bits)', 'log.add(Write(g.const(1, 1), g.const(k, bits)')], [('circuits if_input', 'translated, and it had to stop')]),
 }
 
+# only for a compiler with the batches (`--exchange`)
+BATCHES = {
+    'with --exchange the contents do not get to the file': ([(MORTI, ATTACH_ON_DISK, ATTACH_ON_DISK.replace('doc = ', 'doc = doc if o.exchange else ')), NO_CHECK], [('circuits rom_reg', 'another program on disk')]),
+    'the second partition does not get the contents': ([(FRONT, 'solo=tagliate, images=r.images)', 'solo=tagliate, images=r.images if divisione else None)')], [('circuits second_partition', 'at cycle 0 it is not the word that the memory has there')]),
+    'the second try loses the contents': ([(MORTI, ATTACH, "program_images.attach(doc, {} if any(r and r.get('level') for r in scelti) else fr.images, fr.derivati)")], [('circuits second_try', 'images lost')]),
+}
+
+
+def for_graft(n):
+    """the faults in files that the changes 1..n and 7 touch, seen by proofs that need no more than those"""
+    paths = [x for i, (_name, some) in enumerate(build_tree.PATCHES, 1) if i <= n or i == 7 for x in some]
+    ready = {'circuits', 'values', 'stops', 'pico'} | ({'uvm'} if n >= 4 else set()) | ({'lane'} if n >= 5 else set())
+    return [name for name, (changes, wanted) in FAULTS.items() if all(('lab/rtl-fpga/' + c[0]).startswith(tuple(paths)) for c in changes) and all(w.split()[0] in ready for w, _t in wanted)]
+
 
 def tree_with(changes, tree, folder):
     """a copy of the tree: links to the same files, but for the changed ones and for what the programs write"""
@@ -108,7 +133,7 @@ def tree_with(changes, tree, folder):
             h.write(text.replace(old, new))
 
 
-def proof(what, tree, base, work, pico, folder):
+def proof(what, tree, base, work, pico, folder, graft=()):
     """what a proof says"""
     kind, *names = what.split()
     mine = os.path.join(folder, what.replace(' ', '_')[:60])
@@ -116,7 +141,7 @@ def proof(what, tree, base, work, pico, folder):
         command = ['prove_circuits.py', tree, mine, '--jobs', '1', *names]
     else:
         shutil.copytree(pico if kind == 'pico' else work, mine, symlinks=True)
-        command = {'values': ['rom_values.py', tree, mine], 'stops': ['stops.py', tree, base, mine], 'lane': ['lane.py', tree, mine], 'uvm': ['uvm.py', tree, mine], 'pico': ['pico_compiled.py', tree, mine]}[kind] + names
+        command = {'values': ['rom_values.py', tree, mine], 'stops': ['stops.py', tree, base, mine, *graft], 'lane': ['lane.py', tree, mine], 'uvm': ['uvm.py', tree, mine], 'pico': ['pico_compiled.py', tree, mine]}[kind] + names
     r = subprocess.run([sys.executable, '-I', os.path.join(HERE, command[0]), *command[1:]], capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
     return r.stdout + r.stderr[-3000:]
 
@@ -128,7 +153,7 @@ def one(name, a):
         tree = os.path.join(folder, 'tree')
         tree_with(changes, a.tree, tree)
         for what, text in wanted:
-            said = proof(what, tree, a.base, a.work, a.pico, folder)
+            said = proof(what, tree, a.base, a.work, a.pico, folder, ('--graft', str(a.graft)) if a.graft else ())
             if not re.search(text, said):
                 wrong.append(f'{what}: expected {text!r}, it says:\n{said[-1200:]}')
     return wrong, time.time() - began
@@ -142,9 +167,13 @@ def main():
     p.add_argument('--jobs', type=int, default=3)
     p.add_argument('--part', default='1/1')
     p.add_argument('--scratch', default=None)
+    p.add_argument('--graft', type=int)
     a = p.parse_args()
+    if os.path.exists(os.path.join(a.tree, 'lab', 'rtl-fpga', 'compilatore-v4', 'batches.py')):
+        FAULTS.update(BATCHES)
+    mine = for_graft(a.graft) if a.graft else list(FAULTS)
     k, n = map(int, a.part.split('/'))
-    names = [x for x in FAULTS if not a.names or any(y in x for y in a.names)][k - 1::n]
+    names = [x for x in mine if not a.names or any(y in x for y in a.names)][k - 1::n]
     a.scratch = a.scratch or os.path.dirname(a.tree)            # links only work inside the same disk
     missed = 0
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:

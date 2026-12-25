@@ -3,11 +3,14 @@
     python3 -I compiled.py TREE WORK CIRCUIT [--cycles 200]
 
 Reads WORK/CIRCUIT/v0.fnx and the traces. Every program is written on disk and read back. With 2 FPGAs the division is made at random, with the
-first seed that puts a memory and somebody who needs its word on different FPGAs: only then a read is moved ahead. Prints one line of JSON."""
+first seed that puts a memory and somebody who needs its word on different FPGAs: only then a read is moved ahead. If the compiler has the batches
+(`--exchange`), once more with 2 FPGAs and the schedule that sends early, in memory and on disk, and a circuit with a `road` with the options that it asks
+for. Prints one line of JSON."""
 import json
 import os
 import random
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -23,15 +26,15 @@ import modello_rif as M  # noqa: E402
 import veloce  # noqa: E402
 
 
-def options(keep):
-    return C.Opzioni(2, 2, 1, (1,), (1,), tieni_parole=keep)
+def options(keep, wide):
+    return C.Opzioni(4 if wide else 2, 2, 1, (1,), (1,), tieni_parole=keep)
 
 
-def compile_(f, F, keep, want, path, seeds=40):
-    """(program on disk, number of early reads); keep: nothing is taken away as useless"""
+def compile_(f, F, keep, want, path, wide, seeds=40):
+    """(program on disk, number of early reads); keep: nothing is taken away as useless; wide: many big memories, that want more cores"""
     best = None
     for s in range(seeds if F > 1 else 1):
-        doc, prog, _info = C.compila(f, F, options(keep), tieni_stato=keep, divisione=(lambda g: DF.dividi_fpga(g, F, a_caso=random.Random(s))) if F > 1 else None)  # noqa: B023
+        doc, prog, _info = C.compila(f, F, options(keep, wide), tieni_stato=keep, divisione=(lambda g: DF.dividi_fpga(g, F, a_caso=random.Random(s))) if F > 1 else None)  # noqa: B023
         n = len(doc.get('derivati', ()))
         if best is None or n > best[0]:
             best = n, doc, prog
@@ -40,6 +43,43 @@ def compile_(f, F, keep, want, path, seeds=40):
     n, doc, prog = best
     M.scrivi_file(path, doc, prog, C.ISA.leggi_tabella(), images=True)
     return M.Programma.da_file(path, images=True), n
+
+
+def early_sends(f, c, here, want, traces, seeds=40):
+    """the roads that only the compiler with the batches has, in memory and on disk. traces: [(name, trace, function that puts its image in a program)] -> errors"""
+    if not hasattr(C.Opzioni(2, 2), 'exchange'):
+        return []
+    errors, more = [], {k: int(v) for k, v in (x.split('=') for x in c.road[1:])} if c.road else {}
+    F = more.pop('F', 2)
+    given = dict(NX=2, NY=1 if c.road else 2, N=1, semi=(1,), passi=(1,), exchange=40)
+    if c.road:
+        given.update(more, passi=(2,))
+    for s in range(1 if c.road else seeds):
+        divide, said = None if c.road else lambda g, s=s: DF.dividi_fpga(g, F, a_caso=random.Random(s)), []
+        doc, prog, info = C.compila(f, F, C.Opzioni(**given), divisione=divide, detto=said.append)
+        if c.road or len(doc.get('derivati', ())) >= want:
+            break
+    if not any(r.get('exchange') for r in info['candidati']):
+        errors.append('no schedule that sends early was tried')
+    took = {'again': any(r and r.get('level') for r in info['scelti']), 'moved': any('memories moved to FPGAs with more room' in x for x in said)}
+    if c.road and not took[c.road[0]]:
+        errors.append(f'the compiler has not taken the road {c.road[0]}')
+    if len(doc.get('derivati', ())) < (c.early if c.road else 0):
+        errors.append(f'{len(doc["derivati"])} early reads on that road, expected {c.early}')
+    with tempfile.TemporaryDirectory(dir=here) as d:
+        out = os.path.join(d, 'x')
+        disk = C.compila_su_disco(os.path.join(here, 'v0.fnx'), out, F, C.Opzioni(**given), divisione=divide, processi=2, detto=lambda *_: None)
+        if disk[:2] != (doc, prog):
+            return [f'{F} FPGA, --exchange: another program on disk']
+        p = M.Programma.da_file(out, images=True)
+    for name, tr, put in traces:
+        try:
+            q = put(p)
+        except M.ErroreModello as e:                                # said like the others, or it would hide what they have found
+            errors.append(f'{name} refused: {e}')
+            continue
+        errors += [f'{name}, {k}: {v}' for k, v in compare(q, tr, False).items()]
+    return [f'{F} FPGA, --exchange: {e}' for e in errors]
 
 
 def runner(p, Machine):
@@ -76,7 +116,7 @@ def prove(name, work, cycles):
     for keep in (True, False):
         for F in (1, 2):
             where = f'{F} FPGA, {"all kept" if keep else "useless state taken away"}'
-            p, n = compile_(f, F, keep, c.early or 1, os.path.join(here, f'p{F}{"k" if keep else ""}'))
+            p, n = compile_(f, F, keep, c.early or 1, os.path.join(here, f'p{F}{"k" if keep else ""}'), bool(c.road))
             if F == 2:
                 out['early'] = max(out['early'], n)
             out['errors'] += [f'{where}, A, {k}: {v}' for k, v in compare(p, a, keep).items()]
@@ -95,6 +135,14 @@ def prove(name, work, cycles):
             if fixed:
                 out['errors'].append(f'{where}: {fixed} fixed, and a new image was accepted')
             out['errors'] += [f'{where}, B, {k}: {v}' for k, v in compare(q, b, keep).items()]
+    traces = [('A', a, lambda p: p)]
+    if b and not fixed:
+        def second(p):
+            for n in memories:
+                p = p.load_image(n, os.path.join(here, 'B', c.second[1]), 'hex' if c.second[0] == '-' else None)
+            return p
+        traces.append(('B', b, second))
+    out['errors'] += early_sends(f, c, here, min(c.early or 1, out['early']), traces)
     if out['early'] < c.early:
         out['errors'].append(f'{out["early"]} early reads, expected {c.early}')
     return out
