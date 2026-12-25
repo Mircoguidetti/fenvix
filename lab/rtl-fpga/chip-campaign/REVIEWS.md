@@ -108,5 +108,5 @@ It tried 4,000 pairs of random traces against a comparison of its own, and flipp
 
 | Grade | Finding | What was done |
 |---|---|---|
-| medium | README: "a misread number cannot give a false medium" is false. Two counterexamples (400 memories of 32,768 bits: 67,682 cells instead of more than ten million) | the sentence is out; the rows are checked in another way: in the 113 rows with a complete run the cells are never less than logic plus memory bits, and in the false mediums they are |
+| medium | README: "a misread number cannot give a false medium" is false. Two counterexamples (400 memories of 32,768 bits: 67,682 cells instead of more than ten million) | the sentence is out; the rows are checked in another way: in the 113 rows with a complete run the cells are never less than logic plus memory bits, and in the false mediums they are (an indication, not a proof: the JPEG chip of the 25 is counted well and has fewer; found by the next reader) |
 | low | the number of rounds was not the same in the documents | corrected |
