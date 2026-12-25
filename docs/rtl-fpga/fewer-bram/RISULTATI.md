@@ -31,7 +31,7 @@ Il core si comporta uguale a ogni ciclo: cambia dove stanno i dati, non quando s
 
 Percentuali di quello che la shell di AWS lascia libero, contato da Vivado il 24/12. Con la memoria in tutti i core le LUT della forma nuova arrivano all'85,9 %, e all'89,7 % con la coda da 512. C'è dentro il passaggio fra i clock: 3.083 LUT, cioè le 2.950 di `cl-v4-clock/RISULTATI.md` più 133 usate come registri a scorrimento, che quel conto non guarda. Le LUT usate come memoria sono il 54-56 % delle 474.024 che possono farlo. URAM: 486 su 800.
 
-Dopo l'innesto `lavori-lanciabili/less_bram.py`, il conto da cui è nato questo lavoro, non parte più: cerca nel core una riga che è cambiata. Vale fino al commit 73e28dc2, e il suo esito resta in `less_bram.txt`. Al suo posto c'è `cl-v4-merge/space_large.py --fewer 256` o `512`, e lo dice la seconda riga di quel file.
+Dopo l'innesto `lavori-lanciabili/less_bram.py`, il conto da cui è nato questo lavoro, non parte più: cerca nel core una riga che è cambiata. Vale fino al commit 2041ae2c, e il suo esito resta in `less_bram.txt`. Al suo posto c'è `cl-v4-merge/space_large.py --fewer 256` o `512`, e lo dice la seconda riga di quel file.
 
 ## Le prove dell'incarico
 | # | Prova | Esito |
@@ -90,15 +90,13 @@ Il Rocket piccolo della fase 1, che il piano nominava, non è stato rifatto: Mav
 | 2 | correzioni e risultati | revisore esterno nuovo ([04b](gstack/04b-revisore-esterno.md)) | 0 | 1 | 1 | 1 | da correggere, corretti: l'alto e il medio sono gli stessi trovati da gstack |
 | 3 | correzioni del giro 2 | gstack `review` completo ([05](gstack/05-review-giro3.md)) | 0 | 0 | 1 | 2 | **pulito**, corretti |
 | 3 | correzioni del giro 2 | revisore esterno nuovo ([05b](gstack/05b-revisore-esterno.md)) | 0 | 0 | 0 | 2 | **pulito**, corretti |
-
 | 4 | innesto sulla base 5bbe2b14, tre condizioni | gstack `review` completo ([06](gstack/06-review-giro4.md)) | 0 | 1 | 1 | 2 | da correggere, corretti |
 | 4 | innesto sulla base 5bbe2b14, tre condizioni | revisore esterno nuovo ([06b](gstack/06b-revisore-esterno.md)) | 0 | 0 | 1 | 4 | pulito, corretti |
-
 | 5 | correzioni del giro 4 | gstack `review` completo ([07](gstack/07-review-giro5.md)) | 0 | 1 | 0 | 2 | da correggere, corretti |
 | 5 | correzioni del giro 4 | revisore esterno nuovo ([07b](gstack/07b-revisore-esterno.md)) | 0 | 0 | 0 | 2 | **pulito**, corretti |
-
 | 6 | correzioni del giro 5, patch per il circuito piccolo | gstack `review` completo ([08](gstack/08-review-giro6.md)) | 0 | 0 | 1 | 1 | **pulito**, corretti |
 | 6 | correzioni del giro 5, patch per il circuito piccolo | revisore esterno nuovo ([08b](gstack/08b-revisore-esterno.md)) | 0 | 0 | 1 | 1 | **pulito**, corretti |
+| 7 | innesto sui file veri e risultati | ultima lettura, revisore esterno nuovo | 0 | 0 | 0 | 2 | **pulito**, corretti: un commit superato e una tabella spezzata |
 
 **Che cosa è cambiato nel metodo dopo il giro 4.** L'alto era una prova di un'altra cartella, che nessuna delle nostre prove lancia. Ho cercato tutte le cartelle che usano i file cambiati e ho lanciato le loro prove brevi; quelle dei due compilatori adesso sono in `short_tests.sh`, che ne lancia 17.
 
