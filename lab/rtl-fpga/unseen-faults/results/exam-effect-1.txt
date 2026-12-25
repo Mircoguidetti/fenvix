@@ -48,7 +48,7 @@
 11-47 UNKNOWN: LUT to LUT, reaches 7 instructions and 4 results, formulas over 2287; 153 s
 11-48 EFFECT: SEQ to SLTU, reaches 148 instructions and 44 results, formulas over 6294; 116 s
 11-49 EFFECT: LUT to LUT, reaches 9 instructions and 2 results, formulas over 636; 1 s
-12-0 UNKNOWN: SEQ to SLTU, reaches 1374 instructions and 322 results, formulas over 9724; 904 s
+12-0 NO EFFECT: SEQ to SLTU, reaches 1374 instructions and 322 results, formulas over 9724; 1789 s
 12-1 EFFECT: SEQ to SLTU, reaches 1073 instructions and 111 results, formulas over 2155; 5 s
 12-2 UNKNOWN: LUT to LUT, reaches 1727 instructions and 284 results, formulas over 5104; 124 s
 12-3 EFFECT: MUX to MUX, reaches 190 instructions and 17 results, formulas over 1232; 2 s

@@ -29,16 +29,28 @@ be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says s
 | `check_lr10.sh`, `.github/workflows/unseen-faults.yml` | the command on lr10 in four pieces, with 20 faults as counter-test |
 | `test_hard_states.sh`, `test_solvers.sh`, `test_compile_sh.sh` | each of the above fails when an error is put in on purpose |
 
+## What is in `results/`
+| File | What it holds |
+| --- | --- |
+| `old`, `training`, `exam` `.list` | the faults: label, row of the program, change. `unseen-with-effect.list`: the 18 of the old ones nobody saw; `exam-not-seen.list`: the 5 of the exam |
+| `*-effect-1.txt`, `*-effect-2.txt` | answers of the two solvers |
+| `exam-states.txt`, `training-and-old-states.txt` | what the 20,000 states see |
+| `exam-old-tests.txt` | what the tests of `lr10-all-cores` see of the exam |
+| `old-shown.txt`, `exam-shown.txt` | the states of the first solver, in the engine |
+| `reach.txt`, `reach-runs.txt`, `exam-not-seen-reach.txt` | real runs from the reset |
+| `lr10-seed-1.txt` | lr10 on GitHub Actions, four machines |
+| `test-*.txt` | the tests that must fail when an error is put in |
+
 ## By hand, on the 3x3 (4 CPUs)
 ```
 bash ../installa.sh; bash ../lr10-all-cores/setup.sh; bash ../lr10-all-cores/build_3x3.sh
 python3 -m venv /tmp/z3env; /tmp/z3env/bin/pip install --only-binary :all: z3-solver==5.5.0 python-sat==1.9.dev27
 P=/tmp/lr10p/3x3/all.fnxm; C=/tmp/lr10p/3x3/all.lavoro/chip.fnx; O=/tmp/lr10p/hard
 bash hard_states.sh $O/exam $P $C 20000 4 --faults results/exam.list                       # 4 minutes
-/tmp/z3env/bin/python fault_effect.py $P results/exam.list $O/exam-1 --jobs 4              # an hour
+/tmp/z3env/bin/python fault_effect.py $P results/exam.list $O/exam-1 --jobs 4              # an hour; UNKNOWN: again on those alone with --seconds 3000
 /tmp/z3env/bin/python fault_effect_2.py $P results/exam.list $O/exam-2.txt --jobs 4        # 2 minutes
 python3 -I verdicts.py results/exam.list $O/exam-1.txt $O/exam-2.txt $O/exam.txt
 bash check_witnesses.sh results/exam.list $O/exam-1 $O/exam-shown.txt
-bash reach.sh results/unseen-with-effect.list $O/reach 40000 3 directed:1 directed:2 wild:21 wild:22 short      # about 40 minutes
+bash reach.sh results/unseen-with-effect.list $O/reach 60000 4 directed:1 directed:2 wild:21 wild:22      # about 40 minutes
 bash test_hard_states.sh; bash test_solvers.sh results/old.list results/training-and-old-states.txt; bash test_compile_sh.sh
 ```
