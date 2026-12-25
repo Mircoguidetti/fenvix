@@ -18,8 +18,8 @@ extern "C" {
 
 typedef struct fnx_v4 fnx_v4;
 typedef struct {                /* 0 = the default */
-  uint64_t wait_ns;             /* a run in which nothing moves for this long is an error (FNXRT_ETIMEOUT). Default 2 s; the time spent in
-                                 * the functions of the bench does not count */
+  uint64_t wait_ns;             /* a run in which nothing moves for twice as long is an error (FNXRT_ETIMEOUT): once may be a pause of
+                                 * this process. Default 2 s; the time spent in the functions of the bench does not count */
   uint64_t poll_ns;             /* least time between two looks at the registers during a run. Default 20 us */
 } fnx_v4_options;
 

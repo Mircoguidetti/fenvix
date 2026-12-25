@@ -45,8 +45,10 @@ struct Bench {
     std::vector<uint32_t> lengths;
     uint32_t n = 0;                                                 // the last N written in FPGA 0
     uint64_t calls = 0, resets = 0, cleaned = 0;                    // cleaned: when the errors of a CL were last cleared, ns
-    int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0, refuse = 0;
-    uint32_t identity = 0;                                          // not 0: what every CL says it is
+    int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0, refuse = 0, fail = 0;
+    uint32_t identity = 0, version = 0;                             // not 0: what every CL says it is
+    int files = 0;                                                  // of the DMA, open
+    bool was_reset[8] = {}, was_cleared[8] = {};                    // since the exchange was last turned on: the cores, the errors
     uint64_t happened = 0, looked[8] = {};                          // cycle of the trouble; of the last look at the errors of the exchange
     bool dead[8] = {}, refused = false;
     uint64_t false_bell = 0;
@@ -90,6 +92,7 @@ struct Bench {
         bus_from = mem.cycle + 6;
         for (int i = 0; i < 6; i++) step();
         for (auto &v : x) v->rst_n = 1;
+        for (int f = 0; f < all; f++) mem.p[f] = Memory::Port();    // what the image before was waiting for: the shell ends it
         for (int i = 0; i < 4; i++) step();
         for (int s = 0; s < lead + all; s++) {
             uint8_t c[64] = {0};
@@ -179,6 +182,7 @@ struct Bench {
         if (dead[f]) return *v = UINT32_MAX, 0;
         *v = access(f, offset);
         if (offset == V4_CL_ID && identity) *v = identity;
+        if (offset == V4_CL_VERSION && version) *v = version;
         if (offset == EXCHANGE + 4 * FNXS_R_STATUS && (*v & ~(uint32_t)FNXS_IDLE) == FNXS_STOPPED) {
             if (!mem.is_empty(f)) bad("FPGA " + std::to_string(f) + " says it has stopped with something outstanding");
             stopped[f] = true;
@@ -200,6 +204,10 @@ struct Bench {
                 if (f >= used) bad("an FPGA that is not of this program is turned on");
                 if (!bus_master(f)) bad("bus master off");
                 if (std::count(on, on + all, true) == 0) {
+                    for (int i = 0; i < all; i++) {
+                        if (!was_reset[i] || !was_cleared[i]) bad("the exchange is turned on, and FPGA " + std::to_string(i) + " has not been reset");
+                        was_reset[i] = was_cleared[i] = false;
+                    }
                     if (now() - cleaned < 1000000) bad("the exchange is turned on less than 1 ms after the last thing done to the cores");
                     uint64_t phys[9];
                     for (int i = 0; i < 9; i++) phys[i] = mem.base + (uint64_t)i * XS_PAGE;
@@ -214,6 +222,8 @@ struct Bench {
         if (!f && offset == V4_CL_DIRECT + 4 * V4_R_START) lengths.push_back(n);
         if (!f && offset == V4_CL_RESET && v) resets++;
         if (offset == V4_CL_ERRORS || offset == V4_CL_RESET) cleaned = now();
+        if (offset == V4_CL_RESET && v) was_reset[f] = true;
+        if (offset == V4_CL_ERRORS && was_reset[f]) was_cleared[f] = true;
         if (pf_scegli(f) || pf_ocl_scrivi(offset, v)) bad(std::string("OCL: ") + finta_errore());
         if (fill_at_start && f == used - 1 && offset == V4_CL_DIRECT + 4 * V4_R_START) {
             filled = fill(fill_at_start);
@@ -243,7 +253,11 @@ struct Bench {
         if (f < 0 || f >= all || (file - FILES) % 16 != from_card) { bad("DMA on file " + std::to_string(file)); return -1; }
         if (bytes > 8192) bad("a DMA of " + std::to_string(bytes) + " bytes");      // PIANO.md 3: written here again, so that V4_DMA_MOST is looked at
         if (address % 8 || address >> 21 != (address + bytes - 1) >> 21) bad("a DMA over two spaces");
-        if (!wrong.empty() || refused || dead[f]) return errno = EIO, -1;
+        if (!wrong.empty() || refused) return errno = EIO, -1;
+        if (dead[f] && rng.chance(1, 4)) return errno = EIO, -1;
+        if (from_card && fail > 0) return fail--, errno = EIO, -1;
+        // for the PCIe all goes well: what is read is all ones (AWS_Shell_Interface_Specification.md, "All PCIe cycles are terminated with non-error responses")
+        if (dead[f]) return from_card ? memset(data, 0xFF, bytes) : data, (ssize_t)bytes;
         if (rng.chance(1, 16)) return errno = EINTR, -1;
         if (!from_card && half > 0) half--, half_a_word(f);
         if (!from_card && drop > 0) return drop--, (ssize_t)bytes;    // it says that it has written, and nothing has arrived
@@ -282,7 +296,7 @@ int fpga_pci_attach(int slot, int, int, uint32_t, pci_bar_handle_t *h) { *h = sl
 int fpga_pci_detach(pci_bar_handle_t) { return 0; }
 int fpga_pci_peek(pci_bar_handle_t h, uint64_t offset, uint32_t *v) { return B->peek(h, (uint32_t)offset, v); }
 int fpga_pci_poke(pci_bar_handle_t h, uint64_t offset, uint32_t v) { return B->poke(h, (uint32_t)offset, v); }
-int fpga_dma_open_queue(int, int slot, int, bool is_read) { return FILES + 16 * slot + is_read; }
+int fpga_dma_open_queue(int, int slot, int, bool is_read) { B->files++; return FILES + 16 * slot + is_read; }
 int fpga_dma_mem_map(int fd, size_t, uint64_t *va, uint64_t *pa) {
     char link[64], path[600];
     snprintf(link, sizeof link, "/proc/self/fd/%d", fd);
@@ -308,7 +322,7 @@ int bench_clock_nanosleep(clockid_t, int, const struct timespec *t, struct times
 }
 ssize_t bench_pread(int fd, void *data, size_t n, off_t address) { return B->dma(fd, data, n, (uint64_t)address, true); }
 ssize_t bench_pwrite(int fd, const void *data, size_t n, off_t address) { return B->dma(fd, (void *)data, n, (uint64_t)address, false); }
-int bench_close(int fd) { return fd >= FILES ? 0 : close(fd); }
+int bench_close(int fd) { return fd >= FILES ? B->files--, 0 : close(fd); }
 void bench_pause(void) { B->relax(); }
 
 // ------------------------------------------------------------------ for the tests
@@ -333,8 +347,8 @@ void bench_relax(Bench *b) { b->relax(); }
 void bench_stagger(Bench *b, int cycles) { b->stagger = cycles; }
 void bench_pass(Bench *b, int cycles) { for (int i = 0; i < cycles; i++) b->step(); }
 void bench_load_afi(Bench *b) { b->load_afi(); }
-// 0: calls of the program; 1: cycles; 2: resets of the cores
-uint64_t bench_count(Bench *b, int i) { return i == 0 ? b->calls : i == 1 ? b->mem.cycle : b->resets; }
+// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: files of the DMA still open
+uint64_t bench_count(Bench *b, int i) { return i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : (uint64_t)b->files; }
 long bench_lengths(Bench *b, uint32_t *out, long most) {
     long n = 0;
     for (uint32_t v : b->lengths) if (n < most) out[n++] = v;
@@ -357,9 +371,10 @@ int bench_happened(Bench *b) {
     return 1;
 }
 void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next blocks sent with the DMA are lost
+void bench_fail(Bench *b, int reads) { b->fail = reads; }           // the next reads with the DMA fail, on a card that is well
 void bench_refuse(Bench *b, int writes) { b->refuse = writes; }     // the next times that the exchange is turned on, one of its registers cannot be written
 void bench_half(Bench *b, int writes) { b->half = writes; }         // before each of the next blocks: an error of the CL
-void bench_identity(Bench *b, uint32_t v) { b->identity = v; }
+void bench_identity(Bench *b, uint32_t identity, uint32_t version) { b->identity = identity; b->version = version; }
 void bench_error(Bench *b, int f) { b->half_a_word(f); }            // an error of the CL, now
 // a word for a core while the cores are being reset: bit 4 of the errors of the CL
 void bench_lost(Bench *b, int f) {
@@ -373,7 +388,8 @@ int bench_fill(Bench *b, int64_t limit) { return b->fill(limit); }
 void bench_fill_at_start(Bench *b, int64_t limit) { b->fill_at_start = limit; b->filled = -1; }
 int bench_filled(Bench *b) { return b->filled; }                    // -1: it has not happened
 // the program dies: the kernel closes its files, nobody turns off anything
-void bench_die(Bench *, fnx_cl *cl) {
+void bench_die(Bench *b, fnx_cl *cl) {
+    b->files = 0;
     auto *m = (xs_machine *)(void *)cl;                             // the first member
     close(m->lock_fd);
     for (int fd : m->ring_fd) if (fd >= 0) close(fd);

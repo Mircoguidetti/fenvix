@@ -16,7 +16,7 @@ struct run {
   uint32_t unsent;              /* batches of the last group that have not left yet: the first ones of from_host */
   uint64_t moved, polled;       /* when: something moved, the registers were read */
   int busy;                     /* 1: this loop has moved something */
-  int late;                     /* 1: the time is over, and one more loop has the last word */
+  int late;                     /* 1: the time is over once: at the second one it is an error */
   uint32_t seen[8][3];          /* state, j, t of each FPGA at the last look */
   uint32_t least;               /* cycles that all the FPGAs have finished, at the last look */
   int stopped;                  /* at the last look every FPGA was at the last cycle, and stopped */
@@ -215,8 +215,9 @@ static int look(struct run *r) {
     r->late = 0;
   } else if (r->polled - r->moved > v->o.wait_ns) {
     if (r->late) return too_long(r);
-    r->late = 1;                                /* it may be this process that has been still: what has arrived meanwhile is in the rings */
-    r->polled -= v->o.poll_ns;
+    /* it may be this process that has been still, and what it does now, credits first, is what the FPGAs were waiting for: all the time again */
+    r->late = 1;
+    r->moved = r->polled;
   }
   return 0;
 }

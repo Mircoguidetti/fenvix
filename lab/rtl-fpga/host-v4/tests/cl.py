@@ -12,6 +12,7 @@ import glob
 import multiprocessing
 import os
 import random
+import re
 import sys
 import tempfile
 import time
@@ -34,6 +35,7 @@ TROUBLES = {STUCK: (lib.ETIMEOUT, 'nothing moves'), WRITE_ERROR: (lib.EMACHINE, 
             DEAD: (lib.EMACHINE, 'does not answer'), REFUSED: (lib.EBACKEND, 'cannot be'),
             BELL: (lib.EMACHINE, 'a bell that cannot be')}
 ERR = 2048
+OFTEN = []                                                          # --often: this action, three times in ten
 ONLY = []                                                           # --trouble: only this one
 
 
@@ -48,7 +50,7 @@ def library(sizes):
     for name, returns, takes in (('bench_new', V, [I, I, I, I, I, u64, V, I]), ('bench_free', None, [V]), ('bench_wrong', C.c_char_p, [V]), ('bench_config', None, [V, V]),
                                  ('bench_pace', None, [V, I]), ('bench_pass', None, [V, I]), ('bench_stagger', None, [V, I]), ('bench_load_afi', None, [V]), ('bench_count', u64, [V, I]),
                                  ('bench_lengths', C.c_long, [V, V, C.c_long]), ('bench_trouble', None, [V, I, I, I]), ('bench_happened', I, [V]), ('bench_relax', None, [V]),
-                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
+                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_fail', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, u32, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
                                  ('bench_fill', I, [V, C.c_int64]), ('bench_fill_at_start', None, [V, C.c_int64]), ('bench_filled', I, [V]), ('bench_die', None, [V, V]),
                                  ('fnx_cl_open', I, [V, V, C.c_char_p]), ('fnx_cl_port', None, [V, V]), ('fnx_cl_close', I, [V, V, C.c_char_p])):
         f = getattr(so, name)
@@ -102,10 +104,11 @@ class Machine:
         self.h, self.v = C.c_void_p(), C.c_void_p()
         self.cl.bench_config(self.b, C.byref(c))
         if self.r.random() < .3:                                    # the AFI of another program
-            self.cl.bench_identity(self.b, 0x464E5832)
+            self.cl.bench_identity(self.b, *self.r.choice([(0x464E5832, 0), (0, 2)]))
             e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
             assert e == lib.EBACKEND and b'it is not the CL of this program' in err.value and not self.h, f'opening on another CL: {e} {err.value.decode()}'
-            self.cl.bench_identity(self.b, 0)
+            assert not self.cl.bench_count(self.b, 3), 'files of the DMA left open'
+            self.cl.bench_identity(self.b, 0, 0)
         e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
         assert e == 0, f'opening: {e} {err.value.decode()} {self.wrong()}'
         self.cl.fnx_cl_port(self.h, C.byref(port))
@@ -178,6 +181,7 @@ class Machine:
         assert e == 0, f'closing: {e} {err.value.decode()} {self.wrong()}'
         self.rereads += n.value
         assert n.value < 1 << 31, f'{n.value} messages read again'
+        assert not self.cl.bench_count(self.b, 3), 'files of the DMA left open'
         self.check()
 
     def close(self):
@@ -203,6 +207,15 @@ class Scenario(chip.Scenario):
         if how == 'dies':
             L.fnx_v4_close(m.v)
             m.cl.bench_die(m.b, m.h)
+        elif how == 'falls off':                                    # a card: the way out is the one that the library says
+            dead, err = r.randrange(m.used), C.create_string_buffer(ERR)
+            m.cl.bench_trouble(m.b, DEAD, 0, dead)
+            m.cl.bench_relax(m.b)
+            L.fnx_v4_close(m.v)
+            e = m.cl.fnx_cl_close(m.h, None, err)
+            assert e == lib.EMACHINE and not m.cl.bench_count(m.b, 3), f'closing with a dead card: {e} {err.value.decode()}'
+            m.trouble(0, 0)
+            m.cl.bench_load_afi(m.b)
         else:
             m.shut()
             if how == 'loads the AFI':
@@ -240,6 +253,39 @@ def dead_load(s):
     s.check_same()
 
 
+def dead_state(s):
+    """a card that falls off with the engine stopped: whoever reads the state has the right value or an error, never one made of ones"""
+    m, r, c, one = s.f, s.r, s.c, s.r.random() < .4                 # one: a DMA that fails once, on a card that is well
+    if s.broken:
+        s.load()
+    if one:
+        m.cl.bench_fail(m.b, 1)
+    else:
+        m.cl.bench_trouble(m.b, DEAD, 0, r.randrange(m.p.p.F))      # one of the program
+        m.cl.bench_relax(m.b)
+    names = [(lib.STATE, n, 1, lambda n=n: s.ref.register(n)) for n in c.registers]
+    names += [(lib.STATE, n, x['profondita'], lambda n=n: s.ref.it.M[s.ref.id_mem[n]]) for n, x in c.memories.items()]
+    names += [(lib.OUTPUT, n, 1, lambda n=n: s.ref.outputs[n]) for n in c.outputs if s.ref.j]
+    names.append(('snapshot', '', 0, None))
+    r.shuffle(names)
+    for scope, n, entries, want in names:                           # until the first error: after it the library wants a load
+        try:
+            if want is None:
+                L.fnxrt_snap_free(s.rt.snapshot())
+                assert one, 'a snapshot of a dead card'
+                continue
+            v = s.rt.read(scope, n, 0, entries)
+            assert v == want(), f'{n} read from a dead card: {v}, it should have been {want()}'
+        except lib.LibError as e:
+            assert e.code in (lib.EMACHINE, lib.EBACKEND) and re.search('does not answer|the DMA', e.text), e
+            break
+    m.trouble(0, 0)
+    m.cl.bench_fail(m.b, 0)
+    s.tally[('a read gone wrong once: ' if one else 'a dead card does not give ') + {lib.STATE: 'a register or a memory', lib.OUTPUT: 'an output'}.get(scope, scope)] += 1
+    s.load()
+    s.check_same()
+
+
 def not_written(s, n):
     """a register of the exchange that cannot be written while it is turned on, in n loads in a row: at a reset, so there must be one"""
     s.f.cl.bench_error(s.f.b, 0)
@@ -269,7 +315,7 @@ def bad_loads(s, r):
         why = L.fnxrt_error(s.rt.r).decode()
         m.cl.bench_half(m.b, 0)
         assert code == (0 if n < 3 else lib.EMACHINE), f'{n} loads with an error of the CL: {code} {why}'
-        assert n < 3 or 'of the CL' in why, why
+        assert n < 3 or 'errors 0x1 of the CL (0x1 before the last reset)' in why, why
     s.tally[f'loads gone wrong, {how}: {n}'] += 1
     s.load()
     s.check_same()
@@ -306,7 +352,9 @@ def sequence(seed, steps):
                     for i in range(steps):
                         machine.new_pace()
                         x = r.random()
-                        if x < .12:
+                        if OFTEN and x < .3:
+                            globals()[OFTEN[0]](*(s, r)[:1 + (OFTEN[0] == 'bad_loads')])
+                        elif x < .12:
                             kind = ONLY[0] if ONLY else r.choice([k for k in TROUBLES if k != STUCK or p.doc['lotti']])
                             s.trouble(kind, r.randint(1, 12) if kind in (WRITE_ERROR, READ_ERROR) else r.randint(1, 1500) if kind == STUCK else r.randint(1, 8),
                                       {TROUBLES[kind][0]}, TROUBLES[kind][1])
@@ -314,12 +362,14 @@ def sequence(seed, steps):
                             bad_loads(s, r)
                         elif x < .18:
                             dead_load(s)
-                        elif x < .24:
+                        elif x < .22:
+                            dead_state(s)
+                        elif x < .28:
                             s.bench_errors()
                         else:
                             s.step()
                     if r.random() < .5:
-                        how = r.choice(['dies', 'dies', 'closes', 'loads the AFI'])
+                        how = r.choice(['dies', 'dies', 'closes', 'loads the AFI', 'falls off'])
                         s.reopen(how)
                     tally.update(s.tally)
                 finally:
@@ -387,9 +437,11 @@ def main():
     a.add_argument('--first', type=int, default=0)
     a.add_argument('--steps', type=int, default=10)
     a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--often', choices=['dead_state', 'bad_loads', 'dead_load'])
     a.add_argument('--trouble', type=int, choices=list(TROUBLES))
     a.add_argument('--one', action='store_true')
     a = a.parse_args()
+    OFTEN[:] = [a.often] if a.often else []
     ONLY[:] = [a.trouble] if a.trouble else []
     t0 = time.time()
     chip.motore4.libreria()                                         # built once, before the processes

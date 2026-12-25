@@ -19,6 +19,9 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--proc
          'reset': ['reset.py', '--cases', '6', '--processes', '1', '--one'],
          'map': ['map.py', '--groups', 'cl', 'rereads'],
          'ring': ['map.py', '--groups', 'ring'],
+         'pause': ['runs.py', '--sequences', '40', '--first', '540', '--processes', '1', '--one'],
+         'dead': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'dead_state'],
+         'loads': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'bad_loads'],
          'bell': ['cl.py', '--sequences', '8', '--first', '30000', '--processes', '1', '--one', '--trouble', '8']}
 OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
 # name, test, file, text, instead (the text must be there exactly once)
@@ -122,12 +125,24 @@ FAULTS = [
     ('reset: no millisecond', 'reset', 'cl.c', '  h->p.wait_us(h->p.ctx, 1000);\n', ''),
     ('reset: the rings are not cleared', 'reset', OTHERS, 'for (int i = 0; i < 9; i++) if (i < h->n || i == FNXS_HOST) memset(h->virt[i], 0, fnxs_bell_offset(h->a) + 64);', ''),
     ('reset: the messages read again are forgotten', 'map', 'cl.c', 'if (c->on && !count_rereads(c, &n, err)) c->rereads += n;', '(void)n;'),
+    # what the reviewers have found
+    ('a dead card read with the engine stopped', 'dead', 'backend.c', 'if (w[q] >> STATE_BITS)', 'if (0)'),
+    ('a DMA that fails while it reads', 'dead', 'cl.c', 'if (aws_dma_read(&c->b[f]', 'if (0 & aws_dma_read(&c->b[f]'),
+    ('the messages that the host reads again', 'map', 'cl.c', '*n = c->xs.host.rereads;', '*n = 0;'),
+    ('the messages that the FPGAs read again', 'map', 'cl.c', 'if (v != UINT32_MAX) *n += v;', '(void)v;'),
+    ('reset: only the FPGAs of the program', 'reset', 'cl.c', 'all = (uint32_t)h->all;', 'all = (uint32_t)h->n;'),
+    ('reset: the errors of before are not told', 'loads', 'cl.c', 'TRY(peek(c, f, V4_CL_ERRORS, &c->before[f], err));', ''),
+    ('any version of the CL is good', 'cl', 'cl.c', ' || version != V4_CL_VERSION_1', ''),
+    ('files of the DMA left open', 'cl', 'aws.c', '  if (b->to_card >= 0) close(b->to_card);\n', ''),
+    ('an error after one pause of the host', 'pause', 'run.c', '    r->late = 1;\n    r->moved = r->polled;\n', '    r->late = 1;\n    r->polled -= v->o.poll_ns;\n'),
 ]
 # Not in the list, because nobody could see them:
 # - run.c, a run from another cycle than the one of the machine is refused: the core of the host program never asks for it;
 # - run.c, the inputs of a cycle after the stop are not sent: the machine would throw them away and give the credit back, only slower;
 # - run.c, an FPGA that goes on after the word that stops the run (`r->arrived > r->end`, `done > r->end`): without one of the two checks, or
 #   without both, the run ends with an error all the same, the one of the time; only later and with a poorer text;
+# - run.c, the state read before j: it could be harmful if a "stopped" of before the start could still be read, but the machine executes the
+#   start before it answers a read that comes after it;
 # - cl.c, cl_reset does not wait for `stopped`: tried, and nothing changes. The reset of the cores makes no harm to an exchange that is still
 #   ending its last writes, 1 ms goes by all the same before the rings are touched, and fnxs_turn_on looks at `stopped` again by itself.
 

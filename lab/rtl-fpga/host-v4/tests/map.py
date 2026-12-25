@@ -351,12 +351,12 @@ def group_rereads():
     doc, istr = __import__('reset').cl_cores.full_program(cl.CONFS[0], 3, True)
     got = []
     for times in (QUICK, (5, 600, 1500, 0, 1, 2, 0)):
-        with Room(doc, istr, cl.CONFS[0], times=times) as x:
+        with Room(doc, istr, cl.CONFS[0], seed=2, times=times) as x:                # seed 1 cuts the runs into cycles: the ring never fills
             for _ in range(3):
                 x.m.cl.bench_pace(x.m.b, 60000 if times is QUICK else 40)
-                x.s.run(6, 1)
+                x.s.run(6, 0 if times is QUICK else 1)              # held inputs: the FPGAs never wait for the host, but for its room
             if times is QUICK:
-                assert x.m.cl.bench_register(x.m.b, 0, V['V4_CL_EXCHANGE'] + 4 * 23), 'there was room for everything: this says nothing'
+                assert any(x.m.cl.bench_register(x.m.b, f, V['V4_CL_EXCHANGE'] + 4 * 23) for f in range(3)), 'there was room for everything: this says nothing'
             x.s.check_same()
             got.append(x.m.count())
             before = x.m.resets
@@ -365,6 +365,14 @@ def group_rereads():
             assert x.m.resets == before + 1 and x.m.count() >= got[-1], f'{x.m.count()} messages read again after a reset, {got[-1]} before'
     print('   messages read again:', got)
     assert got[0] == 0 < got[1], f'messages read again with writes in order and out of order: {got}'
+    # who reads again: only the FPGAs, if nobody sends anything to the host; the host too, if it alone receives long messages
+    said = []
+    for program in (chip.silence(doc, istr, random.Random(1), True), __import__('reset').cl_cores.full_program(cl.CONFS[0], 1, False)):
+        with Room(*program, cl.CONFS[0], seed=2, times=(5, 600, 1500, 0, 1, 2, 0)) as x:
+            x.s.run(40, 0)                                          # held inputs: not even their credits go to the host
+            said.append((x.m.count(), sum(x.m.cl.bench_register(x.m.b, f, 0x200 + 4 * 22) for f in range(x.p.p.F))))
+    print('   the library, the FPGAs:', said)
+    assert said[0][0] == said[0][1] > 0 and said[1][0] > said[1][1], f'messages read again: {said}'
 
 
 GROUPS = {n[6:]: f for n, f in list(globals().items()) if n.startswith('group_')}
@@ -376,7 +384,7 @@ SEEN_BY = dict(V4_RUNNING='states', V4_DRAINING='states', V4_R_CYCLE='cycle', V4
                V4_MAX_LANES='built', V4_QUEUE_MARGIN='queue', V4_BATCH_CYCLES='deliver', V4_X_REREADS='rereads', V4_CL_ALL_ERRORS='cl', V4_R_ERRORS='errors')
 # not one more and one less: those that are not a number of the circuit, or that count by bits or by bytes
 INSTEAD = dict(V4_THE_MACHINE=(0, 1 << 30), V4_CL_ALL_ERRORS=(0x0F, 0x1E, 0x20), V4_DMA_BYTES=(4, 16),
-               V4_DMA_MOST=(16384,))                                # how much the driver takes in one call: with less there are only more calls
+               V4_X_REREADS=(21, 23, 24, 31), V4_DMA_MOST=(16384,))                                # how much the driver takes in one call: with less there are only more calls
 
 
 def changes(name, v):
@@ -389,7 +397,7 @@ def changes(name, v):
 def changed(job):
     """(name, value, group, what happened, text)"""
     name, v, group = job
-    d = os.path.join(WORK, f'{name}_{v}', 'host-v4')
+    d = os.path.join(WORK, f'{name}_{v}_{group}', 'host-v4')
     shutil.rmtree(os.path.dirname(d), ignore_errors=True)
     for part in ('src', 'include', 'tests'):
         shutil.copytree(os.path.join(HOST, part), os.path.join(d, part), ignore=shutil.ignore_patterns('__pycache__'))
@@ -402,7 +410,7 @@ def changed(job):
     text, n = re.subn(rf'(\b{name}\s*=\s*|#define {name} +)(0x\w+|\d+)', lambda m: m[1] + str(v), text)
     with open(path, 'w') as f:
         f.write(text)
-    if n != 1 or numbers(d)[name] != v:
+    if n != 1 or numbers(d)[name] != v:                             # `v` is the number of before when it is to see whether the test works
         return *job, 'not tried', f'{n} places in the header'
     r = subprocess.run(['make', '-s', 'build/tests.so', 'CFLAGS=-std=c11 -O2 -fPIC'], cwd=d, capture_output=True, text=True)
     if r.returncode:
@@ -412,6 +420,8 @@ def changed(job):
     try:
         lines = p.communicate(timeout=480)[0].splitlines() or ['']
         why = [x for x in lines if x.startswith('DIFFERENT')]
+        if any('does not build' in x for x in why):
+            p.returncode = 2
         got = 'seen' if p.returncode == 1 and why or p.returncode < 0 else 'missed' if not p.returncode and lines[-1] == 'RIGHT' else 'the test has not worked'
         why = why or [f'killed by signal {-p.returncode}' if p.returncode < 0 else lines[-1]]
     except subprocess.TimeoutExpired:
@@ -428,6 +438,13 @@ def all_changes(a):
     assert set(SEEN_BY) | set(INSTEAD) <= set(values), 'a name that the header does not have'
     bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
+        # first the numbers as they are: a test that fails anyway sees nothing
+        for _name, _v, group, got, why in pool.map(changed, [('V4_ROW', values['V4_ROW'], g) for g in sorted({j[2] for j in jobs})]):
+            print(f'{"right" if got == "missed" else "WRONG: " + got:6} nothing changed ({group}): {why[:170]}', flush=True)
+            bad += got != 'missed'
+        if bad:
+            print('WRONG')
+            return True
         for name, v, group, got, why in pool.map(changed, jobs):
             bad += got != 'seen'
             print(f'{got if got == "seen" else got.upper():6} {name} = {v}, not {values[name]} ({group}): {why[:170]}', flush=True)

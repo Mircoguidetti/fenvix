@@ -86,13 +86,21 @@ static int load(void *x, char *err) {
 
 /* ---- state, with the engine stopped ---- */
 #define PIECE 512u
+#define STATE_BITS 17           /* the widest word of a core: a register, {C, V} */
 static int read_words(void *x, uint32_t fpga, uint32_t a, uint32_t *d, uint32_t n, char *err) {
   fnx_v4 *v = x;
   uint64_t w[PIECE];
+  v->err = err;
   for (uint32_t i = 0, k; i < n; i += k) {
     k = n - i < PIECE ? n - i : PIECE;
     TRY(v->port.read(v->port.x, fpga, a + i, w, k, err));
-    for (uint32_t q = 0; q < k; q++) d[i + q] = (uint32_t)w[q];
+    for (uint32_t q = 0; q < k; q++) {
+      if (w[q] >> STATE_BITS) {                 /* a read that has not been answered in time comes back as all ones, and nobody says so */
+        TRY(v->port.check(v->port.x, err));
+        return v4_fail(v, FNXRT_EMACHINE, "FPGA %u: %#llx read at %#x of a core: it does not answer", fpga, (unsigned long long)w[q], a + i + q);
+      }
+      d[i + q] = (uint32_t)w[q];
+    }
   }
   return 0;
 }
