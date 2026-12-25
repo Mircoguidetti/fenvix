@@ -199,19 +199,23 @@ def needed(loader):
     return max(max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) for f in range(loader.p.F))
 
 
-def fit(doc, words, data):
+def fit(doc, words, data, tries=30):
     """-> (document, contract program, loader), with a longer Vcycle when the batches need it"""
-    while True:
+    why = 'the engine would stop at every Vcycle'
+    for _ in range(tries):
         try:
             p, loader = compile_lane.load(doc, words, data)
             if not loader.lavoro_di_troppo:
                 return doc, p, loader
-        except CompileError:
-            _p, loader = compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)     # is it too big, or only too short?
-        longer = max(doc['vcpl'] + 1, needed(loader))
-        if longer > compile_lane.LONGEST:
-            raise CompileError(f'{longer} cycles, more than the {compile_lane.LONGEST} of a program')
-        doc = dict(doc, vcpl=longer)
+            least = doc['vcpl'] + 1
+        except CompileError as e:
+            why, least = e, doc['vcpl'] * 17 // 16 + 1      # too big whatever its length? If not, the next try does not raise
+            _p, loader = compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)
+        need = needed(loader)
+        doc = dict(doc, vcpl=need if need > doc['vcpl'] else least)
+        if doc['vcpl'] > compile_lane.LONGEST:
+            break
+    raise CompileError(f'no Vcycle is long enough for the batches: {why}')
 
 
 def assemble(parts, F, deadline, o):

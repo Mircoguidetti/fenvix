@@ -49,7 +49,7 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the Vcycle is always guaranteed', C, "guaranteed=bound is not None and bound <= o.exchange and", "guaranteed=bound is not None and"),
     ('the longest exchange is short', C, "loader.scambio_massimo(o.transport, o.ports)", "loader.scambio_massimo(0, o.ports)"),
     ('the engine may have too much work', C, "if not loader.lavoro_di_troppo:", "if True:"),
-    ('a program that is too short is refused', C, "longer = max(doc['vcpl'] + 1, needed(loader))", "raise CompileError('too short')"),
+    ('a program that is too short is refused', C, "need = needed(loader)", "raise CompileError('too short')"),
     ('the first values in the lane are not looked for', C, "cores = [*out.doc['core'], *(", "cores = [*out.doc['core'], *() and ("),
     ('the second number forgets an exchange', C, "2 * o.exchange + HOST - first_input", "o.exchange + HOST - first_input"),
     ('the second number forgets the steps of a pause', C, "else reactive + step - 1", "else reactive"),
@@ -94,8 +94,11 @@ def attempt(fault):
             with open(os.path.join(copy, file), 'w', encoding='utf-8') as f:
                 f.write(text.replace(old, new))
         for proof, first, count in PROOFS:
-            run = subprocess.run([sys.executable, '-B', 'tests.py', proof, '--from', str(first), '--count', str(count), '--processes', '1', '--first-only', '--no-needs'],
-                                 cwd=copy, capture_output=True, text=True, timeout=600)
+            try:
+                run = subprocess.run([sys.executable, '-B', 'tests.py', proof, '--from', str(first), '--count', str(count), '--processes', '1', '--first-only', '--no-needs'],
+                                     cwd=copy, capture_output=True, text=True, timeout=300)
+            except subprocess.TimeoutExpired:
+                return proof, 'never ends'
             if run.returncode:
                 lines = (run.stdout + run.stderr).strip().split('\n')
                 return proof, next((x for x in lines if x.startswith('seed')), lines[-1])[:200]
