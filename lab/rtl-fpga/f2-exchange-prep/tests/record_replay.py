@@ -19,6 +19,7 @@ os.environ.setdefault('FNXS_BUILD', os.path.join(BUILD, 'cores'))              #
 sys.path.insert(0, SHELL_TESTS)
 import cores  # noqa: E402
 import patches  # noqa: E402
+import programs  # noqa: E402
 
 real_cores = cores.real_cores
 C4, prove4, rtl4 = real_cores.C4, real_cores.prove4, real_cores.rtl4
@@ -27,6 +28,8 @@ I, L, P, U32, U64 = ctypes.c_int, ctypes.c_long, ctypes.c_void_p, ctypes.c_uint3
 
 # ------------------------------------------------------------------ the recorder: a few more lines in the copy of the bench
 SPY_MEMORY = [
+    ('    char s[400]; va_list v; va_start(v, f);', '    if (getenv("F2X_SILENT")) return;                       // no referee, as on a real machine\n    char s[400]; va_list v; va_start(v, f);'),
+    ('  int reader_of(uint64_t addr) const { ', '  int reader_of(uint64_t addr) const { if (zone_of.empty()) return -1;    // before the layout: the bus master is still off\n    '),
     ('  bool aw_shut = false, w_shut = false;', '  std::function<void(int, int, const uint8_t *)> on_line;       // FPGA, reader, line: every line of a ring, in order\n  bool aw_shut = false, w_shut = false;'),
     ('          z.written++;\n', '          z.written++; if (on_line) on_line(f, l, s.d);\n'),
 ]
@@ -60,6 +63,8 @@ SPY_CORES = [
     ('        travelling[i]++; partway++; c_lots++;\n', '''        travelling[i]++; partway++; c_lots++;
         taped.push_back({(uint32_t)i, next_k, (uint32_t)tape.size()}); tape.insert(tape.end(), d.begin(), d.begin() + o.entries);
 '''),
+    ('x.run(until, limit);', 'x.run(until, limit + longer);'),
+    ('int v_run(void *b,', 'int64_t longer = 0;                    // more cycles before a run is stuck\nvoid v_longer(int64_t n) { longer = n; }\nint v_run(void *b,'),
     ('uint64_t v_count(void *b, int i) {', '''int v_save(void *b, const char *path, uint32_t vcycles, uint32_t mask) {
   return attempt(b, [&](RealCores &x) {
     rec_header h{RECORDING_MAGIC, RECORDING_VERSION, (uint32_t)x.F, (uint32_t)x.Q, (uint32_t)x.lots.size(), vcycles, (uint32_t)x.taped.size(), (uint32_t)x.tape.size(), mask, 0};
@@ -72,6 +77,7 @@ SPY_CORES = [
 uint64_t v_count(void *b, int i) {'''),
 ]
 real_cores.FUNCTIONS['v_save'] = (I, [P, ctypes.c_char_p, U32, U32])
+real_cores.FUNCTIONS['v_longer'] = (None, [ctypes.c_int64])
 _plain = patches.cores_bench
 
 
@@ -90,6 +96,7 @@ FUNCTIONS = {'r_new': (P, [I, I, U64, P, I]), 'r_error': (ctypes.c_char_p, []), 
              'r_recording': (I, [P, ctypes.c_char_p]), 'r_image': (I, [P, L, P, P, U32, I, U32, U32, U32, L, P, P]), 'r_how': (None, [P, I, I, I, I, I]),
              'r_replay_open': (I, [P]), 'r_many': (L, [P, L, I]), 'r_half': (I, [P, I, L]), 'r_count': (U64, [P, I])}
 _LIB = {}
+MOVED = os.environ.get('F2X_MOVED')          # a folder: each replay leaves there which bits of the circuit it has moved (moved.py)
 
 
 CORE, EXCHANGE = 'core-v4/rtl/', 'scambio-pcim/rtl/'
@@ -110,6 +117,8 @@ BROKEN = {             # the real circuit with one thing wrong: what an FPGA tha
     'the state opens one Vcycle early': (CORE + 'fnx4_consegna.sv', "(d_k == 1 && s_tipo != T_STATO);", "(d_k == 1);"),
     'does not look at the position': (EXCHANGE + 'fnxs_receive.sv', "r1_d[55:32] == t_pos[r1_t] + 24'(r1_i)", "1'b1"),
     'does not look at the room in the ring': (EXCHANGE + 'fnxs_send.sv', "wire          t_full = t_used + 24'(t_lines) > (24'd1 << ring_a);", "wire          t_full = 1'b0;"),
+    'the pause lasts one cycle': (CORE + 'fnx4_passo.sv', '(HMAX > 1) ? HMAX - 1 : 0', '0'),
+    'does not look at the CRC of the credits alone': (EXCHANGE + 'fnxs_receive.sv', 'crc_advance(m_s) == m_u;', '(m_n == 0 || crc_advance(m_s) == m_u);'),
 }
 
 
@@ -130,11 +139,12 @@ def library(conf, W, lim, broken=None):
     c_files = [os.path.join(cores.HOST, 'exchange_platform.c'), *(os.path.join(HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
     others = [os.path.join(ROOT, 'bench', 'replay_bench.cpp'), os.path.join(bench, 'memory.h'), *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
               *(os.path.join(SHELL_TESTS, n) for n in ('cores_sdk.h', 'ocl_driver.h', 'cores_redirect.h')), os.path.join(real_cores.RTL, 'fnxs_crc.svh')]
-    key = 'replay-' + real_cores.motore4.sha(*source, *others) + '-' + '-'.join(f'{k}{v}' for k, v in par.items())
+    moved = bool(MOVED) and not broken
+    key = 'replay-' + 'moved-' * moved + real_cores.motore4.sha(*source, *others) + '-' + '-'.join(f'{k}{v}' for k, v in par.items())
     if key in _LIB:
         return _LIB[key]
     # the Verilog part does not change when only the C part does (run_faults.py): it is kept apart
-    model = os.path.join(BUILD, 'model-' + real_cores.motore4.sha(*source, others[-1]) + '-' + '-'.join(f'{k}{v}' for k, v in par.items()))
+    model = os.path.join(BUILD, 'model-' + 'moved-' * moved + real_cores.motore4.sha(*source, others[-1]) + '-' + '-'.join(f'{k}{v}' for k, v in par.items()))
     folder = os.path.join(BUILD, key)
     os.makedirs(folder, exist_ok=True)
     os.makedirs(model, exist_ok=True)
@@ -144,7 +154,7 @@ def library(conf, W, lim, broken=None):
         obj = os.path.join(model, 'obj')
         if not os.path.exists(os.path.join(obj, 'done')):
             shutil.rmtree(obj, ignore_errors=True)
-            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', '--x-assign', 'unique', '--x-initial', 'unique',
+            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', '--x-assign', 'unique', '--x-initial', 'unique', *(['--coverage-toggle', '--coverage-underscore', '--coverage-max-width', '4096'] if moved else []),
                         *(f'-G{k}={v}' if k != 'SENZA_MEM' else f"-G{k}=2048'h{v:x}" for k, v in par.items()), f'-I{real_cores.RTL}', '-CFLAGS', '-fPIC -O2', *source])
             open(os.path.join(obj, 'done'), 'w').close()
         if not os.path.exists(lib):
@@ -153,7 +163,7 @@ def library(conf, W, lim, broken=None):
             for c in c_files:
                 objects.append(os.path.join(folder, os.path.basename(c)[:-1] + 'o'))
                 r4._esegui(['gcc', '-std=c11', '-O2', '-msse4.2', '-fPIC', '-Wall', '-Wextra', '-Werror', '-I', cores.SDK, '-include', os.path.join(SHELL_TESTS, 'cores_redirect.h'), '-c', c, '-o', objects[-1]])
-            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
+            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', *(['-DF2X_MOVED'] if moved else []), '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
                         '-I', cores.SDK, os.path.join(ROOT, 'bench', 'replay_bench.cpp'), *objects, os.path.join(obj, 'Vcores_top__ALL.a'), os.path.join(obj, 'libverilated.a'),
                         '-Wl,-Bsymbolic', '-pthread', '-latomic', '-o', lib + '.tmp'])
             os.replace(lib + '.tmp', lib)
@@ -162,45 +172,32 @@ def library(conf, W, lim, broken=None):
 
 
 # ------------------------------------------------------------------ a program, its recording, its replay
-def early(c, V=400):
-    """2 FPGAs: 0 sends its state at the beginning of the Vcycle and reads that of 1 at the end; 1 waits for the host, reads the state of 0 late and sends at
-    the end. So the lot of k from 0 finds 1 still in k - 1, and must wait (ISA v4 §5.2)."""
-    L = c['L']
-    zero = [(0, 'ADD', dict(rd=10, a=10, b=1)), (L, 'XSEND', dict(slot=0, a=10)), (V - 4 * L, 'XRCV', dict(rd=20, posto=0)), (V - 3 * L, 'ADD', dict(rd=11, a=11, b=20))]
-    one = [(V - 6 * L, 'XRCV', dict(rd=20, posto=0)), (V - 6 * L + 1, 'XRCV', dict(rd=21, posto=1)), (V - 5 * L, 'ADD', dict(rd=12, a=11, b=20)), (V - 5 * L + 1, 'ADD', dict(rd=11, a=11, b=20)),
-           (V - 4 * L + 1, 'XSEND', dict(slot=1, a=11)), (V - 3 * L + 2, 'XSEND', dict(slot=2, a=12))]
-    lots = [dict(tipo='stato', da=0, a=1, scadenza=0, voci=[dict(casella=0, stato=['b', 0], posti=[[0, 0]])]),
-            dict(tipo='stato', da=1, a=0, scadenza=V - 5 * L, voci=[dict(casella=1, stato=['a', 0], posti=[[0, 0]])]),
-            dict(tipo='ingresso', da='host', a=1, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 1]])]),
-            dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2, uscita=['o', 0])])]
-    doc, code = prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=L), {(0, 0): zero, (1, 0): one}, lots, F=2, Q=2, vcpl=V, ingr=dict(i=dict(w=16)), uscite=dict(o=dict(w=16, parole=[[1, 0, 12]])),
-                              registri=dict(b=dict(w=16, padrone=[[0, 0, 10]], copie=[]), a=dict(w=16, padrone=[[1, 0, 11]], copie=[]), c=dict(w=16, padrone=[[0, 0, 11]], copie=[])),
-                              cassetta={(1, 0): [[0, 5]], (0, 0): [[0, 3]]})
-    first = {(0, 0): [[10, 5], [11, 1]], (1, 0): [[11, 3]]}
-    for x in doc['core']:
-        x['init'] = [[1, 7919], *first.get((x['fpga'], x['core']), [])]
-    return doc, code
-
-
 class Recorded:
-    """One run of a program (`early`, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
+    """One run of a program (one of programs.py, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
 
     def __init__(self, folder, kind, seed, n, vcycles, conf=None, bus=None):
-        r = random.Random(f'record {kind} {seed} {n}')
-        self.conf = conf or real_cores.CONF[seed % len(real_cores.CONF)]
+        r, vcycles = random.Random(f'record {kind} {seed} {n}'), programs.OURS[kind][1] if kind in programs.OURS else vcycles
+        self.conf = conf or (programs.OURS[kind][2] if kind in programs.OURS else real_cores.CONF[seed % len(real_cores.CONF)])
         c = self.conf
-        if kind == 'early':
-            doc, code = early(c)
+        if kind in programs.OURS:
+            doc, code = programs.OURS[kind][0](c)
         elif kind == 'dense':
             doc, code, _ = prove4.denso4.genera(seed, NX=c['NX'], NY=c['NY'], L=c['L'], fermata=r.random() < .8, densita=r.choice([1, .9]), F=n)
         else:
             doc, code = prove4.G.compila(prove4.G.Circuito(seed), seed, voli=1, NX=c['NX'], NY=c['NY'], L=c['L'])
         m = self.m = real_cores.machine(doc, code, c, seed if bus is None else bus)               # bus: other times of the bus
         self.car, self.n = m.car, m.p.F
-        self.mask = r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
+        index = lambda x: -1 if x == 'host' else x                             # noqa: E731
+        self.sizes = dict(fpgas=m.p.F, vcycles=0, period=m.p.vcpl, lines=max((len(x['voci']) + 31) // 32 for x in m.p.lotti), copies=m.p.Q,
+                          received=max(sum(index(x['a']) == f for x in m.p.lotti) for f in range(m.p.F)), sent=max(sum(index(x['da']) == f for x in m.p.lotti) for f in range(m.p.F)))
+        self.mask = 0xFFFF if kind == 'stop' else r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
+        m.v.v_longer(2 * m.p.vcpl * vcycles if m.p.vcpl > 20000 else 0)         # core-v4 stops waiting after 40,000 cycles for each Vcycle
         m.corsa(vcycles, ingressi=prove4.ingressi(m, seed), maschera=self.mask)
         m.svuota()
         self.asked, self.done = vcycles, m.fatti
+        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, delivery=max(map(len, m.car.consegna.values()), default=0), collection=max(map(len, m.car.raccolta.values()), default=0),
+                          lines_in=max(sum(x.righe * m.p.Q for x in m.car.arrivi[f]) for f in range(m.p.F)), lines_out=max(sum(x.righe * m.p.Q for x in m.car.partenze[f]) for f in range(m.p.F)))
+        self.busy = [f for f in range(self.n) if m.car.arrivi[f] or m.car.partenze[f]]          # the others have nothing to exchange: they cannot be the real one
         self.path = os.path.join(folder, f'{kind}-{seed}-{n}.fnxr')
         m._bene(m.v.v_save(m.b, self.path.encode(), self.done, self.mask))
         m.confronta_n1()
@@ -256,7 +253,7 @@ class Replay:
         self.ok(self.v.r_crash(self.b))
 
     def how(self, what, p=0, q=0, v=0, w=0):
-        self.v.r_how(self.b, ('slow', 'fault', 'run', 'no loading', 'no reset').index(what), p, q, v, w)
+        self.v.r_how(self.b, ('slow', 'fault', 'run', 'no loading', 'no reset', 'no referee').index(what), p, q, v, w)
 
     def many(self, rounds, first_run=1):
         """rounds that went right, and the error"""

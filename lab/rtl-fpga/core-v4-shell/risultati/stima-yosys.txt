@@ -1,51 +1,83 @@
 # Yosys 0.72, read_slang, synth_xilinx -flatten -family xcup. MISURATO con Yosys; per Vivado è una STIMA
-pezzo                   LUT   LUTRAM      SRL       FF   BRAM36      DSP   nella CL 8 x 8
-core v4                1271      448       44      360       21        1   x 64
-nodo                    113        0        0       72        0        0   x 64
-passo 8 x 8            2001       16        0      852      0.5        0   x 1
-raccolta 8 x 8         8189      104      183     3117       39        0   x 1
-consegna 8 x 8        11369      184        0     5467       46        0   x 1
-anello                   72      352        0     1320        0        0   x 1
-passo 2 x 2            1914       16        0      852      0.5        0   x 0
-raccolta 2 x 2         4031      104      183     1077       39        0   x 0
-consegna 2 x 2         3872      184        0     1987       46        0   x 0
-CL intera 2 x 2       15837     2504      395    10504    169.5        4   x 0
-core di oggi           2299     3000       45      356       20        1   x 0
+pezzo                   LUT   LUTRAM      SRL       FF   BRAM36     URAM      DSP   nella CL 8 x 8
+core v4                1380      640       44      379      4.5        2        1   x 64
+nodo                    113        0        0       72        0        0        0   x 64
+passo 8 x 8            2001       16        0      852      0.5        0        0   x 1
+raccolta 8 x 8         8189      104      183     3117       39        0        0   x 1
+consegna 8 x 8        11369      184        0     5467       46        0        0   x 1
+scambio               16926     1368      113    15513     16.5        0        0   x 1
+passo 2 x 2            1914       16        0      852      0.5        0        0   x 0
+raccolta 2 x 2         4031      104      183     1077       39        0        0   x 0
+consegna 2 x 2         3872      184        0     1987       46        0        0   x 0
+CL intera 2 x 2       16003     2928      427     9049    103.5        8        4   x 0
+core di oggi           2299     3000       45      356       20        0        1   x 0
+CL gemella 3 2 x 2    16323     2928      427     9049    103.5        8        4   x 0
+CL gemella 0 2 x 2    16185     2928      427     9049    103.5        8        4   x 0
+CL gemella 5 2 x 2    16180     2928      427     9049    103.5        8        4   x 0
 
-somma 8 x 8          110207    29328     2999    38404   1429.5       64   senza ponte e registri della macchina
-somma 2 x 2           15425     2448      359     6964    169.5        4
-intera 2 x 2          15837     2504      395    10504    169.5        4
-differenza              412       56       36     3540        0        0   ponte e registri della macchina, meno quello che Yosys semplifica fra un pezzo e l'altro
+somma 8 x 8          134037    42632     3112    53813      390      128       64   senza ponte e registri della macchina
+somma 2 x 2           15789     2864      359     5720    103.5        8        4
+intera 2 x 2          16003     2928      427     9049    103.5        8        4
+differenza              214       64       68     3329        0        0        0   ponte e registri della macchina, meno quello che Yosys semplifica fra un pezzo e l'altro
 
-8 x 8: 143038 LUT in tutto (11.0 % del chip, 13.2 % di quelle libere, se la shell tiene delle LUT la stessa parte che delle BRAM)
-8 x 8: 1429.5 BRAM36, 85.1 % delle 1680 libere (soglia 90 %): ci sta
+8 x 8: 180127 LUT in tutto (13.8 % del chip, 17.4 % di quelle libere)
+8 x 8: 128 URAM, 16.0 % delle 800 libere (soglia 90 %): ci sta
+8 x 8: 390 BRAM36, 23.7 % delle 1644 libere (soglia 90 %): ci sta
 core di oggi, 64: 342016 LUT, 1280 BRAM36, senza nodi, ponte e macchina
 
 # Percorso peggiore, STIMATO dalla rete di Yosys (tempi_yosys.py) con tre valori del filo a ogni salto (0,2 0,3 0,4 ns: quello vero lo
 # sa solo Vivado). "volte": rispetto al core di oggi con lo stesso filo. Livelli e percorso sono quelli con il primo filo.
-# Limiti: 1.10 volte; 1.05 per quello che ha solo la v4. host e prova non contano (piano §4).
+# Limiti: 1.10 volte; 1.05 per quello che ha solo la v4. host e memoria non contano (piano §4).
 pezzo da solo     ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
-core v4             5.02  1.00  5.82  1.00  6.62  1.00        7  u_rf.cp0.rd[0] -> st_val[0][46]
+core v4             5.02  1.00  5.82  1.00  6.62  1.00        7  u_rf.cp0.rd[0] -> st_val[0][38]
 nodo                tutti i percorsi entrano da un altro pezzo: vedi la CL intera
 passo 8 x 8         4.27  0.85  5.37  0.92  6.47  0.98       10  lv[0] -> ia[0]
 raccolta 8 x 8      3.87  0.77  4.87  0.84  5.87  0.89        9  fl.0.0 -> $auto$ff.cc:337:slice$15169
 consegna 8 x 8      3.89  0.77  5.19  0.89  6.49  0.98       12  j_su_q[0] -> r_copia.0.0
-anello              1.53  0.30  2.03  0.35  2.53  0.38        4  fr[1] -> u_v[0]
+scambio             3.95  0.79  5.23  0.90  6.53  0.99        9  exchange.receiver.k_c[10] -> exchange.receiver.ct[0]
 passo 2 x 2         4.27  0.85  5.37  0.92  6.47  0.98       10  lv[0] -> ia[0]
 raccolta 2 x 2      3.37  0.67  4.17  0.72  5.01  0.76        7  fl.0.0 -> $auto$ff.cc:337:slice$11704
 consegna 2 x 2      3.89  0.77  5.19  0.89  6.49  0.98       12  j_su_q[0] -> r_copia.0.0
-CL intera 2 x 2     5.02  1.00  5.82  1.00  7.01  1.06        7  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
+CL intera 2 x 2     5.32  1.06  6.22  1.07  7.12  1.08        8  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
 core di oggi        5.02  1.00  5.82  1.00  6.62  1.00        7  u_rf.cp0.rd[0] -> st_val[0][45]
+CL gemella 3 2 x 2  5.02  1.00  5.82  1.00  7.05  1.06        7  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][49]
+CL gemella 0 2 x 2  5.02  1.00  5.82  1.00  7.05  1.06        7  u_m.u_m4.g_core[3].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[3].u_core.st_val[0][34]
+CL gemella 5 2 x 2  5.02  1.00  5.82  1.00  6.93  1.05        7  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][39]
 
 classe, CL 2 x 2  ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
-solo_v4             4.27  0.85  5.37  0.92  6.47  0.98       10  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.ia[0]
-scambio             4.57  0.91  5.77  0.99  7.01  1.06       11  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$48147
-oggi                5.02  1.00  5.82  1.00  6.62  1.00        7  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
-host                3.63  0.72  4.83  0.83  6.03  0.91       11  u_m.u_m4.g_porta.r_addr[1] -> u_m.u_m4.u_consegna.aperto[0]
-prova               2.73  0.54  3.63  0.62  4.53  0.68        8  u_m.tx_pronto[0] -> $auto$ff.cc:337:slice$48147
+solo_v4             4.53  0.90  5.73  0.98  6.93  1.05       11  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.occupati[7][1]
+scambio             4.57  0.91  5.77  0.99  7.05  1.06       11  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$47532
+oggi                5.32  1.06  6.22  1.07  7.12  1.08        8  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
+memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
+host                3.63  0.72  4.83  0.83  6.03  0.91       11  p_riga[45] -> err[4]
+
+classe, CL gemella 3ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
+solo_v4             4.23  0.84  5.33  0.92  6.43  0.97       10  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.pronti[27][1]
+scambio             4.57  0.91  5.77  0.99  7.05  1.06       11  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$47532
+oggi                5.02  1.00  5.82  1.00  6.62  1.00        7  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][49]
+memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
+host                3.45  0.69  4.43  0.76  5.53  0.84        4  u_m.u_m4.g_core[3].u_core.g_mem.mem_riga[0] -> u_m.u_m4.c_rd[2]
+
+classe, CL gemella 0ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
+solo_v4             4.57  0.91  5.77  0.99  6.97  1.05       11  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.ia[0]
+scambio             4.57  0.91  5.77  0.99  7.05  1.06       11  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$47531
+oggi                5.02  1.00  5.82  1.00  6.62  1.00        7  u_m.u_m4.g_core[3].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[3].u_core.st_val[0][34]
+memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
+host                3.63  0.72  4.83  0.83  6.03  0.91       11  ar_a[26] -> o_rdata[0]
+
+classe, CL gemella 5ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
+solo_v4             4.53  0.90  5.73  0.98  6.93  1.05       11  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.occupati[7][1]
+scambio             4.27  0.85  5.37  0.92  6.55  0.99       10  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$47532
+oggi                5.02  1.00  5.82  1.00  6.62  1.00        7  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][39]
+memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
+host                3.63  0.72  4.83  0.83  6.03  0.91       11  p_riga[45] -> p_addr[3]
+# Le gemelle sono la stessa CL con un altro numero nel registro della versione: quello che cambia fra le tabelle lo sceglie Yosys, non il codice.
+# Una classe è troppo lenta se è oltre il suo limite in tutte.
+oltre il limite: solo_v4 in 1 CL su 4 (CL gemella 0)
+oltre il limite: scambio in 0 CL su 4 (nessuna)
 niente oltre i limiti
 
-# Fili larghi: registri collegati a tutti i core, senza un altro registro in mezzo (88 registri senza nome non guardati)
+# Fili larghi: registri collegati a tutti i core, senza un altro registro in mezzo (83 registri senza nome non guardati)
 da un registro a tutti i core: nessuno
 da tutti i core a un registro: nessuno
 da un ingresso della CL (il reset, la shell) a tutti i core o alle loro copie: nessuno

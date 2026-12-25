@@ -1,5 +1,6 @@
-# I file della CL con il core v4, nell'ordine, dalla radice del repo. Lo leggono lint_f2.sh, stima_yosys.py, aws/fai_aws.py
-# e banco/cl4.py: è l'unico elenco. Solo righe "percorso", una per file.
+# I file della CL con il core v4, nell'ordine, dalla radice del repo. Lo leggono lint_f2.sh, stima_yosys.py, aws/prova_rapporti.py e
+# aws/fai_aws.py. Il top è rtl/fnx_cl_f2.sv. cl-v4-exchange/make_rtl.py controlla che i file delle sue prove siano questi.
+# Solo righe "percorso", una per file.
 lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v
 lab/rtl-fpga/fase3/rtl/fnx_nodo.sv
 lab/rtl-fpga/core-v4/rtl/fnx4_alu.sv
@@ -8,6 +9,17 @@ lab/rtl-fpga/core-v4/rtl/fnx4_passo.sv
 lab/rtl-fpga/core-v4/rtl/fnx4_raccolta.sv
 lab/rtl-fpga/core-v4/rtl/fnx4_consegna.sv
 lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
-lab/rtl-fpga/core-v4-shell/rtl/fnx4_anello.sv
+lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh
+lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv
+lab/rtl-fpga/scambio-pcim/rtl/fnxs_receive.sv
+lab/rtl-fpga/scambio-pcim/rtl/fnxs_exchange.sv
+lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv
+lab/rtl-fpga/exchange-shell/rtl/exchange_ocl_tap.sv
+lab/rtl-fpga/exchange-shell/rtl/exchange_shell.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_cross.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_control.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_flush.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_crossing.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_clock.sv
 lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv
 lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv

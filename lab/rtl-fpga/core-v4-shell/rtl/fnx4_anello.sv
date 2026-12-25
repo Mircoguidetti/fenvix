@@ -1,3 +1,4 @@
+// NON È PIÙ NEL CIRCUITO dal 24/12/2026: al suo posto c'è lo scambio vero (exchange-shell/rtl/exchange_shell.sv). Resta per la storia della sintesi del 24/12.
 // L'anello della sintesi di prova (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §2): rimanda alla macchina v4 le righe e i
 // crediti che manda, come farebbe un trasporto con una FPGA sola. Senza, con le porte ferme a zero, il sintetizzatore
 // toglierebbe raccolta e consegna. È logica solo della prova: il trasporto vero (PCIM) verrà al suo posto.

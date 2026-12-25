@@ -12,7 +12,8 @@ load() { T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; local f
   done; . "$T/common.sh"; read_limits "$T/limits.sh"; }
 room() { # room <key> <folder>: does it fit there? If not, says what to do: the results stay in the bucket
   must s3api head-object --bucket "$BUCKET" --key "$1" --query ContentLength --output text
-  local free; free=$(df --output=avail -B1 "$2" | tail -1)
+  local free old; free=$(df --output=avail -B1 "$2" | tail -1)
+  old=$(stat -c %s "$2/${1##*/}" 2>/dev/null) && free=$((free + old))          # one already here is written over
   [ $((free)) -le $((OUT + 1000000)) ] || return 0
   echo "== risultati $1: NON scaricati: pesano $((OUT / 1000000)) MB e in $2 ci sono $((free / 1000000)) MB liberi (CloudShell ne dà 1.000 nella cartella personale)."
   echo "   Restano nel deposito. Fai posto, oppure scegli un'altra cartella (export FNX_FOLDER=<cartella>), e rilancia."
@@ -26,7 +27,11 @@ results() {                                                                   # 
   keys results/; local all=$OUT; [ -n "$all" ] || echo "== risultati: nessuno nel deposito $BUCKET"
   for run in $(sed -nE 's|^results/([^/]+)/.*|\1|p' <<<"$all" | sort -u); do
     dir=results/$run; to=${FNX_FOLDER:-$HOME}/fnx-f2x-$run
-    if grep -qxF "$dir/COLLECTED" <<<"$all"; then echo "== risultati $run: già scaricati"; continue; fi
+    if grep -qxF "$dir/COLLECTED" <<<"$all" && [ "${FNX_RISCARICA:-}" != "$run" ]; then
+      echo "== risultati $run: già scaricati (per averli di nuovo: export FNX_RISCARICA=$run)"; continue; fi
+    if grep -qxF "$dir/COLLECTED" <<<"$all"; then must s3api delete-object --bucket "$BUCKET" --key "$dir/COLLECTED"; fi      # wanted again: the copy in the bucket may be the only one
+    if [ "${FNX_PRESI:-}" = "$run" ] && [ "${FNX_RISCARICA:-}" != "$run" ]; then
+      must s3api put-object --bucket "$BUCKET" --key "$dir/COLLECTED"; echo "== risultati $run: segnati come presi, perché lo dici tu (FNX_PRESI)"; continue; fi
     mkdir -p "$to"
     if grep -qxF "$dir/DONE" <<<"$all"; then
       room "$dir/results.tar.gz" "$to" || continue
@@ -46,8 +51,11 @@ results() {                                                                   # 
       gzip -t "$to/$file" || { echo "== risultati $run: copia parziale rovinata, non la segno: rilancia"; BAD=1; continue; }
       echo "== risultati $run: SOLO UNA COPIA PARZIALE (la corsa non è arrivata a salvare tutto)"
     else echo "== risultati $run: niente di utile"; continue; fi
-    must s3api put-object --bucket "$BUCKET" --key "$dir/COLLECTED"
     echo "   in $to/$file (Actions > Download file)"
+    if [ -n "${FNX_FOLDER:-}" ]; then                                         # only the home folder of CloudShell outlives the session
+      echo "   ATTENZIONE: CloudShell tiene solo la cartella personale, questa sparisce a fine sessione. Porta SUBITO il file sul tuo computer,"
+      echo "   poi: unset FNX_RISCARICA; export FNX_PRESI=$run, e rilancia. Fino ad allora per storage.sh delete non sono stati scaricati."; BAD=1; continue; fi
+    must s3api put-object --bucket "$BUCKET" --key "$dir/COLLECTED"
   done
 }
 

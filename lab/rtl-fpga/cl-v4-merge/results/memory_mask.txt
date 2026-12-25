@@ -1,0 +1,7 @@
+ok    3523 masks, tori from 1 x 1 to 20 x 20, 1 core out of 1 to 9: the second way gives the same
+ok    8 x 8, 1 core out of 4: 2048'h4411441144114411
+ok    8 x 8, 16,384 words: 80 URAMs, by hand 80; cores with a memory 16
+ok    8 x 8, 32,768 words: 96 URAMs, by hand 96; cores with a memory 16
+ok    seen, fault: the memories one below the other: 80 URAMs, by hand 80; cores with a memory 16, not those asked
+ok    seen, fault: the top does not use the mask: 128 URAMs, by hand 80; cores with a memory 64, not those asked
+the mask is the same in two ways, and the URAMs in the circuit are those of the count by hand

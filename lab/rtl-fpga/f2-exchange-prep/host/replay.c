@@ -147,7 +147,14 @@ static void count_whole(struct replay *r, int p) { while (r->whole[p] < r->vcycl
 
 void replay_begin(struct replay *r, uint16_t run) {
   r->run = run;
-  r->keeper = r->late = r->teller = -1; r->kept_n = 0;
+  if (r->session != r->host->session) {        /* off and on again since the last round: no bell has been rung, no lot is on its way */
+    r->session = r->host->session;
+    memset(r->rung, 0, sizeof r->rung);
+    memset(r->in_flight, 0, r->rec->h.lots * sizeof(int));
+    memset(r->moved, 0, sizeof r->moved);
+  }
+  if (r->wrong_credits == 2 && r->peers->fpga[r->teller].fault.only_credits) r->peers->fpga[r->teller].fault = (struct peer_fault){0};           /* it has sent none */
+  r->keeper = r->late = r->teller = -1; r->kept_n = 0; r->last_moment = r->wrong_credits = 0;
   for (int p = 0; p < 9; p++) { r->next[p] = r->whole[p] = r->stops[p] = 0; memset(r->have[p], 0, r->vcycles * sizeof(uint32_t)); count_whole(r, p); }
   for (size_t i = 0; i < (size_t)r->vcycles * r->rec->h.lots; i++) r->expected[i] &= ~ARRIVED;
 }
@@ -177,6 +184,11 @@ static int arrived(struct replay *r, int p, const struct fnxs_lot *l) {
   uint32_t *seat = l->k < r->vcycles ? &r->expected[(size_t)l->k * r->rec->h.lots + (size_t)i] : NULL;
   if (!seat || !*seat) return wrong(r, "lot %d for %s, Vcycle %u: not in the recording", i, name(p, s), l->k);
   if (*seat & ARRIVED) return wrong(r, "lot %d for %s, Vcycle %u: arrived twice", i, name(p, s), l->k);
+  for (uint32_t k = l->k; k-- > 0;) {          /* the copies of a lot arrive in the order of the Vcycles (contract §4, rule 1) */
+    uint32_t before = r->expected[(size_t)k * r->rec->h.lots + (size_t)i];
+    if (before && !(before & ARRIVED)) return wrong(r, "lot %d for %s, Vcycle %u: arrived before that of Vcycle %u", i, name(p, s), l->k, k);
+    if (before) break;
+  }
   if (l->lines != (unsigned)(t->entries + 31) / 32) return wrong(r, "lot %d for %s, Vcycle %u: %u lines", i, name(p, s), l->k, l->lines);
   const uint16_t *w = r->rec->word + r->rec->message[*seat - 1].word;
   for (int j = 0; j < t->entries; j++) {       /* after the last entry a lot has no value that counts (contract §2) */
@@ -189,6 +201,7 @@ static int arrived(struct replay *r, int p, const struct fnxs_lot *l) {
   if (copies > r->rec->h.copies) return wrong(r, "lot %d for %s, Vcycle %u: %u copies without a credit, %u allowed", i, name(p, s), l->k, copies, r->rec->h.copies);
   *seat |= ARRIVED;
   r->have[p][l->k]++;
+  r->moved[p][1] += 1 + l->lines;
   r->stops[p] += t->type == STOP_LOT;
   count_whole(r, p);
   r->lots_checked++; r->words_checked += (uint64_t)t->entries;
@@ -208,27 +221,37 @@ static int credit(struct replay *r, int p, uint16_t number) {
 /* could an FPGA be sending its lots of Vcycle k, with what it has had from the real one? In the period k it may still wait for the state of k - 1; the
  * stop lot of k - 1 it has used at the end of the period before (ISA v4 §5.2). They arrive in order */
 static int may_be_at(const struct replay *r, int p, uint32_t k) { return r->whole[p] + 1 >= k && (!r->stopped_by[p] || r->stops[p] >= k); }
+/* must it send them now? The real one has sent all of its own of k, and goes no further: without these it cannot end k (stop), nor go on in k + 1 (state) */
+static int last_moment(const struct replay *r, uint32_t k) {
+  for (int p = 0; p < 9; p++) if (r->whole[p] <= k && r->whole[p] < r->vcycles) return 0;
+  return 1;
+}
 
 /* sends as many messages as it can; how many, or -1 */
 static int send_some(struct replay *r, int p) {
   uint8_t d[FNXS_MAX_LINES * 64];
   int sent = 0;
+  if (p == r->teller && r->wrong_credits == 1 && r->next[p] >= r->wrong_at) {
+    r->peers->fpga[p].fault = (struct peer_fault){.kind = r->wrong_kind, .to = r->real, .repair_after = UINT32_MAX, .only_credits = 1, .flip = r->wrong_bit};
+    r->wrong_credits = 2;
+  }
   for (; r->next[p] < r->todo_n[p]; r->next[p]++, sent++) {
     const struct rec_message *m = &r->rec->message[r->todo[p][r->next[p]]];
     const struct rec_lot *t = &r->rec->lot[m->lot];
     unsigned lines = (unsigned)(t->entries + 31) / 32;
     uint16_t number = (uint16_t)t->at_receiver, run = (uint16_t)(r->run + r->run_offset);
     if (p == r->late && r->next[p] >= r->late_at) break;
-    if (p != FNXS_HOST && !may_be_at(r, p, m->k)) break;
+    if (p != FNXS_HOST && (!may_be_at(r, p, m->k) || (r->last_moment && !last_moment(r, m->k)))) break;
     if (r->in_flight[m->lot] >= (int)r->rec->h.copies) break;
     memset(d + 64 * (size_t)(lines - 1), 0xAD, 64);
     memcpy(d, r->rec->word + m->word, 2 * (size_t)t->entries);
-    int wrong_one = p == r->teller && r->next[p] == r->wrong_at;
-    if (wrong_one) r->peers->fpga[p].fault = (struct peer_fault){r->wrong_kind, r->real, UINT32_MAX};
+    int wrong_one = p == r->teller && !r->wrong_credits && r->next[p] == r->wrong_at;
+    if (wrong_one) r->peers->fpga[p].fault = (struct peer_fault){.kind = r->wrong_kind, .to = r->real, .repair_after = UINT32_MAX, .flip = r->wrong_bit};
     int gone = p == FNXS_HOST ? fnxs_send(r->host, r->real, number, run, m->k, lines, d) : peers_send(r->peers, p, r->real, number, run, m->k, lines, d);
     if (gone < 0) return wrong(r, "a lot of the recording cannot be sent: is the exchange on?");
     if (!gone) { if (wrong_one) r->peers->fpga[p].fault.kind = PEERS_GOOD; break; }
     r->in_flight[m->lot]++;
+    r->moved[p][0] += 1 + lines;
     r->lots_sent++;
   }
   return sent;
@@ -240,6 +263,42 @@ static int unread(const struct replay *r, int p) {
   return r->peers->fpga[p].way[r->real].seen != r->peers->fpga[p].way[r->real].head;
 }
 static int quiet(const struct replay *r, int p) { return p == FNXS_HOST ? fnxs_idle(r->host) : peers_idle(r->peers, p); }
+
+/* The bells for p at place q: the value that who writes there has rung last, or 0 before the first time. Only the real one writes behind our back */
+static int bells_untouched(struct replay *r) {
+  char s[16];
+  const struct fnxs_host *h = r->host;
+  for (int p = 0; p < 9; p++) {
+    if (p != FNXS_HOST && p >= h->n) continue;
+    const uint64_t *bells = (const uint64_t *)(const void *)(h->virt[p] + fnxs_bell_offset(h->a));
+    for (int q = 0; q < 8; q++) {
+      int by_host = p == q;                    /* the host sits in the place of the reader */
+      if (q == r->real && !by_host) continue;  /* its own place */
+      uint64_t v = __atomic_load_n(bells + q, __ATOMIC_ACQUIRE), right = 0;
+      if (by_host) right = h->f[p].tail | (uint64_t)h->f[p].told << 24 | (uint64_t)h->session << 48;
+      else if (q < h->n) right = r->peers->fpga[q].way[p].tail | (uint64_t)r->peers->fpga[q].way[p].told << 24 | (uint64_t)h->session << 48;
+      if (v == right && v) r->rung[p][q] = 1;
+      else if (v || r->rung[p][q]) return wrong(r, "the real FPGA has written over a bell that is not its own: for %s, place %d, 0x%016llx", name(p, s), q, (unsigned long long)v);
+    }
+  }
+  return 0;
+}
+
+/* nobody writes in the rings between two fakes, nor in those between a fake and the host, nor in those of the FPGAs that are not there. Not seen: a line
+ * written again in a ring that the real one reads, where the fakes and the host write; if it has not read it yet, its CRC is wrong */
+static int rings_untouched(struct replay *r) {
+  char s[16];
+  const struct fnxs_host *h = r->host;
+  for (int p = 0; p < 9; p++) {
+    if (p != FNXS_HOST && p >= h->n) continue;
+    for (int q = p == r->real ? h->n : 0; q < 8; q++) {
+      const uint64_t *ring = (const uint64_t *)(const void *)(h->virt[p] + fnxs_ring_offset(h->a, q));
+      for (size_t i = 0; q != r->real && i < fnxs_ring_bytes(h->a) / 8; i++)
+        if (ring[i]) return wrong(r, "the real FPGA has written in a ring that is not its own: for %s, place %d, line %zu", name(p, s), q, i / 8);
+    }
+  }
+  return 0;
+}
 
 int replay_step(struct replay *r) {
   static _Thread_local struct fnxs_lot l;
@@ -256,6 +315,7 @@ int replay_step(struct replay *r) {
     }
     done = done && r->next[p] == r->todo_n[p] && r->whole[p] == r->vcycles && quiet(r, p);
   }
+  if (bells_untouched(r)) return -1;
   if (r->host->error) return wrong(r, "error %u of the host part (fnxs_host.h)", r->host->error);
   for (int p = 0; p < r->host->n; p++) {       /* a fake sees what no lot shows: a bell of the real FPGA that cannot be */
     uint32_t e = p == r->real ? 0 : peers_read(r->peers, p, FNXS_R_ERRORS);
@@ -314,22 +374,28 @@ static uint32_t first_from(const struct replay *r, int p, uint32_t k) {
   return i;
 }
 
-/* who keeps its credits in this trial; who stops sending, and from where: half of the Vcycles, or its last one; who sends a wrong message, a third
+/* who keeps its credits in this trial; who stops sending, and from which lot of which Vcycle: half of them, or its last one; who sends a wrong message, a third
  * of the way. The wrong one not in the rounds with lots before the start, where it would stay wrong for too long */
 static void choose_trial(struct replay *r, uint32_t trial) {
   static const int kinds[3] = {PEERS_BAD_CRC, PEERS_OLD_SESSION, PEERS_OLD_PLACE};
+  static const unsigned bits[4] = {13, 34, 28, 5};                             /* of the CRC; of the last line; of the CRC; of the CRC of a message of credits alone */
   if (!trial) { r->next_keeper = r->next_late = r->next_teller = 0; (void)next_one(r, &r->next_keeper, gets); }                   /* one ahead of the late one */
   r->keeper = next_one(r, &r->next_keeper, gets);                              /* each of the two goes round all of its own, whatever the other does */
   r->late = next_one(r, &r->next_late, sends);
+  r->last_moment = trial % 3 == 0;
   if (trial < REPLAY_TRIALS && trial % 2 == 0) r->teller = next_one(r, &r->next_teller, fake_sends);
   if (r->teller >= 0) {
     r->wrong_kind = kinds[trial / 2 % 3];
+    r->wrong_bit = bits[trial / 6 % 4];
+    r->wrong_credits = trial / 6 % 4 == 3;
     r->wrong_at = first_from(r, r->teller, r->vcycles / 3);
     if (r->wrong_at == r->todo_n[r->teller]) r->wrong_at = 0;
   }
   if (r->late < 0) return;
   uint32_t last = r->rec->message[r->todo[r->late][r->todo_n[r->late] - 1]].k;
-  r->late_at = first_from(r, r->late, trial / 9 % 2 ? last : r->vcycles / 2);
+  uint32_t k = trial / 9 % 2 ? last : r->vcycles / 2 < last ? r->vcycles / 2 : last;
+  uint32_t first = first_from(r, r->late, k), after = first_from(r, r->late, k + 1);
+  r->late_at = first + (after > first ? trial / 2 % (after - first) : 0);      /* also between two lots of a Vcycle: a stop lot may be late alone */
 }
 
 /* the first lots go to a machine that has not started yet: it must keep them */
@@ -381,6 +447,15 @@ static int look_longer(struct replay *r, const struct replay_board *b, uint64_t 
   return who < 9 ? wrong(r, "%s cannot read a message that the real one has sent", name(who, s)) : 0;
 }
 
+uint64_t replay_positions(const struct replay *r) {
+  uint64_t least = ~0ull;
+  for (int p = 0; p < 9; p++) {
+    if (sends(r, p) && r->moved[p][0] < least) least = r->moved[p][0];
+    if (gets(r, p) && r->moved[p][1] < least) least = r->moved[p][1];
+  }
+  return least == ~0ull ? 0 : least;
+}
+
 uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t rounds, uint16_t first_run, uint64_t stall_us) {
   r->error[0] = 0;
   for (uint32_t round = 0; round < rounds; round++) {
@@ -400,6 +475,11 @@ uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t ro
       step = "replay"; s = play(r, b, stall_us);
     }
     if (!s) { step = "check"; s = b->check(b->ctx); }
+    if (!s) {
+      uint32_t e = r->host->p.read(r->host->p.ctx, r->real, FNXS_R_ERRORS);
+      if (e) s = wrong(r, "errors 0x%x in register 4 of the real FPGA", e);
+    }
+    if (!s && (round < REPLAY_TRIALS || round % 64 == 0 || round + 1 == rounds)) s = rings_untouched(r);
     if (!s && round + 1 == rounds) { step = "after the end"; s = look_longer(r, b, stall_us); }
     if (s) {
       memcpy(why, r->error, sizeof why);

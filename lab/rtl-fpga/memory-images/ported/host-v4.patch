@@ -1,0 +1,174 @@
+diff --git a/lab/rtl-fpga/host-v4/README.md b/lab/rtl-fpga/host-v4/README.md
+index 3feedc9cff251d64cf3a384f1a93e2fc83ac9b4f..5f2589fadd7a1004904d83c47e87eca76147966a 100644
+--- a/lab/rtl-fpga/host-v4/README.md
++++ b/lab/rtl-fpga/host-v4/README.md
+@@ -42,6 +42,7 @@ For `runs.py` also `HOST_V4_MODEL=$PWD/build/model-asan.so`. Before `pico.py`: `
+ Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).
+ 
+ ## Where our loader is stricter than the Python one
++- A program with first contents for its memories (`isa` 104, ISA §8) is refused with a text that says so: "not suitable" for us, "wrong" for Python.
+ - With `voli` = 2 it says at once that it only handles one Vcycle in flight.
+ - The names of `condizioni` must be a list of texts; the width of an input goes from 1 to 2^24 bits (rules of `../runtime-host`).
+ - An output that is always the same (a constant) must fit in its width.
+diff --git a/lab/rtl-fpga/host-v4/src/check.c b/lab/rtl-fpga/host-v4/src/check.c
+index 602eb33ba37936bea810b7891206ff0eae739b8f..e38a798b123fe34bc3e05ae1eb71ee2f8f0217a1 100644
+--- a/lab/rtl-fpga/host-v4/src/check.c
++++ b/lab/rtl-fpga/host-v4/src/check.c
+@@ -83,7 +83,10 @@ static int parameters(struct check *v) {
+   int64_t P, isa, flights;
+ #define FIELD(name, min, max, x) TRY(number(v, fnx_json_find(D, 0, name), name, min, max, x))
+ #define FIELD32(name, min, max, x) TRY(number32(v, fnx_json_find(D, 0, name), name, min, max, x))
+-  FIELD("isa", 4, 4, &isa);
++  FIELD("isa", 4, 104, &isa);
++  /* the core of the host program would write them after the load: refused until the random sequences of `tests/runs.py` have them too */
++  if (isa == 104) return v4_fail(v->v, FNXRT_EUNSUITABLE, "isa 104: memories with first contents (images), not handled here");
++  MUST(isa == 4, "isa %lld: 4 is needed", (long long)isa);
+   FIELD("voli", 1, 1, &flights);
+   FIELD32("F", 1, 8, &p->F);
+   FIELD32("NX", 1, 2048, &p->NX);
+diff --git a/lab/rtl-fpga/host-v4/tests/chip.py b/lab/rtl-fpga/host-v4/tests/chip.py
+index 1bebaf5251b765ffc2300c0b23cc6d0c1d9c53ed..6d2f7b3d0cb64c23e78021f5e1006bb76f86f850 100644
+--- a/lab/rtl-fpga/host-v4/tests/chip.py
++++ b/lab/rtl-fpga/host-v4/tests/chip.py
+@@ -9,6 +9,7 @@ import copy
+ import ctypes as C
+ import hashlib
+ import os
++import random
+ import re
+ import struct
+ import sys
+@@ -129,6 +130,8 @@ def life(seed, r, confs=programs.CONF, kinds=('circuit', 'circuit', 'ahead', 'ah
+         except programs.denso4.NonSta:
+             seed += 100000
+             continue
++        some = random.Random(f'loadable {seed}')                # of the others the contents cannot be changed: a deposit is refused
++        doc = dict(doc, loadable=[n for n in doc.get('loadable', []) if some.random() < .8])
+         return f'{kind} {name}', doc, istr, programs.prove4.limiti(conf) if conf else {}, cir
+ 
+ 
+@@ -140,7 +143,8 @@ class Program:
+         self.car = carica4.Caricatore(doc, istr, lim)
+         self.p = p = self.car.p
+         self.registers, self.packs, self.outputs = doc['registri'], doc.get('pacchi', {}), doc['uscite']
+-        self.memories = doc['memorie']
++        self.memories, self.loadable = doc['memorie'], doc.get('loadable', [])
++        self.images = {}                                        # with images the library refuses the program: `loader.py`
+         self.inputs = {n: x['w'] for n, x in doc['ingressi'].items()}
+         self.conditions = doc.get('condizioni', [])            # with no batch that carries them a run can only ask for none
+         self.derived_names = {i: d['registro'] for i, d in enumerate(p.derivati)}
+diff --git a/lab/rtl-fpga/host-v4/tests/faults.py b/lab/rtl-fpga/host-v4/tests/faults.py
+index 06a41736ffccde01bc16173b97b43c6957f982cc..917632649df425ede79b19b2082c5f3712856ab8 100644
+--- a/lab/rtl-fpga/host-v4/tests/faults.py
++++ b/lab/rtl-fpga/host-v4/tests/faults.py
+@@ -13,7 +13,7 @@ import sys
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ HOST = os.path.dirname(HERE)
+ WORK = os.path.join(os.environ.get('HOST_V4_BUILD', '/tmp/host-v4'), 'faults')
+-TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--processes', '1'],
++TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'images', 'machine', '--programs', '4', '--processes', '1'],
+          'runs': ['runs.py', '--sequences', '160', '--first', '20000', '--processes', '1', '--one'],
+          'cl': ['cl.py', '--sequences', '16', '--first', '30000', '--processes', '1', '--one'],
+          'reset': ['reset.py', '--cases', '6', '--processes', '1', '--one'],
+@@ -32,6 +32,7 @@ FAULTS = [
+     ('conditions seen badly', 'loader', 'check.c', 'seen |= 1u <<', 'seen = 1u <<'),
+     ('warning of the most', 'loader', 'image.c', 'else if (most > V)', 'else if (most >= V)'),
+     ('warning of the least', 'loader', 'image.c', 'if (least > V)', 'if (least >= V)'),
++    ('a program with images is loaded', 'loader', 'check.c', 'if (isa == 104) return', 'if (isa == 104) isa = 4;\n  if (0) return'),
+     ('one attempt', 'loader', 'backend.c', '#define ATTEMPTS 3', '#define ATTEMPTS 1'),
+     ('no reset before loading', 'loader', 'backend.c', 'if (!v->clean) TRY(v->port.reset(v->port.x, v->err));', ''),
+     ('sizes not compared', 'loader', 'backend.c', 'if (memcmp(&s, &v->size, sizeof s))', 'if (0)'),
+diff --git a/lab/rtl-fpga/host-v4/tests/loader.py b/lab/rtl-fpga/host-v4/tests/loader.py
+index 2550f401d735ebc4131df8f49af134418776a277..c7ffa685943312374100b77ae135ef011bf668e4 100644
+--- a/lab/rtl-fpga/host-v4/tests/loader.py
++++ b/lab/rtl-fpga/host-v4/tests/loader.py
+@@ -5,6 +5,7 @@
+   rules     the violations written by hand in the tests of the contract, with V = 1 and as they are
+   edges     programs made for the limits that none of those above reaches
+   storms    programs with many batches, on machines with each size as big as they need and one less
++  images    programs with first contents for the memories (isa 104): both refuse them, and say why; nothing is written
+   machine   FPGAs that are not there, are different, or say that something went wrong; and each request of memory refused, one at a time
+   broken    programs with one thing changed at random in the document or in the instructions: accepted and refused together, with the same
+             kind of error (wrong, or right but not for this machine), and if accepted with the same image
+@@ -330,6 +331,8 @@ def job(x):
+                 out = out or got
+             if not out:
+                 return kind, 'no program', None, dict(FIRED)
++        elif kind == 'images':
++            out = images(name, doc, istr, lim, random.Random(f'images {name}'))
+         elif kind == 'rules':
+             out = compare(name, doc, istr, sizes_of(doc, lim))
+         elif kind == 'broken':
+@@ -448,6 +451,30 @@ def storm(seed):
+             yield doc, istr, dict(lim, **need) | {k: less}, 'unsuitable'
+ 
+ 
++def images(name, doc, istr, lim, r):
++    """a program that both load, then the same with images: a machine that starts from 0 without a word would be the worst error"""
++    s = sizes_of(doc, lim)
++    assert (out := compare(name, doc, istr, s)) == 'good', f'{name}: without images both say {out}'
++    new = programs.with_images(doc, r)
++    p = MV.Programma(new, istr, images=True)                    # it is a right program
++    with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
++        programs.write(os.path.join(d, 'p'), new, istr)
++        got = ours(os.path.join(d, 'p'), s)
++    assert got[0] == 'unsuitable' and 'isa 104' in got[1] and '(images)' in got[1], f'{name}, with images: ours says {got[:2]!r:.300}'
++    good = carica4.Caricatore(doc, istr, dict(carica4.LIMITI, **lim))
++    opened = copy.copy(good)
++    opened.p = p                                                # opened by somebody who knows of images
++    for what, f in (('to open it', lambda: MV.Programma(new, istr)), ('the memories', lambda: p.memorie), ('the words', lambda: opened.scritture(0)),
++                    ('the block for the C++ model', lambda: opened.blocco()), ('another image in a program without', lambda: good.p.load_image(min(doc['memorie']), 'none'))):
++        try:
++            f()
++        except (MV.ErroreV4, carica4.NonAdatto) as e:
++            assert 'immagin' in str(e), f'{name}, {what}: {e}'
++        else:
++            raise AssertionError(f'{name}, with images: Python goes on, {what}')
++    return 'refused'
++
++
+ def machine():
+     """(name, error or None)"""
+     from lib import EBACKEND, EMACHINE, EMEMORY, EUNSUITABLE
+@@ -534,7 +561,7 @@ def jobs(a):
+ 
+ def all_jobs(a):
+     small = []
+-    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'broken'} & set(a.only) else ():
++    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'images', 'broken'} & set(a.only) else ():
+         yield 'good', name, doc, istr, lim, None
+         n = sum(map(len, istr.values())) + 40 * len(doc['lotti'])
+         if n < 1500 and doc['NX'] * doc['NY'] * doc['F'] <= 24 and doc['W'] <= 2048:
+@@ -542,6 +569,8 @@ def all_jobs(a):
+             if len(small) <= a.programs:
+                 for c in CHANGES:
+                     yield 'sizes', name, doc, istr, lim, c
++                if doc['memorie'] and not doc.get('derivati') and doc['Rn'] == carica4.RN:
++                    yield 'images', name, doc, istr, lim, None
+     for i in range(a.first, a.first + a.storms):
+         yield 'storms', f'storm {i}', None, None, None, i
+     for name, doc, istr, lim, out in edges():
+diff --git a/lab/rtl-fpga/host-v4/tests/programs.py b/lab/rtl-fpga/host-v4/tests/programs.py
+index f1b4be8bb8c7dfd3969cbea864ed23749befef0f..94027b4211b098e3c247170bb94a6be58f62d20f 100644
+--- a/lab/rtl-fpga/host-v4/tests/programs.py
++++ b/lab/rtl-fpga/host-v4/tests/programs.py
+@@ -152,6 +152,19 @@ def dense(seed, conf, **par):
+     return doc, prove4.nop_spezzati(doc, istr, r)
+ 
+ 
++def with_images(doc, r):
++    """the same program with first contents for some of its memories (isa 104, ISA §8). It has to be without derived registers: with images they
++    start from a value that depends on the contents. `loadable` is as it was"""
++    assert not doc.get('derivati')
++    some = r.sample(sorted(doc['memorie']), r.randint(1, len(doc['memorie'])))
++    images = {}
++    for n in some:
++        x = doc['memorie'][n]
++        words = {i: r.randrange(1, 1 << x['w']) for i in r.sample(range(x['profondita']), r.randint(1, min(5, x['profondita'])))}
++        images[n] = MV.IMMAGINI.to_document(MV.IMMAGINI.Image(words, n in doc['loadable']))
++    return dict(doc, isa=104, derivati=[], immagini=images)
++
++
+ def storm(r):
+     """many XSENDs one after the other, slots in several batches, words that go to several places: for the tables (from an idea of a reviewer)"""
+     import prove_v4

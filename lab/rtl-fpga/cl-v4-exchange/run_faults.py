@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 2] [--part K/N] [--save] [number | group ...]
-Each fault: a copy of rtl/, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails.
+"""One fault at a time in the files of the CL: at least one test must notice.   run_faults.py [--processes 2] [--part K/N] [--save] [number | group ...]
+Each fault: a copy of the real file, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails.
 A signal driven twice goes unseen by Verilator: that fault is in space.py. A fault counts as seen only if the test says what the circuit did wrong
 (PROOF): a copy that does not build, or a bench that does not start, is not a fault seen. The same tests run on a copy with nothing changed, and must
 pass. --save writes results/faults.txt."""
@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
 import make_rtl  # noqa: E402
 
-M, B, T, K = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv', 'fnx4_core.sv'
+M, B, T, K, V, S = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv', 'fnx4_core.sv', 'fnx4_macchina.sv', make_rtl.SIZES
 PROGRAMS = 'mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8'
 WAIT = {'tx_pronto': 'held:0 held:8', 'cr_pronto': 'dense:21 starts:2'}        # where the exchange really makes the machine wait
 FAULTS = []                                                          # (group, file, tests, old text, new text, what it is)
@@ -30,15 +30,17 @@ for path in (M, B, T):
         if x.endswith('pronto'):
             FAULTS.append(('wires', path, WAIT[x], f'.{x}({x})', f".{x}(1'b1)", f'{x} always 1'))
         FAULTS.append(('wires', path, PROGRAMS, f'.{x}({x})', f".{x}({chr(39) + '0' if x in FROM_EXCHANGE else ''})", f'{x} cut'))
-# a size that stops at one of the three levels
+# a size that stops at one of the three levels. NLOT goes to the crossing too, in the top, as the last one of its list: hence the comma
 for path in (M, B, T):
-    FAULTS += [('sizes', path, 'sizes:0', f'.{x}({x})', f'.{x}({{}})'.format(dict(DP=4, DT=2, CP=256, XF=512, CN=8, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024, P=4096)[x]), f'{x} not passed')
+    FAULTS += [('sizes', path, 'sizes:0', f'.{x}({x})' + ',' * (x == 'NLOT'), f'.{x}({{}})'.format(dict(DP=4, DT=2, CP=256, XF=512, CN=8, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024, P=4096)[x]) + ',' * (x == 'NLOT'), f'{x} not passed')
                for x in ('DP', 'DT', *make_rtl.LIMITS)]
 # two sizes exchanged, in the top
 for a, b in (('CP', 'NAG'), ('NRAC', 'P'), ('XF', 'NCON')):
     FAULTS.append(('sizes', T, 'sizes', f'.{a}({a})', f'.{a}({b})', f'{b} in the place of {a}'))
 FAULTS += [('large', T, 'large:0', a, b, 'another default') for a, b in (('int CN = 8', 'int CN = 4'), ('int DT = 2', 'int DT = 3'), ('int P = 4096', 'int P = 2048'),
-                                                                                      ("MEM_MASK = '1", "MEM_MASK = {2048{1'b1}} ^ (2048'd1 << 63)"))]
+                                                                                      ("MEM_MASK = `FNX4_MEM_MASK", "MEM_MASK = `FNX4_MEM_MASK ^ (2048'd1 << 63)"))]
+# the four sizes that a synthesis chooses: the test reads them from the machine built with the values of the file, and nothing else
+FAULTS += [('large', S, 'large:0', f'`define FNX4_{a} {b}\n', f'`define FNX4_{a} {c}\n', f'another {a}') for a, b, c in (('NX', 8, 7), ('NY', 8, 7), ('W', 16384, 8192), ('MEM_MASK', "{2048{1'b1}}", "{2048{1'b1}} ^ 2048'd1"))]
 FAULTS += [
     ('machine', M, 'port mirror:0', 'wire         v_req = n_req && !rst;', 'wire         v_req = n_req;', 'a request on the way when the reset comes is not dropped'),
     ('machine', M, 'port', 'n_req <= h_req && !rst;', 'n_req <= h_req;', 'a request in the reset is not dropped'),
@@ -46,6 +48,16 @@ FAULTS += [
     ('machine', M, 'port', '.HR(1)', '.HR(0)', 'the answer one cycle early'),
     ('machine', M, 'sizes:0', '.SENZA_MEM(~MEM_MASK)', '.SENZA_MEM(MEM_MASK)', 'mask of the memories upside down'),
     ('machine', M, 'port', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'halves of a word exchanged'),
+    ('machine', M, 'port mirror:0', 'always_ff @(posedge clk) begin\n    m_rst <= rst;', 'logic m_rst0;\n  always_ff @(posedge clk) begin\n    m_rst0 <= rst; m_rst <= m_rst0;', 'the reset one cycle later'),
+    # the registers of the host port in the machine (HR = 1): only the tests of the CL have them. They were in core-v4-shell/guasti_cl4.py
+    ('host port', V, 'port mirror:0', "d_core <= rst ? '0 : va_core;", "d_core <= rst ? '0 : {va_core[N-2:0], va_core[N-1]};", 'a request to the next core'),
+    ('host port', V, 'port mirror:0', "r_rd <= r_letto ? k_rd : '0;", 'r_rd <= k_rd;', 'every core answers'),
+    ('host port', V, 'port mirror:0', 'r_letto <= r_req;', 'r_letto <= d_core[n];', 'the answer of a core taken one cycle early'),
+    ('host port', V, 'port mirror:0', 'b_reg <= a_reg;', "b_reg <= q_macch ? q_reg : '0;", 'the registers one cycle early'),
+    ('host port', V, 'port mirror:0', "a_reg <= q_macch ? q_reg : '0;", 'a_reg <= q_reg;', 'the registers read together with a core'),
+    ('host port', V, 'port mirror:0', 'r_avvio <= d_avvio && !rst;', 'r_avvio <= va_avvio && !rst;', 'the start one cycle before its data'),
+    ('host port', V, 'port mirror:0 crashes', 'r_rst == 0 ? e_tutti', "1'b1 ? e_tutti", 'errors of the cores right after the reset'),
+    ('host port', V, 'port mirror:0', 'for (int y = 0; y < NY; y++) somma', 'for (int y = 1; y < NY; y++) somma', 'a row of cores that never answers'),
     # register 0x30 and bit 4 of 0x08
     ('reset', B, 'reset', '.rst(rst || rst_core), ', '.rst(rst), ', 'register 0x30 does nothing'),
     ('reset', B, 'full:8', '.rst(rst || rst_core), ', '.rst(rst), ', 'register 0x30 does nothing, seen by the full exchange'),
@@ -74,7 +86,7 @@ FAULTS += [
     ('reset', B, 'reset', 'err <= (err & ~err_spegni) | err_set;', "err <= (err & ~err_spegni & {1'b1, {4{!rst_core}}}) | err_set;", '0x30 clears the other errors'),
     # the top
     ('top', T, PROGRAMS + ' crashes', '.rst_n(rst_n_qq), .rx_pronto', ".rst_n(1'b1), .rx_pronto", 'the exchange is never reset'),
-    ('top', T, PROGRAMS, ".rx_pronto(1'b1)", ".rx_pronto(1'b0)", 'the exchange thinks that the machine takes nothing'),
+    ('top', T, PROGRAMS, ".rx_pronto(x_rx_pronto)", ".rx_pronto(1'b0)", 'the exchange thinks that the machine takes nothing'),
     ('top', T, 'lint', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire too narrow'),
 ]
 for x, new in (('awaddr', "'0"), ('awvalid', "1'b0"), ('wdata', "'0"), ('wvalid', "1'b0"), ('araddr', "'0"), ('arvalid', "1'b0"), ('awready', ''), ('wready', ''), ('bvalid', ''), ('arready', ''), ('rdata', ''), ('rvalid', ''),
@@ -94,22 +106,30 @@ FAULTS += [('core', K, 'model pair', a, b, c) for a, b, c in (
     ("mem_oltre <= m_ra >= 16'(W)", "mem_oltre <= 1'b0", 'beyond the memory it does not read 0'),
     ('RIGHE = (W + 3) / 4', 'RIGHE = W / 4', 'the last row missing when W is not a multiple of 4'),
     ("mem_q = mem_oltre ? 16'd0 : mem_riga", "mem_q = mem_oltre ? 16'd1 : mem_riga", 'something else than 0 beyond the memory'))]
+# the queue of the XSENDs, now in LUTs: the comparison with the core of E2 must see it
+FAULTS += [('queue', K, 'pair-e2', a, b, c) for a, b, c in (
+    ('x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_r[XB-1:0]]', 'the head of the queue one cycle late'),
+    ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[x_w[XB-1:0]] <= {vu[15:1], vu[16]}', 'one bit of the value wrong in the queue'),
+    ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[{1\'b0, x_w[XB-2:0]}] <= vu[15:0]', 'only half of the queue'))]
+# the memories that a synthesis will ask for: 32,768 words, in some cores only
+FAULTS += [('wide', K, 'wide-memory:0', 'RIGHE = (W + 3) / 4', 'RIGHE = W > 16384 ? 4096 : (W + 3) / 4', 'only 16,384 words, one URAM'),
+           ('wide', M, 'wide-memory:0', '.SENZA_MEM(~MEM_MASK)', '.SENZA_MEM(~(MEM_MASK >> 1))', 'the memories one core away')]
 # no fault at all: the circuit does the same, and here is why. They must go unseen
 SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
         'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
         'the request of the same cycle not counted': 'a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts'}
 # what a test says when the circuit ran and did something wrong; for the tests not listed, those of bench/cl_cores.py, the last one
 PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
-         **dict.fromkeys(('model', 'pair', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
+         **dict.fromkeys(('model', 'pair', 'pair-e2', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
 
 
 def one(n, build, fault=None):
     group, path, tests, old, new, name = fault or FAULTS[n]
     d = os.path.join(build, str(n))
     rtl = os.path.join(d, 'rtl')
-    shutil.copytree(os.path.join(HERE, 'rtl'), rtl)
+    os.makedirs(rtl)
     p = os.path.join(rtl, path)
-    text = open(p, encoding='utf-8').read()
+    text = open(make_rtl.file(path), encoding='utf-8').read()
     if text.count(old) != 1:
         return False, f'the text to change is there {text.count(old)} times'
     with open(p, 'w', encoding='utf-8') as f:

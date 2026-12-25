@@ -2,7 +2,7 @@
 // ciclo, avvii compresi, contro un modello di tre registri. Uso:
 // Vfnx_macchina SEME CICLI     rc 1 e una riga ERRORE al primo sbaglio
 // Controlla: h_ack esattamente RIT cicli dopo ogni richiesta e mai altrimenti; ogni lettura prende il valore dell'ultima scrittura
-// accettata prima di lei; il freno e i registri cambiano solo a motore fermo, tutti e tre nello stesso ciclo in cui si ferma o parte.
+// accettata prima di lei; la maschera della fermata e i registri cambiano solo a motore fermo, tutti e tre nello stesso ciclo in cui si ferma o parte.
 // Il reset (1-3 cicli) arriva in qualunque momento, anche con richieste in viaggio: dopo, registri a zero, nessun errore, motore fermo anche
 // se l'avvio era partito, e un registro di core scritto a motore in corsa non è cambiato.
 #include "Vfnx_macchina.h"
@@ -21,9 +21,10 @@ int main(int argc, char **argv) {
     Verilated::randReset(2);
     Verilated::randSeed(atoi(argv[1]) + 1);
     Vfnx_macchina d;
+    d.rx_v = d.cred_v = 0; d.tx_pronto = d.cr_pronto = 1;      // no exchange here
     struct Chiesta { bool v, conta; U vuole; const char *cosa; } fila[RIT + 1] = {};
     // il modello: la richiesta conta nel ciclo in cui arriva ai registri della macchina, uguale per tutti; `corre`: dallo stato letto
-    U vcpl = 0, freno = 0, reg5 = 0;
+    U vcpl = 0, maschera = 0, reg5 = 0;
     bool sa = false;                                      // il registro del core è stato scritto
     long t_core = -100, t_avvio = -100, t_fuori = 0;      // ultima scrittura di un core, ultimo avvio, ultimo ciclo di reset
     long letture = 0, avvii = 0, rifiutate = 0, accettate = 0, reset = 0;
@@ -40,10 +41,10 @@ int main(int argc, char **argv) {
         unsigned a = 0;
         U wd = g(), vuole = 0;
         const char *cosa = "";
-        const unsigned A_VCPL = 0x80000000u, A_AVVIO = 0x80000001u, A_ERR = 0x80000003u, A_N = 0x80000007u, A_FRENO = 0xE0000000u, A_CORE = 5u;
+        const unsigned A_VCPL = 0x80000000u, A_AVVIO = 0x80000001u, A_ERR = 0x80000003u, A_N = 0x80000007u, A_MASCHERA = 0x80000008u, A_CORE = 5u;
         auto legge = [&](unsigned dove, U v, const char *c) { req = true; a = dove; contalo = true; vuole = v; cosa = c; letture++; };
         auto scrive = [&](unsigned dove, U v) { req = we = true; a = dove; wd = v; };
-        if (rst) { rst--; if (!rst) { vcpl = freno = 0; fase = RINATO; resta = r(3) ? r(12) : 0; conta = 0; } t_fuori = t; }
+        if (rst) { rst--; if (!rst) { vcpl = maschera = 0; fase = RINATO; resta = r(3) ? r(12) : 0; conta = 0; } t_fuori = t; }
         if (rst) {}
         else if (fase == FERMO ? r(1000) == 0 : fase != RINATO && mina-- == 0) {
             rst = 1 + r(3); reset++;
@@ -52,7 +53,7 @@ int main(int argc, char **argv) {
         } else if (fase == RINATO) {                      // dopo un reset: tutto a zero, ma il core tiene i suoi registri
             if (resta > 0) resta--;
             else if (conta == 0) { legge(A_VCPL, 0, "vcpl dopo il reset"); conta++; }
-            else if (conta == 1) { legge(A_FRENO, 0, "freno dopo il reset"); conta++; }
+            else if (conta == 1) { legge(A_MASCHERA, 0, "maschera dopo il reset"); conta++; }
             else if (conta == 2) { legge(A_ERR, 0, "errori dopo il reset"); conta++; }
             else if (conta == 3 && sa) { legge(A_CORE, reg5, "registro del core dopo il reset"); conta++; }
             else if (conta++ > 40) { fase = FERMO; resta = r(60); }
@@ -62,10 +63,10 @@ int main(int argc, char **argv) {
             if (resta-- == 0) { fase = AVVIO; conta = 0; mina = r(2) ? 1 << 30 : r(5) ? r(24) : r(900); }
             else if (r(100) < densita) switch (r(6)) {
                 case 0: vcpl = 20 + U(r(20)); scrive(A_VCPL, vcpl); break;
-                case 1: freno = U(r(65536)); scrive(A_FRENO, freno); break;
+                case 1: maschera = U(r(65536)); scrive(A_MASCHERA, maschera); break;
                 case 2: reg5 = U(r(65536)); sa = true; t_core = t; scrive(A_CORE, reg5); break;
                 case 3: legge(A_VCPL, vcpl, "vcpl"); break;
-                case 4: legge(A_FRENO, freno, "freno"); break;
+                case 4: legge(A_MASCHERA, maschera, "maschera"); break;
                 default: if (sa) legge(A_CORE, reg5, "registro del core");
             }
         } else if (fase == AVVIO) {                       // vcpl e N, poi l'avvio, senza spazi
@@ -79,30 +80,30 @@ int main(int argc, char **argv) {
                 quale = r(sa ? 3 : 2);
                 nuovo = U(r(65536)) | 0x8000;             // diverso da quello di prima
                 if (quale == 0) { nuovo = 50 + U(r(50)); scrive(A_VCPL, nuovo); }
-                else if (quale == 1) { if (nuovo == freno) nuovo ^= 1; scrive(A_FRENO, nuovo); }
+                else if (quale == 1) { if (nuovo == maschera) nuovo ^= 1; scrive(A_MASCHERA, nuovo); }
                 else { if (nuovo == reg5) nuovo ^= 1; t_core = t; scrive(A_CORE, nuovo); }
                 fase = ATTESA; resta = 100 * 4 + 200;
             }
         } else if (fase == ATTESA) {                      // la corsa finisce: poi si legge cosa è cambiato
             if (resta-- == 0) { fase = LEGGE; conta = 0; }
         } else {
-            static const unsigned DOVE[4] = {0x80000000u, 0xE0000000u, 5u, 0x80000003u};
+            static const unsigned DOVE[4] = {0x80000000u, 0x80000008u, 5u, 0x80000003u};
             if (conta < 4) { req = true; a = DOVE[conta]; }
             else if (conta == 4 + RIT + 1) {
                 const bool vietato = letto[3] & 1;
-                const U ora = letto[quale], era = quale == 0 ? vcpl : quale == 1 ? freno : reg5;
+                const U ora = letto[quale], era = quale == 0 ? vcpl : quale == 1 ? maschera : reg5;
                 const bool cambiato = ora == nuovo;
                 if (!cambiato && ora != era) { printf("ERRORE al ciclo %ld: registro %d vale %llx\n", t, quale, ora); return 1; }
                 else if (cambiato == vietato) { printf("ERRORE al ciclo %ld: registro %d %s, ma bit 0 degli errori = %d\n", t, quale, cambiato ? "scritto" : "non scritto", vietato); return 1; }
                 (vietato ? rifiutate : accettate)++;
-                if (cambiato) { (quale == 0 ? vcpl : quale == 1 ? freno : reg5) = nuovo; }
+                if (cambiato) { (quale == 0 ? vcpl : quale == 1 ? maschera : reg5) = nuovo; }
                 fase = FERMO; resta = r(60); densita = r(3) == 0 ? 100 : 20 + r(80);
             }
             conta++;
         }
         d.rst = rst != 0; d.h_req = req; d.h_we = we; d.h_addr = a; d.h_wd = wd;
         if (rst && r(2)) {                                // durante il reset una richiesta non deve fare niente
-            static const unsigned DOVE[5] = {A_VCPL, A_FRENO, A_AVVIO, A_CORE, A_N};
+            static const unsigned DOVE[5] = {A_VCPL, A_MASCHERA, A_AVVIO, A_CORE, A_N};
             d.h_req = d.h_we = 1; d.h_addr = DOVE[r(5)];
         } else if (rst) d.h_req = 0;
         d.clk = 0;

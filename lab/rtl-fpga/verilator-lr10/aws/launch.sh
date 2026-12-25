@@ -2,6 +2,8 @@
 # Speed of Verilator on lr10 on a rented machine with 64 vCPU. Mirco runs it in AWS CloudShell (us-east-1), with his permissions, only after his
 # yes to the cost. Plan: docs/rtl-fpga/verilator-lr10/PIANO.md. Adapted from core-v4-shell/aws/lancia.sh, which stays as it is.
 # Usage: export FNX_SHA=<commit> FNX_TIPO=<machine>   (one of TYPES in limits.sh; there is no default, because it changes the cost)
+#        "| FNX_ANCORA=si bash" only for a second measurement, already agreed: without it launch.sh stops if one has already been started from here.
+#        Never with export: it would stay on for the launches after that
 #        curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/verilator-lr10/aws/launch.sh | bash
 # What it does: downloads the files of the run at the commit, prepares a small user-data (two brakes first, then on_machine.sh if its sha256 is
 # right), starts one machine with Ubuntu 24.04 that is deleted when it shuts down, sets a CloudWatch alarm that terminates it from outside after
@@ -17,11 +19,23 @@ TAG=fnx-prova; VALUE=verilator-lr10
 URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
 P=lab/rtl-fpga/verilator-lr10
 COLLECT="export FNX_SHA=$FNX_SHA; curl -fsSL $URL/$P/aws/collect.sh | bash"
+# one measurement only: Mirco's yes is for one. The folder of CloudShell remembers it, also after the machine is gone and also if it failed at once
+# (machine.txt, or unknown.txt when a start was asked and AWS never said clearly how it ended)
+OLD=$(ls -t "${FNX_CARTELLA:-$HOME}"/fnx-vl-*/{machine,unknown}.txt 2>/dev/null | head -1 || true)
+if [ -n "$OLD" ] && [ "${FNX_ANCORA:-}" != si ]; then
+  S=$(sed -n 's/^export CEILING_MIN=.* FNX_SHA=\([0-9a-f]*\) .*/\1/p' "${OLD%/*}/user-data.sh" 2>/dev/null || true); S=${S:-$FNX_SHA}
+  echo "FERMO: una misura c'è già stata (macchina $(cat "$OLD"), cartella ${OLD%/*}). Non ho acceso niente e non ho speso niente."
+  echo "Se non l'hai ancora raccolta, può essere accesa e costare: lancia questo comando, che mostra i risultati e la spegne:"
+  echo "export FNX_SHA=$S; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$S/$P/aws/collect.sh | bash"
+  echo "Se l'hai già raccolta, copia questo messaggio nella chat con Claude. Una seconda misura è una seconda spesa: si decide lì."
+  exit 1; fi
 W=${FNX_CARTELLA:-$HOME}/fnx-vl-$(date -u +%Y%m%d-%H%M%S); mkdir -p "$W/files"; cd "$W"
 echo "== 1. file della corsa al commit $FNX_SHA"
 # files the machine downloads and checks (paths from the root of the repository); on_machine.sh is checked by the user-data
 FILES="$P/aws/limits.sh $P/bench.sh $P/harness.cpp $P/choose.py $P/choose.awk lab/rtl-fpga/n4-memoria/a4/SimRAMLoadHex.sv"
-for f in $FILES $P/aws/on_machine.sh; do
+# the files of the last stage: if they do not arrive on the machine, the rest is measured all the same
+EXTRA="$P/all-cores-97.hex $P/allcores.py $P/allcores.awk"
+for f in $FILES $EXTRA $P/aws/on_machine.sh; do
   # FNX_LOCALE=<root of the repository>: local copy, only for the tests (test_fake_aws.py, test_machine.sh)
   if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/$f" files/; else curl -fsSL "$URL/$f" -o "files/$(basename "$f")"; fi
 done
@@ -34,13 +48,15 @@ case ",$TYPES," in *",$FNX_TIPO,"*) ;; *) echo "ERRORE: macchina $FNX_TIPO non a
 # the alarm has CEILING_MIN/5 periods of 300 s; CloudWatch wants periods x length <= 1 day
 [ $((CEILING_MIN % 5)) = 0 ] && [ $((CEILING_MIN * 60)) -le 86400 ] || { echo "ERRORE: tetto di $CEILING_MIN min non valido per l'allarme"; exit 1; }
 echo "macchina $FNX_TIPO, tetto $CEILING_MIN min dall'avvio, avvio al più $START_MIN min"
-SUMS=$(for f in $FILES; do printf '%s %s;' "$(sha256sum "files/$(basename "$f")" | cut -c1-64)" "$f"; done)
+sums() { for f in "$@"; do printf '%s %s;' "$(sha256sum "files/$(basename "$f")" | cut -c1-64)" "$f"; done; }
+SUMS=$(sums $FILES); XSUMS=$(sums $EXTRA)
 H=$(sha256sum files/on_machine.sh | cut -c1-64)
 cat > user-data.sh <<EOF
 #!/bin/bash
 # Verilator on lr10: user-data written by launch.sh (root). First the two brakes, then on_machine.sh at the commit, if its sha256 is right.
 export CEILING_MIN=$CEILING_MIN FNX_SHA=$FNX_SHA FNX_T0=\$(date +%s)
 export FNX_SUMS="$SUMS"
+export FNX_EXTRA="$XSUMS"
 shutdown -h +\$CEILING_MIN "verilator-lr10: ceiling"
 nohup bash -c "sleep \${FNX_BRAKE_S:-\$((CEILING_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
 D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D
@@ -86,17 +102,23 @@ for Z in $ZONES; do
   args "$SUB"
   OUT=$(aws ec2 run-instances "${ARGS[@]}" --dry-run 2>&1) || true
   case "$OUT" in *DryRunOperation*) ;; *) echo "ERRORE (prova a secco, $Z): $OUT"; exit 1;; esac
-  E=$(mktemp)
-  if OUT=$(aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text 2>"$E"); then rm -f "$E"
-    [[ "$OUT" =~ ^i-[0-9a-zA-Z]+$ ]] || { echo "ERRORE: AWS ha acceso una macchina ma il suo nome non si legge ('$OUT'): cercala in EC2 > Istanze con l'etichetta $TAG=$VALUE e terminala"; exit 1; }
-    ID=$OUT; echo "  $Z: accesa"; break; fi
+  E=$(mktemp); echo "nome non letto" > unknown.txt   # before asking: it stays if the page closes now or the answer is lost
+  # one attempt only: the CLI tries again by itself and shows just the last answer, so a refusal could hide a start
+  if OUT=$(AWS_MAX_ATTEMPTS=1 aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text 2>"$E"); then rm -f "$E"
+    [[ "$OUT" =~ ^i-[0-9a-zA-Z]+$ ]] || { echo "ERRORE: AWS ha acceso una macchina ma il suo nome non si legge ('$OUT'): cercala in EC2 > Istanze con l'etichetta $TAG=$VALUE e terminala, oppure lancia fra 5 minuti questo comando:"; echo "$COLLECT"; exit 1; }
+    ID=$OUT; echo "$ID" > machine.txt; rm -f unknown.txt; echo "  $Z: accesa"; break; fi
   OUT="$OUT $(cat "$E")"; rm -f "$E"
+  # only the refusals listed here say that nothing was started; any other answer (none, 5xx, a name never seen) leaves unknown.txt
+  C=$(sed -n 's/.*An error occurred (\([A-Za-z.]*\)).*/\1/p' <<<"$OUT" | head -1)
+  case "$C" in InsufficientInstanceCapacity|Unsupported|UnsupportedOperation|VcpuLimitExceeded|InstanceLimitExceeded|VolumeLimitExceeded|UnauthorizedOperation|AuthFailure|OptInRequired|PendingVerification|Blocked|InvalidParameter*|InvalidSubnet*|InvalidAMI*|InvalidInput) rm -f unknown.txt;; esac
+  [ ! -f unknown.txt ] || { echo "ERRORE: AWS non ha detto com'è finita l'accensione ($OUT)"
+    echo "Una macchina può essere accesa e costare, senza allarme. Non rilanciare. Fra 5 minuti lancia questo comando, che la cerca:"; echo "$COLLECT"; exit 1; }
   case "$OUT" in *InsufficientInstanceCapacity*|*Unsupported*) echo "  $Z: nessun posto, provo la zona seguente";;
     *VcpuLimitExceeded*) echo "ERRORE: quota insufficiente: servono 64 vCPU libere (c'è un'altra macchina accesa?). Non si è speso niente"; exit 1;;
     *) echo "ERRORE: $OUT"; exit 1;; esac
 done
 [ -n "$ID" ] || { echo "ERRORE: nessuna zona ha posto per la $FNX_TIPO adesso: riprova più tardi (non si è speso niente)"; exit 1; }
-echo "$ID" > "$W/machine.txt"; echo "macchina: $ID"
+echo "macchina: $ID"
 echo "se questa pagina si chiude, la corsa va avanti da sola: si controlla e si raccoglie con questo comando"; echo "$COLLECT"
 # outer brake: CPUUtilization (measured by AWS outside the machine, every 5 min) >= 0 for CEILING_MIN/5 points in a row fires about CEILING_MIN
 # after the start even if the machine is stuck. Missing points do not fire ("breaching" would fire at once: before the start there are none).

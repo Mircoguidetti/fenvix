@@ -1,0 +1,68 @@
+# GitHub Actions run 51620239675, commit 889d1d62, job 3x3-checks (all_3x3.sh checks), up to the lists of faults
+same fingerprint as lr10-program: chip.fnx
+same fingerprint as lr10-program: all.fnxp.json
+same fingerprint as lr10-program: all.fnxp.bin
+same fingerprint as lr10-program: all.fnxm
+verilator: exit 0, 18.8 s, peak 617 MiB
+verilator 19 s, C++ 43 s
+BigRocket3x3CoreMeshConfig verilator 19 s, verilator: exit 0, 18.8 s, peak 618 MiB
+BigRocket3x3CoreMeshConfig C++ 43 s
+== BigRocket3x3CoreMeshConfig mt-mm_2
+@                3525: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 3525 cycles in 0.297 seconds (11.866)
+N4A4 SIZE 8192 max_addr 2895 letture 192 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 50f44b1fd67392a8
+run: exit 0, 0.3 s, peak 11 MiB
+60 cycles, seed 1, random registers every 10, reset random: change 8973 of 13847 registers, 446 of 780 memories; 8 s
+60 cycles, seed 2, random registers every 10, reset low: change 8901 of 13847 registers, 542 of 780 memories; 10 s
+300 cycles, seed 3, random registers every 1, reset low: change 11406 of 13847 registers, 727 of 780 memories; 61 s
+3x3/all-cores.hex: code 1072 bytes, 6 cores, 2 laps, 512 repetitions, total 60
+loaded in 0.9 s: VCPL 3350, 8 FPGAs, 288 cores, 320296 instructions, 13847 registers, 780 memories; 145 words to load; from cycle 0
+test_done at cycle 231474 (231329 after the reset fell)
+231479 cycles in 196.7 s, 1176.7 per second; registers changed 9110 of 13847, memories changed 644 of 780
+@              231334: Test passed
+Finished after 231334 cycles in 46.956 seconds (4.927)
+N4A4 SIZE 8192 max_addr 8159 letture 12016 scritture 5416 ultimo_ciclo_scrittura 230521 impronta_scritture 9e19329c6fc59880 impronta_64KiB 557d70bdd8e26dec
+Verilator, FnxTop: 231479 cycles in 47.0 s; test_done at cycle 231474 (231329 after the reset fell), value 1
+EQUAL: 231331 cycles from cycle 144 (reference 4), 40 outputs, 19 of them change; test_done at cycle 231474 (reference 231334), value 1
+EQUAL: 231479 cycles from cycle 0 (reference 0), 43 outputs, 23 of them change; test_done at cycle 231474 (reference 231474), value 1
+EQUAL after 231479 cycles: 13715 registers and 780 memories (5775 not all zero), 43 outputs; removed by the compiler 0; only in the program (reads done one cycle early) 132; only in Verilator 122430; 239 s
+231479 cycles: change 8992 of 13715 registers of the chip, 644 of 780 memories
+in the 6 cores: registers that change, lowest 54.8% (core 0), median 56.5%, highest 56.6% (core 1); core 0: 712 of 1300
+outside the cores: 4608 of 5915 registers, 308 of 444 memories
+75acc4a90ab84641eac2918cd2a02cad7a610fe707040071e4a959e29e2a5b41  3x3/all-cores.hex
+fc36a5acde51fe8bc1024e8e5849bfb35c4893be4f2570bd30b73571916e4bc7  3x3/all-cores.bus
+0636e9e14dfdeb35e075acbdd5c231965b174ff27d5b6353c00806a4b8396ff6  3x3/all-cores.txt
+04a428e36837cd80945b06a3e3c4148177759c637a6a84828c6eb4f08bb8ce96  3x3/all-cores.state
+loaded in 0.6 s: VCPL 3350, 8 FPGAs, 288 cores, 320296 instructions, 13847 registers, 780 memories; 378 words to load; from cycle 0
+test_done at cycle 3898 (3520 after the reset fell)
+3903 cycles in 3.0 s, 1307.5 per second; registers changed 5086 of 13847, memories changed 250 of 780
+@                3525: Test passed
+Finished after 3525 cycles in 0.536 seconds (6.573)
+N4A4 SIZE 8192 max_addr 2895 letture 192 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 50f44b1fd67392a8
+Verilator, FnxTop: 3903 cycles in 0.5 s; test_done at cycle 3898 (3520 after the reset fell), value 1
+EQUAL: 3522 cycles from cycle 377 (reference 4), 40 outputs, 16 of them change; test_done at cycle 3898 (reference 3525), value 1
+EQUAL: 3903 cycles from cycle 0 (reference 0), 43 outputs, 20 of them change; test_done at cycle 3898 (reference 3898), value 1
+EQUAL after 3903 cycles: 13715 registers and 780 memories (3109 not all zero), 43 outputs; removed by the compiler 0; only in the program (reads done one cycle early) 132; only in Verilator 122430; 4 s
+3903 cycles: change 5029 of 13715 registers of the chip, 250 of 780 memories
+in the 6 cores: registers that change, lowest 18.2% (core 1), median 18.2%, highest 43.2% (core 0); core 0: 561 of 1300
+outside the cores: 3283 of 5915 registers, 166 of 444 memories
+06fdcc036880e54d5cf1e6329a3f92b561de088920eaf9cd595cfc25d88140b6  3x3/mt-mm_2.hex
+3b3171c6d943a928fdb23d3efe140c3addbb648f65bc052303917d54396bb697  3x3/mt-mm_2.bus
+d2a82b4d5dd214bbe969ebe343b03147258e16e1030fd94a3717e15359bb338c  3x3/mt-mm_2.txt
+7f7ca4a79819e585d90fd2ec841f9206380ab905303863b547be0d8878ab061f  3x3/mt-mm_2.state
+1 of 12 changed instructions seen; 192 words of the program read over the bus
+EQUAL: 60 cycles, 249773 words of registers, outputs and memories at each
+EQUAL: 60 cycles, 249773 words of registers, outputs and memories at each
+EQUAL: 300 cycles, 249773 words of registers, outputs and memories at each
+7 of 12 seen from random states
+13 of 50 changed instructions seen; 192 words of the program read over the bus
+EQUAL: 60 cycles, 249773 words of registers, outputs and memories at each
+EQUAL: 60 cycles, 249773 words of registers, outputs and memories at each
+EQUAL: 300 cycles, 249773 words of registers, outputs and memories at each
+32 of 50 seen from random states
+15 of 50 changed instructions seen; 192 words of the program read over the bus
+EQUAL: 60 cycles, 249773 words of registers, outputs and memories at each
+EQUAL: 60 cycles, 249773 words of registers, outputs and memories at each
+EQUAL: 300 cycles, 249773 words of registers, outputs and memories at each
+32 of 50 seen from random states

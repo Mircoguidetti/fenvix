@@ -71,7 +71,7 @@ RIPORTATO); gli errori si leggono a 0x08.
 | --- | --- |
 | 0x00 | identità `0x464E5833` ("FNX3"), solo lettura |
 | 0x04 | versione della CL (1), solo lettura |
-| 0x08 | errori della CL (scrivendo 1 un bit si spegne, gli altri restano): bit 0 corsia PCIS con byte enable parziale (scartata), bit 1 indirizzo PCIS fuori dalla finestra, bit 2 `avvio` dall'OCL con una scrittura PCIS non finita (rifiutato), bit 3 burst non INCR o `AxSIZE` ≠ 6 (scritture scartate, letture 0) |
+| 0x08 | errori della CL (scrivendo 1 un bit si spegne, gli altri restano): bit 0 corsia PCIS con byte enable parziale (scartata), bit 1 indirizzo PCIS fuori dalla finestra, bit 2 `avvio` dall'OCL con una scrittura PCIS non finita (rifiutato), bit 3 burst non INCR o `AxSIZE` ≠ 6 (scritture scartate, letture 0). **Solo nella CL della v4:** bit 4 una richiesta persa in un reset dei soli core (0x30). Nella CL della v4 i bit 2 e 4 contano anche le scritture PCIS già prese dalla porta e ferme nella coda fra i due clock, prima del ponte |
 | 0x0C | parole scritte dal PCIS (contatore a 32 bit, solo lettura; 0 dopo il reset) |
 | 0x10 | indirizzo indiretto (`h_addr`) |
 | 0x14 | dato indiretto da scrivere, parte bassa (bit 31-0) |
@@ -79,11 +79,22 @@ RIPORTATO); gli errori si leggono a 0x08.
 | 0x1C | comando: scrivendo 1 si scrive il dato all'indirizzo; scrivendo 0 si legge |
 | 0x20 | dato letto, parte bassa (bit 31-0) |
 | 0x24 | dato letto, parte alta (bit 63-32) |
+| 0x30 | **solo nella CL della v4** (in quella della fase 3 legge 0): reset dei soli core. Bit 0 = 1 tiene ferma nel reset la macchina con i core; il ponte e lo scambio fra le FPGA vanno avanti. L'host scrive 1 e lo rilegge, scrive 0 e lo rilegge, con lo scambio spento e tutte le FPGA ferme. Svuota anche le code fra i due clock |
+| 0x34 | **solo nella CL della v4**, sola lettura: il clock dei core, che è diverso da quello delle porte (vedi sotto). Bit 0 = 1 il lato dei core è acceso; bit 1 = 1 il suo clock si è perso; bit 31-16 la frequenza con cui è costruito, in decimi di MHz (2000 = 200 MHz). Risponde sempre, anche con i core fermi |
 | 0x40 + 4k (k 0-15) | registro k della macchina (`h_addr` = 0x8000_0000 + k), parte bassa, con un solo accesso |
+| 0x200-0x3FF | **solo nella CL della v4:** i registri dello scambio fra le FPGA, che non passano dal ponte (`docs/rtl-fpga/scambio-pcim/SCAMBIO.md`) |
 | altro | legge 0, una scrittura non fa niente |
 
 Gli offset stanno in un solo posto per lingua: `localparam` in `fnx_cl.sv`, `#define` in
 `lab/rtl-fpga/fase3/host/fnx_cl_mappa.h`; `test_cl.py` (`prova_mappa`) li confronta fra loro e con questa tabella.
+
+**I due clock della CL della v4** (E3, `docs/rtl-fpga/cl-v4-clock/`). Le porte di AWS e lo scambio fra le FPGA vanno a 250 MHz; il ponte e i core alla frequenza scelta quando si costruisce il circuito. In mezzo ci sono delle code: per l'host non cambia niente, tranne questo.
+1. **Prima di usare la macchina** si legge 0x34 finché il bit 0 è 1 (di solito 0,1 ms, al più 0,4; dopo 1 ms il clock non c'è), e si controlla la frequenza.
+2. **Dopo ogni DMA** (letture e scritture dalla finestra PCIS) si legge 0x34. Se il bit 1 è 1 il clock dei core si è perso e i risultati si buttano: le letture della finestra PCIS danno tutti 1, le scritture non arrivano, e il DMA dice lo stesso che è andato tutto bene, perché la shell non passa l'errore all'host. I registri del ponte leggono `0xBAADC1DF`; 0x34 e i registri dello scambio rispondono come sempre. Come si riparte: `lab/rtl-fpga/cl-v4-clock/README.md`.
+3. **Eccezione, che 0x34 non fa vedere:** se il clock si ferma ma il suo generatore dice ancora di essere agganciato, il bit 0 resta 1 e le letture non rispondono. L'host deve quindi avere un tempo massimo su ogni lettura; la shell di AWS chiude da sola quelle rimaste aperte troppo a lungo.
+
+La CL della v4 è `lab/rtl-fpga/core-v4-shell/rtl/` (ponte `fnx4_cl.sv`). Nella sua macchina la zona 6 di `h_addr` legge 0: era dell'anello di prova, che non c'è più. I nomi di 0x30, di 0x34 e del bit 4 non sono ancora
+in `fnx_cl_mappa.h`: li aggiunge il lavoro sul programma host.
 
 ## 3. La finestra PCIS (BAR4 e XDMA, AXI4 a 512 bit)
 

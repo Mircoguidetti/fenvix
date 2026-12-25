@@ -33,7 +33,7 @@ struct Lot { int channel; uint16_t run; uint32_t k; int lines; std::vector<uint3
 struct Channel { int s, d; uint16_t at_d, at_s; int copies, credits, left; };
 
 struct Bench {
-  Conf c; Rng rng; Memory mem; std::unique_ptr<Module> x{new Module};
+  Conf c; Rng rng; Memory mem; std::unique_ptr<Module> x;
   fnxs_host h{}; std::unique_ptr<peers> ps{new peers};
   std::vector<Channel> channels; std::map<uint16_t, int> at_d[9], at_s[9]; std::deque<Lot> expected[9][9];
   std::multimap<uint64_t, std::pair<int, uint16_t>> owed[9];    // credits to give back: when, to whom, number
@@ -42,6 +42,7 @@ struct Bench {
 
   Bench(const Conf &c_, uint64_t seed) : c(c_), rng(seed * 104729 + 7), mem(9 * ((size_t)2048 << c_.a) + 4096, 0x4000000000ull, rng) {
     mem.t = c.t; Verilated::randReset(2); Verilated::randSeed((int)(seed % 2000000000) + 1);
+    x.reset(new Module);                     // after the seed: the registers without a reset start at random
     std::vector<int> o{0, 1, 2, 3, 4, 5, 6, 7, 8}; std::shuffle(o.begin(), o.end(), rng.g);        // the zones in random order and with holes: a wrong address is seen
     h.n = h.all = c.n; h.a = c.a; h.pos0 = POS0;
     peers_init(ps.get()); ps->pos0 = POS0;

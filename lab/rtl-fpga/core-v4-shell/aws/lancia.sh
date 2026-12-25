@@ -2,6 +2,9 @@
 # Sintesi di prova del core v4 su una m7i.4xlarge (fatto da fai_aws.py da fase3/aws/lancia.sh: non si cambia a mano). Da eseguire in AWS CloudShell
 # (us-east-1) da Mirco, con i suoi permessi. Piano: docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md.
 # Uso:  export FNX_SHA=<commit> FNX_EMAIL=<email per il budget, facoltativa>
+#       export FNX_CORE_X=<core> FNX_CORE_Y=<core> FNX_PAROLE=<parole di memoria per core> FNX_MASCHERA="<quello che stampa memory_mask.py>"
+#       export FNX_MHZ=<frequenza dei core in MHz, da 170 a 250: le porte di AWS restano a 250>
+#       export FNX_MMCM_CASCADE=1        solo se una corsa prima si è fermata perché Vivado non riesce a piazzare il generatore del clock
 #       curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
 # Cosa fa: scarica i file della corsa al commit, legge i tempi da tetto.sh, prepara uno user-data piccolo (i due freni,
 # poi scarica sulla_macchina.sh al commit e ne controlla lo sha256; gli altri file li controlla sulla_macchina.sh con
@@ -20,11 +23,40 @@ TIPO=m7i.4xlarge; ETI=fnx-prova; VAL=core-v4-sintesi; DISCO_GB=200
 URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
 P=lab/rtl-fpga/core-v4-shell
 W=${FNX_CARTELLA:-$HOME}/fnx-v4-$(date -u +%Y%m%d-%H%M%S); mkdir -p $W/carico; cd $W
+python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina o la frequenza dei core manca o non va bene: non accendo niente"; exit 1; }
+import os, re, sys
+cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz')
+v = {k: os.environ.get(k, '') for k in cosa}
+bad = [f'manca {k} ({x}), con export' for k, x in cosa.items() if not v[k]]
+bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k not in ('FNX_MASCHERA', 'FNX_MHZ') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
+m = re.fullmatch(r"2048'h([0-9a-f]{1,512})", v['FNX_MASCHERA'])
+bad += [f"FNX_MASCHERA={v['FNX_MASCHERA'][:40]}: ci vuole 2048'h e poi cifre esadecimali minuscole"] * (not m and bool(v['FNX_MASCHERA']))
+bad += [f"FNX_MHZ={v['FNX_MHZ']}: ci vuole un numero con al più un decimale, come 200 o 187.5"] * (not re.fullmatch(r'[1-9][0-9]{2}([.][1-9])?', v['FNX_MHZ']) and bool(v['FNX_MHZ']))
+c = os.environ.get('FNX_MMCM_CASCADE', '')
+bad += [f'FNX_MMCM_CASCADE={c}: ci vuole 1, oppure niente'] * (c not in ('', '0', '1'))
+if not bad:
+    x, y, w, mask = int(v['FNX_CORE_X']), int(v['FNX_CORE_Y']), int(v['FNX_PAROLE']), int(m[1], 16)
+    con, uram = bin(mask).count('1'), x * y + bin(mask).count('1') * max(1, w // 16384)
+    bad += [f'{x} x {y} core: al massimo 255 per lato e 2048 in tutto'] * (x > 255 or y > 255 or x * y > 2048)
+    bad += [f'{w} parole per core: ci vuole una potenza di 2 fra 1024 e 32768'] * (w not in [1024 << k for k in range(6)])
+    bad += [f'la maschera nomina il core {mask.bit_length() - 1}, ma i core sono {x * y}'] * (mask >> (x * y) != 0)
+    bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
+    bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
+    bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
+    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
+print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
+sys.exit(bool(bad))
+EOP
 echo "== 1. file della corsa al commit $FNX_SHA"
 # file che la macchina scarica e controlla (percorsi dalla radice del repo); sulla_macchina.sh lo controlla lo user-data
 FILE="$P/aws/tetto.sh
   $P/aws/rapporti.tcl
-  lab/rtl-fpga/fase3/f2/fnx_cl_f2.sv
+  $P/aws/make_clock.py
+  $P/aws/kit_clock.py
+  $P/aws/check_crossings.tcl
+  $P/rtl/fnx_cl_f2.sv
+  $P/rtl/fnx4_sizes.vh
+  $P/rtl/fnxk_clock_cfg.vh
   lab/rtl-fpga/fase3/f2/fnx_cl_f2_defines.vh
   lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v
   lab/rtl-fpga/fase3/rtl/fnx_nodo.sv
@@ -34,13 +66,46 @@ FILE="$P/aws/tetto.sh
   lab/rtl-fpga/core-v4/rtl/fnx4_raccolta.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_consegna.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
-  $P/rtl/fnx4_anello.sv
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_receive.sv
+  lab/rtl-fpga/scambio-pcim/rtl/fnxs_exchange.sv
+  lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv
+  lab/rtl-fpga/exchange-shell/rtl/exchange_ocl_tap.sv
+  lab/rtl-fpga/exchange-shell/rtl/exchange_shell.sv
+  $P/rtl/fnxk_cross.sv
+  $P/rtl/fnxk_control.sv
+  $P/rtl/fnxk_flush.sv
+  $P/rtl/fnxk_crossing.sv
+  $P/rtl/fnxk_clock.sv
   $P/rtl/fnx4_per_cl.sv
   $P/rtl/fnx4_cl.sv"
 for f in $FILE $P/aws/sulla_macchina.sh; do
   # FNX_LOCALE=<radice del repo>: copia locale, solo per le prove su questa macchina (test_aws_finto.sh, test_macchina.sh)
   if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/$f" carico/; else curl -fsSL "$URL/$f" -o carico/$(basename $f); fi
 done
+python3 - carico <<'EOP' || { echo "ERRORE: il circuito da spedire non è quello con lo scambio: non accendo niente"; exit 1; }
+import glob, re, sys
+code = {f.rpartition('/')[2]: re.sub(r'//[^\n]*|/\*.*?\*/', ' ', open(f).read(), flags=re.S) for f in glob.glob(sys.argv[1] + '/*.*v*')}
+bad = [] if re.search(r'\bexchange_shell\s+u_exchange\s*\(', code.get('fnx_cl_f2.sv', '')) else ['fnx_cl_f2.sv non contiene lo scambio (exchange_shell u_exchange)']
+bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive') if not re.search(rf'\bmodule\s+{m}\b', code.get(m + '.sv', ''))]
+bad += [f'{f} è vuoto o non ha un modulo' for f, x in code.items() if f.endswith(('.sv', '.v')) and not re.search(r'\bmodule\s+\w', x)]
+bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
+bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
+bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
+bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
+bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK')
+        if not re.search(rf'\b{n} = `FNX4_{n}\b', code.get('fnx_cl_f2.sv', '')) or len(re.findall(rf'^`define FNX4_{n} \S', code.get('fnx4_sizes.vh', ''), re.M)) != 1]
+bad += [f'fnx_cl_f2.sv non contiene {m} {u}' for m, u in (('fnxk_clock', 'u_clock'), ('fnxk_crossing', 'u_crossing')) if not re.search(rf'\b{m}\s+#\(.*\)\s*{u}\s*\(', code.get('fnx_cl_f2.sv', ''))]
+bad += [f'{m}.sv non è fra i file' for m in ('fnxk_clock', 'fnxk_cross', 'fnxk_crossing', 'fnxk_control', 'fnxk_flush') if not re.search(r'\bmodule\s+fnxk_', code.get(m + '.sv', ''))]
+bad += [f'{f} contiene un modello di prova del generatore del clock' for f, x in code.items() if re.search(r'\bmodule\s+(MMCME4_ADV|BUFG)\b', x)]
+bad += [f'fnx_cl_f2.sv non prende {n} da fnxk_clock_cfg.vh' for n in ('CROSSING', 'MULT', 'DIV', 'MHZ10')
+        if '`FNXK_' + n not in code.get('fnx_cl_f2.sv', '') or len(re.findall(rf'^`define FNXK_{n} \S', code.get('fnxk_clock_cfg.vh', ''), re.M)) != 1]
+print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no, e i core hanno il loro clock')
+sys.exit(bool(bad))
+EOP
+mkdir -p clock; python3 carico/make_clock.py --mhz $FNX_MHZ --out clock && python3 carico/make_clock.py --check --out clock && grep -q '^create_generated_clock -name clk_core ' clock/cl_timing_user.xdc \
+  || { echo "ERRORE: il generatore del clock non sa fare $FNX_MHZ MHz, o mancano i vincoli per Vivado: non accendo niente"; exit 1; }
 for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN; do
   grep -qE "^$v=[0-9]+$" carico/tetto.sh || { echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }
 done
@@ -56,6 +121,7 @@ cat > user-data.sh <<EOF
 # Sintesi del core v4: user-data di lancia.sh (root). Prima i due freni, poi sulla_macchina.sh al commit, se lo sha256 torna.
 export TETTO_MIN=$TETTO_MIN FNX_SHA=$FNX_SHA FNX_T0=\$(date +%s)
 export FNX_IMPRONTE="$IMPRONTE"
+export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}
 shutdown -h +\$TETTO_MIN "core-v4-sintesi: tetto"
 nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
 D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D

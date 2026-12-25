@@ -1,0 +1,21 @@
+# GitHub Actions run 51620239675, commit 889d1d62, job 3x3-faults-1 (all_3x3.sh faults-1), up to the lists of faults
+3x3/short.hex: code 1072 bytes, 6 cores, 2 laps, 32 repetitions, total 60
+loaded in 0.8 s: VCPL 3350, 8 FPGAs, 288 cores, 320296 instructions, 13847 registers, 780 memories; 145 words to load; from cycle 0
+test_done at cycle 83474 (83329 after the reset fell)
+83479 cycles in 72.0 s, 1159.0 per second; registers changed 9121 of 13847, memories changed 645 of 780
+@               83334: Test passed
+Finished after 83334 cycles in 16.489 seconds (5.054)
+N4A4 SIZE 8192 max_addr 8159 letture 11952 scritture 5416 ultimo_ciclo_scrittura 82999 impronta_scritture 14c98e94413dfbd0 impronta_64KiB 3176adb0bb1df883
+Verilator, FnxTop: 83479 cycles in 16.0 s; test_done at cycle 83474 (83329 after the reset fell), value 1
+EQUAL: 83479 cycles from cycle 0 (reference 0), 43 outputs, 23 of them change; test_done at cycle 83474 (reference 83474), value 1
+EQUAL: 83331 cycles from cycle 144 (reference 4), 40 outputs, 19 of them change; test_done at cycle 83474 (reference 83334), value 1
+EQUAL after 83479 cycles: 13715 registers and 780 memories (5797 not all zero), 43 outputs; removed by the compiler 0; only in the program (reads done one cycle early) 132; only in Verilator 122430; 155 s
+83479 cycles: change 9003 of 13715 registers of the chip, 645 of 780 memories
+in the 6 cores: registers that change, lowest 54.7% (core 0), median 56.5%, highest 56.5% (core 1); core 0: 711 of 1300
+outside the cores: 4621 of 5915 registers, 309 of 444 memories
+3ba50e7005f14caba57237b4cb9d8e0109db47fee717aeffd5351d1e78b6ea88  3x3/short.hex
+449c132431914ee0bfa6eca06d44d731ab84c1fb90b7d0c9a59c40de35a1f5ca  3x3/short.bus
+847ed4f4766cdb385648d0cd0b633d4e1e5c545a8681c7c4a4fd48369b999c2f  3x3/short.txt
+906310a28ca629ddada49b63a442a299cc040f50c2d17349c50c90fa03e55838  3x3/short.state
+2 of 12 changed instructions seen; 6976 words of the program read over the bus
+19 of 50 changed instructions seen; 6976 words of the program read over the bus

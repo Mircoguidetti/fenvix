@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The tests of the CL with the v4 core and the exchange (docs/rtl-fpga/cl-v4-exchange/PIANO.md §4).
    run_tests.py [--part K/N] [--processes 4] [--save] [--quick] [group | group:seed ...]
-Groups: lint bridge reset port, the core with the URAMs alone (model pair random whole: bench/core_alone.py), and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
+Groups: lint bridge reset port, the core with the URAMs alone (model pair pair-e2 random whole: bench/core_alone.py), and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
 --part: only a share of the programs, for machines that work together (.github/workflows/cl-v4-exchange.yml). --save: writes results/tests.txt.
 --quick, for the faults: shorter benches, and it stops at the first thing that is wrong.
 Before: `bash lab/rtl-fpga/installa.sh`, `source` its ambiente.sh, `bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh`, and sdk/userspace of aws-fpga
@@ -20,7 +20,7 @@ import bridge  # noqa: E402
 import cl_cores  # noqa: E402
 import make_rtl  # noqa: E402
 
-ALONE = ('lint', 'bridge', 'reset', 'port', 'model', 'pair', 'random', 'whole')
+ALONE = ('lint', 'bridge', 'reset', 'port', 'model', 'pair', 'pair-e2', 'random', 'whole')
 FEW = ('quarters', 'limiti', 'periodi corti', 'errori', 'rifiuti')      # groups of prove4.py for the faults, before the long ones
 CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
 MUST_FAIL = ('no rst', 'full no rst')
@@ -45,7 +45,7 @@ def core_alone(circuit, args):
 def alone(group, pool, shares, quick, processes):
     k, n = shares
     if group == 'lint':
-        r = subprocess.run(['bash', os.path.join(HERE, 'lint.sh'), cl_cores.RTL], capture_output=True, text=True)
+        r = subprocess.run(['bash', os.path.join(HERE, 'lint.sh'), cl_cores.RTL or ''], capture_output=True, text=True)
         say(r.returncode == 0, 'lint', (r.stdout or r.stderr).strip()[:600].replace('\n', '; '))
     elif group == 'bridge' and k == 0:
         good, text = bridge.old_tests(('--caso', '1') if quick else ())
@@ -53,7 +53,7 @@ def alone(group, pool, shares, quick, processes):
     elif group == 'whole' and k == 0:
         good, text = core_alone('random whole', ['--only', 'quarters'])
         say(not good and '20 programs, 20 wrong (20 because the circuit differs)' in text and 'does not build' not in text, 'fault, a row at random when LLD and LST meet on it', text[:300])
-    elif group in ('model', 'pair', 'random'):
+    elif group in ('model', 'pair', 'pair-e2', 'random'):
         for only in (FEW, ('densi', 'senza memoria')) if quick else ((),):
             good, text = core_alone(group, ['--part', f'{k}/{n}', '--processes', str(processes), *(['--first'] if quick else []), *(['--only', *only] if only else [])])
             say(good, f'the core alone, {group}', text[:900])
@@ -101,7 +101,7 @@ def main():
     groups = a.groups or [*ALONE, 'cores', 'rest']
     t0 = time.time()
     bad = make_rtl.check()
-    say(not bad, 'make_rtl.py --check', '; '.join(bad) or 'the generated files, and those of the other folders, as they should be')
+    say(not bad, 'make_rtl.py --check', '; '.join(bad) or 'the files of the CL and of the tests, as they should be')
     if bad:
         sys.exit(1)
     wanted = [g for g in names if g in groups or 'cores' in groups and g in CORES or 'rest' in groups and g not in CORES]

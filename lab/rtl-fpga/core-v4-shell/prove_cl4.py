@@ -1,4 +1,7 @@
-"""Prove della CL con il core v4 e l'anello (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §3.1).
+"""FERMA dal 24/12/2026: la CL non ha più l'anello, ha lo scambio fra FPGA. Le prove di oggi sono in lab/rtl-fpga/cl-v4-exchange/run_tests.py
+(quale prova ha preso il posto di quale: docs/rtl-fpga/cl-v4-exchange/RISULTATI.md §2). Il testo resta per la storia della sintesi del 24/12.
+
+Prove della CL con il core v4 e l'anello (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §3.1).
 
   specchio   programmi a specchio: i lotti di stato girano nell'anello
   fermata    una FPGA con la fermata (verso sé stessa e l'host), uscite, maschera a zero e maschera che ferma
@@ -11,7 +14,10 @@
 
 Uso: python3 prove_cl4.py [prova ...] [--processi 4]     (senza nomi: tutte)
 """
-import argparse
+import sys
+sys.exit('prove_cl4.py is no longer run: the CL has the exchange, not the test ring. Run lab/rtl-fpga/cl-v4-exchange/run_tests.py')
+
+import argparse  # noqa: E402
 import collections
 import multiprocessing
 import os
