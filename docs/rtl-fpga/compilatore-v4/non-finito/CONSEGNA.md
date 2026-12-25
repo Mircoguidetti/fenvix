@@ -18,7 +18,7 @@ Tutto sta in `lab/rtl-fpga/compilatore-v4/`: non c'è più codice da ricostruire
 1. Quando GitHub Actions finisce: chiudere le righe `NOT SEEN` con una prova o un motivo in `mutants.txt`, e mettere i log in `risultati/`.
 2. Chi ha la CL mette la maschera di `memory_mask.py` nei comandi della sintesi: oggi è tutta a 1.
 
-`XRCV`, scadenze e formato v4 aspettano il risultato della sintesi, e **non partono finché Mirco non riapre** (25/12: i lavori in corso finiscono, niente di nuovo). Prima del formato v4 entra l'innesto delle memorie da file (`docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-memorie.md` sul ramo `claude/agenti`): cambia gli stessi file.
+`XRCV`, scadenze e formato v4 (A3) li fa un'altra sessione, dopo l'innesto A delle memorie da file e **quando Mirco riapre**: tutto in [`../PASSAGGIO.md`](../PASSAGGIO.md).
 
 ## La cartella `unfinished/`
 `lab/rtl-fpga/compilatore-v4/unfinished/` è il lavoro com'era il 24/12/2026: le correzioni del giro 9 e i lotti prima dell'unione. **Non serve più**: tutto è nel codice. Resta perché niente si cancella senza il sì di Mirco.
