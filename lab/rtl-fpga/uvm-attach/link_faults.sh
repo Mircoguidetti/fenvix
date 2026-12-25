@@ -27,7 +27,7 @@ LIST=$({
   for q in 4 25 60; do for k in lost twice old dirty; do echo "$k $q - 1 30000 60000"; done; done
   echo "lost 11 - 1 60000 60000"
   for q in 3 24 60; do echo "die $q - 1 60000 60000"; done
-  echo "killed 12 - 1 60000 60000"; echo "frozen 12 - 1 60000 60000"
+  for q in 4 12 25; do echo "killed $q - 1 60000 60000"; echo "frozen $q - 1 60000 60000"; done       # seconds
   for q in 4 25 60; do
     for m in t0/c_head t0/d_head t5/d_head u_mem/event_q u_mem/head; do for k in swapped double shifted; do echo "$k $q $m 0 60000 60000"; done; done
     for m in t0/c_wp t0/d_wp t5/d_wp u_mem/ep; do for k in more fewer; do echo "$k $q $m 0 60000 60000"; done; done

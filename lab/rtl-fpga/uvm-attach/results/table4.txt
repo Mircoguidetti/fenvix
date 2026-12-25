@@ -1,82 +1,102 @@
 9 checks passed
-UVM times multiplied by 1.807
+UVM times multiplied by 1.768
 
-1 agents, 3 repetitions, 133560 cycles, one stop every 1237, 2.03 trips a stop (one more in the calculation), bytes per cycle up 6.61 down 5.60, load 2.45-2.54
-  (d) processor time: 0.973 [0.928 - 0.994] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.62-5.35, worst 4.61-5.34; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.36-2.78, worst 2.36-2.77; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.82-3.31, worst 2.82-3.30; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.45-5.19, worst 4.44-5.18; at least 4x: yes
-  (a) work at the stops: 0.914 [0.804 - 0.937] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.63-5.36, worst 4.62-5.35; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.37-2.78, worst 2.37-2.78; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.83-3.31, worst 2.82-3.31; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.46-5.21, worst 4.46-5.20; at least 4x: yes
+1 agents, 5 repetitions, 133560 cycles, one stop every 1237, 2.03 trips a stop (one more in the calculation), bytes per cycle up 6.61 down 5.60, load 2.45-2.68
+  (d) processor time: 0.930 [0.908 - 0.972] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.62-5.36, worst 4.62-5.35; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.37-2.78, worst 2.36-2.78; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.53-2.97, worst 2.53-2.96; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 3.37x: middle 2.82-3.31, worst 2.82-3.31; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.93-4.60, worst 3.92-4.58; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.46-5.20, worst 4.45-5.19; at least 4x: yes, 2.45x: yes
+  (a) work at the stops: 0.824 [0.787 - 0.917] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.64-5.38, worst 4.62-5.36; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.37-2.79, worst 2.37-2.78; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.54-2.98, worst 2.53-2.97; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 3.37x: middle 2.83-3.33, worst 2.82-3.31; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.96-4.63, worst 3.94-4.60; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.49-5.25, worst 4.46-5.21; at least 4x: yes, 2.45x: yes
   Verilator 9.27 kHz, engine 5.5x: 4x holds with UVM up to 5.82 us per cycle
-  Verilator 9.27 kHz: 4x needs an engine of 4.74x
+  Verilator 9.27 kHz: 4x needs an engine of 4.73x
   Verilator 19.96 kHz, engine 5.5x: 4x holds with UVM up to 2.68 us per cycle
-  Verilator 19.96 kHz: 4x needs an engine of 4.90x
+  Verilator 19.96 kHz: 4x needs an engine of 4.89x
 
-4 agents, 3 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 7.35 down 6.09, load 2.31-2.77
-  (d) processor time: 1.354 [1.285 - 1.386] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.55-5.36, worst 4.55-5.35; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.34-2.84, worst 2.34-2.84; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.78-3.37, worst 2.78-3.37; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.33-5.22, worst 4.32-5.21; at least 4x: yes
-  (a) work at the stops: 1.240 [1.124 - 1.287] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.57-5.38, worst 4.56-5.38; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.35-2.85, worst 2.34-2.85; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.79-3.39, worst 2.79-3.38; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.36-5.27, worst 4.35-5.25; at least 4x: yes
+4 agents, 5 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 7.35 down 6.09, load 2.15-2.77
+  (d) processor time: 1.278 [1.252 - 1.356] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.56-5.38, worst 4.55-5.36; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.34-2.85, worst 2.34-2.84; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.50-3.04, worst 2.49-3.03; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 3.37x: middle 2.79-3.38, worst 2.78-3.37; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.85-4.66, worst 3.83-4.63; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.35-5.25, worst 4.33-5.22; at least 4x: yes, 2.45x: yes
+  (a) work at the stops: 1.154 [1.100 - 1.259] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.58-5.40, worst 4.57-5.38; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.35-2.86, worst 2.34-2.85; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.51-3.05, worst 2.50-3.04; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 3.37x: middle 2.80-3.40, worst 2.79-3.39; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.88-4.70, worst 3.86-4.67; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.39-5.30, worst 4.36-5.26; at least 4x: yes, 2.45x: yes
   Verilator 9.27 kHz, engine 5.5x: 4x holds with UVM up to 5.78 us per cycle
-  Verilator 9.27 kHz: 4x needs an engine of 4.80x
+  Verilator 9.27 kHz: 4x needs an engine of 4.78x
   Verilator 19.96 kHz, engine 5.5x: 4x holds with UVM up to 2.66 us per cycle
-  Verilator 19.96 kHz: 4x needs an engine of 5.03x
+  Verilator 19.96 kHz: 4x needs an engine of 5.01x
 
-8 agents, 3 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 8.30 down 6.99, load 2.24-2.62
-  (d) processor time: 1.564 [1.532 - 1.602] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.52-5.51, worst 4.51-5.50; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.32-3.03, worst 2.32-3.02; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.75-3.58, worst 2.75-3.58; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.26-5.51, worst 4.25-5.50; at least 4x: yes
-  (a) work at the stops: 1.536 [1.392 - 1.718] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.52-5.51, worst 4.49-5.47; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.32-3.03, worst 2.31-3.01; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.76-3.59, worst 2.74-3.56; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.27-5.52, worst 4.22-5.45; at least 4x: yes
+8 agents, 5 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 8.30 down 6.99, load 2.24-2.62
+  (d) processor time: 1.531 [1.499 - 1.568] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.52-5.51, worst 4.51-5.50; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.32-3.03, worst 2.32-3.03; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.48-3.23, worst 2.47-3.23; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 3.37x: middle 2.76-3.59, worst 2.75-3.58; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.79-4.91, worst 3.78-4.90; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.27-5.53, worst 4.26-5.51; at least 4x: yes, 2.45x: yes
+  (a) work at the stops: 1.449 [1.362 - 1.681] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.53-5.53, worst 4.50-5.48; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.33-3.04, worst 2.31-3.02; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.48-3.24, worst 2.47-3.21; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 3.37x: middle 2.76-3.60, worst 2.74-3.57; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.81-4.94, worst 3.76-4.87; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.30-5.56, worst 4.23-5.46; at least 4x: yes, 2.45x: yes
   Verilator 9.27 kHz, engine 5.5x: 4x holds with UVM up to 5.73 us per cycle
   Verilator 9.27 kHz: 4x needs an engine of 4.83x
   Verilator 19.96 kHz, engine 5.5x: 4x holds with UVM up to 2.63 us per cycle
-  Verilator 19.96 kHz: 4x needs an engine of 5.11x
+  Verilator 19.96 kHz: 4x needs an engine of 5.10x
 
-14 agents, 2 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 9.73 down 8.35, load 2.36-2.48
-  (d) processor time: 1.933 [1.859 - 2.008] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.45-5.74, worst 4.44-5.62; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.29-3.33, worst 2.29-3.21; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.71-3.92, worst 2.71-3.78; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.16-5.96, worst 4.14-5.73; at least 4x: yes
-  (a) work at the stops: 1.809 [1.731 - 1.887] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.47-5.77, worst 4.46-5.65; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.30-3.34, worst 2.30-3.23; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.72-3.95, worst 2.72-3.81; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.19-6.02, worst 4.17-5.79; at least 4x: yes
+14 agents, 5 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 9.73 down 8.35, load 2.36-2.74
+  (d) processor time: 1.882 [1.806 - 1.964] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.46-5.75, worst 4.45-5.63; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.30-3.33, worst 2.29-3.21; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.45-3.55, worst 2.44-3.42; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.37x: middle 2.72-3.93, worst 2.71-3.79; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.71-5.34, worst 3.70-5.14; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.17-5.99, worst 4.15-5.75; at least 4x: yes, 2.45x: yes
+  (a) work at the stops: 1.792 [1.694 - 1.846] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.47-5.77, worst 4.46-5.66; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.30-3.34, worst 2.30-3.23; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.45-3.56, worst 2.45-3.44; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.37x: middle 2.73-3.95, worst 2.72-3.82; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.73-5.38, worst 3.72-5.19; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.19-6.03, worst 4.18-5.81; at least 4x: yes, 2.45x: yes
   Verilator 9.27 kHz, engine 5.5x: 4x holds with UVM up to 5.64 us per cycle
-  Verilator 9.27 kHz: 4x needs an engine of 4.90x
+  Verilator 9.27 kHz: 4x needs an engine of 4.89x
   Verilator 19.96 kHz, engine 5.5x: 4x holds with UVM up to 2.59 us per cycle
-  Verilator 19.96 kHz: 4x needs an engine of 5.25x
+  Verilator 19.96 kHz: 4x needs an engine of 5.24x
 
-22 agents, 2 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 11.66 down 10.17, load 2.92-2.96
-  (d) processor time: 2.399 [2.370 - 2.428] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.37-5.66, worst 4.37-5.51; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.26-3.30, worst 2.26-3.14; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.66-3.88, worst 2.66-3.69; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.03-5.81, worst 4.03-5.52; at least 4x: yes
-  (a) work at the stops: 2.275 [2.246 - 2.304] us per cycle
-    Verilator 9.27 kHz, engine 5.5x: middle 4.39-5.70, worst 4.39-5.54; at least 4x: yes
-    Verilator 19.96 kHz, engine 2.8x: middle 2.27-3.32, worst 2.27-3.16; at least 4x: no
-    Verilator 19.96 kHz, engine 3.37x: middle 2.67-3.91, worst 2.67-3.71; at least 4x: no
-    Verilator 19.96 kHz, engine 5.5x: middle 4.06-5.88, worst 4.05-5.58; at least 4x: yes
+22 agents, 5 repetitions, 133635 cycles, one stop every 1020, 2.02 trips a stop (one more in the calculation), bytes per cycle up 11.66 down 10.17, load 2.54-2.96
+  (d) processor time: 2.289 [2.084 - 2.375] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.39-5.69, worst 4.38-5.52; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.27-3.32, worst 2.26-3.15; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.41-3.53, worst 2.41-3.34; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.37x: middle 2.67-3.90, worst 2.67-3.70; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.63-5.26, worst 3.61-4.97; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.06-5.87, worst 4.04-5.54; at least 4x: yes, 2.45x: yes
+  (a) work at the stops: 2.207 [1.989 - 2.324] us per cycle
+    Verilator 9.27 kHz, engine 5.5x: middle 4.40-5.71, worst 4.38-5.54; at least 4x: yes, 2.45x: yes
+    Verilator 19.96 kHz, engine 2.8x: middle 2.27-3.33, worst 2.27-3.15; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.0x: middle 2.42-3.54, worst 2.41-3.35; at least 4x: no, 2.45x: open
+    Verilator 19.96 kHz, engine 3.37x: middle 2.68-3.92, worst 2.67-3.71; at least 4x: no, 2.45x: yes
+    Verilator 19.96 kHz, engine 4.8x: middle 3.64-5.29, worst 3.62-4.99; at least 4x: open, 2.45x: yes
+    Verilator 19.96 kHz, engine 5.5x: middle 4.08-5.91, worst 4.05-5.57; at least 4x: yes, 2.45x: yes
   Verilator 9.27 kHz, engine 5.5x: 4x holds with UVM up to 5.54 us per cycle
-  Verilator 9.27 kHz: 4x needs an engine of 4.99x
+  Verilator 9.27 kHz: 4x needs an engine of 4.97x
   Verilator 19.96 kHz, engine 5.5x: 4x holds with UVM up to 2.54 us per cycle
-  Verilator 19.96 kHz: 4x needs an engine of 5.45x
+  Verilator 19.96 kHz: 4x needs an engine of 5.40x

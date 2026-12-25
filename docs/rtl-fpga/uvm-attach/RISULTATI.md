@@ -7,10 +7,10 @@
 | Il motore fa le stesse cose di Verilator? | **Sì**, tutti i registri e le uscite a ogni ciclo: 11 corse intere sul 3×3, una sul 5×5 |
 | Gli errori sono gli stessi del banco di oggi? | **Sì**, 43 corse su 43, 28 con i 7 guasti del chip, più una chiusa da UVM al limite di 50 errori |
 | Fermarsi e ripartire cambia qualcosa? | **No**, neanche fermandosi a ogni ciclo |
-| I guasti nel collegamento si vedono? | **Non tutti:** 100 su 124. Gli altri 24 sono dati sbagliati, o pacchetti scambiati fra due core (sezione 4) |
-| Quanto costa UVM da solo? | con 22 agenti **1,33 µs per ciclo** qui, **2,40** riportati alla macchina di ieri, contro i 10,5 della regola prudente di ieri |
-| Con un motore a 5,5× si arriva a 4×, banco compreso? | **Sì sulla carta**, da 1 a 22 agenti. Con 22 di poco: 4,03-5,81, nel caso peggiore 4,03 |
-| E con il motore di oggi? | **No**: sulla carta fa 2,7-3,4 volte Verilator, e il 4× non si raggiunge neanche con un agente |
+| I guasti nel collegamento si vedono? | **Non tutti:** 104 su 128. Gli altri 24 sono dati sbagliati, o pacchetti scambiati fra due core (sezione 4) |
+| Quanto costa UVM da solo? | con 22 agenti **1,29 µs per ciclo** qui, **2,29** riportati alla macchina di ieri, contro i 10,5 della regola prudente di ieri |
+| Con un motore a 5,5× si arriva a 4×, banco compreso? | **Sì sulla carta** fino a 14 agenti. **Con 22 è in bilico:** 4,06-5,87, e 3,99 se si prende il peggio di ogni misura |
+| E con il motore di oggi? | **Non è provato con nessuna stima.** Con la vecchia (2,7-3,4 volte Verilator) è no anche con un agente; con la più alta delle nuove (4,8) resta aperto. Il motore deve fare almeno 4,89× con un agente e 5,40× con 22 |
 
 **Questo lavoro da solo non prova il 4×:** toglie il dubbio più grosso sul costo di UVM, ma il motore qui è un modello. Il conto usa la velocità vera di Verilator su lr10, 19,96 kHz, misurata il 25/12.
 
@@ -20,11 +20,12 @@ Piano: `PIANO.md`. Codice: `lab/rtl-fpga/uvm-attach/`. Tutto nel container, 0 �
 - **MISURATO qui:** le prove delle sezioni 2, 3 e 4 e i tempi della sezione 5. Le righe complete, solo conteggi e impronte, sono in `lab/rtl-fpga/uvm-attach/results/`.
 - **Calcolato due volte:** la tabella a 4× (sezione 6), con due programmi senza codice in comune (`table4.py`, `table4.sh`), uguali (`compare4.sh`).
 - **RIPORTATO dal repository:** il costo del banco di oggi e della logica (`../uvm-packets/RISULTATI.md` §4); Verilator su lr10 a 19,96 kHz (`../verilator-lr10/RISULTATI-MISURA.md`, server a 64 core, 25/12); 9,27 kHz, dall'articolo di Parendi.
-- **STIMATO, non nostro lavoro:** 2,8× e 3,4×, quanto fa oggi il motore sulla carta (stesso foglio di Verilator); 5,5× è l'obiettivo. Un viaggio da 10 µs e il 15% in più per la logica sono ipotesi di `uvm-packets`.
+- **STIMATO, non nostro lavoro:** quanto fa oggi il motore sulla carta, 2,8× e 3,37× (stesso foglio di Verilator) e 4,8× (`../lavori-lanciabili/STRADA-5.5x-25-12.md`); 5,5× è l'obiettivo. Un viaggio da 10 µs e il 15% in più per la logica sono ipotesi di `uvm-packets`.
 - **NON verificato:**
   - **che il prodotto arrivi a 4×.** Qui il motore è un modello: la sua velocità non è quella della FPGA e non la riportiamo;
   - il guscio e la FPGA vera: qui i due programmi si parlano con un socket sulla stessa macchina;
   - lr10 intero (97 core): non sta nel container, e aspetta la strada nuova del motore. Il costo di UVM è misurato sul 5×5 e portato su lr10 come stima;
+  - UVM e il banco di oggi sul server dove Verilator fa 19,96 kHz: il conto somma tempi di macchine diverse;
   - un banco diverso dal nostro: il traffico è quello del nostro programma di prova.
 
 ## 1. Che cosa c'è adesso
@@ -74,40 +75,40 @@ Nelle prove sono capitati tutti i motivi di fermata: anello pieno, tabella quasi
 
 **Guasti messi apposta nel collegamento**, con 8 agenti:
 
-| Guasto | Casi | Visti dal collegamento |
-| --- | --- | --- |
-| messaggio perso, doppio, vecchio, rovinato (somma accesa) | 13 | **13** |
-| motore che muore, UVM ucciso, UVM congelato | 5 | **5**, l'altro programma si chiude con un errore |
-| pacchetto perso o di troppo all'ultima fermata (somma accesa) | 8 | **8** |
-| pacchetto perso o di troppo in un anello, somma spenta | 24 | **24** |
-| testata scambiata, doppia o spostata nel suo anello, somma spenta | 45 | **45** |
-| letto prima che sia pronto, somma spenta | 3 | **3** |
-| testata scambiata con quella di un altro core, somma spenta | 8 | 2, gli altri 6 **scoperti** |
-| parole di dati scambiate, doppie o spostate, somma spenta | 18 | 0, **scoperti** tutti |
-| **Totale** | 124 | **100**, 24 scoperti |
+| Guasto | Casi | Visti dal collegamento | Scoperti, e anche UVM non dice niente |
+| --- | --- | --- | --- |
+| messaggio perso, doppio, vecchio, rovinato (somma accesa) | 13 | **13** | – |
+| motore che muore, UVM ucciso, UVM congelato, ognuno in 3 momenti | 9 | **9** | – |
+| pacchetto perso o di troppo all'ultima fermata (somma accesa) | 8 | **8** | – |
+| pacchetto perso o di troppo in un anello, somma spenta | 24 | **24** | – |
+| testata scambiata, doppia o spostata nel suo anello, somma spenta | 45 | **45** | – |
+| letto prima che sia pronto, somma spenta | 3 | **3** | – |
+| testata scambiata con quella di un altro core, somma spenta | 8 | 2, gli altri 6 **scoperti** | 1 |
+| parole di dati scambiate, doppie o spostate, somma spenta | 18 | 0, gli altri 18 **scoperti** | 2 |
+| **Totale** | 128 | **104**, 24 scoperti | 3 |
 
 Le difese sono tre: un tempo massimo di attesa dai due lati; numero, ciclo e somma di controllo in ogni messaggio; e, senza la somma, ogni pacchetto deve avere un ciclo fra la fermata prima e questa, crescente nel suo anello. La terza si prova con la somma spenta, perché sulla FPGA la somma dell'anello non c'è.
 
-**Restano scoperti, con la somma spenta:**
+**Restano scoperti, con la somma spenta.** In 3 casi su 24 non lo dice neanche UVM: sono letture sbagliate del computer, non errori del chip, e passerebbero in silenzio.
 - una parola di **dati** sbagliata con il ciclo giusto: la vede solo UVM, se quel dato lo controlla;
 - un pacchetto di un core letto **al posto di quello di un altro core**, quando i cicli tornano. L'ha trovato il revisore esterno. Le operazioni cambiano, ma il collegamento non lo dice, e se UVM dà un errore lo dà al chip. Vale anche con la somma accesa se lo scambio nasce prima della somma.
 
 **Per il guscio:** una somma per anello, calcolata dove si legge la memoria della FPGA, coprirebbe il primo caso; con dentro anche il nome dell'anello coprirebbe il secondo. È una proposta, non l'abbiamo provata.
 
 ## 5. Quanto costa UVM da solo
-5×5, 22 core, chip acceso nel programma del motore sui processori 0-2, UVM da solo sul processore 3. Da 2 a 3 ripetizioni a ordine alternato, µs per ciclo del chip: mediana, e fra parentesi il più basso e il più alto.
+5×5, 22 core, chip acceso nel programma del motore sui processori 0-2, UVM da solo sul processore 3. 5 ripetizioni a ordine alternato, µs per ciclo del chip: mediana, e fra parentesi il più basso e il più alto.
 (a) è il tempo da quando arriva una risposta a quando è pronta la domanda dopo; (d) è il tempo di processore di **tutto** il programma UVM, dalla fine del reset alla fine.
 
 | Agenti | (a) lavoro alle fermate | (d) tutto il programma UVM | (d) corretto con l'orologio di paragone (entra nel conto) | UVM da solo in `uvm-packets` §4: (a); (c) |
 | --- | --- | --- | --- | --- |
-| 1 | 0,51 [0,45-0,52] | 0,54 [0,51-0,55] | **0,97** [0,93-0,99] | 0,74; 0,32 |
-| 4 | 0,69 [0,62-0,71] | 0,75 [0,71-0,77] | **1,35** [1,29-1,39] | 1,03; 0,43 |
-| 8 | 0,85 [0,77-0,95] | 0,87 [0,85-0,89] | **1,56** [1,53-1,60] | 1,18; 0,53 |
-| 14 | 1,00 [0,96-1,04] | 1,07 [1,03-1,11] | **1,93** [1,86-2,01] | 1,37; 0,67 |
-| 22 | 1,26 [1,24-1,28] | 1,33 [1,31-1,34] | **2,40** [2,37-2,43] | 1,79; 0,83 |
+| 1 | 0,47 [0,45-0,52] | 0,53 [0,51-0,55] | **0,93** [0,91-0,97] | 0,74; 0,32 |
+| 4 | 0,65 [0,62-0,71] | 0,72 [0,71-0,77] | **1,28** [1,25-1,36] | 1,03; 0,43 |
+| 8 | 0,82 [0,77-0,95] | 0,87 [0,85-0,89] | **1,53** [1,50-1,57] | 1,18; 0,53 |
+| 14 | 1,01 [0,96-1,04] | 1,06 [1,02-1,11] | **1,88** [1,81-1,96] | 1,37; 0,67 |
+| 22 | 1,25 [1,12-1,31] | 1,29 [1,18-1,34] | **2,29** [2,08-2,38] | 1,79; 0,83 |
 
-- **(b), il costo che faceva paura, non c'è.** In `uvm-packets`, con chip e UVM nello stesso programma, la differenza fra due corse dava 10,5 µs con 22 agenti, contro 1,8 di lavoro vero: Verilator risvegliava processi di UVM a ogni passo. Qui il chip gira fuori, e tutto il programma UVM costa solo il 5-15% più del lavoro alle fermate.
-- **La correzione.** Il costo del banco di oggi e della logica l'abbiamo misurato ieri su un'altra macchina. Lo stesso programma ("UVM da solo", 22 agenti) lì costava 0,82-0,83 µs per ciclo e qui 0,46: questa macchina è 1,81 volte più veloce. La regola scritta nel piano prima di misurare dice di moltiplicare i nostri tempi per 1,81, ed è quella che entra nel conto.
+- **(b), il costo che faceva paura, non c'è.** In `uvm-packets`, con chip e UVM nello stesso programma, la differenza fra due corse dava 10,5 µs con 22 agenti, contro 1,8 di lavoro vero: Verilator risvegliava processi di UVM a ogni passo. Qui il chip gira fuori, e tutto il programma UVM costa solo il 4-13% più del lavoro alle fermate (mediane).
+- **La correzione.** Il costo del banco di oggi e della logica l'abbiamo misurato ieri su un'altra macchina. Lo stesso programma ("UVM da solo", 22 agenti) lì costava 0,82-0,83 µs per ciclo e qui 0,46: questa macchina è 1,77 volte più veloce. La regola scritta nel piano prima di misurare dice di moltiplicare i nostri tempi per 1,77, ed è quella che entra nel conto.
   La registrazione rifatta qui è lunga 506.137 cicli e 57.799 operazioni, quella di ieri 506.580 e 57.863: differiscono dello 0,1%.
 - Il tempo del modello non dice niente sulla velocità del motore e non lo riportiamo.
 
@@ -129,18 +130,28 @@ Le difese sono tre: un tempo massimo di attesa dai due lati; numero, ciclo e som
 Formula, costo del banco di oggi e della logica: quelli di `uvm-packets`, non cambiati. Nuovi: il costo di UVM (d), i viaggi e i byte misurati qui, e **Verilator su lr10 a 19,96 kHz**. "Mezzo" usa le mediane; "peggiore" la ripetizione più alta di UVM con il banco di oggi alla sua più bassa.
 Ogni casella ha un numero basso, dove anche Verilator può usare i pacchetti con la logica a costo zero, e uno alto. **sì**: anche il più basso arriva a 4×. **no**: neanche il più alto del caso di mezzo ci arriva.
 
-| Agenti | Motore 5,5× (l'obiettivo): mezzo; peggiore | Quanto può costare UVM al massimo, con il motore a 5,5× | Motore più lento che basta per 4× | Motore 3,37× (stima di oggi, alta) | Motore 2,8× (stima di oggi) | 5,5× con il vecchio 9,27 kHz |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | **sì** 4,45-5,19; 4,44-5,18 | 2,68 µs | 4,90× | no 2,82-3,31; 2,82-3,30 | no 2,36-2,78; 2,36-2,77 | **sì** 4,62-5,35; 4,61-5,34 |
-| 4 | **sì** 4,33-5,22; 4,32-5,21 | 2,66 µs | 5,03× | no 2,78-3,37; 2,78-3,37 | no 2,34-2,84; 2,34-2,84 | **sì** 4,55-5,36; 4,55-5,35 |
-| 8 | **sì** 4,26-5,51; 4,25-5,50 | 2,63 µs | 5,11× | no 2,75-3,58; 2,75-3,58 | no 2,32-3,03; 2,32-3,02 | **sì** 4,52-5,51; 4,51-5,50 |
-| 14 | **sì** 4,16-5,96; 4,14-5,73 | 2,59 µs | 5,25× | no 2,71-3,92; 2,71-3,78 | no 2,29-3,33; 2,29-3,21 | **sì** 4,45-5,74; 4,44-5,62 |
-| 22 | **sì** 4,03-5,81; 4,03-5,52 | 2,54 µs | 5,45× | no 2,66-3,88; 2,66-3,69 | no 2,26-3,30; 2,26-3,14 | **sì** 4,37-5,66; 4,37-5,51 |
+| Agenti | Motore a 5,5× (l'obiettivo): mezzo; peggiore fra le ripetizioni | Quanto può costare UVM al massimo, con il motore a 5,5× | Motore più lento che basta per 4× | Con il vecchio 9,27 kHz, motore a 5,5× |
+| --- | --- | --- | --- | --- |
+| 1 | **sì** 4,46-5,20; 4,45-5,19 | 2,68 µs | 4,89× | **sì** 4,62-5,36; 4,62-5,35 |
+| 4 | **sì** 4,35-5,25; 4,33-5,22 | 2,66 µs | 5,01× | **sì** 4,56-5,38; 4,55-5,36 |
+| 8 | **sì** 4,27-5,53; 4,26-5,51 | 2,63 µs | 5,10× | **sì** 4,52-5,51; 4,51-5,50 |
+| 14 | **sì** 4,17-5,99; 4,15-5,75 | 2,59 µs | 5,24× | **sì** 4,46-5,75; 4,45-5,63 |
+| 22 | **sì** 4,06-5,87; 4,04-5,54 | 2,54 µs | 5,40× | **sì** 4,39-5,69; 4,38-5,52 |
 
-- **A 5,5× il 4× c'è con tutti gli agenti, ma con 22 il margine è stretto:** UVM costa 2,40 µs e il limite è 2,54. Con il vecchio 9,27 kHz il limite era 5,5. Un banco più pesante del nostro, o più di 22 agenti, può passarlo.
-- **La correzione ci toglie margine.** Senza moltiplicare per 1,81, cioè se UVM gira su un computer veloce come questo, con 22 agenti il numero più basso è 4,30 e non 4,03.
-- **Con il motore di oggi, no:** sulla carta fa 2,7-2,8× a 210 MHz e 3,2-3,4× a 250 MHz, e così il 4× non si raggiunge neanche con un banco leggero.
-- **Se il motore cambia forma** resta la colonna "motore più lento che basta": con 22 agenti serve almeno 5,45×, con uno 4,90×. La strada studiata il 25/12 (`../lavori-lanciabili/STRADA-5.5x-25-12.md`) arriva sulla carta a 4,7-5,6× a 250 MHz.
+| Agenti | 2,8× (stima vecchia, 210 MHz) | 3× | 3,37× (stima vecchia, 250 MHz) | 4,8× (stima nuova più alta, 250 MHz) |
+| --- | --- | --- | --- | --- |
+| 1 | 2,37-2,78; 4×: no, 2,45×: aperto | 2,53-2,97; 4×: no, 2,45×: sì | 2,82-3,31; 4×: no, 2,45×: sì | 3,93-4,60; 4×: aperto, 2,45×: sì |
+| 4 | 2,34-2,85; 4×: no, 2,45×: aperto | 2,50-3,04; 4×: no, 2,45×: sì | 2,79-3,38; 4×: no, 2,45×: sì | 3,85-4,66; 4×: aperto, 2,45×: sì |
+| 8 | 2,32-3,03; 4×: no, 2,45×: aperto | 2,48-3,23; 4×: no, 2,45×: sì | 2,76-3,59; 4×: no, 2,45×: sì | 3,79-4,91; 4×: aperto, 2,45×: sì |
+| 14 | 2,30-3,33; 4×: no, 2,45×: aperto | 2,45-3,55; 4×: no, 2,45×: aperto | 2,72-3,93; 4×: no, 2,45×: sì | 3,71-5,34; 4×: aperto, 2,45×: sì |
+| 22 | 2,27-3,32; 4×: no, 2,45×: aperto | 2,41-3,53; 4×: no, 2,45×: aperto | 2,67-3,90; 4×: no, 2,45×: sì | 3,63-5,26; 4×: aperto, 2,45×: sì |
+
+Nella seconda tabella c'è il numero di mezzo, e se si arriva a 4× e a 2,45× (il pareggio chiesto a `uvm-packets`).
+
+- **A 5,5× il 4× c'è, ma con 22 agenti è in bilico.** UVM costa 2,29 µs e può costarne al massimo 2,54. Il rapporto fra le due macchine è 1,77 sulle mediane, ma sulle singole ripetizioni va da 1,50 a 1,92: con 1,92 e la ripetizione più alta di UVM viene **3,99**. Con il vecchio 9,27 kHz il limite era circa 5,5 µs.
+- **Le macchine sono tre.** I 19,96 kHz sono di un server AWS, il banco di oggi è della macchina di ieri, UVM è di questa. Quanto costerebbero UVM e il banco su quel server non è misurato. Senza correzione, cioè con UVM veloce come qui, con 22 agenti il numero più basso è 4,31; se però Verilator pagasse i pacchetti come qui e noi come ieri, sarebbe 3,98.
+- **Il motore più lento che basta** è 4,89× con un agente e 5,40× con 22. Contiene il 15% di rallentamento che `uvm-packets` stima per la logica, non misurato.
+- **Dove siamo con il motore, tutto STIMATO** (`../lavori-lanciabili/STRADA-5.5x-25-12.md`): oggi 3,1-3,4× con la stima vecchia dello scambio e 3,7-4,8× con la nuova. La strada consigliata dà 4,3-5,4× a 229,9 MHz, il clock più alto ottenuto, e 4,7-5,6× a 250 MHz, **mai ottenuto**. Quindi con 22 agenti il 4× chiede quasi tutto quello che quella strada promette nel caso migliore.
 - **Dove guadagnare in UVM, se servirà:** quasi tutto il tempo è lavoro alle fermate, cioè leggere per nome i posti degli anelli, controllarli e dare le operazioni allo scoreboard. Non l'abbiamo ancora alleggerito.
 
 ## 7. Che cosa vale con qualunque motore, e che cosa solo con quello di oggi
@@ -149,11 +160,12 @@ Ogni casella ha un numero basso, dove anche Verilator può usare i pacchetti con
 | il programma di UVM, `pk_attach.cpp`, i messaggi (`link.h`) e i controlli del collegamento | `native_gen.cpp`, che traduce il programma compilato di oggi |
 | il tempo di UVM da solo, i byte e i viaggi: dipendono dal chip e dai pacchetti | `stop_next` un ciclo prima: vale per un motore che dà le uscite prima del fronte |
 | i 7 guasti, il confronto a ogni ciclo con Verilator, `taps_test` | l'elenco delle letture anticipate |
-| il conto: UVM può costare 2,54 µs con 22 agenti, e il motore deve fare almeno 5,45 volte Verilator (sezione 6) | – |
+| il modo di fare il conto (`table4.py`) | quanto può costare UVM e quanto deve essere veloce il motore (sezione 6): dipendono dalla sua velocità e dal 15% stimato per la logica |
 
 ## 8. Limiti
 - **Il conto porta il banco del 5×5 su lr10.** Il chip grande ha 97 core, e qui i core osservati sono al massimo 22.
-- **Sotto 2,54 µs per ciclo il conto regge solo per il nostro banco.** Un cliente con uno scoreboard più pesante ha un costo suo, da misurare.
+- **Il conto regge finché UVM costa meno di 2,54 µs per ciclo** con 22 agenti e il motore a 5,5×. L'abbiamo misurato solo con il nostro banco: uno scoreboard più pesante ha un costo suo.
+- **Il conto somma tempi di macchine diverse** (sezione 6).
 - **I 24 casi scoperti** della sezione 4.
 - **Le corse con Verilator accanto** con 1 e 8 agenti sul 3×3 buono sono della versione del programma prima delle correzioni della revisione, che non hanno toccato il motore; quelle con 2 e 4 agenti, i 7 guasti e il 5×5 sono di quella dopo.
 - **Il 5×5 ha un seme solo** e nessun guasto del chip: i guasti sono provati sul 3×3.
@@ -171,3 +183,4 @@ Ogni casella ha un numero basso, dove anche Verilator può usare i pacchetti con
 | 1, codice | NON pulito: 0 critici, 1 alto, 2 medi, 4 bassi (`gstack/04`) | pulito: 0 critici, 0 alti, 3 medi, 3 bassi (`gstack/05`) | l'alto: il controllo delle letture anticipate non poteva mai scattare; riscritto. Un pacchetto perso all'ultima fermata adesso si vede |
 | 2, correzioni | NON pulito: 0 critici, 1 alto, 2 medi, 3 bassi (`gstack/06`) | pulito: 0 critici, 0 alti, 2 medi, 2 bassi (`gstack/07`) | l'alto: la prova con UVM congelato restava appesa. I pacchetti scambiati fra due core sono provati e scritti come scoperti |
 | 3, correzioni | **pulito**: 0 critici, 0 alti, 1 medio, 2 bassi (`gstack/08`) | lo stesso, revisore nuovo che riceve solo file e domanda | il confronto con il modello guarda anche i registri che nessuno scrive; la stima di oggi del motore è 3,37 e non 3,4 |
+| 4, risultati | **pulito**: 0 critici, 0 alti, 2 medi, 3 bassi (`gstack/09`) | **pulito**: 0 critici, 0 alti, 4 medi, 5 bassi (`gstack/10`) | il conto a 4× è scritto più prudente (con 22 agenti è in bilico, tre macchine diverse, stime nuove del motore, pareggio a 2,45×); guasti del collegamento e prova con il modello rifatti con il programma corretto |

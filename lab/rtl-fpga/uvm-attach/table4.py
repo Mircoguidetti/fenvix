@@ -5,8 +5,9 @@ UVM, by the rule written before measuring (PIANO.md, section 5): (d), processor 
 with today's bench at its lowest. (a), the work at the stops only, is printed beside. Trips and bytes are the measured ones of this link,
 plus one trip for each stop: in the FPGA the cycle with ack = 1 may need a trip of its own.
 Two values for Verilator on lr10 without a bench: 107.87 us per cycle (9.27 kHz, from a paper) and 50.10 (19.96 kHz, measured on a server with 64 cores:
-docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md, 25/12/2026). Engine: 2.8 and 3.37 are the high ends of today's
-estimates at 210 and 250 MHz of the same sheet, made against 19.96 kHz and so not printed against 9.27; 5.5 the goal.
+docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md, 25/12/2026). Engine: 5.5 is the goal; 2.8 and 3.37 the
+high ends of the estimates of the same sheet at 210 and 250 MHz; 4.8 the high end of the newer one at 250 MHz (docs/rtl-fpga/lavori-lanciabili/STRADA-5.5x-25-12.md); 3 as in uvm-packets.
+The estimates are against 19.96 kHz and are not printed against 9.27.
 """
 import csv
 import importlib.util
@@ -16,9 +17,9 @@ import statistics as st
 import sys
 
 UP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'uvm-packets')
-OPS_LR10, READ, WRITE, GOAL = 2416819, 1600.0, 1900.0, 4.0       # as in uvm-packets/analyze.py
+OPS_LR10, READ, WRITE, GOAL, EVEN = 2416819, 1600.0, 1900.0, 4.0, 2.45       # as in uvm-packets/analyze.py
 CHIPS = (('9.27 kHz', 107.87), ('19.96 kHz', 1000 / 19.96))
-ENGINES = (2.8, 3.37, 5.5)                                       # times Verilator without a bench, each time against the same value of Verilator
+ENGINES = (2.8, 3.0, 3.37, 4.8, 5.5)                                       # times Verilator without a bench, each time against the same value of Verilator
 
 
 spec = importlib.util.spec_from_file_location('uvm_verdict', f'{UP}/uvm_verdict.py')
@@ -58,8 +59,8 @@ def main(path, ratio):
             for label, chip in CHIPS:
                 for k in ENGINES if chip < 100 else ENGINES[-1:]:
                     mid, bad = (v.span(b, logic, w, trips, travel, growth, k, chip) for b, w in ((bench[0], st.median(u)), (bench[1], max(u))))
-                    say = 'yes' if mid[0] >= GOAL and bad[0] >= GOAL else 'no' if mid[1] < GOAL else 'open'
-                    print(f'    Verilator {label}, engine {k}x: middle {mid[0]:.2f}-{mid[1]:.2f}, worst {bad[0]:.2f}-{bad[1]:.2f}; at least {GOAL:.0f}x: {say}')
+                    say, even = ('yes' if mid[0] >= g and bad[0] >= g else 'no' if mid[1] < g else 'open' for g in (GOAL, EVEN))
+                    print(f'    Verilator {label}, engine {k}x: middle {mid[0]:.2f}-{mid[1]:.2f}, worst {bad[0]:.2f}-{bad[1]:.2f}; at least {GOAL:.0f}x: {say}, {EVEN}x: {even}')
         for label, chip in CHIPS:               # the most UVM can cost with the low number still at 4
             lo, hi = 0.0, 200.0
             for _ in range(50):
