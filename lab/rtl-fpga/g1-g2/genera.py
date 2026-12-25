@@ -1934,7 +1934,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           '  string fnx_file;',
           '  int unsigned fnx_edges = 0, fnx_edges_done = 0;']
     if direttive is not None and direttive.checks:
-        r += ['  // The text each macro of the chip gives where the chip uses it (see directives.py)', *direttive.compared()]
+        r += ['  // The text each macro of the chip gives where the chip uses it (see directives.py)', f'`ifndef {OTHER}',
+              *direttive.compared(), '`endif']
     if texts:
         # a parameter of the chip changed by the bench (#(), defparam): the engine program is made with the default
         # values, so the build stops and says which (see internals)
@@ -2070,7 +2071,15 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                 f'{_safe(n)}_also_defined_by_the_bench'
             digest = hashlib.sha256((D._tokens(x) + bodies[i]).encode(errors='surrogateescape')).hexdigest()[:12]
             text = text.replace(mark, f'{mark}_{digest}')
+        strings, end = D.STR, '`undef FNX_STR\n`undef FNX_QUOTES'       # on the same lines: the `line directives count them
+        text = text.replace(strings, f'`ifndef {OTHER} {strings}').replace(end, f'{end} `endif')
     return text + '/* verilator lint_restore */\n'
+
+
+# G4, P0: with `+define+FNX_OTHER_SIMULATOR` the wrapper has no comparison of the macro texts of the chip: they use a string in
+# three quotes (IEEE 1800-2023) and read it before its line, which Verilator takes and the simulators that follow 1800-2017
+# may not. There a macro that the bench changes is not found; one that the bench defines and the chip tests still stops.
+OTHER = 'FNX_OTHER_SIMULATOR'
 
 
 def testo_cpp(top, ingressi, uscite, sha, hidden=()):
