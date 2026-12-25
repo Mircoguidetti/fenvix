@@ -12,7 +12,9 @@ import pickle
 import sys
 
 import lane
+import dividi
 import dividi4
+import dividi_fpga
 import fnx
 import fronte
 import morti
@@ -75,8 +77,7 @@ def source_files():
     out = [os.path.join(lane.HERE, x) for x in OURS]
     out += [os.path.join(d, x) for d in sorted(folders) if os.path.isdir(d) for x in sorted(os.listdir(d)) if x.endswith(('.py', '.cpp', '.h', '.csv'))]
     import kahypar
-    ini = os.environ.get('FNX_KAHYPAR_INI')
-    return out + [paths.LOADER4.__file__, kahypar.__file__] + ([ini] if ini and os.path.exists(ini) else [])
+    return out + [paths.LOADER4.__file__, kahypar.__file__, *sorted({dividi.INI, dividi_fpga.INI})]
 
 
 def _sha(names):
@@ -149,7 +150,10 @@ def saved_place(part, o, seed, name, X):
     """`place`, or what it answered before (`name`: `place_name`); the exchange and the deadlines do not count there"""
     if not os.path.exists(name):
         _write(name, place(part, o, seed))
-    out = read(name)
+    try:
+        out = read(name)
+    except Exception as e:                                  # it is written whole or not at all: somebody else changed it
+        raise CompileError(f'{name} is damaged ({type(e).__name__}): remove it') from None
     if not isinstance(out, str):
         out.behind.X = X
     return out

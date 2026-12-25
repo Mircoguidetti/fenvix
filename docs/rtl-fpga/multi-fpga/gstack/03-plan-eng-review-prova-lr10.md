@@ -5,7 +5,7 @@ Oggetto: la prova del `../PIANO.md` §5, più la domanda del coordinatore: **la 
 
 ## Che cosa so prima di partire
 - È lo stesso chip e lo stesso formato: `split-words.json.xz` ha la stessa impronta del FNX-IR della nostra divisione (VERIFICATO). Si passa a `compile_multi.py --partition` così com'è.
-- **I due guadagni non si sommano sulla carta.** 2.890 → 2.622 viene quasi tutto dall'ultimo dato, che parte al 698 invece che al 966. I ritardi permessi nascondono già quello scambio: con la divisione di serie il nostro programma vero fa 2.318 cicli, e 2.315 sono solo calcolo (MISURATO). Quindi può aiutare solo quanto accorcia il **calcolo**: nei loro numeri 2.322 → 2.266 con tre tentativi, il 2,4 %, "una differenza che non si distingue dal caso" (parole loro).
+- **I due guadagni non si sommano sulla carta.** 2.890 → 2.622 viene quasi tutto dall'ultimo dato, che parte al 698 invece che al 966. I ritardi permessi nascondono già quello scambio: con la divisione di serie il nostro programma vero fa 2.318 cicli, prendendo per ogni FPGA il migliore di 3 semi, e 2.315 sono solo calcolo (MISURATO; con il solo seme 1 sono 2.615). Quindi può aiutare solo quanto accorcia il **calcolo**: nei loro numeri 2.322 → 2.266 con tre tentativi, il 2,4 %, "una differenza che non si distingue dal caso" (parole loro).
 - Con la corsia non si sa: né loro né noi l'abbiamo misurato.
 
 **Risposta di gstack: conviene provarla**, perché è gratis, usa file che ci sono già e la domanda si decide con un numero. Non è un motivo per fermare il resto.
@@ -18,7 +18,7 @@ Oggetto: la prova del `../PIANO.md` §5, più la domanda del coordinatore: **la 
 
 ## Regole scritte prima di misurare
 1. **Corsia (C5b, già scritta nel piano, qui non cambia):** sulla divisione `ops-1`, la corsia passa se batte il migliore fra 324 e 330 di almeno il 5 % come mediana dei 3 semi, e in tutti e tre. Le altre divisioni si scrivono accanto, non servono a passare.
-2. **Divisione nuova:** passa se, con la corsia, la migliore delle 4 batte `ops-1` di almeno il 3 % come mediana dei 3 semi (è la regola scritta da loro, con la nostra base). Sotto, si scrive "non si distingue dal caso" e si tiene comunque la più corta: costa solo tempo di compilazione.
+2. **Divisione nuova** (*corretta alle 23:59 del 25/12, prima di vedere un solo risultato, dopo il terzo revisore esterno*): la migliore delle 4 si sceglie sui semi 1-3 con la corsia, poi si rifà con **semi nuovi, 4, 5 e 6**, insieme a `ops-1`. Passa se lì batte `ops-1` di almeno il 3 % come mediana. La regola di prima (il 3 % sugli stessi 3 semi con cui si sceglie) sarebbe passata per caso circa una volta su due (44-52 %, conto del revisore sui semi senza corsia). Sotto, si scrive "non si distingue dal caso" e si tiene comunque la più corta: costa solo tempo di compilazione.
 3. Il numero da dire a Mirco è quello di un programma intero, mai la somma di due percentuali.
 
 ## Architecture

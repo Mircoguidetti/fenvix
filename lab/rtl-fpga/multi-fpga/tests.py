@@ -17,18 +17,24 @@ import copy
 import itertools
 import json
 import multiprocessing
+import os
 import random
 import re
 import sys
+import tempfile
 import time
 import types
 
 import lane
+import anticipa
+import catene_mux
 import circuits
 import compile_multi as C
 import deadlines
+import dividi_fpga
 import fast_multi
 import fnx
+import fronte
 import images
 import interprete
 import lane_choice
@@ -177,6 +183,7 @@ def random_case(seed):
     seen['memories with a first content, the lane and early reads'] += p.doc['isa'] == 105 and p.report['early_reads'] > 0
     X, facts = p.doc['X'], p.report
     same('X', X, o.exchange)
+    same('is the Vcycle guaranteed', facts['guaranteed'], p.doc['isa'] % 100 == 4 and facts['exchange_bound'] <= X)       # with the lane the bound is not proved
     same('is it said that the host has more to write', any('one cycle early' in w for w in facts['warnings']), facts['early_reads'] > 0 and p.doc['isa'] < 100)
     compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 1, 4))
     work = p.doc['isa'] < 100 and C.compile_lane.load(p.doc, p.words, p.data)[1].lavoro_di_troppo
@@ -421,6 +428,15 @@ def rules_case(seed):
         for p in made:
             compare(circuits.circuit(c), p, seed, machine_of(p, seed, ritardo=(20, 20)), (3, 5))
         seen['lanes chosen by the native scheduler'] += 1
+    if seed == 11:                                          # a machine without enough memory, for example
+        program, lane_choice.program = lane_choice.program, lambda L: 'false'
+        try:
+            C.compile_chip(circuits.circuit(9), 2, C.Options(2, 2, 1, (1,), 20, 6, 3, 4, True, transport=5, search=NATIVE), keep_dead_state=True)
+            raise Different('the native scheduler stops, and nothing says it')
+        except OSError as e:
+            same('what stopped', 'native scheduler' in str(e), True)
+        finally:
+            lane_choice.program = program
     if seed in FULL:                                        # a network too small for the first schedule: with SENDs that leave later it fits
         r, network = random.Random(f'delay {FULL[seed][0]}'), FULL[seed][1]
         o = options(r, FULL[seed][0] % 2 == 1)
@@ -474,7 +490,6 @@ WORDS = 1024                                                # of memory in each 
 
 def circuit_case(seed):
     """X is the bound that the loader gives for this very program: the measured exchange stays below it, and after the first Vcycle nothing waits"""
-    import os
     sys.path.insert(1, os.path.join(lane.LAB, 'core-v4', 'banco'))
     import rtl4
     r = random.Random(f'circuit {seed}')
@@ -564,7 +579,6 @@ def same_case(seed):
 
 def folder_again(f, F, d, chip, seen):
     """a work folder that is not good any more: another chip with the same names, a compilation that stops half way, a folder that moved, other sources"""
-    import os
     work, o = os.path.join(d, 'work2'), C.Options(2, 2, 1, (1,), 30, 6)
     os.makedirs(work)
     with open(chip, encoding='utf-8') as h:
@@ -644,8 +658,58 @@ def folder_again(f, F, d, chip, seen):
     seen['folders used again after a change'] += 1
 
 
+def other_options(chip, F, d, seen, with_lane):
+    """one folder for the same chip with other options and with two partitions given by hand: always the program that a new folder gives"""
+    with open(chip, encoding='utf-8') as h:
+        g = anticipa.anticipa(catene_mux.catene_mux(fnx.leggi_testo(h.read()))[0])[0]
+    given = []
+    for seed in (1, 2, 3):
+        given.append(os.path.join(d, f'partition{seed}.json'))
+        fronte.salva_divisione(dividi_fpga.dividi_fpga(g, F, seme=seed, a_caso=random.Random(seed) if seed == 3 else None), given[-1])
+    want = {}
+    ways = [(5, True, None), (9, True, None), (5, False, None), *((5, True, x) for x in given), (5, True, None)]
+    for L, keep, partition in ways:
+        folders = [os.path.join(d, 'work3')] + [tempfile_in(d)] * ((L, keep, partition) not in want)
+        for folder in folders[::-1]:
+            os.makedirs(folder, exist_ok=True)
+            try:
+                p = C.compile_chip(chip, F, C.Options(2, 2, 1, (1,), 30, L, 3, lane=with_lane, search=SHORT), keep_dead_state=keep, partition=partition, folder=folder)
+                got = json.dumps(p.doc), p.words, p.data, p.removed
+            except C.CompileError as e:
+                got = str(e)
+            same(f'a folder used again with L {L}, state to keep {keep}, partition {partition}', got, want.setdefault((L, keep, partition), got))
+    seen['programs that change with the partition given'] += len({str(want[5, True, x]) for x in given}) > 1
+    seen['programs that change with the state to keep'] += want[5, True, None] != want[5, False, None]
+
+
+def more_cores(d, seen):
+    """two memories that fit in one FPGA of 4 cores and not in one core: the partition is another one, and the folder has to know"""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'two', 'clk'
+    at = f.registro('at', 14, 1)
+    mems = [f.memoria(f'm{i}', 16, 9000, f'm{i}') for i in range(2)]
+    read = [f.op('memr', 16, [m, at]) for m in mems]
+    total = f.registro('total', 16, 0)
+    f.prossimo(total, f.op('add', 16, [f.op('xor', 16, read), total]))
+    f.prossimo(at, f.op('add', 14, [at, f.op('extract', 14, [total], [0])]))
+    for m, x in zip(mems, reversed(read)):
+        f.scrivi(m, f.op('extract', 1, [total], [0]), at, f.op('add', 16, [x, total]))
+    for i in range(12):
+        x = f.registro(f'r{i}', 16, i)
+        f.prossimo(x, f.op('add', 16, [x, total]))
+        f.uscita(f'o{i}', x)
+    chip, split = os.path.join(d, 'two.fnx'), []
+    with open(chip, 'w', encoding='utf-8') as h:
+        h.write(f.testo())
+    os.makedirs(work := os.path.join(d, 'work4'))
+    for side in (2, 1, 2):
+        o = C.Options(side, side, 1, (1,), 30, 6)
+        split.append([C.compile_chip(chip, 2, o, folder=folder).doc['memorie'][f'm{i}']['fpga'] for folder in (work, tempfile_in(d)) for i in range(2)])
+        same(f'where the memories are with {side * side} cores', split[-1][:2], split[-1][2:])
+    seen['a partition that changes with the cores'] += split[0] != split[1]
+
+
 def tempfile_in(d):
-    import tempfile
     return tempfile.mkdtemp(dir=d)
 
 
@@ -653,9 +717,7 @@ def files_case(seed):
     """the command line with files, two processes and a folder used twice, against the same compilation in memory; then `run_chip.py`"""
     import contextlib
     import io
-    import os
     import subprocess
-    import tempfile
     r, f = random.Random(f'files {seed}'), circuits.circuit(seed)
     F, with_lane = r.choice([2, 3]), seed % 2 == 1
     if f.take_images()[1]:
@@ -693,6 +755,8 @@ def files_case(seed):
             raise Different(f'run_chip.py: {(run.stdout + run.stderr)[-300:]}')
         seen['programs that run_chip.py says equal'] += not run.returncode
         folder_again(f, F, d, chip, seen)
+        other_options(chip, F, d, seen, with_lane)
+        more_cores(d, seen)
         seen['compilations with files'] += 3
     return seen
 
@@ -704,7 +768,8 @@ NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only i
                     'cores with SENDs that wait for a register', 'a test bench that answers to the outputs', 'a test bench that answers takes just the cycles said',
                     'a Vcycle longer for the batches', 'memories with a first content, the lane and early reads'),
          'spoiled': ('spoiled programs', *(f'{k}: seen by the check' for k in KINDS)),
-         'files': ('programs that run_chip.py says equal', 'compilations with files', 'folders used again after a change'),
+         'files': ('programs that run_chip.py says equal', 'compilations with files', 'folders used again after a change',
+                   'programs that change with the partition given', 'programs that change with the state to keep', 'a partition that changes with the cores'),
          'same': ('the same', 'schedules with a first cycle'),
          'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter', 'cores with SENDs that wait for a register',
                    'programs of a known length', 'lanes chosen by the native scheduler'),

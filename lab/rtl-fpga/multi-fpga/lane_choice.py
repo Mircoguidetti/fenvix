@@ -103,16 +103,18 @@ def numbers(part, W, div, X, deadline):
 
 
 def choose(part, W, div, o, native, X=0, deadline=None):
-    """-> (instructions for the lane, cycles of its own schedule, seconds), or None when it has nothing to say. `o`: L, Lf, Sc, depth"""
+    """-> (instructions for the lane, cycles of its own schedule, seconds). `o`: L, Lf, Sc, depth"""
+    a, ks = numbers(part, W, div, X, deadline or {})
+    if not ks:                                              # nothing to compute, only words to send or not even those: the C++ wants a node
+        return set(), 0, 0
     with tempfile.TemporaryDirectory() as d:
         name, out = os.path.join(d, 'fpga.bin'), os.path.join(d, 'fpga.cal')
-        a, ks = numbers(part, W, div, X, deadline or {})
         with open(name, 'wb') as f:
             a.tofile(f)
         run = subprocess.run([program(o.L), name, out, '--giri', str(native.first), '--passi', str(native.steps), '--giri-passo', str(native.rounds), '--pazienza', str(native.patience),
                               '--catene', str(native.chains), '--Lf', str(o.Lf), '--salto', str(o.Sc), '--registri', str(o.depth)], capture_output=True, text=True)
-        if run.returncode:
-            return None
+        if run.returncode:                                  # with less memory than it needs, for example; another choice would be a longer program, and nobody would know why
+            raise OSError(f'the native scheduler stopped with {run.returncode}: {run.stderr[-200:]}')
         said = json.loads(run.stdout)
         r = np.fromfile(out, dtype=np.int32)
     nodes = r[6:6 + 8 * r[0]].reshape(-1, 8)                # kind, core, destination, instruction, value, cycle, slot, port

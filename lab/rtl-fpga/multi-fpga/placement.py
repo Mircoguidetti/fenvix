@@ -39,9 +39,10 @@ class Search(lane.search.Search):
 
 
     def first_choice(self, base):
-        """the instructions that the search starts from: the ones of the native scheduler, or of the lane compiler when it has none"""
-        found = self.o.native and lane_choice.choose(self.part, self.W, self.div, self, self.o.native)
-        return self.chains.close(found[0]) if found else super().first_choice(base)
+        """the instructions that the search starts from: the ones of the native scheduler, if it is asked for"""
+        if not self.o.native:
+            return super().first_choice(base)
+        return self.chains.close(lane_choice.choose(self.part, self.W, self.div, self, self.o.native)[0])
 
 
 class Placed:
