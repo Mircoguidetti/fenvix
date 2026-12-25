@@ -16,6 +16,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 7 | revisore esterno G | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
 | 8 | revisore esterno H | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
 | 9 | revisore esterno I | 0 / 0 / 0 / 2 | **pulito**; corretti tutti |
+| 10 | revisore esterno L | 0 / 0 / 0 / 1 | **pulito**; corretto |
 
 Nessun giro ha trovato un valore sbagliato.
 
@@ -108,3 +109,6 @@ Su GitHub sono finiti i guasti in ogni riga di `fronte`, `compila4` e `controlla
 **Revisore I**, sulle due prove nuove, su `graft_check.sh` e su tutto il documento dei risultati. Le due prove vedono i due guasti e passano senza guasti; nessun altro guasto perso fra quelli che vedevano le prove adattate. Due bassi, sulle parole:
 1. La riga 6d non diceva dei 104 guasti già elencati dal padrone e non provati. **Corretto.**
 2. Il limite dei decimali di `--row-cost` una prova ce l'ha: non si vede solo se si sposta di poco. **Corretto.**
+
+## Giro 10
+**Revisore L**, solo sulle frasi corrette dopo il giro 9. Un basso: diceva che le sei prove rifatte dopo l'innesto dei 324 core erano tutte quelle che usano i file cambiati, e mancavano quelle della corsia. **Corretto:** rifatte anche quelle (8 prove, prima e dopo, nessuna ha smesso di passare), e la frase dice quali sono.

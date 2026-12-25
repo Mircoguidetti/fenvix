@@ -74,7 +74,7 @@ Sei modifiche in `lab/rtl-fpga/big-memories/patches/`, da applicare in ordine **
 **Come sta oggi** (`graft_check.sh`, 25/12 pomeriggio, ramo comune 121dcd01: compilatore con i lotti, prime tre modifiche delle memorie da file, innesto dei 324 core):
 - **l'ordine:** le mie vanno dopo l'innesto B delle memorie da file (la 4, la 5, la 6 e `host-v4.patch`, tutto insieme: `PASSAGGIO.md`), e B aspetta il programma host. Prima di B non si innesta niente;
 - in copia, dopo la 4, la 5 e la 6, le mie entrano tutte e sei. La 1 e la 2 sono riscritte per il ramo di oggi, in `ported/`; le altre quattro sono quelle di `patches/`. Che entrino anche con `host-v4.patch` l'ha provato il revisore dell'ottavo giro. I due rami ancora in corso (traduttore, programma host) non vanno in conflitto per causa loro;
-- i valori li ho rifatti sul ramo comune del mattino (73e28dc2): 55 programmi contro Verilator, UVM, host, core v4 e vecchi lettori (50 passi), 200 circuiti a caso della corsia: 0 sbagliati. Su 121dcd01 ho rifatto un campione: il circuito da 131.072 × 76 bit contro Verilator (compilatore v4 con 2 FPGA, corsia con 1), il modello del core v4 su due circuiti, e sei prove dei padroni prima e dopo, quelle che toccano i file cambiati dai 324 core (`prove4.py`, `prove_modello.py`, `guasti_v4.py`, `prove_v5.py`, `test_batches.py`, `prova_x.sh`): 0 sbagliati, nessuna ha smesso di passare;
+- i valori li ho rifatti sul ramo comune del mattino (73e28dc2): 55 programmi contro Verilator, UVM, host, core v4 e vecchi lettori (50 passi), 200 circuiti a caso della corsia: 0 sbagliati. Su 121dcd01 ho rifatto un campione: il circuito da 131.072 × 76 bit contro Verilator (compilatore v4 con 2 FPGA, corsia con 1), il modello del core v4 su due circuiti, e 14 delle 75 prove dei padroni, prima e dopo: core v4, corsia e il suo compilatore (che usano i file cambiati dai 324 core), i lotti, i guasti del formato v4 e `prova_x.sh`. 0 sbagliati, nessuna ha smesso di passare;
 - la 7 delle memorie da file (il traduttore) non entra ancora, per conto suo: è già noto al suo thread. Senza la 7 le memorie grandi **senza** immagine funzionano lo stesso.
 
 ## Revisione
@@ -91,5 +91,6 @@ Tutto in [gstack/03-review.md](gstack/03-review.md). Skill gstack `review` compl
 | 7 | 0 / 0 / 0 / 4 | pulito |
 | 8 | 0 / 0 / 0 / 4 | pulito |
 | 9 | 0 / 0 / 0 / 2 | pulito |
+| 10 | 0 / 0 / 0 / 1 | pulito |
 
 Nessun giro ha trovato un valore sbagliato. Deciso da Claude, da rivedere: la forma del taglio (fette da 16 bit, poi banchi) e il taglio **dopo** le letture anticipate.
