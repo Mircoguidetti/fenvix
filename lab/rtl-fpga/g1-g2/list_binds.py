@@ -89,7 +89,7 @@ class Bench:
         # the names as the text has them: in the tree `a__b` is `a___05Fb`, and each instance of `a [1:0]` is `a__BRA__0__KET__`
         for x in inside(self.tree):
             for k in {'origName', 'modName'} & x.keys():
-                one = re.sub(r'__BRA__-?\d+__KET__$', '', x[k]) if x.get('type') == 'CELL' else x[k]
+                one = re.sub(r'(?:__BRA__(?:-|__02[dD])?\d+__KET__)+$', '', x[k]) if x.get('type') == 'CELL' else x[k]
                 x[k] = re.sub(r'__0([0-9a-fA-F]{2})', lambda m: chr(int(m.group(1), 16)), one) if one else one
         self.chip_files = {os.path.realpath(x) for x in chip}
         self.modules = {n['addr']: n for n in inside(self.tree) if n.get('type') in ('MODULE', 'IFACE', 'PROGRAM', 'PACKAGE', 'CLASS')}
@@ -131,7 +131,7 @@ class Bench:
                         if c.get('modp') in self.modules:
                             todo.append(self.modules[c['modp']])
                     else:
-                        self.binds.setdefault(c['loc'], []).append((m, c))
+                        self.binds.setdefault((c['loc'], c['origName']), []).append((m, c))     # a macro over more lines: more names at one place
         # the names of the packages and of the text outside the modules: the bench has them with the wrapper too
         self.outside = set()
         for f in {os.path.realpath(x) for x in self.files.values() if os.path.isfile(x)}:
@@ -418,7 +418,7 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
                 text, names = texts[f][start:end], same_statement(bench, f, texts[f], (start, end))
             except BindError:           # there is a macro in it: a bind that stays needs only its text, not its place in the file
                 text, names = bench.after_macros(f, line, cell['origName']), {cell['origName']}
-                if not text or {c['origName'] for _m, c in bench.binds[loc]} != names:      # a file included twice, with other macros
+                if not text:
                     raise
             why = bench.constants_read(m, cell, text, names)
         rows.append([f, line, column, m['origName'], cell, why, [c for _m, c in bench.binds[loc]]])

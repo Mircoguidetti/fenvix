@@ -91,10 +91,10 @@ FAULTS = [
      'binds', 'WRONG: 25 binds'),
     ('a label of an enum not seen', B, 'inner, todo = self.labels(m), list(children(m))', 'inner, todo = set(), list(children(m))', 'binds', 'WRONG: the reason'),
     ('the assertions of a macro not seen', B, "[V._verilator(), '-E', '--timing', '--assert', '-Wno-fatal', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
-    ('a macro in a bind that stays stops the list', B, "text, names = bench.after_macros(f, line, cell['origName']), {cell['origName']}", "text, names = '', set()", 'binds', 'WRONG'),
+    ('a macro in a bind that stays stops the list', B, "text, names = bench.after_macros(f, line, cell['origName']), {cell['origName']}", "text, names = '', set()", 'binds', 'the bind of from_macro comes from a macro'),
     ('two instances in a bind with a macro taken for one', B, "'`' in x or any(has(n, x) for n in others)", "'`' in x", 'binds', 'WRONG'),
     ('the constants of a bind with a macro not looked at', B, "why = bench.constants_read(m, cell, text, names)", "why = '' if text not in texts[f] else bench.constants_read(m, cell, text, names)", 'binds', 'WRONG'),
-    ('two binds of a file included twice taken for one', B, "if not text or {c['origName'] for _m, c in bench.binds[loc]} != names:", 'if not text:', 'binds', 'WRONG'),
+    ('more binds of a macro over more lines taken for one', B, "setdefault((c['loc'], c['origName']), [])", "setdefault((c['loc'], ''), [])", 'binds', 'WRONG'),
     ('the copy not read with the wrapper', B, '    if wrapper:\n', '    if False:\n', 'binds', 'WRONG'),
 ]
 

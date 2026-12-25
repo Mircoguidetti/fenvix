@@ -75,18 +75,23 @@ def main():
              'module tb; reg clk = 0, rst = 1; reg [7:0] d = 0; wire [7:0] q, y; wire even; chip dut(clk, rst, d, q, y, even); endmodule\n')
     with open(os.path.join(a.work, 'again.svh'), 'w') as fh:
         fh.write('bind chip few #(.W(`W)) `N(.clk(clk), .x(q));\n')
-    for name, bind, stops in (('width', 'bind chip few #(.W(`W)) m(.clk(clk), .x(q));', False), ('ports', 'bind chip few m(`P);', False),
-                              ('constant', 'bind chip few #(.W(`L)) m(.clk(clk), .x(q));', True), ('register', 'bind chip few #(.W(`W)) m(.clk(clk), .x(a));', True),
-                              ('two', 'bind chip few #(.W(`W)) m(.clk(clk), .x(q)), n(.clk(clk), .x(a));', True),
-                              ('twice', '`define N m\n`include "again.svh"\n`undef N\n`define N n\n`include "again.svh"', True)):
+    few = 'bind chip few #(.W(`W)) '
+    for name, bind, want in (('width', few + 'm(.clk(clk), .x(q));', 'm'), ('ports', 'bind chip few m(`P);', 'm'), ('array', few + 'm[-1:1][1:0] (.clk(clk), .x(q));', 'm'),
+                             ('constant', 'bind chip few #(.W(`L)) m(.clk(clk), .x(q));', ''), ('register', few + 'm(.clk(clk), .x(a));', ''),
+                             # the second one has a name that is also a word of the bench: only the count of the instances sees it
+                             ('two', few + 'm(.clk(clk), .x(q)), W(.clk(clk), .x(y));', ''),
+                             ('lines', '`define ALL(N) \\\n  bind chip few N``_c(`P); \\\n  bind chip few N``_d(`P);\n`ALL(one)\n`ALL(two) `ALL(six)', 'one_c one_d six_c six_d two_c two_d'),
+                             ('lines_constant', '`define ALL(N) \\\n  bind chip few N``_c(`P); \\\n  bind chip few #(`L) N``_d(`P);\n`ALL(one)', ''),
+                             ('twice', '`define N m\n`include "again.svh"\n`undef N\n`define N n\n`include "again.svh"', 'm n')):
         shutil.rmtree(os.path.join(a.work, f'in_{name}'), ignore_errors=True)
         with open(os.path.join(a.work, f'{name}.sv'), 'w') as fh:
             fh.write(small % bind)
         try:
-            got = LB.run('chip', [chip], [fh.name], 'tb', [f'-I{a.work}'], os.path.join(a.work, f'in_{name}'), sv)
-            check(not stops and [x.split()[0] for x in got] == ['KEPT', 'assert'], f'a macro in a bind, {name}: kept')
+            got = [x.split() for x in LB.run('chip', [chip], [fh.name], 'tb', [f'-I{a.work}'], os.path.join(a.work, f'in_{name}'), sv)]
+            kept = ' '.join(sorted(x[5] for x in got if x[0] == 'KEPT'))
+            check(kept == want and all(x[0] in ('KEPT', 'assert') for x in got), f'a macro in a bind, {name}: kept: {kept}')
         except LB.BindError as e:
-            check(stops and 'comes from a macro' in str(e), f'a macro in a bind, {name}: stops: {str(e)[:60]}')
+            check(not want and 'comes from a macro' in str(e), f'a macro in a bind, {name}: stops: {str(e)[:60]}')
     try:
         LB.run('chip', [chip], [tb], 'tb', [], new, sv)
         check(False, 'a folder with files of another run stops')
