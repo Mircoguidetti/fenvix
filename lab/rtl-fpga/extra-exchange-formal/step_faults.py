@@ -15,9 +15,9 @@ def table(path):
 
 def one(job, f):
     t = time.time()
-    p = subprocess.run([sys.executable, "ind.py", job, "--fault", f["name"], "-j", "1", "-t", "120", "-1", "30"], cwd=HERE, capture_output=True, text=True)
+    p = subprocess.run([sys.executable, "ind.py", job, "--fault", f["name"], "-j", "1", "-t", "300", "-s", "bitwuzla"], cwd=HERE, capture_output=True, text=True)
     seen = [x for x in p.stdout.splitlines() if x.startswith("SEEN")]
-    return f, seen[0] if seen else "NOT SEEN" if "0 not proved" in p.stdout else "UNKNOWN " + (p.stdout + p.stderr)[-80:].replace("\n", " "), time.time() - t
+    return f, seen[0] if seen else [x for x in p.stdout.splitlines() if x.startswith("NOT SEEN")][0] if "NOT SEEN" in p.stdout else "UNKNOWN " + (p.stdout + p.stderr)[-80:].replace("\n", " "), time.time() - t
 
 
 def main():

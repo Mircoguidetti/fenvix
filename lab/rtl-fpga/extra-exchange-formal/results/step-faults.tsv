@@ -1,0 +1,4 @@
+fault	must be seen by	result	seconds
+send-ind--aw-4k	a_aw_4k	SEEN by a_aw_4k	126
+send-ind--aw-known	a_aw_known	SEEN by i_y1, not by a_aw_known	189
+send-ind--w-last	a_w_last	SEEN by i_front i_front_f i_s, not by a_w_last	161

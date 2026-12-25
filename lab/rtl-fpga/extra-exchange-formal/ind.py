@@ -46,6 +46,9 @@ def make_solver(smt2, top, k, solver, limit):
     return smt
 
 
+ANY = "(any)"                                   # with a fault: one question for all the properties together
+
+
 def alarm(*_):
     raise TimeoutError("stuck")
 
@@ -108,7 +111,9 @@ def prove_with(a):
                 if x in broken:
                     smt.write(f"(assert {x})")
             left = [x for x in left if x not in broken]
-        if r == "sat" and show:
+        if r == "sat" and name == ANY:          # which ones
+            text = ",".join(str(i) for i, v in zip(ids, smt.get_list([f"(|{top}_a {i}| s{k})" for i in ids])) if v == "false")
+        elif r == "sat" and show:
             for net in show:
                 try:
                     path = smt.get_path(top, net)
@@ -188,7 +193,17 @@ def main():
         e = fault["expect"] if isinstance(fault["expect"], list) else [fault["expect"]]
         target = [g for g in wanted if g.split(".")[-1] in e]
         assert target, f"no property {e}"
-        wanted = {g: wanted[g] for g in target + [g for g in wanted if g not in target]}
+        with mp.get_context("spawn").Pool(1, guard) as pool:
+            every, limit = sorted(x for v in groups.values() for x in v), int(opt["-t"])
+            ask = lambda name, ids, near: pool.apply(prove, [(smt2, top, k, opt["-s"], limit, name, ids, [], every, inner, [], near, None)])
+            for g in target:                    # the property meant for the fault
+                res = ask(g, wanted[g], ((), ()))
+                if res[1] == "NOT INDUCTIVE":
+                    print(f"SEEN by {g}"); return 0
+            res = ask(ANY, every, (every, []))  # else the proof breaks in what it rests on
+            broken = sorted({bare(h) for h, i in full if str(i) in res[3].split(",")})
+            print(f"SEEN by {' '.join(broken[:6])}, not by {'/'.join(target)}" if res[1] == "NOT INDUCTIVE" else f"NOT SEEN ({res[1]})")
+        return 0
     bad, last = 0, int(opt["-t"])
     first = min(last, int(opt["-1"]))
     # two rounds: a short one, then what is left with all the time, the properties inside a loop one copy at a time
@@ -207,10 +222,6 @@ def main():
                 elif s > 30 or "-v" in sys.argv:
                     print(f"{name} proved, slow {s:.1f}s", flush=True)
                 lines.append(f"{name}\t{res}\t{s:.1f}")
-                if opt["--fault"] and res == "NOT INDUCTIVE":
-                    print(f"SEEN by {name}" + ("" if bare(name) in map(bare, target) else f", not by {'/'.join(target)}"), flush=True)
-                    pool.terminate()
-                    return 0
                 if res == "proved" and not each:
                     with cache.open("a") as f:
                         f.write(f"{name}\t{s:.1f}\n")
