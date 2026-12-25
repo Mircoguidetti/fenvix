@@ -381,8 +381,8 @@ class Runner:
 
         def leaf(x, w, signed):
             v = known.get(x["loc"]); return None if v is None else (v - (v >> w - 1 << w),) * 2 if signed else (v, v)
-        for w in standard.fitting(self.tree, n["loc"], standard.number(index), leaf, tuple(sorted(known.items()))):
-            if here and standard.number(index["lsbp"][0]) == 0:
+        for w, always in standard.fitting(self.tree, n["loc"], standard.number(index), leaf, tuple(sorted(known.items())), standard.outline(self.tree, n)):
+            if here and not always and standard.number(index["lsbp"][0]) == 0:   # always: Verilator may have simplified what it cuts (`4 + x` is x for an array of 4), and nothing of it is left to look at
                 a = self.expr(here, st)
                 if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))): continue
             places.add(place(n)); return

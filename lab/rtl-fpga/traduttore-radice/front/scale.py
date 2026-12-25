@@ -30,10 +30,10 @@ def flat(body, n, out=8): return f"module t(input clk, input [63:0] a, input [31
 
 
 
-def behind(n, open_, clock, edge):
+def behind(n, open_, clock, edge, start_from=""):
     """n signals that start a register, each one behind the same 20 n gates"""
     deep, last = 20 * n, range(20 * n); start = lambda i: f"if (c{i}) o[{i}] <= 0; else " if "or" in edge else ""   # noqa: E731
-    return flat(J([" logic [63:0] s0; always_ff @(posedge clk) s0 <= a;", *(f" wire w{i} = {f'w{i-3}' if i > 9 else f's0[{i}]'} {'&|^'[i % 3]} ~{f'w{i-7}' if i > 9 else f's0[{i + 9}]'};" for i in last),
+    return flat(J([f" logic [63:0] s0{start_from}; always_ff @(posedge clk) s0 <= a;", *(f" wire w{i} = {f'w{i-3}' if i > 9 else f's0[{i}]'} {'&|^'[i % 3]} ~{f'w{i-7}' if i > 9 else f's0[{i + 9}]'};" for i in last),
                    *(f" logic l{i}; always_latch {open_} l{i} = w{deep - 1 - i}; wire c{i} = {clock.format(i=i, j=deep - 1 - i)}; always_ff @({edge} c{i}) {start(i)}o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)
 
 
@@ -44,6 +44,15 @@ FAMILIES = {   # name: (first size, text of the circuit of this size)
     "gates that rest high": (40, lambda n: behind(n, "if (clk)", "clk | l{i}", "posedge")),
     "gates that turn the clock": (40, lambda n: behind(n, "if (!clk)", "~(clk & l{i})", "negedge")),
     "resets behind logic": (40, lambda n: behind(n, "if (!clk)", "~a[0] | w{j}", "posedge clk or posedge")),
+    "resets made of logic": (40, lambda n: behind(n, "if (!clk)", "w{j}", "posedge clk or posedge")),
+    "resets made of registers that start from 1": (20, lambda n: behind(n, "if (!clk)", "w{j}", "posedge clk or posedge", " = 64'hdeadbeef0badf00d")),
+    "clocks made of registers that start from 1": (20, lambda n: behind(n, "if (!clk)", "clk & w{j}", "posedge", " = '1")),
+    "clocks turned by logic": (40, lambda n: behind(n, "if (!clk)", "clk ^ w{j}", "posedge")),
+    "clocks chosen by logic": (20, lambda n: behind(n, "if (!clk)", "w{j} ? clk : ~clk", "posedge")),
+    "latches with one process": (128, lambda n: flat(J([*(f" logic [7:0] m{i}; logic w{i}; always_latch if (w{i}) m{i} = d;" for i in range(n)), " always_comb begin o = 0;", *(f" w{i} = ~clk & a[20] & a[15:0] == {i}; if (a[31:16] == {i}) o = m{i};" for i in range(n)), " end"]), n)),
+    "latches that close each other": (120, lambda n: flat(J([" logic l0; assign l0 = a[0];", *(f" logic e{i}, l{i}; always_comb begin e{i} = l{i-1} & ~clk; end always_latch if (e{i}) l{i} = ~l{i-1} ^ a[{i % 64}];" for i in range(1, n)), f" always_ff @(posedge clk) o <= {{8{{l{n-1}}}}};"]), n)),
+    "large processes in a row": (200, lambda n: flat(J([f" logic {', '.join(f'x{i}, y{i}, z{i}' for i in range(n))};", *(f" always_comb begin {' '.join(f'{b}{i} = {c(i)};' for i in range(n))} end" for b, c in (("x", lambda i: f"a[{i % 64}] ^ s[{(i * 7 + 3) % 32}]"), ("y", lambda i: f"x{i} & x{(i * 3 + 1) % n}"), ("z", lambda i: f"y{i} ^ y{(i * 5 + 2) % n}"))),
+                                                       f" always_ff @(posedge clk) o <= {{{', '.join(f'z{i}' for i in range(8))}}};"]), n)),
     "clocks behind wires": (40, lambda n: flat(J([" wire k0 = clk;", *(f" wire k{i} = k{i-1};" for i in range(1, 4 * n)), *(f" always_ff @(posedge k{4 * i}) o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)),
     "else if": (200, lambda n: flat(f" always_ff @(posedge clk) {' else '.join(f'if (s == {7 * i}) o <= d + {i % 9}' + ';' for i in range(n))} else o <= 0;", n)),
     "case": (200, lambda n: flat(f" logic [7:0] x, y; always_comb begin x = 0; y = d; casez (s) {' '.join(f'32{chr(39)}b{i:016b}????????????????: begin x = d + {i % 9}; y = {i % 200}; end' for i in range(n))} default: x = 1; endcase end always_ff @(posedge clk) o <= x ^ y;", n)),
@@ -79,8 +88,8 @@ def one(kind, n):
 
 
 def main(a):
-    part, parts = map(int, a.pop(0).split("/")) if a and "/" in a[0] else (1, 1)
-    jobs = int(a[0]) if a else 2; names = (a[1:] or list(FAMILIES))[part - 1::parts]; slow = 0
+    part, parts = map(int, a.pop(0).split("/")) if a and "/" in a[0] else (0, 1)
+    jobs = int(a[0]) if a else 2; names = (a[1:] or list(FAMILIES))[part::parts]; slow = 0
     with ProcessPoolExecutor(jobs) as pool:
         work = {k: [(n, pool.submit(one, k, n)) for n in (FAMILIES[k][0] << s for s in range(3))] for k in names}
         for k, tries in work.items():

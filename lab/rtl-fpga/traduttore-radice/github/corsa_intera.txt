@@ -1,4 +1,4 @@
-# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
+# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
 # the whole run: copy it into corsa.txt when a reading of round 12 is clean, because it counts only for the code that it tries; all seeds from 300000000 on, never used before (change them all after a run); the 36,057 circuits of two_answers.txt were judged again by the tenth run
 public ../raccolte/esiti/prova-piccola-oggi.tsv
 plain off
@@ -6,6 +6,7 @@ regress
 plain all
 known
 scale
+past 2400 310700000
 fuzz 27380 300000000 twice
 fuzz 27380 300100000 twice
 fuzz 3000 309800000 p_div
@@ -13,6 +14,10 @@ fuzz 3000 309900000 p_mem
 fuzz 3000 310000000 p_mid
 fuzz 6000 310100000 p_begin
 fuzz 6000 310200000 p_ring
+fuzz 6000 310300000 p_start
+fuzz 3000 310400000 p_same
+fuzz 6000 310500000 p_soc
+fuzz 6000 310600000 p_odd
 fuzz 1600 300200000 p_wide
 fuzz 1600 300300000 p_pos
 fuzz 1600 300400000 p_units

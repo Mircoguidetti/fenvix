@@ -1,0 +1,1 @@
+module t_tasktrace(input clk, input [7:0] a, output logic [7:0] y); task inc(inout [7:0] v, input [7:0] k); begin v = v + k; v = v + k; end endtask always_ff @(posedge clk) begin y = a; inc(y, y); end endmodule

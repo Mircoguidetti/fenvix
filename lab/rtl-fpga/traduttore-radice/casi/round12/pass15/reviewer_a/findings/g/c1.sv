@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic en, l; always_comb begin en = f & !clk; o = l ? a : d; if (p==0) en = 0; end always_latch if (en) l = a[0]; endmodule

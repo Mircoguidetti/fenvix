@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic signed [7:0] s; always_ff @(posedge clk) s <= $signed(a) / 8'sd3; always_comb case (1'b1) p[0]: o=s; p[1]: o=s>>>1; p[2]: o=-s; default: o=8'(s<0); endcase endmodule

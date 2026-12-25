@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); logic r, late; initial r=0; always_ff @(posedge clk) r<=~r; always @(r) late <= #1 r; wire u = r & ~late; always_latch if (u) o = d; endmodule

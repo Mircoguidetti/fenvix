@@ -1,0 +1,11 @@
+--- repo/lab/rtl-fpga/traduttore-radice/front/standard.py	2026-12-25 14:04:04.946960291 +0000
++++ fix/rtl-fpga/traduttore-radice/front/standard.py	2026-12-25 15:04:34.767520791 +0000
+@@ -28,7 +28,7 @@
+         if n["type"] == "STRENGTHSPEC": note("a wire driven with a strength (weak, pull): Verilator and this circuit may keep the weak value also when a strong one is there", n)
+         if n["type"] in ("BUFIF0", "BUFIF1", "NOTIF0", "NOTIF1"): note("a wire that may be left without a value (z): Verilator and this circuit give 0 there", n)
+         if n["type"] == "PIN" and not n.get("exprp") and at.get(n.get("modVarp"), {}).get("direction") == "INPUT" and not (v := at[n["modVarp"]]).get("hasUserInit") and v.get("varType") not in ("TRI0", "TRI1", "SUPPLY1"): note("an input of a module that nothing is connected to: it is z for the standard, 0 for Verilator and here", n)
+-    inside = {id(x) for c in every if c["type"] in CASES for i in c.get("itemsp", []) for k in i.get("condsp", []) for x in walk(k)} | {id(x) for n in every if n["type"] in ("EQWILD", "NEQWILD", "EQCASE", "NEQCASE", "INSIDE", "INSIDERANGE") for x in walk(n)}
++    inside = {id(x) for c in every if c["type"] in CASES for i in c.get("itemsp", []) for k in i.get("condsp", []) for x in walk(k)} | {id(x) for n in every if n["type"] in ("EQWILD", "NEQWILD", "INSIDE", "INSIDERANGE") for x in walk(n)}
+     driven = {id(x) for n in every if n["type"] == "ASSIGNW" for x in walk(n["rhsp"][0])}
+     held = {id(x) for n in every if n["type"] == "ASSIGNW" and any(y["type"] == "VARREF" and y["name"] in pulled for y in walk(n["lhsp"][0])) for x in walk(n["rhsp"][0])}   # with a pullup or a pulldown it is right: the other driver wins
+     for n in every:

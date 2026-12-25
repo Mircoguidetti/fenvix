@@ -1,0 +1,1 @@
+module t_sysf(input clk, input [7:0] a, input signed [7:0] b, output logic [31:0] y, z, w); assign y = $bits(a) + $countones(a); assign z = $onehot(a) + 2*$onehot0(a); assign w = $clog2(a) + $signed(b); endmodule

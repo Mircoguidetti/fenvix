@@ -1,0 +1,1 @@
+module t_o6(input clk, input st, input [1:0] op, input [7:0] a, b, output logic [7:0] q); logic [7:0] r, y; logic en; always @* begin y = en ? r : 8'h00; en = st & op[0]; r = op[1] ? a + b : a - b; end always @(posedge clk) q <= y; endmodule //SIM clk=0,st=0,op=0,a=5,b=3;clk=1;clk=0,st=1,op=1;clk=1;clk=0,op=3;clk=1 -> q

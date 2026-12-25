@@ -1,0 +1,1 @@
+module t_p13(input clk, input [7:0] a, output logic [7:0] x); logic [7:0] r = 1; always_ff @(posedge clk) begin r <= a; x <= r; r[3:0] <= r[7:4]; end endmodule //SIM a=0xa5,clk=0;clk=1;clk=0;clk=1;clk=0;clk=1 -> x

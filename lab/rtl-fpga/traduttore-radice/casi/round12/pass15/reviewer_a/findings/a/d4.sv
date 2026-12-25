@@ -1,0 +1,1 @@
+module t(input clk, rst, input [7:0] d, output reg [7:0] q, z); reg r1; always @(posedge clk) r1 <= #1 rst; always @(posedge clk or posedge r1) if (r1) q <= #1 0; else q <= #1 d; always @(posedge clk) z<=q; endmodule

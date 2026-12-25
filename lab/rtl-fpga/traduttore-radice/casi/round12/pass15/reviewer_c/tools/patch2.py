@@ -1,0 +1,3 @@
+p="/tmp/rev_g15_c/fix/lab/rtl-fpga/traduttore-radice/front/netlist.py"; s=open(p).read()
+a="                if g.value(y) is not None and g.value(y) != g.value(self.constant_bits(v, at, g.width(y))): return True\n"; assert s.count(a)==1
+s=s.replace(a,"                k = g.value(y); leaves = tuple(sorted(g.support(y)))\n                if k is None and sum(map(g.width, leaves)) <= 12 and len(found := set(g.table(y, leaves, sum(map(g.width, leaves))))) == 1: k = found.pop()   # `en ? 0 : en`: one value, but not written as a number\n                if k is not None and k != g.value(self.constant_bits(v, at, g.width(y))): return True\n"); open(p,"w").write(s)

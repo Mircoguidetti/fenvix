@@ -1,0 +1,1 @@
+module t_e14(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] m [4]; logic [1:0] i; initial i = 0; always @(posedge clk) begin m[i] <= a; i = i + 1; m[i] <= a + 1; end assign y = m[1]; endmodule //SIM a=1,clk=0;clk=1;clk=0,a=9;clk=1 -> y

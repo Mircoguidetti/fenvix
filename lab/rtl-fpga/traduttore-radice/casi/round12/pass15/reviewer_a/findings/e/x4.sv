@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [7:0] m[8]; logic [2:0] w,r; always_ff @(posedge clk) begin if (f) begin m[w]<=d; w<=w+1; end r<=r+1; o<=f && w==r ? d : m[r]; end endmodule

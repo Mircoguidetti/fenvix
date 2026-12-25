@@ -1,0 +1,1 @@
+module t_p2(input clk, input [3:0] a, output logic [3:0] n); logic [3:0] c = 0; initial n = 0; always_ff @(posedge clk) c <= c + a; always @(posedge (c == 3)) n <= n + 1; endmodule //SIM clk=0,a=1;clk=1;clk=0;clk=1;clk=0;clk=1;clk=0;clk=1 -> n

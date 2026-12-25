@@ -1,0 +1,1 @@
+module t_p9(input clk, input [7:0] a, output logic [7:0] x); function int f(input [7:0] v, input int k = 2); f = v * k; endfunction always_comb x = f(.k(3), .v(a)) + f(a); endmodule //SIM a=1;a=3 -> x

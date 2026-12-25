@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic s; always_ff @(posedge clk) s<=f; wire up=f&~s; logic [7:0] q; always_ff @(posedge clk) if (up) q<=d; always_ff @(negedge clk) o<=q; endmodule

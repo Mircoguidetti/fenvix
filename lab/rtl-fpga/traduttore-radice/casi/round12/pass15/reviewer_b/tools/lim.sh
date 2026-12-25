@@ -1,0 +1,1 @@
+. /tmp/rev_g15_b/tools/env.sh; ulimit -v 3145728; T=${T:-25}; f=$1; shift; for x in "$@"; do timeout $T python3 -I /tmp/rev_g15_b/tools/$f.py $x 2>&1 | tail -1 | cut -c1-220 | grep . || echo "$x TIMEOUT"; done

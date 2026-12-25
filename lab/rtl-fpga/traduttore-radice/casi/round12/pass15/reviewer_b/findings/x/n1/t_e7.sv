@@ -1,0 +1,1 @@
+module t_e7(input clk, input [7:0] d, output logic [7:0] r); logic g; logic [7:0] q; always @* g <= clk; always @(posedge clk) q <= d; always @(posedge g) r <= q; endmodule //SIM clk=0,d=1;clk=1;clk=0,d=2;clk=1;clk=0,d=3;clk=1;clk=0,d=4;clk=1 -> r

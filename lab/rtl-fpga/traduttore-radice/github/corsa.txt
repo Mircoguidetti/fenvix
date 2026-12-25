@@ -1,16 +1,19 @@
-# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# eighteenth run (25/12/2026), quick: all the known circuits, how the time grows (scale), and the generators of what the corrections of the fourteenth reading touch. The whole one is corsa_intera.txt
+# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
+# nineteenth run (25/12/2026), quick: all the known circuits, how the time grows (scale), the note about writes past the end (past), and the generators of what the corrections of the fifteenth reading touch. The whole one is corsa_intera.txt
 plain all
 known
 scale
-fuzz 3000 295000000 p_begin
-fuzz 3000 295100000 p_ring
-fuzz 1500 295200000 gev
-fuzz 1000 295300000 zero
-fuzz 1000 295400000 init
-fuzz 1000 295500000 xa
-fuzz 1000 295600000 p_mid
-fuzz 1000 295700000
-fuzz 500 295800000 clocks
+past 480 296000000
+fuzz 2000 296100000 p_ring
+fuzz 2000 296200000 p_start
+fuzz 1000 296300000 p_same
+fuzz 2000 296400000 p_soc
+fuzz 2000 296500000 p_odd
+fuzz 1000 296600000 p_begin
+fuzz 1000 296700000 zero
+fuzz 1000 296800000 init
+fuzz 800 296900000 c_gt3
+fuzz 1000 297000000 p_div
+fuzz 1000 297100000
 plain on
-graph 1500 295900000
+graph 1500 297200000

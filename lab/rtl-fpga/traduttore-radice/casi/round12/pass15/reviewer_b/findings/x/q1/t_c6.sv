@@ -1,0 +1,1 @@
+module t_c6(input clk, input [2:0] x, y, z, input we, input [7:0] d, output logic [7:0] q); logic [7:0] m [8][8][8]; always_ff @(posedge clk) begin if (we) m[x][y][z] <= d; q <= m[z][y][x]; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); logic [7:0] x[8]; always_comb begin for (int i=0;i<8;i++) x[i]=d+i; x[p]=0; end always_ff @(posedge clk) o<=x[d[2:0]]; endmodule

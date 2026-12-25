@@ -1,0 +1,1 @@
+module t_c9(input clk, rst, input [7:0] d, output logic [7:0] q); logic [7:0] m [16]; always_ff @(posedge clk or posedge rst) if (rst) foreach (m[i]) m[i] <= i; else begin m[0] <= d; for (int i=1;i<16;i++) m[i] <= m[i-1]; end assign q = m[15]; endmodule

@@ -1,0 +1,1 @@
+module chk(input clk, input [7:0] x, output logic [7:0] y); always @(x[0]) y = x; endmodule module s(input clk, input [7:0] d, output [7:0] o); logic [7:0] zz; assign o=d+zz; endmodule bind s chk u(.clk(clk),.x(d),.y(zz)); module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); s w(clk,d,o); endmodule

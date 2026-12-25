@@ -1,0 +1,14 @@
+module t_p1(input clk, input [3:0] v, input [1:0] i, output logic [3:0] n); initial n = 0; always @(posedge v[i]) n <= n + 1; endmodule //SIM v=2,i=0;i=1;i=0;i=1;v=0;v=2 -> n
+module t_p2(input clk, input [3:0] a, output logic [3:0] n); logic [3:0] c = 0; initial n = 0; always_ff @(posedge clk) c <= c + a; always @(posedge (c == 3)) n <= n + 1; endmodule //SIM clk=0,a=1;clk=1;clk=0;clk=1;clk=0;clk=1;clk=0;clk=1 -> n
+module t_p3(input clk, input [2:0] a, output logic [3:0] n); logic [2:0] k; always_comb begin k = a; n = 0; repeat (k) begin k = k - 1; n = n + 1; end end endmodule //SIM a=5;a=7 -> n
+module t_p4(input clk, input [1:0] a, output logic [3:0] n, output logic [1:0] s); always_comb begin s = a; n = 0; case (s) 0: begin s = 1; n = n + 1; end 1: begin s = 2; n = n + 2; end default: s = 0; endcase end endmodule //SIM a=0;a=1;a=2 -> n,s
+module t_p5(input clk, input [7:0] a, b, output logic [7:0] x, y); task automatic sw(inout logic [7:0] p, q); logic [7:0] t; t = p; p = q; q = t; endtask always_comb begin x = a; y = b; sw(x, y); sw(x, x); end endmodule //SIM a=1,b=2;a=3 -> x,y
+module t_p6(input clk, input [7:0] a, output logic [7:0] x); task automatic two(output logic [7:0] p, q); p = a; q = a + 1; endtask always_comb two(x, x); endmodule //SIM a=1;a=3 -> x
+module t_p7(input clk, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) begin int k = 0; k = k + d; q <= k; end endmodule //SIM clk=0,d=3;clk=1;clk=0;clk=1 -> q
+module t_p8(input clk, input [7:0] a, output logic [7:0] x); int g; function automatic int f(input int v); g = v; return v + 1; endfunction always_comb begin x = f(a); x = x + g; end endmodule //SIM a=1;a=3 -> x
+module t_p9(input clk, input [7:0] a, output logic [7:0] x); function int f(input [7:0] v, input int k = 2); f = v * k; endfunction always_comb x = f(.k(3), .v(a)) + f(a); endmodule //SIM a=1;a=3 -> x
+module t_p10(input clk, input [2:0] i, input [7:0] a, output logic [7:0] x); logic [7:0] m [8]; always_ff @(posedge clk) begin m[i] <= a; for (int k = 0; k < 8; k++) if (k == i + 1) m[k] <= m[k-1]; end assign x = m[i]; endmodule //SIM i=0,a=1,clk=0;clk=1;clk=0,a=2;clk=1;i=1 -> x
+module t_p11(input clk, input [7:0] a, b, output logic [8:0] x, output logic [7:0] y, z); assign x = a + b; assign y = (a + b) >> 1; assign z = {1'b0, a + b} >> 1; endmodule //SIM a=255,b=255 -> x,y,z
+module t_p12(input clk, input signed [7:0] a, output logic [15:0] x, y, z, w); assign x = a[7:0]; assign y = {a}; assign z = a * 2'd2; assign w = a >>> 1'b1; endmodule //SIM a=0x80 -> x,y,z,w
+module t_p13(input clk, input [7:0] a, output logic [7:0] x); logic [7:0] r = 1; always_ff @(posedge clk) begin r <= a; x <= r; r[3:0] <= r[7:4]; end endmodule //SIM a=0xa5,clk=0;clk=1;clk=0;clk=1;clk=0;clk=1 -> x
+module t_p14(input clk, input a, b, output logic [1:0] n); logic l1, l2; always_latch if (clk) l1 <= a; always_latch if (!clk) l2 <= l1; assign n = {l1, l2}; endmodule //SIM clk=0,a=1;clk=1;clk=0,a=0;clk=1 -> n

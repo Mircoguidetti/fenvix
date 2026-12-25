@@ -1,0 +1,1 @@
+module t_c14(input clk, input [7:0] a, output logic [7:0] y); initial y = 8'haa; always @(posedge clk) begin : blk integer i; reg [7:0] t; t = 0; for (i = 0; i < 8; i = i + 1) t = {t[6:0], a[i]}; y <= t; end endmodule

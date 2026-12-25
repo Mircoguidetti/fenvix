@@ -1,0 +1,1 @@
+module t_h1(input clk, input scl, sda, output logic [7:0] q); wire s = (sda === 1'bz) ? 1'b1 : sda; always_ff @(posedge clk) if (scl) q <= {q[6:0], s}; endmodule //SIM clk=0,scl=1,sda=0;clk=1;clk=0,sda=1;clk=1;clk=0,sda=0;clk=1 -> q

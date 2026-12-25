@@ -1,0 +1,1 @@
+module t_o5(input clk, input st, input [1:0] op, input [7:0] a, b, output logic [7:0] y, output logic z); logic [7:0] r; logic en; always_comb begin y = en ? r : 8'h00; z = y == 0; en = st & op[0]; r = op[1] ? a + b : a - b; end endmodule //SIM st=0,op=0,a=5,b=3;st=1,op=1;op=3;st=0 -> y,z

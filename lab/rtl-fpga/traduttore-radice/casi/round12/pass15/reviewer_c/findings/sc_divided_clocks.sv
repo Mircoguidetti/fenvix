@@ -1,0 +1,24 @@
+module t(input clk, input d, output logic [19:0] y);
+ logic [19:0] q;
+ logic q0=0, q1=0, q2=0, q3=0, q4=0, q5=0, q6=0, q7=0, q8=0, q9=0, q10=0, q11=0, q12=0, q13=0, q14=0, q15=0, q16=0, q17=0, q18=0, q19=0;
+ always_ff @(posedge clk) q0 <= ~q0; assign q[0]=q0;
+ always_ff @(posedge q0) q1 <= ~q1; assign q[1]=q1;
+ always_ff @(posedge q1) q2 <= ~q2; assign q[2]=q2;
+ always_ff @(posedge q2) q3 <= ~q3; assign q[3]=q3;
+ always_ff @(posedge q3) q4 <= ~q4; assign q[4]=q4;
+ always_ff @(posedge q4) q5 <= ~q5; assign q[5]=q5;
+ always_ff @(posedge q5) q6 <= ~q6; assign q[6]=q6;
+ always_ff @(posedge q6) q7 <= ~q7; assign q[7]=q7;
+ always_ff @(posedge q7) q8 <= ~q8; assign q[8]=q8;
+ always_ff @(posedge q8) q9 <= ~q9; assign q[9]=q9;
+ always_ff @(posedge q9) q10 <= ~q10; assign q[10]=q10;
+ always_ff @(posedge q10) q11 <= ~q11; assign q[11]=q11;
+ always_ff @(posedge q11) q12 <= ~q12; assign q[12]=q12;
+ always_ff @(posedge q12) q13 <= ~q13; assign q[13]=q13;
+ always_ff @(posedge q13) q14 <= ~q14; assign q[14]=q14;
+ always_ff @(posedge q14) q15 <= ~q15; assign q[15]=q15;
+ always_ff @(posedge q15) q16 <= ~q16; assign q[16]=q16;
+ always_ff @(posedge q16) q17 <= ~q17; assign q[17]=q17;
+ always_ff @(posedge q17) q18 <= ~q18; assign q[18]=q18;
+ always_ff @(posedge q18) q19 <= ~q19; assign q[19]=q19; assign y=q;
+endmodule

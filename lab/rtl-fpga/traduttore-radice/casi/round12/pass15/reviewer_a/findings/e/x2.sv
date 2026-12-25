@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); typedef enum logic [1:0] {A,B,C} st; st s,n; always_comb begin n=s; unique case (s) A: if (f) n=B; B: n=C; C: if (!f) n=A; endcase end always_ff @(posedge clk) s<=n; assign o={6'b0,s}^(s inside {A,C} ? d : a); endmodule

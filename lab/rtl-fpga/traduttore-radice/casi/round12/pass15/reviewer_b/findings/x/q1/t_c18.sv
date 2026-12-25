@@ -1,0 +1,1 @@
+module t_c18(input clk, input [7:0] a, output logic [7:0] y); logic [3:0] n = 0; always_ff @(posedge clk) if (n == 9) n <= 0; else n <= n + 1; wire t = n == 9; always_ff @(posedge clk) if (t) y <= a; endmodule

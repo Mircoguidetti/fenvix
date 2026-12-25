@@ -1,0 +1,1 @@
+module t_p10(input clk, input [2:0] i, input [7:0] a, output logic [7:0] x); logic [7:0] m [8]; always_ff @(posedge clk) begin m[i] <= a; for (int k = 0; k < 8; k++) if (k == i + 1) m[k] <= m[k-1]; end assign x = m[i]; endmodule //SIM i=0,a=1,clk=0;clk=1;clk=0,a=2;clk=1;i=1 -> x

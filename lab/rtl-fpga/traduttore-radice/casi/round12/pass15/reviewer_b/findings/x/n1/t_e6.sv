@@ -1,0 +1,1 @@
+module t_e6(input clk, input [7:0] d, output logic [7:0] r); logic div; logic [7:0] q; initial div = 0; always @(posedge clk) div <= ~div; always @(posedge clk) q <= d; always @(posedge div) r <= q; endmodule //SIM clk=0,d=1;clk=1;clk=0,d=2;clk=1;clk=0,d=3;clk=1;clk=0,d=4;clk=1 -> r

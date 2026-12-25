@@ -1,0 +1,1 @@
+module t_e2(input clk, input a, output logic [3:0] n, output logic q); initial begin q = 0; n = 0; end always @(posedge clk) q <= a; always @(posedge q) begin n = n + 1; end endmodule //SIM clk=0,a=1;clk=1;clk=0,a=0;clk=1;clk=0,a=1;clk=1 -> n,q

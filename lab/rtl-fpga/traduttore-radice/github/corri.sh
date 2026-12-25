@@ -18,13 +18,14 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == a-caso ]]; then
     python3 -I "$RADICE/casi/a-caso/corri.py" "$modo" "$quanti" "$seme" "$1/$2" 4 || esito=1; continue
   fi
-  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED", "scale" (COUNT for each part);
+  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED", "scale", "past COUNT SEED" (COUNT for each part);
   # "plain off", "plain on" (the usual one) or "plain all": the lines after it are not, or are, also compared with a model that has no public variables (check.PLAIN), and with one made with -O0 too (check.WITHOUT)
   if [[ "$elenco" == plain ]]; then if [[ "$modo" == on ]]; then unset FRONT_PLAIN; elif [[ "$modo" == all ]]; then export FRONT_PLAIN=all; else export FRONT_PLAIN=0; fi; continue; fi
   if [[ "$elenco" == known ]]; then python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == fuzz ]]; then python3 -I "$RADICE/front/fuzz.py" "$modo" "$quanti" "$1/$2" 4 $seme || esito=1; continue; fi
   if [[ "$elenco" == graph ]]; then python3 -I "$RADICE/front/test_graph.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == regress ]]; then python3 -I "$RADICE/front/regress.py" "$1/$2" 4 || esito=1; continue; fi
+  if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == scale ]]; then python3 -I "$RADICE/front/scale.py" "$1/$2" 2 || esito=1; continue; fi
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == sample ]]; then python3 -I "$RADICE/front/sample.py" "$modo" "$quanti" "$seme" "$RACC_LAVORO/raccolte" "$1/$2" 4 || esito=1; continue; fi

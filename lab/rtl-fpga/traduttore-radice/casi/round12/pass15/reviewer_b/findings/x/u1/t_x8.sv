@@ -1,0 +1,1 @@
+module t_x8(input clk, input [1:0] a, output logic [7:0] y); always_comb y = f(a); function automatic [7:0] f(input [1:0] a); case (a) 0: f = 1; 1: f = 2; endcase endfunction endmodule //SIM a=0;a=1;a=2;a=3 -> y

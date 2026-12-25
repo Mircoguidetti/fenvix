@@ -1,0 +1,1 @@
+module t_c13(input clk, input scl, sda_i, output sda_o, output logic [7:0] q); logic [3:0] n; logic st; always_ff @(negedge sda_i or negedge scl) if (!scl) st <= 0; else st <= 1; always_ff @(posedge scl or posedge st) if (st) n <= 0; else begin n <= n + 1; q <= {q[6:0], sda_i}; end assign sda_o = n != 8; endmodule

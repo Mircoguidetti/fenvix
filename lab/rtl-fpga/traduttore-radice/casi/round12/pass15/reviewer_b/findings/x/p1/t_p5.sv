@@ -1,0 +1,1 @@
+module t_p5(input clk, input [7:0] a, b, output logic [7:0] x, y); task automatic sw(inout logic [7:0] p, q); logic [7:0] t; t = p; p = q; q = t; endtask always_comb begin x = a; y = b; sw(x, y); sw(x, x); end endmodule //SIM a=1,b=2;a=3 -> x,y

@@ -1,0 +1,1 @@
+module t_p11(input clk, input [7:0] a, b, output logic [8:0] x, output logic [7:0] y, z); assign x = a + b; assign y = (a + b) >> 1; assign z = {1'b0, a + b} >> 1; endmodule //SIM a=255,b=255 -> x,y,z

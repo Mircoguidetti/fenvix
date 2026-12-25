@@ -1,0 +1,1 @@
+module t_p14(input clk, input a, b, output logic [1:0] n); logic l1, l2; always_latch if (clk) l1 <= a; always_latch if (!clk) l2 <= l1; assign n = {l1, l2}; endmodule //SIM clk=0,a=1;clk=1;clk=0,a=0;clk=1 -> n

@@ -1,0 +1,1 @@
+module t_c7(input clk, input [3:0] i, output logic [15:0] q); localparam logic [15:0] T [16] = '{0,1,4,9,16,25,36,49,64,81,100,121,144,169,196,225}; always_ff @(posedge clk) q <= T[i] + T[~i]; endmodule

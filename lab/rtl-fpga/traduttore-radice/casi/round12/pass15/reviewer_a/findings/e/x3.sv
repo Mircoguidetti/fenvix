@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [15:0] acc; always_ff @(posedge clk) begin automatic logic signed [15:0] t = $signed(a)*$signed(d); if (f) acc<=t; else acc<=acc+t; end assign o=acc[15:8]; endmodule

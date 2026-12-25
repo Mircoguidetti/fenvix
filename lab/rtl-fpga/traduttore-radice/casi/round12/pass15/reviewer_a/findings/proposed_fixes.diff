@@ -1,0 +1,72 @@
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/bench.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/bench.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/check.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/check.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/cxx.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/cxx.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/early.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/early.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/execute.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/execute.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/graph.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/graph.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/moment.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/moment.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/netlist.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/netlist.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/schedule.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/schedule.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/standard.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/standard.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/tree.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/tree.cpython-313.pyc differ
+diff -ru repo/lab/rtl-fpga/traduttore-radice/front/netlist.py fix/lab/rtl-fpga/traduttore-radice/front/netlist.py
+--- repo/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 14:04:04.103643651 +0000
++++ fix/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 14:56:55.112849767 +0000
+@@ -219,7 +219,7 @@
+         ended = [p for p in self.comb if p.end]; lost = {v for p in ended for v in self.lost(p)}; foreign = [(p, v) for p in ended for v in self.foreign(p)]
+         twice = [p for p in ended if p.again]
+         reopened = self.reopened()
+-        if reopened: out.append((f"a latch that is closed by a wire made in the same process as something that reads the latch: with -O0 the process stays in one piece, and the latch may be looked at once more while it is still open: {first(self.names[v] for v in reopened)}", {*reopened, *set().union(*reopened.values())}, {"only with -O0"}))
++        if reopened: out.append((f"a latch that is closed by a wire made in the same process as something that reads the latch: with -O0 the process stays in one piece, and the latch may be looked at once more while it is still open: {first(self.names[v] for v in reopened)}", {*reopened, *set().union(*reopened.values())}))
+         if twice: out.append((f"a variable that a process reads on one path and writes before, in the text, on another one: Verilator may not run the process again when its old value changes: {first({f'{self.names[v]} at {place(p.node)}' for p in twice for v in p.again})}", written(twice)))
+         if lost: out.append((f"a latch in a vector or an array of which the same process always writes other bits: the pass `dfg` of Verilator 5.054 loses what the latch takes: {first(self.names[v] for v in lost)}", lost))
+         if foreign: out.append((f"a vector or an array that a process writes in part and then reads as a whole, or in bits that it does not write itself: Verilator may take them from before, or lose them: {first({f'{self.names[v]} at {place(p.node)}' for p, v in foreign})}", written(p for p, _ in foreign)))
+@@ -297,7 +297,10 @@
+         g, out, ring = self.g, {}, self.rings()
+         for v in self.latches - self.looped - self.private():
+             if ring.get(v) not in self.crowded or self.shape(v) is None: continue
+-            s = self.shape(v); x = self.definition(v, 0, s.width * s.words()); own = {i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v}
++            s = self.shape(v)
++            try: x = self.definition(v, 0, s.width * s.words())
++            except (Stop, Loop): continue   # a variable for the work of more than one process: nobody reads its old value, otherwise the translation would have stopped
++            own = {i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v}
+             if found := {w for w in self.cone(self.reached(x, own, {})) if ring.get(w) == ring[v]} - {v}: out[v] = found
+         return out
+ 
+@@ -1461,7 +1464,15 @@
+                         itself = key[0] in self.latches or any(g.nodes[y][0] == "ref" and g.nodes[y][3][0] == key[0] for y in g.support(made[key])); still[key] = 0 if itself else None; more.append(made[key]); order.append((key, made[key], itself))
+                 if more: stack += more
+                 else: stack.pop()
+-            for key, x, itself in reversed(order):
++            done, line, by = set(), [], {k: (k, x, i) for k, x, i in order}
++            for first in order:
++                todo = [(first, False)]
++                while todo:
++                    o, ready = todo.pop()
++                    if ready: line.append(o); continue
++                    if o[0] in done: continue
++                    done.add(o[0]); todo.append((o, True)); todo += [(by[k], False) for i in g.support(o[1]) if g.nodes[i][0] == "ref" and (k := (*g.nodes[i][3], g.width(i))) in by and k not in done]
++            for key, x, itself in line:
+                 if not itself: still[key] = fixed(x)
+             while bad := [key for key, x, _ in order if still[key] is not None and fixed(x) != still[key]]: still.update(dict.fromkeys(bad))   # a wire that depends on itself was taken for 0: it has to come out as 0
+             return fixed(node)
+diff -ru repo/lab/rtl-fpga/traduttore-radice/front/standard.py fix/lab/rtl-fpga/traduttore-radice/front/standard.py
+--- repo/lab/rtl-fpga/traduttore-radice/front/standard.py	2026-12-25 14:04:04.103643651 +0000
++++ fix/lab/rtl-fpga/traduttore-radice/front/standard.py	2026-12-25 14:41:18.782587348 +0000
+@@ -22,7 +22,7 @@
+         if "CHANGED" in kinds and p["loc"] not in started and any(s["edgeType"] == "CHANGED" and s["sensp"][0]["type"] not in ("VARREF", "VARXREF") and partial(s["sensp"][0], items) for s in items): note("a process that starts on a part of a signal, or on something worked out from it: Verilator, and this circuit, take it for plain logic, that changes when any bit of the signal does", p)
+         for k, s in enumerate(items):
+             if any(clash(s, q) for q in items[:k]): note("a process that starts twice on the same signal, with different `iff` conditions: Verilator keeps only one of them, and so does this circuit", p)
+-    pulled = {x["name"] for n in every if n["type"] == "PULL" for x in walk(n) if x["type"] == "VARREF"}; silent = {id(d) for n in every if alone and n["type"] == "ASSIGNDLY" for d in n.get("timingControlp", [])}
++    pulled = {x["name"] for n in every if n["type"] == "PULL" for x in walk(n) if x["type"] == "VARREF"}; silent = {id(d) for p in every if alone and p["type"] == "ALWAYS" and any(s["edgeType"] in ("POS", "NEG", "BOTH") for x in p.get("sentreep", []) for s in x.get("sensesp", [])) for n in walk(p) if n["type"] == "ASSIGNDLY" for d in n.get("timingControlp", [])}
+     for n in every:
+         if n["type"] == "DELAY" and id(n) not in silent: note("a delay (#): for this circuit, as for Verilator with --no-timing, no time goes by there; for the standard, and for Verilator with --timing, who looks in the meantime sees the old value", n)
+         if n["type"] == "STRENGTHSPEC": note("a wire driven with a strength (weak, pull): Verilator and this circuit may keep the weak value also when a strong one is there", n)
+@@ -136,6 +136,7 @@
+         for x, w in cuts(t).get(place, ()):
+             low, high = span(t.wide, x, leaf); good = low >= 0 and high < 1 << w
+             if index is None: found |= set() if good else {w}
++            elif low != high and not good: found[index] = w   # the bits that are left are always the same, the ones that are cut are not
+             elif low == high: at = low & (1 << w) - 1; found[at] = None if good or found.get(at, w) is None else w   # by its value: other copies may not be there any more (`if (i > 0) m[i - 1] <= ...`)
+     found = t.fits[place, index is None, key]
+     return found if index is None else {w for w in (found.get(index),) if w}

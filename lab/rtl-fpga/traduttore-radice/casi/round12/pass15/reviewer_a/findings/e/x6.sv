@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [3:0] c[2]; always_ff @(posedge clk) begin c[p[0]] += a[3:0]; if (c[p[0]]>9) c[p[0]] = 0; c[~p[0]] -= 1; o <= {c[1],c[0]}; end endmodule

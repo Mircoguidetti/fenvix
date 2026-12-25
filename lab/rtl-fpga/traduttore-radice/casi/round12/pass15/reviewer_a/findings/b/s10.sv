@@ -1,0 +1,1 @@
+module s(input clk, input [3:0] p, input [7:0] d, output logic [7:0] o); logic [7:0] m[8]; always_ff @(posedge clk) m[p] <= d; assign o=m[p[2:0]]; endmodule module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); s u(clk, p+4'd1, d, o); endmodule

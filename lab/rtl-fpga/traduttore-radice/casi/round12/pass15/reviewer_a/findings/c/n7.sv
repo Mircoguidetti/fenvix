@@ -1,0 +1,1 @@
+typedef struct packed {logic [3:0] a; logic [3:0] b;} s; module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); s x; always_comb begin x.a=d[3:0]; x.b=d[7:4]; end assign o=x; endmodule

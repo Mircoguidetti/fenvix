@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); function automatic void sp(input [7:0] x, output [3:0] h, l); h=x[7:4]; l=x[3:0]; endfunction logic [3:0] h,l; always_comb sp(a^d,h,l); always_ff @(posedge clk) begin logic [3:0] y; sp(d,y,o[3:0]); o[7:4]<=y^h^l; end endmodule

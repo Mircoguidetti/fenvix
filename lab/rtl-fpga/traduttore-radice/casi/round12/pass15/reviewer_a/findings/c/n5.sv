@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); logic [7:0] x; generate for (genvar i=0;i<8;i++) begin:g logic y; assign y=d[i]; assign x[i]=y^p[0]; end endgenerate assign o=x; endmodule

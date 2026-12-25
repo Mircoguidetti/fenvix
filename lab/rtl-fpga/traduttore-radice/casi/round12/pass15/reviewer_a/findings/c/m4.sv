@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] p, input [7:0] d, input rst, output logic [7:0] o); logic a; always_ff @(posedge clk or posedge rst) if (rst) a<= #1 0; else a <= #1 d[0]; always_ff @(posedge clk or posedge rst) if (rst) o <= #1 {7'b0,a}; else o<= #1 d; endmodule

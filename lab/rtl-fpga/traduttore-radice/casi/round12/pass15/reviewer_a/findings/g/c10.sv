@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [7:0] h1,h2; logic e1,e2; always_comb begin e1=!clk & f; e2=clk; o=h2^(f?h1:8'd0); end always_latch if (e1) h1=d; always_latch if (e2) h2=h1; endmodule

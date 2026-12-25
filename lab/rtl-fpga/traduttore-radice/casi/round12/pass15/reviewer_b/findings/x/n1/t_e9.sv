@@ -1,0 +1,1 @@
+module t_e9(input clk, input rn, sn, input d, output logic q); always @(posedge clk, negedge rn, negedge sn) if (!rn) q <= 0; else if (!sn) q <= 1; else q <= d; endmodule //SIM rn=1,sn=1,d=0;rn=0;sn=0;rn=1;sn=1;clk=1 -> q

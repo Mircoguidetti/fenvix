@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output reg [7:0] o, z); integer i; reg found; always @* begin o=0; found=0; for (i=0;i<8;i=i+1) if (!found && a[i]) begin found=1; o=i; end end always @* begin z=0; for (i=7;i>=0;i=i-1) if (d[i]) z=i; end endmodule

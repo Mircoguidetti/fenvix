@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [7:0] m[4]; logic [3:0] we; always_comb begin we='0; o='0; if (f) we[p[1:0]]=!clk; for (int i=0;i<4;i++) if (a[1:0]==i) o=m[i]; end for (genvar i=0;i<4;i++) always_latch if (we[i]) m[i]=d; endmodule

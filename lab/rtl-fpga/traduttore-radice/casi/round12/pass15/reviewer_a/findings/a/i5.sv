@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); logic [7:0] m[8]; function automatic [31:0] f(input [2:0] x); return x+3; endfunction always_ff @(posedge clk) m[f(p)] <= d; assign o=m[p]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [2:0] c; logic t2; always_ff @(posedge clk) begin c<=c+1; if (&c) t2<=~t2; end always_ff @(posedge t2 or posedge p[0]) if (p[0]) o<=0; else o<=o+d; endmodule

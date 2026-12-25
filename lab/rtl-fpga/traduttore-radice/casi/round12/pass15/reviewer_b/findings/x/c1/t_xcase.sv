@@ -1,0 +1,1 @@
+module t_xcase(input clk, input [1:0] s, input [7:0] d, output logic [7:0] y, output logic e); always_comb begin case (s) 0: y = d; 1: y = ~d; default: y = 8'bx; endcase e = (y === 8'bx); end endmodule

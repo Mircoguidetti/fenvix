@@ -1,0 +1,3 @@
+# fz.sh SEED COUNT gen...
+. /tmp/rev_g15_a/tools/env.sh; cd $FRONT; s=$1; n=$2; shift 2
+for g in "$@"; do FRONT_PLAIN=all timeout 600 python3 -I fuzz.py $n $s 0/1 1 $g | grep -v "| two answers"  | grep -v ^REASON | cut -c1-500; s=$((s+100000)); done

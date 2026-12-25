@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic g1,g2,c1,c2; logic [7:0] q; always_latch if (!clk) g1=f; assign c1=clk&g1; always_latch if (!c1) g2=p[0]; assign c2=c1&g2; always_ff @(posedge c1) q<=d; always_ff @(posedge c2) o<=q+a; endmodule

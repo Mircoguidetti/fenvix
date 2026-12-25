@@ -1,0 +1,24 @@
+import sys, os, time, tempfile, shutil
+F="/tmp/rev_g15_c/repo/lab/rtl-fpga/traduttore-radice/front"; sys.path.insert(0,F); sys.setrecursionlimit(20000)
+import scale
+J="\n".join
+def mod(ports, body): return f"module t(input clk, {ports});\n{body}\nendmodule\n"
+A={
+ "ring_latches": (50, lambda n: mod(f"input [{n-1}:0] a, d, output logic [{n-1}:0] y", J(f" logic e{i}, l{i};" for i in range(n))+"\n always_comb begin "+" ".join(f"e{i} = a[{i}]; y[{i}] = l{i};" for i in range(n))+" end\n"+J(f" always_latch if (!e{i}) l{i} = d[{i}];" for i in range(n)))),
+ "ring_procs": (100, lambda n: mod(f"input [{n-1}:0] a, d, output logic [{n-1}:0] y", J(f" logic e{i}, l{i}; always_comb begin e{i} = a[{i}]; y[{i}] = l{i}; end always_latch if (!e{i}) l{i} = d[{i}] ;" for i in range(n)))),
+ "fifos": (40, lambda n: mod(f"input [{n-1}:0] a, d, input [7:0] x, output logic [{8*n-1}:0] y", f" for (genvar i=0;i<{n};i++) begin : g logic [7:0] m [16]; logic [4:0] w, r; wire full = w[3:0]==r[3:0] && w[4]!=r[4]; wire empty = w==r; always_ff @(posedge clk) begin if (a[i] && !full) begin m[w[3:0]] <= x; w <= w+1; end if (d[i] && !empty) r <= r+1; end assign y[8*i+:8] = m[r[3:0]]; end")),
+ "crossbar": (8, lambda n: mod(f"input [{n*n-1}:0] s, input [{8*n-1}:0] x, output logic [{8*n-1}:0] y", f" always_ff @(posedge clk) for (int i=0;i<{n};i++) begin y[8*i+:8] <= 0; for (int j=0;j<{n};j++) if (s[i*{n}+j]) y[8*i+:8] <= x[8*j+:8]; end")),
+ "prio_break": (32, lambda n: mod(f"input [{n-1}:0] s, output logic [7:0] y, output logic v", f" always_comb begin y=0; v=0; for (int i=0;i<{n};i++) if (s[i]) begin y = 8'(i); v=1; break; end end")),
+ "ready_chain": (100, lambda n: mod(f"input [7:0] x, input iv, input rdy, output logic [7:0] y", f" logic [7:0] q [{n}]; logic [{n-1}:0] v; wire [{n}:0] r; assign r[{n}] = rdy; for (genvar i=0;i<{n};i++) begin : g assign r[i] = !v[i] | r[i+1]; always_ff @(posedge clk) if (r[i]) begin v[i] <= {'i ? v[i-1] : iv' if 0 else '(i==0) ? iv : v[(i+'+str(n)+'-1)%'+str(n)+']'}; q[i] <= (i==0) ? x : q[(i+{n}-1)%{n}]; end end assign y = q[{n-1}];")),
+ "popcount": (64, lambda n: mod(f"input [{n-1}:0] s, output logic [15:0] y", f" always_comb begin y=0; for (int i=0;i<{n};i++) y = y + s[i]; end")),
+ "func_calls": (100, lambda n: mod(f"input [31:0] s, output logic [31:0] y", " function automatic [31:0] f(input [31:0] x, input [4:0] k); f = (x << k) ^ (x >> (32-k)) ^ (x & 32'h55); endfunction\n"+J(f" wire [31:0] w{i} = f({f'w{i-1}' if i else 's'}, 5'd{i%31+1});" for i in range(n))+f" always_ff @(posedge clk) y <= w{n-1};")),
+ "declared_regs_gate": (60, lambda n: mod(f"input [{n-1}:0] a, d, output logic [{n-1}:0] y", J(f" logic l{i} = 1; always_latch if (!clk) l{i} = a[{i}]; wire g{i} = !clk & l{i}; always_ff @(negedge g{i}) y[{i}] <= d[{i}];" for i in range(n)))),
+ "lfsr": (32, lambda n: mod(f"input [{n-1}:0] d, input en, output logic [{n-1}:0] y", f" logic [{n-1}:0] c; always_comb begin c = y; for (int i=0;i<{n};i++) c = {{c[{n-2}:0], c[{n-1}] ^ d[i]}} ^ (c[{n-1}] ? {n}'h1d : {n}'h0); end always_ff @(posedge clk) if (en) y <= c;")),
+ "sorter": (8, lambda n: mod(f"input [{8*n-1}:0] d, output logic [{8*n-1}:0] y", f" logic [7:0] a [{n}]; logic [7:0] x; always_comb begin x=0; for (int i=0;i<{n};i++) a[i]=d[8*i+:8]; for (int i=0;i<{n}-1;i++) for (int j=0;j<{n}-1-i;j++) if (a[j]>a[j+1]) begin x=a[j]; a[j]=a[j+1]; a[j+1]=x; end end always_ff @(posedge clk) for (int i=0;i<{n};i++) y[8*i+:8] <= a[i];")),
+ "divided_clocks": (20, lambda n: mod(f"input d, output logic [{n-1}:0] y", J([" logic [%d:0] q;"%(n-1)," initial q = 0;"]+[f" always_ff @(posedge {'clk' if i==0 else f'q{i-1}'}) q{i} <= ~q{i}; assign q[{i}]=q{i};" for i in range(n)]).replace(" initial q = 0;"," logic "+", ".join(f"q{i}=0" for i in range(n))+";")+" assign y=q;")),
+ "resets_sync": (60, lambda n: mod(f"input [{n-1}:0] r, d, output logic [{n-1}:0] y", J(f" logic a{i}, b{i}; always_ff @(posedge clk or negedge r[{i}]) if (!r[{i}]) {{b{i},a{i}}} <= 0; else {{b{i},a{i}}} <= {{a{i},1'b1}}; always_ff @(posedge clk or negedge b{i}) if (!b{i}) y[{i}] <= 0; else y[{i}] <= d[{i}];" for i in range(n)))),
+ "structs_arr": (32, lambda n: f"typedef struct packed {{logic v; logic [7:0] x; logic [3:0] g;}} e_t;\n"+mod(f"input we, input [7:0] x, input [3:0] tg, input [$clog2({n})-1:0] w, output logic [7:0] y, output logic h", f" e_t m [{n}]; always_ff @(posedge clk) begin if (we) m[w] <= '{{1'b1,x,tg}}; for (int i=0;i<{n};i++) if (m[i].v && m[i].g==tg && !we) m[i].v <= 0; end always_comb begin y=0;h=0; for (int i=0;i<{n};i++) if (m[i].v && m[i].g==tg) begin y = m[i].x; h=1; end end")),
+}
+scale.FAMILIES.clear(); scale.FAMILIES.update({k:v for k,v in A.items() if len(sys.argv)<2 or k in sys.argv[1:]}); sys.argv=["x","0/1","1"]
+for k,(n,f) in scale.FAMILIES.items(): open(f"/tmp/rev_g15_c/findings/sc_{k}.sv","w").write(f(n))
+sys.exit(scale.main(["1/1","1"]))

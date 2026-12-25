@@ -1,0 +1,1 @@
+module t_p4(input clk, input [1:0] a, output logic [3:0] n, output logic [1:0] s); always_comb begin s = a; n = 0; case (s) 0: begin s = 1; n = n + 1; end 1: begin s = 2; n = n + 2; end default: s = 0; endcase end endmodule //SIM a=0;a=1;a=2 -> n,s

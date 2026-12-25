@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [1:0] st; always_ff @(posedge clk) case (st) 0: if (f) st<=1; 1: st<=p[1:0]; default: st<=0; endcase logic e; always_comb begin e=0; o=0; case (st) 1: begin e=1; o=h; end 2: o=h^a; default:; endcase end logic [7:0] h; always_latch if (e) h=d; endmodule

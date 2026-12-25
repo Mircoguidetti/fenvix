@@ -1,0 +1,1 @@
+module t_g3(input clk, input [7:0] a, output logic y); logic [7:0] r; always_ff @(posedge clk) r <= a; always_comb if (r === 8'hzz) y = 1; else y = 0; endmodule //SIM clk=0,a=0;clk=1;clk=0,a=3;clk=1 -> y

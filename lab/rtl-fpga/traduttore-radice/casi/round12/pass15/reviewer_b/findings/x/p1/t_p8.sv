@@ -1,0 +1,1 @@
+module t_p8(input clk, input [7:0] a, output logic [7:0] x); int g; function automatic int f(input int v); g = v; return v + 1; endfunction always_comb begin x = f(a); x = x + g; end endmodule //SIM a=1;a=3 -> x

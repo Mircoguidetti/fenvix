@@ -1,0 +1,1 @@
+module t_c10(input clk, rst, input [31:0] d, output logic [31:0] q); logic [31:0] s; function automatic logic [31:0] lf(input logic [31:0] x, input int n); lf = x; repeat (n) lf = {lf[30:0], lf[31]^lf[21]^lf[1]^lf[0]}; endfunction always_ff @(posedge clk) s <= rst ? 1 : lf(s, 8) ^ d; assign q = s; endmodule

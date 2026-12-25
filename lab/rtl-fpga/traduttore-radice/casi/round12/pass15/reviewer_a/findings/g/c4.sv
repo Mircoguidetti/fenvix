@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic r1,r2; always_ff @(posedge clk or negedge f) if (!f) {r2,r1}<=0; else {r2,r1}<={r1,1'b1}; always_ff @(posedge clk or negedge r2) if (!r2) o<=8'h11; else o<=o+a; endmodule

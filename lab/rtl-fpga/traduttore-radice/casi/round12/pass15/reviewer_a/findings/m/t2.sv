@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output reg [7:0] o, z); reg [8:0] s; always @(posedge clk) if (f) begin s = a + d; o <= s[8:1]; end always @(posedge clk) if (p[0]) begin s = a - d; z <= s[7:0]; end endmodule

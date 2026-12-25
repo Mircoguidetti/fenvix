@@ -115,9 +115,9 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     def shared(found):
         """those of these differences with another model that the first model has too, in the same tick, and the one without optimizations as well: there it is not that model that is different, it is us"""
         for theirs in (lambda: outputs_of(folder, True)), (lambda: outputs_only(["-O0"], True)):
-            try: mine = {(x[0], x[2]) for x in theirs()} if found else ()
+            try: mine = {(x[0], x[2]): x[4] for x in theirs()} if found else {}
             except tree.NoReference: continue   # a model that is not there excuses nothing
-            found = [x for x in found if (x[0], x[2]) in mine]
+            found = [x for x in found if (x[0], x[2]) in mine and (mine[x[0], x[2]] == x[4] or not net.beyond({x[2]}))]   # two models that read what lies beyond a vector, and find two things, do not agree against us
         return found
 
     def differences(found, note=""):

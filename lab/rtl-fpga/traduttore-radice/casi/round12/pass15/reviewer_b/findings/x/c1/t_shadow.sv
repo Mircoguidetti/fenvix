@@ -1,0 +1,1 @@
+module t_shadow(input clk, input [7:0] a, output logic [7:0] y); int i; always_comb begin y = 0; for (int i = 0; i < 4; i++) begin int k; k = i; for (int i = 0; i < 2; i++) k += a[i]; y += k; end end endmodule

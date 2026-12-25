@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o, output logic [7:0] z); logic [7:0] t1; always @(posedge clk) begin if (f) begin t1 = a+d; o <= t1; end end always @* begin z = t1 ^ a; end endmodule

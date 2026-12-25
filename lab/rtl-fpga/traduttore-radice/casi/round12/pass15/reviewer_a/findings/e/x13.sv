@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [7:0] m[4], n[4]; always_ff @(posedge clk) begin m <= n; if (f) m[p[1:0]]<=d; end always_comb begin n=m; n[a[1:0]]=d; end assign o=m[p[1:0]]; endmodule

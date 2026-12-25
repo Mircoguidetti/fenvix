@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [7:0] q; always_ff @(posedge clk or negedge f) if (!f) q<=8'h5a; else q<={q[6:0],q[7]^q[5]}; logic l; always_latch if (!clk) l=a[0]; wire g=clk&l; always_ff @(posedge g) o<=q; endmodule

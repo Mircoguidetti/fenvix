@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [7:0] m[2][4]; always_ff @(posedge clk) if (f) m[p[2]] <= '{d,a,d^a,8'd0}; else m[p[2]][p[1:0]] <= a; assign o=m[a[2]][a[1:0]]; endmodule

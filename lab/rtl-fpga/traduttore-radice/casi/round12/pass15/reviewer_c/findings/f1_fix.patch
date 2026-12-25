@@ -1,0 +1,42 @@
+--- ../repo/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 14:04:06.170827374 +0000
++++ lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 14:18:00.911464709 +0000
+@@ -1429,6 +1429,7 @@
+                 if op not in ("ref", "aref"): return 0
+                 v = numbers[0]; s = self.shape(v); low = numbers[1] if op == "ref" else g.compute(args[0], memo, leaf) * s.width
+                 if v in self.by_variable:
++                    if chosen.get('hold') and not s.dims and (x := last[chosen['hold']](v, 0)): return x >> low & (1 << w) - 1
+                     if v in inside or op == "aref" or v in empty: return 0
+                     if (v, low, w) not in made: made[v, low, w] = self.definition(v, low, w)
+                     if (v, low, w) not in known: known[v, low, w] = value(made[v, low, w], chosen, (*inside, v), known)
+@@ -1438,6 +1439,8 @@
+             memo = {}; return g.compute(node, memo, leaf)
+         rest = {False: {}, True: {}}   # wire -> its value whatever the variables start from, or None, as a clock that a gate stops while it is low. False: only the wires that are 0 also while some of the others are still empty
+ 
++        begun = lambda v: self.declared.get(v) or self.init.get(v)   # noqa: E731
++
+         def known(node, all_of_them):
+             """the value of this node, if it can have only one: the wires that have more than one may be worth anything"""
+             still = rest[all_of_them]; order, stack = [], [node]
+@@ -1458,11 +1461,11 @@
+                     key = *g.nodes[i][3], g.width(i)
+                     if key[0] in self.by_variable and key not in still:
+                         if key not in made: made[key] = self.definition(*key)
+-                        itself = key[0] in self.latches or any(g.nodes[y][0] == "ref" and g.nodes[y][3][0] == key[0] for y in g.support(made[key])); still[key] = 0 if itself else None; more.append(made[key]); order.append((key, made[key], itself))
++                        itself = key[0] in self.latches or any(g.nodes[y][0] == "ref" and g.nodes[y][3][0] == key[0] for y in g.support(made[key])); still[key] = 0 if itself and not begun(key[0]) else None; more.append(made[key]); order.append((key, made[key], itself))
+                 if more: stack += more
+                 else: stack.pop()
+             for key, x, itself in reversed(order):
+-                if not itself: still[key] = fixed(x)
++                if not itself and not begun(key[0]): still[key] = fixed(x)
+             while bad := [key for key, x, _ in order if still[key] is not None and fixed(x) != still[key]]: still.update(dict.fromkeys(bad))   # a wire that depends on itself was taken for 0: it has to come out as 0
+             return fixed(node)
+ 
+@@ -1470,7 +1473,7 @@
+             if known(s.node, False) == 0: yield {s: g.const(0, g.width(s.node))}; continue
+             at_rest = known(s.node, True) if g.width(s.node) == 1 else None
+             if at_rest is not None and g.value(g.replace(s.node, {i: g.const(0, g.width(i)) for i in g.support(s.node)})) == 1 - at_rest: yield {s: g.const(0, 1)}; yield {s: g.const(1, 1)}; continue   # one value while its wires are still empty, the other one after
+-            names.clear(); through.clear(); found = {value(s.node, {None: 0})}
++            names.clear(); through.clear(); found = {value(s.node, {None: 0})} | {value(s.node, {None: k, 'hold': k}) for k in (1, 2)}
+             if names: found |= {value(s.node, {None: k}) for k in (1, 2)}
+             for ks in itertools.islice(itertools.product(last, repeat=len(names)), MAX_BEGINNINGS) if names else (): found.add(value(s.node, {None: 0, **dict(zip(tuple(names), ks))}))
+             wires = [*through]

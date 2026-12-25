@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output reg [7:0] o, z); reg [7:0] t; always @* case (p) 0: begin t=a; o=t+1; end 1: begin t=d; o=t-1; end default: o=0; endcase always @* case (a[1:0]) 0: begin t=d; z=t+1; end default: z=0; endcase endmodule

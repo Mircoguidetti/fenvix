@@ -1,0 +1,1 @@
+typedef struct {logic [7:0] x[4]; logic v;} s_t; module t(input clk, input [1:0] p,r, input [7:0] d, output logic [7:0] o); s_t m[4]; always_ff @(posedge clk) begin m[p+1].x[r+1] <= d; m[p].v<=1; end assign o=m[p].x[r]; endmodule

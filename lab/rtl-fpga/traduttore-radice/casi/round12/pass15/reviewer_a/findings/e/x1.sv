@@ -1,0 +1,1 @@
+module t(input clk, f, input [2:0] p, input [7:0] a, d, output logic [7:0] o); logic [7:0] m[4]; logic [1:0] w; always_ff @(posedge clk) begin w<=w+1; foreach (m[i]) if (i==w) m[i]<=d; else if (f) m[i]<=m[(i+1)%4]; end always_comb begin o='0; foreach (m[i]) o^=m[i]; end endmodule

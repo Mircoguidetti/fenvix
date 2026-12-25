@@ -1,0 +1,1 @@
+module t_o3(input clk, input [3:0] a, b, input cin, output logic [3:0] s, output logic co); logic [4:0] c; always_comb begin for (int i=0;i<4;i++) s[i] = a[i] ^ b[i] ^ c[i]; c[0] = cin; for (int i=0;i<4;i++) c[i+1] = a[i]&b[i] | c[i]&(a[i]^b[i]); co = c[4]; end endmodule //SIM a=1,b=1,cin=0;a=3,b=1;a=15,b=1 -> s,co

@@ -1,0 +1,1 @@
+module s(input clk, input [7:0] d, input logic en=1, output logic [7:0] o); always_ff @(posedge clk) if(en) o<=d; endmodule module t(input clk, input [2:0] p, input [7:0] d, output logic [7:0] o); s u(.clk,.d,.o); endmodule
