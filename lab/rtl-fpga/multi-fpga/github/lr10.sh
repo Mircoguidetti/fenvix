@@ -5,17 +5,9 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); M=$HERE/..; LAB=$HERE/../..; split=$1 seed=$2 kind=$3
 export FNX_STRUMENTI=${FNX_STRUMENTI:?} DEMO=${DEMO:?} W=${W:?}; export FERMO=$W/pinned
-S=$FNX_STRUMENTI; mkdir -p "$S/dl" "$W"
-get() { [ -f "$S/dl/$2" ] || curl -fsSL --retry 6 --retry-all-errors -o "$S/dl/$2" "$1"; echo "$3  $S/dl/$2" | sha256sum -c --quiet -; }
-# the versions of ../../installa.sh, without Verilator
-get https://github.com/llvm/circt/releases/download/firtool-1.165.0/circt-full-shared-linux-x64.tar.gz circt.tar.gz 9ffa53e8159eee87b5aa81e67cd0de8e2efcb614359cab9fed9f454e0dd46ca6
-get https://raw.githubusercontent.com/kahypar/kahypar/v1.3.7/config/km1_kKaHyPar_sea20.ini km1_kKaHyPar_sea20.ini fcac49bf0ba547cabee11f0cdb67a45ac402531a18547db65562afdb810c6466
-[ -d "$S/circt" ] || { mkdir -p "$S/circt"; tar xzf "$S/dl/circt.tar.gz" -C "$S/circt" --strip-components=1; }
-[ -d "$S/venv-o8" ] || { python3.13 -m venv "$S/venv-o8"; "$S/venv-o8/bin/pip" -q install --only-binary :all: kahypar==1.3.7 numpy==2.2.6 z3-solver==4.13.4.0; }
-mkdir -p "$S/inst/lib"; cp "$(find "$S/venv-o8" -name libz3.so | head -1)" "$S/inst/lib/libz3.so.4"
-cat > "$S/ambiente.sh" <<EOF
-export PATH="$S/circt/bin:\$PATH" LD_LIBRARY_PATH="$S/inst/lib" FNX_STRUMENTI="$S" FNX_KAHYPAR_INI="$S/dl/km1_kKaHyPar_sea20.ini"
-EOF
+S=$FNX_STRUMENTI; mkdir -p "$W"
+DEST=$S bash "$LAB/installa.sh" > "$W/tools.log" 2>&1 || { tail -20 "$W/tools.log"; exit 1; }
+[ -d "$S/venv-o8" ] || { python3.13 -m venv "$S/venv-o8"; "$S/venv-o8/bin/pip" -q install --only-binary :all: kahypar==1.3.7 numpy==2.2.6; }
 source "$S/ambiente.sh"; PY="$S/venv-o8/bin/python -B"
 [ -d "$DEMO" ] || { git clone -q https://github.com/epfl-vlsc/parendi-paperspace-demo "$DEMO"; git -C "$DEMO" checkout -q 46cb8a77c078a2ff19369894f2f8b80c55cd0037; }
 LIMIT=14 bash "$LAB/lr10-program/convert.sh" BigRocket10x10CoreMeshConfig "$W/10x10" | grep -v AVVISO | cut -c1-300

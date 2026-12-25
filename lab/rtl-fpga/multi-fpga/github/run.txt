@@ -1,3 +1,4 @@
+# run 2: with the tools of installa.sh
 # split between the FPGAs, seed of the split between the cores, lane or none
 ops-1 1 lane
 ops-1 1 none
