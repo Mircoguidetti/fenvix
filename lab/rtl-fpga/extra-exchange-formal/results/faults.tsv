@@ -1,11 +1,21 @@
 name	mode	depth	engine	status	seconds	note
+consegna-bmc--cr-known	bmc	18	smtbmc yices	FAIL	13.8	must be seen by a_cr_known
+consegna-bmc--cr-owed	bmc	18	smtbmc yices	FAIL	3.9	must be seen by a_cr_owed
+consegna-bmc--cr-stable	bmc	18	smtbmc yices	FAIL	4.9	must be seen by a_cr_stable
+consegna-bmc--ends	bmc	18	smtbmc yices	FAIL	7.5	must be seen by a_ends
 consegna-bmc--enters	bmc	14	smtbmc yices	FAIL	7.1	must be seen by a_enters
 consegna-bmc--enters-state	bmc	14	smtbmc yices	FAIL	8.7	must be seen by a_enters
 consegna-bmc--exit-real	bmc	10	smtbmc yices	FAIL	4.2	must be seen by a_exit_real
 consegna-bmc--one-way	bmc	12	smtbmc yices	FAIL	5.5	must be seen by a_one_way
+consegna-bmc--only	bmc	18	smtbmc yices	FAIL	10.7	must be seen by a_only
+consegna-bmc--places	bmc	12	smtbmc yices	FAIL	1.9	must be seen by a_places
+consegna-bmc--quiet	bmc	20	smtbmc yices	FAIL	9.5	must be seen by a_quiet
+consegna-bmc--ready	bmc	18	smtbmc yices	FAIL	10.2	must be seen by a_ready
+consegna-bmc--stop	bmc	18	smtbmc yices	FAIL	73.7	must be seen by a_stop
 consegna-bmc--thrown	bmc	12	smtbmc yices	FAIL	5.5	must be seen by a_thrown
 consegna-bmc--whole	bmc	12	smtbmc yices	FAIL	7.6	must be seen by a_whole
 consegna-bmc--word	bmc	18	smtbmc yices	FAIL	48.2	must be seen by a_word
+consegna-bmc--word-row	bmc	16	smtbmc --nopresat bitwuzla	FAIL	13.9	must be seen by a_word
 exchange-ind--count	bmc	22	smtbmc bitwuzla	FAIL	3.4	must be seen by a_count
 exchange-ind--cr-both	bmc	22	smtbmc bitwuzla	FAIL	3.1	must be seen by a_cr_no
 exchange-ind--cr-early	bmc	22	smtbmc bitwuzla	FAIL	3.2	must be seen by a_cr_send
@@ -39,6 +49,20 @@ exchange-ind--stable	bmc	22	smtbmc bitwuzla	FAIL	2.8	must be seen by a_rx_stable
 exchange-ind--stopped	bmc	22	smtbmc bitwuzla	FAIL	3.0	must be seen by a_stopped
 exchange-ind--two	bmc	22	smtbmc bitwuzla	FAIL	3.3	must be seen by a_one
 exchange-ind--which	bmc	22	smtbmc bitwuzla	FAIL	3.3	must be seen by a_rx_self
+passo-bmc--active	bmc	14	smtbmc yices	FAIL	1.1	must be seen by a_active
+passo-bmc--ap	bmc	24	smtbmc yices	FAIL	3.4	must be seen by a_ap
+passo-bmc--arrived	bmc	20	smtbmc yices	FAIL	0.8	must be seen by a_arrived
+passo-bmc--arrived-once	bmc	24	smtbmc yices	FAIL	2.3	must be seen by a_arrived
+passo-bmc--close	bmc	16	smtbmc yices	FAIL	0.8	must be seen by a_close
+passo-bmc--credit	bmc	22	smtbmc yices	FAIL	1.4	must be seen by a_credit
+passo-bmc--drained	bmc	24	smtbmc yices	FAIL	8.5	must be seen by a_drained
+passo-bmc--end	bmc	18	smtbmc yices	FAIL	1.2	must be seen by a_end
+passo-bmc--fine	bmc	14	smtbmc yices	FAIL	0.7	must be seen by a_fine
+passo-bmc--order	bmc	16	smtbmc yices	FAIL	1.0	must be seen by a_order
+passo-bmc--pause	bmc	16	smtbmc yices	FAIL	1.0	must be seen by a_pause
+passo-bmc--ready	bmc	30	smtbmc yices	FAIL	4.3	must be seen by a_ready
+passo-bmc--state	bmc	12	smtbmc yices	FAIL	1.1	must be seen by a_state
+passo-bmc--word	bmc	18	smtbmc yices	FAIL	1.6	must be seen by a_word
 raccolta-bmc--empty	bmc	12	smtbmc yices	FAIL	5.5	must be seen by a_empty
 raccolta-bmc--k	bmc	14	smtbmc yices	FAIL	1.4	must be seen by a_k
 raccolta-bmc--lag	bmc	14	smtbmc yices	FAIL	1.3	must be seen by a_lag

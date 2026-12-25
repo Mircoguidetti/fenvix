@@ -54,7 +54,7 @@ def run(job, fault=None):
     if job.get("zinit"):                         # registers and memories without a reset start at 0 (as they do in an FPGA), not at any value
         script += "memory_map\nopt -full\nsetundef -init -zero\nopt -full\nopt_clean -purge\n"
     sby = (f"[options]\nmode {mode}\n" + (f"depth {depth}\n" if mode != "prove" or "smtbmc" in engine else "")
-           + (job.get("options", ""))
+           + ((fault or {}).get("options") or job.get("options", ""))
            + f"timeout {job.get('timeout', 1800)}\n[engines]\n{engine}\n[script]\n{script}\n[files]\n"
            + "".join(f"{p}\n" for p in sorted(src.iterdir())))
     (d / "job.sby").write_text(sby)
@@ -72,7 +72,7 @@ def run(job, fault=None):
         ok = status == "FAIL"
         note = f"must be seen by {fault['expect']}"
     else:
-        ok = status == job.get("want", "PASS")
+        ok = status == "PASS"
         note = " ".join(seen + (["UNREACHED"] + unreached if unreached else []))
         if status in ("UNKNOWN", "TIMEOUT", "ERROR"):
             st = frames or re.findall(r"(?:step|frame|k =)\s*(\d+)", log)

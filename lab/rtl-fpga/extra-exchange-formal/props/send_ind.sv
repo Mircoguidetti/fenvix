@@ -643,13 +643,6 @@ module send_ind (
   always_ff @(posedge clk) cr_in <= rst || !on ? '0 : (dut.take && dut.t_p == wp ? '0 : cr_in) + 6'(dut.c0_writes && dut.c0_p == wp);
   always_comb if (started) i_cr_in: assert (cr_in == 6'(dut.cr_n[wp]));
 `ifdef COVER
-`ifdef EASY
-  // a simple case chosen for the solver (more assumptions, never fewer): two participants, everybody ready, lines with few bits
-  always_comb begin
-    assume (me == 0 && ring_a == 4'd9 && active == 9'h002 && wp == 4'd1 && session == 16'd1 && high == 0 && m_awready && m_wready && credit_wait == 16'd2);
-    assume (tx_d[511:8] == 0 && tx_corsa == 0 && tx_k == 0 && head_from == '0 && m_bresp == 0 && !tx_self && tx_a == 8'd1 && cr_a == 8'd1);
-  end
-`endif
   // the proof is not empty: from the reset, with every assumption in force, these things do happen
   logic was_out, c_bell, c_line; always_ff @(posedge clk) begin was_out <= !rst && (was_out || (wb && !cur.bell)); c_bell <= !rst && (c_bell || (ours && cur.bell && D8[23:0] == 24'd3)); end
   always_comb if (started) begin
@@ -663,12 +656,5 @@ module send_ind (
     c_self: cover (self_v && self_line == 8'd1);
     c_elot: cover (e_lot); c_eoff: cover (e_off);
   end
-`ifdef EASY
-  // the same things as "it has never happened": the job wants this to be FALSE, that is a run where it happens (one question at one depth, much quicker)
-  logic [5:0] got;
-  always_ff @(posedge clk) got <= rst ? '0 : got | {!on && !p_on && m_wvalid && !cur.bell && was_out, quiet && was_out && p_on, c_bell && idle && p_on && loc == DONE, ours && cur.bell && D8[23:0] == 24'd3,
-                                                hdr_beat && cur.tag == 2'd1 && kl && D[143:136] != 0, wb && !cur.bell && in_msg && p_tag1 && kl && h_i == t_i && t_i == 8'd1};
-  always_comb if (started) begin v_line2: assert (!got[0]); v_both: assert (!got[1]); v_bell3: assert (!got[2]); v_again: assert (!got[3]); v_quiet: assert (!got[4]); v_mid: assert (!got[5]); end
-`endif
 `endif
 endmodule

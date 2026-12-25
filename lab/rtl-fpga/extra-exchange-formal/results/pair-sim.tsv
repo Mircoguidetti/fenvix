@@ -1,0 +1,26 @@
+runs	403
+cycles	1200000
+runs with a broken assume or assert	0
+lines received	150480
+credits received	19630
+messages read again	3989
++spoil: seen by the assume at line of recv_ind.sv	55
+recv_ind c_again	118457
+recv_ind c_cred	134
+recv_ind c_ebell	170
+recv_ind c_head	1767952
+recv_ind c_late	74610
+recv_ind c_line	7
+recv_ind c_quiet	3
+recv_ind c_reread	3989
+recv_ind c_two	36402
+send_ind c_again	267415
+send_ind c_bell3	256
+send_ind c_both	34
+send_ind c_credit	24
+send_ind c_elot	150
+send_ind c_eoff	241
+send_ind c_line2	72
+send_ind c_mid	19505
+send_ind c_quiet	383
+send_ind c_self	3629

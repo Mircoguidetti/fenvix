@@ -17,7 +17,7 @@ RUNS = [(s, 1500) for s in range(1001, 1401)] + [(s, 200000) for s in (1, 2, 3)]
 
 def build():
     WORK.mkdir(parents=True, exist_ok=True)
-    cmd = ["verilator", "--binary", "--timing", "--assert", "--coverage-user", "-DCOVER", "-Wno-fatal", "-Wno-lint", "-j", "2", "--top", "pair_tb", f"-I{RTL}",
+    cmd = ["verilator", "--binary", "--timing", "--assert", "--coverage-user", "-DCOVER", "-DMORE", "-Wno-fatal", "-Wno-lint", "-j", "2", "--top", "pair_tb", f"-I{RTL}",
            "--Mdir", str(WORK / "obj"), str(RTL / "fnxs_send.sv"), str(RTL / "fnxs_receive.sv"),
            str(TOP / "props" / "send_ind.sv"), str(TOP / "props" / "recv_ind.sv"), str(HERE / "pair_tb.sv")]
     p = subprocess.run(cmd, capture_output=True, text=True)

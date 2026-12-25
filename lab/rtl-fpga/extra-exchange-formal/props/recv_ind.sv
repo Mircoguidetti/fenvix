@@ -501,13 +501,6 @@ module recv_ind (
   end
 `ifdef COVER
   // the proof is not empty: from the reset, with every assumption in force, these things do happen
-`ifdef EASY
-  // the same, with a simple case chosen for the solver (more assumptions, never fewer): two participants, everybody ready, lines with few bits
-  always_comb begin
-    assume (me == 0 && ring_a == 4'd9 && active == 9'h002 && wp == 4'd1 && session == 16'd1 && high == 0 && cadence == 16'd4 && m_arready && o_ready && cred_pronto && tail_to == '0);
-    if (m_rvalid) assume (m_rresp == 0 && m_rdata[511:288] == 0 && m_rdata[255:192] == 0 && m_rdata[159:144] == 0);
-  end
-`endif
   logic had; always_ff @(posedge clk) had <= !rst && (had || n_message);
   always_comb if (started) begin
     c_line: cover (o_v && st[1] == OO && l1 && li == 8'd1);                      // the line followed comes out, second of its message
@@ -520,12 +513,6 @@ module recv_ind (
     c_late: cover (!on && !p_on && m_rvalid && had);                             // answers which come after the turn-off
     c_ebell: cover (e_bell);
   end
-`ifdef EASY
-  // the same things as "it has never happened": the job wants this to be FALSE, that is a run where it happens (one question at one depth, much quicker)
-  logic [4:0] v_got;
-  always_ff @(posedge clk) v_got <= rst ? '0 : v_got | {!on && !p_on && m_rvalid && had, quiet && had && p_on, had && dut.ep_now != 0 && o_v, c_act && cred_v && c_out == 5'(ci) && ci == 4'd1, o_v && st[1] == OO && l1 && li == 8'd1};
-  always_comb if (started) begin v_line: assert (!v_got[0]); v_cred: assert (!v_got[1]); v_again: assert (!v_got[2]); v_quiet: assert (!v_got[3]); v_late: assert (!v_got[4]); end
-`endif
 `endif
 `ifdef MORE
   // Job recv-more: what does not need new facts inside, with the same i_* properties, proved by the job without this part.

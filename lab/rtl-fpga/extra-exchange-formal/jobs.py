@@ -62,9 +62,6 @@ fault("tap-time-prove", "stuck-r", T, "end else if (write_ends && ahead != 2'd0)
 # ================================================================ fnxs_send
 X, P = "scambio-pcim/rtl/", "extra-exchange-formal/props/"
 IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ind.sv"], read="read_slang --threads 1 --top send_ind", mode="prove")
-job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=26, engine=BMC)
-for _c in ("line2", "both", "bell3", "again", "quiet", "mid"):       # not empty: a run from the reset where it happens (the check wants a FAIL, that is the run)
-    job(f"send-ind-v-{_c}", **dict(IND, mode="bmc"), defs={"COVER": 1, "EASY": 1}, only=[f"v_{_c}"], depth=36, options="skip 35\n", engine="smtbmc --nopresat bitwuzla", timeout=1500, want="FAIL")
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla",
     uses={"i_far_e": ["i_link_g", "i_in_g", "cf_p.i_link_f", "cf_p.i_in_f", "i_front"], "i_far_z": ["i_far_e", "i_link_e", "i_in_e", "cm_p.i_link_m", "cm_p.i_in_m"],
           "i_far_l": ["i_far_z", "i_link_z1", "i_link_z2", "i_link_z3", "i_in_z1", "i_in_z2", "i_in_z3"], "i_far_y": ["i_far_l", "cl_p.i_link_l", "cl_p.i_in_l"],
@@ -93,9 +90,6 @@ RIND = dict(local=["tr.far.i_far", "id.i_bk", "id.i_bk2", "id.i_bk3", "i_r1p", "
                   "tr.i_ap3": ["tr.far.i_far", "tr.i_q1", "tr.i_st", "id.i_len", "id.i_bk", "id.i_arr", "i_b3", "id.i_bk3", "tr.i_q2", "i_ak"]},
             near={"a_head_msg": ([], [r"i_v[rp]", "i_ph", "i_mp", "i_hp2"]), "tr.i_sd": ([], [r"tr\[#\]\.i_s[gc]"]), "tr.i_sc": ([], [r"tr\[#\]\.i_sc[01]"]), "a_crc": ([], [r"i_hp4", r"tr\[0\]\.i_sd"]), "a_crc_step": ([], [r"i_ms", r"tr\[1\]\.i_sd"]), "tr.i_sc1": ([], [r"i_r4", r"tr\[#\]\.i_gt"]), "tr.i_sc0": ([], [r"tr\[#\]\.i_g4", r"tr\[#\]\.i_gk"]), "id.i_first": ([r"id\[#\]\.(pair\[\d+\]\.i_pair|i_first|i_where|i_len|i_bk)", r"id\[\d+\]\.pair\[#\]\.i_pair", r"qs\[[12]\]\.i_(qid|base)", "i_ak", "i_q", "i_qn"], [])},
             cases=recv_cases(24))
-job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
-for _c in ("line", "cred", "again", "quiet", "late"):       # not empty: a run from the reset where it happens (the check wants a FAIL, that is the run)
-    job(f"recv-ind-v-{_c}", **dict(RIND, mode="bmc"), defs={"COVER": 1, "EASY": 1, "NID": 8}, only=[f"v_{_c}"], depth=48, options="skip 47\n", engine="smtbmc --nopresat bitwuzla", timeout=1500, want="FAIL")
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **{**RIND, "cases": recv_cases(8)}, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
 job("recv-more", **{**RIND, "cases": recv_cases(8)}, defs={"NID": 8, "MORE": 1}, depth=2, engine="smtbmc --keep-going bitwuzla")
@@ -252,12 +246,16 @@ job("send-tcover", **ST, defs={"COVER": 1}, without=["a_*"], mode="cover", depth
 C4 = "core-v4/rtl/"
 RAC = dict(top="raccolta_props", files=[C4 + "fnx4_raccolta.sv", P + "raccolta_props.sv"], read="read_slang --threads 1 --top raccolta_props")
 job("raccolta-bmc", **RAC, mode="bmc", depth=20, engine="smtbmc yices", timeout=5400)
+job("raccolta-ctl", **RAC, without=["a_word", "a_k", "a_stable"], mode="bmc", depth=24, engine=BMC, timeout=3600)      # without the 512 bits of data: deeper
+job("raccolta-data", **RAC, only=["a_word", "a_k", "a_stable"], mode="bmc", depth=24, engine="smtbmc --nopresat bitwuzla", timeout=3600)
 job("raccolta-cover", **RAC, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 CON = dict(top="consegna_props", files=[C4 + "fnx4_consegna.sv", P + "consegna_props.sv"], read="read_slang --threads 1 --top consegna_props")
 job("consegna-bmc", **CON, mode="bmc", depth=20, engine="smtbmc yices", timeout=5400)
+job("consegna-ctl", **CON, without=["a_word", "a_stop"], mode="bmc", depth=24, engine=BMC, timeout=3600)
+job("consegna-data", **CON, only=["a_word", "a_stop"], mode="bmc", depth=24, engine="smtbmc --nopresat bitwuzla", timeout=3600)
 job("consegna-cover", **CON, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 PAS = dict(top="passo_props", files=[C4 + "fnx4_passo.sv", P + "passo_props.sv"], read="read_slang --threads 1 --top passo_props")
-job("passo-bmc", **PAS, mode="bmc", depth=30, engine="smtbmc yices", timeout=5400)
+job("passo-bmc", **PAS, mode="bmc", depth=30, engine="smtbmc --nopresat bitwuzla", timeout=3600)
 job("passo-cover", **PAS, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine="smtbmc yices", timeout=3600)
 
 # faults of the three modules of the core v4: (job, file, [(name, text, broken text, property, depth)])
@@ -283,7 +281,6 @@ for _job, _file, _list in [
         ("thrown", "wire butta = decide && !nuova && vecchia;", "wire butta = decide && vecchia;", "a_thrown", 12),
         ("one-way", "wire entra = decide && !nuova && !vecchia && aperto;", "wire entra = decide && !nuova && aperto;", "a_one_way", 12),
         ("word", "c_copia <= sc[0] ^ (s_tipo == T_STATO);", "c_copia <= sc[0];", "a_word", 18),
-        ("word-row", "HB'(pu[9:0]));", "HB'(0));", "a_word", 18),
         ("ready", "assign pronto_stato = ef.stato;", "assign pronto_stato = 1'b0;", "a_ready", 18),
         ("ends", "assign pronto_v = ef.v && ef.ultimo && !ef.ferm;", "assign pronto_v = ef.v && !ef.ferm;", "a_ends", 18),
         ("stop", "{e2.ferm ? 5'd0 : e2_par[i], 4'b0}", "{e2_par[i], 4'b0}", "a_stop", 18),
@@ -310,3 +307,4 @@ for _job, _file, _list in [
         ("active", "attivo <= attivo_d;", "attivo <= av_d;", "a_active", 14)])]:
     for _name, _old, _new, _exp, _depth in _list:
         fault(_job, _name, _file, _old, _new, _exp, depth=_depth)
+fault("consegna-bmc", "word-row", "fnx4_consegna.sv", "HB'(pu[9:0]));", "HB'(0));", "a_word", depth=16, options="skip 15\n", engine="smtbmc --nopresat bitwuzla")
