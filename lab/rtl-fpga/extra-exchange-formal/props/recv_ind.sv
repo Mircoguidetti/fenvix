@@ -367,6 +367,7 @@ module recv_ind (
     logic tkd, sgvd; logic [511:0] gdd; logic [73:0] sgd;
     always_ff @(posedge clk) begin tkd <= tk && !rst; sgvd <= sgv && !rst; gdd <= gd; sgd <= sg; end
     wire sc_ok = same_sum(sg, gd);
+    wire own = st[t] >= KK && st[t] <= OO;         // checked or being checked: the copies stay as they are
     wire [BB-1:0] pl_ = ta[t][BB-1:0];
     wire [3:0] ic = tc[t] - dut.cr[3:0];
     wire alive = st[t] != NONE && st[t] != DONE;
@@ -382,9 +383,11 @@ module recv_ind (
         if (8'(don) + 8'(in4) > 8'(tb[t])) i_q7: assert (dut.summary_m[pl_] == sg);
         if (dut.r3_v && !(dut.r3_t == ti[t] && b3 == tb[t])) i_ap3: assert (dut.r3_a != pl_);        // what is written now goes somewhere else (same for i_ap1)
       end
-      if ((st[t] == Q && 8'(don) + 8'(in4) > 8'(tb[t])) || st[t] == KK) i_sg: assert (sgv && gd == td[t] && sg[65] == hdr_ok(td[t], tpos[t], tp[t]) && sg[64] == terr[t]);
+      if ((st[t] == Q && 8'(don) + 8'(in4) > 8'(tb[t])) || own) i_sg: assert (sgv && gd == td[t] && sg[65] == hdr_ok(td[t], tpos[t], tp[t]) && sg[64] == terr[t]);
       if (sgv && tkd) i_sc1: assert (sc_ok);        // just taken
       if (sgv && !tkd) i_sc0: assert (sc_ok);       // taken before
+      if (sgv) i_sc: assert (sc_ok);
+      if (own) i_sd: assert (sg[31:0] == crc_line(td[t]) && sg[63:32] == td[t][191:160]);
       // the same facts one cycle later, on plain copies: so the CRC goes from one place to the other without a choice in the middle
       if (sgvd) i_g4: assert (same_sum(sgd, gdd));
       i_gt: assert (!tkd || (r3vd && gd == r3dd && sg == r3sd));
@@ -392,7 +395,10 @@ module recv_ind (
       if (st[t] == Q && dut.line_v && !(dut.r1_t == ti[t] && arr == tb[t])) i_ap1: assert (dut.r1_a != pl_);
       if (alive && st[t] != Q && st[t] != XX && st[t] != OO && dut.line_v) i_ap2: assert (dut.r1_a != pl_);
       if (alive && st[t] != Q && st[t] != XX && st[t] != OO) begin i_buf: assert (dut.buf_m[pl_] == td[t]); i_pos: assert (ta[t] - dut.r < ak - dut.r); end
-      if (st[t] == KK) i_k1: assert (dut.k_v && ak == ta[t] + 1'b1 && dut.k_q == sg && k_pos == tpos[t] && dut.k_p == tp[t]);
+      // the line which leaves the queue now is this one only if it is the turn of its read, at its beat; and then its summary is already in its place
+      if (st[t] == Q && dut.q_v && ak == ta[t]) i_fr: assert (dut.q_t == ti[t] && dut.q_i == tb[t]);
+      if (st[t] == Q && don > tb[t]) i_nk: assert (!tk);
+      if (st[t] == KK) begin i_k1: assert (dut.k_v && ak == ta[t] + 1'b1 && k_pos == tpos[t] && dut.k_p == tp[t]); i_k2: assert (dut.k_q == sg); end
       if (st[t] == PP) i_p1: assert ((BB+1)'(ak - (BB+1)'(dut.k_v) - 1'b1 - ta[t]) < dut.pend && !good[t]);
       if (st[t] == C) i_c1: assert (5'(ic) < cn && dut.cf[tc[t]][BB+1] == !good[t] && (BB+1)'(ta[t] - pc[ic]) < dut.cf[tc[t]][BB:0]);
       if (st[t] == DD) i_d1: assert (dut.d_v && (BB+1)'(ta[t] - dut.r) < dut.d_rest && good[t]);
@@ -427,7 +433,7 @@ module recv_ind (
       i_hp1: assert ((dut.midway || dut.verify) && ta[0] == ak - (BB+1)'(dut.k_v) - dut.pend);
       i_hp2: assert (dut.v_p == tp[0] && dut.m_n == n0 && m_pos == tpos[0]);
       i_hp3: assert (!terr[0] && hdr_ok(td[0], tpos[0], tp[0]));
-      i_hp4: assert (dut.m_u == (crc_line(td[0]) ^ dut.crc_field(td[0][191:160]) ^ ~td[0][191:160]));
+      i_hp4: assert (dut.m_u == (tr[0].sg[31:0] ^ dut.crc_field(tr[0].sg[63:32]) ^ ~tr[0].sg[63:32]));      // sg, gd: the copies for the header (i_sg, i_sc)
     end
     if (h0 && st[0] >= C) i_hc: assert (!terr[0] && hdr_ok(td[0], tpos[0], tp[0]));
     if (h0 && st[0] == C) i_hc2: assert (pc[4'(tc[0] - dut.cr[3:0])] == ta[0] && dut.cf[tc[0]][BB:0] == (BB+1)'(n0) + 1'b1);
@@ -465,6 +471,7 @@ module recv_ind (
   wire [608:0] o_all = {o_lot, o_run, o_k, o_line, o_last, o_d, 24'd0};
   always_ff @(posedge clk) begin p_ms <= dut.m_s; p_line <= as_line && on; p_head <= as_head && on; p_mine <= st[1] == KK; p_o <= o_v && !o_ready && on; p_od <= o_all; end
   always_comb if (started && p_on) begin
+    if (p_line && p_mine) i_ms: assert ((st[1] == PP || st[1] == C) && dut.m_s == (dut.crc_advance(p_ms) ^ tr[1].sg[31:0]));
     if (p_line && p_mine) a_crc_step: assert (dut.m_s == (dut.crc_advance(p_ms) ^ crc_line(td[1])));
     if (p_head) a_crc_start: assert (dut.m_s == 32'hFFFF_FFFF);
     if (!p_line && !p_head && (dut.midway || dut.verify)) a_crc_hold: assert (dut.m_s == p_ms);
