@@ -1,0 +1,6 @@
+$ fuse.py on two of the eight pieces of the 6-core chip (split of latency_sweep.sh)
+joined steps wrong: 0 of 200000 pairs; planted faults seen 92851 of 92851
+piece 0: 32466 -> 26663 instructions (-17.9 %); same values True; planted faults seen 15 of 20; fields taken 4577, steps joined 3066, conditions taken 1547
+   left: MUX 23 %, LUT 15 %, FLD 14 %, AND+field 7 %, AND 7 %, SEQ 6 %, FSHR 5 %, OR+field 4 %, MUX+field 3 %, OR 3 %, LUT+field 3 %, XOR 3 %, LLD 2 %, LST 2 %
+piece 4: 43117 -> 36577 instructions (-15.2 %); same values True; planted faults seen 10 of 20; fields taken 6106, steps joined 3390, conditions taken 3655
+   left: MUX 23 %, FLD 17 %, LUT 12 %, FSHR 12 %, OR+field 6 %, AND 5 %, XOR 4 %, SEQ 4 %, MUX+field 3 %, SEQ+field 3 %, OR 3 %, LUT+field 2 %, AND+field 1 %, ADDC 1 %
