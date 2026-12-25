@@ -3,7 +3,7 @@
 Piano: `PIANO.md` (versione 12). Codice: `lab/rtl-fpga/g1-g2/` (`genera.py --backdoor`). Prove: `lab/rtl-fpga/uvm-registers/`.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (MISURATO):** le prove della tabella qui sotto, tutte rifacibili con `rifai_uvm.sh`. Il confronto è sempre con il chip originale in Verilator 5.054.
+- **Verificato (MISURATO):** le prove della tabella qui sotto, rifacibili con i comandi in fondo, rifatte sul codice unito con `claude/agenti` (commit `ef3cb1ef`). Il confronto è sempre con il chip originale in Verilator 5.054.
 - **NON verificato:** altri simulatori oltre a Verilator 5.054 (servono P2 e P3 del piano); chip grandi oltre al Rocket piccolo; un banco UVM pubblico (è U5); la velocità con molti accessi ai registri. Sulla FPGA vera questa funzione non c'è: vedi i limiti.
 
 ## Che cosa fa
@@ -36,8 +36,15 @@ In più: il modello dei registri di UVM (`read`, `write`, `mirror`, `peek`, `pok
 7. **Alcuni registri non hanno un nome** e danno un messaggio: quelli con il reset asincrono (3 sul Rocket piccolo), i registri di porta che il compilatore Chisel aggiunge alle memorie lette al fronte (15 sul Rocket, per 5 memorie), le memorie dentro un `generate` o un array di istanze, qualche nome strano. L'elenco è nel resoconto di `genera.py`.
 8. **Un registro con una differenza rara può sfuggire** alla prova a caso di `genera.py`: le due cause conosciute sono coperte da regole, non dal caso.
 9. **Alcune forme rare di `bind` buoni** vengono tolte lo stesso (per esempio una porta scritta `chip.y`): sono nell'elenco e basta riscriverle.
+10. **Memorie riempite da file** (`$readmemh`, lavoro dell'altro account unito qui): con `--backdoor` il guscio non si genera ancora, `genera.py` si ferma sempre (con `--fnx --firtool-names --senza-confronto` l'ultima riga è un errore di Python che dice il motivo, non un messaggio pulito: BASSO, `gstack/34`). La lettura per nome di queste memorie non è quindi provata, e va riletta quando il traduttore le accetterà.
+11. **Elenco delle asserzioni:** un'istanza del chip in un file incluso, subito dopo una direttiva come `` `default_nettype``, ferma `list_binds.py` con un messaggio (BASSO, `gstack/34`). Si evita mettendo l'istanza nel file del modulo. Nessuna asserzione persa.
 
 Il dettaglio di ogni limite, con la prova, è in `PIANO.md`.
+
+## Da fare, non urgente
+I due rilievi bassi dei limiti 10 e 11 non sono corretti adesso perché sono forme rare che si fermano, e ogni modifica a quei file chiede di rifare le prove.
+
+Dal banco UVM sul guscio (`docs/rtl-fpga/uvm-bench-wrapper/RISULTATI.md`), nessun errore ma due scomodità di `genera.py`: rilegge lo stato del chip in Verilator lentamente (una versione veloce già provata è in `lab/rtl-fpga/uvm-bench-wrapper/genera_fast.py`) e non accetta le definizioni `-D`. Non prese qui: cambiano `genera.py` e obbligano a rifare tutte le prove. Deciso da Claude, da rivedere.
 
 ## Come si rifà
 ```
@@ -64,6 +71,7 @@ Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il cod
 | Codice 6 | 0C 0A 1M 1B, pulito | 0C 0A 1M, pulito |
 | Codice 7 | 0C 0A 2M 3B, pulito | 0C 1A 1M 1B |
 | Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 4B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 1M 1B, pulito |
+| Unione con le memorie da file e ultima correzione | | 0C 0A 0M 2B, pulito |
 @FIN@
 
 I rilievi alti e medi sono tutti corretti, tranne uno alto (`gstack/11`) che non si può correggere nel guscio ed è il limite 3. Quando lo stesso punto è tornato, il metodo è cambiato (quattro volte, scritte in `PIANO.md`): per esempio i nomi dei registri si costruiscono dalla struttura del chip invece di confrontare testi, e le asserzioni del testo si confrontano con quelle dell'albero di Verilator. Rifacendo tutte le prove di G1 è uscito anche che una prova vecchia (`prova_x.sh`) non si costruiva più con il guscio nuovo: mancavano due funzioni finte nella prova, aggiunte.
