@@ -91,7 +91,8 @@ Le misure (core, posti, lotti, corsie) **si leggono dai registri 18-20 e dalla m
 - un registro scritto si rilegge, al più 8 volte (se una lettura può superare una scrittura AWS non lo scrive). Non l'avvio: se si perde, la corsa non si muove e scatta il tempo massimo;
 - le parole dei core vanno tutte con il DMA, e si guarda che 0x0C sia salito di tante quante ne sono partite. Costa una chiamata al driver per ogni deposito piccolo e per ogni ingresso fermo;
 - i registri dello scambio li scrive `fnxs_host.h`, che non li rilegge: la scrittura passa da `cl.c`, che rilegge, e **non accende lo scambio** se uno è sbagliato. Con un indirizzo perso la FPGA scriverebbe a caso nella memoria del computer;
-- una parola letta che non sta nei 17 bit di un core è un errore; il conto delle riletture, se una scheda non ha risposto, è "non si sa", non un numero più basso.
+- **le letture si credono in un punto solo**: un registro tutto a 1 si rilegge dopo aver letto l'identità della CL, ed è un valore solo se torna uguale e l'identità c'è; una parola del DMA con 64 bit a 1 non esiste nei core, quindi è un errore. Il conto delle riletture, se una scheda non ha risposto, è "non si sa" fino alla chiusura, non un numero più basso. La sessione letta da `fnxs_turn_on` resta fuori: se è persa, la sessione nuova è 1, e gli anelli sono già azzerati con lo scambio fermo;
+- durante un DMA i segnali aspettano: se ne arriva uno, il driver ferma il motore a metà e dice ETIMEDOUT (`libxdma.c`).
 
 Vale per **tutte** le FPGA con lo scambio, anche quelle che il programma non usa. Le FPGA aperte possono essere più di quelle del programma, non meno.
 

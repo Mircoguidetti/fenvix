@@ -23,6 +23,7 @@ typedef struct {
   uint32_t fpgas;               /* those that are open: a program may use fewer */
   /* n 64-bit words from address a (fnx_v4_map.h), all inside one space or zone, with the engine stopped or on the registers */
   int (*write)(void *x, uint32_t fpga, uint32_t a, const uint64_t *d, uint32_t n, char *err);
+  /* a machine that does not answer is an error: never words that it has not given */
   int (*read)(void *x, uint32_t fpga, uint32_t a, uint64_t *d, uint32_t n, char *err);
   /* *gone = 0: there is no room now, try again later */
   int (*send)(void *x, uint32_t fpga, const fnx_batch *b, int *gone, char *err);

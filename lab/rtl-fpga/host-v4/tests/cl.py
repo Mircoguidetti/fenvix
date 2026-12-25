@@ -167,6 +167,12 @@ class Machine:
         assert read(self.port.x, f, a, x, n, err) == 0, err.value.decode()
         return x
 
+    def write(self, f, a, words):
+        """(code, text)"""
+        err = C.create_string_buffer(ERR)
+        write = C.CFUNCTYPE(C.c_int, C.c_void_p, u32, u32, C.c_void_p, u32, C.c_char_p)(self.port.f[0])
+        return write(self.port.x, f, a, (u64 * len(words))(*words), len(words), err), err.value.decode()
+
     def same(self, ref, always=False):
         """everything that a core holds, read through the port. Not each time: it takes long"""
         if not always and self.r.random() < .7:
@@ -337,16 +343,18 @@ def lost_access(s, r):
     if what == 'load' and r.random() < .5:                          # one with a reset
         m.cl.bench_error(m.b, r.randrange(m.used))
     before = m.count()
+    assert before != UNKNOWN or m.may_be_unknown
     m.may_be_unknown = True
-    m.lose(r.choice([1, 1, 2, 3]), r.choice([0, 0, 0, 4000000]), r.randrange(among))
+    ns = r.choice([0, 0, 0, 4000000])
+    m.lose(r.choice([1, 1, 2, 3]), ns, r.randrange(among))
     error = ''
     try:
         if what == 'read':
             S.Scenario.check_same(s)
         elif what == 'count':
             now = m.count()
-            assert before == UNKNOWN or now >= before, f'{now} messages read again, there were {before}'
-            assert now == UNKNOWN or not m.cl.bench_how_lost(m.b, C.byref(u32())), f'{now} messages read again, and a card has not answered'
+            assert now == UNKNOWN or now >= before, f'{now} messages read again, there were {before}'
+            assert now == UNKNOWN or not ns or not m.cl.bench_how_lost(m.b, C.byref(u32())), f'{now} messages read again, and a card has not answered'
         elif what in ('run', 'held inputs'):
             s.run(r.randint(1, 5), S.HELD if what != 'run' else r.choice([S.STREAMING, S.REACTIVE]))
         else:
@@ -374,7 +382,8 @@ def lost_access(s, r):
             raise AssertionError(x)
         s.run(3, S.STREAMING, 0)
         s.check_same()
-        assert before == UNKNOWN or m.count() >= before, f'{m.count()} messages read again, there were {before}'
+        now = m.count()
+        assert now == UNKNOWN or now >= before, f'{now} messages read again, there were {before}'        # once unknown, always unknown
     except (AssertionError, KeyError, lib.LibError) as e:
         raise AssertionError(f'after {what} ({error or "no error"}), {n} accesses lost, the first is the {where}: {type(e).__name__} {e}') from e
 
@@ -392,9 +401,11 @@ def late_words(s, r):
 
 def not_written(s, n):
     """a register of the exchange that cannot be written while it is turned on, in n loads in a row: at a reset, so there must be one"""
+    before = s.f.count()
     s.f.cl.bench_error(s.f.b, 0)
     s.f.cl.bench_refuse(s.f.b, n)
     code, why = L.fnxrt_load(s.rt.r), L.fnxrt_error(s.rt.r).decode()
+    assert before == UNKNOWN or s.f.count() == before, f'{s.f.count()} messages read again after {n} resets gone wrong, and no run: there were {before}'
     assert code == (0 if n < 3 else lib.EBACKEND), f'{n} loads with a register not written: {code} {why}'
     assert n < 3 or 'cannot be reached' in why, why
 
@@ -426,8 +437,9 @@ def bad_loads(s, r):
 
 
 def opening(seed, _steps):
-    """the machine is opened, and then a program loaded, with one access that is lost among all those that it takes: an error, or everything
-    is right. Never an exchange turned on with an address that is not its own: the referee of the bus would see where it writes"""
+    """the machine is opened, then a program, it is loaded and it runs, with one access that is lost, or all those of 4 ms from it on: at every point
+    of that road, one after the other. An error that says who does not answer, or everything is right; never an exchange turned on with an
+    address that is not its own: the bench looks at them all"""
     r, tally = random.Random(f'opening {seed}'), collections.Counter()
     p, sizes = program(seed % 4, random.Random(seed % 4), CONFS[0])
     m, error = Machine(r, p.p.F, sizes, all_=p.p.F, lead=0, times=(5, 5, 0, 1, 0, 8, 0)), C.create_string_buffer(ERR)
@@ -440,18 +452,35 @@ def opening(seed, _steps):
                     m.cl.bench_poke(m.b, f, 0x200 + 4 * x, r.getrandbits(32))
             config = Config()
             m.cl.bench_config(m.b, C.byref(config))
-            m.lose(1, 0, seed // 4)
-            code = m.cl.fnx_cl_open(C.byref(m.h), C.byref(config), error)
-            n, where = m.found()
-            assert n == 1 or not code, f'{n} writes lost: {code} {error.value.decode()}'
-            tally[f'opening with a write lost, {where}: {"an error" if code else "all is right"}' if n else 'opening: nothing lost'] += 1
+            kind = seed // 4 % 3
+            m.lose((1, 2, 3)[kind], 4000000 if kind == 2 else 0, seed // 12)
+            code, why = m.cl.fnx_cl_open(C.byref(m.h), C.byref(config), error), ''
             if code:
+                n, why = m.found()[0], error.value.decode()
+                assert n, f'nothing lost: {code} {why}'
                 assert m.cl.fnx_cl_open(C.byref(m.h), C.byref(config), error) == 0, error.value.decode()
             m.opened()
-            s = Scenario(seed, r, p, m, folder)
-            for _ in range(2):
+            s, ran = None, False
+            try:
+                s = Scenario(seed, r, p, m, folder)
+                ran = True
                 s.run(5, chip.sequences.STREAMING, 0)
+            except (AssertionError, KeyError, lib.LibError) as e:
+                why = L.fnxrt_error(s.rt.r).decode() if ran else str(e)
+                if not ran:                                         # nobody has kept it: it is the program that cannot be opened
+                    assert isinstance(e, lib.LibError) and e.code != lib.EUNSUITABLE, f'{type(e).__name__} {e}'
+                    s = Scenario(seed, r, p, m, folder)
+                assert why, f'{type(e).__name__} {e}'
+                assert m.found()[0], f'nothing lost, and {why}'
+                s.load()
+            n, where = m.found() if not why else (1, '')
+            tally['a loss while opening, loading and running: ' + ('an error' if why else 'all is right' if n else 'none, the road was over')] += 1
+            for _ in range(2):
                 s.check_same()
+                if x := m.same(s.ref, always=True):
+                    raise AssertionError(x)
+                s.run(5, chip.sequences.STREAMING, 0)
+            s.check_same()
             s.close()
             m.close()
         except BaseException as e:

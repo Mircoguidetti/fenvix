@@ -54,7 +54,6 @@ static int suitable(fnx_v4 *v) {
     uint64_t memory = 1;
     FITS(c->nwords <= s->P, "core [%u, %u]: %u instructions, a core has room for %u", n / p->cores, n % p->cores, c->nwords, s->P);
     if (c->uses_memory) TRY(v->port.read(v->port.x, n / p->cores, CORE(n % p->cores, V4_SP_CTL, V4_CTL_MEMORY), &memory, 1, v->err));
-    if (memory > s->W) return v4_fail(v, FNXRT_EMACHINE, "FPGA %u: %#llx words of memory read in a core of %u: it does not answer", n / p->cores, (unsigned long long)memory, s->W);
     FITS(memory, "core [%u, %u] has no memory, and the program uses it", n / p->cores, n % p->cores);
   }
   return 0;

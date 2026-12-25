@@ -2,9 +2,9 @@
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif
-#include <errno.h>
 #include <fpga_dma.h>
 #include <fpga_pci.h>
+#include <signal.h>
 #include <time.h>
 #include <unistd.h>
 #include "aws.h"
@@ -29,25 +29,24 @@ void aws_detach(struct board *b) {
 int aws_poke(const struct board *b, uint32_t offset, uint32_t v) { return fpga_pci_poke(b->bar, offset, v); }
 int aws_peek(const struct board *b, uint32_t offset, uint32_t *v) { return fpga_pci_peek(b->bar, offset, v); }
 
-/* the driver may move less than what it was asked for */
-int aws_dma_write(const struct board *b, uint64_t address, const void *data, size_t bytes) {
-  for (size_t done = 0; done < bytes;) {
-    ssize_t n = pwrite(b->to_card, (const char *)data + done, bytes - done, (off_t)(address + done));
-    if (n < 0 && errno == EINTR) continue;
-    if (n <= 0) return -1;
+/* The driver may move less than what it was asked for. A signal that arrives while it waits makes it stop the engine and say ETIMEDOUT, with an
+ * unknown part of the words already gone (libxdma.c, xlx_wait_event_interruptible_timeout): signals wait until it has ended. */
+static int move(int file, int to_card, uint64_t address, char *data, size_t bytes) {
+  sigset_t all, before;
+  size_t done = 0;
+  sigfillset(&all);
+  if (pthread_sigmask(SIG_SETMASK, &all, &before)) return -1;
+  while (done < bytes) {
+    const off_t at = (off_t)(address + done);
+    const ssize_t n = to_card ? pwrite(file, data + done, bytes - done, at) : pread(file, data + done, bytes - done, at);
+    if (n <= 0) break;
     done += (size_t)n;
   }
-  return 0;
+  (void)pthread_sigmask(SIG_SETMASK, &before, NULL);
+  return done == bytes ? 0 : -1;
 }
-int aws_dma_read(const struct board *b, uint64_t address, void *data, size_t bytes) {
-  for (size_t done = 0; done < bytes;) {
-    ssize_t n = pread(b->from_card, (char *)data + done, bytes - done, (off_t)(address + done));
-    if (n < 0 && errno == EINTR) continue;
-    if (n <= 0) return -1;
-    done += (size_t)n;
-  }
-  return 0;
-}
+int aws_dma_write(const struct board *b, uint64_t address, const void *data, size_t bytes) { return move(b->to_card, 1, address, (char *)(uintptr_t)data, bytes); }
+int aws_dma_read(const struct board *b, uint64_t address, void *data, size_t bytes) { return move(b->from_card, 0, address, data, bytes); }
 
 uint64_t aws_now(void) {
   struct timespec t;

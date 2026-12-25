@@ -15,6 +15,7 @@
 #include <fpga_dma_mem.h>
 #include <fpga_mgmt.h>
 #include <fpga_pci.h>
+#include <csignal>
 #include <linux/magic.h>
 #include <memory>
 #include <sys/stat.h>
@@ -57,7 +58,7 @@ struct Bench {
     uint32_t old = 0, written = 0;                                  // what there was where the last write to BAR0 went
     int overtaken = 0;                                              // the FPGA of that write, + 1, until something is read
     int late = 0;                                                   // see bench_late
-    bool late_now = false;
+    int late_now = 0;
     uint32_t words = 0;
     bool was_reset[8] = {}, was_cleared[8] = {};                    // since the exchange was last turned on: the cores, the errors
     uint64_t happened = 0, looked[8] = {};                          // cycle of the trouble; of the last look at the errors of the exchange
@@ -189,6 +190,7 @@ struct Bench {
         if (!(lose & (write ? WRITES : READS)) || lose_after-- > 0) return false;
         if (lost && (!lose_ns || now() > lose_until)) return false;
         if (!lost++) lost_at = offset | (uint32_t)write << 31, lose_until = now() + lose_ns;
+        for (int i = 0; i < 8; i++) step();
         return true;
     }
     int peek(int slot, uint32_t offset, uint32_t *v) {
@@ -205,7 +207,10 @@ struct Bench {
         if (overtakes) *v = (uint32_t)before;
         if (offset == V4_CL_ID && identity && f == other) *v = identity;
         if (offset == V4_CL_VERSION && version && f == other) *v = version;
-        if (offset == V4_CL_WORDS && late_now) *v = words, late_now = false, jump += 200000000;         // and then the host is still for 200 ms
+        if (offset == V4_CL_WORDS && late_now) {                    // some looks later they are there; before the last one the host is still for 200 ms
+            *v = words;
+            if (!--late_now) jump += 200000000;
+        }
         if (offset == EXCHANGE + 4 * FNXS_R_STATUS && (*v & ~(uint32_t)FNXS_IDLE) == FNXS_STOPPED) {
             if (!mem.is_empty(f)) bad("FPGA " + std::to_string(f) + " says it has stopped with something outstanding");
             stopped[f] = true;
@@ -213,6 +218,27 @@ struct Bench {
         }
         if (offset == EXCHANGE + 4 * FNXS_R_ERRORS) looked[f] = mem.cycle;
         return !wrong.empty();
+    }
+    // an exchange just turned on writes where these registers say: here they are looked at in the circuit, all of them (SCAMBIO.md §3)
+    void addresses(int f) {
+        auto reg = [&](unsigned r) { return access(f, EXCHANGE + 4 * r); };
+        auto at = [&](unsigned r, uint64_t want) {
+            const uint64_t got = reg(r) | (uint64_t)reg(r + 1) << 32;
+            if (got != want) bad("FPGA " + std::to_string(f) + " is turned on with an address that is not its own in register " + std::to_string(r));
+        };
+        auto page = [&](int i) { return mem.base + (uint64_t)i * XS_PAGE; };
+        const uint64_t bells = fnxs_bell_offset(a);
+        if (reg(FNXS_R_NUMBER) != ((uint32_t)f | (uint32_t)a << 8) || reg(FNXS_R_SESSION) != session) bad("FPGA " + std::to_string(f) + " is turned on with the number or the session of another");
+        at(FNXS_R_BELL, page(f) + bells);
+        for (int p = 0; p < 9; p++) {
+            const unsigned r = FNXS_R_PARTICIPANT + 8 * (unsigned)p;
+            const bool there = p == FNXS_HOST || (p < used && p != f);
+            if ((reg(r + 6) & 1) != there) bad("FPGA " + std::to_string(f) + " is turned on with a participant that is not there, or without one that is");
+            if (!there) continue;
+            at(r, page(p) + fnxs_ring_offset(a, fnxs_place(f, p)));
+            at(r + 2, page(f) + fnxs_ring_offset(a, fnxs_place(p, f)));
+            at(r + 4, page(p) + bells);
+        }
     }
     int poke(int slot, uint32_t offset, uint32_t v) {
         const int f = slot - lead;
@@ -241,6 +267,7 @@ struct Bench {
                     mem.layout(used, a, 0, phys);
                     mem.on = true;
                 }
+                addresses(f);
                 on[f] = true;
                 stopped[f] = false;
             } else on[f] = false;
@@ -286,10 +313,15 @@ struct Bench {
         if (from_card && fail > 0) return fail--, errno = EIO, -1;
         // for the PCIe all goes well: what is read is all ones (AWS_Shell_Interface_Specification.md, "All PCIe cycles are terminated with non-error responses")
         if (dead[f]) return from_card ? memset(data, 0xFF, bytes) : data, (ssize_t)bytes;
-        if (rng.chance(1, 16)) return errno = EINTR, -1;
+        // a signal in the middle: the driver stops the engine, some words have gone, and it says ETIMEDOUT (libxdma.c). None if they are blocked
+        sigset_t blocked;
+        if (pthread_sigmask(SIG_SETMASK, nullptr, &blocked) || (!sigismember(&blocked, SIGALRM) && rng.chance(1, 16))) {
+            if (pf_scegli(f) || pf_dma(from_card, data, std::min(bytes, (size_t)8), address)) bad(std::string("DMA: ") + finta_errore());
+            return errno = ETIMEDOUT, -1;
+        }
         if (!from_card && half > 0) half--, half_a_word(f);
         if (!from_card && drop > 0) return drop--, (ssize_t)bytes;    // it says that it has written, and nothing has arrived
-        if (!from_card && late > 0) late--, words = access(f, V4_CL_WORDS), late_now = true;
+        if (!from_card && late > 0) late--, words = access(f, V4_CL_WORDS), late_now = (int)rng.between(1, 20);
         if (bytes > 8 && rng.chance(1, 8)) bytes = 8 * (size_t)rng.between(1, bytes / 8);
         only = rng.chance(1, 8) ? -1 : f;                           // most of the times the others stand still, to save time
         size_t from = bytes, to = bytes;                            // the words that are lost: all, or some

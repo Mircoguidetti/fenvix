@@ -343,6 +343,16 @@ def group_cl():
         assert b.bench_register(m, 0, V['V4_CL_ERRORS']) == 0
         x.s.run(3, 0)
         x.s.check_same()
+        # the count of the words is at 0 as after an AFI; a card that does not answer for 4 ms loses one word and the count before it: all ones, + 1, is 0
+        x.m.cl.bench_load_afi(m)
+        assert b.bench_register(m, 0, V['V4_CL_WORDS']) == 0
+        x.m.lose(3, 3000, 0)                                        # as long as two accesses, and then the card answers again
+        code, why = x.m.write(0, 1 << 18, [5])
+        assert x.m.found()[0] > 1 and code == lib.EMACHINE and 'does not answer' in why, f'a word lost with its count: {code} {why}'
+        # a register that is really all ones is not a card that does not answer
+        x.m.write(0, 0x80000007, [0xffffffff])
+        assert x.m.read(0, 0x80000007, 1)[0] == 0xffffffff
+        x.m.write(0, 0x80000007, [1])
 
 
 def group_rereads():
@@ -363,6 +373,20 @@ def group_rereads():
             x.m.cl.bench_error(x.m.b, 0)                            # so that the load resets
             x.s.load()
             assert x.m.resets == before + 1 and x.m.count() >= got[-1], f'{x.m.count()} messages read again after a reset, {got[-1]} before'
+            if got[-1]:
+                before = x.m.count()
+                x.s.run(6, 1)
+                assert x.m.count() > before
+                cl.not_written(x.s, 2)                              # resets that go wrong do not count them twice
+                x.s.load()
+                x.s.check_same()
+                x.m.may_be_unknown, err = True, C.create_string_buffer(cl.ERR)
+                x.m.lose(2, 4000000, 0)                             # a card that does not answer just before a reset: its count is lost, for ever
+                C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_char_p)(x.m.port.f[8])(x.m.port.x, err)
+                assert x.m.found()[0]
+                x.s.load()
+                x.s.run(6, 1)
+                assert x.m.cl.bench_register(x.m.b, 0, V['V4_CL_EXCHANGE'] + 4 * 22) and x.m.count() == cl.UNKNOWN, f'{x.m.count()} messages read again, and some have been lost'
     print('   messages read again:', got)
     assert got[0] == 0 < got[1], f'messages read again with writes in order and out of order: {got}'
     # who reads again: only the FPGAs, if nobody sends anything to the host; the host too, if it alone receives long messages

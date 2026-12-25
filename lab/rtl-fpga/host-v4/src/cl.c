@@ -38,8 +38,21 @@ static int fail(char *err, int code, const char *f, ...) {
 static int poke(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, char *err) {
   return aws_poke(&c->b[f], offset, v) ? fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): register %#x cannot be written", f, c->xs.slot[f], offset) : 0;
 }
+static int does_not_answer(const fnx_cl *c, uint32_t f, char *err) {
+  return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d) does not answer: load its AFI again", f, c->xs.slot[f]);
+}
+/* An access that the CL does not answer in time is ended by the shell, and nobody says so: a write is thrown away, a read is all ones
+ * (AWS_Shell_Interface_Specification.md; How_To_Detect_Shell_Timeout.md). Here, and in cl_read for the DMA, is the only place where a read is
+ * believed: all ones are the value of a register only if they come twice, with the identity of the CL in between. */
 static int peek(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t *v, char *err) {
-  return aws_peek(&c->b[f], offset, v) ? fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): register %#x cannot be read", f, c->xs.slot[f], offset) : 0;
+  for (int again = 0;; again = 1) {
+    uint32_t id = UINT32_MAX;
+    int refused = aws_peek(&c->b[f], offset, v);
+    if (!refused && *v == UINT32_MAX) refused = aws_peek(&c->b[f], V4_CL_ID, &id);
+    if (refused) return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): register %#x cannot be read", f, c->xs.slot[f], offset);
+    if (*v != UINT32_MAX || (again && id != UINT32_MAX)) return 0;
+    if (id == UINT32_MAX) return does_not_answer(c, f, err);
+  }
 }
 static int write_and_look(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, uint32_t wanted, char *err) {
   uint32_t got = ~wanted;
@@ -52,9 +65,8 @@ static int write_and_look(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, ui
 static int is_direct(uint32_t a) { return a - V4_MACHINE(V4_Z_REG, 0) < DIRECT; }
 static uint32_t direct(uint32_t a) { return V4_CL_DIRECT + 4 * (a - V4_MACHINE(V4_Z_REG, 0)); }
 
-/* An access to BAR0 that the CL does not answer in time is ended by the shell, and nobody says so: a write is thrown away, a read is all ones
- * (AWS_Shell_Interface_Specification.md; How_To_Detect_Shell_Timeout.md). So what is written is looked at again, and the words of the cores go
- * through the DMA also when they are few: there the CL counts those that arrive. Not the start: without it the run does not move. */
+/* What is written may have been thrown away: it is looked at again, and the words of the cores go through the DMA also when they are few, because
+ * there the CL counts those that arrive. Not the start: without it the run does not move. */
 static int write_register(fnx_cl *c, uint32_t f, uint32_t a, uint32_t v, char *err) {
   if (a == V4_MACHINE(V4_Z_REG, V4_R_START)) return poke(c, f, direct(a), v, err);
   return write_and_look(c, f, direct(a), v, v, err);
@@ -93,6 +105,7 @@ static int cl_read(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, cha
   for (uint32_t i = 0; i < n; i += MOST)
     if (aws_dma_read(&c->b[f], (uint64_t)(a + i) * V4_DMA_BYTES, d + i, (size_t)(n - i < MOST ? n - i : MOST) * V4_DMA_BYTES))
       return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): the DMA from %#x has failed", f, c->xs.slot[f], a + i);
+  for (uint32_t i = 0; i < n; i++) if (d[i] == UINT64_MAX) return does_not_answer(c, f, err);  /* a core and the sizes never hold 64 ones */
   return 0;
 }
 
@@ -145,7 +158,6 @@ static int cl_check(void *x, char *err) {
     uint32_t cl = 0, exchange = 0;
     TRY(peek(c, f, V4_CL_ERRORS, &cl, err));
     TRY(peek(c, f, V4_CL_EXCHANGE + 4 * FNXS_R_ERRORS, &exchange, err));
-    if (cl == UINT32_MAX) return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d) does not answer: load its AFI again", f, c->xs.slot[f]);
     if (cl | exchange)
       return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d): errors %#x of the CL (%#x before the last reset), %#x of the exchange", f, c->xs.slot[f], cl,
                   c->before[f], exchange);
@@ -161,7 +173,7 @@ static uint64_t count_rereads(fnx_cl *c) {
   for (uint32_t f = 0; f < (uint32_t)c->xs.host.n; f++) {
     char text[FNX_TEXT];
     uint32_t v = 0;
-    if (peek(c, f, V4_CL_EXCHANGE + 4 * V4_X_REREADS, &v, text) || v == UINT32_MAX) return FNX_REREADS_UNKNOWN;
+    if (peek(c, f, V4_CL_EXCHANGE + 4 * V4_X_REREADS, &v, text)) return FNX_REREADS_UNKNOWN;
     n += v;
   }
   return n;
