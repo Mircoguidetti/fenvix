@@ -40,7 +40,7 @@ Cosa copre (G1) e cosa no:
   prima differenza il generatore si ferma; `--senza-confronto` lo salta, scritto nel resoconto e nel modulo.
 
 Uso: venv/bin/python -I genera.py --top TOP (--verilog FILE... [--fnx FILE] | --fnx FILE --nessun-segno) -o CARTELLA
-     [--senza A,B] [--F N] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
+     [--senza A,B] [--F N] [--rapporto FILE.json] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
 Scrive in CARTELLA: TOP.fnx, TOP.fnxm, guscio_TOP.sv, guscio_TOP.cpp, guscio_TOP.txt (resoconto).
 """
 import argparse
@@ -229,7 +229,7 @@ def porte_da_verilog(file_v, top):
     if released:        # the engine and the FNX-IR have no z: with a pull-up in the bench the chip gives 1, the wrapper 0
         raise ErroreGuscio(f'output {", ".join(released)} can be z (tri-state): the wrapper always drives its outputs')
     return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(chip, tipi), \
-        {**internals(albero, top, tipi, packages, escaped), 'enums': enums, 'declared': source_names(source),
+        {**internals(albero, top, tipi, packages, escaped), 'enums': enums, 'effects': effects(chip), 'declared': source_names(source),
          'initial': _initial_registers(cima[0], moduli),
          'continuous': {n: v for n, v in _continuous(cima[0], source, top).items() if n in porte}}
 
@@ -821,6 +821,24 @@ def _intervallo(n, tipi):
         return (min(x[0], y[0]), max(x[1], y[1])) if x and y else None
     w = n.get('widthConst') if t == 'SEL' else _larghezza_tipo(n.get('dtypep'), tipi)
     return (0, (1 << w) - 1) if w else None
+
+
+# statements that print, stop, or write outside, in Verilator's last tree (an `assert` or `assume` is there as DISPLAY and STOP)
+EFFECTS = ('DISPLAY', 'STOP', 'FINISH', 'FOPEN', 'FOPENMCD', 'FCLOSE', 'FFLUSH', 'SYSTEMT', 'SYSTEMF', 'DUMPCTL', 'CSTMT', 'CSTMTUSER')
+
+
+def effects(modules):
+    """What the chip prints or stops on and the engine does not have (G4, round 2, HIGH: the 75 assertions of the small
+    Rocket were lost without a word). From a Verilog chip the converter stops on these; with --fnx it did not pass here,
+    and a FNX-IR made from FIRRTL drops them. -> rows for controlla_rapporto."""
+    rows = []
+    for m in modules:
+        found = list(_nodi(m.get('stmtsp'), EFFECTS))
+        count = {k: sum(n['type'] == k for n in found) for k in EFFECTS}
+        if found:
+            rows.append(f'{m.get("name")}: {", ".join(f"{k} x{v}" for k, v in count.items() if v)} (first at {found[0].get("loc")}): '
+                        f'assertions, prints or stops of the chip that the wrapper does not have')
+    return rows
 
 
 def controlla_albero(moduli, tipi):
@@ -2331,6 +2349,7 @@ def main():
     ap.add_argument('--top', required=True)
     ap.add_argument('--verilog', nargs='+')
     ap.add_argument('--fnx')
+    ap.add_argument('--rapporto', help='with --fnx: the report of the converter that made that file (JSON)')
     ap.add_argument('--nessun-segno', action='store_true')
     ap.add_argument('-o', required=True)
     ap.add_argument('--senza', default='')
@@ -2349,6 +2368,8 @@ def main():
     resource.setrlimit(resource.RLIMIT_STACK, (hard, hard))
     if not a.verilog and not a.fnx:
         ap.error('serve --verilog, --fnx o tutti e due')
+    if a.rapporto and not a.fnx:
+        ap.error('--rapporto goes with --fnx: from --verilog the converter gives it')
     if a.accetta_rapporto and not a.verilog:
         ap.error('--accetta-rapporto con il solo --fnx non serve: senza sorgente non c\'è né il rapporto del '
                  'convertitore né l\'albero di Verilator')
@@ -2358,7 +2379,8 @@ def main():
         try:
             direttive = chip_directives(a.verilog, a.top) if a.verilog else None
             unico, letti = testo_unico(a.verilog, a.o, a.top) if a.verilog else (None, [])
-            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), None) if a.fnx else PR.fnx_e_rapporto([unico], a.top)
+            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), json.load(open(a.rapporto)) if a.rapporto else None) \
+                if a.fnx else PR.fnx_e_rapporto([unico], a.top)
         except ErroreGuscio:
             raise
         except Exception as e:      # errori del convertitore o del FNX-IR: un messaggio, non un traceback
@@ -2366,6 +2388,9 @@ def main():
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
         porte_v, bloccanti, albero, interni = porte_da_verilog([unico], a.top) if a.verilog else ({}, None, [], None)
+        if a.fnx and a.verilog:
+            albero = albero + interni['effects'] + \
+                ([] if a.rapporto else ['the FNX-IR comes from --fnx without --rapporto: what its converter dropped or warned about is not known'])
         if not a.verilog:
             confronto = 'non fatto: senza --verilog non c\'è il chip da far girare in Verilator'
         elif a.senza_confronto:

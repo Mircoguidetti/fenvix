@@ -1,9 +1,8 @@
+src/: made now
 FnxRocketPorte: 31502 operations, 1789 registers, 75 memories; {'simboli_interni_tolti': 4, 'percorsi_tolti': 0, 'annotazioni_per_classe': {'firrtl.options.TargetDirAnnotation': 1, 'chisel3.experimental.EnumAnnotations$EnumVecAnnotation': 9, 'chisel3.experimental.EnumAnnotations$EnumDefAnnotation': 1, 'firrtl.passes.InlineAnnotation': 72, 'firrtl.transforms.DontTouchAnnotation': 21, 'chisel3.util.experimental.decode.DecodeTableAnnotation': 10}}
+chip_sync.sv: 2 blocks with the asynchronous reset made synchronous
 dropped: {'hw.constant': 42, 'seq.from_clock': 30, 'comb.xor': 908, 'comb.or': 351, 'comb.and': 427, 'sv.ifdef': 30, 'sv.always': 30, 'hw.array_create': 4, 'hw.array_get': 4, 'comb.concat': 29, 'comb.icmp': 49, 'comb.extract': 191, 'comb.shl': 2, 'comb.mux': 14, 'comb.add': 8, 'comb.replicate': 1}; warnings: ['memoria ldut/tile_prci_domain/element_reset_domain_rockettile/core/rf: indice a 5 bit su 31 elementi, può uscire (H6)']
-
-real	0m22.218s
-user	0m24.809s
-sys	0m0.349s
+gen/: made now
 chip FnxRocketPorte: clock clock, F = 1, k = 128, VCPL 1469, core 128, scambi 0
 ingressi 50 (non usati dal motore: [])
 ports with an enum type of a chip package: none
@@ -12,25 +11,34 @@ uscite a registro 0; costanti: []; a X (--senza): []
 outputs computed in the wrapper (cone.py): ['mem_aw_valid', 'mem_aw_bits_id', 'mem_aw_bits_addr', 'mem_aw_bits_len', 'mem_aw_bits_size', 'mem_aw_bits_burst', 'mem_aw_bits_lock', 'mem_aw_bits_cache', 'mem_aw_bits_prot', 'mem_aw_bits_qos', 'mem_w_valid', 'mem_w_bits_data', 'mem_w_bits_strb', 'mem_w_bits_last', 'mem_b_ready', 'mem_ar_valid', 'mem_ar_bits_id', 'mem_ar_bits_addr', 'mem_ar_bits_len', 'mem_ar_bits_size', 'mem_ar_bits_burst', 'mem_ar_bits_lock', 'mem_ar_bits_cache', 'mem_ar_bits_prot', 'mem_ar_bits_qos', 'mem_r_ready', 'mmio_aw_valid', 'mmio_aw_bits_id', 'mmio_aw_bits_addr', 'mmio_aw_
 porte signed: []; intervalli diversi da [w-1:0]: []
 uscite che cambiano con = nel chip (e nel guscio): []
-rapporto del convertitore: non c'è, il FNX-IR viene da --fnx (il convertitore non è passato di qui; revisori dei giri 8 e 9); controlli del sorgente (indici che possono uscire, unique e priority): fatti; niente che vada diverso
+rapporto del convertitore: letto (al convertitore il chip senza `full_case`/`parallel_case` negli attributi, che il simulatore ignora: 0 tolti); controlli del sorgente (indici che possono uscire, unique e priority): fatti; ACCETTATO con --accetta-rapporto: avviso del convertitore: memoria ldut/tile_prci_domain/element_reset_domain_rockettile/core/rf: indice a 5 bit su 31 elementi, può uscire (H6); scartata dal convertitore, nel chip ha un effetto che il guscio non ha: sv.always x30; scartata dal convertitore, nel chip ha un effetto che il guscio non ha: sv.ifdef x30; dal sorgente: TLXbar_sbus
 confronto con Verilator a ingressi a caso: NON FATTO, --senza-confronto: il guscio può dare valori diversi dal chip senza saperlo
 direttive e `define del file del chip ripetuti nel guscio: as written, 0 macro texts compared; measured with the preprocessor in 170 bench contexts: 112 the same, 57 stopped because the chip changes, 0 stopped with the same chip text (none), 1 where the chip does not pass; macros whose text cannot be compared (their owner is): none
-file del chip letti da Verilator (il guscio vale per questi; il banco deve trovare gli stessi `include): /tmp/g3/g4/big/src/chip_sync.sv (sha256 fe81c66217e2)
+file del chip letti da Verilator (il guscio vale per questi; il banco deve trovare gli stessi `include): /tmp/g3/g4/r3-big/src/chip_sync.sv (sha256 a50bb42e239d)
 stato del tempo e macro alla fine, misurati con Verilator e le sonde intorno al chip e al guscio: uguali in 6 prove (banco dopo; banco dopo con il suo timescale; banco prima; banco prima, niente dopo; file prima più fine; timescale prima)
 larghezze: [1, 2, 3, 4, 8, 31, 32, 64]
-file .fnxm /tmp/g3/g4/big/gen/FnxRocketPorte.fnxm, sha256 53c30f4471f0c4d3802ac6aafae751d659d27d9c0a35016835ba6da74da847fe
+file .fnxm /tmp/g3/g4/r3-big/gen/FnxRocketPorte.fnxm, sha256 53c30f4471f0c4d3802ac6aafae751d659d27d9c0a35016835ba6da74da847fe
 P0 FnxRocketPorte: errors 0, unknown system functions 0 -> ok
 P1 good: ok, 5 names from outside, of the simulator: svGetScope 
 P1 bad: STOP, names that are not in the standard: VerilatedContext::VerilatedContext() VerilatedContext::~VerilatedContext() Verilated::s_lastContextp Verilated::s_lastContextp Verilated::t_s VerilatedContext::VerilatedContext()
-P1 b5_guscio_FnxRocketPorte: ok, 86 names from outside, of the simulator: 
+P1 r3-big_guscio_FnxRocketPorte: ok, 86 names from outside, of the simulator: 
 P1 exit 0
-chip: 24122 cycles, 0 with another hash than the chip, .59663 s, runs of the program with the right value 2; G4 cycles 24122 edge 041259321030da71 turn d8761311f69e2f1a, cycles where the inputs turned over change an output 23314, front reads 248 writes 242
-chip_sync: 24122 cycles, 0 with another hash than the chip, .42499 s, runs of the program with the right value 2; G4 cycles 24122 edge 041259321030da71 turn d8761311f69e2f1a, cycles where the inputs turned over change an output 23314, front reads 248 writes 242
-wrapper: 24122 cycles, 0 with another hash than the chip, 71.430 s, runs of the program with the right value 2; G4 cycles 24122 edge 041259321030da71 turn d8761311f69e2f1a, cycles where the inputs turned over change an output 23314, front reads 248 writes 242
-late: 40001 cycles, 23967 with another hash than the chip, 98.864 s, runs of the program with the right value 0; G4: the program did not finish
-broken: 24122 cycles, 2 with another hash than the chip, 59.015 s, runs of the program with the right value 2; G4 cycles 24122 edge 20fec4d1bf772160 turn d30577e74da14c4f, cycles where the inputs turned over change an output 23314, front reads 248 writes 242
+chip: 24115 cycles, 0 with another hash than the chip, .41772 s, runs of the program with the right value 2; G4 cycles 24115 edge d225db0e24ef17b2 turn 9411cd7e6f7ed1a2, cycles where the inputs turned over change an output 23681, front reads 245 writes 230
+chip_sync: 24115 cycles, 0 with another hash than the chip, .58333 s, runs of the program with the right value 2; G4 cycles 24115 edge d225db0e24ef17b2 turn 9411cd7e6f7ed1a2, cycles where the inputs turned over change an output 23681, front reads 245 writes 230
+wrapper: 24115 cycles, 0 with another hash than the chip, 61.333 s, runs of the program with the right value 2; G4 cycles 24115 edge d225db0e24ef17b2 turn 9411cd7e6f7ed1a2, cycles where the inputs turned over change an output 23681, front reads 245 writes 230
+late: 40001 cycles, 23965 with another hash than the chip, 111.97 s, runs of the program with the right value 0; G4: the program did not finish
+broken: 24115 cycles, 2 with another hash than the chip, 83.158 s, runs of the program with the right value 2; G4 cycles 24115 edge 8a246fa8e37ac6a7 turn fe341f046c1bb663, cycles where the inputs turned over change an output 23681, front reads 245 writes 230
 broken: cycles that differ: 3000 3001 
-mute: 23860 cycles, 23879 with another hash than the chip, 56.681 s, runs of the program with the right value 2; G4 cycles 23860 edge dbd58494441b7d06 turn 0736edda8f12ff26, cycles where the inputs turned over change an output 23690, front reads 1 writes 1
-input: 24122 cycles, 23313 with another hash than the chip, 46.944 s, runs of the program with the right value 2; G4 cycles 24122 edge 041259321030da71 turn 4f9a11b616e93839, cycles where the inputs turned over change an output 7, front reads 248 writes 242
-bits of the outputs that never change 167 of 488: 03fff8003fc4ff3c00000000000000000101fffc001fe27f9e61ffff803ff97e7800000000000000000161ffff82ffc97f7f0060000000000000000006
+mute: 23844 cycles, 23758 with another hash than the chip, 79.884 s, runs of the program with the right value 2; G4 cycles 23844 edge f50ef1273d5b00df turn 83b0d4992503db7f, cycles where the inputs turned over change an output 23672, front reads 3 writes 4
+input: 24115 cycles, 23681 with another hash than the chip, 52.890 s, runs of the program with the right value 2; G4 cycles 24115 edge d225db0e24ef17b2 turn e5434bf90b1d566c, cycles where the inputs turned over change an output 0, front reads 245 writes 230
+bits of the outputs that never change 127 of 488: 03fff80007c4e03c00000000000000000001fffc0003e2701e61ffff800fc9407800000000000000000161ffff820fc9407c0020000000000000000002
+50 inputs without the clock: 42 seen both at 0 and at ones; the others:
+  interrupts (at 0: 1171 cycles differ, at ones: 0)
+  front_aw_bits_burst (at 0: 23856 cycles differ, at ones: 0)
+  front_aw_bits_lock (at 0: 0 cycles differ, at ones: 0)
+  front_aw_bits_qos (at 0: 0 cycles differ, at ones: 0)
+  front_w_bits_last (at 0: 0 cycles differ, at ones: 0)
+  front_ar_bits_burst (at 0: 23542 cycles differ, at ones: 0)
+  front_ar_bits_lock (at 0: 0 cycles differ, at ones: 0)
+  front_ar_bits_qos (at 0: 0 cycles differ, at ones: 0)
 exit 0

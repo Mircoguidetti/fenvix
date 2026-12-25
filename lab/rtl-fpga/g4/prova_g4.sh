@@ -11,6 +11,7 @@
 #      edge, where an output depends on it in the same cycle: it must differ, only when the inputs are turned over)
 # The file of each run has one line for each cycle with two hashes of all the outputs: chip, chip_sync and wrapper must have
 # the same file, and the test program must give the value that Python computes (fase1/prova_rocket.py).
+# At the end the inputs that the bench cannot tell from a cut wire (prova_ingressi.py): for the results, not a pass or a fail.
 # Before: installa.sh and installa-rocket.sh; pyslang==9.1.0 in $SLANG (default /home/claude/venv-slang).
 # Usage: bash prova_g4.sh WORK small|big      (genera.py takes most of the time: the choice of k of the compiler)
 set -uo pipefail
@@ -22,7 +23,10 @@ case $2 in
   *) echo "small or big"; exit 2;;
 esac
 die() { echo "$*"; exit 1; }
-if [ ! -f "$W/src/chip.fnx" ]; then
+# src/ and gen/ are kept from an older run only if everything they are made from is the same
+same() { [ "$(cat "$W/$1.made-from" 2> /dev/null)" = "$2" ] && echo "$1/: kept, made from the same files" || { rm -f "$W/$1.made-from"; echo "$1/: made now"; false; }; }
+SRC=$(cat "$HERE/FnxRocketPorte.scala" "$HERE/fnx_da_firrtl.py" "$F1"/fnxir/*.py "$S/src-rocket/$ROM/rom.img" | sha256sum)
+if ! same src "$SRC"; then
   J=$S/jdk17/jdk-17.0.13+11/bin/java; M=${COURSIER:-$HOME/.cache/coursier}/v1/https/repo1.maven.org/maven2; L=$M/org/scala-lang
   A=$S/src-rocket/rc/out/rocketchip/6.7.0/assembly.dest/out.jar; mkdir -p "$W/classes"; rm -rf "$W/fir"; mkdir "$W/fir"
   "$J" -cp "$L/scala-compiler/2.13.12/scala-compiler-2.13.12.jar:$L/scala-library/2.13.12/scala-library-2.13.12.jar:$L/scala-reflect/2.13.12/scala-reflect-2.13.12.jar" \
@@ -31,10 +35,17 @@ if [ ! -f "$W/src/chip.fnx" ]; then
   (cd "$S/src-rocket/rc" && PATH=$S/src-dtc/dtc:$PATH FNX_BOOTROM=$S/src-rocket/$ROM/rom.img "$J" -Xmx4g -cp "$A:$S/src-rocket/fnx-classi:$W/classes" \
     freechips.rocketchip.diplomacy.Main --dir "$W/fir" --top fenvix.FnxRocketPorte --config "fenvix.$CONFIG") > "$W/chisel.log" 2>&1 || die "chisel: $W/chisel.log"
   "$PY" -I "$HERE/fnx_da_firrtl.py" "$W/fir/FnxRocketPorte.fir" "$W/fir/FnxRocketPorte.anno.json" "$W/src" > "$W/src.log" 2>&1 || die "conversion: $W/src.log"
+  echo "$SRC" > "$W/src.made-from"
 fi
-cat "$W/src.log" 2> /dev/null
-[ -f "$W/gen/guscio_FnxRocketPorte.txt" ] || "$PY" -I "$G/genera.py" --top FnxRocketPorte --fnx "$W/src/chip.fnx" --verilog "$W/src/chip_sync.sv" \
-  --senza-confronto -o "$W/gen" > "$W/gen.log" 2>&1 || die "genera.py: $(tail -1 "$W/gen.log" | cut -c1-600)"
+cat "$W/src.log"
+GEN=$(cat "$G"/*.py "$G"/guscio_comune* "$HERE"/../fase2/{modello,compilatore,motore}/*.{py,cpp,h} "$F1"/fnxir/*.py "$W"/src/{chip.fnx,chip_sync.sv,rapporto.json} 2> /dev/null | sha256sum)
+if ! same gen "$GEN"; then
+  # the assertions of the Rocket and the index of its registers (limits 3 and 7 of RISULTATI-g4.md) are accepted here: they
+  # are in the report and at the top of the wrapper
+  "$PY" -I "$G/genera.py" --top FnxRocketPorte --fnx "$W/src/chip.fnx" --verilog "$W/src/chip_sync.sv" \
+    --rapporto "$W/src/rapporto.json" --accetta-rapporto --senza-confronto -o "$W/gen" > "$W/gen.log" 2>&1 || die "genera.py: $(tail -1 "$W/gen.log" | cut -c1-600)"
+  echo "$GEN" > "$W/gen.made-from"
+fi
 cat "$W/gen/guscio_FnxRocketPorte.txt" | cut -c1-600
 e=0
 "${SLANG:-/home/claude/venv-slang}/bin/python" -I "$HERE/prova_slang.py" FnxRocketPorte "$W/gen/guscio_FnxRocketPorte.sv" | sed 's/^/P0 /' || e=1
@@ -78,4 +89,5 @@ for n in $RUNS; do
   esac
 done
 grep -h '^bits' "$W/chip.log"
+"$PY" -I "$HERE/prova_ingressi.py" "$W/src/chip_sync.sv" "$W/inputs" "$2" || e=1
 echo "exit $e"; exit $e

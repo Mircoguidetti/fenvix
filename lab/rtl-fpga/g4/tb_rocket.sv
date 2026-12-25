@@ -38,7 +38,14 @@ module axi_memory #(parameter A = 31, BYTES = 4096, SEED = 1) (
   assign aw_ready = awr ^ turn[`TURN_READY], w_ready = wr ^ turn[`TURN_READY], ar_ready = arr ^ turn[`TURN_READY];
   assign b_valid = b_valid_q ^ turn[`TURN_VALID], r_valid = r_valid_q ^ turn[`TURN_VALID];
   assign b_id = b_id_q ^ {4{turn[`TURN_ID]}}, r_id = r_id_q ^ {4{turn[`TURN_ID]}}, r_data = r_data_q ^ {64{turn[`TURN_DATA]}};
-  assign b_resp = {2{turn[`TURN_ANSWER]}}, r_resp = {2{turn[`TURN_ANSWER]}}, r_last = r_last_q ^ turn[`TURN_ANSWER];
+  // answers with an error (SLVERR or DECERR) for some addresses: in the second KB of the peripherals and,
+  // in the memory, where only the front port goes (the first KB for the writes, a page in the middle for the reads)
+  reg [1:0] b_error = 0, r_error = 0;
+  always @(posedge clock) begin
+    if (awr && aw_valid) b_error <= (A == 31 ? aw_addr[10] : aw_addr[15:10] == 0) && aw_addr[5] ? {1'b1, aw_addr[4]} : 0;
+    if (arr && ar_valid) r_error <= (A == 31 ? ar_addr[10] : ar_addr[15:14] == 1) && ar_addr[8] ? {1'b1, ar_addr[7]} : 0;
+  end
+  assign b_resp = b_error ^ {2{turn[`TURN_ANSWER]}}, r_resp = r_error ^ {2{turn[`TURN_ANSWER]}}, r_last = r_last_q ^ turn[`TURN_ANSWER];
   always @(posedge clock) if (reset) {awr, wr, arr, writing, reading, b_valid_q, r_valid_q, r_last_q} <= 0;
   else begin
     // writes: address, then the data, then the answer
@@ -101,7 +108,9 @@ module tb;
 `endif
   // the front port: the bench is the master, one transaction at a time, in the first KB of the memory at 0x80000000 (the
   // program has its stack at the other end), in the second KB of the peripherals at 0x60000000 (through the chip and out of
-  // its mmio port; the program uses the first words) and, for the reads, in the boot ROM and in the first KB of the peripherals too
+  // its mmio port; the program uses the first words) and, for the reads,
+  // in the rest of the 64 KB of the large Rocket (its cache writes lines back), in the boot ROM, in the first KB of the
+  // peripherals and in the pending bits of the interrupt controller. The attributes are at random, the bursts legal (INCR)
   wire front_aw_ready, front_w_ready, front_b_valid, front_ar_ready, front_r_valid, front_r_bits_last;
   wire [7:0] front_b_bits_id, front_r_bits_id;
   wire [1:0] front_b_bits_resp, front_r_bits_resp;
@@ -116,11 +125,18 @@ module tb;
   wire [31:0] front_aw_bits_addr = aw_addr ^ {32{turn[`TURN_REQUEST]}}, front_ar_bits_addr = ar_addr ^ {32{turn[`TURN_REQUEST]}};
   wire [7:0] front_ar_bits_len = ar_len ^ {8{turn[`TURN_REQUEST]}}, front_w_bits_strb = w_strb ^ {8{turn[`TURN_REQUEST]}};
   wire [63:0] front_w_bits_data = w_data ^ {64{turn[`TURN_DATA]}};
-  wire [7:0] front_aw_bits_len = 0;
-  wire [2:0] front_aw_bits_size = 3, front_ar_bits_size = 3, front_aw_bits_prot = 1, front_ar_bits_prot = 1;
-  wire [1:0] front_aw_bits_burst = 1, front_ar_bits_burst = 1;
-  wire front_aw_bits_lock = 0, front_ar_bits_lock = 0, front_w_bits_last = 1;
-  wire [3:0] front_aw_bits_cache = 0, front_ar_bits_cache = 0, front_aw_bits_qos = 0, front_ar_bits_qos = 0;
+  reg [7:0] aw_len = 0, w_left = 0;
+  reg [2:0] aw_size = 3, ar_size = 3;
+  reg [23:0] attributes = 0;
+  wire [7:0] front_aw_bits_len = aw_len ^ {8{turn[`TURN_REQUEST]}};
+  wire [2:0] front_aw_bits_size = aw_size ^ {3{turn[`TURN_REQUEST]}}, front_ar_bits_size = ar_size ^ {3{turn[`TURN_REQUEST]}};
+  wire [1:0] front_aw_bits_burst = 1 ^ {2{turn[`TURN_REQUEST]}}, front_ar_bits_burst = 1 ^ {2{turn[`TURN_REQUEST]}};
+  wire front_w_bits_last = (w_left == 0) ^ turn[`TURN_REQUEST], front_aw_bits_lock, front_ar_bits_lock;
+  wire [2:0] front_aw_bits_prot, front_ar_bits_prot;
+  wire [3:0] front_aw_bits_cache, front_ar_bits_cache, front_aw_bits_qos, front_ar_bits_qos;
+  assign {front_aw_bits_lock, front_ar_bits_lock, front_aw_bits_prot, front_ar_bits_prot, front_aw_bits_cache, front_ar_bits_cache,
+          front_aw_bits_qos, front_ar_bits_qos} = attributes ^ {24{turn[`TURN_REQUEST]}};
+  localparam LINES = `ifdef GRANDE 1023 `else 15 `endif;
 
   FnxRocketPorte dut (.*);
 
@@ -139,9 +155,10 @@ module tb;
 
   localparam [63:0] START = 64'hcbf29ce484222325;
   reg [63:0] edge_hash = START, turn_hash = START, one, two;
-  integer f, cycle = 0, runs = 0, after = 0, s = 7, front_busy = 0, reads = 0, writes = 0, turned = 0, constant = 0;
+  integer f, cycle = 0, runs = 0, after = 0, s = 7, front_busy = 0, reads = 0, writes = 0, part, long, turned = 0, constant = 0;
   reg [$bits(outputs)-1:0] seen0 = 0, seen1 = 0, still;
   reg changed;
+  reg [31:0] place;
   reg [1023:0] name;
   initial begin
     if (!$value$plusargs("CYCLES=%s", name)) name = "cycles.txt";
@@ -189,20 +206,27 @@ module tb;
     else begin
       if (front_busy == 0 && ($random(s) & 31) == 0) begin
         front_busy <= 1;
+        attributes <= $random(s);
         if ($random(s) & 1) begin
-          aw_valid <= 1; w_valid <= 1; aw_id <= $random(s); w_data <= {$random(s), $random(s)}; w_strb <= $random(s);
-          aw_addr <= ($random(s) & 1 ? 32'h80000000 : 32'h60000400) + 8 * ($random(s) & 127);
+          // one word or part of it, or 2 to 4 words
+          part = $random(s) & 3; long = part == 3 ? $random(s) & 3 : 0;
+          place = ($random(s) & 1 ? 32'h80000000 : 32'h60000400) + (long != 0 ? 32 * ($random(s) & 31) : (1 << part) * ($random(s) & ((1024 >> part) - 1)));
+          aw_valid <= 1; w_valid <= 1; aw_id <= $random(s); aw_addr <= place; aw_size <= 3'(part); aw_len <= 8'(long); w_left <= 8'(long);
+          w_data <= {$random(s), $random(s)}; w_strb <= 8'($random(s)) & 8'(((1 << (1 << part)) - 1) << place[2:0]);
         end else begin
-          ar_valid <= 1; ar_id <= $random(s); ar_len <= $random(s) & 3;
-          case ($random(s) & 3)
-            0: ar_addr <= 32'h80000000 + 64 * ($random(s) & 15);
-            1: ar_addr <= 32'h10000 + 64 * ($random(s) & 15);
+          ar_valid <= 1; ar_id <= $random(s); ar_len <= $random(s) & 3; ar_size <= $random(s) & 3;
+          case ($random(s) & 7)
+            0, 1: ar_addr <= 32'h80000000 + 64 * ($random(s) & LINES);
+            2: ar_addr <= 32'h10000 + 64 * ($random(s) & 15);
+            3: begin ar_addr <= 32'h0c001000; ar_len <= 0; ar_size <= 2; end
             default: ar_addr <= 32'h60000000 + 64 * ($random(s) & 31);
           endcase
         end
       end
       if (aw_valid && front_aw_ready) aw_valid <= 0;
-      if (w_valid && front_w_ready) w_valid <= 0;
+      if (w_valid && front_w_ready) begin
+        if (w_left == 0) w_valid <= 0; else begin w_left <= w_left - 1; w_data <= {$random(s), $random(s)}; end
+      end
       if (ar_valid && front_ar_ready) ar_valid <= 0;
       b_ready <= $random(s); r_ready <= $random(s);
       if (front_b_valid && b_ready) begin front_busy <= 0; writes <= writes + 1; end

@@ -12,7 +12,12 @@ register, and force an output. One process prints every output at each change of
 
 Classes as in fuzz_env.py: same, stop, stop_run, genera_stop, discard, WRONG, WRONG_BUILD, GENERA_ERROR, PROOF_STOP, and
 unstable (the lines differ, and the chip alone gives exactly the wrapper's lines when Verilator is given -fno-dfg or
---public-flat-rw: the order of two processes of the bench woken in the same instant, that Verilator chooses). WRONG, WRONG_BUILD, GENERA_ERROR and PROOF_STOP are defects to look at.
+--public-flat-rw: the order of two processes of the bench woken in the same instant, that Verilator chooses), and
+two classes for the lines that differ and that no option gives, both proven on the case itself:
+  order     in every instant the chip and the wrapper print the same lines, in another order (RISULTATI-g3.md, limit 2)
+  race      the bench changed inputs with `=` in the instant of the edge (limit 1): the same bench, with `<=` in those
+            instants only, gives the same lines with the chip and with the wrapper (same, unstable or order)
+WRONG, WRONG_BUILD, GENERA_ERROR and PROOF_STOP are defects to look at.
 
 Usage: fuzz_comb.py --genera PATH/genera.py --work DIR --seeds FIRST:LAST [--variants 4] [-j 3]
 """
@@ -22,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+from itertools import groupby, zip_longest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fuzz_env as E  # noqa: E402
@@ -231,7 +237,8 @@ class Chip:
                 '  always @(posedge clk) k <= a ^ k;\n  assign y = (a + k) ^ (b & {{8{{k[0]}}}});\nendmodule\n')
 
 
-def bench(c, seed, v):
+def bench(c, seed, v, safe=False):
+    """safe: the same bench, but an input that would change with `=` in the instant of an edge changes there with `<=`"""
     r = random.Random(f'bench {seed} {v}')
     loop = [(i, o) for i, wi in c.inputs.items() for o, (_d, wo) in c.outputs.items() if i not in c.depends[o] and wo == wi]
     loop = r.choice(loop) if loop and r.random() < 0.5 else None
@@ -265,7 +272,11 @@ def bench(c, seed, v):
     steps = []
     for _ in range(r.randint(1, 5)):
         some = r.sample(free, r.randint(0, len(free)))
-        steps.append(f'#{r.choice([0, 1, 1, 2, 3, 5])} ' + ' '.join(f'{n} = {value(w)};' for n, w in some) + ';')
+        wait, new = r.choice([0, 1, 1, 2, 3, 5]), [(n, value(w)) for n, w in some]
+        change = ' '.join(f'{n} = {x};' for n, x in new)
+        if safe and new:        # the clock changes at every multiple of 5
+            change = f'if ($time % 5 == 0) begin {" ".join(f"{n} <= {x};" for n, x in new)} end else begin {change} end'
+        steps.append(f'#{wait} {change};')
     if r.random() < 0.4 and free:
         steps.append('@(posedge clk) ' + ' '.join(f'{n} <= {value(w)};' for n, w in r.sample(free, r.randint(1, len(free)))))
     steps.append('#1;')
@@ -276,6 +287,19 @@ def bench(c, seed, v):
     d += ['  initial begin', '    for (k = 0; k < 60; k = k + 1) begin', *(f'      {x}' for x in steps), force, '    end',
           '    $finish;', '  end', 'endmodule']
     return '\n'.join(d) + '\n'
+
+
+def instants(text):
+    """the lines of each instant (the number at the start of a line), sorted; the lines without one stay in their place"""
+    return [sorted(g) for _t, g in groupby(text.splitlines(), lambda x: x.split(' ', 1)[0])]
+
+
+def explained(d, name, tb, chip, wrap):
+    """-> 'unstable', 'order' or None (see the classes at the top)"""
+    if wrap in [E.build_run(d, f'{name}{"".join(o)}', ['fz.v', tb], o)[1] for o in
+                (['-fno-dfg'], ['--public-flat-rw'], ['-fno-dfg', '--public-flat-rw'])]:
+        return 'unstable'
+    return 'order' if instants(chip) == instants(wrap) else None
 
 
 def one_seed(seed, genera, work, variants, lib):
@@ -302,8 +326,8 @@ def one_seed(seed, genera, work, variants, lib):
             res.append((seed, v, 'GENERA_ERROR' if bad else 'PROOF_STOP' if proof else 'genera_stop', ' '.join(why)[:300]))
             continue
         gs = ['gen/guscio_fz.sv', 'gen/guscio_fz.cpp', *(os.path.join(E.HERE, x) for x in ('guscio_comune.cpp', 'nomi.cpp'))]
-        kind, wrap = E.build_run(d, f'wrap{v}', [*gs, tb], [], ['-CFLAGS', f'-I{E.HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}',
-                                                               '-LDFLAGS', '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}'])
+        wrapper = ['-CFLAGS', f'-I{E.HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}', '-LDFLAGS', '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}']
+        kind, wrap = E.build_run(d, f'wrap{v}', [*gs, tb], [], wrapper)
         if kind == 'run' and 'guscio fz: ' in wrap:
             res.append((seed, v, 'stop_run', re.search(r'guscio fz: [^\n]*', wrap).group(0)[:160]))
         elif kind != 'ok':
@@ -311,10 +335,17 @@ def one_seed(seed, genera, work, variants, lib):
         elif wrap == chip:
             res.append((seed, v, 'same', f'{len(chip.splitlines())} lines'))
         else:
-            others = [E.build_run(d, f'chip{v}{"".join(o)}', ['fz.v', tb], o)[1] for o in
-                      (['-fno-dfg'], ['--public-flat-rw'], ['-fno-dfg', '--public-flat-rw'])]
-            a, b = next(((x, y) for x, y in zip(chip.splitlines(), wrap.splitlines()) if x != y), ('', ''))
-            res.append((seed, v, 'unstable' if wrap in others else 'WRONG', f'chip: {a} wrapper: {b}'[:300]))
+            a, b = next(((x, y) for x, y in zip_longest(chip.splitlines(), wrap.splitlines(), fillvalue='no line') if x != y), ('', ''))
+            why = explained(d, f'chip{v}', tb, chip, wrap)
+            if not why:
+                tb = f'safe{v}.sv'
+                open(os.path.join(d, tb), 'w').write(bench(c, seed, v, safe=True))
+                (k1, chip), (k2, wrap) = E.build_run(d, f'safechip{v}', ['fz.v', tb], []), E.build_run(d, f'safewrap{v}', [*gs, tb], [], wrapper)
+                if k1 == k2 == 'ok':
+                    got = 'same' if chip == wrap else explained(d, f'safechip{v}', tb, chip, wrap)
+                    why = got and 'race'
+                    b += f' (with <= at the edge: {got or "WRONG"})'
+            res.append((seed, v, why or 'WRONG', f'chip: {a} wrapper: {b}'[:300]))
     return res
 
 

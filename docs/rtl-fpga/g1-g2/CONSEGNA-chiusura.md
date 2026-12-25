@@ -9,7 +9,7 @@
 `genera.py` fa da un chip Verilog un modulo con lo stesso nome e le stesse porte: il chip gira nel motore, il banco non cambia. Il banco stampa le stesse righe che con il chip, oppure il guscio non si costruisce o si ferma e dice perché.
 
 ## Limiti da sapere
-- Unico caso noto con un valore diverso senza messaggio: una macro non costante del banco che differisce da quella del chip solo per dove stanno delle virgolette `\"` dentro una stringa (RISULTATI, giri 37-41).
+- Casi noti con un valore diverso senza messaggio: un ingresso cambiato con `=` proprio al fronte, e `force` seguito da `release` su due uscite in catena (`docs/rtl-fpga/g3-g4/RISULTATI-g3.md`, limiti 1 e 4); una macro non costante del banco che differisce da quella del chip solo per dove stanno delle virgolette `\"` dentro una stringa (RISULTATI, giri 37-41).
 - Con `force` e poi `release` su un'uscita, il valore forzato resta fino al fronte dopo, poi il guscio si ferma.
 - Uscite che dipendono dagli ingressi dello stesso ciclo, o da logica dopo i registri: fatte in G3 (`docs/rtl-fpga/g3-g4/CONSEGNA.md`).
 - Dopo la chiusura, durante G3, sono stati trovati e corretti due difetti: un'uscita a tre stati che dava 0 senza messaggio, e una riga di cambio mancante al tempo 0 su un'uscita costante. Sono descritti nella consegna di G3 e G4.
