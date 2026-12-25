@@ -14,3 +14,8 @@ ALL GOOD in 157 s with 1 processes
 
 == f2-exchange-prep: run_tests.py --quick lint replay
 ALL PASSED in 365 s with 2 processes
+
+== small-cl, with for-small-cl/small-cl.patch on base d0fc1594 and graft.patch: tests/test_commands.py, make_commands.py --check, shape.py
+29 tests, 0 failed
+8 files checked
+SHAPE|4 x 3 cores|14 stages|DP 3|DT 2|32768 words

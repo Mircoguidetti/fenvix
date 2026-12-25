@@ -1,7 +1,7 @@
 #!/bin/bash
 # Every short test of the files that graft.patch changes, together: to run after each change, and after a `git pull` that touches lab/rtl-fpga.
 #   short_tests.sh ROOT [LOGS]       ROOT: the copy, or the repository once grafted. About 5 minutes on 4 CPUs, up to 6 GB. rc 1 if one does not pass
-# The loader is used by the two compilers too: their tests that read it are here, with PY_COMPILER, a Python with kahypar==1.3.7 numpy==2.2.6.
+# The two compilers use the loader too: here are the test that calls the changed function and the rules of the lane, with PY_COMPILER, a Python with kahypar==1.3.7 numpy==2.2.6.
 # It wants what the tests want: FNX_YOSYS, FNX_TCLSH, FNX_KIT_BASE, Verilator on the PATH (installa.sh, core-v4-shell/LEGGIMI.md)
 set -uo pipefail
 LAB=$(cd "$1/lab/rtl-fpga" && pwd); LOGS=${2:-$(mktemp -d)}; mkdir -p "$LOGS"

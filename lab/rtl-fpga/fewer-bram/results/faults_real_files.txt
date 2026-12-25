@@ -1,0 +1,60 @@
+fault_in_real_file.py: the fault in the real file of a copy, then each test that reads it, alone. 25/12/2026, base 5bbe2b14
+Groups 1 and 2: GitHub Actions, run 51773734023. The others: here.
+
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the quarters of a row upside down in the writes
+  ok    model: WRONG the core alone, model: 1 programs, 1 wrong (1 because  ... the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 44 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): 
+  ok    pair: WRONG the core alone, pair: 1 programs, 1 wrong (1 because t ... he circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 38 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): Di
+  ok    pair-e2: WRONG the core alone, pair-e2: 1 programs, 1 wrong (1 becaus ... e the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 28 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2
+  ok    pair-k1: WRONG the core alone, pair-k1: 1 programs, 1 wrong (1 becaus ... e the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 36 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2
+  ok    pair-k1-256: WRONG the core alone, pair-k1-256: 1 programs, 1 wrong (1 be ... cause the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 0 refused because they need more than 256 pla
+  ok    sizes:0: WRONG sizes 0: Difference: different state, FPGA 0 core 0, address 0x40008: machine 55417, model 48113
+  ok    faults: WRONG nothing changed, tests model pair: the core alone, mod ... el: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 50 s; quarters (0, {'
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: a bit of the queue of the XSENDs wrong
+  ok    model: WRONG the core alone, model: 55 programs, 1 wrong (1 because ...  the circuit differs), 587902 cycles, 63256 writes, 240 pairs of quarters, 146 s; limiti (): DifferenzaRTL: ciclo vero 2
+  ok    pair-e2: WRONG the core alone, pair-e2: 1 programs, 1 wrong (1 becaus ... e the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 39 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2
+  ok    pair-k1: WRONG the core alone, pair-k1: 1 programs, 1 wrong (1 becaus ... e the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 28 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2
+  ok    pair-k1-256: WRONG the core alone, pair-k1-256: 55 programs, 1 wrong (1 b ... ecause the circuit differs), 587902 cycles, 63256 writes, 240 pairs of quarters, 0 refused because they need more 
+every test sees the fault in the real file, alone, 329 s
+
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: only 16,384 words, one URAM
+  ok    wide-memory:0: WRONG wide-memory 0: Difference: different state, FPGA 1 core 0, address 0x42f8f: machine 11552, model 0
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the data are not sent to the URAMs
+  ok    space: NOT PASSED: core: over the limits; core, fewer BRAMs: over t ... he limits; core, fewer BRAMs, queue of 512: over the limits; no ram_style on the data: it cannot be made from the
+every test sees the fault in the real file, alone, 892 s
+
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_sizes.vh: another number of cores
+  ok    large:0: WRONG large 0: NonAdatto: il core costruito ha NX = 7, il programma è fatto per 8
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv: the top does not look at the length of the queue
+  ok    form: WRONG form: WRONG form: asked 256 places and a mailbox "dist ... ributed", built {0: (512, 'distributed', 'distributed', 512), 1: (512, 'distributed', 'distributed', 512), 2:
+every test sees the fault in the real file, alone, 112 s
+
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the mailbox gives the value written in that cycle
+  ok    mailbox: WRONG mailbox: mailbox in RAM64M8: WRONG at cycle 5239, 422 meetings before
+  ok    pair-k1: WRONG the core alone, pair-k1: different: cas_q; different:  ... _rd; different: cas_q; different: h_rd; 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pai
+every test sees the fault in the real file, alone, 158 s
+
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the mailbox goes where the tool wants
+  ok    form: WRONG form: WRONG form: asked 256 places and a mailbox "dist ... ributed", built {0: (256, 'distributed', None, 512), 1: (256, 'distributed', None, 512), 2: (256, 'distribute
+  ok    space: NOT PASSED: core, fewer BRAMs: over the limits; core, fewer  ... BRAMs, queue of 512: over the limits; fewer, no ram_style on the mailbox: it cannot be made from the real file: ('fnx4_c
+every test sees the fault in the real file, alone, 1933 s
+
+no fault: every test must pass
+  ok    model: passes
+  ok    pair: passes
+  ok    pair-e2: passes
+  ok    pair-k1: passes
+  ok    pair-k1-256: passes
+  ok    sizes:0: passes
+  ok    faults: passes
+  ok    form: passes
+  ok    space: passes
+  ok    mailbox: passes
+  ok    wide-memory:0: passes
+  ok    large:0: passes
+  ok    bridge: passes
+  ok    reset: passes
+  ok    full:8: passes
+  ok    port: passes
+  ok    mirror:0: passes
+  ok    lint: passes
+every test sees the fault in the real file, alone, 6203 s
