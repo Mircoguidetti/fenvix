@@ -221,7 +221,9 @@ module recv_ind (
     fair = d[{ws, 6'd48} +: 16] != session || (d[{ws, 6'd0} +: 24] != never_t && d[{ws, 6'd24} +: 24] != never_h); endfunction
   always_comb begin
     if (!p_on) assume (tail_to[wp] == 0);
-    else assume (tail_to[wp] - tt_q[wp] <= 24'd256 && tail_to[wp] - head_to[wp] <= ring_size);   // proved for fnxs_send
+    // proved for fnxs_send (a_tail_step, a_tail_room). The room is said with the head of the cycle BEFORE, never with the one of now: an assumption on what this
+    // module puts out now would hide a wrong head (the fault "head-to" found this). In send_ind.sv `head_to` is free to stay where it was, so a_tail_room gives exactly this
+    else assume (tail_to[wp] - tt_q[wp] <= 24'd256 && tail_to[wp] - ht_q <= ring_size);
     if (m_rvalid && m_rid >= 5'(NID) && m_rresp == 0) assume (fair(m_rdata));
   end
   wire [63:0] g_w = dut.g_c[ws];
@@ -233,6 +235,7 @@ module recv_ind (
                                     && head_from[wp] - (g_w[23:0] - dut.g_oc[ws]) <= 24'd256 && head_from[wp] - (g_w[23:0] - dut.g_oc[ws]) + told <= ring_size
                                     && dut.g_ol[ws] <= tail_to[wp] - head_to[wp] && dut.g_ol[ws] <= ring_size);
     i_gs: assert (dut.gs != 2'd3);
+    i_room: assert (tail_to[wp] - head_to[wp] <= ring_size);
     // what the outside sees. `never_t`, `never_h` are any two values: so the tail and the head are only values which some bell of wp really carried
     a_tail_true: assert (dut.tail[wp] != never_t);
     a_head_to_true: assert (head_to[wp] != never_h);

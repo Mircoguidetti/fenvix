@@ -1,4 +1,28 @@
 fault	must be seen by	result	seconds
+recv-ind8--ar-4k	a_ar_4k	SEEN by i_cl, not by a_ar_4k	257
+recv-ind8--ar-id	a_ar_id	SEEN by i_id, not by a_ar_id	72
+recv-ind8--ar-known	a_ar_known	SEEN by i_cb, not by a_ar_known	67
+recv-ind8--ar-on	a_ar_on	SEEN by a_ar_on	65
+recv-ind8--ar-place	a_ar_place	SEEN by i_cpos, not by a_ar_place	86
+recv-ind8--ar-poll	a_ar_poll	SEEN by a_ar_poll, together with pb.i_pbl	173
+recv-ind8--ar-ring	a_ar_ring	SEEN by a_ar_poll i_arl, not by a_ar_ring	99
+recv-ind8--ar-stable	a_ar_stable	SEEN by a_ar_stable, together with i_out i_was pb.i_pb	75
+recv-ind8--ar-told	a_ar_told	SEEN by i_cpos, not by a_ar_told	57
+recv-ind8--crc	a_crc	SEEN by a_crc	115
+recv-ind8--crc-hold	a_crc_hold	SEEN by i_ph pl.i_cf1, not by a_crc_hold	72
+recv-ind8--crc-start	a_crc_start	SEEN by a_crc_start	126
+recv-ind8--crc-step	a_crc_step	SEEN by i_ms, not by a_crc_step	87
+recv-ind8--head-from	a_head_from	SEEN by a_head_from	87
+recv-ind8--head-to	a_head_to	NOT SEEN (unknown)	347
+recv-ind8--head-to-true	a_head_to_true	SEEN by a_head_to_true, together with i_fair3	263
+recv-ind8--o-checked	a_o_checked	SEEN by i_lp, not by a_o_checked	84
+recv-ind8--o-data	a_o_data	SEEN by tr.i_q4, not by a_o_data	81
+recv-ind8--o-head	a_o_head	SEEN by i_ld2, not by a_o_head	91
+recv-ind8--o-place	a_o_data	SEEN by i_r1p, not by a_o_data	74
+recv-ind8--o-session	a_o_checked	SEEN by tr.i_q5, not by a_o_checked	73
+recv-ind8--only-good	a_only_good	SEEN by tr.i_c1, not by tr.a_only_good	240
+recv-ind8--quiet	a_quiet	SEEN by a_quiet	64
+recv-ind8--tail-true	a_tail_true	SEEN by i_told, not by a_tail_true	97
 send-ind--accept	a_accept	SEEN by a_self i_x, not by a_accept	255
 send-ind--aw-4k	a_aw_4k	SEEN by a_aw_4k	126
 send-ind--aw-known	a_aw_known	SEEN by i_y1, not by a_aw_known	189

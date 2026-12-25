@@ -9,7 +9,8 @@ import jobs as J
 HERE = Path(__file__).resolve().parent
 # where one question for all the properties takes too long: the inner property that the broken line should break
 HINTS = {("send-ind", "line-head"): "i_t_z1", ("send-ind", "h-lot"): "i_t_z1", ("send-ind", "cr-zero"): "i_t_z1", ("send-ind", "crc"): "i_t_z3",
-         ("send-ind", "cr-n"): "i_crn,i_cr_in,i_t_cm", ("send-ind", "aw-place"): "i_c1,i_tail"}
+         ("send-ind", "cr-n"): "i_crn,i_cr_in,i_t_cm", ("send-ind", "aw-place"): "i_c1,i_tail",
+         **{("recv-ind8", k): v for k, v in {"quiet-stays": "i_off,i_out", "ar-known": "i_cb,i_cp", "ar-4k": "i_arl", "tail-true": "i_told", "head-to-true": "i_told", "ar-place": "i_reqt,i_cpos", "ar-told": "i_reqt,i_cpos", "head-from": "i_tail,i_mpos", "only-good": "i_c1", "o-data": "i_q4", "o-head": "i_ld2,i_lx", "o-place": "i_r1p,i_q4", "o-checked": "i_lp", "o-session": "i_q5", "head-msg": "i_hp2,i_mpos", "crc-step": "i_ms", "cleared": "i_off"}.items()}}
 
 
 def table(path):

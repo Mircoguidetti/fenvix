@@ -214,7 +214,9 @@ def main():
                     print(f"SEEN by {g}" + ("" if g in target else f", not by {'/'.join(target)}")); return 0
             res = ask(ANY, every, (every, []))  # else the proof breaks in what it rests on
             broken = sorted({bare(h) for h, i in full if str(i) in res[3].split(",")})
-            print(f"SEEN by {' '.join(broken[:6])}, not by {'/'.join(target)}" if res[1] == "NOT INDUCTIVE" else f"NOT SEEN ({res[1]})")
+            hit = [h for h in broken if h.split(".")[-1] in e]       # the target breaks too, but together with an inner one
+            say = f"SEEN by {' '.join(hit)}, together with {' '.join(h for h in broken if h not in hit)}" if hit else f"SEEN by {' '.join(broken[:6])}, not by {'/'.join(target)}"
+            print(say if res[1] == "NOT INDUCTIVE" else f"NOT SEEN ({res[1]})")
         return 0
     bad, last = 0, int(opt["-t"])
     first = min(last, int(opt["-1"]))
