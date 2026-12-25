@@ -70,7 +70,7 @@ FAULTS = {
     'host: a piece past the end of its core is accepted': ([(PROGRAM, '    if (base + piece_entries(x, n) > m->W)', '    if (0)')], [('outside documents host', 'a piece past the end of its core: accepted')]),
     'host: a wrong number of pieces is accepted': ([(PROGRAM, '  if (X(list).n < 2 || X(list).n !=', '  if (0 && X(list).n !=')], [('outside documents host', 'a piece missing: accepted')]),
     'the number of the pieces is not looked at': ([(RULE, "len(d['pezzi']) == slices(d['w']) * banks(d['profondita'], d['banco']) > 1", 'True')], [(f'outside documents {x}', 'accepted') for x in ('phase2', 'phase3', 'v4')]),
-    'the front end cuts and does not say it': ([(FRONT, 'r.big = split_memories.big(f) if split else {}', 'r.big = {}')], [(BIG['v4', 1], 'still in pieces')]),
+    'the front end cuts and does not say it': ([(FRONT, 'r.big = split_memories.big(f)', 'r.big = {}')], [(BIG['v4', 1], 'still in pieces')]),
 }
 
 

@@ -29,10 +29,10 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 | 4 | un secondo file senza ricompilare | uguale a Verilator rilanciato con quel file, in ogni strada della prova 1 e 2 |
 | 5 | velocità | tabella sotto |
 | 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | 1.130 circuiti del traduttore, 1.042 si traducono, 31 con un'immagine: 0 diversi, compresi i rifiuti; l'unico con una memoria grande è contato a parte |
-| 6b | le prove che le cartelle toccate, e le principali che le usano, hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), 72 prima e dopo, e altre 4 che esistono solo sul ramo comune di oggi (`every_test.py`; le altre che hanno il nome di una prova sono scritte lì, con il motivo) | @OWNERS@ |
+| 6b | le prove che le cartelle toccate, e le principali che le usano, hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), 71 prima e dopo, e altre 4 che esistono solo sul ramo comune di oggi (`every_test.py`; le altre che hanno il nome di una prova sono scritte lì, con il motivo) | @OWNERS@ |
 | 6c | un guasto alla volta in ogni riga nuova, visto dalle prove che restano ai padroni (`owners_faults.py`) | sul compilatore di oggi 93 righe rotte: 87 viste, 6 che non cambiano il risultato, scritte in `mutants.txt`; corsia 10 su 10; host 255: 245 visti, 3 che non fanno finire la prova, 1 che non si compila, 6 che non cambiano il risultato, scritti in `known-faults.txt`; nessuno sfuggito |
 | 7 | guasti messi apposta, uno alla volta: pezzo sbagliato, confine spostato di uno, immagine nel pezzo accanto, bit alto perso, fetta scambiata, abilitazione persa | 35 guasti, 35 visti per il motivo giusto |
-| 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati |
+| 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati. **La 2 e la 3 vanno nello stesso commit:** con la 2 da sola due prove del compilatore si fermano, perché girano sui modelli della 3 |
 
 ## Quanto rallenta
 PicoRV32 con la memoria dentro, griglia di 12 × 8 core, memorie in un core su 4, dieci semi. Il numero è la mediana dei cicli della FPGA per un ciclo del chip: più basso è meglio. Cambiando solo il seme il numero si sposta dalla mediana fino al 5-10% (fra il più basso e il più alto c'è dall'8 al 21%), quindi differenze più piccole non dicono niente.
@@ -64,14 +64,14 @@ Sei modifiche in `lab/rtl-fpga/big-memories/patches/`, da applicare in ordine **
 | --- | --- | --- |
 | 1 | regola (`split_memories.py`, nuovo) e contratti | contratti |
 | 2 | compilatore | thread del compilatore |
-| 3 | modelli Python e C++ | thread del compilatore |
+| 3 | modelli Python e C++, **nello stesso commit della 2** | thread del compilatore |
 | 4 | nomi e programma per UVM | `g1-g2` |
 | 5 | modello v4 e compilatore della corsia | chi fa il formato v4 (A3) |
 | 6 | libreria dell'host | programma host |
 
-**Come sta oggi** (`graft_check.sh`, 25/12, ramo comune 73e28dc2):
-- stamattina il compilatore con i lotti è entrato nel ramo comune. La modifica 2 è già riscritta per lui (`ported/2-compiler.patch`), sopra quelle delle memorie da file nella loro versione di oggi (22cb418e). Entrano tutte e sei, e nessuno dei cinque rami ancora in corso va in conflitto per causa loro;
-- su quell'albero ho rifatto i valori: 55 programmi contro Verilator, UVM, host, core v4 e vecchi lettori (50 passi), 200 circuiti a caso della corsia: 0 sbagliati;
+**Come sta oggi** (`graft_check.sh`, 25/12, ramo comune df35b2e0, che ha il compilatore con i lotti e le prime tre modifiche delle memorie da file):
+- le mie entrano tutte e sei, dopo la 4, la 5 e la 6 delle memorie da file (il loro innesto B). La 1 e la 2 sono riscritte per il ramo di oggi, in `ported/`; le altre quattro sono quelle di `patches/`. Nessuno dei tre rami ancora in corso (traduttore, programma host, meno Block RAM) va in conflitto per causa loro;
+- i valori li ho rifatti sul ramo comune di stamattina (73e28dc2): 55 programmi contro Verilator, UVM, host, core v4 e vecchi lettori (50 passi), 200 circuiti a caso della corsia: 0 sbagliati. Su df35b2e0 i programmi che le mie modifiche toccano sono gli stessi, tranne un commento e una riga di `lr10-program/compile.sh` (cambiata da altri): lì ho rifatto solo un campione: il circuito da 131.072 × 76 bit con 2 FPGA contro Verilator, 24 circuiti a caso, `runner.py` e `callers.py`, 0 sbagliati;
 - la 7 delle memorie da file (il traduttore) non entra ancora, per conto suo: è già noto al suo thread. Senza la 7 le memorie grandi **senza** immagine funzionano lo stesso.
 
 ## Revisione

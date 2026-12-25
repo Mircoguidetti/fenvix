@@ -8,7 +8,7 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
 `fase1/fnxir/split_memories.py`.
 
 ## Build the tree and prove it
-`installa.sh` first, and `numpy==2.2.6` in the same Python (`P` below). Everything is written outside the repository. Clone with the whole history.
+`installa.sh` first, and `numpy==2.2.6` in the same Python (`P` below). Everything is written outside the repository, but for `speed.json` if `--out` says so. Clone with the whole history.
 
     source /home/claude/strumenti/ambiente.sh
     $P -I build_tree.py /tmp/tree                                  # the project, the changes of memory-images, and these
@@ -21,7 +21,7 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
     $P -I callers.py /tmp/tree /tmp/work                           # 2c: who does not ask for the cut stops
     $P -I outside.py /tmp/tree /tmp/work all /tmp/before           # 3: UVM, host, model of the v4, malformed documents, readers of yesterday
     $P -I runner.py /tmp/tree /tmp/runner                          # 3: lr10-program/run_model.cpp
-    $P -I speed.py /tmp/tree /tmp/speed --out ../speed.json        # 5: cycles of the FPGA for one cycle of the chip, ten seeds
+    $P -I speed.py /tmp/tree /tmp/speed --out /tmp/speed.json        # 5: cycles of the FPGA for one cycle of the chip, ten seeds
     $P -I same.py /tmp/tree /tmp/before /tmp/same --one-in 24      # 6: nothing changes without a big memory
     $P -I faults.py /tmp/tree /tmp/work                            # 7: one broken line at a time
     $P -I stages.py /tmp/work /tmp/stages                          # 6b, 8: the changes one after the other, with the tests that the folders already have
@@ -32,11 +32,12 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
 Each program says at its top what it does and exits with 1 if something is wrong. `github/run.sh` runs the long ones on a free machine.
 
 ## When a patch is grafted
-1. First the seven of `memory-images`, from its `ported/`. Then `graft_check.sh` with the commits of the day (COMMON, IMAGES, BRANCHES): it says what does not fit.
-2. On the compiler with batches, which is now on the common branch (73e28dc2), change 2 does not fit in `compila4.py` and `fronte.py`: `ported/2-compiler.patch` is the same change written again for it. There
+1. First the changes of `memory-images`, from its `ported/`: 1, 2 and 3 are already on the common branch (df35b2e0), 4, 5 and 6 are its graft B. Then `graft_check.sh` with the commits of the day (COMMON, IMAGES, BRANCHES): it says what does not fit.
+2. On the compiler with batches, which is now on the common branch (73e28dc2), change 2 does not fit in `compila4.py` and `fronte.py`: `ported/2-compiler.patch` is the same change written again for it (and `ported/1-rule-contracts.patch` is change 1 with its sentence in the `ISA.md` of today: the other four are those of `patches/`). There
    `fits` and `spread_memories` count the pieces and not the whole memory. `graft_check.sh` leaves that tree in SCRATCH/today, and the same without these changes in SCRATCH/before:
    `verilog.py` runs on it with the WORK of the tree above (`v4`, `p2`, `lane`: they start from the translated circuit), and so do `small.py`, `every_test.py` and `owners_faults.py`.
-3. The owner applies the patch with `git apply` and runs what the table says.
+3. The owner applies the patch with `git apply` and runs what the table says. **Changes 2 and 3 go in the same commit:** with 2 alone `prove.py mano` and `prove.py golden` stop, because they run a big memory on
+   the models of 3.
 4. `memory-images/proofs/faults.py` looks for five lines that changes 3 and 5 write again: `ported/memory-images-faults.patch` puts the new ones.
 5. After 1, 2, 3 and 5 the lane compiler wants its proofs again and `python sources.py write`; after 2, `coverage_check.py mutants` of `compilatore-v4`.
 

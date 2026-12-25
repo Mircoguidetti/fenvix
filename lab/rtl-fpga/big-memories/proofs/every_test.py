@@ -31,7 +31,7 @@ TESTS += [('core-v4', 'prove_modello.py'), ('core-v4', 'prove4.py --veloce --pro
 TESTS += [('lane-compiler', 'tests.py')] + [('lane-compiler', f'proofs.py {p} --processes 2 --count {n}') for p, n in (('p1', 60), ('p2', 60), ('p3', 400), ('p5', 40), ('p6', 40), ('p9', 300))]
 TESTS += [('fase3/banco', f'test_{x}.py') for x in ('dirette', 'caso', 'n1', 'cl')] + [('fase3a/pacchi', 'prova_pacchi.py'), ('fase3a/pacchi', 'mutanti_pacchi.py')]
 TESTS += [('fase2/compilatore', 'test/piegature_raggiunte.py')]
-TESTS += [('g1-g2', 'prova_largo_piu.sh NEW'), ('g1-g2', 'prova_semi.py chip/largo.v largo 6'), ('g1-g2', 'prova_vecchio.sh NEW')]
+TESTS += [('g1-g2', 'prova_largo_piu.sh NEW'), ('g1-g2', 'prova_semi.py chip/largo.v largo 6')]
 ONLY_TODAY = [(V4, 'test_batches.py --processes 2'), (V4, 'prove.py room --processi 2'), ('g1-g2', 'prova_casi.sh NEW'), ('g1-g2', 'prova_comb_rotto.sh NEW')]
 TESTS += [('runtime-host', 'tests/run_tests.py --processes 2')]
 FOLDERS = ('fase1', 'fase2', 'fase3', V4, 'g1-g2', 'isa-v4', 'core-v4', 'corsia-v4', 'lane-compiler', 'lr10-program', 'runtime-host', 'o8-memorie', 'riporti-corsia', 'fase3a/pacchi')
@@ -39,6 +39,7 @@ IS_TEST = r'(test|prov[ae]|guast|mutant|mutation|fault|check|proofs|coverage|gol
 LEFT_OUT = {r'fase1/test/test_(albero_c0|banco|divisore|errori|istanze|memorie|misura|operazioni)\.py': 'no file they read has changed: change 1 only adds split_memories.py, that nobody there uses',
             r'fase1/prova_\w+\.py|fase2/debug/test/.*|fase2/modello/prova_\w+\.py|fase2/modello/test/test_confronto_verilator\.py|fase3/programmi/prova_v2\.py|fase3a/pacchi/prova_c64\.py|g1-g2/prova_pico\.sh|o8-memorie/confronta\.sh':
                 'they want PicoRV32, Rocket or lr10 translated and compiled',
+            r'g1-g2/prova_vecchio\.sh': 'stopped after 68 minutes on the tree without the changes, not finished: hours for each tree. It looks at the ports of the wrapper that genera.py writes, that has not changed',
             r'fase2/prove_tutte\.sh': 'it runs the others',
             r'lr10-program/.*': 'they want LR10; run_model.cpp is in runner.py',
             r'fase3/aws/.*': 'scripts for the rented machines and tests that want the AWS kit; the trace of phase 3 that they use, made again on the common branch of today with these changes, is that of the repository',

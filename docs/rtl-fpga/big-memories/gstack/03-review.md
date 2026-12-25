@@ -59,8 +59,8 @@ Nessun giro ha trovato un valore sbagliato.
 
 ## Giro 5
 **Revisore E.** Nessun valore sbagliato; i pezzi riconosciuti dal nome giusti in 81 casi.
-1. MEDIO: la ricerca per nome non vedeva due prove (`mutanti_pacchi.py`, `piegature_raggiunte.py`). **Corretto:** ora cerca le parole in tutto il nome (prova, guasto, mutante, confronto, controllo...). Ne ha trovate altre 12 da spiegare: sono scritte con il motivo. Le due sono fra quelle da rilanciare.
-2. MEDIO: due motivi erano falsi. **Corretto:** `prova_vecchio.sh` non vuole PicoRV32 ed è fra quelle da rilanciare; la traccia per la simulazione AWS usa il modello della fase 3, l'ho rifatta sul ramo comune di oggi con le modifiche ed è uguale a quella del repository.
+1. MEDIO: la ricerca per nome non vedeva due prove (`mutanti_pacchi.py`, `piegature_raggiunte.py`). **Corretto:** ora cerca le parole in tutto il nome (prova, guasto, mutante, confronto, controllo...). Ne ha trovate altre 12 da spiegare: sono scritte con il motivo. Le due sono fra quelle rilanciate, e passano.
+2. MEDIO: due motivi erano falsi. **Corretto:** `prova_vecchio.sh` non vuole PicoRV32: l'ho lanciata, dopo 68 minuti non aveva finito il primo dei due alberi, e l'ho fermata. Resta fuori con il motivo vero: vuole ore, e guarda le porte del guscio, che non cambiano; la traccia per la simulazione AWS usa il modello della fase 3, l'ho rifatta sul ramo comune di oggi con le modifiche ed è uguale a quella del repository.
 3. BASSO: i guasti di `test_batches.py` erano detti lasciati fuori, e invece girano. **Corretto.**
 4. BASSO: su GitHub uno scaricamento interrotto a metà non si riprovava da capo. **Corretto.**
 5. BASSO: una copia vecchia degli strumenti poteva restare dopo un cambio di `installa.sh`. **Corretto:** la copia vecchia non si usa più.

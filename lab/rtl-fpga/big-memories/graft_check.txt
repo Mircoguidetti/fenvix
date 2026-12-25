@@ -1,20 +1,15 @@
-== 1. on the common branch 73e28dc2, memory-images carried there by 22cb418e
-memory-images carried 1: fits
-memory-images carried 2: fits
-memory-images carried 3: fits
+== 1. on the common branch df35b2e0, memory-images carried there by df35b2e0
 memory-images carried 4: fits
 memory-images carried 5: fits
 memory-images carried 6: fits
 memory-images carried 7: does NOT fit: lab/rtl-fpga/traduttore-radice/front/check.py lab/rtl-fpga/traduttore-radice/front/execute.py lab/rtl-fpga/traduttore-radice/front/netlist.py 
-big-memories 1: fits
+big-memories carried 1: fits
 big-memories carried 2: fits
 big-memories 3: fits
 big-memories 4: fits
 big-memories 5: fits
 big-memories 6: fits
 == 2. the running branches, joined with 1
-images: joins, nothing new in conflict
 translator: joins, nothing new in conflict
-uvm: joins, nothing new in conflict
-unseen-faults: joins, nothing new in conflict
+host-v4: joins, nothing new in conflict
 block-RAMs: joins, nothing new in conflict

@@ -4,6 +4,7 @@
 
 Stage N: a tree with the changes from 1 to N; stage 0 is the project without them. In each one
 - the tests that the changed folders already have, and those of who uses them: all pass, or at least fail as in stage 0 (a test that fails there is said);
+- not after change 2 alone: WITH_3, which compile a big memory and run it on the models of change 3. So 2 and 3 go in the same commit;
 - big memories, in every route: either the values are those of Verilator, or it stops with a message. Values that are different are an error at any stage, and in the
   last one everything has to work. Exits with 1 if anything is wrong."""
 import argparse
@@ -27,6 +28,7 @@ OWNERS = [('fase1/test', 'test_lettore.py'), ('fase2/compilatore/test', 'test_an
 # these break one line at a time and take twenty minutes each: before, and after the last change that touches the files they read (fase1, fase2, fase3: 3; isa-v4: 5)
 # (fase2/compilatore: 2)
 LONG = {'fase2/compilatore/test/test_guasti_fpga.py': (0, 2), 'fase2/modello/test/test_guasti_cpp.py': (0, 3), 'fase3/modello/test/test_guasti_cpp.py': (0, 3), 'isa-v4/guasti_v4.py': (0, 5)}
+WITH_3 = 'compilatore-v4/prove.py mano', 'compilatore-v4/prove.py golden'
 BIG = [f'verilog {r} {F} {c}' for c in ('shell', 'no_image') for r, F in (('v4', 1), ('v4', 2), ('p2', 1), ('p2', 2), ('lane', 1))] + ['outside uvm 1 shell', 'outside uvm 2 shell_plain', 'outside host 2 shell', 'outside v4 shell']
 
 
@@ -56,7 +58,7 @@ def main():
         subprocess.run([sys.executable, '-I', os.path.join(HERE, '..', 'build_tree.py'), tree, *only, *(['--at', a.at] if a.at else [])], check=True, stdout=subprocess.DEVNULL)
         subprocess.run(['make', '-s', '-C', os.path.join(tree, 'lab', 'rtl-fpga', 'runtime-host')], check=True)
         if not a.no_owners:
-            todo += [(n, f'{d}/{t}', t.replace('NEW', os.path.join(a.scratch, f'new{n}')).split(), os.path.join(tree, 'lab', 'rtl-fpga', d)) for d, t in OWNERS if n in LONG.get(f'{d}/{t}', stages) and re.search(a.tests, f'{d}/{t}')]
+            todo += [(n, f'{d}/{t}', t.replace('NEW', os.path.join(a.scratch, f'new{n}')).split(), os.path.join(tree, 'lab', 'rtl-fpga', d)) for d, t in OWNERS if n in LONG.get(f'{d}/{t}', stages) and not (n == 2 and f'{d}/{t}' in WITH_3) and re.search(a.tests, f'{d}/{t}')]
         for k, x in enumerate(BIG if n and not a.only_owners else ()):
             kind, *more = x.split()
             work = os.path.join(a.scratch, f'big{n}', str(k))
