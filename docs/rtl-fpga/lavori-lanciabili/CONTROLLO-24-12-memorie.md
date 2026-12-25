@@ -1,5 +1,7 @@
 # Memorie riempite da file: quando si parte e chi lo fa (24/12/2026, 22:11 in Italia)
 
+> **Aggiornato il 25/12 alle 06:15:** il lavoro è finito. Per l'innesto (chi e quando) vale `CONTROLLO-25-12-memorie.md`: un thread solo, in tre volte.
+
 **Sì, parte adesso, in un thread nuovo e a 0 €. L'innesto nei file veri si fa dopo, un pezzo per padrone. Il traduttore comincia ad accettare questi file per ultimo.**
 Il lavoro si divide in due. La parte grande si costruisce e si prova in una cartella nuova, senza toccare i file di nessuno. La parte piccola è portare le modifiche nei file veri: arrivano già pronte e provate.
 

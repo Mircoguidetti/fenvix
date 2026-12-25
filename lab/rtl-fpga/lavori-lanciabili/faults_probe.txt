@@ -1,0 +1,133 @@
+seen by some test of lr10-all-cores: 79: 73 EFFECT, 6 UNKNOWN
+never seen: 33: 18 EFFECT, 14 NO EFFECT, 1 UNKNOWN
+seed 1, number 0: seen | EFFECT: SEQ to SLTU, reaches 614 instructions and 75 results, formulas over 2737; 6 s
+seed 1, number 1: never seen, slot 193, engine core 155, MUX sides swapped | EFFECT: MUX to MUX, reaches 134 instructions and 11 results, formulas over 1167; 5 s
+seed 1, number 2: seen | EFFECT: MUX to MUX, reaches 6 instructions and 2 results, formulas over 49; 5 s
+seed 1, number 3: seen | EFFECT: AND to OR, reaches 664 instructions and 142 results, formulas over 1653; 5 s
+seed 1, number 4: never seen, slot 429, engine core 85, LUT another table | NO EFFECT: LUT to LUT, reaches 125 instructions and 48 results, formulas over 2110; 4 s
+seed 1, number 5: never seen, slot 510, engine core 195, MUX sides swapped | NO EFFECT: MUX to MUX, reaches 62 instructions and 2 results, formulas over 798; 4 s
+seed 1, number 6: seen | EFFECT: SUB to ADD, reaches 39 instructions and 17 results, formulas over 746; 6 s
+seed 1, number 7: seen | EFFECT: OR to AND, reaches 111 instructions and 32 results, formulas over 643; 6 s
+seed 1, number 8: never seen, slot 935, engine core 118, MUX sides swapped | EFFECT: MUX to MUX, reaches 15 instructions and 1 results, formulas over 652; 6 s
+seed 1, number 9: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 180; 5 s
+seed 1, number 10: never seen, slot 1128, engine core 195, OR becomes AND | NO EFFECT: OR to AND, reaches 1 instructions and 1 results, formulas over 236; 5 s
+seed 1, number 11: seen | EFFECT: AND to OR, reaches 6 instructions and 1 results, formulas over 905; 6 s
+seed 2, number 0: never seen, slot 54, engine core 82, LUT another table | UNKNOWN: LUT to LUT, reaches 1043 instructions and 230 results, formulas over 12062; 127 s
+seed 2, number 1: seen | EFFECT: OR to AND, reaches 1071 instructions and 283 results, formulas over 8509; 8 s
+seed 2, number 2: seen | EFFECT: SEQ to SLTU, reaches 354 instructions and 108 results, formulas over 6313; 8 s
+seed 2, number 3: seen | EFFECT: OR to AND, reaches 471 instructions and 12 results, formulas over 928; 5 s
+seed 2, number 4: never seen, slot 121, engine core 235, OR becomes AND | NO EFFECT: OR to AND, reaches 602 instructions and 215 results, formulas over 6385; 6 s
+seed 2, number 5: seen | UNKNOWN: MUX to MUX, reaches 2672 instructions and 609 results, formulas over 14100; 126 s
+seed 2, number 6: seen | EFFECT: OR to AND, reaches 111 instructions and 21 results, formulas over 298; 4 s
+seed 2, number 7: seen | EFFECT: OR to AND, reaches 141 instructions and 43 results, formulas over 997; 6 s
+seed 2, number 8: never seen, slot 328, engine core 155, SEQ becomes SLTU | EFFECT: SEQ to SLTU, reaches 128 instructions and 11 results, formulas over 1167; 6 s
+seed 2, number 9: seen | EFFECT: SEQ to SLTU, reaches 859 instructions and 222 results, formulas over 7632; 10 s
+seed 2, number 10: seen | EFFECT: OR to AND, reaches 4 instructions and 1 results, formulas over 158; 5 s
+seed 2, number 11: seen | EFFECT: MUX to MUX, reaches 75 instructions and 9 results, formulas over 568; 6 s
+seed 2, number 12: never seen, slot 364, engine core 234, MUX sides swapped | EFFECT: MUX to MUX, reaches 113 instructions and 24 results, formulas over 1949; 6 s
+seed 2, number 13: seen | EFFECT: AND to OR, reaches 4 instructions and 2 results, formulas over 376; 5 s
+seed 2, number 14: never seen, slot 374, engine core 230, LUT another table | NO EFFECT: LUT to LUT, reaches 219 instructions and 36 results, formulas over 5279; 7 s
+seed 2, number 15: seen | EFFECT: OR to AND, reaches 15 instructions and 7 results, formulas over 2428; 5 s
+seed 2, number 16: seen | EFFECT: MUX to MUX, reaches 4 instructions and 2 results, formulas over 182; 5 s
+seed 2, number 17: never seen, slot 475, engine core 218, MUX sides swapped | EFFECT: MUX to MUX, reaches 117 instructions and 49 results, formulas over 2000; 7 s
+seed 2, number 18: never seen, slot 503, engine core 278, MUX sides swapped | EFFECT: MUX to MUX, reaches 144 instructions and 49 results, formulas over 2092; 6 s
+seed 2, number 19: seen | EFFECT: LUT to LUT, reaches 30 instructions and 9 results, formulas over 202; 5 s
+seed 2, number 20: never seen, slot 609, engine core 230, OR becomes AND | EFFECT: OR to AND, reaches 259 instructions and 8 results, formulas over 1250; 6 s
+seed 2, number 21: seen | EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 183; 5 s
+seed 2, number 22: seen | EFFECT: XOR to OR, reaches 31 instructions and 7 results, formulas over 758; 5 s
+seed 2, number 23: never seen, slot 713, engine core 234, AND becomes OR | EFFECT: AND to OR, reaches 8 instructions and 2 results, formulas over 899; 5 s
+seed 2, number 24: never seen, slot 716, engine core 195, MUX sides swapped | NO EFFECT: MUX to MUX, reaches 26 instructions and 5 results, formulas over 302; 5 s
+seed 2, number 25: seen | EFFECT: SEQ to SLTU, reaches 591 instructions and 249 results, formulas over 8435; 10 s
+seed 2, number 26: seen | EFFECT: MUX to MUX, reaches 4 instructions and 2 results, formulas over 80; 4 s
+seed 2, number 27: seen | EFFECT: LUT to LUT, reaches 43 instructions and 26 results, formulas over 97; 5 s
+seed 2, number 28: seen | EFFECT: LUT to LUT, reaches 11 instructions and 2 results, formulas over 464; 5 s
+seed 2, number 29: seen | EFFECT: LUT to LUT, reaches 9 instructions and 2 results, formulas over 670; 5 s
+seed 2, number 30: never seen, slot 854, engine core 195, SEQ becomes SLTU | EFFECT: SEQ to SLTU, reaches 9 instructions and 2 results, formulas over 798; 5 s
+seed 2, number 31: seen | EFFECT: AND to OR, reaches 28 instructions and 5 results, formulas over 734; 4 s
+seed 2, number 32: seen | EFFECT: MUX to MUX, reaches 88 instructions and 45 results, formulas over 1990; 5 s
+seed 2, number 33: never seen, slot 920, engine core 230, MUX sides swapped | EFFECT: MUX to MUX, reaches 37 instructions and 4 results, formulas over 761; 5 s
+seed 2, number 34: seen | EFFECT: XOR to OR, reaches 7 instructions and 2 results, formulas over 389; 5 s
+seed 2, number 35: seen | EFFECT: XOR to OR, reaches 7 instructions and 2 results, formulas over 299; 5 s
+seed 2, number 36: seen | EFFECT: AND to OR, reaches 56 instructions and 10 results, formulas over 429; 6 s
+seed 2, number 37: seen | EFFECT: LUT to LUT, reaches 4 instructions and 1 results, formulas over 264; 6 s
+seed 2, number 38: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 188; 5 s
+seed 2, number 39: seen | EFFECT: MUX to MUX, reaches 21 instructions and 6 results, formulas over 514; 4 s
+seed 2, number 40: seen | EFFECT: MUX to MUX, reaches 3 instructions and 1 results, formulas over 2451; 5 s
+seed 2, number 41: seen | EFFECT: MUX to MUX, reaches 5 instructions and 1 results, formulas over 426; 6 s
+seed 2, number 42: never seen, slot 1109, engine core 244, OR becomes AND | NO EFFECT: OR to AND, reaches 1 instructions and 1 results, formulas over 474; 6 s
+seed 2, number 43: seen | EFFECT: SEQ to SLTU, reaches 7 instructions and 2 results, formulas over 582; 4 s
+seed 2, number 44: never seen, slot 1205, engine core 169, OR becomes AND | NO EFFECT: OR to AND, reaches 1 instructions and 1 results, formulas over 8; 5 s
+seed 2, number 45: never seen, slot 1207, engine core 128, OR becomes AND | NO EFFECT: OR to AND, reaches 1 instructions and 1 results, formulas over 573; 5 s
+seed 2, number 46: seen | EFFECT: AND to OR, reaches 2 instructions and 1 results, formulas over 1328; 5 s
+seed 2, number 47: seen | EFFECT: XOR to OR, reaches 624 instructions and 249 results, formulas over 8435; 9 s
+seed 2, number 48: seen | EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 552; 6 s
+seed 2, number 49: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 896; 5 s
+seed 3, number 0: seen | UNKNOWN: SEQ to SLTU, reaches 1092 instructions and 322 results, formulas over 10422; 127 s
+seed 3, number 1: seen | EFFECT: XOR to OR, reaches 699 instructions and 98 results, formulas over 3024; 6 s
+seed 3, number 2: seen | EFFECT: MUX to MUX, reaches 5 instructions and 2 results, formulas over 14; 6 s
+seed 3, number 3: never seen, slot 93, engine core 243, LUT another table | EFFECT: LUT to LUT, reaches 142 instructions and 55 results, formulas over 2144; 5 s
+seed 3, number 4: seen | EFFECT: LUT to LUT, reaches 756 instructions and 269 results, formulas over 7559; 8 s
+seed 3, number 5: never seen, slot 139, engine core 266, MUX sides swapped | EFFECT: MUX to MUX, reaches 176 instructions and 45 results, formulas over 4733; 6 s
+seed 3, number 6: seen | EFFECT: LUT to LUT, reaches 15 instructions and 5 results, formulas over 1379; 6 s
+seed 3, number 7: seen | EFFECT: OR to AND, reaches 682 instructions and 254 results, formulas over 8599; 9 s
+seed 3, number 8: seen | EFFECT: MUX to MUX, reaches 18 instructions and 6 results, formulas over 157; 6 s
+seed 3, number 9: seen | EFFECT: MUX to MUX, reaches 5 instructions and 2 results, formulas over 16; 5 s
+seed 3, number 10: seen | EFFECT: LUT to LUT, reaches 128 instructions and 50 results, formulas over 3577; 86 s
+seed 3, number 11: seen | UNKNOWN: LUT to LUT, reaches 43 instructions and 17 results, formulas over 1511; 125 s
+seed 3, number 12: never seen, slot 468, engine core 113, MUX sides swapped | EFFECT: MUX to MUX, reaches 25 instructions and 1 results, formulas over 581; 5 s
+seed 3, number 13: seen | EFFECT: ADD to SUB, reaches 30 instructions and 4 results, formulas over 398; 5 s
+seed 3, number 14: never seen, slot 478, engine core 235, AND becomes OR | EFFECT: AND to OR, reaches 8 instructions and 2 results, formulas over 894; 5 s
+seed 3, number 15: seen | EFFECT: MUX to MUX, reaches 111 instructions and 10 results, formulas over 913; 6 s
+seed 3, number 16: seen | EFFECT: XOR to OR, reaches 25 instructions and 12 results, formulas over 1134; 5 s
+seed 3, number 17: seen | EFFECT: AND to OR, reaches 3 instructions and 1 results, formulas over 611; 7 s
+seed 3, number 18: never seen, slot 725, engine core 217, MUX sides swapped | EFFECT: MUX to MUX, reaches 805 instructions and 210 results, formulas over 2360; 6 s
+seed 3, number 19: seen | EFFECT: MUX to MUX, reaches 18 instructions and 3 results, formulas over 1132; 4 s
+seed 3, number 20: never seen, slot 771, engine core 107, SEQ becomes SLTU | EFFECT: SEQ to SLTU, reaches 201 instructions and 76 results, formulas over 1675; 6 s
+seed 3, number 21: seen | EFFECT: MUX to MUX, reaches 77 instructions and 9 results, formulas over 1208; 5 s
+seed 3, number 22: seen | EFFECT: MUX to MUX, reaches 25 instructions and 4 results, formulas over 588; 5 s
+seed 3, number 23: never seen, slot 790, engine core 269, OR becomes AND | NO EFFECT: OR to AND, reaches 21 instructions and 10 results, formulas over 734; 6 s
+seed 3, number 24: never seen, slot 847, engine core 107, XOR becomes OR | EFFECT: XOR to OR, reaches 1594 instructions and 402 results, formulas over 4940; 6 s
+seed 3, number 25: seen | EFFECT: MUX to MUX, reaches 18 instructions and 3 results, formulas over 578; 5 s
+seed 3, number 26: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 117; 4 s
+seed 3, number 27: seen | EFFECT: MUX to MUX, reaches 4 instructions and 2 results, formulas over 240; 5 s
+seed 3, number 28: seen | EFFECT: MUX to MUX, reaches 5 instructions and 2 results, formulas over 44; 6 s
+seed 3, number 29: seen | EFFECT: LUT to LUT, reaches 4 instructions and 1 results, formulas over 1691; 5 s
+seed 3, number 30: seen | UNKNOWN: AND to OR, reaches 133 instructions and 49 results, formulas over 3201; 125 s
+seed 3, number 31: seen | EFFECT: SEQ to SLTU, reaches 12 instructions and 3 results, formulas over 36; 6 s
+seed 3, number 32: never seen, slot 1066, engine core 272, OR becomes AND | NO EFFECT: OR to AND, reaches 1 instructions and 1 results, formulas over 16; 4 s
+seed 3, number 33: never seen, slot 1073, engine core 273, OR becomes AND | NO EFFECT: OR to AND, reaches 1 instructions and 1 results, formulas over 634; 5 s
+seed 3, number 34: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 104; 4 s
+seed 3, number 35: seen | EFFECT: LUT to LUT, reaches 25 instructions and 6 results, formulas over 857; 6 s
+seed 3, number 36: never seen, slot 1144, engine core 161, MUX sides swapped | EFFECT: MUX to MUX, reaches 37 instructions and 4 results, formulas over 1234; 6 s
+seed 3, number 37: never seen, slot 1152, engine core 192, OR becomes AND | NO EFFECT: OR to AND, reaches 1 instructions and 1 results, formulas over 782; 5 s
+seed 3, number 38: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 15; 4 s
+seed 3, number 39: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 160; 5 s
+seed 3, number 40: seen | EFFECT: LUT to LUT, reaches 6 instructions and 3 results, formulas over 448; 5 s
+seed 3, number 41: seen | UNKNOWN: MUX to MUX, reaches 203 instructions and 74 results, formulas over 7349; 125 s
+seed 3, number 42: seen | EFFECT: AND to OR, reaches 705 instructions and 294 results, formulas over 8549; 9 s
+seed 3, number 43: seen | UNKNOWN: LUT to LUT, reaches 21 instructions and 14 results, formulas over 2542; 125 s
+seed 3, number 44: seen | EFFECT: MUX to MUX, reaches 4 instructions and 3 results, formulas over 1380; 13 s
+seed 3, number 45: seen | EFFECT: AND to OR, reaches 643 instructions and 294 results, formulas over 8549; 9 s
+seed 3, number 46: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 1693; 5 s
+seed 3, number 47: seen | EFFECT: MUX to MUX, reaches 4 instructions and 3 results, formulas over 3000; 6 s
+seed 3, number 48: never seen, slot 1892, engine core 165, LUT another table | NO EFFECT: LUT to LUT, reaches 10 instructions and 4 results, formulas over 3745; 7 s
+seed 3, number 49: seen | EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 5124; 40 s
+== the unseen ones with an effect, memories at zero (second run; in that run, with other programs going, seed 3 number 10 ran out of time and came out UNKNOWN)
+1-1 EFFECT: MUX to MUX, reaches 134 instructions and 11 results, formulas over 1167; 5 s
+1-8 EFFECT: MUX to MUX, reaches 15 instructions and 1 results, formulas over 652; 4 s
+2-8 EFFECT: SEQ to SLTU, reaches 128 instructions and 11 results, formulas over 1167; 4 s
+2-12 EFFECT: MUX to MUX, reaches 113 instructions and 24 results, formulas over 1949; 5 s
+2-17 EFFECT: MUX to MUX, reaches 117 instructions and 49 results, formulas over 2000; 5 s
+2-18 EFFECT: MUX to MUX, reaches 144 instructions and 49 results, formulas over 2092; 5 s
+2-20 EFFECT: OR to AND, reaches 259 instructions and 8 results, formulas over 1250; 4 s
+2-23 EFFECT: AND to OR, reaches 8 instructions and 2 results, formulas over 899; 4 s
+2-30 EFFECT: SEQ to SLTU, reaches 9 instructions and 2 results, formulas over 798; 5 s
+2-33 EFFECT: MUX to MUX, reaches 37 instructions and 4 results, formulas over 761; 4 s
+3-3 EFFECT: LUT to LUT, reaches 142 instructions and 55 results, formulas over 2144; 5 s
+3-5 EFFECT: MUX to MUX, reaches 176 instructions and 45 results, formulas over 4733; 6 s
+3-12 EFFECT: MUX to MUX, reaches 25 instructions and 1 results, formulas over 581; 4 s
+3-14 EFFECT: AND to OR, reaches 8 instructions and 2 results, formulas over 894; 5 s
+3-18 EFFECT: MUX to MUX, reaches 805 instructions and 210 results, formulas over 2360; 5 s
+3-20 EFFECT: SEQ to SLTU, reaches 201 instructions and 76 results, formulas over 1675; 5 s
+3-24 EFFECT: XOR to OR, reaches 1594 instructions and 402 results, formulas over 4940; 6 s
+3-36 EFFECT: MUX to MUX, reaches 37 instructions and 4 results, formulas over 1234; 4 s
