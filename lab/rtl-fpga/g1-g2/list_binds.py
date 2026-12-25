@@ -135,9 +135,10 @@ class Bench:
                     for w in [self.in_chip(x)] if w]
         return '; '.join(dict.fromkeys(got))
 
-    def constants_read(self, m, cell, text):
+    def constants_read(self, m, cell, text, instances):
         """the constants, types and functions of the chip module m that the text of a bind names: the tree has only their value.
-        `.X` and `.*` name what the ports and the parameters of the bound module are called"""
+        `.X` and `.*` name what the ports and the parameters of the bound module are called.
+        instances: the names of all the ones that this statement adds"""
         inner, todo = self.labels(m), list(children(m))
         while todo:
             x = todo.pop()
@@ -153,7 +154,7 @@ class Bench:
         if re.search(r'\.\*', body):
             bound = self.modules.get(cell.get('modp'), {})
             words |= {x.get('origName') for x in children(bound) if x.get('varType') in ('PORT', 'GPARAM')} if bound else set()
-        words -= {cell['origName'], name}
+        words -= {*instances, name}
         got = [f'it names {m["origName"]}.{w}, a constant inside the chip' for w in sorted(words & inner)]
         # what is left must be a port, a parameter, or a name of a package or of the bench outside the modules
         known = {x.get('origName') or x.get('name') for x in children(m) if x.get('varType') in ('PORT', 'GPARAM')} | self.outside | KEYWORDS
@@ -220,6 +221,19 @@ def statement(text, line, column, name):
     return start, end + 1
 
 
+def same_statement(bench, f, text, where):
+    """the names of the instances of the `bind` at that place: `bind chip check a(...), b(...);` adds two"""
+    got = set()
+    for x in bench.binds.values():
+        file, line, column = bench.place(x[0][1])
+        try:
+            if file == f and statement(text, line, column, x[0][1]['origName']) == where:
+                got.add(x[0][1]['origName'])
+        except BindError:       # another one, in a macro
+            pass
+    return got
+
+
 def run(top, chip, files, bench_top, options, out, wrapper=()):
     """-> the lines of the list. wrapper: the files of genera.py; the copy of the bench is then read with them, and each error is in
     the list: what this program does not know (`$bits(dut.r)`: the tree has only a number) cannot be lost"""
@@ -233,7 +247,7 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
             if f not in texts:
                 texts[f] = open(f, errors='surrogateescape').read()
             start, end = statement(texts[f], line, column, cell['origName'])
-            why = bench.constants_read(m, cell, texts[f][start:end])
+            why = bench.constants_read(m, cell, texts[f][start:end], same_statement(bench, f, texts[f], (start, end)))
         rows.append([f, line, column, m['origName'], cell, why])
     for f, line, column, _m, cell, why in rows:
         if f not in texts:

@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RTL = os.path.join(QUI, '..')
@@ -65,8 +66,17 @@ def _inside(n):
         todo += _children(x)
 
 
+def _plain(name):
+    """a name of VPI or of Verilator's tree, written in one way: `\\a.b ` (escaped) is `a.b`, `g__BRA__0__KET__` is `g[0]`"""
+    for a, b in (('__DOT__', '.'), ('__BRA__', '['), ('__KET__', ']'), ('\\', ''), (' ', '')):
+        name = name.replace(a, b)
+    return re.sub(r'__0([0-9a-fA-F]{2})', lambda m: chr(int(m.group(1), 16)), name)
+
+
 def _tree(chip, top):
-    """Verilator's tree of the chip, and {address of a variable: its path in each instance}"""
+    """Verilator's tree of the chip, and {address of a variable: its path in each instance}, as _plain writes them. A variable of a
+    named block has the name of the block in front (`pick.sel`), one of a block without a name, of a function or of a task has
+    `(...)`, which is in no name of VPI: it is not the variable of the module with the same name."""
     with tempfile.TemporaryDirectory(prefix='fnx_cases_') as d:
         # without `line, so that a place in the tree is a place in the file
         plain = os.path.join(d, 'chip.sv')
@@ -86,11 +96,12 @@ def _tree(chip, top):
             t = x.get('type')
             if t == 'CELL':
                 if x.get('modp') in modules:
-                    walk(modules[x['modp']], f'{before}{x["origName"]}.')
+                    walk(modules[x['modp']], f'{before}{x["name"]}.')
             else:
                 if t == 'VAR':
-                    paths.setdefault(x['addr'], []).append(before + x['origName'])
-                walk(x, f'{before}{x["name"]}.' if t == 'GENBLOCK' and x.get('name') else before)
+                    paths.setdefault(x['addr'], []).append(before + _plain(x['name']))
+                walk(x, before + (f'{x["name"]}.' if t in ('GENBLOCK', 'BEGIN') and x.get('name') else
+                                  f'({x.get("name") or ""}).' if t in ('BEGIN', 'FUNC', 'TASK') else ''))
     walk(next(m for m in modules.values() if m['name'] == top), '')
     return tree, paths
 
@@ -124,10 +135,9 @@ def kept_cases(chip, top, places):
     return got
 
 
-def blocking(chip, top):
-    """the paths of the variables that the chip writes with `=` (not `<=`) in a block with an edge: right after the edge, when
+def blocking(tree, paths):
+    """tree, paths: see _tree. The paths of the variables that the chip writes with `=` (not `<=`) in a block with an edge: right after the edge, when
     that block has run, a bench reads the new value of these ones and the old value of the others"""
-    tree, paths = _tree(chip, top)
     refs, got = ('VARREF', 'VARXREF'), set()
     for block in _inside(tree):
         if block.get('type') in ('ALWAYS', 'INITIAL') and any(x.get('type') == 'SENITEM' and x.get('edgeType') in ('POS', 'NEG', 'BOTH')
@@ -227,6 +237,8 @@ def table(chip, top, f, program, fnxm, path, from_verilog, kept=(), rounds=4, wr
 
 
 def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes, seed, warnings, d):
+    tree, paths = _tree(chip, top)
+    times = Counter(p for x in paths.values() for p in x)
     inputs = [(n, w) for _i, n, w in f.ingressi]
     outputs = [(n, f.larghezza(v)) for n, v in f.uscite]
     try:
@@ -237,11 +249,11 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
         model = V.ModelloVerilator(sos[0], top, inputs, outputs, f.clock)
         rows = [x for x in model.lib.vl_stato().decode().split('\n') if x]
         # the list of VPI has not the variables of a generate block, but VPI finds them by name. The converter writes the
-        # block `g[0]` as `g_0`; the check compares the values of the two
+        # block `g[0]` as `g_0`, and the instance `u[0]` of an array as `u_0`; the check compares the values of the two
         hidden = {}
         for r in f.regs.values():
-            n = re.sub(r'_(\d+)(?=\.)', r'[\1]', r['nome']).replace('/', '.')
-            v = model.lib.vl_leggi(f'TOP.{top}.{n}'.encode()) if '.' in r['nome'] and not r['interno'] else None
+            n = re.sub(r'_(\d+)(?=[./])', r'[\1]', r['nome']).replace('/', '.')
+            v = model.lib.vl_leggi(f'TOP.{top}.{n}'.encode()) if not r['interno'] and times[n] == 1 else None
             if v:
                 hidden[r['nome']] = n, len(v)
         model.chiudi()
@@ -269,20 +281,24 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
             lost.append(r['nome'])
         else:
             known.append((n, r['nome'], r['larghezza']))
+    # what is said of a register from Verilator's tree (written with `=`, choice of a `case`) goes by name: a name that is not
+    # there exactly once is not in the table
+    lost += [e for n, e, _w in known if times[_plain(n)] != 1]
+    known = [x for x in known if times[_plain(x[0])] == 1]
     for m in f.mems.values():
         # firtool puts a memory in a module of its own, NAME_ext, with the variable Memory
         n = next((mem_of[k] for k in (path(m['vnome']), path(m['nome']), path(m['nome'] + '_ext/Memory')) if k in mem_of), None)
         if n is None or abs(mems[n][0] - mems[n][1]) + 1 != m['profondita'] or mems[n][2] != {-(-m['larghezza'] // 4)} or \
-                m['nome'] not in program.memorie:
+                m['nome'] not in program.memorie or times[_plain(n)] != 1:
             lost.append(m['nome'])
         else:
             words.append((n, m['nome'], m['larghezza'], mems[n][0], mems[n][1], int(from_verilog and mems[n][0] <= mems[n][1])))
     early = early_addresses(f, program)
-    cases = not_safe(f, kept_cases(chip, top, kept), {n: e for n, e, _w in known})
+    cases = not_safe(f, kept_cases(chip, top, kept), {_plain(n): e for n, e, _w in known})
     never = {e: 'a memory is read one cycle before with an address that depends on it' if e in early else
              'a `full_case` that the converter needs depends on it: a value without a branch goes to the last one'
              for _n, e, _w in known if e in early or e in cases}
-    (wide, others), now = indexes(f, warnings), blocking(chip, top)
+    (wide, others), now = indexes(f, warnings), blocking(tree, paths)
     resets = set(CC.ingressi_reset(inputs))
     spec = [('SO', *sos), ('FNXM', fnxm), ('SEED', seed), ('ROUNDS', rounds, writes, 300)]
     spec += [('IN', n, w, int(n in resets)) for n, w in inputs] + [('OUT', n, w) for n, w in outputs]
@@ -314,8 +330,8 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
                  f'there the chip in Verilator can use another word than the engine. Said once for each memory' for m in wide.get(e, ())]
         notes += [f'after a write from outside an index of the chip can go out of its vector or array, and there the chip in Verilator can give '
                   f'another value than the engine (accepted with --accetta-rapporto): {x}. Said once' for x in others]
-        got.append((n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, int(n in now), why, None if why else '\n'.join(notes) or None))
-    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, int(n in now), None, None) for k, (n, e, w, a, b, x) in enumerate(words)]
+        got.append((n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, int(_plain(n) in now), why, None if why else '\n'.join(notes) or None))
+    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, int(_plain(n) in now), None, None) for k, (n, e, w, a, b, x) in enumerate(words)]
     stops = [(n, why) for n, _e, m, *_x, why, _note in got if why]
     return got, (f'{len(known)} registers and {len(words)} memories by name; {done[0]}; only to read: '
                  f'{"; ".join(f"{n} ({why})" for n, why in stops) or "none"}; with a warning at the first write, an index can go out: '

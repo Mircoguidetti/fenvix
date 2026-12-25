@@ -30,6 +30,7 @@ bind chip on_logic #(.W(8)) logic_out(.clk, .y, .even);
 bind chip nothing no_ports();
 bind sub nothing no_ports_sub();
 bind chip limit #(.LIM(limits::HIGH)) from_package(.clk(clk), .q(q));
+bind chip on_ports pair_one(.*), pair_two(.clk(clk), .rst(rst), .d(d), .q(q));
 /* bind chip on_ports commented(.*); */
 // from here on all of them look inside the chip
 bind chip looks a_register(.clk(clk), .x(a));
@@ -38,7 +39,7 @@ bind sub looks sub_port(.clk(clk), .x(r));
 bind chip upward by_path(clk);
 bind chip holds deeper(.clk(clk), .q(q));
 bind chip limit #(.LIM(TOP)) a_constant(.clk(clk), .q(q));
-bind chip limit after_colon(.clk(clk), .q(rst ?8'h01:TOP));
+bind chip limit #(.LIM(8'hff)) after_colon(.clk(clk), .q(rst ?8'h01:TOP));
 bind chip labels a_label(.clk(clk), .q(q), .v(RUN));
 bind chip TOP_named star_constant(.*);
 bind chip looks first(.clk(clk), .x(q)), second(.clk(clk),

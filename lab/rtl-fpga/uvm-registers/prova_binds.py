@@ -18,6 +18,7 @@ import list_binds as LB  # noqa: E402
 PORTS = ['passes', 'fails', 'seen', 'now', 'held', 'late']
 WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT', 'turned', '', PORTS), ('KEPT', 'logic_out', '', ['comb']),
         ('KEPT', 'no_ports', '', ['quiet']), ('KEPT', 'no_ports_sub', '', ['quiet']), ('KEPT', 'from_package', '', ['below']),
+        ('KEPT', 'pair_one', '', PORTS), ('KEPT', 'pair_two', '', PORTS),
         ('REMOVED', 'a_register', 'chip.a', ['inner']),
         ('REMOVED', 'mixed', 'chip.a', ['inner']), ('REMOVED', 'sub_port', 'sub.r', ['inner']), ('REMOVED', 'by_path', 'chip.a', ['up']),
         ('REMOVED', 'deeper', 'chip.a', ['inner', 'up']), ('REMOVED', 'a_constant', 'chip.TOP', ['below']),

@@ -16,13 +16,14 @@ import programma as PR  # noqa: E402
 
 CASES = {'rules/key32.v': {'pre', 'sel'}, 'rules/below.v': None, 'rules/condition.v': {'good', 'm1', 'mode', 'sel'},
          'rules/labels.v': {'ka', 'kb', 'sel'}, 'rules/arm.v': {'err', 'ph', 'sel'}, 'rules/constants.v': {'sel'},
-         'rules/first_value.v': {'sel', 'st'}, 'c1.v': {'mode', 'sel'}, 'dev.v': set()}
+         'rules/first_value.v': {'sel', 'st'}, 'rules/shadow.sv': {'ph', 'q', 'sel', 'z'}, 'c1.v': {'mode', 'sel'}, 'dev.v': set()}
+BLOCKING = {'t', 'k', 'm', 'a__b', 'esc.x', 'x[1]', 'u__1.t', 'arr[0].t', 'arr[1].t', 'g[0].w', 'g[1].w', 'g[0].l.t', 'g[1].l.t', 'work.acc'}
 EARLY = {('early.v', 1): set(), ('early.v', 2): {'ptr'}, ('dev.v', 2): {'p'}}
 
 
 def cannot(c, want):
     """the rule of the full_case"""
-    chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c)[:-2]
+    chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0]
     f, _r, places = PR.fewest_kept(chip, top)
     names = {r['nome'] for r in f.regs.values()}
     got = DC.not_safe(f, DC.kept_cases(chip, top, places), {n.replace('/', '.'): n for n in names})
@@ -67,13 +68,13 @@ def from_file(work):
 
 def with_equals(c, want):
     """the registers and memories that the chip writes with `=` at the edge"""
-    got = DC.blocking(os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0])
+    got = DC.blocking(*DC._tree(os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0]))
     return got == want, f'{c}: written with `=` at an edge: {", ".join(sorted(got)) or "none"}'
 
 
 def without(c, found, work):
     """without the rule: what the check with random values finds alone"""
-    chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c)[:-2]
+    chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0]
     f, _r, _p = PR.fewest_kept(chip, top)
     p, fnxm, _i = PR.prepara(f, os.path.join(work, top), top)
     rows, _report = DC.table(chip, top, f, p, fnxm, G._path, True, ())
@@ -90,7 +91,7 @@ def main():
         jobs += [pool.submit(early, c, n, w, work) for (c, n), w in EARLY.items()]
         jobs += [pool.submit(behind_an_index, c, w) for c, w in (('rules/wide.v', ({'wp': 'm', 'np': 'n'}, 0)), ('rules/vector.sv', ({}, 3)),
                                                                     ('dev.v', ({'p': 'm'}, 0)), ('c1.v', ({}, 0)))]
-        jobs += [pool.submit(with_equals, c, w) for c, w in (('blocking.v', {'t', 'u.t', 'k', 'm'}), ('dev.v', set()))]
+        jobs += [pool.submit(with_equals, c, w) for c, w in (('blocking.v', BLOCKING), ('dev.v', set()))]
         jobs.append(pool.submit(from_file, work))
         # key32: a register behind a key of 32 bits is not found with random values, so the rule is needed
         jobs += [pool.submit(without, c, w, work) for c, w in (('rules/constants.v', {'sel'}), ('rules/key32.v', {'sel'}))]

@@ -5,7 +5,7 @@ before the update, one register. The chip runs twice, with the X of an expressio
 compared, and the share of the compared ones is printed. Exits with 1 at the first difference.
 
 Usage: venv/bin/python -I random_backdoor.py --top TOP --chip FILE --gen DIR --work DIR [--cycles N] [--seed N] [--every N]
-       [--fix PORT=VALUE] [--chip-from DIR] [-D MACRO for the wrapper's C++]"""
+       [--fix PORT=VALUE] [--chip-from DIR]"""
 import argparse
 import json
 import os
@@ -163,7 +163,6 @@ def main():
     ap.add_argument('--fix', action='append', default=[])
     ap.add_argument('--chip-from', type=os.path.abspath, help='the --work of an earlier run: its runs of the chip are used again, if '
                     'the bench is the same')
-    ap.add_argument('-D', dest='macros', action='append', default=[])
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
     a.work, a.gen, a.chip = map(os.path.abspath, (a.work, a.gen, a.chip))
@@ -187,13 +186,12 @@ def main():
     common = ['verilator', '--binary', '--timing', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-j', '2', '--top-module', 'tb', '-O3',
               '-CFLAGS', '-O1', os.path.join(HERE, 'mini_uvm.sv')]
     engine = os.path.join(G1, '..', 'fase2', 'modello', 'motore.cpp')
-    fault = [y for x in a.macros for y in ('-CFLAGS', f'-D{x}')]
     builds = {
         'chip0': [*common, '--vpi', '--public-flat-rw', '--x-assign', '0', '--x-initial', '0', '--no-assert', a.chip, tb, os.path.join(HERE, 'uvm_hdl_chip.cpp'),
                   '-CFLAGS', f'-I{UVM}'],
         'wrapper': [*common, '--x-assign', '0', '--x-initial', '0', os.path.join(G1, 'fnx_uvm.sv'), f'{a.gen}/guscio_{a.top}.sv', tb,
                     f'{a.gen}/guscio_{a.top}.cpp', *(os.path.join(G1, x) for x in ('guscio_comune.cpp', 'nomi.cpp', 'uvm_hdl_fnx.cpp')),
-                    engine, '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17', *fault]}
+                    engine, '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17']}
     # a register without a first value starts from 0 in all three: the engine and Verilator with --x-initial 0
     builds['chip1'] = ['1' if y == '--x-assign' else x for y, x in zip([''] + builds['chip0'], builds['chip0'])]
     if a.chip_from:
