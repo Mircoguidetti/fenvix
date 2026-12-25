@@ -1,0 +1,13 @@
+budget 2277 cycles; bell read: one FPGA 288, eight 533
+delays one|inside_low|exchange today 1073|without the bell 785|last send allowed today 1199|without the bell 1487
+delays one|inside_high|exchange today 1356|without the bell 1068|last send allowed today 916|without the bell 1204
+delays eight|inside_low|exchange today 1636|without the bell 1103|last send allowed today 636|without the bell 1169
+delays eight|inside_high|exchange today 1919|without the bell 1386|last send allowed today 353|without the bell 886
+last send 698|exchange today 1919|exchange road 2622
+last send 698|without the bell, saving of one FPGA 1631|exchange road 2334
+last send 698|without the bell, saving for eight 1386|exchange road 2089
+last send 698|older exchange without the bell, saving for eight 1755|exchange road 2458
+last send 966|exchange today 1919|exchange road 2890
+last send 966|without the bell, saving of one FPGA 1631|exchange road 2602
+last send 966|without the bell, saving for eight 1386|exchange road 2357
+last send 966|older exchange without the bell, saving for eight 1755|exchange road 2726
