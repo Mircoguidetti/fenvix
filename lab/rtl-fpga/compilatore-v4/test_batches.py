@@ -428,17 +428,17 @@ def cuts(s):
     """L4: the cuts against all those possible at the same cycles, then against cuts that differ from pair to pair."""
     r = random.Random(s)
     receivers = range(1, r.randint(1, 3) + 1)
-    many = s % 40 == 6                                        # many cycles, as in a large program
+    many = s % 40 in (6, 21)                                  # many cycles, as in a large program; the second ones with short batches and cost 0
     cycles = sorted(r.sample(range(0, r.choice([12, 60, 400])), r.randint(1, 10)) if not many else r.sample(range(400), r.randint(20, 40)))
     sends, slot = [], 0
     for t in cycles:
-        for c in range(r.choice([1, 1, 2, 20, 45] if s % 4 != 1 else [1, 16, 32, 32, 45])):                    # with short batches: rows exactly full
+        for c in range(r.choice([1, 1, 2, 20, 45] if s % 4 != 1 else [1, 3, 5, 7] if many else [1, 16, 32, 32, 45])):      # with short batches: rows exactly full
             sends.append((t, c, slot, tuple(sorted(r.sample(receivers, r.randint(1, len(receivers)))))))
             slot += 1
     r.shuffle(sends)
     most, cost = r.randint(1, 4), Fraction(r.choice(COSTS))
     if many:
-        most, cost = r.randint(2, 3), cost or Fraction(47, 10)
+        most, cost = r.randint(2, 3), Fraction(0) if s % 4 == 1 else cost or Fraction(47, 10)
     if s % 6 == 5:                                            # the largest numbers that the options accept
         far = r.choice([1, 10**5])
         sends, cycles = [(t * far, *x) for t, *x in sends], [t * far for t in cycles]
@@ -475,6 +475,7 @@ def cuts(s):
     count['a batch too long: always'] += best[0]
     count['more than one group'] += len(mine) > 1
     count['many cycles'] += many and len(mine) > 1
+    count['many cycles, with cost 0'] += many and len(mine) > 1 and not cost
     count['a batch too long: cut, with cost 0'] += not cost and len(mine) > 1
     count['fewer groups than allowed, and cost > 0'] += bool(cost) and len(mine) < min(most, len(cycles))
     if len(cycles) <= 6 and cost and limit == 255:
@@ -959,6 +960,7 @@ FAULTS = [                                                    # (name, rule of t
     ('the same, with cost 0', '2.5', put(B, '        return cut_long(sends, most)', '        return cycles[-1:]'), cuts),
     ('with cost 0, more batches than asked', '2.5', put(B, 'if len(out) < most else [before]', 'if True else [before]'), cuts),
     ('no cuts in a program with many cycles', '2.5', put(B, 'if len(cycles) < 2 or most == 1:', 'if len(cycles) < 2 or most == 1 or len(cycles) > 16:'), cuts),
+    ('the same, with cost 0 and long batches', '2.5', put(B, 'if len(out) < most else [before]', 'if len(out) < most and len(words) <= 16 else [before]'), cuts),
     ('the cost of a row loses digits', '2.5', put(C, 'exchange, batches_per_pair, row_cost\n\n    def fits', 'exchange, batches_per_pair, row_cost.limit_denominator(1000)\n\n    def fits'), command),
     ('the queues are looked at in one Vcycle', '2.8', put(CB, 'for k in range(3 + TO_FREE_A_PLACE):', 'for k in range(1):'), queues),
     ('the check does not look at the place of a word', '2.8', put(CB, "if w['posti'] != to_do.get(k):", "if not w['posti']:"), every_error),
@@ -1006,7 +1008,8 @@ TESTS = {
                                  'weights looked at after a round of fixes', 'weights looked at after a partition changed by the fixes')),
     'same': (same_as_today, 200, ('same program',)),
     'cuts': (cuts, 3000, ('more than one group', 'fewer groups than allowed, and cost > 0', 'cuts by pair: compared',
-                            'a batch too long: never, by cutting more', 'a batch too long: always', 'a batch too long: cut, with cost 0', 'many cycles')),
+                            'a batch too long: never, by cutting more', 'a batch too long: always', 'a batch too long: cut, with cost 0', 'many cycles',
+                            'many cycles, with cost 0')),
     'roads': (roads, 3000, ('the road of the period', 'the road of today', 'the same period: the road of today',
                              'X = 0: as today, whatever the periods are')),
     'queues': (queues, 3000, ('more than 8 cores in a cycle', 'a queue still full in the next Vcycle')),

@@ -36,7 +36,8 @@ def receivers(fpgas):
 
 
 def cut_long(sends, most):
-    """the cuts when rows cost nothing: only where a batch would go beyond MAX_ROWS rows, and none if `most` groups are not enough.
+    """the cuts when rows cost nothing: only where a batch would go beyond MAX_ROWS rows, as late as possible, and none if `most`
+    groups are not enough. The fewest groups, not always the fewest batches: a pair that would fit in one may be cut too.
     A cycle alone never goes beyond: it has a word for each core at most."""
     words = collections.defaultdict(collections.Counter)
     for t, _c, _s, to in sends:
@@ -51,7 +52,7 @@ def cut_long(sends, most):
 
 
 def cut(sends, most, cost):
-    """the cuts, at most most - 1 of them besides the last XSEND, with the lowest end; among those the ones with fewer batches. A batch
+    """the cuts, at most most - 1 of them besides the last XSEND, with the lowest end; among those the ones with fewer batches (`cut_long` with cost 0). A batch
     of more than MAX_ROWS rows only where `most` batches are not enough to do without. [] without sends."""
     cycles = sorted({t for t, *_x in sends})
     if len(cycles) < 2 or most == 1:

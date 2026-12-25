@@ -94,8 +94,8 @@
 [faults] with cost 0, batches cut for nothing
 > Con costo 0 esce un lotto per coppia.
 
-[faults] a batch of more than 255 rows where two would do; the same, with cost 0; with cost 0, more batches than asked
-> Un lotto non supera 255 righe (8.160 parole) se con K lotti se ne può fare a meno; con costo 0 si taglia solo per questo, all'ultimo ciclo possibile.
+[faults] a batch of more than 255 rows where two would do; the same, with cost 0; with cost 0, more batches than asked; the same, with cost 0 and long batches
+> Un lotto non supera 255 righe (8.160 parole) se con K lotti se ne può fare a meno; con costo 0 si taglia solo per questo, all'ultimo ciclo possibile: i gruppi sono i meno possibili, i lotti non sempre.
 
 [not a rule] why
 > Si cerca la fine più bassa anche quando il periodo di quella FPGA lo decide il VCPL: chi riceve può partire prima, e conta nel periodo di quando ognuna riparte appena può.
