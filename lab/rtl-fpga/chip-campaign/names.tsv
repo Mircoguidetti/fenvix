@@ -1,5 +1,5 @@
 name	planned	key	published	note
-Snitch	yes		1500000	Yosys does not read it. Verilator finds 375,751 register bits (results/run.tsv); in the chips measured with both, one register bit comes with more than 2 logic cells, so it is above 150,000
+Snitch	yes	size:snitch	1500000	Yosys does not read it, so we count its registers
 Gemmini	yes	size:gemmini	710000	
 NVDLA	yes		500000	only some parts can be used; the random draw reads only a piece (262 cells)
 BlackParrot	yes	size:blackparrot	470000	
@@ -8,7 +8,7 @@ Eyeriss v2	yes		300000
 NNgen network	yes		170000	the repository is a generator
 Coral NPU	yes		157000	
 Vortex	yes		156000	the files that configure it are generated; not read here
-Rocket, 64 cores	yes	size:rocket64		
+Rocket, 64 cores	yes	size:rocket64		Yosys needs more than 1,500 s, so we count its registers
 CVA6	yes	large:cva6		configuration profile_perf64_axi
 OpenPiton	yes			the .tmp.h files come from its own preprocessor
 OpenTitan	yes			
@@ -27,7 +27,7 @@ VTA	yes			written in Chisel; the draw reads only a piece (87 cells)
 openwifi	yes			needs blocks of the FPGA maker; the draw reads only a piece (388 cells)
 XiangShan	yes			written in Chisel: 6.2 million nodes published, probably too big for us
 BOOM	yes			written in Chisel
-MemPool	yes			
+MemPool	yes	large:mempool		its 16-core version (minpool); the full one has 256 cores
 OpenC910	yes	large:openc910		
 Tenstorrent	yes			
 Ternip	no	size:ternip		in the first 25 as medium, it is large
@@ -37,3 +37,4 @@ VeeR EH1	no	large:veer-eh1
 VeeR EL2	no	sample:39		the processor inside Caliptra; Caliptra itself is on its own line
 Project Zipline	no	sample:31		the measured top is one Huffman compressor of it, large by itself
 h265-encoder	no	sample:93		the measured top is its reconstruction part, large by itself; the whole one needs more memory than we gave it
+RedMulE	no	large:redmule		a matrix accelerator of the PULP family

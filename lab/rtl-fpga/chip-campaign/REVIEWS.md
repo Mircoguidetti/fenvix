@@ -84,3 +84,22 @@ It tried 4,000 pairs of random traces against a comparison of its own, and flipp
 | medium | by the second measure the third whole design of the draw is CVE2, not PicoRV32 | written in rules and results; PicoRV32 stays, with the reason |
 | low | not all the 31 unread designs miss generated files | corrected |
 | low | no source for the size of one Rocket core | the commit is cited |
+
+## Round 7 (25/12/2026, large chips: gstack `review` with all specialists, and a new external reviewer): both "pulito", 0 critical, 0 high, 4 medium, 8 low (some found by both)
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium, low | "each register bit is a cell" is false: Yosys joins or drops some | Rocket and Snitch are large by the measured ratio, never under 2.78 logic cells per register bit in 28 chips |
+| medium | the memory change does move bits from logic to memory, so the class can change | written in README and `large.py`; it is the rule of `cells.py` |
+| medium | "few lines" changed in Caliptra: about 850 resets became synchronous | written |
+| medium | RedMulE has no such memory: the change did nothing there | removed; what stops it is written |
+| low | numbers of moved bits given as minimums from a rounded percentage | rounded |
+| low | Snitch is not read, not "not finished"; the changes in Ara and the pads of PULPissimo were not declared; the start-up loop does not match MemPool; the wake-up loop differs over 32 bits | written |
+| low | the five measures were not running yet | they start with the push of this commit |
+
+## Round 8 (25/12/2026, new reviewer, on the corrections of round 7): "pulito", 0 critical, 0 high, 1 medium, 2 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | the lines changed in Ara are about 120, not few | written |
+| low | the number of rounds was old; the input stage of PULPissimo in its version without clock gates was not declared | written |

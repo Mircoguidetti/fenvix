@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        name: [ara, veer-eh2, caliptra, h265-encoder, nyuzi]
+        name: [ara, caliptra, mempool, pulpissimo, redmule]
     steps:
       - uses: actions/checkout@v4
         with:

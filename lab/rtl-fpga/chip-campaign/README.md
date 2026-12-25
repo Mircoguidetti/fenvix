@@ -11,7 +11,7 @@
 - **NON verificato:** le memorie dentro i chip. La soglia della metà vale per i registri. Quanto si usano le memorie è scritto a parte, e in alcuni chip è poco (SERV 4-6%, mor1kx 7-9%).
 - **NON verificato:** che le uscite dei chip siano giuste rispetto alla loro specifica. Verilator è il nostro riferimento, non lo controlliamo qui.
 - **NON verificato:** quanti dei 25 il nostro traduttore accetta, e quanti stanno nelle 8 FPGA. È C1 e i passi dopo.
-- **NON finito:** il piano chiede di misurare tutti i 31 nomi grandi. Fin qui ne abbiamo misurati 5: OpenC910, Gemmini, CVA6 e BlackParrot sono grandi, VeriGPU è medio. Altri 7 hanno solo una taglia pubblicata da altri e 19 non li sappiamo ancora. Cinque misure lunghe girano su GitHub (`chip-large.yml`). Gli altri hanno bisogno dei loro programmi per creare i file, o non li abbiamo ancora provati (`names.tsv`, una riga per nome).
+- **NON finito:** il piano chiede di misurare tutti i 31 nomi grandi. Al 25/12 ne abbiamo misurati 6: OpenC910, Gemmini, CVA6, VeeR EH2 e BlackParrot sono grandi, VeriGPU è medio. Snitch e Rocket a 64 core sono grandi contando solo i registri che si sono mossi. Altri 6 hanno solo una taglia pubblicata da altri e 17 non li sappiamo ancora. Cinque misure lunghe girano su GitHub (`chip-large.yml`): Ara, Caliptra, MemPool (versione da 16 core), PULPissimo e RedMulE. Gli altri hanno bisogno dei loro programmi per creare i file, o non li abbiamo ancora provati (`names.tsv`, una riga per nome).
 - **È un giudizio nostro:** quali chip medi del sorteggio sono progetti interi e quali solo pezzi (`whole.tsv`, una riga di motivo per ciascuno).
 
 ## I 25
@@ -35,16 +35,20 @@ Elenco con indirizzo e versione: `chips.tsv`. Regole scritte prima di provare, e
 - Da un progetto grande si può ricavare più di un chip medio. Non l'ho contato.
 
 **Grandi:** ne servono 28, più 4 di scorta.
-- **9 misurati da noi**, più Rocket 64: OpenC910, Gemmini, l'encoder H.265, CVA6, OpenC906, Zipline, VeeR EL2, Ternip, BlackParrot. Cinque di questi non erano nei 31 nomi del piano.
-- **7 con la sola taglia pubblicata**, da rifare.
-- In tutto 16, o 17 con Rocket. **Ne mancano 15** per arrivare a 32. Restano 18 nomi da misurare e altri da cercare.
+- **10 misurati da noi**: OpenC910, Gemmini, l'encoder H.265, CVA6, OpenC906, Zipline, VeeR EH2, VeeR EL2, Ternip, BlackParrot. Cinque di questi non erano nei 31 nomi del piano.
+- **2 contati dai registri**, perché Yosys non finisce Rocket a 64 core e non legge Snitch. Nella nostra corsa in Verilator si sono mossi circa 469.000 e 212.000 bit di registro (`results/run.tsv`), e nei 28 chip misurati in tutti e due i modi le celle di logica sono sempre almeno 2,78 volte i bit di registro. La soglia è 150.000 celle.
+- **6 con la sola taglia pubblicata**, da rifare.
+- In tutto 18. **Ne mancano 14** per arrivare a 32. Restano 18 nomi da misurare (17 del piano e RedMulE) e altri da cercare.
+- **Per leggere Ara, MemPool e PULPissimo** abbiamo tolto l'azzeramento delle loro memorie, che le trasformava in registri. Così i loro bit contano come memoria e non come logica, come per gli altri chip: uno con poca logica risulta "grande solo per le memorie".
+- **Altri cambi ai sorgenti, solo per contare:** le righe che il lettore non accetta, circa 120 in Ara e poche in MemPool; in PULPissimo i piedini del chip, che sono del costruttore, e un pezzo dell'ingresso nella sua versione per FPGA; in Caliptra l'azzeramento di circa 850 gruppi di registri diventa sincrono, e alcune porte (AXI e memorie) restano dentro senza collegamento, quindi il conto può perdere un po' di logica. Tutto è scritto in `large.py` e `large_tops.sv`.
+- **RedMulE** si ferma per la memoria già in lettura con 3 GB. Lo riproviamo con 14.
 - Una FPGA fatta da studenti, da 464.000 celle, è a parte: è grande, ma non sappiamo se una sua corsa vuol dire qualcosa.
 
 ## Il programma che confronta
 
 `campaign.py trace` scrive tutti i segnali di una corsa, `campaign.py compare` ne confronta due e dice il primo passo diverso e quali segnali. `test_compare.py` mette un errore alla volta apposta: 231 errori in 30 chip, visti tutti. In C1 il nostro traduttore deve scrivere lo stesso file.
 
-Le revisioni sono in `REVIEWS.md`: sei giri, l'ultimo "pulito" (zero critici, zero alti).
+Le revisioni sono in `REVIEWS.md`: otto giri, gli ultimi "puliti" (zero critici, zero alti).
 
 ## Come si rifà
 
