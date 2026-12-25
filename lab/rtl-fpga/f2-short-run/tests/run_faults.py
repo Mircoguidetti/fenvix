@@ -70,13 +70,16 @@ FAULTS = [  # (file, text that is there once, text put in its place, the tests t
     ('aws/collect.sh', '[ $KNOWN = yes ] && ', '', 'collect_never_started'),
     ('aws/collect.sh', '[ "${FNX_COMUNQUE:-}" = si ] && why=', 'why=', 'collect_lost_lines'),
     ('aws/collect.sh', 'elif [ $age -ge $((CAP_MIN + START_MAX_MIN)) ]; then', 'elif false; then', 'collect_running'),
-    ('aws/collect.sh', "mancava l'allarme: lo rifaccio\"; make_alarm \"$ID\"", "mancava l'allarme: lo rifaccio\"; true", 'collect_running'),
+    ('aws/collect.sh', "lo rifaccio\"; make_alarm \"$ID\"", "lo rifaccio\"; true", 'collect_running'),
     ('aws/collect.sh', '  ours; ids=$OUT\n', '  ids=\n', 'collect_other'),
     ('aws/collect.sh', 'exit $BAD', 'exit 0', 'collect_stubborn'),
     ('aws/collect.sh', '[ $STATE = gone ] && [ -s "$W/history.json" ]; then', 'false; then', 'page_closed_and_late'),
     ('aws/collect.sh', ' && [ -s "$W/history.json" ]; then', '; then', 'page_closed_and_late'),
-    ('aws/collect.sh', '''lo rifaccio"; make_alarm "$ID"; }''', '''lo rifaccio"; }''', 'alarm_missing'),
+    ('aws/collect.sh', 'lo faccio adesso"; make_alarm "$ID"', 'lo faccio adesso"; true', 'alarm_missing'),
     ('aws/collect.sh', '[ -n "$on" ] || [ "$OUT" = 0 ] || {', 'true || {', 'collect_disk'),
+    ('aws/collect.sh', 'only_one collect.sh; ', '', 'two_pages'),
+    ('aws/launch.sh', '; only_one launch.sh', '', 'two_pages'),
+    ('aws/common.sh', '[ "${AWS_REGION:-us-east-1}" = us-east-1 ] ||', 'true ||', 'other_region'),
     # judge.py
     ('aws/judge.py', "    if last and state == 'shutting-down':", "    if False:", 'alarm_slow'),
     ('aws/judge.py', "    if not ours and not after:  ", "    if False:  ", 'page_closed_before'),
@@ -93,6 +96,7 @@ FAULTS = [  # (file, text that is there once, text put in its place, the tests t
     ('aws/judge.py', "if 'Failed' in after and 'Succeeded' not in after:", "if False:", 'alarm_fails'),
     ('aws/judge.py', "if not ours and not after and state == 'running':", "if False:", 'alarm_ignored'),
     ('aws/judge.py', "    if h is None:\n", "    h = h or {}\n    if h is None:\n", 'alarm_not_read'),
+    ('aws/judge.py', "    if state == 'terminated':\n", "    if after and state == 'terminated':\n", 'alarm_no_action'),
     # the times, the costs, the numbers
     ('aws/limits.sh', 'HOLD_MIN=90', 'HOLD_MIN=25', 'static,alarm_works'),
     ('aws/limits.sh', 'SDK_MIN=10', 'SDK_MIN=40', 'static'),
@@ -104,6 +108,7 @@ FAULTS = [  # (file, text that is there once, text put in its place, the tests t
     ('compare.py', "'INCOMPLETO: {there}", "'x: {there}", 'compare'),
     ('compare.py', "(5.5 * khz)", "(3 * khz)", 'compare'),
     ('compare.py', "if kv.get('base') == '0x0' else None", "", 'compare'),
+    ('compare.py', "ours = '|base=0x0|' in line", "ours = True", 'compare'),
     ('expected.txt', 'M1 beat=1|', 'M1 beat=1|1', 'compare'),
 ]
 

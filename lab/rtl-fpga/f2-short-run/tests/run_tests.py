@@ -4,9 +4,10 @@
 Before: `source` the ambiente.sh of lab/rtl-fpga/installa.sh; $AWS_FPGA: aws-fpga at commit c0671419 with its SDK built (default /home/claude/ext/aws-fpga);
 $FNX_AWSCLI: a venv with awscli==1.46.3 (default /home/claude/ext/awscli); $MISURA_FINTA: what fase3a/banco/costruisci.sh prints.
 --sweep: collect.sh is killed at each of its calls to AWS, or gets an error there, and is run again until it ends: with a good alarm the verdict must be
-RIUSCITA, with a dead one never; and nothing may be left. --network: also one test that downloads aws-fpga from GitHub. --save: writes results/tests.txt."""
+RIUSCITA, with a dead one never; and nothing may be left. The same after launch.sh is killed at each of its calls. --network: also one test that downloads aws-fpga from GitHub. --save: writes results/tests.txt."""
 import argparse
 import atexit
+import fcntl
 import concurrent.futures
 import glob
 import json
@@ -196,7 +197,8 @@ def test_whole_turn():
     assert w.state()['results_safe'], 'the alarm was fired before the results were safe'
     w.nothing_left()
     calls = len(w.state()['log'])
-    w.run('collect.sh', True, 'nessuna macchina da raccogliere')
+    w.run('collect.sh', True, ['nessuna macchina da raccogliere', "testo dell'ultima raccolta", '/report.txt'])
+    assert "PROVA DELL'ALLARME: RIUSCITA" in w.file('report.txt') and 'FNX|M7|c2h' in w.file('report.txt')
     assert w.state()['log'][calls:].count('SetAlarmState') == 0
     r = subprocess.run([sys.executable, os.path.join(KIT, 'compare.py'), glob.glob(w.home + '/fnx-short-i-*/results.txt')[0]], capture_output=True, text=True).stdout
     assert 'mancanti 0' in r and 'strada diretta da' in r, r
@@ -451,12 +453,16 @@ def test_alarm_other_text():
 
 
 def test_alarm_missing():
-    """launch.sh stopped before the alarm: collect.sh makes it, and tries it."""
+    """launch.sh stopped before the alarm: collect.sh makes it, at the second try, and fires it."""
     w = finished(alarms={})
-    w.run('collect.sh', True, "mancava l'allarme: lo rifaccio")
+    w.run('collect.sh', True, ["manca l'allarme: lo faccio adesso", 'AWS non lo ha fatto: riprovo'], FAKE_FAIL=f'PutMetricAlarm:{w.state()["calls"]["PutMetricAlarm"] + 1}:InternalError')
     verdict(w, 'RIUSCITA')
     w.nothing_left()
     w.end()
+
+
+def test_alarm_no_action_written():
+    one_alarm('DA LEGGERE: macchina terminata (Client.UserInitiatedShutdown), ma nella storia non c\'è nessuna azione', alarm_mode='silent').end()
 
 
 def test_alarm_no_measures():
@@ -483,8 +489,9 @@ def test_alarm_fired_before():
     a = next(iter(w.state()['alarms']))
     w.state(history=[{'AlarmName': a, 'Timestamp': '2026-12-25T10:00:00+00:00', 'HistoryItemType': 'Action', 'HistorySummary': 'x',
                       'HistoryData': json.dumps({'actionState': 'Succeeded', 'notificationResource': 'arn:aws:automate:us-east-1:ec2:terminate'})}])
-    w.run('collect.sh', True)
+    w.run('collect.sh', True, 'STORIA 2026-12-25T10:00:00')
     verdict(w, "NON FATTA: l'allarme è già scattato prima", 0)
+    assert 'MACCHINA' not in w.out
     w.nothing_left()
     w.end()
 
@@ -605,6 +612,34 @@ def test_collect_lost_lines():
     w.end()
 
 
+def test_two_pages():
+    """The same command in two pages: the second stops before it does anything."""
+    w = finished()
+    for name in ('collect.sh', 'launch.sh'):
+        n = len(w.state()['log'])
+        with open(f'{w.home}/.fnx-short-{name}.lock', 'w') as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            w.run(name, False, 'sta già girando in un\'altra pagina', FNX_SPENDO='si')
+        assert len(w.state()['log']) == n, 'it talked to AWS'
+    first = subprocess.Popen(['bash', os.path.join(KIT, 'aws', 'collect.sh')], env=w.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    while not w.file('fired'):
+        time.sleep(0.02)
+    assert first.poll() is None
+    w.run('collect.sh', False, 'sta già girando in un\'altra pagina')
+    first.wait(100)
+    assert w.file('verdict').startswith('RIUSCITA')
+    w.nothing_left()
+    w.end()
+
+
+def test_other_region():
+    w = World()
+    for name in ('launch.sh', 'collect.sh'):
+        w.run(name, False, 'questa CloudShell è in eu-south-1', AWS_REGION='eu-south-1', FNX_SPENDO='si')
+    assert not w.state().get('log')
+    w.end()
+
+
 def test_collect_no_answer():
     """AWS does not answer about a machine we have already seen: that is not a machine that is gone."""
     w = World()
@@ -643,7 +678,7 @@ def test_collect_unknown_machine():
     w = finished(forgotten=1)
     s = w.state()['machines']
     w.state(machines={})
-    w.run('collect.sh', False, 'AWS non la vede ancora')
+    w.run('collect.sh', False, 'AWS non la vede. Se')
     assert not w.file('closed') and w.state()['alarms'], w.out
     w.state(machines=s, forgotten=0)
     w.run('collect.sh', True)
@@ -707,7 +742,7 @@ def test_compare():
         'twice': (good.replace('bar4_scrivi4K_rileggi|n=200|min=3229|p50=3260', 'bar4_scrivi4K_rileggi|n=200|min=3229|p50=7000'), 1, ['DIVERSI. Dentro 36, fuori 1', 'M6 bar4_scrivi4K_rileggi']),
         'no M7': (re.sub(r'FNX\|M7.*\n', '', good), 1, ['INCOMPLETO: 29 su 37']),
         'errors': (good.replace('FNX|FINE_MISURA|errori=0', 'FNX|FINE_MISURA|errori=1', 1), 1, ['INCOMPLETO: 33 su 37', "strada con l'host: NON CALCOLATA"]),
-        'other image': (re.sub(r'(INIZIO_MISURA.*)base=0x0(.*\n(?:FNX\|M[1-5].*\n)+)', r'\1base=0x1100\2', good), 1, ['INCOMPLETO: ']),
+        'other image': (re.sub(r'(INIZIO_MISURA.*)base=0x0(.*\n(?:FNX\|M[1-5].*\n)+)', r'\1base=0x1100\2', good), 1, ['INCOMPLETO: 12 su 37', 'SCAMBIO CON 8 FPGA: NON CALCOLATO']),
         'no M3': (re.sub(r'FNX\|M3.*\n', '', good), 1, ['INCOMPLETO: 29 su 37', 'NON CALCOLATO. MANCA: M3']),
         'slow barrier': (re.sub(r'(tipo=attiva.*barriera=)\d+', r'\g<1>6000', good), 0, ['pesante): basta solo nel caso leggero', '4.42 us (pesante): NON basta']),
         'four threads': (good.replace('attiva|thread=8', 'attiva|thread=4'), 0, ['BARRIERA VELOCE, 8 thread: NON MISURATA']),
@@ -759,6 +794,27 @@ def interrupted(case):
         w.end()
 
 
+def launch_interrupted(k):
+    """The page closes at the k-th call of launch.sh. If a machine is on, collect.sh finds it, tries its alarm, leaves nothing."""
+    w = World()
+    try:
+        w.launch(None, (), FAKE_KILL=str(k))
+        touched = len(w.state()['log']) >= k
+        if w.state()['machines']:
+            w.quick()
+            w.wait(10)
+        for _ in range(3):
+            w.run('collect.sh', None)
+            w.wait(2)
+        w.nothing_left()
+        assert not w.state()['serial'] or w.file('verdict').startswith('RIUSCITA'), f'verdict: {w.file("verdict")}\n{w.out}'
+        return touched, ''
+    except AssertionError as e:
+        return True, f'launch.sh, {k}: {e}'
+    finally:
+        w.end()
+
+
 def sweep(pool):
     bad, n = [], 0
     jobs = {}
@@ -771,6 +827,11 @@ def sweep(pool):
         for how in ('kill', 'fail', 'after') if mode == 'works' else ('kill',):
             for k in range(1, calls + 1):
                 jobs[pool.submit(interrupted, (mode, how, k))] = 1
+    w = World()
+    w.launch()
+    for k in range(1, len(w.state()['log']) + 1):
+        jobs[pool.submit(launch_interrupted, k)] = 1
+    w.end()
     for j in concurrent.futures.as_completed(jobs):
         touched, text = j.result()
         n += 1
@@ -811,7 +872,7 @@ def main():
         if a.sweep:
             n, bad = sweep(pool)
             failed += len(bad)
-            lines.append(f'{"FAIL" if bad else "ok  "}  sweep: collect.sh stopped, or answered with an error, at each call: {n} cases, {len(bad)} wrong')
+            lines.append(f'{"FAIL" if bad else "ok  "}  sweep: collect.sh stopped, or answered with an error, at each call, and launch.sh stopped at each call: {n} cases, {len(bad)} wrong')
             lines += bad[:5]
             print('\n'.join(lines[-1 - len(bad[:5]):]), flush=True)
     lines.append(f'{len(tests)} tests' + (' and the sweep' if a.sweep else '') + f': {"FAILED " + str(failed) if failed else "all passed"}')

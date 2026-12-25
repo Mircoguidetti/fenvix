@@ -8,6 +8,7 @@ import re
 import statistics
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
@@ -70,7 +71,16 @@ def bands():
 
 
 def exchange(name, khz):
-    r = subprocess.run([sys.executable, OTTO, name, '--matrice', LR10], capture_output=True, text=True)
+    lines, ours = [], True                                                    # otto.py does not look at the image: only the calls of read() go to it
+    for line in open(name, errors='replace'):
+        if 'FNX|INIZIO_MISURA' in line:
+            ours = '|base=0x0|' in line
+        if ours or 'FNX|M' not in line:
+            lines.append(line)
+    with tempfile.NamedTemporaryFile('w', suffix='.txt') as f:
+        f.writelines(lines)
+        f.flush()
+        r = subprocess.run([sys.executable, OTTO, f.name, '--matrice', LR10], capture_output=True, text=True)
     direct = re.search(r'^PCIM diretto: t_x\(8\) fra ([\d.]+) e ([\d.]+)', r.stdout, re.M)
     host = re.search(r"^con l'host \(BAR4, [\d.]+ GB/s, barriera attiva 1 µs\): t_x\(8\) fra ([\d.]+) e ([\d.]+)", r.stdout, re.M)
     cycles = re.search(r'VCPL (\d+)', r.stdout)

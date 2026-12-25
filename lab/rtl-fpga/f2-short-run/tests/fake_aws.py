@@ -2,7 +2,7 @@
 from which it comes: the CLI parses and checks the arguments and prints the answers; only the call over the network is replaced.
 State in $FAKE_AWS/state.json; the time is the real one plus $FAKE_AWS/clock seconds (bin/sleep moves it, bin/date reads it).
 
-What the tests can set in the state: zones; alarm_mode (what happens when the alarm fires: works | dead | fails | lies | self_off | odd | manual); points (measures of the
+What the tests can set in the state: zones; alarm_mode (what happens when the alarm fires: works | dead | fails | lies | self_off | odd | manual | ignored | silent); points (measures of the
 machine that AWS has; None: one every 5 minutes); alarm_refused, alarm_patch (another configuration), immortal, truncate (lines lost by the console); off_minutes (how long a machine stays "shutting-down"); action_text (how the
 history names the action). An hour after its end AWS forgets a machine, and its console with it.
 FAKE_FAIL="<Operation or *>:<n>:<Code>[:after]": the n-th call of that operation fails ("after": the work is done, the answer lost).
@@ -239,8 +239,8 @@ def SetAlarmState(st, p):
         note(st, p["AlarmName"], "Action", f"Terminate EC2 Instance '{i}' action completed successfully", {"actionState": "Succeeded", "notificationResource": st["action_text"], "stateUpdateTimestamp": 0, "error": None})
     if mode == "fails":
         note(st, p["AlarmName"], "Action", f"Terminate EC2 Instance '{i}' failed", {"actionState": "Failed", "notificationResource": ACTION, "error": None})
-    if mode in ("works", "odd"):
-        off(st, i, "Client.UserInitiatedShutdown" if mode == "works" else "Client.SomethingNew")
+    if mode in ("works", "odd", "silent"):
+        off(st, i, "Client.SomethingNew" if mode == "odd" else "Client.UserInitiatedShutdown")
     if mode == "manual":                                                        # the alarm did nothing, and somebody terminates it by hand half an hour later
         off(st, i, "Client.UserInitiatedShutdown", now() + 1800)
     if mode == "self_off":                                                      # a dead alarm, and a machine that turns itself off a moment later

@@ -87,7 +87,7 @@ main() {
   T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
   fetch $P/common.sh && . "$T/$P/common.sh" && fetch $P/limits.sh && fetch $P/files.txt && fetch $P/on_machine.sh && fetch $P/cost.awk ||
     { echo "ERRORE: file non scaricati: rilancia lo stesso comando"; exit 1; }
-  read_limits "$T/$P/limits.sh"
+  read_limits "$T/$P/limits.sh"; only_one launch.sh
   local f i; FILES=$(cat "$T/$P/files.txt")
   [ -n "$FILES" ] || die "files.txt vuoto"
   for f in $FILES; do fetch "$f" || die "il file $f non c'è al commit $FNX_SHA"; done

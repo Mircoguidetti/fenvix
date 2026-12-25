@@ -1,9 +1,15 @@
 # Shared by launch.sh and collect.sh, which run in AWS CloudShell. Sourced, never run. Messages are in Italian: Mirco reads them.
+[ "${AWS_REGION:-us-east-1}" = us-east-1 ] || {                               # each region has its own CloudShell with its own home: what we know of the run would not be there
+  echo "ERRORE: questa CloudShell è in $AWS_REGION. In alto a destra scegli \"US East (N. Virginia)\", apri CloudShell lì e rilancia lo stesso comando."; exit 1; }
 export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER="" AWS_DEFAULT_OUTPUT=json   # CloudShell sets AWS_REGION, which wins over AWS_DEFAULT_REGION
 TAG=fnx-prova; TAG_VALUE=f2-short-run; ALARM_PREFIX=fnx-short-
 WAIT_S=${FNX_WAIT_S:-30}                                                      # seconds between two looks; shorter only in the tests
 RAW=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
 
+only_one() {                                                                  # only_one <command>: closing a page does not always stop what runs in it, and two copies would spoil the trial
+  exec 9> "$HOME/.fnx-short-$1.lock"
+  ! command -v flock > /dev/null || flock -n 9 || { echo "ERRORE: $1 sta già girando in un'altra pagina di CloudShell. Aspetta che finisca (al più 40 minuti), poi rilancia."; exit 1; }
+}
 die() { echo "ERRORE: $*" >&2; exit 1; }
 again() { echo "export FNX_SHA=$FNX_SHA${2:+ $2}; curl -fsSL $RAW/lab/rtl-fpga/f2-short-run/aws/$1 | bash"; }     # the line to paste
 italian_time() { TZ=Europe/Rome date -d "@$1" +%H:%M; }

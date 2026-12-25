@@ -73,10 +73,10 @@ try_alarm() {                                                                 # 
   if ! [[ "$off" =~ ^[0-9]+$ ]] || [ $((off - $(date +%s))) -lt $((TEST_NEEDS_MIN * 60)) ]; then
     write_verdict "NON FATTA: la macchina si spegne da sola fra meno di $TEST_NEEDS_MIN minuti, la prova non direbbe niente"; return 0; fi
   echo "== prova dell'allarme: può spegnere davvero la macchina? (fino a $((ALARM_READY_MIN + JUDGE_MIN)) min; premi un tasto ogni tanto; se la pagina si chiude rilancia lo stesso comando entro un'ora; NON spegnere la macchina a mano)"
-  [ "$(aws cloudwatch describe-alarms --alarm-names "$ALARM_PREFIX$ID" --query 'length(MetricAlarms)' --output text)" != 0 ] || { echo "   mancava l'allarme: lo rifaccio"; make_alarm "$ID"; }
   end=$(($(date +%s) + ALARM_READY_MIN * 60))
   while :; do
     save_json alarms cloudwatch describe-alarms --alarm-names "$ALARM_PREFIX$ID"
+    ! grep -q '"MetricAlarms": \[\]' "$W/alarms.json" || { echo "   manca l'allarme: lo faccio adesso"; make_alarm "$ID" || echo "   AWS non lo ha fatto: riprovo"; }      # launch.sh stopped before it
     save_json stats cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtilization --dimensions "Name=InstanceId,Value=$ID" --statistics Maximum --period 300 \
       --start-time "$(date -u -d "@$((SINCE - 300))" +%FT%TZ)" --end-time "$(date -u -d "@$(($(date +%s) + 300))" +%FT%TZ)"
     save_json history cloudwatch describe-alarm-history --alarm-name "$ALARM_PREFIX$ID"
@@ -102,7 +102,7 @@ machine() {
   local i age why="" looks=$((WAIT_END_MIN * 60 / WAIT_S))
   W=$(folder "$ID"); mkdir -p "$W"; state
   echo "== macchina $ID: $STATE"
-  [ $STATE != unknown ] || { echo "   AWS non la vede ancora: rilancia fra 2 minuti."; UNKNOWN+=" $ID"; BAD=1; return; }
+  [ $STATE != unknown ] || { echo "   AWS non la vede. Se è stata accesa da poco, rilancia fra 2 minuti. Se è passata più di un'ora si è già spenta: rilancia dopo 3 ore dall'accensione, per chiudere."; UNKNOWN+=" $ID"; BAD=1; return; }
   if [ ! -s "$W/results.txt" ]; then                                          # first the results
     for i in $(seq 0 $looks); do
       read_console; [ -z "$(field rows)" ] || ! complete || break
@@ -139,7 +139,8 @@ machine() {
     fi
     echo "   $why"; close_machine "NON FATTA: $why"
   fi
-  report
+  [ -s "$W/history.json" ] || save_json history cloudwatch describe-alarm-history --alarm-name "$ALARM_PREFIX$ID"                                     # the alarm may have fired without us
+  report | tee "$W/report.txt"
 }
 
 report() {
@@ -149,11 +150,13 @@ report() {
   if [ -s "$W/results.txt" ]; then echo "RISULTATI: completi, $(rows "$W/results.txt") righe, $(field errors) errori"
   else echo "RISULTATI: INCOMPLETI, $(rows "$W/console.txt") righe su $(field rows | grep . || echo '?')"; fi
   echo "PROVA DELL'ALLARME: $(cat "$W/verdict")"
-  [ ! -s "$W/fired" ] || python3 - "$W/history.json" "$W/instances.json" <<'PY'
-import json, sys
+  python3 - "$W/history.json" "$W/instances.json" <<'PY'
+import json, os, sys
 try:
     for i in json.load(open(sys.argv[1])).get('AlarmHistoryItems', []):
         print('STORIA', i.get('Timestamp'), i.get('HistoryItemType'), i.get('HistorySummary'), ' '.join((i.get('HistoryData') or '').split())[:600])
+    if not os.path.exists(sys.argv[2]):                                       # written only by the trial: before any termination of ours
+        sys.exit()
     m = json.load(open(sys.argv[2]))['Reservations'][0]['Instances'][0]
     print('MACCHINA', m['State']['Name'], m.get('StateReason'), m.get('StateTransitionReason'))
 except (OSError, ValueError, KeyError, IndexError) as e:
@@ -168,11 +171,14 @@ main() {
   for f in common.sh limits.sh judge.py; do
     curl -fsSL "https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/$P/$f" -o "$T/$P/$f" || { echo "ERRORE: $f non scaricato: rilancia lo stesso comando"; exit 1; }
   done
-  . "$T/$P/common.sh"; read_limits "$T/$P/limits.sh"; BAD=0; UNKNOWN=
+  . "$T/$P/common.sh"; read_limits "$T/$P/limits.sh"; only_one collect.sh; BAD=0; UNKNOWN=
   ours; ids=$OUT
   for f in "$HOME"/fnx-short-i-*; do [ -d "$f" ] && [ ! -e "$f/closed" ] && ids+=$'\n'${f##*/fnx-short-}; done
   ids=$(sort -u <<<"$ids" | grep . || true)
-  [ -n "$ids" ] || echo "== nessuna macchina da raccogliere. Le raccolte già fatte sono in $HOME/fnx-short-*"
+  if [ -z "$ids" ]; then
+    echo "== nessuna macchina da raccogliere"; f=$(ls -t "$HOME"/fnx-short-i-*/report.txt 2>/dev/null | head -1)
+    [ -z "$f" ] || { echo "Per rivedere il testo dell'ultima raccolta:"; echo "cat $f"; }
+  fi
   for ID in $ids; do machine; done
   echo "== controllo finale"
   ours; on=$OUT

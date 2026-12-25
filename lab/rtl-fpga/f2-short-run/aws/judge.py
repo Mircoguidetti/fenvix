@@ -51,7 +51,7 @@ def ready(alarms, stats, history, machine, minutes):
         return 1, 'AWS non ha risposto'
     found = alarms.get('MetricAlarms', [])
     if len(found) != 1:
-        return 2, "l'allarme non c'è"
+        return 1, "l'allarme non c'è ancora"
     a = found[0]
     want = {'ActionsEnabled': True, 'AlarmActions': [ACTION], 'Namespace': 'AWS/EC2', 'MetricName': 'CPUUtilization', 'Threshold': 0.0,
             'ComparisonOperator': 'GreaterThanOrEqualToThreshold', 'TreatMissingData': 'notBreaching', 'Period': 300,
@@ -103,8 +103,8 @@ def verdict(history, instances, code, fired, minutes, last):
         return 1, f'azione: {after[-1] if after else "non ancora"}, macchina: {state}'
     if 'Succeeded' in after:
         return 0, f'NON RIUSCITA: AWS dice che l\'azione è riuscita, ma la macchina è {state}'
-    if after and state == 'terminated':
-        return 0, f'DA LEGGERE: macchina terminata ({why}), ma l\'azione è scritta in un modo che non conosco: {after[-1]}'
+    if state == 'terminated':
+        return 0, f'DA LEGGERE: macchina terminata ({why}), ma ' + (f'l\'azione è scritta in un modo che non conosco: {after[-1]}' if after else 'nella storia non c\'è nessuna azione')
     return 0, f'NON RIUSCITA: l\'allarme è scattato, azione: {after[-1] if after else "nessuna"}, macchina: {state}'
 
 

@@ -31,6 +31,7 @@ ok    alarm_ignored
 ok    alarm_slow_machine
 ok    alarm_other_text
 ok    alarm_missing
+ok    alarm_no_action_written
 ok    alarm_no_measures
 ok    alarm_not_ready
 ok    alarm_fired_before
@@ -42,6 +43,8 @@ ok    page_closed
 ok    collect_running
 ok    collect_never_started
 ok    collect_lost_lines
+ok    two_pages
+ok    other_region
 ok    collect_no_answer
 ok    collect_disk_left
 ok    collect_after_the_end
@@ -52,5 +55,5 @@ ok    static: steps at their maximum 102 min of 120
 ok    user_data_size: 3227 bytes of 16384
 ok    compare
 ok    network_real_sdk
-ok    sweep: collect.sh stopped, or answered with an error, at each call: 117 cases, 0 wrong
-54 tests and the sweep: all passed
+ok    sweep: collect.sh stopped, or answered with an error, at each call, and launch.sh stopped at each call: 127 cases, 0 wrong
+57 tests and the sweep: all passed

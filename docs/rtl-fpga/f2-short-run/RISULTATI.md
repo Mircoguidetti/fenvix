@@ -53,7 +53,7 @@ Righe stampate: `lab/rtl-fpga/f2-short-run/results/`.
 | 8 | gstack e revisore esterno puliti | @@ESITO@@ |
 
 In più:
-- **pagina chiusa o errore di AWS a ognuna delle chiamate di `collect.sh`:** 83 casi. Con l'allarme buono l'esito è sempre "RIUSCITA", con quello rotto mai, e non resta mai niente acceso;
+- **pagina chiusa o errore di AWS a ognuna delle chiamate di `collect.sh`, e pagina chiusa a ognuna di quelle di `launch.sh`:** 127 casi. Con l'allarme buono l'esito è sempre "RIUSCITA", con quello rotto mai, e non resta mai niente acceso;
 - **@@GUASTI@@ guasti messi uno alla volta** nei nostri file: visti tutti;
 - le prove hanno trovato 4 errori veri nei comandi, corretti. Il più serio: `collect.sh` cancellava l'allarme di una macchina appena accesa, che AWS non elencava ancora.
 
