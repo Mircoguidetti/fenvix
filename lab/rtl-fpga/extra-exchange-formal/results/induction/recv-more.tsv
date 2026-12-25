@@ -1,0 +1,17 @@
+property (only the 15 that recv-more adds; the others are in recv-ind8.tsv)	result (k = 1, yices,bitwuzla)	seconds
+(base, 3 cycles)	proved	60.9
+a_cred_count	proved	2.7
+a_e_bell	proved	4.2
+a_e_rresp	proved	2.8
+a_e_stuck	proved	2.0
+a_e_stuck_only	proved	2.6
+a_n_line	proved	2.2
+a_n_message	proved	3.5
+a_n_reread	proved	6.3
+a_o_once	proved	4.1
+a_r_on	proved	7.4
+a_stuck_not_after	proved	6.9
+a_stuck_not_before	proved	7.0
+a_x_once	proved	2.8
+i_stk0	proved	4.4
+i_stk1	proved	3.5
