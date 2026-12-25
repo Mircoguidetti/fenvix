@@ -27,7 +27,7 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 | 5 | vincoli per Vivado e controllo che si ferma | 53 casi su 53 con Vivado finto: senza clock dei core, senza un limite, con una frequenza diversa, con un filo escluso o in ritardo si ferma o lo dice |
 | 6 | `lint.sh` con le porte AWS vere | passa con il passaggio acceso e spento, 0 avvisi nei nostri file |
 | 7 | tempo in più | tabella al punto 2 |
-| 8 | guasti nei file nuovi | @FAULTS@ |
+| 8 | guasti nei file nuovi | 260 guasti messi uno alla volta, **260 visti**. Altri 7 non cambiano il comportamento e non si devono vedere: infatti non si vedono |
 | 9 | dopo l'innesto, sui file veri con K1 | le righe da 1 a 8 sono già quelle dei file veri; comandi, rapporti e regola qui sotto |
 | 10 | revisioni | punto 4 |
 
@@ -40,7 +40,7 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 | gli **script veri del kit** leggono i vincoli per nome, e la frequenza del circuito, del registro 0x34 e dei vincoli è quella chiesta | `prova_clock.py`: 2 circuiti giusti, 16 errori apposta tutti visti; 9 kit: quello di oggi e uno con un altro nome accettati, 7 diversi rifiutati |
 | i rapporti misurano i due clock separati | `prova_rapporti.py`: 29 errori apposta, 29 visti |
 | la regola del 95 % | `regola.py --prova` passa, la tabella del piano è la stessa |
-| lo scambio con un clock solo, come prima | @EXCHANGE@ |
+| lo scambio con un clock solo, come prima | tutte le prove di `cl-v4-exchange/` passano (`results/one_clock.txt`), con `space.py` e i guasti nei file veri di `cl-v4-merge/`. I 169 guasti dello scambio sono **IN CORSO**: 36 provati, 36 visti |
 
 ## 2. Quanto costa
 **Spazio** (Yosys, STIMATO per Vivado): 2.950 LUT e 2.914 registri per FPGA, cioè lo 0,23 % delle LUT della VU47P, come 1,5 core. Nessuna Block RAM e nessuna URAM. In più un generatore di clock. Il percorso più lungo del passaggio è più corto di quello del core. Con il passaggio spento non resta niente.
@@ -86,11 +86,12 @@ La shell di AWS chiude una richiesta dopo 8 µs. A 170 MHz si arriva a circa 6,7
 | innesto, 1 | 0 / 0 / 4 / 2 | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
 | innesto, 2 | 0 / 0 / 1 / 5 | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
 | innesto, 3 | 0 / 0 / 0 / 3 | 0 / 0 / 0 / 5 | **pulito**; corretti tutti |
+| innesto, 4: solo le ultime correzioni | non rifatta: poche righe | 0 / 0 / 0 / 3 | **pulito**; restavano parole nei documenti, cambiate come ha scritto il revisore. Qui ci si ferma: due giri di fila hanno trovato solo dettagli |
 
 Rapporti in `gstack/`. Skill: `plan-eng-review` per il piano, `review` completa per il circuito e per l'innesto. Codex non è installato: il revisore esterno è un'altra istanza di Claude, che riceve solo i file e la domanda.
 **I due rilievi alti sul circuito:** se il clock si perdeva vicino al reset della shell il generatore non ripartiva più (ora ci riprova); la prova 1b falliva sempre per una variabile rimasta accesa (corretta). **L'alto del terzo giro:** lo stesso tipo di difetto, durante tutta la partenza dopo un reset della shell (circa 0,45 µs). Se il clock si perdeva lì, il circuito lo dava per perso e non ripartiva più: 0x34 lo diceva, ma serviva ricaricare l'immagine. Ora "perso" vale solo a code aperte (restano gli ultimi 16 ns, prova 4b); prima si ricomincia da capo. Era il secondo dello stesso tipo, quindi **ho cambiato metodo**: una prova nuova fa tutti i casi uno per uno (4b), e il banco a caso adesso rifiuta quel "perso". Quattro casi rossi su GitHub erano invece un errore del banco di prova. **Un difetto vero trovato dalle prove su GitHub:** 0x30 rispondeva prima che le code fossero riaperte (17 casi); ora la risposta aspetta.
 **Rilievo non corretto, con il motivo:** i nomi nei vincoli potrebbero prendere anche una LUT; a quel punto della sintesi non ci sono ancora LUT, e il controllo dopo guarda solo i registri.
-**L'alto sul disegno dell'innesto:** un percorso fra i due clock con il limite giusto ma in ritardo non lo diceva nessuno; ora la riga dice `passaggio=lento` e quel circuito non si usa. **I tre giri dell'innesto non hanno trovato nessun difetto nel circuito.** Quasi tutti erano nella lettura di una corsa (per esempio il consiglio di ripagarne una uguale a quella fallita); in più un valore sbagliato accettato al lancio, due vincoli che le prove non proteggevano e una prova di K1 rotta dall'innesto (`memory_mask_check.py`, corretta e rifatta: stesso risultato). Nella lettura della corsa era due volte lo stesso tipo di difetto, quindi **ho cambiato metodo**: ora ogni parola che la regola riconosce ha il suo testo di prova, e la corsa con l'opzione del generatore accesa si prova dal lancio alla risposta.
+**L'alto sul disegno dell'innesto:** un percorso fra i due clock con il limite giusto ma in ritardo non lo diceva nessuno; ora la riga dice `passaggio=lento` e quel circuito non si usa. **I tre giri dell'innesto non hanno trovato nessun difetto nel circuito.** Più della metà dei rilievi erano nella lettura di una corsa (per esempio il consiglio di ripagarne una uguale a quella fallita). Gli altri: frasi nei documenti, un valore sbagliato accettato al lancio, due controlli dei vincoli che le prove non proteggevano, un programma che non partiva con Python 3.11 e una prova di K1 rotta dall'innesto (`memory_mask_check.py`, corretta e rifatta: stesso risultato). Nella lettura della corsa era due volte lo stesso tipo di difetto, quindi **ho cambiato metodo**: ora ogni parola che la regola riconosce ha il suo testo di prova, e la corsa con l'opzione del generatore accesa si prova dal lancio alla risposta.
 
 ## 5. Che cosa manca
 1. La prossima sintesi, che si paga e la decide Mirco, dirà i due clock veri. **Che frequenza chiedere si decide prima di lanciarla**: i core si contano al più a quella.

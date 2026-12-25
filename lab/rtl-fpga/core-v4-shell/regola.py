@@ -100,7 +100,7 @@ ORDER = ("Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifa
          'non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e '
          'collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
          'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE, tranne quando non riesce a piazzare i clock: '
-         "se l'unico errore è un generatore di clock dietro un altro (cascata di MMCM) ed era senza FNX_MMCM_CASCADE=1 è SENZA NUMERI, se no il programma si ferma e non si decide niente; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA "
+         "se l'unico errore di posto, piazzamento o instradamento è un generatore di clock dietro un altro (cascata di MMCM) ed era senza FNX_MMCM_CASCADE=1 è SENZA NUMERI, se no il programma si ferma e non si decide niente; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA "
          'NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.')
 # The exception to "one attempt, then B": the same words in the other two documents
 EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
