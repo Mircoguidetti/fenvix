@@ -1,0 +1,200 @@
+11-0 EFFECT: SEQ to SLTU, reaches 1613 instructions and 411 results, formulas over 9519; 48 s
+11-1 NO EFFECT: AND to OR, reaches 827 instructions and 232 results, formulas over 4020; 139 s
+11-2 EFFECT: MUX to MUX, reaches 5 instructions and 2 results, formulas over 14; 1 s
+11-3 UNKNOWN: MUX to MUX, reaches 44 instructions and 18 results, formulas over 2481; 121 s
+11-4 EFFECT: LUT to LUT, reaches 1391 instructions and 183 results, formulas over 4081; 40 s
+11-5 NO EFFECT: OR to AND, reaches 4091 instructions and 287 results, formulas over 9517; the instruction always gives the same value; 4 s
+11-6 EFFECT: AND to OR, reaches 487 instructions and 159 results, formulas over 5456; 5 s
+11-7 EFFECT: AND to OR, reaches 590 instructions and 249 results, formulas over 8435; 58 s
+11-8 UNKNOWN: AND to OR, reaches 355 instructions and 87 results, formulas over 4575; 123 s
+11-9 EFFECT: XOR to OR, reaches 141 instructions and 10 results, formulas over 511; 1 s
+11-10 EFFECT: MUX to MUX, reaches 819 instructions and 19 results, formulas over 1638; 3 s
+11-11 EFFECT: AND to OR, reaches 10 instructions and 1 results, formulas over 125; none with the memories at zero; 1 s
+11-12 EFFECT: OR to AND, reaches 72 instructions and 18 results, formulas over 159; 1 s
+11-13 EFFECT: AND to OR, reaches 28 instructions and 9 results, formulas over 549; 2 s
+11-14 EFFECT: XOR to OR, reaches 13 instructions and 1 results, formulas over 687; 1 s
+11-15 EFFECT: XOR to OR, reaches 233 instructions and 88 results, formulas over 2589; 4 s
+11-16 EFFECT: AND to OR, reaches 3 instructions and 2 results, formulas over 12; 1 s
+11-17 EFFECT: XOR to OR, reaches 16 instructions and 5 results, formulas over 734; 2 s
+11-18 EFFECT: MUX to MUX, reaches 186 instructions and 12 results, formulas over 921; 2 s
+11-19 EFFECT: OR to AND, reaches 112 instructions and 68 results, formulas over 1284; 1 s
+11-20 EFFECT: LUT to LUT, reaches 83 instructions and 24 results, formulas over 1644; 1 s
+11-21 EFFECT: SEQ to SLTU, reaches 49 instructions and 16 results, formulas over 1747; 3 s
+11-22 EFFECT: MUX to MUX, reaches 16 instructions and 1 results, formulas over 652; 1 s
+11-23 NO EFFECT: LUT to LUT, reaches 18 instructions and 1 results, formulas over 270; the instruction always gives the same value; 0 s
+11-24 EFFECT: OR to AND, reaches 661 instructions and 239 results, formulas over 8522; 43 s
+11-25 EFFECT: MUX to MUX, reaches 4 instructions and 1 results, formulas over 84; 1 s
+11-26 EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 471; 1 s
+11-27 UNKNOWN: LUT to LUT, reaches 67 instructions and 29 results, formulas over 3179; 122 s
+11-28 EFFECT: OR to AND, reaches 741 instructions and 294 results, formulas over 8549; 18 s
+11-29 EFFECT: XOR to OR, reaches 9 instructions and 2 results, formulas over 296; 1 s
+11-30 EFFECT: MUX to MUX, reaches 4 instructions and 1 results, formulas over 267; 1 s
+11-31 EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 14; 1 s
+11-32 NO EFFECT: LUT to LUT, reaches 705 instructions and 239 results, formulas over 8522; the instruction always gives the same value; 3 s
+11-33 EFFECT: SEQ to SLTU, reaches 14 instructions and 6 results, formulas over 254; 1 s
+11-34 EFFECT: MUX to MUX, reaches 3 instructions and 1 results, formulas over 38; 0 s
+11-35 NO EFFECT: LUT to LUT, reaches 528 instructions and 185 results, formulas over 7122; the instruction always gives the same value; 2 s
+11-36 EFFECT: XOR to OR, reaches 60 instructions and 10 results, formulas over 501; 1 s
+11-37 EFFECT: LUT to LUT, reaches 2 instructions and 1 results, formulas over 686; 1 s
+11-38 EFFECT: AND to OR, reaches 4 instructions and 2 results, formulas over 628; 1 s
+11-39 EFFECT: AND to OR, reaches 7 instructions and 2 results, formulas over 624; 1 s
+11-40 EFFECT: SEQ to SLTU, reaches 149 instructions and 44 results, formulas over 5820; 15 s
+11-41 UNKNOWN: OR to AND, reaches 50 instructions and 19 results, formulas over 2590; 153 s
+11-42 EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 1695; 3 s
+11-43 NO EFFECT: OR to AND, reaches 12 instructions and 3 results, formulas over 956; the instruction always gives the same value; 0 s
+11-44 EFFECT: AND to OR, reaches 25 instructions and 12 results, formulas over 2539; 5 s
+11-45 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 567; 1 s
+11-46 EFFECT: LUT to LUT, reaches 7 instructions and 2 results, formulas over 952; 1 s
+11-47 UNKNOWN: LUT to LUT, reaches 7 instructions and 4 results, formulas over 2287; 153 s
+11-48 EFFECT: SEQ to SLTU, reaches 148 instructions and 44 results, formulas over 6294; 116 s
+11-49 EFFECT: LUT to LUT, reaches 9 instructions and 2 results, formulas over 636; 1 s
+12-0 UNKNOWN: SEQ to SLTU, reaches 1374 instructions and 322 results, formulas over 9724; 904 s
+12-1 EFFECT: SEQ to SLTU, reaches 1073 instructions and 111 results, formulas over 2155; 5 s
+12-2 UNKNOWN: LUT to LUT, reaches 1727 instructions and 284 results, formulas over 5104; 124 s
+12-3 EFFECT: MUX to MUX, reaches 190 instructions and 17 results, formulas over 1232; 2 s
+12-4 UNKNOWN: SEQ to SLTU, reaches 1666 instructions and 220 results, formulas over 3531; 123 s
+12-5 EFFECT: SEQ to SLTU, reaches 448 instructions and 177 results, formulas over 4258; 16 s
+12-6 EFFECT: XOR to OR, reaches 17 instructions and 3 results, formulas over 330; 4 s
+12-7 UNKNOWN: OR to AND, reaches 152 instructions and 53 results, formulas over 3577; 123 s
+12-8 NO EFFECT: LUT to LUT, reaches 724 instructions and 288 results, formulas over 11459; the instruction always gives the same value; 7 s
+12-9 EFFECT: AND to OR, reaches 13 instructions and 1 results, formulas over 901; 5 s
+12-10 UNKNOWN: OR to AND, reaches 650 instructions and 206 results, formulas over 10514; 129 s
+12-11 EFFECT: OR to AND, reaches 8 instructions and 2 results, formulas over 904; 4 s
+12-12 EFFECT: AND to OR, reaches 35 instructions and 7 results, formulas over 364; 4 s
+12-13 EFFECT: AND to OR, reaches 285 instructions and 125 results, formulas over 2279; 6 s
+12-14 EFFECT: OR to AND, reaches 682 instructions and 184 results, formulas over 7432; 20 s
+12-15 EFFECT: SEQ to SLTU, reaches 33 instructions and 8 results, formulas over 1015; 3 s
+12-16 NO EFFECT: LUT to LUT, reaches 498 instructions and 140 results, formulas over 7244; the instruction always gives the same value; 3 s
+12-17 EFFECT: LUT to LUT, reaches 2 instructions and 1 results, formulas over 542; 2 s
+12-18 EFFECT: OR to AND, reaches 10 instructions and 1 results, formulas over 471; 2 s
+12-19 EFFECT: LUT to LUT, reaches 597 instructions and 87 results, formulas over 1564; 18 s
+12-20 EFFECT: LUT to LUT, reaches 4 instructions and 2 results, formulas over 22; 1 s
+12-21 EFFECT: XOR to OR, reaches 12 instructions and 1 results, formulas over 690; 2 s
+12-22 UNKNOWN: AND to OR, reaches 323 instructions and 75 results, formulas over 4530; 125 s
+12-23 EFFECT: MUX to MUX, reaches 4 instructions and 1 results, formulas over 23; 1 s
+12-24 EFFECT: XOR to OR, reaches 13 instructions and 2 results, formulas over 798; 2 s
+12-25 EFFECT: LUT to LUT, reaches 11 instructions and 1 results, formulas over 1723; 3 s
+12-26 EFFECT: OR to AND, reaches 10 instructions and 2 results, formulas over 220; 1 s
+12-27 EFFECT: MUX to MUX, reaches 447 instructions and 126 results, formulas over 1572; 4 s
+12-28 EFFECT: AND to OR, reaches 7 instructions and 2 results, formulas over 405; 2 s
+12-29 EFFECT: LUT to LUT, reaches 431 instructions and 36 results, formulas over 2004; 4 s
+12-30 EFFECT: MUX to MUX, reaches 10 instructions and 2 results, formulas over 480; 2 s
+12-31 EFFECT: OR to AND, reaches 3 instructions and 1 results, formulas over 2423; 6 s
+12-32 EFFECT: MUX to MUX, reaches 5 instructions and 1 results, formulas over 710; 2 s
+12-33 EFFECT: MUX to MUX, reaches 49 instructions and 9 results, formulas over 213; 1 s
+12-34 EFFECT: MUX to MUX, reaches 3 instructions and 1 results, formulas over 674; 2 s
+12-35 EFFECT: MUX to MUX, reaches 11 instructions and 4 results, formulas over 601; 1 s
+12-36 NO EFFECT: LUT to LUT, reaches 29 instructions and 6 results, formulas over 850; 1 s
+12-37 NO EFFECT: OR to AND, reaches 8 instructions and 2 results, formulas over 896; the instruction always gives the same value; 0 s
+12-38 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 230; 1 s
+12-39 EFFECT: AND to OR, reaches 694 instructions and 294 results, formulas over 8549; 32 s
+12-40 UNKNOWN: LUT to LUT, reaches 55 instructions and 19 results, formulas over 3299; 122 s
+12-41 EFFECT: MUX to MUX, reaches 11 instructions and 1 results, formulas over 1334; 3 s
+12-42 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 104; 0 s
+12-43 EFFECT: MUX to MUX, reaches 188 instructions and 60 results, formulas over 1031; 2 s
+12-44 EFFECT: ADD to SUB, reaches 190 instructions and 6 results, formulas over 1987; 4 s
+12-45 EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 600; 1 s
+12-46 EFFECT: MUX to MUX, reaches 7 instructions and 2 results, formulas over 1749; 3 s
+12-47 EFFECT: MUX to MUX, reaches 12 instructions and 2 results, formulas over 5133; none with the memories at zero; 11 s
+12-48 EFFECT: OR to AND, reaches 524 instructions and 207 results, formulas over 7475; 490 s
+12-49 EFFECT: LUT to LUT, reaches 9 instructions and 4 results, formulas over 3821; 11 s
+13-0 EFFECT: SEQ to SLTU, reaches 1058 instructions and 110 results, formulas over 9194; 22 s
+13-1 EFFECT: SEQ to SLTU, reaches 904 instructions and 111 results, formulas over 9101; 21 s
+13-2 EFFECT: MUX to MUX, reaches 203 instructions and 5 results, formulas over 7667; 13 s
+13-3 EFFECT: AND to OR, reaches 31 instructions and 9 results, formulas over 431; 2 s
+13-4 NO EFFECT: MUX to MUX, reaches 110 instructions and 34 results, formulas over 1658; 1 s
+13-5 EFFECT: AND to OR, reaches 4 instructions and 2 results, formulas over 513; 2 s
+13-6 EFFECT: SEQ to SLTU, reaches 57 instructions and 14 results, formulas over 1624; 2 s
+13-7 EFFECT: MUX to MUX, reaches 4 instructions and 1 results, formulas over 16; 1 s
+13-8 EFFECT: LUT to LUT, reaches 172 instructions and 6 results, formulas over 7668; 11 s
+13-9 EFFECT: SEQ to SLTU, reaches 222 instructions and 7 results, formulas over 916; 2 s
+13-10 UNKNOWN: MUX to MUX, reaches 10 instructions and 2 results, formulas over 2050; 122 s
+13-11 EFFECT: MUX to MUX, reaches 5 instructions and 2 results, formulas over 136; none with the memories at zero; 1 s
+13-12 EFFECT: MUX to MUX, reaches 131 instructions and 6 results, formulas over 2177; 4 s
+13-13 EFFECT: LUT to LUT, reaches 8 instructions and 1 results, formulas over 758; 2 s
+13-14 EFFECT: LUT to LUT, reaches 124 instructions and 5 results, formulas over 7667; 15 s
+13-15 EFFECT: MUX to MUX, reaches 87 instructions and 10 results, formulas over 924; 3 s
+13-16 EFFECT: XOR to OR, reaches 162 instructions and 74 results, formulas over 1135; 2 s
+13-17 EFFECT: AND to OR, reaches 4 instructions and 2 results, formulas over 370; 2 s
+13-18 EFFECT: AND to OR, reaches 7 instructions and 1 results, formulas over 1071; 2 s
+13-19 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 5; 1 s
+13-20 EFFECT: MUX to MUX, reaches 15 instructions and 1 results, formulas over 819; 1 s
+13-21 EFFECT: AND to OR, reaches 113 instructions and 11 results, formulas over 1168; 2 s
+13-22 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 21; 1 s
+13-23 EFFECT: LUT to LUT, reaches 125 instructions and 5 results, formulas over 491; 2 s
+13-24 UNKNOWN: AND to OR, reaches 379 instructions and 98 results, formulas over 4604; 125 s
+13-25 NO EFFECT: SEQ to SLTU, reaches 1594 instructions and 402 results, formulas over 4940; 19 s
+13-26 EFFECT: MUX to MUX, reaches 3 instructions and 1 results, formulas over 165; 1 s
+13-27 EFFECT: MUX to MUX, reaches 12 instructions and 1 results, formulas over 1026; 2 s
+13-28 EFFECT: MUX to MUX, reaches 18 instructions and 1 results, formulas over 652; 2 s
+13-29 EFFECT: OR to AND, reaches 20 instructions and 4 results, formulas over 1156; 2 s
+13-30 EFFECT: LUT to LUT, reaches 96 instructions and 4 results, formulas over 7665; 12 s
+13-31 EFFECT: MUX to MUX, reaches 13 instructions and 3 results, formulas over 214; 1 s
+13-32 NO EFFECT: LUT to LUT, reaches 59 instructions and 4 results, formulas over 557; the instruction always gives the same value; 0 s
+13-33 UNKNOWN: MUX to MUX, reaches 57 instructions and 20 results, formulas over 7084; 123 s
+13-34 EFFECT: AND to OR, reaches 2 instructions and 1 results, formulas over 149; 0 s
+13-35 EFFECT: SEQ to SLTU, reaches 4 instructions and 1 results, formulas over 129; 0 s
+13-36 EFFECT: MUX to MUX, reaches 17 instructions and 4 results, formulas over 516; 0 s
+13-37 UNKNOWN: MUX to MUX, reaches 3 instructions and 2 results, formulas over 1319; 151 s
+13-38 EFFECT: SEQ to SLTU, reaches 57 instructions and 10 results, formulas over 451; 1 s
+13-39 EFFECT: AND to OR, reaches 4 instructions and 2 results, formulas over 590; 1 s
+13-40 NO EFFECT: LUT to LUT, reaches 607 instructions and 239 results, formulas over 8522; the instruction always gives the same value; 1 s
+13-41 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 1621; 2 s
+13-42 EFFECT: SEQ to SLTU, reaches 9 instructions and 1 results, formulas over 784; 1 s
+13-43 EFFECT: LUT to LUT, reaches 7 instructions and 2 results, formulas over 1327; 1 s
+13-44 EFFECT: MUX to MUX, reaches 5 instructions and 3 results, formulas over 747; 1 s
+13-45 EFFECT: AND to OR, reaches 4 instructions and 2 results, formulas over 1693; 2 s
+13-46 EFFECT: AND to OR, reaches 18 instructions and 4 results, formulas over 731; 1 s
+13-47 EFFECT: SEQ to SLTU, reaches 161 instructions and 52 results, formulas over 5769; 7 s
+13-48 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 218; 0 s
+13-49 EFFECT: LUT to LUT, reaches 158 instructions and 52 results, formulas over 5769; 7 s
+14-0 EFFECT: SEQ to SLTU, reaches 263 instructions and 64 results, formulas over 1175; 2 s
+14-1 UNKNOWN: MUX to MUX, reaches 2420 instructions and 625 results, formulas over 21125; 127 s
+14-2 EFFECT: OR to AND, reaches 118 instructions and 4 results, formulas over 1236; 1 s
+14-3 EFFECT: MUX to MUX, reaches 298 instructions and 6 results, formulas over 2000; 2 s
+14-4 EFFECT: LUT to LUT, reaches 19 instructions and 5 results, formulas over 467; 1 s
+14-5 EFFECT: SEQ to SLTU, reaches 71 instructions and 32 results, formulas over 531; 1 s
+14-6 EFFECT: XOR to OR, reaches 219 instructions and 7 results, formulas over 921; 1 s
+14-7 EFFECT: MUX to MUX, reaches 3932 instructions and 239 results, formulas over 8522; 61 s
+14-8 NO EFFECT: MUX to MUX, reaches 27 instructions and 3 results, formulas over 302; the instruction always gives the same value; 1 s
+14-9 EFFECT: MUX to MUX, reaches 5 instructions and 2 results, formulas over 16; 1 s
+14-10 EFFECT: LUT to LUT, reaches 537 instructions and 155 results, formulas over 6241; 8 s
+14-11 EFFECT: OR to AND, reaches 406 instructions and 110 results, formulas over 6075; 9 s
+14-12 UNKNOWN: AND to OR, reaches 2597 instructions and 608 results, formulas over 14093; 128 s
+14-13 NO EFFECT: MUX to MUX, reaches 563 instructions and 155 results, formulas over 11629; the instruction always gives the same value; 2 s
+14-14 EFFECT: LUT to LUT, reaches 1079 instructions and 136 results, formulas over 9513; 11 s
+14-15 EFFECT: MUX to MUX, reaches 8 instructions and 1 results, formulas over 330; 1 s
+14-16 UNKNOWN: OR to AND, reaches 819 instructions and 210 results, formulas over 10079; 125 s
+14-17 EFFECT: AND to OR, reaches 1600 instructions and 202 results, formulas over 10199; 140 s
+14-18 EFFECT: MUX to MUX, reaches 66 instructions and 6 results, formulas over 911; 3 s
+14-19 EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 74; 1 s
+14-20 EFFECT: ADD to SUB, reaches 24 instructions and 2 results, formulas over 745; 8 s
+14-21 EFFECT: AND to OR, reaches 590 instructions and 153 results, formulas over 1300; 4 s
+14-22 EFFECT: LUT to LUT, reaches 16 instructions and 10 results, formulas over 509; 2 s
+14-23 EFFECT: LUT to LUT, reaches 24 instructions and 5 results, formulas over 969; none with the memories at zero; 3 s
+14-24 EFFECT: AND to OR, reaches 237 instructions and 33 results, formulas over 793; 4 s
+14-25 UNKNOWN: AND to OR, reaches 834 instructions and 231 results, formulas over 8151; 128 s
+14-26 EFFECT: AND to OR, reaches 5 instructions and 2 results, formulas over 536; 2 s
+14-27 EFFECT: LUT to LUT, reaches 8 instructions and 2 results, formulas over 325; 1 s
+14-28 EFFECT: MUX to MUX, reaches 9 instructions and 4 results, formulas over 1606; 4 s
+14-29 UNKNOWN: SEQ to SLTU, reaches 147 instructions and 44 results, formulas over 6294; 124 s
+14-30 EFFECT: MUX to MUX, reaches 420 instructions and 53 results, formulas over 1389; none with the memories at zero; 15 s
+14-31 NO EFFECT: OR to AND, reaches 668 instructions and 239 results, formulas over 8522; the instruction always gives the same value; 7 s
+14-32 EFFECT: LUT to LUT, reaches 112 instructions and 4 results, formulas over 7165; 19 s
+14-33 EFFECT: LUT to LUT, reaches 70 instructions and 10 results, formulas over 339; 2 s
+14-34 EFFECT: MUX to MUX, reaches 9 instructions and 1 results, formulas over 270; 1 s
+14-35 EFFECT: MUX to MUX, reaches 6 instructions and 1 results, formulas over 3025; 8 s
+14-36 EFFECT: MUX to MUX, reaches 17 instructions and 2 results, formulas over 289; none with the memories at zero; 1 s
+14-37 EFFECT: MUX to MUX, reaches 11 instructions and 1 results, formulas over 1353; 3 s
+14-38 UNKNOWN: MUX to MUX, reaches 156 instructions and 47 results, formulas over 2847; 154 s
+14-39 EFFECT: MUX to MUX, reaches 3 instructions and 2 results, formulas over 25; 1 s
+14-40 UNKNOWN: SEQ to SLTU, reaches 30 instructions and 9 results, formulas over 2535; 152 s
+14-41 EFFECT: LUT to LUT, reaches 2 instructions and 1 results, formulas over 541; 2 s
+14-42 UNKNOWN: MUX to MUX, reaches 4 instructions and 1 results, formulas over 2157; 152 s
+14-43 EFFECT: MUX to MUX, reaches 4 instructions and 2 results, formulas over 1597; 4 s
+14-44 EFFECT: MUX to MUX, reaches 132 instructions and 52 results, formulas over 2141; 4 s
+14-45 NO EFFECT: MUX to MUX, reaches 13 instructions and 2 results, formulas over 892; 0 s
+14-46 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 105; 0 s
+14-47 EFFECT: SEQ to SLTU, reaches 5 instructions and 2 results, formulas over 3003; 6 s
+14-48 EFFECT: MUX to MUX, reaches 2 instructions and 1 results, formulas over 2877; 6 s
+14-49 EFFECT: LUT to LUT, reaches 9 instructions and 2 results, formulas over 3880; 11 s

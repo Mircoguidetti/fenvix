@@ -31,7 +31,9 @@ for start, n, *_ in pieces:
     if start != at:
         sys.exit(f'the states from {at} are missing or done twice')
     at += n
-if at != first + states or len(what) != 1:
+if at != first + states:
+    sys.exit(f'the states from {at} are missing or done twice')
+if len(what) != 1:
     sys.exit('the pieces are not of one run')
 (style, words, registers, memories, files), = what
 print(files)
