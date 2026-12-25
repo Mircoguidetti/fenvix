@@ -21,8 +21,8 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
 | 1b | gli stessi due con ingressi a caso, fino a 40.000 cicli | uguali 9 su 9 |
 | 1c | chi legge i 6 fili `z` | nessuno: 102 uscite collegate, 0 lette |
 | 2 | i due gusci fatti da `genera.py`, con il suo confronto a ingressi a caso acceso | passato: 5 corse da 1.000 cicli per ognuno, registri e memorie a ogni ciclo |
-| 2b | chip e guscio con ingressi a caso, più a lungo | guscio buono uguale 9 su 9; guscio con i guasti @@2BF@@ |
-| 3 | **il banco sul chip e sul guscio buono:** 1, 2, 4, 8 agenti, 3 semi, circa 171.000 cicli a corsa | @@3@@ |
+| 2b | chip e guscio con ingressi a caso, più a lungo | guscio buono uguale 9 su 9; guscio con i guasti uguale 8 su 8 (guasto 0 e i 7, 50.000 cicli), e ognuno dei 7 guasti cambia almeno un'uscita |
+| 3 | **il banco sul chip e sul guscio buono:** 1, 2, 4, 8 agenti, 3 semi, circa 171.000 cicli a corsa | uguali 12 su 12, tutte passate, con le stesse righe già salvate dal banco |
 | 4a | i 7 guasti riscritti da noi contro quelli del banco | stesse righe 32 su 32, comprese le volte che il guasto agisce |
 | 4b | la copia dei guasti senza contatore contro quella con | uguali 32 su 32 |
 | 4c | **i 7 guasti sul guscio:** guasto 0 e gli altri 7, con 1, 2, 4, 8 agenti | uguali 32 su 32. Il banco dà errore in 22 corse sul chip e nelle stesse 22 sul guscio; ogni guasto è visto da almeno un numero di agenti |
