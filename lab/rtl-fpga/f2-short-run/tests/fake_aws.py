@@ -3,9 +3,10 @@ from which it comes: the CLI parses and checks the arguments and prints the answ
 State in $FAKE_AWS/state.json; the time is the real one plus $FAKE_AWS/clock seconds (bin/sleep moves it, bin/date reads it).
 
 What the tests can set in the state: zones; alarm_mode (what happens when the alarm fires: works | dead | fails | lies | self_off | odd | manual); points (measures of the
-machine that AWS has; None: one every 5 minutes); alarm_refused, alarm_patch (another configuration), immortal, truncate (lines lost by the console).
+machine that AWS has; None: one every 5 minutes); alarm_refused, alarm_patch (another configuration), immortal, truncate (lines lost by the console); off_minutes (how long a machine stays "shutting-down"); action_text (how the
+history names the action). An hour after its end AWS forgets a machine, and its console with it.
 FAKE_FAIL="<Operation or *>:<n>:<Code>[:after]": the n-th call of that operation fails ("after": the work is done, the answer lost).
-FAKE_KILL=<n>: the n-th call of this command is done, and then the whole process group is killed: the page of CloudShell closes there."""
+FAKE_KILL=<n>: the n-th call of all (or FAKE_KILL=<Operation>: the first one) is done, and then the whole process group is killed: the page of CloudShell closes there."""
 import base64
 import datetime
 import fcntl
@@ -26,7 +27,7 @@ HOME = os.environ.get("FAKE_AWS", "")
 PATH = os.path.join(HOME, "state.json")
 ACTION = "arn:aws:automate:us-east-1:ec2:terminate"
 NEW = {"machines": {}, "volumes": {}, "alarms": {}, "calls": {}, "log": [], "serial": 0, "zones": {"us-east-1a": "no room", "us-east-1b": "room"},
-       "service_role": True, "alarm_mode": "works", "points": None, "truncate": 0, "history": []}
+       "service_role": True, "alarm_mode": "works", "points": None, "truncate": 0, "off_minutes": 3, "action_text": ACTION, "history": []}
 
 
 class Refused(Exception):
@@ -155,10 +156,19 @@ def DescribeInstances(st, p):
 
 def off(st, i, reason, when=None):
     m = st["machines"][i]
-    if m["state"] != "terminated":
+    if m["state"] not in ("terminated", "shutting-down"):
         date = datetime.datetime.fromtimestamp(when or now(), datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S GMT")
-        m.update(state="terminated", reason=reason, transition=f"User initiated ({date})" if reason != "Client.InstanceInitiatedShutdown" else "")
-        st["volumes"].pop("vol-" + i, None)
+        m.update(state="shutting-down", ends=now() + 60 * st["off_minutes"], reason=reason, transition=f"User initiated ({date})" if reason != "Client.InstanceInitiatedShutdown" else "")
+
+
+def settle(st):
+    """What has happened by itself since the last call."""
+    for i, m in list(st["machines"].items()):
+        if m["state"] == "shutting-down" and now() >= m["ends"]:
+            m["state"] = "terminated"
+            st["volumes"].pop("vol-" + i, None)
+        if m["state"] == "terminated" and now() >= m.get("ends", 1e12) + 3600:
+            del st["machines"][i]
 
 
 def TerminateInstances(st, p):
@@ -226,7 +236,7 @@ def SetAlarmState(st, p):
         return {}
     note(st, p["AlarmName"], "StateUpdate", "Alarm updated from OK to ALARM", {"version": "1.0", "oldState": {"stateValue": "OK"}, "newState": {"stateValue": "ALARM", "stateReason": p["StateReason"]}})
     if mode in ("works", "lies", "odd", "manual"):
-        note(st, p["AlarmName"], "Action", f"Terminate EC2 Instance '{i}' action completed successfully", {"actionState": "Succeeded", "notificationResource": ACTION, "stateUpdateTimestamp": 0, "error": None})
+        note(st, p["AlarmName"], "Action", f"Terminate EC2 Instance '{i}' action completed successfully", {"actionState": "Succeeded", "notificationResource": st["action_text"], "stateUpdateTimestamp": 0, "error": None})
     if mode == "fails":
         note(st, p["AlarmName"], "Action", f"Terminate EC2 Instance '{i}' failed", {"actionState": "Failed", "notificationResource": ACTION, "error": None})
     if mode in ("works", "odd"):
@@ -252,6 +262,7 @@ def fake_call(self, operation, params):
     with open(PATH + ".lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         st = {**json.loads(json.dumps(NEW)), **(json.load(open(PATH)) if os.path.exists(PATH) else {})}
+        settle(st)
         n = st["calls"][operation] = st["calls"].get(operation, 0) + 1
         fail = [f.split(":") for f in os.environ.get("FAKE_FAIL", "").split(",") if f]
         fail = next((f for f in fail if (f[0] == operation and f[1] in (str(n), "*")) or (f[0] == "*" and f[1] == str(len(st["log"]) + 1))), None)
@@ -272,7 +283,7 @@ def fake_call(self, operation, params):
             error = e
         json.dump(st, open(PATH + ".new", "w"), indent=1)
         os.replace(PATH + ".new", PATH)
-    if os.environ.get("FAKE_KILL") == str(len(st["log"])):
+    if os.environ.get("FAKE_KILL") in (str(len(st["log"])), operation):
         os.killpg(int(os.environ.get("FAKE_GROUP") or os.getpgid(0)), signal.SIGKILL)
     if error:
         raise self.exceptions.from_code(error.code)({"Error": {"Code": error.code, "Message": error.message}, "ResponseMetadata": {"HTTPStatusCode": 400}}, operation)
@@ -324,7 +335,19 @@ def serve(path):
 
 
 client.BaseClient._make_api_call = fake_call
-time.sleep = lambda seconds: None                                             # the waiters of the CLI: no time goes by here
+
+
+def nap(seconds):
+    """The waiters of the CLI: the clock moves instead, as in bin/sleep."""
+    with open(PATH + ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        t = now() - time.time() + seconds
+        with open(os.path.join(HOME, "clock.new"), "w") as f:
+            f.write(str(int(t)))
+        os.replace(os.path.join(HOME, "clock.new"), os.path.join(HOME, "clock"))
+
+
+time.sleep = nap
 if sys.argv[1:2] == ["--serve"]:
     serve(sys.argv[2])
 sys.exit(clidriver.main())

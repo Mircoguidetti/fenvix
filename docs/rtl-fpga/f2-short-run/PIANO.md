@@ -45,9 +45,10 @@ In quest'ordine, e ogni passo chiede che il precedente sia riuscito:
 3. l'allarme è `OK`, con le azioni accese, la soglia, la macchina e l'azione giuste, non è mai scattato prima, e AWS ha **almeno una misura vera** di CPU di quella macchina: con i punti mancanti contati come buoni, `OK` da solo non prova niente. Si aspetta al più 15 minuti, poi "NON FATTA";
 4. si scrive su un file un codice unico e l'ora, e si lancia `set-alarm-state` con quel codice nel motivo;
 5. si guarda per al più 10 minuti. **Riuscita** solo se nella storia c'è il nostro codice e, dopo, un'azione `ec2:terminate` con `Succeeded`, **e** la macchina è `terminated`, **e** il motivo è `Client.UserInitiatedShutdown`, **e** l'ora della terminazione sta entro 10 minuti dallo scatto (se manca o è più tardi: "DA LEGGERE", può averla terminata qualcuno a mano). Se il motivo è `Client.InstanceInitiatedShutdown` (si è spenta da sola) è "NON RIUSCITA". Se è un altro ancora è "DA LEGGERE": la documentazione non dice quale motivo lascia un allarme, e la storia salvata serve a deciderlo;
+   Se la macchina **si sta ancora spegnendo** (`shutting-down`) non si scrive nessun esito e si chiede di rilanciare: può durare più di 10 minuti (il 21/12 almeno 6 e mezzo) e non si paga. Conta l'ora in cui lo spegnimento è cominciato;
 6. **l'esito si scrive su un file prima di ogni terminazione nostra, e un esito scritto non si ricalcola**: la nostra terminazione lascia lo stesso motivo di quella dell'allarme. Poi terminazione normale se serve. L'allarme si cancella solo a macchina terminata.
 
-**Se la pagina si chiude** (CloudShell lo fa dopo 20-30 minuti senza tasti): si rilancia lo stesso comando. Con l'esito scritto, finisce il lavoro. Con il codice nella storia, giudica quella prova. Con il codice sul file ma non nella storia, e la macchina ancora accesa, la prova non era partita e si rifà. Se AWS non risponde non si scrive nessun esito e non si termina niente: si chiede di rilanciare. Ogni attesa sta sotto i 15 minuti e il comando ricorda di premere un tasto.
+**Se la pagina si chiude** (CloudShell lo fa dopo 20-30 minuti senza tasti): si rilancia lo stesso comando. Con l'esito scritto, finisce il lavoro. Con il codice nella storia, giudica quella prova. Con il codice sul file ma non nella storia, e la macchina ancora accesa, la prova non era partita e si rifà. Se intanto la macchina si è spenta da sola senza nessuno scatto nella storia, è "NON FATTA". Se si torna dopo più di un'ora AWS ha dimenticato la macchina: "DA LEGGERE", con la storia. Se AWS non risponde non si scrive nessun esito e non si termina niente: si chiede di rilanciare. Ogni attesa sta sotto i 15 minuti e il comando ricorda di premere un tasto.
 
 Se i risultati sono incompleti non si tocca niente e si chiede di rilanciare; se si ripete, `FNX_COMUNQUE=si` termina senza provare l'allarme.
 
@@ -64,7 +65,7 @@ Se i risultati sono incompleti non si tocca niente e si chiede di rilanciare; se
 | M8, barriera lenta | ±13,5% | quel giorno un numero solo. Lo scarto è quello di tre corse sulla macchina di sviluppo: preso in prestito |
 | M7, driver XDMA (8) | da −12,4% a +18,0% | quel giorno solo mediane. In prestito da M5, che passa dalla stessa PCIe con lo stesso orologio |
 
-In tutto 37 numeri. Le soglie esatte le scrive `compare.py` in `expected.txt` prima della corsa. Una chiamata di misura con errori si butta intera, come fa `otto.py`.
+In tutto 37 numeri. Le soglie esatte le scrive `compare.py` in `expected.txt` prima della corsa. Una chiamata di misura con errori si butta intera, come fa `otto.py`. Si buttano anche le misure fatte con l'immagine di riserva (`base=0x1100`), che ha un'altra shell: allora l'esito è "INCOMPLETO".
 
 **Tre esiti:** "SI RIPETONO" solo con 37 su 37 dentro; "DIVERSI", con l'elenco; "INCOMPLETO: N su 37" se ne manca anche uno.
 

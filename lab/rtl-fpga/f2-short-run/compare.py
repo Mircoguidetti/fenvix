@@ -20,7 +20,8 @@ CLOCKS = (250, 229.9)
 
 
 def read(name):
-    """{measure: (median, min, p99)} of the calls that ended without errors, as otto.py does; the last good one wins."""
+    """{measure: (median, min, p99)} of the calls that ended without errors, as otto.py does; the last good one wins. Only on the image of December 21
+    (base 0x0): the reserve image of on_machine.sh, at base 0x1100, has another shell."""
     out, call = {}, None
     for line in open(name, errors='replace'):
         p = line[line.find('FNX|'):].strip().split('|') if 'FNX|' in line else []
@@ -28,7 +29,7 @@ def read(name):
             continue
         kv = dict(x.split('=', 1) for x in p[2:] if '=' in x)
         if p[1] == 'INIZIO_MISURA':
-            call = {}
+            call = {} if kv.get('base') == '0x0' else None
         elif p[1] == 'FINE_MISURA':
             if call and p[2] == 'errori=0':
                 out.update(call)

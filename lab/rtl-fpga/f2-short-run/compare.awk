@@ -7,7 +7,7 @@ FNR == 1 { file++; inside_call = 0 }
 !/FNX[|]/ { next }
 { s = substr($0, index($0, "FNX|")); sub(/[ \r]*$/, "", s); split(s, c, "|"); tag = c[2] }
 file == 1 { if (s ~ /tipo=pthread[|]thread=4/) { v = get(s, "ns_per_barriera"); if (!dl || v < dl) dl = v; if (v > dh) dh = v }; next }
-tag == "INIZIO_MISURA" { inside_call = 1; nb = 0; next }
+tag == "INIZIO_MISURA" { inside_call = s ~ /[|]base=0x0([|]|$)/; nb = 0; next }
 tag == "FINE_MISURA" {
   if (inside_call && c[3] == "errori=0") for (i = 1; i <= nb; i++) {
     if (file == 2) { if (!(bk[i] in old)) name[++n] = bk[i]; old[bk[i]] = bv[i]; least[bk[i]] = ba[i]; p99[bk[i]] = bb[i] } else new[bk[i]] = bv[i]

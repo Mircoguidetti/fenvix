@@ -114,7 +114,7 @@ $(again collect.sh)"
     if grep -q '^FNX|START|' <<<"$SAID"; then
       echo "== CORSA PARTITA. Fra circa 10 minuti, e NON DOPO LE $(italian_time $(($(date +%s) + (HOLD_MIN - TEST_NEEDS_MIN) * 60))) (ora italiana), lancia:"
       again collect.sh
-      echo "Dopo quell'ora i risultati si raccolgono lo stesso, ma l'allarme non si può più provare. La macchina si cancella comunque da sola."; exit 0
+      echo "Dopo quell'ora l'allarme non si può più provare. Dopo le $(italian_time $(($(date +%s) + HOLD_MIN * 60))) si possono perdere anche i risultati. La macchina si cancella comunque da sola."; exit 0
     fi
   done
   [ $known = yes ] || die "AWS non risponde: non so se la corsa è partita. La macchina resta accesa, con l'allarme. Fra qualche minuto:

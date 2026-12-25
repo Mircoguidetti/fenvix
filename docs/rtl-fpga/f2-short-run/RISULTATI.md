@@ -13,7 +13,7 @@ Codice, in inglese: `lab/rtl-fpga/f2-short-run/` (si parte da `README.md`). Pian
 
 **NON verificato, perché serve la corsa vera:**
 - tutto quello che riguarda AWS vero e la FPGA vera;
-- che l'allarme spenga davvero la macchina: è una delle cose che la corsa deve dire. La documentazione non dice quale motivo di spegnimento lascia un allarme: se è uno che non conosciamo l'esito è "DA LEGGERE", con la storia salvata;
+- che l'allarme spenga davvero la macchina: è una delle cose che la corsa deve dire. La documentazione non dice quale motivo di spegnimento lascia un allarme, né le parole esatte della storia: se sono diverse da quelle note l'esito è "DA LEGGERE", con la storia salvata;
 - che l'allarme scatti **da solo** dopo 120 minuti: la prova lo fa scattare a mano, quindi prova lo spegnimento, non il conteggio;
 - se sul disco dell'immagine di AWS c'è il comando `aws`, e se tutto si compila con il gcc di Rocky 8: li dice la corsa;
 - se la seconda macchina è un computer diverso da quello del 21/12: AWS non lo dice;
@@ -25,6 +25,8 @@ Codice, in inglese: `lab/rtl-fpga/f2-short-run/` (si parte da `README.md`). Pian
 1. `launch.sh` scrive il costo, accende una f2.6xlarge, mette l'allarme e aspetta la partenza. Poi scrive l'ora entro cui raccogliere.
 2. La macchina rifà le misure del 21/12, poi le quattro cose nuove: barriera veloce con 8 thread (tre volte), comando `aws`, pagine grandi, programmi delle FPGA finte. Se una fallisce, le altre vanno avanti.
 3. `collect.sh`, circa 10 minuti dopo, salva i risultati, fa scattare l'allarme, scrive l'esito, spegne quello che è ancora acceso e controlla che non resti niente. Si può rilanciare quante volte si vuole.
+
+**Da non rimandare:** i risultati stanno solo nella console della macchina finché non si raccolgono. `launch.sh` scrive due ore: quella entro cui provare l'allarme, e quella dopo cui i risultati si possono perdere (90 minuti dopo la partenza).
 
 Crea solo la macchina, il suo disco e un allarme, e alla fine non resta niente. Se manca, crea anche il ruolo di servizio di AWS per gli allarmi, che resta ed è gratis: la corsa del 21/12 lo ha già creato. Nessun deposito, nessun altro ruolo, nessuna immagine nostra.
 

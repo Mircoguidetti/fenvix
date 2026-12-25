@@ -4,7 +4,7 @@
       0: it can be fired.  1: not yet, says why.  2: never, says why.
   judge.py verdict <describe-alarm-history> <describe-instances> <code> <epoch of the firing> <minutes> [--last]
       0: prints the verdict (one line).  1: too early.  3: the machine is on and the history does not have our code: it was never fired.
-      4: an answer of AWS is missing: no verdict can be given.
+      4: no verdict can be given yet: an answer of AWS is missing, or the machine is still shutting down.
 --last: the time is over. The files are the JSON answers of the AWS CLI; an empty one is an answer that did not come."""
 import datetime
 import json
@@ -40,7 +40,7 @@ def actions(history):
         except ValueError:
             data = {}
         state = data.get('actionState')
-        known = state in ('Succeeded', 'Failed') and ACTION in json.dumps(data)
+        known = state in ('Succeeded', 'Failed') and any(x in json.dumps(data) for x in (ACTION, 'AWS_EC2.InstanceId.Terminate'))      # the second: seen on re:Post, for Stop
         out.append((seconds(i['Timestamp']), state if known else i.get('HistorySummary', '?')))
     return sorted(out)
 
@@ -86,6 +86,8 @@ def verdict(history, instances, code, fired, minutes, last):
     after = [s for t, s in actions(h) if t >= (min(ours) if ours else float(fired)) - 1]
     if not ours and not after and state == 'running':
         return 3, 'lo scatto non compare nella storia'
+    if not ours and not after:                                                  # the page closed just before the firing, and the machine went off by itself
+        return (0, 'NON FATTA: lo scatto non compare nella storia, e la macchina non è più accesa') if last else (1, f'lo scatto non compare nella storia, macchina: {state}')
     if state == 'terminated' and why == 'Client.InstanceInitiatedShutdown':
         return 0, 'NON RIUSCITA: la macchina si è spenta da sola, non per l\'allarme'
     if 'Succeeded' in after and state == 'terminated':
@@ -95,6 +97,8 @@ def verdict(history, instances, code, fired, minutes, last):
                    + ('' if ours else ', il nostro codice non è nella storia'))
     if 'Failed' in after and 'Succeeded' not in after:
         return 0, 'NON RIUSCITA: AWS dice che l\'azione dell\'allarme è fallita'
+    if last and state == 'shutting-down':                                       # it can take more than ten minutes, and costs nothing: no verdict before the end
+        return 4, 'la macchina si sta ancora spegnendo'
     if not last:
         return 1, f'azione: {after[-1] if after else "non ancora"}, macchina: {state}'
     if 'Succeeded' in after:

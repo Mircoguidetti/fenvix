@@ -179,7 +179,7 @@ def verdict(w, start, calls=1):
 # ------------------------------------------------------------------ the whole turn
 def test_whole_turn():
     w = World()
-    w.launch(says=['CORSA PARTITA', 'us-east-1a: nessun posto', 'us-east-1b: accesa', 'massimo: 135 min, 5.10 euro', 'NON DOPO LE'])
+    w.launch(says=['CORSA PARTITA', 'si possono perdere anche i risultati', 'us-east-1a: nessun posto', 'us-east-1b: accesa', 'massimo: 135 min, 5.10 euro', 'NON DOPO LE'])
     text = w.machine()
     for s in ('|f2.6xlarge|commit=aaaaaaaaaaaa', 'file|21 file al commit', 'M8|thread=8', 'M6|bar4_scrivi4K', 'M5|', 'M1|beat=64', 'M2|beat=64', 'M3|in_volo=32', 'M4|', 'M7|c2h', 'BusMaster-|', 'ora BusMaster+',
               'checksum-sha256=si', 'PAGINE|codice=0|riservate=9', 'FINTE|prova delle pagine: codice=0|programmi host: codice=0', '|pcim=si|'):
@@ -346,7 +346,7 @@ def test_machine_two_nodes():
 
 
 def test_machine_barrier_arguments():
-    one_machine('BARRIER_ARGS=""; BARRIER_MIN=1; MIN_S=20', ['ERRORE|barriera 1: uscita rifiutata', 'thread=4', 'PAGINE|codice=0'], ['\nFNX|BARRIERA|']).end()
+    one_machine('BARRIER_ARGS=""; sed -i s/100000/20/ $LAB/fase3a/banco/barriera.c', ['ERRORE|barriera 1: uscita rifiutata', 'thread=4', 'PAGINE|codice=0'], ['\nFNX|BARRIERA|']).end()
     one_machine('BARRIER_ARGS="8 19"', ['ERRORE|barriera 1: uscita rifiutata'], ['\nFNX|BARRIERA|']).end()
 
 
@@ -432,6 +432,33 @@ def test_alarm_ignored():
     one_alarm('NON FATTA: AWS non ha fatto scattare', alarm_mode='ignored').end()
 
 
+def test_alarm_slow_machine():
+    """The machine shuts down for 12 minutes: no verdict until it has ended, then the right one."""
+    for mode, start in (('works', 'RIUSCITA'), ('self_off', 'NON RIUSCITA: la macchina si è spenta da sola')):
+        w = finished(off_minutes=12, alarm_mode=mode)
+        w.run('collect.sh', False, 'la macchina si sta ancora spegnendo')
+        assert not w.file('verdict') and w.state()['alarms'], w.out
+        w.wait(5)
+        w.run('collect.sh', True)
+        verdict(w, start)
+        w.nothing_left()
+        w.end()
+
+
+def test_alarm_other_text():
+    one_alarm('RIUSCITA', action_text='arn:aws:swf:us-east-1:111122223333:action/actions/AWS_EC2.InstanceId.Terminate/1.0').end()
+    one_alarm('DA LEGGERE', action_text='arn:aws:swf:us-east-1:111122223333:action/actions/AWS_EC2.InstanceId.Stop/1.0').end()
+
+
+def test_alarm_missing():
+    """launch.sh stopped before the alarm: collect.sh makes it, and tries it."""
+    w = finished(alarms={})
+    w.run('collect.sh', True, "mancava l'allarme: lo rifaccio")
+    verdict(w, 'RIUSCITA')
+    w.nothing_left()
+    w.end()
+
+
 def test_alarm_no_measures():
     one_alarm('NON FATTA: AWS non ha ancora nessuna misura', 0, points=0).end()
 
@@ -477,12 +504,44 @@ def test_alarm_not_read():
         w = finished()
         n = w.state()['calls'].get(op, 0)
         fail = ','.join(f'{op}:{k}:InternalError' for k in range(n + (2 if op == 'DescribeAlarmHistory' else 3), n + 60))
-        w.run('collect.sh', False, "non ha detto com'è andata", FAKE_FAIL=fail)
+        w.run('collect.sh', False, "non si sa ancora com'è andata", FAKE_FAIL=fail)
         assert not w.file('verdict') and 'TerminateInstances' not in w.state()['log'], w.out
+        if op == 'DescribeAlarmHistory':                                      # and again
+            w.run('collect.sh', False, FAKE_FAIL=op + ':*:InternalError')
+            assert not w.file('verdict') and w.file('fired'), w.out
         w.run('collect.sh', True)
         verdict(w, 'RIUSCITA')
         w.nothing_left()
         w.end()
+
+
+def test_page_closed_and_late():
+    """The page closes at the firing, and they come back when AWS has forgotten the machine: it must end, with the results."""
+    w = finished()
+    w.run('collect.sh', None, FAKE_KILL='SetAlarmState')
+    assert w.state()['log'][-1] == 'SetAlarmState' and w.file('fired') and not w.file('verdict')
+    w.wait(75)
+    w.run('collect.sh', False, FAKE_FAIL='DescribeAlarmHistory:*:InternalError')       # nor does it give the history: not yet
+    assert not w.file('verdict')
+    w.run('collect.sh', True, ['RISULTATI: completi', 'STORIA'])
+    verdict(w, 'DA LEGGERE: AWS ha già dimenticato la macchina')
+    w.nothing_left()
+    w.end()
+
+
+def test_page_closed_before_firing():
+    """The note is written, the alarm not fired; they come back when the machine has gone off by itself: the alarm has not failed."""
+    w = finished()
+    i = next(iter(w.state()['machines']))
+    open(os.path.join(w.home, 'fnx-short-' + i, 'fired'), 'w').write(f'fnx-trial-x {int(w.now())}\n')
+    m = w.state()['machines'][i]
+    m.update(state='terminated', reason='Client.InstanceInitiatedShutdown', ends=w.now() + 5400)
+    w.state(machines={i: m}, volumes={})
+    w.wait(100)
+    w.run('collect.sh', True, 'RISULTATI: completi')
+    verdict(w, 'NON FATTA: lo scatto non compare', 0)
+    w.nothing_left()
+    w.end()
 
 
 def test_page_closed():
@@ -543,6 +602,28 @@ def test_collect_lost_lines():
     w.run('collect.sh', True, 'RISULTATI: INCOMPLETI', FNX_COMUNQUE='si')
     verdict(w, 'NON FATTA: risultati incompleti', 0)
     w.nothing_left()
+    w.end()
+
+
+def test_collect_no_answer():
+    """AWS does not answer about a machine we have already seen: that is not a machine that is gone."""
+    w = World()
+    w.launch()
+    w.run('collect.sh', True, 'NON ANCORA FINITA')
+    w.quick()
+    n = w.state()['calls']['DescribeInstances']
+    w.run('collect.sh', False, 'AWS non ha risposto', FAKE_FAIL=f'DescribeInstances:{n + 2}:InternalError')
+    assert not w.file('verdict') and w.state()['alarms'], w.out
+    w.run('collect.sh', True)
+    verdict(w, 'RIUSCITA')
+    w.end()
+
+
+def test_collect_disk_left():
+    w = finished()
+    w.state(volumes={**w.state()['volumes'], 'vol-x': {'tags': {'fnx-prova': 'f2-short-run'}, 'machine': 'x'}})
+    w.run('collect.sh', False, '1 dischi nostri ci sono ancora')
+    assert 'Non resta niente' not in w.out
     w.end()
 
 
@@ -626,6 +707,7 @@ def test_compare():
         'twice': (good.replace('bar4_scrivi4K_rileggi|n=200|min=3229|p50=3260', 'bar4_scrivi4K_rileggi|n=200|min=3229|p50=7000'), 1, ['DIVERSI. Dentro 36, fuori 1', 'M6 bar4_scrivi4K_rileggi']),
         'no M7': (re.sub(r'FNX\|M7.*\n', '', good), 1, ['INCOMPLETO: 29 su 37']),
         'errors': (good.replace('FNX|FINE_MISURA|errori=0', 'FNX|FINE_MISURA|errori=1', 1), 1, ['INCOMPLETO: 33 su 37', "strada con l'host: NON CALCOLATA"]),
+        'other image': (re.sub(r'(INIZIO_MISURA.*)base=0x0(.*\n(?:FNX\|M[1-5].*\n)+)', r'\1base=0x1100\2', good), 1, ['INCOMPLETO: ']),
         'no M3': (re.sub(r'FNX\|M3.*\n', '', good), 1, ['INCOMPLETO: 29 su 37', 'NON CALCOLATO. MANCA: M3']),
         'slow barrier': (re.sub(r'(tipo=attiva.*barriera=)\d+', r'\g<1>6000', good), 0, ['pesante): basta solo nel caso leggero', '4.42 us (pesante): NON basta']),
         'four threads': (good.replace('attiva|thread=8', 'attiva|thread=4'), 0, ['BARRIERA VELOCE, 8 thread: NON MISURATA']),
@@ -693,7 +775,7 @@ def sweep(pool):
         touched, text = j.result()
         n += 1
         if text:
-            bad.append(text)
+            bad.append(re.sub(r'(FNX\|M.*\n)+', '', text))
         elif not touched:
             bad.append('a call that was not reached')
     return n, bad
@@ -730,7 +812,8 @@ def main():
             n, bad = sweep(pool)
             failed += len(bad)
             lines.append(f'{"FAIL" if bad else "ok  "}  sweep: collect.sh stopped, or answered with an error, at each call: {n} cases, {len(bad)} wrong')
-            print('\n'.join([lines[-1], *bad[:5]]), flush=True)
+            lines += bad[:5]
+            print('\n'.join(lines[-1 - len(bad[:5]):]), flush=True)
     lines.append(f'{len(tests)} tests' + (' and the sweep' if a.sweep else '') + f': {"FAILED " + str(failed) if failed else "all passed"}')
     print(lines[-1], f'in {time.time() - t0:.0f} s')
     if a.save and not a.names:

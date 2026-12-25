@@ -64,13 +64,16 @@ try_alarm() {                                                                 # 
     echo "== la prova dell'allarme era già cominciata: la giudico"
     judge; rc=$?
     [ $rc != 0 ] || return 0
+    if [ $rc = 4 ] && [ $STATE = gone ] && [ -s "$W/history.json" ]; then       # an hour after the end AWS does not know the machine any more
+      write_verdict "DA LEGGERE: AWS ha già dimenticato la macchina e non dice come si è spenta; la storia dell'allarme è qui sotto"; return 0; fi
     [ $rc = 3 ] || return 1
     echo "   non era mai partita: la rifaccio"; rm -f "$W/fired"
   fi
   off=$(field off)
   if ! [[ "$off" =~ ^[0-9]+$ ]] || [ $((off - $(date +%s))) -lt $((TEST_NEEDS_MIN * 60)) ]; then
     write_verdict "NON FATTA: la macchina si spegne da sola fra meno di $TEST_NEEDS_MIN minuti, la prova non direbbe niente"; return 0; fi
-  echo "== prova dell'allarme: può spegnere davvero la macchina? (fino a $((ALARM_READY_MIN + JUDGE_MIN)) min; premi un tasto ogni tanto, se la pagina si chiude rilancia lo stesso comando)"
+  echo "== prova dell'allarme: può spegnere davvero la macchina? (fino a $((ALARM_READY_MIN + JUDGE_MIN)) min; premi un tasto ogni tanto; se la pagina si chiude rilancia lo stesso comando entro un'ora; NON spegnere la macchina a mano)"
+  [ "$(aws cloudwatch describe-alarms --alarm-names "$ALARM_PREFIX$ID" --query 'length(MetricAlarms)' --output text)" != 0 ] || { echo "   mancava l'allarme: lo rifaccio"; make_alarm "$ID"; }
   end=$(($(date +%s) + ALARM_READY_MIN * 60))
   while :; do
     save_json alarms cloudwatch describe-alarms --alarm-names "$ALARM_PREFIX$ID"
@@ -113,7 +116,7 @@ machine() {
   if [ -s "$W/verdict" ]; then close_machine "-"                              # stopped after the verdict: only the end is left
   elif [ -s "$W/fired" ] || { [ -s "$W/results.txt" ] && [ "$STATE" = running ]; }; then
     if try_alarm; then close_machine "NON FATTA"
-    else echo "   ERRORE: AWS non ha detto com'è andata la prova dell'allarme. Non tocco niente: rilancia questo comando fra 2 minuti."; BAD=1; return; fi
+    else echo "   ERRORE: non si sa ancora com'è andata la prova dell'allarme (il motivo è la riga qui sopra). Non tocco niente: rilancia questo comando fra 5 minuti."; BAD=1; return; fi
   else
     age=$((($(date +%s) - SINCE) / 60))
     case $STATE in
@@ -179,6 +182,7 @@ main() {
   done
   must ec2 describe-volumes --filters Name=tag:$TAG,Values=$TAG_VALUE --query 'length(Volumes)' --output text
   echo "macchine nostre: $(grep -c . <<<"$on")   allarmi: $left   dischi: $OUT"
+  [ -n "$on" ] || [ "$OUT" = 0 ] || { echo "ERRORE: $OUT dischi nostri ci sono ancora, e si pagano. Se fra 5 minuti ce n'è ancora uno, scrivilo in chat."; BAD=1; }
   if [ -n "$on" ] || [ $BAD = 1 ]; then echo "Il comando da rilanciare, sempre questo:"; again collect.sh; else echo "Non resta niente acceso."; fi
   exit $BAD
 }

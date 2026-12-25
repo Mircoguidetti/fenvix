@@ -33,7 +33,7 @@ FAULTS = [  # (file, text that is there once, text put in its place, the tests t
     ('aws/common.sh', 'ec2:terminate &&', 'ec2:stop &&', 'alarm_works'),
     ('aws/common.sh', 'Name=InstanceId,Value=$1', 'Name=InstanceId,Value=i-0', 'alarm_works'),
     ('aws/common.sh', ' && aws ec2 wait instance-terminated --instance-ids "$1" &&\n    [ "$(aws ec2 describe-instances --instance-ids "$1" --query \'Reservations[0].Instances[0].State.Name\' --output text)" = terminated ] || return 1', ' || return 1', 'launch_never_starts,collect_stubborn'),
-    ('aws/common.sh', '  die "AWS non ha risposto', '  OUT=""; return 1; die "AWS non ha risposto', 'sweep'),
+    ('aws/common.sh', '  die "AWS non ha risposto', '  OUT=""; return 1; die "AWS non ha risposto', 'collect_no_answer'),
     # on_machine.sh
     ('aws/on_machine.sh', r'\|thread=8\|barriere=$BARRIERS', r'\|thread=[0-9]+\|barriere=[0-9]+', 'machine_barrier_arguments'),
     ('aws/on_machine.sh', 'timeout -k 5 $left stdbuf -oL "$D/barriera"', 'timeout -k 5 $left "$D/barriera"', 'machine_barrier_time'),
@@ -65,7 +65,7 @@ FAULTS = [  # (file, text that is there once, text put in its place, the tests t
     ('aws/collect.sh', '-lt $((TEST_NEEDS_MIN * 60)) ]; then', '-lt 0 ]; then', 'alarm_too_late'),
     ('aws/collect.sh', '[ $rc != 0 ] || break\n    [ $rc = 1 ] &&', 'break\n    [ $rc = 1 ] &&', 'alarm_not_ready,alarm_no_measures'),
     ('aws/collect.sh', '[ $? = 3 ] || break', 'break', 'sweep'),
-    ('aws/collect.sh', '[ $rc = 3 ] || return 1\n', 'true\n', 'alarm_not_read,sweep'),
+    ('aws/collect.sh', '[ $rc = 3 ] || return 1\n', 'true\n', 'alarm_not_read'),
     ('aws/collect.sh', 'UNKNOWN+=" $ID"; ', '', 'collect_unknown'),
     ('aws/collect.sh', '[ $KNOWN = yes ] && ', '', 'collect_never_started'),
     ('aws/collect.sh', '[ "${FNX_COMUNQUE:-}" = si ] && why=', 'why=', 'collect_lost_lines'),
@@ -73,7 +73,14 @@ FAULTS = [  # (file, text that is there once, text put in its place, the tests t
     ('aws/collect.sh', "mancava l'allarme: lo rifaccio\"; make_alarm \"$ID\"", "mancava l'allarme: lo rifaccio\"; true", 'collect_running'),
     ('aws/collect.sh', '  ours; ids=$OUT\n', '  ids=\n', 'collect_other'),
     ('aws/collect.sh', 'exit $BAD', 'exit 0', 'collect_stubborn'),
+    ('aws/collect.sh', '[ $STATE = gone ] && [ -s "$W/history.json" ]; then', 'false; then', 'page_closed_and_late'),
+    ('aws/collect.sh', ' && [ -s "$W/history.json" ]; then', '; then', 'page_closed_and_late'),
+    ('aws/collect.sh', '''lo rifaccio"; make_alarm "$ID"; }''', '''lo rifaccio"; }''', 'alarm_missing'),
+    ('aws/collect.sh', '[ -n "$on" ] || [ "$OUT" = 0 ] || {', 'true || {', 'collect_disk'),
     # judge.py
+    ('aws/judge.py', "    if last and state == 'shutting-down':", "    if False:", 'alarm_slow'),
+    ('aws/judge.py', "    if not ours and not after:  ", "    if False:  ", 'page_closed_before'),
+    ('aws/judge.py', "(ACTION, 'AWS_EC2.InstanceId.Terminate')", "(ACTION,)", 'alarm_other_text'),
     ('aws/judge.py', "'AlarmActions': [ACTION], ", '', 'alarm_not_ready'),
     ('aws/judge.py', "'Threshold': 0.0,", '', 'alarm_not_ready'),
     ('aws/judge.py', "if actions(history) or a.get('StateValue') == 'ALARM':", "if a.get('StateValue') == 'ALARM':", 'alarm_fired_before'),
@@ -96,6 +103,7 @@ FAULTS = [  # (file, text that is there once, text put in its place, the tests t
     ('compare.py', r'attiva\|thread=8', r'attiva\|thread=\d+', 'compare'),
     ('compare.py', "'INCOMPLETO: {there}", "'x: {there}", 'compare'),
     ('compare.py', "(5.5 * khz)", "(3 * khz)", 'compare'),
+    ('compare.py', "if kv.get('base') == '0x0' else None", "", 'compare'),
     ('expected.txt', 'M1 beat=1|', 'M1 beat=1|1', 'compare'),
 ]
 
