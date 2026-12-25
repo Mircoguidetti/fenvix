@@ -19,3 +19,12 @@ Ogni giro: un'altra istanza di Claude, nuova, che riceve solo i file e la domand
 | MEDIO | nella corsia i dati ricevuti stavano nei banchi sbagliati (8-15 invece di 0-7) e il controllo non se ne accorgeva | 21 parole su 21 nella FPGA 7; contratto della corsia §2 e §5 | banco corretto e controllo aggiunto in `both.py`; le misure con 306 core sono già così. Quelle con 315 no: sul chip a 6 core il revisore ha misurato 5 cicli di differenza su 2.305 |
 | MEDIO | non era scritto quanto pesa il 2,4% della ricezione | con il 7% A + B scende sotto 5,5× | scritto in cima |
 | MEDIO | i core che restano con la corsia sono 302-307, non 309-315: la fonte partiva da 331 | `corsia-lr10/RISULTATI.md` | rifatte le misure con 306 core; scritta la differenza con C5b |
+
+## Giro 3: 0 critici, 0 alti, 2 medi, 1 basso. Pulito
+| Voto | Rilievo | Che cosa ho fatto |
+| --- | --- | --- |
+| MEDIO | le righe a 315 core non passano il controllo aggiunto dopo, e il documento non lo diceva | scritto in cima e al §3 |
+| MEDIO | il 6,3% è contro 324 core; contro i 331 della regola C5b scende intorno al 4-5%, e la prova proposta non li comprendeva | scritto al §3; la prova gratis ora comprende i 331 core |
+| BASSO | i due limiti della fermata avevano basi diverse | rifatto con la stessa base: circa 300 (2.231 meno 1.919 meno 5) e 353 |
+
+Le ultime correzioni sono frasi, prese dai rilievi con i loro numeri. Il numero della corsia da sola a 306 core è arrivato dopo il terzo giro: esce dalla stessa tabella fatta due volte.

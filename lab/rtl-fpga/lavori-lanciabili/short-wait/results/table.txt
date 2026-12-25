@@ -1,4 +1,5 @@
 cores|stages|lane|exchange|cycles, deadline 0|last send|x at 250 MHz|x at 229.9|cycles with deadlines|x at 250 MHz|x at 229.9|computation|mistakes
+306|14|yes|1919|2588|655|4.84|4.45|2258|5.55|5.10|2205|0
 306|5|yes|1919|2351|427|5.33|4.90|2231|5.61|5.16|2179|0
 315|14|yes|1919|2591|658|4.83|4.45|2261|5.54|5.09|2208|0
 315|5|yes|1919|2389|423|5.24|4.82|2206|5.68|5.22|2154|0

@@ -4,7 +4,7 @@ gstack, skill `plan-ceo-review` (Step 0), `plan-eng-review` e `review` sui progr
 
 ## Step 0
 - **Premessa sfidata: "lo scambio obbliga alla corsia".** Falsa sul calendario di lr10. La regola chiedeva di misurare prima le scadenze: tolte quelle, il ciclo lo decide il calcolo. Due programmi diversi, 2.316 e 2.331.
-- **Premessa sfidata: "meno stadi e corsia si sommano".** Solo in parte: tagliano la stessa attesa.
+- **Premessa sfidata: "meno stadi e corsia si sommano".** Quasi per niente, con le scadenze: 2.179 cicli insieme, 2.205 la corsia da sola. Tagliano la stessa attesa.
 - **Che cosa c'è già:** scadenze nel contratto, nel circuito e nelle sue prove; calendario della corsia e suo controllo; opzione `--L`. Manca il compilatore che scrive le scadenze, e la corsia per più di una FPGA.
 - **Ordine cambiato rispetto a `STRADA-5.5x`:** prima le scadenze, poi la corsia, poi le istruzioni ricche. Motivo: la corsia ora ha una misura su lr10, le istruzioni ricche hanno solo un conto.
 
