@@ -11,6 +11,7 @@ Skill gstack: `review` completa (1.114.1.0, con `--all-specialists`: un solo let
 | 1 | lettore trasversale + esterno | 0 | 1 | 1 | 4 | sotto |
 | 2 | esterno, sulle correzioni e sul passaggio | 0 | 0 | 1 | 4 | **pulito**; i rilievi erano sul passaggio e su un programma di prova, corretti |
 | 3 | esterno nuovo, sul commit pronto (con le impronte) e su queste note | 0 | 0 | 1 | 4 | **pulito**; rilievi tutti sulle note, corretti |
+| 4 | esterno nuovo, sulle note corrette | 0 | 0 | 0 | 2 | **pulito**; due frasi rese più precise: quali prove sono state rifatte sul ramo comune di dopo, e su quale commit è girata una parte dello scambio |
 
 **Giro 1**
 - ALTO: senza le impronte nuove le prove di `cl-v4-exchange` e `cl-v4-clock` si fermano per tutti. Previsto dal piano: le impronte entrano nello stesso commit, dopo le prove.
