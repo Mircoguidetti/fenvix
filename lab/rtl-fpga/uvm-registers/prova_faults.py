@@ -61,6 +61,9 @@ FAULTS = [
     ('the second instance of a bind not known', B, 'words -= {*instances, name}', "words -= {cell['origName'], name}", 'binds', 'WRONG: 25 binds'),
     ('the ; of a bind taken away too', B, 'see binds.txt */;', 'see binds.txt */', 'binds', 'BindError: the copy of the bench is not the same'),
     ('files of another run left in the folder', B, 'if os.listdir(out):', 'if False:', 'binds', 'WRONG: a folder with files'),
+    ('a module of a library not read', B, "if m['origName'] not in written:", 'if False:', 'binds', 'WRONG: the assertions of rare'),
+    ('a bind that reads what is taken away kept', B, "r[5] = bench.reads_added(cell, gone)", "r[5] = ''", 'binds', 'WRONG: a bind that reads'),
+    ('only the first round of the ones taken away', B, 'more |= bool(r[5])', 'pass', 'binds', 'WRONG: a bind that reads'),
     ('the end of a name before :: taken away', B, '(?![\\w$])(?!\\s*::)', '(?!\\s*::)', 'binds', 'WRONG: 25 binds'),
     ('.* takes the parameters too', B, "if x.get('varType') == 'PORT'} if bound", "if x.get('varType') in ('PORT', 'GPARAM')} if bound", 'binds', 'WRONG: 25 binds'),
     ('the names of firtool not used', D, ' if given is None else {e: p for e, p in given.items() if p in names}', '', 'firtool', 'WRONG: the names'),
@@ -72,7 +75,7 @@ FAULTS = [
     ('a path inside a bound module not seen', B, 'if x.get(\'type\') in (\'VARXREF\', \'FUNCREF\', \'TASKREF\')\n                    for w', "if x.get('type') in ('FUNCREF',)\n                    for w",
      'binds', 'WRONG: 25 binds'),
     ('a label of an enum not seen', B, 'inner, todo = self.labels(m), list(children(m))', 'inner, todo = set(), list(children(m))', 'binds', 'WRONG: the reason'),
-    ('the assertions of a macro not seen', B, "[V._verilator(), '-E', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
+    ('the assertions of a macro not seen', B, "[V._verilator(), '-E', '--timing', '--assert', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
     ('the copy not read with the wrapper', B, '    if wrapper:\n', '    if False:\n', 'binds', 'WRONG'),
 ]
 

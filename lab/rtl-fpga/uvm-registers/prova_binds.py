@@ -42,7 +42,7 @@ def main():
     ap.add_argument('--work', required=True, type=os.path.abspath)
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
-    for x in 'copy', 'macro', 'still':      # list_binds.py wants a new folder
+    for x in 'copy', 'macro', 'still', 'added':      # list_binds.py wants a new folder
         shutil.rmtree(os.path.join(a.work, x), ignore_errors=True)
     wrong, sv = [], [f'{a.gen}/guscio_chip.sv']
 
@@ -77,6 +77,12 @@ def main():
     still = [x for x in LB.run('chip', [chip], [tb], 'tb', ['-DSTILL'], os.path.join(a.work, 'still'), sv) if x.startswith(('STILL THERE', 'DOES NOT'))]
     check([x.split()[0] for x in still] == ['STILL', 'DOES', 'DOES'] and 'dut.a' in still[0] and any('dut.st' in x for x in still[1:]),
           'a read inside the chip out of the binds, and $bits() of a register')
+    added = [x.strip() for x in LB.run('chip', [chip], [os.path.join(B, 'tb_added.sv')], 'tb', ['-y', os.path.join(B, 'lib')], os.path.join(a.work, 'added'), sv)]
+    labels = [x.split()[-2] for x in added if x.startswith(('assert', 'cover', 'NOT FOUND'))]
+    check(labels == ['in_library', 'seen', 'in_macromodule', 'in_escaped', 'in_timing', 'on_counter', 'on_watch'], f'the assertions of rare modules: {labels}')
+    gone = [x.split(': ')[1] for x in added if x.startswith('REMOVED') and 'may have added' in x]
+    check(gone == ['watch reads k.n, which a bind taken away may have added', 'again reads w.clk, which a bind taken away may have added'],
+          f'a bind that reads what a bind taken away has added goes away too: {gone}')
     wrapper = [f'{a.gen}/guscio_chip.sv', f'{a.gen}/guscio_chip.cpp', f'{G1}/guscio_comune.cpp', f'{G1}/nomi.cpp',
                os.path.realpath(f'{G1}/../fase2/modello/motore.cpp'), '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17']
     builds = {'chip_all': [chip, tb], 'chip': [chip, f'{new}/tb.sv'], 'wrapper': [*wrapper, f'{new}/tb.sv'], 'wrapper_all': [*wrapper, tb]}
