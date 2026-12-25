@@ -1,0 +1,46 @@
+# Memorie più grandi di 64 KiB: l'innesto nei file veri (25/12/2026)
+
+**In breve.** Le sei modifiche sono nei file veri. Una memoria più grande di 64 KiB ora si compila: è divisa fra più core, e da fuori resta una sola. Un chip senza memorie grandi ha lo stesso programma di prima, byte per byte. **Un circuito Verilog con `$readmemh` si ferma ancora** nel traduttore: manca l'innesto C delle memorie da file. Una memoria grande senza contenuto iniziale funziona già adesso.
+
+Parole usate: **innesto** è portare nei file veri una modifica già provata in copia; **ramo comune** è `claude/agenti`; **immagine** è il contenuto iniziale di una memoria; **pezzo** è la parte di memoria che sta in un core; **impronta** è un codice che cambia se il file cambia; **scambio** è quello che fa passare i dati fra le FPGA.
+
+## Cosa ha verificato / cosa NON ha verificato
+**Verificato:** quello che è nella tabella, sul ramo comune al commit bb6db3f5 (innesto B delle memorie da file, 324 core, programma host v4, attacco a UVM) con le modifiche sopra. Le prove che partono dal Verilog con un'immagine usano una copia con in più il traduttore dell'innesto C, come ha fatto l'innesto B.
+
+**NON verificato:**
+- niente su una FPGA vera, né una memoria a pezzi sul core v4 scritto in Verilog: `carica4.py` e `host-v4` la rifiutano e dicono perché;
+- una memoria a pezzi nell'attacco a UVM (`uvm-attach`) dentro una simulazione intera: il chip di prova non ne ha. Il revisore ha provato lettura e scrittura da sole (409 scritture ai due lati dei confini, 0 sbagliate);
+- la velocità, da rimisurare quando il compilatore darà il formato v4;
+- quello che era già scritto in [RISULTATI.md](RISULTATI.md): più di una FPGA per memoria, corsia con più FPGA, `esegui.py --fpga`.
+
+## Le prove
+| Prova | Risultato |
+| --- | --- |
+| `verilog.py`: dal Verilog, contro Verilator, tutta la memoria a metà e alla fine | 11 circuiti, 66 passi, 0 sbagliati |
+| `small.py`: circuiti a caso con banchi piccoli, semi nuovi | compilatore v4, fase 2 e corsia, 100 ciascuno: 0 sbagliati |
+| `outside.py`: UVM, host, modello v4, documenti sbagliati, lettori di prima | 50 passi, 0 sbagliati |
+| `callers.py`, `readers.py`, `runner.py`, `placement.py` | 29 arresti giusti; 3 lettori di `.fnxm` si fermano; 0 errori; 20.000 elenchi, 0 sbagliati |
+| `same.py`: circuiti senza memorie grandi, contro il ramo comune di un attimo prima | 0 diversi, in tutte le strade |
+| `faults.py`: errori messi apposta | 35, 35 visti |
+| memorie da file (`memory-images/proofs`): circuiti, valori con 1 e 2 FPGA, UVM, corsia, host, uguali a prima; arresti (`--graft 6`) | 0 errori; 125 arresti, 0 errori |
+| chip vero 3×3 (6 core RISC-V), `hard_states.sh`: motore contro interprete da stati difficili | 20.000 stati, 0 differenze; `test_hard_states.sh` passa |
+@@REST@@
+
+## Che cosa ha trovato questo innesto
+Le sei modifiche sono entrate come erano, tranne una frase di `ISA.md` rimessa al suo posto a mano. Ma dopo le prove in copia erano arrivati programmi nuovi, che non conoscevano le memorie a pezzi:
+- **`uvm-attach/attach_engine.cpp` e `unseen-faults/hard_states.cpp` non si sarebbero più compilati.** Il primo ora sa leggere e scrivere i pezzi; il secondo si ferma e lo dice.
+- **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: trova da sola chi legge quel file per conto suo, e fallisce se ne spunta uno nuovo.
+- **`host-v4`** ora dice perché rifiuta una memoria a pezzi, con la sua prova e il suo guasto.
+
+## Che cosa cambia per chi lavora nel ramo comune
+- In un programma compilato una memoria può avere `banco` e `pezzi` al posto di `fpga`, `core` e `base` (`ISA.md` §6). In Python si passa da `split_memories.py`; in C++ `Memoria` non ha più `core` e `base`: si usa `dove(W, voce, parola)`.
+- Chi legge `memorie` senza conoscere i pezzi si deve fermare.
+- `prepara` rifiuta ancora una memoria grande, se non si chiede `split=True` e poi `split_memories.join`.
+
+## Limiti che restano, non corretti
+- Un campo in più, sconosciuto, in una memoria a pezzi: i modelli Python rifiutano il programma, la libreria in C lo ignora, come fa già con le memorie intere. Nessun valore sbagliato (trovato dal lettore gstack).
+- `memory-images/proofs/opening.py`, la prova da passare prima dell'innesto C, chiede ancora 11 righe di elenco per file di `host-v4`, `unseen-faults` e `lavori-lanciabili`, arrivati dopo. Mancavano già prima di questo innesto.
+- `../opentitan/PIANO.md` e la tabella di marcia dicono ancora che il compilatore rifiuta una memoria grande: sono documenti di altri, lo segnalo a chi li tiene.
+
+## Revisione
+In [gstack/04-review-innesto.md](gstack/04-review-innesto.md).
