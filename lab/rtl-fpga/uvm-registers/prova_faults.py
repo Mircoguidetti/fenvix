@@ -61,14 +61,19 @@ FAULTS = [
     ('the second instance of a bind not known', B, 'words -= {*instances, name}', "words -= {cell['origName'], name}", 'binds', 'WRONG: 25 binds'),
     ('the ; of a bind taken away too', B, 'see binds.txt */;', 'see binds.txt */', 'binds', 'BindError: the copy of the bench is not the same'),
     ('files of another run left in the folder', B, 'if os.listdir(out):', 'if False:', 'binds', 'WRONG: a folder with files'),
-    ('a module of a library not read', B, "if m['origName'] not in written:", 'if False:', 'binds', 'WRONG: the assertions of rare'),
-    ('a bind that reads what is taken away kept', B, "r[5] = bench.reads_added(cell, gone)", "r[5] = ''", 'binds', 'WRONG: a bind that reads'),
-    ('only the first round of the ones taken away', B, 'more |= bool(r[5])', 'pass', 'binds', 'WRONG: a bind that reads'),
+    ('a module of a library not read', B, '    if more:            #', '    if False:   #', 'binds', 'WRONG: the assertions of rare'),
+    ('a bind that reads what is taken away kept', B, "r[5] = bench.reads_added(cells, gone, {x[4]['origName'] for x in rows if x[5]} - {cell['origName']})", "r[5] = ''", 'binds', 'WRONG: a bind that reads'),
+    ('only the first round of the ones taken away', B, 'more |= bool(r[5])', 'pass', 'binds', 'BindError: the copy of the bench has not the binds'),
     ('only the first size of a module', B, "[c for _m, c in bench.binds[loc]]", '[cell]', 'binds', 'WRONG: the assertions of rare'),
     ('a virtual interface taken for its text', B, "r'\\bvirtual\\s+interface\\b'", "r'\\bvirtual never\\b'", 'binds', 'WRONG: the assertions of rare'),
     ('the assertions lost with a function not said', B, 'bench.assertions(bench.tree) - left - gone', 'set()', 'binds', 'WRONG: an assertion of a function'),
     ('the dummy interface of Verilator not known', B, "startswith('__VdummyInstOf')", "startswith('never')", 'binds', 'BindError: the copy of the bench is not the same'),
     ('a bind on an inner module kept', B, "[] if m['origName'] == self.tops[0]['origName'] else", '[] if True else', 'binds', 'WRONG: a bind on an inner'),
+    ('a parameter of a bind taken away not seen', B, 'if x.group(1) in names:', 'if False:', 'binds', 'WRONG: a bind that reads'),
+    ('.* without the port that the bind connects', B, "if len(instances) == 1 else ports", 'if False else ports', 'binds', 'WRONG: a bind for each size'),
+    ('the folder of a file in the names', B, "for f in self.paths if '/' in x else ():", 'for f in ():', 'binds', 'BindError: the copy of the bench is not the same'),
+    ('the numbers of Verilator in the names', B, "(?:__\\d+)+(?=__|", "(?:__never)+(?=__|", 'binds', 'BindError: the copy of the bench is not the same'),
+    ('the random variables of the bind taken away', B, "== 'set_randmode'", "== 'never'", 'binds', 'BindError: the copy of the bench is not the same'),
     ('the end of a name before :: taken away', B, '(?![\\w$])(?!\\s*::)', '(?!\\s*::)', 'binds', 'WRONG: 25 binds'),
     ('.* takes the parameters too', B, "if x.get('varType') == 'PORT'} if bound", "if x.get('varType') in ('PORT', 'GPARAM')} if bound", 'binds', 'WRONG: 25 binds'),
     ('the names of firtool not used', D, ' if given is None else {e: p for e, p in given.items() if p in names}', '', 'firtool', 'WRONG: genera.py'),
@@ -76,7 +81,7 @@ FAULTS = [
     ('--fnx taken as from FIRRTL', G, 'if not a.firtool_names or not a.rapporto:', 'if False:', 'rules', 'WRONG: --fnx'),
     ('--fnx with a full_case that was kept', G, "        if report.get('attributi_case_tenuti'):", '        if False:', 'rules', 'WRONG: --fnx'),
     ('a name right after : not seen', B, "(?<![\\w$.`'])(?<!::)", "(?<![\\w$.:`'])", 'binds', 'WRONG: 25 binds'),
-    ('a bind on a register kept', B, "            if not port:\n", '            if False:\n', 'binds', 'WRONG: 25 binds'),
+    ('a bind on a register kept', B, "            if not port:\n", '            if False:\n', 'binds', 'WRONG: the reason'),
     ('a path inside a bound module not seen', B, 'if x.get(\'type\') in (\'VARXREF\', \'FUNCREF\', \'TASKREF\')\n                    for w', "if x.get('type') in ('FUNCREF',)\n                    for w",
      'binds', 'WRONG: 25 binds'),
     ('a label of an enum not seen', B, 'inner, todo = self.labels(m), list(children(m))', 'inner, todo = set(), list(children(m))', 'binds', 'WRONG: the reason'),
@@ -122,7 +127,7 @@ def try_one(k, f, a, dirs):
             'errors': lambda: ['prova_errors.py', '--errs', f'{tree}/errs', '--early', f'{tree}/early', '--wide', f'{tree}/wide', '--vector', f'{tree}/vector'],
             'firtool': lambda: ['prova_firtool.py'],
             'rules': lambda: ['prova_rules.py', work],
-            'binds': lambda: ['prova_binds.py', '--gen', f'{tree}/chip']}[kind]()
+            'binds': lambda: ['prova_binds.py', '--quick', '--gen', f'{tree}/chip']}[kind]()
     r = subprocess.run([sys.executable, '-I', os.path.join(here, args[0]), *args[1:], *([] if kind == 'rules' else ['--work', work])], capture_output=True, text=True)
     out = r.stdout + r.stderr
     with open(os.path.join(a.work, f'{k:02d}.txt'), 'w') as fh:

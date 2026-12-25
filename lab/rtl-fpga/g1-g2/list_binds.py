@@ -60,12 +60,15 @@ class Bench:
             r = subprocess.run([V._verilator(), '--json-only', '--timing', '--assert', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-MODDUP',
                                 '--top-module', bench_top, '-Mdir', d, *options, *chip, *bench], capture_output=True, text=True)
             if r.returncode:
-                raise BindError('Verilator does not read the chip with its bench: ' +
+                raise BindError('Verilator does not read it: ' +
                                 ' '.join(x for x in r.stderr.split('\n') if x.startswith('%Error'))[:600])
             with open(os.path.join(d, f'V{bench_top}.tree.json')) as fh:
                 self.tree = json.load(fh)
             with open(os.path.join(d, f'V{bench_top}.tree.meta.json')) as fh:
-                self.files = {k: x['realpath'] for k, x in json.load(fh)['files'].items()}
+                files = json.load(fh)['files']
+            self.files = {k: x['realpath'] for k, x in files.items()}
+            # what `__FILE__ can be in the tree, the longest first
+            self.paths = sorted({x[k] for x in files.values() for k in ('filename', 'realpath') if '/' in x[k]}, key=len, reverse=True)
         # the names as the text has them: in the tree `a__b` is `a___05Fb`, and each instance of `a [1:0]` is `a__BRA__0__KET__`
         for x in inside(self.tree):
             for k in {'origName', 'modName'} & x.keys():
@@ -134,10 +137,23 @@ class Bench:
             got.append(('NOT FOUND:', f'the text of {m["origName"]}, its `cover` are not in this list,', *self.place(m)[:2]))
         return got
 
-    def reads_added(self, cells, gone):
-        """what the instances read in the modules `gone`, that binds taken away have added: without them the name can reach something else"""
+    def text(self, m):
+        """the text of the module m, from its name to its end"""
+        f, line, column = self.place(m)
+        text = plain(open(f, encoding='latin-1').read())
+        at = sum(len(x) + 1 for x in text.split('\n')[:line - 1]) + column - 1
+        end = re.compile(r'\bend(?:module|interface|program|package)\b').search(text, at)
+        return text[at:end.start() if end else len(text)]
+
+    def reads_added(self, cells, gone, names):
+        """what the instances read in the modules `gone`, that binds taken away have added: without them the name can reach something else.
+        names: of the instances taken away; of `k.LIMIT`, a parameter, the tree has only the value"""
         mine = self.below(cells)
         for b in mine.values():
+            if b['type'] not in ('PACKAGE', 'CLASS'):
+                for x in re.finditer(r'(?<![\w$])([A-Za-z_][\w$]*)\s*\.\s*([A-Za-z_][\w$]*)', self.text(b)):
+                    if x.group(1) in names:
+                        return f'{b["origName"]} reads {x.group(1)}.{x.group(2)}, which a bind taken away may have added'
             for x in inside(b):
                 if x.get('type') in ('VARXREF', 'FUNCREF', 'TASKREF'):
                     m = self.owner.get(x.get('varp') or x.get('taskp') or x.get('ftaskp'), (None, None))[0]
@@ -191,7 +207,8 @@ class Bench:
         words |= {w for w in re.findall(r"(?<![\w$.`'])(?<!::)[A-Za-z_][\w$]*(?![\w$])(?!\s*::)", body)} | set(re.findall(r'\.([A-Za-z_][\w$]*)(?!\s*[\w$(])', body))
         if re.search(r'\.\*', body):
             bound = self.modules.get(cell.get('modp'), {})
-            words |= {x.get('origName') for x in children(bound) if x.get('varType') == 'PORT'} if bound else set()
+            ports = {x.get('origName') for x in children(bound) if x.get('varType') == 'PORT'} if bound else set()
+            words |= ports - set(re.findall(r'\.([A-Za-z_][\w$]*)\s*\(', body)) if len(instances) == 1 else ports      # (.*, .x(q))
         words -= {*instances, name}
         got = [f'it names {m["origName"]}.{w}, a constant inside the chip' for w in sorted(words & inner)]
         # what is left must be a port, a parameter, or a name of a package or of the bench outside the modules
@@ -214,6 +231,12 @@ class Bench:
         its packages, functions, tasks and classes, one by one: Verilator drops the ones that nobody uses)"""
         apart, used = ('FUNC', 'TASK', 'CLASS'), set()
 
+        def name(x):        # without the folder of `__FILE__ (every `uvm_info has it) and the numbers of the names of Verilator
+            x = re.sub(r'\b(__V\w*?)(?:_h[0-9a-f]+)?(?:__\d+)+(?=__|\b)', r'\1', x or '')
+            for f in self.paths if '/' in x else ():
+                x = x.replace(f, os.path.basename(f))
+            return x
+
         def shape(n, path):
             got, todo = [], [n]             # an opening with what the node is, its nodes, and a closing (None)
             while todo:
@@ -225,10 +248,12 @@ class Bench:
                         got.append(None)
                 elif x.get('type') == 'CELL' and x['name'].startswith('__VdummyInstOf'):
                     pass        # of Verilator, for an interface with no instance
+                elif x.get('type') == 'STMTEXPR' and any(y.get('name') == 'set_randmode' for y in children(x)):
+                    pass        # of Verilator, in the first class: one for each random variable of all the classes
                 elif x is not n and x.get('type') in apart:
                     later.append((x, f'{path}.{x.get("name")}'))
                 else:
-                    got.append((x.get('type'), x.get('name'), x.get('edgeType')))
+                    got.append((x.get('type'), name(x.get('name')), x.get('edgeType')))
                     below = self.modules.get(x.get('modp')) if x.get('type') == 'CELL' else None
                     todo += [None, *children(x), *([below] if below and below['addr'] not in self.chip else [])]
             return path, tuple(got)
@@ -312,7 +337,10 @@ def same_statement(bench, f, text, where):
 def run(top, chip, files, bench_top, options, out, wrapper=()):
     """-> the lines of the list. wrapper: the files of genera.py; the copy of the bench is then read with them, and each error is in
     the list: what this program does not know (`$bits(dut.r)`: the tree has only a number) cannot be lost"""
-    bench = Bench(top, chip, files, bench_top, options)
+    try:
+        bench = Bench(top, chip, files, bench_top, options)
+    except BindError as e:
+        raise BindError(f'the chip with its bench: {e}') from None
     texts, rows, cut = {}, [], {}
     for loc in bench.binds:
         m, cell = bench.binds[loc][0]
@@ -337,7 +365,7 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
             f, line, column, _m, cell, why, cells = r
             if why:
                 continue
-            r[5] = bench.reads_added(cells, gone)
+            r[5] = bench.reads_added(cells, gone, {x[4]['origName'] for x in rows if x[5]} - {cell['origName']})
             if not r[5] and f in cut:       # one statement can add more instances: they go away together
                 try:
                     same = statement(texts[f], line, column, cell['origName']) in cut[f]
@@ -378,7 +406,12 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
     lines += [f'USE {b} in the place of {a}' for a, b in new.items()]
     if new:             # the copy, read again: the binds that were kept and no other
         includes = [f'-I{os.path.dirname(f)}' for f in new]
-        again = Bench(top, chip, [new.get(os.path.realpath(f), f) for f in files], bench_top, [f'-I{out}', *options, *includes])
+        try:
+            again = Bench(top, chip, [new.get(os.path.realpath(f), f) for f in files], bench_top, [f'-I{out}', *options, *includes])
+        except BindError as e:
+            again, wrapper = None, ()
+            lines.append(f'DOES NOT BUILD without the removed ones, the bench uses something that they add: {e}')
+    if new and again:
         kept = sorted((r[3], r[4]['origName']) for r in rows if not r[5])
         if sorted((x[0][0]['origName'], x[0][1]['origName']) for x in again.binds.values()) != kept or \
                 any(again.why_removed(*y) for x in again.binds.values() for y in x):
@@ -397,7 +430,7 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
                             *(new.get(os.path.realpath(f), f) for f in files)], capture_output=True, text=True)
         errors = [x for x in r.stderr.split('\n') if x.startswith('%Error') and not x.startswith('%Error: Exiting')]
         lines += [f'DOES NOT BUILD with the wrapper: {x}' for x in errors] or (['DOES NOT BUILD with the wrapper'] if r.returncode else [])
-    else:
+    elif not new or again:
         lines.append('NOT CHECKED with the wrapper: give its files with --wrapper')
     with open(os.path.join(out, 'binds.txt'), 'w') as fh:
         fh.write('\n'.join(lines) + '\n')

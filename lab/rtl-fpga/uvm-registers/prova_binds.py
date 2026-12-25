@@ -16,6 +16,8 @@ B = os.path.join(HERE, 'binds')
 sys.path.insert(0, G1)
 import list_binds as LB  # noqa: E402
 
+UVM = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'src-verilator/test_regress/t/uvm')
+
 PORTS = ['passes', 'fails', 'seen', 'now', 'held', 'late']
 WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT', 'turned', '', PORTS), ('KEPT', 'logic_out', '', ['comb']),
         ('KEPT', 'no_ports', '', ['quiet']), ('REMOVED', 'no_ports_sub', 'it is on sub', ['quiet']), ('KEPT', 'from_package', '', ['below']),
@@ -40,9 +42,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--gen', required=True, type=os.path.abspath)
     ap.add_argument('--work', required=True, type=os.path.abspath)
+    ap.add_argument('--quick', action='store_true', help='only the lists, without the simulations (prova_faults.py)')
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
-    for x in 'copy', 'macro', 'still', 'added':      # list_binds.py wants a new folder
+    for x in 'copy', 'macro', 'still', 'added', 'uses', 'uvm':      # list_binds.py wants a new folder
         shutil.rmtree(os.path.join(a.work, x), ignore_errors=True)
     wrong, sv = [], [f'{a.gen}/guscio_chip.sv']
 
@@ -79,17 +82,26 @@ def main():
           'a read inside the chip out of the binds, and $bits() of a register')
     added = [x.strip() for x in LB.run('chip', [chip], [os.path.join(B, 'tb_added.sv')], 'tb', ['-y', os.path.join(B, 'lib')], os.path.join(a.work, 'added'))]
     labels = [x.split()[-2] for x in added if x.startswith(('assert', 'cover', 'NOT FOUND'))]
-    check(labels == ['in_library', 'seen', 'in_macromodule', 'in_escaped', 'in_timing', 'on_counter', 'on_watch',
-                     'in_all', 'only_wide', 'on_port', 'on_inner', 'in_sub'], f'the assertions of rare modules: {labels}')
+    check(labels == ['in_library', 'seen', 'in_macromodule', 'in_escaped', 'in_timing', 'on_counter', 'on_watch', 'on_limit',
+                     'in_all', 'only_wide', 'on_port', 'on_inner', 'in_sub', 'on_star'], f'the assertions of rare modules: {labels}')
     odd = open(os.path.join(B, 'tb_added.sv')).read().split('\n')
     place = 1 + next(n for n, x in enumerate(odd) if 'in_function' in x)
     more = [x for x in added if x.startswith(('GONE', 'STILL', 'USE'))]
     check(len(more) == 2 and more[1].startswith('GONE TOO') and more[1].endswith(f'tb_added.sv:{place}'), 'an assertion of a function that only a removed one calls')
     check(any('bind sub alone s: it is on sub, inside the chip' in x for x in added), 'a bind on an inner module goes, also when it is connected to nothing')
-    check([x.split()[5] for x in added if x.startswith('KEPT')] == ['z', 'i'], 'a bind for each size of the chip, and an interface, are kept')
+    check([x.split()[5] for x in added if x.startswith('KEPT')] == ['z', 'i', 'star'], 'a bind for each size of the chip, and an interface, are kept')
     gone = [x.split(': ')[1] for x in added if x.startswith('REMOVED') and 'may have added' in x]
-    check(gone == ['watch reads k.n, which a bind taken away may have added', 'again reads w.clk, which a bind taken away may have added'],
+    check(gone == ['watch reads k.n, which a bind taken away may have added', 'again reads w.clk, which a bind taken away may have added',
+                   'limit reads k.LIMIT, which a bind taken away may have added'],
           f'a bind that reads what a bind taken away has added goes away too: {gone}')
+    uses = LB.run('chip', [chip], [os.path.join(B, 'tb_added.sv')], 'tb', ['-DUSES', '-y', os.path.join(B, 'lib')], os.path.join(a.work, 'uses'), sv)
+    check(sum(x.startswith('DOES NOT BUILD without the removed') for x in uses) == 1 and uses[0].startswith('REMOVED'), 'a bench that uses an interface that goes')
+    # a real UVM bench, its files with a path from here: `uvm_info has the name of the file, the types and random variables of the bind go
+    uvm = LB.run('chip', [chip], [f'{UVM}/uvm_pkg_all_v2017_1_0_nodpi.svh', os.path.relpath(os.path.join(B, 'tb_uvm.sv'))], 'tb', [], os.path.join(a.work, 'uvm'), sv)
+    check([x.split()[0] for x in uvm] == ['KEPT', 'assert', 'REMOVED', 'assert', 'USE'], f'a UVM bench with its binds in the same file: {len(uvm)} lines')
+    if a.quick:
+        print(f'{len(wrong)} wrong')
+        sys.exit(bool(wrong))
     wrapper = [f'{a.gen}/guscio_chip.sv', f'{a.gen}/guscio_chip.cpp', f'{G1}/guscio_comune.cpp', f'{G1}/nomi.cpp',
                os.path.realpath(f'{G1}/../fase2/modello/motore.cpp'), '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17']
     builds = {'chip_all': [chip, tb], 'chip': [chip, f'{new}/tb.sv'], 'wrapper': [*wrapper, f'{new}/tb.sv'], 'wrapper_all': [*wrapper, tb]}
