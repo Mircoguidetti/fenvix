@@ -1,0 +1,114 @@
+FNX|START|2026-12-25T09:45:42Z|?|commit=27726365fa21
+FNX|files|6 at the commit|0min
+FNX|chip downloaded|0min
+FNX|tools ready|1min
+FNX|machine|AMD EPYC 9R45|64 cpu|64 cores|256 MiB (8 instances)|123 GB|1 numa
+FNX|tools|Verilator 5.054 2026-11-01 rev vUNKNOWN-|g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0|Ubuntu clang version 18.1.3 (1ubuntu1)|7.0.0-1021-aws
+FNX|prepared|lr10|1569 files|sources and program as expected
+FNX|stage|prepare|rc=0|1min
+FNX|verilated|guide-16|251s|allocated 7182.629 MB
+FNX|verilated|guide-8|254s|allocated 7183.242 MB
+FNX|verilated|guide-28|255s|allocated 7182.320 MB
+FNX|verilated|guide-12|256s|allocated 7182.566 MB
+FNX|verilated|guide-24|257s|allocated 7182.715 MB
+FNX|verilated|guide-32|258s|allocated 7182.516 MB
+FNX|verilated|guide-64|260s|allocated 7182.328 MB
+FNX|verilated|guide-20|275s|allocated 7182.340 MB
+FNX|verilated|guide-48|279s|allocated 7182.738 MB
+FNX|compiled|guide-28|42s
+FNX|compiled|guide-32|40s
+FNX|compiled|guide-64|43s
+FNX|compiled|guide-24|39s
+FNX|compiled|guide-20|41s
+FNX|compiled|guide-16|40s
+FNX|compiled|guide-48|43s
+FNX|compiled|guide-12|44s
+FNX|compiled|guide-8|42s
+FNX|stage|build|rc=0|11min
+FNX|RUN|scan|guide|28|pinned|12.9336|34.9109|ok|first=11.8355 min=9.2677 max=14.8276
+FNX|RUN|scan|guide|28|auto|12.6962|35.5639|ok|first=12.6867 min=12.6268 max=12.7678
+FNX|RUN|scan|guide|32|pinned|15.6976|28.7639|ok|first=12.0703 min=12.0703 max=16.3660
+FNX|RUN|scan|guide|32|auto|14.5590|31.0134|ok|first=14.2225 min=14.2225 max=14.6683
+FNX|RUN|scan|guide|64|pinned|16.8405|26.8119|ok|first=12.9355 min=12.9355 max=18.9059
+FNX|RUN|scan|guide|64|auto|18.9326|23.8490|ok|first=17.1058 min=17.1058 max=19.3404
+FNX|RUN|scan|guide|24|pinned|14.4701|31.2039|ok|first=14.2181 min=14.2181 max=14.6105
+FNX|RUN|scan|guide|24|auto|12.9377|34.9000|ok|first=12.5675 min=12.5675 max=13.0513
+FNX|RUN|scan|guide|20|pinned|11.8644|38.0571|ok|first=10.9810 min=10.9810 max=12.0598
+FNX|RUN|scan|guide|20|auto|10.1238|44.6005|ok|first=10.0656 min=10.0656 max=10.1427
+FNX|RUN|scan|guide|16|pinned|11.0503|40.8608|ok|first=10.8612 min=10.8612 max=11.1051
+FNX|RUN|scan|guide|16|auto|9.2136|49.0065|ok|first=9.1291 min=9.1291 max=9.2582
+FNX|RUN|scan|guide|48|pinned|17.9609|25.1394|ok|first=13.2465 min=13.2465 max=18.9495
+FNX|RUN|scan|guide|48|auto|17.7495|25.4387|ok|first=17.2557 min=17.2557 max=17.9302
+FNX|RUN|scan|guide|12|pinned|8.5120|53.0459|ok|first=8.2370 min=8.2370 max=8.5594
+FNX|RUN|scan|guide|12|auto|6.3285|71.3483|ok|first=6.3135 min=6.3054 max=6.3547
+FNX|RUN|scan|guide|8|pinned|4.9036|92.0811|ok|first=4.8722 min=4.8240 max=4.9702
+FNX|RUN|scan|guide|8|auto|4.0343|111.9215|ok|first=4.0863 min=3.9949 max=4.0863
+FNX|stage|scan|rc=0|24min
+FNX|RUN|select|guide|64|auto|18.9005|23.8896|ok|first=17.5174 min=17.5174 max=19.2804
+FNX|RUN|select|guide|64|auto|18.0142|25.0650|ok|first=17.0168 min=13.3872 max=19.3274
+FNX|RUN|select|guide|64|auto|18.8833|23.9113|ok|first=17.8623 min=17.8623 max=19.2658
+FNX|RUN|select|guide|48|pinned|17.7261|25.4723|ok|first=13.0120 min=13.0120 max=18.7812
+FNX|RUN|select|guide|48|pinned|17.9756|25.1188|ok|first=13.2563 min=13.2563 max=18.8606
+FNX|RUN|select|guide|48|pinned|18.1000|24.9462|ok|first=13.4548 min=13.4548 max=19.1911
+FNX|RUN|select|guide|48|auto|17.7510|25.4366|ok|first=16.4698 min=16.4698 max=18.0282
+FNX|RUN|select|guide|48|auto|17.6583|25.5701|ok|first=17.0219 min=17.0219 max=17.8589
+FNX|RUN|select|guide|48|auto|17.4955|25.8081|ok|first=15.6554 min=15.6554 max=17.8371
+FNX|RUN|select|guide|64|pinned|18.3508|24.6052|ok|first=13.8442 min=13.8442 max=19.2299
+FNX|RUN|select|guide|64|pinned|17.7892|25.3820|ok|first=12.2736 min=12.2736 max=19.0119
+FNX|RUN|select|guide|64|pinned|18.3630|24.5888|ok|first=14.3463 min=14.3463 max=19.1566
+FNX|chosen|threads and placement|guide 64 auto 18.8833
+FNX|stage|select|rc=0|29min
+FNX|verilated|paper-64|252s|allocated 7180.684 MB
+FNX|verilated|profgen-64|254s|allocated 7181.961 MB
+FNX|compiled|paper-64|44s
+FNX|RUN|options|paper|64|auto|15.7075|28.7457|ok|first=15.2982 min=14.4381 max=16.1102
+FNX|RUN|options|paper|64|auto|16.8395|26.8134|ok|first=16.2280 min=16.2280 max=17.0010
+FNX|RUN|options|paper|64|auto|16.2489|27.7881|ok|first=15.0209 min=15.0209 max=16.5063
+FNX|compiled|guide-gcc-64|49s
+FNX|RUN|options|guide-gcc|64|auto|19.3639|23.3179|ok|first=19.2479 min=19.2479 max=19.4536
+FNX|RUN|options|guide-gcc|64|auto|19.8435|22.7543|ok|first=19.6655 min=19.6655 max=19.9656
+FNX|RUN|options|guide-gcc|64|auto|19.7293|22.8860|ok|first=19.6143 min=19.6143 max=19.7694
+FNX|compiled|profgen-64|42s
+FNX|trial|profgen-64|26.8229s
+FNX|verilated|thread-pgo-64|251s|allocated 7183.797 MB
+FNX|compiled|thread-pgo-64|38s
+FNX|RUN|options|thread-pgo|64|auto|17.1430|26.3388|ok|first=16.3030 min=15.6875 max=18.9780
+FNX|RUN|options|thread-pgo|64|auto|18.7227|24.1164|ok|first=15.2126 min=15.2126 max=19.6612
+FNX|RUN|options|thread-pgo|64|auto|19.2420|23.4657|ok|first=17.1067 min=17.1067 max=19.6337
+FNX|compiled|ccgen-64|49s
+FNX|trial|ccgen-64|35.0495s
+FNX|full-pgo starts from guide
+FNX|compiled|full-pgo-64|45s
+FNX|RUN|options|full-pgo|64|auto|18.3827|24.5625|ok|first=17.2217 min=16.7779 max=19.4099
+FNX|RUN|options|full-pgo|64|auto|19.3267|23.3628|ok|first=17.5709 min=17.5709 max=19.6515
+FNX|RUN|options|full-pgo|64|auto|19.3963|23.2790|ok|first=18.8126 min=18.8126 max=19.5634
+FNX|RUN|control|guide|64|auto|18.3446|24.6136|ok|first=14.4707 min=14.4707 max=19.2083
+FNX|stage|options|rc=0|49min
+FNX|RUN|final|guide-gcc|64|auto|19.8009|22.8033|ok|first=19.6857 min=19.6857 max=19.8484
+FNX|RUN|final|guide-gcc|64|auto|19.9225|22.6640|ok|first=19.8156 min=19.8156 max=19.9514
+FNX|RUN|final|guide-gcc|64|auto|19.7940|22.8113|ok|first=19.6302 min=19.6302 max=19.8322
+FNX|RUN|final|guide-gcc|64|auto|20.0763|22.4904|ok|first=19.9276 min=19.9276 max=20.1301
+FNX|RUN|final|guide-gcc|64|auto|19.9443|22.6393|ok|first=19.7794 min=19.7794 max=19.9855
+FNX|NUMBER|19.9225 kHz|guide-gcc|64|auto|median of 5 new runs|min 19.7940|max 20.0763
+FNX|REFERENCE|19.9225 kHz|the highest of the medians of this run and 9.27|5.5x = 109.57 kHz
+FNX|NO_PROFILES|guide-gcc 64 auto 19.7293
+FNX|PAPER|paper 64 auto 16.2489
+FNX|UNSTEADY|the number may be too low|thread-pgo-64-auto 17.1430-19.2420
+FNX|MISSING|nothing
+FNX|stage|final|rc=0|51min
+FNX|ALLCORES|PAIR|1|guide-gcc|64|auto|A|19.7848|22.8218|ok|first=19.6012 min=19.6012 max=19.8342
+FNX|ALLCORES|PAIR|1|guide-gcc|64|auto|B|19.3553|25.3886|ok|first=19.2819 min=19.2655 max=19.4996
+FNX|ALLCORES|PAIR|2|guide-gcc|64|auto|B|19.7283|24.9085|ok|first=18.3409 min=18.3409 max=20.0090
+FNX|ALLCORES|PAIR|2|guide-gcc|64|auto|A|19.8732|22.7203|ok|first=19.7419 min=19.7419 max=19.9100
+FNX|ALLCORES|PAIR|3|guide-gcc|64|auto|A|19.9938|22.5832|ok|first=19.7683 min=19.7683 max=20.0480
+FNX|ALLCORES|PAIR|3|guide-gcc|64|auto|B|19.3371|25.4125|ok|first=17.7688 min=17.7688 max=19.6584
+FNX|ALLCORES|PAIR|4|guide-gcc|64|auto|B|19.6378|25.0233|ok|first=19.6792 min=19.5364 max=19.7692
+FNX|ALLCORES|PAIR|4|guide-gcc|64|auto|A|19.9605|22.6210|ok|first=19.7758 min=19.7758 max=20.0439
+FNX|ALLCORES|PAIR|5|guide-gcc|64|auto|A|20.0038|22.5719|ok|first=19.7758 min=19.7758 max=20.0471
+FNX|ALLCORES|PAIR|5|guide-gcc|64|auto|B|19.4160|25.3093|ok|first=19.4255 min=19.3363 max=19.5452
+FNX|ALLCORES|SPEED|guide-gcc-64-auto|one core works 19.9605 kHz|all cores work 19.4160 kHz
+FNX|ALLCORES|RATIO|guide-gcc-64-auto|0.978 0.993 0.967 0.984 0.971|median -2.2%|NOT DECIDED: the runs are too far apart
+FNX|ALLCORES|REFERENCE|19.9605 kHz|the highest of the reference above and of the medians of both programs here|5.5x = 109.78 kHz
+FNX|ALLCORES|MISSING|nothing
+FNX|ALLCORES|stage|rc=0|55min
+FNX|END|55min|number|lines=114|errors=0|allcores_errors=0
