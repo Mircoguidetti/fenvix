@@ -5,7 +5,8 @@ UVM, by the rule written before measuring (PIANO.md, section 5): (d), processor 
 with today's bench at its lowest. (a), the work at the stops only, is printed beside. Trips and bytes are the measured ones of this link,
 plus one trip for each stop: in the FPGA the cycle with ack = 1 may need a trip of its own.
 Two values for Verilator on lr10 without a bench: 107.87 us per cycle (9.27 kHz, from a paper) and 50.10 (19.96 kHz, measured on a server with 64 cores:
-docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md, 25/12/2026). Engine: 2.8 and 3.4 are today's estimates at 210 and 250 MHz of the same sheet, 5.5 the goal.
+docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md, 25/12/2026). Engine: 2.8 and 3.37 are the high ends of today's
+estimates at 210 and 250 MHz of the same sheet, made against 19.96 kHz and so not printed against 9.27; 5.5 the goal.
 """
 import csv
 import importlib.util
@@ -17,7 +18,7 @@ import sys
 UP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'uvm-packets')
 OPS_LR10, READ, WRITE, GOAL = 2416819, 1600.0, 1900.0, 4.0       # as in uvm-packets/analyze.py
 CHIPS = (('9.27 kHz', 107.87), ('19.96 kHz', 1000 / 19.96))
-ENGINES = (2.8, 3.4, 5.5)                                        # times Verilator without a bench, each time against the same value of Verilator
+ENGINES = (2.8, 3.37, 5.5)                                       # times Verilator without a bench, each time against the same value of Verilator
 
 
 spec = importlib.util.spec_from_file_location('uvm_verdict', f'{UP}/uvm_verdict.py')
@@ -55,7 +56,7 @@ def main(path, ratio):
             u = [r[key] / r['cycles'] / 1e3 * ratio for r in rows]
             print(f'  {name}: {st.median(u):.3f} [{min(u):.3f} - {max(u):.3f}] us per cycle')
             for label, chip in CHIPS:
-                for k in ENGINES:
+                for k in ENGINES if chip < 100 else ENGINES[-1:]:
                     mid, bad = (v.span(b, logic, w, trips, travel, growth, k, chip) for b, w in ((bench[0], st.median(u)), (bench[1], max(u))))
                     say = 'yes' if mid[0] >= GOAL and bad[0] >= GOAL else 'no' if mid[1] < GOAL else 'open'
                     print(f'    Verilator {label}, engine {k}x: middle {mid[0]:.2f}-{mid[1]:.2f}, worst {bad[0]:.2f}-{bad[1]:.2f}; at least {GOAL:.0f}x: {say}')

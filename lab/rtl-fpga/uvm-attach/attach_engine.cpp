@@ -4,8 +4,8 @@
 //     [--shadow S.so]     the same chip in Verilator (shadow.sh), side by side: outputs and registers at every cycle, memories every 1,000 cycles, at every
 //                         cycle for the first 3,000 after the first run, and at the end
 //     [--flip CYCLE]      with --shadow: changes one bit of the engine, that the comparison must see
-//     [--twin FROM:N]     N cycles from FROM also with Macchina::vcycle() from the same state: same registers and copies, outputs, memories, and words between the FPGAs; the constants
-//                         kept in registers without a name still have the value of the program
+//     [--twin FROM:N]     N cycles from FROM also with Macchina::vcycle() from the same state: same registers and copies, outputs, memories, and words between the FPGAs; the registers
+//                         that nothing writes still have the value of the start
 //     [--break KIND:N]    a fault in the link, at question N (see Fault)      [--break-name END]  the memory or register it acts on
 //     [--die N]           ends without a word at question N
 // Exit: 0 the run was closed by the other side, 3 a difference, 4 the link broke, 1 anything else.
@@ -265,16 +265,18 @@ struct Server {
         if (e.m.k == o.twin_from) {
             twin = std::make_unique<Macchina>(Programma(e.m.p));
             twin->k = 1;                            // the first cycle has already been checked
-            std::set<std::pair<int, int>> named;
-            for (auto &x : e.m.p.registri) { for (auto &q : x.parole) named.insert({q.core, q.r}); for (auto &y : x.copie) for (auto &q : y) named.insert({q.core, q.r}); }
-            for (auto &x : e.m.p.scambi) for (auto &q : x.dest) named.insert({q.core, q.r});
-            for (size_t i = 0; i < e.m.p.init.size(); i++) for (auto &[r, value] : e.m.p.init[i]) if (!named.count({(int)i, r})) constants.push_back({(int)i, r, value});
+            std::set<std::pair<int, int>> written;  // by an instruction, a word from another FPGA, the host, or named
+            for (auto &i : e.m.p.em) if (i.op == SEND) written.insert({i.dest_i, i.rd}); else if (i.op != NOP && i.op != LST && i.op != XSEND) written.insert({i.core, i.rd});
+            for (auto &x : e.m.p.scambi) for (auto &q : x.dest) written.insert({q.core, q.r});
+            for (auto &x : e.m.p.ingressi) for (auto &g : x.parole) for (auto &q : g) written.insert({q.core, q.r});
+            for (auto &x : e.m.p.registri) { for (auto &q : x.parole) written.insert({q.core, q.r}); for (auto &g : x.copie) for (auto &q : g) written.insert({q.core, q.r}); }
+            for (int i = 0; i < (int)e.m.p.fc.size(); i++) for (int r = 0; r < e.m.p.R; r++) if (!written.count({i, r})) constants.push_back({i, r, twin->v(i, r)});     // as at the start, 0 too
         }
         if (twin) { twin->V = e.m.V; twin->M = e.m.M; twin->C = e.m.C; }        // from the same state, the same state
         e.cycle();
         if (twin) {
             twin->vcycle();
-            for (auto &[core, r, value] : constants) if (e.m.v(core, r) != value) throw Different{"twin: a constant without a name, register " + std::to_string(r) + " of core " + std::to_string(core)};
+            for (auto &[core, r, value] : constants) if (e.m.v(core, r) != value) throw Different{"twin: a register that nothing writes, " + std::to_string(r) + " of core " + std::to_string(core)};
             for (auto &x : e.m.p.registri) for (auto &q : x.parole) if (e.m.v(q.core, q.r) != twin->v(q.core, q.r)) throw Different{"twin: register " + x.nome};
             size_t i = 0;
             for (auto &x : e.m.p.registri) i += x.parole.size();
@@ -376,7 +378,8 @@ struct Server {
                 if (l.kind == 'm' && ends(e.m.p.memorie[l.at].nome) && (v.empty() || (v[0].line == q.words[i]) == (f != "crossed"))) v.push_back({q.words[i], q.words[i + 1], at, n});
                 at += n;
             }
-            if (v.size() < 2) return;
+            while (v.size() > 1 && std::equal(a.words.begin() + (long)v[0].at, a.words.begin() + (long)(v[0].at + v[0].words), a.words.begin() + (long)v[1].at)) v.erase(v.begin() + 1);
+            if (v.size() < 2) return;                   // only equal words: nothing would change, the next stop is tried
             auto copy = [&](size_t to, size_t from) { std::copy_n(a.words.begin() + (long)v[from].at, v[0].words, a.words.begin() + (long)v[to].at); };
             if (f == "swapped" || f == "crossed") std::swap_ranges(a.words.begin() + (long)v[0].at, a.words.begin() + (long)(v[0].at + v[0].words), a.words.begin() + (long)v[1].at);
             if (f == "double") copy(1, 0);
@@ -426,7 +429,7 @@ struct Server {
                 printf("ENGINE cycles %ld questions %ld seconds %.1f threads %d\n", e.m.k, questions, t, o.threads);
                 if (c) printf("SAME cycles %ld registers %zu (%ld words) memories %zu (%ld words, %ld times) outputs %zu, not in Verilator %ld, constant 0 %zu\n", c->cycles, c->regs.size(), c->words,
                               c->mems.size(), c->memory_words, c->memory_times, c->before.size() - (c->stop >= 0), c->early, c->zero.size());
-                if (twins) printf("TWIN cycles %ld, constants without a name %zu\n", twins, constants.size());
+                if (twins) printf("TWIN cycles %ld, registers that nothing writes %zu\n", twins, constants.size());
                 if (twins != o.twin_n) throw Different{"twin: " + std::to_string(twins) + " cycles of " + std::to_string(o.twin_n)};
                 return 0;
             }
