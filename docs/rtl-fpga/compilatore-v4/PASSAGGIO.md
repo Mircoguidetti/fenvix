@@ -80,7 +80,7 @@ Consiglio: arrivare presto a un chip piccolo con 2 FPGA, scadenze 0, che gira su
 
 **Limiti** (`LIMITI` e i controlli in `core-v4/modello/carica4.py`; i parametri del circuito possono essere diversi)
 - Per FPGA e per verso: 1.024 righe da 64 byte contando le copie (Q = 2) e 64 lotti. Contano anche i lotti dell'host.
-- Un lotto: 255 righe. Raccolta: 4.096 passi, e mai più passi del periodo. **Consegna: 4.096 passi (`NCON`): il compilatore oggi non la controlla**, va aggiunta. Coda degli `XSEND`: 512 valori, da provare con il caricatore.
+- Un lotto: 255 righe. Raccolta: 4.096 passi, e mai più passi del periodo. **Consegna: 4.096 passi (`NCON`): il compilatore oggi non la controlla**, va aggiunta. Coda degli `XSEND`: **256 o 512 valori, secondo come è costruito il circuito** (dal 25/12, `docs/rtl-fpga/fewer-bram/RISULTATI.md`). `QUEUE` in `check_batches.py` è fisso a 512: oltre 256 il programma si compila, ma un circuito da 256 lo rifiuta al caricamento. Oggi il massimo è 72. A3 può farne un'opzione del compilatore: il limite va scelto insieme al circuito, non abbassato per tutti.
 - Cassetta: 256 posti per core. Nel Rocket di quota-scambio 252 registri di rete su 256 sono usati, e i posti arrivano a 250, che è il tetto messo in `scambio.py`: **si è già vicini al bordo.**
 - Con costo 0 e tante righe (vicino al 98 % delle 1.024) il taglio può aggiungere righe e far rifiutare un chip: limite scritto in `LEGGIMI.md`.
 - Con costo maggiore di 0 la ricerca dei tagli cresce con il quadrato dei cicli con invii: 4.000 cicli, 687 MB.
