@@ -1,0 +1,4 @@
+#!/bin/bash
+# The date of the fake world: the real one plus the seconds of the clock, when nobody gives a date.
+for a; do [ "$a" != -d ] || exec /usr/bin/date "$@"; done
+exec /usr/bin/date -d "@$(($(/usr/bin/date +%s) + $(cat "$FAKE_AWS/clock" 2>/dev/null || echo 0)))" "$@"
