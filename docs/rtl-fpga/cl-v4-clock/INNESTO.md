@@ -1,54 +1,38 @@
-# E3: modifiche pronte per i file comuni (25/12/2026)
+# E3: l'innesto nei file comuni (25/12/2026)
 
-**Si fa quando `docs/rtl-fpga/cl-v4-merge/RISULTATI.md` dice in cima che riporto e K1 sono chiusi tutti e due.** Fino ad allora nessuno di questi file si tocca.
-Le modifiche al circuito le fa un programma e sono già provate sui file veri di oggi. Quelle ai comandi AWS sono scelte e scritte qui, ma **non ancora scritte in codice**: K1 può cambiare gli stessi file.
+K1 e il riporto sono chiusi (`docs/rtl-fpga/cl-v4-merge/RISULTATI.md`). Il circuito è innestato (§1). Questo è il disegno dei comandi AWS e dei rapporti (§2 e §3): le scelte sono *decise da Claude, da rivedere*.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** le modifiche al circuito si applicano ai file veri dopo il riporto e danno il circuito provato (`make_rtl.py --check`; i due revisori del terzo giro lo hanno rifatto in una copia, e i file che si rompono sono scritti qui sotto); i posti nominati qui sotto esistono nei file di oggi, letti uno per uno.
-- **NON verificato:** che si applichino ancora dopo K1 (se un testo non c'è più, `make_rtl.py` si ferma e lo dice); tutta la parte AWS, che si prova nell'innesto (prova 9).
+- **Verificato:** il circuito innestato è quello provato, con K1 dentro (lint, prove brevi, Yosys; quelle lunghe girano su GitHub); i testi del kit AWS nominati qui, letti nel kit al commit c0671419.
+- **NON verificato:** che il vero Vivado legga i nomi dei registri come Yosys: non c'è Vivado qui. Per questo il controllo gira dentro la sintesi e la ferma.
 
-## 1. Circuito
-| File comune | Che cosa cambia | Da dove |
-| --- | --- | --- |
-| `core-v4-shell/rtl/fnxk_{cross,control,flush,crossing,clock}.sv`, `fnxk_clock_cfg.vh` | file nuovi, copiati uguali | `cl-v4-clock/rtl/` |
-| `core-v4-shell/fai_ponte.py` | 3 righe in più nella lista `CAMBI`, poi si rifà `fnx4_cl.sv` | lista `BRIDGE` di `cl-v4-clock/make_rtl.py`, tolta la riga del commento |
-| `core-v4-shell/rtl/fnx_cl_f2.sv` | 5 sostituzioni | lista `TOP`, tolta la riga del commento |
-| `core-v4-shell/sorgenti.txt` | i 5 file nuovi dopo lo scambio e prima di `fnx4_per_cl.sv` o `fnx4_cl.sv`, come in `cl-v4-clock/sources.txt` | |
-
-**`make_clock.py` deve scrivere nei file veri** (`core-v4-shell/rtl/fnxk_clock_cfg.vh` e `core-v4-shell/aws/cl_timing_user.xdc`): oggi scrive solo in `cl-v4-clock/`, e il circuito vero resterebbe a 200 mentre i vincoli cambiano.
-
-Dopo l'innesto `cl-v4-clock/make_rtl.py` non genera più niente: controlla solo che i file siano quelli, come ha fatto E2.
+## 1. Circuito (fatto)
+I 5 file `fnxk_*.sv` e `fnxk_clock_cfg.vh` sono in `core-v4-shell/rtl/`, `make_clock.py`, `check_crossings.tcl` e `cl_timing_user.xdc` in `core-v4-shell/aws/`. `fnx4_cl.sv` lo fa `fai_ponte.py`. Il circuito di prima, con K1, è in `cl-v4-clock/frozen/` per il confronto.
 
 ## 2. Comandi AWS (`core-v4-shell/aws/`)
-Si cambiano le liste di `fai_aws.py`, che riscrive gli script. Ogni punto ha un errore da mettere apposta.
-| Che cosa | Dove | L'errore che deve fermare |
-| --- | --- | --- |
-| I file nuovi fra quelli scaricati e in `design/`; l'intestazione `.vh` in `F2` | `FILE`, `DESIGN`, `N` | un file tolto dalla lista |
-| `cl_timing_user.xdc` scaricato e copiato in `build/constraints/` **con questo nome**: `synth_CL_TEMPLATE.tcl` (righe 91-94) legge solo questo e `cl_synth_user.xdc`. La prova prende i nomi **dallo script vero del kit**, non da una lista nostra | passo 3 di `sulla_macchina.sh`; prova in `prova_design.py` | un altro nome |
-| `check_crossings.tcl` scaricato | `FILE` | file assente |
-| Prima di accendere: il circuito ha il passaggio, e i vincoli hanno il clock dei core con la frequenza di `fnxk_clock_cfg.vh` | `CIRCUITO` in `lancia.sh`, e la lista dei fili sul circuito di Yosys | vincoli assenti, vuoti o di un'altra frequenza |
-| Il controllo dei vincoli dopo `synth_design`, dopo `link_design` e prima del piazzamento, e sul circuito finito (`fnxk_check_or_stop MHZ FASE`; `FINITO` solo sull'ultimo; MHZ `off` senza passaggio) | righe aggiunte alle copie degli script del kit sulla macchina, e `rapporti.tcl` | clock tolto dai vincoli: si ferma dopo la sintesi, senza pagare il piazzamento |
-| Il `set_clock_groups` del kit tolto, **solo se la DDR è spenta** | copia di `cl_ddr_timing_aws.xdc:30` sulla macchina | riga rimasta: il controllo si ferma |
-| La riga di `mmcm_cascade.xdc` pronta ma spenta, da accendere se Vivado rifiuta di piazzare il generatore | variabile in `sulla_macchina.sh` | |
-| Il modello del generatore usato nelle prove non deve partire | `CIRCUITO` | `xilinx_models.sv` fra i file |
-| Nessuna IP di Xilinx in più: il generatore è una primitiva scritta nel nostro codice. Il controllo guarda che ogni modulo usato sia nostro, del kit o una primitiva | `prova_design.py`. Il suo guasto alla riga 87 cerca `.rx_pronto(1'b1), .*);`, che cambia: va riscritto | un modulo tolto dai file |
+**La frequenza si dice al lancio, come la taglia, senza un valore di serie: `FNX_MHZ`.** Il passaggio c'è sempre (senza, i core andrebbero a 250 fissi, che è quello che E3 toglie).
+1. `lancia.sh`: `FNX_MHZ` manca, è scritta male, o il generatore non la sa fare: si ferma prima di chiamare AWS (la chiede a `make_clock.py`, lo stesso che gira sulla macchina). Il circuito da spedire deve avere passaggio e generatore, e non il modello di prova `xilinx_models.sv`.
+2. Sulla macchina, passo 1: `make_clock.py --mhz $FNX_MHZ` scrive insieme `fnxk_clock_cfg.vh` (letto dal circuito) e `cl_timing_user.xdc` (letto da Vivado): non possono dire due cose diverse.
+3. Dopo aver creato la CL, il programma nuovo `kit_clock.py` cambia **la copia del kit sulla macchina** e si ferma se un testo non c'è una volta sola:
+   - mette i vincoli nel file che `synth_fnx_cl_f2.tcl` legge, preso da quello script;
+   - toglie il `set_clock_groups` di `cl_ddr_timing_aws.xdc` (senza la DDR il suo secondo gruppo è vuoto, e un gruppo solo vale "staccato da tutti gli altri clock", UG903: nasconderebbe il passaggio), e solo se nel nostro top `EN_DDR = 0`;
+   - mette il controllo dei vincoli dopo `synth_design` e, nel collegamento, prima di `opt_design`: se fallisce Vivado si ferma lì, senza pagare il piazzamento.
+4. `rapporti.tcl`: lo stesso controllo sul circuito finito, con gli scarti fra i bit (`FINISHED`) se è instradato. Se fallisce conta come errore: la regola non decide.
+5. Se Vivado rifiuta di piazzare il generatore: `FNX_MMCM_CASCADE=1` accende la riga di `mmcm_cascade.xdc` che il kit tiene spenta. Di serie è spenta.
+
+**Prova nuova, `prova_clock.py`:** prende la cartella che `sulla_macchina.sh` lascia nel kit vero, legge il circuito con Yosys, poi **esegue gli script veri del kit** (`synth_fnx_cl_f2.tcl`, `build_level_1_cl.tcl`) in Tcl con i comandi di Vivado finti. Guarda la frequenza del generatore nella rete, quella del registro 0x34 e quella dei vincoli contro quella chiesta. Errori messi apposta: vincoli assenti, vuoti, con un altro nome o di un'altra frequenza; riga del kit rimasta; controllo non messo; file tolto; generatore di una IP che lo script non legge; circuito con una frequenza diversa.
 
 ## 3. Rapporti e regola del 95 %
-Con due clock il conto di oggi non va più bene in tre punti (*deciso da Claude, da rivedere*; prima di scriverlo passa da gstack):
-1. **Lo scambio ha il suo clock.** Oggi `exchange` è nella classe "scambio", quindi entra in C, il clock della strada B. Con due clock deve solo tenere 250 MHz: numero a parte nella riga della regola, come `memoria=`. In C restano raccolta e consegna.
-2. **Il tetto non è più 250 per i core.** Vivado smette di migliorare un percorso quando tiene la frequenza chiesta: a 200 MHz richiesti ogni pezzo si conta al più 200, se no si confrontano numeri che Vivado non ha cercato di alzare.
-3. **I percorsi si cercano su tutti e due i clock**, e quelli del passaggio (`u_crossing`, `u_clock`) sono un pezzo nuovo, `passaggio`. Quelli fra i due clock hanno il loro limite e non entrano nel conto.
+1. **Ogni percorso si classifica sul suo clock.** `generale` cerca i 20.000 arrivi peggiori da `clk_core` a `clk_core` e quelli da `clk_main_a0` a `clk_main_a0`. I percorsi fra i due non entrano nei conti: li guarda il controllo del punto 4 di §2.
+2. **`aws=`, numero nuovo:** il peggiore sul clock di AWS (lo scambio, il lato AWS del passaggio, la shell). Deve tenere 250. Non entra in S, oggi, scambio, né nel clock vero dei core. Se è sotto 250 `regola.py` dice che quel circuito non si può usare e che si corregge lì: non è un motivo per la strada B, che lo avrebbe uguale.
+3. **`scambio=` resta raccolta e consegna**, più il lato core del passaggio (pezzo nuovo `passaggio`), che anche la B avrebbe. `host=` resta il ponte e la porta, che ora vanno al clock dei core.
+4. **Il tetto è la frequenza chiesta** (`clock=` nella riga della regola), non più 250: Vivado smette di migliorare un percorso quando la tiene. `S`, `oggi`, `scambio`, `memoria`, `host` si contano al più quella; `aws` al più 250. Se tutto la tiene, `regola.py` dice che il numero è un minimo: per sapere se si va più veloci serve una sintesi con una frequenza più alta. Così un "V4" vale **fino alla frequenza chiesta**, e lo scrive.
+5. Una riga senza `clock=` (la sintesi del 24/12) si legge come prima, con 250.
+6. Un errore del passaggio (vincoli mancanti, frequenza costruita diversa) conta in `errori=`: il programma non decide.
 
-File: `rapporti.tcl` (`PEZZI`, `pezzo`, `classe`, `generale`, `regola`), `prova_rapporti.py`, `regola.py`, e §4 di `docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md`. **La tabella "Cosa si fa" non si tocca:** `regola.py --prova` la confronta parola per parola.
+File: `rapporti.tcl`, `prova_rapporti.py`, `regola.py`, §4 di `docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md`. **La tabella "Cosa si fa" non si tocca.**
 
 ## 4. Contratto e prove
-- `docs/rtl-fpga/contratti/CL.md` §2: registro 0x34, 0x30 che svuota le code, bit 2 **e bit 4** di 0x08 che contano anche le scritture ferme prima del passaggio (usano lo stesso segnale del ponte), e la regola "dopo ogni DMA si legge 0x34", **con la sua eccezione**: un clock che si ferma con il segnale di aggancio ancora alto non si vede in 0x34, si vede solo perché le letture non rispondono, quindi l'host deve avere un tempo massimo. La mappa per l'host (`fnx_cl_mappa.h`) è di H1: si scrive nel contratto che manca.
-- `lab/rtl-fpga/cl-v4-exchange/`: `bench/cl_cores.py` con i due clock; `bench/reset_bench.cpp` con l'ingresso nuovo del ponte `write_ahead` a 0 (se no resta a caso e la prova `reset` fallisce); `run_faults.py`, dove i guasti 99 e 153 non trovano più il loro testo; `lint.sh`, `space.py`, `sources.txt`; `.github/workflows/cl-v4-exchange.yml` se cambia la cache o la lista. Le nostre prove restano in `cl-v4-clock/`.
-- **Prova 1b (passaggio spento = E2) e `measure_crossing.py`:** oggi confrontano con i file veri di `core-v4-shell/rtl/`, che dopo l'innesto sono i nostri. Il termine di paragone diventa una copia ferma del circuito di prima dell'innesto, con K1 dentro, in `cl-v4-clock/frozen/`, controllata con lo sha256 come fa `cl-v4-exchange/frozen/`. Senza, la prova confronterebbe il circuito con sé stesso.
-- `core-v4-shell/`: `banco/banco_ponte.cpp` con `write_ahead` a 0, come fa già `cl-v4-clock/bench/bridge_tests.py`; `prove_ponte.py`; `lint_f2.sh`. `banco/macchina_finta.sv` non cambia: sta sotto il ponte. Poi, `stima_yosys.py`.
-
-## 5. Ordine e prova 9
-1. `git pull`; `make_rtl.py --check` dice quali file ha cambiato K1; si rifanno le due liste se serve.
-2. Circuito, poi prove 1, 3, 4, 6, 8 con K1 dentro.
-3. Comandi AWS e rapporti: `fai_aws.py --controlla`, `prova_rapporti.py`, `test_aws_finto.sh`, `test_macchina.sh`, `prova_design.py`, `regola.py --prova`.
-4. Contratto e piano della sintesi. gstack e revisore esterno fino a zero critici e alti. Poi `claude/agenti`.
+- `docs/rtl-fpga/contratti/CL.md` §2: registro 0x34, 0x30 che svuota le code, bit 2 **e bit 4** di 0x08 che contano anche le scritture ferme prima del passaggio, e la regola "dopo ogni DMA si legge 0x34", **con la sua eccezione**: un clock che si ferma con il segnale di aggancio ancora alto non si vede in 0x34, si vede solo perché le letture non rispondono, quindi l'host deve avere un tempo massimo. La mappa per l'host (`fnx_cl_mappa.h`) è di H1: si scrive nel contratto che manca.
+- `cl-v4-exchange/` prova il top vero con un clock solo (`CROSSING=0`, uguale ciclo per ciclo a prima); gli stessi programmi con i due clock girano in `cl-v4-clock/`.
+- Prova 9: `fai_aws.py --controlla`, `prova_rapporti.py`, `test_aws_finto.sh`, `test_macchina.sh`, `prova_design.py`, `prova_clock.py`, `regola.py --prova`, e le prove 1, 3, 4, 6, 8 sui file veri. gstack e revisore esterno fino a zero critici e alti. Poi `claude/agenti`.

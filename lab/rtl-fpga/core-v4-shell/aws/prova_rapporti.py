@@ -8,7 +8,8 @@
    quelli ricalcolati qui. Il finto si comporta come UG835 e UG894: con -quiet un errore non si vede, e una raccolta di più di 500
    oggetti non si può trasformare in lista. Poi i casi storti: DCP mancanti, una ricerca che fallisce, un registro sconosciuto, un gruppo
    sbagliato, il tempo che finisce a metà.
-3. La shell di AWS, che nella rete di Yosys non c'è, con celle scritte a mano: resta nella classe host, anche quando parla con lo scambio.
+3. I due clock: i core a 200 MHz, lo scambio e la shell (che nella rete di Yosys non c'è: celle scritte a mano) a 250, il passaggio metà e metà. Un percorso sul
+   clock di AWS cambia solo aws=, uno da un clock all'altro niente. Il controllo del passaggio qui è finto: quello vero lo provano cl-v4-clock/aws/try_constraints.py e prova_clock.py.
 4. Il conto dei core e delle URAM, anche con un core o una memoria in meno, e il confronto con la taglia chiesta: diversa è un errore.
 5. Le stesse prove con rapporti.tcl rotto apposta (GUASTI): devono fallire tutte.
 
@@ -23,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +38,8 @@ YOSYS = os.environ.get('FNX_YOSYS', '/home/claude/strumenti/venv-yosys/bin/yowas
 TCLSH = os.environ.get('FNX_TCLSH', '/home/claude/strumenti/inst-tcl/bin/tclsh8.6')
 AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 CL, PREF = 'WRAPPER/CL/', 'WRAPPER/CL/u_fnx/'
+STUB_MMCM = os.path.join(RADICE, 'lab/rtl-fpga/cl-v4-clock/bench/netlist_stubs.sv')      # the generator of the clock is a primitive of the chip
+CHIESTI = 200                                                   # MHz of the cores; the clock of AWS is at 250
 TCL = os.path.join(QUI, 'rapporti.tcl')
 
 # modulo -> pezzo, oppure {segnale: pezzo}. st_*[2] (la fine della ALU) è a parte: vedi atteso()
@@ -49,7 +53,8 @@ MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_age
             **dict.fromkeys('k_av k_fine k_j0'.split(), 'passo'),
             **dict.fromkeys('d_req d_we d_avvio d_core d_addr d_wd r_req r_we r_avvio r_addr r_wd r_letto r_rd a_reg b_reg a_ack b_ack b_riga h_ack h_rd'.split(), 'ponte')}
 TABELLA = {'fnx_cl_f2': 'ponte', 'fnx_cl': 'ponte', 'fnx_macchina': dict.fromkeys('n_req n_we n_addr n_wd m_rst'.split(), 'ponte'),
-           **dict.fromkeys('exchange_shell exchange_skid exchange_ocl_tap fnxs_exchange fnxs_send fnxs_receive'.split(), 'exchange'), 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
+           **dict.fromkeys('exchange_shell exchange_skid exchange_ocl_tap fnxs_exchange fnxs_send fnxs_receive'.split(), 'exchange'),
+           **dict.fromkeys('fnxk_crossing fnxk_control fnxk_flush fnxk_fifo fnxk_cross fnxk_level_in'.split(), 'passaggio'), 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
            'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato', pcnt='stato', attivo='stato', quasi='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
            'fnx_nodo': 'rete', 'rf_diviso_rete256_lutram': 'banco', 'copia_bram_256': 'banco', 'copia_lr_256': 'banco'}
 DA_V4, A_V4 = {'passo', 'cassetta', 'coda', 'altro'}, {'stato', 'passo', 'emissione', 'cassetta', 'coda', 'altro'}
@@ -57,7 +62,7 @@ CONTANO = ('solo_v4', 'oggi', 'scambio')
 COME_OGGI = {'banco', 'alu', 'stadi', 'rete', 'errori'}
 MEMORIE = ('memoria', 'programma')
 # la shell di AWS, che nella rete di Yosys non c'è: tutto quello che non sta in CL, e il blocco SH_DDR che il top contiene
-SHELL = ('WRAPPER/IO_SHIM/sh_ocl/awaddr_q_reg[3]', 'WRAPPER/IO_SHIM/u_exchange_like/x_reg', 'static_sh/SH/pcie/x_reg[1]', 'WRAPPER/CL/SH_DDR/ddr/x_reg[2]_rep', 'boot_reg')
+SHELL = ('WRAPPER/IO_SHIM/sh_ocl/awaddr_q_reg[3]', 'WRAPPER/IO_SHIM/u_exchange_like/x_reg', 'static_sh/SH/pcie/x_reg[1]', 'WRAPPER/CL/SH_DDR/ddr/x_reg[2]_rep', 'static_sh/u_clock/x_reg', 'boot_reg')
 # rapporti.tcl rotto apposta: (che cosa, testo, testo rotto)
 GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $nome]} { return exchange }\n', ''),
           ('il programma non è un pezzo', '  programma "$CORE[reg im]" \\\n', ''),
@@ -65,12 +70,22 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('SH_DDR come se fosse nostro', ' && ![string match SH_DDR/* $n]', ''),
           ('la memoria pesa sulla v4', '{ return memoria }', '{ return solo_v4 }'),
           ('il numero della memoria non esce', 'set mem [mhz ', 'set mem ? ;# [mhz '),
-          ('la shell sparisce da host', 'tieni PEGGIO $vero', 'tieni PEGGIO $c'),
+          ('il passaggio non è un pezzo', '  if {[regexp {^(?:.*/)?CL/(?:u_crossing|u_clock)/} $nome]} { return passaggio }\n', ''),
+          ('il passaggio tutto al clock dei core', ' && [get_clocks -quiet -of_objects $c] ne "clk_core"', ' && 0'),
+          ('il passaggio tutto al clock di AWS', ' && [get_clocks -quiet -of_objects $c] ne "clk_core"', ''),
+          ('i percorsi fra i due clock nel conto', '-max_paths 20000 -nworst 1 -setup -from $clk -to $clk', '-max_paths 20000 -nworst 1 -setup -to $clk'),
+          ('il clock di AWS non si guarda', 'clk_main_a0 lato_aws ', ''),
+          ('il clock di AWS è quello dei core', 'clk_main_a0 lato_aws ', 'clk_core lato_aws '),
+          ('i core si contano fino a 250', 'min($CHIESTI, $m)', 'min(250.0, $m)'),
+          ("l'host si conta fino a 250", 'min($CHIESTI, $host)', 'min(250.0, $host)'),
+          ('i vincoli sbagliati non sono un errore', '  if {[llength $male]} { error "il passaggio', '  if {0} { error "il passaggio'),
+          ('un ritardo del passaggio non si dice', '[llength $tardi] ? "lento"', '0 ? "lento"'),
+          ('il passaggio di un circuito solo piazzato', '  if {![string match post_route* $circuito]} { return }\n', ''),
           ('i percorsi delle URAM non si cercano', 'REF_NAME =~ SRL* || REF_NAME =~ URAM*}', 'REF_NAME =~ SRL*}'),
           ('una URAM per pezzo, comunque', 'incr uram($k,$p)', 'set uram($k,$p) 1'),
           ('i core sono sempre quelli chiesti', '|core contati=[array size core]', '|core contati=4'),
           ('la taglia costruita copiata dal comando', '|contati [array size core] core, $trovati con', '|contati $chiesti core, $con con'),
-          ('una taglia diversa non è un errore', '  if {[llength $male]} { error', '  if {0} { error'),
+          ('una taglia diversa non è un errore', '  if {[llength $male]} { error "il circuito', '  if {0} { error "il circuito'),
           ('un core in più o in meno va bene', '$c != ($k < $chiesti)', '0'),
           ('ogni core con le stesse memorie', '($m >> $k) & 1 ? $dati : 0', '$d'),
           ('una URAM di dati, comunque', 'max(1, $parole / 16384)', '1'),
@@ -82,6 +97,17 @@ def atteso(modulo, segnale, indice=None):
         return 'alu'
     t = TABELLA[modulo]
     return t if isinstance(t, str) else t[segnale]
+
+
+def clock(cella):
+    """il clock di una cella: del passaggio metà e metà, a caso ma sempre uguale; rapporti.tcl lo chiede a Vivado"""
+    core = zlib.crc32(cella.encode()) & 1 if '/u_crossing/' in cella else '/u_fnx/' in cella
+    return 'clk_core' if core else 'clk_main_a0'
+
+
+def fra(percorsi, quale):
+    """i percorsi che partono e arrivano su quel clock"""
+    return [x for x in percorsi if {clock(x[0].rpartition('/')[0]), clock(x[1].rpartition('/')[0])} == {quale}]
 
 
 def classe(da, a):
@@ -101,9 +127,9 @@ def registri():
     with tempfile.TemporaryDirectory() as t:
         file = [os.path.join(RADICE, f) for f in fai_aws.FILE if '/aws/' not in f]
         for f in [*file, *(os.path.join(AWS, x) for x in ('hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv', 'hdk/common/shell_stable/design/interfaces/cl_ports.vh',
-                                                         'hdk/cl/examples/CL_TEMPLATE/design/cl_id_defines.vh'))]:
+                                                         'hdk/cl/examples/CL_TEMPLATE/design/cl_id_defines.vh')), STUB_MMCM]:
             shutil.copy(f, t)
-        r = subprocess.run([YOSYS, '-Q', '-T', '-p', 'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 -GNX=2 -GNY=2 sh_ddr.stub.sv '
+        r = subprocess.run([YOSYS, '-Q', '-T', '-p', 'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 -GNX=2 -GNY=2 sh_ddr.stub.sv netlist_stubs.sv '
                             + ' '.join(os.path.basename(f) for f in file if f.endswith(('.sv', '.v'))) + '; proc; write_json a.json'], cwd=t, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-2000:] + r.stderr[-2000:])
@@ -166,7 +192,12 @@ set LIMITE 500
 rename concat concat_vero
 proc concat {args} { foreach a $args { if {[llength $a] > 500 && $::LIMITE != 0} { error "\[Common 17-736\] raccolta di [llength $a] oggetti" } }; return [concat_vero {*}$args] }
 proc get_pblocks {args} { return pblock_CL }
-proc get_clocks {args} { if {$::GUASTO eq {clock}} { error finto }; if {$::GUASTO eq {no clock}} { return {} }; return clk_main_a0 }
+proc get_clocks {args} { if {$::GUASTO eq {clock}} { error finto }; if {$::GUASTO eq {no clock}} { return {} }
+  if {[set i [lsearch $args -of_objects]] >= 0} { return [dict get $::CLK [lindex $args $i+1]] }; return [lindex $args end] }
+rename source source_vero
+proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel 1 [list source_vero $f]] }
+  if {![file exists $f]} { error "manca $f" }
+  proc fnxk_check {mhz} { if {$mhz != 200} { return "chiesti<$mhz>" }; return $::MALE }; proc fnxk_late {} { return $::TARDI } }
 proc report_utilization {args} { set fd [open [lindex $args end] w]; puts $fd "| finto |"; close $fd }
 proc report_timing_summary {args} { if {$::GUASTO eq {tempi}} { error finto }; set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
 proc get_cells {args} { global REF
@@ -196,12 +227,15 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
   if {[lsearch $args -setup] < 0} { error "manca -setup" }
   set max [lindex $args [expr {[lsearch $args -max_paths] + 1}]]
   set da {}; set a {}
-  if {[set i [lsearch $args -from]] >= 0} { foreach c [lindex $args $i+1] { dict set da $c 1 }; foreach c [lindex $args $i+3] { dict set a $c 1 } }
+  set clk {}
+  if {[set i [lsearch $args -to]] >= 0 && [lindex $args $i+1] in {clk_core clk_main_a0}} { set clk [lindex $args $i+1]; set da_clk [expr {[lsearch $args -from] >= 0 ? [lindex $args $i-1] : {}}]
+  } elseif {[set i [lsearch $args -from]] >= 0} { foreach c [lindex $args $i+1] { dict set da $c 1 }; foreach c [lindex $args $i+3] { dict set a $c 1 } }
   if {$GUASTO ne "" && [dict size $a] && [string match $GUASTO [lindex [dict keys $a] 0]]} {
     if {[lsearch $args -quiet] >= 0} { return {} }; error "ricerca finta fallita" }
   set r {}; set n 0
   foreach p $ORD { lassign $p x y
     set y2 [file dirname $y]
+    if {$clk ne {} && ([dict get $::CLK $y2] ne $clk || $da_clk ni [list {} [dict get $::CLK [file dirname $x]]])} { incr n; continue }
     if {[dict size $da] && !([dict exists $da [file dirname $x]] && [dict exists $a $y2])} { incr n; continue }
     if {![info exists visto($y2)]} { set visto($y2) 1; lappend r p$n; if {[llength $r] >= $max} break }
     incr n }
@@ -209,17 +243,20 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
 '''
 
 
-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f'):
-    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera"""
+def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f', male=(), tardi=()):
+    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera. `male`, `tardi`: quello che dice il controllo del passaggio"""
     with tempfile.TemporaryDirectory() as t:
         for d in dcp:
             with open(os.path.join(t, f'fnx_cl_f2.fnx.{d}.dcp'), 'w') as f:
                 f.write('ROTTO' if d in rotti else 'x')
         with open(os.path.join(t, 'avvio.tcl'), 'w') as f:
+            core = set(fra(percorsi, 'clk_core'))
             graffe = lambda x: '{' + x + '}'
-            f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset STRADE {graffe(strade)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset ORD {\n'
-                    + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} 4.000' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
-                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia}]\nsource {tcl}\n')
+            f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset STRADE {graffe(strade)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset CLK {\n'
+                    + '\n'.join(f'{graffe(n)} {clock(n)}' for n in {*cell, *(x.rpartition('/')[0] for p in percorsi for x in p[:2])}) + '\n}\nset ORD {\n'
+                    + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} {4 + ((a, b, s) in core):.3f}' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
+                    + f'set MALE [list {" ".join(map(graffe, male))}]\nset TARDI [list {" ".join(map(graffe, tardi))}]\n'
+                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia} {CHIESTI}]\nsource {tcl}\n')
         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
@@ -230,25 +267,25 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
         return righe
 
 
-def mhz(slack):
-    return 1000 / (4 - slack)
+def mhz(slack, periodo=1000 / CHIESTI):
+    return 1000 / (periodo - slack)
 
 
 def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegato tutto'):
     """rifà i conti dai percorsi e li confronta con le righe."""
     r1 = lambda x: f'{x:.1f}'
+    aws = min((s for _a, _b, s in fra(percorsi, 'clk_main_a0')), default=None)
+    percorsi = fra(percorsi, 'clk_core')
     peggio = {}
     for a, b, s in percorsi:
         da, arr = pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]]
         c = classe(da, arr)
-        if 'shell' in (da, arr):                                # la vede solo l'altra strada
-            continue
         for k in ((c, arr), (c,)):
             peggio[k] = min(peggio.get(k, 99), s)
     arrivi, primi = {}, {}                                      # l'altra strada vede di ogni arrivo solo il percorso peggiore
     for a, b, s in sorted(percorsi, key=lambda x: x[2]):
         da, arr = pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]]
-        arrivi.setdefault(b, ('shell' if 'shell' in (da, arr) else classe(da, arr), s))
+        arrivi.setdefault(b, (classe(da, arr), s))
     for c, s in arrivi.values():
         primi[c] = min(primi.get(c, 99), s)
     for (c, *arr), s in peggio.items():
@@ -259,7 +296,7 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
             riga = [x for x in righe if x.startswith(f'FNX|generale|{c}|')]
             assert len(riga) == 1 and f'slack_ns={primi[c]:.3f}|' in riga[0], (c, primi[c], riga)
     # le tre ricerche dell'host
-    gruppi = {'ponte -> macchina': lambda d, a: d == 'ponte' and a not in ('ponte', 'shell'), 'macchina -> ponte e porta': lambda d, a: d not in ('ponte', 'shell') and a in ('ponte', 'porta'),
+    gruppi = {'ponte -> macchina': lambda d, a: d == 'ponte' and a != 'ponte', 'macchina -> ponte e porta': lambda d, a: d != 'ponte' and a in ('ponte', 'porta'),
               'dentro il ponte': lambda d, a: d == a == 'ponte'}
     for nome, vale in gruppi.items():
         v = [s for a, b, s in percorsi if vale(pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]])]
@@ -270,20 +307,20 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
     prima = {c: primi.get(c) for c in CONTANO}
     finale = {c: min([primi.get(c, 99)] + [s for (k, *arr), s in peggio.items() if arr and k == c and arr[0] not in falliti]) for c in CONTANO}
     minore = lambda *x: min((y for y in x if y is not None), default=None)
-    host = minore(primi.get('host'), primi.get('shell'))
-    host = (host, minore(host, peggio.get(('host',))))
+    host = (primi.get('host'), minore(primi.get('host'), peggio.get(('host',))))
     mem = (primi.get('memoria'), minore(primi.get('memoria'), *(s for (k, *arr), s in peggio.items() if arr and k == 'memoria' and arr[0] not in falliti)))
     for v, h, m, riga in zip((prima, finale), host, mem, regola):
         assert riga.endswith('|' + circuito), (circuito, riga)
         if None in v.values():
             assert 'manca la classe' in riga, riga
             continue
-        s, oggi, scambio = (min(250, float(r1(mhz(v[c])))) for c in CONTANO)
+        s, oggi, scambio = (min(CHIESTI, float(r1(mhz(v[c])))) for c in CONTANO)
         c = min(oggi, scambio)
-        h, m = ('?' if x is None else f'{min(250, float(r1(mhz(x)))):.1f}' for x in (h, m))
+        h, m = ('?' if x is None else f'{min(CHIESTI, float(r1(mhz(x)))):.1f}' for x in (h, m))
+        a = f'{min(250, float(r1(mhz(aws, 4)))):.1f}'
         if falliti:                                             # con una ricerca fallita può mancare anche un percorso dell'host
             h = riga.partition('|host=')[2].partition('|')[0]
-        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|memoria={m}|host={h}|conto_pezzi={100 * min(s, c) / c:.2f}%|conto_severo={100 * s / oggi:.2f}%|'
+        vuole = f'|clock={CHIESTI}.0|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|memoria={m}|host={h}|aws={a}|passaggio={'ok' if 'post_route' in circuito else '?'}|conto_pezzi={100 * min(s, c) / c:.2f}%|conto_severo={100 * s / oggi:.2f}%|'
         assert vuole in riga, (vuole, riga)
     return regola[1].removesuffix('|' + circuito)
 
@@ -355,17 +392,26 @@ def disegno(pezzo, seme, tcl=TCL):
     return per, cell, percorsi, righe, esito
 
 
-def shell(pezzo, percorsi, tcl=TCL):
-    """un percorso della shell scritto a mano, più lento di tutti: è `host` che lo dice, e nessun altro numero cambia"""
-    cella = {p: next(n for n in pezzo if pezzo[n] == p) for p in ('exchange', 'ponte', 'shell')}
+def due_clock(pezzo, percorsi, tcl=TCL):
+    """un percorso scritto a mano, più lento di tutti: sul clock di AWS cambia aws= e nessun altro numero, da un clock all'altro niente. E quello che dice il controllo del passaggio"""
+    cella = {p: next(n for n in pezzo if pezzo[n] == p) for p in ('exchange', 'shell')}
+    cella |= {k: next(n for n in pezzo if pezzo[n] == 'passaggio' and '/u_crossing/' in n and clock(n) == k) for k in ('clk_core', 'clk_main_a0')}
     numeri = lambda righe: dict(x.split('=') for x in next(r for r in righe if r.startswith('FNX|regola|finale|')).split('|')[3:-1])
     cell = tipi(pezzo, random.Random(2)) | {x.rpartition('/')[0]: 'FDRE' for p in percorsi for x in p[:2] if '_uram_' not in x}
     prima = numeri(corri(cell, percorsi, tcl=tcl))
-    for da, a in (('exchange', 'shell'), ('shell', 'exchange'), ('shell', 'ponte'), ('ponte', 'shell'), ('shell', 'shell')):
+    for da, a in (('exchange', 'shell'), ('shell', 'exchange'), ('shell', 'shell'), ('exchange', 'clk_main_a0'), ('clk_main_a0', 'clk_core'), ('clk_core', 'clk_main_a0')):
         righe = corri(cell, percorsi + [(cella[da] + '/C', cella[a] + '/D', -9.0)], tcl=tcl)
-        dopo = numeri(righe)
-        assert dopo == {**prima, 'host': f'{mhz(-9.0):.1f}'}, (da, a, prima, dopo)
-        assert any(x.startswith('FNX|generale|shell|') and 'slack_ns=-9.000|' in x for x in righe), (da, a)
+        solo_aws = 'clk_core' not in (da, a)
+        assert numeri(righe) == prima | ({'aws': f'{mhz(-9.0, 4):.1f}'} if solo_aws else {}), (da, a, prima, numeri(righe))
+        assert any(x.startswith('FNX|percorso|aws|') and 'slack_ns=-9.000|' in x for x in righe) == solo_aws, (da, a)
+    tutti = numeri(corri(cell, [(a, b, 0.5) for a, b, _s in percorsi], tcl=tcl))      # tutto più veloce del chiesto: conta il chiesto, 250 per AWS
+    assert [tutti[k] for k in ('clock', 'S', 'oggi', 'scambio', 'memoria', 'host', 'aws')] == [f'{CHIESTI}.0'] * 6 + ['250.0'], tutti
+    righe = corri(cell, percorsi, tcl=tcl, male=('un filo senza limite', 'x' * 400))
+    assert 'FNX|passaggio|sbagliato|un filo senza limite' in righe and numeri(righe) == {**prima, 'passaggio': '?', 'errori': '1'} and ended(righe) == 'unreadable', righe
+    righe = corri(cell, percorsi, tcl=tcl, tardi=('un percorso in ritardo',))
+    assert 'FNX|passaggio|in ritardo|un percorso in ritardo' in righe and numeri(righe) == {**prima, 'passaggio': 'lento'} and ended(righe) is None, righe
+    righe = corri(cell, percorsi, tcl=tcl, dcp=('post_place',), tardi=('una stima',))
+    assert numeri(righe)['passaggio'] == '?' and not any('una stima' in x for x in righe), righe
 
 
 def memorie(pezzo, percorsi, tcl=TCL):
@@ -408,7 +454,8 @@ def memorie(pezzo, percorsi, tcl=TCL):
         nx, ny, parole, maschera = chiesta.split()
         assert taglia == f'FNX|taglia_costruita|chiesti {int(nx) * int(ny)} core, {int(maschera, 16).bit_count()} con la memoria di {parole} parole|contati {quanti} core, {contate} URAM', taglia
         assert detto in male and bool(detto) == bool(male), (detto, male)
-    assert dice(cell, '2 2 16384')[2] == 'taglia chiesta non passata'
+    assert dice(cell, '2 2 16384 -')[2] == 'taglia chiesta non passata'
+    assert ended(corri(cell, percorsi, tcl=tcl, taglia='2 2 16384')) == 'unreadable'       # una misura in meno: anche la frequenza si perde
     n = next(n for n in cell if n.endswith('/x_w_reg'))
     assert any('URAM in un altro pezzo: coda' in x for x in dice({**cell, n: 'URAM288'})[0])
 
@@ -419,7 +466,7 @@ def main():
     # 1. i nomi, uno per uno
     nomi(pezzo)
     conti = collections.Counter(atteso(m, s) for _n, m, s in regs)
-    assert set(conti) | {'altro'} == {'ponte', 'exchange', 'alu', *DA_V4, *A_V4, *MEMORIE, 'stadi', 'banco', 'rete', 'errori', 'raccolta', 'consegna', 'porta'}, conti
+    assert set(conti) | {'altro'} == {'ponte', 'exchange', 'alu', *DA_V4, *A_V4, *MEMORIE, 'stadi', 'banco', 'rete', 'errori', 'raccolta', 'consegna', 'porta', 'passaggio'}, conti
     print(f'nomi: {len(regs)} registri e memorie da Yosys, {len(pezzo)} nomi alla Vivado, tutti nel pezzo atteso: {dict(conti)}')
 
     # 2. percorsi a caso
@@ -428,8 +475,8 @@ def main():
     assert len({x[-1] for x in fatti}) == 6
     per, cell, percorsi, righe, _ = fatti[-1]
     print(f'percorsi: 6 disegni a caso, {len(percorsi)} percorsi ciascuno: S, C, i peggiori di ogni pezzo e i conti sono quelli ricalcolati')
-    shell(pezzo, percorsi)
-    print('shell: un percorso suo cambia host e nessun altro numero')
+    due_clock(pezzo, percorsi)
+    print('due clock: un percorso di AWS cambia aws e nessun altro numero, uno fra i due clock niente; vincoli sbagliati sono un errore, un ritardo si dice')
     memorie(pezzo, percorsi)
     print('memorie: core e URAM contati, anche con un core, una memoria dei dati o una del programma in meno')
 
@@ -439,10 +486,12 @@ def main():
         with open(TCL) as f:
             testo = f.read()
         assert testo.count(vecchio) == 1, (nome, testo.count(vecchio))
-        with tempfile.NamedTemporaryFile('w', suffix='.tcl') as f:
-            f.write(testo.replace(vecchio, nuovo))
-            f.flush()
-            for prova in (lambda: nomi(pezzo, f.name), lambda: disegno(pezzo, 0, f.name), lambda: memorie(pezzo, percorsi, f.name), lambda: shell(pezzo, percorsi, f.name)):
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(os.path.join(QUI, 'check_crossings.tcl'), d)
+            rapporti = os.path.join(d, 'rapporti.tcl')
+            with open(rapporti, 'w') as f:
+                f.write(testo.replace(vecchio, nuovo))
+            for prova in (lambda: nomi(pezzo, rapporti), lambda: disegno(pezzo, 0, rapporti), lambda: memorie(pezzo, percorsi, rapporti), lambda: due_clock(pezzo, percorsi, rapporti)):
                 try:
                     prova()
                 except AssertionError:

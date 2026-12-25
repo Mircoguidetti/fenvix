@@ -40,11 +40,12 @@ ok    a set_false_path on the rows: FNXK CROSSING WRONG (fake): 593 of the 2670 
 ok    a wire that goes round the queues: FNXK CROSSING WRONG (fake): a crossing without a limit: u_crossing/g_queues.u_control/st_reg[0] -> u_crossing/g_queues.u_control/in_reset_reg ()
 ok    registers with other names: FNXK CROSSING WRONG (fake): only 0 receiving registers and 2538 bits of rows: names have changed
 ok    no ASYNC_REG: FNXK CROSSING WRONG (fake): without ASYNC_REG: u_crossing/g_queues.u_flush/u_done/u_in/settled_reg[0]
-ok    the skew not met on the finished circuit: FNXK CROSSING WRONG (fake): the bits of a pointer are too far apart: see report_bus_skew
-ok    no report of the skew on the finished circuit: FNXK CROSSING WRONG (fake): report_bus_skew says nothing
+ok    the skew not met on the finished circuit: FNXK CROSSING LATE: the bits of a pointer are too far apart: see report_bus_skew
+ok    a crossing that arrives late on the finished circuit: FNXK CROSSING LATE: slack -0.001 ns from clk_main_a0 to clk_core: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0]
+ok    no report of the skew on the finished circuit: FNXK CROSSING LATE: report_bus_skew says nothing
 ok    write_xdc that writes nothing, with the file of the last stage still there: FNXK CROSSING WRONG (fake): write_xdc does not give back the constraints
 ok    the delay limit at 400 ns: FNXK CROSSING WRONG (fake): a crossing with a limit of 400.0 ns, not 4.0: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0]
 ok    the delay limit of the rows at 5 ns: FNXK CROSSING WRONG (fake): a crossing with a limit of 5.0 ns, not 4.0: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0]
 ok    the skew limit at 400 ns: FNXK CROSSING WRONG (fake): no limit of 4.0 ns on the skew of the pointer u_tx/u_w
 ok    a limit without -datapath_only: FNXK CROSSING WRONG (fake): a crossing without a limit: u_crossing/g_queues.u_ask/mem_reg_0_31_0_13 -> u_crossing/g_queues.u_ask/out_reg[0] (MaxDelay Path 4.000ns)
-ALL PASSED: 49 cases
+ALL PASSED: 50 cases

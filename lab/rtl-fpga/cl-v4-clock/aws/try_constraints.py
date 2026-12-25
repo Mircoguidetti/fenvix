@@ -81,6 +81,7 @@ def main():
             'registers with other names': dict(xdc=xdc, cells=drop(r'/meta_reg', '/first_reg'), mhz='200'),
             'no ASYNC_REG': dict(xdc=xdc, cells=drop(r'^(cell \S+/settled_reg\S* \S+) 1$', r'\1 0'), mhz='200'),
             'the skew not met on the finished circuit': dict(xdc=xdc, cells=cells, mhz='200', extra='set finished 1; set skew_slack "Slack (VIOLATED) : -3.217ns"'),
+            'a crossing that arrives late on the finished circuit': dict(xdc=xdc, cells=cells, mhz='200', extra='set finished 1; set path_slack -0.001'),
             'no report of the skew on the finished circuit': dict(xdc=xdc, cells=cells, mhz='200', extra='set finished 1; set skew_slack ""'),
             'write_xdc that writes nothing, with the file of the last stage still there': dict(xdc=xdc, cells=cells, mhz='200', extra='set write_xdc_fails 1; close [open fnxk_constraints_in_use.xdc a]'),
             'the delay limit at 400 ns': dict(xdc=xdc.replace('datapath_only 4.000', 'datapath_only 400.000'), cells=cells, mhz='200'),
@@ -89,8 +90,8 @@ def main():
             'a limit without -datapath_only': dict(xdc=xdc.replace(' -datapath_only', ''), cells=cells, mhz='200'),
         }.items():
             rc, out = run(d, 'fault', **args)
-            wrong = [x for x in out.splitlines() if 'CROSSING WRONG' in x]
-            say(rc == 1 and bool(wrong), f'{what}: {wrong[0] if wrong else out[-200:]}')
+            wrong = [x for x in out.splitlines() if re.search('CROSSING (WRONG|LATE)', x)]
+            say(rc == 1 and bool(wrong) and ('LATE' in wrong[0]) == ('finished' in what), f'{what}: {wrong[0] if wrong else out[-200:]}')
     lines.append(f'{"ALL PASSED" if all(good) else "NOT PASSED"}: {len(good)} cases')
     print(lines[-1])
     if a.save:

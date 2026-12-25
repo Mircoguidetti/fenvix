@@ -1,10 +1,11 @@
 # Is the passage between the two clocks of the CL constrained as it must be? To be asked in Vivado on the design as it is now, at every stage: after
 # the synthesis, after link_design and before the placement, and on the finished circuit. It looks at the timing engine and at the cells, not at the
 # text of a constraints file. cl-v4-clock/aws/try_constraints.py runs it on the Yosys netlist with a fake Vivado, and sees it fail.
-#   fnxk_check MHZ ?FINISHED?   returns the list of what is wrong, empty if nothing is. MHZ: what the cores must run at. FINISHED 1: routed, so
-#      the skew must also be met: no other report of Vivado says it (UG906). Before that the delays are only estimates
-#      MHZ `off`: built without the crossing (make_clock.py --crossing 0), there must be no trace of it
-#   fnxk_check_or_stop MHZ STAGE ?FINISHED?   prints it, and stops with an error if it is not empty
+#   fnxk_check MHZ   returns the list of what is wrong, empty if nothing is. MHZ: what the cores must run at, or `off`: built without the crossing
+#      (make_clock.py --crossing 0), there must be no trace of it
+#   fnxk_check_or_stop MHZ STAGE   prints it, and stops with an error if it is not empty
+#   fnxk_late   only on the routed circuit, before that the delays are estimates: the list of the limits that are there and are not met. No other report of
+#      Vivado says it for the skew (UG906)
 # Names have a prefix when the CL is inside the shell (WRAPPER/CL/...): everything is looked for with * in front.
 
 set fnxk_limit 4.0                                            ;# ns: LIMIT of make_clock.py
@@ -15,7 +16,7 @@ proc fnxk_cells {pattern} {
   return [get_cells -quiet -hierarchical -filter "NAME =~ $pattern && REF_NAME =~ FD*"]
 }
 
-proc fnxk_check {mhz {finished 0}} {
+proc fnxk_check {mhz} {
   global fnxk_limit fnxk_queues
   set wrong {}
   set q {*u_crossing/g_queues.}
@@ -75,16 +76,26 @@ proc fnxk_check {mhz {finished 0}} {
       if {!$good} { lappend wrong "no limit of $fnxk_limit ns on the skew of the pointer $name/$p" }
     }
   }
-  if {$finished} {
-    set report [report_bus_skew -return_string]
-    if {![regexp {[Ss]lack} $report]} { lappend wrong "report_bus_skew says nothing" }
-    if {[regexp {VIOLATED} $report]} { lappend wrong "the bits of a pointer are too far apart: see report_bus_skew" }
-  }
   return $wrong
 }
 
-proc fnxk_check_or_stop {mhz stage {finished 0}} {
-  set wrong [fnxk_check $mhz $finished]
+proc fnxk_late {} {
+  set late {}
+  foreach {a b} {clk_main_a0 clk_core clk_core clk_main_a0} {
+    set paths [get_timing_paths -from [get_clocks $a] -to [get_clocks $b] -nworst 1 -max_paths 1]
+    if {![llength $paths]} { lappend late "no path from $a to $b" }
+    foreach p $paths {
+      if {[get_property SLACK $p] eq "" || [get_property SLACK $p] < 0} { lappend late "slack [get_property SLACK $p] ns from $a to $b: [get_property STARTPOINT_PIN $p] -> [get_property ENDPOINT_PIN $p]" }
+    }
+  }
+  set report [report_bus_skew -return_string]
+  if {![regexp {[Ss]lack} $report]} { lappend late "report_bus_skew says nothing" }
+  if {[regexp {VIOLATED} $report]} { lappend late "the bits of a pointer are too far apart: see report_bus_skew" }
+  return $late
+}
+
+proc fnxk_check_or_stop {mhz stage} {
+  set wrong [fnxk_check $mhz]
   if {[llength $wrong]} {
     foreach w $wrong { puts "FNXK CROSSING WRONG ($stage): $w" }
     error "the crossing between the two clocks is not constrained ($stage): stop"

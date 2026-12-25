@@ -7,6 +7,7 @@ set core_name clk_out_auto
 set exceptions {}
 set skews {}
 set skew_slack "Slack (MET) :  1.0ns"
+set path_slack 0.5
 set groups 0
 set f [open $cells_file]
 while {[gets $f line] >= 0} {
@@ -40,6 +41,7 @@ proc create_generated_clock {args} {
 proc get_clocks {args} {
   array set o [options $args {-of_objects} {-quiet}]
   if {[info exists o(-of_objects)]} { return [lsort -unique [lmap c $o(-of_objects) { set k $::clock_of($c); if {$k eq "clk_core" && $::core_period <= 0} continue; set k }]] }
+  if {$o(rest) eq {clk_main_a0}} { return clk_main_a0 }
   if {$o(rest) eq {} || $o(rest) ne $::core_name} { return {} }
   return clk_core
 }
@@ -51,6 +53,7 @@ proc get_property {name object} {
     STARTPOINT_PIN { return [lindex $object 0] }
     ENDPOINT_PIN { return [lindex $object 1] }
     EXCEPTION { return [lindex $object 2] }
+    SLACK { return $::path_slack }
     REQUIREMENT { return [expr {[regexp {Path ([0-9.]+)ns} [lindex $object 2] -> ns] ? $ns : 4.0}] }
     default { fail "property $name not known" }
   }
@@ -90,4 +93,5 @@ proc get_timing_paths {args} {
 if {$extra ne ""} { source $extra }
 source $xdc
 source $check
-if {[catch {fnxk_check_or_stop $mhz "fake" [info exists finished]} e]} { puts $e; exit 1 }
+if {[catch {fnxk_check_or_stop $mhz "fake"} e]} { puts $e; exit 1 }
+if {[info exists finished] && [llength [set late [fnxk_late]]]} { foreach x $late { puts "FNXK CROSSING LATE: $x" }; exit 1 }
