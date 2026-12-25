@@ -282,5 +282,5 @@ Il codice rispettava già tutte queste regole: il rilievo era che si potevano to
 Bassi: corretti i numeri e le frasi sbagliate; i tre guasti presi solo con i semi di serie hanno ora un caso fisso; i due rami che salvano chip validi hanno i loro semi in `rimedi`; il limite delle memorie quasi piene è nel LEGGIMI.
 
 ## 5. Cosa resta
-1. **La seconda parte.** Lotti, ordine degli invii e maschera delle memorie per la sintesi ci sono, in revisione (`RISULTATI-lotti-invii.md`). `XRCV`, scadenze e formato v4 aspettano il risultato della sintesi di prova.
+1. **La seconda parte.** Lotti, ordine degli invii e maschera delle memorie per la sintesi ci sono e sono chiusi (`RISULTATI-lotti-invii.md`). `XRCV`, scadenze e formato v4 sono il lavoro A3 (`PASSAGGIO.md`).
 2. **N = 4 è provvisorio**: è il parametro `--memorie-ogni`, si cambia senza toccare il codice.

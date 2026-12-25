@@ -11,7 +11,7 @@ Tutto sta in `lab/rtl-fpga/compilatore-v4/`: non c'è più codice da ricostruire
 | Pezzo | Dove | Stato |
 | --- | --- | --- |
 | Prima parte | `RISULTATI-compilatore-v4.md`, rapporti `gstack/20`-`35b` | chiusa: giri 19 e 20 puliti |
-| Lotti e ordine degli invii | `RISULTATI-lotti-invii.md`, piano `PIANO-lotti-invii.md` | chiusi: giri 22 e 23 puliti (`gstack/35`-`38b`) |
+| Lotti e ordine degli invii | `RISULTATI-lotti-invii.md`, piano `PIANO-lotti-invii.md` | chiusi: giri 22 e 23 puliti (`gstack/35`-`38b`); riletture finali pulite (`39`-`40b`) |
 | Prove lunghe | `.github/workflows/compiler-v4.yml` | in corso; partono cambiando `github/run.txt` |
 
 ## Il prossimo passo, in ordine

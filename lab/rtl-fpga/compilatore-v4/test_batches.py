@@ -429,10 +429,11 @@ def cuts(s):
     r = random.Random(s)
     receivers = range(1, r.randint(1, 3) + 1)
     many = s % 40 in (6, 21)                                  # many cycles, as in a large program; the second ones with short batches and cost 0
+    full = s % 20 == 13                                       # almost a batch for each cycle, cost 0
     cycles = sorted(r.sample(range(0, r.choice([12, 60, 400])), r.randint(8 if s % 10 == 3 else 1, 10)) if not many else r.sample(range(400), r.randint(20, 40)))
     sends, slot = [], 0
     for t in cycles:
-        for c in range(r.choice([1, 1, 2, 20, 45] if s % 4 != 1 else [1, 3, 5, 7] if many else [1, 16, 32, 32, 45])):      # with short batches: rows exactly full
+        for c in range(r.choice([1, 1, 2, 20, 45] if s % 4 != 1 else [1, 3, 5, 7] if many else [20, 45, 45] if full else [1, 16, 32, 32, 45])):      # with short batches: rows exactly full
             sends.append((t, c, slot, tuple(sorted(r.sample(receivers, r.randint(1, len(receivers)))))))
             slot += 1
     r.shuffle(sends)
@@ -440,8 +441,8 @@ def cuts(s):
     if many:
         most, cost = r.randint(2, 3), Fraction(0) if s % 4 == 1 else cost or Fraction(47, 10)
     elif s % 10 == 3:                                         # up to the most that the option accepts
-        most, cost = 5 + s // 10 % 3, Fraction(0) if s % 4 == 1 else cost
-    if s % 6 == 5:                                            # the largest numbers that the options accept
+        most, cost = 5 + s // 20 % 3, Fraction(0) if full else cost
+    if s % 6 == 5 and not full:                               # the largest numbers that the options accept
         far = r.choice([1, 10**5])
         sends, cycles = [(t * far, *x) for t, *x in sends], [t * far for t in cycles]
         cost = r.choice([Fraction(1753731343, 10**9), Fraction(r.randint(1, 10**9), 10**9), Fraction(10**12 - 1, 10**9)])
@@ -475,7 +476,7 @@ def cuts(s):
     count['best cuts'] += 1
     count['a batch too long: never, by cutting more'] += limit < 255 and not best[0] and look(cycles[-1:])[0]
     count['a batch too long: always'] += best[0]
-    count['more than 4 groups needed, with cost 0'] += not cost and best[2] > 4
+    count['7 groups needed, with cost 0'] += not cost and best[2] == 7
     count['more than one group'] += len(mine) > 1
     count['many cycles'] += many and len(mine) > 1
     count['many cycles, with cost 0'] += many and len(mine) > 1 and not cost
@@ -1011,7 +1012,7 @@ TESTS = {
                                  'weights looked at after a round of fixes', 'weights looked at after a partition changed by the fixes')),
     'same': (same_as_today, 200, ('same program',)),
     'cuts': (cuts, 3000, ('more than one group', 'fewer groups than allowed, and cost > 0', 'cuts by pair: compared',
-                            'a batch too long: never, by cutting more', 'a batch too long: always', 'a batch too long: cut, with cost 0', 'more than 4 groups needed, with cost 0', 'many cycles',
+                            'a batch too long: never, by cutting more', 'a batch too long: always', 'a batch too long: cut, with cost 0', '7 groups needed, with cost 0', 'many cycles',
                             'many cycles, with cost 0')),
     'roads': (roads, 3000, ('the road of the period', 'the road of today', 'the same period: the road of today',
                              'X = 0: as today, whatever the periods are')),

@@ -21,19 +21,19 @@ same: 5 s
        30  refused both times
       170  same program
    all that is needed happened
-cuts: 4 s
-      331  a batch too long: always
-      168  a batch too long: cut, with cost 0
-      308  a batch too long: never, by cutting more
+cuts: 11 s
+        9  7 groups needed, with cost 0
+      379  a batch too long: always
+      148  a batch too long: cut, with cost 0
+      260  a batch too long: never, by cutting more
      3000  best cuts
       894  cuts by pair: compared
        66  cuts by pair: earlier by more than 5 %
       128  cuts by pair: would end earlier
-     1133  fewer groups than allowed, and cost > 0
+     1087  fewer groups than allowed, and cost > 0
       140  many cycles
        41  many cycles, with cost 0
-       14  more than 4 groups needed, with cost 0
-     1365  more than one group
+     1300  more than one group
    all that is needed happened
 roads: 0 s
       764  X = 0: as today, whatever the periods are
