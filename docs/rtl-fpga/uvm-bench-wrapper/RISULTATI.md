@@ -1,0 +1,41 @@
+# Banco UVM di riferimento sul nostro guscio: risultati (25/12/2026)
+
+@@ESITO@@
+
+Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chiama il motore; **impronta** = un numero calcolato da tutte le porte a ogni ciclo: due corse con la stessa impronta hanno avuto gli stessi valori su tutte le porte.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato, facendo girare tutto:** la tabella qui sotto. I file sono in `lab/rtl-fpga/uvm-bench-wrapper/results/`; `check_results.py` li rilegge uno per uno, e `check_results_test.py` lo prova con 58 file sbagliati apposta: li trova tutti.
+- **NON verificato:**
+  - **la velocità del motore.** Qui il motore è un programma in C++ che imita quello vero, dentro lo stesso computer. I tempi della prova 6 dicono quanto costa il guscio così, e non vanno mai citati come velocità del prodotto;
+  - lr10 (97 core) e il 5×5 sul guscio: solo il chip a 6 core;
+  - lo stato interno del chip bit per bit. Il confronto a ingressi a caso di `genera.py` legge tutti i 13.607 registri e le 775 memorie, ma salta i bit che in Verilator sono X, cioè mai scritti: ne ha confrontati davvero fra l'1% e il 4%. Le prove 2b, 3 e 4c confrontano le uscite, tutte e a ogni ciclo;
+  - 8.000 cicli nel confronto di `genera.py`, il valore di serie: qui 1.000 per corsa, perché quello legge lo stato in Python;
+  - gli `assert` del chip. Il banco di riferimento li spegne già (`ASSERT_VERBOSE_COND`, `STOP_COND` a 0), quindi mancano dai due lati allo stesso modo: il convertitore non ha dovuto buttare niente (0 operazioni);
+  - i 313 avvisi del convertitore, tutti di tipo H6 (un indice che può uscire dalla memoria). Accettati con `--accetta-rapporto`: nessuna prova li ha visti contare, ma non è una dimostrazione.
+
+## Le prove
+@@TABELLA@@
+
+## Da sapere
+- **Prove 1a e 1b: i due programmi sono lo stesso file, byte per byte.** Verilator toglie i 6 fili `z`, perché nessuno li legge (1c), e dal chip originale e dalla copia esce lo stesso programma. È una prova più forte di "12 su 12", ma vuol dire che quelle corse non potevano venire diverse.
+- **Con 2, 4 e 8 agenti il chip fa le stesse cose** a parità di seme: gli agenti dei core guardano soltanto. Cambia che cosa si controlla, non il traffico.
+- **I 7 guasti sono riscritti da noi:** la scelta è un ingresso del chip, perché il convertitore rifiuta la forma del banco. La copia con il contatore dà le stesse 32 righe già salvate dal banco; tolto il contatore non cambia nient'altro.
+- **`genera.py` non è cambiato.** `genera_fast.py` lo lancia e cambia solo come si rilegge lo stato del chip in Verilator, ricontrollando ogni 50 cicli con la funzione originale. Senza, il confronto sarebbe durato ore.
+- **Memoria:** generare questo guscio arriva a circa 10 GB. Due insieme non stanno in 16 GB: il primo tentativo è stato fermato dal sistema per questo.
+- **Guscio buono:** lo script `wrapper.sh` è stato cambiato mentre girava e la sua ultima riga si è persa. `genera.py` era arrivato in fondo: stampa il resoconto solo a lavoro finito, e quello stampato è uguale a quello nel file.
+- **Correzioni da fare in `genera.py`:** @@GENERA@@
+
+## Revisioni
+| Che cosa | Giro | gstack | Revisore esterno |
+| --- | --- | --- | --- |
+| Piano | 1 | NON PULITO 0/1/3/2 | PULITO 0/0/3/2 |
+| Piano | 2 | PULITO 0/0/1/3 | (lo stesso revisore nuovo ha seguito la skill) |
+| Script | 1 | NON PULITO 0/1/2/2 | NON PULITO 0/1/3/3 |
+| Script | 2 | PULITO 0/0/2/4 | PULITO 0/0/2/4 |
+@@REV@@
+
+Numeri: critici / alti / medi / bassi. Tutti i rilievi sono corretti. I rapporti sono in `gstack/`. gstack è clonato e non installato, e Codex non c'è: il secondo parere è sempre un'altra istanza di Claude, con solo i file e la domanda.
+
+## Rifare tutto
+`chips.sh` fa le quattro copie, `wrapper.sh` i gusci, `build.sh` le costruzioni, `runs.sh` e `random_runs.sh` le corse, `compare.py` e `reference.py` i confronti, `defects.sh` la prova 5, `timing.py` la 6. Le 32 corse di 4c sono in `.github/workflows/uvm-bench-wrapper.yml`. Il chip non ha licenza: lui, i gusci e i log interi non sono nel repository.

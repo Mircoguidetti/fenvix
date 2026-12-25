@@ -56,7 +56,7 @@ def right():
         '4a-reference.txt': read('3x3-faults.txt'),
         '4b-copies.txt': faults(0) + side('fcount', 'fault') + [end + '32 of 32'], '4c-wrapper.txt': faults(1) + side('fault', 'faults')[1:] + [end + '32 of 32'],
         '4c-lines.txt': [f'{x} {y}' for x in ('chip', 'wrapper') for y in read('3x3-faults.txt')],
-        '5-defects.txt': [f'{x} | FAIL | agents 8 | seed 1 | +MAX_CYCLES=200000 | no end | errors 3 fatal 0 warnings 0 | [DATA] 3 | exit 0 | engine 900 of 900 cycles | '
+        '5-defects.txt': [f'{x} | FAIL | agents 8 | seed 1 | +MAX_CYCLES=200000 | no end | errors 3 4 fatal 0 0 warnings 0 0 | [DATA] 3 | exit 0 | engine 900 of 900 cycles | '
                           f'{"every cycle" if x == "late" else "DEFECT cycles 1"}' for x in ('late', 'mem_address', 'mem_data', 'core_port')] + side('orig', 'good')[1:],
         '6-timing.txt': ['load before: 0.10; cycles 2000 and 12000; microseconds of processor per cycle', CHIP['orig'], HASH['good']] + [
             f'agents {n} | chip 1, 2, 3 median 2 | wrapper 4, 5, 6 median 5 | wrapper / chip 2.5' for n in (1, 8)]}
@@ -131,7 +131,7 @@ WRONG = {
     'another end cycle': change('3-lines.txt', 14, 'at cycle ', 'at cycle 1'),
     'the lines of the wrapper are the ones of nobody': lambda f: f.__setitem__('4c-lines.txt', f['4c-lines.txt'][:32]),
     'the faults rewritten act another number of times': change('4a-reference.txt', 8, 'applied 5491', 'applied 5490'),
-    'a defect that the bench does not see': change('5-defects.txt', 2, 'errors 3', 'errors 0'),
+    'a defect that the bench does not see': change('5-defects.txt', 2, 'errors 3 4', 'errors 0 0'),
     'a defect that never acted': change('5-defects.txt', 1, 'cycles 1', 'cycles 0'),
     'a defect tried with one agent': change('5-defects.txt', 1, 'agents 8', 'agents 1'),
     'a defect run that ran out of time': change('5-defects.txt', 1, 'exit 0', 'exit 124'),

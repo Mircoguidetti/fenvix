@@ -14,7 +14,8 @@ for d in late mem_address mem_data core_port; do
   fi
 done
 for d in late mem_address mem_data core_port; do echo "$d"; done | HEX=$HEX O=$O HERE=$HERE xargs -P "${PAR:-3}" -I{} bash -c 'echo "8 1 +MAX_CYCLES=200000" | bash "$HERE/runs.sh" "$O/{}" "$HEX"'
+# paste: a run stopped by too many errors can print its report more than once, and run.sh then writes more numbers, on more lines
 for d in late mem_address mem_data core_port; do
-  echo "$d | $(sed 's/ | walltime [^|]*//' "$O/$d/lines/"*) | engine $(sed -n 's/^guscio FnxTop: \([0-9]*\) Vcycle$/\1/p' "$O/$d/logs/"*) of $(sed -n 's/^FP end \([0-9]*\) .*/\1/p' "$O/$d/logs/"*) cycles | $(grep -h '^DEFECT' "$O/$d/logs/"* || echo 'every cycle')"
+  echo "$d | $(cat "$O/$d/lines/"* | paste -sd' ' | sed 's/ | walltime [^|]*//') | engine $(sed -n 's/^guscio FnxTop: \([0-9]*\) Vcycle$/\1/p' "$O/$d/logs/"*) of $(sed -n 's/^FP end \([0-9]*\) .*/\1/p' "$O/$d/logs/"*) cycles | $(grep -h '^DEFECT' "$O/$d/logs/"* || echo 'every cycle')"
 done
 echo "side B: $(cat "$O/late/wrapper.txt")"

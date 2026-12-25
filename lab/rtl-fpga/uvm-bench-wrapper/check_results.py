@@ -188,10 +188,10 @@ def main(folder, reference):
     d = [r.split(' | ') for r in x[:-1]]
     need([r[0] for r in d] == ['late', 'mem_address', 'mem_data', 'core_port'], '5: not the defects of the plan')
     for r in d:
-        m = re.fullmatch(r'(\w+) \| FAIL \| agents 8 \| seed 1 \| \+MAX_CYCLES=200000 \| .* \| errors (\d+) fatal (\d+) warnings \d+ \| .*\| exit 0 \| engine (\d+) of (\d+) cycles \| (.*)', ' | '.join(r))
+        m = re.fullmatch(r'(\w+) \| FAIL \| agents 8 \| seed 1 \| \+MAX_CYCLES=200000 \| .* \| errors ([\d ]+) fatal ([\d ]+) warnings [\d ]+ \| .*\| exit 0 \| engine (\d+) of (\d+) cycles \| (.*)', ' | '.join(r))
         need(m is not None, f'5: {r[0]}: not as asked')
         if m:
-            need(int(m.group(2)) + int(m.group(3)) > 0, f'5: {r[0]}: the bench does not see it')
+            need(max(map(int, (m.group(2) + ' ' + m.group(3)).split())) > 0, f'5: {r[0]}: the bench does not see it')
             need(m.group(4) == m.group(5) != '0', f'5: {r[0]}: not all the cycles were of the engine')
             need(m.group(6) == ('every cycle' if r[0] == 'late' else 'DEFECT cycles 1'), f'5: {r[0]}: not wrong in the cycles of the plan')
     bad |= proof('5 a fault put in the wrapper is seen by the bench')
