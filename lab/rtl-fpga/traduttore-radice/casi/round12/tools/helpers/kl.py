@@ -1,5 +1,5 @@
-"""kl.py LISTFILE|OUTCOME [write]: known rows of a list "file top" or with this outcome, judged now in the default mode; write: new outcomes in known.tsv"""
-import sys,os,collections; F='/home/claude/fenvix/lab/rtl-fpga/traduttore-radice/front'; sys.path.insert(0,F); sys.setrecursionlimit(20000); os.chdir(F)
+"""kl.py LISTFILE|OUTCOME [write]: known rows of a list "file top" or with this outcome, judged now (after env.sh: against -O0 too); write: new outcomes in known.tsv"""
+import sys,os,collections; F=os.environ.get('FENVIX','/home/claude/fenvix')+'/lab/rtl-fpga/traduttore-radice/front'; sys.path.insert(0,F); sys.setrecursionlimit(20000); os.chdir(F)
 import check; from concurrent.futures import ThreadPoolExecutor
 P=F+'/../casi/known.tsv'; lines=open(P).read().splitlines(); R=[l.split('\t') for l in lines if not l.startswith('#')]
 w=sys.argv[1]; want={tuple(l.split()[:2]) for l in open(w)} if os.path.exists(w) else None

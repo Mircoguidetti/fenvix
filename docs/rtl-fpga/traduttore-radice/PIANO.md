@@ -5,7 +5,7 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
-> **Stato al 25/12/2026, 07:08 UTC: ci sono difetti noti ancora aperti, e manca un giro di revisione pulito.** Le prime undici letture del giro 12 non erano pulite e i loro rilievi sono corretti. **La dodicesima (1 critico, 7 alti) non è pulita e non è ancora corretta**: `PASSAGGIO.md`.
+> **Stato al 25/12/2026, 08:50 UTC: ci sono difetti noti ancora aperti, e manca un giro di revisione pulito.** Le prime undici letture del giro 12 non erano pulite e i loro rilievi sono corretti. **La dodicesima (1 critico, 7 alti) non è pulita e non è ancora corretta**: `PASSAGGIO.md`.
 > A che punto è ogni cosa: `CONSEGNA.md`. Finché il giro 12 non è pulito gli "0 sbagliati in silenzio" qui sotto valgono per i circuiti provati, non per il Verilog in generale.
 
 ## Cosa ha verificato / cosa NON ha verificato

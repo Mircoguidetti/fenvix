@@ -1,9 +1,9 @@
 import sys,os,hashlib,re
-sys.path[:0]=[sys.argv[1], "/home/claude/fenvix/lab/rtl-fpga/traduttore-radice/casi/a-caso"]
+sys.path[:0]=[sys.argv[1], os.environ.get("FENVIX","/home/claude/fenvix")+"/lab/rtl-fpga/traduttore-radice/casi/a-caso"]
 sys.setrecursionlimit(20000)
 import check,netlist,tree,tempfile,shutil
 from concurrent.futures import ProcessPoolExecutor
-C="/home/claude/fenvix/lab/rtl-fpga/traduttore-radice/casi/"
+C=os.environ.get("FENVIX","/home/claude/fenvix")+"/lab/rtl-fpga/traduttore-radice/casi/"
 def one(l):
     f,top,_,clock,defines,_=l.split("\t"); d=tempfile.mkdtemp()
     fs=[os.path.abspath(C+x) for x in f.split(",")]; df=[x for x in defines.split("|") if x]

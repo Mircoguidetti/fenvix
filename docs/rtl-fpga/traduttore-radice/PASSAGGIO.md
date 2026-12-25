@@ -15,8 +15,8 @@ programmi di aiuto, non cambia `front/`. `claude/agenti` non ha ancora niente de
 ## Prima di tutto
 
 1. Leggere, in quest'ordine: `CLAUDE.md` del ramo, `CONSEGNA.md`, `PIANO.md`, `lab/rtl-fpga/traduttore-radice/LEGGIMI.md`, i rapporti `gstack/55`, `56`, `57`.
-2. Installare: `bash lab/rtl-fpga/installa.sh` poi `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054, non modificato). Per la skill: `git clone --depth 1 https://github.com/garrytan/gstack` (qui era il commit `225af30`), cartella `review/`.
-3. Prova che tutto è a posto, da `front/`: `python3 -I by_hand.py` (11 circuiti, 0 differenze dal nostro valore) e `python3 -I known.py 7/160 4` (0 "not as expected").
+2. Installare: `bash lab/rtl-fpga/installa.sh` poi `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054, non modificato). Per la skill: `git clone --depth 1 https://github.com/garrytan/gstack` (qui era il commit `225af30`; un clone nuovo può darne uno più recente, va bene), cartella `review/`.
+3. Prova che tutto è a posto, da `front/`: `python3 -I by_hand.py` (11 circuiti, 0 differenze dal nostro valore) e `python3 -I known.py 7/160 4` (0 "not as expected"; con `FRONT_PLAIN=all` davanti, i primi esiti da riscrivere).
 
 **Il compito, come l'ha scelto Mirco:** togliere gli errori silenziosi del traduttore. È finito quando il giro 12 è pulito, i difetti noti e il circuito sbagliato sono corretti con le prove, e `CONSEGNA.md` è aggiornato.
 **Limiti:** scrivere solo in `lab/rtl-fpga/traduttore-radice/` e `docs/rtl-fpga/traduttore-radice/`; non innestare niente in `converti.py`; Verilator non si modifica; i file di ChiBench dal numero 4.000 in poi (seme 20261223) restano chiusi fino all'esame;
@@ -57,25 +57,29 @@ I tre `.diff` hanno in comune il contatore (9) e la riga di `about` (8): si appl
 - Per leggerla: `mkdir -p /tmp/cr/b3`, poi da `casi/round11/tools/`: `pull.sh 51745653411` (scarica i registri delle parti finite), `tot.py 51745653411` (totali), `bad.sh 51745653411` (righe non uguali). I percorsi `/tmp/cr/b3` sono scritti dentro.
 - **Molte parti saranno "failure" ed è previsto.** È la prima volta che i casi noti si giudicano anche contro `-O0`: circuiti segnati `same` in `known.tsv` diventano `two answers` con un avviso giusto (12 nelle prime 4 parti). Quelle righe
   (`CASE ... | two answers instead of same`) vanno guardate e l'esito in `known.tsv` va riscritto.
-- **Una riga va invece capita:** `round12/pass9/reviewer_b/v_g3_comb.sv` è `unwarned` invece di `two answers`. Non l'ho ancora guardata; somiglia al rilievo 5 (l'avviso c'è, su un'altra variabile).
+  **Da qui in poi gli esiti di `known.tsv` valgono con `FRONT_PLAIN=all`**, come li giudicano `corsa.txt` e `corsa_intera.txt`: dopo averli riscritti, `known.py` da solo (modo normale) darà degli "instead of" che non sono errori. `env.sh` accende `FRONT_PLAIN=all`.
+- **Una riga va invece capita:** `round12/pass9/reviewer_b/v_g3_comb.sv` è `unwarned` invece di `two answers`. È il rilievo 5: con `reviewer_b.diff` torna `two answers` (provato da chi ha riletto questo file). L'esito atteso non va cambiato.
 - Ogni push che cambia `github/corsa.txt` o `github/parti.json` fa partire una corsa nuova e **cancella quella in corso sullo stesso ramo**. I semi usati non si riusano.
 
 ## I prossimi passi, in ordine
 
 1. Leggere quello che la quindicesima corsa ha finito e correggere `known.tsv`.
-2. Correggere i rilievi della tabella; ogni circuito dei revisori va in `known.tsv` con il suo esito (oggi quelli di `pass12/` **non** ci sono; quelli di `pass11/` sì).
-3. Confronto di tutti i casi noti prima e dopo (`snap.sh` e `cmpo.py`, sotto): nessuno deve passare da tradotto a fermato senza un motivo.
+2. Correggere i rilievi della tabella; ogni circuito dei revisori va in `known.tsv` con il suo esito, preso con `FRONT_PLAIN=all` e dopo la correzione (oggi quelli di `pass12/` **non** ci sono; quelli di `pass11/` sì).
+3. Confronto di tutti i casi noti prima e dopo (`snap.sh` e `cmpo.py`, sotto). L'elenco "prima" si fa **prima di toccare il codice**, dopo il punto 1: `/tmp/snap.sh prima`. Nessuno deve passare da tradotto a fermato senza un motivo.
 4. Aggiornare `CONSEGNA.md` e `PIANO.md`, riscrivere `github/corsa.txt` con semi nuovi (`casi/round12/tools/helpers/corsa.py` è quello che ha scritto l'ultima: cambiare il seme), controllo dei segreti sul diff, commit, push: parte la sedicesima corsa.
+   **Permessi, come stanno:** Mirco ha detto il 24/12, nelle istruzioni del progetto, che le macchine gratuite di GitHub Actions si usano senza chiedere ogni volta, e che questo vale sopra `CLAUDE.md`. Il ramo `claude/project-thread-onealv` è quello assegnato alla sessione che ha lavorato
+   qui, non un sì di Mirco scritto a parte: `CLAUDE.md` nomina solo `claude/agenti`. La sessione nuova lavora sul ramo che le viene assegnato, partendo da questo; se non ne ha uno, lo chiede.
 5. Tredicesima lettura: tre revisori **nuovi** che ricevono solo i file e la domanda. La pagina che ricevono è `casi/round12/tools/helpers/reviewers_page.md` (aggiornare numero della lettura, commit di base del diff `2f3b5b1d`, semi). Uno segue la skill `review` completa con
    `--all-specialists`, uno è l'avversario esterno, uno segue `review/specialists/cross-cutting.md`. Ognuno ha la sua cartella con un clone senza remoto.
 6. Si ripete finché tutti dicono `PULITO`. Allora: `github/corsa_intera.txt` copiato in `corsa.txt`, e la corsa intera deve essere a zero (regola sui "no witness" in `PIANO.md`, sezione 4).
-7. **Come si chiude:** `CONSEGNA.md` e `PIANO.md` finali, merge normale in `claude/agenti` e push senza `--force` (Mirco lo ha già autorizzato il 24/12 per i lavori finiti e revisionati), breve messaggio a Mirco con giri, rilievi per voto ed esito dell'ultimo giro.
+7. **Come si chiude:** `CONSEGNA.md` e `PIANO.md` finali, merge normale in `claude/agenti` e push senza `--force` (regola 5 delle istruzioni del progetto, approvata da Mirco il 24/12, per i lavori finiti e revisionati: non sta in un file del repository, quindi va controllato che ci sia anche nelle istruzioni del progetto nuovo), breve messaggio a Mirco con giri, rilievi per voto ed esito dell'ultimo giro.
 8. Dopo, non prima: esame ChiBench (una volta sola), chip interi, tempo su chip grandi, proposta di innesto a Mirco. Chiedere anche a gstack se e quando entrano due cose trovate provando il traduttore su OpenTitan Earl Grey intero
    (`docs/rtl-fpga/opentitan/PIANO.md` su `claude/agenti`): si ferma solo su `$value$plusargs` (23 volte), e gli servono più di 13 GiB di memoria.
 
 ## Programmi di aiuto (`casi/round12/tools/helpers/`)
 
-Sono quelli che usavo da `/tmp`: vanno copiati lì, perché si chiamano fra loro con quei percorsi (`mkdir -p /tmp/n/d /tmp/w/traduttore-radice`). Si lanciano da `front/`, dopo `. /tmp/env.sh`.
+Sono quelli che usavo da `/tmp`: vanno copiati lì (`cp *.py *.sh /tmp/` da quella cartella), perché si chiamano fra loro con quei percorsi. Poi `. /tmp/env.sh`, che crea le cartelle, accende `FRONT_PLAIN=all` e porta in `front/`: si lanciano da lì.
+Se il repository non sta in `/home/claude/fenvix`: `export FENVIX=CARTELLA` prima di `env.sh`.
 
 | File | Cosa fa |
 | --- | --- |
@@ -84,9 +88,9 @@ Sono quelli che usavo da `/tmp`: vanno copiati lì, perché si chiamano fra loro
 | `gn.py GENERATORE SEME...` | riscrive in `/tmp/n/d` un circuito a caso dal suo seme |
 | `red.py FILE TOP ESITO USCITA` | riduce un circuito finché il giudice dice ancora quell'esito (`KEEP="testo"` per tenere un pezzo) |
 | `pass.py FILE TOP` | dice quale passo di Verilator, spento, toglie la differenza con il modello di un cliente |
-| `snap.sh NOME`, `cmpo.py A B` | traduce tutti i casi noti (circa 20 minuti) in `/tmp/o2_NOME.txt`, poi confronta due uscite |
+| `snap.sh NOME`, `cmpo.py A B` | traduce tutti i casi noti (circa 20 minuti) in `/tmp/o2_NOME.txt` con una copia di `front/` (usa `outs2.py`), poi `python3 /tmp/cmpo.py /tmp/o2_A.txt /tmp/o2_B.txt` confronta. Alla fine il file deve avere 6.305 righe; se resta vuoto, guardare `/tmp/o2_NOME.err`. Una copia di `front/` messa altrove ha bisogno di `n5-clock` e `fase1` due cartelle sopra: `snap.sh` fa i collegamenti |
 | `add11.py ELENCO USCITA` | giudica righe nel formato di `known.tsv` e ci scrive l'esito |
-| `un.py`, `kl.py`, `ed.py`, `cp11.py`, `corsa.py`, `doc_piano.py` | quali nomi non hanno avviso; elenchi di casi noti; sostituzioni esatte; copia dei circuiti dei revisori; testo di `corsa.txt`; numeri di righe in `PIANO.md` |
+| `un.py`, `kl.py`, `ed.py`, `corsa.py`, `doc_piano.py` | quali nomi non hanno avviso; rigiudica righe di `known.tsv` (`write` riscrive l'esito); sostituzioni esatte; riscrive `corsa.txt` (**prima** cambiare lì semi, elenco e seconda riga); rimette i numeri di righe in `PIANO.md` |
 
 ## Trappole che non sono scritte altrove
 

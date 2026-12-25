@@ -1,11 +1,11 @@
 # Consegna: togliere gli errori silenziosi del traduttore (25/12/2026)
 
-**In una riga:** i difetti noti sono corretti con le prove, il giro 12 di revisione ha fatto la dodicesima lettura, **non pulita (1 critico, 7 alti), non ancora corretta**, e la quindicesima corsa, corta, gira su GitHub: **non è finito** finché una lettura non dice "pulito" e la corsa non è a zero.
+**In una riga:** i difetti trovati fino all'undicesima lettura sono corretti con le prove; il giro 12 di revisione ha fatto la dodicesima lettura, **non pulita (1 critico, 7 alti), non ancora corretta**, e la quindicesima corsa, corta, gira su GitHub: **non è finito** finché una lettura non dice "pulito" e la corsa non è a zero.
 **Chi riprende il lavoro cominci da `PASSAGGIO.md`.** Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il sì di Mirco e finché è in corso il lavoro UVM.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- Verificato: ogni rilievo dei giri 11 e 12 rifatto da chi scrive il codice prima di correggerlo, e il suo circuito rifatto dopo; i circuiti sono in `casi/known.tsv` con l'esito atteso.
+- Verificato, fino all'undicesima lettura del giro 12 (non per la dodicesima, vedi `PASSAGGIO.md`): ogni rilievo dei giri 11 e 12 rifatto da chi scrive il codice prima di correggerlo, e il suo circuito rifatto dopo; i circuiti sono in `casi/known.tsv` con l'esito atteso.
 - Verificato: i numeri delle corse 5, 6, 7 e 8, letti dai registri di GitHub (`casi/round11/github_runs/totals.txt`, `casi/round12/github_runs/totals.txt`).
 - Verificato: dopo le correzioni della settima lettura i 4.505 casi noti si traducono o si fermano come prima, tranne 22 che ora si fermano con un messaggio, tutti scritti dai revisori o dalle prove a caso per quei difetti; con i circuiti nuovi sono 4.757. Dopo le correzioni dell'ottava lettura nessuno dei 4.757 passa da tradotto a fermato o al contrario; con i 245 dell'ottava lettura sono 5.002. Dopo le correzioni della nona lettura nessuno dei 5.002 passa da tradotto a fermato, uno passa da fermato a tradotto; con i circuiti nuovi sono 5.438. Dopo le correzioni della decima lettura nessuno dei casi di prima passa da tradotto a fermato o al contrario; con i circuiti nuovi sono 5.814. Dopo le correzioni dell'undicesima lettura nessuno dei 5.814 passa da tradotto a fermato o al contrario; due si rompevano, per un nome usato due volte nel codice nuovo: li ha trovati questo confronto, e sono corretti; con i circuiti nuovi sono 6.305. Il confronto intero con Verilator di tutti i casi noti lo fa la corsa.
 - Una corsa vale per il commit che prova: dopo ogni correzione ne serve una nuova, con semi nuovi.
