@@ -30,10 +30,10 @@ index ced03a51..375967f2 100644
      try:
          m = program('a_specchio', 7 + seed, dict(want, DP=6, SENZA_MEM=0b10), 2, CP=128)
 diff --git a/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py b/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py
-index 6708edf5..5e9a81a0 100644
+index 6708edf5..8bf6dc67 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py
 +++ b/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py
-@@ -1,14 +1,19 @@
+@@ -1,11 +1,15 @@
  """The core with program and data in the URAMs, alone: test 2 of docs/rtl-fpga/cl-v4-exchange/PIANO.md. `core-v4/prove4.py` is used from outside with
 -its bench, which compares every write, every output and the whole state with the C++ model. Four circuits:
 +its bench, which compares every write, every output and the whole state with the C++ model. Six circuits:
@@ -50,11 +50,15 @@ index 6708edf5..5e9a81a0 100644
  The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
  import argparse
  import collections
-+import itertools
- import multiprocessing
- import os
- import random
-@@ -29,8 +34,10 @@ import prove4  # noqa: E402
+@@ -23,14 +27,17 @@ LAB = os.path.normpath(os.path.join(ROOT, '..'))
+ BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
+ os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))
+ C4 = os.path.join(LAB, 'core-v4')
+-sys.path[:0] = [ROOT, C4, os.path.join(C4, 'modello'), os.path.join(C4, 'banco')]
++sys.path[:0] = [HERE, ROOT, C4, os.path.join(C4, 'modello'), os.path.join(C4, 'banco')]
+ import make_rtl  # noqa: E402
+ import prove4  # noqa: E402
++import queue_by_cycle  # noqa: E402
  import rtl4  # noqa: E402
  
  RTL = os.environ.get('XCL_RTL')                                       # a folder whose files take the place of the real ones, for the faults
@@ -92,7 +96,7 @@ index 6708edf5..5e9a81a0 100644
  RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= mem[m_ra[2 +: RB]];
          for (int q = 0; q < 4; q++) if (m_we && m_wa < 16'(W) && m_wa[2 +: RB] == m_ra[2 +: RB] && (m_wa[1:0] == 2'(q) || WHOLE)) mem_riga[16*q +: 16] <= 16'($urandom);
  '''),
-@@ -87,8 +112,77 @@ BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n
+@@ -87,8 +112,42 @@ BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n
            '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            if (s[f].chiede')]
  
  
@@ -103,51 +107,16 @@ index 6708edf5..5e9a81a0 100644
 +
 +
 +def most_in_queue(doc, istr, CN, DT):
-+    """The most values in the queue of a core, cycle by cycle, without the tables of the loader and without its sums. At every cycle each core puts its XSEND in
-+    its queue; the collection, one step per cycle, takes the row that the oldest head needs, and with it the heads that go in the same row, at most CN; the place is
-+    free 4 + DT cycles after the step. The steps are those of the first Vcycle on its own, in that order at every Vcycle: a step waits for the values that it
-+    takes and for those of the steps before. Eight Vcycles: the steps end within one, so nothing is behind by more than one"""
++    """the most values in the queue of a core, counted apart from the loader (queue_by_cycle.py)"""
 +    p, worst = prove4.carica4.MV.Programma(doc, istr), 0
 +    for f in range(p.F):
-+        uses, sent = collections.defaultdict(list), {}
++        uses, sent = collections.defaultdict(list), collections.defaultdict(list)
 +        for lot, x in enumerate(x for x in p.lotti if x['da'] == f):
 +            for n, v in enumerate(x['voci']):
 +                uses[v['casella']].append((lot, n // 32))
 +        for (g, c), ii in p.prog.items():
-+            for t, (name, v) in ii.items():
-+                if g == f and name == 'XSEND':
-+                    sent.setdefault(c, []).append((t, v['slot']))
-+        heads = {c: sorted((t, slot, list(uses[slot])) for t, slot in x) for c, x in sent.items()}
-+        steps, t = [], -1
-+        while any(heads.values()):
-+            t += 1
-+            ready = sorted((x[0][0], c) for c, x in heads.items() if x and x[0][0] <= t)
-+            if not ready:
-+                continue
-+            row, taken = heads[ready[0][1]][0][2][0], []
-+            for when, c in ready:
-+                if len(taken) < CN and row in heads[c][0][2]:
-+                    heads[c][0][2].remove(row)
-+                    taken.append((c, when, not heads[c][0][2]))
-+                    if not heads[c][0][2]:
-+                        heads[c].pop(0)
-+            steps.append((max(when for _c, when, _last in taken), [c for c, _when, last in taken if last]))
-+        ready = list(itertools.accumulate((when for when, _c in steps), max))
-+        inside, at, k, free, puts = collections.Counter(), 0, 0, collections.defaultdict(list), collections.defaultdict(list)
-+        for c, x in sent.items():
-+            for t, _slot in x:
-+                puts[t].append(c)
-+        for now in range(8 * p.vcpl if steps else 0):
-+            if at == len(steps):
-+                at, k = 0, k + 1
-+            if ready[at] + k * p.vcpl <= now:
-+                free[now + 4 + DT] += steps[at][1]
-+                at += 1
-+            for c in free.pop(now, ()):
-+                inside[c] -= 1
-+            for c in puts.get(now % p.vcpl, ()):
-+                inside[c] += 1
-+                worst = max(worst, inside[c])
++            sent[c] += [(t, v['slot']) for t, (name, v) in ii.items() if g == f and name == 'XSEND']
++        worst = max(worst, queue_by_cycle.fullest(sent, uses, p.vcpl, CN, DT))
 +    return worst
 +
 +
@@ -172,7 +141,7 @@ index 6708edf5..5e9a81a0 100644
      read = lambda p: open(p, encoding='utf-8').read()
      new = read(make_rtl.file('fnx4_core.sv', RTL))
      to = os.path.join(BUILD, f'core-{circuit}{"-whole" * whole}-{os.getpid()}')
-@@ -101,7 +195,9 @@ def use(circuit, whole=False):
+@@ -101,7 +160,9 @@ def use(circuit, whole=False):
      shutil.copy(os.path.join(C4, 'modello', 'motore4.cpp'), os.path.join(to, 'modello'))
      bench = read(os.path.join(C4, 'banco', 'banco4.cpp'))
      if circuit in OLD:
@@ -183,7 +152,7 @@ index 6708edf5..5e9a81a0 100644
      if circuit == 'random':
          new = make_rtl.change(new, RANDOM, 'the new core')
          if whole:
-@@ -111,6 +207,9 @@ def use(circuit, whole=False):
+@@ -111,6 +172,9 @@ def use(circuit, whole=False):
              f.write(text)
      rtl4.RTL, rtl4.QUI = os.path.join(to, 'rtl'), os.path.join(to, 'banco')
      rtl4._LIB.clear()
@@ -193,7 +162,7 @@ index 6708edf5..5e9a81a0 100644
      return to
  
  
-@@ -150,17 +249,29 @@ def jobs(circuit):
+@@ -150,17 +214,29 @@ def jobs(circuit):
      return [(n, x[0], x[1], x[2] if len(x) > 2 else {}) for n, cases in prove4.prove(1.0).items() for x in cases]
  
  
@@ -226,7 +195,7 @@ index 6708edf5..5e9a81a0 100644
              if e:
                  errors.append(f'{name} {arg}: {e}')
                  if first:
-@@ -178,13 +289,14 @@ if __name__ == '__main__':
+@@ -178,13 +254,14 @@ if __name__ == '__main__':
      a.add_argument('--processes', type=int, default=4)
      a.add_argument('--first', action='store_true', help='stop at the first error')
      a.add_argument('--only', nargs='+', help='these groups')
@@ -484,12 +453,61 @@ index 00000000..dc588ac9
 +        test(a.loader_limit)
 +    except AssertionError as e:
 +        sys.exit(f'WRONG: {e}')
+diff --git a/lab/rtl-fpga/cl-v4-exchange/bench/queue_by_cycle.py b/lab/rtl-fpga/cl-v4-exchange/bench/queue_by_cycle.py
+new file mode 100644
+index 00000000..dae3a980
+--- /dev/null
++++ b/lab/rtl-fpga/cl-v4-exchange/bench/queue_by_cycle.py
+@@ -0,0 +1,43 @@
++"""The most values in the queue of a core, cycle by cycle, without the tables of the loader and without its sums."""
++import collections
++import itertools
++
++
++def fullest(sent, uses, vcpl, CN, DT):
++    """sent: {core: [(cycle, slot)]}, its XSENDs. uses: {slot: [(batch, row)]}, where each value goes, in order. -> the most values in one queue.
++    At every cycle each core puts its XSEND in its queue; the collection, one step per cycle, takes the row that the oldest head needs, and with it the heads
++    that go in the same row, at most CN; the place is free 4 + DT cycles after the step. The steps are those of the first Vcycle on its own, in that order at
++    every Vcycle: a step waits for the values that it takes and for those of the steps before. Eight Vcycles, one right after the other: the steps end within
++    one, so nothing is behind by more than one"""
++    heads = {c: sorted((t, slot, list(uses[slot])) for t, slot in x) for c, x in sent.items()}
++    steps, t = [], -1
++    while any(heads.values()):
++        t += 1
++        ready = sorted((x[0][0], c) for c, x in heads.items() if x and x[0][0] <= t)
++        if not ready:
++            continue
++        row, taken = heads[ready[0][1]][0][2][0], []
++        for when, c in ready:
++            if len(taken) < CN and row in heads[c][0][2]:
++                heads[c][0][2].remove(row)
++                taken.append((c, when, not heads[c][0][2]))
++                if not heads[c][0][2]:
++                    heads[c].pop(0)
++        steps.append((max(when for _c, when, _last in taken), [c for c, _when, last in taken if last]))
++    ready = list(itertools.accumulate((when for when, _c in steps), max))
++    inside, at, k, worst, free, puts = collections.Counter(), 0, 0, 0, collections.defaultdict(list), collections.defaultdict(list)
++    for c, x in sent.items():
++        for t, _slot in x:
++            puts[t].append(c)
++    for now in range(8 * vcpl if steps else 0):
++        if at == len(steps):
++            at, k = 0, k + 1
++        if ready[at] + k * vcpl <= now:
++            free[now + 4 + DT] += steps[at][1]
++            at += 1
++        for c in free.pop(now, ()):
++            inside[c] -= 1
++        for c in puts.get(now % vcpl, ()):
++            inside[c] += 1
++            worst = max(worst, inside[c])
++    return worst
 diff --git a/lab/rtl-fpga/cl-v4-exchange/form.py b/lab/rtl-fpga/cl-v4-exchange/form.py
 new file mode 100644
-index 00000000..5c678a75
+index 00000000..f04dec94
 --- /dev/null
 +++ b/lab/rtl-fpga/cl-v4-exchange/form.py
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,52 @@
 +#!/usr/bin/env python3
 +"""Where the mailbox of a core is and how long its queue is, on the circuit that a tool reads and not in the text. The two are chosen in fnx4_sizes.vh and
 +nowhere else: from there they go down four levels, and a value lost on the way changes nothing in a simulation (the mailbox does the same in LUTs
@@ -513,11 +531,6 @@ index 00000000..5c678a75
 +FORMS = list(itertools.product((256, 512), ('distributed', 'block')))
 +
 +
-+def text_of(x):
-+    """an attribute that comes from a parameter is written as its bits"""
-+    return int(x, 2).to_bytes(len(x) // 8, 'big').decode() if x and re.fullmatch('([01]{8})+', x) else x
-+
-+
 +def built(places, style):
 +    """{core: (places in its queue, attribute of its queue, attribute of its mailbox, words of its mailbox)}"""
 +    with tempfile.TemporaryDirectory(prefix='form-') as d:
@@ -533,7 +546,7 @@ index 00000000..5c678a75
 +        with open(path, 'w', encoding='utf-8') as f:
 +            f.write(text)
 +        cores = prova_design.memorie(prova_design.rete(d))
-+    of = lambda y, name: text_of(y[name]['attributes'].get('ram_style')) if name in y else 'not there'
++    of = lambda y, name: prova_design.testo(y[name]['attributes'].get('ram_style')) if name in y else 'not there'
 +    return {n: (y.get('xf', {}).get('size'), of(y, 'xf'), of(y, 'cas'), y.get('cas', {}).get('size')) for n, y in cores.items()}
 +
 +
@@ -1034,7 +1047,7 @@ index 964325c3..2761cf4b 100644
          exe, seeds, cycles = (bridge.reset_exe(), 2 if quick else 24, 4000000 if quick else 10000000) if group == 'reset' else (bridge.port_exe(), 1 if quick else 4, 1000000 if quick else 5000000)
          res = list(pool.map(bridge.bench, *zip(*[(exe, s, cycles) for s in range(seeds)][k::n]))) if range(seeds)[k::n] else []
 diff --git a/lab/rtl-fpga/cl-v4-exchange/sources.txt b/lab/rtl-fpga/cl-v4-exchange/sources.txt
-index d14587a4..fd28b3ee 100644
+index ddf8bf83..e6c47764 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/sources.txt
 +++ b/lab/rtl-fpga/cl-v4-exchange/sources.txt
 @@ -5,11 +5,11 @@ cl core-v4/rtl/fnx4.vlt 5076fab51bebaa27b401684615c56504cbd7cd498c62511b63815b0e
@@ -1090,6 +1103,18 @@ index d14587a4..fd28b3ee 100644
  bench core-v4/prove_modello.py 91d0bd7029b49acbb37250f5e4bbda0269aba103a25c9519e36340ecb8a99486
  bench exchange-shell/tests/cores.py 76df31581a36219261c19cf72dcdc89bfa66bb293854f9da22861cc63f3721c0
  bench exchange-shell/tests/patches.py e266fa662a6daa92662aba7eb1b55435053d39f13dd24ecac0027a3a39e462fd
+@@ -89,9 +90,9 @@ bench fase3/rtl/fnx_core.sv b5416242f866631104347cef9d68beab97cd2eb613d41eb5d46c
+ bench core-v4/banco/banco4.cpp fdcacc370fa90a70831967e26b988b85bcb577f905ba2af8522fad9b09297756
+ bench core-v4-shell/stima_yosys.py 03a329fa47a0e4154c351be7961cff51453bc70ca07b5c187549210f90c68f2b
+ bench core-v4-shell/tempi_yosys.py a07055e04d38a2d58704ccdbebe0ac2df1de9e45003d78e8f9f1b7e74d65ebbf
+-bench core-v4-shell/regola.py ec6c63484e1ed9b217c0d28e0f017fa092c9e0c295355555dc447dbfbd9571c2
++bench core-v4-shell/regola.py 586911cedfa3bbf88c282d22dd52e11250fd232b23c0795f61b7807eb7cfa02d
+ bench core-v4-shell/sorgenti.txt 24ed8cd72be7e0182296f939e529a0675949f3c64383e0e5435f0e25d5e7c518
+-bench core-v4-shell/aws/prova_rapporti.py 087df7fad41b27b4fcfb8828490f4681b8062346eebeaf17dbd82d5b4e998b11
++bench core-v4-shell/aws/prova_rapporti.py ad0207c2f553db9ad01e438e1c2a4e2b3c580fe61d64b82ab771e72e72308185
+ bench cl-v4-exchange/frozen/e2/fnx4_core.sv 2560866ec294e3ceaded31d18806e1696be5cb0d736a6c438248bf34f64d9b27
+ bench cl-v4-exchange/frozen/e2/fnx4_cl.sv 8634adc581b76adfc3882b6618507c23875710d14f6ebb75e776831071250492
+ bench cl-v4-exchange/frozen/e2/fnx4_per_cl.sv c3b9345903c056d1b56348809e4f62728af9f083915425e50f358f2f0da6ecfd
 diff --git a/lab/rtl-fpga/cl-v4-exchange/space.py b/lab/rtl-fpga/cl-v4-exchange/space.py
 index 382408b2..b77d8774 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/space.py
@@ -1276,11 +1301,28 @@ index 5ecab988..e5601ebd 100644
      'bridge': (SHELL + 'fnx4_cl.sv', "OCL_RST_CORE = 32'h30", "OCL_RST_CORE = 32'h2C", 'the reset of the cores at another address', ('bridge', 'reset', 'full:8')),
      'machine': (SHELL + 'fnx4_per_cl.sv', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'the halves of a word exchanged', ('port', 'mirror:0')),
      'top': (SHELL + 'fnx_cl_f2.sv', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire of the exchange too narrow', ('lint', 'mirror:0')),
+diff --git a/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py b/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py
+index 912ca0b2..3434163e 100644
+--- a/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py
++++ b/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py
+@@ -88,9 +88,9 @@ def main():
+     say(not wrong, f'{len(all_of_them)} masks, tori from 1 x 1 to 20 x 20, 1 core out of 1 to 9: the second way gives {"the same" if not wrong else wrong[:3]}')
+     say(printed == f"2048'h{second(8, 8, 4):x}", f'8 x 8, 1 core out of 4: {printed}')
+     straight = sum(1 << c for c in range(64) if c % 4 == 0)         # the fault: the memories one below the other, without the shift of the rows
+-    jobs = {'8 x 8, 16,384 words': (f'8 8 16384 {second(8, 8, 4):x}', None), '8 x 8, 32,768 words': (f'8 8 32768 {second(8, 8, 4):x}', None),
+-            'fault: the memories one below the other': (f'8 8 16384 {straight:x}', None),
+-            'fault: the top does not use the mask': (f'8 8 16384 {second(8, 8, 4):x}', (design.TOP, '= `FNX4_MEM_MASK', "= '1"))}
++    jobs = {'8 x 8, 16,384 words': (f'8 8 16384 {second(8, 8, 4):x} 256 lut', None), '8 x 8, 32,768 words': (f'8 8 32768 {second(8, 8, 4):x} 256 lut', None),
++            'fault: the memories one below the other': (f'8 8 16384 {straight:x} 256 lut', None),
++            'fault: the top does not use the mask': (f'8 8 16384 {second(8, 8, 4):x} 256 lut', (design.TOP, '= `FNX4_MEM_MASK', "= '1"))}
+ 
+     def count(name):
+         size, fault = jobs[name]
 diff --git a/lab/rtl-fpga/cl-v4-merge/space_large.py b/lab/rtl-fpga/cl-v4-merge/space_large.py
-index b0300e3d..f868ac11 100644
+index b0300e3d..c0bed133 100644
 --- a/lab/rtl-fpga/cl-v4-merge/space_large.py
 +++ b/lab/rtl-fpga/cl-v4-merge/space_large.py
-@@ -1,12 +1,14 @@
+@@ -1,30 +1,36 @@
  #!/usr/bin/env python3
  """K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
 -   space_large.py [--save] [--processes 3]        about 20 minutes; rc 1 if the two ways do not agree
@@ -1296,7 +1338,14 @@ index b0300e3d..f868ac11 100644
  import multiprocessing
  import os
  import sys
-@@ -19,7 +21,9 @@ import stima_yosys as stima  # noqa: E402
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.dont_write_bytecode = True
+-sys.path.insert(0, os.path.join(HERE, '..', 'core-v4-shell'))
++sys.path[:0] = [os.path.join(HERE, '..', 'core-v4-shell'), os.path.join(HERE, '..', 'core-v4-shell', 'aws')]
++import fai_aws  # noqa: E402
+ import stima_yosys as stima  # noqa: E402
+ 
  SIZES = ((16, 16), (19, 14), (18, 18))                              # 256, 266, 324 cores
  # name: (words for each core, one core out of ... has its memory)
  MEMORY = {'16,384 words in every core': (16384, 1), '16,384 words in 1 core of 4': (16384, 4), '32,768 words in 1 core of 4': (32768, 4)}
@@ -1306,8 +1355,15 @@ index b0300e3d..f868ac11 100644
 +ROOM = 0.90                                                         # of LUTs and block RAMs, with 324 cores and --fewer
  ASKED = 0.92                                                        # block RAMs with 324 cores: the estimate that the assignment asks to redo
  VIVADO = 32                                                         # block RAMs of collection and delivery together, counted by Vivado on 24/12 (32 + 32 halves)
++LAUNCH = 0.02                                                       # how far the LUTs that `lancia.sh` counts may be from the second way
  AGREE = 0.05                                                        # how far the two ways may be on the LUTs
-@@ -43,16 +47,17 @@ for piece, module in CENTRAL.items():
+ V4 = stima.V4
+-P = {'core': (V4, 'fnx4_core', ''), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
++P = {'core': (V4, 'fnx4_core', ''), 'core, queue of 256': (V4, 'fnx4_core', '-GXF=256'), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
+      'exchange': (V4, 'exchange_shell', ''), 'pass 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2')}
+ FEW, MANY, BACK = (3, 3), (5, 5), ((2, 2), (4, 4))                  # whole CLs: the two of the line, and those that it must give back
+ for x, y in sorted((FEW, MANY, *BACK)):
+@@ -43,16 +49,17 @@ for piece, module in CENTRAL.items():
          P[f'{piece} {n}'] = (V4, module, f'-GN={n} -GDT=2')
  
  
@@ -1319,7 +1375,7 @@ index b0300e3d..f868ac11 100644
      try:
 -        stima.sintetizza(d, *P[name])
 +        files, module, par = P[name]
-+        stima.sintetizza(d, files, module, f'{par} {form}' if module in ('fnx4_core', 'fnx_cl') else par)
++        stima.sintetizza(d, files, module, f'{par} {form}' if module in ('fnx4_core', 'fnx_cl') and '-GXF' not in par else par)
          v = stima.conta(open(os.path.join(d, 'b.stat'), encoding='utf-8').read())
      finally:
          shutil.rmtree(d, ignore_errors=True)
@@ -1328,13 +1384,13 @@ index b0300e3d..f868ac11 100644
  
  
  def add(*terms):
-@@ -63,14 +68,16 @@ def main():
+@@ -63,14 +70,16 @@ def main():
      a = argparse.ArgumentParser()
      a.add_argument('--save', action='store_true')
      a.add_argument('--processes', type=int, default=3)
 +    a.add_argument('--fewer', type=int, choices=(256, 512), help='places in the queue; and the mailbox in LUTs')
      a = a.parse_args()
-+    form, each = (f'-GXF={a.fewer} -GCAS_STYLE="distributed"', 4) if a.fewer else ('', 4.5)       # block RAMs of a core
++    form = f'-GXF={a.fewer} -GCAS_STYLE="distributed"' if a.fewer else ''
      order = sorted(P, key=lambda n: ('CL 5' not in n, 'CL 4' not in n, 'collection' not in n and 'delivery' not in n))
      with multiprocessing.get_context('fork').Pool(a.processes) as pool:
          r = {}
@@ -1347,7 +1403,7 @@ index b0300e3d..f868ac11 100644
                    f'{"":24s}' + ''.join(f'{k:>10s}' for k in CHIP)], []
      row = lambda n, v: f'{n:24s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
      lines += [row(n, r[n]) for n in P]
-@@ -120,25 +127,27 @@ def main():
+@@ -120,25 +129,38 @@ def main():
                  bad.append(f'{n} cores, {name}: the two ways are {100 * (ways[0]["LUT"] / ways[1]["LUT"] - 1):+.1f} % apart on the LUTs')
              if any(abs(ways[0][k] - ways[1][k]) > 1e-9 for k in ('BRAM36', 'URAM')):
                  bad.append(f'{n} cores, {name}: the two ways do not have the same memories')
@@ -1364,16 +1420,27 @@ index b0300e3d..f868ac11 100644
 -    launch = lambda n: 4.5 * n + 102
 -    most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'])
 +    # what `lancia.sh` counts
-+    launch = lambda n: each * n + 102
-+    most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'] and add((1, line(n)), (1, r['exchange']))['LUT'] <= CHIP['LUT'])
++    queue, mailbox = (str(a.fewer), 'lut') if a.fewer else ('512', 'bram')
++    launch = lambda n: dict(BRAM36=fai_aws.BRAM_CORE[mailbox] * n + fai_aws.BRAM_FISSE, LUT=fai_aws.LUT_CORE[queue, mailbox] * n + fai_aws.LUT_FISSE)
++    most = max(n for n in range(1, 2049) if all(launch(n)[k] <= CHIP[k] for k in ('BRAM36', 'LUT')))
      there = add((1, line(most)), (1, r['exchange']))
 -    lines.append(f'the largest that `lancia.sh` lets through, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
 -    if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)) or there['LUT'] > CHIP['LUT']:
 -        bad.append('the count of `lancia.sh` is not this one, or the LUTs end before the block RAMs')
 -    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs and {CHIP["URAM"]} URAMs that the shell leaves free, counted by Vivado on 24/12')
 +    lines.append(f'the largest that fits, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
-+    if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)):
++    whole_line = lambda n: add((1, line(n)), (1, r['exchange']))
++    if any(abs(whole_line(n)['BRAM36'] - launch(n)['BRAM36']) > 1e-9 for n in (4, 256, most)) or CHIP['LUT'] != fai_aws.LUT_LIBERE:
 +        bad.append('the count of `lancia.sh` is not this one')
++    off = [100 * (launch(n)['LUT'] / whole_line(n)['LUT'] - 1) for n in (256, 324, most)]
++    lines.append('LUTs that `lancia.sh` counts, against the second way, with 256, 324 and that many cores: ' + ', '.join(f'{x:+.1f} %' for x in off))
++    if any(abs(x) > 100 * LAUNCH for x in off):
++        bad.append('the LUTs of `lancia.sh` are not these')
++    if not a.fewer:                                                 # the form that no other run of this program measures: a queue of 256 with the mailbox in a block RAM
++        less, said = r['core, queue of 256']['LUT'] - r['core']['LUT'], fai_aws.LUT_CORE['256', 'bram'] - fai_aws.LUT_CORE['512', 'bram']
++        lines.append(f'a queue of 256 in place of 512: {less} LUTs for each core; `lancia.sh` counts {said}')
++        if abs(less - said) > 20:
++            bad.append('the LUTs of `lancia.sh` with a queue of 256 and the mailbox in a block RAM are not these')
 +    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs, {CHIP["URAM"]} URAMs and {CHIP["LUTMEM"]} LUTs for memories that the shell leaves free, counted by Vivado on 24/12')
      lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'the two ways agree: same memories, LUTs within {100 * AGREE:.0f} %')
      print('\n'.join(lines))
@@ -1384,6 +1451,1045 @@ index b0300e3d..f868ac11 100644
              f.write('\n'.join(lines) + '\n')
      sys.exit(bool(bad))
  
+diff --git a/lab/rtl-fpga/core-v4-shell/LEGGIMI.md b/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
+index 3a9322de..0be6c4ff 100644
+--- a/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
++++ b/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
+@@ -12,7 +12,7 @@ Il core v4 (`../core-v4`) dentro la CL della fase 3, per sapere da Vivado quanto
+ | `rtl/fnx4_cl.sv` | il ponte di `fase3/rtl/fnx_cl.sv` con le letture chieste in fila, le porte per lo scambio e le misure, e il reset dei soli core. Lo fa `fai_ponte.py`: non si cambia a mano |
+ | `rtl/fnx4_anello.sv` | **non è più nel circuito.** Rimandava alla macchina le righe e i crediti che mandava; lo leggono ancora le prove che confrontano il circuito con quello di prima |
+ | `sorgenti.txt` | l'elenco dei file, uno solo per tutti gli strumenti |
+-| `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh`, `rapporti.tcl` e quelli del clock: `make_clock.py`, `kit_clock.py`, `check_crossings.tcl`. Prima di accendere la macchina `lancia.sh` guarda il circuito che sta per spedire, la taglia e la frequenza chieste: se manca lo scambio o il passaggio fra i due clock, o se un numero manca, è scritto male o non si può fare, si ferma |
++| `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh`, `rapporti.tcl` e quelli del clock: `make_clock.py`, `kit_clock.py`, `check_crossings.tcl`. Prima di accendere la macchina `lancia.sh` guarda il circuito che sta per spedire, la taglia, la forma dei core e la frequenza chieste: se manca lo scambio o il passaggio fra i due clock, o se un numero manca, è scritto male o non si può fare, si ferma |
+ | `regola.py` | dai clock della corsa a: v4, B o incerto, e il confronto con 140 MHz |
+ | `risultati/` | area e percorso peggiore di ogni pezzo, con Yosys |
+ 
+@@ -27,12 +27,12 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72
+ | `python3 fai_ponte.py --controlla` | il ponte è quello generato | 1 s |
+ | `python3 prove_ponte.py` | le prove del ponte di P9 sul ponte nuovo, i cicli di una chiamata da 4 e 8 KB, e un banco a caso | 14-28 min, secondo le altre prove in corso |
+ | `python3 prove_ponte.py --guasti [--parte K/N]` | guasti nel ponte | 19 min |
+-| `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri di tutto il top; `rapporti.tcl` rotto apposta in 26 modi | 45 s |
++| `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri di tutto il top; `rapporti.tcl` rotto apposta in 36 modi | 45 s |
+ | `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
+-| `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto; con un circuito senza lo scambio o senza il passaggio, o con una taglia o una frequenza che manca o è sbagliata, non si accende niente | 30 s |
++| `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto; con un circuito senza lo scambio o senza il passaggio, o con una taglia, una forma o una frequenza che manca o è sbagliata, non si accende niente | 30 s |
+ | `python3 aws/test_collect.py` | la raccolta in tutte le situazioni: ore, cartelle di altre corse, macchina spenta, errori di AWS | 1 min |
+-| `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto. `TAGLIA="4 2 32768 41 187.5"`: core in x, core in y, parole, maschera, MHz dei core | 5 min |
+-| `FNX_KIT_BASE=<kit> python3 aws/prova_design.py` | la cartella che Vivado leggerebbe, aperta con Yosys: lo scambio c'è, l'anello no, e core, parole e maschera nella rete sono quelli chiesti; 12 errori messi apposta | 1-3 min |
++| `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto. `TAGLIA="4 2 32768 41 187.5 256 lut"`: core in x, core in y, parole, maschera, MHz dei core, posti nella coda, cassetta | 5 min |
++| `FNX_KIT_BASE=<kit> python3 aws/prova_design.py` | la cartella che Vivado leggerebbe, aperta con Yosys: lo scambio c'è, l'anello no, e core, parole, maschera, coda e cassetta nella rete sono quelli chiesti; 15 errori messi apposta | 1-3 min |
+ | `FNX_KIT_BASE=<kit> python3 aws/prova_clock.py` | gli script veri del kit eseguiti con i comandi di Vivado finti, sul circuito che Yosys legge dagli stessi file: generatore, registro 0x34 e vincoli hanno la frequenza chiesta, e senza i vincoli giusti Vivado si ferma; 16 errori messi apposta e 9 kit cambiati | 2-3 min |
+ | `python3 regola.py --prova` | la regola | 15 s |
+ | `FNX_KIT_BASE=<kit> python3 ../cl-v4-merge/memory_mask_check.py` | la maschera delle memorie fatta in due modi, e le URAM contate nel circuito a 64 core. Si rilancia se cambia il top | 12 min |
+@@ -42,14 +42,16 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72
+ | `python3 stima_yosys.py --prova-larghi` | la ricerca dei registri collegati a tutti i core ne trova cinque messi apposta | 9 min |
+ 
+ ## Lancio e raccolta (li fa Mirco, in AWS CloudShell; costi e tempi nel piano, §5)
+-0. **Prima, Claude, gratis.** Con la taglia che si vuole pagare: `python3 aws/prova_design.py --taglia "<core in x> <core in y> <parole> <maschera senza 2048'h>"` (1-2 minuti anche con 266 core). Apre la cartella che Vivado leggerebbe e controlla
+-   lati, parole ed elenco dei core con memoria: i rapporti della corsa non distinguono 4 × 2 da 2 × 4, né le parole fino a 16.384. `lancia.sh` guarda anche che ci stiano: al massimo 342 core (Block RAM) e 800 URAM.
++0. **Prima, Claude, gratis.** Con la taglia che si vuole pagare: `python3 aws/prova_design.py --taglia "<core in x> <core in y> <parole> <maschera senza 2048'h> <coda> <cassetta>"` (1-2 minuti anche con 266 core). Apre la cartella che Vivado leggerebbe e controlla
++   lati, parole ed elenco dei core con memoria: i rapporti della corsa non distinguono 4 × 2 da 2 × 4, né le parole fino a 16.384. `lancia.sh` guarda anche che ci stiano: 800 URAM, e core secondo la loro forma: al massimo 342 con la cassetta nelle Block RAM, 385 con la cassetta nelle LUT e la coda da 256, 370 con quella da 512. È il conto di Yosys: vicino al massimo Vivado può non riuscire lo stesso.
+    E con la frequenza che si vuole: `python3 aws/prova_clock.py --solo "2 2 1024 5 <MHz>"` (la frequenza non dipende dalla taglia, quindi basta una macchina piccola).
+ 1. **Lancio.** Fra le 18 e le 20 ora italiana: così l'ora limite e l'ultima ora cadono di giorno, il giorno dopo. CloudShell si apre nella regione us-east-1. `<commit>` è quello scritto nel messaggio a Mirco. I comandi con un commit di prima non si usano più.
+    ```
+-   export FNX_SHA=<commit> FNX_CORE_X=<core in x> FNX_CORE_Y=<core in y> FNX_PAROLE=<parole per core> FNX_MASCHERA="<maschera>" FNX_MHZ=<MHz dei core>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
++   export FNX_SHA=<commit> FNX_CORE_X=<core in x> FNX_CORE_Y=<core in y> FNX_PAROLE=<parole per core> FNX_MASCHERA="<maschera>" FNX_MHZ=<MHz dei core> FNX_CODA=<256 o 512> FNX_CASSETTA=<lut o bram>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
+    ```
+    `FNX_MHZ` è la frequenza dei core, da 170 a 250, con al più un decimale (200, 225, 187.5): le porte di AWS restano a 250. Se il generatore non sa farla esatta, `lancia.sh` si ferma prima di accendere.
++   `FNX_CODA` sono i posti nella coda degli invii di ogni core; `FNX_CASSETTA` è dove sta la memoria con cui un core riceve i dati dalle altre FPGA: `lut`, o `bram` (mezza Block RAM per core, come prima). Nemmeno loro hanno valori di riserva.
++   Il programma che carica i dati legge i posti dal circuito, e rifiuta un programma che ne vuole di più.
+    Solo se una corsa prima è finita SENZA NUMERI perché Vivado non riesce a piazzare il generatore del clock, si aggiunge `export FNX_MMCM_CASCADE=1`.
+    La taglia sta nel messaggio a Mirco insieme al commit, e non ha valori di riserva: se manca, `lancia.sh` si ferma prima di accendere. Le parole sono 1.024, 2.048, 4.096, 8.192, 16.384 o 32.768. La maschera è la riga che stampa `memory_mask.py`, per esempio
+    `2048'h4411441144114411` per 8 × 8 core con la memoria in 1 su 4: deve essere quella con cui si è compilato il programma.
+@@ -68,6 +70,8 @@ Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dall
+ 
+ - **Con un numero di core diverso da 64** (lo dicono le righe `FNX|taglia` e `FNX|taglia_costruita`) la tabella non vale: il programma dà i clock e "NON SI DECIDE NIENTE CON LA TABELLA". Vale `CONFRONTO-D4.md` §5 punto 4, e si decide con gstack.
+ - **Se la taglia contata nel circuito non è quella chiesta** non si decide niente, comunque finisca la corsa: i numeri sarebbero di un altro circuito.
++- **Se la cassetta o la coda contate nel circuito non sono quelle chieste** (riga `FNX|forma_costruita`) vale lo stesso: per Vivado la scelta è un consiglio, e se fa altro spazio e clock sono di un altro core.
++- **Memoria della macchina.** Le righe `FNX|memoria_vivado` dicono il picco che Vivado scrive nel suo log e la memoria rimasta libera al minimo. Se il sistema ferma Vivado perché è finita, la corsa finisce `memoria_finita`: è SENZA NUMERI, e la stessa corsa finirebbe uguale.
+ - **`rifatte`:** dopo la prima sintesi andata male (SOTTO o NON RIESCE) si aggiunge in fondo al comando quante se ne sono fatte da allora: 1 alla successiva, poi sempre 2, senza contare le SENZA NUMERI. Il programma ripete il conto che ha usato.
+ - Se dice NON RIESCE perché il circuito non è collegato tutto, prima di rifare qualcosa Claude legge le righe `FNX|instradamento`: con 0 collegamenti in errore può essere solo il modo in cui Vivado conta i fili della shell di AWS (non si può verificare senza Vivado).
+ - Se il programma dice che i numeri mancano o sono parziali, la sintesi non si rifà: Claude legge le righe `FNX|rapporti_errore` e i numeri che ci sono, e decide con gstack.
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py b/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
+index cc3ba889..2a5bff85 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
++++ b/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
+@@ -29,16 +29,25 @@ CARTELLE10 = 'lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rt
+ COLLECT = 'export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/' + f'{MIO}/aws/raccogli.sh | bash'
+ 
+ 
++# spazio che serve, da Yosys: per ogni core e una volta sola. Block RAM: cassetta nelle Block RAM o nelle LUT. LUT: secondo la coda e la cassetta.
++# cl-v4-merge/space_large.py controlla che siano quelli che misura lui
++BRAM_CORE, BRAM_FISSE = {'bram': 4.5, 'lut': 4}, 102
++LUT_CORE, LUT_FISSE = {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}, 28000
++LUT_LIBERE = 1034432                                            # che la shell di AWS ci lascia, contate da Vivado il 24/12
++
+ # la taglia della macchina da costruire: qui non ci sono valori di serie, perché una sintesi pagata con quelli sbagliati è da rifare
+-TAGLIA = r"""python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina o la frequenza dei core manca o non va bene: non accendo niente"; exit 1; }
++TAGLIA = r"""python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina, la forma dei core o la loro frequenza manca o non va bene: non accendo niente"; exit 1; }
+ import os, re, sys
+-cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz')
++cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz',
++            FNX_CODA='posti nella coda degli invii di un core: 256 o 512', FNX_CASSETTA='dove sta la cassetta di un core: lut o bram')
+ v = {k: os.environ.get(k, '') for k in cosa}
+ bad = [f'manca {k} ({x}), con export' for k, x in cosa.items() if not v[k]]
+-bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k not in ('FNX_MASCHERA', 'FNX_MHZ') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
++bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k in ('FNX_CORE_X', 'FNX_CORE_Y', 'FNX_PAROLE') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
+ m = re.fullmatch(r"2048'h([0-9a-f]{1,512})", v['FNX_MASCHERA'])
+ bad += [f"FNX_MASCHERA={v['FNX_MASCHERA'][:40]}: ci vuole 2048'h e poi cifre esadecimali minuscole"] * (not m and bool(v['FNX_MASCHERA']))
+ bad += [f"FNX_MHZ={v['FNX_MHZ']}: ci vuole un numero con al più un decimale, come 200 o 187.5"] * (not re.fullmatch(r'[1-9][0-9]{2}([.][1-9])?', v['FNX_MHZ']) and bool(v['FNX_MHZ']))
++for k, vale in dict(FNX_CODA=('256', '512'), FNX_CASSETTA=('lut', 'bram')).items():
++    bad += [f'{k}={v[k]}: ci vuole {" o ".join(vale)}'] * (v[k] not in ('', *vale))
+ c = os.environ.get('FNX_MMCM_CASCADE', '')
+ bad += [f'FNX_MMCM_CASCADE={c}: ci vuole 1, oppure niente'] * (c not in ('', '0', '1'))
+ if not bad:
+@@ -48,13 +57,20 @@ if not bad:
+     bad += [f'{w} parole per core: ci vuole una potenza di 2 fra 1024 e 32768'] * (w not in [1024 << k for k in range(6)])
+     bad += [f'la maschera nomina il core {mask.bit_length() - 1}, ma i core sono {x * y}'] * (mask >> (x * y) != 0)
+     bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
+-    bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
++    coda, cassetta = v['FNX_CODA'], v['FNX_CASSETTA']
++    per_core = @BRAM_CORE@[cassetta]          # Yosys: cl-v4-merge/space_large.py controlla questi numeri
++    bram, lut = per_core * x * y + @BRAM_FISSE@, @LUT_CORE@[coda, cassetta] * x * y + @LUT_FISSE@
+     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
+-    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
+-print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
++    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: con la cassetta in {cassetta} al massimo {int((1644 - @BRAM_FISSE@) / per_core)} core'] * (bram > 1644)
++    bad += [f'servono circa {lut} LUT, e per noi il chip ne ha @LUT_LIBERE@'] * (lut > @LUT_LIBERE@)
++print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM, circa {bram:g} Block RAM ({100 * bram / 1644:.0f} %) e {lut} LUT ({100 * lut / @LUT_LIBERE@:.0f} %)'
++      + f'; coda degli invii {coda}, cassetta in {cassetta}' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
+ sys.exit(bool(bad))
+ EOP
+ """
++for _nome in ('BRAM_CORE', 'BRAM_FISSE', 'LUT_CORE', 'LUT_FISSE', 'LUT_LIBERE'):
++    TAGLIA = TAGLIA.replace(f'@{_nome}@', repr(globals()[_nome]))
++assert '@' not in TAGLIA
+ 
+ # prima di qualunque chiamata ad AWS: il circuito che sta per partire ha dentro lo scambio vero? Si guarda il codice, senza i commenti
+ CIRCUITO = r"""python3 - carico <<'EOP' || { echo "ERRORE: il circuito da spedire non è quello con lo scambio: non accendo niente"; exit 1; }
+@@ -65,9 +81,11 @@ bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange',
+ bad += [f'{f} è vuoto o non ha un modulo' for f, x in code.items() if f.endswith(('.sv', '.v')) and not re.search(r'\bmodule\s+\w', x)]
+ bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
+ bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
++bad += ['fnx4_core.sv non mette la cassetta dove dice CAS_STYLE, o la coda nelle LUT'] * (not re.search(r'ram_style\s*=\s*CAS_STYLE\s*\*\)\s*logic \[15:0\] cas\b', code.get('fnx4_core.sv', ''))
++       or not re.search(r'ram_style\s*=\s*"distributed"\s*\*\)\s*logic \[15:0\] xf\b', code.get('fnx4_core.sv', '')))
+ bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
+ bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
+-bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK')
++bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK', 'XF', 'CAS_STYLE')
+         if not re.search(rf'\b{n} = `FNX4_{n}\b', code.get('fnx_cl_f2.sv', '')) or len(re.findall(rf'^`define FNX4_{n} \S', code.get('fnx4_sizes.vh', ''), re.M)) != 1]
+ bad += [f'fnx_cl_f2.sv non contiene {m} {u}' for m, u in (('fnxk_clock', 'u_clock'), ('fnxk_crossing', 'u_crossing')) if not re.search(rf'\b{m}\s+#\(.*\)\s*{u}\s*\(', code.get('fnx_cl_f2.sv', ''))]
+ bad += [f'{m}.sv non è fra i file' for m in ('fnxk_clock', 'fnxk_cross', 'fnxk_crossing', 'fnxk_control', 'fnxk_flush') if not re.search(r'\bmodule\s+fnxk_', code.get(m + '.sv', ''))]
+@@ -105,10 +123,11 @@ CAMBI = {
+         (' FNX_SOLO_SIM=${FNX_SOLO_SIM:-0}', '', 1),
+         ('for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN; do', CIRCUITO + 'for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN; do', 1),
+         ('echo "== 1. file della corsa al commit $FNX_SHA"\n', TAGLIA + 'echo "== 1. file della corsa al commit $FNX_SHA"\n', 1),
+-        ('export FNX_IMPRONTE="$IMPRONTE"\n', 'export FNX_IMPRONTE="$IMPRONTE"\nexport FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}\n', 1),
++        ('export FNX_IMPRONTE="$IMPRONTE"\n', 'export FNX_IMPRONTE="$IMPRONTE"\nexport FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_CODA=$FNX_CODA FNX_CASSETTA=$FNX_CASSETTA FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}\n', 1),
+         ('# Uso:  export FNX_SHA=<commit> FNX_EMAIL=<email per il budget, facoltativa>\n', '# Uso:  export FNX_SHA=<commit> FNX_EMAIL=<email per il budget, facoltativa>\n'
+          '#       export FNX_CORE_X=<core> FNX_CORE_Y=<core> FNX_PAROLE=<parole di memoria per core> FNX_MASCHERA="<quello che stampa memory_mask.py>"\n'
+          '#       export FNX_MHZ=<frequenza dei core in MHz, da 170 a 250: le porte di AWS restano a 250>\n'
++         '#       export FNX_CODA=<posti nella coda degli invii di un core: 256 o 512> FNX_CASSETTA=<dove sta la cassetta di un core: lut o bram>\n'
+          '#       export FNX_MMCM_CASCADE=1        solo se una corsa prima si è fermata perché Vivado non riesce a piazzare il generatore del clock\n', 1),
+         ('(XSIM o la sintesi che non compilano)', '(la sintesi che non legge il codice)', 1),
+         ("contate dall'accensione come l'allarme (UTC e ora italiana)", "contate dall'accensione come l'allarme", 1),
+@@ -188,12 +207,19 @@ for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M";
+   [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|taglia non scritta: $c"; fine file; }
+ done
+ dice "taglia|$FNX_CORE_X x $FNX_CORE_Y core|$FNX_PAROLE parole|maschera $M"
++case "${FNX_CASSETTA:-}" in lut) STILE='"distributed"';; bram) STILE='"block"';; *) STILE="";; esac
++[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}"; fine file; }
++for c in "XF $FNX_CODA" "CAS_STYLE $STILE"; do
++  sed -i "s/^\`define FNX4_${c% *} .*/\`define FNX4_$c/" $D/file/fnx4_sizes.vh
++  [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|forma non scritta: $c"; fine file; }
++done
++dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA"
+ # la frequenza: un programma solo scrive il file che legge il circuito e i vincoli che legge Vivado
+ [[ "${FNX_MHZ:-}" =~ ^[1-9][0-9.]*$ ]] || { dice "ERRORE|frequenza dei core non arrivata: ${FNX_MHZ:-}"; fine file; }
+ { python3 $D/file/make_clock.py --mhz $FNX_MHZ --out $D/file && python3 $D/file/make_clock.py --check --out $D/file; } > $D/clock.log 2>&1 || { dice "ERRORE|frequenza dei core non scritta: $(tail -1 $D/clock.log)"; fine file; }
+ dice "clock|chiesti $FNX_MHZ MHz per i core|$(grep -o 'FNXK_[A-Z0-9]* [0-9.]*' $D/file/fnxk_clock_cfg.vh | tr '\n' ' ')"
+ ''', 1),
+-        ("'$K' fnx_cl_f2 fnx '$D/rapporti'", "'$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ", 1),
++        ("'$K' fnx_cl_f2 fnx '$D/rapporti'", "'$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA", 1),
+         ('SIM_OK=si; PYV=', 'PYV=', 1),
+         (': simulazione saltata, la build va avanti"; SIM_OK=no; rm', ': la build va avanti"; rm', 1),
+         ('su $LFS_TOT): simulazione saltata, la build va avanti (non legge i file delle IP)"; SIM_OK=no; fi',
+@@ -207,7 +233,19 @@ dice "clock|chiesti $FNX_MHZ MHz per i core|$(grep -o 'FNXK_[A-Z0-9]* [0-9.]*' $
+         (Tra('cp $D/file/fnx_cl_f2_base_test.sv', 'dice "cl|$CL|design:'), '', 1),
+         ("|traccia $(head -1 $D/traccia.txt)|$(minuti)min", '|$(minuti)min', 1),
+         # una riga FNX è lunga al più 300: l'elenco dei file ne prende più d'una
+-        ('# avanzamento di un passo lungo', r'''# i vincoli del clock dei core dove il kit li legge, e il controllo dentro i suoi script: se manca qualcosa Vivado si ferma, prima di piazzare
++        ('# avanzamento di un passo lungo', r'''# la memoria: quanta ne resta libera al minimo, il picco che Vivado scrive nel suo log, e i programmi che il sistema ha fermato perché era finita
++uccisi() { dmesg 2>/dev/null | grep -aiE 'out of memory: killed process'; }
++UCCISI=$(uccisi | wc -l)
++libera() { local a m=""; while :; do
++  a=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); [ -z "$m" ] || [ "$a" -lt "$m" ] && { m=$a; echo $m > $D/libera.txt; }
++  sleep 5; done; }
++memoria() { # $1 passo, $2 log di Vivado; esce con 0 se in questo passo il sistema ha fermato un programma per la memoria
++  local p n; p=$(grep -aho 'Memory (MB): peak = [0-9]*' "$2" 2>/dev/null | awk '$5 + 0 > m {m = $5 + 0} END {print m ? m : "non letto"}')
++  dice "memoria_vivado|$1|picco scritto da Vivado, MB: $p|libera al minimo durante la build, MB: $(cat $D/libera.txt 2>/dev/null || echo non letta)|totale, MB: $(awk '/^MemTotal:/{print int($2/1024)}' /proc/meminfo)"
++  n=$(uccisi | wc -l); [ $n -gt $UCCISI ] || return 1
++  copia <(uccisi | tail -n +$((UCCISI+1))) "memoria_finita|$1" 3; UCCISI=$n; }
++
++# i vincoli del clock dei core dove il kit li legge, e il controllo dentro i suoi script: se manca qualcosa Vivado si ferma, prima di piazzare
+ python3 $D/file/kit_clock.py $A $CL $D/file $FNX_MHZ $([ "${FNX_MMCM_CASCADE:-0}" = 1 ] && echo cascade) > $D/kit_clock.log 2>&1 || { dice "ERRORE|clock_kit|kit_clock.py: $(tail -1 $D/kit_clock.log)"; fine cl; }
+ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
+ 
+@@ -219,6 +257,12 @@ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
+         # prima gli errori e gli avvisi di posto e instradamento: sono quelli che cambiano il risultato
+         ("copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null) build_errore 15",
+          "copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR/{print; next} /\\[(Route|Place) /{a[m++] = $0; next} {r[n++] = $0} END {for (i = 0; i < m; i++) print a[i]; for (i = 0; i < n; i++) print r[i]}') build_errore 15", 1),
++        ('  dice "build_inizio|$(minuti)min|massimo ${BUILD_MAX_MIN}min"\n', '  dice "build_inizio|$(minuti)min|massimo ${BUILD_MAX_MIN}min"\n  libera & LV=$!\n', 1),
++        # il programma del kit esce con 1 qualunque cosa succeda a Vivado: che la memoria è finita lo dice solo il registro del sistema
++        ('  B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto\n', '  kill $LV 2>/dev/null; B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto\n'
++         '  memoria build $CL/build/scripts/fnx.vivado.log && [ $rc != 0 ] && [ $B != tempo_scaduto ] && B=memoria_finita\n', 1),
++        ('  copia <(grep -h -E \'^(ERROR|CRITICAL WARNING)\' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15\n', '  memoria rapporti $D/rapporti.vivado.log\n'
++         '  copia <(grep -h -E \'^(ERROR|CRITICAL WARNING)\' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15\n', 1),
+         ('  [ $rc = 0 ] || copia <(tail -n 15 $D/build.log) build_uscita 15\n', "  copia <(grep -ah '^FNXK CROSSING' $CL/build/scripts/fnx.vivado.log 2>/dev/null) passaggio 12\n"
+          '  [ $rc = 0 ] || copia <(tail -n 15 $D/build.log) build_uscita 15\n', 1),
+         (Tra('if [ "${FNX_SOLO_SIM:-0}" = 1 ]', '  dice "build_inizio|'), 'if true; then\n', 1),
+@@ -235,7 +279,7 @@ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
+     'costo.awk': [],
+     'test_aws_finto.sh': [
+         ('# Fase 3, P10: prova', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/test_aws_finto.sh: non si cambia a mano): prova', 1),
+-        ('corri() {', 'export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA="2048\'h41" FNX_MHZ=187.5\ncorri() {', 1),
++        ('corri() {', 'export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA="2048\'h41" FNX_MHZ=187.5 FNX_CODA=256 FNX_CASSETTA=lut\ncorri() {', 1),
+         ('chiamata vera). Copia adattata di lab/rtl-fpga/fase3a/aws/test_aws_finto.sh (quello non si tocca) con i casi in più',
+          'chiamata vera), con i casi in più', 1),
+         (f'({PIANO10} §6.1)', 'di P10', 1),
+@@ -278,13 +322,14 @@ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
+         ('# caso 17: raccogli.sh con la macchina già', r'''# caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
+ # blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
+ X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
+-for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc top-fisso taglia senza-passaggio passaggio-commento senza-generatore modello top-250 clock-vuoto make_clock; do
++for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc top-fisso forma-fissa cassetta-fissa taglia senza-passaggio passaggio-commento senza-generatore modello top-250 clock-vuoto make_clock; do
+   rm -rf $R2/lab; (cd $RADICE && tar cf - ''' + CARTELLE + r''') | tar xf - -C $R2
+   case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
+     anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; ponte) cp $X/cl-v4-exchange/frozen/before/fnx4_cl.sv $R2/$S/rtl/;;
+     core) cp $X/cl-v4-exchange/frozen/before/fnx4_core.sv $R2/lab/rtl-fpga/core-v4/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;;
+     skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;;
+-    top-fisso) sed -i 's/int NY = `FNX4_NY/int NY = 8/' $R2/$TOP;; taglia) sed -i 's/^`define FNX4_W .*//' $R2/$S/rtl/fnx4_sizes.vh;;
++    top-fisso) sed -i 's/int NY = `FNX4_NY/int NY = 8/' $R2/$TOP;; forma-fissa) sed -i 's/ XF = `FNX4_XF/ XF = 512/' $R2/$TOP;;
++    cassetta-fissa) sed -i 's/ram_style = CAS_STYLE/ram_style = "block"/' $R2/lab/rtl-fpga/core-v4/rtl/fnx4_core.sv;; taglia) sed -i 's/^`define FNX4_W .*//' $R2/$S/rtl/fnx4_sizes.vh;;
+     senza-passaggio) : > $R2/$S/rtl/fnxk_crossing.sv;; passaggio-commento) sed -i 's,^  fnxk_crossing #,  // &,' $R2/$TOP;; senza-generatore) sed -i 's,^  fnxk_clock #,  // &,' $R2/$TOP;;
+     modello) cat $X/cl-v4-clock/bench/netlist_stubs.sv >> $R2/$S/rtl/fnxk_clock.sv;; top-250) sed -i 's/.MULT(`FNXK_MULT)/.MULT(10.0)/' $R2/$TOP;;
+     clock-vuoto) sed -i 's/^`define FNXK_DIV .*//' $R2/$S/rtl/fnxk_clock_cfg.vh;; make_clock) sed -i 's/^create_generated_clock/# &/' $R2/$S/aws/make_clock.py;; esac
+@@ -297,9 +342,11 @@ taglia() { # $1 = quello che deve dire, $2... = le misure cambiate
+   local detto=$1; shift; pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env "$@" bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "$detto" "taglia $*"
+   case "$detto" in taglia:*) controlla "$O" "CORSA PARTITA" "taglia $*";;
+     *) controlla "$O" "non accendo niente" "taglia $*"; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] && ! grep -q "== 1" <<<"$O" || { echo "ERRATO (taglia $*): codice $rc, o andato avanti"; ok=0; };; esac; }
+-for v in FNX_CORE_X FNX_CORE_Y FNX_PAROLE FNX_MASCHERA FNX_MHZ; do taglia "manca $v (" -u $v; taglia "manca $v (" $v=; done
++for v in FNX_CORE_X FNX_CORE_Y FNX_PAROLE FNX_MASCHERA FNX_MHZ FNX_CODA FNX_CASSETTA; do taglia "manca $v (" -u $v; taglia "manca $v (" $v=; done
+ for v in 0 -4 08 4.0 4x '4 2' "'4'" '$(id)'; do for k in FNX_CORE_X FNX_CORE_Y FNX_PAROLE; do taglia "$k=$v: ci vuole un numero" "$k=$v"; done; done
+ for v in 41 0x41 "2048'h" "2048'h4G" "2048'hAB" "2048'b01" "2048'h41;" "2048'h$(printf 'f%.0s' $(seq 513))"; do taglia "ci vuole 2048'h e poi" "FNX_MASCHERA=$v"; done
++for v in 0 128 255 1024 0256 '256 ' '256;' lut '$(id)'; do taglia "FNX_CODA=$v: ci vuole 256 o 512" "FNX_CODA=$v"; done
++for v in LUT distributed block '"block"' 'lut ' 256 '$(id)'; do taglia "FNX_CASSETTA=$v: ci vuole lut o bram" "FNX_CASSETTA=$v"; done
+ for v in si true 2 01 ' 1' '$(id)'; do taglia "FNX_MMCM_CASCADE=$v: ci vuole 1" "FNX_MMCM_CASCADE=$v"; done
+ for v in 0 20 0200 200.0 187.55 200MHz 2e2 -200 '$(id)' 'off'; do taglia "FNX_MHZ=$v: ci vuole un numero" "FNX_MHZ=$v"; done
+ taglia "la maschera nomina il core 8, ma i core sono 8" "FNX_MASCHERA=2048'h141"; taglia "a nessun core" "FNX_MASCHERA=2048'h0"
+@@ -308,8 +355,14 @@ for v in 512 3000 65536; do taglia "$v parole per core: ci vuole una potenza di
+ M239="2048'h7$(printf 'f%.0s' $(seq 59))"        # 239 core con la memoria
+ taglia "servono 801 URAM" FNX_CORE_X=17 FNX_CORE_Y=19 "FNX_MASCHERA=$M239"
+ taglia "taglia: 14 x 23 core, 239 con la memoria di 32768 parole; 800 URAM" FNX_CORE_X=14 FNX_CORE_Y=23 "FNX_MASCHERA=$M239"
+-taglia "servono circa 1645.5 Block RAM" FNX_CORE_X=7 FNX_CORE_Y=49 FNX_PAROLE=1024; taglia "servono circa 1902 Block RAM" FNX_CORE_X=20 FNX_CORE_Y=20 FNX_PAROLE=1024
+-taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM e circa 1641 Block RAM" FNX_CORE_X=18 FNX_CORE_Y=19 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
++# lo spazio segue la forma dei core: l'ultima taglia che passa e la prima che non passa, con ognuna
++F="FNX_PAROLE=1024 FNX_MASCHERA=2048'h4"
++taglia "servono circa 1645.5 Block RAM, e per noi il chip ne ha 1644: con la cassetta in bram al massimo 342 core" $F FNX_CORE_X=7 FNX_CORE_Y=49 FNX_CASSETTA=bram; taglia "servono circa 1902 Block RAM" $F FNX_CORE_X=20 FNX_CORE_Y=20 FNX_CASSETTA=bram
++taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 869320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
++taglia "servono circa 1646 Block RAM, e per noi il chip ne ha 1644: con la cassetta in lut al massimo 385 core" $F FNX_CORE_X=2 FNX_CORE_Y=193
++taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1029000 LUT (99 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
++taglia "servono circa 1037120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
++taglia "taglia: 10 x 37 core, 1 con la memoria di 1024 parole; 371 URAM, circa 1582 Block RAM (96 %) e 1034400 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=10 FNX_CORE_Y=37 FNX_CODA=512
+ taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
+ # caso 16d: la frequenza che il generatore non sa fare: si ferma dopo aver scaricato make_clock.py e prima di chiamare AWS
+ for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env FNX_MHZ=$v bash $QUI/lancia.sh 2>&1); rc=$?
+@@ -317,8 +370,8 @@ for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console
+ for v in 170 225 250; do taglia "taglia: 4 x 2 core" FNX_MHZ=$v; controlla "$O" "clock of the cores: $v MHz, crossing 1" "frequenza $v"; done
+ # e arriva allo user-data come è stata scritta
+ for v in '' 0 1; do O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_MMCM_CASCADE=$v FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
+-grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
+-  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "Block RAM; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
++grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_CODA=256 FNX_CASSETTA=lut FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
++  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "cassetta in lut; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
+ # caso 17: raccogli.sh con la macchina già''', 1),
+     ],
+     'test_macchina.sh': [
+@@ -326,9 +379,9 @@ grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048
+         (f'({PIANO10} §6.2)', '', 1),
+         ('/tmp/p10-macchina.XXXX', '/tmp/v4-macchina.XXXX', 1),
+         # mai i valori di serie, che nasconderebbero una taglia persa per strada; prova_design.py ne chiede altre
+-        ('QUI=$(cd "$(dirname "$0")" && pwd);', 'read -r CX CY PAROLE MASCHERA MHZ <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; MASCHERA="2048\'h$MASCHERA"\nQUI=$(cd "$(dirname "$0")" && pwd);', 1),
+-        ('  HOME=$C/home FNX_SHA=0123456789abcdef FNX_LOCALE=$R', '  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_SHA=0123456789abcdef FNX_LOCALE=$R', 1),
+-        ('echo "source $T/stub.tcl"', 'echo "set DESIGN $T/af/hdk/cl/examples/fnx_cl_f2/design"; echo "source $T/stub.tcl"', 1),
++        ('QUI=$(cd "$(dirname "$0")" && pwd);', 'read -r CX CY PAROLE MASCHERA MHZ CODA CASSETTA <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; CODA=${CODA:-256}; CASSETTA=${CASSETTA:-lut}; MASCHERA="2048\'h$MASCHERA"\nQUI=$(cd "$(dirname "$0")" && pwd);', 1),
++        ('  HOME=$C/home FNX_SHA=0123456789abcdef FNX_LOCALE=$R', '  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_CODA=$CODA FNX_CASSETTA=$CASSETTA FNX_SHA=0123456789abcdef FNX_LOCALE=$R', 1),
++        ('echo "source $T/stub.tcl"', 'echo "set T $T; set DESIGN $T/af/hdk/cl/examples/fnx_cl_f2/design"; echo "source $T/stub.tcl"', 1),
+         (CARTELLE10, CARTELLE, None),
+         ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', None),
+         ('proc report_utilization {args} {', 'proc report_utilization {args} {\n'
+@@ -338,6 +391,7 @@ grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048
+         ('echo "CRITICAL WARNING: [Constraints 18-1056] finto" > $LOGF',
+          '{ for k in $(seq 20); do echo "CRITICAL WARNING: [Constraints 18-1056] finto"; done; echo "CRITICAL WARNING: [Route 35-7] finto"; } > $LOGF\n'
+          # the check of the clocks is where kit_clock.py has put it in the scripts that this build runs; prova_clock.py runs them for real
++         '    for k in 9000.500 41234.567 40000.1; do echo "x_design: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = $k ; gain = 0.000 ; free physical = 9 ; free virtual = 9"; done >> $LOGF\n'
+          '    [ -f $T/vincoli_sbagliati ] && { echo "FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks" >> $LOGF; echo "ERROR: [Common 17-39] finto"; exit 1; }\n'
+          '    sed -n "s/^fnxk_check_or_stop \\([0-9.]*\\) {\\(.*\\)}$/FNXK CROSSING OK (\\2): cores at \\1 MHz/p" synth_fnx_cl_f2.tcl build_level_1_cl.tcl >> $LOGF', 1),
+         (Tra('proc get_timing_paths {args}', 'proc get_clocks {args}'), r'''# il circuito finto ha i core scritti nel file della cartella design/, come quello vero
+@@ -350,6 +404,7 @@ proc get_cells {args} { set r {}
+   set m 0x[misura MEM_MASK]; set dati [expr {max(1, [misura W] / 16384)}]
+   for {set k 0} {$k < [misura NX] * [misura NY]} {incr k} {
+     lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/im_reg_uram_0"
++    set c "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core"; lappend r $c/cas_reg_[expr {([misura CAS_STYLE] eq {"block"}) != [file exists $::T/forma_sbagliata] ? {bram} : {lutram}}]_0 $c/xf_reg_lutram_0 "$c/x_w_reg\[[expr {[misura XF] == 256 ? 8 : 9}]\]"
+     for {set j 0} {(($m >> $k) & 1) && $j < $dati} {incr j} { lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/g_mem.mem_reg_uram_$j" } }
+   return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
+ proc get_pins {args} { return pin }
+@@ -360,16 +415,27 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
+ ''', 1),
+         ('proc get_clocks {args} { return clk_main_a0 }', 'proc get_clocks {args} { return [lindex $args end] }', 1),
+         ('SLACK {return -0.250} REQUIREMENT {return 4.000}', 'SLACK {if {$o eq "s2"} {return 0.100}; return -0.250} REQUIREMENT {return [expr {$o eq "s2" ? 4.000 : 5.333}]}', 1),
+-        ("  if {$o eq \"h1\"} { return 0.021 }\n", "  if {$p eq \"NAME\"} { return $o }\n  if {$p eq \"REF_NAME\"} { return [expr {[string match *_uram_* $o] ? \"URAM288\" : \"FDRE\"}] }\n  if {$p eq \"LOGIC_VALUE\"} { return zero }\n", 1),
++        ("  if {$o eq \"h1\"} { return 0.021 }\n", "  if {$p eq \"NAME\"} { return $o }\n  if {$p eq \"REF_NAME\"} { return [expr {[string match *_uram_* $o] ? \"URAM288\" : [string match *_bram_* $o] ? \"RAMB18E2\" : [string match *_lutram_* $o] ? \"RAM64M8\" : \"FDRE\"}] }\n  if {$p eq \"LOGIC_VALUE\"} { return zero }\n", 1),
+         ('return u_m/nodo_3/r_q_reg/C', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C', 1),
+         ('return u_m/nodo_4/d_reg/D', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D', 1),
+         ('FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \\', 'FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \\', 1),
+-        ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli mmcm mmcm_cascata py_collegamento', 1),
++        ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli memoria uccisa forma mmcm mmcm_cascata py_collegamento', 1),
+         # Vivado stops before there is a placed circuit: nothing counts its cores, only those asked for are written
+-        ('      [ $M = fino_phys_opt ] &&', '      [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }\n      [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair" >> $LOGF; exit 1; }\n      [ $M = fino_phys_opt ] &&', 1),
+-        ('$T/rapporti_lento $T/pid_finti $T/top', '$T/rapporti_lento $T/vincoli_sbagliati $T/pid_finti $T/top', 1),
+-        ('  [ "${RAPPORTI:-}" = lento ] && touch', '  [ "${VINCOLI:-}" = sbagliati ] && touch $T/vincoli_sbagliati\n  [ "${RAPPORTI:-}" = lento ] && touch', 1),
+-        ('if vuole fino_phys_opt; then', 'if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo\n'
++        ('      [ $M = fino_phys_opt ] &&', '      [ $M = memoria ] && [ $s = post_opt ] && echo "[ 9999.1] Out of memory: Killed process $$ (vivado) total-vm:70000000kB, anon-rss:62000000kB" >> $T/dmesg.log\n'
++         '      [ $M = memoria ] || [ $M = uccisa ] && [ $s = post_opt ] && kill -9 $$\n      [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }\n      [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair" >> $LOGF; exit 1; }\n      [ $M = fino_phys_opt ] &&', 1),
++        ('$T/rapporti_lento $T/pid_finti $T/top', '$T/rapporti_lento $T/vincoli_sbagliati $T/forma_sbagliata $T/pid_finti $T/top', 1),
++        # the log of the kernel: a line that was there before the build does not count
++        ('for c in shutdown poweroff; do', 'printf \'#!/bin/sh\\necho "[    1.0] Out of memory: Killed process 1 (prima) total-vm:1kB"; cat %s/dmesg.log 2>/dev/null; exit 0\\n\' $T > $T/bin/dmesg\nfor c in shutdown poweroff; do', 1),
++        ('  [ "${RAPPORTI:-}" = lento ] && touch', '  [ "${VINCOLI:-}" = sbagliati ] && touch $T/vincoli_sbagliati\n  [ "${FORMA:-}" = sbagliata ] && touch $T/forma_sbagliata\n  [ "${RAPPORTI:-}" = lento ] && touch', 1),
++        ('if vuole fino_phys_opt; then', 'if vuole memoria; then MODO_BUILD=memoria corri memoria   # il sistema ferma Vivado per la memoria, sotto il programma vero del kit, che esce con 1 come per ogni errore\n'
++         '  ha memoria "FNX|build|memoria_finita|"; ha memoria "FNX|memoria_finita|build|[ 9999.1] Out of memory: Killed process"; non_ha memoria "(prima)"; ha memoria "FNX|build_uscita|"; ha memoria "Vivado exited with status "\n'
++         '  ha memoria "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|"; righe_giuste memoria; fatto memoria\n'
++         '  grep -qF "la memoria della macchina è finita" <<<"$got" || { echo "WRONG (memoria): $got"; ok=0; }; fi\n'
++         'if vuole uccisa; then MODO_BUILD=uccisa corri uccisa   # ucciso da altro: non è la memoria\n'
++         '  ha uccisa "FNX|build|codice_1|"; ha uccisa "Vivado exited with status "; non_ha uccisa "memoria_finita"; righe_giuste uccisa; fatto uccisa; fi\n'
++         'if vuole forma; then FORMA=sbagliata corri forma   # Vivado non segue il consiglio e mette la cassetta altrove\n'
++         '  ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi\n'
++         'if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo\n'
+          '  ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi\n'
+          'if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core\n'
+          '  ha mmcm "FNX|build_errore|ERROR: [Place 30-718]"; non_ha mmcm "cascade of the MMCM on"; righe_giuste mmcm; fatto mmcm; fi\n'
+@@ -382,7 +448,7 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
+         ('FNX|file|11 file', f'FNX|file|{N} file', 1),
+         # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
+         ('fatto() { [', '''verdict() { local want A=$RADICE/''' + MIO + '''
+-  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
++  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm|memoria|uccisa) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata|forma) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+   cp $C/console $C/console-x.txt
+   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
+   # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
+@@ -405,7 +471,9 @@ fatto() { verdict $1; [''', 1),
+          """  read -r N CON D <<<"$(python3 -c 'import sys; x, y, w = map(int, sys.argv[1:4]); print(x * y, bin(int(sys.argv[4][6:], 16)).count("1"), max(1, w // 16384))' $CX $CY $PAROLE $MASCHERA)"\n"""
+          '  ha passa "FNX|taglia|$CX x $CY core|$PAROLE parole|maschera ${MASCHERA#*h}"\n'
+          '  ha passa "FNX|taglia_costruita|chiesti $N core, $CON con la memoria di $PAROLE parole|contati $N core, $CON con la memoria, $((N + CON*D)) URAM"\n'
+-         '  ha passa "FNX|pezzi|alu=1 cassetta=1 memoria=$((CON*D)) passo=1 programma=$N raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"\n'
++         '  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA"; f="coda $CODA in lut, cassetta in $CASSETTA"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"\n'
++         '  ha passa "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|libera al minimo durante la build, MB: "; non_ha passa "non letta|"; non_ha passa "memoria_finita"\n'
++         '  ha passa "FNX|pezzi|alu=1 cassetta=$((N+1)) coda=$((2*N)) memoria=$((CON*D)) passo=1 programma=$N raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"\n'
+          '  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"\n'
+          '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
+          '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
+@@ -418,7 +486,7 @@ fatto() { verdict $1; [''', 1),
+         ('s/^SIM_MAX_MIN=.*/SIM_MAX_MIN=0.1/; ', '', 1),
+         ('MODO_SIM=lenta ', '', 1),
+         ('  ha tempi "FNX|sim|esito=TEMPO_SCADUTO|codice=124|"; ha tempi "FNX|sim_ultima|AVANZAMENTO|ops=403/8077"\n', '', 1),
+-        ('FNX|tempi|post_place|"', 'FNX|tempi|post_place"', 1),
++        ('FNX|tempi|post_place|"', 'FNX|tempi|post_place"; non_ha tempi "memoria_finita"', 1),
+         ('"|sim=PASS|build=codice_0|"; righe_giuste rapporti_tempo', '"min|build=codice_0|"; righe_giuste rapporti_tempo', 1),
+         ('FNX|tempi|post_route.VIOLATED|wns_ns=-0.250', 'FNX|tempi|post_route.VIOLATED', 1),
+         ('FNX|tempi|post_phys_opt|"', 'FNX|tempi|post_phys_opt"', 2),
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/lancia.sh b/lab/rtl-fpga/core-v4-shell/aws/lancia.sh
+index 6549d72d..a9fbbacd 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/lancia.sh
++++ b/lab/rtl-fpga/core-v4-shell/aws/lancia.sh
+@@ -4,6 +4,7 @@
+ # Uso:  export FNX_SHA=<commit> FNX_EMAIL=<email per il budget, facoltativa>
+ #       export FNX_CORE_X=<core> FNX_CORE_Y=<core> FNX_PAROLE=<parole di memoria per core> FNX_MASCHERA="<quello che stampa memory_mask.py>"
+ #       export FNX_MHZ=<frequenza dei core in MHz, da 170 a 250: le porte di AWS restano a 250>
++#       export FNX_CODA=<posti nella coda degli invii di un core: 256 o 512> FNX_CASSETTA=<dove sta la cassetta di un core: lut o bram>
+ #       export FNX_MMCM_CASCADE=1        solo se una corsa prima si è fermata perché Vivado non riesce a piazzare il generatore del clock
+ #       curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
+ # Cosa fa: scarica i file della corsa al commit, legge i tempi da tetto.sh, prepara uno user-data piccolo (i due freni,
+@@ -23,15 +24,18 @@ TIPO=m7i.4xlarge; ETI=fnx-prova; VAL=core-v4-sintesi; DISCO_GB=200
+ URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
+ P=lab/rtl-fpga/core-v4-shell
+ W=${FNX_CARTELLA:-$HOME}/fnx-v4-$(date -u +%Y%m%d-%H%M%S); mkdir -p $W/carico; cd $W
+-python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina o la frequenza dei core manca o non va bene: non accendo niente"; exit 1; }
++python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina, la forma dei core o la loro frequenza manca o non va bene: non accendo niente"; exit 1; }
+ import os, re, sys
+-cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz')
++cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz',
++            FNX_CODA='posti nella coda degli invii di un core: 256 o 512', FNX_CASSETTA='dove sta la cassetta di un core: lut o bram')
+ v = {k: os.environ.get(k, '') for k in cosa}
+ bad = [f'manca {k} ({x}), con export' for k, x in cosa.items() if not v[k]]
+-bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k not in ('FNX_MASCHERA', 'FNX_MHZ') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
++bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k in ('FNX_CORE_X', 'FNX_CORE_Y', 'FNX_PAROLE') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
+ m = re.fullmatch(r"2048'h([0-9a-f]{1,512})", v['FNX_MASCHERA'])
+ bad += [f"FNX_MASCHERA={v['FNX_MASCHERA'][:40]}: ci vuole 2048'h e poi cifre esadecimali minuscole"] * (not m and bool(v['FNX_MASCHERA']))
+ bad += [f"FNX_MHZ={v['FNX_MHZ']}: ci vuole un numero con al più un decimale, come 200 o 187.5"] * (not re.fullmatch(r'[1-9][0-9]{2}([.][1-9])?', v['FNX_MHZ']) and bool(v['FNX_MHZ']))
++for k, vale in dict(FNX_CODA=('256', '512'), FNX_CASSETTA=('lut', 'bram')).items():
++    bad += [f'{k}={v[k]}: ci vuole {" o ".join(vale)}'] * (v[k] not in ('', *vale))
+ c = os.environ.get('FNX_MMCM_CASCADE', '')
+ bad += [f'FNX_MMCM_CASCADE={c}: ci vuole 1, oppure niente'] * (c not in ('', '0', '1'))
+ if not bad:
+@@ -41,10 +45,14 @@ if not bad:
+     bad += [f'{w} parole per core: ci vuole una potenza di 2 fra 1024 e 32768'] * (w not in [1024 << k for k in range(6)])
+     bad += [f'la maschera nomina il core {mask.bit_length() - 1}, ma i core sono {x * y}'] * (mask >> (x * y) != 0)
+     bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
+-    bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
++    coda, cassetta = v['FNX_CODA'], v['FNX_CASSETTA']
++    per_core = {'bram': 4.5, 'lut': 4}[cassetta]          # Yosys: cl-v4-merge/space_large.py controlla questi numeri
++    bram, lut = per_core * x * y + 102, {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}[coda, cassetta] * x * y + 28000
+     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
+-    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
+-print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
++    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: con la cassetta in {cassetta} al massimo {int((1644 - 102) / per_core)} core'] * (bram > 1644)
++    bad += [f'servono circa {lut} LUT, e per noi il chip ne ha 1034432'] * (lut > 1034432)
++print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM, circa {bram:g} Block RAM ({100 * bram / 1644:.0f} %) e {lut} LUT ({100 * lut / 1034432:.0f} %)'
++      + f'; coda degli invii {coda}, cassetta in {cassetta}' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
+ sys.exit(bool(bad))
+ EOP
+ echo "== 1. file della corsa al commit $FNX_SHA"
+@@ -92,9 +100,11 @@ bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange',
+ bad += [f'{f} è vuoto o non ha un modulo' for f, x in code.items() if f.endswith(('.sv', '.v')) and not re.search(r'\bmodule\s+\w', x)]
+ bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
+ bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
++bad += ['fnx4_core.sv non mette la cassetta dove dice CAS_STYLE, o la coda nelle LUT'] * (not re.search(r'ram_style\s*=\s*CAS_STYLE\s*\*\)\s*logic \[15:0\] cas\b', code.get('fnx4_core.sv', ''))
++       or not re.search(r'ram_style\s*=\s*"distributed"\s*\*\)\s*logic \[15:0\] xf\b', code.get('fnx4_core.sv', '')))
+ bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
+ bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
+-bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK')
++bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK', 'XF', 'CAS_STYLE')
+         if not re.search(rf'\b{n} = `FNX4_{n}\b', code.get('fnx_cl_f2.sv', '')) or len(re.findall(rf'^`define FNX4_{n} \S', code.get('fnx4_sizes.vh', ''), re.M)) != 1]
+ bad += [f'fnx_cl_f2.sv non contiene {m} {u}' for m, u in (('fnxk_clock', 'u_clock'), ('fnxk_crossing', 'u_crossing')) if not re.search(rf'\b{m}\s+#\(.*\)\s*{u}\s*\(', code.get('fnx_cl_f2.sv', ''))]
+ bad += [f'{m}.sv non è fra i file' for m in ('fnxk_clock', 'fnxk_cross', 'fnxk_crossing', 'fnxk_control', 'fnxk_flush') if not re.search(r'\bmodule\s+fnxk_', code.get(m + '.sv', ''))]
+@@ -121,7 +131,7 @@ cat > user-data.sh <<EOF
+ # Sintesi del core v4: user-data di lancia.sh (root). Prima i due freni, poi sulla_macchina.sh al commit, se lo sha256 torna.
+ export TETTO_MIN=$TETTO_MIN FNX_SHA=$FNX_SHA FNX_T0=\$(date +%s)
+ export FNX_IMPRONTE="$IMPRONTE"
+-export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}
++export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_CODA=$FNX_CODA FNX_CASSETTA=$FNX_CASSETTA FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}
+ shutdown -h +\$TETTO_MIN "core-v4-sintesi: tetto"
+ nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
+ D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/prova_design.py b/lab/rtl-fpga/core-v4-shell/aws/prova_design.py
+index 4d54d9db..c6701381 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/prova_design.py
++++ b/lab/rtl-fpga/core-v4-shell/aws/prova_design.py
+@@ -1,11 +1,11 @@
+ """Il circuito che Vivado leggerebbe sulla macchina di AWS, guardato nella rete e non nel testo: la prova di test_macchina.sh (caso `passa`) lascia la
+ cartella design/ della CL come la fa sulla_macchina.sh, e qui Yosys la apre. Lo scambio vero ci deve essere, l'anello no, e la macchina deve avere la
+-taglia chiesta a lancia.sh (il clock dei core lo guarda prova_clock.py): a Yosys non si passa nessun parametro, come fa il kit con Vivado. Due taglie, mai quella scritta nel file (TAGLIE).
++taglia e la forma dei core (coda degli invii e cassetta) chieste a lancia.sh (il clock dei core lo guarda prova_clock.py): a Yosys non si passa nessun parametro, come fa il kit con Vivado. Due taglie, mai quella scritta nel file (TAGLIE).
+ Poi lo stesso con un errore messo apposta in una copia della cartella (GUASTI): la prova deve vederli tutti.
+ 
+ Uso: FNX_KIT_BASE=<kit> python3 prova_design.py          (circa 1 minuto)
+-     python3 prova_design.py --taglia "19 14 32768 ..."            solo quella taglia, senza errori apposta: da fare prima di pagarla (1-2 minuti)
+-     python3 prova_design.py --design CARTELLA --taglia "4 2 32768 41"          guarda solo quella cartella; core in x, core in y, parole, maschera
++     python3 prova_design.py --taglia "19 14 32768 ... 256 lut"            solo quella taglia, senza errori apposta: da fare prima di pagarla (1-2 minuti)
++     python3 prova_design.py --design CARTELLA --taglia "4 2 32768 41 256 lut"          guarda solo quella cartella; core in x, core in y, parole, maschera, posti nella coda, dove sta la cassetta
+ """
+ import argparse
+ import json
+@@ -22,13 +22,17 @@ sys.path.insert(0, QUI)
+ import prova_rapporti  # noqa: E402
+ 
+ RADICE, AWS = prova_rapporti.RADICE, prova_rapporti.AWS
+-TAGLIE = ('4 2 32768 41', '2 5 8192 121')                      # la maschera non è uguale a sé stessa letta al contrario, e un core su quattro o meno ha la memoria
++TAGLIE = ('4 2 32768 41 256 lut', '2 5 8192 121 512 bram')                      # la maschera non è uguale a sé stessa letta al contrario, e un core su quattro o meno ha la memoria
+ INUTILI = 'rf_diviso* fnx4_alu* fnx4_raccolta* fnx4_consegna* fnx4_passo*'      # moduli che qui non si guardano: con 256 core Yosys con loro finisce i suoi 4 GB
++CASSETTA = {'lut': 'distributed', 'bram': 'block'}
+ SCAMBIO = ('exchange_shell', 'exchange_ocl_tap', 'exchange_skid', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive')
+ 
+ 
+ def prepara(taglia):
+-    """la cartella design/ che resta dopo il caso `passa` di test_macchina.sh con quella taglia, e la cartella di tutta la prova"""
++    """la cartella design/ che resta dopo il caso `passa` di test_macchina.sh con quella taglia, e la cartella di tutta la prova. Una `taglia` di sei cose ha in fondo la forma e
++    non ha la frequenza; una di quattro o cinque (prova_clock.py) ha in fondo la frequenza"""
++    v = taglia.split()
++    taglia = ' '.join([*v[:4], '187.5', *v[4:]] if len(v) == 6 else v)
+     r = subprocess.run(['bash', os.path.join(QUI, 'test_macchina.sh'), 'passa'], capture_output=True, text=True, env={**os.environ, 'FNX_TIENI': '1', 'TAGLIA': taglia})
+     t = re.search(r'cartella della prova: (/tmp/v4-macchina\.\w+)', r.stdout)
+     if r.returncode or not t:
+@@ -93,8 +97,10 @@ def controlla(moduli, taglia):
+     stile = lambda nome: {y[nome]['attributes'].get('ram_style') for y in core.values() if nome in y}
+     male += [f'memorie dei core nelle URAM: programma {stile("im")}, dati {stile("mem")}'] * (stile('im') | stile('mem') != {'ultra'})
+     male += [f'code degli invii non nelle LUT: {stile("xf")}'] * (stile('xf') != {'distributed'})
+-    # la taglia, dalla rete
+-    nx, ny, parole, maschera = taglia.split()
++    # la taglia e la forma, dalla rete
++    nx, ny, parole, maschera, coda, cassetta = taglia.split()
++    forma = {n: (y['xf']['size'] if 'xf' in y else 0, testo(y['cas']['attributes'].get('ram_style')) if 'cas' in y else 'non c\'è') for n, y in core.items()}
++    male += [f'coda e cassetta {sorted(set(forma.values()))}, chieste {coda} e {CASSETTA[cassetta]}'] * (set(forma.values()) != {(int(coda), CASSETTA[cassetta])})
+     lato, quali = lati(moduli), sorted(core)
+     mem = {n: y['mem']['size'] * y['mem']['width'] // 16 for n, y in core.items() if 'mem' in y}
+     vuole = {n: int(parole) for n in range(int(nx) * int(ny)) if int(maschera, 16) >> n & 1}
+@@ -109,6 +115,11 @@ def controlla(moduli, taglia):
+     return male
+ 
+ 
++def testo(x):
++    """un attributo preso da un parametro Yosys lo scrive in bit, uno scritto nel codice in lettere"""
++    return int(x, 2).to_bytes(len(x) // 8, 'big').decode() if x and re.fullmatch('([01]{8})+', x) else x
++
++
+ def cambia(d, nome, vecchio, nuovo):
+     p = os.path.join(d, nome)
+     with open(p) as f:
+@@ -124,13 +135,21 @@ def mette(d, *file):
+ 
+ 
+ BEFORE = 'cl-v4-exchange/frozen/before/'
++
++
++def core_di_prima(d):
++    """il core della sintesi del 24/12, che non ha il parametro della cassetta"""
++    mette(d, BEFORE + 'fnx4_core.sv')
++    cambia(d, 'fnx4_macchina.sv', '.XF(XF), .CAS_STYLE(CAS_STYLE)) u_core', '.XF(XF)) u_core')
++
++
+ TOP, TAGLIA = 'fnx_cl_f2.sv', 'fnx4_sizes.vh'
+ CONTRARIO = "  function automatic logic [2047:0] contrario(input logic [2047:0] m);\n    contrario = '0;\n    for (int i = 0; i < NX * NY; i++) contrario[i] = m[NX * NY - 1 - i];\n  endfunction\n  fnx_cl #("
+ GUASTI = {                                                      # nome: (che cosa si fa alla copia della cartella, che cosa si deve leggere)
+     'il top di prima, senza lo scambio': (lambda d: mette(d, 'fase3/f2/fnx_cl_f2.sv'), 'manca exchange_shell'),
+-    "tutto il circuito della sintesi del 24/12, con l'anello": (lambda d: mette(d, 'fase3/f2/fnx_cl_f2.sv', 'core-v4-shell/rtl/fnx4_anello.sv', BEFORE + 'fnx4_per_cl.sv', BEFORE + 'fnx4_cl.sv',
+-                                                                               BEFORE + 'fnx4_core.sv'), "c'è l'anello"),
+-    'il core di prima, con le Block RAM': (lambda d: mette(d, BEFORE + 'fnx4_core.sv'), 'memorie dei core'),
++    "tutto il circuito della sintesi del 24/12, con l'anello": (lambda d: (mette(d, 'fase3/f2/fnx_cl_f2.sv', 'core-v4-shell/rtl/fnx4_anello.sv', BEFORE + 'fnx4_per_cl.sv', BEFORE + 'fnx4_cl.sv'),
++                                                                                core_di_prima(d)), "c'è l'anello"),
++    'il core di prima, con le Block RAM': (core_di_prima, 'memorie dei core'),
+     'la coda degli invii in una Block RAM': (lambda d: cambia(d, 'fnx4_core.sv', '(* ram_style = "distributed" *) logic [15:0] xf', 'logic [15:0] xf'), 'code degli invii'),
+     # la taglia è giusta nel file, e il top non la usa: è l'errore che un controllo sul testo del file non vede
+     'il top non guarda i core in x': (lambda d: cambia(d, TOP, 'NX = `FNX4_NX', 'NX = 8'), 'core per lato (8, 2)'),
+@@ -139,6 +158,9 @@ GUASTI = {                                                      # nome: (che cos
+     'il top non guarda le parole': (lambda d: cambia(d, TOP, 'W = `FNX4_W', 'W = 16384'), 'parole per core [16384]'),
+     'il top non guarda la maschera': (lambda d: cambia(d, TOP, '= `FNX4_MEM_MASK', "= '1"), 'core con la memoria [0, 1, 2, 3, 4, 5, 6, 7]'),
+     'la maschera letta al contrario': (lambda d: (cambia(d, TOP, '.MEM_MASK(MEM_MASK)', '.MEM_MASK(contrario(MEM_MASK))'), cambia(d, TOP, '  fnx_cl #(', CONTRARIO)), 'core con la memoria [1, 7]'),
++    'il top non guarda la coda': (lambda d: cambia(d, TOP, 'XF = `FNX4_XF', 'XF = 512'), "coda e cassetta [(512, 'distributed')]"),
++    'il top non guarda la cassetta': (lambda d: cambia(d, TOP, 'CAS_STYLE = `FNX4_CAS_STYLE', 'CAS_STYLE = "block"'), "coda e cassetta [(256, 'block')]"),
++    'il core non guarda la cassetta': (lambda d: cambia(d, 'fnx4_core.sv', '(* ram_style = CAS_STYLE *)', '(* ram_style = "block" *)'), "coda e cassetta [(256, 'block')]"),
+     'la macchina non scrive la taglia': (lambda d: mette(d, 'core-v4-shell/rtl/' + TAGLIA), 'core per lato (8, 8)'),
+     'lo scambio c\'è ma la porta PCIM resta a zero': (lambda d: cambia(d, 'fnx_cl_f2.sv', ".ocl_rready(x_ocl_rready), .*);", ".ocl_rready(x_ocl_rready), .cl_sh_pcim_awvalid(), .*);\n  assign cl_sh_pcim_awvalid = 1'b0;"), 'PCIM'),
+ }
+@@ -147,10 +169,12 @@ GUASTI = {                                                      # nome: (che cos
+ def main():
+     a = argparse.ArgumentParser()
+     a.add_argument('--design')
+-    a.add_argument('--taglia', help='core in x, core in y, parole, maschera; per la frequenza dei core c\'è prova_clock.py')
++    a.add_argument('--taglia', help='core in x, core in y, parole, maschera, coda (256 o 512), cassetta (lut o bram); per la frequenza dei core c\'è prova_clock.py')
+     a = a.parse_args()
+     if a.design and not a.taglia:
+         a.error('--design vuole --taglia')
++    if a.taglia and (len(a.taglia.split()) != 6 or a.taglia.split()[5] not in CASSETTA):
++        a.error('--taglia: sei cose, l\'ultima lut o bram')
+     if a.taglia:
+         cartella, tutto = (a.design, None) if a.design else prepara(a.taglia)
+         try:
+@@ -181,7 +205,7 @@ def main():
+         with ThreadPoolExecutor(3) as ex:
+             guasti = [ex.submit(rotto, n) for n in GUASTI]
+             male = [x for d, t in zip((design, altra), TAGLIE) for x in controlla(rete(d), t)]
+-            print('\n'.join('ERRORE: ' + x for x in male) or f'la cartella che legge Vivado: lo scambio vero c\'è, l\'anello no, e la taglia è quella chiesta: {" e ".join(TAGLIE)}')
++            print('\n'.join('ERRORE: ' + x for x in male) or f'la cartella che legge Vivado: lo scambio vero c\'è, l\'anello no, e la taglia e la forma sono quelle chieste: {" e ".join(TAGLIE)}')
+             esiti = [g.result() for g in guasti]
+     finally:
+         for t in (tutto, tutta):
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/prova_rapporti.py b/lab/rtl-fpga/core-v4-shell/aws/prova_rapporti.py
+index 80215c2c..bf742ee3 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/prova_rapporti.py
++++ b/lab/rtl-fpga/core-v4-shell/aws/prova_rapporti.py
+@@ -10,7 +10,8 @@
+    sbagliato, il tempo che finisce a metà.
+ 3. I due clock: i core a 200 MHz, lo scambio e la shell (che nella rete di Yosys non c'è: celle scritte a mano) a 250, il passaggio metà e metà. Un percorso sul
+    clock di AWS cambia solo aws=, uno da un clock all'altro niente. Il controllo del passaggio qui è finto: quello vero lo provano cl-v4-clock/aws/try_constraints.py e prova_clock.py.
+-4. Il conto dei core e delle URAM, anche con un core o una memoria in meno, e il confronto con la taglia chiesta: diversa è un errore.
++4. Il conto dei core e delle URAM, anche con un core o una memoria in meno, e il confronto con la taglia chiesta: diversa è un errore. Lo stesso per
++   la forma: la cassetta e la coda di ogni core, anche con un core solo fatto in un altro modo.
+ 5. Le stesse prove con rapporti.tcl rotto apposta (GUASTI): devono fallire tutte.
+ 
+ Uso: python3 prova_rapporti.py
+@@ -88,10 +89,17 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
+           ('una URAM per pezzo, comunque', 'incr uram($k,$p)', 'set uram($k,$p) 1'),
+           ('i core sono sempre quelli chiesti', '|core contati=[array size core]', '|core contati=4'),
+           ('la taglia costruita copiata dal comando', '|contati [array size core] core, $trovati con', '|contati $chiesti core, $con con'),
+-          ('una taglia diversa non è un errore', '  if {[llength $male]} { error "il circuito', '  if {0} { error "il circuito'),
++          ('una taglia diversa non è un errore', '  if {[llength $male]} { error "il circuito non ha la taglia', '  if {0} { error "il circuito non ha la taglia'),
+           ('un core in più o in meno va bene', '$c != ($k < $chiesti)', '0'),
+           ('ogni core con le stesse memorie', '($m >> $k) & 1 ? $dati : 0', '$d'),
+           ('una URAM di dati, comunque', 'max(1, $parole / 16384)', '1'),
++          ('la forma costruita copiata dal comando', '|contati: [join [lrange $r 0 3] {; }]"', '|contati: [array size core] core con coda $coda in lut, cassetta in $cassetta"'),
++          ('una forma diversa non è un errore', '  if {[llength $male]} { error "il circuito non ha la forma', '  if {0} { error "il circuito non ha la forma'),
++          ('la forma del primo core vale per tutti', 'info exists dove($k,$m,$x)', 'info exists dove(0,$m,$x)'),
++          ('la coda del primo core vale per tutti', '[info exists punta($k)] ? 1 << $punta($k)', '[info exists punta(0)] ? 1 << $punta(0)'),
++          ('un bit in meno nella coda', '1 << $punta($k)', '2 << $punta($k)'),
++          ('di una memoria mista si vede un pezzo solo', '{ lappend $m $x } }', '{ set $m $x } }'),
++          ('una Block RAM contata come LUT', 'RAMB* { return bram }', 'RAMB* { return lut }'),
+           ('la maschera letta al contrario', '($m >> $k) & 1 ?', '($m >> ($chiesti - 1 - $k)) & 1 ?'))
+ 
+ 
+@@ -176,12 +184,16 @@ def celle(regs):
+ 
+ 
+ def tipi(pezzo, r, urams=1):
+-    """{cella: tipo}: a caso, ma ogni core ha nelle URAM il programma (una) e i dati (`urams`), come li fa Vivado"""
++    """{cella: tipo}: a caso, ma ogni core ha nelle URAM il programma (una) e i dati (`urams`), come li fa Vivado; la cassetta e la coda, da 256 posti, nelle LUT"""
+     out = {n: r.choice(['FDRE', 'FDSE', 'RAMB36E2', 'RAMD64E', 'RAM64M8', 'SRL16E']) for n in pezzo}
+     for n in list(out):
+         if m := re.fullmatch(r'(.*/)(im|g_mem\.mem|mem)_reg_bram_0', n):
+             del out[n]
+             out |= {f'{m[1]}{m[2]}_reg_uram_{k}': 'URAM288' for k in range(urams if 'mem' in m[2] else 1)}
++        elif re.search(r'/(cas|xf)_reg', n):
++            out[n] = r.choice(['RAMD64E', 'RAM64M8'])
++        elif m := re.fullmatch(r'(.*/x_w)_reg', n):
++            out |= {f'{m[1]}_reg[{k}]': 'FDRE' for k in range(9)}
+     return out
+ 
+ 
+@@ -246,8 +258,8 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
+ '''
+ 
+ 
+-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f', male=(), tardi=(), richiesto=None):
+-    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera. `male`, `tardi`: quello che dice il controllo del passaggio. `richiesto`: il limite dei
++def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f', forma='256 lut', male=(), tardi=(), richiesto=None):
++    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera. `forma`: posti nella coda e dove sta la cassetta. `male`, `tardi`: quello che dice il controllo del passaggio. `richiesto`: il limite dei
+     percorsi del clock di AWS, se non è 4 ns"""
+     with tempfile.TemporaryDirectory() as t:
+         for d in dcp:
+@@ -260,7 +272,7 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
+                     + '\n'.join(f'{graffe(n)} {clock(n)}' for n in {*cell, *(x.rpartition('/')[0] for p in percorsi for x in p[:2])}) + '\n}\nset ORD {\n'
+                     + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} {5 if (a, b, s) in core else richiesto or 4:.3f}' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
+                     + f'set MALE [list {" ".join(map(graffe, male))}]\nset TARDI [list {" ".join(map(graffe, tardi))}]\n'
+-                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia} {CHIESTI}]\nsource {tcl}\n')
++                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia} {CHIESTI} {forma}]\nsource {tcl}\n')
+         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
+         if r.returncode:
+             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
+@@ -401,7 +413,7 @@ def due_clock(pezzo, percorsi, tcl=TCL):
+     cella = {p: next(n for n in pezzo if pezzo[n] == p) for p in ('exchange', 'shell')}
+     cella |= {k: next(n for n in pezzo if pezzo[n] == 'passaggio' and '/u_crossing/' in n and clock(n) == k) for k in ('clk_core', 'clk_main_a0')}
+     numeri = lambda righe: dict(x.split('=') for x in next(r for r in righe if r.startswith('FNX|regola|finale|')).split('|')[3:-1])
+-    cell = tipi(pezzo, random.Random(2)) | {x.rpartition('/')[0]: 'FDRE' for p in percorsi for x in p[:2] if '_uram_' not in x}
++    cell = {x.rpartition('/')[0]: 'FDRE' for p in percorsi for x in p[:2] if '_uram_' not in x} | tipi(pezzo, random.Random(2))
+     prima = numeri(corri(cell, percorsi, tcl=tcl))
+     for da, a in (('exchange', 'shell'), ('shell', 'exchange'), ('shell', 'shell'), ('exchange', 'clk_main_a0'), ('clk_main_a0', 'clk_core'), ('clk_core', 'clk_main_a0')):
+         righe = corri(cell, percorsi + [(cella[da] + '/C', cella[a] + '/D', -9.0)], tcl=tcl)
+@@ -469,6 +481,36 @@ def memorie(pezzo, percorsi, tcl=TCL):
+     assert any('URAM in un altro pezzo: coda' in x for x in dice({**cell, n: 'URAM288'})[0])
+ 
+ 
++def forme(pezzo, percorsi, tcl=TCL):
++    """dove sta la cassetta e quanti posti ha la coda, di ogni core"""
++    cell = tipi(pezzo, random.Random(3))
++    di = lambda core, segnale: [n for n in cell if f'/g_core[{core}].' in n and f'/{segnale}_reg' in n]
++    bram = lambda *core: {n: 'RAMB18E2' for k in core for n in di(k, 'cas')}
++    lunga = lambda *core: {di(k, 'x_w')[0].partition('_reg')[0] + '_reg[9]': 'FDRE' for k in core}
++    tutti = range(4)
++    giusta = 'coda 256 in lut, cassetta in lut'
++    mista = {di(2, 'cas')[0]: 'RAMB18E2'}
++    for in_piu, chiesta, contati, detto in (
++            ({}, '256 lut', f'4 core con {giusta}', ''),
++            (bram(*tutti), '256 bram', '4 core con coda 256 in lut, cassetta in bram', ''),
++            (lunga(*tutti), '512 lut', '4 core con coda 512 in lut, cassetta in lut', ''),
++            (bram(*tutti) | lunga(*tutti), '512 bram', '4 core con coda 512 in lut, cassetta in bram', ''),
++            ({}, '512 lut', f'4 core con {giusta}', f'chiesta, 4 core: core 0: {giusta}; core 1: {giusta}'),
++            ({}, '256 bram', f'4 core con {giusta}', f'chiesta, 4 core: core 0: {giusta}'),
++            (bram(3), '256 lut', f'1 core con coda 256 in lut, cassetta in bram; 3 core con {giusta}', 'chiesta, 1 core: core 3: coda 256 in lut, cassetta in bram'),
++            (lunga(1), '256 lut', f'3 core con {giusta}; 1 core con coda 512 in lut, cassetta in lut', 'chiesta, 1 core: core 1: coda 512 in lut, cassetta in lut'),
++            (mista, '256 lut', f'1 core con coda 256 in lut, cassetta in bram+lut; 3 core con {giusta}', 'chiesta, 1 core: core 2: coda 256 in lut, cassetta in bram+lut'),
++            (dict.fromkeys(di(1, 'xf'), 'RAMB18E2'), '256 lut', f'1 core con coda 256 in bram, cassetta in lut; 3 core con {giusta}', 'chiesta, 1 core: core 1: coda 256 in bram'),
++            (dict.fromkeys(di(0, 'cas'), 'FDRE'), '256 lut', f'3 core con {giusta}; 1 core con coda 256 in lut, cassetta in registri', 'chiesta, 1 core: core 0: '),
++            (dict.fromkeys(di(0, 'cas') + di(0, 'x_w'), 'LUT6'), '256 lut', f'3 core con {giusta}; 1 core con coda ? in lut, cassetta in assente', 'chiesta, 1 core: core 0: '),
++            ({}, '128 lut', '', 'forma chiesta non passata'), ({}, '256 LUT', '', 'forma chiesta non passata'), ({}, '256', '', 'forma chiesta non passata')):
++        righe = corri(cell | in_piu, percorsi, tcl=tcl, forma=chiesta)
++        male = [x.partition('|forma|')[2] for x in righe if x.startswith('FNX|rapporti_errore|forma|')]
++        coda, _, cassetta = chiesta.partition(' ')
++        assert [x for x in righe if x.startswith('FNX|forma_costruita|')] == [f'FNX|forma_costruita|chiesta: coda {coda} in lut, cassetta in {cassetta}|contati: {contati}'] * bool(contati), (chiesta, righe)
++        assert len(male) == bool(detto) and detto in ''.join(male) and ended(righe) == ('unreadable' if detto else None), (detto, male)
++
++
+ def main():
+     regs = registri()
+     pezzo = celle(regs)
+@@ -489,7 +531,10 @@ def main():
+     memorie(pezzo, percorsi)
+     print('memorie: core e URAM contati, anche con un core, una memoria dei dati o una del programma in meno')
+ 
+-    # 5. rapporti.tcl rotto apposta: almeno una delle quattro prove deve accorgersene, e per un conto sbagliato, non perché il programma si ferma
++    forme(pezzo, percorsi)
++    print('forma: la cassetta e la coda di ogni core, nelle quattro forme e con un core solo diverso')
++
++    # 5. rapporti.tcl rotto apposta: almeno una delle cinque prove deve accorgersene, e per un conto sbagliato, non perché il programma si ferma
+     def rotto(g):
+         nome, vecchio, nuovo = g
+         with open(TCL) as f:
+@@ -500,7 +545,7 @@ def main():
+             rapporti = os.path.join(d, 'rapporti.tcl')
+             with open(rapporti, 'w') as f:
+                 f.write(testo.replace(vecchio, nuovo))
+-            for prova in (lambda: nomi(pezzo, rapporti), lambda: disegno(pezzo, 0, rapporti), lambda: memorie(pezzo, percorsi, rapporti), lambda: due_clock(pezzo, percorsi, rapporti)):
++            for prova in (lambda: nomi(pezzo, rapporti), lambda: disegno(pezzo, 0, rapporti), lambda: memorie(pezzo, percorsi, rapporti), lambda: forme(pezzo, percorsi, rapporti), lambda: due_clock(pezzo, percorsi, rapporti)):
+                 try:
+                     prova()
+                 except AssertionError:
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/rapporti.tcl b/lab/rtl-fpga/core-v4-shell/aws/rapporti.tcl
+index 0df0eb36..83407022 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/rapporti.tcl
++++ b/lab/rtl-fpga/core-v4-shell/aws/rapporti.tcl
+@@ -1,5 +1,5 @@
+ # Sintesi di prova del core v4: risorse e tempi pezzo per pezzo (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §4).
+-# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali> <MHz dei core>
++# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali> <MHz dei core> <posti nella coda degli invii> <cassetta: lut o bram>
+ # La parte che apre i DCP e quella delle risorse sono le stesse di fase3/aws/rapporti.tcl. In più, sull'ultimo DCP che si apre:
+ # - ci sono due clock: quello dei core, alla frequenza chiesta a lancia.sh, e quello di AWS, a 250 MHz. I pezzi e le classi valgono per il primo; del
+ #   secondo (lo scambio fra le FPGA, il lato AWS del passaggio, la shell) si tiene solo il peggiore. I percorsi da un clock all'altro non entrano nei
+@@ -10,6 +10,7 @@
+ # - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
+ # - quanti core ci sono, quante URAM ha ognuno e da che porta si leggono e si scrivono, contati nel circuito. Se la taglia non è quella
+ #   chiesta è un errore, perché tutti gli altri numeri sarebbero di un'altra macchina;
++# - la forma di ogni core, contata nello stesso modo: dove sta la cassetta e quanti posti ha la coda degli invii. Anche qui diversa è un errore;
+ # - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
+ # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
+ set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
+@@ -248,12 +249,18 @@ proc per_pezzi {} {
+   }
+ }
+ 
++# di che cosa è fatto un pezzo di memoria
++proc posto_di {ref} { switch -glob $ref { RAMB* { return bram } URAM* { return uram } RAM* { return lut } default { return registri } } }
++
+ # le memorie grandi, contate nel circuito: quante URAM ha ogni core (sono 2, programma e dati, fino a 16.384 parole) e quali core non hanno i dati
+ proc memorie {} {
+-  global core uram celle
++  global core uram celle dove punta
+   foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ URAM*}] {
+     if {![regexp {(?:^|/)u_m4/g_core\[(\d+)\]\.u_core/} [set n [get_property NAME $c]] -> k]} { continue }
+     set core($k) 1
++    # "cas_reg_0_63_0_6/RAMA", "cas_reg_bram_0"; i bit del puntatore della coda dicono quanti posti ha: uno in più di quelli che servono
++    if {[regexp {\.u_core/(cas|xf)_reg} $n -> m]} { set dove($k,$m,[posto_di [get_property REF_NAME $c]]) 1 }
++    if {[regexp {\.u_core/x_w_reg\[(\d+)\]} $n -> b] && (![info exists punta($k)] || $b > $punta($k))} { set punta($k) $b }
+     if {![string match URAM* [get_property REF_NAME $c]]} { continue }
+     set p [pezzo $n]
+     incr uram($k,$p); lappend celle($k) $c
+@@ -292,6 +299,24 @@ proc taglia {} {
+   if {[llength $male]} { error "il circuito non ha la taglia chiesta: [join [lrange $male 0 3] {; }]" }
+ }
+ 
++# la forma chiesta a lancia.sh è quella di ogni core? L'attributo che la sceglie è un consiglio per Vivado: se fa altro, spazio e clock sono di un altro core
++proc forma {} {
++  global argv core dove punta
++  lassign [lrange $argv 9 10] coda cassetta
++  if {$coda ni {256 512} || $cassetta ni {lut bram}} { error "forma chiesta non passata" }
++  set male {}
++  foreach k [lsort -integer [array names core]] {
++    foreach m {cas xf} { set $m {}; foreach x {bram lut registri uram} { if {[info exists dove($k,$m,$x)]} { lappend $m $x } }; set $m [expr {[llength [set $m]] ? [join [set $m] +] : {assente}}] }
++    set posti [expr {[info exists punta($k)] ? 1 << $punta($k) : {?}}]
++    set f "coda $posti in $xf, cassetta in $cas"
++    incr quanti($f)
++    if {$f ne "coda $coda in lut, cassetta in $cassetta"} { lappend male "core $k: $f" }
++  }
++  set r {}; foreach f [lsort [array names quanti]] { lappend r "$quanti($f) core con $f" }
++  puts "FNX|forma_costruita|chiesta: coda $coda in lut, cassetta in $cassetta|contati: [join [lrange $r 0 3] {; }]"
++  if {[llength $male]} { error "il circuito non ha la forma chiesta, [llength $male] core: [join [lrange $male 0 1] {; }]" }
++}
++
+ # del primo core quale porta di ogni URAM legge e quale scrive, e quanti bit di indirizzo non sono fissi. Le proprietà dei piedini sono quelle di
+ # UG912; una porta che non scrive ha RDB_WR a zero
+ proc porte {} {
+@@ -383,6 +408,7 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
+   if {[catch per_pezzi e]} { errore per_pezzi $e }
+   if {[catch memorie e]} { errore memorie $e }
+   if {[catch taglia e]} { errore taglia $e }
++  if {[catch forma e]} { errore forma $e }
+   if {[catch porte e]} { avviso porte $e }
+   if {[catch {regola finale} e]} { errore regola $e }
+   chiudi
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh b/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh
+index a8c87474..b270e91f 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh
++++ b/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh
+@@ -55,6 +55,13 @@ for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M";
+   [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|taglia non scritta: $c"; fine file; }
+ done
+ dice "taglia|$FNX_CORE_X x $FNX_CORE_Y core|$FNX_PAROLE parole|maschera $M"
++case "${FNX_CASSETTA:-}" in lut) STILE='"distributed"';; bram) STILE='"block"';; *) STILE="";; esac
++[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}"; fine file; }
++for c in "XF $FNX_CODA" "CAS_STYLE $STILE"; do
++  sed -i "s/^\`define FNX4_${c% *} .*/\`define FNX4_$c/" $D/file/fnx4_sizes.vh
++  [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|forma non scritta: $c"; fine file; }
++done
++dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA"
+ # la frequenza: un programma solo scrive il file che legge il circuito e i vincoli che legge Vivado
+ [[ "${FNX_MHZ:-}" =~ ^[1-9][0-9.]*$ ]] || { dice "ERRORE|frequenza dei core non arrivata: ${FNX_MHZ:-}"; fine file; }
+ { python3 $D/file/make_clock.py --mhz $FNX_MHZ --out $D/file && python3 $D/file/make_clock.py --check --out $D/file; } > $D/clock.log 2>&1 || { dice "ERRORE|frequenza dei core non scritta: $(tail -1 $D/clock.log)"; fine file; }
+@@ -125,6 +132,18 @@ done
+ dice "cl|$CL|$(minuti)min"
+ (cd $CL/design && ls | tr '\n' ' ' | fold -sw 240; echo) | while read -r r; do dice "design|$r"; done
+ 
++# la memoria: quanta ne resta libera al minimo, il picco che Vivado scrive nel suo log, e i programmi che il sistema ha fermato perché era finita
++uccisi() { dmesg 2>/dev/null | grep -aiE 'out of memory: killed process'; }
++UCCISI=$(uccisi | wc -l)
++libera() { local a m=""; while :; do
++  a=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); [ -z "$m" ] || [ "$a" -lt "$m" ] && { m=$a; echo $m > $D/libera.txt; }
++  sleep 5; done; }
++memoria() { # $1 passo, $2 log di Vivado; esce con 0 se in questo passo il sistema ha fermato un programma per la memoria
++  local p n; p=$(grep -aho 'Memory (MB): peak = [0-9]*' "$2" 2>/dev/null | awk '$5 + 0 > m {m = $5 + 0} END {print m ? m : "non letto"}')
++  dice "memoria_vivado|$1|picco scritto da Vivado, MB: $p|libera al minimo durante la build, MB: $(cat $D/libera.txt 2>/dev/null || echo non letta)|totale, MB: $(awk '/^MemTotal:/{print int($2/1024)}' /proc/meminfo)"
++  n=$(uccisi | wc -l); [ $n -gt $UCCISI ] || return 1
++  copia <(uccisi | tail -n +$((UCCISI+1))) "memoria_finita|$1" 3; UCCISI=$n; }
++
+ # i vincoli del clock dei core dove il kit li legge, e il controllo dentro i suoi script: se manca qualcosa Vivado si ferma, prima di piazzare
+ python3 $D/file/kit_clock.py $A $CL $D/file $FNX_MHZ $([ "${FNX_MMCM_CASCADE:-0}" = 1 ] && echo cascade) > $D/kit_clock.log 2>&1 || { dice "ERRORE|clock_kit|kit_clock.py: $(tail -1 $D/kit_clock.log)"; fine cl; }
+ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
+@@ -143,11 +162,13 @@ sorveglia() { # $1 pid, $2 etichetta, $3 comando
+ K=$CL/build/checkpoints; B=saltata
+ if true; then
+   dice "build_inizio|$(minuti)min|massimo ${BUILD_MAX_MIN}min"
++  libera & LV=$!
+   timeout -k 2m ${BUILD_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A' && source hdk_setup.sh -s >/dev/null 2>&1; export CL_DIR='$CL'; cd '$CL/build/scripts' && ./aws_build_dcp_from_cl.py -c fnx_cl_f2 -m xdma_shell --no-encrypt -t fnx" > $D/build.log 2>&1 &
+   P=$!; sorveglia $P build_avanzamento "ls -t $K/*.dcp | head -1 | xargs -r basename" & SV=$!
+   wait $P; rc=$?; kill $SV 2>/dev/null
+   FATTI=$(for s in post_synth post_link post_opt post_place post_phys_opt post_route post_route.VIOLATED; do [ -f $K/fnx_cl_f2.fnx.$s.dcp ] && printf '%s ' $s; done)
+-  B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
++  kill $LV 2>/dev/null; B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
++  memoria build $CL/build/scripts/fnx.vivado.log && [ $rc != 0 ] && [ $B != tempo_scaduto ] && B=memoria_finita
+   dice "build|$B|$(minuti)min|dcp: ${FATTI:-nessuno}"
+   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR/{print; next} /\[(Route|Place) /{a[m++] = $0; next} {r[n++] = $0} END {for (i = 0; i < m; i++) print a[i]; for (i = 0; i < n; i++) print r[i]}') build_errore 15
+   copia <(grep -ah '^FNXK CROSSING' $CL/build/scripts/fnx.vivado.log 2>/dev/null) passaggio 12
+@@ -157,13 +178,14 @@ fi
+ # 5. rapporti sui DCP che ci sono (anche se la build è stata fermata dal tempo massimo); mai due Vivado insieme
+ if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
+   mkdir -p $D/rapporti
+-  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ" > $D/rapporti.out 2>&1
++  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA" > $D/rapporti.out 2>&1
+   rc=$?
+   grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
+   dice "rapporti|codice=$rc|$(minuti)min"
+   for r in util_synth util_cl; do
+     copia <(grep -E '^\| +(CLB LUTs|CLB Registers|LUT as Logic|LUT as Memory|Block RAM Tile|URAM|DSPs)' $D/rapporti/$r.rpt 2>/dev/null | tr -s ' ') $r 12
+   done
++  memoria rapporti $D/rapporti.vivado.log
+   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15
+ fi
+ # le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh b/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
+index 469eaf1c..9f82e0da 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
++++ b/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
+@@ -55,7 +55,7 @@ case "\$*" in
+ esac
+ EOS
+ chmod +x $T/bin/aws
+-export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA="2048'h41" FNX_MHZ=187.5
++export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA="2048'h41" FNX_MHZ=187.5 FNX_CODA=256 FNX_CASSETTA=lut
+ corri() { AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
+ controlla() { grep -qF -- "$2" <<<"$1" || { echo "MANCA ($3): $2"; ok=0; }; }
+ # caso 1: abbonamento mancante -> si ferma prima di accendere
+@@ -220,13 +220,14 @@ controlla "$O" "oltre il limite dell'allarme" tetto-lungo; [ $rc = 1 ] || { echo
+ # caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
+ # blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
+ X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
+-for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc top-fisso taglia senza-passaggio passaggio-commento senza-generatore modello top-250 clock-vuoto make_clock; do
++for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc top-fisso forma-fissa cassetta-fissa taglia senza-passaggio passaggio-commento senza-generatore modello top-250 clock-vuoto make_clock; do
+   rm -rf $R2/lab; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
+   case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
+     anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; ponte) cp $X/cl-v4-exchange/frozen/before/fnx4_cl.sv $R2/$S/rtl/;;
+     core) cp $X/cl-v4-exchange/frozen/before/fnx4_core.sv $R2/lab/rtl-fpga/core-v4/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;;
+     skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;;
+-    top-fisso) sed -i 's/int NY = `FNX4_NY/int NY = 8/' $R2/$TOP;; taglia) sed -i 's/^`define FNX4_W .*//' $R2/$S/rtl/fnx4_sizes.vh;;
++    top-fisso) sed -i 's/int NY = `FNX4_NY/int NY = 8/' $R2/$TOP;; forma-fissa) sed -i 's/ XF = `FNX4_XF/ XF = 512/' $R2/$TOP;;
++    cassetta-fissa) sed -i 's/ram_style = CAS_STYLE/ram_style = "block"/' $R2/lab/rtl-fpga/core-v4/rtl/fnx4_core.sv;; taglia) sed -i 's/^`define FNX4_W .*//' $R2/$S/rtl/fnx4_sizes.vh;;
+     senza-passaggio) : > $R2/$S/rtl/fnxk_crossing.sv;; passaggio-commento) sed -i 's,^  fnxk_crossing #,  // &,' $R2/$TOP;; senza-generatore) sed -i 's,^  fnxk_clock #,  // &,' $R2/$TOP;;
+     modello) cat $X/cl-v4-clock/bench/netlist_stubs.sv >> $R2/$S/rtl/fnxk_clock.sv;; top-250) sed -i 's/.MULT(`FNXK_MULT)/.MULT(10.0)/' $R2/$TOP;;
+     clock-vuoto) sed -i 's/^`define FNXK_DIV .*//' $R2/$S/rtl/fnxk_clock_cfg.vh;; make_clock) sed -i 's/^create_generated_clock/# &/' $R2/$S/aws/make_clock.py;; esac
+@@ -239,9 +240,11 @@ taglia() { # $1 = quello che deve dire, $2... = le misure cambiate
+   local detto=$1; shift; pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env "$@" bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "$detto" "taglia $*"
+   case "$detto" in taglia:*) controlla "$O" "CORSA PARTITA" "taglia $*";;
+     *) controlla "$O" "non accendo niente" "taglia $*"; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] && ! grep -q "== 1" <<<"$O" || { echo "ERRATO (taglia $*): codice $rc, o andato avanti"; ok=0; };; esac; }
+-for v in FNX_CORE_X FNX_CORE_Y FNX_PAROLE FNX_MASCHERA FNX_MHZ; do taglia "manca $v (" -u $v; taglia "manca $v (" $v=; done
++for v in FNX_CORE_X FNX_CORE_Y FNX_PAROLE FNX_MASCHERA FNX_MHZ FNX_CODA FNX_CASSETTA; do taglia "manca $v (" -u $v; taglia "manca $v (" $v=; done
+ for v in 0 -4 08 4.0 4x '4 2' "'4'" '$(id)'; do for k in FNX_CORE_X FNX_CORE_Y FNX_PAROLE; do taglia "$k=$v: ci vuole un numero" "$k=$v"; done; done
+ for v in 41 0x41 "2048'h" "2048'h4G" "2048'hAB" "2048'b01" "2048'h41;" "2048'h$(printf 'f%.0s' $(seq 513))"; do taglia "ci vuole 2048'h e poi" "FNX_MASCHERA=$v"; done
++for v in 0 128 255 1024 0256 '256 ' '256;' lut '$(id)'; do taglia "FNX_CODA=$v: ci vuole 256 o 512" "FNX_CODA=$v"; done
++for v in LUT distributed block '"block"' 'lut ' 256 '$(id)'; do taglia "FNX_CASSETTA=$v: ci vuole lut o bram" "FNX_CASSETTA=$v"; done
+ for v in si true 2 01 ' 1' '$(id)'; do taglia "FNX_MMCM_CASCADE=$v: ci vuole 1" "FNX_MMCM_CASCADE=$v"; done
+ for v in 0 20 0200 200.0 187.55 200MHz 2e2 -200 '$(id)' 'off'; do taglia "FNX_MHZ=$v: ci vuole un numero" "FNX_MHZ=$v"; done
+ taglia "la maschera nomina il core 8, ma i core sono 8" "FNX_MASCHERA=2048'h141"; taglia "a nessun core" "FNX_MASCHERA=2048'h0"
+@@ -250,8 +253,14 @@ for v in 512 3000 65536; do taglia "$v parole per core: ci vuole una potenza di
+ M239="2048'h7$(printf 'f%.0s' $(seq 59))"        # 239 core con la memoria
+ taglia "servono 801 URAM" FNX_CORE_X=17 FNX_CORE_Y=19 "FNX_MASCHERA=$M239"
+ taglia "taglia: 14 x 23 core, 239 con la memoria di 32768 parole; 800 URAM" FNX_CORE_X=14 FNX_CORE_Y=23 "FNX_MASCHERA=$M239"
+-taglia "servono circa 1645.5 Block RAM" FNX_CORE_X=7 FNX_CORE_Y=49 FNX_PAROLE=1024; taglia "servono circa 1902 Block RAM" FNX_CORE_X=20 FNX_CORE_Y=20 FNX_PAROLE=1024
+-taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM e circa 1641 Block RAM" FNX_CORE_X=18 FNX_CORE_Y=19 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
++# lo spazio segue la forma dei core: l'ultima taglia che passa e la prima che non passa, con ognuna
++F="FNX_PAROLE=1024 FNX_MASCHERA=2048'h4"
++taglia "servono circa 1645.5 Block RAM, e per noi il chip ne ha 1644: con la cassetta in bram al massimo 342 core" $F FNX_CORE_X=7 FNX_CORE_Y=49 FNX_CASSETTA=bram; taglia "servono circa 1902 Block RAM" $F FNX_CORE_X=20 FNX_CORE_Y=20 FNX_CASSETTA=bram
++taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 869320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
++taglia "servono circa 1646 Block RAM, e per noi il chip ne ha 1644: con la cassetta in lut al massimo 385 core" $F FNX_CORE_X=2 FNX_CORE_Y=193
++taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1029000 LUT (99 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
++taglia "servono circa 1037120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
++taglia "taglia: 10 x 37 core, 1 con la memoria di 1024 parole; 371 URAM, circa 1582 Block RAM (96 %) e 1034400 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=10 FNX_CORE_Y=37 FNX_CODA=512
+ taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
+ # caso 16d: la frequenza che il generatore non sa fare: si ferma dopo aver scaricato make_clock.py e prima di chiamare AWS
+ for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env FNX_MHZ=$v bash $QUI/lancia.sh 2>&1); rc=$?
+@@ -259,8 +268,8 @@ for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console
+ for v in 170 225 250; do taglia "taglia: 4 x 2 core" FNX_MHZ=$v; controlla "$O" "clock of the cores: $v MHz, crossing 1" "frequenza $v"; done
+ # e arriva allo user-data come è stata scritta
+ for v in '' 0 1; do O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_MMCM_CASCADE=$v FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
+-grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
+-  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "Block RAM; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
++grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_CODA=256 FNX_CASSETTA=lut FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
++  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "cassetta in lut; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
+ # caso 17: raccogli.sh con la macchina già cancellata: --latest non dà più niente, la console salvata sì -> riassunto
+ pulisci; echo terminated > $T/stato; echo None > $T/console_latest
+ printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=3|errori=0\n' > $T/console_salvata
+diff --git a/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh b/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh
+index 7cb95c91..c5c060b2 100644
+--- a/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh
++++ b/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh
+@@ -7,7 +7,7 @@
+ # ls-files, dnf, shutdown, poweroff. I finti scrivono DCP e rapporti finti secondo il caso.
+ # Uso: bash test_macchina.sh [caso ...]   (senza argomenti tutti i casi)
+ set -uo pipefail
+-read -r CX CY PAROLE MASCHERA MHZ <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; MASCHERA="2048'h$MASCHERA"
++read -r CX CY PAROLE MASCHERA MHZ CODA CASSETTA <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; CODA=${CODA:-256}; CASSETTA=${CASSETTA:-lut}; MASCHERA="2048'h$MASCHERA"
+ QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/../../../.." && pwd)
+ COMMIT=c0671419010779e0ebcc136987ba2c8fd167b063
+ BASE=${FNX_KIT_BASE:-/tmp/p10/af-p10}
+@@ -27,6 +27,7 @@ VERA_LFS=$(command -v git-lfs)
+ # wget a parte in $T/wgetbin, che il caso "senza wget" toglie dal PATH) ---
+ mkdir -p $T/bin $T/wgetbin $T/viv/bin $T/viv/data/xsim $T/vecchio
+ echo "; xsim.ini finto" > $T/viv/data/xsim/xsim.ini
++printf '#!/bin/sh\necho "[    1.0] Out of memory: Killed process 1 (prima) total-vm:1kB"; cat %s/dmesg.log 2>/dev/null; exit 0\n' $T > $T/bin/dmesg
+ for c in shutdown poweroff; do printf '#!/bin/sh\necho "%s $*" >> %s/freni.log\n' $c $T > $T/bin/$c; done
+ cat > $T/bin/curl <<EOS
+ #!/bin/bash
+@@ -75,6 +76,7 @@ case "$SRC" in
+     [ -f ./build_all.tcl ] || { echo "ERROR: [Common 17-69] Command failed: File 'build_all.tcl' does not exist"; exit 1; }
+     [ -n "${CL_DIR:-}" ] && [ -n "${BUILD_TAG:-}" ] || { echo "ERROR: CL_DIR o BUILD_TAG mancanti"; exit 1; }
+     { for k in $(seq 20); do echo "CRITICAL WARNING: [Constraints 18-1056] finto"; done; echo "CRITICAL WARNING: [Route 35-7] finto"; } > $LOGF
++    for k in 9000.500 41234.567 40000.1; do echo "x_design: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = $k ; gain = 0.000 ; free physical = 9 ; free virtual = 9"; done >> $LOGF
+     [ -f $T/vincoli_sbagliati ] && { echo "FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks" >> $LOGF; echo "ERROR: [Common 17-39] finto"; exit 1; }
+     sed -n "s/^fnxk_check_or_stop \([0-9.]*\) {\(.*\)}$/FNXK CROSSING OK (\2): cores at \1 MHz/p" synth_fnx_cl_f2.tcl build_level_1_cl.tcl >> $LOGF
+     K=$CL_DIR/build/checkpoints; R=$CL_DIR/build/reports; mkdir -p $K $R
+@@ -83,6 +85,8 @@ case "$SRC" in
+       echo "DCP $s" > $K/fnx_cl_f2.$BUILD_TAG.$s.dcp
+       [ $s = post_opt ] && printf 'Slack (VIOLATED) :        -0.312ns  (required time - arrival time)\n' > $R/fnx_cl_f2.$BUILD_TAG.post_opt_timing.rpt
+       [ $M = lenta ] && [ $s = post_place ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
++      [ $M = memoria ] && [ $s = post_opt ] && echo "[ 9999.1] Out of memory: Killed process $$ (vivado) total-vm:70000000kB, anon-rss:62000000kB" >> $T/dmesg.log
++      [ $M = memoria ] || [ $M = uccisa ] && [ $s = post_opt ] && kill -9 $$
+       [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }
+       [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair" >> $LOGF; exit 1; }
+       [ $M = fino_phys_opt ] && [ $s = post_phys_opt ] && { echo "ERROR: [Route 35-1] finto" >> $LOGF; exit 1; }
+@@ -94,7 +98,7 @@ case "$SRC" in
+     exit 0;;
+   */rapporti.tcl)
+     [ -f $T/rapporti_lento ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
+-    { echo "set argv [list $*]"; echo "set DESIGN $T/af/hdk/cl/examples/fnx_cl_f2/design"; echo "source $T/stub.tcl"; echo "source $SRC"; } > $T/rapporti_avvio.tcl
++    { echo "set argv [list $*]"; echo "set T $T; set DESIGN $T/af/hdk/cl/examples/fnx_cl_f2/design"; echo "source $T/stub.tcl"; echo "source $SRC"; } > $T/rapporti_avvio.tcl
+     exec __TCLSH__ $T/rapporti_avvio.tcl;;
+   *) echo "vivado finto: -source $SRC inatteso"; exit 1;;
+ esac
+@@ -126,6 +130,7 @@ proc get_cells {args} { set r {}
+   set m 0x[misura MEM_MASK]; set dati [expr {max(1, [misura W] / 16384)}]
+   for {set k 0} {$k < [misura NX] * [misura NY]} {incr k} {
+     lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/im_reg_uram_0"
++    set c "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core"; lappend r $c/cas_reg_[expr {([misura CAS_STYLE] eq {"block"}) != [file exists $::T/forma_sbagliata] ? {bram} : {lutram}}]_0 $c/xf_reg_lutram_0 "$c/x_w_reg\[[expr {[misura XF] == 256 ? 8 : 9}]\]"
+     for {set j 0} {(($m >> $k) & 1) && $j < $dati} {incr j} { lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/g_mem.mem_reg_uram_$j" } }
+   return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
+ proc get_pins {args} { return pin }
+@@ -136,7 +141,7 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
+ proc get_clocks {args} { return [lindex $args end] }
+ proc get_property {p o} {
+   if {$p eq "NAME"} { return $o }
+-  if {$p eq "REF_NAME"} { return [expr {[string match *_uram_* $o] ? "URAM288" : "FDRE"}] }
++  if {$p eq "REF_NAME"} { return [expr {[string match *_uram_* $o] ? "URAM288" : [string match *_bram_* $o] ? "RAMB18E2" : [string match *_lutram_* $o] ? "RAM64M8" : "FDRE"}] }
+   if {$p eq "LOGIC_VALUE"} { return zero }
+   switch $p { SLACK {if {$o eq "s2"} {return 0.100}; return -0.250} REQUIREMENT {return [expr {$o eq "s2" ? 4.000 : 5.333}]} GROUP {return clk_main_a0} LOGIC_LEVELS {return 12}
+     DATAPATH_DELAY {return 4.100} STARTPOINT_PIN {return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C} ENDPOINT_PIN {return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D} } }
+@@ -173,7 +178,7 @@ mkdir -p $T/sistema; for d in /usr/local/bin /usr/bin /bin; do for f in $d/*; do
+ # $1 nome; variabili: REPO (radice da cui copiare i file), MODO_SIM, MODO_BUILD, PY (nuovo|vecchio), LFS (ok|puntatori),
+ # DNF (ok|fallisce), SENZA_WGET (0|1), SOLO_SIM (0|1), SHA_SBAGLIATO (0|1)
+ corri() {
+-  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/vincoli_sbagliati $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
++  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/vincoli_sbagliati $T/forma_sbagliata $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
+   rm -f $T/vecchio/python3.11; printf '#!/bin/bash\ncase "$*" in *version_info*) echo 3.6; exit 0;; esac\nexec /usr/bin/python3 "$@"\n' > $T/vecchio/python3.11; chmod +x $T/vecchio/python3.11
+   rm -f $T/sistema/wget
+   mkdir -p $C/fnx; cp -a $BASE $T/af
+@@ -186,10 +191,11 @@ corri() {
+   [ "${DNF:-ok}" = lento ] && touch $T/dnf_lento
+   [ "${IP_ASSENTI:-0}" = 1 ] && rm -f $T/af/hdk/common/ip/VIVADO_VERSION
+   [ "${VINCOLI:-}" = sbagliati ] && touch $T/vincoli_sbagliati
++  [ "${FORMA:-}" = sbagliata ] && touch $T/forma_sbagliata
+   [ "${RAPPORTI:-}" = lento ] && touch $T/rapporti_lento
+   local R=${REPO:-$RADICE}
+   local SORG=$R; [ "${CURL:-}" = lento ] && { touch $T/curl_lento; SORG=""; echo $R > $T/repo_curl; }
+-  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
++  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_CODA=$CODA FNX_CASSETTA=$CASSETTA FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
+     bash $R/lab/rtl-fpga/core-v4-shell/aws/lancia.sh > $C/lancia.out 2>&1 || { echo "FALLITO ($n): lancia.sh: $(tail -2 $C/lancia.out)"; ok=0; okc=0; return; }
+   local UD=$(sed -n 's/^solo user-data: //p' $C/lancia.out)
+   [ -n "${REPO:-}" ] && [ "${SHA_SBAGLIATO:-0}" = 1 ] && echo "# cambiato dopo lancia.sh" >> $R/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh
+@@ -207,14 +213,14 @@ non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; o
+ righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
+   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
+ verdict() { local want A=$RADICE/lab/rtl-fpga/core-v4-shell
+-  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
++  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm|memoria|uccisa) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata|forma) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+   cp $C/console $C/console-x.txt
+   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
+   # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
+   [ $((CX*CY)) != 64 ] && [[ $want = V4 || $want = 'NON RIESCE' ]] && want='NON SI DECIDE NIENTE CON LA TABELLA'
+   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
+ fatto() { verdict $1; [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
+-VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli mmcm mmcm_cascata py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
++VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli memoria uccisa forma mmcm mmcm_cascata py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
+ vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
+ 
+ if vuole passa; then corri passa
+@@ -233,7 +239,9 @@ if vuole passa; then corri passa
+   read -r N CON D <<<"$(python3 -c 'import sys; x, y, w = map(int, sys.argv[1:4]); print(x * y, bin(int(sys.argv[4][6:], 16)).count("1"), max(1, w // 16384))' $CX $CY $PAROLE $MASCHERA)"
+   ha passa "FNX|taglia|$CX x $CY core|$PAROLE parole|maschera ${MASCHERA#*h}"
+   ha passa "FNX|taglia_costruita|chiesti $N core, $CON con la memoria di $PAROLE parole|contati $N core, $CON con la memoria, $((N + CON*D)) URAM"
+-  ha passa "FNX|pezzi|alu=1 cassetta=1 memoria=$((CON*D)) passo=1 programma=$N raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
++  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA"; f="coda $CODA in lut, cassetta in $CASSETTA"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
++  ha passa "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|libera al minimo durante la build, MB: "; non_ha passa "non letta|"; non_ha passa "memoria_finita"
++  ha passa "FNX|pezzi|alu=1 cassetta=$((N+1)) coda=$((2*N)) memoria=$((CON*D)) passo=1 programma=$N raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
+   ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
+   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
+   [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
+@@ -253,7 +261,7 @@ if vuole tempi; then   # tempi massimi brevi (copia del repo con un altro tetto.
+   sed -i 's/^BUILD_MAX_MIN=.*/BUILD_MAX_MIN=0.4/' $R2/lab/rtl-fpga/core-v4-shell/aws/tetto.sh
+   REPO=$R2 MODO_BUILD=lenta corri tempi
+   ha tempi "FNX|build|tempo_scaduto|"; ha tempi "dcp: post_synth post_link post_opt post_place"
+-  ha tempi "FNX|tempi|post_place"; non_ha tempi "rapporti_manca|post_synth"
++  ha tempi "FNX|tempi|post_place"; non_ha tempi "memoria_finita"; non_ha tempi "rapporti_manca|post_synth"
+   ha tempi "FNX|slack|fnx_cl_f2.fnx.post_opt_timing.rpt|Slack (VIOLATED) : -0.312ns"
+   # solo i processi finti di questa prova (pid in pid_finti), mai altri (rilievo B1, giro 2)
+   vivi=$(for p in $(cat $T/pid_finti 2>/dev/null); do ps -o stat= -p $p 2>/dev/null | grep -qv Z && echo $p; done)   # gli zombie (già morti) non contano
+@@ -271,6 +279,14 @@ if vuole violata; then MODO_BUILD=violata corri violata
+   ha violata "dcp: post_synth post_link post_opt post_place post_phys_opt post_route.VIOLATED"; ha violata "FNX|tempi|post_route.VIOLATED"
+   righe_giuste violata; fatto violata; fi
+ 
++if vuole memoria; then MODO_BUILD=memoria corri memoria   # il sistema ferma Vivado per la memoria, sotto il programma vero del kit, che esce con 1 come per ogni errore
++  ha memoria "FNX|build|memoria_finita|"; ha memoria "FNX|memoria_finita|build|[ 9999.1] Out of memory: Killed process"; non_ha memoria "(prima)"; ha memoria "FNX|build_uscita|"; ha memoria "Vivado exited with status "
++  ha memoria "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|"; righe_giuste memoria; fatto memoria
++  grep -qF "la memoria della macchina è finita" <<<"$got" || { echo "WRONG (memoria): $got"; ok=0; }; fi
++if vuole uccisa; then MODO_BUILD=uccisa corri uccisa   # ucciso da altro: non è la memoria
++  ha uccisa "FNX|build|codice_1|"; ha uccisa "Vivado exited with status "; non_ha uccisa "memoria_finita"; righe_giuste uccisa; fatto uccisa; fi
++if vuole forma; then FORMA=sbagliata corri forma   # Vivado non segue il consiglio e mette la cassetta altrove
++  ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi
+ if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo
+   ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi
+ if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core
 diff --git a/lab/rtl-fpga/core-v4-shell/banco/macchina_finta.sv b/lab/rtl-fpga/core-v4-shell/banco/macchina_finta.sv
 index 271130c1..8e5a7802 100644
 --- a/lab/rtl-fpga/core-v4-shell/banco/macchina_finta.sv
@@ -1433,6 +2539,46 @@ index 4bbd207e..b88142ec 100644
  RIT = int(re.search(r'localparam int RIT = (\d+);', open(PONTE).read())[1])
  OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
  # quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli
+diff --git a/lab/rtl-fpga/core-v4-shell/regola.py b/lab/rtl-fpga/core-v4-shell/regola.py
+index aff48552..93a338cd 100644
+--- a/lab/rtl-fpga/core-v4-shell/regola.py
++++ b/lab/rtl-fpga/core-v4-shell/regola.py
+@@ -287,6 +287,9 @@ def read_run(text):
+         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
+     if unrouted:
+         return FAILED, None, 'il circuito instradato non è collegato tutto'
++    if of('build', 'memoria_finita'):
++        return NO_NUMBERS, None, ('la memoria della macchina è finita e il sistema ha fermato Vivado (riga FNX|memoria_finita): la stessa corsa finirebbe uguale, ci vuole una macchina con più '
++                                  'memoria o un circuito più piccolo')
+     return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
+ 
+ 
+@@ -308,8 +311,10 @@ def from_run(text, repeats):
+     which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
+     head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
+     # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
+-    if 'il circuito non ha la taglia chiesta' in text:
+-        return head + 'NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). Non si rilancia la sintesi: decide Claude con gstack'
++    for what, said, line in (('taglia', 'core, memorie o URAM contati nel circuito non sono quelli chiesti', 'taglia_costruita'),
++                             ('forma', 'la cassetta o la coda degli invii dei core non sono fatte come chiesto', 'forma_costruita')):
++        if f'il circuito non ha la {what} chiesta' in text:
++            return head + f'NON SI DECIDE NIENTE: {said} (riga FNX|{line}). Non si rilancia la sintesi: decide Claude con gstack'
+     cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
+     if cores - {64} and verdict != NO_NUMBERS:
+         named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
+@@ -449,6 +454,12 @@ def check_runs():
+         assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
+     wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
+     assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
++    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: coda 256 in lut, cassetta in bram\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
++    assert 'NON SI DECIDE NIENTE: la cassetta' in wrong and 'strada B' not in wrong, wrong
++    memory = asked(18, 18) + 'FNX|build|memoria_finita|300min|dcp: post_synth\nFNX|memoria_finita|build|Out of memory: Killed process 9 (vivado)'
++    for text, wanted in ((memory, True), (memory.replace('build|memoria_finita', 'build|codice_1'), False), (memory.replace('build|memoria_finita', 'build|tempo_scaduto'), False)):
++        said = from_run(run(text), '1')
++        assert ('ci vuole una macchina con più memoria' in said and 'SENZA NUMERI: si corregge' in said) == wanted, said
+     assert 'ne ha 64 o 324.' in from_run(run(asked(18, 18) + built(64) + final + numbers('190.0', routed)), '1')
+     assert 'SENZA NUMERI: si corregge' in from_run(run(asked(18, 18) + 'FNX|build|codice_1|3min|dcp:'), '1')
+     with tempfile.TemporaryDirectory() as d:
 diff --git a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv b/lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv
 index df663661..38c741cd 100644
 --- a/lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv
