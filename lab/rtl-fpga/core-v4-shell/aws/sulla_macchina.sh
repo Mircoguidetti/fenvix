@@ -43,11 +43,18 @@ for c in "${COPPIE[@]}"; do
   [ "$(sha256sum $b 2>/dev/null | cut -c1-64)" = "$h" ] || { dice "ERRORE|file $f mancante o diverso dal commit"; fine file; }
   N=$((N+1))
 done
-[ $N -ge 21 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 21)"; fine file; }
+[ $N -ge 22 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 22)"; fine file; }
 for v in TETTO_MIN KIT_MAX_MIN; do grep -qE "^$v=[0-9]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 for v in CL_MAX_MIN BUILD_MAX_MIN RAPPORTI_MAX_MIN; do grep -qE "^$v=[0-9.]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 . $D/file/tetto.sh
 dice "file|$N file al commit, impronte giuste|$(minuti)min"
+M=${FNX_MASCHERA:-}; M=${M#*h}; TAGLIA="${FNX_CORE_X:-} ${FNX_CORE_Y:-} ${FNX_PAROLE:-} $M"
+[[ "$TAGLIA" =~ ^[1-9][0-9]*\ [1-9][0-9]*\ [1-9][0-9]*\ [0-9a-f]+$ ]] || { dice "ERRORE|taglia non arrivata: $TAGLIA"; fine file; }
+for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M"; do
+  sed -i "s/^\`define FNX4_${c% *} .*/\`define FNX4_$c/" $D/file/fnx4_sizes.vh
+  [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|taglia non scritta: $c"; fine file; }
+done
+dice "taglia|$FNX_CORE_X x $FNX_CORE_Y core|$FNX_PAROLE parole|maschera $M"
 
 # 2. Vivado, Python, kit AWS: tutto il passo (dnf, clone, hdk_setup.sh) sta in KIT_MAX_MIN
 K0=$(date +%s); resto2() { local r=$(( KIT_MAX_MIN*60 - ($(date +%s) - K0) )); [ $r -gt 600 ] && r=600; [ $r -gt 0 ] || r=1; echo ${r}s; }
@@ -108,7 +115,7 @@ if [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
 timeout -k 1m ${CL_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A/hdk/cl/examples' && python3 create_new_cl.py --new_cl_name fnx_cl_f2" > $D/cl.log 2>&1
 [ -f $CL/design/fnx_cl_f2.sv ] && [ -f $CL/build/scripts/aws_build_dcp_from_cl.py ] \
   || { dice "ERRORE|cl|create_new_cl.py non ha creato la cartella: $(tail -1 $D/cl.log | cut -c1-150)"; fine cl; }
-for f in exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v; do
+for f in exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx4_sizes.vh fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v; do
   cp $D/file/$f $CL/design/ || { dice "ERRORE|cl|copia di $f"; fine cl; }
 done
 dice "cl|$CL|$(minuti)min"
@@ -141,7 +148,7 @@ fi
 # 5. rapporti sui DCP che ci sono (anche se la build è stata fermata dal tempo massimo); mai due Vivado insieme
 if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
   mkdir -p $D/rapporti
-  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti'" > $D/rapporti.out 2>&1
+  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA" > $D/rapporti.out 2>&1
   rc=$?
   grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
   dice "rapporti|codice=$rc|$(minuti)min"

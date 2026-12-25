@@ -1,9 +1,9 @@
-# On GitHub Actions, free standard machines, one for each command: run 51682277577 (commit 5d21c288), on the circuit in the real folders.
+# On GitHub Actions, free standard machines, one for each command: run 51701565621 (commit 9dc83739), on the circuit in the real folders.
 
 $ ../core-v4/guasti4.py --processi 4   [success]
-preso host: scrive i core in corsa: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 212, FPGA 0 (Vcycle 1 ciclo 9): effetti diversi dal modello: modello [n core 3 0 = 1] [n core 1 126 = 1] [p core 0 1620 = 32768] [p core 1 1790 = 36511] [p core 2 1245 = 0] [p core 3 600 =   (44 s)
-preso host: parte della rete non scritta: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 0 core 0 registro 1792: RTL 11028, modello 0  (28 s)
-179 guasti presi su 179, 2537 s; non presi: []
+preso host: scrive i core in corsa: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 212, FPGA 0 (Vcycle 1 ciclo 9): effetti diversi dal modello: modello [n core 3 0 = 1] [n core 1 126 = 1] [p core 0 1620 = 32768] [p core 1 1790 = 36511] [p core 2 1245 = 0] [p core 3 600 =   (45 s)
+preso host: parte della rete non scritta: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 0 core 0 registro 1792: RTL 11028, modello 0  (27 s)
+179 guasti presi su 179, 2524 s; non presi: []
 
 $ run_faults.py --part 0/8   [success]
 seen     0 wires, fnx4_per_cl.sv, tx_v cut: mirror 0: Difference: cycle 189493: machine stuck
@@ -20,17 +20,18 @@ seen    80 sizes, fnx4_per_cl.sv, NCON not passed: sizes 0: AssertionError: size
 seen    88 sizes, fnx4_cl.sv, NLOT not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 64, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen    96 sizes, fnx_cl_f2.sv, CP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 256, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen   104 sizes, fnx_cl_f2.sv, P not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 4096, 'DT': 3, 'DP': 6}
-seen   112 machine, fnx4_per_cl.sv, a request on the way when the reset comes is not dropped: the host port of the machine: ERRORE al ciclo 75932: registro del core dopo il reset letto dfd0, atteso 1da0
-seen   120 host port, fnx4_macchina.sv, every core answers: the host port of the machine: ERRORE al ciclo 13: vcpl dopo il reset letto 1997d, atteso 0
-seen   128 reset, fnx4_cl.sv, register 0x30 does nothing, seen by the full exchange: full 8: Difference: cycle 172660: OLD TRAFFIC: 2 messages after the turn-on, nothing was started
-seen   136 reset, fnx4_cl.sv, register where the tests of today want 0: the tests of core-v4-shell/prove_ponte.py on the bridge: a caso: 104715 letture (5076649 battute), 52888 scritture, 9755547 accessi OCL, 5442 reset, tutto giusto; Traceback (most recent call last):; File "/home/runner/work/f
-seen   144 reset, fnx4_cl.sv, the request of the same cycle not counted: it changes nothing: a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts
-seen   152 top, fnx_cl_f2.sv, the exchange is never reset: mirror 0: Difference: cycle 7: bus | cycle 7: FPGA 0: write data without an address
-seen   160 ocl, fnx_cl_f2.sv, ocl_arvalid cut between exchange and bridge: mirror 0: Difference: cycle 200017: fnxh_apri: 1
-seen   168 ocl, fnx_cl_f2.sv, ocl_rresp cut between exchange and bridge: mirror 0: Difference: cycle 20: fnxh_apri: 1
-seen   176 core, fnx4_core.sv, quarters upside down in the writes: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 25 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
-ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 port bridge reset crashes commands model pair: every test passes
-23 faults as they should be of 23, part 0/8, 716 s
+seen   112 large, fnx4_sizes.vh, another NX: large 0: NonAdatto: il core costruito ha NX = 7, il programma è fatto per 8
+seen   120 machine, fnx4_per_cl.sv, mask of the memories upside down: sizes 0: NonAdatto: il core 0 costruito non ha la memoria, e il programma la usa
+seen   128 host port, fnx4_macchina.sv, the start one cycle before its data: the host port of the machine: ERRORE al ciclo 20680: registro 0 scritto, ma bit 0 degli errori = 1
+seen   136 reset, fnx4_cl.sv, the other bits of 0x30 count: register 0x30 and bit 4 of 0x08: ERROR at cycle 16: reset of the machine 1 while 0x30 goes from 0 to 0
+seen   144 reset, fnx4_cl.sv, lost reads of a core not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2582: a request lost in the reset of the cores, and bit 4 is off
+seen   152 reset, fnx4_cl.sv, writing 0 counts as a reset: register 0x30 and bit 4 of 0x08: ERROR at cycle 71: bit 4 is on for no reason
+seen   160 ocl, fnx_cl_f2.sv, ocl_awvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
+seen   168 ocl, fnx_cl_f2.sv, ocl_arready cut between exchange and bridge: mirror 0: Difference: cycle 27: fnxh_apri: 6
+seen   176 core, fnx4_core.sv, a write beyond the memory is not dropped: the core alone, pair: 5 programs, 1 wrong (1 because the circuit differs), 2073 cycles, 1184 writes, 48 pairs of quarters, 82 s; quarters (1, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle
+seen   184 core, fnx4_core.sv, beyond the memory it does not read 0: the core alone, pair: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 21 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle 0 ciclo
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port reset commands model pair: every test passes
+24 faults as they should be of 24, part 0/8, 1339 s
 
 $ run_faults.py --part 1/8   [success]
 seen     1 wires, fnx4_per_cl.sv, tx_pronto always 1: held 0: Difference: cycle 309460: FPGA 0: its ring for the host never fills up, or the machine never waits: 129 cycles
@@ -47,17 +48,18 @@ seen    81 sizes, fnx4_per_cl.sv, NRIGHE not passed: sizes 0: AssertionError: si
 seen    89 sizes, fnx4_cl.sv, NAG not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 256, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen    97 sizes, fnx_cl_f2.sv, XF not passed: sizes 0: NonAdatto: il core costruito ha XF = 512, il programma è fatto per 1024
 seen   105 sizes, fnx_cl_f2.sv, NAG in the place of CP: sizes 1: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 512, 'CN': 1, 'NLOT': 32, 'NAG': 512, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 1024, 'NCON': 2048, 'P': 2048, 'DT': 3, 'DP': 6}
-seen   113 machine, fnx4_per_cl.sv, a request in the reset is not dropped: it changes nothing: the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)
-seen   121 host port, fnx4_macchina.sv, the answer of a core taken one cycle early: the host port of the machine: ERRORE al ciclo 60: maschera letto 1997d, atteso 0
-seen   129 reset, fnx4_cl.sv, the shell's reset does not reach the machine: register 0x30 and bit 4 of 0x08: ERROR at cycle 0: the reset of the shell does not reach the machine
-seen   137 reset, fnx4_cl.sv, bit 4 of 0x08 not read: register 0x30 and bit 4 of 0x08: ERROR at cycle 244: a request lost in the reset of the cores, and bit 4 is off
-seen   145 reset, fnx4_cl.sv, requests on their way not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 155487: a request lost in the reset of the cores, and bit 4 is off
-seen   153 top, fnx_cl_f2.sv, the exchange thinks that the machine takes nothing: mirror 0: Difference: cycle 11050: one credit too many at the host
-seen   161 ocl, fnx_cl_f2.sv, ocl_awready cut between exchange and bridge: commands 2: NonAdatto: il core costruito ha L = 0, il programma è fatto per 4
-seen   169 ocl, fnx_cl_f2.sv, ocl_bready always 1 between exchange and bridge: it changes nothing: the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)
-seen   177 core, fnx4_core.sv, the quarter of the write in place of the one of the read: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 23 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 88, FPGA 0 (Vcycle 1 cic
-ok     nothing changed, tests held:0 held:8 mirror:0 crowded:0 circuits full:0 full:8 sizes:0 sizes port reset commands model pair: every test passes
-23 faults as they should be of 23, part 1/8, 640 s
+seen   113 large, fnx4_sizes.vh, another NY: large 0: NonAdatto: il core costruito ha NY = 7, il programma è fatto per 8
+seen   121 machine, fnx4_per_cl.sv, halves of a word exchanged: the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
+seen   129 host port, fnx4_macchina.sv, errors of the cores right after the reset: the host port of the machine: ERRORE al ciclo 963393: errori dopo il reset letto 10, atteso 0
+seen   137 reset, fnx4_cl.sv, 0x30 cannot be written 0: register 0x30 and bit 4 of 0x08: ERROR at cycle 205: 0x30 is 0, the reset of the machine 1
+seen   145 reset, fnx4_cl.sv, lost writes of the machine registers not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 3648: a request lost in the reset of the cores, and bit 4 is off
+seen   153 reset, fnx4_cl.sv, 0x30 clears the count of the words: register 0x30 and bit 4 of 0x08: ERROR at cycle 261606: 0xc reads 0, it must be 0x18
+seen   161 ocl, fnx_cl_f2.sv, ocl_wdata cut between exchange and bridge: mirror 0: NonAdatto: il core costruito ha L = 195, il programma è fatto per 4
+seen   169 ocl, fnx_cl_f2.sv, ocl_rdata cut between exchange and bridge: mirror 0: Difference: cycle 29: fnxh_apri: 6
+seen   177 core, fnx4_core.sv, the row of a write moved by one bit: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 26 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
+seen   185 core, fnx4_core.sv, the last row missing when W is not a multiple of 4: the core alone, model: 53 programs, 1 wrong (1 because the circuit differs), 587446 cycles, 63136 writes, 240 pairs of quarters, 86 s; limiti (1,): DifferenzaRTL: stato diverso, FPGA 0 core 0 memoria 0 rtl4.Macchina(car, sem
+ok     nothing changed, tests held:0 held:8 mirror:0 crowded:0 circuits full:0 full:8 sizes:0 sizes large:0 port crashes reset commands model pair: every test passes
+24 faults as they should be of 24, part 1/8, 801 s
 
 $ run_faults.py --part 2/8   [success]
 seen     2 wires, fnx4_per_cl.sv, tx_pronto cut: mirror 0: Difference: cycle 189493: machine stuck
@@ -74,17 +76,18 @@ seen    82 sizes, fnx4_per_cl.sv, P not passed: sizes 0: AssertionError: sizes {
 seen    90 sizes, fnx4_cl.sv, NRAC not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 4096, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen    98 sizes, fnx_cl_f2.sv, CN not passed: sizes 0: NonAdatto: il core costruito ha CN = 8, il programma è fatto per 1
 seen   106 sizes, fnx_cl_f2.sv, P in the place of NRAC: sizes 1: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 512, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 2048, 'P': 2048, 'DT': 3, 'DP': 6}
-seen   114 machine, fnx4_per_cl.sv, the machine is never reset: the host port of the machine: ERRORE al ciclo 71: motore non fermo dopo il reset
-seen   122 host port, fnx4_macchina.sv, the registers one cycle early: the host port of the machine: ERRORE al ciclo 123: maschera letto 0, atteso 95e9
-seen   130 reset, fnx4_cl.sv, cores in reset after the reset of the shell: register 0x30 and bit 4 of 0x08: ERROR at cycle 5: 0x30 is 0, the reset of the machine 1
-seen   138 reset, fnx4_cl.sv, bit 4 cannot be cleared: register 0x30 and bit 4 of 0x08: ERROR at cycle 3380: bit 4 is on for no reason
-seen   146 reset, fnx4_cl.sv, the last registers of the way not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2603697: a request lost in the reset of the cores, and bit 4 is off
-seen   154 top, fnx_cl_f2.sv, a wire too narrow: lint: the files of the CL and of the tests: as they should be; %Warning-WIDTHEXPAND: /tmp/cl-v4-faults-fhg7uh81/154/rtl/fnx_cl_f2.sv:88:18: Input port connection 'tx_a' expects 8 bits on the pin connection, but pin connectio
-seen   162 ocl, fnx_cl_f2.sv, ocl_wready cut between exchange and bridge: commands 0: NonAdatto: il core costruito ha CN = 4, il programma è fatto per 8
-seen   170 ocl, fnx_cl_f2.sv, ocl_rready always 1 between exchange and bridge: it changes nothing: the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)
-seen   178 core, fnx4_core.sv, the quarter not kept until the row arrives: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 30 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 88, FPGA 0 (Vcycle 1 cic
-ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 dense:21 starts:2 sizes:0 sizes port reset lint commands model pair: every test passes
-23 faults as they should be of 23, part 2/8, 753 s
+seen   114 large, fnx4_sizes.vh, another W: large 0: NonAdatto: il core costruito ha W = 8192, il programma è fatto per 16384
+seen   122 machine, fnx4_per_cl.sv, the reset one cycle later: the host port of the machine: ERRORE al ciclo 1532: h_ack = 0
+seen   130 host port, fnx4_macchina.sv, a row of cores that never answers: the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
+seen   138 reset, fnx4_cl.sv, 0x30 reads 0: register 0x30 and bit 4 of 0x08: ERROR at cycle 177: 0x30 reads 0, it must be 1
+seen   146 reset, fnx4_cl.sv, reads of the status count as lost: register 0x30 and bit 4 of 0x08: ERROR at cycle 4492: bit 4 is on for no reason
+seen   154 reset, fnx4_cl.sv, 0x30 clears the registers of the indirect access: register 0x30 and bit 4 of 0x08: ERROR at cycle 1603: 0x10 reads 0, it must be 0x8000000a
+seen   162 ocl, fnx_cl_f2.sv, ocl_wvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
+seen   170 ocl, fnx_cl_f2.sv, ocl_rvalid cut between exchange and bridge: mirror 0: Difference: cycle 200017: fnxh_apri: 1
+seen   178 core, fnx4_core.sv, the row of a read moved by one bit: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 30 s; quarters (0, {'NX': 3, 'NY': 2, 'L': 3, 'DP': 12, 'DT': 3}): DifferenzaRTL: ciclo vero 43, FPGA 0 (Vc
+seen   186 core, fnx4_core.sv, something else than 0 beyond the memory: the core alone, pair: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 35 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle 0 ciclo
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 dense:21 starts:2 sizes:0 sizes large:0 port reset commands model pair: every test passes
+24 faults as they should be of 24, part 2/8, 1390 s
 
 $ run_faults.py --part 3/8   [success]
 seen     3 wires, fnx4_per_cl.sv, tx_a cut: mirror 0: Difference: cycle 189493: machine stuck
@@ -101,17 +104,18 @@ seen    83 sizes, fnx4_cl.sv, DP not passed: sizes 0: AssertionError: sizes {'L'
 seen    91 sizes, fnx4_cl.sv, NCON not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 4096, 'P': 2048, 'DT': 3, 'DP': 6}
 seen    99 sizes, fnx_cl_f2.sv, NLOT not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 64, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen   107 sizes, fnx_cl_f2.sv, NCON in the place of XF: sizes 1: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 512, 'XF': 2048, 'NRIGHE': 512, 'NRAC': 1024, 'NCON': 2048, 'P': 2048, 'DT': 3, 'DP': 6}
-seen   115 machine, fnx4_per_cl.sv, the answer one cycle early: the host port of the machine: ERRORE al ciclo 8: h_ack = 1
-seen   123 host port, fnx4_macchina.sv, the registers read together with a core: the host port of the machine: ERRORE al ciclo 799: registro del core letto 1a96, atteso 1a94
-seen   131 reset, fnx4_cl.sv, 0x30 not cleared by the reset of the shell: register 0x30 and bit 4 of 0x08: ERROR at cycle 37793: 0x30 is 0, the reset of the machine 1
-seen   139 reset, fnx4_cl.sv, bit 4 cleared together with bit 3: register 0x30 and bit 4 of 0x08: ERROR at cycle 3163: a request lost in the reset of the cores, and bit 4 is off
-seen   147 reset, fnx4_cl.sv, an open PCIS write not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 484323: a request lost in the reset of the cores, and bit 4 is off
-seen   155 ocl, fnx_cl_f2.sv, ocl_awaddr cut between exchange and bridge: mirror 0: NonAdatto: il core costruito ha L = 0, il programma è fatto per 4
-seen   163 ocl, fnx_cl_f2.sv, ocl_bvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
-seen   171 core, fnx4_core.sv, a write fills the whole row: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 28 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
-seen   179 core, fnx4_core.sv, the first word beyond the memory is not 0: the core alone, pair: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 17 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle 0 ciclo
-ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 sizes port reset commands model pair: every test passes
-23 faults as they should be of 23, part 3/8, 723 s
+seen   115 large, fnx4_sizes.vh, another MEM_MASK: large 0: NonAdatto: il core 0 costruito non ha la memoria, e il programma la usa
+seen   123 host port, fnx4_macchina.sv, a request to the next core: mirror 0: Difference: cycle 13587: errors 72 in machine 0
+seen   131 reset, fnx4_cl.sv, register 0x30 does nothing: register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
+seen   139 reset, fnx4_cl.sv, register in another place: register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
+seen   147 reset, fnx4_cl.sv, requests during the reset not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2582: a request lost in the reset of the cores, and bit 4 is off
+seen   155 reset, fnx4_cl.sv, 0x30 clears the other errors: register 0x30 and bit 4 of 0x08: ERROR at cycle 7173: 0x08 reads 0x10, the errors 0x1 are gone and nobody cleared them
+seen   163 ocl, fnx_cl_f2.sv, ocl_araddr cut between exchange and bridge: mirror 0: Difference: cycle 29: fnxh_apri: 6
+seen   171 ocl, fnx_cl_f2.sv, ocl_bresp cut between exchange and bridge: commands 0: Difference: cycle 8584: read: error 1, OCL: bresp diverso da OKAY
+seen   179 core, fnx4_core.sv, read where it writes: the core alone, model: 53 programs, 1 wrong (1 because the circuit differs), 587446 cycles, 63136 writes, 240 pairs of quarters, 93 s; limiti (1,): DifferenzaRTL: ciclo vero 10, FPGA 0 (Vcycle 0 ciclo 4): effetti diversi dal
+seen   187 queue, fnx4_core.sv, the head of the queue one cycle late: the core alone, pair-e2: 55 programs, 1 wrong (1 because the circuit differs), 587902 cycles, 63256 writes, 240 pairs of quarters, 100 s; limiti (): DifferenzaRTL: ciclo vero 442, FPGA 0 (Vcycle 0 ciclo 36): core 0: differen
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 sizes large:0 port reset commands model pair pair-e2: every test passes
+24 faults as they should be of 24, part 3/8, 925 s
 
 $ run_faults.py --part 4/8   [success]
 seen     4 wires, fnx4_per_cl.sv, tx_lotto cut: mirror 0: Difference: cycle 11275: the host got a lot that is not its own
@@ -128,17 +132,18 @@ seen    84 sizes, fnx4_cl.sv, DT not passed: sizes 0: NonAdatto: il core costrui
 seen    92 sizes, fnx4_cl.sv, NRIGHE not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 1024, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen   100 sizes, fnx_cl_f2.sv, NAG not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 256, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen   108 large, fnx_cl_f2.sv, another default: large 0: NonAdatto: il core costruito ha CN = 4, il programma è fatto per 8
-seen   116 machine, fnx4_per_cl.sv, mask of the memories upside down: sizes 0: NonAdatto: il core 0 costruito non ha la memoria, e il programma la usa
-seen   124 host port, fnx4_macchina.sv, the start one cycle before its data: the host port of the machine: ERRORE al ciclo 20680: registro 0 scritto, ma bit 0 degli errori = 1
-seen   132 reset, fnx4_cl.sv, the other bits of 0x30 count: register 0x30 and bit 4 of 0x08: ERROR at cycle 16: reset of the machine 1 while 0x30 goes from 0 to 0
-seen   140 reset, fnx4_cl.sv, lost reads of a core not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2582: a request lost in the reset of the cores, and bit 4 is off
-seen   148 reset, fnx4_cl.sv, writing 0 counts as a reset: register 0x30 and bit 4 of 0x08: ERROR at cycle 71: bit 4 is on for no reason
-seen   156 ocl, fnx_cl_f2.sv, ocl_awvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
-seen   164 ocl, fnx_cl_f2.sv, ocl_arready cut between exchange and bridge: mirror 0: Difference: cycle 27: fnxh_apri: 6
-seen   172 core, fnx4_core.sv, a write beyond the memory is not dropped: the core alone, pair: 5 programs, 1 wrong (1 because the circuit differs), 2073 cycles, 1184 writes, 48 pairs of quarters, 91 s; quarters (1, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle
-seen   180 core, fnx4_core.sv, beyond the memory it does not read 0: the core alone, pair: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 37 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle 0 ciclo
-ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port reset commands model pair: every test passes
-23 faults as they should be of 23, part 4/8, 1580 s
+seen   116 machine, fnx4_per_cl.sv, a request on the way when the reset comes is not dropped: the host port of the machine: ERRORE al ciclo 75932: registro del core dopo il reset letto dfd0, atteso 1da0
+seen   124 host port, fnx4_macchina.sv, every core answers: the host port of the machine: ERRORE al ciclo 13: vcpl dopo il reset letto 1997d, atteso 0
+seen   132 reset, fnx4_cl.sv, register 0x30 does nothing, seen by the full exchange: full 8: Difference: cycle 172660: OLD TRAFFIC: 2 messages after the turn-on, nothing was started
+seen   140 reset, fnx4_cl.sv, register where the tests of today want 0: the tests of core-v4-shell/prove_ponte.py on the bridge: a caso: 104715 letture (5076649 battute), 52888 scritture, 9755547 accessi OCL, 5442 reset, tutto giusto; Traceback (most recent call last):; File "/home/runner/work/f
+seen   148 reset, fnx4_cl.sv, the request of the same cycle not counted: it changes nothing: a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts
+seen   156 top, fnx_cl_f2.sv, the exchange is never reset: mirror 0: Difference: cycle 7: bus | cycle 7: FPGA 0: write data without an address
+seen   164 ocl, fnx_cl_f2.sv, ocl_arvalid cut between exchange and bridge: mirror 0: Difference: cycle 200017: fnxh_apri: 1
+seen   172 ocl, fnx_cl_f2.sv, ocl_rresp cut between exchange and bridge: mirror 0: Difference: cycle 20: fnxh_apri: 1
+seen   180 core, fnx4_core.sv, quarters upside down in the writes: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 22 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
+seen   188 queue, fnx4_core.sv, one bit of the value wrong in the queue: the core alone, pair-e2: 9 programs, 1 wrong (1 because the circuit differs), 4146 cycles, 2368 writes, 96 pairs of quarters, 63 s; quarters (1, {'NX': 2, 'NY': 3, 'L': 7, 'DP': 3, 'CN': 2}): DifferenzaRTL: ciclo vero 0, FPG
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port bridge reset crashes commands model pair pair-e2: every test passes
+24 faults as they should be of 24, part 4/8, 910 s
 
 $ run_faults.py --part 5/8   [success]
 seen     5 wires, fnx4_per_cl.sv, tx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
@@ -155,17 +160,18 @@ seen    85 sizes, fnx4_cl.sv, CP not passed: sizes 0: AssertionError: sizes {'L'
 seen    93 sizes, fnx4_cl.sv, P not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 4096, 'DT': 3, 'DP': 6}
 seen   101 sizes, fnx_cl_f2.sv, NRAC not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 4096, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen   109 large, fnx_cl_f2.sv, another default: large 0: NonAdatto: il core costruito ha DT = 3, il programma è fatto per 2
-seen   117 machine, fnx4_per_cl.sv, halves of a word exchanged: the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
-seen   125 host port, fnx4_macchina.sv, errors of the cores right after the reset: the host port of the machine: ERRORE al ciclo 963393: errori dopo il reset letto 10, atteso 0
-seen   133 reset, fnx4_cl.sv, 0x30 cannot be written 0: register 0x30 and bit 4 of 0x08: ERROR at cycle 205: 0x30 is 0, the reset of the machine 1
-seen   141 reset, fnx4_cl.sv, lost writes of the machine registers not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 3648: a request lost in the reset of the cores, and bit 4 is off
-seen   149 reset, fnx4_cl.sv, 0x30 clears the count of the words: register 0x30 and bit 4 of 0x08: ERROR at cycle 261606: 0xc reads 0, it must be 0x18
-seen   157 ocl, fnx_cl_f2.sv, ocl_wdata cut between exchange and bridge: mirror 0: NonAdatto: il core costruito ha L = 195, il programma è fatto per 4
-seen   165 ocl, fnx_cl_f2.sv, ocl_rdata cut between exchange and bridge: mirror 0: Difference: cycle 29: fnxh_apri: 6
-seen   173 core, fnx4_core.sv, the row of a write moved by one bit: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 20 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
-seen   181 core, fnx4_core.sv, the last row missing when W is not a multiple of 4: the core alone, model: 53 programs, 1 wrong (1 because the circuit differs), 587446 cycles, 63136 writes, 240 pairs of quarters, 87 s; limiti (1,): DifferenzaRTL: stato diverso, FPGA 0 core 0 memoria 0 rtl4.Macchina(car, sem
-ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port crashes reset commands model pair: every test passes
-23 faults as they should be of 23, part 5/8, 767 s
+seen   117 machine, fnx4_per_cl.sv, a request in the reset is not dropped: it changes nothing: the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)
+seen   125 host port, fnx4_macchina.sv, the answer of a core taken one cycle early: the host port of the machine: ERRORE al ciclo 60: maschera letto 1997d, atteso 0
+seen   133 reset, fnx4_cl.sv, the shell's reset does not reach the machine: register 0x30 and bit 4 of 0x08: ERROR at cycle 0: the reset of the shell does not reach the machine
+seen   141 reset, fnx4_cl.sv, bit 4 of 0x08 not read: register 0x30 and bit 4 of 0x08: ERROR at cycle 244: a request lost in the reset of the cores, and bit 4 is off
+seen   149 reset, fnx4_cl.sv, requests on their way not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 155487: a request lost in the reset of the cores, and bit 4 is off
+seen   157 top, fnx_cl_f2.sv, the exchange thinks that the machine takes nothing: mirror 0: Difference: cycle 11050: one credit too many at the host
+seen   165 ocl, fnx_cl_f2.sv, ocl_awready cut between exchange and bridge: commands 2: NonAdatto: il core costruito ha L = 0, il programma è fatto per 4
+seen   173 ocl, fnx_cl_f2.sv, ocl_bready always 1 between exchange and bridge: it changes nothing: the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)
+seen   181 core, fnx4_core.sv, the quarter of the write in place of the one of the read: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 20 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 88, FPGA 0 (Vcycle 1 cic
+seen   189 queue, fnx4_core.sv, only half of the queue: the core alone, pair-e2: 8 programs, 1 wrong (1 because the circuit differs), 3411 cycles, 2072 writes, 84 pairs of quarters, 70 s; quarters (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcy
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port reset commands model pair pair-e2: every test passes
+24 faults as they should be of 24, part 5/8, 917 s
 
 $ run_faults.py --part 6/8   [success]
 seen     6 wires, fnx4_per_cl.sv, tx_k cut: mirror 0: Difference: cycle 189493: machine stuck
@@ -182,17 +188,18 @@ seen    86 sizes, fnx4_cl.sv, XF not passed: sizes 0: NonAdatto: il core costrui
 seen    94 sizes, fnx_cl_f2.sv, DP not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 4}
 seen   102 sizes, fnx_cl_f2.sv, NCON not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 512, 'NRAC': 2048, 'NCON': 4096, 'P': 2048, 'DT': 3, 'DP': 6}
 seen   110 large, fnx_cl_f2.sv, another default: large 0: AssertionError: sizes of the top as it is: {'L': 14, 'NX': 8, 'NY': 8, 'W': 16384, 'CP': 256, 'CN': 8, 'NLOT': 64, 'NAG': 256, 'XF': 512, 'NRIGHE': 1024, 'NRAC': 4096, 'NCON': 4096, 'P': 2048, 'DT': 2, 'DP': 3}, tod
-seen   118 machine, fnx4_per_cl.sv, the reset one cycle later: the host port of the machine: ERRORE al ciclo 1532: h_ack = 0
-seen   126 host port, fnx4_macchina.sv, a row of cores that never answers: the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
-seen   134 reset, fnx4_cl.sv, 0x30 reads 0: register 0x30 and bit 4 of 0x08: ERROR at cycle 177: 0x30 reads 0, it must be 1
-seen   142 reset, fnx4_cl.sv, reads of the status count as lost: register 0x30 and bit 4 of 0x08: ERROR at cycle 4492: bit 4 is on for no reason
-seen   150 reset, fnx4_cl.sv, 0x30 clears the registers of the indirect access: register 0x30 and bit 4 of 0x08: ERROR at cycle 1603: 0x10 reads 0, it must be 0x8000000a
-seen   158 ocl, fnx_cl_f2.sv, ocl_wvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
-seen   166 ocl, fnx_cl_f2.sv, ocl_rvalid cut between exchange and bridge: mirror 0: Difference: cycle 200017: fnxh_apri: 1
-seen   174 core, fnx4_core.sv, the row of a read moved by one bit: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 36 s; quarters (0, {'NX': 3, 'NY': 2, 'L': 3, 'DP': 12, 'DT': 3}): DifferenzaRTL: ciclo vero 43, FPGA 0 (Vc
-seen   182 core, fnx4_core.sv, something else than 0 beyond the memory: the core alone, pair: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 37 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle 0 ciclo
-ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port reset commands model pair: every test passes
-23 faults as they should be of 23, part 6/8, 1492 s
+seen   118 machine, fnx4_per_cl.sv, the machine is never reset: the host port of the machine: ERRORE al ciclo 71: motore non fermo dopo il reset
+seen   126 host port, fnx4_macchina.sv, the registers one cycle early: the host port of the machine: ERRORE al ciclo 123: maschera letto 0, atteso 95e9
+seen   134 reset, fnx4_cl.sv, cores in reset after the reset of the shell: register 0x30 and bit 4 of 0x08: ERROR at cycle 5: 0x30 is 0, the reset of the machine 1
+seen   142 reset, fnx4_cl.sv, bit 4 cannot be cleared: register 0x30 and bit 4 of 0x08: ERROR at cycle 3380: bit 4 is on for no reason
+seen   150 reset, fnx4_cl.sv, the last registers of the way not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2603697: a request lost in the reset of the cores, and bit 4 is off
+seen   158 top, fnx_cl_f2.sv, a wire too narrow: lint: the files of the CL and of the tests: as they should be; %Warning-WIDTHEXPAND: /tmp/cl-v4-faults-qhkjhwe8/158/rtl/fnx_cl_f2.sv:90:18: Input port connection 'tx_a' expects 8 bits on the pin connection, but pin connectio
+seen   166 ocl, fnx_cl_f2.sv, ocl_wready cut between exchange and bridge: commands 0: NonAdatto: il core costruito ha CN = 4, il programma è fatto per 8
+seen   174 ocl, fnx_cl_f2.sv, ocl_rready always 1 between exchange and bridge: it changes nothing: the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)
+seen   182 core, fnx4_core.sv, the quarter not kept until the row arrives: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 24 s; quarters (0, {'NX': 3, 'NY': 2, 'L': 3, 'DP': 12, 'DT': 3}): DifferenzaRTL: ciclo vero 120, FPGA 0 (V
+seen   190 wide, fnx4_core.sv, only 16,384 words, one URAM: wide-memory 0: Difference: different state, FPGA 1 core 0, address 0x42f8f: machine 11552, model 0
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port reset lint commands model pair wide-memory:0: every test passes
+24 faults as they should be of 24, part 6/8, 771 s
 
 $ run_faults.py --part 7/8   [success]
 seen     7 wires, fnx4_per_cl.sv, tx_riga cut: mirror 0: Difference: cycle 189493: machine stuck
@@ -209,13 +216,15 @@ seen    87 sizes, fnx4_cl.sv, CN not passed: sizes 0: NonAdatto: il core costrui
 seen    95 sizes, fnx_cl_f2.sv, DT not passed: sizes 0: NonAdatto: il core costruito ha DT = 2, il programma è fatto per 3
 seen   103 sizes, fnx_cl_f2.sv, NRIGHE not passed: sizes 0: AssertionError: sizes {'L': 5, 'NX': 2, 'NY': 1, 'W': 64, 'CP': 128, 'CN': 1, 'NLOT': 32, 'NAG': 128, 'XF': 1024, 'NRIGHE': 1024, 'NRAC': 2048, 'NCON': 1024, 'P': 2048, 'DT': 3, 'DP': 6}
 seen   111 large, fnx_cl_f2.sv, another default: large 0: AssertionError: a core of the top as it is has no memory
-seen   119 host port, fnx4_macchina.sv, a request to the next core: mirror 0: Difference: cycle 13587: errors 72 in machine 0
-seen   127 reset, fnx4_cl.sv, register 0x30 does nothing: register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
-seen   135 reset, fnx4_cl.sv, register in another place: register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
-seen   143 reset, fnx4_cl.sv, requests during the reset not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 2582: a request lost in the reset of the cores, and bit 4 is off
-seen   151 reset, fnx4_cl.sv, 0x30 clears the other errors: register 0x30 and bit 4 of 0x08: ERROR at cycle 7173: 0x08 reads 0x10, the errors 0x1 are gone and nobody cleared them
-seen   159 ocl, fnx_cl_f2.sv, ocl_araddr cut between exchange and bridge: mirror 0: Difference: cycle 29: fnxh_apri: 6
-seen   167 ocl, fnx_cl_f2.sv, ocl_bresp cut between exchange and bridge: commands 0: Difference: cycle 8584: read: error 1, OCL: bresp diverso da OKAY
-seen   175 core, fnx4_core.sv, read where it writes: the core alone, model: 53 programs, 1 wrong (1 because the circuit differs), 587446 cycles, 63136 writes, 240 pairs of quarters, 88 s; limiti (1,): DifferenzaRTL: ciclo vero 10, FPGA 0 (Vcycle 0 ciclo 4): effetti diversi dal
-ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port reset commands model pair: every test passes
-22 faults as they should be of 22, part 7/8, 766 s
+seen   119 machine, fnx4_per_cl.sv, the answer one cycle early: the host port of the machine: ERRORE al ciclo 8: h_ack = 1
+seen   127 host port, fnx4_macchina.sv, the registers read together with a core: the host port of the machine: ERRORE al ciclo 799: registro del core letto 1a96, atteso 1a94
+seen   135 reset, fnx4_cl.sv, 0x30 not cleared by the reset of the shell: register 0x30 and bit 4 of 0x08: ERROR at cycle 37793: 0x30 is 0, the reset of the machine 1
+seen   143 reset, fnx4_cl.sv, bit 4 cleared together with bit 3: register 0x30 and bit 4 of 0x08: ERROR at cycle 3163: a request lost in the reset of the cores, and bit 4 is off
+seen   151 reset, fnx4_cl.sv, an open PCIS write not counted: register 0x30 and bit 4 of 0x08: ERROR at cycle 484323: a request lost in the reset of the cores, and bit 4 is off
+seen   159 ocl, fnx_cl_f2.sv, ocl_awaddr cut between exchange and bridge: mirror 0: NonAdatto: il core costruito ha L = 0, il programma è fatto per 4
+seen   167 ocl, fnx_cl_f2.sv, ocl_bvalid cut between exchange and bridge: mirror 0: Difference: cycle 8548: read: error 1, OCL: risposta a una scrittura mai arrivata
+seen   175 core, fnx4_core.sv, a write fills the whole row: the core alone, model: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 33 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 core 0 memori
+seen   183 core, fnx4_core.sv, the first word beyond the memory is not 0: the core alone, pair: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 27 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcycle 0 ciclo
+seen   191 wide, fnx4_per_cl.sv, the memories one core away: wide-memory 0: NonAdatto: il core 0 costruito non ha la memoria, e il programma la usa
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 sizes:0 large:0 port reset commands model pair wide-memory:0: every test passes
+24 faults as they should be of 24, part 7/8, 1007 s

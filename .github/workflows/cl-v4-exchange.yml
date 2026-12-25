@@ -66,10 +66,12 @@ jobs:
           git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$HOME/aws-fpga"
           git -C "$HOME/aws-fpga" sparse-checkout set sdk/userspace
           git -C "$HOME/aws-fpga" checkout -q "$AWS_COMMIT"
+          python3 -m venv "$HOME/venv-yosys" && "$HOME/venv-yosys/bin/pip" install -q --only-binary :all: yowasp-yosys==0.72.0.0.post1310 yowasp-runtime==1.96 wasmtime==47.0.1 click==8.5.1 platformdirs==4.16.0
+          "$HOME/venv-yosys/bin/yowasp-yosys" -V      # the first start compiles it and writes a file: many at once break that file
       - name: ${{ matrix.command }}
         working-directory: lab/rtl-fpga/cl-v4-exchange
         run: |
-          export DEST="$HOME/strumenti" AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" XCL_BUILD="$HOME/build"
+          export DEST="$HOME/strumenti" AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" XCL_BUILD="$HOME/build" FNX_YOSYS="$HOME/venv-yosys/bin/yowasp-yosys"
           source "$DEST/ambiente.sh"
           grep -m1 'model name' /proc/cpuinfo; nproc; verilator --version | grep -F 5.054
           python3 ${{ matrix.command }}

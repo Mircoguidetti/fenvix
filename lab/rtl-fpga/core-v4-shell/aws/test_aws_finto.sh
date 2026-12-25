@@ -55,6 +55,7 @@ case "\$*" in
 esac
 EOS
 chmod +x $T/bin/aws
+export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA="2048'h41"
 corri() { AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
 controlla() { grep -qF -- "$2" <<<"$1" || { echo "MANCA ($3): $2"; ok=0; }; }
 # caso 1: abbonamento mancante -> si ferma prima di accendere
@@ -186,7 +187,7 @@ if [ -f "$UD" ]; then
   IFS=';' read -ra CC <<<"$IMP"
   for c in "${CC[@]}"; do read -r h f <<<"$c"; [ -n "${f:-}" ] || continue; n=$((n+1))
     [ "$(sha256sum $RADICE/$f | cut -c1-64)" = "$h" ] || { echo "ERRATO: impronta di $f"; ok=0; }; done
-  [ $n = 21 ] || { echo "ERRATO: $n impronte invece di 21"; ok=0; }
+  [ $n = 22 ] || { echo "ERRATO: $n impronte invece di 22"; ok=0; }
 else echo "MANCA: user-data ($O)"; ok=0; fi
 # caso 13: disco gp3 da 200 GB nella richiesta
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri bash $QUI/lancia.sh 2>&1)
@@ -219,16 +220,37 @@ controlla "$O" "oltre il limite dell'allarme" tetto-lungo; [ $rc = 1 ] || { echo
 # caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
 # blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
 X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
-for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc; do
+for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc top-fisso taglia; do
   rm -rf $R2/lab; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
   case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
     anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; ponte) cp $X/cl-v4-exchange/frozen/before/fnx4_cl.sv $R2/$S/rtl/;;
     core) cp $X/cl-v4-exchange/frozen/before/fnx4_core.sv $R2/lab/rtl-fpga/core-v4/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;;
-    skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;; esac
+    skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;;
+    top-fisso) sed -i 's/int NY = `FNX4_NY/int NY = 8/' $R2/$TOP;; taglia) sed -i 's/^`define FNX4_W .*//' $R2/$S/rtl/fnx4_sizes.vh;; esac
   pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$R2 bash $QUI/lancia.sh 2>&1); rc=$?
   if [ $c = giusto ]; then controlla "$O" "lo scambio vero c'è, l'anello no" circuito-$c; controlla "$O" "CORSA PARTITA" circuito-$c
   else controlla "$O" "non accendo niente" circuito-$c; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] || { echo "ERRATO (circuito-$c): codice $rc, o chiamato aws"; ok=0; }; fi
 done
+# caso 16c: la taglia. Manca una misura, o è scritta male, o non può esistere: si ferma prima di scaricare e di chiamare AWS. Quelle al limite partono
+taglia() { # $1 = quello che deve dire, $2... = le misure cambiate
+  local detto=$1; shift; pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env "$@" bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "$detto" "taglia $*"
+  case "$detto" in taglia:*) controlla "$O" "CORSA PARTITA" "taglia $*";;
+    *) controlla "$O" "non accendo niente" "taglia $*"; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] && ! grep -q "== 1" <<<"$O" || { echo "ERRATO (taglia $*): codice $rc, o andato avanti"; ok=0; };; esac; }
+for v in FNX_CORE_X FNX_CORE_Y FNX_PAROLE FNX_MASCHERA; do taglia "manca $v (" -u $v; taglia "manca $v (" $v=; done
+for v in 0 -4 08 4.0 4x '4 2' "'4'" '$(id)'; do for k in FNX_CORE_X FNX_CORE_Y FNX_PAROLE; do taglia "$k=$v: ci vuole un numero" "$k=$v"; done; done
+for v in 41 0x41 "2048'h" "2048'h4G" "2048'hAB" "2048'b01" "2048'h41;" "2048'h$(printf 'f%.0s' $(seq 513))"; do taglia "ci vuole 2048'h e poi" "FNX_MASCHERA=$v"; done
+taglia "la maschera nomina il core 8, ma i core sono 8" "FNX_MASCHERA=2048'h141"; taglia "a nessun core" "FNX_MASCHERA=2048'h0"
+taglia "256 x 2 core: al massimo 255 per lato" FNX_CORE_X=256; taglia "2 x 256 core" FNX_CORE_X=2 FNX_CORE_Y=256; taglia "46 x 45 core" FNX_CORE_X=46 FNX_CORE_Y=45
+for v in 512 3000 65536; do taglia "$v parole per core: ci vuole una potenza di 2" FNX_PAROLE=$v; done
+M239="2048'h7$(printf 'f%.0s' $(seq 59))"        # 239 core con la memoria
+taglia "servono 801 URAM" FNX_CORE_X=17 FNX_CORE_Y=19 "FNX_MASCHERA=$M239"
+taglia "taglia: 14 x 23 core, 239 con la memoria di 32768 parole; 800 URAM" FNX_CORE_X=14 FNX_CORE_Y=23 "FNX_MASCHERA=$M239"
+taglia "servono circa 1645.5 Block RAM" FNX_CORE_X=7 FNX_CORE_Y=49 FNX_PAROLE=1024; taglia "servono circa 1902 Block RAM" FNX_CORE_X=20 FNX_CORE_Y=20 FNX_PAROLE=1024
+taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM e circa 1641 Block RAM" FNX_CORE_X=18 FNX_CORE_Y=19 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
+taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
+# e arriva allo user-data come è stata scritta
+O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
+grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\"" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia nello user-data"; ok=0; }
 # caso 17: raccogli.sh con la macchina già cancellata: --latest non dà più niente, la console salvata sì -> riassunto
 pulisci; echo terminated > $T/stato; echo None > $T/console_latest
 printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=3|errori=0\n' > $T/console_salvata

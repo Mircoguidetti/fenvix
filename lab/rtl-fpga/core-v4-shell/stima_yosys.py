@@ -26,7 +26,7 @@ YOSYS = os.environ.get('FNX_YOSYS', '/home/claude/strumenti/venv-yosys/bin/yowas
 V4 = [x.strip() for x in open(os.path.join(QUI, 'sorgenti.txt')) if x.strip() and x[0] != '#']
 OGGI = ['lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v', 'lab/rtl-fpga/fase3/rtl/fnx_core.sv']
 VOCI = ('LUT', 'LUTRAM', 'SRL', 'FF', 'BRAM36', 'URAM', 'DSP')
-LUT_CHIP, BRAM_CHIP, BRAM_LIBERE, URAM_LIBERE = 1303680, 2016, 1680, 800     # BRAM e URAM libere con la shell: CONFRONTO-D4.md; per le LUT si suppone la stessa parte (STIMATO)
+LUT_CHIP, LUT_LIBERE, BRAM_LIBERE, URAM_LIBERE = 1303680, 1034432, 1644, 800     # libere con la shell: contate da Vivado il 24/12 (lavori-lanciabili/synthesis_numbers.csv)
 SOGLIA = 0.90
 LIVELLI_COPIA = 3                                           # logica prima del filo che va a tutti i core
 # quanto può essere più lento del core di oggi, con ogni filo: quello che ha solo la v4 deve stare nel 95 % della regola; gli altri nel 10 %
@@ -183,6 +183,20 @@ def prova_lenta(cambio):
         shutil.rmtree(cart, ignore_errors=True)
 
 
+def conta(testo):
+    """{voce: quante} da b.stat; si ferma se c'è una cella che non sa contare"""
+    c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', testo, re.M)}
+    som = lambda f: sum(n * f(k) for k, n in c.items())
+    v = dict(LUT=som(lambda k: bool(re.fullmatch('LUT[1-6]', k))),
+             LUTRAM=som(lambda k: {'RAM64M8': 8, 'RAM32M16': 8, 'RAM64M': 4, 'RAM32M': 4, 'RAM64X1D': 2, 'RAM128X1D': 4, 'RAM256X1D': 8, 'RAM32X1D': 2}.get(k, 0)),
+             SRL=som(lambda k: k.startswith('SRL')), FF=som(lambda k: k.startswith('FD')),
+             BRAM36=som(lambda k: {'RAMB36E2': 1, 'RAMB18E2': .5}.get(k, 0)), URAM=som(lambda k: k.startswith('URAM288')), DSP=som(lambda k: k.startswith('DSP')))
+    conosciute = re.compile(r'LUT[1-6]|RAM(64M8|32M16|64M|32M|64X1D|128X1D|256X1D|32X1D)|SRL\w+|FD\w+|RAMB(36|18)E2|URAM288(_BASE)?|DSP\w+|BUFG|IBUF|OBUF|INV|CARRY[48]|MUXF[789]')
+    strane = [k for k in c if not conosciute.fullmatch(k)]
+    assert not strane and v['LUT'], (strane, c)
+    return v
+
+
 def pezzo(nome):
     t0, (file, modulo, par, _n8, _n2, *cambi) = time.time(), PEZZI[nome]
     cart = tempfile.mkdtemp(prefix='stima-yosys-')
@@ -193,17 +207,9 @@ def pezzo(nome):
         if modulo == 'fnx_cl':                                  # la CL intera: il peggiore di ogni classe della regola
             tempi += classi(r)
             tempi.append(larghi(cart, r))
-        c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', open(os.path.join(cart, 'b.stat')).read(), re.M)}
+        v = conta(open(os.path.join(cart, 'b.stat')).read())
     finally:
         shutil.rmtree(cart, ignore_errors=True)
-    som = lambda f: sum(n * f(k) for k, n in c.items())
-    v = dict(LUT=som(lambda k: bool(re.fullmatch('LUT[1-6]', k))),
-             LUTRAM=som(lambda k: {'RAM64M8': 8, 'RAM32M16': 8, 'RAM64M': 4, 'RAM32M': 4, 'RAM64X1D': 2, 'RAM128X1D': 4, 'RAM256X1D': 8, 'RAM32X1D': 2}.get(k, 0)),
-             SRL=som(lambda k: k.startswith('SRL')), FF=som(lambda k: k.startswith('FD')),
-             BRAM36=som(lambda k: {'RAMB36E2': 1, 'RAMB18E2': .5}.get(k, 0)), URAM=som(lambda k: k.startswith('URAM288')), DSP=som(lambda k: k.startswith('DSP')))
-    conosciute = re.compile(r'LUT[1-6]|RAM(64M8|32M16|64M|32M|64X1D|128X1D|256X1D|32X1D)|SRL\w+|FD\w+|RAMB(36|18)E2|URAM288(_BASE)?|DSP\w+|BUFG|IBUF|OBUF|INV|CARRY[48]|MUXF[789]')
-    strane = [k for k in c if not conosciute.fullmatch(k)]
-    assert not strane and v['LUT'], (nome, strane, c)
     return nome, v, tempi, time.time() - t0
 
 
@@ -245,8 +251,7 @@ if __name__ == '__main__':
     lut = t8['LUT'] + t8['LUTRAM'] + t8['SRL'] + resto['LUT'] + resto['LUTRAM'] + resto['SRL']
     bram, oggi = t8['BRAM36'] + max(0, resto['BRAM36']), ris['core di oggi'][0]
     uram = t8['URAM'] + max(0, resto['URAM'])
-    lut_libere = LUT_CHIP * BRAM_LIBERE / BRAM_CHIP
-    righe += ['', f'8 x 8: {lut:.0f} LUT in tutto ({100 * lut / LUT_CHIP:.1f} % del chip, {100 * lut / lut_libere:.1f} % di quelle libere, se la shell tiene delle LUT la stessa parte che delle BRAM)',
+    righe += ['', f'8 x 8: {lut:.0f} LUT in tutto ({100 * lut / LUT_CHIP:.1f} % del chip, {100 * lut / LUT_LIBERE:.1f} % di quelle libere)',
               f'8 x 8: {uram:g} URAM, {100 * uram / URAM_LIBERE:.1f} % delle {URAM_LIBERE} libere (soglia {100 * SOGLIA:.0f} %): {"ci sta" if uram <= SOGLIA * URAM_LIBERE else "SOPRA LA SOGLIA"}',
               f'8 x 8: {bram:g} BRAM36, {100 * bram / BRAM_LIBERE:.1f} % delle {BRAM_LIBERE} libere (soglia {100 * SOGLIA:.0f} %): {"ci sta" if bram <= SOGLIA * BRAM_LIBERE else "SOPRA LA SOGLIA"}',
               f'core di oggi, 64: {64 * (oggi["LUT"] + oggi["LUTRAM"] + oggi["SRL"])} LUT, {64 * oggi["BRAM36"]:g} BRAM36, senza nodi, ponte e macchina']

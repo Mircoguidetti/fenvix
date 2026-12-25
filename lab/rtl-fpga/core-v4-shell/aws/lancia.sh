@@ -2,6 +2,7 @@
 # Sintesi di prova del core v4 su una m7i.4xlarge (fatto da fai_aws.py da fase3/aws/lancia.sh: non si cambia a mano). Da eseguire in AWS CloudShell
 # (us-east-1) da Mirco, con i suoi permessi. Piano: docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md.
 # Uso:  export FNX_SHA=<commit> FNX_EMAIL=<email per il budget, facoltativa>
+#       export FNX_CORE_X=<core> FNX_CORE_Y=<core> FNX_PAROLE=<parole di memoria per core> FNX_MASCHERA="<quello che stampa memory_mask.py>"
 #       curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
 # Cosa fa: scarica i file della corsa al commit, legge i tempi da tetto.sh, prepara uno user-data piccolo (i due freni,
 # poi scarica sulla_macchina.sh al commit e ne controlla lo sha256; gli altri file li controlla sulla_macchina.sh con
@@ -20,11 +21,33 @@ TIPO=m7i.4xlarge; ETI=fnx-prova; VAL=core-v4-sintesi; DISCO_GB=200
 URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
 P=lab/rtl-fpga/core-v4-shell
 W=${FNX_CARTELLA:-$HOME}/fnx-v4-$(date -u +%Y%m%d-%H%M%S); mkdir -p $W/carico; cd $W
+python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina manca o non va bene: non accendo niente"; exit 1; }
+import os, re, sys
+cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py')
+v = {k: os.environ.get(k, '') for k in cosa}
+bad = [f'manca {k} ({x}), con export' for k, x in cosa.items() if not v[k]]
+bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k != 'FNX_MASCHERA' and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
+m = re.fullmatch(r"2048'h([0-9a-f]{1,512})", v['FNX_MASCHERA'])
+bad += [f"FNX_MASCHERA={v['FNX_MASCHERA'][:40]}: ci vuole 2048'h e poi cifre esadecimali minuscole"] * (not m and bool(v['FNX_MASCHERA']))
+if not bad:
+    x, y, w, mask = int(v['FNX_CORE_X']), int(v['FNX_CORE_Y']), int(v['FNX_PAROLE']), int(m[1], 16)
+    con, uram = bin(mask).count('1'), x * y + bin(mask).count('1') * max(1, w // 16384)
+    bad += [f'{x} x {y} core: al massimo 255 per lato e 2048 in tutto'] * (x > 255 or y > 255 or x * y > 2048)
+    bad += [f'{w} parole per core: ci vuole una potenza di 2 fra 1024 e 32768'] * (w not in [1024 << k for k in range(6)])
+    bad += [f'la maschera nomina il core {mask.bit_length() - 1}, ma i core sono {x * y}'] * (mask >> (x * y) != 0)
+    bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
+    bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
+    bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
+    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
+print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM')
+sys.exit(bool(bad))
+EOP
 echo "== 1. file della corsa al commit $FNX_SHA"
 # file che la macchina scarica e controlla (percorsi dalla radice del repo); sulla_macchina.sh lo controlla lo user-data
 FILE="$P/aws/tetto.sh
   $P/aws/rapporti.tcl
   $P/rtl/fnx_cl_f2.sv
+  $P/rtl/fnx4_sizes.vh
   lab/rtl-fpga/fase3/f2/fnx_cl_f2_defines.vh
   lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v
   lab/rtl-fpga/fase3/rtl/fnx_nodo.sv
@@ -57,6 +80,8 @@ bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
 bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
 bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
 bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
+bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK')
+        if not re.search(rf'\b{n} = `FNX4_{n}\b', code.get('fnx_cl_f2.sv', '')) or len(re.findall(rf'^`define FNX4_{n} \S', code.get('fnx4_sizes.vh', ''), re.M)) != 1]
 print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no')
 sys.exit(bool(bad))
 EOP
@@ -75,6 +100,7 @@ cat > user-data.sh <<EOF
 # Sintesi del core v4: user-data di lancia.sh (root). Prima i due freni, poi sulla_macchina.sh al commit, se lo sha256 torna.
 export TETTO_MIN=$TETTO_MIN FNX_SHA=$FNX_SHA FNX_T0=\$(date +%s)
 export FNX_IMPRONTE="$IMPRONTE"
+export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA"
 shutdown -h +\$TETTO_MIN "core-v4-sintesi: tetto"
 nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
 D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D

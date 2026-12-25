@@ -305,7 +305,7 @@ module fnx4_core #(
   end
 
   // coda degli XSEND: scritta all'ultimo stadio, letta in anticipo (x_testa vale dal secondo ciclo dopo la scrittura)
-  logic [15:0] xf [0:XF-1];
+  (* ram_style = "distributed" *) logic [15:0] xf [0:XF-1];     // nelle LUT: una Block RAM intera per 512 posti da 16 bit sarebbe quasi vuota
   logic [XB:0] x_w, x_r;
   wire         x_we = attivo && tu == 3'd5;
   wire [XB:0]  x_rn = x_r + {{XB{1'b0}}, x_togli};

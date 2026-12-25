@@ -26,7 +26,7 @@ import cores  # noqa: E402
 real_cores = cores.real_cores
 r4, prove4, C4 = real_cores.rtl4, real_cores.prove4, real_cores.C4
 F3 = os.path.join(patches.LAB, 'fase3')
-INCLUDES = [os.path.join(AWS, 'hdk/common/shell_stable/design/interfaces'), os.path.join(AWS, 'hdk/cl/examples/CL_TEMPLATE/design'),
+INCLUDES = [*filter(None, [RTL]), os.path.join(patches.LAB, 'core-v4-shell', 'rtl'), os.path.join(AWS, 'hdk/common/shell_stable/design/interfaces'), os.path.join(AWS, 'hdk/cl/examples/CL_TEMPLATE/design'),
             os.path.join(F3, 'f2'), os.path.join(patches.EXCHANGE, 'rtl')]
 STUB = os.path.join(AWS, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv')
 real_cores.FUNCTIONS.update(v_fill=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int64, ctypes.c_int]), v_rule7=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int, ctypes.c_int64]))
@@ -54,7 +54,7 @@ def build(conf, W, lim):
         cl_patches.bench(copy)
     sv = [*make_rtl.cl_files(RTL), os.path.join(cl_patches.HERE, 'cl_top.sv')]
     host_c = [os.path.join(cores.HOST, 'exchange_platform.c'), os.path.join(F3, 'host', 'fnx_host.c')]
-    others = [os.path.join(patches.EXCHANGE, 'rtl', 'fnxs_crc.svh'), *(os.path.join(copy, *n) for n in (('bench', 'real_cores.cpp'), ('bench', 'memory.h'), ('host', 'fnxs_host.h'))),
+    others = [make_rtl.file(make_rtl.SIZES, RTL), os.path.join(patches.EXCHANGE, 'rtl', 'fnxs_crc.svh'), *(os.path.join(copy, *n) for n in (('bench', 'real_cores.cpp'), ('bench', 'memory.h'), ('host', 'fnxs_host.h'))),
               *(os.path.join(patches.HERE, n) for n in ('cores_sdk.h', 'cores_redirect.h')), os.path.join(cores.HOST, 'exchange_platform.h'), *host_c,
               *(os.path.join(F3, *n) for n in (('banco', 'piattaforma_cl.cpp'), ('banco', 'piattaforma_cl.h'), ('host', 'fnx_host.h'), ('host', 'fnx_cl_mappa.h'), ('host', 'piattaforma.h')))]
     key = 'cl-' + real_cores.motore4.sha(*sv, *others) + '-' + ('-'.join(f'{k}{v}' for k, v in par.items()) or 'defaults')
@@ -245,6 +245,32 @@ def large(seed):
         DEFAULTS = False
 
 
+# 32,768 words, two URAMs, and only in the cores that compilatore-v4/memory_mask.py chooses for a torus 4 x 2 with one memory every 4 cores: 0 and 6
+MASKED = dict(NX=4, NY=2, L=14, DP=3, DT=2, SENZA_MEM=0xFF & ~0x41)
+WIDE = (0, 1, 2, 3, 8, 4)                                            # programs that use a memory; all but the last one also above 16,384
+
+
+def wide(k):
+    """a machine with the memories that a synthesis will ask for; and a program that uses the memory of another core is refused, before it runs"""
+    seed = WIDE[k]
+    m = program(('a_specchio', 'con_fermata')[seed % 2], seed, MASKED, 3, W=32768)
+    bases = {(x['core'], x['base']) for x in m.p.memorie.values()}
+    assert {c for c, _b in bases} <= {0, 6} and (max(b for _c, b in bases) >= 16384) == (seed != 4), f'the program does not use the memories that this test is for: {bases}'
+    has = [m.leggi_host(0, C4.a_core(c, C4.SP_CTL, C4.CTL_MEM)) for c in range(8)]
+    assert has == [32768 if c in (0, 6) else 0 for c in range(8)], f'words of memory of each core: {has}'
+    doc, istr, _c = specchio.a_specchio(f'refused {k}', densita=1, senza_mem=0xFF & ~(1 << 1 + k % 5), NX=4, NY=2, L=14, W=32768)
+    while not doc['memorie']:                                        # not every program has one
+        k += 5
+        doc, istr, _c = specchio.a_specchio(f'refused {k}', densita=1, senza_mem=0xFF & ~(1 << 1 + k % 5), NX=4, NY=2, L=14, W=32768)
+    try:
+        C4.Caricatore(doc, istr, prove4.limiti(MASKED))
+    except C4.NonAdatto as e:
+        assert 'senza memoria' in str(e), e
+    else:
+        raise AssertionError('a program that uses the memory of a core without it is not refused')
+    return counts(m)
+
+
 def sizes(seed):
     """Every size different from the one of today: each must get to the machine. Two sizes that are the same with a seed are not with the other."""
     global MORE
@@ -264,9 +290,9 @@ def sizes(seed):
 REST = {'sizes': sizes, 'mirror': lambda s: counts(program('a_specchio', s // 2, SIZES[s % 2])), 'stop': lambda s: counts(program('con_fermata', s // 2, SIZES[s % 2])),
         'crowded': lambda s: counts(program('a_specchio', 0, SIZES[s % 2], 6, runs=s, registri=100, uscite=130, copie=0, vcpl=1500)),
         'no memory': lambda s: counts(program(('a_specchio', 'con_fermata')[s % 2], 99, dict(SIZES[0], SENZA_MEM=WITHOUT))),
-        'commands': commands, 'large': large, 'full': full, 'held': held, 'full no rst': None}
+        'commands': commands, 'large': large, 'wide-memory': wide, 'full': full, 'held': held, 'full no rst': None}
 CASES = [('circuits', 60), ('dense', 100), ('crashes', 60), ('starts', 30), ('outputs', 20), ('inputs', 30), ('no rst', 8),                                  # cores.py: 271 programs and 29 that do not compile
-         ('sizes', 2), ('mirror', 24), ('stop', 24), ('crowded', 12), ('no memory', 2), ('commands', 6), ('large', 2), ('full', 32), ('held', 32), ('full no rst', 16)]
+         ('sizes', 2), ('mirror', 24), ('stop', 24), ('crowded', 12), ('no memory', 2), ('commands', 6), ('large', 2), ('wide-memory', len(WIDE)), ('full', 32), ('held', 32), ('full no rst', 16)]
 # the programs of `circuits` that do not compile for these sizes: no other may be skipped
 SKIPPED = {2, 4, 7, 12, 14, 16, 18, 19, 20, 21, 24, 26, 29, 37, 38, 40, 41, 43, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58}
 
