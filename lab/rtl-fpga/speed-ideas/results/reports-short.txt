@@ -1,0 +1,50 @@
+ops-L14
+instructions 4050304
+cycle 2862, per FPGA: 2549 2567 2529 2443 2862 2512 2535 2408
+calculation alone, best seed of each FPGA: 2549 2567 2529 2443 2862 2512 2535 2408, slowest 2862, median 2532
+most urgent instructions in one FPGA: 15911
+words-L14
+instructions 4048495
+cycle 2922, per FPGA: 2461 2570 2453 2490 2369 2505 2488 2922
+calculation alone, best seed of each FPGA: 2461 2570 2453 2490 2369 2505 2488 2922, slowest 2922, median 2489
+most urgent instructions in one FPGA: 8137
+ops-L5
+instructions 4050865
+exchange 1919, period 2890
+cycle 2630, per FPGA: 2290 2313 2307 2210 2331 2152 2630 2136
+calculation alone, best seed of each FPGA: 2151 2284 2289 2158 2322 2137 2305 2139, slowest 2322, median 2221
+most urgent instructions in one FPGA: 15911
+last sends of the chosen schedules: 858 662 677 566 679 590 694 966, from 566 to 966
+period of each seed alone: seed 1 latest send 966 period 2890; seed 2 latest send 1026 period 2950; seed 3 latest send 999 period 2923
+words-L5
+instructions 4048988
+exchange 1919, period 2622
+cycle 2502, per FPGA: 2253 2317 2282 2248 2069 2502 2237 2256
+calculation alone, best seed of each FPGA: 2244 2266 2209 2171 2068 2253 2234 2185, slowest 2266, median 2221.5
+most urgent instructions in one FPGA: 8137
+last sends of the chosen schedules: 631 635 609 698 609 604 606 582, from 582 to 698
+period of each seed alone: seed 1 latest send 717 period 2641; seed 2 latest send 764 period 2688; seed 3 latest send 698 period 2622
+words-L5-X1386
+instructions 4049026
+exchange 1386, period 2265
+cycle 2265, per FPGA: 2245 2265 2212 2183 2069 2237 2237 2209
+calculation alone, best seed of each FPGA: 2244 2266 2209 2171 2068 2253 2234 2185, slowest 2266, median 2221.5
+most urgent instructions in one FPGA: 8137
+last sends of the chosen schedules: 651 672 617 717 609 628 606 597, from 597 to 717
+period of each seed alone: seed 1 latest send 717 period 2415; seed 2 latest send 764 period 2502; seed 3 latest send 698 period 2317
+ops-L5-split2
+instructions 4049021
+exchange 1919, period 2679
+cycle 2679, per FPGA: 2121 2679 2242 2607 2289 2198 2263 2223
+calculation alone, best seed of each FPGA: 2123 2680 2262 2605 2289 2166 2264 2216, slowest 2680, median 2263
+most urgent instructions in one FPGA: 10409
+last sends of the chosen schedules: 526 113 626 660 707 619 668 710, from 113 to 710
+period of each seed alone: seed 1 latest send 710 period 2679
+words-L5-split2
+instructions 4050558
+exchange 1919, period 2971
+cycle 2572, per FPGA: 2240 2207 2293 2181 2232 2572 2161 2285
+calculation alone, best seed of each FPGA: 2240 2194 2288 2188 2226 2576 2149 2275, slowest 2576, median 2233
+most urgent instructions in one FPGA: 13302
+last sends of the chosen schedules: 773 611 652 867 915 1047 612 579, from 579 to 1047
+period of each seed alone: seed 1 latest send 1047 period 2971

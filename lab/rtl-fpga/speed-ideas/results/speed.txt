@@ -1,0 +1,15 @@
+2862 cycles|as compiled: 4.38x at 250 MHz, 4.02x at 229.9|received words 2.4 %: 4.27x at 250 MHz, 3.93x at 229.9|received words 7 %: 4.09x at 250 MHz, 3.76x at 229.9
+2922 cycles|as compiled: 4.29x at 250 MHz, 3.94x at 229.9|received words 2.4 %: 4.19x at 250 MHz, 3.85x at 229.9|received words 7 %: 4.01x at 250 MHz, 3.68x at 229.9
+2890 cycles|as compiled: 4.33x at 250 MHz, 3.99x at 229.9|received words 2.4 %: 4.23x at 250 MHz, 3.89x at 229.9|received words 7 %: 4.05x at 250 MHz, 3.72x at 229.9
+2622 cycles|as compiled: 4.78x at 250 MHz, 4.39x at 229.9|received words 2.4 %: 4.66x at 250 MHz, 4.29x at 229.9|received words 7 %: 4.46x at 250 MHz, 4.11x at 229.9
+2265 cycles|as compiled: 5.53x at 250 MHz, 5.09x at 229.9|received words 2.4 %: 5.40x at 250 MHz, 4.97x at 229.9|received words 7 %: 5.17x at 250 MHz, 4.75x at 229.9
+2679 cycles|as compiled: 4.68x at 250 MHz, 4.30x at 229.9|received words 2.4 %: 4.57x at 250 MHz, 4.20x at 229.9|received words 7 %: 4.37x at 250 MHz, 4.02x at 229.9
+2971 cycles|as compiled: 4.22x at 250 MHz, 3.88x at 229.9|received words 2.4 %: 4.12x at 250 MHz, 3.79x at 229.9|received words 7 %: 3.94x at 250 MHz, 3.62x at 229.9
+2805 cycles|as compiled: 4.47x at 250 MHz, 4.11x at 229.9|received words 2.4 %: 4.36x at 250 MHz, 4.01x at 229.9|received words 7 %: 4.17x at 250 MHz, 3.84x at 229.9
+2272 cycles|as compiled: 5.51x at 250 MHz, 5.07x at 229.9|received words 2.4 %: 5.38x at 250 MHz, 4.95x at 229.9|received words 7 %: 5.15x at 250 MHz, 4.74x at 229.9
+2322 cycles|as compiled: 5.39x at 250 MHz, 4.96x at 229.9|received words 2.4 %: 5.27x at 250 MHz, 4.84x at 229.9|received words 7 %: 5.04x at 250 MHz, 4.64x at 229.9
+2266 cycles|as compiled: 5.53x at 250 MHz, 5.08x at 229.9|received words 2.4 %: 5.40x at 250 MHz, 4.96x at 229.9|received words 7 %: 5.17x at 250 MHz, 4.75x at 229.9
+2334 cycles|as compiled: 5.37x at 250 MHz, 4.93x at 229.9|received words 2.4 %: 5.24x at 250 MHz, 4.82x at 229.9|received words 7 %: 5.02x at 250 MHz, 4.61x at 229.9
+2357 cycles|as compiled: 5.31x at 250 MHz, 4.89x at 229.9|received words 2.4 %: 5.19x at 250 MHz, 4.77x at 229.9|received words 7 %: 4.97x at 250 MHz, 4.57x at 229.9
+2602 cycles|as compiled: 4.81x at 250 MHz, 4.43x at 229.9|received words 2.4 %: 4.70x at 250 MHz, 4.32x at 229.9|received words 7 %: 4.50x at 250 MHz, 4.14x at 229.9
+2641 cycles|as compiled: 4.74x at 250 MHz, 4.36x at 229.9|received words 2.4 %: 4.63x at 250 MHz, 4.26x at 229.9|received words 7 %: 4.43x at 250 MHz, 4.08x at 229.9

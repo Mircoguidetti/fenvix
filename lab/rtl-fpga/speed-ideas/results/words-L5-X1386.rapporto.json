@@ -1,0 +1,1880 @@
+{
+ "vcpl": 2265,
+ "vcpl_prima_dello_spostamento": 2265,
+ "F": 8,
+ "opzioni": {
+  "NX": 18,
+  "NY": 18,
+  "N": 4,
+  "semi": [
+   1,
+   2,
+   3
+  ],
+  "passi": [
+   2
+  ],
+  "L": 5,
+  "R": 2048,
+  "Rn": 256,
+  "tieni_parole": false,
+  "sposta": false,
+  "exchange": 1386,
+  "batches_per_pair": 2,
+  "row_cost": 0
+ },
+ "fronte": {
+  "catene": {
+   "catene": 2683,
+   "mux": 50155,
+   "piu_lunga": 61
+  },
+  "km1_fpga": 7429.0,
+  "metodo": "fissa",
+  "letture_anticipate": 0,
+  "operazioni_fpga": [
+   313414,
+   314870,
+   318824,
+   291162,
+   289611,
+   317839,
+   306753,
+   316457
+  ],
+  "lette": 2790,
+  "non_lette": 0,
+  "caselle": [
+   290,
+   317,
+   324,
+   224,
+   359,
+   423,
+   445,
+   396
+  ]
+ },
+ "stato_tolto": 12634,
+ "scelti": [
+  {
+   "p": 0,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4791,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    450,
+    16,
+    154
+   ],
+   "massimi": [
+    471,
+    161,
+    212
+   ],
+   "exchange": 1386,
+   "period": 2245,
+   "vcpl": 2245,
+   "ultimo_xsend": 651,
+   "km1": 18093,
+   "programma": 1778,
+   "istruzioni": 513778,
+   "secondi": 14.423113584518433,
+   "file": "cand-0-2-3-early.pkl",
+   "memoria": 4999
+  },
+  {
+   "p": 1,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 3974,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    396,
+    43,
+    183
+   ],
+   "massimi": [
+    461,
+    133,
+    211
+   ],
+   "exchange": 1386,
+   "period": 2265,
+   "vcpl": 2265,
+   "ultimo_xsend": 672,
+   "km1": 17580,
+   "programma": 1827,
+   "istruzioni": 520544,
+   "secondi": 16.514981746673584,
+   "file": "cand-1-2-2-early.pkl",
+   "memoria": 5102
+  },
+  {
+   "p": 2,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 7129,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    319,
+    51,
+    203
+   ],
+   "massimi": [
+    452,
+    162,
+    203
+   ],
+   "exchange": 1386,
+   "period": 2212,
+   "vcpl": 2212,
+   "ultimo_xsend": 617,
+   "km1": 18571,
+   "programma": 1757,
+   "istruzioni": 512807,
+   "secondi": 9.473940372467041,
+   "file": "cand-2-2-1-early.pkl",
+   "memoria": 4988
+  },
+  {
+   "p": 3,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 1670,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    353,
+    58,
+    150
+   ],
+   "massimi": [
+    439,
+    71,
+    211
+   ],
+   "exchange": 1386,
+   "period": 2183,
+   "vcpl": 2183,
+   "ultimo_xsend": 717,
+   "km1": 16691,
+   "programma": 1725,
+   "istruzioni": 498519,
+   "secondi": 14.656439542770386,
+   "file": "cand-3-2-1-early.pkl",
+   "memoria": 4911
+  },
+  {
+   "p": 4,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 5270,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    468,
+    13,
+    148
+   ],
+   "massimi": [
+    468,
+    104,
+    213
+   ],
+   "exchange": 1386,
+   "period": 2069,
+   "vcpl": 2069,
+   "ultimo_xsend": 609,
+   "km1": 17453,
+   "programma": 1628,
+   "istruzioni": 472208,
+   "secondi": 7.908283472061157,
+   "file": "cand-4-2-3-early.pkl",
+   "memoria": 4621
+  },
+  {
+   "p": 5,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4052,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    353,
+    45,
+    179
+   ],
+   "massimi": [
+    454,
+    106,
+    205
+   ],
+   "exchange": 1386,
+   "period": 2237,
+   "vcpl": 2237,
+   "ultimo_xsend": 628,
+   "km1": 17553,
+   "programma": 1775,
+   "istruzioni": 516850,
+   "secondi": 9.04278564453125,
+   "file": "cand-5-2-3-early.pkl",
+   "memoria": 5035
+  },
+  {
+   "p": 6,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4213,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    462,
+    22,
+    154
+   ],
+   "massimi": [
+    462,
+    83,
+    202
+   ],
+   "exchange": 1386,
+   "period": 2237,
+   "vcpl": 2237,
+   "ultimo_xsend": 606,
+   "km1": 17646,
+   "programma": 1757,
+   "istruzioni": 514581,
+   "secondi": 9.04475474357605,
+   "file": "cand-6-2-3-early.pkl",
+   "memoria": 5045
+  },
+  {
+   "p": 7,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 8137,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    367,
+    19,
+    351
+   ],
+   "massimi": [
+    432,
+    110,
+    351
+   ],
+   "exchange": 1386,
+   "period": 2209,
+   "vcpl": 2209,
+   "ultimo_xsend": 597,
+   "km1": 18981,
+   "programma": 1762,
+   "istruzioni": 499739,
+   "secondi": 15.297498226165771,
+   "file": "cand-7-2-2-early.pkl",
+   "memoria": 4947
+  }
+ ],
+ "candidati": [
+  {
+   "p": 0,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 4791,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    478,
+    115,
+    11
+   ],
+   "massimi": [
+    478,
+    115,
+    211
+   ],
+   "exchange": 0,
+   "period": 3583,
+   "vcpl": 2314,
+   "ultimo_xsend": 2192,
+   "km1": 18180,
+   "programma": 1755,
+   "istruzioni": 513698,
+   "secondi": 169.15867805480957,
+   "file": "cand-0-2-1.pkl",
+   "memoria": 5009
+  },
+  {
+   "p": 0,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 4791,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    478,
+    115,
+    11
+   ],
+   "massimi": [
+    478,
+    115,
+    211
+   ],
+   "exchange": 1386,
+   "period": 2253,
+   "vcpl": 2253,
+   "ultimo_xsend": 631,
+   "km1": 18180,
+   "programma": 1755,
+   "istruzioni": 513698,
+   "secondi": 10.416404485702515,
+   "file": "cand-0-2-1-early.pkl",
+   "memoria": 5009
+  },
+  {
+   "p": 0,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 4791,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    441,
+    19,
+    154
+   ],
+   "massimi": [
+    446,
+    151,
+    209
+   ],
+   "exchange": 0,
+   "period": 3589,
+   "vcpl": 2254,
+   "ultimo_xsend": 2198,
+   "km1": 18224,
+   "programma": 1776,
+   "istruzioni": 514042,
+   "secondi": 169.14053678512573,
+   "file": "cand-0-2-2.pkl",
+   "memoria": 5010
+  },
+  {
+   "p": 0,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 4791,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    434,
+    19,
+    154
+   ],
+   "massimi": [
+    446,
+    152,
+    209
+   ],
+   "exchange": 1386,
+   "period": 2254,
+   "vcpl": 2254,
+   "ultimo_xsend": 689,
+   "km1": 18224,
+   "programma": 1776,
+   "istruzioni": 514042,
+   "secondi": 14.451680421829224,
+   "file": "cand-0-2-2-early.pkl",
+   "memoria": 5010
+  },
+  {
+   "p": 0,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4791,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    448,
+    16,
+    154
+   ],
+   "massimi": [
+    471,
+    163,
+    212
+   ],
+   "exchange": 0,
+   "period": 3575,
+   "vcpl": 2244,
+   "ultimo_xsend": 2184,
+   "km1": 18093,
+   "programma": 1778,
+   "istruzioni": 513778,
+   "secondi": 162.3587384223938,
+   "file": "cand-0-2-3.pkl",
+   "memoria": 4999
+  },
+  {
+   "p": 0,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4791,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    450,
+    16,
+    154
+   ],
+   "massimi": [
+    471,
+    161,
+    212
+   ],
+   "exchange": 1386,
+   "period": 2245,
+   "vcpl": 2245,
+   "ultimo_xsend": 651,
+   "km1": 18093,
+   "programma": 1778,
+   "istruzioni": 513778,
+   "secondi": 14.423113584518433,
+   "file": "cand-0-2-3-early.pkl",
+   "memoria": 4999
+  },
+  {
+   "p": 1,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 3974,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    412,
+    32,
+    164
+   ],
+   "massimi": [
+    450,
+    128,
+    221
+   ],
+   "exchange": 0,
+   "period": 3531,
+   "vcpl": 2289,
+   "ultimo_xsend": 2140,
+   "km1": 17190,
+   "programma": 1821,
+   "istruzioni": 520295,
+   "secondi": 159.05347418785095,
+   "file": "cand-1-2-1.pkl",
+   "memoria": 5085
+  },
+  {
+   "p": 1,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 3974,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    413,
+    32,
+    164
+   ],
+   "massimi": [
+    450,
+    128,
+    221
+   ],
+   "exchange": 1386,
+   "period": 2317,
+   "vcpl": 2317,
+   "ultimo_xsend": 635,
+   "km1": 17190,
+   "programma": 1818,
+   "istruzioni": 520295,
+   "secondi": 13.865344285964966,
+   "file": "cand-1-2-1-early.pkl",
+   "memoria": 5085
+  },
+  {
+   "p": 1,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 3974,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    399,
+    43,
+    183
+   ],
+   "massimi": [
+    459,
+    133,
+    211
+   ],
+   "exchange": 0,
+   "period": 3618,
+   "vcpl": 2266,
+   "ultimo_xsend": 2227,
+   "km1": 17580,
+   "programma": 1823,
+   "istruzioni": 520544,
+   "secondi": 161.31396961212158,
+   "file": "cand-1-2-2.pkl",
+   "memoria": 5102
+  },
+  {
+   "p": 1,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 3974,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    396,
+    43,
+    183
+   ],
+   "massimi": [
+    461,
+    133,
+    211
+   ],
+   "exchange": 1386,
+   "period": 2265,
+   "vcpl": 2265,
+   "ultimo_xsend": 672,
+   "km1": 17580,
+   "programma": 1827,
+   "istruzioni": 520544,
+   "secondi": 16.514981746673584,
+   "file": "cand-1-2-2-early.pkl",
+   "memoria": 5102
+  },
+  {
+   "p": 1,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 3974,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    311,
+    43,
+    200
+   ],
+   "massimi": [
+    454,
+    75,
+    230
+   ],
+   "exchange": 0,
+   "period": 3492,
+   "vcpl": 2298,
+   "ultimo_xsend": 2101,
+   "km1": 17356,
+   "programma": 1831,
+   "istruzioni": 520661,
+   "secondi": 157.14307165145874,
+   "file": "cand-1-2-3.pkl",
+   "memoria": 5097
+  },
+  {
+   "p": 1,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 3974,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    299,
+    68,
+    173
+   ],
+   "massimi": [
+    454,
+    75,
+    230
+   ],
+   "exchange": 1386,
+   "period": 2317,
+   "vcpl": 2317,
+   "ultimo_xsend": 671,
+   "km1": 17356,
+   "programma": 1823,
+   "istruzioni": 520661,
+   "secondi": 16.86647343635559,
+   "file": "cand-1-2-3-early.pkl",
+   "memoria": 5097
+  },
+  {
+   "p": 2,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 7129,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    312,
+    51,
+    203
+   ],
+   "massimi": [
+    452,
+    162,
+    203
+   ],
+   "exchange": 0,
+   "period": 3506,
+   "vcpl": 2209,
+   "ultimo_xsend": 2115,
+   "km1": 18571,
+   "programma": 1757,
+   "istruzioni": 512807,
+   "secondi": 221.11819338798523,
+   "file": "cand-2-2-1.pkl",
+   "memoria": 4988
+  },
+  {
+   "p": 2,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 7129,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    319,
+    51,
+    203
+   ],
+   "massimi": [
+    452,
+    162,
+    203
+   ],
+   "exchange": 1386,
+   "period": 2212,
+   "vcpl": 2212,
+   "ultimo_xsend": 617,
+   "km1": 18571,
+   "programma": 1757,
+   "istruzioni": 512807,
+   "secondi": 9.473940372467041,
+   "file": "cand-2-2-1-early.pkl",
+   "memoria": 4988
+  },
+  {
+   "p": 2,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 7129,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    454,
+    15,
+    153
+   ],
+   "massimi": [
+    456,
+    185,
+    212
+   ],
+   "exchange": 0,
+   "period": 3642,
+   "vcpl": 2263,
+   "ultimo_xsend": 2251,
+   "km1": 18584,
+   "programma": 1772,
+   "istruzioni": 512988,
+   "secondi": 208.86042857170105,
+   "file": "cand-2-2-2.pkl",
+   "memoria": 4978
+  },
+  {
+   "p": 2,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 7129,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    425,
+    160,
+    9
+   ],
+   "massimi": [
+    456,
+    180,
+    212
+   ],
+   "exchange": 1386,
+   "period": 2264,
+   "vcpl": 2264,
+   "ultimo_xsend": 621,
+   "km1": 18584,
+   "programma": 1786,
+   "istruzioni": 512988,
+   "secondi": 13.978604555130005,
+   "file": "cand-2-2-2-early.pkl",
+   "memoria": 4978
+  },
+  {
+   "p": 2,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 7129,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    474,
+    94,
+    15
+   ],
+   "massimi": [
+    474,
+    145,
+    207
+   ],
+   "exchange": 0,
+   "period": 3543,
+   "vcpl": 2266,
+   "ultimo_xsend": 2152,
+   "km1": 18601,
+   "programma": 1766,
+   "istruzioni": 513063,
+   "secondi": 210.4993953704834,
+   "file": "cand-2-2-3.pkl",
+   "memoria": 4967
+  },
+  {
+   "p": 2,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 7129,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    474,
+    93,
+    15
+   ],
+   "massimi": [
+    474,
+    145,
+    207
+   ],
+   "exchange": 1386,
+   "period": 2282,
+   "vcpl": 2282,
+   "ultimo_xsend": 609,
+   "km1": 18601,
+   "programma": 1766,
+   "istruzioni": 513063,
+   "secondi": 15.148007869720459,
+   "file": "cand-2-2-3-early.pkl",
+   "memoria": 4967
+  },
+  {
+   "p": 3,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 1670,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    351,
+    59,
+    150
+   ],
+   "massimi": [
+    439,
+    71,
+    211
+   ],
+   "exchange": 0,
+   "period": 3522,
+   "vcpl": 2171,
+   "ultimo_xsend": 2131,
+   "km1": 16691,
+   "programma": 1724,
+   "istruzioni": 498519,
+   "secondi": 145.6700303554535,
+   "file": "cand-3-2-1.pkl",
+   "memoria": 4911
+  },
+  {
+   "p": 3,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 1670,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    353,
+    58,
+    150
+   ],
+   "massimi": [
+    439,
+    71,
+    211
+   ],
+   "exchange": 1386,
+   "period": 2183,
+   "vcpl": 2183,
+   "ultimo_xsend": 717,
+   "km1": 16691,
+   "programma": 1725,
+   "istruzioni": 498519,
+   "secondi": 14.656439542770386,
+   "file": "cand-3-2-1-early.pkl",
+   "memoria": 4911
+  },
+  {
+   "p": 3,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 1670,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    340,
+    38,
+    199
+   ],
+   "massimi": [
+    415,
+    79,
+    222
+   ],
+   "exchange": 0,
+   "period": 3525,
+   "vcpl": 2240,
+   "ultimo_xsend": 2134,
+   "km1": 16589,
+   "programma": 1712,
+   "istruzioni": 498297,
+   "secondi": 137.5332634449005,
+   "file": "cand-3-2-2.pkl",
+   "memoria": 4917
+  },
+  {
+   "p": 3,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 1670,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    339,
+    38,
+    199
+   ],
+   "massimi": [
+    415,
+    79,
+    222
+   ],
+   "exchange": 1386,
+   "period": 2239,
+   "vcpl": 2239,
+   "ultimo_xsend": 764,
+   "km1": 16589,
+   "programma": 1710,
+   "istruzioni": 498297,
+   "secondi": 8.501194477081299,
+   "file": "cand-3-2-2-early.pkl",
+   "memoria": 4917
+  },
+  {
+   "p": 3,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 1670,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    461,
+    21,
+    158
+   ],
+   "massimi": [
+    461,
+    76,
+    219
+   ],
+   "exchange": 0,
+   "period": 3564,
+   "vcpl": 2248,
+   "ultimo_xsend": 2173,
+   "km1": 16755,
+   "programma": 1729,
+   "istruzioni": 498585,
+   "secondi": 141.0687596797943,
+   "file": "cand-3-2-3.pkl",
+   "memoria": 4921
+  },
+  {
+   "p": 3,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 1670,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    458,
+    19,
+    158
+   ],
+   "massimi": [
+    458,
+    76,
+    219
+   ],
+   "exchange": 1386,
+   "period": 2248,
+   "vcpl": 2248,
+   "ultimo_xsend": 698,
+   "km1": 16755,
+   "programma": 1738,
+   "istruzioni": 498585,
+   "secondi": 12.250888347625732,
+   "file": "cand-3-2-3-early.pkl",
+   "memoria": 4921
+  },
+  {
+   "p": 4,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 5270,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    343,
+    61,
+    167
+   ],
+   "massimi": [
+    486,
+    86,
+    209
+   ],
+   "exchange": 0,
+   "period": 3445,
+   "vcpl": 2224,
+   "ultimo_xsend": 2054,
+   "km1": 17436,
+   "programma": 1623,
+   "istruzioni": 472217,
+   "secondi": 156.8984649181366,
+   "file": "cand-4-2-1.pkl",
+   "memoria": 4606
+  },
+  {
+   "p": 4,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 5270,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    342,
+    60,
+    167
+   ],
+   "massimi": [
+    486,
+    86,
+    209
+   ],
+   "exchange": 1386,
+   "period": 2228,
+   "vcpl": 2228,
+   "ultimo_xsend": 623,
+   "km1": 17436,
+   "programma": 1624,
+   "istruzioni": 472217,
+   "secondi": 14.400811433792114,
+   "file": "cand-4-2-1-early.pkl",
+   "memoria": 4606
+  },
+  {
+   "p": 4,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 5270,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    391,
+    32,
+    162
+   ],
+   "massimi": [
+    425,
+    143,
+    215
+   ],
+   "exchange": 0,
+   "period": 3445,
+   "vcpl": 2074,
+   "ultimo_xsend": 2054,
+   "km1": 17419,
+   "programma": 1619,
+   "istruzioni": 472128,
+   "secondi": 147.55802536010742,
+   "file": "cand-4-2-2.pkl",
+   "memoria": 4614
+  },
+  {
+   "p": 4,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 5270,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    391,
+    33,
+    162
+   ],
+   "massimi": [
+    425,
+    142,
+    215
+   ],
+   "exchange": 1386,
+   "period": 2084,
+   "vcpl": 2084,
+   "ultimo_xsend": 642,
+   "km1": 17419,
+   "programma": 1619,
+   "istruzioni": 472128,
+   "secondi": 9.190370082855225,
+   "file": "cand-4-2-2-early.pkl",
+   "memoria": 4614
+  },
+  {
+   "p": 4,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 5270,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    468,
+    13,
+    148
+   ],
+   "massimi": [
+    468,
+    104,
+    213
+   ],
+   "exchange": 0,
+   "period": 3449,
+   "vcpl": 2068,
+   "ultimo_xsend": 2058,
+   "km1": 17453,
+   "programma": 1628,
+   "istruzioni": 472208,
+   "secondi": 143.57063555717468,
+   "file": "cand-4-2-3.pkl",
+   "memoria": 4621
+  },
+  {
+   "p": 4,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 5270,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    468,
+    13,
+    148
+   ],
+   "massimi": [
+    468,
+    104,
+    213
+   ],
+   "exchange": 1386,
+   "period": 2069,
+   "vcpl": 2069,
+   "ultimo_xsend": 609,
+   "km1": 17453,
+   "programma": 1628,
+   "istruzioni": 472208,
+   "secondi": 7.908283472061157,
+   "file": "cand-4-2-3-early.pkl",
+   "memoria": 4621
+  },
+  {
+   "p": 5,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 4052,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    416,
+    16,
+    169
+   ],
+   "massimi": [
+    455,
+    108,
+    214
+   ],
+   "exchange": 0,
+   "period": 3631,
+   "vcpl": 2253,
+   "ultimo_xsend": 2240,
+   "km1": 17540,
+   "programma": 1783,
+   "istruzioni": 516809,
+   "secondi": 187.048082113266,
+   "file": "cand-5-2-1.pkl",
+   "memoria": 5029
+  },
+  {
+   "p": 5,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 4052,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    416,
+    17,
+    169
+   ],
+   "massimi": [
+    455,
+    108,
+    214
+   ],
+   "exchange": 1386,
+   "period": 2255,
+   "vcpl": 2255,
+   "ultimo_xsend": 618,
+   "km1": 17540,
+   "programma": 1774,
+   "istruzioni": 516809,
+   "secondi": 13.106333017349243,
+   "file": "cand-5-2-1-early.pkl",
+   "memoria": 5029
+  },
+  {
+   "p": 5,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 4052,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    354,
+    32,
+    189
+   ],
+   "massimi": [
+    457,
+    132,
+    217
+   ],
+   "exchange": 0,
+   "period": 3774,
+   "vcpl": 2494,
+   "ultimo_xsend": 2383,
+   "km1": 17524,
+   "programma": 1793,
+   "istruzioni": 516889,
+   "secondi": 156.88591361045837,
+   "file": "cand-5-2-2.pkl",
+   "memoria": 5035
+  },
+  {
+   "p": 5,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 4052,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    364,
+    31,
+    189
+   ],
+   "massimi": [
+    457,
+    132,
+    217
+   ],
+   "exchange": 1386,
+   "period": 2502,
+   "vcpl": 2502,
+   "ultimo_xsend": 604,
+   "km1": 17524,
+   "programma": 1793,
+   "istruzioni": 516889,
+   "secondi": 9.079301595687866,
+   "file": "cand-5-2-2-early.pkl",
+   "memoria": 5035
+  },
+  {
+   "p": 5,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4052,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    351,
+    44,
+    179
+   ],
+   "massimi": [
+    454,
+    106,
+    205
+   ],
+   "exchange": 0,
+   "period": 3567,
+   "vcpl": 2557,
+   "ultimo_xsend": 2176,
+   "km1": 17553,
+   "programma": 1775,
+   "istruzioni": 516850,
+   "secondi": 154.99554133415222,
+   "file": "cand-5-2-3.pkl",
+   "memoria": 5035
+  },
+  {
+   "p": 5,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4052,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    353,
+    45,
+    179
+   ],
+   "massimi": [
+    454,
+    106,
+    205
+   ],
+   "exchange": 1386,
+   "period": 2237,
+   "vcpl": 2237,
+   "ultimo_xsend": 628,
+   "km1": 17553,
+   "programma": 1775,
+   "istruzioni": 516850,
+   "secondi": 9.04278564453125,
+   "file": "cand-5-2-3-early.pkl",
+   "memoria": 5035
+  },
+  {
+   "p": 6,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 4213,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    402,
+    37,
+    168
+   ],
+   "massimi": [
+    454,
+    146,
+    206
+   ],
+   "exchange": 0,
+   "period": 3585,
+   "vcpl": 2297,
+   "ultimo_xsend": 2194,
+   "km1": 17643,
+   "programma": 1755,
+   "istruzioni": 514474,
+   "secondi": 162.10049510002136,
+   "file": "cand-6-2-1.pkl",
+   "memoria": 5046
+  },
+  {
+   "p": 6,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 4213,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    406,
+    36,
+    168
+   ],
+   "massimi": [
+    454,
+    146,
+    206
+   ],
+   "exchange": 1386,
+   "period": 2316,
+   "vcpl": 2316,
+   "ultimo_xsend": 610,
+   "km1": 17643,
+   "programma": 1752,
+   "istruzioni": 514474,
+   "secondi": 14.319636821746826,
+   "file": "cand-6-2-1-early.pkl",
+   "memoria": 5046
+  },
+  {
+   "p": 6,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 4213,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    459,
+    20,
+    150
+   ],
+   "massimi": [
+    459,
+    117,
+    219
+   ],
+   "exchange": 0,
+   "period": 3587,
+   "vcpl": 2246,
+   "ultimo_xsend": 2196,
+   "km1": 17810,
+   "programma": 1805,
+   "istruzioni": 514754,
+   "secondi": 131.94768047332764,
+   "file": "cand-6-2-2.pkl",
+   "memoria": 5034
+  },
+  {
+   "p": 6,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 4213,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    459,
+    20,
+    150
+   ],
+   "massimi": [
+    459,
+    118,
+    219
+   ],
+   "exchange": 1386,
+   "period": 2265,
+   "vcpl": 2265,
+   "ultimo_xsend": 614,
+   "km1": 17810,
+   "programma": 1803,
+   "istruzioni": 514754,
+   "secondi": 13.303558349609375,
+   "file": "cand-6-2-2-early.pkl",
+   "memoria": 5034
+  },
+  {
+   "p": 6,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4213,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    458,
+    22,
+    154
+   ],
+   "massimi": [
+    458,
+    97,
+    202
+   ],
+   "exchange": 0,
+   "period": 3575,
+   "vcpl": 2234,
+   "ultimo_xsend": 2184,
+   "km1": 17646,
+   "programma": 1759,
+   "istruzioni": 514581,
+   "secondi": 116.88348865509033,
+   "file": "cand-6-2-3.pkl",
+   "memoria": 5045
+  },
+  {
+   "p": 6,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 4213,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    462,
+    22,
+    154
+   ],
+   "massimi": [
+    462,
+    83,
+    202
+   ],
+   "exchange": 1386,
+   "period": 2237,
+   "vcpl": 2237,
+   "ultimo_xsend": 606,
+   "km1": 17646,
+   "programma": 1757,
+   "istruzioni": 514581,
+   "secondi": 9.04475474357605,
+   "file": "cand-6-2-3-early.pkl",
+   "memoria": 5045
+  },
+  {
+   "p": 7,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 8137,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    322,
+    28,
+    263
+   ],
+   "massimi": [
+    469,
+    102,
+    263
+   ],
+   "exchange": 0,
+   "period": 3506,
+   "vcpl": 2392,
+   "ultimo_xsend": 2115,
+   "km1": 19004,
+   "programma": 1742,
+   "istruzioni": 499676,
+   "secondi": 208.29109239578247,
+   "file": "cand-7-2-1.pkl",
+   "memoria": 4949
+  },
+  {
+   "p": 7,
+   "seme": 1,
+   "passi": 2,
+   "urgenti": 8137,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    322,
+    28,
+    263
+   ],
+   "massimi": [
+    467,
+    100,
+    263
+   ],
+   "exchange": 1386,
+   "period": 2415,
+   "vcpl": 2415,
+   "ultimo_xsend": 623,
+   "km1": 19004,
+   "programma": 1743,
+   "istruzioni": 499676,
+   "secondi": 15.160011053085327,
+   "file": "cand-7-2-1-early.pkl",
+   "memoria": 4949
+  },
+  {
+   "p": 7,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 8137,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    368,
+    20,
+    351
+   ],
+   "massimi": [
+    468,
+    111,
+    351
+   ],
+   "exchange": 0,
+   "period": 3550,
+   "vcpl": 2185,
+   "ultimo_xsend": 2159,
+   "km1": 18981,
+   "programma": 1763,
+   "istruzioni": 499739,
+   "secondi": 170.14998197555542,
+   "file": "cand-7-2-2.pkl",
+   "memoria": 4947
+  },
+  {
+   "p": 7,
+   "seme": 2,
+   "passi": 2,
+   "urgenti": 8137,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    367,
+    19,
+    351
+   ],
+   "massimi": [
+    432,
+    110,
+    351
+   ],
+   "exchange": 1386,
+   "period": 2209,
+   "vcpl": 2209,
+   "ultimo_xsend": 597,
+   "km1": 18981,
+   "programma": 1762,
+   "istruzioni": 499739,
+   "secondi": 15.297498226165771,
+   "file": "cand-7-2-2-early.pkl",
+   "memoria": 4947
+  },
+  {
+   "p": 7,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 8137,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    420,
+    22,
+    177
+   ],
+   "massimi": [
+    427,
+    132,
+    315
+   ],
+   "exchange": 0,
+   "period": 3523,
+   "vcpl": 2229,
+   "ultimo_xsend": 2132,
+   "km1": 19017,
+   "programma": 1760,
+   "istruzioni": 499669,
+   "secondi": 144.6506040096283,
+   "file": "cand-7-2-3.pkl",
+   "memoria": 4954
+  },
+  {
+   "p": 7,
+   "seme": 3,
+   "passi": 2,
+   "urgenti": 8137,
+   "giri": 0,
+   "ritardi": 0,
+   "spostate": 0,
+   "registri_prima": {},
+   "registri": [
+    283,
+    7,
+    315
+   ],
+   "massimi": [
+    427,
+    132,
+    315
+   ],
+   "exchange": 1386,
+   "period": 2256,
+   "vcpl": 2256,
+   "ultimo_xsend": 582,
+   "km1": 19017,
+   "programma": 1760,
+   "istruzioni": 499669,
+   "secondi": 8.477972984313965,
+   "file": "cand-7-2-3-early.pkl",
+   "memoria": 4954
+  }
+ ],
+ "conti": {
+  "0": {
+   "istruzioni": 513778,
+   "pipeline": 471,
+   "rete": 161,
+   "programma": 1778,
+   "valori": 487784
+  },
+  "1": {
+   "istruzioni": 520544,
+   "pipeline": 461,
+   "rete": 133,
+   "programma": 1827,
+   "valori": 496322
+  },
+  "3": {
+   "istruzioni": 498519,
+   "pipeline": 439,
+   "rete": 71,
+   "programma": 1725,
+   "valori": 476658
+  },
+  "2": {
+   "istruzioni": 512807,
+   "pipeline": 452,
+   "rete": 162,
+   "programma": 1757,
+   "valori": 485357
+  },
+  "4": {
+   "istruzioni": 472208,
+   "pipeline": 468,
+   "rete": 104,
+   "programma": 1628,
+   "valori": 448009
+  },
+  "5": {
+   "istruzioni": 516850,
+   "pipeline": 454,
+   "rete": 106,
+   "programma": 1775,
+   "valori": 491184
+  },
+  "6": {
+   "istruzioni": 514581,
+   "pipeline": 462,
+   "rete": 83,
+   "programma": 1757,
+   "valori": 490402
+  },
+  "7": {
+   "istruzioni": 499739,
+   "pipeline": 432,
+   "rete": 110,
+   "programma": 1762,
+   "valori": 474365
+  }
+ },
+ "batches": {
+  "exchange": 1386,
+  "row_cost": "0",
+  "batches_per_pair": 2,
+  "vcpl": 2265,
+  "period": 2265,
+  "period_own_pace": 2265,
+  "period_per_fpga": {
+   "0": 2245,
+   "1": 2265,
+   "2": 2212,
+   "3": 2183,
+   "4": 2069,
+   "5": 2237,
+   "6": 2237,
+   "7": 2209
+  },
+  "cuts": {
+   "0": [
+    651
+   ],
+   "1": [
+    672
+   ],
+   "2": [
+    617
+   ],
+   "3": [
+    717
+   ],
+   "4": [
+    609
+   ],
+   "5": [
+    628
+   ],
+   "6": [
+    606
+   ],
+   "7": [
+    597
+   ]
+  },
+  "cycles_above_the_bound": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  }
+ },
+ "collection": {
+  "steps": {
+   "0": 110,
+   "1": 97,
+   "2": 112,
+   "3": 78,
+   "4": 124,
+   "5": 121,
+   "6": 114,
+   "7": 155
+  },
+  "queue": {
+   "0": 6,
+   "1": 6,
+   "2": 6,
+   "3": 4,
+   "4": 8,
+   "5": 7,
+   "6": 5,
+   "7": 10
+  },
+  "period": 2265,
+  "period_own_pace": 2265
+ },
+ "secondi": 3278.1382389068604
+}
