@@ -1,12 +1,13 @@
+# GitHub Actions, run 51755957415, commit 79b2b5df: before the memories filled from files (graft A) and the last cases of test_batches.py.
 # python prove.py disco --quanti 2400
-P2, la strada della riga di comando contro quella in memoria: 11 s
+P2, la strada della riga di comando contro quella in memoria: 16 s
       953  candidati rimasti su disco
        71  removed memories, written in the file
       211  stesso programma
        12  stesso programma, con alberi spostati
        29  stesso rifiuto
 P2, memories moved and second try, on the command line too: {'candidati rimasti su disco': 8, 'stesso programma': 4, 'stesso programma, con alberi spostati': 1}
-P2, programmi guasti: si fermano tutte e due le strade, con gli stessi errori: 31 s
+P2, programmi guasti: si fermano tutte e due le strade, con gli stessi errori: 45 s
       183  fermati: costante cambiata
        29  fermati: memorie nei primi core invece che nei posti fissi
        52  fermati: parole tenute

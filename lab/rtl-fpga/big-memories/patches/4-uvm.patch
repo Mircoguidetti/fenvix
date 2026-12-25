@@ -1,0 +1,32 @@
+diff --git a/lab/rtl-fpga/g1-g2/nomi.cpp b/lab/rtl-fpga/g1-g2/nomi.cpp
+index d7b2f632cd394e7051584bd1c4417eeb104f0b9d..2595047bb5cb2dc45daa44be68bc8c4db1367536 100644
+--- a/lab/rtl-fpga/g1-g2/nomi.cpp
++++ b/lab/rtl-fpga/g1-g2/nomi.cpp
+@@ -178,7 +178,12 @@ struct Nomi {
+         long nm = r.n();
+         for (long i = 0; i < nm; i++) {
+             Voce v; v.tipo = FNXN_MEM; v.nome = da_hex(r.s());
+-            long core = r.n(); v.w = (int)r.n(); v.prof = (int)r.n(); v.np = (int)r.n(); r.n();   // base
++            long core = r.n(); v.w = (int)r.n(); v.prof = (int)r.n(); v.np = (int)r.n(); r.n();   // base; se è divisa il banco
++            if (core == -1) {                      // divisa fra più core: nella fotografia è una memoria come le altre, i pezzi li conosce il motore
++                long pezzi = r.n();
++                if (pezzi < 2) throw Errore{"memoria divisa in meno di due pezzi"};
++                for (long j = 0; j < pezzi; j++) { core = r.n(); r.n(); if (core < 0 || core >= ncore) break; }
++            }
+             if (core < 0 || core >= ncore || v.np < 1 || v.prof < 1 || v.w <= 16 * (v.np - 1) || v.w > 16 * v.np)
+                 throw Errore{"memoria fuori dai limiti"};
+             v.offset = parole_stato;
+diff --git a/lab/rtl-fpga/g1-g2/programma.py b/lab/rtl-fpga/g1-g2/programma.py
+index 66056b3941eac1cf66d8b57127557e211bc8d59b..f909cdcec43ed6a221047a5cf375f6835b12cd67 100644
+--- a/lab/rtl-fpga/g1-g2/programma.py
++++ b/lab/rtl-fpga/g1-g2/programma.py
+@@ -205,7 +205,8 @@ def prepara(f, cartella, nome, F=1, k=None):
+     tab = ISA.leggi_tabella()
+     if F == 1:
+         g, images = f.take_images()
+-        doc, prog, info = compila.compila(compila_fpga.prepara(g), k=k, L=14, tab=tab)
++        doc, prog, info = compila.compila(compila_fpga.prepara(g, split=True), k=k, L=14, tab=tab)
++        doc['memorie'] = compila_fpga.split_memories.join(doc['memorie'], compila_fpga.split_memories.big(g))
+         doc = compila_fpga.program_images.attach(doc, images, [])
+         compila_fpga.program_images.check(doc, g, images, {})
+     else:

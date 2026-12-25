@@ -682,7 +682,7 @@ def command(_s=0):
         look(isinstance(run('--exchange', 0, '--batches', 7), dict), '--batches 7')
         x = run('--exchange', 1000000, '--row-cost', '1.753731343')
         look(isinstance(x, dict) and x['row_cost'] == '1753731343/1000000000' and isinstance(run('--row-cost', 1000), dict), 'the highest values')
-        for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822'), ('--row-cost', '0.0000000001')):
+        for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822'), ('--row-cost', '0.0000000005'), ('--row-cost', '0.0000000001')):
             x = run(*a)
             look(isinstance(x, str) and x.startswith('NON COMPILATO: parametri') and not os.path.exists(out + '.batches.json'), f'{a}: {x}')
         look(run('--help') == 0, '--help')

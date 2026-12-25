@@ -1,0 +1,58 @@
+# The long proofs of lab/rtl-fpga/big-memories (memories bigger than a core) on free standard machines, at most 4 together: each line of github/parts.txt
+# is a part. Starts only when parts.txt changes on the branch of the work. No artifacts, no secrets: the results are in the printed lines.
+name: big-memories
+on:
+  push:
+    branches: [claude/project-thread-nk9jy3]
+    paths:
+      - lab/rtl-fpga/big-memories/github/parts.txt
+permissions:
+  contents: read
+concurrency:
+  group: big-memories-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "parts=$(python3 -c "import json;print(json.dumps([x.strip() for x in open('lab/rtl-fpga/big-memories/github/parts.txt') if x.strip()]))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: &tools |
+            ~/strumenti/circt
+            ~/strumenti/venv
+            ~/strumenti/dl
+            ~/strumenti/inst
+            ~/strumenti/finti
+            ~/strumenti/ambiente.sh
+            ~/strumenti/src-picorv32
+          key: &key big-memories-tools-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}-numpy-2.2.6
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          bash lab/rtl-fpga/big-memories/github/run.sh tools
+  part:
+    needs: tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: ${{ fromJSON(needs.tools.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache@v4
+        with:
+          path: *tools
+          key: *key
+      - run: bash lab/rtl-fpga/big-memories/github/run.sh "${{ matrix.part }}"
