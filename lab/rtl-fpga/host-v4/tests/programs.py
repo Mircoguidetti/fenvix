@@ -152,6 +152,68 @@ def dense(seed, conf, **par):
     return doc, prove4.nop_spezzati(doc, istr, r)
 
 
+def storm(r):
+    """many XSENDs one after the other, slots in several batches, words that go to several places: for the tables (from an idea of a reviewer)"""
+    import prove_v4
+    F, NX, NY, L, V, Cp = r.choice([1, 1, 2, 3]), r.randint(1, 4), r.randint(1, 3), r.choice([3, 5, 14]), r.choice([20, 40, 60, 80, 200]), r.choice([4, 16, 64])
+    cores = sorted({(f, 0) for f in range(F)} | {(f, c) for f in range(F) for c in range(NX * NY) if r.random() < .8})
+    code, slots, init, mail = {}, {f: [] for f in range(F)}, {fc: {} for fc in cores}, {fc: {} for fc in cores}
+    free = {fc: r.sample(range(Cp), Cp) for fc in cores}
+    for fc in cores:
+        n = r.choice([0, 1, 3, (V - L) // 2, V - L])
+        first = r.randint(0, V - L - n)
+        code[fc] = []
+        for t in range(first, first + n) if r.random() < .6 else sorted(r.sample(range(V - L), n)):
+            slots[fc[0]].append(s := len(slots[fc[0]]) * 97 % 65521)
+            code[fc].append((t, prove_v4.I('XSEND', a=600, slot=s)))
+    regs, outs, ins, batches = {}, {}, {}, []
+
+    def places(f, n):
+        out, val = [], []
+        for _ in range(n):
+            fc = r.choice([q for q in cores if q[0] == f])
+            if 700 + len(init[fc]) > 1790:
+                raise denso4.NonSta('registers')
+            out.append([*fc, 700 + len(init[fc])])
+            val.append(r.getrandbits(16))
+            init[fc][out[-1][2]] = val[-1]
+        return out, val
+
+    def mailboxes(f, how_many, value):
+        out = []
+        for _ in range(how_many):
+            fc = r.choice([q for q in cores if q[0] == f])
+            if free[fc]:
+                out.append([fc[1], q := free[fc].pop()])
+                mail[fc][q] = value
+        return out
+    for f in range(F):
+        left = r.sample(slots[f], len(slots[f]))
+        while left:
+            n = r.choice([1, 5, 31, 32, 33, 64, 100])
+            g, left = left[:n], left[n:]
+            g += [s for s in r.sample(slots[f], min(len(slots[f]), r.choice([0, 0, 3, 10]))) if s not in g]
+            r.shuffle(g)
+            to, name = r.choice(['host', *(x for x in range(F) if x != f)]), f'n{len(batches)}'
+            where, val = places(f, len(g))
+            if to == 'host':
+                outs[name] = dict(w=16 * len(g), parole=where)
+                batches.append(dict(tipo='uscita', da=f, a='host', voci=[dict(casella=s, uscita=[name, i]) for i, s in enumerate(g)]))
+            else:
+                regs[name] = dict(w=16 * len(g), padrone=where, copie=[])
+                batches.append(dict(tipo='stato', da=f, a=to, scadenza=r.randrange(V // 2, V), voci=[
+                    dict(casella=s, stato=[name, i], posti=mailboxes(to, r.choice([0, 1, 1, 2, 5]), val[i])) for i, s in enumerate(g)]))
+    for i in range(r.choice([0, 1, 2, 6])):
+        n, to = r.choice([1, 2, 33, 70]), r.randrange(F)
+        ins[f'i{i}'] = dict(w=16 * n - r.randrange(16))
+        batches.append(dict(tipo='ingresso', da='host', a=to, scadenza=r.randrange(V),
+                            voci=[dict(ingresso=[f'i{i}', q], posti=mailboxes(to, r.choice([0, 1, 2]), 0)) for q in range(n)]))
+    r.shuffle(batches)
+    extra = {fc: dict(init=[list(x) for x in init[fc].items()], cassetta=[list(x) for x in mail[fc].items()], Rd=2 * r.randrange(300)) for fc in cores}
+    return prove_v4.doc_a_mano(code, vcpl=V, voli=1, F=F, NX=NX, NY=NY, L=L, Cp=Cp, Q=r.randint(1, 4), Rnd=r.choice([0, 128, 256]), lotti=batches, registri=regs,
+                               uscite=outs, ingressi=ins, memorie={}, core_extra=extra)
+
+
 def broken_by_hand():
     """[(document, instructions)]: the violations, one for each rule, of the tests of the contract (`isa-v4/prove_v4.py`)"""
     import prove_v4

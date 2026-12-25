@@ -324,6 +324,17 @@ static int written(struct check *v) {
       MUST(top >= 16 || !(c->init[r] >> top), "%.100s: it starts with bits set above its width", x->s);
     }
   }
+  i = 0;
+  for (uint32_t k = fnx_json_child(D, fnx_json_find(D, 0, "uscite")); k; k = N(k).next, i++) {     /* an output that is a constant */
+    const struct one_name *x = &p->out.x[i];
+    uint32_t q = 0;
+    for (uint32_t b = fnx_json_child(D, fnx_json_find(D, k, "parole")); b; b = N(b).next, q++) {
+      struct core *c;
+      uint32_t r, top = x->w - 16 * q;
+      TRY(one_place(v, b, x->s, 0, &c, &r));
+      MUST(top >= 16 || c->what[r] & P_WRITTEN || !(c->init[r] >> top), "%.100s: it is always the same, with bits set above its width", x->s);
+    }
+  }
   return 0;
 }
 

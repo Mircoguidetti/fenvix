@@ -44,6 +44,7 @@ int v4_warn(fnx_v4 *v, const char *f, ...) {
   va_start(a, f);
   vsnprintf(v->warnings + v->nwarnings, (size_t)n + 1, f, a);
   va_end(a);
+  for (char *t = v->warnings + v->nwarnings; *t; t++) if ((unsigned char)*t < ' ') *t = '?';        /* a name may have a new line, a warning is one line */
   v->nwarnings += (size_t)n;
   v->warnings[v->nwarnings++] = '\n';
   v->warnings[v->nwarnings] = 0;

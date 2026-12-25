@@ -30,4 +30,8 @@ Nothing is written in the folders of the others: what the tests build goes to `/
 ## Where our loader is stricter than the Python one
 - With `voli` = 2 it says at once that it only handles one Vcycle in flight.
 - The names of `condizioni` must be a list of texts; the width of an input goes from 1 to 2^24 bits (rules of `../runtime-host`).
+- An output that is always the same (a constant) must fit in its width.
+- A register and a memory cannot have the same name, a register is at least 1 bit wide, numbers must be written as integers and go up to 2^40
+  (over that `Q`, `L` and `vcpl` are "wrong" for us, "not suitable" for Python).
+- The instructions of a core can be as many as the machine says (register 20, `P`); in Python the limit is always 4,096.
 - It also writes the words of the collection and delivery steps that the machine does not use, at 0.

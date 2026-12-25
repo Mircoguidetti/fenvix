@@ -70,11 +70,17 @@ static int load_once(fnx_v4 *v) {
 }
 static int load(void *x, char *err) {
   fnx_v4 *v = x;
+  char first[FNX_TEXT];
+  size_t n;
   int e = 0;
   v->err = err;
   if (v->clean && v4_drain(v)) v->clean = 0;
-  for (int i = 0; i < ATTEMPTS; i++)
+  for (int i = 0; i < ATTEMPTS; i++) {
     if (!(e = load_once(v)) || e == FNXRT_EMEMORY) return e;
+    if (!i) memcpy(first, err, sizeof first);
+  }
+  n = strlen(err);                              /* the first error is the cause: a reset that fails later must not hide it */
+  if (strcmp(first, err)) snprintf(err + n, FNX_TEXT - n, "; at the first attempt: %s", first);
   return e;
 }
 

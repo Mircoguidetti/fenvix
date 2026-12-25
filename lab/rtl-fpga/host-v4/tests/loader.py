@@ -4,12 +4,13 @@
   sizes     the same on machines with one size changed at a time
   rules     the violations written by hand in the tests of the contract, with V = 1 and as they are
   edges     programs made for the limits that none of those above reaches
+  storms    programs with many batches, on machines with each size as big as they need and one less
   machine   FPGAs that are not there, are different, or say that something went wrong; and each request of memory refused, one at a time
   broken    programs with one thing changed at random in the document or in the instructions: accepted and refused together, with the same
             kind of error (wrong, or right but not for this machine), and if accepted with the same image
 At the end the checks of the two Python files (`esige`, `chiede`) that no program has made fire are listed.
 
-Usage: python3 loader.py [--programs 60] [--broken 6000] [--first 0] [--processes 4]"""
+Usage: python3 loader.py [--programs 60] [--broken 6000] [--storms 400] [--first 0] [--only KIND ...] [--processes 4]"""
 import argparse
 import collections
 import concurrent.futures
@@ -83,6 +84,9 @@ def starts_equal(p):
             m.fpga[f].K[c][q][0] = v
     for n in p.registri:
         m.leggi_registro(n)
+    for n, x in p.uscite.items():                               # an output that is a constant fits in its width
+        if not any(tuple(q) in p.scritti for q in x['parole']):
+            m._valore(n, x['parole'], x['w'], 0)
 
 
 def python(doc, istr, s):
@@ -127,7 +131,7 @@ def packed(s):
                       s['NRAC'] | s['NCON'] << 16 | s['P'] << 32 | s['DT'] << 48 | s['DP'] << 56))
 
 
-def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0):
+def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0, later=None):
     """like `python`; with `raw` the errors stay errors, and `fail` is the request of memory that is refused"""
     before = lib.live.value
     r, port, v, b = Recorder(sizes=packed(s), no_memory=s['SENZA_MEM'], odd_one=odd_one, errors=errors), Port(), C.c_void_p(), lib.Backend()
@@ -145,7 +149,14 @@ def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0):
             assert e.code in KIND, e
             assert not any(r.n), 'something has been written of a program that was refused'
             return KIND[e.code], e.text
-        rt.load()
+        if later:
+            r.sizes = packed(later)
+        try:
+            rt.load()
+        except lib.LibError as e:
+            e.text += f' ({r.resets} resets)'
+            raise
+        assert r.resets == 1, f'{r.resets} resets to open and load, instead of one: nobody knows how the machine was left'
         warnings = L.fnxrt_warnings(rt.r).decode()
         out = []
         for f in range(8):
@@ -170,8 +181,8 @@ def english(w):
                  (r'FPGA (\d+): (\d+) cicli di consegna in un periodo di (\d+): pause di continuo', r'FPGA \1: \2 cycles of delivery in a period of \3: it pauses all the time'),
                  (r'FPGA (\d+): fino a (\d+) cicli di consegna in un periodo di (\d+), con .*',
                   r'FPGA \1: up to \2 cycles of delivery in a period of \3, with streamed inputs or batches ahead of time: it may pause')):
-        if re.fullmatch(a, w):
-            return re.sub(a, b, w)
+        if re.fullmatch(a, w, re.S):
+            return re.sub('[\x00-\x1f]', '?', re.sub(a, b, w, flags=re.S))
     raise AssertionError(f'a warning without its English text: {w}')
 
 
@@ -186,9 +197,10 @@ def compare(name, doc, istr, s, **k):
     - the names of the conditions must be a list of texts, and an input at least 1 bit wide and at most 2^24: the Python loader takes anything
     - the steps of the collection and of the delivery have 4 words each and may use fewer: ours writes them all, the others at 0"""
     try:
-        a = python(doc, istr, s)
-    except MemoryError:                                         # an input billions of bits wide: it makes the list of its words
-        a = 'too big for Python',
+        big = max(x['w'] for x in doc['ingressi'].values()) > 1 << 24
+    except (TypeError, KeyError, AttributeError, ValueError):
+        big = False
+    a = ('too big for Python',) if big else python(doc, istr, s)        # it makes the list of the words of an input
     with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
         path = os.path.join(d, 'p')
         programs.write(path, doc, istr)
@@ -310,6 +322,14 @@ def job(x):
         elif kind == 'edges':
             out = compare(name, doc, istr, sizes_of(doc, lim))
             assert out == how, f'{name}: both say {out}'
+        elif kind == 'storms':
+            out = None
+            for doc, istr, lim, wanted in storm(how):
+                got = compare(f'{name}, {lim}', doc, istr, sizes_of(doc, lim))
+                assert got == (wanted or got), f'{name}, {lim}: both say {got}'
+                out = out or got
+            if not out:
+                return kind, 'no program', None, dict(FIRED)
         elif kind == 'rules':
             out = compare(name, doc, istr, sizes_of(doc, lim))
         elif kind == 'broken':
@@ -318,7 +338,7 @@ def job(x):
             for _ in range(r.choice([1, 1, 1, 2])):
                 if r.random() < .3:
                     istr = change_code(istr, r)
-                else:
+                elif all(type(doc.get(k)) is dict for k in ('registri', 'uscite', 'ingressi', 'memorie')):       # the change before may have broken them
                     change(doc, r)
             out = compare(f'{name}, change {how}', doc, istr, sizes_of(doc, lim, NX=grid[0], NY=grid[1]))      # the machine has the cores of before
         return kind, out, None, dict(FIRED)
@@ -356,10 +376,41 @@ def edges():
     for n, out in ((64, 'good'), (65, 'unsuitable')):
         yield one(f'{n} batches', out, {Z: [(0, I('SET', rd=600, v=7)), S(3, 1)]}, vcpl=200, **outputs(n))
 
+    # what the end of a period leaves behind delays the next one: at most 5 values in a queue in the first period, 12 from then on
+    late = {(0, 0): [S(t, t) for t in range(12)], **{(0, c): [S(52 + t, 7 + 5 * c + t) for t in range(5)] for c in (1, 2, 3)}}
+    for n, out in ((16, 'good'), (8, 'unsuitable')):
+        yield one(f'a queue that fills after the first period, room for {n}', out, late, lim=dict(CN=1, XF=n), NX=2, NY=2, vcpl=60, memorie={},
+                  core_extra={Z: dict(init=[[700 + i, 0] for i in range(27)])}, uscite=dict(o=dict(w=16 * 27, parole=[[0, 0, 700 + i] for i in range(27)])),
+                  lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=i, uscita=['o', i]) for i in range(27)])])
+
     def inputs(n, cores, one_batch=True, **k):                  # n words of input, each to its place
         z = [dict(ingresso=['i', q], posti=[[q % cores, q // cores]]) for q in range(n)]
         return dict(ingressi=dict(i=dict(w=16 * n)), lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=x) for x in ([z] if one_batch else [[y] for y in z])], **k)
     many = {(0, c): [] for c in range(36)}
+    LLD, LST = I('LLD', rd=601, a=600, base=0), I('LST', a=600, b=600, c=600, base=0)
+    for what in (LLD, LST):
+        code = {Z: [(0, I('SET', rd=600, v=0)), (3, what)]}
+        yield one('an instruction on a memory that is not there', 'unsuitable', code, lim=dict(SENZA_MEM=1), memorie={})
+        yield one('the same with the memory', 'good', code, memorie={})
+    for v, out in ((199, 'good'), (200, 'wrong')):
+        x = inputs(1, 1, vcpl=200)
+        x['lotti'][0]['scadenza'] = v
+        yield one(f'deadline {v} of 200', out, {Z: []}, **x)
+    for to, out in (([0, 1, 2, 'host'], 'good'), ([0, 1, 0, 'host'], 'wrong')):
+        yield one(f'conditions to {to}', out, {Z: [(0, I('SET', rd=600, v=0)), S(3, 1)], (1, 0): [], (2, 0): []}, F=3,
+                  lotti=[dict(tipo='fermata', da=0, a=a, voci=[dict(casella=1)]) for a in to])
+    # 24 cores that send to the core after them for 100 cycles: 4,800 places of the network; then two of them meet
+    row = {(0, c): [(t, I('SEND', a=600, rd=1792 + t, core=(c + 1) % 24)) for t in range(100)] for c in range(24)}
+    yield one('a crowded network', 'good', row, NX=24, vcpl=300)
+    for t, out in ((100, 'good'), (5, 'wrong')):                # with one of the first messages: the places that were there before the set grew
+        yield one(f'a message that meets another one at {t}', out, row | {(0, 25): [(t, I('SEND', a=600, rd=1792 + 200, core=1))]}, NX=24, NY=2, vcpl=300)
+    for v in (39, 40):                                          # a word that goes to 36 places of a core: 36 steps + 4 cycles, one over the period and equal
+        yield one(f'40 cycles of delivery in a period of {v}', 'good', {Z: [], (1, 0): [(0, I('SET', rd=600, v=0)), S(3, 1)]}, F=2, Cp=64, vcpl=v,
+                  registri=dict(r=dict(w=16, padrone=[[1, 0, 700]], copie=[])),
+                  lotti=[dict(tipo='stato', da=1, a=0, scadenza=30, voci=[dict(casella=1, stato=['r', 0], posti=[[0, i] for i in range(36)])])])
+    yield one('a name with a new line', 'good', {Z: []}, ingressi={'a\nb': dict(w=16)}, Cp=16)
+    for v, out in ((15, 'good'), (16, 'wrong')):
+        yield one(f'a constant output, {v}', out, {Z: []}, uscite=dict(o=dict(w=4, parole=[[0, 0, 700]])), core_extra={Z: dict(init=[[700, v]])})
     for n, out in ((8160, 'good'), (8161, 'unsuitable')):
         yield one(f'a batch of {n} words', out, many, NX=6, NY=6, Cp=256, vcpl=3000, **inputs(n, 36))
     for n, out in ((256, 'good'), (257, 'unsuitable')):
@@ -371,9 +422,35 @@ def edges():
         yield one(f'9 steps of collection, room for {n}', out, {Z: [(0, I('SET', rd=600, v=7)), S(3, 1)]}, lim=dict(NRAC=n), vcpl=60, **outputs(9))
 
 
+def storm(seed):
+    """[(sizes, outcome)] of a program: every size at what is needed, and one step under"""
+    r = random.Random(f'storm {seed}')
+    try:
+        doc, istr = programs.storm(r)
+    except programs.denso4.NonSta:
+        return
+    lim = dict(CN=r.randint(1, 8), DT=r.choice([1, 2, 3, 5, 12]), NRIGHE=4096, NLOT=64, XF=32768)
+    try:
+        c = carica4.Caricatore(doc, istr, dict(carica4.LIMITI, **lim))
+    except (MV.ErroreV4, carica4.NonAdatto):                    # too many batches for any machine, or a period too short
+        yield doc, istr, lim, None
+        return
+    longest = lambda x: max(map(len, x.values()), default=0)
+    rows = lambda x: max(sum(y.righe * c.p.Q for y in z) for z in x.values())
+    need = dict(NAG=longest(c.agenda), NRAC=longest(c.raccolta), NCON=longest(c.consegna), NRIGHE=max(rows(c.arrivi), rows(c.partenze)),
+                NLOT=max(longest(c.arrivi), longest(c.partenze)), CP=1 + max((x for *_y, x in c._posti()), default=-1), XF=2)
+    while need['XF'] < max(c.picco.values()):
+        need['XF'] *= 2
+    yield doc, istr, dict(lim, **need), 'good'
+    for k, v in need.items():
+        less = v // 2 if k == 'XF' else v - 1
+        if less >= (2 if k == 'XF' else 0):
+            yield doc, istr, dict(lim, **need) | {k: less}, 'unsuitable'
+
+
 def machine():
     """(name, error or None)"""
-    from lib import EMACHINE, EMEMORY, EUNSUITABLE
+    from lib import EBACKEND, EMACHINE, EMEMORY, EUNSUITABLE
     doc, istr, lim = next((d, i, m) for n, d, i, m in programs.sources(4) if d['F'] == 3 and d['Rn'] == carica4.RN)
     s, out = sizes_of(doc, lim), []
 
@@ -390,7 +467,9 @@ def machine():
     for f in (1, 2, 3):
         says(f'FPGA {f - 1} is different', EUNSUITABLE, 'different sizes', odd_one=f)
     says('FPGA 3 is different, but nobody uses it', 'good', '', odd_one=4)
+    says('an error that does not go away: one reset to open and three attempts to load', EMACHINE, '(4 resets)', errors=1)
     says('an error after the load', EMACHINE, 'a command while it was running', errors=1)
+    says('another core after opening', EBACKEND, 'the core is not the one of when the program was opened', later=dict(s, DP=s['DP'] + 1))
     n = 0
     while True:                                                 # one request of memory refused at a time, then all those after it too
         n += 1
@@ -450,8 +529,12 @@ def all_checks():
 
 
 def jobs(a):
+    return (x for x in all_jobs(a) if not a.only or x[0] in a.only)
+
+
+def all_jobs(a):
     small = []
-    for name, doc, istr, lim in programs.sources(a.programs):
+    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'broken'} & set(a.only) else ():
         yield 'good', name, doc, istr, lim, None
         n = sum(map(len, istr.values())) + 40 * len(doc['lotti'])
         if n < 1500 and doc['NX'] * doc['NY'] * doc['F'] <= 24 and doc['W'] <= 2048:
@@ -459,12 +542,14 @@ def jobs(a):
             if len(small) <= a.programs:
                 for c in CHANGES:
                     yield 'sizes', name, doc, istr, lim, c
+    for i in range(a.first, a.first + a.storms):
+        yield 'storms', f'storm {i}', None, None, None, i
     for name, doc, istr, lim, out in edges():
         yield 'edges', name, doc, istr, lim, out
     for i, (doc, istr) in enumerate(programs.broken_by_hand()):
         for v in (1, 2):
             yield 'rules', f'rule {i} with V = {v}', dict(doc, voli=v) if doc.get('voli') in (1, 2) else doc, istr, {}, None
-    for i in range(a.first, a.first + a.broken):
+    for i in range(a.first, a.first + a.broken) if small else ():
         yield ('broken', *small[i % len(small)], i)
 
 
@@ -472,10 +557,12 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--programs', type=int, default=60)
     a.add_argument('--broken', type=int, default=6000)
-    a.add_argument('--first', type=int, default=0, help='number of the first broken program: other numbers, other changes')
+    a.add_argument('--only', nargs='*', default=[], help='the kinds above')
+    a.add_argument('--storms', type=int, default=400)
+    a.add_argument('--first', type=int, default=0, help='number of the first broken program and of the first storm: other numbers, other changes')
     a.add_argument('--processes', type=int, default=4)
     a = a.parse_args()
-    t0, count, bad, fired = time.time(), collections.Counter(), machine(), {}
+    t0, count, bad, fired = time.time(), collections.Counter(), machine() if not a.only or 'machine' in a.only else [], {}
     spy()
     os.makedirs(programs.BUILD, exist_ok=True)
     if 'asan' not in os.environ['FNXRT_LIB']:
@@ -503,7 +590,7 @@ def main():
     print(f'{time.time() - t0:.0f} s')
     for e in bad[:12]:
         print('DIFFERENT:', e[:500])
-    if a.programs >= 60:
+    if a.programs >= 60 and not a.first and not a.only:
         bad += [f'never seen: {k}' for k in never]
     print('RIGHT' if not bad else f'WRONG: {len(bad)} differences')
     return bool(bad)
