@@ -1,0 +1,73 @@
+needed|109.8 kHz|210 MHz: 1913|229.9 MHz: 2094|250 MHz: 2277|275 MHz: 2505|300 MHz: 2733
+today|mean work of a core|1563|42 %
+today|fullest core over the mean|354|10 %
+today|waiting for results|945|25 %
+today|receiving|69|2 %
+today|exchange not hidden|787|21 %
+today|total|3717|3.37x at 250 MHz
+left of the waits|low 0.248|high 0.833|lane 0.409|fused work 0.868
+compute|today, exchange free, one attempt|2931|2931|3.59-3.59|3.93-3.93|4.27-4.27|4.70-4.70|5.13-5.13|MHz needed 322-322
+compute|today, exchange free, six attempts|2617|2617|4.02-4.02|4.40-4.40|4.79-4.79|5.26-5.26|5.74-5.74|MHz needed 287-287
+compute|A lane, 315 cores|2253|2253|4.67-4.67|5.11-5.11|5.56-5.56|6.12-6.12|6.67-6.67|MHz needed 247-247
+compute|B wait 5|2114|2532|4.16-4.98|4.55-5.45|4.95-5.92|5.44-6.52|5.94-7.11|MHz needed 232-278
+compute|C wait 5, waits as with the lane|2229|2229|4.72-4.72|5.17-5.17|5.62-5.62|6.18-6.18|6.74-6.74|MHz needed 245-245
+compute|D B and richer instructions|1859|2276|4.62-5.66|5.06-6.20|5.50-6.74|6.05-7.41|6.60-8.09|MHz needed 204-250
+compute|E D, price of early sends|1870|2567|4.10-5.63|4.49-6.16|4.88-6.70|5.37-7.37|5.85-8.04|MHz needed 205-282
+compute|F E with 354 cores|1726|2407|4.37-6.09|4.79-6.67|5.20-7.26|5.72-7.98|6.25-8.71|MHz needed 190-264
+compute|only richer instructions, 14 stages|2395|2395|4.39-4.39|4.81-4.81|5.23-5.23|5.75-5.75|6.27-6.27|MHz needed 263-263
+exchange|one-FPGA delays, inside as run|last send 408|7.62|8.04|8.43|8.87|9.28|last send allowed at 250: 1199
+exchange|one-FPGA delays, inside as run|last send 688|6.34|6.72|7.09|7.52|7.91|last send allowed at 250: 1199
+exchange|one-FPGA delays, inside as run|last send 940|5.48|5.84|6.18|6.58|6.96|last send allowed at 250: 1190
+exchange|eight, inside as run|last send 408|5.68|5.90|6.11|6.34|6.55|last send allowed at 250: 636
+exchange|eight, inside as run|last send 688|4.93|5.16|5.38|5.62|5.84|last send allowed at 250: 636
+exchange|eight, inside as run|last send 940|4.40|4.62|4.84|5.08|5.30|last send allowed at 250: 627
+exchange|eight, inside at its limit|last send 408|4.93|5.16|5.37|5.61|5.83|last send allowed at 250: 353
+exchange|eight, inside at its limit|last send 688|4.35|4.58|4.79|5.04|5.26|last send allowed at 250: 353
+exchange|eight, inside at its limit|last send 940|3.93|4.15|4.36|4.60|4.82|last send allowed at 250: 344
+first test|229.9 MHz|cycle at most 2045; with the richer instructions 2295|last send at most 552, inside at its limit 269, older exchange -71
+first test|250 MHz|cycle at most 2224; with the richer instructions 2474|last send at most 636, inside at its limit 353, older exchange -16
+first test|expected cycle with 5 stages|2065 to 2472
+waits over the heaviest core|lr10 0.38|small chip, eight FPGAs 0.29|small chip, one FPGA 0.87
+left of the waits, 7 stages|low 0.275|high 0.874|last send 524-730
+last send with the lane|263-610
+together|14 stages, six attempts|210 MHz|worst 3.41|best as tried 4.00|best 4.00|older exchange 3.41-3.89
+together|14 stages, six attempts|229.9 MHz|worst 3.73|best as tried 4.37|best 4.37|older exchange 3.70-4.07
+together|14 stages, six attempts|250 MHz|worst 4.06|best as tried 4.76|best 4.76|older exchange 3.86-4.23
+together|14 stages, six attempts|275 MHz|worst 4.47|best as tried 5.08|best 5.08|older exchange 4.05-4.42
+together|14 stages, six attempts|300 MHz|worst 4.82|best as tried 5.30|best 5.30|older exchange 4.22-4.59
+together|5 stages|210 MHz|worst 3.53|best as tried 4.95|best 4.95|older exchange 3.53-4.86
+together|5 stages|229.9 MHz|worst 3.86|best as tried 5.37|best 5.42|older exchange 3.86-5.03
+together|5 stages|250 MHz|worst 4.20|best as tried 5.58|best 5.89|older exchange 4.20-5.18
+together|5 stages|275 MHz|worst 4.62|best as tried 5.82|best 6.34|older exchange 4.39-5.34
+together|5 stages|300 MHz|worst 5.04|best as tried 6.04|best 6.55|older exchange 4.55-5.49
+together|7 stages and richer instructions|210 MHz|worst 3.87|best as tried 5.13|best 5.34|older exchange 3.80-4.61
+together|7 stages and richer instructions|229.9 MHz|worst 4.24|best as tried 5.36|best 5.57|older exchange 3.98-4.78
+together|7 stages and richer instructions|250 MHz|worst 4.61|best as tried 5.57|best 5.78|older exchange 4.14-4.94
+together|7 stages and richer instructions|275 MHz|worst 4.96|best as tried 5.81|best 6.02|older exchange 4.33-5.11
+together|7 stages and richer instructions|300 MHz|worst 5.18|best as tried 6.03|best 6.23|older exchange 4.49-5.26
+together|5 stages and richer instructions|210 MHz|worst 3.92|best as tried 5.14|best 5.63|older exchange 3.86-4.86
+together|5 stages and richer instructions|229.9 MHz|worst 4.29|best as tried 5.37|best 5.90|older exchange 4.04-5.03
+together|5 stages and richer instructions|250 MHz|worst 4.67|best as tried 5.58|best 6.11|older exchange 4.20-5.18
+together|5 stages and richer instructions|275 MHz|worst 5.04|best as tried 5.82|best 6.34|older exchange 4.39-5.34
+together|5 stages and richer instructions|300 MHz|worst 5.26|best as tried 6.04|best 6.55|older exchange 4.55-5.49
+together|lane|210 MHz|worst 3.96|best as tried 4.64|best 4.64|older exchange 3.96-4.64
+together|lane|229.9 MHz|worst 4.34|best as tried 5.08|best 5.08|older exchange 4.15-5.08
+together|lane|250 MHz|worst 4.72|best as tried 5.53|best 5.53|older exchange 4.32-5.51
+together|lane|275 MHz|worst 5.19|best as tried 5.82|best 6.08|older exchange 4.50-5.67
+together|lane|300 MHz|worst 5.41|best as tried 6.04|best 6.63|older exchange 4.67-5.80
+together|lane and richer instructions|210 MHz|worst 4.48|best as tried 5.14|best 5.24|older exchange 3.97-5.22
+together|lane and richer instructions|229.9 MHz|worst 4.73|best as tried 5.37|best 5.74|older exchange 4.15-5.37
+together|lane and richer instructions|250 MHz|worst 4.94|best as tried 5.58|best 6.24|older exchange 4.32-5.51
+together|lane and richer instructions|275 MHz|worst 5.19|best as tried 5.82|best 6.80|older exchange 4.50-5.67
+together|lane and richer instructions|300 MHz|worst 5.41|best as tried 6.04|best 6.99|older exchange 4.67-5.80
+sends with the richer instructions|0.776 to 0.933 of before
+deadline that brings the exchange to the goal at 250 MHz, 5 stages|worst|335
+deadline that brings the exchange to the goal at 250 MHz, 5 stages|older exchange, worst|704
+deadline that brings the exchange to the goal at 250 MHz, 5 stages|older exchange, best|141
+bigger|largest that fits by program|2.14 x lr10|with fused 2.46
+bigger|1.50 x lr10|today|we slow 1.37|Verilator 1.28 to 1.50|our ratio changes by 0.94 to 1.10
+bigger|1.50 x lr10|B|we slow 1.43|Verilator 1.28 to 1.50|our ratio changes by 0.89 to 1.05
+bigger|1.50 x lr10|D|we slow 1.43|Verilator 1.28 to 1.50|our ratio changes by 0.90 to 1.05
+bigger|2.14 x lr10|today|we slow 1.83|Verilator 1.59 to 2.14|our ratio changes by 0.87 to 1.17
+bigger|2.14 x lr10|B|we slow 1.99|Verilator 1.59 to 2.14|our ratio changes by 0.80 to 1.07
+bigger|2.14 x lr10|D|we slow 1.97|Verilator 1.59 to 2.14|our ratio changes by 0.81 to 1.09
