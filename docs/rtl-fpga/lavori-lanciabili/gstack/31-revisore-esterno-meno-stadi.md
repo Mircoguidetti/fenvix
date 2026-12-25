@@ -28,3 +28,13 @@ Ogni giro: un'altra istanza di Claude, nuova, che riceve solo i file e la domand
 | BASSO | i due limiti della fermata avevano basi diverse | rifatto con la stessa base: circa 300 (2.231 meno 1.919 meno 5) e 353 |
 
 Le ultime correzioni sono frasi, prese dai rilievi con i loro numeri. Il numero della corsia da sola a 306 core è arrivato dopo il terzo giro: esce dalla stessa tabella fatta due volte.
+
+## Giro 4, sulle ultime frasi: 0 critici, 0 alti, 2 medi, 2 bassi. Pulito
+| Voto | Rilievo | Che cosa ho fatto |
+| --- | --- | --- |
+| MEDIO | il margine della corsia da sola (0,8%) non era scritto: con il 3,6% di ricezione fa 5,48× | scritto in cima e al §5 |
+| MEDIO | "a cavallo della soglia" vale solo a 5 stadi; a 14 la corsia è il 16% più veloce, e la prova non diceva con quanti stadi | scritto al §3: la prova si fa con 5 stadi |
+| BASSO | l'effetto dei banchi sbagliati sembrava misurato su lr10 | scritto: chip a 6 core, su lr10 non misurato |
+| BASSO | i giorni del clock sono stimati solo per i 5 stadi | scritto al §5 |
+
+Due giri di fila hanno trovato solo dettagli, corretti con frasi e numeri presi dai rilievi. Mi fermo qui: un quinto giro non è stato fatto.

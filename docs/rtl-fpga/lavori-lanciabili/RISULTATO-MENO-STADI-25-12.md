@@ -21,7 +21,7 @@
 - **La sorpresa buona è la seconda colonna.** Quasi tutti i dati delle altre FPGA non servono subito: possono arrivare più tardi. Basta dirlo al compilatore. Lo scambio, che oggi è il freno, sparisce dal conto. Serve a tutte le strade, costa 3-4 giorni e nessun circuito nuovo.
 - **Meno stadi da soli arrivano vicino, 5,3×.** Manca il 4% dei cicli. Lo può dare la corsia, oppure le istruzioni più ricche.
 - **Quindi sì, il piano B dà di più del piano A:** 5,5× contro 5,3×. Ma chiede un circuito nuovo, il piano A no. I due tagliano la stessa attesa, per questo insieme si guadagna poco.
-- **Il margine è piccolo: dal 5,5× al 5,6× c'è il 2%.** Il conto mette il 2,4% per le istruzioni che ricevono i dati. Le misure passate vanno fino al 3,6%, e in un caso al 7%: con il 3,6% A + B fa 5,5×, con il 7% fa 5,4×.
+- **Il margine è piccolo: dal 5,5× al 5,6× c'è il 2%.** Il conto mette il 2,4% per le istruzioni che ricevono i dati. Le misure passate vanno fino al 3,6%, e in un caso al 7%: con il 3,6% A + B fa 5,5×, con il 7% fa 5,4×. La corsia da sola ha meno margine, lo 0,8%: con il 3,6% resta appena sotto, 5,48×, con il 7% fa 5,3×. È per questo che i 5 stadi conviene tenerli.
 - **Tutto questo a 250 MHz.** A 229,9 MHz, il massimo di oggi, A + B fa 5,2×: lì servono anche le istruzioni più ricche.
 - **Lo scambio lento non fa più paura al calcolo.** Con le scadenze, a 5 stadi, il ciclo resta lo stesso anche con 3.000 cicli di scambio, contro i 1.919-2.288 stimati. Due programmi: 2.323 e 2.331. A + B è misurato solo a 1.919.
 - **Che cosa può ancora togliere il 5,6×: la parola che ferma il motore.** Il contratto non le permette di arrivare tardi. Se si usa, con un ciclo in volo, per A + B deve partire entro circa il ciclo 300 per non allungare niente, ed entro il 353 per restare a 5,5×. Non ho misurato quando parte. Nel programma di lr10 di oggi non c'è, e la sua memoria sta dentro il chip: dal computer arrivano solo il reset e il caricamento.
@@ -72,9 +72,9 @@ Ho dato a ogni dato la scadenza che il suo lettore può sopportare, oppure quell
 "Con ricezione" aggiunge il 2,4% per le istruzioni che ricevono i dati, misurato altrove e non dentro questi calendari. 5,5× vuol dire al più 2.277 cicli.
 
 - **Un solo programma ha trovato i calendari con la corsia.** Il controllo che li rilegge è un altro e non usa niente del primo per le regole del motore: il calendario esiste ed è valido per le regole controllate. Non contiene le istruzioni che ricevono i dati, né le porte che occupano nella corsia: per quelle c'è il 2,4%. Un secondo programma che lo cerchi da capo non c'è.
-- **La corsia toglie core:** 17-22 per FPGA (`../corsia-lr10/RISULTATI.md`), quindi da 324 ne restano 302-307. Il caso vero è 306. I 315 sono quelli dello studio di prima, che partiva da 331: li tengo solo per confronto. Hanno anche i dati ricevuti dalla corsia nei banchi sbagliati, un difetto corretto dopo: l'effetto è di pochi cicli, ma quelle due righe non passano il controllo di oggi.
-- **Una sola divisione per FPGA, non tre.** La regola già scritta per la corsia (C5b) vuole almeno il 5% in più come mediana di 3 semi, e più veloce in tutti e tre, contro 331 core senza corsia. Qui, su un seme e contro 324 core, A + B è **il 6,3% più veloce** di A (2.316 contro 2.179). **Contro 331 core il vantaggio scende, circa al 4-5% (STIMATO): è a cavallo della soglia.** La regola non è ancora passata.
-- **Prova gratis piccola che lo chiarisce:** tre semi con la corsia e 306 core, e tre senza corsia con 331 core, come vuole la regola. 0 €, circa 4 ore di macchina.
+- **La corsia toglie core:** 17-22 per FPGA (`../corsia-lr10/RISULTATI.md`), quindi da 324 ne restano 302-307. Il caso vero è 306. I 315 sono quelli dello studio di prima, che partiva da 331: li tengo solo per confronto. Hanno anche i dati ricevuti dalla corsia nei banchi sbagliati, un difetto corretto dopo: su un chip a 6 core l'effetto è di 5 cicli su 2.305, su lr10 non è misurato. Quelle due righe non passano il controllo di oggi.
+- **Una sola divisione per FPGA, non tre.** La regola già scritta per la corsia (C5b) vuole almeno il 5% in più come mediana di 3 semi, e più veloce in tutti e tre, contro 331 core senza corsia. Qui, su un seme e contro 324 core, A + B è **il 6,3% più veloce** di A (2.316 contro 2.179). **Contro 331 core il vantaggio scende, circa al 4-5% (STIMATO): con 5 stadi è a cavallo della soglia.** Con 14 stadi invece la corsia è il 16% più veloce (2.566 contro 2.205, un seme, contro 324 core). La regola non è ancora passata.
+- **Prova gratis piccola che lo chiarisce:** tre semi con la corsia e 306 core, e tre senza corsia con 331 core, come vuole la regola. Si fa con 5 stadi, la prima scelta. 0 €, circa 4 ore di macchina (STIMATO).
 
 ## 4. Che cosa manca, in giorni (STIMATO da me, senza una misura dietro)
 | Pezzo | Serve a | Giorni |
@@ -88,12 +88,12 @@ Ho dato a ogni dato la scadenza che il suo lettore può sopportare, oppure quell
 
 ## 5. Che cosa propongo
 1. **Subito, per tutte le strade: le scadenze nel compilatore.** È il guadagno più grande per giorno di lavoro: 980 cicli a 14 stadi, 489 a 5.
-2. **5 stadi nel core** resta la prima scelta: il circuito c'è già, e portano a 5,3× senza corsia. Se poi arriva la corsia servono poco, ma non danno fastidio.
+2. **5 stadi nel core** resta la prima scelta: il circuito c'è già, e portano a 5,3× senza corsia. Se poi arriva la corsia aggiungono solo l'1%, ma è l'1% che tiene il 5,5× se ricevere i dati costa più del previsto.
 3. **La corsia: conviene prepararla in parallelo, ma solo la parte del compilatore**, 4-6 giorni e 0 €, insieme alla prova sui 3 semi. Il circuito, 8 giorni, aspetta il sì di Mirco dopo i 3 semi.
 4. **Qui mi allontano dalla regola scritta prima,** che in questa fascia diceva "si continua con le istruzioni ricche". Perché la corsia prima: la corsia ora ha un guadagno misurato sul calendario di lr10, un contratto scritto e un compilatore per una FPGA. Le istruzioni ricche hanno solo un conto, cambiano il formato e cadono nello stadio più lento del core. Restano la riserva, e servono tutte e due se il clock resta a 229,9 MHz.
 5. **La sintesi a 324 core resta ferma** finché non è deciso il numero di stadi e la corsia: cambiano tutti e due il circuito.
 
-**Giorni in fila per la corsia, con o senza i meno stadi:** scadenze 3-4, corsia nel compilatore 4-6, confronto e revisione 2,5, circuito 8: **17,5-20,5 giorni**, più il clock (2-4). Facendo scadenze e corsia in parallelo se ne risparmiano 3-4, ma toccano lo stesso compilatore: il risparmio non è sicuro. Il limite di Mirco è il 16/04/2027; le date della tabella di marcia restano sospese e qui non ne scrivo di nuove.
+**Giorni in fila per la corsia, con o senza i meno stadi:** scadenze 3-4, corsia nel compilatore 4-6, confronto e revisione 2,5, circuito 8: **17,5-20,5 giorni**, più il clock (2-4, stimato per i 5 stadi; per i 14 non c'è una stima). Facendo scadenze e corsia in parallelo se ne risparmiano 3-4, ma toccano lo stesso compilatore: il risparmio non è sicuro. Il limite di Mirco è il 16/04/2027; le date della tabella di marcia restano sospese e qui non ne scrivo di nuove.
 
 ## 6. Come rifare i conti
 Cartella `lab/rtl-fpga/lavori-lanciabili/short-wait/`.
@@ -112,5 +112,6 @@ Per far stare in memoria la compilazione avevo aggiunto 12 GB di memoria su disc
 Primo giro del revisore: 0 critici, 1 alto, 4 medi, 4 bassi. Ha trovato un limite che non esiste (il ciclo può scendere sotto lo scambio) e un controllo che saltava 42 arrivi. Corretto tutto e rifatte le misure: senza corsia i cicli non cambiano, con la corsia da 2.126 a 2.154.
 Secondo giro: pulito, 0 critici, 0 alti, 4 medi. Il più importante: con la corsia i core sono 302-307 e non 315. Rifatta la misura con 306: il 5,7× è diventato 5,6×.
 Terzo giro: pulito, 0 critici, 0 alti, 2 medi, 1 basso, corretti nel testo.
+Quarto giro, sulle ultime frasi: pulito, 0 critici, 0 alti, 2 medi, 2 bassi, corretti nel testo.
 - gstack: `gstack/30-plan-eng-review-meno-stadi.md`.
 - Revisore esterno: `gstack/31-revisore-esterno-meno-stadi.md`.
