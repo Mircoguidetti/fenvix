@@ -12,6 +12,6 @@ for d in late mem_address mem_data core_port; do
 done
 for d in late mem_address mem_data core_port; do echo "$d"; done | HEX=$HEX O=$O HERE=$HERE xargs -P "${PAR:-3}" -I{} bash -c 'echo "8 1" | bash "$HERE/runs.sh" "$O/{}" "$HEX"'
 for d in late mem_address mem_data core_port; do
-  echo "$d | $(sed 's/ | walltime [^|]*//' "$O/$d/lines/"*) | $(grep -h '^DEFECT' "$O/$d/logs/"* || echo 'every cycle')"
+  echo "$d | $(sed 's/ | walltime [^|]*//' "$O/$d/lines/"*) | engine $(sed -n 's/^guscio FnxTop: \([0-9]*\) Vcycle$/\1/p' "$O/$d/logs/"*) of $(sed -n 's/^FP end \([0-9]*\) .*/\1/p' "$O/$d/logs/"*) cycles | $(grep -h '^DEFECT' "$O/$d/logs/"* || echo 'every cycle')"
 done
 echo "side B: $(cat "$O/late/wrapper.txt")"

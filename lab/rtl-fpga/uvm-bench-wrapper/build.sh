@@ -22,3 +22,5 @@ verilator --cc --exe --main --timing --output-groups 32 -Mdir "$O/obj" -O3 --x-a
   || { grep -E '^%Error' "$O/build.log" | cut -c1-300 | head | quote; exit 1; }
 make -s -C "$O/obj" -f Vtb.mk -j "${JOBS:-4}" OPT_FAST=-O1 OPT_SLOW=-O0 OPT_GLOBAL=-O1 Vtb >> "$O/build.log" 2>&1 \
   || { grep -E 'error|undefined' "$O/build.log" | cut -c1-300 | head | quote; exit 1; }
+# which copy of the chip this was, for compare.py and random_runs.sh
+[ "$KIND" = wrapper ] || echo "chip $C sources $(cd "$D/src" && sha256sum -- * | sha256sum | cut -c1-16) program $(sha256sum "$O/obj/Vtb" | cut -c1-16)" > "$O/chip.txt"

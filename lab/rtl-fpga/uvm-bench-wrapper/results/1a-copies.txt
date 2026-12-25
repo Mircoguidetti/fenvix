@@ -10,4 +10,6 @@ same | t6_3_4_3 | messages 7 and 7 | output ace3fd244036 ace3fd244036 | engine 0
 same | t6_3_8_1 | messages 7 and 7 | output 0141ad74519b 0141ad74519b | engine 0 and 0 | cycles 171085 fingerprint e385e2533a33bcc4
 same | t6_3_8_2 | messages 7 and 7 | output eebde850ac7a eebde850ac7a | engine 0 and 0 | cycles 171693 fingerprint 57cb59b9c5fb1dc5
 same | t6_3_8_3 | messages 7 and 7 | output 69496ac0550f 69496ac0550f | engine 0 and 0 | cycles 170747 fingerprint b270822f93784c8e
+side A: chip orig sources 21e26e6333ab6e42 program 7426bc126741c39e
+side B: chip zero sources 3246cbac703bb43b program 7426bc126741c39e
 ALL THE SAME: 12 of 12

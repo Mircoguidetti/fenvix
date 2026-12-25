@@ -25,6 +25,8 @@ def seconds(build, agents, cycles):
 
 
 print(f'load before: {os.getloadavg()[0]:.2f}; cycles {lengths[0]} and {lengths[1]}; microseconds of processor per cycle')
+for side, file in ((chip, 'chip.txt'), (wrapper, 'wrapper.txt')):
+    print(open(f'{side}/{file}').read().strip())
 for agents in (1, 8):
     cost = {'chip': [], 'wrapper': []}
     for _round in range(3):

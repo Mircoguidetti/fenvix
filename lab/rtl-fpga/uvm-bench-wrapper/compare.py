@@ -3,7 +3,7 @@ For each run in the logs/ of both: every line of the output must be the same, in
 their time and text, the report, and the fingerprint lines. Left out: the time and memory of Verilator, and with `no-counter` the line
 that says how many times a fault acted. The closing line of the wrapper is taken out too, but its number of cycles is printed for the
 two sides: 0 is a chip in Verilator, any other number is a wrapper. RUNS: how many runs there must be.
-Prints one line per run, with counts and hashes and never the text of a message, and which wrapper each side was (wrapper_hash.py).
+Prints one line per run, with counts and hashes and never the text of a message, and which copy of the chip or wrapper each side was (build.sh).
 Exit 0 only if every run is there and is the same."""
 import hashlib
 import os
@@ -55,8 +55,9 @@ def main(a, b, runs, *rest):
         cycles, value = (end[0][0].split()[2:4]) if end[0] else ('-', '-')
         print(f'{"; ".join(what) or "same"} | {x[:-4].strip("_")} | messages {messages[0]} and {messages[1]} | output {h[0]} {h[1]} | engine {engine[0]} and {engine[1]} | cycles {cycles} fingerprint {value}')
     for side, d in (('A', a), ('B', b)):
-        if os.path.exists(f'{d}/wrapper.txt'):
-            print(f'side {side}: {open(f"{d}/wrapper.txt").read().strip()}')
+        for x in ('chip.txt', 'wrapper.txt'):
+            if os.path.exists(f'{d}/{x}'):
+                print(f'side {side}: {open(f"{d}/{x}").read().strip()}')
     print(f'{"ALL THE SAME" if not bad and same == int(runs) else "NOT THE SAME"}: {same} of {runs}')
     return bad or same != int(runs)
 

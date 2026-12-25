@@ -9,7 +9,7 @@ Parole: **impronta** = un numero calcolato da tutte le porte a ogni ciclo; due c
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato, leggendo:** `genera.py`, `confronto_casuale.py`, `faults.py`, `build.sh`, `tb.sv` al commit 73e28dc2. I 6 fili `z` di `DCache.sv` (r. 985-990) entrano solo in 6 moduli fatti di soli fili, e nessuna delle loro 102 uscite è usata (`z_readers.py` lo conta).
-- **Calcolato, non misurato:** una corsa del banco sul guscio dura circa 33-41 minuti (70-88 cicli al secondo, da misure già salvate sul modello del motore: `lr10-program/results/3x3-engine.txt` e `g4/risultati/grande.txt`); le 44 corse sul guscio 24-30 ore di un processore, circa 7 in più per le prove 2b e 5. Si misura appena c'è il guscio.
+- **Calcolato, non misurato:** una corsa del banco sul guscio dura circa 33-41 minuti (70-88 cicli al secondo, da misure già salvate sul modello del motore: `lr10-program/results/3x3-engine.txt` e `g4/risultati/grande.txt`); le 44 corse sul guscio 24-30 ore di un processore, circa 7 in più per le prove 2b e 5. Misurato il 25/12: 50-55 cicli al secondo da solo, circa 35-40 con 4 processi insieme, quindi 70-85 minuti a corsa.
 - **NON verificato, lo dicono le prove:** quanto dura il confronto a ingressi a caso su un chip così grande.
 
 ## 1. I chip
@@ -40,7 +40,7 @@ Le due costruzioni usano gli stessi flag di `build.sh`; cambia solo la lista dei
 | 1a | `orig` e `zero` con il banco: 1, 2, 4, 8 agenti, 3 semi | messaggi e impronte uguali, 12 su 12; e `orig` uguale alle righe già salvate in `results/3x3-good.txt` |
 | 1b | `orig` e `zero` con ingressi a caso su tutte le porte: 3 modi (tutto a caso; reset solo all'inizio; istruzioni a caso ai 6 core), 3 semi, 20.000 cicli, 40.000 nel terzo modo | impronte uguali, 9 su 9; nel terzo modo almeno 100 richieste alla memoria e 1 sul bus delle periferiche in ogni corsa (50 in 2b, che è lunga la metà). Negli altri due modi il chip lavora poco: provano gli ingressi strani, non il traffico |
 | 1c | chi legge i 6 fili `z` | nessuno |
-| 2 | i due gusci si generano con il confronto acceso | `genera.py` esce con 0; il resoconto dice 1.000 cicli per corsa e più di zero registri e memorie confrontati. Se dice `SOLO SULLE USCITE`, è un limite e si scrive |
+| 2 | i due gusci si generano con il confronto acceso | `genera.py` esce con 0; il resoconto dice 1.000 cicli per corsa e più di zero registri e memorie confrontati. Se dice `SOLO SULLE USCITE`, è un limite e si scrive. Un bit che in Verilator è X non si confronta: si scrive quanti bit si sono confrontati davvero |
 | 2b | `orig` e `wrap`, e `fault` e `wrapf` con i guasti da 0 a 7, con gli ingressi a caso di 1b | impronte uguali: 9 su 9 a 10.000 cicli (20.000 nel terzo modo) per il chip buono, 8 su 8 (terzo modo, 50.000 cicli: con meno, i guasti che aspettano la ventunesima risposta non agiscono) per quello con i guasti; ogni guasto cambia almeno un'uscita rispetto al guasto 0 |
 | 3 | `orig` e `wrap` con il banco: 1, 2, 4, 8 agenti, 3 semi | messaggi e impronte uguali, 12 su 12 |
 | 4a | `fcount` contro `results/3x3-faults.txt`, 32 corse | esito, ciclo di fine, errori per tipo e volte che il guasto agisce uguali |
@@ -57,7 +57,7 @@ Le 32 corse sono 8 (guasto 0 e i 7) per 1, 2, 4 e 8 agenti. Lo script che contro
 **Se una prova non passa:** si cerca il primo ciclo diverso. Se la causa è in `genera.py`, non si tocca: si scrive caso, causa e correzione, e si manda al coordinatore.
 
 ## 5. File
-`lab/rtl-fpga/uvm-bench-wrapper/`: script e risultati. `docs/rtl-fpga/uvm-bench-wrapper/`: questo piano, `RISULTATI.md`, `gstack/`. Il chip non ha licenza: lui, i gusci (che ne copiano i nomi), i `.fnx` e i log interi restano fuori dal repository. Nel repository vanno solo righe di esito, impronte e conteggi.
+`lab/rtl-fpga/uvm-bench-wrapper/`: script e risultati. `docs/rtl-fpga/uvm-bench-wrapper/`: questo piano, `RISULTATI.md`, `gstack/`. Il chip non ha licenza: lui, i gusci (che ne copiano i nomi), i `.fnx` e i log interi restano fuori dal repository. Nei risultati vanno solo righe di esito, impronte e conteggi. Gli script contengono i nomi dei pochi moduli che cambiano (6 fili, 7 guasti), non il loro testo.
 
 ## 6. Rischi
 - **Confronto a ingressi a caso troppo lento** (l'interprete è in Python, 188.842 operazioni a ciclo, e legge tutte le memorie a ogni ciclo): non si scende sotto 1.000 cicli; la prova 2b aggiunge corse più lunghe, solo sulle uscite.
@@ -71,4 +71,4 @@ Le 32 corse sono 8 (guasto 0 e i 7) per 1, 2, 4 e 8 agenti. Lo script che contro
 | 1 | revisore esterno (`gstack/02-revisore-esterno-piano.md`) | PULITO: 0 / 0 / 3 / 2 | corretti tutti |
 | 2 | revisore nuovo che ha seguito `plan-eng-review` (`gstack/03-piano-giro2.md`) | **PULITO**: 0 / 0 / 1 / 3 | corretti tutti e quattro |
 
-Dopo la revisione degli script (`gstack/04-codice-giro1.md` e `05-revisore-esterno-codice-giro1.md`) sono cambiati: macchine GitHub per 4c, `genera_fast.py`, i cicli della prova 6, che cosa si chiede in 2b.
+Dopo la revisione degli script (`gstack/04` … `07`) sono cambiati: macchine GitHub per 4c, `genera_fast.py`, i cicli della prova 6, che cosa si chiede in 2b.

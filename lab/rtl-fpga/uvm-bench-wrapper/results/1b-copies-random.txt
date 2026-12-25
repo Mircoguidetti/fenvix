@@ -7,4 +7,6 @@ same | mode 1 seed 3 cycles 20000 fault 0 | 9b987980b38c4e96 9b987980b38c4e96 | 
 same | mode 2 seed 1 cycles 40000 fault 0 | a791e3e5070990fd a791e3e5070990fd | engine 0 and 0 | outputs - | mem 396 requests 900 answers, mmio 94 requests 94 answers, core 0 182 requests
 same | mode 2 seed 2 cycles 40000 fault 0 | 73e0030ff5728973 73e0030ff5728973 | engine 0 and 0 | outputs - | mem 511 requests 1127 answers, mmio 176 requests 176 answers, core 0 230 requests
 same | mode 2 seed 3 cycles 40000 fault 0 | 1d1b8fb4305d3624 1d1b8fb4305d3624 | engine 0 and 0 | outputs - | mem 252 requests 693 answers, mmio 117 requests 117 answers, core 0 174 requests
+side A: chip orig sources 21e26e6333ab6e42 program 41bf6a73f6ce7833
+side B: chip zero sources 3246cbac703bb43b program 41bf6a73f6ce7833
 ALL THE SAME: 9 of 9

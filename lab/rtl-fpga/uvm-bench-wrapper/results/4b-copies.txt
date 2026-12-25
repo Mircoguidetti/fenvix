@@ -30,4 +30,6 @@ same | t6_3_8_1__FAULT_4__MAX_CYCLES_300000 | messages 8 and 8 | output 293b88e2
 same | t6_3_8_1__FAULT_5__MAX_CYCLES_300000 | messages 15 and 15 | output d9628d4a9b6c d9628d4a9b6c | engine 0 and 0 | cycles 300002 fingerprint cdec5c1945db98f9
 same | t6_3_8_1__FAULT_6__MAX_CYCLES_300000 | messages 8 and 8 | output af1344b8b8be af1344b8b8be | engine 0 and 0 | cycles 171085 fingerprint fc5a3f07be9dab12
 same | t6_3_8_1__FAULT_7__MAX_CYCLES_300000 | messages 53 and 53 | output b01159e25b83 b01159e25b83 | engine 0 and 0 | cycles 88109 fingerprint 9a41372a4aaaac26
+side A: chip fcount sources 045fa88353748c29 program 813f6c899200a716
+side B: chip fault sources 4379d5d37b268690 program 97ee29d24dc371b5
 ALL THE SAME: 32 of 32
