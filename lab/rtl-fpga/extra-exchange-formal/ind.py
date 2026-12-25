@@ -178,9 +178,13 @@ def main():
     names = {bare(g) for g in groups}
     def depth(g, seen=()):
         assert g in names and g not in seen and (not g.split(".")[-1].startswith("a_") or not seen), f"circle or unknown name: {g}"
-        return [depth(u, seen + (g,)) for u in uses.get(g, [])]
+        return [depth(u, seen + (g,)) for u in uses.get(g, []) if u != "*"]
     for g in uses:
         depth(g)
+    # "*": all the inner properties but those that have a "*" themselves. No circle either, as nobody may name a property with "*"
+    stars = {g for g in uses if "*" in uses[g]}
+    assert not any(u in stars for g in uses for u in uses[g])
+    uses = {g: sorted(x for x in names if x.split(".")[-1].startswith("i_") and x not in stars) if g in stars else v for g, v in uses.items()}
     used = lambda g: [n for u in uses.get(bare(g), []) for h, v in groups.items() if bare(h) == u for n in v]
     for g in [g for g in wanted if g in known]:
         lines.append(f"{g}\tproved\t{known[g]}")

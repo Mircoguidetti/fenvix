@@ -116,6 +116,7 @@ module recv_ind (
         if (where[i] < 6'd32) i_first: assert (bk <= dut.w - bs[1]);                 // not before the first read of the queue
         if (where[i] == 6'd33) i_done: assert (base[i] + (BB+1)'(len[i]) == ak);
         if (arr != len[i]) i_bk2: assert (bk - (BB+1)'(arr) <= occ);
+        if (8'(dut.t_done[i]) + 8'(in4) != 8'(len[i])) i_bk3: assert (bk - (BB+1)'(dut.t_done[i]) - (BB+1)'(in4) <= occ);      // the same for the lines whose summary is not there yet
       end else i_none: assert (!in1 && !in2 && !in3 && !in4);
     end
     for (genvar u = 0; u < i; u++) begin : pair        // the places of two reads do not overlap
@@ -320,6 +321,15 @@ module recv_ind (
       if (dut.verify && !dut.v_good) begin if (st[0] == PP) h0 <= 1'b0; if (st[1] == PP) l1 <= 1'b0; end
     end
   end
+  // the line of which r2 and r3 hold the pieces of the CRC: the CRC is compared here, once, and not for every line followed
+  wire [BB:0] r1p = base[dut.r1_t] + (BB+1)'(dut.r1_i);
+  logic [511:0] r2d, r3d; always_ff @(posedge clk) begin r2d <= dut.r1_d; r3d <= r2d; end
+  function automatic logic same_sum(input logic [73:0] s, input logic [511:0] d); same_sum = s[73:66] == d[135:128] && s[63:32] == d[191:160] && s[31:0] == crc_line(d); endfunction
+  always_comb if (started) begin
+    if (dut.line_v && p_on) i_r1p: assert (dut.w - r1p != 0 && dut.w - r1p <= occ && dut.r1_a == r1p[BB-1:0]);      // the place being written is among those not checked yet
+    if (dut.r2_v) i_r2d: assert (dut.r2_p == dut.crc_pieces(r2d) && dut.r2_c == r2d[191:160] && dut.r2_n == r2d[135:128]);
+    if (dut.r3_v) i_r3d: assert (same_sum({dut.r3_n, dut.r3_ok, dut.r3_err, dut.r3_c, dut.r3_b}, r3d));
+  end
   for (genvar t = 0; t < 2; t++) begin : tr
     always_ff @(posedge clk) begin
       if (rst) begin st[t] <= NONE; good[t] <= 1'b0; end
@@ -345,6 +355,9 @@ module recv_ind (
     wire in4 = dut.r4_v && dut.r4_t == ti[t];
     wire [BB:0] tbk = dut.w - base[ti[t]];
     wire [73:0] su = summary(td[t], tpos[t], tp[t], terr[t]);
+    // copies of what goes into `summary_m` for this line, and of the line it was made from
+    logic [73:0] sg; logic [511:0] gd;
+    always_ff @(posedge clk) if (st[t] == Q && dut.r3_v && dut.r3_t == ti[t] && b3 == tb[t]) begin sg <= {dut.r3_n, dut.r3_ok, dut.r3_err, dut.r3_c, dut.r3_b}; gd <= r3d; end
     wire [BB-1:0] pl_ = ta[t][BB-1:0];
     wire [3:0] ic = tc[t] - dut.cr[3:0];
     wire alive = st[t] != NONE && st[t] != DONE;
@@ -355,12 +368,16 @@ module recv_ind (
         i_q2: assert (dut.w - ta[t] != 0 && dut.w - ta[t] <= occ);
         if (dut.r1_v && !dut.r1_poll && dut.r1_t == ti[t] && arr == tb[t]) i_q3: assert (dut.r1_d == td[t] && dut.r1_err == terr[t]);
         if (arr > tb[t]) i_q4: assert (dut.buf_m[pl_] == td[t]);
-        if (dut.r2_v && dut.r2_t == ti[t] && b2 == tb[t]) i_q5: assert (dut.r2_p == dut.crc_pieces(td[t]) && dut.r2_c == td[t][191:160] && dut.r2_n == td[t][135:128] && dut.r2_err == terr[t] && dut.r2_ok == hdr_ok(td[t], tpos[t], tp[t]));
-        if (dut.r3_v && dut.r3_t == ti[t] && b3 == tb[t]) i_q6: assert ({dut.r3_n, dut.r3_ok, dut.r3_err, dut.r3_c, dut.r3_b} == su);
-        if (8'(don) + 8'(in4) > 8'(tb[t])) i_q7: assert (dut.summary_m[pl_] == su);
+        if (dut.r2_v && dut.r2_t == ti[t] && b2 == tb[t]) i_q5: assert (r2d == td[t] && dut.r2_err == terr[t] && dut.r2_ok == hdr_ok(td[t], tpos[t], tp[t]));
+        if (dut.r3_v && dut.r3_t == ti[t] && b3 == tb[t]) i_q6: assert (r3d == td[t] && dut.r3_err == terr[t] && dut.r3_ok == hdr_ok(td[t], tpos[t], tp[t]));
+        if (8'(don) + 8'(in4) > 8'(tb[t])) i_q7: assert (dut.summary_m[pl_] == sg);
+        if (dut.r3_v && !(dut.r3_t == ti[t] && b3 == tb[t])) i_ap3: assert (dut.r3_a != pl_);        // what is written now goes somewhere else (same for i_ap1)
       end
-      if (alive && st[t] != Q && st[t] != XX && st[t] != OO) i_buf: assert (dut.buf_m[pl_] == td[t] && ta[t] - dut.r < ak - dut.r);
-      if (st[t] == KK) i_k1: assert (dut.k_v && ak == ta[t] + 1'b1 && dut.k_q == su && k_pos == tpos[t] && dut.k_p == tp[t]);
+      if ((st[t] == Q && 8'(don) + 8'(in4) > 8'(tb[t])) || st[t] == KK) begin i_sg: assert (gd == td[t] && sg[65] == hdr_ok(td[t], tpos[t], tp[t]) && sg[64] == terr[t]); i_sc: assert (same_sum(sg, gd)); end
+      if (st[t] == Q && dut.line_v && !(dut.r1_t == ti[t] && arr == tb[t])) i_ap1: assert (dut.r1_a != pl_);
+      if (alive && st[t] != Q && st[t] != XX && st[t] != OO && dut.line_v) i_ap2: assert (dut.r1_a != pl_);
+      if (alive && st[t] != Q && st[t] != XX && st[t] != OO) begin i_buf: assert (dut.buf_m[pl_] == td[t]); i_pos: assert (ta[t] - dut.r < ak - dut.r); end
+      if (st[t] == KK) i_k1: assert (dut.k_v && ak == ta[t] + 1'b1 && dut.k_q == sg && k_pos == tpos[t] && dut.k_p == tp[t]);
       if (st[t] == PP) i_p1: assert ((BB+1)'(ak - (BB+1)'(dut.k_v) - 1'b1 - ta[t]) < dut.pend && !good[t]);
       if (st[t] == C) i_c1: assert (5'(ic) < cn && dut.cf[tc[t]][BB+1] == !good[t] && (BB+1)'(ta[t] - pc[ic]) < dut.cf[tc[t]][BB:0]);
       if (st[t] == DD) i_d1: assert (dut.d_v && (BB+1)'(ta[t] - dut.r) < dut.d_rest && good[t]);
