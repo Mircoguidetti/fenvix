@@ -1,3 +1,4 @@
+// uvm-attach/attach_engine.cpp with four more faults (packet, lap, lapraw, words) and one on the status registers (flip); the rest is the same.
 // The program of the engine: runs a compiled chip up to the cycle after which it must stop, reads and writes state by name, and knows nothing of UVM
 // or of what the names mean. On the FPGA the host program of the engine takes its place. Messages: link.h.
 //   attach_engine --program P.fnxm --native P.so --socket PATH [--threads N] [--wait-ms N]
@@ -9,12 +10,13 @@
 //     [--break KIND:N]    a fault in the link, at question N (see Fault)      [--break-name END]  the memory or register it acts on
 //     [--die N]           ends without a word at question N
 // Exit: 0 the run was closed by the other side, 3 a difference, 4 the link broke, 1 anything else.
-#include "../fase3/modello/motore.cpp"
+#include "../fase3/modello/motore.cpp"        // found beside uvm-attach at the fixed commit (build.sh)
 #include "link.h"
 #include "shadow.h"
 #include <atomic>
 #include <cinttypes>
 #include <dlfcn.h>
+#include <map>
 #include <set>
 #include <thread>
 #include <tuple>
@@ -349,6 +351,8 @@ struct Server {
     // ---- faults in the link. lost: no answer; twice: the answer two times; old: the answer before this one; dirty: one bit, after the sum;
     // Before the sum, on a memory or register whose name ends with fault_name: swapped: two places the other way round; double: a place has what the place
     // before it has; shifted: every place has what the next one has; more, fewer: the status register says one more or one less; early: the state of the stop before;
+    // packet: a whole record of a core, head and data, of another ring with the same name, with the cycle of the right one; lapraw: a whole record as it was one lap before in the
+    // same place; lap: the same with the cycle of the right one; words: two words of data of one record change places; flip: one bit of the status register.
     // crossed: the first new places of two rings with the same name in two cores, one in place of the other.
     bool done = false;
     int struck = 0;
@@ -368,6 +372,15 @@ struct Server {
                 at += (size_t)(x.w + 31) / 32;
             }
         }
+        if (q.head.kind == RUN && f == "flip") {
+            size_t at = 1;
+            for (int i : status) {
+                const Nome &x = e.m.p.registri[i];
+                if (ends(x.nome)) { const int b = (int)(questions * 7 % x.w); a.words[at + (size_t)b / 32] ^= 1u << b % 32; done = true; struck++; return; }
+                at += (size_t)(x.w + 31) / 32;
+            }
+        }
+        if (q.head.kind == READ && (f == "packet" || f == "lap" || f == "lapraw" || f == "words")) whole(q, a);
         if (q.head.kind == READ && (f == "swapped" || f == "double" || f == "shifted" || f == "crossed")) {
             struct Item { uint32_t line, place; size_t at, words; };
             std::vector<Item> v;
@@ -388,6 +401,43 @@ struct Server {
         }
     }
     std::unordered_map<int, uint32_t> seen_status;
+    // A record of a core as UVM asks for it: a place of ...c_head or ...d_head (83 bits) and right after it the 8 words of its data (64 bits each).
+    static constexpr size_t RECORD = 3 + 16;
+    std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> lap;     // the last record read in each place, before this answer
+    static uint32_t cycle_of(const uint32_t *h) { return h[1] >> 18 | h[2] << 14; }
+    static void set_cycle(uint32_t *h, uint32_t c) { h[1] = (h[1] & 0x3ffff) | c << 18; h[2] = (h[2] & ~0x3ffffu) | c >> 14; }
+    static bool same(const uint32_t *x, const uint32_t *y) {                // for UVM: words out of the mask are not given to it
+        if (!std::equal(x, x + 3, y)) return false;
+        for (int j = 0; j < 8; j++) if (x[1] >> (9 + j) & 1 && !std::equal(x + 3 + 2 * j, x + 5 + 2 * j, y + 3 + 2 * j)) return false;
+        return true;
+    }
+    template <class F> void records(const Message &q, Message &a, F f) {
+        size_t at = 0;
+        for (size_t i = 0; i < q.words.size(); i += 2) {
+            const Line l = lines[q.words[i]];
+            const std::string *n = l.kind == 'm' ? &e.m.p.memorie[l.at].nome : nullptr;
+            if (n && n->size() > 7 && (!n->compare(n->size() - 7, 7, "/c_head") || !n->compare(n->size() - 7, 7, "/d_head"))) f(q.words[i], q.words[i + 1], &a.words[at], ends(*n));
+            at += (size_t)((l.kind == 'm' ? e.m.p.memorie[l.at].w : e.m.p.registri[l.at].w) + 31) / 32;
+        }
+    }
+    void whole(const Message &q, Message &a) {                              // if nothing can be changed at this stop, the next one is tried
+        struct One { uint32_t line; uint32_t *w; };
+        std::vector<One> v;
+        const std::string &f = o.fault;
+        records(q, a, [&](uint32_t line, uint32_t place, uint32_t *w, bool here) {
+            if (done || !here) return;
+            std::vector<uint32_t> was(w, w + RECORD), r = was;
+            auto it = lap.find({line, place});
+            if (f == "words") {
+                for (int i = 0; i < 8 && r == was; i++) for (int j = i + 1; j < 8 && r == was; j++)
+                    if (w[1] >> (9 + i) & 1 && w[1] >> (9 + j) & 1 && !std::equal(w + 3 + 2 * i, w + 5 + 2 * i, w + 3 + 2 * j)) std::swap_ranges(r.begin() + 3 + 2 * i, r.begin() + 5 + 2 * i, r.begin() + 3 + 2 * j);
+            } else if (f == "packet") {
+                for (auto &x : v) if (x.line != line && r == was) r.assign(x.w, x.w + RECORD), set_cycle(r.data(), cycle_of(w));
+                v.push_back({line, w});
+            } else if (it != lap.end()) { r = it->second; if (f == "lap") set_cycle(r.data(), cycle_of(w)); }
+            if (!same(r.data(), w)) { std::copy(r.begin(), r.end(), w); done = true; struck++; }
+        });
+    }
 
     int serve(Socket &s) {
         Message q;
@@ -405,7 +455,10 @@ struct Server {
             case BYE: break;
             default: throw Broken{"unknown question"};
             }
+            std::vector<std::pair<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>>> fresh;
+            if (q.head.kind == READ && !o.fault.compare(0, 3, "lap")) records(q, a, [&](uint32_t line, uint32_t place, uint32_t *w, bool) { fresh.push_back({{line, place}, {w, w + RECORD}}); });
             before_sum(q, a);
+            for (auto &x : fresh) lap[x.first] = x.second;
             if (q.head.kind == RUN) { size_t at = 1; for (int i : status) { seen_status[i] = a.words[at]; at += (size_t)(e.m.p.registri[i].w + 31) / 32; } }
             a.head.kind = q.head.kind; a.head.number = q.head.number; a.head.cycles = (uint64_t)e.m.k;
             const bool now = !done && o.fault_at >= 0 && questions >= o.fault_at && q.head.kind != BYE;

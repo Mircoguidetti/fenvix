@@ -1,0 +1,362 @@
+// The sums of the rings with random traffic, good and forbidden: pk_logic in Verilator, clocked, read by the real pk_attach.cpp at random stops.
+//   no false alarm    at every stop the sums must be equal, whatever goes by on the channels
+//   faults            at some stops the same state is read again with a fault in what is read; it must stop, or change nothing of what UVM gets
+// Usage: sum_test MODE SEED CYCLES FAULTS          MODE 0 good messages only, 1 a wrong bit now and then, 2 often, 3 as 1 with buses that do not take answers
+//        sum_test vector < the line VECTOR of check_sum.py
+// Exit 0: no false alarm, no fault missed. FAULTS: how many faults to try (0: none).
+#define TAPS_TEST                       // pk_attach.cpp without its socket
+#include "pk_attach.cpp"
+#include "shadow.h"
+#include <memory>
+#include <random>
+extern "C" int pk_next(int *, int *, int *, int *, int *, int *, int *, int *, int *, int *, svBitVecVal *, svBitVecVal *, long long *, svBitVecVal *);
+extern "C" void pk_need(int, int *, int *);
+extern "C" void pk_give_ready(int, long long);
+extern "C" void pk_give_delay(int, int);
+extern "C" void pk_run(int, svBit);
+
+namespace {
+std::mt19937_64 dice;
+bool one_in(uint64_t n) { return dice() % n == 0; }
+uint64_t low(int n) { return n >= 64 ? ~0ull : (1ull << n) - 1; }
+
+// ---- a core: fields of tile_tl_t (tile_port.py), the first one at the top
+struct Field { char channel; const char *name; int width; };
+const Field FIELDS[] = {
+    {'a', "valid", 1}, {'a', "ready", 1}, {'a', "opcode", 3}, {'a', "param", 3}, {'a', "size", 4}, {'a', "source", 2}, {'a', "address", 32}, {'a', "mask", 8}, {'a', "data", 64}, {'a', "corrupt", 1},
+    {'b', "valid", 1}, {'b', "ready", 1}, {'b', "opcode", 3}, {'b', "param", 2}, {'b', "size", 4}, {'b', "source", 2}, {'b', "address", 32}, {'b', "mask", 8}, {'b', "data", 64}, {'b', "corrupt", 1},
+    {'c', "valid", 1}, {'c', "ready", 1}, {'c', "opcode", 3}, {'c', "param", 3}, {'c', "size", 4}, {'c', "source", 2}, {'c', "address", 32}, {'c', "data", 64}, {'c', "corrupt", 1},
+    {'d', "valid", 1}, {'d', "ready", 1}, {'d', "opcode", 3}, {'d', "param", 2}, {'d', "size", 4}, {'d', "source", 2}, {'d', "sink", 3}, {'d', "denied", 1}, {'d', "data", 64}, {'d', "corrupt", 1},
+    {'e', "valid", 1}, {'e', "ready", 1}, {'e', "sink", 3}};
+struct Beat { uint64_t valid = 0, ready = 0, opcode = 0, param = 0, size = 0, source = 0, address = 0, mask = 0, data = 0, corrupt = 0, sink = 0, denied = 0; };
+uint64_t &field(Beat &b, const std::string &n) {
+    return n == "valid" ? b.valid : n == "ready" ? b.ready : n == "opcode" ? b.opcode : n == "param" ? b.param : n == "size" ? b.size : n == "source" ? b.source : n == "address" ? b.address
+         : n == "mask" ? b.mask : n == "data" ? b.data : n == "corrupt" ? b.corrupt : n == "sink" ? b.sink : b.denied;
+}
+struct Core {
+    Seen port;
+    struct Open { bool on = false; Beat m; } a[4], c[4], probe[8], sink[8];
+    struct Going { bool on = false; Beat m; int left = 0; } going[4];           // a, b, c, d
+    static int beats(const Beat &m, bool data) { return data && m.size > 3 ? 1 << (m.size - 3) : 1; }
+    void drive(int dirt) {
+        auto start = [&](int ch, Beat m, bool data) { going[ch] = {true, m, beats(m, data)}; };
+        auto address = [&](uint64_t size) { return (0x80000000u | (dice() & 0x1ffff)) & ~low((int)size); };
+        const int s = (int)(dice() % 4), t = (int)(dice() % 8);
+        const bool forbidden = dirt && one_in(40);
+        Beat m;
+        if (!going[0].on && !a[s].on && one_in(3)) {                            // Get, PutFull, AcquireBlock
+            m.source = (uint64_t)s; m.opcode = one_in(3) ? 6 : one_in(3) ? 0 : 4; m.size = m.opcode == 6 ? 6 : dice() % 7; m.address = address(m.size);
+            start(0, m, m.opcode == 0);
+        }
+        if (!going[1].on && !probe[t].on && one_in(12)) {
+            m = {}; m.opcode = 6; m.param = dice() % 3; m.size = 6; m.address = address(6);
+            bool twice = false;
+            for (auto &p : probe) twice |= p.on && p.m.address == m.address;
+            if (!twice) start(1, m, false);
+        }
+        if (!going[2].on && one_in(3)) {
+            m = {}; m.size = forbidden ? 7 + dice() % 3 : 6;
+            if (probe[t].on && one_in(2)) { m.opcode = 4 + dice() % 2; m.param = 5; m.address = probe[t].m.address; m.source = dice() % 4; start(2, m, m.opcode & 1); }
+            else if (!c[s].on) { m.opcode = 6 + dice() % 2; m.param = dice() % 6; m.address = address(6); m.source = (uint64_t)s; start(2, m, m.opcode & 1); }
+        }
+        if (!going[3].on && one_in(2)) {
+            const int r = (int)(dice() % 4);
+            m = {}; m.source = (uint64_t)r;
+            if (c[r].on && one_in(2)) { m.opcode = 6; m.size = c[r].m.size; start(3, m, false); }
+            else if (a[r].on && (a[r].m.opcode != 6 || !sink[t].on)) {
+                const Beat &q = a[r].m;
+                m.size = forbidden ? 7 + dice() % 3 : q.size; m.sink = (uint64_t)t; m.opcode = q.opcode == 6 ? 5 : q.opcode == 4 ? 1 : 0;
+                start(3, m, m.opcode != 0);
+            }
+        }
+        Beat now[5];
+        for (int ch = 0; ch < 4; ch++) if (going[ch].on) { now[ch] = going[ch].m; now[ch].valid = !one_in(4); }
+        for (int i = 0; i < 8; i++) if (sink[i].on && one_in(4)) { now[4].valid = 1; now[4].sink = (uint64_t)i; }
+        for (auto &b : now) { b.ready = !one_in(4); b.data = one_in(6) ? 0 : one_in(6) ? 1ull << dice() % 64 : dice(); }
+        for (int ch = 0; ch < 5; ch++) if (now[ch].valid && now[ch].ready) {    // what a good core remembers
+            const Beat &b = now[ch];
+            const bool first = ch < 4 && going[ch].left == beats(going[ch].m, ch == 0 ? b.opcode == 0 : ch == 2 ? b.opcode & 1 : ch == 3 && (b.opcode == 1 || b.opcode == 5));
+            const bool last = ch < 4 && --going[ch].left == 0;
+            if (ch == 0 && first) a[b.source] = {true, b};
+            if (ch == 1) probe[std::find_if(probe, probe + 7, [](Open &p) { return !p.on; }) - probe] = {true, b};
+            if (ch == 2 && first && b.opcode > 5) c[b.source] = {true, b};
+            if (ch == 2 && last && b.opcode < 6) for (auto &p : probe) if (p.on && p.m.address == b.address) p.on = false;
+            if (ch == 3 && first && b.opcode == 6) c[b.source].on = false;
+            if (ch == 3 && first && b.opcode == 5) sink[b.sink] = {true, b};
+            if (ch == 3 && last && b.opcode != 6) a[b.source].on = false;
+            if (ch == 4) sink[b.sink].on = false;
+            if (last) going[ch].on = false;
+        }
+        if (dirt && one_in((uint64_t)dirt)) {                                   // a wrong bit, not in the data
+            const Field *f;
+            do f = &FIELDS[dice() % std::size(FIELDS)]; while (f->width == 64);
+            field(now[f->channel - 'a'], f->name) ^= 1ull << dice() % (uint64_t)f->width;
+        }
+        if (dirt && one_in(3000)) *this = [&] { Core k; k.port = port; return k; }();
+        uint32_t w[14] = {};
+        int at = 435;
+        for (auto &f : FIELDS) { const uint64_t x = field(now[f.channel - 'a'], f.name); for (int i = f.width - 1; i >= 0; i--) { at--; w[at / 32] |= (uint32_t)(x >> i & 1) << at % 32; } }
+        for (int i = 0; i < 14; i++) port.put(0, i, w[i]);
+    }
+};
+
+// ---- a bus: requests of the chip; the logic answers
+struct Bus {
+    std::map<std::string, Seen> s;
+    bool on = false;
+    Beat m;
+    int left = 0, deaf = 0;
+    bool busy = true;                   // mmio stops the chip at every answer: with little traffic there the rings of the cores can fill
+    uint64_t see(const std::string &n) { return s[n].word(0, 0) | (uint64_t)s[n].word(0, 1) << 32; }
+    void put(const std::string &n, uint64_t x) { s[n].put(0, 0, (uint32_t)x); s[n].put(0, 1, (uint32_t)(x >> 32)); }
+    void drive(int dirt, bool flood) {
+        if (!on && (busy ? !one_in(3) : one_in(400))) {
+            const uint64_t src = dice() % 16;
+            if (!(see("o_v") >> src & 1) || (flood && deaf) || (dirt && one_in(200))) {
+                m = {}; m.source = src; m.opcode = one_in(3) ? 4 : dice() % 2; m.size = dirt && one_in(30) ? 7 : dice() % 7;
+                m.address = (0x80000000u | (dice() & 0x1ffff)) & ~(dirt && one_in(30) ? 0 : low((int)m.size));
+                on = true; left = m.opcode < 2 && m.size > 3 ? 1 << (m.size - 3) : 1;
+            }
+        }
+        if (flood && !deaf && one_in(3000)) deaf = 1500;
+        if (deaf) deaf--;
+        Beat b = m;
+        b.valid = on && !one_in(4); b.ready = !deaf && !one_in(4); b.data = one_in(6) ? 0 : dice();
+        b.mask = m.size >= 3 ? 0xff : ((1u << (1u << m.size)) - 1) << (m.address & 7 & ~low((int)m.size)) & 0xff;
+        if (m.opcode == 1 && on) b.mask &= dice();
+        if (b.valid && see("a_ready") && --left == 0) on = false;
+        if (dirt && one_in((uint64_t)dirt)) { const char *f[] = {"valid", "opcode", "param", "size", "source", "address", "mask", "corrupt"}; const int w[] = {1, 3, 3, 3, 4, 32, 8, 1}; const int i = (int)(dice() % 8); field(b, f[i]) ^= 1ull << dice() % (uint64_t)w[i]; }
+        for (const char *f : {"valid", "opcode", "param", "size", "source", "address", "mask", "data", "corrupt"}) put(std::string("a_") + f, field(b, f));
+        put("d_ready", b.ready);
+    }
+};
+
+std::string packets() {                 // everything UVM would get
+    std::string all;
+    int v[10], kind;
+    for (;;) {
+        svBitVecVal data[16] = {}, mask[2] = {}, text[10] = {};
+        long long err = 0;
+        std::fill(v, v + 10, 0);
+        if (!(kind = pk_next(v, v + 1, v + 2, v + 3, v + 4, v + 5, v + 6, v + 7, v + 8, v + 9, data, mask, &err, text))) return all;
+        all.append((char *)&kind, sizeof kind).append((char *)v, sizeof v).append((char *)data, sizeof data).append((char *)mask, sizeof mask).append((char *)&err, sizeof err).append((char *)text, sizeof text);
+    }
+}
+
+// ---- faults in what is read. A packet: where its words are in the answer to a READ
+struct Packet { uint32_t ring, slot; size_t at, words; int cycle_at; bool bus, data_unsummed; };     // cycle_at: first bit of the cycle
+enum Fault { BIT, BITS2, BURST, WORD, WORDS, SHIFT, PACKETS, REPEAT, OTHER, OTHER_NOW, LAP, LAP_NOW, SUM, MORE, FEWER, KINDS };
+const char *KIND[KINDS] = {"one wrong bit", "two wrong bits", "wrong bits within 64 in a row", "a wrong word", "two words of a packet change places", "every word takes the next one", "two packets of a ring change places",
+    "a packet twice", "a packet of another ring", "a packet of another ring, with the right cycle", "a packet of the lap before", "a packet of the lap before, with the right cycle", "the sum itself, one bit", "pointer one more", "pointer one less"};
+std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> lap[2];      // ring and slot: what was read there, now and one lap before
+std::vector<Packet> find(const Message &q, const Message &a) {
+    std::vector<Packet> v;
+    size_t at = 0;
+    for (size_t i = 0; i < q.words.size(); i += 2) {
+        const Name &n = A.names[q.words[i]];
+        auto ends = [&](const char *e) { return n.name.size() > strlen(e) && !n.name.compare(n.name.size() - strlen(e), std::string::npos, e); };
+        if (ends("c_head") || ends("d_head")) { v.push_back({q.words[i], q.words[i + 1], at, 3 + 16, 50, false, false}); v.back().data_unsummed = a.words[at + 2] >> 18 & 1; }
+        if (ends("event_q")) { v.push_back({q.words[i], q.words[i + 1], at, 2 + 3 + 24, 6, true, false}); const uint32_t h = a.words[at + 3]; v.back().data_unsummed = (h >> 10 & 7) < 2 && (h >> 4 & 7) == 7; }
+        at += (size_t)(n.width + 31) / 32;
+    }
+    return v;
+}
+void set_bits(uint32_t *w, int at, int n, uint32_t x) { for (int i = 0; i < n; i++) { uint32_t &y = w[(at + i) / 32]; y = (y & ~(1u << (at + i) % 32)) | (x >> i & 1) << (at + i) % 32; } }
+bool strike(Fault k, const Message &q, Message &a, bool &unsummed) {         // false: not possible here
+    const auto v = find(q, a);
+    if (v.empty()) return false;
+    const Packet &p = v[dice() % v.size()];
+    uint32_t *w = &a.words[p.at];
+    unsummed = p.data_unsummed;
+    auto word = [&](size_t j) { return p.bus ? w + 5 + 3 * j : w + 3 + 2 * j; };
+    auto put = [&](const Packet &to, const std::vector<uint32_t> &from, bool now) {
+        uint32_t *d = &a.words[to.at];
+        const uint32_t cycle = (uint32_t)bits(d, to.cycle_at, 32), slot = d[0] & 63;
+        std::copy(from.begin(), from.end(), d);
+        if (now) { set_bits(d, to.cycle_at, 32, cycle); if (to.bus) set_bits(d, 0, 6, slot); }
+    };
+    auto copy_of = [&](const Packet &x) { return std::vector<uint32_t>(a.words.begin() + (long)x.at, a.words.begin() + (long)(x.at + x.words)); };
+    auto real_bit = [&] {                                                   // a bit that exists in one of the memories
+        for (;;) {
+            const size_t b = dice() % (32 * p.words);
+            if (p.bus ? (b < 38 || (b >= 64 && b < 152) || (b >= 160 && (b - 160) % 96 < 72)) : (b < 83 || b >= 96)) return b;
+        }
+    };
+    switch (k) {
+    case BIT: { const size_t b = real_bit(); w[b / 32] ^= 1u << b % 32; return true; }
+    case BITS2: { const size_t b = real_bit(); size_t c; do c = real_bit(); while (c == b); w[b / 32] ^= 1u << b % 32; w[c / 32] ^= 1u << c % 32; return true; }
+    case BURST: {
+        const bool head = one_in(2);
+        uint32_t *x = head ? (p.bus ? w + 2 : w) : word(dice() % 8);
+        const int width = head ? (p.bus ? 88 : 83) : p.bus ? 72 : 64, n = 2 + (int)(dice() % 63), at = (int)(dice() % (uint64_t)(width - n + 1));
+        const uint64_t e = dice() | 1 | 1ull << (n - 1);
+        for (int i = 0; i < n; i++) x[(at + i) / 32] ^= (uint32_t)(e >> i & 1) << (at + i) % 32;
+        return true; }
+    case WORD: { uint32_t *x = word(dice() % 8); x[0] = (uint32_t)dice(); x[1] = (uint32_t)dice(); return true; }
+    case WORDS: { const size_t i = dice() % 8, j = (i + 1 + dice() % 7) % 8; std::swap_ranges(word(i), word(i) + (p.bus ? 3 : 2), word(j)); return true; }
+    case SHIFT: for (size_t j = 0; j < 7; j++) std::copy_n(word(j + 1), p.bus ? 3 : 2, word(j)); return true;
+    case PACKETS: case REPEAT: {
+        std::vector<Packet> same;
+        for (auto &x : v) if (x.ring == p.ring && x.at != p.at) same.push_back(x);
+        if (same.empty()) return false;
+        const Packet &x = same[dice() % same.size()];
+        const auto mine = copy_of(p), other = copy_of(x);
+        put(p, other, false); if (k == PACKETS) put(x, mine, false);
+        unsummed |= x.data_unsummed; return true; }
+    case OTHER: case OTHER_NOW: {
+        std::vector<Packet> others;
+        for (auto &x : v) if (x.ring != p.ring && x.bus == p.bus) others.push_back(x);
+        if (others.empty()) return false;
+        const Packet &x = others[dice() % others.size()];
+        put(p, copy_of(x), k == OTHER_NOW); unsummed |= x.data_unsummed; return true; }
+    case LAP: case LAP_NOW: { auto it = lap[1].find({p.ring, p.slot}); if (it == lap[1].end()) return false; put(p, it->second, k == LAP_NOW); return true; }
+    default: return false;
+    }
+}
+}  // namespace
+
+int main(int argc, char **argv) {
+    if (argc == 2 && std::string(argv[1]) == "vector") {
+        char what[16] = "";
+        unsigned long long v[12];
+        bool good = scanf("%15s", what) == 1 && std::string(what) == "VECTOR";
+        for (auto &x : v) good &= scanf("%llx", &x) == 1;
+        uint32_t h[3] = {(uint32_t)v[1], (uint32_t)(v[1] >> 32), (uint32_t)v[2]}, d[16];
+        for (int i = 0; i < 16; i++) d[i] = (uint32_t)(v[3 + i / 2] >> 32 * (i % 2));
+        good = good && ring_sum::tile_record(v[0], h, d) == v[11] && v[0] == ring_sum::start(9, 1);
+        printf("%s: ring_sum.h and check_sum.py\n", good ? "SAME" : "DIFFERENT");
+        return !good;
+    }
+    if (argc != 5) { fprintf(stderr, "usage: see sum_test.cpp\n"); return 2; }
+    const int mode = atoi(argv[1]), dirt = mode == 0 ? 0 : mode == 2 ? 10 : 400;
+    const long cycles = atol(argv[3]);
+    long faults = atol(argv[4]);
+    dice.seed((uint64_t)atol(argv[2]) * 4 + (uint64_t)mode);
+    std::unique_ptr<Shadow> s(shadow_new());
+    std::vector<Seen> at;
+    auto top = [&](const std::string &n) { Seen x = s->find(n); if (!x.data) { fprintf(stderr, "no %s\n", n.c_str()); exit(2); } return x; };
+    Core cores[NTILES];
+    Bus buses[2];
+    for (int k = 0; k < NTILES; k++) cores[k].port = top("t" + std::to_string(k));
+    for (int b = 0; b < 2; b++) {
+        const std::string n = b ? "mmio_" : "mem_";
+        for (const char *f : {"a_valid", "a_opcode", "a_param", "a_size", "a_source", "a_address", "a_mask", "a_data", "a_corrupt", "d_ready", "a_ready"}) buses[b].s[f] = top(n + f);
+        buses[b].s["o_v"] = top(b ? "u_logic/u_mmio/o_v" : "u_logic/u_mem/o_v");
+    }
+    buses[1].busy = mode > 1;
+    const Seen stop = top("stop"), ack = top("ack");
+    const Seen half[] = {top("u_logic/t0/c_beat"), top("u_logic/t0/d_beat"), top("u_logic/u_mem/a_left"), top("u_logic/u_mem/d_left")}, same[] = {top("u_logic/u_mem/d_done"), top("u_logic/u_mem/d_now"), top("u_logic/u_mem/d_first")};
+    const Seen over = top("u_logic/t0/c_over"), c_last = top("u_logic/t0/c_last"), long_put = top("u_logic/u_mem/e_sum/over"), long_last = top("u_logic/u_mem/e_sum/last");
+    long halves[4] = {}, at_once = 0, longs = 0, long_puts = 0, errors = 0, places = 0;
+    std::function<void(const Message &, Message &)> spoil;
+    auto get = [&](Message &q) {
+        Message a;
+        a.head.kind = q.head.kind;
+        if (q.head.kind == HELLO) for (auto &n : A.names) {
+            const bool port = n.what == "stop" || n.what == "pulse" || n.what == "input";
+            at.push_back(port && n.name != "reset" && n.name != "agents" && n.name != "limit" && n.name != "draining" ? Seen{} : top(n.name));
+            a.words.push_back(port ? (uint32_t)n.width : (uint32_t)at.back().bits); a.words.push_back(port ? 0 : (uint32_t)at.back().depth);
+        } else if (q.head.kind == RUN) {
+            const size_t inputs = A.inputs.size();
+            size_t i = 0;
+            for (size_t l = 0; l < A.names.size(); l++) if (A.names[l].what == "input") { if (at[l].data) at[l].put(0, 0, q.words[4 + i]); i++; }
+            for (size_t w = 4 + inputs; w < q.words.size(); w += 4) { at[q.words[w]].put((int)q.words[w + 1], 0, q.words[w + 2]); at[q.words[w]].put((int)q.words[w + 1], 1, q.words[w + 3]); }
+            bool stopped = false;
+            for (uint32_t c = 0; c < q.words[0] && !stopped; c++) {
+                ack.put(0, 0, c == 0 && q.words[2]);
+                if (!A.inputs[0]) { for (auto &x : cores) x.drive(dirt); for (auto &x : buses) x.drive(dirt, mode == 3); }     // nothing goes by during the reset
+                s->settle();
+                at_once += same[0].word(0, 0) && same[1].word(0, 0) && same[2].word(0, 0);
+                longs += over.word(0, 0) && c_last.word(0, 0); long_puts += long_put.word(0, 0) && long_last.word(0, 0);
+                s->edge();
+                stopped = q.words[1] && stop.word(0, 0);
+            }
+            a.words.push_back(stopped);
+            for (size_t l = 0; l < A.names.size(); l++) if (A.names[l].what == "status") for (int j = 0; 32 * j < at[l].bits; j++) a.words.push_back(at[l].word(0, j));
+            a.head.cycles = at[A.line.at("u_logic/now")].word(0, 0) - 1u;
+            for (int h = 0; h < 4; h++) halves[h] += half[h].word(0, 0) != 0;
+        } else {
+            for (size_t i = 0; i < q.words.size(); i += 2) for (int j = 0; 32 * j < at[q.words[i]].bits; j++) a.words.push_back(at[q.words[i]].word((int)q.words[i + 1], j));
+            if (spoil) spoil(q, a);
+        }
+        return a;
+    };
+    struct Count { long tried, harmless, seen, without, expected, missed; } count[KINDS] = {};
+    long full = 0, bad = 0;
+    uint64_t kinds[2] = {};
+    int c, d, k, open_n[130] = {};
+    svLogicVecVal stats[650] = {};
+    try {
+        A.ask = get;
+        A.start(NTILES + 2, NTILES, 0x7fffffff, 0x7fffffff, -1);
+        pk_run(0x7fffffff, 0);
+        A.inputs[2] = 0x7fffffff;
+        A.run(20, false, false);
+        A.cycle = (uint32_t)A.now_of("u_logic/now") - 1; A.inputs[0] = 0;
+        while (A.cycle < cycles) {
+            for (int b = 0; b < 2; b++) {
+                int w, x;
+                pk_need(b, &w, &x);
+                while (w-- > 0) pk_give_ready(b, (long long)(mode == 3 ? ~0ull : dice() | dice()));
+                while (x-- > 0) pk_give_delay(b, one_in(3) ? 0 : (int)(dice() % 30));
+            }
+            A.every = one_in(4) ? -8 : one_in(3) ? -1000 : -60;
+            const auto agents_before = A.agent;
+            std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> fresh;
+            spoil = [&](const Message &q, Message &a) { for (auto &p : find(q, a)) fresh[{p.ring, p.slot}] = {a.words.begin() + (long)p.at, a.words.begin() + (long)(p.at + p.words)}; };
+            const uint64_t full0 = A.why[FULL];
+            A.stop(&c, &d, &k, open_n, stats);                              // Broken: a false alarm
+            full += A.why[FULL] != full0;
+            for (int a = 0; a < A.agents; a++) {
+                const uint64_t e = A.now_of(a == 0 ? "u_logic/u_mem/err" : a == 1 ? "u_logic/u_mmio/err" : "u_logic/t" + std::to_string(a - 2) + "/err");
+                errors += e != 0; kinds[a > 1] |= e;
+            }
+            spoil = nullptr;
+            bool lost = false;
+            for (int b = 0; b < 2; b++) lost |= A.agent[(size_t)b].lost_places;
+            places = lost ? places + 1 : places;
+            if (faults > 0 && !lost && A.stops > 20) {
+                const std::string want = packets();
+                const auto agents_after = A.agent;
+                const auto status = A.status;
+                for (int n = 0; n < 6 && faults > 0; n++) {
+                    const Fault kind = (Fault)(dice() % KINDS);
+                    const auto from = dice;
+                    bool struck = false, unsummed = false, thrown[2], changed = false;
+                    for (int sums = 0; sums < 2; sums++) {                  // the same fault, first without the sums of the rings
+                        dice = from; A.agent = agents_before; A.ring_sums = sums; struck = unsummed = false;
+                        if (kind >= SUM) {
+                            std::vector<size_t> w;
+                            for (size_t l = 0; l < A.names.size(); l++) {
+                                const std::string &x = A.names[l].name, e = x.substr(x.rfind('/') + 1);
+                                if (kind == SUM ? e == "sum" : e == "c_wp" || e == "d_wp" || e == "ep") w.push_back(l);
+                            }
+                            const size_t l = w[dice() % w.size()], x = A.status_at[l];
+                            if (kind == SUM) A.status[x + dice() % 2] ^= 1u << dice() % 32; else A.status[x] = (A.status[x] + (kind == MORE ? 1 : ~0u)) & (uint32_t)low(A.names[l].width);
+                            struck = true;
+                        } else spoil = [&](const Message &q, Message &a) { if (!struck) struck = strike(kind, q, a, unsummed); };
+                        thrown[sums] = false;
+                        pk_stop_begins((int)A.cycle);
+                        try { A.collect(open_n, stats); } catch (Broken &) { thrown[sums] = true; }
+                        if (!thrown[sums]) changed = packets() != want;
+                        spoil = nullptr; A.status = status;
+                    }
+                    A.agent = agents_after;
+                    if (!struck) continue;
+                    faults--;
+                    Count &x = count[kind];
+                    x.tried++;
+                    x.without += thrown[0];
+                    if (thrown[1]) x.seen++; else if (!changed) x.harmless++; else if (unsummed) x.expected++; else { x.missed++; bad = 1; }
+                }
+            }
+            for (auto &f : fresh) { auto &x = lap[0][f.first]; if (!x.empty()) lap[1][f.first] = x; x = f.second; }      // now what was read is one lap old for the next one
+        }
+    } catch (Broken &x) { printf("FALSE ALARM at cycle %u: %s\n", A.cycle, x.text.c_str()); bad = 1; }
+    printf("%s mode %d seed %s: %u cycles, %llu stops, %llu records summed, %llu sums compared | in the traffic: %ld stops with an error, %ld messages of a core and %ld of a bus too long, %ld answers in the cycle of the request, "
+           "%ld stops with a full ring, stops halfway through a message C %ld D %ld, request %ld, answer %ld, %ld stops after CAPACITY, kinds of error: buses %llx, cores %llx\n", bad ? "BAD" : "GOOD", mode, argv[2], A.cycle, (unsigned long long)A.stops,
+           (unsigned long long)A.summed, (unsigned long long)A.compared, errors, longs, long_puts, at_once, full, halves[0], halves[1], halves[2], halves[3], places, (unsigned long long)kinds[0], (unsigned long long)kinds[1]);
+    if (atol(argv[4])) for (int i = 0; i < KINDS; i++) printf("  FAULT %s | tried %ld | seen %ld | seen without the sums %ld | nothing changes for UVM %ld | in a message too long, not summed %ld | MISSED %ld\n",
+        KIND[i], count[i].tried, count[i].seen, count[i].without, count[i].harmless, count[i].expected, count[i].missed);
+    return (int)bad;
+}

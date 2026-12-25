@@ -16,7 +16,7 @@ inline uint64_t two(const uint32_t *w) { return w[0] | (uint64_t)w[1] << 32; }
 inline uint64_t tile_record(uint64_t s, const uint32_t *h, const uint32_t *data) {
     const uint32_t mask = h[1] >> 9 & 255;
     if (!(h[2] >> 18 & 1)) for (int j = 0; j < 8; j++) if (mask >> j & 1) s = add64(s, two(data + 2 * j));      // bit 82: longer than 8 beats, words not summed
-    return add32(add64(s, two(h)), h[2]);
+    return add64(add32(s, h[2]), two(h));
 }
 // Request of a bus: head of 88 bits, 8 banks of 72 bits {mask, data}. The words went by from the bank of the address on.
 inline uint64_t request(const uint32_t *h, const uint32_t *banks) {
@@ -24,9 +24,9 @@ inline uint64_t request(const uint32_t *h, const uint32_t *banks) {
     const uint32_t size = h[1] >> 4 & 7, op = h[1] >> 10 & 7, have = h[1] >> 13 & 255, first = h[0] >> 3 & 7;
     if (!(op < 2 && size == 7)) for (uint32_t i = 0; i < 8; i++) {
         const uint32_t b = (first + i) & 7;
-        if (have >> b & 1) s = add8(add64(s, two(banks + 3 * b)), banks[3 * b + 2]);
+        if (have >> b & 1) s = add64(add8(s, banks[3 * b + 2]), two(banks + 3 * b));
     }
-    return add32(add64(s, two(h)), h[2]);
+    return add64(add32(s, h[2]), two(h));
 }
 inline uint64_t bus_record(uint64_t s, const uint32_t *event, const uint32_t *h, const uint32_t *banks) { return add64(add64(s, request(h, banks)), two(event)); }
 }  // namespace ring_sum

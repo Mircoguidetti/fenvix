@@ -1,4 +1,5 @@
 // The sum of one ring of records: a CRC of 64 bits, kept while the records are written, that the host makes again from what it reads.
+// Each head and each {mask, data} goes in from its highest bit down, so that wrong bits that are near in the memory are near in the sum too.
 // Polynomial x^64 + x^4 + x^3 + x + 1, primitive (check_sum.py). It starts from the name of the ring and never goes back to it, so it also says
 // how many records there were, in what order, and in which ring. The host may compare it only at a stop, with the pointer of that same stop.
 package pk_sum_pkg;
@@ -32,7 +33,7 @@ module pk_ring_sum import pk_sum_pkg::*; #(parameter logic [7:0] RING = 0) (
   always_ff @(posedge clock) begin
     if (beat) run <= words;
     if (reset) sum <= {NAME, id, RING};
-    else if (last) sum <= add32(add64(over ? sum : words, head[63:0]), {13'd0, head[82:64]});
+    else if (last) sum <= add64(add32(over ? sum : words, {13'd0, head[82:64]}), head[63:0]);
   end
 endmodule
 
@@ -52,8 +53,8 @@ module pk_bus_sum import pk_sum_pkg::*; #(parameter int SLOTS_LOG = 6) (
 );
   logic [63:0] run;
   logic [63:0] request [1 << SLOTS_LOG];
-  wire  [63:0] words = add8(add64(first ? 64'd0 : run, word[63:0]), word[71:64]);
-  wire  [63:0] closed = add32(add64(over ? 64'd0 : words, head[63:0]), {8'd0, head[87:64]});
+  wire  [63:0] words = add64(add8(first ? 64'd0 : run, word[71:64]), word[63:0]);
+  wire  [63:0] closed = add64(add32(over ? 64'd0 : words, {8'd0, head[87:64]}), head[63:0]);
   wire  [63:0] stored = request[slot];
   always_ff @(posedge clock) begin
     if (beat) run <= words;
