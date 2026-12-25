@@ -14,7 +14,7 @@ Parole usate: **cassetta** è la memoria dove un core riceve i dati dalle altre 
 | Scelta | Perché |
 | --- | --- |
 | Le modifiche ai file veri stanno in un file solo, `lab/rtl-fpga/fewer-bram/graft.patch`; `try_copy.sh` fa una copia del repository, ci mette il lavoro dell'orologio com'è sul suo ramo, applica le modifiche e lancia le prove **vere** da lì. I due punti di partenza sono in `base.txt` | nessun file vero cambia prima dell'innesto, e quello che si prova ha già l'orologio dentro |
-| Se il lavoro dell'orologio cambia ancora, il file si rifà sopra la versione nuova e **prima** di innestare si ripetono sulla copia le prove 1, 3, 4, 5, 6 e 7 dei file cambiati | un file nato sulla versione vecchia non si applica più (visto in revisione), e corretto a mano non sarebbe quello provato |
+| Se il lavoro dell'orologio cambia ancora, il file si rifà sopra la versione nuova e **prima** di innestare si ripetono sulla copia le prove dei file cambiati, dalla 1 alla 8 | un file nato sulla versione vecchia non si applica più (visto in revisione), e corretto a mano non sarebbe quello provato |
 | Due parti: circuito e prove del circuito subito; comandi AWS dopo, sulla stessa copia | l'orologio cambia gli stessi comandi AWS: farli sulla versione vecchia vorrebbe dire farli due volte |
 | Il core di K1 resta in una copia ferma, `cl-v4-exchange/frozen/k1/` | serve per il confronto a ogni ciclo |
 
@@ -34,7 +34,7 @@ Parole usate: **cassetta** è la memoria dove un core riceve i dati dalle altre 
 | 3. 256 passano, 257 no | un core che mette in coda 256 valori prima che la raccolta ne tolga uno, e uno che ne mette 257: il caricatore rifiuta il secondo, e caricato di forza accende l'errore "coda piena" del circuito. Un caricatore che crede in 512 posti si ferma quando legge i 256 del circuito. Guasto: caricatore lasciato a 512 |
 | 4. stesso posto, stesso ciclo | l'attributo non cambia la simulazione, quindi questa prova da sola sul codice direbbe poco. Si fa due volte: sul codice, e **sulla rete che esce da Yosys** con la cassetta nelle LUT, affiancate con ingressi a caso (consegna e `XRCV` sullo stesso posto nello stesso ciclo). Si conta quante volte è successo. Guasto: vale il valore nuovo |
 | 5. guasti | `guasti4.py` e `run_faults.py` interi, più i nuovi. `CAS_STYLE` e `XF` persi per strada a ogni livello non cambiano la simulazione: li cerca `form.py`, che legge il circuito intero con Yosys e guarda la forma di ogni core |
-| 6. spazio e percorso | `space_large.py` e `space.py` con le due forme: al più 4 Block RAM per core con la cassetta nelle LUT, 4,5 con quella di oggi. I percorsi della cassetta si misurano a parte, perché il peggiore del core è molto più lungo e li nasconderebbe; guasto: una moltiplicazione subito dopo. Le LUT usate come memoria si contano a parte, sulle 474.024 libere |
+| 6. spazio e percorso | `space_large.py` e `space.py` con le due forme: al più 4 Block RAM per core con la cassetta nelle LUT, 4,5 con quella di oggi. I percorsi della cassetta si misurano a parte, perché il peggiore del core è molto più lungo e li nasconderebbe; guasto: una moltiplicazione subito dopo. A 324 core Block RAM e LUT sotto il 90 %, contate in due modi: è un limite della prova. Con la coda da 512 le LUT arrivano a circa il 90,5 %: se la prova 2 obbliga a quella, si scrive e basta. Le LUT usate come memoria si contano a parte, sulle 474.024 libere |
 
 Quelle lunghe su GitHub Actions, al massimo 4 macchine insieme, dal ramo di questo thread.
 
@@ -43,18 +43,18 @@ Quelle lunghe su GitHub Actions, al massimo 4 macchine insieme, dal ramo di ques
 - **Il conto dello spazio segue la forma:** Block RAM 4,5 o 4 per core più 102. Con 4 il limite delle Block RAM sale a 385 core, e lì le LUT non bastano più: quindi si contano anche le LUT, con i numeri di `space_large.py`, e si ferma chi supera quelle libere.
 - **I rapporti contano la forma nella rete costruita:** dove sta la cassetta di ogni core (Block RAM o LUT) e quanti posti ha la coda (dai bit dei suoi puntatori). Se è diversa da quella chiesta è un errore, e la regola non decide. Guasto: il valore copiato dal comando.
 - `prova_design.py --taglia` guarda anche queste due cose, prima di pagare.
-- **Memoria di Vivado:** i rapporti scrivono il picco che Vivado dichiara nel suo log e la memoria libera più bassa vista sulla macchina. Un arresto per memoria finita si riconosce dal registro del sistema e dal codice di uscita, e ha un esito suo, diverso da "tempo finito" e da "non ci sta".
+- **Memoria di Vivado:** i rapporti scrivono il picco che Vivado dichiara nel suo log e la memoria libera più bassa vista sulla macchina. Un arresto per memoria finita lo dice il registro del sistema (processo ucciso per memoria); la conferma è "exited with status 137" in `build.log`. Il codice di uscita da solo non basta: il programma del kit AWS esce con 1 per ogni errore di Vivado, e il 137 di fuori viene dal tempo massimo. Ha un esito suo, diverso da "tempo finito" e da "non ci sta". Nella prova si uccide il Vivado finto sotto il programma vero del kit; un tempo finito deve restare tempo finito.
 
 ## 5. Ordine
 1. Parte in copia, con l'orologio dentro: circuito e prove 1-6, revisione pulita.
 2. Comandi AWS sulla stessa copia, prove 7 e 8, revisione pulita.
-3. Domanda al coordinatore. Dopo la risposta: copia rifatta sui file veri di quel momento, prove ripetute lì se qualcosa è cambiato, poi innesto e di nuovo 1, 3, 5 e 7 sui file veri.
-4. Comandi della sintesi (18 × 18, 32.768 parole, memoria in 1 core su 4, 210 MHz): al coordinatore, non a Mirco.
+3. Domanda al coordinatore. Dopo la risposta: copia rifatta sui file veri di quel momento, prove ripetute lì se qualcosa è cambiato, poi innesto e di nuovo 1, 3, 5, 7 e 8 sui file veri.
+4. Comandi della sintesi (18 × 18, 32.768 parole, memoria in 1 core su 4, 210 MHz, `FNX_CASSETTA=lut`, `FNX_CODA=256`, o 512 se lo dice la prova 2): al coordinatore, non a Mirco.
 
 ## Che cosa può andare storto
 | Rischio | Come ci si accorge |
 | --- | --- |
-| Vivado non segue l'attributo e mette la cassetta altrove | i rapporti contano la forma: è un errore scritto. Il clock si legge lo stesso |
+| Vivado non segue l'attributo e mette la cassetta altrove | i rapporti contano la forma: è un errore scritto e la regola non decide. Il clock resta scritto nella riga `FNX|regola|finale` dei rapporti |
 | Un programma vero supera 200 posti | prova 2: la coda resta 512, e basta cambiare un valore nel comando |
 | La cassetta nelle LUT allunga il percorso | prova 6: i suoi percorsi misurati a parte, limite 2 % |
 | Le prove guardano ancora il core vecchio | i guasti messi nel file vero (`fault_in_real_file.py`) |
@@ -66,3 +66,4 @@ Non si fa: coda da 128 (guadagna 1,7 punti e Rocket ha già usato 100 posti), me
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | gstack `plan-eng-review` ([01](gstack/01-plan-eng-review.md)) | 0 | 1 | 3 | 0 | da correggere: con la coda da 256 la prova 1 avrebbe bocciato un circuito giusto |
 | 1 | revisore esterno ([01b](gstack/01b-revisore-esterno.md)) | 0 | 0 | 3 | 3 | pulito; medi e bassi corretti |
+| 2 | revisore esterno nuovo ([02](gstack/02-revisore-esterno.md)) | 0 | 0 | 1 | 3 | **pulito**; medio e bassi corretti, si rileggono con la revisione del circuito |
