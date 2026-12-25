@@ -46,3 +46,9 @@ g3_force_constant|constant_read|k|k.v|tb_k.sv|||fatal output mask written by the
 g3_idle|idle|i1|i1.v|tb_i1.sv|||same
 g3_idle_arbiter|idle|a5|a5.v|tb_a5.sv|||same
 g3_idle_arbiter_flat|idle|a5|a5.v|tb_a5.sv|--public-flat-rw||same
+g3_changes_priority_if|first_changes|pe2|pe2.v|tb_pe2.sv|||same
+g3_changes_casez_valid|first_changes|s1|s1.v|tb_s1.sv|||same
+g3_changes_arbiter|first_changes|s3|s3.v|tb_s3.sv|||same
+g3_changes_fsm|first_changes|fs1|fs1.v|tb_fs1.sv|||same
+g3_changes_fsm_flat|first_changes|fs1|fs1.v|tb_fs1.sv|--public-flat-rw||same
+g3_force_constant_zero|constant_read|fc|fc.v|tb_fc.sv|||fatal output mask written by the bench

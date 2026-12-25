@@ -153,7 +153,7 @@ class Chip:
     def wire(self, n):
         r, w = self.r, self.r.choice(WIDTHS)
         used = set()
-        kind = r.choice(['assign'] * 5 + ['always', 'case', 'sub', 'function'])
+        kind = r.choice(['assign'] * 5 + ['always', 'case', 'sub', 'function', 'priority', 'state'])
         if kind == 'always':
             c, a, b = self.expression(used, 1), self.expression(used, w), self.expression(used, w)
             self.lines.append(f'  reg [{w - 1}:0] {n};\n  always @* begin {n} = {a}; if ({c}) {n} = {b}; end')
@@ -161,6 +161,22 @@ class Chip:
             c, xs = self.index(used, 2), [self.expression(used, w) for _ in range(4)]
             self.lines.append(f'  reg [{w - 1}:0] {n};\n  always @* case ({c}) 2\'d0: {n} = {xs[0]}; 2\'d1: {n} = {xs[1]}; '
                               f'2\'d2: {n} = {xs[2]}; default: {n} = {xs[3]}; endcase')
+        elif kind == 'priority':        # the first request wins: `?:`, `if` or casez
+            q, k = f'q_{n}', r.randint(3, 6)
+            self.lines.append(f'  wire [{k - 1}:0] {q} = {self.expression(used, k)};')
+            xs, form = [self.constant(w) for _ in range(k + 1)], r.randrange(3)
+            if form == 0:
+                self.lines.append(f'  wire [{w - 1}:0] {n} = ' + ' : '.join(f'{q}[{i}] ? {xs[i]}' for i in range(k)) + f' : {xs[k]};')
+            elif form == 1:
+                self.lines.append(f'  reg [{w - 1}:0] {n};\n  always @* ' + ' else '.join(f'if ({q}[{i}]) {n} = {xs[i]};' for i in range(k)) +
+                                  f' else {n} = {xs[k]};')
+            else:
+                self.lines.append(f'  reg [{w - 1}:0] {n};\n  always @* casez ({q}) ' + ' '.join(
+                    f"{k}'b{'?' * (k - 1 - i)}1{'0' * i}: {n} = {xs[i]};" for i in range(k)) + f' default: {n} = {xs[k]}; endcase')
+        elif kind == 'state':           # an output of a state machine: a rest value, then a case on the state
+            s, xs = self.index(used, 2), [self.constant(w) for _ in range(3)]
+            self.lines.append(f'  reg [{w - 1}:0] {n};\n  always @* begin {n} = {xs[0]}; case ({s}) 2\'d0: {n} = {xs[1]}; '
+                              f'2\'d1: if ({self.expression(used, 1)}) {n} = {xs[2]}; default: ; endcase end')
         elif kind == 'sub':
             w, a, b = 8, self.expression(used, 8), self.expression(used, 8)
             self.lines.append(f'  wire [7:0] {n};\n  fz_sub s_{n} (.clk(clk), .a({a}), .b({b}), .y({n}));')

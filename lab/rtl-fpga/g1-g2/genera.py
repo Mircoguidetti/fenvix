@@ -1043,13 +1043,17 @@ def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
 
 
 def comb_at_zero(chip, wrapper, forms, top, clock, inputs, outputs, first, zeros):
-    """[late copies, kept outputs, reduced outputs] of the wrapper whose outputs do at time 0 what the chip's do.
+    """[late copies, kept outputs, reduced outputs, outputs that change another number of times] of the wrapper whose outputs do at time 0 what the chip's do.
     wrapper(late, kept, reduced) -> its text; forms: the sets of late copies to try, first the one of the chip's source.
     For each one, first as it is, then with a change for each output that differs:
     - it changes only in the chip: kept as a net. Verilator joins a net to its readers when it is simple logic, and a
       joined net does not change at time 0;
     - it changes only in the wrapper: with `~|x` in place of `x == 0` (zeros: the outputs that have one). The FNX-IR has
-      one form for the two, and in Verilator 5.054 only the second one changes at time 0. The outputs must have the same
+      one form for the two, and in Verilator 5.054 only the second one changes at time 0.
+    If none is the same, the first wrapper with the right values where each output changes as many times as in the chip built
+    with another optimization (-fno-dfg, -fno-gate, --public-flat-rw): then the chip alone has no fixed number either. A
+    `case` or a chain of `?:` does this. With every input tied to a constant (Verilator then computes the chip's logic while
+    it builds) any number is taken. Another value always stops. The outputs must have the same
     values and the same changes, with inputs tied to a constant, with a value in their declaration and with one given in
     an `initial`, with Verilator's default options, with --public-flat-rw (cocotb) and with --no-timing. The DPI
     functions here are small ones that give the first values (`first`: [(name, width, value)], in their order)."""
@@ -1108,7 +1112,8 @@ int fnxg_{top}_ciclo(void *, ...) {{ return 1; }}
         kinds = [(), ('--public-flat-rw',), ('--no-timing',)]
         want = [run('chip', [chip], *x) for x in kinds]
         kinds, want = zip(*((x, y) for x, y in zip(kinds, want) if y is not None))
-        different = []
+        different, near = [], None
+        free = [y for y in (run('chip', [chip], x) for x in ('-fno-dfg', '-fno-gate')) if y] + list(want)
         for k, (late, step) in enumerate((x, step) for x in forms for step in range(3)):
             if step == 0:
                 kept, reduced = set(), set()
@@ -1120,11 +1125,17 @@ int fnxg_{top}_ciclo(void *, ...) {{ return 1; }}
             open(g, 'w', errors='surrogateescape').write(wrapper(late, kept, reduced))
             got = [run(f'wrapper_{k}', [g, os.path.join(d, 'stub.cpp')], *x) for x in kinds]
             if got == list(want):
-                return [sorted(late), sorted(kept), sorted(reduced)]
+                return [sorted(late), sorted(kept), sorted(reduced), []]
+            if near is None and all(b in {y[i] for y in free} or b.startswith('constant') and b.split()[2] == free[0][i].split()[2]
+                                    for v in got for i, b in enumerate(v)):
+                near = [sorted(late), sorted(kept), sorted(reduced),
+                        sorted({a.split()[1] for u, v in zip(want, got) for a, b in zip(u, v) if a != b})]
             other = [(a.split(), b.split()) for u, v in zip(want, got) for a, b in zip(u, v) if a != b]
             more = {a[1] for a, b in other if b[-1] == '0'}
             less = {a[1] for a, b in other if a[-1] == '0'} & zeros
             different = [f'{a} / {b}{f" with {x[0]}" if x else ""}' for x, u, v in zip(kinds, want, got) for a, b in zip(u, v) if a != b]
+        if near:
+            return near
         raise ErroreGuscio(f'computed outputs at time 0, chip / wrapper: {"; ".join(different[:4])} (form not proven)')
 
 
@@ -1991,7 +2002,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
               f'(force): the logic of the chip that reads it is not in the wrapper");' for n, _w, t, v in uscite
               if t == 'reg' and v in by_name and value[n] != n]
         # and a constant output: the converter has put its value in the logic
-        r += [f'  always @({n}) if ($realtime > 0 && {n} !== {w}\'h{v:x}) $fatal(1, "guscio {top}: output {n} written by the bench '
+        r += [f'  always @({n}) if ({"$realtime > 0 && " if behind.get(n, "constant") != "constant" else ""}{n} !== {w}\'h{v:x}) $fatal(1, "guscio {top}: output {n} written by the bench '
               f'(force): the logic of the chip that reads it is not in the wrapper");' for n, w, t, v in uscite if t == 'const']
     # al tempo 0 il guscio non riscrive le uscite (hanno già il valore iniziale nella dichiarazione): controlla che
     # valgano quello del motore, così una scrittura del banco al tempo 0 fatta prima di questo `initial` lo ferma
@@ -2179,7 +2190,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     def wrapper(late=(), kept=(), reduced=()):
         return testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati, esito_confronto,
                         direttive, case_tenuti, interni, at_zero, cone, hidden, late, kept, reduced)
-    late, kept, reduced = (), (), ()
+    late, kept, reduced, other = (), (), (), ()
     if cone:
         given = [(n, w, inizi[n]) for n, w, t, _v in uscite if t == 'reg'] + \
             [(n, w, f.regs[v]['init'] if t == 'reg' else 0) for n, w, t, v in hidden]
@@ -2188,7 +2199,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
         for x in ({n for n, path in copies.items() if path in interni['initial']}, set(), set(copies)):
             if x not in forms:
                 forms.append(x)
-        late, kept, reduced = _in_a_child(lambda: comb_at_zero(chip, wrapper, forms, top, f.clock, [(n, w) for n, w, _x in ingressi],
+        late, kept, reduced, other = _in_a_child(lambda: comb_at_zero(chip, wrapper, forms, top, f.clock, [(n, w) for n, w, _x in ingressi],
                                                       [n for n, _w, t, _v in uscite if t in ('comb', 'const')], given,
                                                       {n for n, _w, t, v in uscite if t == 'comb' and cone.zeros_before(v)}), ErroreGuscio)
     testo_g = wrapper(late, kept, reduced)
@@ -2209,7 +2220,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            f'{[u[0] for u in uscite if u[2] == "const"]}; a X (--senza): {[u[0] for u in uscite if u[2] == "x"]}',
            'outputs computed in the wrapper (cone.py): ' +
            (f'{[u[0] for u in uscite if u[2] == "comb"]}: {cone.size()}; first values given in the `initial`: '
-            f'{late}; outputs kept as nets: {kept}; with `~|x` for `x == 0`: {reduced}' if cone else 'none'),
+            f'{late}; outputs kept as nets: {kept}; with `~|x` for `x == 0`: {reduced}; whose number of changes at time 0 can be another one (RISULTATI-g3.md, limit 3): {other}' if cone else 'none'),
            f'porte signed: {sorted(n for n, (s, _r) in porte_v.items() if s)}; intervalli diversi da [w-1:0]: '
            f'{sorted(n for n, (_s, r) in porte_v.items() if r and r != (larghezze[n] - 1, 0))}',
            (f'uscite che cambiano con = nel chip (e nel guscio): {sorted(set(bloccanti) & {u[0] for u in uscite if u[2] == "reg"})}'

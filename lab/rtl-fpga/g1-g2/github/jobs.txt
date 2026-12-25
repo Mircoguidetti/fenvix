@@ -6,7 +6,7 @@ suite pico
 suite vecchio
 suite nomi nomi-rotto
 suite largo largo-piu segno x lettore
-comb 100:139
+comb 500:539
 comb 140:179
 comb 180:219
 comb 220:259
