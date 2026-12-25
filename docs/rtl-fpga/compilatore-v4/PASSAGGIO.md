@@ -2,10 +2,10 @@
 
 **In breve.** La prima parte del compilatore e i lotti sono chiusi e revisionati. Il lavoro che resta, A3, è far scrivere al compilatore il programma vero del core v4: `XRCV`, scadenze, formato v4, e le prove sul circuito. **A3 non parte da solo:** aspetta l'innesto A delle memorie da file e il via di Mirco.
 
-Parole usate: **core v4** è il nostro processore dentro la FPGA; **lotto** è un gruppo di parole mandato insieme a un'altra FPGA; **scadenza** è di quanti cicli un lotto può arrivare dopo l'inizio del ciclo del chip che lo usa; **cassetta** è la piccola memoria di ogni core dove arrivano le parole delle altre FPGA; **`XSEND`** e **`XRCV`** sono le istruzioni che mandano e leggono quelle parole; **X** è quanto dura lo scambio; **periodo** è quanti cicli di clock servono per un ciclo del chip.
+Parole usate: **core v4** è il nostro processore dentro la FPGA; **lotto** è un gruppo di parole mandato insieme a un'altra FPGA; **scadenza** è di quanti cicli un lotto può arrivare dopo l'inizio del ciclo del chip che lo usa; **cassetta** è la piccola memoria di ogni core dove arrivano le parole da fuori: dalle altre FPGA e dall'host, cioè gli ingressi del chip; **`XSEND`** e **`XRCV`** sono le istruzioni che mandano e leggono quelle parole; **X** è quanto dura lo scambio; **periodo** è quanti cicli di clock servono per un ciclo del chip.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** quello che è chiuso (revisioni in `gstack/`, da 10 a 38b; numeri in `RISULTATI-compilatore-v4.md` e `RISULTATI-lotti-invii.md`). Limiti, formato e file citati qui sono stati letti nel codice e nei documenti del ramo il 25/12/2026.
+- **Verificato:** quello che è chiuso (revisioni in `gstack/`, fino a 39b; numeri in `RISULTATI-compilatore-v4.md` e `RISULTATI-lotti-invii.md`). Limiti, formato e file citati qui sono stati letti nel codice e nei documenti del ramo il 25/12/2026.
 - **NON verificato:** i giorni di A3 sono STIMATI. X fra FPGA vere è STIMATO: nessuna prova con più FPGA su AWS. Nessun programma di questo compilatore è mai girato in formato v4 con più FPGA: è proprio A3. Lo stato degli altri lavori cambia ogni giorno: va riletto prima di partire.
 
 ## 1. Che cosa è chiuso
@@ -20,7 +20,7 @@ Con `--exchange` il compilatore scrive il programma v2 di prima **più** `NOME.b
 
 ## 2. Da dove parte A3
 1. **Il via di Mirco:** il 25/12 ha chiesto di non far partire niente di nuovo da questo account; A3 lo fa una sessione dell'altro.
-2. **L'innesto A delle memorie da file** (modifiche 1, 2 e 3) dev'essere sul ramo comune `claude/agenti`, tutto in un solo push. Cambia `compila4.py`, `fronte.py`, `coverage_check.py` e `mutants.txt`, gli stessi file di A3. Regole: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-memorie.md` §1. Quel foglio dice anche che cosa fare se un giorno dopo la chiusura dei lotti l'innesto non è pronto: A3 parte lo stesso e la modifica 2 si riporta dopo. Lo decide il coordinatore, non chi fa A3.
+2. **L'innesto A delle memorie da file** (modifiche 1, 2 e 3) dev'essere sul ramo comune `claude/agenti`, tutto in un solo push. Cambia gli stessi file di A3: `compila4.py`, `fronte.py`, `documento.py`, `prove.py`, `test_batches.py`, `coverage_check.py`, `mutants.txt` e `rules_batches.txt` (elenco: `lab/rtl-fpga/memory-images/ported/2-compiler.patch`). Regole: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-memorie.md` §1. Quel foglio dice anche che cosa fare se un giorno dopo la chiusura dei lotti l'innesto non è pronto: A3 parte lo stesso e la modifica 2 si riporta dopo. Lo decide il coordinatore, non chi fa A3.
 3. Si parte dal ramo comune **dopo** l'innesto, non da `claude/project-thread-4rvlj8`.
 4. **Se serve cambiare un file della modifica 5, ci si ferma e si chiede al coordinatore:** prima entra la 5. L'elenco è nelle righe `+++` di `lab/rtl-fpga/memory-images/ported/5-core-v4-lane.patch`; ci sono fra gli altri `ISA-v4.md`, `isa-v4/modello_v4.py`, `core-v4/modello/carica4.py`, `core-v4/prove4.py` e `lane-compiler/compile_lane.py`.
 
@@ -36,7 +36,7 @@ La scelta del core è fatta: core v4 (229,9 MHz nella sintesi di prova, `docs/rt
 **Codice che esiste già, da usare e non riscrivere:**
 | Serve per | File in `lab/rtl-fpga/` |
 | --- | --- |
-| grafo con `XSEND` e `XRCV`, scadenze, periodo, controllo a parte | `quota-scambio/`: `rete.py`, `scambio.py`, `verifica.py`, `controlla.py` |
+| grafo con `XSEND` e `XRCV`, scadenze, periodo, controllo a parte | `quota-scambio/`: `rete.py`, `scambio.py`, `verifica.py`, `controlla.py`. **Fatti solo per 8 FPGA** (trappole, §6) |
 | modello Python v4 | `isa-v4/modello_v4.py` |
 | caricatore con i limiti, modello C++ | `core-v4/modello/`: `carica4.py`, `motore4.py`, `motore4.cpp` |
 | circuito vero in Verilator, F macchine | `core-v4/banco/rtl4.py` |
@@ -47,7 +47,7 @@ La scelta del core è fatta: core v4 (229,9 MHz nella sintesi di prova, `docs/rt
 
 ## 4. I passi, in ordine
 0. **Un piano corto e rivisto** (skill `plan-eng-review` più revisore esterno), prima del codice: questo foglio non è un piano approvato.
-1. **`XRCV` nel calendario.** Un `XRCV` per parola, in un core che la legge; agli altri lettori della stessa FPGA va con `SEND`. La cassetta ha 256 posti.
+1. **`XRCV` nel calendario, anche per gli ingressi del chip** (arrivano dall'host nella stessa cassetta: `chip4.py` lo fa già con una FPGA). Un `XRCV` per parola, in un core che la legge; agli altri lettori della stessa FPGA va con `SEND`. La cassetta ha 256 posti. **Di uno stesso lotto un core riceve al più 16 parole**, le altre entrano da un altro core e arrivano con `SEND` (ISA §9, PROGETTO §4): `scambio.entrate` non lo fa.
 2. **Lotti con le scadenze.** Chi manda e chi riceve si accordano. La regola dell'ISA §5.4: ultimo `XSEND` + L + X ≤ periodo + scadenza. I lotti di oggi sono come scadenza 0.
 3. **Ordine delle `voci`:** quello in cui partono i loro `XSEND`. Oggi è già così; va tenuto quando cambiano i tagli.
 4. **Scelta fra i candidati** sul periodo, con `XRCV` e scadenze dentro.
@@ -80,26 +80,31 @@ Consiglio: arrivare presto a un chip piccolo con 2 FPGA, scadenze 0, che gira su
 
 **Limiti** (`LIMITI` e i controlli in `core-v4/modello/carica4.py`; i parametri del circuito possono essere diversi)
 - Per FPGA e per verso: 1.024 righe da 64 byte contando le copie (Q = 2) e 64 lotti. Contano anche i lotti dell'host.
-- Un lotto: 255 righe. Raccolta: 4.096 passi, e mai più passi del periodo. Coda degli `XSEND`: 512 valori, da provare con il caricatore.
-- Cassetta: 256 posti per core. Nel Rocket di quota-scambio il caso peggiore usa 250 posti su 256 e 252 registri di rete su 256: **si è già vicini al bordo.**
+- Un lotto: 255 righe. Raccolta: 4.096 passi, e mai più passi del periodo. **Consegna: 4.096 passi (`NCON`): il compilatore oggi non la controlla**, va aggiunta. Coda degli `XSEND`: 512 valori, da provare con il caricatore.
+- Cassetta: 256 posti per core. Nel Rocket di quota-scambio 252 registri di rete su 256 sono usati, e i posti arrivano a 250, che è il tetto messo in `scambio.py`: **si è già vicini al bordo.**
 - Con costo 0 e tante righe (vicino al 98 % delle 1.024) il taglio può aggiungere righe e far rifiutare un chip: limite scritto in `LEGGIMI.md`.
 - Con costo maggiore di 0 la ricerca dei tagli cresce con il quadrato dei cicli con invii: 4.000 cicli, 687 MB.
+
+**Codice da riusare**
+- `quota-scambio/scambio.py` ha `F = 8` fisso, e `rete.py` L = 14. Con 2 FPGA si ferma (`IndexError`). Mettere `scambio.F = 2` da fuori non basta: va cambiato anche il valore di serie `quali=range(F)` di `calendari`. La cartella non si modifica: o si cambiano tutti e due da fuori, o si copiano le funzioni che servono nel compilatore.
+- La sua libreria `lista.cpp` va compilata a parte e indicata con `QUOTA_LISTA` (`quota-scambio/LEGGIMI.md`).
 
 **Prove**
 - **Guasti e `mutants.txt` contengono il testo esatto delle righe di codice.** Cambiata una riga, il guasto non entra più e va riscritto. Va fatto subito, non alla fine.
 - Un cambiamento che nessuna prova vede le fa girare tutte, quasi 5 minuti l'uno: prima si prova da solo, con un tempo massimo.
 - Le prove dei cambiamenti copiano la cartella: mentre girano non si toccano i `.py`.
 - `golden.txt`: i casi nuovi si aggiungono, i vecchi non si rigenerano per farli passare.
-- `lane-compiler` usa `tempi.py` di qui e ha le impronte dei nostri file in `lane-compiler/sources.txt`: se cambiano, le sue prove si fermano finché non si rifanno. Le impronte si riscrivono solo dopo le prove.
+- `lane-compiler` usa `tempi.py` di qui e tiene le impronte dei nostri file in `lane-compiler/sources.txt`. **Nessuna prova se ne accorge da sola:** si lancia a mano `python sources.py check` in quella cartella. Oggi dice già che molti nostri file sono cambiati: le rifà l'innesto A. Se A3 cambia `tempi.py`, si rifanno le prove della corsia e solo dopo le impronte.
 - Il core v4 ha un difetto noto: dopo una corsa senza passi di raccolta serve un **reset prima di ogni caricamento** (PROGETTO-core-v4 §5).
 
 **GitHub Actions**
 - `.github/workflows/compiler-v4.yml` parte solo dal ramo `claude/project-thread-4rvlj8`, e solo quando cambia `lab/rtl-fpga/compilatore-v4/github/run.txt`. **La sessione nuova scrive lì il nome del suo ramo.**
 - Un push nuovo con `run.txt` cambiato cancella la corsa in corso. Prima si corregge tutto, poi si lancia una volta.
 - I log sono pubblici, e non ci sono file da scaricare: il risultato è nelle righe stampate. Le macchine sono in comune con gli altri lavori.
+- Il permesso c'è: Mirco il 24/12 ha detto sì alle macchine gratuite senza chiedere ogni volta (`PIANO-compilatore-v4.md` §4). Vale più della riga di `CLAUDE.md` sui minuti di Actions. Mai macchine a pagamento.
 
 **Ambiente**
-- Strumenti: `bash lab/rtl-fpga/installa.sh`, poi le righe "Uso" di `lab/rtl-fpga/compilatore-v4/LEGGIMI.md` (kahypar 1.3.7, numpy 2.2.6).
+- Strumenti: `bash lab/rtl-fpga/installa.sh`, poi le righe "Uso" di `lab/rtl-fpga/compilatore-v4/LEGGIMI.md` (kahypar 1.3.7, numpy 2.2.6). Per il Rocket serve anche `lab/rtl-fpga/installa-rocket.sh`.
 - I file grandi, Rocket a 64 core e lr10 compilati, non sono nel repository: si rifanno.
 - `unfinished/` è una copia vecchia: non si usa e non si cancella senza il sì di Mirco.
 

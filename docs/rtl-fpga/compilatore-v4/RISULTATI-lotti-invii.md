@@ -31,7 +31,7 @@ Piano: `PIANO-lotti-invii.md`. Codice e uso: `lab/rtl-fpga/compilatore-v4/LEGGIM
 | L1 | Senza `--exchange` contro la prima parte | **passa**: 563 casi su 563 uguali, tolto l'elenco scritto di cose nuove (`ADDED` in `golden.py`); la prima parte è quella del commit `5714919c`; e 170 circuiti uguali con X = 0 e costo e K a caso |
 | L2 | 1.000 circuiti a caso eseguiti, F 1-8, registri pochi, X fino a 3.000 | **passa**: 829 eseguiti e uguali all'interprete, 156 rifiutati come senza `--exchange`, 15 senza stato vivo. Programma diverso da quello di oggi in 726; un rimedio dei registri parte con gli invii presto in 107. 200 circuiti anche dalla riga di comando: 174 programmi e lotti uguali, 25 rifiuti uguali, 1 senza stato vivo |
 | L3 | Scambi ricostruiti solo dai lotti | **passa**, sugli stessi circuiti |
-| L4 | Tagli contro tutti i tagli possibili | **passa**: 3.000 su 3.000 i migliori. Tagliando ogni coppia per conto suo si finirebbe prima in 134 casi su 969, di più del 5 % in 68. Un caso su quattro ha lotti al più di 1 o 2 righe: in 223 un lotto troppo lungo si evita tagliando. In 140 casi con più di un gruppo i cicli con invii sono da 20 a 40. Un caso su sei usa i numeri più grandi che le opzioni accettano (9 decimali, quasi 1.000 cicli per riga) |
+| L4 | Tagli contro tutti i tagli possibili | **passa**: 3.000 su 3.000 i migliori. Tagliando ogni coppia per conto suo si finirebbe prima in 128 casi su 894, di più del 5 % in 66. Un caso su quattro ha lotti al più di 1 o 2 righe: in 308 un lotto troppo lungo si evita tagliando. In 140 casi con più di un gruppo i cicli con invii sono da 20 a 40. Un caso su sei usa i numeri più grandi che le opzioni accettano (9 decimali, quasi 1.000 cicli per riga) |
 | L5 | Periodo mai più lungo di quello del programma di oggi | **passa**: mai, nemmeno sul chip del giro 1 dove al primo colpo ci sta solo il calendario che manda presto. Più corto in 699; in 23 di questi si sono spostati anche gli alberi. Quello di chi riparte appena può, che non decide la scelta, è più lungo in 52 (di più del 3 % in 7) e più corto in 496 |
 | L6 | Raccolta: `_raccolta` del caricatore v4 | **passa**: stessi passi e stesse code in 3.000 casi, e sui lotti veri. In 745 la coda è ancora piena nel Vcycle dopo |
 | L7 | Periodo di chi riparte appena può, contro una simulazione | **passa**: 1.500 su 1.500; in 1.046 lo decide un giro di più FPGA |
@@ -111,5 +111,9 @@ La prova: `controlla_misure` del caricatore accetta un core costruito con quella
   Non si corregge perché serve insieme una coppia oltre 8.160 parole e un'FPGA oltre circa il 98 % del tetto, mentre i chip misurati sono al 27 %; la ricerca esatta è quella che finiva la memoria. Se un chip vero ci arriva, si sceglie il taglio con meno righe fra quelli con gli stessi gruppi.
 - **Il taglio con costo 0 e tanti cicli (basso di tutti e due)** non era guardato da nessuna prova: aggiunti i casi e il guasto.
 
+### Rilettura finale (rapporti 39 e 39b)
+- **Foglio di passaggio e ultime modifiche: puliti per tutti e due.** gstack 0/0/3/4, revisore esterno 0/0/1/7 (critici/alti/medi/bassi), tutti corretti. I medi erano nel foglio.
+- **Con costo 0 le prove dei tagli non andavano oltre 4 gruppi (basso):** un limite messo apposta a 4 passava. Ora K arriva a 7, in 14 casi servono più di 4 gruppi, e lo stesso limite fa fallire la prova.
+
 ## 5. Cosa resta
-`XRCV`, scadenze e formato v4: aspettano il risultato della sintesi di prova. Con le scadenze i tagli dei lotti e l'ordine delle voci si rivedono.
+`XRCV`, scadenze e formato v4: li fa A3, che aspetta l'innesto A delle memorie da file e il via di Mirco (`PASSAGGIO.md` §2). Con le scadenze i tagli dei lotti e l'ordine delle voci si rivedono.
