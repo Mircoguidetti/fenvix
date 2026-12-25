@@ -1,6 +1,6 @@
 # Prove più severe per lr10: risultati (25/12/2026)
 
-**Le prove nuove vedono 97,2 % dei guasti che contano (176 su 181); il traguardo era il 90 %.** Sono 200 guasti mai guardati prima; le prove di prima, sugli stessi, ne vedevano il 77,3 % (140). **lr10 intero passa: 20.000 stati a caso, 0 differenze.** Dei 33 guasti che nessuna prova vedeva, 15 non cambiano niente nel chip e 18 sì; le prove nuove ora ne vedono 17 su 18. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
+**Le prove nuove vedono il 97,2 % dei guasti che contano (176 su 181); il traguardo era il 90 %.** Sono 200 guasti mai guardati prima; le prove di prima, sugli stessi, ne vedevano il 77,3 % (140). **lr10 intero passa: 20.000 stati a caso, 0 differenze.** Dei 33 guasti che nessuna prova vedeva, 15 non cambiano niente nel chip e 18 sì; le prove nuove ora ne vedono 17 su 18. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione di chip più veloci di Verilator, a startup di chip. Qui nessun numero di mercato: queste prove servono a non vendere un risultato sbagliato.
 
