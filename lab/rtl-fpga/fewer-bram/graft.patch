@@ -948,7 +948,7 @@ index 00000000..29ed6e8e
 +  end
 +endmodule
 diff --git a/lab/rtl-fpga/cl-v4-exchange/run_faults.py b/lab/rtl-fpga/cl-v4-exchange/run_faults.py
-index f09e2fab..240a95ba 100644
+index f09e2fab..53bc1aad 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/run_faults.py
 +++ b/lab/rtl-fpga/cl-v4-exchange/run_faults.py
 @@ -111,6 +111,21 @@ FAULTS += [('queue', K, 'pair-e2', a, b, c) for a, b, c in (
@@ -960,7 +960,7 @@ index f09e2fab..240a95ba 100644
 +    ('x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_r[XB-1:0]]', 'the head of the queue one cycle late, 256 places'),
 +    ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[{1\'b0, x_w[XB-2:0]}] <= vu[15:0]', 'only half of the queue, 256 places'),
 +    ("e_piena = x_we && (x_w - x_r) == (XB+1)'(XF)", "e_piena = x_we && (x_w - x_r) >= (XB+1)'(XF / 2)", 'the queue full at half'),
-+    ("e_piena = x_we && (x_w - x_r) == (XB+1)'(XF)", "e_piena = x_we && (x_w - x_r) == (XB+1)'(512)", 'full at 512 places whatever they are'))]
++    ("e_piena = x_we && (x_w - x_r) == (XB+1)'(XF)", "e_piena = 1'b0", 'the full queue is not seen'))]
 +FAULTS += [('mailbox', K, 'pair-k1', a, b, c) for a, b, c in (
 +    ('cas_q <= cas[k_ra]', 'cas_q <= k_we && k_wa == k_ra ? (attivo ? cw_d : h_wd[15:0]) : cas[k_ra]', 'the mailbox gives the value written in that cycle'),
 +    ('{s1_imm[5 +: CB-1], s1_par}', '{s1_imm[5 +: CB-1], !s1_par}', 'the other copy of the mailbox'),
@@ -1047,7 +1047,7 @@ index 964325c3..2761cf4b 100644
          exe, seeds, cycles = (bridge.reset_exe(), 2 if quick else 24, 4000000 if quick else 10000000) if group == 'reset' else (bridge.port_exe(), 1 if quick else 4, 1000000 if quick else 5000000)
          res = list(pool.map(bridge.bench, *zip(*[(exe, s, cycles) for s in range(seeds)][k::n]))) if range(seeds)[k::n] else []
 diff --git a/lab/rtl-fpga/cl-v4-exchange/sources.txt b/lab/rtl-fpga/cl-v4-exchange/sources.txt
-index ddf8bf83..1f5ac2d7 100644
+index 2378d89a..7526ae0f 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/sources.txt
 +++ b/lab/rtl-fpga/cl-v4-exchange/sources.txt
 @@ -5,11 +5,11 @@ cl core-v4/rtl/fnx4.vlt 5076fab51bebaa27b401684615c56504cbd7cd498c62511b63815b0e
@@ -1107,8 +1107,8 @@ index ddf8bf83..1f5ac2d7 100644
  bench core-v4/banco/banco4.cpp fdcacc370fa90a70831967e26b988b85bcb577f905ba2af8522fad9b09297756
  bench core-v4-shell/stima_yosys.py 03a329fa47a0e4154c351be7961cff51453bc70ca07b5c187549210f90c68f2b
  bench core-v4-shell/tempi_yosys.py a07055e04d38a2d58704ccdbebe0ac2df1de9e45003d78e8f9f1b7e74d65ebbf
--bench core-v4-shell/regola.py ec6c63484e1ed9b217c0d28e0f017fa092c9e0c295355555dc447dbfbd9571c2
-+bench core-v4-shell/regola.py 6c62a9262bb1529a0ac41b0c0db925cee28cd7d3ffe82c34eb5611aad68ab39d
+-bench core-v4-shell/regola.py f33dc3a0a41f47400b6498a29296ccb7ee5fca61a7515e9ba63a068295732607
++bench core-v4-shell/regola.py 83d87f22ef6d2a719659634667dbad92adb06ac062511d86ba5de235942c2d2b
  bench core-v4-shell/sorgenti.txt 24ed8cd72be7e0182296f939e529a0675949f3c64383e0e5435f0e25d5e7c518
 -bench core-v4-shell/aws/prova_rapporti.py 087df7fad41b27b4fcfb8828490f4681b8062346eebeaf17dbd82d5b4e998b11
 +bench core-v4-shell/aws/prova_rapporti.py ad0207c2f553db9ad01e438e1c2a4e2b3c580fe61d64b82ab771e72e72308185
@@ -1319,10 +1319,10 @@ index 912ca0b2..3434163e 100644
      def count(name):
          size, fault = jobs[name]
 diff --git a/lab/rtl-fpga/cl-v4-merge/space_large.py b/lab/rtl-fpga/cl-v4-merge/space_large.py
-index b0300e3d..c0bed133 100644
+index b0300e3d..bf8ce7f0 100644
 --- a/lab/rtl-fpga/cl-v4-merge/space_large.py
 +++ b/lab/rtl-fpga/cl-v4-merge/space_large.py
-@@ -1,30 +1,36 @@
+@@ -1,31 +1,38 @@
  #!/usr/bin/env python3
  """K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
 -   space_large.py [--save] [--processes 3]        about 20 minutes; rc 1 if the two ways do not agree
@@ -1331,7 +1331,9 @@ index b0300e3d..c0bed133 100644
  First way: every piece synthesized alone, times how many there are, plus what is left of the whole CL 2 x 2 when its pieces are taken away. The collection
  and the delivery grow with the cores: they are measured with 64 and 128, and the straight line goes on (it must give back the delivery with 32 and the
  collection with 256; Yosys has no memory left for the delivery with 256). Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
- must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange is outside the CL: it is added to both.
+-must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange is outside the CL: it is added to both.
++must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange and the
++crossing between the clocks are outside the CL: they are added to both.
  The memories do not depend on the way Yosys chooses the LUTs, so there the two ways must be equal."""
  import argparse
 +import functools
@@ -1359,11 +1361,13 @@ index b0300e3d..c0bed133 100644
  AGREE = 0.05                                                        # how far the two ways may be on the LUTs
  V4 = stima.V4
 -P = {'core': (V4, 'fnx4_core', ''), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
+-     'exchange': (V4, 'exchange_shell', ''), 'pass 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2')}
 +P = {'core': (V4, 'fnx4_core', ''), 'core, queue of 256': (V4, 'fnx4_core', '-GXF=256'), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
-      'exchange': (V4, 'exchange_shell', ''), 'pass 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2')}
++     'exchange': (V4, 'exchange_shell', ''), 'crossing': (V4, 'fnxk_crossing', '-GCROSSING=1'), 'pass 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2')}
  FEW, MANY, BACK = (3, 3), (5, 5), ((2, 2), (4, 4))                  # whole CLs: the two of the line, and those that it must give back
  for x, y in sorted((FEW, MANY, *BACK)):
-@@ -43,16 +49,17 @@ for piece, module in CENTRAL.items():
+     P[f'CL {x} x {y}'] = (V4, 'fnx_cl', f'-GNX={x} -GNY={y}')
+@@ -43,16 +50,17 @@ for piece, module in CENTRAL.items():
          P[f'{piece} {n}'] = (V4, module, f'-GN={n} -GDT=2')
  
  
@@ -1384,7 +1388,7 @@ index b0300e3d..c0bed133 100644
  
  
  def add(*terms):
-@@ -63,14 +70,16 @@ def main():
+@@ -63,14 +71,16 @@ def main():
      a = argparse.ArgumentParser()
      a.add_argument('--save', action='store_true')
      a.add_argument('--processes', type=int, default=3)
@@ -1403,7 +1407,23 @@ index b0300e3d..c0bed133 100644
                    f'{"":24s}' + ''.join(f'{k:>10s}' for k in CHIP)], []
      row = lambda n, v: f'{n:24s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
      lines += [row(n, r[n]) for n in P]
-@@ -120,25 +129,38 @@ def main():
+@@ -85,6 +95,7 @@ def main():
+         lines.append(f'the line of the {piece} gives the one with {n} cores back: LUT {100 * off:+.1f} %, BRAM36 {back["BRAM36"]:g} instead of {true["BRAM36"]:g}')
+         if abs(off) > AGREE or any(abs(back[k] - true[k]) > 1e-9 for k in ('BRAM36', 'URAM')):
+             bad.append(f'the line does not give the {piece} with {n} cores back')
++    outside = (1, r['exchange']), (1, r['crossing'])
+     pieces = lambda x, y: ((x * y, r[f'node of {x}']), (1, r[f'pass {x} x {y}']), *((1, r[f'{p} {x * y}'] if x * y == 4 else central(p, x * y)) for p in CENTRAL))
+     left = add((1, r['CL 2 x 2']), (-4, r['core']), *((-n, v) for n, v in pieces(2, 2)))
+     whole = lambda size: r[f'CL {size[0]} x {size[1]}']
+@@ -113,32 +124,45 @@ def main():
+         for name, (words, every) in MEMORY.items():
+             mem = -(-n // every) if every == 1 else n // every       # as dividi4.posti_memoria: N // every places
+             change = fewer(n, mem, words)
+-            ways = add((n, r['core']), *pieces(x, y), (1, left), (1, r['exchange']), (1, change)), add((1, line(n)), (1, r['exchange']), (1, change))
++            ways = add((n, r['core']), *pieces(x, y), (1, left), *outside, (1, change)), add((1, line(n)), *outside, (1, change))
+             say = lambda v: ', '.join(f'{k} {v[k]:.0f} = {100 * v[k] / CHIP[k]:.1f} %' for k in CHIP)
+             lines.append(f'{x} x {y} = {n} cores, {name} ({mem} cores): {say(ways[0])}; second way {say(ways[1])}')
+             if abs(ways[0]['LUT'] / ways[1]['LUT'] - 1) > AGREE:
                  bad.append(f'{n} cores, {name}: the two ways are {100 * (ways[0]["LUT"] / ways[1]["LUT"] - 1):+.1f} % apart on the LUTs')
              if any(abs(ways[0][k] - ways[1][k]) > 1e-9 for k in ('BRAM36', 'URAM')):
                  bad.append(f'{n} cores, {name}: the two ways do not have the same memories')
@@ -1419,17 +1439,18 @@ index b0300e3d..c0bed133 100644
 -    # `lancia.sh` stops when these block RAMs are not there, and does not look at the LUTs
 -    launch = lambda n: 4.5 * n + 102
 -    most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'])
-+    # what `lancia.sh` counts
-+    queue, mailbox = (str(a.fewer), 'lut') if a.fewer else ('512', 'bram')
-+    launch = lambda n: dict(BRAM36=fai_aws.BRAM_CORE[mailbox] * n + fai_aws.BRAM_FISSE, LUT=fai_aws.LUT_CORE[queue, mailbox] * n + fai_aws.LUT_FISSE)
-+    most = max(n for n in range(1, 2049) if all(launch(n)[k] <= CHIP[k] for k in ('BRAM36', 'LUT')))
-     there = add((1, line(most)), (1, r['exchange']))
+-    there = add((1, line(most)), (1, r['exchange']))
 -    lines.append(f'the largest that `lancia.sh` lets through, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
 -    if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)) or there['LUT'] > CHIP['LUT']:
 -        bad.append('the count of `lancia.sh` is not this one, or the LUTs end before the block RAMs')
 -    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs and {CHIP["URAM"]} URAMs that the shell leaves free, counted by Vivado on 24/12')
++    # what `lancia.sh` counts
++    queue, mailbox = (str(a.fewer), 'lut') if a.fewer else ('512', 'bram')
++    launch = lambda n: dict(BRAM36=fai_aws.BRAM_CORE[mailbox] * n + fai_aws.BRAM_FISSE, LUT=fai_aws.LUT_CORE[queue, mailbox] * n + fai_aws.LUT_FISSE)
++    most = max(n for n in range(1, 2049) if all(launch(n)[k] <= CHIP[k] for k in ('BRAM36', 'LUT')))
++    there = add((1, line(most)), *outside)
 +    lines.append(f'the largest that fits, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
-+    whole_line = lambda n: add((1, line(n)), (1, r['exchange']))
++    whole_line = lambda n: add((1, line(n)), *outside)
 +    if any(abs(whole_line(n)['BRAM36'] - launch(n)['BRAM36']) > 1e-9 for n in (4, 256, most)) or CHIP['LUT'] != fai_aws.LUT_LIBERE:
 +        bad.append('the count of `lancia.sh` is not this one')
 +    off = [100 * (launch(n)['LUT'] / whole_line(n)['LUT'] - 1) for n in (256, 324, most)]
@@ -1452,7 +1473,7 @@ index b0300e3d..c0bed133 100644
      sys.exit(bool(bad))
  
 diff --git a/lab/rtl-fpga/core-v4-shell/LEGGIMI.md b/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
-index 3a9322de..0be6c4ff 100644
+index 172cf57e..4b45b0c3 100644
 --- a/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
 +++ b/lab/rtl-fpga/core-v4-shell/LEGGIMI.md
 @@ -12,7 +12,7 @@ Il core v4 (`../core-v4`) dentro la CL della fase 3, per sapere da Vivado quanto
@@ -1478,7 +1499,7 @@ index 3a9322de..0be6c4ff 100644
 -| `FNX_KIT_BASE=<kit> python3 aws/prova_design.py` | la cartella che Vivado leggerebbe, aperta con Yosys: lo scambio c'è, l'anello no, e core, parole e maschera nella rete sono quelli chiesti; 12 errori messi apposta | 1-3 min |
 +| `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto. `TAGLIA="4 2 32768 41 187.5 256 lut"`: core in x, core in y, parole, maschera, MHz dei core, posti nella coda, cassetta | 5 min |
 +| `FNX_KIT_BASE=<kit> python3 aws/prova_design.py` | la cartella che Vivado leggerebbe, aperta con Yosys: lo scambio c'è, l'anello no, e core, parole, maschera, coda e cassetta nella rete sono quelli chiesti; 15 errori messi apposta | 1-3 min |
- | `FNX_KIT_BASE=<kit> python3 aws/prova_clock.py` | gli script veri del kit eseguiti con i comandi di Vivado finti, sul circuito che Yosys legge dagli stessi file: generatore, registro 0x34 e vincoli hanno la frequenza chiesta, e senza i vincoli giusti Vivado si ferma; 16 errori messi apposta e 9 kit cambiati | 2-3 min |
+ | `FNX_KIT_BASE=<kit> python3 aws/prova_clock.py` | gli script veri del kit eseguiti con i comandi di Vivado finti, sul circuito che Yosys legge dagli stessi file: generatore, registro 0x34 e vincoli hanno la frequenza chiesta, e senza i vincoli giusti Vivado si ferma; 16 errori messi apposta e 9 kit (quello di oggi e uno con un altro nome accettati, 7 diversi rifiutati) | 2-3 min |
  | `python3 regola.py --prova` | la regola | 15 s |
  | `FNX_KIT_BASE=<kit> python3 ../cl-v4-merge/memory_mask_check.py` | la maschera delle memorie fatta in due modi, e le URAM contate nel circuito a 64 core. Si rilancia se cambia il top | 12 min |
 @@ -42,14 +42,16 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72
@@ -1488,7 +1509,7 @@ index 3a9322de..0be6c4ff 100644
 -0. **Prima, Claude, gratis.** Con la taglia che si vuole pagare: `python3 aws/prova_design.py --taglia "<core in x> <core in y> <parole> <maschera senza 2048'h>"` (1-2 minuti anche con 266 core). Apre la cartella che Vivado leggerebbe e controlla
 -   lati, parole ed elenco dei core con memoria: i rapporti della corsa non distinguono 4 × 2 da 2 × 4, né le parole fino a 16.384. `lancia.sh` guarda anche che ci stiano: al massimo 342 core (Block RAM) e 800 URAM.
 +0. **Prima, Claude, gratis.** Con la taglia che si vuole pagare: `python3 aws/prova_design.py --taglia "<core in x> <core in y> <parole> <maschera senza 2048'h> <coda> <cassetta>"` (1-2 minuti anche con 266 core). Apre la cartella che Vivado leggerebbe e controlla
-+   lati, parole ed elenco dei core con memoria: i rapporti della corsa non distinguono 4 × 2 da 2 × 4, né le parole fino a 16.384. `lancia.sh` guarda anche che ci stiano: 800 URAM, e core secondo la loro forma: al massimo 342 con la cassetta nelle Block RAM, 385 con la cassetta nelle LUT e la coda da 256, 370 con quella da 512. È il conto di Yosys: vicino al massimo Vivado può non riuscire lo stesso.
++   lati, parole ed elenco dei core con memoria: i rapporti della corsa non distinguono 4 × 2 da 2 × 4, né le parole fino a 16.384. `lancia.sh` guarda anche che ci stiano: 800 URAM, e core secondo la loro forma: al massimo 342 con la cassetta nelle Block RAM, 385 con la cassetta nelle LUT e la coda da 256, 368 con quella da 512. È il conto di Yosys: vicino al massimo Vivado può non riuscire lo stesso.
     E con la frequenza che si vuole: `python3 aws/prova_clock.py --solo "2 2 1024 5 <MHz>"` (la frequenza non dipende dalla taglia, quindi basta una macchina piccola).
  1. **Lancio.** Fra le 18 e le 20 ora italiana: così l'ora limite e l'ultima ora cadono di giorno, il giorno dopo. CloudShell si apre nella regione us-east-1. `<commit>` è quello scritto nel messaggio a Mirco. I comandi con un commit di prima non si usano più.
     ```
@@ -1511,7 +1532,7 @@ index 3a9322de..0be6c4ff 100644
  - Se dice NON RIESCE perché il circuito non è collegato tutto, prima di rifare qualcosa Claude legge le righe `FNX|instradamento`: con 0 collegamenti in errore può essere solo il modo in cui Vivado conta i fili della shell di AWS (non si può verificare senza Vivado).
  - Se il programma dice che i numeri mancano o sono parziali, la sintesi non si rifà: Claude legge le righe `FNX|rapporti_errore` e i numeri che ci sono, e decide con gstack.
 diff --git a/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py b/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
-index cc3ba889..2a5bff85 100644
+index cc3ba889..2ea21851 100644
 --- a/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
 +++ b/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
 @@ -29,16 +29,25 @@ CARTELLE10 = 'lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rt
@@ -1521,7 +1542,7 @@ index cc3ba889..2a5bff85 100644
 +# spazio che serve, da Yosys: per ogni core e una volta sola. Block RAM: cassetta nelle Block RAM o nelle LUT. LUT: secondo la coda e la cassetta.
 +# cl-v4-merge/space_large.py controlla che siano quelli che misura lui
 +BRAM_CORE, BRAM_FISSE = {'bram': 4.5, 'lut': 4}, 102
-+LUT_CORE, LUT_FISSE = {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}, 28000
++LUT_CORE, LUT_FISSE = {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}, 31000
 +LUT_LIBERE = 1034432                                            # che la shell di AWS ci lascia, contate da Vivado il 24/12
 +
  # la taglia della macchina da costruire: qui non ci sono valori di serie, perché una sintesi pagata con quelli sbagliati è da rifare
@@ -1744,7 +1765,7 @@ index cc3ba889..2a5bff85 100644
      for {set j 0} {(($m >> $k) & 1) && $j < $dati} {incr j} { lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/g_mem.mem_reg_uram_$j" } }
    return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
  proc get_pins {args} { return pin }
-@@ -360,16 +415,27 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
+@@ -360,16 +415,28 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
  ''', 1),
          ('proc get_clocks {args} { return clk_main_a0 }', 'proc get_clocks {args} { return [lindex $args end] }', 1),
          ('SLACK {return -0.250} REQUIREMENT {return 4.000}', 'SLACK {if {$o eq "s2"} {return 0.100}; return -0.250} REQUIREMENT {return [expr {$o eq "s2" ? 4.000 : 5.333}]}', 1),
@@ -1760,6 +1781,7 @@ index cc3ba889..2a5bff85 100644
 -        ('$T/rapporti_lento $T/pid_finti $T/top', '$T/rapporti_lento $T/vincoli_sbagliati $T/pid_finti $T/top', 1),
 -        ('  [ "${RAPPORTI:-}" = lento ] && touch', '  [ "${VINCOLI:-}" = sbagliati ] && touch $T/vincoli_sbagliati\n  [ "${RAPPORTI:-}" = lento ] && touch', 1),
 -        ('if vuole fino_phys_opt; then', 'if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo\n'
++        ('      [ $M = lenta ] && [ $s = post_place ] && {', '      [ $M = lenta ] && [ $s = post_place ] && { echo "[ 9999.2] Out of memory: Killed process 2 (altro) total-vm:1kB" >> $T/dmesg.log;', 1),
 +        ('      [ $M = fino_phys_opt ] &&', '      [ $M = memoria ] && [ $s = post_opt ] && echo "[ 9999.1] Out of memory: Killed process $$ (vivado) total-vm:70000000kB, anon-rss:62000000kB" >> $T/dmesg.log\n'
 +         '      [ $M = memoria ] || [ $M = uccisa ] && [ $s = post_opt ] && kill -9 $$\n      [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }\n      [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair" >> $LOGF; exit 1; }\n      [ $M = fino_phys_opt ] &&', 1),
 +        ('$T/rapporti_lento $T/pid_finti $T/top', '$T/rapporti_lento $T/vincoli_sbagliati $T/forma_sbagliata $T/pid_finti $T/top', 1),
@@ -1778,7 +1800,7 @@ index cc3ba889..2a5bff85 100644
           '  ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi\n'
           'if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core\n'
           '  ha mmcm "FNX|build_errore|ERROR: [Place 30-718]"; non_ha mmcm "cascade of the MMCM on"; righe_giuste mmcm; fatto mmcm; fi\n'
-@@ -382,7 +448,7 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
+@@ -382,7 +449,7 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
          ('FNX|file|11 file', f'FNX|file|{N} file', 1),
          # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
          ('fatto() { [', '''verdict() { local want A=$RADICE/''' + MIO + '''
@@ -1787,7 +1809,7 @@ index cc3ba889..2a5bff85 100644
    cp $C/console $C/console-x.txt
    got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
    # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
-@@ -405,7 +471,9 @@ fatto() { verdict $1; [''', 1),
+@@ -405,7 +472,9 @@ fatto() { verdict $1; [''', 1),
           """  read -r N CON D <<<"$(python3 -c 'import sys; x, y, w = map(int, sys.argv[1:4]); print(x * y, bin(int(sys.argv[4][6:], 16)).count("1"), max(1, w // 16384))' $CX $CY $PAROLE $MASCHERA)"\n"""
           '  ha passa "FNX|taglia|$CX x $CY core|$PAROLE parole|maschera ${MASCHERA#*h}"\n'
           '  ha passa "FNX|taglia_costruita|chiesti $N core, $CON con la memoria di $PAROLE parole|contati $N core, $CON con la memoria, $((N + CON*D)) URAM"\n'
@@ -1798,17 +1820,17 @@ index cc3ba889..2a5bff85 100644
           '  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"\n'
           '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
           '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
-@@ -418,7 +486,7 @@ fatto() { verdict $1; [''', 1),
+@@ -418,7 +487,7 @@ fatto() { verdict $1; [''', 1),
          ('s/^SIM_MAX_MIN=.*/SIM_MAX_MIN=0.1/; ', '', 1),
          ('MODO_SIM=lenta ', '', 1),
          ('  ha tempi "FNX|sim|esito=TEMPO_SCADUTO|codice=124|"; ha tempi "FNX|sim_ultima|AVANZAMENTO|ops=403/8077"\n', '', 1),
 -        ('FNX|tempi|post_place|"', 'FNX|tempi|post_place"', 1),
-+        ('FNX|tempi|post_place|"', 'FNX|tempi|post_place"; non_ha tempi "memoria_finita"', 1),
++        ('FNX|tempi|post_place|"', 'FNX|tempi|post_place"; ha tempi "FNX|memoria_finita|build|"; non_ha tempi "build|memoria_finita"', 1),
          ('"|sim=PASS|build=codice_0|"; righe_giuste rapporti_tempo', '"min|build=codice_0|"; righe_giuste rapporti_tempo', 1),
          ('FNX|tempi|post_route.VIOLATED|wns_ns=-0.250', 'FNX|tempi|post_route.VIOLATED', 1),
          ('FNX|tempi|post_phys_opt|"', 'FNX|tempi|post_phys_opt"', 2),
 diff --git a/lab/rtl-fpga/core-v4-shell/aws/lancia.sh b/lab/rtl-fpga/core-v4-shell/aws/lancia.sh
-index 6549d72d..a9fbbacd 100644
+index 6549d72d..26e1b346 100644
 --- a/lab/rtl-fpga/core-v4-shell/aws/lancia.sh
 +++ b/lab/rtl-fpga/core-v4-shell/aws/lancia.sh
 @@ -4,6 +4,7 @@
@@ -1848,7 +1870,7 @@ index 6549d72d..a9fbbacd 100644
 -    bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
 +    coda, cassetta = v['FNX_CODA'], v['FNX_CASSETTA']
 +    per_core = {'bram': 4.5, 'lut': 4}[cassetta]          # Yosys: cl-v4-merge/space_large.py controlla questi numeri
-+    bram, lut = per_core * x * y + 102, {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}[coda, cassetta] * x * y + 28000
++    bram, lut = per_core * x * y + 102, {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}[coda, cassetta] * x * y + 31000
      bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
 -    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
 -print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
@@ -2353,7 +2375,7 @@ index 469eaf1c..9f82e0da 100644
  pulisci; echo terminated > $T/stato; echo None > $T/console_latest
  printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=3|errori=0\n' > $T/console_salvata
 diff --git a/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh b/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh
-index 7cb95c91..c5c060b2 100644
+index 7cb95c91..6e4f2122 100644
 --- a/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh
 +++ b/lab/rtl-fpga/core-v4-shell/aws/test_macchina.sh
 @@ -7,7 +7,7 @@
@@ -2381,10 +2403,12 @@ index 7cb95c91..c5c060b2 100644
      [ -f $T/vincoli_sbagliati ] && { echo "FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks" >> $LOGF; echo "ERROR: [Common 17-39] finto"; exit 1; }
      sed -n "s/^fnxk_check_or_stop \([0-9.]*\) {\(.*\)}$/FNXK CROSSING OK (\2): cores at \1 MHz/p" synth_fnx_cl_f2.tcl build_level_1_cl.tcl >> $LOGF
      K=$CL_DIR/build/checkpoints; R=$CL_DIR/build/reports; mkdir -p $K $R
-@@ -83,6 +85,8 @@ case "$SRC" in
+@@ -82,7 +84,9 @@ case "$SRC" in
+     for s in post_synth post_link post_opt post_place post_phys_opt; do
        echo "DCP $s" > $K/fnx_cl_f2.$BUILD_TAG.$s.dcp
        [ $s = post_opt ] && printf 'Slack (VIOLATED) :        -0.312ns  (required time - arrival time)\n' > $R/fnx_cl_f2.$BUILD_TAG.post_opt_timing.rpt
-       [ $M = lenta ] && [ $s = post_place ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
+-      [ $M = lenta ] && [ $s = post_place ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
++      [ $M = lenta ] && [ $s = post_place ] && { echo "[ 9999.2] Out of memory: Killed process 2 (altro) total-vm:1kB" >> $T/dmesg.log; sleep 600 & echo $! >> $T/pid_finti; wait; }
 +      [ $M = memoria ] && [ $s = post_opt ] && echo "[ 9999.1] Out of memory: Killed process $$ (vivado) total-vm:70000000kB, anon-rss:62000000kB" >> $T/dmesg.log
 +      [ $M = memoria ] || [ $M = uccisa ] && [ $s = post_opt ] && kill -9 $$
        [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }
@@ -2471,7 +2495,7 @@ index 7cb95c91..c5c060b2 100644
    REPO=$R2 MODO_BUILD=lenta corri tempi
    ha tempi "FNX|build|tempo_scaduto|"; ha tempi "dcp: post_synth post_link post_opt post_place"
 -  ha tempi "FNX|tempi|post_place"; non_ha tempi "rapporti_manca|post_synth"
-+  ha tempi "FNX|tempi|post_place"; non_ha tempi "memoria_finita"; non_ha tempi "rapporti_manca|post_synth"
++  ha tempi "FNX|tempi|post_place"; ha tempi "FNX|memoria_finita|build|"; non_ha tempi "build|memoria_finita"; non_ha tempi "rapporti_manca|post_synth"
    ha tempi "FNX|slack|fnx_cl_f2.fnx.post_opt_timing.rpt|Slack (VIOLATED) : -0.312ns"
    # solo i processi finti di questa prova (pid in pid_finti), mai altri (rilievo B1, giro 2)
    vivi=$(for p in $(cat $T/pid_finti 2>/dev/null); do ps -o stat= -p $p 2>/dev/null | grep -qv Z && echo $p; done)   # gli zombie (già morti) non contano
@@ -2540,10 +2564,10 @@ index 4bbd207e..b88142ec 100644
  OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
  # quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli
 diff --git a/lab/rtl-fpga/core-v4-shell/regola.py b/lab/rtl-fpga/core-v4-shell/regola.py
-index aff48552..cbc09744 100644
+index 5aaa46ed..cd031a7a 100644
 --- a/lab/rtl-fpga/core-v4-shell/regola.py
 +++ b/lab/rtl-fpga/core-v4-shell/regola.py
-@@ -229,6 +229,15 @@ def fingerprint(text):
+@@ -230,6 +230,15 @@ def fingerprint(text):
  EXTRA = {'memoria': 'memoria nelle URAM {} MHz', 'clock': 'chiesti {} MHz', 'aws': 'clock di AWS {} MHz', 'passaggio': 'passaggio fra i due clock {}'}     # not in every run
  
  
@@ -2559,7 +2583,7 @@ index aff48552..cbc09744 100644
  def read_run(text):
      """(verdict or None if the numbers decide, [S, oggi, scambio, host, and what the run has of EXTRA, as name=value] or None, why)"""
      as_it_is, text = text, as_printed(text)
-@@ -263,6 +272,8 @@ def read_run(text):
+@@ -264,6 +273,8 @@ def read_run(text):
              raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
          x = next((x for x in of('regola', 'finale') if x[-1].startswith('post_route')), [''])
          v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
@@ -2568,7 +2592,7 @@ index aff48552..cbc09744 100644
          if 'S' not in v or v['errori'] != '0':
              raise Unreadable('il circuito c\'è, ma i suoi numeri mancano o sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia '
                               'la sintesi: decide Claude con gstack')
-@@ -287,6 +298,9 @@ def read_run(text):
+@@ -291,6 +302,9 @@ def read_run(text):
          return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
      if unrouted:
          return FAILED, None, 'il circuito instradato non è collegato tutto'
@@ -2578,7 +2602,7 @@ index aff48552..cbc09744 100644
      return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
  
  
-@@ -308,8 +322,8 @@ def from_run(text, repeats):
+@@ -312,8 +326,8 @@ def from_run(text, repeats):
      which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
      head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
      # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
@@ -2589,7 +2613,7 @@ index aff48552..cbc09744 100644
      cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
      if cores - {64} and verdict != NO_NUMBERS:
          named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
-@@ -449,6 +463,15 @@ def check_runs():
+@@ -457,6 +471,15 @@ def check_runs():
          assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
      wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
      assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
