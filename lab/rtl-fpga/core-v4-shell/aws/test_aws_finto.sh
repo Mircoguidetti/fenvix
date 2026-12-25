@@ -186,7 +186,7 @@ if [ -f "$UD" ]; then
   IFS=';' read -ra CC <<<"$IMP"
   for c in "${CC[@]}"; do read -r h f <<<"$c"; [ -n "${f:-}" ] || continue; n=$((n+1))
     [ "$(sha256sum $RADICE/$f | cut -c1-64)" = "$h" ] || { echo "ERRATO: impronta di $f"; ok=0; }; done
-  [ $n = 15 ] || { echo "ERRATO: $n impronte invece di 15"; ok=0; }
+  [ $n = 21 ] || { echo "ERRATO: $n impronte invece di 21"; ok=0; }
 else echo "MANCA: user-data ($O)"; ok=0; fi
 # caso 13: disco gp3 da 200 GB nella richiesta
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri bash $QUI/lancia.sh 2>&1)
@@ -211,11 +211,24 @@ pulisci; printf 'FNX|INIZIO|x\nFNX|ERRORE|sulla_macchina.sh mancante o diverso d
 O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "la corsa si è fermata subito" ferma-subito
 controlla "$O" "FNX|ERRORE|sulla_macchina.sh mancante" ferma-subito; [ $rc = 1 ] || { echo "ERRATO (ferma-subito): codice $rc"; ok=0; }
 # caso 16: tetto oltre il limite dell'allarme -> si ferma prima di chiamare AWS (copia del repo con un altro tetto.sh)
-R2=$T/repo; mkdir -p $R2; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
+R2=$T/repo; mkdir -p $R2; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
 sed -i 's/^TETTO_MIN=.*/TETTO_MIN=1445/' $R2/lab/rtl-fpga/core-v4-shell/aws/tetto.sh
 pulisci; O=$(AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$R2 bash $QUI/lancia.sh 2>&1); rc=$?
 controlla "$O" "oltre il limite dell'allarme" tetto-lungo; [ $rc = 1 ] || { echo "ERRATO (tetto-lungo): codice $rc"; ok=0; }
 [ -s $T/chiamate.log ] && { echo "ERRATO (tetto-lungo): chiamato aws"; ok=0; }
+# caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
+# blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
+X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
+for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc; do
+  rm -rf $R2/lab; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
+  case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
+    anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; ponte) cp $X/cl-v4-exchange/frozen/before/fnx4_cl.sv $R2/$S/rtl/;;
+    core) cp $X/cl-v4-exchange/frozen/before/fnx4_core.sv $R2/lab/rtl-fpga/core-v4/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;;
+    skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;; esac
+  pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$R2 bash $QUI/lancia.sh 2>&1); rc=$?
+  if [ $c = giusto ]; then controlla "$O" "lo scambio vero c'è, l'anello no" circuito-$c; controlla "$O" "CORSA PARTITA" circuito-$c
+  else controlla "$O" "non accendo niente" circuito-$c; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] || { echo "ERRATO (circuito-$c): codice $rc, o chiamato aws"; ok=0; }; fi
+done
 # caso 17: raccogli.sh con la macchina già cancellata: --latest non dà più niente, la console salvata sì -> riassunto
 pulisci; echo terminated > $T/stato; echo None > $T/console_latest
 printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=3|errori=0\n' > $T/console_salvata

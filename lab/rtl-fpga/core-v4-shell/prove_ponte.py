@@ -25,16 +25,30 @@ import rtl_cl  # noqa: E402
 import test_cl  # noqa: E402
 import test_guasti_cl  # noqa: E402
 
-PONTE = os.path.join(QUI, 'rtl', 'fnx4_cl.sv')
+PONTE = os.path.join(os.environ.get('FNX4CL_RTL', os.path.join(QUI, 'rtl')), 'fnx4_cl.sv')      # another folder: cl-v4-exchange/run_faults.py
+# the machine of phase 3 gets the ports and the parameters that the bridge connects, and leaves the exchange alone, like banco/macchina_finta.sv
+PORTE = '''  output logic        tx_v, input logic tx_pronto,
+  output logic [7:0]  tx_a, output logic [15:0] tx_lotto, tx_corsa, output logic [31:0] tx_k,
+  output logic [7:0]  tx_riga, output logic tx_ultima, output logic [511:0] tx_d,
+  input  logic        rx_v,
+  input  logic [15:0] rx_lotto, rx_corsa, input logic [31:0] rx_k,
+  input  logic [7:0]  rx_riga, input logic rx_ultima, input logic [511:0] rx_d,
+  output logic        cr_v, input logic cr_pronto, output logic [7:0] cr_a, output logic [15:0] cr_lotto,
+  input  logic        cred_v, input logic [15:0] cred_lotto,
+'''
+ZITTE = "  assign {tx_v, tx_a, tx_lotto, tx_corsa, tx_k, tx_riga, tx_ultima, tx_d, cr_v, cr_a, cr_lotto} = '0;\n"
+MISURE = ''.join(f', parameter int {x} = 0' for x in 'DP DT CP XF CN NLOT NAG NRAC NCON NRIGHE P'.split())
 RIT = int(re.search(r'localparam int RIT = (\d+);', open(PONTE).read())[1])
 OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
 # quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli
-RISCRITTI = {'lettura: dato nella corsia sbagliata', 'lettura: riga della battuta dopo uguale', 'rlast una battuta prima', 'arready alto mentre aspetta rready'}
+RISCRITTI = {'lettura: dato nella corsia sbagliata', 'lettura: riga della battuta dopo uguale', 'rlast una battuta prima', 'arready alto mentre aspetta rready',
+             'errori: si spengono tutti'}
 NUOVI = {
     'lettura: dato nella corsia sbagliata': ('p_componi[p_va_corsia[RIT]*64 +: 64]', 'p_componi[p_corsia*64 +: 64]'),
     'lettura: riga della battuta dopo uguale': ("p_riga <= p_riga + 1; p_battuta <= p_battuta + 1;\n                if (aperte_n", "p_battuta <= p_battuta + 1;\n                if (aperte_n"),
     'rlast una battuta prima': ('pcis_rlast = p_uscita == p_len;', 'pcis_rlast = p_uscita + 1 == p_len || p_len == 0;'),
     'arready alto mentre aspetta rready': ('pcis_arready = ps == P_LIBERO && !pcis_awvalid && !rst;', 'pcis_arready = (ps == P_LIBERO || p_rv) && !pcis_awvalid && !rst;'),
+    'errori: si spengono tutti': ('aw_a == OCL_ERRORI) err_spegni = w_d[4:0];', "aw_a == OCL_ERRORI) err_spegni = 5'h1F;"),
     'lettura: risposta presa un ciclo prima': ('if (p_va[RIT]) p_componi[p_va_corsia[RIT]', 'if (p_va[RIT-1]) p_componi[p_va_corsia[RIT-1]'),
     'lettura: corsia fuori finestra non a zero': ("p_va_porta[RIT] ? h_rd : 64'b0", 'h_rd'),
     'lettura: battuta mandata prima che sia intera': ("if (p_va[RIT] && p_va_corsia[RIT] == 3'd7)", "if (p_va[RIT] && p_va_corsia[RIT] == 3'd6)"),
@@ -57,9 +71,12 @@ def macchina_lenta(cartella):
     t = open(os.path.join(rtl.RTL, 'fnx_macchina.sv')).read()
     i = t.index('\n);\n', t.index('\nmodule fnx_macchina #(')) + 4
     corpo = re.sub(r'(?<!\.)\bh_(req|we|addr|wd|ack|rd)\b', r'v_\1', t[i:])
+    testa = t[:i]
+    assert testa.count('parameter int NPREP = 4') == 1 and testa.count('  output logic        o_corre,') == 1
+    testa = testa.replace('parameter int NPREP = 4', 'parameter int NPREP = 4' + MISURE).replace('  output logic        o_corre,', PORTE + '  output logic        o_corre,')
     fuori = os.path.join(cartella, 'fnx_macchina.sv')
     with open(fuori, 'w') as f:
-        f.write(t[:i] + f"""
+        f.write(testa + ZITTE + f"""
   logic [97:0] v_a [1:2];
   logic [64:0] v_r [1:{RIT - 3}];
   logic        v_req, v_we, v_ack;
