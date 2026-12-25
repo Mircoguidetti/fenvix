@@ -83,3 +83,5 @@ Ogni giro ha due revisori: la skill gstack completa e un revisore esterno nuovo,
 | rilettura delle correzioni del giro 8 | 13 | un revisore nuovo con la skill gstack: 0/0/1/3 **pulito** | |
 
 I critici erano tutti nella porta e quasi sempre dello stesso tipo: un accesso perso dalla shell che poteva dare un valore sbagliato senza errore. Per questo c'è anche una prova che perde un accesso in ogni punto dell'apertura e del caricamento. I rilievi provati sono corretti, o scritti qui con il motivo.
+
+Gli ultimi due giri hanno trovato quasi solo frasi e numeri del documento. Per questo le ultime correzioni (la tabella del §3 e tre frasi) non hanno avuto un altro giro uguale: la tabella è stata confrontata da un programma con quello che stampa `tests/credits.py`, e coincide.
