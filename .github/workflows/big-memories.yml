@@ -34,7 +34,6 @@ jobs:
             ~/strumenti/ambiente.sh
             ~/strumenti/src-picorv32
           key: &key big-memories-tools-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}-numpy-2.2.6
-          restore-keys: big-memories-tools-${{ runner.os }}-
       - if: steps.c.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q autoconf bison

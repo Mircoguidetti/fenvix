@@ -11,7 +11,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 2 | revisore esterno B | 0 / 2 / 2 / 1 | **non pulito**; corretti tutti |
 | 3 | revisore esterno C | 0 / 0 / 3 / 3 | **pulito**; corretti tutti |
 | 4 | revisore esterno D | 0 / 0 / 1 / 2 | **pulito**; corretti tutti |
-@ROUND5@
+| 5 | revisore esterno E | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
 
 Nessun giro ha trovato un valore sbagliato.
 
@@ -53,6 +53,16 @@ Nessun giro ha trovato un valore sbagliato.
 
 ## Giro 4
 **Revisore D.** Sulla modifica 2 riscritta per il ramo comune di oggi: 339 circuiti a caso da 1 a 4 FPGA, 172 chip di misura vera, 270 programmi senza memorie grandi uguali prima e dopo. Nessun valore sbagliato.
-1. MEDIO: l'elenco delle prove lasciate fuori non era ancora completo (`test_batches.py`, `prove.py room` e cinque di `g1-g2`). È lo stesso tipo di problema del giro 3, quindi **ho cambiato metodo:** `every_test.py` ora cerca da solo le prove nelle cartelle toccate, e si ferma se una non è né fra quelle da fare né fra quelle lasciate fuori con un motivo. Quattro sono state aggiunte.
+1. MEDIO: l'elenco delle prove lasciate fuori non era ancora completo (`test_batches.py`, `prove.py room` e cinque di `g1-g2`). È lo stesso tipo di problema del giro 3, quindi **ho cambiato metodo:** `every_test.py` ora cerca da solo, dal nome, le prove nelle cartelle toccate, e si ferma se una non è né fra quelle da fare né fra quelle lasciate fuori con un motivo. Quattro sono state aggiunte.
 2. BASSO: `owners_faults.py` leggeva l'elenco dei guasti delle memorie da file nella versione vecchia. **Corretto:** usa quella dell'albero che controlla.
 3. BASSO: una memoria piccola chiamata `m#x`, accanto a una `m` tolta perché inutile, faceva fermare il compilatore della corsia. **Corretto:** sono pezzi solo i nomi che il taglio fa davvero (`m#0.3`). Il caso del revisore ora compila.
+
+## Giro 5
+**Revisore E.** Nessun valore sbagliato; i pezzi riconosciuti dal nome giusti in 81 casi.
+1. MEDIO: la ricerca per nome non vedeva due prove (`mutanti_pacchi.py`, `piegature_raggiunte.py`). **Corretto:** ora cerca le parole in tutto il nome (prova, guasto, mutante, confronto, controllo...). Ne ha trovate altre 12 da spiegare: sono scritte con il motivo. Le due sono fra quelle da rilanciare.
+2. MEDIO: due motivi erano falsi. **Corretto:** `prova_vecchio.sh` non vuole PicoRV32 ed è fra quelle da rilanciare; la traccia per la simulazione AWS usa il modello della fase 3, l'ho rifatta sul ramo comune di oggi con le modifiche ed è uguale a quella del repository.
+3. BASSO: i guasti di `test_batches.py` erano detti lasciati fuori, e invece girano. **Corretto.**
+4. BASSO: su GitHub uno scaricamento interrotto a metà non si riprovava da capo. **Corretto.**
+5. BASSO: una copia vecchia degli strumenti poteva restare dopo un cambio di `installa.sh`. **Corretto:** la copia vecchia non si usa più.
+
+I giri 4 e 5 hanno trovato solo elenchi di prove incompleti, niente nel codice da innestare tranne il nome `m#x`.

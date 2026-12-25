@@ -29,7 +29,7 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 | 4 | un secondo file senza ricompilare | uguale a Verilator rilanciato con quel file, in ogni strada della prova 1 e 2 |
 | 5 | velocità | tabella sotto |
 | 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | 1.130 circuiti del traduttore, 1.042 si traducono, 31 con un'immagine: 0 diversi, compresi i rifiuti; l'unico con una memoria grande è contato a parte |
-| 6b | le prove che le cartelle toccate, e le principali che le usano, hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), 69 prima e dopo, e altre 4 che esistono solo sul ramo comune di oggi (`every_test.py`; quelle lasciate fuori sono scritte lì, con il motivo) | @OWNERS@ |
+| 6b | le prove che le cartelle toccate, e le principali che le usano, hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), 72 prima e dopo, e altre 4 che esistono solo sul ramo comune di oggi (`every_test.py`; le altre che hanno il nome di una prova sono scritte lì, con il motivo) | @OWNERS@ |
 | 6c | un guasto alla volta in ogni riga nuova, visto dalle prove che restano ai padroni (`owners_faults.py`) | compilatore @COMP@; corsia 10 su 10; host @HOST@ |
 | 7 | guasti messi apposta, uno alla volta: pezzo sbagliato, confine spostato di uno, immagine nel pezzo accanto, bit alto perso, fetta scambiata, abilitazione persa | 35 guasti, 35 visti per il motivo giusto |
 | 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati |
