@@ -31,8 +31,9 @@ def replay(kind, seed, n):
             p = rr.Replay(rec, real, 100 * seed + 2 * real, every=1, turn_on=False)
             p.how('no referee', 0, 0, 1)
             p.start()
-            rounds, e = p.many(circuit_faults.TRIALS, 65527)
-            if rounds != circuit_faults.TRIALS:
+            wanted = circuit_faults.ROUNDS.get(kind, circuit_faults.TRIALS)
+            rounds, e = p.many(wanted, 65527)
+            if rounds != wanted:
                 raise SystemExit(f'the right circuit is stopped: {kind} {seed} {n}, real {real}: {e}')
 
 
@@ -67,6 +68,17 @@ def still(moved):
     return lines
 
 
+def each(lines):
+    """{(file and signal, bit)} of the lines of a list"""
+    out = set()
+    for x in lines:
+        if x[:1] != '#':
+            signal, runs = x.rsplit(': ', 1)
+            for run in runs.split():
+                out |= {(signal, 'all')} if run == 'all' else {(signal, i) for i in range(int(run.split('-')[0]), int(run.split('-')[-1]) + 1)}
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--one', nargs=3)
@@ -94,13 +106,13 @@ def main():
             print(*program, 'replayed', flush=True)
     lines = still(moved)
     bits = {(f, s.rsplit(':', 1)[0]) for f, s in moved}
-    never = {(f, s.rsplit(':', 1)[0]) for (f, s), times in moved.items() if not times}
+    never = each(lines)
     print(f'{len(bits)} bits, {len(never)} never moved, in {len(lines)} signals')
     if a.write:
         open(LIST, 'w').write(TOP + '\n'.join(lines) + '\n')
         return 0
-    known = set(open(LIST).read().splitlines())
-    new = [x for x in lines if x not in known]
+    known = each(open(LIST).read().splitlines())
+    new = [f'{signal}: {bit}' for signal, bit in sorted(each(lines) - known)]
     print('\n'.join(['not in not_moved.txt:', *new] if new else ['every one is in not_moved.txt']))
     return bool(new)
 

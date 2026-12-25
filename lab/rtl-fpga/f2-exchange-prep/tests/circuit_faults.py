@@ -6,7 +6,7 @@
   harmless  it does not, and the program goes right with all the FPGAs too: this program cannot show it.
 A fault is seen if one of the programs shows it: whoever tries a real FPGA replays all of them, with the FPGA in every place. If no program shows it and one
 goes wrong with it, it is a HOLE. If no program goes wrong either, the reason must be in not_shown.txt: a fault without one is UNDECLARED, and one that is there but is seen is STALE. `harmless` with small programs says little: --sizes fails if they do not reach WANTED, what the big circuits and the contract ask. The referee of the simulated bus says nothing here: on a real machine there is none.
-Usage: circuit_faults.py [--sizes] [--all: every program, also after one that shows it] [--part 0/1] [--processes 2] [words of a name ...]      not 0 if there is a hole or a fault without a reason. 1-15 minutes for each fault: it runs on GitHub"""
+Usage: circuit_faults.py [--sizes] [--all: every program, also after one that shows it] [--part 0/1] [--processes 2] [words of a name ...]      not 0 if there is a hole or a fault without a reason. 1-30 minutes for each fault: it runs on GitHub"""
 import argparse
 import concurrent.futures
 import importlib.util
@@ -31,6 +31,7 @@ WANTED = {'fpgas': (8, 'the most of the contract'), 'vcycles': (257, 'a counter 
           'received': (64, 'the most of the circuit'), 'sent': (64, 'the same')}
 RUNS_ON = 20                                   # what they do not move, bit by bit, is written by moved.py
 VCYCLES, TRIALS, BUSES = 30, 24, 6
+ROUNDS = {k: 2 for k in ('l-code', 'l-index', 'l-period')}          # they try a core: they exchange one lot that nobody reads, and the trials would all be the same
 CORE, EXCHANGE = os.path.join(rr.real_cores.CORE, 'rtl'), rr.real_cores.RTL
 STEPS, COLLECTS, DELIVERS, RECEIVES, SENDS = (os.path.join(CORE, 'fnx4_passo.sv'), os.path.join(CORE, 'fnx4_raccolta.sv'), os.path.join(CORE, 'fnx4_consegna.sv'), os.path.join(EXCHANGE, 'fnxs_receive.sv'), os.path.join(EXCHANGE, 'fnxs_send.sv'))
 OURS = {                                       # those that the reviews have added
@@ -89,10 +90,10 @@ def replayed(name, i):
                     p.how('no referee', 0, 0, 1)
                     try:
                         p.start()
-                        rounds, e = p.many(TRIALS, 65527 if every == 1 else 32759)           # over the turn of the 16 bits of the run number, and over its half
+                        rounds, e = p.many(ROUNDS.get(kind, TRIALS), 65527 if every == 1 else 32759)           # over the turn of the 16 bits of the run number, and over its half
                     except rr.Difference as x:
                         rounds, e = 0, str(x)
-                    seen += rounds < TRIALS
+                    seen += rounds < ROUNDS.get(kind, TRIALS)
                     why = why or e
             print(f'R|{seen}|{2 * len(rec.busy)}|{" ".join(why.split())[:160]}', flush=True)
 
