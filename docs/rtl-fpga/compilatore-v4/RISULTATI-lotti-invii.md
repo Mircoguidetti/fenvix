@@ -1,6 +1,6 @@
 # Compilatore v4, lotti e ordine degli invii: risultati (25/12/2026)
 
-**Stato: codice, prove e misura fatti; corretti i rilievi dei giri 1 e 2, giro 3 in corso.**
+**Stato: codice, prove e misura fatti; giro 3 pulito per gstack e per il revisore esterno; le correzioni dei suoi medi e bassi sono in rilettura.**
 
 **Esito: gli invii partono presto e lo scambio pesa molto meno.** Il ciclo della macchina contando lo scambio (il **periodo**), con le FPGA che partono insieme, un lotto per coppia:
 
@@ -31,11 +31,11 @@ Piano: `PIANO-lotti-invii.md`. Codice e uso: `lab/rtl-fpga/compilatore-v4/LEGGIM
 | L1 | Senza `--exchange` contro la prima parte | **passa**: 563 casi su 563 uguali, tolto l'elenco scritto di cose nuove (`ADDED` in `golden.py`); la prima parte è quella del commit `5714919c`; e 170 circuiti uguali con X = 0 e costo e K a caso |
 | L2 | 1.000 circuiti a caso eseguiti, F 1-8, registri pochi, X fino a 3.000 | **passa**: 829 eseguiti e uguali all'interprete, 156 rifiutati come senza `--exchange`, 15 senza stato vivo. Programma diverso da quello di oggi in 726; un rimedio dei registri parte con gli invii presto in 107. 200 circuiti anche dalla riga di comando: 174 programmi e lotti uguali, 25 rifiuti uguali, 1 senza stato vivo |
 | L3 | Scambi ricostruiti solo dai lotti | **passa**, sugli stessi circuiti |
-| L4 | Tagli contro tutti i tagli possibili | **passa**: 3.000 su 3.000 i migliori. Tagliando ogni coppia per conto suo si finirebbe prima in 138 casi su 1.005, di più del 5 % in 70. Un caso su quattro ha lotti al più di 1 o 2 righe: in 130 un lotto troppo lungo si evita tagliando. Un caso su sei usa i numeri più grandi che le opzioni accettano (9 decimali, quasi 1.000 cicli per riga) |
+| L4 | Tagli contro tutti i tagli possibili | **passa**: 3.000 su 3.000 i migliori. Tagliando ogni coppia per conto suo si finirebbe prima in 134 casi su 969, di più del 5 % in 68. Un caso su quattro ha lotti al più di 1 o 2 righe: in 183 un lotto troppo lungo si evita tagliando. In 75 casi i cicli con invii sono da 20 a 40. Un caso su sei usa i numeri più grandi che le opzioni accettano (9 decimali, quasi 1.000 cicli per riga) |
 | L5 | Periodo mai più lungo di quello del programma di oggi | **passa**: mai, nemmeno sul chip del giro 1 dove al primo colpo ci sta solo il calendario che manda presto. Più corto in 699; in 23 di questi si sono spostati anche gli alberi. Quello di chi riparte appena può, che non decide la scelta, è più lungo in 52 (di più del 3 % in 7) e più corto in 496 |
 | L6 | Raccolta: `_raccolta` del caricatore v4 | **passa**: stessi passi e stesse code in 3.000 casi, e sui lotti veri. In 745 la coda è ancora piena nel Vcycle dopo |
 | L7 | Periodo di chi riparte appena può, contro una simulazione | **passa**: 1.500 su 1.500; in 1.046 lo decide un giro di più FPGA |
-| L8 | Guasti e `coverage_check.py` | **passa**: 86 guasti su 86 presi, con due gruppi di semi; 4.522 lotti rovinati apposta fanno uscire tutti i 17 tipi di errore del controllo. Regole: i 52 pezzi del §2 del piano, 41 con i loro guasti, 11 che non sono regole. I cambiamenti a macchina sui file nuovi e sulle righe cambiate girano su GitHub Actions con quelli della prima parte: **non ancora finiti** |
+| L8 | Guasti e `coverage_check.py` | **passa**: 89 guasti su 89 presi, con due gruppi di semi; 4.522 lotti rovinati apposta fanno uscire tutti i 17 tipi di errore del controllo. Regole: i 52 pezzi del §2 del piano, 41 con i loro guasti, 11 che non sono regole. I cambiamenti a macchina sui file nuovi e sulle righe cambiate girano su GitHub Actions con quelli della prima parte: **non ancora finiti** |
 
 **Rocket a 64 core, programma vero** (compilato dalla riga di comando con `--exchange 2666`, stato tenuto): uguale all'interprete a ogni ciclo per 300 cicli (76.073 registri e 945 memorie confrontati; ne cambiano 9.410 e 402), VCPL 3.882, periodo 5.645. Log: `risultati/c64-exchange-2666-run.txt`. È il programma del 24/12 e non è stato ricompilato dopo i giri 10-20. Quei giri hanno cambiato come si sistemano da capo le memorie quando non ci stanno: qui ci stanno al primo colpo (nel log non c'è un secondo tentativo), ma che oggi esca lo stesso programma non è provato.
 
@@ -81,6 +81,7 @@ La prova: `controlla_misure` del caricatore accetta un core costruito con quella
 | --- | --- | --- | --- |
 | 1 | 0 / 2 / 1 / 5 NON PULITO (`gstack/35`) | 0 / 3 / 2 / 3 NON PULITO (`gstack/35b`) | nessun programma sbagliato. Corretti i cinque alti diversi, sotto |
 | 2 | 0 / 1 / 1 / 4 NON PULITO (`gstack/36`) | 0 / 2 / 1 / 4 NON PULITO (`gstack/36b`) | nessun programma sbagliato e nessun difetto alto nel compilatore: i tre alti sono regole che si potevano rompere con le prove verdi. Sotto |
+| 3 | 0 / 0 / 1 / 1 **PULITO** (`gstack/37`) | 0 / 0 / 1 / 2 **PULITO** (`gstack/37b`) | corretti anche i medi e i bassi, sotto |
 
 ### Dopo il giro 1
 - **Il controllo mangiava la memoria (alto di gstack, medio dell'esterno).** Con pochi cicli di calcolo e molto scambio la raccolta non sta dietro al Vcycle, e il controllo simulava 10.000 Vcycle tenendo tutto: un chip valido finiva la memoria, anche senza `--exchange`. Ora in quel caso si ferma subito, e negli altri bastano 8 Vcycle.
@@ -96,6 +97,13 @@ La prova: `controlla_misure` del caricatore accetta un core costruito con quella
 - **Più di 8.160 parole fra due FPGA (medio di gstack).** Con costo 0 usciva sempre un lotto solo, e il chip si rifiutava. Ora si taglia, se i lotti chiesti bastano; il consiglio nel rifiuto è corretto. Il chip del revisore, 9.000 parole, compila. Sui programmi misurati non cambia niente: al più 4.480 parole per FPGA.
 - **Bassi.** `--row-cost 1e99999999` non rispondeva: ora gli esponenti si rifiutano subito. Tolto da `mutants.txt` un motivo falso. Corretti i numeri dei cambiamenti e la durata delle prove.
 - **Sei guasti nuovi**, tutti presi. I cambiamenti a macchina sulle funzioni toccate sono tutti visti o spiegati (provati qui; la corsa intera è su GitHub Actions).
+
+### Dopo il giro 3
+- **Memoria (medio di gstack).** La regola delle 255 righe usava tabelle grandi quanto il quadrato dei cicli con invii, anche con costo 0 e senza `--exchange`: un chip costruito apposta con 12.000 parole fra due FPGA finiva la memoria. Con costo 0 quelle tabelle non servono: ora basta una passata, 0,02 secondi e 34 MiB su 12.000 cicli.
+- **1.024 righe per verso (medio dell'esterno): resta un limite, scritto nel LEGGIMI.** Ogni lotto in più può costare una riga, e con un'FPGA al 99 % del tetto (2.336 parole a ciascuna di altre 7) il taglio la porta oltre: rifiutata con K 2, compila con `--batches 1`. Non si cambia K da soli perché K l'ha chiesto chi compila; il rifiuto e il LEGGIMI ora dicono di provarne un altro. I chip misurati sono al 27 % del tetto (4.480 parole su 16.384).
+- **Bassi.** Prove dei tagli con 20-40 cicli e del costo a 9 cifre scritto nel file; il tetto vero delle parole nel LEGGIMI.
+- **Resta scritto:** con un costo maggiore di 0 la ricerca dei tagli usa memoria e tempo con il quadrato dei cicli con invii: 4.000 cicli, 687 MB e 2 secondi con K 2, 945 MB e 33 secondi con K 7 (misurato dal revisore).
+- **Tre guasti nuovi**, presi.
 
 ## 5. Cosa resta
 `XRCV`, scadenze e formato v4: aspettano il risultato della sintesi di prova. Con le scadenze i tagli dei lotti e l'ordine delle voci si rivedono.

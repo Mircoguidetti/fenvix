@@ -428,21 +428,24 @@ def cuts(s):
     """L4: the cuts against all those possible at the same cycles, then against cuts that differ from pair to pair."""
     r = random.Random(s)
     receivers = range(1, r.randint(1, 3) + 1)
-    cycles = sorted(r.sample(range(0, r.choice([12, 60, 400])), r.randint(1, 10)))
+    many = s % 40 == 6                                        # many cycles, as in a large program
+    cycles = sorted(r.sample(range(0, r.choice([12, 60, 400])), r.randint(1, 10)) if not many else r.sample(range(400), r.randint(20, 40)))
     sends, slot = [], 0
     for t in cycles:
-        for c in range(r.choice([1, 1, 2, 20, 45])):
+        for c in range(r.choice([1, 1, 2, 20, 45] if s % 4 != 1 else [1, 16, 32, 32, 45])):                    # with short batches: rows exactly full
             sends.append((t, c, slot, tuple(sorted(r.sample(receivers, r.randint(1, len(receivers)))))))
             slot += 1
     r.shuffle(sends)
     most, cost = r.randint(1, 4), Fraction(r.choice(COSTS))
+    if many:
+        most, cost = r.randint(2, 3), cost or Fraction(47, 10)
     if s % 6 == 5:                                            # the largest numbers that the options accept
         far = r.choice([1, 10**5])
         sends, cycles = [(t * far, *x) for t, *x in sends], [t * far for t in cycles]
         cost = r.choice([Fraction(1753731343, 10**9), Fraction(r.randint(1, 10**9), 10**9), Fraction(10**12 - 1, 10**9)])
     count = collections.Counter()
 
-    limit = random.Random(f'rows {s}').randint(1, 2) if s % 4 == 1 else 255                                # of a batch
+    limit = random.Random(f'rows {s}').randint(1 if cost else 2, 2) if s % 4 == 1 else 255                 # of a batch; with cost 0 a cycle alone never goes beyond
 
     def look(at):
         """(has it batches that are too long, end, batches), written apart."""
@@ -452,13 +455,17 @@ def cuts(s):
             free = max(free, t) + sum(1 + math.ceil(w / 32) for w in words.values()) * cost
             n, before = n + len(words), t
             long |= any(math.ceil(w / 32) > limit for w in words.values())
-        return long, free, n
+        return long, free, n if cost else len(at)             # with cost 0 the fewest groups
     best = min(look([*some, cycles[-1]]) for k in range(most) for some in itertools.combinations(cycles[:-1], k))
     B.MAX_ROWS, before = limit, B.MAX_ROWS
     try:
         mine = B.cut(sends, most, cost)
     finally:
         B.MAX_ROWS = before
+    if not cost and best[2] > 1:                              # each group as long as it can be
+        latest = max([*some, cycles[-1]] for some in itertools.combinations(cycles[:-1], best[2] - 1) if not look([*some, cycles[-1]])[0])
+        if mine != latest:
+            return collections.Counter({'SBAGLIATO': 1, f'seed {s}: cuts {mine}, the latest {latest}': 1})
     if look(mine) != best or len(mine) > most or mine[-1] != cycles[-1] or mine != sorted(set(mine)):
         return collections.Counter({'SBAGLIATO': 1, f'seed {s}: cuts {mine}: {look(mine)}, the best {best}': 1})
     if max(B.ends(sends, mine, cost).values()) != best[1]:
@@ -467,6 +474,8 @@ def cuts(s):
     count['a batch too long: never, by cutting more'] += limit < 255 and not best[0] and look(cycles[-1:])[0]
     count['a batch too long: always'] += best[0]
     count['more than one group'] += len(mine) > 1
+    count['many cycles'] += many and len(mine) > 1
+    count['a batch too long: cut, with cost 0'] += not cost and len(mine) > 1
     count['fewer groups than allowed, and cost > 0'] += bool(cost) and len(mine) < min(most, len(cycles))
     if len(cycles) <= 6 and cost and limit == 255:
         of = {g: sorted({x[0] for x in sends if g in x[3]}) for g in receivers}
@@ -655,7 +664,8 @@ def command(_s=0):
         x = run('--exchange', 50, '--batches', 4, '--row-cost', '1.17')
         look((x['exchange'], x['row_cost'], x['batches_per_pair']) == (50, '117/100', 4) and x['period'] > x['vcpl'], f'values given: {x}')
         look(isinstance(run('--exchange', 0, '--batches', 7), dict), '--batches 7')
-        look(isinstance(run('--exchange', 1000000, '--row-cost', '1.753731343'), dict) and isinstance(run('--row-cost', 1000), dict), 'the highest values')
+        x = run('--exchange', 1000000, '--row-cost', '1.753731343')
+        look(isinstance(x, dict) and x['row_cost'] == '1753731343/1000000000' and isinstance(run('--row-cost', 1000), dict), 'the highest values')
         for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822'), ('--row-cost', '0.0000000001')):
             x = run(*a)
             look(isinstance(x, str) and x.startswith('NON COMPILATO: parametri') and not os.path.exists(out + '.batches.json'), f'{a}: {x}')
@@ -909,7 +919,7 @@ FAULTS = [                                                    # (name, rule of t
     ('the line is always free', '2.5', put(B, 'free = max(free, Fraction(t))', 'free = Fraction(t)'), cuts),
     ('costs rounded', '2.5', put(C, '        row_cost = Fraction(row_cost)\n', '        row_cost = Fraction(round(row_cost))\n'), command),
     ('the batches of a group in another order', '2.5', put(B, 'return [{g: d[g] for g in sorted(d)} for d in out]', 'return [{g: d[g] for g in sorted(d, reverse=True)} for d in out]'), program),
-    ('one group only', '2.5', put(B, 'if len(cycles) < 2 or most == 1 or not cost and longest <= ROW * MAX_ROWS:', 'if True:'), cuts),
+    ('one group only', '2.5', put(B, 'if len(cycles) < 2 or most == 1:', 'if True:'), cuts),
     ('the first cut that comes, not the lowest end', '2.5', put(B, 'target = min(target, int(end[n]))', 'target = int(end[n])'), cuts),
     ('the same end with more batches', '2.5', put(B, '_b, g, b = min((b, g, b) for', '_b, g, b = min((-b, g, b) for'), cuts),
     ('words in the order of the slots', '2.6', put(B, 'for x in sorted(sends, key=lambda x: x[:2]):', 'for x in sorted(sends, key=lambda x: x[2]):'), program),
@@ -930,7 +940,7 @@ FAULTS = [                                                    # (name, rule of t
     ('another default for --batches', '2.5', put(C, "'--batches', type=int, default=2", "'--batches', type=int, default=3"), command),
     ('rows of 16 words', '2.5', put(B, 'ROW = 32 ', 'ROW = 16 '), cuts),
     ('a word at a cut goes in the next batch', '2.5', put(B, 'enumerate(cuts) if x[0] <= t)', 'enumerate(cuts) if x[0] < t or t == cuts[-1])'), program),
-    ('with cost 0, batches cut for nothing', '2.5', put(B, ' or not cost and longest <= ROW * MAX_ROWS:\n        return cycles[-1:]', ':\n        return cycles[-1:]\n    if not cost and longest <= ROW * MAX_ROWS:\n        return cycles[-2:]'), cuts),
+    ('with cost 0, batches cut for nothing', '2.5', put(B, '        return cut_long(sends, most)', '        return cycles[-2:]'), cuts),
     ('another distance from the bound', '2.5', put(B, 'cuts[p][-1] - 2 * cost', 'cuts[p][-1]'), program),
     ('the file of the batches is not written', '2.7', put(C, "            json.dump(exchange, h)\n", '            pass\n'), disk),
     ('batches with a deadline', '2.7', put(B, "{'tipo': 'stato', 'da': p,", "{'tipo': 'stato', 'scadenza': 0, 'da': p,"), program),
@@ -946,7 +956,10 @@ FAULTS = [                                                    # (name, rule of t
     ('any other error gives way to the program of today', '2.8', put(C, "[*errori] == ['batches'] and", "'batches' in errori and"), stopped),
     ('the program tried instead is not that of today', '2.8', put(C, '    if only_today or not o.exchange:\n', "    if only_today:\n        return road(those, order_by_period, 'vcpl')\n    if not o.exchange:\n"), roads),
     ('a batch of more than 255 rows where two would do', '2.5', put(B, 'for group in (short, every):', 'for group in (every,):'), cuts),
-    ('the same, with cost 0', '2.5', put(B, ' and longest <= ROW * MAX_ROWS:', ':'), cuts),
+    ('the same, with cost 0', '2.5', put(B, '        return cut_long(sends, most)', '        return cycles[-1:]'), cuts),
+    ('with cost 0, more batches than asked', '2.5', put(B, 'if len(out) < most else [before]', 'if True else [before]'), cuts),
+    ('no cuts in a program with many cycles', '2.5', put(B, 'if len(cycles) < 2 or most == 1:', 'if len(cycles) < 2 or most == 1 or len(cycles) > 16:'), cuts),
+    ('the cost of a row loses digits', '2.5', put(C, 'exchange, batches_per_pair, row_cost\n\n    def fits', 'exchange, batches_per_pair, row_cost.limit_denominator(1000)\n\n    def fits'), command),
     ('the queues are looked at in one Vcycle', '2.8', put(CB, 'for k in range(3 + TO_FREE_A_PLACE):', 'for k in range(1):'), queues),
     ('the check does not look at the place of a word', '2.8', put(CB, "if w['posti'] != to_do.get(k):", "if not w['posti']:"), every_error),
     ('the check does not look at the order', '2.8', put(CB, 'if when != sorted(when):', 'if False:'), every_error),
@@ -993,7 +1006,7 @@ TESTS = {
                                  'weights looked at after a round of fixes', 'weights looked at after a partition changed by the fixes')),
     'same': (same_as_today, 200, ('same program',)),
     'cuts': (cuts, 3000, ('more than one group', 'fewer groups than allowed, and cost > 0', 'cuts by pair: compared',
-                            'a batch too long: never, by cutting more', 'a batch too long: always')),
+                            'a batch too long: never, by cutting more', 'a batch too long: always', 'a batch too long: cut, with cost 0', 'many cycles')),
     'roads': (roads, 3000, ('the road of the period', 'the road of today', 'the same period: the road of today',
                              'X = 0: as today, whatever the periods are')),
     'queues': (queues, 3000, ('more than 8 cores in a cycle', 'a queue still full in the next Vcycle')),

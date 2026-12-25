@@ -35,13 +35,29 @@ def receivers(fpgas):
     return {p: {s: tuple(v) for s, v in d.items()} for p, d in out.items()}
 
 
+def cut_long(sends, most):
+    """the cuts when rows cost nothing: only where a batch would go beyond MAX_ROWS rows, and none if `most` groups are not enough.
+    A cycle alone never goes beyond: it has a word for each core at most."""
+    words = collections.defaultdict(collections.Counter)
+    for t, _c, _s, to in sends:
+        words[t].update(to)
+    out, group = [], collections.Counter()
+    for t in sorted(words):
+        group += words[t]
+        if any(n > ROW * MAX_ROWS for n in group.values()):   # this cycle opens another group
+            out, group = [*out, before], words[t]
+        before = t
+    return [*out, before] if len(out) < most else [before]
+
+
 def cut(sends, most, cost):
     """the cuts, at most most - 1 of them besides the last XSEND, with the lowest end; among those the ones with fewer batches. A batch
     of more than MAX_ROWS rows only where `most` batches are not enough to do without. [] without sends."""
     cycles = sorted({t for t, *_x in sends})
-    longest = max(collections.Counter(g for *_x, to in sends for g in to).values(), default=0)
-    if len(cycles) < 2 or most == 1 or not cost and longest <= ROW * MAX_ROWS:
+    if len(cycles) < 2 or most == 1:
         return cycles[-1:]
+    if not cost:                                              # the tables below would grow with the square of the cycles, for nothing
+        return cut_long(sends, most)
     n, at = len(cycles), {t: i for i, t in enumerate(cycles)}
     words = collections.defaultdict(lambda: np.zeros(n + 1, dtype=np.int64))
     for t, _c, _s, to in sends:

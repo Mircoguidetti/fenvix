@@ -269,7 +269,7 @@ def ferma_se_sbagliato(doc, F, o, scelti, fatti, errori):
     """l'ultima porta: il programma esce solo senza errori del controllo, con i parametri chiesti e con i candidati scelti.
     fatti: per FPGA (numero, VCPL) della parte che è entrata nel programma, None se la FPGA è vuota."""
     if errori:
-        raise ErroreCompila4(f'controllo del programma finito: {errori}' + only_v4(errori) * ('; these are limits of the v4 core: a longer --exchange, more --batches '
+        raise ErroreCompila4(f'controllo del programma finito: {errori}' + only_v4(errori) * ('; these are limits of the v4 core: a longer --exchange, other --batches '
                              'or fewer FPGAs may help; without --exchange they only warn'))
     chiesti = {'F': F, 'NX': o.NX, 'NY': o.NY, 'L': o.L, 'R': o.R, 'Rn': o.Rn}
     diversi = {k: (doc[k], v) for k, v in chiesti.items() if doc[k] != v}
