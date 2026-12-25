@@ -14,12 +14,12 @@ Come si usa: `genera.py ... --backdoor`, poi nel banco si compilano `fnx_uvm.sv`
 ## Le prove di chiusura
 | # | Prova | Risultato |
 |---|---|---|
-| 1 | Stesso banco a caso su chip e guscio (registri, nomi, momenti a caso), tutto riletto due volte per ciclo | **Uguali.** PicoRV32 con 1 e 2 FPGA (3.000 cicli, 2.922 e 2.880 scritture, 142 registri e 1 memoria), Rocket piccolo (1.000 cicli, 946 scritture, 637 registri e 35 memorie) e 5 chip piccoli (2.000 cicli ciascuno). Con le X a 0 sono uguali tutti i valori letti: 998.556 su 998.556 per PicoRV32, 1.788.416 su 1.788.416 per il Rocket. Con le X vere si confrontano solo i bit che non dipendono da una X (63% e 67% su PicoRV32, 99,87% sul Rocket): tutti uguali |
+| 1 | Stesso banco a caso su chip e guscio (registri, nomi, momenti a caso), i registri riletti tutti due volte per ciclo, delle memorie alcune parole ogni volta e tutte ogni 64 cicli | **Uguali.** PicoRV32 con 1 e 2 FPGA (3.000 cicli, 2.922 e 2.880 scritture, 142 registri e 1 memoria), Rocket piccolo (1.000 cicli, 946 scritture, 637 registri e 35 memorie) e 4 chip piccoli, uno anche con 2 FPGA (2.000 cicli ciascuno). Con le X a 0 sono uguali tutti i valori letti: 998.556 su 998.556 per PicoRV32, 1.788.416 su 1.788.416 per il Rocket. Con le X vere si confrontano solo i bit che non dipendono da una X (63% e 67% su PicoRV32, 99,87% sul Rocket): tutti uguali |
 | 2 | Copie, nomi sbagliati, pezzi, misure, X e Z, scrittura al fronte, `force` | 55 messaggi o valori su 55 come attesi, e tutte le regole di scrittura giuste |
 | 3 | Uscite che sono logica, dopo una scrittura | si ricalcolano: provato a ogni ciclo della prova 1 sui chip `dev`, `c2` e `blocking`; il guasto "uscite non ricalcolate" è visto |
 | 4 | Asserzioni con `bind` | Un banco con 25 `bind`: 11 restano e danno le stesse righe con il chip e con il guscio, gli altri 14 sono nell'elenco con il motivo e tutte le loro asserzioni. Provati anche moduli scritti in modi rari e un banco UVM vero |
 | 5 | Un test UVM per ogni caso di G3 e per ogni limite | @P5@ |
-| 6 | Guasti messi apposta nel codice nuovo | 65 guasti, tutti visti |
+| 6 | Guasti messi apposta nel codice nuovo | 67 guasti, tutti visti |
 | 7 | Il lato C usa solo `svdpi.h` | P0 e P1 passano su 5 gusci con `--backdoor` |
 | 8 | Tutte le prove di G1-G3 rifatte alla fine | @P8@ |
 | 9 | gstack e revisore esterno | Ultimo giro pulito: vedi in fondo |
@@ -62,7 +62,7 @@ Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il cod
 | Codice 4 | 0C 1A 1M 2B | 0C 0A 1M 1B, pulito |
 | Codice 5 | 0C 1A 1B | 0C 1A 1B |
 | Codice 6 | 0C 0A 1M 1B, pulito | 0C 0A 1M, pulito |
-| Codice 7 | 0C 0A 2M 3B, pulito | |
+| Codice 7 | 0C 0A 2M 3B, pulito | 0C 1A 1M 1B |
 | Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito |
 @FIN@
 

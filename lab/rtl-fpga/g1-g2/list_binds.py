@@ -53,15 +53,21 @@ def plain(text):
     return HIDDEN.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
 
 
-def read_alone(top, chip, options):
-    """the files that Verilator reads for the chip without the bench: it finds some by itself (-y, `include). Empty if it does not read it"""
-    with tempfile.TemporaryDirectory(prefix='fnx_binds_') as d:
-        r = subprocess.run([V._verilator(), '--json-only', '--timing', '--assert', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-MODDUP',
-                            '--top-module', top, '-Mdir', d, *options, *chip], capture_output=True, text=True)
-        if r.returncode:
-            return set()
-        with open(os.path.join(d, f'V{top}.tree.meta.json')) as fh:
-            return {os.path.realpath(x['realpath']) for x in json.load(fh)['files'].values() if os.path.isfile(x['realpath'])}
+def expand(files, options):
+    """-> (the text after the macros, without comments and strings; for each line of it, the file and the line in the source)"""
+    r = subprocess.run([V._verilator(), '-E', '--timing', '--assert', *options, *files], capture_output=True, text=True, errors='surrogateescape')
+    if r.returncode:
+        raise BindError('Verilator does not read the bench: ' + ' '.join(r.stderr.split('\n')[:3])[:400])
+    places, clean, f, line = [], [], '', 0
+    for x in r.stdout.split('\n'):
+        m = re.match(r'\s*`line\s+(\d+)\s+"(.*?)"', x)
+        if m:
+            f, line, x = os.path.realpath(m.group(2)), int(m.group(1)) - 1, ''
+        else:
+            line += 1
+        places.append((f, line))
+        clean.append(x)
+    return plain('\n'.join(clean)), places
 
 
 class Bench:
@@ -85,12 +91,18 @@ class Bench:
             for k in {'origName', 'modName'} & x.keys():
                 one = re.sub(r'__BRA__-?\d+__KET__$', '', x[k]) if x.get('type') == 'CELL' else x[k]
                 x[k] = re.sub(r'__0([0-9a-fA-F]{2})', lambda m: chr(int(m.group(1), 16)), one) if one else one
-        self.chip_files = {os.path.realpath(x) for x in chip} | read_alone(top, chip, options)
+        self.chip_files = {os.path.realpath(x) for x in chip}
         self.modules = {n['addr']: n for n in inside(self.tree) if n.get('type') in ('MODULE', 'IFACE', 'PROGRAM', 'PACKAGE', 'CLASS')}
         self.tops = [n for n in self.modules.values() if n.get('origName') == top and n['type'] == 'MODULE']
         if not self.tops:
             raise BindError(f'the bench has no instance of {top}')
         # the modules of the chip: from the top one, without the instances that a bind of the bench has added
+        text, places = expand([*chip, *bench], options)
+        self.statements = {}        # the `bind` statements after the macros, by the lines of the source where they are
+        for x in re.finditer(r'\bbind\b[^;]*;', text):
+            first = text.count('\n', 0, x.start())
+            for n in range(first, first + x.group(0).count('\n') + 1):
+                self.statements.setdefault(places[n], []).append(x.group(0))
         self.chip, self.binds, todo = {}, {}, list(self.tops)
         while todo:
             m = todo.pop()
@@ -99,7 +111,7 @@ class Bench:
             self.chip[m['addr']] = m
             for c in inside(m):
                 if c.get('type') == 'CELL':
-                    if self.place(c)[0] in self.chip_files:
+                    if self.place(c)[0] in self.chip_files or not self.in_bind(c):
                         if c.get('modp') in self.modules:
                             todo.append(self.modules[c['modp']])
                     else:
@@ -120,6 +132,15 @@ class Bench:
         f, start, _end = n['loc'].split(',')
         line, column = start.split(':')
         return os.path.realpath(self.files[f]), int(line), int(column)
+
+    def in_bind(self, cell):
+        """the instance is in a `bind`. If not it is of the chip, in a file that Verilator has found by itself (-y, `include)"""
+        f, line, column = self.place(cell)
+        if any(cell['origName'] in x for x in self.statements.get((f, line), ())):
+            return True
+        text = plain(open(f, encoding='latin-1').read())        # a file of a library is not in the text after the macros
+        at = sum(len(x) + 1 for x in text.split('\n')[:line - 1]) + column - 1
+        return re.search(r'(?<![\w$`.])bind\b[^;]*$', text[:at]) is not None
 
     def name(self, cell):
         """the name of its module in the text: `sized`, not `sized__W8`"""
@@ -291,19 +312,8 @@ class Bench:
 def expanded(files, options):
     """-> ({module: [(kind, label, file, line)]}, {module: text}): the assertions of every module, in the text after the macros, with the
     place in the source, and that text"""
-    r = subprocess.run([V._verilator(), '-E', '--timing', '--assert', *options, *files], capture_output=True, text=True, errors='surrogateescape')
-    if r.returncode:
-        raise BindError('Verilator does not read the bench: ' + ' '.join(r.stderr.split('\n')[:3])[:400])
-    places, clean, f, line = [], [], '', 0
-    for x in r.stdout.split('\n'):
-        m = re.match(r'\s*`line\s+(\d+)\s+"(.*?)"', x)
-        if m:
-            f, line, x = os.path.realpath(m.group(2)), int(m.group(1)) - 1, ''
-        else:
-            line += 1
-        places.append((f, line))
-        clean.append(x)
-    t, got = re.sub(r'\bvirtual\s+interface\b', lambda x: re.sub(r'\S', ' ', x.group(0)), plain('\n'.join(clean))), {}
+    t, places = expand(files, options)
+    t, got = re.sub(r'\bvirtual\s+interface\b', lambda x: re.sub(r'\S', ' ', x.group(0)), t), {}
     texts = {}
     for m in re.finditer(r'\b(?:macro)?(module|interface|program|checker)\s+(?:automatic\s+|static\s+)?(\\\S+|[A-Za-z_][\w$]*)', t):
         end = re.compile(rf'\bend{m.group(1)}\b').search(t, m.end())
