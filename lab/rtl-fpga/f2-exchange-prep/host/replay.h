@@ -70,9 +70,10 @@ struct replay {
   int teller;                                  /* the fake that sends its message number wrong_at not right (`wrong_kind`, peers.h), or -1 */
   uint32_t wrong_at;
   int wrong_kind;
+  unsigned wrong_bit;
   int last_moment;                             /* the fakes send their lots of k as late as an FPGA may: when they have those of the real one of k */
-  uint8_t rung[9][8];                          /* [reader][place] of the bells: something has been written there, in session rung_in */
-  uint16_t rung_in;
+  uint8_t rung[9][8];                          /* [reader][place] of the bells: something has been written there */
+  uint16_t session;                            /* of the last round */
   int next_keeper, next_late, next_teller;
   uint32_t stops[9];                           /* stop lots of the real one that p has */
   uint8_t stopped_by[9];                       /* p gets stop lots from the real one */

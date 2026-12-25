@@ -754,6 +754,15 @@ SWEEP = {"create": (lambda w: None, command("storage.sh", "create", FNX_SI="si")
          "live": (silent, command("collect.sh"))}
 
 
+def again(w):
+    """a run already collected, wanted again"""
+    finished(w)
+    assert SWEEP["collect"][1](w) == 0, w.out
+
+
+SWEEP["again"] = (again, lambda w, **k: command("collect.sh", FNX_RISCARICA=w.objects_run())(w, **k))
+
+
 def kind(left):
     return sorted(x.split()[0] for x in left)
 

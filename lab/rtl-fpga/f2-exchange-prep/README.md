@@ -16,7 +16,7 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 | `host/mixed_platform.{h,c}` | `mx_open`/`mx_close`: `xs_open` for the real FPGA, one more huge page for each fake, one `struct fnxs_host` for all |
 | `host/replay.{h,c}` | a recorded run played again around the real FPGA, as many times as one likes, every word compared |
 | `bench/`, `tests/` | the benches (Verilator) and the tests; `tests/record_replay.py` makes a recording |
-| `tests/circuit_faults.py` | the 207 faults of the lists of the core and of the exchange, put in the real circuit: does the replay see them? (on GitHub) |
+| `tests/circuit_faults.py` | 216 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub) |
 | `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` |
 
 ```
