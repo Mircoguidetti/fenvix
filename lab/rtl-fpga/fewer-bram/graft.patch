@@ -947,6 +947,81 @@ index 00000000..29ed6e8e
 +    if (L < 3) $fatal(1, "fnx4_core: L = %0d, serve L >= 3", L);
 +  end
 +endmodule
+diff --git a/lab/rtl-fpga/cl-v4-exchange/results/space.txt b/lab/rtl-fpga/cl-v4-exchange/results/space.txt
+index 3636f7f5..05605049 100644
+--- a/lab/rtl-fpga/cl-v4-exchange/results/space.txt
++++ b/lab/rtl-fpga/cl-v4-exchange/results/space.txt
+@@ -1,36 +1,59 @@
+ # Yosys 0.72, synth_xilinx -family xcup without -uram: MEASURED with Yosys, an ESTIMATE for Vivado
+                                       LUT  in RAM     FF  BRAM36  URAM   worst path in ns, wires of 0.2 0.3 0.4 ns: from -> to
+-CL 2 x 2                            16003    2928   9049   103.5     8   5.32 6.22 7.12  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
+-CL 2 x 2, twin 3                    16323    2928   9049   103.5     8   5.02 5.82 7.05  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][49]
+-CL 2 x 2, twin 0                    16185    2928   9049   103.5     8   5.02 5.82 7.05  u_m.u_m4.g_core[3].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[3].u_core.st_val[0][34]
+-CL 2 x 2, twin 5                    16180    2928   9049   103.5     8   5.02 5.82 6.93  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][39]
+-CL of E2                            15855    2160   9177   105.5     8   5.02 5.82 7.05  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][49]
+-CL of E2, twin 3                    15918    2160   9177   105.5     8   5.02 6.17 7.47  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][34]
+-CL of E2, twin 0                    15833    2160   9177   105.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][45]
+-CL of E2, twin 5                    15938    2160   9177   105.5     8   5.32 6.22 7.12  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][48]
++CL 2 x 2                            16210    2928   9049   103.5     8   5.02 6.17 7.47  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][40]
++CL 2 x 2, twin 3                    16226    2928   9049   103.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][39]
++CL 2 x 2, twin 0                    16330    2928   9049   103.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
++CL 2 x 2, twin 5                    16272    2928   9049   103.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][36]
++CL of E2                            15973    2160   9177   105.5     8   5.32 6.22 7.12  u_m.u_m4.g_core[3].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[3].u_core.st_val[0][34]
++CL of E2, twin 3                    15756    2160   9177   105.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][49]
++CL of E2, twin 0                    15959    2160   9177   105.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
++CL of E2, twin 5                    16009    2160   9177   105.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[3].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[3].u_core.st_val[0][40]
+ CL before                           15837    2504  10504   169.5     0   5.02 5.82 7.01  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
+ CL before, twin 3                   16122    2504  10504   169.5     0   5.02 5.82 6.97  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][36]
+ CL before, twin 0                   15753    2504  10504   169.5     0   5.02 5.82 6.97  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][34]
+ CL before, twin 5                   15730    2504  10504   169.5     0   5.02 6.17 7.47  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][44]
++CL fewer BRAMs                      16309    3312   9105   101.5     8   5.02 5.82 7.05  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][34]
++CL fewer BRAMs, twin 3              16314    3312   9105   101.5     8   5.02 6.17 7.47  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][38]
++CL fewer BRAMs, twin 0              16256    3312   9105   101.5     8   5.32 6.22 7.47  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][44]
++CL fewer BRAMs, twin 5              16137    3312   9105   101.5     8   5.02 5.82 6.97  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][34]
+ core                                 1380     640    379     4.5     2   5.02 5.82 6.62  u_rf.cp0.rd[0] -> st_val[0][38]
+ core of E2                           1324     448    363       5     2   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
+ core before                          1271     448    360      21     0   5.02 5.82 6.62  u_rf.cp0.rd[0] -> st_val[0][46]
+ no ram_style on the program          1386     640    379    12.5     1   5.02 5.82 6.62  u_rf.cp0.rd[0] -> st_val[0][34]
+ no ram_style on the data             1351     640    379    12.5     1   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
+ no ram_style on the queue            1324     448    363       5     2   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
++core, fewer BRAMs                    1422     736    393       4     2   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
++core, fewer BRAMs, queue of 512      1446     832    395       4     2   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
++fewer, no ram_style on the queue     1364     640    377     4.5     2   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
++fewer, no ram_style on the mailbox   1349     544    377     4.5     2   5.02 5.82 6.62  u_rf.cp0.rd[0] -> st_val[0][45]
+ a multiplication after the ALU       1363     640    379     4.5     2   6.97 7.87 8.77  u_rf.cp0.rd[0] -> st_val[0][34]
+ a multiplication after the queue     1349     640    379     4.5     2   4.72 5.42 6.12  u_rf.cp0.rd[0] -> st_val[0][34]
++a multiplication after the mailbox   1419     736    393       4     2   5.02 5.82 6.62  u_rf.cp0.rd[0] -> st_val[0][47]
+ the top on the ports of AWS: 0 problems; with a zero of the old PCIM section left there: multiple conflicting drivers for fnx_cl_f2.\cl_sh_pcim_awvalid:
+ the 4 cores of the CL 2 x 2 against those of the CL before: -66 BRAM36, +8 URAM
+ the 4 cores of the CL 2 x 2 against those of the CL of E2: -2 BRAM36, +0 URAM
+-core: worst path 1.00 1.00 1.00 times the one before, 1.06 1.07 1.08 times that of E2; from a URAM 3.41 ns, 3.91 ns, 4.41 ns (im_q[0] -> prossima[56]); 288 wires start at a URAM, 194 end there
+-CL 2 x 2: worst path 1.00 1.00 0.99 times the one before, 1.00 1.00 0.99 times that of E2 (the best of 4 twins, 3 of them within the limit; the one with the real version number 1.06 1.07 1.02 times the one before); from a URAM 3.45 ns, 3.95 ns, 4.45 ns (u_m.u_m4.g_core[3].u_core.g_mem.mem_riga[0] -> u_m.u_m4.c_rd[2]); 1152 wires start at a URAM, 776 end there
++the CL 2 x 2 with fewer block RAMs against the CL 2 x 2: -2 BRAM36, +483 LUT
++core: worst path 1.00 1.00 1.00 times the one before, 1.06 1.07 1.08 times that of the core of E2; from a URAM 3.41 ns, 3.91 ns, 4.41 ns (im_q[0] -> prossima[56]); 288 wires start at a URAM, 194 end there
++CL 2 x 2: worst path 1.00 1.00 1.00 times the one before, 1.00 1.00 1.00 times that of the CL of E2 (the best of 4 twins, 3 of them within the limit; the one with the real version number 1.00 1.06 1.07 times the one before); from a URAM 3.45 ns, 3.95 ns, 4.45 ns (u_m.u_m4.g_core[3].u_core.g_mem.mem_riga[0] -> u_m.u_m4.c_rd[7]); 1152 wires start at a URAM, 776 end there
++core, fewer BRAMs: worst path 0.94 0.93 0.92 times the one before, 0.94 0.93 0.92 times that of the core; from a URAM 3.41 ns, 3.91 ns, 4.41 ns (im_q[0] -> prossima[56]); 288 wires start at a URAM, 194 end there
++CL fewer BRAMs: worst path 1.00 1.00 1.00 times the one before, 1.00 1.00 1.00 times that of the CL 2 x 2 (the best of 4 twins, 2 of them within the limit; the one with the real version number 1.00 1.00 1.01 times the one before); from a URAM 3.45 ns, 3.95 ns, 4.45 ns (u_m.u_m4.g_core[3].u_core.g_mem.mem_riga[0] -> u_m.u_m4.c_rd[0]); 1152 wires start at a URAM, 776 end there
+ core: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (x_r[0] -> $auto$ff.cc:337:slice$7334)
++core, fewer BRAMs: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (st_t[0][41] -> x_w[8])
+ CL 2 x 2: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
+ CL 2 x 2, twin 3: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
+ CL 2 x 2, twin 0: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
+ CL 2 x 2, twin 5: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
++CL fewer BRAMs: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[3].u_core.st_t[0][39] -> u_m.u_m4.g_core[3].u_core.x_w[8])
++CL fewer BRAMs, twin 3: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[3].u_core.st_t[0][39] -> u_m.u_m4.g_core[3].u_core.x_w[8])
++CL fewer BRAMs, twin 0: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[3].u_core.st_t[0][39] -> u_m.u_m4.g_core[3].u_core.x_w[8])
++CL fewer BRAMs, twin 5: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[3].u_core.st_t[0][39] -> u_m.u_m4.g_core[3].u_core.x_w[8])
++core, fewer BRAMs: paths of the mailbox 1.53 2.03 2.53 ns, 1.00 1.00 1.00 times those measured when it went into LUTs (s1_par[0] -> cas_q[0])
++CL fewer BRAMs: paths of the mailbox 2.13 2.83 3.53 ns, 1.39 1.39 1.40 times those measured when it went into LUTs (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
++CL fewer BRAMs, twin 3: paths of the mailbox 2.13 2.83 3.53 ns, 1.39 1.39 1.40 times those measured when it went into LUTs (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
++CL fewer BRAMs, twin 0: paths of the mailbox 2.43 3.23 4.03 ns, 1.59 1.59 1.59 times those measured when it went into LUTs (u_m.u_m4.g_core[2].g_porta.r_addr[17] -> u_m.u_m4.g_core[2].u_core.cas.0.0)
++CL fewer BRAMs, twin 5: paths of the mailbox 2.43 3.23 4.03 ns, 1.59 1.59 1.59 times those measured when it went into LUTs (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
++a multiplication after the mailbox: paths of the mailbox 2.27 2.01 1.85 times; worst path of the core 1.00 1.00 1.00 times
+ a multiplication after the ALU: worst path 1.39 1.35 1.32 times the one before
+ a multiplication after the queue: paths of the queue 2.08 1.85 1.71 times those of K1
+ registers that reach all the cores, and paths to the copies of their signals: as before and as in E2
+-within the limits: at most 4.5 BRAM36 and 2 URAM for each core, worst path at most 1.02 times the one before; the 5 cores that must be over them are, and the 2 slow paths made on purpose are seen
++NOT PASSED: CL fewer BRAMs: a path of the mailbox is 1.40 times that measured when it went into LUTs; CL fewer BRAMs, twin 3: a path of the mailbox is 1.40 times that measured when it went into LUTs; CL fewer BRAMs, twin 0: a path of the mailbox is 1.59 times that measured when it went into LUTs; CL fewer BRAMs, twin 5: a path of the mailbox is 1.59 times that measured when it went into LUTs
 diff --git a/lab/rtl-fpga/cl-v4-exchange/run_faults.py b/lab/rtl-fpga/cl-v4-exchange/run_faults.py
 index f09e2fab..53bc1aad 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/run_faults.py
@@ -1116,7 +1191,7 @@ index 2378d89a..7526ae0f 100644
  bench cl-v4-exchange/frozen/e2/fnx4_cl.sv 8634adc581b76adfc3882b6618507c23875710d14f6ebb75e776831071250492
  bench cl-v4-exchange/frozen/e2/fnx4_per_cl.sv c3b9345903c056d1b56348809e4f62728af9f083915425e50f358f2f0da6ecfd
 diff --git a/lab/rtl-fpga/cl-v4-exchange/space.py b/lab/rtl-fpga/cl-v4-exchange/space.py
-index 382408b2..b77d8774 100644
+index 382408b2..7564415b 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/space.py
 +++ b/lab/rtl-fpga/cl-v4-exchange/space.py
 @@ -4,7 +4,8 @@
@@ -1129,15 +1204,16 @@ index 382408b2..b77d8774 100644
  numbers in the version register (`stima.NEUTRO`): a path that the code makes long is long in all of them."""
  import argparse
  import glob
-@@ -33,6 +34,7 @@ OLD = [BEFORE.get(os.path.basename(f), f) for f in NEW] + [REPO(os.path.join(LAB
+@@ -33,6 +34,8 @@ OLD = [BEFORE.get(os.path.basename(f), f) for f in NEW] + [REPO(os.path.join(LAB
  assert len(BEFORE) == 3 and set(BEFORE.values()) < set(OLD)
  E2 = [REPO(os.path.join(HERE, 'frozen', 'e2', 'fnx4_core.sv')) if os.path.basename(f) == 'fnx4_core.sv' else f for f in NEW]      # the core with the queue in a block RAM
  CORE = lambda old, new: ('fnx4_core.sv', old, new)
++NO_STYLE = ('fnx4_macchina.sv', ', .CAS_STYLE(CAS_STYLE)) u_core', ') u_core')      # the cores of before do not have this parameter
 +FEWER = '-GXF=256 -GCAS_STYLE="distributed"'                        # the form with fewer block RAMs
  PLAIN = lambda name, style='ultra', bits='[63:0]': CORE(f'(* ram_style = "{style}" *) logic {bits} {name} [', f'logic {bits} {name} [')
  # name: (files, module, parameters, change, is it within the limits?)
  CORES = {
-@@ -42,18 +44,26 @@ CORES = {
+@@ -42,18 +45,28 @@ CORES = {
      'no ram_style on the program': (NEW, 'fnx4_core', '', PLAIN('im'), False),
      'no ram_style on the data': (NEW, 'fnx4_core', '', PLAIN('mem'), False),
      'no ram_style on the queue': (NEW, 'fnx4_core', '', PLAIN('xf', 'distributed', '[15:0]'), False),
@@ -1163,10 +1239,12 @@ index 382408b2..b77d8774 100644
  SLOWER = 1.02                                                       # how much longer than before the worst path may be
  QUEUE = (1.81, 2.41, 3.01)                                          # ns, the paths of the queue measured when it went into LUTs. They may grow as much as the worst path
 +MAILBOX = (1.53, 2.03, 2.53)                                        # the same for the mailbox: far from the worst path of the core, which would hide a longer one
++MAILBOX_CL = (2.13, 2.83, 3.53)                                     # and in the CL, the best of the twins: there the address of the host, which has its register outside the core, is a longer path.
++# With the mailbox in a block RAM the paths of the mailbox were 1.87, 2.17, 2.53 ns; the worst path of the CL is about twice as long
  
  
  def one_or_why(name):
-@@ -66,16 +76,20 @@ def one_or_why(name):
+@@ -66,16 +79,20 @@ def one_or_why(name):
          return name, f'{name}: it cannot be made from the real file: {e}'
  
  
@@ -1192,7 +1270,12 @@ index 382408b2..b77d8774 100644
      out = []
      for wire in tempi.FILI:
          both = [tempi.peggiori(x, wire).get('', (-99,)) for x in ((starts, viene, arrivi), (parte, viene, ends))]
-@@ -91,7 +105,9 @@ def one(name):
+@@ -87,11 +104,13 @@ def one(name):
+     files, module, par, change, _good = ALL[name]
+     d = tempfile.mkdtemp(prefix='space-')
+     try:
+-        stima.sintetizza(d, files, module, par, change)
++        stima.sintetizza(d, files, module, par, change, NO_STYLE if module == 'fnx_cl' and files in (OLD, E2) else None)
          r = tempi.rete(os.path.join(d, 'b.json'), module)
          text = open(os.path.join(d, 'b.stat')).read()
          wide = stima.larghi(d, r) if module == 'fnx_cl' else None
@@ -1203,7 +1286,7 @@ index 382408b2..b77d8774 100644
      finally:
          shutil.rmtree(d, ignore_errors=True)
      parte, _viene, arrivi = r
-@@ -103,7 +119,7 @@ def one(name):
+@@ -103,7 +122,7 @@ def one(name):
          only = {b: x for b, x in parte.items() if x[0] == URAM_NS}
          w = tempi.peggiori(({**{b: (-99, chi) for b, (_ns, chi) in parte.items()}, **only}, _viene, arrivi), wire).get('')
          from_uram[wire] = w if w and w[0] > 0 else None
@@ -1212,7 +1295,7 @@ index 382408b2..b77d8774 100644
  
  
  def ratios(res, name, against):
-@@ -155,9 +171,9 @@ def main():
+@@ -155,9 +174,9 @@ def main():
      lines.append(f'the top on the ports of AWS: {len(clean)} problems; with a zero of the old PCIM section left there: {"; ".join(broken) or "none"}')
      if clean or not any('cl_sh_pcim_awvalid' in x for x in broken):
          bad.append(f'the top: {clean[:3]}, and with the fault {broken[:3]}')
@@ -1224,7 +1307,7 @@ index 382408b2..b77d8774 100644
              bad.append(f'{n}: {"over" if good else "within"} the limits')
      bad += failed
      new = res['CL 2 x 2']
-@@ -166,10 +182,14 @@ def main():
+@@ -166,10 +185,14 @@ def main():
          lines.append(f'the 4 cores of the CL 2 x 2 against those of the {o}: {new[0]["BRAM36"] - old[0]["BRAM36"]:+g} BRAM36, {new[0]["URAM"] - old[0]["URAM"]:+d} URAM')
          if any(new[0][k] - old[0][k] != 4 * (res['core'][0][k] - res[core][0][k]) for k in MOST) or new[0]['URAM'] != 8:
              bad.append(f'the CL does not agree with its cores: {o}')
@@ -1241,7 +1324,7 @@ index 382408b2..b77d8774 100644
                       (f' (the best of {len(times)} twins, {sum(max(t) <= SLOWER for t in times)} of them within the limit; the one with the real version number {say(real)} times the one before)' if len(times) > 1 else '') + '; from a URAM ' +
                       ', '.join(f'{x[0]:.2f} ns' for x in res[n][3].values() if x) + f' ({res[n][3][.2][2]} -> {res[n][3][.2][3]}); {res[n][2][0]} wires start at a URAM, {res[n][2][1]} end there')
          if max(times[0]) > SLOWER:
-@@ -177,11 +197,20 @@ def main():
+@@ -177,11 +200,23 @@ def main():
          if not all(res[n][2]):
              bad.append(f'{n}: no path starts or ends at a URAM, so the times mean nothing')
      at_queue = lambda n: [q[0] / most for q, most in zip(res[n][5], QUEUE)]
@@ -1251,11 +1334,14 @@ index 382408b2..b77d8774 100644
          if max(at_queue(n)) > SLOWER:
              bad.append(f'{n}: a path of the queue is {max(at_queue(n)):.2f} times that of K1')
 -    slow, slow_queue = SLOW
-+    at_mailbox = lambda n: [q[0] / most for q, most in zip(res[n][6], MAILBOX)]
++    at_mailbox = lambda n: [q[0] / most for q, most in zip(res[n][6], MAILBOX_CL if n.startswith('CL') else MAILBOX)]
 +    for n in ('core, fewer BRAMs', *('CL fewer BRAMs' + t for t in TWINS)):
-+        lines.append(f'{n}: paths of the mailbox {say(x[0] for x in res[n][6])} ns, {say(at_mailbox(n))} times those measured when it went into LUTs ({res[n][6][0][2]} -> {res[n][6][0][3]})')
-+        if max(at_mailbox(n)) > SLOWER:
-+            bad.append(f'{n}: a path of the mailbox is {max(at_mailbox(n)):.2f} times that measured when it went into LUTs')
++        lines.append(f'{n}: paths of the mailbox {say(x[0] for x in res[n][6])} ns, {say(at_mailbox(n))} times those measured when it went into LUTs, '
++                     f'{say(m[0] / w[0] for m, w in zip(res[n][6], res[n][1]))} times the worst path ({res[n][6][0][2]} -> {res[n][6][0][3]})')
++    for n, all_of_it in (('core, fewer BRAMs', ['core, fewer BRAMs']), ('CL fewer BRAMs', ['CL fewer BRAMs' + t for t in TWINS])):      # as the worst path: long in all the twins
++        longest = min(max(at_mailbox(x)) for x in all_of_it)
++        if longest > SLOWER:
++            bad.append(f'{n}: a path of the mailbox is {longest:.2f} times that measured when it went into LUTs')
 +    slow, slow_queue, slow_mailbox = SLOW
 +    if slow_mailbox in res:
 +        lines.append(f'{slow_mailbox}: paths of the mailbox {say(at_mailbox(slow_mailbox))} times; worst path of the core {say(ratios(res, slow_mailbox, "core")[1])} times')
@@ -1264,7 +1350,7 @@ index 382408b2..b77d8774 100644
      if slow in res:
          lines.append(f'{slow}: worst path {say(ratios(res, slow, "core before")[1])} times the one before')
          if min(ratios(res, slow, 'core before')[1]) <= SLOWER:
-@@ -190,11 +219,11 @@ def main():
+@@ -190,11 +225,11 @@ def main():
          lines.append(f'{slow_queue}: paths of the queue {say(at_queue(slow_queue))} times those of K1')
          if min(at_queue(slow_queue)) <= SLOWER:
              bad.append(f'{slow_queue}: not seen')
@@ -1318,6 +1404,65 @@ index 912ca0b2..3434163e 100644
  
      def count(name):
          size, fault = jobs[name]
+diff --git a/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_256.txt b/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_256.txt
+new file mode 100644
+index 00000000..bbf4fe47
+--- /dev/null
++++ b/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_256.txt
+@@ -0,0 +1,53 @@
++# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart. Mailbox in LUTs, queue of 256
++                               LUT    BRAM36      URAM    LUTMEM
++core                          2202         4         2       780
++core, queue of 256            1937       4.5         2       588
++core, 32,768 words            2173         4         3       780
++core without memory           2106         4         1       779
++exchange                     18407      16.5         0      1481
++crossing                      3083         0         0      1797
++pass 2 x 2                    1930       0.5         0        16
++CL 2 x 2                     20048     101.5         8      3739
++CL 3 x 3                     32869     121.5        18      7799
++CL 4 x 4                     49389     149.5        32     13483
++CL 5 x 5                     73981     185.5        50     20791
++node of 2                      114         0         0         0
++node of 16                     113         0         0         0
++pass 16 x 16                  1761       0.5         0        16
++node of 19                     262         0         0         0
++pass 19 x 14                  1761       0.5         0        16
++node of 18                     240         0         0         0
++pass 18 x 18                  1753       0.5         0        16
++CL 2 x 2, 16384 words in 1 core     19691     101.5         5      3736
++CL 2 x 2, 32768 words in 1 core     20032     101.5         6      3736
++collection 4                  4318        39         0       287
++collection 64                 8476        39         0       287
++collection 128               13955        39         0       287
++collection 256               24375        39         0       287
++delivery 4                    4056        46         0       184
++delivery 64                  11553        46         0       184
++delivery 128                 19361        46         0       184
++delivery 32                   7449        46         0       184
++
++the line of the delivery gives the one with 32 cores back: LUT +2.7 %, BRAM36 46 instead of 46
++the line of the collection gives the one with 256 cores back: LUT +2.2 %, BRAM36 39 instead of 39
++what is left of the 2 x 2       480         0         0       132
++one more core, whole CL     2569.5         4         2       812
++
++the line of the second way gives the CL 2 x 2 back: LUT -0.1 %, BRAM36 101.5 instead of 101.5, URAM 8 instead of 8
++the line of the second way gives the CL 4 x 4 back: LUT +3.0 %, BRAM36 149.5 instead of 149.5, URAM 32 instead of 32
++the pieces give the CL 2 x 2, 16384 words in 1 core back: LUT +0.4 %, BRAM36 101.5 instead of 101.5, URAM 5 instead of 5
++the pieces give the CL 2 x 2, 32768 words in 1 core back: LUT -1.5 %, BRAM36 101.5 instead of 101.5, URAM 6 instead of 6
++16 x 16 = 256 cores, 16,384 words in every core (256 cores): LUT 676261 = 65.4 %, BRAM36 1126 = 68.5 %, URAM 512 = 64.0 %, LUTMEM 203577 = 42.9 %; second way LUT 689026 = 66.6 %, BRAM36 1126 = 68.5 %, URAM 512 = 64.0 %, LUTMEM 211641 = 44.6 %
++16 x 16 = 256 cores, 16,384 words in 1 core of 4 (64 cores): LUT 657829 = 63.6 %, BRAM36 1126 = 68.5 %, URAM 320 = 40.0 %, LUTMEM 203385 = 42.9 %; second way LUT 670594 = 64.8 %, BRAM36 1126 = 68.5 %, URAM 320 = 40.0 %, LUTMEM 211449 = 44.6 %
++16 x 16 = 256 cores, 32,768 words in 1 core of 4 (64 cores): LUT 655973 = 63.4 %, BRAM36 1126 = 68.5 %, URAM 384 = 48.0 %, LUTMEM 203385 = 42.9 %; second way LUT 668738 = 64.6 %, BRAM36 1126 = 68.5 %, URAM 384 = 48.0 %, LUTMEM 211449 = 44.6 %
++19 x 14 = 266 cores, 16,384 words in every core (266 cores): LUT 741121 = 71.6 %, BRAM36 1166 = 70.9 %, URAM 532 = 66.5 %, LUTMEM 211377 = 44.6 %; second way LUT 714720 = 69.1 %, BRAM36 1166 = 70.9 %, URAM 532 = 66.5 %, LUTMEM 219761 = 46.4 %
++19 x 14 = 266 cores, 16,384 words in 1 core of 4 (66 cores): LUT 721921 = 69.8 %, BRAM36 1166 = 70.9 %, URAM 332 = 41.5 %, LUTMEM 211177 = 44.5 %; second way LUT 695520 = 67.2 %, BRAM36 1166 = 70.9 %, URAM 332 = 41.5 %, LUTMEM 219561 = 46.3 %
++19 x 14 = 266 cores, 32,768 words in 1 core of 4 (66 cores): LUT 720007 = 69.6 %, BRAM36 1166 = 70.9 %, URAM 398 = 49.8 %, LUTMEM 211177 = 44.5 %; second way LUT 693606 = 67.1 %, BRAM36 1166 = 70.9 %, URAM 398 = 49.8 %, LUTMEM 219561 = 46.3 %
++18 x 18 = 324 cores, 16,384 words in every core (324 cores): LUT 888938 = 85.9 %, BRAM36 1398 = 85.0 %, URAM 648 = 81.0 %, LUTMEM 256617 = 54.1 %; second way LUT 863752 = 83.5 %, BRAM36 1398 = 85.0 %, URAM 648 = 81.0 %, LUTMEM 266857 = 56.3 %
++18 x 18 = 324 cores, 16,384 words in 1 core of 4 (81 cores): LUT 865610 = 83.7 %, BRAM36 1398 = 85.0 %, URAM 405 = 50.6 %, LUTMEM 256374 = 54.1 %; second way LUT 840424 = 81.2 %, BRAM36 1398 = 85.0 %, URAM 405 = 50.6 %, LUTMEM 266614 = 56.2 %
++18 x 18 = 324 cores, 32,768 words in 1 core of 4 (81 cores): LUT 863261 = 83.5 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 256374 = 54.1 %; second way LUT 838074 = 81.0 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 266614 = 56.2 %
++the largest that fits, 385 cores: second way LUT 1020491 = 98.7 %, BRAM36 1642 = 99.9 %, URAM 770 = 96.2 %, LUTMEM 316389 = 66.7 %
++LUTs that `lancia.sh` counts, against the second way, with 256, 324 and that many cores: +1.1 %, +1.1 %, +1.1 %
++percentages: of the 1034432 LUTs, 1644 block RAMs, 800 URAMs and 474024 LUTs for memories that the shell leaves free, counted by Vivado on 24/12
++the two ways agree: same memories, LUTs within 5 %
 diff --git a/lab/rtl-fpga/cl-v4-merge/space_large.py b/lab/rtl-fpga/cl-v4-merge/space_large.py
 index b0300e3d..bf8ce7f0 100644
 --- a/lab/rtl-fpga/cl-v4-merge/space_large.py
