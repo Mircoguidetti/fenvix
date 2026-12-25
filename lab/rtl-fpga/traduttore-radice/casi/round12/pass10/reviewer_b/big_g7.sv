@@ -1,0 +1,1 @@
+module g7(input clk, input [63:0] b, output logic [79:0] d); always_comb begin d='0; for (int i=63;i>=0;i--) begin for (int k=0;k<20;k++) if (d[k*4 +: 4]>4) d[k*4 +: 4]=d[k*4 +: 4]+4'd3; d={d[78:0],b[i]}; end end endmodule

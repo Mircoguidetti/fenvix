@@ -1,0 +1,2 @@
+module s3(input clk, rst, input [1:0] sel, input [31:0] w, output logic [31:0] csr [3:0], output logic [31:0] r, output logic [3:0] en); // register file by generate, one process per register and packed/unpacked slices
+ genvar g; generate for (g=0; g<4; g=g+1) begin : regs always @(posedge clk or negedge rst) if (!rst) csr[g] <= 32'd0; else if (sel==g) begin csr[g][15:0] <= w[15:0]; if (w[31]) csr[g][31:16] <= w[31:16]; end assign en[g] = csr[g][0]; end endgenerate assign r = csr[sel]; endmodule

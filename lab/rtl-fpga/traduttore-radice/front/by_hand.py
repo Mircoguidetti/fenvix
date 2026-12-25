@@ -1,0 +1,114 @@
+"""The circuits where every model of Verilator is wrong in the same place (outcome "no witness" of check.py): what is wrong there is worked out here from the text of the circuit, without the translator,
+and our values are compared with that.
+
+  python3 -I by_hand.py [FILE of casi/ ...]      without names, all of them; known.py asks for each one that it meets"""
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.setrecursionlimit(20000)
+import bench  # noqa: E402
+import check  # noqa: E402
+import netlist  # noqa: E402
+import tree  # noqa: E402
+
+M = 0xffffffff
+
+
+def neg(x): return -x & M
+
+
+def inv(x): return ~x & M
+
+
+def cat(*parts):
+    """a concatenation: (value, bits) from the highest"""
+    out = 0
+    for x, w in parts: assert 0 <= x < 1 << w; out = out << w | x
+    return out
+
+
+# inputs, then the registers m and n as they are before the edge (or now, for an output)
+def case_268502200(x, m, n):
+    a, b, i, j, e = (x[k] for k in "abije")
+    second = (m[j] if a < b else e >> 3 & 1) if not n[j] else int(a < b) if m[i] == m[j] else M if a < b else 0
+    return int(cat((inv(neg(int(not n[j]))), 32), (a & 127, 7), (inv(neg(n[i])), 32), (e >> 3 & 1, 1)) > cat((a & 3, 2), (neg(int(a > 77)), 32), (m[i] & 63, 6), (second & M, 32)))
+
+
+def case_268500427(x, m, n):
+    a, b, i, j, v, e = (x[k] for k in "abijve")
+    left = cat((v, 1), (neg(neg(neg(n[i]))), 32), (int(a < b) | neg(v if n[i] else M if a == b else 0), 63))
+    return left ^ cat((int(a > 77) + inv(M if n[i] else 0) & M ^ e << 2 & M, 33), (int(not n[j]), 32), (m[i], 31))
+
+
+def case_268502029(x, m, n):
+    a, b, i, j, v, e = (x[k] for k in "abijve")   # 35'(~32'(...)) works on 35 bits for Verilator: V3Width.cpp, "a cast propagates its size to the lower expression"
+    return cat((m[j], 18), (neg(inv(e)), 32), (b, 22)) ^ cat((b & 31, 5), (neg(int(a > 77)) - (m[j] | m[i]) & M, 32), (v | neg(m[0]) ^ (1 << 35) - 1, 35))
+
+
+def case_271003368(x, m, n):
+    a, b, i, j, e = (x[k] for k in "abije")
+    return cat((m[j], 28), (neg(m[0] if e >> 3 & 1 else int(a == b)), 32), (m[j], 36)) ^ cat((b, 24), (neg(n[i]), 32), (m[j] & 255, 8), (neg(n[i]), 32))
+
+
+def case_267101557(x, m, n): return (M if m[x["c"]] else 0) >> x["i"] >> 31   # all without a sign, because m has none
+
+
+CASES = {"round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
+         "round12/run12/case_268502029.sv": (case_268502029, "register", "o0"), "round12/run13/case_271003368.sv": (case_271003368, "register", "o2"),
+         "round12/run12/case_267101557.sv": (case_267101557, "output", "y1")}
+
+
+def different(name):
+    """(how many times the value has been worked out, how many of our values are not that one, how many of those of Verilator without optimizations)"""
+    work, kind, wanted = CASES[name]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0]
+    folders = [tempfile.mkdtemp(prefix="hand_") for _ in range(2)]
+    try:
+        tree.verilator([path], top, folders[0]); t = tree.load(folders[0], ([path], top, ())); clocks = check.periods(netlist.clocks_of(t)[0])[0]; fnx, net = netlist.translate(t, clocks)
+        tree.verilator([path], top, folders[1], (), ["-O0"], public=True); ref = bench.Reference(folders[1], net, fnx, {net.port(n): x for n, x in clocks.items()}, check.CACHE)
+        where = {net.names[v].split(".")[-1]: v for v in ref.state}; send, start, read, write, outputs = ref.send, ref.start, ref.read_state, ref.write_state, ref.read_outputs; value, busy, count = [0], [False], [0, 0]
+
+        def state():   # as Verilator has it: this may write it again, without the bits past the width of a register
+            busy[0] = True; x = read(); busy[0] = False; return x
+
+        def right():
+            s = state(); return work(ref.now, *(list(s[where[k]]) if k in where else None for k in "mn"))
+
+        def sending(**given):
+            edge = given.get("clk") == 1 and not ref.now.get("clk")
+            if kind == "register" and edge: ref.now.update({k: x for k, x in given.items() if k != "clk"}); value[0] = right(); count[0] += 1
+            send(**given)
+            if kind == "register" and edge: count[1] += state()[where[wanted]][0] != value[0]
+
+        def starting(): start(); value[0] = state()[where[wanted]][0] if kind == "register" else 0
+
+        def reading():
+            s = dict(state())
+            if kind == "register": s[where[wanted]] = [value[0]]
+            return s
+
+        def writing(new):
+            if kind == "register" and not busy[0]: value[0] = new[where[wanted]][0]
+            write(new)
+
+        def showing():
+            x = dict(outputs())
+            if kind == "output": y = right(); count[0] += 1; count[1] += y != x[wanted]; x[wanted] = y
+            return x
+        ref.send, ref.start, ref.read_state, ref.write_state, ref.read_outputs = sending, starting, reading, writing, showing   # the bench takes the value worked out here for the one of Verilator
+        found = [x for seed in (3, 9, 11, 12) for x in bench.compare(ref, net, fnx, seed, 300, set(), False)]
+        return count[0], sum(x[1] == kind and x[2].split(".")[-1] == wanted for x in found), count[1]
+    finally:
+        for f in folders: shutil.rmtree(f, ignore_errors=True)
+
+
+def main(names):
+    bad = 0
+    for name in names or CASES: tried, ours, theirs = different(name); bad += ours > 0 or not tried; print("CASE", name, "| times", tried, "| ours is not the one worked out by hand:", ours, "| Verilator is not:", theirs, flush=True)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

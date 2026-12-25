@@ -49,8 +49,17 @@ class Pair:
         for _ in range(r.randrange(3)): x = self.apply(r.choice(("add", "sub")), w, [x, c(r.randrange(70))][::r.choice((1, 1, 1, -1))])
         return self.part(x, r.choice((6, 7, 8))) if r.random() < 0.5 else x
 
+    def pieces(self, w):
+        """a vector written one piece at a time, as a loop does, often under a condition for each piece"""
+        r, g = self.r, self.g; plain, ours = self.pick(w); n = r.choice([x for x in (1, 1, 2, 4, 8) if w % x == 0]); order = list(range(0, w, n)); r.random() < 0.3 and order.reverse(); test = r.choice((None, "same", "each")); c = self.pick(1)
+        for low in order[:r.choice((3, 40, 200))]:
+            old = plain, ours; new = self.part(old, n) if r.random() < 0.3 else self.pick(n); parts = [(g.make("extract", w - low - n, (plain,), (low + n,)),)] * (low + n < w) + [new] + [(g.make("extract", low, (plain,), (0,)),)] * (low > 0)
+            plain, ours = g.make("concat", w, [x[0] for x in parts]), g.insert_at(ours, new[1], g.const(low, 32))
+            if test: c = self.pick(1) if test == "each" else c; plain, ours = g.make("mux", w, (c[0], plain, old[0])), g.mux(c[1], ours, old[1])
+        return plain, ours
+
     def step(self):
-        r, g = self.r, self.g; w = r.choice(WIDTHS); k = r.randrange(10)
+        r, g = self.r, self.g; w = r.choice(WIDTHS); k = r.randrange(11)
         if k == 0: return self.apply(r.choice(("and", "or", "xor", "add", "sub")), w, [self.pick(w), self.pick(w)])
         if k == 1: return self.apply(r.choice(("and", "or")), 1, [self.pick(1), self.pick(1)])
         if k == 2: return self.apply(r.choice(("eq", "ne")), 1, [self.pick(w), self.pick(w)])
@@ -59,6 +68,7 @@ class Pair:
         if k == 5: return self.apply(r.choice(("shl", "shru")), w, [self.pick(w), self.position(w)])
         if k == 9: return self.apply(r.choice(("ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge")), 1, [self.pick(w), self.pick(w)]) if r.random() < 0.6 else self.apply(r.choice(("mul", "divu", "modu")), w, [self.pick(w), self.pick(w)])
         if k == 6: a = self.pick(w); return self.apply("xor", w, [a, (g.const(graph.ones(w), w),) * 2])
+        if k == 10: return self.pieces(w)
         old, low = self.pick(w), self.position(w); n = r.randint(1, w)
         if k == 7: a, b = self.apply("shru", w, [old, low]); return self.part((a, b), n) if r.random() < 0.5 else (g.make("extract", n, (a,), (0,)), g.extract_at(old[1], low[1], n))
         new = self.pick(n); plain = g.make("concat", w, (g.const(0, w - n), new[0])) if n < w else new[0]; mask = g.make("shl", w, (g.const(graph.ones(n), w), low[0]))   # what insert_at means
@@ -71,6 +81,7 @@ def main(a):
     for s in range(seed, seed + count):
         r = random.Random(s); g = graph.Graph(); p = Pair(g, r)
         for _ in range(25): p.pool.append(p.step())
+        if any(g.width(g.extract(x, r.randrange(g.width(x) + 1), 0)) for _, x in p.pool): wrong += 1; print("WRONG seed", s, "a part of no bits")
         for _ in range(12):
             memo, values = {}, {}
             def leaf(i): return values.setdefault(i, r.choice((r.getrandbits(g.width(i)), r.getrandbits(g.width(i)), 0, graph.ones(g.width(i)))))   # noqa: B023, E306

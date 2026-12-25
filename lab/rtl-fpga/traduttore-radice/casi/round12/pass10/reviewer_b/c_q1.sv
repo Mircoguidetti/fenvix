@@ -1,0 +1,2 @@
+module q1(input clk, input [7:0] d, input [3:0] a, input we, output logic [7:0] o1, o2, output logic [15:0] o3); // memory shapes
+ (* ram_style="block" *) logic [7:0] m [0:9]; logic [7:0] n [9:0]; logic [7:0] k [3:12]; logic [1:0][7:0] w [-2:5]; always_ff @(posedge clk) begin if (we) begin m[a]<=d; n[a]<=~d; k[a]<=d+1; w[int'(a[2:0])-2][a[3]]<=d; end o1<=m[a]^n[a^1]; end assign o2=k[a]; assign o3=w[int'(a[2:0])-2]; endmodule

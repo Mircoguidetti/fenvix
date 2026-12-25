@@ -7,6 +7,10 @@ regress
 plain all
 fuzz 27380 210000000 twice
 fuzz 27380 220000000 twice
+fuzz 1600 290200000 p_wide
+fuzz 1600 290300000 p_pos
+fuzz 1600 290400000 p_units
+fuzz 1600 290500000 p_table
 fuzz 16000 230000000 refused
 fuzz 16000 260100000 mix
 fuzz 2000 260200000 gx

@@ -1,0 +1,1 @@
+module b2(input clk, input [63:0] a, output [9:0] o, p, r, output [3:0] v); logic [9:0] L, R, S; assign L = a[9:0] ^ (L << 64'h1_0000_0004); assign R = a[9:0] ^ (R >> 64'h1_0000_0004); wire logic [9:0] sb = signed'(S) >>> 64'h1_0000_0004; assign S = {a[1:0], sb[9:2]}; assign o=L, p=R, r=S; wire [3:0] w; assign w = {a[0], 3'((w >> 1) ^ 4'(a[3:1]))}; assign v = w; endmodule

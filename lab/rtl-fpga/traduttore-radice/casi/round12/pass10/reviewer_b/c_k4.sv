@@ -1,0 +1,2 @@
+module k4(input clk, input [3:0] a, input [15:0] d, output logic [15:0] o1, o2, output logic [7:0] o3, output int o4, output byte o5, output shortint unsigned o6, output logic signed [4:0] o7); // types, casts, signs, op-assign
+ byte signed bb; shortint si; int unsigned ui; bit [6:0] b7; longint ll; always_ff @(posedge clk) begin bb <= d[7:0]; si <= bb * 3; ui <= si; b7 <= -ui; ll <= ll + si; o1 <= ll[47 -: 16]; o2 <= ui >>> a; o3 <= b7 + bb; o4 <= bb < 7'd5 ? si / 4 : si % 7; o5 <= 8'(signed'(a)); o6 <= unsigned'(bb); o7 <= signed'(a) >>> 1; end endmodule

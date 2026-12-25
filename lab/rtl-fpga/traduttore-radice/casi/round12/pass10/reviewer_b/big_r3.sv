@@ -1,0 +1,1 @@
+module r3 #(parameter N=256)(input clk, input [N-1:0] x, input [$clog2(N)-1:0] s, output logic [N-1:0] y); for (genvar i=0;i<N;i++) begin : g wire [$clog2(N)-1:0] k = s + i; always_ff @(posedge clk) y[i] <= x[k]; end endmodule

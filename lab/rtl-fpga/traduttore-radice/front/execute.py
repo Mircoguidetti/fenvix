@@ -89,7 +89,7 @@ class Runner:
         - a value of 32 bits shifted left by 32 or more for a wider result (undefined in C++, 0 here);
         - `~(a != b) >> n` and `-(a != b) < c` on 32 bits, where Verilator 5.054 is wrong: in its C++ such a value is an `int`, and when it is negative ones come in from
           the left and it is less than zero (the standard wants a number without sign, as here)"""
-        self.junk = junk
+        self.junk, self.asked = junk, {}   # asked: see `grown`
         self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.columns = {}     # Netlist.columns
@@ -149,14 +149,20 @@ class Runner:
         if v is None and len(log) >= s.words():
             values, log = self.all_written(log, state.path, s)
             if values: return after(g, self.choose(values, address), address, log)
-        if v is not None and log: log = log.touching(g, v)
+        items = log.items if v is not None and log else None
+        if items is not None: log = log.touching(g, v)
         for k in range(len(log) - 1, -1, -1) if v is not None else ():   # the last write of the whole element on this path: what it was worth before does not count any more
             x = log[k]
-            if g.value(x.address) == v and self.entire(x, state.path, s): return after(g, x.data, address, log[k + 1:])
+            if g.value(x.address) == v and self.entire(x, state.path, s): return self.grown(items, k + 1, x.data, address, log)
         if var in state.array_now: self.halfway.add(var)
         if isinstance(var, Local): raise Stop(f"{var.name}: an element of an array of a function, read before the whole array has a value")
         out = self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
-        return after(g, out, address, log)
+        return after(g, out, address, log) if items is None else self.grown(items, 0, out, address, log)
+
+    def grown(self, items, k, value, address, log):
+        """value after the writes from the k-th on. An element that a loop writes a bit at a time is read again after every bit: only what is new since the last time is worked out"""
+        key = id(items), k, value, address; known = self.asked.get(key); done, now = known[1:] if known and known[0] is items and known[1] <= len(log) else (k, value)
+        now = after(self.g, now, address, log[done:]); self.asked[key] = items, len(log), now; return now
 
     def all_written(self, log, path, shape):
         """(value of every element, writes that come after) if on this path every element of the array has been written: what it was worth before does not count any more"""
@@ -571,7 +577,7 @@ class Runner:
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
             if at is None and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
-            if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
+            if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at) + g.width(value) > (s.width + 31) // 32 * 32 else ""))
             first, last = (low, low + w) if known else (self.g.lowest(at), self.furthest(at) + g.width(value))
             every, r = (0, low) if known else self.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
             if self.logic and var in self.common and not known and w < every and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes

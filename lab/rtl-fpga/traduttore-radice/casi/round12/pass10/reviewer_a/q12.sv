@@ -1,0 +1,2 @@
+module q12(input logic clk, rst, input logic [3:0] req, output logic [3:0] gnt); logic [3:0] mask, mg, ug; assign mg = (req & mask) & -(req & mask); assign ug = req & -req; assign gnt = |(req & mask) ? mg : ug;
+ always_ff @(posedge clk) if (rst) mask <= '1; else if (|gnt) mask <= ~((gnt - 1'b1) | gnt); endmodule

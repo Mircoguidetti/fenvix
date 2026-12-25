@@ -1,0 +1,7 @@
+module c4(input clk, input rst, input [7:0] awaddr, input awvalid, output logic awready, input [31:0] wdata, input [3:0] wstrb, input wvalid, output logic wready, output logic bvalid, input bready, input [7:0] araddr, input arvalid, output logic arready, output logic [31:0] rdata, output logic rvalid, input rready, output logic [31:0] ctrl, input [31:0] status, output logic irq);
+ logic [31:0] rf [0:15]; logic [31:0] ie, is; logic [7:0] aw; logic hs;
+ function automatic logic [31:0] mg(logic [31:0] o, n, logic [3:0] s); for (int i=0;i<4;i++) mg[8*i+:8] = s[i] ? n[8*i+:8] : o[8*i+:8]; endfunction
+ assign hs = awvalid && wvalid && (!bvalid || bready); assign awready=hs, wready=hs; assign arready = !rvalid || rready;
+ always_ff @(posedge clk) begin if (rst) begin bvalid<=0; ctrl<=32'h1; ie<=0; is<=0; end else begin is <= is | status; if (hs) begin bvalid<=1; casez (awaddr[7:2]) 6'b00_0000: ctrl<=mg(ctrl,wdata,wstrb); 6'b00_0001: ie<=mg(ie,wdata,wstrb); 6'b00_0010: is <= (is & ~mg('0,wdata,wstrb)) | status; 6'b01_????: rf[awaddr[5:2]]<=mg(rf[awaddr[5:2]],wdata,wstrb); default:; endcase end else if (bready) bvalid<=0; end end
+ always_ff @(posedge clk) if (rst) rvalid<=0; else if (arready) begin rvalid<=arvalid; casez (araddr[7:2]) 6'd0: rdata<=ctrl; 6'd1: rdata<=ie; 6'd2: rdata<=is; 6'd3: rdata<=status; 6'b01????: rdata<=rf[araddr[5:2]]; default: rdata<=32'hdeadbeef; endcase end
+ assign irq = |(ie & is); endmodule

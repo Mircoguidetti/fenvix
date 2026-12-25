@@ -1,0 +1,3 @@
+module q05(input clk, input [4:0] sh, input [31:0] a, b, input [3:0] op, output reg [31:0] y, output z, n, c, v); reg [32:0] t;
+ always @* begin t = 0; case (op) 0: t = a + b; 1: t = {1'b0,a} - {1'b0,b}; 2: t = a & b; 3: t = a | b; 4: t = a ^ b; 5: t = a << b[4:0]; 6: t = a >> b[4:0]; 7: t = $signed(a) >>> b[4:0]; 8: t = $signed(a) < $signed(b); 9: t = a < b; 10: t = {a[15:0], b[15:0]}; 11: t = $signed(a[15:0]) * $signed(b[15:0]); 12: t = {{16{a[15]}}, a[15:0]}; 13: t = ~a; default: t = 33'bx; endcase y = t[31:0]; end
+ assign z = ~|y; assign n = y[31]; assign c = t[32]; assign v = (a[31] ^ y[31]) & ~(a[31] ^ b[31] ^ (op == 1)); endmodule

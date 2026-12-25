@@ -511,3 +511,58 @@ sample without ChiBench {} 0
 mutants {'seen': 640, 'rare': 8, 'not seen': 6, 'nothing to see': 74} 99.1% seen; the plan wants at least 95
 regress {} lost 0
 public plain {} 0
+
+thirteenth run 51716395055, commit 12ba1816, 25/12/2026: read when 21 parts out of 41 were finished; the others were stopped by the next run, because the code had been replaced. The circuits flagged are in run13_not_clean.txt and in run13/
+21 parts
+known {'two answers': 335, 'same': 2206, 'stop': 239, 'no reference': 67, 'partial': 8, 'no witness': 1} 2856 not as expected 0
+public {} 0
+fuzz 271000000 {'two answers': 1337, 'same': 1287, 'no witness': 1} 2625
+fuzz 271100000 {'same': 2460, 'unwarned': 5, 'two answers': 160} 2625
+fuzz 271200000 {'same': 2617, 'two answers': 8} 2625
+fuzz 271300000 {'same': 2558, 'two answers': 67} 2625
+fuzz 271400000 {'same': 816, 'stop': 24} 840
+fuzz 271500000 {'same': 815, 'stop': 25} 840
+fuzz 271600000 {'partial': 372, 'stop': 48} 420
+fuzz 271700000 {'same': 840} 840
+fuzz 271800000 {'same': 1274, 'two answers': 48} 1322
+fuzz 271900000 {'same': 573, 'no reference': 267} 840
+fuzz 272000000 {'same': 680, 'no reference': 155, 'two answers': 5} 840
+fuzz 272100000 {'same': 680, 'stop': 141, 'two answers': 18, 'no reference': 1} 840
+fuzz 272200000 {'same': 698, 'two answers': 124, 'no reference': 18} 840
+fuzz 272300000 {'same': 608, 'stop': 232} 840
+fuzz 272400000 {'stop': 384, 'same': 652, 'no reference': 14} 1050
+fuzz 272500000 {'same': 749, 'stop': 141, 'two answers': 160} 1050
+fuzz 272600000 {'same': 669, 'stop': 234, 'two answers': 147} 1050
+fuzz 272700000 {'same': 1305, 'stop': 74, 'two answers': 163, 'no reference': 33} 1575
+fuzz 272800000 {'stop': 207, 'same': 572, 'two answers': 251, 'no reference': 20} 1050
+fuzz 272900000 {'same': 811, 'two answers': 131, 'stop': 108} 1050
+   generator b_wide {'same': 2617, 'two answers': 8} 2625
+   generator c_gt {'same': 816, 'stop': 24} 840
+   generator c_gt2 {'same': 815, 'stop': 25} 840
+   generator c_gt3 {'partial': 372, 'stop': 48} 420
+   generator c_small {'same': 680, 'stop': 141, 'two answers': 18, 'no reference': 1} 840
+   generator chain {'same': 657, 'stop': 251, 'two answers': 291, 'no reference': 26} 1225
+   generator clocks {'same': 174, 'two answers': 2} 176
+   generator constants {'same': 174, 'no reference': 1} 175
+   generator corners {'same': 811, 'stop': 108, 'two answers': 131} 1050
+   generator d_part {'same': 2558, 'two answers': 67} 2625
+   generator expressions {'same': 171, 'no reference': 2, 'two answers': 1} 174
+   generator garr {'no reference': 18, 'same': 698, 'two answers': 124} 840
+   generator h_idx {'no reference': 155, 'same': 680, 'two answers': 5} 840
+   generator hard_indexes {'same': 174} 174
+   generator indexes {'same': 175} 175
+   generator n_tab {'same': 608, 'stop': 232} 840
+   generator n_wide {'no reference': 267, 'same': 573} 840
+   generator order {'same': 876, 'stop': 169, 'two answers': 181} 1226
+   generator parameters {'no reference': 24, 'same': 51, 'two answers': 98, 'stop': 2} 175
+   generator rare {'same': 669, 'stop': 234, 'two answers': 147} 1050
+   generator structure {'same': 174, 'two answers': 1} 175
+   generator twice {'no reference': 14, 'same': 652, 'stop': 384} 1050
+   generator w_int {'same': 1274, 'two answers': 48} 1322
+   generator x_lane {'same': 840} 840
+   generator xa {'same': 1287, 'two answers': 1337, 'no witness': 1} 2625
+   generator xb {'same': 2460, 'two answers': 160, 'unwarned': 5} 2625
+sample without ChiBench {} 0
+mutants {'seen': 341, 'rare': 4, 'not seen': 9, 'nothing to see': 34} 97.5% seen; the plan wants at least 95
+regress {} lost 0
+public plain {} 0

@@ -1,0 +1,4 @@
+module c4(input clk, input [2:0] s, input [1:0] n, output logic [15:0] o, output logic [69:0] w, output logic [2:0] q, output logic [7:0] wh, output logic [4:0] e); 
+ function automatic logic [15:0] dl(input logic [2:0] k); logic [6:0] l; logic [8:0] h; case (k) 3'd0: begin l=7'd11; h=9'd101; end 3'd2: begin l=7'd22; h=9'd202; end 3'd5: begin l=7'd55; h=9'd505; end default: begin l=7'd77; h=9'd407; end endcase return {h,l}; endfunction
+ assign o = dl(s); initial begin q=3'b111; w='1; wh=8'd10; end always_ff @(posedge clk) for (int i=0;i<3;++i) q[i] <= i>0 ? q[i-1] : s[0]; always_ff @(posedge clk) for (int i=0;i<70;++i) w[i] <= i>0 ? w[i-1] : s[1]; always_ff @(posedge clk) for (int i=0;i<n;++i) wh <= wh + 8'd1;
+ always_ff @(posedge clk) e <= {8'hf0 & {4'd0,s,1'b1}} | (5'h1f & (5'(s)<<2 | 5'(s))); endmodule

@@ -1,0 +1,3 @@
+interface mem_if #(parameter AW=4, DW=8); logic [AW-1:0] a; logic [DW-1:0] wd, rd; logic we; modport ma(output a, wd, we, input rd); modport sl(input a, wd, we, output rd); modport ex(input .addr(a), output .q(rd)); endinterface
+module ram(input clk, mem_if.sl p[2]); logic [7:0] m [16]; for (genvar g=0;g<2;g++) begin always_ff @(posedge clk) begin if (p[g].we) m[p[g].a] <= p[g].wd; p[g].rd <= m[p[g].a]; end end endmodule
+module k5(input clk, input [3:0] a0, a1, input [7:0] w0, w1, input e0, e1, output [7:0] r0, r1); mem_if i[2](); ram u(.clk, .p(i)); assign i[0].a=a0, i[0].wd=w0, i[0].we=e0, i[1].a=a1^4'h8, i[1].wd=w1, i[1].we=e1&~(a0==(a1^4'h8)); assign r0=i[0].rd, r1=i[1].rd; endmodule

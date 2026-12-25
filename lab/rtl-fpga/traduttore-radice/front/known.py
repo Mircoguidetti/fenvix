@@ -3,12 +3,14 @@
   python3 -I known.py [PART/PARTS] [JOBS] [write]      write: puts the outcomes found in known.tsv"""
 import collections
 import os
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import by_hand  # noqa: E402
 import check  # noqa: E402
 
 FOLDER = os.path.join(HERE, "..", "casi")
@@ -16,9 +18,16 @@ LIST = os.path.join(FOLDER, "known.tsv")
 
 
 def one(row):
-    files, top, reset, clock, defines, _ = row; paths = [os.path.abspath(os.path.join(FOLDER, f)) for f in files.split(",")]
+    files, top, reset, clock, defines, expected = row; paths = [os.path.abspath(os.path.join(FOLDER, f)) for f in files.split(",")]
     resets = None if not reset else [] if reset == "-" else reset.split(",")
-    return check.apart(100, paths, top, resets if clock else None, clock or None, [d for d in defines.split("|") if d])
+    found = check.apart(100, paths, top, resets if clock else None, clock or None, [d for d in defines.split("|") if d])
+    if expected == "written over":   # Verilator writes past the end of a wide vector, over its other variables: the witness is a copy of its library that does not
+        done = subprocess.run([sys.executable, "-I", os.path.join(HERE, "guarded.py"), f"{paths[0]}:{top}"], capture_output=True, text=True, timeout=600)
+        return ("different also when Verilator does not write over its variables", (done.stdout or done.stderr[-300:]).strip(), found[2]) if done.returncode else (expected, *found[1:])
+    if found[0] != "no witness": return found
+    if files not in by_hand.CASES: return "no witness, and nobody has worked it out by hand", *found[1:]
+    done = subprocess.run([sys.executable, "-I", os.path.join(HERE, "by_hand.py"), files], capture_output=True, text=True, timeout=300)   # no model of Verilator can say if our value is still the right one
+    return found if not done.returncode else ("different from what was worked out by hand", (done.stdout or done.stderr[-300:]).strip(), found[2])
 
 
 def main(a):

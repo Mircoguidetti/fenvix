@@ -1,0 +1,3 @@
+module sub #(parameter int K=1, parameter type T=logic [7:0])(input clk, input T d, output T q); T p[K]; always_ff @(posedge clk) begin p[0]<=d; for (int i=1;i<K;i++) p[i]<=p[i-1]; end assign q=p[K-1]; endmodule
+module d2(input clk, input [7:0] a, input [1:0] m, output logic [7:0] x, output [15:0] y, output [2:0] z); typedef struct packed {logic [1:0] m; logic [7:0] d; } t_t; t_t i,o; assign i='{m:m,d:a}; sub #(.K(3),.T(t_t)) u0(.clk,.d(i),.q(o)); defparam u1.K=2; sub u1(.clk,.d(a),.q(x));
+ sub #(1, logic [2:0]) u2 [1:0] (.clk(clk), .d({a[2:0], a[5:3]}), .q({z, y[2:0]})); assign y[15:3] = {o.d, o.m, 3'(o)}; endmodule

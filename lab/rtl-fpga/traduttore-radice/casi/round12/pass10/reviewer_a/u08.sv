@@ -1,0 +1,3 @@
+module u08(input clk, input [63:0] pte, input [2:0] st, input v, output reg [3:0] f, output reg [55:0] pa, output hit); localparam [1:0] PV = 2'b11; reg [63:0] tag [0:3]; reg [3:0] vld = 4'b0; wire [3:0] m; genvar i;
+ generate for (i=0;i<4;i=i+1) begin : g assign m[i] = vld[i] && tag[i][63:12] == pte[63:12]; always @(posedge clk) if (v && st[1:0] == i) begin tag[i] <= pte; vld[i] <= 1'b1; end end endgenerate assign hit = |m;
+ always @(posedge clk) begin f[0] <= pte[1:0] == PV; f[1] <= ~|pte[63:54] & (pte[3:1] != 3'b010); f[2] <= &pte[7:6]; f[3] <= hit ~^ v; pa <= {pte[53:10], 12'b0} | (st[2] ? {35'b0, pte[30:10]} : 56'b0); end endmodule

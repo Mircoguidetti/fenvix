@@ -1,0 +1,2 @@
+module cell1(input ck, rn, d, output reg q, output qn); always @(posedge ck, negedge rn) if (!rn) q <= 0; else q <= d; assign qn = ~q; endmodule
+module q10(input clk, rst_n, input d, output [3:0] r, output reg [3:0] g); wire [3:0] qn; cell1 c0(.ck(clk), .rn(rst_n), .d(qn[0]), .q(r[0]), .qn(qn[0])); genvar i; generate for (i=1;i<4;i=i+1) cell1 c(.ck(qn[i-1]), .rn(rst_n), .d(qn[i]), .q(r[i]), .qn(qn[i])); endgenerate always @(posedge clk or negedge rst_n) if (~rst_n) g <= 0; else g <= r; endmodule

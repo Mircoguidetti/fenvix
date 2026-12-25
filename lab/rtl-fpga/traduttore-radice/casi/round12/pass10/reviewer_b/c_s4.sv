@@ -1,0 +1,3 @@
+module s4 #(parameter N=4)(input clk, rst, input [N-1:0] i_v, output [N-1:0] i_r, input [N*8-1:0] i_d, output reg o_v, output reg [7:0] o_d, input o_r, output [1:0] cur); // round robin mux with functions, part selects of parameters
+ reg [1:0] p; wire rdy = o_r | ~o_v; reg [1:0] nx; reg f; integer i; always @* begin nx=p; f=0; for (i=N-1;i>=0;i=i-1) if (i_v[(p+1+i)%N]) begin nx=(p+1+i)%N; f=1; end end assign i_r = rdy & f ? ({{(N-1){1'b0}},1'b1} << nx) : {N{1'b0}}; assign cur=nx;
+ always @(posedge clk) if (rst) begin o_v<=0; p<=0; o_d<=0; end else if (rdy) begin o_v<=f; if (f) begin o_d <= i_d[nx*8 +: 8]; p<=nx; end end endmodule

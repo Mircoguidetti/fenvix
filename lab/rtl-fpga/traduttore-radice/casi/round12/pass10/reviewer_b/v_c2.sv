@@ -1,0 +1,1 @@
+module c2(input clk, input a, b, input [3:0] d, output reg [3:0] ou, output reg [3:0] t0); reg [3:0] tr [4]; always @(a or b) ou = ~{3'd0,a}; always @(a or d) begin tr[0]={4{a}}; tr[1]=d; t0 = tr[0]^tr[1]^tr[2]; end endmodule

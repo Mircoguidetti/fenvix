@@ -69,7 +69,8 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
 
 
 ORDER = ["different", "unwarned", "no witness", "two answers", "stop", "partial", "same"]
-FAILED = {"different", "unwarned", "broken", "slow"}   # no proof is over while one of these is there: `slow` has to be done again with more time, and `no witness` has to be worked out by hand
+FAILED = {"different", "unwarned", "no witness", "broken", "slow"}   # no proof is over while one of these is there: `slow` has to be done again with more time, and `no witness` has to be worked out by hand
+CUSTOMER, PUBLIC, PLAINEST = "", "only with public variables", "only with -O0"   # the models, as Tree.doubts calls them
 
 DEEP = "a calculation too deep for this translator: thousands of steps, each one made from the one before"
 
@@ -88,13 +89,15 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     ref = bench.Reference(folder, net, fnx, outside, CACHE); resets = {net.port(n) for n in resets or ()}
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
+    unknown, where = set(), []   # names of the values that the C++ of the first model does not define; [(model, names of what is different there)]
+
     def compare(ref, watch=True, runs=runs, late=(), follow=False, sure=False):
         """the differences, and how many of them have no value of their own in the C++ of Verilator. At the end of each one: True if it comes from states chosen at random.
         sure: they may be chosen also when this model hides a value, because it can only make more differences"""
         free = sure or not ref.hidden
         def go(junk): return [(*x, scatter and free) for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and free, lowered, junk, late, follow)]
         found = go(None)
-        if found and not spoil: found = go(translation(True, watch))
+        if found and not spoil: found = go(translation(True, watch)); unknown.update(x[2] for x in found if x[1] == "undefined")
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
 
     def outputs_of(folder, tidy=False):
@@ -127,11 +130,11 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
         if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
         else: so_far("two answers" if warned and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
-        found = outputs_only(options, None)
-        if found and undefined and clean: same = {(x[0], x[2], x[4]) for x in outputs_of(folder, True)}; found = [x for x in found if (x[0], x[2], x[4]) not in same]   # the value of the first model, that comes from one that is not defined: there our state followed its own, and nothing else was different
-        if found: lines, text = differences(found, note); so_far("two answers" if warned and net.explained(lines) else "unwarned", text)
+        found = outputs_only(options, None); model = PLAINEST if options else CUSTOMER; where.append((model, {x[2] for x in found}))
+        if found and undefined and clean and not compare(ref, runs=[(9, False, False)])[0]: same = {(x[0], x[2], x[4]) for x in outputs_of(folder, True)}; found = [x for x in found if (x[0], x[2], x[4]) not in same]   # the value of the first model, that comes from one that is not defined: there our state followed its own, and nothing else was different
+        if found: lines, text = differences(found, note); so_far("two answers" if warned and net.explained(lines, model) else "unwarned", text)
         return found, shared(found)
-    found, undefined = compare(ref); again = found; clean = not found
+    found, undefined = compare(ref); again = found; clean = not found; where.append((PUBLIC, {x[2] for x in found}))   # clean: the first model has nothing else, also with the other seed of `outputs_of`, that `without` looks at
     if spoil and not found: return "same", f"{mistake}|"
     if found: so_far("different", differences(found)[1])   # nothing that another model does may lose it
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
@@ -163,8 +166,8 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
     if found:
         lines, text = differences(found, note)
-        return "no witness" if again and not spoil and net.unwitnessed({x[2] for x in again}) else "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", text
-    if undefined and not warned: return "unwarned", f"0 differenze{note}"
+        return "no witness" if again and not spoil and net.unwitnessed({x[2] for x in again}) else "different" if again else "two answers" if warned and all(net.explained(names & lines.keys(), model) for model, names in where) else "unwarned", text
+    if undefined and not (warned and net.explained(unknown, PUBLIC)): return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
     return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)

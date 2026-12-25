@@ -1,0 +1,2 @@
+module d7(input clk, arst, srst, set, input [3:0] d, output logic [3:0] q, qn, output logic t, output logic [3:0] j); 
+ always_ff @(posedge clk, posedge arst, posedge set) if (arst) q<=0; else if (set) q<='1; else if (srst) q<=4'h5; else q<=d; always_ff @(negedge clk) qn<=q; always @(posedge clk or negedge clk) t<=~t; always_ff @(posedge clk) begin : B integer i; for (i=0;i<4;i=i+1) begin if (d[i]) disable B; j[i]<=~j[i]; end end endmodule

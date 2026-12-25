@@ -1,0 +1,3 @@
+module lc(input clk, input [1:0] c, input [7:0] a, output reg [7:0] y); parameter W=8; // always @ lists, casex, full/parallel case, integer regs, blocking temps, function call in port
+ integer i; reg [W-1:0] t; reg p; always @(posedge clk) begin : x reg [3:0] k; k=0; p=1'b0; for (i=0;i<W;i=i+1) begin if (a[i]) k=k+1'b1; p = p ^ a[i]; t[W-1-i] = a[i]; end casex ({c,p}) 3'b1x1: y <= t; 3'b0x0: y <= {k,k}; 3'bx10: y<=y+t; default: y <= y ^ {8{p}}; endcase end endmodule
+module q4(input clk, input [1:0] c, input [7:0] a, output [15:0] y, output z); lc u[1:0](clk, c, {a, ~a}, y); assign z = |y[7:0] & ~&{y[15:12], u[0].p}; endmodule

@@ -1,0 +1,1 @@
+module b4(input clk, input a, b, input [3:0] d, input clr, input [3:0] inc, output reg [3:0] ou, output reg [7:0] acc, output reg [3:0] lq, lqn, input le); always @(a or b) ou = ~d; always @(clr or inc) begin if (clr) acc = 0; acc = acc + inc; end always @(le or d) begin if (le) lq = d; lqn = ~lq; end endmodule

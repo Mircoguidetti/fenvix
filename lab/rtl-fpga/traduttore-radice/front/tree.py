@@ -97,9 +97,10 @@ def forgotten(t, n):
 
 
 def itself(t):
-    """the places of the divisions by something that is not a constant, in the source, that are not in the tree any more: Verilator has seen that they divide a value by itself, and has made 1 of them"""
+    """the places of the divisions, in the source, with the same signals above and below, that are not in the tree any more: Verilator has seen that they divide a value by itself, and has made 1 of them. A division by a wire that never changes goes away too, but nothing is wrong there"""
     early = dumped(t.folder, "linkwith"); fixed = {x["addr"] for x in walk(early) if x["type"] == "VAR" and (x.get("isParam") or x.get("varType") == "GENVAR")}
-    return {x["loc"] for x in walk(early) if x["type"] in ("DIV", "DIVS") and any(y["type"] == "VARREF" and y.get("varp") not in fixed for y in walk(x["rhsp"][0]))} - {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}
+    used = lambda n: {y.get("varp") for y in walk(n) if y["type"] == "VARREF"} - fixed   # noqa: E731
+    return {x["loc"] for x in walk(early) if x["type"] in ("DIV", "DIVS") and used(x["rhsp"][0]) and used(x["rhsp"][0]) == used(x["lhsp"][0])} - {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}
 
 
 def children(n):
@@ -132,7 +133,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = tables = None   # what is worked out only when it is needed
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""
@@ -162,15 +163,20 @@ class Tree:
     def doubts(self):
         """{(line, what): (models, names)}: where the C++ of Verilator is not worth what its tree says (cxx.py), in the model of a customer, in the same one without optimizations and in the one with public variables"""
         if self.unsure is None:
-            self.unsure = {}
+            self.unsure, self.tables = {}, {}
             if not self.source: return self.unsure
             for model, options in (("", ()), ("only with public variables", None), ("only with -O0", ["-O0"])):
                 if options is None: t = last(self.folder)
                 else:
                     loops, t = customer(*self.source, options, not model)
                     if not model: self.left = loops
+                left = {x["loc"] for x in t.at.values() if x["type"] == "DIVS"}; self.tables[model] = lambda place, left=left: place not in left
                 for x, names in cxx.Reader(t).bad.items(): models, found = self.unsure.setdefault(x, ([], set())); models.append(model); found |= names
         return self.unsure
+
+    def tabled(self, place):
+        """the models of Verilator (as in `doubts`) where the signed division at this place is not in the C++ any more: a table has taken its place, or a constant"""
+        self.doubts(); return {model for model, gone in self.tables.items() if gone(place)}
 
     def struct(self, d):
         while d.get("type") in SKIPPED: d = self.at.get(self.below(d), {})

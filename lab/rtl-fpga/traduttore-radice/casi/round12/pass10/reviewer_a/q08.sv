@@ -1,0 +1,3 @@
+typedef struct packed {logic v; logic [2:0] t; union packed {logic [15:0] w; struct packed {logic [7:0] h, l;} b;} u;} ent_t;
+module q08(input logic clk, input ent_t e, input logic [1:0] i, input logic w, k, output ent_t o, output logic [3:0] vs); ent_t [3:0] q; 
+ always_ff @(posedge clk) begin if (w) q[i] <= e; if (k) q[i].v <= 1'b0; if (w & k) q[~i].u.b.h <= e.u.b.l; end always_comb begin o = q[i]; o.t = o.t + 3'd1; for (int j=0;j<4;j++) vs[j] = q[j].v && q[j].t == e.t; end endmodule

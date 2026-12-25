@@ -1,0 +1,2 @@
+module q09(input clk, input [31:0] d, input v, output reg [31:0] crc, output [15:0] l); function [31:0] nx(input [31:0] c, input [31:0] x); integer j; begin nx = c; for (j=31;j>=0;j=j-1) nx = {nx[30:0],1'b0} ^ ((nx[31]^x[j]) ? 32'h04C11DB7 : 32'h0); end endfunction
+ always @(posedge clk) if (v) crc <= nx(crc, d); else crc <= '1; reg [15:0] lf = 16'hACE1; always @(posedge clk) lf <= {lf[14:0], lf[15]^lf[13]^lf[12]^lf[10]}; assign l = lf; endmodule

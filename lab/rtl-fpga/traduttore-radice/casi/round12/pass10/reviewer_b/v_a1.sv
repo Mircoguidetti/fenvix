@@ -1,0 +1,1 @@
+module a1(input clk, input [7:0] a, b, output [142:0] y, output [127:0] z, output logic [142:0] q); wire [127:0] x = 128'h1_0000_0000 ~^ 128'(a >= b); assign y = {x, 15'h0}; assign z = ~128'(a<b); always_ff @(posedge clk) q <= {~{96'd0,a==b}, 15'h7, a[0], b[2:0]}; endmodule

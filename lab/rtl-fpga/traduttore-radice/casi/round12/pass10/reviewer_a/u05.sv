@@ -1,0 +1,3 @@
+module dff #(parameter W=1, parameter [W-1:0] R=0)(input c, r, e, input [W-1:0] d, output reg [W-1:0] q); always @(posedge c or posedge r) if (r) q <= R; else if (e) q <= d; endmodule
+module u05(input clk, arst, input [2:0] e, input [15:0] d, output [15:0] q, output par); wire [15:0] n; dff #(4, 4'ha) a(clk, arst, e[0], d[3:0], q[3:0]); dff #(.W(8), .R(8'h3c)) b(.c(clk), .r(arst), .e(e[1]), .d(n[11:4]), .q(q[11:4])); dff #(4) c [0:0] (clk, arst, e[2], d[15:12] ^ q[3:0], q[15:12]);
+ assign n = {q[11:0], q[15:12]} + d; assign par = ^{q, d}; endmodule

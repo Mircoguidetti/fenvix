@@ -1,0 +1,2 @@
+module q11(input clk, input [7:0] a, b, input [1:0] m, output reg [15:0] p, output [7:0] q, output [2:0] e); wire [15:0] pp [0:7]; genvar i; generate for (i=0;i<8;i=i+1) assign pp[i] = b[i] ? {8'b0,a} << i : 16'b0; endgenerate
+ wire [15:0] s1 = pp[0]+pp[1]+pp[2]+pp[3], s2 = pp[4]+pp[5]+pp[6]+pp[7]; always @(posedge clk) p <= s1 + s2; bufif1 b0[7:0](q, a, m[0]); notif0 b1[7:0](q, b, m[0]); assign e = {a > b, a == b, a < b} & {3{m[1]}}; endmodule

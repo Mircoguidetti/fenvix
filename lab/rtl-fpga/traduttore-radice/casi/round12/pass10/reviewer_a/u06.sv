@@ -1,0 +1,4 @@
+module u06(input clk, input [7:0] d, input [2:0] n, input l, r, output reg [7:0] a, output reg [7:0] b, output reg [15:0] c, output reg [2:0] g); reg dir; 
+ always @(posedge clk) begin casex ({l, r, n}) 5'b1_x_xxx: a <= d; 5'b0_1_00x: a <= {a[0], a[7:1]}; 5'b0_1_xx1: a <= a >>> n; default: a <= a; endcase end
+ always @(posedge clk) begin if (dir) b <= b + 1; else b <= b - 1; if (b == 8'hfe && dir) dir <= 0; else if (b == 8'h01 && !dir) dir <= 1; if (l) b <= 8'h80; end
+ always @(negedge clk) c <= {c[14:0], ^(c & 16'hB400)} ^ {15'b0, ~|c}; always @(posedge clk) g <= (g + 1) ^ ((g + 1) >> 1); endmodule

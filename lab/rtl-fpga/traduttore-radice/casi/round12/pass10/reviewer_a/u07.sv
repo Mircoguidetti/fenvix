@@ -1,0 +1,2 @@
+module u07(input logic clk, input logic [3:0][7:0] a, input logic [1:0] s, output logic [3:0][7:0] so, output logic [7:0] med); logic [3:0][7:0] t; 
+ always_comb begin t = a; for (int i = 0; i < 3; i++) for (int j = 0; j < 3 - i; j++) if (t[j] > t[j+1]) begin automatic logic [7:0] x = t[j]; t[j] = t[j+1]; t[j+1] = x; end end always_ff @(posedge clk) begin so <= t; med <= t[s]; end endmodule

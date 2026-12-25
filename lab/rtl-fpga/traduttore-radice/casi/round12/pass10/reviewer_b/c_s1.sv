@@ -1,0 +1,3 @@
+module s1(input clk, rst, input [7:0] d, input v, input [2:0] a, output logic [7:0] o [4], output logic [7:0] p, output logic [3:0] vld, output logic [7:0] z); // typical pipelines
+ logic [7:0] pipe [0:3]; logic [3:0] pv; always_ff @(posedge clk or posedge rst) if (rst) begin pv <= '0; for (int i=0;i<4;i++) pipe[i] <= '0; end else begin pv <= {pv[2:0], v}; pipe[0] <= d; for (int i=1;i<4;i++) if (pv[i-1]) pipe[i] <= pipe[i-1]; end always_comb o = pipe; assign vld=pv;
+ logic [7:0] lat; always_latch if (v) lat <= d; assign p = lat; reg [7:0] mem [0:7]; initial for (int i=0;i<8;i++) mem[i] = i*3; always @(posedge clk) if (v) mem[a] <= d; assign z = mem[a]; endmodule

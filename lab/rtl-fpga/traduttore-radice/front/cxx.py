@@ -14,6 +14,7 @@ ORDER = {"LT", "LTE", "GT", "GTE"}
 LOOSE = {"ADD", "SUB", "MUL", "MULS", "NEGATE", "NOT", "SHIFTL", "SHIFTLOVR", "SHIFTRS", "SHIFTRSOVR", "EXTENDS", "REPLICATE", "STREAMR", "DIV", "DIVS", "MODDIV", "MODDIVS", "POW", "POWSS", "POWSU", "POWUS", "SEL"}
 EQUAL = {"EQ", "NEQ", "EQCASE", "NEQCASE", "EQWILD", "NEQWILD"}
 TRUTH = ORDER | {"NEQ", "NEQCASE", "GTS", "GTES", "LTS", "LTES"}   # of more than 64 bits: macros of the library that end with a comparison, so they are an `int` too. VL_EQ_W and the others are functions that give an IData
+PASSES = {"AND", "OR", "XOR", "NOT", "ADD", "SUB", "MUL", "NEGATE", "SHIFTL", "COND"}   # what is past the width of an operand gets no lower in the result
 LOGIC = {"LOGAND", "LOGOR", "LOGEQ", "LOGIF", "LOGNOT"}
 SIGN = "a negative `int` in the C++ of Verilator, that brings its ones along"
 SHORT = "an operation on 32 bits in the C++ of Verilator, where 64 are needed"
@@ -57,7 +58,10 @@ class Reader:
         if not 0 < w <= 64: return "w", 0, 0, ALL
         return "i" if w <= 16 else "u" if w <= 32 else "q", 0, (1 << w) - 1, ALL
 
-    def report(self, n, what): self.bad.setdefault((T.place(n), what), set()).add(self.target)
+    def report(self, n, what):
+        """target: the variable that is given a value here, None if there is none (a call, a print), or the statement whose condition this is: then it goes into all that is written inside"""
+        found = {self.target} if not isinstance(self.target, dict) else {next((z["name"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None) for y in T.walk(self.target) if y["type"].startswith("ASSIGN") and "lhsp" in y} or {None}
+        self.bad.setdefault((T.place(n), what), set()).update(found)
 
     def to(self, v, kind):
         """v after the C++ has turned it into this kind"""
@@ -110,6 +114,7 @@ class Reader:
                 return self.made(n, "i", -v[2], -v[1], v[3])
             return self.other(n, [v])
         sides = [self.value(n[k][0]) for k in ("lhsp", "rhsp") if n.get(k)]
+        if t not in PASSES and any(self.soiled(n[k][0]) for k in ("lhsp", "rhsp") if n.get(k)): self.report(n, PAST)   # `>>`, a comparison, a wider type: what is past the width comes in
         if any(v[0] == "w" for v in sides) or not sides: self.other(n); return ("i", 0, 1, ALL) if t in TRUTH else self.kind(n)
         a, b = sides[0], sides[-1]
         if t in ORDER | EQUAL and len(sides) == 2:
@@ -182,6 +187,12 @@ class Reader:
         if t in ("AND", "OR", "XOR", "COND"): sides = [self.loose(n[k][0]) for k in ("lhsp", "rhsp", "thenp", "elsep") if n.get(k)]; return all(sides) if t == "AND" else any(sides)
         return t in LOOSE
 
+    def soiled(self, n):
+        """a value of more than 64 bits with something past its width that the tree does not know of: it comes from a local vector whose last word has it"""
+        t = n["type"]
+        if t == "VARREF": return n["varp"] in self.past
+        return t in PASSES and (all if t == "AND" else any)(self.soiled(n[k][0]) for k in ("lhsp", "rhsp", "thenp", "elsep") if n.get(k))
+
     def word(self, n):
         """(variable, word) of a WORDSEL of a local vector at a fixed place"""
         if n["type"] != "WORDSEL" or n["fromp"][0]["type"] != "VARREF" or n["bitp"][0]["type"] != "CONST" or n["fromp"][0]["varp"] not in self.locals: return None
@@ -218,6 +229,7 @@ class Reader:
                 self.past.pop(own, None)
                 if self.loose(right) if w is None else v[1] < 0 or v[2] >> end or v[3] < ALL: self.past[own] = min(end, v[3])
                 if w: bits = end
+            if own not in self.locals and left["type"] != "WORDSEL" and self.soiled(right): self.report(n, PAST)
             if size[0] != "w" and v[0] != "w": self.need(n, self.to(v, "q") if size[0] == "q" else v, bits)
             if self.stains(right, w) and not w: self.report(n, DIRTY)
             if left["type"] == "VARREF": self.stale.discard(own)
@@ -231,16 +243,17 @@ class Reader:
         if t in ("IF", "LOOP") and not again:   # whichever way it goes: what one of them leaves behind stays
             before = self.state()
             if t == "LOOP": self.run(n, True); self.merge(before); self.run(n, True); return self.merge(before)
-            self.run({**n, "elsesp": []}, True); after = self.state(); self.dirty, self.past, self.stale = before
+            self.run({**n, "elsesp": [], "whole": n}, True); after = self.state(); self.dirty, self.past, self.stale = before
             self.run({**n, "condp": [], "thensp": []}, True); return self.merge(after)
+        whole = n.get("whole", n)
         for k, v in n.items():
             if not isinstance(v, list): continue
             for x in v:
                 if not isinstance(x, dict): continue
                 if x.get("dtypep") and x["type"] not in ("VAR",) and not x["type"].startswith("ASSIGN"):
-                    r = self.value(x)
+                    self.target = whole if k == "condp" else None; r = self.value(x); decides = self.target
                     if k == "condp":
-                        for y in T.walk(n) if any(z["type"] == "VARREF" and "__V" in z["name"] for z in T.walk(x)) else ():
+                        for y in T.walk(whole) if any(z["type"] == "VARREF" and "__V" in z["name"] for z in T.walk(x)) else ():
                             if y["type"].startswith("ASSIGN") and "lhsp" in y: self.target = next((z["name"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None); self.reads(y, x)
-                        self.need(x, r, 32)
+                        self.target = decides; self.need(x, r, 32)
                 else: self.run(x)

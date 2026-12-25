@@ -1,0 +1,2 @@
+module k3(input clk, input [7:0] a, b, input [3:0] c, output logic [7:0] x, y, output logic [3:0] z, output logic [15:0] w, output logic [7:0] m[2]); // concat on the left, swaps, streaming on the left, ref
+ logic [7:0] r, s; logic [3:0] n; always_ff @(posedge clk) begin {r, s} <= {s, r} + {a, 8'd1}; {x[3:0], z, y[7:6]} <= {a[4:0], c, 1'b1}; {x[7:4], y[5:0]} <= r + s; {<<8{w}} <= {a, r}; {m[0][3:0], m[1]} <= {b, c}; m[0][7:4] <= {<<{c}}; end endmodule

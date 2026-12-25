@@ -1,0 +1,1 @@
+module b1(input clk, input [63:0] a, output [3:0] o, output [7:0] p, output logic [3:0] q); logic [3:0] A; wire logic [3:0] B = signed'(A) >>> 2; assign A = {a[2:0], B[3]}; assign o = A ^ B; wire logic [7:0] s6; assign s6 = {signed'(-{2'b0, s6[1:0]}) >>> 2, s6[7:6], a[1:0]}; assign p = s6; always_ff @(posedge clk) q <= A; endmodule

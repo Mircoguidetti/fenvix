@@ -1,0 +1,5 @@
+module p7 #(parameter E=32)(input clk, rst, input [3:0] al, input [3:0][100:0] pl, input [5:0] wv, input [5:0][4:0] wi, input [5:0][63:0] wd, output logic [3:0] rv, output logic [3:0][165:0] ro, input fl, input [4:0] fi); // reorder buffer
+ typedef struct packed {logic v, dn; logic [63:0] res; logic [100:0] p;} e_t; e_t rob [E]; logic [5:0] h, t; wire [5:0] cnt = t-h; logic [2:0] nr, na;
+ always_comb begin rv='0; ro='0; nr=0; for (int i=0;i<4;i++) begin automatic logic [4:0] ix = h[4:0]+5'(i); ro[i]=rob[ix]; if (i<cnt && rob[ix].v && rob[ix].dn && nr==i) begin rv[i]=1; nr=nr+1; end end na = (cnt<=E-4) ? 3'($countones(al)) : 3'd0; end
+ always_ff @(posedge clk) if (rst) begin h<=0; t<=0; for (int i=0;i<E;i++) rob[i]<='0; end else begin automatic int k=0; if (fl) t<=h+{1'b0,fi}; else t<=t+na; h<=h+nr; if (na!=0) for (int i=0;i<4;i++) if (al[i]) begin rob[5'(t[4:0]+k)] <= '{v:1'b1,dn:1'b0,res:'0,p:pl[i]}; k++; end
+  for (int w=0;w<6;w++) if (wv[w]) begin rob[wi[w]].dn<=1'b1; rob[wi[w]].res<=wd[w]; end for (int i=0;i<4;i++) if (rv[i]) rob[5'(h[4:0]+i)].v<=1'b0; end endmodule

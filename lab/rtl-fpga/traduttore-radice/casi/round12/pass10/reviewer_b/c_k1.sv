@@ -1,0 +1,4 @@
+module mon(input clk, input [7:0] v, output logic [7:0] mx); always_ff @(posedge clk) if (v>mx) mx<=v; endmodule
+module core #(parameter string MODE="FAST", parameter real F=2.5, parameter int DIV=int'(F*4.0))(input clk, input [7:0] a, output logic [7:0] q); logic [7:0] c; if (MODE=="FAST") begin : f always_ff @(posedge clk) c<= c==DIV-1 ? 0 : c+1; end else begin : s assign c=a; end always_ff @(posedge clk) q<=a+c; endmodule
+bind core mon u_mon(.clk(clk), .v(q), .mx());
+module k1(input clk, input [7:0] a, output [7:0] q, r, output [7:0] m, output t0, t1, output wire [3:0] pu, input [3:0] oe, input [3:0] d); core u0(.clk,.a,.q(q)); core #(.MODE("SLOW")) u1(.clk,.a,.q(r)); assign m=u0.u_mon.mx ^ u1.u_mon.mx; tri0 z0; tri1 z1; assign z0 = oe[0]?d[0]:1'bz; assign z1 = oe[1]?d[1]:1'bz; assign t0=z0, t1=z1; pullup p[3:0](pu); for (genvar i=0;i<4;i++) bufif1 (pu[i], d[i], oe[i]); endmodule

@@ -1,0 +1,1 @@
+module q06(input clk, inout_en, input [7:0] di, output [7:0] po, output reg [7:0] s); tri [7:0] bus; assign bus = inout_en ? di : 8'bz; assign bus = !inout_en ? s : 8'bz; assign po = bus; always @(posedge clk) s <= bus + 1; endmodule

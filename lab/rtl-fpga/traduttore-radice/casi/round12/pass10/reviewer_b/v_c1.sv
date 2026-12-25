@@ -1,0 +1,1 @@
+module c1(input clk, input [63:0] a, output [9:0] o, output [3:0] v); logic [9:0] L; assign L = a[9:0] ^ {L[8:0] << 1, 1'b0}; assign o=L; wire [3:0] w; assign w = {a[0], 3'((w >> 1) ^ 4'(a[3:1]))}; assign v = w; endmodule

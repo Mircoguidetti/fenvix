@@ -1,0 +1,3 @@
+module y5a #(parameter N=32)(input clk, input [N-1:0] v, input [N-1:0][6:0] id, input [6:0] k, output logic [N-1:0] h, output logic [N-1:0][N-1:0] dep, output logic [N-1:0] rdy); // dependency matrix, scoreboard
+ typedef struct packed {logic v; logic [6:0] t; logic [N-1:0] d;} e_t; e_t q [N], n [N]; always_comb for (int i=0;i<N;i++) begin n[i]=q[i]; n[i].v=v[i]|q[i].v; n[i].t=id[i]; for (int j=0;j<N;j++) if (q[j].v && q[j].t==id[i]) n[i].d[j]=1'b1; else if (h[j]) n[i].d[j]=1'b0; end
+ always_ff @(posedge clk) begin q<=n; for (int i=0;i<N;i++) begin h[i]<=q[i].t==k; rdy[i]<= q[i].d=='0; end end always_comb for (int i=0;i<N;i++) dep[i]=q[i].d; endmodule

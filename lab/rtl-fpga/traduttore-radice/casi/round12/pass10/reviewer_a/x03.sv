@@ -1,0 +1,2 @@
+module x03(input clk, input [99:0] a [0:63], input [5:0] i, j, output reg [99:0] mx, output reg [5:0] at, output reg [99:0] sum);
+ integer k; always @* begin mx = 0; at = 0; sum = 0; for (k=0;k<64;k=k+1) begin sum = sum + (a[k] >> 6); if (a[k] > mx) begin mx = a[k]; at = k; end end end endmodule

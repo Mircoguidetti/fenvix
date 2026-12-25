@@ -1,0 +1,5 @@
+module m4(input clk, rst, input [2:0] op, input [15:0] fa, fb, output logic [15:0] fr, output logic inx); // half float add/mul
+ typedef struct packed {logic s; logic [4:0] e; logic [9:0] m;} h_t; h_t a, b, r; assign a=fa, b=fb; logic [21:0] p; logic signed [7:0] e; logic [24:0] x, y, s; logic st; logic [4:0] lz; logic sg;
+ always_comb begin r='0; p='0; e='0; x='0; y='0; s='0; st=0; lz='0; sg=0; if (op[0]) begin p={1'b1,a.m}*{1'b1,b.m}; e=a.e+b.e-15; r.s=a.s^b.s; if (p[21]) begin r.m=p[20:11]; e++; st=|p[10:0]; end else begin r.m=p[19:10]; st=|p[9:0]; end if (e<=0 || a.e==0 || b.e==0) r={r.s,15'd0}; else if (e>=31) r={r.s,5'h1f,10'd0}; else r.e=e[4:0]; end
+  else begin automatic h_t h=a, l=b; if ({b.e,b.m}>{a.e,a.m}) begin h=b; l=a; end x={2'b01,h.m,13'd0}; y={2'b01,l.m,13'd0}>>(h.e-l.e); sg=h.s^l.s; s= sg? x-y : x+y; for (int i=24;i>=0;i--) if (s[i]) begin lz=5'(24-i); break; end s=s<<lz; r.s=h.s; r.m=s[23:14]; st=|s[13:0]; e=h.e-lz+1; r.e=e[4:0]; if (s==0||e<=0) r='0; end end
+ always_ff @(posedge clk) if (rst) {fr,inx}<='0; else begin fr<=r; inx<=st; end endmodule

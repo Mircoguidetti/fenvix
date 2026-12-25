@@ -85,8 +85,9 @@ class Netlist:
             s = tree.shape(tree.variables[v][1]["dtypep"])
             if s is None: raise Stop(f"port {n}: its type is not made of bits")
             if n in self.clocks and (s.width != 1 or s.dims): raise Stop(f"clock {n}: it is wider than one bit")
-        self.begun, self.leftover, self.unsure_starts, self.divided = [], [], set(), set(); self.looped = set()   # wires of a loop of logic, that keep their value like a latch
-        self.starts_of, self.by_index, self.touched = (None, {}), None, {}
+        self.begun, self.leftover, self.unsure_starts, self.divided, self.smallest = [], [], set(), set(), set()   # smallest: places of the divisions that may be of the smallest number by -1
+        self.looped = set()   # wires of a loop of logic, that keep their value like a latch
+        self.starts_of, self.by_index, self.touched, self.ends = (None, {}), None, {}, {}   # ends: what `driven` has worked out
         self.fine, self.latches, self.read_latches, self.checked, self.fates, self.push_memo, self.wires = False, set(), set(), set(), None, {}, {}
         for a in tree.active: self.sort(a)
         self.empty, self.nobody = set(), {}   # variables that Verilator reads and that nothing has written; the leaves in their place (Runner.junk)
@@ -145,7 +146,7 @@ class Netlist:
         self.moving = {*self.inputs, *steps, *self.by_variable}; self.changing = reached({*self.inputs, *steps}); self.ticking = reached({*steps, *(v for v, n in self.inputs.items() if n in self.clocks)})
 
     def remarks(self):
-        """[(what whoever uses the circuit has to know, the variables it is about)]: the places where the standard leaves a choice, or the C++ of Verilator is wrong, and a model made with other options may have other values"""
+        """[(what whoever uses the circuit has to know, the variables it is about, the models of Verilator that it is about, as in Tree.doubts, or None for any of them)]: the places where the standard leaves a choice, or the C++ of Verilator is wrong, and a model made with other options may have other values"""
         everybody = [p for p in self.edge + self.comb + self.initial if p.runner]; out = []; first = lambda x: ", ".join(sorted(x)[:3]); written = lambda ps: {v for p in ps for v in p.runner.writes}   # noqa: E731
         called = lambda names: {v for v, n in self.names.items() if n in names}   # noqa: E731
         if self.raced: out.append((f"{len(self.raced)} values that depend on the order that Verilator gives to the processes: {first(self.names[v] for v in self.raced)}", self.raced))
@@ -167,7 +168,9 @@ class Netlist:
             for y in self.places(p):
                 if y: at.setdefault(y, []).append(p)
         gone = {x for x in itself(self.tree) if x in at}
-        if gone: out.append((f"a division of a value by itself, that Verilator has written as 1 before the tree is read, also for 0: {first({place({'loc': x}) for x in gone})} (only with -O0)", written(p for x in gone for p in at[x])))
+        if gone: out.append((f"a division of a value by itself, that Verilator has written as 1 before the tree is read, also for 0; with -O0 it may give 0 there: {first({place({'loc': x}) for x in gone})}", written(p for x in gone for p in at[x]), {"only with -O0"}))
+        tables = {x: self.tree.tabled(x) for x in self.smallest if x in at}; tables = {x: models for x, models in tables.items() if models}
+        if tables: out.append((f"the smallest number divided by -1 in a process that Verilator turns into a table: there it gives the smallest number again, and here and in the C++ it is 0: {first({place({'loc': x}) for x in tables})}", written(p for x in tables for p in at[x]), set().union(*tables.values())))
         if self.leftover: out.append((f"a value that a function or a process leaves from the time before, because on some path it does not give one: {', '.join(self.leftover[:3])}", called(self.leftover)))
         if self.empty: out.append((f"a function that never gives its result: Verilator leaves there whatever was in memory: {first(self.empty)}", called(self.empty)))
         high = [(p, self.g.nodes[i][3][0]) for p in self.edge if len(p.senses) > 1 for s in p.senses if s.kind == "POS" and not s.clocks and not s.first for i in self.g.support(s.free) if self.g.nodes[i][0] == "in"]
@@ -186,14 +189,17 @@ class Netlist:
         if twice: out.append((f"a variable that a process reads on one path and writes before, in the text, on another one: Verilator may not run the process again when its old value changes: {first({f'{self.names[v]} at {place(p.node)}' for p in twice for v in p.again})}", written(twice)))
         if lost: out.append((f"a latch in a vector or an array of which the same process always writes other bits: the pass `dfg` of Verilator 5.054 loses what the latch takes: {first(self.names[v] for v in lost)}", lost))
         if foreign: out.append((f"a vector or an array that a process writes in part and then reads as a whole, or in bits that it does not write itself: Verilator may take them from before, or lose them: {first({f'{self.names[v]} at {place(p.node)}' for p, v in foreign})}", written(p for p, _ in foreign)))
-        lines = {}   # number of the line -> processes that have something there
+        lines, self.wrong = {}, set()   # number of the line -> processes that have something there; the variables that every model of Verilator gets wrong
+        bare = lambda n: re.split(r"\.|__DOT__|__PVT__", re.sub(r"__V[dD]ly__(.*)_\d+$", r"\1", n))[-1]   # noqa: E731   the name of the source, without what Verilator puts around it
         for p in everybody:
             for x in {place({"loc": y}) for y in self.places(p) if y}: lines.setdefault(x, []).append(p)
-        for (line, what), (models, names) in self.tree.doubts().items(): out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), written(lines[line]) if line in lines else {*self.names}))
+        for (line, what), (models, names) in self.tree.doubts().items():
+            out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), written(lines[line]) if line in lines else {*self.names}, set(models)))
+            if len(models) == 3: known = {bare(x) for x in names if x}; self.wrong |= {v for v, n in self.names.items() if bare(n) in known}
         texts = {}
         for p in everybody:
             for x in p.runner.odd | (p.runner.jumped if not p.senses else set()): texts.setdefault(x, []).append(p)
-        return out + [(x, written(ps)) for x, ps in sorted(texts.items(), key=lambda x: x[0])]
+        return [(*x, None)[:3] for x in out] + [(x, written(ps), None) for x, ps in sorted(texts.items(), key=lambda x: x[0])]
 
     def fixed(self, v):
         """some bits of a wire never change, and they are not worth what the `initial` has given them"""
@@ -207,20 +213,21 @@ class Netlist:
                 if g.value(y) is not None and g.value(y) != g.value(self.constant_bits(v, at, g.width(y))): return True
         return False
 
-    def notes(self): return [x for x, _ in self.remarks()]
+    def notes(self): return [x for x, *_ in self.remarks()]
 
     def unwitnessed(self, names):
-        """True if every one of these depends on something that all the models of Verilator get wrong: then nobody can say from them if our value is right"""
-        good = self.affected({v for x, vs in self.remarks() if x.endswith(EVERYWHERE) for v in vs}); return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
+        """True if every one of these is, or is made from, a variable that all the models of Verilator get wrong: then nobody can say from them if our value is right"""
+        self.remarks(); good = self.affected(self.wrong, False); return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
 
-    def explained(self, names):
-        """True if every one of these outputs, registers and memories (as the bench calls them) depends on something that a remark is about: a remark on one part of a circuit says nothing about the others"""
-        good = self.affected({v for _, vs in self.remarks() for v in vs}); return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
+    def explained(self, names, model=None):
+        """True if every one of these outputs, registers and memories (as the bench calls them) depends on something that a remark is about: a remark on one part of a circuit says nothing about the others.
+        model: the one where they are different (as in Tree.doubts): a remark on another model says nothing about this one"""
+        good = self.affected({v for _, vs, models in self.remarks() if None in (model, models) or model in models for v in vs}); return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
 
-    def affected(self, about):
-        """the outputs, registers and memories (as the bench calls them) that depend on one of these variables"""
+    def affected(self, about, whole=True):
+        """the outputs, registers and memories (as the bench calls them) that depend on one of these variables. whole: and on what the same processes write"""
         g = self.g; everybody = [p for p in self.edge + self.comb + self.initial if p.runner]
-        seen = about.union(*(p.runner.writes for p in everybody if about & p.runner.writes.keys())); todo = set(seen)   # inside a process the other variables may be made from it
+        seen = about.union(*(p.runner.writes for p in everybody if whole and about & p.runner.writes.keys())); todo = set(seen)   # inside a process the other variables may be made from it
         leaves = lambda xs: {g.nodes[i][3][0] for x in xs for i in g.support(x) if g.nodes[i][0] in ("ref", "aref", "keep")}   # noqa: E731
         needs = [(p.runner.reads | p.runner.halfway | leaves(x for s in p.senses for x in s.nodes), set(p.runner.writes)) for p in everybody]
         while todo: todo = {v for reads, writes in needs if reads & todo for v in writes} - seen; seen |= todo
@@ -494,6 +501,7 @@ class Netlist:
         g = self.g; op, w, _, numbers = g.nodes[i]
         if not numbers: return g.op(op, w, args)   # decided already: what is inside an index is resolved twice
         a, b = args; x, y = g.value(a), g.value(b)
+        if op == "divs" and w in (32, 64) and x in (None, 1 << w - 1) and y in (None, (1 << w) - 1) and (x is None or y is None) and not g.never(g.both(g.op("eq", 1, [a, g.const(1 << w - 1, w)]), g.op("eq", 1, [b, g.const((1 << w) - 1, w)]))): self.smallest.add(numbers[0])
         if op == "divs" and overflows(g, a, b): self.divided.add(re.sub(r"\w+,(\d+):.*", r"line \1", numbers[0])); return a
         if x != y and None not in (x, y) or x == y and x: return g.op(op, w, args)
         common = self.common(a, b)
@@ -564,7 +572,9 @@ class Netlist:
             return g.push(x, low, w, self.push_memo) if self.fine else g.extract(x, low, w)
         for k in range(low // s.width, (low + w - 1) // s.width + 1):
             a, b = max(low, k * s.width), min(low + w, (k + 1) * s.width)
-            out.append(g.extract(after(g, g.make("ref", s.width, (), (v, k * s.width)), g.const(k, max(k.bit_length(), 1)), self.touching(p.end.array_now.get(v, ()), k)), a - k * s.width, b - a))
+            log = p.end.array_now.get(v, ()); key = id(p), v, k; known = self.ends.get(key)   # who asks for an element asks for it a piece at a time
+            if known is None or known[0] is not log or known[1] != len(log): known = self.ends[key] = log, len(log), after(g, g.make("ref", s.width, (), (v, k * s.width)), g.const(k, max(k.bit_length(), 1)), self.touching(log, k))
+            out.append(g.extract(known[2], a - k * s.width, b - a))
         return g.concat(out[::-1])
 
     def definition(self, v, low, w): return self.g.concat([self.constant_bits(v, a, b - a) if p is None else self.driven(p, v, a, b - a) for a, b, p in reversed(self.cuts(v, low, w))])

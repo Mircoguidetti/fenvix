@@ -1,0 +1,2 @@
+module a5(input clk, input [7:0] a, b, input [2:0] s, output logic [31:0] o1, o2, output logic [63:0] o3, output logic o4, output logic [15:0] o5, output logic [31:0] o6);
+ logic [7:0] m [8]; always_ff @(posedge clk) m[s] <= a; wire [7:0] x = m[a[2:0]], y=m[b[2:0]]; assign o1 = 32'(x - y); assign o2 = {24'd0, x} - y; assign o3 = {x - y, 56'(x-y)}; assign o4 = (x - y) > 9'd200; assign o5 = -m[s] >> 3; assign o6 = ~m[s] >>> s; endmodule

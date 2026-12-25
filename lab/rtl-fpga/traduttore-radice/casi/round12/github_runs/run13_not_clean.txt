@@ -1,0 +1,6 @@
+CASE 271100560 xb | unwarned: DIFFERENZA tick 1: output o0: ours 0xffffe000000000001fffffff, Verilator 0xe0000000000000001fffffff (295 in all) | 2.6s
+CASE 271100091 xb | unwarned: DIFFERENZA tick 5: output o0: ours 0x80000000402bc053bf53bf7f53bf00, Verilator 0x402bc053bf53bf7f53bf00 (147 in all) | 2.2s
+CASE 271101692 xb | unwarned: DIFFERENZA tick 3: output o0: ours 0x3fffffffffffffffe08431c431c000, Verilator 0xffffffffffffffffe08431c431c000 (182 in all) | 2.3s
+CASE 271100524 xb | unwarned: DIFFERENZA tick 12: output o0: ours 0x7fffffffd7b10c100c54f60, Verilator 0xfffffffffd7b10c100c54f60 (30 in all) | 2.9s
+CASE 271104845 xb | unwarned: DIFFERENZA tick 3: output o0: ours 0x3fffffffc0003fffffff, Verilator 0xffffffffc0003fffffff (101 in all) | 3.0s
+CASE 271003368 xa | no witness: DIFFERENZA tick 13: register case_271003368.o2: ours 0x9296ffff6205600009df6, Verilator 0xffff09fffff6205600009df6 (188 in all; NOTE line 6: a negative `int` in the C++ of Verilator, that brings its ones along (in all its models); NOTE line 2: a negative `int` in the C++ of Verilator, that brings it | 3.7s

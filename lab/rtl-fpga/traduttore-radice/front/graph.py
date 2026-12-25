@@ -26,6 +26,16 @@ def words(w): return (w + 15) // 16   # registers of the engine
 class Full(Exception): pass   # Graph.inner has already made too many nodes
 
 
+def equal(a, b):
+    """how many parts at the beginning of two rows are the same"""
+    low, high = 0, min(len(a), len(b))
+    while low < high:
+        k = (low + high + 1) // 2
+        if a[low:k] == b[low:k]: low = k
+        else: high = k - 1
+    return low
+
+
 class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
@@ -145,7 +155,11 @@ class Graph:
         if op == "const": return self.const(numbers[0] >> low, w)
         if op == "extract": return self.extract(args[0], numbers[0] + low, w)
         if op in ("ref", "keep"): return self.make(op, w, (), (numbers[0], numbers[1] + low))
-        if op == "concat": return self.concat([self.extract(*x) for x in self.pieces(a, low, w)])
+        if op == "concat":
+            if not w: return self.join([])
+            first, last, ends = self.span(a, low, w); part = lambda k, x, y: self.extract(args[-1 - k], x - ends[k] + self.width(args[-1 - k]), y - x)   # noqa: E731   those in the middle are taken whole
+            if first == last: return part(first, low, low + w)
+            return self.join([self.row(part(last, ends[last - 1], low + w)), args[len(args) - last:len(args) - 1 - first], self.row(part(first, low, ends[first]))])
         if op == "repl" and self.width(args[0]) == 1: return self.op("repl", w, [args[0]])
         if op in ("shru", "and", "or", "xor", "mux"):
             key = (a, low, w)
@@ -155,11 +169,16 @@ class Graph:
 
     def pieces(self, a, low, w):
         """[(part, from, width)]: what bits low..low+w-1 of a concatenation are made of, from the highest. A table written one bit at a time has thousands of parts: they are not gone through one by one"""
-        args = self.nodes[a][2]
-        if a not in self.ends: self.ends[a] = [*itertools.accumulate(self.width(x) for x in reversed(args))]   # where each part ends, from the lowest one
-        ends, out, k = self.ends[a], [], bisect.bisect_right(self.ends[a], low); at = ends[k - 1] if k else 0
+        args = self.nodes[a][2]; k, _, ends = self.span(a, low, w); out = []; at = ends[k - 1] if k else 0
         while at < low + w: a0, a1 = max(low, at), min(low + w, ends[k]); out.append((args[-1 - k], a0 - at, a1 - a0)); at = ends[k]; k += 1
         return out[::-1]
+
+    def span(self, a, low, w):
+        """(first part that has some of the bits low..low+w-1 of a concatenation, last one, where each part ends), counted from the lowest one"""
+        if a not in self.ends: self.ends[a] = [*itertools.accumulate([self.nodes[x][1] for x in reversed(self.nodes[a][2])])]
+        ends = self.ends[a]; return bisect.bisect_right(ends, low), bisect.bisect_left(ends, low + w), ends
+
+    def row(self, a): return self.nodes[a][2] if self.nodes[a][0] == "concat" else (a,)
 
     def inner(self, op, args, low, w):
         """some bits of an operation that works bit by bit, as the same operation on fewer bits; None if that needs more than one new node"""
@@ -212,16 +231,27 @@ class Graph:
 
     def concat(self, parts):
         """the first part holds the highest bits"""
+        return self.join([self.nodes[p][2] if self.nodes[p][0] == "concat" else (p,) for p in parts])
+
+    def join(self, runs):
+        """the same with rows of parts that already have nothing to be put together inside, as those of a concatenation: only where one row meets the next there may be. A vector written one bit
+        at a time has thousands of parts, that are not looked at again at every bit"""
         out = []
-        for p in parts:
-            for x in (self.nodes[p][2] if self.nodes[p][0] == "concat" else [p]):
-                if out:
-                    (op, w, a, n), (op2, w2, a2, n2) = self.nodes[out[-1]], self.nodes[x]
-                    if op == op2 == "const": out[-1] = self.const(n[0] << w2 | n2[0], w + w2); continue
-                    if op == op2 == "extract" and a == a2 and n[0] == n2[0] + w2: out[-1] = self.extract(a[0], n2[0], w + w2); continue
-                    if op == op2 and op in ("ref", "keep") and n[0] == n2[0] and n[1] == n2[1] + w2: out[-1] = self.make(op, w + w2, (), n2); continue
-                out.append(x)
-        return out[0] if len(out) == 1 else self.make("concat", sum(map(self.width, out)), out)
+        for run in runs:
+            if out and run:
+                x = self.joint(out[-1], run[0])
+                if x is not None: out[-1] = x; run = run[1:]
+            out.extend(run)
+        return out[0] if len(out) == 1 else self.make("concat", sum([self.nodes[x][1] for x in out]), out)
+
+    def joint(self, x, y):
+        """x and y, the lower bits, as one part that is not a concatenation, None if there is none"""
+        (op, w, a, n), (op2, w2, a2, n2) = self.nodes[x], self.nodes[y]
+        if op != op2: return None
+        if op == "const": return self.const(n[0] << w2 | n2[0], w + w2)
+        if op == "extract" and a == a2 and n[0] == n2[0] + w2: return self.extract(a[0], n2[0], w + w2)
+        if op in ("ref", "keep") and n[0] == n2[0] and n[1] == n2[1] + w2: return self.make(op, w + w2, (), n2)
+        return None
 
     def extend(self, a, w, signed=False):
         """a on w bits (never fewer than it has)"""
@@ -403,17 +433,18 @@ class Graph:
         """a if c, otherwise b. When they are made of pieces, those that are the same on both sides stay out of the choice: a vector whose bits are set one by one, each on its own condition, would
         otherwise be chosen whole at every step, and looking inside all those choices takes a time that grows with the cube of its bits"""
         if a != b and "concat" in (self.nodes[a][0], self.nodes[b][0]) and self.value(c) is None:
-            out, same = [], False
-            for x, y in self.aligned(a, b):
+            left, right = self.row(a), self.row(b); k = equal(left, right); above, left, right = left[:k], left[k:], right[k:]; k = equal(left[::-1], right[::-1])
+            below, left, right = left[len(left) - k:], left[:len(left) - k], right[:len(right) - k]; out, same = [], bool(above or below)   # most of the times only one part is different
+            for x, y in self.aligned(left, right):
                 if x == y: same = True; out.append([x])
                 elif out and len(out[-1]) == 2: out[-1][0].append(x); out[-1][1].append(y)
                 else: out.append(([x], [y]))
-            if same: return self.concat([x[0] if len(x) == 1 else self.op("mux", sum(map(self.width, x[0])), [c, self.concat(x[0]), self.concat(x[1])]) for x in out])
+            if same: return self.join([above, *(self.row(x[0] if len(x) == 1 else self.op("mux", sum(map(self.width, x[0])), [c, self.concat(x[0]), self.concat(x[1])])) for x in out), below])
         return self.op("mux", self.width(a), [c, a, b])
 
     def aligned(self, a, b):
-        """[(piece of a, piece of b)] of the same width, from the highest bits, cut where either of the two is cut"""
-        left, right = ([*self.nodes[x][2][::-1]] if self.nodes[x][0] == "concat" else [x] for x in (a, b)); out = []; i, j, x, y = 0, 0, None, None   # i, j: bits still to be taken of x and y
+        """[(piece of the parts a, piece of the parts b)] of the same width, from the highest bits, cut where either of the two is cut"""
+        left, right = [*a[::-1]], [*b[::-1]]; out = []; i, j, x, y = 0, 0, None, None   # i, j: bits still to be taken of x and y
         while left or right or i:
             if not i: x = left.pop(); i = self.width(x)
             if not j: y = right.pop(); j = self.width(y)

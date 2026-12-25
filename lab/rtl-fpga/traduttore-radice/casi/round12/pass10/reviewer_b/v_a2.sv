@@ -1,0 +1,1 @@
+module a2(input clk, input [5:0] n, m, output [63:0] y, output signed [63:0] z, output [39:0] w, output logic [63:0] q); function automatic [63:0] two(); return 64'd2; endfunction wire [63:0] b = two(); assign y = b ** n; assign z = $signed(b) ** m; wire [39:0] c = 40'd2; assign w = c ** n; always_ff @(posedge clk) begin automatic longint t = 2; q <= t ** n; end endmodule

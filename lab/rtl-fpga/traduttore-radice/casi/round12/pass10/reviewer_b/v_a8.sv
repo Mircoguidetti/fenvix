@@ -1,0 +1,1 @@
+module a8(input clk, input signed [31:0] d, input signed [62:0] e, input [63:0] s, input [95:0] t, input [5:0] n, output [7:0] a, b, output [39:0] c, f, output [7:0] g); assign a = 8'(d >>> s); assign b = 8'(d >>> t); assign c = 40'(e >>> s); assign f = 40'(e >>> t); assign g = 8'(d >>> {58'd0, n}); endmodule

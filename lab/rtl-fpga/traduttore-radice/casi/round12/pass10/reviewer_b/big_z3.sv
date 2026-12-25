@@ -1,0 +1,2 @@
+module z3 #(parameter N=64, D=8)(input clk, input [N-1:0] d [D], input [D-1:0] en, input [5:0] rot [D], output logic [N-1:0] q [D], output logic [D-1:0] par); // rotate each lane bit by bit
+ logic [N-1:0] r [D]; always_comb for (int l=0;l<D;l++) begin par[l]=1'b0; for (int b=0;b<N;b++) begin r[l][b] = en[l] ? d[l][(b+rot[l])%N] : d[l][b]; par[l] ^= d[l][b]; end end always_ff @(posedge clk) q<=r; endmodule

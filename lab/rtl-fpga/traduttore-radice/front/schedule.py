@@ -2,6 +2,7 @@
   - when two processes start on the same edge and one reads (or writes) what the other writes, which one runs first;
   - when logic feeds itself, which wire keeps the old value.
 Nothing is guessed: if the statements of a process are not found, or are mixed with those of the other one, the answer is None and the translation stops."""
+import collections
 import glob
 import json
 import os
@@ -36,6 +37,7 @@ class Schedule:
         if len(found) != 1: return
         with open(found[0]) as h: root = json.load(h)
         stack, bodies = [root], {}; self.names = {n["addr"]: n["name"] for n in walk(root) if n["type"] == "VARSCOPE"}   # with the module, that a VARREF may leave out
+        self.twins = {x for x, k in collections.Counter(self.names.values()).items() if k > 1}   # `\s.t ` and the `t` of the instance `s`
         while stack:
             n = stack.pop(); stack.extend(children(n))
             if n["type"] == "CFUNC":
@@ -64,6 +66,7 @@ class Schedule:
 
     def done(self, name, places, later=False):
         """numbers of the steps where a process, that has its statements at these places of the source, writes a variable, or what Verilator has made of it. later: not the variable itself"""
+        if name in self.twins: raise Stop(f"{name}: two variables with the same full name, in a circuit where the order of the processes counts")
         key = name, frozenset(places), later   # the processes of a `generate for` are all at the same places
         if key not in self.known: self.known[key] = {k for x in self.families.get(name, ()) if not later or x != name for y in places for k in self.placed.get((x, y), ()) if x in self.steps[k].writes}
         return self.known[key]
