@@ -1,0 +1,14 @@
+name,value,where
+verilator_khz,19.96,docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md: MEASURED
+goal,5.5,decided by Mirco
+clock_mhz,250,never reached: the highest synthesis is 229.9 MHz with 64 cores
+read_one_line,288,lab/rtl-fpga/fase3a/risultati/corsa-21-12.txt M1 beat=1 p50: MEASURED on one real F2 FPGA (min 284 max 312)
+slow_eight,1.5,lab/rtl-fpga/fase3a/conto/otto.py K: ESTIMATED slowdown with 8 FPGAs on the host memory
+other_socket,101,lab/rtl-fpga/scambio-pcim/bench/duration.h: 404 ns ESTIMATED for the other socket
+transport_one,663,lab/rtl-fpga/lavori-lanciabili/road/road_numbers.csv: delays of one FPGA
+transport_eight,1226,same file: delays of 8 FPGAs ESTIMATED
+inside_low,410,same file
+inside_high,693,same file
+latency,5,stages of idea A: the compiler counts last send + latency + exchange (compilatore-v4/batches.py)
+last_send,698,results/words-L5.rapporto.json: latest of the eight last sends with 5 stages and the weighted split: MEASURED today
+exchange_old,2288,lab/rtl-fpga/lavori-lanciabili/road/road_numbers.csv: the older estimate of the exchange (transport_old 1595 + inside_high 693)
