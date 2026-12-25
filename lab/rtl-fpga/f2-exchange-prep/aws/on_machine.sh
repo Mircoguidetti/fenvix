@@ -20,10 +20,14 @@ say() { echo "FNX|$*" | cut -c1-300 | tee -a "$FNX_LOG" >> "$FNX_CON"; }
 s3() { FNX_SAVE_MAX_S=$1 bash "$D/files/save_dcp.sh" "${@:2}"; }              # s3 <max seconds> check|put ...
 
 S3_LIMIT=${FNX_S3_LIMIT:-5000000000}                                          # another value only in the tests
-pack() { # pack <archive> <max seconds for each tar>. If it is too big for S3 the biggest files stay out: chosen by how much the whole compressed, then, if not enough, by plain size
+zip() { # zip <second of the run when the packing must be over> <arguments of tar>: half of the time left, so that another try, and the way to S3, still fit
+  local max=$((($1 - $(now)) / 2)); [ $max -ge 1 ] || max=1
+  timeout -k 5 $max tar -czf "${@:2}"; [ $? -le 1 ]                            # 1: a file changed while it was read; the archive is there
+}
+pack() { # pack <archive> <second of the run when it must be over>. If it is too big for S3 the biggest files stay out: chosen by how much the whole compressed, then, if not enough, by plain size
   local full way
   : > "$D/left-out.txt"; rm -f "$FNX_OUT/left-out.txt"
-  timeout -k 5 "$2" tar -czf "$1" -C "$D" out; [ $? -le 1 ] || return 1                         # 1: a file changed while it was read; the archive is there
+  zip "$2" "$1" -C "$D" out || return 1
   full=$(stat -c %s "$1"); [ "$full" -ge "$S3_LIMIT" ] || return 0
   for way in compressed plain; do
     (cd "$D" && find out -type f -printf '%s %p\n' | sort -n) | awk -v limit="$S3_LIMIT" -v full="$full" -v way=$way '
@@ -31,7 +35,7 @@ pack() { # pack <archive> <max seconds for each tar>. If it is too big for S3 th
       END { rate = 1.1 * full / all; if (way == "plain" || rate > 1) rate = 1
             for (i = 1; i <= NR; i++) { sum += size[i] * rate; if (sum > 0.98 * limit) print name[i] } }' > "$D/left-out.txt"
     cp "$D/left-out.txt" "$FNX_OUT/"
-    timeout -k 5 "$2" tar -czf "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out; [ $? -le 1 ] || return 1
+    zip "$2" "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out || return 1
     [ "$(stat -c %s "$1")" -lt "$S3_LIMIT" ] || continue
     say "ERRORE|risultati troppo grandi per S3|restano fuori $(grep -c . "$D/left-out.txt") file, i più grandi: elenco in left-out.txt"; return 0
   done
@@ -44,7 +48,7 @@ finish() { # finish <outcome>: results on S3, then off. If S3 does not take them
   cp "$FNX_LOG" "$D/on_machine.log" "$FNX_OUT/" 2>/dev/null
   save() { # save <seconds for each file>: what is already done is not done again
     if [ ! -s "$D/DONE" ]; then
-      pack "$D/results.tar.gz" $((5 * MIN_S)) || { say "ERRORE|archivio dei risultati non riuscito"; : > "$D/partial.tar.gz"; return 1; }          # room on the disk for the next time
+      pack "$D/results.tar.gz" $(((CAP_MIN - 5) * MIN_S)) || { say "ERRORE|archivio dei risultati non riuscito"; : > "$D/partial.tar.gz"; return 1; }          # room on the disk for the next time
       printf 'sha256=%s\nsize=%s\noutcome=%s\nseconds=%s\ncommit=%s\nagfi=%s\nleft_out=%s\n' "$(sha256sum "$D/results.tar.gz" | cut -c1-64)" "$(stat -c %s "$D/results.tar.gz")" "$outcome" "$(now)" "$FNX_SHA" "${FNX_AGFI:-}" "$(grep -c . "$D/left-out.txt")" > "$D/DONE"
     fi
     s3 "$1" put "$FNX_BUCKET" "$D/results.tar.gz" "results/$FNX_RUN/results.tar.gz" && s3 "$1" put "$FNX_BUCKET" "$D/DONE" "results/$FNX_RUN/DONE"
@@ -81,7 +85,7 @@ step() { # step prepare|run <max minutes>: RESULT = ok | code N | time | stalled
     [ $(($(now) - last)) -lt $((STALL_MIN * MIN_S)) ] || { RESULT=stalled; break; }
     if [ $(($(now) - partial)) -ge $((PARTIAL_EVERY_MIN * MIN_S)) ]; then partial=$(now)
       say "PROGRESS|$(now)s|$(tail -n 1 "$FNX_OUT/progress.txt" 2>/dev/null | tr -cd ' -~' | cut -c1-200)"
-      pack "$D/partial.tar.gz" $((3 * MIN_S)) && s3 $((3 * MIN_S)) put "$FNX_BUCKET" "$D/partial.tar.gz" "results/$FNX_RUN/partial.tar.gz" || true
+      pack "$D/partial.tar.gz" $(($(now) + 6 * MIN_S)) && s3 $((3 * MIN_S)) put "$FNX_BUCKET" "$D/partial.tar.gz" "results/$FNX_RUN/partial.tar.gz" || say "ERRORE|copia di ogni ora saltata: resta quella di prima"
     fi
   done
   if [ -n "$RESULT" ]; then stop_group $pid; wait $pid 2>/dev/null

@@ -97,7 +97,7 @@ FAULTS = [
     (COLLECT, 'aws:results_are_not_lost', '''elif grep -qxF "$dir/results.tar.gz" <<<"$all"; then''', 'elif false; then', 'whole results taken for a partial copy'),
     (COMMON, 'aws:not_ours', '[ "$OUT" = $TAG_VALUE ] || continue', 'true', "somebody else's bucket emptied: another tag"),
     (COMMON, 'aws:not_ours', '[ "$OUT" = 0 ] || continue', 'true', "somebody else's bucket emptied: no tag"),
-    (MACHINE, 'aws:machine_archive', '-C "$D" out; [ $? -le 1 ]', '-C "$D" out; [ $? -le 0 ]', 'a file that changes while it is read loses the results'),
+    (MACHINE, 'aws:machine_archive', '"${@:2}"; [ $? -le 1 ]', '"${@:2}"; [ $? -le 0 ]', 'a file that changes while it is read loses the results'),
     (MACHINE, 'aws:machine_brakes', '''&& kill -KILL "${p#/proc/}" 2>/dev/null''', '', 'a process that left the group goes on'),
     (LAUNCH, 'aws:launch_goes_wrong', 'for i in 1 2 3 4; do                                                      # a lost', 'for i in 1; do   # a lost', 'the same machine asked for only once'),
     (LAUNCH, 'aws:launch_goes_wrong', '''  [ $KNOWN = yes ] || die "AWS non risponde''', '''  true || die "AWS non risponde''', 'a run ended because AWS did not answer'),

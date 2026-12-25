@@ -2,9 +2,10 @@
 """Every bit of every register of the real circuit held at 0, one at a time: do the replays see it? The answer is written by the machine in not_seen.txt, and is what the replays do not test.
 A counter or an address with fewer bits than it should have is a register with a bit at 0. The registers are found in the text of the
 circuit: each `x <= value;` becomes `x <= value & mask;`, and the mask, all ones, is chosen when the simulation starts. A memory is a register with many places: the bit is held in all of them.
+An entry of the list is a way of writing a register: `x[]` is a register written one place, or one bit, at a time, and it too is held in all its places at once.
 A bit is seen if replay_many stops with at least one program and one FPGA in the place of the real one, as in circuit_faults.py. Not said here: a bit held at 1, two bits together, one alone of many copies (cores, lanes, places of a table: the fault is in all of them), a comparison that ignores
 some bits, a wire or an input that no register holds, and the few registers that are not held (they are in the list).
-Usage: stuck.py [--part 0/1] [--processes 4] [--programs 23] [words of a name ...]        prints `N| name: bits` for those not seen; not 0 if not_seen.txt says something else.
+Usage: stuck.py [--part 0/1] [--processes 4] [--programs 24] [words of a name ...]        prints `N| name: bits` for those not seen; not 0 if not_seen.txt says something else.
                                         The list is made with 12 parts: the groups held together, and so a few bits, depend on it
        stuck.py --check                 two minutes: cuts whose answer is known, and that --merge takes only whole lists
        stuck.py --merge file ... [--write]       the printed lines of all the parts, against not_seen.txt (or written there). 0 if they are the same"""
@@ -69,10 +70,16 @@ def assignments(text):
 def instrumented(sources):
     """({basename: new text}, {'file name': id}, ['file name' of the registers that are not held])"""
     ids, new, free = {}, {}, set()
+    zero = re.compile(r"(?:\w+)?'(?:[bdh])?0+|0")
 
     def one(text, label):
-        for a, b, c, d, name in reversed(assignments(text)):
+        found = assignments(text)
+        word = lambda name: re.sub(r'\[.*?\]', '', name)                           # noqa: E731
+        moves = {word(name) for *_, c, d, name in found if not zero.fullmatch(text[c:d].strip())}
+        for a, b, c, d, name in reversed(found):
             left, value = text[a:b], text[c:d].strip()
+            if zero.fullmatch(value) and word(name) in moves:                      # cleared here, and given its values elsewhere: there is nothing to hold at 0, and as an entry of its own it would never be seen
+                continue
             if value.startswith("'{") or value in WHOLE:
                 if value not in WHOLE[2:]:
                     free.add(f'{label}{left}')
@@ -270,6 +277,7 @@ def main():
     wrong = [f'{name[i]}: {b} is {"not " * ((i, b) in unseen)}seen' for i, b in mine if ((i, b) in unseen) != (b in known.get(name[i], ()))]
     if part == 0:
         wrong += [f'{x}: {why}' for x, why in [*((name[i], 'never written') for i in never), *((x, 'not held') for x in free)] if known.get(x) != {why}]
+        wrong += [f'{name[i]}: {b} is not one of its {wide[i]} bits' for i in chosen if wide[i] for b in known.get(name[i], ()) if not isinstance(b, int) or b >= wide[i]]
         wrong += [f'{x}: no such register' for x in known if x not in free and x not in name.values()]
     print('\n'.join(['not_seen.txt says something else:', *wrong]) if wrong else 'not_seen.txt is right for this part')
     return bool(wrong)

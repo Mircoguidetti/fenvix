@@ -51,7 +51,7 @@ Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 | Prova dell'incarico | Esito |
 | --- | --- |
 | 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | @@PEERS@@ |
-| 2. Corsa registrata e ripetuta: 28 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
+| 2. Corsa registrata e ripetuta: 27 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
 | 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
 | 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
 | 3. La stessa su pagine grandi vere (GitHub Actions, corsa @@RUN@@) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
@@ -148,7 +148,7 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 
 La tabella dice fin dove arrivano le misure, una alla volta.
 
-**Che cosa la ripetizione non prova lo scrive la macchina, in `tests/not_seen.txt`.** `stuck.py` tiene a 0 ogni bit di ogni registro del circuito, uno alla volta, e rifà le ripetizioni: se nessuna si ferma, il bit va nell'elenco. @@HELD@@
+**Che cosa la ripetizione non prova lo scrive la macchina, in `tests/not_seen.txt`.** `stuck.py` tiene a 0 ogni bit di ogni registro del circuito, uno alla volta, e rifà le ripetizioni: se nessuna si ferma, il bit va nell'elenco. Un registro scritto un posto o un bit alla volta (nell'elenco ha `[]` nel nome) è tenuto a 0 in tutti i suoi posti insieme: un posto solo guasto non è provato. @@HELD@@
 - L'elenco sbaglia per eccesso: ogni bit ha 6 giri invece di 24, e al posto della vera ci sono solo la prima e l'ultima FPGA. Un bit che risulta visto è stato provato da solo.
 - "Visto" vuol dire che almeno un programma si ferma. Non vuol dire provato con ogni valore.
 - **L'elenco non dice niente su:** bit fermi a 1; due guasti insieme; una copia sola fra tante (il guasto è messo in tutti i core, le corsie o i posti di una tabella); confronti che ignorano dei bit; fili e ingressi che non passano da un registro. Quattro registri non sono provati, e nell'elenco c'è scritto: `e1`, `passo[1]` e `testa` (due stadi).
