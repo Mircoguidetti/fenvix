@@ -3137,3 +3137,13 @@ index fc39baa9..d630cbba 100644
 +  end
 +  /* verilator lint_on WIDTHEXPAND */
  endmodule
+diff --git a/lab/rtl-fpga/lavori-lanciabili/less_bram.py b/lab/rtl-fpga/lavori-lanciabili/less_bram.py
+index 0ec20fc0..43f751d2 100644
+--- a/lab/rtl-fpga/lavori-lanciabili/less_bram.py
++++ b/lab/rtl-fpga/lavori-lanciabili/less_bram.py
+@@ -1,4 +1,5 @@
+ #!/usr/bin/env python3
++# It no longer starts: the core it changes in its copies has already been changed. The same count, on the real files: python3 ../cl-v4-merge/space_large.py --fewer
+ """324 cores need 92-95 % of the free block RAMs. What happens if the mailbox of every core goes in the LUTs too, and the queue of the XSENDs gets shorter?
+ Usage: python3 less_bram.py > less_bram.txt        some minutes (FNX_YOSYS: yowasp-yosys==0.72.0.0.post1310). Nothing is changed in the project: the changes are made in copies.
+ Yosys, not Vivado: an estimate. Two ways, that must agree within 5 % of the LUTs of a core: the core alone, and a quarter of what changes in the whole CL 2 x 2.
