@@ -66,3 +66,6 @@ Nessun giro ha trovato un valore sbagliato.
 5. BASSO: una copia vecchia degli strumenti poteva restare dopo un cambio di `installa.sh`. **Corretto:** la copia vecchia non si usa più.
 
 I giri 4 e 5 hanno trovato solo elenchi di prove incompleti, niente nel codice da innestare tranne il nome `m#x`.
+
+**Trovato dalle prove dopo il giro 5:** `guasti_v4.py`, il programma che toglie i controlli del modello v4 uno alla volta, ne contava uno in più non visto (10 su 110 invece di 9 su 109): il controllo della larghezza era scritto due volte, una per le memorie divise. **Corretto:** ora è uno solo per tutte, e le prove lo vedono (9 su 109, gli stessi di prima).
+Tre prove lunghe con pochi circuiti dicevano "non passa" anche senza le modifiche, perché non capitavano tutti i casi richiesti: rifatte con il numero di circuiti del padrone, passano prima e dopo.
