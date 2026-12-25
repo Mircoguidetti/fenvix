@@ -1,14 +1,18 @@
 """Proofs of docs/rtl-fpga/multi-fpga/PIANO.md §4.
 
-    python tests.py random|circuit|same [--count N] [--from SEED] [--processes 2]
+    python tests.py random|spoiled|circuit|rules|same [--count N] [--from SEED] [--processes 2]
 
 random   M1 and M2: random circuits on 1-8 FPGAs, in the reference machine of the contract against the FNX-IR interpreter
+spoiled  M3: the same programs with one thing wrong between the FPGAs: seen by a check, or the values are still right
 circuit  M4: programs without the lane on the real circuit of the core v4 (Verilator), against its model and the interpreter
-same     with every head 0 the schedule is the one of the lane compiler
+rules    the deadlines against a search among all of them, and the work behind each word against a plain walk of the graph
+same     with every head 0 the schedule is the one of the lane compiler; with others, nobody starts before its own
 Exit code 1 when a proof does not pass, or when one of the situations that it has to cover never happened (NEEDS).
 """
 import argparse
 import collections
+import copy
+import itertools
 import multiprocessing
 import random
 import re
@@ -19,8 +23,11 @@ import types
 import lane
 import circuits
 import compile_multi as C
+import deadlines
+import fast_multi
 import interprete
 import modello_v5 as V5
+import verify_multi
 
 SHORT = types.SimpleNamespace(rounds=3, step_rounds=1, steps=6, patience=3)
 
@@ -39,7 +46,7 @@ def options(r, with_lane):
     L = r.choice([3, 5, 9, 14])
     return C.Options(NX, NY, r.choice([n for n in (1, 2, 4) if n <= NX * NY]), r.sample(range(1, 6), r.choice([1, 2])), r.choice([1, 5, 20, 60, 150, 400]),
                      L, r.choice([2, 3] if L > 3 else [2]) if with_lane else 4, r.choice([1, 4, 9]), with_lane, r.choice([0, 3]), r.choice([1, 2, 3, 7, 7]),
-                     transport=5, search=SHORT)
+                     transport=5, search=SHORT, network=r.choice([256, 256, 256, 6, 3]))
 
 
 def machine_of(p, seed, **kw):
@@ -100,29 +107,84 @@ def situations(p, seen):
     seen[f'{doc["F"]} FPGAs'] += 1
 
 
+def six_more(p, seed, transport, reactive=False):
+    """(cycles, pauses) of 6 Vcycles with this transport, without the start and the end of a run. `reactive`: the inputs of a Vcycle wait for the outputs of the one before"""
+    m, zero, counts = machine_of(p, seed, ritardo=(transport, transport)), dict.fromkeys(p.doc['ingressi'], 0), []
+    for n in (6, 12):
+        before = m.n, sum(g.pause for g in m.fpga)
+        m.corsa(n, **{'reattivo': lambda j, _out: zero} if reactive else {'ingressi': lambda j: zero})
+        counts.append((m.n - before[0], sum(g.pause for g in m.fpga) - before[1]))
+    return counts[1][0] - counts[0][0], counts[1][1] - counts[0][1]
+
+
+def fast(f, p, seed, r):
+    """the fast machine of `run_chip.py` against the interpreter, with new registers at some cycles"""
+    if p.doc['isa'] > 100:                                  # first contents of the memories: not in the fast machine
+        return
+    m, rif = fast_multi.Machine(p.doc, p.words, p.data), interprete.Interprete(f)
+    early = {n for n in p.doc['registri'] if n not in {d['nome'] for d in f.regs.values()}}       # reads made one cycle before: not in the chip
+    for k in range(8):
+        if k in (2, 5) and not early:
+            for i, d in f.regs.items():
+                rif.R[i] = r.getrandbits(d['larghezza'])
+                if d['nome'] in p.doc['registri']:
+                    m.set_register(d['nome'], rif.R[i])
+        v = {x: circuits.biased(r, w) for _i, x, w in f.ingressi}
+        rif.imposta(v)
+        want = dict(rif.valuta())
+        rif.fronte()
+        same(f'fast machine, Vcycle {k}: outputs', m.vcycle(v), want)
+        got = m.registers()
+        same(f'fast machine, Vcycle {k}: registers', {n: x for n, x in got.items() if n not in early},
+             {d['nome']: rif.R[i] for i, d in f.regs.items() if d['nome'] in got})
+        got = m.memories()
+        same(f'fast machine, Vcycle {k}: memories', got, {d['nome']: list(rif.M[i]) for i, d in f.mems.items() if d['nome'] in got})
+
+
 def random_case(seed):
     r, seen = random.Random(f'multi {seed}'), collections.Counter()
     f, F, with_lane = circuits.circuit(seed), r.choice([1, 2, 2, 3, 4, 4, 6, 8]), seed % 2 == 1
     if seed % 40 == 7 and F == 1:
         F = 2
     try:
-        p = C.compile_chip(f, F, options(r, with_lane), keep_dead_state=seed % 3 > 0)
+        o = options(r, with_lane)
+        p = C.compile_chip(f, F, o, keep_dead_state=seed % 3 > 0)
     except C.CompileError as e:
         return {f'refused: {re.sub("[0-9]+", "#", str(e))[:70]}': 1}
     situations(p, seen)
+    seen['cores with SENDs that wait for a register'] += p.delayed
     seen['programs with the lane' if p.doc['isa'] % 100 == 5 else 'programs without the lane'] += 1
     X, facts = p.doc['X'], p.report
+    same('X', X, o.exchange)
     compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 1, 4))
     if facts['credit']['held'] <= facts['credit']['room']:
-        m, zero, counts = machine_of(p, seed, ritardo=(X, X)), dict.fromkeys(p.doc['ingressi'], 0), []
-        for n in (6, 12):
-            before = m.n, sum(g.pause for g in m.fpga)
-            m.corsa(n, lambda j: zero)
-            counts.append((m.n - before[0], sum(g.pause for g in m.fpga) - before[1]))
-        same('6 Vcycles more with the transport as long as X: (cycles, pauses)', (counts[1][0] - counts[0][0], counts[1][1] - counts[0][1]), (6 * p.doc['vcpl'], 0))
+        same('6 Vcycles more with the transport as long as X: (cycles, pauses)', six_more(p, seed, X), (6 * p.doc['vcpl'], 0))
         seen['no pause with the transport as long as X'] += 1
     else:
         seen['not enough copies for this X'] += 1
+        if p.doc['Q'] < 4:                                  # then one copy more does not fit in the core we built
+            try:
+                C.load(dict(p.doc, Q=p.doc['Q'] + 1), p.words, p.data)
+            except C.CompileError:
+                pass
+            else:
+                raise Different(f'{facts["credit"]} with {p.doc["Q"]} copies, and there is room for one more')
+    if p.doc['ingressi'] and p.doc['uscite'] and facts['credit']['held'] <= facts['credit']['room']:
+        took = six_more(p, seed, X, True)[0]
+        if took > 6 * facts['cycles_reactive']:
+            raise Different(f'{took} cycles for 6 Vcycles with a test bench that answers, at most {facts["cycles_reactive"]} each were said')
+        seen['a test bench that answers to the outputs'] += 1
+        seen['a test bench that answers takes just the cycles said'] += took == 6 * facts['cycles_reactive']
+    late = facts['exchange_tolerated']
+    if late is not None and facts['credit']['held'] + 2 * (late + 1 - X) <= facts['credit']['room']:
+        for t, any_pause in ((late, False), (late + 1, True)):
+            m = machine_of(p, seed, ritardo=(t, t))
+            if p.doc['ingressi']:
+                m.scrivi_ingressi_fermi(dict.fromkeys(p.doc['ingressi'], 0))
+            m.corsa(4)
+            same(f'is there a pause with the transport at {t}, when the latest is {late}', any(g.pause for g in m.fpga), any_pause)
+        seen['one cycle more than the latest makes a pause'] += 1
+    fast(f, p, seed, r)
     slow = machine_of(p, seed, ritardo=(1, r.choice([2, X, 3 * X])), sfalsa=r.choice([0, 50]), code=r.choice(['lotto', 'coppia', 'mittente']), pause_a_caso=r.choice([0, 0.02]))
     pauses = compare(f, p, seed, slow, (1, 5, 2))
     seen['pauses with a slower transport'] += any(map(sum, pauses))
@@ -130,36 +192,203 @@ def random_case(seed):
     return seen
 
 
-NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
-                    'the lane sends to another FPGA', 'a word of another FPGA enters the lane', 'programs with the lane', 'programs without the lane',
-                    'no pause with the transport as long as X', 'pauses with a slower transport', '8 FPGAs'),
-         'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
-                     'no pause after the first Vcycle')}
+# ---------------------------------------------------------------------------------------------------- M3
+def unpack(doc, words):
+    """{(FPGA, core): [[cycle, instruction, fields]]}: only the normal cores, the lane has its own proof in `lane-compiler`"""
+    out = {}
+    for at, ws in words.items():
+        t, out[at] = 0, []
+        for op, v in (lane.paths.ISA.decodifica(lane.paths.TABLE4, w) for w in ws):
+            if op != 'NOP':
+                out[at].append([t, op, v])
+            t += v['n'] if op == 'NOP' else 1
+    return out
 
 
-def same_case(seed):
-    """the schedule of one FPGA with all the heads at 0, against the one of the lane compiler"""
-    import proofs
-    import schedule as S
-    x = proofs.prepare(seed)
-    if type(x) is str:
+def pack(streams):
+    out = {}
+    for at, rows in streams.items():
+        t, out[at] = 0, []
+        for q, op, v in sorted(rows, key=lambda x: x[0]):
+            if q > t:
+                out[at].append(lane.paths.ISA.codifica(lane.paths.TABLE4, 'NOP', n=q - t))
+            out[at].append(lane.paths.ISA.codifica(lane.paths.TABLE4, op, **v))
+            t = q + 1
+    return out
+
+
+def spoil(kind, doc, streams, r):
+    """one thing wrong between the FPGAs; IndexError when this program has nothing of that kind"""
+    state = [b for b in doc['lotti'] if b['tipo'] == 'stato']
+    b = r.choice(state)
+    v = r.choice(b['voci'])
+    if kind == 'deadline':
+        b['scadenza'] = max(0, b['scadenza'] + r.choice([-1, 1, -30, 30]))
+    elif kind == 'slot':
+        w = r.choice(r.choice([x for x in state if x['da'] == b['da']])['voci'])
+        v['casella'], w['casella'] = w['casella'], v['casella']
+    elif kind == 'word':
+        w = r.choice(r.choice([x for x in state if x['a'] == b['a']])['voci'])
+        v['stato'], w['stato'] = w['stato'], v['stato']
+    elif kind == 'place':
+        w = r.choice(r.choice([x for x in state if x['a'] == b['a']])['voci'])
+        v['posti'], w['posti'] = w['posti'], v['posti']
+    elif kind == 'missing place':
+        v['posti'].pop(r.randrange(len(v['posti'])))
+        if not v['posti']:
+            b['voci'].remove(v)
+        if not b['voci']:
+            doc['lotti'].remove(b)
+    elif kind == 'sender':
+        b['da'] = r.choice([x for x in range(doc['F']) if x != b['da']])
+    elif kind == 'receiver':
+        b['a'] = r.choice([x for x in range(doc['F']) if x != b['a']])
+    elif kind == 'word twice':                              # in a place that nobody reads
+        c, q = v['posti'][0]
+        core = next(x for x in doc['core'] if (x['fpga'], x['core']) == (b['a'], c))
+        new = max([z[1] for x in doc['lotti'] if x['a'] == b['a'] for y in x['voci'] for z in y['posti'] if z[0] == c]) + 1
+        core['cassetta'] = sorted([*core['cassetta'], [new, dict(map(tuple, core['cassetta']))[q]]])
+        b['voci'].append(dict(copy.deepcopy(v), posti=[[c, new]]))
+    elif kind == 'first value':
+        r.choice(r.choice([c for c in doc['core'] if c['cassetta']])['cassetta'])[1] ^= 1 << r.randrange(16)
+    elif kind == 'no first value':
+        c = r.choice([c for c in doc['core'] if c['cassetta']])
+        c['cassetta'].remove(r.choice(c['cassetta']))
+    elif kind in ('old value', 'another value', 'late word'):
+        slots = {(x['da'], z['casella']): z['stato'] for x in state for z in x['voci']}
+        at, x = r.choice([(at, x) for at, rows in streams.items() for x in rows if x[1] == 'XSEND' and (at[0], x[2]['slot']) in slots])
+        n, j = slots[at[0], x[2]['slot']]
+        if kind == 'old value':                             # where this core keeps the word that the Vcycle started with
+            x[2]['a'] = r.choice([q[2] for places in (doc['registri'][n]['padrone'], *doc['registri'][n]['copie']) for q in places[j:j + 1] if tuple(q[:2]) == at])
+        elif kind == 'another value':
+            x[2]['a'] = r.choice([y[2]['rd'] for y in streams[at] if 'rd' in y[2] and y[2]['rd'] != x[2]['a']])
+        else:
+            busy = {y[0] for y in streams[at]}
+            x[0] = r.choice([t for t in range(x[0] + 1, doc['vcpl']) if t not in busy])
+    elif kind == 'early XRCV':
+        at, x = r.choice([(at, x) for at, rows in streams.items() for x in rows if x[1] == 'XRCV'])
+        x[0] = r.choice([t for t in range(x[0]) if t not in {y[0] for y in streams[at]}])
+
+
+KINDS = ('deadline', 'slot', 'word', 'place', 'missing place', 'sender', 'receiver', 'first value', 'no first value', 'old value', 'another value', 'late word', 'early XRCV', 'word twice')
+
+
+def spoiled_case(seed):
+    r, seen = random.Random(f'spoiled {seed}'), collections.Counter()
+    f, F = circuits.circuit(seed), r.choice([2, 2, 3, 4])
+    try:
+        p = C.compile_chip(f, F, options(r, seed % 2 == 1), keep_dead_state=True)
+    except C.CompileError:
         return {'refused': 1}
-    _f, o, W, div, r = x
-    s = lane.one_fpga.Chains(W)
-    placed = lane.with_lane(div, proofs.random_lane(W, s, r)) if seed % 2 else div
-    out = []
-    for f in (S.schedule, lane.schedule):
-        g = lane.Graph(W, placed, o.L, o.Lf, o.Sc)
-        g.heads = lambda g=g: [0] * len(g.nodes)
+    if p.doc['isa'] > 100 or not any(b['tipo'] == 'stato' for b in p.doc['lotti']):
+        return {'nothing between the FPGAs, or memories with a first content': 1}
+    streams = unpack(p.doc, p.words)
+    same('unpack and pack', pack(streams), p.words)
+    for kind in KINDS * 2:
+        doc, s = copy.deepcopy(p.doc), copy.deepcopy(streams)
         try:
-            v = f(g, 5, o.depth)
-            out.append((v.vcpl, v.history, v.chain, v.slot, v.port, v.bank, [z.t for z in g.nodes]))
-        except (S.ScheduleStuck, lane.ScheduleStuck) as e:
-            out.append(str(e))
-    same('schedule', out[1], out[0])
-    return {'the same': 1, 'the same refusal': type(out[0]) is str}
+            spoil(kind, doc, s, r)
+        except IndexError:
+            continue
+        words = pack(s)
+        if (doc, words) == (p.doc, p.words):
+            continue
+        seen['spoiled programs'] += 1
+        errors, _n = verify_multi.check(doc, words, p.data, p.front.fpga, p.first, p.every)
+        try:
+            q = types.SimpleNamespace(doc=doc, machine=C.load(doc, words, p.data)[0])
+        except (C.CheckFailed, C.CompileError) as e:
+            seen[f'{kind}: seen by the contract'] += 1
+            q = None
+            if "scadenza prima dell'arrivo" in str(e) and not any(what == 'a word that leaves too late for its deadline' for _p, what in filter(lambda x: type(x) is tuple, errors)):
+                raise Different(f'spoiled ({kind}): the contract sees a word that leaves too late, the check does not')
+        if kind == 'word twice' and not errors:
+            raise Different('a word twice for the same FPGA is accepted')
+        if errors:
+            seen[f'{kind}: seen by the check'] += 1
+        elif q:                                             # nobody complains: then it must work
+            try:
+                compare(f, q, seed, machine_of(q, seed, ritardo=(1, 40)), (3, 1, 4))
+            except (Different, V5.ErroreV4, V5.Errore, lane.MODEL4.ErroreV4) as e:
+                raise Different(f'spoiled ({kind}) and accepted, but wrong: {e}') from None
+            seen[f'{kind}: accepted, and right'] += 1
+    return seen
 
 
+# ---------------------------------------------------------------------------------------------------- rules
+def rules_case(seed):
+    """`deadlines` against all the possible answers on small cases; `Behind` against a plain walk; the report against what was tried"""
+    r, seen = random.Random(f'rules {seed}'), collections.Counter()
+    cycles, X, count = r.randint(1, 9), r.randint(1, 12), r.randint(1, 3)
+    end = [r.randint(1, 8) for _ in range(count)]                                                      # from the arrival of w to the end
+    to = {(w, v): r.randint(1, 6) for w in range(count) for v in range(count) if r.random() < .4}     # from the arrival of w to the end of the XSEND of v
+    alone = {v: r.randint(1, 6) for v in range(count) if r.random() < .5}
+    wait = lambda d, v: max(0, X - d[v])
+
+    class Fake:
+        arriving = [(w, w) for w in range(count)]
+
+        def __call__(self, d):
+            return ({w: max([end[w], *(c + wait(d, v) for (x, v), c in to.items() if x == w)]) for w in range(count)}, max([1, *(c + wait(d, v) for v, c in alone.items())]))
+    good = lambda d, n: (all(d[w] + end[w] <= n for w in range(count)) and all(d[w] + c + wait(d, v) <= n for (w, v), c in to.items()) and
+                         all(c + wait(d, v) <= n for v, c in alone.items()))
+    share = r.choice([1, 1, .5])
+
+    def best(n, top):
+        found = [d for d in itertools.product(range(top + 1), repeat=count) if good(d, n)]
+        return tuple(map(max, zip(*found))) if found else None
+    want = best(cycles, max(0, min(cycles - 1, int(cycles * share))))
+    got, fits = deadlines.latest([Fake()], cycles, share)
+    same('do the deadlines fit', fits, want is not None)
+    if fits:
+        same('the latest deadlines', tuple(got[w] for w in range(count)), want)
+    seen['deadlines that fit' if fits else 'deadlines that do not fit'] += 1
+    high = r.randint(1, 9)
+    same('the shortest Vcycle', deadlines.shortest([Fake()], 1, high), next((n for n in range(1, high) if best(n, n - 1)), high))
+    d, n = {w: r.choice([0, r.randint(0, 900)]) for w in range(r.randint(1, 40))}, r.randint(1, 7)
+    new, top = deadlines.levels(d, n), max(d.values())
+    if len(set(new.values()) | {0}) > max(n, 1) or any(not 0 <= new[w] <= d[w] or n > 1 and (d[w] == top) != (new[w] == top) and new[w] == top or n > 1 and d[w] - new[w] > top // (n - 1) + 1 for w in d):
+        raise Different(f'levels: {d} -> {new}, {n} levels')
+    if n > 1 and any(new[w] != top for w in d if d[w] == top):
+        raise Different(f'levels: the latest deadline is lost: {d} -> {new}')
+
+    if seed % 10:
+        return seen
+    f, o = circuits.circuit(seed), options(r, seed % 20 == 10)
+    try:
+        p = C.compile_chip(f, r.choice([2, 3, 4]), o, keep_dead_state=True)
+    except C.CompileError:
+        return seen
+    for at, x in p.placed.items():
+        part = p.front.fpga[at]
+        graph = C.Search(part, C.compila4.senza_non_lette(part), x.div, o, o.exchange, p.deadline).graph(x.fast)
+        far = {}
+
+        def walk(i):
+            if i not in far:
+                far[i] = 0
+                far[i] = max([graph.duration(graph.nodes[i]), *(c + walk(k) for k, c in graph.succ[i])])
+            return far[i]
+        behind, rest = x.behind(p.deadline)
+        want = collections.defaultdict(int)
+        for z in graph.nodes:
+            if graph.arrives(z):
+                w = part.arrivi[z.scrive]
+                want[w] = max(want[w], walk(z.n))
+        same('the work behind the words that arrive', behind, dict(want))
+        same('the longest work behind the rest', rest, max((walk(z.n) for z in graph.nodes if not graph.arrives(z)), default=0))
+        seen['words that arrive'] += len(want)
+    lengths = [t['cycles'] for t in p.report['tried'] if t['cycles']]
+    if not p.report['refused']:
+        same('the shortest program tried', p.doc['vcpl'], max(o.L, min(lengths)))
+        behinds = [x.behind for x in p.placed.values()]
+        if len(lengths) == 1 and any(deadlines.latest(behinds, lengths[0] - 1)[0].values()) and lengths[0] > max(x.computation for x in p.placed.values()) and o.levels > 1:
+            raise Different('some words may arrive after cycle 0, and no deadline was tried')
+        seen['deadlines make the program shorter'] += min(lengths) < lengths[0]
+    return seen
+
+
+# ---------------------------------------------------------------------------------------------------- M4
 CORES = (dict(NX=2, NY=2, L=5, DP=2), dict(NX=2, NY=1, L=5, DP=1, DT=12), dict(NX=1, NY=1, L=5, DP=1, CN=1, NLOT=32, DT=2))     # of core-v4/prove4.py
 WORDS = 1024                                                # of memory in each core of the circuit under test
 
@@ -221,7 +450,50 @@ def circuit_case(seed):
     return seen
 
 
-CASES = {'random': (random_case, 2000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
+def same_case(seed):
+    """the schedule of one FPGA with all the heads at 0, against the one of the lane compiler"""
+    import proofs
+    import schedule as S
+    x = proofs.prepare(seed)
+    if type(x) is str:
+        return {'refused': 1}
+    _f, o, W, div, r = x
+    s = lane.one_fpga.Chains(W)
+    placed = lane.with_lane(div, proofs.random_lane(W, s, r)) if seed % 2 else div
+    out = []
+    for f in (S.schedule, lane.schedule):
+        g = lane.Graph(W, placed, o.L, o.Lf, o.Sc)
+        g.heads = lambda g=g: [0] * len(g.nodes)
+        try:
+            v = f(g, 5, o.depth)
+            out.append((v.vcpl, v.history, v.chain, v.slot, v.port, v.bank, [z.t for z in g.nodes]))
+        except (S.ScheduleStuck, lane.ScheduleStuck) as e:
+            out.append(str(e))
+    same('schedule', out[1], out[0])
+    seen = {'the same': 1, 'the same refusal': type(out[0]) is str}
+    g = lane.Graph(W, placed, o.L, o.Lf, o.Sc)              # and with a first cycle for some nodes, wherever they are
+    heads = [r.choice([0, 0, 0, r.randint(1, 200)]) for _ in g.nodes]
+    g.heads = lambda: heads
+    try:
+        lane.schedule(g, 5, o.depth)
+    except lane.ScheduleStuck:
+        return seen
+    early = [(z.n, z.t, heads[z.n]) for z in g.nodes if z.t < heads[z.n]]
+    wrong = [(z.n, i) for z in g.nodes for i, c in g.succ[z.n] if g.nodes[i].t < z.t + c]
+    same('nodes before their first cycle, or before what they read', (early[:3], wrong[:3]), ([], []))
+    return seen | {'schedules with a first cycle': 1}
+
+
+CASES = {'random': (random_case, 2000), 'spoiled': (spoiled_case, 400), 'rules': (rules_case, 3000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
+NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
+                    'the lane sends to another FPGA', 'a word of another FPGA enters the lane', 'programs with the lane', 'programs without the lane',
+                    'no pause with the transport as long as X', 'pauses with a slower transport', '8 FPGAs', 'one cycle more than the latest makes a pause',
+                    'cores with SENDs that wait for a register', 'a test bench that answers to the outputs', 'a test bench that answers takes just the cycles said'),
+         'spoiled': ('spoiled programs', *(f'{k}: seen by the check' for k in KINDS)),
+         'same': ('the same', 'schedules with a first cycle'),
+         'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter'),
+         'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
+                     'no pause after the first Vcycle')}
 
 
 def _guarded(a):
@@ -238,6 +510,8 @@ def main():
     a.add_argument('--count', type=int)
     a.add_argument('--from', type=int, default=0, dest='first')
     a.add_argument('--processes', type=int, default=2)
+    a.add_argument('--first-only', action='store_true', help='stop at the first case that does not pass')
+    a.add_argument('--no-needs', action='store_true', help='few cases: do not ask that every situation happens')
     x = a.parse_args()
     t0, seen, wrong = time.time(), collections.Counter(), []
     count = x.count or CASES[x.proof][1]
@@ -247,9 +521,11 @@ def main():
             if error:
                 wrong.append((seed, error))
                 print(f'seed {seed}: {error}', flush=True)
+                if x.first_only:
+                    return 1
     for k in sorted(seen):
         print(f'{seen[k]:7d}  {k}')
-    missing = [n for n in NEEDS.get(x.proof, ()) if not seen[n]]
+    missing = [n for n in NEEDS.get(x.proof, ()) if not seen[n] and not x.no_needs]
     print(f'{x.proof}: {count} cases, {len(wrong)} wrong{f", never happened: {missing}" if missing else ""}; {time.time() - t0:.0f} s')
     return bool(wrong or missing)
 

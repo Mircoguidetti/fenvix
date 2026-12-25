@@ -42,21 +42,25 @@ from multi_graph import Behind, MultiGraph
 CompileError, CheckFailed = compile_lane.CompileError, compile_lane.CheckFailed
 SHARES = (0.5, 0.35, 0.7, 1)             # how late a word may arrive, as a part of the Vcycle: each one is tried
 MARGINS = (200, 60, 15, 0)              # how many cycles before its first reader a delayed SEND may arrive, at most (as in registri4.py)
+HOST = 1                                # cycles in which a test bench makes the inputs from the outputs, at least
 QUEUES = (2, 3, 4)                      # copies of a batch on their way (Q); the loader of the built core stops at 4
 DOES_NOT_FIT = (ErroreCalendario, lane.ScheduleStuck, lane.GraphError, CompileError, lane_registers.LaneFull)
 
 
 class Options:
     def __init__(self, NX, NY, every=1, seeds=(1,), exchange=1, L=14, Lf=4, Sc=4, lane=False, rounds=10, levels=deadlines.LEVELS, shares=SHARES,
-                 transport=None, back=None, depth=lane.DEPTH, search=lane.search.DEFAULTS):
+                 transport=None, back=None, depth=lane.DEPTH, search=lane.search.DEFAULTS, network=emit_v5.RN):
         for good, what in ((NX >= 1 and NY >= 1 and NX * NY <= compile_lane.CORES, f'torus {NX}x{NY}'), (every >= 1, f'memories in one core out of {every}'),
                            (seeds, 'no seeds'), (exchange >= 1, f'exchange {exchange}: at least 1 (ISA-v4.md §5.4)'), (L >= 3, f'L {L}: the core wants at least 3'),
-                           (1 <= levels <= deadlines.LEVELS, f'levels {levels}: from 1 to {deadlines.LEVELS}')):
+                           (not lane or 2 <= Lf < L, f'Lf {Lf}: from 2 to L - 1 = {L - 1}'),
+                           (1 <= levels <= deadlines.LEVELS, f'levels {levels}: from 1 to {deadlines.LEVELS}'),
+                           (1 <= network <= emit_v5.RN, f'network {network}: from 1 to {emit_v5.RN} registers')):
             if not good:
                 raise CompileError(f'options: {what}')
         self.NX, self.NY, self.every, self.seeds, self.exchange, self.L, self.Lf, self.Sc = NX, NY, every, tuple(sorted(set(seeds))), exchange, L, Lf, Sc
         self.lane, self.rounds, self.levels, self.shares, self.depth, self.search = lane, rounds, levels, tuple(shares), depth, search
         self.transport, self.back = transport, exchange if back is None else back
+        self.network = network                              # registers of the network that a core may use; fewer only to try `finish`
 
 
 # ---------------------------------------------------------------------------------------------------- one FPGA, one placement
@@ -118,7 +122,7 @@ def finish(part, o, placed, deadline, first):
     """-> `emit_multi.Part`, or why the FPGA does not fit. When the registers of the network of a core are not enough, the SENDs towards it leave later,
     and the schedule is made again"""
     W = compila4.senza_non_lette(part)
-    graph, margin, R, RN = Search(part, W, placed.div, o, o.exchange, deadline).graph(placed.fast), {}, emit_v5.R, emit_v5.RN
+    graph, margin, R, RN = Search(part, W, placed.div, o, o.exchange, deadline).graph(placed.fast), {}, emit_v5.R, o.network
     try:
         while True:
             result, plan = lane.schedule(graph, o.rounds, o.depth), graph.plan
@@ -128,7 +132,7 @@ def finish(part, o, placed, deadline, first):
             for c in outside:
                 pipe, network, constants = plan.parti[c]
                 margin[c] = margin.get(c, -1) + 1
-                if network <= RN or pipe > R - RN or network - plan.picco[c][1] >= RN or margin[c] == len(MARGINS):
+                if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or margin[c] == len(MARGINS):
                     raise CompileError(f'registers: core {c} needs {plan.parti[c]} (pipeline, network, constants)')
             graph.later = {z.n: max(0, plan.prima[z.dest, z.x] - lane.Graph.duration(graph, z) - MARGINS[margin[z.dest]])
                            for z in graph.nodes if z.tipo == 'invio' and z.dest in margin}
@@ -141,7 +145,7 @@ def finish(part, o, placed, deadline, first):
     longest = max(map(len, [*made.words.values(), *(made.lane['posti'] if made.lane else ())]), default=0)
     if longest > emit_v5.P:
         return f'seed {placed.seed}: a program of {longest} words, more than the {emit_v5.P} of a core'
-    made.cycles = result.vcpl
+    made.cycles, made.delayed = result.vcpl, len(margin)
     return made
 
 
@@ -243,9 +247,12 @@ def assemble(parts, F, deadline, o):
     first_input = min((b['scadenza'] for b in doc['lotti'] if b['tipo'] == 'ingresso'), default=None)
     late = [cycles + b['scadenza'] - o.L - max(sent[b['da'], v['casella']] for v in b['voci']) for b in doc['lotti'] if b['tipo'] == 'stato']
     bound = None if o.transport is None else loader.scambio_massimo(o.transport, 2)
+    reactive = cycles if None in (last_output, first_input) else last_output + o.L + 2 * o.exchange + HOST - first_input
+    step = max(p.pausa_minima.values()) if doc['isa'] % 100 == 5 else max(p.hmax, 1)
+    reactive = cycles if reactive <= cycles else reactive + step - 1        # the engine waits in steps (ISA-v4.md §5.3): one is not full, in each Vcycle
     facts = dict(cycles=doc['vcpl'], exchange=o.exchange, exchange_tolerated=min(late, default=None), exchange_bound=bound,
                  guaranteed=bound is not None and bound <= o.exchange and held <= doc['Q'] * cycles and doc['isa'] % 100 == 4,
-                 cycles_reactive=cycles if None in (last_output, first_input) else max(cycles, last_output + o.L + 2 * o.exchange - first_input),
+                 cycles_reactive=reactive,
                  queue_copies=doc['Q'], credit=dict(held=held, room=doc['Q'] * cycles), warnings=loader.avvisi,
                  batches=sum(b['tipo'] == 'stato' for b in doc['lotti']), deadlines=sorted({b['scadenza'] for b in doc['lotti'] if b['tipo'] == 'stato'}))
     return doc, words, data, p, facts
@@ -313,7 +320,7 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
             out.machine = modello_v5.Programma(out.doc, out.words, out.data, images=True) if out.doc['isa'] == 105 else lane.MODEL4.Programma(out.doc, out.words, images=True)
         except (program_images.ImagesError, lane.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
             raise CheckFailed(f'first contents of the memories: {e}') from None
-    out.deadline, out.placed = deadline, placed
+    out.deadline, out.placed, out.every, out.delayed = deadline, placed, o.every, sum(q.delayed for q in parts)
     out.report = dict(isa=out.doc['isa'], fpgas=F, **facts, seeds={p: x.seed for p, x in placed.items()}, computation={p: x.computation for p, x in placed.items()},
                       tried=tried, refused=refused, counts=counts, words_between_fpgas=fr.info['lette'], early_reads=len(fr.letture),
                       dead_state_removed=len(removed), torus=[o.NX, o.NY], memories_every=o.every, latencies=dict(L=o.L, Lf=o.Lf, Sc=o.Sc), stop_word=False,

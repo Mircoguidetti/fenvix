@@ -1,0 +1,118 @@
+"""Proof M6 of docs/rtl-fpga/multi-fpga/PIANO.md: the proofs see a fault put in the new code, at least one for each rule of §3.
+
+Each fault is one change in a copy of this folder; the copy without changes goes first and has to pass. A fault that nothing sees ends with exit code 1.
+
+    python faults.py [--processes 2] [--only WORDS OF ONE FAULT]
+"""
+import argparse
+import concurrent.futures as cf
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAB = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(LAB))
+PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60))     # until the first that does not pass
+M, C, D, E, V, H = 'multi_graph.py', 'compile_multi.py', 'deadlines.py', 'emit_multi.py', 'verify_multi.py', 'lane.py'
+FAULTS = (                                                  # (what is wrong, file, text, its replacement)
+    ('the XRCV does not wait for its batch', M, "self.deadline.get(where[z.scrive], 0) if self.arrives(z) else 0", "0"),
+    ('the XSEND does not know the exchange', M, "return d + max(0, self.X - self.deadline.get(self.state_slots[z.dest], 0)) if self.leaves(z) else d", "return d"),
+    ('one cycle of the exchange is lost', M, "return d + max(0, self.X -", "return d + max(0, self.X - 1 -"),
+    ('one cycle too many for the deadline', M, "return d + max(0, self.X - self.deadline.get(", "return d + max(0, self.X - 1 - self.deadline.get("),
+    ('state slots that start from 0, on the ones of the outputs', M, "first = len(self.slots)", "first = 0"),
+    ('the instruction has the old slot', M, "            z.dest += first\n", "            pass\n"),
+    ('words sent with the name of another', M, "at = {x: (s['nome'], j) for", "at = {x: (s['nome'], max(0, j - 1)) for"),
+    ('the work behind a word forgets the exchange', M, "end[i] += max(0, self.X - deadline.get(w, 0))", "pass"),
+    ('the work behind a word: the least of its readers', M, "behind[w] = max(behind.get(w, 0), int(out[i]))", "behind[w] = int(out[i])"),
+    ('the work that no word starts is not looked at', M, "return behind, int(out.max(initial=0))", "return behind, 0"),
+    ('deadlines one cycle too late', D, "max(0, cycles - v)", "max(0, cycles - v + 1)"),
+    ('one FPGA alone decides the deadline of a word', D, "min(new[w], max(0, cycles - v))", "max(0, cycles - v)"),
+    ('deadlines found in one round', D, "        if new == out:\n            return out, fits\n        out = new\n    return out, False", "        return new, fits\n    return out, False"),
+    ('a Vcycle that is too short is good', D, "fits = fits and v <= cycles", "pass"),
+    ('levels rounded up', D, "max(s for s in steps if s <= d)", "min(s for s in steps if s >= d)"),
+    ('more levels than batches', D, "top * i // (count - 1) for i in range(count)", "top * i // (2 * count) for i in range(2 * count + 1)"),
+    ('the shortest Vcycle is not the shortest', D, "low = half + 1", "low = half + 2"),
+    ('the C++ does not wait for the head', H, "'ready_at(HEAD, HEAD + n), missing(n, 0);'", "'ready_at(n, 0), missing(n, 0);'"),
+    ('the registers of the network are never too many', C, "            graph.later = {z.n:", "            graph.later = {} and {z.n:"),
+    ('the deadlines are never tried', C, "for share in o.shares:", "for share in ():"),
+    ('the longest program is kept', C, "worst < best[1]", "worst > best[1]"),
+    ('the Vcycle is as long as the shortest FPGA', C, "max([q.cycles for q in parts] + [o.L])", "min([q.cycles for q in parts])"),
+    ('the credit is not looked at', C, "if held <= Q * cycles:", "if True:"),
+    ('the credit forgets the way back', C, "o.exchange + o.back + (o.L", "o.exchange + (o.L"),
+    ('the credit forgets the spread of the sends', C, "o.L + max(ts) - min(ts)", "o.L"),
+    ('the exchange tolerated is one too long', C, "late = [cycles + b['scadenza'] - o.L", "late = [cycles + b['scadenza'] + 1 - o.L"),
+    ('the second number forgets an exchange', C, "2 * o.exchange + HOST - first_input", "o.exchange + HOST - first_input"),
+    ('the second number forgets the steps of a pause', C, "else reactive + step - 1", "else reactive"),
+    ('a batch has the deadline of its last reader', E, "scadenza=min(to.received[w][0] for", "scadenza=max(to.received[w][0] for"),
+    ('one batch for all the deadlines', E, "groups[deadline.get(w, 0)]", "groups[0]"),
+    ('the first XRCV of the place is not the first', E, "at[0] = min(at[0], first[c, x])", "at[0] = max(at[0], first[c, x])"),
+    ('no first value in the cassettes', E, "cassette[c].append([q, first_values(*w)])", "cassette[c].append([q, 0])"),
+    ('the places of an FPGA have the number of FPGA 0', E, "place = self.p, lambda x: [self.p, *x[1:]]", "place = self.p, lambda x: [0, *x[1:]]"),
+    ('the places of a batch in the wrong core', E, "at[1].append([c, q])", "at[1].append([0, q])"),
+    ('X is not the one asked for', C, "deadline, cycles, Q, o.exchange)", "deadline, cycles, Q, max(1, o.exchange - 1))"),
+    ('the check: any first value is good', V, "if first.get(c, {}).get(q) != verify_program.word_of(self.whole['first'][n], j):", "if False:"),
+    ('the check: any value in the slot is good', V, "elif self.sent.pop(s) != self.next.get(w):", "elif self.sent.pop(s) is None:"),
+    ('the check: a word may leave late', V, "if t + self.L + self.whole['X'] > self.end + deadline:", "if False:"),
+    ('the check: a word twice for one FPGA', V, "if (n, j, b['a']) in self.sent_to:", "if False:"),
+    ('the check: a slot for two words', V, "if self.carried.setdefault(v['casella'], (n, j)) != (n, j):", "self.carried.setdefault(v['casella'], (n, j))\n                    if False:"),
+)
+
+
+def tree(root):
+    """the repository as links, with a copy of this folder"""
+    lab = os.path.join(root, 'lab', 'rtl-fpga')
+    os.makedirs(lab)
+    os.symlink(os.path.join(ROOT, 'docs'), os.path.join(root, 'docs'))
+    for x in os.listdir(LAB):
+        if x != os.path.basename(HERE):
+            os.symlink(os.path.join(LAB, x), os.path.join(lab, x))
+    copy = os.path.join(lab, os.path.basename(HERE))
+    shutil.copytree(HERE, copy, ignore=shutil.ignore_patterns('__pycache__'))
+    return copy
+
+
+def attempt(fault):
+    """-> the proof that sees the fault and what it says, or None"""
+    with tempfile.TemporaryDirectory() as root:
+        copy = tree(root)
+        if fault:
+            _what, file, old, new = fault
+            with open(os.path.join(copy, file), encoding='utf-8') as f:
+                text = f.read()
+            if text.count(old) != 1:
+                return 'NOT THERE', f'{text.count(old)} times in {file}: {old}'
+            with open(os.path.join(copy, file), 'w', encoding='utf-8') as f:
+                f.write(text.replace(old, new))
+        for proof, first, count in PROOFS:
+            run = subprocess.run([sys.executable, '-B', 'tests.py', proof, '--from', str(first), '--count', str(count), '--processes', '1', '--first-only', '--no-needs'],
+                                 cwd=copy, capture_output=True, text=True, timeout=600)
+            if run.returncode:
+                lines = (run.stdout + run.stderr).strip().split('\n')
+                return proof, next((x for x in lines if x.startswith('seed')), lines[-1])[:200]
+    return None
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--processes', type=int, default=2)
+    a.add_argument('--only', default='')
+    x = a.parse_args()
+    todo = [f for f in FAULTS if x.only in f[0]]
+    wrong = attempt(None)
+    if wrong:
+        sys.exit(f'the copy without faults does not pass: {wrong}')
+    escaped = 0
+    with cf.ThreadPoolExecutor(x.processes) as pool:
+        for fault, seen in zip(todo, pool.map(attempt, todo)):
+            bad = seen is None or seen[0] == 'NOT THERE'
+            escaped += bad
+            print('ESCAPED' if bad else 'seen   ', fault[0], '|', *(seen or ()), flush=True)
+    print(f'{len(todo)} faults, {escaped} escaped')
+    return int(bool(escaped))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

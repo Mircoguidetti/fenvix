@@ -60,7 +60,7 @@ class OneFpga(verify_program.Check):
                             self.wrong('cassette place filled twice', c, q)
                         self.cassette[c, q], self.deadline[c, q] = self.names('input', COPIA + n, j), b['scadenza']
                         used.add((c, q))
-                        if first[c].get(q) != verify_program.word_of(self.whole['first'][n], j):
+                        if first.get(c, {}).get(q) != verify_program.word_of(self.whole['first'][n], j):
                             self.wrong('cassette place with a wrong first value', n, j, c, q)
                 if b['da'] == p:
                     if self.carried.setdefault(v['casella'], (n, j)) != (n, j):
