@@ -53,6 +53,17 @@ def plain(text):
     return HIDDEN.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
 
 
+def read_alone(top, chip, options):
+    """the files that Verilator reads for the chip without the bench: it finds some by itself (-y, `include). Empty if it does not read it"""
+    with tempfile.TemporaryDirectory(prefix='fnx_binds_') as d:
+        r = subprocess.run([V._verilator(), '--json-only', '--timing', '--assert', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-MODDUP',
+                            '--top-module', top, '-Mdir', d, *options, *chip], capture_output=True, text=True)
+        if r.returncode:
+            return set()
+        with open(os.path.join(d, f'V{top}.tree.meta.json')) as fh:
+            return {os.path.realpath(x['realpath']) for x in json.load(fh)['files'].values() if os.path.isfile(x['realpath'])}
+
+
 class Bench:
     """the tree of chip and bench"""
     def __init__(self, top, chip, bench, bench_top, options):
@@ -74,7 +85,7 @@ class Bench:
             for k in {'origName', 'modName'} & x.keys():
                 one = re.sub(r'__BRA__-?\d+__KET__$', '', x[k]) if x.get('type') == 'CELL' else x[k]
                 x[k] = re.sub(r'__0([0-9a-fA-F]{2})', lambda m: chr(int(m.group(1), 16)), one) if one else one
-        self.chip_files = {os.path.realpath(x) for x in chip}
+        self.chip_files = {os.path.realpath(x) for x in chip} | read_alone(top, chip, options)
         self.modules = {n['addr']: n for n in inside(self.tree) if n.get('type') in ('MODULE', 'IFACE', 'PROGRAM', 'PACKAGE', 'CLASS')}
         self.tops = [n for n in self.modules.values() if n.get('origName') == top and n['type'] == 'MODULE']
         if not self.tops:
@@ -175,7 +186,9 @@ class Bench:
             v = self.owner.get(x.get('varp'), (None, {}))[1]
             port = m['origName'] == self.tops[0]['origName'] and x['type'] == 'VARREF' and v.get('varType') == 'PORT'
             if not port:
-                got.append(f'it is connected to {m["origName"]}.{x.get("name")}, inside the chip')
+                got.append(f'it is connected to {x["dotted"]}.{x.get("name")}, which is not a port of the chip' if
+                           x.get('dotted') and self.owner.get(x.get('varp'), ({'addr': ''},))[0]['addr'] not in self.chip else
+                           f'it is connected to {m["origName"]}.{x.get("name")}, inside the chip')
         for b in self.below([cell]).values():
             got += [f'{b["origName"]} reads {w}, inside the chip' for x in inside(b) if x.get('type') in ('VARXREF', 'FUNCREF', 'TASKREF')
                     for w in [self.in_chip(x)] if w]

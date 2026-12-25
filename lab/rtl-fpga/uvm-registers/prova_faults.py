@@ -74,6 +74,7 @@ FAULTS = [
     ('the folder of a file in the names', B, "for f in self.paths if '/' in x else ():", 'for f in ():', 'binds', 'BindError: the copy of the bench is not the same'),
     ('the numbers of Verilator in the names', B, "(?:__\\d+)+(?=__|", "(?:__never)+(?=__|", 'binds', 'BindError: the copy of the bench is not the same'),
     ('the random variables of the bind taken away', B, "('set_randmode', 'write_var')", "('never',)", 'binds', 'BindError: the copy of the bench is not the same'),
+    ('the files of the chip that Verilator finds', B, ' | read_alone(top, chip, options)', '', 'binds', 'BindError: line'),
     ('the end of a name before :: taken away', B, '(?![\\w$])(?!\\s*::)', '(?!\\s*::)', 'binds', 'WRONG: 25 binds'),
     ('.* takes the parameters too', B, "if x.get('varType') == 'PORT'} if bound", "if x.get('varType') in ('PORT', 'GPARAM')} if bound", 'binds', 'WRONG: 25 binds'),
     ('the names of firtool not used', D, ' if given is None else {e: p for e, p in given.items() if p in names}', '', 'firtool', 'WRONG: genera.py'),

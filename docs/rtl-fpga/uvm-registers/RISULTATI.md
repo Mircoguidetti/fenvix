@@ -19,7 +19,7 @@ Come si usa: `genera.py ... --backdoor`, poi nel banco si compilano `fnx_uvm.sv`
 | 3 | Uscite che sono logica, dopo una scrittura | si ricalcolano: provato a ogni ciclo della prova 1 sui chip `dev`, `c2` e `blocking`; il guasto "uscite non ricalcolate" è visto |
 | 4 | Asserzioni con `bind` | Un banco con 25 `bind`: 11 restano e danno le stesse righe con il chip e con il guscio, gli altri 14 sono nell'elenco con il motivo e tutte le loro asserzioni. Provati anche moduli scritti in modi rari e un banco UVM vero |
 | 5 | Un test UVM per ogni caso di G3 e per ogni limite | @P5@ |
-| 6 | Guasti messi apposta nel codice nuovo | 64 guasti, tutti visti |
+| 6 | Guasti messi apposta nel codice nuovo | 65 guasti, tutti visti |
 | 7 | Il lato C usa solo `svdpi.h` | P0 e P1 passano su 5 gusci con `--backdoor` |
 | 8 | Tutte le prove di G1-G3 rifatte alla fine | @P8@ |
 | 9 | gstack e revisore esterno | Ultimo giro pulito: vedi in fondo |
@@ -33,7 +33,7 @@ In più: il modello dei registri di UVM (`read`, `write`, `mirror`, `peek`, `pok
 4. **Una scrittura proprio al fronte del clock** dà un messaggio: il chip mescolerebbe valori vecchi e nuovi.
 5. **Alcuni registri si leggono e basta**, con il motivo nel messaggio (su PicoRV32: `mem_wordsize`, e con 2 FPGA anche `decoded_rs1` e `decoded_rs2`; sul Rocket nessuno).
 6. **Un indice che può uscire da una memoria o da un vettore:** la prima scrittura che lo può far uscire dà un avviso, perché lì il motore e Verilator possono dare valori diversi. Sul Rocket vale per quasi tutti i registri.
-7. **Alcuni registri non hanno un nome** e danno un messaggio: quelli con il reset asincrono (3 sul Rocket piccolo), le memorie dentro un `generate` o un array di istanze, qualche nome strano. L'elenco è nel resoconto di `genera.py`.
+7. **Alcuni registri non hanno un nome** e danno un messaggio: quelli con il reset asincrono (3 sul Rocket piccolo), i registri di porta che il compilatore Chisel aggiunge alle memorie lette al fronte (15 sul Rocket, per 5 memorie), le memorie dentro un `generate` o un array di istanze, qualche nome strano. L'elenco è nel resoconto di `genera.py`.
 8. **Un registro con una differenza rara può sfuggire** alla prova a caso di `genera.py`: le due cause conosciute sono coperte da regole, non dal caso.
 9. **Alcune forme rare di `bind` buoni** vengono tolte lo stesso (per esempio una porta scritta `chip.y`): sono nell'elenco e basta riscriverle.
 
@@ -62,8 +62,9 @@ Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il cod
 | Codice 4 | 0C 1A 1M 2B | 0C 0A 1M 1B, pulito |
 | Codice 5 | 0C 1A 1B | 0C 1A 1B |
 | Codice 6 | 0C 0A 1M 1B, pulito | 0C 0A 1M, pulito |
+| Codice 7 | 0C 0A 2M 3B, pulito | |
 | Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito |
 @FIN@
 
-I rilievi alti e medi sono tutti corretti. Due volte lo stesso punto è tornato e il metodo è cambiato: i nomi dei registri si costruiscono dalla struttura del chip invece di confrontare testi, e le asserzioni del testo si confrontano con quelle dell'albero di Verilator. Rifacendo tutte le prove di G1 è uscito anche che una prova vecchia (`prova_x.sh`) non si costruiva più con il guscio nuovo: mancavano due funzioni finte nella prova, aggiunte.
+I rilievi alti e medi sono tutti corretti, tranne uno alto (`gstack/11`) che non si può correggere nel guscio ed è il limite 3. Quando lo stesso punto è tornato, il metodo è cambiato (quattro volte, scritte in `PIANO.md`): per esempio i nomi dei registri si costruiscono dalla struttura del chip invece di confrontare testi, e le asserzioni del testo si confrontano con quelle dell'albero di Verilator. Rifacendo tutte le prove di G1 è uscito anche che una prova vecchia (`prova_x.sh`) non si costruiva più con il guscio nuovo: mancavano due funzioni finte nella prova, aggiunte.
 
