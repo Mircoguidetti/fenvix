@@ -50,7 +50,7 @@ TOP = [
 
 CLOCK = [
     ('  std::vector<Vfnx_cl *> pointers;', '''  // The second clock. Times in ps; each FPGA has its own time, because `alone` moves one of them only
-  struct Clock { uint64_t shell = 4000, core = 1, stops = 0, locks = 0; double period = 4000; std::mt19937_64 g; bool runs = true, broken = false; };
+  struct Clock { uint64_t shell = 4000, core = 1, stops = 0, locks = 0, lock_time = 300; double period = 4000; std::mt19937_64 g; bool runs = true, broken = false; };
   std::vector<Clock> clocks = std::vector<Clock>(8);
   unsigned mhz10 = 0;                          // what 0x34 says of the frequency
   // how long a row takes to cross, when the queue was empty: from the edge that takes it on one side to the one that finds it on the other. In
@@ -72,10 +72,10 @@ CLOCK = [
     }
   }
   // the edges of the cores up to the next one of the shell side of FPGA f, and then the time of that one. The MMCM: in reset, or broken, it has no
-  // `locked` and sooner or later no clock; 300 cycles after the reset it is good again
+  // `locked` and sooner or later no clock; `lock_time` cycles after the reset it is good again, 300, or the 100 us that a real one may take (DS923)
   void cores_until_shell(int f) {
     Clock &c = clocks[f]; auto &v = *x[f];
-    if (v.mmcm_rst) { if (v.locked) c.stops = c.shell; v.locked = 0; c.broken = false; c.locks = c.shell + 300 * 4000; }
+    if (v.mmcm_rst) { if (v.locked) c.stops = c.shell; v.locked = 0; c.broken = false; c.locks = c.shell + c.lock_time * 4000; }
     else if (!v.locked && !c.broken && c.shell > c.locks) { v.locked = 1; c.stops = 0; if (!c.runs) { c.runs = true; c.core = c.shell - 3999; } }
     if (c.stops && c.shell > c.stops) c.runs = false;
     for (; c.runs && c.core <= c.shell; c.core += (uint64_t)(c.period * (0.99 + 0.02 * (double)(c.g() >> 11) / 9007199254740992.0))) {
@@ -96,8 +96,8 @@ CLOCK = [
       for (int k = 0; k < 10; k++) step();
     }
   }
-  // 1: the shell resets in the middle of everything, for 1 to 20 cycles, whatever is on its buses; in one case of five the clock of one FPGA is lost
-  // just then, and its generator comes back only if the circuit resets it
+  // 1: the shell resets in the middle of everything, for 1 to 20 cycles, whatever is on its buses. 3: the same, and the clock of one FPGA is lost
+  // just then; its generator comes back only if the circuit resets it, and gives it the time to lock
   // 2: the clock of one FPGA, or of all, goes away during a run; the bus stays clean, the host is told, and turns the exchange off. Then the shell resets
   void break_it(int kind) {
     auto &g = clocks[0].g;
@@ -132,7 +132,7 @@ CLOCK = [
       shell_reset();
     } else {
       int n = 1 + (int)(g() % 20); mem.on = false;
-      if (g() % 5 == 0) { int f = (int)(g() % F); x[f]->locked = 0; clocks[f].broken = true; clocks[f].stops = clocks[f].shell + 1 + g() % 40000; for (uint64_t i = g() % 6; i; i--) step(); }
+      if (kind == 3) { int f = (int)(g() % F); x[f]->locked = 0; clocks[f].broken = true; clocks[f].lock_time = 25000; clocks[f].stops = clocks[f].shell + 1 + g() % 40000; for (uint64_t i = g() % 6; i; i--) step(); }
       bus_from = mem.cycle + n + 4;
       for (auto &v : x) { v->rst_n = 0; v->ocl_awvalid = v->ocl_wvalid = v->ocl_bready = v->ocl_arvalid = v->ocl_rready = v->pcis_awvalid = v->pcis_wvalid = v->pcis_bready = v->pcis_arvalid = v->pcis_rready = 0; }
       for (int i = 0; i < n + 4; i++) { if (i == n) for (auto &v : x) v->rst_n = 1; for (auto &p : mem.p) p = {}; step(); }
@@ -230,7 +230,7 @@ else:
 def broken(kind):
     """a run cut in the middle by break_it(kind), then everything loaded again and right: programs and comparison are those of `crashes`"""
     def case(seed):
-        os.environ['FNXK_BREAK'] = str(kind)
+        os.environ['FNXK_BREAK'] = str(3 if kind == 1 and seed % 5 == 0 else kind)
         try:
             c = cl_cores.prove4.caso_ricarica(seed, cl_cores.real_cores.CONF[seed % 2])
         finally:
@@ -239,7 +239,7 @@ def broken(kind):
     return case
 
 
-OWN = [('shell reset', 40), ('clock lost', 40)]                      # 1 and 2 of break_it
+OWN = [('shell reset', 40), ('clock lost', 40)]                      # 1 (and 3 once every five) and 2 of break_it
 cl_cores.REST.update({'shell reset': broken(1), 'clock lost': broken(2)})
 CASES = cl_cores.CASES + OWN
 

@@ -3,6 +3,7 @@
 # text of a constraints file. aws/try_constraints.py runs it on the Yosys netlist with a fake Vivado, and sees it fail.
 #   fnxk_check MHZ ?FINISHED?   returns the list of what is wrong, empty if nothing is. MHZ: what the cores must run at. FINISHED 1: routed, so
 #      the skew must also be met: no other report of Vivado says it (UG906). Before that the delays are only estimates
+#      MHZ `off`: built without the crossing (make_clock.py --crossing 0), there must be no trace of it
 #   fnxk_check_or_stop MHZ STAGE ?FINISHED?   prints it, and stops with an error if it is not empty
 # Names have a prefix when the CL is inside the shell (WRAPPER/CL/...): everything is looked for with * in front.
 
@@ -18,6 +19,10 @@ proc fnxk_check {mhz {finished 0}} {
   global fnxk_limit fnxk_queues
   set wrong {}
   set q {*u_crossing/g_queues.}
+  if {$mhz eq "off"} {
+    if {[llength [fnxk_cells "*g_queues.*"]] || [llength [get_clocks -quiet clk_core]]} { lappend wrong "the cores must run on the clock of the shell, and there is a crossing" }
+    return $wrong
+  }
   # one register on each side, to know the two clocks without trusting their names
   set shell_reg [fnxk_cells "${q}u_flush/u_done/from_reg*"]
   set core_reg [fnxk_cells "${q}u_flush/u_ask/from_reg*"]
@@ -57,7 +62,9 @@ proc fnxk_check {mhz {finished 0}} {
   if {$ends < $expected} { lappend wrong "[expr {$expected - $ends}] of the $expected crossings are not timed at all: something excludes them (set_clock_groups, set_false_path)" }
   # the bits of a pointer: Vivado gives back the constraints it is using, one for each pointer
   set file [file join [pwd] fnxk_constraints_in_use.xdc]
+  file delete -force $file                                     ;# not the one of the stage before
   write_xdc -quiet -force -exclude_physical $file
+  if {![file exists $file]} { return [lappend wrong "write_xdc does not give back the constraints"] }
   set f [open $file]; set lines [split [read $f] \n]; close $f
   foreach name $fnxk_queues {
     foreach p {u_w u_r} {
@@ -82,5 +89,5 @@ proc fnxk_check_or_stop {mhz stage {finished 0}} {
     foreach w $wrong { puts "FNXK CROSSING WRONG ($stage): $w" }
     error "the crossing between the two clocks is not constrained ($stage): stop"
   }
-  puts "FNXK CROSSING OK ($stage): cores at $mhz MHz, every crossing has its limit"
+  puts "FNXK CROSSING OK ($stage): [expr {$mhz eq "off" ? "no crossing, one clock" : "cores at $mhz MHz, every crossing has its limit"}]"
 }

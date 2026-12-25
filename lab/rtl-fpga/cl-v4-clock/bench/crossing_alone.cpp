@@ -42,7 +42,7 @@ int main(int argc, char **argv) {
   std::mt19937_64 g(seed);
   auto rnd = [&](u64 n) { return g() % n; };
   u64 bad = 0, t = 0, cycles = 0, cases = 0;
-  u64 count_flush = 0, count_lost = 0, count_reset = 0, count_dead_ocl = 0, count_dead_pcis = 0, count_full = 0, count_ahead = 0, moved[6] = {}, dropped = 0, count_status = 0, count_silent = 0, count_glitch = 0, count_retry = 0;
+  u64 count_flush = 0, count_lost = 0, count_reset = 0, count_dead_ocl = 0, count_dead_pcis = 0, count_full = 0, count_ahead = 0, moved[6] = {}, dropped = 0, count_status = 0, count_silent = 0, count_glitch = 0, count_retry = 0, count_early = 0;
   #define BAD(...) do { if (bad++ < 5) { printf("case %lu, cycle %lu, core period %ld ps: ", cases, cycles, pc); printf(__VA_ARGS__); printf("\n"); } } while (0)
 
   while (cycles < want && !bad) {
@@ -72,7 +72,7 @@ int main(int argc, char **argv) {
     int reset_left = 20, up_wait = 0; bool ever = false; u64 lost_since = 0;
     bool broken = false; u64 input_at = 0; int broken_wait = 0;                     // out of lock, and not reset since; when the input clock is there again
     u64 falls_at = 0, back_at = 0; bool silent = false; bool force_reset = false, never = false, ours = false, was_lost = false; int stays_lost = 0, dead_c = 0, low_c = 1000;   // the generator; see `shell: reset and lock`
-    bool lost_in_reset = false;
+    bool lost_in_reset = false, in_mmcm_reset = false, goes_on = false;
     bool was_open = false, was_closed_f = true;
     int next_event = 300 + rnd(3000);
 
@@ -190,16 +190,20 @@ int main(int argc, char **argv) {
                    else if (d.locked && !d.mmcm_rst && rnd(60) == 0) { d.locked = 0; broken = true; input_at = cycles + (rnd(2) ? 0 : rnd(6000)); clock_stops = t + 1 + rnd(20000); lost_in_reset = true; count_lost++; } }     // again, while it starts
         // the generator: in reset `locked` falls after 0 to 3 cycles and the clock may stop; it is good again some time after the reset, sometimes a long
         // time. `silent`: `locked` is high, and the clock is not there or stops while the two sides are talking for the first time
+        if (!d.mmcm_rst) in_mmcm_reset = false;
         if (d.mmcm_rst) {
+          if (!in_mmcm_reset) { in_mmcm_reset = true; goes_on = rnd(2); }       // the clock may go on for all the reset, however long
           if (d.locked && !falls_at) falls_at = cycles + 1 + rnd(4);
           if (d.locked && cycles >= falls_at) { d.locked = 0; ours = true; }
           if (!d.locked) falls_at = 0;
           if (broken && cycles >= input_at) { if (lost_in_reset) count_retry++; broken = lost_in_reset = false; }
-          back_at = 0; silent = false; clock_runs = rnd(2) ? clock_runs : false; locked_at = cycles + (rnd(40) ? 50 + rnd(300) : 5000 + rnd(3000)); lost_since = 0;
+          back_at = 0; silent = false; clock_runs = clock_runs && (goes_on || rnd(2)); locked_at = cycles + (rnd(40) ? 50 + rnd(300) : 5000 + rnd(3000)); lost_since = 0;
         } else if (!d.locked && !lost_since && !broken && cycles > locked_at) {
           d.locked = 1; ours = false; if (!clock_runs) { clock_runs = true; nc = t + 1 + rnd(pc); }
           if (rnd(6) == 0) { silent = true; clock_stops = t + 1 + rnd(250) * pc; count_silent++; }
         }
+        // lost while the two sides are talking for the first time
+        if (!rst && d.rst_f_n && d.locked && !d.mmcm_rst && !d.s_open && !d.s_dead && !silent && rnd(2000) == 0) { d.locked = 0; broken = never = true; input_at = cycles + (rnd(2) ? 0 : rnd(6000)); clock_stops = t + 1 + rnd(20000); count_early++; }
         if (back_at && cycles >= back_at) { d.locked = 1; ours = false; back_at = 0; lost_since = 0; }
         if (silent && d.s_open) { silent = never = false; clock_stops = 0; if (!clock_runs) { clock_runs = true; nc = t + 1 + rnd(pc); } }     // too late: from here on `locked` must say it
         if (clock_stops && t > clock_stops) { clock_runs = false; clock_stops = 0; never = never || silent; }
@@ -321,9 +325,9 @@ int main(int argc, char **argv) {
       }
     }
   }
-  printf("crossing_alone seed %lu: %lu cycles, %lu cases, rows tx %lu cr %lu rx %lu cred %lu, PCIS %lu, OCL %lu; resets of the cores %lu, clock lost %lu, `locked` low for a moment %lu, no clock with `locked` high %lu, shell resets %lu, generator started again after a loss near one %lu; "
+  printf("crossing_alone seed %lu: %lu cycles, %lu cases, rows tx %lu cr %lu rx %lu cred %lu, PCIS %lu, OCL %lu; resets of the cores %lu, clock lost %lu, `locked` low for a moment %lu, no clock with `locked` high %lu, shell resets %lu, generator started again after a loss near one %lu, clock lost during a start %lu; "
          "answered with the clock lost: OCL %lu, PCIS %lu; tx queue full %lu, writes ahead %lu, 0x34 %lu; wrong %lu\n",
-         seed, cycles, cases, moved[0], moved[1], moved[2], moved[3], moved[4], moved[5], count_flush, count_lost, count_glitch, count_silent, count_reset, count_retry, count_dead_ocl, count_dead_pcis, count_full, count_ahead, count_status, bad);
-  if (want >= 1000000 && (!count_flush || !count_lost || !count_reset || !count_dead_ocl || !count_dead_pcis || !count_full || !count_ahead || !count_status || !count_silent || !count_glitch || !count_retry)) { printf("something never happened\n"); return 1; }
+         seed, cycles, cases, moved[0], moved[1], moved[2], moved[3], moved[4], moved[5], count_flush, count_lost, count_glitch, count_silent, count_reset, count_retry, count_early, count_dead_ocl, count_dead_pcis, count_full, count_ahead, count_status, bad);
+  if (want >= 1000000 && (!count_flush || !count_lost || !count_reset || !count_dead_ocl || !count_dead_pcis || !count_full || !count_ahead || !count_status || !count_silent || !count_glitch || !count_retry || !count_early)) { printf("something never happened\n"); return 1; }
   return bad != 0;
 }

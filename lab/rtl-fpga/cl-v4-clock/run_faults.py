@@ -49,6 +49,7 @@ FAULTS = [                                                           # (group, f
     ('control', C, 'crossing ' + LOST, "if (st == LOST || (st == LOCK && &cnt && !locked_f)) restart <= '1;\n    else if", 'if', 'the generator is not started again'),
     ('control', C, 'crossing', " || (st == LOCK && &cnt && !locked_f)", '', 'the generator is not started again if the clock is lost near a reset of the shell'),
     ('control', C, LOST + ' crossing', 'if (restart == 0 && locked_f) begin', 'if (locked_f) begin', 'trusts `locked` while the generator is in reset'),
+    ('control', X, RESET, 'parameter int RETRY = 16 ', 'parameter int RETRY = 10 ', 'the generator is reset again before it has had the time to lock'),
     ('control', C, 'crossing', 'UP, LOST: ;', 'UP: ;\n      LOST: if (locked_f) st <= RESET;', 'a lost clock that comes back is taken as good'),
     ('control', C, 'crossing ' + RESET, 'if (rst_f) begin\n      st <= LOCK;', "if (rst_f && st != UP) begin\n      st <= LOCK;", 'the reset of the shell does nothing while running'),
     ('control', C, 'crossing', '.next_a(rst_f || !(st == LEAVE || st == UP))', '.next_a(rst_f || !(st == LEAVE || st == UP || st == LOST))', 'the core side not in reset when the clock is lost'),
@@ -161,6 +162,8 @@ FAULTS += [
     ('top', T, 'connections', '.rx_pronto(x_rx_pronto),\n    .tx_v', ".rx_pronto(1'b1),\n    .tx_v", 'the exchange does not wait for the queue'),
     ('top', T, 'headers', '.MHZ10(`FNXK_MHZ10)', '.MHZ10(2000)', '0x34 always says 200 MHz'),
     ('top', T, 'headers', '.MULT(`FNXK_MULT)', '.MULT(16.0)', 'the multiplier is not the one of the header'),
+    ('top', T, 'connections', '.ocl_rready(x_ocl_rready), .*);', '.ocl_rready(x_ocl_rready), .cl_sh_pcim_bready(), .*);', 'a port of the exchange left open'),
+    ('top', T, 'wires', '.NLOT(NLOT)) u_crossing', '.NLOT(4)) u_crossing', 'the queue of the credits too small'),
     ('top', T, 'same', '.CROSSING(CROSSING), .MHZ10', '.CROSSING(1), .MHZ10', 'the crossing cannot be turned off'),
 ]
 # every wire of the crossing in the top, cut on both sides: the list of the connections sees them all in seconds, the programs do not (bench/top_wires.py)

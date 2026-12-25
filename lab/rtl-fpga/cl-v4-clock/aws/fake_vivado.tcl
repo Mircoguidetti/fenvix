@@ -40,7 +40,8 @@ proc create_generated_clock {args} {
 proc get_clocks {args} {
   array set o [options $args {-of_objects} {-quiet}]
   if {[info exists o(-of_objects)]} { return [lsort -unique [lmap c $o(-of_objects) { set k $::clock_of($c); if {$k eq "clk_core" && $::core_period <= 0} continue; set k }]] }
-  fail "get_clocks by name"
+  if {$o(rest) eq {} || $o(rest) ne $::core_name} { return {} }
+  return clk_core
 }
 proc get_property {name object} {
   switch $name {
@@ -66,6 +67,7 @@ proc set_max_delay {args} {
 proc set_bus_skew {args} { array set o [options $args {-from -to} {}]; if {[need "set_bus_skew -from" $o(-from)] && [need "set_bus_skew -to" $o(-to)]} { lappend ::skews "set_bus_skew -from [list $o(-from)] -to [list $o(-to)] $o(rest)" } }
 proc write_xdc {args} {                                      ;# the real one gives back what it has understood
   array set o [options $args {} {-quiet -force -exclude_physical}]
+  if {[info exists ::write_xdc_fails]} { return }
   set f [open $o(rest) w]; foreach x $::skews { puts $f $x }; close $f
 }
 proc set_false_path {args} { array set o [options $args {-from -to} {}]; if {[need "set_false_path -to" $o(-to)]} { foreach c $o(-to) { set ::false_to($c) 1 } } }

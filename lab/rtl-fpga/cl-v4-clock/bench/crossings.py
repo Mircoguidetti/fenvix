@@ -35,10 +35,11 @@ AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 SHELL, CORE = 'clk_main_a0', 'clk_core'
 CLOCK = 'a clock'                                                    # a clock read as if it were data: it belongs to nobody
 Q = 'u_crossing.g_queues.'
+NLOT = 64                                                            # of the top
 
 
 def netlist(rtl, crossing=1, flat=True):
-    """the top, 2 x 2 cores, flat (or with its levels), before any mapping: names are still the ones of the source"""
+    """the top, 2 x 2 cores, flat (or every module, with their levels), before any mapping: names are still the ones of the source"""
     d = tempfile.mkdtemp(prefix='crossings-')
     try:
         cl = [f for f in make_rtl.cl_files(rtl) if not f.endswith('.vlt')]
@@ -52,7 +53,8 @@ def netlist(rtl, crossing=1, flat=True):
                             f'hierarchy -check -top fnx_cl_f2; proc; {"flatten; opt_clean; check -assert" if flat else "opt_clean"}; write_json n.json'], cwd=d, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError('Yosys: ' + (r.stdout + r.stderr)[-1500:])
-        return json.load(open(os.path.join(d, 'n.json'), encoding='utf-8'))['modules']['fnx_cl_f2']
+        m = json.load(open(os.path.join(d, 'n.json'), encoding='utf-8'))['modules']
+        return m['fnx_cl_f2'] if flat else m
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
@@ -130,6 +132,8 @@ class Net:
             elif t == 'MMCME4_ADV':
                 if ports.get(k['CLKIN1'][0]) != 'clk_hbm_ref' or k['CLKIN1'][0] in drive:
                     self.problems.append('the input of the MMCM is not clk_hbm_ref')
+                still = {'CLKINSEL': '1', 'PWRDWN': '0', 'DEN': '0', 'DWE': '0', 'PSEN': '0', 'PSINCDEC': '0', 'CDDCREQ': '0'}
+                self.problems += [f'{p} of the MMCM is not {v}' for p, v in still.items() if k.get(p) != [v]]
                 if k['CLKFBIN'] != k['CLKFBOUT']:
                     self.problems.append('the MMCM has no feedback')
                 self.source.update((b, Reg('mmcm ' + p, CLOCK if p != 'LOCKED' else 'none')) for p, bs in k.items() if c['port_directions'][p] == 'output' for b in bs if isinstance(b, int))
@@ -226,6 +230,9 @@ def judge(net, found):
     kinds = collections.Counter(x[:20].strip() for x in lines)
     wanted = {'row of a queue': 10, 'pointer of a queue': 20, 'register': 4, 'locked': 1, 'reset of the MMCM': 1}
     bad += [f'{kinds[k]} crossings of the kind <{k}>, they must be {n}' for k, n in wanted.items() if kinds[k] != n]
+    # and the queue of the credits never waits: 7 credits under way for each of the NLOT lots (fnx4_passo.sv), eight rows a lot
+    rows = {n: x['size'] for n, x in net.m.get('memories', {}).items() if n.startswith(Q)}
+    bad += [f'{n} has {v} rows' for n, v in sorted(rows.items()) if v != (8 * NLOT if n == Q + 'u_cred.mem' else 32)] + (['the queues have no memories'] if len(rows) != 10 else [])
     # the receiving chains
     chains = sorted({r.name.removesuffix('.meta') for r in net.source.values() if r.name.endswith('.meta')})
     if not chains:
@@ -262,6 +269,9 @@ FAULTS = [                                                           # (what, fi
     ('`locked` used without a crossing', C, '.d(locked), .q(locked_f));', '.d(locked), .q());\n  assign locked_f = locked;', 'outside .*LOCKED'),
     ('the MMCM on another clock', 'fnxk_clock.sv', '.CLKIN1(clk_hbm_ref)', '.CLKIN1(clk_main_a0)', 'input of the MMCM'),
     ('the MMCM without its feedback', 'fnxk_clock.sv', '.CLKFBIN(feedback)', ".CLKFBIN(1'b0)", 'no feedback'),
+    ('the MMCM switched off', 'fnxk_clock.sv', ".PWRDWN(1'b0)", ".PWRDWN(1'b1)", 'PWRDWN of the MMCM'),
+    ('the MMCM on its second input', 'fnxk_clock.sv', ".CLKINSEL(1'b1)", ".CLKINSEL(1'b0)", 'CLKINSEL of the MMCM'),
+    ('a queue of the credits for 4 lots', T, '.NLOT(NLOT)) u_crossing', '.NLOT(4)) u_crossing', 'u_cred.mem has 32 rows'),
     ('no BUFG', 'fnxk_clock.sv', 'BUFG u_bufg (.I(clk_out), .O(clk_core));', 'assign clk_core = clk_out;', 'goes through 0 BUFG'),
     ('a clock made with logic', T, '.clk_c(clk_core), .rst_c_n', '.clk_c(clk_core && rst_n_qq), .rst_c_n', 'a clock that is neither'),
     ('a clock read as data', C, '  assign lost = st == LOST;', '  logic tick;\n  always_ff @(posedge clk_f) tick <= clk_c;\n  assign lost = st == LOST || tick;', 'outside .*buffer'),

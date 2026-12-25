@@ -64,7 +64,7 @@ def xdc(mhz, crossing):
 # The clock of the cores: 100 MHz * {float(m):g} / {float(d):g} = {float(F(mhz)):g} MHz
 create_generated_clock -name clk_core [get_pins -hierarchical -filter {{NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}}]
 
-# Everything that goes from one clock to the other is in fnxk_cross.sv, under these register names. No set_clock_groups: it would hide a wire that
+# Everything that goes from one clock to the other is in fnxk_cross.sv, under these register names; read before the mapping, when no logic has them yet. No set_clock_groups: it would hide a wire that
 # goes round them. checks: aws/check_crossings.tcl
 # registers and Gray pointers: the bits of a pointer may not be further apart than one cycle of the faster clock. One line for each pointer: Vivado
 # compares all the paths of a line with each other (UG903), and two queues have nothing to do with each other

@@ -11,9 +11,12 @@ seen   the first register is used: the first register of u_crossing.g_queues.u_a
 seen   `locked` used without a crossing: outside the modules of the crossing: mmcm LOCKED (none) -> u_crossing.g_queues.u_control.cnt (clk_main_a0), through logic
 seen   the MMCM on another clock: the input of the MMCM is not clk_hbm_ref
 seen   the MMCM without its feedback: the MMCM has no feedback
+seen   the MMCM switched off: PWRDWN of the MMCM is not 0
+seen   the MMCM on its second input: CLKINSEL of the MMCM is not 1
+seen   a queue of the credits for 4 lots: u_crossing.g_queues.u_cred.mem has 32 rows
 seen   no BUFG: clk_core goes through 0 BUFG, not one
 seen   a clock made with logic: a clock that is neither clk_main_a0 nor clk_core: $1169.Y
 seen   a clock read as data: outside the modules of the crossing: buffer u_clock.g_mmcm.u_bufg (a clock) -> u_crossing.g_queues.u_control.tick (clk_main_a0), directly
 seen   the clock of the shell read as data: outside the modules of the crossing: port clk_main_a0 (a clock) -> u_crossing.g_queues.u_control.tick (clk_main_a0), directly
 seen   a queue written with the wrong clock: outside the modules of the crossing: u_crossing.g_queues.u_control.in_reset (clk_core) -> u_crossing.g_queues.u_cr.u_w.from (clk_main_a0), through logic
-18 of 18 wires and registers put wrong on purpose are found
+21 of 21 wires and registers put wrong on purpose are found

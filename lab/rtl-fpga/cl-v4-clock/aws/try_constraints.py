@@ -63,6 +63,11 @@ def main():
         say(rc == 0 and 'CROSSING OK' in out, f'logic called after a register, on the finished circuit: {out}')
         rc, out = run(d, 'early', xdc, cells, '200', extra='set skew_slack "Slack (VIOLATED) : -3.217ns"')
         say(rc == 0 and 'CROSSING OK' in out, f'skew not met before the routing, only an estimate: {out}')
+        # built without the crossing: `off`, and nothing else
+        for asked, there, ok in (('off', False, True), ('off', True, False), ('250', False, False)):
+            kept = cells if there else ''.join(x + '\n' for x in cells.splitlines() if 'g_queues' not in x and not x.startswith('path')).replace(' clk_core ', ' clk_main_a0 ')
+            rc, out = run(d, 'off', make_clock.xdc('250', int(there)), kept, '250', asked)
+            say((rc == 0 and 'CROSSING OK' in out) if ok else (rc == 1 and 'CROSSING WRONG' in out), f'asked for {asked}, built {"with" if there else "without"} the crossing: {out.splitlines()[0]}')
         drop = lambda pattern, new: re.sub(pattern, new, cells, flags=re.M)
         for what, args in {
             'no constraints at all': dict(xdc='', cells=cells, mhz='200'),
@@ -74,6 +79,7 @@ def main():
             'registers with other names': dict(xdc=xdc, cells=drop(r'/meta_reg', '/first_reg'), mhz='200'),
             'no ASYNC_REG': dict(xdc=xdc, cells=drop(r'^(cell \S+/settled_reg\S* \S+) 1$', r'\1 0'), mhz='200'),
             'the skew not met on the finished circuit': dict(xdc=xdc, cells=cells, mhz='200', extra='set finished 1; set skew_slack "Slack (VIOLATED) : -3.217ns"'),
+            'write_xdc that writes nothing, with the file of the last stage still there': dict(xdc=xdc, cells=cells, mhz='200', extra='set write_xdc_fails 1; close [open fnxk_constraints_in_use.xdc a]'),
             'the delay limit at 400 ns': dict(xdc=xdc.replace('datapath_only 4.000', 'datapath_only 400.000'), cells=cells, mhz='200'),
             'the delay limit of the rows at 5 ns': dict(xdc=re.sub(r'(?m)^(set_max_delay -datapath_only )4.000(.*mem_reg)', r'\g<1>5.000\2', xdc), cells=cells, mhz='200'),
             'the skew limit at 400 ns': dict(xdc=xdc.replace('set_bus_skew 4.000', 'set_bus_skew 400.000'), cells=cells, mhz='200'),

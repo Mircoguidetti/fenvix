@@ -29,23 +29,25 @@ def meant():
     return out
 
 
-def judge(m):
+def judge(modules):
+    m = modules['fnx_cl_f2']
     cells = {n: m['cells'][n] for n in ('u_crossing', 'u_exchange', 'u_fnx', 'u_clock')}
     bits = lambda at: m['ports'][at[1]]['bits'] if at[0] == TOP else cells[at[0]]['connections'].get(at[1])
     word = lambda at: '.'.join(at)
     bad, done = [], {('u_exchange', UNUSED)}
     pairs = meant()
+    ports = {n: modules[c['type']]['ports'] for n, c in cells.items()}          # of the module: Yosys leaves out of a cell the ports that are open
     # what goes from the exchange to the shell was there before: `.*`, so the port of the top has the same name
     seen = {p for pair in pairs for p in pair}
-    pairs += [(('u_exchange', p), (TOP, p)) for p in cells['u_exchange']['connections'] if ('u_exchange', p) not in seen and p != UNUSED]
+    pairs += [(('u_exchange', p), (TOP, p)) for p in ports['u_exchange'] if ('u_exchange', p) not in seen and p != UNUSED]
     for a, b in pairs:
         done |= {a, b}
         if b[0] == TOP and b[1] not in m['ports'] or bits(a) is None or bits(b) is None:
             bad.append(f'{word(a)} is not connected to {word(b)}: one of the two ports is open, or not there')
         elif bits(a) != bits(b) or not all(isinstance(x, int) for x in bits(a)) or len(set(bits(a))) != len(bits(a)):
             bad.append(f'{word(a)} is not connected to {word(b)}')
-    for n, c in cells.items():
-        bad += [f'nobody has said where {n}.{p} goes' for p in c['connections'] if (n, p) not in done and not (n == 'u_fnx' and p.startswith(('t_', 'o_')))]
+    for n in cells:
+        bad += [f'nobody has said where {n}.{p} goes' for p in ports[n] if (n, p) not in done and not (n == 'u_fnx' and p.startswith(('t_', 'o_')))]
     # the reset of the 250 side: two registers after the port
     regs = {c['connections']['Q'][0]: c['connections'] for c in m['cells'].values() if c['type'] == '$dff' and len(c['connections']['Q']) == 1}
     at = cells['u_crossing']['connections']['rst_f_n'][0]
