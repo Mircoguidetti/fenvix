@@ -1,6 +1,6 @@
 # Banco UVM di riferimento sul nostro guscio: risultati (25/12/2026)
 
-@@ESITO@@
+**Esito: sì.** Lo stesso banco UVM, senza cambiarlo, dà sul nostro guscio lo stesso esito che dà sul chip a 6 core in Verilator: 12 corse buone su 12 e 32 corse con guasti su 32, uguali in ogni messaggio e su tutte le porte a ogni ciclo. Vede anche i quattro guasti messi nel guscio. **Non è una misura di velocità:** qui il motore è simulato, e il guscio è molto più lento di Verilator (prova 6).
 
 Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chiama il motore; **impronta** = un numero calcolato da tutte le porte a ogni ciclo: due corse con la stessa impronta hanno avuto gli stessi valori su tutte le porte.
 
@@ -27,8 +27,8 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
 | 4b | la copia dei guasti senza contatore contro quella con | uguali 32 su 32 |
 | 4c | **i 7 guasti sul guscio:** guasto 0 e gli altri 7, con 1, 2, 4, 8 agenti | uguali 32 su 32. Il banco dà errore in 22 corse sul chip e nelle stesse 22 sul guscio; ogni guasto è visto da almeno un numero di agenti |
 | 5 | quattro guasti messi nel guscio, non nel chip | il banco li vede tutti e quattro: uscite in ritardo di un ciclo (si ferma dopo 50 errori); un bit sbagliato in un solo ciclo su un indirizzo di memoria (1 errore), su un dato (2), sulla porta di un core (1) |
-| 6 | tempo per ciclo, macchina libera | @@6@@ |
-| 7 | gstack e revisore esterno | @@7@@ |
+| 6 | tempo per ciclo, macchina libera | chip in Verilator 0,24 e 0,23 millesimi di secondo a ciclo (1 e 8 agenti), guscio con il motore simulato 14,6 e 14,4: 61 e 63 volte tanto. È il costo della simulazione del motore in C++, non la velocità del motore |
+| 7 | gstack e revisore esterno | vedi "Revisioni" in fondo |
 
 "Uguali" vuol dire: stessi messaggi UVM, con tempo e testo, e stessa impronta di tutte le porte ogni 1.000 cicli e alla fine. In ogni corsa sul guscio il motore ha fatto tutti i cicli della corsa: lo dice lui alla chiusura.
 
@@ -39,7 +39,8 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
 - **`genera.py` non è cambiato.** `genera_fast.py` lo lancia e cambia solo come si rilegge lo stato del chip in Verilator, ricontrollando ogni 50 cicli con la funzione originale. Senza, il confronto sarebbe durato ore.
 - **Memoria:** generare questo guscio arriva a circa 10 GB. Due insieme non stanno in 16 GB: il primo tentativo è stato fermato dal sistema per questo.
 - **Guscio buono:** lo script `wrapper.sh` è stato cambiato mentre girava e la sua ultima riga si è persa. `genera.py` era arrivato in fondo: stampa il resoconto solo a lavoro finito, e quello stampato è uguale a quello nel file.
-- **Correzioni da fare in `genera.py`:** @@GENERA@@
+- **`genera.py`: nessun errore trovato nei due gusci.** Due cose scomode, da passare a chi lo cambia: rilegge lo stato del chip in Verilator in modo lento, più di 1 secondo a ciclo su questo chip (la lettura veloce è in `genera_fast.py`), e non accetta le definizioni `-D`, quindi i valori come `STOP_COND` si danno con un file in più (`chips.sh`, `conditions.v`).
+- **Dove hanno girato le corse:** 30 delle 32 di 4c su macchine GitHub gratuite, le altre 2 (2 agenti, guasti 5 e 7) nel container, perché la macchina è stata restituita prima della fine; fino a lì erano uguali. Il guscio era lo stesso, byte per byte nel programma del motore. Le 8 corse a caso con i guasti sono partite in tre gruppi e sono in un file solo.
 
 ## Revisioni
 | Che cosa | Giro | gstack | Revisore esterno |
