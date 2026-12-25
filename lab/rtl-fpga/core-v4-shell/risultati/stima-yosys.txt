@@ -11,7 +11,9 @@ raccolta 2 x 2         4031      104      183     1077       39        0        
 consegna 2 x 2         3872      184        0     1987       46        0        0   x 0
 CL intera 2 x 2       15855     2160      363     9177    105.5        8        4   x 0
 core di oggi           2299     3000       45      356       20        0        1   x 0
-CL gemella 2 x 2      15918     2160      363     9177    105.5        8        4   x 0
+CL gemella 3 2 x 2    15918     2160      363     9177    105.5        8        4   x 0
+CL gemella 0 2 x 2    15833     2160      363     9177    105.5        8        4   x 0
+CL gemella 5 2 x 2    15938     2160      363     9177    105.5        8        4   x 0
 
 somma 8 x 8          130453    30344     3112    52789      422      128       64   senza ponte e registri della macchina
 somma 2 x 2           15565     2096      359     5656    105.5        8        4
@@ -38,7 +40,9 @@ raccolta 2 x 2      3.37  0.67  4.17  0.72  5.01  0.76        7  fl.0.0 -> $auto
 consegna 2 x 2      3.89  0.77  5.19  0.89  6.49  0.98       12  j_su_q[0] -> r_copia.0.0
 CL intera 2 x 2     5.02  1.00  5.82  1.00  7.05  1.06        7  u_m.u_m4.g_core[0].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[0].u_core.st_val[0][49]
 core di oggi        5.02  1.00  5.82  1.00  6.62  1.00        7  u_rf.cp0.rd[0] -> st_val[0][45]
-CL gemella 2 x 2    5.02  1.00  6.17  1.06  7.47  1.13        7  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][34]
+CL gemella 3 2 x 2  5.02  1.00  6.17  1.06  7.47  1.13        7  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][34]
+CL gemella 0 2 x 2  5.02  1.00  5.82  1.00  6.97  1.05        7  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][45]
+CL gemella 5 2 x 2  5.32  1.06  6.22  1.07  7.12  1.08        8  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][48]
 
 classe, CL 2 x 2  ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
 solo_v4             4.57  0.91  5.77  0.99  6.97  1.05       11  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.ia[0]
@@ -47,14 +51,30 @@ oggi                5.02  1.00  5.82  1.00  6.97  1.05        7  u_m.u_m4.g_core
 memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
 host                3.45  0.69  4.43  0.76  5.53  0.84        4  u_m.u_m4.g_core[3].u_core.g_mem.mem_riga[0] -> u_m.u_m4.c_rd[2]
 
-classe, CL gemellans(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
+classe, CL gemella 3ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
 solo_v4             4.27  0.85  5.37  0.92  6.47  0.98       10  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.ia[0]
 scambio             4.87  0.97  6.17  1.06  7.47  1.13       12  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$46420
 oggi                5.02  1.00  5.82  1.00  6.62  1.00        7  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][34]
 memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
 host                3.63  0.72  4.83  0.83  6.03  0.91       11  u_m.u_m4.g_porta.r_addr[1] -> $auto$ff.cc:337:slice$46420
-# La gemella è la stessa CL con un altro numero nel registro della versione: quello che cambia fra le due tabelle lo sceglie Yosys, non il codice.
-# Una classe è troppo lenta se è oltre il suo limite in tutte e due.
+
+classe, CL gemella 0ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
+solo_v4             4.27  0.85  5.37  0.92  6.47  0.98       10  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.ia[1]
+scambio             4.57  0.91  5.77  0.99  6.97  1.05       11  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$46419
+oggi                5.02  1.00  5.82  1.00  6.62  1.00        7  u_m.u_m4.g_core[1].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[1].u_core.st_val[0][45]
+memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
+host                3.63  0.72  4.83  0.83  6.03  0.91       11  u_m.u_m4.g_porta.r_addr[1] -> u_m.u_m4.u_consegna.aperto[0]
+
+classe, CL gemella 5ns(0.2) voltens(0.3) voltens(0.4) volte  livelli  da -> a
+solo_v4             4.57  0.91  5.77  0.99  6.97  1.05       11  u_m.u_m4.u_passo.lv[0] -> u_m.u_m4.u_passo.ia[0]
+scambio             4.57  0.91  5.77  0.99  7.01  1.06       11  u_m.u_m4.u_raccolta.fl.0.0 -> $auto$ff.cc:337:slice$46420
+oggi                5.32  1.06  6.22  1.07  7.12  1.08        8  u_m.u_m4.g_core[2].u_core.u_rf.cp0.rd[0] -> u_m.u_m4.g_core[2].u_core.st_val[0][48]
+memoria             3.41  0.68  4.15  0.71  4.95  0.75        4  u_m.u_m4.g_core[0].u_core.im_q[0] -> u_m.u_m4.g_core[0].u_core.prossima[56]
+host                3.63  0.72  4.83  0.83  6.03  0.91       11  p_riga[45] -> p_addr[3]
+# Le gemelle sono la stessa CL con un altro numero nel registro della versione: quello che cambia fra le tabelle lo sceglie Yosys, non il codice.
+# Una classe è troppo lenta se è oltre il suo limite in tutte.
+oltre il limite: solo_v4 in 2 CL su 4 (CL 2 x 2, CL gemella 5)
+oltre il limite: scambio in 1 CL su 4 (CL gemella 3)
 niente oltre i limiti
 
 # Fili larghi: registri collegati a tutti i core, senza un altro registro in mezzo (83 registri senza nome non guardati)

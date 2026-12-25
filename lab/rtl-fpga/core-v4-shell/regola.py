@@ -5,7 +5,8 @@
   scambio  peggiore fra gli altri che avrebbe anche la B (raccolta e consegna)
   host     peggiore fra il ponte o la porta dell'host e il resto. Non entra nel conto: è uguale in tutte le strade. Se è il più lento di tutti
            cambia il passo dopo (tabella STEPS)
-  memoria  peggiore fra i percorsi che partono o arrivano nelle memorie dei core, che dal 24/12/2026 sono nelle URAM (programma e dati). Non entra
+  memoria  peggiore fra i percorsi che partono o arrivano nelle memorie dei core, che dal 24/12/2026 sono nelle URAM (programma e dati), tranne
+           quelli con cui l'host le legge o le scrive, che stanno in host: il punto di partenza è nella riga FNX|da_a. Non entra
            nel conto, perché la B non le ha uguali, ma entra nel clock vero; se è sotto il 95 % di C il programma dice di correggerla per prima.
            La sintesi del 24/12 non ha questo numero: le sue righe si leggono lo stesso
 
@@ -100,6 +101,8 @@ SOTTO_NOTE = ('se il percorso peggiore solo v4 va dalla consegna alle cassette, 
               'core (k_...), si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che l\'host scrive a motore fermo (elenco nel piano, §4), prima si '
               'guarda se è un percorso vero')
 HOST_NOTE = "il più lento di tutti è la porta dell'host: Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero"
+HOST_URAM = ("se nella riga FNX|generale_da_a|host, o in quella FNX|da_a|host del percorso più lento, si parte da `mem` o `im` di un core, è l'host che legge una URAM: "
+             'il numero memoria= non lo conta. Si corregge con un registro in più in quella lettura')
 MEMORY_FIRST = ('prima si corregge la memoria nelle URAM, che va meno del 95 % del clock della B: prima di pagare un\'altra sintesi e prima del resto del circuito. Non entra '
                 'nella regola e non è un motivo per passare alla B')
 MEMORY_B = ('la memoria nelle URAM va meno del 95 % del clock della B, e la tabella non prevede questo caso insieme al passaggio alla B: prima di cambiare strada e prima di pagare '
@@ -144,6 +147,8 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None):
         r.append(MEMORY_NOTE + (". Fra gli altri lo è la porta dell'host" if host_slowest else '') + ': Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero')
     elif host_slowest:
         r.append(HOST_NOTE)
+        if memoria is not None:
+            r.append(HOST_URAM)
     if memoria is not None and min(Fraction(str(memoria)), TETTO) < SOGLIA * min(*(Fraction(str(x)) for x in (oggi, scambio)), TETTO):
         r.append(MEMORY_B if 'strada B' in next_step(e, host_slowest, repeats) else MEMORY_FIRST)
     if e == INCERTO:
@@ -391,7 +396,7 @@ def prova():
     for *n, m in itertools.product(range(100, 291, 30), repeat=5):
         a, b, c = risposta(*n), risposta(*n, 0, m), min(n[1], n[2], 250)
         assert a[:3] == b[:3] and (MEMORY_FIRST in b) == (20 * min(m, 250) < 19 * c) and any(x.startswith(MEMORY_NOTE) for x in b) == (m < min(*n, 250)), (n, m, b)
-        assert (HOST_NOTE in b) == (n[3] < 250 and n[3] < min(n[:3]) and n[3] <= m), (n, m, b)
+        assert (HOST_NOTE in b) == (HOST_URAM in b) == (n[3] < 250 and n[3] < min(n[:3]) and n[3] <= m) and HOST_URAM not in a, (n, m, b)
         assert f'clock vero di questa v4: {min(*n, m, 250)} MHz' in '\n'.join(b) and ('memoria nelle URAM' in '\n'.join(x for x in b if 'clock vero' in x)) == (m == min(*n, m) < 250), (n, m, b)
     for n, dentro, fuori in [((230, 230, 230, 168, 0, 170), ['V4: ', HOST_NOTE, MEMORY_FIRST, "168 MHz, per porta dell'host"], [MEMORY_NOTE]),
                              ((160, 240, 240, 240, 0, 165), ['SOTTO: ', MEMORY_FIRST, '160 MHz, per solo v4'], [MEMORY_NOTE]),

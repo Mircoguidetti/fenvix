@@ -21,11 +21,11 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | --- | --- | --- |
 | `bash lint_f2.sh` | il top con i file veri di AWS | 10 s |
 | `python3 ../cl-v4-exchange/run_tests.py --quick` | programmi veri attraverso OCL e PCIS e lo scambio, porta dell'host, comandi vietati, 8 × 8. Prende il posto di `prove_cl4.py`, che si ferma e lo dice | vedi `../cl-v4-exchange/README.md` |
-| `python3 ../cl-v4-exchange/run_faults.py` | guasti nell'involucro, nel ponte, nello scambio e nella porta dell'host della macchina. Prende il posto di `guasti_cl4.py` | come sopra |
+| `python3 ../cl-v4-exchange/run_faults.py` | guasti nell'involucro, nel ponte, nei fili dello scambio, nella porta dell'host e nel core con le URAM (quelli dentro lo scambio li hanno `../exchange-shell` e `../scambio-pcim`). Prende il posto di `guasti_cl4.py` | come sopra |
 | `python3 fai_ponte.py --controlla` | il ponte è quello generato | 1 s |
 | `python3 prove_ponte.py` | le prove del ponte di P9 sul ponte nuovo, i cicli di una chiamata da 4 e 8 KB, e un banco a caso | 14-28 min, secondo le altre prove in corso |
 | `python3 prove_ponte.py --guasti [--parte K/N]` | guasti nel ponte | 19 min |
-| `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri di tutto il top; `rapporti.tcl` rotto apposta in 8 modi | 25 s |
+| `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri di tutto il top; `rapporti.tcl` rotto apposta in 10 modi | 25 s |
 | `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
 | `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto; con un circuito senza lo scambio non si accende niente | 25 s |
 | `python3 aws/test_collect.py` | la raccolta in tutte le situazioni: ore, cartelle di altre corse, macchina spenta, errori di AWS | 1 min |
