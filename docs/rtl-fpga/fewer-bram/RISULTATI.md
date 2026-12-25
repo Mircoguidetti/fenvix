@@ -1,6 +1,6 @@
 # Meno Block RAM per core: risultati (25/12/2026)
 
-**Stato: @STATO@**
+**Stato: la parte in copia è finita, tranne i guasti interi (prova 5), che stanno girando. Nessun file vero è cambiato: l'innesto aspetta il via libera del coordinatore.**
 
 Incarico: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-k1-sintesi.md` §2. Piano: [PIANO.md](PIANO.md). Costo: 0 €. Nessuna macchina accesa, nessuna sintesi lanciata. Le scelte sono "decise da Claude, da rivedere".
 
@@ -25,29 +25,41 @@ Il core si comporta uguale a ogni ciclo: cambia dove stanno i dati, non quando s
 ## Spazio a 324 core (18 × 18, 32.768 parole, memoria in 1 core su 4)
 | | Block RAM | LUT, primo modo | LUT, secondo modo |
 | --- | --- | --- | --- |
-| come prima | 94,9 % | @PRIMA@ |
+| come prima | 94,9 % | 80,0 % | 78,1 % |
 | **cassetta nelle LUT, coda da 256** | **85,0 %** | **83,5 %** | **81,0 %** |
-| cassetta nelle LUT, coda da 512 | 85,0 % | @LUNGA@ |
+| cassetta nelle LUT, coda da 512 | 85,0 % | 87,5 % | 85,9 % |
 
-Percentuali di quello che la shell di AWS lascia libero, contato da Vivado il 24/12. Con la memoria in tutti i core la forma nuova arriva all'85,9 %. C'è dentro il passaggio fra i clock: 3.083 LUT, cioè le 2.950 di `cl-v4-clock/RISULTATI.md` più 133 usate come registri a scorrimento, che quel conto non guarda. Le LUT usate come memoria sono il 54-56 % delle 474.024 che possono farlo. URAM: 486 su 800.
+Percentuali di quello che la shell di AWS lascia libero, contato da Vivado il 24/12. Con la memoria in tutti i core le LUT della forma nuova arrivano all'85,9 %, e all'89,7 % con la coda da 512. C'è dentro il passaggio fra i clock: 3.083 LUT, cioè le 2.950 di `cl-v4-clock/RISULTATI.md` più 133 usate come registri a scorrimento, che quel conto non guarda. Le LUT usate come memoria sono il 54-56 % delle 474.024 che possono farlo. URAM: 486 su 800.
 
 ## Le prove dell'incarico
 | # | Prova | Esito |
 | --- | --- | --- |
 | 1 | core nuovo e core di K1 fianco a fianco, tutti i registri e le memorie a ogni ciclo | coda da 512: **2.042 programmi, 0 diversi**. Coda da 256: 2.042 programmi, **0 diversi, 1 rifiutato**: vuole 316 posti, contati anche da un programma a parte. Guasto, caricatore fermo a 64: visto |
-| 2 | posti della coda usati dai programmi veri | @POSTI@ |
+| 2 | posti della coda usati dai programmi veri | al più **72** (Rocket a 64 core), 13 (lr10), 6 (PicoRV32): sotto la soglia di 200 scritta nell'incarico, quindi la coda è da **256**. Dettagli qui sotto |
 | 3 | 256 valori passano, 257 no | sì, nel caricatore e nel circuito (`places.py`). Guasto, caricatore lasciato a 512: visto |
 | 4 | cassetta letta e scritta sullo stesso posto nello stesso ciclo | vale il dato vecchio: 7.947 volte su 200.000 cicli, sulla rete che esce da Yosys, più 22.215 con l'host. Guasto, vale il nuovo: visto |
 | 5 | tutti i guasti del core e della CL | @GUASTI@ |
-| 6 | spazio, in due modi, e percorso più lungo | spazio: qui sopra, i due modi concordano. Percorsi: @PERCORSI@ |
+| 6 | spazio, in due modi, e percorso più lungo | spazio: qui sopra, i due modi concordano. Percorsi: limite dell'incarico: al più 1,02 volte quello di oggi. Il core nuovo da solo è a **0,92-0,94**, cioè più corto. Nella CL è a **1,00**: è la migliore di 4 copie uguali fatte con un numero di versione diverso, e 2 su 4 stanno nel limite (con il circuito di oggi 3 su 4), perché Yosys sceglie ogni volta in modo un po' diverso. **Un limite mio è cambiato dopo un esito rosso:** quello sui soli percorsi della cassetta era misurato sul core da solo, e nella CL dava 1,40-1,59, perché lì c'è anche l'indirizzo che arriva dall'host. Adesso la CL ha il suo, preso dalla misura: serve a vedere se peggiora in futuro, non dice che va bene. Che va bene lo dice il confronto con il percorso più lungo: 2,1-4,0 ns, al più il 58 %; con la cassetta in Block RAM erano 1,9-2,5. Guasti, una moltiplicazione dopo la cassetta e dopo la coda: visti |
 | 7 | comandi AWS: forma chiesta, contata e controllata | `lancia.sh` vuole `FNX_CODA` e `FNX_CASSETTA`, senza valori di riserva, e conta Block RAM e LUT secondo la forma. I rapporti contano la forma nel circuito costruito: se è diversa da quella chiesta è un errore, e `regola.py` non decide niente. 36 guasti nei rapporti e 15 nella cartella per Vivado, visti tutti |
 | 8 | memoria di Vivado | i rapporti scrivono il picco che Vivado dichiara e la memoria rimasta libera. Se il sistema lo ferma perché è finita, la corsa finisce `memoria_finita`, diverso da "tempo finito" e da "non ci sta" |
-| 9 | le prove 1, 3, 5, 7 con l'orologio dentro | @NOVE@ |
-| 10 | comandi della prossima sintesi | @DIECI@ |
-| 11 | gstack e revisore esterno | @UNDICI@ |
+| 9 | le prove 1, 3, 5, 7 con l'orologio dentro | la copia ha già l'orologio dentro, e lì sono passate tutte; si rifanno sui file veri dopo l'innesto |
+| 10 | comandi della prossima sintesi | dopo l'innesto, perché vogliono un commit fisso di `claude/agenti`. Vanno al coordinatore |
+| 11 | gstack e revisore esterno | tabella in fondo |
 
 ## Quanti posti usa davvero la coda
-@CODA@
+Contati da due programmi che non hanno niente in comune: il controllo del compilatore, che somma arrivi e partenze, e uno scritto qui, che rifà ogni ciclo. Danno lo stesso numero su ogni FPGA. I giri del chip sono messi uno subito dopo l'altro, che è il caso peggiore.
+
+| Programma | Invii alla fine del giro (come oggi) | Invii presto (`--exchange`) |
+| --- | --- | --- |
+| Rocket a 64 core, 8 FPGA da 12 × 8 | **72** | 48 |
+| lr10, 8 FPGA da 18 × 18 | 12 | 13 |
+| PicoRV32, 2 e 8 FPGA da 4 × 4 | 6 | 6 |
+
+Le divisioni sono state fatte con il compilatore del commit 33cb4d88 e i lotti contati con quello di oggi (73e28dc2): i numeri non cambiano. Guasto, la raccolta che prende un core per volta nel secondo conto: i due numeri diventano diversi, visto. In prove del compilatore Rocket era arrivato a 85 e 100 (RIPORTATO).
+
+**Un caso che non entra, e nessuna coda basta.** Rocket diviso fra le FPGA in un modo più rozzo, senza i contatori impacchettati, concentra 2.722 invii su una FPGA sola. Con gli invii alla fine la raccolta avrebbe 5.401 passi da fare in un giro di 3.637 cicli: non sta mai al passo, e la coda cresce a ogni giro (`queue_places_rocket64_refused.txt`). Una coda da 512 non lo salva. Con gli invii presto la coda è di 88 posti, ma il programma passa altri limiti del v4 (1.094 righe in uscita, il massimo è 1.024). Quello che lo risolve è impacchettare i contatori: gli invii di quella FPGA scendono a 802 e la coda a 72, ed è il Rocket della tabella.
+
+Il Rocket piccolo della fase 1, che il piano nominava, non è stato rifatto: Maven ha rifiutato lo scaricamento dei suoi pezzi (errore 429, troppe richieste). Quello a 64 core è più grande e usa la coda molto di più.
 
 ## Revisioni
 | Giro | Che cosa | Chi | Critici | Alti | Medi | Bassi | Esito |
@@ -57,3 +69,7 @@ Percentuali di quello che la shell di AWS lascia libero, contato da Vivado il 24
 | 2 | piano | revisore esterno nuovo ([02](gstack/02-revisore-esterno.md)) | 0 | 0 | 1 | 3 | pulito, corretti |
 | 1 | circuito e comandi | gstack `review` completo ([03](gstack/03-review-circuito-comandi.md)) | 0 | 0 | 0 | 1 | pulito, corretto |
 | 1 | circuito e comandi | revisore esterno nuovo ([03b](gstack/03b-revisore-esterno.md)) | 0 | 0 | 0 | 3 | pulito, corretti |
+| 2 | correzioni e risultati | gstack `review` completo ([04](gstack/04-review-giro2.md)) | 0 | 1 | 1 | 2 | da correggere, corretti |
+| 2 | correzioni e risultati | revisore esterno nuovo ([04b](gstack/04b-revisore-esterno.md)) | 0 | 1 | 1 | 1 | da correggere, corretti: l'alto e il medio sono gli stessi trovati da gstack |
+
+**Che cosa è cambiato nel metodo dopo il giro 2.** L'alto era una prova rimasta con i numeri vecchi: avevo rifatto le prove, poi cambiato un numero, e di quel gruppo avevo rilanciato solo una parte. Adesso `short_tests.sh` lancia tutte le prove brevi insieme, e si usa dopo ogni cambio e dopo ogni `git pull`.

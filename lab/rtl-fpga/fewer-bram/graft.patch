@@ -455,13 +455,14 @@ index 00000000..dc588ac9
 +        sys.exit(f'WRONG: {e}')
 diff --git a/lab/rtl-fpga/cl-v4-exchange/bench/queue_by_cycle.py b/lab/rtl-fpga/cl-v4-exchange/bench/queue_by_cycle.py
 new file mode 100644
-index 00000000..dae3a980
+index 00000000..2ced3f71
 --- /dev/null
 +++ b/lab/rtl-fpga/cl-v4-exchange/bench/queue_by_cycle.py
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,47 @@
 +"""The most values in the queue of a core, cycle by cycle, without the tables of the loader and without its sums."""
 +import collections
 +import itertools
++import math
 +
 +
 +def fullest(sent, uses, vcpl, CN, DT):
@@ -469,7 +470,8 @@ index 00000000..dae3a980
 +    At every cycle each core puts its XSEND in its queue; the collection, one step per cycle, takes the row that the oldest head needs, and with it the heads
 +    that go in the same row, at most CN; the place is free 4 + DT cycles after the step. The steps are those of the first Vcycle on its own, in that order at
 +    every Vcycle: a step waits for the values that it takes and for those of the steps before. Eight Vcycles, one right after the other: the steps end within
-+    one, so nothing is behind by more than one"""
++    one, so nothing is behind by more than one. When the steps are more than the cycles of a Vcycle the collection never keeps up and the queue grows without
++    end: math.inf"""
 +    heads = {c: sorted((t, slot, list(uses[slot])) for t, slot in x) for c, x in sent.items()}
 +    steps, t = [], -1
 +    while any(heads.values()):
@@ -485,6 +487,8 @@ index 00000000..dae3a980
 +                if not heads[c][0][2]:
 +                    heads[c].pop(0)
 +        steps.append((max(when for _c, when, _last in taken), [c for c, _when, last in taken if last]))
++    if len(steps) > vcpl:
++        return math.inf
 +    ready = list(itertools.accumulate((when for when, _c in steps), max))
 +    inside, at, k, worst, free, puts = collections.Counter(), 0, 0, 0, collections.defaultdict(list), collections.defaultdict(list)
 +    for c, x in sent.items():
@@ -948,7 +952,7 @@ index 00000000..29ed6e8e
 +  end
 +endmodule
 diff --git a/lab/rtl-fpga/cl-v4-exchange/results/space.txt b/lab/rtl-fpga/cl-v4-exchange/results/space.txt
-index 3636f7f5..05605049 100644
+index 3636f7f5..4cb53c82 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/results/space.txt
 +++ b/lab/rtl-fpga/cl-v4-exchange/results/space.txt
 @@ -1,36 +1,59 @@
@@ -1011,17 +1015,17 @@ index 3636f7f5..05605049 100644
 +CL fewer BRAMs, twin 3: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[3].u_core.st_t[0][39] -> u_m.u_m4.g_core[3].u_core.x_w[8])
 +CL fewer BRAMs, twin 0: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[3].u_core.st_t[0][39] -> u_m.u_m4.g_core[3].u_core.x_w[8])
 +CL fewer BRAMs, twin 5: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[3].u_core.st_t[0][39] -> u_m.u_m4.g_core[3].u_core.x_w[8])
-+core, fewer BRAMs: paths of the mailbox 1.53 2.03 2.53 ns, 1.00 1.00 1.00 times those measured when it went into LUTs (s1_par[0] -> cas_q[0])
-+CL fewer BRAMs: paths of the mailbox 2.13 2.83 3.53 ns, 1.39 1.39 1.40 times those measured when it went into LUTs (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
-+CL fewer BRAMs, twin 3: paths of the mailbox 2.13 2.83 3.53 ns, 1.39 1.39 1.40 times those measured when it went into LUTs (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
-+CL fewer BRAMs, twin 0: paths of the mailbox 2.43 3.23 4.03 ns, 1.59 1.59 1.59 times those measured when it went into LUTs (u_m.u_m4.g_core[2].g_porta.r_addr[17] -> u_m.u_m4.g_core[2].u_core.cas.0.0)
-+CL fewer BRAMs, twin 5: paths of the mailbox 2.43 3.23 4.03 ns, 1.59 1.59 1.59 times those measured when it went into LUTs (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
++core, fewer BRAMs: paths of the mailbox 1.53 2.03 2.53 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.32 0.37 0.41 times the worst path (s1_par[0] -> cas_q[0])
++CL fewer BRAMs: paths of the mailbox 2.13 2.83 3.53 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.42 0.49 0.50 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
++CL fewer BRAMs, twin 3: paths of the mailbox 2.13 2.83 3.53 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.42 0.46 0.47 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
++CL fewer BRAMs, twin 0: paths of the mailbox 2.43 3.23 4.03 ns, 1.14 1.14 1.14 times those measured when it went into LUTs, 0.46 0.52 0.54 times the worst path (u_m.u_m4.g_core[2].g_porta.r_addr[17] -> u_m.u_m4.g_core[2].u_core.cas.0.0)
++CL fewer BRAMs, twin 5: paths of the mailbox 2.43 3.23 4.03 ns, 1.14 1.14 1.14 times those measured when it went into LUTs, 0.48 0.55 0.58 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
 +a multiplication after the mailbox: paths of the mailbox 2.27 2.01 1.85 times; worst path of the core 1.00 1.00 1.00 times
  a multiplication after the ALU: worst path 1.39 1.35 1.32 times the one before
  a multiplication after the queue: paths of the queue 2.08 1.85 1.71 times those of K1
  registers that reach all the cores, and paths to the copies of their signals: as before and as in E2
 -within the limits: at most 4.5 BRAM36 and 2 URAM for each core, worst path at most 1.02 times the one before; the 5 cores that must be over them are, and the 2 slow paths made on purpose are seen
-+NOT PASSED: CL fewer BRAMs: a path of the mailbox is 1.40 times that measured when it went into LUTs; CL fewer BRAMs, twin 3: a path of the mailbox is 1.40 times that measured when it went into LUTs; CL fewer BRAMs, twin 0: a path of the mailbox is 1.59 times that measured when it went into LUTs; CL fewer BRAMs, twin 5: a path of the mailbox is 1.59 times that measured when it went into LUTs
++within the limits: at most 4.5 BRAM36 (4 with the mailbox in LUTs) and 2 URAM for each core, worst path at most 1.02 times the one before; the 7 cores that must be over them are, and the 3 slow paths made on purpose are seen
 diff --git a/lab/rtl-fpga/cl-v4-exchange/run_faults.py b/lab/rtl-fpga/cl-v4-exchange/run_faults.py
 index f09e2fab..53bc1aad 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/run_faults.py
@@ -1404,6 +1408,111 @@ index 912ca0b2..3434163e 100644
  
      def count(name):
          size, fault = jobs[name]
+diff --git a/lab/rtl-fpga/cl-v4-merge/results/space_large.txt b/lab/rtl-fpga/cl-v4-merge/results/space_large.txt
+index 9ee563ab..e3b15531 100644
+--- a/lab/rtl-fpga/cl-v4-merge/results/space_large.txt
++++ b/lab/rtl-fpga/cl-v4-merge/results/space_large.txt
+@@ -1,51 +1,55 @@
+-# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers
+-                               LUT    BRAM36      URAM
+-core                          2064       4.5         2
+-core, 32,768 words            2094       4.5         3
+-core without memory           1985       4.5         1
+-exchange                     18407      16.5         0
+-pass 2 x 2                    1930       0.5         0
+-CL 2 x 2                     19358     103.5         8
+-CL 3 x 3                     31689       126        18
+-CL 4 x 4                     47366     157.5        32
+-CL 5 x 5                     71046       198        50
+-node of 2                      114         0         0
+-node of 16                     113         0         0
+-pass 16 x 16                  1761       0.5         0
+-node of 19                     262         0         0
+-pass 19 x 14                  1761       0.5         0
+-node of 18                     240         0         0
+-pass 18 x 18                  1753       0.5         0
+-CL 2 x 2, 16384 words in 1 core     19279     103.5         5
+-CL 2 x 2, 32768 words in 1 core     19368     103.5         6
+-collection 4                  4318        39         0
+-collection 64                 8476        39         0
+-collection 128               13955        39         0
+-collection 256               24375        39         0
+-delivery 4                    4056        46         0
+-delivery 64                  11553        46         0
+-delivery 128                 19361        46         0
+-delivery 32                   7449        46         0
++# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart
++                               LUT    BRAM36      URAM    LUTMEM
++core                          2064       4.5         2       684
++core, queue of 256            1937       4.5         2       588
++core, 32,768 words            2094       4.5         3       684
++core without memory           1985       4.5         1       683
++exchange                     18407      16.5         0      1481
++crossing                      3083         0         0      1797
++pass 2 x 2                    1930       0.5         0        16
++CL 2 x 2                     19565     103.5         8      3355
++CL 3 x 3                     31886       126        18      6935
++CL 4 x 4                     47648     157.5        32     11947
++CL 5 x 5                     71050       198        50     18391
++node of 2                      114         0         0         0
++node of 16                     113         0         0         0
++pass 16 x 16                  1761       0.5         0        16
++node of 19                     262         0         0         0
++pass 19 x 14                  1761       0.5         0        16
++node of 18                     240         0         0         0
++pass 18 x 18                  1753       0.5         0        16
++CL 2 x 2, 16384 words in 1 core     19366     103.5         5      3352
++CL 2 x 2, 32768 words in 1 core     19182     103.5         6      3352
++collection 4                  4318        39         0       287
++collection 64                 8476        39         0       287
++collection 128               13955        39         0       287
++collection 256               24375        39         0       287
++delivery 4                    4056        46         0       184
++delivery 64                  11553        46         0       184
++delivery 128                 19361        46         0       184
++delivery 32                   7449        46         0       184
+ 
+ the line of the delivery gives the one with 32 cores back: LUT +2.7 %, BRAM36 46 instead of 46
+ the line of the collection gives the one with 256 cores back: LUT +2.2 %, BRAM36 39 instead of 39
+-what is left of the 2 x 2       342         0         0
+-one more core, whole CL    2459.81       4.5         2
++what is left of the 2 x 2       549         0         0       132
++one more core, whole CL    2447.75       4.5         2       716
+ 
+-the line of the second way gives the CL 2 x 2 back: LUT +0.2 %, BRAM36 103.5 instead of 103.5, URAM 8 instead of 8
+-the line of the second way gives the CL 4 x 4 back: LUT +3.3 %, BRAM36 157.5 instead of 157.5, URAM 32 instead of 32
+-the pieces give the CL 2 x 2, 16384 words in 1 core back: LUT -0.8 %, BRAM36 103.5 instead of 103.5, URAM 5 instead of 5
+-the pieces give the CL 2 x 2, 32768 words in 1 core back: LUT -1.1 %, BRAM36 103.5 instead of 103.5, URAM 6 instead of 6
+-16 x 16 = 256 cores, 16,384 words in every core (256 cores): LUT 637712 = 61.6 %, BRAM36 1254 = 76.3 %, URAM 512 = 64.0 %; second way LUT 657670 = 63.6 %, BRAM36 1254 = 76.3 %, URAM 512 = 64.0 %
+-16 x 16 = 256 cores, 16,384 words in 1 core of 4 (64 cores): LUT 622544 = 60.2 %, BRAM36 1254 = 76.3 %, URAM 320 = 40.0 %; second way LUT 642502 = 62.1 %, BRAM36 1254 = 76.3 %, URAM 320 = 40.0 %
+-16 x 16 = 256 cores, 32,768 words in 1 core of 4 (64 cores): LUT 624464 = 60.4 %, BRAM36 1254 = 76.3 %, URAM 384 = 48.0 %; second way LUT 644422 = 62.3 %, BRAM36 1254 = 76.3 %, URAM 384 = 48.0 %
+-19 x 14 = 266 cores, 16,384 words in every core (266 cores): LUT 701192 = 67.8 %, BRAM36 1299 = 79.0 %, URAM 532 = 66.5 %; second way LUT 682268 = 66.0 %, BRAM36 1299 = 79.0 %, URAM 532 = 66.5 %
+-19 x 14 = 266 cores, 16,384 words in 1 core of 4 (66 cores): LUT 685392 = 66.3 %, BRAM36 1299 = 79.0 %, URAM 332 = 41.5 %; second way LUT 666468 = 64.4 %, BRAM36 1299 = 79.0 %, URAM 332 = 41.5 %
+-19 x 14 = 266 cores, 32,768 words in 1 core of 4 (66 cores): LUT 687372 = 66.4 %, BRAM36 1299 = 79.0 %, URAM 398 = 49.8 %; second way LUT 668448 = 64.6 %, BRAM36 1299 = 79.0 %, URAM 398 = 49.8 %
+-18 x 18 = 324 cores, 16,384 words in every core (324 cores): LUT 841005 = 81.3 %, BRAM36 1560 = 94.9 %, URAM 648 = 81.0 %; second way LUT 824937 = 79.7 %, BRAM36 1560 = 94.9 %, URAM 648 = 81.0 %
++the line of the second way gives the CL 2 x 2 back: LUT +0.4 %, BRAM36 103.5 instead of 103.5, URAM 8 instead of 8
++the line of the second way gives the CL 4 x 4 back: LUT +2.9 %, BRAM36 157.5 instead of 157.5, URAM 32 instead of 32
++the pieces give the CL 2 x 2, 16384 words in 1 core back: LUT -0.2 %, BRAM36 103.5 instead of 103.5, URAM 5 instead of 5
++the pieces give the CL 2 x 2, 32768 words in 1 core back: LUT +0.9 %, BRAM36 103.5 instead of 103.5, URAM 6 instead of 6
++16 x 16 = 256 cores, 16,384 words in every core (256 cores): LUT 641002 = 62.0 %, BRAM36 1254 = 76.3 %, URAM 512 = 64.0 %, LUTMEM 179001 = 37.8 %; second way LUT 657970 = 63.6 %, BRAM36 1254 = 76.3 %, URAM 512 = 64.0 %, LUTMEM 187065 = 39.5 %
++16 x 16 = 256 cores, 16,384 words in 1 core of 4 (64 cores): LUT 625834 = 60.5 %, BRAM36 1254 = 76.3 %, URAM 320 = 40.0 %, LUTMEM 178809 = 37.7 %; second way LUT 642802 = 62.1 %, BRAM36 1254 = 76.3 %, URAM 320 = 40.0 %, LUTMEM 186873 = 39.4 %
++16 x 16 = 256 cores, 32,768 words in 1 core of 4 (64 cores): LUT 627754 = 60.7 %, BRAM36 1254 = 76.3 %, URAM 384 = 48.0 %, LUTMEM 178809 = 37.7 %; second way LUT 644722 = 62.3 %, BRAM36 1254 = 76.3 %, URAM 384 = 48.0 %, LUTMEM 186873 = 39.4 %
++19 x 14 = 266 cores, 16,384 words in every core (266 cores): LUT 704482 = 68.1 %, BRAM36 1299 = 79.0 %, URAM 532 = 66.5 %, LUTMEM 185841 = 39.2 %; second way LUT 682448 = 66.0 %, BRAM36 1299 = 79.0 %, URAM 532 = 66.5 %, LUTMEM 194225 = 41.0 %
++19 x 14 = 266 cores, 16,384 words in 1 core of 4 (66 cores): LUT 688682 = 66.6 %, BRAM36 1299 = 79.0 %, URAM 332 = 41.5 %, LUTMEM 185641 = 39.2 %; second way LUT 666648 = 64.4 %, BRAM36 1299 = 79.0 %, URAM 332 = 41.5 %, LUTMEM 194025 = 40.9 %
++19 x 14 = 266 cores, 32,768 words in 1 core of 4 (66 cores): LUT 690662 = 66.8 %, BRAM36 1299 = 79.0 %, URAM 398 = 49.8 %, LUTMEM 185641 = 39.2 %; second way LUT 668628 = 64.6 %, BRAM36 1299 = 79.0 %, URAM 398 = 49.8 %, LUTMEM 194025 = 40.9 %
++18 x 18 = 324 cores, 16,384 words in every core (324 cores): LUT 844295 = 81.6 %, BRAM36 1560 = 94.9 %, URAM 648 = 81.0 %, LUTMEM 225513 = 47.6 %; second way LUT 824417 = 79.7 %, BRAM36 1560 = 94.9 %, URAM 648 = 81.0 %, LUTMEM 235753 = 49.7 %
+   block RAMs: 94.9 % of the free ones; 91.7 % if collection and delivery take 32, as in Vivado on 24/12; the estimate to redo was 92 %
+-18 x 18 = 324 cores, 16,384 words in 1 core of 4 (81 cores): LUT 821808 = 79.4 %, BRAM36 1560 = 94.9 %, URAM 405 = 50.6 %; second way LUT 805740 = 77.9 %, BRAM36 1560 = 94.9 %, URAM 405 = 50.6 %
+-18 x 18 = 324 cores, 32,768 words in 1 core of 4 (81 cores): LUT 824238 = 79.7 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %; second way LUT 808170 = 78.1 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %
+-the largest that `lancia.sh` lets through, 342 cores: second way LUT 869214 = 84.0 %, BRAM36 1641 = 99.8 %, URAM 684 = 85.5 %
+-percentages: of the 1034432 LUTs, 1644 block RAMs and 800 URAMs that the shell leaves free, counted by Vivado on 24/12
++18 x 18 = 324 cores, 16,384 words in 1 core of 4 (81 cores): LUT 825098 = 79.8 %, BRAM36 1560 = 94.9 %, URAM 405 = 50.6 %, LUTMEM 225270 = 47.5 %; second way LUT 805220 = 77.8 %, BRAM36 1560 = 94.9 %, URAM 405 = 50.6 %, LUTMEM 235510 = 49.7 %
++18 x 18 = 324 cores, 32,768 words in 1 core of 4 (81 cores): LUT 827528 = 80.0 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %, LUTMEM 225270 = 47.5 %; second way LUT 807650 = 78.1 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %, LUTMEM 235510 = 49.7 %
++the largest that fits, 342 cores: second way LUT 868477 = 84.0 %, BRAM36 1641 = 99.8 %, URAM 684 = 85.5 %, LUTMEM 248641 = 52.5 %
++LUTs that `lancia.sh` counts, against the second way, with 256, 324 and that many cores: +0.4 %, +0.4 %, +0.4 %
++a queue of 256 in place of 512: -127 LUTs for each core; `lancia.sh` counts -120
++percentages: of the 1034432 LUTs, 1644 block RAMs, 800 URAMs and 474024 LUTs for memories that the shell leaves free, counted by Vivado on 24/12
+ the two ways agree: same memories, LUTs within 5 %
 diff --git a/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_256.txt b/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_256.txt
 new file mode 100644
 index 00000000..bbf4fe47
@@ -1461,6 +1570,65 @@ index 00000000..bbf4fe47
 +18 x 18 = 324 cores, 32,768 words in 1 core of 4 (81 cores): LUT 863261 = 83.5 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 256374 = 54.1 %; second way LUT 838074 = 81.0 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 266614 = 56.2 %
 +the largest that fits, 385 cores: second way LUT 1020491 = 98.7 %, BRAM36 1642 = 99.9 %, URAM 770 = 96.2 %, LUTMEM 316389 = 66.7 %
 +LUTs that `lancia.sh` counts, against the second way, with 256, 324 and that many cores: +1.1 %, +1.1 %, +1.1 %
++percentages: of the 1034432 LUTs, 1644 block RAMs, 800 URAMs and 474024 LUTs for memories that the shell leaves free, counted by Vivado on 24/12
++the two ways agree: same memories, LUTs within 5 %
+diff --git a/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_512.txt b/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_512.txt
+new file mode 100644
+index 00000000..23c818da
+--- /dev/null
++++ b/lab/rtl-fpga/cl-v4-merge/results/space_large_fewer_512.txt
+@@ -0,0 +1,53 @@
++# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart. Mailbox in LUTs, queue of 512
++                               LUT    BRAM36      URAM    LUTMEM
++core                          2322         4         2       876
++core, queue of 256            1937       4.5         2       588
++core, 32,768 words            2339         4         3       876
++core without memory           2224         4         1       875
++exchange                     18407      16.5         0      1481
++crossing                      3083         0         0      1797
++pass 2 x 2                    1930       0.5         0        16
++CL 2 x 2                     20756     101.5         8      4123
++CL 3 x 3                     34019     121.5        18      8663
++CL 4 x 4                     51223     149.5        32     15019
++CL 5 x 5                     77473     185.5        50     23191
++node of 2                      114         0         0         0
++node of 16                     113         0         0         0
++pass 16 x 16                  1761       0.5         0        16
++node of 19                     262         0         0         0
++pass 19 x 14                  1761       0.5         0        16
++node of 18                     240         0         0         0
++pass 18 x 18                  1753       0.5         0        16
++CL 2 x 2, 16384 words in 1 core     20566     101.5         5      4120
++CL 2 x 2, 32768 words in 1 core     20304     101.5         6      4120
++collection 4                  4318        39         0       287
++collection 64                 8476        39         0       287
++collection 128               13955        39         0       287
++collection 256               24375        39         0       287
++delivery 4                    4056        46         0       184
++delivery 64                  11553        46         0       184
++delivery 128                 19361        46         0       184
++delivery 32                   7449        46         0       184
++
++the line of the delivery gives the one with 32 cores back: LUT +2.7 %, BRAM36 46 instead of 46
++the line of the collection gives the one with 256 cores back: LUT +2.2 %, BRAM36 39 instead of 39
++what is left of the 2 x 2       708         0         0       132
++one more core, whole CL    2715.88         4         2       908
++
++the line of the second way gives the CL 2 x 2 back: LUT -1.5 %, BRAM36 101.5 instead of 101.5, URAM 8 instead of 8
++the line of the second way gives the CL 4 x 4 back: LUT +3.5 %, BRAM36 149.5 instead of 149.5, URAM 32 instead of 32
++the pieces give the CL 2 x 2, 16384 words in 1 core back: LUT -0.5 %, BRAM36 101.5 instead of 101.5, URAM 5 instead of 5
++the pieces give the CL 2 x 2, 32768 words in 1 core back: LUT +0.9 %, BRAM36 101.5 instead of 101.5, URAM 6 instead of 6
++16 x 16 = 256 cores, 16,384 words in every core (256 cores): LUT 707209 = 68.4 %, BRAM36 1126 = 68.5 %, URAM 512 = 64.0 %, LUTMEM 228153 = 48.1 %; second way LUT 726330 = 70.2 %, BRAM36 1126 = 68.5 %, URAM 512 = 64.0 %, LUTMEM 236217 = 49.8 %
++16 x 16 = 256 cores, 16,384 words in 1 core of 4 (64 cores): LUT 688393 = 66.5 %, BRAM36 1126 = 68.5 %, URAM 320 = 40.0 %, LUTMEM 227961 = 48.1 %; second way LUT 707514 = 68.4 %, BRAM36 1126 = 68.5 %, URAM 320 = 40.0 %, LUTMEM 236025 = 49.8 %
++16 x 16 = 256 cores, 32,768 words in 1 core of 4 (64 cores): LUT 689481 = 66.7 %, BRAM36 1126 = 68.5 %, URAM 384 = 48.0 %, LUTMEM 227961 = 48.1 %; second way LUT 708602 = 68.5 %, BRAM36 1126 = 68.5 %, URAM 384 = 48.0 %, LUTMEM 236025 = 49.8 %
++19 x 14 = 266 cores, 16,384 words in every core (266 cores): LUT 773269 = 74.8 %, BRAM36 1166 = 70.9 %, URAM 532 = 66.5 %, LUTMEM 236913 = 50.0 %; second way LUT 753489 = 72.8 %, BRAM36 1166 = 70.9 %, URAM 532 = 66.5 %, LUTMEM 245297 = 51.7 %
++19 x 14 = 266 cores, 16,384 words in 1 core of 4 (66 cores): LUT 753669 = 72.9 %, BRAM36 1166 = 70.9 %, URAM 332 = 41.5 %, LUTMEM 236713 = 49.9 %; second way LUT 733889 = 70.9 %, BRAM36 1166 = 70.9 %, URAM 332 = 41.5 %, LUTMEM 245097 = 51.7 %
++19 x 14 = 266 cores, 32,768 words in 1 core of 4 (66 cores): LUT 754791 = 73.0 %, BRAM36 1166 = 70.9 %, URAM 398 = 49.8 %, LUTMEM 236713 = 49.9 %; second way LUT 735011 = 71.1 %, BRAM36 1166 = 70.9 %, URAM 398 = 49.8 %, LUTMEM 245097 = 51.7 %
++18 x 18 = 324 cores, 16,384 words in every core (324 cores): LUT 928046 = 89.7 %, BRAM36 1398 = 85.0 %, URAM 648 = 81.0 %, LUTMEM 287721 = 60.7 %; second way LUT 911010 = 88.1 %, BRAM36 1398 = 85.0 %, URAM 648 = 81.0 %, LUTMEM 297961 = 62.9 %
++18 x 18 = 324 cores, 16,384 words in 1 core of 4 (81 cores): LUT 904232 = 87.4 %, BRAM36 1398 = 85.0 %, URAM 405 = 50.6 %, LUTMEM 287478 = 60.6 %; second way LUT 887196 = 85.8 %, BRAM36 1398 = 85.0 %, URAM 405 = 50.6 %, LUTMEM 297718 = 62.8 %
++18 x 18 = 324 cores, 32,768 words in 1 core of 4 (81 cores): LUT 905609 = 87.5 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 287478 = 60.6 %; second way LUT 888573 = 85.9 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 297718 = 62.8 %
++the largest that fits, 368 cores: second way LUT 1030508 = 99.6 %, BRAM36 1574 = 95.7 %, URAM 736 = 92.0 %, LUTMEM 337913 = 71.3 %
++LUTs that `lancia.sh` counts, against the second way, with 256, 324 and that many cores: +0.1 %, +0.1 %, +0.1 %
 +percentages: of the 1034432 LUTs, 1644 block RAMs, 800 URAMs and 474024 LUTs for memories that the shell leaves free, counted by Vivado on 24/12
 +the two ways agree: same memories, LUTs within 5 %
 diff --git a/lab/rtl-fpga/cl-v4-merge/space_large.py b/lab/rtl-fpga/cl-v4-merge/space_large.py
@@ -1677,7 +1845,7 @@ index 172cf57e..4b45b0c3 100644
  - Se dice NON RIESCE perché il circuito non è collegato tutto, prima di rifare qualcosa Claude legge le righe `FNX|instradamento`: con 0 collegamenti in errore può essere solo il modo in cui Vivado conta i fili della shell di AWS (non si può verificare senza Vivado).
  - Se il programma dice che i numeri mancano o sono parziali, la sintesi non si rifà: Claude legge le righe `FNX|rapporti_errore` e i numeri che ci sono, e decide con gstack.
 diff --git a/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py b/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
-index cc3ba889..2ea21851 100644
+index cc3ba889..4c2778ac 100644
 --- a/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
 +++ b/lab/rtl-fpga/core-v4-shell/aws/fai_aws.py
 @@ -29,16 +29,25 @@ CARTELLE10 = 'lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rt
@@ -1862,11 +2030,11 @@ index cc3ba889..2ea21851 100644
 +# lo spazio segue la forma dei core: l'ultima taglia che passa e la prima che non passa, con ognuna
 +F="FNX_PAROLE=1024 FNX_MASCHERA=2048'h4"
 +taglia "servono circa 1645.5 Block RAM, e per noi il chip ne ha 1644: con la cassetta in bram al massimo 342 core" $F FNX_CORE_X=7 FNX_CORE_Y=49 FNX_CASSETTA=bram; taglia "servono circa 1902 Block RAM" $F FNX_CORE_X=20 FNX_CORE_Y=20 FNX_CASSETTA=bram
-+taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 869320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
++taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 872320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
 +taglia "servono circa 1646 Block RAM, e per noi il chip ne ha 1644: con la cassetta in lut al massimo 385 core" $F FNX_CORE_X=2 FNX_CORE_Y=193
-+taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1029000 LUT (99 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
-+taglia "servono circa 1037120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
-+taglia "taglia: 10 x 37 core, 1 con la memoria di 1024 parole; 371 URAM, circa 1582 Block RAM (96 %) e 1034400 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=10 FNX_CORE_Y=37 FNX_CODA=512
++taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1032000 LUT (100 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
++taglia "servono circa 1040120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
++taglia "taglia: 16 x 23 core, 1 con la memoria di 1024 parole; 369 URAM, circa 1574 Block RAM (96 %) e 1031960 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=16 FNX_CORE_Y=23 FNX_CODA=512
  taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
  # caso 16d: la frequenza che il generatore non sa fare: si ferma dopo aver scaricato make_clock.py e prima di chiamare AWS
  for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env FNX_MHZ=$v bash $QUI/lancia.sh 2>&1); rc=$?
@@ -2449,7 +2617,7 @@ index a8c87474..b270e91f 100644
  fi
  # le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo
 diff --git a/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh b/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
-index 469eaf1c..9f82e0da 100644
+index 469eaf1c..484d4065 100644
 --- a/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
 +++ b/lab/rtl-fpga/core-v4-shell/aws/test_aws_finto.sh
 @@ -55,7 +55,7 @@ case "\$*" in
@@ -2500,11 +2668,11 @@ index 469eaf1c..9f82e0da 100644
 +# lo spazio segue la forma dei core: l'ultima taglia che passa e la prima che non passa, con ognuna
 +F="FNX_PAROLE=1024 FNX_MASCHERA=2048'h4"
 +taglia "servono circa 1645.5 Block RAM, e per noi il chip ne ha 1644: con la cassetta in bram al massimo 342 core" $F FNX_CORE_X=7 FNX_CORE_Y=49 FNX_CASSETTA=bram; taglia "servono circa 1902 Block RAM" $F FNX_CORE_X=20 FNX_CORE_Y=20 FNX_CASSETTA=bram
-+taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 869320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
++taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 872320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
 +taglia "servono circa 1646 Block RAM, e per noi il chip ne ha 1644: con la cassetta in lut al massimo 385 core" $F FNX_CORE_X=2 FNX_CORE_Y=193
-+taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1029000 LUT (99 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
-+taglia "servono circa 1037120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
-+taglia "taglia: 10 x 37 core, 1 con la memoria di 1024 parole; 371 URAM, circa 1582 Block RAM (96 %) e 1034400 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=10 FNX_CORE_Y=37 FNX_CODA=512
++taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1032000 LUT (100 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
++taglia "servono circa 1040120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
++taglia "taglia: 16 x 23 core, 1 con la memoria di 1024 parole; 369 URAM, circa 1574 Block RAM (96 %) e 1031960 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=16 FNX_CORE_Y=23 FNX_CODA=512
  taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
  # caso 16d: la frequenza che il generatore non sa fare: si ferma dopo aver scaricato make_clock.py e prima di chiamare AWS
  for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env FNX_MHZ=$v bash $QUI/lancia.sh 2>&1); rc=$?

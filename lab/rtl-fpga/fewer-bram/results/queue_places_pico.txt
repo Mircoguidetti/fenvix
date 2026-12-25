@@ -12,3 +12,4 @@ pico8, 8 FPGAs of 4 x 4 cores, exchange 1378, batches 2: Vcycle 686, XSENDs of e
 pico8, 8 FPGAs of 4 x 4 cores, exchange 2288, batches 1: Vcycle 686, XSENDs of each FPGA [4, 11, 4, 4, 6, 10, 37, 33], most values in a queue 6 (each FPGA: [1, 6, 1, 2, 2, 2, 4, 5]; the check of the compiler: [1, 6, 1, 2, 2, 2, 4, 5])
 pico8, 8 FPGAs of 4 x 4 cores, exchange 2288, batches 2: Vcycle 686, XSENDs of each FPGA [4, 11, 4, 4, 6, 10, 37, 33], most values in a queue 6 (each FPGA: [1, 6, 1, 2, 2, 2, 4, 5]; the check of the compiler: [1, 6, 1, 2, 2, 2, 4, 5])
 pico8: the two counts agree everywhere; at most 6 places used
+WRONG, the two counts differ: [(0, 1, 0, (6, 7, 70)), (0, 2, 0, (6, 7, 70)), (1378, 1, 0, (6, 7, 70)), (1378, 2, 0, (6, 7, 70))]

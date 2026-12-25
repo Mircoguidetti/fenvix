@@ -13,7 +13,7 @@ Parole usate: **cassetta** è la memoria dove un core riceve i dati dalle altre 
 ## 1. Come si lavora
 | Scelta | Perché |
 | --- | --- |
-| Le modifiche ai file veri stanno in un file solo, `lab/rtl-fpga/fewer-bram/graft.patch`; `try_copy.sh` fa una copia del repository, ci mette il lavoro dell'orologio com'è sul suo ramo, applica le modifiche e lancia le prove **vere** da lì. I due punti di partenza sono in `base.txt` | nessun file vero cambia prima dell'innesto, e quello che si prova ha già l'orologio dentro |
+| Le modifiche ai file veri stanno in un file solo, `lab/rtl-fpga/fewer-bram/graft.patch`; `try_copy.sh` fa una copia del repository, applica le modifiche e lancia le prove **vere** da lì. Il punto di partenza è in `base.txt`: un commit del ramo comune, che dal 25/12 ha l'orologio dentro | nessun file vero cambia prima dell'innesto, e quello che si prova ha già l'orologio dentro |
 | Se il lavoro dell'orologio cambia ancora, il file si rifà sopra la versione nuova e **prima** di innestare si ripetono sulla copia le prove dei file cambiati, dalla 1 alla 8 | un file nato sulla versione vecchia non si applica più (visto in revisione), e corretto a mano non sarebbe quello provato |
 | Due parti: circuito e prove del circuito subito; comandi AWS dopo, sulla stessa copia | l'orologio cambia gli stessi comandi AWS: farli sulla versione vecchia vorrebbe dire farli due volte |
 | Il core di K1 resta in una copia ferma, `cl-v4-exchange/frozen/k1/` | serve per il confronto a ogni ciclo |

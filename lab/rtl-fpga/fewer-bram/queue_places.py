@@ -8,6 +8,7 @@ rc 1 if the two counts differ. With the Python that has kahypar and numpy (compi
 is the worst case: the exchange can only put time between them."""
 import argparse
 import collections
+import math
 import os
 import re
 import sys
@@ -19,7 +20,7 @@ CORES_TAKEN, STAGES = 8, 2                                           # CN and DT
 
 
 def counts(doc, program, batches, CB, period, fullest, fault=False):
-    """{FPGA: (most values for the compiler's check, most values cycle by cycle, XSENDs)}. `period`: that of the program with its exchange. The compiler's check
+    """{FPGA: (most values for the compiler's check, most values cycle by cycle, XSENDs)}, math.inf when the collection never keeps up and the queue grows without end. `period`: that of the program with its exchange. The compiler's check
     needs it, or it does not follow a queue still full when the next Vcycle starts; the count cycle by cycle has the Vcycles as close as the machine can run them"""
     out, (emitted, vcpls) = {}, CB._read(doc, program)
     for f in range(doc['F']):
@@ -31,7 +32,8 @@ def counts(doc, program, batches, CB, period, fullest, fault=False):
             for n, slot in enumerate(slots):
                 uses[slot].append((i, n // 32))
         used = {c: [x for x in v if uses[x[1]]] for c, v in sent.items()}
-        out[f] = CB.collection(emitted[f], mine, period)[1], fullest(used, uses, period, CORES_TAKEN - 7 * fault, STAGES), len(emitted[f])
+        steps, most = CB.collection(emitted[f], mine, period)
+        out[f] = math.inf if steps > period else most, fullest(used, uses, period, CORES_TAKEN - 7 * fault, STAGES), len(emitted[f])
     return out
 
 

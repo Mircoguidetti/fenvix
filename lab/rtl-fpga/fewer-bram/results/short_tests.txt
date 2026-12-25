@@ -1,0 +1,16 @@
+# short_tests.sh on a copy of 73e28dc2 and graft.patch
+ok    prova_design, 73 s
+ok    prova_design_324, 148 s
+ok    prova_rapporti, 162 s
+ok    test_macchina_2, 36 s
+ok    prova_clock, 195 s
+ok    test_aws_finto, 51 s
+ok    fai_aws, 0 s
+ok    regola, 13 s
+ok    fai_ponte, 0 s
+ok    test_collect, 121 s
+ok    make_rtl, 0 s
+ok    test_macchina_all_the_rest, 170 s
+ok    test_macchina_1, 300 s
+ok    run_tests, 185 s
+ALL THE SHORT TESTS PASSED
