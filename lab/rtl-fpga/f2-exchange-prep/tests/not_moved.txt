@@ -1,0 +1,2 @@
+# Written by moved.py: the bits of the circuit that no replay moves (up and down, in one core at least). A fault that acts only through them is not seen.
+# file signal: bits    ([*]: the same for every place of an array)

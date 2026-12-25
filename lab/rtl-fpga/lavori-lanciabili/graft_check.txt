@@ -1,0 +1,43 @@
+patch 1: fits
+patch 2: fits
+patch 3: fits
+patch 4: fits
+patch 5: fits
+patch 6: fits
+patch 7: does NOT fit
+== with the changes 1-0
+exchange tests, check of the files they were made with: 0 files changed
+clock: joins
+uvm: joins
+translator: joins
+host: joins
+compiler: joins
+host-v4 loader.py: rc 0, RIGHT
+host-v4 runs.py: rc 0, RIGHT
+== with the changes 1-3
+exchange tests, check of the files they were made with: 4 files changed
+clock: joins
+uvm: joins
+translator: joins
+host: joins
+compiler: conflict in compila4.py coverage_check.py fronte.py mutants.txt 
+host-v4 loader.py: rc 0, RIGHT
+host-v4 runs.py: rc 0, RIGHT
+== with the changes 1-5
+exchange tests, check of the files they were made with: 9 files changed
+clock: joins
+uvm: joins
+translator: joins
+host: joins
+compiler: conflict in compila4.py coverage_check.py fronte.py mutants.txt 
+host-v4 loader.py: rc 1, WRONG: 46 differences
+host-v4 runs.py: rc 0, RIGHT
+== with the changes 1-6
+exchange tests, check of the files they were made with: 10 files changed
+clock: joins
+uvm: joins
+translator: joins
+host: joins
+compiler: conflict in compila4.py coverage_check.py fronte.py mutants.txt 
+host-v4 loader.py: rc 1, WRONG: 5 differences
+host-v4 runs.py: rc 1, WRONG: 1000

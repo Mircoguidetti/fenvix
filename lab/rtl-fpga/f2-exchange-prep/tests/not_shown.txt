@@ -1,5 +1,5 @@
-# The faults that no program of circuit_faults.py shows, with the reason. One that is not shown and is not here makes the test fail. Each one is seen by the
-# benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core.
+# The faults that no program of circuit_faults.py shows. This, and that the programs go right with them on all the FPGAs too, is what the test proves: one that is not shown and is not here
+# makes it fail, and so does one that is here and is seen. The groups only say how we read the circuit: they are not proven. Each fault is seen by the benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core.
 
 [wrong partner] acts only when the core, another participant or the bus does something wrong: here they are all right
 exchange, a header with SLVERR believed
@@ -27,9 +27,7 @@ exchange, registers written while on
 exchange, turning on before `stopped`
 exchange, lines for a participant that is off
 exchange, credits for a participant that is off
-exchange, bells repeated also to who is not there
 exchange, error 6 never
-exchange, false error 6: who went ahead stays marked
 
 [halfway] acts only when the exchange or the cores are stopped with something on its way: the replay stops when nothing moves, and loads the cores again
 exchange, `idle` in the middle of a lot
@@ -63,8 +61,6 @@ exchange, queue towards itself without margin
 exchange, queue towards the delivery that overflows
 exchange, read with an ID still in flight
 exchange, read without room in the buffer
-exchange, `rx_pronto` ignored at the output
-exchange, `rx_pronto` ignored in the delivery
 core, agenda: due periodi avanti
 core, raccolta: copie oltre Q
 core, raccolta: una copia sola
@@ -86,6 +82,7 @@ exchange, the credits alone leave only when there are no lots
 exchange, the credits for who has no room stop the others
 exchange, the polls always go before the lines
 exchange, the reader does not go round the participants
+core, consegna: apre gli ingressi un periodo dopo
 
 [the bus] breaks a rule of the bus that the simulated memory forgives when its referee is silent: the real shell is what a real FPGA is tried with
 exchange, WLAST out of place
@@ -93,7 +90,6 @@ exchange, address of the bell aligned to 64 bytes
 
 [a coincidence] goes wrong only when two things fall in the same cycle, and in these programs they do not
 core, apertura prima del tempo
-core, consegna: apre gli ingressi un periodo dopo
 core, consegna: decide coi confronti di prima (j)
 core, consegna: decide coi confronti di prima (j, ingressi)
 core, consegna: decide coi confronti di prima (stato, corsa)
@@ -107,6 +103,13 @@ core, consegna: k senza giro
 # here `replay_tests.py far` shows it with 200 rounds
 ours, 16 bits of the position in the ring
 
-[not used] the replay never uses or never reads it: still inputs; the register with the stop word, that the host already has from its lot
+[not used] the replay never uses or never reads it: still inputs; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
 core, ingressi fermi aspettati
 core, parola della fermata non tenuta
+exchange, `rx_pronto` ignored at the output
+
+[outside our pages] writes where no page of ours is: on a real machine nobody looks there (RISULTATI.md §5)
+exchange, bells repeated also to who is not there
+
+[error 6] wants a message that stays wrong for 2 ms: the wrong ones of the replay are put right after 1
+exchange, false error 6: who went ahead stays marked
