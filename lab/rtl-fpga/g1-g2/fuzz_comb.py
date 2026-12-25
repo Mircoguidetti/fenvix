@@ -12,7 +12,8 @@ register, and force an output. One process prints every output at each change of
 
 Classes: same; discard (the bench does not run with the chip); genera_stop (genera.py refuses the chip for one of the known
 reasons, genera_class); stop_run (the bench has a force, the wrapper stops after it and says so, and the lines are those of the chip until the force
-and, if the stop comes later, until a period before the stop); WRONG, WRONG_BUILD, GENERA_ERROR (an error of Python), PROOF_STOP (any other message of genera.py); and
+and, if the stop comes later, until a period before the stop; not seen: a defect that begins after the force and ends in
+that stop, which the benches without a force, nine of ten, do see); WRONG, WRONG_BUILD, GENERA_ERROR (an error of Python), PROOF_STOP (any other message of genera.py); and
 unstable (the lines differ, and the chip alone gives exactly the wrapper's lines when Verilator is given -fno-dfg or
 --public-flat-rw: the order of two processes of the bench woken in the same instant, that Verilator chooses), and
 one class for the lines that differ and that no option gives, proven on the case itself:
