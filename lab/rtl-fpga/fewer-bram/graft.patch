@@ -1047,7 +1047,7 @@ index 964325c3..2761cf4b 100644
          exe, seeds, cycles = (bridge.reset_exe(), 2 if quick else 24, 4000000 if quick else 10000000) if group == 'reset' else (bridge.port_exe(), 1 if quick else 4, 1000000 if quick else 5000000)
          res = list(pool.map(bridge.bench, *zip(*[(exe, s, cycles) for s in range(seeds)][k::n]))) if range(seeds)[k::n] else []
 diff --git a/lab/rtl-fpga/cl-v4-exchange/sources.txt b/lab/rtl-fpga/cl-v4-exchange/sources.txt
-index ddf8bf83..e6c47764 100644
+index ddf8bf83..1f5ac2d7 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/sources.txt
 +++ b/lab/rtl-fpga/cl-v4-exchange/sources.txt
 @@ -5,11 +5,11 @@ cl core-v4/rtl/fnx4.vlt 5076fab51bebaa27b401684615c56504cbd7cd498c62511b63815b0e
@@ -1108,7 +1108,7 @@ index ddf8bf83..e6c47764 100644
  bench core-v4-shell/stima_yosys.py 03a329fa47a0e4154c351be7961cff51453bc70ca07b5c187549210f90c68f2b
  bench core-v4-shell/tempi_yosys.py a07055e04d38a2d58704ccdbebe0ac2df1de9e45003d78e8f9f1b7e74d65ebbf
 -bench core-v4-shell/regola.py ec6c63484e1ed9b217c0d28e0f017fa092c9e0c295355555dc447dbfbd9571c2
-+bench core-v4-shell/regola.py 586911cedfa3bbf88c282d22dd52e11250fd232b23c0795f61b7807eb7cfa02d
++bench core-v4-shell/regola.py 6c62a9262bb1529a0ac41b0c0db925cee28cd7d3ffe82c34eb5611aad68ab39d
  bench core-v4-shell/sorgenti.txt 24ed8cd72be7e0182296f939e529a0675949f3c64383e0e5435f0e25d5e7c518
 -bench core-v4-shell/aws/prova_rapporti.py 087df7fad41b27b4fcfb8828490f4681b8062346eebeaf17dbd82d5b4e998b11
 +bench core-v4-shell/aws/prova_rapporti.py ad0207c2f553db9ad01e438e1c2a4e2b3c580fe61d64b82ab771e72e72308185
@@ -2540,10 +2540,35 @@ index 4bbd207e..b88142ec 100644
  OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
  # quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli
 diff --git a/lab/rtl-fpga/core-v4-shell/regola.py b/lab/rtl-fpga/core-v4-shell/regola.py
-index aff48552..93a338cd 100644
+index aff48552..cbc09744 100644
 --- a/lab/rtl-fpga/core-v4-shell/regola.py
 +++ b/lab/rtl-fpga/core-v4-shell/regola.py
-@@ -287,6 +287,9 @@ def read_run(text):
+@@ -229,6 +229,15 @@ def fingerprint(text):
+ EXTRA = {'memoria': 'memoria nelle URAM {} MHz', 'clock': 'chiesti {} MHz', 'aws': 'clock di AWS {} MHz', 'passaggio': 'passaggio fra i due clock {}'}     # not in every run
+ 
+ 
++def other_circuit(text):
++    """what the reports have counted in the circuit and is not what was asked, '' if nothing"""
++    for what, said, line in (('taglia', 'core, memorie o URAM contati nel circuito non sono quelli chiesti', 'taglia_costruita'),
++                             ('forma', 'la cassetta o la coda degli invii dei core non sono fatte come chiesto', 'forma_costruita')):
++        if f'il circuito non ha la {what} chiesta' in text:
++            return f'{said} (riga FNX|{line}). I clock sono di un altro circuito, e si leggono solo nella riga FNX|regola|finale. Non si rilancia la sintesi: decide Claude con gstack'
++    return ''
++
++
+ def read_run(text):
+     """(verdict or None if the numbers decide, [S, oggi, scambio, host, and what the run has of EXTRA, as name=value] or None, why)"""
+     as_it_is, text = text, as_printed(text)
+@@ -263,6 +272,8 @@ def read_run(text):
+             raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
+         x = next((x for x in of('regola', 'finale') if x[-1].startswith('post_route')), [''])
+         v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
++        if other_circuit(text):
++            raise Unreadable(other_circuit(text))
+         if 'S' not in v or v['errori'] != '0':
+             raise Unreadable('il circuito c\'è, ma i suoi numeri mancano o sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia '
+                              'la sintesi: decide Claude con gstack')
+@@ -287,6 +298,9 @@ def read_run(text):
          return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
      if unrouted:
          return FAILED, None, 'il circuito instradato non è collegato tutto'
@@ -2553,25 +2578,26 @@ index aff48552..93a338cd 100644
      return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
  
  
-@@ -308,8 +311,10 @@ def from_run(text, repeats):
+@@ -308,8 +322,8 @@ def from_run(text, repeats):
      which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
      head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
      # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
 -    if 'il circuito non ha la taglia chiesta' in text:
 -        return head + 'NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). Non si rilancia la sintesi: decide Claude con gstack'
-+    for what, said, line in (('taglia', 'core, memorie o URAM contati nel circuito non sono quelli chiesti', 'taglia_costruita'),
-+                             ('forma', 'la cassetta o la coda degli invii dei core non sono fatte come chiesto', 'forma_costruita')):
-+        if f'il circuito non ha la {what} chiesta' in text:
-+            return head + f'NON SI DECIDE NIENTE: {said} (riga FNX|{line}). Non si rilancia la sintesi: decide Claude con gstack'
++    if other_circuit(text):
++        return head + 'NON SI DECIDE NIENTE: ' + other_circuit(text)
      cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
      if cores - {64} and verdict != NO_NUMBERS:
          named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
-@@ -449,6 +454,12 @@ def check_runs():
+@@ -449,6 +463,15 @@ def check_runs():
          assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
      wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
      assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
 +    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: coda 256 in lut, cassetta in bram\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
 +    assert 'NON SI DECIDE NIENTE: la cassetta' in wrong and 'strada B' not in wrong, wrong
++    for what, said in (('forma', 'la cassetta'), ('taglia', 'core, memorie')):          # also when the circuit is whole: the reason is this, not a failed search
++        wrong = from_run(run(asked(18, 18) + f'FNX|rapporti_errore|{what}|il circuito non ha la {what} chiesta\n' + final + numbers('190.0', routed, errors=1)), '1')
++        assert f'NON SI DECIDE NIENTE: {said}' in wrong and 'si sono fermati a metà' not in wrong, wrong
 +    memory = asked(18, 18) + 'FNX|build|memoria_finita|300min|dcp: post_synth\nFNX|memoria_finita|build|Out of memory: Killed process 9 (vivado)'
 +    for text, wanted in ((memory, True), (memory.replace('build|memoria_finita', 'build|codice_1'), False), (memory.replace('build|memoria_finita', 'build|tempo_scaduto'), False)):
 +        said = from_run(run(text), '1')
