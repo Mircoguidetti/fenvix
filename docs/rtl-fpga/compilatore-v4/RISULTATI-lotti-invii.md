@@ -115,6 +115,7 @@ La prova: `controlla_misure` del caricatore accetta un core costruito con quella
 - **Foglio di passaggio e ultime modifiche: puliti per tutti e due.** gstack 0/0/3/4, revisore esterno 0/0/1/7 (critici/alti/medi/bassi), tutti corretti. I medi erano nel foglio.
 - **Con costo 0 le prove dei tagli non andavano oltre 4 gruppi (basso):** un limite messo apposta a 4 passava. Ora con costo 0 K arriva a 7 e in 9 casi servono proprio 7 gruppi: un limite messo a 4, 5 o 6 fa fallire la prova (57, 33 e 9 casi sbagliati).
 - **Seconda rilettura (rapporti 40 e 40b): puliti tutti e due,** 0/0/0/3 e 0/0/0/2. I bassi, corretti: la prova appena detta si fermava a 5 gruppi, una citazione sbagliata nel foglio, una frase vecchia nei risultati della prima parte. Due giri di fila con soli dettagli: al posto di un terzo giro uguale c'è la prova automatica con i tre limiti.
+- **Rilettura della corsa intera (rapporti 41 e 41b): puliti tutti e due,** 0/0/0/3 e 0/0/0/4: un conto sbagliato di uno e tre frasi vecchie, corretti.
 
 ## 5. Cosa resta
-`XRCV`, scadenze e formato v4: li fa A3, che aspetta l'innesto A delle memorie da file e il via di Mirco (`PASSAGGIO.md` §2). Con le scadenze i tagli dei lotti e l'ordine delle voci si rivedono.
+`XRCV`, scadenze e formato v4: li fa A3, che aspetta il via di Mirco (`PASSAGGIO.md` §2). Con le scadenze i tagli dei lotti e l'ordine delle voci si rivedono.

@@ -5,7 +5,7 @@
 Parole usate: **core v4** è il nostro processore dentro la FPGA; **lotto** è un gruppo di parole mandato insieme a un'altra FPGA; **scadenza** è di quanti cicli un lotto può arrivare dopo l'inizio del ciclo del chip che lo usa; **cassetta** è la piccola memoria di ogni core dove arrivano le parole da fuori: dalle altre FPGA e dall'host, cioè gli ingressi del chip; **`XSEND`** e **`XRCV`** sono le istruzioni che mandano e leggono quelle parole; **X** è quanto dura lo scambio; **periodo** è quanti cicli di clock servono per un ciclo del chip.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** quello che è chiuso (revisioni in `gstack/`, fino a 40b; numeri in `RISULTATI-compilatore-v4.md` e `RISULTATI-lotti-invii.md`). Limiti, formato e file citati qui sono stati letti nel codice e nei documenti del ramo il 25/12/2026.
+- **Verificato:** quello che è chiuso (revisioni in `gstack/`, fino a 41b; numeri in `RISULTATI-compilatore-v4.md` e `RISULTATI-lotti-invii.md`). Limiti, formato e file citati qui sono stati letti nel codice e nei documenti del ramo il 25/12/2026.
 - **NON verificato:** i giorni di A3 sono STIMATI. X fra FPGA vere è STIMATO: nessuna prova con più FPGA su AWS. Nessun programma di questo compilatore è mai girato in formato v4 con più FPGA: è proprio A3. Lo stato degli altri lavori cambia ogni giorno: va riletto prima di partire.
 
 ## 1. Che cosa è chiuso
