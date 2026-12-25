@@ -54,7 +54,7 @@ Registri e ingressi a caso, contro l'interprete, confronto a ogni ciclo di tutti
 | --- | --- | --- | --- | --- |
 | ingressi tutti a caso, registri nuovi ogni 10 cicli | 60 | 0 | 104.157 di 172.243 | 5.073 di 9.773 |
 | chip sempre fuori dal reset, registri nuovi ogni 10 cicli | 60 | 0 | 97.802 di 172.243 | 5.729 di 9.773 |
-LONGRIGA
+| **chip sempre fuori dal reset, registri nuovi a ogni ciclo** | **300** | **0** | **134.730 di 172.243 (78%)** | **8.881 di 9.773 (91%)** |
 
 Nella prima corsa anche il reset è a caso, quindi il chip ne è fuori solo per pochi cicli: per questo ci sono le altre.
 
@@ -72,7 +72,7 @@ Nella prima corsa anche il reset è a caso, quindi il chip ne è fuori solo per 
 | quattro serie in più da 500 cicli, sui 38 rimasti | altri 5 |
 | **in tutto** | **79 (71%)** |
 
-**Per lr10 valgono numeri più bassi**, perché lì lo stato finale non si confronta con Verilator. Contando solo le uscite del programma nuovo e le due serie da 60 cicli se ne vedono 62 su 112 (55%)LONGGUASTI.
+**Per lr10 valgono numeri più bassi**, perché lì lo stato finale non si confronta con Verilator. Contando solo le uscite del programma nuovo e le due serie da 60 cicli se ne vedono 62 su 112 (55%). Per questo su lr10 è stata aggiunta anche la serie da 300 cicli del §3: con quella sono 74 su 112 (66%).
 
 Il programma nuovo vede di più di quello vecchio, ma la prova che vede di più è quella da stati a caso. Vanno tenute tutte e due: 3 guasti li hanno visti solo i programmi e non le prime tre serie a caso (uno di questi, provato dal revisore, lo vede anche una serie in più). Un bit cambiato a metà corsa in un registro del core 0 si vede con `mt-mm_2` e non con il programma nuovo. L'elenco è in `results/faults-count.txt` e `results/faults-more-states.txt`.
 
