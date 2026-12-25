@@ -178,8 +178,11 @@ class Bench:
                 for g, n, _c in [self.place(x)] if g == f and line <= n <= last}
 
     def own(self):
-        """what the bench is made of, instance by instance, without the chip, the functions, the places in the text and what is empty"""
-        def shape(n):
+        """-> (what the bench is made of, instance by instance, without the chip, the places in the text and what is empty;
+        its packages, functions, tasks and classes, one by one: Verilator drops the ones that nobody uses)"""
+        apart, used = ('FUNC', 'TASK', 'CLASS'), set()
+
+        def shape(n, path):
             got, todo = [], [n]             # an opening with what the node is, its nodes, and a closing (None)
             while todo:
                 x = todo.pop()
@@ -188,12 +191,22 @@ class Bench:
                         got.pop()
                     else:
                         got.append(None)
-                elif x.get('type') not in ('FUNC', 'TASK'):         # Verilator drops the ones that only a bind called
+                elif x is not n and x.get('type') in apart:
+                    later.append((x, f'{path}.{x.get("name")}'))
+                else:
                     got.append((x.get('type'), x.get('name'), x.get('edgeType')))
                     below = self.modules.get(x.get('modp')) if x.get('type') == 'CELL' else None
                     todo += [None, *children(x), *([below] if below and below['addr'] not in self.chip else [])]
-            return got
-        return [shape(m) for m in self.modules.values() if m['type'] == 'PACKAGE' and m['origName'] != '__Vconstpool' or m.get('level') == 1]
+            return path, tuple(got)
+        later, roots = [], []
+        for m in self.modules.values():
+            if m['type'] in ('CLASS', 'PACKAGE') and m['origName'] != '__Vconstpool':
+                later.append((m, m['name']))
+            elif m.get('level') == 1:
+                roots.append(shape(m, m['name']))
+        while later:
+            used.add(shape(*later.pop()))
+        return roots, used
 
     def still_there(self):
         """the hierarchical names of the bench into the chip that are not in what a bind adds"""
@@ -288,6 +301,8 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
             if same:
                 r[5] = 'it is in the same statement as a bind that reads inside the chip'
     os.makedirs(out, exist_ok=True)
+    if os.listdir(out):     # a file of another run would be found by the `include of this one
+        raise BindError(f'-o {out}: give a new folder, or an empty one')
     new = {}
     for f, places in cut.items():
         t = texts[f]
@@ -313,7 +328,8 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         if sorted((x[0][0]['origName'], x[0][1]['origName']) for x in again.binds.values()) != kept or \
                 any(again.why_removed(*y) for x in again.binds.values() for y in x):
             raise BindError('the copy of the bench has not the binds of the list')
-        if again.own() != bench.own():
+        (mine, used), (whole, all_of_them) = again.own(), bench.own()
+        if mine != whole or not used <= all_of_them:
             raise BindError('the copy of the bench is not the same bench without those binds: take them away by hand')
     if wrapper:
         r = subprocess.run([V._verilator(), '--lint-only', '--timing', '--assert', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-MODDUP', '--top-module',

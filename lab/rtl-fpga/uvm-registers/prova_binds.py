@@ -6,6 +6,7 @@ Usage: venv/bin/python -I prova_binds.py --gen DIR (genera.py --top chip --veril
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -41,6 +42,8 @@ def main():
     ap.add_argument('--work', required=True, type=os.path.abspath)
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
+    for x in 'copy', 'macro', 'still':      # list_binds.py wants a new folder
+        shutil.rmtree(os.path.join(a.work, x), ignore_errors=True)
     wrong, sv = [], [f'{a.gen}/guscio_chip.sv']
 
     def check(ok, text):
@@ -66,6 +69,11 @@ def main():
         check(False, 'a bind in a macro stops')
     except LB.BindError as e:
         check('comes from a macro' in str(e), f'a bind in a macro stops: {e}')
+    try:
+        LB.run('chip', [chip], [tb], 'tb', [], new, sv)
+        check(False, 'a folder with files of another run stops')
+    except LB.BindError as e:
+        check('give a new folder' in str(e), f'a folder with files of another run stops: {str(e)[-45:]}')
     still = [x for x in LB.run('chip', [chip], [tb], 'tb', ['-DSTILL'], os.path.join(a.work, 'still'), sv) if x.startswith(('STILL THERE', 'DOES NOT'))]
     check([x.split()[0] for x in still] == ['STILL', 'DOES', 'DOES'] and 'dut.a' in still[0] and any('dut.st' in x for x in still[1:]),
           'a read inside the chip out of the binds, and $bits() of a register')

@@ -14,7 +14,8 @@ module on_logic #(parameter W = 1) (input clk, input [W-1:0] y, input even);    
 endmodule
 module a__check(input clk, input [7:0] q); only__ports: assert property (@(posedge clk) q != 8'h12) else $display("%0t %m", $time); endmodule
 package helps; function automatic logic odd(input [7:0] x); return ^x; endfunction endpackage
-module calls(input clk, input [7:0] x); parity: assert property (@(posedge clk) helps::odd(x) || x != 8'h12); endmodule
+package alone; class sized #(int W = 1); static function logic low(input [W-1:0] x); return x < 9; endfunction endclass endpackage
+module calls(input clk, input [7:0] x); parity: assert property (@(posedge clk) helps::odd(x) || alone::sized#(8)::low(x) || x != 8'h12); endmodule
 module looks(input clk, input [7:0] x); inner: assert property (@(posedge clk) x != 8'h12) else $display("%0t x", $time); endmodule
 module upward(input clk); up: assert property (@(posedge clk) chip.a != 8'h13) else $display("%0t up", $time); endmodule
 module limit #(parameter LIM = 1) (input clk, input [7:0] q); below: assert property (@(posedge clk) q <= LIM); endmodule
