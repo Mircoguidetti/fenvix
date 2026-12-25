@@ -1,0 +1,8 @@
+module g_div_707000001(input clk, input [15:0] a, b, input [1:0] i, input [1:0][15:0] p, output logic [15:0] y0, y1, y2, y3);
+ wire [15:0] zero = 0, one = 1; wire on = 1; wire off = 1'b0; localparam [15:0] Z = 0, O = 1; wire [15:0] al = a; logic [15:0] r, s; always_ff @(posedge clk) begin r <= a & 16'd3; s <= a & 16'd3; end
+ function automatic [15:0] id(input [15:0] x); return x; endfunction
+ always_comb if (i[1]) y0 = r / {p[i[0]]}; else y0 = b;
+ assign y1 = r / s;
+ always_ff @(posedge clk) y2 <= (a | Z) / {a};
+ always_ff @(posedge clk) y3 <= (p[i[0]] - b + b) / (p[i[0]] * O);
+endmodule

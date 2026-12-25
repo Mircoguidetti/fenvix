@@ -12,7 +12,7 @@ import tempfile
 import types
 from concurrent.futures import ProcessPoolExecutor
 
-HERE = os.path.dirname(os.path.abspath(__file__)); FILES = ("tree.py", "execute.py", "netlist.py", "moment.py", "schedule.py", "graph.py")
+HERE = os.path.dirname(os.path.abspath(__file__)); FILES = ("tree.py", "execute.py", "netlist.py", "moment.py", "schedule.py", "graph.py", "cxx.py", "early.py")
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "casi", "a-caso")]
 sys.setrecursionlimit(20000)
 import check  # noqa: E402

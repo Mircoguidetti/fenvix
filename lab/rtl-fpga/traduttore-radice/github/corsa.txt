@@ -1,31 +1,36 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# fourteenth run (25/12/2026), short: the known circuits (all those that an earlier run has marked are there), the generators of the errors in the C++ of Verilator and the parts of the code changed after the tenth pass. The whole one is corsa_intera.txt
-known
+# fifteenth run (25/12/2026), short: the known circuits, now judged against -O0 too, the new generators p_div, p_mem and p_mid, and the parts of the code changed after the eleventh pass. The whole one is corsa_intera.txt
 plain all
-fuzz 5000 274000000 xa
-fuzz 5000 274100000 xb
-fuzz 5000 274200000 b_wide
-fuzz 5000 274300000 d_part
-fuzz 1600 276200000 p_wide
-fuzz 1600 276300000 p_pos
-fuzz 1600 276400000 p_units
-fuzz 1600 276500000 p_table
-fuzz 1600 274400000 c_gt
-fuzz 1600 274500000 c_gt2
-fuzz 800 274600000 c_gt3
-fuzz 1600 274700000 x_lane
-fuzz 2500 274800000 w_int
-fuzz 1600 274900000 n_wide
-fuzz 1600 275000000 h_idx
-fuzz 1600 275100000 c_small
-fuzz 1600 275200000 garr
-fuzz 1600 275300000 n_tab
-fuzz 2000 275400000 twice
-fuzz 2000 275500000 order
-fuzz 2000 275600000 rare
-fuzz 3000 275700000
-fuzz 2000 275800000 chain
-fuzz 2000 275900000 corners
+known
+fuzz 5000 277000000 xa
+fuzz 5000 277100000 xb
+fuzz 3000 277200000 b_wide
+fuzz 3000 277300000 d_part
+fuzz 6000 277400000 p_div
+fuzz 3000 277500000 p_mem
+fuzz 5000 277600000 p_mid
+fuzz 1600 277700000 p_wide
+fuzz 1600 277800000 p_pos
+fuzz 1600 277900000 p_units
+fuzz 1600 278000000 p_table
+fuzz 1600 278100000 c_gt
+fuzz 1600 278200000 c_gt2
+fuzz 800 278300000 c_gt3
+fuzz 1600 278400000 x_lane
+fuzz 2500 278500000 w_int
+fuzz 1600 278600000 n_wide
+fuzz 1600 278700000 h_idx
+fuzz 1600 278800000 c_small
+fuzz 1600 278900000 garr
+fuzz 1600 279000000 n_tab
+fuzz 2000 279100000 twice
+fuzz 2500 279200000 order
+fuzz 2500 279300000 rare
+fuzz 3000 279400000
+fuzz 2500 279500000 chain
+fuzz 2000 279600000 corners
+fuzz 2000 279700000 mix
+fuzz 2000 279800000 refused
 plain on
-mutants 200 276000000
-graph 1500 276100000
+mutants 200 279900000
+graph 1500 280000000

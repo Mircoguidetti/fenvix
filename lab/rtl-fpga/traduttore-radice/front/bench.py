@@ -15,6 +15,7 @@ import re
 import signal
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "n5-clock", "fnxir2"))
@@ -69,6 +70,7 @@ def runtime(cache):
     return include, os.path.join(folder, "header.h"), lib
 
 
+LARGE_SOURCE = 4 << 20   # bytes of C++
 LARGE = 1024   # elements of a memory that is filled with random values only once
 FLAGS = ["-std=c++17", "-fcoroutines", "-O0", "-fPIC", "-fno-gnu-unique"]
 
@@ -166,7 +168,8 @@ class Reference:
         self.ins, self.outs, self.layout, self.latches = (Layout(x) for x in ([s for _, s in self.inputs], [s for _, s in self.outputs], [net.shape(v) for v in self.state], [net.shape(v) for v in self.unkept]))
         members_of = {n: where[v] for v, n in [*net.inputs.items(), *net.outputs.items()]}
         if None in members_of.values(): raise NoReference("a port is not in the C++ of Verilator")
-        text = LIBRARY % {"files": "\n".join(f'#include "{os.path.basename(f)}"' for f in sorted(glob.glob(os.path.join(folder, "Vt*.cpp")))),
+        files = sorted(glob.glob(os.path.join(folder, "Vt*.cpp"))); files = files if sum(map(os.path.getsize, files)) > LARGE_SOURCE else []   # those of a large circuit are compiled one by one, together
+        text = LIBRARY % {"files": "bool Vt___024root___eval_stl(Vt___024root*, CData);" if files else "\n".join(f'#include "{os.path.basename(f)}"' for f in sorted(glob.glob(os.path.join(folder, "Vt*.cpp")))),
                           "inputs": " ".join(f"in(p, {members_of[n]});" for n, _ in self.inputs), "outputs": " ".join(f"out(p, {members_of[n]});" for n, _ in self.outputs),
                           "state": " ".join(f"out(p, {where[v]});" for v in self.state), "latches": " ".join(f"out(p, {where[v]});" for v in self.unkept), "set": " ".join(f"in(p, {where[v]});" for v in self.state)}
         self.registers = {(v, k): net.shape(v).width for v, k in net.live if v in self.state}
@@ -174,7 +177,11 @@ class Reference:
         path = os.path.join(folder, "bench-" + hashlib.sha1(text.encode()).hexdigest()[:10])
         if not os.path.exists(path + ".so"):   # the same circuit with other periods has the same model
             with open(path + ".cpp", "w") as h: h.write(text)
-            include, header, lib = runtime(cache); run(["g++", *FLAGS, "-include", header, "-shared", f"-I{folder}", *include, path + ".cpp", lib, f"-Wl,-rpath,{os.path.dirname(lib)}", "-o", path + ".so"])
+            include, header, lib = runtime(cache); command = ["g++", *FLAGS, "-include", header, f"-I{folder}", *include]; made = [path + ".cpp"]
+            if len(files) > 1:
+                with ThreadPoolExecutor(2) as pool: list(pool.map(lambda f: run([*command, "-c", f, "-o", f + ".o"]), made := [*made, *files]))
+                made = [f + ".o" for f in made]
+            run([*command, "-shared", *made, lib, f"-Wl,-rpath,{os.path.dirname(lib)}", "-o", path + ".so"])
         try: self.lib = ctypes.CDLL(path + ".so", mode=ctypes.RTLD_LOCAL)
         except OSError as e: raise NoReference("the C++ of Verilator asks for a function that is not there (`import \"DPI-C\"`): " + str(e).split(": ", 1)[-1][:100]) from None
         self.lib.make.restype = ctypes.c_void_p

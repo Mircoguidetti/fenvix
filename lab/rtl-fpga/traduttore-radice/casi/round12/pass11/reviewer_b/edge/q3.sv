@@ -1,0 +1,3 @@
+// top=t clocks=clk=2
+module t(input clk, rst, input [31:0] w, input v, output logic [255:0] h, output logic [31:0] tag, output logic [7:0] key [0:3], output logic [511:0] sh, output logic done); // wide shift registers, bytes order
+ always_ff @(posedge clk) if (rst) begin sh<='0; h<='0; done<=0; tag<=0; foreach (key[i]) key[i]<=8'(i); end else begin if (v) sh<={sh[479:0],w[7:0],w[15:8],w[23:16],w[31:24]}; done<=v&sh[0]; if (done) for (int i=0;i<8;i++) h[32*i+:32]<=h[32*i+:32]+sh[511-32*i-:32]; tag<=^sh[255:0]?h[255:224]^{<<8{w}}:tag+{key[3],key[2],key[1],key[0]}; if (v) {key[0],key[1],key[2],key[3]}<={key[1],key[2],key[3],key[0]^w[7:0]}; end endmodule

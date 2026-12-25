@@ -103,7 +103,8 @@ class Runner:
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
         self.loops, self.turning = [], {}   # the loops that are running: (label, place); {place of a loop: (variables read inside, variables written inside with <=)}
-        self.after = {}       # {variable read here: those that had already been written with = at that moment}
+        self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.steps then}}
+        self.steps, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
         self.elsewhere = set()   # read here, and written before in the text, but on another path
@@ -342,7 +343,7 @@ class Runner:
 
     def seen(self, var):
         self.reads.add(var)
-        if not isinstance(var, Local): self.after.setdefault(var, set()).update(v for v, k in self.kinds.items() if "=" in k and not isinstance(v, Local))
+        if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.steps) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
 
     def array(self, n, st, writing=False):
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
@@ -372,8 +373,10 @@ class Runner:
     def select(self, n, st):
         low = self.expr(n["lsbp"][0], st); (self.pieces.discard if self.g.value(low) is None else self.pieces.add)(id(n["fromp"][0]))   # the index of a loop is a constant too
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
-        if g.value(low) is not None: return g.extract(a, g.value(low), w)
-        wa = g.width(a); beyond = g.highest(low) + w > wa and not (wa >= w and g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]))) and self.strange(n, "bits that may be read past the end of a vector")
+        wa = g.width(a)
+        if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
+            r = g.extract(a, g.value(low), w); return self.unknown(w) if wa > 64 and g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector") else r
+        beyond = g.highest(low) + w > wa and not (wa >= w and g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]))) and self.strange(n, "bits that may be read past the end of a vector")
         wide = g.concat([self.unknown(w), a]) if beyond else g.fit(a, max(w, wa))
         r = g.extract_at(wide, low, w)
         return g.mux(g.op("ult", 1, [low, g.const(wa, g.width(low))]), r, self.unknown(w)) if beyond and g.highest(low) > wa else r   # further on nothing of `a` is left
@@ -562,7 +565,10 @@ class Runner:
         return Log([*log, *(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data), m[a] | n[a]) if a in y else Write(one[1], x[a].address, 0, x[a].data, m[a]) for a in x),
                     *(Write(other[1], y[a].address, 0, y[a].data, n[a]) for a in y if a not in x)]) if x.keys() & y.keys() else None
 
-    def note(self, var, low, w, later): self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
+    def note(self, var, low, w, later):
+        self.steps += 1
+        if not later: self.last[var] = self.steps
+        self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
 
     def assign(self, n, value, st, later):
         t, g = n["type"], self.g
@@ -597,7 +603,7 @@ class Runner:
             log = st.array_later if later else st.array_now
             if not later: st.bound |= {var}
             if later and self.loops: self.unordered.add(var)
-            for _, where in self.loops if later and v is not None else (): self.turning[where][1].add(var)   # with constant indexes a small array is many plain variables for Verilator
+            for _, where in self.loops if later and v is not None and all(x["bitp"][0]["type"] == "CONST" for x in walk(n) if x["type"] == "ARRAYSEL") else (): self.turning[where][1].add(var)   # with constant indexes, in the source, a small array is many plain variables for Verilator; otherwise the writes wait in a queue (`chooseScheme` in V3Delayed.cpp)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written
                 self.partial.add(var)
                 if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")

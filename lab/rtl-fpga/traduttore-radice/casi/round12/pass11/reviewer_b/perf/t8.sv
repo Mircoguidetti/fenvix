@@ -1,0 +1,2 @@
+// top=t
+module t(input clk, go, input [255:0] a,b,m, output logic [255:0] r, output logic busy); logic [257:0] s; logic [7:0] n; logic [255:0] aa; wire [257:0] t1=s+(aa[0]?b:0); wire [257:0] t2=t1+(t1[0]?m:0); always_ff @(posedge clk) if (go&!busy) begin s<=0; n<=0; aa<=a; busy<=1; end else if (busy) begin s<=t2>>1; aa<=aa>>1; n<=n+1; if (n==255) begin busy<=0; r<=t2[257:1]>=m?t2[257:1]-m:t2[256:1]; end end endmodule

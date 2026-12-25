@@ -109,7 +109,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     def outputs_only(options, public):
         """the same with a model made in another way, from the same inputs"""
         other = tempfile.mkdtemp(prefix="front_")
-        try: tree.verilator(files, top, other, defines, options, public=public); return outputs_of(other)
+        try: tree.verilator(files, top, other, defines, options, None, public); return outputs_of(other)
         finally: shutil.rmtree(other, ignore_errors=True)
 
     def shared(found):
@@ -129,7 +129,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         """the differences of a model without public variables, that nobody can look inside of. It may be the only one that never ends or stops the program: then this is what the circuit gets"""
         warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
         if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
-        else: so_far("two answers" if warned and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
+        else: so_far("two answers" if warned and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}, CUSTOMER) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
         found = outputs_only(options, None); model = PLAINEST if options else CUSTOMER; where.append((model, {x[2] for x in found}))
         if found and undefined and clean and not compare(ref, runs=[(9, False, False)])[0]: same = {(x[0], x[2], x[4]) for x in outputs_of(folder, True)}; found = [x for x in found if (x[0], x[2], x[4]) not in same]   # the value of the first model, that comes from one that is not defined: there our state followed its own, and nothing else was different
         if found: lines, text = differences(found, note); so_far("two answers" if warned and net.explained(lines, model) else "unwarned", text)
@@ -142,7 +142,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         for options, public in ((["-O0"], True), ([], False), (["-fno-dfg"], True)):
             other = tempfile.mkdtemp(prefix="front_"); names = lambda xs: {x[2] for x in xs[0]}   # noqa: E731
             try:
-                tree.verilator(files, top, other, defines, options, public=public); second = bench.Reference(other, net, fnx, outside, CACHE); can = second.shows(ref, left)
+                tree.verilator(files, top, other, defines, options, None, public); second = bench.Reference(other, net, fnx, outside, CACHE); can = second.shows(ref, left)
                 if can: left -= can - names(compare(second, sure=True))
                 can = {n for n in left & alone if re.sub(r"\[\d+\]$", "", n) not in second.missing}   # it cannot follow the states chosen at random, but it shows them, and they are different also without
                 if can: left -= can - names(compare(second, runs=[x for x in runs if not x[1]]))
@@ -164,10 +164,11 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
     if ref.hidden: note += "; no states chosen at random, because there is a latch that cannot be read"
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
+    loose = undefined and not (warned and net.explained(unknown, PUBLIC))   # a value that the C++ does not define, and nothing says so
     if found:
         lines, text = differences(found, note)
-        return "no witness" if again and not spoil and net.unwitnessed({x[2] for x in again}) else "different" if again else "two answers" if warned and all(net.explained(names & lines.keys(), model) for model, names in where) else "unwarned", text
-    if undefined and not (warned and net.explained(unknown, PUBLIC)): return "unwarned", f"0 differenze{note}"
+        return "no witness" if again and not spoil and net.unwitnessed({x[2] for x in again}) else "different" if again else "two answers" if warned and all(net.explained(names & lines.keys(), model) for model, names in where) and not loose else "unwarned", text
+    if loose: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
     return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)

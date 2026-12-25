@@ -57,9 +57,45 @@ def case_271003368(x, m, n):
 def case_267101557(x, m, n): return (M if m[x["c"]] else 0) >> x["i"] >> 31   # all without a sign, because m has none
 
 
+def case_274004442(x, m, n):
+    a, b, i, j, e = (x[k] for k in "abije")
+    return int(cat((m[j] & 15, 4), (neg(int(a < b)), 32), (e & 15, 4), (inv(M if a > 77 else 0), 32)) > cat((e & 15, 4), (inv(a if n[i] else 0), 32), (inv(m[0]), 32), (m[i] & 15, 4)))
+
+
+def case_274003210(x, m, n):
+    a, b, i, j, e = (x[k] for k in "abije")
+    return cat((neg(1 if a < b else m[j]), 37), (neg(int(m[i] == m[j])), 32), (m[j] & 7, 3)) ^ cat((m[j] & 63, 6), (neg(n[i]), 32), (e & 3, 2), ((M if a < b else 0) << 7 & M, 32))
+
+
+def case_274001654(x, m, n):
+    a, b, i, v, e = (x[k] for k in "abive")
+    return cat((e & 15, 4), (inv(int(a == b)) if a < b else m[i], 32), (neg(n[i]), 36)) ^ (a | (M if v else 0))
+
+
+def case_274004817(x, m, n):
+    a, b, i, j = (x[k] for k in "abij")
+    return m[j] + ((M if a < b else 0) << 14 & M) ^ cat((a & 15, 4), (inv(m[j]), 32), (a & 15, 4), (inv(m[j] << 8 & M), 32))
+
+
+def case_274800339(x, m, n): return inv(int(x["a0"] < 3)) >> (x["a0"] & 31) >> x["i"]
+
+
+def g_inst_706001135(x, m, n):   # the instance i2: 32 bits, two rounds, b = 3
+    a, c = x["x"] & M, x["c"]; signed = lambda y, w: y - (y >> w - 1 << w)   # noqa: E731
+    if c & 3 == 0: return (a - 3) * 3 & M
+    if c & 3 == 1: return neg(int(((c << 1 ^ 3) << 1 ^ 3) != 2))
+    if c & 3 == 3: return inv(int(c != a)) >> 2 >> 3
+    p, q = (signed(a, 32), signed(a - 3 & M, 32)) if c & 4 else (signed(signed(c, 4) & M | int(a < 3), 32), 0x7fffffff)
+    d = abs(p) // abs(q) * (1 if p * q >= 0 else -1) if q else 0
+    return (p - d * q if q else 0) & M if c & 4 else d & M
+
+
 CASES = {"round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
          "round12/run12/case_268502029.sv": (case_268502029, "register", "o0"), "round12/run13/case_271003368.sv": (case_271003368, "register", "o2"),
-         "round12/run12/case_267101557.sv": (case_267101557, "output", "y1")}
+         "round12/run12/case_267101557.sv": (case_267101557, "output", "y1"),
+         "round12/run14/case_274004442.sv": (case_274004442, "register", "o2"), "round12/run14/case_274003210.sv": (case_274003210, "output", "o1"),
+         "round12/run14/case_274001654.sv": (case_274001654, "output", "o2"), "round12/run14/case_274004817.sv": (case_274004817, "register", "o0"),
+         "round12/run14/case_274800339.sv": (case_274800339, "output", "y4"), "round12/pass11/reviewer_a/g_inst_706001135.sv": (g_inst_706001135, "register", "i2.y1")}
 
 
 def different(name):
@@ -69,7 +105,7 @@ def different(name):
     try:
         tree.verilator([path], top, folders[0]); t = tree.load(folders[0], ([path], top, ())); clocks = check.periods(netlist.clocks_of(t)[0])[0]; fnx, net = netlist.translate(t, clocks)
         tree.verilator([path], top, folders[1], (), ["-O0"], public=True); ref = bench.Reference(folders[1], net, fnx, {net.port(n): x for n, x in clocks.items()}, check.CACHE)
-        where = {net.names[v].split(".")[-1]: v for v in ref.state}; send, start, read, write, outputs = ref.send, ref.start, ref.read_state, ref.write_state, ref.read_outputs; value, busy, count = [0], [False], [0, 0]
+        where = {net.names[v].split(".", 1)[-1]: v for v in ref.state}; send, start, read, write, outputs = ref.send, ref.start, ref.read_state, ref.write_state, ref.read_outputs; value, busy, count = [0], [False], [0, 0]
 
         def state():   # as Verilator has it: this may write it again, without the bits past the width of a register
             busy[0] = True; x = read(); busy[0] = False; return x
@@ -100,7 +136,7 @@ def different(name):
             return x
         ref.send, ref.start, ref.read_state, ref.write_state, ref.read_outputs = sending, starting, reading, writing, showing   # the bench takes the value worked out here for the one of Verilator
         found = [x for seed in (3, 9, 11, 12) for x in bench.compare(ref, net, fnx, seed, 300, set(), False)]
-        return count[0], sum(x[1] == kind and x[2].split(".")[-1] == wanted for x in found), count[1]
+        return count[0], sum(x[1] == kind and x[2].split(".", 1)[-1] == wanted for x in found), count[1]
     finally:
         for f in folders: shutil.rmtree(f, ignore_errors=True)
 

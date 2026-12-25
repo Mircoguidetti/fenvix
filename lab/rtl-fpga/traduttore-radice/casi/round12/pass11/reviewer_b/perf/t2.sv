@@ -1,0 +1,4 @@
+// top=t
+module t #(N=64,P=4)(input clk, rst, fl, input [P-1:0] av, wv, input [P-1:0][79:0] ad, input [P-1:0][5:0] wi, input [P-1:0][31:0] wd, output logic [P-1:0] cv, output logic [P-1:0][79:0] cd, output logic full); typedef struct packed {logic v, d; logic [5:0] x; logic [31:0] r; logic [39:0] pc;} e_t; e_t [N-1:0] rob; logic [5:0] h, t; logic [6:0] n; logic [2:0] na, nc;
+ always_comb begin na='0; for (int i=0;i<P;i++) na+=av[i]; nc='0; cv='0; for (int i=0;i<P;i++) begin cd[i]=rob[h+6'(i)]; if (rob[h+6'(i)].v&&rob[h+6'(i)].d&&nc==i) begin cv[i]=1; nc++; end end full=n>N-P; end
+ always_ff @(posedge clk) if (rst|fl) begin for (int i=0;i<N;i++) rob[i].v<=0; h<=0; t<=0; n<=0; end else begin for (int i=0;i<P;i++) if (wv[i]) begin rob[wi[i]].d<=1; rob[wi[i]].r<=wd[i]; end for (int i=0;i<P;i++) if (cv[i]) rob[h+6'(i)].v<=0; if (!full) for (int i=0;i<P;i++) if (av[i]) rob[t+6'(i)]<={1'b1,1'b0,ad[i][77:0]}; if (!full) t<=t+na; h<=h+nc; n<=n+(full?0:na)-nc; end endmodule

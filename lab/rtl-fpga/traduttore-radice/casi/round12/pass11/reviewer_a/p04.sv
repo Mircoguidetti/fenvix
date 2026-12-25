@@ -1,0 +1,5 @@
+module p04 #(parameter WAYS=8, SETS=64)(input clk, input req, we, input [31:0] addr, input [31:0] wd, input fill, input [127:0] fd, output logic hit, output logic [31:0] rd, output logic [2:0] vic, output logic dirty);
+ typedef struct packed { logic v, d; logic [21:0] tag; } tag_t; tag_t tg [SETS][WAYS]; logic [127:0] dt [SETS][WAYS]; logic [6:0] pl [SETS]; logic [2:0] hw; wire [5:0] ix = addr[9:4];
+ always_comb begin hit = 0; hw = 0; for (int w=0;w<WAYS;w++) if (tg[ix][w].v && tg[ix][w].tag == addr[31:10]) begin hit = 1; hw = 3'(w); end rd = dt[ix][hw][addr[3:2]*32 +: 32]; vic[2] = pl[ix][0]; vic[1] = pl[ix][1 + 32'(vic[2])]; vic[0] = pl[ix][3 + 32'(vic[2:1])]; dirty = tg[ix][vic].d & tg[ix][vic].v; end
+ always_ff @(posedge clk) begin if (req && hit) begin if (we) begin dt[ix][hw][addr[3:2]*32 +: 32] <= wd; tg[ix][hw].d <= 1; end pl[ix][0] <= ~hw[2]; pl[ix][1 + 32'(hw[2])] <= ~hw[1]; pl[ix][3 + 32'(hw[2:1])] <= ~hw[0]; end else if (fill) begin dt[ix][vic] <= fd; tg[ix][vic] <= '{v: 1, d: 0, tag: addr[31:10]}; end end
+endmodule

@@ -1,0 +1,21 @@
+package pk; typedef enum logic [1:0] {S0,S1,S2,S3} st_e; typedef struct packed { logic v; logic [10:0] a; logic [7:0] d; logic [2:0] c; } s_t;
+ function automatic logic [15:0] f0(input logic [15:0] x, y); logic [15:0] r; r = '0; for (int i=0;i<16;i++) if (x[i]) begin r = r ^ (y >> i%8); if (i==8 && y[0]) return ~r; end return r; endfunction
+ function automatic void upd(input s_t x, output s_t y); y = x; y.d = x.d + 1'b1; y.v = ~x.v | (x.c == '0); if (x.a[0]) y.a = x.a ^ '1; endfunction
+endpackage
+module sub #(parameter W=8, D=4, K=1)(input logic clk, rst_n, en, input logic [W-1:0] d, output logic [W-1:0] q, output logic [D-1:0] vld); logic [1:0] dv; always_ff @(posedge clk or negedge rst_n) if (!rst_n) dv<=0; else if (en) dv<=dv+1'b1; logic c2; assign c2=dv[1]; always_ff @(posedge c2 or negedge rst_n) if (!rst_n) q<='0; else q<=q+d+W'(K); always_ff @(posedge clk) vld<={vld[D-2:0],c2}; endmodule
+module t import pk::*; (input logic clk, rst_n, input logic [69:0] i0, input logic [8:0] i1, input logic [64:0] i2, input s_t is_, input logic [3:0] ix, iy, output logic [3:0] oq, output s_t os, output logic [63:0] ox, output logic [7:0] oy);
+ logic [64:0] r0;
+ logic [31:0] r1;
+ logic [69:0] r2;
+ s_t sr, sn; st_e st, stn; logic [32:0] arr [8]; logic [7:0][31:0] pk2; logic [32:0] tb [2][8]; logic [3:0] sq; logic [3:0] sv; int cnt;
+ always_comb begin sn = sr; stn = st; unique case (st) S0: if (1'($signed((4'(st) + 4'(i0[1+:9]))) < $signed(4'(sv)))) stn = S1; S1: begin sn.d = 8'($signed((8'(st[0+:2]) - 8'(r2[iy[3:0]]))) >>> 3'(&33'(r1))); stn = (1'(tb[ix[0]][iy%8]) ^ 1'(i1)) ? S2 : S3; end S2: begin sn.a = sn.a + 11'($signed({10'(sr.d), 7'(is_)}) < $signed((17'(sr.d) - 17'(ix[1+:3])))); if (sn.a[0]) stn = S0; else sn.v = 1'b1; end S3: begin upd(sr, sn); if (1'(&(4'(i2[7+:49]) + 4'(arr[6])))) stn = st_e'(2'(tb[ix[0]][iy%8])); end endcase end
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin st <= S0; sr <= '{v:1'b0, d:8'hc, default:'0}; end else begin st <= stn; sr <= sn; if ((1'(f0(16'(arr[ix%8]), 16'(tb[ix[0]][iy%8]))) & (1'(pk2[2]) << 4'(sr[iy[3:0]])))) sr.c <= (3'(f0(16'(r0[iy[3:0]]), 16'(i0[9+:30]))) ^ 3'(is_.a)); end
+ logic [64:0] r0_n; always_comb begin r0_n = r0; if ((1'(r1) + (1'(is_) ? 1'(sv[iy[1:0]]) : 1'(tb[ix[0]][iy%8])))) r0_n = (1'(f0(16'(is_[iy[3:0]]), 16'(arr[ix%8]))) ? (65'(st) | 65'(arr[6])) : (65'(pk2[2]) & 65'(is_.a))); else for (int i=0;i<8;i++) if (iy == i) r0_n[i] = ~r0_n[i]; end always_ff @(posedge clk or negedge rst_n) if (!rst_n) r0 <= 65'he6cacdee892e29f3; else r0 <= r0_n;
+ logic [31:0] r1_n; always_comb begin r1_n = r1; if (1'(f0(16'(r2), 16'($signed(96'(sq)) > $signed(96'(pk2[2])))))) r1_n = 32'(^(9'(ix) * 9'(sr))); else for (int i=0;i<8;i++) if (iy == i) r1_n[i] = ~r1_n[i]; end always_ff @(posedge clk or negedge rst_n) if (!rst_n) r1 <= 32'hffffffff; else r1 <= r1_n;
+ logic [69:0] r2_n; always_comb begin r2_n = r2; if (((1'(arr[ix%8]) ? 1'(r2) : 1'(iy)) * 1'(64'(i0[ix[3:0]]) < 64'(r1)))) r2_n = 70'(signed'(16'(is_[ix[3:0]]))); else for (int i=0;i<8;i++) if (iy == i) r2_n[i] = ~r2_n[i]; end always_ff @(posedge clk or negedge rst_n) if (!rst_n) r2 <= 70'h2baca2fda442c43366; else r2 <= r2_n;
+ for (genvar g=0;g<8;g++) begin : ga always_ff @(posedge clk) if (!rst_n) arr[g] <= 33'(g); else if (ix == g) arr[g] <= ((33'(pk2[15+:175]) + 33'(arr[6])) >> 2'($signed(2'(sr.d)) >>> 3'(is_))); else if (iy[g%4]) arr[g] <= arr[(g+1)%8] + 33'(100'(r2[0+:27]) < (100'(sr.c) + 100'(r1))); end
+ for (genvar g=0;g<8;g++) begin : gp if (g%2==0) assign pk2[g] = 32'(i1); else assign pk2[g] = pk2[g-1] + 32'(g) + 32'($signed(96'(i2)) < $signed(96'(i2[38+:20]))); end
+ always_comb begin for (int i=0;i<2;i++) for (int j=0;j<8;j++) tb[i][j] = i==0 ? arr[j] : arr[7-j] ^ 33'(j); if (ix[3]) tb[iy[0]][ix%8] = 33'(^1'(st)); end
+ sub #(.W(4), .D(4), .K(0)) u(.clk, .rst_n, .en((1'(signed'(17'(ix))) << 3'(iy))), .d(4'(signed'(~1'(is_.d)))), .q(sq), .vld(sv));
+ always_ff @(posedge clk) if (!rst_n) cnt <= 0; else cnt <= cnt + int'(3'(f0(16'(sr.c), {10'(ix), 6'(sr.d)}))) - 2; assign oq = sq; assign os = sn; assign ox = 64'(is_.d) + 64'(cnt); always_comb begin oy = 8'hff; foreach (oy[i]) begin if (ix[i%4] && (1'(is_.d) + 1'(sr.c))) continue; oy[i] = 1'(iy[3+:1]); end end
+endmodule

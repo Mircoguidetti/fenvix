@@ -52,10 +52,8 @@ class Schedule:
             for x in s.assigned: self.placed.setdefault(x, set()).add(k)
         for x in self.writers:
             y = re.sub(DELAYED + r"[A-Za-z0-9_]*?__(?=\w)", r"\1", x)
-            while True:
-                self.families.setdefault(y, set()).add(x); shorter = re.sub(r"(_\d+|__v\d+)$", "", y)
-                if x == y or shorter == y: break
-                y = shorter
+            if x != y: y = re.sub(r"_\d+$", "", y)   # V3SharedTmps.h puts one number after the name, always: the `q_1` of the source is another variable, whose copy is `__Vdly__q_1_7`
+            self.families.setdefault(y, set()).add(x)
 
     def follow(self, stmts, functions):
         """the functions called one after the other, under the conditions that say what has started"""

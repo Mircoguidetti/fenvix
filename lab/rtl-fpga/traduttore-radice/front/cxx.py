@@ -93,7 +93,10 @@ class Reader:
         if t == "ARRAYSEL": self.value(n["fromp"][0]); self.need(n, self.value(n["bitp"][0]), 32, True); return self.element(n)
         if t == "WORDSEL":
             x, k = n["fromp"][0], n["bitp"][0]; self.need(n, self.value(k), 32, True); right = self.past.get(x.get("varp"), ALL) if k["type"] != "CONST" or T.number(k) == (self.width(x) - 1) // 32 else ALL; self.spilled |= right < ALL
-            end = self.last(x["varp"]) if right == ALL and x["type"] == "VARREF" and k["type"] == "CONST" and T.number(k) == (self.width(x) - 1) // 32 and x["varp"] not in self.stale else 32
+            end = 32
+            if right == ALL and k["type"] == "CONST" and T.number(k) == (self.width(x) - 1) // 32:
+                if x["type"] == "VARREF" and x["varp"] not in self.stale: end = self.last(x["varp"])
+                if x["type"] == "ARRAYSEL": end = self.width(x) % 32 or 32   # an element of a memory: nothing past its width is ever written there without a note
             return "u", 0, (1 << min(end or 32, 32)) - 1, right
         if t == "CCAST":
             v = self.value(n["lhsp"][0]); s = n["size"]
@@ -138,7 +141,7 @@ class Reader:
     def shift(self, n, t, a, b):
         if "w" in (a[0], b[0]): return self.kind(n)
         self.need(n, b, 32); k, low, high, right = a; first, last = (max(0, min(x, 63)) for x in (b[1], b[2])); last = min(last, max(self.width(n), 1) - 1); first = min(first, last)
-        if t == "SHIFTL": return self.made(n, k, min(low << last, low), high << last, right) if k != "u" or self.width(n) > 32 else (k, 0, FULL[k][1], right)
+        if t == "SHIFTL": return self.made(n, k, min(low << last, low), high << last, right) if k != "u" or self.width(n) > 32 or high << last <= FULL[k][1] else (k, 0, FULL[k][1], right)
         return k, min(low >> last, low >> first), high >> first, right if right == ALL else max(0, right - last)
 
     def other(self, n, sides=None):

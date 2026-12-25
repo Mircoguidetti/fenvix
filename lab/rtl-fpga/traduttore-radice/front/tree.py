@@ -8,6 +8,7 @@ import resource
 import shutil
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 import cxx
 
@@ -27,9 +28,9 @@ class NoReference(Exception):
 
 def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", "V3Active", "V3Sched", "V3Cast"), public=True):
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
-    turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if there are none: many GB for a large circuit).
+    turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if it is empty: many GB for a large circuit; no tree if it is None).
     public None: the options that somebody who only wants a fast model would give"""
-    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "6" if p == "V3LinkWith" else "3")] if passes else ["--dumpi-tree-json", "9"]
+    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "6" if p == "V3LinkWith" else "3")] if passes else [] if passes is None else ["--dumpi-tree-json", "9"]
     cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *(OPTIONS if public else OPTIONS[1:] if public is False else OPTIONS[1:-1]), *options, *dumps, "--top-module", top, "--prefix", "Vt",
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
@@ -96,13 +97,6 @@ def forgotten(t, n):
     return t.forgotten.get(n.get("loc"))
 
 
-def itself(t):
-    """the places of the divisions, in the source, with the same signals above and below, that are not in the tree any more: Verilator has seen that they divide a value by itself, and has made 1 of them. A division by a wire that never changes goes away too, but nothing is wrong there"""
-    early = dumped(t.folder, "linkwith"); fixed = {x["addr"] for x in walk(early) if x["type"] == "VAR" and (x.get("isParam") or x.get("varType") == "GENVAR")}
-    used = lambda n: {y.get("varp") for y in walk(n) if y["type"] == "VARREF"} - fixed   # noqa: E731
-    return {x["loc"] for x in walk(early) if x["type"] in ("DIV", "DIVS") and used(x["rhsp"][0]) and used(x["rhsp"][0]) == used(x["lhsp"][0])} - {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}
-
-
 def children(n):
     for v in n.values():
         if isinstance(v, list):
@@ -113,7 +107,9 @@ def children(n):
 def walk(n):
     """a node and all those inside it, in the order of the text"""
     stack = [n]
-    while stack: x = stack.pop(); yield x; stack += [*children(x)][::-1]
+    while stack:
+        x = stack.pop(); yield x
+        stack += [y for v in x.values() if v.__class__ is list for y in v if y.__class__ is dict][::-1]   # as `children`, written here because it is run millions of times
 
 
 def place(n):
@@ -133,7 +129,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = tables = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = None   # what is worked out only when it is needed
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""
@@ -163,20 +159,19 @@ class Tree:
     def doubts(self):
         """{(line, what): (models, names)}: where the C++ of Verilator is not worth what its tree says (cxx.py), in the model of a customer, in the same one without optimizations and in the one with public variables"""
         if self.unsure is None:
-            self.unsure, self.tables = {}, {}
+            self.unsure, self.after = {}, {}
             if not self.source: return self.unsure
-            for model, options in (("", ()), ("only with public variables", None), ("only with -O0", ["-O0"])):
-                if options is None: t = last(self.folder)
-                else:
-                    loops, t = customer(*self.source, options, not model)
-                    if not model: self.left = loops
-                left = {x["loc"] for x in t.at.values() if x["type"] == "DIVS"}; self.tables[model] = lambda place, left=left: place not in left
+            with ThreadPoolExecutor(2) as pool: other = pool.submit(customer, *self.source, ["-O0"], False); self.left, t = customer(*self.source); plainest = other.result()[1]
+            for model, t in (("", t), ("only with public variables", last(self.folder)), ("only with -O0", plainest)):
+                self.after[model] = {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}, any(x["type"] == "VARREF" and x["name"].startswith("CONSARRAY_") for x in t.at.values())
                 for x, names in cxx.Reader(t).bad.items(): models, found = self.unsure.setdefault(x, ([], set())); models.append(model); found |= names
         return self.unsure
 
-    def tabled(self, place):
-        """the models of Verilator (as in `doubts`) where the signed division at this place is not in the C++ any more: a table has taken its place, or a constant"""
-        self.doubts(); return {model for model, gone in self.tables.items() if gone(place)}
+    def gone(self, place, table=False):
+        """the models of Verilator (as in `doubts`) that may not have in their C++ a division that is at this place in the source and in this tree. When the place is more than one division (an instance for each
+        value of the parameters) and some are left, nobody can say which: it may be any of them. table: only where a table may have taken its place"""
+        self.doubts(); many = sum(x["type"] in ("DIV", "DIVS") and x["loc"] == place for x in self.at.values()) > 1
+        return {model for model, (left, tables) in self.after.items() if place not in left or many and (tables or not table)}
 
     def struct(self, d):
         while d.get("type") in SKIPPED: d = self.at.get(self.below(d), {})

@@ -1,0 +1,4 @@
+// top=t
+module t(input clk, rst, ld, input [1599:0] d, output logic [1599:0] q, output logic [4:0] n); typedef logic [4:0][4:0][63:0] st_t; st_t s; localparam int R[25]='{0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14};
+ function automatic st_t rnd(input st_t a, input [4:0] r); logic [4:0][63:0] c,e; st_t b; for (int x=0;x<5;x++) c[x]=a[0][x]^a[1][x]^a[2][x]^a[3][x]^a[4][x]; for (int x=0;x<5;x++) e[x]=c[(x+4)%5]^{c[(x+1)%5][62:0],c[(x+1)%5][63]}; for (int y=0;y<5;y++) for (int x=0;x<5;x++) a[y][x]^=e[x]; for (int y=0;y<5;y++) for (int x=0;x<5;x++) b[(2*x+3*y)%5][y]=(a[y][x]<<R[5*y+x])|(a[y][x]>>(64-R[5*y+x])); for (int y=0;y<5;y++) for (int x=0;x<5;x++) rnd[y][x]=b[y][x]^(~b[y][(x+1)%5]&b[y][(x+2)%5]); rnd[0][0]^=64'h8000000080008081>>r; endfunction
+ always_ff @(posedge clk) if (rst) begin s<='0; n<=0; end else if (ld) begin s<=s^d; n<=0; end else if (n<24) begin s<=rnd(s,n); n<=n+1; end assign q=s; endmodule

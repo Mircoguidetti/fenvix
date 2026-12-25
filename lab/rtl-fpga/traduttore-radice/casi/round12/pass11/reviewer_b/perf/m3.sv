@@ -1,0 +1,2 @@
+// top=t
+module t #(N=32,W=32)(input clk, rst, input [N-1:0] push, pop, input [W-1:0] d, output logic [N-1:0][W-1:0] q, output [N-1:0] e); for (genvar i=0;i<N;i++) begin : f logic [W-1:0] m[8]; logic [3:0] w,r; assign e[i]=w==r; assign q[i]=m[r[2:0]]; always_ff @(posedge clk) if (rst) begin w<=0; r<=0; end else begin if (push[i]) begin m[w[2:0]]<=d+i; w<=w+1; end if (pop[i]&~e[i]) r<=r+1; end end endmodule

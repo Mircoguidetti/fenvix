@@ -1,0 +1,3 @@
+// top=t
+module t #(parameter N=4)(input clk, rst_n, input [N-1:0] irq, ack, input [N-1:0][2:0] prio, input [2:0] th, output logic [2:0] id, output logic v, output logic [N-1:0] pend); typedef struct packed {logic v; logic [2:0] p; logic [2:0] id;} n_t; n_t [2*N-1:1] tr; // tournament tree in one packed array
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) pend<='0; else pend<=(pend|irq)&~ack; for (genvar i=0;i<N;i++) assign tr[N+i]='{v:pend[i]&&prio[i]>th,p:prio[i],id:3'(i)}; function automatic n_t mx(n_t a,b); return (b.v&&(!a.v||b.p>a.p))?b:a; endfunction for (genvar i=1;i<N;i++) assign tr[i]=mx(tr[2*i],tr[2*i+1]); assign {v,id}={tr[1].v,tr[1].id}; endmodule

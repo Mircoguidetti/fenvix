@@ -21,7 +21,8 @@ def one(row):
     files, top, reset, clock, defines, expected = row; paths = [os.path.abspath(os.path.join(FOLDER, f)) for f in files.split(",")]
     resets = None if not reset else [] if reset == "-" else reset.split(",")
     found = check.apart(100, paths, top, resets if clock else None, clock or None, [d for d in defines.split("|") if d])
-    if expected == "written over":   # Verilator writes past the end of a wide vector, over its other variables: the witness is a copy of its library that does not
+    if expected == "written over":   # Verilator writes past the end of a wide vector, over its other variables: the witness is a copy of its library that does not. The note has to be there all the same
+        if "where Verilator writes over its other variables" not in found[1]: return "written over, without a note", *found[1:]
         done = subprocess.run([sys.executable, "-I", os.path.join(HERE, "guarded.py"), f"{paths[0]}:{top}"], capture_output=True, text=True, timeout=600)
         return ("different also when Verilator does not write over its variables", (done.stdout or done.stderr[-300:]).strip(), found[2]) if done.returncode else (expected, *found[1:])
     if found[0] != "no witness": return found
