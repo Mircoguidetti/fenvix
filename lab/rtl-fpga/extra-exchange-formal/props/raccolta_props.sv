@@ -89,6 +89,7 @@ module raccolta_props #(
     end
   always_comb if (go && !open_[S.lot]) assume (out[S.lot] < q_max);
   // progress: [n] the last step of a lot started n cycles ago; complete lots not yet gone out; cycles in a row in which one could have a line at the port and has not
+  logic [2*DT+2:1][LB-1:0] h_lot; always_ff @(posedge clk) h_lot <= {h_lot[2*DT+1:1], S.lot};
   logic [2*DT+2:0] h_last; always_comb h_last[0] = go && S.last; always_ff @(posedge clk) h_last[2*DT+2:1] <= rst ? '0 : h_last[2*DT+1:0];
   logic [3:0] ready; logic [1:0] still;
   always_ff @(posedge clk) begin ready <= rst ? 4'd0 : ready + 4'(partito_v) - 4'(txd && tx_ultima); still <= rst || ready == 0 || tx_v ? 2'd0 : still + 2'd1; end
@@ -105,7 +106,6 @@ module raccolta_props #(
   end
   always_comb if (started && good_q && !h_pop) assume (testa[wn] == h_q);
   logic got, know, full; logic [15:0] idx, val, tc_; logic [31:0] tk; logic [7:0] trow; logic [4:0] tpar; logic [LB-1:0] tl; logic [2:0] bef;   // bef: whole copies of tl to come out first
-  wire part_l = partito_v && partito_l == tl;
   always_ff @(posedge clk)
     if (rst) begin got <= 1'b0; know <= 1'b0; end
     else begin
@@ -129,7 +129,7 @@ module raccolta_props #(
     end
     if (n_passi == 0) a_none: assert (vuota && !tx_v && !partito_v && x_togli == 0);
     if (run && !prep_inizio && n_passi != 0 && (ahead > 0 || (ahead == 0 && land > S.when_))) a_go: assert (go);     // it does not wait: a step starts as soon as its XSEND has landed
-    a_part: assert (partito_v == h_last[2*DT+2]);                                                      // and its lot is complete 2 DT + 2 cycles after the last step
+    a_part: assert (partito_v == h_last[2*DT+2] && (!partito_v || partito_l == h_lot[2*DT+2]));                                                      // and its lot is complete 2 DT + 2 cycles after the last step
     a_out: assert (still <= 2'd1);                                                                    // a complete lot goes out: with the port free, no two cycles without a line
     a_lag: assert (ahead >= -3'sd1 && ahead <= 3'sd1);
     if (w_st) a_stable: assert (tx_v && now == was);
@@ -180,8 +180,8 @@ module raccolta_props #(
       i_open: assert (open_ == (begun & ~over));
     end else i_none: assert (open_ == 0 && ahead == 0 && land == 0);
     for (int l = 0; l < NLOT; l++) assert (5'(out[l]) == held[l] && out[l] <= q_max);
-    for (int d = 1; d <= 2*DT; d++) assert (h_last[d] == (dut.passo[d].v && dut.passo[d].ultimo));
-    i_last: assert (h_last[2*DT+1] == (dut.a_v && dut.a_ultimo));
+    for (int d = 1; d <= 2*DT; d++) assert (h_last[d] == (dut.passo[d].v && dut.passo[d].ultimo) && (!dut.passo[d].v || h_lot[d] == dut.passo[d].lotto));
+    i_last: assert (h_last[2*DT+1] == (dut.a_v && dut.a_ultimo) && (!dut.a_v || h_lot[2*DT+1] == dut.a_lotto));
     for (int i = 0; i < NF; i++) if (in_[i]) assert (named[dut.fl[i][LB-1:0]]);
     for (int d = 1; d <= 2*DT; d++) if (dut.passo[d].v) assert (named[dut.passo[d].lotto]);
     if (dut.a_v) i_na: assert (named[dut.a_lotto]);

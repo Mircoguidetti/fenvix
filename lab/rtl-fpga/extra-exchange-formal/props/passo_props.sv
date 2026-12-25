@@ -86,13 +86,19 @@ module passo_props #(
   logic [7:0] idle; logic ran;                         // cycles since the last one emitted
   always_ff @(posedge clk) begin idle <= rst || via || stato != CORSA ? 8'd0 : idle + 8'(idle != '1); ran <= !rst && stato == CORSA && (ran || via); end
   wire [23:0] W = A[we]; wire w_in = 32'(we) < 32'(n_agenda);
-  logic all_in; always_comb begin                     // nothing to wait for, for the cycle (jp, t)
+  logic all_in; always_comb begin                     // nothing to wait for, for the next cycle to emit: cycle t of period per (ISA-v4 5.2, 5.4: only what has its deadline in the cycles up to t)
     all_in = 1'b1;
     for (int e = 0; e < NAG; e++) if (e < 32'(n_agenda)) begin
-      if (A[e][22]) begin if (8'(emi[lot_(A[e])] - crd[lot_(A[e])]) >= 8'(q_max)) all_in = 1'b0; end
-      else if (A[e][23] ? !fermi && ent[lot_(A[e])] < jp + 8'd2 : ent[lot_(A[e])] < jp + 8'd1) all_in = 1'b0;
+      if (A[e][22]) begin if (A[e][15:0] == t && 8'(emi[lot_(A[e])] - crd[lot_(A[e])]) >= 8'(q_max)) all_in = 1'b0; end
+      else if (A[e][15:0] <= t && (A[e][23] ? !fermi && ent[lot_(A[e])] <= per : ent[lot_(A[e])] < per)) all_in = 1'b0;
     end
     if (ha_fermata && fer < per) all_in = 1'b0;
+  end
+  // the start and the end of a run, cycle by cycle
+  logic pi_q, pf_q, pf_qq, at_q; logic [7:0] in_prep, in_scolo, scolo_q; logic [31:0] fatti_q;
+  always_ff @(posedge clk) begin
+    pi_q <= prep_inizio_d && !rst; pf_q <= prep_fine_d && !rst; pf_qq <= pf_q && !rst; at_q <= attivo_d && !rst; fatti_q <= rst ? '0 : fatti; scolo_q <= in_scolo;
+    in_prep <= rst || stato != PREP ? 8'd0 : in_prep + 8'(in_prep != '1); in_scolo <= rst || stato != SCOLO ? 8'd0 : in_scolo + 8'(in_scolo != '1);
   end
   logic [7:0] ready; always_ff @(posedge clk) ready <= rst || stato != CORSA || !all_in || via ? 8'd0 : ready + 8'd1;
   logic [15:0] wq; logic rv_q, cf_q, all_q, all_state; always_ff @(posedge clk) begin wq <= word[j[0]]; rv_q <= racc_vuota; cf_q <= cons_ferma; all_state <= all_q; end
@@ -113,6 +119,10 @@ module passo_props #(
     if (stato == FERMO && stato_q == SCOLO) a_drained: assert (rv_q && cf_q && all_state);            // every state lot of a closed Vcycle is in
     a_ap: assert (stato == FERMO || j - j_ap <= 32'd1);
     a_ready: assert (ready <= 8'(NAG) + 8'(HMAX) + 8'd4);                                             // it does not wait without a reason
+    if (stato_q == SCOLO && 32'(scolo_q) >= DP + L + HMAX + 4 && rv_q && cf_q && all_state) a_stops: assert (stato == FERMO);      // it stops as soon as everything is in
+    a_starts: assert ((stato != PREP || in_prep < 8'd4) && prep_inizio == pi_q && prep_inizio == (stato == PREP && stato_q == FERMO) && pf_qq == (stato == CORSA && stato_q == PREP));      // 4 cycles of preparation; the cores see its first and its last one
+    a_on: assert (attivo == at_q && (attivo || stato == FERMO) && (stato != FERMO || !attivo || stato_q != FERMO));
+    a_numbers: assert (fatti - fatti_q == 32'(closes) && v_n == 3'(par[wl] - crd[wl]));               // for the host
     a_delay: assert (av_d == h_via[DP-1] && fine_d == h_fine[DP-1] && j_ap_su == h_cl[DP]);           // to the cores
     a_land: assert (atterra == h_via[DP+L] && atterra_fine == h_fine[DP+L]);                         // to raccolta
     a_active: assert (attivo || stato == FERMO || stato == PREP);
@@ -132,15 +142,17 @@ module passo_props #(
   logic signed [LB+3:0] owed; always_comb begin owed = '0; for (int l = 0; l < NLOT; l++) if (arr[l] && sta[l]) owed = owed + $signed((LB+4)'(jp - ent[l])); end
   function automatic logic [7:0] pass(input int e); pass = per + 8'(dut.avanti) + 8'(32'(dut.ia) > e); endfunction       // times that the agenda has gone past entry e in this run
   always_comb if (started) begin
-    i_prep: assert (stato != PREP || dut.pcnt <= 16'd3);
+    i_prep: assert (stato != PREP || (dut.pcnt <= 16'd3 && 16'(in_prep) == dut.pcnt));
+    i_quasi: assert (dut.quasi == (stato == PREP && dut.pcnt == 16'd2) && pf_q == (stato == PREP && dut.pcnt == 16'd3));
+    if (stato != SCOLO) i_out: assert (in_scolo == 0 || stato_q == SCOLO);
     if (stato == PREP && dut.pcnt != 0) i_fresh: assert (per == 0 && j == j0 && j_ap == j && t == 0 && nt == 0 && !dut.da_chiudere && dut.n_corsa == 0 && dut.r_j == 0);
     if (stato == PREP || stato == FERMO) i_still: assert (dut.r_j == 0 && j_ap == j && par == emi);
     if (busy) begin
       i_count: assert ((dut.r_j == 0 || j != j0) && dut.n_corsa == j - j0 && j - j0 <= 32'd100 && per == jp + 8'(dut.da_chiudere) && nt == t && t < vcpl && (!dut.da_chiudere || t == 0));
-      i_closed: assert (stato == CORSA ? j - j0 < n_vcycle : !dut.da_chiudere);
+      i_closed: assert (stato == CORSA ? j - j0 < n_vcycle : !dut.da_chiudere && j != j0);
       if (stato == CORSA) for (int i = 0; i < DP; i++) if (dut.r_j[i]) assert (32'(t) <= i + 1 && (!dut.da_chiudere || i >= 2));
       if (stato == SCOLO) begin
-        i_scolo: assert (32'(dut.s_cnt) <= NS);
+        i_scolo: assert (32'(dut.s_cnt) <= NS && (32'(in_scolo) >= NS ? dut.s_cnt == 0 : 32'(dut.s_cnt) == NS - 32'(in_scolo)));
         for (int i = 0; i < DP; i++) if (i < 32'(el)) assert (!dut.r_j[i]);
         for (int i = 0; i < DP + L; i++) if (i < 32'(el)) assert (emi_l[i] == emi);
       end

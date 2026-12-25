@@ -269,6 +269,7 @@ for _job, _file, _list in [
         ("empty", "&& !in_viaggio && !a_v && !b_v;", "&& !in_viaggio && !a_v;", "a_empty", 12),
         ("run-number", "tx_corsa <= ft[LB+HB+32 +: 16];", "tx_corsa <= corsa;", "a_k", 16),
         ("none", "assign vuota = (n_passi == 0 || (rel == 0 && ta == 0))", "assign vuota = ((rel == 0 && ta == 0))", "a_none", 8),
+        ("part-lot", "assign partito_l = b_lotto;", "assign partito_l = '0;", "a_part", 14),
         ("go", "(rel == 0 && ta > p_quando)", "(rel == 0 && ta > p_quando + 16'd1)", "a_go", 10),
         ("part", "a_v <= p.v && !rst;", "a_v <= p.v && p.riga == 0 && !rst;", "a_part", 14),
         ("out", "wire  c_e = fw != fr;", "wire  c_e = 1'b0;", "a_out", 14)]),
@@ -305,9 +306,14 @@ for _job, _file, _list in [
         ("ready", "else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;", "", "a_ready", 30),
         ("active", "attivo <= attivo_d;", "attivo <= av_d;", "a_active", 14),
         ("delay", "r_via[(DP > 1 ? DP : 2) - 2]);", "r_via[DP - 1]);", "a_delay", 14),
-        ("land", "assign atterra = r_via[D-1];", "assign atterra = r_via[D-2];", "a_land", 18)])]:
+        ("land", "assign atterra = r_via[D-1];", "assign atterra = r_via[D-2];", "a_land", 18),
+        ("ready-next", "wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;", "wire blocca = agenda_c && (avanti == 2'd0 && voce[15:0] == t || avanti == 2'd1 && !da_chiudere && e_ingresso && !lib_attesa);", "a_ready", 34),
+        ("stops", "else if (racc_vuota && cons_ferma && attesi == 0) stato <= FERMO;", "else if (1'b0) stato <= FERMO;", "a_stops", 34),
+        ("starts", "pcnt == 16'(NPREP - 3);", "pcnt == 16'(NPREP - 2);", "a_starts", 12),
+        ("on", "assign attivo_d = !rst && (stato != FERMO || avvio);", "assign attivo_d = !rst && stato != FERMO;", "a_on", 10),
+        ("numbers", "fatti <= fatti + 1;", "fatti <= fatti + 2;", "a_numbers", 16)])]:
     for _name, _old, _new, _exp, _depth in _list:
         fault(_job, _name, _file, _old, _new, _exp, depth=_depth, engine="smtbmc yices")
-fault("consegna-go", "leave", "fnx4_consegna.sv", "if (riguarda) chiuso[i] <= 1'b0;", "if (1'b0) chiuso[i] <= 1'b0;", "a_t_leave", depth=40, engine="abc bmc3")
+fault("consegna-go", "leave", "fnx4_consegna.sv", "assign ce[i] = quanti[i] != 0;", "assign ce[i] = quanti[i] > 3'd1;", "a_t_leave", depth=26, engine="abc bmc3")
 fault("consegna-go", "credit", "fnx4_consegna.sv", "cr_v <= cc[LB];", "cr_v <= 1'b0;", "a_t_credit", depth=20, engine="smtbmc yices")
 fault("consegna-bmc", "word-row", "fnx4_consegna.sv", "HB'(pu[9:0]));", "HB'(0));", "a_word", depth=16, options="skip 15\n", engine="smtbmc --nopresat bitwuzla")
