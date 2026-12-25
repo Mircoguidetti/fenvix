@@ -1,0 +1,57 @@
+# The UVM reference bench on the generated wrapper of the 6-core chip with its 7 faults (docs/rtl-fpga/uvm-bench-wrapper/PIANO.md, proof 4c).
+# One free machine for each number of agents, 8 runs each, at most 4 machines. Starts only when the trigger file changes on this branch.
+# The chip Verilog has no license: it is downloaded on the machine and never printed or uploaded; the log has verdicts, counts and hashes.
+name: uvm-bench-wrapper
+on:
+  push:
+    branches: [claude/project-thread-at7v8s]
+    paths:
+      - lab/rtl-fpga/uvm-bench-wrapper/ci-trigger.txt
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  faults:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        agents: [1, 2, 4, 8]
+    env:
+      DEST: /home/runner/strumenti
+      FNX_STRUMENTI: /home/runner/strumenti
+      DEMO: /home/runner/parendi
+      B: lab/rtl-fpga/uvm-bench-wrapper
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # common.sh reads two older commits
+      - name: packages and disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q autoconf bison clang lld llvm python3-venv make g++ perl > /dev/null
+          python3.11 --version || { sudo add-apt-repository -y ppa:deadsnakes/ppa > /dev/null && sudo apt-get install -y -q python3.11 > /dev/null; }
+          python3.11 --version; free -g; nproc
+      - name: tools
+        run: bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
+      - name: chips and wrapper (the random comparison is done apart, on the same wrapper)
+        run: |
+          bash $B/chips.sh "$HOME/w"
+          python3 -I lab/rtl-fpga/uvm-reference-bench/sw/make_hex.py "$HOME/w/t6_3.hex" 6 3
+          bash $B/wrapper.sh "$HOME/w" fault 0
+      - name: builds
+        run: |
+          bash $B/build.sh "$HOME/w" fault chip uvm "$HOME/w/b-fault-uvm"
+          bash $B/build.sh "$HOME/w" fault wrapper uvm "$HOME/w/b-wrapf-uvm"
+      - name: runs
+        run: |
+          L="$(bash $B/lists.sh faults | grep '^${{ matrix.agents }} ')"
+          bash $B/runs.sh "$HOME/w/b-fault-uvm" "$HOME/w/t6_3.hex" <<< "$L"
+          sed 's/^/chip /' "$HOME"/w/b-fault-uvm/lines/*
+          SHOW=1 LIMIT=18000 bash $B/runs.sh "$HOME/w/b-wrapf-uvm" "$HOME/w/t6_3.hex" <<< "$L"
+      - name: comparison
+        if: always()
+        run: python3 -I $B/compare.py "$HOME/w/b-fault-uvm" "$HOME/w/b-wrapf-uvm" 8
