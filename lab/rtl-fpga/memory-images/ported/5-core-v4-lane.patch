@@ -1,3 +1,18 @@
+diff --git a/docs/rtl-fpga/contratti/ISA.md b/docs/rtl-fpga/contratti/ISA.md
+index b772a183c937b6f8b56f7b75b96d5b58ab4bd54b..fc7a53db77100aca674a551285dfc1a57d1f3762 100644
+--- a/docs/rtl-fpga/contratti/ISA.md
++++ b/docs/rtl-fpga/contratti/ISA.md
+@@ -225,8 +225,8 @@ ci sono le sezioni `IMAGES`, `LOADABLE` e `DERIVED`; `fnxm_carica` rifiuta quei
+ 
+ ## 9. Cambi di versione
+ 
+-**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini non cambia niente. **Che cosa c'è già (25/12/2026):** 101 e 102, nei compilatori e nei
+-modelli delle fasi 2 e 3. Le versioni 104 e 105, la corsia, l'UVM e l'host arrivano con l'innesto dopo: fino ad allora si fermano davanti a un'immagine.
++**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini i valori non cambiano. Cambiano due cose, solo nelle versioni 4 e 5
++(`ISA-v4.md` §6): per depositare in una memoria il programma deve dire che si può (`loadable`), e il ripristino vuole tutti i registri.
+ 
+ **Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
+ sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
 diff --git a/docs/rtl-fpga/corsia-v4/CORSIA-v4.md b/docs/rtl-fpga/corsia-v4/CORSIA-v4.md
 index 08eef2b50ce1ac9ef4976f42a69a22b48d5d995f..a0a2a3db4e2a254b5fa661a7c9aacdc3d17bbf8f 100644
 --- a/docs/rtl-fpga/corsia-v4/CORSIA-v4.md
@@ -30,9 +45,15 @@ index 08eef2b50ce1ac9ef4976f42a69a22b48d5d995f..a0a2a3db4e2a254b5fa661a7c9aacdc3
  | K3 | per posto: parole ≤ Pc, durata ≤ VCPL. Per core normale: come in v4 | 3 |
  | K4 | il posto s scrive solo nel banco 8 + s | 2 |
 diff --git a/docs/rtl-fpga/isa-v4/ISA-v4.md b/docs/rtl-fpga/isa-v4/ISA-v4.md
-index c5b02f37e936b37619ad8c19c207b5e9831ad3b5..c9c2d07739830effe233c1bcbd04f79e6972dc8c 100644
+index c5b02f37e936b37619ad8c19c207b5e9831ad3b5..272b31816232a728b99e65933cd39cc9f641b3d0 100644
 --- a/docs/rtl-fpga/isa-v4/ISA-v4.md
 +++ b/docs/rtl-fpga/isa-v4/ISA-v4.md
+@@ -1,4 +1,4 @@
+-# Contratto ISA del motore, versione 4 (revisione 4.2): due Vcycle in volo (23/12/2026)
++# Contratto ISA del motore, versione 4 (revisione 4.3): due Vcycle in volo (24/12/2026)
+ 
+ Stato: **proposta scritta e provata su un modello e, per V = 1, su un core RTL in simulazione; non ancora adottata** (revisione: §14; cambi: §15). Il core e il modello C++ di oggi seguono la
+ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
 @@ -329,7 +329,7 @@ periodo j:
    ogni FPGA** il numero dell'ultima corsa dell'host (0 la prima volta): una FPGA non ancora partita lo confronta con
    quello dei lotti, e con un numero qualunque butterebbe quelli buoni.
@@ -79,6 +100,18 @@ index c5b02f37e936b37619ad8c19c207b5e9831ad3b5..c9c2d07739830effe233c1bcbd04f79e
  | 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); costo delle `XRCV` misurato, 1,7-3,6 % invece di 0,6 %, con la regola di dividere i valori fra i core (§9, §12); lo scambio dentro la macchina è quello con i core di arrivo veri, non i 381-788 cicli di `scambio-a2.txt`, che li mette a caso (§9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e la media delle `XRCV`, quindi per §9 non vale più (anche dove il suo `LEGGIMI.md` dice "i conti di §9"). Avviso: nessun altro lavoro usa questo contratto oggi (lo dice il coordinatore, 22/12); il cambio gli arriva con la consegna |
  | 4.2 | 23/12/2026 | **solo testo, nessuna regola** (§9): dove finiscono gli invii è misurato sul Rocket a 64 core; aggiunto il guadagno sulla v2 che manda durante il calcolo con i calendari completi; il confronto con i numeri stimati si chiama ora `CONFRONTO-D4-stime.md`. Il campo `isa` resta 4 |
 +| 4.3 | 24/12/2026 | **memorie riempite da file** (§6 punti 3, 4 e 5, §8): campo `loadable`, senza il quale una memoria non si può depositare; `isa` = 104 per i programmi con immagini; il ripristino vuole tutti i registri. Un programma senza immagini resta `isa` = 4 e gira come prima; per depositare in una memoria va riscritto con `loadable` |
+diff --git a/lab/rtl-fpga/core-v4-shell/banco/specchio.py b/lab/rtl-fpga/core-v4-shell/banco/specchio.py
+index ed365a7d3f6597887ae40ecf304b7c522d071d57..df272f4c9903306a0e9d1631138fdcd217fe6cf6 100644
+--- a/lab/rtl-fpga/core-v4-shell/banco/specchio.py
++++ b/lab/rtl-fpga/core-v4-shell/banco/specchio.py
+@@ -43,6 +43,7 @@ def raddoppia(doc, istr):
+         d['uscite'][n + GEMELLO] = dict(w=x['w'], parole=[di(p) for p in x['parole']])
+     for n, x in doc['memorie'].items():
+         d['memorie'][n + GEMELLO] = dict(x, fpga=1)
++    d['loadable'] += [n + GEMELLO for n in doc['loadable']]
+     for n, x in doc['ingressi'].items():
+         d['ingressi'][n + GEMELLO] = dict(x)
+     lotti = []
 diff --git a/lab/rtl-fpga/core-v4/banco/denso4.py b/lab/rtl-fpga/core-v4/banco/denso4.py
 index 010be087f25468b179142a0d0e0400627a2c85bf..7c5f3906faee26e83d0a07ce4426ef5548c3a760 100644
 --- a/lab/rtl-fpga/core-v4/banco/denso4.py
@@ -93,10 +126,10 @@ index 010be087f25468b179142a0d0e0400627a2c85bf..7c5f3906faee26e83d0a07ce4426ef55
  
  
 diff --git a/lab/rtl-fpga/core-v4/modello/carica4.py b/lab/rtl-fpga/core-v4/modello/carica4.py
-index f161273e6026f7ff03ff78645ea8a3a72959ac57..b8bc9fcd168f28cd050fed3bee2e296a3ee8b975 100644
+index 3c363a0dc203a5a90ae548aba81437a699c6ab61..bd4e5d6cb6ec8ddfa5e609aedffa5b95f7cb4ebb 100644
 --- a/lab/rtl-fpga/core-v4/modello/carica4.py
 +++ b/lab/rtl-fpga/core-v4/modello/carica4.py
-@@ -297,6 +297,7 @@ class Caricatore:
+@@ -298,6 +298,7 @@ class Caricatore:
          """[(indirizzo, dato)] per la porta dell'host: il caricamento di ISA §5.6 (motore fermo). Scrive tutto: anche i
          core senza programma, i registri a 0 e la memoria a 0."""
          p, out = self.p, []
@@ -104,7 +137,7 @@ index f161273e6026f7ff03ff78645ea8a3a72959ac57..b8bc9fcd168f28cd050fed3bee2e296a
          for c in range(p.NX * p.NY):
              k = p.core.get((f, c))
              w = self.istr.get((f, c), [])
-@@ -335,8 +336,10 @@ class Caricatore:
+@@ -336,8 +337,10 @@ class Caricatore:
  
      # ------------------------------------------------------------------------------------------------ per il modello C++
      def blocco(self):
@@ -117,7 +150,7 @@ index f161273e6026f7ff03ff78645ea8a3a72959ac57..b8bc9fcd168f28cd050fed3bee2e296a
          for (f, c), k in p.core.items():
              ist = sorted(p.prog[(f, c)].items())
 diff --git a/lab/rtl-fpga/core-v4/prove4.py b/lab/rtl-fpga/core-v4/prove4.py
-index e1e62db4de3b23bc839b5efa290842a3dd4adf89..7acd9d88c02fa76004e98b4e9f276bb6dd94394f 100644
+index 8a168afb03ad1c262e3bbad657fb5c0df9871f23..05757a0d30944c74d3ac3d84582be7f4b162e176 100644
 --- a/lab/rtl-fpga/core-v4/prove4.py
 +++ b/lab/rtl-fpga/core-v4/prove4.py
 @@ -628,6 +628,7 @@ def limite_memoria(W):

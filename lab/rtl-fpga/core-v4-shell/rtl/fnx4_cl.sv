@@ -21,7 +21,7 @@ module fnx_cl #(
   parameter int NPREP = 4,
   parameter int DP = 3, parameter int DT = 2,
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
-  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096
+  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096, parameter CAS_STYLE = "block"
 ) (
   input  logic          clk,
   input  logic          rst_n,
@@ -127,7 +127,8 @@ module fnx_cl #(
   // per il PCIS p_va segue le letture in viaggio, una per ciclo al più)
 
   fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP),
-                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m (
+                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P),
+                 .CAS_STYLE(CAS_STYLE)) u_m (
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
     .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
     .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),

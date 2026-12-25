@@ -1,0 +1,5 @@
+ok: verdicts.py and verdicts.awk give the right count on 100 made-up lists
+ok: 6 copies, no effect in both ways
+ok: OR read as AND, stopped: 6 seen faults come out without effect
+ok: MUX sides exchanged, stopped: 2 of 3 faults with an effect shown in the engine
+exit 0

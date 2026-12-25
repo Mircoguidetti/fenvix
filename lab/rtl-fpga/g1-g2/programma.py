@@ -195,7 +195,7 @@ def fnx_da_verilog(file_v, top, definizioni=()):
 
 
 def fnx_da_testo(testo):
-    return FNX.leggi_testo(testo)
+    return FNX.leggi_testo(testo, images=True)     # prepara li porta nel programma
 
 
 def prepara(f, cartella, nome, F=1, k=None):
@@ -204,15 +204,18 @@ def prepara(f, cartella, nome, F=1, k=None):
     os.makedirs(cartella, exist_ok=True)
     tab = ISA.leggi_tabella()
     if F == 1:
-        doc, prog, info = compila.compila(compila_fpga.prepara(f), k=k, L=14, tab=tab)
+        g, images = f.take_images()
+        doc, prog, info = compila.compila(compila_fpga.prepara(g), k=k, L=14, tab=tab)
+        doc = compila_fpga.program_images.attach(doc, images, [])
+        compila_fpga.program_images.check(doc, g, images, {})
     else:
         doc, prog, info = compila_fpga.compila_fpga(f, F, k=k, L=14, tab=tab)
     base = os.path.join(cartella, f'chip-{nome}')
-    modello_rif.scrivi_file(base, doc, prog, tab)
-    p = modello_rif.Programma.da_file(base, tab)
+    modello_rif.scrivi_file(base, doc, prog, tab, images=True)
+    p = modello_rif.Programma.da_file(base, tab, images=True)
     percorso = os.path.join(cartella, f'{nome}.fnxm')
     with open(percorso, 'w') as fh:
-        fh.write(esporta.testo(p))
+        fh.write(esporta.testo(p, images=True))
     with open(os.path.join(cartella, f'{nome}.fnx'), 'w') as fh:
         fh.write(f.testo())
     return p, percorso, info

@@ -1,11 +1,15 @@
 """The core with program and data in the URAMs, alone: test 2 of docs/rtl-fpga/cl-v4-exchange/PIANO.md. `core-v4/prove4.py` is used from outside with
-its bench, which compares every write, every output and the whole state with the C++ model. Four circuits:
+its bench, which compares every write, every output and the whole state with the C++ model. Six circuits:
   model   the core
   pair    the core with the one of before the URAMs inside (frozen/before), same inputs and same contents at the start: every register, every output
           and the word read are compared at every cycle, the contents of the memories one row per cycle, over and over
   pair-e2 the same with the core of E2 inside (frozen/e2), the one before the queue of the XSENDs went to LUTs: the rows of 64 bits are compared whole
+  pair-k1 the same with the core of K1 inside (frozen/k1), the one before its mailbox could go to LUTs
+  pair-k1-256  the core with a queue of 256 places, and inside the one of K1 with its 512: what is in the two queues must be the same. The programs that
+          the loader refuses because of the queue are written down, and each must need more than 256 places also for `most_in_queue`, which counts them apart
   random  a core whose memories give anything for the words read and written in the same cycle, as a URAM may do; the other quarters of the row are right
 and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters.
+`places`, apart: a queue of 256 takes 256 values, and 257 stop with a message, in the loader and in the circuit.
 The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
 import argparse
 import collections
@@ -23,14 +27,17 @@ LAB = os.path.normpath(os.path.join(ROOT, '..'))
 BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
 os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))
 C4 = os.path.join(LAB, 'core-v4')
-sys.path[:0] = [ROOT, C4, os.path.join(C4, 'modello'), os.path.join(C4, 'banco')]
+sys.path[:0] = [HERE, ROOT, C4, os.path.join(C4, 'modello'), os.path.join(C4, 'banco')]
 import make_rtl  # noqa: E402
 import prove4  # noqa: E402
+import queue_by_cycle  # noqa: E402
 import rtl4  # noqa: E402
 
 RTL = os.environ.get('XCL_RTL')                                       # a folder whose files take the place of the real ones, for the faults
-OLD = {'pair': os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv'), 'pair-e2': os.path.join(ROOT, 'frozen', 'e2', 'fnx4_core.sv')}
-CIRCUITS = ('model', 'pair', 'pair-e2', 'random')
+OLD = {'pair': os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv'), 'pair-e2': os.path.join(ROOT, 'frozen', 'e2', 'fnx4_core.sv'),
+       **dict.fromkeys(('pair-k1', 'pair-k1-256'), os.path.join(ROOT, 'frozen', 'k1', 'fnx4_core.sv'))}
+CIRCUITS = ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random')
+SHORT, LONG = 256, 512                                               # places in the queue: the two that a synthesis may ask for
 PROGRAMS = 2022                                                      # those of prove4.py today
 
 REGISTERS = '''c_coda c_n c_testa cas_q coda finito im_primo im_q im_ultimo im_vq inj_dst inj_rd inj_v inj_val mem_q par pc plen q_cas q_ctl q_sp rd_doppi resto
@@ -75,6 +82,24 @@ def pair(new, old, e2=False):
     return new[:i] + shadow + new[i:] + '\n' + old.replace('module fnx4_core #(', 'module fnx4_core_before #(')
 
 
+# the new core has 256 places and the old one 512. The pointers of the new one are those of the old one without the highest bit; the values are compared where the
+# queue holds one: k places after the head, one k per cycle. `x_testa` is read at every cycle, from an empty queue too, and then it is whatever was left in that
+# place, which nobody uses: it is compared when the cycle before had a value to read. Before the first `prep_inizio` the pointers are anything
+SHORTER = [('.CP(CP), .XF(XF)) u_before (', f'.CP(CP), .XF({LONG})) u_before ('),
+           ('    u_before.xf = xf;\n', f'    for (int k = 0; k < {LONG}; k++) u_before.xf[k] = xf[k % XF];\n'),
+           ('  int   row = 0;\n', f'''  int   row = 0;
+  logic started = 1'b0, full_head = 1'b0;
+  wire  [9:0] held = u_before.x_w - u_before.x_r;
+  initial if (XF != {SHORT}) $fatal(1, "a queue of %0d places", XF);
+  always_ff @(posedge clk) begin
+    started <= started || prep_inizio; full_head <= started && !prep_inizio && x_w != x_rn;
+    if (started && {{1'b0, x_w - x_r}} != held) begin different <= 1'b1; if (!different) $display("different: values in the queue"); end
+    if (started && 10'(row % XF) < held && xf[8'(x_r + 9'(row % XF))] != u_before.xf[9'(u_before.x_r + 10'(row % XF))]) begin different <= 1'b1; if (!different) $display("different: a value in the queue"); end
+  end
+'''),
+           *((f'    if ({x} != u_before.{x}) ', f'    if ({x} != u_before.{x}[XB:0]) ') for x in ('x_w', 'x_r')),
+           *((f'    if (x_testa != {y}) ', f'    if (full_head && x_testa != {y}) ') for y in ('u_before.x_testa', 'b_x_testa')),
+           (' || xf[row % XF] != u_before.xf[row % XF]', '')]
 RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= mem[m_ra[2 +: RB]];
         for (int q = 0; q < 4; q++) if (m_we && m_wa < 16'(W) && m_wa[2 +: RB] == m_ra[2 +: RB] && (m_wa[1:0] == 2'(q) || WHOLE)) mem_riga[16*q +: 16] <= 16'($urandom);
 '''),
@@ -87,8 +112,42 @@ BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n 
           '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            if (s[f].chiede')]
 
 
-def use(circuit, whole=False):
-    """prove4.py on that circuit, in this process and in those it starts"""
+LIMITS_OF = prove4.limiti
+REFUSED = []                                                         # (values that the program puts in a queue, what the loader says)
+
+
+def most_in_queue(doc, istr, CN, DT):
+    """the most values in the queue of a core, counted apart from the loader (queue_by_cycle.py)"""
+    p, worst = prove4.carica4.MV.Programma(doc, istr), 0
+    for f in range(p.F):
+        uses, sent = collections.defaultdict(list), collections.defaultdict(list)
+        for lot, x in enumerate(x for x in p.lotti if x['da'] == f):
+            for n, v in enumerate(x['voci']):
+                uses[v['casella']].append((lot, n // 32))
+        for (g, c), ii in p.prog.items():
+            sent[c] += [(t, v['slot']) for t, (name, v) in ii.items() if g == f and name == 'XSEND']
+        worst = max(worst, queue_by_cycle.fullest(sent, uses, p.vcpl, CN, DT))
+    return worst
+
+
+class Loader(prove4.carica4.Caricatore):
+    """the loader, for the circuit with 256 places whatever it believes; it writes down the programs that it refuses because of the queue. Refusing one that
+    needs no more than 256 places is an error of the loader"""
+    def __init__(self, doc, istr, lim=None):
+        try:
+            super().__init__(doc, istr, lim)
+        except prove4.carica4.NonAdatto as e:
+            if 'in una coda degli XSEND' in str(e) and lim == prove4.limiti(lim):
+                most = most_in_queue(doc, istr, self.lim['CN'], self.lim['DT'])
+                assert most > SHORT, f'the loader refuses a program that has at most {most} values in a queue of {SHORT}: {e}'
+                REFUSED.append(most)
+            raise
+        if self.lim['XF'] == prove4.limiti({})['XF']:
+            self.lim['XF'] = SHORT
+
+
+def use(circuit, whole=False, limit=SHORT):
+    """prove4.py on that circuit, in this process and in those it starts. `limit`: places that the loader believes there are, with a queue of 256"""
     read = lambda p: open(p, encoding='utf-8').read()
     new = read(make_rtl.file('fnx4_core.sv', RTL))
     to = os.path.join(BUILD, f'core-{circuit}{"-whole" * whole}-{os.getpid()}')
@@ -101,7 +160,9 @@ def use(circuit, whole=False):
     shutil.copy(os.path.join(C4, 'modello', 'motore4.cpp'), os.path.join(to, 'modello'))
     bench = read(os.path.join(C4, 'banco', 'banco4.cpp'))
     if circuit in OLD:
-        new, bench = pair(new, read(OLD[circuit]), circuit == 'pair-e2'), make_rtl.change(bench, BENCH, 'banco4.cpp')
+        new, bench = pair(new, read(OLD[circuit]), circuit != 'pair'), make_rtl.change(bench, BENCH, 'banco4.cpp')
+        if circuit == 'pair-k1-256':
+            new = make_rtl.change(new, SHORTER, 'the pair of cores')
     if circuit == 'random':
         new = make_rtl.change(new, RANDOM, 'the new core')
         if whole:
@@ -111,6 +172,9 @@ def use(circuit, whole=False):
             f.write(text)
     rtl4.RTL, rtl4.QUI = os.path.join(to, 'rtl'), os.path.join(to, 'banco')
     rtl4._LIB.clear()
+    if circuit == 'pair-k1-256':
+        prove4.limiti = lambda conf: dict(LIMITS_OF(conf), XF=limit)
+        prove4.carica4.Caricatore = Loader
     return to
 
 
@@ -150,17 +214,29 @@ def jobs(circuit):
     return [(n, x[0], x[1], x[2] if len(x) > 2 else {}) for n, cases in prove4.prove(1.0).items() for x in cases]
 
 
-def run(circuit, part=(0, 1), processes=4, only=None, first=False):
+def one(job):
+    """prove4._uno, and the programs that the loader refused in it because of the queue: a test may leave them out without a word"""
+    REFUSED.clear()
+    name, arg, c, e = prove4._uno(job)
+    return name, arg, c, e, list(REFUSED)
+
+
+def run(circuit, part=(0, 1), processes=4, only=None, first=False, limit=SHORT):
     """(total of the counts, errors) of prove4.py, or of its groups `only`, and of `quarters`, on that circuit"""
     whole = circuit == 'random whole'
-    use(circuit.split()[0], whole)
+    use(circuit.split()[0], whole, limit)
     todo = [j for j in jobs('quarters') + jobs('all') if not only or j[0] in only]
     assert not only or set(only) <= {j[0] for j in todo}, f'groups: {only}'
     assert only or len(todo) == PROGRAMS + 20, f'{len(todo)} programs, not {PROGRAMS + 20}'
     total, errors = collections.Counter(), []
     with multiprocessing.get_context('fork').Pool(processes) as pool:
-        for name, arg, c, e in pool.imap_unordered(prove4._uno, todo[part[0]::part[1]]):
+        for name, arg, c, e, refused in pool.imap_unordered(one, todo[part[0]::part[1]]):
             total['cases'] += 1
+            for most in refused:
+                total['refused'] += 1
+                print(f'refused by the loader, it needs {most} places: {name} {arg}', flush=True)
+            if e and refused and e.startswith('NonAdatto'):          # `Loader` has already seen that it needs more than 256
+                continue
             if e:
                 errors.append(f'{name} {arg}: {e}')
                 if first:
@@ -178,13 +254,14 @@ if __name__ == '__main__':
     a.add_argument('--processes', type=int, default=4)
     a.add_argument('--first', action='store_true', help='stop at the first error')
     a.add_argument('--only', nargs='+', help='these groups')
+    a.add_argument('--loader-limit', type=int, default=SHORT, help='pair-k1-256: how many places the loader believes there are')
     a = a.parse_args()
     t0 = time.time()
-    c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.only, a.first)
+    c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/')), a.processes, a.only, a.first, a.loader_limit)
     absent = [x for x in wrong if not re.search(r': (DifferenzaRTL|AssertionError): (?!banco: )', x)]      # no compiler, or the bench cannot use this circuit
     unlike = len(wrong) - len(absent)                                # the circuit runs, and does something else
     if absent:
         print(f'does not build: {len(absent)} programs never ran')
-    print(f'{c["cases"]} programs, {len(wrong)} wrong ({unlike} because the circuit differs), {c["cicli"]} cycles, {c["effetti"]} writes, {c["pairs"]} pairs of quarters, {time.time() - t0:.0f} s')
+    print(f'{c["cases"]} programs, {len(wrong)} wrong ({unlike} because the circuit differs), {c["cicli"]} cycles, {c["effetti"]} writes, {c["pairs"]} pairs of quarters{f", {c['refused']} refused because they need more than {SHORT} places" * (a.circuit == "pair-k1-256")}, {time.time() - t0:.0f} s')
     print(*(re.sub(r'\s+', ' ', x)[:700] for x in (absent or wrong)[:3]), sep='\n')
     sys.exit(bool(wrong) or not c['cases'])

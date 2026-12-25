@@ -1,24 +1,23 @@
 # Consegna: compilatore v4 (25/12/2026)
 
-**In breve.** La prima parte è chiusa: pulita per tutti e due i revisori ai giri 19 e 20. I lotti e l'ordine degli invii sono nello stesso codice, provati e misurati; puliti per tutti e due i revisori ai giri 22 e 23. Manca solo la fine della corsa dei cambiamenti a macchina su GitHub Actions.
+**In breve.** La prima parte è chiusa: pulita per tutti e due i revisori ai giri 19 e 20. I lotti e l'ordine degli invii sono nello stesso codice, provati e misurati; puliti per tutti e due i revisori ai giri 22 e 23. La corsa intera delle prove su GitHub Actions è finita e letta. Di qui non resta niente da fare: il lavoro dopo è A3.
 Tutto sta in `lab/rtl-fpga/compilatore-v4/`: non c'è più codice da ricostruire.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** in quattordici giri (10-23) nessun programma sbagliato; con i lotti spenti i 563 casi fissati della prima parte escono uguali; prove e guasti dei lotti passano.
-- **NON verificato:** lo scambio fra FPGA (X) è STIMATO. La corsa intera dei cambiamenti a macchina sul codice di oggi gira su GitHub Actions: finché non è finita non si può dire che ogni istruzione è vista da una prova.
+- **NON verificato:** lo scambio fra FPGA (X) è STIMATO. La corsa intera dei cambiamenti a macchina è sul commit `79b2b5df`, prima dell'innesto delle memorie da file: le righe nuove di quell'innesto le ha provate chi l'ha fatto (`docs/rtl-fpga/memory-images/INNESTO-A.md`), tutte insieme non sono state rifatte.
 
 ## A che punto è
 | Pezzo | Dove | Stato |
 | --- | --- | --- |
 | Prima parte | `RISULTATI-compilatore-v4.md`, rapporti `gstack/20`-`35b` | chiusa: giri 19 e 20 puliti |
 | Lotti e ordine degli invii | `RISULTATI-lotti-invii.md`, piano `PIANO-lotti-invii.md` | chiusi: giri 22 e 23 puliti (`gstack/35`-`38b`); riletture finali pulite (`39`-`40b`) |
-| Prove lunghe | `.github/workflows/compiler-v4.yml` | in corso; partono cambiando `github/run.txt` |
+| Prove lunghe | `.github/workflows/compiler-v4.yml` | finite il 25/12, log in `risultati/`; ripartono cambiando `github/run.txt` |
 
 ## Il prossimo passo, in ordine
-1. Quando GitHub Actions finisce: chiudere le righe `NOT SEEN` con una prova o un motivo in `mutants.txt`, e mettere i log in `risultati/`.
-2. Chi ha la CL mette la maschera di `memory_mask.py` nei comandi della sintesi: oggi è tutta a 1.
+1. Chi ha la CL mette la maschera di `memory_mask.py` nei comandi della sintesi: oggi è tutta a 1.
 
-`XRCV`, scadenze e formato v4 (A3) li fa un'altra sessione, dopo l'innesto A delle memorie da file e **quando Mirco riapre**: tutto in [`../PASSAGGIO.md`](../PASSAGGIO.md).
+`XRCV`, scadenze e formato v4 (A3) li fa un'altra sessione, **quando Mirco riapre**; l'innesto A delle memorie da file, che doveva venire prima, è entrato il 25/12. Tutto in [`../PASSAGGIO.md`](../PASSAGGIO.md).
 
 ## La cartella `unfinished/`
 `lab/rtl-fpga/compilatore-v4/unfinished/` è il lavoro com'era il 24/12/2026: le correzioni del giro 9 e i lotti prima dell'unione. **Non serve più**: tutto è nel codice. Resta perché niente si cancella senza il sì di Mirco. Lo stesso vale per `RISULTATI-lotti-invii.md` in questa cartella: è la bozza del 24/12, quella buona è una cartella più su.

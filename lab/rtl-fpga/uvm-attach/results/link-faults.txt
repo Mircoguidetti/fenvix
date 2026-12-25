@@ -1,0 +1,128 @@
+crossed at 4, c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 1431 between the stops at 20 and 2201, after one of cycle 1490 | exit 5, engine 4, FAULT struck 1
+crossed at 4, d_head, sums off, 60000 cycles | UNCOVERED |  (UVM: [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+crossed at 12, c_head, sums off, 60000 cycles | UNCOVERED |  (UVM: [COHERENCE] 2 [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+crossed at 12, d_head, sums off, 60000 cycles | UNCOVERED |  (UVM: [COHERENCE] 2 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+crossed at 25, c_head, sums off, 60000 cycles | SEEN | u_logic/t1/C: a record of cycle 13385 between the stops at 13121 and 14165, after one of cycle 13485 | exit 5, engine 4, FAULT struck 1
+crossed at 25, d_head, sums off, 60000 cycles | UNCOVERED |  (UVM: [COHERENCE] 2 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+crossed at 60, c_head, sums off, 60000 cycles | UNCOVERED |  (UVM: [COHERENCE] 2 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+crossed at 60, d_head, sums off, 60000 cycles | UNCOVERED |  (UVM: [COHERENCE] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+die at 3, -, sums on, 60000 cycles | SEEN | the engine closed | exit 5, engine 9
+die at 24, -, sums on, 60000 cycles | SEEN | the engine closed | exit 5, engine 9
+die at 60, -, sums on, 60000 cycles | SEEN | the engine closed | exit 5, engine 9
+dirty at 4, -, sums on, 60000 cycles | SEEN | sum of an answer | exit 5, engine 4, FAULT struck 1
+dirty at 25, -, sums on, 60000 cycles | SEEN | sum of an answer | exit 5, engine 4, FAULT struck 1
+dirty at 60, -, sums on, 60000 cycles | SEEN | sum of an answer | exit 5, engine 4, FAULT struck 1
+double at 4, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 1228 between the stops at 20 and 2201, after one of cycle 1228 | exit 5, engine 4, FAULT struck 1
+double at 4, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+double at 4, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 105 between the stops at 20 and 2201, after one of cycle 105 | exit 5, engine 4, FAULT struck 1
+double at 4, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 174 between the stops at 20 and 2201, after one of cycle 174 | exit 5, engine 4, FAULT struck 1
+double at 4, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+double at 4, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 277 between the stops at 20 and 2201, after one of cycle 277 | exit 5, engine 4, FAULT struck 1
+double at 4, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 257 answered at 388, after one of cycle 257 | exit 5, engine 4, FAULT struck 1
+double at 25, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 13485 between the stops at 13121 and 14165, after one of cycle 13485 | exit 5, engine 4, FAULT struck 1
+double at 25, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+double at 25, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 13245 between the stops at 13121 and 14165, after one of cycle 13245 | exit 5, engine 4, FAULT struck 1
+double at 25, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 13209 between the stops at 13121 and 14165, after one of cycle 13209 | exit 5, engine 4, FAULT struck 1
+double at 25, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+double at 25, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 13122 between the stops at 13121 and 14165, after one of cycle 13122 | exit 5, engine 4, FAULT struck 1
+double at 25, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 13112 answered at 13126, after one of cycle 13112 | exit 5, engine 4, FAULT struck 1
+double at 60, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 31721 between the stops at 31550 and 32738, after one of cycle 31721 | exit 5, engine 4, FAULT struck 1
+double at 60, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+double at 60, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 31686 between the stops at 31550 and 32738, after one of cycle 31686 | exit 5, engine 4, FAULT struck 1
+double at 60, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 31629 between the stops at 31550 and 32738, after one of cycle 31629 | exit 5, engine 4, FAULT struck 1
+double at 60, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+double at 60, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 31556 between the stops at 31550 and 32738, after one of cycle 31556 | exit 5, engine 4, FAULT struck 1
+double at 60, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 31531 answered at 31557, after one of cycle 31531 | exit 5, engine 4, FAULT struck 1
+early at 4, -, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 0 between the stops at 20 and 2201, after one of cycle 0 | exit 5, engine 4, FAULT struck 1
+early at 25, -, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 10002 between the stops at 13121 and 14165, after one of cycle 13082 | exit 5, engine 4, FAULT struck 1
+early at 60, -, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 28131 between the stops at 31550 and 32738, after one of cycle 31492 | exit 5, engine 4, FAULT struck 1
+fewer at 4, t0/c_wp, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 3248 between the stops at 3305 and 4327, after one of cycle 2940 | exit 5, engine 4, FAULT struck 1
+fewer at 4, t0/d_wp, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 3213 between the stops at 3305 and 4327, after one of cycle 3074 | exit 5, engine 4, FAULT struck 1
+fewer at 4, t5/d_wp, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 3249 between the stops at 3305 and 4327, after one of cycle 3151 | exit 5, engine 4, FAULT struck 1
+fewer at 4, u_mem/ep, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 3295 between the stops at 3305 and 4327, after one of cycle 3267 | exit 5, engine 4, FAULT struck 1
+fewer at 9, t0/c_wp, sums on, 5000 cycles | SEEN | LINK CLOSED BADLY: u_logic/t0/c_wp: records not read at the last stop (UVM: [TIMEOUT] 1 ) | exit 5, engine 4, FAULT struck 1
+fewer at 9, t0/d_wp, sums on, 5000 cycles | SEEN | LINK CLOSED BADLY: u_logic/t0/d_wp: records not read at the last stop (UVM: [TIMEOUT] 1 ) | exit 5, engine 4, FAULT struck 1
+fewer at 9, t5/d_wp, sums on, 5000 cycles | SEEN | LINK CLOSED BADLY: u_logic/t5/d_wp: records not read at the last stop (UVM: [TIMEOUT] 1 ) | exit 5, engine 4, FAULT struck 1
+fewer at 9, u_mem/ep, sums on, 5000 cycles | SEEN | LINK CLOSED BADLY: u_logic/u_mem/ep: records not read at the last stop (UVM: [TIMEOUT] 1 ) | exit 5, engine 4, FAULT struck 1
+fewer at 25, t0/c_wp, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 13967 between the stops at 14165 and 15180, after one of cycle 13812 | exit 5, engine 4, FAULT struck 1
+fewer at 25, t0/d_wp, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 14103 between the stops at 14165 and 15180, after one of cycle 13932 | exit 5, engine 4, FAULT struck 1
+fewer at 25, t5/d_wp, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 14046 between the stops at 14165 and 15180, after one of cycle 13863 | exit 5, engine 4, FAULT struck 1
+fewer at 25, u_mem/ep, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 14153 between the stops at 14165 and 15180, after one of cycle 14089 | exit 5, engine 4, FAULT struck 1
+fewer at 60, t0/c_wp, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 33543 between the stops at 33860 and 34947, after one of cycle 33347 | exit 5, engine 4, FAULT struck 1
+fewer at 60, t0/d_wp, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 33784 between the stops at 33860 and 34947, after one of cycle 33508 | exit 5, engine 4, FAULT struck 1
+fewer at 60, t5/d_wp, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 33727 between the stops at 33860 and 34947, after one of cycle 33513 | exit 5, engine 4, FAULT struck 1
+fewer at 60, u_mem/ep, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 33851 between the stops at 33860 and 34947, after one of cycle 33835 | exit 5, engine 4, FAULT struck 1
+frozen at 4, -, sums on, 60000 cycles | SEEN | ENGINE LINK: no message for 20000 ms | exit 137, engine 4
+frozen at 12, -, sums on, 60000 cycles | SEEN | ENGINE LINK: no message for 20000 ms | exit 137, engine 4
+frozen at 25, -, sums on, 60000 cycles | SEEN | ENGINE LINK: no message for 20000 ms | exit 137, engine 4
+killed at 4, -, sums on, 60000 cycles | SEEN | ENGINE LINK: the other program is gone | exit 137, engine 4
+killed at 12, -, sums on, 60000 cycles | SEEN | ENGINE LINK: the other program is gone | exit 137, engine 4
+killed at 25, -, sums on, 60000 cycles | SEEN | ENGINE LINK: the other program is gone | exit 137, engine 4
+lost at 4, -, sums on, 60000 cycles | SEEN | no message for 30000 ms | exit 5, engine 4, FAULT struck 1
+lost at 11, -, sums on, 60000 cycles | SEEN | no message for 60000 ms | exit 5, engine 4, FAULT struck 1
+lost at 25, -, sums on, 60000 cycles | SEEN | no message for 30000 ms | exit 5, engine 4, FAULT struck 1
+lost at 60, -, sums on, 60000 cycles | SEEN | no message for 30000 ms | exit 5, engine 4, FAULT struck 1
+more at 4, t0/c_wp, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 0 between the stops at 2201 and 3305, after one of cycle 3248 | exit 5, engine 4, FAULT struck 1
+more at 4, t0/d_wp, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 819 between the stops at 2201 and 3305, after one of cycle 3213 | exit 5, engine 4, FAULT struck 1
+more at 4, t5/d_wp, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 1119 between the stops at 2201 and 3305, after one of cycle 3249 | exit 5, engine 4, FAULT struck 1
+more at 4, u_mem/ep, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 2116 between the stops at 2201 and 3305, after one of cycle 3295 | exit 5, engine 4, FAULT struck 1
+more at 9, t0/c_wp, sums on, 5000 cycles | SEEN | u_logic/t0/C: a record of cycle 1913 between the stops at 4327 and 5001, after one of cycle 4965 | exit 5, engine 4, FAULT struck 1
+more at 9, t0/d_wp, sums on, 5000 cycles | SEEN | u_logic/t0/D: a record of cycle 2227 between the stops at 4327 and 5001, after one of cycle 4930 | exit 5, engine 4, FAULT struck 1
+more at 9, t5/d_wp, sums on, 5000 cycles | SEEN | u_logic/t5/D: a record of cycle 2721 between the stops at 4327 and 5001, after one of cycle 4865 | exit 5, engine 4, FAULT struck 1
+more at 9, u_mem/ep, sums on, 5000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 3898 between the stops at 4327 and 5001, after one of cycle 4996 | exit 5, engine 4, FAULT struck 1
+more at 25, t0/c_wp, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 10657 between the stops at 13121 and 14165, after one of cycle 13967 | exit 5, engine 4, FAULT struck 1
+more at 25, t0/d_wp, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 11459 between the stops at 13121 and 14165, after one of cycle 14103 | exit 5, engine 4, FAULT struck 1
+more at 25, t5/d_wp, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 11726 between the stops at 13121 and 14165, after one of cycle 14046 | exit 5, engine 4, FAULT struck 1
+more at 25, u_mem/ep, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 13022 between the stops at 13121 and 14165, after one of cycle 14153 | exit 5, engine 4, FAULT struck 1
+more at 60, t0/c_wp, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 30708 between the stops at 32738 and 33860, after one of cycle 33543 | exit 5, engine 4, FAULT struck 1
+more at 60, t0/d_wp, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 30990 between the stops at 32738 and 33860, after one of cycle 33784 | exit 5, engine 4, FAULT struck 1
+more at 60, t5/d_wp, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 31463 between the stops at 32738 and 33860, after one of cycle 33727 | exit 5, engine 4, FAULT struck 1
+more at 60, u_mem/ep, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 32666 between the stops at 32738 and 33860, after one of cycle 33851 | exit 5, engine 4, FAULT struck 1
+old at 4, -, sums on, 60000 cycles | SEEN | answer 3 to question 4 | exit 5, engine 4, FAULT struck 1
+old at 25, -, sums on, 60000 cycles | SEEN | answer 24 to question 25 | exit 5, engine 4, FAULT struck 1
+old at 60, -, sums on, 60000 cycles | SEEN | answer 59 to question 60 | exit 5, engine 4, FAULT struck 1
+shifted at 4, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 2065 between the stops at 20 and 2201, after one of cycle 2065 | exit 5, engine 4, FAULT struck 1
+shifted at 4, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 5 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+shifted at 4, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 2030 between the stops at 20 and 2201, after one of cycle 2030 | exit 5, engine 4, FAULT struck 1
+shifted at 4, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 2093 between the stops at 20 and 2201, after one of cycle 2093 | exit 5, engine 4, FAULT struck 1
+shifted at 4, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 10 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+shifted at 4, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 2181 between the stops at 20 and 2201, after one of cycle 2181 | exit 5, engine 4, FAULT struck 1
+shifted at 4, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 362 answered at 277, after one of cycle 0 | exit 5, engine 4, FAULT struck 1
+shifted at 25, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 13967 between the stops at 13121 and 14165, after one of cycle 13967 | exit 5, engine 4, FAULT struck 1
+shifted at 25, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 13 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+shifted at 25, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 14103 between the stops at 13121 and 14165, after one of cycle 14103 | exit 5, engine 4, FAULT struck 1
+shifted at 25, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 14046 between the stops at 13121 and 14165, after one of cycle 14046 | exit 5, engine 4, FAULT struck 1
+shifted at 25, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 23 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+shifted at 25, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 14153 between the stops at 13121 and 14165, after one of cycle 14153 | exit 5, engine 4, FAULT struck 1
+shifted at 25, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 13185 answered at 13165, after one of cycle 13151 | exit 5, engine 4, FAULT struck 1
+shifted at 60, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 32735 between the stops at 31550 and 32738, after one of cycle 32735 | exit 5, engine 4, FAULT struck 1
+shifted at 60, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 13 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+shifted at 60, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 32700 between the stops at 31550 and 32738, after one of cycle 32700 | exit 5, engine 4, FAULT struck 1
+shifted at 60, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 32614 between the stops at 31550 and 32738, after one of cycle 32614 | exit 5, engine 4, FAULT struck 1
+shifted at 60, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 17 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+shifted at 60, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 32700 between the stops at 31550 and 32738, after one of cycle 32700 | exit 5, engine 4, FAULT struck 1
+shifted at 60, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 31617 answered at 31593, after one of cycle 31571 | exit 5, engine 4, FAULT struck 1
+swapped at 4, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 1228 between the stops at 20 and 2201, after one of cycle 1431 | exit 5, engine 4, FAULT struck 1
+swapped at 4, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+swapped at 4, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 105 between the stops at 20 and 2201, after one of cycle 232 | exit 5, engine 4, FAULT struck 1
+swapped at 4, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 174 between the stops at 20 and 2201, after one of cycle 300 | exit 5, engine 4, FAULT struck 1
+swapped at 4, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+swapped at 4, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 277 between the stops at 20 and 2201, after one of cycle 388 | exit 5, engine 4, FAULT struck 1
+swapped at 4, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 362 answered at 277, after one of cycle 0 | exit 5, engine 4, FAULT struck 1
+swapped at 25, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 13485 between the stops at 13121 and 14165, after one of cycle 13615 | exit 5, engine 4, FAULT struck 1
+swapped at 25, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+swapped at 25, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 13245 between the stops at 13121 and 14165, after one of cycle 13376 | exit 5, engine 4, FAULT struck 1
+swapped at 25, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 13209 between the stops at 13121 and 14165, after one of cycle 13390 | exit 5, engine 4, FAULT struck 1
+swapped at 25, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 2 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+swapped at 25, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 13122 between the stops at 13121 and 14165, after one of cycle 13126 | exit 5, engine 4, FAULT struck 1
+swapped at 25, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 13112 answered at 13126, after one of cycle 13120 | exit 5, engine 4, FAULT struck 1
+swapped at 60, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 31721 between the stops at 31550 and 32738, after one of cycle 31911 | exit 5, engine 4, FAULT struck 1
+swapped at 60, t0/d_data, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+swapped at 60, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 31686 between the stops at 31550 and 32738, after one of cycle 31876 | exit 5, engine 4, FAULT struck 1
+swapped at 60, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 31629 between the stops at 31550 and 32738, after one of cycle 31745 | exit 5, engine 4, FAULT struck 1
+swapped at 60, u_mem/b0/words, sums off, 60000 cycles | UNCOVERED |  (UVM: [DATA] 1 [TIMEOUT] 1 ) | exit 0, engine 0, FAULT struck 1
+swapped at 60, u_mem/event_q, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: a record of cycle 31556 between the stops at 31550 and 32738, after one of cycle 31557 | exit 5, engine 4, FAULT struck 1
+swapped at 60, u_mem/head, sums off, 60000 cycles | SEEN | u_logic/u_mem/: a request of cycle 31531 answered at 31557, after one of cycle 31542 | exit 5, engine 4, FAULT struck 1
+twice at 4, -, sums on, 60000 cycles | SEEN | answer 4 to question 5 | exit 5, engine 4, FAULT struck 1
+twice at 25, -, sums on, 60000 cycles | SEEN | answer 25 to question 26 | exit 5, engine 4, FAULT struck 1
+twice at 60, -, sums on, 60000 cycles | SEEN | answer 60 to question 61 | exit 5, engine 4, FAULT struck 1

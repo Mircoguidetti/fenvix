@@ -1,5 +1,5 @@
 # Sintesi di prova del core v4: risorse e tempi pezzo per pezzo (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §4).
-# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali> <MHz dei core>
+# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali> <MHz dei core> <posti nella coda degli invii> <cassetta: lut o bram>
 # La parte che apre i DCP e quella delle risorse sono le stesse di fase3/aws/rapporti.tcl. In più, sull'ultimo DCP che si apre:
 # - ci sono due clock: quello dei core, alla frequenza chiesta a lancia.sh, e quello di AWS, a 250 MHz. I pezzi e le classi valgono per il primo; del
 #   secondo (lo scambio fra le FPGA, il lato AWS del passaggio, la shell) si tiene solo il peggiore. I percorsi da un clock all'altro non entrano nei
@@ -10,6 +10,7 @@
 # - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
 # - quanti core ci sono, quante URAM ha ognuno e da che porta si leggono e si scrivono, contati nel circuito. Se la taglia non è quella
 #   chiesta è un errore, perché tutti gli altri numeri sarebbero di un'altra macchina;
+# - la forma di ogni core, contata nello stesso modo: dove sta la cassetta e quanti posti ha la coda degli invii. Anche qui diversa è un errore;
 # - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
@@ -248,12 +249,18 @@ proc per_pezzi {} {
   }
 }
 
+# di che cosa è fatto un pezzo di memoria
+proc posto_di {ref} { switch -glob $ref { RAMB* { return bram } URAM* { return uram } RAM* { return lut } default { return registri } } }
+
 # le memorie grandi, contate nel circuito: quante URAM ha ogni core (sono 2, programma e dati, fino a 16.384 parole) e quali core non hanno i dati
 proc memorie {} {
-  global core uram celle
+  global core uram celle dove punta
   foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ URAM*}] {
     if {![regexp {(?:^|/)u_m4/g_core\[(\d+)\]\.u_core/} [set n [get_property NAME $c]] -> k]} { continue }
     set core($k) 1
+    # "cas_reg_0_63_0_6/RAMA", "cas_reg_bram_0"; i bit del puntatore della coda dicono quanti posti ha: uno in più di quelli che servono
+    if {[regexp {\.u_core/(cas|xf)_reg} $n -> m]} { set dove($k,$m,[posto_di [get_property REF_NAME $c]]) 1 }
+    if {[regexp {\.u_core/x_w_reg\[(\d+)\]} $n -> b] && (![info exists punta($k)] || $b > $punta($k))} { set punta($k) $b }
     if {![string match URAM* [get_property REF_NAME $c]]} { continue }
     set p [pezzo $n]
     incr uram($k,$p); lappend celle($k) $c
@@ -290,6 +297,24 @@ proc taglia {} {
   puts "FNX|taglia_costruita|chiesti $chiesti core, $con con la memoria di $parole parole|contati [array size core] core, $trovati con la memoria, $tutte URAM"
   puts "FNX|taglia_limiti|da questo conto non si vedono i lati (4 x 2 e 2 x 4 sono uguali) e le parole fino a 16.384: li guarda solo prova_design.py --taglia, da lanciare prima di pagare"
   if {[llength $male]} { error "il circuito non ha la taglia chiesta: [join [lrange $male 0 3] {; }]" }
+}
+
+# la forma chiesta a lancia.sh è quella di ogni core? L'attributo che la sceglie è un consiglio per Vivado: se fa altro, spazio e clock sono di un altro core
+proc forma {} {
+  global argv core dove punta
+  lassign [lrange $argv 9 10] coda cassetta
+  if {$coda ni {256 512} || $cassetta ni {lut bram}} { error "forma chiesta non passata" }
+  set male {}
+  foreach k [lsort -integer [array names core]] {
+    foreach m {cas xf} { set $m {}; foreach x {bram lut registri uram} { if {[info exists dove($k,$m,$x)]} { lappend $m $x } }; set $m [expr {[llength [set $m]] ? [join [set $m] +] : {assente}}] }
+    set posti [expr {[info exists punta($k)] ? 1 << $punta($k) : {?}}]
+    set f "coda $posti in $xf, cassetta in $cas"
+    incr quanti($f)
+    if {$f ne "coda $coda in lut, cassetta in $cassetta"} { lappend male "core $k: $f" }
+  }
+  set r {}; foreach f [lsort [array names quanti]] { lappend r "$quanti($f) core con $f" }
+  puts "FNX|forma_costruita|chiesta: coda $coda in lut, cassetta in $cassetta|contati: [join [lrange $r 0 3] {; }]"
+  if {[llength $male]} { error "il circuito non ha la forma chiesta, [llength $male] core: [join [lrange $male 0 1] {; }]" }
 }
 
 # del primo core quale porta di ogni URAM legge e quale scrive, e quanti bit di indirizzo non sono fissi. Le proprietà dei piedini sono quelle di
@@ -383,6 +408,7 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
   if {[catch per_pezzi e]} { errore per_pezzi $e }
   if {[catch memorie e]} { errore memorie $e }
   if {[catch taglia e]} { errore taglia $e }
+  if {[catch forma e]} { errore forma $e }
   if {[catch porte e]} { avviso porte $e }
   if {[catch {regola finale} e]} { errore regola $e }
   chiudi

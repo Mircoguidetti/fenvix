@@ -131,6 +131,13 @@ static int write_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint3
   return write_port(rt, m->f, m->a + entry * m->wpe, rt->group, n * m->wpe);
 }
 
+int fnx_write_images(fnxrt *rt) {
+  int e = 0;
+  for (uint32_t i = 0; i < rt->nmem && !e; i++)
+    if (rt->mem[i].image) e = write_memory(rt, &rt->mem[i], 0, rt->mem[i].entries, rt->mem[i].image);
+  return e;
+}
+
 /* ---- by name ---- */
 int fnxrt_read(fnxrt *rt, int h, uint32_t entry, uint32_t n, uint32_t *val) {
   const struct name *x;
@@ -167,13 +174,13 @@ int fnxrt_read(fnxrt *rt, int h, uint32_t entry, uint32_t n, uint32_t *val) {
 }
 
 /* the reads and writes of the recomputation of the derived registers, before touching the machine */
-static int prepare_derived(fnxrt *rt, struct list *read, struct list *write) {
+int fnx_prepare_derived(fnxrt *rt, struct list *read, struct list *write, uint64_t k) {
   int e = 0;
   for (size_t i = 0; i < rt->nused && !e; i++) {
     const struct chip_reg *r = &rt->reg[rt->used[i]];
-    e = fnx_prepare(rt, read, rt->places + r->places, r->np, r->cache, rt->j);
+    e = fnx_prepare(rt, read, rt->places + r->places, r->np, r->cache, k);
   }
-  for (size_t i = 0; i < rt->nder && !e; i++) e = fnx_prepare_register(rt, write, rt->der[i].reg, rt->reg[rt->der[i].reg].cache, rt->j);
+  for (size_t i = 0; i < rt->nder && !e; i++) e = fnx_prepare_register(rt, write, rt->der[i].reg, rt->reg[rt->der[i].reg].cache, k);
   return e;
 }
 
@@ -192,6 +199,7 @@ static int check_deposit(fnxrt *rt, const fnxrt_dep *d, size_t i) {
   x = &rt->names[d->h];
   if ((r = owner(rt, d)) && r->derived) return fnx_error(rt, FNXRT_EARGUMENT, "%.300s: it is a derived register, it recomputes by itself", x->name);
   w = x->type == FNXRT_REGISTER ? r->w : x->type == FNXRT_PART ? rt->parts[x->i].w : rt->mem[x->i].w;
+  if (!r && !rt->mem[x->i].loadable) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: the program does not say that its contents can be changed (`loadable`)", x->name);
   if (!r) entries = rt->mem[x->i].entries;
   if (d->entry > entries || d->n > entries - d->entry || (r && d->n != 1)) return fnx_error(rt, FNXRT_EARGUMENT, "%.300s: deposit of %u entries from %u, but it has %u", x->name, d->n, d->entry, entries);
   if (d->n && !d->val) return fnx_error(rt, FNXRT_EARGUMENT, "%.300s: deposit without values", x->name);
@@ -227,7 +235,7 @@ int fnxrt_deposit(fnxrt *rt, const fnxrt_dep *d, size_t n) {
     if (!e) e = fnx_prepare_register(rt, &write, t[i].r, t[i].off, rt->j);
   }
   if (!e && !(v = calloc(words + 1, 4))) e = fnx_no_memory(rt);
-  if (!e) e = prepare_derived(rt, &dl, &ds);
+  if (!e) e = fnx_prepare_derived(rt, &dl, &ds, rt->j);
   /* from here on the machine is touched */
   if (!e) e = fnx_read_list(rt, &before, v);
   for (size_t i = 0; i < nt; i++) {
@@ -249,6 +257,24 @@ int fnxrt_deposit(fnxrt *rt, const fnxrt_dep *d, size_t n) {
   if (!e) e = fnx_recompute(rt, &dl, &ds);
   free(t); free(v); free(before.x); free(write.x); free(dl.x); free(ds.x);
   return e;
+}
+
+int fnxrt_image(fnxrt *rt, int h, uint32_t n, const uint32_t *val) {
+  struct memory *m;
+  uint32_t p;
+  if (rt->inside || rt->cond == BROKEN) return fnx_ready(rt, 0);
+  if (h < 0 || h >= fnxrt_count(rt) || rt->names[h].type != FNXRT_MEMORY) return fnx_error(rt, FNXRT_EARGUMENT, "image: number %d is not a memory", h);
+  m = &rt->mem[rt->names[h].i];
+  p = words32(m->w);
+  if (!m->loadable || !m->image) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: the program does not say that its image can be changed (isa 104, `loadable`)", m->name);
+  if (n > m->entries) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: image of %u entries, but it has %u", m->name, n, m->entries);
+  if (n && !val) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: image without values", m->name);
+  for (uint32_t z = 0; z < n; z++)
+    if (too_wide(val + (size_t)z * p, m->w)) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: bits set above the width %u", m->name, m->w);
+  memset(m->image, 0, 4 * (size_t)m->entries * p);
+  if (n) memcpy(m->image, val, 4 * (size_t)n * p);
+  rt->cond = MUST_LOAD;                         /* the machine still has the image of before: nobody can run with that one by mistake */
+  return FNXRT_OK;
 }
 
 /* ---- snapshot ---- */

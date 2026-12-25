@@ -25,12 +25,12 @@ Each program says at its top what it does and exits with 1 if something is wrong
 
 ## The changes carried to the files of today
 `patches/` stays as it is: it is made for the commits above, and `build_tree.py` without `--at` needs it. `ported/` has the same seven changes made again on the
-common branch at a8ba0a59 merged with the compiler at b2678344 (compiler with batches), and `host-v4.patch`: what `lab/rtl-fpga/host-v4` needs together with 5 and 6
-(its loader refuses a program with images and says so, its tests know of `loadable`), made on that branch at 6ca363c5 (it fits at 484d4f48 too). Only 2 is really different: there it is written
+common branch: 1, 2 and 3 at 73e28dc2 (graft A, with ISA.md in 1 and no more in 6); 4, 5, 6 and `host-v4.patch` at 35f024ff (graft B). `host-v4.patch` is what `lab/rtl-fpga/host-v4`
+needs together with 5 and 6: its loader refuses a program with images and says so, its tests know of `loadable`. Only 7 is still to be grafted. Only 2 is really different: there it is written
 again by hand. If those files have changed when the graft is made, they are carried once more, from a tree with the changes in it:
 `build_tree.py --write TREE --patches ported`.
 
-    P1=$PWD/ported APPLY="1 2 3" STEPS="0 3" PATCHES=$P1 bash ../lavori-lanciabili/graft_check.sh SCRATCH      # the branches still running: COMMON, HOST, BRANCHES of the day
+    PATCHES=$PWD/ported APPLY="7" STEPS="0 7" bash ../lavori-lanciabili/graft_check.sh SCRATCH      # the branches still running: COMMON, HOST, BRANCHES of the day
 
 ## How a graft is proved
 The translator on the common branch is not the one that patch 7 opens. So a proof that starts from Verilog stops in the same way before and after, the compilers are
@@ -53,7 +53,8 @@ the graft; WORK is the folder of `prove_circuits.py`, `uvm.py`, `lane.py` and `s
    some of them (always the first ones), `--patches ported` takes the others.
 2. The owner applies the patch with `git apply`, runs the proofs of the table below on the result, and the tests that the folder already has.
 3. After patches 1, 2, 3 and 5, which change files that the lane compiler reads: the proofs of `lane-compiler/README.md` again, then `python sources.py write`
-   (`sources.txt` is not in the patches: it says with which files those proofs were made). After 2: `coverage_check.py mutants` of `compilatore-v4`, about three hours.
+   (`sources.txt` is not in the patches: it says with which files those proofs were made). After 2: `coverage_check.py mutants` of `compilatore-v4`, about three hours,
+   or only the lines that the graft changes, half an hour: `proofs/changed_mutants.py TREE BEFORE`, two folders.
 4. After patches 3 and 5 the tests of `cl-v4-exchange` do not start any more: they keep the hashes of four files of `fase3/modello` and of five of 5 (and of
    `contratti/CL.md`, in 6). On the grafted tree the whole `github/run.txt` of that folder again, with `python make_rtl.py` before it to take the new files, then
    the same command in the graft itself: never before the tests have passed. Who works on that circuit at that moment goes first.

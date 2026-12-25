@@ -54,19 +54,24 @@ def solo_interi(x, dove='documento'):
 class Programma(MV.Programma):
     """`dati`: i byte di NOME.fnxc.bin. `senza`: controlli K da non fare prima di partire, solo per le prove (None: tutti)."""
 
-    def __init__(self, doc, istruzioni, dati=b'', senza=()):
+    VERSIONE = 5
+
+    def __init__(self, doc, istruzioni, dati=b'', senza=(), images=False):
         self.dati, self.senza, self.istruzioni = dati, senza, istruzioni
-        super().__init__(doc, istruzioni)
+        super().__init__(doc, istruzioni, images)
+
+    def _come_questo(self, doc):
+        return type(self)(doc, self.istruzioni, self.dati, self.senza, images=True)
 
     @classmethod
-    def da_file(cls, nome):
+    def da_file(cls, nome, images=False):
         try:
             doc, istruzioni = RIF.Programma.da_file.__func__(lambda doc, ist, _tab: (doc, ist), nome)
             with open(nome + '.fnxc.bin', 'rb') as f:
                 dati = f.read()
         except (RIF.ErroreModello, OSError) as e:
             raise ErroreV4(f'file del programma: {e}') from None
-        return cls(doc, istruzioni, dati)
+        return cls(doc, istruzioni, dati, images=images)
 
     def _leggi(self, doc, istruzioni):
         for n in ('isa', 'voli', 'F', 'NX', 'NY', 'L', 'Lf', 'Sc', 'Pc', 'vcpl', 'R', 'Rn', 'Rnd'):
@@ -295,11 +300,11 @@ class Macchina(MV.Macchina):
 MV.Fpga = Fpga                                                  # nella copia privata: `MV.Macchina` costruisce queste
 
 
-def scrivi_file(nome, doc, istruzioni, dati, controlla=True):
+def scrivi_file(nome, doc, istruzioni, dati, controlla=True, images=False):
     """NOME.fnxp.json, .fnxp.bin (parole da 64 bit, come in v4) e .fnxc.bin; prima controlla tutto come al caricamento (`controlla` False
     serve solo alle prove, per scrivere file sbagliati)"""
     if controlla:
-        Programma(doc, istruzioni, dati)
+        Programma(doc, istruzioni, dati, images=images)
     doc, parole = json.loads(json.dumps(doc)), []
     for k in doc['core']:
         w = istruzioni.get((k['fpga'], k['core']), [])

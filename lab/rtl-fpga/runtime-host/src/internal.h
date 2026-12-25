@@ -18,7 +18,14 @@ struct chip_reg {
   int derived;
 };
 struct part { const char *name; uint32_t reg, bit, w; };
-struct memory { const char *name; uint32_t f, a, w, wpe, entries; size_t off; };
+struct memory {
+  const char *name;
+  uint32_t f, a, w, wpe, entries;
+  size_t off;
+  int loadable;                 /* 1: whoever wrote the program vouches that `derivati` has every value worked out from its contents (ISA §8) */
+  uint32_t *image;              /* first contents, words32(w) words per entry; NULL if the program has none for it */
+  const char *path;             /* the file that they come from, NULL if none */
+};
 struct output { const char *name; uint32_t w, np; size_t places, off, bench; };
 struct input { const char *name; uint32_t w; size_t bench; int given; };
 struct name { const char *name; int scope, type; uint32_t i; };
@@ -53,6 +60,7 @@ struct fnxrt {
   struct chip_reg *reg; uint32_t nreg;
   struct part *parts; uint32_t nparts;
   struct memory *mem; uint32_t nmem;
+  int with_images;                                              /* 1: isa 104 */
   struct output *outs; uint32_t nouts;
   struct input *ins; uint32_t nins;
   const char *cnd[16]; int ncnd;
@@ -110,6 +118,8 @@ int fnx_prepare(fnxrt *rt, struct list *l, const fnx_place *places, uint32_t np,
 int fnx_prepare_register(fnxrt *rt, struct list *l, uint32_t r, size_t word, uint64_t k);                      /* all of them, and outside */
 int fnx_read_list(fnxrt *rt, struct list *l, uint32_t *v);      /* adds the bits: v starts from 0 */
 int fnx_write_list(fnxrt *rt, struct list *l, const uint32_t *v);
+int fnx_prepare_derived(fnxrt *rt, struct list *read, struct list *write, uint64_t k);  /* what fnx_recompute wants, in cycle k */
+int fnx_write_images(fnxrt *rt);                                /* the first contents of the memories, zeros included */
 int fnx_check_width(fnxrt *rt, const uint32_t *v, uint32_t w, const char *name); /* bits above the width read from the machine */
 void fnx_empty_queue(struct queue *c);
 

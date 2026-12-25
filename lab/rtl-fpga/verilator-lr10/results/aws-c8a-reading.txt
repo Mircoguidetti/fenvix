@@ -1,0 +1,82 @@
+runs|58 all right
+number|19.9225|reference 19.9605|5.5x = 109.78 kHz
+same build and program|13 runs|19.3639 to 20.0763|3.7% apart
+fastest single run of the whole measurement|20.0763
+fastest 50,000 cycles of the whole measurement|20.1301|+0.8% over the reference
+option|paper|median 16.2489|best 16.8395|-14.0% over guide
+option|guide-gcc|median 19.7293|best 19.8435|+4.5% over guide
+option|thread-pgo|median 18.7227|best 19.2420|-0.9% over guide
+option|full-pgo|median 19.3267|best 19.3963|+2.3% over guide
+threads|8|4.9036|0.613 a thread
+threads|12|8.5120|0.709 a thread
+threads|16|11.0503|0.691 a thread
+threads|20|11.8644|0.593 a thread
+threads|24|14.4701|0.603 a thread
+threads|28|12.9336|0.462 a thread
+threads|32|15.6976|0.491 a thread
+threads|48|17.9609|0.374 a thread
+threads|64|18.9326|0.296 a thread
+step from 24|24 threads here, one run, against the paper (another processor, version, options)|x1.561
+step from 24|from 24 to 64 threads|x1.308
+step from 24|selection runs against the scan|x0.997
+step from 24|g++ instead of clang|x1.045
+step from 24|last runs against the option runs|x1.012
+step from 28|28 threads here, one run, against the paper (another processor, version, options)|x1.395
+step from 28|from 28 to 64 threads|x1.464
+step from 28|selection runs against the scan|x0.997
+step from 28|g++ instead of clang|x1.045
+step from 28|last runs against the option runs|x1.012
+step from 32|32 threads here, one run, against the paper (another processor, version, options)|x1.693
+step from 32|from 32 to 64 threads|x1.206
+step from 32|selection runs against the scan|x0.997
+step from 32|g++ instead of clang|x1.045
+step from 32|last runs against the option runs|x1.012
+step|all together|x2.153
+options|guide (clang) against paper (g++ -Os), 64 threads|x1.162|guide-gcc against paper x1.214
+against the other processor of the paper, 32 threads|x2.50
+goal|reference|19.9605 kHz|5.5x = 109.8 kHz|cycles allowed at 250 MHz 2277
+goal|options of the paper, 64 threads|16.2489 kHz|5.5x = 89.4 kHz|cycles allowed at 250 MHz 2797
+goal|32 threads|15.6976 kHz|5.5x = 86.3 kHz|cycles allowed at 250 MHz 2896
+goal|28 threads|12.9336 kHz|5.5x = 71.1 kHz|cycles allowed at 250 MHz 3514
+engine|1.024|sends at the end, transport of one FPGA|210.0 MHz|49.7 kHz|2.49x|3.06x|3.17x|3.84x
+engine|1.024|sends at the end, transport of one FPGA|229.9 MHz|54.4 kHz|2.73x|3.35x|3.47x|4.21x
+engine|1.024|sends at the end, transport of one FPGA|250.0 MHz|59.2 kHz|2.96x|3.64x|3.77x|4.57x
+clock|1.024|sends at the end, transport of one FPGA|4226 cycles|464 MHz for 5.5x
+engine|1.024|sends at the end, transport for 8|210.0 MHz|43.9 kHz|2.20x|2.70x|2.79x|3.39x
+engine|1.024|sends at the end, transport for 8|229.9 MHz|48.0 kHz|2.41x|2.95x|3.06x|3.71x
+engine|1.024|sends at the end, transport for 8|250.0 MHz|52.2 kHz|2.62x|3.21x|3.33x|4.04x
+clock|1.024|sends at the end, transport for 8|4789 cycles|526 MHz for 5.5x
+engine|1.024|early sends, transport of one FPGA|210.0 MHz|71.2 kHz|3.57x|4.38x|4.54x|5.51x
+engine|1.024|early sends, transport of one FPGA|229.9 MHz|78.0 kHz|3.91x|4.80x|4.97x|6.03x
+engine|1.024|early sends, transport of one FPGA|250.0 MHz|84.8 kHz|4.25x|5.22x|5.40x|6.56x
+clock|1.024|early sends, transport of one FPGA|2948 cycles|324 MHz for 5.5x
+engine|1.024|early sends, transport for 8|210.0 MHz|56.5 kHz|2.83x|3.48x|3.60x|4.37x
+engine|1.024|early sends, transport for 8|229.9 MHz|61.9 kHz|3.10x|3.81x|3.94x|4.78x
+engine|1.024|early sends, transport for 8|250.0 MHz|67.3 kHz|3.37x|4.14x|4.28x|5.20x
+clock|1.024|early sends, transport for 8|3717 cycles|408 MHz for 5.5x
+engine|1.024|limit: the exchange costs nothing|210.0 MHz|71.6 kHz|3.59x|4.41x|4.56x|5.54x
+engine|1.024|limit: the exchange costs nothing|229.9 MHz|78.4 kHz|3.93x|4.83x|5.00x|6.06x
+engine|1.024|limit: the exchange costs nothing|250.0 MHz|85.3 kHz|4.27x|5.25x|5.43x|6.59x
+clock|1.024|limit: the exchange costs nothing|2931 cycles|322 MHz for 5.5x
+engine|1.07|sends at the end, transport of one FPGA|210.0 MHz|48.2 kHz|2.42x|2.97x|3.07x|3.73x
+engine|1.07|sends at the end, transport of one FPGA|229.9 MHz|52.8 kHz|2.65x|3.25x|3.36x|4.08x
+engine|1.07|sends at the end, transport of one FPGA|250.0 MHz|57.4 kHz|2.88x|3.53x|3.66x|4.44x
+clock|1.07|sends at the end, transport of one FPGA|4354 cycles|478 MHz for 5.5x
+engine|1.07|sends at the end, transport for 8|210.0 MHz|42.7 kHz|2.14x|2.63x|2.72x|3.30x
+engine|1.07|sends at the end, transport for 8|229.9 MHz|46.8 kHz|2.34x|2.88x|2.98x|3.62x
+engine|1.07|sends at the end, transport for 8|250.0 MHz|50.8 kHz|2.55x|3.13x|3.24x|3.93x
+clock|1.07|sends at the end, transport for 8|4917 cycles|540 MHz for 5.5x
+engine|1.07|early sends, transport of one FPGA|210.0 MHz|68.2 kHz|3.42x|4.20x|4.34x|5.27x
+engine|1.07|early sends, transport of one FPGA|229.9 MHz|74.6 kHz|3.74x|4.59x|4.76x|5.77x
+engine|1.07|early sends, transport of one FPGA|250.0 MHz|81.2 kHz|4.07x|5.00x|5.17x|6.28x
+clock|1.07|early sends, transport of one FPGA|3080 cycles|338 MHz for 5.5x
+engine|1.07|early sends, transport for 8|210.0 MHz|54.1 kHz|2.71x|3.33x|3.44x|4.18x
+engine|1.07|early sends, transport for 8|229.9 MHz|59.2 kHz|2.97x|3.64x|3.77x|4.58x
+engine|1.07|early sends, transport for 8|250.0 MHz|64.4 kHz|3.22x|3.96x|4.10x|4.98x
+clock|1.07|early sends, transport for 8|3884 cycles|426 MHz for 5.5x
+engine|1.07|limit: the exchange costs nothing|210.0 MHz|68.6 kHz|3.44x|4.22x|4.37x|5.30x
+engine|1.07|limit: the exchange costs nothing|229.9 MHz|75.1 kHz|3.76x|4.62x|4.78x|5.81x
+engine|1.07|limit: the exchange costs nothing|250.0 MHz|81.6 kHz|4.09x|5.02x|5.20x|6.31x
+clock|1.07|limit: the exchange costs nothing|3062 cycles|336 MHz for 5.5x
+cost|at least|56.0 min|3.63 EUR with VAT
+cost|at most|87.4 min|5.67 EUR with VAT

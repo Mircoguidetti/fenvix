@@ -25,11 +25,14 @@ QUICK = ['run_tests.py', '--quick', '--processes', '2']
 # case: (real file, text, faulty text, what it is, tests). A test is a group of run_tests.py, or `space`, or `faults`: run_faults.py, whose copy with
 # nothing changed must fail too, because it is made from the real files
 CASES = {
-    'core': (CORE, '[16*q +: 16] <= m_wd', '[16*(3-q) +: 16] <= m_wd', 'the quarters of a row upside down in the writes', ('model', 'pair', 'pair-e2', 'sizes:0', 'faults')),
-    'core, queue': (CORE, 'x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_rn[XB-1:0]] ^ 16\'d1', 'a bit of the queue of the XSENDs wrong', ('model', 'pair-e2')),
+    'core': (CORE, '[16*q +: 16] <= m_wd', '[16*(3-q) +: 16] <= m_wd', 'the quarters of a row upside down in the writes', ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'sizes:0', 'faults')),
+    'core, queue': (CORE, 'x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_rn[XB-1:0]] ^ 16\'d1', 'a bit of the queue of the XSENDs wrong', ('model', 'pair-e2', 'pair-k1', 'pair-k1-256')),
+    'core, mailbox': (CORE, '(* ram_style = CAS_STYLE *) ', '', 'the mailbox goes where the tool wants', ('form', 'space')),
+    'core, mailbox value': (CORE, 'cas_q <= cas[k_ra]', 'cas_q <= k_we && k_wa == k_ra ? (attivo ? cw_d : h_wd[15:0]) : cas[k_ra]', 'the mailbox gives the value written in that cycle', ('mailbox', 'pair-k1')),
     'core, 32,768 words': (CORE, 'RIGHE = (W + 3) / 4', 'RIGHE = W > 16384 ? 4096 : (W + 3) / 4', 'only 16,384 words, one URAM', ('wide-memory:0',)),
     'sizes': (SHELL + 'fnx4_sizes.vh', '`define FNX4_NX 8', '`define FNX4_NX 7', 'another number of cores', ('large:0',)),
     'core, memory': (CORE, '(* ram_style = "ultra" *) logic [63:0] mem [', 'logic [63:0] mem [', 'the data are not sent to the URAMs', ('space',)),
+    'top, queue': (SHELL + 'fnx_cl_f2.sv', 'XF = `FNX4_XF', 'XF = 512', 'the top does not look at the length of the queue', ('form',)),
     'bridge': (SHELL + 'fnx4_cl.sv', "OCL_RST_CORE = 32'h30", "OCL_RST_CORE = 32'h2C", 'the reset of the cores at another address', ('bridge', 'reset', 'full:8')),
     'machine': (SHELL + 'fnx4_per_cl.sv', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'the halves of a word exchanged', ('port', 'mirror:0')),
     'top': (SHELL + 'fnx_cl_f2.sv', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire of the exchange too narrow', ('lint', 'mirror:0')),
@@ -51,7 +54,7 @@ def test(root, name):
     env = {k: v for k, v in os.environ.items() if k != 'XCL_RTL'} | dict(XCL_BUILD=os.path.join(root, 'build', name.replace(':', '-')), PYTHONDONTWRITEBYTECODE='1')
     first = next(i for i, f in enumerate(run_faults.FAULTS) if f[0] == 'core')
     args = {'space': ['space.py'], 'faults': ['run_faults.py', str(first)]}.get(name, [*QUICK, name])
-    r = subprocess.run([sys.executable, *args], cwd=os.path.join(root, CL), capture_output=True, text=True, env=env, timeout=1500)
+    r = subprocess.run([sys.executable, *args], cwd=os.path.join(root, CL), capture_output=True, text=True, env=env, timeout=5400)       # space.py: 12 minutes alone, more than 25 on a busy machine
     said = [x for x in r.stdout.splitlines() if x.startswith({'space': 'NOT PASSED', 'faults': 'WRONG  nothing changed'}.get(name, 'WRONG'))]
     if r.returncode and not said:
         raise RuntimeError(f'{name} stops: {(r.stdout + r.stderr)[-600:]}')
@@ -61,7 +64,9 @@ def test(root, name):
 def proof(name):
     """what a test must say, so that a circuit that does not build is not a fault seen"""
     if name == 'space':
-        return r'\bcore: over the limits'
+        return r'\bcore(, fewer BRAMs)?: over the limits'
+    if name == 'mailbox':
+        return r'WRONG at cycle \d+, \d+ meetings before'
     return run_faults.PROOF['model'] if name == 'faults' else run_faults.PROOF.get(name, run_faults.PROOF['other'])
 
 

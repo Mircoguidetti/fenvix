@@ -247,6 +247,43 @@ def check_sequences(a, b):
     return f'{b - a} sequences of 30 actions, {runs} runs, {t["snapshots with a queue"]} snapshots with a non-empty queue'
 
 
+def check_images(a, b):
+    """the same sequences on programs with first contents in the memories, and other contents given in between; then the load that goes wrong at every point"""
+    import lib
+    import sequences
+    t, cases = collections.Counter(), 0
+    for seed in range(a, b):
+        t.update(sequences.sequence(1_000_000 + seed, 30, seed % 4 > 0, images=True)[0])
+    if b - a >= 100:
+        assert t['images'] > 100, 'other images hardly ever given'
+    for seed in range(a, min(b, a + 8)):
+        with tempfile.TemporaryDirectory() as folder:
+            p = sequences.Scenario(2_000_000 + seed, seed % 2 == 1, folder, images=True)
+            for wrong in 'backend', 'memory':
+                n = 1
+                while n:
+                    p.run(3, 0, 0)
+                    p.check_same()
+                    p.f.fault, p.f.fault_at = lib.EMACHINE, p.f.calls + n if wrong == 'backend' else 0
+                    lib.alloc.value = n if wrong == 'memory' else 0
+                    try:
+                        p.rt.load()
+                        n = 0
+                    except lib.LibError as e:
+                        assert e.code == (lib.EMACHINE if wrong == 'backend' else lib.EMEMORY), e
+                        n += 1
+                        cases += 1
+                    lib.alloc.value, p.f.fault_at = 0, 0
+                    if n and wrong == 'memory':
+                        p.check_same()          # nothing had been touched yet
+                    elif n:
+                        assert p.rt.run(1)[0] == lib.ESTATE
+                    p.load()
+                    p.check_same()
+            p.close()
+    return f'{b - a} sequences of 30 actions, {t["images"]} other images, {cases} loads that go wrong'
+
+
 # ---------------------------------------------------------------------------------------------- a chosen circuit
 def counter():
     """r counts the cycles, s sums the inputs; `hit` is true when r = threshold. m reads a registered address"""
@@ -444,7 +481,7 @@ def check_from_bench():
             h = L.fnxrt_find(rt.r, lib.STATE, b'r')
             i = lib.Info()
             assert h >= 0 and L.fnxrt_info(rt.r, h, C.byref(i)) == 0 and i.name == b'r' and L.fnxrt_condition(rt.r, b'hit') >= 0
-            for fn in (lambda: rt.read(lib.STATE, 'r'), lambda: rt.deposit([('r', 0, [5])]), lambda: rt.set_input('x', 1), rt.drop, rt.load, rt.snapshot,
+            for fn in (lambda: rt.read(lib.STATE, 'r'), lambda: rt.deposit([('r', 0, [5])]), lambda: rt.image('r', [5]), lambda: rt.set_input('x', 1), rt.drop, rt.load, rt.snapshot,
                        lambda: rt.restore(f), lambda: rt.save(f, file), lambda: rt.snap_from(file), lambda: rt.set(3)):
                 p.must_fail(ESTATE, fn)
             assert rt.run(1)[0] == ESTATE
@@ -458,7 +495,7 @@ def check_from_bench():
         L.fnxrt_snap_free(f)
         p.close()
         assert n > 30
-    return f'{n} times 11 functions'
+    return f'{n} times 12 functions'
 
 
 def check_conditions():
@@ -983,11 +1020,12 @@ def check_programs():
                     setattr(s, n, lib.FUNCTIONS[n](lambda *_a: 0))
                 s.read = lib.FUNCTIONS['read'](lambda _x, _f, _a, d, n, _e: C.memset(d, 0, 4 * n) and 0)
 
-        def attempt(doc, code, text, instr=(1, 2, 3)):
+        def attempt(doc, code, text, instr=(1, 2, 3), warnings=''):
             nonlocal cases
             fake.write_files(name, doc, instr) if isinstance(doc, dict) else None
             try:
                 rt = lib.Rt(name, Mute().backend)
+                assert (w := lib.L.fnxrt_warnings(rt.r).decode()) == warnings, f'it should have warned {warnings!r}, it says {w!r}'
                 rt.load()
                 rt.restore(f := rt.snapshot())
                 lib.L.fnxrt_snap_free(f)
@@ -1011,7 +1049,7 @@ def check_programs():
                 cases += 1
             lib.alloc.value = 0
 
-        def change(text, *where, code=EPROGRAM):
+        def change(text, *where, code=EPROGRAM, warnings=''):
             """where: pairs (path in the document, new value); a value `...` removes the key"""
             d = json.loads(json.dumps(good()))
             for path, v in where:
@@ -1022,7 +1060,7 @@ def check_programs():
                     del x[path[-1]]
                 else:
                     x[path[-1]] = v
-            attempt(d, code, text)
+            attempt(d, code, text, warnings=warnings)
         for k in ('isa', 'voli', 'F', 'NX', 'NY', 'R', 'W', 'core', 'registri', 'uscite', 'ingressi', 'memorie'):
             change('missing', ([k], ...))
             change('', ([k], 'x'))
@@ -1085,6 +1123,50 @@ def check_programs():
         change('overlap', (['memorie', 'm', 'base'], 23))
         change('past the end of the memory', (['memorie', 'n', 'base'], 4089))
         change('does not exist', (['memorie', 'n', 'core'], 1))
+        # first contents
+        change('', (['loadable'], ['m']), code=0)
+        for v in 'm', {}, 1:
+            change('loadable: a list is needed', (['loadable'], v))
+        change('loadable: a name is needed', (['loadable'], [1]))
+        change('loadable: m appears twice', (['loadable'], ['m', 'm']))
+        for n in 'b', 'x', 'p':
+            change(f'loadable: {n} is not a memory', (['loadable'], [n]))
+        change('only with isa 104', (['immagini'], {}))
+        image = lambda *words, n='m': (['immagini'], {n: dict(words=[list(w) for w in words])})
+        with_images = lambda text, *where, **code: change(text, (['isa'], 104), (['loadable'], ['m']), *where, **code)
+        for k, text in ('loadable', 'has the wrong shape'), ('derivati', 'a list is needed'):
+            with_images(f'{k} is missing', image(), ([k], ...))
+            with_images(text, image(), ([k], {}))
+        with_images('immagini is missing')
+        with_images('immagini has the wrong shape', (['immagini'], []))
+        with_images('isa 104 without images', (['immagini'], {}))
+        for w in (), ([0, '1'],), ([0, 'ff'], [15, '80']):
+            with_images('', image(*w), code=0)
+        with_images('', image([0, '1'], [3, 'fffff'], n='n'), code=0)
+        with_images('is wider than 20 bits', image([3, '1fffff'], n='n'))
+        with_images('is wider than 20 bits', image([3, '100000'], n='n'))
+        for n in 'b', 'x':
+            with_images(f'image of {n}: it is not a memory', image(n=n))
+        with_images('words is missing', (['immagini'], {'m': {}}))
+        with_images('words has the wrong shape', (['immagini'], {'m': dict(words={})}))
+        for w in [0], [0, '1', 2], 7:
+            with_images('a word is [index, value]', (['immagini'], {'m': dict(words=[w])}))
+        for i in -1, 16:
+            with_images(f'index of a word: {i} outside 0-15', image([i, '1']))
+        with_images('index of a word: 2 outside 3-15', image([2, '1'], [2, '1']))
+        with_images('index of a word: 1 outside 3-15', image([2, '1'], [1, '1']))
+        with_images('an integer is needed', image(['0', '1']))
+        with_images('a name is needed', image([0, 1]))
+        for v in '', '0', '01', 'g', 'A', '1 ', '-1', '0x1', '1/', '1:', '1`':
+            with_images('is not a hexadecimal number', image([0, v]))
+        with_images('"100" is wider than 8 bits', image([0, '100']))
+        with_images('path: a name is needed', (['immagini'], {'m': dict(words=[], path=1)}))
+        same = lambda a, b: f'memories {a} and {b} start from the same file: fnxrt_image changes only the memory that it names'
+        third = (['memorie', 'o'], dict(fpga=0, core=0, base=4000, w=8, parole_per_voce=1, profondita=1))
+        for paths, may, said in (('abc', 'mno', ''), ('aab', '', ''), ('aab', 'o', ''), ('aab', 'm', same('m', 'n')), ('aab', 'n', same('m', 'n')), ('aab', 'mno', same('m', 'n')), ('abb', 'mno', same('n', 'o')), ('aba', 'mno', same('m', 'o')),
+                                 ('aaa', 'mno', same('m', 'n') + '\n' + same('n', 'o')), *(('aaa', x, same('m', 'n') + '\n' + same('n', 'o')) for x in ('m', 'n', 'o', 'mo')), ((None, 'a', None), 'mno', ''), (('a', None, 'a'), 'mno', same('m', 'o'))):
+            images = {n: dict(words=[], path=p) for n, p in zip('mno', paths)}
+            with_images('', third, (['immagini'], images), (['loadable'], list(may)), code=0, warnings=said)
         # packs
         change('is not a register', (['pacchi', 'p', 'registro'], 'x'))
         change('is not a register', (['pacchi', 'p', 'registro'], 'm'))
@@ -1359,7 +1441,7 @@ def check_limits():
                     isa=4, voli=1, F=8, NX=1, NY=2048, R=2048, W=32768, core=[dict(fpga=f, core=2047, inizio=0, lunghezza=0) for f in (0, 7)],
                     registri={'i': dict(w=wi, padrone=[[7, 2047, 2047 - q] for q in range(ni)], copie=[]),
                               'd': dict(w=w, padrone=[[0, 2047, q] for q in range(2000)][:np], copie=[[[7, 2047, q] for q in range(np)]])},
-                    uscite={}, ingressi={}, memorie={'m': dict(fpga=7, core=2047, base=base, w=w, parole_per_voce=np, profondita=entries)},
+                    uscite={}, ingressi={}, memorie={'m': dict(fpga=7, core=2047, base=base, w=w, parole_per_voce=np, profondita=entries)}, loadable=['m'],
                     derivati=[dict(registro='d', memoria='m', nodi=[], indirizzo=['r', 'i'])]))
                 rt = lib.Rt(name, s)
                 rt.load()
@@ -1409,8 +1491,8 @@ def check_shape():
 def jobs(seeds):
     """(name, function, arguments), independent chunks"""
     in_chunks = lambda name, f, total, size: [(name, f, (a, min(a + size, total))) for a in range(0, total, size)]
-    singles = [(n[6:], f, ()) for n, f in globals().items() if n.startswith('check_') and n not in ('check_json', 'check_operations', 'check_sequences')]
-    return singles + in_chunks('json', check_json, seeds, 500) + in_chunks('operations', check_operations, seeds, 250) + in_chunks('sequences', check_sequences, seeds, 200)
+    singles = [(n[6:], f, ()) for n, f in globals().items() if n.startswith('check_') and n not in ('check_json', 'check_operations', 'check_sequences', 'check_images')]
+    return singles + in_chunks('json', check_json, seeds, 500) + in_chunks('operations', check_operations, seeds, 250) + in_chunks('sequences', check_sequences, seeds, 200) + in_chunks('images', check_images, (seeds + 3) // 4, 100)
 
 
 def execute(f, a):

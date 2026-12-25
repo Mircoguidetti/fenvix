@@ -111,6 +111,7 @@ se tutte le FPGA partono insieme; `period_own_pace`, se ognuna riparte appena ha
 `ISA-v4.md` §8 e senza `scadenza`, che metterà `XRCV`.
 
 **I limiti del core v4.** Con X > 0 fermano la compilazione, senza l'opzione avvisano e basta: raccolta al più 4.096 passi e non più lunga del periodo, al più 512 valori in coda in un core, 255 righe per lotto, 1.024 righe per verso contando due copie.
+**La coda può essere più corta:** dal 25/12 il circuito si costruisce con 512 o con 256 posti (`FNX_CODA`, `docs/rtl-fpga/fewer-bram/RISULTATI.md`). Il compilatore non sa quale e controlla 512: un programma che ne usa da 257 a 512 si compila, e un circuito da 256 lo rifiuta al caricamento, con il motivo. Il Rocket a 64 core ne usa 72.
 Per la raccolta e la coda succede con pochi cicli di calcolo e molto scambio (per esempio 100 parole mandate a tutte le altre FPGA in 87 cicli); per le righe, con troppe parole: più di K × 8.160 da una FPGA a un'altra, o circa 16.000 in tutto che partono da una FPGA o ci arrivano (al più 16.384, 32 per riga; ogni lotto in più può costare una riga: vicino al tetto si prova `--batches 1`, che però non basta se una coppia da sola passa 8.160: lì, oltre circa il 98 % del tetto, resta il rifiuto). Prima di rifiutare si prova il programma di oggi. Si rimedia con meno FPGA, con `--batches` più alto se è la lunghezza di un lotto e più basso se sono le righe per verso, o senza l'opzione; un `--exchange` più lungo aiuta solo la raccolta e la coda, e vale solo se è vero.
 
 ## Prove

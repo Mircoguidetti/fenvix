@@ -1,0 +1,21 @@
+--- a/lab/rtl-fpga/memory-images/proofs/faults.py
++++ b/lab/rtl-fpga/memory-images/proofs/faults.py
+@@ -78,13 +78,13 @@
+     'the interpreter of version 2 starts from 0': ([('n5-clock/fnxir2/interprete2.py', 'if d["nome"] in contenuti else', 'if False else')], [('circuits rom_reg', 'version 2')]),
+     'the pass that takes away useless state loses the contents': ([(MORTI, 'return f.with_images({n: x for n, x in images.items() if n not in set(tolti)}), tolti', 'return f, tolti')], [('circuits rom_reg', 'useless state taken away')]),
+     'the Python model of phase 3 starts from 0': ([(MODEL3, '            for i, v in x.words.items():\n', '            for i, v in ():\n')], [('circuits rom_reg', 'python')]),
+-    'the C++ model of phase 3 starts from 0': ([('fase3/modello/motore.cpp', 'm(mm.core, (int)x.first) = x.second;', '(void)x;')], [('circuits rom_reg', r'C\+\+')]),
+-    'the C++ model of phase 2 starts from 0': ([('fase2/modello/motore.cpp', 'm(mm.core, (int)x.first) = x.second;', '(void)x;')], [('uvm 1', 'names: ')]),
++    'the C++ model of phase 3 starts from 0': ([('fase3/modello/motore.cpp', 'M[x.first] = x.second;', '(void)x;')], [('circuits rom_reg', r'C\+\+')]),
++    'the C++ model of phase 2 starts from 0': ([('fase2/modello/motore.cpp', 'M[x.first] = x.second;', '(void)x;')], [('uvm 1', 'names: ')]),
+     'the file of the C++ model has a word less': ([('fase3/modello/esporta.py', '{len(x.words)}', '{len(x.words) - 1}'), ('fase3/modello/esporta.py', 'for i, v in x.words.items()]', 'for i, v in list(x.words.items())[1:]]')], [('circuits rom_reg', r'C\+\+')]),
+-    'the C++ model puts the second half of a wide word in the first': ([('fase3/modello/motore.cpp', 'm.base + e * m.ppv + k, (uint16_t)x', 'm.base + e * m.ppv, (uint16_t)x')], [('circuits wide', r'C\+\+')]),
++    'the C++ model puts the second half of a wide word in the first': ([('fase3/modello/motore.cpp', 'm.contenuto.push_back({m.dove(p.W, e, k)', 'm.contenuto.push_back({m.dove(p.W, e, 0)')], [('circuits wide', r'C\+\+')]),
+     'the document has a word less': ([(IMAGES, "[[i, f'{v:x}'] for i, v in image.words.items()]", "[[i, f'{v:x}'] for i, v in list(image.words.items())[1:]]")], [('circuits rom_reg', 'the contents are not those of the circuit')]),
+-    'the v4 model starts from 0': ([(V4, "for i, v in x.words.items() if d['fpga'] == f else ():", 'for i, v in ():')], [('lane rom_reg', 'A: ')]),
+-    'the compiler of the lane forgets the contents': ([(LANE, '    with_images(p, f, images)\n', '')], [('lane rom_reg', 'isa')]),
++    'the v4 model starts from 0': ([(V4, '            for i, v in x.words.items():\n', '            for i, v in ():\n')], [('lane rom_reg', 'A: ')]),
++    'the compiler of the lane forgets the contents': ([(LANE, '    whole_memories(p, f, images, removed)\n', '    whole_memories(p, f, {}, removed)\n')], [('lane rom_reg', 'isa')]),
+     'UVM: the compiled program has no contents': ([('g1-g2/programma.py', '        doc = compila_fpga.program_images.attach(doc, images, [])\n        compila_fpga.program_images.check(doc, g, images, {})\n', '')], [('uvm 1', 'IMAGES|names|images|isa')]),
+     'UVM: a register is written although an early read hangs from it': ([('g1-g2/nomi.cpp', '    if (n->anticipate) {', '    if (false) {')], [('uvm 2', 'a register written from outside: refused False')]),
+     # the call in the source

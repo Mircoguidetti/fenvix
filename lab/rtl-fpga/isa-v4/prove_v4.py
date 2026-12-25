@@ -9,6 +9,7 @@ import json
 import os
 import random
 import sys
+import tempfile
 
 import genera_v4 as G
 import modello_v4 as MV
@@ -218,6 +219,7 @@ def doc_a_mano(core, vcpl=20, voli=2, **k):
                  tutta=dict(fpga=0, core=0, base=0, w=16, parole_per_voce=1, profondita=32)) if (0, 0) in core else {})
     extra = k.pop('core_extra', {})
     d.update(k)
+    d.setdefault('loadable', list(d['memorie']))
     ist, d['core'] = {}, []
     for (f, c), prog in core.items():
         w, t = [], 0
@@ -1288,7 +1290,59 @@ def prova_code(n=60):
         assert CONTI[f'{chi}: bloccati'] == CONTI[f'{chi}: programmi'] > n / 2, chi
 
 
-PROVE = [prova_codifica, prova_alu, prova_regole, prova_esempio, prova_larghezze, prova_numero_di_corsa, prova_fra_corse, prova_banco,
+def prova_immagini():
+    """§6.3-6.5: il contenuto iniziale di una memoria (`isa` = 104), l'immagine data da fuori, e chi non la può ricevere."""
+    def rifiuta(testo, f):
+        try:
+            f()
+        except ErroreV4 as e:
+            assert testo in str(e), f'atteso "{testo}", avuto "{e}"'
+        else:
+            raise AssertionError(f'accettato: {testo}')
+    d, ist = doc_a_mano({(0, 0): [(0, I('LLD', rd=600, a=600, base=0))]}, voli=1, registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[])})
+    vuota = dict(format='hex', lsb=0, start=0, end=None, sha256='0' * 64, path='/a')
+    con = dict(d, isa=104, derivati=[], immagini={'tutta': dict(vuota, words=[[0, '7'], [7, '1f']])})
+    p = Programma(con, ist, images=True)
+    m = Macchina(p)
+    assert m.leggi_memoria('tutta') == [7, *[0] * 6, 31, *[0] * 24]
+    foto = m.fotografia()
+    m.corsa(2, lambda _k: {})
+    assert m.leggi_registro('q') == 31                          # M[0] = 7, M[7] = 31
+    m.ripristina(foto)
+    m.corsa(1, lambda _k: {})
+    assert m.leggi_registro('q') == 7
+    with tempfile.TemporaryDirectory() as cartella:
+        nome = os.path.join(cartella, 'b.hex')
+        with open(nome, 'w') as h:
+            h.write('5')
+        m = Macchina(p.load_image('tutta', nome, warn=lambda _t: None))
+        assert m.leggi_memoria('tutta') == [5, *[0] * 31]       # niente resta di quella di prima
+        rifiuta('non dice che', lambda: Programma(d, ist).load_image('tutta', nome))
+        rifiuta('does not say that', lambda: Programma(dict(con, loadable=[]), ist, images=True).load_image('tutta', nome))
+    rifiuta('qui non gestito', lambda: Programma(con, ist))
+    rifiuta('qui non gestito', lambda: p.memorie)
+    rifiuta('non è una fotografia', lambda: m.ripristina(dict(foto, memorie={'tutta': [1] * 32})))
+    rifiuta('inesistente', lambda: m.deposita({}, {('altra', 0): 1}))
+    for ferma in d, con:                                        # senza `loadable` non si deposita, con e senza immagini
+        rifiuta('non dice che', lambda: Macchina(Programma(dict(ferma, loadable=[]), ist, images=True)).deposita({}, {('tutta', 0): 1}))     # noqa: B023
+    # una lettura anticipata il cui indirizzo è un pezzo (`pacchi`) di un'altra: anche lei si rifà
+    d, ist = doc_a_mano({(0, 0): []}, voli=1, registri={n: dict(w=16, padrone=[[0, 0, 600 + i]], copie=[]) for i, n in enumerate(('pc', 'd1', 'd2'))},
+                        memorie={n: dict(fpga=0, core=0, base=b, w=16, parole_per_voce=1, profondita=16) for n, b in (('m1', 0), ('m2', 16))},
+                        pacchi={'basso': dict(registro='d1', bit=0, w=4)})
+    con = dict(d, isa=104, loadable=['m1', 'm2'], immagini={'m1': dict(vuota, words=[[0, '13']]), 'm2': dict(vuota, words=[[3, '77'], [5, '99']])},
+               derivati=[dict(registro=r, memoria=m, nodi=[], indirizzo=['r', a]) for r, m, a in (('d1', 'm1', 'pc'), ('d2', 'm2', 'basso'))])
+    con['core'][0]['init'] = [[601, 0x13], [602, 0x77]]
+    with tempfile.TemporaryDirectory() as cartella:
+        nome = os.path.join(cartella, 'b.hex')
+        with open(nome, 'w') as h:
+            h.write('25')
+        m = Macchina(Programma(con, ist, images=True).load_image('m1', nome, warn=lambda _t: None))
+        assert (m.leggi_registro('d1'), m.leggi_registro('d2')) == (0x25, 0x99)
+    m = Macchina(Programma(d, ist))
+    rifiuta('registri che mancano', lambda: m.ripristina(dict(m.fotografia(), registri={})))
+
+
+PROVE = [prova_codifica, prova_alu, prova_regole, prova_immagini, prova_esempio, prova_larghezze, prova_numero_di_corsa, prova_fra_corse, prova_banco,
          prova_fermi, prova_parola_vecchia, prova_basta, prova_rallenta, prova_stimoli, prova_pausa_minima, prova_host_bloccato, prova_code,
          prova_rete, prova_caso]
 

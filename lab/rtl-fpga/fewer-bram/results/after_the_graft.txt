@@ -1,0 +1,26 @@
+On the real files after the graft (base 2041ae2c), 25/12/2026. All the short tests are in short_tests.txt; these are pieces of the long ones.
+
+== run_tests.py --part 1/32 pair-k1
+ok    the core alone, pair-k1: 64 programs, 0 wrong (0 because the circuit differs), 297310 cycles, 851632 writes, 12 pairs of quarters, 131 s
+ALL PASSED, part 1/32: pair-k1, 131 s
+
+== run_tests.py --part 2/32 pair-k1-256
+ok    the core alone, pair-k1-256: refused by the loader, it needs 316 places: limiti (); 64 programs, 0 wrong (0 because the circuit differs), 263925 cycles, 1004350 writes, 12 pairs of quarters, 1 refused because they need more than 256 places, 283 s
+ALL PASSED, part 2/32: pair-k1-256, 283 s
+
+== core_faults.py --part 7/30
+ok    MULH bit spostati: caso_circuito (9, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}) ciclo vero 97, FPGA 1 (Vcycle 0 ciclo 40): effetti diversi dal modello: modello [p core 0 514 = 36150]; RTL [p core 0 51
+ok    XRCV: copia sbagliata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}) ciclo vero 12, FPGA 2 (Vcycle 0 ciclo 4): effetti diversi dal modello: modello [p core 1 129 = 2653] [p core 2 257 =
+ok    fermata senza maschera: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}) macchina bloccata, ferma, uscite che non arrivano: ciclo vero 1264, FPGA 0 (Vcycle 3 ciclo 0): stato 0 ciclo vero 1
+ok    uscita: riga non azzerata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}) ciclo vero 26, FPGA 2 (Vcycle 0 ciclo 18): riga fuori ordine in uscita  (38 s)
+ok    credito al lotto sbagliato: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}) ciclo vero 119, FPGA 0 (Vcycle 1 ciclo 0): appena ferma il lotto in partenza 3 ha 7 copie in viaggio, non -1  (
+ok    host: lettura in corsa segnalata: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}) ciclo vero 10, FPGA 0 (Vcycle 0 ciclo 0): errore acceso nella macchina  (55 s)
+6 faults caught of 6, part 7/30 of 179, 265 s; wrong: []
+
+== run_faults.py --part 5/52
+seen     5 wires, fnx4_per_cl.sv, tx_corsa cut: mirror 0: Difference: cycle 189493: machine stuck
+seen    57 wires, fnx_cl_f2.sv, tx_d cut: mirror 0: Difference: Vcycle 0, output ('u0', 0): machine 41773, model 1000
+seen   109 large, fnx_cl_f2.sv, another default: large 0: NonAdatto: il core costruito ha DT = 3, il programma è fatto per 2
+seen   161 ocl, fnx_cl_f2.sv, ocl_wdata cut between exchange and bridge: mirror 0: NonAdatto: il core costruito ha L = 195, il programma è fatto per 4
+ok     nothing changed, tests mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8 large:0 commands: every test passes
+4 faults as they should be of 4, part 5/52, 489 s

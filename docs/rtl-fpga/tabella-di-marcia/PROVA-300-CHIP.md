@@ -1,5 +1,7 @@
 # Prova su chip diversi, prima di vendere (24/12/2026, seconda versione)
 
+**Date sospese dal 25/12:** Verilator misurato da noi è 2,15 volte più veloce del numero usato prima, e si cerca la strada nuova per il 5,5×. Tutte le date qui sotto non valgono finché non c'è, tranne quelle dei primi 25 chip, che aspettano solo il traduttore (`TABELLA-DI-MARCIA.md`, in cima).
+
 **La condizione di Mirco (24/12):** si vende solo dopo aver fatto girare il prodotto su tanti chip diversi, trovato dove sbaglia, corretto, e rifatto finché gli errori sono quasi zero: "ce ne possono essere 1 o 2".
 **Cambiata lo stesso giorno, con il suo "va bene":** prima solo 25 chip; gli altri dopo il controllo di gennaio sul 5,5×; esame e FPGA solo dopo il 5,5× misurato. Pochi chip piccoli, più medi e grandi, soprattutto nell'esame. Il file ha ancora il nome di prima per non rompere i collegamenti.
 
@@ -9,15 +11,27 @@
 - **210 chip invece di 400:** 150 per trovare e correggere gli errori, 60 per l'esame. Più 60 di riserva se l'esame va male.
 - **Si parte da 25.** Dicono presto se i chip veri funzionano o se se ne ferma uno su tre.
 - **Si vende solo se** nell'esame, su 60 chip mai visti (48 medi e 12 grandi, nessuno piccolo), ci sono **zero risultati sbagliati** e **al massimo 1 chip che si ferma**. Quello si corregge prima di vendere.
-- **Le date (rifatte il 25/12):** 7 marzo se l'esame passa al primo colpo, 15 aprile con intoppi e se passa al secondo (STIMATO). Quanto è probabile che passi oggi non lo sa nessuno.
+- **Le date (sospese, sono quelle di prima della misura di Verilator):** 7 marzo se l'esame passa al primo colpo, 15 aprile con intoppi e se passa al secondo (STIMATO). Quanto è probabile che passi oggi non lo sa nessuno.
 - **Costo:** gratis fino a febbraio. Poi le FPGA: circa 246 €, 369 € con un secondo esame, tetto 591 € (STIMATO).
-- **Il punto debole:** i chip grandi pubblici sono pochi. Per il primo esame dovrebbero bastare. **Per un secondo esame oggi non bastano con sicurezza**, e allora il 15 aprile non vale. Il primo passo li misura e ne cerca altri.
+- **Il punto debole:** i chip grandi pubblici sono pochi. Al 25/12 ne contiamo 29 e per due esami ne servono 28: bastano di poco, e solo se girano tutti in Verilator e stanno nelle FPGA. Altri se ne dovrebbero trovare su GitHub (proposta sotto).
 
 ## Aggiornamento del 24/12: passo C0 (MISURATO)
-Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Nove giri di revisione, gli ultimi "puliti".
+Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Quattordici giri di revisione, gli ultimi "puliti".
 - **I primi 25 sono pronti in Verilator** (3 piccoli, 18 medi, 4 grandi), con il programma che li lancia e quello che confronta due corse. C1 può partire appena il traduttore è pulito.
-- **I grandi non sono finiti:** al 25/12 sono 13 confermati da noi (11 misurati, più Rocket 64 e Snitch contati dai registri) e altri 6 con la sola taglia pubblicata. In tutto 19: ne mancano 13 per arrivare a 32. MemPool è grande anche lui, ma la sua misura si rifà prima di contarlo. Con lui si rifanno Ara e Caliptra, su GitHub.
-- **I medi pubblici trovati sono pochi:** 6 interi nell'elenco di 137 progetti e 10 su 120 presi a caso da OpenCores, cioè circa 70 in tutto OpenCores (fra 34 e 124). Ne servono 222. Con questi due elenchi non si arriva: va deciso prima di CL (9 gennaio) dove prendere gli altri, o quanto ridurre. Resta la regola già scritta: prima si riduce la scorta, poi il lavoro, mai l'esame.
+- **I grandi: 29, ne servono 28 più 4 di scorta** (25/12). 24 li abbiamo contati noi, 5 hanno solo la taglia pubblicata. Ne mancano 3 per la scorta. Caliptra resta senza numero: la misura non finisce in 5 ore.
+- **I medi: probabilmente bastano** (25/12). Con i due elenchi di prima ce ne aspettavamo meno di 80, e ne servono 222. La fonte nuova, i progetti pubblici su GitHub con almeno 20 stelle, ne ha circa 204 (fra 123 e 315, STIMATO da 240 presi a sorte).
+
+## Proposta del 25/12: dove prendere i chip che mancano
+Decisa da Claude, da rivedere. È gratis e **non cambia i numeri del piano**: 150 di lavoro, 60 di esame, 60 di riserva.
+
+1. **I medi si prendono da GitHub e da OpenCores.** Ne servono altri 204, più fino a 120 di scorta. Ce ne aspettiamo circa 275: bastano per il lavoro e gli esami, non per tutta la scorta. Nel caso peggiore sono circa 160 e ne mancano una cinquantina.
+2. **L'esame si fa più severo:** i 48 medi dell'esame e i 52 della riserva devono avere almeno 10.000 celle di **logica vera**, senza contare le memorie, neanche quelle scritte come registri. Senza questa regola quasi metà sarebbe media solo grazie alle memorie. Ne servono 100 e ce ne aspettiamo circa 160 (113 da GitHub e 49 da OpenCores); nel caso peggiore 75.
+3. **Al massimo un quarto dei medi, in ognuno dei due esami, può essere un processore piccolo,** cioè con meno di 30.000 celle di logica. Su GitHub sono tanti e si somigliano: un esame pieno di quelli direbbe poco sui chip dei clienti. E al massimo 5 chip con la stessa funzione, processori esclusi: in OpenCores 4 dei 7 trovati sono cifratori AES.
+4. **I 3 grandi di scorta** escono dalla stessa misura: su GitHub ne aspettiamo circa 36 nuovi, ma nel caso peggiore solo 3.
+5. **Se non bastano,** in quest'ordine: si guardano i 2.413 progetti con 10-19 stelle; si riduce la scorta; si riduce il lavoro. L'esame non si tocca. Se i 100 dell'esame non ci sono neanche così, decide Mirco.
+6. **Quando:** con il passo CL, quindi solo se il controllo di gennaio sul 5,5× passa. **Prima** si preparano in Verilator i 18 già trovati: dice quanti se ne perdono, e costa poco. Poi si misurano gli altri 2.480 di GitHub e i 715 di OpenCores mai guardati, circa 6 ore sulle macchine gratuite (STIMATO dalla corsa dei 240, 27 minuti con 12 macchine). Circa 700 vanno poi guardati uno per uno, per dire se sono progetti interi: questo tempo non è stimato.
+
+**Che cosa può ancora andare male:** un chip della taglia giusta può non girare in Verilator, muoversi troppo poco, o non stare nelle 8 FPGA. Quanti se ne perdono così non lo sappiamo: è l'incertezza più grande, anche per i 9 grandi nuovi, che non hanno mai girato. Nei primi 25 ne abbiamo sostituiti 4 su 18 medi, tutti per la taglia.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** cosa abbiamo già provato; date, costi e percentuali rifatti in due modi (`lab/rtl-fpga/tabella-di-marcia/`, `campaign.py` e `campaign.awk`, `calendar.py` e `calendar.awk`); che esistono elenchi pubblici con questi chip (fonti sotto).
@@ -49,12 +63,12 @@ Conta come chip un progetto intero con una sua funzione. Non contano un pezzo, u
 - Fra tutti i 210: almeno 60 con reset asincrono, 40 con più clock, 70 in SystemVerilog, 25 con memorie riempite da file, 20 generati da Chisel. Al massimo 5 dello stesso autore.
 
 **Ci sono abbastanza chip?**
-- **Medi: non lo so ancora.** Ne servono 222, e fino a 120 di scorta. Dei 10 misurati, 9 sono medi, ma li avevamo scelti noi. C0 ne misura 40 presi a caso dagli elenchi; se non bastano si riduce prima la scorta, poi il lavoro, mai l'esame. Uno studio ha usato 247 progetti Verilog e SystemVerilog e 48 Chisel ([MHRC-Bench](https://arxiv.org/html/2601.03708v1)); Open MPW di Google ne ha circa 250 ([Google](https://opensource.googleblog.com/2022/05/Build+Open+Silicon+with+Google.html)).
-- **Grandi: bastano per un esame, forse non per due.** Ne servono 20 fino al primo esame e 28 con la riserva. Ho 31 nomi. Dal 24/12 OpenTitan serve come misura (`../opentitan/PIANO.md`): occupa uno degli 8 posti di lavoro e non può stare in un esame. Restano 30 nomi per gli altri 27 posti:
+- **Medi: probabilmente sì** (25/12, proposta in cima). Quello che segue era scritto prima di misurare. Ne servono 222, e fino a 120 di scorta. Dei 10 misurati, 9 sono medi, ma li avevamo scelti noi. C0 ne misura 40 presi a caso dagli elenchi; se non bastano si riduce prima la scorta, poi il lavoro, mai l'esame. Uno studio ha usato 247 progetti Verilog e SystemVerilog e 48 Chisel ([MHRC-Bench](https://arxiv.org/html/2601.03708v1)); Open MPW di Google ne ha circa 250 ([Google](https://opensource.googleblog.com/2022/05/Build+Open+Silicon+with+Google.html)).
+- **Grandi: al 25/12 sono 29, ne servono 28 più 4 di scorta** (in cima). Quello che segue era scritto prima di misurare. Ne servono 20 fino al primo esame e 28 con la riserva. Ho 31 nomi. Dal 24/12 OpenTitan serve come misura (`../opentitan/PIANO.md`): occupa uno degli 8 posti di lavoro e non può stare in un esame. Restano 30 nomi per gli altri 27 posti:
   - 9 con la taglia pubblicata: Snitch (1,5 milioni di celle), Gemmini, NVDLA (500.000, solo alcune parti), BlackParrot, Nyuzi, Eyeriss v2, una rete neurale di NNgen, Coral NPU, Vortex ([HighTide](https://arxiv.org/pdf/2606.04126));
   - 22 da misurare: Rocket a 64 core (nostro), CVA6, OpenPiton, OpenTitan, Caliptra, Ara, VeeR, bsg_manycore, ESP, HERO, PULPissimo, X-HEEP, VeriGPU, vroom, garnet, VTA, openwifi, XiangShan ([elenco](https://github.com/apsarras/awesome-opensource-hardware)); BOOM, MemPool, OpenC910 e Tenstorrent, che in quell'elenco non ci sono. lr10 non conta: è un Rocket con più core;
   - XiangShan forse non ci sta: ha 6,2 milioni di nodi ([GSIM](https://arxiv.org/html/2508.02236v1)) e noi ne reggiamo circa 5-6 milioni. Altri cadranno.
-- **C0 li misura tutti.** Poi ne cerca altri: ne servono almeno 32, cioè i 28 più 4 di scorta, perché qualcuno si muoverà troppo poco per contare. **Con 31 nomi oggi non ci siamo.** Quanti bit si muovono si controlla in Verilator prima dell'esame. Si riempie prima l'esame, poi la riserva. Se la riserva ne ha meno di 8, o l'esame meno di 12, **decide Mirco prima di aprire l'esame**. Non si abbassa la regola di nascosto.
+- **C0 li misura tutti.** Poi ne cerca altri: ne servono almeno 32, cioè i 28 più 4 di scorta, perché qualcuno si muoverà troppo poco per contare. Il 24/12, con 31 nomi, non ci eravamo; il 25/12 ne mancano 3 di scorta. Quanti bit si muovono si controlla in Verilator prima dell'esame. Si riempie prima l'esame, poi la riserva. Se la riserva ne ha meno di 8, o l'esame meno di 12, **decide Mirco prima di aprire l'esame**. Non si abbassa la regola di nascosto.
 - **UVM: 25 banchi.** Quelli pubblici sono pochi: conto 10 trovati (mezza giornata l'uno) e 15 scritti da noi per chip medi (un giorno e mezzo l'uno), e si dichiara quali sono nostri. Ne è già passato 1 su 3. Se costano il doppio ci vogliono circa altri 14 giorni con due thread, e c'è posto per circa 21 senza spostare il lancio.
 
 I file degli altri non entrano nel nostro ramo: solo nome, indirizzo ed esito.

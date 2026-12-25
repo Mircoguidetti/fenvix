@@ -28,7 +28,7 @@
 #include "nomi.h"
 
 extern "C" {
-void *fnxm_carica(const char *testo);
+void *fnxm_carica_images(const char *testo);
 const char *fnxm_errore_caricamento();
 void fnxm_libera(void *m);
 int fnxm_vcycle(void *m);
@@ -173,7 +173,7 @@ void *fnxg_apri(const char *file, const char *chip, const char *sha_atteso, int 
     }
     Guscio *g = new Guscio;
     g->chip = chip;
-    g->m = fnxm_carica(testo.c_str());
+    g->m = fnxm_carica_images(testo.c_str());    // il contenuto iniziale delle memorie, se c'è, è nel file
     if (!g->m) { g_errore = fnxm_errore_caricamento(); delete g; return nullptr; }
     g->n = fnxn_carica(testo.c_str());
     if (!g->n) { g_errore = fnxn_errore_caricamento(); delete g; return nullptr; }

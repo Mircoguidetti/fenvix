@@ -1,0 +1,6 @@
+seen   190 short queue, fnx4_core.sv, the head of the queue one cycle late, 256 places: the core alone, pair-k1-256: different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_te
+seen   191 short queue, fnx4_core.sv, only half of the queue, 256 places: the core alone, pair-k1-256: different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_testa; different: x_te
+seen   192 short queue, fnx4_core.sv, the queue full at half: the core alone, pair-k1-256: different: e_piena; 8 programs, 1 wrong (1 because the circuit differs), 3411 cycles, 2072 writes, 84 pairs of quarters, 0 refused because they need more than 256 places, 85 s; quarters (1, {'NX'
+seen   193 short queue, fnx4_core.sv, the full queue is not seen: the core alone, pair-k1-256: refused by the loader, it needs 316 places: limiti (); different: values in the queue; different: e_piena; 83 programs, 1 wrong (1 because the circuit differs), 1017927 cycles, 387224 writes, 240
+ok     nothing changed, tests pair-k1-256: every test passes
+4 faults as they should be of 4, part 0/1, 1105 s
