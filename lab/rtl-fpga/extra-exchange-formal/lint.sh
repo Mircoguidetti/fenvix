@@ -14,4 +14,5 @@ one recv_ind -DCOVER -DMORE $SP/fnxs_receive.sv props/recv_ind.sv
 one recv_time -DCOVER $SP/fnxs_receive.sv props/recv_time.sv
 one exchange_ind -DCOVER $SP/fnxs_exchange.sv props/exchange_ind.sv props/exchange_stubs.sv
 for m in raccolta consegna passo; do one ${m}_props -DCOVER $C4/fnx4_$m.sv props/${m}_props.sv; done
+for m in raccolta consegna passo; do one load_$m -DCOVER $C4/fnx4_$m.sv props/load_props.sv; done
 exit $bad

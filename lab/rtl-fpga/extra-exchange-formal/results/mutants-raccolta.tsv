@@ -1,0 +1,84 @@
+line-column	result	by	seconds	change	line
+m68-15	seen	by a_go, not by a_step	9	! -> (nothing)	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-28	seen	by a_step	5	&& -> ||	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-39	seen	by _witness_.check_1889 _witness_.check_2903 a_none i_step, not by a_step	5	!= -> ==	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-44	seen	by a_step	4	&& -> ||	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-56	seen	by a_go, not by a_step	9	|| -> &&	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-64	seen	by a_go, not by a_step	11	== -> !=	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-69	seen	by a_step	4	&& -> ||	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m69-18	seen	by i_early i_rel i_step, not by a_step	7	1'b0 -> 1'b1	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
+m69-27	seen	by i_early i_rel i_step, not by a_step	7	+ -> -	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
+m69-30	seen	by a_step, together with i_rel i_step	10	1'b1 -> 1'b0	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
+m69-36	seen	by a_go i_open i_rel, not by a_step	7	== -> !=	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
+m70-60	seen	by i_open i_step, not by a_step	7	+ -> -	assign ir_n = prep_inizio ? '0 : parte ? (finale ? '0 : ir + 1'b1) : ir;
+m70-63	seen	by i_open, not by a_step	8	1'b1 -> 1'b0	assign ir_n = prep_inizio ? '0 : parte ? (finale ? '0 : ir + 1'b1) : ir;
+m73-12	seen	by i_rel, not by a_step	9	|| -> &&	if (rst || prep_inizio) begin ta <= '0; rel <= '0; kw <= j; end
+m73-37	seen	by a_when i_rel, not by a_step	7	<= '0 -> <= '1	if (rst || prep_inizio) begin ta <= '0; rel <= '0; kw <= j; end
+m73-48	seen	by i_rel, not by a_step	8	<= '0 -> <= '1	if (rst || prep_inizio) begin ta <= '0; rel <= '0; kw <= j; end
+m75-47	seen	by i_rel, not by a_step	7	+ -> -	if (atterra) ta <= atterra_fine ? '0 : ta + 1'b1;
+m75-50	seen	by i_rel, not by a_step	9	1'b1 -> 1'b0	if (atterra) ta <= atterra_fine ? '0 : ta + 1'b1;
+m76-16	seen	by a_go i_rel, not by a_step	11	+ -> -	rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);
+m76-49	seen	by i_rel, not by a_step	11	- -> +	rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);
+m76-60	seen	by a_go i_rel, not by a_step	7	&& -> ||	rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);
+m77-16	seen	by i_rel, not by a_step	7	&& -> ||	if (parte && finale) kw <= kw + 1;
+m77-35	seen	by i_rel, not by a_step	7	+ -> -	if (parte && finale) kw <= kw + 1;
+m97-21	seen	by _witness_.check_1970 i_ask, not by a_step	5	1'b0 -> 1'b1	togli[1][n] <= 1'b0;
+m99-18	seen	by _witness_.check_1970, not by a_step	6	&& -> ||	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-26	seen	by i_ask, not by a_step	8	+ -> -	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-35	seen	by _witness_.check_1970, not by a_step	5	&& -> ||	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-43	seen	by i_ask, not by a_step	8	+ -> -	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-58	seen	by i_ask, not by a_step	8	== -> !=	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-68	seen	by _witness_.check_1970 i_ask, not by a_step	6	&& -> ||	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-76	seen	by i_ask, not by a_step	9	+ -> -	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-101	seen	by i_ask, not by a_step	8	1'b1 -> 1'b0	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m105-45	seen	by _witness_.check_1970 _witness_.check_1978 i_ask, not by a_step	6	<= '0 -> <= '1	for (int d = 1; d <= DT; d++) togli[d] <= '0;
+m106-54	seen	by _witness_.check_1766 _witness_.check_1771 _witness_.check_1776 _witness_.check_179	5	1'b0 -> 1'b1	for (int d = 1; d <= 2 * DT; d++) passo[d].v <= 1'b0;
+m111-17	seen	by a_none, not by a_step	5	1'b0 -> 1'b1	in_viaggio = 1'b0;
+m125-15	seen	by a_none i_a i_last i_na, not by a_step	5	&& -> ||	a_v <= p.v && !rst;
+m125-18	seen	by _witness_.check_1765 i_a i_last i_na, not by a_step	5	! -> (nothing)	a_v <= p.v && !rst;
+m129-30	seen	by _witness_.check_3083, not by a_step	5	+ -> -	a_cp[i] <= p.corsie[18*i + 13 +: 5];
+m130-19	seen	by i_da, not by a_step	11	1'b0 -> 1'b1	a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
+m130-38	seen	by i_da, not by a_step	14	+ -> -	a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
+m130-50	NOT SEEN	130 properties, 0 not proved	233	< -> <=	a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
+m130-86	seen	by i_da, not by a_step	14	+ -> -	a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
+m143-17	seen	by _witness_.check_2877, not by a_step	6	1'b0 -> 1'b1	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m143-38	seen	by _witness_.check_2877, not by a_step	6	+ -> -	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m143-41	seen	by _witness_.check_2877, not by a_step	6	3'd1 -> 3'd2	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m143-46	seen	by _witness_.check_2877, not by a_step	6	== -> !=	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m146-17	seen	by i_place, not by a_step	8	&& -> ||	else if (a_v && a_ultimo) begin
+m147-54	seen	by _witness_.check_2877, not by a_step	6	+ -> -	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
+m147-57	seen	by _witness_.check_2877, not by a_step	6	2'd1 -> 2'd2	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
+m148-76	seen	by _witness_.check_2877, not by a_step	6	+ -> -	inizio[a_lotto] <= a_giro ? d_forma[a_lotto][HB-1:0] : inizio[a_lotto] + HB'(d_forma[a_lotto][23:16]);
+m159-15	seen	by a_none i_b i_nb, not by a_step	5	&& -> ||	b_v <= a_v && !rst; b_ultimo <= a_ultimo; b_lotto <= a_lotto; b_k <= a_k;
+m159-18	seen	by _witness_.check_1765 a_part, not by a_step	6	! -> (nothing)	b_v <= a_v && !rst; b_ultimo <= a_ultimo; b_lotto <= a_lotto; b_k <= a_k;
+m161-28	seen	by i_b, not by a_step	10	+ -> -	b_ind <= inizio[a_lotto] + HB'(a_riga);
+m168-25	seen	by a_none a_part, not by a_step	6	&& -> ||	assign partito_v = b_v && b_ultimo;
+m170-26	seen	by a_none, not by a_step	7	== -> !=	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-31	seen	by a_none, not by a_step	14	|| -> &&	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-39	seen	by a_vuota, not by a_step	6	== -> !=	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-44	seen	by a_vuota, not by a_step	11	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-50	seen	by a_vuota, not by a_step	6	== -> !=	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-57	seen	by i_run, not by a_step	12	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-60	seen	by a_none, not by a_step	6	! -> (nothing)	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-72	seen	by i_run, not by a_step	15	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-75	seen	by a_none, not by a_step	6	! -> (nothing)	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-80	seen	by i_run, not by a_step	12	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-83	seen	by a_none, not by a_step	8	! -> (nothing)	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m190-16	seen	by _witness_.check_1766 _witness_.check_1771 _witness_.check_1872 _witness_.check_187	7	<= '0 -> <= '1	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
+m190-51	seen	by _witness_.check_1766 _witness_.check_1771 i_fifo, not by a_step	8	+ -> -	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
+m190-54	seen	by _witness_.check_1771 i_fifo, not by a_step	9	1'b1 -> 1'b0	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
+m195-17	seen	by a_none a_real i_mid i_same i_tx, not by a_step	6	!= -> ==	wire  c_e = fw != fr;
+m196-17	seen	by i_still, not by a_step	6	! -> (nothing)	wire  scorre = !tx_v || tx_pronto;
+m196-23	seen	by i_still, not by a_step	6	|| -> &&	wire  scorre = !tx_v || tx_pronto;
+m197-24	seen	by a_row i_mid, not by a_step	6	+ -> -	wire  ultima_r = (riga + 1'b1) == d_forma[fl_lotto][23:16];
+m197-27	seen	by a_row i_mid, not by a_step	6	1'b1 -> 1'b0	wire  ultima_r = (riga + 1'b1) == d_forma[fl_lotto][23:16];
+m197-33	seen	by a_row i_mid, not by a_step	5	== -> !=	wire  ultima_r = (riga + 1'b1) == d_forma[fl_lotto][23:16];
+m198-23	seen	by _witness_.check_1766 _witness_.check_1771 _witness_.check_4368, not by a_step	6	&& -> ||	assign m_en = scorre && c_e;
+m199-28	seen	by a_word i_mine, not by a_step	13	+ -> -	assign m_ra = ft[LB +: HB] + HB'(riga);
+m201-22	seen	by _witness_.check_1766 _witness_.check_1882 i_fifo, not by a_step	6	<= '0 -> <= '1	if (rst) begin fr <= '0; riga <= '0; tx_v <= 1'b0; end
+m201-34	seen	by i_idle i_mid, not by a_step	6	<= '0 -> <= '1	if (rst) begin fr <= '0; riga <= '0; tx_v <= 1'b0; end
+m201-49	seen	by a_real a_row i_same i_tx, not by a_step	6	1'b0 -> 1'b1	if (rst) begin fr <= '0; riga <= '0; tx_v <= 1'b0; end
+m205-36	seen	by i_mid i_tx, not by a_step	6	+ -> -	riga <= ultima_r ? '0 : riga + 1'b1;
+m205-39	seen	by i_tx, not by a_step	6	1'b1 -> 1'b0	riga <= ultima_r ? '0 : riga + 1'b1;
+m206-30	seen	by _witness_.check_1771 i_fifo, not by a_step	6	+ -> -	if (ultima_r) fr <= fr + 1'b1;
+m206-33	seen	by _witness_.check_1771 i_fifo, not by a_step	5	1'b1 -> 1'b0	if (ultima_r) fr <= fr + 1'b1;

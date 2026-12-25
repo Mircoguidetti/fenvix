@@ -271,6 +271,9 @@ for _job, _file, _list in [
         ("word-row", "b_ind <= inizio[a_lotto] + HB'(a_riga);", "b_ind <= inizio[a_lotto];", "a_word", 14),
         ("pops", " && pu[45 + 18*i]) togli", ") togli", "a_pops", 10),
         ("empty", "&& !in_viaggio && !a_v && !b_v;", "&& !in_viaggio && !a_v;", "a_empty", 12),
+        ("empty-or", "(rel == 0 && ta == 0)", "(rel == 0 || ta == 0)", "a_vuota", 12),       # three of the automatic faults (mutants.py): nothing saw them
+        ("empty-rel", "(rel == 0 && ta == 0)", "(rel != 0 && ta == 0)", "a_vuota", 12),
+        ("empty-ta", "(rel == 0 && ta == 0)", "(rel == 0 && ta != 0)", "a_vuota", 12),
         ("run-number", "tx_corsa <= ft[LB+HB+32 +: 16];", "tx_corsa <= corsa;", "a_k", 16),
         ("none", "assign vuota = (n_passi == 0 || (rel == 0 && ta == 0))", "assign vuota = ((rel == 0 && ta == 0))", "a_none", 8),
         ("part-lot", "assign partito_l = b_lotto;", "assign partito_l = '0;", "a_part", 14),
@@ -328,7 +331,8 @@ for _job, _file, _list in [
         ("step", "if (tc_we && tc_wa[1:0] == 2'(i))", "if (tc_we)", "a_step", 6),
         ("shape", "if (da_we && !da_wa[0]) d_forma", "if (da_we) d_forma", "a_shape", 6),
         ("head", "if (da_we && da_wa[0]) d_capo", "if (da_we) d_capo", "a_head", 6),
-        ("again", "r_copia[da_wa[LB:1]] <= '0;", "", "a_again", 6)]),
+        ("again-r", "r_copia[da_wa[LB:1]] <= '0;", "r_copia[da_wa[LB:1]] <= '1;", "a_again", 6),       # two of the automatic faults (mutants.py) which the other proofs do not see
+        ("again-w", "w_copia[da_wa[LB:1]] <= '0;", "w_copia[da_wa[LB:1]] <= '1;", "a_again", 6)]),
     ("load-passo", "fnx4_passo.sv", [
         ("entry", "if (ag_we) ag[ag_wa] <= ag_wd;", "if (ag_we && !avvio) ag[ag_wa] <= ag_wd;", "a_entry", 6)])]:
     for _name, _old, _new, _exp, _depth in _list:

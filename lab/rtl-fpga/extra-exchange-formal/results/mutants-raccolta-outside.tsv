@@ -1,0 +1,4 @@
+line-column	result	by	seconds	change	line
+m170-57	seen	must be seen by None	3	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-72	seen	must be seen by None	2	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-80	seen	must be seen by None	2	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;

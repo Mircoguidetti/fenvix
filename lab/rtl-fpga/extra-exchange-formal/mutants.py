@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Automatic faults: every operator and every constant of fnx4_passo, fnx4_raccolta and fnx4_consegna is broken, one at a time, and the proof for ever must break.
-Usage: mutants.py {passo|raccolta|consegna} [-j N] [-t seconds per question] [--only name,name]
+Usage: mutants.py {passo|raccolta|consegna} [-j N] [-t seconds per question] [--only name,name] [--outside]
 "seen": the proof by induction breaks (or the bounded check from the reset, 10 cycles). "NOT SEEN": everything is still proved: either the change does not change what the
-module does, or a property is missing. Both must be looked at by hand. "no answer": time. Results: results/mutants-<module>.tsv."""
+module does, or a property is missing. Both must be looked at by hand. "no answer": time. Results: results/mutants-<module>.tsv.
+--outside (after a first run): the faults seen only by the inner properties are asked again to the outer ones alone, from the reset; results/mutants-<module>-outside.tsv."""
 import concurrent.futures as cf, json, os, re, signal, subprocess, sys, time
 from pathlib import Path
 
@@ -77,6 +78,34 @@ def one(f, env, limit):
     return f, "NOT SEEN" if ", 0 not proved" in p else "no answer", " ".join(re.findall(r"^\S+: (.* not proved)", p, re.M)) or p.strip()[-80:].replace("\n", " "), time.time() - t
 
 
+OUT = {"passo": ("passo-bmc", 24, {}), "raccolta": ("raccolta-bmc", 18, {}), "consegna": ("consegna-bmc", 18, {"TW": 15, "TC": 2})}
+
+
+def outside(f, env, limit):
+    """the same fault, from the reset, looked at only by the properties on what the module does for who stands outside (a_...)"""
+    t = time.time(); name, depth, defs = OUT[f["job"].split("-")[0]]
+    q = call([sys.executable, "-c", f"import run as R, jobs as J\nj = [x for x in J.JOBS if x['name'] == {name!r}][0]; f = [x for x in J.FAULTS if x['name'] == {f['name']!r}][0]\n"
+                        f"r = R.run(dict(j, name=j['name'] + '-outside', mode='bmc', timeout={limit}, regs=True, engine='smtbmc yices', depth={depth}, defs={defs!r}), dict(f, expect=None, mode='bmc', depth={depth}))\nprint('R', r['status'], r['note'])"], env, limit + 60)
+    m = re.search(r"^R (\S+) ?(.*)", q, re.M)
+    return f, ("seen" if m[1] == "FAIL" else f"not seen in {depth} cycles" if m[1] == "PASS" else "no answer") if m else "no answer", m[2].replace('must be seen by None', '').strip()[:90] if m else q.strip()[-90:].replace("\n", " "), time.time() - t
+
+
+def main_outside(module, n, limit, env, todo):
+    """second question on the faults which only the inner properties (i_..., or without a name) saw: does somebody outside see them too?"""
+    rows = [x.split("\t") for x in (HERE / "results" / f"mutants-{module}.tsv").read_text().splitlines()[1:]]
+    inner = {r[0] for r in rows if r[1] == "seen" and not re.match(r"(from the reset|by (\S+ )*a_)", r[2].split(", not")[0])}
+    out = HERE / "results" / f"mutants-{module}-outside.tsv"; done = {}
+    with cf.ThreadPoolExecutor(n) as ex:
+        for r in cf.as_completed([ex.submit(outside, f, env, limit) for f in todo if f["name"] in inner]):
+            f, res, by, s = r.result()
+            done[f["name"]] = f"{f['name']}\t{res}\t{by}\t{s:.0f}\t{f['what']}"
+            if res != "seen":
+                print(done[f["name"]], flush=True)
+            out.write_text("line-column\tresult\tby\tseconds\tchange\tline\n" + "\n".join(done[k] for k in sorted(done, key=lambda k: [int(x) for x in k[1:].split("-")])) + "\n")
+    print(f"{module}: {len(done)} faults seen only inside, " + ", ".join(f"{sum(x.split(chr(9))[1] == r for x in done.values())} {r}" for r in sorted({x.split(chr(9))[1] for x in done.values()})))
+    return 0
+
+
 def main():
     a, n, limit, only = sys.argv[1:], 4, 60, None
     for o in ("-j", "-t", "--only"):
@@ -91,6 +120,8 @@ def main():
     build = Path(os.environ.get("FV_BUILD", "/tmp/fv-build")); build.mkdir(exist_ok=True)
     (build / f"mutants-{a[0]}.json").write_text(json.dumps(todo))
     env = {**os.environ, "FV_MUTANTS": str(build / f"mutants-{a[0]}.json")}
+    if "--outside" in a:
+        return main_outside(a[0], n, limit, env, todo)
     out = HERE / "results" / f"mutants-{a[0]}.tsv"
     done = {} if not only or not out.exists() else {x.split("\t")[0]: x for x in out.read_text().splitlines()[1:]}
     with cf.ThreadPoolExecutor(n) as ex:

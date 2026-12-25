@@ -91,6 +91,7 @@ module raccolta_props #(
   // progress: [n] the last step of a lot started n cycles ago; complete lots not yet gone out; cycles in a row in which one could have a line at the port and has not
   logic [2*DT+2:1][LB-1:0] h_lot; always_ff @(posedge clk) h_lot <= {h_lot[2*DT+1:1], S.lot};
   logic [2*DT+2:0] h_last; always_comb h_last[0] = go && S.last; always_ff @(posedge clk) h_last[2*DT+2:1] <= rst ? '0 : h_last[2*DT+1:0];
+  logic [2*DT+2:1] h_go; always_ff @(posedge clk) h_go <= rst ? '0 : {h_go[2*DT+1:1], go};       // steps started in the last cycles, still on their way
   logic [3:0] ready; logic [1:0] still;
   always_ff @(posedge clk) begin ready <= rst ? 4'd0 : ready + 4'(partito_v) - 4'(txd && tx_ultima); still <= rst || ready == 0 || tx_v ? 2'd0 : still + 2'd1; end
 
@@ -141,7 +142,8 @@ module raccolta_props #(
     if (mine) a_k: assert (tx_k == tk && tx_corsa == tc_);
     if (mine && tx_riga == trow) a_word: assert (know && tx_d[tpar*16 +: 16] == val);
     a_pops: assert (ask - seen <= 16'd1 + 16'(DT));                                                // never more pops than asked, and soon
-    if (vuota && run && ahead == 0 && land == 0) a_empty: assert (open_ == 0 && !partito_v);
+    if (vuota) a_empty: assert (open_ == 0 && !partito_v);
+    a_vuota: assert (vuota == ((n_passi == 0 || (ahead == 0 && land == 0)) && h_go == 0));          // `vuota` exactly when every step of the cycles landed has started and arrived: fnx4_passo stops on it
 `ifdef COVER
     c_word: cover (mine && tx_riga == trow && trow == 8'd1 && idx == 16'd2);
     c_two: cover (tx_v && tx_l == 1 && tx_k == j_q + 32'd1);
@@ -180,6 +182,8 @@ module raccolta_props #(
       i_open: assert (open_ == (begun & ~over));
     end else i_none: assert (open_ == 0 && ahead == 0 && land == 0);
     for (int l = 0; l < NLOT; l++) assert (5'(out[l]) == held[l] && out[l] <= q_max);
+    for (int d = 1; d <= 2*DT; d++) assert (h_go[d] == dut.passo[d].v);
+    i_go_ab: assert (h_go[2*DT+1] == dut.a_v && h_go[2*DT+2] == dut.b_v);
     for (int d = 1; d <= 2*DT; d++) assert (h_last[d] == (dut.passo[d].v && dut.passo[d].ultimo) && (!dut.passo[d].v || h_lot[d] == dut.passo[d].lotto));
     i_last: assert (h_last[2*DT+1] == (dut.a_v && dut.a_ultimo) && (!dut.a_v || h_lot[2*DT+1] == dut.a_lotto));
     for (int i = 0; i < NF; i++) if (in_[i]) assert (named[dut.fl[i][LB-1:0]]);

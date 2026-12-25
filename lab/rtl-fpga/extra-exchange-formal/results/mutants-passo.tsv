@@ -115,11 +115,11 @@ m145-55	seen	by a_starts i_prep, not by a_order	4	- -> +	wire   prep_fine = stat
 m148-24	seen	by i_onehot i_still, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
 m148-36	seen	by i_onehot i_still, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
 m148-49	seen	by a_numbers, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
-m148-58	NOT SEEN	passo-ind-m148-58: 77 properties, 0 not proved	73	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
-m148-72	no answer		47	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
-m148-84	NOT SEEN	passo-ind-m148-84: 77 properties, 0 not proved	72	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
-m148-95	NOT SEEN	passo-ind-m148-95: 77 properties, 0 not proved	74	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
-m148-110	NOT SEEN	passo-ind-m148-110: 77 properties, 0 not proved	74	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-58	seen	by a_zero, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-72	seen	by a_zero, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-84	NOT SEEN	78 properties, 0 not proved	53	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-95	NOT SEEN	78 properties, 0 not proved	56	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-110	NOT SEEN	78 properties, 0 not proved	53	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
 m149-21	NOT SEEN	passo-ind-m149-21: 77 properties, 0 not proved	73	1'b0 -> 1'b1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
 m149-39	NOT SEEN	passo-ind-m149-39: 77 properties, 0 not proved	73	1'b0 -> 1'b1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
 m149-51	NOT SEEN	passo-ind-m149-51: 77 properties, 0 not proved	71	<= '0 -> <= '1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;

@@ -58,6 +58,7 @@ m160-32	seen	by a_one_way	4	&& -> ||	wire entra = decide && !nuova && !vecchia &
 m160-35	seen	by a_one_way	3	! -> (nothing)	wire entra = decide && !nuova && !vecchia && aperto;
 m160-44	seen	by a_one_way	3	&& -> ||	wire entra = decide && !nuova && !vecchia && aperto;
 m161-25	seen	by i_waits, not by a_one_way	3	&& -> ||	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m161-35	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	165	|| -> &&	assign chiudi = decide && (nuova || (!vecchia && !aperto));
 m161-39	seen	by i_waits, not by a_one_way	6	! -> (nothing)	assign chiudi = decide && (nuova || (!vecchia && !aperto));
 m161-48	seen	by i_waits, not by a_one_way	4	&& -> ||	assign chiudi = decide && (nuova || (!vecchia && !aperto));
 m161-51	seen	by i_waits, not by a_one_way	5	! -> (nothing)	assign chiudi = decide && (nuova || (!vecchia && !aperto));
@@ -72,6 +73,7 @@ m168-42	seen	by i_compare, not by a_one_way	3	== -> !=	aperto <= d_k[31] || d_k 
 m168-47	seen	by i_compare, not by a_one_way	3	&& -> ||	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
 m168-57	seen	by i_compare, not by a_one_way	3	!= -> ==	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
 m169-23	seen	by i_compare, not by a_one_way	5	== -> !=	di_stato <= s_tipo == T_STATO;
+m171-39	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	168	<= '0 -> <= '1	if (rst) begin fase <= SCEGLIE; sl <= '0; end
 m178-48	seen	by i_going, not by a_one_way	5	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
 m178-77	seen	by i_going, not by a_one_way	7	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
 m179-35	seen	by i_at, not by a_one_way	5	== -> !=	c_copia <= sc[0] ^ (s_tipo == T_STATO);                  // S(k+1) nella copia (k+1) mod 2, gli ingressi in k 
@@ -83,4 +85,53 @@ m184-43	seen	by i_going, not by a_one_way	4	- -> +	ip <= ip + 1'b1; restano <= r
 m184-46	seen	by i_going, not by a_one_way	4	1'b1 -> 1'b0	ip <= ip + 1'b1; restano <= restano - 1'b1;
 m185-20	seen	by _witness_.check_1884 i_going, not by a_one_way	3	== -> !=	if (restano == 1) fase <= SCEGLIE;
 m223-33	seen	by i_w4, not by a_one_way	12	+ -> -	wire [HB-1:0]  riga_a = e1_base + ((e1.ferm || e1.vuoto) ? '0 : HB'(pu[9:0]));
+m223-46	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	165	|| -> &&	wire [HB-1:0]  riga_a = e1_base + ((e1.ferm || e1.vuoto) ? '0 : HB'(pu[9:0]));
 m228-30	seen	by i_w2, not by a_one_way	10	+ -> -	if (i_v) m[w_base[i_l] + HB'(i_riga)] <= i_d[i*16 +: 16];
+m235-20	seen	by _witness_.check_2018 i_stopped, not by a_one_way	4	== -> !=	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m235-32	seen	by _witness_.check_2018 i_stopped, not by a_one_way	4	&& -> ||	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m235-35	seen	by i_rst1, not by a_one_way	3	! -> (nothing)	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m235-57	seen	by _witness_.check_1917 _witness_.check_2021, not by a_one_way	3	== -> !=	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m240-23	seen	by _witness_.check_2240, not by a_one_way	4	&& -> ||	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-26	seen	by _witness_.check_2196, not by a_one_way	4	! -> (nothing)	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-35	seen	by _witness_.check_2240, not by a_one_way	4	&& -> ||	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-38	seen	by _witness_.check_2196, not by a_one_way	3	! -> (nothing)	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-48	seen	by _witness_.check_2240, not by a_one_way	3	&& -> ||	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-56	seen	by _witness_.check_2240, not by a_one_way	8	+ -> -	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m241-25	seen	by _witness_.check_2253, not by a_one_way	4	+ -> -	e2_core[i] <= pu[11 + 28*i +: 11];
+m242-26	seen	by _witness_.check_2994, not by a_one_way	4	+ -> -	e2_posto[i] <= pu[22 + 28*i +: 11];
+m243-24	seen	by _witness_.check_2994, not by a_one_way	4	+ -> -	e2_par[i] <= pu[33 + 28*i +: 5];
+m255-18	seen	by _witness_.check_2282, not by a_one_way	4	1'b0 -> 1'b1	cv[1][n] <= 1'b0; ca[1][n] <= '0; cd[1][n] <= '0;
+m255-33	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	164	<= '0 -> <= '1	cv[1][n] <= 1'b0; ca[1][n] <= '0; cd[1][n] <= '0;
+m255-49	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	146	<= '0 -> <= '1	cv[1][n] <= 1'b0; ca[1][n] <= '0; cd[1][n] <= '0;
+m256-48	seen	by _witness_.check_2282, not by a_one_way	3	&& -> ||	for (int i = 0; i < CN; i++) if (e3_cv[i] && e3_core[i] == 11'(n)) begin
+m256-62	seen	by _witness_.check_2282, not by a_one_way	3	== -> !=	for (int i = 0; i < CN; i++) if (e3_cv[i] && e3_core[i] == 11'(n)) begin
+m257-20	seen	by _witness_.check_2278, not by a_one_way	3	! -> (nothing)	cv[1][n] <= !rst; ca[1][n] <= {e3_posto[i], e3.copia}; cd[1][n] <= e3_d[i];
+m270-25	seen	by a_ends a_quiet, not by a_one_way	3	&& -> ||	assign pronto_v = ef.v && ef.ultimo && !ef.ferm;
+m270-38	seen	by a_ends a_quiet, not by a_one_way	3	&& -> ||	assign pronto_v = ef.v && ef.ultimo && !ef.ferm;
+m270-41	seen	by a_ends, not by a_one_way	3	! -> (nothing)	assign pronto_v = ef.v && ef.ultimo && !ef.ferm;
+m273-23	seen	by a_ends a_quiet, not by a_one_way	4	&& -> ||	assign ferm_v = ef.v && ef.ferm;
+m277-18	seen	by i_stopped, not by a_one_way	4	|| -> &&	scrive = e1.v || e2.v || e3.v;
+m277-26	seen	by i_stopped, not by a_one_way	3	|| -> &&	scrive = e1.v || e2.v || e3.v;
+m280-22	seen	by i_stopped, not by a_one_way	4	!= -> ==	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-34	seen	by i_stopped, not by a_one_way	3	&& -> ||	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-37	seen	by i_stopped, not by a_one_way	3	! -> (nothing)	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-45	seen	by i_stopped, not by a_one_way	4	&& -> ||	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-48	seen	by i_stopped, not by a_one_way	6	! -> (nothing)	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m288-38	seen	by _witness_.check_1884 i_owe, not by a_one_way	3	&& -> ||	wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
+m288-42	seen	by _witness_.check_1916, not by a_one_way	3	! -> (nothing)	wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
+m288-48	seen	by _witness_.check_1917 i_owe, not by a_one_way	3	|| -> &&	wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
+m291-35	seen	by _witness_.check_1884 i_owe, not by a_one_way	3	&& -> ||	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-41	seen	by _witness_.check_1884 _witness_.check_1917 i_owe, not by a_one_way	5	== -> !=	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-51	seen	by _witness_.check_1917 i_owe, not by a_one_way	4	+ -> -	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-66	seen	by _witness_.check_1917, not by a_one_way	3	&& -> ||	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-79	seen	by _witness_.check_1884 i_owe, not by a_one_way	3	&& -> ||	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-87	seen	by _witness_.check_1884 _witness_.check_1917 i_owe, not by a_one_way	4	== -> !=	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m292-62	seen	by _witness_.check_1917, not by a_one_way	5	+ -> -	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m292-67	seen	by _witness_.check_1917, not by a_one_way	4	- -> +	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m292-87	seen	by _witness_.check_1884 i_owe, not by a_one_way	3	&& -> ||	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m292-101	seen	by _witness_.check_1884 _witness_.check_1917 i_owe, not by a_one_way	3	== -> !=	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m293-33	seen	by _witness_.check_1917 a_cr_known, not by a_one_way	3	!= -> ==	assign deve_b[i] = deve[i] != 0;
+m297-27	seen	by _witness_.check_1884, not by a_one_way	4	1'b0 -> 1'b1	if (rst) begin cr_v <= 1'b0; cl <= '0; end
+m297-36	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	132	<= '0 -> <= '1	if (rst) begin cr_v <= 1'b0; cl <= '0; end
+m298-13	seen	by _witness_.check_1916 i_give i_owe, not by a_one_way	4	! -> (nothing)	else if (!cr_v || cr_pronto) begin
+m298-19	seen	by _witness_.check_1917 i_owe, not by a_one_way	3	|| -> &&	else if (!cr_v || cr_pronto) begin
