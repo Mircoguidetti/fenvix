@@ -5,12 +5,13 @@ lassign $argv cells_file mult div xdc check mhz extra
 set core_period [expr {10.0 * $div / $mult}]
 set core_name clk_out_auto
 set exceptions {}
-set skews 0
+set skews {}
+set skew_slack "Slack (MET) :  1.0ns"
 set groups 0
 set f [open $cells_file]
 while {[gets $f line] >= 0} {
-  lassign $line what a b c
-  if {$what eq "cell"} { set clock_of($a) $b; set async_of($a) $c } else { lappend crossing [list $a $b] }
+  lassign $line what a b c ref
+  if {$what eq "cell"} { set clock_of($a) $b; set async_of($a) $c; set ref_of($a) [expr {$ref ne {} ? $ref : [string match */mem_reg* $a] ? {RAMD32} : {FDRE}}] } else { lappend crossing [list $a $b] }
 }
 close $f
 proc fail {text} { puts "FAKE VIVADO: $text"; exit 3 }
@@ -23,9 +24,11 @@ proc options {argl with_value flags} {                       ;# {name value ... 
   return [concat $out [list rest $rest]]
 }
 proc matching {filter names} {
-  if {![regexp {^NAME =~ (\S+)$} $filter -> pattern]} { fail "filter $filter not known" }
+  if {![regexp {^NAME =~ (\S+?)( && REF_NAME =~ (\S+))?$} $filter -> pattern _ ref]} { fail "filter $filter not known" }
   set pattern [string map {\[ \\[ \] \\]} $pattern]
-  return [lsearch -all -inline -glob $names $pattern]
+  set out [lsearch -all -inline -glob $names $pattern]
+  if {$ref ne {}} { set out [lmap c $out { if {![string match $ref $::ref_of($c)]} continue; set c }] }
+  return $out
 }
 proc get_cells {args} { global clock_of; array set o [options $args {-filter} {-quiet -hierarchical}]; return [matching $o(-filter) [array names clock_of]] }
 proc get_pins {args} { array set o [options $args {-filter} {-quiet -hierarchical}]; return [matching $o(-filter) {u_clock/g_mmcm.u_mmcm/CLKOUT0 u_clock/g_mmcm.u_mmcm/CLKOUT1}] }
@@ -47,6 +50,7 @@ proc get_property {name object} {
     STARTPOINT_PIN { return [lindex $object 0] }
     ENDPOINT_PIN { return [lindex $object 1] }
     EXCEPTION { return [lindex $object 2] }
+    REQUIREMENT { return [expr {[regexp {Path ([0-9.]+)ns} [lindex $object 2] -> ns] ? $ns : 4.0}] }
     default { fail "property $name not known" }
   }
 }
@@ -59,10 +63,14 @@ proc set_max_delay {args} {
     lappend ::exceptions [list $from $to "MaxDelay Path $o(rest)ns[expr {[info exists o(-datapath_only)] ? { -datapath_only} : {}}]"]
   }
 }
-proc set_bus_skew {args} { array set o [options $args {-from -to} {}]; if {[need "set_bus_skew -from" $o(-from)] && [need "set_bus_skew -to" $o(-to)]} { incr ::skews } }
+proc set_bus_skew {args} { array set o [options $args {-from -to} {}]; if {[need "set_bus_skew -from" $o(-from)] && [need "set_bus_skew -to" $o(-to)]} { lappend ::skews "set_bus_skew -from [list $o(-from)] -to [list $o(-to)] $o(rest)" } }
+proc write_xdc {args} {                                      ;# the real one gives back what it has understood
+  array set o [options $args {} {-quiet -force -exclude_physical}]
+  set f [open $o(rest) w]; foreach x $::skews { puts $f $x }; close $f
+}
 proc set_false_path {args} { array set o [options $args {-from -to} {}]; if {[need "set_false_path -to" $o(-to)]} { foreach c $o(-to) { set ::false_to($c) 1 } } }
 proc set_clock_groups {args} { set ::groups 1 }
-proc report_bus_skew {args} { return [expr {$::skews ? "Slack: 1.0 ns" : "no bus skew constraints"}] }
+proc report_bus_skew {args} { return [expr {[llength $::skews] ? $::skew_slack : "no bus skew constraints"}] }
 proc get_timing_paths {args} {
   array set o [options $args {-from -to -nworst -max_paths} {-quiet}]
   if {$::groups} { return {} }
@@ -80,4 +88,4 @@ proc get_timing_paths {args} {
 if {$extra ne ""} { source $extra }
 source $xdc
 source $check
-if {[catch {fnxk_check_or_stop $mhz "fake"} e]} { puts $e; exit 1 }
+if {[catch {fnxk_check_or_stop $mhz "fake" [info exists finished]} e]} { puts $e; exit 1 }

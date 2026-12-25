@@ -15,7 +15,8 @@
 module fnxk_crossing #(
   parameter int CROSSING = 1,
   parameter int MHZ10 = 2000,
-  parameter int NLOT = 64
+  parameter int NLOT = 64,
+  parameter int RETRY = 16                     // fnxk_control: only the bench has less
 ) (
   input  logic          clk_f, rst_f_n,
   input  logic          clk_c, output logic rst_c_n,
@@ -98,7 +99,7 @@ module fnxk_crossing #(
     // the reading ends of this side forget at once what they were showing: after a reset of the shell it is not an answer to anything. The
     // writing ends wait for CLEAR: a pointer that jumped now would make the core side, not yet in reset, take old rows again
     wire  rclr_f = rst_f || clr_f;
-    fnxk_control u_control (.clk_f(clk_f), .rst_f(rst_f), .clk_c(clk_c), .locked(locked), .mmcm_rst(mmcm_rst),
+    fnxk_control #(.RETRY(RETRY)) u_control (.clk_f(clk_f), .rst_f(rst_f), .clk_c(clk_c), .locked(locked), .mmcm_rst(mmcm_rst),
                             .open(open), .dead(dead), .lost(lost), .clr_f(clr_f), .rst_c(rst_c));
     fnxk_flush u_flush (.clk_c(clk_c), .rst_c(rst_c), .rst_core(c_rst_core), .closed_c(closed_c), .clr_c(clr_xc), .clk_f(clk_f), .closed_f(closed_f));
 
@@ -249,10 +250,13 @@ module fnxk_crossing #(
       .w_clk(clk_f), .w_clr(clr_f), .w_valid(o_asks), .w_ready(ask_room), .w_data({o_write, write_ahead, o_write ? f_ocl_awaddr : f_ocl_araddr, f_ocl_wdata}),
       .r_clk(clk_c), .r_clr(rst_c), .r_open(1'b1), .r_valid(ask_v), .r_ready(ask_next), .r_data({ask_we, ask_ahead, ask_addr, ask_data}));
     // the request stays in the output register of the queue until the bridge has answered; `sent`: address (and data) taken by the bridge
+    // After a write of 1 in register 0x30 the bridge gets the next request only when the queues work again: so when the host has read 0x30 back,
+    // whatever the frequencies, it may turn the exchange on. It cannot cut a request in half: the write that closes has been taken whole
     logic aw_sent, w_sent, ar_sent;
-    assign c_ocl_awvalid = ask_v && ask_we && !aw_sent;
-    assign c_ocl_wvalid = ask_v && ask_we && !w_sent;
-    assign c_ocl_arvalid = ask_v && !ask_we && !ar_sent;
+    wire  ask_goes = ask_v && !closed_c;
+    assign c_ocl_awvalid = ask_goes && ask_we && !aw_sent;
+    assign c_ocl_wvalid = ask_goes && ask_we && !w_sent;
+    assign c_ocl_arvalid = ask_goes && !ask_we && !ar_sent;
     assign {c_ocl_awaddr, c_ocl_araddr, c_ocl_wdata} = {ask_addr, ask_addr, ask_data};
     assign c_write_ahead = ask_v && ask_we && ask_ahead;
     assign {c_ocl_bready, c_ocl_rready} = {rsp_room, rsp_room};

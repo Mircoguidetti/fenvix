@@ -8,6 +8,8 @@
 //   - the bit that goes with an OCL write says whether a PCIS write was waiting or not finished;
 //   - AXI: what is offered to the shell does not change until it is taken; one answer for each request, reads with all their beats;
 //   - with the clock lost the shell still gets every answer, and it is an error; after a reset of the shell everything works again.
+// The generator is the one of UG974 and UG572: once `locked` has gone it never comes back by itself, only after a reset given when the input clock is
+// there. The clock is lost at any time, also just before, during and just after a reset of the shell.
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -40,7 +42,7 @@ int main(int argc, char **argv) {
   std::mt19937_64 g(seed);
   auto rnd = [&](u64 n) { return g() % n; };
   u64 bad = 0, t = 0, cycles = 0, cases = 0;
-  u64 count_flush = 0, count_lost = 0, count_reset = 0, count_dead_ocl = 0, count_dead_pcis = 0, count_full = 0, count_ahead = 0, moved[6] = {}, dropped = 0, count_status = 0, count_silent = 0, count_glitch = 0;
+  u64 count_flush = 0, count_lost = 0, count_reset = 0, count_dead_ocl = 0, count_dead_pcis = 0, count_full = 0, count_ahead = 0, moved[6] = {}, dropped = 0, count_status = 0, count_silent = 0, count_glitch = 0, count_retry = 0;
   #define BAD(...) do { if (bad++ < 5) { printf("case %lu, cycle %lu, core period %ld ps: ", cases, cycles, pc); printf(__VA_ARGS__); printf("\n"); } } while (0)
 
   while (cycles < want && !bad) {
@@ -68,7 +70,9 @@ int main(int argc, char **argv) {
     u64 tx_n = 0, cr_n = 0, rx_n = 0;                                               // the row offered now
     bool c_known = false;                                                           // the core side has gone through a reset since the case began: before, it still has things of the last case
     int reset_left = 20, up_wait = 0; bool ever = false; u64 lost_since = 0;
+    bool broken = false; u64 input_at = 0; int broken_wait = 0;                     // out of lock, and not reset since; when the input clock is there again
     u64 falls_at = 0, back_at = 0; bool silent = false; bool force_reset = false, never = false, ours = false, was_lost = false; int stays_lost = 0, dead_c = 0, low_c = 1000;   // the generator; see `shell: reset and lock`
+    bool lost_in_reset = false;
     bool was_open = false, was_closed_f = true;
     int next_event = 300 + rnd(3000);
 
@@ -122,7 +126,7 @@ int main(int argc, char **argv) {
         }
         // OCL
         bool oa = d.f_ocl_awvalid && d.f_ocl_awready, ow = d.f_ocl_wvalid && d.f_ocl_wready, orr = d.f_ocl_arvalid && d.f_ocl_arready;
-        if ((oa || orr) && !o_local && open && !rst) {
+        if ((oa || orr) && !o_local && open) {                                    // also in the first cycle of a reset
           Ask a{o_f.we, o_f.addr, o_f.data, d.f_awvalid || ps == 1 || ps == 2};
           ask.push_back(a); count_ahead += a.ahead && a.we;
         }
@@ -149,7 +153,7 @@ int main(int argc, char **argv) {
         if (!d.f_rx_v || rx_take) { d.f_rx_v = !rst && s_rx(g); if (d.f_rx_v) { u64 v = rx_n = n++; wide(d.f_rx_d, v); d.f_rx_k = u32(mix(v)); d.f_rx_lotto = v >> 8; d.f_rx_corsa = v >> 3; d.f_rx_riga = v >> 5; d.f_rx_ultima = v >> 4 & 1; } }
         // at most 448 credits under way: the core never has more of them
         d.f_cred_v = !rst && cred.size() < 448 && s_cred(g); if (d.f_cred_v) d.f_cred_lotto = u32(n++);
-        if (rst) { ps = 0; os = 0; aw_waits = ar_waits = false; p_b_shown = p_r_shown = false; d.f_awvalid = d.f_arvalid = d.f_wvalid = 0; d.f_ocl_awvalid = d.f_ocl_wvalid = d.f_ocl_arvalid = 0; cmd.clear(); wbeats.clear(); ask.clear(); answers.clear(); }
+        if (rst) { if (w && open && !p_dead_ok) wbeats.push_back(p_cmd.n + 7 * p_beat); ps = 0; os = 0; aw_waits = ar_waits = false; p_b_shown = p_r_shown = false; d.f_awvalid = d.f_arvalid = d.f_wvalid = 0; d.f_ocl_awvalid = d.f_ocl_wvalid = d.f_ocl_arvalid = 0; answers.clear(); }
         else {
           // PCIS master: addresses wait until taken; data of a write often after its address, at times before
           if (aw || ar) { p_given = false; p_cmd = Cmd{aw, aw ? p_next : p_next + 1, p_len}; ps = aw ? 1 : 3; p_beat = 0; p_age = 0; p_dead_ok = dead; if (open) cmd.push_back(p_cmd); if (aw) aw_waits = false; else ar_waits = false; }
@@ -182,15 +186,17 @@ int main(int argc, char **argv) {
           d.f_ocl_bready = d.f_ocl_rready = s_oclr(g);
         }
         // shell: reset and lock
-        if (rst) { if (--reset_left <= 0) { d.rst_f_n = 1; up_wait = 0; if (rnd(3) == 0) { next_event = 1 + rnd(400); force_reset = true; } } }     // again, while it starts
+        if (rst) { if (--reset_left <= 0) { d.rst_f_n = 1; up_wait = 0; if (rnd(3) == 0) { next_event = 1 + rnd(400); force_reset = true; } }
+                   else if (d.locked && !d.mmcm_rst && rnd(60) == 0) { d.locked = 0; broken = true; input_at = cycles + (rnd(2) ? 0 : rnd(6000)); clock_stops = t + 1 + rnd(20000); lost_in_reset = true; count_lost++; } }     // again, while it starts
         // the generator: in reset `locked` falls after 0 to 3 cycles and the clock may stop; it is good again some time after the reset, sometimes a long
         // time. `silent`: `locked` is high, and the clock is not there or stops while the two sides are talking for the first time
         if (d.mmcm_rst) {
           if (d.locked && !falls_at) falls_at = cycles + 1 + rnd(4);
           if (d.locked && cycles >= falls_at) { d.locked = 0; ours = true; }
           if (!d.locked) falls_at = 0;
+          if (broken && cycles >= input_at) { if (lost_in_reset) count_retry++; broken = lost_in_reset = false; }
           back_at = 0; silent = false; clock_runs = rnd(2) ? clock_runs : false; locked_at = cycles + (rnd(40) ? 50 + rnd(300) : 5000 + rnd(3000)); lost_since = 0;
-        } else if (!d.locked && !lost_since && cycles > locked_at) {
+        } else if (!d.locked && !lost_since && !broken && cycles > locked_at) {
           d.locked = 1; ours = false; if (!clock_runs) { clock_runs = true; nc = t + 1 + rnd(pc); }
           if (rnd(6) == 0) { silent = true; clock_stops = t + 1 + rnd(250) * pc; count_silent++; }
         }
@@ -211,8 +217,9 @@ int main(int argc, char **argv) {
         }
         was_open = d.s_open; was_closed_f = d.s_closed_f;
         if (d.s_closed_f && d.s_open && !flushing) BAD("the 250 side closes without a reset of the cores");
-        if (!d.s_open) { ask.clear(); cmd.clear(); wbeats.clear(); }
-        if (d.rst_f_n && !d.s_open && !stays_lost && !silent && !never && cycles > locked_at && ++up_wait > 3000) BAD("still not open 3000 cycles after the reset");
+        broken_wait = broken && !rst && d.rst_f_n && !stays_lost && !d.s_lost && cycles > input_at ? broken_wait + 1 : 0;
+        if (broken_wait > 4096 + 100) BAD("the generator is out of lock and nobody resets it");
+        if (d.rst_f_n && !d.s_open && !stays_lost && !silent && !never && !broken && cycles > locked_at && ++up_wait > 3000) BAD("still not open 3000 cycles after the reset");
         if (d.s_open) { up_wait = 0; ever = true; }
         // something happens
         if (d.rst_f_n && (ever || never) && --next_event <= 0) {
@@ -220,9 +227,10 @@ int main(int argc, char **argv) {
           int what = force_reset ? 0 : rnd(4); force_reset = false;
           if (what == 0) { d.rst_f_n = 0; reset_left = 1 + rnd(20); count_reset++; lost_since = 0; never = false; }
           else if (what == 1 && d.s_open && d.locked && rnd(3) == 0) {              // `locked` low for some cycles only; perhaps the shell resets just then
-            d.locked = 0; back_at = cycles + 1 + rnd(8); count_glitch++; next_event = rnd(2) ? 1 + rnd(12) : 1500;
+            d.locked = 0; count_glitch++; next_event = rnd(2) ? 1 + rnd(12) : 1500;
+            if (rnd(2)) back_at = cycles + 1 + rnd(8); else { broken = lost_in_reset = true; input_at = cycles + (rnd(2) ? 0 : rnd(6000)); clock_stops = t + 1 + rnd(20000); }     // or for good
             if (next_event < 20) force_reset = true;
-          } else if (what == 1 && d.s_open && d.locked) { d.locked = 0; lost_since = cycles; count_lost++; clock_stops = t + 1 + rnd(5) * rnd(20000); next_event = 1500; }
+          } else if (what == 1 && d.s_open && d.locked) { d.locked = 0; broken = true; input_at = cycles + (rnd(2) ? 0 : rnd(6000)); lost_since = cycles; count_lost++; clock_stops = t + 1 + rnd(5) * rnd(20000); next_event = 1500; }
           else if (lost_since && cycles - lost_since > 1000) { d.rst_f_n = 0; reset_left = 1 + rnd(20); count_reset++; lost_since = 0; never = false; locked_at = cycles + 200; }
           d.eval();
         }
@@ -251,7 +259,7 @@ int main(int argc, char **argv) {
         }
         // false bridge, PCIS
         bool aw = d.c_awvalid && d.c_awready, ar = d.c_arvalid && d.c_arready, w = d.c_wvalid && d.c_wready, b = d.c_bvalid && d.c_bready, r = d.c_rvalid && d.c_rready;
-        if (!rst && d.s_open && c_known) {
+        if (!rst && c_known) {
           if (aw || ar) {
             u64 a = aw ? d.c_awaddr : d.c_araddr; int id = aw ? d.c_awid : d.c_arid, len = aw ? d.c_awlen : d.c_arlen, sb = aw ? d.c_awsize * 4 + d.c_awburst : d.c_arsize * 4 + d.c_arburst;
             if (cmd.empty() || cmd.front().we != aw || a != mix(cmd.front().n) || id != int(cmd.front().n & 0xFFFF) || len != cmd.front().len || sb != 25) BAD("PCIS: the bridge gets a request that is not the next one");
@@ -262,7 +270,8 @@ int main(int argc, char **argv) {
         // false bridge, OCL
         bool oa = d.c_ocl_awvalid && d.c_ocl_awready, ow = d.c_ocl_wvalid && d.c_ocl_wready, orr = d.c_ocl_arvalid && d.c_ocl_arready;
         bool o_end = (d.c_ocl_bvalid && d.c_ocl_bready) || (d.c_ocl_rvalid && d.c_ocl_rready);
-        if (!rst && d.s_open && c_known) {
+        if (closed && (oa || ow || orr)) BAD("OCL: the bridge gets a request while the queues are emptied");
+        if (!rst && c_known) {
           if (oa || orr) {
             if (o_state) BAD("OCL: the bridge gets a request with another in progress");
             if (ask.empty() || ask.front().we != oa || (oa ? d.c_ocl_awaddr : d.c_ocl_araddr) != ask.front().addr || (oa && bool(d.c_write_ahead) != ask.front().ahead))
@@ -275,7 +284,7 @@ int main(int argc, char **argv) {
         d.clk_c = 1; d.eval(); d.clk_c = 0;
         const bool rst2 = !d.rst_c_n;
         c_known |= rst;
-        if (rst && !d.s_open) { tx.clear(); cr.clear(); rx.clear(); cred.clear(); }
+        if (rst && !d.s_open) { tx.clear(); cr.clear(); rx.clear(); cred.clear(); ask.clear(); cmd.clear(); wbeats.clear(); }     // until then the bridge may still get what was asked before: the next one, once
         if (rst) { c_busy = b_wait = o_aw = o_w = false; o_state = 0; d.c_bvalid = d.c_rvalid = d.c_ocl_bvalid = d.c_ocl_rvalid = 0; d.c_tx_v = d.c_cr_v = 0; rst_core = false; d.c_rst_core = 0; flushing = false; core_wait = 100 + rnd(1500); }
         else {
           // machine: sends unless in reset
@@ -312,9 +321,9 @@ int main(int argc, char **argv) {
       }
     }
   }
-  printf("crossing_alone seed %lu: %lu cycles, %lu cases, rows tx %lu cr %lu rx %lu cred %lu, PCIS %lu, OCL %lu; resets of the cores %lu, clock lost %lu, `locked` low for a moment %lu, no clock with `locked` high %lu, shell resets %lu; "
+  printf("crossing_alone seed %lu: %lu cycles, %lu cases, rows tx %lu cr %lu rx %lu cred %lu, PCIS %lu, OCL %lu; resets of the cores %lu, clock lost %lu, `locked` low for a moment %lu, no clock with `locked` high %lu, shell resets %lu, generator started again after a loss near one %lu; "
          "answered with the clock lost: OCL %lu, PCIS %lu; tx queue full %lu, writes ahead %lu, 0x34 %lu; wrong %lu\n",
-         seed, cycles, cases, moved[0], moved[1], moved[2], moved[3], moved[4], moved[5], count_flush, count_lost, count_glitch, count_silent, count_reset, count_dead_ocl, count_dead_pcis, count_full, count_ahead, count_status, bad);
-  if (want >= 1000000 && (!count_flush || !count_lost || !count_reset || !count_dead_ocl || !count_dead_pcis || !count_full || !count_ahead || !count_status || !count_silent || !count_glitch)) { printf("something never happened\n"); return 1; }
+         seed, cycles, cases, moved[0], moved[1], moved[2], moved[3], moved[4], moved[5], count_flush, count_lost, count_glitch, count_silent, count_reset, count_retry, count_dead_ocl, count_dead_pcis, count_full, count_ahead, count_status, bad);
+  if (want >= 1000000 && (!count_flush || !count_lost || !count_reset || !count_dead_ocl || !count_dead_pcis || !count_full || !count_ahead || !count_status || !count_silent || !count_glitch || !count_retry)) { printf("something never happened\n"); return 1; }
   return bad != 0;
 }

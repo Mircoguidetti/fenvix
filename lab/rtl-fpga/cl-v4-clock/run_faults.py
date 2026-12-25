@@ -40,13 +40,14 @@ FAULTS = [                                                           # (group, f
     # start, stop, clock lost
     ('control', C, 'crossing', 'RESET: if (in_reset_f && cnt[9:5] != 0)', "RESET: if (cnt[9:5] != 0)", 'the 250 side does not wait for the core side to be in reset'),
     ('control', C, 'crossing', 'RESET: if (in_reset_f && cnt[9:5] != 0)', 'RESET: if (in_reset_f)', 'trusts what the core side said before the last reset of the shell'),
-    ('control', C, 'crossing', "end else if (&cnt) st <= LOST;\n      CLEAR", "end\n      CLEAR", 'waits for ever for a core side with no clock'),
-    ('control', C, 'crossing', "LEAVE: if (!in_reset_f) st <= UP; else if (&cnt) st <= LOST;", 'LEAVE: if (!in_reset_f) st <= UP;', 'waits for ever for a core side that does not leave the reset'),
-    ('control', C, 'crossing', 'LEAVE: if (!in_reset_f) st <= UP; else if (&cnt) st <= LOST;', 'LEAVE: st <= UP;', 'opens while the core side is still in reset'),
+    ('control', C, 'crossing', "end else if (&cnt[9:0]) st <= LOST;\n      CLEAR", "end\n      CLEAR", 'waits for ever for a core side with no clock'),
+    ('control', C, 'crossing', "LEAVE: if (!in_reset_f) st <= UP; else if (&cnt[9:0]) st <= LOST;", 'LEAVE: if (!in_reset_f) st <= UP;', 'waits for ever for a core side that does not leave the reset'),
+    ('control', C, 'crossing', 'LEAVE: if (!in_reset_f) st <= UP; else if (&cnt[9:0]) st <= LOST;', 'LEAVE: st <= UP;', 'opens while the core side is still in reset'),
     ('control', C, 'crossing', "!= 0) begin st <= CLEAR;", "!= 0) begin st <= LEAVE;", 'the 250 side of the queues never cleared'),
     ('control', C, 'crossing', "if (cnt[3]) begin st <= LEAVE;", "if (1'b1) begin st <= LEAVE;", 'one cycle to clear, and no time for the pointers to arrive'),
     ('control', C, 'crossing ' + LOST, "st == UP) && !locked_f) st <= LOST;", "1'b0) && !locked_f) st <= LOST;", 'a clock lost while running goes unseen'),
-    ('control', C, 'crossing ' + LOST, "if (st == LOST) restart <= '1;\n    else if", 'if', 'the generator is not started again'),
+    ('control', C, 'crossing ' + LOST, "if (st == LOST || (st == LOCK && &cnt && !locked_f)) restart <= '1;\n    else if", 'if', 'the generator is not started again'),
+    ('control', C, 'crossing', " || (st == LOCK && &cnt && !locked_f)", '', 'the generator is not started again if the clock is lost near a reset of the shell'),
     ('control', C, LOST + ' crossing', 'if (restart == 0 && locked_f) begin', 'if (locked_f) begin', 'trusts `locked` while the generator is in reset'),
     ('control', C, 'crossing', 'UP, LOST: ;', 'UP: ;\n      LOST: if (locked_f) st <= RESET;', 'a lost clock that comes back is taken as good'),
     ('control', C, 'crossing ' + RESET, 'if (rst_f) begin\n      st <= LOCK;', "if (rst_f && st != UP) begin\n      st <= LOCK;", 'the reset of the shell does nothing while running'),
@@ -61,10 +62,10 @@ FAULTS = [                                                           # (group, f
     # register 0x30 empties the queues
     ('flush', F, 'crossing', 'wire        starts = rst_core && !seen;', "wire        starts = 1'b0;", 'register 0x30 does not empty the queues'),
     ('flush', F, FULL, 'wire        starts = rst_core && !seen;', "wire        starts = 1'b0;", 'register 0x30 does not empty the queues, seen by the full exchange'),
-    ('flush', F, 'crossing', 'wire        starts = rst_core && !seen;', 'wire        starts = rst_core;', 'emptied again and again while 0x30 is 1'),
+    ('flush', F, 'crossing full:4', 'wire        starts = rst_core && !seen;', 'wire        starts = rst_core;', 'emptied again and again while 0x30 is 1'),
     ('flush', F, 'crossing', "if (!rst_core) seen <= 1'b0;", '', 'only the first reset of the cores empties the queues'),
     ('flush', F, 'crossing', "ASK: if (done_c) st <= CLEAR;", "ASK: st <= CLEAR;", 'the core side clears before the 250 side has closed'),
-    ('flush', F, 'crossing', "WAIT: if (!done_c) st <= OPEN;", "WAIT: st <= OPEN;", 'the core side opens before the 250 side has finished'),
+    ('flush', F, 'crossing full:4', "WAIT: if (!done_c) st <= OPEN;", "WAIT: st <= OPEN;", 'the core side opens before the 250 side has finished'),
     ('flush', F, 'crossing', "CLEAR: if (&cnt) st <= WAIT;", "CLEAR: if (cnt == 0) st <= WAIT;", 'one cycle to clear the core side'),
     ('flush', F, 'crossing', 'assign clr_c = rst_c || st == CLEAR;', 'assign clr_c = rst_c;', 'the core side of the queues not cleared'),
     ('flush', F, 'crossing', 'assign clr_c = rst_c || st == CLEAR;', 'assign clr_c = st == CLEAR;', 'the core side of the queues not cleared by the reset'),
@@ -100,6 +101,9 @@ FAULTS += [('crossing', X, *x) for x in (
     ('crossing', '.w_valid(c_tx_v && !closed_c)', '.w_valid(c_tx_v)', 'the machine writes into closed queues'),
     ('crossing', '.w_valid(c_cr_v && !closed_c)', '.w_valid(c_cr_v)', 'credits of the machine written into closed queues'),
     ('crossing', "assign f_tx_v = tx_v && xopen_f;", "assign f_tx_v = tx_v && open && !dead;", 'the exchange sees a row while the queues are emptied'),
+    ('crossing', 'wire  ask_goes = ask_v && !closed_c;', 'wire  ask_goes = ask_v;', 'the host reads 0x30 back before the queues work again'),
+    ('crossing', 'fnxk_fifo #(.W(66)) u_ask (\n      .w_clk(clk_f), .w_clr(clr_f)', 'fnxk_fifo #(.W(66)) u_ask (\n      .w_clk(clk_f), .w_clr(rst_f || clr_f)', 'the reset of the shell moves the pointer of the OCL requests at once'),
+    ('crossing', 'fnxk_fifo #(.W(94)) u_cmd (\n      .w_clk(clk_f), .w_clr(clr_f)', 'fnxk_fifo #(.W(94)) u_cmd (\n      .w_clk(clk_f), .w_clr(rst_f || clr_f)', 'the reset of the shell moves the pointer of the PCIS requests at once'),
     # PCIS
     ('crossing', 'wire         p_takes = ps == P_FREE && !rst_f && (open || dead);', 'wire         p_takes = ps == P_FREE && !rst_f;', 'requests taken while about to open'),
     ('crossing', 'wire         p_takes = ps == P_FREE && !rst_f && (open || dead);', 'wire         p_takes = ps == P_FREE && !rst_f && open;', 'requests not taken with the clock lost'),
@@ -140,9 +144,9 @@ FAULTS += [('crossing', X, *x) for x in (
     ('crossing', 'wire         p_none = p_dead || dead;', 'wire         p_none = p_dead;', 'a request cut by the lost clock waits for the bridge'),
     ('crossing', "O_ANSWER: if (o_we ? f_ocl_bready : f_ocl_rready) os <= O_FREE;", "O_ANSWER: os <= O_FREE;", 'an answer shown for one cycle only'),
     ('crossing', "if (rst_c || ask_next) begin\n        aw_sent", "if (rst_c) begin\n        aw_sent", 'only the first request gets to the bridge'),
-    ('crossing', 'assign c_ocl_awvalid = ask_v && ask_we && !aw_sent;', 'assign c_ocl_awvalid = ask_v && ask_we;', 'the address of a write given twice'),
-    ('crossing', 'assign c_ocl_wvalid = ask_v && ask_we && !w_sent;', 'assign c_ocl_wvalid = ask_v && ask_we;', 'the data of a write given twice'),
-    ('crossing', 'assign c_ocl_arvalid = ask_v && !ask_we && !ar_sent;', 'assign c_ocl_arvalid = ask_v && !ask_we;', 'the address of a read given twice'),
+    ('crossing', 'assign c_ocl_awvalid = ask_goes && ask_we && !aw_sent;', 'assign c_ocl_awvalid = ask_goes && ask_we;', 'the address of a write given twice'),
+    ('crossing', 'assign c_ocl_wvalid = ask_goes && ask_we && !w_sent;', 'assign c_ocl_wvalid = ask_goes && ask_we;', 'the data of a write given twice'),
+    ('crossing', 'assign c_ocl_arvalid = ask_goes && !ask_we && !ar_sent;', 'assign c_ocl_arvalid = ask_goes && !ask_we;', 'the address of a read given twice'),
     ('crossing', 'ask_we ? c_ocl_bresp : c_ocl_rresp, c_ocl_rdata}', "2'b10, c_ocl_rdata}", 'error answers from a bridge that gives none'),
     ('start crossing', 'assign c_write_ahead = ask_v && ask_we && ask_ahead;', "assign c_write_ahead = 1'b0;", 'the bit of the writes under way stops in the crossing'),
 )]
@@ -154,13 +158,12 @@ FAULTS += [
     ('top', T, FULL, '.o_rst_core(rst_core)', '.o_rst_core()', 'register 0x30 does not reach the queues'),
     ('top', T, 'wires', '.clk(clk_core), .rst_n(rst_n_core),', '.clk(clk_main_a0), .rst_n(rst_n_core),', 'the bridge on the clock of the shell'),
     ('top', T, 'mirror:0 ' + LOST, '.clk(clk_core), .rst_n(rst_n_core),', ".clk(clk_core), .rst_n(1'b1),", 'the bridge never reset'),
-    ('top', T, 'crowded:0 dense:0 mirror:1', '.rx_pronto(x_rx_pronto),\n    .tx_v', ".rx_pronto(1'b1),\n    .tx_v", 'the exchange does not wait for the queue'),
+    ('top', T, 'connections', '.rx_pronto(x_rx_pronto),\n    .tx_v', ".rx_pronto(1'b1),\n    .tx_v", 'the exchange does not wait for the queue'),
     ('top', T, 'headers', '.MHZ10(`FNXK_MHZ10)', '.MHZ10(2000)', '0x34 always says 200 MHz'),
     ('top', T, 'headers', '.MULT(`FNXK_MULT)', '.MULT(16.0)', 'the multiplier is not the one of the header'),
     ('top', T, 'same', '.CROSSING(CROSSING), .MHZ10', '.CROSSING(1), .MHZ10', 'the crossing cannot be turned off'),
 ]
-# every wire of the crossing in the top, cut on both sides
-PROGRAMS = 'mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8'
+# every wire of the crossing in the top, cut on both sides: the list of the connections sees them all in seconds, the programs do not (bench/top_wires.py)
 INTO = dict(f=('ocl_awaddr', 'ocl_awvalid', 'ocl_wdata', 'ocl_wvalid', 'ocl_bready', 'ocl_araddr', 'ocl_arvalid', 'ocl_rready', *(n for n in make_rtl.PCIS if n not in make_rtl.FROM_CL),
                 'tx_pronto', 'cr_pronto', 'rx_v', 'rx_lotto', 'rx_corsa', 'rx_k', 'rx_riga', 'rx_ultima', 'rx_d', 'cred_v', 'cred_lotto'))
 ALL = [f'ocl_{n}' for n in make_rtl.OCL] + make_rtl.PCIS + list(make_rtl.LINKS)
@@ -169,22 +172,20 @@ for n in ALL:
     inner = n if n.startswith('ocl_') or n in make_rtl.LINKS else f'c_{n}'
     for side, net in (('f', outer), ('c', inner)):
         is_input = (n in INTO['f']) == (side == 'f')
-        tests = PROGRAMS if n in make_rtl.LINKS else 'mirror:0 commands'
         always = n.endswith(('ready', 'pronto')) and is_input
-        FAULTS.append(('wires', T, {'tx_pronto': 'held:0 held:8', 'cr_pronto': 'dense:21 starts:2 crossing'}.get(n, tests), f'.{side}_{n}({net})', f'.{side}_{n}({"1" + chr(39) + "b1" if always else chr(39) + "0" if is_input else ""})',
+        FAULTS.append(('wires', T, 'connections', f'.{side}_{n}({net})', f'.{side}_{n}({"1" + chr(39) + "b1" if always else chr(39) + "0" if is_input else ""})',
                        f'{n}, {"250 MHz" if side == "f" else "core"} side, {"always 1" if always else "cut"}'))
 # no fault at all: the circuit does the same, and here is why. They must go unseen
 SAME = {
     'the initial value does not reach the sending register': 'the 250 side has its clock from the beginning and writes the right value at the first edge, long before the core side has done anything',
     'one cycle to clear, and no time for the pointers to arrive': 'the end of the reset takes as many registers as the pointers to get to the core side, and one more',
-    'emptied again and again while 0x30 is 1': 'the machine is in reset all that time; after it the last round ends before the host has read 0x30 back, which cl_cores checks',
     'the core side opens before the 250 side has finished': 'what the machine sends waits in the queue until the 250 side opens; the next 0x30 comes after two accesses of the host',
     'the machine closed one cycle late': 'in that cycle the machine is already going into reset: what it gives is cleared, what it takes is forgotten',
     'a write also takes a read': 'the tap of the exchange never has both on (exchange_ocl_tap.sv: one state, one request)',
     'asks on during the reset': 'the state is OPEN one cycle later, and the 250 side is closed anyway',
 }
 FAIL = r' \d+: (Difference|NonAdatto|AssertionError): '
-PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'fifo': r'row \d+ wrong|rows not come out', 'crossing': r'case \d+, cycle \d+, core period \d+ ps: ', 'wires': r'WRONG ', 'start': r'ERROR at case \d+',
+PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'fifo': r'row \d+ wrong|rows not come out', 'connections': r'connections: WRONG u_\w+\.\w+ is not connected to', 'crossing': r'case \d+, cycle \d+, core period \d+ ps: ', 'wires': r'WRONG ', 'start': r'ERROR at case \d+',
          'same': r': [0-9a-f]{16}/\d+.* and there [0-9a-f]{16}/', 'other': FAIL, 'headers': FAIL}
 
 

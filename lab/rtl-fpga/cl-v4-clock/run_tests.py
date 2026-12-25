@@ -2,7 +2,7 @@
 """The tests of the CL with the clock of the cores apart (docs/rtl-fpga/cl-v4-clock/PIANO.md §5).
    run_tests.py [--part K/N] [--mhz 250,225,200,187.5,random] [--processes 4] [--save NAME] [--quick] [group | group:seed ...]
 Groups without programs: lint, fifo and crossing (the queues and the whole crossing alone, 100 million cycles each), wires (the list of what goes from
-one clock to the other), constraints, bridge and reset (the bridge alone, as in cl-v4-exchange), start (starts of the machine with PCIS writes under way),
+one clock to the other), connections (every wire of the top around the crossing), constraints, bridge and reset (the bridge alone, as in cl-v4-exchange), start (starts of the machine with PCIS writes under way),
 same (crossing off: cycle by cycle the circuit of cl-v4-exchange), headers (the top built for other frequencies).
 Groups with programs, on the whole CL with two clocks: those of cl-v4-exchange (cores = its 271 programs; rest = the others; or one by its name),
 `shell reset` and `clock lost`; each at every frequency of --mhz.
@@ -26,7 +26,7 @@ import clock_cores  # noqa: E402
 import own_rtl  # noqa: E402
 
 RTL, BUILD = clock_cores.RTL, os.environ.get('FNXK_BUILD', '/tmp/cl-v4-clock')
-ALONE = ('lint', 'fifo', 'crossing', 'wires', 'constraints', 'bridge', 'reset', 'start', 'same', 'headers')
+ALONE = ('lint', 'fifo', 'crossing', 'wires', 'connections', 'constraints', 'bridge', 'reset', 'start', 'same', 'headers')
 CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
 MUST_FAIL = ('no rst', 'full no rst')
 SAME = [('mirror', 0), ('mirror', 1), ('circuits', 0), ('circuits', 1), ('dense', 0), ('dense', 1), ('crashes', 0), ('crashes', 1), ('starts', 0), ('full', 0), ('full', 8), ('held', 0),
@@ -64,7 +64,7 @@ def same_as_before(job):
     out = []
     for mode in ('wires', 'base'):
         good, text = tool(sys.executable, '-c', f'import sys; sys.path.insert(0, {os.path.join(HERE, "bench")!r}); import clock_cores; r = clock_cores.one({job!r}); print("TRACE", r[4] if not r[3] else "wrong: " + r[3][:300])',
-                          env=dict(FNXK_MODE=mode))
+                          env=dict(FNXK_MODE=mode, **(dict(XCL_RTL=os.path.join(HERE, '..', 'cl-v4-exchange', 'rtl')) if mode == 'base' else {})))
         out.append(text.rpartition('TRACE ')[2].strip() if good and 'TRACE ' in text else 'does not run: ' + text[-300:])
     good = out[0] == out[1] and re.fullmatch(r'([0-9a-f]{16}/[1-9]\d*( |$))+', out[0])
     return bool(good), f'{job[0]} {job[1]}: ' + (f'{sum(int(x.split("/")[1]) for x in out[0].split())} cycles' if good else f'{out[0][:200]} and there {out[1][:200]}')
@@ -76,7 +76,7 @@ def other_header(mhz):
     shutil.copytree(RTL, os.path.join(d, 'rtl'))
     good, text = tool(sys.executable, os.path.join(HERE, 'make_clock.py'), '--mhz', mhz, '--out', os.path.join(d, 'rtl'))
     if good:
-        good, text = tool(sys.executable, os.path.join(HERE, 'run_tests.py'), '--quick', '--processes', 1, '--mhz', mhz, 'mirror:0', env=dict(FNXK_RTL=os.path.join(d, 'rtl'), FNXK_BUILD=d))
+        good, text = tool(sys.executable, os.path.join(HERE, 'run_tests.py'), '--quick', '--processes', 1, '--mhz', mhz, 'shell reset:0', env=dict(FNXK_RTL=os.path.join(d, 'rtl'), FNXK_BUILD=d))
         text = next((x for x in text.splitlines() if x.startswith('WRONG' if not good else 'ok    ' + mhz)), text)
     return good, text
 
@@ -89,6 +89,9 @@ def alone(group, pool, k, n, quick):
         for args in [()] if quick or group == 'constraints' else [(), ('--faults',)]:
             good, text = tool(sys.executable, os.path.join(HERE, *(('bench', 'crossings.py') if group == 'wires' else ('aws', 'try_constraints.py'))), *args, *(['--rtl', RTL] if group == 'wires' else []))
             say(good, ' '.join([group, *args]), text.splitlines()[-1] if good else '; '.join([x for x in text.splitlines() if x.startswith(('WRONG', 'UNSEEN'))][:3]) or text[-600:])
+    elif group == 'connections' and k == 0:
+        good, text = tool(sys.executable, os.path.join(HERE, 'bench', 'top_wires.py'), '--rtl', RTL)
+        say(good, group, text[-600:].replace('\n', '; '))
     elif group in ('fifo', 'crossing'):
         exe, seeds, cycles = alone_exe(group + '_alone'), 4 if quick else 16, 1000000 if quick else 8000000
         for good, text in pool.map(lambda s: tool(exe, s, cycles), range(seeds)[k::n]):

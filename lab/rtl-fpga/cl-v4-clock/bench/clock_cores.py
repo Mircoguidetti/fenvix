@@ -92,11 +92,12 @@ CLOCK = [
     for (int f = 0; f < F; f++) for (int i = 0;; i++) {
       uint32_t v = ocl(f, 0x34, false, 0);
       if (v == (mhz10 << 16 | 1)) break;
-      if (v != mhz10 << 16 || i > 500) bad("0x34 reads " + std::to_string(v) + " after the reset of the shell");
+      if (v != mhz10 << 16 || i > 8000) bad("0x34 reads " + std::to_string(v) + " after the reset of the shell");
       for (int k = 0; k < 10; k++) step();
     }
   }
-  // 1: the shell resets in the middle of everything, for 1 to 20 cycles, whatever is on its buses.
+  // 1: the shell resets in the middle of everything, for 1 to 20 cycles, whatever is on its buses; in one case of five the clock of one FPGA is lost
+  // just then, and its generator comes back only if the circuit resets it
   // 2: the clock of one FPGA, or of all, goes away during a run; the bus stays clean, the host is told, and turns the exchange off. Then the shell resets
   void break_it(int kind) {
     auto &g = clocks[0].g;
@@ -112,7 +113,7 @@ CLOCK = [
         if (!fnxh_scrivi_bar4(f, 0, w.data(), w.size(), 100000)) bad("clock lost, and a write through BAR4 is good");
         uint64_t t = mem.cycle; int e_write = fnxh_scrivi_blocco(f, 0, w.data(), w.size()), e_read = fnxh_leggi_blocco(f, 0, w.data(), w.size());
         if (mem.cycle - t > 1000) bad("clock lost, and the DMA hangs");
-        if (!e_write || !e_read) bad("clock lost, and the DMA says that all is well");
+        if (!e_write || !e_read) bad("clock lost, and the DMA has no error on the bus");     // the real shell does not pass it on to the host: see below
         // the false shell takes an error response for a mistake of the CL; here it is what we want, and the only thing it may complain of
         if (std::string(finta_errore()).find("resp diverso da OKAY") == std::string::npos) bad(std::string("clock lost: ") + finta_errore());
         // it gives up at the first beat of the read, 8 beats long; a real one never does. The other 7 must come, the last one marked, and nothing else
@@ -124,11 +125,15 @@ CLOCK = [
           step();
         }
         connect_shell(rng.g());
+        // what the host must do after a DMA, before it uses the data: ask 0x34, which is answered whatever has happened
+        s = ocl(f, 0x34, false, 0); if (s != (mhz10 << 16 | 2)) bad("clock lost during a DMA, and 0x34 reads " + std::to_string(s));
       }
       turn_off();                                      // the exchange has its clock: it stops, with nothing on the bus
       shell_reset();
     } else {
-      int n = 1 + (int)(g() % 20); mem.on = false; bus_from = mem.cycle + n + 4;
+      int n = 1 + (int)(g() % 20); mem.on = false;
+      if (g() % 5 == 0) { int f = (int)(g() % F); x[f]->locked = 0; clocks[f].broken = true; clocks[f].stops = clocks[f].shell + 1 + g() % 40000; for (uint64_t i = g() % 6; i; i--) step(); }
+      bus_from = mem.cycle + n + 4;
       for (auto &v : x) { v->rst_n = 0; v->ocl_awvalid = v->ocl_wvalid = v->ocl_bready = v->ocl_arvalid = v->ocl_rready = v->pcis_awvalid = v->pcis_wvalid = v->pcis_bready = v->pcis_arvalid = v->pcis_rready = 0; }
       for (int i = 0; i < n + 4; i++) { if (i == n) for (auto &v : x) v->rst_n = 1; for (auto &p : mem.p) p = {}; step(); }
       for (auto &p : mem.p) p = {};

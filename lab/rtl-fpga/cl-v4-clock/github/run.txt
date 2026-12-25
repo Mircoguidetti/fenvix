@@ -1,6 +1,6 @@
 # One machine for each line (.github/workflows/cl-v4-clock.yml). A push that changes this file starts them.
-# Run 2: everything (run 1 was stopped before it began: a stricter bench, and two terms that did nothing taken out of the circuit).
-run_tests.py lint wires constraints bridge start same
+# Run 3: everything, after the first review (the generator tries again; register 0x30 read back only when the queues work; the list of the connections).
+run_tests.py lint wires connections constraints bridge start same
 run_tests.py fifo crossing
 run_tests.py reset headers
 run_tests.py --mhz 200 --part 0/2 cores rest
@@ -13,11 +13,7 @@ run_tests.py --mhz 187.5 --part 0/2 cores rest
 run_tests.py --mhz 187.5 --part 1/2 cores rest
 run_tests.py --mhz random --part 0/2 cores rest
 run_tests.py --mhz random --part 1/2 cores rest
-run_faults.py --part 0/8
-run_faults.py --part 1/8
-run_faults.py --part 2/8
-run_faults.py --part 3/8
-run_faults.py --part 4/8
-run_faults.py --part 5/8
-run_faults.py --part 6/8
-run_faults.py --part 7/8
+run_faults.py --part 0/4
+run_faults.py --part 1/4
+run_faults.py --part 2/4
+run_faults.py --part 3/4

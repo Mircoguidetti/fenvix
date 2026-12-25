@@ -28,7 +28,7 @@ def run(d, name, xdc, cells, mhz, asked=None, extra=''):
             f.write(text)
     mult, div = make_clock.mmcm(mhz)
     r = subprocess.run([TCLSH, os.path.join(HERE, 'fake_vivado.tcl'), paths['cells'], str(float(mult)), str(float(div)), paths['xdc'], os.path.join(HERE, 'check_crossings.tcl'), str(asked or mhz),
-                        *([paths['extra']] if extra else [])], capture_output=True, text=True)
+                        *([paths['extra']] if extra else [])], capture_output=True, text=True, cwd=d)
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -52,14 +52,17 @@ def main():
             say(rc == 0 and 'CROSSING OK' in out and 'CRITICAL' not in out, f'{mhz} MHz: {out}')
         xdc = make_clock.xdc('200', 1)
         rows = [x for x in xdc.splitlines() if x and x[0] != '#']
-        # one line missing at a time; the skew has two lines, for the two directions: the check in Vivado sees them only when both are missing
+        # one line missing at a time. `locked` has no clock: without its line nothing changes, there is no limit to miss
         for i, row in enumerate(rows):
-            if row.startswith(('set_bus_skew', 'set_false_path')):
+            if row.startswith('set_false_path'):
                 continue
             rc, out = run(d, 'missing', xdc.replace(row, ''), cells, '200')
-            say(rc == 1 and 'WRONG' in out, f'without <{row[:60]}...>: {out.splitlines()[0]}')
-        rc, out = run(d, 'skew', re.sub(r'(?m)^set_bus_skew.*$', '', xdc), cells, '200')
-        say(rc == 1 and 'skew' in out, f'without the skew: {out.splitlines()[0]}')
+            say(rc == 1 and 'WRONG' in out, f'without <{re.sub(r'.get_cells -hierarchical -filter|[*]g_queues.', '', row)[:90]}...>: {out.splitlines()[0]}')
+        logic = ''.join(f'cell u_crossing/g_queues.u_cred/out_reg[{i}]_i_1 none 0 LUT6\n' for i in range(16))
+        rc, out = run(d, 'logic', xdc, cells + logic, '200', extra='set finished 1')
+        say(rc == 0 and 'CROSSING OK' in out, f'logic called after a register, on the finished circuit: {out}')
+        rc, out = run(d, 'early', xdc, cells, '200', extra='set skew_slack "Slack (VIOLATED) : -3.217ns"')
+        say(rc == 0 and 'CROSSING OK' in out, f'skew not met before the routing, only an estimate: {out}')
         drop = lambda pattern, new: re.sub(pattern, new, cells, flags=re.M)
         for what, args in {
             'no constraints at all': dict(xdc='', cells=cells, mhz='200'),
@@ -70,6 +73,10 @@ def main():
             'a wire that goes round the queues': dict(xdc=xdc, cells=cells + 'path u_crossing/g_queues.u_control/st_reg[0] u_crossing/g_queues.u_control/in_reset_reg\n', mhz='200'),
             'registers with other names': dict(xdc=xdc, cells=drop(r'/meta_reg', '/first_reg'), mhz='200'),
             'no ASYNC_REG': dict(xdc=xdc, cells=drop(r'^(cell \S+/settled_reg\S* \S+) 1$', r'\1 0'), mhz='200'),
+            'the skew not met on the finished circuit': dict(xdc=xdc, cells=cells, mhz='200', extra='set finished 1; set skew_slack "Slack (VIOLATED) : -3.217ns"'),
+            'the delay limit at 400 ns': dict(xdc=xdc.replace('datapath_only 4.000', 'datapath_only 400.000'), cells=cells, mhz='200'),
+            'the delay limit of the rows at 5 ns': dict(xdc=re.sub(r'(?m)^(set_max_delay -datapath_only )4.000(.*mem_reg)', r'\g<1>5.000\2', xdc), cells=cells, mhz='200'),
+            'the skew limit at 400 ns': dict(xdc=xdc.replace('set_bus_skew 4.000', 'set_bus_skew 400.000'), cells=cells, mhz='200'),
             'a limit without -datapath_only': dict(xdc=xdc.replace(' -datapath_only', ''), cells=cells, mhz='200'),
         }.items():
             rc, out = run(d, 'fault', **args)

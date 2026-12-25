@@ -18,6 +18,7 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 INPUT, VCO = 100, (800, 1600)
 LOWEST, HIGHEST = 170, 250                 # MHz. Below, the longest PCIS request gets too close to the 8 us of the shell; above, nobody has tried
+QUEUES = ('u_tx', 'u_cr', 'u_rx', 'u_cred', 'u_cmd', 'u_wdata', 'u_b', 'u_rdata', 'u_ask', 'u_rsp')            # of rtl/fnxk_crossing.sv; aws/try_constraints.py stops if one is missing
 LIMIT = 4.0                                # ns, for every crossing: one cycle of the faster clock
 
 
@@ -57,16 +58,18 @@ def xdc(mhz, crossing):
     if not crossing:
         return head + '# No crossing: the cores run on clk_main_a0, which the kit constrains by itself.\n'
     one = f'-datapath_only {LIMIT:.3f}'
+    skew = '\n'.join(f'set_bus_skew {LIMIT:.3f} -from [get_cells -hierarchical -filter {{NAME =~ *g_queues.{q}/{p}/from_reg*}}] -to [get_cells -hierarchical -filter {{NAME =~ *g_queues.{q}/{p}/u_in/meta_reg*}}]'
+                     for q in QUEUES for p in ('u_w', 'u_r'))
     return head + f'''
 # The clock of the cores: 100 MHz * {float(m):g} / {float(d):g} = {float(F(mhz)):g} MHz
 create_generated_clock -name clk_core [get_pins -hierarchical -filter {{NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}}]
 
 # Everything that goes from one clock to the other is in fnxk_cross.sv, under these register names. No set_clock_groups: it would hide a wire that
 # goes round them. checks: aws/check_crossings.tcl
-# registers and Gray pointers: the bits may not be further apart than one cycle of the faster clock
+# registers and Gray pointers: the bits of a pointer may not be further apart than one cycle of the faster clock. One line for each pointer: Vivado
+# compares all the paths of a line with each other (UG903), and two queues have nothing to do with each other
 set_max_delay {one} -from [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/from_reg*}}] -to [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/u_in/meta_reg*}}]
-set_bus_skew {LIMIT:.3f} -from [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/u_w/from_reg*}}] -to [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/u_w/u_in/meta_reg*}}]
-set_bus_skew {LIMIT:.3f} -from [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/u_r/from_reg*}}] -to [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/u_r/u_in/meta_reg*}}]
+{skew}
 # rows of the queues: written at least three reading cycles before they are read
 set_max_delay {one} -from [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/mem_reg*}}] -to [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/out_reg*}}]
 # `locked` has no clock

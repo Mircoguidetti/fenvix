@@ -33,11 +33,12 @@ ROOT, LAB = make_rtl.HERE, make_rtl.LAB
 YOSYS = os.environ.get('YOSYS') or os.path.join(os.environ.get('DEST', '/home/claude/strumenti'), 'venv-yosys', 'bin', 'yowasp-yosys')
 AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 SHELL, CORE = 'clk_main_a0', 'clk_core'
+CLOCK = 'a clock'                                                    # a clock read as if it were data: it belongs to nobody
 Q = 'u_crossing.g_queues.'
 
 
-def netlist(rtl, crossing=1):
-    """the top, 2 x 2 cores, flat, before any mapping: names are still the ones of the source"""
+def netlist(rtl, crossing=1, flat=True):
+    """the top, 2 x 2 cores, flat (or with its levels), before any mapping: names are still the ones of the source"""
     d = tempfile.mkdtemp(prefix='crossings-')
     try:
         cl = [f for f in make_rtl.cl_files(rtl) if not f.endswith('.vlt')]
@@ -47,8 +48,8 @@ def netlist(rtl, crossing=1):
                   os.path.join(LAB, 'fase3/f2/fnx_cl_f2_defines.vh'), os.path.join(LAB, 'scambio-pcim/rtl/fnxs_crc.svh'), os.path.join(rtl, 'fnxk_clock_cfg.vh')]:
             shutil.copy(f, d)
         names = ' '.join(os.path.basename(f) for f in files)
-        r = subprocess.run([YOSYS, '-Q', '-T', '-p', f'read_slang --threads 1 --top fnx_cl_f2 -GNX=2 -GNY=2 -GCROSSING={crossing} --blackboxed-module MMCME4_ADV --blackboxed-module BUFG {names}; '
-                            'hierarchy -check -top fnx_cl_f2; proc; flatten; opt_clean; check -assert; write_json n.json'], cwd=d, capture_output=True, text=True)
+        r = subprocess.run([YOSYS, '-Q', '-T', '-p', f'read_slang --threads 1 {"" if flat else "--keep-hierarchy "}--top fnx_cl_f2 -GNX=2 -GNY=2 -GCROSSING={crossing} --blackboxed-module MMCME4_ADV --blackboxed-module BUFG {names}; '
+                            f'hierarchy -check -top fnx_cl_f2; proc; {"flatten; opt_clean; check -assert" if flat else "opt_clean"}; write_json n.json'], cwd=d, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError('Yosys: ' + (r.stdout + r.stderr)[-1500:])
         return json.load(open(os.path.join(d, 'n.json'), encoding='utf-8'))['modules']['fnx_cl_f2']
@@ -86,7 +87,7 @@ class Net:
             return clocks[b]
         name = lambda n: re.sub(r'(\[[\d:]+\])+$', '', n.removeprefix('$driver$'))     # Yosys cuts a register assigned in pieces
         for b, n in ports.items():
-            self.source[b] = Reg('port ' + n, SHELL)
+            self.source[b] = Reg('port ' + n, CLOCK if n in ('clk_main_a0', 'clk_hbm_ref') else SHELL)
         writers = {}
         for n, c in cells.items():
             if c['type'] == '$memwr_v2':
@@ -99,7 +100,10 @@ class Net:
         for n, c in cells.items():
             t, k = c['type'], c['connections']
             ins = [(p, b) for p, bs in k.items() if c['port_directions'][p] == 'input' for b in bs if isinstance(b, int)]
-            if t in ('$scopeinfo', '$meminit_v2', '$meminit', 'BUFG', '$check', '$print', '$assert'):
+            if t == 'BUFG':
+                self.source[k['O'][0]] = Reg('buffer ' + n, CLOCK)
+                continue
+            if t in ('$scopeinfo', '$meminit_v2', '$meminit', '$check', '$print', '$assert'):
                 continue
             if re.fullmatch(r'\$(a|s|ad|sd|al)?dffe?(sr)?e?|\$dffsre?|\$sdffce', t):
                 r = Reg(name(n), clock(k['CLK'][0]))
@@ -128,7 +132,7 @@ class Net:
                     self.problems.append('the input of the MMCM is not clk_hbm_ref')
                 if k['CLKFBIN'] != k['CLKFBOUT']:
                     self.problems.append('the MMCM has no feedback')
-                self.source.update((b, Reg('mmcm ' + p, None if p != 'LOCKED' else 'none')) for p, bs in k.items() if c['port_directions'][p] == 'output' for b in bs if isinstance(b, int))
+                self.source.update((b, Reg('mmcm ' + p, CLOCK if p != 'LOCKED' else 'none')) for p, bs in k.items() if c['port_directions'][p] == 'output' for b in bs if isinstance(b, int))
                 self.sinks += [(Reg('mmcm ' + p, 'none'), p, 0, b) for p, b in ins if p not in ('CLKIN1', 'CLKFBIN')]
             elif 'latch' in t or not t.startswith('$') or t in ('$sr', '$ff'):
                 self.problems.append(f'a cell this program does not know: {t} {n}')
@@ -260,6 +264,8 @@ FAULTS = [                                                           # (what, fi
     ('the MMCM without its feedback', 'fnxk_clock.sv', '.CLKFBIN(feedback)', ".CLKFBIN(1'b0)", 'no feedback'),
     ('no BUFG', 'fnxk_clock.sv', 'BUFG u_bufg (.I(clk_out), .O(clk_core));', 'assign clk_core = clk_out;', 'goes through 0 BUFG'),
     ('a clock made with logic', T, '.clk_c(clk_core), .rst_c_n', '.clk_c(clk_core && rst_n_qq), .rst_c_n', 'a clock that is neither'),
+    ('a clock read as data', C, '  assign lost = st == LOST;', '  logic tick;\n  always_ff @(posedge clk_f) tick <= clk_c;\n  assign lost = st == LOST || tick;', 'outside .*buffer'),
+    ('the clock of the shell read as data', C, '  assign lost = st == LOST;', '  logic tick;\n  always_ff @(posedge clk_f) tick <= clk_f;\n  assign lost = st == LOST || tick;', 'outside .*port clk_main_a0'),
     ('a queue written with the wrong clock', X, 'fnxk_fifo #(.W(24)) u_cr (\n      .w_clk(clk_c)', 'fnxk_fifo #(.W(24)) u_cr (\n      .w_clk(clk_f)', 'outside'),
 ]
 

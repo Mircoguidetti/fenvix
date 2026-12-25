@@ -47,7 +47,7 @@ module crossing_alone (
   output logic          c_cred_v, output logic [15:0] c_cred_lotto,
   output logic          s_open, s_dead, s_lost, s_closed_f, s_closed_c, s_waits
 );
-  fnxk_crossing #(.CROSSING(1), .MHZ10(2000), .NLOT(64)) dut (.*);
+  fnxk_crossing #(.CROSSING(1), .MHZ10(2000), .NLOT(64), .RETRY(12)) dut          /* the generator of the bench is quicker too */ (.*);
   assign s_open = dut.g_queues.open;
   assign s_dead = dut.g_queues.dead;
   assign s_lost = dut.g_queues.lost;

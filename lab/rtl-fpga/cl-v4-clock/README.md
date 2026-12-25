@@ -17,8 +17,17 @@ are used as they are.
 | `bench/clock_cores.py`, `xilinx_models.sv` | the programs of `cl-v4-exchange` on 1 to 4 whole CLs with two clocks |
 | `bench/crossing_alone.*`, `fifo_alone.*`, `start_pcis.*`, `bridge_tests.py` | crossing, queue, starts with PCIS writes under way, bridge |
 | `bench/crossings.py` | the list of every wire that goes from one clock to the other, from the netlist |
+| `bench/top_wires.py` | every port around the crossing goes where it must, from the netlist |
 | `results/` | last run of each |
 
 New register (OCL): **0x34**, read only: bit 0 the cores have their clock and are up, bit 1 the clock was lost (until the next reset of the shell),
-bits 31-16 the frequency in tenths of MHz; 0 without the crossing. After a reset of the shell the host waits for bit 0. With the clock lost every other
-register of the bridge reads `0xBAADC1DF`, the PCIS answers with an error, and the registers of the exchange (0x200-0x3FF) go on.
+bits 31-16 the frequency in tenths of MHz; 0 without the crossing. After a reset of the shell the host waits for bit 0: up to
+100 us, or 400 us if the clock was lost near the reset and its generator has to be started again; after 1 ms without it the clock is not there. With
+the clock lost every other register of the bridge reads `0xBAADC1DF`, the registers of the exchange (0x200-0x3FF) go on, and the PCIS answers with an
+error, which **the shell of AWS does not pass on to the host**: reads give all ones and a DMA says that all is well. So the host reads 0x34 after a DMA,
+and before it uses the data: only `bit 0 = 1, bit 1 = 0` makes them good.
+
+Register 0x30 (reset of the cores): after the write of 1 the next OCL request is answered only when the queues of the exchange are empty and open again.
+
+Not covered: a clock that stops while the MMCM says `locked` and the cores are up. The MMCM drops `locked` when its input goes (UG572), so it takes a
+broken MMCM; the requests under way would then wait for ever.
