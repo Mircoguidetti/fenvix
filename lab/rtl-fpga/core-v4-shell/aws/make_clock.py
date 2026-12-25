@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Chooses the clock of the cores: finds the numbers of the MMCM and writes the two files that must always say the same thing,
-rtl/fnxk_clock_cfg.vh (read by the top) and aws/cl_timing_user.xdc (read by Vivado).
+../rtl/fnxk_clock_cfg.vh (read by the top) and cl_timing_user.xdc (read by Vivado).
 
    make_clock.py --mhz 200               writes both; stops if the MMCM cannot make exactly that frequency
-   make_clock.py --mhz 250 --crossing 0  no generator and no queues: the circuit of cl-v4-exchange, everything at 250 MHz
+   make_clock.py --mhz 250 --crossing 0  no generator and no queues, everything at 250 MHz
    make_clock.py --check                 rc 1 if the two files are not the ones this program writes for the same frequency
-   --out DIR                             another folder in place of rtl/ and aws/ (tests)
+   --out DIR                             both in this folder: on the machine of AWS, and for the tests
 
 The numbers (AMD DS923 and UG572, MMCME4): input 100 MHz, multiplier 2 to 128 and divider 1 to 128 in steps of 1/8, internal oscillator between
 800 and 1,600 MHz. Whole dividers are preferred (a fractional one adds jitter), and then the fastest oscillator (less jitter)."""
@@ -18,7 +18,7 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 INPUT, VCO = 100, (800, 1600)
 LOWEST, HIGHEST = 170, 250                 # MHz. Below, the longest PCIS request gets too close to the 8 us of the shell; above, nobody has tried
-QUEUES = ('u_tx', 'u_cr', 'u_rx', 'u_cred', 'u_cmd', 'u_wdata', 'u_b', 'u_rdata', 'u_ask', 'u_rsp')            # of rtl/fnxk_crossing.sv; aws/try_constraints.py stops if one is missing
+QUEUES = ('u_tx', 'u_cr', 'u_rx', 'u_cred', 'u_cmd', 'u_wdata', 'u_b', 'u_rdata', 'u_ask', 'u_rsp')            # of ../rtl/fnxk_crossing.sv; cl-v4-clock/aws/try_constraints.py stops if one is missing
 LIMIT = 4.0                                # ns, for every crossing: one cycle of the faster clock
 
 
@@ -65,7 +65,7 @@ def xdc(mhz, crossing):
 create_generated_clock -name clk_core [get_pins -hierarchical -filter {{NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}}]
 
 # Everything that goes from one clock to the other is in fnxk_cross.sv, under these register names; read before the mapping, when no logic has them yet. No set_clock_groups: it would hide a wire that
-# goes round them. checks: aws/check_crossings.tcl
+# goes round them. checks: check_crossings.tcl
 # registers and Gray pointers: the bits of a pointer may not be further apart than one cycle of the faster clock. One line for each pointer: Vivado
 # compares all the paths of a line with each other (UG903), and two queues have nothing to do with each other
 set_max_delay {one} -from [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/from_reg*}}] -to [get_cells -hierarchical -filter {{NAME =~ *g_queues.*/u_in/meta_reg*}}]
@@ -79,7 +79,7 @@ set_false_path -to [get_cells -hierarchical -filter {{NAME =~ *g_queues.u_contro
 
 def paths(out):
     return (os.path.join(out, 'fnxk_clock_cfg.vh'), os.path.join(out, 'cl_timing_user.xdc')) if out else \
-           (os.path.join(HERE, 'rtl', 'fnxk_clock_cfg.vh'), os.path.join(HERE, 'aws', 'cl_timing_user.xdc'))
+           (os.path.join(HERE, '..', 'rtl', 'fnxk_clock_cfg.vh'), os.path.join(HERE, 'cl_timing_user.xdc'))
 
 
 def written(out=None):

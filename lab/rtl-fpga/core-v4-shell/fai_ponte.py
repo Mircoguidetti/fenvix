@@ -170,6 +170,18 @@ CAMBI = [
      '''              OCL_IND_RHI: o_rdata <= ind_rhi;
               OCL_RST_CORE: o_rdata <= {31'b0, rst_core};
 '''),
+    # ---- The clock of the cores apart from the one of the shell (docs/rtl-fpga/cl-v4-clock/RISULTATI.md): register 0x30 goes out to the crossing, `write_ahead` comes in
+    ('  input  logic          cred_v, input logic [15:0] cred_lotto,\n',
+     '''  input  logic          cred_v, input logic [15:0] cred_lotto,
+  output logic          o_rst_core,            // register 0x30, bit 0: who carries the lots must forget the ones of before
+  input  logic          write_ahead,           // with the OCL write in progress: before it a PCIS write was waiting or not finished, out of our sight
+'''),
+    ('  logic rst_core;\n',
+     '''  logic rst_core;
+  assign o_rst_core = rst_core;
+'''),
+    ('  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;\n',
+     '  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP || write_ahead;\n'),
 ]
 
 

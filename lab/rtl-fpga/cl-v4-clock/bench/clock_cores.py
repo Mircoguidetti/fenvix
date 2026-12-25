@@ -3,9 +3,9 @@
 Everything comes from over there and is never written: this file changes the files of the CL, adds the second clock to the top of the bench
 (cl_top.sv) and to its C++ (real_cores.cpp), and leaves programs, host, false memory, referee of the bus and model of the cores as they are.
 FNXK_MHZ: frequency of the cores, or `random` (170 to 250, another one for each machine). The phase is always random, every FPGA has a clock of
-its own (a few parts per million away from the others), every edge is up to 1 % early or late. FNXK_RTL: another folder with the files of ours, for the
+its own (a few parts per million away from the others), every edge is up to 1 % early or late. FNXK_RTL: a copy of core-v4-shell/rtl/, for the
 faults. FNXK_BUILD: where to build.
-FNXK_MODE: `clocks` (two clocks), or for the comparison cycle by cycle `wires` (our top without the crossing) and `base` (the top of cl-v4-exchange):
+FNXK_MODE: `clocks` (two clocks), or for the comparison cycle by cycle `wires` (the top without the crossing) and `base` (the CL before the graft, frozen/):
 in these two the simulation begins with all registers at 0, and every output of the top, at every cycle, goes into one number (v_trace)."""
 import ctypes
 import os
@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 LAB = os.path.normpath(os.path.join(ROOT, '..'))
-RTL = os.environ.get('FNXK_RTL', os.path.join(ROOT, 'rtl'))
+RTL = os.environ.get('FNXK_RTL', os.path.join(LAB, 'core-v4-shell', 'rtl'))
 MODE = os.environ.get('FNXK_MODE', 'clocks')
 BUILD = os.path.join(os.environ.get('FNXK_BUILD', '/tmp/cl-v4-clock'), MODE)
 os.environ['XCL_BUILD'] = BUILD                                      # before cl_cores.py is imported
@@ -26,9 +26,9 @@ sys.path.insert(0, HERE)
 import own_rtl  # noqa: E402
 
 JITTER = os.path.join(HERE, 'jitter.sv')
-MODELS = os.path.join(HERE, 'xilinx_models.sv')
 
 TOP = [
+    ('`ifdef DEFAULTS\n    #(.CROSSING(0))\n`else\n    #(.CROSSING(0), .NX(NX)', '`ifndef DEFAULTS\n    #(.NX(NX)'),                    # as the header says
     ('  input  logic         clk, rst_n,\n', '''  input  logic         clk, rst_n,
   input  logic         clk_core, locked,                     // what the model of the MMCM gives out
   output logic         mmcm_rst, flushing,                   // reset of the MMCM; the queues of the exchange are not open
@@ -194,12 +194,14 @@ TRACE = [
     ('Verilated::randReset(2);', 'Verilated::randReset(0);'),
     ('uint64_t v_count(void *b, int i)', 'uint64_t v_trace(void *b) { return ((RealCores *)b)->trace; }\nuint64_t v_count(void *b, int i)'),
 ]
-WIRES = [("    #(.NX(NX), .NY(NY)", "    #(.CROSSING(0), .NX(NX), .NY(NY)")]
+BASE = [TOP[0]]                                                      # that top has no crossing at all
 
 
 class Rtl:
-    """in the place of cl-v4-exchange/make_rtl.py for cl_cores.py: the files of this CL"""
-    cl_files = staticmethod(lambda _rtl: [JITTER, *own_rtl.make_rtl.cl_files(RTL), MODELS])
+    """in the place of cl-v4-exchange/make_rtl.py for cl_cores.py: the files of RTL, or those before the graft"""
+    HEADERS = own_rtl.make_rtl.base.HEADERS
+    file = staticmethod(lambda name, _rtl: os.path.join(RTL, name))
+    cl_files = staticmethod(lambda _rtl: own_rtl.make_rtl.before_files() if MODE == 'base' else [JITTER, *own_rtl.make_rtl.cl_files(RTL)])
 
 
 _bench = cl_patches.bench
@@ -212,14 +214,13 @@ def bench(to):
     change, write = own_rtl.make_rtl.base.change, cl_patches.patches.write
     cpp = os.path.join(to, 'bench', 'real_cores.cpp')
     write(cpp, change(open(cpp, encoding='utf-8').read(), DMA + (CLOCK if MODE == 'clocks' else TRACE), 'real_cores.cpp'))
-    write(os.path.join(cl_patches.HERE, 'cl_top.sv'), change(open(_top, encoding='utf-8').read(), dict(clocks=TOP, wires=WIRES, base=[])[MODE], 'cl_top.sv'))
+    write(os.path.join(cl_patches.HERE, 'cl_top.sv'), change(open(_top, encoding='utf-8').read(), dict(clocks=TOP, wires=[], base=BASE)[MODE], 'cl_top.sv'))
 
 
 cl_patches.bench = bench
 cl_patches.HERE = os.path.join(BUILD, 'top')
-if MODE != 'base':
-    cl_cores.make_rtl = Rtl
-    cl_cores.INCLUDES.insert(0, RTL)
+cl_cores.make_rtl = Rtl
+cl_cores.INCLUDES.insert(0, RTL)
 cl_cores.real_cores.FUNCTIONS.update(v_dma=(ctypes.c_int64, [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]), v_longest=(ctypes.c_int64, []))
 if MODE == 'clocks':
     cl_cores.real_cores.FUNCTIONS.update(v_ways=(None, [ctypes.c_void_p, ctypes.c_void_p]))

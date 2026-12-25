@@ -3,7 +3,7 @@
    run_tests.py [--part K/N] [--mhz 250,225,200,187.5,random] [--processes 4] [--save NAME] [--quick] [group | group:seed ...]
 Groups without programs: lint, fifo and crossing (the queues and the whole crossing alone, 100 million cycles each), control (the clock lost at every cycle around a reset of the shell), wires (the list of what goes from
 one clock to the other), connections (every wire of the top around the crossing), constraints, bridge and reset (the bridge alone, as in cl-v4-exchange), start (starts of the machine with PCIS writes under way),
-same (crossing off: cycle by cycle the circuit of cl-v4-exchange), headers (the top built for other frequencies).
+same (crossing off: cycle by cycle the circuit before the graft, frozen/), headers (the top built for other frequencies).
 Groups with programs, on the whole CL with two clocks: those of cl-v4-exchange (cores = its 271 programs; rest = the others; or one by its name),
 `shell reset` and `clock lost`; each at every frequency of --mhz.
 --part: only a share, for machines that work together (.github/workflows/cl-v4-clock.yml). --save: writes results/NAME.txt.
@@ -25,6 +25,7 @@ import bridge_tests  # noqa: E402
 import clock_cores  # noqa: E402
 import own_rtl  # noqa: E402
 
+MAKE_CLOCK = os.path.join(own_rtl.make_rtl.SHELL, 'aws', 'make_clock.py')
 RTL, BUILD = clock_cores.RTL, os.environ.get('FNXK_BUILD', '/tmp/cl-v4-clock')
 ALONE = ('lint', 'fifo', 'crossing', 'control', 'wires', 'connections', 'constraints', 'bridge', 'reset', 'start', 'same', 'headers')
 CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
@@ -60,7 +61,7 @@ def alone_exe(name):
 
 
 def same_as_before(job):
-    """the same program on our top with the crossing off and on the one of cl-v4-exchange: every output of the top at every half cycle"""
+    """the same program on the top with the crossing off and on the one before the graft (frozen/): every output of the top at every half cycle"""
     out = []
     for mode in ('wires', 'base'):
         good, text = tool(sys.executable, '-c', f'import sys; sys.path.insert(0, {os.path.join(HERE, "bench")!r}); import clock_cores; r = clock_cores.one({job!r}); print("TRACE", r[4] if not r[3] else "wrong: " + r[3][:300])',
@@ -74,7 +75,7 @@ def other_header(mhz):
     d = os.path.join(BUILD, 'header-' + mhz)
     shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(RTL, os.path.join(d, 'rtl'))
-    good, text = tool(sys.executable, os.path.join(HERE, 'make_clock.py'), '--mhz', mhz, '--out', os.path.join(d, 'rtl'))
+    good, text = tool(sys.executable, MAKE_CLOCK, '--mhz', mhz, '--out', os.path.join(d, 'rtl'))
     if good:
         good, text = tool(sys.executable, os.path.join(HERE, 'run_tests.py'), '--quick', '--processes', 1, '--mhz', mhz, 'shell reset:0', env=dict(FNXK_RTL=os.path.join(d, 'rtl'), FNXK_BUILD=d))
         text = next((x for x in text.splitlines() if x.startswith('WRONG' if not good else 'ok    ' + mhz)), text)
@@ -113,7 +114,7 @@ def alone(group, pool, k, n, quick):
             say(good, 'starts with PCIS writes under way', text)
     elif group == 'same':
         for good, text in pool.map(same_as_before, SAME[:1] if quick else SAME[k::n]):
-            say(good, 'crossing off, as cl-v4-exchange', text)
+            say(good, 'crossing off, as before the graft', text)
     elif group == 'headers':
         for good, text in pool.map(other_header, HEADERS[k::n]):
             say(good, 'the top built for another frequency', text[:600])
@@ -161,7 +162,7 @@ def main():
         sys.exit(f'no group {" ".join(sorted(unknown))}; groups: ' + ', '.join([*ALONE, 'cores', 'rest', *names]))
     t0 = time.time()
     bad = own_rtl.make_rtl.check()
-    good, text = tool(sys.executable, os.path.join(HERE, 'make_clock.py'), '--check')
+    good, text = tool(sys.executable, MAKE_CLOCK, '--check')
     say(not bad and good, 'make_rtl.py --check, make_clock.py --check', '; '.join([*bad, text]))
     if not all(OUT):
         sys.exit(1)

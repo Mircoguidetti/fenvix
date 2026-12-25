@@ -1,6 +1,6 @@
 # Is the passage between the two clocks of the CL constrained as it must be? To be asked in Vivado on the design as it is now, at every stage: after
 # the synthesis, after link_design and before the placement, and on the finished circuit. It looks at the timing engine and at the cells, not at the
-# text of a constraints file. aws/try_constraints.py runs it on the Yosys netlist with a fake Vivado, and sees it fail.
+# text of a constraints file. cl-v4-clock/aws/try_constraints.py runs it on the Yosys netlist with a fake Vivado, and sees it fail.
 #   fnxk_check MHZ ?FINISHED?   returns the list of what is wrong, empty if nothing is. MHZ: what the cores must run at. FINISHED 1: routed, so
 #      the skew must also be met: no other report of Vivado says it (UG906). Before that the delays are only estimates
 #      MHZ `off`: built without the crossing (make_clock.py --crossing 0), there must be no trace of it

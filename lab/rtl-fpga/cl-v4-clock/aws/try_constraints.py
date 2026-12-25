@@ -13,8 +13,10 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.dont_write_bytecode = True
-sys.path[:0] = [ROOT, os.path.join(ROOT, 'bench')]
+sys.path.insert(0, os.path.join(ROOT, 'bench'))
 import crossings  # noqa: E402
+AWS = os.path.join(crossings.make_rtl.SHELL, 'aws')
+sys.path.insert(0, AWS)
 import make_clock  # noqa: E402
 
 TCLSH = shutil.which('tclsh8.6') or shutil.which('tclsh') or '/home/claude/strumenti/inst-tcl/bin/tclsh8.6'
@@ -27,7 +29,7 @@ def run(d, name, xdc, cells, mhz, asked=None, extra=''):
         with open(paths[k], 'w', encoding='utf-8') as f:
             f.write(text)
     mult, div = make_clock.mmcm(mhz)
-    r = subprocess.run([TCLSH, os.path.join(HERE, 'fake_vivado.tcl'), paths['cells'], str(float(mult)), str(float(div)), paths['xdc'], os.path.join(HERE, 'check_crossings.tcl'), str(asked or mhz),
+    r = subprocess.run([TCLSH, os.path.join(HERE, 'fake_vivado.tcl'), paths['cells'], str(float(mult)), str(float(div)), paths['xdc'], os.path.join(AWS, 'check_crossings.tcl'), str(asked or mhz),
                         *([paths['extra']] if extra else [])], capture_output=True, text=True, cwd=d)
     return r.returncode, (r.stdout + r.stderr).strip()
 
@@ -43,7 +45,7 @@ def main():
         lines.append(('ok    ' if ok else 'WRONG ') + text)
         print(lines[-1][:400], flush=True)
     with tempfile.TemporaryDirectory(prefix='constraints-') as d:
-        net = crossings.Net(crossings.netlist(os.path.join(ROOT, 'rtl')))
+        net = crossings.Net(crossings.netlist(crossings.make_rtl.RTL))
         found = crossings.crossings(net)
         crossings.write_cells(net, found, os.path.join(d, 'cells'))
         cells = open(os.path.join(d, 'cells'), encoding='utf-8').read()

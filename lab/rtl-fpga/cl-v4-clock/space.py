@@ -17,7 +17,7 @@ sys.path[:0] = [os.path.join(LAB, 'cl-v4-exchange')]
 import space as before  # noqa: E402
 
 stima, tempi = before.stima, before.tempi
-OURS = [before.REPO(os.path.join(HERE, 'rtl', f)) for f in ('fnxk_cross.sv', 'fnxk_control.sv', 'fnxk_flush.sv', 'fnxk_crossing.sv')]
+OURS = [before.REPO(os.path.join(LAB, 'core-v4-shell', 'rtl', f)) for f in ('fnxk_cross.sv', 'fnxk_control.sv', 'fnxk_flush.sv', 'fnxk_crossing.sv')]
 CIRCUITS = {'crossing on': (OURS, 'fnxk_crossing', '-GCROSSING=1'), 'crossing off': (OURS, 'fnxk_crossing', '-GCROSSING=0'), 'one v4 core': (before.NEW, 'fnx4_core', '')}
 
 

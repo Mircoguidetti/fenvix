@@ -64,7 +64,7 @@ def judge(modules):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('--rtl', default=os.path.join(crossings.ROOT, 'rtl'))
+    a.add_argument('--rtl', default=make_rtl.RTL)
     bad, n, bits = judge(crossings.netlist(a.parse_args().rtl, flat=False))
     print('\n'.join('WRONG ' + b for b in bad) or f'{n} connections of the top around the crossing, {bits} bits: each goes where it must')
     sys.exit(bool(bad))

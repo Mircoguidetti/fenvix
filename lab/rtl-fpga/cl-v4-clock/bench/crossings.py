@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every wire of the whole CL that goes from one clock to another, from the netlist that Yosys makes of the top on the ports of AWS.
 
-   crossings.py                 the list; rc 1 if one is outside the modules written for it (rtl/fnxk_cross.sv)
+   crossings.py                 the list; rc 1 if one is outside the modules written for it (core-v4-shell/rtl/fnxk_cross.sv)
    crossings.py --faults        the same on copies of the circuit with a wire put outside on purpose: each must be found
    crossings.py --cells FILE    also writes registers and crossings for the fake Vivado of the constraints (aws/try_constraints.py)
    --save                       results/crossings.txt        --rtl DIR   another folder with the files of ours
@@ -46,7 +46,7 @@ def netlist(rtl, crossing=1, flat=True):
         assert not any('xilinx_models' in f or '/bench/' in f for f in cl), 'a file of the bench is in the list for Vivado'
         files = [os.path.join(AWS, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv'), *cl, os.path.join(HERE, 'netlist_stubs.sv')]
         for f in [*files, os.path.join(AWS, 'hdk/common/shell_stable/design/interfaces/cl_ports.vh'), os.path.join(AWS, 'hdk/cl/examples/CL_TEMPLATE/design/cl_id_defines.vh'),
-                  os.path.join(LAB, 'fase3/f2/fnx_cl_f2_defines.vh'), os.path.join(LAB, 'scambio-pcim/rtl/fnxs_crc.svh'), os.path.join(rtl, 'fnxk_clock_cfg.vh')]:
+                  os.path.join(LAB, 'fase3/f2/fnx_cl_f2_defines.vh'), os.path.join(LAB, 'scambio-pcim/rtl/fnxs_crc.svh'), os.path.join(rtl, 'fnxk_clock_cfg.vh'), os.path.join(rtl, make_rtl.base.SIZES)]:
             shutil.copy(f, d)
         names = ' '.join(os.path.basename(f) for f in files)
         r = subprocess.run([YOSYS, '-Q', '-T', '-p', f'read_slang --threads 1 {"" if flat else "--keep-hierarchy "}--top fnx_cl_f2 -GNX=2 -GNY=2 -GCROSSING={crossing} --blackboxed-module MMCME4_ADV --blackboxed-module BUFG {names}; '
@@ -285,7 +285,7 @@ def fault(n):
     d = tempfile.mkdtemp(prefix='crossings-fault-')
     try:
         rtl = os.path.join(d, 'rtl')
-        shutil.copytree(os.path.join(ROOT, 'rtl'), rtl)
+        shutil.copytree(make_rtl.RTL, rtl)
         p = os.path.join(rtl, path)
         text = make_rtl.base.change(open(p, encoding='utf-8').read(), [(old, new)], path)
         if 'clk_a_logic' in text:
@@ -333,7 +333,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--faults', action='store_true')
     a.add_argument('--save', action='store_true')
-    a.add_argument('--rtl', default=os.path.join(ROOT, 'rtl'))
+    a.add_argument('--rtl', default=make_rtl.RTL)
     a.add_argument('--cells')
     a = a.parse_args()
     if a.faults:

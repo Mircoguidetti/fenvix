@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 2] [--part K/N] [--save NAME] [number | group ...]
-Each fault: a copy of rtl/, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails. A fault
+Each fault: a copy of core-v4-shell/rtl/, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails. A fault
 counts as seen only if the test says what the circuit did wrong (PROOF): a copy that does not build is not a fault seen. The same tests run on a
 copy with nothing changed, and must pass. --save writes results/NAME.txt.
 Faults of the wires between the clocks and of the constraints: bench/crossings.py --faults and aws/try_constraints.py."""
@@ -200,7 +200,7 @@ def one(n, build, fault=None):
     _group, path, tests, old, new, _name = fault or FAULTS[n]
     d = os.path.join(build, str(n))
     rtl = os.path.join(d, 'rtl')
-    shutil.copytree(os.path.join(HERE, 'rtl'), rtl)
+    shutil.copytree(make_rtl.RTL, rtl)
     p = os.path.join(rtl, path)
     text = open(p, encoding='utf-8').read()
     if text.count(old) != 1:

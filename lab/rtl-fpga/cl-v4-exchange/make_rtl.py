@@ -15,7 +15,8 @@ LAB = os.path.normpath(os.path.join(HERE, '..'))
 SOURCES = os.path.join(HERE, 'sources.txt')
 SHELL = 'core-v4-shell'
 TOP = f'{SHELL}/rtl/fnx_cl_f2.sv'
-SIZES = 'fnx4_sizes.vh'                                               # included by the top
+SIZES, CLOCK = 'fnx4_sizes.vh', 'fnxk_clock_cfg.vh'                    # the two headers that say what a synthesis builds
+HEADERS = (SIZES, CLOCK)
 NOT_OF_AWS = {'core-v4/rtl/fnx4.vlt'}                                # for Verilator only
 
 LIMITS = ('CP', 'XF', 'CN', 'NLOT', 'NAG', 'NRAC', 'NCON', 'NRIGHE', 'P')

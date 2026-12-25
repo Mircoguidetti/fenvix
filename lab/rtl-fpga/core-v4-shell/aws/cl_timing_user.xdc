@@ -5,7 +5,7 @@
 create_generated_clock -name clk_core [get_pins -hierarchical -filter {NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}]
 
 # Everything that goes from one clock to the other is in fnxk_cross.sv, under these register names; read before the mapping, when no logic has them yet. No set_clock_groups: it would hide a wire that
-# goes round them. checks: aws/check_crossings.tcl
+# goes round them. checks: check_crossings.tcl
 # registers and Gray pointers: the bits of a pointer may not be further apart than one cycle of the faster clock. One line for each pointer: Vivado
 # compares all the paths of a line with each other (UG903), and two queues have nothing to do with each other
 set_max_delay -datapath_only 4.000 -from [get_cells -hierarchical -filter {NAME =~ *g_queues.*/from_reg*}] -to [get_cells -hierarchical -filter {NAME =~ *g_queues.*/u_in/meta_reg*}]

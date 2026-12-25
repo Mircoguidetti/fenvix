@@ -1,4 +1,4 @@
-# lab/rtl-fpga/cl-v4-clock: the CL of cl-v4-exchange with the clock of the cores apart from the one of the shell, tested as a whole with two real
+# lab/rtl-fpga/cl-v4-clock: the CL with the clock of the cores apart from the one of the shell, tested as a whole with two real
 # clocks, and the faults put in on purpose. Each line of github/run.txt is a command for one machine. Free standard runners, at most 6 together, no artifacts, no
 # secrets: the result is in the printed lines. Starts only when github/run.txt changes.
 name: cl-v4-clock
@@ -64,6 +64,7 @@ jobs:
           DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/install.log" 2>&1 || { tail -20 "$RUNNER_TEMP/install.log"; exit 1; }
           sudo apt-get install -y -q tcl
           [ -x "$HOME/strumenti/venv-yosys/bin/yowasp-yosys" ] || { python3 -m venv "$HOME/strumenti/venv-yosys" && "$HOME/strumenti/venv-yosys/bin/pip" -q install --only-binary :all: yowasp-yosys==0.72.0.0.post1310; }
+          "$HOME/strumenti/venv-yosys/bin/yowasp-yosys" -V      # the first start compiles it and writes a file: many at once break that file
           bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh "$HOME/aws-fpga-f3"
           git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$HOME/aws-fpga"
           git -C "$HOME/aws-fpga" sparse-checkout set sdk/userspace
@@ -71,7 +72,7 @@ jobs:
       - name: ${{ matrix.command }}
         working-directory: lab/rtl-fpga/cl-v4-clock
         run: |
-          export DEST="$HOME/strumenti" AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" FNXK_BUILD="$HOME/build"
+          export DEST="$HOME/strumenti" AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" FNXK_BUILD="$HOME/build" XCL_BUILD="$HOME/build-exchange" FNX_YOSYS="$HOME/strumenti/venv-yosys/bin/yowasp-yosys"
           source "$DEST/ambiente.sh"
           grep -m1 'model name' /proc/cpuinfo; nproc; verilator --version | grep -F 5.054
           python3 ${{ matrix.command }}

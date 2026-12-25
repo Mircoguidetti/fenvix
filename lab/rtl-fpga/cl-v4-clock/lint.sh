@@ -1,13 +1,13 @@
 #!/bin/bash
 # The whole CL with the clock of the cores apart (the F2 top, the v4 core, the exchange) on the real port list of AWS: no warning may come from
 # our files, the top included.
-# Same filter as cl-v4-exchange/lint.sh: only the files of AWS and the N4 register file may warn.   lint.sh [folder with rtl/]   rc 0 = passed
+# Same filter as cl-v4-exchange/lint.sh: only the files of AWS and the N4 register file may warn.   lint.sh [copy of core-v4-shell/rtl/]   rc 0 = passed
 set -euo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); LAB=$(cd "$HERE/.." && pwd); RTL=${1:-$HERE/rtl}
+HERE=$(cd "$(dirname "$0")" && pwd); LAB=$(cd "$HERE/.." && pwd); RTL=${1:-$LAB/core-v4-shell/rtl}
 AWS=${AWS_FPGA_CL:-$(bash "$LAB/fase3/f2/prendi_aws_cl.sh")}
 source "${DEST:-/home/claude/strumenti}/ambiente.sh"
 case "$(verilator --version)" in "Verilator 5.054"*) ;; *) echo "ERROR: Verilator 5.054 is needed" >&2; exit 1;; esac
-python3 "$HERE/make_rtl.py" --check >&2; python3 "$HERE/make_clock.py" --check >&2
+python3 "$HERE/make_rtl.py" --check >&2; python3 "$LAB/core-v4-shell/aws/make_clock.py" --check >&2
 mapfile -t FILES < <(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import make_rtl; print("\n".join(make_rtl.cl_files(sys.argv[2])))' "$HERE" "$RTL")
 LOG=$(mktemp); trap 'rm -f "$LOG"' EXIT
 for CROSSING in 1 0; do
