@@ -31,6 +31,8 @@ ZERO_START = EARLY, '    if images:\n        valori', '    if False:\n        va
 LOST = PROGRAM, "    if not images:\n        return doc\n", '    return doc\n'
 ATTACH = 'program_images.attach(doc, fr.images, fr.derivati)'
 ATTACH_ON_DISK = '            doc = program_images.attach(doc, images, derivati)\n'
+WITHOUT = "    doc = dict({k: x for k, x in doc.items() if k not in ('immagini', 'derivati', 'loadable')}, isa=doc['isa'] % 100)\n"
+TAKE, FIRST = '    {0}, images = {0}.take_images()', '; images = dict(list(images.items())[:1])'
 STALE = IMAGES, '    for n, v in new.items():\n', '    for n, v in ():\n'
 
 # name: (changes, [(proof, text that it must say)])
@@ -70,10 +72,11 @@ FAULTS = {
     'the word of an early register is cut to 8 bits': ([(EARLY, "['init'] = valori[nomi[i]]", "['init'] = valori[nomi[i]] & 0xFF")], [('circuits second_partition', 'at cycle 0 it is not the word that the memory has there')]),
     'the compiler stops with words wider than 16 bits': ([(MORTI, '    if q.images:\n', "    if q.images and any(d['w'] > 16 for d in x['memorie'].values()):\n        raise ErroreCompila4('too wide')\n    if q.images:\n")], [('circuits wide', 'too wide')]),
     # the two compilers of before, that the change 2 opens too
-    'compila_fpga.py with 1 FPGA loses the contents': ([(PHASE2, '        doc = program_images.attach(doc, images, [])\n        program_images.check(doc, f, images, {})\n', '')], [('values 1', 'phase2 source 1 0 0 0 0')]),
-    'compila_fpga.py with 2 FPGAs loses the contents': ([(PHASE2, '    doc = program_images.attach(doc, images, derived.cones(f, letture) if images else [])\n    program_images.check(doc, f, images, letture)\n', '')],
-                                                        [('values 2', 'phase2 source 2 (68|0) 0 0 0')]),
-    'compila_v2.py loses the contents': ([(PHASE3, '    doc = compila_fpga.program_images.attach(doc, images, [])\n    compila_fpga.program_images.check(doc, fnx, images, {})\n', '')], [('values 1', 'phase3 source 1 0 0 0 0')]),
+    'compila_fpga.py with 1 FPGA loses the contents': ([(PHASE2, '        program_images.check(doc, f, images, {})\n', '    ' + WITHOUT)], [('values 1', 'phase2 source 1 0 0 0 0'), ('circuits two', 'compila_fpga.py, 1 FPGA, A, python')]),
+    'compila_fpga.py with 2 FPGAs loses the contents': ([(PHASE2, '    program_images.check(doc, f, images, letture)\n', WITHOUT)], [('values 2', 'phase2 source 2 (68|0) 0 0 0'), ('circuits two', 'compila_fpga.py, 2 FPGAs, A, python')]),
+    'compila_v2.py loses the contents': ([(PHASE3, '    compila_fpga.program_images.check(doc, fnx, images, {})\n', WITHOUT)], [('values 1', 'phase3 source 1 0 0 0 0'), ('circuits two', 'compila_v2.py, A, python')]),
+    'compila_fpga.py takes only the first image': ([(PHASE2, TAKE.format('f'), TAKE.format('f') + FIRST)], [('circuits two', r'compila_fpga.py, 1 FPGA, A, python(.|\n)*compila_fpga.py, 2 FPGAs, A, python')]),
+    'compila_v2.py takes only the first image': ([(PHASE3, TAKE.format('fnx'), TAKE.format('fnx') + FIRST)], [('circuits two', 'compila_v2.py, A, python')]),
     # who does not know
     'the reader of version 0 lets images through': ([('fase1/fnxir/fnx.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx.leggi_testo 100: did not stop')]),
     'the reader of version 2 lets images through': ([('n5-clock/fnxir2/fnx2.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx2.leggi_testo 102: did not stop')]),
@@ -143,6 +146,18 @@ def tree_with(changes, tree, folder):
             h.write(text.replace(old, new))
 
 
+def texts(names, tree):
+    """the texts to change that are not in the tree: known before the first proof, not half way"""
+    out = []
+    for name in names:
+        for path, old, _new, *times in FAULTS[name][0]:
+            with open(os.path.join(tree, 'lab', 'rtl-fpga', path), encoding='utf-8') as h:
+                n = h.read().count(old)
+            if n != (times or [1])[0]:
+                out.append(f'{name}: {path} has {n} times {old!r}')
+    return out
+
+
 def proof(what, tree, base, work, pico, folder, graft=()):
     """what a proof says"""
     kind, *names = what.split()
@@ -189,6 +204,9 @@ def main():
     k, n = map(int, a.part.split('/'))
     names = [x for x in mine if not a.names or any(y in x for y in a.names)][k - 1::n]
     a.scratch = a.scratch or os.path.dirname(a.tree)            # links only work inside the same disk
+    lost = texts(names, a.tree)
+    if lost:
+        raise SystemExit('\n'.join(lost))
     missed = 0
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         for name, (wrong, seconds) in zip(names, pool.map(lambda x: one(x, a), names)):

@@ -5,7 +5,7 @@
 Reads WORK/CIRCUIT/v0.fnx and the traces. Every program is written on disk and read back. With 2 FPGAs the division is made at random, with the
 first seed that puts a memory and somebody who needs its word on different FPGAs: only then a read is moved ahead. If the compiler has the batches
 (`--exchange`), once more with 2 FPGAs and the schedule that sends early, in memory and on disk, and a circuit with a `road` with the options that it asks
-for. Prints one line of JSON."""
+for. Then the two compilers of before, that change 2 opens too: compila_fpga.py with 1 and 2 FPGAs, compila_v2.py. Prints one line of JSON."""
 import json
 import os
 import random
@@ -20,10 +20,13 @@ TREE = os.path.join(os.path.abspath(sys.argv[1]), 'lab', 'rtl-fpga')
 sys.path[:0] = [os.path.join(TREE, 'compilatore-v4')]
 import percorsi  # noqa: E402, F401
 import compila4 as C  # noqa: E402
+import compila_fpga  # noqa: E402
 import dividi_fpga as DF  # noqa: E402
 import fnx  # noqa: E402
 import modello_rif as M  # noqa: E402
 import veloce  # noqa: E402
+sys.path.append(os.path.join(TREE, 'fase3', 'programmi'))
+import compila_v2  # noqa: E402
 
 NO_BATCHES = '--no-batches' in sys.argv
 
@@ -82,6 +85,32 @@ def early_sends(f, c, here, want, traces, seeds=40):
             continue
         errors += [f'{name}, {k}: {v}' for k, v in compare(q, tr, False).items()]
     return [f'{F} FPGA, --exchange: {e}' for e in errors]
+
+
+def older(f, want, traces, seeds=40):
+    """the same circuit through the two compilers of before; with 2 FPGAs, divided so that at least `want` reads are moved ahead -> errors"""
+    errors = []
+
+    def two():
+        best = None
+        for s in range(seeds):
+            r = compila_fpga.compila_fpga(f, 2, k=4, divisione=lambda g, s=s: DF.dividi_fpga(g, 2, a_caso=random.Random(s)))
+            n = len(r[0].get('derivati', ()))
+            best = max(best or (n, r), (n, r), key=lambda x: x[0])
+            if n >= want:
+                return r
+        errors.append(f'compila_fpga.py, 2 FPGAs: {best[0]} early reads, expected {want}')
+        return best[1]
+    for road, build in (('compila_fpga.py, 1 FPGA', lambda: compila_fpga.compila_fpga(f, 1, k=4)), ('compila_fpga.py, 2 FPGAs', two),
+                        ('compila_v2.py', lambda: compila_v2.compila(f, k=4))):
+        doc, prog, _info = build()
+        p = M.Programma(doc, prog, images=True)
+        for name, tr, put in traces:
+            try:
+                errors += [f'{road}, {name}, {k}: {v}' for k, v in compare(put(p), tr, False).items()]
+            except M.ErroreModello as e:
+                errors.append(f'{road}, {name} refused: {e}')
+    return errors
 
 
 def runner(p, Machine):
@@ -145,6 +174,7 @@ def prove(name, work, cycles):
             return p
         traces.append(('B', b, second))
     out['errors'] += early_sends(f, c, here, min(c.early or 1, out['early']), traces)
+    out['errors'] += older(f, min(c.early, 1), traces)
     if out['early'] < c.early:
         out['errors'].append(f'{out["early"]} early reads, expected {c.early}')
     return out

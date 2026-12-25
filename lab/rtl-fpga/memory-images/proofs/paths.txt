@@ -30,8 +30,8 @@ traduttore-radice/casi/ aside never: tools of past reviews, with an evaluator of
 
 # compilers
 fase2/compilatore/program_images.py open values1 values2 uvm1 lane
-fase2/compilatore/compila_fpga.py open uvm1 uvm2
-fase3/programmi/compila_v2.py open values1 values2
+fase2/compilatore/compila_fpga.py open values1 values2 circuits uvm1 uvm2
+fase3/programmi/compila_v2.py open values1 circuits
 compilatore-v4/fronte.py open values1 values2
 compilatore-v4/compila4.py open values1 values2 circuits
 lane-compiler/compile_lane.py open lane

@@ -5,7 +5,7 @@
 #   g4 small|big           g4/prova_g4.sh of the UVM branch, joined to the rest
 #   host ARGUMENTS         host-v4/tests/ARGUMENTS of its branch, joined to the rest, with the changes 4, 5, 6 and host-v4.patch too
 # The commits of the day are here:
-COMMON=a8ba0a59; COMPILER=b2678344; UVM=d7b3bbf4; HOST=484d4f48; APPLY="1 2 3"
+COMMON=c09ba66b; COMPILER=63b83e15; UVM=d7b3bbf4; HOST=484d4f48; APPLY="1 2 3"
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); export FNX_STRUMENTI=${FNX_STRUMENTI:-$HOME/strumenti}; T=${RUNNER_TEMP:-/tmp}/graft; L=$T/lab/rtl-fpga
 kind=$1; shift

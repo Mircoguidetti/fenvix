@@ -2,8 +2,8 @@
 compilatore-v4/test_batches.py open batches
 lavori-lanciabili/faults_probe.py aside never: it stops at any file that is not FNXM 2, and the version with images is 102
 lavori-lanciabili/memory_check/early_reads.py aside never: the experiment that found the early reads starting from 0; it puts the four words into the interpreter by hand
-lr10-all-cores/build_3x3.sh aside never: it compares files with cmp
-lr10-all-cores/build_lr10.sh aside never: it compares files with cmp
-lr10-all-cores/moved.py aside never: it counts the differences between two programs and runs nothing
-lr10-all-cores/random_states.py aside never: it writes registers of a saved state by name; the program comes from compila4.py through the closed door
-lr10-all-cores/states.py aside never: it reads the names of a saved state; its circuit comes from the closed door `fnx.leggi_testo`
+lr10-all-cores/build_3x3.sh aside never: it converts and compiles one fixed chip, and stops if the sha256 of a file is not the saved one
+lr10-all-cores/build_lr10.sh aside never: it converts and compiles one fixed chip, and stops if the sha256 of a file is not the saved one
+lr10-all-cores/moved.py aside never: it counts what has changed in a saved run, from the names in the program, and runs nothing
+lr10-all-cores/random_states.py aside never: it calls esegui_grande.py, whose circuit and program come from the closed doors
+lr10-all-cores/states.py aside never: it makes random states with the interpreter; its circuit comes from the closed door `fnx.leggi_testo`
