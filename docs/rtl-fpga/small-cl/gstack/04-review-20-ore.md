@@ -10,4 +10,7 @@
 | 2 | revisore esterno, quelle correzioni | 0 / 0 / 0 / 2, **pulito** | una coda che non si può contare si scrive e non fa scartare una sintesi già pagata (caso `coda_ignota`) |
 | 3 | gstack `review` completa, programma delle 20 ore | 3 rilievi senza voto nella scala nostra (li conto medi) | se la preparazione fallisce si salva lo stesso com'era la macchina (scheda, driver, messaggi del sistema); il segnaposto dei conti; i messaggi mai visti in una prova sono segnati |
 | 3 | revisore esterno, programma delle 20 ore e costi | 0 / 0 / 1 / 5, **pulito** | uno scambio che non si spegne, o una scheda persa, dopo un giro disturbato dal computer è sempre un fallimento, con la sua prova; corretti anche i cinque bassi |
-| 4 | @GIRO4@ | | |
+| 4 | revisore esterno nuovo, tutte le correzioni | 0 / 0 / 0 / 2, **pulito** | una coda corta poteva restare fuori dalla riga dei rapporti, che elenca al massimo quattro forme: adesso se i core elencati non sono tutti il file non passa (caso `coda_nascosta`); la colonna dei costi "contate" è stata rifatta contando anche le scritture |
+| 5 | revisore esterno nuovo, la correzione del conto delle code | 0 / 0 / 1 / 1, **pulito** | il medio era nella prova: la coda corta non era davvero nascosta. Corretta (64 posti): con il codice di prima il circuito sbagliato passa, con quello di adesso no. Il basso resta scritto: nessuna prova controlla che la riga letta sia quella intera e non quella tagliata a 300 caratteri |
+
+Una scelta dichiarata: se Vivado dà un altro nome al puntatore di una coda, quella coda si scrive come non contata e il file passa lo stesso. In quel caso la protezione è la misura riletta nei sorgenti prima della sintesi.

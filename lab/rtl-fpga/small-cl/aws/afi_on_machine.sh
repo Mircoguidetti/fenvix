@@ -68,10 +68,13 @@ afi_prove() { # after the reports. Every reason is written; one is enough to lea
   grep -q '^FNX|taglia_costruita|' $LOG || why+="la taglia del circuito finito non è stata contata; "
   # the queue of the sends is counted too, core by core: a shorter one loses messages. A core where it cannot be read (another name given by Vivado) is only written:
   # the size was written and read again in fnx4_sizes.vh before the build. Where Vivado has put the mailbox changes no value
-  q=$(sed -n 's/^FNX|forma_costruita|.*|contati: //p' $LOG | tail -1 | tr ';' '\n' | sed -nE 's/^ *([0-9]+) core con coda ([0-9?]+) in .*/\2 \1/p')
+  # The line names four forms at most: cores left out of it have not been read by anybody, and that does refuse the file
+  q=$(sed -n 's/^FNX|forma_costruita|.*|contati: //p' $D/rapporti.out 2>/dev/null | tail -1 | tr ';' '\n' | sed -nE 's/^ *([0-9]+) core con coda ([0-9?]+) in .*/\2 \1/p')
   [ -n "$q" ] || why+="la coda degli invii del circuito finito non è stata contata; "
   n=$(awk -v w=$FNX_CODA '$1 != w && $1 != "?" { n += $2 } END { print n + 0 }' <<<"$q")
   [ "$n" = 0 ] || why+="la coda degli invii non è di $FNX_CODA posti in $n core del circuito finito; "
+  n=$(awk '{ n += $2 } END { print n + 0 }' <<<"$q")
+  [ -z "$q" ] || [ "$n" = $((FNX_CORE_X * FNX_CORE_Y)) ] || why+="la coda degli invii è scritta solo per $n core su $((FNX_CORE_X * FNX_CORE_Y)); "
   n=$(awk -v w=$FNX_CODA '$1 == w { n += $2 } END { print n + 0 }' <<<"$q")
   [ "$n" = $((FNX_CORE_X * FNX_CORE_Y)) ] || dice "afi_coda|contata di $FNX_CODA posti in $n core su $((FNX_CORE_X * FNX_CORE_Y)): sugli altri vedi forma_costruita"
   bad=$(grep -E '^FNX\|rapporti_errore\|(taglia|passaggio|instradamento|clk_core|clk_main_a0)\|' $LOG | cut -d'|' -f3- | cut -c1-120 | tr '\n' ' ')
