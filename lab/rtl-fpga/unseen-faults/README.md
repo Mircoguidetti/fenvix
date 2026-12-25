@@ -1,0 +1,42 @@
+# unseen-faults: which faults change something in the chip, and tests from random states that see them
+
+What was proven and what was not: `docs/rtl-fpga/unseen-faults/RISULTATI.md` (Italian). Plan, seeds and target fixed before measuring: `PIANO.md` there.
+The chip, its conversion, the compiler and the engine model are those of `../lr10-program` and `../lr10-all-cores`, used as they are. Everything heavy stays in
+`/tmp/lr10p` (`W`); here only scripts, logs and lists (`results/`).
+
+## The one command for a compiled chip
+```
+bash hard_states.sh OUT PROGRAM.fnxm CHIP.fnx STATES JOBS [--removed NAME.tolti.txt] [--faults LIST]
+```
+Every state has all the registers, inputs and memories written again; after one cycle every register, output and memory word of the compiled program is
+compared with the chip. Exit 0 only if all the pieces were compared to the end and are equal. For lr10 in its final form change the two files and nothing else:
+CHIP is the chip given to the compiler, with the list of what the compiler removed. If the program reads memories one cycle early (registers `anticipa/...`) CHIP must
+be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says so by stopping with "not in the chip: anticipa/...".
+
+| File | What it does |
+| --- | --- |
+| `hard_states.cpp`, `.sh`, `merge.py` | the command above; the engine is `../lr10-program/run_model.cpp`, included as it is |
+| `chip.h` | FNX-IR interpreter in C++; `check_interpreter.py` compares it with the one of the project |
+| `states.h` | how the states are made: `uniform`, `mixed`, `paths:N` (the one used, N = 1000), `run:FILE` (a real run from the reset) |
+| `cone.h` | quick answer for a fault at a state; only proposes, the engine confirms |
+| `pick_faults.py` | lists of faults, or one changed program |
+| `fault_effect.py` (z3), `fault_effect_2.py` (bits and CaDiCaL) | can the fault change anything in one cycle, from any state? Two ways that share no code |
+| `witness_states.py`, `check_witnesses.sh` | the states found by the first way, in the engine |
+| `verdicts.py`, `verdicts.awk` | one answer per fault and the share that counts; two counts written apart |
+| `old_tests.sh` | what the tests of `lr10-all-cores` see of the same list |
+| `wild_program.py`, `sw/wild.S` | a program of random instructions in user and supervisor mode, to reach odd states from the reset |
+| `check_lr10.sh`, `.github/workflows/unseen-faults.yml` | the command on lr10 in four pieces, with 20 faults as counter-test |
+| `test_hard_states.sh`, `test_solvers.sh`, `test_compile_sh.sh` | each of the above fails when an error is put in on purpose |
+
+## By hand, on the 3x3 (4 CPUs)
+```
+bash ../installa.sh; bash ../lr10-all-cores/setup.sh; bash ../lr10-all-cores/build_3x3.sh
+python3 -m venv /tmp/z3env; /tmp/z3env/bin/pip install --only-binary :all: z3-solver==5.5.0 python-sat==1.9.dev27
+P=/tmp/lr10p/3x3/all.fnxm; C=/tmp/lr10p/3x3/all.lavoro/chip.fnx; O=/tmp/lr10p/hard
+bash hard_states.sh $O/exam $P $C 20000 4 --faults results/exam.list                       # 4 minutes
+/tmp/z3env/bin/python fault_effect.py $P results/exam.list $O/exam-1 --jobs 4              # an hour
+/tmp/z3env/bin/python fault_effect_2.py $P results/exam.list $O/exam-2.txt --jobs 4        # 2 minutes
+python3 -I verdicts.py results/exam.list $O/exam-1.txt $O/exam-2.txt $O/exam.txt
+bash check_witnesses.sh results/exam.list $O/exam-1 $O/exam-shown.txt
+bash test_hard_states.sh; bash test_solvers.sh results/old.list results/training-and-old-states.txt; bash test_compile_sh.sh
+```
