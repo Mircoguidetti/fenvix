@@ -32,6 +32,8 @@ OWNERS = [('fase1/test', 'test_lettore.py'), ('n5-clock/fnxir2', 'test_fnx2.py')
 
 def run(command, folder, out):
     """(exit code, last line)"""
+    if not os.path.isdir(folder):
+        return 1, f'the tree has no folder {folder}'
     with open(out, 'w', encoding='utf-8') as h:
         code = subprocess.run([sys.executable, *command], cwd=folder, stdout=h, stderr=subprocess.STDOUT).returncode
     with open(out, encoding='utf-8', errors='replace') as h:
