@@ -94,6 +94,14 @@ Le misure (core, posti, lotti, corsie) **si leggono dai registri 18-20 e dalla m
 - **le letture si credono in un punto solo**: un registro tutto a 1 non si crede mai, nemmeno se torna uguale molte volte: si rilegge al più 8 volte e poi è un errore ("load its AFI again"). Un registro della macchina che vale davvero 32 bit a 1 si legge con il DMA, che lo dà con 32 zeri sopra; 64 bit a 1 nei core non esistono, quindi sono un errore. Se il blocco farebbe finire il conto 0x0C proprio su tutti 1 (una volta ogni 2^32 parole), parte anche una parola innocua in più, uno 0 nel registro degli errori, che lo scavalca. Resta un caso: se il conto è **già** a tutti 1 quando il programma apre la scheda, il caricamento dà l'errore anche se la scheda è sana, e ricaricare l'AFI lo toglie. Può lasciarlo così solo un programma che non è questo, o un blocco andato perso in parte. Il conto delle riletture, se una scheda non ha risposto, è "non si sa" fino alla chiusura, non un numero più basso. La sessione letta da `fnxs_turn_on` resta fuori: se è persa, la sessione nuova è 1, e gli anelli sono già azzerati con lo scambio fermo;
 - durante un DMA i segnali aspettano: se ne arriva uno, il driver ferma il motore a metà e dice ETIMEDOUT (`libxdma.c`).
 
+**L'orologio dei core (E3, sul ramo comune dal 25/12/2026).** Il ponte e i core hanno un orologio loro, diverso da quello delle porte (`contratti/CL.md` §2). Il circuito non chiede all'host di togliere un reset, ma chiede queste cose:
+- quando si apre, si legge 0x34 finché l'orologio c'è, al più 1 ms. Se due FPGA dicono frequenze diverse è un errore: non hanno la stessa immagine;
+- dopo ogni lettura con il DMA si legge 0x34. Dopo una scrittura si legge già il conto 0x0C, che sta dalla parte dei core;
+- senza orologio il ponte risponde `0xBAADC1DF` a ogni registro. Un registro che dà quel numero si crede solo se 0x34 dice che l'orologio c'è;
+- se si è perso, l'errore dice quale FPGA è e di ricaricare la sua immagine. Lo scambio ha l'orologio delle porte, quindi la chiusura lo spegne lo stesso.
+
+Il circuito di E2, che ha un orologio solo, dà 0 in 0x34: per l'host vuol dire "niente da guardare". Un orologio che si ferma con il generatore ancora agganciato in 0x34 non si vede: le letture scadono e danno tutti 1, che è un errore.
+
 Vale per **tutte** le FPGA con lo scambio, anche quelle che il programma non usa. Le FPGA aperte possono essere più di quelle del programma, non meno.
 
 **Se `fermo` non arriva** entro 1 s: errore che dice di ricaricare l'AFI. Non lo fa questo programma.

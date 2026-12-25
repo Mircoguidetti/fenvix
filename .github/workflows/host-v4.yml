@@ -77,4 +77,9 @@ jobs:
           grep -m1 'model name' /proc/cpuinfo; nproc; verilator --version | grep -F 5.054
           make -s
           set -o pipefail
-          python3 tests/${{ matrix.command }} 2>&1 | cut -c1-900
+          command="${{ matrix.command }}"
+          if [ "${command#E2 }" != "$command" ]; then   # on the circuit of E2, that has one clock
+            git worktree add -q "$HOME/e2" b1b6b9a1
+            export HOST_V4_CIRCUIT="$HOME/e2/lab/rtl-fpga"
+          fi
+          python3 tests/${command#E2 } 2>&1 | cut -c1-900

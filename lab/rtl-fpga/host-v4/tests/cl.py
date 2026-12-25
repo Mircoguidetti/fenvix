@@ -51,7 +51,7 @@ def library(sizes):
     for name, returns, takes in (('bench_new', V, [I, I, I, I, I, u64, V, I]), ('bench_free', None, [V]), ('bench_wrong', C.c_char_p, [V]), ('bench_config', None, [V, V]),
                                  ('bench_pace', None, [V, I]), ('bench_pass', None, [V, I]), ('bench_stagger', None, [V, I]), ('bench_load_afi', None, [V]), ('bench_count', u64, [V, I]),
                                  ('bench_lengths', C.c_long, [V, V, C.c_long]), ('bench_trouble', None, [V, I, I, I]), ('bench_happened', I, [V]), ('bench_relax', None, [V]),
-                                 ('bench_lose_clock', I, [V, I, C.c_int64]), ('bench_clock_says', None, [V, I, u32]), ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_fail', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, I, u32, u32]), ('bench_lose', None, [V, I, C.c_int64, u64]), ('bench_how_lost', u64, [V, V]), ('bench_late', None, [V, I]), ('bench_scatter', None, [V, u32]), ('bench_pattern', None, [V, u64, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
+                                 ('bench_lose_clock', I, [V, I, C.c_int64]), ('bench_clock_says', None, [V, I, u32, I]), ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_fail', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, I, u32, u32]), ('bench_lose', None, [V, I, C.c_int64, u64]), ('bench_how_lost', u64, [V, V]), ('bench_late', None, [V, I]), ('bench_scatter', None, [V, u32]), ('bench_pattern', None, [V, u64, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
                                  ('bench_fill', I, [V, C.c_int64]), ('bench_fill_at_start', None, [V, C.c_int64]), ('bench_filled', I, [V]), ('bench_die', None, [V, V]),
                                  ('fnx_cl_open', I, [V, V, C.c_char_p]), ('fnx_cl_port', None, [V, V]), ('fnx_cl_close', I, [V, V, C.c_char_p])):
         f = getattr(so, name)
@@ -106,11 +106,11 @@ class Machine:
         self.h, self.v = C.c_void_p(), C.c_void_p()
         self.cl.bench_config(self.b, C.byref(c))
         for f, says, text in self.other_clocks():
-            self.cl.bench_clock_says(self.b, f, says)
+            self.cl.bench_clock_says(self.b, f, says, 0)
             e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
             assert e and text in err.value.decode() and not self.h, f'opening with the clock of FPGA {f} at {says:#x}: {e} {err.value.decode()}'
             assert not self.cl.bench_count(self.b, 3), 'files of the DMA or BAR0 left open'
-        self.cl.bench_clock_says(self.b, 0, 0)
+        self.cl.bench_clock_says(self.b, 0, 0, 0)
         if self.r.random() < .3:                                    # the AFI of another program
             self.cl.bench_identity(self.b, self.r.randrange(self.all), *self.r.choice([(0x464E5832, 0), (0, 2)]))
             e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)

@@ -47,6 +47,7 @@ struct Bench {
     uint32_t n = 0;                                                 // the last N written in FPGA 0
     uint64_t calls = 0, resets = 0, cleaned = 0;                    // cleaned: when the errors of a CL were last cleared, ns
     int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0, refuse = 0, fail = 0;
+    int says_for = 0;                                               // reads, 0: always
     uint32_t says = 0;                                              // the same for the clock of its cores
     uint32_t identity = 0, version = 0;                             // not 0: what the CL of FPGA `other` says it is
     int other = 0;
@@ -75,7 +76,8 @@ struct Bench {
 #ifdef TWO_CLOCKS
     // The clock of the cores, one for each FPGA with a frequency and a phase of its own, as the bench of the circuit does (cl-v4-clock/bench/
     // clock_cores.py): times in ps, every edge up to 1 % early or late. The generator: in reset, or broken, no `locked` and sooner or later no
-    // clock; it is good again 300 cycles after its reset
+    // clock; it is good again 0.1-0.4 ms after its reset (CL.md §2), that here are 400-1,500 cycles
+    uint64_t ready = 400;
     struct Clock { uint64_t shell = 4000, core = 1, stops = 0, locks = 0; double period = 5000; bool runs = true, broken = false; };
     Clock clocks[8];
     void cores_until_shell(int f) {
@@ -83,7 +85,7 @@ struct Bench {
         auto &v = *x[f];
         if (v.mmcm_rst) {
             if (v.locked) c.stops = c.shell;
-            v.locked = 0, c.broken = false, c.locks = c.shell + 300 * 4000;
+            v.locked = 0, c.broken = false, c.locks = c.shell + ready * 4000;
         } else if (!v.locked && !c.broken && c.shell > c.locks) {
             v.locked = 1, c.stops = 0;
             if (!c.runs) c.runs = true, c.core = c.shell - 3999;
@@ -167,6 +169,12 @@ struct Bench {
         }
         bus_from = mem.cycle + 6;
         for (int i = 0; i < 6; i++) step();
+#ifdef TWO_CLOCKS
+        for (int f = 0; f < all; f++) {                             // the generator is ready 0.1 ms later, 0.4 at most (CL.md §2)
+            if (x[f]->locked) clocks[f].stops = 0;
+            x[f]->locked = 0, clocks[f].broken = false, ready = rng.between(400, 1500), clocks[f].locks = clocks[f].shell + ready * 4000;
+        }
+#endif
         for (auto &v : x) v->rst_n = 1;
         for (int f = 0; f < all; f++) mem.p[f] = Memory::Port();    // what the image before was waiting for: the shell ends it
         for (int i = 0; i < 4; i++) step();
@@ -288,7 +296,10 @@ struct Bench {
         if (overtakes) *v = (uint32_t)before;
         if (offset == V4_CL_ID && identity && f == other) *v = identity;
         if (offset == V4_CL_VERSION && version && f == other) *v = version;
-        if (offset == V4_CL_CLOCK && says && f == other) *v = says;
+        if (offset == V4_CL_CLOCK && says && f == other) {
+            *v = says;
+            if (says_for && !--says_for) says = 0;
+        }
         if (offset == V4_CL_WORDS) *v += words_before;
         if (offset == V4_CL_WORDS && late_now) {                    // some looks later they are there; before the last one the host is still for 200 ms
             *v = words;
@@ -546,7 +557,7 @@ int bench_lose_clock(Bench *b, int f, int64_t after) {
     return (void)f, (void)after, 0;
 #endif
 }
-void bench_clock_says(Bench *b, int f, uint32_t v) { b->other = f; b->says = v; }
+void bench_clock_says(Bench *b, int f, uint32_t v, int reads) { b->other = f; b->says = v; b->says_for = reads; }
 void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next blocks sent with the DMA are lost
 void bench_fail(Bench *b, int reads) { b->fail = reads; b->part_gone = false; }           // the next reads with the DMA fail, on a card that is well
 void bench_refuse(Bench *b, int writes) { b->refuse = writes; }     // the next times that the exchange is turned on, one of its registers cannot be written

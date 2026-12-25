@@ -27,7 +27,7 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`. Contract: `docs/rtl-fpga/isa
     python3 tests/loader.py                     # test 1: ours against the Python loader
     python3 tests/runs.py                       # test 2: random sequences on the C++ model of the core, 1-3 FPGAs
     python3 tests/cl.py                         # test 3: random sequences on the whole CL, only from the ports of the shell
-    python3 tests/cl.py --often lost_access     # ... three actions in ten with an access that the shell ends by itself; also dead_state, dead_load, bad_loads, late_words
+    python3 tests/cl.py --often lost_access     # ... three actions in ten with an access that the shell ends by itself; also dead_state, dead_load, bad_loads, late_words, lost_clock
     python3 tests/cl.py --trouble 8             # ... of the things that go wrong in a run, only this one (TROUBLES)
     python3 tests/cl.py --openings 1            # ... an access lost, and a silence of 4 ms, at every point from the opening to the first run (8: one point in 8)
     python3 tests/reset.py                      # test 4: the reset with the exchange full
@@ -41,6 +41,8 @@ The long ones run on free machines of GitHub, one for each line of `github/run.t
 With the sanitizers: `FNXRT_LIB=$PWD/build/tests-asan.so LD_PRELOAD="$(gcc -print-file-name=libasan.so) $(gcc -print-file-name=libubsan.so)"
 PYTHONMALLOC=malloc ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1 python3 tests/loader.py --programs 3 --broken 600`.
 The tests on the CL need `AWS_FPGA` (sdk/userspace of aws-fpga at c0671419) and the sources of the shell (`fase3/f2/prendi_aws_cl.sh`).
+The circuit is the one of this checkout; if it has the two clocks of `cl-v4-clock`, so has the bench. `HOST_V4_CIRCUIT` is the `lab/rtl-fpga` of another
+checkout: the circuit of E2, with one clock, is the one of commit b1b6b9a1.
 `HOST_V4_SOURCES` is another folder with our `src/` and `include/`, for the faults.
 For `runs.py` also `HOST_V4_MODEL=$PWD/build/model-asan.so`. Before `pico.py`: `source /home/claude/strumenti/ambiente.sh` (`installa.sh`).
 Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).

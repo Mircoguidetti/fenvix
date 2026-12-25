@@ -1,9 +1,11 @@
-# one command of tests/ for each machine; the machines start when this file changes
-# started again: corrections of the fifth round of review
-faults.py --part 0 4
-faults.py --part 1 4
-faults.py --part 2 4
-faults.py --part 3 4
+# one command of tests/ for each machine; the machines start when this file changes. "E2": on the circuit of commit b1b6b9a1, with one clock;
+# the others on the circuit of this checkout
+faults.py --part 0 6
+faults.py --part 1 6
+faults.py --part 2 6
+faults.py --part 3 6
+faults.py --part 4 6
+faults.py --part 5 6
 cl.py --openings 4 --first 0
 cl.py --openings 4 --first 1
 cl.py --openings 4 --first 2
@@ -13,7 +15,12 @@ map.py --change --part 1 2
 cl.py --sequences 100 --first 200000
 cl.py --sequences 100 --first 200100
 cl.py --sequences 100 --first 210000 --often lost_access
+cl.py --sequences 60 --first 220000 --often lost_clock
 reset.py --cases 24
 runs.py --sequences 3000 --first 210000
 map.py
 loader.py
+E2 cl.py --sequences 100 --first 230000
+E2 cl.py --sequences 100 --first 230100
+E2 reset.py --cases 24
+E2 map.py

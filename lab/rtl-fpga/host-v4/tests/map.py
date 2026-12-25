@@ -469,12 +469,15 @@ def group_clock():
             c, h = cl.Config(), C.c_void_p()
             b.bench_config(m, C.byref(c))
             for says, text in ((said, lost), (2000 << 16, 'the clock of its cores is not there: load its AFI again')):
-                b.bench_clock_says(m, 0, says)
+                b.bench_clock_says(m, 0, says, 0)
                 e = b.fnx_cl_open(C.byref(h), C.byref(c), why)
                 assert e and text in why.value.decode(), f'opened with {says:#x} in 0x34: {e} {why.value.decode()}'
-            b.bench_clock_says(m, 0, 0)
             b.bench_load_afi(m)
-            x.m.open()                                              # the clock is not there at once: the opening waits for it
+            b.bench_pace(m, 4)
+            b.bench_clock_says(m, 0, 2000 << 16, 5)                 # the clock is not there at once: the opening waits for it
+            e = b.fnx_cl_open(C.byref(x.m.h), C.byref(c), why)
+            assert not e, f'opened just before the clock is there: {e} {why.value.decode()}'
+            x.m.opened()
             x.s.rt = lib.Rt(x.s.name, x.m.backend)
             x.s.load()
             x.s.run(3, 0)
@@ -484,10 +487,10 @@ def group_clock():
         x.m.shut()
         c, h = cl.Config(), C.c_void_p()
         x.m.cl.bench_config(x.m.b, C.byref(c))
-        x.m.cl.bench_clock_says(x.m.b, 1, 2250 << 16 | 1)
+        x.m.cl.bench_clock_says(x.m.b, 1, 2250 << 16 | 1, 0)
         e = x.m.cl.fnx_cl_open(C.byref(h), C.byref(c), why)
         assert e and re.search(r'run at 2250 tenths of MHz, those of slot \d at 2000: they are not the same AFI', why.value.decode()), why.value.decode()
-        x.m.cl.bench_clock_says(x.m.b, 0, 0)
+        x.m.cl.bench_clock_says(x.m.b, 0, 0, 0)
         x.m.open()
 
 
