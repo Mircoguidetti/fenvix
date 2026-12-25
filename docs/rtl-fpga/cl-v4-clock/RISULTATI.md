@@ -40,7 +40,7 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 | gli **script veri del kit** leggono i vincoli per nome, e la frequenza del circuito, del registro 0x34 e dei vincoli è quella chiesta | `prova_clock.py`: 2 circuiti giusti, 16 errori apposta tutti visti; 9 kit: quello di oggi e uno con un altro nome accettati, 7 diversi rifiutati |
 | i rapporti misurano i due clock separati | `prova_rapporti.py`: 29 errori apposta, 29 visti |
 | la regola del 95 % | `regola.py --prova` passa, la tabella del piano è la stessa |
-| lo scambio con un clock solo, come prima | tutte le prove di `cl-v4-exchange/` passano (`results/one_clock.txt`), con `space.py` e i guasti nei file veri di `cl-v4-merge/`. I 169 guasti dello scambio sono **IN CORSO**: 36 provati, 36 visti |
+| lo scambio con un clock solo, come prima | tutte le prove di `cl-v4-exchange/` passano (`results/one_clock.txt`), con `space.py` e i guasti nei file veri di `cl-v4-merge/`. I guasti dello scambio rifatti: 165 messi, **165 visti**; altri 4 non cambiano niente e non si devono vedere |
 
 ## 2. Quanto costa
 **Spazio** (Yosys, STIMATO per Vivado): 2.950 LUT e 2.914 registri per FPGA, cioè lo 0,23 % delle LUT della VU47P, come 1,5 core. Nessuna Block RAM e nessuna URAM. In più un generatore di clock. Il percorso più lungo del passaggio è più corto di quello del core. Con il passaggio spento non resta niente.
