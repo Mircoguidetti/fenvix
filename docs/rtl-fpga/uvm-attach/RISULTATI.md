@@ -9,7 +9,7 @@
 | Fermarsi e ripartire cambia qualcosa? | **No**, neanche fermandosi a ogni ciclo |
 | I guasti nel collegamento si vedono? | **Non tutti:** 104 su 128. Gli altri 24 sono dati sbagliati, o pacchetti scambiati fra due core (sezione 4) |
 | Quanto costa UVM da solo? | con 22 agenti **1,29 µs per ciclo** qui, **2,29** riportati alla macchina di ieri, contro i 10,5 della regola prudente di ieri |
-| Con un motore a 5,5× si arriva a 4×, banco compreso? | **Sì sulla carta** fino a 14 agenti. **Con 22 è in bilico:** 4,06-5,87, e 3,99 se si prende il peggio di ogni misura |
+| Con un motore a 5,5× si arriva a 4×, banco compreso? | **Sì sulla carta** fino a 14 agenti. **Con 22 è in bilico:** 4,06-5,87, ma scende a 3,9-4,0 nei casi più sfavorevoli (sezione 6) |
 | E con il motore di oggi? | **Non è provato con nessuna stima.** Con la vecchia (2,7-3,4 volte Verilator) è no anche con un agente; con la più alta delle nuove (4,8) resta aperto. Il motore deve fare almeno 4,89× con un agente e 5,40× con 22 |
 
 **Questo lavoro da solo non prova il 4×:** toglie il dubbio più grosso sul costo di UVM, ma il motore qui è un modello. Il conto usa la velocità vera di Verilator su lr10, 19,96 kHz, misurata il 25/12.
@@ -108,7 +108,8 @@ Le difese sono tre: un tempo massimo di attesa dai due lati; numero, ciclo e som
 | 22 | 1,25 [1,12-1,31] | 1,29 [1,18-1,34] | **2,29** [2,08-2,38] | 1,79; 0,83 |
 
 - **(b), il costo che faceva paura, non c'è.** In `uvm-packets`, con chip e UVM nello stesso programma, la differenza fra due corse dava 10,5 µs con 22 agenti, contro 1,8 di lavoro vero: Verilator risvegliava processi di UVM a ogni passo. Qui il chip gira fuori, e tutto il programma UVM costa solo il 4-13% più del lavoro alle fermate (mediane).
-- **La correzione.** Il costo del banco di oggi e della logica l'abbiamo misurato ieri su un'altra macchina. Lo stesso programma ("UVM da solo", 22 agenti) lì costava 0,82-0,83 µs per ciclo e qui 0,46: questa macchina è 1,77 volte più veloce. La regola scritta nel piano prima di misurare dice di moltiplicare i nostri tempi per 1,77, ed è quella che entra nel conto.
+- **La correzione.** Il costo del banco di oggi e della logica l'abbiamo misurato ieri su un'altra macchina. Lo stesso programma ("UVM da solo", 22 agenti) lì costava 0,83 µs per ciclo e qui 0,47 (mediane): questa macchina è 1,77 volte più veloce. La regola scritta nel piano prima di misurare dice di moltiplicare i nostri tempi per 1,77, ed è quella che entra nel conto.
+  Sono 20 ripetizioni, metà prima e metà dopo le corse: le prime 10 davano 1,81, le altre 1,74. Con 1,81 il caso a 22 agenti sarebbe 4,03-4,05 invece di 4,04-4,06.
   La registrazione rifatta qui è lunga 506.137 cicli e 57.799 operazioni, quella di ieri 506.580 e 57.863: differiscono dello 0,1%.
 - Il tempo del modello non dice niente sulla velocità del motore e non lo riportiamo.
 
@@ -149,7 +150,7 @@ Ogni casella ha un numero basso, dove anche Verilator può usare i pacchetti con
 Nella seconda tabella c'è il numero di mezzo, e se si arriva a 4× e a 2,45× (il pareggio chiesto a `uvm-packets`).
 
 - **A 5,5× il 4× c'è, ma con 22 agenti è in bilico.** UVM costa 2,29 µs e può costarne al massimo 2,54. Il rapporto fra le due macchine è 1,77 sulle mediane, ma sulle singole ripetizioni va da 1,50 a 1,92: con 1,92 e la ripetizione più alta di UVM viene **3,99**. Con il vecchio 9,27 kHz il limite era circa 5,5 µs.
-- **Le macchine sono tre.** I 19,96 kHz sono di un server AWS, il banco di oggi è della macchina di ieri, UVM è di questa. Quanto costerebbero UVM e il banco su quel server non è misurato. Senza correzione, cioè con UVM veloce come qui, con 22 agenti il numero più basso è 4,31; se però Verilator pagasse i pacchetti come qui e noi come ieri, sarebbe 3,98.
+- **Le macchine sono tre.** I 19,96 kHz sono di un server AWS, il banco di oggi è della macchina di ieri, UVM è di questa. Quanto costerebbero UVM e il banco su quel server non è misurato. Senza correzione, cioè con UVM veloce come qui, con 22 agenti il numero più basso è 4,31; se però Verilator pagasse i pacchetti come qui e noi come ieri, sarebbe 3,98. Le due cose insieme darebbero 3,89.
 - **Il motore più lento che basta** è 4,89× con un agente e 5,40× con 22. Contiene il 15% di rallentamento che `uvm-packets` stima per la logica, non misurato.
 - **Dove siamo con il motore, tutto STIMATO** (`../lavori-lanciabili/STRADA-5.5x-25-12.md`): oggi 3,1-3,4× con la stima vecchia dello scambio e 3,7-4,8× con la nuova. La strada consigliata dà 4,3-5,4× a 229,9 MHz, il clock più alto ottenuto, e 4,7-5,6× a 250 MHz, **mai ottenuto**. Quindi con 22 agenti il 4× chiede quasi tutto quello che quella strada promette nel caso migliore.
 - **Dove guadagnare in UVM, se servirà:** quasi tutto il tempo è lavoro alle fermate, cioè leggere per nome i posti degli anelli, controllarli e dare le operazioni allo scoreboard. Non l'abbiamo ancora alleggerito.
@@ -184,3 +185,4 @@ Nella seconda tabella c'è il numero di mezzo, e se si arriva a 4× e a 2,45× (
 | 2, correzioni | NON pulito: 0 critici, 1 alto, 2 medi, 3 bassi (`gstack/06`) | pulito: 0 critici, 0 alti, 2 medi, 2 bassi (`gstack/07`) | l'alto: la prova con UVM congelato restava appesa. I pacchetti scambiati fra due core sono provati e scritti come scoperti |
 | 3, correzioni | **pulito**: 0 critici, 0 alti, 1 medio, 2 bassi (`gstack/08`) | lo stesso, revisore nuovo che riceve solo file e domanda | il confronto con il modello guarda anche i registri che nessuno scrive; la stima di oggi del motore è 3,37 e non 3,4 |
 | 4, risultati | **pulito**: 0 critici, 0 alti, 2 medi, 3 bassi (`gstack/09`) | **pulito**: 0 critici, 0 alti, 4 medi, 5 bassi (`gstack/10`) | il conto a 4× è scritto più prudente (con 22 agenti è in bilico, tre macchine diverse, stime nuove del motore, pareggio a 2,45×); guasti del collegamento e prova con il modello rifatti con il programma corretto |
+| 5, correzioni e numeri finali | **pulito**: 0 critici, 0 alti, 0 medi, 3 bassi (`gstack/11`) | lo stesso, revisore nuovo che riceve solo file e domanda | tre frasi, con il testo proposto dal revisore |
