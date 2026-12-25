@@ -90,7 +90,7 @@ FAULTS = [
     ('a path inside a bound module not seen', B, 'if x.get(\'type\') in (\'VARXREF\', \'FUNCREF\', \'TASKREF\')\n                    for w', "if x.get('type') in ('FUNCREF',)\n                    for w",
      'binds', 'WRONG: 25 binds'),
     ('a label of an enum not seen', B, 'inner, todo = self.labels(m), list(children(m))', 'inner, todo = set(), list(children(m))', 'binds', 'WRONG: the reason'),
-    ('the assertions of a macro not seen', B, "[V._verilator(), '-E', '--timing', '--assert', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
+    ('the assertions of a macro not seen', B, "[V._verilator(), '-E', '--timing', '--assert', '-Wno-fatal', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
     ('the copy not read with the wrapper', B, '    if wrapper:\n', '    if False:\n', 'binds', 'WRONG'),
 ]
 
