@@ -20,8 +20,10 @@ struct FnxgName {
     const char *engine;                 // name in the .fnxm file
     int memory, width, left, right;     // left, right: the packed range, for bits and slices (-1, -1: none allowed)
     int first, last, reversed;          // memories: the declared range; reversed: word `last` is entry 0 of the engine
+    int blocking;                       // the chip writes it with `=` at the edge: right after it the new value is read
     const char *no_write;               // why a write must stop, nullptr if it may be done
-    const char *note;                   // said once for each chip when a register with it is written, nullptr if nothing
+    const char *note;                   // warnings, one on each line, each said once for each chip when a register with it is
+                                        // written; nullptr if none
 };
 // moment(): 0 between two edges, 1 an edge of the clock that the wrapper has not seen yet, 2 after it and before the `<=`;
 // refresh(): the outputs and the copies of registers from the engine again; stop(text): $fatal. They are functions that the

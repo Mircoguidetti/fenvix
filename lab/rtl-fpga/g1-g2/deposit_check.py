@@ -65,13 +65,8 @@ def _inside(n):
         todo += _children(x)
 
 
-def kept_cases(chip, top, places):
-    """places: where the `case` of each full_case that the converter keeps is (programma.fewest_kept). With a value that no
-    branch has, the engine takes the last branch and the simulator none. -> [(paths of the variables in the selector and in the
-    labels, in every instance; the values that have a branch, or None if it is not one variable compared with constants)], from
-    Verilator's tree of the chip; or None if a `case` is not found or has something else in it."""
-    if not places:
-        return []
+def _tree(chip, top):
+    """Verilator's tree of the chip, and {address of a variable: its path in each instance}"""
     with tempfile.TemporaryDirectory(prefix='fnx_cases_') as d:
         # without `line, so that a place in the tree is a place in the file
         plain = os.path.join(d, 'chip.sv')
@@ -80,7 +75,7 @@ def kept_cases(chip, top, places):
         r = subprocess.run([V._verilator(), '--json-only', '--timing', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', top, '-Mdir', d,
                             plain], capture_output=True, text=True)
         if r.returncode:
-            return None
+            raise DepositError('Verilator does not read the chip: ' + r.stderr[-300:])
         with open(os.path.join(d, f'V{top}.tree.json')) as fh:
             tree = json.load(fh)
     modules = {n['addr']: n for n in _inside(tree) if n.get('type') == 'MODULE'}
@@ -97,6 +92,20 @@ def kept_cases(chip, top, places):
                     paths.setdefault(x['addr'], []).append(before + x['origName'])
                 walk(x, f'{before}{x["name"]}.' if t == 'GENBLOCK' and x.get('name') else before)
     walk(next(m for m in modules.values() if m['name'] == top), '')
+    return tree, paths
+
+
+def kept_cases(chip, top, places):
+    """places: where the `case` of each full_case that the converter keeps is (programma.fewest_kept). With a value that no
+    branch has, the engine takes the last branch and the simulator none. -> [(paths of the variables in the selector and in the
+    labels, in every instance; the values that have a branch, or None if it is not one variable compared with constants)], from
+    Verilator's tree of the chip; or None if a `case` is not found or has something else in it."""
+    if not places:
+        return []
+    try:
+        tree, paths = _tree(chip, top)
+    except DepositError:
+        return None
     got = []
     for place in places:
         found = [n for n in _inside(tree) if n.get('type') == 'CASE' and place and
@@ -112,6 +121,20 @@ def kept_cases(chip, top, places):
             values = {_constant(x) for x in labels}
             simple = plain and sum(x.get('type') != 'EXTEND' for x in choice) == 1 and None not in values
             got += [(set(names), values if simple else None)]
+    return got
+
+
+def blocking(chip, top):
+    """the paths of the variables that the chip writes with `=` (not `<=`) in a block with an edge: right after the edge, when
+    that block has run, a bench reads the new value of these ones and the old value of the others"""
+    tree, paths = _tree(chip, top)
+    refs, got = ('VARREF', 'VARXREF'), set()
+    for block in _inside(tree):
+        if block.get('type') in ('ALWAYS', 'INITIAL') and any(x.get('type') == 'SENITEM' and x.get('edgeType') in ('POS', 'NEG', 'BOTH')
+                                                               for x in _inside(block)):
+            later = {id(x) for a in _inside(block) if a.get('type') == 'ASSIGNDLY' for y in a.get('lhsp', []) for x in _inside(y)}
+            got |= {p for x in _inside(block) if x.get('type') in refs and x.get('access') in ('WR', 'RW') and id(x) not in later
+                    for p in paths.get(x.get('varp'), ())}
     return got
 
 
@@ -175,27 +198,28 @@ def _by_path(names, path):
 
 
 def indexes(f, warnings):
-    """{register: memory}: the registers from which something arrives in an index of a memory for which the converter warns that
-    the index can go out of the memory (H6). In the chip alone it may never happen; with a write from outside it can, and then
-    Verilator can write or read a word where the standard has none, and the engine has not. It cannot be stopped without
-    stopping almost every register of a processor, and it needs --accetta-rapporto, so the first write gives a warning."""
+    """-> ({register: [memories]}, [other warnings]). The registers from which something arrives in an index of a memory for which
+    the converter warns that the index can go out of the memory (H6); and the warnings on an index of a vector or of an array
+    (genera.controlla_albero, H6-ter), which do not say the register: they count for all of them. In the chip alone it may never
+    happen; with a write from outside it can, and then Verilator takes or writes another bit or word than the engine. It cannot be
+    stopped without stopping almost every register of a processor, and it needs --accetta-rapporto, so the first write says it."""
     names = {m['nome']: i for i, m in f.mems.items()}
-    got = {}
+    got, others = {}, []
     for x in warnings:
         m = re.match(r'memoria (.+?): .*\(H6\)', x)
-        if not m or m.group(1) not in names:
-            if '(H6)' in x:
-                raise DepositError(f'warning of the converter not understood: {x[:200]}')
-            continue
-        mem = names[m.group(1)]
-        for i in [n[2][1] for n in f.nodi.values() if n[0] == 'memr' and n[2][0] == mem] + [w[1] for w in f.mems[mem]['scritture']]:
-            got.update(dict.fromkeys(_behind(f, i), m.group(1)))
-    return got
+        if m and m.group(1) in names:
+            mem = names[m.group(1)]
+            for i in [n[2][1] for n in f.nodi.values() if n[0] == 'memr' and n[2][0] == mem] + [w[1] for w in f.mems[mem]['scritture']]:
+                for r in _behind(f, i):
+                    got.setdefault(r, set()).add(m.group(1))
+        elif re.search(r'indice|può differire', x):         # a form that this program does not know counts for all, too
+            others.append(x)
+    return {r: sorted(x) for r, x in got.items()}, list(dict.fromkeys(others))
 
 
 def table(chip, top, f, program, fnxm, path, from_verilog, kept=(), rounds=4, writes=8, seed=11, warnings=()):
-    """-> ([(path, engine name, memory, width, left, right, first, last, reversed, reason not to write or None,
-    warning at the first write or None)], report). warnings: the ones of the converter's report.
+    """-> ([(path, engine name, memory, width, left, right, first, last, reversed, written with `=`,
+    reason not to write or None, warnings at the first write or None)], report). warnings: the ones of the converter's report.
     kept: see kept_cases; path: genera._path; from_verilog: the FNX-IR comes from the converter's Verilog way, which turns over the order of the
     words of a memory declared [0:N]."""
     with tempfile.TemporaryDirectory(prefix='fnx_deposit_') as d:
@@ -258,7 +282,7 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
     never = {e: 'a memory is read one cycle before with an address that depends on it' if e in early else
              'a `full_case` that the converter needs depends on it: a value without a branch goes to the last one'
              for _n, e, _w in known if e in early or e in cases}
-    wide = indexes(f, warnings)
+    (wide, others), now = indexes(f, warnings), blocking(chip, top)
     resets = set(CC.ingressi_reset(inputs))
     spec = [('SO', *sos), ('FNXM', fnxm), ('SEED', seed), ('ROUNDS', rounds, writes, 300)]
     spec += [('IN', n, w, int(n in resets)) for n, w in inputs] + [('OUT', n, w) for n, w in outputs]
@@ -286,13 +310,14 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
     got = []
     for k, (n, e, w) in enumerate(known):
         why = never.get(e) or (f'the chip and the engine then give different values ({bad[k][:200]})' if k in bad else None)
-        note = None if why or e not in wide else (
-            f'the index of the memory {wide[e]} depends on this register and can go out of the memory (H6, accepted with '
-            f'--accetta-rapporto): there the chip in Verilator can use another word, the engine does not. Said once, also for the other registers')
-        got.append((n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, why, note))
-    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, None, None) for k, (n, e, w, a, b, x) in enumerate(words)]
+        notes = [f'the index of the memory {m} depends on this register and can go out of the memory (H6, accepted with --accetta-rapporto): '
+                 f'there the chip in Verilator can use another word than the engine. Said once for each memory' for m in wide.get(e, ())]
+        notes += [f'after a write from outside an index of the chip can go out of its vector or array, and there the chip in Verilator can give '
+                  f'another value than the engine (accepted with --accetta-rapporto): {x}. Said once' for x in others]
+        got.append((n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, int(n in now), why, None if why else '\n'.join(notes) or None))
+    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, int(n in now), None, None) for k, (n, e, w, a, b, x) in enumerate(words)]
     stops = [(n, why) for n, _e, m, *_x, why, _note in got if why]
     return got, (f'{len(known)} registers and {len(words)} memories by name; {done[0]}; only to read: '
-                 f'{"; ".join(f"{n} ({why})" for n, why in stops) or "none"}; with a warning at the first write, an index can go out of its memory: '
-                 f'{sum(bool(x[-1]) for x in got)}; of the engine without a name in the chip: '
+                 f'{"; ".join(f"{n} ({why})" for n, why in stops) or "none"}; with a warning at the first write, an index can go out: '
+                 f'{sum(bool(x[-1]) for x in got)}; written with `=` at the edge, right after it the new value is read: {sum(x[-3] for x in got)}; of the engine without a name in the chip: '
                  f'{", ".join(sorted(lost)) or "none"}')

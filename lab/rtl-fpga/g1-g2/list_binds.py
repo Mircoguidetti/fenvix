@@ -149,7 +149,7 @@ class Bench:
         body = plain(text)
         name = (self.modules.get(cell.get('modp')) or {}).get('origName') or cell['origName']
         body = body[re.compile(rf'\b{re.escape(name)}\b').search(body, body.index('bind') + 4).start():]     # after what the bind is on
-        words = {w for w in re.findall(r"(?<![\w$.:`'])[A-Za-z_][\w$]*(?!\s*::)", body)} | set(re.findall(r'\.([A-Za-z_][\w$]*)(?!\s*[\w$(])', body))
+        words = {w for w in re.findall(r"(?<![\w$.`'])(?<!::)[A-Za-z_][\w$]*(?!\s*::)", body)} | set(re.findall(r'\.([A-Za-z_][\w$]*)(?!\s*[\w$(])', body))
         if re.search(r'\.\*', body):
             bound = self.modules.get(cell.get('modp'), {})
             words |= {x.get('origName') for x in children(bound) if x.get('varType') in ('PORT', 'GPARAM')} if bound else set()

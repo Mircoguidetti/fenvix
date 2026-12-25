@@ -38,6 +38,7 @@ bind sub looks sub_port(.clk(clk), .x(r));
 bind chip upward by_path(clk);
 bind chip holds deeper(.clk(clk), .q(q));
 bind chip limit #(.LIM(TOP)) a_constant(.clk(clk), .q(q));
+bind chip limit after_colon(.clk(clk), .q(rst ?8'h01:TOP));
 bind chip labels a_label(.clk(clk), .q(q), .v(RUN));
 bind chip TOP_named star_constant(.*);
 bind chip looks first(.clk(clk), .x(q)), second(.clk(clk),

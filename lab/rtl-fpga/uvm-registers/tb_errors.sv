@@ -6,7 +6,8 @@ module tb;
   bit clk = 0; reg rst = 1; reg [31:0] key = 0; reg [7:0] d = 3;
   wire [7:0] q, y, z; wire par;
   wire [7:0] early_q; early two(.clk(clk), .key(key), .d(d), .q(early_q));
-  wire [7:0] wide_q; wide three(.clk(clk), .rst(rst), .key(key), .d(d), .ra(2'd0), .q(wide_q));
+  wire [7:0] wide_q; wide three(.clk(clk), .rst(rst), .key(key), .d(d), .ra(2'd0), .q(wide_q), .r());
+  vector four(.clk(clk), .rst(rst), .key(key), .d(d), .b(), .q());
   import "DPI-C" context function int deposit_xz(string path, int a, int b);     // xz.cpp
   errs dut(.clk(clk), .rst(rst), .key(key), .d(d), .q(q), .y(y), .z(z), .par(par));
   string what; uvm_hdl_data_t v = 40; int got; bit at_edge = 0;
@@ -21,6 +22,8 @@ module tb;
     #42 rst = 0; #60;                           // 102: between two edges, clock low
     if (what == "index_note") got = uvm_hdl_deposit("tb.three.wp", v);
     else if (what == "index_note_once") begin void'(uvm_hdl_deposit("tb.three.wp", v)); got = uvm_hdl_deposit("tb.three.wp", v); end
+    else if (what == "index_note_other") begin void'(uvm_hdl_deposit("tb.three.wp", v)); got = uvm_hdl_deposit("tb.three.np", v); end
+    else if (what == "vector_note") begin v = 9; got = uvm_hdl_deposit("tb.four.idx", v); end
     else if (what == "none") got = uvm_hdl_deposit("tb.dut.r", v);
     else if (what == "unknown") got = uvm_hdl_deposit("tb.dut.nothing", v);
     else if (what == "unknown_read") got = uvm_hdl_read("tb.dut.nothing", v);

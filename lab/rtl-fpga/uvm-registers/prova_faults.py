@@ -1,6 +1,6 @@
 """Closing proof 6: faults put on purpose in the new code, one at a time, each in a copy of g1-g2 and uvm-registers. The test in the
 row must fail, and must say why (the text of the row); a fault that no test sees is an error of the tests.
-Usage: venv/bin/python -I prova_faults.py --dev1 DIR --pico DIR --errs DIR --early DIR --wide DIR --chip DIR --work DIR [--only REGEX]
+Usage: venv/bin/python -I prova_faults.py --dev1 DIR --pico DIR --blocking DIR --errs DIR --early DIR --wide DIR --vector DIR --chip DIR --work DIR [--only REGEX]
        [--jobs N]        the DIR of genera.py --backdoor for chips/dev.v, picorv32.v, errs.v, early.v (--F 2), rules/wide.v, binds/chip.sv"""
 import argparse
 import concurrent.futures
@@ -14,7 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RTL = os.path.realpath(os.path.join(HERE, '..'))
 C, H, N, D, B = 'g1-g2/guscio_comune.cpp', 'g1-g2/uvm_hdl_fnx.cpp', 'g1-g2/nomi.cpp', 'g1-g2/deposit_check.py', 'g1-g2/list_binds.py'
 G = 'g1-g2/genera.py'
-CHIP = {'dev1': ['--top', 'dev', '--chip', os.path.join(HERE, 'chips', 'dev.v')],
+CHIP = {'blocking': ['--top', 'blocking', '--chip', os.path.join(HERE, 'chips', 'blocking.v')],
+        'dev1': ['--top', 'dev', '--chip', os.path.join(HERE, 'chips', 'dev.v')],
         'pico': ['--top', 'picorv32', '--chip', os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'src-picorv32', 'picorv32.v')]}
 # (name, file, text, the text in its place, test, what the test must print)
 FAULTS = [
@@ -23,7 +24,7 @@ FAULTS = [
     ('outputs not computed again', 'dev1/guscio_dev.sv', r'(function int fnxg_dev_refresh.*?)    q <?= fnx_t_q;|(function int fnxg_dev_refresh.*?)    \w+ = fnx_t_q;',
      r'\1\2', 'random dev1', 'DIFFERENT'),
     ('the copies in the engine not written', N, 'for (auto &c : v.copie) {', 'for (auto &c : v.copie) if (false) {', 'random pico', 'DIFFERENT'),      # 53 registers of PicoRV32 have copies
-    ('the new value read right after the edge', C, 'if (moment == 2) {', 'if (false) {', 'errors', 'full edge_read_after: WRONG'),
+    ('the new value read right after the edge', C, 'if (moment == 2 && !d.blocking) {', 'if (false) {', 'errors', 'full edge_read_after: WRONG'),
     ('a write right after the edge done', C, '    if (moment)\n        return', '    if (false)\n        return', 'errors', 'full edge_after_always: WRONG'),
     ('the edge not seen before the always', 'errs/guscio_errs.sv', r"clk === 1'b1 && !fnx_high \? 1 : 0", '0', 'errors', 'full edge_before_always: WRONG'),
     ('no stop in the same instant', 'errs/guscio_errs.sv', r'if \(fnx_was_written && fnx_written == \$realtime\)', 'if (0)', 'errors', 'full edge_same_instant: WRONG'),
@@ -37,8 +38,10 @@ FAULTS = [
     ('no message', H, 'report(2, name, why);', '(void)name;', 'errors', 'full unknown: WRONG'),
     ('a read-only register written', C, 'if (d.no_write) return', 'if (false) return', 'errors', 'full early: WRONG'),
     ('force does not stop', C, 'in_scope(g, [&] { g->stop(t.c_str()); return 0; });', '', 'errors', 'full force: WRONG'),
-    ('no warning for an index', C, 'if (d.note && !g->noted)', 'if (false)', 'errors', 'full index_note: WRONG'),
-    ('the warning every time', C, 'g->noted = true;', '', 'errors', 'full index_note_once: WRONG'),
+    ('no warning for an index', C, 'if (g->noted.insert(x).second)', 'if (false)', 'errors', 'full index_note: WRONG'),
+    ('the warning every time', C, 'if (g->noted.insert(x).second)', 'if (true)', 'errors', 'full index_note_once: WRONG'),
+    ('one warning for all the memories', C, 'g->noted.insert(x).second', 'g->noted.insert("").second', 'errors', 'full index_note_other: WRONG'),
+    ('the old value of a register written with =', C, 'if (moment == 2 && !d.blocking) {', 'if (moment == 2) {', 'random blocking', 'DIFFERENT'),
     ('rule (a) removed', D, 'def early_addresses(f, program):\n', 'def early_addresses(f, program):\n    return set()\n', 'rules', 'WRONG: early, 2 FPGA'),
     ('rule (b) removed', D, '    if cases is None or any(', '    return set()\n    if cases is None or any(', 'rules', 'WRONG: key32: cannot'),
     ('rule (b): only the selector', D, 'got |= {f.regs[sel][\'nome\']} if constant else _behind(f, sel)', "got |= {f.regs[sel]['nome']}", 'rules', 'WRONG: key32: cannot'),
@@ -49,11 +52,14 @@ FAULTS = [
     ('rule (b): a variable that is not a register', D, '        return every\n    got = set()', '        return set()\n    got = set()', 'rules', 'WRONG: below: cannot'),
     ('the random check says nothing', D, "why = never.get(e) or (f'the chip", "why = never.get(e) or (None and f'the chip", 'rules', 'WRONG: constants, without'),
     ('indexes not looked at', D, '    for x in warnings:\n', '    for x in ():\n', 'rules', 'WRONG: wide: a warning'),
+    ('indexes of vectors and arrays not looked at', D, '            others.append(x)', '            pass', 'rules', 'WRONG: vector: a warning'),
+    ('registers written with = not found', D, "('POS', 'NEG', 'BOTH')", '()', 'rules', 'WRONG: blocking.v'),
     ('--fnx taken as from FIRRTL', G, "if a.fnx_from != 'firrtl' or not a.rapporto:", 'if False:', 'rules', 'WRONG: --fnx'),
     ('--fnx with a full_case that was kept', G, "        if report.get('attributi_case_tenuti'):", '        if False:', 'rules', 'WRONG: --fnx'),
-    ('a bind on a register kept', B, "            if not port:\n", '            if False:\n', 'binds', 'WRONG: 17 binds'),
+    ('a name right after : not seen', B, "(?<![\\w$.`'])(?<!::)", "(?<![\\w$.:`'])", 'binds', 'WRONG: 18 binds'),
+    ('a bind on a register kept', B, "            if not port:\n", '            if False:\n', 'binds', 'WRONG: 18 binds'),
     ('a path inside a bound module not seen', B, 'if x.get(\'type\') in (\'VARXREF\', \'FUNCREF\', \'TASKREF\')\n                    for w', "if x.get('type') in ('FUNCREF',)\n                    for w",
-     'binds', 'WRONG: 17 binds'),
+     'binds', 'WRONG: 18 binds'),
     ('a label of an enum not seen', B, 'inner, todo = self.labels(m), list(children(m))', 'inner, todo = set(), list(children(m))', 'binds', 'WRONG: the reason'),
     ('the assertions of a macro not seen', B, "[V._verilator(), '-E', *options, *files]", "['cat', *files]", 'binds', 'WRONG: their'),
     ('the copy not read with the wrapper', B, '    if wrapper:\n', '    if False:\n', 'binds', 'WRONG'),
@@ -94,7 +100,7 @@ def try_one(k, f, a, dirs):
     here, work = os.path.join(tree, 'uvm-registers'), os.path.join(tree, 'work')
     kind, *more = test.split()
     args = {'random': lambda: ['random_backdoor.py', *CHIP[more[0]], '--gen', os.path.join(tree, more[0]), '--chip-from', os.path.join(a.work, f'chip_{more[0]}')],
-            'errors': lambda: ['prova_errors.py', '--errs', f'{tree}/errs', '--early', f'{tree}/early', '--wide', f'{tree}/wide'],
+            'errors': lambda: ['prova_errors.py', '--errs', f'{tree}/errs', '--early', f'{tree}/early', '--wide', f'{tree}/wide', '--vector', f'{tree}/vector'],
             'rules': lambda: ['prova_rules.py', work],
             'binds': lambda: ['prova_binds.py', '--gen', f'{tree}/chip']}[kind]()
     r = subprocess.run([sys.executable, '-I', os.path.join(here, args[0]), *args[1:], *([] if kind == 'rules' else ['--work', work])], capture_output=True, text=True)
@@ -110,7 +116,7 @@ def try_one(k, f, a, dirs):
 
 def main():
     ap = argparse.ArgumentParser()
-    names = ('dev1', 'pico', 'errs', 'early', 'wide', 'chip')
+    names = ('dev1', 'pico', 'blocking', 'errs', 'early', 'wide', 'vector', 'chip')
     for x in (*names, 'work'):
         ap.add_argument(f'--{x}', required=True, type=os.path.abspath)
     ap.add_argument('--only', default='.')

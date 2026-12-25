@@ -23,6 +23,7 @@
 #include <cstring>
 #include <fstream>
 #include <map>
+#include <set>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -69,7 +70,7 @@ struct Guscio {
     std::map<int, std::vector<uint16_t>> written;       // registers written by the bench since the last Vcycle
     std::vector<uint16_t> before, now;                  // the whole state before the last Vcycle; after it
     bool have_before = false, have_now = false;
-    bool noted = false;                 // the warning of FnxgName::note was given
+    std::set<std::string> noted;        // the warnings of FnxgName::note that were given
     void *m = nullptr, *n = nullptr;
     std::vector<Porta> in, out;
     std::vector<uint16_t> parole;
@@ -324,7 +325,7 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
                        " (+define+UVM_HDL_MAX_WIDTH=<value>)"));
     int moment = in_scope(g, g->moment);
     std::vector<uint16_t> v((size_t)x.words);
-    if (moment == 2) {
+    if (moment == 2 && !d.blocking) {
         if (!g->have_before) return done(no(p + ": the state before this edge was not kept"));
         memcpy(v.data(), g->before.data() + fnxn_offset(g->n, x.entry) + entry * x.words, v.size() * sizeof(uint16_t));
     } else if (d.memory) {
@@ -343,7 +344,7 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
     if (d.no_write) return done(no(p + ": this register can be read but not written: " + d.no_write));
     if (moment)
         return done(no(p + ": written at an edge of the clock, before the registers are updated: the chip would mix old and "
-                           "new values there. Write it after the update or at another moment, for example at the falling edge"));
+                           "new values there. Write it after the update or at another moment, for example one time unit after the falling edge"));
     for (long i = 0; i < width; i++) {
         uint32_t bit = 1u << (i % 32);
         if (value[i / 32].bval & bit) return done(no(p + ": X or Z in the value, the engine has only 0 and 1"));
@@ -354,10 +355,10 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
     if (fnxn_scrivi(g->n, g->m, x.entry, v.data())) return done(no(fnxn_errore(g->n)));
     g->written[x.entry] = v;
     g->have_now = false;
-#ifndef FNXG_NO_REFRESH     // for the tests only: the outputs keep the old value
     if (in_scope(g, g->refresh)) return done(no(p + ": " + g->errore));
-#endif
-    if (d.note && !g->noted) { g->noted = true; g_why = p + ": " + d.note; }
+    std::stringstream notes(d.note ? d.note : "");
+    for (std::string x; std::getline(notes, x);)
+        if (g->noted.insert(x).second) g_why += (g_why.empty() ? p + ": " : "; ") + x;
     return done(1);
 }
 

@@ -40,10 +40,11 @@ def early(c, fpga, want, work):
 
 def behind_an_index(c, want):
     """the registers that can push an index out of its memory: a warning at the first write"""
-    top = os.path.basename(c)[:-2]
+    top = os.path.basename(c).split('.')[0]
     f, report = PR.fnx_e_rapporto([os.path.join(HERE, 'chips', c)], top)
-    got = set(DC.indexes(f, report['avvisi']))
-    return got == want, f'{top}: a warning at the first write of: {", ".join(sorted(got)) or "none"}'
+    memories, others = DC.indexes(f, [*report['avvisi'], *G.porte_da_verilog([os.path.join(HERE, 'chips', c)], top)[2]])
+    got = {r: ' '.join(m) for r, m in memories.items()}, len(others)
+    return got == want, f'{top}: a warning at the first write, for the index of a memory: {got[0]}, for the ones of a vector or an array: {got[1]}'
 
 
 def from_file(work):
@@ -64,6 +65,12 @@ def from_file(work):
     return ok, '--fnx with --backdoor: 4 ways stop with their message'
 
 
+def with_equals(c, want):
+    """the registers and memories that the chip writes with `=` at the edge"""
+    got = DC.blocking(os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0])
+    return got == want, f'{c}: written with `=` at an edge: {", ".join(sorted(got)) or "none"}'
+
+
 def without(c, found, work):
     """without the rule: what the check with random values finds alone"""
     chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c)[:-2]
@@ -81,7 +88,9 @@ def main():
     with ProcessPoolExecutor(4) as pool:
         jobs = [pool.submit(cannot, c, w) for c, w in {**pico, **CASES}.items()]
         jobs += [pool.submit(early, c, n, w, work) for (c, n), w in EARLY.items()]
-        jobs += [pool.submit(behind_an_index, c, w) for c, w in (('rules/wide.v', {'wp'}), ('dev.v', {'p'}), ('c1.v', set()))]
+        jobs += [pool.submit(behind_an_index, c, w) for c, w in (('rules/wide.v', ({'wp': 'm', 'np': 'n'}, 0)), ('rules/vector.sv', ({}, 3)),
+                                                                    ('dev.v', ({'p': 'm'}, 0)), ('c1.v', ({}, 0)))]
+        jobs += [pool.submit(with_equals, c, w) for c, w in (('blocking.v', {'t', 'u.t', 'k', 'm'}), ('dev.v', set()))]
         jobs.append(pool.submit(from_file, work))
         # key32: a register behind a key of 32 bits is not found with random values, so the rule is needed
         jobs += [pool.submit(without, c, w, work) for c, w in (('rules/constants.v', {'sel'}), ('rules/key32.v', {'sel'}))]

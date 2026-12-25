@@ -21,6 +21,7 @@ WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT',
         ('REMOVED', 'a_register', 'chip.a', ['inner']),
         ('REMOVED', 'mixed', 'chip.a', ['inner']), ('REMOVED', 'sub_port', 'sub.r', ['inner']), ('REMOVED', 'by_path', 'chip.a', ['up']),
         ('REMOVED', 'deeper', 'chip.a', ['inner', 'up']), ('REMOVED', 'a_constant', 'chip.TOP', ['below']),
+        ('REMOVED', 'after_colon', 'chip.TOP', ['below']),
         ('REMOVED', 'a_label', 'chip.RUN', ['by_macro', 'plain']), ('REMOVED', 'star_constant', 'chip.TOP', ['never']), ('REMOVED', 'first', 'names u, which is not a port', ['inner']),
         ('REMOVED', 'second', 'inside the chip', ['inner'])]
 

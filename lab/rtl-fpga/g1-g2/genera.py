@@ -2088,7 +2088,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           f'(form not proven)");',
           *([f'    if (fnx_was_written && fnx_written == $realtime) $fatal(1, "guscio {top}: a register written by the bench at the '
              f'same instant as a rising edge of {clock}: the chip would mix old and new values there. Write it at another '
-             f'moment, for example at the falling edge");', '    fnx_was_written = 0;'] if backdoor else []),
+             f'moment, for example one time unit after the falling edge");', '    fnx_was_written = 0;'] if backdoor else []),
           '    fnx_edges = fnx_edges + 1; fnx_edges_done <= fnx_edges;' + (' fnx_high = 1;' if backdoor else ''),
           # un'uscita a registro scritta da fuori (`dut.q = ...`, force) cambierebbe solo la porta e non il registro
           # nel motore: il guscio si ferma invece di dare valori sbagliati (revisore esterno del giro 3)
@@ -2189,7 +2189,7 @@ def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None):
             return f'    {{{testo_c(path)}, {testo_c(engine)}, {", ".join(map(str, numbers))}, {texts}}},'
         r += ['', '// the registers and the memories that a bench reaches by name (U3, guscio_comune.h)',
               'static const FnxgName NAMES[] = {', *[row(*x[:-2], why=x[-2], note=x[-1]) for x in names],
-              '    {nullptr, nullptr, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr}};', 'extern "C" {',
+              '    {nullptr, nullptr, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr}};', 'extern "C" {',
               *[f'{t} fnxg_{top}_{n};' for t, n in
                 (('int', 'moment()'), ('int', 'refresh()'), ('void', 'stop(const char *)'))],
               f'int fnxg_{top}_names(void *g, const char *path) {{',
@@ -2269,7 +2269,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     names, names_report = None, 'not made (without --backdoor): uvm_hdl_* stops with a message'
     if backdoor is not None:
         try:
-            names, names_report = DC.table(chip, top, f, p, fnxm, _path, *backdoor, warnings=(rapporto or {}).get('avvisi', ()))
+            names, names_report = DC.table(chip, top, f, p, fnxm, _path, *backdoor, warnings=[*(rapporto or {}).get('avvisi', ()), *albero])
         except DC.DepositError as e:
             raise ErroreGuscio(f'--backdoor: {e}')
 
@@ -2298,7 +2298,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
         fh.write(testo_cpp(top, ingressi, uscite, sha, engine_hidden, names))
     if names is not None:       # the same table for other programs
         with open(os.path.join(cartella, f'names_{top}.json'), 'w') as fh:
-            json.dump([dict(zip(('path', 'engine', 'memory', 'width', 'left', 'right', 'first', 'last', 'reversed', 'no_write', 'note'), x))
+            json.dump([dict(zip(('path', 'engine', 'memory', 'width', 'left', 'right', 'first', 'last', 'reversed', 'blocking', 'no_write', 'note'), x))
                        for x in names], fh, indent=0)
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
            f'scambi {len(p.scambi)}',
