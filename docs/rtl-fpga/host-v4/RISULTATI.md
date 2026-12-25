@@ -28,7 +28,7 @@ Ogni prova guarda il circuito o la libreria costruiti, mai il testo di un file.
 | 5 | PicoRV32, una FPGA | firmware intero sul modello; **3.000 cicli sulla CL intera**, uscite uguali all'interprete a ogni ciclo |
 | 6 | mappa dei registri, in un file solo (`include/fnx_v4_map.h`) | 67 numeri provati sul circuito; **131 cambi apposta su 131 visti** |
 | 7 | memoria (ASan e UBSan) su caricatore, sequenze e CL | 0 errori |
-| 7 | guasti nel nostro codice, uno alla volta | **131 su 131 visti**. Altri 9 tipi nessuna prova li può vedere: non cambiano i risultati, al più un errore arriva più tardi, con un testo più povero, o è un errore falso dopo due pause lunghe. L'elenco con i motivi è in fondo ai guasti in `tests/faults.py` |
+| 7 | guasti nel nostro codice, uno alla volta | **131 su 131 visti**. Altri 9 tipi nessuna prova li può vedere: non cambiano i risultati, al più un errore arriva più tardi, con un testo più povero, o è un errore falso dopo due pause lunghe. Per uno (l'ordine in cui si leggono stato e ciclo) vale solo in simulazione: su AWS potrebbe contare, e il codice legge già nell'ordine sicuro. L'elenco con i motivi è in fondo ai guasti in `tests/faults.py` |
 | 8 | 3, 4 e 6 rifatte sul circuito di oggi, con il banco a due orologi | fatto: sono i numeri di questa tabella |
 | 9 | gstack e revisore esterno | §5 |
 
@@ -46,18 +46,18 @@ Ogni prova guarda il circuito o la libreria costruiti, mai il testo di un file.
 - **Fuori da questo lavoro, come deciso:** memorie riempite da file, stampe, fine del test, accensione su AWS.
 
 ## 3. Quanto costa aspettare i crediti (MISURATO in simulazione, `tests/credits.py`)
-Cicli veri dei core divisi per il periodo del programma: 1,00 vuol dire che non si aspetta mai. Una FPGA, 200 cicli del chip, ingressi e uscite a ogni ciclo. Il programma host qui guarda gli anelli di continuo, quindi il numero dice solo quanto pesa il viaggio.
+Cicli veri dei core divisi per il periodo del programma: 1,00 vuol dire che non si aspetta mai. Una FPGA, 200 cicli del chip, ingressi e uscite a ogni ciclo. Il programma host qui riguarda gli anelli subito, quindi il numero dice solo quanto pesa il viaggio. È tolto il tempo fisso per partire e per finire, da 200 a 5.700 cicli a corsa.
 
 | Memoria dell'host | Periodo | Q = 1 | Q = 2 | Q = 4 |
 | --- | --- | --- | --- | --- |
-| risponde subito | 80 | 2,29 | 1,23 | 1,03 |
+| risponde subito | 80 | 2,11 | 1,14 | 1,00 |
 | risponde subito | 1.000 | 1,00 | 1,00 | 1,00 |
-| legge in 200-800 cicli, scrive in 0-100 | 80 | 11,09 | 5,89 | 2,95 |
-| legge in 200-800 cicli, scrive in 0-100 | 1.000 | 1,03 | 1,01 | 1,01 |
-| legge in 200-800 cicli, scrive in 0-1.500 | 80 | 24,18 | 12,28 | 6,37 |
-| legge in 200-800 cicli, scrive in 0-1.500 | 1.000 | 1,93 | 1,05 | 1,01 |
+| legge in 200-800 cicli, scrive in 0-100 | 80 | 11,14 | 5,44 | 2,98 |
+| legge in 200-800 cicli, scrive in 0-100 | 1.000 | 1,04 | 1,00 | 1,00 |
+| legge in 200-800 cicli, scrive in 0-1.500 | 80 | 24,16 | 12,20 | 6,12 |
+| legge in 200-800 cicli, scrive in 0-1.500 | 1.000 | 1,89 | 1,06 | 1,00 |
 
-**In breve:** con periodi di circa 1.000 cicli e Q = 4 si perde l'1 %. Con periodi cortissimi e l'host che parla a ogni ciclo si va molto più piano. I tempi veri di AWS si sapranno solo sulla F2.
+**In breve:** con un periodo di 1.000 cicli e Q = 4 si perde meno dell'1 %. Con periodi cortissimi e l'host che parla a ogni ciclo si va molto più piano. I tempi veri di AWS si sapranno solo sulla F2.
 
 ## 4. Che cosa abbiamo trovato nel lavoro degli altri (non toccato)
 1. **`core-v4/rtl/fnx4_raccolta.sv`, il conto `rel`.** Con un programma che non manda lotti (`n_passi` = 0) il conto sale a ogni ciclo e non scende. Se poi si carica un altro programma senza `reset`, la raccolta parte mentre lo si scrive e manda lotti falsi (MISURATO, `gstack/04b` M1). Correzione proposta: tenerlo fermo quando `n_passi` è 0. Finché non c'è, basta il `reset` che facciamo.
@@ -80,5 +80,6 @@ Ogni giro ha due revisori: la skill gstack completa e un revisore esterno nuovo,
 | giro 6 | 10 | 0/0/1/1 **pulito** | 0/0/1/0 **pulito** |
 | giro 7 | 11 | 0/0/0/3 **pulito** | 0/0/0/0 **pulito** |
 | giro 8, ultime correzioni e questo documento | 12 | 0/0/2/5 **pulito** | 0/0/0/3 **pulito** |
+| rilettura delle correzioni del giro 8 | 13 | un revisore nuovo con la skill gstack: 0/0/1/3 **pulito** | |
 
 I critici erano tutti nella porta e quasi sempre dello stesso tipo: un accesso perso dalla shell che poteva dare un valore sbagliato senza errore. Per questo c'è anche una prova che perde un accesso in ogni punto dell'apertura e del caricamento. I rilievi provati sono corretti, o scritti qui con il motivo.

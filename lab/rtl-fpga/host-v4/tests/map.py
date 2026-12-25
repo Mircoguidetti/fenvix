@@ -202,7 +202,7 @@ def crowd(conf, n):
 
 def group_queue():
     """the room that a queue of XSENDs needs: a program for which 8 places are just enough, and one that wants 9. The margin is the one of the
-    Python loader, a place more than these programs use: with one more again the first one would want 9"""
+    Python loader: with one place more the first one would want 9 already"""
     conf = dict(SMALL, CN=1, XF=8)
 
     def program(n, others):
