@@ -177,6 +177,11 @@ static int arrived(struct replay *r, int p, const struct fnxs_lot *l) {
   uint32_t *seat = l->k < r->vcycles ? &r->expected[(size_t)l->k * r->rec->h.lots + (size_t)i] : NULL;
   if (!seat || !*seat) return wrong(r, "lot %d for %s, Vcycle %u: not in the recording", i, name(p, s), l->k);
   if (*seat & ARRIVED) return wrong(r, "lot %d for %s, Vcycle %u: arrived twice", i, name(p, s), l->k);
+  for (uint32_t k = l->k; k-- > 0;) {          /* the copies of a lot arrive in the order of the Vcycles (contract §4, rule 1) */
+    uint32_t before = r->expected[(size_t)k * r->rec->h.lots + (size_t)i];
+    if (before && !(before & ARRIVED)) return wrong(r, "lot %d for %s, Vcycle %u: arrived before that of Vcycle %u", i, name(p, s), l->k, k);
+    if (before) break;
+  }
   if (l->lines != (unsigned)(t->entries + 31) / 32) return wrong(r, "lot %d for %s, Vcycle %u: %u lines", i, name(p, s), l->k, l->lines);
   const uint16_t *w = r->rec->word + r->rec->message[*seat - 1].word;
   for (int j = 0; j < t->entries; j++) {       /* after the last entry a lot has no value that counts (contract §2) */
@@ -250,6 +255,7 @@ static int quiet(const struct replay *r, int p) { return p == FNXS_HOST ? fnxs_i
 static int bells_untouched(struct replay *r) {
   char s[16];
   const struct fnxs_host *h = r->host;
+  if (r->rung_in != h->session) { memset(r->rung, 0, sizeof r->rung); r->rung_in = h->session; }               /* off and on again: they start from 0 */
   for (int p = 0; p < 9; p++) {
     if (p != FNXS_HOST && p >= h->n) continue;
     const uint64_t *bells = (const uint64_t *)(const void *)(h->virt[p] + fnxs_bell_offset(h->a));
@@ -266,13 +272,14 @@ static int bells_untouched(struct replay *r) {
   return 0;
 }
 
-/* nobody writes in the rings between two fakes, nor in those between a fake and the host */
+/* nobody writes in the rings between two fakes, nor in those between a fake and the host, nor in those of the FPGAs that are not there. Not seen: a line
+ * written again in a ring that the real one reads, where the fakes and the host write; if it has not read it yet, its CRC is wrong */
 static int rings_untouched(struct replay *r) {
   char s[16];
   const struct fnxs_host *h = r->host;
   for (int p = 0; p < 9; p++) {
-    if (p == r->real || (p != FNXS_HOST && p >= h->n)) continue;
-    for (int q = 0; q < 8; q++) {
+    if (p != FNXS_HOST && p >= h->n) continue;
+    for (int q = p == r->real ? h->n : 0; q < 8; q++) {
       const uint64_t *ring = (const uint64_t *)(const void *)(h->virt[p] + fnxs_ring_offset(h->a, q));
       for (size_t i = 0; q != r->real && i < fnxs_ring_bytes(h->a) / 8; i++)
         if (ring[i]) return wrong(r, "the real FPGA has written in a ring that is not its own: for %s, place %d, line %zu", name(p, s), q, i / 8);
@@ -444,6 +451,10 @@ uint32_t replay_many(struct replay *r, const struct replay_board *b, uint32_t ro
       step = "replay"; s = play(r, b, stall_us);
     }
     if (!s) { step = "check"; s = b->check(b->ctx); }
+    if (!s) {
+      uint32_t e = r->host->p.read(r->host->p.ctx, r->real, FNXS_R_ERRORS);
+      if (e) s = wrong(r, "errors 0x%x in register 4 of the real FPGA", e);
+    }
     if (!s && (round < REPLAY_TRIALS || round % 64 == 0 || round + 1 == rounds)) s = rings_untouched(r);
     if (!s && round + 1 == rounds) { step = "after the end"; s = look_longer(r, b, stall_us); }
     if (s) {

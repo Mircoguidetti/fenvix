@@ -29,7 +29,8 @@ results() {                                                                   # 
     dir=results/$run; to=${FNX_FOLDER:-$HOME}/fnx-f2x-$run
     if grep -qxF "$dir/COLLECTED" <<<"$all" && [ "${FNX_RISCARICA:-}" != "$run" ]; then
       echo "== risultati $run: già scaricati (per averli di nuovo: export FNX_RISCARICA=$run)"; continue; fi
-    if [ "${FNX_PRESI:-}" = "$run" ]; then
+    if grep -qxF "$dir/COLLECTED" <<<"$all"; then must s3api delete-object --bucket "$BUCKET" --key "$dir/COLLECTED"; fi      # wanted again: the copy in the bucket may be the only one
+    if [ "${FNX_PRESI:-}" = "$run" ] && [ "${FNX_RISCARICA:-}" != "$run" ]; then
       must s3api put-object --bucket "$BUCKET" --key "$dir/COLLECTED"; echo "== risultati $run: segnati come presi, perché lo dici tu (FNX_PRESI)"; continue; fi
     mkdir -p "$to"
     if grep -qxF "$dir/DONE" <<<"$all"; then
@@ -53,7 +54,7 @@ results() {                                                                   # 
     echo "   in $to/$file (Actions > Download file)"
     if [ -n "${FNX_FOLDER:-}" ]; then                                         # only the home folder of CloudShell outlives the session
       echo "   ATTENZIONE: CloudShell tiene solo la cartella personale, questa sparisce a fine sessione. Porta SUBITO il file sul tuo computer,"
-      echo "   poi: export FNX_PRESI=$run, e rilancia. Fino ad allora per storage.sh delete non sono stati scaricati."; BAD=1; continue; fi
+      echo "   poi: unset FNX_RISCARICA; export FNX_PRESI=$run, e rilancia. Fino ad allora per storage.sh delete non sono stati scaricati."; BAD=1; continue; fi
     must s3api put-object --bucket "$BUCKET" --key "$dir/COLLECTED"
   done
 }

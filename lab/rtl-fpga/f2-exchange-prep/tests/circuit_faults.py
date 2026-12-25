@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import record_replay as rr  # noqa: E402
 
-PROGRAMS = [('early', 0, 2), ('dense', 32, 3), ('dense', 22, 2), ('dense', 2, 3), ('dense', 4, 8)]              # all of the same shape: one circuit to build
+PROGRAMS = [('early', 0, 2), ('dense', 32, 3), ('dense', 22, 2), ('dense', 2, 3), ('dense', 4, 8), ('long', 0, 2)]              # all of the same shape: one circuit to build
 VCYCLES, TRIALS, BUSES = 30, 18, 6
 CORE, EXCHANGE = os.path.join(rr.real_cores.CORE, 'rtl'), rr.real_cores.RTL
 
@@ -47,6 +47,8 @@ def replayed(name, i):
     for kind, seed, n in PROGRAMS[i:i + 1]:
         with tempfile.TemporaryDirectory() as d:
             rec, seen, why = rr.Recorded(d, kind, seed, n, VCYCLES), 0, ''
+            if (rec.lines >= 9) != (kind == 'long'):
+                raise SystemExit(f'{kind} {seed} {n}: the longest lot has {rec.lines} lines')
             for real in range(n):
                 for every in (1, 200):
                     p = rr.Replay(rec, real, 100 * seed + 2 * real + (every > 1), every=every, broken=name, turn_on=False)

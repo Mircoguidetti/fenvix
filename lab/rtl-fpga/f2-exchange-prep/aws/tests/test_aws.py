@@ -626,6 +626,10 @@ def test_folder_too_small(w):
     w.run("collect.sh", ok=True, says="segnati come presi", FNX_PRESI=run)
     w.run("collect.sh", ok=True, says="già scaricati")
     w.run("collect.sh", ok=True, says="impronta giusta", FNX_RISCARICA=run)
+    # a marked run downloaded again in a folder that vanishes is not marked any more, whatever FNX_PRESI says
+    w.run("collect.sh", ok=False, says="sparisce a fine sessione", FNX_RISCARICA=run, FNX_PRESI=run, FNX_FOLDER=w.dir + "/third")
+    assert os.path.exists(f"{w.dir}/third/fnx-f2x-{run}/results.tar.gz")
+    w.run("storage.sh", "delete", ok=False, says="non sono mai stati scaricati")
     # and one that is already there does not take the room of itself
     size = os.path.getsize(f"{w.home}/fnx-f2x-{run}/results.tar.gz")
     with open(small + "/df", "w") as f:

@@ -122,6 +122,8 @@ FAULTS = [
     (MACHINE, 'aws:machine_too_much', '| sort -n)', '| sort -rn)', 'the small files and the logs stay out, not the big ones'),
     (COLLECT, 'aws:folder_too_small', '[ $((free)) -le $((OUT + 1000000)) ] || return 0', 'return 0', 'results that do not fit in the folder of CloudShell: a wrong message, and the alarm stays'),
     (COLLECT, 'aws:folder_too_small', 'if [ -n "${FNX_FOLDER:-}" ]; then', 'if false; then', 'results in a folder that vanishes marked as collected: the only copy may be deleted'),
+    (COLLECT, 'aws:folder_too_small', '[ "${FNX_RISCARICA:-}" != "$run" ]; then\n      must s3api put', 'true; then\n      must s3api put', 'a run that is wanted again only marked, and not downloaded'),
+    (COLLECT, 'aws:folder_too_small', 'must s3api delete-object --bucket "$BUCKET" --key "$dir/COLLECTED"', ':', 'a run wanted again stays marked: the only copy may be deleted'),
     (STORAGE, 'aws:delete_names_everything', '|| builds+="   $k"', '|| builds="   $k"', 'only one of the syntheses that would be lost is named'),
     (COMMON, 'aws:bucket_still_listed', 'elif ask s3api list-objects-v2 --bucket "$b" --max-keys 1', 'elif must s3api list-objects-v2 --bucket "$b" --max-keys 1', 'an error after everything has been deleted'),
     (R, 'platform', 'r->whole[p] + 1 >= k &&', 'r->whole[p] >= k &&', 'no lot comes early: an FPGA that uses it one Vcycle too soon goes by'),
@@ -130,6 +132,10 @@ FAULTS = [
     (R, 'platform', 'r->last_moment = trial % 3 == 0;', '', 'no lot comes at the last moment: an FPGA that waits for more than it should goes by'),
     (R, 'platform', 'if (bells_untouched(r)) return -1;', '(void)bells_untouched;', 'the bells of the others written over, unseen'),
     (R, 'platform', 's = rings_untouched(r);', '(void)rings_untouched;', 'the rings of the others written over, unseen'),
+    (R, 'platform', 'if (before && !(before & ARRIVED))', 'if (0)', 'the copies of a lot in another order, unseen'),
+    (R, 'platform', 'if (r->rung_in != h->session)', 'if (0)', 'a right FPGA stopped after the exchange has been turned off and on'),
+    (R, 'platform', 'q = p == r->real ? h->n : 0;', 'q = p == r->real ? 8 : 0;', 'a write in the ring of an FPGA that is not there, unseen'),
+    (R, 'platform', 'if (e) s = wrong(r, "errors 0x%x in register 4 of the real', 'if (0) s = wrong(r, "errors 0x%x in register 4 of the real', 'the errors of the real one unseen'),
     (P, 'peers', '  for (int i = 24; i < 32; i++) any |= t[i];\n', '', 'the free bytes of the header not looked at'),
 ]
 

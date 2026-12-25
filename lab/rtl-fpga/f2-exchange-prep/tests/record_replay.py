@@ -184,8 +184,39 @@ def early(c, V=400):
     return doc, code
 
 
+def long_lots(c, N=300, IN=40, OUT=70, V=900):
+    """2 FPGAs, and lots of more than one line, as in the big circuits (8-20 lines on a Rocket of 64 cores): the random programs have at most 12 entries in a lot.
+    Each FPGA adds to its N registers those that the other has sent; 0 also adds a long input, 1 also gives a long output."""
+    nc, regs, lots, boxes, init = c['NX'] * c['NY'], {}, [], {}, {}
+    code = {(f, core): [] for f in (0, 1) for core in range(nc)}
+    first = lambda f, q: 1000 * f + 3 * q + 1                                  # noqa: E731
+    for f in (0, 1):
+        for q in range(N):
+            core, k = q % nc, q // nc
+            code[f, core] += [(300 + 2 * k, 'XRCV', dict(rd=20 + k, posto=k)), (460 + 2 * k, 'ADD', dict(rd=100 + k, a=100 + k, b=20 + k)), (620 + 2 * k, 'XSEND', dict(slot=1000 * f + q, a=100 + k))]
+            boxes.setdefault((f, core), []).append([k, first(1 - f, q)])
+            init.setdefault((f, core), [[1, 7919]]).append([100 + k, first(f, q)])
+            regs[f'r{f}_{q}'] = dict(w=16, padrone=[[f, core, 100 + k]], copie=[])
+        lots.append(dict(tipo='stato', da=f, a=1 - f, scadenza=290, voci=[dict(casella=1000 * f + q, stato=[f'r{f}_{q}', 0], posti=[[q % nc, q // nc]]) for q in range(N)]))
+    top = N // nc + 1                                                          # the places and the registers after those of the state
+    for q in range(IN):
+        core, k = q % nc, q // nc
+        code[0, core] += [(301 + 2 * k, 'XRCV', dict(rd=200 + k, posto=top + k)), (461 + 2 * k, 'ADD', dict(rd=220 + k, a=220 + k, b=200 + k))]
+        regs[f'i{q}'] = dict(w=16, padrone=[[0, core, 220 + k]], copie=[])
+    lots.append(dict(tipo='ingresso', da='host', a=0, scadenza=290, voci=[dict(ingresso=['i', q], posti=[[q % nc, top + q // nc]]) for q in range(IN)]))
+    for q in range(OUT):
+        core, k = q % nc, q // nc
+        code[1, core] += [(561 + 2 * k, 'ADD', dict(rd=220 + k, a=100 + k, b=1)), (621 + 2 * k, 'XSEND', dict(slot=2000 + q, a=220 + k))]
+    lots.append(dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2000 + q, uscita=['o', q]) for q in range(OUT)]))
+    doc, code = prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=2, Q=2, vcpl=V, registri=regs, cassetta=boxes, ingr=dict(i=dict(w=16 * IN)),
+                              uscite=dict(o=dict(w=16 * OUT, parole=[[1, q % nc, 220 + q // nc] for q in range(OUT)])))
+    for x in doc['core']:
+        x['init'] = init[x['fpga'], x['core']] + [[220 + k, 0] for k in range(IN) if x['fpga'] == 0 and k * nc + x['core'] < IN]
+    return doc, code
+
+
 class Recorded:
-    """One run of a program (`early`, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
+    """One run of a program (`early`, `long`, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
 
     def __init__(self, folder, kind, seed, n, vcycles, conf=None, bus=None):
         r = random.Random(f'record {kind} {seed} {n}')
@@ -193,12 +224,15 @@ class Recorded:
         c = self.conf
         if kind == 'early':
             doc, code = early(c)
+        elif kind == 'long':
+            doc, code = long_lots(c)
         elif kind == 'dense':
             doc, code, _ = prove4.denso4.genera(seed, NX=c['NX'], NY=c['NY'], L=c['L'], fermata=r.random() < .8, densita=r.choice([1, .9]), F=n)
         else:
             doc, code = prove4.G.compila(prove4.G.Circuito(seed), seed, voli=1, NX=c['NX'], NY=c['NY'], L=c['L'])
         m = self.m = real_cores.machine(doc, code, c, seed if bus is None else bus)               # bus: other times of the bus
         self.car, self.n = m.car, m.p.F
+        self.lines = max((len(x['voci']) + 31) // 32 for x in m.p.lotti)                          # of the longest lot
         self.mask = r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
         m.corsa(vcycles, ingressi=prove4.ingressi(m, seed), maschera=self.mask)
         m.svuota()

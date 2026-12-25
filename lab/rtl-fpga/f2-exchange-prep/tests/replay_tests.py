@@ -150,9 +150,9 @@ UNSEEN = {'does not look at the room in the ring': 'the lots in flight take 24 l
 def broken(folder, seed, n, which):
     """The real circuit broken in one way of record_replay.BROKEN (0: as it is), replayed as a user would (REPLAY_TRIALS rounds, nobody slow), every FPGA in
     turn the real one: says how many times it is seen, and at least once it must be. The program matters: 32 3 is stopped by its stop lot after 2 Vcycles,
-    too few for the credits; the others never stop by themselves; `early 2` is record_replay.early"""
-    rec = rr.Recorded(folder, 'early' if seed == 'early' else 'dense', 0 if seed == 'early' else int(seed), int(n), VCYCLES)
-    seed = 0 if seed == 'early' else int(seed)
+    too few for the credits; the others never stop by themselves; `early 2` and `long 2` are record_replay.early and long_lots"""
+    rec = rr.Recorded(folder, seed if seed in ('early', 'long') else 'dense', 0 if seed in ('early', 'long') else int(seed), int(n), VCYCLES)
+    seed = 0 if seed in ('early', 'long') else int(seed)
     name = (None, *rr.BROKEN)[int(which)]
     seen, tried, why = 0, [(real, every) for real in range(rec.n) for every in (1, 200)], ''
     for real, every in tried:

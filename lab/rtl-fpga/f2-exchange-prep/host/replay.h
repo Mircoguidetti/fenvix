@@ -71,7 +71,8 @@ struct replay {
   uint32_t wrong_at;
   int wrong_kind;
   int last_moment;                             /* the fakes send their lots of k as late as an FPGA may: when they have those of the real one of k */
-  uint8_t rung[9][8];                          /* [reader][place] of the bells: something has been written there */
+  uint8_t rung[9][8];                          /* [reader][place] of the bells: something has been written there, in session rung_in */
+  uint16_t rung_in;
   int next_keeper, next_late, next_teller;
   uint32_t stops[9];                           /* stop lots of the real one that p has */
   uint8_t stopped_by[9];                       /* p gets stop lots from the real one */
@@ -95,7 +96,8 @@ struct replay_board {                          /* what only the owner of the rea
   int (*load)(void *ctx, uint16_t run);        /* the cores as at the start of the recording, with the run number BEFORE this one (ISA v4 §5.6): lots of
                                                 * this run may come before `start`, and wait */
   int (*start)(void *ctx, uint16_t run);       /* start it, for the Vcycles and with the mask of the recording */
-  int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors */
+  int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors
+                                                * of its own. The errors of the exchange (its register 4) are read here, after this */
   uint64_t (*now_us)(void *ctx);               /* called at every loop; ~0: the board has failed */
 };
 /* rounds times: load, start, replay until the end, check; run numbers first_run, first_run + 1... (16 bits, they wrap). Stops at the first thing wrong,

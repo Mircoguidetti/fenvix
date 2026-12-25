@@ -49,15 +49,15 @@ Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 | Prova dell'incarico | Esito |
 | --- | --- |
 | 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | @@PEERS@@ |
-| 2. Corsa registrata e ripetuta: 10 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
+| 2. Corsa registrata e ripetuta: 11 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
 | 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
 | 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
 | 3. La stessa su pagine grandi vere (GitHub Actions, corsa @@RUN@@) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
 | 4. Guasti: CRC sbagliato, sessione vecchia, credito perso, finta lenta, spegnimento a metà, più altri 6 | tutti visti; la finta lenta rallenta e basta |
-| 4. Il circuito vero rotto apposta, un difetto alla volta: i 207 delle liste già fatte per il core e per lo scambio, con 5 programmi da 2, 3 e 8 FPGA. "Visto" vuol dire che almeno un programma, con una delle FPGA al posto della vera, fa fermare la ripetizione. Se passa, si rifà la stessa corsa con tutte le FPGA simulate, per sapere se quel difetto fa danni | @@BROKEN@@ |
+| 4. Il circuito vero rotto apposta, un difetto alla volta: i 207 delle liste già fatte per il core e per lo scambio, con 6 programmi da 2, 3 e 8 FPGA, uno con lotti da 10 righe. "Visto" vuol dire che almeno un programma, con una delle FPGA al posto della vera, fa fermare la ripetizione. Se passa, si rifà la stessa corsa con tutte le FPGA simulate, per sapere se quel difetto fa danni | @@BROKEN@@ |
 | 5. Comandi AWS e freni | 25 prove, 0 fallite |
 | 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
-| 6. Un difetto alla volta nel nostro codice | 105 difetti, 105 visti |
+| 6. Un difetto alla volta nel nostro codice | 111 difetti, 111 visti |
 
 **Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
 
@@ -78,10 +78,10 @@ La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file
 - `launch.sh` e `collect.sh` riconoscono una macchina dalle nostre etichette. Se la risposta di AWS si perde e la macchina tarda a comparire negli elenchi, `launch.sh` lo dice e chiede di rilanciare `collect.sh`, che le rimette l'allarme. Intanto valgono i freni interni.
 - Un bit sbagliato in un valore che il programma non usa non si vede a metà corsa. Nei valori mandati dalla FPGA vera si vede sempre.
 - Una corsa vera deve fare almeno 18 giri. Nei primi 18 un partecipante trattiene i crediti, uno, di solito un altro, manda tardi, anche solo il lotto di fine corsa. In un giro su tre tutte le finte mandano all'ultimo momento, in metà dei giri i primi lotti arrivano prima della partenza e in 9 giri una finta manda un messaggio sbagliato (CRC, sessione o posizione) che poi corregge. È così che si vede una FPGA che non aspetta o non controlla. Per questo il registro 22 della FPGA vera (le riletture) non è 0 dopo quei giri.
-- Quello che si vede dipende dal programma registrato: una sola registrazione non basta. La prova con la FPGA vera va fatta con almeno le 5 registrazioni della prova larga e, per ognuna, dando alla FPGA vera ogni numero a turno, almeno 18 giri ogni volta. Se la FPGA vera riceve lotti solo dall'host, i messaggi sbagliati non ci sono: li mandano le finte.
+- Quello che si vede dipende dal programma registrato: una sola registrazione non basta. La prova con la FPGA vera va fatta con almeno le 6 registrazioni della prova larga e, per ognuna, dando alla FPGA vera ogni numero a turno, almeno 18 giri ogni volta. Se la FPGA vera riceve lotti solo dall'host, i messaggi sbagliati non ci sono: li mandano le finte.
 - @@HOLES@@
 - I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, i file più grandi restano fuori finché il resto ci sta, e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice.
-- Se la FPGA vera scrive nei campanelli o negli anelli di altri, la ripetizione la ferma. Non guarda invece la parte della pagina grande che il contratto non usa, né la memoria del computer fuori dalle nostre pagine: su una FPGA vera nessuno segnala una scrittura fuori posto.
+- Se la FPGA vera scrive nei campanelli di altri, o negli anelli dove leggono le altre, la ripetizione la ferma. Non guarda gli anelli dove legge la vera stessa: se copre una riga non ancora letta se ne accorge il CRC, se è già letta non cambia niente. Non guarda nemmeno la parte della pagina grande che il contratto non usa, né la memoria del computer fuori dalle nostre pagine: su una FPGA vera nessuno segnala una scrittura fuori posto.
 - I campi a 0 della testata si controllano nei messaggi per le finte, non in quelli per l'host.
 - Se si cambia core (strada B) si rifà la registrazione.
 - Il programma che `launch.sh` deve lanciare per le 20 ore (carica i core, chiama `replay_many`) non c'è: dipende dal caricatore, che è un altro lavoro.
@@ -101,6 +101,8 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | 5, codice | `review` completa: 0 / 0 / 0 / 2, pulito | 0 / 1 / 1 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **cambiato metodo** |
 | 6, codice | `review` completa: 0 / 0 / 1 / 2, pulito | 0 / 1 / 3 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **prova automatica allargata** |
 | 7, codice | `review` completa: 0 / 2 / 0 / 4, **non pulito** | 0 / 1 / 1 / 0, **non pulito** | corretti tutti, ognuno con una prova nuova; **prova larga senza l'arbitro del bus** |
+| 8, codice | `review` completa: 0 / 0 / 1 / 2, pulito | 0 / 1 / 0 / 3, **non pulito** | corretti tutti, ognuno con una prova nuova; **programma con lotti lunghi** |
+@@ROUND9@@
 
 **Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
 
@@ -113,3 +115,7 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 **L'alto del giro 6:** la ripetizione dava per buona una FPGA che usa un lotto arrivato in anticipo, perché le finte non mandavano mai in anticipo. I 14 modi scelti da noi non bastavano. Adesso la prova usa le 207 rotture delle liste che il progetto aveva già, e il confronto lo fa la macchina intera: se una rottura fa sbagliare la macchina intera e la ripetizione non la vede, la prova fallisce.
 
 **I tre alti del giro 7:** due rotture passavano ancora, perché le finte mandavano sempre appena potevano: adesso in un giro su tre mandano all'ultimo momento. La terza era una FPGA che scrive sopra i campanelli degli altri: se ne accorgeva solo l'arbitro del bus simulato, che su una macchina vera non c'è. Adesso lo controlla la ripetizione, e la prova larga gira con l'arbitro zitto. Rifacendola è uscito un errore del banco: il circuito simulato nasceva prima del sorteggio, quindi i registri senza reset partivano spesso da zero invece che da un valore a caso. Corretto.
+
+**L'alto del giro 8:** nessun programma registrato aveva lotti più lunghi di una riga, mentre i circuiti grandi ne hanno da 8-20. Due rotture dei lotti lunghi passavano, e la prova larga le chiamava innocue perché nemmeno la macchina intera, con quei programmi corti, sbagliava. Adesso c'è un programma con lotti da 10 righe, e quello che nessun programma fa vedere è elencato qui sotto invece di restare nascosto.
+
+@@HARMLESS@@
