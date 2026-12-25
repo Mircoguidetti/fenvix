@@ -137,21 +137,14 @@ class Bench:
             got.append(('NOT FOUND:', f'the text of {m["origName"]}, its `cover` are not in this list,', *self.place(m)[:2]))
         return got
 
-    def text(self, m):
-        """the text of the module m, from its name to its end"""
-        f, line, column = self.place(m)
-        text = plain(open(f, encoding='latin-1').read())
-        at = sum(len(x) + 1 for x in text.split('\n')[:line - 1]) + column - 1
-        end = re.compile(r'\bend(?:module|interface|program|package)\b').search(text, at)
-        return text[at:end.start() if end else len(text)]
-
-    def reads_added(self, cells, gone, names):
+    def reads_added(self, cells, gone, names, texts):
         """what the instances read in the modules `gone`, that binds taken away have added: without them the name can reach something else.
-        names: of the instances taken away; of `k.LIMIT`, a parameter, the tree has only the value"""
+        names: of the instances taken away; of `k.LIMIT`, a parameter, the tree has only the value.
+        texts: of the modules, after the macros"""
         mine = self.below(cells)
         for b in mine.values():
             if b['type'] not in ('PACKAGE', 'CLASS'):
-                for x in re.finditer(r'(?<![\w$])([A-Za-z_][\w$]*)\s*\.\s*([A-Za-z_][\w$]*)', self.text(b)):
+                for x in re.finditer(r'(?<![\w$])([A-Za-z_][\w$]*)\s*\.\s*(?=([A-Za-z_][\w$]*))', texts.get(b['origName'], '')):
                     if x.group(1) in names:
                         return f'{b["origName"]} reads {x.group(1)}.{x.group(2)}, which a bind taken away may have added'
             for x in inside(b):
@@ -248,10 +241,11 @@ class Bench:
                         got.append(None)
                 elif x.get('type') == 'CELL' and x['name'].startswith('__VdummyInstOf'):
                     pass        # of Verilator, for an interface with no instance
-                elif x.get('type') == 'STMTEXPR' and any(y.get('name') == 'set_randmode' for y in children(x)):
-                    pass        # of Verilator, in the first class: one for each random variable of all the classes
+                elif x.get('type') == 'STMTEXPR' and any(y.get('name') in ('set_randmode', 'write_var') for y in children(x)) or \
+                        x.get('name') == '__Vconstraint_init':
+                    pass        # of Verilator, in the classes: it depends on what the whole bench does with random variables
                 elif x is not n and x.get('type') in apart:
-                    later.append((x, f'{path}.{x.get("name")}'))
+                    later.append((x, f'{path}.{name(x.get("name"))}'))
                 else:
                     got.append((x.get('type'), name(x.get('name')), x.get('edgeType')))
                     below = self.modules.get(x.get('modp')) if x.get('type') == 'CELL' else None
@@ -282,7 +276,8 @@ class Bench:
 
 
 def expanded(files, options):
-    """{module: [(kind, label, file, line)]}: the assertions of every module, in the text after the macros, with the place in the source"""
+    """-> ({module: [(kind, label, file, line)]}, {module: text}): the assertions of every module, in the text after the macros, with the
+    place in the source, and that text"""
     r = subprocess.run([V._verilator(), '-E', '--timing', '--assert', *options, *files], capture_output=True, text=True, errors='surrogateescape')
     if r.returncode:
         raise BindError('Verilator does not read the bench: ' + ' '.join(r.stderr.split('\n')[:3])[:400])
@@ -296,16 +291,18 @@ def expanded(files, options):
         places.append((f, line))
         clean.append(x)
     t, got = re.sub(r'\bvirtual\s+interface\b', lambda x: re.sub(r'\S', ' ', x.group(0)), plain('\n'.join(clean))), {}
+    texts = {}
     for m in re.finditer(r'\b(?:macro)?(module|interface|program|checker)\s+(?:automatic\s+|static\s+)?(\\\S+|[A-Za-z_][\w$]*)', t):
         end = re.compile(rf'\bend{m.group(1)}\b').search(t, m.end())
         name = m.group(2).removeprefix('\\')
         if name == 'class':         # interface class
             continue
         got.setdefault(name, [])
+        texts[name] = texts.get(name, '') + t[m.end():end.start() if end else len(t)]
         for x in ASSERTION.finditer(t, m.end(), end.start() if end else len(t)):
             got[name].append((x.group(2) + (' property' if (x.group(3) or '').strip() == 'property' else ''), x.group(1) or '(no name)',
                                                    *places[t.count('\n', 0, x.start(2))]))
-    return got
+    return got, texts
 
 
 def statement(text, line, column, name):
@@ -355,6 +352,13 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
     for r in rows:
         if r[0] not in texts:
             texts[r[0]] = open(r[0], encoding='latin-1').read()
+    written, words = expanded([*chip, *files], options)
+    others = {bench.place(x)[0] for r in rows for x in bench.below(r[6]).values() if x['type'] not in ('PACKAGE', 'CLASS') and x['origName'] not in written}
+    if others:          # after the others, as Verilator reads them: with their macros
+        try:
+            written, words = expanded([*chip, *files, *sorted(others)], options)
+        except BindError:
+            pass        # the assertions come from the tree, with a message (`asserted`)
     more = True
     while more:         # taking one away can take others with it
         more, gone = False, {a for r in rows if r[5] for a in bench.below(r[6]) if bench.modules[a]['type'] not in ('PACKAGE', 'CLASS')}
@@ -365,7 +369,7 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
             f, line, column, _m, cell, why, cells = r
             if why:
                 continue
-            r[5] = bench.reads_added(cells, gone, {x[4]['origName'] for x in rows if x[5]} - {cell['origName']})
+            r[5] = bench.reads_added(cells, gone, {x[4]['origName'] for x in rows if x[5]} - {cell['origName']}, words)
             if not r[5] and f in cut:       # one statement can add more instances: they go away together
                 try:
                     same = statement(texts[f], line, column, cell['origName']) in cut[f]
@@ -388,13 +392,7 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         with open(new[f], 'w', encoding='latin-1') as fh:
             fh.write(t)
     # Verilator finds some modules by itself (-y): their files are only in the tree
-    lines, written = [], expanded([*chip, *files], options)
-    more = {bench.place(x)[0] for r in rows for x in bench.below(r[6]).values() if x['type'] not in ('PACKAGE', 'CLASS') and x['origName'] not in written}
-    if more:            # after the others, as Verilator reads them: with their macros
-        try:
-            written = expanded([*chip, *files, *sorted(more)], options)
-        except BindError:
-            pass        # the assertions come from the tree, with a message (`asserted`)
+    lines = []
     gone = set()
     for f, line, _c, m, cell, why, cells in sorted(rows, key=lambda x: x[:3]):
         lines.append(f'{"REMOVED" if why else "KEPT"} {f}:{line} bind {m} {bench.name(cell)} {cell["origName"]}' + (f': {why}' if why else ''))

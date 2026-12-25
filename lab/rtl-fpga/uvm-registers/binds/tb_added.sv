@@ -16,7 +16,8 @@ bind chip with_timing t(.clk(clk), .x(a));
 bind chip counter k(.clk(clk), .x(a));
 bind chip watch w(.clk(clk));
 bind chip again g(.clk(clk));
-module limit(input clk, input [7:0] x); on_limit: assert property (@(posedge clk) x < k.LIMIT); endmodule
+`define LIM k.LIMIT
+module limit(input clk, input [7:0] x); on_limit: assert property (@(posedge clk) x < `LIM); endmodule
 bind chip limit v(.clk(clk), .x(q));
 // a checker with more in it for the chip with STEP = 2
 module wide(input clk, input [15:0] x); only_wide: assert property (@(posedge clk) x != 16'h12); endmodule
