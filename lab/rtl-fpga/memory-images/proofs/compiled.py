@@ -87,30 +87,17 @@ def early_sends(f, c, here, want, traces, seeds=40):
     return [f'{F} FPGA, --exchange: {e}' for e in errors]
 
 
-def older(f, want, traces, seeds=40):
-    """the same circuit through the two compilers of before; with 2 FPGAs, divided so that at least `want` reads are moved ahead -> errors"""
-    errors = []
-
-    def two():
-        best = None
-        for s in range(seeds):
-            r = compila_fpga.compila_fpga(f, 2, k=4, divisione=lambda g, s=s: DF.dividi_fpga(g, 2, a_caso=random.Random(s)))
-            n = len(r[0].get('derivati', ()))
-            best = max(best or (n, r), (n, r), key=lambda x: x[0])
-            if n >= want:
-                return r
-        errors.append(f'compila_fpga.py, 2 FPGAs: {best[0]} early reads, expected {want}')
-        return best[1]
-    for road, build in (('compila_fpga.py, 1 FPGA', lambda: compila_fpga.compila_fpga(f, 1, k=4)), ('compila_fpga.py, 2 FPGAs', two),
-                        ('compila_v2.py', lambda: compila_v2.compila(f, k=4))):
-        doc, prog, _info = build()
-        p = M.Programma(doc, prog, images=True)
-        for name, tr, put in traces:
-            try:
-                errors += [f'{road}, {name}, {k}: {v}' for k, v in compare(put(p), tr, False).items()]
-            except M.ErroreModello as e:
-                errors.append(f'{road}, {name} refused: {e}')
-    return errors
+def older(f, want, seeds=40):
+    """the same circuit through the two compilers of before, that take no state away: (name, program); with 2 FPGAs, divided so that at least `want` reads are moved ahead"""
+    yield 'compila_fpga.py, 1 FPGA', compila_fpga.compila_fpga(f, 1, k=4)
+    for s in range(seeds):
+        r = compila_fpga.compila_fpga(f, 2, k=4, divisione=lambda g, s=s: DF.dividi_fpga(g, 2, a_caso=random.Random(s)))
+        if len(r[0].get('derivati', ())) >= want:
+            break
+    else:
+        raise SystemExit(f'compila_fpga.py, 2 FPGAs: less than {want} early reads with {seeds} divisions')
+    yield 'compila_fpga.py, 2 FPGAs', r
+    yield 'compila_v2.py', compila_v2.compila(f, k=4)
 
 
 def runner(p, Machine):
@@ -144,28 +131,35 @@ def prove(name, work, cycles):
         f = fnx.leggi_testo(h.read(), images=True)
     a = common.load(os.path.join(here, 'A.trace.json'))
     b = common.load(os.path.join(here, 'B.trace.json')) if c.second else None
-    for keep in (True, False):
-        for F in (1, 2):
-            where = f'{F} FPGA, {"all kept" if keep else "useless state taken away"}'
-            p, n = compile_(f, F, keep, c.early or 1, os.path.join(here, f'p{F}{"k" if keep else ""}'), bool(c.road))
-            if F == 2:
+    memories = fixed = ()
+    if b:
+        memories = c.loadable or common.filled_by(f.take_images()[1], c.second[0])
+        fixed = [n for n in memories if not f.take_images()[1][n].loadable]
+
+    def programs():
+        """(name, program, True if it has every name of the circuit)"""
+        for keep in (True, False):
+            for F in (1, 2):
+                p, n = compile_(f, F, keep, c.early or 1, os.path.join(here, f'p{F}{"k" if keep else ""}'), bool(c.road))
                 out['early'] = max(out['early'], n)
-            out['errors'] += [f'{where}, A, {k}: {v}' for k, v in compare(p, a, keep).items()]
-            if not b:
-                continue
-            memories = c.loadable or common.filled_by(f.take_images()[1], c.second[0])
-            fixed = [n for n in memories if not f.take_images()[1][n].loadable]
-            try:
-                q = p
-                for n in memories:
-                    q = q.load_image(n, os.path.join(here, 'B', c.second[1]), 'hex' if c.second[0] == '-' else None)
-            except M.ErroreModello as e:
-                if not fixed:
-                    out['errors'].append(f'{where}, B refused: {e}')
-                continue
-            if fixed:
-                out['errors'].append(f'{where}: {fixed} fixed, and a new image was accepted')
-            out['errors'] += [f'{where}, B, {k}: {v}' for k, v in compare(q, b, keep).items()]
+                yield f'{F} FPGA, {"all kept" if keep else "useless state taken away"}', p, keep
+        for where, (doc, prog, _info) in older(f, min(c.early, 1)):
+            yield where, M.Programma(doc, prog, images=True), True
+    for where, p, keep in programs():                               # the same questions to every compiler
+        out['errors'] += [f'{where}, A, {k}: {v}' for k, v in compare(p, a, keep).items()]
+        if not b:
+            continue
+        try:
+            q = p
+            for n in memories:
+                q = q.load_image(n, os.path.join(here, 'B', c.second[1]), 'hex' if c.second[0] == '-' else None)
+        except M.ErroreModello as e:
+            if not fixed:
+                out['errors'].append(f'{where}, B refused: {e}')
+            continue
+        if fixed:
+            out['errors'].append(f'{where}: {fixed} fixed, and a new image was accepted')
+        out['errors'] += [f'{where}, B, {k}: {v}' for k, v in compare(q, b, keep).items()]
     traces = [('A', a, lambda p: p)]
     if b and not fixed:
         def second(p):
@@ -174,7 +168,6 @@ def prove(name, work, cycles):
             return p
         traces.append(('B', b, second))
     out['errors'] += early_sends(f, c, here, min(c.early or 1, out['early']), traces)
-    out['errors'] += older(f, min(c.early, 1), traces)
     if out['early'] < c.early:
         out['errors'].append(f'{out["early"]} early reads, expected {c.early}')
     return out

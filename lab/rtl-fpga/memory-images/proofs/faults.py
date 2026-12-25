@@ -32,6 +32,7 @@ LOST = PROGRAM, "    if not images:\n        return doc\n", '    return doc\n'
 ATTACH = 'program_images.attach(doc, fr.images, fr.derivati)'
 ATTACH_ON_DISK = '            doc = program_images.attach(doc, images, derivati)\n'
 WITHOUT = "    doc = dict({k: x for k, x in doc.items() if k not in ('immagini', 'derivati', 'loadable')}, isa=doc['isa'] % 100)\n"
+ALL_LOADABLE = "    doc = dict(doc, loadable=list(doc['immagini'])) if 'loadable' in doc else doc\n"
 TAKE, FIRST = '    {0}, images = {0}.take_images()', '; images = dict(list(images.items())[:1])'
 STALE = IMAGES, '    for n, v in new.items():\n', '    for n, v in ():\n'
 
@@ -77,6 +78,10 @@ FAULTS = {
     'compila_v2.py loses the contents': ([(PHASE3, '    compila_fpga.program_images.check(doc, fnx, images, {})\n', WITHOUT)], [('values 1', 'phase3 source 1 0 0 0 0'), ('circuits two', 'compila_v2.py, A, python')]),
     'compila_fpga.py takes only the first image': ([(PHASE2, TAKE.format('f'), TAKE.format('f') + FIRST)], [('circuits two', r'compila_fpga.py, 1 FPGA, A, python(.|\n)*compila_fpga.py, 2 FPGAs, A, python')]),
     'compila_v2.py takes only the first image': ([(PHASE3, TAKE.format('fnx'), TAKE.format('fnx') + FIRST)], [('circuits two', 'compila_v2.py, A, python')]),
+    'the program of compila_fpga.py says that a fixed memory can change': ([(PHASE2, '        program_images.check(doc, f, images, {})\n', '    ' + ALL_LOADABLE), (PHASE2, '    program_images.check(doc, f, images, letture)\n', ALL_LOADABLE)],
+                                                                           [('circuits later_initial', r'compila_fpga.py, 1 FPGA: .* fixed, and a new image was accepted(.|\n)*compila_fpga.py, 2 FPGAs: .* fixed, and a new image')]),
+    'the program of compila_v2.py says that a fixed memory can change': ([(PHASE3, '    compila_fpga.program_images.check(doc, fnx, images, {})\n', ALL_LOADABLE)], [('circuits later_initial', 'compila_v2.py: .* fixed, and a new image was accepted')]),
+    'the program of compila_v2.py has lost a name': ([(PHASE3, '    compila_fpga.program_images.check(doc, fnx, images, {})\n', "    doc = dict(doc, registri=dict(list(doc['registri'].items())[1:]))\n")], [('circuits two', 'compila_v2.py, A, coverage')]),
     # who does not know
     'the reader of version 0 lets images through': ([('fase1/fnxir/fnx.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx.leggi_testo 100: did not stop')]),
     'the reader of version 2 lets images through': ([('n5-clock/fnxir2/fnx2.py', '    if con_immagini and not images:\n', '    if False:\n')], [('stops', 'fnx2.leggi_testo 102: did not stop')]),
