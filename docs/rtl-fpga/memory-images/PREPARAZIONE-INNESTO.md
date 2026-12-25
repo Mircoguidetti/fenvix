@@ -1,5 +1,7 @@
 # Memorie riempite da file: la preparazione dell'innesto (25/12/2026)
 
+**Aggiornamento, stesso giorno:** l'innesto A è fatto, vedi [INNESTO-A.md](INNESTO-A.md). Questa nota racconta com'erano le cose prima; per gli innesti B e C vale [PASSAGGIO.md](PASSAGGIO.md).
+
 **In breve.** Le sette modifiche sono pronte per i file di oggi, in copia. **Nei file veri non è ancora entrato niente.** La modifica 2 (compilatore) è riscritta a mano sul compilatore con i lotti, compresa la sua versione di stamattina. Le prove che passavano anche con un innesto rotto adesso si fermano. L'innesto A aspetta una cosa sola: che i lotti del compilatore entrino nel ramo comune.
 
 Parole usate: **innesto** è portare nei file veri una modifica già provata in copia; **ramo comune** è `claude/agenti`; **lotti** sono i gruppi di invii del compilatore; **immagine** è il contenuto iniziale di una memoria. L'incarico, con cancelli e trappole, è in `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-memorie.md`.
@@ -9,7 +11,7 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 
 **NON verificato:**
 - i file che cambieranno prima dell'innesto. Il compilatore può cambiare ancora: la modifica 2 si riporta sul commit che entra davvero, e le prove si rifanno lì. Dopo b2678344 il compilatore ha cambiato una prova sola (commit 63b83e15): la modifica ci entra, le prove del compilatore non sono state rifatte lì;
-- una parte delle prove dello scambio e quella dell'UVM: sono in coda su GitHub Actions (vedi "I rami degli altri");
+- una parte delle prove dello scambio e quella dell'UVM: fatte dopo, per l'innesto A (vedi `INNESTO-A.md`);
 - la modifica 7 sul traduttore di oggi: lì non entra, si riporta all'ultimo innesto;
 - le tappe 4, 5 e 6 di `prefixes.py` sull'albero innestato: sono del secondo innesto;
 - niente su una FPGA vera.
@@ -70,7 +72,7 @@ La sequenza 562 di `runs.py`, che avevamo segnalato, al commit 484d4f48 passa.
 | corsia: `tests.py`, e `proofs.py` p2 p3 p5 p6 p9 | 47 prove su 47; 3.600 circuiti a caso, 0 sbagliati |
 | scambio, su c09ba66b: lint, ponte, reset, porta | passate |
 | scambio: tutti i 271 programmi e metà del gruppo `rest` | passati sul ramo comune di prima dell'orologio (GitHub, corsa 51734639196: `cores` 0/3 1/3 2/3, `rest` 0/2) |
-| scambio intero su c09ba66b, e UVM (`g4 small`) | **in coda** su GitHub, corsa 51746072490 |
+| scambio intero su c09ba66b, e UVM (`g4 small`) | rifatti per l'innesto A: risultati in [INNESTO-A.md](INNESTO-A.md) |
 
 ## Il cancello A
 Controllato il 25/12 alle 07:40 UTC (08:40 in Italia), ramo comune al commit c09ba66b.

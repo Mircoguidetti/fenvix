@@ -82,7 +82,7 @@ GUASTI = {
     'GETC legge il valore': ("scrivi(fc, v['rd'], leggi_c(fc, v['a'], ciclo, chi), 0,", "scrivi(fc, v['rd'], g('a') & 1, 0,"),
     'sha del binario non controllato': ("if not isinstance(doc, dict) or doc.get('bin_sha256') != hashlib.sha256(dati).hexdigest():",
                                         "if not isinstance(doc, dict):"),
-    'scrivi_file senza controllo': ("    Programma(doc, istruzioni, tab)\n    doc = json.loads", "    doc = json.loads"),
+    'scrivi_file senza controllo': ("    Programma(doc, istruzioni, tab, images)\n    doc = json.loads", "    doc = json.loads"),
     'chiavi JSON ripetute accettate': ("        if k in d:\n            raise ErroreModello(f'chiave", "        if False:\n            raise ErroreModello(f'chiave"),
     'file illeggibile come errore grezzo': ("except (OSError, ValueError, RecursionError) as e:", "except ZeroDivisionError as e:"),
     'coordinate non intere': ("fc = (intero(f, 'fpga', 0), intero(c, 'core', 0))", "fc = (f, c)"),
@@ -100,7 +100,7 @@ GUASTI = {
     'registro iniziale non controllato': ("            for r, v in voce['init']:\n                self._registro(r)\n",
                                           "            for r, v in voce['init']:\n"),
     'XSEND a 8 bit': ("effetti[vis].append(('x', fc, v['slot'], val))", "effetti[vis].append(('x', fc, v['slot'], val & 0xFF))"),
-    'isa booleano accettato': ("if type(doc.get('isa')) is not int or doc['isa'] not in (1, 2):", "if doc.get('isa') not in (1, 2):"),
+    'isa booleano accettato': ("if type(doc.get('isa')) is not int or doc['isa'] not in (1, 2, 101, 102):", "if doc.get('isa') not in (1, 2, 101, 102):"),
     'tabella non copiata': ("            tabella = list(tabella)  ", "            tabella = tabella  "),
     'sovrapposizione delle memorie non controllata': ("and altra['base'] < base + ppv * prof:", "and False:"),
     # fase 3: regola della v2 (banco diviso) e traccia degli effetti
