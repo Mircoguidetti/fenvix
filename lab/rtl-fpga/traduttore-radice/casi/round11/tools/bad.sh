@@ -1,1 +1,2 @@
 cd /tmp/cr/b3/gh/$1; grep -H "^COUNT {" [0-9]*.txt | cut -c1-200; grep -h "^CASE" *.txt | grep -E "\| (different|unwarned|no witness|broken|slow|two answers|partial):|\| [a-z ]*\| (different|unwarned|no witness|broken|slow|two answers|partial)" | cut -c1-${2:-260}; grep -h "not as expected" *.txt | grep -v "expected: 0"
+grep -h "^CASE.* instead of " *.txt | cut -c1-${2:-260}   # the known circuits whose outcome is not the expected one
