@@ -26,7 +26,7 @@ Con `FNX_OTHER_SIMULATOR`: una macro del chip cambiata dal banco. Con `--accetta
 - Un'uscita costante data in un certo modo perdeva la riga di cambio al tempo 0 (il valore era giusto). Corretto, con i casi fissi `g3_`.
 
 ## Comandi
-In fondo a `RISULTATI-g3.md` e a `RISULTATI-g4.md`. Tutte le prove di G1-G3: `bash lab/rtl-fpga/g1-g2/rifai_g12.sh CARTELLA`; su GitHub Actions, cambiare `lab/rtl-fpga/g1-g2/github/jobs.txt`.
+Nella tabella "Prove" di `RISULTATI-g3.md` e in fondo a `RISULTATI-g4.md`. Tutte le prove di G1-G3: `bash lab/rtl-fpga/g1-g2/rifai_g12.sh CARTELLA`; su GitHub Actions, cambiare `lab/rtl-fpga/g1-g2/github/jobs.txt`.
 
 ## Prossimo passo
 U3, U4 e U5b (`PIANO-v4.md`, fase 5).

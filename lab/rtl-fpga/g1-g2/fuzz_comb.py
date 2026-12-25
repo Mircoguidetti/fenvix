@@ -10,7 +10,9 @@ times between two edges, more than once in the same instant, at the edge with `<
 a loop (an input that depends on an output that does not depend on that input), use an output as the clock of its own
 register, and force an output. One process prints every output at each change of one of them, another at each edge.
 
-Classes as in fuzz_env.py: same, stop, stop_run, genera_stop, discard, WRONG, WRONG_BUILD, GENERA_ERROR, PROOF_STOP, and
+Classes: same; discard (the bench does not run with the chip); genera_stop (genera.py refuses the chip for one of two known
+reasons, genera_class); stop_run (the bench has a force, the wrapper stops and says so, and before the force the lines are those of the
+chip); WRONG, WRONG_BUILD, GENERA_ERROR (an error of Python), PROOF_STOP (any other message of genera.py); and
 unstable (the lines differ, and the chip alone gives exactly the wrapper's lines when Verilator is given -fno-dfg or
 --public-flat-rw: the order of two processes of the bench woken in the same instant, that Verilator chooses), and
 one class for the lines that differ and that no option gives, proven on the case itself:
@@ -282,7 +284,7 @@ def bench(c, seed, v):
     force = ''
     if r.random() < 0.1:
         o, (_p, w) = r.choice(list(c.outputs.items()))
-        force = f' if (k == 9) force dut.{o} = {c.constant(w)}; if (k == 11) release dut.{o};'
+        force = f' if (k == 9) begin $display("%0t force", $time); force dut.{o} = {c.constant(w)}; end if (k == 11) release dut.{o};'
     d += ['  initial begin', '    for (k = 0; k < 60; k = k + 1) begin', *(f'      {x}' for x in steps), force, '    end',
           '    $finish;', '  end', 'endmodule']
     return '\n'.join(d) + '\n'
@@ -303,11 +305,39 @@ def last_values(text):
     return out
 
 
-def explained(d, v, chip, wrap):
-    """why the lines differ: 'unstable', 'order' (see the classes at the top) or WRONG"""
-    if wrap in [E.build_run(d, f'chip{v}{"".join(o)}', ['fz.v', f'tb{v}.sv'], o)[1] for o in
-                (['-fno-dfg'], ['--public-flat-rw'], ['-fno-dfg', '--public-flat-rw'])]:
-        return 'unstable'
+def genera_class(code, err):
+    """the class of a chip that genera.py refuses. Only two stops need no look: a construct that the converter names, and
+    a constant output that changes at time 0 in the chip, which the wrapper cannot do. A Python error, or any other message
+    (one of its own proofs found another value, for example), is a defect to look at"""
+    first = (err.strip().splitlines() or ['?'])[0]
+    if code != 1 or not first.startswith('genera.py:') or 'Traceback' in err or \
+            re.search(r'genera\.py: .*?\b(?!ErroreConversione)\w+(?:Error|Exception|Interrupt): ', err):
+        return 'GENERA_ERROR'
+    known = r"genera\.py: (convertitore o FNX-IR: ErroreConversione: |output \w+ is \w+ in Verilator before the chip's `initial` blocks too, )"
+    return 'genera_stop' if re.match(known, first) else 'PROOF_STOP'
+
+
+def classify(d, v, chip, kind, wrap):
+    """the class of a run of the wrapper: `kind` and `wrap` are its end and its text, `chip` the lines of the chip"""
+    if kind == 'run' and 'guscio fz: ' in wrap:
+        # right only for the reason that the bench gives (a force), and if every instant before the force is that of the chip
+        m = re.search(r'(?m)^(\d+) force$', wrap)
+        said = re.search(r'guscio fz: [^\n]*(?:written by the bench \(force\)|scritta da fuori \(scrittura gerarchica o force\))', wrap)
+        before = m and [[x for x in t.splitlines() if re.match(r'\d+ ', x) and int(x.split(' ', 1)[0]) < int(m[1])] for t in (chip, wrap)]
+        if said and before and (before[0] == before[1] or explained(d, v, *('\n'.join(x) for x in before), int(m[1])) != 'WRONG'):
+            return 'stop_run'
+        return 'WRONG'
+    if kind != 'ok':
+        return 'WRONG_BUILD'
+    return 'same' if wrap == chip else explained(d, v, chip, wrap)
+
+
+def explained(d, v, chip, wrap, end=None):
+    """why the lines differ: 'unstable', 'order' (see the classes at the top) or WRONG; with `end`, those before that instant"""
+    for o in (['-fno-dfg'], ['--public-flat-rw'], ['-fno-dfg', '--public-flat-rw']):
+        text = E.build_run(d, f'chip{v}{"".join(o)}', ['fz.v', f'tb{v}.sv'], o)[1]
+        if wrap == (text if end is None else '\n'.join(x for x in text.splitlines() if re.match(r'\d+ ', x) and int(x.split(' ', 1)[0]) < end)):
+            return 'unstable'
     if instants(chip) == instants(wrap) and last_values(chip) == last_values(wrap):
         return 'order'
     return 'WRONG'
@@ -331,23 +361,18 @@ def one_seed(seed, genera, work, variants, lib):
             res.append((seed, v, 'discard', f'{kind} {(re.findall("%Error.*", chip) or [""])[0]}'[:160]))
             continue
         if g.returncode:
-            why = (g.stderr.strip().splitlines() or ['?'])
-            bad = g.returncode != 1 or not why[0].startswith('genera.py:') or 'Traceback' in g.stderr
-            proof = re.search('does not build|chip / wrapper|at time 0 (?:stopped|does not)', g.stderr)
-            res.append((seed, v, 'GENERA_ERROR' if bad else 'PROOF_STOP' if proof else 'genera_stop', ' '.join(why)[:300]))
+            res.append((seed, v, genera_class(g.returncode, g.stderr), ' '.join(g.stderr.split())[:300]))
             continue
         gs = ['gen/guscio_fz.sv', 'gen/guscio_fz.cpp', *(os.path.join(E.HERE, x) for x in ('guscio_comune.cpp', 'nomi.cpp'))]
         wrapper = ['-CFLAGS', f'-I{E.HERE}', '-CFLAGS', '-std=c++17', '-LDFLAGS', f'-L{lib}', '-LDFLAGS', '-lmotore', '-LDFLAGS', f'-Wl,-rpath,{lib}']
         kind, wrap = E.build_run(d, f'wrap{v}', [*gs, tb], [], wrapper)
-        if kind == 'run' and 'guscio fz: ' in wrap:
-            res.append((seed, v, 'stop_run', re.search(r'guscio fz: [^\n]*', wrap).group(0)[:160]))
-        elif kind != 'ok':
-            res.append((seed, v, 'WRONG_BUILD', wrap.strip()[:200].replace('\n', ' ')))
-        elif wrap == chip:
-            res.append((seed, v, 'same', f'{len(chip.splitlines())} lines'))
-        else:
+        cls, note = classify(d, v, chip, kind, wrap), f'{len(chip.splitlines())} lines'
+        if kind != 'ok':
+            note = (re.search(r'guscio fz: [^\n]*', wrap) or re.search('(?s).*', wrap.strip().replace('\n', ' ')))[0][:200]
+        elif cls != 'same':
             a, b = next(((x, y) for x, y in zip_longest(chip.splitlines(), wrap.splitlines(), fillvalue='no line') if x != y), ('', ''))
-            res.append((seed, v, explained(d, v, chip, wrap), f'chip: {a} wrapper: {b}'[:300]))
+            note = f'chip: {a} wrapper: {b}'[:300]
+        res.append((seed, v, cls, note))
     return res
 
 

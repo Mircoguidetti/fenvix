@@ -1,11 +1,4 @@
-casi ^g3_
-casi ^[a-fh]|^g[^3]
-casi ^[i-z]
-suite cone cone-rotto comb-rotto tristate tristate-no
-suite pico
-suite vecchio
-suite nomi nomi-rotto
-suite largo largo-piu segno x lettore
+suite classi
 comb 500:539
 comb 540:579
 comb 580:619
@@ -20,3 +13,11 @@ comb 460:499
 scope 4700:4750
 env 13700:13749
 env 13750:13799
+casi ^g3_
+casi ^[a-fh]|^g[^3]
+casi ^[i-z]
+suite cone cone-rotto comb-rotto tristate tristate-no
+suite pico
+suite vecchio
+suite nomi nomi-rotto
+suite largo largo-piu segno x lettore
