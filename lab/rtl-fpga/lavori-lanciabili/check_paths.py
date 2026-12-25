@@ -18,7 +18,8 @@ DOCS = {'LAVORI-24-12.md': ('lr10-program', 'verilator-lr10', 'uvm-reference-ben
         'CONTROLLO-24-12-memorie.md': ('memory-images',),
         'CONTROLLO-24-12-e2.md': ('cl-v4-merge', 'cl-v4-clock', 'host-v4'),
         'CONTROLLO-25-12-lr10-97-core.md': ('unseen-faults', 'verilator-lr10'),
-        'CONTROLLO-25-12-memorie.md': ('memory-images', 'big-memories')}
+        'CONTROLLO-25-12-memorie.md': ('memory-images', 'big-memories'),
+        'CONTROLLO-25-12-k1-sintesi.md': ('fewer-bram',)}
 # files of the public Parendi repository, not of this one
 EXTERNAL = {'TestHarness.sv', 'SimMMIOToHostSnooper.sv', 'mt-mm_32.hex',
             'lab/rtl-fpga/g4/prova_g4.sh', 'loader.py', 'runs.py',          # on the branches of the UVM and host jobs, not here yet
