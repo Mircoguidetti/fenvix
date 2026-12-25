@@ -5,7 +5,7 @@
 #   g4 small|big           g4/prova_g4.sh of the UVM branch, joined to the rest
 #   host ARGUMENTS         host-v4/tests/ARGUMENTS of its branch, joined to the rest, with the changes 4, 5, 6 and host-v4.patch too
 # The commits of the day are here:
-COMMON=c09ba66b; COMPILER=63b83e15; UVM=d7b3bbf4; HOST=484d4f48; APPLY="1 2 3"
+COMMON=73e28dc2; COMPILER=5f44b510; UVM=c350446c; HOST=484d4f48; APPLY="1 2 3"
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); export FNX_STRUMENTI=${FNX_STRUMENTI:-$HOME/strumenti}; T=${RUNNER_TEMP:-/tmp}/graft; L=$T/lab/rtl-fpga
 kind=$1; shift
@@ -29,6 +29,7 @@ case $kind in
   lane) cd "$L/lane-compiler"; "$PY" "$@";;
   host) aws; cd "$L/host-v4"; make -s; python3 "tests/$1" "${@:2}";;
   g4)
+    mkdir -p "$HOME/.cache/coursier"; sudo chmod 755 /root; sudo mkdir -p /root/.cache; sudo ln -sfn "$HOME/.cache/coursier" /root/.cache/coursier      # fase1/rocket/compila.sh looks there
     bash "$L/installa-rocket.sh" > "$T.rocket.log" 2>&1 || { tail -20 "$T.rocket.log"; exit 1; }
     python3 -m venv "$HOME/venv-slang"; "$HOME/venv-slang/bin/pip" install -q --only-binary :all: pyslang==9.1.0
     SLANG=$HOME/venv-slang bash "$L/g4/prova_g4.sh" "$HOME/g4" "$1";;

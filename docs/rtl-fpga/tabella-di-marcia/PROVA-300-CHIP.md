@@ -1,5 +1,7 @@
 # Prova su chip diversi, prima di vendere (24/12/2026, seconda versione)
 
+**Date sospese dal 25/12:** Verilator misurato da noi è 2,15 volte più veloce del numero usato prima, e si cerca la strada nuova per il 5,5×. Tutte le date qui sotto non valgono finché non c'è, tranne quelle dei primi 25 chip, che aspettano solo il traduttore (`TABELLA-DI-MARCIA.md`, in cima).
+
 **La condizione di Mirco (24/12):** si vende solo dopo aver fatto girare il prodotto su tanti chip diversi, trovato dove sbaglia, corretto, e rifatto finché gli errori sono quasi zero: "ce ne possono essere 1 o 2".
 **Cambiata lo stesso giorno, con il suo "va bene":** prima solo 25 chip; gli altri dopo il controllo di gennaio sul 5,5×; esame e FPGA solo dopo il 5,5× misurato. Pochi chip piccoli, più medi e grandi, soprattutto nell'esame. Il file ha ancora il nome di prima per non rompere i collegamenti.
 
@@ -9,14 +11,14 @@
 - **210 chip invece di 400:** 150 per trovare e correggere gli errori, 60 per l'esame. Più 60 di riserva se l'esame va male.
 - **Si parte da 25.** Dicono presto se i chip veri funzionano o se se ne ferma uno su tre.
 - **Si vende solo se** nell'esame, su 60 chip mai visti (48 medi e 12 grandi, nessuno piccolo), ci sono **zero risultati sbagliati** e **al massimo 1 chip che si ferma**. Quello si corregge prima di vendere.
-- **Le date (rifatte il 25/12):** 7 marzo se l'esame passa al primo colpo, 15 aprile con intoppi e se passa al secondo (STIMATO). Quanto è probabile che passi oggi non lo sa nessuno.
+- **Le date (sospese, sono quelle di prima della misura di Verilator):** 7 marzo se l'esame passa al primo colpo, 15 aprile con intoppi e se passa al secondo (STIMATO). Quanto è probabile che passi oggi non lo sa nessuno.
 - **Costo:** gratis fino a febbraio. Poi le FPGA: circa 246 €, 369 € con un secondo esame, tetto 591 € (STIMATO).
 - **Il punto debole:** i chip grandi pubblici sono pochi. Per il primo esame dovrebbero bastare. **Per un secondo esame oggi non bastano con sicurezza**, e allora il 15 aprile non vale. Il primo passo li misura e ne cerca altri.
 
 ## Aggiornamento del 24/12: passo C0 (MISURATO)
-Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Nove giri di revisione, gli ultimi "puliti".
+Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Dieci giri di revisione, gli ultimi "puliti".
 - **I primi 25 sono pronti in Verilator** (3 piccoli, 18 medi, 4 grandi), con il programma che li lancia e quello che confronta due corse. C1 può partire appena il traduttore è pulito.
-- **I grandi non sono finiti:** al 25/12 sono 13 confermati da noi (11 misurati, più Rocket 64 e Snitch contati dai registri) e altri 6 con la sola taglia pubblicata. In tutto 19: ne mancano 13 per arrivare a 32. MemPool è grande anche lui, ma la sua misura si rifà prima di contarlo. Con lui si rifanno Ara e Caliptra, su GitHub.
+- **I grandi non sono finiti:** al 25/12 sono 15 confermati da noi (13 misurati, più Rocket 64 e Snitch contati dai registri) e altri 6 con la sola taglia pubblicata. In tutto 21: ne mancano 11 per arrivare a 32. Caliptra è ancora in misura su GitHub.
 - **I medi pubblici trovati sono pochi:** 6 interi nell'elenco di 137 progetti e 10 su 120 presi a caso da OpenCores, cioè circa 70 in tutto OpenCores (fra 34 e 124). Ne servono 222. Con questi due elenchi non si arriva: va deciso prima di CL (9 gennaio) dove prendere gli altri, o quanto ridurre. Resta la regola già scritta: prima si riduce la scorta, poi il lavoro, mai l'esame.
 
 ## Cosa ha verificato / cosa NON ha verificato

@@ -1,5 +1,7 @@
 # Quota AWS per le 8 FPGA: risposta e strada (24/12/2026)
 
+**Date sospese dal 25/12:** Verilator misurato da noi è 2,15 volte più veloce del numero usato prima, e si cerca la strada nuova per il 5,5×. Tutte le date qui sotto non valgono finché non c'è (`TABELLA-DI-MARCIA.md`, in cima).
+
 ## La risposta di AWS (chiusa: non si chiede più a Mirco)
 - **AWS ha dato 32 vCPU il 19/12, non 192.** Per averne di più prima bisogna usare le 32 (DICHIARATO da Mirco il 24/12, "già detto 100 volte").
 - Controllato nell'email di AWS del 19/12: conferma le 32, e dice che oltre le 32 si parla con il loro ufficio vendite (Sales), descrivendo il lavoro. La domanda è chiusa. L'email non scrive "prima usatele": quello lo sappiamo da Mirco.
@@ -22,7 +24,7 @@ Niente ore accese a vuoto: ogni ora qui sotto misura qualcosa che manca.
 | **QR.** Nuova domanda ad AWS, con l'uso in mano | domanda verso il 05/01, risposta verso il 12/01 | le 192 | 0 € |
 | Scambio misurato su 8 FPGA | 16/01 | era già nel piano | 78 €, tetto 129 €, già approvata |
 
-Le 20 ore di Q2 non sono soldi in più: si anticipano dalle 60 ore già contate nella tappa 5. La sintesi sta nelle 5 già approvate (75 € in tutto): quella del core vecchio già fatta, la prova del 24/12, quella di lr10 e questa. Ne resta una di riserva, perché la seconda prova del core non serve. **Se Mirco dice sì alla sintesi a 324 core (proposta del 25/12), la riserva è quella**, e non ne restano altre se lr10 va rifatta. Se ne serve una sesta, o si passano i 75 €, chiedo un altro sì (9-20 €). **In più c'è solo Q1.** Il sì alle ore va comunque chiesto adesso, perché la tappa 5 non è ancora approvata.
+Le 20 ore di Q2 non sono soldi in più: si anticipano dalle 60 ore già contate nella tappa 5. La sintesi sta nelle 5 già approvate (75 € in tutto): quella del core vecchio già fatta, la prova del 24/12, quella di lr10 e questa. Ne resta una di riserva, perché la seconda prova del core non serve. La sintesi a 324 core proposta il 25/12, che l'avrebbe usata, è sospesa. Se ne serve una sesta, o si passano i 75 €, chiedo un altro sì (9-20 €). **In più c'è solo Q1.** Il sì alle ore va comunque chiesto adesso, perché la tappa 5 non è ancora approvata.
 
 ## Cosa cambia nelle date
 | | Numero del 5,5× | Prodotto |

@@ -1,19 +1,19 @@
-one cycle of lr10 must last at most 19.61 us for 5.5x
-old programs, v4, last send at 40 %: 165 MHz
-old programs, v4, last send at 60 %: 200 MHz
-old programs, v4, last send at 80 %: 249 MHz
-old programs, v4, last send at 100 %: 298 MHz
-old programs, v4, last send at 100 %, program 7 % longer: 309 MHz
-new compiler, exchange 1378, sends at the end, program x 1.0: 6.9x at 250 MHz, 3.9x at 140 MHz; 5.5x needs at most 199 MHz
-new compiler, exchange 1378, sends at the end, program x 1.07: 6.4x at 250 MHz, 3.6x at 140 MHz; 5.5x needs at most 213 MHz
-new compiler, exchange 1378, early sends, program x 1.0: 10.5x at 250 MHz, 5.9x at 140 MHz; 5.5x needs at most 131 MHz
-new compiler, exchange 1378, early sends, program x 1.07: 9.8x at 250 MHz, 5.5x at 140 MHz; 5.5x needs at most 140 MHz
-new compiler, exchange 2288, sends at the end, program x 1.0: 5.6x at 250 MHz, 3.1x at 140 MHz; 5.5x needs at most 246 MHz
-new compiler, exchange 2288, sends at the end, program x 1.07: 5.2x at 250 MHz, 2.9x at 140 MHz; 5.5x needs at most 263 MHz
-new compiler, exchange 2288, early sends, program x 1.0: 8.3x at 250 MHz, 4.7x at 140 MHz; 5.5x needs at most 165 MHz
-new compiler, exchange 2288, early sends, program x 1.07: 7.8x at 250 MHz, 4.4x at 140 MHz; 5.5x needs at most 177 MHz
+one cycle of lr10 must last at most 9.11 us for 5.5x
+old programs, v4, last send at 40 %: 772 MHz
+old programs, v4, last send at 60 %: 971 MHz
+old programs, v4, last send at 80 %: 1209 MHz
+old programs, v4, last send at 100 %: 1446 MHz
+old programs, v4, last send at 100 %, program 7 % longer: 1500 MHz
+new compiler, exchange 1378, sends at the end, program x 1.0: 3.2x at 250 MHz, 1.8x at 140 MHz; 5.5x needs at least 429 MHz
+new compiler, exchange 1378, sends at the end, program x 1.07: 3.0x at 250 MHz, 1.7x at 140 MHz; 5.5x needs at least 459 MHz
+new compiler, exchange 1378, early sends, program x 1.0: 4.9x at 250 MHz, 2.7x at 140 MHz; 5.5x needs at least 282 MHz
+new compiler, exchange 1378, early sends, program x 1.07: 4.6x at 250 MHz, 2.5x at 140 MHz; 5.5x needs at least 302 MHz
+new compiler, exchange 2288, sends at the end, program x 1.0: 2.6x at 250 MHz, 1.5x at 140 MHz; 5.5x needs at least 529 MHz
+new compiler, exchange 2288, sends at the end, program x 1.07: 2.4x at 250 MHz, 1.4x at 140 MHz; 5.5x needs at least 566 MHz
+new compiler, exchange 2288, early sends, program x 1.0: 3.9x at 250 MHz, 2.2x at 140 MHz; 5.5x needs at least 356 MHz
+new compiler, exchange 2288, early sends, program x 1.07: 3.6x at 250 MHz, 2.0x at 140 MHz; 5.5x needs at least 381 MHz
 if the best Verilator measured by us is 9.27 kHz, 5.5x is 51.0 kHz
 if the best Verilator measured by us is 12 kHz, 5.5x is 66.0 kHz
 if the best Verilator measured by us is 15 kHz, 5.5x is 82.5 kHz
-if the best Verilator measured by us is 20 kHz, 5.5x is 110.0 kHz
-at 177 MHz the transport may last at most 9.9 us (estimated today: 2.74-6.38)
+if the best Verilator measured by us is 19.96 kHz, 5.5x is 109.8 kHz
+at 250 MHz the transport may last at most 2.3 us, if nothing else is longer (estimated today: 2.74-6.38)
