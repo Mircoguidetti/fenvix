@@ -65,7 +65,7 @@ def classify(folder):
     """{file: (class, why)}"""
     out = {}
     listed = subprocess.run(['git', '-C', folder, 'ls-files', '-co', '--exclude-standard', '.'], capture_output=True, text=True, check=True).stdout.split('\n')
-    for path in sorted(x for x in set(listed) if re.search(SOURCES, x) and not x.startswith('memory-images/')):
+    for path in sorted(x for x in set(listed) if re.search(SOURCES, x) and not x.startswith(('memory-images/', 'big-memories/'))):
         full = os.path.join(folder, path)
         if not os.path.exists(full):
             continue

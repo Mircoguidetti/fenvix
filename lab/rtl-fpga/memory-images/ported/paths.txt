@@ -7,3 +7,4 @@ lr10-all-cores/build_lr10.sh aside never: it converts and compiles one fixed chi
 lr10-all-cores/moved.py aside never: it counts what has changed in a saved run, from the names in the program, and runs nothing
 lr10-all-cores/random_states.py aside never: it calls esegui_grande.py, whose circuit and program come from the closed doors
 lr10-all-cores/states.py aside never: it makes random states with the interpreter; its circuit comes from the closed door `fnx.leggi_testo`
+uvm-attach/attach_engine.cpp aside never: it opens its program with `leggi` of motore.cpp without `images`, which refuses a file with images; it writes only what UVM asks for
