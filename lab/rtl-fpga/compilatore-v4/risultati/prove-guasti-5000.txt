@@ -1,5 +1,6 @@
-# python prove.py guasti --da 5000 --processi 2
-P6, guasti: 2479 s
+# GitHub Actions, run 51755957415, commit 79b2b5df: before the memories filled from files (graft A) and the last cases of test_batches.py.
+# python prove.py guasti --da 5000
+P6, guasti: 1583 s
    preso     3 divisione accettata per un altro chip: {'presi': 1, 'prove': 1}
    preso     3 divisione accettata per un altro numero di FPGA: {'presi': 1, 'prove': 1}
    preso     3 la riga di comando ignora --divisione: {'presi': 1, 'prove': 1}
@@ -27,7 +28,7 @@ P6, guasti: 2479 s
    preso     3.1 nothing alive: it stops without saying so: {'presi': 1, 'prove': 1}
    preso     3.1 removed memories are not written in the file: {'presi': 26, 'prove': 120}
    preso     3.1 si osserva uno stato che non c'è, senza dirlo: {'presi': 1, 'prove': 1}
-   preso     3.1 stato morto: il next dei registri vivi non si segue: {'programmi': 110, 'si ferma (ErroreFnx)': 169, 'presi': 169, 'rifiutati': 21}
+   preso     3.1 stato morto: il next dei registri vivi non si segue: {'rifiutati': 21, 'si ferma (ErroreFnx)': 169, 'presi': 169, 'programmi': 110}
    preso     3.1 stato morto: le scritture delle memorie vive non si seguono: {'programmi': 172, 'si ferma (ErroreFnx)': 102, 'presi': 102, 'rifiutati': 26}
    preso     3.1 the command line ignores --tieni-stato-morto: {'presi': 1, 'prove': 1}
    preso     3.2 --processi 0 accepted: {'presi': 1, 'prove': 1}
@@ -197,7 +198,7 @@ P6, guasti: 2479 s
    preso     3.6 up to 20 rounds of fixes while the message says 8: {'presi': 4, 'prove': 300}
    preso     3.6 up to 7 rounds of fixes while the message says 8: {'presi': 4, 'prove': 300}
    preso     3.7 a parità vince l'ultimo XSEND più tardi: {'presi': 11, 'prove': 300}
-   preso     3.7 candidates are not written to disk: {'si ferma (ErroreProcesso)': 40, 'presi': 102, 'prove': 120, 'si ferma (FileNotFoundError)': 33}
+   preso     3.7 candidates are not written to disk: {'si ferma (ErroreProcesso)': 55, 'presi': 102, 'prove': 120, 'si ferma (FileNotFoundError)': 47}
    preso     3.7 default of --semi: {'presi': 1, 'prove': 1}
    preso     3.7 i candidati di una corsa vecchia restano: {'presi': 102, 'prove': 120}
    preso     3.7 i candidati non scelti si cancellano: {'presi': 63, 'prove': 120}
@@ -218,7 +219,7 @@ P6, guasti: 2479 s
    preso     3.8 spostamento di alberi: se non può partire si ferma tutto: {'si ferma (ErroreParti)': 1, 'presi': 1, 'prove': 1}
    preso     3.8 spostamento fermato dopo la prima FPGA: {'presi': 1, 'prove': 300}
    preso     3.8 spostamento tenuto anche se non scende: {'presi': 73, 'prove': 300}
-   preso     3.8 spostamento tenuto anche se peggiora: {'presi': 82, 'prove': 300}
+   preso     3.8 spostamento tenuto anche se peggiora: {'presi': 73, 'prove': 300}
    preso     3.8 spostata la FPGA più svelta: {'presi': 54, 'prove': 300}
    preso     3.8 su disco lo spostamento non si tiene: {'presi': 3, 'prove': 120}
    preso     3.8 the command line ignores --sposta: {'presi': 1, 'prove': 1}

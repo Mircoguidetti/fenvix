@@ -1,221 +1,303 @@
-# coverage_check.py reasons, on the 246 lines that mutants.txt had after round 8 (4 processes, 1 h 35 min in two runs: the second one tried again, on every chip
-# that reaches the line, the lines reached by at most 2,500 chips, and those stopped by a case whose messages came in a different order each time).
-# 11 lines had an effect: the chips that show it are now in golden.py (FOUND) and the lines are gone. 19 more are gone because a new test of round 8 notices them.
-# Below, the 216 lines that stay.
-the same (380 tried, none seen to reach it): compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
-the same (380 tried, none seen to reach it): compila4 | _lavoro | constant + 1 | 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | without argument default | json.dump(rapporto, h, indent=1, default=str)
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | without the last | r.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
-the same (80 tried, 80 reach it): compila4 | main | negated | True | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambda *b: print(*b, flush=True))
-the same (1171 tried, 1171 reach it): compila4 | scegli | constant + 1 | 300 | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
-the same (1000 tried, 10016 reach it): registri4 | scegli | line removed | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | without the last argument | PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}') | for _a, (p, e, conti[p], porta[p], s) in PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}'):
-the same (80 tried, 80 reach it): compila4 | compila_su_disco | without the last argument | PR.in_processi(_lavoro, lavori, processi, chi) | for _a, r in PR.in_processi(_lavoro, lavori, processi, chi):
-the same (39 tried, 39 reach it): compila4 | compila_su_disco.fai | without the last argument | PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}') | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
-the same (1171 tried, 1171 reach it): compila4 | scegli | slice without upper | r['errore'][:300] | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
-the same (348 tried, 348 reach it): controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in FPGA vuote'] = sorted(vuote)
+# GitHub Actions, run 51755957415, commit 79b2b5df: before the memories filled from files (graft A) and the last cases of test_batches.py.
+# Every line of mutants.txt (289), on other circuits.
+# python coverage_check.py reasons --modules dividi4 fronte
+reasons: 69 lines of mutants.txt, on 10920 chips
+the same (1000 tried, 4075 reach it): dividi4 | posti_memoria | Add -> Sub | c % NX + passo * (c // NX) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+the same (1000 tried, 4075 reach it): dividi4 | posti_memoria | FloorDiv: only the left side | c // NX | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+the same (1000 tried, 4075 reach it): dividi4 | posti_memoria | Mult: only the right side | passo * (c // NX) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+the same (1000 tried, 4075 reach it): dividi4 | posti_memoria | Mod: only the left side | c % NX | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+the same (19 tried, 19 reach it): dividi4 | memories_fit | returns None | return False
+the same (1000 tried, 4075 reach it): dividi4 | posti_memoria | Mod: only the left side | (c % NX + passo * (c // NX)) % N | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+the same (1000 tried, 4075 reach it): dividi4 | posti_memoria | without the last | range(k) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
+the same (1000 tried, 2729 reach it): dividi4 | memories_fit | if never | sum(words) > places * room | if sum(words) > places * room:
+the same (1000 tried, 2729 reach it): dividi4 | memories_fit | constant + 1 | 0 | room = o8.W_MEM if N > 1 else parole_per_core(types.SimpleNamespace(memorie={0: {'P': max(words), 'n': 1}}))
+the same (1000 tried, 2729 reach it): dividi4 | memories_fit | Mult: only the left side | places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+the same (1000 tried, 2729 reach it): dividi4 | memories_fit | Mult: only the right side | places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+the same (1000 tried, 2729 reach it): dividi4 | memories_fit | LtE -> Lt | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+the same (141 tried, 141 reach it): dividi4 | _a_mano | constant + 1 | 0 | carico, parti = ([0] * k, [])
+the same (1000 tried, 2729 reach it): dividi4 | memories_fit | if never | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+the same (1000 tried, 4321 reach it): dividi4 | _a_mano | LtE -> Lt | len(pesi) <= k | if len(pesi) <= k:
+the same (1000 tried, 4321 reach it): dividi4 | _a_mano | if never | len(pesi) <= k | if len(pesi) <= k:
+the same (1000 tried, 10702 reach it): dividi4 | _pezzi | without term 2 | passi == 2 and esporta | urg = RD.urgenti(W, esporta) if passi == 2 and esporta else set()
+the same (1000 tried, 10702 reach it): dividi4 | _pezzi | LtE -> Lt | nv <= 1 | if k == 1 or nv <= 1:
+the same (1000 tried, 10702 reach it): dividi4 | _pezzi | without term 2 | k == 1 or nv <= 1 | if k == 1 or nv <= 1:
+NOT REACHED, only explained (420 tried, none reach it): dividi4 | _fill | without the minus | -w | best, tries, down = ((room, {}), 0, [-w for w in sizes])
+the same (1000 tried, 3663 reach it): dividi4 | _pezzi | without the last | fermi.items() | if any((pezzo[v] != b for v, b in fermi.items())):
+NOT REACHED, only explained (420 tried, none reach it): dividi4 | _fill | without the last | sizes | best, tries, down = ((room, {}), 0, [-w for w in sizes])
+NOT REACHED, only explained (420 tried, none reach it): dividi4 | _fill.more | without term 1 | not best[0] or tries > CORE_STEPS | if not best[0] or tries > CORE_STEPS:
+the same (982 tried, 982 reach it): dividi4 | _pack | constant + 1 | 0 | weights, busy, ceiling = ([0] * many, {b: 0 for b in places}, 0) #3
+the same (510 tried, 510 reach it): dividi4 | _memorie_n | without element 2 | (-weight[b], b) | con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]
+the same (1000 tried, 4079 reach it): dividi4 | _memorie_n | if never | p > o8.W_MEM | if p > o8.W_MEM:
+the same (891 tried, 891 reach it): dividi4 | _level | Lt -> LtE | ceiling < HIGHER * top | while ceiling < HIGHER * top:
+the same (898 tried, 898 reach it): dividi4 | _repack | without element 2 | (-words[m], m) | order = sorted(words, key=lambda m: (-words[m], m))
+the same (322 tried, 322 reach it): dividi4 | _memorie_o8 | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
+the same (1000 tried, 4079 reach it): dividi4 | _memorie_o8 | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+the same (1000 tried, 4079 reach it): dividi4 | _memorie_o8 | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+the same (1000 tried, 10920 reach it): dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False):
+the same (1000 tried, 10920 reach it): dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False): #2
+the same (1000 tried, 10702 reach it): dividi4 | dividi | without term 2 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+the same (1000 tried, 10702 reach it): dividi4 | dividi | without term 1 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+the same (1000 tried, 10702 reach it): dividi4 | dividi | without term 3 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+the same (1000 tried, 10702 reach it): dividi4 | dividi | without term 4 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+the same (1000 tried, 10702 reach it): dividi4 | dividi | if never | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
+the same (1000 tried, 9432 reach it): dividi4 | dividi | constant + 1 | 1 | traffico[pezzo[src], b] += 1
+the same (30 tried, 30 reach it): fronte | _una | if never | nome is None | if nome is None:
+the same (1000 tried, 10702 reach it): fronte | Fronte.__init__ | constant + 1 | 1 | self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = (1, [], {}, None, [], {})
+the same (30 tried, 30 reach it): fronte | _una | constant + 1 | 4 | pickle.dump(W, fh, protocol=4)
+the same (13 tried, 13 reach it): fronte | memory_groups.find | line removed | father[a] = father[father[a]]
+the same (20 tried, 20 reach it): fronte | memory_groups.cone | without term 2 | x in g.nodi and x not in seen | if x in g.nodi and x not in seen:
+the same (20 tried, 20 reach it): fronte | memory_groups.cone | call removed | seen.add(x)
+the same (20 tried, 20 reach it): fronte | spread_memories.room | sorted -> list | sorted(words) | key = hashlib.sha256(array.array('q', sorted(words))).digest()
+the same (20 tried, 20 reach it): fronte | spread_memories.room | if always | key not in known | if key not in known:
+the same (18 tried, 18 reach it): fronte | spread_memories | Lt -> LtE | ceiling < top | while ceiling < top:
+the same (20 tried, 20 reach it): fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1
+the same (20 tried, 20 reach it): fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1 #2
+NOT REACHED, only explained (420 tried, none reach it): fronte | _una | returns None | return W
+the same (1000 tried, 10702 reach it): fronte | Fronte.__init__ | line removed | self.chip = None
+the same (1000 tried, 8250 reach it): fronte | valori_letti | without the filter | d['nome'] != 'SET' | letti = {d[c] for d in W.istr if d['nome'] != 'SET' for c in CAMPI_REG if c in d}
+the same (1000 tried, 10920 reach it): fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+the same (1000 tried, 10920 reach it): fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+the same (1000 tried, 10920 reach it): fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+the same (20 tried, 20 reach it): fronte | prepara | if always | other | if other: #2
+NOT REACHED, only explained (420 tried, none reach it): fronte | prepara | without argument alfa | DF.dividi_fpga(h, F, alfa=alfa) | tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))
+NOT REACHED, only explained (420 tried, none reach it): fronte | prepara | if always | other | if other:
+the same (1000 tried, 8250 reach it): fronte | prepara | without argument alfa | DF.dividi_fpga(g, F, alfa=alfa) | d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
+the same (1000 tried, 8250 reach it): fronte | prepara | without argument alfa | DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo) | d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
+the same (1000 tried, 8250 reach it): fronte | prepara | without term 1 | h.nodi or h.regs or h.mems or h.uscite or h.ingressi | r.pezzi = [h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None for h, _e in pezzi]
+the same (1000 tried, 8250 reach it): fronte | prepara | without term 4 | h.nodi or h.regs or h.mems or h.uscite or h.ingressi | r.pezzi = [h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None for h, _e in pezzi]
+the same (30 tried, 30 reach it): fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+the same (1000 tried, 8250 reach it): fronte | prepara | Gt -> GtE | processi > 1 | if cartella and processi > 1:
+the same (30 tried, 30 reach it): fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+the same (1000 tried, 8250 reach it): fronte | prepara | without term 1 | cartella and processi > 1 | if cartella and processi > 1:
+the same (1000 tried, 8250 reach it): fronte | prepara | without term 2 | cartella and processi > 1 | if cartella and processi > 1:
+the same (1000 tried, 8250 reach it): fronte | _caselle | if never | len(q.esporta) != len(casella[q.p]) | if len(q.esporta) != len(casella[q.p]):
+reasons: {'the same': 63, 'NOT REACHED, only explained': 6}
+ALL GOOD
+# python coverage_check.py reasons --modules compila4 documento morti
+reasons: 45 lines of mutants.txt, on 10920 chips
+the same (1000 tried, 10697 reach it): compila4 | compila_una | line removed | t0 = time.time()
+the same (1000 tried, 10920 reach it): compila4 | compila_una | negated | False | def compila_una(q, o, seme, passi, tab, level=False):
+the same (1000 tried, 10920 reach it): compila4 | candidato | constant + 1 | 0 | def candidato(q, W, div, o, tab, riparti=True, exchange=0):
+the same (1000 tried, 10920 reach it): compila4 | Opzioni.__init__ | the first two swapped | ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(p | for bene, cosa in ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(passi) <= {1, 2}), f'se
+the same (76 tried, 76 reach it): compila4 | _lavoro | constant + 1 | 4 | pickle.dump(r, h, protocol=4)
+the same (80 tried, 80 reach it): compila4 | _lavoro | constant + 1 | 1024 | memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+the same (80 tried, 80 reach it): compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+the same (1000 tried, 3342 reach it): compila4 | sposta_una | without argument errori | SP.sposta(W, r['div'], prova, errori=NON_STA) | div, (x, _n, info), inf = SP.sposta(W, r['div'], prova, errori=NON_STA)
+the same (1142 tried, 1142 reach it): compila4 | scegli | constant + 1 | 300 | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p and 'level' not in r]
+the same (1142 tried, 1142 reach it): compila4 | scegli | slice without upper | r['errore'][:300] | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p and 'level' not in r]
+the same (80 tried, 80 reach it): compila4 | _fronte | constant + 1 | 4 | pickle.dump(fr.fpga[p], h, protocol=4)
+NOT REACHED, only explained (420 tried, none reach it): compila4 | togli_vecchi | call removed | blocco.close()
+the same (1000 tried, 9488 reach it): compila4 | compila | without the last argument | controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab) | errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
+the same (1000 tried, 3360 reach it): compila4 | sposta_finche_scende | without element 2 | (scelti[p][by], -p) | p = max(vive, key=lambda p: (scelti[p][by], -p))
+the same (57 tried, 57 reach it): compila4 | compila_su_disco.fai | negated | False | (_a, some), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}')
+the same (57 tried, 57 reach it): compila4 | compila_su_disco.fai | constant + 1 | 1 | (_a, some), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}')
+the same (120 tried, 120 reach it): compila4 | compila_su_disco.some_candidates | without the last argument | PR.in_processi(_lavoro, lavori, processi, lambda a: f'FPGA {a[1]}, seme {a[3]}, passi {a[4]}') | for r in (r for _a, new in PR.in_processi(_lavoro, lavori, processi, lambda a: f'FPGA {a[1]}, seme {a[3]}, passi {a[4]}') for r in new):
+the same (57 tried, 57 reach it): compila4 | compila_su_disco.fai | without the last argument | PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}') | (_a, some), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}')
+the same (1000 tried, 10920 reach it): compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | line removed | del parti
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | constant + 1 | 4 | pickle.dump((doc, prog), h, protocol=4)
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | without the last argument | PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}') | for _a, (p, e, conti[p], porta[p], s) in PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}'):
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | without the last | r.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | without term 2 | r and {k: v for k, v in r.items()} | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | without the last | exchange.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
+the same (112 tried, 112 reach it): compila4 | compila_su_disco | constant + 1 | 1 | json.dump(rapporto, h, indent=1, default=number)
+the same (120 tried, 120 reach it): compila4 | main | negated | True | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambda *b: print(*b, flush=True))
+NOT REACHED, only explained (420 tried, none reach it): compila4 | main | call removed | sys.exit(f'NON COMPILATO: {e}')
+the same (120 tried, 120 reach it): compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambd
+the same (1000 tried, 10280 reach it): documento | parte | constant + 1 | 0 | if max(uso.values(), default=0) > W_core:
+the same (1000 tried, 10280 reach it): documento | parte | min <-> max | max(uso.values(), default=0) | if max(uso.values(), default=0) > W_core:
+the same (1000 tried, 10280 reach it): documento | parte | BitOr: only the left side | set(prog) | set(init) | core = set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values())
+the same (1000 tried, 10280 reach it): documento | parte | if never | max(uso.values(), default=0) > W_core | if max(uso.values(), default=0) > W_core:
+the same (1000 tried, 10280 reach it): documento | parte | BitOr: only the left side | set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values()) | core = set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values())
+the same (1000 tried, 10280 reach it): documento | parte | constant + 1 | 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+the same (1000 tried, 10280 reach it): documento | parte | constant + 1 | 0 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+the same (1000 tried, 10280 reach it): documento | parte | Mult: only the left side | [0] * 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+the same (1000 tried, 10280 reach it): documento | parte | Mult: only the right side | [0] * 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+the same (1000 tried, 10280 reach it): documento | parte | without the last argument | getattr(W, 'tabella', [0] * 32) | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
+the same (1000 tried, 9600 reach it): documento | unisci | if never | len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1 | if len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1:
+the same (1000 tried, 9600 reach it): documento | unisci | sorted -> list | sorted(caselle) | scambi = {k: [] for k in sorted(caselle)}
+NOT REACHED, only explained (420 tried, none reach it): documento | da_sola | sorted -> list | sorted({rn for rn, _j in q['arrivi']}) | for rn in sorted({rn for rn, _j in q['arrivi']}):
+NOT REACHED, only explained (420 tried, none reach it): documento | da_sola | constant + 1 | 1 | return _documento([q], 1, scambi=[{'fpga': 0, 'casella': s, 'destinazioni': []} for s in sorted(q['caselle'].values())], registri={n: {'w': v['w'], 'padrone': z(v['padrone']), 'copie': [z(x) for x in 
+NOT REACHED, only explained (420 tried, none reach it): documento | da_sola | sorted -> list | sorted(q['caselle'].values()) | return _documento([q], 1, scambi=[{'fpga': 0, 'casella': s, 'destinazioni': []} for s in sorted(q['caselle'].values())], registri={n: {'w': v['w'], 'padrone': z(v['padrone']), 'copie': [z(x) for x in 
+reasons: {'the same': 40, 'NOT REACHED, only explained': 5}
+ALL GOOD
+# python coverage_check.py reasons --modules tempi registri4 processi controlla4 batches check_batches
+reasons: 175 lines of mutants.txt, on 11320 chips
+NOT REACHED, only explained (420 tried, none reach it): tempi | libreria | without argument check | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+NOT REACHED, only explained (420 tried, none reach it): tempi | libreria | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
+the same (1000 tried, 11320 reach it): tempi | nodi | constant + 1 | 0 | def nodi(W, div, L, esporta, exchange=0):
+the same (1000 tried, 11320 reach it): tempi | - | without the last argument | os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4') | COSTRUITI = os.environ.get('FNX_COSTRUITI', os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4'))
+the same (1000 tried, 11092 reach it): tempi | tempi | line removed | P.vcpl = 1
+the same (1000 tried, 11092 reach it): tempi | nodi | line removed | CAL._calendario = CAL._registri = lambda *_a: None
+the same (1000 tried, 11090 reach it): tempi | tempi | constant + 1 | 1 | core, dest = (i32((z.core for z in zs)), i32((z.dest if z.tipo in RETE else -1 for z in zs)))
+the same (1000 tried, 11320 reach it): registri4 | - | constant + 1 | 200 | MARGINI = (200, 60, 15, 0)
+the same (1000 tried, 11090 reach it): registri4 | _vite | constant + 1 | 1 | if z.t > ultima.get(q, -1):
+the same (1000 tried, 11090 reach it): registri4 | _vite | Gt -> GtE | z.t > ultima.get(q, -1) | if z.t > ultima.get(q, -1):
+the same (1000 tried, 11090 reach it): registri4 | _vite | Lt -> LtE | z.t < prima.get(q, INF) | if z.t < prima.get(q, INF):
+the same (1000 tried, 11069 reach it): registri4 | _vite | constant + 1 | 1 | fine = INF if z.scrive in uscite else max(z.t, ultima.get((z.core, z.scrive), -1))
+the same (1000 tried, 11069 reach it): registri4 | _vite | without the last argument | ultima.get((z.core, z.scrive), -1) | fine = INF if z.scrive in uscite else max(z.t, ultima.get((z.core, z.scrive), -1))
+the same (1000 tried, 11092 reach it): registri4 | _scansione | without argument key | sorted(vite, key=lambda v: (v[0], v[1])) | for inizio, x, fine in sorted(vite, key=lambda v: (v[0], v[1])):
+the same (1000 tried, 11092 reach it): registri4 | scegli | BitOr: only the left side | set(fp) | set(vp) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
+the same (1000 tried, 11092 reach it): registri4 | scegli | BitOr: only the left side | set(fp) | set(vp) | set(fn) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
+the same (1000 tried, 11092 reach it): registri4 | scegli | sorted -> list | sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
+the same (1000 tried, 11092 reach it): registri4 | scegli | sorted -> list | sorted(fn.get(c, ())) | a, b, k = (sorted(fp.get(c, ())), sorted(fn.get(c, ())), sorted(P.cost.get(c, ())))
+the same (1000 tried, 11092 reach it): registri4 | scegli | without term 1 | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
+the same (1000 tried, 11092 reach it): registri4 | scegli | without term 2 | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
+the same (1000 tried, 11092 reach it): registri4 | scegli | if never | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
+the same (1000 tried, 11092 reach it): registri4 | scegli | line removed | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
+the same (1000 tried, 11092 reach it): registri4 | scegli | without the last | P.parti.items() | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
+the same (2112 tried, 2112 reach it): registri4 | scegli | line removed | continue
+the same (1831 tried, 1831 reach it): registri4 | _Conti.__init__ | if always | d['nome'] != 'SET' | if d['nome'] != 'SET':
+the same (1832 tried, 1832 reach it): registri4 | _Conti.__init__ | without the last | P.nodi | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio')))
+the same (1832 tried, 1832 reach it): registri4 | _Conti.__init__ | without the last | P.nodi | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio'))) #2
+the same (1832 tried, 1832 reach it): registri4 | _Conti.__init__ | constant + 1 | 1 | self.peso_op = sum((a for a, _b in P.picco.values())) / max(1, n_op)
+the same (1832 tried, 1832 reach it): registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32))
+the same (1832 tried, 1832 reach it): registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #2
+the same (1832 tried, 1832 reach it): registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #3
+the same (1559 tried, 1559 reach it): registri4 | _Conti._posti | without the filter | c != padrone | return {**{c: (1, 1) for c in lettori if c != padrone}, padrone: (0, 1)}
+the same (1705 tried, 1705 reach it): registri4 | _Conti.delta | if always | d['rd'] is not None | if d['rd'] is not None:
+the same (1214 tried, 1214 reach it): registri4 | _Conti.sposta | always the first | self.parole_del.get(d['rd'], ()) if d['rd'] is not None else () | for y in self.parole_del.get(d['rd'], ()) if d['rd'] is not None else ():
+the same (1705 tried, 1705 reach it): registri4 | _Conti.delta | if always | x in meno | if x in meno:
+the same (1832 tried, 1832 reach it): registri4 | _gruppi | without term 2 | z.core == c and z.tipo == 'op' | if z.core == c and z.tipo == 'op':
+the same (1829 tried, 1829 reach it): registri4 | _gruppi | if always | x in next_di | if x in next_di:
+the same (1832 tried, 1832 reach it): registri4 | _gruppi | without the last | P.nodi | for z in P.nodi:
+the same (1803 tried, 1803 reach it): registri4 | _gruppi | without term 1 | q is None or q not in g.vertice | if q is None or q not in g.vertice:
+the same (1711 tried, 1711 reach it): registri4 | _gruppi | without the last | vs | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+the same (1711 tried, 1711 reach it): registri4 | _gruppi | LtE -> Lt | sum((len(g.gruppi[v]) for v in vs)) <= S | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+the same (1711 tried, 1711 reach it): registri4 | _gruppi | without term 1 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+the same (1711 tried, 1711 reach it): registri4 | _gruppi | without term 2 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+the same (1711 tried, 1711 reach it): registri4 | _gruppi | without term 4 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
+the same (1705 tried, 1705 reach it): registri4 | _gruppi | call removed | visti.add((vs, a))
+the same (1832 tried, 1832 reach it): registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
+the same (1832 tried, 1832 reach it): registri4 | _riparti | sorted -> list | sorted((q for v in vs for q in g.gruppi[v])) | istr = [sorted((q for v in vs for q in g.gruppi[v])) for vs, _a in gruppi]
+the same (1832 tried, 1832 reach it): registri4 | _riparti | without term 1 | d != c and D.salti(c, d, NX, NY) <= V | vicini = [d for d in range(NX * NY) if d != c and D.salti(c, d, NX, NY) <= V]
+the same (1705 tried, 1705 reach it): registri4 | _riparti.guadagno | constant + 1 | 1 | d = C.delta(istr[i], gruppi[i][1] if gruppi[i][1] is not None else -1) #3
+the same (1705 tried, 1705 reach it): registri4 | _riparti.guadagno | always the first | gruppi[i][1] if gruppi[i][1] is not None else -1 | d = C.delta(istr[i], gruppi[i][1] if gruppi[i][1] is not None else -1)
+the same (1832 tried, 1832 reach it): registri4 | _riparti | Gt -> GtE | C.eccesso(C.usa[c]) > 0 | while coda and C.eccesso(C.usa[c]) > 0:
+the same (1832 tried, 1832 reach it): registri4 | _riparti | without term 2 | coda and C.eccesso(C.usa[c]) > 0 | while coda and C.eccesso(C.usa[c]) > 0:
+the same (986 tried, 986 reach it): registri4 | _riparti | line removed | continue #2
+the same (1705 tried, 1705 reach it): registri4 | _riparti | LtE -> Lt | ora <= 1e-09 | if ora <= 1e-09:
+the same (1705 tried, 1705 reach it): registri4 | _riparti | if never | ora <= 1e-09 | if ora <= 1e-09:
+the same (1604 tried, 1604 reach it): registri4 | _riparti | Lt -> LtE | ora < -ng - 1e-09 | if ora < -ng - 1e-09:
+the same (1387 tried, 1387 reach it): registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
+the same (1387 tried, 1387 reach it): registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)): #2
+the same (1387 tried, 1387 reach it): registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)): #3
+the same (1387 tried, 1387 reach it): registri4 | _riparti | Gt -> GtE | C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
+the same (1387 tried, 1387 reach it): registri4 | _riparti | without the filter | a != c | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
+the same (1214 tried, 1214 reach it): registri4 | _riparti | Sub -> Add | C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
+NOT REACHED, only explained (420 tried, none reach it): registri4 | _riparti | line removed | continue #5
+the same (1214 tried, 1214 reach it): registri4 | _riparti | GtE -> Gt | C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
+the same (1000 tried, 11320 reach it): registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+the same (1214 tried, 1214 reach it): registri4 | _riparti | if never | C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
+the same (1214 tried, 1214 reach it): registri4 | _riparti | Lt -> LtE | q < scelta[0] | if scelta is None or q < scelta[0]:
+the same (1832 tried, 1832 reach it): registri4 | _riparti | if never | not mosse | if not mosse:
+the same (1000 tried, 11320 reach it): registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+the same (1000 tried, 11320 reach it): registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+the same (1000 tried, 11320 reach it): registri4 | sistema | constant + 1 | 0 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+the same (2112 tried, 2112 reach it): registri4 | sistema | Gt -> GtE | b > Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+the same (2112 tried, 2112 reach it): registri4 | sistema | Sub -> Add | R - Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+the same (2112 tried, 2112 reach it): registri4 | sistema | without term 1 | b > Rn and a <= R - Rn and (a + k + Rn <= R) | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+the same (2112 tried, 2112 reach it): registri4 | sistema | without term 2 | b > Rn and a <= R - Rn and (a + k + Rn <= R) | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
+the same (1000 tried, 11320 reach it): processi | - | negated | True | _libc = ctypes.CDLL(None, use_errno=True)
+the same (1335 tried, 1335 reach it): registri4 | sistema | constant + 1 | 0 | testa[z.n] = max(0, P.prima[z.dest, z.x] - T.durata(z, L) - MARGINI[margine[z.dest]])
+the same (1832 tried, 1832 reach it): registri4 | sistema | without term 1 | g or D.Grafo(W) | g = g or D.Grafo(W)
+the same (1000 tried, 11320 reach it): processi | - | without argument use_errno | ctypes.CDLL(None, use_errno=True) | _libc = ctypes.CDLL(None, use_errno=True)
+the same (2112 tried, 2112 reach it): registri4 | sistema | without term 1 | da_ripartire and riparti | if da_ripartire and riparti:
+NOT REACHED, only explained (420 tried, none reach it): processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
+NOT REACHED, only explained (420 tried, none reach it): processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre: #2
+NOT REACHED, only explained (420 tried, none reach it): processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre: #3
+NOT REACHED, only explained (420 tried, none reach it): processi | _figlio | without the last argument | _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
+NOT REACHED, only explained (420 tried, none reach it): processi | _figlio | call removed | tubo.close()
+the same (120 tried, 120 reach it): processi | in_processi | negated | False | qui, la = ctx.Pipe(duplex=False)
+the same (120 tried, 120 reach it): processi | in_processi | without argument duplex | ctx.Pipe(duplex=False) | qui, la = ctx.Pipe(duplex=False)
+NOT REACHED, only explained (420 tried, none reach it): processi | in_processi | call removed | p.join()
+the same (120 tried, 120 reach it): processi | in_processi | call removed | tubo.close()
+the same (120 tried, 120 reach it): processi | in_processi | call removed | p.join() #2
+NOT REACHED, only explained (420 tried, none reach it): processi | in_processi | call removed | p.terminate()
+the same (120 tried, 120 reach it): processi | in_processi | without the last | vivi.values() | for p, _x in vivi.values():
+the same (120 tried, 120 reach it): processi | in_processi | without the last | vivi.values() | for p, _x in vivi.values(): #2
+NOT REACHED, only explained (420 tried, none reach it): processi | in_processi | call removed | p.join() #3
+the same (1000 tried, 9912 reach it): controlla4 | atteso | constant + 1 | 0 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+the same (1000 tried, 9912 reach it): controlla4 | atteso | constant + 1 | 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+the same (1000 tried, 9912 reach it): controlla4 | atteso | Mult: only the left side | [0] * 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+the same (1000 tried, 9912 reach it): controlla4 | atteso | Mult: only the right side | [0] * 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+the same (1000 tried, 9900 reach it): controlla4 | _nome | constant + 1 | 0 | return ops[0]
+the same (1000 tried, 5862 reach it): controlla4 | atteso | line removed | continue
+the same (1000 tried, 9912 reach it): controlla4 | atteso | without the last argument | getattr(W, 'tabella', [0] * 32) | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+the same (1000 tried, 9849 reach it): controlla4 | _nome | sorted -> list | sorted(campi) | return nomi(nome, *((c, campi[c]) for c in sorted(campi) if c not in REGISTRI and c not in ('nome', 'rd', 'mem', 'i', 'base')), *ops)
+the same (1000 tried, 11320 reach it): controlla4 | controlla_fpga | negated | True | def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=None):
+the same (1000 tried, 3693 reach it): controlla4 | posti_con_memoria | without element 2 | ((c % NX + passo * (c // NX)) % N != 0, c) | ordine = sorted(range(NX * NY), key=lambda c: ((c % NX + passo * (c // NX)) % N != 0, c))
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | without term 1 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | always the second | scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']} | scambi = scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']}
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | the first two swapped | (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values( | for tutti, cosa in (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values() if not d['nome'].st
 the same (348 tried, 348 reach it): controlla4 | controlla_fpga | slice without upper | male[:MAX] | err[f'larghezza sbagliata o nome mancante: {cosa}'].append(male[:MAX])
-the same (341 tried, 341 reach it): controlla4 | controlla_scambi | slice without upper | sorted(set(where) - set(range(doc['F'])))[:MAX] | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | constant + 1 | 2 | lista.sort(key=lambda x: x[:2])
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | slice without upper | x[:2] | lista.sort(key=lambda x: x[:2])
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | without term 3 | N and N > 1 and W.memorie | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | without term 1 | N and N > 1 and W.memorie | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | without argument key | lista.sort(key=lambda x: x[:2])
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga.valore | negated | False | def valore(c, r, t, riporto=False):
+the same (1000 tried, 9910 reach it): controlla4 | controlla_fpga.scrivi | NotIn -> In | (c, r) not in ora | if (c, r) not in ora:
+the same (1000 tried, 9910 reach it): controlla4 | controlla_fpga.scrivi | call removed | presi.setdefault((c, r), None)
+the same (1000 tried, 9908 reach it): controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r) in host:
+the same (1000 tried, 9910 reach it): controlla4 | controlla_fpga.scrivi | without the last argument | presi.setdefault((c, r), None)
+the same (1000 tried, 9910 reach it): controlla4 | controlla_fpga.scrivi | if never | (c, r) not in ora | if (c, r) not in ora:
+the same (1000 tried, 9910 reach it): controlla4 | controlla_fpga.scrivi | if always | (c, r) not in ora | if (c, r) not in ora:
+the same (1000 tried, 5862 reach it): controlla4 | controlla_fpga | GtE -> Gt | ultima_lld.get(m, -1) >= t | if ultima_lld.get(m, -1) >= t:
+the same (1000 tried, 5862 reach it): controlla4 | controlla_fpga | constant + 1 | 1 | if ultima_lld.get(m, -1) >= t:
+the same (1000 tried, 5862 reach it): controlla4 | controlla_fpga | without the last argument | fatte.get(m, []) | if fatte.get(m, []) != scritture.get(m, []):
+the same (1000 tried, 5862 reach it): controlla4 | controlla_fpga | without the last argument | scritture.get(m, []) | if fatte.get(m, []) != scritture.get(m, []):
+the same (1000 tried, 11320 reach it): controlla4 | controlla_scambi | negated | True | def controlla_scambi(doc, porta, stati, tolte=True):
+the same (1000 tried, 9912 reach it): controlla4 | controlla_fpga | the first two swapped | ((padroni, 'padrone'), (copie, 'copia')) | for lista_, cosa in ((padroni, 'padrone'), (copie, 'copia')):
 the same (341 tried, 341 reach it): controlla4 | controlla_scambi | sorted -> list | sorted(set(where) - set(range(doc['F']))) | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
-the same (380 tried, none seen to reach it): fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
-the same (80 tried, 80 reach it): compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambd
-the same (1000 tried, 2972 reach it): compila4 | sposta_finche_scende | without element 2 | (scelti[p]['vcpl'], -p) | p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))
-the same (1000 tried, 3973 reach it): dividi4 | _memorie_n | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
-the same (248 tried, 248 reach it): dividi4 | _memorie_n | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
-the same (1000 tried, 3973 reach it): dividi4 | _memorie_n | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
-the same (80 tried, 80 reach it): compila4 | togli_vecchi | without the last | os.listdir(lav) | vecchi += [os.path.join(lav, n) for n in os.listdir(lav) if n.startswith(('cand-', 'fpga', 'unito'))]
-the same (380 tried, none seen to reach it): compila4 | togli_vecchi | call removed | blocco.close()
-the same (380 tried, none seen to reach it): processi | _figlio | call removed | tubo.close()
-the same (380 tried, none seen to reach it): processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
-the same (380 tried, none seen to reach it): processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre: #3
-the same (380 tried, none seen to reach it): processi | in_processi | call removed | p.join()
-the same (380 tried, none seen to reach it): processi | in_processi | call removed | p.join() #3
-the same (80 tried, 80 reach it): processi | in_processi | call removed | tubo.close()
-the same (80 tried, 80 reach it): processi | in_processi | negated | False | qui, la = ctx.Pipe(duplex=False)
-the same (80 tried, 80 reach it): processi | in_processi | without argument duplex | ctx.Pipe(duplex=False) | qui, la = ctx.Pipe(duplex=False)
-the same (80 tried, 80 reach it): processi | in_processi | without the last | vivi.values() | for p, _x in vivi.values():
-the same (80 tried, 80 reach it): processi | in_processi | without the last | vivi.values() | for p, _x in vivi.values(): #2
-the same (1000 tried, 10020 reach it): dividi4 | dividi | if never | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
-the same (1000 tried, 10020 reach it): dividi4 | dividi | without term 1 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
-the same (1000 tried, 10020 reach it): dividi4 | dividi | without term 2 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
-the same (1000 tried, 10020 reach it): dividi4 | dividi | without term 3 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
-the same (1000 tried, 10020 reach it): dividi4 | dividi | without term 4 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)) | if N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2)):
-the same (380 tried, none seen to reach it): registri4 | - | constant + 1 | 200 | MARGINI = (200, 60, 15, 0)
-the same (1789 tried, 1789 reach it): registri4 | _Conti.__init__ | constant + 1 | 1 | self.peso_op = sum((a for a, _b in P.picco.values())) / max(1, n_op)
-the same (1789 tried, 1789 reach it): registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32))
-the same (1789 tried, 1789 reach it): registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #2
-the same (1789 tried, 1789 reach it): registri4 | _Conti.__init__ | constant + 1 | 32 | self.tetti = (R - Rn - max(1, (R - Rn) // 32), Rn - max(1, Rn // 32), R - max(1, R // 32)) #3
-the same (1788 tried, 1788 reach it): registri4 | _Conti.__init__ | if always | d['nome'] != 'SET' | if d['nome'] != 'SET':
-the same (1789 tried, 1789 reach it): registri4 | _Conti.__init__ | without the last | P.nodi | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio')))
-the same (1789 tried, 1789 reach it): registri4 | _Conti.__init__ | without the last | P.nodi | n_op, n_inv = (sum((1 for z in P.nodi if z.tipo == 'op')), sum((1 for z in P.nodi if z.tipo == 'invio'))) #2
-the same (1658 tried, 1658 reach it): registri4 | _Conti.delta | if always | d['rd'] is not None | if d['rd'] is not None:
-the same (1658 tried, 1658 reach it): registri4 | _Conti.delta | if always | x in meno | if x in meno:
-the same (1666 tried, 1666 reach it): registri4 | _gruppi | LtE -> Lt | sum((len(g.gruppi[v]) for v in vs)) <= S | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
-the same (1658 tried, 1658 reach it): registri4 | _gruppi | call removed | visti.add((vs, a))
-the same (1786 tried, 1786 reach it): registri4 | _gruppi | if always | x in next_di | if x in next_di:
-the same (1666 tried, 1666 reach it): registri4 | _gruppi | without term 1 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
-the same (1666 tried, 1666 reach it): registri4 | _gruppi | without term 2 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
-the same (1666 tried, 1666 reach it): registri4 | _gruppi | without term 4 | vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S) | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
-the same (1789 tried, 1789 reach it): registri4 | _gruppi | without the last | P.nodi | for z in P.nodi:
-the same (1666 tried, 1666 reach it): registri4 | _gruppi | without the last | vs | if vs and (vs, a) not in visti and (not vs & con_mem) and (sum((len(g.gruppi[v]) for v in vs)) <= S):
-the same (1344 tried, 1344 reach it): registri4 | _riparti | Gt -> GtE | C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
-the same (1789 tried, 1789 reach it): registri4 | _riparti | Gt -> GtE | C.eccesso(C.usa[c]) > 0 | while coda and C.eccesso(C.usa[c]) > 0:
-the same (1158 tried, 1158 reach it): registri4 | _riparti | GtE -> Gt | C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
-the same (1544 tried, 1544 reach it): registri4 | _riparti | Lt -> LtE | ora < -ng - 1e-09 | if ora < -ng - 1e-09:
-the same (1158 tried, 1158 reach it): registri4 | _riparti | Lt -> LtE | q < scelta[0] | if scelta is None or q < scelta[0]:
-the same (1658 tried, 1658 reach it): registri4 | _riparti | LtE -> Lt | ora <= 1e-09 | if ora <= 1e-09:
-the same (1158 tried, 1158 reach it): registri4 | _riparti | Sub -> Add | C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
-the same (1344 tried, 1344 reach it): registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
-the same (1344 tried, 1344 reach it): registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)): #2
-the same (1344 tried, 1344 reach it): registri4 | _riparti | constant + 1 | 0 | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)): #3
-the same (1158 tried, 1158 reach it): registri4 | _riparti | if never | C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09 | if C.eccesso(C.dopo(c, delta[c])) >= C.eccesso(C.usa[c]) - 1e-09:
-the same (1789 tried, 1789 reach it): registri4 | _riparti | if never | not mosse | if not mosse:
-the same (1658 tried, 1658 reach it): registri4 | _riparti | if never | ora <= 1e-09 | if ora <= 1e-09:
-the same (974 tried, 974 reach it): registri4 | _riparti | line removed | continue #2
-the same (380 tried, none seen to reach it): registri4 | _riparti | line removed | continue #5
-the same (1789 tried, 1789 reach it): registri4 | _riparti | sorted -> list | sorted((q for v in vs for q in g.gruppi[v])) | istr = [sorted((q for v in vs for q in g.gruppi[v])) for vs, _a in gruppi]
-the same (1789 tried, 1789 reach it): registri4 | _riparti | without term 1 | d != c and D.salti(c, d, NX, NY) <= V | vicini = [d for d in range(NX * NY) if d != c and D.salti(c, d, NX, NY) <= V]
-the same (1789 tried, 1789 reach it): registri4 | _riparti | without term 2 | coda and C.eccesso(C.usa[c]) > 0 | while coda and C.eccesso(C.usa[c]) > 0:
-the same (1344 tried, 1344 reach it): registri4 | _riparti | without the filter | a != c | if any((C.eccesso(C.dopo(a, v)) > C.eccesso(C.usa.get(a, (0, 0, 0))) + 1e-09 for a, v in delta.items() if a != c)):
-the same (1658 tried, 1658 reach it): registri4 | _riparti.guadagno | always the first | gruppi[i][1] if gruppi[i][1] is not None else -1 | d = C.delta(istr[i], gruppi[i][1] if gruppi[i][1] is not None else -1)
-the same (1658 tried, 1658 reach it): registri4 | _riparti.guadagno | constant + 1 | 1 | d = C.delta(istr[i], gruppi[i][1] if gruppi[i][1] is not None else -1) #3
-the same (1000 tried, 8853 reach it): controlla4 | atteso | Mult: only the left side | [0] * 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
-the same (1000 tried, 8853 reach it): controlla4 | atteso | Mult: only the right side | [0] * 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
-the same (1000 tried, 8853 reach it): controlla4 | atteso | without the last argument | getattr(W, 'tabella', [0] * 32) | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
-the same (1000 tried, 9591 reach it): documento | parte | Mult: only the left side | [0] * 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
-the same (1000 tried, 9591 reach it): documento | parte | Mult: only the right side | [0] * 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
-the same (1000 tried, 9591 reach it): documento | parte | constant + 1 | 0 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
-the same (1000 tried, 9591 reach it): documento | parte | constant + 1 | 32 | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
-the same (1000 tried, 9591 reach it): documento | parte | without the last argument | getattr(W, 'tabella', [0] * 32) | return {'p': p, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'R': R, 'Rn': Rn, 'L': L, 'W': W_core, 'prog': prog, 'core': {c: dict(init.get(c, {})) for c in sorted(core)}, 'tabella': list(getattr(W, '
-the same (1000 tried, 8929 reach it): documento | unisci | if never | len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1 | if len({(q['NX'], q['NY'], q['R'], q['Rn'], q['L']) for q in vive}) != 1:
-the same (1000 tried, 3973 reach it): dividi4 | _memorie_n | if never | p > o8.W_MEM | if p > o8.W_MEM:
-the same (1000 tried, 3372 reach it): dividi4 | _pezzi | without the last | fermi.items() | if any((pezzo[v] != b for v, b in fermi.items())):
-the same (1000 tried, 9591 reach it): documento | parte | if never | max(uso.values(), default=0) > W_core | if max(uso.values(), default=0) > W_core:
-the same (1000 tried, 9591 reach it): documento | parte | min <-> max | max(uso.values(), default=0) | if max(uso.values(), default=0) > W_core:
-the same (1000 tried, 10016 reach it): registri4 | scegli | if never | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
-the same (1000 tried, 10016 reach it): registri4 | scegli | without term 1 | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
-the same (1000 tried, 10016 reach it): registri4 | scegli | without term 2 | len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k) | if len(reg) != len(a) + len(b) or len(rp.keys() | rn.keys() | reg.keys() | set(k)) != len(rp) + len(rn) + len(reg) + len(k):
-the same (1000 tried, 7497 reach it): fronte | _caselle | if never | len(q.esporta) != len(casella[q.p]) | if len(q.esporta) != len(casella[q.p]):
-the same (1330 tried, 1330 reach it): registri4 | sistema | constant + 1 | 0 | testa[z.n] = max(0, P.prima[z.dest, z.x] - T.durata(z, L) - MARGINI[margine[z.dest]])
-the same (1000 tried, 8850 reach it): controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r) in host:
-the same (380 tried, none seen to reach it): dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03):
-the same (380 tried, none seen to reach it): dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03): #2
-the same (380 tried, none seen to reach it): fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
-the same (380 tried, none seen to reach it): fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
-the same (380 tried, none seen to reach it): registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
-the same (380 tried, none seen to reach it): registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
-the same (380 tried, none seen to reach it): registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
-the same (380 tried, none seen to reach it): documento | da_sola | constant + 1 | 1 | return _documento([q], 1, scambi=[{'fpga': 0, 'casella': s, 'destinazioni': []} for s in sorted(q['caselle'].values())], registri={n: {'w': v['w'], 'padrone': z(v['padrone']), 'copie': [z(x) for x in 
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | line removed | del parti
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | without term 2 | r and {k: v for k, v in r.items()} | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | constant + 1 | 1 | json.dump(rapporto, h, indent=1, default=str)
-the same (380 tried, none seen to reach it): compila4 | _fronte | constant + 1 | 4 | pickle.dump(fr.fpga[p], h, protocol=4)
-the same (380 tried, none seen to reach it): compila4 | _lavoro | constant + 1 | 4 | pickle.dump(r, h, protocol=4)
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | constant + 1 | 4 | pickle.dump((doc, prog), h, protocol=4)
-the same (380 tried, none seen to reach it): fronte | _una | constant + 1 | 4 | pickle.dump(W, fh, protocol=4)
-the same (380 tried, none seen to reach it): processi | in_processi | call removed | p.terminate()
-the same (1000 tried, 7497 reach it): fronte | prepara | without term 1 | h.nodi or h.regs or h.mems or h.uscite or h.ingressi | r.pezzi = [h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None for h, _e in pezzi]
-the same (1000 tried, 7497 reach it): fronte | prepara | without term 4 | h.nodi or h.regs or h.mems or h.uscite or h.ingressi | r.pezzi = [h if h.nodi or h.regs or h.mems or h.uscite or h.ingressi else None for h, _e in pezzi]
-the same (380 tried, none seen to reach it): compila4 | main | call removed | sys.exit(f'NON COMPILATO: {e}')
-the same (1000 tried, 4035 reach it): dividi4 | _a_mano | LtE -> Lt | len(pesi) <= k | if len(pesi) <= k:
-the same (1000 tried, 4035 reach it): dividi4 | _a_mano | if never | len(pesi) <= k | if len(pesi) <= k:
-the same (1000 tried, 10020 reach it): dividi4 | _pezzi | LtE -> Lt | nv <= 1 | if k == 1 or nv <= 1:
-the same (1000 tried, 10020 reach it): dividi4 | _pezzi | without term 2 | k == 1 or nv <= 1 | if k == 1 or nv <= 1:
-the same (1000 tried, 3968 reach it): dividi4 | posti_memoria | Add -> Sub | c % NX + passo * (c // NX) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
-the same (1000 tried, 3968 reach it): dividi4 | posti_memoria | FloorDiv: only the left side | c // NX | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
-the same (1000 tried, 3968 reach it): dividi4 | posti_memoria | Mod: only the left side | (c % NX + passo * (c // NX)) % N | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
-the same (1000 tried, 3968 reach it): dividi4 | posti_memoria | Mod: only the left side | c % NX | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
-the same (1000 tried, 3968 reach it): dividi4 | posti_memoria | Mult: only the right side | passo * (c // NX) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
-the same (1000 tried, 3968 reach it): dividi4 | posti_memoria | without the last | range(k) | tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]
-the same (1789 tried, 1789 reach it): registri4 | sistema | without term 1 | g or D.Grafo(W) | g = g or D.Grafo(W)
-the same (1000 tried, 10016 reach it): tempi | nodi | line removed | CAL._calendario = CAL._registri = lambda *_a: None
-the same (1000 tried, 10015 reach it): registri4 | _vite | Gt -> GtE | z.t > ultima.get(q, -1) | if z.t > ultima.get(q, -1):
-the same (1000 tried, 10015 reach it): registri4 | _vite | Lt -> LtE | z.t < prima.get(q, INF) | if z.t < prima.get(q, INF):
-the same (1000 tried, 9994 reach it): registri4 | _vite | constant + 1 | 1 | fine = INF if z.scrive in uscite else max(z.t, ultima.get((z.core, z.scrive), -1))
-the same (1000 tried, 10015 reach it): registri4 | _vite | constant + 1 | 1 | if z.t > ultima.get(q, -1):
-the same (1000 tried, 9994 reach it): registri4 | _vite | without the last argument | ultima.get((z.core, z.scrive), -1) | fine = INF if z.scrive in uscite else max(z.t, ultima.get((z.core, z.scrive), -1))
-the same (1000 tried, 6528 reach it): controlla4 | controlla_scambi | without term 1 | nj is None or nj not in porta.get(o, {}).get(k, ()) | if nj is None or nj not in porta.get(o, {}).get(k, ()):
-the same (1000 tried, 8843 reach it): controlla4 | _nome | constant + 1 | 0 | return ops[0]
-the same (380 tried, none seen to reach it): processi | - | negated | True | _libc = ctypes.CDLL(None, use_errno=True)
-the same (380 tried, none seen to reach it): processi | - | without argument use_errno | ctypes.CDLL(None, use_errno=True) | _libc = ctypes.CDLL(None, use_errno=True)
-the same (1000 tried, 8852 reach it): controlla4 | controlla_fpga.scrivi | NotIn -> In | (c, r) not in ora | if (c, r) not in ora:
-the same (1000 tried, 8852 reach it): controlla4 | controlla_fpga.scrivi | call removed | presi.setdefault((c, r), None)
-the same (1000 tried, 8852 reach it): controlla4 | controlla_fpga.scrivi | if always | (c, r) not in ora | if (c, r) not in ora:
-the same (1000 tried, 8852 reach it): controlla4 | controlla_fpga.scrivi | if never | (c, r) not in ora | if (c, r) not in ora:
-the same (1000 tried, 8852 reach it): controlla4 | controlla_fpga.scrivi | without the last argument | presi.setdefault((c, r), None)
-the same (1000 tried, 3414 reach it): controlla4 | posti_con_memoria | without element 2 | ((c % NX + passo * (c // NX)) % N != 0, c) | ordine = sorted(range(NX * NY), key=lambda c: ((c % NX + passo * (c // NX)) % N != 0, c))
-the same (1000 tried, 7497 reach it): fronte | valori_letti | without the filter | d['nome'] != 'SET' | letti = {d[c] for d in W.istr if d['nome'] != 'SET' for c in CAMPI_REG if c in d}
-the same (1000 tried, 9591 reach it): documento | parte | BitOr: only the left side | set(prog) | set(init) | core = set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values())
-the same (1000 tried, 9591 reach it): documento | parte | BitOr: only the left side | set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values()) | core = set(prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()} | set(Pn.padrone.values())
-the same (1000 tried, 9591 reach it): documento | parte | constant + 1 | 0 | if max(uso.values(), default=0) > W_core:
-the same (1000 tried, 8853 reach it): compila4 | compila | without the last argument | controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab) | errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
-the same (76 tried, 76 reach it): compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
-the same (1000 tried, 8853 reach it): controlla4 | atteso | constant + 1 | 0 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
-the same (1000 tried, 8853 reach it): controlla4 | atteso | constant + 1 | 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
-the same (1000 tried, 8853 reach it): controlla4 | controlla | line removed | tab = tab or ISA.leggi_tabella()
-the same (380 tried, none seen to reach it): controlla4 | controlla | negated | True | def controlla(doc, istruzioni, Ws, N=None, tolte=True, tab=None):
-the same (1000 tried, 8853 reach it): controlla4 | controlla | without term 1 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
-the same (1000 tried, 8853 reach it): controlla4 | controlla | without term 2 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
-the same (1000 tried, 8853 reach it): controlla4 | controlla | without the last argument | controlla_fpga(doc, istruzioni, p, W, N, tab, tolte, scambi) | e, conti[p], porta[p] = controlla_fpga(doc, istruzioni, p, W, N, tab, tolte, scambi)
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga | always the second | scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']} | scambi = scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']}
-the same (380 tried, none seen to reach it): controlla4 | controlla_fpga | negated | True | def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=None):
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga | without term 1 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga.valore | negated | False | def valore(c, r, t, riporto=False):
-the same (380 tried, none seen to reach it): controlla4 | controlla_scambi | negated | True | def controlla_scambi(doc, porta, stati, tolte=True):
-the same (1000 tried, 7497 reach it): fronte | prepara | without argument alfa | DF.dividi_fpga(g, F, alfa=alfa) | d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
-the same (1000 tried, 7497 reach it): fronte | prepara | without argument alfa | DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo) | d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
-the same (1000 tried, 10016 reach it): tempi | tempi | line removed | P.vcpl = 1
-the same (1000 tried, 5399 reach it): controlla4 | controlla_fpga | without the last argument | fatte.get(m, []) | if fatte.get(m, []) != scritture.get(m, []):
-the same (1000 tried, 5399 reach it): controlla4 | controlla_fpga | without the last argument | scritture.get(m, []) | if fatte.get(m, []) != scritture.get(m, []):
-the same (1000 tried, 5399 reach it): controlla4 | atteso | line removed | continue
-the same (1158 tried, 1158 reach it): registri4 | _Conti.sposta | always the first | self.parole_del.get(d['rd'], ()) if d['rd'] is not None else () | for y in self.parole_del.get(d['rd'], ()) if d['rd'] is not None else ():
-the same (1789 tried, 1789 reach it): registri4 | _gruppi | without term 2 | z.core == c and z.tipo == 'op' | if z.core == c and z.tipo == 'op':
-the same (380 tried, none seen to reach it): processi | _figlio | constant + 1 | 0 | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre: #2
-the same (380 tried, none seen to reach it): processi | _figlio | without the last argument | _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) | if _libc.prctl(PR_SET_PDEATHSIG, signal.SIGKILL, 0, 0, 0) or os.getppid() != padre:
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga | slice without upper | x[:2] | lista.sort(key=lambda x: x[:2])
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga | without argument key | lista.sort(key=lambda x: x[:2])
-the same (1000 tried, 10015 reach it): tempi | tempi | constant + 1 | 1 | core, dest = (i32((z.core for z in zs)), i32((z.dest if z.tipo in RETE else -1 for z in zs)))
-the same (2068 tried, 2068 reach it): registri4 | sistema | Gt -> GtE | b > Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
-the same (2068 tried, 2068 reach it): registri4 | sistema | Sub -> Add | R - Rn | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
-the same (2068 tried, 2068 reach it): registri4 | sistema | without term 1 | b > Rn and a <= R - Rn and (a + k + Rn <= R) | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
-the same (2068 tried, 2068 reach it): registri4 | sistema | without term 2 | b > Rn and a <= R - Rn and (a + k + Rn <= R) | solo_rete = b > Rn and a <= R - Rn and (a + k + Rn <= R)
-the same (1000 tried, 7497 reach it): fronte | prepara | Gt -> GtE | processi > 1 | if cartella and processi > 1:
-the same (1000 tried, 7497 reach it): fronte | prepara | without term 1 | cartella and processi > 1 | if cartella and processi > 1:
-the same (1000 tried, 7497 reach it): fronte | prepara | without term 2 | cartella and processi > 1 | if cartella and processi > 1:
-the same (380 tried, none seen to reach it): fronte | _una | returns None | return W
-the same (1760 tried, 1760 reach it): registri4 | _gruppi | without term 1 | q is None or q not in g.vertice | if q is None or q not in g.vertice:
-the same (39 tried, 39 reach it): compila4 | compila_su_disco.fai | constant + 1 | 1 | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
-the same (380 tried, none seen to reach it): fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
-the same (1000 tried, 8793 reach it): controlla4 | _nome | sorted -> list | sorted(campi) | return nomi(nome, *((c, campi[c]) for c in sorted(campi) if c not in REGISTRI and c not in ('nome', 'rd', 'mem', 'i', 'base')), *ops)
-the same (380 tried, none seen to reach it): documento | da_sola | sorted -> list | sorted(q['caselle'].values()) | return _documento([q], 1, scambi=[{'fpga': 0, 'casella': s, 'destinazioni': []} for s in sorted(q['caselle'].values())], registri={n: {'w': v['w'], 'padrone': z(v['padrone']), 'copie': [z(x) for x in 
-the same (380 tried, none seen to reach it): documento | da_sola | sorted -> list | sorted({rn for rn, _j in q['arrivi']}) | for rn in sorted({rn for rn, _j in q['arrivi']}):
-the same (1000 tried, 8929 reach it): documento | unisci | sorted -> list | sorted(caselle) | scambi = {k: [] for k in sorted(caselle)}
-the same (1000 tried, 10016 reach it): registri4 | scegli | BitOr: only the left side | set(fp) | set(vp) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
-the same (1000 tried, 10016 reach it): registri4 | scegli | BitOr: only the left side | set(fp) | set(vp) | set(fn) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
-the same (2068 tried, 2068 reach it): registri4 | scegli | line removed | continue
-the same (1000 tried, 10016 reach it): registri4 | scegli | sorted -> list | sorted(fn.get(c, ())) | a, b, k = (sorted(fp.get(c, ())), sorted(fn.get(c, ())), sorted(P.cost.get(c, ())))
-the same (1000 tried, 10016 reach it): registri4 | scegli | sorted -> list | sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)) | for c in sorted(set(fp) | set(vp) | set(fn) | set(vn) | set(P.cost)):
-the same (1000 tried, 10016 reach it): registri4 | scegli | without the last | P.parti.items() | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
-the same (380 tried, none seen to reach it): fronte | _una | if never | nome is None | if nome is None:
-the same (1516 tried, 1516 reach it): registri4 | _Conti._posti | without the filter | c != padrone | return {**{c: (1, 1) for c in lettori if c != padrone}, padrone: (0, 1)}
-the same (1000 tried, 10016 reach it): registri4 | _scansione | without argument key | sorted(vite, key=lambda v: (v[0], v[1])) | for inizio, x, fine in sorted(vite, key=lambda v: (v[0], v[1])):
-the same (1000 tried, 10020 reach it): fronte | Fronte.__init__ | line removed | self.chip = None
-the same (1000 tried, 10020 reach it): fronte | Fronte.__init__ | constant + 1 | 1 | self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = (1, [], {}, None, [], {})
-the same (1000 tried, 2933 reach it): compila4 | sposta_una | without argument errori | SP.sposta(W, r['div'], prova, errori=NON_STA) | div, (x, _n, info), inf = SP.sposta(W, r['div'], prova, errori=NON_STA)
-the same (92 tried, 92 reach it): dividi4 | _a_mano | constant + 1 | 0 | carico, parti = ([0] * k, [])
-the same (1000 tried, 8838 reach it): dividi4 | dividi | constant + 1 | 1 | traffico[pezzo[src], b] += 1
-the same (1000 tried, 5399 reach it): controlla4 | controlla_fpga | GtE -> Gt | ultima_lld.get(m, -1) >= t | if ultima_lld.get(m, -1) >= t:
-the same (1000 tried, 5399 reach it): controlla4 | controlla_fpga | constant + 1 | 1 | if ultima_lld.get(m, -1) >= t:
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga | constant + 1 | 2 | lista.sort(key=lambda x: x[:2])
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga | without term 1 | N and N > 1 and W.memorie | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
-the same (1000 tried, 8853 reach it): controlla4 | controlla_fpga | without term 3 | N and N > 1 and W.memorie | core_mem = posti_con_memoria(NX, NY, N) if N and N > 1 and W.memorie else None
-the same (2068 tried, 2068 reach it): registri4 | sistema | without term 1 | da_ripartire and riparti | if da_ripartire and riparti:
-the same (1000 tried, 10020 reach it): dividi4 | _pezzi | without term 2 | passi == 2 and esporta | urg = RD.urgenti(W, esporta) if passi == 2 and esporta else set()
-the same (380 tried, none seen to reach it): tempi | - | without the last argument | os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4') | COSTRUITI = os.environ.get('FNX_COSTRUITI', os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4'))
-the same (380 tried, none seen to reach it): tempi | libreria | negated | True | os.makedirs(COSTRUITI, exist_ok=True)
-the same (380 tried, none seen to reach it): tempi | libreria | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
-the same (380 tried, none seen to reach it): tempi | libreria | without argument check | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
-the same (380 tried, none seen to reach it): tempi | libreria | without argument exist_ok | os.makedirs(COSTRUITI, exist_ok=True)
-the same (1000 tried, 10015 reach it): tempi | tempi | constant + 1 | 1 | P.vcpl = max(1, int((t + coda).max()))
-the same (1789 tried, 1789 reach it): registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
-216 lines, all the same as today
+the same (341 tried, 341 reach it): controlla4 | controlla_scambi | slice without upper | sorted(set(where) - set(range(doc['F'])))[:MAX] | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
+the same (1000 tried, 11320 reach it): controlla4 | controlla | negated | True | def controlla(doc, istruzioni, Ws, N=None, tolte=True, tab=None):
+the same (1000 tried, 7531 reach it): controlla4 | controlla_scambi | without term 1 | nj is None or nj not in porta.get(o, {}).get(k, ()) | if nj is None or nj not in porta.get(o, {}).get(k, ()):
+the same (1000 tried, 9836 reach it): controlla4 | controlla | line removed | tab = tab or ISA.leggi_tabella()
+the same (1000 tried, 9836 reach it): controlla4 | controlla | without term 2 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
+the same (1000 tried, 9836 reach it): controlla4 | controlla | without term 1 | tab or ISA.leggi_tabella() | tab = tab or ISA.leggi_tabella()
+the same (1000 tried, 9836 reach it): controlla4 | controlla | without the last argument | controlla_fpga(doc, istruzioni, p, W, N, tab, tolte, scambi) | e, conti[p], porta[p] = controlla_fpga(doc, istruzioni, p, W, N, tab, tolte, scambi)
+the same (348 tried, 348 reach it): controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in FPGA vuote'] = sorted(vuote)
+the same (1000 tried, 11320 reach it): batches | - | constant + 1 | 1 | FAR = 1 << 60
+the same (1000 tried, 10701 reach it): batches | cut | without term 2 | len(cycles) < 2 or most == 1 | if len(cycles) < 2 or most == 1:
+the same (1000 tried, 11320 reach it): batches | - | constant + 1 | 60 | FAR = 1 << 60
+the same (519 tried, 519 reach it): batches | cut | without argument dtype | np.zeros((n + 1, n + 1), dtype=np.int64) | size, count = (np.zeros((n + 1, n + 1), dtype=np.int64), np.zeros((n + 1, n + 1), dtype=np.int64))
+the same (519 tried, 519 reach it): batches | cut | without argument dtype | np.zeros((n + 1, n + 1), dtype=np.int64) | size, count = (np.zeros((n + 1, n + 1), dtype=np.int64), np.zeros((n + 1, n + 1), dtype=np.int64)) #2
+the same (519 tried, 519 reach it): batches | cut | constant + 1 | 0 | last = np.array([0, *cycles], dtype=np.int64) * cost.denominator
+the same (519 tried, 519 reach it): batches | cut | without the last argument | np.triu(np.ones((n + 1, n + 1), dtype=bool), 1) | every = np.triu(np.ones((n + 1, n + 1), dtype=bool), 1)
+the same (519 tried, 519 reach it): batches | cut | without argument dtype | np.array([0, *cycles], dtype=np.int64) | last = np.array([0, *cycles], dtype=np.int64) * cost.denominator
+the same (519 tried, 519 reach it): batches | cut | Eq -> NotEq | np.arange(n + 1) == n | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
+the same (519 tried, 519 reach it): batches | cut | Sub -> Add | late[-1][None, :] - size | s = late[-1][None, :] - size
+the same (519 tried, 519 reach it): batches | cut | without the minus | -FAR | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
+the same (519 tried, 519 reach it): batches | cut | BitAnd: only the left side | group & (s >= last[None, :]) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+the same (519 tried, 519 reach it): batches | cut | BitAnd: only the right side | group & (s >= last[None, :]) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+the same (519 tried, 519 reach it): batches | cut | without argument axis | np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+the same (519 tried, 519 reach it): batches | cut | without the minus | -FAR | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+the same (241 tried, 241 reach it): batches | cut | line removed | continue
+the same (519 tried, 519 reach it): batches | cut | constant + 1 | 0 | layer, layers = ({0: np.where(np.arange(n + 1) == 0, 0, FAR)}, [])
+the same (519 tried, 519 reach it): batches | cut | constant + 1 | 1 | for g in range(1, most + 1): #2
+the same (519 tried, 519 reach it): batches | cut | sorted -> list | sorted(layer) | for before in sorted(layer):
+the same (519 tried, 519 reach it): batches | cut | if never | not len(start) | if not len(start):
+the same (519 tried, 519 reach it): batches | cut | without argument dtype | np.zeros(n + 1, dtype=np.int64) | old = new.setdefault(before + more, (np.full(n + 1, FAR), np.zeros(n + 1, dtype=np.int64), np.zeros(n + 1, dtype=np.int64)))
+the same (519 tried, 519 reach it): batches | cut | without argument dtype | np.zeros(n + 1, dtype=np.int64) | old = new.setdefault(before + more, (np.full(n + 1, FAR), np.zeros(n + 1, dtype=np.int64), np.zeros(n + 1, dtype=np.int64))) #2
+the same (519 tried, 519 reach it): batches | cut | Lt -> LtE | e < old[0] | better = e < old[0]
+the same (1000 tried, 10701 reach it): batches | groups | constant + 1 | 2 | for x in sorted(sends, key=lambda x: x[:2]):
+the same (1000 tried, 10701 reach it): batches | groups | slice without upper | x[:2] | for x in sorted(sends, key=lambda x: x[:2]):
+the same (1000 tried, 10701 reach it): batches | groups | sorted -> list | sorted(sends, key=lambda x: x[:2]) | for x in sorted(sends, key=lambda x: x[:2]):
+the same (1000 tried, 10701 reach it): batches | groups | without argument key | sorted(sends, key=lambda x: x[:2]) | for x in sorted(sends, key=lambda x: x[:2]):
+the same (1000 tried, 9948 reach it): batches | own_pace | constant + 1 | 0 | walks, n = ([dict.fromkeys(vcpls, Fraction(0))], len(vcpls))
+the same (1000 tried, 11320 reach it): check_batches | - | constant + 1 | 6 | SHOWN = 6
+the same (1000 tried, 9948 reach it): check_batches | collection | constant + 1 | 1 | steps, now, ready = ([], -1, 0)
+the same (1000 tried, 9948 reach it): check_batches | collection | constant + 1 | 1 | events, free = ([], -1)
+the same (1000 tried, 9948 reach it): check_batches | collection | constant + 1 | 3 | for k in range(3 + TO_FREE_A_PLACE):
+the same (1000 tried, 7531 reach it): check_batches | collection | Mult: only the left side | k * period | free = max(free + 1, r + k * period)
+the same (1000 tried, 7531 reach it): check_batches | collection | Add -> Sub | r + k * period | free = max(free + 1, r + k * period)
+the same (1000 tried, 9948 reach it): check_batches | collection | without the last | range(3 + TO_FREE_A_PLACE) | for k in range(3 + TO_FREE_A_PLACE):
+the same (1000 tried, 9948 reach it): check_batches | collection | without the last | sorted(events) | for _t, enters, c in sorted(events):
+the same (1000 tried, 9948 reach it): check_batches | _own_pace | constant + 1 | 1 | for n in range(2, len(vcpls) + 1):
+the same (1000 tried, 9948 reach it): check_batches | check | the first two swapped | (('vcpl', max(vcpls.values())), ('period', period), ('period_own_pace', pace)) | for name, x in (('vcpl', max(vcpls.values())), ('period', period), ('period_own_pace', pace)):
+the same (1000 tried, 7697 reach it): check_batches | _own_pace | Gt -> GtE | sum(w) > best * n | if None not in w and sum(w) > best * n:
+the same (1000 tried, 9948 reach it): check_batches | check | slice without upper | v[:SHOWN] | return ({k: v[:SHOWN] for k, v in errors.items()}, warnings, facts)
+reasons: {'NOT REACHED, only explained': 11, 'the same': 164}
+ALL GOOD

@@ -1,11 +1,11 @@
 # Passaggio: il formato v4 del compilatore (A3), per chi vede solo il repository (25/12/2026)
 
-**In breve.** La prima parte del compilatore e i lotti sono chiusi e revisionati. Il lavoro che resta, A3, è far scrivere al compilatore il programma vero del core v4: `XRCV`, scadenze, formato v4, e le prove sul circuito. **A3 non parte da solo:** aspetta l'innesto A delle memorie da file e il via di Mirco.
+**In breve.** La prima parte del compilatore e i lotti sono chiusi e revisionati. Il lavoro che resta, A3, è far scrivere al compilatore il programma vero del core v4: `XRCV`, scadenze, formato v4, e le prove sul circuito. **A3 non parte da solo:** aspetta il via di Mirco. L'innesto A delle memorie da file, che doveva venire prima, è entrato il 25/12.
 
 Parole usate: **core v4** è il nostro processore dentro la FPGA; **lotto** è un gruppo di parole mandato insieme a un'altra FPGA; **scadenza** è di quanti cicli un lotto può arrivare dopo l'inizio del ciclo del chip che lo usa; **cassetta** è la piccola memoria di ogni core dove arrivano le parole da fuori: dalle altre FPGA e dall'host, cioè gli ingressi del chip; **`XSEND`** e **`XRCV`** sono le istruzioni che mandano e leggono quelle parole; **X** è quanto dura lo scambio; **periodo** è quanti cicli di clock servono per un ciclo del chip.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** quello che è chiuso (revisioni in `gstack/`, fino a 40b; numeri in `RISULTATI-compilatore-v4.md` e `RISULTATI-lotti-invii.md`). Limiti, formato e file citati qui sono stati letti nel codice e nei documenti del ramo il 25/12/2026.
+- **Verificato:** quello che è chiuso (revisioni in `gstack/`, fino a 41b; numeri in `RISULTATI-compilatore-v4.md` e `RISULTATI-lotti-invii.md`). Limiti, formato e file citati qui sono stati letti nel codice e nei documenti del ramo il 25/12/2026.
 - **NON verificato:** i giorni di A3 sono STIMATI. X fra FPGA vere è STIMATO: nessuna prova con più FPGA su AWS. Nessun programma di questo compilatore è mai girato in formato v4 con più FPGA: è proprio A3. Lo stato degli altri lavori cambia ogni giorno: va riletto prima di partire.
 
 ## 1. Che cosa è chiuso
@@ -15,12 +15,12 @@ Parole usate: **core v4** è il nostro processore dentro la FPGA; **lotto** è u
 | Lotti e ordine degli invii (`--exchange`, `--batches`, `--row-cost`) | `batches.py`, `check_batches.py`, `test_batches.py` | giri 22 e 23 puliti |
 | Maschera delle memorie per la sintesi | `memory_mask.py` | con i lotti |
 
-I file sono in `lab/rtl-fpga/compilatore-v4/`. Lo stato della corsa lunga su GitHub Actions è in `non-finito/CONSEGNA.md`.
+I file sono in `lab/rtl-fpga/compilatore-v4/`. L'esito della corsa lunga su GitHub Actions è in `non-finito/CONSEGNA.md`.
 Con `--exchange` il compilatore scrive il programma v2 di prima **più** `NOME.batches.json`, con i lotti. Quel file è una descrizione: nessuna macchina lo carica. A3 lo fa diventare un programma.
 
 ## 2. Da dove parte A3
 1. **Il via di Mirco:** il 25/12 ha chiesto di non far partire niente di nuovo da questo account; A3 lo fa una sessione dell'altro.
-2. **L'innesto A delle memorie da file** (modifiche 1, 2 e 3) dev'essere sul ramo comune `claude/agenti`, tutto in un solo push. Cambia gli stessi file di A3: `compila4.py`, `fronte.py`, `documento.py`, `prove.py`, `test_batches.py`, `coverage_check.py`, `mutants.txt` e `rules_batches.txt` (elenco: `lab/rtl-fpga/memory-images/ported/2-compiler.patch`). Regole: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-memorie.md` §1. Quel foglio dice anche che cosa fare se un giorno dopo la chiusura dei lotti l'innesto non è pronto: A3 parte lo stesso e la modifica 2 si riporta dopo. Lo decide il coordinatore, non chi fa A3.
+2. **L'innesto A delle memorie da file** (modifiche 1, 2 e 3) **è già sul ramo comune** `claude/agenti` (merge `5bbe2b14`, `docs/rtl-fpga/memory-images/INNESTO-A.md`). Ha cambiato gli stessi file di A3: `compila4.py`, `fronte.py`, `documento.py`, `prove.py`, `test_batches.py`, `coverage_check.py`, `mutants.txt` e `rules_batches.txt` (elenco: `lab/rtl-fpga/memory-images/ported/2-compiler.patch`). Dopo ogni cambio al compilatore si rilanciano anche le sue prove, `prove_circuits.py` e `proofs/changed_mutants.py` (`docs/rtl-fpga/memory-images/PASSAGGIO.md`): un errore nella parte delle immagini le nostre possono non vederlo.
 3. Si parte dal ramo comune **dopo** l'innesto, non da `claude/project-thread-4rvlj8`.
 4. **Se serve cambiare un file della modifica 5, ci si ferma e si chiede al coordinatore:** prima entra la 5. L'elenco è nelle righe `+++` di `lab/rtl-fpga/memory-images/ported/5-core-v4-lane.patch`; ci sono fra gli altri `ISA-v4.md`, `isa-v4/modello_v4.py`, `core-v4/modello/carica4.py`, `core-v4/prove4.py` e `lane-compiler/compile_lane.py`.
 
@@ -80,7 +80,7 @@ Consiglio: arrivare presto a un chip piccolo con 2 FPGA, scadenze 0, che gira su
 
 **Limiti** (`LIMITI` e i controlli in `core-v4/modello/carica4.py`; i parametri del circuito possono essere diversi)
 - Per FPGA e per verso: 1.024 righe da 64 byte contando le copie (Q = 2) e 64 lotti. Contano anche i lotti dell'host.
-- Un lotto: 255 righe. Raccolta: 4.096 passi, e mai più passi del periodo. **Consegna: 4.096 passi (`NCON`): il compilatore oggi non la controlla**, va aggiunta. Coda degli `XSEND`: 512 valori, da provare con il caricatore.
+- Un lotto: 255 righe. Raccolta: 4.096 passi, e mai più passi del periodo. **Consegna: 4.096 passi (`NCON`): il compilatore oggi non la controlla**, va aggiunta. Coda degli `XSEND`: **256 o 512 valori, secondo come è costruito il circuito** (dal 25/12, `docs/rtl-fpga/fewer-bram/RISULTATI.md`). `QUEUE` in `check_batches.py` è fisso a 512: oltre 256 il programma si compila, ma un circuito da 256 lo rifiuta al caricamento. Oggi il massimo è 72. A3 può farne un'opzione del compilatore: il limite va scelto insieme al circuito, non abbassato per tutti.
 - Cassetta: 256 posti per core. Nel Rocket di quota-scambio 252 registri di rete su 256 sono usati, e i posti arrivano a 250, che è il tetto messo in `scambio.py`: **si è già vicini al bordo.**
 - Con costo 0 e tante righe (vicino al 98 % delle 1.024) il taglio può aggiungere righe e far rifiutare un chip: limite scritto in `LEGGIMI.md`.
 - Con costo maggiore di 0 la ricerca dei tagli cresce con il quadrato dei cicli con invii: 4.000 cicli, 687 MB.
@@ -94,7 +94,7 @@ Consiglio: arrivare presto a un chip piccolo con 2 FPGA, scadenze 0, che gira su
 - Un cambiamento che nessuna prova vede le fa girare tutte, quasi 5 minuti l'uno: prima si prova da solo, con un tempo massimo.
 - Le prove dei cambiamenti copiano la cartella: mentre girano non si toccano i `.py`.
 - `golden.txt`: i casi nuovi si aggiungono, i vecchi non si rigenerano per farli passare.
-- `lane-compiler` usa `tempi.py` di qui e tiene le impronte dei nostri file in `lane-compiler/sources.txt`. **Nessuna prova se ne accorge da sola:** si lancia a mano `python sources.py check` in quella cartella. Oggi dice già che molti nostri file sono cambiati: le rifà l'innesto A. Se A3 cambia `tempi.py`, si rifanno le prove della corsia e solo dopo le impronte.
+- `lane-compiler` usa `tempi.py` di qui e tiene le impronte dei nostri file in `lane-compiler/sources.txt`. **Nessuna prova se ne accorge da sola:** si lancia a mano `python sources.py check` in quella cartella. Dopo l'innesto A sono in ordine (76 file). Se A3 cambia `tempi.py`, si rifanno le prove della corsia e solo dopo le impronte.
 - Il core v4 ha un difetto noto: dopo una corsa senza passi di raccolta serve un **reset prima di ogni caricamento** (PROGETTO-core-v4 §5).
 
 **GitHub Actions**
