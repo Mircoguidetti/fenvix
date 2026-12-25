@@ -438,6 +438,7 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
     doc['condizioni'] = ['ferma']
     doc['derivati'] = [dict(registro=f'r{i}', memoria=f'm{m}', tabella=cir.tab, **_cono(cir, ind))
                        for i, m, ind in getattr(cir, 'derivati', ())]
+    doc['loadable'] = list(doc['memorie'])              # ogni lettura anticipata è in `derivati`: le memorie si possono riscrivere
 
     def taglia(voci):                                   # più lotti fra le stesse due FPGA: valori pronti presto
         r.shuffle(voci)

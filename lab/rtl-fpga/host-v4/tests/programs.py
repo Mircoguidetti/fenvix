@@ -152,6 +152,19 @@ def dense(seed, conf, **par):
     return doc, prove4.nop_spezzati(doc, istr, r)
 
 
+def with_images(doc, r):
+    """the same program with first contents for some of its memories (isa 104, ISA §8). It has to be without derived registers: with images they
+    start from a value that depends on the contents. `loadable` is as it was"""
+    assert not doc.get('derivati')
+    some = r.sample(sorted(doc['memorie']), r.randint(1, len(doc['memorie'])))
+    images = {}
+    for n in some:
+        x = doc['memorie'][n]
+        words = {i: r.randrange(1, 1 << x['w']) for i in r.sample(range(x['profondita']), r.randint(1, min(5, x['profondita'])))}
+        images[n] = MV.IMMAGINI.to_document(MV.IMMAGINI.Image(words, n in doc['loadable']))
+    return dict(doc, isa=104, derivati=[], immagini=images)
+
+
 def storm(r):
     """many XSENDs one after the other, slots in several batches, words that go to several places: for the tables (from an idea of a reviewer)"""
     import prove_v4

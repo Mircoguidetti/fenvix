@@ -115,9 +115,13 @@ def expected_run(ref, bench, n, mask, chunk):
 
 
 class Scenario:
-    def __init__(self, seed, alternating, folder, warning=''):
+    def __init__(self, seed, alternating, folder, warning='', images=False):
         self.r = r = random.Random(seed)
         self.c = fake.Chip(r, alternating)
+        while images and not self.c.memories:
+            self.c = fake.Chip(r, alternating)
+        if images:
+            self.c.add_images(r)
         self.name = os.path.join(folder, 'p')
         self.c.write(self.name)
         self.f = fake.FakeMachine(self.c, random.Random(seed + 1), warning)
@@ -183,7 +187,7 @@ class Scenario:
 
     def deposit(self):
         r, c, items = self.r, self.c, []
-        names = [n for n in c.registers if n not in c.derived_names.values()] + list(c.packs) + list(c.memories)
+        names = [n for n in c.registers if n not in c.derived_names.values()] + list(c.packs) + c.loadable
         for _ in range(r.choice([1, 1, 2, 4, 8])):
             n = r.choice(names)
             if n in c.memories:
@@ -315,6 +319,31 @@ class Scenario:
         self.b.next_cycle, self.broken = 0, False
         self.b.failed.clear()
 
+    def other_image(self):
+        """other first contents for a memory: from the next load on, and until then nothing can be done"""
+        r, rt, c = self.r, self.rt, self.c
+        n = r.choice(list(c.memories))
+        x = c.memories[n]
+        new = c.some_contents(r, n)[:r.choice([0, 1, x['profondita'], x['profondita']])]
+        if n not in c.loadable or n not in c.images:
+            return self.must_fail(EARGUMENT, lambda: rt.image(n, new), 'does not say that its image can be changed')
+        self.must_fail(EARGUMENT, lambda: rt.image(n, [0] * (x['profondita'] + 1)), 'but it has')
+        if x['w'] % 32:
+            self.must_fail(EARGUMENT, lambda: rt.image(n, [0] * (x['profondita'] - 1) + [1 << x['w']]), 'above the width')
+        for h in [-1, len(rt.info)] + [i for i, y in enumerate(rt.info) if y['type'] != lib.MEMORY]:
+            assert lib.L.fnxrt_image(rt.r, h, 1, (lib.u32 * 8)()) == EARGUMENT
+        assert lib.L.fnxrt_image(rt.r, rt.h[lib.STATE, n], 1, None) == EARGUMENT, 'image without values'
+        self.check_same()                       # a refused image changes nothing, not even the condition
+        calls = self.f.calls
+        rt.image(n, new)
+        assert self.f.calls == calls, 'the image is written at the load, not before'
+        c.images[n] = new + [0] * (x['profondita'] - len(new))
+        for fn in (rt.snapshot, lambda: rt.deposit([]), rt.drop, lambda: rt.read(lib.STATE, n)):
+            self.must_fail(ESTATE, fn, 'fnxrt_load is needed first')
+        assert rt.run(1)[0] == ESTATE
+        self.load()
+        self.tally['images'] = self.tally.get('images', 0) + 1
+
     def wrong_calls(self):
         """calls that must give an error and touch nothing"""
         r, rt, c = self.r, self.rt, self.c
@@ -338,6 +367,8 @@ class Scenario:
             assert lib.L.fnxrt_deposit(rt.r, lib.Dep(rt.h[lib.OUTPUT, m], 0, 1, val), 1) == EARGUMENT
         assert rt.run(1, 1 << len(c.conditions))[0] == (EARGUMENT if len(c.conditions) < 16 else OK)
         for m, x in c.memories.items():
+            if m not in c.loadable:
+                self.must_fail(EARGUMENT, lambda: rt.deposit([(m, 0, [0])]), 'does not say that its contents can be changed')
             self.must_fail(EARGUMENT, lambda: rt.read(lib.STATE, m, 1, x['profondita']))
             self.must_fail(EARGUMENT, lambda: rt.deposit([(m, x['profondita'], [0])]))
             if x['w'] % 32:
@@ -361,6 +392,8 @@ class Scenario:
                 self.rt.save(self.snaps[0][0], file)
                 lib.L.fnxrt_snap_free(self.rt.snap_from(file))
             self.r.choice([self.load, self.restore] if self.snaps else [self.load])()
+        elif self.c.images and self.r.random() < .1:
+            self.other_image()
         else:
             weights = [10, 5, 12 if self.rt.queued() else 2, 3, .5, 1, 1]
             self.r.choices([self.run, self.deposit, self.snapshot, self.restore, self.load, self.wrong_calls, self.held_inputs_if_any],
@@ -381,9 +414,9 @@ class Scenario:
                 group.update(j + r.randint(0, 25) for _ in range(r.randint(1, 3)))
 
 
-def sequence(seed, steps, errors=False):
+def sequence(seed, steps, errors=False, images=False):
     with tempfile.TemporaryDirectory() as t:
-        p = Scenario(seed, seed % 2 == 1, t, 'a warning\nanother one' if seed % 3 == 0 else '')
+        p = Scenario(seed, seed % 2 == 1, t, 'a warning\nanother one' if seed % 3 == 0 else '', images)
         try:
             assert lib.L.fnxrt_warnings(p.rt.r) == (b'a warning\nanother one' if seed % 3 == 0 else b'')
             p.check_same()

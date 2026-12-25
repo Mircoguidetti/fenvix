@@ -109,3 +109,5 @@ schedule.cpp: else if (!waiting.empty()) t = max(t + 1, get<1>(waiting.top()));
 graph.py: a.succ.append((b, ((L) - (a.tipo == 'invio')))) # `_cycles` only wants a number over 1; the reference of P1 wants L only from an instruction
 # without lane that SEND is an error already, whatever its length
 verify_program.py: return self.doc.get('Sc', 1) # `isa` = 4 has no lane: the SEND is an error already
+# how many of the missing names the message shows
+fast_run.py: raise ValueError(f'load: registers missing: {missing[:6]}')

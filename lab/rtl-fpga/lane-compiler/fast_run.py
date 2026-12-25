@@ -170,6 +170,10 @@ class Machine:
         return [sum(v << 16 * j for j, v in enumerate(entry)) for entry in words]
 
     def load(self, registers, memories):
+        """the whole state: with a register missing, one computed from another or from a memory could stay as it was"""
+        missing = sorted(set(self.p.registri) - set(registers))
+        if missing:
+            raise ValueError(f'load: registers missing: {missing[:5]}')
         for name, v in registers.items():
             x = self.p.registri[name]
             for places in (x['padrone'], *x['copie']):
