@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The tests of the CL with the v4 core and the exchange (docs/rtl-fpga/cl-v4-exchange/PIANO.md §4).
    run_tests.py [--part K/N] [--processes 4] [--save] [--quick] [group | group:seed ...]
-Groups: lint bridge reset port, the core with the URAMs alone (model pair pair-e2 random whole: bench/core_alone.py), and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
+Groups: lint bridge reset port, the form of mailbox and queue in the circuit (form: form.py), the core alone (model pair pair-e2 pair-k1 pair-k1-256 random
+whole: bench/core_alone.py; places: bench/places.py; mailbox: bench/mailbox_net.py), and those of bench/cl_cores.py (cores = the 271 programs; rest = the others; or one by its name).
 --part: only a share of the programs, for machines that work together (.github/workflows/cl-v4-exchange.yml). --save: writes results/tests.txt.
 --quick, for the faults: shorter benches, and it stops at the first thing that is wrong.
 Before: `bash lab/rtl-fpga/installa.sh`, `source` its ambiente.sh, `bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh`, and sdk/userspace of aws-fpga
@@ -20,7 +21,9 @@ import bridge  # noqa: E402
 import cl_cores  # noqa: E402
 import make_rtl  # noqa: E402
 
-ALONE = ('lint', 'bridge', 'reset', 'port', 'model', 'pair', 'pair-e2', 'random', 'whole')
+ALONE = ('lint', 'bridge', 'reset', 'port', 'form', 'places', 'mailbox', 'model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random', 'whole')
+# tests that are a program of their own: (file, a run with a fault inside, which must fail, and what it must say)
+PROGRAMS = {'form': ('form.py', None, ''), 'places': ('bench/places.py', ['--loader-limit', '512'], '257 places needed, a loader with 256: not refused'), 'mailbox': ('bench/mailbox_net.py', ['--fault'], 'WRONG at cycle')}
 FEW = ('quarters', 'limiti', 'periodi corti', 'errori', 'rifiuti')      # groups of prove4.py for the faults, before the long ones
 CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
 MUST_FAIL = ('no rst', 'full no rst')
@@ -42,6 +45,11 @@ def core_alone(circuit, args):
     return r.returncode == 0, (r.stdout + (r.stderr[-900:] if r.returncode else '')).strip().replace('\n', '; ')
 
 
+def program(file, args=()):
+    r = subprocess.run([sys.executable, os.path.join(HERE, file), *args], capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+    return r.returncode == 0, (r.stdout + r.stderr[-900:]).strip().replace('\n', '; ')
+
+
 def alone(group, pool, shares, quick, processes):
     k, n = shares
     if group == 'lint':
@@ -53,12 +61,22 @@ def alone(group, pool, shares, quick, processes):
     elif group == 'whole' and k == 0:
         good, text = core_alone('random whole', ['--only', 'quarters'])
         say(not good and '20 programs, 20 wrong (20 because the circuit differs)' in text and 'does not build' not in text, 'fault, a row at random when LLD and LST meet on it', text[:300])
-    elif group in ('model', 'pair', 'pair-e2', 'random'):
+    elif group in PROGRAMS and k == 0:
+        file, fault, says = PROGRAMS[group]
+        good, text = program(file)
+        say(good, group, text[:900])
+        if fault and good and not quick:
+            good, text = program(file, fault)
+            say(not good and says in text, f'fault, {group} {" ".join(fault)}', text[-300:])
+    elif group in ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random'):
         for only in (FEW, ('densi', 'senza memoria')) if quick else ((),):
             good, text = core_alone(group, ['--part', f'{k}/{n}', '--processes', str(processes), *(['--first'] if quick else []), *(['--only', *only] if only else [])])
-            say(good, f'the core alone, {group}', text[:900])
+            say(good, f'the core alone, {group}', text[:900] if not good else text[-900:])
             if not good:
                 break
+        if group == 'pair-k1-256' and k == 0 and not quick:
+            good, text = core_alone(group, ['--only', 'limiti', '--processes', str(processes), '--loader-limit', '64'])
+            say(not good and 'the loader refuses a program that has at most' in text, 'fault, a loader that believes in 64 places', text[:500])
     elif group in ('reset', 'port'):
         exe, seeds, cycles = (bridge.reset_exe(), 2 if quick else 24, 4000000 if quick else 10000000) if group == 'reset' else (bridge.port_exe(), 1 if quick else 4, 1000000 if quick else 5000000)
         res = list(pool.map(bridge.bench, *zip(*[(exe, s, cycles) for s in range(seeds)][k::n]))) if range(seeds)[k::n] else []

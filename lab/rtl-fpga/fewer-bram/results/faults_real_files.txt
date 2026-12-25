@@ -58,3 +58,16 @@ no fault: every test must pass
   ok    mirror:0: passes
   ok    lint: passes
 every test sees the fault in the real file, alone, 6203 s
+
+The last three cases, on the real files after the graft
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv: the reset of the cores at another address
+  ok    bridge: WRONG the tests of core-v4-shell/prove_ponte.py on the bridg ... ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; AssertionError
+  ok    reset: WRONG register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
+  ok    full:8: WRONG full 8: Difference: cycle 107987: register 0x30 does not read back
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv: the halves of a word exchanged
+  ok    port: WRONG the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
+  ok    mirror:0: WRONG mirror 0: Difference: cycle 189493: machine stuck
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv: a wire of the exchange too narrow
+  ok    lint: WRONG lint: the files of the CL and of the tests: as they sh ... ould be; %Warning-WIDTHEXPAND: /tmp/cl-v4-merge-_aw3w894/top/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv:147:46: Input po
+  ok    mirror:0: WRONG mirror 0: Difference: cycle 189493: machine stuck
+every test sees the fault in the real file, alone, 186 s
