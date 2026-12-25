@@ -30,9 +30,9 @@ for path in (M, B, T):
         if x.endswith('pronto'):
             FAULTS.append(('wires', path, WAIT[x], f'.{x}({x})', f".{x}(1'b1)", f'{x} always 1'))
         FAULTS.append(('wires', path, PROGRAMS, f'.{x}({x})', f".{x}({chr(39) + '0' if x in FROM_EXCHANGE else ''})", f'{x} cut'))
-# a size that stops at one of the three levels
+# a size that stops at one of the three levels. NLOT goes to the crossing too, in the top, as the last one of its list: hence the comma
 for path in (M, B, T):
-    FAULTS += [('sizes', path, 'sizes:0', f'.{x}({x})', f'.{x}({{}})'.format(dict(DP=4, DT=2, CP=256, XF=512, CN=8, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024, P=4096)[x]), f'{x} not passed')
+    FAULTS += [('sizes', path, 'sizes:0', f'.{x}({x})' + ',' * (x == 'NLOT'), f'.{x}({{}})'.format(dict(DP=4, DT=2, CP=256, XF=512, CN=8, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024, P=4096)[x]) + ',' * (x == 'NLOT'), f'{x} not passed')
                for x in ('DP', 'DT', *make_rtl.LIMITS)]
 # two sizes exchanged, in the top
 for a, b in (('CP', 'NAG'), ('NRAC', 'P'), ('XF', 'NCON')):
@@ -86,7 +86,7 @@ FAULTS += [
     ('reset', B, 'reset', 'err <= (err & ~err_spegni) | err_set;', "err <= (err & ~err_spegni & {1'b1, {4{!rst_core}}}) | err_set;", '0x30 clears the other errors'),
     # the top
     ('top', T, PROGRAMS + ' crashes', '.rst_n(rst_n_qq), .rx_pronto', ".rst_n(1'b1), .rx_pronto", 'the exchange is never reset'),
-    ('top', T, PROGRAMS, ".rx_pronto(1'b1)", ".rx_pronto(1'b0)", 'the exchange thinks that the machine takes nothing'),
+    ('top', T, PROGRAMS, ".rx_pronto(x_rx_pronto)", ".rx_pronto(1'b0)", 'the exchange thinks that the machine takes nothing'),
     ('top', T, 'lint', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire too narrow'),
 ]
 for x, new in (('awaddr', "'0"), ('awvalid', "1'b0"), ('wdata', "'0"), ('wvalid', "1'b0"), ('araddr', "'0"), ('arvalid', "1'b0"), ('awready', ''), ('wready', ''), ('bvalid', ''), ('arready', ''), ('rdata', ''), ('rvalid', ''),

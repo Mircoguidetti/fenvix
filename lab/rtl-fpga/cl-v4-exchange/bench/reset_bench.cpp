@@ -24,6 +24,7 @@ int main(int argc, char **argv) {
   auto r = [&](int n) { return int(g() % unsigned(n)); };
   Verilated::randReset(2); Verilated::randSeed(atoi(argv[1]) + 1);
   Vfnx_cl d;
+  d.write_ahead = 0;                          // no write waits in front of the bridge: there is no crossing here
   int shell_rst = 5;
   // OCL: one access at a time
   enum { NOTHING, WRITE, READ } op = NOTHING; bool aw = false, w = false, ar = false; U32 oa = 0, od = 0; long op_from = 0;

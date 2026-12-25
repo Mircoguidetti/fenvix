@@ -1,0 +1,15 @@
+# bench.sh allcores on the real lr10, 25/12/2026, 4 threads, on a computer with 4 CPUs busy with other tests: both programs end at the right cycle
+# with the right fingerprints. The SPEEDS AND THE RATIO MEAN NOTHING. The "final" runs it starts from were written by hand; the time was for one pair only.
+FNX|ALLCORES|PAIR|1|guide|4|auto|A|0.6510|693.5363|ok|first=1.0137 min=0.2814 max=1.0237
+FNX|ALLCORES|PAIR|1|guide|4|auto|B|0.7439|660.6208|ok|first=0.5225 min=0.5225 max=0.9975
+FNX|ALLCORES|ERROR|time|pair 2 of guide-4-auto needs 1356 s, 545 s left: not started
+FNX|ALLCORES|SPEED|guide-4-auto|one core works 0.6510 kHz|all cores work 0.7439 kHz
+FNX|ALLCORES|RATIO|guide-4-auto|1.143|median +14.3%|NO ANSWER: 1 whole pairs of 5
+FNX|ALLCORES|REFERENCE|9.2700 kHz|the highest of the reference above and of the medians of both programs here|5.5x = 50.98 kHz
+FNX|ALLCORES|MISSING|guide-4-auto
+@              451524: Test passed
+TIMED cycles 451524 seconds 693.5363 khz 0.6510
+N4A4 SIZE 8192 max_addr 4935 letture 2312 scritture 24 ultimo_ciclo_scrittura 430699 impronta_scritture 599429b53407891f impronta_64KiB 400aef3865d9d447
+@              491403: Test passed
+TIMED cycles 491403 seconds 660.6208 khz 0.7439
+N4A4 SIZE 8192 max_addr 7943 letture 9360 scritture 3584 ultimo_ciclo_scrittura 490890 impronta_scritture f3afe447eaedd000 impronta_64KiB bdb5fa17a8b3710f

@@ -1,4 +1,4 @@
-# PicoRV32 compiled again with the check of round 7 (24/12/2026), against the programs run in P3 (p3-pico-f*-esegui.txt). sha256 of program (.bin) and document (.json).
+# PicoRV32 compiled again after the correction of round 9 (24/12/2026), against the programs run in P3 (p3-pico-f*-esegui.txt). sha256 of program (.bin) and document (.json).
 # python compila4.py pico.fnx --F F --toro 4x4 --processi 1 --uscita NAME
 F 1: VCPL 597 (per FPGA [597], semi [2]); 4 s, controllo del programma finito: 0 errori
   bin  P3 797c06300f7b1eef011f94e40ea2499592f3118ddd6c4feccf40db306e71797f  now 797c06300f7b1eef011f94e40ea2499592f3118ddd6c4feccf40db306e71797f  same

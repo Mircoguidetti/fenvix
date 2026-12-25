@@ -5,8 +5,11 @@ prepara(f, F, ...) -> Fronte. Per ogni FPGA: il programma `W` (dopo le LUT), `es
 `arrivi` {valore di W: (registro, numero della parola)} delle sole parole che hanno un posto. Il numero della parola è quello del registro del
 chip e non cambia mai, anche se le altre parole dello stesso registro non viaggiano.
 """
+import array
 import collections
+import hashlib
 import json
+import math
 import os
 import pickle
 
@@ -20,6 +23,11 @@ import legalizza
 import lut as LUT
 import processi as PR
 from legalizza import CAMPI_REG
+
+
+HIGHER = 1.1                                      # how much `spread_memories` raises the ceiling of the operations when nothing fits under it
+SPLIT_STEPS = 1000                                # how many times `spread_memories` may take a group of memories back before it gives up
+WIDE = 16384                                      # with N 1 a memory of more words gives twice the room to every core of its FPGA (`dividi4.parole_per_core`)
 
 
 class ErroreFronte(Exception):
@@ -56,6 +64,7 @@ def divisione_da_file(nome, F):
         if x['impronta'] != DF.impronta(g):
             raise ErroreFronte(f'{nome}: divisione fatta su un altro FNX-IR (impronta diversa)')
         return DF.dividi_fpga(g, F, fissa={(t, i): b for t, i, b in x['blocco_pozzo']})
+    divisione.impronta = x['impronta']
     return divisione
 
 
@@ -81,9 +90,142 @@ def valori_letti(W):
     return letti | {x for _n, _w, xs in W.uscite for x in xs}
 
 
-def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
+def memory_groups(g, d):
+    """what moves between FPGAs together with a memory: -> ([(words of each memory, sinks, operations, FPGA)], operations of nobody in each FPGA). Two
+    sinks are together when both read the same memory in their cone, as in `dividi_fpga`. First the group with the biggest memory: with N 1 it decides how
+    much room the FPGA has."""
+    father = {}
+
+    def find(a):
+        while father.setdefault(a, a) != a:
+            father[a] = father[father[a]]
+            a = father[a]
+        return a
+    sinks = [(DF.chiave(g, 'r', i), [x['next']]) for i, x in g.regs.items()]
+    sinks += [(DF.chiave(g, 'm', i), [v for w in x['scritture'] for v in w]) for i, x in g.mems.items()]
+    sinks += [(('o', j), [v]) for j, (_n, v) in enumerate(g.uscite)]
+
+    def cone(stack, seen):
+        """the operations before these values that are not in `seen` yet."""
+        while stack:
+            x = stack.pop()
+            if x in g.nodi and x not in seen:
+                seen.add(x)
+                yield x
+                stack.extend(g.nodi[x][2])
+    for key, values in sinks:
+        for x in cone(list(values), set()):
+            if g.nodi[x][0] == 'memr':
+                father[find(key)] = find(DF.chiave(g, 'm', g.nodi[x][2][0]))
+    words, together = collections.defaultdict(list), collections.defaultdict(list)
+    for x in g.mems.values():
+        words[find(('m', x['nome']))].append(x['profondita'] * legalizza.parole(x['larghezza']))
+    for key, values in sinks:
+        together[find(key)].append((key, values))
+    groups, free = [], [set(x) for x in d.ops]
+    for a, w in words.items():
+        mine = set(cone([v for _key, values in together[a] for v in values], set()))
+        free[d.blocco_pozzo[a]] -= mine
+        groups.append((sorted(w, reverse=True), [key for key, _v in together[a]], len(mine), d.blocco_pozzo[a]))
+    return groups, [len(x) for x in free]
+
+
+def separate_reads(f):
+    """the reads to anticipate so that no memory is tied to one that the chip does not read with it. An anticipated read has the operations of the cycle before
+    in its cone: when a read that cannot be anticipated is among them, its memory would stay with that of the other read. The same for a read that nobody uses."""
+    used, stack = set(), [x['next'] for x in f.regs.values()] + [v for x in f.mems.values() for w in x['scritture'] for v in w] + [v for _n, v in f.uscite]
+    while stack:
+        x = stack.pop()
+        if x in f.nodi and x not in used:
+            used.add(x)
+            stack += f.nodi[x][2]
+    good, users = used & set(ANT.anticipabili(f)), collections.defaultdict(set)       # read -> those that have it in their cone, now or in the cycle before
+    for i in good:
+        seen, stack = set(), [(f.nodi[i][2][1], False)]
+        while stack:
+            x, before = stack.pop()
+            if (x, before) not in seen:
+                seen.add((x, before))
+                if x in f.regs:
+                    stack += [] if before else [(f.regs[x]['next'], True)]
+                elif x in f.nodi and f.nodi[x][0] == 'memr':
+                    users[x].add(i)
+                elif x in f.nodi:
+                    stack += [(y, before) for y in f.nodi[x][2]]
+    stack = [x for x in users if x not in good]
+    while stack:
+        for i in users[stack.pop()]:
+            if i in good:
+                good.remove(i)
+                stack.append(i)
+    return good
+
+
+def spread_memories(g, d, fits):
+    """another partition where the memories of each FPGA have room, or None if no search finds one. First the groups with a WIDE memory,
+    which can make room for others, then those with most words; then the same searches with no memory counted as WIDE. At most so many operations in an FPGA:
+    first HIGHER times the average, or what is needed anyway; then a ceiling higher and higher. fits(words, limit) -> do they have room in one FPGA?"""
+    found, free = memory_groups(g, d)
+    top, known = sum(free) + sum(n for _w, _k, n, _h in found), {}
+
+    def room(words, limit):                                   # the same words are asked again and again
+        key = hashlib.sha256(array.array('q', sorted(words))).digest()
+        if key not in known:
+            known[key] = fits(words, limit)
+        return known[key]
+    for wide, stay in ((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False)):      # each order misses what the other finds
+        groups = sorted(found, key=lambda x: (max(x[0]) <= wide, -sum(x[0])))
+        where = _spread(groups, free, d.F, room, top, stay, wide)       # is there any at all?
+        if where:
+            break
+    else:
+        return None
+    ceiling = max(HIGHER * top / d.F, *free, min(free) + max(n for _w, _k, n, _h in groups))
+    while ceiling < top:
+        level = _spread(groups, free, d.F, room, ceiling, stay, wide)
+        if level:
+            where = level
+            break
+        ceiling *= HIGHER
+    return {**d.blocco_pozzo, **{key: p for (_w, keys, _n, _h), p in zip(groups, where) for key in keys}}
+
+
+def _spread(groups, free, F, fits, ceiling, stay, wide):
+    """-> the FPGA of each group, or None. Each one stays where it is if it can, if not it goes where there are fewer words. Without `stay` it does not matter
+    where they are: those with a memory of more than `wide` words go where there are fewer words, the others where there are more.
+    When one does not fit anywhere, the last choice changes, up to SPLIT_STEPS times."""
+    there, load = [[] for _ in range(F)], list(free)
+
+    def choices(i):                                           # the best at the end
+        words, _keys, _size, home = groups[i]
+        sign = 1 if stay or max(words) > wide else -1
+        return sorted(range(F), key=lambda p: (stay and p != home, sign * sum(there[p]), p), reverse=True)
+    where, open_, steps = [], [choices(0)], 0
+    while len(where) < len(groups):
+        words, _keys, size, _home = groups[len(where)]
+        if open_[-1]:
+            p = open_[-1].pop()
+            if load[p] + size <= ceiling and fits(there[p] + words, SPLIT_STEPS):
+                where.append(p)
+                there[p] += words
+                load[p] += size
+                if len(where) < len(groups):
+                    open_.append(choices(len(where)))
+        else:
+            open_.pop()
+            steps += 1
+            if not where or steps > SPLIT_STEPS:
+                return None
+            p, (words, _keys, size, _home) = where.pop(), groups[len(where)]
+            del there[p][len(there[p]) - len(words):]
+            load[p] -= size
+    return where
+
+
+def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
     """divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
-    cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì."""
+    cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
+    fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
     r = Fronte()
     r.F = F
     f, r.info['catene'] = catene_mux.catene_mux(f)
@@ -97,10 +239,28 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
     if nomi_x:
         raise ErroreFronte(f'ingressi del chip con il prefisso {CF.COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
     g, letture = ANT.anticipa(f)
+    if getattr(divisione, 'impronta', None) not in (None, DF.impronta(g)):                    # saved from the second partition below
+        g, letture = ANT.anticipa(f, solo=separate_reads(f))
     d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
+    if not divisione:
+        there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
+        if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
+            detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
+            other, tried = spread_memories(g, d, fits), [(g, d)]
+            few = letture if other else separate_reads(f)
+            if len(few) < len(letture):
+                h, some = ANT.anticipa(f, solo=few)
+                tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))
+                other = spread_memories(*tried[1], fits)
+                if other:
+                    g, letture = h, some
+            if other:
+                d = DF.dividi_fpga(g, F, fissa=other)
+            detto('memories moved to FPGAs with more room' if other else f'no partition found, and at most {SPLIT_STEPS} choices were changed in each search: more cores with '
+                  f'memory, or --divisione if the biggest group fits in an FPGA; the biggest group of memories kept together has {min(max(sum(x[0]) for x in memory_groups(*y)[0]) for y in tried)} words')
     if d.F != F or d.impronta != DF.impronta(g):
         raise ErroreFronte('la divisione data non è di questo FNX-IR o ha un altro numero di FPGA')
-    r.divisione = d                                                        # quella da salvare: sul FNX-IR con tutte le letture anticipate
+    r.divisione = d                                                        # the one to save: on the FNX-IR with the anticipated reads of `letture`
     nome_d = {n: i for i, n in letture.items()}
     id_d = {x['nome']: i for i, x in g.regs.items()}
     tagliate = [nome_d[n] for n in nome_d if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]

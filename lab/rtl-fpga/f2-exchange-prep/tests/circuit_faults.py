@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Does the replay pass an FPGA that is wrong? Every fault of the lists of the core (core-v4/guasti4.py: steps, collection, delivery) and of the exchange
+"""Does the replay pass an FPGA that is wrong? Every fault of the lists of the core (core-v4/guasti4.py) and of the exchange
 (scambio-pcim/faults.py: the three modules), and OURS, is put in the real circuit, one at a time. For each one, program after program until one shows it:
   seen      replay_many stops it, with at least one FPGA in the place of the real one;
   MISSED    it does not, and yet the same program goes wrong when all the FPGAs are simulated with that fault;
   harmless  it does not, and the program goes right with all the FPGAs too: this program cannot show it.
 A fault is seen if one of the programs shows it: whoever tries a real FPGA replays all of them, with the FPGA in every place. If no program shows it and one
-goes wrong with it, it is a HOLE. If no program goes wrong either, the reason must be in not_shown.txt: a fault without one is UNDECLARED. `harmless` with small programs says little: --sizes fails if they do not reach WANTED, what the big circuits and the contract ask. The referee of the simulated bus says nothing here: on a real machine there is none.
-Usage: circuit_faults.py [--sizes] [--all: every program, also after one that shows it] [--part 0/1] [--processes 2] [words of a name ...]      not 0 if there is a hole or a fault without a reason. 1-15 minutes for each fault: it runs on GitHub"""
+goes wrong with it, it is a HOLE. If no program goes wrong either, the reason must be in not_shown.txt: a fault without one is UNDECLARED, and one that is there but is seen is STALE. `harmless` with small programs says little: --sizes fails if they do not reach WANTED, what the big circuits and the contract ask. The referee of the simulated bus says nothing here: on a real machine there is none.
+Usage: circuit_faults.py [--sizes] [--all: every program, also after one that shows it] [--part 0/1] [--processes 2] [words of a name ...]      not 0 if there is a hole or a fault without a reason. 1-30 minutes for each fault: it runs on GitHub"""
 import argparse
 import concurrent.futures
 import importlib.util
@@ -21,14 +21,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import record_replay as rr  # noqa: E402
 
-PROGRAMS = [('early', 0, 2), ('dense', 22, 2), ('dense', 32, 3), ('dense', 2, 3), ('dense', 4, 8), ('long', 0, 2), ('stop', 0, 2), ('steps', 0, 2), ('pauses', 0, 2), ('many', 0, 8), ('dense', 14, 8)]
+PROGRAMS = [('early', 0, 2), ('dense', 22, 2), ('dense', 32, 3), ('dense', 2, 3), ('dense', 4, 8), ('long', 0, 2), ('stop', 0, 2), ('pauses', 0, 2), ('many', 0, 8), ('dense', 14, 8),
+            *((k, 0, 2) for k in rr.programs.OURS if k.startswith('l-'))]
 # {size: (what at least one program reaches, why)}; 8 FPGAs must also run on: RUNS_ON Vcycles
-WANTED = {'fpgas': (8, 'the most of the contract'), 'vcycles': (257, 'a counter of 8 bits is not enough'), 'period': (4097, 'nor one of 12 bits'),
-          'lines': (33, 'the big circuits have 8-20; 5 bits are not enough'), 'copies': (4, 'the most that the programs use'),
+WANTED = {'fpgas': (8, 'the most of the contract'), 'vcycles': (257, 'a counter of 8 bits is not enough'), 'period': (65535, 'the most of the circuit'),
+          'lines': (255, 'the most of the contract'), 'copies': (4, 'the most of the circuit'),
           'delivery': (1025, 'steps; the big circuits have 336-2,666'), 'collection': (2049, 'steps; the big circuits have 547-3,685'), 'stopped_after': (257, 'Vcycles, by the stop lot'),
-          'received': (33, 'the circuit takes 64; 5 bits are not enough'), 'sent': (33, 'the same')}
-RUNS_ON = 20
+          'lines_in': (1020, 'the memory of the lines that come has 1,024'), 'lines_out': (1020, 'the same for those that go'),
+          'received': (64, 'the most of the circuit'), 'sent': (64, 'the same')}
+RUNS_ON = 20                                   # what they do not move, bit by bit, is written by moved.py
 VCYCLES, TRIALS, BUSES = 30, 24, 6
+ROUNDS = {k: 2 for k in ('l-code', 'l-index', 'l-period')}          # they try a core: they exchange one lot that nobody reads, and the trials would all be the same
 CORE, EXCHANGE = os.path.join(rr.real_cores.CORE, 'rtl'), rr.real_cores.RTL
 STEPS, COLLECTS, DELIVERS, RECEIVES, SENDS = (os.path.join(CORE, 'fnx4_passo.sv'), os.path.join(CORE, 'fnx4_raccolta.sv'), os.path.join(CORE, 'fnx4_consegna.sv'), os.path.join(EXCHANGE, 'fnxs_receive.sv'), os.path.join(EXCHANGE, 'fnxs_send.sv'))
 OURS = {                                       # those that the reviews have added
@@ -39,6 +42,9 @@ OURS = {                                       # those that the reviews have add
     'ours, only 8 bits of the CRC compared': (RECEIVES, 'crc_advance(m_s) == m_u;', "((crc_advance(m_s) ^ m_u) & 32'hFF) == 0;"),
     'ours, the CRC not looked at in a message of credits alone': (RECEIVES, 'crc_advance(m_s) == m_u;', '(m_n == 0 || crc_advance(m_s) == m_u);'),
     'ours, 8 bits of the Vcycle in a lot': (COLLECTS, 'tx_k <= ft[LB+HB +: 32]', "tx_k <= {24'd0, ft[LB+HB +: 8]}"),
+    'ours, 7 bits of the line in the memory of the delivery': (DELIVERS, "m[w_base[i_l] + HB'(i_riga)] <=", "m[HB'(7'(w_base[i_l] + HB'(i_riga)))] <=", "<= m[riga_a];", "<= m[HB'(riga_a[6:0])];"),
+    'ours, 8 bits of the line in the memory of the collection': (COLLECTS, "m[b_ind] <=", "m[HB'(b_ind[7:0])] <=", "<= m[m_ra];", "<= m[HB'(m_ra[7:0])];"),
+    'ours, 8 bits of the steps of a lot': (DELIVERS, "restano <= (s_passi == 0) ? 16'd1 : s_passi;", "restano <= (s_passi == 0) ? 16'd1 : {8'd0, s_passi[7:0]};"),
     'ours, 16 bits of the position in the ring': (SENDS, "tail[t_p] <= tail[t_p] + 24'(t_lines);", "tail[t_p] <= {8'd0, 16'(tail[t_p] + 24'(t_lines))};"),
 }
 
@@ -53,7 +59,7 @@ def module(path):
 def all_faults():
     """{name: (file, old, new, old, new ...)}"""
     core, exchange = module(os.path.join(rr.real_cores.CORE, 'guasti4.py')), module(os.path.join(rr.real_cores.ROOT, 'faults.py'))
-    out = {'core, ' + k: (os.path.join(CORE, f), a, b) for k, (f, a, b) in core.GUASTI.items() if f in (core.S, core.R, core.K)}
+    out = {'core, ' + k: (os.path.join(CORE, f), a, b) for k, (f, a, b) in core.GUASTI.items()}
     out.update({'exchange, ' + g[3]: (os.path.join(EXCHANGE, os.path.basename(g[0])), g[1], g[2], *g[4:]) for g in exchange.G if g[0] in (exchange.M, exchange.R, exchange.S)})
     return {**out, **OURS}
 
@@ -78,18 +84,18 @@ def replayed(name, i):
     for kind, seed, n in PROGRAMS[i:i + 1]:
         with tempfile.TemporaryDirectory() as d:
             rec, seen, why = rr.Recorded(d, kind, seed, n, VCYCLES), 0, ''
-            for real in range(n):
+            for real in rec.busy:
                 for every in (1, 200):
                     p = rr.Replay(rec, real, 100 * seed + 2 * real + (every > 1), every=every, broken=name, turn_on=False)
                     p.how('no referee', 0, 0, 1)
                     try:
                         p.start()
-                        rounds, e = p.many(TRIALS, 65527 if every == 1 else 32759)           # over the turn of the 16 bits of the run number, and over its half
+                        rounds, e = p.many(ROUNDS.get(kind, TRIALS), 65527 if every == 1 else 32759)           # over the turn of the 16 bits of the run number, and over its half
                     except rr.Difference as x:
                         rounds, e = 0, str(x)
-                    seen += rounds < TRIALS
+                    seen += rounds < ROUNDS.get(kind, TRIALS)
                     why = why or e
-            print(f'R|{seen}|{2 * n}|{" ".join(why.split())[:160]}', flush=True)
+            print(f'R|{seen}|{2 * len(rec.busy)}|{" ".join(why.split())[:160]}', flush=True)
 
 
 def whole(i):
@@ -162,7 +168,7 @@ def one(name, every=False):
             else:
                 out.append(f'{kind} {seed} {n}: harmless' if full else f'{kind} {seed} {n}: not seen')
         why = next((w for seen, _of, w in replay if seen), '')
-    word = 'seen    ' if any(r[0] for r in replay) else 'HOLE    ' if missed else f'harmless ({reason})' if reason else 'UNDECLARED'
+    word = ('seen    ' if not reason else 'STALE    ') if any(r[0] for r in replay) else 'HOLE    ' if missed else f'harmless ({reason})' if reason else 'UNDECLARED'
     return word, f'{word} {name} | {"; ".join(out)} | {why[:120]} | {time.time() - t0:.0f} s'
 
 
@@ -188,7 +194,7 @@ def main():
             missed += 'MISSED' in line
             print(line, flush=True)
     print(f'{len(names)} faults, part {a.part}: ' + ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f'; missed by some program: {missed}')
-    return 'HOLE' in count or 'UNDECLARED' in count
+    return bool({'HOLE', 'UNDECLARED', 'STALE'} & set(count))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,11 @@
+variant,run,seconds,result
+pico,1,33.063423130,G0 base: OK
+pico-senza,1,31.754648144,G0 base: OK
+pico-senza,2,31.259014501,G0 base: OK
+pico,2,33.752308857,G0 base: OK
+pico,3,36.704790283,G0 base: OK
+pico-senza,3,32.533967291,G0 base: OK
+pico-senza,4,31.225101092,G0 base: OK
+pico,4,31.264027357,G0 base: OK
+pico,5,30.720667262,G0 base: OK
+pico-senza,5,30.195270993,G0 base: OK

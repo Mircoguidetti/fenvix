@@ -1,19 +1,18 @@
-# Every line here is measured, not only explained: `coverage_check.py reasons` compares it with the code of today on the chips that reach it.
+# `coverage_check.py reasons` compares every line here with the code of today on the chips that reach it, and marks NOT REACHED the lines that no chip reaches: for those the reason below is all there is.
 
 # Changes only the report or a message: times, memory, numbers written and never used, cut text.
-compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
-compila4 | _lavoro | constant + 1 | 1024 | return dict({k: v for k, v in r.items() if k not in ('parte', 'div')}, file=nome, memoria=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
-compila4 | compila_su_disco | without argument default | json.dump(rapporto, h, indent=1, default=str)
+compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+compila4 | _lavoro | constant + 1 | 1024 | memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
 compila4 | compila_su_disco | without the last | r.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
 compila4 | main | negated | True | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambda *b: print(*b, flush=True))
-compila4 | scegli | constant + 1 | 300 | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
+compila4 | scegli | constant + 1 | 300 | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p and 'level' not in r]
 registri4 | scegli | line removed | P.registri_usati = {c: sum(v) for c, v in P.parti.items()}
 
 # Changes only what an error message says.
 compila4 | compila_su_disco | without the last argument | PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}') | for _a, (p, e, conti[p], porta[p], s) in PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}'):
-compila4 | compila_su_disco | without the last argument | PR.in_processi(_lavoro, lavori, processi, chi) | for _a, r in PR.in_processi(_lavoro, lavori, processi, chi):
-compila4 | compila_su_disco.fai | without the last argument | PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}') | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
-compila4 | scegli | slice without upper | r['errore'][:300] | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p]
+compila4 | compila_su_disco.some_candidates | without the last argument | PR.in_processi(_lavoro, lavori, processi, lambda a: f'FPGA {a[1]}, seme {a[3]}, passi {a[4]}') | for r in (r for _a, new in PR.in_processi(_lavoro, lavori, processi, lambda a: f'FPGA {a[1]}, seme {a[3]}, passi {a[4]}') for r in new):
+compila4 | compila_su_disco.fai | without the last argument | PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}') | (_a, some), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}')
+compila4 | scegli | slice without upper | r['errore'][:300] | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p and 'level' not in r]
 controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in FPGA vuote'] = sorted(vuote)
 controlla4 | controlla_fpga | slice without upper | male[:MAX] | err[f'larghezza sbagliata o nome mancante: {cosa}'].append(male[:MAX])
 controlla4 | controlla_scambi | slice without upper | sorted(set(where) - set(range(doc['F'])))[:MAX] | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
@@ -24,17 +23,14 @@ fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi
 compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambd
 
 # Choice among equals: which of two equally long FPGAs is tried first. The plan does not say.
-compila4 | sposta_finche_scende | without element 2 | (scelti[p]['vcpl'], -p) | p = max(vive, key=lambda p: (scelti[p]['vcpl'], -p))
+compila4 | sposta_finche_scende | without element 2 | (scelti[p][by], -p) | p = max(vive, key=lambda p: (scelti[p][by], -p))
 
 # Choice among equals: which of two memories of the same size is placed first. The plan does not say.
-dividi4 | _memorie_n | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
+dividi4 | _memorie_o8 | constant + 1 | 0 | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
 
 # Choice among equals: which of two memories of the same size, or of two cores with the same words, comes first. The plan does not say.
-dividi4 | _memorie_n | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
-dividi4 | _memorie_n | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
-
-# Cleanup: `disco` looks for every old file; the last one listed by the system is the lock itself, or a working file that nobody reads.
-compila4 | togli_vecchi | without the last | os.listdir(lav) | vecchi += [os.path.join(lav, n) for n in os.listdir(lav) if n.startswith(('cand-', 'fpga', 'unito'))]
+dividi4 | _memorie_o8 | sorted -> list | sorted(con) | b = min(sorted(con), key=lambda q: uso[q])
+dividi4 | _memorie_o8 | without element 2 | (-mp[1], mp[0]) | for m, p in sorted(sole.items(), key=lambda mp: (-mp[1], mp[0])):
 
 # Cleanup: the lock file closes by itself with the error.
 compila4 | togli_vecchi | call removed | blocco.close()
@@ -129,13 +125,13 @@ registri4 | sistema | constant + 1 | 0 | testa[z.n] = max(0, P.prima[z.dest, z.x
 controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r) in host:
 
 # Never gets there: defaults of internal arguments. The command line passes them all, and `opzioni` checks its defaults.
-dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03):
-dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03): #2
-fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
-fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None):
-registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
-registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
-registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False):
+dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False): #2
+fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
 
 # Only for the tests: an FPGA run alone does not look at how many FPGAs there are.
 documento | da_sola | constant + 1 | 1 | return _documento([q], 1, scambi=[{'fpga': 0, 'casella': s, 'destinazioni': []} for s in sorted(q['caselle'].values())], registri={n: {'w': v['w'], 'padrone': z(v['padrone']), 'copie': [z(x) for x in 
@@ -147,7 +143,7 @@ compila4 | compila_su_disco | line removed | del parti
 compila4 | compila_su_disco | without term 2 | r and {k: v for k, v in r.items()} | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
 
 # Same content: how the report is laid out.
-compila4 | compila_su_disco | constant + 1 | 1 | json.dump(rapporto, h, indent=1, default=str)
+compila4 | compila_su_disco | constant + 1 | 1 | json.dump(rapporto, h, indent=1, default=number)
 
 # Same content: version of the format Python uses to write a working file.
 compila4 | _fronte | constant + 1 | 4 | pickle.dump(fr.fpga[p], h, protocol=4)
@@ -223,6 +219,7 @@ documento | parte | BitOr: only the left side | set(prog) | set(init) | set(Pn.i
 documento | parte | constant + 1 | 0 | if max(uso.values(), default=0) > W_core:
 
 # Same result: a default that every caller overrides, or the same value computed again.
+fronte | prepara | without argument alfa | DF.dividi_fpga(h, F, alfa=alfa) | tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))
 compila4 | compila | without the last argument | controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab) | errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
 compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
 controlla4 | atteso | constant + 1 | 0 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
@@ -281,7 +278,7 @@ fronte | _una | returns None | return W
 registri4 | _gruppi | without term 1 | q is None or q not in g.vertice | if q is None or q not in g.vertice:
 
 # Same result: one job only, so one process only.
-compila4 | compila_su_disco.fai | constant + 1 | 1 | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
+compila4 | compila_su_disco.fai | constant + 1 | 1 | (_a, some), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}')
 
 # Same result: one process per FPGA has already ended when the loop starts: the loop only throws the results away.
 fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
@@ -343,13 +340,138 @@ dividi4 | _pezzi | without term 2 | passi == 2 and esporta | urg = RD.urgenti(W,
 
 # The C++ library is rebuilt, or not kept: same code, only slower.
 tempi | - | without the last argument | os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4') | COSTRUITI = os.environ.get('FNX_COSTRUITI', os.path.join(tempfile.gettempdir(), 'fnx-compilatore-v4'))
-tempi | libreria | negated | True | os.makedirs(COSTRUITI, exist_ok=True)
 tempi | libreria | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
 tempi | libreria | without argument check | subprocess.run([os.environ.get('CXX', 'g++'), '-O2', '-shared', '-fPIC', '-o', tmp, SORGENTE], check=True)
-tempi | libreria | without argument exist_ok | os.makedirs(COSTRUITI, exist_ok=True)
-
-# The Vcycle of a single instruction lasts at least L >= 1 cycles: with L 1 and one instruction it would be 2 instead of 1.
-tempi | tempi | constant + 1 | 1 | P.vcpl = max(1, int((t + coda).max()))
 
 # Same result: `male` is already in core order (`sistema` builds it from a sorted list), and `sorted` keeps the order of equal keys, so the core number as a second key changes nothing.
 registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
+
+# Same result: the list sorted is already in the order of the second key (the cores are counted from 0, the memories are read in the order of their numbers), and `sorted` keeps the order of equal keys.
+dividi4 | _memorie_n | without element 2 | (-weight[b], b) | con = sorted(range(k), key=lambda b: (-weight[b], b))[:M]
+dividi4 | _repack | without element 2 | (-words[m], m) | order = sorted(words, key=lambda m: (-words[m], m))
+
+# Only asked whether it is true: no answer counts as no.
+dividi4 | memories_fit | returns None | return False
+
+# One search more, with a ceiling that takes everything: the same as the search without a ceiling, already done.
+dividi4 | _level | Lt -> LtE | ceiling < HIGHER * top | while ceiling < HIGHER * top:
+fronte | spread_memories | Lt -> LtE | ceiling < top | while ceiling < top:
+
+# Same result, slower: a shortcut before the search, or a value already seen that is looked at again.
+dividi4 | _fill | without the last | sizes | best, tries, down = ((room, {}), 0, [-w for w in sizes])
+dividi4 | _fill | without the minus | -w | best, tries, down = ((room, {}), 0, [-w for w in sizes])
+dividi4 | _fill.more | without term 1 | not best[0] or tries > CORE_STEPS | if not best[0] or tries > CORE_STEPS:
+dividi4 | memories_fit | if never | sum(words) > places * room | if sum(words) > places * room:
+dividi4 | memories_fit | if never | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+dividi4 | memories_fit | LtE -> Lt | sum(words) <= places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+dividi4 | memories_fit | Mult: only the left side | places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+dividi4 | memories_fit | Mult: only the right side | places * (room - max(words)) | if sum(words) <= places * (room - max(words)):
+fronte | memory_groups.find | line removed | father[a] = father[father[a]]
+fronte | memory_groups.cone | call removed | seen.add(x)
+fronte | memory_groups.cone | without term 2 | x in g.nodi and x not in seen | if x in g.nodi and x not in seen:
+
+# Same result: the number of the only memory of an example, which nobody reads; weights and ceiling both zero, so any ceiling from zero up is the same.
+dividi4 | memories_fit | constant + 1 | 0 | room = o8.W_MEM if N > 1 else parole_per_core(types.SimpleNamespace(memorie={0: {'P': max(words), 'n': 1}}))
+dividi4 | _pack | constant + 1 | 0 | weights, busy, ceiling = ([0] * many, {b: 0 for b in places}, 0) #3
+
+# Same result: a candidate that already exists is only shifted, nobody looks at which arrangement made it.
+compila4 | compila_su_disco.fai | negated | False | (_a, some), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}')
+
+# Same result: without another partition `dividi_fpga` is called again with nothing fixed, and gives the partition of before.
+fronte | prepara | if always | other | if other:
+fronte | prepara | if always | other | if other: #2
+
+# Same result: a default for the tests, which never have memories that do not fit; the compiler always passes its own.
+fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+
+# Same result: how many processes, by default; `processi` checks the numbers that the command line passes.
+compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
+
+# Cleanup: the process has already sent its result and ends by itself.
+processi | in_processi | call removed | p.join() #2
+
+# Same result: the order in which independent checks are made; only the order of the messages could change.
+controlla4 | controlla_fpga | the first two swapped | (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values( | for tutti, cosa in (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'), ([(d['nome'], d['w']) for d in W.ingressi.values() if not d['nome'].st
+controlla4 | controlla_fpga | the first two swapped | ((padroni, 'padrone'), (copie, 'copia')) | for lista_, cosa in ((padroni, 'padrone'), (copie, 'copia')):
+compila4 | Opzioni.__init__ | the first two swapped | ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(p | for bene, cosa in ((NX >= 1 and NY >= 1 and (NX * NY <= 2048), f'toro {NX} x {NY}: da 1 a 2.048 core (ISA §1)'), (N >= 1, f'memorie in 1 core su {N}'), (semi and passi and (set(passi) <= {1, 2}), f'se
+
+# Same result: a number of which only the sign counts.
+fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1
+fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1 #2
+
+# Same result: only a number larger than every end, or smaller than every start; or an entry of the tables of `cut` that is never read.
+batches | - | constant + 1 | 1 | FAR = 1 << 60
+batches | - | constant + 1 | 60 | FAR = 1 << 60
+batches | cut | constant + 1 | 0 | last = np.array([0, *cycles], dtype=np.int64) * cost.denominator
+
+# Same result: `late` only leaves out groups that could not end in time, which the last line of the search throws away in any case: it saves time.
+batches | cut | BitAnd: only the right side | group & (s >= last[None, :]) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | Sub -> Add | late[-1][None, :] - size | s = late[-1][None, :] - size
+batches | cut | without argument axis | np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | without the minus | -FAR | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | constant + 1 | 1 | for g in range(1, most + 1): #2
+
+# Same result: the first line of `cut` only saves time; an empty group costs nothing and ends where the one before it does.
+batches | cut | without term 2 | len(cycles) < 2 or most == 1 | if len(cycles) < 2 or most == 1:
+batches | cut | without the last argument | np.triu(np.ones((n + 1, n + 1), dtype=bool), 1) | every = np.triu(np.ones((n + 1, n + 1), dtype=bool), 1)
+
+# Other cuts just as good: the same end with as many batches. The plan does not say which.
+batches | cut | Lt -> LtE | e < old[0] | better = e < old[0]
+batches | cut | sorted -> list | sorted(layer) | for before in sorted(layer):
+
+# Same result: whole numbers either way, or real numbers that hold them exactly.
+batches | cut | without argument dtype | np.array([0, *cycles], dtype=np.int64) | last = np.array([0, *cycles], dtype=np.int64) * cost.denominator
+batches | cut | without argument dtype | np.zeros((n + 1, n + 1), dtype=np.int64) | size, count = (np.zeros((n + 1, n + 1), dtype=np.int64), np.zeros((n + 1, n + 1), dtype=np.int64)) #2
+batches | cut | without argument dtype | np.zeros(n + 1, dtype=np.int64) | old = new.setdefault(before + more, (np.full(n + 1, FAR), np.zeros(n + 1, dtype=np.int64), np.zeros(n + 1, dtype=np.int64)))
+batches | cut | without argument dtype | np.zeros(n + 1, dtype=np.int64) | old = new.setdefault(before + more, (np.full(n + 1, FAR), np.zeros(n + 1, dtype=np.int64), np.zeros(n + 1, dtype=np.int64))) #2
+
+# Same result: the compiler gives the XSENDs already in order, and a core emits at most one in a cycle.
+batches | groups | constant + 1 | 2 | for x in sorted(sends, key=lambda x: x[:2]):
+batches | groups | sorted -> list | sorted(sends, key=lambda x: x[:2]) | for x in sorted(sends, key=lambda x: x[:2]):
+batches | groups | without argument key | sorted(sends, key=lambda x: x[:2]) | for x in sorted(sends, key=lambda x: x[:2]):
+
+# Same result: only differences between walks count; a loop with the same mean as the best; the last event is a word that leaves a queue.
+batches | own_pace | constant + 1 | 0 | walks, n = ([dict.fromkeys(vcpls, Fraction(0))], len(vcpls))
+check_batches | _own_pace | Gt -> GtE | sum(w) > best * n | if None not in w and sum(w) > best * n:
+check_batches | collection | without the last | sorted(events) | for _t, enters, c in sorted(events):
+
+# Same result: every caller of the compiler gives it.
+compila4 | candidato | constant + 1 | 0 | def candidato(q, W, div, o, tab, riparti=True, exchange=0):
+compila4 | compila_una | negated | False | def compila_una(q, o, seme, passi, tab, level=False):
+registri4 | sistema | constant + 1 | 0 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+tempi | nodi | constant + 1 | 0 | def nodi(W, div, L, esporta, exchange=0):
+
+# Only the time that is said, or the time it takes. `lotti` is the last field of the file of the batches.
+compila4 | compila_una | line removed | t0 = time.time()
+compila4 | compila_su_disco | without the last | exchange.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
+fronte | spread_memories.room | if always | key not in known | if key not in known:
+fronte | spread_memories.room | sorted -> list | sorted(words) | key = hashlib.sha256(array.array('q', sorted(words))).digest()
+
+# Same result, or less time saved: the same reasons as above, for the lines of `late` and for the groups that no batch can follow.
+batches | cut | without the minus | -FAR | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
+batches | cut | Eq -> NotEq | np.arange(n + 1) == n | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
+batches | cut | BitAnd: only the left side | group & (s >= last[None, :]) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | if never | not len(start) | if not len(start):
+batches | cut | line removed | continue
+batches | cut | without argument dtype | np.zeros((n + 1, n + 1), dtype=np.int64) | size, count = (np.zeros((n + 1, n + 1), dtype=np.int64), np.zeros((n + 1, n + 1), dtype=np.int64))
+batches | groups | slice without upper | x[:2] | for x in sorted(sends, key=lambda x: x[:2]):
+
+# Same result: every number of batches is counted from 1 instead of 0, and only their order matters.
+batches | cut | constant + 1 | 0 | layer, layers = ({0: np.where(np.arange(n + 1) == 0, 0, FAR)}, [])
+
+# Only how many examples an error shows, and in which order.
+check_batches | - | constant + 1 | 6 | SHOWN = 6
+check_batches | check | slice without upper | v[:SHOWN] | return ({k: v[:SHOWN] for k, v in errors.items()}, warnings, facts)
+check_batches | check | the first two swapped | (('vcpl', max(vcpls.values())), ('period', period), ('period_own_pace', pace)) | for name, x in (('vcpl', max(vcpls.values())), ('period', period), ('period_own_pace', pace)):
+
+# Same result: any time before the first XSEND; one Vcycle more or less where all repeats already; no loop has more FPGAs than there are.
+check_batches | collection | constant + 1 | 1 | steps, now, ready = ([], -1, 0)
+check_batches | collection | constant + 1 | 1 | events, free = ([], -1)
+check_batches | collection | constant + 1 | 3 | for k in range(3 + TO_FREE_A_PLACE):
+check_batches | collection | without the last | range(3 + TO_FREE_A_PLACE) | for k in range(3 + TO_FREE_A_PLACE):
+check_batches | _own_pace | constant + 1 | 1 | for n in range(2, len(vcpls) + 1):
+
+# Same result: these steps can only come earlier than they do, and only after a cycle without steps. From there on the queues are those of the first
+# Vcycle, which these changes do not touch, and an earlier step can only empty a queue sooner: the largest number stays that of the first Vcycle.
+check_batches | collection | Mult: only the left side | k * period | free = max(free + 1, r + k * period)
+check_batches | collection | Add -> Sub | r + k * period | free = max(free + 1, r + k * period)

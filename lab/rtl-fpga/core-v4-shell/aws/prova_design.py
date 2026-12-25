@@ -1,6 +1,6 @@
 """Il circuito che Vivado leggerebbe sulla macchina di AWS, guardato nella rete e non nel testo: la prova di test_macchina.sh (caso `passa`) lascia la
 cartella design/ della CL come la fa sulla_macchina.sh, e qui Yosys la apre. Lo scambio vero ci deve essere, l'anello no, e la macchina deve avere la
-taglia chiesta a lancia.sh: a Yosys non si passa nessun parametro, come fa il kit con Vivado. Due taglie, mai quella scritta nel file (TAGLIE).
+taglia chiesta a lancia.sh (il clock dei core lo guarda prova_clock.py): a Yosys non si passa nessun parametro, come fa il kit con Vivado. Due taglie, mai quella scritta nel file (TAGLIE).
 Poi lo stesso con un errore messo apposta in una copia della cartella (GUASTI): la prova deve vederli tutti.
 
 Uso: FNX_KIT_BASE=<kit> python3 prova_design.py          (circa 1 minuto)
@@ -45,8 +45,9 @@ def rete(design):
             shutil.copy(os.path.join(design, f), t)
         for f in ('hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv', 'hdk/common/shell_stable/design/interfaces/cl_ports.vh'):
             shutil.copy(os.path.join(AWS, f), t)
+        shutil.copy(prova_rapporti.STUB_MMCM, t)                # il generatore del clock è un pezzo del chip: se fosse una IP qui mancherebbe il modulo
         file = sorted(f for f in os.listdir(t) if f.endswith(('.sv', '.v')))       # come `read_verilog -sv [glob *.{s,}v]` del kit
-        r = subprocess.run([prova_rapporti.YOSYS, '-Q', '-T', '-p', f'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 {" ".join(file)}; delete {INUTILI}; proc; write_json a.json'],
+        r = subprocess.run([prova_rapporti.YOSYS, '-Q', '-T', '-p', f'read_slang --threads 1 --keep-hierarchy --blackboxed-module MMCME4_ADV --blackboxed-module BUFG --top fnx_cl_f2 {" ".join(file)}; delete {INUTILI}; proc; write_json a.json'],
                            cwd=t, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
@@ -139,14 +140,14 @@ GUASTI = {                                                      # nome: (che cos
     'il top non guarda la maschera': (lambda d: cambia(d, TOP, '= `FNX4_MEM_MASK', "= '1"), 'core con la memoria [0, 1, 2, 3, 4, 5, 6, 7]'),
     'la maschera letta al contrario': (lambda d: (cambia(d, TOP, '.MEM_MASK(MEM_MASK)', '.MEM_MASK(contrario(MEM_MASK))'), cambia(d, TOP, '  fnx_cl #(', CONTRARIO)), 'core con la memoria [1, 7]'),
     'la macchina non scrive la taglia': (lambda d: mette(d, 'core-v4-shell/rtl/' + TAGLIA), 'core per lato (8, 8)'),
-    'lo scambio c\'è ma la porta PCIM resta a zero': (lambda d: cambia(d, 'fnx_cl_f2.sv', ".rx_pronto(1'b1), .*);", ".rx_pronto(1'b1), .cl_sh_pcim_awvalid(), .*);\n  assign cl_sh_pcim_awvalid = 1'b0;"), 'PCIM'),
+    'lo scambio c\'è ma la porta PCIM resta a zero': (lambda d: cambia(d, 'fnx_cl_f2.sv', ".ocl_rready(x_ocl_rready), .*);", ".ocl_rready(x_ocl_rready), .cl_sh_pcim_awvalid(), .*);\n  assign cl_sh_pcim_awvalid = 1'b0;"), 'PCIM'),
 }
 
 
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--design')
-    a.add_argument('--taglia', help='core in x, core in y, parole, maschera')
+    a.add_argument('--taglia', help='core in x, core in y, parole, maschera; per la frequenza dei core c\'è prova_clock.py')
     a = a.parse_args()
     if a.design and not a.taglia:
         a.error('--design vuole --taglia')

@@ -32,16 +32,18 @@ CLOSED = r'''\bleggi_testo\(|\bfnx2?\.Fnx|\bProgramma\(|da_file\(|\.mems\b|\.mem
 ASIDE = (r'(?m)^ *class (Fnx|Programma|Program|Interprete|Macchina)\b', r"""startswith\(["']fnxir|(==|!=|\bin) *\(? *["']fnxir["' ]|["']fnxir [0-9]""", r"""["']isa["']\]? *(!=|==|not in|in |:)|["']isa["'], *[0-9]|\bisa *(!=|==) *[0-9]""", r'\bFNXM [0-9%]|"FNXM"',
          r'\._mems\b|\b(self|p|prog)\._memorie\b', r'fnxp\.json', r"""\.M\[[^\]]*\](\[[^\n=]*\])? *= |scrivi_mem\w*\(|\bscrivi_m\(|deposita\(|ripristina\(|_deposit\(""")
 
+VALUES = '{0}source {1} 68 51 34 17\n' * 2 + '{0}second {1} 1 2 3 4\n' * 2
 # proof: the command, and what it must say
 PROOFS = {
-    'values1': (['rom_values.py', '{tree}', '{work}', '1'], 'source 1 68 51 34 17\nsource 1 68 51 34 17\nsecond 1 1 2 3 4\nsecond 1 1 2 3 4\n'),
-    'values2': (['rom_values.py', '{tree}', '{work}', '2'], 'source 2 68 51 34 17\nsource 2 68 51 34 17\nsecond 2 1 2 3 4\nsecond 2 1 2 3 4\n'),
+    'values1': (['rom_values.py', '{tree}', '{work}', '1'], VALUES.format('', 1) + VALUES.format('phase2 ', 1) + VALUES.format('phase3 ', 1)),
+    'values2': (['rom_values.py', '{tree}', '{work}', '2'], VALUES.format('', 2) + VALUES.format('phase2 ', 2)),
     'circuits': (['prove_circuits.py', '{tree}', '{mine}', 'rom_reg', 'constant_address', 'chain', 'outside_rom'], '4 circuits, 0 wrong'),
     'lane': (['lane.py', '{tree}', '{work}', 'rom_reg', 'constant_address', 'chain', 'later_initial'], '"errors": {}'),
     'v4': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/isa-v4'); import prove_v4; prove_v4.prova_immagini(); print('passes')"], 'passes'),      # its own test
     'tests_compiler': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/compilatore-v4'); import prove; c = prove.first_contents(); print('wrong:', c['SBAGLIATO'])"], 'wrong: 0\n'),
     'tests_v5': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/corsia-v4'); import prove_v5; prove_v5.p6(); print('passes')"], 'passes'),
     'tests_lane': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/lane-compiler'); import tests; tests.test_first_contents_of_the_memories(); print('passes')"], 'passes'),
+    'batches': (['-c', "import subprocess, sys; sys.exit(subprocess.run([sys.executable, 'test_batches.py', 'command'], cwd='{tree}/lab/rtl-fpga/compilatore-v4').returncode)"], 'ALL GOOD'),
     'uvm1': (['uvm.py', '{tree}', '{work}', '1'], '"errors": []'),
     'uvm2': (['uvm.py', '{tree}', '{work}', '2'], '"errors": []'),
     'host': (['host.py', '{tree}', '{work}'], '"errors": {}'),
@@ -80,21 +82,22 @@ def classify(folder):
     return out
 
 
-def table():
-    """{file or folder/: (class, [proof] or reason)} from paths.txt"""
+def table(more=()):
+    """{file or folder/: (class, [proof] or reason)} from paths.txt and from the files in more"""
     out = {}
-    with open(os.path.join(HERE, 'paths.txt'), encoding='utf-8') as h:
-        for line in h:
-            if line.strip() and not line.startswith('#'):
-                path, kind, rest = line.split(None, 2)
-                if path in out:
-                    raise SystemExit(f'paths.txt: {path} twice')
-                out[path] = kind, rest.strip()
+    for name in [os.path.join(HERE, 'paths.txt'), *more]:
+        with open(name, encoding='utf-8') as h:
+            for line in h:
+                if line.strip() and not line.startswith('#'):
+                    path, kind, rest = line.split(None, 2)
+                    if path in out:
+                        raise SystemExit(f'paths.txt: {path} twice')
+                    out[path] = kind, rest.strip()
     return out
 
 
-def scan(folder):
-    found, lines, wrong, used = classify(folder), table(), [], set()
+def scan(folder, more=()):
+    found, lines, wrong, used = classify(folder), table(more), [], set()
     for path, (kind, why) in found.items():
         key = next((k for k in lines if k == path or k.endswith('/') and path.startswith(k)), None)
         if kind == 'closed':
@@ -130,16 +133,17 @@ def main():
         p.add_argument(x, type=os.path.abspath)
     p.add_argument('--list')
     p.add_argument('--scan', action='store_true')
+    p.add_argument('--more', action='append', default=[], help='more lines for paths.txt: ported/paths.txt for a tree of today')
     p.add_argument('--jobs', type=int, default=3)
     a = p.parse_args()
-    found, wrong = scan(os.path.join(a.tree, 'lab', 'rtl-fpga'))
+    found, wrong = scan(os.path.join(a.tree, 'lab', 'rtl-fpga'), a.more)
     if a.list:
         with open(a.list, 'w', encoding='utf-8') as h:
             h.writelines(f'{path}\t{kind}\t{why}\n' for path, (kind, why) in found.items())
     kinds = [k for k, _w in found.values()]
     print(f'{len(found)} paths: {kinds.count("closed")} closed, {kinds.count("open")} open, {kinds.count("aside")} aside; {len(wrong)} wrong', *wrong, sep='\n  ')
     if not a.scan:
-        order = [['values1', 'values2', 'circuits', 'v4'], ['uvm1', 'uvm2'], ['lane', 'host'], ['tests_compiler', 'tests_v5', 'tests_lane']]          # the proofs of a list write in the same folder
+        order = [*([['batches']] if any('batches' in x.split() for _k, x in table(a.more).values()) else []), ['values1', 'values2', 'circuits', 'v4'], ['uvm1', 'uvm2'], ['lane', 'host'], ['tests_compiler', 'tests_v5', 'tests_lane']]          # the proofs of a list write in the same folder
         with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
             results = [x for xs in pool.map(lambda names: [(n, *run(n, a)) for n in names], order) for x in xs]
         results.append(('stops', *run('stops', a)))                                                # it uses what the others leave

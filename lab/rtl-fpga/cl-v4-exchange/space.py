@@ -27,7 +27,7 @@ import tempi_yosys as tempi  # noqa: E402
 URAM_NS = tempi.URAM_NS
 REPO = lambda p: os.path.relpath(p, stima.RADICE)
 RTL = os.environ.get('XCL_RTL')                                      # files that take the place of the real ones with the same name
-NEW = [REPO(f) for f in make_rtl.cl_files(RTL) if not re.search(r'\.vlt$|fnxs_|exchange_|fnx_cl_f2', f)]
+NEW = [REPO(f) for f in make_rtl.cl_files(RTL) if not re.search(r'\.vlt$|fnxs_|fnxk_|exchange_|fnx_cl_f2', f)]
 BEFORE = {os.path.basename(f): REPO(f) for f in glob.glob(os.path.join(HERE, 'frozen', 'before', '*.sv'))}      # the circuit before the exchange, with the ring
 OLD = [BEFORE.get(os.path.basename(f), f) for f in NEW] + [REPO(os.path.join(LAB, 'core-v4-shell', 'rtl', 'fnx4_anello.sv'))]
 assert len(BEFORE) == 3 and set(BEFORE.values()) < set(OLD)
@@ -119,16 +119,16 @@ def top(fault):
     aws = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
     d = tempfile.mkdtemp(prefix='space-')
     try:
-        files = [os.path.join(aws, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv'), *(f for f in make_rtl.cl_files(RTL) if not f.endswith('.vlt'))]
+        files = [os.path.join(aws, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv'), *(f for f in make_rtl.cl_files(RTL) if not f.endswith('.vlt')), os.path.join(LAB, 'cl-v4-clock', 'bench', 'netlist_stubs.sv')]
         for f in [*files, os.path.join(aws, 'hdk/common/shell_stable/design/interfaces/cl_ports.vh'), os.path.join(aws, 'hdk/cl/examples/CL_TEMPLATE/design/cl_id_defines.vh'),
-                  os.path.join(LAB, 'fase3/f2/fnx_cl_f2_defines.vh'), os.path.join(LAB, 'scambio-pcim/rtl/fnxs_crc.svh'), make_rtl.file(make_rtl.SIZES, RTL)]:
+                  os.path.join(LAB, 'fase3/f2/fnx_cl_f2_defines.vh'), os.path.join(LAB, 'scambio-pcim/rtl/fnxs_crc.svh'), *(make_rtl.file(n, RTL) for n in make_rtl.HEADERS)]:
             shutil.copy(f, d)
         if fault:
             path, text = os.path.join(d, 'fnx_cl_f2.sv'), '  exchange_shell u_exchange ('
             new = make_rtl.change(open(path, encoding='utf-8').read(), [(text, "  assign cl_sh_pcim_awvalid = 1'b0;\n" + text)], 'the top')
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(new)
-        stima.yosys(d, f'read_slang --threads 1 --top fnx_cl_f2 -GNX=2 -GNY=2 {" ".join(os.path.basename(f) for f in files)}; tee -q -o c.txt check')
+        stima.yosys(d, f'read_slang --threads 1 --top fnx_cl_f2 -GNX=2 -GNY=2 --blackboxed-module MMCME4_ADV --blackboxed-module BUFG {" ".join(os.path.basename(f) for f in files)}; tee -q -o c.txt check')
         text = open(os.path.join(d, 'c.txt')).read()
         assert re.search(r'Found and reported \d+ problems', text), text[-500:]
         return re.findall(r'Warning: (.*)', text)

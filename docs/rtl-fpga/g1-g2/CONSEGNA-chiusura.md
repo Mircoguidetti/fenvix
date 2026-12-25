@@ -9,9 +9,10 @@
 `genera.py` fa da un chip Verilog un modulo con lo stesso nome e le stesse porte: il chip gira nel motore, il banco non cambia. Il banco stampa le stesse righe che con il chip, oppure il guscio non si costruisce o si ferma e dice perché.
 
 ## Limiti da sapere
-- Unico caso noto con un valore diverso senza messaggio: una macro non costante del banco che differisce da quella del chip solo per dove stanno delle virgolette `\"` dentro una stringa (RISULTATI, giri 37-41).
+- Casi noti con un valore diverso senza messaggio: un ingresso cambiato con `=` proprio al fronte, e `force` seguito da `release` su due uscite in catena (`docs/rtl-fpga/g3-g4/RISULTATI-g3.md`, limiti 1 e 4); un ingresso cambiato dopo un `#0`, dove è Verilator a sbagliare anche con il chip da solo (limite 8, stesso file); una macro non costante del banco che differisce da quella del chip solo per dove stanno delle virgolette `\"` dentro una stringa (RISULTATI, giri 37-41).
 - Con `force` e poi `release` su un'uscita, il valore forzato resta fino al fronte dopo, poi il guscio si ferma.
-- Uscite che dipendono dagli ingressi dello stesso ciclo, o da logica dopo i registri: `genera.py` si ferma. È G3.
+- Uscite che dipendono dagli ingressi dello stesso ciclo, o da logica dopo i registri: fatte in G3 (`docs/rtl-fpga/g3-g4/CONSEGNA.md`).
+- Dopo la chiusura, durante G3, sono stati trovati e corretti due difetti: un'uscita a tre stati che dava 0 senza messaggio, e una riga di cambio mancante al tempo 0 su un'uscita costante. Sono descritti nella consegna di G3 e G4.
 - Gli altri limiti sono fermate con il loro messaggio, scritti in RISULTATI giro per giro.
 
 ## Comandi
@@ -23,4 +24,4 @@ bash prova_casi.sh /tmp/casi "^timing_"     # i casi fissi con quel nome
 Su GitHub Actions: cambiare `github/jobs.txt` sul ramo scritto in `.github/workflows/g1-g2.yml` (oggi `claude/project-thread-wjeslg`).
 
 ## Prossimo passo
-G3, poi G4 con P0 e P1 (`PIANO-v4.md`, fase 5).
+G3 e G4 sono fatti: vedi `docs/rtl-fpga/g3-g4/CONSEGNA.md`.

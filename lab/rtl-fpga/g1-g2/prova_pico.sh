@@ -6,7 +6,7 @@
 # il banco deve fermarsi sul suo controllo, "G0 base: ERRORE"), rotto-porte (guscio con un bit invertito al Vcycle 5,
 # -DFNXG_ROTTO: il banco controlla l'impronta da dopo il reset, quindi qui la corsa deve finire e `tutto` o `altre`
 # devono cambiare), gus-base (tb_base.sv di G0), gus-uvm17 (banco UVM di G0 con UVM 2017 di Verilator 5.054).
-# Le 5 uscite di PicoRV32 che non sono registri né costanti (mem_la_*) restano a X (G3): i banchi non le leggono.
+# The 5 outputs of PicoRV32 that are logic (mem_la_*) are computed in the wrapper (G3, cone.py): `logic` and `changes`.
 # pcpi_insn ed eoi sono costanti nel FNX-IR (ENABLE_PCPI e ENABLE_IRQ a 0): il guscio le dà esatte.
 # Esce con 1 se una cosa attesa non è vera. Scrive LAVORO/prova_pico.txt.
 # Uso: bash prova_pico.sh LAVORO
@@ -20,11 +20,10 @@ PY=$S/venv/bin/python
 MOTORE=$QUI/../fase2/modello/motore.cpp
 UVM17=$S/src-verilator/test_regress/t/uvm/uvm_pkg_all_v2017_1_0_nodpi.svh
 J=$(nproc)
-SENZA=mem_la_read,mem_la_write,mem_la_addr,mem_la_wdata,mem_la_wstrb
 for F in 1 2; do
   G=$LAV/gen; [ $F = 2 ] && G=$LAV/gen2
   [ -f "$G/guscio_picorv32.txt" ] || "$PY" -I "$QUI/genera.py" --top picorv32 --verilog "$S/src-picorv32/picorv32.v" -o "$G" \
-    --senza $SENZA --F $F > "$LAV/genera-F$F.log" 2>&1 || { cat "$LAV/genera-F$F.log"; exit 1; }
+    --F $F > "$LAV/genera-F$F.log" 2>&1 || { cat "$LAV/genera-F$F.log"; exit 1; }
 done
 # firmware della fase 1 in esadecimale, come g0-u0/guscio/prepara_pico.py
 bash "$QUI/../fase1/banco/firmware/compila.sh" "$LAV/fw" > "$LAV/fw.log" 2>&1 || { echo "firmware: compilazione fallita"; tail -5 "$LAV/fw.log"; exit 1; }
@@ -57,15 +56,16 @@ rc() { grep "^$1 rc=" "$LAV/uscite.txt" | tail -1 | sed 's/.*rc=\([0-9]*\).*/\1/
 {
   cat "$LAV/gen/guscio_picorv32.txt"; head -1 "$LAV/gen2/guscio_picorv32.txt"
   for v in rtl-porte gus-porte gus2-porte ritardo-porte rotto-porte; do
-    echo "$v: uscita $(rc $v), $(grep -oE 'G0 base: (OK|ERRORE)' "$LAV/corsa-$v.log" | head -1), tutto $(imp $v tutto), altre $(imp $v altre); $(grep -h 'guscio picorv32' "$LAV/corsa-$v.log" | head -1)"
+    echo "$v: uscita $(rc $v), $(grep -oE 'G0 base: (OK|ERRORE)' "$LAV/corsa-$v.log" | head -1), tutto $(imp $v tutto), altre $(imp $v altre), logic $(imp $v logic), changes $(imp $v changes); $(grep -h 'guscio picorv32' "$LAV/corsa-$v.log" | head -1)"
   done
   echo "gus-base: uscita $(rc gus-base), $(grep -oE 'G0 base: (OK|ERRORE).*' "$LAV/corsa-gus-base.log" | head -1)"
   echo "gus-uvm17: uscita $(rc gus-uvm17), $(grep -E 'UVM_ERROR :|UVM_FATAL :' "$LAV/corsa-gus-uvm17.log" | tr -s ' ' | tr '\n' ' ') $(grep -oE '\[G0\] cicli.*' "$LAV/corsa-gus-uvm17.log" | head -1)"
 } | tee "$LAV/prova_pico.txt"
 e=0
-[ "$(rc rtl-porte)" = 0 ] && [ -n "$(imp rtl-porte tutto)" ] && [ -n "$(imp rtl-porte altre)" ] || e=1
+[ "$(rc rtl-porte)" = 0 ] && [ -n "$(imp rtl-porte tutto)" ] && [ -n "$(imp rtl-porte altre)" ] && [ -n "$(imp rtl-porte logic)" ] || e=1
 for v in gus-porte gus2-porte; do
   [ "$(rc $v)" = 0 ] && [ "$(imp rtl-porte tutto)" = "$(imp $v tutto)" ] && [ "$(imp rtl-porte altre)" = "$(imp $v altre)" ] || e=1
+  [ "$(imp rtl-porte logic)/$(imp rtl-porte changes)" = "$(imp $v logic)/$(imp $v changes)" ] || e=1
   grep -q "guscio picorv32: 621533 Vcycle" "$LAV/corsa-$v.log" || e=1
 done
 scambi=$(head -1 "$LAV/gen2/guscio_picorv32.txt" | grep -oE 'scambi [0-9]+' | cut -d' ' -f2)

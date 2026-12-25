@@ -16,13 +16,13 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 | `host/mixed_platform.{h,c}` | `mx_open`/`mx_close`: `xs_open` for the real FPGA, one more huge page for each fake, one `struct fnxs_host` for all |
 | `host/replay.{h,c}` | a recorded run played again around the real FPGA, as many times as one likes, every word compared |
 | `bench/`, `tests/` | the benches (Verilator) and the tests; `tests/record_replay.py` makes a recording |
-| `tests/programs.py` | the programs written by hand to be recorded, as big as the real ones in what matters |
-| `tests/circuit_faults.py` | 219 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub) |
+| `tests/programs.py` | the programs to be recorded: written by hand, and those with which core-v4 tries its own limits |
+| `tests/circuit_faults.py` | 301 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
+| `tests/moved.py` | which bits of the real circuit do the replays never move? The simulator writes them in `not_moved.txt` |
 | `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` |
 
 ```
 bash lab/rtl-fpga/installa.sh && source <its ambiente.sh>      # Verilator 5.054
-bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh                    # sets AWS_FPGA_CL
 export AWS_FPGA=<aws-fpga at commit c0671419> F2X_BUILD=<a folder outside the repository>
 export FNX_AWSCLI=<a venv with awscli==1.46.3>                 # only for the tests of aws/; they never reach the network
 python3 lab/rtl-fpga/f2-exchange-prep/run_tests.py             # --quick, or some groups: lint aws platform peers replay sweep
@@ -41,7 +41,8 @@ if (recording_load(&rec, "run.fnxr", e, sizeof e) || replay_open(&r, &rec, &m.pe
 /* board: how to load, start and check the cores (replay.h). It stops at the first thing wrong. At least REPLAY_TRIALS (24) rounds: in each one another
    participant keeps its credits, another one is late, some lots come before the start or at the last moment, and some messages
    are wrong at first, so an FPGA that does not wait or does not check is seen. replay_rereads(&r) goes next to the result.
-   What is seen depends on the program: do it with every recording of tests/circuit_faults.py, and with the real FPGA at every number.
+   What is seen depends on the program: do it with every program of tests/circuit_faults.py, made again for the shape of the
+   circuit in the image (the loader takes no other), and with the real FPGA at every number. What is never tried is in tests/not_moved.txt and not_shown.txt.
    first_run 65527 and then 32759: the run number (16 bits) goes over its turn, and over its half, in the first rounds.
    A real run goes on until replay_positions(&r) > 1 << 24: the position in the rings (24 bits) has then gone all the way round */
 if (replay_many(&r, &board, rounds, first_run, 5000000) != rounds) die(r.error);

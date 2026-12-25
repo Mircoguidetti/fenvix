@@ -1,0 +1,472 @@
+diff --git a/lab/rtl-fpga/traduttore-radice/front/bench.py b/lab/rtl-fpga/traduttore-radice/front/bench.py
+index 9f4b55310273fa40f6cbbf3410101a7436be424a..92530dde9aeb43403ef29ad285e3b5cb8ea1b6ce 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/bench.py
++++ b/lab/rtl-fpga/traduttore-radice/front/bench.py
+@@ -229,9 +229,9 @@ class Version2:
+             self.lowered, info = abbassa.abbassa(fnx)
+             import banco2
+             self.i = banco2.InterpreteV0Abbassato(interpreter1.Interprete(self.lowered, "tabella"), info["attivi"], info["periodo_comune"])
+-            self.inner = self.i.i; names = {d["nome"]: k for k, d in self.lowered.regs.items()}; mems = {d["nome"]: k for k, d in self.lowered.mems.items()}
+-            self.regs = {k: names[d["nome"]] for k, d in fnx.regs.items()}; self.mems = {k: mems[d["nome"]] for k, d in fnx.mems.items()}
+-        else: self.i = self.inner = interpreter2.Interprete2(fnx); self.regs = {k: k for k in fnx.regs}; self.mems = {k: k for k in fnx.mems}
++            self.inner = self.i.i; names = {d["nome"]: k for k, d in self.lowered.regs.items()}; mems = {d["nome"]: k for k, d in self.lowered.take_images()[0].mems.items()}
++            self.regs = {k: names[d["nome"]] for k, d in fnx.regs.items()}; self.mems = {k: mems[d["nome"]] for k, d in fnx.take_images()[0].mems.items()}
++        else: self.i = self.inner = interpreter2.Interprete2(fnx); self.regs = {k: k for k in fnx.regs}; self.mems = {k: k for k in fnx.take_images()[0].mems}
+ 
+ 
+ def combinational(fnx, values):
+@@ -301,7 +301,7 @@ class Side:
+ 
+     def __init__(self, ref, net, fnx, lowered):
+         self.ref, self.net, self.fnx, self.seen = ref, net, fnx, {}
+-        self.v2 = Version2(fnx, lowered) if fnx.regs or fnx.mems else None; self.junk = [(n, w) for _, n, w in fnx.ingressi if n.startswith("junk~")]
++        self.v2 = Version2(fnx, lowered) if fnx.regs or fnx.take_images()[0].mems else None; self.junk = [(n, w) for _, n, w in fnx.ingressi if n.startswith("junk~")]
+         if self.v2: self.settle()
+ 
+     def outputs(self, inputs):
+diff --git a/lab/rtl-fpga/traduttore-radice/front/check.py b/lab/rtl-fpga/traduttore-radice/front/check.py
+index b58a35c0cd670695151c58331a857b3281957d86..99ba49d3145ecf38d0d7b53fe6202fdc42a1e741 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/check.py
++++ b/lab/rtl-fpga/traduttore-radice/front/check.py
+@@ -85,13 +85,13 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
+     except RecursionError: return "stop", DEEP
+     mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
+     ref = bench.Reference(folder, net, fnx, outside, CACHE); resets = {net.port(n) for n in resets or ()}
+-    if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
++    if sum(m["profondita"] for m in fnx.take_images()[0].mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
+ 
+     def compare(ref, watch=True, runs=runs, late=(), follow=False, sure=False):
+         """the differences, and how many of them have no value of their own in the C++ of Verilator. At the end of each one: True if it comes from states chosen at random.
+         sure: they may be chosen also when this model hides a value, because it can only make more differences"""
+         free = sure or not ref.hidden
+-        def go(junk): return [(*x, scatter and free) for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and free, lowered, junk, late, follow)]
++        def go(junk): return [(*x, scatter and free) for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.take_images()[0].mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and free, lowered, junk, late, follow)]
+         found = go(None)
+         if found and not spoil: found = go(translation(True, watch))
+         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
+@@ -146,7 +146,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
+         return "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", text
+     if undefined and not warned: return "unwarned", f"0 differenze{note}"
+     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
+-    text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
++    text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.take_images()[0].mems)} memories, {len(fnx.nodi)} operations{note})"
+     return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)
+ 
+ 
+diff --git a/lab/rtl-fpga/traduttore-radice/front/cost.py b/lab/rtl-fpga/traduttore-radice/front/cost.py
+index d40cc91d6cffdbce3b3c7787ebf8a4ac2c9829b0..07da18a54e076dca11e785df827f16bc076eeee3 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/cost.py
++++ b/lab/rtl-fpga/traduttore-radice/front/cost.py
+@@ -39,7 +39,7 @@ def main(a):
+         try: v2 = f(files, a[1], a[2], defines)
+         except Exception as e: print(f"{a[1]} {name}: not translated: {str(e)[:200]}"); continue
+         seconds = time.time() - start; v0, _ = abbassa.abbassa(v2)
+-        print(f"{a[1]} {name}: {len(v2.regs)} registers, {len(v2.mems)} memories, FNX-IR {len(v2.nodi)} operations, version 0 {len(v0.nodi)}, FNX-W {len(legalizza(v0).istr)} instructions, {seconds:.1f} s", flush=True)
++        print(f"{a[1]} {name}: {len(v2.regs)} registers, {len(v2.take_images()[0].mems)} memories, FNX-IR {len(v2.nodi)} operations, version 0 {len(v0.nodi)}, FNX-W {len(legalizza(v0).istr)} instructions, {seconds:.1f} s", flush=True)
+ 
+ 
+ if __name__ == "__main__": main(sys.argv[1:])
+diff --git a/lab/rtl-fpga/traduttore-radice/front/execute.py b/lab/rtl-fpga/traduttore-radice/front/execute.py
+index a52f484784b06e29f5b6a2f90e2e031d5929bbef..065857621227256eb34324d33058a53af57342ea 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/execute.py
++++ b/lab/rtl-fpga/traduttore-radice/front/execute.py
+@@ -1,7 +1,9 @@
+ """Runs the statements of one process with nodes of the graph in place of numbers. What the process does is exactly what is written in the tree of
+ Verilator: every operation has its own node there, with the widths and the signs already decided."""
++import os
+ import re
+ 
++import images
+ from graph import ones
+ from tree import Stop, number, place, walk
+ 
+@@ -46,6 +48,12 @@ class Log:
+ NOTHING = Log([], 0)
+ 
+ 
++class File:
++    """one $readmemh or $readmemb of an `initial`. always: nothing decides if it runs. before: how many writes the array had already; writes: those of the file"""
++
++    def __init__(self, var, form, lsb, start, end, path, sha256, always, before, writes, notes): self.var, self.form, self.lsb, self.start, self.end, self.path, self.sha256, self.always, self.before, self.writes, self.notes = var, form, lsb, start, end, path, sha256, always, before, writes, notes
++
++
+ class State:
+     """what the process has written so far on one path"""
+ 
+@@ -85,6 +93,7 @@ class Runner:
+         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
+         self.logic = False    # it runs a combinational process
+         self.leaving = {}     # `if` -> it has a jump out of itself
++        self.files = None     # the $readmemh and $readmemb that have been run, [File]; None in a process that is not an `initial`: there they are not supported
+         self.frames, self.calls = [], 0   # functions that Verilator has not put inside their caller: {address of a local variable: its name here}
+ 
+     # ---------- variables
+@@ -404,6 +413,7 @@ class Runner:
+             if v == 0: self.exits[self.loops[-1][0]].append(st); return None
+             self.exits[self.loops[-1][0]].append(st.copy(g.both(st.path, g.invert(c))))
+             st.path = g.both(st.path, c); return st
++        if t == "READMEM": self.read_file(n, st); return st
+         if t == "STMTEXPR" and n["exprp"][0]["type"] == "CCALL": return self.call(n["exprp"][0], st)
+         if t == "STMTEXPR": self.expr(n["exprp"][0], st); return st
+         raise Stop(f"{place(n)}: {t} is not supported")
+@@ -433,6 +443,34 @@ class Runner:
+         for v in inside.values(): st.now.pop(v, None); st.array_now.pop(v, None); self.writes.pop(v, None); self.kinds.pop(v, None)
+         return st
+ 
++    # ---------- files
++    def read_file(self, n, st):
++        """$readmemh, $readmemb: one write for each word of the file. The file is read now, with the rules of Verilator (images.py)"""
++        g, what = self.g, place(n)
++        if self.files is None: raise Stop(f"{what}: a memory file read outside of an `initial`")
++        target = n["memp"][0]
++        if target["type"] != "VARREF": raise Stop(f"{what}: a memory file read into a {target['type']}")
++        var = self.variable(target); d = self.tree.struct(self.tree.at[target["dtypep"]])
++        if isinstance(var, Local) or d.get("type") != "UNPACKARRAYDTYPE" or len((s := self.shape(var)).dims) != 1: raise Stop(f"{what}: a memory file read into {target['name']}, which is not an array of one dimension of the circuit")
++        lsb = min(int(x) for x in d["declRange"][1:-1].split(":"))
++        if lsb < 0: raise Stop(f"{what}: a memory file read into {target['name']}, which has negative addresses")
++        name = re.fullmatch(r'\\"([^"\\]+)\\"', n["filenamep"][0].get("name", "")) if n["filenamep"][0]["type"] == "CONST" else None
++        if not name: raise Stop(f"{what}: a memory file whose name is not a constant")
++
++        def address(k):
++            if not n.get(k): return None
++            v = g.value(self.expr(n[k][0], st))
++            if v is None: raise Stop(f"{what}: a memory file read from or to an address that is not constant")
++            return v
++        form, start, end = "hex" if n.get("isHex") else "bin", address("lsbp"), address("msbp"); start = lsb if start is None else start; path = os.path.abspath(name.group(1)); notes = []
++        try: words, sha256 = images.read_file(path, form, s.width, s.words(), lsb, start, end, notes.append)
++        except images.ImageError as e: raise Stop(f"{what}: {e}") from None
++        path = next((x.path for x in self.files if os.path.samefile(x.path, path)), path)   # a file with two names (a link) goes under the first one: whoever looks for the memories that it fills compares the names
++        log = st.array_now.get(var, NOTHING); before = len(log); bits = s.words().bit_length() + 1; self.lanes.setdefault(var, set()).add((0, s.width)); self.note(var, 0, s.words() * s.width, False)
++        for k, x in sorted(words.items()): log = log.add(Write(st.path, g.const(k, bits), 0, g.const(x, s.width)))
++        st.array_now[var] = log; st.bound |= {var}
++        self.files.append(File(var, form, lsb, start, end, path, sha256, g.value(st.path) == 1, before, tuple(log)[before:], notes))
++
+     # ---------- whole arrays
+     def whole(self, n, st):
+         """value of an expression that is an array: the list of its elements"""
+diff --git a/lab/rtl-fpga/traduttore-radice/front/moment.py b/lab/rtl-fpga/traduttore-radice/front/moment.py
+index ef6bd3d3901158d75f9c0da6069ec0aac2663350..401b412f50f93ac199cd05baffeb828d6dbbbd3b 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/moment.py
++++ b/lab/rtl-fpga/traduttore-radice/front/moment.py
+@@ -57,7 +57,7 @@ class Moment:
+     def element(self, v, address):
+         """element of a memory, after the writes already done"""
+         g, s = self.g, self.net.shape(v); a = g.value(address)
+-        r = g.const(0, s.width) if self.first or a is not None and a >= s.words() else g.make("memr", s.width, (address,), (v,))
++        r = g.const(0, s.width) if a is not None and a >= s.words() else self.read_memory(v, address)
+         return after(g, r, address, self.logs.get(v, ()))
+ 
+     # ---------- wires
+@@ -135,6 +135,7 @@ class Moment:
+         g, s = self.g, self.net.shape(v); a = g.value(address)
+         if v in self.net.memories: return self.element(v, address)
+         if a is not None: return g.make("ref", w, (), (v, a * s.width)) if a < s.words() else g.const(0, w)
++        if s.words() * s.width > MAX_ARRAY_BITS and self.net.table(v): return self.element(v, address)
+         if s.words() * s.width > MAX_ARRAY_BITS: raise Stop(f"{self.net.names[v]}: array of {s.words()} x {s.width} bits that cannot be a memory, read with an index that changes")
+ 
+         def pick(low, bits):
+@@ -224,7 +225,7 @@ class Moment:
+             if g.value(on) != 0: out.append(Write(on, address, 0, data))
+         return out
+ 
+-    def read_memory(self, v, address): return self.g.const(0, self.net.shape(v).width) if self.first else self.g.make("memr", self.net.shape(v).width, (address,), (v,))
++    def read_memory(self, v, address): return self.net.first_word(v, address) if self.first else self.g.make("memr", self.net.shape(v).width, (address,), (v,))
+ 
+ 
+ class Views(Moment):
+diff --git a/lab/rtl-fpga/traduttore-radice/front/mutants.py b/lab/rtl-fpga/traduttore-radice/front/mutants.py
+index da96e8db86ca961ad76f5bb3fa0c0f46d78aea29..91027186781263cf6416747a09b41fde9793e407 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/mutants.py
++++ b/lab/rtl-fpga/traduttore-radice/front/mutants.py
+@@ -47,7 +47,7 @@ def mistakes(fnx):
+         if same: out.append(("next value of another register", lambda d=d, j=same[0]: d.__setitem__("next", fnx.regs[j]["next"])))
+         domain, gate = fnx.dom_reg[i]
+         if domain != "*" and len(fnx.domini_usati()) > 1: out.append(("clock of a register", lambda i=i, d=domain, g=gate: fnx.dom_reg.__setitem__(i, (next(x for x in sorted(fnx.domini_usati()) if x != d), g))))
+-    for m, d in fnx.mems.items():
++    for m, d in fnx.take_images()[0].mems.items():
+         if len(d["scritture"]) > 1: out.append(("order of two writes", lambda d=d: d["scritture"].reverse()))
+         for k, (on, at, x) in enumerate(d["scritture"]):
+             if fnx.larghezze[at] == fnx.larghezze[x]: out.append(("address for data", lambda d=d, k=k, w=(on, x, at): d["scritture"].__setitem__(k, w)))
+@@ -62,10 +62,10 @@ def everything(fnx, r):
+     for i, (op, w, args, numbers) in fnx.nodi.items():
+         if op == "memr":
+             m, at = args[0], v[args[1]]
+-            v[i] = words.setdefault((m, at), bench.random_value(random.Random(f"{salt} {m} {at}"), w)) if at < fnx.mems[m]["profondita"] else 0
++            v[i] = words.setdefault((m, at), bench.random_value(random.Random(f"{salt} {m} {at}"), w)) if at < fnx.take_images()[0].mems[m]["profondita"] else 0
+         else: v[i] = OPS[op][2](w, [fnx.larghezze[a] for a in args], [v[a] for a in args], numbers)
+     out = [v[i] for _, i in fnx.uscite] + [(fnx.dom_reg[i], v[d["next"]], d["init"]) for i, d in fnx.regs.items()]
+-    for m, d in fnx.mems.items():
++    for m, d in fnx.take_images()[0].mems.items():
+         now = {}
+         for (on, at, x), domain in zip(d["scritture"], fnx.dom_memw[m]):
+             if v[on]: now[domain, v[at]] = v[x]
+diff --git a/lab/rtl-fpga/traduttore-radice/front/netlist.py b/lab/rtl-fpga/traduttore-radice/front/netlist.py
+index 7fe88666746bb94e014b4b5a44717867a64c5183..ba6cfb7d0a9ca99aacdbbf6fc2d27fed9b50a0e1 100644
+--- a/lab/rtl-fpga/traduttore-radice/front/netlist.py
++++ b/lab/rtl-fpga/traduttore-radice/front/netlist.py
+@@ -16,8 +16,9 @@ from copy import copy
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(HERE, "..", "..", "n5-clock", "fnxir2"))
+ import calendario  # noqa: E402
+-import fnx2  # noqa: E402
+-from execute import Runner, State, after  # noqa: E402
++import fnx2  # noqa: E402   it also puts in the path the folder of images.py
++import images  # noqa: E402
++from execute import SILENT, Runner, State, after  # noqa: E402
+ from graph import Graph  # noqa: E402
+ from moment import MAX_ARRAY_BITS, Loop, Moment, Views  # noqa: E402
+ from schedule import TEMPORARY, Schedule  # noqa: E402
+@@ -56,11 +57,29 @@ class Tick:
+     def __init__(self, start, before, edge, end, now, last): self.start, self.before, self.edge, self.end, self.now, self.last = start, before, edge, end, now, last
+ 
+ 
++class Contents(dict):
++    """{array: {element: value}} at time 0. Whoever looks at the words of an array leaves a mark in `seen`: something has been worked out from them, so another image
++    cannot take their place. `raw` leaves none: it is only for those that carry the words out as they are"""
++
++    def __init__(self, seen, given=()): super().__init__(given); self.seen = seen
++
++    def raw(self, v): return super().get(v, {})
++
++    def __getitem__(self, v): self.seen.add(v); return super().__getitem__(v)
++
++    def get(self, v, other=None): self.seen.add(v); return super().get(v, other)
++
++    def items(self): self.seen |= set(self); return super().items()
++
++    def values(self): self.seen |= set(self); return super().values()
++
++
+ class Netlist:
+-    def __init__(self, tree, clocks, fate=None, junk=False, watch=False, general=False):
++    def __init__(self, tree, clocks, fate=None, junk=False, watch=False, general=False, loadable=()):
+         """fate: function that says what Verilator has made of the divisions, {place: word} (tree.divisions); it is called only if needed.
+         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
+-        about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
++        about to change them (Verilator has done it already, here it is the beginning of the next tick)
++        loadable: names of the memories that must stay memories and take their contents from outside, also when nobody writes them and no file fills them"""
+         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
+         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
+         self.edge, self.comb, self.initial, self.senses, self.statics, self.sorted, self.closed = [], [], [], {}, 0, {}, {}
+@@ -87,10 +106,17 @@ class Netlist:
+         for p in self.comb:
+             for v in self.written(p.node): self.by_variable.setdefault(v, []).append(p)
+         self.drop(); self.moving = {*self.inputs, *(v for p in self.edge + self.comb for v in self.written(p.node))}
++        found = [[v for v, n in self.names.items() if n.strip() == x] for x in loadable]
++        for x, vs in zip(loadable, found):
++            if len(vs) != 1 or not self.shape(vs[0]).dims: raise Stop(f"memory {x} to fill from outside: " + ("not in the circuit" if not vs else "more than one has this name" if len(vs) > 1 else "it is not an array"))
++        self.asked = {v for vs in found for v in vs}; self.files, self.looked, self.untidy = [], set(), set()   # looked: arrays whose contents have been read; untidy: those that <= writes in an `initial`
+         self.start()
+         self.unset = {v for v, (_, d) in tree.variables.items() if (d.get("noCReset") or d.get("noReset")) and v not in self.init and v not in self.init_array}   # Verilator gives them no value before the first write
+         self.registers, self.memories, self.shared = {v for p in self.edge for v in self.written(p.node)}, {}, set()
+         self.mixed = {v for v in self.registers if v in self.by_variable}   # written both on a clock edge and by a combinational process: nobody may read them
++        self.imaged = {x.var for x in self.files} | self.asked   # arrays that have to stay memories
++        for v in self.imaged:
++            if v in self.inputs or v in self.by_variable: raise Stop(f"{self.names[v]}: a memory with an image that is an input or that combinational logic writes")
+         self.undecided, self.cycles = set(), set()   # variables whose last writer is not known, and that nobody may read; loops of logic found through a latch
+ 
+     def port(self, name):
+@@ -303,11 +329,11 @@ class Netlist:
+         g, late = self.g, []
+         values, arrays, declared = {}, {}, ({}, {})
+         for k, p in enumerate(self.initial):
+-            r = p.runner = self.runner(); s = State(g.const(1, 1)); s.now, s.array_now = dict(values), dict(arrays)
++            r = p.runner = self.runner(); r.files = self.files; s = State(g.const(1, 1)); s.now, s.array_now = dict(values), dict(arrays)
+             s = r.block(p.node.get("stmtsp", []), s)
+             if s is None: raise Stop(f"{place(p.node)}: an `initial` that never ends")
+             if r.samples: raise Stop(f"{place(p.node)}: $sampled, $past or $rose in an `initial`")
+-            values, arrays = s.now, s.array_now
++            values, arrays = s.now, s.array_now; self.looked |= self.written(p.node, "RD", SILENT); self.untidy |= set(s.array_later)
+             later = set().union(*(self.written(q.node) for q in self.initial[k + 1:]), *({*x.later, *x.array_later} for _, x in late)) & self.written(p.node, "RD")
+             if later: self.unsure_starts |= {self.names[v] for v in later}   # its value here is the one from before, but Verilator may already have put the last one in its place
+             late.append((r, s))
+@@ -336,14 +362,14 @@ class Netlist:
+             r = go(node)
+             if g.value(r) is None: raise Stop(f"{what}: initial value that is not a constant")
+             return g.value(r)
+-        self.init, self.init_array = {}, {}
++        self.init, self.init_array = {}, Contents(self.looked)
+         for v, (n, d) in self.tree.variables.items():   # parameters and tables
+             value = (d.get("valuep") or [None])[0]
+             if value and value["type"] == "CONST" and v not in driven and v not in values and self.tree.shape(d["dtypep"]) and number(value) is not None: self.init[v] = number(value)
+             if value and value["type"] in ("CONSARRAY", "INITARRAY") and v not in driven:
+                 words = {}
+                 if self.flat_array(value, d["dtypep"], 0, words): self.init_array[v] = words
+-        tables = self.tables = {v: dict(x) for v, x in self.init_array.items()}   # they have their value from the very beginning
++        tables = self.tables = Contents(self.looked, {v: dict(self.init_array.raw(v)) for v in self.init_array})   # they have their value from the very beginning
+         for v, x in values.items(): self.init[v] = settle(x, self.names[v])
+ 
+         def fill(log, v, target=self.init_array):
+@@ -352,7 +378,7 @@ class Netlist:
+                 if not settle(x.cond, self.names[v]): continue
+                 a, d = settle(x.address, self.names[v]), settle(x.data, self.names[v])
+                 if a < shape.words(): m = (1 << g.width(x.data)) - 1; words[a] = words.get(a, 0) & ~(m << x.low) | d << x.low
+-        self.declared, self.declared_array = {v: settle(x, self.names[v]) for v, x in declared[0].items()}, {}   # only what the declarations say
++        self.declared, self.declared_array = {v: settle(x, self.names[v]) for v, x in declared[0].items()}, Contents(self.looked)   # only what the declarations say
+         for v, log in declared[1].items(): fill(log, v, self.declared_array)
+         for v, log in arrays.items(): fill(log, v)
+         for r, s in late:
+@@ -360,6 +386,41 @@ class Netlist:
+                 if v in r.reads: raise Stop(f"{self.names[v]}: read and written with <= in the same `initial`")
+                 self.init[v] = settle(self.replace_ref(x, v, self.init.get(v, 0)), self.names[v])
+             for v, log in s.array_later.items(): fill(log, v)
++        self.whole = {}   # {array: its only file}, when all that is not 0 at the beginning comes from there
++        for x in self.files:
++            log = arrays.get(x.var, ()); first = [y for y in log[:x.before] if g.value(y.data) != 0]
++            if x.always and sum(y.var == x.var for y in self.files) == 1 and not first and len(log) == x.before + len(x.writes) and all(a is b for a, b in zip(log[x.before:], x.writes)) and not any(tables.raw(x.var).values()): self.whole[x.var] = x
++
++    def first_word(self, v, address):
++        """an element of a memory at time 0, as a node"""
++        a, w, words = self.g.value(address), self.shape(v).width, self.init_array.raw(v)
++        if v not in self.imaged and not any(words.values()): return self.g.const(0, w)
++        if a is None: raise Stop(f"{self.names[v]}: read at an address that is not known, before the first clock edge")
++        self.looked.add(v); return self.g.const(words.get(a, 0), w)
++
++    def table(self, v):
++        """a large array that nobody writes and that an `initial` has filled becomes a memory, the first time it is read at an address that changes"""
++        if v in self.inputs or v in self.registers or v in self.by_variable or not any(self.init_array.get(v, {}).values()): return False
++        self.memories[v] = []; return True
++
++    def settled(self, v):
++        """why the contents of memory v cannot be replaced, None if they can"""
++        words, files = any(self.init_array.raw(v).values()), [x for x in self.files if x.var == v]
++        if v in self.looked: return "something has been worked out from its contents"
++        if v in self.untidy: return "an `initial` also writes it with <="
++        return "its contents do not come from one file that is always read" if files and v not in self.whole or words and not files else None
++
++    def image(self, v):
++        """what memory v carries at the beginning, None if it is all 0 and nobody has to fill it"""
++        words = {k: x for k, x in self.init_array.raw(v).items() if x}; file = next((x for x in self.files if x.var == v), None); one = sum(x.var == v for x in self.files) == 1
++        tied = [x.var for x in self.files if file and x.path == file.path and x.var != v and (x.var not in self.memories or self.settled(x.var))]
++        why = self.settled(v) or (f"its file also fills {self.names[tied[0]]}, which would keep the contents of before, or something worked out from them" if tied else None)
++        if why and v in self.asked: raise Stop(f"{self.names[v]}: it cannot be filled from outside, because {why}")
++        if file and one: return images.Image(words, not why, file.form, file.lsb, file.start, file.end, file.sha256, file.path) if words or not why else None
++        if v not in self.asked: return images.Image(words, False) if words else None
++        lsb = min(int(x) for x in self.tree.struct(self.tree.at[self.tree.variables[v][1]["dtypep"]])["declRange"][1:-1].split(":"))
++        if lsb < 0 or len(self.shape(v).dims) != 1: raise Stop(f"{self.names[v]}: it cannot be filled from outside, because it has negative addresses or more than one dimension")
++        return images.Image({}, True, lsb=lsb)
+ 
+     def replace_ref(self, node, var, value):
+         """bits of `var` inside its own pending value are its value before"""
+@@ -393,11 +454,12 @@ class Netlist:
+         if a is None: raise Stop(f"{self.names[v]}: element that is not constant in an `initial`")
+         return self.g.const(self.tables.get(v, {}).get(a, 0), w)   # not init_array, that may already have what the `initial` leaves at the end
+ 
+-    def written(self, n, access="WR"):
+-        """variables that a process may write (or read, with "RD"), without running it"""
++    def written(self, n, access="WR", but=()):
++        """variables that a process may write (or read, with "RD"), without running it. but: types of statement not to look at"""
+         out, stack, called = set(), [n], set()
+         while stack:
+             x = stack.pop()
++            if x["type"] in but: continue
+             if x["type"] == "CCALL" and x["funcp"] not in called: called.add(x["funcp"]); stack.append(self.tree.at[x["funcp"]])
+             if x["type"] == "VARREF" and x.get("access") in (access, "RW") and x.get("varScopep"): out.add(x["varScopep"])
+             stack.extend(y for v in x.values() if isinstance(v, list) for y in v if isinstance(y, dict))
+@@ -663,8 +725,10 @@ class Netlist:
+             logs = [p.end.array_later.get(v, ()) or p.end.array_now.get(v, ()) for p in ps]
+             addresses = [x.address for l in logs for x in l]; ports = 1 + sum(a != b for a, b in zip(addresses, addresses[1:]))
+             moving = any(self.g.value(x.address) is None for l in logs for x in l); big = s.words() * s.width > MAX_ARRAY_BITS
+-            if (moving or big) and ports <= MAX_PORTS and not any(self.init_array.get(v, {}).values()): self.memories[v] = ps
+-            elif big: raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits " + ("written in too many ways" if ports > MAX_PORTS else "whose first contents are not all 0 (FNX-IR has no place for them)"))
++            filled = any(self.init_array.raw(v).values())   # a small one without a file stays registers, which have a first value anyway: so it can go everywhere, also where images cannot
++            if (big or v in self.imaged or moving and not filled) and ports <= MAX_PORTS: self.memories[v] = ps
++            elif big or v in self.asked: raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits written in too many ways")
++        for v in self.imaged - self.owners.keys(): self.memories[v] = []   # nobody writes it
+         self.live = {(v, k) for v, ps in owners.items() if v not in self.memories for p in ps for k in self.elements(p, v)}   # the elements that some process writes
+ 
+     def nodes_of(self, p, known=None):
+@@ -763,7 +827,7 @@ class Netlist:
+             g, out = self.g, {}; leaves = {i for x in self.nodes_of(p) for i in g.support(x, sampled=False)}
+             for v in {g.nodes[i][3][0] for i in leaves if g.nodes[i][0] in ("ref", "aref", "keep")}:
+                 if v not in self.depends:
+-                    s = self.shape(v); self.depends[v] = {v} if v in self.owners else {g.nodes[i][3][0] for i in g.support(self.free.resolve(g.make("ref", s.width * s.words(), (), (v, 0)))) if g.nodes[i][0] in ("state", "memr")}
++                    s = self.shape(v); self.depends[v] = {v} if v in self.owners or v in self.memories else {g.nodes[i][3][0] for i in g.support(self.free.resolve(g.make("ref", s.width * s.words(), (), (v, 0)))) if g.nodes[i][0] in ("state", "memr")}
+                 out[v] = self.depends[v]
+             for v in self.shared & self.assigned & p.runner.writes.keys():   # bits that it leaves alone are not read
+                 if v in out and not any(g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] == v for i in leaves): del out[v]
+@@ -1122,6 +1186,7 @@ class Netlist:
+             hit = lambda p, q: set(p.senses) & set(q.senses) and not self.lanes(p, q, v) and any(a < c + d and c < a + b for a, b in p.runner.writes[v] for c, d in q.runner.writes[v])   # noqa: B023, E731
+             if any(p.node is not q.node and hit(p, q) for i, p in enumerate(ps) for q in ps[:i]): self.raced.add(v)
+         f = self.emit(); self.check_loops()
++        if self.memory_ids: f = f.with_images({f.mems[i]["nome"]: x for v, i in self.memory_ids.items() if (x := self.image(v))})
+         for p in self.comb:
+             taken = self.foreign(p, True) if p.end else ()
+             if taken: raise Stop(f"{place(p.node)}: a process that writes some bits of {min(self.names[v] for v in taken)} and then reads others, that another process writes: Verilator takes them all for its own, and may read the value from before")
+@@ -1348,7 +1413,7 @@ class Netlist:
+             self.state_ids[v, k] = ids[g.make("state", s.width, (), (v, k))] = f.registro(name(self.names[v] + (f"[{k}]" if s.dims else "")), s.width, first, interno=not self.visible(v) and v in self.owners)
+         self.added_ids = {}
+         for i, (n, w, _, _, first) in extra.items(): self.added_ids[i] = ids[i] = f.registro(name(n), w, first, interno=True)
+-        for v in sorted({v for v, _, _ in self.memory_writes}, key=self.order.get): s = self.shape(v); n = name(self.names[v]); self.memory_ids[v] = f.memoria(n, s.width, s.words(), n)
++        for v in sorted({v for v, _, _ in self.memory_writes} | {v for v in self.memories if v in self.imaged or v not in self.owners or any(self.init_array.raw(v).values())}, key=self.order.get): s = self.shape(v); n = name(self.names[v]); self.memory_ids[v] = f.memoria(n, s.width, s.words(), n)
+ 
+         def put(node):
+             stack = [node]
+@@ -1366,6 +1431,7 @@ class Netlist:
+         for i, (_, _, domain, node, _) in extra.items(): f.prossimo(ids[i], put(node)); f.metti_dominio(ids[i], domain)
+         for v, domain, w in self.memory_writes: f.scrivi_dominio(self.memory_ids[v], put(w.cond), put(w.address), put(w.data), domain)
+         for n, x in self.outs.items(): f.uscita(n, put(x))
++        if self.memory_ids and not f.clocks: raise Stop(f"{self.names[next(iter(self.memory_ids))]}: a memory with an image in a circuit without a clock")
+         for (v, k), x in views.items(): self.views[v, k] = f"view~{self.state_ids[v, k]}"; f.uscita(self.views[v, k], put(x))   # what the register is worth at the end of a tick
+         self.late_writes = {v: [[f"late~{self.memory_ids[v]}~{j}~{part}" for part in ("on", "at", "data")] for j in range(len(log))] for v, log in late.items()}
+         for v, log in late.items():
+@@ -1452,9 +1518,9 @@ def clocks_of(tree):
+     n = Netlist(tree, {}); source = {x: n.names[v].strip() for v, x in n.inputs.items()}; return tuple({source.get(x, x) for x in found} for found in n.attempt(n.find_clocks))
+ 
+ 
+-def translate(tree, clocks, fate=None, junk=False, watch=False):
+-    """(FNX-IR 2 of a tree, its Netlist); clocks: {input: (period, phase)}"""
++def translate(tree, clocks, fate=None, junk=False, watch=False, loadable=()):
++    """(FNX-IR 2 of a tree, its Netlist); clocks: {input: (period, phase)}; loadable: names of memories to fill from outside, see Netlist"""
+     for general in (False, True):   # the second time from the beginning: what is left of a translation that has stopped is not to be trusted
+-        try: n = Netlist(tree, clocks, fate, junk, watch, general); return n.build(), n
++        try: n = Netlist(tree, clocks, fate, junk, watch, general, loadable); return n.build(), n
+         except Stop:
+             if general: raise
+diff --git a/lab/rtl-fpga/traduttore-radice/front/write.py b/lab/rtl-fpga/traduttore-radice/front/write.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..88d950a390ff18351992915c4eddfe9304760502
+--- /dev/null
++++ b/lab/rtl-fpga/traduttore-radice/front/write.py
+@@ -0,0 +1,41 @@
++"""Translates one circuit and writes its FNX-IR (version 2, or 102 when a memory has an image).
++
++  python3 -I write.py FILE.v[,OTHER.v] TOP CLOCK=PERIOD[@PHASE][,...] OUTPUT.fnx [--loadable MEMORY]... [--define NAME[=VALUE]]...
++--loadable: a memory that whoever runs the circuit will fill; it stays a memory also when nobody writes it and no file fills it. The names of the files in $readmemh are looked
++for in the current folder, as the program made by Verilator does."""
++import argparse
++import os
++import shutil
++import sys
++import tempfile
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++sys.setrecursionlimit(20000)
++import check  # noqa: E402
++import netlist  # noqa: E402
++import tree  # noqa: E402
++
++
++def write(files, top, clocks, loadable=(), defines=()):
++    """(FNX-IR 2, notes)"""
++    folder = tempfile.mkdtemp(prefix="front_")
++    try:
++        tree.verilator(files, top, folder, defines); t = tree.load(folder, (files, top, defines))
++        f, net = netlist.translate(t, clocks, lambda: tree.divisions(files, top, defines), loadable=loadable)
++        return f, [*net.notes(), *(y for x in net.files for y in x.notes)]
++    finally: shutil.rmtree(folder, ignore_errors=True)
++
++
++def main(a):
++    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    for x in ("files", "top", "clocks", "output"): p.add_argument(x)
++    p.add_argument("--loadable", action="append", default=[]); p.add_argument("--define", action="append", default=[]); a = p.parse_args(a)
++    try: f, notes = write([os.path.abspath(x) for x in a.files.split(",")], a.top, check.clocks(a.clocks), a.loadable, a.define); text = f.testo()
++    except (tree.Stop, tree.NoReference) as e: print(f"FERMATO: {e}", file=sys.stderr); return 1
++    with open(a.output, "w") as h: h.write(text)
++    for x in notes: print(f"NOTE {x}", file=sys.stderr)
++    return 0
++
++
++if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
