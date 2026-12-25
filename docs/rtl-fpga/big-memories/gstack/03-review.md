@@ -10,7 +10,8 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 1 | revisore esterno A | 0 / 0 / 2 / 1 | pulito; corretti i medi, il basso è scritto nei limiti |
 | 2 | revisore esterno B | 0 / 2 / 2 / 1 | **non pulito**; corretti tutti |
 | 3 | revisore esterno C | 0 / 0 / 3 / 3 | **pulito**; corretti tutti |
-@ROUND4@
+| 4 | revisore esterno D | 0 / 0 / 1 / 2 | **pulito**; corretti tutti |
+@ROUND5@
 
 Nessun giro ha trovato un valore sbagliato.
 
@@ -43,9 +44,15 @@ Nessun giro ha trovato un valore sbagliato.
 **Revisore C.** Ha ricostruito l'albero dalle modifiche e rilanciato le prove: nessun valore sbagliato.
 1. MEDIO: `memory-images/proofs/faults.py` cerca 5 righe che le modifiche 3 e 5 riscrivono, e il testo diceva "adattate tutte". **Corretto:** le righe nuove sono in `ported/memory-images-faults.patch` (la cartella non è mia), i 5 guasti sono visti, e `owners_faults.py` ora guarda anche quell'elenco.
 2. MEDIO: nel compilatore con i lotti `LEGGIMI.md` diceva ancora che una memoria di più di 32.768 parole non si compila. **Corretto** nella modifica 2 riscritta.
-3. MEDIO: `every_test.py` diceva "tutte le prove" e ne lasciava fuori diverse senza dirlo. **Corretto:** 8 prove in più (da 62 a 70), le altre elencate con il motivo.
+3. MEDIO: `every_test.py` diceva "tutte le prove" e ne lasciava fuori diverse senza dirlo. **Corretto:** 7 prove in più (da 62 a 69), le altre elencate con il motivo.
 4. BASSO: due prove si fermavano prima e dopo perché mancavano i commit vecchi. **Corretto** e rilanciate: passano.
 5. BASSO: le chiamate di `prepara` sono 22 e non 21. **Corretto.**
 6. BASSO: il 5-10% fra i semi è la distanza dalla mediana; fra il più basso e il più alto c'è dall'8 al 21%. **Corretto** il testo.
 
 **Dopo il giro 3** il ramo comune è cambiato (il compilatore con i lotti è entrato): la modifica 2 è stata riportata sulla versione di oggi delle memorie da file. Due punti da rifare a mano: una riga di `mutants.txt` e una di `compila_fpga.py`.
+
+## Giro 4
+**Revisore D.** Sulla modifica 2 riscritta per il ramo comune di oggi: 339 circuiti a caso da 1 a 4 FPGA, 172 chip di misura vera, 270 programmi senza memorie grandi uguali prima e dopo. Nessun valore sbagliato.
+1. MEDIO: l'elenco delle prove lasciate fuori non era ancora completo (`test_batches.py`, `prove.py room` e cinque di `g1-g2`). È lo stesso tipo di problema del giro 3, quindi **ho cambiato metodo:** `every_test.py` ora cerca da solo le prove nelle cartelle toccate, e si ferma se una non è né fra quelle da fare né fra quelle lasciate fuori con un motivo. Quattro sono state aggiunte.
+2. BASSO: `owners_faults.py` leggeva l'elenco dei guasti delle memorie da file nella versione vecchia. **Corretto:** usa quella dell'albero che controlla.
+3. BASSO: una memoria piccola chiamata `m#x`, accanto a una `m` tolta perché inutile, faceva fermare il compilatore della corsia. **Corretto:** sono pezzi solo i nomi che il taglio fa davvero (`m#0.3`). Il caso del revisore ora compila.

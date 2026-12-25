@@ -5,7 +5,7 @@ set -euo pipefail
 export DEST=${DEST:-$HOME/strumenti} PYTHONDONTWRITEBYTECODE=1
 HERE=$(cd "$(dirname "$0")/.." && pwd); S=${SCRATCH:-$HOME/big}; PY=$DEST/venv/bin/python
 if [ "$1" = tools ]; then
-  bash "$HERE/../installa.sh" > /dev/null
+  for i in 1 2 3; do bash "$HERE/../installa.sh" > /dev/null && break; [ $i -lt 3 ] || exit 1; sleep 30; done      # a download can fail for a moment
   "$PY" -m pip -q install --only-binary :all: numpy==2.2.6
   exit
 fi

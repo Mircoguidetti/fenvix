@@ -28,7 +28,7 @@ TESTS += [('corsia-v4', 'prove_v5.py --veloce --processi 2'), ('corsia-v4', 'gua
 TESTS += [('core-v4', 'prove_modello.py'), ('core-v4', 'prove4.py --veloce --processi 2'), ('g1-g2', 'prova_nomi.py NEW'), ('g1-g2', 'prova_largo.sh NEW'), ('g1-g2', 'prova_x.sh NEW'),
           ('g1-g2', 'prova_segno.sh NEW')]
 TESTS += [('lane-compiler', 'tests.py')] + [('lane-compiler', f'proofs.py {p} --processes 2 --count {n}') for p, n in (('p1', 60), ('p2', 60), ('p3', 40), ('p5', 40), ('p6', 40), ('p9', 8))]
-TESTS += [('fase3/banco', f'test_{x}.py') for x in ('dirette', 'caso', 'n1', 'cl')] + [('fase3a/pacchi', 'prova_pacchi.py'), ('riporti-corsia', 'prova_esegui.py')]
+TESTS += [('fase3/banco', f'test_{x}.py') for x in ('dirette', 'caso', 'n1', 'cl')] + [('fase3a/pacchi', 'prova_pacchi.py')]
 TESTS += [('g1-g2', 'prova_largo_piu.sh NEW'), ('g1-g2', 'prova_semi.py chip/largo.v largo 6')]
 ONLY_TODAY = [(V4, 'test_batches.py --processes 2'), (V4, 'prove.py room --processi 2'), ('g1-g2', 'prova_casi.sh NEW'), ('g1-g2', 'prova_comb_rotto.sh NEW')]
 TESTS += [('runtime-host', 'tests/run_tests.py --processes 2')]
@@ -44,7 +44,7 @@ LEFT_OUT = {r'fase1/test/test_(albero_c0|banco|divisore|errori|istanze|memorie|m
             r'compilatore-v4/(check_batches|golden)\.py': 'not tests: check_batches.py is the check that test_batches.py runs, golden.py is what `prove.py golden` runs',
             r'fase3/banco/test_guasti_(rtl|cl)\.py|core-v4/guasti4\.py': 'they break lines of the core, of its shell and of fnx_host.c, that have not changed',
             r'fase2/motore/test/confronta_lst_in_volo\.py': 'it compares two old commits',
-            r'riporti-corsia/prova_(conto|k4)\.py': 'they want LR10 or PicoRV32',
+            r'riporti-corsia/prova_(conto|esegui|k4)\.py': 'they want LR10, PicoRV32 or another translated chip; callers.py counts their calls',
             r'lane-compiler/mutations\.py|runtime-host/tests/faults\.py': 'owners_faults.py: every text is still there, and every new line is broken',
             r'compilatore-v4/(prove\.py guasti|coverage_check\.py mutants|test_batches\.py faults)': 'parts of their own in github/run.sh, and owners_faults.py'}
 
