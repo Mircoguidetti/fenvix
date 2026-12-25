@@ -12,6 +12,7 @@ import compila as COMPILA
 import compila_fpga as CF
 
 P_MAX = COMPILA.P_MAX
+TOO_LONG = 'programmi oltre'
 
 
 def parte(q, div, Pn, tab, W_core, R, Rn, L):
@@ -28,7 +29,7 @@ def parte(q, div, Pn, tab, W_core, R, Rn, L):
     prog = {c: parole for (_f, c), parole in COMPILA._programma(Pn, W, membase, tab).items()}
     lunghe = {c: len(x) for c, x in prog.items() if len(x) > P_MAX}
     if lunghe:
-        raise COMPILA.ErroreCompila(f'programmi oltre {P_MAX} parole: {lunghe}')
+        raise COMPILA.ErroreCompila(f'{TOO_LONG} {P_MAX} parole: {lunghe}')
 
     def posto(c, x):
         return [p, c, Pn.reg[(c, x)]]

@@ -1,2 +1,3 @@
-P4, stato morto: {'uguali': 62, 'tolgono qualcosa': 42, 'rifiutati': 3, 'chip con la sola uscita costante, rifiutato': 1}
+# python prove.py morti --chip /tmp/pico/pico.fnx
+P4, stato morto: {'uguali': 61, 'tolgono qualcosa': 41, 'rifiutati': 3, 'chip con la sola uscita costante, rifiutato': 1}
 TUTTO BENE
