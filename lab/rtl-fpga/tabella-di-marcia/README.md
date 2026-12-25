@@ -2,7 +2,9 @@
 
 Numbers behind `docs/rtl-fpga/tabella-di-marcia/TABELLA-DI-MARCIA.md`. All of them are estimates; nothing here is a new measurement.
 
-**The dates are suspended since 25/12/2026:** Verilator on lr10, measured by us, does 19.96 kHz and not 9.27, so the engine is at 3.2-3.4x on paper at 250 MHz. `works.csv` is the list of before: V1, A1, A2, GA, E3, EG, U1, U2 and LF are done too, SY is suspended, and the new road to 5.5x is not in it. `clock55` and `uvm55` use 19.96.
+**Dates redone on 25/12/2026, evening:** Verilator on lr10, measured by us, does 19.96 kHz; the engine is at 3.5x on paper at 250 MHz and the new road (allowed delays, 5 stages, lane) at 5.6x. `works.csv` has that road and the works closed so far. The dates hold only if Mirco says yes to the lane circuit and the clock gets to 250 MHz.
+
+`works-early-lane.csv`: the lane circuit starts right after the trial on three divisions (`calendar-early-lane.txt`, same two commands). `slack.py LIST > slack.txt`: how late a work can be before the number (F2) or the product (P2) moves; way 2 is `sh slack-way2.sh LIST slack.txt`.
 
 ```
 python3 -I calendar.py > calendar.txt                 # calendar, way 1

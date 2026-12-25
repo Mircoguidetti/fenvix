@@ -1,0 +1,12 @@
+same | mode 0 seed 1 cycles 20000 fault 0 | 296b56664ab9a9de 296b56664ab9a9de | engine 0 and 0 | outputs - | mem 2 requests 9166 answers, mmio 0 requests 4166 answers, core 0 456 requests
+same | mode 0 seed 2 cycles 20000 fault 0 | f1ed0ab3a4678598 f1ed0ab3a4678598 | engine 0 and 0 | outputs - | mem 5 requests 8665 answers, mmio 0 requests 4047 answers, core 0 450 requests
+same | mode 0 seed 3 cycles 20000 fault 0 | ef9cb3d7a3deef06 ef9cb3d7a3deef06 | engine 0 and 0 | outputs - | mem 2 requests 9026 answers, mmio 0 requests 4304 answers, core 0 459 requests
+same | mode 1 seed 1 cycles 20000 fault 0 | a6f3e139ccea4126 a6f3e139ccea4126 | engine 0 and 0 | outputs - | mem 1 requests 43 answers, mmio 0 requests 14 answers, core 0 3 requests
+same | mode 1 seed 2 cycles 20000 fault 0 | f57581257ea84e82 f57581257ea84e82 | engine 0 and 0 | outputs - | mem 1 requests 48 answers, mmio 0 requests 12 answers, core 0 3 requests
+same | mode 1 seed 3 cycles 20000 fault 0 | 9b987980b38c4e96 9b987980b38c4e96 | engine 0 and 0 | outputs - | mem 1 requests 59 answers, mmio 0 requests 14 answers, core 0 3 requests
+same | mode 2 seed 1 cycles 40000 fault 0 | a791e3e5070990fd a791e3e5070990fd | engine 0 and 0 | outputs - | mem 396 requests 900 answers, mmio 94 requests 94 answers, core 0 182 requests
+same | mode 2 seed 2 cycles 40000 fault 0 | 73e0030ff5728973 73e0030ff5728973 | engine 0 and 0 | outputs - | mem 511 requests 1127 answers, mmio 176 requests 176 answers, core 0 230 requests
+same | mode 2 seed 3 cycles 40000 fault 0 | 1d1b8fb4305d3624 1d1b8fb4305d3624 | engine 0 and 0 | outputs - | mem 252 requests 693 answers, mmio 117 requests 117 answers, core 0 174 requests
+side A: chip orig sources 21e26e6333ab6e42 program 41bf6a73f6ce7833
+side B: chip zero sources 3246cbac703bb43b program 41bf6a73f6ce7833
+ALL THE SAME: 9 of 9

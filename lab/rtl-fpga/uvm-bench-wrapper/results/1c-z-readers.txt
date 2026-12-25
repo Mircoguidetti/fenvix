@@ -1,0 +1,1 @@
+wires at z: 6; they enter 6 modules made only of wires, with 102 connected outputs; outputs read: 0; wires read elsewhere: 0

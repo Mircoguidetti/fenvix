@@ -1,5 +1,7 @@
 # Quale strada porta a 5,5× contro il Verilator vero (25/12/2026)
 
+> **Superato in parte, 25/12 sera:** la prova su lr10 è fatta, vedi `RISULTATO-MENO-STADI-25-12.md`. Le scadenze valgono molto più di quanto stimato qui: nascondono lo scambio anche a 2.288 cicli, dove questo documento diceva "non bastano mai".
+
 **Sì, sulla carta una strada arriva a 5,5×, ma non è sicura.** Il Verilator vero fa 19,96 kHz su lr10, quindi servono 109,8 kHz. Tutte le velocità del motore qui sono STIMATE:
 
 | Velocità contro Verilator | a 229,9 MHz, il clock più alto ottenuto (con 64 core, non 324) | a 250 MHz, mai ottenuto |

@@ -1,0 +1,71 @@
+id,days,trouble,after,what
+S1,0,0,,trial synthesis of core v4: DONE 24/12 (229.9 MHz; numbers from screenshots)
+S2,0,0,S1,core v4 kept over road B: DONE 24/12 with the four clocks (reading of the whole file still to come)
+A1,0,0,,compiler v4: first part closed: DONE 25/12
+A2,0,0,A1,compiler v4: batches and early sends reviewed: DONE 25/12
+GA,0,0,A2,file-filled memories: graft A (contracts and compiler and models) into the real files; one day at most because after that A3 starts anyway: DONE 25/12
+DL,3,1,,compiler: allowed delays (3-4 days in RISULTATO-MENO-STADI; started 25/12)
+LA,4,2,DL,compiler: lane on 8 FPGAs (4-6 days; started 25/12 together with DL but the saving is not sure so they are in a row)
+SE,1,1,,three divisions of lr10: 306 cores with the lane against 331 without (about 4 hours of machine; one day with reading and review; trouble = three more)
+LR,2.5,0,LA SE,lane: comparison and review (C5b and C6 of the plan)
+LC,8,4.5,SE,lane: circuit (C7) if Mirco says yes right after the three divisions and not after the whole compiler: the risk is to redo a part
+KL,2,2,LC,clock towards 250 MHz with 5 stages (2-4 days)
+JN,1,0,KL,5 stages and lane and clock joined to the real files with the launch commands (ours: the same day that FG had)
+A3,5,0,LA,compiler v4: XRCV and v4 format and tests on the circuit (counted whole even if DL does a part of it)
+E1,0,0,,exchange translated to English: DONE 24/12
+E2,0,0,S2 E1,exchange joined to the CL and memories in URAM: DONE 24/12 in new folders
+EB,0,0,E2,changes of E2 carried back to the real files and AWS commands corrected: DONE 25/12
+E3,0,0,E2,slower clock in the CL: built in a new folder: DONE 25/12
+EG,0,0,E3 EB K1,slower clock joined to the real files and AWS commands: DONE 25/12
+H1,0,0,E2,host program for v4: DONE 25/12
+K1,0,0,EB,queue of the XSEND in LUTs (BRAM at 324 cores) and real memory mask: DONE 25/12
+M1,0,0,,lr10 with its memory and a program inside the engine: DONE 25/12 with all 97 cores at work (equal to Verilator in the engine model)
+LF,0,0,M1,faults of lr10 that no test sees: better tests before the final form: DONE 25/12
+L1,1,0,A3 LC,lr10 compiled in the final form and checked against the limits of the core
+FB,0,0,K1,fewer Block RAM for each core: built and tested in copies: DONE 25/12
+FG,0,0,FB EG GA,fewer Block RAM: joined to the real files after the clock and never together with a graft of the memories; launch commands: DONE 25/12
+L2,1.5,3,L1 JN,synthesis at the size of lr10 with 5 stages and lane (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
+V1,0,0,S1 M1,Verilator measured by us on lr10 on a big rented CPU: DONE 25/12
+T1,14,0.5,L2 V1,30 syntheses in blocks; trouble = wait for a yes
+T2,7,0,T1 H1,tests on 1 real FPGA
+T3,2.5,0,T2,reviews of phase 3
+Q1,1,1,,second short run on 1 FPGA with the public AWS image: kit ready 25/12; NEEDS A YES
+QK,1,2,,small CL with the exchange and few cores for 1 FPGA: almost all built and tested 25/12; days left are ours
+Q2,4,3,QK,one synthesis of the small CL then about 20 h on 1 real FPGA; NEEDS A YES
+QR,7,14,Q1 Q2,192 vCPU asked again with the 32 in use: wait for AWS (the first answer took 4.2 days)
+X1,4,0,QR,exchange measured on 8 real FPGAs (needs the 192 vCPU quota)
+F1,7,0.5,T3 X1,20 syntheses for 8 FPGAs; trouble = wait for a yes
+F2,7,21,F1,THE 5.5x NUMBER on 8 FPGAs; trouble = below 5.5x and one turn of compiler work
+F3,2,0,F2,reviews of phase 4
+U1,0,0,,UVM G1-G2 closed: DONE 25/12
+U2,0,0,U1,UVM G3-G4: DONE 25/12
+U3,4,2,U2,UVM U3 U4 U5b
+R1,5,5,,translator without silent errors
+R2,3,2,R1 U3,translator joined to the converter and whole chips
+MF,0,0,,memories filled from files: built and tested in copies: DONE 25/12
+GB,0,0,GA U2 H1 EG,file-filled memories: graft B (UVM and core v4 and host): DONE 25/12
+GC,0.5,0.5,GB R2,file-filled memories: graft C (translator)
+BJ,1,1,GB,memories above 64 KiB joined to the real files (it can go now that graft B is in; ours)
+BM,0,0,MF,memories above 64 KiB split among more cores: DONE 25/12 in copies
+D1,7,0,H1,$display $finish (the 7 days counted the memories too: kept on the safe side)
+D2,7,0,D1,riscv-tests and benchmarks on the model
+BR,0,0,U2,reference UVM bench for lr10: chosen and run on our wrapper: DONE 25/12
+RA,1.5,1.5,U3,shell with asynchronous reset and more than one clock
+U5,2.5,2.5,U3 RA,public UVM benches through the shell on the free model
+PK,0,0,U3 BR,UVM packets attached to the engine: DONE 25/12 in the model (on the FPGA it is C6)
+XS,1,1,U2,UVM shell in a second simulator (P2)
+C6,2.5,0,F3 D2 PK XS U5,UVM shell on the FPGA (10-20 h in the plan)
+D3,7,0.5,C6,final test with real benches on FPGA; trouble = wait for a yes
+P1,7,0,F1,command line and CI step
+P2,7,0.5,D3 P1 R2 C5,test by an outsider and numbers ready; trouble = wait for a yes
+C0,0,0,,campaign: rules and size of every large candidate and the first 25 chips prepared in Verilator with the kit that runs them (no translator needed): DONE 25/12
+C1,7,3,C0 R1,campaign: first 25 chips through translator and interpreter and model; causes fixed
+CL,3,1,C1 L2,campaign: list of the other 245 chips and 120 spare; starts only if the 5.5x still holds on paper
+CP,4.3,3,CL,campaign: the other 125 work chips prepared by two threads
+CQ,6.9,4,CP,campaign: the 120 chips of exam and reserve prepared by two threads (Verilator only)
+C2,8,10,CP R2 A3 GC BJ,campaign: chips 26-100 through translator and compiler and engine model; causes fixed
+CG,5,14,C2,campaign: chips 101-150 and gate before the exam; trouble = two more waves of 50 new chips
+CU,6,10,U5 L2,campaign: own list first then 10 work chips with a UVM bench; two threads
+CV,8,10,CU,campaign: 15 more chips with a UVM bench: 10 for the exam and 5 for the reserve (Verilator only); two threads
+C4,3,5,CG CU F3,campaign: the 150 work chips on the real FPGA (their UVM benches run during D3); only after the 5.5x is measured
+C5,5,10,C4 CV CQ D3,campaign: exam on 60 chips never opened; trouble = not passed then causes fixed and a second exam passed
