@@ -1,3 +1,7 @@
 # the graft in the real files (docs/rtl-fpga/big-memories/INNESTO.md): the whole list of 58 parts is in this file at commit 9033893b; here the ones run after it
-graft g4 small
 graft rocket
+graft g4 small
+graft host faults.py --part 0 6
+graft host faults.py --part 1 6
+graft host faults.py --part 2 6
+graft host faults.py --part 3 6
