@@ -1,0 +1,32 @@
+PASS | agents 1 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times| exit 0
+FAIL | agents 1 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 1 applied 1 times| exit 0
+PASS | agents 1 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | test finished at cycle 169745 | errors 0 fatal 0 warnings 0 | | FAULT 2 applied 5491 times| exit 0
+PASS | agents 1 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 3 applied 40 times| exit 0
+PASS | agents 1 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 4 applied 1 times| exit 0
+FAIL | agents 1 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 5 applied 1 times| exit 0
+PASS | agents 1 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171033 | errors 0 fatal 0 warnings 0 | | FAULT 6 applied 1 times| exit 0
+PASS | agents 1 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | test finished at cycle 172089 | errors 0 fatal 0 warnings 0 | | FAULT 7 applied 318 times| exit 0
+PASS | agents 2 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times| exit 0
+FAIL | agents 2 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 1 applied 1 times| exit 0
+FAIL | agents 2 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | test finished at cycle 169768 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 2 applied 5491 times| exit 0
+FAIL | agents 2 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 3 applied 40 times| exit 0
+FAIL | agents 2 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 4 applied 1 times| exit 0
+FAIL | agents 2 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 5 applied 1 times| exit 0
+PASS | agents 2 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 6 applied 1 times| exit 0
+FAIL | agents 2 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | test finished at cycle 172112 | errors 6 fatal 0 warnings 0 | [RESULT] 6 | FAULT 7 applied 318 times| exit 0
+PASS | agents 4 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times| exit 0
+FAIL | agents 4 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 105728 | errors 2 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 1 | FAULT 1 applied 1 times| exit 0
+FAIL | agents 4 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | test finished at cycle 169768 | errors 14 fatal 0 warnings 0 | [COHERENCE] 13 [RESULT] 1 | FAULT 2 applied 5491 times| exit 0
+FAIL | agents 4 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 3 applied 40 times| exit 0
+FAIL | agents 4 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 4 applied 1 times| exit 0
+FAIL | agents 4 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 4 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 3 | FAULT 5 applied 1 times| exit 0
+FAIL | agents 4 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [PROTOCOL] 1 | FAULT 6 applied 1 times| exit 0
+FAIL | agents 4 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | no end | errors 50 fatal 0 warnings 0 | [DATA] 50 | FAULT 7 applied 309 times| exit 0
+PASS | agents 8 | seed 1 | +FAULT=0 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 0 fatal 0 warnings 0 | | FAULT 0 applied 0 times| exit 0
+FAIL | agents 8 | seed 1 | +FAULT=1 +MAX_CYCLES=300000 |       stopped at cycle 105728 | errors 4 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 3 | FAULT 1 applied 1 times| exit 0
+FAIL | agents 8 | seed 1 | +FAULT=2 +MAX_CYCLES=300000 | no end | errors 50 fatal 0 warnings 0 | [COHERENCE] 50 | FAULT 2 applied 1822 times| exit 0
+FAIL | agents 8 | seed 1 | +FAULT=3 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 13 fatal 0 warnings 0 | [DATA] 12 [RESULT] 1 | FAULT 3 applied 40 times| exit 0
+FAIL | agents 8 | seed 1 | +FAULT=4 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [RESULT] 1 | FAULT 4 applied 1 times| exit 0
+FAIL | agents 8 | seed 1 | +FAULT=5 +MAX_CYCLES=300000 |       stopped at cycle 300001 | errors 8 fatal 0 warnings 0 | [TIMEOUT] 1 [TRAFFIC] 7 | FAULT 5 applied 1 times| exit 0
+FAIL | agents 8 | seed 1 | +FAULT=6 +MAX_CYCLES=300000 | test finished at cycle 171056 | errors 1 fatal 0 warnings 0 | [PROTOCOL] 1 | FAULT 6 applied 1 times| exit 0
+FAIL | agents 8 | seed 1 | +FAULT=7 +MAX_CYCLES=300000 | no end | errors 50 fatal 0 warnings 0 | [DATA] 50 | FAULT 7 applied 168 times| exit 0

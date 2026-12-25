@@ -1,5 +1,5 @@
 """Writes, for each chip folder, what the fingerprint and the random bench need to know of the ports of FnxTop.
-Usage: python3 -I ports.py CHIP_DIR...       Writes CHIP_DIR/ports/{fp_ports,fp_bits,rnd_decl,rnd_set}.svh"""
+Usage: python3 -I ports.py CHIP_DIR...       Writes CHIP_DIR/ports/{fp_ports,fp_bits,out_bits,rnd_decl,rnd_set}.svh"""
 import os
 import re
 import sys
@@ -18,6 +18,8 @@ for d in sys.argv[1:]:
     put('fp_ports', ',\n'.join(f'  input [{width[n] - 1}:0] {n}' for _w, _r, n in ports) + '\n')
     names = [n for _w, _r, n in ports if n != 'clock']
     put('fp_bits', f'localparam int BITS = {sum(width[n] for n in names)};\nwire [BITS-1:0] all = {{{", ".join(names)}}};\n')
+    outputs = [n for way, _r, n in ports if way == 'output']
+    put('out_bits', f'localparam int OUT_BITS = {sum(width[n] for n in outputs)};\nwire [OUT_BITS-1:0] outputs = {{{", ".join(outputs)}}};\n')
     put('rnd_decl', ''.join(f'  {"wire" if way == "output" else "logic"} [{width[n] - 1}:0] {n};\n' for way, _r, n in ports if n != 'clock'))
     put('rnd_set', f'localparam int IN_BITS = {sum(width[n] for n in inputs)};\n'
         f'`define SET_INPUTS(x) {{{", ".join(inputs)}}} = x\n')

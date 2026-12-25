@@ -2,7 +2,8 @@
 //   +MODE=0  every bit random at every cycle, reset in 2% of the cycles
 //   +MODE=1  every bit random, reset only at the start
 //   +MODE=2  the bench answers the requests of the chip as the two buses want: it gives random instructions (loads, stores, atomics,
-//            sums, products; no jumps), so the six cores and the L2 work all the time
+//            sums, products; no jumps) on 32 blocks of 64 bytes that the six cores share, 8 for each of 4 places of their caches, so the
+//            cores take blocks from each other and give them back
 // Inputs change 1 ns after the edge. +CYCLES=n. fault_sel, where there is one, is +FAULT=n and not random.
 `timescale 1ns/1ps
 module tb;
@@ -34,12 +35,12 @@ module tb;
       if (b.put_left == 0) begin b.open = 1; b.left = b.put ? 1 : beats(size); end
     end
   endfunction
-  // one instruction. x5-x8 hold addresses and only auipc writes them, from a place that is a multiple of 8: 64 to 94 KiB further on, inside
-  // the 128 KiB of the chip; x4 holds the start of mmio; the rest is data
+  // one instruction. x2 holds the start of memory, x3 64 to 92 KiB (inside the 128 KiB of the chip), x4 the start of mmio, x5-x8 are x2 + x3;
+  // no other instruction writes them. The rest is data
   function automatic bit [31:0] instruction();
     longint unsigned q = next();
     bit [4:0] rd = 5'd9 + 5'(q[20:17]), rs = 5'd9 + 5'(q[24:21]), base = 5'd5 + 5'(q[26:25]);
-    bit [11:0] imm = {1'b0, q[34:27], 3'b0};
+    bit [11:0] imm = {4'd0, q[31:27], 3'b0};
     if (q[46:43] == 0) return q[47] ? {5'd0, q[28:27], rs, 5'd4, 3'd3, q[31:30], 3'd0, 7'h23} : {4'd0, q[31:27], 3'd0, 5'd4, 3'd3, rd, 7'h03};   // on mmio
     case (q[42:40])
       0, 1: return {imm, base, 3'd3, rd, 7'h03};
@@ -52,12 +53,21 @@ module tb;
   function automatic bit [63:0] answer(bit [31:0] address);
     longint unsigned q = next();
     bit [31:0] low = instruction(), high = instruction();
-    if (address < 32'h8000_0020) begin low = {15'h0, 5'd16, 5'd5 + 5'(address[4:3]), 7'h17}; high = 32'h13; end   // before any use
-    else if (address < 32'h8000_0028) begin low = {20'h60000, 5'd4, 7'h37}; high = 32'h13; end
-    else if (q[41:40] == 0) low = {15'h0, 5'd16 + 5'(q[44:42]), 5'd5 + 5'(q[47:46]), 7'h17};
+    case (address)      // the first ones, before any use of x2-x8
+      32'h8000_0000: {high, low} = {32'h01f1_1113, 32'h0010_0113};       // x2 = 1; x2 = x2 << 31
+      32'h8000_0008: {high, low} = {32'h6000_0237, 32'h0001_01b7};       // x3 = 64 KiB; x4 = mmio
+      32'h8000_0010: {high, low} = {32'h0031_0333, 32'h0031_02b3};       // x5 = x6 = x2 + x3
+      32'h8000_0018: {high, low} = {32'h0031_0433, 32'h0031_03b3};       // x7 = x8 = x2 + x3
+      default:
+        if (q[41:40] == 0) low = q[42] ? {15'h0, 2'b10, q[45:43], 5'd3, 7'h37} : {7'd0, 5'd3, 5'd2, 3'd0, 5'd5 + 5'(q[47:46]), 7'h33};
+    endcase
     return {high, low};
   endfunction
   int fault = 0;
+`ifdef FAULTY_CHIP
+`include "out_bits.svh"
+  longint unsigned acts = 0;     // from the outputs only: it is the one of fault 0 if a fault never acts (the fingerprint has fault_sel in it)
+`endif
   longint unsigned r;
   initial begin
     void'($value$plusargs("SEED=%d", seed)); void'($value$plusargs("MODE=%d", mode)); void'($value$plusargs("CYCLES=%d", cycles));
@@ -75,8 +85,15 @@ module tb;
       step(p, mmio_tl_0_a_valid & mmio_tl_0_a_ready & ~reset, mmio_tl_0_a_bits_opcode, mmio_tl_0_a_bits_size, mmio_tl_0_a_bits_source, 32'(mmio_tl_0_a_bits_address),
            mmio_tl_0_d_valid & mmio_tl_0_d_ready & ~reset);
       n++;
+`ifdef FAULTY_CHIP
+      for (int i = 0; i < OUT_BITS; i += 64) acts = (acts ^ 64'(outputs >> i)) * 64'h9e3779b97f4a7c15;
+`endif
       #1;
-      if (n == cycles) begin $display("RANDOM seed %0d mode %0d finished after %0d cycles", seed, mode, n); $finish; end
+      if (n == cycles) begin
+`ifdef FAULTY_CHIP
+        $display("OUTPUTS %016x", acts);
+`endif
+        $display("RANDOM seed %0d mode %0d finished after %0d cycles", seed, mode, n); $finish; end
       r = next();
       reset = n < 20 || (mode == 0 && r[40:34] < 3);
       `SET_INPUTS(bits());

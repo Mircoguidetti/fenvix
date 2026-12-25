@@ -54,4 +54,6 @@ jobs:
           SHOW=1 LIMIT=18000 bash $B/runs.sh "$HOME/w/b-wrapf-uvm" "$HOME/w/t6_3.hex" <<< "$L"
       - name: comparison
         if: always()
-        run: python3 -I $B/compare.py "$HOME/w/b-fault-uvm" "$HOME/w/b-wrapf-uvm" 8
+        run: |
+          sed 's/^/wrapper /' "$HOME"/w/b-wrapf-uvm/lines/*
+          python3 -I $B/compare.py "$HOME/w/b-fault-uvm" "$HOME/w/b-wrapf-uvm" 8

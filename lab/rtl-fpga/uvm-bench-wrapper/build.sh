@@ -8,7 +8,8 @@ UVM=$FNX_STRUMENTI/src-verilator/test_regress/t/uvm/uvm_pkg_all_v2017_1_0_nodpi.
 F=(); [ ! -f "$D/fnx_fault_pkg.sv" ] || F=(+define+FAULTY_CHIP "$D/fnx_fault_pkg.sv")
 if [ "$KIND" = chip ]; then CHIP=("$D"/src/*.sv "$D"/src/*.v)
 else
-  G=${WRAPPER_DIR:-$W/$C.wrapper}; g++ -std=c++17 -O2 -shared -fPIC -DSORGENTE_SHA="\"$(sha256sum "$ENGINE" | cut -d' ' -f1)\"" "$ENGINE" -o "$O/libmotore.so"
+  G=${WRAPPER_DIR:-$W/$C.wrapper}; python3 -I "$HERE/wrapper_hash.py" "$G" > "$O/wrapper.txt"
+  g++ -std=c++17 -O2 -shared -fPIC -DSORGENTE_SHA="\"$(sha256sum "$ENGINE" | cut -d' ' -f1)\"" "$ENGINE" -o "$O/libmotore.so"
   CHIP=("${WRAPPER_SV:-$G/guscio_FnxTop.sv}" "$G/guscio_FnxTop.cpp" "$G12/guscio_comune.cpp" "$G12/nomi.cpp"
     -CFLAGS "-I$G12" -CFLAGS -std=c++17 -LDFLAGS "-L$O -lmotore -Wl,-rpath,$O")
 fi
