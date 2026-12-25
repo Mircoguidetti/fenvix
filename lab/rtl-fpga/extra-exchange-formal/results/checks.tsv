@@ -3,9 +3,8 @@ consegna-bmc	bmc	20	smtbmc yices	FAIL	3.0	a_only a_quiet
 exchange-ind-cover	cover	24	smtbmc bitwuzla	PASS	3.8	
 passo-bmc	bmc	30	smtbmc yices	ERROR	196.7	 last step 14
 raccolta-bmc	bmc	20	smtbmc yices	ERROR	196.6	 last step 11
+recv-time-5-5	bmc	70	smtbmc --nopresat bitwuzla	PASS	1734.5	
 send-again	prove	2	smtbmc bitwuzla	PASS	5.2	
-send-bmc	bmc	25	smtbmc bitwuzla	FAIL	10.1	a_crc
-send-cover	cover	40	smtbmc bitwuzla	ERROR	0.6	
 send-ind	prove	2	smtbmc --keep-going bitwuzla	UNKNOWN	107.4	i_tail last step 0
 skid-bmc	bmc	20	smtbmc bitwuzla	PASS	0.6	
 skid-cover	cover	12	smtbmc bitwuzla	PASS	0.3	

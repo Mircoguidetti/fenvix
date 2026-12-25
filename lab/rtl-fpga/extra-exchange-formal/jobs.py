@@ -94,6 +94,7 @@ RIND = dict(local=["tr.far.i_far", "id.i_bk", "id.i_bk2", "id.i_bk3", "i_r1p", "
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **{**RIND, "cases": recv_cases(8)}, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
+job("recv-more", **{**RIND, "cases": recv_cases(8)}, defs={"NID": 8, "MORE": 1}, depth=2, engine="smtbmc --keep-going bitwuzla")
 
 # every fault: (name, text, broken text, the property that must see it, depth). The property is checked from the reset, all the others are taken away
 S = "fnxs_send.sv"
@@ -173,6 +174,20 @@ for _name, _old, _new, _exp, _depth in [
     ("cred-all", "cr_n <= x_q[140:136]; cr_l", "cr_n <= {1'b0, x_q[139:136]}; cr_l", "a_cred_all", 36)]:
     fault("recv-ind8", _name, R, _old, _new, _exp, mode="bmc", depth=_depth, engine=BMC)
 
+for _name, _old, _new, _exp in [
+    ("o-again", "if (o_ready) o_v <= 1'b0;", "", "a_o_once"),
+    ("x-again", "x_v <= d_v; x_header <= d_header;", "x_v <= d_v || x_v; x_header <= d_header;", "a_x_once"),
+    ("r-again", "d_rest <= d_rest - 1'b1; r <= r + 1'b1; end", "d_rest <= d_rest - 1'b1; r <= r + (BB+1)'(!d_header); end", "a_r_on"),
+    ("cred-again", "begin cr_n <= cr_n - 5'd1; cr_l", "begin cr_n <= cr_n - 5'(cr_n != 5'd1); cr_l", "a_cred_count"),
+    ("rresp", "e_rresp <= !rst && m_rvalid && m_rresp != 2'd0;", "e_rresp <= !rst && m_rvalid && m_rlast && m_rresp != 2'd0;", "a_e_rresp"),
+    ("bell-error", "head_to[who(3'(i), me)] <= g_c[i][47:24]; else e_bell <= 1'b1;", "head_to[who(3'(i), me)] <= g_c[i][47:24];", "a_e_bell"),
+    ("stuck", "if (how_long[p] == 2'd2) e_stuck <= 1'b1;", "if (how_long[p] == 2'd3) e_stuck <= 1'b1;", "a_e_stuck"),
+    ("stuck-soon", "if (how_long[p] == 2'd2) e_stuck <= 1'b1;", "if (how_long[p] == 2'd1) e_stuck <= 1'b1;", "a_e_stuck_only"),
+    ("n-line", "n_line <= !clear && x_v && !x_header && moves;", "n_line <= !clear && x_v && !x_header;", "a_n_line"),
+    ("n-message", "n_message <= 1'b1; moves_on[v_p] <= 1'b1;", "n_message <= v_last; moves_on[v_p] <= 1'b1;", "a_n_message"),
+    ("n-reread", "ep_now[v_p] <= !ep_now[v_p]; n_reread <= 1'b1;", "ep_now[v_p] <= !ep_now[v_p]; n_reread <= v_last;", "a_n_reread")]:
+    fault("recv-more", _name, R, _old, _new, _exp, mode="bmc", depth=40, engine=BMC)
+
 job("exchange-ind", top="exchange_ind", files=[X + "fnxs_exchange.sv", P + "exchange_stubs.sv", P + "exchange_ind.sv"], read="read_slang --threads 1 --top exchange_ind", mode="prove", stubs=True,
     depth=2, engine="smtbmc --keep-going bitwuzla")
 E = "fnxs_exchange.sv"
@@ -215,6 +230,15 @@ for _ms, _ln in [(5, 5), (10, 5), (10, 0), (5, 10), (10, 10), (9, 6)]:     # mes
 job("recv-clean", **RT, defs={"MS": 10, "LN": 5}, mode="bmc", depth=40, only=["a_clean"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
 job("recv-tcover", **RT, defs={"COVER": 1, "MS": 10, "LN": 5, "TV": 8, "TN": 60}, without=["a_*"], mode="cover", depth=69, engine=BMC, timeout=3600)
 JOBS.append({**[j for j in JOBS if j["name"] == "exchange-ind"][0], "name": "exchange-ind-cover", "mode": "cover", "depth": 24, "engine": BMC, "defs": {"COVER": 1}, "without": ["a_*", "i_*"]})
+SEV = dict(top="send_ev", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ev.sv"], read="read_slang --threads 1 --top send_ev")
+job("send-ev", **SEV, mode="prove", depth=4, engine=BMC)
+job("send-w-free", **SEV, defs={"STALL": 1}, mode="bmc", depth=30, engine=BMC)          # from the reset: the first address is never taken
+job("send-w-cover", **SEV, defs={"STALL": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC)
+fault("send-ev", "bresp", S, "e_bresp <= m_bvalid && m_bresp != 2'd0;", "e_bresp <= m_bvalid && m_bresp == 2'd3;", "a_e_bresp", mode="bmc", depth=5, engine=BMC)
+fault("send-ev", "n-line", S, "n_line <= buf_en && !clear;", "n_line <= g_line && !clear;", "a_n_line", mode="bmc", depth=26, engine=BMC)
+fault("send-ev", "n-bell", S, "n_bell <= 1'b1;", "n_bell <= again[e_p];", "a_n_bell", mode="bmc", depth=12, engine=BMC)
+fault("send-ev", "head-quarter", S, "to_ring <= to_ring | (head_behind & active);", "", "a_head_asked", mode="bmc", depth=8, engine=BMC)
+fault("send-w-free", "w-waits", S, "if (!g_v || (moves && g_last)) begin\n        g_v <= fw != fr;", "if (!g_v || (moves && g_last)) begin\n        g_v <= fw != fr && !m_awvalid;", "a_w_free", mode="bmc", depth=30, engine=BMC)
 job("send-again", top="send_again", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_again.sv"], read="read_slang --threads 1 --top send_again", mode="prove", depth=2, engine=BMC)
 ST = dict(top="send_time", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_time.sv"], read="read_slang --threads 1 --top send_time")
 job("send-time", **ST, mode="bmc", depth=82, options="skip 81\n", engine="smtbmc --nopresat bitwuzla", timeout=3600)

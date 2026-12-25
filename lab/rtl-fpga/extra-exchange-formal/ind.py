@@ -168,8 +168,10 @@ def main():
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
         groups.setdefault(m[2] if each else bare(m[2]), []).append(int(m[1]))
     wanted = {g: i for g, i in groups.items() if len(a) == 1 or any(re.search(x, g) for x in a[1:])}
-    # what is proved is kept, by the hash of the whole model: a run that stopped goes on from where it was; any change of the design starts again
-    cache = R.BUILD / "cache" / f"{hashlib.sha256(smt2.read_bytes()).hexdigest()[:32]}-k{k}.tsv"
+    # what is proved is kept, by the hash of the whole model, of this program and of what the job says on the hypotheses (`uses` above all: otherwise two runs with
+    # different `uses` could close a circle between them): a run that stopped goes on from where it was; any change starts again
+    plan = repr([(x, job.get(x)) for x in ("uses", "near", "cases", "local")]).encode()
+    cache = R.BUILD / "cache" / f"{hashlib.sha256(smt2.read_bytes() + plan + Path(__file__).read_bytes()).hexdigest()[:32]}-k{k}.tsv"
     cache.parent.mkdir(exist_ok=True)
     known = dict((x.split("\t")[0], x.split("\t")[1]) for x in cache.read_text().splitlines()) if cache.exists() and not each else {}
     inner = [i for g, v in groups.items() if g.split(".")[-1].startswith("i_") for i in v]

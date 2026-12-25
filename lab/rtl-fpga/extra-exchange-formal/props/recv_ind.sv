@@ -514,4 +514,59 @@ module recv_ind (
     c_ebell: cover (e_bell);
   end
 `endif
+`ifdef MORE
+  // Job recv-more: what does not need new facts inside, with the same i_* properties, proved by the job without this part.
+  // ---- nothing comes out twice: the port has a new line only if one line left `x_q`; that one came from one read of the buffer; every read is of a new place
+  logic q_on, q_o, q_x, q_wait, q_reads, q_moves; logic [BB:0] q_r, q_ak;
+  always_ff @(posedge clk) begin
+    q_on <= on && !rst; q_o <= dut.moves && dut.x_v && !dut.x_header; q_wait <= o_v && !o_ready;
+    q_reads <= dut.d_reads; q_moves <= dut.moves; q_x <= dut.x_v; q_r <= dut.r; q_ak <= ak;
+  end
+  always_comb if (started && q_on) begin
+    a_o_once: assert (!(q_o && q_wait) && o_v == (q_o || q_wait));
+    a_x_once: assert (dut.x_v == (q_moves ? q_reads : q_x));
+    a_r_on: assert (dut.r - q_r <= q_ak - q_r && (!q_reads || dut.r != q_r));
+  end
+  // ---- credits: as many as the header says, then no more until the next header
+  logic [4:0] q_n, q_nc; logic q_took, q_head;
+  always_ff @(posedge clk) begin q_n <= dut.cr_n; q_took <= cred_v && cred_pronto; q_head <= dut.moves && dut.x_v && dut.x_header; q_nc <= dut.x_q[140:136]; end
+  always_comb if (started && q_on) a_cred_count: assert (cred_v == (dut.cr_n != 0) && dut.cr_n == (q_head && q_nc != 0 ? q_nc : q_n - 5'(q_took)));
+  // ---- errors and events
+  logic q_bad; always_ff @(posedge clk) q_bad <= !rst && m_rvalid && m_rresp != 0;
+  always_comb if (started) a_e_rresp: assert (e_rresp == q_bad);
+  logic bad, q_bell;                           // a bell which says it has written beyond the ring, or read beyond what I wrote
+  always_comb begin
+    bad = 1'b0;
+    for (int i = 0; i < 8; i++)
+      if (dut.g_val[i] && ((dut.g_dc[i] != 0 && dut.g_dc[i] < 24'h800000 && dut.g_oc[i] > ring_size) || (dut.g_dl[i] != 0 && dut.g_dl[i] < 24'h800000 && dut.g_dl[i] > dut.g_ol[i]))) bad = 1'b1;
+  end
+  always_ff @(posedge clk) q_bell <= on && !rst && dut.gs == 2'd2 && bad;
+  always_comb if (started) a_e_bell: assert (e_bell == q_bell);
+  logic [8:0] q_ep; logic [8:0][23:0] q_hf; always_ff @(posedge clk) begin q_ep <= dut.ep_now; q_hf <= head_from; end
+  always_comb if (started) begin
+    a_n_line: assert (n_line == (q_on && q_o));
+    if (q_on) a_n_reread: assert (n_reread == (dut.ep_now != q_ep));
+    if (q_on) a_n_message: assert (n_message || head_from == q_hf);
+  end
+  // ---- error 6: wp has been reading again for a time between 2 and 3 turns of the timer without moving on
+  localparam int BS = 18;                    // as in the module
+  logic [BS+1:0] c; logic hit, q_hit;          // c: cycles since then, stops at the top; hit: already said
+  wire hits = dut.timer == '1 && dut.rereading[wp] && dut.how_long[wp] == 2'd2 && !dut.moves_on[wp] && !dut.clear;
+  always_ff @(posedge clk) begin
+    c <= !dut.rereading[wp] || dut.moves_on[wp] || dut.clear ? '0 : c == '1 ? c : c + 1'b1;
+    hit <= dut.rereading[wp] && !dut.moves_on[wp] && !dut.clear && (hit || hits); q_hit <= hits;
+  end
+  logic any, q_any;
+  always_comb begin any = 1'b0; for (int p = 0; p < 9; p++) if (dut.timer == '1 && dut.rereading[p] && dut.how_long[p] == 2'd2 && !dut.moves_on[p] && !dut.clear) any = 1'b1; end
+  always_ff @(posedge clk) q_any <= any;
+  wire [BS+2:0] t_all = {1'b0, dut.how_long[wp], dut.timer};
+  always_comb if (started) begin
+    if (!dut.rereading[wp]) i_stk0: assert (dut.how_long[wp] == 0 && c == 0 && !hit);
+    if (dut.rereading[wp]) i_stk1: assert (dut.how_long[wp] <= 2'd2 && (BS+3)'(c) + ((BS+3)'(1) << BS) > t_all && (hit || (BS+3)'(c) <= t_all));
+    if (hits) a_stuck_not_before: assert (c >= (BS+2)'(2) << BS);
+    if (c >= (BS+2)'(3) << BS) a_stuck_not_after: assert (hit);
+    if (q_hit) a_e_stuck: assert (e_stuck);
+    a_e_stuck_only: assert (!e_stuck || q_any);
+  end
+`endif
 endmodule

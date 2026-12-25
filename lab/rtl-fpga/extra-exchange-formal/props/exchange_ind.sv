@@ -26,7 +26,7 @@ module exchange_ind (
   wire [584:0] rx_l = {rx_corsa, rx_lotto, rx_k, rx_riga, rx_ultima, rx_d};
   always_comb begin
     if (dut.self_v) assume (s_v && self_l == s_l);
-    if (started && !p_on) assume (!dut.m_tx_ready && !dut.m_cr_ready && !dut.o_v && !dut.rc_v);      // cleared
+    if (started && !p_on) assume (!dut.m_tx_ready && !dut.o_v && !dut.rc_v);      // cleared (a credit can be taken already in the first cycle on)
     if (!dut.on) assume (!dut.m_cr_ready);                                                          // a_cr_off
     if (dut.quiet_m) assume (!dut.on); if (dut.quiet_r) assume (!dut.on);
     if (started && p_quiet && !dut.on && !p_on) assume (dut.quiet_m && dut.quiet_r);                                           // a_quiet_stays
