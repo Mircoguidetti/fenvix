@@ -146,7 +146,7 @@ module tb;
         $finish;
       end
     end
-    if (cycle > 200000) begin $display("G4: the program did not finish"); $finish; end
+    if (cycle > 40000) begin $display("G4: the program did not finish"); $finish; end
     if (($random(s) & 63) == 0) interrupts <= $random(s);
     if (reset) begin {front_aw_valid, front_w_valid, front_ar_valid, b_ready, r_ready} <= 0; front_busy <= 0; end
     else begin

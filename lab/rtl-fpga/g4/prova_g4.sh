@@ -1,0 +1,68 @@
+#!/bin/bash
+# G4: the generated wrapper against the chip in Verilator, cycle by cycle, on one Rocket of phase 1, with P0 and P1.
+#   1. FIRRTL of the Rocket with its buses on the ports (FnxRocketPorte.scala), then Verilog and FNX-IR (fnx_da_firrtl.py)
+#   2. the wrapper (../g1-g2/genera.py), P0 (prova_slang.py) and P1 (prova_simboli.sh)
+#   3. the same bench (tb_rocket.sv) with: chip (the Verilog of firtool), chip_sync (its two registers with an asynchronous
+#      reset read it at the edge, the text the wrapper is made from), wrapper, late (the wrapper one cycle late,
+#      -DFNXG_RITARDO: it must differ), broken (one bit of
+#      mmio_ar_bits_addr turned over in the cycle 3000 only, put by hand in the wrapper: only the lines of that
+#      cycle must differ (two: a line has the outputs before an edge and after it))
+# The file of each run has one line for each cycle with two hashes of all the outputs: chip, chip_sync and wrapper must have
+# the same file, and the test program must give the value that Python computes (fase1/prova_rocket.py).
+# Before: installa.sh and installa-rocket.sh; pyslang==9.1.0 in $SLANG (default /home/claude/venv-slang).
+# Usage: bash prova_g4.sh WORK small|big      (genera.py takes most of the time: the choice of k of the compiler)
+set -uo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd); G=$HERE/../g1-g2; F1=$HERE/../fase1; mkdir -p "$1"; W=$(cd "$1" && pwd)
+S=${FNX_STRUMENTI:-/home/claude/strumenti}; source "$S/ambiente.sh"; PY=$S/venv/bin/python; ENGINE=$HERE/../fase2/modello/motore.cpp
+case $2 in
+  small) CONFIG=FnxTinyProvaConfig; ROM=rom-prova; D=();;
+  big) CONFIG=FnxDefaultProvaConfig; ROM=rom-prova64; D=(-DGRANDE);;
+  *) echo "small or big"; exit 2;;
+esac
+die() { echo "$*"; exit 1; }
+if [ ! -f "$W/src/chip.fnx" ]; then
+  J=$S/jdk17/jdk-17.0.13+11/bin/java; M=${COURSIER:-$HOME/.cache/coursier}/v1/https/repo1.maven.org/maven2; L=$M/org/scala-lang
+  A=$S/src-rocket/rc/out/rocketchip/6.7.0/assembly.dest/out.jar; mkdir -p "$W/classes"; rm -rf "$W/fir"; mkdir "$W/fir"
+  "$J" -cp "$L/scala-compiler/2.13.12/scala-compiler-2.13.12.jar:$L/scala-library/2.13.12/scala-library-2.13.12.jar:$L/scala-reflect/2.13.12/scala-reflect-2.13.12.jar" \
+    scala.tools.nsc.Main -usejavacp -classpath "$A:$S/src-rocket/fnx-classi" -Xplugin:"$M/org/chipsalliance/chisel-plugin_2.13.12/6.7.0/chisel-plugin_2.13.12-6.7.0.jar" \
+    -Ymacro-annotations -d "$W/classes" "$HERE/FnxRocketPorte.scala" > "$W/scala.log" 2>&1 || die "scala: $W/scala.log"
+  (cd "$S/src-rocket/rc" && PATH=$S/src-dtc/dtc:$PATH FNX_BOOTROM=$S/src-rocket/$ROM/rom.img "$J" -Xmx4g -cp "$A:$S/src-rocket/fnx-classi:$W/classes" \
+    freechips.rocketchip.diplomacy.Main --dir "$W/fir" --top fenvix.FnxRocketPorte --config "fenvix.$CONFIG") > "$W/chisel.log" 2>&1 || die "chisel: $W/chisel.log"
+  "$PY" -I "$HERE/fnx_da_firrtl.py" "$W/fir/FnxRocketPorte.fir" "$W/fir/FnxRocketPorte.anno.json" "$W/src" > "$W/src.log" 2>&1 || die "conversion: $W/src.log"
+fi
+cat "$W/src.log" 2> /dev/null
+[ -f "$W/gen/guscio_FnxRocketPorte.txt" ] || "$PY" -I "$G/genera.py" --top FnxRocketPorte --fnx "$W/src/chip.fnx" --verilog "$W/src/chip_sync.sv" \
+  --senza-confronto -o "$W/gen" > "$W/gen.log" 2>&1 || die "genera.py: $(tail -1 "$W/gen.log" | cut -c1-600)"
+cat "$W/gen/guscio_FnxRocketPorte.txt" | cut -c1-600
+e=0
+"${SLANG:-/home/claude/venv-slang}/bin/python" -I "$HERE/prova_slang.py" FnxRocketPorte "$W/gen/guscio_FnxRocketPorte.sv" | sed 's/^/P0 /' || e=1
+bash "$HERE/prova_simboli.sh" "$W/p1" "$W/gen" > "$W/p1.log" 2>&1 || e=1
+sed 's/^/P1 /' "$W/p1.log"
+WRAPPER=("$W/gen/guscio_FnxRocketPorte.sv" "$W/gen/guscio_FnxRocketPorte.cpp" "$G/guscio_comune.cpp" "$G/nomi.cpp" -CFLAGS "-I$G" -CFLAGS -std=c++17
+         -LDFLAGS "-L$W/p1 -lmotore -Wl,-rpath,$W/p1")
+run() {     # run NAME FILES...
+  local n=$1; shift
+  verilator --binary -j 2 -Wno-fatal -Wno-lint -Wno-style "${D[@]}" --top-module tb -Mdir "$W/obj-$n" "$@" "$HERE/tb_rocket.sv" > "$W/build-$n.log" 2>&1 \
+    || { echo "$n: does not build, $W/build-$n.log"; return 1; }
+  local t0; t0=$(date +%s.%N)
+  "$W/obj-$n/Vtb" "+CYCLES=$W/$n.cycles" > "$W/$n.log" 2>&1
+  echo "$(date +%s.%N) - $t0" | bc > "$W/$n.seconds"
+}
+n=$(grep -oE '^  assign mmio_ar_bits_addr = fnx_n_[0-9]+;' "$W/gen/guscio_FnxRocketPorte.sv" | grep -oE 'fnx_n_[0-9]+')
+sed -E "s/^(  wire \[30:0\] $n = )(.*);/\1(\2) ^ {30'h0, fnx_edges == 3000};/" "$W/gen/guscio_FnxRocketPorte.sv" > "$W/broken.sv"
+cmp -s "$W/broken.sv" "$W/gen/guscio_FnxRocketPorte.sv" && die "the defect could not be put in the wrapper"
+run chip "$W/src/chip.sv" & run chip_sync "$W/src/chip_sync.sv" & wait
+run wrapper "${WRAPPER[@]}" & run late "${WRAPPER[@]}" -CFLAGS -DFNXG_RITARDO & wait
+run broken "$W/broken.sv" "${WRAPPER[@]:1}"
+want=$(cd "$F1" && "$PY" -c 'import sys; sys.path[:0] = [".", "fnxir", "banco"]; import prova_rocket as p; print(f"{p.controllo_atteso():08x}")')
+for n in chip chip_sync wrapper late broken; do
+  d=$(diff "$W/chip.cycles" "$W/$n.cycles" 2> /dev/null | grep -c '^<')
+  echo "$n: $(wc -l < "$W/$n.cycles") cycles, $d with another hash than the chip, $(cut -c1-6 "$W/$n.seconds") s, runs of the program with the right value $(grep -c "^run .*value $want" "$W/$n.log"); $(grep -h '^G4' "$W/$n.log" | cut -c1-90)"
+  case $n in
+    late) [ "$d" -gt 0 ] || { echo "$n: not found"; e=1; };;
+    broken) x=$(diff "$W/chip.cycles" "$W/broken.cycles" | sed -n 's/^< \([0-9]*\) .*/\1/p' | tr '\n' ' '); echo "broken: cycles that differ: $(echo "$x" | cut -c1-60)"
+            [ "$x" = "2999 3000 " ] || [ "$x" = "3000 3001 " ] || { echo "$n: not found, or not in that cycle alone"; e=1; };;
+    *) cmp -s "$W/chip.cycles" "$W/$n.cycles" && [ "$(wc -l < "$W/$n.cycles")" -gt 20000 ] && [ "$(grep -c "^run .*value $want" "$W/$n.log")" -eq 2 ] || { echo "$n: WRONG"; e=1; };;
+  esac
+done
+echo "exit $e"; exit $e
