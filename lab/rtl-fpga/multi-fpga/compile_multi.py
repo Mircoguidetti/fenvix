@@ -12,6 +12,7 @@ loader (`exchange_bound`, with `--transport` cycles of transport): `guaranteed` 
 needs two exchanges more: `cycles_reactive` (ISA-v4.md §5.5).
 """
 import argparse
+import collections
 import concurrent.futures as cf
 import gc
 import json
@@ -40,6 +41,7 @@ from work_folder import front_end, place_jobs, read_part, saved_front, saved_pla
 
 CompileError, CheckFailed = compile_lane.CompileError, compile_lane.CheckFailed
 SHARES = (0.5, 0.35, 0.7, 1)             # how late a word may arrive, as a part of the Vcycle: each one is tried
+PATIENCE = 4                            # times that the limits of the deadlines move without a shorter program
 MARGINS = (200, 60, 15, 0)              # how many cycles before its first reader a delayed SEND may arrive, at most (as in registri4.py)
 HOST = 1                                # cycles in which a test bench makes the inputs from the outputs, at least
 QUEUES = (2, 3, 4)                      # copies of a batch on their way (Q); the loader of the built core stops at 4
@@ -66,12 +68,14 @@ class Options:
 
 # ---------------------------------------------------------------------------------------------------- one FPGA, placed
 def length(part, o, placed, deadline):
-    """cycles of the schedule with these deadlines"""
+    """-> (cycles of the schedule with these deadlines, does its longest chain start with a word that arrives, does it end with one that leaves), or None"""
     s = Search(part, compila4.senza_non_lette(part), placed.div, o, o.exchange, deadline)
     try:
-        return s.attempt(placed.fast, o.rounds).vcpl
+        made = s.attempt(placed.fast, o.rounds)
     except DOES_NOT_FIT:
         return None
+    chain = [made.graph.nodes[n] for n in made.result.chain]                    # from its end
+    return made.vcpl, bool(chain) and made.graph.arrives(chain[-1]), bool(chain) and made.graph.leaves(chain[0])
 
 
 def finish(part, o, placed, deadline, first):
@@ -144,32 +148,69 @@ class Team:
             yield from pool.map(_call, calls)
 
 
-def choose_deadlines(team, o, placed, count):
-    """-> (deadlines of the shortest program found, its length, what was tried). The first try has no deadline at all"""
-    behinds, live = [x.behind for x in placed.values()], sorted(placed)
-    aim, tried, seen = max(x.computation for x in placed.values()), [], set()
-    best = None
+class Tries:
+    """the schedules made with several choices of deadlines: `best` (cycles, deadlines, answers of `length`), and `all`, what was tried, for people"""
 
-    def attempt(deadline, what):
-        nonlocal best
+    def __init__(self, team, o, placed):
+        self.team, self.o, self.placed, self.live = team, o, placed, sorted(placed)
+        self.best, self.all, self.seen = None, [], set()
+
+    def attempt(self, deadline, **what):
+        """-> the answers of `length`, None when one FPGA has no schedule or when these deadlines have been tried already"""
         key = tuple(sorted(deadline.items()))
-        if key in seen:
-            return
-        seen.add(key)
-        cycles = list(team.run(length, [(p, (o, placed[p], deadline)) for p in live]))
+        if key in self.seen:
+            return None
+        self.seen.add(key)
+        answers = list(self.team.run(length, [(p, (self.o, self.placed[p], deadline)) for p in self.live]))
+        cycles = [x and x[0] for x in answers]
         worst = None if None in cycles else max(cycles)
-        tried.append(dict(what, cycles=worst, per_fpga=cycles))
-        if worst is not None and (best is None or worst < best[1]):
-            best = deadline, worst
-    words = {w: 0 for b in behinds for _i, w in b.arriving}
-    attempt(words, dict(share=0))
-    if best is None or best[1] > aim:                       # otherwise the exchange is hidden already
-        aim = deadlines.shortest(behinds, aim, best[1] if best else aim + o.exchange + o.L)
+        self.all.append(dict(what, cycles=worst, per_fpga=cycles))
+        if worst is None:
+            return None
+        if self.best is None or worst < self.best[0]:
+            self.best = worst, deadline, answers
+        return answers
+
+
+def choose_deadlines(team, o, placed, count, move):
+    """-> (deadlines of the shortest program found, its length, what was tried). The first try has no deadline at all; then a word may arrive as late as the
+    work behind it allows, but never after a part of the Vcycle; then, with `move`, this limit moves FPGA by FPGA, as long as the exchange makes the
+    Vcycle longer"""
+    tries = Tries(team, o, placed)
+    behinds, low = [placed[p].behind for p in tries.live], max(x.computation for x in placed.values())
+    tries.attempt({w: 0 for b in behinds for _i, w in b.arriving}, share=0)
+    if tries.best is None or tries.best[0] > low:           # otherwise the exchange is hidden already
+        aim, part = deadlines.shortest(behinds, low, tries.best[0] if tries.best else low + o.exchange + o.L), 0
         for share in o.shares:
-            attempt(deadlines.levels(deadlines.latest(behinds, aim, share)[0], count), dict(share=share, aim=aim))
-    if best is None:
-        raise CompileError('no schedule with any deadline: ' + json.dumps(tried))
-    return *best, tried
+            before = tries.best
+            tries.attempt(deadlines.levels(deadlines.latest(behinds, aim, share)[0], count), share=share, aim=aim)
+            part = share if tries.best is not before else part
+        if part and move:
+            move_limits(tries, behinds, int(aim * part), aim, count)
+    if tries.best is None:
+        raise CompileError('no schedule with any deadline: ' + json.dumps(tries.all))
+    return tries.best[1], tries.best[0], tries.all
+
+
+def move_limits(tries, behinds, limit, aim, count):
+    """an FPGA whose longest chain ends in a word for another one may send it later; one whose longest chain starts from a word that arrives gets its words
+    earlier: each time by the cycles that are too many"""
+    owner = {w: p for p, b in zip(tries.live, behinds) for _i, w in b.leaving}
+    readers = collections.defaultdict(set)
+    for p, b in zip(tries.live, behinds):
+        for _i, w in b.arriving:
+            readers[w].add(p)
+    later, earlier = dict.fromkeys(tries.live, 0), dict.fromkeys(tries.live, 0)
+    answers, still = tries.best[2], 0
+    while answers and tries.best[0] > aim and still < PATIENCE:
+        for p, (cycles, arrives, leaves) in zip(tries.live, answers):
+            step = max(0, cycles - aim) // (1 + (arrives and leaves))
+            later[p] += step * leaves
+            earlier[p] += step * arrives
+        caps = {w: limit + later[owner[w]] - max(earlier[p] for p in some) for w, some in readers.items()}
+        before = tries.best
+        answers = tries.attempt(deadlines.grouped(deadlines.latest(behinds, aim, caps=caps)[0], owner, count), aim=aim, later=list(later.values()), earlier=list(earlier.values()))
+        still = 0 if tries.best is not before else still + 1
 
 
 def needed(loader):
@@ -228,13 +269,13 @@ def assemble(parts, F, deadline, o):
     return doc, words, data, p, facts
 
 
-def build(team, F, o, count, made, first, refused, tell):
+def build(team, F, o, count, move, made, first, refused, tell):
     """with at most `count` deadlines -> ({FPGA: Placed}, deadlines, what was tried, parts, *what `assemble` gives)"""
     left = {p: list(x) for p, x in made.items()}
     while True:
         placed = {p: x[0] for p, x in left.items()}
-        deadline, _cycles, tried = choose_deadlines(team, o, placed, count)
-        tell(f'{count} levels, deadlines: {[(t.get("share"), t["cycles"]) for t in tried]}')
+        deadline, _cycles, tried = choose_deadlines(team, o, placed, count, move)
+        tell(f'{count} levels, deadlines: {[(t.get("share", "moved"), t["cycles"]) for t in tried]}')
         parts = list(team.run(finish, [(p, (o, placed[p], deadline, first)) for p in placed]))
         bad = {p: x for p, x in zip(placed, parts) if isinstance(x, str)}
         if not bad:
@@ -268,9 +309,10 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
             raise CompileError(f'FPGA {p}: no seed fits: {refused}')
         made[p].sort(key=lambda x: (x.computation, x.seed))
     best, why = None, None
-    for count in sorted({o.levels, min(o.levels, 3), 1}, reverse=True):      # fewer batches when the many do not fit in the Vcycle, or the registers
+    ways = [(count, move) for count in sorted({o.levels, min(o.levels, 3), 1}, reverse=True) for move in (True, False)]
+    for count, move in ways:                                # fewer batches when the many do not fit in the Vcycle, or the registers
         try:
-            new = build(team, F, o, count, made, first, refused, tell)
+            new = build(team, F, o, count, move, made, first, refused, tell)
         except CompileError as e:
             tell(f'{count} levels: {e}')
             why = why or e

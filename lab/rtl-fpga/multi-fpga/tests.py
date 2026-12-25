@@ -370,7 +370,9 @@ def dense(seed, n, depth):
 # cases of `rules` with a length measured once, by hand: ((circuit, its arguments), FPGAs, cores, X, cycles, how many of them are there only for the batches)
 KNOWN = {1: ((ring, 64), 1, (8, 4), 5, 32, 3),              # the engine wants 32 cycles to collect and deliver, the computation 29
          2: ((dense, 229, 64, 4), 8, (2, 2), 20, 58, 0),     # with 7 deadlines there are too many batches (66 cycles), with 3 there are not
-         10: ((dense, 34, 64, 2), 8, (2, 2), 20, 50, 6)}     # 6 cycles more for the batches are better than fewer deadlines (60)
+         10: ((dense, 34, 64, 2), 8, (2, 2), 20, 45, 0),     # with one limit for all the FPGAs 50 cycles, 6 of them for the batches
+         12: ((dense, 126, 64, 4), 8, (2, 2), 20, 55, 4),    # 4 cycles more for the batches are better than fewer deadlines (57)
+         13: ((dense, 158, 64, 4), 8, (2, 2), 20, 56, 0)}    # with a limit for each FPGA the batches make it longer (61, 6 of them for the batches)
 # more cases of `rules`: circuit, cycles with the lane chosen by both schedulers, cycles with the one of the lane compiler alone
 LANES = {6: (69, 59, 71), 7: (9, 61, 71), 8: (13, 60, 60),   # in the third the native choice alone gives 65
          9: (72, 72, 72)}                                   # here an FPGA is shorter without the lane: with it, 75
@@ -412,6 +414,22 @@ def rules_case(seed):
         raise Different(f'levels: {d} -> {new}, {n} levels')
     if n > 1 and any(new[w] != top for w in d if d[w] == top):
         raise Different(f'levels: the latest deadline is lost: {d} -> {new}')
+    caps = [r.randrange(cycles) for _ in range(count)]
+    found = [x for x in itertools.product(*(range(c + 1) for c in caps)) if good(x, cycles)]
+    got, fits = deadlines.latest([Fake()], cycles, caps=dict(enumerate(caps)))
+    same('do the deadlines under a limit for each word fit', fits, bool(found))
+    if fits:
+        same('the latest deadlines under a limit for each word', tuple(got[w] for w in range(count)), tuple(map(max, zip(*found))))
+    owner = {w: r.randrange(2) for w in d}
+    new = deadlines.grouped(d, owner, n)
+    for p in range(2):
+        mine = {w: v for w, v in d.items() if owner[w] == p}
+        values, lost = sorted(set(mine.values())), sum(v - new[w] for w, v in mine.items())
+        if any(new[w] > v or new[w] not in values for w, v in mine.items()) or len({new[w] for w in mine}) > n or len(values) <= n and lost:
+            raise Different(f'grouped: {d} of {owner} -> {new}, {n} values')
+        if len(values) == n + 1:
+            same('the cheapest two values become one', lost, min((b - a) * sum(v == b for v in mine.values()) for a, b in zip(values, values[1:])))
+            seen['two values become one'] += 1
 
     if seed in KNOWN:
         (make, *args), F, torus, X, *want = KNOWN[seed]

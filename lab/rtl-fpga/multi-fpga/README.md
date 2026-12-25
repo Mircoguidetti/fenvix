@@ -20,6 +20,7 @@ The output is an `isa` = 4 program, or 5 with the lane. It uses `compilatore-v4/
 | `work_folder.py` | what takes long and can be used again (`--work FOLDER`), with what it was made from |
 | `compile_multi.py` | everything together, and the report |
 | `fast_multi.py`, `run_chip.py` | a finished program run fast, against the interpreter of the chip |
+| `github/` | the test on lr10 on free machines: `run.txt` says the jobs, `lr10.sh` is one of them, `table.py` reads their logs and applies the rules |
 | `tests.py`, `faults.py` | the proofs: `python tests.py random`, `spoiled`, `circuit` (Verilator), `rules`, `same`, `files`; `python faults.py` |
 
 In the report: `cycles`, the Vcycle with the exchange inside; `exchange_tolerated`, how long the exchange may be before the engine waits; `exchange_bound` (with
