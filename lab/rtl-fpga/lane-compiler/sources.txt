@@ -19,7 +19,7 @@ c0c90345c714f6df40d5afc1a52d9a7d5f58aefdffc627acc1a37ebf88514992  lab/rtl-fpga/c
 a740ba0173715d4a2125246e5fd23548160d6d7e7590ed84dd986b82fe07c611  lab/rtl-fpga/compilatore-v4/prove.py
 0ccda79df8996cc415c4ef8afc5bae7037d501af803368ab49b769c898868ee7  lab/rtl-fpga/compilatore-v4/registri4.py
 0aa0718362267bf7f95e449de9468000a2f362796a615443c08b4a4ec0db0524  lab/rtl-fpga/compilatore-v4/tempi.py
-f396fe9c4704de45f90fc1a005942969c7e5c419f7ebc67024a50e6d8f3ce7bd  lab/rtl-fpga/core-v4/modello/carica4.py
+0112af72f724e5c8527a883ecdea500bd74a541a77711180619f029f5df3326d  lab/rtl-fpga/core-v4/modello/carica4.py
 3fce0c844d8f27b73ad489a43af536e4b8d70fd2ae2b281ca94b4fa93371cd1a  lab/rtl-fpga/corsia-calendario/calendario_corsia.py
 9c83dc95f4f7e59d0164c0bdc53ae42aac6bab67dfdc693d44618d2ca1667e1f  lab/rtl-fpga/corsia-calendario/registri/calendario_vincolato.py
 8ee225bd1e80a567ce7e295c56ec94cada58489115e23a819b25353011657a62  lab/rtl-fpga/corsia-calendario/registri/corsia.v

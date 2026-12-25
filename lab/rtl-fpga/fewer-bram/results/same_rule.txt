@@ -1,0 +1,17 @@
+12 runs with the clocks of 24/12 and 8820 of the tests in the format of that day: 0 read in another way
+34 runs in the format of today: 1 read in another way
+  before: corsa partita il 2026-12-24T18:00:00Z (UTC), commit=0123456789ab
+letto dalla corsa: la build si è fermata al tempo massimo
+NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). Non si rilancia la sintesi: decide Claude con gstack
+  now:    commit=0123456789ab
+letto dalla corsa: la build si è fermata al tempo massimo
+NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). I clock sono di un altro circuito, e si leggono solo nella riga FNX|regola|finale. Non si rilancia la sintesi: decide Claude con gstack
+
+the answer for the clocks of 24/12:
+corsa partita il 2026-12-24T18:00:00Z (UTC), commit=0123456789ab
+letto dalla corsa: riga finale, post_route.VIOLATED: collegato tutto
+regola del 95 %: 100.00 %, conto severo 103.70 %
+V4: si tiene il core v4
+conto usato: 0 sintesi rifatte dopo la prima andata male, questa compresa (si cambia con il numero in fondo al comando)
+clock vero di questa v4: 229.9 MHz, per pezzi di oggi
+almeno 140 MHz: bastano per 3 volte Verilator con i numeri di oggi

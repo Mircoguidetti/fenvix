@@ -23,7 +23,8 @@ module fnx4_core #(
   parameter bit MEM = 1,         // 0: core senza memoria (il caricatore rifiuta LLD e LST su un core così)
   parameter int P = 4096,        // parole di programma
   parameter int CP = 256,        // posti di cassetta (due copie l'uno)
-  parameter int XF = 512         // posti nella coda degli XSEND
+  parameter int XF = 512,        // posti nella coda degli XSEND
+  parameter CAS_STYLE = "block"  // the mailbox: "block" in half a block RAM, "distributed" in the LUTs. Same cycles, same values
 ) (
   input  logic        clk,
   // dalla macchina
@@ -211,7 +212,7 @@ module fnx4_core #(
   localparam int RIGHE = (W + 3) / 4;
   localparam int RB = (RIGHE > 1) ? $clog2(RIGHE) : 1;
   (* ram_style = "ultra" *) logic [63:0] mem [0:RIGHE-1] /*verilator public_flat_rw*/;
-  logic [15:0] cas [0:2*CP-1] /*verilator public_flat_rw*/;
+  (* ram_style = CAS_STYLE *) logic [15:0] cas [0:2*CP-1] /*verilator public_flat_rw*/;
   wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0];            // base + V[a] (< W in un programma valido)
   logic [15:0] mem_q, cas_q;
 

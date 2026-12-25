@@ -1,6 +1,6 @@
 # Aggiunta al piano: la misura con tutti i 97 core al lavoro (25/12/2026)
 
-**Sì, si può aggiungere senza toccare il numero di prima e senza alzare il massimo.** Dopo le 5 corse finali, con la macchina già accesa, Verilator esegue anche il programma che fa lavorare tutti i 97 core. In più circa 19 minuti e 1,21 € (STIMATI); il massimo resta 22,39 €. La misura non è ancora partita: queste regole sono scritte prima.
+**Sì, si può aggiungere senza toccare il numero di prima e senza alzare il massimo.** Dopo le 5 corse finali, con la macchina già accesa, Verilator esegue anche il programma che fa lavorare tutti i 97 core. In più circa 19 minuti e 1,21 € (STIMATI); il massimo resta 22,39 €. Queste regole sono scritte prima della misura. **Misura fatta il 25/12:** 19,42 kHz con tutti i core contro 19,96, mediana delle coppie −2,2%, "non deciso" (`RISULTATI-MISURA.md`).
 
 **Cosa vendiamo e a chi:** ore di simulazione di chip più veloci di Verilator, ad aziende che fanno chip e oggi usano Verilator. Qui si misura solo Verilator.
 
