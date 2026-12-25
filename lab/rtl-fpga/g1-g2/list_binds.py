@@ -48,7 +48,8 @@ def inside(n):
 
 
 def plain(text):
-    """the text with comments and strings blanked, same length and lines"""
+    """the text with comments and strings blanked, same length and lines. The files are read as latin-1: one character for each byte,
+    as Verilator counts the columns"""
     return HIDDEN.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
 
 
@@ -92,7 +93,7 @@ class Bench:
         # the names of the packages and of the text outside the modules: the bench has them with the wrapper too
         self.outside = set()
         for f in {os.path.realpath(x) for x in self.files.values() if os.path.isfile(x)}:
-            t = plain(open(f, errors='surrogateescape').read())
+            t = plain(open(f, encoding='latin-1').read())
             for x in re.finditer(r'\bpackage\b.*?\bendpackage\b', t, re.S):
                 self.outside |= set(re.findall(r'[A-Za-z_][\w$]*', x.group(0)))
             for kind in ('package', 'module', 'interface', 'program', 'class'):
@@ -106,9 +107,13 @@ class Bench:
         line, column = start.split(':')
         return os.path.realpath(self.files[f]), int(line), int(column)
 
-    def below(self, cell):
-        """the modules that the instance adds"""
-        got, todo = {}, [cell.get('modp')]
+    def name(self, cell):
+        """the name of its module in the text: `sized`, not `sized__W8`"""
+        return (self.modules.get(cell.get('modp')) or {}).get('origName') or cell.get('modName')
+
+    def below(self, cells):
+        """the modules that the instances add: a bind in a module with more sizes adds one for each size"""
+        got, todo = {}, [c.get('modp') for c in cells]
         while todo:
             m = self.modules.get(todo.pop())
             if m and m['addr'] not in got:
@@ -116,22 +121,22 @@ class Bench:
                 todo += [c.get('modp') for c in inside(m) if c.get('type') == 'CELL']
         return got
 
+    def assertions(self, n):
+        """{(file, line)} of the assertions in the tree under n. A `cover` is not in the tree"""
+        return {self.place(x)[:2] for x in inside(n) if x.get('type') == 'TEXT' and 'ASSERT_CTL_ON' in x.get('text', '')}
+
     def asserted(self, m, text):
-        """[(kind, label, file, line)] of the module m: the ones of its text (`expanded`), and the ones that only the tree has. Verilator
-        writes a test of ASSERT_CTL_ON at the place of each assertion, but nothing for a `cover`"""
+        """[(kind, label, file, line)] of the module m: the ones of its text (`expanded`), and the ones that only the tree has"""
         got = list(text.get(m['origName'], ()))
         lines = {x[2:] for x in got}
-        for x in inside(m):
-            if x.get('type') == 'TEXT' and 'ASSERT_CTL_ON' in x.get('text', '') and self.place(x)[:2] not in lines:
-                lines.add(self.place(x)[:2])
-                got.append(('assertion', '(only in the tree of Verilator)', *self.place(x)[:2]))
+        got += [('assertion', '(only in the tree of Verilator)', *x) for x in sorted(self.assertions(m) - lines)]
         if m['origName'] not in text:
             got.append(('NOT FOUND:', f'the text of {m["origName"]}, its `cover` are not in this list,', *self.place(m)[:2]))
         return got
 
-    def reads_added(self, cell, gone):
-        """what the instance reads in the modules `gone`, that binds taken away have added: without them the name can reach something else"""
-        mine = self.below(cell)
+    def reads_added(self, cells, gone):
+        """what the instances read in the modules `gone`, that binds taken away have added: without them the name can reach something else"""
+        mine = self.below(cells)
         for b in mine.values():
             for x in inside(b):
                 if x.get('type') in ('VARXREF', 'FUNCREF', 'TASKREF'):
@@ -148,18 +153,21 @@ class Bench:
         m, v = self.owner[x]
         if m['addr'] not in self.chip or m['origName'] == self.tops[0]['origName'] and v.get('varType') == 'PORT':
             return None
-        # an instance that a bind has added, and what is in it, is not the chip
+        # an instance that a bind has added, and what is in it, is not the chip (`vif = dut.i`: the variable of the interface is in the chip)
+        if v.get('varType') == 'IFACEREF' and any(b is m and c['name'] == v.get('name') for x in self.binds.values() for b, c in x):
+            return None
         return f'{n.get("dotted")}.{n.get("name")}'
 
     def why_removed(self, m, cell):
         reads = [x for p in cell.get('pinsp', []) for x in inside(p) if x.get('type') in ('VARREF', 'VARXREF', 'FUNCREF', 'METHODCALL')]
-        got = []
+        # with the wrapper that module is not there, and Verilator says nothing
+        got = [] if m['origName'] == self.tops[0]['origName'] else [f'it is on {m["origName"]}, inside the chip']
         for x in reads:
             v = self.owner.get(x.get('varp'), (None, {}))[1]
             port = m['origName'] == self.tops[0]['origName'] and x['type'] == 'VARREF' and v.get('varType') == 'PORT'
             if not port:
                 got.append(f'it is connected to {m["origName"]}.{x.get("name")}, inside the chip')
-        for b in self.below(cell).values():
+        for b in self.below([cell]).values():
             got += [f'{b["origName"]} reads {w}, inside the chip' for x in inside(b) if x.get('type') in ('VARXREF', 'FUNCREF', 'TASKREF')
                     for w in [self.in_chip(x)] if w]
         return '; '.join(dict.fromkeys(got))
@@ -194,7 +202,7 @@ class Bench:
     def labels(self, m):
         """the names of the enums declared in the text of the module m: in the tree they are not under the module"""
         f, line, column = self.place(m)
-        text = plain(open(f, errors='surrogateescape').read())
+        text = plain(open(f, encoding='latin-1').read())
         at = sum(len(x) + 1 for x in text.split('\n')[:line - 1]) + column - 1
         end = re.compile(r'\bend(?:module|interface|program)\b').search(text, at)
         last = text.count('\n', 0, end.start()) + 1 if end else 1 << 30
@@ -215,6 +223,8 @@ class Bench:
                         got.pop()
                     else:
                         got.append(None)
+                elif x.get('type') == 'CELL' and x['name'].startswith('__VdummyInstOf'):
+                    pass        # of Verilator, for an interface with no instance
                 elif x is not n and x.get('type') in apart:
                     later.append((x, f'{path}.{x.get("name")}'))
                 else:
@@ -234,7 +244,7 @@ class Bench:
 
     def still_there(self):
         """the hierarchical names of the bench into the chip that are not in what a bind adds"""
-        bound = {a for x in self.binds.values() for _m, c in x for a in self.below(c)}
+        bound = {a for x in self.binds.values() for _m, c in x for a in self.below([c])}
         got = {}
         for a, m in self.modules.items():
             if a not in self.chip and a not in bound:
@@ -260,10 +270,12 @@ def expanded(files, options):
             line += 1
         places.append((f, line))
         clean.append(x)
-    t, got = plain('\n'.join(clean)), {}
+    t, got = re.sub(r'\bvirtual\s+interface\b', lambda x: re.sub(r'\S', ' ', x.group(0)), plain('\n'.join(clean))), {}
     for m in re.finditer(r'\b(?:macro)?(module|interface|program|checker)\s+(?:automatic\s+|static\s+)?(\\\S+|[A-Za-z_][\w$]*)', t):
         end = re.compile(rf'\bend{m.group(1)}\b').search(t, m.end())
         name = m.group(2).removeprefix('\\')
+        if name == 'class':         # interface class
+            continue
         got.setdefault(name, [])
         for x in ASSERTION.finditer(t, m.end(), end.start() if end else len(t)):
             got[name].append((x.group(2) + (' property' if (x.group(3) or '').strip() == 'property' else ''), x.group(1) or '(no name)',
@@ -276,7 +288,7 @@ def statement(text, line, column, name):
     t = plain(text)
     at = sum(len(x) + 1 for x in t.split('\n')[:line - 1]) + column - 1
     if not t.startswith((name, '\\' + name), at):
-        raise BindError(f'line {line}: the bind of {name} comes from a macro, take it away by hand')
+        raise BindError(f'line {line}: the bind of {name} comes from a macro (or its line has letters with accents), take it away by hand')
     start = max((m.start() for m in re.finditer(r'(?<![\w$`])bind\b', t[:at])), default=-1)
     end = t.find(';', at)
     if start < 0 or ';' in t[start:at] or end < 0 or '`' in t[start:end]:
@@ -308,24 +320,24 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         why = '; '.join(dict.fromkeys(w for w in (bench.why_removed(*x) for x in bench.binds[loc]) if w))
         if not why and m['addr'] in {x['addr'] for x in bench.tops}:
             if f not in texts:
-                texts[f] = open(f, errors='surrogateescape').read()
+                texts[f] = open(f, encoding='latin-1').read()
             start, end = statement(texts[f], line, column, cell['origName'])
             why = bench.constants_read(m, cell, texts[f][start:end], same_statement(bench, f, texts[f], (start, end)))
-        rows.append([f, line, column, m['origName'], cell, why])
+        rows.append([f, line, column, m['origName'], cell, why, [c for _m, c in bench.binds[loc]]])
     for r in rows:
         if r[0] not in texts:
-            texts[r[0]] = open(r[0], errors='surrogateescape').read()
+            texts[r[0]] = open(r[0], encoding='latin-1').read()
     more = True
     while more:         # taking one away can take others with it
-        more, gone = False, {a for r in rows if r[5] for a in bench.below(r[4]) if bench.modules[a]['type'] not in ('PACKAGE', 'CLASS')}
-        for f, line, column, _m, cell, why in rows:
+        more, gone = False, {a for r in rows if r[5] for a in bench.below(r[6]) if bench.modules[a]['type'] not in ('PACKAGE', 'CLASS')}
+        for f, line, column, _m, cell, why, _cells in rows:
             if why:
                 cut.setdefault(f, set()).add(statement(texts[f], line, column, cell['origName']))
         for r in rows:
-            f, line, column, _m, cell, why = r
+            f, line, column, _m, cell, why, cells = r
             if why:
                 continue
-            r[5] = bench.reads_added(cell, gone)
+            r[5] = bench.reads_added(cells, gone)
             if not r[5] and f in cut:       # one statement can add more instances: they go away together
                 try:
                     same = statement(texts[f], line, column, cell['origName']) in cut[f]
@@ -345,20 +357,22 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         new[f] = os.path.join(out, os.path.basename(f))
         if new[f] in list(new.values())[:-1] or os.path.realpath(new[f]) == f:
             raise BindError(f'{new[f]}: two files of the bench with this name, or the bench itself')
-        with open(new[f], 'w', errors='surrogateescape') as fh:
+        with open(new[f], 'w', encoding='latin-1') as fh:
             fh.write(t)
     # Verilator finds some modules by itself (-y): their files are only in the tree
     lines, written = [], expanded([*chip, *files], options)
-    for m in {a: x for r in rows for a, x in bench.below(r[4]).items() if x['type'] not in ('PACKAGE', 'CLASS')}.values():
-        if m['origName'] not in written:
-            try:
-                written = {**expanded([bench.place(m)[0]], options), **written}
-            except BindError:
-                pass        # its assertions come from the tree, with a message (`asserted`)
-    for f, line, _c, m, cell, why in sorted(rows, key=lambda x: x[:3]):
-        lines.append(f'{"REMOVED" if why else "KEPT"} {f}:{line} bind {m} {cell.get("modName")} {cell["origName"]}' + (f': {why}' if why else ''))
-        lines += [f'    {kind} {label} {g}:{n}' for x in bench.below(cell).values() for kind, label, g, n in bench.asserted(x, written)
-                  if x['type'] not in ('PACKAGE', 'CLASS')]
+    more = {bench.place(x)[0] for r in rows for x in bench.below(r[6]).values() if x['type'] not in ('PACKAGE', 'CLASS') and x['origName'] not in written}
+    if more:            # after the others, as Verilator reads them: with their macros
+        try:
+            written = expanded([*chip, *files, *sorted(more)], options)
+        except BindError:
+            pass        # the assertions come from the tree, with a message (`asserted`)
+    gone = set()
+    for f, line, _c, m, cell, why, cells in sorted(rows, key=lambda x: x[:3]):
+        lines.append(f'{"REMOVED" if why else "KEPT"} {f}:{line} bind {m} {bench.name(cell)} {cell["origName"]}' + (f': {why}' if why else ''))
+        got = dict.fromkeys(y for x in bench.below(cells).values() if x['type'] not in ('PACKAGE', 'CLASS') for y in bench.asserted(x, written))
+        lines += [f'    {kind} {label} {g}:{n}' for kind, label, g, n in got]
+        gone |= {(g, n) for _kind, _label, g, n in got if why}
     lines += [f'STILL THERE {f}:{line} {w}: the bench reads or writes inside the chip, the wrapper does not build with it'
               for (f, line, _c), w in bench.still_there()]
     lines += [f'USE {b} in the place of {a}' for a, b in new.items()]
@@ -368,10 +382,15 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         kept = sorted((r[3], r[4]['origName']) for r in rows if not r[5])
         if sorted((x[0][0]['origName'], x[0][1]['origName']) for x in again.binds.values()) != kept or \
                 any(again.why_removed(*y) for x in again.binds.values() for y in x):
-            raise BindError('the copy of the bench has not the binds of the list')
+            raise BindError('the copy of the bench has not the binds of the list: is one in a file that an `include names with its folder? '
+                            'Take them away by hand')
         (mine, used), (whole, all_of_them) = again.own(), bench.own()
         if mine != whole or not used <= all_of_them:
             raise BindError('the copy of the bench is not the same bench without those binds: take them away by hand')
+        # what the list has not said: an assertion of a function that only those binds call
+        source = {os.path.realpath(y): x for x, y in new.items()}       # the copy has the same lines
+        left = {(source.get(g, g), n) for g, n in again.assertions(again.tree)}
+        lines += [f'GONE TOO with the removed ones: assertion {g}:{n}' for g, n in sorted(bench.assertions(bench.tree) - left - gone)]
     if wrapper:
         r = subprocess.run([V._verilator(), '--lint-only', '--timing', '--assert', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-MODDUP', '--top-module',
                             bench_top, f'-I{out}', *options, *(f'-I{os.path.dirname(f)}' for f in new), *wrapper,

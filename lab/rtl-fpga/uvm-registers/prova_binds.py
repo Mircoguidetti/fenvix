@@ -18,7 +18,7 @@ import list_binds as LB  # noqa: E402
 
 PORTS = ['passes', 'fails', 'seen', 'now', 'held', 'late']
 WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT', 'turned', '', PORTS), ('KEPT', 'logic_out', '', ['comb']),
-        ('KEPT', 'no_ports', '', ['quiet']), ('KEPT', 'no_ports_sub', '', ['quiet']), ('KEPT', 'from_package', '', ['below']),
+        ('KEPT', 'no_ports', '', ['quiet']), ('REMOVED', 'no_ports_sub', 'it is on sub', ['quiet']), ('KEPT', 'from_package', '', ['below']),
         ('KEPT', 'pair_one', '', PORTS), ('KEPT', 'pair_two', '', PORTS),
         ('KEPT', 'many', '', ['only__ports']),
         ('KEPT', 'star_parameter', '', ['under']), ('KEPT', 'an.escaped', '', ['under']),
@@ -77,9 +77,16 @@ def main():
     still = [x for x in LB.run('chip', [chip], [tb], 'tb', ['-DSTILL'], os.path.join(a.work, 'still'), sv) if x.startswith(('STILL THERE', 'DOES NOT'))]
     check([x.split()[0] for x in still] == ['STILL', 'DOES', 'DOES'] and 'dut.a' in still[0] and any('dut.st' in x for x in still[1:]),
           'a read inside the chip out of the binds, and $bits() of a register')
-    added = [x.strip() for x in LB.run('chip', [chip], [os.path.join(B, 'tb_added.sv')], 'tb', ['-y', os.path.join(B, 'lib')], os.path.join(a.work, 'added'), sv)]
+    added = [x.strip() for x in LB.run('chip', [chip], [os.path.join(B, 'tb_added.sv')], 'tb', ['-y', os.path.join(B, 'lib')], os.path.join(a.work, 'added'))]
     labels = [x.split()[-2] for x in added if x.startswith(('assert', 'cover', 'NOT FOUND'))]
-    check(labels == ['in_library', 'seen', 'in_macromodule', 'in_escaped', 'in_timing', 'on_counter', 'on_watch'], f'the assertions of rare modules: {labels}')
+    check(labels == ['in_library', 'seen', 'in_macromodule', 'in_escaped', 'in_timing', 'on_counter', 'on_watch',
+                     'in_all', 'only_wide', 'on_port', 'on_inner', 'in_sub'], f'the assertions of rare modules: {labels}')
+    odd = open(os.path.join(B, 'tb_added.sv')).read().split('\n')
+    place = 1 + next(n for n, x in enumerate(odd) if 'in_function' in x)
+    more = [x for x in added if x.startswith(('GONE', 'STILL', 'USE'))]
+    check(len(more) == 2 and more[1].startswith('GONE TOO') and more[1].endswith(f'tb_added.sv:{place}'), 'an assertion of a function that only a removed one calls')
+    check(any('bind sub alone s: it is on sub, inside the chip' in x for x in added), 'a bind on an inner module goes, also when it is connected to nothing')
+    check([x.split()[5] for x in added if x.startswith('KEPT')] == ['z', 'i'], 'a bind for each size of the chip, and an interface, are kept')
     gone = [x.split(': ')[1] for x in added if x.startswith('REMOVED') and 'may have added' in x]
     check(gone == ['watch reads k.n, which a bind taken away may have added', 'again reads w.clk, which a bind taken away may have added'],
           f'a bind that reads what a bind taken away has added goes away too: {gone}')
