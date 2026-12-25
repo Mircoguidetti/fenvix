@@ -484,7 +484,7 @@ index fbaa0d31bbddb9ea3619752da8aebe7f9009e183..862c2cebe8d7cbab6eec3829ec3b71d7
          h = self.h[INPUT, name]
          self._(L.fnxrt_set_input(self.r, h, to_words(v, words(self.info[h]['w']))))
 diff --git a/lab/rtl-fpga/runtime-host/tests/run_tests.py b/lab/rtl-fpga/runtime-host/tests/run_tests.py
-index 98db70deedd95dd881ccec4e671fd5797bf55d06..55fce71d4208c7d310a5dd4fbeb40388116e9fd6 100644
+index 98db70deedd95dd881ccec4e671fd5797bf55d06..6b985e809f887032dc6d7cb48e19b9146b6c7356 100644
 --- a/lab/rtl-fpga/runtime-host/tests/run_tests.py
 +++ b/lab/rtl-fpga/runtime-host/tests/run_tests.py
 @@ -247,6 +247,43 @@ def check_sequences(a, b):
@@ -531,6 +531,24 @@ index 98db70deedd95dd881ccec4e671fd5797bf55d06..55fce71d4208c7d310a5dd4fbeb40388
  # ---------------------------------------------------------------------------------------------- a chosen circuit
  def counter():
      """r counts the cycles, s sums the inputs; `hit` is true when r = threshold. m reads a registered address"""
+@@ -444,7 +481,7 @@ def check_from_bench():
+             h = L.fnxrt_find(rt.r, lib.STATE, b'r')
+             i = lib.Info()
+             assert h >= 0 and L.fnxrt_info(rt.r, h, C.byref(i)) == 0 and i.name == b'r' and L.fnxrt_condition(rt.r, b'hit') >= 0
+-            for fn in (lambda: rt.read(lib.STATE, 'r'), lambda: rt.deposit([('r', 0, [5])]), lambda: rt.set_input('x', 1), rt.drop, rt.load, rt.snapshot,
++            for fn in (lambda: rt.read(lib.STATE, 'r'), lambda: rt.deposit([('r', 0, [5])]), lambda: rt.image('r', [5]), lambda: rt.set_input('x', 1), rt.drop, rt.load, rt.snapshot,
+                        lambda: rt.restore(f), lambda: rt.save(f, file), lambda: rt.snap_from(file), lambda: rt.set(3)):
+                 p.must_fail(ESTATE, fn)
+             assert rt.run(1)[0] == ESTATE
+@@ -458,7 +495,7 @@ def check_from_bench():
+         L.fnxrt_snap_free(f)
+         p.close()
+         assert n > 30
+-    return f'{n} times 11 functions'
++    return f'{n} times 12 functions'
+ 
+ 
+ def check_conditions():
 @@ -983,11 +1020,12 @@ def check_programs():
                      setattr(s, n, lib.FUNCTIONS[n](lambda *_a: 0))
                  s.read = lib.FUNCTIONS['read'](lambda _x, _f, _a, d, n, _e: C.memset(d, 0, 4 * n) and 0)

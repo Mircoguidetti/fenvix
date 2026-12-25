@@ -208,6 +208,23 @@ index 678f0aa0f8b585a6b51c712119c5beb30607d5fb..da5f075b664ce89d7126e129bf9076f0
      doc, parole = json.loads(json.dumps(doc)), []
      for k in doc['core']:
          w = istruzioni.get((k['fpga'], k['core']), [])
+diff --git a/lab/rtl-fpga/corsia-v4/prove_v5.py b/lab/rtl-fpga/corsia-v4/prove_v5.py
+index 2d5b05d08e71a1acd4173ea8ab2d0d5ef8a2494f..5a4d619c0d2e531524a9588035d013fb6e2a02c1 100644
+--- a/lab/rtl-fpga/corsia-v4/prove_v5.py
++++ b/lab/rtl-fpga/corsia-v4/prove_v5.py
+@@ -784,6 +784,12 @@ def _casi_a_mano(P):
+     assert {r: v for r, v in enumerate(g.V[6]) if v} == {5: 11, 6: 22} and not any(g.C[6]) and m.p.isa == m.p.doc['isa'] == 5
+     m.corsa(1)
+     assert (g.V[0][20], g.V[0][1800]) == (11, 22)
++    # `isa` 105: una memoria con un contenuto iniziale; chi non dice di conoscerlo si ferma
++    doc, ist, dati = a_mano({0: []}, {0: []}, memorie={'m': dict(fpga=0, core=0, base=8, w=16, parole_per_voce=1, profondita=4)})
++    piena = dict(doc, isa=105, derivati=[], loadable=[], immagini={'m': dict(format=None, lsb=0, start=None, end=None, sha256=None, path=None, words=[[1, '1f'], [3, '7']])})
++    assert V5.Macchina(V5.Programma(piena, ist, dati, images=True)).leggi_memoria('m') == [0, 31, 0, 7]
++    for d, images, testo in (piena, False, 'immagine'), (dict(piena, isa=104), True, 1), (dict(doc, isa=105), True, 'missing'):
++        rifiuta(lambda: V5.Programma(d, ist, dati, images=images), testo)     # noqa: B023
+     # la parte della rete comincia a R - Rn, dovunque sia
+     for R, Rn, rd in ((1024, 256, 800), (1024, 512, 512), (512, 64, 511)):
+         m = V5.Macchina(V5.Programma(*a_mano({0: [(0, 'SEND', dict(core=1, rd=rd, a=1))], 1: []}, {0: [(0, 'SEND', dict(core=0, rd=rd, a=5))]},
 diff --git a/lab/rtl-fpga/isa-v4/genera_v4.py b/lab/rtl-fpga/isa-v4/genera_v4.py
 index e353ce50906bfc7705d4594d9dbd2416e2313a3f..2a5c6463abc5540c241513770699f7d6f9836f14 100644
 --- a/lab/rtl-fpga/isa-v4/genera_v4.py
@@ -545,7 +562,7 @@ index 310abc9fb67ab8b63a858a21949f30db4a562ff5..feaf1db8032e3200521e44d559d5006f
           prova_rete, prova_caso]
  
 diff --git a/lab/rtl-fpga/lane-compiler/compile_lane.py b/lab/rtl-fpga/lane-compiler/compile_lane.py
-index a7435ca18286344ec3ef8bb3a191b0d1649892f8..7f6ca467509224e9448fee7bc3730720d443b774 100644
+index a7435ca18286344ec3ef8bb3a191b0d1649892f8..ba7404d61baa6f94c98443a857806d19b3b47f44 100644
 --- a/lab/rtl-fpga/lane-compiler/compile_lane.py
 +++ b/lab/rtl-fpga/lane-compiler/compile_lane.py
 @@ -21,6 +21,7 @@ import fronte
@@ -565,7 +582,7 @@ index a7435ca18286344ec3ef8bb3a191b0d1649892f8..7f6ca467509224e9448fee7bc3730720
 +    p.doc = program_images.attach(p.doc, images, [])
 +    try:
 +        program_images.check(p.doc, f, images, {})
-+        if images and p.doc['isa'] >= 100:
++        if 'immagini' in p.doc:
 +            p.machine = modello_v5.Programma(p.doc, p.words, p.data, images=True) if p.doc['isa'] == 105 else paths.MODEL4.Programma(p.doc, p.words, images=True)
 +    except (program_images.ImagesError, paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
 +        raise CheckFailed(f'first contents of the memories: {e}') from None
@@ -608,6 +625,16 @@ index a7435ca18286344ec3ef8bb3a191b0d1649892f8..7f6ca467509224e9448fee7bc3730720
          p = compile_chip(chip, NX, NY, x.memories_every, x.seeds, not x.no_lane, x.keep_dead_state, tell=lambda s: print(s, flush=True))
          write_files(x.out, p)
      except (CompileError, CheckFailed, search.BrokenCarry, fnx.ErroreFnx, OSError, UnicodeDecodeError) as e:
+diff --git a/lab/rtl-fpga/lane-compiler/equal_changes.txt b/lab/rtl-fpga/lane-compiler/equal_changes.txt
+index 0b09c5125c049a53441bfefe586a6507aee41c87..a0ad3161f5194f4c9831946774bdae9008a7364d 100644
+--- a/lab/rtl-fpga/lane-compiler/equal_changes.txt
++++ b/lab/rtl-fpga/lane-compiler/equal_changes.txt
+@@ -109,3 +109,5 @@ schedule.cpp: else if (!waiting.empty()) t = max(t + 1, get<1>(waiting.top()));
+ graph.py: a.succ.append((b, ((L) - (a.tipo == 'invio')))) # `_cycles` only wants a number over 1; the reference of P1 wants L only from an instruction
+ # without lane that SEND is an error already, whatever its length
+ verify_program.py: return self.doc.get('Sc', 1) # `isa` = 4 has no lane: the SEND is an error already
++# how many of the missing names the message shows
++fast_run.py: raise ValueError(f'load: registers missing: {missing[:6]}')
 diff --git a/lab/rtl-fpga/lane-compiler/fast_run.py b/lab/rtl-fpga/lane-compiler/fast_run.py
 index dcf3e9f1ffe16983484d50899056be341ed58391..72cfe7a74c705cc2579091f96230c36d2add1a31 100644
 --- a/lab/rtl-fpga/lane-compiler/fast_run.py
@@ -624,10 +651,55 @@ index dcf3e9f1ffe16983484d50899056be341ed58391..72cfe7a74c705cc2579091f96230c36d
              x = self.p.registri[name]
              for places in (x['padrone'], *x['copie']):
 diff --git a/lab/rtl-fpga/lane-compiler/tests.py b/lab/rtl-fpga/lane-compiler/tests.py
-index 17bee787f589535116ed3c9b8f958962e03461a1..1b025b58323886351f012b4d6a6bcd7a3ee5dcaf 100644
+index 17bee787f589535116ed3c9b8f958962e03461a1..d87605f19ceea4f4701ed689690295a5d52bc86c 100644
 --- a/lab/rtl-fpga/lane-compiler/tests.py
 +++ b/lab/rtl-fpga/lane-compiler/tests.py
-@@ -188,7 +188,7 @@ def test_refused_before_any_work():
+@@ -21,6 +21,7 @@ import emit_v5
+ import fast_run
+ import fnx
+ import graph as G
++import images as IMAGES
+ import lane_registers
+ import modello_v5 as V5
+ import proofs
+@@ -115,6 +116,36 @@ def test_files_of_a_program_with_the_lane():
+         assert last['vcpl'] == p.vcpl and 'seeds' not in last and len(text.strip().split('\n')) == 3
+ 
+ 
++def test_first_contents_of_the_memories():
++    """`isa` 104 and 105: from the file of the chip to the machines; the words are those of the image"""
++    def build(f):
++        at, rom, unused = f.registro('at', 2, 0), f.memoria('rom', 40, 4, 'rom'), f.memoria('unused', 8, 4, 'unused')
++        f.prossimo(at, f.op('add', 2, [at, f.op('const', 2, [], [1])]))
++        for m, w in (rom, 40), (unused, 8):
++            f.scrivi(m, f.ingresso(f'en{w}', 1), at, f.op('const', w, [], [0]))
++        f.uscita('word', f.op('memr', 40, [rom, at]))
++        f.uscita('count', f.op('add', 40, [f.op('memr', 40, [rom, at]), f.op('const', 40, [], [1])]))
++    words = [68, 51 << 32, 0, 17]
++    f = chip(build).with_images({'rom': IMAGES.Image({k: v for k, v in enumerate(words) if v}, True), 'unused': IMAGES.Image({1: 1}, False)})
++    with tempfile.TemporaryDirectory() as d:
++        source, out = write(d, f), os.path.join(d, 'p')
++        for lane in True, False:
++            assert run_cli([source, '--torus', '2x1', '--out', out, *([] if lane else ['--no-lane'])])[0] == 0
++            assert os.path.exists(out + '.fnxc.bin') == lane                 # the kind of program decides its files, with images too
++            with open(out + '.fnxp.json', encoding='utf-8') as h:
++                doc = json.load(h)
++            assert doc['isa'] == 104 + lane and list(doc['immagini']) == doc['loadable'] == ['rom'] and doc['derivati'] == []
++            p = C.compile_chip(f, 2, 1, lane=lane)
++            assert p.machine.memories_with_images()[1].images.keys() == {'rom'}
++            machine = (V5 if lane else paths.MODEL4).Macchina(p.machine)
++            for k in range(5):
++                machine.corsa(1, lambda _j: {'en40': 0, 'en8': 0})
++                seen = machine.leggi_uscita('word'), machine.leggi_uscita('count')
++                assert seen == (words[k % 4], words[k % 4] + 1), (lane, k, seen)
++        with changed(C.program_images, attach=lambda doc, _images, _derived: doc):
++            raises(C.CheckFailed, 'first contents of the memories: images lost', C.compile_chip, f, 2, 1)
++
++
+ def test_files_of_a_program_without_the_lane():
+     with tempfile.TemporaryDirectory() as d:
+         source, out = write(d, chip(counter)), os.path.join(d, 'p')
+@@ -188,7 +219,7 @@ def test_refused_before_any_work():
                                             (source, '2x1024', os.path.join(d, 'p'), '2048 cores, more than the 2047')):
                  code, _o, err = run_cli([file, '--torus', torus, '--out', out])
                  assert code == 1 and text in err and 'Traceback' not in err, err
@@ -636,3 +708,17 @@ index 17bee787f589535116ed3c9b8f958962e03461a1..1b025b58323886351f012b4d6a6bcd7a
  
  
  def test_a_failed_check_writes_nothing():
+@@ -1082,6 +1113,13 @@ def test_fast_run_counts_the_carries():
+             assert m.register('count') == value + 1 and m.carries.tolist() == ([0, total] if lane else [total, 0]), (lane, hex(value), m.carries)
+ 
+ 
++def test_fast_run_wants_the_whole_state():
++    m = fast_run.Machine(C.compile_chip(chip(dead), 2, 1, keep_dead_state=True).machine)
++    raises(ValueError, "registers missing: ['nobody']", m.load, {'count': 1}, {})
++    m.load({'count': 1, 'nobody': 2}, {})
++    assert m.register('count') == 1 and m.register('nobody') == 2
++
++
+ def test_fast_run_does_one_fpga_and_one_vcycle():
+     for f, v in ((2, 1), (1, 2)):
+         raises(AssertionError, 'one FPGA, one Vcycle at a time', fast_run.Machine, types.SimpleNamespace(F=f, voli=v))

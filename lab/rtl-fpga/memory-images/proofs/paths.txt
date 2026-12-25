@@ -40,7 +40,7 @@ fase2/compilatore/in_fila.py aside never: another order of the instructions, com
 fase2/compilatore/mgen.py aside never: measures of made-up circuits
 compilatore-v4/documento.py aside values1 values2
 compilatore-v4/golden.py aside never: it compares the bytes of the files that compila4.py writes
-compilatore-v4/prove.py aside never: the tests of the compiler, on circuits without images; its circuits come from the closed doors
+compilatore-v4/prove.py open tests_compiler
 compilatore-v4/unfinished/ aside never: a part that was not finished and that no program loads; it goes through the same closed doors
 core-v4/chip/chip4.py aside stops
 fase3/banco/genera.py aside never: programs of isa 2 made at random
@@ -81,16 +81,16 @@ runtime-host/tests/run_tests.py open host
 runtime-host/tests/sequences.py open host
 runtime-host/tests/fake.py aside host
 
-# tests of the owners, on programs without images
+# tests of the owners: the open ones have a test with images, the others work on programs without
 fase2/modello/test/ aside never: made-up programs of isa 1
 fase2/motore/test/ aside never: made-up programs of isa 1
 fase3/modello/test/ aside never: made-up programs of isa 1 and 2
 isa-v4/prove_v4.py open v4
-corsia-v4/prove_v5.py aside never: made-up programs of isa 5
+corsia-v4/prove_v5.py open tests_v5
 core-v4/prove4.py aside never: made-up programs of isa 4; the loader carica4.py stops the others
 core-v4/prove_modello.py aside never: made-up programs of isa 4; the loader carica4.py stops the others
 core-v4-shell/prove_cl4.py aside never: made-up programs of isa 4; the loader carica4.py stops the others
-lane-compiler/tests.py aside never: circuits without images; compile_lane.py is proved by `lane`
+lane-compiler/tests.py open tests_lane
 lane-compiler/proofs.py aside never: made-up circuits, through the closed doors
 lane-compiler/chips.py aside never: chips without images, through the closed doors
 lane-compiler/mutations.py aside never: it changes the text of compile_lane.py and runs its tests

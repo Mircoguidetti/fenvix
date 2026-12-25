@@ -12,6 +12,8 @@ La regola è in [PIANO.md](PIANO.md). I programmi, i circuiti e i comandi sono i
 - memorie più grandi di 64 KiB per core: fuori dall'incarico, il compilatore si ferma come oggi;
 - la corsia con più di una FPGA: nessun compilatore la scrive ancora;
 - `quota-scambio/prove.py`: vuole i file di una compilazione grande che non sono nel repository. Usa i lettori chiusi, quindi con un'immagine si ferma;
+- i guasti messi nel Verilog del core (`core-v4/guasti4.py`: rifatti 6 su 179, visti; `core-v4-shell/guasti_cl4.py`, `fase3/banco/test_guasti_rtl.py`): quel Verilog non è cambiato;
+- i guasti sulle righe che non abbiamo cambiato (`coverage_check.py mutants` e `reasons` del compilatore v4, il resto di `mutations.py` della corsia): li rifà il padrone dopo l'innesto;
 - le modifiche sui file di domani: i padroni nel frattempo cambiano i loro file. `build_tree.py --at COMMIT` dice subito se una modifica non ci sta più.
 
 ## Le prove
@@ -24,13 +26,14 @@ La regola è in [PIANO.md](PIANO.md). I programmi, i circuiti e i comandi sono i
 | 5 | `rom_reg` | 68, 51, 34, 17 con il primo file e 1, 2, 3, 4 con il secondo, con 1 e 2 FPGA |
 | 6 | chi non conosce le immagini si ferma: lettori di oggi, caricatori, programmi compilati prima | 156 casi, 0 errori |
 | 7 | guasti messi apposta nella catena, uno alla volta | 50 guasti, 50 visti per il motivo giusto |
-| 8 | circuiti senza immagini, prima e dopo la modifica, byte per byte | 273 circuiti fino al programma compilato, 0 diversi; prima delle ultime correzioni anche tutti i 3.269 nel solo traduttore, 0 diversi |
+| 8 | circuiti senza immagini, prima e dopo la modifica, byte per byte | 273 circuiti, 0 diversi: 218 arrivano fino ai programmi del core v4 e della corsia, gli altri si fermano nello stesso punto e con lo stesso messaggio di prima; prima delle ultime correzioni anche tutti i 3.269 nel solo traduttore, 0 diversi |
 | 9 | core v4 e corsia (`isa` 104 e 105) | 62 programmi, 0 errori |
-| 10 | libreria dell'host | 31 programmi, 0 errori; 110 guasti sulle righe cambiate: 106 visti, 4 che non cambiano niente (il motivo è in `known-faults.txt`) |
+| 10 | libreria dell'host | 31 programmi, 0 errori; 104 guasti (`host_faults.py`: 75 sulle righe cambiate e i 29 scritti a mano dal padrone): 101 visti, 3 che non cambiano niente (il motivo è in `known-faults.txt`) |
 | 11 | guscio per UVM, 1 e 2 FPGA | 0 errori |
-| 12 | le prove che ogni padrone ha già, sui file cambiati | 69 programmi di prova passati, compresi quelli con i guasti di ogni cartella; uno non si può rifare qui (`quota-scambio/prove.py`, vedi sopra) |
-| 13 | prova d'apertura: ogni strada del codice | 292 strade: 187 chiuse, 35 aperte, 70 a parte con il motivo; 0 fuori elenco, tutte le prove passano. Sui file di prima della modifica fallisce, come deve |
-| 14 | le tappe dell'innesto: con solo le prime modifiche, chi lavora senza immagini va avanti come prima e chi le riceve si ferma | 6 tappe, 120 prove, 0 sbagliate |
+| 12 | le prove che ogni padrone ha già, sui file cambiati | 60 programmi di prova passati, in 69 modi di lanciarli; uno non si può rifare qui (`quota-scambio/prove.py`, vedi sopra) |
+| 12b | i programmi di guasti dei padroni, sulle righe cambiate | compilatore v4 90 guasti e compilatore della corsia 17, tutti quelli delle righe cambiate; modello della corsia 362, tutti quelli dei suoi due programmi (2 fermati da tempo o memoria); traduttore 130, un campione di uno su 40. Visti, o con il motivo scritto nell'elenco del padrone. Hanno trovato righe nuove senza una prova loro in quattro cartelle: le prove sono nelle modifiche |
+| 13 | prova d'apertura: ogni strada del codice | 292 strade: 187 chiuse, 38 aperte, 67 a parte con il motivo; 0 fuori elenco, tutte le prove passano. Sui file di prima della modifica fallisce, come deve |
+| 14 | le tappe dell'innesto: con solo le prime modifiche, chi lavora senza immagini va avanti come prima e chi le riceve si ferma | 6 tappe, 126 prove, 0 sbagliate |
 
 ## Che cosa si può fare e che cosa no
 - **File scritto nel circuito:** si traduce e basta. Il percorso e l'impronta del file restano nel circuito e nel programma.
@@ -52,6 +55,8 @@ Sette modifiche in `lab/rtl-fpga/memory-images/patches/`, da applicare in ordine
 | **7** | **il traduttore apre** | thread del traduttore, per ultimo, dopo la prova d'apertura |
 
 Una strada in ritardo non blocca le altre: resta chiusa e si ferma con un messaggio.
+
+**Come sta oggi (25/12, ramo `claude/agenti` al commit df7d2181):** le modifiche da 1 a 6 entrano così come sono, anche al commit 460904c7 di poche ore dopo; al primo le fermate (125 casi) e i 49 test del compilatore della corsia passano. La 7 no: è fatta sul traduttore del commit 30076969, che in quel ramo non c'è ancora, e anche sul ramo del traduttore (`claude/project-thread-onealv`, commit 12ba1816) non entra più in `check.py`, `execute.py` e `netlist.py`. Il suo thread la deve riportare a mano. `lavori-lanciabili/memory_check/early_reads.py` è un file nuovo: va aggiunto in `proofs/paths.txt` prima dell'apertura.
 
 ## Che cosa è cambiato rispetto al piano
 - **`fnxm_scrivi_m` non c'è:** il contenuto entra con il file del programma, quindi il modello C++ non ha bisogno di una funzione per scrivere le memorie. Una porta in meno da sorvegliare.
@@ -79,5 +84,8 @@ Skill gstack `review` completa e un revisore esterno nuovo a ogni giro (un'altra
 | 3 | 0 | 1 | 2 | 2 | corretti |
 | 4 | 0 | 0 | 1 | 1 | pulito, corretti lo stesso |
 | 5 | 0 | 0 | 0 | 1 | pulito |
+| 6, su questi risultati | 0 | 1 | 0 | 2 | corretti |
+| 7, sulle aggiunte | 0 | 1 | 1 | 3 | corretti |
+| 8, sulle correzioni | 0 | 0 | 0 | 2 | pulito, corretti lo stesso |
 
 Il basso del giro 5 resta scritto e non corretto: con molti `pacchi` il caricatore è lento, ma giusto, e oggi nessun compilatore li scrive.

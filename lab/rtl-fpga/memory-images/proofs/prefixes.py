@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STAGES = 1, 3, 4, 5, 6, 7
 # NEW: an empty folder of its own; WORK: the folder of the same name on the command line
 OWNERS = [('fase1/test', 'test_lettore.py'), ('n5-clock/fnxir2', 'test_fnx2.py'), ('fase2/compilatore/test', 'test_anticipa.py'), ('fase2/compilatore/test', 'test_compila.py'),
-          ('compilatore-v4', 'prove.py morti'), ('compilatore-v4', 'prove.py comando'), ('fase2/motore/test', 'test_modello.py'), ('fase2/modello/test', 'test_doppio.py'),
+          ('compilatore-v4', 'prove.py mano'), ('compilatore-v4', 'prove.py morti'),
+          ('compilatore-v4', 'prove.py comando'), ('fase2/motore/test', 'test_modello.py'), ('fase2/modello/test', 'test_doppio.py'),
           ('fase3/modello/test', 'test_modello.py'), ('fase3/modello/test', 'test_doppio.py'), ('fase3/modello/test', 'test_v2.py'), ('isa-v4', 'prove_v4.py --programmi 8'),
           ('corsia-v4', 'prove_v5.py --veloce --processi 1 P6 P7'), ('lane-compiler', 'tests.py'), ('g1-g2', 'prova_nomi.py NEW'), ('core-v4', 'prove_modello.py'),
           ('opentitan', 'survey.py ../traduttore-radice/front WORK/small_loop/model'), ('runtime-host', 'tests/run_tests.py')]

@@ -11,7 +11,8 @@ WORK: the folder left by prove_circuits.py on TREE. BASE: the same files before 
      paths.txt with a proof, or `never:` and the reason why it can never run an image.
    A file without its line, a line without its file, or a file that has changed class is an error.
 2. The proofs named in paths.txt run rom_reg.sv through those files: 68, 51, 34, 17 with the contents of the source, 1, 2, 3, 4 with an image given by
-   name, or a stop with the message about images. With 1 and 2 FPGAs, from files and from objects, and on a program compiled by BASE.
+   name, or a stop with the message about images. With 1 and 2 FPGAs, from files and from objects, and on a program compiled by BASE. The tests of the owners
+   that are open (`tests_...`, `v4`) run on small circuits and programs of their own.
 3. The doors, closed on purpose: stops.py.
 
 --list writes the class of every file; --scan does only the first part. Exits with 1 if something is wrong; on the files of before the graft it is."""
@@ -38,6 +39,9 @@ PROOFS = {
     'circuits': (['prove_circuits.py', '{tree}', '{mine}', 'rom_reg', 'constant_address', 'chain', 'outside_rom'], '4 circuits, 0 wrong'),
     'lane': (['lane.py', '{tree}', '{work}', 'rom_reg', 'constant_address', 'chain', 'later_initial'], '"errors": {}'),
     'v4': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/isa-v4'); import prove_v4; prove_v4.prova_immagini(); print('passes')"], 'passes'),      # its own test
+    'tests_compiler': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/compilatore-v4'); import prove; c = prove.first_contents(); print('wrong:', c['SBAGLIATO'])"], 'wrong: 0\n'),
+    'tests_v5': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/corsia-v4'); import prove_v5; prove_v5.p6(); print('passes')"], 'passes'),
+    'tests_lane': (['-c', "import sys; sys.path.insert(0, '{tree}/lab/rtl-fpga/lane-compiler'); import tests; tests.test_first_contents_of_the_memories(); print('passes')"], 'passes'),
     'uvm1': (['uvm.py', '{tree}', '{work}', '1'], '"errors": []'),
     'uvm2': (['uvm.py', '{tree}', '{work}', '2'], '"errors": []'),
     'host': (['host.py', '{tree}', '{work}'], '"errors": {}'),
@@ -135,7 +139,7 @@ def main():
     kinds = [k for k, _w in found.values()]
     print(f'{len(found)} paths: {kinds.count("closed")} closed, {kinds.count("open")} open, {kinds.count("aside")} aside; {len(wrong)} wrong', *wrong, sep='\n  ')
     if not a.scan:
-        order = [['values1', 'values2', 'circuits', 'v4'], ['uvm1', 'uvm2'], ['lane', 'host']]          # the proofs of a list write in the same folder
+        order = [['values1', 'values2', 'circuits', 'v4'], ['uvm1', 'uvm2'], ['lane', 'host'], ['tests_compiler', 'tests_v5', 'tests_lane']]          # the proofs of a list write in the same folder
         with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
             results = [x for xs in pool.map(lambda names: [(n, *run(n, a)) for n in names], order) for x in xs]
         results.append(('stops', *run('stops', a)))                                                # it uses what the others leave
