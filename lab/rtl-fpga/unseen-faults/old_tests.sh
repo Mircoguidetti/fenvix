@@ -6,7 +6,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); export HERE W=${W:-/tmp/lr10p} list=$1; out=$2; jobs=${3:-4}; export A=$HERE/../lr10-all-cores P=$W/3x3/all.fnxm D=$W/old-tests
 export PROGRAMS=${PROGRAMS:-"mt-mm_2 short"}
-rm -rf "$D"; mkdir -p "$D"
+rm -rf "$D" "$out.txt"; mkdir -p "$D"
 one() {
   set -uo pipefail
   label=$1; bad=$D/$label-$2.fnxm; python3 -I "$HERE/pick_faults.py" "$P" --one "$(awk -v l="$label" '$1 == l' "$list")" "$bad" || { echo "$label $2 TROUBLE the changed program was not written"; return; }

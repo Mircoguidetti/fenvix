@@ -35,7 +35,8 @@ be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says s
 | `old`, `training`, `exam` `.list` | the faults: label, row of the program, change. `unseen-with-effect.list`: the 18 of the old ones nobody saw; `exam-not-seen.list`: the 5 of the exam |
 | `*-effect-1.txt`, `*-effect-2.txt` | answers of the two solvers |
 | `exam-states.txt`, `training-and-old-states.txt` | what the 20,000 states see |
-| `exam-old-tests.txt` | what the tests of `lr10-all-cores` see of the exam |
+| `exam-old-tests.txt`, `exam-old-tests-more.txt` | what the tests of `lr10-all-cores` see of the exam: 140, and 3 more with the four series of `more_states.sh` |
+| `old-uniform-states.txt` | the old faults in 2,000 states all at random: in how many the instruction gives another value, before the difference is seen or not |
 | `old-shown.txt`, `exam-shown.txt` | the states of the first solver, in the engine |
 | `reach.txt`, `reach-runs.txt`, `exam-not-seen-reach.txt` | real runs from the reset |
 | `lr10-seed-1.txt` | lr10 on GitHub Actions, four machines |
