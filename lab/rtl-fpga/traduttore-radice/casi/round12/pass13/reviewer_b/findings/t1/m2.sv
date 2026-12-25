@@ -1,0 +1,1 @@
+module m2(input clk, we, input [9:0] i, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:1023]; integer k; always @(posedge clk) begin if (we) for (k=0;k<4;k=k+1) m[i+k] <= d >> k; q <= m[i]; end endmodule

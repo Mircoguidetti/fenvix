@@ -1,0 +1,1 @@
+module hh11(input clk, en, input [7:0] a, output logic [7:0] y); wire v = 0; wire w = v; wire nw = !w; logic [3:0] c = 0; always @(posedge clk or negedge nw) if (!nw) c <= 0; else c <= c + 1; assign y = c; endmodule

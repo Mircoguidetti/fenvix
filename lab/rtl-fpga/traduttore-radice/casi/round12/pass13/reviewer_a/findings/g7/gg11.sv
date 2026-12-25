@@ -1,0 +1,1 @@
+module gg11(input clk, input [7:0] a, output logic [31:0] y, z); int i, j; shortint s; byte b; always_ff @(posedge clk) begin i <= {a,a,a,a}; j <= i * i; s <= i; b <= a; y <= s * s + b; z <= (i + j) >>> 3; if (i + 1 > i) z[0] <= 1; end endmodule

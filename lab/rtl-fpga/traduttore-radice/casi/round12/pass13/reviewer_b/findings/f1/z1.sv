@@ -1,0 +1,1 @@
+module z1(input clk, rst, input [7:0] a, output [7:0] o); logic [7:0] m [0:99]; initial m[0] <= 1; always @(posedge clk) if (rst) m <= '{default:0}; else begin m[0] <= a; for (int i=1;i<100;i++) m[i] <= m[i-1]; end assign o = m[1]; endmodule

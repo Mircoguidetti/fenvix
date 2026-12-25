@@ -1,0 +1,1 @@
+module hh10(input clk, en, input [7:0] a, output logic [7:0] y); wire [7:0] v; function [7:0] f(input x); f = {8{x}}; endfunction localparam [7:0] K = f(1'b1); assign v = K; always_ff @(posedge clk) y <= v ^ a; endmodule

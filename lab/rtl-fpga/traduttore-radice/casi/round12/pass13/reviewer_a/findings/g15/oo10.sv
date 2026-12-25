@@ -1,0 +1,1 @@
+module oo10(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; function [7:0] f(input x); f = {8{x}}; endfunction logic [7:0] r; initial begin r = f(k); end always @(posedge clk) begin r <= r + a; y <= r; end endmodule

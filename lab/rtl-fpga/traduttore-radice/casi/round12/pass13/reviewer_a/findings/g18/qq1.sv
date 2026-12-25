@@ -1,0 +1,1 @@
+module qq1(input ca, cb, input [7:0] a, input [2:0] wa, ra, input we, output logic [7:0] y, output [7:0] z); logic [7:0] m [0:7]; logic [2:0] rr; always @(posedge ca) if (we) m[wa] <= a; always @(negedge cb) begin y <= m[ra]; rr <= ra; end assign z = m[rr]; endmodule

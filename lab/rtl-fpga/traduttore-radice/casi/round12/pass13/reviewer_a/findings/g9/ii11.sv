@@ -1,0 +1,1 @@
+module ii11(input clk, input [7:0] a, output logic [7:0] y, z); struct packed {logic [7:0] p, q;} s; wire [7:0] n = s.p + 1; always @(posedge clk) begin s.q = n; s.p = a; y = s.q; end assign z = s.p; endmodule

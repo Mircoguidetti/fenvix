@@ -1,0 +1,1 @@
+module hh8(input clk, en, input [7:0] a, output logic [7:0] y, output logic q); logic l; always_latch if (!clk) l = en; wire g = clk & l; initial begin y = 7; y <= 9; end always @(posedge g) y <= y + a; always_comb q = y[0]; endmodule

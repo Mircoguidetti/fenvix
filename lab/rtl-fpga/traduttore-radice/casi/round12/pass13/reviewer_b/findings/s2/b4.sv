@@ -1,0 +1,1 @@
+module b4(input clk, input [2:0] wp, input [7:0] d, input we, output [7:0] o); logic [7:0] m [0:5]; logic [2:0] p; always_ff @(posedge clk) begin p <= p + 1; if (we) m[p + wp] <= d; end assign o = m[p]; endmodule

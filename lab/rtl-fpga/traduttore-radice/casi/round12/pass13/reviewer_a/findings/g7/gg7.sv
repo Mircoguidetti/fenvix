@@ -1,0 +1,1 @@
+module gg7(input clk, input [1:0] en, input [7:0] a, b, output [7:0] y, output logic [7:0] z); tri [7:0] bus; assign bus = en[0] ? a : 'z; assign bus = en[1] & ~en[0] ? b : 8'hzz; assign y = bus; bufif1 (bus[0], 1'b1, 1'b0); always_ff @(posedge clk) z <= bus; endmodule

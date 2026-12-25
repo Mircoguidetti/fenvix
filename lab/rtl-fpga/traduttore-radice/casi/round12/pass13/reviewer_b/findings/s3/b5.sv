@@ -1,0 +1,1 @@
+module b5(input clk, input [2:0] i, input [7:0] d, output logic [7:0] v, w); int k; always_comb begin k = i + 1; v = 0; v[k] = 1; end always_comb begin automatic int n; n = i; w = 0; w[n+4] = 1; end endmodule

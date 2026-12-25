@@ -1,0 +1,1 @@
+module qq9(input clk, input en, input [7:0] a, output logic [7:0] y, z); logic [7:0] l1, l2; always @* if (clk) l1 = a; always @* if (!clk) l2 = l1; always @(posedge clk) y <= l2; assign z = en ? l1 : l2; endmodule

@@ -1,0 +1,1 @@
+module oo5(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; wire ck = clk & k; wire cn = clk ^ k; always @(posedge ck) y[3:0] <= a; always @(posedge cn) y[7:4] <= a; endmodule

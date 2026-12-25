@@ -1,0 +1,1 @@
+module rr3(input clk, input [7:0] a, output logic [7:0] y); logic en; initial begin en = 1; en <= 0; end logic [7:0] q; always_comb begin q = y; if (en) q = 8'd5; end always_ff @(posedge clk) begin y <= q + a; end endmodule

@@ -1,0 +1,49 @@
+//// bb1
+module bb1(input clk, input [2:0] a, input [31:0] d, output logic [31:0] y, output [7:0] q);
+ logic [31:0] m [0:3]; logic [7:0] p; 
+ always_comb begin p[2:0] = a; m[0] = 0; m[1] = d; m[2] = d; m[3] = 1; m[p[2:0]] = 5; p[7:3] = m[1][4:0]; end
+ always_ff @(posedge clk) y <= m[a[1:0]] + p; assign q = p;
+endmodule
+//// bb2
+module bb2(input clk, input [2:0] a, input [31:0] d, output logic [31:0] y, output [7:0] q);
+ logic [31:0] m [0:3]; logic [7:0] p; assign q = p;
+ always_comb p[2:0] = a;
+ always_comb p[7:3] = m[1][4:0];
+ always_comb begin for (int i=0;i<4;i++) m[i] = d; if (d[0]) m[p[2:0]] = 5; end
+ always_ff @(posedge clk) y <= m[a[1:0]];
+endmodule
+//// bb3
+module bb3(input clk, input [3:0] a, input [31:0] d, output logic [31:0] y);
+ logic [3:0] wp=0; logic [31:0] m [0:7];
+ always_ff @(posedge clk) begin wp <= wp + 1; m[wp[2:0]] <= d; y <= m[a[2:0]]; end
+endmodule
+//// bb4
+module bb4(input clk, input [3:0] a, input [31:0] d, output logic [31:0] y);
+ logic [4:0] wp=0; logic [31:0] m [0:5];
+ always_ff @(posedge clk) begin wp <= wp + 1; if (wp < 6) m[wp] <= d; else wp <= 0; y <= m[a[2:0]]; end
+endmodule
+//// bb5
+module bb5(input clk, input [3:0] a, input [31:0] d, output logic [31:0] y);
+ integer i; logic [31:0] m [0:7];
+ always_ff @(posedge clk) begin for (i=0;i<8;i=i+1) if (a == i) m[i] <= d; y <= m[a[2:0]]; end
+endmodule
+//// bb6
+module bb6(input clk, input [3:0] a, input [31:0] d, output logic [31:0] y);
+ localparam D = 8; reg [$clog2(D):0] wp=0, rp=0; logic [31:0] m [0:D-1];
+ always_ff @(posedge clk) begin if (a[0]) begin m[wp] <= d; wp <= (wp == D-1) ? 0 : wp + 1; end  y <= m[rp]; if (a[1]) rp <= rp == D-1 ? 0 : rp + 1; end
+endmodule
+//// bb7
+module bb7(input clk, input [3:0] a, input [31:0] d, output logic [31:0] y);
+ logic [31:0] v; logic [3:0][7:0] w; logic [2:0] k;
+ always_ff @(posedge clk) begin k <= a; w[k] <= d; w[a][k] <= 1; y <= w; v[a*3] <= 1; end
+endmodule
+//// bb8
+module bb8(input clk, input [3:0] a, input [31:0] d, output logic [31:0] y);
+ struct packed { logic [3:0] r; logic [3:0] i;} s; logic [31:0] m [0:3];
+ always_ff @(posedge clk) begin s <= d; m[s.i] <= d; m[s.r[2:1]] <= 3; y <= m[a[1:0]]; end
+endmodule
+//// bb9
+module bb9(input clk, input [3:0] a, input [31:0] d, output logic [31:0] y);
+ logic [31:0] m [0:3]; function [7:0] sel(input [7:0] x); sel = x; endfunction
+ always @(posedge clk) begin m[(a + d) >> 1] <= d; m[{a,a[0]}] <= 3; m[d[a +: 5]] <= 7; m[sel(a)] <= 9; y <= m[a[1:0]]; end
+endmodule

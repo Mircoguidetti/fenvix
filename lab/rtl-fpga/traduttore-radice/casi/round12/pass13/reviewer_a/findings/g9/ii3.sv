@@ -1,0 +1,1 @@
+module ii3(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] x; function [7:0] f(input [7:0] k); f = k + 3; endfunction wire [7:0] n = f(x); always @(posedge clk) begin if (n[0]) y = n; else y = 0; x = x ^ a; end assign z = n; endmodule

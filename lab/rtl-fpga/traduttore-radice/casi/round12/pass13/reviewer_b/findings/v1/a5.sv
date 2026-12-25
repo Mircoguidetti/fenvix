@@ -1,0 +1,1 @@
+module a5(input clk, input [7:0] a, output [7:0] y, output [3:0] z); function automatic int fact(input int n); if (n <= 1) return 1; return n * fact(n-1); endfunction localparam int F = fact(5); assign y = a + F; localparam bit [3:0] T [4] = '{fact(1), fact(2), fact(3), 9}; assign z = T[a[1:0]]; endmodule

@@ -1,6 +1,7 @@
 """Small circuits with the forms of the twelfth reading and of the extra hunt that no other generator writes: an `initial` that writes with = and then with <=, what is constant in a list of signals (a reset
 that never comes, a clock tied to 0), a net or a register with a constant as one of its drivers, a wire read before the = that changes what it is made of, two edges of the same clock under two names with
-`iff`, arithmetic of `int`, a part of a calculation that is also written somewhere else. Each block has its own variables, and may sit in a module inside another one"""
+`iff`, arithmetic of `int`, a part of a calculation that is also written somewhere else,
+an `initial` that reads a wire that never changes, a register that an `initial` writes with <= and a loop with <=, a gated clock. Each block has its own variables, and may sit in a module inside another one"""
 
 
 def make(name, r):
@@ -43,7 +44,19 @@ def make(name, r):
 
     def shared(k):
         e = f"({data()} {r.choice('+-*')} {{w{k}, w{k}}})"; return f"logic [{n-1}:0] w{k}, x{k}, y{k}; wire [{n-1}:0] q{k} = x{k} ^ y{k}; always_ff @(posedge clk) begin w{k} <= {data()}; x{k} <= {e} >> {r.randrange(n + 2)}; y{k} <= {e} >> {r.randrange(2 * n)}; end"
-    for k, what in enumerate(r.sample((start, start, still, still, drivers, before, before, twins, whole, shared), r.choice((1, 1, 2, 3)))):
+    def soon(k):
+        wire = r.choice(("wire v{0} = 1; wire w{0} = ~v{0};", "wire v{0} = 0; wire w{0} = !v{0};", "wire [1:0] v{0} = 2; wire w{0} = v{0}[1] ^ v{0}[0];", "wire w{0} = 1;")).format(k)
+        begin = r.choice((f"q{k} = w{k} ? {const()} : {const()};", f"if (w{k}) q{k} = {const()};", f"q{k} <= {{{n}{{w{k}}}}};", f"for (int i = 0; i < {n}; i++) q{k}[i] = w{k} ^ (i > 1);"))
+        return f"{wire} logic [{n-1}:0] q{k}; initial begin {begin} end always_ff @(posedge clk) q{k} <= q{k} {r.choice('+-^')} {data()};"
+
+    def rounds(k):
+        m = r.choice((4, 8, 40, 64)); write = r.choice((f"q{k}w[i] <= b[i % {n}];", f"q{k}w[i] <= i > 0 ? q{k}w[i-1] : c;", f"if (c) q{k}w[i] <= a[(i + 1) % {n}];"))
+        return f"logic [{m-1}:0] q{k}w; logic [{n-1}:0] q{k}; initial q{k}w {r.choice(('<=', '<=', '='))} {r.randrange(8)}; always @(posedge clk) for (int i = 0; i < {m}; i++) {write} assign q{k} = {n}'(q{k}w >> {r.randrange(m)});"
+
+    def gates(k):
+        gate = r.choice((f"clk & e{k}", f"clk | e{k}", f"~(clk & e{k})"))
+        return f"logic e{k}{r.choice(('', ' = 1'))}; always_latch if (!clk) e{k} = {r.choice(('c', 'a[0]', '!c'))}; wire g{k} = {gate}; logic [{n-1}:0] q{k}; always_ff @(posedge g{k}) q{k} <= {data()};"
+    for k, what in enumerate(r.sample((soon, soon, rounds, gates, start, start, still, still, drivers, before, before, twins, whole, shared), r.choice((1, 1, 2, 3)))):
         text = what(k)
         if r.random() < .3: inner.append(f"module {name}_i{k}(input clk, c, input [{n-1}:0] a, b, output [{n-1}:0] o); {text} assign o = q{k}; endmodule"); text = f"wire [{n-1}:0] q{k}; {name}_i{k} i{k}(.clk(clk), .c(c), .a(a), .b(b), .o(q{k}));"
         top.append(" " + text); outs.append(f"q{k}")

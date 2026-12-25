@@ -1,0 +1,1 @@
+module a7(input clk, input [3:0] a, output logic [3:0] q); wire rst = 0; always_ff @(posedge clk or posedge rst) if (rst) q <= 0; else q <= a; class C; int x; endclass C c; initial begin c = new; c.x = 3; end int que[$]; initial que.push_back(3); event ev; always @(posedge clk) -> ev; endmodule

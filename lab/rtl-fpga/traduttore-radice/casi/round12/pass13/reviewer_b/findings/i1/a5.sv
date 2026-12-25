@@ -1,0 +1,1 @@
+module a5(input clk, input [3:0] a, output logic [3:0] q, output logic d); logic [1:0] c; initial c <= 2'b11; always_ff @(posedge clk) c <= c + 1; assign d = c[1]; initial q = 0; always_ff @(posedge d) q <= q + a + 1; endmodule

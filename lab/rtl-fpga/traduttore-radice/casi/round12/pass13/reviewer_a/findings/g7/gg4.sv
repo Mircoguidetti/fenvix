@@ -1,0 +1,3 @@
+interface gg4_i(input clk); logic v, r; logic [7:0] d; task automatic send(input [7:0] x); d <= x; v <= 1; endtask modport m(output v, d, input r, import send); modport s(input v, d, output r); endinterface
+module gg4_p(gg4_i.m x, input [7:0] a); always_ff @(posedge x.clk) if (x.r) x.send(a); else x.v <= 0; endmodule
+module gg4(input clk, input [7:0] a, output logic [7:0] y); gg4_i i[1:0](clk); genvar g; generate for (g=0; g<2; g++) begin gg4_p p(i[g], a + 8'(g)); assign i[g].r = a[g]; end endgenerate always_ff @(posedge clk) if (i[0].v) y <= i[0].d; else if (i[1].v) y <= i[1].d + 1; endmodule

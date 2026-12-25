@@ -1,0 +1,1 @@
+module jj3(input clk, input [7:0] a, output logic [31:0] y, output logic [7:0] q); function int f(input int x); f = x * x - x; endfunction always_ff @(posedge clk) begin y <= f(a) + f(y); q <= f(a) >>> 3; end endmodule

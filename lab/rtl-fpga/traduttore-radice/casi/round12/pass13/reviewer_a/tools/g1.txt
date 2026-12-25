@@ -1,0 +1,76 @@
+//// aa1
+module aa1(input clk, input [2:0] a, output logic [3:0] y, output [3:0] z);
+ wire [3:0] w; assign w[0] = 0; assign w[3:1] = a; assign z = w;
+ always_ff @(posedge clk) y <= y + w;
+endmodule
+//// aa2
+module aa2(input clk, input [2:0] a, output logic [3:0] y);
+ wire [3:0] w [0:3]; assign w[0] = 0; genvar g; generate for (g=1; g<4; g=g+1) begin:l assign w[g] = w[g-1] + a; end endgenerate
+ always_ff @(posedge clk) y <= y + w[3];
+endmodule
+//// aa3
+module aa3(input clk, input [7:0] d, output logic [7:0] q, output logic [7:0] y);
+ logic en; wire e2 = en; initial begin en = 1; en <= 0; end
+ logic [7:0] t; always_comb t = e2 ? d : 8'd3;
+ always_ff @(posedge clk) begin y <= q + t; q <= t; end
+endmodule
+//// aa4
+module aa4(input clk, input [7:0] d, output logic [7:0] q);
+ logic [1:0] s; initial begin s = 2; s <= 0; end
+ wire g = s[1]; wire k = clk & g;
+ always_ff @(posedge k) q <= d;
+endmodule
+//// aa5
+module aa5(input clk, input [1:0] a, input [7:0] d, output logic [7:0] y);
+ logic [7:0] m [0:3]; initial begin m[0] = 5; m[1] = 6; m[2]=7; m[3]=9; m[0] <= 1; end
+ logic r=0; logic [7:0] o; always @(posedge clk) begin r <= 1; o <= m[a]; end
+ always_latch if (!r) y = m[0];
+endmodule
+//// aa6
+module aa6(input clk, input [7:0] a, input [31:0] d, output logic [31:0] y);
+ logic [31:0] m [0:3]; logic [7:0] p; always_comb p[2:0] = a[2:0];
+ always_comb p[7:3] = m[0][4:0];
+ always_comb begin m[0] = 0; m[1] = d; m[2] = d; m[3] = d; m[p[2:0]] = 5; end
+ always_ff @(posedge clk) y <= m[a[1:0]] + p;
+endmodule
+//// aa7
+module aa7(input clk, input [7:0] a, input [31:0] d, output logic [31:0] y);
+ logic [31:0] m [0:3]; logic [7:0] p; always_comb p[2:0] = a[2:0];
+ always_comb p[7:3] = y[4:0];
+ always_ff @(posedge clk) begin m[p[2:0]] <= d;  y <= m[a[1:0]] + p; end
+endmodule
+//// aa8
+module aa8(input clk, input [7:0] a, input [31:0] d, output logic [31:0] y);
+ function automatic [7:0] f(input [7:0] x); f = x * 3; endfunction
+ logic [31:0] m [0:3]; logic [7:0] n;
+ always_ff @(posedge clk) begin m[f(a)] <= d; m[2'(a + 1)] <= d + 1; n = a; m[n++] <= 3; y <= m[a[1:0]] + n; end
+endmodule
+//// aa9
+module aa9(input clk, input [7:0] a, output logic [7:0] y);
+ parameter DEBUG = 0; wire on = 1;
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a;
+ logic [7:0] z; event e;
+ always @(posedge clk) if (DEBUG != 0) begin z = $random; ->e; end
+endmodule
+//// aa10
+module aa10(input clk, input [7:0] a, output logic [7:0] y);
+ parameter DEBUG = 0; wire on = 1;
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a;
+ real r; string s; int q[$];
+ initial if (DEBUG != 0) begin r = 1.5; s = "x"; q.push_back(3); $monitor("%d", y); end
+endmodule
+//// aa11
+module aa11(input clk, input [7:0] a, output logic [7:0] y);
+ parameter DEBUG = 0; wire on = 1;
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a;
+ generate if (DEBUG) begin real r; always @(posedge clk) r = r + 1.5; end endgenerate
+ initial begin if (DEBUG) begin #5; $finish; end end
+endmodule
+//// aa12
+module aa12(input clk, input rst, input [15:0] a, b, output logic [31:0] y, output logic [31:0] s);
+ always_ff @(posedge clk) if (rst) begin y <= 0; s <= 0; end else begin y <= a * b; s <= s + y; end
+endmodule
+//// aa13
+module aa13(input clk, input rst, input signed [15:0] a, b, output logic signed [31:0] y, output logic signed [31:0] s);
+ int i, j; always_ff @(posedge clk) if (rst) begin y <= 0; s <= 0; i <= 0; j<= 0; end else begin i <= i + 1; j <= i - a; y <= a * b; s <= s + y + j; end
+endmodule

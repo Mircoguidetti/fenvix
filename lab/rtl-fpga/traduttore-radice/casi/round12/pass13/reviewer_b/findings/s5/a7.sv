@@ -1,0 +1,1 @@
+module a7(input clk, input [7:0] a, input [2:0] n, output logic [7:0] q, r); function void clr(ref logic [7:0] x); if (x[0]) return; x = 0; endfunction logic [7:0] t; always_ff @(posedge clk) begin t = a; clr(t); q <= t; end always_comb begin r = a; repeat (n) r = {r[0], r[7:1]}; end endmodule

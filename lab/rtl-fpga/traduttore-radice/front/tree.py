@@ -26,7 +26,7 @@ class NoReference(Exception):
     """Verilator itself does not accept the circuit"""
 
 
-def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", "V3Active", "V3Sched", "V3Cast"), public=True):
+def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", "V3Width", "V3Active", "V3Sched", "V3Cast"), public=True):
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
     turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if it is empty: many GB for a large circuit; no tree if it is None).
     public None: the options that somebody who only wants a fast model would give"""
@@ -129,7 +129,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = plain = text = selects = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = None   # what is worked out only when it is needed
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""
@@ -158,6 +158,19 @@ class Tree:
         return self.text
 
     def dumped(self, name): return dumped(self.folder, name)
+
+    def senses(self, a):
+        """the SENITEM of an ACTIVE"""
+        return (next((s for s in a.get("senTreeStorep", []) or a.get("sentreep", []) if isinstance(s, dict)), None) or self.at[a["sentreep"]]).get("sensesp", [])
+
+    def touches(self, n, access):
+        """the variables that a process may write ("WR") or read ("RD"), also in the functions that it calls"""
+        out, stack, called = set(), [n], set()
+        while stack:
+            x = stack.pop(); stack += children(x)
+            if x["type"] == "CCALL" and x["funcp"] not in called: called.add(x["funcp"]); stack.append(self.at[x["funcp"]])
+            if x["type"] == "VARREF" and x.get("access") in (access, "RW") and x.get("varScopep"): out.add(x["varScopep"])
+        return frozenset(out)
 
     def loops(self):
         """the places of the loops that the Verilator of a customer leaves as loops; None if the source is not known"""

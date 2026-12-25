@@ -1,0 +1,1 @@
+module a4(input clk, input byte a, input shortint b, input longint c, output longint q, output int r, output shortint s, output bit [2:0] t); always_ff @(posedge clk) begin q <= a * b + c; r <= a * b; s <= c >>> a[2:0]; t <= a + 1'b1; end endmodule

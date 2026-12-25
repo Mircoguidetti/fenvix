@@ -1,0 +1,1 @@
+module b1(input clk, input [2:0] i, input [15:0] a, output logic [3:0][3:0] q, output logic [1:0][1:0][3:0] r, output [3:0] x); always_ff @(posedge clk) begin q <= a; q[i[1:0]][1] <= i[2]; r[i[0]][i[1]] <= a[7:4]; r[1][0][2:1] <= a[1:0]; end assign x = r[i[2]][~i[1]]; endmodule

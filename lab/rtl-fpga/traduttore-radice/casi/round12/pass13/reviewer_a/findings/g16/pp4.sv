@@ -1,0 +1,1 @@
+module pp4(input clk, input [7:0] a, output logic [7:0] y, z); logic s = 0; logic [7:0] c; always @(posedge clk) s <= 1; always @(posedge s) c <= 7; always @(posedge clk) y <= c + a; always @(s) z = z + 3; endmodule

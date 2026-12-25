@@ -1,0 +1,1 @@
+module a6(input clk, input [3:0] a, output logic [3:0] q); wire rst = 0; always_ff @(posedge clk or posedge rst) if (rst) q <= 0; else q <= a; logic [7:0] k; initial begin k <= 1; k <= k + 1; end endmodule

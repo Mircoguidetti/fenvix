@@ -1,0 +1,60 @@
+//// ff1
+module ff1(input clk, input [7:0] a, output logic [7:0] y, z); wire dbg = 0; wire on = 1;
+ always_ff @(posedge clk iff (dbg && $rose(a[0]))) z <= a;
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+//// ff2
+module ff2(input clk, input [7:0] a, output logic [7:0] y, z); wire dbg = 0; wire on = 1; real r; string s;
+ function automatic [7:0] f(input [7:0] x); /*verilator no_inline_task*/ f = x + y; endfunction
+ always_ff @(posedge clk) if (dbg) z <= f(a);
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+//// ff3
+module ff3(input clk, input [7:0] a, output logic [7:0] y, z); wire dbg = 0; wire on = 1;
+ function automatic f(input x); /*verilator no_inline_task*/ f = x ^ y[0]; endfunction
+ always_ff @(posedge clk iff (dbg && f(a[0]))) z <= a;
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+//// ff4
+module ff4(input clk, input [7:0] a, output logic [7:0] y, z); wire dbg = 0; wire on = 1; 
+ int q[$]; always_ff @(posedge clk) if (dbg) q.push_back(a); assign z = 0;
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+//// ff5
+module ff5(input clk, input [7:0] a, output logic [7:0] y, z); wire dbg = 0; wire on = 1; event e; 
+ always @(posedge clk) if (dbg) ->e; always @(e) z = a;
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+//// ff6
+module ff6(input clk, input [7:0] a, output logic [7:0] y, z); wire dbg = 0; wire on = 1;
+ always @(posedge clk) if (dbg) $strobe("%d", a); always @(posedge clk) begin if (dbg) z <= $random; else z <= a; if (dbg) $display("%t", $time); end
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+//// ff7
+module ff7(input clk, input [7:0] a, output logic [7:0] y, z); wire on = 1;
+ logic [7:0] m [0:255]; wire dbg = 0; initial if (dbg) $readmemh("x.hex", m); always @(posedge clk) z <= m[a];
+ always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+//// ff8
+module ff8(input clk, input en, input [7:0] a, output logic [7:0] y, z, w); 
+ logic r; initial begin r = 1; r <= 0; end  wire gc = clk & en; logic [7:0] s;
+ always_ff @(posedge gc) y <= r ? 8'd9 : a; always_ff @(posedge clk) begin z <= $past(r) + a; w <= $sampled(r) + s; end always_comb s = r ? 5 : a;
+endmodule
+//// ff9
+module ff9(input clk, input [7:0] a, output logic [7:0] y, z); 
+ logic [7:0] r; logic [7:0] t; initial begin r = 1; r <= 7; end initial t = r; initial z = 2; 
+ always_ff @(posedge clk) begin y <= t + a; z <= z + r; end
+endmodule
+//// ff10
+module ff10(input clk, input [7:0] a, output logic [7:0] y, z); 
+ logic [7:0] r = 4; initial r <= r + 1; logic d = 1; initial d <= 0; always @(posedge clk) begin y <= r; z <= d; end 
+endmodule
+//// ff11
+module ff11(input clk, input [7:0] a, output logic [7:0] y); 
+ logic c2; initial c2 <= 0; always @(posedge clk) c2 <= ~c2; always @(negedge c2) y <= y + a;
+endmodule
+//// ff12
+module ff12(input clk, input [7:0] a, output logic [7:0] y); 
+ logic c2; initial c2 <= 1; always @(posedge clk) c2 <= ~c2; always @(posedge c2) y <= y + a;
+endmodule
+//// ff13
+module ff13(input clk, input [7:0] a, output logic [7:0] y); 
+ logic rst_n; initial begin rst_n <= 0; end always @(posedge clk) rst_n <= 1; always @(posedge clk or negedge rst_n) if (!rst_n) y <= 7; else y <= y + a;
+endmodule
+//// ff14
+module ff14(input clk, input [7:0] a, output logic [7:0] y); 
+ logic rst_n = 1; initial begin rst_n <= 0; end always @(posedge clk) rst_n <= 1; always @(posedge clk or negedge rst_n) if (!rst_n) y <= 7; else y <= y + a;
+endmodule

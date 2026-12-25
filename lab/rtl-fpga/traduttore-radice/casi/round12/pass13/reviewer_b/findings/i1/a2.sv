@@ -1,0 +1,1 @@
+module a2(input clk, input [1:0] i, input [3:0] a, input we, output [3:0] o); logic [3:0] m [0:3]; initial begin m[0] <= 1; m[0] = 3; m[1] = 5; m[2] <= m[1]; m[3] = 2; m[3] <= 9; end always_ff @(posedge clk) if (we) m[i] <= a; assign o = m[i]; endmodule

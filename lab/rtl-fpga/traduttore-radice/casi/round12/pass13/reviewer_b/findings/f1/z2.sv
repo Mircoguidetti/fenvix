@@ -1,0 +1,1 @@
+module z2(input clk, rst, input [7:0] a, output [7:0] o); logic [79:0] sh; initial sh <= 80'd1; always @(posedge clk) begin for (int i=1;i<80;i++) sh[i] <= sh[i-1]; sh[0] <= a[0]; end assign o = sh[8:1]; endmodule

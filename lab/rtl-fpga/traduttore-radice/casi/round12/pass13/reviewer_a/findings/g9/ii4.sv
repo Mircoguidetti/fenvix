@@ -1,0 +1,1 @@
+module ii4(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] x; wire [7:0] n = x + 3; always @(posedge clk) begin if (n[0]) x = a; else x = x + 1; z = z + 1; end always_comb y = n; endmodule

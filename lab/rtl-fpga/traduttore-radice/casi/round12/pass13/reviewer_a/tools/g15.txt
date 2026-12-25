@@ -1,0 +1,23 @@
+//// oo1
+module oo1(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire [7:0] k = ~{8{v}}; always @(posedge clk) y <= $past(k) + a; endmodule
+//// oo2
+module oo2(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; always @(posedge clk) begin if ($rose(k)) y <= y + 1; else y <= y + a; end endmodule
+//// oo3
+module oo3(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; logic [7:0] c; always @(k or a) c = a; always @(posedge clk) begin y <= c; end endmodule
+//// oo4
+module oo4(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; logic [7:0] c; always_latch if (k) c = a; always @(posedge clk) begin y <= c; end endmodule
+//// oo5
+module oo5(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; wire ck = clk & k; wire cn = clk ^ k; always @(posedge ck) y[3:0] <= a; always @(posedge cn) y[7:4] <= a; endmodule
+//// oo6
+module oo6(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; assert property (@(posedge clk) k) else y <= 5; always @(posedge clk) y <= a; endmodule
+//// oo7
+module oo7(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; initial assert (k) else y = 5; always @(posedge clk) y <= y + a; endmodule
+//// oo8
+module oo8(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; logic r = k; always @(posedge clk) begin r <= a[0]; y <= {y, r}; end endmodule
+//// oo9
+module oo9(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; logic r; initial r <= k; always @(posedge clk) begin r <= a[0]; y <= {y, r}; end endmodule
+//// oo10
+module oo10(input clk, input [7:0] a, output logic [7:0] y); wire v = 0; wire k = ~v; function [7:0] f(input x); f = {8{x}}; endfunction logic [7:0] r; initial begin r = f(k); end always @(posedge clk) begin r <= r + a; y <= r; end endmodule
+//// oo11
+module oo11_u(input clk, input [7:0] iv, a, output logic [7:0] y); initial y = iv; always @(posedge clk) y <= y + a; endmodule
+module oo11(input clk, input [7:0] a, output [7:0] y); oo11_u u(clk, 8'h42, a, y); endmodule

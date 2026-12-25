@@ -1,0 +1,1 @@
+module jj5(input clk, input [15:0] a, b, output logic [15:0] h, output logic g); logic [15:0] m [0:3]; always_ff @(posedge clk) begin m[a[1:0]] <= b; h <= (32'(m[0]) * m[1]) >> 16; g <= m[2] * m[3] > 32'd5000; end endmodule

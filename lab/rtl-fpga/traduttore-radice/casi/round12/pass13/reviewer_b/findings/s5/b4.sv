@@ -1,0 +1,1 @@
+module b4(input clk, input [3:0] a, output logic [3:0] q, output logic [6:0] seg); logic [6:0] rom [0:15] = '{7'h3f,7'h06,7'h5b,7'h4f,7'h66,7'h6d,7'h7d,7'h07,7'h7f,7'h6f,7'h77,7'h7c,7'h39,7'h5e,7'h79,7'h71}; localparam logic [3:0] T [4] = '{1,3,5,9}; always_ff @(posedge clk) begin seg <= rom[a]; q <= T[a[1:0]]; end endmodule

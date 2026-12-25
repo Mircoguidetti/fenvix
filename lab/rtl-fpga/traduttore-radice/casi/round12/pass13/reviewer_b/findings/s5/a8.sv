@@ -1,0 +1,2 @@
+module a8(input clk, input rst_n, input push, pop, input [7:0] d, output logic [7:0] o, output full, empty); logic [7:0] m [0:4]; logic [2:0] w, r; logic [2:0] c; function automatic [2:0] nx(input [2:0] p); nx = (p == 4) ? 0 : p + 1; endfunction assign full = c == 5; assign empty = c == 0;
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin w <= 0; r <= 0; c <= 0; end else begin if (push && !full) begin m[w] <= d; w <= nx(w); end if (pop && !empty) r <= nx(r); c <= c + (push && !full) - (pop && !empty); end assign o = m[r]; endmodule

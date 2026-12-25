@@ -1,0 +1,1 @@
+module dd2(input clk, input [2:0] a, output logic [3:0] q); logic [3:0] m [0:3]; assign m[0] = 0; genvar g; generate for (g=1; g<4; g=g+1) always_ff @(posedge clk) m[g] <= m[g-1] + a; endgenerate assign q = m[3]; endmodule

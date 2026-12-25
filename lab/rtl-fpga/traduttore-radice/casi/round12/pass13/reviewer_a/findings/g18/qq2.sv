@@ -1,0 +1,2 @@
+module qq2(input ca, cb, rst, input [7:0] a, output logic [7:0] y); logic [3:0] g1, g2, w, r; logic [3:0] b; always @(posedge ca or posedge rst) if (rst) begin w <= 0; g1 <= 0; end else begin w = w + a[0]; g1 <= w ^ (w >> 1); end
+ always @(posedge cb or posedge rst) if (rst) {g2, r} <= 0; else {g2, r} <= {g1, g2}; always_comb begin b[3] = r[3]; for (int i=2;i>=0;i--) b[i] = b[i+1] ^ r[i]; end assign y = {w, b}; endmodule

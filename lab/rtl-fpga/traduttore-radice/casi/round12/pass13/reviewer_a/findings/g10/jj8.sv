@@ -1,0 +1,1 @@
+module jj8(input clk, input [7:0] a, b, output logic [39:0] y, z); logic [7:0] m [0:15]; always_ff @(posedge clk) begin m[a[3:0]] <= b; y <= m[a[7:4]] - m[b[3:0]]; z <= {m[1], ~m[2]} + (m[3] << m[4][3:0]); end endmodule

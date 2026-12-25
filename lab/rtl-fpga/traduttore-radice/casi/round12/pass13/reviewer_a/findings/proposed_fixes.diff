@@ -1,0 +1,52 @@
+--- repo/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 10:35:38.796219447 +0000
++++ tmp/fixrepo/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 11:14:36.414347919 +0000
+@@ -203,7 +203,7 @@
+         stale = [(p, v) for p in self.edge if p.runner for v, w in p.runner.after.items() if w and v not in p.runner.writes and w.keys() & (self.seen_through({v}) - {v})]
+         middle = [(p, v) for p in self.comb if p.runner for v, w in p.runner.after.items() if v not in p.runner.writes and (again := {x for x, k in w.items() if p.runner.last.get(x, 0) > k}) and again & (self.seen_through({v}) - {v})]
+         if middle: out.append((f"a wire that a process reads between two = to something that the wire is made of: the pass `dfg` of Verilator 5.054 may put the logic of the wire in its place, and give the value of the first one: {first({f'{self.names[v]} at {place(p.node)}' for p, v in middle})}", written(p for p, _ in middle), {""}))
+-        before = [(p, v) for p in self.edge if p.runner and (mine := {x for x, k in p.runner.kinds.items() if "=" in k and x in self.names}) for v, w in p.runner.after.items() if v in self.by_variable and v not in p.runner.writes and (mine - w.keys()) & (self.made_of(v) - {v})]
++        before = [(p, v) for p in self.edge if p.runner and (mine := {x for x, k in p.runner.kinds.items() if "=" in k and x in self.names}) for v, w in p.runner.after.items() if v in self.by_variable and v not in p.runner.writes and any(v in self.reaches(x) for x in mine - w.keys() - {v})]
+         if before: out.append((f"a wire that a clocked process reads before it writes with = something that the wire is made of: the pass `split` of Verilator may cut the process in two and run the second part first, and give the new value: {first({f'{self.names[v]} at {place(p.node)}' for p, v in before})}", written(p for p, _ in before), {""}))
+         twins = [p for p in self.edge if self.twins(p)]
+         if twins: out.append((f"a process that starts on two edges of the same clock, that has more than one name there, with different `iff` conditions: Verilator may keep only one of them: {first({place(p.node) for p in twins})}", written(twins)))
+@@ -239,7 +239,7 @@
+         for p in everybody:
+             for x, where in p.runner.against.items(): apart.setdefault(x, set()).update(where)
+         out += [(f"{x}: {first(where)}", set()) for x, where in sorted(apart.items())] + [(x, set()) for x in standard.against(self.tree)]
+-        pulses = {v for p in self.edge for v in p.runner.rewritten & self.starters()}
++        again = set().union(*(p.runner.rewritten for p in self.edge)); pulses = again & self.starters() if again else set()
+         if pulses: out.append((f"a signal that starts processes and that a clocked process writes with = more than once: if it goes up and down again in the same instant, for the standard it is an edge, for Verilator and here it is not: {first(self.names[v] for v in pulses)}", set()))
+         for p in everybody:
+             for x in p.runner.odd | (p.runner.jumped if not p.senses else set()): texts.setdefault(x, []).append(p)
+@@ -281,6 +281,20 @@
+         senses = [*dict.fromkeys(p.senses)]; one = lambda s: next(iter(self.facts(s.free, s.kind)), s.free)   # noqa: E731
+         return any(s.condition != q.condition and one(s) == one(q) for k, s in enumerate(senses) for q in senses[:k])
+ 
++    def reaches(self, x):
++        """the variables that are made from x through logic: a variable written with = inside a process mostly goes nowhere"""
++        if x not in self.kept_cones:
++            if None not in self.kept_cones:
++                to = self.kept_cones[None] = {}
++                for p in self.comb:
++                    for v in self.written(p.node, "RD") - self.its_own(p): to.setdefault(v, []).append(self.written(p.node))
++            seen, todo = set(), [x]
++            while todo:
++                for made in self.kept_cones[None].get(todo.pop(), ()):
++                    new = made - seen; seen |= new; todo += new
++            self.kept_cones[x] = seen
++        return self.kept_cones[x]
++
+     def made_of(self, v):
+         """seen_through one variable, kept"""
+         if v not in self.kept_cones: self.kept_cones[v] = self.seen_through({v})
+@@ -300,7 +314,9 @@
+             return out
+         ours = starts(self.tree); gone = {x for x, n in starts(plain).items() if ours.get(x, 0) < n}
+         if not gone: return []
+-        other = Netlist(plain, self.given, None, False, False, True); mine = {n: v for v, n in self.names.items()}; begun = None
++        try: other = Netlist(plain, self.given, None, False, False, True)
++        except Stop: return [(place(p.node), self.written(p.node)) for p in self.edge if p.node.get("loc") in gone] or [(place({"loc": x}), set()) for x in gone]
++        mine = {n: v for v, n in self.names.items()}; begun = None
+         try: other.attempt(other.prepare); begun = set(other.begun)
+         except Stop: pass   # not known: it may be any of them
+         here = {}

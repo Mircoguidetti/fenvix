@@ -1,0 +1,1 @@
+module a7(input clk, input [3:0] a, output logic [3:0] q, output logic [3:0] s); logic [3:0] e; initial begin e = 3; e <= 4; end always @(e) s = a; always_ff @(posedge clk) begin q <= e + a; if (a==1) e <= a; end endmodule

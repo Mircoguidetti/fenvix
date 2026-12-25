@@ -1,0 +1,26 @@
+//// pp1
+module pp1_u(input clk, input rst, input [7:0] d, output logic [7:0] q); always @(posedge clk or posedge rst) if (rst) q <= 8'h11; else q <= q + d; endmodule
+module pp1(input clk, input [7:0] a, output [7:0] y, z); wire nc; pp1_u u(clk, nc, a, y); pp1_u v(clk, , a, z); endmodule
+//// pp2
+module pp2(input clk, input [7:0] a, output logic [7:0] y); wire r; logic [7:0] c; always @(posedge clk or negedge r) if (!r) c <= 8'h11; else c <= c + a; assign y = c; endmodule
+//// pp3
+module pp3(input clk, input [7:0] a, output logic [7:0] y, z); logic s; logic [7:0] c; always @(posedge clk or negedge s) if (!s) c <= 8'h11; else c <= c + a; initial s = 1; always @(posedge clk) s <= 1; assign y = c; assign z = {8{s}}; endmodule
+//// pp4
+module pp4(input clk, input [7:0] a, output logic [7:0] y, z); logic s = 0; logic [7:0] c; always @(posedge clk) s <= 1; always @(posedge s) c <= 7; always @(posedge clk) y <= c + a; always @(s) z = z + 3; endmodule
+//// pp5
+module pp5(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic [7:0] c; always @(posedge clk iff t or posedge t) c <= c + 1; assign y = c; endmodule
+//// pp6
+module pp6(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic [7:0] c, d; always @(posedge clk or posedge t) begin c = c + 1; d <= c; end always @(posedge clk) y <= d; endmodule
+//// pp7
+module pp7(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic [7:0] c; logic k; always @(posedge t) k = 1; always @(posedge k) c = 5; always @(posedge clk) y <= c + a; endmodule
+//// pp8
+module pp8_u(input t, output logic k); always @(posedge t) k = 1; endmodule
+module pp8(input clk, input [7:0] a, output logic [7:0] y); wire k; pp8_u u(1'b1, k); always @(posedge clk) y <= k + a; endmodule
+//// pp9
+module pp9(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic [7:0] m [0:3]; logic [7:0] k; wire w = k[0]; always @(posedge t) k <= 9; always_comb y = w ? a : 3; endmodule
+//// pp10
+module pp10(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic q; logic [7:0] c; always @(posedge t) q <= 1; always @(posedge clk or posedge q) if (q) c <= 3; else c <= a; assign y = c; endmodule
+//// pp11
+module pp11(input clk, input [7:0] a, output logic [7:0] y); localparam N = 3; wire [2:0] t = N; logic [7:0] c; always @(posedge t[1]) c <= 3; always @(posedge t[2]) c <= 5; assign y = c; endmodule
+//// pp12
+module pp12(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic [7:0] c; genvar g; generate for (g=0;g<8;g=g+1) always @(posedge clk or posedge t) if (t) c[g] <= g[0]; else c[g] <= a[g]; endgenerate assign y = c; endmodule

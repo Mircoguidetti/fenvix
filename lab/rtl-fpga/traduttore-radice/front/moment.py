@@ -121,6 +121,7 @@ class Moment:
         if v in net.registers: return i if op == "keep" and v in net.shared else self.words(v, low, w, lambda k: self.value(v, k))
         cuts = net.cuts(v, low, w)
         if v in net.latches: return self.latch(v, low, w)
+        if self.outer and net.rings().get(v) != net.rings().get(self.inside): return self.outer.resolve(i)   # it does not depend on the latch that is being worked out: it is the same for all of them
         return [net.constant_bits(v, a, b - a) if p is None else net.driven(p, v, a, b - a) for a, b, p in reversed(cuts)]
 
     def words(self, v, low, w, word):
@@ -159,7 +160,7 @@ class Moment:
         if (v, low, w) not in top.latched:
             x, before = top.logic(v, low, w), top.earlier
             if before and before.logic(v, low, w) == x: top.latched[v, low, w] = before.latch(v, low, w)   # nothing has changed: working it out twice gives the same (Netlist.check_latch)
-            else: top.latched[v, low, w] = self.g.replace(x, {i: top.held(v, self.g.nodes[i][3][1], self.g.width(i)) for i in self.g.support(x) if self.g.nodes[i][0] == "held" and self.g.nodes[i][3][0] == v})
+            else: top.latched[v, low, w] = self.g.filled(x, v, lambda at, n: top.held(v, at, n))
         return top.latched[v, low, w]
 
     def logic(self, v, low, w):

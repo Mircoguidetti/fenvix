@@ -1,0 +1,1 @@
+module a1(input clk, input [1:0] i, input [7:0] a, output [7:0] o, w); wire [7:0] x [0:3]; assign x[0] = 0; assign x[1] = 8'h55; assign x[2] = a; assign x[3] = 7; assign o = x[i]; assign w[3:0] = 1; assign w[7:4] = 9; endmodule

@@ -1,0 +1,2 @@
+package pk; typedef struct packed {logic [2:0] op; logic [4:0] im;} ins; function automatic ins dec(input logic [7:0] x); dec = x; dec.op[0] ^= x[7]; endfunction localparam ins NOP = '{op:3'd2, im:5'd1}; endpackage
+module a6 import pk::*; (input clk, input [7:0] a, output logic [7:0] q, output logic [2:0] op); ins i, j = NOP; always_comb i = dec(a); always_ff @(posedge clk) begin j <= i; q <= {j.im, j.op}; op <= dec(q).op; end endmodule

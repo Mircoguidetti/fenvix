@@ -41,6 +41,7 @@ class Graph:
 
     def __init__(self):
         self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}
+        self.holding = bytearray()   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -49,7 +50,7 @@ class Graph:
             if self.room is not None and op != "const":
                 if not self.room: raise Full
                 self.room -= 1
-            i = self.index[key] = len(self.nodes); self.nodes.append(key)
+            i = self.index[key] = len(self.nodes); self.nodes.append(key); self.holding.append(op == "held" or any(self.holding[a] for a in args))
         return i
 
     def width(self, i): return self.nodes[i][1]
@@ -321,6 +322,22 @@ class Graph:
             new = [memo[a] for a in args]
             memo[i] = i if new == list(args) else (self.make if op in ("memr", "aref", "sampled") else self.op)(op, w, new, numbers)
             stack.pop()
+        return memo[node]
+
+    def filled(self, node, v, old):
+        """the node with old(position, width) in place of the old bits of latch v. Only the part that has some is looked at: the rest may be all the logic of the circuit, the same for every latch"""
+        stack, memo = [node], {}
+        while stack:
+            i = stack[-1]
+            if i in memo: stack.pop(); continue
+            op, w, args, numbers = self.nodes[i]
+            if not self.holding[i]: memo[i] = i
+            elif op == "held": memo[i] = old(numbers[1], w) if numbers[0] == v else i
+            if i in memo: stack.pop(); continue
+            missing = [a for a in args if a not in memo]
+            if missing: stack += missing; continue
+            new = [memo[a] for a in args]
+            memo[i] = i if new == list(args) else (self.make if op in ("memr", "aref", "sampled") else self.op)(op, w, new, numbers); stack.pop()
         return memo[node]
 
     def plain(self, node):

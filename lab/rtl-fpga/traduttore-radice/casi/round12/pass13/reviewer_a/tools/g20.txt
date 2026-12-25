@@ -1,0 +1,13 @@
+//// ss1
+module ss1_u(input clk, input [7:0] a, output logic [7:0] y); wire v = 1; wire w = v; logic [7:0] pc; initial pc = w ? 8'h10 : 0; always @(posedge clk) pc <= pc + a; assign y = pc; endmodule
+module ss1_v(input clk, input [7:0] a, input [31:0] m, n, input [2:0] s, output logic [31:0] pc); always @(posedge clk) pc <= (~{31'd0, m != n}) >> s; endmodule
+module ss1(input clk, input [7:0] a, input [31:0] m, n, input [2:0] s, output [7:0] y, output [31:0] z); ss1_u u(clk, a, y); ss1_v v(clk, a, m, n, s, z); endmodule
+//// ss2
+module ss2(input clk, input [7:0] a, output logic [7:0] y); wire z = 0; wire [1:0] sel = {~z, z}; logic [7:0] m [0:3]; initial begin m[0]=1; m[1]=2; m[2]=3; m[3]=4; end logic [7:0] r; initial r = m[sel]; always @(posedge clk) begin r <= r + a; y <= r + m[a[1:0]]; end endmodule
+//// ss3
+module ss3(input clk, input [7:0] a, output logic [7:0] y); localparam P = 5; wire [7:0] k = P + 1; logic [7:0] r = k; always @(posedge clk) r <= r + a; assign y = r; endmodule
+//// ss4
+module ss4(input clk, input [7:0] a, output logic [7:0] y); wire [3:0] lo = 4'h5; wire [7:0] k = {lo, 4'h1}; logic [7:0] r; initial r = k; always @(posedge clk) r <= r + a; assign y = r; endmodule
+//// ss5
+module ss5_c(input [7:0] seed, input clk, input [7:0] a, output logic [7:0] y); wire [7:0] s2 = seed; initial y = s2; always @(posedge clk) y <= y ^ a; endmodule
+module ss5(input clk, input [7:0] a, output [7:0] y); wire [7:0] sd = 8'hA5; ss5_c c(sd, clk, a, y); endmodule

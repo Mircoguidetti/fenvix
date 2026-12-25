@@ -1,0 +1,1 @@
+module a7(input clk, input [3:0] a, output logic [3:0] q, r); logic rn; initial rn <= 0; always @(posedge clk) rn <= 1; always @(posedge clk or negedge rn) if (!rn) q <= 7; else q <= a; always @(posedge clk) if (!rn) r <= 7; else r <= a + r; endmodule

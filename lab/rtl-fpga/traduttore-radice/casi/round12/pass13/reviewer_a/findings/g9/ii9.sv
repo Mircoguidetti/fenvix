@@ -1,0 +1,1 @@
+module ii9(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] x; wire [7:0] n = x + 3; always @(posedge clk) begin y <= n; x = x + a; x = x + 1; end always @(negedge clk) begin z <= n; end endmodule

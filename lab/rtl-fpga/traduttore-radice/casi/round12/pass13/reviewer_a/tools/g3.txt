@@ -1,0 +1,67 @@
+//// cc1
+module cc1(input clk, input [7:0] a, output [7:0] y, output logic [7:0] q);
+ supply0 g; supply1 v; wire [7:0] w; assign w[3:0] = 4'd0; assign w[7:4] = a[3:0]; assign y = w | {8{g}}; always_ff @(posedge clk) q <= w ^ {8{v}};
+endmodule
+//// cc2
+module cc2_s(input [3:0] i, output [3:0] o); assign o = i + 1; endmodule
+module cc2(input clk, input [7:0] a, output logic [7:0] q);
+ wire [3:0] w, z; cc2_s u(.i(4'd3), .o(w)); cc2_s v(.i(a[3:0]), .o(z)); always_ff @(posedge clk) q <= w ^ z;
+endmodule
+//// cc3
+module cc3_s(input [3:0] i, output [3:0] o, output e); assign o = i + 1; assign e = 0; endmodule
+module cc3(input clk, input [7:0] a, output logic [7:0] q);
+ wire [3:0] w; wire e = 1'b0; cc3_s u(.i(a[3:0]), .o(w), .e(e)); always_ff @(posedge clk) q <= w ^ {4{e}};
+endmodule
+//// cc4
+module cc4(input clk, input [7:0] a, output logic [7:0] q);
+ logic r = 0; assign r = 0; logic [7:0] s = 8'h55; always_comb s = a; always_ff @(posedge clk) q <= s ^ {8{r}};
+endmodule
+//// cc5
+module cc5(input clk, input [7:0] a, output logic [7:0] q);
+ wire [7:0] w; assign w = 8'd0; assign w = 8'd0; always_ff @(posedge clk) q <= w ^ a;
+endmodule
+//// cc6
+module cc6(input clk, input [7:0] a, output logic [7:0] q);
+ parameter EN = 0; wire [7:0] w; assign w = EN ? a : 8'd0; assign w = a + 1; always_ff @(posedge clk) q <= w ^ a;
+endmodule
+//// cc7
+module cc7(input clk, input [7:0] a, output logic [7:0] q);
+ wire [7:0] w; wire e = 0; assign w = {8{e}} & a; assign w = a + 1; always_ff @(posedge clk) q <= w ^ a;
+endmodule
+//// cc8
+module cc8(input clk, input [7:0] a, output logic [7:0] q);
+ wire [7:0] w; assign w = 8'bz; assign w = a + 1; always_ff @(posedge clk) q <= w ^ a;
+endmodule
+//// cc9
+interface cc9_i; logic [7:0] d; logic v; assign v = 1'b0; modport m(output d, input v); modport s(input d, output v); endinterface
+module cc9_a(cc9_i.m x, input [7:0] a); assign x.d = x.v ? 0 : a; endmodule
+module cc9_b(cc9_i.s x, input clk, output logic [7:0] q); assign x.v = 1'b1; always_ff @(posedge clk) q <= x.d; endmodule
+module cc9(input clk, input [7:0] a, output logic [7:0] q); cc9_i i(); cc9_a u(.x(i), .a(a)); cc9_b v(.x(i), .clk(clk), .q(q)); endmodule
+//// cc10
+module cc10(input clk, input [7:0] a, output logic [7:0] q);
+ struct packed { logic [3:0] h; logic [3:0] l; } s; assign s.h = 4'd2; assign s.l = a[3:0]; always_ff @(posedge clk) q <= s;
+endmodule
+//// cc11
+module cc11(input clk, input [7:0] a, output logic [7:0] q);
+ struct packed { logic [3:0] h; logic [3:0] l; } s; assign s.h = 4'd2; assign s = a; always_ff @(posedge clk) q <= s;
+endmodule
+//// cc12
+module cc12(input clk, input [7:0] a, output logic [7:0] q);
+ logic [7:0] m [0:1]; assign m[0] = 4'd2; assign m[0] = a; assign m[1] = 0; always_ff @(posedge clk) q <= m[a[0]];
+endmodule
+//// cc13
+module cc13(input clk, input [7:0] a, output logic [7:0] q);
+ logic [7:0] m [0:1]; assign m = '{8'd1, 8'd2}; assign m[0] = a; always_ff @(posedge clk) q <= m[a[0]];
+endmodule
+//// cc14
+module cc14(input clk, input [7:0] a, output logic [7:0] q);
+ logic [7:0] w; always_comb w = 0; always_comb w = a; always_ff @(posedge clk) q <= w;
+endmodule
+//// cc15
+module cc15(input clk, input [7:0] a, output logic [7:0] q);
+ wire [7:0] w; buf (w[0], 1'b0); pullup(w[1]); assign w[7:1] = a; and (w[0], a[0], a[1]); always_ff @(posedge clk) q <= w;
+endmodule
+//// cc16
+module cc16(input clk, input [7:0] a, output logic [7:0] q);
+ tri0 [7:0] w; tri1 z; assign w = a[0] ? 8'bz : a; always_ff @(posedge clk) q <= w + z;
+endmodule

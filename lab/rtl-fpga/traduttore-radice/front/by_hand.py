@@ -101,6 +101,12 @@ def case_278500208(x, m, n): return int(x["i"] == 0)   # a comparison has no sig
 def u_base(x): return inv(int(x["a"] < 3)) >> (x["a"] & 31) >> x["i"]
 
 
+def y7(x): return sum((x["b"] >> i % 32 & 1) << i for i in range(100))   # all the rounds of the loop write
+
+
+def z2(x, sh): return (sh[0] << 1 | x["a"] & 1) & (1 << 80) - 1
+
+
 def cv_div_if(x, r): return 0x80000000 if x["m"] else r[0]   # the smallest number divided by -1: on 32 bits it is the smallest again
 
 
@@ -111,7 +117,9 @@ CASES = {"round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "r
          "round12/run14/case_274001654.sv": (case_274001654, "output", "o2"), "round12/run14/case_274004817.sv": (case_274004817, "register", "o0"),
          "round12/run14/case_274800339.sv": (case_274800339, "output", "y4"), "round12/pass11/reviewer_a/g_inst_706001135.sv": (g_inst_706001135, "register", "i2.y1"),
          "round12/run15/case_277004923.sv": (case_277004923, "output", "o2"), "round12/run15/case_278500208.sv": (case_278500208, "output", "y1"), "round12/hunt/corner_values/cv_div_if.sv": (cv_div_if, "register", "r"),
-         **{f"round12/pass12/reviewer_b/findings/b6/{f}.sv": (u_base, kind, at) for f, kind, at in (("u_base", "output", "x"), ("u_ffs", "register", "x"), ("u_mem", "output", "z"))}}
+         **{f"round12/pass12/reviewer_b/findings/b6/{f}.sv": (u_base, kind, at) for f, kind, at in (("u_base", "output", "x"), ("u_ffs", "register", "x"), ("u_mem", "output", "z"))},
+         "round12/pass13/reviewer_b/findings/f1/y7.sv": (y7, "register", "q"), "round12/pass13/reviewer_b/findings/f1/y1.sv": (lambda x: x["b"], "register", "q"),
+         "round12/pass13/reviewer_b/findings/f1/z2.sv": (z2, "register", "sh")}
 
 
 def different(name):

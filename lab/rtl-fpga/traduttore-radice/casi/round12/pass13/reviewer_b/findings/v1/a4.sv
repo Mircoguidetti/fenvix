@@ -1,0 +1,1 @@
+module a4(input clk, input rst, input [7:0] a, output reg [7:0] q, output reg [7:0] cnt); always @(posedge clk) begin cnt = cnt + 1; if (cnt == a) cnt = 0; if (rst) cnt = 0; end always @(negedge clk) q <= cnt; endmodule

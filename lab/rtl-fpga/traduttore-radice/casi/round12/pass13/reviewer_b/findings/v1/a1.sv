@@ -1,0 +1,1 @@
+module a1(input clk, input [3:0] int_, \class , \a.b , input [3:0] fnx, output logic [3:0] q, \o[1] , output logic [3:0] state, was); always_ff @(posedge clk) begin q <= \class + \a.b ; \o[1] <= int_; state <= fnx; was <= state ^ was; end endmodule

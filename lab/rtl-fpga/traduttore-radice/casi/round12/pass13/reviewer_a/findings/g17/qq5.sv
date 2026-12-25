@@ -1,0 +1,1 @@
+module qq5(input clk, rst_n, input [7:0] a, output logic [7:0] y, output v); logic [1:0] sy; always @(posedge clk or negedge rst_n) if (!rst_n) sy <= 0; else sy <= {sy[0], 1'b1}; always @(posedge clk or negedge sy[1]) if (!sy[1]) y <= 8'h77; else y <= y ^ a; assign v = sy[1]; endmodule

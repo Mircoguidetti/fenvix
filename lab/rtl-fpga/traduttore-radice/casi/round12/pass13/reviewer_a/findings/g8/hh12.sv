@@ -1,0 +1,1 @@
+module hh12(input clk, en, input [7:0] a, output logic [7:0] y); reg por = 1; always @(posedge clk) por <= 0; wire r = por | en; reg [7:0] c = 9; always @(posedge clk or posedge r) if (r) c <= 1; else c <= c + a; assign y = c; endmodule

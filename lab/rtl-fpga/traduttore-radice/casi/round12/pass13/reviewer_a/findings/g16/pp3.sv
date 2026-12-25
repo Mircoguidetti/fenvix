@@ -1,0 +1,1 @@
+module pp3(input clk, input [7:0] a, output logic [7:0] y, z); logic s; logic [7:0] c; always @(posedge clk or negedge s) if (!s) c <= 8'h11; else c <= c + a; initial s = 1; always @(posedge clk) s <= 1; assign y = c; assign z = {8{s}}; endmodule

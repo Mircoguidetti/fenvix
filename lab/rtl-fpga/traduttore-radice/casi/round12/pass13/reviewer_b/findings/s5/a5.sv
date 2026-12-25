@@ -1,0 +1,1 @@
+module a5(input clk, rst, input [7:0] a, output logic [7:0] q, p, output logic r2); always @(posedge clk, posedge rst) if (rst) q <= 1; else q <= q + a; always @(posedge clk) begin r2 <= rst; if (rst) p <= a; end endmodule

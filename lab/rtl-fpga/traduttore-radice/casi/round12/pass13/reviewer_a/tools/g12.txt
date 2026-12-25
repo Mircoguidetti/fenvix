@@ -1,0 +1,21 @@
+//// ll1
+module ll1(input clk, input [7:0] a, output logic [7:0] y); wire tie1 = 1; wire z0 = 0; wire [7:0] k = {8{z0}} | 8'd7; logic [7:0] r; initial r = k; logic [7:0] z;
+ always_ff @(posedge clk or posedge tie1) if (tie1) z <= 3; else z <= a; always_ff @(posedge clk) begin y <= z + r; r <= a; end endmodule
+//// ll2
+module ll2(input clk, input [7:0] a, output logic [7:0] y); wire tie1 = 1; wire z0 = 0; wire dbg = z0 & tie1; logic [7:0] r; initial if (dbg) r = 4; else r = 8; logic [7:0] z;
+ always_ff @(posedge clk or posedge tie1) if (tie1) z <= 3; else z <= a; always_ff @(posedge clk) begin y <= z + r; r <= a; end endmodule
+//// ll3
+module ll3(input clk, input [7:0] a, output logic [7:0] y); wire tie1 = 1; wire z0 = 0; wire dbg = ~z0; logic [7:0] r; logic [7:0] z;
+ always_ff @(posedge clk or posedge tie1) if (tie1) z <= 3; else z <= a; always_ff @(posedge clk) begin if (dbg) y <= z + r; else begin y <= $random; end r <= a; end endmodule
+//// ll4
+module ll4(input clk, input [7:0] a, output logic [7:0] y); wire tie1 = 1; wire z0 = 0; wire dbg = z0; logic [7:0] r; logic [7:0] z; string s; real q;
+ initial if (dbg) begin q = 1.5; s = "abc"; r = $random; $display("%s %f", s, q); end
+ always_ff @(posedge clk or posedge tie1) if (tie1) z <= 3; else z <= a; always_ff @(posedge clk) begin y <= z + r; r <= a; if (dbg) $display("%t", $time); end endmodule
+//// ll5
+module ll5(input clk, input [7:0] a, output logic [7:0] y); wire tie1 = 1; wire z0 = 0; wire dbg = ~z0; logic [7:0] r; logic [7:0] z; 
+ always_ff @(posedge clk iff (z0 & dbg & $rose(a[0]))) r <= a;
+ always_ff @(posedge clk or posedge tie1) if (tie1) z <= 3; else z <= a; always_ff @(posedge clk) begin y <= z + r; end endmodule
+//// ll6
+module ll6(input clk, input [7:0] a, output logic [7:0] y); wire tie1 = 1; wire z0 = 0; logic [7:0] r; logic [7:0] z; integer n;
+ initial begin n = 0; while (n < (z0 ? 1000000 : 4)) n = n + 1; r = n; end
+ always_ff @(posedge clk or posedge tie1) if (tie1) z <= 3; else z <= a; always_ff @(posedge clk) begin y <= z + r; r <= r + 1; end endmodule

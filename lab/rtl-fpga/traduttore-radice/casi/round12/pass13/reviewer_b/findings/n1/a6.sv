@@ -1,0 +1,1 @@
+module a6(input clk, input [1:0] wp, input [7:0] d, output [31:0] o); logic [7:0] m [0:3]; always_ff @(posedge clk) begin m[wp] <= d; m[wp+1] <= d+1; m[wp+2] <= ~d; end assign o = {m[3],m[2],m[1],m[0]}; endmodule

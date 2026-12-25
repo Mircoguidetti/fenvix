@@ -1,0 +1,1 @@
+module d2(input clk, input [3:0] a, output logic [3:0] q, r); wire i = 0; wire s = ~i; always_ff @(posedge clk or posedge s) if (s) q <= 3; else q <= a; localparam E = 0; always @(posedge clk) if (E) r <= $random; else r <= a; endmodule

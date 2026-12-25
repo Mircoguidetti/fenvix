@@ -1,0 +1,1 @@
+module a3(input clk, input [7:0] a, output logic [7:0] y, output logic [7:0] q); always_comb begin : x automatic logic [7:0] t = a; while (t[0] && t != 8'hff) begin t = {1'b0, t[7:1]}; end y = t; end always_ff @(posedge clk) begin case (a) inside [8'd0:8'd9]: q <= 1; 8'b1???_0000: q <= 2; default q <= y; endcase end endmodule

@@ -353,7 +353,7 @@ class Runner:
         g, index = self.g, []
         while n["type"] == "ARRAYSEL":
             index.append(self.expr(n["bitp"][0], st))
-            if writing: self.wraps(n["bitp"][0], st)
+            if writing: self.wraps(n, n["bitp"][0], st)
             n = n["fromp"][0]
         if n["type"] == "SAMPLED": n = n["exprp"][0]
         if n["type"] != "VARREF": raise Stop(f"{place(n)}: element of a {n['type']}")
@@ -369,15 +369,24 @@ class Runner:
         for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
         return var, address
 
-    def wraps(self, n, st):
-        """n: the index of something that is written. Verilator takes only the bits that the array needs, so a write past the end goes to another place; for the standard it does nothing"""
-        found = standard.wraps(self.tree, n) if n["type"] == "SEL" else None
-        if not found: return
-        x, low, high = found; g = self.g
-        if not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(x)):   # these would be run twice
-            a = self.expr(x, st); high = min(high or g.width(a), g.width(a))
-            if high <= low or g.never(g.both(st.path, g.true(g.extract(a, low, high - low)))): return
-        self.against.setdefault("an index with more bits than it needs: a write past the end goes to another element for Verilator and here, for the standard it does nothing", set()).add(place(n))
+    def wraps(self, n, index, st):
+        """n: an element or a bit that is written, index: its position. Verilator takes only the bits that the array needs, so a write past the end goes to another place; for the standard it does nothing"""
+        if index["type"] == "CONST" or not self.tree.folder: return   # no folder: the tree of -O0, which is run only to see what it starts (netlist.lost_starts), and has no notes of its own
+        g, here, places = self.g, None, self.against.setdefault("an index with more bits than it needs: a write past the end goes to another element for Verilator and here, for the standard it does nothing", set())
+        if place(n) in places: return
+        if index["type"] == "SEL" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(index)): here = index["fromp"][0]   # those would be run twice
+
+        def leaf(x, w, signed):
+            """a variable that has only one value here, as the one that counts the rounds of a loop"""
+            y = next((y for y in walk(index) if y["type"] == "VARREF" and y["loc"] == x["loc"]), None); v = g.value(self.expr(y, st)) if y else None
+            return None if v is None else (v - (v >> w - 1 << w),) * 2 if signed else (v, v)
+        for x, w in standard.cuts(self.tree).get(n["loc"], ()):
+            low, high = standard.span(self.tree.wide, x, leaf)
+            if low >= 0 and high < 1 << w: continue
+            if here and standard.number(index["lsbp"][0]) == 0:
+                a = self.expr(here, st)
+                if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))): continue
+            places.add(place(n)); return
 
     def shorter(self, i, size):
         """an index without the zeros that a wider type puts in front"""
@@ -589,7 +598,7 @@ class Runner:
     def assign(self, n, value, st, later):
         t, g = n["type"], self.g
         low, w, at = 0, g.width(value), None   # at: the position in the variable or in the element, when it is only a part. Verilator joins a part of a part
-        if t == "SEL": at = self.expr(n["lsbp"][0], st); self.wraps(n["lsbp"][0], st); n = n["fromp"][0]; t = n["type"]
+        if t == "SEL": at = self.expr(n["lsbp"][0], st); self.wraps(n, n["lsbp"][0], st); n = n["fromp"][0]; t = n["type"]
         if t == "VARREF":
             var = self.variable(n); s = self.shape(var)
             if not later and var in st.now: self.rewritten.add(var)

@@ -1,0 +1,1 @@
+module qq8(input clk, input [99:0] a, input [6:0] s, output logic [99:0] y, output logic [99:0] z, output logic [6:0] n); always @(posedge clk) begin y <= (a << s) | (a >> (100 - s)); z[s -: 10] <= a[9:0]; z[99:90] <= a[s +: 10]; n <= $countones(a) - ^a; end endmodule

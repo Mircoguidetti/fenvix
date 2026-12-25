@@ -1,0 +1,1 @@
+module m1(input clk, we, input [16:0] i, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:131071]; initial for (int k=0;k<131072;k++) m[k] = 0; always @(posedge clk) begin if (we) m[i] <= d; q <= m[i]; end endmodule

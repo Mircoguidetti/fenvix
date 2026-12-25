@@ -6,21 +6,24 @@ import re
 from tree import place, walk
 
 SELECTS = {"SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS"}
+UNTYPED = "a parameter without a type that is given a value of another width or sign: for the standard it takes them from the value, Verilator (and this circuit) may keep 32 bits"
 CASES = {"CASE", "CASEZ", "CASEX"}
 
 
 def against(t):
     """[remark] for the tree t (tree.Tree)"""
     root = t.written(); every = [*walk(root)]; at = {x["addr"]: x for x in every if "addr" in x}; out = {}
+    started = {p["loc"] for a in t.active if any(x["edgeType"] in ("CHANGED", "POS", "NEG", "BOTH") for x in t.senses(a)) for p in a.get("stmtsp", [])}   # what is still a process with a list, and starts only for that
     note = lambda what, n: out.setdefault(what, set()).add(place(n))   # noqa: E731
     for p in every:
         if p["type"] != "ALWAYS": continue
         items = [s for x in p.get("sentreep", []) for s in x.get("sensesp", [])]; kinds = {s["edgeType"] for s in items}
         if "COMBO_STAR" in kinds and p.get("keyword") == "always" and hidden(p, at): note("an `always @*` that calls a function that reads other variables by itself: for the standard it does not start when only those change, for Verilator and here it does", p)
-        if "CHANGED" in kinds and any(s["edgeType"] == "CHANGED" and s["sensp"][0]["type"] in SELECTS and partial(s["sensp"][0], items) for s in items): note("a process that starts on a part of a signal: for Verilator and here it starts when any bit of the signal changes", p)
+        if "CHANGED" in kinds and p["loc"] not in started and any(s["edgeType"] == "CHANGED" and s["sensp"][0]["type"] not in ("VARREF", "VARXREF") and partial(s["sensp"][0], items) for s in items): note("a process that starts on a part of a signal, or on something worked out from it: Verilator, and this circuit, take it for plain logic, that changes when any bit of the signal does", p)
         for k, s in enumerate(items):
             if any(clash(s, q) for q in items[:k]): note("a process that starts twice on the same signal, with different `iff` conditions: Verilator keeps only one of them, and so does this circuit", p)
     for n in every:
+        if n["type"] in ("BUFIF0", "BUFIF1", "NOTIF0", "NOTIF1"): note("a wire that may be left without a value (z): Verilator and this circuit give 0 there", n)
         if n["type"] == "PIN" and not n.get("exprp") and at.get(n.get("modVarp"), {}).get("direction") == "INPUT": note("an input of a module that nothing is connected to: it is z for the standard, 0 for Verilator and here", n)
     inside = {id(x) for c in every if c["type"] in CASES for i in c.get("itemsp", []) for k in i.get("condsp", []) for x in walk(k)} | {id(x) for n in every if n["type"] in ("EQWILD", "NEQWILD", "EQCASE", "NEQCASE", "INSIDE", "INSIDERANGE") for x in walk(n)}
     driven = {id(x) for n in every if n["type"] == "ASSIGNW" for x in walk(n["rhsp"][0])}
@@ -29,12 +32,18 @@ def against(t):
             note("a wire that may be left without a value (z): Verilator and this circuit give 0 there" if id(n) in driven else "a value with digits z: they are 0 for Verilator and here", n)
     first = [*walk(t.dumped("cells"))]; modules = {x["addr"]: x for x in first if x["type"] == "MODULE"}
     for c in first:
+        if c["type"] == "DEFPARAM" and c.get("rhsp") and wider(c["rhsp"][0]) and any(x["name"] == c["name"] and untyped(x) for m in modules.values() for x in walk(m) if x["type"] == "VAR" and x.get("isGParam")): note(UNTYPED, c)
         if c["type"] != "CELL" or not c.get("paramsp") or c.get("modp") not in modules: continue
-        given = [x for x in walk(modules[c["modp"]]) if x["type"] == "VAR" and x.get("isGParam")]; free = {x["name"] for x in given if all(d["type"] == "BASICDTYPE" and d.get("keyword") == "LOGIC_IMPLICIT" and not d.get("rangep") for d in x.get("childDTypep", []))}   # those without a type of their own
+        given = [x for x in walk(modules[c["modp"]]) if x["type"] == "VAR" and x.get("isGParam")]; free = {x["name"] for x in given if untyped(x)}
         for p in c["paramsp"]:
             m = re.fullmatch(r"__paramNumber(\d+)", p["name"]); name = given[int(m.group(1)) - 1]["name"] if m and int(m.group(1)) <= len(given) else p["name"]
-            if name in free and p.get("exprp") and wider(p["exprp"][0]): note("a parameter without a type that is given a value of another width or sign: for the standard it takes them from the value, Verilator (and this circuit) may keep 32 bits", p)
+            if name in free and p.get("exprp") and wider(p["exprp"][0]): note(UNTYPED, p)
     return [f"{what}: {', '.join(sorted(x, key=lambda y: int(y.split()[-1]) if y.split()[-1].isdigit() else 0)[:3])}" for what, x in out.items()]
+
+
+def untyped(x):
+    """a parameter without a type of its own"""
+    return all(d["type"] == "BASICDTYPE" and d.get("keyword") == "LOGIC_IMPLICIT" and not d.get("rangep") for d in x.get("childDTypep", []))
 
 
 def hidden(p, at):
@@ -79,21 +88,47 @@ def wider(n):
     return any(x.startswith("'") for x in names) or n["type"] != "CONST" and any(not x.lstrip("?").startswith("32") or "'s" not in x and "?s" not in x for x in names)
 
 
-def wraps(t, n):
-    """n: the index of an element or of a bit in the tree after `active`. Its value before Verilator took only the bits that the array needs, as (node, lowest bit that was dropped, the one after the last, None if it is the end of the node); None if nothing was"""
-    low = number(n["lsbp"][0]) if n["type"] == "SEL" else None
-    if low is None: return None
+def cuts(t):
+    """{place of an index: [(its expression, the bits that the array needs)]} for the indexes that have more bits than that, from the tree of the pass `width`: later Verilator moves the cut inside of the
+    expression, and nobody can see any more that `m[i + 1]` had 32 bits"""
     if t.selects is None:
-        t.selects = {}
-        for x in walk(t.written()):
-            if x["type"] in SELECTS: t.selects[x["loc"]] = x
-    own = t.selects.get(n["loc"]); w = n.get("widthConst")
-    if not w: return None
-    if own is None: return (n["fromp"][0], w, None) if low == 0 else None
-    if own["type"] == "SELBIT": return None
-    ends = [number(x) for k in ("leftp", "rightp", "widthp") for x in own.get(k, [])]
-    if own["type"] != "SELEXTRACT" or len(ends) < 2 or None in ends[:2]: return None
-    return (n["fromp"][0], low + w, low + abs(ends[0] - ends[1]) + 1) if abs(ends[0] - ends[1]) + 1 > w else None
+        t.selects = {}; source = {x["loc"]: x["bitp"][0]["type"] for x in walk(t.written()) if x["type"] in SELECTS and x.get("bitp")}; t.wide = type(t)(t.dumped("width"), last=True)
+        for x in walk(t.wide.root):
+            k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0] if x["type"] == "SEL" else None
+            if not k or k["type"] != "SEL" or number(k["lsbp"][0]) != 0 or k["loc"] != k["fromp"][0]["loc"]: continue   # a field of a struct, or bits that somebody has chosen
+            if source.get(x["loc"], "").startswith("CAST") and k["fromp"][0]["type"] != "SEL": continue
+            t.selects.setdefault(x["loc"], []).append((k["fromp"][0], t.wide.shape(k["dtypep"]).width))
+    return t.selects
+
+
+def span(t, n, leaf):
+    """the smallest and the largest value that an expression of the tree t may have; leaf: the same for a variable, or None"""
+    shape = t.shape(n.get("dtypep")); w = shape.width if shape else 64; signed = t.struct(t.at.get(n.get("dtypep"), {})).get("signed", False) or "'s" in n.get("name", "") or "?s" in n.get("name", "")
+    whole = (-(1 << w - 1), (1 << w - 1) - 1) if signed else (0, (1 << w) - 1); op = n["type"]
+    if op == "CONST":
+        x = number(n)
+        if x is None: return whole
+        x -= x >> w - 1 << w if signed else 0; return x, x
+    if shape is None or shape.dims or op == "ARRAYSEL": return whole   # an element of an array, not a number made of numbers
+    if op == "VARREF": return leaf(n, w, signed) or whole
+    inside = [span(t, n[k][0], leaf) for k in ("lhsp", "rhsp", "fromp", "thenp", "elsep") if n.get(k)]
+    if not inside: return whole
+    a, b = inside[0][0], inside[0][1]; c, d = inside[1] if len(inside) > 1 else (0, 0); low, high = whole
+    if op == "ADD": low, high = a + c, b + d
+    elif op == "SUB": low, high = a - d, b - c
+    elif op in ("MUL", "MULS"): low, high = min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d)
+    elif op in ("EXTEND", "EXTENDS", "SIGNED", "UNSIGNED"): low, high = a, b
+    elif op == "COND": low, high = min(a, c), max(b, d)
+    elif op == "SEL" and number(n["lsbp"][0]) == 0: low, high = a, b
+    elif min(a, c) >= 0:
+        if op == "SHIFTL" and c == d < 64: low, high = a << c, b << c
+        elif op in ("SHIFTR", "SHIFTRS"): low, high = a >> min(d, 64), b >> min(c, 64)
+        elif op == "AND": low, high = 0, min(b, d)
+        elif op in ("OR", "XOR"): low, high = 0, (1 << max(b, d).bit_length()) - 1
+        elif op in ("MODDIV", "MODDIVS") and c > 0: low, high = 0, min(b, d - 1)
+        elif op in ("DIV", "DIVS") and c > 0: low, high = a // d, b // c
+        elif op == "CONCAT": m = t.shape(n["rhsp"][0]["dtypep"]).width; low, high = a << m | c, b << m | d
+    return (low, high) if whole[0] <= low and high <= whole[1] else whole
 
 
 def number(n):

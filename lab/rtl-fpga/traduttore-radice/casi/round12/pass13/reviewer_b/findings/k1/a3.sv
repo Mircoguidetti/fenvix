@@ -1,0 +1,2 @@
+module a3s #(parameter K=0)(input clk, input [3:0] d, output [3:0] o); generate if (K==0) assign o = 0; else if (K==1) begin reg [3:0] q; always @(posedge clk) q <= d; assign o = q; end else assign o = d; endgenerate endmodule
+module a3(input clk, input [3:0] a, output [15:0] w); a3s #(0) u0(clk, a, w[3:0]); a3s #(1) u1(clk, a, w[7:4]); a3s #(2) u2(clk, a, w[11:8]); a3s #(0) u3(clk, a, w[15:12]); endmodule

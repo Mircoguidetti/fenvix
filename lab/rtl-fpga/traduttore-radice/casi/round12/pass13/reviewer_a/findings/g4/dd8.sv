@@ -1,0 +1,2 @@
+module dd8_s #(parameter A = 0, parameter [3:0] B = 1, parameter signed C = -1, parameter real R = 1.5, parameter string S = "x")(input [3:0] a, output [31:0] b); assign b = a + A + B + C; endmodule
+module dd8(input clk, input [3:0] a, output logic [31:0] q); wire [31:0] b, c, d; dd8_s #(.A(8'hff), .R(2.5), .S("yy")) u(a, b); dd8_s #(-1, 2, 8'hff) v(a, c); dd8_s #(.A("ab"), .C(40'h1ffffffff)) w(a, d); always_ff @(posedge clk) q <= b ^ c ^ d; endmodule

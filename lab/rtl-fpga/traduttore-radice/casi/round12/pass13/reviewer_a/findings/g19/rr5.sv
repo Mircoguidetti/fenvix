@@ -1,0 +1,1 @@
+module rr5(input clk, input [7:0] a, output logic [7:0] y, n); logic [1:0] en; initial begin en = 2; en <= 0; end wire g = ^en; always_ff @(posedge clk or posedge g) if (g) y <= 9; else y <= y + a; assign n = en; endmodule

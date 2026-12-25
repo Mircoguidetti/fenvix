@@ -1,0 +1,1 @@
+module pp12(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic [7:0] c; genvar g; generate for (g=0;g<8;g=g+1) always @(posedge clk or posedge t) if (t) c[g] <= g[0]; else c[g] <= a[g]; endgenerate assign y = c; endmodule

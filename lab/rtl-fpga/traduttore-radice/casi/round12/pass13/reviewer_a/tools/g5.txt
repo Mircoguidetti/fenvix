@@ -1,0 +1,54 @@
+//// ee1
+module ee1(input clk, en, input [3:0] a, output logic [3:0] q, output logic [7:0] n);
+ integer i; always @* begin q = 0; if (en) for (i=0;i<4;i=i+1) q[i] = a[3-i]; end
+ always @(i) n = n + 1;
+endmodule
+//// ee2
+module ee2(input clk, en, input [3:0] a, output logic [3:0] q, output logic [7:0] n);
+ integer i; always @* begin q = 0; if (en) for (i=0;i<4 && a[i];i=i+1) q[i] = a[3-i]; end
+ always @(posedge i[0]) n <= n + 1;
+endmodule
+//// ee3
+module ee3(input clk, en, input [3:0] a, output logic [3:0] q, output logic [7:0] n);
+ integer i; always @* begin q = 0; if (en) for (i=0;i<4 && a[i];i=i+1) q[i] = a[3-i]; end
+ always @(posedge clk iff i[0]) n <= n + 1;
+endmodule
+//// ee4
+module ee4(input clk, en, input [3:0] a, output logic [3:0] q, output logic [7:0] n);
+ integer i; always @* begin q = 0; if (en) for (i=0;i<4 && a[i];i=i+1) q[i] = a[3-i]; end
+ always @(posedge clk) begin n <= $past(i); end
+endmodule
+//// ee5
+module ee5(input clk, en, input [3:0] a, output logic [3:0] q, output logic [7:0] n, output logic [3:0] w);
+ integer i; always @* begin q = 0; if (en) for (i=0;i<4 && a[i];i=i+1) q[i] = a[3-i]; end
+ always @(posedge clk) begin for (i=0;i<4;i=i+1) if (a[i]) n[i] <= en; end
+ always @(negedge clk) begin if (en) begin i = a; w <= i; end end
+ wire [3:0] c; genvar g; assign c[0] = a[0]; generate for (g=1;g<4;g=g+1) begin:l assign c[g] = c[g-1] ^ a[g]; end endgenerate assign n[7:4] = 0;
+endmodule
+//// ee6
+module ee6_s(input clk, input on, input [7:0] a, output logic [7:0] y); always_ff @(posedge clk or posedge on) if (on) y <= 3; else y <= a; endmodule
+module ee6(input clk, input [7:0] a, output [7:0] y, z, output logic [7:0] k); ee6_s u(clk, 1'b1, a, y); ee6_s v(clk, a[0], a, z); always_ff @(posedge clk) k <= y + z; endmodule
+//// ee7
+module ee7_s(input clk, input on, input [7:0] a, output logic [7:0] y); logic [7:0] t; always @(posedge on) t <= 3; assign y = t + 1; endmodule
+module ee7(input clk, input [7:0] a, output [7:0] y, z, output logic [7:0] k); ee7_s u(clk, 1'b1, a, y); ee7_s v(clk, 1'b0, a, z); always_ff @(posedge clk) k <= y + z + a; endmodule
+//// ee8
+module ee8(input clk, input [7:0] a, output logic [7:0] y); wire [7:0] m = 8'h11; logic [7:0] c;
+ always @(m) c = c + 1; always_ff @(posedge clk) y <= c + a; endmodule
+//// ee9
+module ee9(input clk, input [7:0] a, output logic [7:0] y); wire m = 1; logic [7:0] c;
+ always @(m or a) c = c + a; always_ff @(posedge clk) y <= c + a; endmodule
+//// ee10
+module ee10(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] c; logic r = 1; initial r = 1;
+ always @(posedge r) begin c = c + 1; end always_ff @(posedge clk) y <= c + a; endmodule
+//// ee11
+module ee11(input clk, input [7:0] a, output logic [7:0] y, output logic [7:0] w); logic [7:0] m [0:3]; wire r = 1; initial begin m[0] = 1; m[1] = 2; m[2] = 3; m[3] = 4; end
+ always @(posedge clk or posedge r) if (r) m[0] <= 9; else m[1] <= a; always_ff @(posedge clk) y <= m[a[1:0]] + a; assign w = m[0]; endmodule
+//// ee12
+module ee12(input clk, input [7:0] a, output logic [7:0] y, output logic [7:0] w); parameter int N = 0; wire r = N < 1; 
+ always @(posedge clk or posedge r) if (r) begin y <= 0; w <= 0; end else begin y <= a; w <= y; end endmodule
+//// ee13
+module ee13(input clk, input [7:0] a, output logic [7:0] y, output logic [7:0] w); wire rst_n = 0; 
+ always @(posedge clk or negedge rst_n) if (!rst_n) begin y <= 8'h55; w <= 1; end else begin y <= a; w <= y; end endmodule
+//// ee14
+module ee14(input clk, input [7:0] a, output logic [7:0] y); wire r = 1; logic [7:0] t; 
+ always @(posedge r) t = t + 1; always_latch if (a[0]) y = t; endmodule

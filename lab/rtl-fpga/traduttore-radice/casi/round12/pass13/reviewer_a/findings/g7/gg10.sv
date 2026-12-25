@@ -1,0 +1,1 @@
+module gg10(input clk, input [7:0] a, output logic [7:0] y, z); wire c = clk; wire nc = ~c; logic [7:0] p; always @(posedge c) p <= a; always @(posedge nc) y <= p; always @(negedge clk) z <= y + p; endmodule

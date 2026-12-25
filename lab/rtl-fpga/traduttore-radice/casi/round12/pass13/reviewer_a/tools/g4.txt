@@ -1,0 +1,62 @@
+//// dd1
+module dd1(input clk, input [2:0] a, output logic [3:0] v); assign v[0] = 0; always_ff @(posedge clk) v[3:1] <= a; endmodule
+//// dd2
+module dd2(input clk, input [2:0] a, output logic [3:0] q); logic [3:0] m [0:3]; assign m[0] = 0; genvar g; generate for (g=1; g<4; g=g+1) always_ff @(posedge clk) m[g] <= m[g-1] + a; endgenerate assign q = m[3]; endmodule
+//// dd3
+module dd3(input clk, input [2:0] a, output logic [3:0] v, output [3:0] y); 
+ always @* v = a; assign y = f(a);
+ function [3:0] f(input [2:0] x); reg [3:0] t; begin t = 0; if (x[0]) t = x + v; f = t; end endfunction
+endmodule
+//// dd4
+module dd4(input clk, input [2:0] a, b, output logic [3:0] v, output logic [3:0] w); 
+ reg [3:0] k = 3; localparam [3:0] C = 4; always @* v = f(a); always @* w = f(a) + b[0];
+ function [3:0] f(input [2:0] x); f = x + b + C + k; endfunction
+ always @(posedge clk) k <= k + 1;
+endmodule
+//// dd5
+module dd5(input clk, input [7:0] a, b, output logic [3:0] v, output logic [3:0] w); 
+ always @(a[3:0] or b) v = a[3:0] + b; always @(a[3:0], a[7:4]) w = a[7:4] + a[3:0];
+endmodule
+//// dd6
+module dd6(input clk, rst_n, en, input [7:0] a, b, output logic [7:0] v, output logic [7:0] w); 
+ always_ff @(posedge clk iff en or negedge rst_n) if (!rst_n) v <= 0; else v <= a; 
+ always_ff @(posedge clk iff en, posedge clk iff rst_n) w <= a;
+endmodule
+//// dd7
+package dd7_p; typedef enum logic [1:0] {A,B,C} st_t; parameter int W = 8; function automatic int cl(int x); cl = 0; while (2**cl < x) cl++; endfunction endpackage
+module dd7_s import dd7_p::*; #(parameter W2 = 3, parameter type T = logic [3:0], parameter logic [3:0] K = '1, Z = 4'd3, localparam Q = W2 + 1)(input T a, output T b, input st_t s); assign b = s == A ? a + K : a + Z + Q; endmodule
+module dd7 import dd7_p::*; (input clk, input [7:0] a, output logic [7:0] q); st_t s; wire [3:0] o; wire [7:0] p;
+ dd7_s #(.W2(cl(9)), .K(4'd3 + 1'b1)) u(.a(a[3:0]), .b(o), .s(s)); dd7_s #(5, logic [7:0], '0, 8'd7) v(.a(a), .b(p), .s(s)); dd7_s #(.T(logic [3:0]), .W2(6'd4*2)) x(.a(a[3:0]), .b(), .s());
+ always_ff @(posedge clk) begin q <= o + p; s <= s.next(); end endmodule
+//// dd8
+module dd8_s #(parameter A = 0, parameter [3:0] B = 1, parameter signed C = -1, parameter real R = 1.5, parameter string S = "x")(input [3:0] a, output [31:0] b); assign b = a + A + B + C; endmodule
+module dd8(input clk, input [3:0] a, output logic [31:0] q); wire [31:0] b, c, d; dd8_s #(.A(8'hff), .R(2.5), .S("yy")) u(a, b); dd8_s #(-1, 2, 8'hff) v(a, c); dd8_s #(.A("ab"), .C(40'h1ffffffff)) w(a, d); always_ff @(posedge clk) q <= b ^ c ^ d; endmodule
+//// dd9
+module dd9_s #(parameter A = 0)(input [3:0] a, output [31:0] b); generate if (A) assign b = a + A; else assign b = {a, 1'b1}; endgenerate endmodule
+module dd9(input clk, input [3:0] a, output logic [31:0] q); wire [31:0] b [0:3]; dd9_s #(.A(1'b1)) u[3:0](.a(a), .b(b)); defparam x.A = 3; wire [31:0] y; dd9_s x(a, y); always_ff @(posedge clk) q <= b[1] + y; endmodule
+//// dd10
+module dd10_s(input [3:0] a, input [3:0] u = 4'd3, input n, output [3:0] b); assign b = a + u + n; endmodule
+module dd10(input clk, input [3:0] a, output logic [3:0] q); wire [3:0] b; dd10_s x(.a(a), .b(b), .n()); always_ff @(posedge clk) q <= b; endmodule
+//// dd11
+module dd11(input clk, input [3:0] a, output logic [3:0] q, output logic z); always_comb begin z = 0; casez (a) 4'b1???: q = 1; 4'b01zz: q = 2; 4'b0?1z: q = 3; default: q = 4'bzz01; endcase if (a inside {4'b1?0?, [2:3]}) z = 1; if (a ==? 4'b1z?0) z = 1; end endmodule
+//// dd12
+module dd12(input clk, input [3:0] a, output logic [3:0] q, output logic [3:0] z); 
+ logic g; always_ff @(posedge clk) begin g = 0; if (a[0]) g = 1; if (a[1]) g = 0; q <= a; end
+ always_ff @(posedge g) z <= z + 1;
+endmodule
+//// dd13
+primitive dd13_p(o, a, b); output o; input a, b; table 0 0 : 0; 0 1 : 1; 1 0 : 1; 1 1 : 0; endtable endprimitive
+module dd13(input clk, input [3:0] a, output logic [3:0] q); wire x; dd13_p u(x, a[0], a[1]); always_ff @(posedge clk) q <= {q, x}; endmodule
+//// dd14
+module dd14(input clk, input [3:0] a, output logic [3:0] q); 
+ logic [3:0] k; clocking cb @(posedge clk); input a; endclocking
+ always @(posedge clk) begin : blk integer i; for (i=0;i<4;i=i+1) k[i] = a[3-i]; q <= k; end
+endmodule
+//// dd15
+module dd15(input clk, input [3:0] a, output logic [3:0] q); 
+ task t(input [3:0] x, output [3:0] y); y = x + q; endtask logic [3:0] n; always @* t(a, n); always @(posedge clk) q <= n;
+endmodule
+//// dd16
+module dd16(input clk, input [3:0] a, output logic [3:0] q); 
+ always @(*) if (0) q = a; else q = ~a; let mx(x,y) = x > y ? x : y; wire [3:0] m = mx(a, q); property p; @(posedge clk) a |-> q; endproperty assert property (p); cover property (@(posedge clk) a[0]); assume property (@(posedge clk) disable iff (a[1]) a[0] |=> 1);
+endmodule

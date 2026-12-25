@@ -1,0 +1,1 @@
+module a3(input clk, input [3:0] a, output logic [3:0] q, output [3:0] w, x); logic [3:0] e; initial begin e = 3; e <= 4; end assign w = e + 1; function [3:0] f(input [3:0] z); f = z ^ e; endfunction assign x = f(a); always_ff @(posedge clk) begin q <= w; e <= x; end endmodule

@@ -1,0 +1,1 @@
+module ii5(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] x, w; always_comb w = x + 3; always @(posedge clk) begin case (w[1:0]) 0: y = 1; 1: y = w; default: y = a; endcase x = a + y; end assign z = x; endmodule

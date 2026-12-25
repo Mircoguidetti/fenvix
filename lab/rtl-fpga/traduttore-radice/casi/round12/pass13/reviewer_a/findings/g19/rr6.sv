@@ -1,0 +1,1 @@
+module rr6(input clk, input [7:0] a, output logic [7:0] y, n); logic r; initial begin r = 1; r <= 0; end logic d = 0; always @(posedge clk) d <= ~d; always @(posedge d) y <= r ? 8'd1 : a; assign n = r; endmodule

@@ -1,0 +1,18 @@
+//// nn1
+module nn1(input clk, input [7:0] a, output logic [7:0] y); wire big = 0; wire [7:0] first = ~{8{big}}; logic [7:0] pc; initial pc = first;
+ always @(posedge clk) pc <= pc + a; assign y = pc; endmodule
+//// nn2
+module nn2(input clk, input [7:0] a, output logic [7:0] y); parameter KIND = 1; logic [7:0] first; always_comb case (KIND) 0: first = 8'h20; 1: first = 8'h40; default: first = 0; endcase logic [7:0] pc; initial pc = first;
+ always @(posedge clk) pc <= pc + a; assign y = pc; endmodule
+//// nn3
+module nn3(input clk, input [7:0] a, output logic [7:0] y); parameter W = 4; wire [7:0] top = W * 16 - 1; logic [7:0] pc; initial pc = top;
+ always @(posedge clk) pc <= pc - 1; assign y = pc; endmodule
+//// nn4
+module nn4(input clk, input [7:0] a, output logic [7:0] y); wire inv = 1; logic [7:0] pc; wire [7:0] init = {4'h3, 3'b0, ~inv}; initial begin pc = 0; if (init[4]) pc = 8'h55; end
+ always @(posedge clk) pc <= pc - 1; assign y = pc; endmodule
+//// nn5
+module nn5(input clk, input [7:0] a, output logic [7:0] y); wire v = 1; wire w = v; wire u = w; logic [7:0] pc; initial pc = {8{u}};
+ always @(posedge clk) pc <= pc - 1; assign y = pc; endmodule
+//// nn6
+module nn6(input clk, input [7:0] a, output logic [7:0] y); wire z = 0; wire [3:0] n = z ? 4 : 8; logic [7:0] m [0:15]; integer i; initial for (i=0;i<n;i=i+1) m[i] = i + 1;
+ always @(posedge clk) begin y <= m[a[3:0]]; m[a[7:4]] <= a; end endmodule

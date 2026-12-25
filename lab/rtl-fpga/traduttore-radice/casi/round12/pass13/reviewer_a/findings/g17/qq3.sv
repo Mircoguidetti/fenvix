@@ -1,0 +1,1 @@
+module qq3(input clk, sel, input [7:0] a, output logic [7:0] y); logic d2 = 0, d4 = 0; always @(posedge clk) d2 <= ~d2; always @(posedge d2) d4 <= ~d4; wire ck = sel ? d2 : d4; always @(posedge ck) y <= y + a; endmodule

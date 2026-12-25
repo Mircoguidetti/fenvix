@@ -28,7 +28,7 @@ class Reader:
     Verilator has worked out two equal calculations only once and reads the result of the first (`y = x`). A variable may have the same name as others, so inside of this class it is its address"""
 
     def __init__(self, tree):
-        self.tree, self.bad, self.target, self.types, self.readers = tree, {}, None, {}, {}   # readers: {variable: {(place of a statement that reads it, what it goes into)}}
+        self.tree, self.bad, self.target, self.types, self.readers = tree, {}, None, {}, {}; self.decided, self.opened = set(), set()   # decided: the names of what the conditions decide; opened: see leaves. readers: {variable: {(place of a statement that reads it, what it goes into)}}
         for f in (n for n in tree.at.values() if n["type"] == "CFUNC"):
             self.dirty = {}   # (local vector, word) -> its bits that still hold what was in memory
             self.stale = set()   # vectors of Verilator's own that nothing clears (`noReset`), written a piece at a time: what is past their width is what was in memory
@@ -38,7 +38,7 @@ class Reader:
         own = lambda v: "__V" in tree.at[v]["name"]; todo = [(x, v) for x, names in self.bad.items() for v in names if v]   # noqa: E731   a value that Verilator has put aside in a variable of its own: it is wrong also where that variable is read
         while todo:
             (line, what), v = todo.pop()
-            for at, name in self.readers.get(self.key(v), ()) if own(v) else ():
+            for at, name in self.leaves(v, what) if own(v) else ():
                 names = self.bad.setdefault((at, what), set())
                 if name not in names: names.add(name); todo.append(((at, what), name))
         self.copies = {}
@@ -47,11 +47,36 @@ class Reader:
             while todo:
                 for _, v in self.readers.get(self.key(todo.pop()), ()):
                     if v and v not in seen and v not in names: seen.add(v); todo.append(v)
-            self.copies[x] = {self.name(v) for v in seen}
+            self.copies[x] = {self.name(v) for v in seen if v in tree.at}
         self.bad = {x: {v and self.name(v) for v in names} for x, names in self.bad.items()}
+
+    def leaves(self, v, what):
+        """the statements that read v, and those that a condition made of v decides: [(place, variable)]. Each condition is opened once for each kind of error"""
+        out, todo = [], [v]
+        while todo:
+            for at, name in self.readers.get(self.key(todo.pop()), ()):
+                if name not in self.decided: out.append((at, name))
+                elif (name, what) not in self.opened: self.opened.add((name, what)); todo.append(name)
+        return out
+
+    def decides(self, n):
+        """the name of what the condition of n decides: it is read by the assignments under n and by the conditions under it, that are made only once, so a long chain of `else if` does not cost its square"""
+        name = f"if {n['addr']}"; todo = [(n, name)] if name not in self.decided else []; self.decided.add(name)
+        while todo:
+            x, inside = todo.pop(); stack = [*T.children(x)]
+            while stack:
+                y = stack.pop()
+                if y["type"] == "IF":
+                    own = f"if {y['addr']}"; self.readers.setdefault(inside, set()).add((T.place(y), own))
+                    if own not in self.decided: self.decided.add(own); todo.append((y, own))
+                    continue
+                if y["type"].startswith("ASSIGN") and "lhsp" in y: self.readers.setdefault(inside, set()).add((T.place(y), next((z["varp"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None)))
+                stack += T.children(y)
+        return name
 
     def key(self, v):
         """a variable of Verilator's own is passed from one C function to another, where it is declared again with the same name"""
+        if v in self.decided: return v
         name = self.tree.at[v]["name"]; return name if "__V" in name else v
 
     def name(self, v): return self.tree.at[v]["name"], self.tree.at[v].get("loc")
@@ -76,6 +101,9 @@ class Reader:
 
     def report(self, n, what):
         """target: the variable that is given a value here, None if there is none (a call, a print), or the statement whose condition this is: then it goes into all that is written inside"""
+        if isinstance(self.target, str) and self.target in self.decided:   # what a condition decides
+            for at, name in self.leaves(self.target, what): self.bad.setdefault((at, what), set()).add(name)
+            return
         found = {self.target} if not isinstance(self.target, dict) else {next((z["varp"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None) for y in T.walk(self.target) if y["type"].startswith("ASSIGN") and "lhsp" in y} or {None}
         self.bad.setdefault((T.place(n), what), set()).update(found)
 
@@ -273,7 +301,6 @@ class Reader:
                 if x.get("dtypep") and x["type"] not in ("VAR",) and not x["type"].startswith("ASSIGN"):
                     self.target = whole if k == "condp" else None; r = self.value(x); decides = self.target
                     if k == "condp":
-                        for y in T.walk(whole) if any(z["type"] == "VARREF" for z in T.walk(x)) else ():
-                            if y["type"].startswith("ASSIGN") and "lhsp" in y: self.target = next((z["varp"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None); self.reads(y, x)
+                        if any(z["type"] == "VARREF" for z in T.walk(x)): self.target = self.decides(whole); self.reads(whole, x)
                         self.target = decides; self.need(x, r, 32)
                 else: self.run(x)

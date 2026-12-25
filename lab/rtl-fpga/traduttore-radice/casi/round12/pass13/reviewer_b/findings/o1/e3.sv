@@ -1,0 +1,1 @@
+module e3(input clk, input [3:0] a, output logic [3:0] q, r); localparam E = 0; wire s = !E; always_ff @(posedge s) q <= a; wire [3:0] z = 0; int k; initial begin k = 0; r = 0; while (z[0] & k[0]) k = k + 1; if ((k & 0) != 0) r = $random; if (k*0 != 0) r = $random; if (k > k) r = $random; if (k - k != 0) r = $random; end endmodule

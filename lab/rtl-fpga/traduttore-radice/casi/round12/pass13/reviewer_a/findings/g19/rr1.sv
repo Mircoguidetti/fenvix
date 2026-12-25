@@ -1,0 +1,1 @@
+module rr1(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] m [0:255]; logic [7:0] ad; initial begin ad = 3; ad <= 5; end always @(posedge clk) begin ad <= a; y <= m[ad]; m[ad] <= a; end endmodule

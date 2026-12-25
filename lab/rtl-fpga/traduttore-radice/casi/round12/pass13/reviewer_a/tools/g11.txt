@@ -1,0 +1,15 @@
+//// kk1
+module kk1_u(input clk, input dbg, input en_n, input [7:0] a, output logic [7:0] y); logic [7:0] r; initial if (dbg) r = 5; else r = 9;
+ always_ff @(posedge clk or posedge en_n) if (en_n) y <= 3; else y <= a + r; endmodule
+module kk1(input clk, input [7:0] a, output [7:0] y); kk1_u u(clk, 1'b0, 1'b1, a, y); endmodule
+//// kk2
+module kk2_u(input clk, input [3:0] n, input en_n, input [7:0] a, output logic [7:0] y); logic [7:0] r [0:7]; integer i; initial for (i=0;i<n;i=i+1) r[i] = i;
+ always_ff @(posedge clk or posedge en_n) if (en_n) y <= 3; else y <= a + r[a[2:0]]; endmodule
+module kk2(input clk, input [7:0] a, output [7:0] y); kk2_u u(clk, 4'd8, 1'b1, a, y); endmodule
+//// kk3
+module kk3(input clk, input [7:0] a, output logic [7:0] y); wire tie1 = 1; wire [7:0] k = 8'd7; logic [7:0] r; initial r = k; logic [7:0] z;
+ always_ff @(posedge clk or posedge tie1) if (tie1) z <= 3; else z <= a; always_ff @(posedge clk) begin y <= z + r; r <= a; end endmodule
+//// kk4
+module kk4_u(input clk, input rst, input [7:0] boot, input [7:0] a, output logic [7:0] y); logic [7:0] pc; initial pc = boot;
+ always_ff @(posedge clk or posedge rst) if (rst) y <= 0; else y <= pc; always_ff @(posedge clk) pc <= pc + a; endmodule
+module kk4(input clk, input rst, input [7:0] a, output [7:0] y, z); kk4_u u(clk, rst, 8'h40, a, y); kk4_u v(clk, 1'b1, 8'h80, a, z); endmodule

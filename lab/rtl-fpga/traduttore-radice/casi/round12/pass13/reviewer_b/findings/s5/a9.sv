@@ -1,0 +1,1 @@
+module a9(input clk, input [63:0] a, b, output logic [127:0] p, output logic [64:0] s, output logic lt, output logic [6:0] pc); always_ff @(posedge clk) begin p <= a * b; s <= a - b; lt <= $signed(a) < $signed(b); pc <= $countones(a) + $clog2(b[7:0] + 1); end endmodule

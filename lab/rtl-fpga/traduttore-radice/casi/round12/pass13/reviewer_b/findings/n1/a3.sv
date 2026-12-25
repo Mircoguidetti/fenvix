@@ -1,0 +1,1 @@
+module a3(input clk, input [3:0] a, input e, output [3:0] y, u, output x); tri1 [3:0] t; assign t = e ? a : 4'bz; assign y = t; wire [3:0] p; pullup(p[0]); assign p = e ? a : 4'bz; assign u = p; tri0 k; assign k = e ? a[0] : 1'bz; assign x = k; endmodule

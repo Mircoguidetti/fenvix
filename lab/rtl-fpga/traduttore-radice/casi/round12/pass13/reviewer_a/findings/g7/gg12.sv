@@ -1,0 +1,1 @@
+module gg12(input clk, input [7:0] a, output logic [31:0] y, z); logic [15:0] m [0:3]; always_ff @(posedge clk) begin m[a[1:0]] <= {a,a}; y <= m[a[3:2]] * m[a[5:4]]; z <= (m[0] * m[1]) >> 16; end endmodule

@@ -1,0 +1,1 @@
+module hh13(input clk, input [7:0] a, output logic [7:0] y); reg [2:0] s = 3'b111; always @(posedge clk) s <= {s[1:0], 1'b0}; wire rn = ~s[2]; reg [7:0] c; always @(posedge clk or negedge rn) if (!rn) c <= 8'h33; else c <= c + a; assign y = c; endmodule

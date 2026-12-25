@@ -1,0 +1,1 @@
+module dd11(input clk, input [3:0] a, output logic [3:0] q, output logic z); always_comb begin z = 0; casez (a) 4'b1???: q = 1; 4'b01zz: q = 2; 4'b0?1z: q = 3; default: q = 4'bzz01; endcase if (a inside {4'b1?0?, [2:3]}) z = 1; if (a ==? 4'b1z?0) z = 1; end endmodule

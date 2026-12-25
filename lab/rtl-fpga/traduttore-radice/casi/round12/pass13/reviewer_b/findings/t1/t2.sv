@@ -1,0 +1,1 @@
+module t2(input clk, input [31:0] i, input [7:0] d, input [63:0] en, output logic [7:0] o); logic [7:0] q [0:63]; always_ff @(posedge clk) begin for (int k=0;k<64;k++) if (en[k]) q[(i ^ k)] <= d + k; o <= q[i[5:0]]; end endmodule

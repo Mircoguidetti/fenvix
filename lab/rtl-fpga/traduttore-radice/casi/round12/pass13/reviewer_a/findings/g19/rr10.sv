@@ -1,0 +1,1 @@
+module rr10(input clk, input [7:0] a, output logic [7:0] y, n); logic r; logic [7:0] q; initial begin r = 1; end initial r <= 0; assert property (@(posedge clk) r |-> 0) else q <= 5; always_latch if (r) n = 7; assign y = q; endmodule

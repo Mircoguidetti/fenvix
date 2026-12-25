@@ -1,0 +1,82 @@
+"""How the time of the translation and of the notes grows with the size of the circuit. Every family of circuits is made at three sizes, each one twice the one before: where the time grows like the square, the
+last doubling costs about four times as much. The time of Verilator is not counted.
+
+  python3 -I scale.py [PART/PARTS] [JOBS] [FAMILY ...]      prints a line for each family, with SLOW where the last doubling costs more than LIMIT times and the last circuit more than LEAST seconds"""
+import os
+import shutil
+import sys
+import tempfile
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.setrecursionlimit(20000)
+import check  # noqa: E402
+import netlist  # noqa: E402
+import tree  # noqa: E402
+
+LIMIT, LEAST = 3.2, 3
+J = "\n".join
+REG = "module r(input clk, en, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) if (en) q <= d; endmodule\n"
+GATE = "module g(input clk, en, input [7:0] d, output logic [7:0] q); logic l; always_latch if (!clk) l = en; wire c = clk & l; always_ff @(posedge c) q <= d; endmodule\n"
+
+
+def many(inside, n, before=""):
+    """n copies of a module, each one with its part of the data"""
+    return f"{before}module t(input clk, input [63:0] a, input [7:0] d, output [{8*n-1}:0] o); for (genvar i = 0; i < {n}; i++) begin : x {inside} end endmodule\n"
+
+
+def flat(body, n, out=8): return f"module t(input clk, input [63:0] a, input [31:0] s, input [7:0] d, output logic [{out-1}:0] o);\n{body}\nendmodule\n"
+
+
+FAMILIES = {   # name: (first size, text of the circuit of this size)
+    "registers": (1000, lambda n: many("r u(clk, a[i%64], d + 8'(i), o[8*i +: 8]);", n, REG)),
+    "gated clocks": (200, lambda n: many("g u(clk, a[i%64], d + 8'(i), o[8*i +: 8]);", n, GATE)),
+    "gates behind logic": (40, lambda n: flat(J([" logic [63:0] s0; always_ff @(posedge clk) s0 <= a;", *(f" wire w{i} = {f'w{i-3}' if i > 9 else f's0[{i}]'} {'&|^'[i % 3]} ~{f'w{i-7}' if i > 9 else f's0[{i + 9}]'};" for i in range(20 * n)),
+                                                 *(f" logic l{i}; always_latch if (!clk) l{i} = w{20 * n - 1 - i}; wire c{i} = clk & l{i}; always_ff @(posedge c{i}) o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)),
+    "clocks behind wires": (40, lambda n: flat(J([" wire k0 = clk;", *(f" wire k{i} = k{i-1};" for i in range(1, 4 * n)), *(f" always_ff @(posedge k{4 * i}) o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)),
+    "else if": (200, lambda n: flat(f" always_ff @(posedge clk) {' else '.join(f'if (s == {7 * i}) o <= d + {i % 9}' + ';' for i in range(n))} else o <= 0;", n)),
+    "case": (200, lambda n: flat(f" logic [7:0] x, y; always_comb begin x = 0; y = d; casez (s) {' '.join(f'32{chr(39)}b{i:016b}????????????????: begin x = d + {i % 9}; y = {i % 200}; end' for i in range(n))} default: x = 1; endcase end always_ff @(posedge clk) o <= x ^ y;", n)),
+    "delay line": (500, lambda n: flat(f" logic [7:0] p [{n}]; always_ff @(posedge clk) begin p[0] <= d / (a[7:0] | 1); for (int i = 1; i < {n}; i++) p[i] <= p[i-1]; end assign o = p[{n-1}];", n)),
+    "divisions": (8, lambda n: many("logic [7:0] q; always_ff @(posedge clk) q <= (a[7:0] + 8'(i)) / (d | 1); assign o[8*i +: 8] = q;", n)),
+    "one process for each bit": (500, lambda n: f"module t(input clk, input [63:0] a, output logic [{n-1}:0] o); for (genvar i = 0; i < {n}; i++) begin : x always_ff @(posedge clk) o[i] <= a[i%64] ^ o[(i + 1) % {n}]; end endmodule\n"),
+    "one process for all the bits": (500, lambda n: flat(f" always_ff @(posedge clk) for (int i = 0; i < {n}; i++) if (a[i%64]) o[i] <= d[i%8];", n, n)),
+    "adders of one bit": (200, lambda n: flat(f" wire [{n}:0] c; assign c[0] = 0; for (genvar i = 0; i < {n}; i++) begin : x wire p = a[i%64] ^ s[i%32]; assign c[i+1] = p ? c[i] : a[i%64]; always_ff @(posedge clk) o[i] <= p ^ c[i]; end", n, n)),
+    "lanes with a stall": (100, lambda n: flat(f" logic [7:0] q [{n}]; logic [{n-1}:0] full; wire stall = &full; for (genvar i = 0; i < {n}; i++) begin : x always_ff @(posedge clk) begin if (!stall) q[i] <= q[i] + d; full[i] <= q[i] > a[7:0]; end end assign o = q[0] ^ q[{n-1}];", n)),
+    "register file": (32, lambda n: flat(f" logic [31:0] m [{n}]; always_ff @(posedge clk) for (int i = 0; i < {n}; i++) if (s[$clog2({n})-1:0] == i) m[i] <= a[31:0]; assign o = m[a[$clog2({n})-1:0]][7:0];", n)),
+    "byte enables": (64, lambda n: f"module t(input clk, input [{8*n-1}:0] d, input [{n-1}:0] be, input [3:0] a, output logic [{8*n-1}:0] o); logic [{8*n-1}:0] m [16]; always_ff @(posedge clk) begin for (int i = 0; i < {n}; i++) if (be[i]) m[a][8*i +: 8] <= d[8*i +: 8]; o <= m[a]; end endmodule\n"),
+    "values set and changed": (100, lambda n: flat(J([" logic [7:0] " + ", ".join(f"v{i}" for i in range(n)) + ";", " always_comb begin " + " ".join(f"v{i} = {f'v{i-1}' if i else 'd'}; if (a[{i % 64}]) v{i} = v{i} + 1;" for i in range(n)) + " end", f" always_ff @(posedge clk) o <= v{n-1};"]), n)),
+    "writes with = that wires read": (100, lambda n: flat(J(f" logic [7:0] x{i} = 0, y{i}; wire [7:0] w{i} = x{i} + {f'w{i-1}' if i else 'd'}; always @(posedge clk) begin y{i} = w{i}; x{i} = x{i} + d; end" for i in range(n)) + f" assign o = y{n-1};", n)),
+    "initial": (300, lambda n: flat(J([*(f" logic [7:0] q{i}; wire k{i} = {i % 2}; wire h{i} = ~k{i}; initial q{i} = h{i} ? {i % 200} : 1; always_ff @(posedge clk) q{i} <= q{i} + d;" for i in range(n))]) + " assign o = " + " ^ ".join(f"q{i}" for i in range(n)) + ";", n)),
+    "resets that never come": (300, lambda n: many("wire k = 0; wire h = ~k; logic [7:0] q; always_ff @(posedge clk or negedge h) if (!h) q <= 1; else q <= d; assign o[8*i +: 8] = q;", n)),
+    "clocks made by registers": (100, lambda n: many("logic c; always_ff @(posedge clk) c <= ~c ^ a[i%64]; logic [7:0] q; always_ff @(posedge c) q <= d; assign o[8*i +: 8] = q;", n)),
+    "functions": (200, lambda n: many("function automatic [7:0] f(input [7:0] x); f = x[0] ? (x >> 1) ^ 8'h8c : x >> 1; endfunction logic [7:0] q; always_ff @(posedge clk) q <= f(f(f(q ^ d))); assign o[8*i +: 8] = q;", n)),
+}
+
+
+def one(kind, n):
+    folder = tempfile.mkdtemp(prefix="scale_"); path = os.path.join(folder, "t.sv")
+    try:
+        with open(path, "w") as h: h.write(FAMILIES[kind][1](n))
+        os.mkdir(folder + "/v"); tree.verilator([path], "t", folder + "/v"); t = tree.load(folder + "/v", ([path], "t", ())); t.doubts()
+        start = time.process_time(); _, net = netlist.translate(t, check.periods(netlist.clocks_of(t)[0])[0], None, False, True); middle = time.process_time(); net.remarks()
+        return middle - start, time.process_time() - middle
+    except tree.Stop as e: return str(e)[:100]
+    finally: shutil.rmtree(folder, ignore_errors=True)
+
+
+def main(a):
+    part, parts = map(int, a.pop(0).split("/")) if a and "/" in a[0] else (1, 1)
+    jobs = int(a[0]) if a else 2; names = (a[1:] or list(FAMILIES))[part - 1::parts]; slow = 0
+    with ProcessPoolExecutor(jobs) as pool:
+        work = {k: [(n, pool.submit(one, k, n)) for n in (FAMILIES[k][0] << s for s in range(3))] for k in names}
+        for k, tries in work.items():
+            found = [(n, f.result()) for n, f in tries]
+            if any(isinstance(x, str) for _, x in found): print("STOP", k, [x for _, x in found if isinstance(x, str)][0], flush=True); slow += 1; continue
+            bad = [what for j, what in enumerate(("translation", "notes")) if found[2][1][j] > LEAST and found[2][1][j] > LIMIT * found[1][1][j]]; slow += bool(bad)
+            print("SLOW" if bad else "ok  ", k, *bad, "|", "; ".join(f"{n}: {x[0]:.1f} s and {x[1]:.1f} s" for n, x in found), flush=True)
+    print("COUNT scale |", len(names), "families, too slow or stopped:", slow)
+    return bool(slow)
+
+
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

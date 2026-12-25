@@ -1,0 +1,20 @@
+//// rr1
+module rr1(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] m [0:255]; logic [7:0] ad; initial begin ad = 3; ad <= 5; end always @(posedge clk) begin ad <= a; y <= m[ad]; m[ad] <= a; end endmodule
+//// rr2
+module rr2(input clk, input [7:0] a, output logic [7:0] y); logic en; initial begin en = 1; en <= 0; end logic [7:0] q; always_comb begin if (en) q = 8'd5; else q = a; end always_ff @(posedge clk) begin y <= q; en <= a[0]; end endmodule
+//// rr3
+module rr3(input clk, input [7:0] a, output logic [7:0] y); logic en; initial begin en = 1; en <= 0; end logic [7:0] q; always_comb begin q = y; if (en) q = 8'd5; end always_ff @(posedge clk) begin y <= q + a; end endmodule
+//// rr4
+module rr4(input clk, input [7:0] a, output logic [7:0] y, n); logic en; initial begin en = 1; en <= 0; end always @(en or a) begin n = n + 1; end always_ff @(posedge clk) y <= n; endmodule
+//// rr5
+module rr5(input clk, input [7:0] a, output logic [7:0] y, n); logic [1:0] en; initial begin en = 2; en <= 0; end wire g = ^en; always_ff @(posedge clk or posedge g) if (g) y <= 9; else y <= y + a; assign n = en; endmodule
+//// rr6
+module rr6(input clk, input [7:0] a, output logic [7:0] y, n); logic r; initial begin r = 1; r <= 0; end logic d = 0; always @(posedge clk) d <= ~d; always @(posedge d) y <= r ? 8'd1 : a; assign n = r; endmodule
+//// rr7
+module rr7(input clk, input [7:0] a, output logic [7:0] y, n); logic r; initial begin r = 1; r <= 0; end wire k = 1; wire kk = ~k; always @(negedge kk) y <= r ? 8'd1 : 8'd2; assign n = r; endmodule
+//// rr8
+module rr8(input clk, input [7:0] a, output logic [7:0] y, n); logic r; initial begin r = 1; r <= 0; end wire k = 0; wire kk = ~k; logic s; always @(posedge kk) s = 1; always @(posedge clk) begin y <= r ? 8'd1 : a; n <= s; end endmodule
+//// rr9
+module rr9(input clk, input [7:0] a, output logic [7:0] y, n); logic [7:0] c; initial begin c = 3; c <= c + 1; end always @(posedge clk) c <= c + a; assign y = c; assign n = c; endmodule
+//// rr10
+module rr10(input clk, input [7:0] a, output logic [7:0] y, n); logic r; logic [7:0] q; initial begin r = 1; end initial r <= 0; assert property (@(posedge clk) r |-> 0) else q <= 5; always_latch if (r) n = 7; assign y = q; endmodule

@@ -1,0 +1,1 @@
+module b1(input clk, input signed [3:0] i, input [7:0] d, output logic [7:0] q, output logic [31:0] v); logic [7:0] m [0:7]; always_ff @(posedge clk) begin m[i] <= d; v[i*4 +: 4] <= d[3:0]; q <= m[d[2:0]]; end endmodule

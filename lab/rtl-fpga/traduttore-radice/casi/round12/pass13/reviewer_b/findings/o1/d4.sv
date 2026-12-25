@@ -1,0 +1,1 @@
+module d4(input clk, input [3:0] a, output logic [3:0] q, r); wire i = 0; wire s = ~i; always_ff @(posedge clk or posedge s) if (s) q <= 3; else q <= a; int k; initial begin k = 0; while ((k & 0) != 0) k = k + 1; r = k; if (a && !a) r = $random; end endmodule

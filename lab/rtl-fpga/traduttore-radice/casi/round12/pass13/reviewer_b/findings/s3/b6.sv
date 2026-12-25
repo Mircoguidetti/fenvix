@@ -1,0 +1,1 @@
+module b6(input clk, input [1:0] i, input [7:0] d, output logic [7:0] q); localparam D=4; logic [7:0] m[D]; always_ff @(posedge clk) begin for (int k=0;k<2;k++) m[i+k] <= d + k; q <= m[i]; end endmodule

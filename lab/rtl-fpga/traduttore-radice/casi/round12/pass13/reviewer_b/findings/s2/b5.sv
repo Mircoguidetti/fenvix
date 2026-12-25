@@ -1,0 +1,1 @@
+module b5(input clk, input [7:0] a, output logic [7:0] q); localparam N = 8; logic [N-1:0] sh [N]; always_ff @(posedge clk) begin sh[0] <= a; for (int i = 1; i < N; i++) sh[i] <= sh[i-1]; q <= sh[N-1]; end endmodule

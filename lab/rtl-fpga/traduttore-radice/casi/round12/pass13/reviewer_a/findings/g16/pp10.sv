@@ -1,0 +1,1 @@
+module pp10(input clk, input [7:0] a, output logic [7:0] y); wire t = 1; logic q; logic [7:0] c; always @(posedge t) q <= 1; always @(posedge clk or posedge q) if (q) c <= 3; else c <= a; assign y = c; endmodule

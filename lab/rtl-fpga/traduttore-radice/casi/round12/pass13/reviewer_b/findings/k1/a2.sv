@@ -1,0 +1,1 @@
+module a2(input clk, input [1:0] i, input [7:0] a, output [7:0] o, w); logic [7:0] x [0:3]; always_comb x[0] = 0; always_comb x[1] = 8'h55; always_comb x[2] = 5; always_comb x[3] = 7; assign o = x[i]; typedef struct packed {logic [3:0] a, b;} t; t s; assign s.a = 1; assign s.b = 9; assign w = s; endmodule

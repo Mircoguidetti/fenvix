@@ -1,0 +1,1 @@
+module a2(input clk, input [199:0] a, b, input [130:0] s, output logic [199:0] q, output logic [199:0] d, output logic [199:0] x, output logic signed [99:0] m); always_ff @(posedge clk) begin q <= a * b; x <= (a >> s[7:0]) - (b << s[130:124]); m <= $signed(a[99:0]) >>> s[6:0]; d <= a / (b | 1); end endmodule

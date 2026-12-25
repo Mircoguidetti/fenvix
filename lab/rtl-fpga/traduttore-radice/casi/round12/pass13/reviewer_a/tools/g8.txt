@@ -1,0 +1,33 @@
+//// hh1
+module hh1_a(input clk, input [7:0] d, input rst, output logic [7:0] q); always_ff @(posedge clk or posedge rst) if (rst) q <= 8'h80; else q <= q + d; endmodule
+module hh1(input clk, input [7:0] a, output [7:0] y, z); wire [7:0] t; hh1_a #() u(clk, a, 1'b0, y); hh1_a v(clk, a, y[7] & 1'b0, z); endmodule
+//// hh2
+module hh2(input clk, en, input [7:0] a, output logic [7:0] y, z); logic r; initial begin r = 0; r <= 1; end
+ always @* if (r) y = a; always_ff @(posedge clk) begin r <= en; z <= y; end endmodule
+//// hh3
+module hh3(input clk, en, input [7:0] a, output logic [7:0] y, z); logic [1:0] r; initial begin r[0] = 0; r[1] <= 1; end
+ always_ff @(posedge clk) begin r[0] <= en; z <= r; end assign y = r; endmodule
+//// hh4
+module hh4(input clk, en, input [7:0] a, output logic [7:0] y, z); logic [7:0] m [0:1]; integer i; initial for (i=0;i<2;i=i+1) m[i] <= i + 1;
+ always_ff @(posedge clk) begin m[en] <= a; z <= m[1]; end assign y = m[0]; endmodule
+//// hh5
+module hh5(input clk, en, input [7:0] a, output logic [7:0] y); logic [7:0] s, c; initial begin s <= 5; end always @(s) c <= s + 1; always_ff @(posedge clk) begin s <= a; y <= c; end endmodule
+//// hh6
+module hh6(input clk, en, input [7:0] a, output logic [7:0] y); logic [7:0] s, c; initial begin s = 3; s <= 5; end always @(s) c = c + s; always_ff @(posedge clk) begin s <= a; y <= c; end endmodule
+//// hh7
+module hh7(input clk, en, input [7:0] a, output logic [7:0] y); logic t; initial t <= 1; wire g; assign g = ~(clk & t); always @(posedge g) y <= a; always @(posedge clk) t <= en; endmodule
+//// hh8
+module hh8(input clk, en, input [7:0] a, output logic [7:0] y, output logic q); logic l; always_latch if (!clk) l = en; wire g = clk & l; initial begin y = 7; y <= 9; end always @(posedge g) y <= y + a; always_comb q = y[0]; endmodule
+//// hh9
+module hh9(input clk, en, input [7:0] a, output logic [7:0] y); logic [7:0] w = 8'd4; wire [7:0] v = w; assign y = v; initial w = a; endmodule
+//// hh10
+module hh10(input clk, en, input [7:0] a, output logic [7:0] y); wire [7:0] v; function [7:0] f(input x); f = {8{x}}; endfunction localparam [7:0] K = f(1'b1); assign v = K; always_ff @(posedge clk) y <= v ^ a; endmodule
+//// hh11
+module hh11(input clk, en, input [7:0] a, output logic [7:0] y); wire v = 0; wire w = v; wire nw = !w; logic [3:0] c = 0; always @(posedge clk or negedge nw) if (!nw) c <= 0; else c <= c + 1; assign y = c; endmodule
+//// hh12
+module hh12(input clk, en, input [7:0] a, output logic [7:0] y); reg por = 1; always @(posedge clk) por <= 0; wire r = por | en; reg [7:0] c = 9; always @(posedge clk or posedge r) if (r) c <= 1; else c <= c + a; assign y = c; endmodule
+//// hh13
+module hh13(input clk, input [7:0] a, output logic [7:0] y); reg [2:0] s = 3'b111; always @(posedge clk) s <= {s[1:0], 1'b0}; wire rn = ~s[2]; reg [7:0] c; always @(posedge clk or negedge rn) if (!rn) c <= 8'h33; else c <= c + a; assign y = c; endmodule
+//// hh14
+module hh14_u(input clk, rn, input [7:0] a, output logic [7:0] y); always @(posedge clk or negedge rn) if (!rn) y <= 8'h33; else y <= y + a; endmodule
+module hh14(input clk, input [7:0] a, output [7:0] y, z); wire t; assign t = 1'b0; hh14_u u(clk, ~t, a, y); hh14_u v(clk, t, a, z); endmodule

@@ -1,0 +1,1 @@
+module b2(input clk, input [7:0] a, output [7:0] y); wire [7:0] n; nand g0[7:0](n, a, {8{clk2}}); wire clk2 = a[0]; bufif1 g1(y[0], n[0], a[1]); bufif0 g2(y[0], a[3], a[1]); assign y[7:1] = n[7:1]; endmodule

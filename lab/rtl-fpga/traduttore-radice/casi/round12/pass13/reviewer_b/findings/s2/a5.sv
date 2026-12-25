@@ -1,0 +1,1 @@
+module a5(input clk, input [3:0] a, output logic [3:0] q); logic rst_n; initial begin rst_n = 1; rst_n <= 0; end always_ff @(posedge clk) rst_n <= 1; always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= 5; else q <= q + a; endmodule

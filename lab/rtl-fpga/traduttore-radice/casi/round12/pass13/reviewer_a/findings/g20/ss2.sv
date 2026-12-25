@@ -1,0 +1,1 @@
+module ss2(input clk, input [7:0] a, output logic [7:0] y); wire z = 0; wire [1:0] sel = {~z, z}; logic [7:0] m [0:3]; initial begin m[0]=1; m[1]=2; m[2]=3; m[3]=4; end logic [7:0] r; initial r = m[sel]; always @(posedge clk) begin r <= r + a; y <= r + m[a[1:0]]; end endmodule

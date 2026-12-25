@@ -1,0 +1,1 @@
+module y7(input clk, input [31:0] b, output [31:0] lo, hi); logic [99:0] q; initial q <= 4; always @(posedge clk) for (int i=0;i<100;i++) q[i] <= b[i%32]; assign lo = q[31:0]; assign hi = q[99:68]; endmodule

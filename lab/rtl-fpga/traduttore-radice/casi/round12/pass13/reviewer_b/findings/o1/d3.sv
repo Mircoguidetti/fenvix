@@ -1,0 +1,1 @@
+module d3(input clk, input [3:0] a, output logic [3:0] q, r); wire i = 0; wire s = ~i; always_ff @(posedge clk or posedge s) if (s) q <= 3; else q <= a; always @(posedge clk) if (1'b0 & a[0]) r <= $random; else r <= a; endmodule

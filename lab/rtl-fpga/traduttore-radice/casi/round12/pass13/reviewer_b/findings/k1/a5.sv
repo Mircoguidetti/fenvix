@@ -1,0 +1,1 @@
+module a5(input clk, input [3:0] a, output [7:0] w, output logic [3:0] q); wire [3:0] nc = 4'd0; logic en = 1'b1; wire t = 1'b1; assign w = {nc, a} + t; always_ff @(posedge clk) if (en) q <= a + nc; endmodule

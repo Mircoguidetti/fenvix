@@ -1,0 +1,1 @@
+module b3(input clk, input e, input [7:0] a, output logic [7:0] q, r); logic [7:0] x; always_ff @(posedge clk) begin x = a + 1; if (e) x = x ^ q; q <= x; end always_ff @(posedge clk) begin automatic logic [7:0] y = a; for (int i = 0; i < 3; i++) begin automatic logic [7:0] z = y << i; y = y ^ z; end r <= y; end endmodule

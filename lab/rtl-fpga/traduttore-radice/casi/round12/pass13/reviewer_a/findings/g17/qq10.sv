@@ -1,0 +1,1 @@
+module qq10(input clk, input [3:0] a, output logic [15:0] y); logic [3:0][3:0] q; always_ff @(posedge clk) begin q <= {q[2:0], a}; if (a[3]) q[a[1:0]] <= '1; if (&a) q[3:2] <= '{default: 4'h5}; end assign y = {q[0], q[1], q[2], q[3]}; endmodule

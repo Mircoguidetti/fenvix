@@ -1,0 +1,41 @@
+//// gg1
+module gg1(input clk, input [7:0] a, b, output logic [7:0] y, output logic [15:0] z);
+ typedef union packed { logic [15:0] w; struct packed { logic [7:0] h, l; } s; logic [3:0][3:0] n; } u_t; u_t u;
+ always_ff @(posedge clk) begin u.s.h <= a; u.n[0] <= b[3:0]; u.w[7:4] <= a[3:0] ^ b[7:4]; end assign y = u.n[2] + u.s.l; assign z = {<<4{u}};
+endmodule
+//// gg2
+module gg2(input clk, input [7:0] a, b, output logic [7:0] y, output logic [23:0] z);
+ logic [0:7] r; logic [0:3][7:0] p; logic [7:0] q [3:0]; logic [7:0] t [0:3];
+ always_ff @(posedge clk) begin r[a[2:0]] <= b[0]; r[0:1] <= b[2:1]; p[a[1:0]] <= b; p[2][3:0] <= a[3:0]; q <= t; {t[0], t[1]} <= {a, b}; t[2:3] <= q[1:0]; end
+ assign y = r ^ q[2]; assign z = p[1:3];
+endmodule
+//// gg3
+module gg3_m(input logic clk, input logic [7:0] d); logic [7:0] c; always_ff @(posedge clk) c <= c + d; endmodule
+module gg3_t(input clk, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) q <= d; endmodule
+bind gg3_t gg3_m m(.clk(clk), .d(q));
+module gg3(input clk, input [7:0] a, output [7:0] y, z); gg3_t u(clk, a, y); assign z = u.m.c; endmodule
+//// gg4
+interface gg4_i(input clk); logic v, r; logic [7:0] d; task automatic send(input [7:0] x); d <= x; v <= 1; endtask modport m(output v, d, input r, import send); modport s(input v, d, output r); endinterface
+module gg4_p(gg4_i.m x, input [7:0] a); always_ff @(posedge x.clk) if (x.r) x.send(a); else x.v <= 0; endmodule
+module gg4(input clk, input [7:0] a, output logic [7:0] y); gg4_i i[1:0](clk); genvar g; generate for (g=0; g<2; g++) begin gg4_p p(i[g], a + 8'(g)); assign i[g].r = a[g]; end endgenerate always_ff @(posedge clk) if (i[0].v) y <= i[0].d; else if (i[1].v) y <= i[1].d + 1; endmodule
+//// gg5
+module gg5(input clk, input signed [70:0] a, input signed [8:0] b, input [6:0] s, output logic signed [80:0] y, output logic [140:0] z, output logic l, output logic [70:0] d, e);
+ always_ff @(posedge clk) begin y <= (a >>> s) + b; z <= a * b; l <= a < b; d <= a / (b | 1); e <= a % (b | 1); end endmodule
+//// gg6
+module gg6(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] n; 
+ always_ff @(posedge clk) begin automatic logic [7:0] t = a; static int k = 0; k++; do begin t = t >> 1; if (t[0]) break; end while (t > 3); y <= t + k; end
+ always_comb begin : f z = 0; for (int i=0;i<8;i++) begin if (!a[i]) continue; z = i; if (y[i]) disable f; z += 1; end end endmodule
+//// gg7
+module gg7(input clk, input [1:0] en, input [7:0] a, b, output [7:0] y, output logic [7:0] z); tri [7:0] bus; assign bus = en[0] ? a : 'z; assign bus = en[1] & ~en[0] ? b : 8'hzz; assign y = bus; bufif1 (bus[0], 1'b1, 1'b0); always_ff @(posedge clk) z <= bus; endmodule
+//// gg8
+module gg8(input clk, input [7:0] a, output logic [7:0] y, output logic [2:0] c); 
+ typedef enum logic [2:0] {S0=1,S1=2,S2=4} s_t; s_t s = S0, n; always_comb begin n = s; unique case (1'b1) s[0]: if (a[0]) n = S1; s[1]: n = a[1] ? S2 : S0; s[2]: n = S0; endcase end always_ff @(posedge clk) begin s <= n; y <= s.name() == "S1" ? 1 : 2; c <= n.next; end endmodule
+//// gg9
+module gg9(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] q [0:3]; 
+ always @(posedge clk) begin q[0] <= #1 a; for (int i=1;i<4;i++) q[i] <= #1 q[i-1]; y <= q[a[1:0]] + $countones(a) + $bits(q); end endmodule
+//// gg10
+module gg10(input clk, input [7:0] a, output logic [7:0] y, z); wire c = clk; wire nc = ~c; logic [7:0] p; always @(posedge c) p <= a; always @(posedge nc) y <= p; always @(negedge clk) z <= y + p; endmodule
+//// gg11
+module gg11(input clk, input [7:0] a, output logic [31:0] y, z); int i, j; shortint s; byte b; always_ff @(posedge clk) begin i <= {a,a,a,a}; j <= i * i; s <= i; b <= a; y <= s * s + b; z <= (i + j) >>> 3; if (i + 1 > i) z[0] <= 1; end endmodule
+//// gg12
+module gg12(input clk, input [7:0] a, output logic [31:0] y, z); logic [15:0] m [0:3]; always_ff @(posedge clk) begin m[a[1:0]] <= {a,a}; y <= m[a[3:2]] * m[a[5:4]]; z <= (m[0] * m[1]) >> 16; end endmodule

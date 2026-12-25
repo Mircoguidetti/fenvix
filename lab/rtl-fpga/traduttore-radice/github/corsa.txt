@@ -1,43 +1,44 @@
-# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# sixteenth run (25/12/2026), short: the known circuits with those of the twelfth reading and of the extra hunt, the new generator p_begin, and fewer random circuits of each of the others. The whole one is corsa_intera.txt
+# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
+# seventeenth run (25/12/2026), short: the known circuits with those of the thirteenth reading, how the time grows (scale), p_begin with its new kinds, and fewer random circuits of each of the others. The whole one is corsa_intera.txt
 plain all
 known
-fuzz 6000 287000000 p_begin
-fuzz 2500 287100000 xa
-fuzz 2500 287200000 xb
-fuzz 1500 287300000 b_wide
-fuzz 1500 287400000 d_part
-fuzz 3000 287500000 p_div
-fuzz 1500 287600000 p_mem
-fuzz 2500 287700000 p_mid
-fuzz 800 287800000 p_wide
-fuzz 800 287900000 p_pos
-fuzz 800 288000000 p_units
-fuzz 800 288100000 p_table
-fuzz 800 288200000 c_gt
-fuzz 800 288300000 c_gt2
-fuzz 400 288400000 c_gt3
-fuzz 800 288500000 x_lane
-fuzz 1500 288600000 w_int
-fuzz 800 288700000 n_wide
-fuzz 800 288800000 h_idx
-fuzz 800 288900000 c_small
-fuzz 800 289000000 garr
-fuzz 800 289100000 n_tab
-fuzz 1500 289200000 n_init
-fuzz 1500 289300000 twice
-fuzz 2000 289400000 order
-fuzz 2000 289500000 rare
-fuzz 2000 289600000
-fuzz 1500 289700000 chain
-fuzz 1500 289800000 corners
-fuzz 1500 289900000 mix
-fuzz 1500 290000000 refused
-fuzz 1500 290100000 init
-fuzz 1500 290200000 zero
-fuzz 1500 290300000 gev
-fuzz 1500 290400000 g_ev
-fuzz 1500 290500000 clocks
+scale
+fuzz 6000 291000000 p_begin
+fuzz 2500 291100000 xa
+fuzz 2500 291200000 xb
+fuzz 1500 291300000 b_wide
+fuzz 1500 291400000 d_part
+fuzz 3000 291500000 p_div
+fuzz 1500 291600000 p_mem
+fuzz 2500 291700000 p_mid
+fuzz 800 291800000 p_wide
+fuzz 800 291900000 p_pos
+fuzz 800 292000000 p_units
+fuzz 800 292100000 p_table
+fuzz 800 292200000 c_gt
+fuzz 800 292300000 c_gt2
+fuzz 400 292400000 c_gt3
+fuzz 800 292500000 x_lane
+fuzz 1500 292600000 w_int
+fuzz 800 292700000 n_wide
+fuzz 800 292800000 h_idx
+fuzz 800 292900000 c_small
+fuzz 800 293000000 garr
+fuzz 800 293100000 n_tab
+fuzz 1500 293200000 n_init
+fuzz 1500 293300000 twice
+fuzz 2000 293400000 order
+fuzz 2000 293500000 rare
+fuzz 2000 293600000
+fuzz 1500 293700000 chain
+fuzz 1500 293800000 corners
+fuzz 1500 293900000 mix
+fuzz 1500 294000000 refused
+fuzz 1500 294100000 init
+fuzz 1500 294200000 zero
+fuzz 3000 294300000 gev
+fuzz 3000 294400000 g_ev
+fuzz 3000 294500000 clocks
 plain on
-mutants 200 290600000
-graph 1500 290700000
+mutants 200 294600000
+graph 1500 294700000

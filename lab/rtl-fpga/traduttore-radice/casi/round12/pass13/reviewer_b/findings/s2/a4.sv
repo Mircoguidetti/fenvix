@@ -1,0 +1,1 @@
+module a4(input clk, rst, input [3:0] a, output logic [3:0] q, output o); logic en; initial en <= 1; logic g; always_latch if (!clk) g = en & a[0]; wire gc = clk & g; always_ff @(posedge gc) q <= a; always_ff @(posedge clk) if (rst) en <= 0; else if (a==3) en <= 1; assign o = en; endmodule

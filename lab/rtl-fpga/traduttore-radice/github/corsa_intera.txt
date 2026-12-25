@@ -5,6 +5,7 @@ plain off
 regress
 plain all
 known
+scale
 fuzz 27380 300000000 twice
 fuzz 27380 300100000 twice
 fuzz 3000 309800000 p_div
