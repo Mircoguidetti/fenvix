@@ -1,0 +1,726 @@
+diff --git a/docs/rtl-fpga/contratti/CL.md b/docs/rtl-fpga/contratti/CL.md
+index 8f7d2a0c02c651851d073bd2e4f85d689f3bdad2..7b4f037e08aeca0a5d70a1c36ea05ba94d68a655 100644
+--- a/docs/rtl-fpga/contratti/CL.md
++++ b/docs/rtl-fpga/contratti/CL.md
+@@ -112,8 +112,10 @@ Le regole 1-5 sono quelle della porta (`CL-bozza.md`, provate in P3-P7); le 6-11
+ 2. Fra due Vcycle l'host fa, nell'ordine: legge per nome i registri RTL, le memorie RTL e le uscite (ISA §6: a fine
+    Vcycle, dai posti padroni, prima dello scambio); legge i buffer degli XSEND e consegna le caselle (ISA §5, C = 0);
+    scrive gli ingressi (ISA §6, C = 0); scrive 1 in `avvio`.
+-3. Caricamento: programma, lunghezza, tabella, valori iniziali di tutti i registri (C = 0), memoria a 0, VCPL. Il
++3. Caricamento: programma, lunghezza, tabella, valori iniziali di tutti i registri (C = 0), memoria a 0
++   (poi le immagini, sotto), VCPL. Il
+    core non azzera niente da solo, tranne il numero degli XSEND, che riparte da 0 a ogni Vcycle.
++   Se il programma ha immagini (`ISA.md` §8.1) l'host scrive poi le loro parole nella memoria, che nel resto vale 0.
+ 4. Fotografia: l'host legge tutti i registri {C, V} e la memoria di ogni core a motore fermo; il ripristino li scrive
+    con la stessa porta. La corsa dopo un ripristino è uguale a quella dopo la fotografia.
+ 5. Un core costruito senza memoria locale (O8) legge 0 e non scrive: un programma con `LLD`/`LST` su quel core non si
+diff --git a/docs/rtl-fpga/contratti/ISA.md b/docs/rtl-fpga/contratti/ISA.md
+index d3e8c7625709bc50a9eec17ba1e5b2a099123f37..5d694413735bcb9e8939c1e8bde8bb66365a8cf1 100644
+--- a/docs/rtl-fpga/contratti/ISA.md
++++ b/docs/rtl-fpga/contratti/ISA.md
+@@ -55,7 +55,8 @@ Cambi dalla versione 1: §9 in fondo (v2 del 19/12: banco dei registri diviso).
+ ## 2. Esecuzione (un ciclo RTL = un "Vcycle")
+ 
+ 1. **Caricamento (una volta):** registri `V`, `C` = 0; poi i valori iniziali del programma (costanti e stato
+-   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0.
++   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0,
++   tranne le parole delle immagini (§8.1).
+ 2. **Ogni Vcycle** dura VCPL cicli del core (cicli 0 ... VCPL − 1; numero scritto nel programma, uguale per tutta
+    la macchina). Ogni core esegue il suo programma dall'inizio, in ordine, senza salti: la prima istruzione è emessa
+    al ciclo 0 e ogni istruzione è emessa al ciclo dopo la fine della precedente (`NOP #n` dura n cicli, tutte le
+@@ -204,8 +205,28 @@ Due file con lo stesso nome:
+   Binario perché sul Rocket a 64 core le istruzioni sono milioni (STIMATO: 1,5 milioni di operazioni FNX-IR,
+   MISURATO in fase 1) e in JSON come testo occuperebbero decine di MB; è anche quello che la fase 3 carica nella FPGA.
+ 
++### 8.1 Programmi con immagini (`isa` + 100)
++Un programma in cui almeno una memoria RTL ha un contenuto iniziale ha `isa` + 100: 101, 102, 104, 105. **Senza immagini il numero e il file
++restano quelli di prima.** Le regole sono quelle della versione senza immagini; in più il documento ha tre chiavi, tutte obbligatorie:
++- `immagini`: per nome della memoria (almeno una): `format` (`"hex"`, `"bin"` o null), `lsb`, `start`, `end`, `path`, `sha256` (come in
++  `FNX-IR.md` §6, null al posto di `-`) e `words`, lista di [voce, valore esadecimale] con le sole voci diverse da 0;
++- `loadable`: i nomi delle memorie che si possono riscrivere. È una garanzia di chi scrive il programma: **ogni valore calcolato prima della
++  corsa dal contenuto di quelle memorie è in `derivati`**;
++- `derivati`: tutte le letture anticipate, nel formato di `ISA-v4.md` §8, con le operazioni di FNX-IR.
++
++I registri dei `derivati` partono già dalla parola giusta (`init` e, nella v4, `cassetta`). Le parole delle immagini **non** sono nelle istruzioni né in
++`init`: le scrive nella memoria locale chi carica, prima del ciclo 0. Chi carica un'immagine da fuori: controlla che il nome sia in `loadable`,
++mette a 0 tutta la memoria, scrive le parole nuove, poi rifà **tutti** i `derivati`, nell'ordine e in ogni copia. Se no si ferma. Se un'altra
++memoria ha lo stesso `path`, quella tiene il contenuto di prima: chi carica lo dice in un avviso (l'host in `fnxrt_warnings`, già all'apertura).
++
++**Per chi usa il codice.** `Programma(...)` e `da_file(...)` rifiutano da 100 in su se non ricevono `images=True`, e sull'oggetto `p.memorie` è un errore:
++chi conosce le immagini usa `p.memories_with_images()`. Nel testo dei modelli C++ (`.fnxm`) la prima riga è `FNXM 101` o `FNXM 102`, e in fondo
++ci sono le sezioni `IMAGES`, `LOADABLE` e `DERIVED`; `fnxm_carica` rifiuta quei numeri, `fnxm_carica_images` li accetta.
++
+ ## 9. Cambi di versione
+ 
++**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini non cambia niente.
++
+ **Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
+ sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
+ rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 l'ha proposto Claude e l'ha confermato Mirco il 19/12 (prima aveva
+diff --git a/lab/rtl-fpga/runtime-host/include/fnx_backend.h b/lab/rtl-fpga/runtime-host/include/fnx_backend.h
+index ed263102aac79d201cb6919aa0e7a389b77fc26a..f8bd8c46e868fb9031bde3b483327de4f6384443 100644
+--- a/lab/rtl-fpga/runtime-host/include/fnx_backend.h
++++ b/lab/rtl-fpga/runtime-host/include/fnx_backend.h
+@@ -49,7 +49,9 @@ typedef struct {
+   int (*program)(void *x, const struct fnx_json *doc, const uint64_t *instructions, size_t n, char *err);
+   /* what the backend has to say that is not an error, one line each. May be missing, or return NULL */
+   const char *(*warnings)(void *x);
+-  int (*load)(void *x, char *err);                                                 /* everything; then the cycle is 0 */
++  /* everything; then the cycle is 0. It does not have to know about images (isa 104): the memories may stay at 0, right after the core writes `immagini` with
++   * write() and puts the derived registers right */
++  int (*load)(void *x, char *err);
+   int (*read)(void *x, uint32_t fpga, uint32_t a, uint32_t *d, uint32_t n, char *err);    /* n words in a row, with the engine stopped */
+   int (*write)(void *x, uint32_t fpga, uint32_t a, const uint32_t *d, uint32_t n, char *err);
+   int (*write_cycle)(void *x, uint64_t j, char *err);
+diff --git a/lab/rtl-fpga/runtime-host/include/fnx_rt.h b/lab/rtl-fpga/runtime-host/include/fnx_rt.h
+index 2535c85ea5db3401475b33ee6eec46f353fb79d3..4574a919bc77b9395f1be4f94b590f468bcd898d 100644
+--- a/lab/rtl-fpga/runtime-host/include/fnx_rt.h
++++ b/lab/rtl-fpga/runtime-host/include/fnx_rt.h
+@@ -1,4 +1,4 @@
+-/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1), reads and writes the
++/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1; `isa` 4, or 104 with images), reads and writes the
+  * state by name, takes and restores snapshots, runs the machine with a test bench.
+  *
+  * Every function that returns `int` gives FNXRT_OK (0) or an error code; fnxrt_error gives the text. Nothing is ever printed.
+@@ -7,7 +7,7 @@
+  * Values: 32-bit words, the first is the lowest, (width + 31) / 32 words. A bit set above the width is an error.
+  *
+  * Conditions:
+- *   must load      after opening, and after an error of the backend or of the machine: fnxrt_load is needed
++ *   must load      after opening, after fnxrt_image, and after an error of the backend or of the machine: fnxrt_load is needed
+  *   good           everything can be done
+  *   must restore   after an error of the bench with the machine already started: fnxrt_load or fnxrt_restore is needed
+  * The functions marked [G] want the good condition; otherwise they return FNXRT_ESTATE and change nothing. */
+@@ -46,8 +46,13 @@ void fnxrt_close(fnxrt *rt);
+ const char *fnxrt_error(const fnxrt *rt);
+ /* what is not an error but must be said, one line each; "" if there is nothing */
+ const char *fnxrt_warnings(const fnxrt *rt);
+-/* loads everything and starts again from cycle 0. Empties the queue of groups and forgets the held inputs */
++/* loads everything, first contents of the memories included, and starts again from cycle 0. Empties the queue of groups and forgets the held inputs */
+ int fnxrt_load(fnxrt *rt);
++/* Other first contents for memory `h`, without compiling again: `n` entries from 0, the rest is 0. They take the place of those of the program for every
++ * fnxrt_load from here on, and the condition becomes "must load". Only a memory that the program declares `loadable` (ISA §8), in a program with images
++ * (isa 104). The library reads no image files: fase1/fnxir/images.py does, with the format that is in `immagini`.
++ * If another memory starts from the same file it keeps its contents: fnxrt_warnings says which ones, from fnxrt_open on */
++int fnxrt_image(fnxrt *rt, int h, uint32_t n, const uint32_t *val);
+ /* chip cycles done so far, that is the number of the next one. Meaningful only in the good condition and outside a run */
+ uint64_t fnxrt_cycle(const fnxrt *rt);
+ 
+@@ -80,7 +85,8 @@ size_t fnxrt_output_words(const fnxrt *rt);
+  * FNXRT_ESTATE). For what is not a memory entry = 0 and n = 1 */
+ int fnxrt_read(fnxrt *rt, int h, uint32_t entry, uint32_t n, uint32_t *val);
+ typedef struct { int h; uint32_t entry, n; const uint32_t *val; } fnxrt_dep;
+-/* [G] writes registers, parts and memory entries, in order, then recomputes the derived registers. Checks everything first */
++/* [G] writes registers, parts and memory entries, in order, then recomputes the derived registers. Checks everything first. Of the memories only those
++ * that the program declares `loadable`: of the others nobody vouches that no value worked out from their contents is left behind (ISA §8) */
+ int fnxrt_deposit(fnxrt *rt, const fnxrt_dep *d, size_t n);
+ 
+ /* ---- run ---- */
+diff --git a/lab/rtl-fpga/runtime-host/src/internal.h b/lab/rtl-fpga/runtime-host/src/internal.h
+index 9104ea4dd504e0614016bde85045baf733b5d9b4..fb848bf5746d25e0854c80fa67fc9a1ee1c735c1 100644
+--- a/lab/rtl-fpga/runtime-host/src/internal.h
++++ b/lab/rtl-fpga/runtime-host/src/internal.h
+@@ -18,7 +18,14 @@ struct chip_reg {
+   int derived;
+ };
+ struct part { const char *name; uint32_t reg, bit, w; };
+-struct memory { const char *name; uint32_t f, a, w, wpe, entries; size_t off; };
++struct memory {
++  const char *name;
++  uint32_t f, a, w, wpe, entries;
++  size_t off;
++  int loadable;                 /* 1: whoever wrote the program vouches that `derivati` has every value worked out from its contents (ISA §8) */
++  uint32_t *image;              /* first contents, words32(w) words per entry; NULL if the program has none for it */
++  const char *path;             /* the file that they come from, NULL if none */
++};
+ struct output { const char *name; uint32_t w, np; size_t places, off, bench; };
+ struct input { const char *name; uint32_t w; size_t bench; int given; };
+ struct name { const char *name; int scope, type; uint32_t i; };
+@@ -53,6 +60,7 @@ struct fnxrt {
+   struct chip_reg *reg; uint32_t nreg;
+   struct part *parts; uint32_t nparts;
+   struct memory *mem; uint32_t nmem;
++  int with_images;                                              /* 1: isa 104 */
+   struct output *outs; uint32_t nouts;
+   struct input *ins; uint32_t nins;
+   const char *cnd[16]; int ncnd;
+@@ -110,6 +118,8 @@ int fnx_prepare(fnxrt *rt, struct list *l, const fnx_place *places, uint32_t np,
+ int fnx_prepare_register(fnxrt *rt, struct list *l, uint32_t r, size_t word, uint64_t k);                      /* all of them, and outside */
+ int fnx_read_list(fnxrt *rt, struct list *l, uint32_t *v);      /* adds the bits: v starts from 0 */
+ int fnx_write_list(fnxrt *rt, struct list *l, const uint32_t *v);
++int fnx_prepare_derived(fnxrt *rt, struct list *read, struct list *write, uint64_t k);  /* what fnx_recompute wants, in cycle k */
++int fnx_write_images(fnxrt *rt);                                /* the first contents of the memories, zeros included */
+ int fnx_check_width(fnxrt *rt, const uint32_t *v, uint32_t w, const char *name); /* bits above the width read from the machine */
+ void fnx_empty_queue(struct queue *c);
+ 
+diff --git a/lab/rtl-fpga/runtime-host/src/program.c b/lab/rtl-fpga/runtime-host/src/program.c
+index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e7ed6525b 100644
+--- a/lab/rtl-fpga/runtime-host/src/program.c
++++ b/lab/rtl-fpga/runtime-host/src/program.c
+@@ -245,6 +245,84 @@ static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
+   return e;
+ }
+ 
++/* ---- first contents of the memories (ISA §8) ---- */
++/* a number in hexadecimal, without zeros in front, into words that are at 0 */
++static int hex_word(fnxrt *rt, const struct memory *m, const char *s, uint32_t *v) {
++  size_t n = strlen(s);
++  uint32_t bits = 0;
++  int bad = !n || *s == '0';
++  for (size_t i = 0; i < n; i++) bad |= !((s[i] >= '0' && s[i] <= '9') || (s[i] >= 'a' && s[i] <= 'f'));
++  if (bad) return INVALID("image of %.300s: \"%.40s\" is not a hexadecimal number from 1 up", m->name, s);
++  for (uint32_t x = (uint32_t)(*s <= '9' ? *s - '0' : *s - 'a' + 10); x; x >>= 1) bits++;
++  if (n > MAX_WIDTH / 4 + 1 || 4 * (n - 1) + bits > m->w) return INVALID("image of %.300s: \"%.40s\" is wider than %u bits", m->name, s, m->w);
++  for (size_t i = 0; i < n; i++) {
++    char c = s[n - 1 - i];
++    v[i / 8] |= (uint32_t)(c <= '9' ? c - '0' : c - 'a' + 10) << 4 * (i % 8);
++  }
++  return 0;
++}
++static int one_image(fnxrt *rt, uint32_t o) {
++  const char *name = KEY(o), *s;
++  uint32_t words, i, path, next = 0;
++  struct memory *m;
++  int h = lookup(rt, FNXRT_STATE, name);
++  if (h < 0 || rt->names[h].type != FNXRT_MEMORY) return INVALID("image of %.300s: it is not a memory", name);
++  m = &rt->mem[rt->names[h].i];
++  if (find_typed(rt, o, name, "words", J_LIST, &words)) return -1;
++  if ((path = fnx_json_find(D, o, "path")) && X(path).type != J_NULL && text(rt, path, "image, path", &m->path)) return -1;
++  if (!(m->image = calloc((size_t)m->entries * words32(m->w), 4))) return fnx_no_memory(rt), -1;
++  for (uint32_t k = fnx_json_child(D, words); k; k = X(k).next, next = i + 1) {
++    uint32_t a = fnx_json_child(D, k);
++    if (X(k).type != J_LIST || X(k).n != 2) return INVALID("image of %.300s: a word is [index, value]", name);
++    if (integer(rt, a, "image, index of a word", next, (int64_t)m->entries - 1, &i) || text(rt, X(a).next, name, &s) ||
++        hex_word(rt, m, s, m->image + (size_t)i * words32(m->w))) return -1;
++  }
++  return 0;
++}
++/* `loadable` and `immagini`. Before isa 104 there are no images, and a missing `loadable` says that no memory may be written from outside */
++static int images(fnxrt *rt) {
++  uint32_t o = fnx_json_find(D, 0, "immagini"), l = fnx_json_find(D, 0, "loadable"), der;
++  const char *s;
++  int h;
++  if (!rt->with_images && o) return INVALID("immagini: only with isa 104");
++  if (rt->with_images && (find_typed(rt, 0, "program", "immagini", J_OBJECT, &o) || find_typed(rt, 0, "program", "loadable", J_LIST, &l) ||
++                          find_typed(rt, 0, "program", "derivati", J_LIST, &der))) return -1;
++  if (rt->with_images && !X(o).n) return INVALID("immagini: isa 104 without images");
++  if (l && X(l).type != J_LIST) return INVALID("loadable: a list is needed");
++  for (uint32_t k = l ? fnx_json_child(D, l) : 0; k; k = X(k).next) {
++    if (text(rt, k, "loadable", &s)) return -1;
++    if ((h = lookup(rt, FNXRT_STATE, s)) < 0 || rt->names[h].type != FNXRT_MEMORY) return INVALID("loadable: %.300s is not a memory", s);
++    if (rt->mem[rt->names[h].i].loadable) return INVALID("loadable: %.300s appears twice", s);
++    rt->mem[rt->names[h].i].loadable = 1;
++  }
++  for (uint32_t k = rt->with_images ? fnx_json_child(D, o) : 0; k; k = X(k).next)
++    if (one_image(rt, k)) return -1;
++  return 0;
++}
++
++/* the warnings of the backend, then one line for each memory that starts from the same file as one before it, if both can be changed */
++static char *all_warnings(const fnxrt *rt, const char *s) {
++  char *out = NULL;
++  size_t n = 0;
++  for (int pass = 0; pass < 2; pass++) {
++    if (pass && !(out = malloc(n + 1))) return NULL;
++    n = strlen(s);
++    if (pass) memcpy(out, s, n + 1);
++    for (uint32_t i = 1; i < rt->nmem; i++)
++      for (uint32_t j = i; j-- > 0;) {
++        const struct memory *a = &rt->mem[j], *b = &rt->mem[i];
++        if (!a->loadable || !b->loadable || !a->path || !b->path || strcmp(a->path, b->path)) continue;
++        const char *line[] = {n ? "\n" : "", "memories ", a->name, " and ", b->name, " start from the same file: fnxrt_image changes only the memory that it names"};
++        for (size_t k = 0; k < sizeof line / sizeof *line; k++) {
++          if (pass) strcpy(out + n, line[k]);
++          n += strlen(line[k]);
++        }
++        break;
++      }
++  }
++  return out;
++}
++
+ static int conditions(fnxrt *rt, uint32_t o) {
+   if (!o) return 0;
+   if (X(o).type != J_LIST || X(o).n > 16) return INVALID("condizioni: a list of at most 16 names is needed");
+@@ -561,7 +639,8 @@ static int document(fnxrt *rt, struct map *m, size_t ninstr) {
+   size_t nplaces = 0, mt = 16, ms = 16;
+   if (X(0).type != J_OBJECT) return INVALID("the document is not an object");
+   if (field(rt, 0, "program", "isa", 0, INT32_MAX, &v)) return -1;
+-  if (v != 4) return INVALID("isa %u: 4 is needed", v);
++  if (v != 4 && v != 104) return INVALID("isa %u: 4 is needed, or 104", v);
++  rt->with_images = v == 104;
+   if (field(rt, 0, "program", "voli", 1, 2, &v)) return -1;
+   if (v != 1) return fnx_error(rt, FNXRT_EUNSUITABLE, "voli = %u: this library only handles 1", v), -1;
+   if (field(rt, 0, "program", "F", 1, 8, &m->F) || field(rt, 0, "program", "NX", 1, 2048, &nx) || field(rt, 0, "program", "NY", 1, 2048, &ny) ||
+@@ -590,7 +669,7 @@ static int document(fnxrt *rt, struct map *m, size_t ninstr) {
+   rt->mtab = mt;
+   m->state.m = ms;
+   return registers(rt, m, o[0]) || parts(rt, p) || outputs(rt, m, o[1]) || memories(rt, m, o[2]) || inputs(rt, o[3]) ||
+-         conditions(rt, fnx_json_find(D, 0, "condizioni")) || derived_regs(rt, fnx_json_find(D, 0, "derivati")) ? -1 : 0;
++         conditions(rt, fnx_json_find(D, 0, "condizioni")) || derived_regs(rt, fnx_json_find(D, 0, "derivati")) || images(rt) ? -1 : 0;
+ }
+ 
+ static int open_program(fnxrt *rt, const char *program) {
+@@ -638,8 +717,7 @@ static int open_program(fnxrt *rt, const char *program) {
+     if (rt->outs[i].bench != FNXRT_NO_PLACE) rt->nwout += words32(rt->outs[i].w);
+   }
+   s = rt->s.warnings ? rt->s.warnings(rt->s.x) : NULL;
+-  rt->warnings = malloc((s ? strlen(s) : 0) + 1);
+-  if (rt->warnings) strcpy(rt->warnings, s ? s : "");
++  rt->warnings = all_warnings(rt, s ? s : "");
+   rt->group = malloc(4 * MAX_WORDS);
+   rt->touched = calloc((size_t)rt->nreg + 1, sizeof *rt->touched);
+   rt->held = calloc(rt->nwin + 1, sizeof *rt->held);
+@@ -665,6 +743,7 @@ void fnxrt_close(fnxrt *rt) {
+   if (!rt || rt->inside) return;
+   fnx_json_free(&rt->doc);
+   free(rt->json); free(rt->warnings); free(rt->instr);
++  for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image);
+   free(rt->reg); free(rt->parts); free(rt->mem); free(rt->outs); free(rt->ins); free(rt->places); free(rt->names); free(rt->tab);
+   free(rt->der); free(rt->order); free(rt->nodes); free(rt->args); free(rt->fetch); free(rt->constants); free(rt->calc); free(rt->cache);
+   free(rt->used); free(rt->lmem.x); free(rt->group); free(rt->touched); free(rt->outside); free(rt->held); free(rt->last); free(rt->queue.v);
+diff --git a/lab/rtl-fpga/runtime-host/src/run.c b/lab/rtl-fpga/runtime-host/src/run.c
+index f10960ecf9c3707bd2fbf6eb0288db751363631c..6bed757e34b534abf31ec809adeea71d169144fd 100644
+--- a/lab/rtl-fpga/runtime-host/src/run.c
++++ b/lab/rtl-fpga/runtime-host/src/run.c
+@@ -215,9 +215,16 @@ int fnxrt_drop_groups(fnxrt *rt) {
+ 
+ int fnxrt_load(fnxrt *rt) {
+   char text[FNX_TEXT + 1] = "";
+-  int e;
++  struct list read = {0}, write = {0};
++  int e = 0;
+   if (rt->inside || rt->cond == BROKEN) return fnx_ready(rt, 0);
+-  if ((e = rt->s.load(rt->s.x, text))) return fnx_backend_failed(rt, e, "load", text);
++  if (rt->with_images) e = fnx_prepare_derived(rt, &read, &write, 0);
++  if (!e && (e = rt->s.load(rt->s.x, text))) e = fnx_backend_failed(rt, e, "load", text);
++  /* the images are written here, over what the backend has loaded: so a backend that knows nothing of them is good too */
++  if (!e && rt->with_images && !(e = fnx_write_images(rt))) e = fnx_recompute(rt, &read, &write);
++  free(read.x);
++  free(write.x);
++  if (e) return e;
+   rt->j = 0;
+   rt->cond = GOOD;
+   fnx_empty_queue(&rt->queue);
+diff --git a/lab/rtl-fpga/runtime-host/src/state.c b/lab/rtl-fpga/runtime-host/src/state.c
+index 9926a750bd5789c5a4e0b4b21a93335e4661dfd1..f6d30e1e6183e93d4ab6480456662490b7d1902f 100644
+--- a/lab/rtl-fpga/runtime-host/src/state.c
++++ b/lab/rtl-fpga/runtime-host/src/state.c
+@@ -131,6 +131,13 @@ static int write_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint3
+   return write_port(rt, m->f, m->a + entry * m->wpe, rt->group, n * m->wpe);
+ }
+ 
++int fnx_write_images(fnxrt *rt) {
++  int e = 0;
++  for (uint32_t i = 0; i < rt->nmem && !e; i++)
++    if (rt->mem[i].image) e = write_memory(rt, &rt->mem[i], 0, rt->mem[i].entries, rt->mem[i].image);
++  return e;
++}
++
+ /* ---- by name ---- */
+ int fnxrt_read(fnxrt *rt, int h, uint32_t entry, uint32_t n, uint32_t *val) {
+   const struct name *x;
+@@ -167,13 +174,13 @@ int fnxrt_read(fnxrt *rt, int h, uint32_t entry, uint32_t n, uint32_t *val) {
+ }
+ 
+ /* the reads and writes of the recomputation of the derived registers, before touching the machine */
+-static int prepare_derived(fnxrt *rt, struct list *read, struct list *write) {
++int fnx_prepare_derived(fnxrt *rt, struct list *read, struct list *write, uint64_t k) {
+   int e = 0;
+   for (size_t i = 0; i < rt->nused && !e; i++) {
+     const struct chip_reg *r = &rt->reg[rt->used[i]];
+-    e = fnx_prepare(rt, read, rt->places + r->places, r->np, r->cache, rt->j);
++    e = fnx_prepare(rt, read, rt->places + r->places, r->np, r->cache, k);
+   }
+-  for (size_t i = 0; i < rt->nder && !e; i++) e = fnx_prepare_register(rt, write, rt->der[i].reg, rt->reg[rt->der[i].reg].cache, rt->j);
++  for (size_t i = 0; i < rt->nder && !e; i++) e = fnx_prepare_register(rt, write, rt->der[i].reg, rt->reg[rt->der[i].reg].cache, k);
+   return e;
+ }
+ 
+@@ -192,6 +199,7 @@ static int check_deposit(fnxrt *rt, const fnxrt_dep *d, size_t i) {
+   x = &rt->names[d->h];
+   if ((r = owner(rt, d)) && r->derived) return fnx_error(rt, FNXRT_EARGUMENT, "%.300s: it is a derived register, it recomputes by itself", x->name);
+   w = x->type == FNXRT_REGISTER ? r->w : x->type == FNXRT_PART ? rt->parts[x->i].w : rt->mem[x->i].w;
++  if (!r && !rt->mem[x->i].loadable) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: the program does not say that its contents can be changed (`loadable`)", x->name);
+   if (!r) entries = rt->mem[x->i].entries;
+   if (d->entry > entries || d->n > entries - d->entry || (r && d->n != 1)) return fnx_error(rt, FNXRT_EARGUMENT, "%.300s: deposit of %u entries from %u, but it has %u", x->name, d->n, d->entry, entries);
+   if (d->n && !d->val) return fnx_error(rt, FNXRT_EARGUMENT, "%.300s: deposit without values", x->name);
+@@ -227,7 +235,7 @@ int fnxrt_deposit(fnxrt *rt, const fnxrt_dep *d, size_t n) {
+     if (!e) e = fnx_prepare_register(rt, &write, t[i].r, t[i].off, rt->j);
+   }
+   if (!e && !(v = calloc(words + 1, 4))) e = fnx_no_memory(rt);
+-  if (!e) e = prepare_derived(rt, &dl, &ds);
++  if (!e) e = fnx_prepare_derived(rt, &dl, &ds, rt->j);
+   /* from here on the machine is touched */
+   if (!e) e = fnx_read_list(rt, &before, v);
+   for (size_t i = 0; i < nt; i++) {
+@@ -251,6 +259,24 @@ int fnxrt_deposit(fnxrt *rt, const fnxrt_dep *d, size_t n) {
+   return e;
+ }
+ 
++int fnxrt_image(fnxrt *rt, int h, uint32_t n, const uint32_t *val) {
++  struct memory *m;
++  uint32_t p;
++  if (rt->inside || rt->cond == BROKEN) return fnx_ready(rt, 0);
++  if (h < 0 || h >= fnxrt_count(rt) || rt->names[h].type != FNXRT_MEMORY) return fnx_error(rt, FNXRT_EARGUMENT, "image: number %d is not a memory", h);
++  m = &rt->mem[rt->names[h].i];
++  p = words32(m->w);
++  if (!m->loadable || !m->image) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: the program does not say that its image can be changed (isa 104, `loadable`)", m->name);
++  if (n > m->entries) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: image of %u entries, but it has %u", m->name, n, m->entries);
++  if (n && !val) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: image without values", m->name);
++  for (uint32_t z = 0; z < n; z++)
++    if (too_wide(val + (size_t)z * p, m->w)) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: bits set above the width %u", m->name, m->w);
++  memset(m->image, 0, 4 * (size_t)m->entries * p);
++  if (n) memcpy(m->image, val, 4 * (size_t)n * p);
++  rt->cond = MUST_LOAD;                         /* the machine still has the image of before: nobody can run with that one by mistake */
++  return FNXRT_OK;
++}
++
+ /* ---- snapshot ---- */
+ static fnxrt_snap *snap_new(const fnxrt *rt, size_t nqueue) {
+   size_t m = rt->nstate + nqueue * rt->nwin;
+diff --git a/lab/rtl-fpga/runtime-host/tests/fake.py b/lab/rtl-fpga/runtime-host/tests/fake.py
+index b02d3e0f06d323d47d37cf707767e117f3ffd4e5..6e704a755015eaa7a153d4f1e1849cf7a6d2ac23 100644
+--- a/lab/rtl-fpga/runtime-host/tests/fake.py
++++ b/lab/rtl-fpga/runtime-host/tests/fake.py
+@@ -178,12 +178,27 @@ class Chip:
+         self.doc = dict(isa=4, voli=1, F=F, NX=NC, NY=1, R=2048, Rn=256, Rnd=0, W=16384, P=4096, L=14, Cp=256, X=900, Q=2, vcpl=2000,
+                         core=[], registri=self.registers, uscite=self.outputs, ingressi={n: {'w': w} for n, w in self.inputs.items()},
+                         memorie=self.memories, pacchi=self.packs, derivati=self.derived, condizioni=self.conditions, lotti=[], note=1.5)
++        self.loadable, self.images = list(self.memories), {}
++        self.doc['loadable'] = self.loadable
+         self.instructions = []
+         for p, c in self.core:
+             n = rnd.randint(0, 5)
+             self.doc['core'].append(dict(fpga=p, core=c, Rd=0, init=[], cassetta=[], tabella=[0] * 32, inizio=len(self.instructions), lunghezza=n))
+             self.instructions += [rnd.getrandbits(64) for _ in range(n)]
+ 
++    def add_images(self, rnd):
++        """some memories get first contents (isa 104). The first values of the derived registers stay those of memories at 0, on purpose: that they come out
++        right is up to the library"""
++        names = list(self.memories)
++        self.images = {n: self.some_contents(rnd, n) for n in rnd.sample(names, rnd.randint(1, len(names)))}
++        self.loadable = [n for n in names if rnd.random() < .7]
++        self.doc.update(isa=104, loadable=self.loadable, immagini={
++            n: dict(format='hex', lsb=0, start=None, end=None, sha256=None, path=None, words=[[i, f'{v:x}'] for i, v in enumerate(x) if v]) for n, x in self.images.items()})
++
++    def some_contents(self, rnd, name):
++        x = self.memories[name]
++        return [rnd.choice([0, (1 << x['w']) - 1, rnd.getrandbits(x['w'])]) for _ in range(x['profondita'])]
++
+     def write(self, name):
+         write_files(name, self.doc, self.instructions)
+ 
+@@ -466,7 +481,7 @@ class Reference:
+         for i, d in self.c.f.regs.items():
+             self.it.R[i] = d['init']
+         for i, d in self.c.f.mems.items():
+-            self.it.M[i] = [0] * d['profondita']
++            self.it.M[i] = list(self.c.images.get(d['nome'], [0] * d['profondita']))
+ 
+     def snap(self):
+         return self.j, self.outputs, dict(self.it.R), {i: list(m) for i, m in self.it.M.items()}
+diff --git a/lab/rtl-fpga/runtime-host/tests/faults.py b/lab/rtl-fpga/runtime-host/tests/faults.py
+index 5e2e32038b8ecc078b5fd7ea5086eb46af0e1cb7..52a985f1d5b95452ff9db9adc1552952a3f31e65 100644
+--- a/lab/rtl-fpga/runtime-host/tests/faults.py
++++ b/lab/rtl-fpga/runtime-host/tests/faults.py
+@@ -28,7 +28,7 @@ ASAN = ['-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all']
+ KNOWN = os.path.join(HERE, 'known-faults.txt')
+ CHOICES = os.path.join(HERE, 'fault-choices.txt')
+ # the tests, starting from the best suited to the broken file; few seeds, in a single process
+-TARGETED_TESTS = ['programs', 'bounds', 'bench_errors', 'dirty', 'broken_backend', 'from_bench', 'conditions', 'backend_faults', 'memory', 'snap_file', 'accesses', 'limits']
++TARGETED_TESTS = ['programs', 'bounds', 'bench_errors', 'dirty', 'broken_backend', 'from_bench', 'conditions', 'backend_faults', 'memory', 'snap_file', 'accesses', 'limits', 'images']
+ ORDER = {'json.c': ['json', 'programs', 'memory'], 'sha256.c': ['sha256', 'conditions'], 'derived.c': ['operations', 'sequences'] + TARGETED_TESTS}
+ # plausible mistakes that the automatic changes do not make: (file, as it is, as it becomes)
+ TARGETED = [
+@@ -60,6 +60,12 @@ TARGETED = [
+     ('program.c', 'o->derived = rt->reg[rt->parts[n->i].reg].derived', 'o->derived = 0'),
+     ('program.c', 'if (rt->cond != BROKEN) rt->cond = MUST_LOAD;', 'rt->cond = MUST_LOAD;'),
+     ('program.c', 'rt->outs[i].bench = rt->s.arrives && !rt->s.arrives(rt->s.x, i) ? FNXRT_NO_PLACE : rt->nwout', 'rt->outs[i].bench = rt->nwout'),
++    ('state.c', 'if (!r && !rt->mem[x->i].loadable) return', 'if (0) return'),
++    ('state.c', 'if (!m->loadable || !m->image) return', 'if (!m->image) return'),
++    ('state.c', 'rt->cond = MUST_LOAD;                         /* the machine still has', '/* the machine still has'),
++    ('state.c', 'memset(m->image, 0, 4 * (size_t)m->entries * p);', ''),
++    ('state.c', 'if (rt->mem[i].image) e = write_memory(', 'if (0) e = write_memory('),
++    ('run.c', '!(e = fnx_write_images(rt))) e = fnx_recompute(rt, &read, &write);', '1) e = fnx_write_images(rt);'),
+ ]
+ RUN_SCRIPT = """
+ import sys
+diff --git a/lab/rtl-fpga/runtime-host/tests/known-faults.txt b/lab/rtl-fpga/runtime-host/tests/known-faults.txt
+index ec53149dd12cb9fe683debfa87ab1151d4d46f29..6eb9608dad3e3b0e696fac0882e909d5cc77bdcc 100644
+--- a/lab/rtl-fpga/runtime-host/tests/known-faults.txt
++++ b/lab/rtl-fpga/runtime-host/tests/known-faults.txt
+@@ -48,3 +48,7 @@ state.c	1	size_t nt = 0, words = 0;	size_t nt = 0, words = 1;	only changes how m
+ state.c	1	uint64_t nc = 0;	uint64_t nc = 1;	initial value that is never read as it is
+ json.c	2	return 0;	return -1;	the error stays recorded in l->outcome: the document is rejected anyway with the first text
+ state.c	1	for (uint32_t i = 0; i < rt->nreg; i++)	for (uint32_t i = 0; i <= rt->nreg; i++)	the extra entry of rt->reg is always there and is 0: width 0, so nothing to check
++state.c	1	for (uint32_t i = 0; i < rt->nmem && !e; i++)	for (uint32_t i = 0; i <= rt->nmem && !e; i++)	the extra entry of rt->mem is always there and is 0: no image, so nothing to write
++program.c	1	size_t n = 0;	size_t n = 1;	n is set again at the beginning of each pass
++program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 0; i < rt->nmem; i++)	the first memory has none before it, so nothing to compare
++program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 1; i <= rt->nmem; i++)	the extra entry of rt->mem is always there and is 0: not `loadable`
+diff --git a/lab/rtl-fpga/runtime-host/tests/lib.py b/lab/rtl-fpga/runtime-host/tests/lib.py
+index fbaa0d31bbddb9ea3619752da8aebe7f9009e183..862c2cebe8d7cbab6eec3829ec3b71d73e82cf12 100644
+--- a/lab/rtl-fpga/runtime-host/tests/lib.py
++++ b/lab/rtl-fpga/runtime-host/tests/lib.py
+@@ -68,7 +68,7 @@ def load_library():
+             ('warnings', C.c_char_p, [V]), ('load', I, [V]), ('cycle', u64, [V]), ('set', I, [V, I, u64]),
+             ('count', I, [V]), ('find', I, [V, I, C.c_char_p]), ('info', I, [V, I, P(Info)]), ('condition', I, [V, C.c_char_p]),
+             ('input_words', C.c_size_t, [V]), ('output_words', C.c_size_t, [V]), ('read', I, [V, I, u32, u32, U32P]),
+-            ('deposit', I, [V, P(Dep), C.c_size_t]), ('set_input', I, [V, I, U32P]),
++            ('deposit', I, [V, P(Dep), C.c_size_t]), ('image', I, [V, I, u32, U32P]), ('set_input', I, [V, I, U32P]),
+             ('run', I, [V, u64, C.c_uint16, P(Bench), P(Outcome)]), ('queued_groups', C.c_size_t, [V]), ('drop_groups', I, [V]),
+             ('snapshot', I, [V, P(V)]), ('restore', I, [V, V]), ('snap_cycle', u64, [V]), ('snap_save', I, [V, V, C.c_char_p]),
+             ('snap_read', I, [V, C.c_char_p, P(V)]), ('snap_free', None, [V])]:
+@@ -165,6 +165,11 @@ class Rt:
+             x.h, x.entry, x.n, x.val = h, entry, len(values), C.cast(b, U32P)
+         self._(L.fnxrt_deposit(self.r, d, len(items)))
+ 
++    def image(self, name, values):
++        h = self.h[STATE, name]
++        p = words(self.info[h]['w'])
++        self._(L.fnxrt_image(self.r, h, len(values), to_words(sum(v << 32 * p * i for i, v in enumerate(values)), p * len(values))))
++
+     def set_input(self, name, v):
+         h = self.h[INPUT, name]
+         self._(L.fnxrt_set_input(self.r, h, to_words(v, words(self.info[h]['w']))))
+diff --git a/lab/rtl-fpga/runtime-host/tests/run_tests.py b/lab/rtl-fpga/runtime-host/tests/run_tests.py
+index 98db70deedd95dd881ccec4e671fd5797bf55d06..55fce71d4208c7d310a5dd4fbeb40388116e9fd6 100644
+--- a/lab/rtl-fpga/runtime-host/tests/run_tests.py
++++ b/lab/rtl-fpga/runtime-host/tests/run_tests.py
+@@ -247,6 +247,43 @@ def check_sequences(a, b):
+     return f'{b - a} sequences of 30 actions, {runs} runs, {t["snapshots with a queue"]} snapshots with a non-empty queue'
+ 
+ 
++def check_images(a, b):
++    """the same sequences on programs with first contents in the memories, and other contents given in between; then the load that goes wrong at every point"""
++    import lib
++    import sequences
++    t, cases = collections.Counter(), 0
++    for seed in range(a, b):
++        t.update(sequences.sequence(1_000_000 + seed, 30, seed % 4 > 0, images=True)[0])
++    if b - a >= 100:
++        assert t['images'] > 100, 'other images hardly ever given'
++    for seed in range(a, min(b, a + 8)):
++        with tempfile.TemporaryDirectory() as folder:
++            p = sequences.Scenario(2_000_000 + seed, seed % 2 == 1, folder, images=True)
++            for wrong in 'backend', 'memory':
++                n = 1
++                while n:
++                    p.run(3, 0, 0)
++                    p.check_same()
++                    p.f.fault, p.f.fault_at = lib.EMACHINE, p.f.calls + n if wrong == 'backend' else 0
++                    lib.alloc.value = n if wrong == 'memory' else 0
++                    try:
++                        p.rt.load()
++                        n = 0
++                    except lib.LibError as e:
++                        assert e.code == (lib.EMACHINE if wrong == 'backend' else lib.EMEMORY), e
++                        n += 1
++                        cases += 1
++                    lib.alloc.value, p.f.fault_at = 0, 0
++                    if n and wrong == 'memory':
++                        p.check_same()          # nothing had been touched yet
++                    elif n:
++                        assert p.rt.run(1)[0] == lib.ESTATE
++                    p.load()
++                    p.check_same()
++            p.close()
++    return f'{b - a} sequences of 30 actions, {t["images"]} other images, {cases} loads that go wrong'
++
++
+ # ---------------------------------------------------------------------------------------------- a chosen circuit
+ def counter():
+     """r counts the cycles, s sums the inputs; `hit` is true when r = threshold. m reads a registered address"""
+@@ -983,11 +1020,12 @@ def check_programs():
+                     setattr(s, n, lib.FUNCTIONS[n](lambda *_a: 0))
+                 s.read = lib.FUNCTIONS['read'](lambda _x, _f, _a, d, n, _e: C.memset(d, 0, 4 * n) and 0)
+ 
+-        def attempt(doc, code, text, instr=(1, 2, 3)):
++        def attempt(doc, code, text, instr=(1, 2, 3), warnings=''):
+             nonlocal cases
+             fake.write_files(name, doc, instr) if isinstance(doc, dict) else None
+             try:
+                 rt = lib.Rt(name, Mute().backend)
++                assert (w := lib.L.fnxrt_warnings(rt.r).decode()) == warnings, f'it should have warned {warnings!r}, it says {w!r}'
+                 rt.load()
+                 rt.restore(f := rt.snapshot())
+                 lib.L.fnxrt_snap_free(f)
+@@ -1011,7 +1049,7 @@ def check_programs():
+                 cases += 1
+             lib.alloc.value = 0
+ 
+-        def change(text, *where, code=EPROGRAM):
++        def change(text, *where, code=EPROGRAM, warnings=''):
+             """where: pairs (path in the document, new value); a value `...` removes the key"""
+             d = json.loads(json.dumps(good()))
+             for path, v in where:
+@@ -1022,7 +1060,7 @@ def check_programs():
+                     del x[path[-1]]
+                 else:
+                     x[path[-1]] = v
+-            attempt(d, code, text)
++            attempt(d, code, text, warnings=warnings)
+         for k in ('isa', 'voli', 'F', 'NX', 'NY', 'R', 'W', 'core', 'registri', 'uscite', 'ingressi', 'memorie'):
+             change('missing', ([k], ...))
+             change('', ([k], 'x'))
+@@ -1085,6 +1123,50 @@ def check_programs():
+         change('overlap', (['memorie', 'm', 'base'], 23))
+         change('past the end of the memory', (['memorie', 'n', 'base'], 4089))
+         change('does not exist', (['memorie', 'n', 'core'], 1))
++        # first contents
++        change('', (['loadable'], ['m']), code=0)
++        for v in 'm', {}, 1:
++            change('loadable: a list is needed', (['loadable'], v))
++        change('loadable: a name is needed', (['loadable'], [1]))
++        change('loadable: m appears twice', (['loadable'], ['m', 'm']))
++        for n in 'b', 'x', 'p':
++            change(f'loadable: {n} is not a memory', (['loadable'], [n]))
++        change('only with isa 104', (['immagini'], {}))
++        image = lambda *words, n='m': (['immagini'], {n: dict(words=[list(w) for w in words])})
++        with_images = lambda text, *where, **code: change(text, (['isa'], 104), (['loadable'], ['m']), *where, **code)
++        for k, text in ('loadable', 'has the wrong shape'), ('derivati', 'a list is needed'):
++            with_images(f'{k} is missing', image(), ([k], ...))
++            with_images(text, image(), ([k], {}))
++        with_images('immagini is missing')
++        with_images('immagini has the wrong shape', (['immagini'], []))
++        with_images('isa 104 without images', (['immagini'], {}))
++        for w in (), ([0, '1'],), ([0, 'ff'], [15, '80']):
++            with_images('', image(*w), code=0)
++        with_images('', image([0, '1'], [3, 'fffff'], n='n'), code=0)
++        with_images('is wider than 20 bits', image([3, '1fffff'], n='n'))
++        with_images('is wider than 20 bits', image([3, '100000'], n='n'))
++        for n in 'b', 'x':
++            with_images(f'image of {n}: it is not a memory', image(n=n))
++        with_images('words is missing', (['immagini'], {'m': {}}))
++        with_images('words has the wrong shape', (['immagini'], {'m': dict(words={})}))
++        for w in [0], [0, '1', 2], 7:
++            with_images('a word is [index, value]', (['immagini'], {'m': dict(words=[w])}))
++        for i in -1, 16:
++            with_images(f'index of a word: {i} outside 0-15', image([i, '1']))
++        with_images('index of a word: 2 outside 3-15', image([2, '1'], [2, '1']))
++        with_images('index of a word: 1 outside 3-15', image([2, '1'], [1, '1']))
++        with_images('an integer is needed', image(['0', '1']))
++        with_images('a name is needed', image([0, 1]))
++        for v in '', '0', '01', 'g', 'A', '1 ', '-1', '0x1', '1/', '1:', '1`':
++            with_images('is not a hexadecimal number', image([0, v]))
++        with_images('"100" is wider than 8 bits', image([0, '100']))
++        with_images('path: a name is needed', (['immagini'], {'m': dict(words=[], path=1)}))
++        same = lambda a, b: f'memories {a} and {b} start from the same file: fnxrt_image changes only the memory that it names'
++        third = (['memorie', 'o'], dict(fpga=0, core=0, base=4000, w=8, parole_per_voce=1, profondita=1))
++        for paths, may, said in (('abc', 'mno', ''), ('aab', 'm', ''), ('aab', 'mno', same('m', 'n')), ('abb', 'mno', same('n', 'o')), ('aba', 'mno', same('m', 'o')),
++                                 ('aaa', 'mno', same('m', 'n') + '\n' + same('n', 'o')), ('aaa', 'mo', same('m', 'o')), ((None, 'a', None), 'mno', ''), (('a', None, 'a'), 'mno', same('m', 'o'))):
++            images = {n: dict(words=[], path=p) for n, p in zip('mno', paths)}
++            with_images('', third, (['immagini'], images), (['loadable'], list(may)), code=0, warnings=said)
+         # packs
+         change('is not a register', (['pacchi', 'p', 'registro'], 'x'))
+         change('is not a register', (['pacchi', 'p', 'registro'], 'm'))
+@@ -1359,7 +1441,7 @@ def check_limits():
+                     isa=4, voli=1, F=8, NX=1, NY=2048, R=2048, W=32768, core=[dict(fpga=f, core=2047, inizio=0, lunghezza=0) for f in (0, 7)],
+                     registri={'i': dict(w=wi, padrone=[[7, 2047, 2047 - q] for q in range(ni)], copie=[]),
+                               'd': dict(w=w, padrone=[[0, 2047, q] for q in range(2000)][:np], copie=[[[7, 2047, q] for q in range(np)]])},
+-                    uscite={}, ingressi={}, memorie={'m': dict(fpga=7, core=2047, base=base, w=w, parole_per_voce=np, profondita=entries)},
++                    uscite={}, ingressi={}, memorie={'m': dict(fpga=7, core=2047, base=base, w=w, parole_per_voce=np, profondita=entries)}, loadable=['m'],
+                     derivati=[dict(registro='d', memoria='m', nodi=[], indirizzo=['r', 'i'])]))
+                 rt = lib.Rt(name, s)
+                 rt.load()
+@@ -1409,8 +1491,8 @@ def check_shape():
+ def jobs(seeds):
+     """(name, function, arguments), independent chunks"""
+     in_chunks = lambda name, f, total, size: [(name, f, (a, min(a + size, total))) for a in range(0, total, size)]
+-    singles = [(n[6:], f, ()) for n, f in globals().items() if n.startswith('check_') and n not in ('check_json', 'check_operations', 'check_sequences')]
+-    return singles + in_chunks('json', check_json, seeds, 500) + in_chunks('operations', check_operations, seeds, 250) + in_chunks('sequences', check_sequences, seeds, 200)
++    singles = [(n[6:], f, ()) for n, f in globals().items() if n.startswith('check_') and n not in ('check_json', 'check_operations', 'check_sequences', 'check_images')]
++    return singles + in_chunks('json', check_json, seeds, 500) + in_chunks('operations', check_operations, seeds, 250) + in_chunks('sequences', check_sequences, seeds, 200) + in_chunks('images', check_images, (seeds + 3) // 4, 100)
+ 
+ 
+ def execute(f, a):
+diff --git a/lab/rtl-fpga/runtime-host/tests/sequences.py b/lab/rtl-fpga/runtime-host/tests/sequences.py
+index 4a995047997237ef90cd6d1e2a54c12c909d7054..b427c447998be9eb895740090a8fb283ddc323db 100644
+--- a/lab/rtl-fpga/runtime-host/tests/sequences.py
++++ b/lab/rtl-fpga/runtime-host/tests/sequences.py
+@@ -115,9 +115,13 @@ def expected_run(ref, bench, n, mask, chunk):
+ 
+ 
+ class Scenario:
+-    def __init__(self, seed, alternating, folder, warning=''):
++    def __init__(self, seed, alternating, folder, warning='', images=False):
+         self.r = r = random.Random(seed)
+         self.c = fake.Chip(r, alternating)
++        while images and not self.c.memories:
++            self.c = fake.Chip(r, alternating)
++        if images:
++            self.c.add_images(r)
+         self.name = os.path.join(folder, 'p')
+         self.c.write(self.name)
+         self.f = fake.FakeMachine(self.c, random.Random(seed + 1), warning)
+@@ -183,7 +187,7 @@ class Scenario:
+ 
+     def deposit(self):
+         r, c, items = self.r, self.c, []
+-        names = [n for n in c.registers if n not in c.derived_names.values()] + list(c.packs) + list(c.memories)
++        names = [n for n in c.registers if n not in c.derived_names.values()] + list(c.packs) + c.loadable
+         for _ in range(r.choice([1, 1, 2, 4, 8])):
+             n = r.choice(names)
+             if n in c.memories:
+@@ -315,6 +319,31 @@ class Scenario:
+         self.b.next_cycle, self.broken = 0, False
+         self.b.failed.clear()
+ 
++    def other_image(self):
++        """other first contents for a memory: from the next load on, and until then nothing can be done"""
++        r, rt, c = self.r, self.rt, self.c
++        n = r.choice(list(c.memories))
++        x = c.memories[n]
++        new = c.some_contents(r, n)[:r.choice([0, 1, x['profondita'], x['profondita']])]
++        if n not in c.loadable or n not in c.images:
++            return self.must_fail(EARGUMENT, lambda: rt.image(n, new), 'does not say that its image can be changed')
++        self.must_fail(EARGUMENT, lambda: rt.image(n, [0] * (x['profondita'] + 1)), 'but it has')
++        if x['w'] % 32:
++            self.must_fail(EARGUMENT, lambda: rt.image(n, [0] * (x['profondita'] - 1) + [1 << x['w']]), 'above the width')
++        for h in [-1, len(rt.info)] + [i for i, y in enumerate(rt.info) if y['type'] != lib.MEMORY]:
++            assert lib.L.fnxrt_image(rt.r, h, 1, (lib.u32 * 8)()) == EARGUMENT
++        assert lib.L.fnxrt_image(rt.r, rt.h[lib.STATE, n], 1, None) == EARGUMENT, 'image without values'
++        self.check_same()                       # a refused image changes nothing, not even the condition
++        calls = self.f.calls
++        rt.image(n, new)
++        assert self.f.calls == calls, 'the image is written at the load, not before'
++        c.images[n] = new + [0] * (x['profondita'] - len(new))
++        for fn in (rt.snapshot, lambda: rt.deposit([]), rt.drop, lambda: rt.read(lib.STATE, n)):
++            self.must_fail(ESTATE, fn, 'fnxrt_load is needed first')
++        assert rt.run(1)[0] == ESTATE
++        self.load()
++        self.tally['images'] = self.tally.get('images', 0) + 1
++
+     def wrong_calls(self):
+         """calls that must give an error and touch nothing"""
+         r, rt, c = self.r, self.rt, self.c
+@@ -338,6 +367,8 @@ class Scenario:
+             assert lib.L.fnxrt_deposit(rt.r, lib.Dep(rt.h[lib.OUTPUT, m], 0, 1, val), 1) == EARGUMENT
+         assert rt.run(1, 1 << len(c.conditions))[0] == (EARGUMENT if len(c.conditions) < 16 else OK)
+         for m, x in c.memories.items():
++            if m not in c.loadable:
++                self.must_fail(EARGUMENT, lambda: rt.deposit([(m, 0, [0])]), 'does not say that its contents can be changed')
+             self.must_fail(EARGUMENT, lambda: rt.read(lib.STATE, m, 1, x['profondita']))
+             self.must_fail(EARGUMENT, lambda: rt.deposit([(m, x['profondita'], [0])]))
+             if x['w'] % 32:
+@@ -361,6 +392,8 @@ class Scenario:
+                 self.rt.save(self.snaps[0][0], file)
+                 lib.L.fnxrt_snap_free(self.rt.snap_from(file))
+             self.r.choice([self.load, self.restore] if self.snaps else [self.load])()
++        elif self.c.images and self.r.random() < .1:
++            self.other_image()
+         else:
+             weights = [10, 5, 12 if self.rt.queued() else 2, 3, .5, 1, 1]
+             self.r.choices([self.run, self.deposit, self.snapshot, self.restore, self.load, self.wrong_calls, self.held_inputs_if_any],
+@@ -381,9 +414,9 @@ class Scenario:
+                 group.update(j + r.randint(0, 25) for _ in range(r.randint(1, 3)))
+ 
+ 
+-def sequence(seed, steps, errors=False):
++def sequence(seed, steps, errors=False, images=False):
+     with tempfile.TemporaryDirectory() as t:
+-        p = Scenario(seed, seed % 2 == 1, t, 'a warning\nanother one' if seed % 3 == 0 else '')
++        p = Scenario(seed, seed % 2 == 1, t, 'a warning\nanother one' if seed % 3 == 0 else '', images)
+         try:
+             assert lib.L.fnxrt_warnings(p.rt.r) == (b'a warning\nanother one' if seed % 3 == 0 else b'')
+             p.check_same()

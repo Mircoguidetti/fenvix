@@ -1,0 +1,638 @@
+diff --git a/docs/rtl-fpga/corsia-v4/CORSIA-v4.md b/docs/rtl-fpga/corsia-v4/CORSIA-v4.md
+index 08eef2b50ce1ac9ef4976f42a69a22b48d5d995f..a0a2a3db4e2a254b5fa661a7c9aacdc3d17bbf8f 100644
+--- a/docs/rtl-fpga/corsia-v4/CORSIA-v4.md
++++ b/docs/rtl-fpga/corsia-v4/CORSIA-v4.md
+@@ -95,7 +95,7 @@ I campi sono nell'ordine degli ingressi di `corsia.v`, quindi fra la memoria di
+ 
+ **Riporti.** Il riporto che un'istruzione legge (`c` di `ADDC` e `SUBB`, `a` di `GETC`) deve essere stato scritto **da un `ADD`, `ADDC`, `SUB` o `SUBB` dello stesso core, o della stessa corsia, nello stesso Vcycle**: conta l'ultima
+ scrittura di quel registro prima della lettura. Un `SEND` azzera il riporto, e così ogni altra istruzione. Quindi una catena di riporto sta **tutta** nella corsia o tutta in un core. La regola vale per ogni core di un programma con
+-`isa` = 5. Se chi legge guarda un registro di arrivo (sotto 2.048 nella corsia, da 1.792 in su in un core) l'errore si vede già dalla parola; negli altri casi si guarda chi ha scritto il registro.
++`isa` = 5 o 105. Se chi legge guarda un registro di arrivo (sotto 2.048 nella corsia, da 1.792 in su in un core) l'errore si vede già dalla parola; negli altri casi si guarda chi ha scritto il registro.
+ 
+ ## 6. Pausa
+ La corsia si ferma e riparte **nello stesso ciclo** dei core normali (`ISA-v4.md` §5.3). Con la corsia però la pausa minima si allunga:
+@@ -108,7 +108,7 @@ Fermando il clock invece dell'emissione basta un ciclo, come in v4. Un buco fra
+ 
+ ## 7. File del programma
+ In `NOME.fnxp.json`, oltre a quello che c'è in v4:
+-- `isa` = 5; `Lf`, `Sc`, `Pc`; `corsia_sha256`, l'impronta del file qui sotto;
++- `isa` = 5, o 105 se il programma ha delle immagini (`ISA.md` §8.1: stesse chiavi, stesse regole); `Lf`, `Sc`, `Pc`; `corsia_sha256`, l'impronta del file qui sotto;
+ - `corsie`: al più una voce per FPGA, {`fpga`, `init` (registro, valore da 16 bit; riporto 0; un registro una volta sola), `tabella` (32 voci), `posti` (8 coppie [inizio, lunghezza], in parole)}. La corsia **non** compare in `core`.
+ 
+ Le parole stanno in `NOME.fnxc.bin`: 16 byte per parola, little-endian, i 56 bit alti a 0; una corsia dopo l'altra nell'ordine di `corsie`, posto 0-7, senza buchi. `NOME.fnxp.bin` non cambia.
+@@ -133,7 +133,7 @@ Con V = 1 e senza salti si fanno tutti sul programma, prima di partire. Un progr
+ 
+ | | Controllo | § |
+ | --- | --- | --- |
+-| K1 | `isa` = 5, `voli` = 1, `Rnd` = 0, `Rd` = 0 in ogni core; NX · NY ≤ 2.047; 2 ≤ Lf < L, 1 ≤ Sc ≤ 255, Pc ≤ 4.096; 8 posti; le misure sono quelle del circuito costruito (registro 21) | 1, 8 |
++| K1 | `isa` = 5 o 105, `voli` = 1, `Rnd` = 0, `Rd` = 0 in ogni core; NX · NY ≤ 2.047; 2 ≤ Lf < L, 1 ≤ Sc ≤ 255, Pc ≤ 4.096; 8 posti; le misure sono quelle del circuito costruito (registro 21) | 1, 8 |
+ | K2 | ogni parola si decodifica: codice permesso, costanti nel loro intervallo, bit fuori dai campi e `u` a 0 | 3, 4 |
+ | K3 | per posto: parole ≤ Pc, durata ≤ VCPL. Per core normale: come in v4 | 3 |
+ | K4 | il posto s scrive solo nel banco 8 + s | 2 |
+diff --git a/docs/rtl-fpga/isa-v4/ISA-v4.md b/docs/rtl-fpga/isa-v4/ISA-v4.md
+index c5b02f37e936b37619ad8c19c207b5e9831ad3b5..c9c2d07739830effe233c1bcbd04f79e6972dc8c 100644
+--- a/docs/rtl-fpga/isa-v4/ISA-v4.md
++++ b/docs/rtl-fpga/isa-v4/ISA-v4.md
+@@ -329,7 +329,7 @@ periodo j:
+   ogni FPGA** il numero dell'ultima corsa dell'host (0 la prima volta): una FPGA non ancora partita lo confronta con
+   quello dei lotti, e con un numero qualunque butterebbe quelli buoni.
+ - Il **caricamento** di un programma scrive istruzioni e tabelle, tutti i registri (0, tranne quelli di `init`), le
+-  cassette (S(0) nella copia 0), le memorie a 0, j = 0 e il numero di corsa. Prima l'host aspetta che il trasporto sia
++  cassette (S(0) nella copia 0), le memorie a 0 (poi le immagini, §6 punto 5), j = 0 e il numero di corsa. Prima l'host aspetta che il trasporto sia
+   vuoto: per ogni lotto le copie partite sono tante quante quelle di cui è tornato il credito. Il conto lo legge in ogni
+   FPGA (§6.1).
+ - Un lotto con il numero di una corsa vecchia si butta. Uno con il numero di una corsa più nuova di quella di chi riceve
+@@ -354,12 +354,18 @@ Sostituisce il testo proposto in `fase3/CL-bozza.md` ("Testo proposto per l'ISA"
+      (`fase2/compilatore/anticipa.py`). Dopo un gruppo di depositi l'host li rifà **tutti**, nell'ordine del file: calcola
+      l'indirizzo dai registri letti per nome, legge quella parola e la deposita (0 se l'indirizzo è fuori dalla memoria).
+      Senza, il circuito riparte con il valore vecchio. Lo fa il programma dell'host: il core non cambia.
++   - **quali memorie:** solo quelle in `loadable` (§8). Le altre si rifiutano: un valore calcolato dal loro contenuto potrebbe non essere
++     in `derivati`, e nessuno se ne accorgerebbe. I registri si depositano come prima.
+ 4. **Fotografia:** j, i registri RTL e le uscite O(j − 1) per nome, e le memorie. I temporanei non servono (provato
+    riempiendoli di valori a caso prima di ripartire). Il **ripristino**, in quest'ordine: carica il programma con le sue
+    costanti, scrive j e il numero di corsa in ogni FPGA, poi i registri (derivati compresi: hanno un nome anche loro), le
+    uscite nella copia di j − 1 e le memorie. Prima j, perché decide la copia.
+    La fotografia non ha quello che sta nell'host: la memoria del banco di prova, i gruppi di ingressi già calcolati e il
+    valore degli ingressi fermi, che vanno riscritti (§5.5).
++   Si rimette solo una fotografia intera: se manca un registro ci si ferma. Con le immagini (`isa` = 104) il ripristino vuole anche una
++   fotografia vera dello stesso programma, non cambiata a mano. Un programma senza immagini non porta i dati per accorgersene: limite noto.
++5. **Immagine** (il contenuto iniziale di una memoria, `ISA.md` §8.1): dopo il caricamento e prima del ciclo 0 l'host scrive le parole di
++   `immagini`. Una data da fuori prende il posto di tutto il contenuto, vuole il nome in `loadable`, e poi rifà tutti i `derivati`.
+ 
+ ## 7. Codifica
+ - `u` è il bit 0, tranne in `LLD` (bit 15: lì il bit 0 è di `#base`). In v2 quei bit valevano sempre 0.
+@@ -386,7 +392,11 @@ Come in v2, con questi cambi nel JSON:
+   derivato che viene dopo, né sé stesso. `nodi` è il cono dell'indirizzo, che `anticipa.py` ha già in mano: una lista di
+   [operazione FNX-IR, larghezza, argomenti, interi], in ordine. Un argomento, e `indirizzo`, è ["r", nome del registro],
+   ["k", costante] o ["n", indice in `nodi`]. (Il modello usa le operazioni dell'ISA invece di quelle FNX-IR, perché i
+-  suoi circuiti di prova sono scritti così.)
++  suoi circuiti di prova sono scritti così. **Da `isa` = 104 valgono solo le operazioni FNX-IR**, anche nel modello.);
++- `loadable`: i nomi delle memorie che si possono riscrivere, da un deposito o con un'immagine. Chi scrive il programma garantisce che ogni valore calcolato
++  prima della corsa dal loro contenuto è in `derivati`. Con `isa` = 4 può mancare, e allora non se ne può riscrivere nessuna. Una lista
++  `derivati` vuota non basta: può voler dire solo che chi ha scritto il programma non la riempie;
++- `isa` = 104: il programma ha delle immagini, con le chiavi di `ISA.md` §8.1.
+ 
+ **Posti in comune.** Due uscite possono stare nello stesso posto, e la copia di un registro largo può usare parole del suo
+ padrone: il compilatore di oggi fa tutte e due le cose. Un posto di stato non può essere anche di un altro registro né di
+@@ -536,3 +546,4 @@ scritto interpreti loro, che danno gli stessi risultati del modello (tranne il b
+ | 4 | 22/12/2026 | prima versione, nove giri di revisione (§14) |
+ | 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); costo delle `XRCV` misurato, 1,7-3,6 % invece di 0,6 %, con la regola di dividere i valori fra i core (§9, §12); lo scambio dentro la macchina è quello con i core di arrivo veri, non i 381-788 cicli di `scambio-a2.txt`, che li mette a caso (§9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e la media delle `XRCV`, quindi per §9 non vale più (anche dove il suo `LEGGIMI.md` dice "i conti di §9"). Avviso: nessun altro lavoro usa questo contratto oggi (lo dice il coordinatore, 22/12); il cambio gli arriva con la consegna |
+ | 4.2 | 23/12/2026 | **solo testo, nessuna regola** (§9): dove finiscono gli invii è misurato sul Rocket a 64 core; aggiunto il guadagno sulla v2 che manda durante il calcolo con i calendari completi; il confronto con i numeri stimati si chiama ora `CONFRONTO-D4-stime.md`. Il campo `isa` resta 4 |
++| 4.3 | 24/12/2026 | **memorie riempite da file** (§6 punti 3, 4 e 5, §8): campo `loadable`, senza il quale una memoria non si può depositare; `isa` = 104 per i programmi con immagini; il ripristino vuole tutti i registri. Un programma senza immagini resta `isa` = 4 e gira come prima; per depositare in una memoria va riscritto con `loadable` |
+diff --git a/lab/rtl-fpga/core-v4/banco/denso4.py b/lab/rtl-fpga/core-v4/banco/denso4.py
+index 010be087f25468b179142a0d0e0400627a2c85bf..7c5f3906faee26e83d0a07ce4426ef5548c3a760 100644
+--- a/lab/rtl-fpga/core-v4/banco/denso4.py
++++ b/lab/rtl-fpga/core-v4/banco/denso4.py
+@@ -377,7 +377,7 @@ class Denso:
+                      cassetta=[[q, x[2]] for q, x in self.posti[(f, c)].items() if x[0] == 'stato']) for f, c in self.prog]
+         self.doc = dict(isa=4, voli=1, F=self.F, NX=self.NX, NY=self.NY, R=2048, Rn=256, Rnd=self.Rnd, W=self.W, P=4096, L=self.L,
+                         Cp=self.CP, X=self.X, Q=self.Q, vcpl=self.V, core=core, lotti=lotti, registri=self.doc_reg,
+-                        uscite=self.doc_usc, memorie=self.doc_mem, ingressi={f'i{i}': dict(w=16) for i in self.ingressi},
++                        uscite=self.doc_usc, memorie=self.doc_mem, loadable=list(self.doc_mem), ingressi={f'i{i}': dict(w=16) for i in self.ingressi},
+                         condizioni=[f'b{i}' for i in range(16)] if fermata else [])
+ 
+ 
+diff --git a/lab/rtl-fpga/core-v4/modello/carica4.py b/lab/rtl-fpga/core-v4/modello/carica4.py
+index f161273e6026f7ff03ff78645ea8a3a72959ac57..b8bc9fcd168f28cd050fed3bee2e296a3ee8b975 100644
+--- a/lab/rtl-fpga/core-v4/modello/carica4.py
++++ b/lab/rtl-fpga/core-v4/modello/carica4.py
+@@ -297,6 +297,7 @@ class Caricatore:
+         """[(indirizzo, dato)] per la porta dell'host: il caricamento di ISA §5.6 (motore fermo). Scrive tutto: anche i
+         core senza programma, i registri a 0 e la memoria a 0."""
+         p, out = self.p, []
++        chiede(not p.con_immagini, 'memorie con un contenuto iniziale (immagine), qui non gestito')
+         for c in range(p.NX * p.NY):
+             k = p.core.get((f, c))
+             w = self.istr.get((f, c), [])
+@@ -335,8 +336,10 @@ class Caricatore:
+ 
+     # ------------------------------------------------------------------------------------------------ per il modello C++
+     def blocco(self):
+-        """il programma come lista di interi, letta da `motore4.cpp` (stesso ordine)."""
++        """il programma come lista di interi, letta da `motore4.cpp` (stesso ordine). Il contenuto iniziale delle memorie non c'è: un programma
++        che ne ha uno si ferma qui anche se l'ha aperto qualcun altro."""
+         p = self.p
++        chiede(not p.con_immagini, 'memorie con un contenuto iniziale (immagine), qui non gestito')
+         out = [p.F, p.NX, p.NY, p.L, p.vcpl, p.Rnd, self.lim['CP'], p.Q, p.W, int(p.ferma), len(p.core), len(p.lotti)]
+         for (f, c), k in p.core.items():
+             ist = sorted(p.prog[(f, c)].items())
+diff --git a/lab/rtl-fpga/core-v4/prove4.py b/lab/rtl-fpga/core-v4/prove4.py
+index e1e62db4de3b23bc839b5efa290842a3dd4adf89..7acd9d88c02fa76004e98b4e9f276bb6dd94394f 100644
+--- a/lab/rtl-fpga/core-v4/prove4.py
++++ b/lab/rtl-fpga/core-v4/prove4.py
+@@ -628,6 +628,7 @@ def limite_memoria(W):
+     doc, istr = a_mano(conf, {(0, 1): x}, [])
+     doc['W'], doc['core'][1]['init'] = W, [[2, 0], [3, 3]]
+     doc['memorie'] = {'m': dict(fpga=0, core=1, base=0, w=16, parole_per_voce=1, profondita=W)}
++    doc['loadable'] = ['m']
+     return _limite(doc, istr, conf)
+ 
+ 
+@@ -641,6 +642,7 @@ def limite_indice():
+     doc, istr = a_mano(conf, {(0, 1): x}, [])
+     doc['W'], doc['core'][1]['init'] = 32768, [[3, 1]] + [[100 + k, q] for k, q in enumerate(ind)] + [[200 + k, k + 1] for k in range(n)]
+     doc['memorie'] = {'m': dict(fpga=0, core=1, base=0, w=16, parole_per_voce=1, profondita=32768)}
++    doc['loadable'] = ['m']
+     return _limite(doc, istr, conf)
+ 
+ 
+diff --git a/lab/rtl-fpga/corsia-v4/genera_v5.py b/lab/rtl-fpga/corsia-v4/genera_v5.py
+index 7a0af4419f13d611c4ab3a0f6ae386cf664825d5..6c482ec7bc0795693fcad2b7d0d7f45392b81864 100644
+--- a/lab/rtl-fpga/corsia-v4/genera_v5.py
++++ b/lab/rtl-fpga/corsia-v4/genera_v5.py
+@@ -304,6 +304,7 @@ def compila(cir, seme, voli=1, F=None, NX=None, NY=None, L=None, Lf=None, Sc=Non
+                         for m in range(cir.nmem)},
+                ingressi={f'i{i}': dict(w=16) for i in range(cir.ninp)},
+                derivati=[dict(registro=f'r{i}', memoria=f'm{m}', tabella=cir.tab, **G4._cono(cir, ind)) for i, m, ind in getattr(cir, 'derivati', ())])
++    doc['loadable'] = list(doc['memorie'])                      # come in `genera_v4.py`
+     in_corsia = [o for o in ops if o.dove[1] == 'V']
+     doc['statistiche'] = dict(
+         istruzioni=len(ops), due_lati=1, doppi=0, corsia=len(in_corsia), corsie=len(corsie), riusati=riusati,
+diff --git a/lab/rtl-fpga/corsia-v4/guasti_v5.py b/lab/rtl-fpga/corsia-v4/guasti_v5.py
+index e2dc37975acf75d9b341ae4a10842794f0f247a7..93c8546d3835aaf3b8d0bc689888f91b30ec0215 100644
+--- a/lab/rtl-fpga/corsia-v4/guasti_v5.py
++++ b/lab/rtl-fpga/corsia-v4/guasti_v5.py
+@@ -120,7 +120,7 @@ GUASTI = [
+     ('limiti: coda della corsia a s + L', "(t - (p.L - p.Lf if c == p.base else 0), c)", "(t, c)"),
+     ('limiti: tutte le code a s + Lf', "(t - (p.L - p.Lf if c == p.base else 0), c)", "(t - (p.L - p.Lf), c)"),
+     # --- scrittura
+-    ('scrivi_file non controlla', "    if controlla:\n        Programma(doc, istruzioni, dati)\n", ""),
++    ('scrivi_file non controlla', "    if controlla:\n        Programma(doc, istruzioni, dati, images=images)\n", ""),
+ ]
+ 
+ 
+diff --git a/lab/rtl-fpga/corsia-v4/modello_v5.py b/lab/rtl-fpga/corsia-v4/modello_v5.py
+index 678f0aa0f8b585a6b51c712119c5beb30607d5fb..da5f075b664ce89d7126e129bf9076f034a87424 100644
+--- a/lab/rtl-fpga/corsia-v4/modello_v5.py
++++ b/lab/rtl-fpga/corsia-v4/modello_v5.py
+@@ -54,19 +54,24 @@ def solo_interi(x, dove='documento'):
+ class Programma(MV.Programma):
+     """`dati`: i byte di NOME.fnxc.bin. `senza`: controlli K da non fare prima di partire, solo per le prove (None: tutti)."""
+ 
+-    def __init__(self, doc, istruzioni, dati=b'', senza=()):
++    VERSIONE = 5
++
++    def __init__(self, doc, istruzioni, dati=b'', senza=(), images=False):
+         self.dati, self.senza, self.istruzioni = dati, senza, istruzioni
+-        super().__init__(doc, istruzioni)
++        super().__init__(doc, istruzioni, images)
++
++    def _come_questo(self, doc):
++        return type(self)(doc, self.istruzioni, self.dati, self.senza, images=True)
+ 
+     @classmethod
+-    def da_file(cls, nome):
++    def da_file(cls, nome, images=False):
+         try:
+             doc, istruzioni = RIF.Programma.da_file.__func__(lambda doc, ist, _tab: (doc, ist), nome)
+             with open(nome + '.fnxc.bin', 'rb') as f:
+                 dati = f.read()
+         except (RIF.ErroreModello, OSError) as e:
+             raise ErroreV4(f'file del programma: {e}') from None
+-        return cls(doc, istruzioni, dati)
++        return cls(doc, istruzioni, dati, images=images)
+ 
+     def _leggi(self, doc, istruzioni):
+         for n in ('isa', 'voli', 'F', 'NX', 'NY', 'L', 'Lf', 'Sc', 'Pc', 'vcpl', 'R', 'Rn', 'Rnd'):
+@@ -295,11 +300,11 @@ class Macchina(MV.Macchina):
+ MV.Fpga = Fpga                                                  # nella copia privata: `MV.Macchina` costruisce queste
+ 
+ 
+-def scrivi_file(nome, doc, istruzioni, dati, controlla=True):
++def scrivi_file(nome, doc, istruzioni, dati, controlla=True, images=False):
+     """NOME.fnxp.json, .fnxp.bin (parole da 64 bit, come in v4) e .fnxc.bin; prima controlla tutto come al caricamento (`controlla` False
+     serve solo alle prove, per scrivere file sbagliati)"""
+     if controlla:
+-        Programma(doc, istruzioni, dati)
++        Programma(doc, istruzioni, dati, images=images)
+     doc, parole = json.loads(json.dumps(doc)), []
+     for k in doc['core']:
+         w = istruzioni.get((k['fpga'], k['core']), [])
+diff --git a/lab/rtl-fpga/isa-v4/genera_v4.py b/lab/rtl-fpga/isa-v4/genera_v4.py
+index e353ce50906bfc7705d4594d9dbd2416e2313a3f..2a5c6463abc5540c241513770699f7d6f9836f14 100644
+--- a/lab/rtl-fpga/isa-v4/genera_v4.py
++++ b/lab/rtl-fpga/isa-v4/genera_v4.py
+@@ -438,6 +438,7 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
+     doc['condizioni'] = ['ferma']
+     doc['derivati'] = [dict(registro=f'r{i}', memoria=f'm{m}', tabella=cir.tab, **_cono(cir, ind))
+                        for i, m, ind in getattr(cir, 'derivati', ())]
++    doc['loadable'] = list(doc['memorie'])              # ogni lettura anticipata è in `derivati`: le memorie si possono riscrivere
+ 
+     def taglia(voci):                                   # più lotti fra le stesse due FPGA: valori pronti presto
+         r.shuffle(voci)
+diff --git a/lab/rtl-fpga/isa-v4/modello_v4.py b/lab/rtl-fpga/isa-v4/modello_v4.py
+index be82cded65960358ed449fb6c6576c8c95f4439c..d62cc5587f2cdbfb950369fd374c6a5d5b821931 100644
+--- a/lab/rtl-fpga/isa-v4/modello_v4.py
++++ b/lab/rtl-fpga/isa-v4/modello_v4.py
+@@ -9,6 +9,8 @@ Ogni regola stretta violata è un `ErroreV4`. Una sola è controllata a metà: u
+ quindi per i valori che legge e scrive il modello accetta tutti e due i Vcycle in volo.
+ """
+ import copy
++import hashlib
++import json
+ import os
+ import random
+ import sys
+@@ -17,6 +19,9 @@ from collections import defaultdict
+ QUI = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(QUI, '..', 'fase2', 'motore'))
+ import isa as ISA                                                              # noqa: E402  (usato da fuori)
++sys.path.append(os.path.join(QUI, '..', 'fase1', 'fnxir'))
++import derived as DERIVATI                                                     # noqa: E402  (come images.py)
++import images as IMMAGINI                                                      # noqa: E402
+ 
+ ISA.INTERVALLI.update({'u': (0, 1), 'posto': (0, 0x7FF)})
+ TABELLA = os.path.join(QUI, '..', '..', '..', 'docs', 'rtl-fpga', 'isa-v4', 'isa-v4.csv')
+@@ -68,14 +73,48 @@ def alu(nome, v, a, b, c, d, cc, ca, tab):
+ 
+ 
+ class Programma:
+-    """Programma controllato (ISA-v4 §2, §4, §5, §8). `doc` è il JSON, `istruzioni[(f, c)]` le parole da 64 bit."""
++    """Programma controllato (ISA-v4 §2, §4, §5, §8). `doc` è il JSON, `istruzioni[(f, c)]` le parole da 64 bit.
++    `images=True`: chi chiama sa che alcune memorie possono avere un contenuto iniziale (`isa` = 104, §8)."""
+ 
+-    def __init__(self, doc, istruzioni):
++    VERSIONE = 4
++
++    def __init__(self, doc, istruzioni, images=False):
+         try:
+-            self._leggi(copy.deepcopy(doc), istruzioni)
++            isa = doc.get('isa')
++            esige(isa != self.VERSIONE + 100 or images, f'isa {isa}: memorie con un contenuto iniziale (immagine), qui non gestito')
++            self.con_immagini = isa == self.VERSIONE + 100
++            self.origine = (doc, istruzioni) if self.con_immagini else None         # per `load_image`: com'era, senza quello che si aggiunge leggendolo
++            doc = copy.deepcopy(doc)
++            if self.con_immagini:
++                doc['isa'] = self.VERSIONE                      # da qui in poi tutto è come nella versione senza immagini
++            self._leggi(doc, istruzioni)
++        except IMMAGINI.ImageError as e:
++            raise ErroreV4(f'immagini del programma: {e}') from None
+         except (KeyError, TypeError, IndexError, ValueError, AttributeError) as e:
+             raise ErroreV4(f'documento malformato: {type(e).__name__} {e}') from None
+ 
++    @property
++    def memorie(self):
++        """le memorie, per chi non sa delle immagini: se ce n'è una ci si ferma, invece di partire da 0 in silenzio."""
++        esige(not self.con_immagini, 'memorie con un contenuto iniziale (immagine), qui non gestito')
++        return self._memorie
++
++    def memories_with_images(self):
++        """-> (le memorie, ProgramImages: immagini, nomi che si possono riempire, letture anticipate)."""
++        return self._memorie, self.immagini
++
++    def load_image(self, nome, percorso, form=None, warn=IMMAGINI.tell):
++        """-> lo stesso programma con il file al posto del contenuto della memoria `nome`, e le letture anticipate rifatte. Solo prima del
++        ciclo 0: una macchina già creata non cambia."""
++        esige(self.con_immagini, f'immagine non caricata: memoria {nome}: il programma non dice che il suo contenuto si può cambiare')
++        try:
++            return self._come_questo(IMMAGINI.replace_in_document(self.origine[0], nome, percorso, form, warn))
++        except IMMAGINI.ImageError as e:
++            raise ErroreV4(f'immagine non caricata: {e}') from None
++
++    def _come_questo(self, doc):
++        return type(self)(doc, self.origine[1], images=True)
++
+     def _leggi(self, doc, istruzioni):
+         self.tab = ISA.leggi_tabella(TABELLA)
+         self.doc = doc
+@@ -106,7 +145,7 @@ class Programma:
+             self.core[fc] = {'Rd': k['Rd'], 'init': [tuple(x) for x in k['init']], 'tabella': list(k['tabella']),
+                              'cassetta': [tuple(x) for x in k.get('cassetta', [])]}
+         # --- mappa dei nomi: posti di architettura (§2.4)
+-        self.registri, self.uscite, self.memorie, self.ingressi = (doc[x] for x in
++        self.registri, self.uscite, self._memorie, self.ingressi = (doc[x] for x in
+                                                                    ('registri', 'uscite', 'memorie', 'ingressi'))
+         self.pacchi, self.derivati = doc.get('pacchi', {}), doc.get('derivati', [])
+         self.posti_stato, self.posti_uscita = set(), set()      # nomi (f, c, r) dei registri
+@@ -118,13 +157,13 @@ class Programma:
+                 self._nome_posti(proprie, n, 16 * len(proprie), self.posti_stato, self.posti_stato)
+         for n, x in self.uscite.items():                        # §8: due uscite possono stare nello stesso posto
+             self._nome_posti(x['parole'], n, x['w'], self.posti_uscita, self.posti_stato)
+-        for n, x in self.memorie.items():
++        for n, x in self._memorie.items():
+             y = (x['fpga'], x['core'])
+             esige(y in self.core and x['w'] >= 1 and x['profondita'] >= 1 and x['parole_per_voce'] == parole_di(x['w']),
+                   f'memoria {n}: forma sbagliata')
+             x['fine'] = x['base'] + x['parole_per_voce'] * x['profondita']
+             esige(0 <= x['base'] and x['fine'] <= self.W, f'memoria {n} fuori dalla memoria locale')
+-            for m, z in self.memorie.items():
++            for m, z in self._memorie.items():
+                 esige(m == n or 'fine' not in z or (z['fpga'], z['core']) != y or x['fine'] <= z['base']
+                       or z['fine'] <= x['base'], f'memorie {m} e {n} sovrapposte')
+         self.condizioni = doc.get('condizioni', [])             # §8: nome del bit i della parola della fermata
+@@ -135,6 +174,8 @@ class Programma:
+             for m, z in self.pacchi.items():
+                 esige(m == n or z['registro'] != x['registro'] or z['bit'] + z['w'] <= x['bit'] or x['bit'] + x['w'] <= z['bit'],
+                       f'pezzi {m} e {n} sovrapposti')
++        self.immagini = IMMAGINI.ProgramImages({**doc, 'isa': 100 * self.con_immagini + self.VERSIONE}, {n: (x['w'], x['profondita']) for n, x in self._memorie.items()},
++                                               {n: x['w'] for n, x in self.registri.items()}, deposits=True)
+         self._derivati()
+         self.costanti = {(f, c, r) for (f, c), k in self.core.items() for r, _v in k['init']
+                          if (f, c, r) not in self.posti_stato}
+@@ -170,11 +211,14 @@ class Programma:
+         self._lotti(doc['lotti'], invii)
+ 
+     def _derivati(self):
+-        """§8: in ordine di dipendenza, cioè un indirizzo non legge un derivato che viene dopo; e coni senza buchi."""
++        """§8: in ordine di dipendenza, cioè un indirizzo non legge un derivato che viene dopo; e coni senza buchi. Con le immagini le operazioni
++        sono quelle del FNX-IR e i controlli li ha già fatti `ProgramImages`; senza, sono istruzioni, come le scrive `genera_v4.py`."""
++        if self.con_immagini:
++            return
+         dopo = {x['registro'] for x in self.derivati}
+         esige(len(dopo) == len(self.derivati), 'registro derivato ripetuto')
+         for x in self.derivati:
+-            esige(x['registro'] in self.registri and x['memoria'] in self.memorie, 'registro derivato inesistente')
++            esige(x['registro'] in self.registri and x['memoria'] in self._memorie, 'registro derivato inesistente')
+ 
+             def giusto(a, quanti):
+                 if a[0] == 'r':
+@@ -340,6 +384,12 @@ class Fpga:
+                 self.V[c][r] = v
+             for posto, v in p.core[(f, c)]['cassetta']:
+                 self.K[c][posto][0] = v
++        memorie, immagini = p.memories_with_images()
++        for n, x in immagini.images.items():                    # §8: il contenuto iniziale; le altre memorie partono da 0
++            d = memorie[n]
++            for i, v in x.words.items() if d['fpga'] == f else ():
++                b = d['base'] + i * d['parole_per_voce']
++                self.M[d['core']][b:b + d['parole_per_voce']] = [v >> 16 * q & M16 for q in range(d['parole_per_voce'])]
+         self.j = 0                                              # Vcycle nello stadio 0 (o il prossimo, da fermo)
+         self.stato, self.pausa, self.pause, self.t = FERMO, 0, 0, 0
+         self.corsa_n, self.avvio = 0, None                      # corsa in cui è; ciclo vero in cui parte la prossima
+@@ -547,7 +597,7 @@ class Fpga:
+             esige(ind < p.W, f'{dove}: indirizzo {ind} fuori dalla memoria')
+             self.mvolo[(c, ind)] = T + L
+             if cv & 1:
+-                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p.memorie.values()),
++                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p.memories_with_images()[0].values()),
+                       f'{dove}: scrive la parola {ind}, che non è di nessuna memoria (§2.5)')
+                 esige(self.mletto.get((c, ind), k) <= k, f'{dove}: un Vcycle dopo ha già letto questa parola (§2.4)')
+                 self.mscritto[(c, ind)] = k
+@@ -781,21 +831,33 @@ class Macchina:
+             self.fpga[f].V[c][q], self.fpga[f].C[c][q] = val >> 16 * i & M16, 0
+ 
+     def deposita(self, registri=(), memorie=()):
+-        """§6.3: registri {nome: valore} e memorie {(nome, voce): valore}; poi ricalcola i registri derivati."""
++        """§6.3: registri {nome: valore} e memorie {(nome, voce): valore}; poi ricalcola i registri derivati. Una memoria si riscrive solo se il
++        programma lo dice (`loadable`, §8): se no potrebbe esserci un registro calcolato dal suo contenuto che qui nessuno rifà."""
++        self.j                                                  # a motore non fermo è un errore
++        memorie_, immagini = self.p.memories_with_images()
++        for n, _i in dict(memorie):
++            esige(n in memorie_, f'deposito: memoria {n} inesistente')
++            esige(n in immagini.loadable, f'deposito: memoria {n}: il programma non dice che il suo contenuto si può cambiare')
+         for n, v in dict(registri).items():
+             self._scrivi(n, v)
+         for (n, i), v in dict(memorie).items():
+-            x = self.p.memorie[n]
++            x = memorie_[n]
+             self.leggi_memoria(n)                               # a motore non fermo è un errore
+             esige(0 <= i < x['profondita'] and 0 <= v < 1 << x['w'], f'{n}[{i}]: deposito fuori misura')
+             self._scrivi_voci(x, i, [v])
+         for d in self.p.derivati:                               # nell'ordine del file: una catena torna
+-            x = self.p.memorie[d['memoria']]
++            x = memorie_[d['memoria']]
+             ind = self._valuta(d)
+             self._scrivi(d['registro'], self.leggi_memoria(d['memoria'])[ind] if ind < x['profondita'] else 0)
+ 
+     def _valuta(self, d):
+         """l'indirizzo di un registro derivato, calcolato dall'host sullo stato letto per nome."""
++        if self.p.con_immagini:                                 # operazioni del FNX-IR
++            nomi = {a[1] for _op, _w, args, _n in d['nodi'] for a in args if a[0] == 'r'} | ({d['indirizzo'][1]} if d['indirizzo'][0] == 'r' else set())
++            letti = []
++            DERIVATI.values([d], {n: self.leggi_registro(n) for n in nomi}, {n: (self.p.pacchi.get(n) or self.p.registri[n])['w'] for n in nomi},
++                            lambda _m, a: letti.append(a) or 0)
++            return letti[0]
+         V = []
+         val = lambda a: V[a[1]] if a[0] == 'n' else (self.leggi_registro(a[1]) if a[0] == 'r' else a[1], 0)
+         for op, cost, args in d['nodi']:
+@@ -816,7 +878,7 @@ class Macchina:
+ 
+     def leggi_memoria(self, nome):
+         self.j                                                  # a motore non fermo è un errore
+-        x = self.p.memorie[nome]
++        x = self.p.memories_with_images()[0][nome]
+         m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
+         v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
+         esige(all(y >> x['w'] == 0 for y in v), f'{nome}: bit accesi sopra la larghezza {x["w"]}')
+@@ -829,13 +891,26 @@ class Macchina:
+             m[b:b + n] = [v >> 16 * i & M16 for i in range(n)]
+ 
+     def fotografia(self):
+-        """§6.4: il numero del prossimo Vcycle, i registri e le uscite per nome, le memorie. Niente altro."""
+-        return {'j': self.j, 'registri': {n: self.leggi_registro(n) for n in self.p.registri},
++        """§6.4: il numero del prossimo Vcycle, i registri e le uscite per nome, le memorie. Con le immagini anche l'impronta. Niente altro."""
++        foto = {'j': self.j, 'registri': {n: self.leggi_registro(n) for n in self.p.registri},
+                 'uscite': {n: self.leggi_uscita(n) for n in self.p.uscite} if self.j else {},
+-                'memorie': {n: list(self.leggi_memoria(n)) for n in self.p.memorie}}
++                'memorie': {n: list(self.leggi_memoria(n)) for n in self.p.memories_with_images()[0]}}
++        return {**foto, 'impronta': self._impronta(foto)} if self.p.con_immagini else foto
++
++    def _impronta(self, foto):
++        """di questo programma, delle sue immagini e di questi valori"""
++        doc, istruzioni = self.p.origine
++        return hashlib.sha256(json.dumps([doc, sorted([*fc, list(w)] for fc, w in istruzioni.items()), getattr(self.p, 'dati', b'').hex(),
++                                          [foto[k] for k in ('j', 'registri', 'uscite', 'memorie')]], sort_keys=True).encode()).hexdigest()
+ 
+     def ripristina(self, foto):
+-        """§6.4: prima j, perché i depositi vanno nella copia di j. I derivati sono registri con un nome: già giusti."""
++        """§6.4: prima j, perché i depositi vanno nella copia di j. I derivati sono registri con un nome: già giusti, se la fotografia è vera.
++        Con le immagini si vede dall'impronta; senza, almeno i registri devono esserci tutti."""
++        if self.p.con_immagini:
++            esige(foto.get('impronta') == self._impronta(foto), 'ripristino: non è una fotografia di questo programma con queste immagini: per cambiare una memoria '
++                  'c\'è load_image, o il deposito')
++        mancano = sorted(set(self.p.registri) - set(foto['registri']))
++        esige(not mancano, f'ripristino: registri che mancano: {mancano[:5]}')
+         self.j                                                  # a motore non fermo è un errore
+         self.pronti = self.senza_ingressi                       # la fotografia non li ha (§6.4)
+         for g in self.fpga:
+@@ -846,7 +921,7 @@ class Macchina:
+         for n, v in foto['uscite'].items():
+             self._scrivi_posti(self.p.uscite[n]['parole'], v, foto['j'] - 1)
+         for n, v in foto['memorie'].items():
+-            self._scrivi_voci(self.p.memorie[n], 0, v)
++            self._scrivi_voci(self.p.memories_with_images()[0][n], 0, v)
+ 
+     def avvelena(self):
+         """prova della regola §2.5: da fermo ogni registro che non è una costante né un posto di stato nella copia di
+@@ -856,7 +931,7 @@ class Macchina:
+         self.pronti = self.senza_ingressi
+         for g in self.fpga:
+             for c in g.nuclei:
+-                nomi = {q for x in p.memorie.values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
++                nomi = {q for x in p.memories_with_images()[0].values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
+                 for q in set(range(p.W)) - nomi:                # parole di nessuna memoria (§2.5)
+                     g.M[c][q] = self.rnd.getrandbits(16)
+                 for r in range(p.R):
+diff --git a/lab/rtl-fpga/isa-v4/prove_v4.py b/lab/rtl-fpga/isa-v4/prove_v4.py
+index 310abc9fb67ab8b63a858a21949f30db4a562ff5..feaf1db8032e3200521e44d559d5006fda06d6a3 100644
+--- a/lab/rtl-fpga/isa-v4/prove_v4.py
++++ b/lab/rtl-fpga/isa-v4/prove_v4.py
+@@ -9,6 +9,7 @@ import json
+ import os
+ import random
+ import sys
++import tempfile
+ 
+ import genera_v4 as G
+ import modello_v4 as MV
+@@ -218,6 +219,7 @@ def doc_a_mano(core, vcpl=20, voli=2, **k):
+                  tutta=dict(fpga=0, core=0, base=0, w=16, parole_per_voce=1, profondita=32)) if (0, 0) in core else {})
+     extra = k.pop('core_extra', {})
+     d.update(k)
++    d.setdefault('loadable', list(d['memorie']))
+     ist, d['core'] = {}, []
+     for (f, c), prog in core.items():
+         w, t = [], 0
+@@ -1288,7 +1290,59 @@ def prova_code(n=60):
+         assert CONTI[f'{chi}: bloccati'] == CONTI[f'{chi}: programmi'] > n / 2, chi
+ 
+ 
+-PROVE = [prova_codifica, prova_alu, prova_regole, prova_esempio, prova_larghezze, prova_numero_di_corsa, prova_fra_corse, prova_banco,
++def prova_immagini():
++    """§6.3-6.5: il contenuto iniziale di una memoria (`isa` = 104), l'immagine data da fuori, e chi non la può ricevere."""
++    def rifiuta(testo, f):
++        try:
++            f()
++        except ErroreV4 as e:
++            assert testo in str(e), f'atteso "{testo}", avuto "{e}"'
++        else:
++            raise AssertionError(f'accettato: {testo}')
++    d, ist = doc_a_mano({(0, 0): [(0, I('LLD', rd=600, a=600, base=0))]}, voli=1, registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[])})
++    vuota = dict(format='hex', lsb=0, start=0, end=None, sha256='0' * 64, path='/a')
++    con = dict(d, isa=104, derivati=[], immagini={'tutta': dict(vuota, words=[[0, '7'], [7, '1f']])})
++    p = Programma(con, ist, images=True)
++    m = Macchina(p)
++    assert m.leggi_memoria('tutta') == [7, *[0] * 6, 31, *[0] * 24]
++    foto = m.fotografia()
++    m.corsa(2, lambda _k: {})
++    assert m.leggi_registro('q') == 31                          # M[0] = 7, M[7] = 31
++    m.ripristina(foto)
++    m.corsa(1, lambda _k: {})
++    assert m.leggi_registro('q') == 7
++    with tempfile.TemporaryDirectory() as cartella:
++        nome = os.path.join(cartella, 'b.hex')
++        with open(nome, 'w') as h:
++            h.write('5')
++        m = Macchina(p.load_image('tutta', nome, warn=lambda _t: None))
++        assert m.leggi_memoria('tutta') == [5, *[0] * 31]       # niente resta di quella di prima
++        rifiuta('non dice che', lambda: Programma(d, ist).load_image('tutta', nome))
++        rifiuta('does not say that', lambda: Programma(dict(con, loadable=[]), ist, images=True).load_image('tutta', nome))
++    rifiuta('qui non gestito', lambda: Programma(con, ist))
++    rifiuta('qui non gestito', lambda: p.memorie)
++    rifiuta('non è una fotografia', lambda: m.ripristina(dict(foto, memorie={'tutta': [1] * 32})))
++    rifiuta('inesistente', lambda: m.deposita({}, {('altra', 0): 1}))
++    for ferma in d, con:                                        # senza `loadable` non si deposita, con e senza immagini
++        rifiuta('non dice che', lambda: Macchina(Programma(dict(ferma, loadable=[]), ist, images=True)).deposita({}, {('tutta', 0): 1}))     # noqa: B023
++    # una lettura anticipata il cui indirizzo è un pezzo (`pacchi`) di un'altra: anche lei si rifà
++    d, ist = doc_a_mano({(0, 0): []}, voli=1, registri={n: dict(w=16, padrone=[[0, 0, 600 + i]], copie=[]) for i, n in enumerate(('pc', 'd1', 'd2'))},
++                        memorie={n: dict(fpga=0, core=0, base=b, w=16, parole_per_voce=1, profondita=16) for n, b in (('m1', 0), ('m2', 16))},
++                        pacchi={'basso': dict(registro='d1', bit=0, w=4)})
++    con = dict(d, isa=104, loadable=['m1', 'm2'], immagini={'m1': dict(vuota, words=[[0, '13']]), 'm2': dict(vuota, words=[[3, '77'], [5, '99']])},
++               derivati=[dict(registro=r, memoria=m, nodi=[], indirizzo=['r', a]) for r, m, a in (('d1', 'm1', 'pc'), ('d2', 'm2', 'basso'))])
++    con['core'][0]['init'] = [[601, 0x13], [602, 0x77]]
++    with tempfile.TemporaryDirectory() as cartella:
++        nome = os.path.join(cartella, 'b.hex')
++        with open(nome, 'w') as h:
++            h.write('25')
++        m = Macchina(Programma(con, ist, images=True).load_image('m1', nome, warn=lambda _t: None))
++        assert (m.leggi_registro('d1'), m.leggi_registro('d2')) == (0x25, 0x99)
++    m = Macchina(Programma(d, ist))
++    rifiuta('registri che mancano', lambda: m.ripristina(dict(m.fotografia(), registri={})))
++
++
++PROVE = [prova_codifica, prova_alu, prova_regole, prova_immagini, prova_esempio, prova_larghezze, prova_numero_di_corsa, prova_fra_corse, prova_banco,
+          prova_fermi, prova_parola_vecchia, prova_basta, prova_rallenta, prova_stimoli, prova_pausa_minima, prova_host_bloccato, prova_code,
+          prova_rete, prova_caso]
+ 
+diff --git a/lab/rtl-fpga/lane-compiler/compile_lane.py b/lab/rtl-fpga/lane-compiler/compile_lane.py
+index a7435ca18286344ec3ef8bb3a191b0d1649892f8..7f6ca467509224e9448fee7bc3730720d443b774 100644
+--- a/lab/rtl-fpga/lane-compiler/compile_lane.py
++++ b/lab/rtl-fpga/lane-compiler/compile_lane.py
+@@ -21,6 +21,7 @@ import fronte
+ import lane_registers
+ import modello_v5
+ import morti
++import program_images
+ import registri4
+ import search
+ import verify_program
+@@ -109,6 +110,17 @@ def check(doc, words, data, W, every):
+     return p, counts
+ 
+ 
++def with_images(p, f, images):
++    """puts the first contents of the memories in a program already checked, and reads it back. One FPGA: no read is moved ahead"""
++    p.doc = program_images.attach(p.doc, images, [])
++    try:
++        program_images.check(p.doc, f, images, {})
++        if images and p.doc['isa'] >= 100:
++            p.machine = modello_v5.Programma(p.doc, p.words, p.data, images=True) if p.doc['isa'] == 105 else paths.MODEL4.Programma(p.doc, p.words, images=True)
++    except (program_images.ImagesError, paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
++        raise CheckFailed(f'first contents of the memories: {e}') from None
++
++
+ def shortest_that_fit(candidates, every, depth, enough, refused):
+     """-> {is there a lane: checked Program}: of each kind the shortest that fits in the built core. It stops at the first program with fewer than
+     `enough` cycles that does not wait for the collector of the outputs. The next schedules found are longer; a smaller part of the best lane, tried
+@@ -142,6 +154,7 @@ def compile_chip(f, NX, NY, every=1, seeds=(1,), lane=True, keep_dead_state=Fals
+     t0 = time.time()
+     if NX * NY > CORES:
+         raise CompileError(f'{NX * NY} cores, more than the {CORES} that a program can name')
++    f, images = f.take_images()                              # they come back in the program at the end
+     W, removed = front_end(f, keep_dead_state=keep_dead_state)
+     chains = Chains(W)
+     made, rows = [], []
+@@ -177,6 +190,7 @@ def compile_chip(f, NX, NY, every=1, seeds=(1,), lane=True, keep_dead_state=Fals
+         raise CompileError('no seed fits: ' + '; '.join(f'seed {r["seed"]}: {r["refused"]}' for r in rows))
+     vcpl, seed, p, found, others, enough, refused = min(made, key=lambda x: x[:2])
+     p.removed = removed
++    with_images(p, f, images)
+     if len(found) == 1:                                      # the same seed the other way, to say what the lane gives
+         found = shortest_that_fit(others, every, depth, enough, refused) | found
+     cycles = {kind: q.doc['vcpl'] for kind, q in found.items()}
+@@ -200,7 +214,7 @@ def write_files(name, p):
+     binary = b''.join(w.to_bytes(8, 'little') for w in flat)
+     doc['bin_sha256'] = hashlib.sha256(binary).hexdigest()
+     files = {'.fnxp.bin': binary, '.report.json': json.dumps(p.report, indent=1).encode(), '.fnxp.json': json.dumps(doc).encode()}
+-    if doc['isa'] == 5:
++    if doc['isa'] % 100 == 5:
+         files['.fnxc.bin'] = p.data
+     try:
+         for suffix, content in files.items():
+@@ -243,7 +257,7 @@ def main(argv=None):
+         if x.fpgas != 1:
+             front_end(None, x.fpgas)
+         with open(x.chip, encoding='utf-8') as f:
+-            chip = fnx.leggi_testo(f.read())
++            chip = fnx.leggi_testo(f.read(), images=True)
+         p = compile_chip(chip, NX, NY, x.memories_every, x.seeds, not x.no_lane, x.keep_dead_state, tell=lambda s: print(s, flush=True))
+         write_files(x.out, p)
+     except (CompileError, CheckFailed, search.BrokenCarry, fnx.ErroreFnx, OSError, UnicodeDecodeError) as e:
+diff --git a/lab/rtl-fpga/lane-compiler/fast_run.py b/lab/rtl-fpga/lane-compiler/fast_run.py
+index dcf3e9f1ffe16983484d50899056be341ed58391..72cfe7a74c705cc2579091f96230c36d2add1a31 100644
+--- a/lab/rtl-fpga/lane-compiler/fast_run.py
++++ b/lab/rtl-fpga/lane-compiler/fast_run.py
+@@ -170,6 +170,10 @@ class Machine:
+         return [sum(v << 16 * j for j, v in enumerate(entry)) for entry in words]
+ 
+     def load(self, registers, memories):
++        """the whole state: with a register missing, one computed from another or from a memory could stay as it was"""
++        missing = sorted(set(self.p.registri) - set(registers))
++        if missing:
++            raise ValueError(f'load: registers missing: {missing[:5]}')
+         for name, v in registers.items():
+             x = self.p.registri[name]
+             for places in (x['padrone'], *x['copie']):
+diff --git a/lab/rtl-fpga/lane-compiler/tests.py b/lab/rtl-fpga/lane-compiler/tests.py
+index 17bee787f589535116ed3c9b8f958962e03461a1..1b025b58323886351f012b4d6a6bcd7a3ee5dcaf 100644
+--- a/lab/rtl-fpga/lane-compiler/tests.py
++++ b/lab/rtl-fpga/lane-compiler/tests.py
+@@ -188,7 +188,7 @@ def test_refused_before_any_work():
+                                            (source, '2x1024', os.path.join(d, 'p'), '2048 cores, more than the 2047')):
+                 code, _o, err = run_cli([file, '--torus', torus, '--out', out])
+                 assert code == 1 and text in err and 'Traceback' not in err, err
+-            raises(AssertionError, 'the compiler started', C.compile_chip, None, 2047, 1)
++            raises(AssertionError, 'the compiler started', C.compile_chip, chip(counter), 2047, 1)
+ 
+ 
+ def test_a_failed_check_writes_nothing():
