@@ -14,6 +14,7 @@ RANDOM = re.compile(r'(\w+) \| mode (\d) seed (\d) cycles (\d+) fault (\d) \| (\
 WRAPPER = re.compile(r'wrapper engine-program \w{16} systemverilog \w{16} c\+\+ \w{16}')
 CHIP = re.compile(r'chip (orig|zero|fcount|fault) sources \w{16} program \w{16}')
 errors, wrappers = [], {'good': None, 'faults': None}
+chips, programs = {}, {}
 
 
 def rows(folder, name):
@@ -29,6 +30,18 @@ def need(ok, text):
         errors.append(text)
 
 
+def is_chip(name, text, wanted):
+    """The copy asked for, with the sources that it has in every other file, that no other copy has, and one program for each bench."""
+    m = CHIP.fullmatch(text)
+    if not m or m.group(1) != wanted:
+        return False
+    sources, program = text.split()[3::2]
+    need(chips.setdefault(wanted, sources) == sources and list(chips.values()).count(sources) == 1, f'{name}: the sources of {wanted} are not the ones of the other files')
+    bench = 'random' if 'random' in name else 'bench'
+    need(programs.setdefault((wanted, bench), program) == program, f'{name}: the program of {wanted} is not the one of the other files')
+    return True
+
+
 def other(name, r, sides, seen):
     """A line that is not a run: what one side was, or the last line. Anything else is an error. sides: for A and B the copy of the chip
     (orig, zero, fcount, fault) or the wrapper (good, faults: it must be the one of proof 2)."""
@@ -36,8 +49,7 @@ def other(name, r, sides, seen):
     if m and m.group(1) not in seen:
         side, what = m.groups()
         wanted = sides['AB'.index(side)]
-        c = CHIP.fullmatch(what)
-        need(what == wrappers[wanted] if wanted in wrappers else c and c.group(1) == wanted, f'{name}: side {side} is not {wanted}')
+        need(what == wrappers[wanted] if wanted in wrappers else is_chip(name, what, wanted), f'{name}: side {side} is not {wanted}')
         seen.add(side)
     else:
         need(re.fullmatch(r'ALL THE SAME: \d+ of \d+', r) is not None, f'{name}: {r[:120]}')
@@ -154,7 +166,7 @@ def proof(name, *results):
 def main(folder, reference):
     bad = 0
     copies = pairs(folder, '1a-copies.txt', GOOD, ('orig', 'zero'))
-    bad |= proof('1a the copy with the 6 wires at 0 is the chip, with the bench')
+    bad |= proof('1a the copy with the 6 wires at 0 is the chip, with the bench (that this chip gives the saved lines is in 3)')
     grid = {(m, s) for m in (0, 1, 2) for s in (1, 2, 3)}
     randoms(folder, '1b-copies-random.txt', {(m, s, 40000 if m == 2 else 20000, 0) for m, s in grid}, ('orig', 'zero'), 100)
     bad |= proof('1b the same with random inputs')
@@ -198,15 +210,16 @@ def main(folder, reference):
     x = rows(folder, '6-timing.txt')
     m = re.match(r'load before: (\d+\.\d+); cycles 2000 and 12000;', x[0] if x else '')
     need(m is not None and float(m.group(1)) < 0.5, '6: the machine was not idle, or other cycles')
-    c = CHIP.fullmatch(x[1]) if len(x) == 5 else None
-    need(c is not None and c.group(1) == 'orig' and x[2] == wrappers['good'], '6: not the chip and the wrapper of the other proofs')
-    t = [re.fullmatch(r'agents (\d) \| chip ([\d, ]+) median (\d+) \| wrapper ([\d, ]+) median (\d+) \| wrapper / chip (\d+\.\d)', y) for y in x[3:]]
+    need(len(x) == 6 and is_chip('6-timing.txt', x[1], 'orig') and x[2] == wrappers['good'], '6: not the chip and the wrapper of the other proofs')
+    t = [re.fullmatch(r'agents (\d) \| chip ([\d., ]+) median (\d+\.\d) \| wrapper ([\d., ]+) median (\d+\.\d) \| wrapper / chip (\d+\.\d)', y) for y in x[3:5]]
     need([y and y.group(1) for y in t] == ['1', '8'], '6: not 1 and 8 agents')
     for y in filter(None, t):
         for i in (2, 4):
-            v = sorted(map(int, y.group(i).split(',')))
-            need(len(v) == 3 and v[0] > 0 and v[1] == int(y.group(i + 1)), '6: times that make no sense')
-        need(abs(int(y.group(5)) / max(int(y.group(3)), 1) - float(y.group(6))) < 0.15, '6: the ratio is not the one of the medians')
+            v = sorted(map(float, y.group(i).split(',')))
+            need(len(v) == 3 and v[0] > 0 and v[1] == float(y.group(i + 1)), '6: times that make no sense')
+        need(abs(float(y.group(5)) / max(float(y.group(3)), 1) - float(y.group(6))) < 0.15, '6: the ratio is not the one of the medians')
+    m = re.fullmatch(r'used by others meanwhile: (\d+\.\d\d) processors', x[-1] if x else '')
+    need(m is not None and float(m.group(1)) < 0.5, '6: somebody else used the machine meanwhile')
     bad |= proof('6 time per cycle of both')
     print('ALL CLOSED' if not bad else 'NOT CLOSED')
     return bad

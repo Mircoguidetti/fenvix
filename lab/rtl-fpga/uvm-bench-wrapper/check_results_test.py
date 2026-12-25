@@ -59,7 +59,8 @@ def right():
         '5-defects.txt': [f'{x} | FAIL | agents 8 | seed 1 | +MAX_CYCLES=200000 | no end | errors 3 4 fatal 0 0 warnings 0 0 | [DATA] 3 | exit 0 | engine 900 of 900 cycles | '
                           f'{"every cycle" if x == "late" else "DEFECT cycles 1"}' for x in ('late', 'mem_address', 'mem_data', 'core_port')] + side('orig', 'good')[1:],
         '6-timing.txt': ['load before: 0.10; cycles 2000 and 12000; microseconds of processor per cycle', CHIP['orig'], HASH['good']] + [
-            f'agents {n} | chip 1, 2, 3 median 2 | wrapper 4, 5, 6 median 5 | wrapper / chip 2.5' for n in (1, 8)]}
+            f'agents {n} | chip 270.1, 270.5, 281.0 median 270.5 | wrapper 18600.3, 18657.4, 18999.9 median 18657.4 | wrapper / chip 69.0' for n in (1, 8)] + [
+            'used by others meanwhile: 0.03 processors']}
 
 
 def change(name, i, old, new):
@@ -138,8 +139,13 @@ WRONG = {
     'a defect not tried': drop('5-defects.txt', 3),
     'a time not there': drop('6-timing.txt', 3),
     'times on a busy machine': change('6-timing.txt', 0, '0.10', '3.50'),
-    'times at zero': change('6-timing.txt', 3, 'chip 1, 2, 3 median 2', 'chip 0, 0, 0 median 0'),
-    'a ratio that is not the one of the times': change('6-timing.txt', 3, 'chip 2.5', 'chip 0.1'),
+    'somebody else on the machine during the times': change('6-timing.txt', 5, '0.03', '2.10'),
+    'times of another chip': change('6-timing.txt', 1, 'sources ' + '0' * 16, 'sources ' + '7' * 16),
+    'another program of the same chip': change('6-timing.txt', 1, 'program ' + '0' * 16, 'program ' + '7' * 16),
+    'a copy compared with itself under two names': change('4b-copies.txt', 33, 'sources ' + '0' * 15 + '3', 'sources ' + '0' * 15 + '2'),
+    'another chip under the random inputs': change('2b-wrapper-random.txt', 9, 'sources ' + '0' * 16, 'sources ' + '7' * 16),
+    'times at zero': change('6-timing.txt', 3, 'chip 270.1, 270.5, 281.0 median 270.5', 'chip 0.0, 0.0, 0.0 median 0.0'),
+    'a ratio that is not the one of the times': change('6-timing.txt', 3, 'chip 69.0', 'chip 69.4'),
     'times of another wrapper': lambda f: change('6-timing.txt', 2, HASH['good'], HASH['faults'])(f),
     'text nobody expects': add('2b-wrapper-random.txt', 'Segmentation fault'),
 }

@@ -5,7 +5,7 @@
 Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chiama il motore; **impronta** = un numero calcolato da tutte le porte a ogni ciclo: due corse con la stessa impronta hanno avuto gli stessi valori su tutte le porte.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato, facendo girare tutto:** la tabella qui sotto. I file sono in `lab/rtl-fpga/uvm-bench-wrapper/results/`; `check_results.py` li rilegge uno per uno, e `check_results_test.py` lo prova con 58 file sbagliati apposta: li trova tutti.
+- **Verificato, facendo girare tutto:** la tabella qui sotto. I file sono in `lab/rtl-fpga/uvm-bench-wrapper/results/`; `check_results.py` li rilegge uno per uno, e `check_results_test.py` lo prova con 63 file sbagliati apposta: li trova tutti.
 - **NON verificato:**
   - **la velocità del motore.** Qui il motore è un programma in C++ che imita quello vero, dentro lo stesso computer. I tempi della prova 6 dicono quanto costa il guscio così, e non vanno mai citati come velocità del prodotto;
   - lr10 (97 core) e il 5×5 sul guscio: solo il chip a 6 core;
@@ -33,6 +33,7 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
 | Piano | 2 | PULITO 0/0/1/3 | (lo stesso revisore nuovo ha seguito la skill) |
 | Script | 1 | NON PULITO 0/1/2/2 | NON PULITO 0/1/3/3 |
 | Script | 2 | PULITO 0/0/2/4 | PULITO 0/0/2/4 |
+| Script | 3 | PULITO 0/0/3/4 | PULITO 0/0/2/5 |
 @@REV@@
 
 Numeri: critici / alti / medi / bassi. Tutti i rilievi sono corretti. I rapporti sono in `gstack/`. gstack è clonato e non installato, e Codex non c'è: il secondo parere è sempre un'altra istanza di Claude, con solo i file e la domanda.

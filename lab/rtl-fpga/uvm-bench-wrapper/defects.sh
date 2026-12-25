@@ -13,6 +13,9 @@ for d in late mem_address mem_data core_port; do
     WRAPPER_SV=$O/$d.sv bash "$HERE/build.sh" "$W" zero wrapper uvm "$O/$d"
   fi
 done
+for d in late mem_address mem_data core_port; do     # a build that was already there can be of another wrapper
+  [ "$(cat "$O/$d/wrapper.txt")" = "$(python3 -I "$HERE/wrapper_hash.py" "$G")" ] || { echo "$d: a build of another wrapper"; exit 1; }
+done
 for d in late mem_address mem_data core_port; do echo "$d"; done | HEX=$HEX O=$O HERE=$HERE xargs -P "${PAR:-3}" -I{} bash -c 'echo "8 1 +MAX_CYCLES=200000" | bash "$HERE/runs.sh" "$O/{}" "$HEX"'
 # paste: a run stopped by too many errors can print its report more than once, and run.sh then writes more numbers, on more lines
 for d in late mem_address mem_data core_port; do

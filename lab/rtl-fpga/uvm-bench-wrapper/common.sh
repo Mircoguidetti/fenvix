@@ -14,4 +14,4 @@ BENCH=$PINNED/lab/rtl-fpga/uvm-reference-bench; G12=$PINNED/lab/rtl-fpga/g1-g2; 
 ENGINE=$PINNED/lab/rtl-fpga/fase2/modello/motore.cpp; PY=$FNX_STRUMENTI/venv/bin/python
 # Error text can quote the chip, which has no license: on a GitHub machine, whose log is public, only its size is printed.
 quote() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "error text not shown here: $(wc -l) lines"; else cat; fi; }
-guard() { local e; e=$("$@" 2>&1 >&3) || { quote <<< "$e"; exit 1; }; } 3>&1     # a command whose errors go through quote
+guard() { local e; e=$("$@" 2>&1 >&3) || { quote <<< "$e" >&2; exit 1; }; } 3>&1     # a command whose errors go through quote
