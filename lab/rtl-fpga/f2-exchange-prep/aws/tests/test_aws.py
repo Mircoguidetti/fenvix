@@ -348,7 +348,8 @@ def test_results_are_not_lost(w):
     # the machine died between the results and DONE: the whole results, not the hourly copy
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(f"results/{run}/{k}") for k in ("DONE", "COLLECTED")])
     w.state(lambda s: s["buckets"][w.bucket()]["objects"].update({f"results/{run}/partial.tar.gz": {"size": 1}}))
-    w.run("collect.sh", ok=True, says="ci sono TUTTI")
+    w.run("collect.sh", ok=True, says="c'è l'archivio finale")
+    assert "NON sono stati salvati" not in w.out, w.out
     # only the hourly copy: better than nothing, and it says so
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(f"results/{run}/{k}") for k in ("COLLECTED", "partial.tar.gz")])
     w.run("storage.sh", "delete", ok=False, says="non sono mai stati scaricati")
@@ -579,17 +580,18 @@ exit "$code"
         assert bool(done) == ("non" not in says), w.objects()
         assert not done or tarfile.open(blob(w, done[0])).getmember("out/made_by_run")
         assert ("non riuscito" in w.lines) == codes.startswith("2"), w.lines
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
     # a tar that takes 90 minutes: the hourly copy is given up, and it says so, and the run still ends at its limit. The one at the end takes 20, and there is time for it
     with open(b + "/tar", "w") as f:
         f.write(f"""#!/bin/bash
-[[ "$2" != *partial* ]] || exec sleep 90
-sleep 20
+if [[ "$2" == *partial* ]]; then [[ " $* " == *" --exclude-from="* ]] || exec sleep 90; else sleep 20; fi
 exec /usr/bin/env -i PATH=/usr/bin:/bin tar "$@"
 """)
     run_machine(w, "END|tempo massimo|salvato", FAST, 1, FAKE_RUN="forever", PATH=f"{b}:{w.env['PATH']}")
     at = int(re.search(r"FNX\|run\|(\d+)s\|time", w.lines)[1])
     assert at < 75, f"stopped at minute {at}\n{w.lines}"
     assert "copia di ogni ora saltata" in w.lines and "archivio dei risultati non riuscito" not in w.lines, w.lines
+    assert any(k.endswith("results.tar.gz") for k in w.objects()) and not any(k.endswith("partial.tar.gz") for k in w.objects()), w.objects()             # nor one with a part of the files
 
 
 def test_pack(w):
@@ -601,8 +603,8 @@ if [[ " $* " != *" --exclude-from="* ]]; then how=$WHOLE; elif [ "$WHOLE" = big 
 case $how in slow) echo half > "$2"; exec sleep 30;; fail) echo half > "$2"; exit 2;; big) head -c 5000 /dev/zero > "$2";; fits) echo "$how" > "$2";; esac
 """
     # how the whole goes, then the one chosen by compressed size, then the one by plain size; is the last archive saved, is the hourly one
-    cases = [("fits", "-", "-", 1, 1), ("fail", "-", "-", 0, 0), ("slow", "-", "fits", 1, 0), ("slow", "-", "slow", 0, 0), ("slow", "-", "fail", 0, 0), ("big", "fits", "-", 1, 1), ("big", "fail", "-", 0, 0),
-             ("big", "big", "fits", 1, 1), ("big", "big", "slow", 0, 0), ("big", "big", "big", 0, 0), ("big", "slow", "fits", 1, 0), ("big", "slow", "slow", 0, 0)]
+    cases = [("fits", "-", "-", 1, 1), ("fail", "-", "-", 0, 0), *(("slow", "-", p, p == "fits", 0) for p in ("fits", "slow", "fail", "big")),
+             ("big", "fits", "-", 1, 0), ("big", "fail", "-", 0, 0), *(("big", c, p, p == "fits", 0) for c in ("big", "slow") for p in ("fits", "slow", "fail", "big"))]
 
     def one(x):
         (whole, compressed, plain, last, hourly), what = x
@@ -634,6 +636,9 @@ def test_machine_too_much(w):
         names = t.getnames()
         assert "out/made_by_run" in names and "out/big[1]*.bin" not in names and t.extractfile("out/left-out.txt").read() == b"out/big[1]*.bin\n", names
     w.run("collect.sh", ok=True, says="1 file troppo grandi NON sono stati salvati")
+    # the same without DONE
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.endswith(("/DONE", "/COLLECTED"))])
+    w.run("collect.sh", ok=True, says="alcuni file troppo grandi NON sono stati salvati")
     # there is no time to compress everything (it takes 300 minutes, and the cap is at 120): the same file stays out, and the rest is saved
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
     b = os.path.join(w.dir, "slow")

@@ -59,7 +59,7 @@ Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 | 4. Il circuito vero rotto apposta, un difetto alla volta: 305, cioè tutti i 286 delle liste già fatte che stanno dentro la FPGA (179 del core e 107 dello scambio) più 19 trovati dai revisori, con 24 programmi da 2, 3 e 8 FPGA. Gli altri 30 della lista dello scambio stanno nel programma del computer, non nella FPGA. "Visto" vuol dire che almeno un programma, con una delle FPGA al posto della vera, fa fermare la ripetizione. Se passa, si rifà la stessa corsa con tutte le FPGA simulate, per sapere se quel difetto fa danni | @@BROKEN@@ |
 | 5. Comandi AWS e freni | 26 prove, 0 fallite |
 | 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
-| 6. Un difetto alla volta nel nostro codice | 114 difetti, 114 visti |
+| 6. Un difetto alla volta nel nostro codice | 115 difetti, 115 visti |
 
 **Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
 
@@ -85,7 +85,7 @@ La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file
 - @@HOLES@@
 - La posizione negli anelli ha 24 bit e va avanti da un giro all'altro. Per provarla tutta, almeno una corsa vera deve continuare finché `replay_positions` supera 16.777.216 righe. Qui una prova di 200 giri arriva solo oltre i 16 bit.
 - **La ripetizione non sostituisce le prove simulate.** Dice se la FPGA vera si comporta come il circuito simulato, con programmi grandi fin dove dice la tabella del paragrafo 7. Oltre quelle misure, e per i difetti elencati in `not_shown.txt`, valgono solo le prove simulate del core e dello scambio.
-- I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, o se comprimere tutto non sta in metà del tempo rimasto, i file più grandi restano fuori finché il resto ci sta, e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice. La copia di ogni ora si salta, e la macchina lo scrive, quando 3 minuti non bastano a comprimerla: qui sono circa 5 GB di testo.
+- I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, o se comprimere tutto non sta in metà del tempo rimasto, i file più grandi restano fuori finché il resto ci sta, e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice. La copia di ogni ora si salta, e la macchina lo scrive, quando 3 minuti non bastano a comprimerla (qui sono circa 5 GB di testo) o quando supera i 5 GB.
 - Se la FPGA vera scrive nei campanelli di altri, o negli anelli dove leggono le altre, la ripetizione la ferma. Non guarda gli anelli dove legge la vera stessa: se copre una riga non ancora letta se ne accorge il CRC, se è già letta non cambia niente. Non guarda nemmeno la parte della pagina grande che il contratto non usa, né la memoria del computer fuori dalle nostre pagine: su una FPGA vera nessuno segnala una scrittura fuori posto.
 - I campi a 0 della testata si controllano nei messaggi per le finte, non in quelli per l'host.
 - Se si cambia core (strada B) si rifà la registrazione.

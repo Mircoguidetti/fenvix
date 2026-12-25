@@ -4,8 +4,8 @@
 # The payload is a bash script of the repo, started in the folder of the files:
 #   <payload> prepare      drivers, huge pages, FPGA image $FNX_AGFI. Exit code not 0: no run
 #   <payload> run          the run. It must add something to $FNX_OUT/progress.txt at least every STALL_MIN minutes, or it is stopped.
-#   everything it leaves in $FNX_OUT goes to S3: a copy every PARTIAL_EVERY_MIN if 3 minutes are enough to compress it, and all of it at the end, however the run ends.
-#   S3 takes 5 GB in one file: when the archive is bigger, the biggest files stay out and are lost with the machine (their names go in
+#   everything it leaves in $FNX_OUT goes to S3: a copy every PARTIAL_EVERY_MIN, if it is under 5 GB and 3 minutes are enough to compress it, and one at the end, however the run ends.
+#   S3 takes 5 GB in one file: when the last archive is bigger, or there is no time to compress it all, the biggest files stay out and are lost with the machine (their names go in
 #   left-out.txt). A payload must keep its results under 5 GB in all, compressed.
 #   To stop it: SIGTERM to all its processes, SIGKILL 60 s later. On SIGTERM it should turn the exchange off (contract, rule 8).
 # Prints FNX|... lines on the console of the machine, which launch.sh and collect.sh read.
@@ -27,22 +27,23 @@ zip() { # zip <second of the run when the packing must be over> <arguments of ta
   return 1
 }
 pack() { # pack <archive> <second of the run when it must be over> last|hourly. If it is too big for S3 the biggest files stay out: chosen by how much the whole compressed, then, if not enough by plain size.
-  # When there is not enough time: the last archive goes straight to the plain size; the hourly one is given up, or it would replace a better one that is already on S3
+  # If there was no time for the whole, by plain size at once. The hourly archive has everything or is given up: a poorer one would replace the good one that is already on S3
   local full=0 way ways="compressed plain"
   : > "$D/left-out.txt"; rm -f "$FNX_OUT/left-out.txt"
   zip "$2" "$1" -C "$D" out
   case $? in
     0) full=$(stat -c %s "$1"); [ "$full" -ge "$S3_LIMIT" ] || return 0;;
-    2) [ "$3" = last ] || return 1; ways=plain;;                              # what is under the limit without compression takes minutes
+    2) ways=plain;;                                                           # what is under the limit without compression takes minutes
     *) return 1;;
   esac
+  [ "$3" = last ] || return 1
   for way in $ways; do
     (cd "$D" && find out -type f -printf '%s %p\n' | sort -n) | awk -v limit="$S3_LIMIT" -v full="$full" -v way=$way '
       { size[NR] = $1 + 1024; all += $1 + 1024; sub(/^[0-9]+ /, ""); name[NR] = $0 }
       END { rate = 1.1 * full / all; if (way == "plain" || rate > 1) rate = 1
             for (i = 1; i <= NR; i++) { sum += size[i] * rate; if (sum > 0.98 * limit) print name[i] } }' > "$D/left-out.txt"
     cp "$D/left-out.txt" "$FNX_OUT/"
-    zip "$2" "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out || { [ $? = 2 ] && [ "$3" = last ] && continue; return 1; }
+    zip "$2" "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out || { [ $? = 2 ] && continue; return 1; }
     [ "$(stat -c %s "$1")" -lt "$S3_LIMIT" ] || continue
     say "ERRORE|risultati troppo grandi per S3 o per il tempo rimasto|restano fuori $(grep -c . "$D/left-out.txt") file, i più grandi: elenco in left-out.txt"; return 0
   done

@@ -140,6 +140,7 @@ FAULTS = [
     (P, 'peers', '  for (int i = 24; i < 32; i++) any |= t[i];\n', '', 'the free bytes of the header not looked at'),
     (R, 'job:broken early 2 18', 'r->wrong_credits = trial / 6 % 4 == 3;', '', 'no wrong message of credits alone: an FPGA that does not look at its CRC goes by'),
     (R, 'platform', 'r->moved[p][1] += 1 + l->lines;', '', 'the way of the position in the rings not counted'),
+    (MACHINE, 'aws:machine_archive', '6 * MIN_S)) hourly', '6 * MIN_S)) last', 'an hourly copy without the biggest files in the place of a whole one'),
 ]
 
 
