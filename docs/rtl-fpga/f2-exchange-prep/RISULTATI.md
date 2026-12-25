@@ -50,18 +50,18 @@ Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 
 | Prova dell'incarico | Esito |
 | --- | --- |
-| 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | @@PEERS@@ |
-| 2. Corsa registrata e ripetuta: 27 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
-| 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
+| 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | 960 corse (4 modi per 240), 0 fallite. In ogni modo circa 89.000 lotti e 86.000 crediti. In due modi i contatori fanno il giro |
+| 2. Corsa registrata e ripetuta: 27 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | 27 su 27: ogni valore mandato e ogni stato finale uguale alla registrazione |
+| 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | 200 giri con 3 FPGA e 150 con 6: 6.000 e 4.500 Vcycle di fila, 82.500 lotti controllati, 0 errori |
 | 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
-| 3. La stessa su pagine grandi vere (GitHub Actions, corsa @@RUN@@) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
+| 3. La stessa su pagine grandi vere (GitHub Actions, corsa 51805479202) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
 | 4. Guasti: CRC sbagliato, sessione vecchia, credito perso, finta lenta, spegnimento a metà, più altri 6 | tutti visti; la finta lenta rallenta e basta |
 | 4. Il circuito vero rotto apposta, un difetto alla volta: 305, cioè tutti i 286 delle liste già fatte che stanno dentro la FPGA (179 del core e 107 dello scambio) più 19 trovati dai revisori, con 24 programmi da 2, 3 e 8 FPGA. Gli altri 30 della lista dello scambio stanno nel programma del computer, non nella FPGA. "Visto" vuol dire che almeno un programma, con una delle FPGA al posto della vera, fa fermare la ripetizione. Se passa, si rifà la stessa corsa con tutte le FPGA simulate, per sapere se quel difetto fa danni | @@BROKEN@@ |
 | 5. Comandi AWS e freni | 27 prove, 0 fallite |
-| 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
+| 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | 214 prove, 0 fallite |
 | 6. Un difetto alla volta nel nostro codice | 115 difetti, 115 visti |
 
-**Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
+**Quanto copre e quanta memoria usa la registrazione:** la registrazione sta in memoria una volta sola e si ripete. Con 3 FPGA pesa 8.820 byte, e 200 giri coprono 3.071.589 cicli della macchina; con 6 FPGA pesa 31.176 byte, e 150 giri ne coprono 1.315.442. La più pesante delle prove, 300 Vcycle con lotti lunghi, è di 668.118 byte. La memoria quindi non cresce con la durata della corsa.
 
 Un errore di AWS "prima" vuol dire che il comando non ha avuto effetto; "dopo" che ha avuto effetto ma la risposta si è persa. In tutti i casi rilanciare lo stesso comando arriva alla stessa fine, senza doppioni e senza niente di dimenticato.
 
@@ -112,7 +112,11 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | 11, codice | `review` completa: 0 / 1 / 2 / 1, **non pulito** | 0 / 2 / 0 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova; **i limiti li elenca il simulatore** |
 | 12, codice | `review` completa: 0 / 2 / 0 / 2, **non pulito** | 0 / 1 / 1 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **l'elenco dei bit conta solo i movimenti dopo il reset, di tutte le FPGA** |
 | 13, codice | `review` completa: 0 / 1 / 0 / 2, **non pulito** | 0 / 1 / 0 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova; **cambiato metodo**: ogni bit dei registri tenuto a 0, uno alla volta. Il metodo è passato da `plan-eng-review`: 0 / 1 / 5 / 3, corretti prima di usarlo |
-@@ROUND13@@
+| 14, codice | `review` completa: 0 / 1 / 1 / 3, **non pulito** | 0 / 0 / 3 / 3, pulito | corretti; l'alto: con molti risultati il salvataggio finale aveva solo 5 minuti e si perdeva tutto |
+| 15, codice | `review` completa: 0 / 0 / 1 / 1, pulito | 0 / 0 / 1 / 2, pulito | corretti |
+| 16, solo il salvataggio dei risultati | non fatta: era la rilettura di una correzione | 0 / 1 / 1 / 1, **non pulito** | l'alto era nella correzione del giro 15: la copia di ogni ora poteva prendere il posto di una migliore. **Cambiato metodo**: una prova passa per tutti i casi del salvataggio |
+| 17, codice | `review` completa: 0 / 0 / 1 / 3, pulito | 0 / 0 / 1 / 1, pulito | corretti |
+| 18, codice | `review` completa: 0 / 0 / 0 / 2, pulito | 0 / 0 / 0 / 6, pulito | tre corretti, tre scritti con il motivo nel rapporto |
 
 **Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
 
