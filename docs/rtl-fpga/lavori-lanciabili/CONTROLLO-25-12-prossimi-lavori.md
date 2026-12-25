@@ -1,5 +1,7 @@
 # I prossimi lavori (25/12/2026)
 
+> **Aggiornamento, 25/12 sera:** i lavori 1, 3, 4 e 5 sono finiti, il 2 aspetta lo scambio. Che cosa parte adesso è in `CONTROLLO-25-12-sera.md`.
+
 **Sì: cinque lavori a 0 € possono partire adesso, tutti insieme, ognuno in un thread nuovo.** Lavorano nel loro container e scrivono in cartelle diverse. Nessuno usa GitHub Actions per cominciare: le 8 macchine di questo progetto sono già assegnate.
 
 | # | Lavoro | Fretta | Foglio |
