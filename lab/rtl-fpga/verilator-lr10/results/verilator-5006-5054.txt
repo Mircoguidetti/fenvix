@@ -1,0 +1,24 @@
+# Two series of 25/12/2026, this session's computer (4 CPU, shared), 0 EUR. Verilator 5.006 = tag v5.006, commit 5b8941d7170b0c11eff46703514b064becd3a648, built here; 5.054 = the one of the kit.
+# Options of the paper (-O3 --x-assign 0), g++ 13 -Os, same threads on the same CPUs.
+# Series 1, first version of version_test.sh (same options and commands): the log shows the last cycle and the first 13 digits of the fingerprint of the writes, all as expected.
+3x3, 2 threads, Intel(R) Xeon(R) Processor @ 2.30GHz, load before 3.32 2.83 1.58
+5006 13.0469 kHz 389456 cycles
+5054 16.6992 kHz 389456 cycles
+5054 17.3541 kHz 389456 cycles
+5006 13.5397 kHz 389456 cycles
+5006 14.7969 kHz 389456 cycles
+5054 20.8367 kHz 389456 cycles
+5054 20.0937 kHz 389456 cycles
+5006 12.5725 kHz 389456 cycles
+# Series 2, version_test.sh as saved: last cycle and all the fingerprints checked
+3x3, 2 threads, Intel(R) Xeon(R) Processor @ 2.30GHz, load before 0.23 0.94 1.27
+5006 17.1074 kHz, cycle and fingerprints right
+5054 20.8568 kHz, cycle and fingerprints right
+5054 19.8873 kHz, cycle and fingerprints right
+5006 13.9534 kHz, cycle and fingerprints right
+5006 12.8718 kHz, cycle and fingerprints right
+5054 22.9709 kHz, cycle and fingerprints right
+5054 20.0174 kHz, cycle and fingerprints right
+5006 12.8381 kHz, cycle and fingerprints right
+ratio 5.054/5.006, pair by pair: 1.280 1.282 1.408 1.598 1.219 1.425 1.785 1.559; median 1.417; ratio of the medians 1.509
+# lr10 with 4 threads was tried too: 5.006 stopped with std::bad_alloc under the limit of 12 GB (5.054 needs 7.5 GB). Not measured.

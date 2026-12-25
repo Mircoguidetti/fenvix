@@ -15,6 +15,7 @@ import pickle
 
 import percorsi  # noqa: F401
 import anticipa as ANT
+import derived
 import bilancia
 import catene_mux
 import compila_fpga as CF
@@ -40,11 +41,13 @@ class Fpga:
     def __init__(self, p, W, esterni):
         self.p, self.W, self.esterni = p, W, esterni
         self.esporta, self.arrivi, self.non_lette = {}, {}, []
+        self.images = []                                                   # le memorie con un contenuto iniziale, che W non porta
 
 
 class Fronte:
     def __init__(self):
         self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = 1, [], {}, None, [], {}
+        self.images, self.letture, self.derivati, self.di = {}, {}, [], None    # contenuto delle memorie, letture anticipate, come rifarle, il FNX-IR da cui sono prese
         self.chip = None                                                   # il FNX-IR che si divide: con i registri delle letture anticipate
 
 
@@ -222,18 +225,34 @@ def _spread(groups, free, F, fits, ceiling, stay, wide):
     return where
 
 
-def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
-    """divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
+def con_contenuto(r):
+    """il contenuto delle memorie nei circuiti che escono di qui (chip e pezzi), sempre `fixed`: hanno già registri calcolati dal contenuto."""
+    fisse = {n: x.fixed() for n, x in r.images.items()}
+
+    def metti(h):
+        return h and h.with_images({d['nome']: fisse[d['nome']] for d in h.mems.values() if d['nome'] in fisse})
+    r.chip, r.pezzi = metti(r.chip), [metti(h) for h in r.pezzi]
+    for q in r.fpga:
+        if q is not None:
+            q.images = [d['nome'] for d in q.W.memorie.values() if d['nome'] in fisse]
+
+
+def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False):
+    """images=True: chi chiama sa che f può avere il contenuto iniziale delle memorie, e lo rimette nel programma (`r.images`, `r.derivati`).
+    divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
     cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
     fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
     r = Fronte()
     r.F = F
+    if images:
+        f, r.images = f.take_images()                                          # i passi lavorano sul circuito senza contenuto; `con_contenuto` lo rimette
     f, r.info['catene'] = catene_mux.catene_mux(f)
     if F == 1:
         r.pezzi, r.chip = [f], f
         r.stati = {x['nome']: (x['larghezza'], x['init'], 0) for x in f.regs.values()}
         r.fpga = [Fpga(0, _parole_scritte(f), [])]
         r.info.update(lette=0, non_lette=0, caselle=[0])
+        con_contenuto(r)
         return r
     nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(CF.COPIA)]
     if nomi_x:
@@ -264,7 +283,8 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
     nome_d = {n: i for i, n in letture.items()}
     id_d = {x['nome']: i for i, x in g.regs.items()}
     tagliate = [nome_d[n] for n in nome_d if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
-    g, letture = ANT.anticipa(f, solo=tagliate)
+    g, letture = ANT.anticipa(f, solo=tagliate, images=r.images)
+    r.di, r.letture, r.derivati = f, letture, derived.cones(f, letture) if r.images else []       # a big chip has thousands of cones
     d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
     pezzi, r.chip = [CF.pezzo(g, d, p) for p in range(F)], g
     r.stati = {x['nome']: (x['larghezza'], x['init'], d.fpga_reg[i]) for i, x in g.regs.items()}
@@ -285,6 +305,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
         Ws = {p: _parole_scritte(r.pezzi[p]) for p in vive}
     r.fpga = [Fpga(p, Ws[p], pezzi[p][1]) if p in Ws else None for p in range(F)]
     _caselle(r, g, tieni_parole)
+    con_contenuto(r)
     return r
 
 

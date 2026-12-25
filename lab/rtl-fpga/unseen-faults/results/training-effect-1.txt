@@ -1,0 +1,28 @@
+21-17 EFFECT: OR to AND, reaches 276 instructions and 146 results, formulas over 2628; 3 s
+21-29 NO EFFECT: XOR to OR, reaches 4 instructions and 1 results, formulas over 63; 0 s
+21-39 EFFECT: SEQ to SLTU, reaches 638 instructions and 239 results, formulas over 8522; 64 s
+21-47 NO EFFECT: OR to AND, reaches 43 instructions and 16 results, formulas over 4640; 2 s
+22-10 NO EFFECT: OR to AND, reaches 10 instructions and 1 results, formulas over 812; 1 s
+22-19 NO EFFECT: LUT to LUT, reaches 1766 instructions and 208 results, formulas over 10721; 534 s
+22-24 NO EFFECT: LUT to LUT, reaches 538 instructions and 152 results, formulas over 11742; 8 s
+22-31 NO EFFECT: OR to AND, reaches 24 instructions and 4 results, formulas over 3011; 1 s
+22-38 NO EFFECT: LUT to LUT, reaches 7 instructions and 3 results, formulas over 775; 0 s
+22-45 EFFECT: SEQ to SLTU, reaches 650 instructions and 249 results, formulas over 8435; 61 s
+22-49 NO EFFECT: LUT to LUT, reaches 172 instructions and 54 results, formulas over 5820; 3 s
+23-0 NO EFFECT: LUT to LUT, reaches 696 instructions and 144 results, formulas over 1684; 2 s
+23-6 NO EFFECT: MUX to MUX, reaches 3966 instructions and 294 results, formulas over 8549; 26 s
+23-12 NO EFFECT: MUX to MUX, reaches 63 instructions and 8 results, formulas over 565; 0 s
+23-20 NO EFFECT: LUT to LUT, reaches 243 instructions and 144 results, formulas over 2568; 1 s
+23-31 EFFECT: OR to AND, reaches 168 instructions and 64 results, formulas over 5795; 8 s
+23-34 NO EFFECT: MUX to MUX, reaches 113 instructions and 4 results, formulas over 7165; 2 s
+23-38 NO EFFECT: LUT to LUT, reaches 606 instructions and 189 results, formulas over 6649; 2 s
+23-41 NO EFFECT: LUT to LUT, reaches 622 instructions and 239 results, formulas over 8522; 3 s
+23-44 EFFECT: SEQ to SLTU, reaches 149 instructions and 44 results, formulas over 5820; 8 s
+23-45 EFFECT: MUX to MUX, reaches 164 instructions and 55 results, formulas over 2144; 2 s
+23-46 EFFECT: OR to AND, reaches 164 instructions and 52 results, formulas over 5769; 6 s
+23-49 NO EFFECT: OR to AND, reaches 10 instructions and 4 results, formulas over 3821; 1 s
+24-0 NO EFFECT: AND to OR, reaches 826 instructions and 232 results, formulas over 4020; 58 s
+24-16 NO EFFECT: OR to AND, reaches 10 instructions and 1 results, formulas over 775; 0 s
+24-28 EFFECT: MUX to MUX, reaches 11 instructions and 2 results, formulas over 781; 1 s
+24-33 EFFECT: SEQ to SLTU, reaches 169 instructions and 64 results, formulas over 5795; 6 s
+24-44 EFFECT: SEQ to SLTU, reaches 149 instructions and 44 results, formulas over 5820; 6 s

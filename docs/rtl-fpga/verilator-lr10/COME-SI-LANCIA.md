@@ -1,5 +1,7 @@
 # Misura di Verilator su lr10: come si lancia (25/12/2026)
 
+**MISURA GIÀ FATTA IL 25/12: non lanciare niente.** I risultati sono in `RISULTATI-MISURA.md`. Il sì di Mirco era per una misura sola. Il resto del foglio resta com'era.
+
 **Se hai già lanciato i comandi vecchi (quelli del 24/12), non lanciare questi:** salta il comando 1. Per raccogliere usa il comando che ti ha stampato il lancio oppure il 2 qui sotto: vanno bene tutti e due (con il 2 può comparire "ALTRA CORSA": è normale).
 
 Il sì di Mirco: 24/12/2026, 14:47 UTC, una misura sola su AMD (c8a.16xlarge), circa 12 €, massimo 22,39 € (STIMATI, IVA compresa).

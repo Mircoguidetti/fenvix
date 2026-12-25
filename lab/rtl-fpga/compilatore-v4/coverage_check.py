@@ -912,7 +912,7 @@ def _tests(module):
     if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
         for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('own memories', P.own_memories), ('second partition', P.second_partition), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
             yield name, once(f)
-    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document),  ('moves', P.moves),
+    for name, f in (('mano', P.a_mano), ('images', P.first_contents), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document),  ('moves', P.moves),
                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
         yield name, once(f)
     for n in fixed[50:]:

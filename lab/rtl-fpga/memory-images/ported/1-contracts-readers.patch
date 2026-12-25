@@ -14,7 +14,7 @@ index 10d985d5368fc0c06bde587bbf4400ec9924f164..a47df1f4a03ce3280f24b622cedd1ca9
  
  L = numero di tick attivi in H; un registro `interno` `fnx_tick` di `max(1, ⌈log2 L⌉)` bit conta 0..L-1 (nessun
 diff --git a/docs/rtl-fpga/contratti/FNX-IR.md b/docs/rtl-fpga/contratti/FNX-IR.md
-index 6582c4ec3cf8512057bbcf9ad6028e62f11bc4c0..009f5f54fc5456e7aa36939324dbd26062652cfc 100644
+index 6582c4ec3cf8512057bbcf9ad6028e62f11bc4c0..76137cbe3bed277c41af563c626c9ded6f1344f5 100644
 --- a/docs/rtl-fpga/contratti/FNX-IR.md
 +++ b/docs/rtl-fpga/contratti/FNX-IR.md
 @@ -25,7 +25,7 @@ Un FNX-IR descrive un circuito sincrono con **un solo clock**. A ogni ciclo k:
@@ -31,7 +31,7 @@ index 6582c4ec3cf8512057bbcf9ad6028e62f11bc4c0..009f5f54fc5456e7aa36939324dbd260
  `writeUnderWrite` diverso da `port_order`, con porte che scrivono con valori di clock diversi nel modulo prima
  dell'appiattimento, con una `read_write_port` insieme ad altre porte che scrivono (blocchi `always` separati nel
 -Verilog di firtool: ordine non definito), o con più porte che scrivono fuori dalla strada FIRRTL (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
-+Verilog di firtool: ordine non definito), o con più porte che scrivono fuori dalla strada FIRRTL (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`: il convertitore `converti.py` si ferma ancora; le legge il traduttore di `traduttore-radice/front/`, §6);
++Verilog di firtool: ordine non definito), o con più porte che scrivono fuori dalla strada FIRRTL (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`: il convertitore `converti.py` si ferma ancora; le leggerà il traduttore di `traduttore-radice/front/`, §6, con l'ultimo innesto di `memory-images`: oggi si ferma anche lui);
  memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
  valore iniziale nella dichiarazione di una porta, di una variabile di interface, di un array o di una struct
  (circt-verilog 1.165 lo perde, Q2d); variabile statica locale di un blocco procedurale o di una funzione/task con
@@ -75,6 +75,50 @@ index 6582c4ec3cf8512057bbcf9ad6028e62f11bc4c0..009f5f54fc5456e7aa36939324dbd260
 +**Come si legge un file** (`images.read_file`): come Verilator 5.054, tranne che un file che manca e le cifre `x` e `z` fermano. Un file corto
 +e una parola più larga della memoria passano, con un avviso. Uguale a Verilator su 4.000 file a caso e 23 casi strani
 +(`lab/rtl-fpga/memory-images/proofs/prove_reader.py`).
+diff --git a/docs/rtl-fpga/contratti/ISA.md b/docs/rtl-fpga/contratti/ISA.md
+index d3e8c7625709bc50a9eec17ba1e5b2a099123f37..b772a183c937b6f8b56f7b75b96d5b58ab4bd54b 100644
+--- a/docs/rtl-fpga/contratti/ISA.md
++++ b/docs/rtl-fpga/contratti/ISA.md
+@@ -55,7 +55,8 @@ Cambi dalla versione 1: §9 in fondo (v2 del 19/12: banco dei registri diviso).
+ ## 2. Esecuzione (un ciclo RTL = un "Vcycle")
+ 
+ 1. **Caricamento (una volta):** registri `V`, `C` = 0; poi i valori iniziali del programma (costanti e stato
+-   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0.
++   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0,
++   tranne le parole delle immagini (§8.1).
+ 2. **Ogni Vcycle** dura VCPL cicli del core (cicli 0 ... VCPL − 1; numero scritto nel programma, uguale per tutta
+    la macchina). Ogni core esegue il suo programma dall'inizio, in ordine, senza salti: la prima istruzione è emessa
+    al ciclo 0 e ogni istruzione è emessa al ciclo dopo la fine della precedente (`NOP #n` dura n cicli, tutte le
+@@ -204,8 +205,29 @@ Due file con lo stesso nome:
+   Binario perché sul Rocket a 64 core le istruzioni sono milioni (STIMATO: 1,5 milioni di operazioni FNX-IR,
+   MISURATO in fase 1) e in JSON come testo occuperebbero decine di MB; è anche quello che la fase 3 carica nella FPGA.
+ 
++### 8.1 Programmi con immagini (`isa` + 100)
++Un programma in cui almeno una memoria RTL ha un contenuto iniziale ha `isa` + 100: 101, 102, 104, 105. **Senza immagini il numero e il file
++restano quelli di prima.** Le regole sono quelle della versione senza immagini; in più il documento ha tre chiavi, tutte obbligatorie:
++- `immagini`: per nome della memoria (almeno una): `format` (`"hex"`, `"bin"` o null), `lsb`, `start`, `end`, `path`, `sha256` (come in
++  `FNX-IR.md` §6, null al posto di `-`) e `words`, lista di [voce, valore esadecimale] con le sole voci diverse da 0;
++- `loadable`: i nomi delle memorie che si possono riscrivere. È una garanzia di chi scrive il programma: **ogni valore calcolato prima della
++  corsa dal contenuto di quelle memorie è in `derivati`**;
++- `derivati`: tutte le letture anticipate, nel formato di `ISA-v4.md` §8, con le operazioni di FNX-IR.
++
++I registri dei `derivati` partono già dalla parola giusta (`init` e, nella v4, `cassetta`). Le parole delle immagini **non** sono nelle istruzioni né in
++`init`: le scrive nella memoria locale chi carica, prima del ciclo 0. Chi carica un'immagine da fuori: controlla che il nome sia in `loadable`,
++mette a 0 tutta la memoria, scrive le parole nuove, poi rifà **tutti** i `derivati`, nell'ordine e in ogni copia. Se no si ferma. Se un'altra
++memoria ha lo stesso `path`, quella tiene il contenuto di prima: chi carica lo dice in un avviso (l'host in `fnxrt_warnings`, già all'apertura).
++
++**Per chi usa il codice.** `Programma(...)` e `da_file(...)` rifiutano da 100 in su se non ricevono `images=True`, e sull'oggetto `p.memorie` è un errore:
++chi conosce le immagini usa `p.memories_with_images()`. Nel testo dei modelli C++ (`.fnxm`) la prima riga è `FNXM 101` o `FNXM 102`, e in fondo
++ci sono le sezioni `IMAGES`, `LOADABLE` e `DERIVED`; `fnxm_carica` rifiuta quei numeri, `fnxm_carica_images` li accetta.
++
+ ## 9. Cambi di versione
+ 
++**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini non cambia niente. **Che cosa c'è già (25/12/2026):** 101 e 102, nei compilatori e nei
++modelli delle fasi 2 e 3. Le versioni 104 e 105, la corsia, l'UVM e l'host arrivano con l'innesto dopo: fino ad allora si fermano davanti a un'immagine.
++
+ **Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
+ sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
+ rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 l'ha proposto Claude e l'ha confermato Mirco il 19/12 (prima aveva
 diff --git a/lab/rtl-fpga/fase1/fnxir/derived.py b/lab/rtl-fpga/fase1/fnxir/derived.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..62981f00d00c4b269f1d8f57ab48d3f292ad1b56

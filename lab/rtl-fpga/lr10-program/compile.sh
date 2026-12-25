@@ -9,7 +9,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); S=${FNX_STRUMENTI:-/home/claude/strumenti}; PYTHON=${PYTHON:-$S/venv-o8/bin/python}
 V4=${V4:-/tmp/lr10p/v4}; chip=$1; out=$2; torus=$3; shift 3
-[ -d "$V4/lab" ] || { mkdir -p "$V4"; git -C "$HERE/../../.." archive a5e90ee0 lab/rtl-fpga | tar x -C "$V4"; }
+[ -d "$V4/lab" ] || { mkdir -p "$V4"; git -C "$HERE/../../.." archive a5e90ee0 lab/rtl-fpga docs/rtl-fpga/contratti | tar x -C "$V4"; }
 begin=$(date +%s)
 python3 "$V4/lab/rtl-fpga/fase1/rocket/misura_albero.py" --tetto "${LIMIT:-12}" "$PYTHON" "$V4/lab/rtl-fpga/compilatore-v4/compila4.py" \
   "$chip" --F 8 --toro "$torus" --memorie-ogni 4 --semi 1 --uscita "$out" "$@"

@@ -111,21 +111,22 @@ class Fnx2(fnx0.Fnx):
         senza = [d["nome"] for i, d in self.regs.items() if i not in self.dom_reg]
         if senza:
             raise ErroreFnx2(f"registri senza dominio: {senza[:5]}")
-        for m, d in self.mems.items():
+        for m, d in self._mems.items():
             if len(self.dom_memw.get(m, [])) != len(d["scritture"]):
                 raise ErroreFnx2(f"memoria {d['nome']}: scritture senza dominio")
         if not self.clocks:
             raise ErroreFnx2("nessun clock")
         inutili = set(self.clocks) - {x.rstrip("~") for x in self.domini_usati()}
-        if inutili and (self.regs or self.mems):
+        if inutili and (self.regs or self._mems):
             raise ErroreFnx2(f"clock dichiarati e mai usati: {sorted(inutili)}")
 
     # ---------- testo ----------
     def testo(self):
         self.controlla()
         v0 = super().testo().split("\n")
-        assert v0[0] == "fnxir 0" and v0[1].startswith("modulo ")
-        righe = ["fnxir 2", v0[1]] + [f"clock {n} {p} {f}" for n, (p, f) in self.clocks.items()]
+        versione = {"fnxir 0": "fnxir 2", "fnxir 100": "fnxir 102"}[v0[0]]      # 102: la 2 con immagini, le cui righe stanno nel corpo
+        assert v0[1].startswith("modulo ")
+        righe = [versione, v0[1]] + [f"clock {n} {p} {f}" for n, (p, f) in self.clocks.items()]
         i = 2
         if i < len(v0) and v0[i].startswith("clock "):
             i += 1
@@ -135,7 +136,7 @@ class Fnx2(fnx0.Fnx):
             righe.append(f"dom %{reg} {dom}" + (f" %{porta}" if porta is not None else ""))
         for reg, (r, v, e) in self.areset.items():
             righe.append(f"areset %{reg} %{r} %{v} %{e}")
-        for m, d in self.mems.items():
+        for m, d in self._mems.items():
             for (en, ind, dato), (dom, porta) in zip(d["scritture"], self.dom_memw.get(m, [])):
                 righe.append(f"memw %{m} %{en} %{ind} %{dato} {dom}" + (f" %{porta}" if porta is not None else ""))
         for nome, v in self.uscite:
@@ -143,20 +144,26 @@ class Fnx2(fnx0.Fnx):
         return "\n".join(righe) + "\n"
 
 
-def leggi_testo(testo):
-    """Lettore stretto della v2: le righe v2 si leggono qui, il resto con il lettore stretto della v0."""
+def leggi_testo(testo, images=False):
+    """Lettore stretto della v2: le righe v2 si leggono qui, il resto con il lettore stretto della v0. La versione 102 (la 2 con
+    immagini) solo a chi dice, con images=True, di saperle gestire."""
     righe = [(n, r.split("//")[0].strip()) for n, r in enumerate(testo.split("\n"), 1)]
     righe = [(n, r) for n, r in righe if r]
-    if not righe or righe[0][1].split() != ["fnxir", "2"]:
+    con_immagini = bool(righe) and righe[0][1].split() == ["fnxir", "102"]
+    if con_immagini and not images:
+        raise ErroreFnx2("fnxir 102: memorie con un contenuto iniziale (immagine), qui non gestito")
+    if not con_immagini and (not righe or righe[0][1].split() != ["fnxir", "2"]):
         raise ErroreFnx2("la prima riga deve essere 'fnxir 2'")
     clock, doms, aresets, memws = [], [], [], []
     # parte v0 con gli stessi numeri di riga del testo v2: le righe solo v2 diventano vuote, la prima riga clock
     # diventa un clock finto ("~" non sta nei nomi di clock v2, quindi non può scontrarsi con un nome vero)
     v0 = testo.split("\n")
-    v0[righe[0][0] - 1] = "fnxir 0"
+    v0[righe[0][0] - 1] = "fnxir 100" if con_immagini else "fnxir 0"
     # ordine v2: modulo, clock, dichiarazioni, operazioni, next, dom, areset, memw, out
     rango = {"modulo": 1, "clock": 2, "in": 3, "reg": 3, "mem": 3, "next": 5, "dom": 6, "areset": 7, "memw": 8,
              "out": 9}
+    if con_immagini:
+        rango.update(image=3.5, words=3.5)
     ultimo = 0
     for n, r in righe[1:]:
         p = r.split()
@@ -184,7 +191,7 @@ def leggi_testo(testo):
     if not clock:
         raise ErroreFnx2("manca almeno una riga 'clock'")
     try:
-        f0 = fnx0.leggi_testo("\n".join(v0))
+        f0 = fnx0.leggi_testo("\n".join(v0), images=con_immagini)
     except fnx0.ErroreFnx as e:
         raise ErroreFnx2(f"parte v0: {e}")
     f = Fnx2()
