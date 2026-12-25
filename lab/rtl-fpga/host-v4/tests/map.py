@@ -189,6 +189,17 @@ def group_built():
         assert not circuit.can_be_built(dict(sizes, **{name: most + 1})), f'{name} = {most + 1}: it is built'
 
 
+def crowd(conf, n):
+    """every core sends n words to the host, one after the other: the queue fills"""
+    cores = range(conf['NX'] * conf['NY'])
+    code = {(0, c): [(q, 'XSEND', dict(slot=2000 * c + q, a=100 + q)) for q in range(n)] for c in cores}
+    batches = [dict(tipo='uscita', da=0, a='host', voci=[dict(casella=2000 * c + q, uscita=[f'o{c}', q]) for q in range(n)]) for c in cores]
+    doc, istr = prove4.a_mano(conf, code, batches, vcpl=6000, uscite={f'o{c}': dict(w=16 * n, parole=[[0, c, 100 + q] for q in range(n)]) for c in cores})
+    for k in doc['core']:
+        k['init'] = [[100 + q, (1000 * k['core'] + 7 * q + 1) & 0xffff] for q in range(n)]
+    return dict(doc, W=max(doc['W'], 1024)), istr
+
+
 def group_queue():
     """the room that a queue of XSENDs needs: a program for which 8 places are just enough, and one that wants 9.
     The first one wants 9 already if a place becomes free one cycle later: so the number is not larger than it has to be"""
@@ -214,6 +225,14 @@ def group_queue():
             p = program(n, others)
             found.setdefault((peak(*p), peak(*p, later=1)), p)
     limit(found[8, 9], found[9, 10], conf, found[9, 10], runs=((4, 0), (1, 0)))
+    # the queues of the two circuits that are built: 256 places, all used, and more than 256 in the one of 512
+    for conf, most in (cl.CONFS[1], 256), (cl.CONFS[0], 300):
+        at = max((p for p in (crowd(conf, n) for n in range(290, 420)) if peak(*p) <= most), key=lambda p: peak(*p))
+        assert peak(*at) == most, peak(*at)
+        if most == 256:
+            limit(at, next(p for p in (crowd(conf, n) for n in range(290, 420)) if peak(*p) == most + 1), conf, ref=at, runs=((3, 0), (1, 0)))
+        else:
+            right(*at, conf, runs=((3, 0), (1, 0)))
 
 
 def group_ring():
@@ -441,9 +460,11 @@ def group_rereads():
 
 
 def group_start():
-    """a run after one with held inputs, and one of the writes that start it is lost: an error, or everything is right. Those of
-    the registers are seen before the start, or the run would go on for the cycles, or with the inputs, of the one before"""
-    doc, istr = next((d, i) for n, d, i in chip.small() if n == 'sum of the inputs')
+    """a run after one with held inputs and another mask, and one of the accesses that start it is lost. The writes of the registers are looked at
+    before the start, or the run would go on for the cycles, or with the inputs or the mask, of the one before; without the start nothing moves.
+    A look that is lost is looked at again, and nobody knows"""
+    circuits = (programs.circuit(seed, SMALL, False) for seed in range(100))
+    _name, doc, istr, *_ = next(x for x in circuits if x and x[1]['F'] == 1 and x[1]['Rn'] == carica4.RN and x[1]['ingressi'] and x[1]['condizioni'])
     S, said = chip.sequences, []
 
     def fresh(x):                                                   # the bench gives the inputs from the cycle where the machine is
@@ -451,27 +472,31 @@ def group_start():
         for y in (x.s.b.failed, x.s.b.err_in, x.s.b.err_out, x.s.b.too_wide):
             y.clear()
         x.s.b.next_cycle = x.s.ref.j
-    for lost in range(4):
-        with Room(dict(doc, W=64), istr, SMALL) as x:
-            x.s.run(3, S.HELD)
+    for kind, lost in ((1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 1), (2, 2)):
+        with Room(doc, istr, SMALL) as x:
+            x.s.run(3, S.HELD, 1)
             fresh(x)
             x.s.check_same()
-            x.m.lose(1, 0, lost)
+            before = L.fnxrt_error(x.s.rt.r).decode()               # it stays there until the next error
+            x.m.lose(kind, 0, lost)
             try:
-                x.s.run(4, S.STREAMING)
+                x.s.run(4, S.STREAMING, 0)
                 x.s.check_same()
                 why = ''
             except (AssertionError, KeyError, lib.LibError) as e:     # KeyError: the run has stopped before what the bench has given
                 why = L.fnxrt_error(x.s.rt.r).decode()
-                assert why, f'write {lost} of a start lost, and no error: {type(e).__name__} {e}'
+                assert why and why != before, f'access {kind} {lost} of a start lost, and no error: {type(e).__name__} {e}'
             n, where = x.m.found()
-            assert n == 1, f'{n} writes lost'
-            assert lost not in (0, 2) or 'after writing' in why, f'the {where} lost, and nobody has read it again: {why or "no error"}'       # N, and the held inputs
+            assert n == 1, f'{n} accesses lost'
+            if kind == 2:
+                assert not why and where.startswith('read of 0x'), f'the {where} lost, and it was enough to look again: {why}'
+            else:
+                assert ('after writing' if lost < 3 else 'nothing moves') in why, f'the {where} lost: {why or "no error"}'
             said.append(f'{where}: {why or "all is right"}')
             if why:
                 x.s.load()
             fresh(x)
-            x.s.run(4, S.STREAMING)
+            x.s.run(4, S.STREAMING, 0)
             x.s.check_same()
     print('  ', *said, sep='\n   ')
 

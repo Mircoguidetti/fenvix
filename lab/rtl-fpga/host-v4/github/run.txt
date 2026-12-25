@@ -1,5 +1,5 @@
 # one command of tests/ for each machine; the machines start when this file changes. "E2": on the circuit of commit b1b6b9a1, with one clock;
-# the others on the circuit of this checkout, half of the time with a queue of XSENDs of 256 places and not 512
+# the others on the circuit of this checkout; two sequences in five with a queue of XSENDs of 256 places, the others 512
 faults.py --part 0 6
 faults.py --part 1 6
 faults.py --part 2 6
