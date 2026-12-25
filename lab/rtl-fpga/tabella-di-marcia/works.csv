@@ -15,7 +15,10 @@ K1,0,0,EB,queue of the XSEND in LUTs (BRAM at 324 cores) and real memory mask: D
 M1,0,0,,lr10 with its memory and a program inside the engine: DONE 25/12 with all 97 cores at work (equal to Verilator in the engine model)
 LF,3,3,M1,faults of lr10 that no test sees: better tests before the final form (started 25/12)
 L1,1,0,A3 M1 LF,lr10 compiled in the final form and checked against the limits of the core
-L2,1.5,3,L1 EB K1 EG V1,synthesis at the size of lr10 (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
+FB,2,1,K1,fewer Block RAM for each core: built and tested in copies (started 25/12)
+FG,1,0,FB EG GA,fewer Block RAM: joined to the real files after the clock and never together with a graft of the memories; launch commands
+SY,1,1,FG V1,PROPOSED (Mirco decides): one synthesis with 324 cores before lr10 is compiled; never with the Verilator measure on; trouble = launched or read a day late (a second launch needs another yes and is not counted)
+L2,1.5,3,L1 EB K1 EG V1 SY,synthesis at the size of lr10 (Mirco launches) and gate 5.5x on paper; trouble = one fix and a second synthesis
 V1,4,2,S1 M1,Verilator measured by us on lr10 on a big rented CPU (2 days of wait for the launch (the yes is of 24/12) and 2 of work); never with a synthesis on
 T1,14,0.5,L2 V1,30 syntheses in blocks; trouble = wait for a yes
 T2,7,0,T1 H1,tests on 1 real FPGA

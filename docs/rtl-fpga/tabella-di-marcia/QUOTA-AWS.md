@@ -22,7 +22,7 @@ Niente ore accese a vuoto: ogni ora qui sotto misura qualcosa che manca.
 | **QR.** Nuova domanda ad AWS, con l'uso in mano | domanda verso il 05/01, risposta verso il 12/01 | le 192 | 0 € |
 | Scambio misurato su 8 FPGA | 16/01 | era già nel piano | 78 €, tetto 129 €, già approvata |
 
-Le 20 ore di Q2 non sono soldi in più: si anticipano dalle 60 ore già contate nella tappa 5. La sintesi sta nelle 5 già approvate (75 € in tutto): quella del core vecchio già fatta, la prova del 24/12, quella di lr10 e questa. Ne resta una di riserva, perché la seconda prova del core non serve: se ne serve una sesta, o si passano i 75 €, chiedo un altro sì (9-20 €). **In più c'è solo Q1.** Il sì alle ore va comunque chiesto adesso, perché la tappa 5 non è ancora approvata.
+Le 20 ore di Q2 non sono soldi in più: si anticipano dalle 60 ore già contate nella tappa 5. La sintesi sta nelle 5 già approvate (75 € in tutto): quella del core vecchio già fatta, la prova del 24/12, quella di lr10 e questa. Ne resta una di riserva, perché la seconda prova del core non serve. **Se Mirco dice sì alla sintesi a 324 core (proposta del 25/12), la riserva è quella**, e non ne restano altre se lr10 va rifatta. Se ne serve una sesta, o si passano i 75 €, chiedo un altro sì (9-20 €). **In più c'è solo Q1.** Il sì alle ore va comunque chiesto adesso, perché la tappa 5 non è ancora approvata.
 
 ## Cosa cambia nelle date
 | | Numero del 5,5× | Prodotto |

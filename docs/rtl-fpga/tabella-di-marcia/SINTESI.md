@@ -43,6 +43,9 @@ Totale stimato: circa 2.204 €, comprese le sintesi di prova (fino a 75 €). T
 - Si pagano a blocchi da 5. Dopo 10 ci si ferma a guardare la prova su una FPGA vera: se va male, le altre 20 non partono.
 - Un tuo sì per fase copre la fase fino al suo tetto.
 
+## Una decisione per te: la prossima sintesi
+**Proposta:** una sintesi sola, con 324 core, verso il 31/12 e prima di compilare lr10. Dice se 324 core stanno nella FPGA e a che velocità. Prima si finiscono due lavori gratis già partiti e la misura di Verilator. Costo tipico 8,43 €, massimo 17,40 € (stimati), dentro le 5 sintesi già approvate. Se poi taglia o circuito cambiano, se ne paga una in più, e per quella serve un altro sì se le 5 sono finite. Le date non cambiano, né con il sì né con il no, se il risultato arriva entro il 3 gennaio.
+
 ## gstack in ogni tappa
 Piano, costruzione, revisione, prova, consegna e bilancio, più un revisore esterno nuovo. Lancio e controllo dopo il lancio solo nella tappa 8.
 

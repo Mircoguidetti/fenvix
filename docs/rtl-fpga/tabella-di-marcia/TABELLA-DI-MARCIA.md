@@ -40,6 +40,14 @@ Le tappe 1-4 si sovrappongono: per questo la 3 e la 4 chiudono quasi insieme (l'
 - **Con intoppi va meglio:** lr10 già finito non fa più aspettare la misura di Verilator e la prova su una FPGA vera, che nel conto con intoppi erano sulla strada più lunga. Il lancio passa dal 21 al **15 aprile**, un giorno dentro i 4 mesi.
 - **Prima della sintesi di lr10** mancano ancora l'orologio più lento nei file veri (29/12), la misura di Verilator (29/12, se la lanci entro il 27) e lr10 compilato nella forma finale (03/01, STIMATI).
 
+**PROPOSTA, decide Mirco: una sintesi sola a 324 core, prima di compilare lr10** (`../lavori-lanciabili/CONTROLLO-25-12-k1-sintesi.md`). Non adesso: dopo due lavori gratis.
+- **Che cosa ci dice:** se 324 core stanno nella FPGA e a che clock. È la risposta che manca di più: per il 5,5× sulla carta servono 190-198 MHz con 324 core, se i programmi mandano i dati presto; se li mandano alla fine 244-251. Se Verilator va il 6% più veloce (non confermato) servono 201-210 invece di 190-198: per questo la sintesi chiede 210 (STIMATI).
+- **Prima servono:** la misura di Verilator finita; l'orologio più lento nei file veri (29/12) e un lavoro nuovo a 0 €, partito il 25/12, che riduce le Block RAM, le memorie piccole della FPGA: a 324 core dal 95% all'85%, con la logica dall'81% all'86-88% (Yosys, STIMATO per Vivado). In copia 27/12, o 28/12; nei file veri 30/12.
+- **Quando:** verso il 31/12, o il 02/01 (STIMATO). La seconda data conta due giorni di ritardo: uno perché Verilator finisce tardi, uno nella sintesi. Non conta un secondo lancio. La lancia Mirco; i comandi non ci sono ancora, li prepara quel lavoro.
+- **Costo:** tipico 8,43 €, massimo 17,40 € (STIMATI), dentro le 5 sintesi e i 75 € già approvati. Usa la sintesi di riserva: rilanciarla, o rifare quella di lr10 dopo un intoppo, chiede un altro sì.
+- **Cambia l'ordine del piano:** `PIANO-v4.md` compila prima lr10. Se poi taglia e circuito restano quelli, vale anche come sintesi di lr10 e se ne paga una in meno: allora il lancio potrebbe tornare al 6 marzo (STIMATO). Se cambiano, per esempio perché scegli la corsia (§6), se ne paga una in più.
+- **Le date non cambiano:** 7 marzo, e 15 aprile con intoppi, con il sì e con il no. Il lancio si sposta solo se il risultato arriva dopo il 3 gennaio.
+
 **Nella tappa 8, prima della vendita e non prima (deciso da Mirco il 24/12):**
 - rendere privati motore e compilatore; fino al lancio il repository resta pubblico;
 - sostituire KaHyPar (GPL 3, rischio alla consegna al cliente), dopo aver provato Mt-KaHyPar (MIT).
@@ -123,12 +131,13 @@ Ogni scelta fatta così è scritta come "deciso da Claude, da rivedere": puoi ca
 
 | Quando | Cosa | Costo STIMATO, tetto |
 | --- | --- | --- |
-| **Adesso** | sì a usare le 32 vCPU: corsa breve e circa 20 ore su una FPGA (`QUOTA-AWS.md`) | circa 48 €, tetto 73 €. Le 20 ore si tolgono dalla tappa 5; la sintesi che serve (9-20 €) è dentro le 5 già approvate; ne resta una di riserva |
+| **Adesso** | sì a usare le 32 vCPU: corsa breve e circa 20 ore su una FPGA (`QUOTA-AWS.md`) | circa 48 €, tetto 73 €. Le 20 ore si tolgono dalla tappa 5; la sintesi che serve (9-20 €) è dentro le 5 già approvate; ne resta una di riserva, che diventa la sintesi a 324 core se dici sì |
 | Verso il 5/01 | mandare ad AWS il testo pronto per le 192 | 0 € |
 | Se AWS dice ancora no | sì a chiedere 48, poi l'Oregon, poi un mese di supporto AWS | 0 € la domanda; misura con 2 FPGA 17,80 €; supporto 33 € |
 | Fatto il 24/12 | sintesi di prova del core v4 lanciata e raccolta. Il riporto nei file veri, che doveva venire prima di un'altra sintesi, è chiuso dal 25/12 | dentro le 5 già approvate |
 | Quando puoi | mandare il file intero della sintesi, che è sul tuo computer: dice qual è il filo più lento | 0 € |
-| **Entro il 27/12** | lanciare la misura di Verilator: il sì c'è dal 24/12, i comandi sono in `../verilator-lr10/COME-SI-LANCIA.md`. Serve prima della sintesi di lr10 | circa 12 €, tetto 22,39 € (nei totali qui sotto ne conto ancora 19) |
+| **Entro il 27/12** | lanciare la misura di Verilator: il sì c'è dal 24/12. Vale per i comandi di oggi (`../verilator-lr10/COME-SI-LANCIA.md`). Sono in arrivo comandi nuovi, con tutti i 97 core al lavoro: circa 1,20 € in più, stesso tetto, li approvi tu. Conviene aspettarli; se tardano, vanno bene quelli di oggi. Se ne lancia **uno solo**, se no si paga due volte. Serve prima della sintesi di lr10 | circa 12 €, tetto 22,39 € (nei totali qui sotto ne conto ancora 19) |
+| **Verso il 30/12** | **decidere:** sintesi a 324 core prima di compilare lr10 (§2, proposta), e lanciarla | 8,43 €, tetto 17,40 €, dentro le 5 già approvate |
 | Fine dicembre | sì a P2: un account AMD gratis, oppure AWS | 0 €, oppure 4-7 €, tetto 12 € |
 | Primi di gennaio | sì a riaprire stampa, fine del test e prove RISC-V sul modello | 0 € |
 | Primi di gennaio | la corsia (§6), poi lanciare la sintesi di lr10 | 9-20 €. Già approvata, dentro le 5 da 75 € in tutto; se i 75 € finiscono, o con la corsia, chiede un altro sì |
@@ -202,3 +211,4 @@ gstack 1.114.1.0 (commit 225af30), letto e seguito a mano; revisore esterno = un
 | 15, memorie da file e memorie grandi | – | 0 / 0 / 3 / 2 **PULITO** (`gstack/22`) | 0 / 0 / 0 / 2 **PULITO** | corretti tutti: prova di chiusura, velocità da misurare, l'innesto delle memorie grandi insieme a quelle da file, margini 11 e 33 giorni. Rilettura con un revisore nuovo: 0 / 0 / 0 / 2 **PULITO**, corretti |
 | 16, sintesi fatta e riporto di E2 | – | 0 / 0 / 1 / 5 **PULITO** (`gstack/23`) | 0 / 0 / 2 / 2 **PULITO** | corretti tutti: la velocità sulla carta conta anche la memoria di lr10, date superate, nessuna sintesi prima del riporto |
 | 17, aggiornamento del 25/12 | – | 0 / 0 / 1 / 4 **PULITO** (`gstack/24`) | 0 / 0 / 1 / 3 **PULITO** | corretti tutti: il sì a Verilator c'è già, che cosa manca prima della sintesi di lr10, margine delle memorie grandi 42 giorni |
+| 18, proposta della sintesi a 324 core | – | 0 / 0 / 1 / 3 **PULITO** (`gstack/25`) | 0 / 0 / 2 / 2, riletto 0 / 0 / 0 / 3 **PULITO** | corretti tutti: un lancio solo contato, condizione dei 190-198 MHz, comandi nuovi di Verilator, quando le date si spostano |
