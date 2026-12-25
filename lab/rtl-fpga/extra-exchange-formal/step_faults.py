@@ -7,6 +7,9 @@ from pathlib import Path
 import jobs as J
 
 HERE = Path(__file__).resolve().parent
+# where one question for all the properties takes too long: the inner property that the broken line should break
+HINTS = {("send-ind", "line-head"): "i_t_z1", ("send-ind", "h-lot"): "i_t_z1", ("send-ind", "cr-zero"): "i_t_z1", ("send-ind", "crc"): "i_t_z3",
+         ("send-ind", "cr-n"): "i_crn,i_cr_in,i_t_cm", ("send-ind", "aw-place"): "i_c1,i_tail"}
 
 
 def table(path):
@@ -15,7 +18,7 @@ def table(path):
 
 def one(job, f):
     t = time.time()
-    p = subprocess.run([sys.executable, "ind.py", job, "--fault", f["name"], "-j", "1", "-t", "300", "-s", "bitwuzla"], cwd=HERE, capture_output=True, text=True)
+    p = subprocess.run([sys.executable, "ind.py", job, "--fault", f["name"], "-j", "1", "-t", "300", "-s", "bitwuzla", "--hint", HINTS.get((job, f["name"]), "")], cwd=HERE, capture_output=True, text=True)
     seen = [x for x in p.stdout.splitlines() if x.startswith("SEEN")]
     return f, seen[0] if seen else [x for x in p.stdout.splitlines() if x.startswith("NOT SEEN")][0] if "NOT SEEN" in p.stdout else "UNKNOWN " + (p.stdout + p.stderr)[-80:].replace("\n", " "), time.time() - t
 

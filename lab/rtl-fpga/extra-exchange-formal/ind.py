@@ -130,7 +130,7 @@ def prove_with(a):
 
 def main():
     a = sys.argv[1:]
-    opt = {"-j": "4", "-k": "1", "-t": "600", "-1": "75", "-s": "yices,bitwuzla", "--show": "", "--fault": ""}
+    opt = {"-j": "4", "-k": "1", "-t": "600", "-1": "75", "-s": "yices,bitwuzla", "--show": "", "--fault": "", "--hint": ""}
     for o in opt:
         if o in a:
             i = a.index(o); opt[o] = a[i + 1]; del a[i:i + 2]
@@ -195,11 +195,12 @@ def main():
         assert target, f"no property {e}"
         with mp.get_context("spawn").Pool(1, guard) as pool:
             every, limit = sorted(x for v in groups.values() for x in v), int(opt["-t"])
-            ask = lambda name, ids, near: pool.apply(prove, [(smt2, top, k, opt["-s"], limit, name, ids, [], every, inner, [], near, None)])
-            for g in target:                    # the property meant for the fault
+            ask = lambda name, ids, near: pool.apply_async(prove, [(smt2, top, k, opt["-s"], limit, name, ids, [], every, inner, [], near, None)]).get(limit + 150)     # a worker that dies never answers
+            hint = [g for g in groups if opt["--hint"] and bare(g).split(".")[-1] in opt["--hint"].split(",")]
+            for g in target + hint:             # the property meant for the fault, then the inner one where it is likely to be seen
                 res = ask(g, wanted[g], ((), ()))
                 if res[1] == "NOT INDUCTIVE":
-                    print(f"SEEN by {g}"); return 0
+                    print(f"SEEN by {g}" + ("" if g in target else f", not by {'/'.join(target)}")); return 0
             res = ask(ANY, every, (every, []))  # else the proof breaks in what it rests on
             broken = sorted({bare(h) for h, i in full if str(i) in res[3].split(",")})
             print(f"SEEN by {' '.join(broken[:6])}, not by {'/'.join(target)}" if res[1] == "NOT INDUCTIVE" else f"NOT SEEN ({res[1]})")

@@ -1,4 +1,24 @@
 fault	must be seen by	result	seconds
+send-ind--accept	a_accept	SEEN by a_self i_x, not by a_accept	255
 send-ind--aw-4k	a_aw_4k	SEEN by a_aw_4k	126
 send-ind--aw-known	a_aw_known	SEEN by i_y1, not by a_aw_known	189
+send-ind--aw-place	a_aw_place	SEEN by i_c1, not by a_aw_place	82
+send-ind--aw-ring	a_aw_ring	SEEN by a_aw_ring	126
+send-ind--bell-tail	a_bell_tail	SEEN by i_told, not by a_bell_tail	236
+send-ind--cr-n	a_cr_n	SEEN by i_cr_in, not by a_cr_n	72
+send-ind--cr-value	a_cr_value	SEEN by cm_v.i_t_cmv, not by a_cr_value	132
+send-ind--cr-zero	a_cr_zero	SEEN by i_t_z1, not by a_cr_zero	61
+send-ind--crc	a_crc	SEEN by i_t_z3, not by a_crc	95
+send-ind--e-lot	a_e_lot	SEEN by a_e_lot	33
+send-ind--e-off	a_e_off	SEEN by a_e_off	36
+send-ind--h-fixed	a_h_fixed	SEEN by i_h1, not by a_h_fixed	204
+send-ind--h-lot	a_h_lot	NOT SEEN (unknown)	331
+send-ind--h-zero	a_h_zero	SEEN by i_h1, not by a_h_zero	103
+send-ind--idle	a_idle	SEEN by a_idle	85
+send-ind--idle-lines	a_idle_lines	SEEN by a_idle_lines	45
+send-ind--line-data	a_line_data	SEEN by i_front_f i_link_g, not by a_line_data	182
+send-ind--line-head	a_line_head	SEEN by i_t_z1, not by a_line_head	71
+send-ind--line-last	a_line_last	SEEN by i_in_y1 i_link_y1, not by a_line_last	158
+send-ind--self	a_self	SEEN by a_self	36
+send-ind--self-d	a_self_d	SEEN by a_self_d	33
 send-ind--w-last	a_w_last	SEEN by i_front i_front_f i_s, not by a_w_last	161
