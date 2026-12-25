@@ -1,6 +1,6 @@
-# Prova formale dello scambio fra FPGA: risultati (24/12/2026, lavoro in corso)
+# Prova formale dello scambio fra FPGA: risultati (24-25/12/2026)
 
-**Nello scambio finora no: nessun errore trovato. Nella consegna del core sì: un errore vero, di gravità BASSA** (un reset troppo corto, qui sotto in "Errori"). I moduli finiti sono provati per sempre, cioè per qualunque numero di cicli, con le ipotesi scritte sotto. Il lavoro non è finito: la tabella dice che cosa manca.
+**No, nello scambio non ho trovato errori. Sì, nella consegna del core ce n'è uno vero, di gravità BASSA** (un reset troppo corto, qui sotto in "Errori"). I quattro moduli dello scambio sono provati per sempre, cioè per qualunque numero di cicli, con le ipotesi scritte sotto. Tre limiti da sapere subito: `fnxs_receive` è provato con 8 letture in volo invece di 24; "non si blocca" di `fnxs_send` e `fnxs_receive` è solo simulato; i tre moduli del core sono provati solo per pochi cicli.
 
 Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio-pcim/SCAMBIO.md`. Prove e comandi: `lab/rtl-fpga/extra-exchange-formal/`. Spesa: 0 €. Tutti i numeri qui sotto sono MISURATI.
 
@@ -18,9 +18,9 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | `fnxs_send` | regola AXI4: il primo dato si offre anche se il bus non prende mai l'indirizzo (provato sul primo campanello dopo l'accensione) | nessuna violazione | 30 cicli dal reset | originale, misure vere |
 | `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | provato: 170 proprietà su 170, in un giro unico da zero sul file finale | per sempre | originale, con **8 letture in volo invece di 24** (parametro `NID` del modulo) |
 | `fnxs_receive` | nessuna riga esce due volte; crediti dati quanti ne dice la testata e non di più; errori 2, 5 e 6 segnalati quando servono; contatori | provato: 15 proprietà su 15 | per sempre | come sopra |
-| `fnxs_receive` | le stesse, con le 24 letture vere | in coda | | originale, misure vere |
+| `fnxs_receive` | le stesse, con le 24 letture vere | prova iniziata e non finita: 100 blocchi di proprietà passano, ne restano centinaia | non provato | originale, misure vere |
 | `fnxs_send` | non si blocca: 1-3 lotti da 1-3 righe e 2 crediti verso 2 partecipanti, con un anello da 4 righe che si riempie; tutto esce e viene annunciato entro 122 cicli | 200.000 corse a caso in Verilator, tutte in tempo (la più lenta: ciclo 119) | non è una prova formale | originale |
-| `fnxs_receive` | non si blocca: 0-2 messaggi da 0-2 righe da 2 partecipanti, visibili in momenti qualunque nei primi 31 cicli, con riletture; tutto esce entro 101 cicli | 200.000 corse a caso in Verilator, tutte in tempo (la più lenta: ciclo @SLOW@) | non è una prova formale | originale, 24 letture vere |
+| `fnxs_receive` | non si blocca: 0-2 messaggi da 0-2 righe da 2 partecipanti, visibili in momenti qualunque nei primi 31 cicli, con riletture; tutto esce entro 101 cicli | 200.000 corse a caso in Verilator, tutte in tempo (la più lenta: ciclo 85) | non è una prova formale | originale, 24 letture vere |
 | `fnx4_raccolta` | parole giuste al posto giusto, lotti interi, in ordine, una volta sola | nessuna violazione | @RAC@ | originale, misure piccole |
 | `fnx4_consegna` | righe nuove dentro, vecchie buttate; parole e crediti giusti; solo le scritture dovute | nessuna violazione (con reset di 3 cicli) | @CON@ | originale, misure piccole |
 | `fnx4_passo` | cicli in ordine, scadenze, crediti, pausa, fermata, fine | nessuna violazione | @PAS@ | originale, misure piccole |
@@ -82,6 +82,7 @@ Se una di queste non è vera nella macchina reale, la prova non vale per quel ca
 3. I registri di configurazione scritti dopo lo spegnimento ma prima di `stopped` sono accettati, mentre sul bus possono ancora uscire campanelli che usano numero e sessione. L'ordine della regola 7 del contratto lo evita già. Soluzione, se si vuole più sicurezza: rifiutare la scrittura finché `stopped` è 0.
 
 ## Che cosa non è provato
+- **`fnxs_receive` con le 24 letture vere.** La prova passa con 8 (il codice è lo stesso, cambia un parametro). Con 24 le domande sono centinaia in più e non è finita. Con 24 il modulo è solo simulato (1,2 milioni di cicli, nessuna violazione). Come arrivarci: `ind.py recv-ind`, da lasciare girare da solo per molte ore; riparte da dov'era se resta sulla stessa macchina.
 - I due moduli insieme, con la memoria in mezzo: ognuno è provato da solo, e le ipotesi dell'uno sono proprietà dell'altro, ma non c'è una prova formale unica di tutta la catena. Insieme sono solo simulati ("Le prove non sono vuote").
 - Il guscio `exchange_shell` intero, il collegamento vero con AWS, i tempi del circuito.
 - Il CRC non prende tutti gli errori possibili (32 bit): è provato che è calcolato e controllato bene, non che nessuna riga sbagliata possa mai avere lo stesso CRC.

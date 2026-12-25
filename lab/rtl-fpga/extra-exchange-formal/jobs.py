@@ -239,17 +239,17 @@ C4 = "core-v4/rtl/"
 RAC = dict(top="raccolta_props", files=[C4 + "fnx4_raccolta.sv", P + "raccolta_props.sv"], read="read_slang --threads 1 --top raccolta_props")
 job("raccolta-bmc", **RAC, mode="bmc", depth=30, engine="abc bmc3", timeout=1800)
 job("raccolta-ctl", **RAC, without=["a_word", "a_k", "a_stable"], mode="bmc", depth=40, engine="abc bmc3", timeout=1800)      # apart from the data: deeper
-job("raccolta-data", **RAC, only=["a_word", "a_k", "a_stable"], mode="bmc", depth=40, engine="abc bmc3", timeout=1800)
+job("raccolta-data", **RAC, only=["a_word", "a_k", "a_stable"], mode="bmc", depth=20, engine="smtbmc --nopresat bitwuzla", timeout=2700)
 job("raccolta-cover", **RAC, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 CON = dict(top="consegna_props", files=[C4 + "fnx4_consegna.sv", P + "consegna_props.sv"], read="read_slang --threads 1 --top consegna_props")
 job("consegna-bmc", **CON, mode="bmc", depth=30, engine="abc bmc3", timeout=1800)
 job("consegna-ctl", **CON, without=["a_word", "a_stop"], mode="bmc", depth=40, engine="abc bmc3", timeout=1800)      # apart from the data: deeper
-job("consegna-data", **CON, only=["a_word", "a_stop"], mode="bmc", depth=40, engine="abc bmc3", timeout=1800)
+job("consegna-data", **CON, only=["a_word", "a_stop"], mode="bmc", depth=20, engine="smtbmc --nopresat bitwuzla", timeout=2700)
 job("consegna-cover", **CON, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 PAS = dict(top="passo_props", files=[C4 + "fnx4_passo.sv", P + "passo_props.sv"], read="read_slang --threads 1 --top passo_props")
 job("passo-bmc", **PAS, mode="bmc", depth=60, engine="abc bmc3", timeout=1800)
 for _p in ['a_state', 'a_order', 'a_arrived', 'a_credit', 'a_pause', 'a_fine', 'a_close', 'a_word', 'a_end', 'a_drained', 'a_ap', 'a_ready', 'a_active']:
-    job(f"passo-prove-{_p}", **PAS, only=[_p], mode="prove", depth=0, engine=PDR, timeout=600)       # for any number of cycles, one by one
+    job(f"passo-prove-{_p}", **PAS, only=[_p], mode="prove", depth=0, engine=PDR, timeout=400)       # for any number of cycles, one by one
 job("passo-cover", **PAS, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine="smtbmc yices", timeout=3600)
 
 # faults of the three modules of the core v4: (job, file, [(name, text, broken text, property, depth)])

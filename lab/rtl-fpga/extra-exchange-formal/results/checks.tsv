@@ -1,10 +1,11 @@
 name	mode	depth	engine	status	seconds	note
 consegna-cover	cover	30	smtbmc bitwuzla	PASS	24.2	
+consegna-ctl	bmc	40	abc bmc3	TIMEOUT	1802.0	 last step 14
 exchange-ind-cover	cover	24	smtbmc bitwuzla	PASS	3.6	
 passo-cover	cover	30	smtbmc yices	PASS	35.0	
-passo-prove-a_order	prove	0	abc pdr	PASS	279.3	
-passo-prove-a_state	prove	0	abc pdr	PASS	5.4	
 raccolta-cover	cover	30	smtbmc bitwuzla	PASS	11.7	
+raccolta-ctl	bmc	40	abc bmc3	TIMEOUT	1801.9	 last step 24
+raccolta-data	bmc	40	abc bmc3	TIMEOUT	1802.0	 last step 12
 send-again	prove	2	smtbmc bitwuzla	PASS	5.2	
 send-ev	prove	4	smtbmc bitwuzla	PASS	12.1	
 send-w-cover	cover	30	smtbmc bitwuzla	PASS	33.7	
