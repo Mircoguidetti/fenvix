@@ -25,7 +25,8 @@ from chip import L, Port, carica4, lib, u32, u64  # noqa: E402
 NOW = os.path.join(chip.programs.BUILD, f'runs-{os.getpid()}-')
 TROUBLES = {1: (lib.ETIMEOUT, 'nothing moves'), 2: (lib.EMACHINE, 'arrives twice'), 3: (lib.EMACHINE, 'it is of run'), 4: (lib.EMACHINE, 'not in the program'),
             5: (lib.EMACHINE, 'not in the program'), 6: (lib.EMACHINE, 'cannot be'), 7: (lib.EMACHINE, 'nobody has spent'), 8: (lib.EMACHINE, 'errors'),
-            9: (lib.EMACHINE, 'the transport has an error'), 10: (lib.EMACHINE, 'cannot be')}
+            9: (lib.EMACHINE, 'the transport has an error'), 10: (lib.EMACHINE, 'cannot be'),
+            11: (lib.EMACHINE, 'cannot be|goes on after|the run ends at|nothing moves')}
 
 
 def model():
@@ -65,7 +66,7 @@ class Machine:
         port = Port()
         SO.model_port(self.m, C.byref(port))
         self.v = C.c_void_p()
-        assert L.fnx_v4_open(C.byref(self.v), C.byref(port), chip.Options(wait_ns, r.choice([100, 1000, 20000]))) == 0
+        assert L.fnx_v4_open(C.byref(self.v), C.byref(port), C.byref(chip.Options(wait_ns, r.choice([100, 1000, 20000])))) == 0
         self.backend = lib.Backend()
         L.fnx_v4_backend(self.v, C.byref(self.backend))
         self.lengths = Lengths(self.m)
@@ -93,6 +94,10 @@ class Machine:
     @property
     def calls(self):
         return SO.model_calls(self.m)
+
+    @property
+    def resets(self):
+        return SO.model_resets(self.m)
 
     def same(self, ref):
         t = C.create_string_buffer(300)
@@ -138,11 +143,13 @@ def sequence(seed, steps):
                     for i in range(steps):
                         if r.random() < .2:
                             machine.new_pace()
+                        if not p.streams and not s.broken and r.random() < .1:
+                            s.run(r.randint(100, 200), chip.sequences.STREAMING)          # nothing but the host itself limits the groups
                         if i % 6 == 5 and r.random() < .5:
                             s.bench_errors()
                         if r.random() < .04:
-                            kind = r.choice([k for k in TROUBLES if k != 7 or p.streams])
-                            s.trouble(kind, r.randint(1, 12), {TROUBLES[kind][0]}, TROUBLES[kind][1])
+                            kind = r.choice([k for k in TROUBLES if (k != 7 or p.streams) and (k != 11 or p.conditions)])
+                            s.trouble(kind, r.randint(1, 12), {TROUBLES[kind][0], *([lib.ETIMEOUT] if kind == 11 else [])}, TROUBLES[kind][1], (1 << len(p.conditions)) - 1 if kind == 11 else 0)
                         else:
                             s.step()
                     tally.update(s.tally)

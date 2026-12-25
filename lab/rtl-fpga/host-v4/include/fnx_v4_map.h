@@ -45,6 +45,7 @@ enum {
 #define V4_CL_VERSION_1 1u
 #define V4_CL_ALL_ERRORS 0x1Fu
 enum { V4_CL_READ = 0, V4_CL_WRITE = 1 };                                                      /* V4_CL_COMMAND */
+enum { V4_X_REREADS = 22 };     /* registers of the exchange that fnxs_host.h does not name */
 #define V4_DMA_BYTES 8u         /* DMA address of a word: 8 * address */
 #define V4_DMA_MOST 8192u       /* most bytes in one call */
 #endif

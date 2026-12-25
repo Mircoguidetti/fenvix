@@ -9,6 +9,7 @@ import copy
 import ctypes as C
 import hashlib
 import os
+import re
 import struct
 import sys
 
@@ -33,8 +34,8 @@ class Options(C.Structure):
 
 
 L = lib.L
-L.fnx_v4_open.argtypes = [C.POINTER(C.c_void_p), C.POINTER(Port), C.POINTER(Options)]
-L.fnx_v4_backend.argtypes = [C.c_void_p, C.POINTER(lib.Backend)]
+L.fnx_v4_open.argtypes = [C.c_void_p] * 3
+L.fnx_v4_backend.argtypes = [C.c_void_p] * 2
 L.fnx_v4_close.argtypes = [C.c_void_p]
 L.v4_test_run_number.argtypes = [C.c_void_p, C.c_uint16]
 
@@ -68,15 +69,24 @@ def small():
     out.append(('two counters', *prove_v4.doc_a_mano({Z: [(0, I('ADD', rd=600, a=600, b=K))], (1, 1): [(3, I('SUB', rd=602, a=602, b=K))]}, **dict(par, registri=two, F=2))))
     inp = dict(ingressi=dict(i=dict(w=16)), lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=2, voci=[dict(ingresso=['i', 0], posti=[[0, 5]])])])
     out.append(('sum of the inputs', *prove_v4.doc_a_mano({Z: [(2, I('XRCV', rd=700, posto=5)), (6, I('ADD', rd=600, a=600, b=700))]}, **par, **inp)))
+    wide = dict(ingressi=dict(i=dict(w=40)), registri=dict(q=dict(w=48, padrone=[[0, 0, 600 + n] for n in range(3)], copie=[])),
+                lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=2, voci=[dict(ingresso=['i', n], posti=[[0, 5 + n]]) for n in range(3)]),
+                       dict(tipo='uscita', da=0, a='host', voci=[dict(casella=n, uscita=['o', n]) for n in range(3)])],
+                uscite=dict(o=dict(w=48, parole=[[0, 0, 610 + n] for n in range(3)])))
+    out.append(('wide input and output', *prove_v4.doc_a_mano({Z: [(t + n, x(n)) for t, x in (
+        (2, lambda n: I('XRCV', rd=700 + n, posto=5 + n)), (6, lambda n: I('ADD', rd=600 + n, a=600 + n, b=700 + n)), (9, lambda n: I('ADD', rd=610 + n, a=700 + n, b=K)),
+        (15, lambda n: I('XSEND', slot=n, a=610 + n)))
+        for n in range(3)]}, **dict(par, vcpl=80, **wide))))
+    large = dict(memorie=dict(m=dict(fpga=0, core=0, base=300, w=16, parole_per_voce=1, profondita=1500)), W=2048)
+    out.append(('large memory', *prove_v4.doc_a_mano({Z: [(0, I('ADD', rd=600, a=600, b=K))]}, **dict(par, **large))))
     return out
 
 
-def life(seed, r):
+def life(seed, r, confs=programs.CONF, kinds=('circuit', 'circuit', 'ahead', 'ahead', 'dense', 'dense', 'silent', 'mute', 'small')):
     """(name, document, instructions, sizes, circuit or None) of a program to run"""
-    C_ = programs.CONF
     while True:
-        conf = r.choice(C_)
-        kind = r.choice(['circuit', 'circuit', 'ahead', 'ahead', 'dense', 'dense', 'silent', 'mute', 'small'])
+        conf = r.choice(confs)
+        kind = r.choice(kinds)
         cir = None
         try:
             if kind == 'small':
@@ -213,6 +223,18 @@ class Reference:
 
 
 # ---------------------------------------------------------------------------------------------- the sequences
+class Bench(sequences.Bench):
+    def structure(self, mode):
+        self.first = None
+        return super().structure(mode)
+
+    def inputs(self, k, val):
+        self.first = k if self.first is None else self.first
+        near = self.first if self.next_outputs is None else self.next_outputs
+        assert k - near <= 64 or not self.use_outputs, f'asked for cycle {k}, the next one to deliver is {near}'
+        return super().inputs(k, val)
+
+
 class Scenario(sequences.Scenario):
     """`machine`: check() raises if something is wrong underneath; calls, lengths as in `fake.FakeMachine`; program(p): the next program;
     v: the fnx_v4; same(ref): text of the first word that is not that of the reference, or ''"""
@@ -226,7 +248,7 @@ class Scenario(sequences.Scenario):
         machine.program(program)
         try:
             self.ref = Reference(program, machine.so)
-            self.b = sequences.Bench(program, seed + 2)
+            self.b = Bench(program, seed + 2)
             self.ref.mode = lambda: self.b.mode
             self.exact = True                                   # the registers without a name are those of the reference too
             self.rt.load()
@@ -278,7 +300,7 @@ class Scenario(sequences.Scenario):
         self.tally['far away'] += 1
         self.check_same()
 
-    def trouble(self, kind, countdown, codes, text=''):
+    def trouble(self, kind, countdown, codes, text='', mask=0):
         """something goes wrong in the middle of a long run: the library says so, and after a load everything is right"""
         if self.broken:
             self.load()
@@ -290,14 +312,16 @@ class Scenario(sequences.Scenario):
         self.b.next_cycle = self.ref.j
         s = self.b.structure(self.r.choice([sequences.STREAMING, sequences.REACTIVE]))
         self.f.trouble(kind, countdown)
-        code, *_ = self.rt.run(self.r.randint(20, 60), 0, s)
+        code, *_ = self.rt.run(self.r.randint(20, 60), mask, s)
         why, fired = L.fnxrt_error(self.rt.r).decode(), self.f.fired()
         self.f.trouble(0, 0)
-        assert bool(fired) == bool(code), f'trouble {kind}: {"it happened" if fired else "it did not happen"}, the run says {code} {why}'
-        assert code in codes or not fired, f'trouble {kind}: code {code}, {why}'
-        assert text in why or not fired, why
+        assert fired == 'perhaps' or bool(fired) == bool(code), f'trouble {kind}: {"it happened" if fired else "it did not happen"}, the run says {code} {why}'
+        assert code in codes or not fired or not code, f'trouble {kind}: code {code}, {why}'
+        assert re.search(text, why) or not fired or not code, why
         self.tally['trouble', kind if fired else 0, code] += 1
         if code:
             assert self.rt.run(1)[0] == lib.ESTATE, 'a run after an error, without a load'
+        before = self.f.resets
         self.load()
+        assert fired == 'perhaps' or self.f.resets - before == bool(code), f'{self.f.resets - before} resets to load again after code {code}'
         self.check_same()

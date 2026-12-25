@@ -15,16 +15,23 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`. Contract: `docs/rtl-fpga/isa
 | `src/places.c` | where a word of a register is at cycle k, and in which mailboxes |
 | `src/run.c` | start, inputs, outputs, credits, stop, timeouts |
 | `src/backend.c` | the functions of `runtime-host/include/fnx_backend.h` |
-| `machines/` | the machines of the tests |
+| `src/cl.c`, `src/aws.c`, `include/fnx_cl.h` | the port towards the real CL: BAR0, DMA, rings, reset |
+| `machines/model.cpp` | test machine: the C++ model of the core behind the port, with journeys at random and things that go wrong |
+| `machines/cl.cpp`, `tests/circuit.py` | test machine: the whole CL in Verilator under `cl.c` and `aws.c` as they are |
+| `tests/chip.py` | names, reference and actions for the random sequences |
 
 ## Tests
 
     make                                        # build/tests.so, build/tests-asan.so
     python3 src/make_isa_table.py --check
     python3 tests/loader.py                     # test 1: ours against the Python loader
+    python3 tests/runs.py                       # test 2: random sequences on the C++ model of the core, 1-3 FPGAs
+    python3 tests/pico.py                       # test 5: PicoRV32, its whole firmware on the model
+    python3 tests/faults.py                     # test 7: errors put in a copy of our sources, one at a time: all must be seen
 
 With the sanitizers: `FNXRT_LIB=$PWD/build/tests-asan.so LD_PRELOAD="$(gcc -print-file-name=libasan.so) $(gcc -print-file-name=libubsan.so)"
 PYTHONMALLOC=malloc ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1 python3 tests/loader.py --programs 3 --broken 600`.
+For `runs.py` also `HOST_V4_MODEL=$PWD/build/model-asan.so`. Before `pico.py`: `source /home/claude/strumenti/ambiente.sh` (`installa.sh`).
 Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).
 
 ## Where our loader is stricter than the Python one

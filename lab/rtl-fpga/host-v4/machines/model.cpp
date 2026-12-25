@@ -15,7 +15,7 @@
 
 namespace {
 
-enum Trouble { NONE, LOST, TWICE, OLD_RUN, NO_SUCH_BATCH, ROWS, FAR, EXTRA_CREDIT, ERROR_BIT, TRANSPORT, PAST_THE_END };
+enum Trouble { NONE, LOST, TWICE, OLD_RUN, NO_SUCH_BATCH, ROWS, FAR, EXTRA_CREDIT, ERROR_BIT, TRANSPORT, PAST_THE_END, STOP_WORD };
 
 struct Message { uint64_t at; uint16_t lot, run; uint32_t k; std::vector<uint16_t> d; int batch; };
 struct Credit { uint64_t at; int batch; };
@@ -111,13 +111,18 @@ struct Machine {
 
     // ---- journeys
     uint64_t arrival(uint64_t after) { return std::max(after, time + 1 + upto(delay)); }
+    // a word of the conditions that does not stop the FPGAs, of a cycle that has others after it
+    bool not_the_last(const Lotto &b, const Message &x) const {
+        const Chip &y = c[b.da];
+        return b.tipo == FERMATA && y.reg[V4_R_MASK] && !(x.d[0] & y.reg[V4_R_MASK]) && x.k - (y.j - y.done) + 1 < y.reg[V4_R_N];
+    }
     void depart(int i, uint16_t run, uint32_t k, std::vector<uint16_t> d) {
         const Lotto &b = m->lotti[i];
         Message x{arrival(way[i].empty() ? 0 : way[i].back().at), (uint16_t)b.loc_a, run, k, std::move(d), i};
         flying[i]++;
         if (b.a >= 0) return way[i].push_back(std::move(x));
         x.lot = (uint16_t)i;
-        if (trouble != NONE && --countdown <= 0) {
+        if (trouble != NONE && --countdown <= 0 && (trouble != STOP_WORD || not_the_last(b, x))) {
             const int what = trouble;
             fired = trouble;
             trouble = NONE;
@@ -134,6 +139,7 @@ struct Machine {
                 break;
             case ERROR_BIT: c[b.da].errors |= 1u << (1 + upto(7)); break;
             case TRANSPORT: fired = -TRANSPORT; break;
+            case STOP_WORD: x.d[0] |= (uint16_t)c[b.da].reg[V4_R_MASK]; break;
             }
         }
         way[i].push_back(std::move(x));
@@ -453,20 +459,29 @@ long model_lengths(Machine *m, uint32_t *out, long most) {      // the N of the 
     m->lengths.clear();
     return n;
 }
-// is every register, word of memory and place of a mailbox the same as in the reference? The text says the first one that is not. Not the
-// mailboxes of the inputs: those of a cycle that will not be may have entered
+// Is a core the same as in the reference? The text says the first thing that is not. `x`: its registers {C, V}, its memory, its mailbox, one
+// after the other. Not the mailboxes of the inputs: those of a cycle that will not be may have entered
+int model_core(void *reference, int f, int c, const uint64_t *x, char *text, size_t n) {
+    Modello &b = *(Modello *)reference;
+    std::vector<bool> input(b.CP);
+    for (auto &l : b.lotti) if (l.tipo == INGRESSO && l.a == f) for (auto &y : l.voci) for (auto &z : y.posti) if (z.first == c) input[z.second] = true;
+    for (int r = 0; r < R; r++, x++)
+        if (*x != ((uint64_t)b.f[f].C[c][r] << 16 | b.f[f].V[c][r]))
+            return snprintf(text, n, "FPGA %d core %d register %d: %lx, not %x", f, c, r, (unsigned long)*x, b.f[f].C[c][r] << 16 | b.f[f].V[c][r]), 0;
+    for (int q = 0; q < b.W; q++, x++) if (*x != b.f[f].M[c][q]) return snprintf(text, n, "FPGA %d core %d memory %d", f, c, q), 0;
+    for (int q = 0; q < 2 * b.CP; q++, x++) if (!input[q / 2] && *x != b.f[f].K[c][q]) return snprintf(text, n, "FPGA %d core %d mailbox %d.%d", f, c, q / 2, q & 1), 0;
+    return 1;
+}
 int model_same(Machine *m, void *reference, char *text, size_t n) {
     Modello &a = *m->m, &b = *(Modello *)reference;
-    std::vector<std::vector<bool>> input(a.F, std::vector<bool>(a.NC * a.CP));
-    for (auto &x : a.lotti) if (x.tipo == INGRESSO) for (auto &y : x.voci) for (auto &z : y.posti) input[x.a][z.first * a.CP + z.second] = true;
     for (int f = 0; f < a.F; f++) {
         if (m->c[f].j != b.j) return snprintf(text, n, "FPGA %d is at cycle %u, not %u", f, m->c[f].j, b.j), 0;
         for (int c = 0; c < a.NC; c++) {
-            for (int r = 0; r < R; r++)
-                if (a.f[f].V[c][r] != b.f[f].V[c][r] || a.f[f].C[c][r] != b.f[f].C[c][r])
-                    return snprintf(text, n, "FPGA %d core %d register %d: %x/%d, not %x/%d", f, c, r, a.f[f].V[c][r], a.f[f].C[c][r], b.f[f].V[c][r], b.f[f].C[c][r]), 0;
-            for (int q = 0; q < a.W; q++) if (a.f[f].M[c][q] != b.f[f].M[c][q]) return snprintf(text, n, "FPGA %d core %d memory %d", f, c, q), 0;
-            for (int q = 0; q < 2 * a.CP; q++) if (!input[f][c * a.CP + q / 2] && a.f[f].K[c][q] != b.f[f].K[c][q]) return snprintf(text, n, "FPGA %d core %d mailbox %d.%d", f, c, q / 2, q & 1), 0;
+            std::vector<uint64_t> x;
+            for (int r = 0; r < R; r++) x.push_back((uint64_t)a.f[f].C[c][r] << 16 | a.f[f].V[c][r]);
+            x.insert(x.end(), a.f[f].M[c].begin(), a.f[f].M[c].end());
+            x.insert(x.end(), a.f[f].K[c].begin(), a.f[f].K[c].end());
+            if (!model_core(reference, f, c, x.data(), text, n)) return 0;
         }
     }
     return 1;

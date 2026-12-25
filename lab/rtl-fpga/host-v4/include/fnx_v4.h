@@ -1,11 +1,12 @@
 /* The host program of the v4 core: it loads a compiled ISA v4 program (V = 1) in 1-8 FPGAs and runs it. It is a backend of the library
  * in runtime-host/, which has the names, the snapshots and the test bench. Order of use:
  *
- *   fnx_cl_open(&port, ...)        the real CL (or another port: include/fnx_port.h). FIRST of all: it locks in RAM all the memory of the process
+ *   fnx_cl_open(&cl, ...), fnx_cl_port(cl, &port)       the real CL (fnx_cl.h), or another port (fnx_port.h). FIRST of all: it locks in RAM all
+ *                                                       the memory of the process
  *   fnx_v4_open(&v, &port, ...)
  *   fnx_v4_backend(v, &backend)
  *   fnxrt_open(&rt, "program", &backend), fnxrt_load(rt), fnxrt_run(rt, ...), ..., fnxrt_close(rt)
- *   fnx_v4_close(v), fnx_cl_close(&port)
+ *   fnx_v4_close(v), fnx_cl_close(cl, ...)
  *
  * One program at a time. To change program: fnxrt_close, then fnxrt_open with the same backend. */
 #ifndef FNX_V4_H
