@@ -23,6 +23,8 @@ for n in $(cut -d, -f2 "$M" | grep -E '^[0-9]+$' | sort -nu); do
           if (i == 1 && j < 3) continue       # estimates of today are against 19.96
           printf "%d | %s %.3f | %s | %s | %.2f-%.2f | %.2f-%.2f\n", n, c == 12 ? "cpu" : "work", u, i == 1 ? "9.27" : "19.96", k, low(less(t, f), u), high(less(t, f), u), low(less(tl, fl), uh), high(less(tl, fl), uh)
           if (k == 5.5 && c == 12) {b = less(t, f); T = V / k * (1 + ops / 2416819) * 1.15 + road; most = (V + b) / 4 - T; if (most < b) most = (V - 4 * T) / 3
-            printf "%d | UVM can cost up to %.2f | %s | 5.5\n", n, most < 0 ? 0 : most, i == 1 ? "9.27" : "19.96"}}}' "$M"
+            printf "%d | UVM can cost up to %.2f | %s | 5.5\n", n, most < 0 ? 0 : most, i == 1 ? "9.27" : "19.96"
+            left = (V + less(b, u)) / 4 - u - road; need = left > 0 ? V * (1 + ops / 2416819) * 1.15 / left : 0
+            printf "%d | engine needed %s | %s | 4\n", n, (left > 0 && need < 999 ? sprintf("%.2f", need) : "none"), i == 1 ? "9.27" : "19.96"}}}' "$M"
   done
 done

@@ -1,5 +1,5 @@
 """The 4x table again, with what UVM costs when the chip runs in another program. Usage: python3 table4.py MEASURE_CSV RATIO
-  MEASURE_CSV  written by measure.sh      RATIO  how much slower the machine of uvm-packets was than this one (clock.txt); used only if above 1
+  MEASURE_CSV  written by measure.sh      RATIO  how much slower the machine of uvm-packets was than this one (clock.sh); used only if above 1
 The formula is uvm-packets/uvm_verdict.py, not changed. Today's bench and the logic are the measures of uvm-packets (results/measure.csv), not made again.
 UVM, by the rule written before measuring (PIANO.md, section 5): (d), processor time of the whole UVM program; middle = median; worst = highest repetition
 with today's bench at its lowest. (a), the work at the stops only, is printed beside. Trips and bytes are the measured ones of this link,
@@ -68,5 +68,10 @@ def main(path, ratio):
                 lo, hi = (m, hi) if good else (lo, m)
             print(f'  Verilator {label}, engine 5.5x: ' + (f'4x holds with UVM up to {lo:.2f} us per cycle' if lo > 0 else 'never 4x, even with UVM at zero'))
 
+            lo, hi, u = 0.1, 1000.0, st.median([r['cpu_ns'] / r['cycles'] / 1e3 * ratio for r in rows])     # the slowest engine with the low number, (d), at 4
+            for _ in range(60):
+                m = (lo + hi) / 2
+                lo, hi = (lo, m) if v.span(bench[0], logic, u, trips, travel, growth, m, chip)[0] >= GOAL else (m, hi)
+            print(f'  Verilator {label}: 4x needs an engine of {hi:.2f}x' if hi < 999 else f'  Verilator {label}: 4x with no engine')
 
 main(*sys.argv[1:])
