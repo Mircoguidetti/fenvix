@@ -3,4 +3,3 @@
 graft g4 small
 graft every 1/2 g1-g2/prova_(casi|comb_rotto|semi)
 graft every 2/2 g1-g2/prova_(casi|comb_rotto|semi)
-graft same 24

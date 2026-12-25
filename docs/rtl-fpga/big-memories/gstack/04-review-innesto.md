@@ -54,3 +54,9 @@ Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella 
 
 ## Giro 5
 **Revisore E**, sull'ultima correzione: un BASSO, la frase del giro 4 non nominava le due cartelle lasciate fuori e i file `.tcl`. **Corretta** la frase; i `.tcl` ora si guardano.
+
+## Giro 6, dopo l'ultima unione
+**Skill gstack `review`** a mano, sulle poche righe nuove; **revisore F**, nuovo, sull'unione con i registri scritti per nome (`df25dcc4`), su `by_name.sh` e sui testi. Unione giusta; ha provato anche un circuito suo, 40.000 voci di 40 bit in 6 pezzi con accanto una memoria piccola: uguale a Verilator. **Pulito**: 0 critici, 0 alti.
+1. MEDIO: `INNESTO.md` diceva che le altre prove non usano i file arrivati. Non è vero per `g4`, `same.py`, `faults.py`, le memorie da file e tre prove di `g1-g2`. **Corretto:** rifatte, con l'esito nella tabella.
+2. BASSO: con 2 FPGA il registro `pc` di `by_name.v` si può solo leggere, e il commento non lo diceva. **Corretto.**
+3. BASSO: la sezione in cima non parlava dell'ultima unione. **Corretta.**

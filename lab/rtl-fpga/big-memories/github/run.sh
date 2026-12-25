@@ -2,8 +2,9 @@
 # What a machine of .github/workflows/big-memories.yml does. Usage: run.sh tools | run.sh "stages 0,1" | run.sh "every 1/4" | run.sh "host 1/2" | run.sh "same 4" | run.sh "small v4 1000 200"
 # The same commands work in the container, with DEST where the tools are; not "graft exchange", which rewrites sources.txt in the checkout.
 # "graft ...": the tests of the owners on this checkout, where the six changes are in the real files, against the common branch just before (BASE):
-#   graft every K/N [TEXT] | mutants K N | guasti | compiler | lane-faults | host-faults K/N | same N | exchange ARGUMENTS | host ARGUMENTS | lane ARGUMENTS | g4 small | rocket
+#   graft every K/N [TEXT] | mutants K N | guasti | compiler | lane-faults | host-faults K/N | exchange ARGUMENTS | host ARGUMENTS | lane ARGUMENTS | g4 small | rocket
 BASE=df25dcc4      # with the registers written by name; the parts of INNESTO.md before "L'ultima unione" ran on bb6db3f5
+#   (not `same`: until change 7 of memory-images is in the real files it wants two trees with that translator, made as in README.md)
 set -euo pipefail
 export DEST=${DEST:-$HOME/strumenti} PYTHONDONTWRITEBYTECODE=1
 HERE=$(cd "$(dirname "$0")/.." && pwd); S=${SCRATCH:-$HOME/big}; PY=$DEST/venv/bin/python
@@ -38,7 +39,6 @@ if [ "$what" = graft ]; then
     mutants) cd "$L/compilatore-v4"; "$PY" coverage_check.py mutants --processes 4 --modules fronte compila4 controlla4 --part "$b" "$c" ;;
     guasti) cd "$L/compilatore-v4"; "$PY" prove.py guasti --processi 4 | tail -12 ;;
     compiler | lane-faults | host-faults) copy after; x=${a%-faults}; "$PY" -I "$HERE/proofs/owners_faults.py" "$S/after" "--$x" ${b:-} --jobs 4 ;;
-    same) copy before; copy after; "$PY" -I "$HERE/proofs/same.py" "$S/after" "$S/before" "$S/same" --one-in "$b" --jobs 4 ;;
     exchange) [ -n "${GITHUB_ACTIONS:-}" ] || { echo "it writes sources.txt before the tests have passed: only on a machine that is thrown away"; exit 2; }
       aws; cd "$L/cl-v4-exchange"
       python3 make_rtl.py --check | grep changed || true      # what these tests have not seen: only the changes of the graft
