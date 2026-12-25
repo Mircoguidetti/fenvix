@@ -3,7 +3,7 @@
 Piano: `PIANO.md` (versione 12). Codice: `lab/rtl-fpga/g1-g2/` (`genera.py --backdoor`). Prove: `lab/rtl-fpga/uvm-registers/`.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (MISURATO):** le prove della tabella qui sotto, rifacibili con i comandi in fondo, rifatte sul codice unito con `claude/agenti` (commit `ef3cb1ef`). Dopo quel commit è cambiato solo `list_binds.py` con le sue prove, rifatte: `prova_binds.py` intera e i guasti dell'elenco. Il confronto è sempre con il chip originale in Verilator 5.054.
+- **Verificato (MISURATO):** le prove della tabella qui sotto, rifacibili con i comandi in fondo, rifatte sul codice unito con `claude/agenti` (commit `ef3cb1ef`). Dopo quel commit è cambiato solo `list_binds.py` con le sue prove, rifatte: `prova_binds.py` intera e i guasti dell'elenco. In più è stato corretto un controllo di `prova_g3_uvm.py` (riga 5). Il confronto è sempre con il chip originale in Verilator 5.054.
 - **NON verificato:** altri simulatori oltre a Verilator 5.054 (servono P2 e P3 del piano); chip grandi oltre al Rocket piccolo; un banco UVM pubblico (è U5); la velocità con molti accessi ai registri. Sulla FPGA vera questa funzione non c'è: vedi i limiti.
 
 ## Che cosa fa
@@ -52,7 +52,7 @@ SRC=CARTELLA_ROCKET bash lab/rtl-fpga/uvm-registers/rifai_uvm.sh CARTELLA gen qu
 bash lab/rtl-fpga/g1-g2/rifai_g12.sh CARTELLA_G12
 CASES=CARTELLA_G12/casi bash lab/rtl-fpga/uvm-registers/rifai_uvm.sh CARTELLA g3
 ```
-`CARTELLA_ROCKET` è la cartella `src` che fa `lab/rtl-fpga/g4/prova_g4.sh`. I tempi sono all'inizio di ogni script.
+`CARTELLA_ROCKET` è la cartella `src` che fa `lab/rtl-fpga/g4/prova_g4.sh`. Tempi misurati il 25/12 con altre prove insieme sui 4 core: `rifai_g12.sh` in fila circa 4 ore e un quarto (la sola `vecchio` un'ora e mezza), meno se si divide in gruppi; il resto circa un'ora e mezza. I 28-47 minuti scritti all'inizio di `rifai_g12.sh` sono di prima che si aggiungessero i casi.
 
 ## Revisioni
 Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il codice. Il revisore esterno è ogni volta un'altra istanza di Claude, nuova, che riceve solo i file e la domanda (Codex non è installato). I rapporti sono in `gstack/`. C = critici, A = alti, M = medi, B = bassi.
@@ -73,6 +73,7 @@ Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il cod
 | Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 4B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 1M 1B, pulito |
 | Unione con le memorie da file | 0C 0A 1M 1B, pulito | 0C 0A 0M 2B, pulito |
 | Correzione di quel medio | | 0C 0A 0M 2B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 0M 0B, pulito |
+| Finale, con il foglio | 0C 0A 0M 1B, pulito | 0C 0A 0M 2B, pulito |
 
 I rilievi alti e medi sono tutti corretti, tranne uno alto (`gstack/11`) che non si può correggere nel guscio ed è il limite 3. Quando lo stesso punto è tornato, il metodo è cambiato (cinque volte, scritte in `PIANO.md`): per esempio i nomi dei registri si costruiscono dalla struttura del chip invece di confrontare testi, e le asserzioni del testo si confrontano con quelle dell'albero di Verilator. Rifacendo tutte le prove di G1 è uscito anche che una prova vecchia (`prova_x.sh`) non si costruiva più con il guscio nuovo: mancavano due funzioni finte nella prova, aggiunte.
 
