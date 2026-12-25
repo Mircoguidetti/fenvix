@@ -628,6 +628,7 @@ def limite_memoria(W):
     doc, istr = a_mano(conf, {(0, 1): x}, [])
     doc['W'], doc['core'][1]['init'] = W, [[2, 0], [3, 3]]
     doc['memorie'] = {'m': dict(fpga=0, core=1, base=0, w=16, parole_per_voce=1, profondita=W)}
+    doc['loadable'] = ['m']
     return _limite(doc, istr, conf)
 
 
@@ -641,6 +642,7 @@ def limite_indice():
     doc, istr = a_mano(conf, {(0, 1): x}, [])
     doc['W'], doc['core'][1]['init'] = 32768, [[3, 1]] + [[100 + k, q] for k, q in enumerate(ind)] + [[200 + k, k + 1] for k in range(n)]
     doc['memorie'] = {'m': dict(fpga=0, core=1, base=0, w=16, parole_per_voce=1, profondita=32768)}
+    doc['loadable'] = ['m']
     return _limite(doc, istr, conf)
 
 

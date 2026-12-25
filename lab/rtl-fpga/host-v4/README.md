@@ -49,6 +49,7 @@ For `runs.py` also `HOST_V4_MODEL=$PWD/build/model-asan.so`. Before `pico.py`: `
 Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).
 
 ## Where our loader is stricter than the Python one
+- A program with first contents for its memories (`isa` 104, ISA §8) is refused with a text that says so: "not suitable" for us, "wrong" for Python.
 - With `voli` = 2 it says at once that it only handles one Vcycle in flight.
 - The names of `condizioni` must be a list of texts; the width of an input goes from 1 to 2^24 bits (rules of `../runtime-host`).
 - An output that is always the same (a constant) must fit in its width.

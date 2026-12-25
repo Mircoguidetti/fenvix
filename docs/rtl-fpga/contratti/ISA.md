@@ -225,8 +225,8 @@ ci sono le sezioni `IMAGES`, `LOADABLE` e `DERIVED`; `fnxm_carica` rifiuta quei 
 
 ## 9. Cambi di versione
 
-**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini non cambia niente. **Che cosa c'è già (25/12/2026):** 101 e 102, nei compilatori e nei
-modelli delle fasi 2 e 3. Le versioni 104 e 105, la corsia, l'UVM e l'host arrivano con l'innesto dopo: fino ad allora si fermano davanti a un'immagine.
+**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini i valori non cambiano. Cambiano due cose, solo nelle versioni 4 e 5
+(`ISA-v4.md` §6): per depositare in una memoria il programma deve dire che si può (`loadable`), e il ripristino vuole tutti i registri.
 
 **Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
 sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la

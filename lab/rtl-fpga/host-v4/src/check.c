@@ -83,7 +83,10 @@ static int parameters(struct check *v) {
   int64_t P, isa, flights;
 #define FIELD(name, min, max, x) TRY(number(v, fnx_json_find(D, 0, name), name, min, max, x))
 #define FIELD32(name, min, max, x) TRY(number32(v, fnx_json_find(D, 0, name), name, min, max, x))
-  FIELD("isa", 4, 4, &isa);
+  FIELD("isa", 4, 104, &isa);
+  /* the core of the host program would write them after the load: refused until the random sequences of `tests/runs.py` have them too */
+  if (isa == 104) return v4_fail(v->v, FNXRT_EUNSUITABLE, "isa 104: memories with first contents (images), not handled here");
+  MUST(isa == 4, "isa %lld: 4 is needed", (long long)isa);
   FIELD("voli", 1, 1, &flights);
   FIELD32("F", 1, 8, &p->F);
   FIELD32("NX", 1, 2048, &p->NX);
