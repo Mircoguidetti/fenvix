@@ -5,7 +5,7 @@ Uses compiler v4 from outside: same split, same nodes, same list scheduler (quot
   search   DIR L X                             all FPGAs together: prints the period with deadline 0 and the best one found with deadlines
 
 In `search` a word may arrive D cycles after the start of the Vcycle: the instructions that read it do not start before D, and its XSEND may leave
-D later. D comes from the slack of the readers at a target period, a few rounds, several targets. Each result is a real schedule, checked again here.
+D later. D comes from the slack of the readers at a target period, a few rounds, several targets; then from what each send needs. Each result is a real schedule, checked again here.
 Not counted: registers (a word waits in the mailbox, not in a register), the slots of the XRCV instructions, at most 7 batches per pair of FPGAs (`batch` columns)."""
 import collections
 import ctypes
@@ -64,16 +64,17 @@ def schedule(d, X, D):
 
 
 def everything(ds, X, D):
-    """-> period, VCPL, last send, send minus deadline, tail of every read word"""
-    vcpl, last, late, tails = 0, 0, 0, collections.defaultdict(int)
+    """-> period, VCPL, last send, send minus deadline, tail of every read word, cycle of every send"""
+    vcpl, last, late, tails, sent = 0, 0, -10 ** 9, collections.defaultdict(int), {}
     for d in ds:
         t, prio, v = schedule(d, X, D)
         vcpl = max(vcpl, v)
         for z, w in d['sends']:
+            sent[w] = int(t[z])
             last, late = max(last, int(t[z])), max(late, int(t[z]) - D.get(w, 0))
         for z, w in d['reads']:
             tails[w] = max(tails[w], int(prio[z]) + d['L'])
-    return max(vcpl, late + ds[0]['L'] + X), vcpl, last, late, tails
+    return max(vcpl, late + ds[0]['L'] + X), vcpl, last, late, tails, sent
 
 
 def batches(ds, D, steps):
@@ -104,6 +105,15 @@ def search(where, lat, X):
                   f'0 for {100 * (v == 0).mean():.0f} %', flush=True)
             if best is None or r[0] < best[0]:
                 best = r[:4]
+    r = base                                          # the other way round: each word gets the delay that its own send needs, rounded up to 6 levels and 0
+    for _round in range(6):
+        D = {w: max(0, t + lat + X - base[1]) for w, t in r[5].items()}
+        step = max(1, -(-max(D.values()) // 6))
+        D = {w: -(-v // step) * step for w, v in D.items()}
+        r = everything(ds, X, D)
+        print(f'  from the sends: period {r[0]}, VCPL {r[1]}, last send {r[2]}, send minus deadline {r[3]}; levels {len(set(D.values()))}, longest deadline {max(D.values())}', flush=True)
+        if r[0] < best[0]:
+            best = r[:4]
     print(f'L {lat} X {X}: BEST with deadlines: period {best[0]}, VCPL {best[1]}, last send {best[2]}, send minus deadline {best[3]}', flush=True)
 
 
