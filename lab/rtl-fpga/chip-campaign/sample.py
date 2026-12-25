@@ -4,6 +4,8 @@
   python3 sample.py draw LIST.md     writes sample.tsv: every GitHub design of the chapter "Designs & Generators" of the list
                                      (github.com/aolofsson/awesome-opensource-hardware, commit in the file), in random order, seed 20261224
   python3 sample.py draw-cores LIST  the second list, sample2.tsv (then SAMPLE=sample2 for the commands below)
+  python3 sample.py list-github      the names for the third list, github.tsv: public projects in Verilog or SystemVerilog with 20 stars or more (GitHub search, needs gh)
+  python3 sample.py draw-github      240 of them in random order: sample3.tsv (then SAMPLE=sample3)
   python3 sample.py part K N         measures one design every N from the K-th and prints the rows (github workflow chip-sample, all the designs)
   python3 sample.py gather LOG ...   puts the rows of the logs into results/sample.tsv
   python3 sample.py one ORDER ...    measures only these designs of the list
@@ -18,6 +20,7 @@ those files are now left out (foreign.tsv), the modules under an unreadable top 
 again from the start."""
 import concurrent.futures
 import hashlib
+import json
 import os
 import random
 import re
@@ -64,6 +67,38 @@ def draw_cores(path):
     with open(os.path.join(HERE, "sample2.tsv"), "w") as f:
         f.write(f"# the first 120 of {whole} branches of fabriziotappero/ip-cores\norder\tproject\tcommit\n" + "".join(f"{i}\tfabriziotappero/ip-cores@{x}\t{found[x]}\n" for i, x in enumerate(order[:120], 1)))
     print(whole, "projects")
+
+
+def list_github():
+    """every public project, not a fork, that GitHub calls Verilog or SystemVerilog, with 20 stars or more. A search gives 1,000 names at most, so the stars are cut in slices"""
+    found = {}
+    for language in ("Verilog", "SystemVerilog"):
+        for stars in ("20..24", "25..29", "30..39", "40..49", "50..69", "70..99", "100..199", ">=200"):
+            page, total, got = 1, None, 0
+            while total is None or got < total:
+                r = subprocess.run(["gh", "api", "-X", "GET", "search/repositories", "-f", f"q=language:{language} stars:{stars} fork:false", "-F", "per_page=100", "-F", f"page={page}"], capture_output=True, text=True)
+                if r.returncode: sys.exit(r.stderr[-300:])
+                answer = json.loads(r.stdout); total = answer["total_count"]
+                if total > 1000 or answer["incomplete_results"]: sys.exit(f"{language} {stars}: {total} names, not a whole answer")
+                if not answer["items"]: break
+                got += len(answer["items"]); page += 1; found.update({x["full_name"]: (language, x["stargazers_count"]) for x in answer["items"]}); time.sleep(2.5)
+            print(language, stars, total, "names,", got, "read")
+    with open(os.path.join(HERE, "github.tsv"), "w") as f:
+        f.write(f"# GitHub search, {time.strftime('%d/%m/%Y')}: language Verilog or SystemVerilog, 20 stars or more, no forks\nproject\tlanguage\tstars\n" + "".join(f"{x}\t{found[x][0]}\t{found[x][1]}\n" for x in sorted(found)))
+    print(len(found), "projects")
+
+
+def draw_github():
+    """third list: 240 projects of github.tsv, without the ones of the first list and of chips.tsv and names.tsv, which we already know. OpenHW Group is now called
+    OpenHW Foundation: the same projects, under the two names"""
+    def rows(name):
+        with open(os.path.join(HERE, name)) as f: return f.read().split("\n")
+    known = {l.split("\t")[1].lower() for l in rows("sample.tsv")[2:] if l} | {a.lower().removesuffix(".git") for a in re.findall(r"github\.com/([\w.-]+/[\w.-]+)", "\n".join(rows("chips.tsv") + rows("results/large.tsv")))}
+    order = [l.split("\t")[0] for l in rows("github.tsv")[2:] if l]; whole = len(order); order = [x for x in order if x.lower().replace("openhwfoundation/", "openhwgroup/") not in known]; left = len(order)
+    random.Random(20261225).shuffle(order)
+    with open(os.path.join(HERE, "sample3.tsv"), "w") as f:
+        f.write(f"# 240 of the {left} projects of github.tsv that we did not know ({whole} in all), seed 20261225\norder\tproject\n" + "".join(f"{i}\t{x}\n" for i, x in enumerate(order[:240], 1)))
+    print(whole, "projects,", left, "not known yet")
 
 
 def foreign():
@@ -181,6 +216,8 @@ def safe(item):
 def main():
     if sys.argv[1] == "draw": return draw(sys.argv[2])
     if sys.argv[1] == "draw-cores": return draw_cores(sys.argv[2])
+    if sys.argv[1] == "list-github": return list_github()
+    if sys.argv[1] == "draw-github": return draw_github()
     which = os.environ.get("SAMPLE", "sample")
     with open(os.path.join(HERE, which + ".tsv")) as f: items = [l.split("\t")[:2] for l in f.read().split("\n")[2:] if l]
     if sys.argv[1] == "gather":
