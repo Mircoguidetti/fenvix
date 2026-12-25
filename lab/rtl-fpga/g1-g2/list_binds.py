@@ -109,7 +109,7 @@ class Bench:
         self.sources, self.expansion = {}, {}
         for x, at in zip(text.split('\n'), places):
             if at[0] not in self.chip_files:
-                self.expansion[at] = self.expansion.get(at, '') + ' ' + x
+                self.expansion.setdefault(at, []).append(x)
         self.statements = {}        # the `bind` statements after the macros, by the lines of the source where they are
         for x in re.finditer(r'\bbind\b[^;]*;', text):
             first = text.count('\n', 0, x.start())
@@ -160,15 +160,18 @@ class Bench:
         f, line, column = self.place(cell)
         if any(cell['origName'] in x for x in self.statements.get((f, line), ())):
             return True
-        if re.search(rf'(?<![\w$]){re.escape(cell["origName"])}(?![\w$])', self.expansion.get((f, line), '')):
+        word = re.compile(rf'(?<![\w$]){re.escape(cell["origName"])}(?![\w$])')
+        if any('`' not in x and word.search(x) for x in self.expansion.get((f, line), ())):     # a macro still there says nothing
             return False
         lines, ends = self.source(f)
         g, first, _c = self.place(m)
         end = next((x for x in ends if x >= first), 0) if g == f else 0
         if first <= line < end or line == end and not re.search(r'\bbind\b', lines[line - 1]):
             return False
-        before = '\n'.join(lines[max(0, line - 200):line - 1] + [lines[line - 1][:column - 1]])
-        return '`' in lines[line - 1] or re.search(r'\bbind\b', lines[line - 1]) is not None or re.search(r'\bbind\b[^;]*$', before) is not None
+        # from the `;` before, all the line, without the directives: Verilator puts what a macro gives at the end of its call
+        near = '\n'.join(x for x in lines[max(0, line - 200):line] if not re.match(r'\s*`(ifn?def|elsif|else|endif|include|define|undef|line)\b', x))
+        last = near[near.rfind(';', 0, max(near.rfind('\n'), 0)) + 1:]
+        return re.search(r'`|\bbind\b', last) is not None
 
     def name(self, cell):
         """the name of its module in the text: `sized`, not `sized__W8`"""

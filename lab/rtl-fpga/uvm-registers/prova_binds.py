@@ -110,9 +110,10 @@ def main():
                  ('my.sv', '`include "both.svh"\n' + open(chip).read().replace('module chip', 'module my__chip')),
                  ('more.sv', 'bind my__chip far m(.clk(clk), .x(q));\n'),
                  ('far.sv', 'module far(input clk, input [7:0] x); in_far: assert property (@(posedge clk) x != 8\'h12); endmodule\n'
-                            '`define IN(NAME) bind my__chip far NAME(.clk(clk), .x(y));\n`ifdef IN_MACRO\n`IN(two)\n`else\n'
+                            '`define IN(NAME) bind my__chip far NAME(.clk(clk), .x(y));\n`ifdef IN_MACRO\n`include "a_macro.svh"\n`else\n'
                             '`define ON\n`include "a_guarded.svh"\n`endif\n'),
-                 # it comes before far.sv in the order of the names, without ON: the text after the macros has not its bind
+                 # it comes before far.sv in the order of the names, without ON and IN: the text after the macros has not its bind
+                 ('a_macro.svh', '`ifndef ONCE\n`define ONCE\n`IN(two)\n`endif\n'),
                  ('a_guarded.svh', '`ifndef GUARD\n`define GUARD\n`ifdef ON\nbind my__chip far two(.clk(clk), .x(y));\n`endif\n`endif\n'), ('more.f', os.path.join(lib, 'more.sv') + '\n'),
                  ('tb.sv', '`define BENCH\n`include "both.svh"\nmodule tb; reg clk = 0, rst = 1; reg [7:0] d = 0; wire [7:0] q, y; wire even;\n'
                            '  my__chip dut(clk, rst, d, q, y, even);\nendmodule\n')):
