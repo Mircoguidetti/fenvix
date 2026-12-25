@@ -198,7 +198,8 @@ int main(int argc, char **argv) {
           if (d.locked && cycles >= falls_at) { d.locked = 0; ours = true; }
           if (!d.locked) falls_at = 0;
           if (broken && cycles >= input_at) { if (lost_in_reset) count_retry++; broken = lost_in_reset = false; }
-          back_at = 0; silent = false; clock_runs = clock_runs && (goes_on || rnd(2)); locked_at = cycles + (rnd(40) ? 50 + rnd(300) : 5000 + rnd(3000)); lost_since = 0;
+          // a stop with `locked` high belongs to that `locked`, not to the one that comes after this reset
+          back_at = 0; if (silent) clock_stops = 0; silent = false; clock_runs = clock_runs && (goes_on || rnd(2)); locked_at = cycles + (rnd(40) ? 50 + rnd(300) : 5000 + rnd(3000)); lost_since = 0;
         } else if (!d.locked && !lost_since && !broken && cycles > locked_at) {
           d.locked = 1; ours = false; if (!clock_runs) { clock_runs = true; nc = t + 1 + rnd(pc); }
           if (rnd(6) == 0) { silent = true; clock_stops = t + 1 + rnd(250) * pc; count_silent++; }
