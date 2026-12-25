@@ -184,16 +184,17 @@ def early(c, V=400):
     return doc, code
 
 
-def long_lots(c, N=300, IN=40, OUT=70, V=900):
+def long_lots(c, N=300, IN=40, OUT=70, LATE=3500, V=4400):
     """2 FPGAs, and lots of more than one line, as in the big circuits (8-20 lines on a Rocket of 64 cores): the random programs have at most 12 entries in a lot.
-    Each FPGA adds to its N registers those that the other has sent; 0 also adds a long input, 1 also gives a long output."""
+    Each FPGA adds to its N registers those that the other has sent; 0 also adds a long input, 1 also gives a long output.
+    The Vcycle is long too, and 1 sends at its end: counters of 10 and of 12 bits are not enough."""
     nc, regs, lots, boxes, init = c['NX'] * c['NY'], {}, [], {}, {}
     code = {(f, core): [] for f in (0, 1) for core in range(nc)}
     first = lambda f, q: 1000 * f + 3 * q + 1                                  # noqa: E731
     for f in (0, 1):
         for q in range(N):
             core, k = q % nc, q // nc
-            code[f, core] += [(300 + 2 * k, 'XRCV', dict(rd=20 + k, posto=k)), (460 + 2 * k, 'ADD', dict(rd=100 + k, a=100 + k, b=20 + k)), (620 + 2 * k, 'XSEND', dict(slot=1000 * f + q, a=100 + k))]
+            code[f, core] += [(300 + 2 * k, 'XRCV', dict(rd=20 + k, posto=k)), (460 + 2 * k, 'ADD', dict(rd=100 + k, a=100 + k, b=20 + k)), (620 + LATE * f + 2 * k, 'XSEND', dict(slot=1000 * f + q, a=100 + k))]
             boxes.setdefault((f, core), []).append([k, first(1 - f, q)])
             init.setdefault((f, core), [[1, 7919]]).append([100 + k, first(f, q)])
             regs[f'r{f}_{q}'] = dict(w=16, padrone=[[f, core, 100 + k]], copie=[])
@@ -206,7 +207,7 @@ def long_lots(c, N=300, IN=40, OUT=70, V=900):
     lots.append(dict(tipo='ingresso', da='host', a=0, scadenza=290, voci=[dict(ingresso=['i', q], posti=[[q % nc, top + q // nc]]) for q in range(IN)]))
     for q in range(OUT):
         core, k = q % nc, q // nc
-        code[1, core] += [(561 + 2 * k, 'ADD', dict(rd=220 + k, a=100 + k, b=1)), (621 + 2 * k, 'XSEND', dict(slot=2000 + q, a=220 + k))]
+        code[1, core] += [(561 + 2 * k, 'ADD', dict(rd=220 + k, a=100 + k, b=1)), (621 + LATE + 2 * k, 'XSEND', dict(slot=2000 + q, a=220 + k))]
     lots.append(dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2000 + q, uscita=['o', q]) for q in range(OUT)]))
     doc, code = prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=2, Q=2, vcpl=V, registri=regs, cassetta=boxes, ingr=dict(i=dict(w=16 * IN)),
                               uscite=dict(o=dict(w=16 * OUT, parole=[[1, q % nc, 220 + q // nc] for q in range(OUT)])))
@@ -215,11 +216,14 @@ def long_lots(c, N=300, IN=40, OUT=70, V=900):
     return doc, code
 
 
+VCYCLES = {'early': 70, 'long': 12}                                            # early: more than a counter of 6 bits; the others: as many as the test asks
+
+
 class Recorded:
     """One run of a program (`early`, `long`, or a random one) on n simulated FPGAs, right according to the model, in a file; and what a board needs to run it again."""
 
     def __init__(self, folder, kind, seed, n, vcycles, conf=None, bus=None):
-        r = random.Random(f'record {kind} {seed} {n}')
+        r, vcycles = random.Random(f'record {kind} {seed} {n}'), VCYCLES.get(kind, vcycles)
         self.conf = conf or real_cores.CONF[seed % len(real_cores.CONF)]
         c = self.conf
         if kind == 'early':
