@@ -177,6 +177,16 @@ class Bench:
         return {x.get('origName') or x.get('name') for x in inside(self.tree) if x.get('type') == 'ENUMITEM'
                 for g, n, _c in [self.place(x)] if g == f and line <= n <= last}
 
+    def own(self):
+        """what the bench is made of, instance by instance, without the chip, the places in the text and what is empty"""
+        def shape(n):
+            got = [x for x in map(shape, children(n)) if x]
+            if n.get('type') in ('GENBLOCK', 'BEGIN') and not got:
+                return None
+            below = self.modules.get(n.get('modp')) if n.get('type') == 'CELL' else None
+            return (n.get('type'), n.get('name'), n.get('edgeType'), *got, *([shape(below)] if below and below['addr'] not in self.chip else []))
+        return [shape(m) for m in self.modules.values() if m['type'] == 'PACKAGE' and m['origName'] != '__Vconstpool' or m.get('level') == 1]
+
     def still_there(self):
         """the hierarchical names of the bench into the chip that are not in what a bind adds"""
         bound = {a for x in self.binds.values() for _m, c in x for a in self.below(c)}
@@ -295,6 +305,8 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         if sorted((x[0][0]['origName'], x[0][1]['origName']) for x in again.binds.values()) != kept or \
                 any(again.why_removed(*y) for x in again.binds.values() for y in x):
             raise BindError('the copy of the bench has not the binds of the list')
+        if again.own() != bench.own():
+            raise BindError('the copy of the bench is not the same bench without those binds: take them away by hand')
     if wrapper:
         r = subprocess.run([V._verilator(), '--lint-only', '--timing', '--assert', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-MODDUP', '--top-module',
                             bench_top, f'-I{out}', *options, *(f'-I{os.path.dirname(f)}' for f in new), *wrapper,

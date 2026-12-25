@@ -58,7 +58,7 @@ FAULTS = [
     ('two variables with one name kept', D, ' if times[0][p] == times[1][e] == 1}', '}', 'rules', 'WRONG: twice'),
     ('a variable of a block taken for the one of the module', D, "before + (f'{block}.' if t == 'BEGIN' and block else f'({block}).')", 'before', 'rules', 'WRONG: shadow: cannot'),
     ('the second instance of a bind not known', B, 'words -= {*instances, name}', "words -= {cell['origName'], name}", 'binds', 'WRONG: 24 binds'),
-    ('the ; of a bind taken away too', B, 'see binds.txt */;', 'see binds.txt */', 'binds', 'WRONG: the statement after a bind'),
+    ('the ; of a bind taken away too', B, 'see binds.txt */;', 'see binds.txt */', 'binds', 'BindError: the copy of the bench is not the same'),
     ('the end of a name before :: taken away', B, '(?![\\w$])(?!\\s*::)', '(?!\\s*::)', 'binds', 'WRONG: 24 binds'),
     ('.* takes the parameters too', B, "if x.get('varType') == 'PORT'} if bound", "if x.get('varType') in ('PORT', 'GPARAM')} if bound", 'binds', 'WRONG: 24 binds'),
     ('the names of firtool not used', D, ' if given is None else {e: p for e, p in given.items() if p in names}', '', 'firtool', 'WRONG: the names'),
