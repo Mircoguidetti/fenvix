@@ -8,6 +8,8 @@ wrapper of a seed a defect is put, and each run that is not that of the wrapper 
   SEED:VARIANT:stop           the wrapper stops at the ninth edge for no reason
   SEED:VARIANT:before:NODE    in a bench with a `force`, that makes the wrapper stop: a bit of a node of an output is wrong
                               until the stop; and the text of the right stop with another reason, and 11 units later
+  SEED:VARIANT:right          no defect, a force that gives the value that the output has: the stop comes long after it, and
+                              must be a stop_run
   SEED:VARIANT:swap           not in the wrapper but in its lines: the last two changes of an instant in the other order, so
                               that the instant ends with another value; one run for each instant that has two
 The messages of genera.py are tried too (GENERA): its own proofs and Python errors must not be a genera_stop.
@@ -27,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fuzz_comb as F  # noqa: E402
 E = F.E
 ALL = ['193:0:fnx_n_316:fnx_r_4', '334:0:fnx_n_442:fnx_r_7', '522:0:fnx_n_227:fnx_r_5', '193:0:early', '22:1:early', '554:2:early',
-       '193:0:stop', '554:0:before:fnx_n_354', '522:2:before:fnx_n_227', '193:0:swap', '522:1:swap', '554:1:swap']
+       '193:0:stop', '554:0:before:fnx_n_354', '522:2:before:fnx_n_227', '190:1:right', '193:0:swap', '522:1:swap', '554:1:swap']
 FLAG = '  int fnx_bad; initial if (!$value$plusargs("BAD=%d", fnx_bad)) fnx_bad = -1;\n'
 
 
@@ -59,7 +61,7 @@ def swaps(text):
 
 
 def with_defect(text, where):
-    if where == ['swap']:
+    if where in (['swap'], ['right']):
         return text, []
     if where == ['stop']:
         a = '  always @(posedge clk) begin\n    if (fnx_g == null)'
@@ -119,6 +121,8 @@ def one(work, name):
         count[F.classify(d, int(v), chip, 'ok', text)] += 1
     E.build_run = real
     print(f'{name}: without a defect {right_class}; runs with a defect {dict(count)}', flush=True)
+    if where == ['right']:
+        return right_class == 'stop_run'
     return right_class != 'WRONG' and set(count) <= {'as without the defect', 'WRONG'} and count['WRONG'] > 0
 
 

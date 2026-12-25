@@ -11,8 +11,8 @@ a loop (an input that depends on an output that does not depend on that input), 
 register, and force an output. One process prints every output at each change of one of them, another at each edge.
 
 Classes: same; discard (the bench does not run with the chip); genera_stop (genera.py refuses the chip for one of the known
-reasons, genera_class); stop_run (the bench has a force, the wrapper stops within a period and says so, and before the force the lines are those of the
-chip); WRONG, WRONG_BUILD, GENERA_ERROR (an error of Python), PROOF_STOP (any other message of genera.py); and
+reasons, genera_class); stop_run (the bench has a force, the wrapper stops after it and says so, and the lines are those of the chip until the force
+and, if the stop comes later, until a period before the stop); WRONG, WRONG_BUILD, GENERA_ERROR (an error of Python), PROOF_STOP (any other message of genera.py); and
 unstable (the lines differ, and the chip alone gives exactly the wrapper's lines when Verilator is given -fno-dfg or
 --public-flat-rw: the order of two processes of the bench woken in the same instant, that Verilator chooses), and
 one class for the lines that differ and that no option gives, proven on the case itself:
@@ -322,14 +322,17 @@ def genera_class(code, err):
 def classify(d, v, chip, kind, wrap):
     """the class of a run of the wrapper: `kind` and `wrap` are its end and its text, `chip` the lines of the chip"""
     if kind == 'run' and 'guscio fz: ' in wrap:
-        # right only for the reason that the bench gives (a force), at the edge after it at the latest (a period is 10), and if
-        # every instant before the force is that of the chip
+        # right only for the reason that the bench gives (a force). The wrapper sees the force when the forced value is not its
+        # own, and stops at the next edge at the latest (a period is 10): that can be long after the force, if this gives the
+        # value that the output has. So every instant until a period before the stop must be that of the chip
         m = re.search(r'(?m)^(\d+) force$', wrap)
         at = re.search(r'(?m)^\[(\d+)\] %Fatal: ', wrap)
-        said = m and at and int(at[1]) - int(m[1]) <= 10 and re.search(r'guscio fz: [^\n]*(?:written by the bench \(force\)|scritta da fuori \(scrittura gerarchica o force\))', wrap)
-        before = m and [[x for x in t.splitlines() if re.match(r'\d+ ', x) and int(x.split(' ', 1)[0]) < int(m[1])] for t in (chip, wrap)]
-        if said and before and (before[0] == before[1] or explained(d, v, *('\n'.join(x) for x in before), int(m[1])) != 'WRONG'):
-            return 'stop_run'
+        said = m and at and re.search(r'guscio fz: [^\n]*(?:written by the bench \(force\)|scritta da fuori \(scrittura gerarchica o force\))', wrap)
+        if said:
+            end = max(int(m[1]), int(at[1]) - 10)
+            a, b = ('\n'.join(x for x in t.splitlines() if re.match(r'\d+ ', x) and int(x.split(' ', 1)[0]) < end) for t in (chip, wrap))
+            if a == b or explained(d, v, a, b, end) != 'WRONG':
+                return 'stop_run'
         return 'WRONG'
     if kind != 'ok':
         return 'WRONG_BUILD'
