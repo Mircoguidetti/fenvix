@@ -246,6 +246,11 @@ def run(row, group, kind, a):
     return lines, bool(clean), out
 
 
+def counts(lines):
+    """the line of the counts at time 0: another chip of the same build can print before it"""
+    return next(x for x in lines if x.startswith('G3 zero '))
+
+
 def judge(row, chip, wrapper, seen):
     name, want = row['name'], row['want']
     if not chip[1]:
@@ -265,7 +270,7 @@ def judge(row, chip, wrapper, seen):
         return sorted(chip[0]) == sorted(lines), f'{want}, {n} lines of {len(lines)} in another place'
     if 'at time 0' in want:         # one count at time 0 may differ, by 1; main() looks for it in the chip with the other options
         a, b = ([re.sub(r"(changes) '\{.*?\}", r'\1', x) for x in y] for y in (chip[0], lines))
-        x, y = ([int(k, 16) for k in re.findall(r"'h([0-9a-f]+)", z[0])] for z in (chip[0], lines))
+        x, y = ([int(k, 16) for k in re.findall(r"'h([0-9a-f]+)", counts(z))] for z in (chip[0], lines))
         u, v = ([int(k, 16) for k in re.findall(r"'h([0-9a-f]+)", z[-1])] for z in (chip[0], lines))
         off = [j - i for i, j in zip(x, y)]
         return a == b and [j - i for i, j in zip(u, v)] == off and set(off) <= {0, 1}, f'{want}: chip {x[:4]}, wrapper {y[:4]}'
@@ -327,7 +332,7 @@ def main():
     # the count of g3_idle_arbiter at time 0 must be one that the chip gives with --public-flat-rw
     if 'g3_idle_arbiter' in seen and 'g3_idle_arbiter_flat' in chips_seen:
         k = next(i for i, x in enumerate(report) if x[0] == 'g3_idle_arbiter')
-        report[k] = (report[k][0], report[k][1] and seen['g3_idle_arbiter'][1][0] == chips_seen['g3_idle_arbiter_flat'][0], report[k][2])
+        report[k] = (report[k][0], report[k][1] and counts(seen['g3_idle_arbiter'][1]) == counts(chips_seen['g3_idle_arbiter_flat']), report[k][2])
     for n, ok, text in report:
         good += ok
         print(f'{n}: {"ok" if ok else "WRONG"}, {text}')

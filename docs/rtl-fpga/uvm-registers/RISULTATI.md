@@ -3,7 +3,7 @@
 Piano: `PIANO.md` (versione 12). Codice: `lab/rtl-fpga/g1-g2/` (`genera.py --backdoor`). Prove: `lab/rtl-fpga/uvm-registers/`.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (MISURATO):** le prove della tabella qui sotto, rifacibili con i comandi in fondo, rifatte sul codice unito con `claude/agenti` (commit `ef3cb1ef`). Il confronto è sempre con il chip originale in Verilator 5.054.
+- **Verificato (MISURATO):** le prove della tabella qui sotto, rifacibili con i comandi in fondo, rifatte sul codice unito con `claude/agenti` (commit `ef3cb1ef`). Dopo quel commit è cambiato solo `list_binds.py` con le sue prove, rifatte: `prova_binds.py` intera e i guasti dell'elenco. Il confronto è sempre con il chip originale in Verilator 5.054.
 - **NON verificato:** altri simulatori oltre a Verilator 5.054 (servono P2 e P3 del piano); chip grandi oltre al Rocket piccolo; un banco UVM pubblico (è U5); la velocità con molti accessi ai registri. Sulla FPGA vera questa funzione non c'è: vedi i limiti.
 
 ## Che cosa fa
@@ -18,7 +18,7 @@ Come si usa: `genera.py ... --backdoor`, poi nel banco si compilano `fnx_uvm.sv`
 | 2 | Copie, nomi sbagliati, pezzi, misure, X e Z, scrittura al fronte, `force` | 55 messaggi o valori su 55 come attesi, e tutte le regole di scrittura giuste |
 | 3 | Uscite che sono logica, dopo una scrittura | si ricalcolano: provato a ogni ciclo della prova 1 sui chip `dev`, `c2` e `blocking`; il guasto "uscite non ricalcolate" è visto |
 | 4 | Asserzioni con `bind` | Un banco con 25 `bind`: 11 restano e danno le stesse righe con il chip e con il guscio, gli altri 14 sono nell'elenco con il motivo e tutte le loro asserzioni. Provati anche moduli scritti in modi rari e un banco UVM vero |
-| 5 | Un test UVM per ogni caso di G3 e per ogni limite | @P5@ |
+| 5 | Un test UVM per ogni caso di G3 e per ogni limite | 60 prove su 60 come attese: 53 righe di G3 e 7 per i limiti. Corsa intera: 59 su 60. Nella sessantesima (`g3_idle_arbiter`) i valori erano giusti e il controllo leggeva la riga sbagliata; corretto il controllo e rifatta quella con le due prove vicine: 3 su 3. Ogni limite di `RISULTATI-g3.md` ha una prova o la riga che dice dove si vede |
 | 6 | Guasti messi apposta nel codice nuovo | 73 guasti, tutti visti |
 | 7 | Il lato C usa solo `svdpi.h` | P0 e P1 passano su 5 gusci con `--backdoor` |
 | 8 | Tutte le prove di G1-G3 rifatte alla fine | 17 prove su 17 come attese, sul codice unito. I casi piccoli sono 216 su 216. Girate in tre gruppi per usare tutti i core (`rifai_g12.sh CARTELLA PROVA...`), circa 2 ore e mezza in tutto con altre prove insieme |
@@ -73,7 +73,6 @@ Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il cod
 | Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 4B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 1M 1B, pulito |
 | Unione con le memorie da file | 0C 0A 1M 1B, pulito | 0C 0A 0M 2B, pulito |
 | Correzione di quel medio | | 0C 0A 0M 2B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 0M 0B, pulito |
-@FIN@
 
 I rilievi alti e medi sono tutti corretti, tranne uno alto (`gstack/11`) che non si può correggere nel guscio ed è il limite 3. Quando lo stesso punto è tornato, il metodo è cambiato (cinque volte, scritte in `PIANO.md`): per esempio i nomi dei registri si costruiscono dalla struttura del chip invece di confrontare testi, e le asserzioni del testo si confrontano con quelle dell'albero di Verilator. Rifacendo tutte le prove di G1 è uscito anche che una prova vecchia (`prova_x.sh`) non si costruiva più con il guscio nuovo: mancavano due funzioni finte nella prova, aggiunte.
 
