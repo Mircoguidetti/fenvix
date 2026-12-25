@@ -30,7 +30,7 @@ WANTED = {'fpgas': (8, 'the most of the contract'), 'vcycles': (257, 'a counter 
           'words': (2049, 'of the program of a core, beyond which bit 11 of its length is 1'), 'lots': (513, 'in the table, beyond which bit 9 of the lot number is 1'),
           'lines_in': (1020, 'the memory of the lines that come has 1,024'), 'lines_out': (1020, 'the same for those that go'),
           'received': (64, 'the most of the circuit'), 'sent': (64, 'the same')}
-RUNS_ON = 20                                   # what they do not move, bit by bit, is written by moved.py
+RUNS_ON = 20                                   # which bits of the registers the programs do not test is written by stuck.py
 VCYCLES, TRIALS, BUSES = 30, 24, 6
 ROUNDS = {k: 2 for k in ('l-code', 'l-index', 'l-period')}          # they try a core: they exchange one lot that nobody reads, and the trials would all be the same
 CORE, EXCHANGE = os.path.join(rr.real_cores.CORE, 'rtl'), rr.real_cores.RTL

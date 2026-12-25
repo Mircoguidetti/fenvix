@@ -1,7 +1,9 @@
 # lab/rtl-fpga/f2-exchange-prep. huge-pages: one FPGA with the exchange and 1-7 fakes on real huge pages; it reserves pages and mounts a hugetlbfs,
 # which the development container cannot do. aws: the long tests of the AWS commands, in parts that run together; the AWS is a fake one, there are no
-# keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 304 faults
-# put in the real circuit, one at a time: does the replay see them? It wants Verilator, built by lab/rtl-fpga/installa.sh and kept in the cache. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
+# keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 305 faults
+# put in the real circuit, one at a time, and (held) every bit of its registers held at 0: does the replay see them? It wants Verilator, built by lab/rtl-fpga/installa.sh and kept in the cache. They run one after the other, aws,
+# held, circuit: never more than 4 machines, or fewer with `[machines 2]` in the message of the last commit. `[only held 0 1 2]` there runs these parts
+# of held and leaves the rest for a later push. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
 name: f2-exchange-prep
 on:
   push:
@@ -16,8 +18,8 @@ on:
       - lab/rtl-fpga/f2-exchange-prep/tests/programs.py
       - lab/rtl-fpga/f2-exchange-prep/tests/circuit_faults.py
       - lab/rtl-fpga/f2-exchange-prep/tests/not_shown.txt
-      - lab/rtl-fpga/f2-exchange-prep/tests/moved.py
-      - lab/rtl-fpga/f2-exchange-prep/tests/not_moved.txt
+      - lab/rtl-fpga/f2-exchange-prep/tests/stuck.py
+      - lab/rtl-fpga/f2-exchange-prep/tests/not_seen.txt
       - .github/workflows/f2-exchange-prep.yml
   workflow_dispatch:
 permissions:
@@ -47,14 +49,24 @@ jobs:
     outputs:
       aws: ${{ steps.look.outputs.aws }}
       circuit: ${{ steps.look.outputs.circuit }}
+      held: ${{ steps.look.outputs.held }}
+      machines: ${{ steps.look.outputs.machines }}
+      parts: ${{ steps.look.outputs.parts }}
     steps:
       - id: look
-        env: { GH_TOKEN: "${{ github.token }}", RANGE: "${{ github.event.before }}...${{ github.sha }}", REPO: "${{ github.repository }}" }
+        env: { GH_TOKEN: "${{ github.token }}", RANGE: "${{ github.event.before }}...${{ github.sha }}", REPO: "${{ github.repository }}", MESSAGE: "${{ github.event.head_commit.message }}" }
         run: |
           # 300 is the most that GitHub lists: beyond it, they run
           files=$(gh api "repos/$REPO/compare/$RANGE" --jq 'if (.files | length) >= 300 then "lab/rtl-fpga/f2-exchange-prep/aws/" else .files[].filename end') || files=lab/rtl-fpga/f2-exchange-prep/aws/
-          if grep -q '^lab/rtl-fpga/f2-exchange-prep/aws/' <<<"$files"; then echo aws=yes; else echo aws=no; fi | tee -a "$GITHUB_OUTPUT"
-          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/(aws/$|host/|bench/|tests/(record_replay.py|programs.py|circuit_faults.py|not_shown.txt|moved.py|not_moved.txt))' <<<"$files"; then echo circuit=yes; else echo circuit=no; fi | tee -a "$GITHUB_OUTPUT"
+          aws=no circuit=no held=no machines=4
+          if grep -q '^lab/rtl-fpga/f2-exchange-prep/aws/' <<<"$files"; then aws=yes; fi
+          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/(aws/$|host/|bench/|tests/(record_replay.py|programs.py|circuit_faults.py))' <<<"$files"; then circuit=yes held=yes; fi
+          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/tests/not_shown.txt' <<<"$files"; then circuit=yes; fi
+          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/tests/(stuck.py|not_seen.txt)' <<<"$files"; then held=yes; fi
+          parts='0 1 2 3 4 5 6 7 8 9 10 11'
+          if [[ $MESSAGE =~ \[only\ held\ ([0-9\ ]+)\] ]]; then aws=no circuit=no held=yes parts=${BASH_REMATCH[1]}; fi
+          if [[ $MESSAGE =~ \[machines\ ([1-4])\] ]]; then machines=${BASH_REMATCH[1]}; fi
+          printf '%s\n' "aws=$aws" "circuit=$circuit" "held=$held" "machines=$machines" "parts=[${parts// /, }]" | tee -a "$GITHUB_OUTPUT"
 
   aws:
     needs: changed
@@ -63,7 +75,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: ${{ fromJSON(needs.changed.outputs.machines) }}
       matrix:
         part:
           - aws/tests/test_aws.py
@@ -91,16 +103,49 @@ jobs:
         working-directory: lab/rtl-fpga/f2-exchange-prep
         run: AWS_FPGA="$RUNNER_TEMP/aws-fpga" FNX_AWSCLI="$RUNNER_TEMP/awscli" python3 ${{ matrix.part }}
 
-  circuit:
-    needs: changed
-    if: needs.changed.outputs.circuit == 'yes'
+  held:
+    needs: [changed, aws]
+    if: ${{ !cancelled() && needs.changed.outputs.held == 'yes' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 4                        # the 20 machines of the account are shared by all the jobs of two projects
+      max-parallel: ${{ fromJSON(needs.changed.outputs.machines) }}      # the 20 machines of the account are shared by all the jobs of two projects
       matrix:
-        part: [moved, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        part: ${{ fromJSON(needs.changed.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - name: the tools, and the AWS SDK at the commit the project uses
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || tail -5 "$RUNNER_TEMP/tools.log"
+          . "$HOME/strumenti/ambiente.sh"; verilator --version | grep -F 5.054
+          git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$RUNNER_TEMP/aws-fpga"
+          git -C "$RUNNER_TEMP/aws-fpga" sparse-checkout set sdk/userspace
+          git -C "$RUNNER_TEMP/aws-fpga" checkout -q c0671419010779e0ebcc136987ba2c8fd167b063
+      - name: part ${{ matrix.part }} of 12
+        run: |
+          . "$HOME/strumenti/ambiente.sh"
+          cd lab/rtl-fpga/f2-exchange-prep/tests; export AWS_FPGA="$RUNNER_TEMP/aws-fpga"
+          python3 stuck.py --processes 4 --part ${{ matrix.part }}/12
+
+  circuit:
+    needs: [changed, aws, held]
+    if: ${{ !cancelled() && needs.changed.outputs.circuit == 'yes' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.changed.outputs.machines) }}      # the 20 machines of the account are shared by all the jobs of two projects
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -122,4 +167,4 @@ jobs:
         run: |
           . "$HOME/strumenti/ambiente.sh"
           cd lab/rtl-fpga/f2-exchange-prep/tests; export AWS_FPGA="$RUNNER_TEMP/aws-fpga"
-          if [ ${{ matrix.part }} = moved ]; then python3 moved.py --processes 4; else python3 circuit_faults.py --processes 4 --part ${{ matrix.part }}/20; fi
+          python3 circuit_faults.py --processes 4 --part ${{ matrix.part }}/20

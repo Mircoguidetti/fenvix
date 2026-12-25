@@ -131,6 +131,9 @@ def library(conf, W, lim, broken=None):
               *(os.path.join(cores.RTL, n) for n in cores.OURS), *(os.path.join(SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
     held = broken == 'held'                                                       # every register with a bit that can be held at 0 (stuck.py)
     if held:
+        again = 'held', repr(sorted(par.items()))                                 # stuck.py asks for it at every question, and the text of the circuit is the same: 0.7 s each
+        if again in _LIB:
+            return _LIB[again]
         FUNCTIONS.update({'r_hold': (None, [I, I]), 'r_wide': (I, [I]), 'r_one': (I, [I, I]), 'r_tell': (None, [I])})
         import stuck
         new, _ids, _free = stuck.instrumented(source)
@@ -179,6 +182,8 @@ def library(conf, W, lim, broken=None):
                         '-Wl,-Bsymbolic', '-pthread', '-latomic', '-o', lib + '.tmp'])
             os.replace(lib + '.tmp', lib)
     _LIB[key] = real_cores.motore4.tipi(ctypes.CDLL(lib), FUNCTIONS)
+    if held:
+        _LIB[again] = _LIB[key]
     return _LIB[key]
 
 

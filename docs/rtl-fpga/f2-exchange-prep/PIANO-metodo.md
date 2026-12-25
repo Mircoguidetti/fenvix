@@ -8,10 +8,10 @@
 Dal giro 8 al 13 gli alti sono quasi tutti dello stesso tipo: un revisore taglia un contatore, un indirizzo o un confronto di qualche bit, nessuno dei programmi registrati se ne accorge, e nessun elenco lo dice. `not_moved.txt` non basta: "mosso" non vuol dire "guardato", e per tre volte il conto è risultato sbagliato (accensione, prima FPGA, istanze diverse unite).
 
 ## La proposta
-`tests/stuck.py`: nel testo del circuito ogni `registro <= valor;` diventa `registro <= valore & maschera;`. La maschera si sceglie all'avvio, quindi il circuito si costruisce una volta sola per forma. Per ogni bit di ogni registro, memorie comprese (533 registri, circa 18.000 bit), si tiene il bit a 0 e si rifanno le ripetizioni: se nessuna si ferma, il bit va in `not_seen.txt`, scritto dalla macchina. Un taglio di larghezza è uno o più bit di un registro tenuti a 0: chi taglia non deve più indovinare dove.
-Scorciatoie, tutte dalla parte prudente (allungano l'elenco, non lo accorciano): 6 giri e non 24; al più 2 FPGA per programma al posto della vera; un bit a cui nessun programma dà mai 1 non si prova, perché a 0 non cambia niente.
+`tests/stuck.py`: nel testo del circuito ogni `registro <= valor;` diventa `registro <= valore & maschera;`. La maschera si sceglie all'avvio, quindi il circuito si costruisce una volta sola per forma. Per ogni bit di ogni registro, memorie comprese (585 registri; quanti bit lo stampa la prova), si tiene il bit a 0 e si rifanno le ripetizioni: se nessuna si ferma, il bit va in `not_seen.txt`, scritto dalla macchina. Un registro più stretto del dovuto è un registro con dei bit a 0. Non copre i confronti che ignorano dei bit: quelli restano in `circuit_faults.py`.
+Scorciatoie, tutte dalla parte prudente (allungano l'elenco, non lo accorciano): 6 giri e non 24; solo la prima e l'ultima FPGA di ogni programma al posto della vera; un bit a cui nessun programma dà mai 1 non si prova, perché a 0 non cambia niente.
 
-**Che cosa resta fuori, da scrivere nei documenti:** bit tenuti a 1, due bit insieme, un posto solo di una tabella, i fili che non passano da un registro.
+**Che cosa resta fuori, da scrivere nei documenti:** bit tenuti a 1, due bit insieme, una copia sola (core, corsia, posto di tabella), i confronti che ignorano dei bit, i fili che non passano da un registro, i quattro registri non provati (`e1`, `passo[1]`, `testa`).
 
 ## Le alternative
 | | Pro | Contro |
@@ -20,7 +20,7 @@ Scorciatoie, tutte dalla parte prudente (allungano l'elenco, non lo accorciano):
 | B. tutti e due, con `moved.py` corretto (partenza da zero, istanze separate) | `moved.py` guarda anche i fili | due elenchi da tenere giusti |
 | C. solo `moved.py` corretto, e un programma in più per ogni rilievo | poco lavoro | è il metodo che ha fallito sei volte |
 
-Consiglio: A.
+Consiglio: A. **Deciso A dalla skill gstack `plan-eng-review`** (`gstack/14-plan-eng-review-metodo.md`, deciso da Claude, da rivedere); i 9 rilievi sono corretti nello strumento e qui.
 
 ## Prove del metodo stesso
 1. I tagli già trovati dai revisori devono tornare: agenda a 12 bit, lunghezza del programma (bit 11), lotto (bit 9) e Vcycle della corsa a 8 bit si vedono.

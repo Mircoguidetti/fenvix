@@ -1,5 +1,5 @@
 # The faults that no program of circuit_faults.py shows. This, and that the programs go right with them on all the FPGAs too, is what the test proves: one that is not shown and is not here
-# makes it fail, and so does one that is here and is seen. The groups only say how we read the circuit: they are not proven. Each fault is seen by the benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core.
+# makes it fail, and so does one that is here and is seen. The groups only say how we read the circuit: they are not proven. Each fault is seen by the benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core. Those called `ours` come from no list: next to them is what shows them.
 
 [wrong partner] acts only when the core, another participant or the bus does something wrong: here they are all right
 exchange, a header with SLVERR believed
@@ -69,13 +69,14 @@ exchange, queue towards itself without margin
 exchange, queue towards the delivery that overflows
 core, agenda: due periodi avanti
 core, raccolta: copie oltre Q
+# up to 1,020 lines go through this memory, but never more than 256 are waiting in it: the same place is written again when it has been read
+ours, 8 bits of the line in the memory of the collection
 
 [only slower] the values and the order stay right: only the times or the counters change
 exchange, `head` given back at half a ring and not at a quarter
 exchange, `head` given back only with the repetition
 exchange, bells repeated every 256 cycles and not 512
 exchange, message without a bell right after
-exchange, right position only for the first line of a read
 exchange, cadence of register 7 ignored
 exchange, wait of register 7 ignored
 exchange, myself like any other participant
@@ -108,10 +109,13 @@ core, consegna: k senza giro
 # here `replay_tests.py far` shows it with 200 rounds
 ours, 16 bits of the position in the ring
 
-[not used] the replay never uses or never reads it: still inputs; four registers that the host can read back and the replay does not; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
+[not used] the replay never uses or never reads it: still inputs; four registers that the host can read back and the replay does not; the start from an odd Vcycle (every recording starts from 0); writes and reads of the memories from the host during a run; errors cleared one by one; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
 core, ingressi fermi aspettati
 core, parola della fermata non tenuta
 exchange, `rx_pronto` ignored at the output
+core, copie: parità di partenza
+core, host: gli errori si spengono tutti
+core, host: lettura in corsa segnalata
 core, host: ciclo riletto sbagliato
 core, host: scrive i registri in corsa
 core, host: ingressi fermi riletti sbagliati

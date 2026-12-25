@@ -2,7 +2,7 @@
 
 Per la sessione di Claude che continua il lavoro e vede solo questo repository.
 
-**In due righe:** i tre pezzi ci sono e funzionano nelle prove finte. Il lavoro **non è chiuso**: il giro 12 di revisione ha trovato 3 alti, tutti nelle prove della ripetizione. Le correzioni sono pronte in un file, provate in parte e non ancora applicate.
+**Aggiornamento (25/12, sera): i paragrafi 3, 4 e 5 sono superati.** Le correzioni del giro 12 sono applicate e il file della patch non c'è più. Il giro 13 ha trovato altri 2 alti, corretti, e il metodo è cambiato: `PIANO-metodo.md`. Lo stato vero è in `RISULTATI.md`. Restano validi i paragrafi 1, 6 e 7.
 
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato:**

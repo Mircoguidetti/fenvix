@@ -4,8 +4,9 @@ A counter or an address with fewer bits than it should have is a register with a
 circuit: each `x <= value;` becomes `x <= value & mask;`, and the mask, all ones, is chosen when the simulation starts. A memory is a register with many places: the bit is held in all of them.
 A bit is seen if replay_many stops with at least one program and one FPGA in the place of the real one, as in circuit_faults.py. Not said here: a bit held at 1, two bits together, one alone of many copies (cores, lanes, places of a table: the fault is in all of them), a comparison that ignores
 some bits, a wire or an input that no register holds, and the few registers that are not held (they are in the list).
-Usage: stuck.py [--part 0/1] [--processes 4] [--programs 23] [words of a name ...]        prints `N| name: bits` for those not seen
-       stuck.py --check                 five minutes: cuts whose answer is known, and that --merge takes only whole lists
+Usage: stuck.py [--part 0/1] [--processes 4] [--programs 23] [words of a name ...]        prints `N| name: bits` for those not seen; not 0 if not_seen.txt says something else.
+                                        The list is made with 12 parts: the groups held together, and so a few bits, depend on it
+       stuck.py --check                 two minutes: cuts whose answer is known, and that --merge takes only whole lists
        stuck.py --merge file ... [--write]       the printed lines of all the parts, against not_seen.txt (or written there). 0 if they are the same"""
 import argparse
 import collections
@@ -260,7 +261,28 @@ def main():
     for i in sorted(bits):
         print(f'N| {name[i]}: {runs(bits[i])}')
     print(f'part {a.part} done: {count} bits of {sum(wide[i] for i in chosen)}, {len(left)} not seen' + (', only some names or programs' if a.words or a.programs < len(cf.PROGRAMS) else ''))
-    return 0
+    if not os.path.exists(LIST):
+        print('there is no not_seen.txt')
+        return 1
+    known = parsed(open(LIST, encoding='utf-8').read().splitlines())
+    mine = [(i, b) for i in chosen for b in range(wide[i])][part::of]
+    unseen = set(left)
+    wrong = [f'{name[i]}: {b} is {"not " * ((i, b) in unseen)}seen' for i, b in mine if ((i, b) in unseen) != (b in known.get(name[i], ()))]
+    if part == 0:
+        wrong += [f'{x}: {why}' for x, why in [*((name[i], 'never written') for i in never), *((x, 'not held') for x in free)] if known.get(x) != {why}]
+        wrong += [f'{x}: no such register' for x in known if x not in free and x not in name.values()]
+    print('\n'.join(['not_seen.txt says something else:', *wrong]) if wrong else 'not_seen.txt is right for this part')
+    return bool(wrong)
+
+
+def parsed(lines):
+    """{name: {bit}, or {'never written'} or {'not held'}} of the lines `name: bits`"""
+    out = collections.defaultdict(set)
+    for x in lines:
+        m = re.search(r'^(?:.*?N\| )?([^#].*): (.*)$', x)
+        if m:
+            out[m[1]] |= {m[2]} if m[2] in ('never written', 'not held') else {b for r in m[2].split() for b in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1)}
+    return out
 
 
 KNOWN = [('code', 1, 'fnx4_passo.sv voce', 12, True), ('code', 0, 'fnx4_core.sv plen', 11, True), ('host', 1, 'fnx4_raccolta.sv d_capo[]', 17, True), ('early', 0, 'fnx4_passo.sv n_corsa', 8, True),
@@ -294,15 +316,12 @@ def check():
 
 def together(paths):
     """(lines, bits not seen, all the bits) of the whole list, from the printed lines of every part"""
-    got, ends = collections.defaultdict(set), []
-    for path in paths:
-        for x in open(path, encoding='utf-8').read().splitlines():
-            m = re.search(r'N\| (.*): (.*)$', x)
-            if m:
-                got[m[1]] |= {m[2]} if m[2] in ('never written', 'not held') else {b for r in m[2].split() for b in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1)}
-            m = re.search(r'part (\d+)/(\d+) done: (\d+) bits of (\d+), \d+ not seen(.*)$', x)
-            if m:
-                ends.append((*map(int, m.groups()[:4]), m[5]))
+    text = [x for path in paths for x in open(path, encoding='utf-8').read().splitlines()]
+    got, ends = parsed([x for x in text if 'N| ' in x]), []
+    for x in text:
+        m = re.search(r'part (\d+)/(\d+) done: (\d+) bits of (\d+), \d+ not seen(.*)$', x)
+        if m:
+            ends.append((*map(int, m.groups()[:4]), m[5]))
     if not ends or any(x[4] for x in ends) or len({x[1:2] + x[3:4] for x in ends}) != 1 or sorted(x[0] for x in ends) != list(range(ends[0][1])) or sum(x[2] for x in ends) != ends[0][3]:
         raise SystemExit(f'these are not all the parts of one whole list: {sorted(ends)}')
     words = {k: next(iter(v)) for k, v in got.items() if isinstance(next(iter(v)), str)}
