@@ -13,7 +13,7 @@ FNR == 1 { n++; file[n] = FILENAME; best[n] = 1e9; comp[n] = 1e9 }
 }
 END {
     for (i = 1; i <= n; i++) {
-        printf "%d|%d|%s|%d|%.0f|%d|%.2f|%.2f|", file[i] ~ /315/ ? 315 : 324, l[i], lane[i] ? "yes" : "no", x[i], first[i], send[i], 250000 / first[i] / 19.96, 229900 / first[i] / 19.96
+        printf "%d|%d|%s|%d|%.0f|%d|%.2f|%.2f|", substr(file[i], match(file[i], /-3[0-9][0-9]-/) + 1, 3), l[i], lane[i] ? "yes" : "no", x[i], first[i], send[i], 250000 / first[i] / 19.96, 229900 / first[i] / 19.96
         if (x[i]) printf "%.0f|%.2f|%.2f|", best[i], 250000 / best[i] / 19.96, 229900 / best[i] / 19.96; else printf "-|-|-|"
         printf "%d|%d\n", comp[i], bad[i]
     }

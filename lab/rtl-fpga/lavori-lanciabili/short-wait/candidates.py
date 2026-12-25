@@ -27,6 +27,8 @@ def main():
         print('  per FPGA: cycle', [c['vcpl'] for c in chosen], 'last send', [c['ultimo_xsend'] for c in chosen], 'X = 0', [plain[p][0] for p in fpgas])
         print('  per FPGA: words of the longest program', [c['programma'] for c in chosen], 'work for other FPGAs', [c['urgenti'] for c in chosen])
         print('  earliest last send ever seen per FPGA', [least[p] for p in fpgas], '-> chip', max(least.values()))
+        same = {p: min((c['vcpl'], c['ultimo_xsend'], c['seme']) for c in good if c['p'] == p and c['exchange'] and c['ultimo_xsend'] <= last) for p in fpgas}
+        print(f'  shortest cycle among the programs already made, last send not after {last}:', max(v[0] for v in same.values()), 'seeds', [same[p][2] for p in fpgas])
         print(f'  shortest cycle with every last send up to {LATE}:', max(v for v, _u in early.values()) if all(early.values()) else 'none', [early[p] for p in fpgas])
         for mhz, low, mid, high, now, late in ((250, 2224, 2424, 2524, 353, 700), (229.9, 2045, 2245, 2345, 269, 610)):
             a = 'enough alone' if cycle <= low else 'enough with richer instructions' if cycle <= mid else 'NOT DECIDED' if cycle <= high or free <= high - 50 else 'NOT ENOUGH'

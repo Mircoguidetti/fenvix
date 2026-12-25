@@ -12,7 +12,7 @@ gstack, skill `plan-ceo-review` (Step 0), `plan-eng-review` e `review` sui progr
 | Strada | Sforzo | Sulla carta, 250 MHz | Esito |
 | --- | --- | --- | --- |
 | Scadenze e 5 stadi | 3-4 giorni | 5,3× | si fa per prima: serve a tutte |
-| Più la corsia | altri 14,5-16,5 giorni | 5,7× | compilatore in parallelo; circuito dopo il sì di Mirco |
+| Più la corsia | altri 14,5-16,5 giorni | 5,6× | compilatore in parallelo; circuito dopo il sì di Mirco |
 | Più le istruzioni ricche | 8-12 giorni, circuito non stimato | circa 5,8×, da un conto | riserva; insieme alla corsia se il clock resta a 229,9 |
 | Solo aspettare | 0 | 4,5× | no: il lavoro delle scadenze serve comunque |
 

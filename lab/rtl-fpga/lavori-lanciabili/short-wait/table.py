@@ -16,7 +16,7 @@ def main():
         rows = [json.loads(x) for x in open(name, encoding='utf-8')]
         if not rows:
             continue
-        cores = 315 if '315' in os.path.basename(name) else 324
+        cores = os.path.basename(name).split('-')[1]
         cost = [max(r['period'], r['computation'] * RECEIVE) for r in rows]
         best = min(range(len(rows)), key=cost.__getitem__)
         out = [cores, rows[0]['L'], 'yes' if rows[0]['lane'] else 'no', rows[0]['X'], round(cost[0]), rows[0]['last_send']]

@@ -14,15 +14,17 @@
 | --- | --- | --- |
 | 14 stadi, la partenza | 3,5× | 4,8× |
 | **Meno stadi (A)** | 4,5× | **5,3×** |
-| Corsia (B), 315 core | 4,8× | (sta ancora girando) |
-| **A + B**, 315 core | 5,2× | **5,7×** |
+| Corsia (B), 306 core | (sta girando) | (sta girando) |
+| **A + B**, 306 core | 5,3× | **5,6×** |
 
 - **Perché 3,5× e non 4,1-4,8×,** come diceva `STRADA-5.5x-25-12.md` per i 14 stadi: quella stima usava l'ultimo dato spedito da lr10 **senza memoria**, al ciclo 940. Con la memoria parte al 1.613. Il 3,5× è misurato con il compilatore v4 (§1).
 - **La sorpresa buona è la seconda colonna.** Quasi tutti i dati delle altre FPGA non servono subito: possono arrivare più tardi. Basta dirlo al compilatore. Lo scambio, che oggi è il freno, sparisce dal conto. Serve a tutte le strade, costa 3-4 giorni e nessun circuito nuovo.
 - **Meno stadi da soli arrivano vicino, 5,3×.** Manca il 4% dei cicli. Lo può dare la corsia, oppure le istruzioni più ricche.
-- **Tutto questo a 250 MHz.** A 229,9 MHz, il massimo di oggi, A + B fa 5,2×.
+- **La corsia da sola dà più dei meno stadi da soli,** 5,5× contro 5,3× con 315 core, ma chiede un circuito nuovo. Insieme si guadagna ancora poco: tagliano la stessa attesa.
+- **Il margine è piccolo: dal 5,5× al 5,6× c'è il 2%.** Il conto mette il 2,4% per le istruzioni che ricevono i dati. Le misure passate vanno fino al 3,6%, e in un caso al 7%: con il 3,6% A + B fa 5,5×, con il 7% fa 5,4×.
+- **Tutto questo a 250 MHz.** A 229,9 MHz, il massimo di oggi, A + B fa 5,2×: lì servono anche le istruzioni più ricche.
 - **Lo scambio lento non fa più paura al calcolo.** Con le scadenze, a 5 stadi, il ciclo resta lo stesso anche con 3.000 cicli di scambio, contro i 1.919-2.288 stimati. Due programmi: 2.323 e 2.331. A + B è misurato solo a 1.919.
-- **Che cosa può ancora togliere il 5,7×: la parola che ferma il motore.** Il contratto non le permette di arrivare tardi. Se si usa, con un ciclo in volo, per A + B deve partire entro il ciclo 230, ed entro il 353 per restare a 5,5×. Non ho misurato quando parte. Nel programma di lr10 di oggi non c'è, e la sua memoria sta dentro il chip: dal computer arrivano solo il reset e il caricamento.
+- **Che cosa può ancora togliere il 5,6×: la parola che ferma il motore.** Il contratto non le permette di arrivare tardi. Se si usa, con un ciclo in volo, per A + B deve partire entro il ciclo 255, ed entro il 353 per restare a 5,5×. Non ho misurato quando parte. Nel programma di lr10 di oggi non c'è, e la sua memoria sta dentro il chip: dal computer arrivano solo il reset e il caricamento.
 
 ## 1. La prova decisa: 5 stadi al posto di 14
 Regole scritte prima, in `STRADA-5.5x-25-12.md` §7. Si legge il programma con lo scambio, si decide sui 5 stadi.
@@ -35,9 +37,9 @@ Regole scritte prima, in `STRADA-5.5x-25-12.md` §7. Si legge il programma con l
 | Durata del ciclo con lo scambio stimato | 3.546 | **2.805** | 3.068 |
 
 - **Meno stadi da soli tolgono 741 cicli, il 21%.** Controllo: il primo tentativo a 14 stadi, senza scambio, ridà su tutte e 8 le FPGA i numeri di `lab/rtl-fpga/lr10-program/results/lr10-compile.txt`.
-- **Calcolo: non deciso.** 2.630 è oltre 2.524, ma senza scambio è 2.322, dentro 2.474. La regola dice di cercare un programma più corto fra quelli già calcolati: quello con l'invio meno tardo non migliora, quindi il calcolo resta fra 2.322 e 2.630.
+- **Calcolo: si continua.** 2.630 è oltre 2.524, ma senza scambio è 2.322, dentro 2.474: allora la regola dice di cercare un programma più corto fra quelli già calcolati. C'è: 2.331 cicli, con lo stesso ultimo invio e la stessa durata (`results/L5.txt`). Sta nella fascia 2.225-2.424, "si continua con le istruzioni ricche".
 - **Ultimo dato: oltre 700.** La regola dice di misurare prima quanto possono arrivare tardi i dati. È il punto 2.
-- **A 229,9 MHz** il calcolo passa la soglia di un soffio: 2.322 contro 2.295 (2.345 meno 50). Lì la regola direbbe di preparare la corsia. Decide la colonna a 250 MHz, scritta prima.
+- **A 229,9 MHz** la regola direbbe di preparare la corsia: senza scambio 2.322, sopra 2.295 (2.345 meno 50). Decide la colonna a 250 MHz, scritta prima.
 
 ## 2. Quanto possono arrivare tardi i dati
 Fin qui il compilatore pretende che tutti i dati delle altre FPGA siano arrivati quando il ciclo comincia. Il contratto permette di più (`../isa-v4/ISA-v4.md` §5.4): ogni gruppo di dati può avere la sua scadenza. **Il circuito di oggi lo sa già fare** e le sue prove lo coprono (`core-v4/rtl/fnx4_passo.sv`, `core-v4/prove4.py`); **il compilatore no**, non scrive mai una scadenza.
@@ -52,7 +54,7 @@ Ho dato a ogni dato la scadenza che il suo lettore può sopportare, oppure quell
 | 5 stadi, scambio 3.000 | 3.886 | 2.323 | 2.331 |
 
 - **La regola: "se l'invio meno il ritardo permesso resta sopra 700, si prepara la corsia".** A 5 stadi il peggiore è sotto zero (−81) nel secondo modo, e al più 392 nel primo (2.316 meno 5 meno 1.919). **Non resta sopra 700: lo scambio non obbliga alla corsia.**
-- **Il calcolo, riletto sul calendario nuovo con le scadenze, è 2.316.** La regola parlava dei programmi già calcolati, questo è nuovo: lo scrivo, ma l'esito è lo stesso anche con 2.322, nella fascia "si continua con le istruzioni ricche" (2.225-2.424). È un calendario, non ancora un programma finito.
+- **Il calcolo, riletto sul calendario nuovo con le scadenze, è 2.316.** La regola parlava dei programmi già calcolati e questo è nuovo, ma l'esito è lo stesso. È un calendario, non ancora un programma finito.
 - **Lo scambio può essere anche più lungo del ciclo.** Un dato arrivato tardi si usa tardi, e quello che ne nasce parte tardi con una scadenza più tarda. Con 5 stadi e 3.000 cicli di scambio il calendario resta 2.331. Correggo così `STRADA-5.5x-25-12.md`, che diceva "se lo scambio costa 2.288 cicli le scadenze non bastano mai": su lr10 non è vero.
 
 ## 3. La domanda di Mirco: meno stadi e corsia insieme?
@@ -62,14 +64,16 @@ Ho dato a ogni dato la scadenza che il suo lettore può sopportare, oppure quell
 | --- | --- | --- | --- | --- | --- |
 | 14 stadi, 324 core | 3.546 | 2.566 | 2.628 | 4,77× | 4,38× |
 | A: 5 stadi, 324 core | 2.805 | 2.316 | 2.372 | 5,28× | 4,86× |
-| B: corsia, 14 stadi, 315 core | 2.591 | (sta girando) | | | |
-| **A + B: corsia, 5 stadi, 315 core** | 2.347 | **2.154** | 2.206 | **5,68×** | 5,22× |
+| B: corsia, 14 stadi, 306 core | (sta girando) | | | | |
+| **A + B: corsia, 5 stadi, 306 core** | 2.351 | **2.179** | 2.231 | **5,61×** | 5,16× |
+| B con 315 core | 2.591 | 2.208 | 2.261 | 5,54× | 5,09× |
+| A + B con 315 core | 2.347 | 2.154 | 2.206 | 5,68× | 5,22× |
 
 "Con ricezione" aggiunge il 2,4% per le istruzioni che ricevono i dati, misurato altrove e non dentro questi calendari. 5,5× vuol dire al più 2.277 cicli.
 
-- **Un solo programma ha trovato i calendari con la corsia.** Il controllo che li rilegge è un altro e non usa niente del primo per le regole del motore: il calendario da 2.154 esiste ed è valido. Un secondo programma che lo cerchi da capo non c'è.
-- **La corsia toglie core:** ne restano 309-315 su 324. Per questo i numeri con la corsia contano 315 core.
-- **Una sola divisione per FPGA, non tre.** La regola già scritta per la corsia (C5b) vuole almeno il 5% in più come mediana di 3 semi, e più veloce in tutti e tre. Qui, su un seme, A + B contro A è **il 7,5% di velocità in più** (2.316 contro 2.154). Promette bene, ma la regola non è ancora passata.
+- **Un solo programma ha trovato i calendari con la corsia.** Il controllo che li rilegge è un altro e non usa niente del primo per le regole del motore: il calendario esiste ed è valido per le regole controllate. Non contiene le istruzioni che ricevono i dati, né le porte che occupano nella corsia: per quelle c'è il 2,4%. Un secondo programma che lo cerchi da capo non c'è.
+- **La corsia toglie core:** 17-22 per FPGA (`../corsia-lr10/RISULTATI.md`), quindi da 324 ne restano 302-307. Il caso vero è 306. I 315 sono quelli dello studio di prima, che partiva da 331: li tengo per confronto.
+- **Una sola divisione per FPGA, non tre.** La regola già scritta per la corsia (C5b) vuole almeno il 5% in più come mediana di 3 semi, e più veloce in tutti e tre, contro 331 core senza corsia. Qui, su un seme e contro 324 core, A + B è **il 6,3% più veloce** di A (2.316 contro 2.179). Promette bene, ma la regola non è ancora passata.
 - **Prova gratis piccola che lo chiarisce:** gli altri due semi, stessi programmi. 0 €, circa 3 ore di macchina.
 
 ## 4. Che cosa manca, in giorni (STIMATO da me, senza una misura dietro)
@@ -106,5 +110,6 @@ Per far stare in memoria la compilazione avevo aggiunto 12 GB di memoria su disc
 
 ## Revisioni
 Primo giro del revisore: 0 critici, 1 alto, 4 medi, 4 bassi. Ha trovato un limite che non esiste (il ciclo può scendere sotto lo scambio) e un controllo che saltava 42 arrivi. Corretto tutto e rifatte le misure: senza corsia i cicli non cambiano, con la corsia da 2.126 a 2.154.
+Secondo giro: pulito, 0 critici, 0 alti, 4 medi. Il più importante: con la corsia i core sono 302-307 e non 315. Rifatta la misura con 306: il 5,7× è diventato 5,6×.
 - gstack: `gstack/30-plan-eng-review-meno-stadi.md`.
 - Revisore esterno: `gstack/31-revisore-esterno-meno-stadi.md`.

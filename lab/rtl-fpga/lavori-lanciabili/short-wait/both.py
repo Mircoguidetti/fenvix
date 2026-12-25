@@ -7,7 +7,7 @@ the number of stages, X for the values sent to other FPGAs, and a deadline for e
                                                slack: the delay that the readers of the word can bear; need: the delay that its send needs
 Every schedule is checked: ricontrolla.py for the engine rules, this file for deadlines and exchange. `computation` = VCPL without the exchange.
 A word is received by one XRCV, L cycles before its first use, and goes to the lane with one SEND more. Not counted: the slots of those
-instructions (2.4 % of the cycle, table.py), registers of the normal cores, more than 7 batches per pair of FPGAs. The lane is an extra core beside NX x NY."""
+instructions, and the lane's ports they use (2.4 % of the cycle, table.py), registers of the normal cores, more than 7 batches per pair of FPGAs. The lane is an extra core beside NX x NY."""
 import array
 import concurrent.futures as cf
 import json
@@ -58,6 +58,7 @@ def build(where, lat):
             ('static bool manda(', f'static int legge(int i, int *o);\nstatic int receive(int c) {{ return {int(READ)} * (c == BASE ? 2 * L + SALTO + 1 : L); }}   // XRCV, and SEND for the lane\nstatic bool manda('),
             ('    extra.assign(N, 0);\n}', '    extra.assign(N, 0); head.assign(N, 0);\n    int o[4]; for (int i = 0; i < N; i++) for (int j = legge(i, o) - 1; j >= 0; j--) '
              'if (genere[o[j]] == INGRESSO) head[i] = max(head[i], adj[o[j]] + receive(nodi[i].core));\n}'),
+            ('if (dato_host[x] && genere[x] == g) metti(x, NF);', 'if (dato_host[x] && genere[x] == g) metti(x, g == INGRESSO ? 0 : NF);   // it comes with a SEND'),
             ('prio(N), pronto(N, 0), manca(N);', 'prio(N), pronto(head), manca(N);'),
             ('attesa.push({0, -prio[i], i});', 'attesa.push({head[i], -prio[i], i});'),
             ('v.push_back({z, T[z]});', 'v.push_back({z, T[z] - head[z]});'),
@@ -109,13 +110,14 @@ def one(where, p, exe, lat, lane, X, D, tag):
     for kind, a, _b, i, x, t in c['nodi']:
         read = [v for f, v in d['W'].istr[i].items() if f in 'abcd'] if kind == 'op' else [x if kind == 'invio' else new[x]]
         early += any(v in hosts and t < D.get(d['reads'].get(v), 0) + READ * (2 * lat + c['salto'] + 1 if a >= k else lat) for v in read)
+    bank = sum(v in hosts and not b < c['nf'] for (_c, v), b in c['banco'].items())
     tails = array.array('i')
     with open(cal + '.tails', 'rb') as h:
         tails.frombytes(h.read())
     for f in (cal, cal + '.adj', cal + '.tails'):
         os.remove(f)
     return dict(fpga=p, period=period, computation=c['vcpl'], limit=r['limite'], last_send=max(sends.values(), default=0), in_lane=r['istruzioni_corsia'],
-                heaviest=num['carico_max_normale'], beyond_registers=num['core_oltre_v2'], wrong=dict(wrong, **({'exchange': late + early} if late + early else {})),
+                heaviest=num['carico_max_normale'], beyond_registers=num['core_oltre_v2'], wrong=dict(wrong, **({'exchange': late + early + bank} if late + early + bank else {})),
                 seconds=r['secondi']), {d['sends'][x]: t for x, t in sends.items()}, {w: tails[x] for x, w in d['reads'].items()}
 
 

@@ -11,3 +11,11 @@ Ogni giro: un'altra istanza di Claude, nuova, che riceve solo i file e la domand
 | MEDIO | 3,5× a 14 stadi contro il 4,1-4,8× del documento prima, senza spiegazione | le due tabelle | spiegato, e misurato con il compilatore v4: 3.546 |
 | MEDIO | A + B ha un programma solo | `deadlines.py` non sa fare la corsia | scritto al §3 |
 | BASSO | regola citata a metà; scostamento dalla regola non dichiarato; "durata vera" che contiene una stima; un paragrafo fuori posto | righe del documento | corretti tutti e quattro |
+
+## Giro 2: 0 critici, 0 alti, 4 medi. Pulito
+| Voto | Rilievo | Prova del revisore | Che cosa ho fatto |
+| --- | --- | --- | --- |
+| MEDIO | la regola "si cerca un programma più corto fra quelli già calcolati" era letta male | in `L5.log` ce n'è uno da 2.331 con lo stesso ultimo invio; `candidates.py` cercava solo sotto 700 | testo corretto, riga nuova in `candidates.py`. L'esito diventa "si continua", non più "non deciso" |
+| MEDIO | nella corsia i dati ricevuti stavano nei banchi sbagliati (8-15 invece di 0-7) e il controllo non se ne accorgeva | 21 parole su 21 nella FPGA 7; contratto della corsia §2 e §5 | banco corretto e controllo aggiunto in `both.py`; le misure con 306 core sono già così. Quelle con 315 no: sul chip a 6 core il revisore ha misurato 5 cicli di differenza su 2.305 |
+| MEDIO | non era scritto quanto pesa il 2,4% della ricezione | con il 7% A + B scende sotto 5,5× | scritto in cima |
+| MEDIO | i core che restano con la corsia sono 302-307, non 309-315: la fonte partiva da 331 | `corsia-lr10/RISULTATI.md` | rifatte le misure con 306 core; scritta la differenza con C5b |
