@@ -1,0 +1,47 @@
+The changes of the files-memories (lab/rtl-fpga/memory-images/ported/, patches 1-6, branch claude/project-thread-emz2xv, a32ce2e7) together with graft.patch, on base 73e28dc2, 25/12/2026
+ours then theirs, theirs then ours: diff -r of the two trees:
+(end; sources.txt left out: make_rtl.py has written it only in the first one)
+
+== short_tests.sh
+ok    prova_design, 140 s
+ok    prova_design_324, 282 s
+ok    prova_rapporti, 290 s
+ok    test_macchina_1, 183 s
+ok    test_macchina_2, 91 s
+ok    prova_clock, 380 s
+ok    fai_aws, 0 s
+ok    regola, 44 s
+ok    fai_ponte, 0 s
+ok    test_aws_finto, 108 s
+ok    make_rtl, 1 s
+ok    test_macchina_all_the_rest, 275 s
+ok    test_collect, 239 s
+ok    run_tests, 289 s
+ALL THE SHORT TESTS PASSED
+
+== run_tests.py --part 0/16 pair-k1-256, XCL_PLACES=256
+ok    fault, a loader that believes in 64 places: refused by the loader, it needs 316 places: limiti (); 28 programs, 1 wrong (1 because the circuit differs), 946949 cycles, 308899 writes, 0 pairs of quarters, 1 refused because they need more than 256 places, 90 s; limiti (): AssertionError: the loader refuses a program that has at most 230 values in a queue of 256: FPGA 0: 230 valori in una coda degli XSEND, il massimo è 64 return nome, arg, f(*arg, **kw), None ~^^^^^^^^^^^^ File "/tmp/fbg-with/lab/rtl-fpga/core-v4/prove4.py", line 659, in lim
+ALL PASSED, part 0/16: pair-k1-256, 272 s
+
+== prove4.py --veloce
+alu: casi 1, programmi 1
+circuiti: casi 100, saltati 51, programmi 49, cicli 352750, effetti 82418, pause 2454, cicli_pausa 238087, lotti 14728, letture_n1 49, vcycle 1648, scambio_max 342, pausa_max 687
+densi: casi 40, programmi 40, istruzioni 74583, cicli 303090, effetti 1995411, pause 1139, cicli_pausa 110161, lotti 10845, letture_n1 40, vcycle 1148, scambio_max 381, pausa_max 667
+senza memoria: casi 2, programmi 2, istruzioni 1725, cicli 23032, effetti 55193, pause 142, cicli_pausa 20634, lotti 639, letture_n1 2, vcycle 64, scambio_max 319, pausa_max 487
+toro 12x8: casi 2, programmi 2, istruzioni 43230, cicli 5609, effetti 335363, pause 18, cicli_pausa 833, lotti 160, letture_n1 2, vcycle 15, scambio_max 276, pausa_max 163
+partenze: casi 8, programmi 8, cicli 36120, effetti 246697, pause 156, cicli_pausa 3480, lotti 1572, letture_n1 8, vcycle 152, scambio_max 87, pausa_max 99
+ricarica: casi 2, programmi 2, cicli 11670, effetti 50857, pause 54, cicli_pausa 6547, lotti 344, letture_n1 4, vcycle 32, scambio_max 367, pausa_max 471
+ingressi a flusso: casi 8, programmi 8, cicli 32071, effetti 1712, pause 21, cicli_pausa 459, lotti 918, letture_n1 8, vcycle 214, scambio_max 258, pausa_max 66
+uscite lunghe: casi 4, programmi 4, cicli 35881, effetti 30652, pause 15, cicli_pausa 7847, lotti 128, letture_n1 4, vcycle 52, scambio_max 0, pausa_max 1003
+periodi corti: casi 30, programmi 30, cicli 19686, effetti 24432, pause 0, cicli_pausa 0, lotti 0, letture_n1 30, vcycle 1998, scambio_max 0, pausa_max 0
+senza pause: casi 6, programmi 6, cicli 23890, effetti 358491, pause 0, cicli_pausa 0, lotti 804, letture_n1 6, vcycle 72, pausa_max 0, scambio_max 34
+comandi in corsa: casi 2, programmi 2, comandi 54, cicli 4785, effetti 21463, pause 3, cicli_pausa 37, lotti 114, letture_n1 4, vcycle 26, scambio_max 25, pausa_max 14
+partenza piena: casi 5, programmi 5, cicli 11390, effetti 1320, pause 38, cicli_pausa 122, lotti 0, letture_n1 5, vcycle 55, scambio_max 0, pausa_max 5
+stato in anticipo: casi 5, programmi 5, cicli 17575, effetti 12351, pause 37, cicli_pausa 1357, lotti 261, letture_n1 5, vcycle 261, scambio_max 111, pausa_max 119
+attimi: casi 10, programmi 355, cicli 3920401, effetti 92260, pause 0, cicli_pausa 0, lotti 84953, letture_n1 355, vcycle 27421, scambio_max 4422, pausa_max 0
+limiti: casi 28, programmi 134, cicli 994112, effetti 360411, pause 1621, cicli_pausa 80436, lotti 13104, letture_n1 28, vcycle 1059, scambio_max 4818, pausa_max 2795
+scambio: casi 19, programmi 19, cicli 167245, effetti 110279, pause 8, cicli_pausa 64, lotti 2587, letture_n1 19, vcycle 247, pausa_max 8, scambio_max 1053
+XSEND a caso: casi 20, programmi 20, cicli 121861, effetti 174863, pause 64, cicli_pausa 372, lotti 5941, letture_n1 20, vcycle 260, pausa_max 10, scambio_max 500
+errori: casi 8, programmi 8
+rifiuti: casi 5, programmi 5, cicli 24141, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+305 casi, 0 errori, 306 s

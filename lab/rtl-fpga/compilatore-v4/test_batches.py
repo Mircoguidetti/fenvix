@@ -290,6 +290,17 @@ def awkward(_s=0):
             good = not isinstance(x, str) and (x[:2] == today[:2]) == (what == 'the program of today')
         look(f'X {X}: {what}', good and same and len(tried) == 2 * (what != 'as chosen'))
     look('the limits of the v4 core', CB.LIMITS == kinds('limits'))
+    # the same chip with a memory that does not start from 0: the program of today must have its contents too
+    f = ring(100, 8, fixed)
+    rom, q = f.memoria('rom', 16, 16, 'rom'), f.registro('q', 16, 0)
+    f.prossimo(q, f.op('memr', 16, [rom, f.op('extract', 4, [next(iter(f.regs))], [0])]))
+    f.uscita('q', q)
+    f = P.fnx.leggi_testo(f.testo()).with_images({'rom': P.IMAGES.Image({i: 0x1000 + i for i in range(16)}, True)})
+    kw['divisione'] = lambda g: P.DF.dividi_fpga(g, 8, fissa=collections.defaultdict(lambda: 3, fixed))
+    o.exchange = 13
+    x, tried, same = both(f, 8, o, kw)
+    good = not isinstance(x, str) and same and len(tried) == 2 and list(x[0]['immagini']) == ['rom']
+    look('the program of today, with first contents', good and P.esegui_programma(f, P.modello_rif.Programma(*x[:2], P.TAB, images=True), 8, 1) is None)
     return count
 
 
@@ -671,7 +682,7 @@ def command(_s=0):
         look(isinstance(run('--exchange', 0, '--batches', 7), dict), '--batches 7')
         x = run('--exchange', 1000000, '--row-cost', '1.753731343')
         look(isinstance(x, dict) and x['row_cost'] == '1753731343/1000000000' and isinstance(run('--row-cost', 1000), dict), 'the highest values')
-        for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822'), ('--row-cost', '0.0000000001')):
+        for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822'), ('--row-cost', '0.0000000005'), ('--row-cost', '0.0000000001')):
             x = run(*a)
             look(isinstance(x, str) and x.startswith('NON COMPILATO: parametri') and not os.path.exists(out + '.batches.json'), f'{a}: {x}')
         look(run('--help') == 0, '--help')
@@ -701,6 +712,7 @@ def masks(s):
     for p in range(F):
         c4 = carica4
         v = c4.Caricatore.__new__(c4.Caricatore)
+        v.picco = {}
         v.lim, v.istr, v.p = dict(c4.LIMITI), {}, types.SimpleNamespace(L=o.L, NX=o.NX, NY=o.NY, W=doc['W'])
         v.usa_mem = {c for (q, c), i in P.sequenza(prog).items() if q == p and any(n in ('LLD', 'LST') for _t, n, _v in i)}
         v.usa_mem |= {m['core'] for m in doc['memorie'].values() if m['fpga'] == p}
@@ -885,6 +897,11 @@ def every_error(s):
     return count
 
 
+# where the first contents of the memories are put in the program (../fase2/compilatore/program_images.py)
+CONTENTS = '        doc = program_images.attach(doc, fr.images, fr.derivati)\n        program_images.check(doc, fr.di, fr.images, fr.letture)\n'
+CONTENTS_ON_DISK = '            doc = program_images.attach(doc, images, derivati)\n            program_images.check(doc, di, images, letture)\n'
+
+
 def put(module, old, new):
     """a fault: one line of the code changed."""
     return P.testo(module, old, new)
@@ -955,6 +972,8 @@ FAULTS = [                                                    # (name, rule of t
     ('the second arrangement covers the files of the first', '2.4', put(C, '''{"-again" if r.get("again") else ""}''', ''), awkward),
     ('beyond the limits of the v4 core, the program of today is not tried', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n            break\n        detto', 'if True:\n            break\n        detto'), awkward),
     ('the same, on disk', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n                break', 'if True:\n                break'), awkward),
+    ('the program of today without the first contents of the memories', '2.8', put(C, CONTENTS, '        if not only_today:\n' + CONTENTS.replace('        ', ' ' * 12)), awkward),
+    ('the program of today without the first contents of the memories, on disk', '2.8', put(C, CONTENTS_ON_DISK, '            if not only_today:\n' + CONTENTS_ON_DISK.replace(' ' * 12, ' ' * 16)), awkward),
     ('a cost with any number of digits', '2.5', put(C, ' and row_cost.denominator <= 10**9', ''), command),
     ('without --exchange, errors of the batches do not stop', '2.8', put(C, "    return x, *check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)", "    e, *more = check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)\n    return x, e if o.exchange else {}, *more"), stopped),
     ('an error of the batches gives way to the program of today', '2.8', put(C, " and check_batches.LIMITS.issuperset(errori['batches'])", ''), stopped),

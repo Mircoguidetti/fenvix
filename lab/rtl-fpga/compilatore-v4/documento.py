@@ -112,6 +112,8 @@ def unisci(parti, F, stati):
 
 def da_sola(q, stati):
     """la FPGA q come un chip a sé: le parole che arrivano sono ingressi `x:REGISTRO`, le caselle non vanno a nessuno."""
+    if q.get('images'):
+        raise CF.ErroreCompilaFpga(f'una FPGA da sola non porta il contenuto iniziale delle memorie (immagine): {q["images"]}')
     q = dict(q, p=0)
 
     def z(posti):

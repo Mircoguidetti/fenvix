@@ -1,0 +1,313 @@
+EQUAL: 20000 states from 0, style paths:1000, seed 1, 249773 words of registers, outputs and memories at each: 0 differences; in one piece change up to 13847 of 13847 registers and 780 of 780 memories
+1-0 SEEN, first at state 4: 3 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/frontend/s2_btb_resp_bits_taken
+1-1 NOT SEEN
+1-2 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/egress_unit_2_to_3/q/enq_ptr_value
+1-3 SEEN, first at state 26: 7 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_15/routers/input_unit_2_from_16/states_1_g
+1-4 NOT SEEN
+1-5 NOT SEEN
+1-6 SEEN, first at state 3: 5 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_4/routers/egress_unit_1_to_8/q/ram_ext/Memory
+1-7 SEEN, first at state 0: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_7/routers/input_unit_0_from_16/states_4_vc_sel_2_0
+1-8 SEEN, first at state 88: 1 words, first in harness/chiptop0/system/subsystem_cbus/buffer/bundleIn_0_d_q/ram_ext/Memory
+1-9 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/frontend/btb/stack_1
+1-10 NOT SEEN
+1-11 SEEN, first at state 7: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_7_valid_0
+2-0 NOT SEEN
+2-1 SEEN, first at state 5: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/ex_reg_cause
+2-2 SEEN, first at state 3: 31 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/ex_ctrl_branch
+2-3 SEEN, first at state 9: 4 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+2-4 NOT SEEN
+2-5 SEEN, first at state 5: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sinkA/putbuffer/data_ext/Memory
+2-6 SEEN, first at state 17: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/sExp_Z
+2-7 SEEN, first at state 1: 3 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_8/routers/input_unit_0_from_17/states_1_vc_sel_2_0
+2-8 SEEN, first at state 403: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/wb_toint_exc
+2-9 SEEN, first at state 9: 4 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/rf_ext/Memory
+2-10 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/sigX_Z
+2-11 SEEN, first at state 7: 2 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_highAlignedSigC
+2-12 SEEN, first at state 552: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/icache/refill_paddr
+2-13 SEEN, first at state 2: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_9/routers/input_unit_0_from_0/states_0_vc_sel_1_2
+2-14 NOT SEEN
+2-15 SEEN, first at state 3: 7 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/bankedStore/cc_banks_2/cc_banks_0_ext/mem_0_0/ram_RW_0_r_en_pipe_0
+2-16 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_3_from_17/salloc_outs_0_flit_payload
+2-17 SEEN, first at state 125: 9 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/icache/tag_array/tag_array_0_ext/mem_0_0/ram_RW_0_r_addr_pipe_0
+2-18 SEEN, first at state 40: 3 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/frontend/s1_pc
+2-19 SEEN, first at state 0: 4 words, first in harness/chiptop0/system/tile_prci_domain/buffer/x1_e_q/enq_ptr_value
+2-20 SEEN, first at state 40: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/mem_reg_wdata
+2-21 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_4/routers/output_unit_0_to_13/states_4_c
+2-22 SEEN, first at state 204: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/csr/reg_mip_ssip
+2-23 SEEN, first at state 142: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_5_valid_3
+2-24 NOT SEEN
+2-25 SEEN, first at state 121: 25 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/fq/valid_1
+2-26 SEEN, first at state 48: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/majorExc_Z
+2-27 SEEN, first at state 20: 17 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/nif_master_3/a/q/maybe_full
+2-28 SEEN, first at state 9: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/dfma/io_out_b_data
+2-29 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/routers/input_unit_1_from_10/states_1_g
+2-30 SEEN, first at state 49: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+2-31 SEEN, first at state 4: 4 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_10/routers/input_unit_3_from_13/states_3_g
+2-32 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/s1_pc
+2-33 SEEN, first at state 1527: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/div/remainder
+2-34 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/routers/input_unit_2_from_16/input_buffer/qs_2/maybe_full
+2-35 SEEN, first at state 2: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_5/routers/input_unit_0_from_14/input_buffer/qs_1/maybe_full
+2-36 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_5/routers/input_unit_0_from_14/input_buffer/heads_1
+2-37 SEEN, first at state 6: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/input_unit_0_from_12/salloc_arb/mask
+2-38 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/dcache/lfsr_prng/state_5
+2-39 SEEN, first at state 7: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/fpmu/io_out_b_data
+2-40 SEEN, first at state 7: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/fq/elts_1_xcpt_ae_inst
+2-41 SEEN, first at state 28: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sign
+2-42 NOT SEEN
+2-43 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_2/routers/ingress_unit_1_from_6/route_buffer/maybe_full
+2-44 NOT SEEN
+2-45 NOT SEEN
+2-46 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/tlb_sectored_entries_0_2_valid_1
+2-47 SEEN, first at state 9: 6 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/ex_ctrl_sel_alu2
+2-48 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/ingress_unit_2_from_4/route_buffer/enq_ptr_value
+2-49 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_4_data_0
+3-0 SEEN, first at state 0: 20 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/frontend/fq/elts_3_btb_taken
+3-1 SEEN, first at state 397: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/wb_reg_cause
+3-2 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/buffer_3_x1_flit_0_b_payload
+3-3 SEEN, first at state 3893: 23 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/icache/tag_array/tag_array_0_ext/mem_0_0/ram_RW_0_r_addr_pipe_0
+3-4 SEEN, first at state 6959: 2 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/rf_ext/Memory
+3-5 SEEN, first at state 530: 2 words, first in anticipa/127764
+3-6 SEEN, first at state 18: 3 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/core/mem_reg_valid
+3-7 SEEN, first at state 162: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/rf_ext/Memory
+3-8 SEEN, first at state 59: 2 words, first in anticipa/71583
+3-9 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/buffer_1_x1_flit_0_b_payload
+3-10 SEEN, first at state 7: 1 words, first in harness/chiptop0/system/subsystem_pbus/buffer/x1_a_q/ram_ext/Memory
+3-11 SEEN, first at state 340: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_5/routers/egress_unit_2_to_11/q/ram_ext/Memory
+3-12 SEEN, first at state 360: 1 words, first in harness/chiptop0/system/subsystem_cbus/buffer/bundleIn_0_d_q/ram_ext/Memory
+3-13 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_mulAddResult_b
+3-14 SEEN, first at state 313: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_1_valid_2
+3-15 SEEN, first at state 65: 2 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+3-16 SEEN, first at state 82: 3 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_1_from_11/states_2_vc_sel_3_1
+3-17 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_2_from_13/states_0_vc_sel_3_1
+3-18 SEEN, first at state 4: 14 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_5_tag_vpn
+3-19 SEEN, first at state 14: 3 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/icache/s2_hit
+3-20 SEEN, first at state 15: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_3_data_0
+3-21 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/mem_reg_wdata
+3-22 SEEN, first at state 3: 2 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+3-23 NOT SEEN
+3-24 SEEN, first at state 1186: 15 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/dcache/tlb_sectored_entries_0_4_tag_vpn
+3-25 SEEN, first at state 2: 2 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+3-26 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/ptw/data_1_0
+3-27 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/switch_allocator/arbs_2/lock_0
+3-28 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/s2_speculative
+3-29 SEEN, first at state 6: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/csr/reg_mstatus_mprv
+3-30 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/queue/deq_ptr_value
+3-31 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
+3-32 NOT SEEN
+3-33 NOT SEEN
+3-34 SEEN, first at state 5: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/btb/brIdx_17
+3-35 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+3-36 SEEN, first at state 52: 2 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory
+3-37 NOT SEEN
+3-38 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
+3-39 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/icache/repl_way_v0_prng/state_6
+3-40 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_6/routers/egress_unit_1_to_12/channel_empty
+3-41 SEEN, first at state 0: 4 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/egress_unit_1_to_6/channel_empty
+3-42 SEEN, first at state 5: 6 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/ex_ctrl_wfd
+3-43 SEEN, first at state 6: 6 words, first in anticipa/19611
+3-44 SEEN, first at state 0: 1 words, first in anticipa/15196
+3-45 SEEN, first at state 14: 31 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/fq/valid_1
+3-46 SEEN, first at state 2: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/csr/reg_pmp_2_cfg_a
+3-47 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/fpuOpt/ex_reg_ctrl_typeTagOut
+3-48 NOT SEEN
+3-49 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/core/ex_reg_rs_lsb_0
+21-0 SEEN, first at state 72: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/ex_reg_inst
+21-1 SEEN, first at state 602: 9 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/dcache/tlb_state_reg_1
+21-2 SEEN, first at state 96: 3 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/input_unit_0_from_12/states_2_g
+21-3 SEEN, first at state 3: 2 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/mem_reg_rs2
+21-4 SEEN, first at state 8: 10 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/routers/input_unit_2_from_16/states_3_g
+21-5 SEEN, first at state 1: 9 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/ptw/state_reg
+21-6 SEEN, first at state 2: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/routers/fired_1
+21-7 SEEN, first at state 8: 3 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_13/routers/input_unit_0_from_4/states_0_g
+21-8 SEEN, first at state 73: 2 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/s2_tlb_resp_miss
+21-9 SEEN, first at state 50: 8 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_13/routers/input_unit_0_from_4/states_0_g
+21-10 SEEN, first at state 0: 6 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain/routers/output_unit_0_to_9/states_3_c
+21-11 SEEN, first at state 76: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/s2_tlb_resp_pf_inst
+21-12 SEEN, first at state 154: 5 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/icache/data_arrays_0/data_arrays_0_0_ext/mem_0_0/ram_RW_0_r_addr_pipe_0
+21-13 SEEN, first at state 1: 12 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_16/routers/input_unit_3_from_17/salloc_outs_0_out_vid
+21-14 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/rf_ext/Memory
+21-15 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_1_from_11/salloc_outs_0_flit_flow_egress_node
+21-16 SEEN, first at state 51: 2 words, first in anticipa/71820
+21-17 SEEN, first at state 7495: 2 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/tlb_special_entry_data_0
+21-18 SEEN, first at state 9: 5 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sExp
+21-19 SEEN, first at state 1: 4 words, first in anticipa/19606
+21-20 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/subsystem_sbus/coupler_to_port_named_mmio_custom_port_tl/buffer/x1_a_q/maybe_full
+21-21 SEEN, first at state 185: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/s1_pc
+21-22 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/ptw/state_reg
+21-23 SEEN, first at state 10: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/core/div/neg_out
+21-24 SEEN, first at state 23: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/_id_stall_fpu_r
+21-25 SEEN, first at state 0: 3 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/csr/reg_dpc
+21-26 SEEN, first at state 12: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/ex_reg_cause
+21-27 SEEN, first at state 11: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/routers/input_unit_2_from_16/states_2_g
+21-28 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_13/routers/output_unit_1_to_10/states_4_c
+21-29 NOT SEEN
+21-30 SEEN, first at state 21: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/dcache/counter
+21-31 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_2_from_13/input_buffer/tails_1
+21-32 SEEN, first at state 0: 4 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/btb/idxs_5
+21-33 SEEN, first at state 41: 24 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/fq/valid_3
+21-34 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_13/routers/input_unit_3_from_14/salloc_arb/mask
+21-35 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/frontend/icache/vb_array
+21-36 SEEN, first at state 140: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/io_out_b_data
+21-37 SEEN, first at state 10: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_16/routers/input_unit_0_from_7/salloc_arb/mask
+21-38 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/icache/data_arrays_0/data_arrays_0_0_ext/mem_0_2/ram_RW_0_r_addr_pipe_0
+21-39 NOT SEEN
+21-40 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/icache/vb_array
+21-41 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/frontend/btb/tgtPages_1
+21-42 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/s4_req_set
+21-43 SEEN, first at state 19: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_15/routers/input_unit_2_from_16/input_buffer/qs_2/ram_ext/Memory
+21-44 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_10/routers/input_unit_3_from_13/input_buffer/qs_3/ram_ext/Memory
+21-45 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/buffer/x1_e_q/deq_ptr_value
+21-46 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/dcache/tlb_sectored_entries_0_4_valid_2
+21-47 NOT SEEN
+21-48 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/ex_ctrl_rfs2
+22-0 SEEN, first at state 1404: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/frontend/tlb/state_vec_0
+22-1 SEEN, first at state 0: 4 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/wb_reg_cause
+22-2 SEEN, first at state 3: 1 words, first in harness/chiptop0/system/tile_prci_domain/buffer/bundleIn_0_d_q/deq_ptr_value
+22-3 SEEN, first at state 3: 66 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/dcache/data/data_arrays_0/data_arrays_0_ext/mem_0_0/ram_RW_0_r_en_pipe_0
+22-4 SEEN, first at state 9: 3 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_15/routers/input_unit_2_from_16/states_3_vc_sel_1_1
+22-5 SEEN, first at state 74: 3 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/frontend/fq/elts_4_btb_taken
+22-6 SEEN, first at state 3: 12 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/nif_master_4/a/head_counter
+22-7 SEEN, first at state 2: 2 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/sfma/fma/roundRawFNToRecFN_io_in_b_sExp
+22-8 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_13/routers/input_unit_2_from_12/salloc_arb/mask
+22-9 SEEN, first at state 0: 2 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/s1_tlb_req_vaddr
+22-10 NOT SEEN
+22-11 SEEN, first at state 46: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/s2_req_addr
+22-12 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_15/buffer_2_x1_credit_return_r
+22-13 SEEN, first at state 202: 2 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/ex_reg_inst
+22-14 SEEN, first at state 31: 1 words, first in harness/mem/srams/mem/storage
+22-15 SEEN, first at state 36: 3 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/div/state
+22-16 SEEN, first at state 0: 2 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/ex_reg_inst
+22-17 SEEN, first at state 24: 8 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sinkX/x/maybe_full
+22-18 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/rf_ext/Memory
+22-19 NOT SEEN
+22-20 SEEN, first at state 191: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/core/csr/reg_mstatus_spie
+22-21 SEEN, first at state 189: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/icache/counter
+22-22 SEEN, first at state 26: 2 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/s5_dat
+22-23 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/dcache/s2_valid
+22-24 NOT SEEN
+22-25 SEEN, first at state 4: 2 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/abc_mshrs_4/meta_tag
+22-26 SEEN, first at state 1: 2 words, first in harness/chiptop0/system/tile_prci_domain/buffer/x1_e_q/deq_ptr_value
+22-27 SEEN, first at state 208: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/s2_tlb_resp_ae_inst
+22-28 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_4/routers/egress_unit_2_to_9/q/ram_ext/Memory
+22-29 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/mem_reg_mem_size
+22-30 SEEN, first at state 3: 10 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/ingress_unit_1_from_3/vcalloc_buffer/deq_ptr_value
+22-31 NOT SEEN
+22-32 SEEN, first at state 30: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/mem_reg_wdata
+22-33 SEEN, first at state 53: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/debug_va_stall_ctr
+22-34 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/robin_filter
+22-35 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/tlMasterXbar/beatsLeft
+22-36 SEEN, first at state 59: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_1_from_11/states_4_g
+22-37 SEEN, first at state 2: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_15/routers/input_unit_2_from_16/states_4_g
+22-38 NOT SEEN
+22-39 SEEN, first at state 8: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+22-40 SEEN, first at state 1: 5 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_16/routers/input_unit_0_from_7/input_buffer/qs_0/ram_ext/Memory
+22-41 SEEN, first at state 3: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_6/routers/ingress_unit_2_from_19/route_q/deq_ptr_value
+22-42 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_10/routers/input_unit_3_from_13/states_3_vc_sel_0_4
+22-43 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/routers/input_unit_2_from_16/input_buffer/heads_0
+22-44 SEEN, first at state 124: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/dcache/tlb_sectored_entries_0_5_valid_0
+22-45 NOT SEEN
+22-46 SEEN, first at state 55: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_5_valid_1
+22-47 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_16/routers/input_unit_0_from_7/input_buffer/qs_4/ram_ext/Memory
+22-48 SEEN, first at state 2: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_5_tag_v
+22-49 NOT SEEN
+23-0 NOT SEEN
+23-1 SEEN, first at state 18: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory
+23-2 SEEN, first at state 528: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/frontend/tlb/r_sectored_repl_addr
+23-3 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/buffer/x1_c_q/ram_ext/Memory
+23-4 SEEN, first at state 16: 16 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/dcache/pstore2_addr
+23-5 SEEN, first at state 157: 2 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+23-6 NOT SEEN
+23-7 SEEN, first at state 21: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/input_unit_0_from_12/states_2_vc_sel_1_0
+23-8 SEEN, first at state 3: 14 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/tlMasterXbar/beatsLeft
+23-9 SEEN, first at state 41: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/tlb/r_superpage_repl_addr
+23-10 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/btb/r_btb_updatePipe_bits_cfiType
+23-11 SEEN, first at state 16: 4 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_isZero
+23-12 NOT SEEN
+23-13 SEEN, first at state 459: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/routers/vc_allocator/mask
+23-14 SEEN, first at state 55: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/c_mshr/probes_done
+23-15 SEEN, first at state 254: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/btb/isValid
+23-16 SEEN, first at state 45: 2 words, first in anticipa/127764
+23-17 SEEN, first at state 307: 3 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/div/neg_out
+23-18 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/routers/input_unit_1_from_11/mask
+23-19 SEEN, first at state 61: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory
+23-20 NOT SEEN
+23-21 SEEN, first at state 36: 2 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/icache/s2_hit
+23-22 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_8/routers/output_unit_0_to_17/states_4_c
+23-23 SEEN, first at state 0: 3 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/core/csr/reg_mstatus_tsr
+23-24 SEEN, first at state 0: 13 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain/routers/ingress_unit_3_from_2/route_buffer/deq_ptr_value
+23-25 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_bit0AlignedSigC
+23-26 SEEN, first at state 12: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/dcache/release_ack_wait
+23-27 SEEN, first at state 6: 10 words, first in anticipa/20694
+23-28 SEEN, first at state 63: 3 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/div/state
+23-29 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_2/routers/switch_io_sel_REG_2_0_2_0
+23-30 SEEN, first at state 5: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/sfma/fma/roundRawFNToRecFN_io_in_b_sig
+23-31 NOT SEEN
+23-32 SEEN, first at state 8: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/csr/reg_mstatus_prv
+23-33 SEEN, first at state 23: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/dcache/s2_tlb_xcpt_pf_st
+23-34 NOT SEEN
+23-35 SEEN, first at state 1: 4 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/rf_ext/Memory
+23-36 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/routers/vc_allocator/in_alloc_mask
+23-37 SEEN, first at state 1285: 3 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/ptw/state
+23-38 NOT SEEN
+23-39 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/lfsr_prng/state_10
+23-40 SEEN, first at state 34: 1 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/core/mem_reg_wdata
+23-41 NOT SEEN
+23-42 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sig
+23-43 SEEN, first at state 58: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/routers/input_unit_1_from_10/input_buffer/heads_3
+23-44 SEEN, first at state 13783: 5 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/ex_ctrl_sel_alu2
+23-45 SEEN, first at state 234: 2 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/s1_pc
+23-46 NOT SEEN
+23-47 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/abc_mshrs_0/w_rprobeacklast
+23-48 SEEN, first at state 10: 4 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/btb/idxs_25
+23-49 NOT SEEN
+24-0 NOT SEEN
+24-1 SEEN, first at state 7: 5 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_9/routers/input_unit_0_from_0/states_2_vc_sel_1_0
+24-2 SEEN, first at state 29: 4 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+24-3 SEEN, first at state 182: 8 words, first in anticipa/163442
+24-4 SEEN, first at state 1285: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/routers/input_unit_0_from_2/mask
+24-5 SEEN, first at state 2: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/buffer_1_x1_credit_return_r
+24-6 SEEN, first at state 7: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/ptw/mem_resp_data
+24-7 SEEN, first at state 2064: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/directory/write/ram_ext/Memory
+24-8 SEEN, first at state 984: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/abc_mshrs_1/meta_dirty
+24-9 SEEN, first at state 72: 3 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/csr/reg_dpc
+24-10 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/buffer_2_x1_flit_0_b_payload
+24-11 SEEN, first at state 69: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_8/routers/egress_unit_1_to_15/q/ram_ext/Memory
+24-12 SEEN, first at state 10: 2 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/ex_reg_inst
+24-13 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_10/routers/input_unit_2_from_11/states_4_flow_egress_node
+24-14 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/dcache/release_state
+24-15 SEEN, first at state 5: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_12/routers/fired_3
+24-16 NOT SEEN
+24-17 SEEN, first at state 5: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_1_valid_3
+24-18 SEEN, first at state 3: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/buffer_x1_flit_0_b_flow_vnet_id
+24-19 SEEN, first at state 88: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory
+24-20 SEEN, first at state 59: 13 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/tlb_sectored_entries_0_5_tag_vpn
+24-21 SEEN, first at state 8: 4 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/div/remainder
+24-22 SEEN, first at state 65: 8 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/fq/valid_2
+24-23 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_10/routers/input_unit_0_from_1/salloc_outs_0_flit_flow_egress_node
+24-24 SEEN, first at state 163: 2 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data
+24-25 SEEN, first at state 13: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/fpmu/io_out_b_data
+24-26 SEEN, first at state 142: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/dfma/io_out_b_data
+24-27 SEEN, first at state 0: 6 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_2/routers/egress_unit_1_to_4/q/deq_ptr_value
+24-28 SEEN, first at state 769: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/ptw/count
+24-29 SEEN, first at state 15: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/s1_did_read
+24-30 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_5/routers/ingress_unit_2_from_16/out_bundle_bits_out_virt_channel
+24-31 SEEN, first at state 9: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/dfma/io_out_b_data
+24-32 SEEN, first at state 18: 5 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_13/routers/input_unit_0_from_4/states_3_vc_sel_3_0
+24-33 NOT SEEN
+24-34 SEEN, first at state 11: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/mem_reg_wdata
+24-35 SEEN, first at state 6: 53 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/fq/valid_4
+24-36 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/sExp_Z
+24-37 SEEN, first at state 10: 2 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/wb_reg_wdata
+24-38 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_5/routers/input_unit_0_from_14/input_buffer/qs_3/maybe_full
+24-39 SEEN, first at state 7: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/routers/input_unit_0_from_2/input_buffer/qs_4/maybe_full
+24-40 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/lrscCount
+24-41 SEEN, first at state 2: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/queue/maybe_full
+24-42 SEEN, first at state 16: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/csr/reg_mstatus_mpp
+24-43 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/c_mshr/request_tag
+24-44 NOT SEEN
+24-45 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_4/routers/ingress_unit_1_from_12/vcalloc_buffer/maybe_full
+24-46 SEEN, first at state 0: 3 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/dcache/tlb_sectored_entries_0_1_data_2
+24-47 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/dcache/tlb_superpage_entries_0_data_0
+24-48 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/wb_reg_inst
+24-49 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/ex_ctrl_rfs2
+271 of 311 faults seen

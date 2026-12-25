@@ -993,10 +993,11 @@ def caso_rifiuti(_seme, conf):
     assert reg[m3] == lim['NRAC'] | lim['NCON'] << 16 | 4096 << 32 | lim['DT'] << 48 | conf['DP'] << 56, hex(reg[m3])
     car.controlla_misure(reg.get)
     uguali = [(m1, 0), (m1, 8), (m1, 16), (m2, 0), (m3, 48)]
-    almeno = [(m1, 24), (m1, 40), (m2, 8), (m2, 16), (m2, 32), (m2, 48), (m3, 0), (m3, 16)]
+    almeno = [(m1, 24), (m1, 40), (m2, 8), (m2, 16), (m2, 48), (m3, 0), (m3, 16)]
     casi = [(a, reg[a] + s * (1 << b), False) for a, b in uguali for s in (1, -1)] + \
            [(a, reg[a] - (1 << b), False) for a, b in almeno] + [(a, reg[a] + (1 << b), True) for a, b in almeno] + \
-           [(m3, reg[m3] ^ 1 << 56, True), (a_core(0, carica4.SP_CTL, carica4.CTL_MEM), 0, True)]     # DP non cambia i valori; il core 0 non usa la memoria
+           [(m2, reg[m2] + (256 - lim['XF'] << 32), True),          # XF: contano i posti che il programma usa, qui nessuno, e non il limite di chi carica
+            (m3, reg[m3] ^ 1 << 56, True), (a_core(0, carica4.SP_CTL, carica4.CTL_MEM), 0, True)]     # DP non cambia i valori; il core 0 non usa la memoria
     for a, v, bene in casi:
         try:
             car.controlla_misure({**reg, a: v}.get)
@@ -1049,8 +1050,18 @@ def caso_rifiuti(_seme, conf):
         dd, istr = a_mano(conf, ii, ll, uscite=usc, vcpl=2000)
         for k in dd['core']:
             k['init'] = [[1, 5]]
-        pieno = carica4.Caricatore(dd, istr, limiti(conf)).picco[0]
+        car = carica4.Caricatore(dd, istr, limiti(conf))
+        pieno = car.picco[0]
         assert pieno > 8, pieno
+        # la coda del circuito si legge dal registro 19: bastano i posti che il programma usa, uno di meno no
+        coda = lambda posti: {**reg, m2: reg[m2] + (posti - lim['XF'] << 32)}.get
+        car.controlla_misure(coda(pieno))
+        try:
+            car.controlla_misure(coda(pieno - 1))
+        except carica4.NonAdatto as e:
+            assert f'XF = {pieno - 1}' in str(e), e
+        else:
+            raise AssertionError('accettato un programma che riempie la coda del circuito')
         rifiuta(dd, istr, 'coda degli XSEND', dict(XF=1 << (pieno - 1).bit_length() - 1))
         rifiuta(dict(dd, vcpl=n + L + 1), istr, 'ritardo cresce')
         m = macchina(dd, istr, conf, 0)                         # il conto è giusto: mai oltre

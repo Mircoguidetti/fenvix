@@ -108,6 +108,7 @@ def compila(fnx, k=None, L=14, Rn=256, v2=True, **kw):
         CAL._registri = lambda P, W: alloca_v2(P, W, Rn, True)
     else:
         CAL._registri = ORIGINALE
+    fnx, images = fnx.take_images()
     try:
         W = compila_fpga.prepara(fnx)
         doc, prog, info = COMPILA.compila(W, k=k, L=L, **kw)
@@ -115,4 +116,6 @@ def compila(fnx, k=None, L=14, Rn=256, v2=True, **kw):
         CAL._registri = ORIGINALE
     if v2:
         doc = dict(doc, isa=2, Rn=Rn)
+    doc = compila_fpga.program_images.attach(doc, images, [])
+    compila_fpga.program_images.check(doc, fnx, images, {})
     return doc, prog, info

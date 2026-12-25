@@ -4,7 +4,11 @@
 //   NX, NY      cores in each direction, 1 .. 255, at most 2,048 in all
 //   W           words of 16 bits in the memory of a core: a power of 2, 1,024 .. 32,768
 //   MEM_MASK    bit n = 1: core n has its memory (compilatore-v4: memory_mask.py)
+//   XF          places in the queue of the XSENDs of a core: 256 or 512. The loader reads it from register 19
+//   CAS_STYLE   where the mailbox of a core is: "block" (half a block RAM) or "distributed" (LUTs)
 `define FNX4_NX 8
 `define FNX4_NY 8
 `define FNX4_W 16384
 `define FNX4_MEM_MASK {2048{1'b1}}
+`define FNX4_XF 512
+`define FNX4_CAS_STYLE "block"

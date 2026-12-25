@@ -71,6 +71,10 @@ periodo dispari o < 2; fase ≥ P/2; clock ripetuto o con lo stesso nome di un i
 porta sul dominio `*`; `areset` con R o E non di 1 bit, V non costante o larghezza diversa; `memw` senza dominio;
 righe fuori ordine; clock dichiarato e mai usato.
 
+**Memorie con un contenuto iniziale:** `fnxir 102`, con le righe `image` e `words` di `FNX-IR.md` §6 dopo le dichiarazioni. Senza immagini
+la versione resta 2 e il testo non cambia. `abbassa.py` porta le immagini nella v0, che diventa `fnxir 100`. Le immagini di `f.images` hanno
+per chiave il numero `%ID`, perché nella v2 anche le memorie si chiamano così; il secondo valore di `f.take_images()` va per nome.
+
 ## 3. Da v2 a v0 (`abbassa.py`, D3)
 
 L = numero di tick attivi in H; un registro `interno` `fnx_tick` di `max(1, ⌈log2 L⌉)` bit conta 0..L-1 (nessun

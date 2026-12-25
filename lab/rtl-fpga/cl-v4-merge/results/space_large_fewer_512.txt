@@ -1,0 +1,53 @@
+# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart. Mailbox in LUTs, queue of 512
+                               LUT    BRAM36      URAM    LUTMEM
+core                          2322         4         2       876
+core, queue of 256            1937       4.5         2       588
+core, 32,768 words            2339         4         3       876
+core without memory           2224         4         1       875
+exchange                     18407      16.5         0      1481
+crossing                      3083         0         0      1797
+pass 2 x 2                    1930       0.5         0        16
+CL 2 x 2                     20756     101.5         8      4123
+CL 3 x 3                     34019     121.5        18      8663
+CL 4 x 4                     51223     149.5        32     15019
+CL 5 x 5                     77473     185.5        50     23191
+node of 2                      114         0         0         0
+node of 16                     113         0         0         0
+pass 16 x 16                  1761       0.5         0        16
+node of 19                     262         0         0         0
+pass 19 x 14                  1761       0.5         0        16
+node of 18                     240         0         0         0
+pass 18 x 18                  1753       0.5         0        16
+CL 2 x 2, 16384 words in 1 core     20566     101.5         5      4120
+CL 2 x 2, 32768 words in 1 core     20304     101.5         6      4120
+collection 4                  4318        39         0       287
+collection 64                 8476        39         0       287
+collection 128               13955        39         0       287
+collection 256               24375        39         0       287
+delivery 4                    4056        46         0       184
+delivery 64                  11553        46         0       184
+delivery 128                 19361        46         0       184
+delivery 32                   7449        46         0       184
+
+the line of the delivery gives the one with 32 cores back: LUT +2.7 %, BRAM36 46 instead of 46
+the line of the collection gives the one with 256 cores back: LUT +2.2 %, BRAM36 39 instead of 39
+what is left of the 2 x 2       708         0         0       132
+one more core, whole CL    2715.88         4         2       908
+
+the line of the second way gives the CL 2 x 2 back: LUT -1.5 %, BRAM36 101.5 instead of 101.5, URAM 8 instead of 8
+the line of the second way gives the CL 4 x 4 back: LUT +3.5 %, BRAM36 149.5 instead of 149.5, URAM 32 instead of 32
+the pieces give the CL 2 x 2, 16384 words in 1 core back: LUT -0.5 %, BRAM36 101.5 instead of 101.5, URAM 5 instead of 5
+the pieces give the CL 2 x 2, 32768 words in 1 core back: LUT +0.9 %, BRAM36 101.5 instead of 101.5, URAM 6 instead of 6
+16 x 16 = 256 cores, 16,384 words in every core (256 cores): LUT 707209 = 68.4 %, BRAM36 1126 = 68.5 %, URAM 512 = 64.0 %, LUTMEM 228153 = 48.1 %; second way LUT 726330 = 70.2 %, BRAM36 1126 = 68.5 %, URAM 512 = 64.0 %, LUTMEM 236217 = 49.8 %
+16 x 16 = 256 cores, 16,384 words in 1 core of 4 (64 cores): LUT 688393 = 66.5 %, BRAM36 1126 = 68.5 %, URAM 320 = 40.0 %, LUTMEM 227961 = 48.1 %; second way LUT 707514 = 68.4 %, BRAM36 1126 = 68.5 %, URAM 320 = 40.0 %, LUTMEM 236025 = 49.8 %
+16 x 16 = 256 cores, 32,768 words in 1 core of 4 (64 cores): LUT 689481 = 66.7 %, BRAM36 1126 = 68.5 %, URAM 384 = 48.0 %, LUTMEM 227961 = 48.1 %; second way LUT 708602 = 68.5 %, BRAM36 1126 = 68.5 %, URAM 384 = 48.0 %, LUTMEM 236025 = 49.8 %
+19 x 14 = 266 cores, 16,384 words in every core (266 cores): LUT 773269 = 74.8 %, BRAM36 1166 = 70.9 %, URAM 532 = 66.5 %, LUTMEM 236913 = 50.0 %; second way LUT 753489 = 72.8 %, BRAM36 1166 = 70.9 %, URAM 532 = 66.5 %, LUTMEM 245297 = 51.7 %
+19 x 14 = 266 cores, 16,384 words in 1 core of 4 (66 cores): LUT 753669 = 72.9 %, BRAM36 1166 = 70.9 %, URAM 332 = 41.5 %, LUTMEM 236713 = 49.9 %; second way LUT 733889 = 70.9 %, BRAM36 1166 = 70.9 %, URAM 332 = 41.5 %, LUTMEM 245097 = 51.7 %
+19 x 14 = 266 cores, 32,768 words in 1 core of 4 (66 cores): LUT 754791 = 73.0 %, BRAM36 1166 = 70.9 %, URAM 398 = 49.8 %, LUTMEM 236713 = 49.9 %; second way LUT 735011 = 71.1 %, BRAM36 1166 = 70.9 %, URAM 398 = 49.8 %, LUTMEM 245097 = 51.7 %
+18 x 18 = 324 cores, 16,384 words in every core (324 cores): LUT 928046 = 89.7 %, BRAM36 1398 = 85.0 %, URAM 648 = 81.0 %, LUTMEM 287721 = 60.7 %; second way LUT 911010 = 88.1 %, BRAM36 1398 = 85.0 %, URAM 648 = 81.0 %, LUTMEM 297961 = 62.9 %
+18 x 18 = 324 cores, 16,384 words in 1 core of 4 (81 cores): LUT 904232 = 87.4 %, BRAM36 1398 = 85.0 %, URAM 405 = 50.6 %, LUTMEM 287478 = 60.6 %; second way LUT 887196 = 85.8 %, BRAM36 1398 = 85.0 %, URAM 405 = 50.6 %, LUTMEM 297718 = 62.8 %
+18 x 18 = 324 cores, 32,768 words in 1 core of 4 (81 cores): LUT 905609 = 87.5 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 287478 = 60.6 %; second way LUT 888573 = 85.9 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 297718 = 62.8 %
+the largest that fits, 368 cores: second way LUT 1030508 = 99.6 %, BRAM36 1574 = 95.7 %, URAM 736 = 92.0 %, LUTMEM 337913 = 71.3 %
+LUTs that `lancia.sh` counts, against the second way, with 256, 324 and that many cores: +0.1 %, +0.1 %, +0.1 %
+percentages: of the 1034432 LUTs, 1644 block RAMs, 800 URAMs and 474024 LUTs for memories that the shell leaves free, counted by Vivado on 24/12
+the two ways agree: same memories, LUTs within 5 %

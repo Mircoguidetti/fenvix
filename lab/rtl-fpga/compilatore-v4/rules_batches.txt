@@ -154,5 +154,5 @@
 [faults] the limits of the v4 core only warn; the limits stop the program of today too
 > I limiti del solo core v4 (righe, passi, code) **avvisano e basta** con X = 0, perché il programma di oggi non li ha.
 
-[faults] beyond the limits of the v4 core, the program of today is not tried; the same, on disk; an error of the batches gives way to the program of today; any other error gives way to the program of today; the program tried instead is not that of today
+[faults] beyond the limits of the v4 core, the program of today is not tried; the same, on disk; an error of the batches gives way to the program of today; any other error gives way to the program of today; the program tried instead is not that of today; the program of today without the first contents of the memories; the program of today without the first contents of the memories, on disk
 > Con X > 0, se il programma scelto supera solo questi limiti, prima di rifiutare si prova quello che uscirebbe con X = 0.

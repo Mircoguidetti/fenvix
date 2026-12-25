@@ -1,0 +1,399 @@
+diff --git a/lab/rtl-fpga/runtime-host/src/derived.c b/lab/rtl-fpga/runtime-host/src/derived.c
+index 5db370e05617fb4cbba082b48ce3354daca6a5c4..159865e6a231265254622ff65808e64687eeacad 100644
+--- a/lab/rtl-fpga/runtime-host/src/derived.c
++++ b/lab/rtl-fpga/runtime-host/src/derived.c
+@@ -222,8 +222,10 @@ int fnx_recompute(fnxrt *rt, struct list *read, struct list *write) {
+       const struct memory *m = &rt->mem[x->mem];
+       const uint32_t *addr = address(rt, x);
+       if (compare(addr, words32(x->addr.w), &m->entries, 1) < 0) /* otherwise: outside the memory, it is 0 */
+-        for (uint32_t q = 0; q < m->wpe; q++)
+-          rt->lmem.x[rt->lmem.n++] = (struct access){m->f, m->a + addr[0] * m->wpe + q, 2 * rt->reg[x->reg].cache + q};
++        for (uint32_t q = 0; q < m->wpe; q++) {
++          struct piece at = fnx_word(m, addr[0], q);
++          rt->lmem.x[rt->lmem.n++] = (struct access){at.f, at.a, 2 * rt->reg[x->reg].cache + q};
++        }
+     }
+     if ((e = fnx_read_list(rt, &rt->lmem, rt->cache))) return e;
+     for (size_t k = i; k < end; k++) {
+diff --git a/lab/rtl-fpga/runtime-host/src/internal.h b/lab/rtl-fpga/runtime-host/src/internal.h
+index fb848bf5746d25e0854c80fa67fc9a1ee1c735c1..4c500263f324b79fd34853b5620accf2e32b572a 100644
+--- a/lab/rtl-fpga/runtime-host/src/internal.h
++++ b/lab/rtl-fpga/runtime-host/src/internal.h
+@@ -18,9 +18,12 @@ struct chip_reg {
+   int derived;
+ };
+ struct part { const char *name; uint32_t reg, bit, w; };
++struct piece { uint32_t f, a; };
+ struct memory {
+   const char *name;
+   uint32_t f, a, w, wpe, entries;
++  struct piece *pieces;         /* NULL: the entries are one after the other from `a` of FPGA f. If not the memory is cut (ISA §6, `pezzi`), f and a are not used: */
++  uint32_t bank;                /* banks of `bank` entries, and in each bank a piece for each of the wpe words of an entry, one word per entry */
+   size_t off;
+   int loadable;                 /* 1: whoever wrote the program vouches that `derivati` has every value worked out from its contents (ISA §8) */
+   uint32_t *image;              /* first contents, words32(w) words per entry; NULL if the program has none for it */
+@@ -108,6 +111,7 @@ void fnx_insert(uint32_t *d, const uint32_t *a, uint32_t bit, uint32_t w);
+ /* sets the text and returns `code` */
+ int fnx_error(fnxrt *rt, int code, const char *f, ...) __attribute__((format(printf, 3, 4)));
+ int fnx_no_memory(fnxrt *rt);
++struct piece fnx_word(const struct memory *m, uint32_t entry, uint32_t k);        /* state.c: where word k of an entry is */
+ /* 0 if the condition is good (or also must-restore, with `or_must_restore`) and we are not inside a run */
+ int fnx_ready(fnxrt *rt, int or_must_restore);
+ /* error returned by the backend: fixes the code, sets the text, and the condition becomes "must load" */
+diff --git a/lab/rtl-fpga/runtime-host/src/program.c b/lab/rtl-fpga/runtime-host/src/program.c
+index ed151c3097a445a5cc0e2c33827d3f6e7ed6525b..375e46f9f8f4fb0a1e06d4aae6e8eec0a248d63b 100644
+--- a/lab/rtl-fpga/runtime-host/src/program.c
++++ b/lab/rtl-fpga/runtime-host/src/program.c
+@@ -210,19 +210,69 @@ static int inputs(fnxrt *rt, uint32_t o) {
+   return 0;
+ }
+ 
++static uint32_t pieces_of(const struct memory *x) { return ((x->entries - 1) / x->bank + 1) * x->wpe; }
++static uint32_t piece_entries(const struct memory *x, uint32_t k) {      /* the last bank has those that are left */
++  uint32_t left = x->entries - k / x->wpe * x->bank;
++  return left < x->bank ? left : x->bank;
++}
++struct span { uint32_t f, a, n; const char *name; };             /* a stretch of the memory of a core, and of whom it is */
+ static int by_place(const void *a, const void *b) {
+-  const struct memory *x = *(const struct memory *const *)a, *y = *(const struct memory *const *)b;
++  const struct span *x = a, *y = b;
+   uint64_t p = (uint64_t)x->f << 32 | x->a, q = (uint64_t)y->f << 32 | y->a;
+   return p < q ? -1 : p > q;
+ }
+-static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
+-  const struct memory **sorted;
++/* a memory cut in pieces, bank by bank and in each bank from the lowest word of an entry */
++static int cut_memory(fnxrt *rt, const struct map *m, uint32_t k, uint32_t list, struct memory *x) {
++  uint32_t n = 0, core, base;
++  if (X(list).type != J_LIST) return INVALID("memory %.300s: pezzi: a list is needed", x->name);
++  if (fnx_json_find(D, k, "fpga") || fnx_json_find(D, k, "core") || fnx_json_find(D, k, "base"))
++    return INVALID("memory %.300s: cut in pieces, and with a place of its own", x->name);
++  if (field(rt, k, x->name, "w", 1, MAX_WIDTH, &x->w) || field(rt, k, x->name, "parole_per_voce", 1, words16(MAX_WIDTH), &x->wpe) ||
++      field(rt, k, x->name, "profondita", 1, INT32_MAX, &x->entries) || field(rt, k, x->name, "banco", 1, 32768, &x->bank)) return -1;
++  if (x->wpe != words16(x->w)) return INVALID("memory %.300s: %u words per entry, but %u bits want %u", x->name, x->wpe, x->w, words16(x->w));
++  if (x->bank & (x->bank - 1)) return INVALID("memory %.300s: a bank of %u entries is not a power of 2", x->name, x->bank);
++  if (X(list).n < 2 || X(list).n != (uint64_t)((x->entries - 1) / x->bank + 1) * x->wpe) return INVALID("memory %.300s: %u pieces are not those of its size", x->name, X(list).n);
++  if (!(x->pieces = calloc(X(list).n, sizeof *x->pieces))) return fnx_no_memory(rt), -1;
++  for (uint32_t i = fnx_json_child(D, list); i; i = X(i).next, n++) {
++    if (X(i).type != J_OBJECT) return INVALID("memory %.300s: a piece has fpga, core, base", x->name);
++    if (field(rt, i, x->name, "fpga", 0, (int64_t)m->F - 1, &x->pieces[n].f) || field(rt, i, x->name, "core", 0, (int64_t)m->core - 1, &core) ||
++        field(rt, i, x->name, "base", 0, (int64_t)m->W - 1, &base)) return -1;
++    if (!m->present[x->pieces[n].f * m->core + core]) return INVALID("memory %.300s: core %u of FPGA %u does not exist", x->name, core, x->pieces[n].f);
++    if (base + piece_entries(x, n) > m->W) return INVALID("memory %.300s: goes past the end of the memory of the core", x->name);
++    x->pieces[n].a = FNX_ADDRESS(core, FNX_SP_MEM, base);
++  }
++  return 0;
++}
++static int overlap(fnxrt *rt) {
++  struct span *s;
++  size_t n = 0, z = 0;
+   int e = 0;
++  for (uint32_t i = 0; i < rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;
++  if (n < 2) return 0;
++  if (!(s = malloc(n * sizeof *s))) return fnx_no_memory(rt), -1;
++  for (uint32_t i = 0; i < rt->nmem; i++) {
++    const struct memory *x = &rt->mem[i];
++    if (!x->pieces) s[z++] = (struct span){x->f, x->a, x->wpe * x->entries, x->name};
++    else for (uint32_t k = 0; k < pieces_of(x); k++) s[z++] = (struct span){x->pieces[k].f, x->pieces[k].a, piece_entries(x, k), x->name};
++  }
++  qsort(s, z, sizeof *s, by_place);
++  for (size_t i = 1; i < z && !e; i++)
++    if (s[i - 1].f == s[i].f && s[i - 1].a + s[i - 1].n > s[i].a) e = INVALID("memories %.300s and %.300s overlap", s[i - 1].name, s[i].name);
++  free(s);
++  return e;
++}
++static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
+   for (uint32_t k = fnx_json_child(D, o); k; k = X(k).next) {
+     struct memory *x = &rt->mem[rt->nmem];
+-    uint32_t core, base;
++    uint32_t core, base, pieces = fnx_json_find(D, k, "pezzi");
+     x->name = KEY(k);
+     x->off = rt->nstate;
++    if (pieces) {
++      rt->nmem++;                                                /* counted at once: its pieces are given back when the program is closed */
++      if (cut_memory(rt, m, k, pieces, x) || add_name(rt, FNXRT_STATE, FNXRT_MEMORY, x->name, rt->nmem - 1)) return -1;
++      rt->nstate += (size_t)words32(x->w) * x->entries;
++      continue;
++    }
+     if (field(rt, k, x->name, "fpga", 0, (int64_t)m->F - 1, &x->f) || field(rt, k, x->name, "core", 0, (int64_t)m->core - 1, &core) ||
+         field(rt, k, x->name, "base", 0, (int64_t)m->W - 1, &base) || field(rt, k, x->name, "w", 1, 16 * (int64_t)m->W, &x->w) ||
+         field(rt, k, x->name, "parole_per_voce", 1, m->W, &x->wpe) || field(rt, k, x->name, "profondita", 1, m->W, &x->entries)) return -1;
+@@ -234,15 +284,7 @@ static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
+     rt->nstate += (size_t)words32(x->w) * x->entries;
+     rt->nmem++;
+   }
+-  if (rt->nmem < 2) return 0;
+-  if (!(sorted = malloc(rt->nmem * sizeof *sorted))) return fnx_no_memory(rt), -1;
+-  for (uint32_t i = 0; i < rt->nmem; i++) sorted[i] = &rt->mem[i];
+-  qsort(sorted, rt->nmem, sizeof *sorted, by_place);
+-  for (uint32_t i = 1; i < rt->nmem && !e; i++)
+-    if (sorted[i - 1]->f == sorted[i]->f && sorted[i - 1]->a + sorted[i - 1]->wpe * sorted[i - 1]->entries > sorted[i]->a)
+-      e = INVALID("memories %.300s and %.300s overlap", sorted[i - 1]->name, sorted[i]->name);
+-  free(sorted);
+-  return e;
++  return overlap(rt);
+ }
+ 
+ /* ---- first contents of the memories (ISA §8) ---- */
+@@ -743,7 +785,7 @@ void fnxrt_close(fnxrt *rt) {
+   if (!rt || rt->inside) return;
+   fnx_json_free(&rt->doc);
+   free(rt->json); free(rt->warnings); free(rt->instr);
+-  for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image);
++  for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);
+   free(rt->reg); free(rt->parts); free(rt->mem); free(rt->outs); free(rt->ins); free(rt->places); free(rt->names); free(rt->tab);
+   free(rt->der); free(rt->order); free(rt->nodes); free(rt->args); free(rt->fetch); free(rt->constants); free(rt->calc); free(rt->cache);
+   free(rt->used); free(rt->lmem.x); free(rt->group); free(rt->touched); free(rt->outside); free(rt->held); free(rt->last); free(rt->queue.v);
+diff --git a/lab/rtl-fpga/runtime-host/src/state.c b/lab/rtl-fpga/runtime-host/src/state.c
+index f6d30e1e6183e93d4ab6480456662490b7d1902f..e1b46214ca14e4243941981aac12197abb525aee 100644
+--- a/lab/rtl-fpga/runtime-host/src/state.c
++++ b/lab/rtl-fpga/runtime-host/src/state.c
+@@ -111,12 +111,43 @@ int fnx_check_width(fnxrt *rt, const uint32_t *v, uint32_t w, const char *name)
+ }
+ 
+ /* ---- memories ---- */
+-/* `n` entries from `entry`, words32(w) words each. A memory sits in one core, so in a single call: W <= 32768 */
++struct piece fnx_word(const struct memory *m, uint32_t entry, uint32_t k) {
++  struct piece p;
++  if (!m->pieces) return (struct piece){m->f, m->a + entry * m->wpe + k};
++  p = m->pieces[entry / m->bank * m->wpe + k];
++  p.a += entry % m->bank;
++  return p;
++}
++/* a cut memory: one call for each piece touched, of at most a bank, that is at most W <= 32768 words. v is at 0 when reading */
++static int cut_words(fnxrt *rt, const struct memory *m, uint32_t entry, uint32_t n, uint32_t *in, const uint32_t *out) {
++  size_t p = words32(m->w), done = 0;
++  int e = 0;
++  while (n && !e) {
++    uint32_t many = m->bank - entry % m->bank;
++    if (many > n) many = n;
++    for (uint32_t k = 0; k < m->wpe && !e; k++) {
++      struct piece x = fnx_word(m, entry, k);
++      if (out) {
++        for (uint32_t z = 0; z < many; z++) rt->group[z] = out[(done + z) * p + k / 2] >> 16 * (k % 2) & 0xffff;
++        e = write_port(rt, x.f, x.a, rt->group, many);
++      } else if (!(e = read_port(rt, x.f, x.a, rt->group, many)))
++        for (uint32_t z = 0; z < many; z++) in[(done + z) * p + k / 2] |= (rt->group[z] & 0xffff) << 16 * (k % 2);
++    }
++    entry += many; n -= many; done += many;
++  }
++  return e;
++}
++/* `n` entries from `entry`, words32(w) words each. A memory that is not cut sits in one core, so in a single call: W <= 32768 */
+ static int read_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint32_t n, uint32_t *v) {
+   uint32_t p = words32(m->w);
+   int e;
+   if (!n) return 0;
+   memset(v, 0, 4 * (size_t)n * p);
++  if (m->pieces) {
++    if ((e = cut_words(rt, m, entry, n, v, NULL))) return e;
++    for (uint32_t z = 0; z < n && !e; z++, v += p) e = fnx_check_width(rt, v, m->w, m->name);
++    return e;
++  }
+   if ((e = read_port(rt, m->f, m->a + entry * m->wpe, rt->group, n * m->wpe))) return e;
+   for (uint32_t z = 0; z < n; z++, v += p) {
+     for (uint32_t k = 0; k < m->wpe; k++) v[k / 2] |= (rt->group[z * m->wpe + k] & 0xffff) << 16 * (k % 2);
+@@ -126,6 +157,7 @@ static int read_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint32
+ }
+ static int write_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint32_t n, const uint32_t *v) {
+   if (!n) return 0;
++  if (m->pieces) return cut_words(rt, m, entry, n, NULL, v);
+   for (uint32_t z = 0; z < n; z++, v += words32(m->w))
+     for (uint32_t k = 0; k < m->wpe; k++) rt->group[z * m->wpe + k] = v[k / 2] >> 16 * (k % 2) & 0xffff;
+   return write_port(rt, m->f, m->a + entry * m->wpe, rt->group, n * m->wpe);
+diff --git a/lab/rtl-fpga/runtime-host/tests/fake.py b/lab/rtl-fpga/runtime-host/tests/fake.py
+index 6e704a755015eaa7a153d4f1e1849cf7a6d2ac23..1f561e614f8a6adb4b4f9cec3a6b92e086ba59ae 100644
+--- a/lab/rtl-fpga/runtime-host/tests/fake.py
++++ b/lab/rtl-fpga/runtime-host/tests/fake.py
+@@ -5,6 +5,7 @@ import ctypes as C
+ import hashlib
+ import json
+ import os
++import random
+ import struct
+ import sys
+ import traceback
+@@ -13,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path[:0] = [os.path.join(HERE, '..', '..', x) for x in ('fase1/fnxir', 'fase2/compilatore')]
+ import anticipa  # noqa: E402
+ import fnx  # noqa: E402
++import split_memories  # noqa: E402
+ from interprete import Interprete  # noqa: E402
+ import lib  # noqa: E402
+ 
+@@ -171,6 +173,7 @@ class Chip:
+             p, n = rnd.choice(self.core), P16(d['larghezza'])
+             self.memories[d['nome']] = dict(fpga=p[0], core=p[1], base=base[p], w=d['larghezza'], parole_per_voce=n, profondita=d['profondita'])
+             base[p] += n * d['profondita'] + rnd.choice([0, 0, 3])
++        self.cut(random.Random(repr(rnd.getstate())))       # its own numbers: the circuits and the places of a seed stay those they were
+         self.inputs = {n: w for _i, n, w in f.ingressi}
+         # conditions: the first bits of some outputs, also of those that do not arrive
+         self.conditions = rnd.sample(list(self.outputs), rnd.randint(0, len(self.outputs)))
+@@ -186,6 +189,21 @@ class Chip:
+             self.doc['core'].append(dict(fpga=p, core=c, Rd=0, init=[], cassetta=[], tabella=[0] * 32, inizio=len(self.instructions), lunghezza=n))
+             self.instructions += [rnd.getrandbits(64) for _ in range(n)]
+ 
++    def cut(self, rnd):
++        """some memories are in pieces (ISA §6): small banks, each piece in the core it likes, above the memories that are whole"""
++        base = collections.defaultdict(lambda: 8192 + rnd.randint(0, 3))
++        for x in self.memories.values():
++            bank, n = 1 << rnd.randint(0, 6), x['parole_per_voce']
++            many = -(-x['profondita'] // bank) * n
++            if many < 2 or rnd.random() < .5:
++                continue
++            del x['fpga'], x['core'], x['base']
++            x.update(banco=bank, pezzi=[])
++            for k in range(many):
++                p = rnd.choice(self.core)
++                x['pezzi'].append(dict(fpga=p[0], core=p[1], base=base[p]))
++                base[p] += min(bank, x['profondita'] - k // n * bank) + rnd.choice([0, 0, 3])
++
+     def add_images(self, rnd):
+         """some memories get first contents (isa 104). The first values of the derived registers stay those of memories at 0, on purpose: that they come out
+         right is up to the library"""
+@@ -375,10 +393,15 @@ class FakeMachine:
+                 self.places[self.physical(p, k - 1)] = v >> 16 * q & 0xffff | self.carry()
+ 
+     def memory(self, x, entries):
+-        a = x['core'] << 20 | SP_MEM | x['base']
+         for i, v in enumerate(entries):
+             for q in range(x['parole_per_voce']):
+-                self.places[x['fpga'], a + i * x['parole_per_voce'] + q] = v >> 16 * q & 0xffff
++                self.places[self.word(x, i, q)] = v >> 16 * q & 0xffff
++
++    @staticmethod
++    def word(x, i, q):
++        """the place of word q of entry i of a memory, whole or cut"""
++        y, a = split_memories.place(x, i, q)
++        return y['fpga'], y['core'] << 20 | SP_MEM | a
+ 
+     def take_state(self):
+         """the state of the chip, from the places: every copy must say the same thing"""
+@@ -396,8 +419,7 @@ class FakeMachine:
+         for n, i in self.id_reg.items():
+             self.it.R[i] = val[n]
+         for n, x in self.c.memories.items():
+-            a, wpe = x['core'] << 20 | SP_MEM | x['base'], x['parole_per_voce']
+-            self.it.M[self.id_mem[n]] = [sum(self.places[x['fpga'], a + i * wpe + q] << 16 * q for q in range(wpe)) for i in range(x['profondita'])]
++            self.it.M[self.id_mem[n]] = [sum(self.places[self.word(x, i, q)] << 16 * q for q in range(x['parole_per_voce'])) for i in range(x['profondita'])]
+ 
+     # --- run
+     def inputs(self, val):
+diff --git a/lab/rtl-fpga/runtime-host/tests/faults.py b/lab/rtl-fpga/runtime-host/tests/faults.py
+index 52a985f1d5b95452ff9db9adc1552952a3f31e65..5223dfdc91f95770e925865a17ad27db1be0373b 100644
+--- a/lab/rtl-fpga/runtime-host/tests/faults.py
++++ b/lab/rtl-fpga/runtime-host/tests/faults.py
+@@ -51,7 +51,7 @@ TARGETED = [
+     ('run.c', 'n > UINT64_MAX - rt->j', 'n >= UINT64_MAX - rt->j'),
+     ('state.c', 'f->error = rt->queue.error == FNXRT_EBENCH', 'f->error = rt->queue.error != 0'),
+     ('state.c', 'ok = write_snap(o, f);', 'write_snap(o, f);'),
+-    ('derived.c', 'm->a + addr[0] * m->wpe + q', 'm->a + (addr[0] & 0xfff) * m->wpe + q'),
++    ('derived.c', 'fnx_word(m, addr[0], q)', 'fnx_word(m, addr[0] & 0xfff, q)'),
+     ('program.c', 'x->a = FNX_ADDRESS(core, FNX_SP_MEM, base);', 'x->a = FNX_ADDRESS(core & 1023, FNX_SP_MEM, base);'),
+     ('program.c', 'i >= r->np && p->fpga == q->fpga && p->addr', 'i >= r->np && p->addr'),
+     ('program.c', 'if (!v) return fnx_no_memory(rt), -1;', 'if (!v) return -1;'),
+diff --git a/lab/rtl-fpga/runtime-host/tests/known-faults.txt b/lab/rtl-fpga/runtime-host/tests/known-faults.txt
+index 6eb9608dad3e3b0e696fac0882e909d5cc77bdcc..c43aec0374401418d3deeb84bf8de590f9b46730 100644
+--- a/lab/rtl-fpga/runtime-host/tests/known-faults.txt
++++ b/lab/rtl-fpga/runtime-host/tests/known-faults.txt
+@@ -52,3 +52,9 @@ state.c	1	for (uint32_t i = 0; i < rt->nmem && !e; i++)	for (uint32_t i = 0; i <
+ program.c	1	size_t n = 0;	size_t n = 1;	n is set again at the beginning of each pass
+ program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 0; i < rt->nmem; i++)	the first memory has none before it, so nothing to compare
+ program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 1; i <= rt->nmem; i++)	the extra entry of rt->mem is always there and is 0: not `loadable`
++program.c	1	if (n < 2) return 0;	if (0) return 0;	with one memory there is nothing to compare; with none the C library of Linux still gives a valid pointer for zero bytes
++program.c	1	if (n < 2) return 0;	;	the same: without this line one memory is compared with nothing
++program.c	1	for (uint32_t i = 0; i < rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	for (uint32_t i = 0; i <= rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	the extra entry of rt->mem is always there and is 0: it asks for the memory of one span more, that nobody uses
++program.c	1	for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	for (uint32_t i = 0; rt->mem && i <= rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	the extra entry of rt->mem is always there and is 0: free of nothing
++program.c	1	return left < x->bank ? left : x->bank;	return left <= x->bank ? left : x->bank;	when they are equal it is the same number
++state.c	1	if (many > n) many = n;	if (many >= n) many = n;	when they are equal it is the same number
+diff --git a/lab/rtl-fpga/runtime-host/tests/run_tests.py b/lab/rtl-fpga/runtime-host/tests/run_tests.py
+index 6b985e809f887032dc6d7cb48e19b9146b6c7356..ff58bd5daddd4a119f98833f299eefd3ad64edb9 100644
+--- a/lab/rtl-fpga/runtime-host/tests/run_tests.py
++++ b/lab/rtl-fpga/runtime-host/tests/run_tests.py
+@@ -318,11 +318,11 @@ def open_counter(seed, folder, alternating=True, circuit=None):
+     return p
+ 
+ 
+-def with_condition(folder, start=0):
+-    """the first Scenario of the counter that has `hit` among the conditions and all the outputs arriving"""
++def with_condition(folder, start=0, cut=None):
++    """the first Scenario of the counter that has `hit` among the conditions and all the outputs arriving; cut: and its memory in pieces, or whole"""
+     for seed in range(start, start + 1000):
+         p = open_counter(seed, folder, seed % 2 == 0)
+-        if 'hit' in p.c.conditions:
++        if 'hit' in p.c.conditions and cut in (None, 'pezzi' in p.c.memories['m']):
+             return p, 1 << p.c.conditions.index('hit')
+         p.close()
+ 
+@@ -641,7 +641,7 @@ def check_dirty():
+     n = 0
+     with tempfile.TemporaryDirectory() as t:
+         for start in (0, 1):
+-            p, _m = with_condition(t, start)
++            p, _m = with_condition(t, start, cut=start == 1)
+             c, f, rt = p.c, p.f, p.rt
+ 
+             def bad(fn, who='', what='bits set above the width'):
+@@ -672,14 +672,13 @@ def check_dirty():
+                     raise_bit(x['registro'])
+                     bad(lambda: rt.deposit([(part, 0, [1])]))
+             m = c.memories['m']
+-            a = m['core'] << 20 | 1 << 18 | m['base']
+             for entry in range(8):
+-                f.places[m['fpga'], a + 3 * entry + 2] |= 1 << 5
++                f.places[f.word(m, entry, 2)] |= 1 << 5
+                 bad(lambda: rt.read(lib.STATE, 'm', entry, 1))
+-                f.places[m['fpga'], a + 3 * entry + 2] |= 1 << 5
++                f.places[f.word(m, entry, 2)] |= 1 << 5
+                 bad(rt.snapshot)
+             if c.derived_names:                 # the derived register reads m[p]
+-                f.places[m['fpga'], a + 3 * 5 + 2] |= 1 << 5
++                f.places[f.word(m, 5, 2)] |= 1 << 5
+                 bad(lambda: rt.deposit([('p', 0, [5])]))
+                 if c.registers.get('p'):
+                     raise_bit('p')
+@@ -1123,6 +1122,44 @@ def check_programs():
+         change('overlap', (['memorie', 'm', 'base'], 23))
+         change('past the end of the memory', (['memorie', 'n', 'base'], 4089))
+         change('does not exist', (['memorie', 'n', 'core'], 1))
++        # memories in pieces: c has 6 entries of 20 bits, in banks of 4
++        piece = lambda f, c, b: dict(fpga=f, core=c, base=b)
++        pieces = lambda: [piece(1, 3, 0), piece(0, 0, 24), piece(1, 3, 4), piece(1, 3, 6)]
++        cut = lambda **other: (['memorie', 'c'], {k: v for k, v in dict(dict(w=20, parole_per_voce=2, profondita=6, banco=4, pezzi=pieces()), **other).items() if v is not ...})
++        at = lambda k, **other: cut(pezzi=[dict(x, **other) if i == k else x for i, x in enumerate(pieces())])
++        change('', cut(), code=0)
++        change('', cut(profondita=4, pezzi=pieces()[:2]), code=0)
++        change('', cut(w=16, parole_per_voce=1, pezzi=pieces()[1:3]), code=0)
++        change('', cut(w=1, parole_per_voce=1, banco=32768, profondita=32769, pezzi=[piece(0, 0, 0), piece(1, 3, 0)]), (['W'], 32768), (['memorie', 'm'], ...), (['memorie', 'n'], ...), (['derivati'], ...),
++               code=0)
++        change('c, banco: 65536 outside 1-32768', cut(banco=65536))
++        for k in 'fpga', 'core', 'base':
++            change('cut in pieces, and with a place of its own', cut(**{k: 0}))
++            change(f'c, {k}: missing', cut(pezzi=[*pieces()[:3], {x: v for x, v in piece(1, 3, 6).items() if x != k}]))
++        for k in 'w', 'parole_per_voce', 'profondita', 'banco':
++            change(f'c, {k}: 0 outside', cut(**{k: 0}))
++            change(f'c, {k}: missing', cut(**{k: ...}))
++        change('2 words per entry, but 33 bits want 3', cut(w=33))
++        change('a bank of 3 entries is not a power of 2', cut(banco=3))
++        change('pezzi: a list is needed', cut(pezzi={}))
++        change('a piece has fpga, core, base', cut(pezzi=[*pieces()[:3], 7]))
++        for some in pieces()[:3], pieces() + [piece(0, 0, 100)], []:
++            change(f'{len(some)} pieces are not those of its size', cut(pezzi=some))
++        change('1 pieces are not those of its size', cut(w=8, parole_per_voce=1, profondita=4, pezzi=pieces()[:1]))
++        change('c, fpga: 2 outside', at(3, fpga=2))
++        change('c, core: 6 outside', at(3, core=6))
++        change('c, base: 4096 outside', at(3, base=4096))
++        change('core 1 of FPGA 0 does not exist', at(0, fpga=0, core=1))
++        change('', at(1, base=4092), code=0)
++        change('c: goes past the end of the memory of the core', at(1, base=4093))
++        change('', at(3, base=4094), code=0)                                                                  # the last bank has two entries
++        change('c: goes past the end of the memory of the core', at(3, base=4095))
++        change('memories c and c overlap', at(3, base=5))
++        change('memories c and c overlap', at(0, base=1))
++        change('memories n and c overlap', at(1, base=23))
++        change('memories m and c overlap', at(1, base=13))
++        change('', at(1, fpga=1, core=3, base=8), code=0)
++        change('two equal names: a', (['memorie', 'a'], cut()[1]))
+         # first contents
+         change('', (['loadable'], ['m']), code=0)
+         for v in 'm', {}, 1:

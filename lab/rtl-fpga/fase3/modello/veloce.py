@@ -55,6 +55,8 @@ def tipi(so, sha, lib):
         raise RuntimeError(f'{lib} non è del sorgente di oggi')
     so.fnxm_carica.restype = ctypes.c_void_p
     so.fnxm_carica.argtypes = [ctypes.c_char_p]
+    so.fnxm_carica_images.restype = ctypes.c_void_p
+    so.fnxm_carica_images.argtypes = [ctypes.c_char_p]
     so.fnxm_errore_caricamento.restype = ctypes.c_char_p
     so.fnxm_libera.argtypes = [ctypes.c_void_p]
     so.fnxm_vcycle.argtypes = [ctypes.c_void_p]
@@ -159,7 +161,7 @@ class Macchina:
         self.p = prog
         self.so = libreria()
         self.indice = {fc: i for i, fc in enumerate(prog.core)}
-        self.h = self.so.fnxm_carica(esporta.testo(prog).encode())
+        self.h = self.so.fnxm_carica_images(esporta.testo(prog, images=True).encode())
         if not self.h:
             raise ErroreModello(self.so.fnxm_errore_caricamento().decode())
         self.V = _Registri(self, 'v')
@@ -250,7 +252,7 @@ class Macchina:
             stato['registri'][n] = prendi(len(d['padrone']))
         for n, d in p.uscite.items():
             stato['uscite'][n] = prendi(len(d['parole']))
-        for n, d in p.memorie.items():
+        for n, d in p.memories_with_images()[0].items():
             stato['memorie'][n] = [prendi(d['parole_per_voce']) for _j in range(d['profondita'])]
         self.k += 1
         stato['vcycle'] = self.k - 1
@@ -264,7 +266,8 @@ def forma_stato(p, uscite, valori):
     """byte della forma fissa: 'U', poi le uscite in ordine di nome; 'S', poi registri e memorie in ordine di nome.
     Ogni voce: nome in UTF-8, byte 0, le parole a 16 bit in little endian (ceil(w/16) per valore; una memoria tutte
     le voci in ordine). `valori` = registri e memorie insieme (come `Interprete.stato()`)."""
-    doppi = set(p.registri) & set(p.memorie)
+    memorie = p.memories_with_images()[0]                  # qui servono solo i nomi e le misure
+    doppi = set(p.registri) & set(memorie)
     if doppi:                 # la forma per nome non distingue un registro da una memoria con lo stesso nome
         raise ValueError(f'forma dello stato: nomi usati sia da un registro sia da una memoria: {sorted(doppi)[:5]}')
     out = bytearray(b'U')
@@ -277,8 +280,8 @@ def forma_stato(p, uscite, valori):
     out += b'S'
     for n in sorted(valori):
         out += n.encode('utf-8', 'surrogatepass') + b'\0'
-        if n in p.memorie:
-            w = p.memorie[n]['w']
+        if n in memorie:
+            w = memorie[n]['w']
             for x in valori[n]:
                 out += parole(x, w)
         else:

@@ -230,6 +230,15 @@ def fingerprint(text):
 EXTRA = {'memoria': 'memoria nelle URAM {} MHz', 'clock': 'chiesti {} MHz', 'aws': 'clock di AWS {} MHz', 'passaggio': 'passaggio fra i due clock {}'}     # not in every run
 
 
+def other_circuit(text):
+    """what the reports have counted in the circuit and is not what was asked, '' if nothing"""
+    for what, said, line in (('taglia', 'core, memorie o URAM contati nel circuito non sono quelli chiesti', 'taglia_costruita'),
+                             ('forma', 'la cassetta o la coda degli invii dei core non sono fatte come chiesto', 'forma_costruita')):
+        if f'il circuito non ha la {what} chiesta' in text:
+            return f'{said} (riga FNX|{line}). I clock sono di un altro circuito, e si leggono solo nella riga FNX|regola|finale. Non si rilancia la sintesi: decide Claude con gstack'
+    return ''
+
+
 def read_run(text):
     """(verdict or None if the numbers decide, [S, oggi, scambio, host, and what the run has of EXTRA, as name=value] or None, why)"""
     as_it_is, text = text, as_printed(text)
@@ -264,6 +273,8 @@ def read_run(text):
             raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
         x = next((x for x in of('regola', 'finale') if x[-1].startswith('post_route')), [''])
         v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
+        if other_circuit(text):
+            raise Unreadable(other_circuit(text))
         if 'S' not in v or v['errori'] != '0':
             raise Unreadable('il circuito c\'è, ma i suoi numeri mancano o sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia '
                              'la sintesi: decide Claude con gstack')
@@ -291,6 +302,9 @@ def read_run(text):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
     if unrouted:
         return FAILED, None, 'il circuito instradato non è collegato tutto'
+    if of('build', 'memoria_finita'):
+        return NO_NUMBERS, None, ('la memoria della macchina è finita e il sistema ha fermato Vivado (riga FNX|memoria_finita): la stessa corsa finirebbe uguale, ci vuole una macchina con più '
+                                  'memoria o un circuito più piccolo')
     return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
 
 
@@ -312,8 +326,8 @@ def from_run(text, repeats):
     which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
     head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
     # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
-    if 'il circuito non ha la taglia chiesta' in text:
-        return head + 'NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). Non si rilancia la sintesi: decide Claude con gstack'
+    if other_circuit(text):
+        return head + 'NON SI DECIDE NIENTE: ' + other_circuit(text)
     cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
     if cores - {64} and verdict != NO_NUMBERS:
         named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
@@ -457,6 +471,15 @@ def check_runs():
         assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
     wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
     assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
+    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: coda 256 in lut, cassetta in bram\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
+    assert 'NON SI DECIDE NIENTE: la cassetta' in wrong and 'strada B' not in wrong, wrong
+    for what, said in (('forma', 'la cassetta'), ('taglia', 'core, memorie')):          # also when the circuit is whole: the reason is this, not a failed search
+        wrong = from_run(run(asked(18, 18) + f'FNX|rapporti_errore|{what}|il circuito non ha la {what} chiesta\n' + final + numbers('190.0', routed, errors=1)), '1')
+        assert f'NON SI DECIDE NIENTE: {said}' in wrong and 'si sono fermati a metà' not in wrong, wrong
+    memory = asked(18, 18) + 'FNX|build|memoria_finita|300min|dcp: post_synth\nFNX|memoria_finita|build|Out of memory: Killed process 9 (vivado)'
+    for text, wanted in ((memory, True), (memory.replace('build|memoria_finita', 'build|codice_1'), False), (memory.replace('build|memoria_finita', 'build|tempo_scaduto'), False)):
+        said = from_run(run(text), '1')
+        assert ('ci vuole una macchina con più memoria' in said and 'SENZA NUMERI: si corregge' in said) == wanted, said
     assert 'ne ha 64 o 324.' in from_run(run(asked(18, 18) + built(64) + final + numbers('190.0', routed)), '1')
     assert 'SENZA NUMERI: si corregge' in from_run(run(asked(18, 18) + 'FNX|build|codice_1|3min|dcp:'), '1')
     with tempfile.TemporaryDirectory() as d:

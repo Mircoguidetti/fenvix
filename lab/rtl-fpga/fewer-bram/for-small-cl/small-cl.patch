@@ -1,0 +1,178 @@
+diff --git a/lab/rtl-fpga/small-cl/aws/lancia.sh b/lab/rtl-fpga/small-cl/aws/lancia.sh
+index 8d84db03..f2090b47 100644
+--- a/lab/rtl-fpga/small-cl/aws/lancia.sh
++++ b/lab/rtl-fpga/small-cl/aws/lancia.sh
+@@ -5,6 +5,7 @@
+ # Uso:  export FNX_SHA=<commit> FNX_EMAIL=<email per il budget, facoltativa>
+ #       export FNX_CORE_X=<core> FNX_CORE_Y=<core> FNX_PAROLE=<parole di memoria per core> FNX_MASCHERA="<quello che stampa memory_mask.py>"
+ #       export FNX_MHZ=<frequenza dei core in MHz, da 170 a 250: le porte di AWS restano a 250>
++#       export FNX_CODA=<posti nella coda degli invii di un core: 256 o 512> FNX_CASSETTA=<dove sta la cassetta di un core: lut o bram>
+ #       export FNX_AFI=chiaro FNX_BUCKET=<deposito di storage.sh>      solo se il file della sintesi deve diventare un'immagine FPGA (o FNX_AFI=cifrato)
+ #       export FNX_MMCM_CASCADE=1        solo se una corsa prima si è fermata perché Vivado non riesce a piazzare il generatore del clock
+ #       curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/small-cl/aws/lancia.sh | bash
+@@ -26,15 +27,18 @@ TIPO=m7i.4xlarge; ETI=fnx-prova; VAL=core-v4-sintesi; DISCO_GB=200
+ URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
+ P=lab/rtl-fpga/core-v4-shell
+ W=${FNX_CARTELLA:-$HOME}/fnx-v4-$(date -u +%Y%m%d-%H%M%S); mkdir -p $W/carico; cd $W
+-python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina o la frequenza dei core manca o non va bene: non accendo niente"; exit 1; }
++python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina, la forma dei core o la loro frequenza manca o non va bene: non accendo niente"; exit 1; }
+ import os, re, sys
+-cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz')
++cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz',
++            FNX_CODA='posti nella coda degli invii di un core: 256 o 512', FNX_CASSETTA='dove sta la cassetta di un core: lut o bram')
+ v = {k: os.environ.get(k, '') for k in cosa}
+ bad = [f'manca {k} ({x}), con export' for k, x in cosa.items() if not v[k]]
+-bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k not in ('FNX_MASCHERA', 'FNX_MHZ') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
++bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k in ('FNX_CORE_X', 'FNX_CORE_Y', 'FNX_PAROLE') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
+ m = re.fullmatch(r"2048'h([0-9a-f]{1,512})", v['FNX_MASCHERA'])
+ bad += [f"FNX_MASCHERA={v['FNX_MASCHERA'][:40]}: ci vuole 2048'h e poi cifre esadecimali minuscole"] * (not m and bool(v['FNX_MASCHERA']))
+ bad += [f"FNX_MHZ={v['FNX_MHZ']}: ci vuole un numero con al più un decimale, come 200 o 187.5"] * (not re.fullmatch(r'[1-9][0-9]{2}([.][1-9])?', v['FNX_MHZ']) and bool(v['FNX_MHZ']))
++for k, vale in dict(FNX_CODA=('256', '512'), FNX_CASSETTA=('lut', 'bram')).items():
++    bad += [f'{k}={v[k]}: ci vuole {" o ".join(vale)}'] * (v[k] not in ('', *vale))
+ c = os.environ.get('FNX_MMCM_CASCADE', '')
+ bad += [f'FNX_MMCM_CASCADE={c}: ci vuole 1, oppure niente'] * (c not in ('', '0', '1'))
+ if not bad:
+@@ -44,10 +48,14 @@ if not bad:
+     bad += [f'{w} parole per core: ci vuole una potenza di 2 fra 1024 e 32768'] * (w not in [1024 << k for k in range(6)])
+     bad += [f'la maschera nomina il core {mask.bit_length() - 1}, ma i core sono {x * y}'] * (mask >> (x * y) != 0)
+     bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
+-    bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
++    coda, cassetta = v['FNX_CODA'], v['FNX_CASSETTA']
++    per_core = {'bram': 4.5, 'lut': 4}[cassetta]          # Yosys: cl-v4-merge/space_large.py controlla questi numeri
++    bram, lut = per_core * x * y + 102, {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}[coda, cassetta] * x * y + 31000
+     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
+-    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
+-print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
++    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: con la cassetta in {cassetta} al massimo {int((1644 - 102) / per_core)} core'] * (bram > 1644)
++    bad += [f'servono circa {lut} LUT, e per noi il chip ne ha 1034432'] * (lut > 1034432)
++print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM, circa {bram:g} Block RAM ({100 * bram / 1644:.0f} %) e {lut} LUT ({100 * lut / 1034432:.0f} %)'
++      + f'; coda degli invii {coda}, cassetta in {cassetta}' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
+ sys.exit(bool(bad))
+ EOP
+ FNX_AFI=${FNX_AFI:-} FNX_BUCKET=${FNX_BUCKET:-}
+@@ -102,9 +110,11 @@ bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange',
+ bad += [f'{f} è vuoto o non ha un modulo' for f, x in code.items() if f.endswith(('.sv', '.v')) and not re.search(r'\bmodule\s+\w', x)]
+ bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
+ bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
++bad += ['fnx4_core.sv non mette la cassetta dove dice CAS_STYLE, o la coda nelle LUT'] * (not re.search(r'ram_style\s*=\s*CAS_STYLE\s*\*\)\s*logic \[15:0\] cas\b', code.get('fnx4_core.sv', ''))
++       or not re.search(r'ram_style\s*=\s*"distributed"\s*\*\)\s*logic \[15:0\] xf\b', code.get('fnx4_core.sv', '')))
+ bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
+ bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
+-bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK')
++bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK', 'XF', 'CAS_STYLE')
+         if not re.search(rf'\b{n} = `FNX4_{n}\b', code.get('fnx_cl_f2.sv', '')) or len(re.findall(rf'^`define FNX4_{n} \S', code.get('fnx4_sizes.vh', ''), re.M)) != 1]
+ bad += [f'fnx_cl_f2.sv non contiene {m} {u}' for m, u in (('fnxk_clock', 'u_clock'), ('fnxk_crossing', 'u_crossing')) if not re.search(rf'\b{m}\s+#\(.*\)\s*{u}\s*\(', code.get('fnx_cl_f2.sv', ''))]
+ bad += [f'{m}.sv non è fra i file' for m in ('fnxk_clock', 'fnxk_cross', 'fnxk_crossing', 'fnxk_control', 'fnxk_flush') if not re.search(r'\bmodule\s+fnxk_', code.get(m + '.sv', ''))]
+@@ -132,7 +142,7 @@ cat > user-data.sh <<EOF
+ # Sintesi del core v4: user-data di lancia.sh (root). Prima i due freni, poi sulla_macchina.sh al commit, se lo sha256 torna.
+ export TETTO_MIN=$TETTO_MIN FNX_SHA=$FNX_SHA FNX_T0=\$(date +%s)
+ export FNX_IMPRONTE="$IMPRONTE"
+-export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}${FNX_AFI:+ FNX_AFI=$FNX_AFI FNX_BUCKET=$FNX_BUCKET}
++export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_CODA=$FNX_CODA FNX_CASSETTA=$FNX_CASSETTA FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}${FNX_AFI:+ FNX_AFI=$FNX_AFI FNX_BUCKET=$FNX_BUCKET}
+ shutdown -h +\$TETTO_MIN "core-v4-sintesi: tetto"
+ nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
+ D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D
+diff --git a/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh b/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh
+index ba70e3b5..ac46e0fb 100644
+--- a/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh
++++ b/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh
+@@ -56,6 +56,13 @@ for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M";
+   [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|taglia non scritta: $c"; fine file; }
+ done
+ dice "taglia|$FNX_CORE_X x $FNX_CORE_Y core|$FNX_PAROLE parole|maschera $M"
++case "${FNX_CASSETTA:-}" in lut) STILE='"distributed"';; bram) STILE='"block"';; *) STILE="";; esac
++[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}"; fine file; }
++for c in "XF $FNX_CODA" "CAS_STYLE $STILE"; do
++  sed -i "s/^\`define FNX4_${c% *} .*/\`define FNX4_$c/" $D/file/fnx4_sizes.vh
++  [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|forma non scritta: $c"; fine file; }
++done
++dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA"
+ # la frequenza: un programma solo scrive il file che legge il circuito e i vincoli che legge Vivado
+ [[ "${FNX_MHZ:-}" =~ ^[1-9][0-9.]*$ ]] || { dice "ERRORE|frequenza dei core non arrivata: ${FNX_MHZ:-}"; fine file; }
+ { python3 $D/file/make_clock.py --mhz $FNX_MHZ --out $D/file && python3 $D/file/make_clock.py --check --out $D/file; } > $D/clock.log 2>&1 || { dice "ERRORE|frequenza dei core non scritta: $(tail -1 $D/clock.log)"; fine file; }
+@@ -130,6 +137,18 @@ done
+ dice "cl|$CL|$(minuti)min"
+ (cd $CL/design && ls | tr '\n' ' ' | fold -sw 240; echo) | while read -r r; do dice "design|$r"; done
+ 
++# la memoria: quanta ne resta libera al minimo, il picco che Vivado scrive nel suo log, e i programmi che il sistema ha fermato perché era finita
++uccisi() { dmesg 2>/dev/null | grep -aiE 'out of memory: killed process'; }
++UCCISI=$(uccisi | wc -l)
++libera() { local a m=""; while :; do
++  a=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); [ -z "$m" ] || [ "$a" -lt "$m" ] && { m=$a; echo $m > $D/libera.txt; }
++  sleep 5; done; }
++memoria() { # $1 passo, $2 log di Vivado; esce con 0 se in questo passo il sistema ha fermato un programma per la memoria
++  local p n; p=$(grep -aho 'Memory (MB): peak = [0-9]*' "$2" 2>/dev/null | awk '$5 + 0 > m {m = $5 + 0} END {print m ? m : "non letto"}')
++  dice "memoria_vivado|$1|picco scritto da Vivado, MB: $p|libera al minimo durante la build, MB: $(cat $D/libera.txt 2>/dev/null || echo non letta)|totale, MB: $(awk '/^MemTotal:/{print int($2/1024)}' /proc/meminfo)"
++  n=$(uccisi | wc -l); [ $n -gt $UCCISI ] || return 1
++  copia <(uccisi | tail -n +$((UCCISI+1))) "memoria_finita|$1" 3; UCCISI=$n; }
++
+ # i vincoli del clock dei core dove il kit li legge, e il controllo dentro i suoi script: se manca qualcosa Vivado si ferma, prima di piazzare
+ python3 $D/file/kit_clock.py $A $CL $D/file $FNX_MHZ $([ "${FNX_MMCM_CASCADE:-0}" = 1 ] && echo cascade) > $D/kit_clock.log 2>&1 || { dice "ERRORE|clock_kit|kit_clock.py: $(tail -1 $D/kit_clock.log)"; fine cl; }
+ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
+@@ -149,11 +168,13 @@ sorveglia() { # $1 pid, $2 etichetta, $3 comando
+ K=$CL/build/checkpoints; B=saltata
+ if true; then
+   dice "build_inizio|$(minuti)min|massimo ${BUILD_MAX_MIN}min"
++  libera & LV=$!
+   timeout -k 2m ${BUILD_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A' && source hdk_setup.sh -s >/dev/null 2>&1; export CL_DIR='$CL'; cd '$CL/build/scripts' && ./aws_build_dcp_from_cl.py -c fnx_cl_f2 -m xdma_shell $AFI_BUILD -t fnx" > $D/build.log 2>&1 &
+   P=$!; sorveglia $P build_avanzamento "ls -t $K/*.dcp | head -1 | xargs -r basename" & SV=$!
+   wait $P; rc=$?; kill $SV 2>/dev/null
+   FATTI=$(for s in post_synth post_link post_opt post_place post_phys_opt post_route post_route.VIOLATED; do [ -f $K/fnx_cl_f2.fnx.$s.dcp ] && printf '%s ' $s; done)
+-  B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
++  kill $LV 2>/dev/null; B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
++  memoria build $CL/build/scripts/fnx.vivado.log && [ $rc != 0 ] && [ $B != tempo_scaduto ] && B=memoria_finita
+   dice "build|$B|$(minuti)min|dcp: ${FATTI:-nessuno}"
+   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR/{print; next} /\[(Route|Place) /{a[m++] = $0; next} {r[n++] = $0} END {for (i = 0; i < m; i++) print a[i]; for (i = 0; i < n; i++) print r[i]}') build_errore 15
+   copia <(grep -ah '^FNXK CROSSING' $CL/build/scripts/fnx.vivado.log 2>/dev/null) passaggio 12
+@@ -164,13 +185,14 @@ fi
+ # 5. rapporti sui DCP che ci sono (anche se la build è stata fermata dal tempo massimo); mai due Vivado insieme
+ if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
+   mkdir -p $D/rapporti
+-  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ" > $D/rapporti.out 2>&1
++  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA" > $D/rapporti.out 2>&1
+   rc=$?
+   grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
+   dice "rapporti|codice=$rc|$(minuti)min"
+   for r in util_synth util_cl; do
+     copia <(grep -E '^\| +(CLB LUTs|CLB Registers|LUT as Logic|LUT as Memory|Block RAM Tile|URAM|DSPs)' $D/rapporti/$r.rpt 2>/dev/null | tr -s ' ') $r 12
+   done
++  memoria rapporti $D/rapporti.vivado.log
+   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15
+ fi
+ # le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo
+diff --git a/lab/rtl-fpga/small-cl/shape.py b/lab/rtl-fpga/small-cl/shape.py
+index ede805de..0ee29170 100644
+--- a/lab/rtl-fpga/small-cl/shape.py
++++ b/lab/rtl-fpga/small-cl/shape.py
+@@ -14,7 +14,7 @@ with open(os.path.join(HERE, 'shape.json')) as _f:
+ CONF = {k: SHAPE[k] for k in ('NX', 'NY', 'L', 'DP', 'DT')}                    # what the test benches of the core call `conf`
+ CORES = SHAPE['NX'] * SHAPE['NY']
+ MASK = int(SHAPE['MEM_MASK'], 16)
+-CHOSEN = ('NX', 'NY', 'W', 'MEM_MASK', 'MHZ')                                  # what the synthesis chooses; the rest are the defaults of the top
++CHOSEN = ('NX', 'NY', 'W', 'MEM_MASK', 'XF', 'MHZ')                            # what the synthesis chooses; the rest are the defaults of the top
+ 
+ 
+ def line(conf, words):
+@@ -36,7 +36,8 @@ def differences(top=os.path.join(LAB, 'core-v4-shell', 'rtl', 'fnx_cl_f2.sv')):
+ 
+ 
+ def exports():
+-    return {'FNX_CORE_X': SHAPE['NX'], 'FNX_CORE_Y': SHAPE['NY'], 'FNX_PAROLE': SHAPE['W'], 'FNX_MASCHERA': f"2048'h{SHAPE['MEM_MASK']}", 'FNX_MHZ': SHAPE['MHZ']}
++    return {'FNX_CORE_X': SHAPE['NX'], 'FNX_CORE_Y': SHAPE['NY'], 'FNX_PAROLE': SHAPE['W'], 'FNX_MASCHERA': f"2048'h{SHAPE['MEM_MASK']}", 'FNX_MHZ': SHAPE['MHZ'],
++            'FNX_CODA': SHAPE['XF'], 'FNX_CASSETTA': 'bram'}                       # where the mailbox is changes no cycle
+ 
+ 
+ def header():
+diff --git a/lab/rtl-fpga/small-cl/tests/test_commands.py b/lab/rtl-fpga/small-cl/tests/test_commands.py
+index b18befe2..bccdf9e7 100644
+--- a/lab/rtl-fpga/small-cl/tests/test_commands.py
++++ b/lab/rtl-fpga/small-cl/tests/test_commands.py
+@@ -24,7 +24,7 @@ import make_commands  # noqa: E402
+ import test_aws  # noqa: E402
+ 
+ SHAPE = "4 3 32768 fff 210"
+-ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210"}
++ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram"}
+ CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia dopo copia tardi".split()
+ PATHS = ["core-v4-shell", "core-v4/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
+          "cl-v4-clock/bench", "f2-exchange-prep/aws"]
