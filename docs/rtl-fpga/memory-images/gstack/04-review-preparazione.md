@@ -31,7 +31,7 @@ Skill gstack: `review` completa (1.114.1.0, con `--all-specialists`): in quella 
 **Giro 3**
 - ALTO: uno degli errori nuovi cercava un testo che nell'albero vecchio non c'è, e `faults.py` si fermava a metà. Adesso i testi si cercano tutti prima di cominciare.
 - MEDIO: nei due compilatori vecchi si provava un circuito con una memoria sola. **Metodo cambiato:** tutti i 43 circuiti passano anche da loro.
-- BASSO, quattro: tre motivi sbagliati in `ported/paths.txt`, due righe vecchie in `proofs/paths.txt`.
+- BASSO, quattro: tre su motivi sbagliati in `ported/paths.txt`; uno su due righe vecchie in `proofs/paths.txt`.
 
 **Giro 4**
 - MEDIO: ai compilatori vecchi non si chiedeva di rifiutare un'immagine nuova dove la memoria non si può cambiare. **Metodo cambiato:** un solo ciclo, le stesse domande a tutti e tre.

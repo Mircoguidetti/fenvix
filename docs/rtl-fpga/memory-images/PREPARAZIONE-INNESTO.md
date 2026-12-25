@@ -47,7 +47,7 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 | `prefixes.py`, tappa 3 sull'albero innestato | 24 prove, 0 sbagliate |
 | `faults.py --graft 3` | 56 errori messi apposta, 56 visti |
 | `opening.py` con tutte e sette le modifiche | 303 file, 0 senza una riga; 13 prove, tutte passate |
-| prove del compilatore: `prove.py`, `test_batches.py`, `coverage_check.py rules` ed `errors` | tutte passate |
+| prove del compilatore: `prove.py` con i suoi errori messi apposta, `test_batches.py`, `coverage_check.py rules` ed `errors` | tutte passate |
 | `coverage_check.py mutants` sulle righe cambiate | 90 errori messi apposta, 90 visti |
 
 ## Risultati con la 5, la 6 e le correzioni per il programma che comanda le FPGA
@@ -57,7 +57,7 @@ Sul loro ramo al commit 484d4f48.
 | --- | --- |
 | `loader.py`, il caricatore in C contro quello in Python | uguali (prima delle correzioni 5 differenze) |
 | `runs.py`, `reset.py`, `map.py`, `pico.py` | passate |
-| `cl.py`, corse a caso con il circuito vero | 198 su 199. La sequenza 61 è sbagliata, **anche sul loro ramo senza niente di nostro**: "a snapshot of a dead card", cioè la copia dello stato di una scheda caduta è accettata invece di dare errore. Si rifà con `tests/cl.py --first 61 --sequences 1` |
+| `cl.py`, corse a caso con il circuito vero | 199 su 200. La sequenza 61 è sbagliata, **anche sul loro ramo senza niente di nostro**: "a snapshot of a dead card", cioè la copia dello stato di una scheda caduta è accettata invece di dare errore. Si rifà con `tests/cl.py --first 61 --sequences 1` |
 | errore messo apposta: programma con immagini accettato | visto |
 
 La sequenza 562 di `runs.py`, che avevamo segnalato, al commit 484d4f48 passa.
@@ -85,4 +85,4 @@ Controllato il 25/12 alle 07:40 UTC (08:40 in Italia), ramo comune al commit c09
 Quindi oggi non si innesta. Quando i lotti entrano: riportare la 2 sul commit entrato, rifare le prove del README, chiedere al coordinatore, innestare 1, 2 e 3.
 
 ## Revisione
-Sei giri, tabella e rilievi in `gstack/04-review-preparazione.md`. Ultimo giro: pulito.
+Sei giri, tabella e rilievi in `gstack/04-review-preparazione.md`. Ultimo giro: pulito. Questa nota è stata riletta da un revisore nuovo: pulita, un numero corretto.
