@@ -9,7 +9,8 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 1 | lettore gstack | 0 critici, 4 da sistemare | corretti tutti |
 | 1 | revisore esterno A | 0 / 0 / 2 / 1 | pulito; corretti i medi, il basso è scritto nei limiti |
 | 2 | revisore esterno B | 0 / 2 / 2 / 1 | **non pulito**; corretti tutti |
-@ROUND3@
+| 3 | revisore esterno C | 0 / 0 / 3 / 3 | **pulito**; corretti tutti |
+@ROUND4@
 
 Nessun giro ha trovato un valore sbagliato.
 
@@ -34,6 +35,17 @@ Nessun giro ha trovato un valore sbagliato.
 5. BASSO: "se il posto c'è si trova" era troppo: vale se le memorie piccole riempiono al massimo metà del posto che resta. **Corretto** il testo.
 
 **Cambio di metodo.** Due giri di fila hanno trovato lo stesso tipo di problema: prove di altri che non avevo rilanciato. Un altro giro uguale non serviva. Da qui:
-- `every_test.py` rilancia **tutte** le prove che il progetto ha nelle cartelle toccate, prima e dopo, invece di un elenco scelto da me;
+- `every_test.py` rilancia prima e dopo le prove che il progetto ha nelle cartelle toccate e nelle principali che le usano; quelle lasciate fuori sono scritte nel programma, ognuna con il motivo;
 - `owners_faults.py` rompe **ogni** riga nuova del compilatore, della corsia e dell'host con i programmi dei padroni;
 - il compilatore ha una prova sua per le memorie grandi, con banchi di 2 voci (`big_memories` in `prove.py`).
+
+## Giro 3
+**Revisore C.** Ha ricostruito l'albero dalle modifiche e rilanciato le prove: nessun valore sbagliato.
+1. MEDIO: `memory-images/proofs/faults.py` cerca 5 righe che le modifiche 3 e 5 riscrivono, e il testo diceva "adattate tutte". **Corretto:** le righe nuove sono in `ported/memory-images-faults.patch` (la cartella non è mia), i 5 guasti sono visti, e `owners_faults.py` ora guarda anche quell'elenco.
+2. MEDIO: nel compilatore con i lotti `LEGGIMI.md` diceva ancora che una memoria di più di 32.768 parole non si compila. **Corretto** nella modifica 2 riscritta.
+3. MEDIO: `every_test.py` diceva "tutte le prove" e ne lasciava fuori diverse senza dirlo. **Corretto:** 8 prove in più (da 62 a 70), le altre elencate con il motivo.
+4. BASSO: due prove si fermavano prima e dopo perché mancavano i commit vecchi. **Corretto** e rilanciate: passano.
+5. BASSO: le chiamate di `prepara` sono 22 e non 21. **Corretto.**
+6. BASSO: il 5-10% fra i semi è la distanza dalla mediana; fra il più basso e il più alto c'è dall'8 al 21%. **Corretto** il testo.
+
+**Dopo il giro 3** il ramo comune è cambiato (il compilatore con i lotti è entrato): la modifica 2 è stata riportata sulla versione di oggi delle memorie da file. Due punti da rifare a mano: una riga di `mutants.txt` e una di `compila_fpga.py`.

@@ -5,7 +5,7 @@
 La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circuiti e comandi sono in `lab/rtl-fpga/big-memories/` (`README.md`).
 
 ## Cosa ha verificato / cosa NON ha verificato
-**Verificato, con una prova che si può rilanciare:** quello che è nella tabella qui sotto, sui file del commit c63cefc3 con le sette modifiche di `memory-images` e il traduttore 30076969. In più, le prove dei valori anche sul compilatore nuovo con i lotti (33cb4d88).
+**Verificato, con una prova che si può rilanciare:** quello che è nella tabella qui sotto, sui file del commit c63cefc3 con le sette modifiche di `memory-images` e il traduttore 30076969. In più, le prove dei valori e quelle dei padroni anche sul ramo comune di oggi (73e28dc2), che ha il compilatore nuovo con i lotti: è lì che le modifiche vanno innestate.
 
 **NON verificato:**
 - niente è girato su una FPGA vera, né sul core v4 scritto in Verilog. Il core in Verilog della fase 3 è girato su un circuito solo (`no_image`, 40 cicli: uguale); l'host è provato con una macchina finta;
@@ -21,7 +21,7 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 | 1 | 131.072 × 76 bit con un'immagine contro Verilator 5.054, 200 cicli dal ciclo 0, letture e scritture ai due lati di ogni confine; la memoria intera confrontata a metà e alla fine | 0 differenze: compilatore v4 e fase 2 con 1 e 2 FPGA, corsia con 1. Con 2 FPGA c'è una lettura anticipata della memoria divisa |
 | 2 | 11 circuiti, uno per forma (fra cui profondità dispari, più porte, scritture a byte, solo lettura, indirizzo stretto, sola larghezza, due memorie grandi, senza immagine) | 55 programmi (compilatore v4 e fase 2 con 1 e 2 FPGA, corsia), 200 o 300 cicli, la memoria intera a metà e alla fine: 0 differenze |
 | 2b | circuiti a caso con banchi da 2 a 64 voci, tutte le voci toccate | interprete 5.300 circuiti, compilatore v4 466, fase 2 466, corsia @LANE@, fase 3 6: 0 sbagliati |
-| 2c | chi non chiede il taglio, e chi lo chiede ma non rimette insieme i pezzi | tutti fermi con un messaggio (29 casi; 21 chiamate di `prepara` trovate nel repository) |
+| 2c | chi non chiede il taglio, e chi lo chiede ma non rimette insieme i pezzi | tutti fermi con un messaggio (29 casi; 22 chiamate di `prepara` trovate nel repository, 28 sul ramo comune di oggi) |
 | 2d | con una memoria in ogni core, tante piccole e una grande a pezzi: se le piccole riempiono al massimo metà del posto che resta, il posto si trova (`placement.py`). Con i core quasi pieni il compilatore può fermarsi anche se un incastro c'è: ferma, non sbaglia | 20.000 elenchi a caso, 0 sbagliati; senza memorie tagliate la risposta è quella di prima |
 | 3 | da fuori una memoria sola: guscio UVM e nomi, libreria dell'host (lettura, deposito a cavallo dei confini, fotografia, seconda immagine, anche con i controlli di memoria del compilatore C), modello del core v4, `run_model` di lr10 | 0 errori |
 | 3b | 18 documenti con i pezzi sbagliati, davanti a 4 lettori | tutti rifiutati |
@@ -29,13 +29,13 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 | 4 | un secondo file senza ricompilare | uguale a Verilator rilanciato con quel file, in ogni strada della prova 1 e 2 |
 | 5 | velocità | tabella sotto |
 | 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | 1.130 circuiti del traduttore, 1.042 si traducono, 31 con un'immagine: 0 diversi, compresi i rifiuti; l'unico con una memoria grande è contato a parte |
-| 6b | le prove che le cartelle toccate hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), tutte prima e dopo (`every_test.py`) | @OWNERS@ |
+| 6b | le prove che le cartelle toccate, e le principali che le usano, hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), 70 prima e dopo (`every_test.py`; quelle lasciate fuori sono scritte lì, con il motivo) | @OWNERS@ |
 | 6c | un guasto alla volta in ogni riga nuova, visto dalle prove che restano ai padroni (`owners_faults.py`) | compilatore @COMP@; corsia 10 su 10; host @HOST@ |
 | 7 | guasti messi apposta, uno alla volta: pezzo sbagliato, confine spostato di uno, immagine nel pezzo accanto, bit alto perso, fetta scambiata, abilitazione persa | 35 guasti, 35 visti per il motivo giusto |
 | 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati |
 
 ## Quanto rallenta
-PicoRV32 con la memoria dentro, griglia di 12 × 8 core, memorie in un core su 4, dieci semi. Il numero è la mediana dei cicli della FPGA per un ciclo del chip: più basso è meglio. Da un seme all'altro cambia del 5-10%, quindi differenze più piccole non dicono niente.
+PicoRV32 con la memoria dentro, griglia di 12 × 8 core, memorie in un core su 4, dieci semi. Il numero è la mediana dei cicli della FPGA per un ciclo del chip: più basso è meglio. Cambiando solo il seme il numero si sposta dalla mediana fino al 5-10% (fra il più basso e il più alto c'è dall'8 al 21%), quindi differenze più piccole non dicono niente.
 
 | Memoria | 1 FPGA | 2 FPGA, taglio dopo (scelto) | 2 FPGA, taglio prima | sola su una FPGA, dopo | sola su una FPGA, prima |
 | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ PicoRV32 con la memoria dentro, griglia di 12 × 8 core, memorie in un core su 4
 ## Trovato strada facendo
 - **La libreria dell'host rifiutava un programma buono:** una memoria larga ma con meno di 32.768 voci (sola larghezza), se nessun core del programma usa tutta la sua memoria. Trovato dalla prova 3 e corretto.
 - **Con una memoria in ogni core (il modo di serie del compilatore della corsia) le piccole prendevano i core vuoti uno alla volta** e per un pezzo pieno non ne restava nessuno: rifiutato un chip che stava in un quarto dello spazio. Trovato dal revisore e corretto; vale solo quando c'è una memoria tagliata, così gli altri circuiti hanno lo stesso programma di prima.
-- **Alcune prove di altri si sarebbero fermate dopo l'innesto:** cercavano una riga cambiata (guasti dell'host, della fase 2, del compilatore con i lotti, 5 righe di `mutants.txt`) o ricordavano il rifiuto di ieri (una riga di `golden.txt` su 553). Trovato dalle revisioni; adattate tutte, e ora due programmi lo controllano da soli.
+- **Alcune prove di altri si sarebbero fermate dopo l'innesto:** cercavano una riga cambiata (guasti dell'host, della fase 2, del compilatore con i lotti, 5 righe di `mutants.txt`) o ricordavano il rifiuto di ieri (una riga di `golden.txt` su 553). Trovato dalle revisioni; adattate nelle modifiche, e ora due programmi lo controllano da soli. Restano 5 guasti delle memorie da file (`memory-images/proofs/faults.py`), una cartella che non potevo cambiare: le righe nuove sono pronte in `ported/memory-images-faults.patch`, e con quelle i 5 guasti sono visti.
 - **Il compilatore con i lotti conta le parole di ogni memoria per spargerle fra le FPGA:** una memoria grande va contata pezzo per pezzo, se no non cerca. È nella modifica 2 riscritta per lui.
 - Il modello C++ dentro la prova copia tutte le memorie a ogni ciclo: con memorie da 1 MiB è lento quando gli si chiede lo stato intero. Non cambia i valori.
 
@@ -69,9 +69,9 @@ Sei modifiche in `lab/rtl-fpga/big-memories/patches/`, da applicare in ordine **
 | 5 | modello v4 e compilatore della corsia | chi fa il formato v4 (A3) |
 | 6 | libreria dell'host | programma host |
 
-**Come sta oggi** (`graft_check.sh`, 25/12, ramo comune 18214cd9):
-- sul ramo comune con le modifiche 1-6 delle memorie da file entrano tutte e sei; con i nove rami provati un solo conflitto nuovo, una riga di `golden.txt` con il compilatore con i lotti, già risolto nella modifica riscritta per lui;
-- sul compilatore con i lotti (33cb4d88), dove andranno davvero, la 2 non entra in `compila4.py` e `fronte.py`: è già riscritta in `ported/2-compiler.patch`, entra, e sopra passano 28 prove contro Verilator e 40 circuiti a caso (0 sbagliati);
+**Come sta oggi** (`graft_check.sh`, 25/12, ramo comune 73e28dc2):
+- stamattina il compilatore con i lotti è entrato nel ramo comune. La modifica 2 è già riscritta per lui (`ported/2-compiler.patch`), sopra quelle delle memorie da file nella loro versione di oggi (22cb418e). Entrano tutte e sei, e nessuno dei cinque rami ancora in corso va in conflitto per causa loro;
+- su quell'albero ho rifatto i valori: @TODAY@;
 - la 7 delle memorie da file (il traduttore) non entra ancora, per conto suo: è già noto al suo thread. Senza la 7 le memorie grandi **senza** immagine funzionano lo stesso.
 
 ## Revisione

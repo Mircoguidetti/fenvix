@@ -32,12 +32,13 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
 Each program says at its top what it does and exits with 1 if something is wrong. `github/run.sh` runs the long ones on a free machine.
 
 ## When a patch is grafted
-1. First the seven of `memory-images`. Then `graft_check.sh` with the commits of the day (COMMON, BATCHES, PORTED, BRANCHES): it says what does not fit.
-2. On the compiler with batches (33cb4d88) change 2 does not fit in `compila4.py` and `fronte.py`: `ported/2-compiler.patch` is the same change written again for it. There
-   `fits` and `spread_memories` count the pieces and not the whole memory. `graft_check.sh` leaves that tree in SCRATCH/today: `verilog.py` runs on it with the WORK of the tree above
-   (`v4`, `p2`, `lane`: they start from the translated circuit), and so does `small.py`.
+1. First the seven of `memory-images`, from its `ported/`. Then `graft_check.sh` with the commits of the day (COMMON, IMAGES, BRANCHES): it says what does not fit.
+2. On the compiler with batches, which is now on the common branch (73e28dc2), change 2 does not fit in `compila4.py` and `fronte.py`: `ported/2-compiler.patch` is the same change written again for it. There
+   `fits` and `spread_memories` count the pieces and not the whole memory. `graft_check.sh` leaves that tree in SCRATCH/today, and the same without these changes in SCRATCH/before:
+   `verilog.py` runs on it with the WORK of the tree above (`v4`, `p2`, `lane`: they start from the translated circuit), and so do `small.py`, `every_test.py` and `owners_faults.py`.
 3. The owner applies the patch with `git apply` and runs what the table says.
-4. After 1, 2, 3 and 5 the lane compiler wants its proofs again and `python sources.py write`; after 2, `coverage_check.py mutants` of `compilatore-v4`.
+4. `memory-images/proofs/faults.py` looks for five lines that changes 3 and 5 write again: `ported/memory-images-faults.patch` puts the new ones.
+5. After 1, 2, 3 and 5 the lane compiler wants its proofs again and `python sources.py write`; after 2, `coverage_check.py mutants` of `compilatore-v4`.
 
 | Patch | Owner | Proof, and what it must say |
 | --- | --- | --- |
