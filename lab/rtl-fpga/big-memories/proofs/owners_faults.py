@@ -76,9 +76,9 @@ def texts(tree):
 def image_texts(tree):
     """the texts of memory-images/proofs/faults.py, with the ones of ported/memory-images-faults.patch: each one must be in its file the number of times that it says"""
     with tempfile.TemporaryDirectory() as folder:
-        name = 'lab/rtl-fpga/memory-images/proofs/faults.py'
-        os.makedirs(os.path.dirname(os.path.join(folder, name)))
-        shutil.copy(os.path.join(HERE, '..', '..', '..', '..', name), os.path.join(folder, name))
+        of_images, name = 'lab/rtl-fpga/memory-images', 'lab/rtl-fpga/memory-images/proofs/faults.py'
+        root = tree if os.path.isfile(os.path.join(tree, name)) else os.path.join(HERE, '..', '..', '..', '..')      # build_tree.py leaves it out
+        shutil.copytree(os.path.join(root, of_images), os.path.join(folder, of_images), ignore=shutil.ignore_patterns('__pycache__'))
         subprocess.run(['git', 'apply', os.path.join(HERE, '..', 'ported', 'memory-images-faults.patch')], cwd=folder, check=True)
         faults = runpy.run_path(os.path.join(folder, name))['FAULTS']
     looked, bad = 0, 0

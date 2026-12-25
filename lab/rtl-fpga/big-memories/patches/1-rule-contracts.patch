@@ -39,10 +39,10 @@ index c9c2d07739830effe233c1bcbd04f79e6972dc8c..e0a9f05c7aa5eb1ab2103204a9f32acb
     - **registri derivati:** il compilatore può tenere in un registro una lettura di memoria già fatta per il Vcycle dopo
 diff --git a/lab/rtl-fpga/fase1/fnxir/split_memories.py b/lab/rtl-fpga/fase1/fnxir/split_memories.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..a6bbd64f5b60c34ad2767396225b5792a30ab8c3
+index 0000000000000000000000000000000000000000..7d3b56d4e3eac2425ca818ccb7d401ca74c683c8
 --- /dev/null
 +++ b/lab/rtl-fpga/fase1/fnxir/split_memories.py
-@@ -0,0 +1,223 @@
+@@ -0,0 +1,225 @@
 +"""Memories bigger than the 32,768 words of a core: one memory of the chip in many cores (docs/rtl-fpga/big-memories/PIANO.md).
 +
 +This module is the only place that knows
@@ -52,6 +52,8 @@ index 0000000000000000000000000000000000000000..a6bbd64f5b60c34ad2767396225b5792
 +
 +The compiler cuts right before the circuit becomes words, only when it is asked to: who asks must put the pieces back together with `join`. Everything in
 +between sees ordinary memories."""
++import re
++
 +import fnx
 +
 +WORDS = 32768                       # words of the memory of a core: a memory with more is cut
@@ -233,7 +235,7 @@ index 0000000000000000000000000000000000000000..a6bbd64f5b60c34ad2767396225b5792
 +
 +def loose(memories, name):
 +    """are there pieces of this memory that nobody has put back together?"""
-+    return name not in memories and any(m.startswith(name + MARK) for m in memories)
++    return name not in memories and any(re.fullmatch(re.escape(name + MARK) + r'\d+\.\d+', m) for m in memories)
 +
 +
 +class Cut(dict):
