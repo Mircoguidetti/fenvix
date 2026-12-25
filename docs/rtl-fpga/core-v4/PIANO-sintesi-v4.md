@@ -96,14 +96,18 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 - Solo la sintesi non può girare gratis: Vivado con la VU47P e la shell F2 non c'è né qui né su GitHub (`CONFRONTO-D4.md` §5). Va su AWS e la lancia Mirco.
 
 ## 4. I rapporti pezzo per pezzo e la regola
+**Dal 25/12 la macchina ha due clock** (E3, `docs/rtl-fpga/cl-v4-clock/`): i core e il ponte vanno alla frequenza chiesta al lancio (`FNX_MHZ`, da 170 a 250), lo scambio fra le FPGA e le porte di AWS a 250 fissi. Le classi qui sotto valgono per i percorsi **sul clock dei core**. Gli altri si guardano a parte (*deciso da Claude con gstack, da rivedere*):
+- **sul clock di AWS** (lo scambio, il lato AWS del passaggio, la shell) conta solo il peggiore: è `aws=` nella riga della regola, e deve tenere 250. Sotto, quel circuito non si può usare, qualunque sia il core: `regola.py` non applica la tabella, dice di correggere lì, e la sintesi non conta come tentativo;
+- **da un clock all'altro** ogni percorso ha il suo limite di 4 ns e non entra nei conti. `check_crossings.tcl` guarda che i limiti ci siano tutti, dopo la sintesi, prima del piazzamento (se no Vivado si ferma lì) e sul circuito finito. Se lì un limite c'è ma non è rispettato la riga dice `passaggio=lento`, e vale come `aws=` sotto 250.
+
 Un percorso va da un registro (o memoria) a un altro. Ogni registro sta in un pezzo, riconosciuto dal nome. Dai due pezzi viene la classe del percorso, nell'ordine:
-1. **host:** parte dal ponte, o arriva nel ponte o nelle risposte all'host, oppure tocca la shell di AWS, cioè tutto quello che sta fuori da `WRAPPER/CL/` e il suo blocco `SH_DDR`. È uguale in tutte le strade e si corregge uguale (un registro in più, a motore fermo): si stampa e non entra nel conto.
+1. **host:** parte dal ponte, o arriva nel ponte o nelle risposte all'host, cioè tutto quello che passa per il ponte. È uguale in tutte le strade e si corregge uguale (un registro in più, a motore fermo): si stampa e non entra nel conto.
 2. **memoria:** parte o arriva nelle due memorie grandi di un core, i dati e il programma, che dal 24/12 stanno nelle URAM. Ha un numero suo nella riga della regola (`memoria=`), fuori dal confronto con la strada B, che non le avrebbe uguali (*deciso qui, da rivedere*).
    Resta nel clock vero, e non si tace: se è sotto il 95 % di C, `regola.py` aggiunge che prima si corregge la memoria; se però il passo della tabella è la strada B, dice che quel caso non è previsto e che lo decide Claude con gstack prima di cambiare strada o di pagare. L'host che legge una URAM sta in "host", non qui.
 3. **solo v4:** parte da passo, cassetta o coda, o arriva in stato, passo, emissione, cassetta o coda; e da stato, emissione o stadi a errori, che nella v4 hanno qualche condizione in più. Anche tutto quello che i nomi non riconoscono.
 4. **oggi:** parte e arriva in pezzi che ci sono uguali nel core di oggi: stato, emissione (solo come partenza), banco, ALU, stadi, rete, errori. Il segnale di inizio periodo, da stato a emissione, **non** è qui: il credito della fila nella v4 guarda anche se comincia il periodo, e con
    Yosys sono 10 livelli contro 8 (5,49 contro 4,49 ns con fili da 0,4 ns; la ALU è a 6,62).
-5. **scambio:** il resto, cioè raccolta, consegna e lo scambio fra le FPGA (`exchange`): anche la strada B li avrebbe.
+5. **scambio:** il resto, cioè raccolta, consegna e il lato dei core del passaggio fra i due clock: anche la strada B li avrebbe. Lo scambio fra le FPGA (`exchange`) non è più qui: va al clock di AWS.
 
 | Pezzo | Cosa |
 | --- | --- |
@@ -114,16 +118,19 @@ Un percorso va da un registro (o memoria) a un altro. Ogni registro sta in un pe
 | emissione | l'istruzione letta, fila, istruzione in testa, zone doppie. Da qui a banco e stadi la strada è quella di oggi |
 | banco, alu, stadi, rete, errori | come nel core di oggi |
 | cassetta / coda | gli arrivi / gli `XSEND` da mandare |
-| raccolta / consegna / exchange | i lotti che escono / che entrano / lo scambio fra le FPGA (`exchange_shell`) |
+| raccolta / consegna | i lotti che escono / che entrano |
+| passaggio | le code fra i due clock (`u_crossing`): di un registro si chiede a Vivado su che clock sta |
+| exchange | lo scambio fra le FPGA (`exchange_shell`), al clock di AWS |
 
 L'anello, che rimandava alla macchina i suoi lotti, non è più nel circuito: al suo posto c'è lo scambio vero (`docs/rtl-fpga/cl-v4-merge/`). Un nome nostro che non si riconosce finisce in "altro", che conta "solo v4", e si stampa.
 
 Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avrebbe anche lei una coda che parla con la raccolta.
 
-**La regola** è quella di D4 (`CONFRONTO-D4.md` §5, come scritta il 23/12), con un conto in più, aggiunto da me. Ogni clock conta al più 250 MHz:
+**La regola** è quella di D4 (`CONFRONTO-D4.md` §5, come scritta il 23/12), con un conto in più, aggiunto da me. Ogni clock conta al più **la frequenza chiesta** (`clock=` nella riga della regola; 250 nella corsa del 24/12, che non ce l'ha), perché quando un percorso la tiene Vivado smette di migliorarlo:
 - S = peggiore "solo v4"; C = peggiore fra "oggi" e "scambio", cioè i pezzi che ha anche la B. **C è il clock della B.**
 - **Il numero del core di oggi, 112,9 MHz, non entra.** Quel percorso è nel filo fra il ponte dell'host e i core, che la B correggerebbe come la v4. Il percorso dopo non si conosce: i rapporti di quella corsa ne danno uno solo.
 - **Regola:** min(S, C) / C. Almeno 95 %: v4. Meno: "sotto", cioè si corregge una volta il pezzo peggiore, seconda sintesi, poi B (tabella "Cosa si fa").
+- **Un "V4" con una frequenza chiesta sotto 250 vale fino a quella.** Esempio: chiesti 200, S 190 e tutto il resto a 200 o più: la regola passa (95 %), ma a 250 la B poteva andare a 240 e la v4 sarebbe stata sotto. Con S sotto 237,5 e un pezzo comune al tetto `regola.py` scrive "V4 fino a 200 MHz". Un "sotto" invece non lo inventa mai (provato su tutta una griglia di casi).
 - **Conto severo:** S / oggi. Se la regola passa ma questo no, raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Esempio: S 125, scambio 120, oggi 240: 100 % e 52 %. È **incerto**: la proposta è tenere la v4,
   correggere raccolta o consegna insieme al pezzo peggiore "solo v4", e rifare il conto con la sintesi dopo.
 - **Incerto anche se la regola passa ma i pezzi di oggi, dentro la v4, vanno meno del 95 % di 112,9 MHz**, che hanno già fatto da soli: la proposta è guardare perché, prima di decidere.
@@ -149,7 +156,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 | SENZA NUMERI | sì o no | qualsiasi | si corregge quello che è andato storto e si rilancia, con un sì di Mirco. Non conta come tentativo |
 | un caso che qui non c'è | sì o no | qualsiasi | non si paga niente e non si cambia strada: decide Claude con gstack, e una sintesi in più la lancia solo Mirco |
 
-Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= scritta dalla macchina, instradamento non letto), oppure il circuito è arrivato in fondo (c'è un post_route e non risulta scollegato) ma la riga finale della regola manca, non ha i numeri o ha errori= diverso da 0, o la build è stata fermata dal tempo massimo: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
+Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= scritta dalla macchina, instradamento non letto), oppure il circuito è arrivato in fondo (c'è un post_route e non risulta scollegato) ma la riga finale della regola manca, non ha i numeri o ha errori= diverso da 0, o la build è stata fermata dal tempo massimo: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE, tranne quando non riesce a piazzare il generatore del clock dei core (MMCM), che è SENZA NUMERI; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
 
 - **Il secondo numero è 140 MHz** (`PIANO-v4.md` passo 5): quello che serve per 3 volte Verilator con i numeri di oggi. Si confronta con il clock vero di questa v4, il più basso di S, oggi, scambio, memoria e host. Se la regola passa ma il clock è sotto
   140, si resta sulla v4 e si corregge il punto lento prima del resto del circuito (0 €). Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz (`CONFRONTO-D4.md` §5): prima si rifà quel conto.
@@ -172,6 +179,7 @@ Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dall
 
 ## 5. I comandi AWS
 Copie di quelli di P10 (`fase3/aws`, rivisti in 4 giri), fatte da un programma che applica sostituzioni scritte e controllate: se l'originale cambia, il programma si ferma e lo dice. Cambia solo questo:
+- la taglia e la frequenza dei core si danno al lancio, senza valori di serie. Sulla macchina `make_clock.py` scrive insieme il file del circuito e i vincoli di Vivado, e `kit_clock.py` li mette dove il kit li legge, toglie la riga del kit che nasconderebbe il passaggio fra i due clock e mette il controllo negli script del kit;
 - niente simulazione XSIM (il ponte è quello della corsa di P10 con pochi cambi, provati con le sue prove; qui la domanda è il clock): fino a 180 min in meno;
 - etichetta, allarme e cartella propri (`core-v4-sintesi`, `fnx-v4-…`), così le due corse non si toccano;
 - elenco dei file; rapporti della §4, con 60 minuti al massimo invece di 35;

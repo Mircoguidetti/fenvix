@@ -1,17 +1,18 @@
 # The CL with the clock of the cores apart
 
-The circuit of `cl-v4-exchange/`, with the bridge and the cores on a clock chosen when the circuit is built (170 to 250 MHz, today 200), and the
-exchange and the ports of the shell on the fixed 250 MHz. Plan and results, in Italian: `docs/rtl-fpga/cl-v4-clock/`. The files of the other folders
-are used as they are.
+The bridge and the cores run on a clock chosen when the circuit is built (170 to 250 MHz, given to `lancia.sh` as `FNX_MHZ`), the exchange and the ports of
+the shell on the fixed 250 MHz. Plan and results, in Italian: `docs/rtl-fpga/cl-v4-clock/`. **The circuit is not here any more:** since 25/12/2026 it is in
+`core-v4-shell/rtl/` and its AWS commands in `core-v4-shell/aws/`; these tests read it there.
 
 | File | What it is |
 | --- | --- |
-| `make_clock.py` | `--mhz F`: the numbers of the MMCM, in the header the top reads and in the constraints Vivado reads. `--mhz 250 --crossing 0`: the circuit of `cl-v4-exchange` |
-| `make_rtl.py`, `sources.txt` | writes bridge and top from the real ones of `core-v4-shell/rtl` with a list of exact changes, which is also what has to be carried into the common files |
-| `rtl/fnxk_cross.sv` | the only modules in which a signal goes from one clock to another: register, Gray pointer, queue |
-| `rtl/fnxk_crossing.sv`, `fnxk_control.sv`, `fnxk_flush.sv` | everything that crosses; start, stop and lost clock; register 0x30 empties the queues |
-| `rtl/fnxk_clock.sv` | the MMCM |
-| `aws/cl_timing_user.xdc`, `check_crossings.tcl` | the constraints, and the check that stops Vivado if they are not there. `try_constraints.py`, `fake_vivado.tcl`: both tried on the netlist of Yosys |
+| `../core-v4-shell/rtl/fnxk_cross.sv` | the only modules in which a signal goes from one clock to another: register, Gray pointer, queue |
+| `../core-v4-shell/rtl/fnxk_crossing.sv`, `fnxk_control.sv`, `fnxk_flush.sv` | everything that crosses; start, stop and lost clock; register 0x30 empties the queues |
+| `../core-v4-shell/rtl/fnxk_clock.sv`, `fnxk_clock_cfg.vh` | the MMCM, and its numbers |
+| `../core-v4-shell/aws/make_clock.py` | `--mhz F`: the numbers of the MMCM, in the header the top reads and in the constraints Vivado reads. `--crossing 0`: one clock, only for the tests |
+| `../core-v4-shell/aws/check_crossings.tcl`, `kit_clock.py` | the check that stops Vivado if the constraints are not there; the program that puts both in the scripts of the AWS kit. Tried by `prova_clock.py` there |
+| `make_rtl.py`, `frozen/` | the list of the files for the tests; bridge and top as they were before, to compare them with the crossing off |
+| `aws/try_constraints.py`, `fake_vivado.tcl`, `fake_build.tcl` | the constraints and their check on the netlist of Yosys; the commands of Vivado that run the real scripts of the kit |
 | `run_tests.py`, `run_faults.py` | the tests, and the faults that they must see. The long ones run on GitHub Actions: one machine for each line of `github/run.txt` |
 | `measure_crossing.py`, `space.py`, `measure_forms.py` | what the crossing costs: time, LUTs; the exchange at 250 MHz or on the clock of the cores |
 | `bench/clock_cores.py`, `xilinx_models.sv` | the programs of `cl-v4-exchange` on 1 to 4 whole CLs with two clocks |

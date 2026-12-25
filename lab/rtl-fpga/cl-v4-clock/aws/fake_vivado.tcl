@@ -4,6 +4,7 @@
 lassign $argv cells_file mult div xdc check mhz extra
 set core_period [expr {10.0 * $div / $mult}]
 set core_name clk_out_auto
+set shell_period 4.0
 set exceptions {}
 set skews {}
 set skew_slack "Slack (MET) :  1.0ns"
@@ -48,7 +49,7 @@ proc get_clocks {args} {
 proc get_property {name object} {
   switch $name {
     NAME { return [expr {$object eq "clk_core" ? $::core_name : $object}] }
-    PERIOD { return [expr {$object eq "clk_core" ? $::core_period : 4.0}] }
+    PERIOD { return [expr {$object eq "clk_core" ? $::core_period : $::shell_period}] }
     ASYNC_REG { return $::async_of($object) }
     STARTPOINT_PIN { return [lindex $object 0] }
     ENDPOINT_PIN { return [lindex $object 1] }
@@ -90,6 +91,7 @@ proc get_timing_paths {args} {
   }
   return $out
 }
+if {$xdc eq "-"} return                                      ;# fake_build.tcl: only the commands
 if {$extra ne ""} { source $extra }
 source $xdc
 source $check

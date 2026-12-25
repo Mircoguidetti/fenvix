@@ -73,7 +73,7 @@ bench fase3/rtl/fnx_macchina.sv 58d156b9d568810c024a8bd8d703c2959da441591b2d3630
 bench fase3/f2/prendi_aws_cl.sh 76c74c83f53fa492202e0d3291abcef4a1176bfedfa1f129d5b8a08854828e78
 bench ../../docs/rtl-fpga/isa-v4/isa-v4.csv dfb52c4e6ccacbd9cdaf56daeb0a77b2d21004c8a6a02876a0199f47ab7050da
 bench ../../docs/rtl-fpga/contratti/isa.csv c1852eea6c174270b531c6f0c9d94d64edd96958e32f38d90c2a0ed6bb011c64
-bench ../../docs/rtl-fpga/contratti/CL.md f7c81ce8d4986ddf348eea7b6d71fdd5f1a5dbeb78f413e81ce37f84b7f91510
+bench ../../docs/rtl-fpga/contratti/CL.md f738c6ab9a09326e05d92676d0691ce53e43860939909e3d7409ecc769c8c269
 bench fase3/banco/banco.cpp 467fb02bbe0787a8ddee8c41467393e2e69ac2b6f15db630e5fbabde6fbebad6
 bench fase3/banco/banco_cl.cpp 016a25d5a7ff0d5dcba86eaae3b31c461e2f29b911cca033ce8176e26038e661
 bench fase3/banco/genera.py 9b81b24d02171ccf9178634930482e7284fbd395b2dde8df8e742c8e08685750
@@ -89,9 +89,9 @@ bench fase3/rtl/fnx_core.sv b5416242f866631104347cef9d68beab97cd2eb613d41eb5d46c
 bench core-v4/banco/banco4.cpp fdcacc370fa90a70831967e26b988b85bcb577f905ba2af8522fad9b09297756
 bench core-v4-shell/stima_yosys.py 03a329fa47a0e4154c351be7961cff51453bc70ca07b5c187549210f90c68f2b
 bench core-v4-shell/tempi_yosys.py a07055e04d38a2d58704ccdbebe0ac2df1de9e45003d78e8f9f1b7e74d65ebbf
-bench core-v4-shell/regola.py 8284eaf148beba1ce1314cb9ef95920a95dbc9d30567e18fa249bcce30026f9b
+bench core-v4-shell/regola.py e27f25cdcffd968c98bff4f0cd2e2c638e4a42bc221a8d92a15de2c2df962662
 bench core-v4-shell/sorgenti.txt 24ed8cd72be7e0182296f939e529a0675949f3c64383e0e5435f0e25d5e7c518
-bench core-v4-shell/aws/prova_rapporti.py 0c160351f8b0ea2941ef47f6cbf8007cf81c459c008f3f4c76ae6763ea2db314
+bench core-v4-shell/aws/prova_rapporti.py 1d04f45bd09bb04361f11af7b76d0d88bf95642eba0f532ff1f73573eab37606
 bench cl-v4-exchange/frozen/e2/fnx4_core.sv 2560866ec294e3ceaded31d18806e1696be5cb0d736a6c438248bf34f64d9b27
 bench cl-v4-exchange/frozen/e2/fnx4_cl.sv 8634adc581b76adfc3882b6618507c23875710d14f6ebb75e776831071250492
 bench cl-v4-exchange/frozen/e2/fnx4_per_cl.sv c3b9345903c056d1b56348809e4f62728af9f083915425e50f358f2f0da6ecfd

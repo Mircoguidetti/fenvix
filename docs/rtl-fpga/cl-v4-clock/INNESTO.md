@@ -17,20 +17,23 @@ I 5 file `fnxk_*.sv` e `fnxk_clock_cfg.vh` sono in `core-v4-shell/rtl/`, `make_c
    - mette i vincoli nel file che `synth_fnx_cl_f2.tcl` legge, preso da quello script;
    - toglie il `set_clock_groups` di `cl_ddr_timing_aws.xdc` (senza la DDR il suo secondo gruppo è vuoto, e un gruppo solo vale "staccato da tutti gli altri clock", UG903: nasconderebbe il passaggio), e solo se nel nostro top `EN_DDR = 0`;
    - mette il controllo dei vincoli dopo `synth_design` e, nel collegamento, prima di `opt_design`: se fallisce Vivado si ferma lì, senza pagare il piazzamento.
-4. `rapporti.tcl`: lo stesso controllo sul circuito finito, con gli scarti fra i bit (`FINISHED`) se è instradato. Se fallisce conta come errore: la regola non decide.
-5. Se Vivado rifiuta di piazzare il generatore: `FNX_MMCM_CASCADE=1` accende la riga di `mmcm_cascade.xdc` che il kit tiene spenta. Di serie è spenta.
+4. `rapporti.tcl`: lo stesso controllo sul circuito finito. Se un limite manca conta come errore: la regola non decide. Se è instradato guarda anche che ogni percorso fra i due clock e gli scarti fra i bit dei puntatori **rispettino** il limite (`fnxk_late`): se no la riga dice `passaggio=lento`.
+5. Le righe del controllo (`FNXK CROSSING …`) escono sulla console come `FNX|passaggio`: se Vivado si ferma si legge perché.
+6. Se Vivado rifiuta di piazzare il generatore la corsa vale SENZA NUMERI, non un tentativo contro la v4: `FNX_MMCM_CASCADE=1` accende la riga di `mmcm_cascade.xdc` che il kit tiene spenta. Di serie è spenta.
 
 **Prova nuova, `prova_clock.py`:** prende la cartella che `sulla_macchina.sh` lascia nel kit vero, legge il circuito con Yosys, poi **esegue gli script veri del kit** (`synth_fnx_cl_f2.tcl`, `build_level_1_cl.tcl`) in Tcl con i comandi di Vivado finti. Guarda la frequenza del generatore nella rete, quella del registro 0x34 e quella dei vincoli contro quella chiesta. Errori messi apposta: vincoli assenti, vuoti, con un altro nome o di un'altra frequenza; riga del kit rimasta; controllo non messo; file tolto; generatore di una IP che lo script non legge; circuito con una frequenza diversa.
 
 ## 3. Rapporti e regola del 95 %
 1. **Ogni percorso si classifica sul suo clock.** `generale` cerca i 20.000 arrivi peggiori da `clk_core` a `clk_core` e quelli da `clk_main_a0` a `clk_main_a0`. I percorsi fra i due non entrano nei conti: li guarda il controllo del punto 4 di §2.
-2. **`aws=`, numero nuovo:** il peggiore sul clock di AWS (lo scambio, il lato AWS del passaggio, la shell). Deve tenere 250. Non entra in S, oggi, scambio, né nel clock vero dei core. Se è sotto 250 `regola.py` dice che quel circuito non si può usare e che si corregge lì: non è un motivo per la strada B, che lo avrebbe uguale.
-3. **`scambio=` resta raccolta e consegna**, più il lato core del passaggio (pezzo nuovo `passaggio`), che anche la B avrebbe. `host=` resta il ponte e la porta, che ora vanno al clock dei core.
-4. **Il tetto è la frequenza chiesta** (`clock=` nella riga della regola), non più 250: Vivado smette di migliorare un percorso quando la tiene. `S`, `oggi`, `scambio`, `memoria`, `host` si contano al più quella; `aws` al più 250. Se tutto la tiene, `regola.py` dice che il numero è un minimo: per sapere se si va più veloci serve una sintesi con una frequenza più alta. Così un "V4" vale **fino alla frequenza chiesta**, e lo scrive.
+2. **`aws=`, numero nuovo:** il peggiore sul clock di AWS (lo scambio, il lato AWS del passaggio, la shell). Deve tenere 250. Non entra in S, oggi, scambio, né nel clock vero dei core. Se è sotto 250, o se il passaggio è lento, `regola.py` non applica la tabella: quel circuito non si può usare, si corregge lì, e la sintesi non conta come tentativo. Non è un motivo per la strada B, che lo avrebbe uguale.
+3. **`scambio=` resta raccolta e consegna**, più il lato core del passaggio (pezzo nuovo `passaggio`), che anche la B avrebbe. I pezzi si fanno solo con i registri che Vivado dice essere sul clock dei core: il nome non basta, il passaggio ne ha da tutte e due le parti. `host=` resta il ponte e la porta, che ora vanno al clock dei core.
+4. **Il tetto è la frequenza chiesta** (`clock=` nella riga della regola), non più 250: Vivado smette di migliorare un percorso quando la tiene. `S`, `oggi`, `scambio`, `memoria`, `host` si contano al più quella; `aws` al più 250. Se tutto la tiene, `regola.py` dice che il numero è un minimo: per sapere se si va più veloci serve una sintesi con una frequenza più alta. Così un "V4" vale **fino alla frequenza chiesta**: se S è sotto 237,5 e un pezzo comune è al tetto, `regola.py` scrive "V4 fino a 200 MHz".
 5. Una riga senza `clock=` (la sintesi del 24/12) si legge come prima, con 250.
 6. Un errore del passaggio (vincoli mancanti, frequenza costruita diversa) conta in `errori=`: il programma non decide.
 
 File: `rapporti.tcl`, `prova_rapporti.py`, `regola.py`, §4 di `docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md`. **La tabella "Cosa si fa" non si tocca.**
+
+**Revisione di questo disegno** (`plan-eng-review`, `gstack/07-piano-innesto-gstack.md`): 0 critici, 1 alto, 5 medi, corretti tutti prima di scrivere il codice. L'alto: un percorso del passaggio in ritardo non lo vedeva nessuno.
 
 ## 4. Contratto e prove
 - `docs/rtl-fpga/contratti/CL.md` §2: registro 0x34, 0x30 che svuota le code, bit 2 **e bit 4** di 0x08 che contano anche le scritture ferme prima del passaggio, e la regola "dopo ogni DMA si legge 0x34", **con la sua eccezione**: un clock che si ferma con il segnale di aggancio ancora alto non si vede in 0x34, si vede solo perché le letture non rispondono, quindi l'host deve avere un tempo massimo. La mappa per l'host (`fnx_cl_mappa.h`) è di H1: si scrive nel contratto che manca.
