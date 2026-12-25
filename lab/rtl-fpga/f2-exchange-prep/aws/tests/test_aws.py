@@ -68,6 +68,10 @@ class World:
         assert "TestFailed" not in self.out and "Unknown options" not in self.out, self.out
         return p.returncode
 
+    def objects_run(self):
+        """The name of the only run in the bucket."""
+        return next(k.split("/")[1] for k in self.objects() if k.startswith("results/"))
+
     def state(self, change=None):
         path = os.path.join(self.aws, "state.json")
         s = json.load(open(path)) if os.path.exists(path) else {}
@@ -614,7 +618,20 @@ def test_folder_too_small(w):
     os.chmod(small + "/df", 0o755)
     w.run("collect.sh", ok=False, says="NON scaricati", PATH=f"{small}:{w.env['PATH']}")
     assert "alarm" not in " ".join(w.left()) and not any(k.endswith("COLLECTED") for k in w.objects()), w.out
-    w.run("collect.sh", ok=True, says="impronta giusta")
+    # another folder does not outlive the session of CloudShell: they are not marked until somebody says that they have them
+    run = w.objects_run()
+    w.run("collect.sh", ok=False, says="sparisce a fine sessione", FNX_FOLDER=w.dir + "/other")
+    assert os.path.exists(f"{w.dir}/other/fnx-f2x-{run}/results.tar.gz")
+    w.run("storage.sh", "delete", ok=False, says="non sono mai stati scaricati")
+    w.run("collect.sh", ok=True, says="segnati come presi", FNX_PRESI=run)
+    w.run("collect.sh", ok=True, says="già scaricati")
+    w.run("collect.sh", ok=True, says="impronta giusta", FNX_RISCARICA=run)
+    # and one that is already there does not take the room of itself
+    size = os.path.getsize(f"{w.home}/fnx-f2x-{run}/results.tar.gz")
+    with open(small + "/df", "w") as f:
+        f.write(f"#!/bin/bash\necho Avail; echo {1000000 + 1}\n")
+    assert size > 1
+    w.run("collect.sh", ok=True, says="impronta giusta", FNX_RISCARICA=run, PATH=f"{small}:{w.env['PATH']}")
 
 
 def test_delete_names_everything(w):

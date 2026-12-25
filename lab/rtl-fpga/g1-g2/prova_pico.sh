@@ -27,7 +27,7 @@ for F in 1 2; do
     --senza $SENZA --F $F > "$LAV/genera-F$F.log" 2>&1 || { cat "$LAV/genera-F$F.log"; exit 1; }
 done
 # firmware della fase 1 in esadecimale, come g0-u0/guscio/prepara_pico.py
-bash "$QUI/../fase1/banco/firmware/compila.sh" "$LAV/fw" > /dev/null 2>&1 || { echo "firmware: compilazione fallita"; exit 1; }
+bash "$QUI/../fase1/banco/firmware/compila.sh" "$LAV/fw" > "$LAV/fw.log" 2>&1 || { echo "firmware: compilazione fallita"; tail -5 "$LAV/fw.log"; exit 1; }
 "$PY" -I "$QUI/esadecimale.py" "$LAV/fw/firmware.bin" "$LAV/firmware.hex"
 g++ -std=c++17 -O2 -shared -fPIC -DSORGENTE_SHA="\"$(sha256sum "$MOTORE" | cut -d' ' -f1)\"" "$MOTORE" -o "$LAV/libmotore.so"
 VL="verilator -Wno-fatal -Wno-lint -Wno-style --binary -j $J --top-module tb"

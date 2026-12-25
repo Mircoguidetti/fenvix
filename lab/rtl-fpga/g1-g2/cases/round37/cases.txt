@@ -1,0 +1,21 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+# as in ../round35/cases.txt
+operator_macro|operator_macro|t13|t13.sv|t13_tb.sv|||same
+name_macro_package|operator_macro|t14|t14.sv|t14_tb.sv|||same
+string_value_nul|string_value|t11|t11.v|t11_tb.sv|||same
+string_value_nul_other|string_value|t11|t11.v|t11_tb.sv||t11_pre.v|stop FNX_GUSCIO_FERMO_macro_KEY_not_the_one_of_the_chip
+string_value_end|string_value|t3|t3.v|t3_tb.sv|||same
+string_value_end_other|string_value|t3|t3.v|t3_tb.sv||t3_pre.v|stop FNX_GUSCIO_FERMO_macro_INIT_not_the_one_of_the_chip
+string_value_quote|string_value|t2|t2.v|t2_tb.sv|||same
+string_value_quote_other|string_value|t2|t2.v|t2_tb.sv||t2_pre.v|stop FNX_GUSCIO_FERMO_macro_TAG_not_the_one_of_the_chip
+string_value_number|string_value|t10|t10.v|t10_tb.sv|||same
+string_value_number_other|string_value|t10|t10.v|t10_tb.sv||t10_pre.v|stop FNX_GUSCIO_FERMO_macro_NAME_not_the_one_of_the_chip
+string_value_empty|string_value|t11|t11.v|t11_tb.sv||t11_empty.v|stop FNX_GUSCIO_FERMO_macro_KEY_not_the_one_of_the_chip
+case_comment|case_comment|t4|t4.sv|t4_tb.sv|||same
+package_functions|package_functions|h4|h4.sv|tb.sv|||same
+package_prototypes|package_prototypes|pp|pp.sv|tb.sv|||same
+specparam|specparam|rs|rs.sv|tb.sv|||same
+wall_package|wall_package|acc|acc.sv|tb.sv|WALL||same
+headers_three|headers_three|c|c.v|tb.sv|||same
+missing_header|missing_header|hh|hh.v|tb.sv|||same
+missing_header_found|missing_header|hh|hh.v|tb.sv|-Iinc -DHH_A -DHH_B||stop FNX_GUSCIO_FERMO_la_macro_HH_A_e_definita

@@ -1,0 +1,28 @@
+# name | folder | top(s) | chip file(s) | bench (.sv, or .cpp with its own main) | Verilator options | file before | expected
+# as in ../round35/cases.txt
+bench_macro|bench_macro|chip|chip.v|tb.sv|||same
+bench_macro_before|bench_macro|chip|chip.v|tb.sv||pre.sv|stop FNX_GUSCIO_FERMO_macro_DATA_W_not_the_one_of_the_chip
+bench_macro_package|bench_macro_package|pk|pk.sv|tb.sv|-DTOP=pk||same
+bench_macro_package_before|bench_macro_package|pk|pk.sv|tb.sv|-DTOP=pk|pk_pre.sv|stop FNX_GUSCIO_FERMO_macro_DATA_W_not_the_one_of_the_chip
+package_between|package_between|pb|pb.sv|tb.sv|||same
+package_between_other|package_between|pb|pb.sv|tb.sv||pre.sv|stop FNX_GUSCIO_FERMO_macro_DATA_W_not_the_one_of_the_chip
+escaped_twice|escaped_twice|o1|o1.v|tb.sv|-DTOP=o1||same
+escaped_twice_other|escaped_twice|o1|o1.v|tb.sv|-DTOP=o1 -DFPGA -DXILINX||stop FNX_GUSCIO_FERMO_macro_PICK_not_the_one_of_the_chip
+space_in_string|space_in_string|c1 c2|c1.v c2.v|tb.sv|||stop FNX_GUSCIO_FERMO_module_tag_also_defined_by_the_bench
+argument_lines|argument_lines|r5|r5.sv|tb_r5.sv|||same
+argument_lines_two|argument_lines|n1|n1.v|tb.sv|-DTOP=n1||same
+string_of_argument|string_of_argument|t5|t5.v|tb.sv|-DTOP=t5||same
+string_of_argument_name|string_of_argument|r1c|r1c.sv|tb_r1c.sv|||same
+latin_comment|latin_comment|lat|lat.v|tb_lat.sv|||same
+header_again|headers_that_include_headers|c|c.v|tb.sv|||same
+line_in_package|line_in_package|c|p.sv|tb_pid.sv|||same
+line_in_package_macro|line_in_package|lm|lm.sv|tb_lm.sv|||same
+error_in_package|error_in_package|c|per.sv|tb_per.sv|||same
+module_name_dash|module_name_dash|c|cmb.v|tb.sv|||same
+constant_from_cell|public_outputs|t1|t1.v|tb_t1.sv|--public-flat-rw||same
+constant_from_cell_wait|public_outputs|t1|t1.v|tb_t1b.sv|--public-flat-rw||same
+always_comb_public|public_outputs|t2|t2.sv|tb_t2.sv|--public-flat-rw||same
+always_comb_outputs|public_outputs|t2|t2.sv|tb_t2.sv|||same
+constants_public|public_outputs|t5|t5.v|tb_t5.sv|--public-flat-rw||same
+netlist_public|public_outputs|y3|y3.v|tb_y3.sv|--public-flat-rw||same
+time_not_advanced|time_not_advanced|c1|c1.v|main_c1.cpp|||same

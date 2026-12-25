@@ -11,6 +11,8 @@ on:
       - lab/rtl-fpga/f2-exchange-prep/aws/**
       - lab/rtl-fpga/f2-exchange-prep/run_faults.py
       - lab/rtl-fpga/f2-exchange-prep/tests/huge_pages*
+      - lab/rtl-fpga/f2-exchange-prep/bench/**
+      - lab/rtl-fpga/f2-exchange-prep/tests/record_replay.py
       - lab/rtl-fpga/f2-exchange-prep/tests/circuit_faults.py
       - .github/workflows/f2-exchange-prep.yml
   workflow_dispatch:
@@ -69,7 +71,7 @@ jobs:
           - run_faults.py --processes 3 37-50
           - run_faults.py --processes 3 51-62
           - run_faults.py --processes 3 63-73
-          - run_faults.py --processes 3 74-82 93-97
+          - run_faults.py --processes 3 74-82 93-98
     steps:
       - uses: actions/checkout@v4
         with:
