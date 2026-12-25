@@ -35,7 +35,7 @@ python3 -I "$HERE/pick_faults.py" "$P" --one "$(grep -m1 "^$(awk '/ SEEN, first 
 "$H" "$T/bad.fnxm" "$C" --states 200 --style paths:1000 > "$T/3" && fail "a faulty program is equal" || [ $? = 1 ] || fail "$(cat "$T/3")"
 head -c 3000000 "$P" > "$T/cut.fnxm"
 "$H" "$T/cut.fnxm" "$C" --states 2 > "$T/3c" && fail "a cut program is equal" || [ $? = 4 ] || fail "$(cat "$T/3c")"
-bash "$HERE/hard_states.sh" "$T/bad" "$T/bad.fnxm" "$C" 200 2 > "$T/3s" && fail "hard_states.sh accepts a faulty program" || true
+bash "$HERE/hard_states.sh" "$T/bad" "$T/bad.fnxm" "$C" 200 2 > "$T/3s" && fail "hard_states.sh accepts a faulty program" || grep -q "^DIFFERENT without faults" "$T/3s" || fail "$(cat "$T/3s")"
 # a register, and only a copy of a register, that start from another value; an output twice in place of another
 python3 -I - "$P" "$T" <<'EOP'
 import sys
@@ -98,15 +98,18 @@ EOP
 "$T/borrow/run" "$P" "$C" --states 15 --style paths:1000 --seed 8 --drop 0 --check --faults "$T/borrow.list" > "$T/4w" && fail "a cone.h without the borrow goes unnoticed" || true
 grep -q "the engine sees it and cone.h does not" "$T/4w" || fail "$(tail -1 "$T/4w")"
 echo "ok: cone.h without the borrow is found: $(tail -1 "$T/4w")"
-# 5. merge.py wants all the pieces, once
+# 5. merge.py wants all the pieces, once, and refuses the others with its own words
 bash "$HERE/hard_states.sh" "$T/pieces" "$P" "$C" 40 4 --faults "$L" > /dev/null
 python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[1-4].log > /dev/null || fail "merge.py refuses four good pieces"
-! python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[1-3].log > /dev/null 2>&1 || fail "merge.py accepts three pieces of four"
-! python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[1-4].log "$T/pieces.1.log" > /dev/null 2>&1 || fail "merge.py accepts a piece twice"
-sed '0,/^21-/{/^21-/d}' "$T/pieces.2.log" > "$T/short.log"
-! python3 -I "$HERE/merge.py" 0 40 "$T/pieces.1.log" "$T/short.log" "$T"/pieces.[34].log > /dev/null 2>&1 || fail "merge.py accepts a list with a fault less"
-sed '/^21-/,$d' "$T/pieces.1.log" > "$T/short.log"
-! python3 -I "$HERE/merge.py" 0 40 "$T/short.log" "$T"/pieces.[2-4].log > /dev/null 2>&1 || fail "merge.py accepts a first piece without its faults"
-sed 's/^files: program ./files: program x/' "$T/pieces.3.log" > "$T/other.log"
-! python3 -I "$HERE/merge.py" 0 40 "$T"/pieces.[12].log "$T/other.log" "$T/pieces.4.log" > /dev/null 2>&1 || fail "merge.py accepts a piece of another program"
-echo "ok: merge.py stops with a piece missing, twice, with a fault less, without the faults, or of another program"
+refuses() { # what is wrong, what it must say, logs
+  local what=$1 words=$2; shift 2
+  python3 -I "$HERE/merge.py" 0 40 "$@" > "$T/5" 2>&1 && fail "merge.py accepts $what" || grep -q "$words" "$T/5" || fail "merge.py, $what: $(cat "$T/5")"; }
+p=("$T"/pieces.[1-4].log)
+refuses "three pieces of four" "the states from 30 are missing or done twice" "${p[@]:0:3}"
+refuses "a piece twice" "missing or done twice" "${p[@]}" "${p[0]}"
+sed '0,/^21-/{/^21-/d}' "${p[1]}" > "$T/short.log"; refuses "a list with a fault less" "the list of the faults is not whole" "${p[0]}" "$T/short.log" "${p[@]:2}"
+sed '/^21-/,$d' "${p[0]}" > "$T/short.log"; refuses "a first piece without its faults" "another list of faults" "$T/short.log" "${p[@]:1}"
+for x in program chip faults; do
+  sed "/^files:/s/$x [0-9a-f]*/$x 0/" "${p[2]}" > "$T/other.log"; refuses "a piece with another $x" "the pieces are not of one run" "${p[@]:0:2}" "$T/other.log" "${p[3]}"
+done
+echo "ok: merge.py stops with a piece missing, twice, with a fault less, without the faults, or of another program, chip or list"

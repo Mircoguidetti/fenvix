@@ -12,7 +12,7 @@ for name in logs:
     if not x:
         sys.exit(f'{name}: no answer')
     pieces.append((int(x[2]), int(x[1]), int(x[5]), int(x[7])))
-    files = re.search(r'^files: program \w+, chip \w+$', text, re.M)
+    files = re.search(r'^files: program \w+, chip \w+, faults \w+$', text, re.M)
     what.add((x[3], x[4], x[6], x[8], files[0] if files else sys.exit(f'{name}: which program?')))
     here = re.findall(r'^(\S+-\d+) (SEEN by (\d+) of (\d+) states, first (\d+): (.*)|NOT SEEN in (\d+) states.*)$', text, re.M)
     total = re.search(r'^(\d+) of (\d+) faults seen', text, re.M)

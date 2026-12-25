@@ -53,7 +53,8 @@ int main(int argc, char **argv) {
         Chip chip(argv[2]);
         std::string text = slurp(argv[1]);
         auto print = [](const std::string &s) { uint64_t h = 0xcbf29ce484222325; for (unsigned char x : s) h = (h ^ x) * 0x100000001b3; return h; };      // FNV-1a
-        printf("files: program %016llx, chip %016llx\n", (unsigned long long)print(text), (unsigned long long)print(slurp(argv[2])));
+        printf("files: program %016llx, chip %016llx, faults %016llx\n", (unsigned long long)print(text), (unsigned long long)print(slurp(argv[2])),
+               (unsigned long long)print(opt["--faults"].empty() ? "" : slurp(opt["--faults"])));
         Programma read;
         try { read = leggi(text); } catch (Errore &e) { throw Trouble{"not a whole .fnxm: " + e.testo}; }
         std::string().swap(text);

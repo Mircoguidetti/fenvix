@@ -23,8 +23,9 @@ be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says s
 | `fault_effect.py` (z3), `fault_effect_2.py` (bits and CaDiCaL) | can the fault change anything in one cycle, from any state? Two ways that share no code |
 | `witness_states.py`, `check_witnesses.sh` | the states found by the first way, in the engine |
 | `verdicts.py`, `verdicts.awk` | one answer per fault and the share that counts; two counts written apart |
+| `reach.sh` | does the chip get there from the reset? Real runs, the whole state compared at every cycle |
 | `old_tests.sh` | what the tests of `lr10-all-cores` see of the same list |
-| `wild_program.py`, `sw/wild.S` | a program of random instructions in user and supervisor mode, to reach odd states from the reset |
+| `wild_program.py`, `sw/wild.S`, `sw/directed.S` | programs for `reach.sh`: random instructions in user and supervisor mode, and two written for the old unseen faults |
 | `check_lr10.sh`, `.github/workflows/unseen-faults.yml` | the command on lr10 in four pieces, with 20 faults as counter-test |
 | `test_hard_states.sh`, `test_solvers.sh`, `test_compile_sh.sh` | each of the above fails when an error is put in on purpose |
 
@@ -38,5 +39,6 @@ bash hard_states.sh $O/exam $P $C 20000 4 --faults results/exam.list            
 /tmp/z3env/bin/python fault_effect_2.py $P results/exam.list $O/exam-2.txt --jobs 4        # 2 minutes
 python3 -I verdicts.py results/exam.list $O/exam-1.txt $O/exam-2.txt $O/exam.txt
 bash check_witnesses.sh results/exam.list $O/exam-1 $O/exam-shown.txt
+bash reach.sh results/unseen-with-effect.list $O/reach 40000 3 directed:1 directed:2 wild:21 wild:22 short      # about 40 minutes
 bash test_hard_states.sh; bash test_solvers.sh results/old.list results/training-and-old-states.txt; bash test_compile_sh.sh
 ```

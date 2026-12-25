@@ -9,7 +9,7 @@ export PROGRAMS=${PROGRAMS:-"mt-mm_2 short"}
 rm -rf "$D"; mkdir -p "$D"
 one() {
   set -uo pipefail
-  label=$1; bad=$D/$label-$2.fnxm; python3 -I "$HERE/pick_faults.py" "$P" --one "$(awk -v l="$label" '$1 == l' "$list")" "$bad"
+  label=$1; bad=$D/$label-$2.fnxm; python3 -I "$HERE/pick_faults.py" "$P" --one "$(awk -v l="$label" '$1 == l' "$list")" "$bad" || { echo "$label $2 TROUBLE the changed program was not written"; return; }
   if [ "$2" = states ]; then
     for s in random low many; do
       said=$("$W/run_states" "$bad" "$W/3x3/states-$s.bin"); case $? in 0) echo "$label $s no";; 1) echo "$label $s SEEN";; *) echo "$label $s TROUBLE $said";; esac
@@ -18,7 +18,7 @@ one() {
     n=$2; t=$D/$label-$n
     said=$(RUN_MODEL=$W/run_model REFERENCE=$W/3x3/$n.reference bash "$A/run_early.sh" "$bad" "$W/3x3/$n.hex" --cycles $(($(wc -l < "$W/3x3/$n.reference") + 499)) --threads 1 --trace "$t.txt" --state "$t.state"); code=$?
     said=$(tail -1 <<< "$said"); compared=$(python3 -I "$A/../lr10-program/compare.py" "$t.txt" "$W/3x3/$n.reference" 2>&1); differs=$?
-    if [ $code = 1 ] && [[ $said == "STOPPED at cycle"* ]]; then echo "$label $n SEEN"
+    if [ $code = 1 ] && [[ $said == "STOPPED at cycle"* && $said != *malformato* ]]; then echo "$label $n SEEN"
     elif [[ $code != [03] || $differs != [01] || ! $compared =~ ^(EQUAL|DIFFERENT) ]]; then echo "$label $n TROUBLE exit $code $said $compared"
     elif [ $differs = 1 ] || ! cmp -s "$t.state" "$W/3x3/$n.state"; then echo "$label $n SEEN"
     else echo "$label $n no"; fi
