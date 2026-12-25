@@ -412,9 +412,9 @@ batches | cut | without the minus | -FAR | late.append(np.maximum(late[-1], np.w
 batches | cut | constant + 1 | 1 | for g in range(1, most + 1): #2
 
 # Same result: the first line of `cut` only saves time; an empty group costs nothing and ends where the one before it does.
-batches | cut | without term 2 | len(cycles) < 2 or most == 1 or (not cost) | if len(cycles) < 2 or most == 1 or (not cost):
-batches | cut | without term 3 | len(cycles) < 2 or most == 1 or (not cost) | if len(cycles) < 2 or most == 1 or (not cost):
-batches | cut | without the last argument | np.triu(np.ones((n + 1, n + 1), dtype=bool), 1) | group = np.triu(np.ones((n + 1, n + 1), dtype=bool), 1)
+batches | cut | without term 2 | len(cycles) < 2 or most == 1 or (not cost and longest <= ROW * MAX_ROWS) | if len(cycles) < 2 or most == 1 or (not cost and longest <= ROW * MAX_ROWS):
+batches | cut | without term 3 | len(cycles) < 2 or most == 1 or (not cost and longest <= ROW * MAX_ROWS) | if len(cycles) < 2 or most == 1 or (not cost and longest <= ROW * MAX_ROWS):
+batches | cut | without the last argument | np.triu(np.ones((n + 1, n + 1), dtype=bool), 1) | every = np.triu(np.ones((n + 1, n + 1), dtype=bool), 1)
 
 # Other cuts just as good: the same end with as many batches. The plan does not say which.
 batches | cut | Lt -> LtE | e < old[0] | better = e < old[0]
@@ -448,9 +448,6 @@ compila4 | compila_su_disco | without the last | exchange.items() | rapporto = {
 fronte | spread_memories.room | if always | key not in known | if key not in known:
 fronte | spread_memories.room | sorted -> list | sorted(words) | key = hashlib.sha256(array.array('q', sorted(words))).digest()
 
-# Same result: the schedule of today is made first, and with the same numbers the first candidate wins.
-compila4 | order_by_period | without element 3 | (r['period'], *ordine(r), r['exchange'] > 0) | return (r['period'], *ordine(r), r['exchange'] > 0)
-
 # Same result, or less time saved: the same reasons as above, for the lines of `late` and for the groups that no batch can follow.
 batches | cut | without the minus | -FAR | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
 batches | cut | Eq -> NotEq | np.arange(n + 1) == n | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
@@ -462,6 +459,12 @@ batches | groups | slice without upper | x[:2] | for x in sorted(sends, key=lamb
 
 # Same result: every number of batches is counted from 1 instead of 0, and only their order matters.
 batches | cut | constant + 1 | 0 | layer, layers = ({0: np.where(np.arange(n + 1) == 0, 0, FAR)}, [])
+
+# Same result: they only decide whether the search of the cuts can be skipped. A search that was not needed finds the same single batch.
+batches | cut | constant + 1 | 0 | longest = max(collections.Counter((g for *_x, to in sends for g in to)).values(), default=0)
+batches | cut | Mult: only the right side | ROW * MAX_ROWS | if len(cycles) < 2 or most == 1 or (not cost and longest <= ROW * MAX_ROWS):
+batches | cut | LtE -> Lt | longest <= ROW * MAX_ROWS | if len(cycles) < 2 or most == 1 or (not cost and longest <= ROW * MAX_ROWS):
+batches | cut | Mult: only the left side | ROW * MAX_ROWS | if len(cycles) < 2 or most == 1 or (not cost and longest <= ROW * MAX_ROWS):
 
 # Only how many examples an error shows, and in which order.
 check_batches | - | constant + 1 | 6 | SHOWN = 6

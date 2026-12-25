@@ -234,7 +234,7 @@ def choose(results, F, live, o, move, only_today=False):
     if only_today or not o.exchange:
         return road(those, ordine, 'vcpl')
     new = road(results, order_by_period, 'period')
-    if o.sposta and all(any(r['p'] == p and 'errore' not in r for r in those) for p in live):
+    if o.sposta and today_fits(results, live):
         today = road(those, ordine, 'vcpl')
         if max(today[0][p]['period'] for p in live) <= max(new[0][p]['period'] for p in live):
             return today
@@ -247,13 +247,17 @@ def make_batches(doc, prog, o, vcpls, sends, words):
     return x, *check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)
 
 
-def beyond_v4(errors, o, scelti, results, detto):
-    """must the program of today be tried? Yes if this one only goes beyond the limits of the v4 core, and that of today exists."""
-    live = [r for r in scelti if r]
-    if not errors or not check_batches.LIMITS.issuperset(errors) or not all(any(r['p'] == q['p'] and 'errore' not in r and not r['exchange'] for r in results) for q in live):
-        return False
-    detto(f'beyond the limits of the v4 core: {", ".join(sorted(errors))}; trying the program of today')
-    return True
+TRY_TODAY = 'beyond the limits of the v4 core: {}; trying the program of today'
+
+
+def today_fits(results, live):
+    """has every FPGA a candidate with the schedule of today?"""
+    return all(any(r['p'] == p and 'errore' not in r and not r['exchange'] for r in results) for p in live)
+
+
+def only_v4(errori):
+    """does the finished program go beyond the limits of the v4 core, and nothing else is wrong?"""
+    return [*errori] == ['batches'] and check_batches.LIMITS.issuperset(errori['batches'])
 
 
 def words_of(part):
@@ -265,9 +269,8 @@ def ferma_se_sbagliato(doc, F, o, scelti, fatti, errori):
     """l'ultima porta: il programma esce solo senza errori del controllo, con i parametri chiesti e con i candidati scelti.
     fatti: per FPGA (numero, VCPL) della parte che è entrata nel programma, None se la FPGA è vuota."""
     if errori:
-        v4 = [*errori] == ['batches'] and check_batches.LIMITS.issuperset(errori['batches'])
-        raise ErroreCompila4(f'controllo del programma finito: {errori}' + v4 * ('; these are limits of the v4 core, which cannot carry so many words in so few cycles: '
-                             'a longer --exchange, fewer FPGAs, or no --exchange, where they only warn'))
+        raise ErroreCompila4(f'controllo del programma finito: {errori}' + only_v4(errori) * ('; these are limits of the v4 core: a longer --exchange, more --batches '
+                             'or fewer FPGAs may help; without --exchange they only warn'))
     chiesti = {'F': F, 'NX': o.NX, 'NY': o.NY, 'L': o.L, 'R': o.R, 'Rn': o.Rn}
     diversi = {k: (doc[k], v) for k, v in chiesti.items() if doc[k] != v}
     if diversi:
@@ -295,10 +298,11 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
         errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
         exchange, wrong, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, {p: scelti[p]['sends'] for p in vive},
                                                         {k: v for x in parti if x for k, v in words_of(x).items()})
-        if only_today or not o.exchange or errori or not beyond_v4(wrong, o, scelti, ris, detto):
+        if wrong:
+            errori = dict(errori, batches=wrong)
+        if only_today or not only_v4(errori) or not today_fits(ris, vive):
             break
-    if wrong:
-        errori = dict(errori, batches=wrong)
+        detto(TRY_TODAY.format(', '.join(sorted(wrong))))
     for x in warnings:
         detto(x)
     if ferma:
@@ -431,8 +435,9 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
             exchange, e, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, sends, words)
             if e:
                 errori['batches'] = e
-            if only_today or not o.exchange or [*errori] != ['batches'] or not beyond_v4(e, o, scelti, ris, detto):
+            if only_today or not only_v4(errori) or not today_fits(ris, vive):
                 break
+            detto(TRY_TODAY.format(', '.join(sorted(e))))
         ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)
         detto(f'controllo del programma finito: 0 errori, {sum(c["istruzioni"] for c in conti.values())} istruzioni, {time.time() - t1:.0f} s')
         for x in warnings:
@@ -453,6 +458,8 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
 
 
 def _cost(text):
+    if 'e' in text.lower():                                   # `Fraction` would write out 1e99999999, digit by digit
+        raise ValueError(text)
     try:
         return Fraction(text)
     except ZeroDivisionError:

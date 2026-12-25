@@ -2638,7 +2638,7 @@ GUASTI = [                                                    # (nome, regola de
     ('riparto: un tetto solo', '3.6', testo(registri4, 'return max(0, a - self.tetti[0]) + max(0, b - self.tetti[1]) + max(0, a + b + k - self.tetti[2])', 'return max(0, a + b + k - self.tetti[2])'), riparto_uno),
     ('riparto: il core d\'arrivo non si guarda', '3.6', testo(registri4, 'for a, v in delta.items() if a != c):', 'for a, v in delta.items() if a not in (c, d)):'), riparto_uno),
     ('riparto: le copie di una parola spostata non si contano', '3.6', testo(registri4, 'o2 = arrivo if self.next_di[x] in scritti else o', 'o2 = o'), riparto_uno),
-    ('gli errori del controllo non fermano', '3.9', testo(C, '    if errori:\n        v4 = ', '    if False:\n        v4 = '), disco_ferma),
+    ('gli errori del controllo non fermano', '3.9', testo(C, '    if errori:\n        raise', '    if False:\n        raise'), disco_ferma),
     ('su disco gli errori di una FPGA si perdono', '3.9', testo(C, '                errori[p] = e\n', '                pass\n'), disco_ferma),
     ('su disco gli errori degli scambi si perdono', '3.9', testo(C, "            errori['scambi'] = e\n", '            pass\n'), disco_ferma),
     ('su disco il controllo non sa N', '3.9', testo(C, 'controlli = [(lav, unito, p, o.N,', 'controlli = [(lav, unito, p, 1,'), disco_ferma),

@@ -111,14 +111,14 @@ se tutte le FPGA partono insieme; `period_own_pace`, se ognuna riparte appena ha
 `ISA-v4.md` §8 e senza `scadenza`, che metterà `XRCV`.
 
 **I limiti del core v4.** Con X > 0 fermano la compilazione, senza l'opzione avvisano e basta: raccolta al più 4.096 passi e non più lunga del periodo, al più 512 valori in coda in un core, 255 righe per lotto, 1.024 righe per verso contando due copie.
-Succede con pochi cicli di calcolo e molto scambio (per esempio 100 parole mandate a tutte le altre FPGA in 87 cicli). Prima di rifiutare si prova il programma di oggi. Si rimedia con meno FPGA o senza l'opzione; un `--exchange` più lungo passa solo se è vero.
+Per la raccolta e la coda succede con pochi cicli di calcolo e molto scambio (per esempio 100 parole mandate a tutte le altre FPGA in 87 cicli); per le righe, con troppe parole in tutto (con K lotti fra due FPGA, più di K × 8.160). Prima di rifiutare si prova il programma di oggi. Si rimedia con meno FPGA, con `--batches` più alto se è la lunghezza di un lotto, o senza l'opzione; un `--exchange` più lungo aiuta solo la raccolta e la coda, e vale solo se è vero.
 
 ## Prove
 `python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte (i numeri di `risultati/` escono con `uguale --quanti 1600`, `riparto --quanti 1600`, `caso --quanti 2400`, `room --quanti 1600`, `disco --quanti 2400`, `guasti` e `guasti --da 5000`); `caso`, `uguale`, `mano`, `divisione`, `riparto`, `room`, `disco`, `comando`, `morti`, `golden` o
 `guasti` una sola. `room` costruisce chip con tante memorie, tagliate dai core: il posto per le parole c'è di sicuro, e un rifiuto con i semi di serie è un errore (con un seme solo un chip con 126 memorie piccole per core può non stare per le istruzioni). Le memorie piccole con un registro ciascuna sono da 30 a 45 per core con memoria: con 40-60 si arriva al limite scritto sopra (un chip con 54 rifiutato). `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
 opzione e uccide il processo a metà.
 
-`python test_batches.py` (un minuto e mezzo con 4 processi) fa quelle dei lotti; `programs`, `roads`, `cuts`, `pace`, `queues`, `disk`, `stopped`, `check`, `same`, `masks`, `command` o `faults` una sola.
+`python test_batches.py` (circa cinque minuti con 4 processi) fa quelle dei lotti; `programs`, `roads`, `cuts`, `pace`, `queues`, `disk`, `stopped`, `check`, `same`, `masks`, `command` o `faults` una sola.
 
 `golden` (mezzo minuto) ricompila 753 casi piccoli e confronta l'impronta di tutto quello che si vede da fuori: programma, documento, candidati, file
 scritti, rapporto, messaggi, rifiuti, codice d'uscita, e che cosa dice il controllo su programmi rovinati. Dice che il compilatore non fa più quello che

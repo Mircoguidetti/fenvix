@@ -1,17 +1,17 @@
 # Consegna: compilatore v4 (25/12/2026)
 
-**In breve.** La prima parte è chiusa: pulita per tutti e due i revisori ai giri 19 e 20. I lotti e l'ordine degli invii sono nello stesso codice, provati e misurati; corretti i rilievi della prima revisione, la seconda è in corso.
+**In breve.** La prima parte è chiusa: pulita per tutti e due i revisori ai giri 19 e 20. I lotti e l'ordine degli invii sono nello stesso codice, provati e misurati; corretti i rilievi delle prime due revisioni, la terza è in corso.
 Tutto sta in `lab/rtl-fpga/compilatore-v4/`: non c'è più codice da ricostruire.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** in undici giri (10-20) nessun programma sbagliato; con i lotti spenti i 563 casi fissati della prima parte escono uguali; prove e guasti dei lotti passano.
+- **Verificato:** in dodici giri (10-21) nessun programma sbagliato; con i lotti spenti i 563 casi fissati della prima parte escono uguali; prove e guasti dei lotti passano.
 - **NON verificato:** lo scambio fra FPGA (X) è STIMATO. La corsa intera dei cambiamenti a macchina sul codice di oggi gira su GitHub Actions: finché non è finita non si può dire che ogni istruzione è vista da una prova.
 
 ## A che punto è
 | Pezzo | Dove | Stato |
 | --- | --- | --- |
 | Prima parte | `RISULTATI-compilatore-v4.md`, rapporti `gstack/20`-`35b` | chiusa: giri 19 e 20 puliti |
-| Lotti e ordine degli invii | `RISULTATI-lotti-invii.md`, piano `PIANO-lotti-invii.md` | corretto dopo il primo giro (`gstack/35`, `35b`), secondo giro in corso |
+| Lotti e ordine degli invii | `RISULTATI-lotti-invii.md`, piano `PIANO-lotti-invii.md` | corretto dopo due giri (`gstack/35`-`36b`), terzo giro in corso |
 | Prove lunghe | `.github/workflows/compiler-v4.yml` | in corso; partono cambiando `github/run.txt` |
 
 ## Il prossimo passo, in ordine

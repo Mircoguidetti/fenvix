@@ -1,7 +1,7 @@
 """Automatic tests of the batches and of the order of the XSENDs (PIANO-lotti-invii.md §4, L1-L8). They use the chips and the tools of `prove.py`.
 
 Usage: python test_batches.py [programs | same | cuts | roads | queues | pace | disk | masks | stopped | check | command | faults | all] [--count N] [--from SEED] [--processes 4]
-Exits with 1 if anything is wrong. All together: about two minutes with 4 processes.
+Exits with 1 if anything is wrong. All together: about five minutes with 4 processes.
 """
 import argparse
 import collections
@@ -296,7 +296,7 @@ def awkward(_s=0):
 def exact(_s=0):
     """§2.8: the numbers of the v4 core (PROGETTO-core-v4.md §2.1 and §2.3), and batches of 33 words: two rows and the header."""
     count, fixed = collections.Counter(), {}
-    count['numbers' if (CB.LANES, CB.QUEUE, CB.STEPS, CB.ROWS_PER_BATCH, CB.ROWS, CB.COPIES) == (8, 512, 4096, 255, 1024, 2) else 'SBAGLIATO'] += 1
+    count['numbers' if (CB.LANES, CB.QUEUE, CB.STEPS, CB.ROWS_PER_BATCH, CB.ROWS, CB.COPIES) == (8, 512, 4096, 255, 1024, 2) and B.MAX_ROWS == 255 else 'SBAGLIATO'] += 1
     f = ring(33, 2, fixed)
     o = C.Opzioni(4, 4, 1, (1,), exchange=200, row_cost=7, batches_per_pair=1)
     x = compiled(f, 2, o, {'tieni_stato': True, 'divisione': lambda g: P.DF.dividi_fpga(g, 2, fissa=fixed)})
@@ -319,17 +319,20 @@ def exact(_s=0):
 def roads(s):
     """§2.4: the choice alone, on made up candidates and moves, against the rule written again."""
     r = random.Random(s)
-    live, o = range(r.randint(1, 4)), types.SimpleNamespace(exchange=r.choice([0, 5, 5, 5]), sposta=r.random() < .9, row_cost=Fraction(1), batches_per_pair=7)
+    live, o = range(r.randint(1, 4)), types.SimpleNamespace(exchange=r.choice([0, 1, 1, 1]), sposta=r.random() < .9, row_cost=Fraction(1), batches_per_pair=7)
     some = [dict(p=p, seme=seed, passi=n, exchange=X, vcpl=r.randint(5, 9), ultimo_xsend=r.randint(1, 3), period=Fraction(r.randint(9, 13), r.choice([1, 1, 2])), step=0)
             for p in live for n in (2, 1) for seed in (1, 2) for X in {0, o.exchange}]
     r.shuffle(some)                                           # the choice does not depend on the order
+    fail = r.choice([.15, .15, .9])
     for x in some:
-        if r.random() < .15 and (x['seme'], x['passi']) != (1, 2):
+        if r.random() < fail and (x['seme'], x['passi']) != (1, 2):
             x['errore'] = 'does not fit'
     if o.exchange and r.random() < .1:                        # an FPGA where only the schedule that sends early fits
         for x in some:
             if x['p'] == 0 and not x['exchange']:
                 x['errore'] = 'does not fit'
+
+    fits = all(any(x['p'] == p and not x['exchange'] and 'errore' not in x for x in some) for p in live)
 
     def move(p, x, by):
         q = random.Random(f'{s} {p} {x["seme"]} {x["passi"]} {x["exchange"]} {by} {x["step"]}')
@@ -353,10 +356,16 @@ def roads(s):
         (best, end), which = follow(some, lambda x: (x['period'], *today_key(x), x['exchange']), 'period'), 'the road of the period'
     else:
         (best, end), which = follow(some, today_key, 'vcpl'), 'X = 0: as today, whatever the periods are'
-    if o.exchange and o.sposta and all(any(x['p'] == p and not x['exchange'] and 'errore' not in x for x in some) for p in live):
+    if o.exchange and o.sposta and fits:
         other, end2 = follow([x for x in some if not x['exchange']], today_key, 'vcpl')
         if end2 <= end:
             best, which = other, 'the road of today' if end2 < end else 'the same period: the road of today'
+    if C.today_fits(some, live) != fits:
+        return collections.Counter({'SBAGLIATO': 1, f'seed {s}: does the schedule of today fit? {fits}': 1})
+    if fits:                                                  # what is tried beyond the limits of the v4 core
+        only = follow([x for x in some if not x['exchange']], today_key, 'vcpl')[0]
+        if C.choose(some, len(live), list(live), o, move, only_today=True)[0] != [only[p] for p in live]:
+            return collections.Counter({'SBAGLIATO': 1, f'seed {s}: not the program of today': 1})
     chosen = C.choose(some, len(live), list(live), o, move)[0]
     if chosen != [best[p] for p in live]:
         return collections.Counter({'SBAGLIATO': 1, f'seed {s}: {chosen}, expected {best}': 1})
@@ -430,24 +439,33 @@ def cuts(s):
         cost = r.choice([Fraction(1753731343, 10**9), Fraction(r.randint(1, 10**9), 10**9), Fraction(10**12 - 1, 10**9)])
     count = collections.Counter()
 
+    limit = random.Random(f'rows {s}').randint(1, 2) if s % 4 == 1 else 255                                # of a batch
+
     def look(at):
-        """(end, batches), written apart."""
-        free, n, before = Fraction(0), 0, -1
+        """(has it batches that are too long, end, batches), written apart."""
+        free, n, before, long = Fraction(0), 0, -1, False
         for t in at:
             words = collections.Counter(g for x in sends if before < x[0] <= t for g in x[3])
             free = max(free, t) + sum(1 + math.ceil(w / 32) for w in words.values()) * cost
             n, before = n + len(words), t
-        return free, n
+            long |= any(math.ceil(w / 32) > limit for w in words.values())
+        return long, free, n
     best = min(look([*some, cycles[-1]]) for k in range(most) for some in itertools.combinations(cycles[:-1], k))
-    mine = B.cut(sends, most, cost)
+    B.MAX_ROWS, before = limit, B.MAX_ROWS
+    try:
+        mine = B.cut(sends, most, cost)
+    finally:
+        B.MAX_ROWS = before
     if look(mine) != best or len(mine) > most or mine[-1] != cycles[-1] or mine != sorted(set(mine)):
         return collections.Counter({'SBAGLIATO': 1, f'seed {s}: cuts {mine}: {look(mine)}, the best {best}': 1})
-    if max(B.ends(sends, mine, cost).values()) != best[0]:
+    if max(B.ends(sends, mine, cost).values()) != best[1]:
         return collections.Counter({'SBAGLIATO': 1, f'seed {s}: another end': 1})
     count['best cuts'] += 1
+    count['a batch too long: never, by cutting more'] += limit < 255 and not best[0] and look(cycles[-1:])[0]
+    count['a batch too long: always'] += best[0]
     count['more than one group'] += len(mine) > 1
     count['fewer groups than allowed, and cost > 0'] += bool(cost) and len(mine) < min(most, len(cycles))
-    if len(cycles) <= 6 and cost:
+    if len(cycles) <= 6 and cost and limit == 255:
         of = {g: sorted({x[0] for x in sends if g in x[3]}) for g in receivers}
         ways = []
         for g, ts in of.items():
@@ -457,13 +475,13 @@ def cuts(s):
                 for some in itertools.combinations(ts[:-1], k):
                     edge = [-1, *some, *ts[-1:]]
                     ways[-1].append([(b, 1 + math.ceil(sum(n for t, n in total.items() if a < t <= b) / 32)) for a, b in zip(edge, edge[1:])] if ts else [])
-        apart = best[0]
+        apart = best[1]
         for some in itertools.product(*(w or [[]] for w in ways)):
             free = Fraction(0)
             for t, n in sorted(b for w in some for b in w):
                 free = max(free, t) + n * cost
             apart = min(apart, free)
-        loss = best[0] / apart - 1
+        loss = best[1] / apart - 1
         count['cuts by pair: compared'] += 1
         count['cuts by pair: would end earlier'] += loss > 0
         count['cuts by pair: earlier by more than 5 %'] += loss > .05
@@ -552,26 +570,56 @@ def disk(s):
 
 
 def stopped(s):
-    """a program whose batches are wrong does not come out, either way, and no file is left."""
+    """§2.8: a program with an error does not come out, either way, and no file is left; only one that just goes beyond the limits of the v4 core gives way
+    to the program of today."""
     f, F, o, kw, _r = options(s)
-    o.exchange, check, count = 50, CB.check, collections.Counter()
-    if isinstance(compiled(f, F, o, kw), str):
-        return count
-    CB.check = lambda *a: ({'made up': [1]}, *check(*a)[1:])
-    try:
-        with tempfile.TemporaryDirectory() as folder:
-            out = os.path.join(folder, 'a')
-            for way in (lambda: C.compila(f, F, o, **kw), lambda: C.compila_su_disco(None, out, F, o, processi=1, detto=lambda *a: None, f=f, **kw)):
-                try:
-                    way()
-                    count['SBAGLIATO'] += 1
-                    count[f'seed {s}: came out with an error of the check'] += 1
-                except C.ErroreCompila4 as e:
-                    count['stopped' if 'made up' in str(e) else 'SBAGLIATO'] += 1
-            left = [n for n in NAMES if os.path.exists(out + n)]
-            count['SBAGLIATO'] += bool(left)
-    finally:
-        CB.check = check
+    count, check, between, today_fits = collections.Counter(), CB.check, C.controlla4.controlla_scambi, C.today_fits
+    o.exchange = 0
+    today = compiled(f, F, o, kw)
+    made_up, limit, tries = {'made up': [1]}, {min(CB.LIMITS): [1]}, 0
+
+    def damaged(first, then):
+        """the check of the batches: its errors at the first try and at the next ones."""
+        def look(*a):
+            nonlocal tries
+            tries += 1
+            return dict(first if tries == 1 else then), *check(*a)[1:]
+        return look
+    for X, first, then, first_between, wanted, *no_today in (
+            (0, made_up, {}, {}, 'made up'),                  # without --exchange too
+            (50, made_up, made_up, {}, 'made up'),
+            (50, made_up, {}, {}, 'made up'),                 # the program of today would be right, but it must not hide the error
+            (50, {**made_up, **limit}, {}, {}, 'made up'),
+            (50, limit, {}, made_up, 'made up'),              # an error that is not of the batches
+            (50, limit, limit, {}, 'a longer --exchange'),
+            (50, limit, {}, {}, 'a longer --exchange', True), # as if the schedule of today did not fit: the reason is the limit
+            (50, limit, {}, {}, None)):
+        o.exchange = X
+        if isinstance(compiled(f, F, o, kw), str):
+            continue
+        if wanted is None and isinstance(today, str):
+            wanted = min(CB.LIMITS)
+        if no_today:
+            C.today_fits = lambda *_: False
+        CB.check = damaged(first, then)
+        C.controlla4.controlla_scambi = lambda *a: dict(first_between) if first_between and not tries else between(*a)
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                out = os.path.join(folder, 'a')
+                for way in (lambda: C.compila(f, F, o, **kw), lambda: C.compila_su_disco(None, out, F, o, processi=1, detto=lambda *a: None, f=f, **kw)):
+                    tries = 0
+                    try:
+                        x = way()
+                        good = wanted is None and x[:2] == today[:2]
+                    except C.ErroreCompila4 as e:
+                        good = wanted is not None and wanted in str(e)
+                    count[('stopped' if wanted else 'the program of today instead') if good else 'SBAGLIATO'] += 1
+                    if not good:
+                        count[f'seed {s}: X {X}, first {first}, {first_between}, then {then}'] += 1
+                left = [n for n in NAMES if os.path.exists(out + n)]
+                count['SBAGLIATO'] += bool(left) != (wanted is None)
+        finally:
+            CB.check, C.controlla4.controlla_scambi, C.today_fits = check, between, today_fits
     return count
 
 
@@ -605,12 +653,12 @@ def command(_s=0):
         look((x['exchange'], x['row_cost'], x['batches_per_pair']) == (50, '117/100', 4) and x['period'] > x['vcpl'], f'values given: {x}')
         look(isinstance(run('--exchange', 0, '--batches', 7), dict), '--batches 7')
         look(isinstance(run('--exchange', 1000000, '--row-cost', '1.753731343'), dict) and isinstance(run('--row-cost', 1000), dict), 'the highest values')
-        for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822')):
+        for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822'), ('--row-cost', '0.0000000001')):
             x = run(*a)
             look(isinstance(x, str) and x.startswith('NON COMPILATO: parametri') and not os.path.exists(out + '.batches.json'), f'{a}: {x}')
         look(run('--help') == 0, '--help')
         look(C.Opzioni(2, 1, 1, row_cost='1.17').row_cost == Fraction(117, 100), 'a cost as text')
-        for a in (('--row-cost', '1/0'), ('--row-cost', 'x'), ('--exchange', '1.5')):
+        for a in (('--row-cost', '1/0'), ('--row-cost', 'x'), ('--row-cost', '1e99999999'), ('--row-cost', '1E3'), ('--exchange', '1.5')):
             x = run(*a)
             look(x == 2, f'{a}: {x}')
     return count
@@ -759,9 +807,16 @@ def check_one(s):
     groups = max(map(len, good['cuts'].values()))
     if groups > 1 and 'wrong cuts' not in look(dict(good, batches_per_pair=groups - 1), most=groups - 1)[0]:
         wrong('accepted: more cuts than batches')
-    most = max(collections.Counter((b['da'], b['a']) for b in good['lotti']).values())
-    if most > 1:
-        count.update(f'came out: {k}' for k in look(dict(good, batches_per_pair=most - 1), most=most - 1)[0])
+    pairs = collections.Counter((b['da'], b['a']) for b in good['lotti'])
+    most, too_many = max(pairs.values()), 'more batches than asked between two FPGAs'
+    CB.SHOWN = 99
+    try:
+        e = look(dict(good, batches_per_pair=most - 1), most=most - 1)[0]
+    finally:
+        CB.SHOWN = 6
+    if dict(e[too_many]) != {k: n for k, n in pairs.items() if n == most}:
+        wrong('other pairs with more batches than asked')
+    count.update(f'came out: {k}' for k in e)
     facts = info['batches_facts']                             # each limit: exactly there it passes, one below it does not; with X = 0 it only warns
     size = max(math.ceil(len(b['voci']) / 32) for b in good['lotti'])
     way = collections.Counter()
@@ -839,7 +894,7 @@ FAULTS = [                                                    # (name, rule of t
     ('trees are moved in the FPGA with the longest VCPL', '2.4', put(C, "key=lambda p: (scelti[p][by], -p)", "key=lambda p: (scelti[p]['vcpl'], -p)"), roads),
     ('trees are kept if the VCPL goes down, not the period', '2.4', put(C, 'if info[by] >= r[by]:', "if info['vcpl'] >= r['vcpl']:"), with_moves),
     ('moving trees looks at the VCPL', '2.4', put(C, 'dict(info, vcpl=info[by], own_vcpl', "dict(info, vcpl=info['vcpl'], own_vcpl"), with_moves),
-    ('with trees moved, the road of today is not tried', '2.4', put(C, 'if o.sposta and all(', 'if False and all('), roads),
+    ('with trees moved, the road of today is not tried', '2.4', put(C, 'if o.sposta and today_fits(', 'if False and today_fits('), roads),
     ('with trees moved, the road of today always wins', '2.4', put(C, '<= max(new[0][p]', '<= 9 * max(new[0][p]'), roads),
     ('the same period of the two roads: that of today loses', '2.4', put(C, "for p in live) <= max(new", "for p in live) < max(new"), roads),
     ('two candidates in the same file', '2.4', put(C, """{"-early" if r.get("exchange") else ""}""", ''), disk),
@@ -851,7 +906,7 @@ FAULTS = [                                                    # (name, rule of t
     ('the line is always free', '2.5', put(B, 'free = max(free, Fraction(t))', 'free = Fraction(t)'), cuts),
     ('costs rounded', '2.5', put(C, '        row_cost = Fraction(row_cost)\n', '        row_cost = Fraction(round(row_cost))\n'), command),
     ('the batches of a group in another order', '2.5', put(B, 'return [{g: d[g] for g in sorted(d)} for d in out]', 'return [{g: d[g] for g in sorted(d, reverse=True)} for d in out]'), program),
-    ('one group only', '2.5', put(B, 'if len(cycles) < 2 or most == 1 or not cost:', 'if True:'), cuts),
+    ('one group only', '2.5', put(B, 'if len(cycles) < 2 or most == 1 or not cost and longest <= ROW * MAX_ROWS:', 'if True:'), cuts),
     ('the first cut that comes, not the lowest end', '2.5', put(B, 'target = min(target, int(end[n]))', 'target = int(end[n])'), cuts),
     ('the same end with more batches', '2.5', put(B, '_b, g, b = min((b, g, b) for', '_b, g, b = min((-b, g, b) for'), cuts),
     ('words in the order of the slots', '2.6', put(B, 'for x in sorted(sends, key=lambda x: x[:2]):', 'for x in sorted(sends, key=lambda x: x[2]):'), program),
@@ -860,7 +915,7 @@ FAULTS = [                                                    # (name, rule of t
     ('places missing', '2.7', put(B, "places[s['fpga'], s['casella'], g].append([c, r])", "places[s['fpga'], s['casella'], g] = [[c, r]]"), program),
     ('the old file of the batches stays', '2.7', put(C, "'.tolti.txt', '.batches.json')", "'.tolti.txt')"), disk),
     ('the batches are not checked', '2.8', put(C, "    return x, *check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)", "    return x, {}, [], {'steps': {}, 'queue': {}}"), stopped),
-    ('in memory, errors of the batches do not stop', '2.8', put(C, "    if wrong:\n        errori = dict(errori, batches=wrong)\n", ''), stopped),
+    ('in memory, errors of the batches do not stop', '2.8', put(C, "        if wrong:\n            errori = dict(errori, batches=wrong)\n", ''), stopped),
     ('on disk, errors of the batches do not stop', '2.8', put(C, "            if e:\n                errori['batches'] = e\n", ''), stopped),
     ('the limits of the v4 core only warn', '2.8', put(CB, '        errors.update(limits)\n', '        warnings = list(limits)\n'), check_one),
     ('the limits stop the program of today too', '2.8', put(CB, '    if X:\n', '    if True:\n'), check_one),
@@ -872,7 +927,7 @@ FAULTS = [                                                    # (name, rule of t
     ('another default for --batches', '2.5', put(C, "'--batches', type=int, default=2", "'--batches', type=int, default=3"), command),
     ('rows of 16 words', '2.5', put(B, 'ROW = 32 ', 'ROW = 16 '), cuts),
     ('a word at a cut goes in the next batch', '2.5', put(B, 'enumerate(cuts) if x[0] <= t)', 'enumerate(cuts) if x[0] < t or t == cuts[-1])'), program),
-    ('with cost 0, batches cut for nothing', '2.5', put(B, 'if len(cycles) < 2 or most == 1 or not cost:\n        return cycles[-1:]', 'if len(cycles) < 2 or most == 1:\n        return cycles[-1:]\n    if not cost:\n        return cycles[-2:]'), cuts),
+    ('with cost 0, batches cut for nothing', '2.5', put(B, ' or not cost and longest <= ROW * MAX_ROWS:\n        return cycles[-1:]', ':\n        return cycles[-1:]\n    if not cost and longest <= ROW * MAX_ROWS:\n        return cycles[-2:]'), cuts),
     ('another distance from the bound', '2.5', put(B, 'cuts[p][-1] - 2 * cost', 'cuts[p][-1]'), program),
     ('the file of the batches is not written', '2.7', put(C, "            json.dump(exchange, h)\n", '            pass\n'), disk),
     ('batches with a deadline', '2.7', put(B, "{'tipo': 'stato', 'da': p,", "{'tipo': 'stato', 'scadenza': 0, 'da': p,"), program),
@@ -880,9 +935,15 @@ FAULTS = [                                                    # (name, rule of t
     ('the file of the batches is written before the check', '2.7', put(C, "            if e:\n                errori['batches'] = e\n", "            with open(uscita + '.batches.json', 'w', encoding='utf-8') as h:\n                json.dump(exchange, h)\n            if e:\n                errori['batches'] = e\n"), stopped),
     ('the schedule of today is not looked for where the other fits', '2.4', put(C, "if r['p'] == p and not r.get('exchange')] for p in vive}", "if r['p'] == p] for p in vive}"), awkward),
     ('the second arrangement covers the files of the first', '2.4', put(C, '''{"-again" if r.get("again") else ""}''', ''), awkward),
-    ('beyond the limits of the v4 core, the program of today is not tried', '2.8', put(C, '    return True\n\n\ndef words_of', '    return False\n\n\ndef words_of'), awkward),
-    ('the same, on disk', '2.8', put(C, "[*errori] != ['batches'] or not beyond_v4(e", "True or not beyond_v4(e"), awkward),
+    ('beyond the limits of the v4 core, the program of today is not tried', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n            break\n        detto', 'if True:\n            break\n        detto'), awkward),
+    ('the same, on disk', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n                break', 'if True:\n                break'), awkward),
     ('a cost with any number of digits', '2.5', put(C, ' and row_cost.denominator <= 10**9', ''), command),
+    ('without --exchange, errors of the batches do not stop', '2.8', put(C, "    return x, *check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)", "    e, *more = check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)\n    return x, e if o.exchange else {}, *more"), stopped),
+    ('an error of the batches gives way to the program of today', '2.8', put(C, " and check_batches.LIMITS.issuperset(errori['batches'])", ''), stopped),
+    ('any other error gives way to the program of today', '2.8', put(C, "[*errori] == ['batches'] and", "'batches' in errori and"), stopped),
+    ('the program tried instead is not that of today', '2.8', put(C, '    if only_today or not o.exchange:\n', "    if only_today:\n        return road(those, order_by_period, 'vcpl')\n    if not o.exchange:\n"), roads),
+    ('a batch of more than 255 rows where two would do', '2.5', put(B, 'for group in (short, every):', 'for group in (every,):'), cuts),
+    ('the same, with cost 0', '2.5', put(B, ' and longest <= ROW * MAX_ROWS:', ':'), cuts),
     ('the queues are looked at in one Vcycle', '2.8', put(CB, 'for k in range(3 + TO_FREE_A_PLACE):', 'for k in range(1):'), queues),
     ('the check does not look at the place of a word', '2.8', put(CB, "if w['posti'] != to_do.get(k):", "if not w['posti']:"), every_error),
     ('the check does not look at the order', '2.8', put(CB, 'if when != sorted(when):', 'if False:'), every_error),
@@ -928,14 +989,15 @@ TESTS = {
                                  'shorter period', 'shorter period, trees moved',
                                  'weights looked at after a round of fixes', 'weights looked at after a partition changed by the fixes')),
     'same': (same_as_today, 200, ('same program',)),
-    'cuts': (cuts, 3000, ('more than one group', 'fewer groups than allowed, and cost > 0', 'cuts by pair: compared')),
+    'cuts': (cuts, 3000, ('more than one group', 'fewer groups than allowed, and cost > 0', 'cuts by pair: compared',
+                            'a batch too long: never, by cutting more', 'a batch too long: always')),
     'roads': (roads, 3000, ('the road of the period', 'the road of today', 'the same period: the road of today',
                              'X = 0: as today, whatever the periods are')),
     'queues': (queues, 3000, ('more than 8 cores in a cycle', 'a queue still full in the next Vcycle')),
     'pace': (pace, 1500, ('decided by a loop of more FPGAs',)),
     'disk': (disk, 200, ('with --exchange', 'refused both ways, nothing old is left', 'both roads moved trees')),
     'masks': (masks, 100, ('FPGAs with memories, accepted',)),
-    'stopped': (stopped, 20, ('stopped',)),
+    'stopped': (stopped, 20, ('stopped', 'the program of today instead')),
     'check': (check_one, 200, ('programs',)),
 }
 

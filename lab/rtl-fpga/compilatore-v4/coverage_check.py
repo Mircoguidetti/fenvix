@@ -893,8 +893,8 @@ def _tests(module):
         yield 'command line', once(P.riga_di_comando)
         return
     if module in ('batches', 'check_batches'):
-        if module == 'batches':                               # rare cases: the same end with fewer batches, and an XSEND in cycle 0
-            for s in (146, 2172, 8336):
+        if module == 'batches':                               # rare cases: the same end with fewer batches, an XSEND in cycle 0, a long batch with cost 0
+            for s in (146, 1137, 2172, 8336):
                 yield 'cuts', lambda s=s: TB.cuts(s)
         first = (('cuts', TB.cuts, 60), ('pace', TB.pace, 6)) if module == 'batches' else (('every error', TB.every_error, 1), ('queues', TB.queues, 40), ('pace', TB.pace, 6))
         for name, f, a in (*first, ('programs', TB.program, 20), ('check', TB.check_one, 30), ('one FPGA shorter', lambda _s: TB.one_fpga_shorter(), 1), ('command', TB.command, 1), ('exact', TB.exact, 1),
@@ -905,6 +905,10 @@ def _tests(module):
             if n.startswith('early'):
                 yield 'golden', lambda n=n: golden.check([n])
         return
+    if module == 'compila4':                                  # short, and made for the choice between the candidates
+        for name, f, a in (('command', TB.command, 1), ('roads', TB.roads, 200), ('stopped', TB.stopped, 2), ('awkward', TB.awkward, 1)):
+            for s in range(a):
+                yield name, lambda f=f, s=s: f(s)
     if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
         for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('own memories', P.own_memories), ('second partition', P.second_partition), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
             yield name, once(f)

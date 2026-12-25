@@ -14,6 +14,7 @@ from fractions import Fraction
 import numpy as np
 
 ROW = 32                                                      # words of 16 bits in a row of 64 bytes
+MAX_ROWS = 255                                                # of a batch, on the v4 core
 MAX_BATCHES = 7                                               # per pair: 7 x 7 state batches, 9 for the stop and 1 of outputs fit in 64
 FAR = 1 << 60
 
@@ -35,9 +36,11 @@ def receivers(fpgas):
 
 
 def cut(sends, most, cost):
-    """the cuts, at most most - 1 of them besides the last XSEND, with the lowest end; among those the ones with fewer batches. [] without sends."""
+    """the cuts, at most most - 1 of them besides the last XSEND, with the lowest end; among those the ones with fewer batches. A batch
+    of more than MAX_ROWS rows only where `most` batches are not enough to do without. [] without sends."""
     cycles = sorted({t for t, *_x in sends})
-    if len(cycles) < 2 or most == 1 or not cost:
+    longest = max(collections.Counter(g for *_x, to in sends for g in to).values(), default=0)
+    if len(cycles) < 2 or most == 1 or not cost and longest <= ROW * MAX_ROWS:
         return cycles[-1:]
     n, at = len(cycles), {t: i for i, t in enumerate(cycles)}
     words = collections.defaultdict(lambda: np.zeros(n + 1, dtype=np.int64))
@@ -46,20 +49,25 @@ def cut(sends, most, cost):
             words[g][at[t] + 1] += 1
     # everything below in units of 1 / cost.denominator cycles; [a, b] is the group of the cycles from number a to number b - 1
     size, count = np.zeros((n + 1, n + 1), dtype=np.int64), np.zeros((n + 1, n + 1), dtype=np.int64)
+    every = np.triu(np.ones((n + 1, n + 1), dtype=bool), 1)
+    short = every.copy()
     for w in words.values():
         total = np.cumsum(w)
         here = total[None, :] - total[:, None]
         size += np.where(here > 0, 1 + (here + ROW - 1) // ROW, 0)
         count += here > 0
+        short &= here <= ROW * MAX_ROWS
     size *= cost.numerator
     last = np.array([0, *cycles], dtype=np.int64) * cost.denominator
-    group = np.triu(np.ones((n + 1, n + 1), dtype=bool), 1)
 
     # 1. the lowest end, with any number of batches
-    end, target = np.where(np.arange(n + 1) == 0, 0, FAR), FAR
-    for _g in range(most):
-        end = np.where(group, np.maximum(end[:, None], last[None, :]) + size, FAR).min(axis=0)
-        target = min(target, int(end[n]))
+    for group in (short, every):
+        end, target = np.where(np.arange(n + 1) == 0, 0, FAR), FAR
+        for _g in range(most):
+            end = np.where(group, np.maximum(end[:, None], last[None, :]) + size, FAR).min(axis=0)
+            target = min(target, int(end[n]))
+        if target < FAR:
+            break
     # 2. how late a group may start when at most g more groups follow, to still end there
     late = [np.where(np.arange(n + 1) == n, target, -FAR)]
     for _g in range(most):
