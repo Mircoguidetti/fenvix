@@ -63,7 +63,7 @@ Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il cod
 | Codice 5 | 0C 1A 1B | 0C 1A 1B |
 | Codice 6 | 0C 0A 1M 1B, pulito | 0C 0A 1M, pulito |
 | Codice 7 | 0C 0A 2M 3B, pulito | 0C 1A 1M 1B |
-| Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 4B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito |
+| Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 4B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 2M 1B, pulito; 0C 0A 1M 1B, pulito |
 @FIN@
 
 I rilievi alti e medi sono tutti corretti, tranne uno alto (`gstack/11`) che non si può correggere nel guscio ed è il limite 3. Quando lo stesso punto è tornato, il metodo è cambiato (quattro volte, scritte in `PIANO.md`): per esempio i nomi dei registri si costruiscono dalla struttura del chip invece di confrontare testi, e le asserzioni del testo si confrontano con quelle dell'albero di Verilator. Rifacendo tutte le prove di G1 è uscito anche che una prova vecchia (`prova_x.sh`) non si costruiva più con il guscio nuovo: mancavano due funzioni finte nella prova, aggiunte.

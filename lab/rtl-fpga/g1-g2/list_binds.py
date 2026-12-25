@@ -107,9 +107,13 @@ class Bench:
             except BindError:
                 pass            # `in_bind` looks at their text without the macros
         self.sources, self.expansion = {}, {}
+        left = False        # a macro that is still in the text, up to the `;` after it: its lines say nothing
         for x, at in zip(text.split('\n'), places):
-            if at[0] not in self.chip_files:
+            left = left or '`' in x
+            if at[0] not in self.chip_files and not left:
                 self.expansion.setdefault(at, []).append(x)
+            if ';' in x:
+                left = '`' in x[x.rfind(';'):]
         self.statements = {}        # the `bind` statements after the macros, by the lines of the source where they are
         for x in re.finditer(r'\bbind\b[^;]*;', text):
             first = text.count('\n', 0, x.start())
@@ -161,7 +165,7 @@ class Bench:
         if any(cell['origName'] in x for x in self.statements.get((f, line), ())):
             return True
         word = re.compile(rf'(?<![\w$]){re.escape(cell["origName"])}(?![\w$])')
-        if any('`' not in x and word.search(x) for x in self.expansion.get((f, line), ())):     # a macro still there says nothing
+        if any(word.search(x) for x in self.expansion.get((f, line), ())):
             return False
         lines, ends = self.source(f)
         g, first, _c = self.place(m)
@@ -356,7 +360,7 @@ def expanded(files, options):
     return got, texts
 
 
-OR = '. If it is an instance of the chip, give its file to --chip'
+OR = '. If it is an instance of the chip, give the file of the module that contains it to --chip'
 
 
 def statement(text, line, column, name):

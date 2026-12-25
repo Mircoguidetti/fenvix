@@ -76,7 +76,7 @@ FAULTS = [
     ('the random variables of the bind taken away', B, "('set_randmode', 'write_var')", "('never',)", 'binds', 'BindError: the copy of the bench is not the same'),
     ('the files of the chip that Verilator finds', B, ' or not self.in_bind(m, c)', '', 'binds', 'BindError: line'),
     ('the text after the macros not looked at', B, "for x in self.expansion.get((f, line), ()))", 'for x in ())', 'binds', 'BindError: line'),
-    ('a macro still in the text taken for the instance', B, "'`' not in x and word", 'word', 'binds', 'WRONG: a bind in a macro of a library'),
+    ('a macro still in the text taken for the instance', B, "left = left or '`' in x", 'pass', 'binds', 'WRONG: a bind in a macro of a library'),
     ('the files of a library not read', B, 'if more:\n            try:', 'if False:\n            try:', 'binds', 'BindError: line'),
     ('in doubt an instance of the chip', B, '            return False\n        return True', '            return False\n        return False', 'binds', 'WRONG: binds in files that'),
     ('the end of a name before :: taken away', B, '(?![\\w$])(?!\\s*::)', '(?!\\s*::)', 'binds', 'WRONG: 25 binds'),
