@@ -242,8 +242,11 @@ for v in 41 0x41 "2048'h" "2048'h4G" "2048'hAB" "2048'b01" "2048'h41;" "2048'h$(
 taglia "la maschera nomina il core 8, ma i core sono 8" "FNX_MASCHERA=2048'h141"; taglia "a nessun core" "FNX_MASCHERA=2048'h0"
 taglia "256 x 2 core: al massimo 255 per lato" FNX_CORE_X=256; taglia "2 x 256 core" FNX_CORE_X=2 FNX_CORE_Y=256; taglia "46 x 45 core" FNX_CORE_X=46 FNX_CORE_Y=45
 for v in 512 3000 65536; do taglia "$v parole per core: ci vuole una potenza di 2" FNX_PAROLE=$v; done
-taglia "servono 801 URAM" FNX_CORE_X=17 FNX_CORE_Y=47 "FNX_MASCHERA=2048'h1"
-taglia "taglia: 17 x 47 core, 1 con la memoria di 1024 parole; 800 URAM" FNX_CORE_X=17 FNX_CORE_Y=47 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
+M239="2048'h7$(printf 'f%.0s' $(seq 59))"        # 239 core con la memoria
+taglia "servono 801 URAM" FNX_CORE_X=17 FNX_CORE_Y=19 "FNX_MASCHERA=$M239"
+taglia "taglia: 14 x 23 core, 239 con la memoria di 32768 parole; 800 URAM" FNX_CORE_X=14 FNX_CORE_Y=23 "FNX_MASCHERA=$M239"
+taglia "servono circa 1681.5 Block RAM" FNX_CORE_X=13 FNX_CORE_Y=27 FNX_PAROLE=1024; taglia "servono circa 1902 Block RAM" FNX_CORE_X=20 FNX_CORE_Y=20 FNX_PAROLE=1024
+taglia "taglia: 14 x 25 core, 1 con la memoria di 1024 parole; 351 URAM e circa 1677 Block RAM" FNX_CORE_X=14 FNX_CORE_Y=25 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
 taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
 # e arriva allo user-data come è stata scritta
 O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)

@@ -4,6 +4,7 @@ taglia chiesta a lancia.sh: a Yosys non si passa nessun parametro, come fa il ki
 Poi lo stesso con un errore messo apposta in una copia della cartella (GUASTI): la prova deve vederli tutti.
 
 Uso: FNX_KIT_BASE=<kit> python3 prova_design.py          (circa 1 minuto)
+     python3 prova_design.py --taglia "19 14 32768 ..."            solo quella taglia, senza errori apposta: da fare prima di pagarla (1-2 minuti)
      python3 prova_design.py --design CARTELLA --taglia "4 2 32768 41"          guarda solo quella cartella; core in x, core in y, parole, maschera
 """
 import argparse
@@ -22,6 +23,7 @@ import prova_rapporti  # noqa: E402
 
 RADICE, AWS = prova_rapporti.RADICE, prova_rapporti.AWS
 TAGLIE = ('4 2 32768 41', '2 5 8192 121')                      # la maschera non è uguale a sé stessa letta al contrario, e un core su quattro o meno ha la memoria
+INUTILI = 'rf_diviso* fnx4_alu* fnx4_raccolta* fnx4_consegna* fnx4_passo*'      # moduli che qui non si guardano: con 256 core Yosys con loro finisce i suoi 4 GB
 SCAMBIO = ('exchange_shell', 'exchange_ocl_tap', 'exchange_skid', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive')
 
 
@@ -42,7 +44,7 @@ def rete(design):
         for f in ('hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv', 'hdk/common/shell_stable/design/interfaces/cl_ports.vh'):
             shutil.copy(os.path.join(AWS, f), t)
         file = sorted(f for f in os.listdir(t) if f.endswith(('.sv', '.v')))       # come `read_verilog -sv [glob *.{s,}v]` del kit
-        r = subprocess.run([prova_rapporti.YOSYS, '-Q', '-T', '-p', f'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 {" ".join(file)}; proc; write_json a.json'],
+        r = subprocess.run([prova_rapporti.YOSYS, '-Q', '-T', '-p', f'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 {" ".join(file)}; delete {INUTILI}; proc; write_json a.json'],
                            cwd=t, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
@@ -142,12 +144,17 @@ GUASTI = {                                                      # nome: (che cos
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--design')
-    a.add_argument('--taglia', help='con --design: core in x, core in y, parole, maschera')
+    a.add_argument('--taglia', help='core in x, core in y, parole, maschera')
     a = a.parse_args()
-    if bool(a.design) != bool(a.taglia):
-        a.error('--design e --taglia vanno insieme')
-    if a.design:
-        male = controlla(rete(a.design), a.taglia)
+    if a.design and not a.taglia:
+        a.error('--design vuole --taglia')
+    if a.taglia:
+        cartella, tutto = (a.design, None) if a.design else prepara(a.taglia)
+        try:
+            male = controlla(rete(cartella), a.taglia)
+        finally:
+            if tutto:
+                shutil.rmtree(tutto, ignore_errors=True)        # fatta da questa prova
         print('\n'.join('ERRORE: ' + x for x in male) or f'design: lo scambio vero c\'è, l\'anello no, la taglia è {a.taglia}')
         return bool(male)
     with ThreadPoolExecutor(2) as ex:

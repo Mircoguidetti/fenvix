@@ -36,8 +36,10 @@ if not bad:
     bad += [f'{w} parole per core: ci vuole una potenza di 2 fra 1024 e 32768'] * (w not in [1024 << k for k in range(6)])
     bad += [f'la maschera nomina il core {mask.bit_length() - 1}, ma i core sono {x * y}'] * (mask >> (x * y) != 0)
     bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
+    bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
-print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM')
+    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1680: al massimo 350 core'] * (bram > 1680)
+print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM')
 sys.exit(bool(bad))
 EOP
 echo "== 1. file della corsa al commit $FNX_SHA"

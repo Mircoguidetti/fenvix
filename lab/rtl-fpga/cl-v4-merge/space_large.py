@@ -2,8 +2,8 @@
 """K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
    space_large.py [--save] [--processes 3]        about 10 minutes; rc 1 if the two ways do not agree
 First way: every piece synthesized alone at its true size (the collection and the delivery with N cores, not 64), times how many there are, plus what is
-left of the whole CL 2 x 2 when its pieces are taken away. Second way: only whole CLs, 2 x 2, 4 x 4 and 6 x 6; the straight line through the two larger ones
-goes on up to N cores. It must also give back the smaller one. The exchange is outside the CL: it is added to both.
+left of the whole CL 2 x 2 when its pieces are taken away. Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
+must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange is outside the CL: it is added to both.
 The memories do not depend on the way Yosys chooses the LUTs, so there the two ways must be equal."""
 import argparse
 import multiprocessing
@@ -24,7 +24,8 @@ AGREE = 0.05                                                        # how far th
 V4 = stima.V4
 P = {'core': (V4, 'fnx4_core', ''), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
      'exchange': (V4, 'exchange_shell', ''), 'pass 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2')}
-for x, y in ((2, 2), (4, 4), (6, 6)):
+FEW, MANY, BACK = (3, 3), (5, 5), ((2, 2), (4, 4))                  # whole CLs: the two of the line, and those that it must give back
+for x, y in sorted((FEW, MANY, *BACK)):
     P[f'CL {x} x {y}'] = (V4, 'fnx_cl', f'-GNX={x} -GNY={y}')
 for x, y in ((2, 2), *SIZES):
     P[f'node of {x}'] = (V4, 'fnx_nodo', f'-GNX={x}')
@@ -54,7 +55,7 @@ def main():
     a.add_argument('--save', action='store_true')
     a.add_argument('--processes', type=int, default=3)
     a = a.parse_args()
-    order = sorted(P, key=lambda n: ('CL 6' not in n, 'CL 4' not in n, 'collection' not in n and 'delivery' not in n))
+    order = sorted(P, key=lambda n: ('CL 5' not in n, 'CL 4' not in n, 'collection' not in n and 'delivery' not in n))
     with multiprocessing.get_context('fork').Pool(a.processes) as pool:
         r = {}
         for n, v in pool.imap_unordered(one, order, chunksize=1):
@@ -66,14 +67,17 @@ def main():
     lines += [row(n, r[n]) for n in P]
     pieces = lambda x, y: ((x * y, r[f'node of {x}']), (1, r[f'pass {x} x {y}']), (1, r[f'collection {x * y}']), (1, r[f'delivery {x * y}']))
     left = add((1, r['CL 2 x 2']), (-4, r['core']), *((-n, v) for n, v in pieces(2, 2)))
-    slope = {k: (r['CL 6 x 6'][k] - r['CL 4 x 4'][k]) / 20 for k in CHIP}
-    line = lambda n: {k: r['CL 4 x 4'][k] + slope[k] * (n - 16) for k in CHIP}
+    whole = lambda size: r[f'CL {size[0]} x {size[1]}']
+    few = FEW[0] * FEW[1]
+    slope = {k: (whole(MANY)[k] - whole(FEW)[k]) / (MANY[0] * MANY[1] - few) for k in CHIP}
+    line = lambda n: {k: whole(FEW)[k] + slope[k] * (n - few) for k in CHIP}
     lines += [row('what is left of the 2 x 2', left), row('one more core, whole CL', slope), '']
-    back = line(4)
-    off = back['LUT'] / r['CL 2 x 2']['LUT'] - 1
-    lines.append(f'the line of the second way gives the CL 2 x 2 back: LUT {100 * off:+.1f} %, BRAM36 {back["BRAM36"]:g} instead of {r["CL 2 x 2"]["BRAM36"]:g}, URAM {back["URAM"]:g} instead of {r["CL 2 x 2"]["URAM"]:g}')
-    if abs(off) > AGREE or any(back[k] != r['CL 2 x 2'][k] for k in ('BRAM36', 'URAM')):
-        bad.append('the line does not give the CL 2 x 2 back')
+    for size in BACK:
+        n, back, true = f'CL {size[0]} x {size[1]}', line(size[0] * size[1]), whole(size)
+        off = back['LUT'] / true['LUT'] - 1
+        lines.append(f'the line of the second way gives the {n} back: LUT {100 * off:+.1f} %, BRAM36 {back["BRAM36"]:g} instead of {true["BRAM36"]:g}, URAM {back["URAM"]:g} instead of {true["URAM"]:g}')
+        if abs(off) > AGREE or any(abs(back[k] - true[k]) > 1e-9 for k in ('BRAM36', 'URAM')):
+            bad.append(f'the line does not give the {n} back')
     for x, y in SIZES:
         n = x * y
         for name, (words, every) in MEMORY.items():
@@ -89,6 +93,13 @@ def main():
                 bad.append(f'{n} cores, {name}: the two ways do not have the same memories')
             if n == 324 and every == 1:
                 lines.append(f'  block RAMs: {100 * ways[0]["BRAM36"] / CHIP["BRAM36"]:.1f} % of the free ones; the estimate to redo was {100 * ASKED:.0f} %')
+    # `lancia.sh` stops when these block RAMs are not there, and does not look at the LUTs
+    launch = lambda n: 4.5 * n + 102
+    most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'])
+    there = add((1, line(most)), (1, r['exchange']))
+    lines.append(f'the largest that `lancia.sh` lets through, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
+    if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)) or there['LUT'] > CHIP['LUT']:
+        bad.append('the count of `lancia.sh` is not this one, or the LUTs end before the block RAMs')
     lines.append(f'percentages: of the {CHIP["LUT"]} LUTs of the whole chip (the shell takes some of them: how many is not known here), of the {CHIP["BRAM36"]} block RAMs and {CHIP["URAM"]} URAMs that the shell leaves free')
     lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'the two ways agree: same memories, LUTs within {100 * AGREE:.0f} %')
     print('\n'.join(lines))

@@ -243,7 +243,13 @@ def from_run(text, repeats):
     except Unreadable as e:
         return f'NON SI DECIDE NIENTE: {e}'
     which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
-    return f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n' + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
+    head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
+    cores = re.search(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)       # not in the lines of the synthesis of 24/12, which had 64
+    if cores and cores[1] != '64':
+        named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
+        clocks = [f'{n} {x} MHz' for n, x in named] + [x.replace('memoria=', 'memoria nelle URAM ') + ' MHz' for x in (numbers or ())[4:]]
+        return head + f'{", ".join(clocks) or verdict}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {cores[1]}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
+    return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
 
 
 def check_runs():
@@ -320,6 +326,12 @@ def check_runs():
     for memory, value in (('170.5', 170.5), ('250.0', 250)):
         assert from_run(run(final + numbers('190.0', routed, memory=f'|memoria={memory}')), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1, value))), memory
     assert from_run(run(final + numbers('190.0', routed, memory='|memoria=?')), '0').splitlines()[-1].startswith('memoria nelle URAM non trovata')
+    # another number of cores: the clocks and no verdict. With 64, or with the lines of before, nothing changes
+    built = lambda n: f'FNX|taglia_costruita|chiesti {n} core, 9 con la memoria di 32768 parole|contati {n} core, 9 con la memoria, 99 URAM\n'
+    many, same = (from_run(run(built(n) + final + numbers('190.0', routed, memory='|memoria=150.0')), '1') for n in (324, 64))
+    assert 'solo v4 130.0 MHz' in many and 'memoria nelle URAM 150.0 MHz' in many and 'NON SI DECIDE NIENTE' in many and not re.search('SOTTO|strada B|V4:', many), many
+    assert same.endswith('\n'.join(risposta(130, 200, 210, 190, 1, 150))), same
+    assert 'NON SI DECIDE NIENTE' in from_run(run(built(324) + stopped + 'ERROR: [Place 30-487] x'), '1')
     with tempfile.TemporaryDirectory() as d:
         name = os.path.join(d, 'corsa.txt')
         with open(name, 'w', encoding='utf-8') as f:

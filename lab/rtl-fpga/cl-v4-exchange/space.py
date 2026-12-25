@@ -107,10 +107,11 @@ def one(name):
 
 
 def ratios(res, name, against):
-    """for each twin of a circuit, its worst path with each wire against the shortest among the twins of the other; the twin nearest to it comes first"""
+    """for each twin of a circuit, its worst path with each wire against the shortest among the twins of the other. The twins, the nearest to it first, and the circuit with the real version number"""
     twins = lambda n: [[x[0] for x in res[n + t][1]] for t in TWINS if n + t in res]
     least = [min(x) for x in zip(*twins(against))]
-    return sorted(([x / y for x, y in zip(t, least)] for t in twins(name)), key=max)
+    every = [[x / y for x, y in zip(t, least)] for t in twins(name)]
+    return sorted(every, key=max), every[0]
 
 
 def top(fault):
@@ -167,8 +168,9 @@ def main():
             bad.append(f'the CL does not agree with its cores: {o}')
     say = lambda x: ' '.join(f'{a:.2f}' for a in x)
     for n, before, e2 in (('core', 'core before', 'core of E2'), ('CL 2 x 2', 'CL before', 'CL of E2')):
-        times = ratios(res, n, before)
-        lines.append(f'{n}: worst path {say(times[0])} times the one before, {say(ratios(res, n, e2)[0])} times that of E2' + (f' (the best of {len(times)} twins; within the limit {sum(max(t) <= SLOWER for t in times)})' if len(times) > 1 else '') + '; from a URAM ' +
+        times, real = ratios(res, n, before)
+        lines.append(f'{n}: worst path {say(times[0])} times the one before, {say(ratios(res, n, e2)[0][0])} times that of E2' +
+                     (f' (the best of {len(times)} twins, {sum(max(t) <= SLOWER for t in times)} of them within the limit; the one with the real version number {say(real)} times the one before)' if len(times) > 1 else '') + '; from a URAM ' +
                      ', '.join(f'{x[0]:.2f} ns' for x in res[n][3].values() if x) + f' ({res[n][3][.2][2]} -> {res[n][3][.2][3]}); {res[n][2][0]} wires start at a URAM, {res[n][2][1]} end there')
         if max(times[0]) > SLOWER:
             bad.append(f'{n}: longest path {max(times[0]):.2f} times the one before')
@@ -181,8 +183,8 @@ def main():
             bad.append(f'{n}: a path of the queue is {max(at_queue(n)):.2f} of the worst')
     slow, slow_queue = SLOW
     if slow in res:
-        lines.append(f'{slow}: worst path {say(ratios(res, slow, "core before")[0])} times the one before')
-        if min(ratios(res, slow, 'core before')[0]) <= SLOWER:
+        lines.append(f'{slow}: worst path {say(ratios(res, slow, "core before")[1])} times the one before')
+        if min(ratios(res, slow, 'core before')[1]) <= SLOWER:
             bad.append(f'{slow}: not seen')
     if slow_queue in res:
         lines.append(f'{slow_queue}: paths of the queue {say(at_queue(slow_queue))} of the worst')
