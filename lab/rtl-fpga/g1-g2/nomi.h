@@ -16,6 +16,7 @@ int fnxn_trova_in(void *n, const char *nome);       // ingresso
 int fnxn_trova_out(void *n, const char *nome);      // uscita
 int fnxn_descrivi(void *n, int i, int *tipo, int *w, int *np, int *prof, const char **nome);
 int fnxn_da_foto(void *n, int i);
+long fnxn_offset(void *n, int i);                    // place in the picture of the state (fnxm_stato)
 int fnxn_leggi(void *n, void *m, int i, long voce, uint16_t *parole);
 int fnxn_scrivi(void *n, void *m, int i, const uint16_t *parole);
 }

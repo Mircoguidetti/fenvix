@@ -40,8 +40,9 @@ Cosa copre (G1) e cosa no:
   prima differenza il generatore si ferma; `--senza-confronto` lo salta, scritto nel resoconto e nel modulo.
 
 Uso: venv/bin/python -I genera.py --top TOP (--verilog FILE... [--fnx FILE] | --fnx FILE --nessun-segno) -o CARTELLA
-     [--senza A,B] [--F N] [--rapporto FILE.json] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
-Scrive in CARTELLA: TOP.fnx, TOP.fnxm, guscio_TOP.sv, guscio_TOP.cpp, guscio_TOP.txt (resoconto).
+     [--senza A,B] [--F N] [--backdoor [--firtool-names FILE.json]] [--rapporto FILE.json] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
+Scrive in CARTELLA: TOP.fnx, TOP.fnxm, guscio_TOP.sv, guscio_TOP.cpp, guscio_TOP.txt (resoconto). With --backdoor also names_TOP.json (the names that
+a bench reaches).
 """
 import argparse
 import hashlib
@@ -60,6 +61,7 @@ import time
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 import cone as CO  # noqa: E402
+import deposit_check as DC  # noqa: E402
 import confronto_casuale as CC  # noqa: E402
 import directives as D  # noqa: E402
 import programma as PR  # noqa: E402
@@ -1115,6 +1117,7 @@ void fnxg_{top}_x_ferma(void *) {{}}
 void fnxg_{top}_chiudi(void *) {{}}
 int fnxg_{top}_iniziali(void *{arguments}) {{ {values} return 0; }}
 int fnxg_{top}_ciclo(void *, ...) {{ return 1; }}
+int fnxg_{top}_names(void *, const char *) {{ return 0; }}
 }}
 '''
     with tempfile.TemporaryDirectory(prefix='fnx_at_zero_') as d:
@@ -1815,8 +1818,8 @@ def _wrapper_parameters(text, params):
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
              direttive=None, case_tenuti=(), interni=None, at_zero=None, cone=None, hidden=(), late_copies=(), kept=(),
-             reduced=()):
-    """cone, hidden: see cone.py; late_copies: the copies of registers whose first value is given in the wrapper's
+             reduced=(), backdoor=False):
+    """backdoor: the wrapper exports the functions that the access by name needs (fnxg_names). cone, hidden: see cone.py; late_copies: the copies of registers whose first value is given in the wrapper's
     `initial` and not in the declaration; kept: the outputs that Verilator must keep as nets; reduced: the
     outputs whose comparisons with 0 are written `~|x` (see comb_at_zero)."""
     passati = [(n, w) for n, w, x in ingressi if x]
@@ -1958,6 +1961,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           f'  import "DPI-C" function int fnxg_{top}_ciclo(input chandle fnx_g' +
           ''.join(f', {x}' for x in a_in + a_out) + ');',
           f'  import "DPI-C" function void fnxg_{top}_chiudi(input chandle fnx_g);',
+          *([f'  import "DPI-C" context function int fnxg_{top}_names(input chandle fnx_g, input string fnx_path);',
+             *[f'  export "DPI-C" function fnxg_{top}_{x};' for x in ('moment', 'refresh', 'stop')]] if backdoor else []),
           '  chandle fnx_g;',
           '  string fnx_file;',
           '  int unsigned fnx_edges = 0, fnx_edges_done = 0;']
@@ -2046,6 +2051,20 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     given = [f'{n} <= fnx_t_{n};' for n, *_x in copies] + (cone.updates() if comb else [])
     copia = ' '.join(f"{value[n]} {'=' if n in bloccanti else '<='} {cast(n, 'fnx_t_' + n)};" for n, _w in reg_out)
     t_out = ''.join(f', fnx_t_{n}' for n, _w in from_engine)
+    if backdoor:
+        # called by uvm_hdl_* (guscio_comune.h, fnxg_names). moment: between a rising edge and the `always` below the chip has
+        # already computed its logic from the old registers, and between that `always` and the `<=` it shows them
+        r += ['  bit fnx_high = 0, fnx_was_written = 0;', '  realtime fnx_written;',
+              f'  always @(negedge {clock}) fnx_high = 0;',
+              f'  function int fnxg_{top}_moment();',
+              f'    return fnx_edges != fnx_edges_done ? 2 : {clock} === 1\'b1 && !fnx_high ? 1 : 0;',
+              '  endfunction',
+              f'  function int fnxg_{top}_refresh();',
+              f'    if (fnxg_{top}_iniziali(fnx_g{t_out}) != 0) return 1;',
+              *[f"    {value[n]} = {cast(n, 'fnx_t_' + n)};" for n, _w in reg_out], *[f'    {n} = fnx_t_{n};' for n, *_x in copies],
+              '    fnx_written = $realtime; fnx_was_written = 1;', '    return 0;', '  endfunction',
+              f'  function void fnxg_{top}_stop(input string fnx_text);',
+              f'    $fatal(1, "guscio {top}: %s", fnx_text);', '  endfunction']
     r += ['  initial begin',
           f'    if (!$value$plusargs("FNXM_{top}=%s", fnx_file)) fnx_file = {testo_c(fnxm)};',
           f'    fnx_g = fnxg_{top}_apri(fnx_file);',
@@ -2053,6 +2072,9 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           f'    if ($test$plusargs("FNXG_X_FERMA")) fnxg_{top}_x_ferma(fnx_g);',
           f'    if (fnxg_{top}_iniziali(fnx_g{t_out}) != 0) $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));',
           *controllo_0,
+          *([f'    fnx_high = {clock} === 1\'b1;',
+             f'    if (fnxg_{top}_names(fnx_g, $sformatf("%m")) != 0) $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));']
+            if backdoor else []),
           '  end',
           '  // al fronte: gli ingressi letti qui sono quelli del ciclo che finisce (il banco li cambia dopo il fronte)',
           f'  always @(posedge {clock}) begin',
@@ -2064,7 +2086,10 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           f'    if (fnx_edges != fnx_edges_done) $fatal(1, "guscio {top}: two rising edges of {clock} in '
           f'the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot '
           f'(form not proven)");',
-          '    fnx_edges = fnx_edges + 1; fnx_edges_done <= fnx_edges;',
+          *([f'    if (fnx_was_written && fnx_written == $realtime) $fatal(1, "guscio {top}: a register written by the bench at the '
+             f'same instant as a rising edge of {clock}: the chip would mix old and new values there. Write it at another '
+             f'moment, for example one time unit after the falling edge");', '    fnx_was_written = 0;'] if backdoor else []),
+          '    fnx_edges = fnx_edges + 1; fnx_edges_done <= fnx_edges;' + (' fnx_high = 1;' if backdoor else ''),
           # un'uscita a registro scritta da fuori (`dut.q = ...`, force) cambierebbe solo la porta e non il registro
           # nel motore: il guscio si ferma invece di dare valori sbagliati (revisore esterno del giro 3)
           *[f'    if ({"$realtime > 0 && " if n in behind else ""}{n} !== fnx_t_{n}) $fatal(1, "guscio {top}: l\'uscita {n} e\' stata scritta da fuori (scrittura '
@@ -2084,7 +2109,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     # declares only for the chip (round 37, MEDIUM)
     head = ['/* verilator lint_save */', *[f'/* verilator lint_off {x} */' for x in (
         'DECLFILENAME', 'BLKSEQ', 'PROCASSINIT', 'SIMILARNAME', 'REDEFMACRO', 'UNUSEDPARAM', 'UNUSEDSIGNAL',
-        'CMPCONST', 'UNSIGNED')]]     # the last two: a comparison of cone.py with a constant
+        'CMPCONST', 'UNSIGNED', *(['BLKANDNBLK'] if backdoor else []))]]     # CMPCONST, UNSIGNED: a comparison of cone.py
+    # with a constant; BLKANDNBLK: an output changes with `<=` at an edge and with `=` when the bench writes its register
     if direttive is None:
         text = '\n'.join([*head, module]) + '\n'
     else:
@@ -2110,7 +2136,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
 OTHER = 'FNX_OTHER_SIMULATOR'
 
 
-def testo_cpp(top, ingressi, uscite, sha, hidden=()):
+def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None):
     passati = [(n, w) for n, w, x in ingressi if x]
     from_engine = [x for x in uscite if x[2] == 'reg'] + list(hidden)
     reg_out = [(n, w, v) for n, w, _t, v in from_engine]
@@ -2155,12 +2181,28 @@ def testo_cpp(top, ingressi, uscite, sha, hidden=()):
     r += [f'    const svLogicVecVal *i[] = {{{vett_in or "nullptr"}}};']
     r += pre_out + [f'    svBitVecVal *o[] = {{{vett_out or "nullptr"}}};', '    int e = fnxg_ciclo(g, i, o);']
     r += post_out + ['    return e;', '}', '}  // extern "C"']
+    if names is not None:
+        # not weak: with a large bench the functions that Verilator makes are in an object of their own in its library, and a
+        # weak name does not take it (seen on the small Rocket)
+        def row(path, engine, *numbers, why, note):
+            texts = ', '.join(testo_c(x) if x else 'nullptr' for x in (why, note))
+            return f'    {{{testo_c(path)}, {testo_c(engine)}, {", ".join(map(str, numbers))}, {texts}}},'
+        r += ['', '// the registers and the memories that a bench reaches by name (U3, guscio_comune.h)',
+              'static const FnxgName NAMES[] = {', *[row(*x[:-2], why=x[-2], note=x[-1]) for x in names],
+              '    {nullptr, nullptr, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr}};', 'extern "C" {',
+              *[f'{t} fnxg_{top}_{n};' for t, n in
+                (('int', 'moment()'), ('int', 'refresh()'), ('void', 'stop(const char *)'))],
+              f'int fnxg_{top}_names(void *g, const char *path) {{',
+              f'    return fnxg_names(g, path, NAMES, {len(names)}, fnxg_{top}_moment, fnxg_{top}_refresh, fnxg_{top}_stop);',
+              '}', '}  // extern "C"']
     return '\n'.join(r) + '\n'
 
 
 def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rapporto=None, accetta=False, albero=(),
-           confronto=None, direttive=None, letti=(), stato=None, interni=None, chip=None):
-    """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
+           confronto=None, direttive=None, letti=(), stato=None, interni=None, chip=None, backdoor=None):
+    """backdoor: None, or (the names of --firtool-names, or None if the FNX-IR comes from --verilog; kept of deposit_check.kept_cases): the wrapper gives
+    the registers by name (deposit_check.py);
+    porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
     bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti), o None se non si sa (senza sorgente);
     rapporto: il rapporto del convertitore (controlla_rapporto), o None se il FNX-IR viene da un file (--fnx);
     albero: le righe di controlla_albero (dal sorgente, con --verilog); confronto: funzione senza argomenti che fa il
@@ -2224,9 +2266,16 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
                                               {n for n, c in (interni or {}).get('continuous', {}).items() if c},
                                               {n for n, _w, t, _v in uscite if t == 'const'}),
                           ErroreGuscio) if chip else None
+    names, names_report = None, 'not made (without --backdoor): uvm_hdl_* stops with a message'
+    if backdoor is not None:
+        try:
+            names, names_report = DC.table(chip, top, f, p, fnxm, *backdoor, warnings=[*(rapporto or {}).get('avvisi', ()), *albero])
+        except DC.DepositError as e:
+            raise ErroreGuscio(f'--backdoor: {e}')
+
     def wrapper(late=(), kept=(), reduced=()):
         return testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati, esito_confronto,
-                        direttive, case_tenuti, interni, at_zero, cone, hidden, late, kept, reduced)
+                        direttive, case_tenuti, interni, at_zero, cone, hidden, late, kept, reduced, names is not None)
     late, kept, reduced, other = (), (), (), ()
     if cone:
         given = [(n, w, inizi[n]) for n, w, t, _v in uscite if t == 'reg'] + \
@@ -2246,7 +2295,11 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w', errors='surrogateescape') as fh:
         fh.write(testo_g)
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
-        fh.write(testo_cpp(top, ingressi, uscite, sha, engine_hidden))
+        fh.write(testo_cpp(top, ingressi, uscite, sha, engine_hidden, names))
+    if names is not None:       # the same table for other programs
+        with open(os.path.join(cartella, f'names_{top}.json'), 'w') as fh:
+            json.dump([dict(zip(('path', 'engine', 'memory', 'width', 'left', 'right', 'first', 'last', 'reversed', 'blocking', 'no_write', 'note'), x))
+                       for x in names], fh, indent=0)
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
            f'scambi {len(p.scambi)}',
            f'ingressi {len(ingressi)} (non usati dal motore: {[n for n, _w, x in ingressi if not x]})',
@@ -2273,6 +2326,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            ('niente che vada diverso' if not accettati else 'ACCETTATO con --accetta-rapporto: ' + '; '.join(accettati)) +
            ''.join(f'; ATTENZIONE: {m}' for m in case_tenuti),
            f'confronto con Verilator a ingressi a caso: {esito_confronto}',
+           f'registers and memories by name (uvm_hdl_*): {names_report}',
            ('direttive e `define del file del chip ripetuti nel guscio: ' +
             (f'as written, {len(direttive.checks)} macro texts compared; measured with the preprocessor in '
              f'{sum(direttive.count.values())} bench contexts: {direttive.count["same"]} the same, {direttive.count["stop"]} '
@@ -2367,6 +2421,9 @@ def main():
     ap.add_argument('--accetta-rapporto', action='store_true')
     ap.add_argument('--cicli-confronto', type=int, default=8000)
     ap.add_argument('--senza-confronto', action='store_true')
+    ap.add_argument('--backdoor', action='store_true', help='a bench can read and write the registers by name (uvm_hdl_*, '
+                    'uvm_hdl_fnx.cpp): with the table of the names and the check of the writes (deposit_check.py)')
+    ap.add_argument('--firtool-names', metavar='FILE.json', help='with --fnx and --backdoor: firtool_names.py for the same FNX-IR')
     ap.add_argument('-I', dest='cartelle', action='append', default=[],
                     help='cartella degli `include (come -I/+incdir+ del banco), cercata prima di quelle dei file del chip')
     a = ap.parse_args()
@@ -2390,6 +2447,23 @@ def main():
     if a.accetta_rapporto and not a.verilog:
         ap.error('--accetta-rapporto con il solo --fnx non serve: senza sorgente non c\'è né il rapporto del '
                  'convertitore né l\'albero di Verilator')
+    if a.backdoor and not a.verilog:
+        ap.error('--backdoor needs --verilog: the names are the ones of the chip in the simulator')
+    if a.backdoor and a.fnx:
+        # the words of a memory `[0:N]` are the other way round in the FNX-IR of the converter's Verilog way, and which `case` keeps
+        # its attribute is known only when the converter runs here
+        if not a.firtool_names or not a.rapporto:
+            ap.error('--backdoor with --fnx needs --rapporto and --firtool-names (firtool_names.py), and an FNX-IR made from FIRRTL (g4/fnx_da_firrtl.py): '
+                     'for the one that the converter makes from Verilog give --verilog alone')
+        if report.get('attributi_case_tenuti'):
+            ap.error('--backdoor with --fnx: the report has `full_case` attributes that were kept (attributi_case_tenuti), so the FNX-IR '
+                     'comes from Verilog: give --verilog alone')
+        try:
+            given = json.load(open(a.firtool_names))
+            if given['fnx'] != hashlib.sha256(open(a.fnx, 'rb').read()).hexdigest() or given['top'] != a.top:
+                ap.error(f'--firtool-names {a.firtool_names}: it is of another FNX-IR')
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            ap.error(f'--firtool-names {a.firtool_names}: {type(e).__name__}: {e}')
     if not a.verilog and not a.nessun_segno:
         ap.error('con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno')
     try:
@@ -2402,6 +2476,11 @@ def main():
             raise
         except Exception as e:      # errori del convertitore o del FNX-IR: un messaggio, non un traceback
             raise ErroreGuscio(f'convertitore o FNX-IR: {type(e).__name__}: {e}')
+        needed = ()
+        if a.backdoor and not a.fnx and rapporto.get('attributi_case_tenuti'):
+            f, fewest, needed = PR.fewest_kept(unico, a.top)
+            why = rapporto['attributi_case_tenuti'][1]
+            rapporto = {**fewest, 'senza_attributi_case': 'the others', **({'attributi_case_tenuti': (len(needed), why)} if needed else {})}
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
         porte_v, bloccanti, albero, interni = porte_da_verilog([unico], a.top) if a.verilog else ({}, None, [], None)
@@ -2416,7 +2495,8 @@ def main():
             def confronto():
                 return _in_a_child(lambda: CC.confronta([unico], a.top, f, None, a.cicli_confronto))
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti, rapporto,
-                     a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None, interni, unico)
+                     a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None, interni, unico,
+                     (given['names'] if a.fnx else None, needed) if a.backdoor else None)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))

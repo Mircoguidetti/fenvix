@@ -43,14 +43,15 @@ def _bianco(t):
     return ''.join(c if c == '\n' else ' ' for c in t)
 
 
-def _senza_attributi_case(t):
+def _senza_attributi_case(t, keep=()):
     """-> (testo senza full_case e parallel_case negli attributi, quanti tolti). Si cambiano in spazi solo i caratteri
     di quei nomi (con il loro `= valore` e una virgola vicina), o tutto l'attributo se non resta altro: stessa lunghezza
-    e gli a capo allo stesso posto (controllato), niente cambia fuori dagli attributi."""
-    tolti = 0
+    e gli a capo allo stesso posto (controllato), niente cambia fuori dagli attributi. keep: the attributes to leave as
+    they are, numbered in the order of the text."""
+    tolti, number = 0, -1
 
     def via(m):
-        nonlocal tolti
+        nonlocal tolti, number
         if m.group(1) is None:
             return m.group(0)
         dentro, inizio = m.group(1), m.start(1) - m.start(0)
@@ -60,6 +61,9 @@ def _senza_attributi_case(t):
             pos += len(v) + 1
         via_ = [k for k, (_a, _b, v) in enumerate(pezzi) if re.split(r'=', v)[0].strip() in SOLO_SINTESI]
         if not via_:
+            return m.group(0)
+        number += 1
+        if number in keep:
             return m.group(0)
         tolti += len(via_)
         if len(via_) == len(pezzi):
@@ -91,6 +95,36 @@ def _ancora_attributi(file_v, definizioni):
         return []      # il preprocessore si ferma: si ferma anche il convertitore, con il suo messaggio
     return [m.group(0) for m in PEZZI.finditer(r.stdout) if m.group(1) is not None and
             _senza_attributi_case(m.group(0))[1]]
+
+
+def fewest_kept(file_v, top):
+    """For a chip in one file where the converter needs full_case somewhere: -> (Fnx, report, [(line, column) of the `case`
+    after each attribute that stays, or None if there is not a `case` there]). It takes the attributes away in halves, then one at a time: one stays only if without it the converter stops.
+    A bench that writes the registers (U3) brings the chip to states where a `full_case` is not true: the engine takes the
+    last branch and the simulator none (MISURATO on PicoRV32: `instr_jal` written with 0, another alu_out_q)."""
+    text = open(file_v, errors='surrogateescape').read()
+    total = [m for m in PEZZI.finditer(text) if m.group(1) is not None and _senza_attributi_case(m.group(0))[1]]
+    keep, got = set(range(len(total))), None
+    with tempfile.TemporaryDirectory(prefix='fnx_fewest_') as d:
+        name = os.path.join(d, os.path.basename(file_v))
+        todo = [list(range(len(total)))]
+        while todo:
+            group = todo.pop()
+            with open(name, 'w', errors='surrogateescape') as fh:
+                fh.write(_senza_attributi_case(text, keep - set(group))[0])
+            try:
+                mlir, _info = converti.mlir_da_verilog([name], top)
+                got = converti.converti_testo(mlir.replace(name, file_v), 'verilog')
+                keep -= set(group)
+            except converti.ErroreConversione:
+                if len(group) > 1:
+                    todo += [group[:len(group) // 2], group[len(group) // 2:]]
+    f, report = got or fnx_e_rapporto([file_v], top)
+    places = []
+    for k in sorted(keep):
+        m = re.compile(r'\s*(?:(?:unique0?|priority)\s+)?(?=case[xz]?\b)').match(text, total[k].end())
+        places.append(m and (text.count('\n', 0, m.end()) + 1, m.end() - text.rfind('\n', 0, m.end())))
+    return f, report, places
 
 
 def fnx_e_rapporto(file_v, top, definizioni=()):
