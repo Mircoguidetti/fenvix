@@ -110,7 +110,9 @@ static int cl_read(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, cha
     uint32_t v = 0;
     const int e = peek(c, f, direct(a), &v, err);
     *d = v;
-    if (e != FNXRT_EMACHINE) return e;                                  /* 32 ones: the DMA gives the register with 32 zeros above, or 64 ones */
+    if (e != FNXRT_EMACHINE) return e;
+    /* 32 ones: the DMA gives the register with 32 zeros above, or 64 ones */
+    return aws_dma_read(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, V4_DMA_BYTES) || *d == UINT64_MAX ? e : 0;
   }
   for (uint32_t i = 0; i < n; i += MOST)
     if (aws_dma_read(&c->b[f], (uint64_t)(a + i) * V4_DMA_BYTES, d + i, (size_t)(n - i < MOST ? n - i : MOST) * V4_DMA_BYTES))
