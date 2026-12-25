@@ -76,6 +76,7 @@ Per i 18 guasti vecchi mai visti che cambiano qualcosa: una corsa vera dal reset
 Due corse, ognuna su quattro macchine gratuite di GitHub: ogni macchina compila lr10 da sola e prova un quarto degli stati.
 - **Corsa 1** (51739546508, `results/lr10-seed-1.txt`): `hard_states` prima delle correzioni delle revisioni. Non guardava ancora i valori di partenza dei registri e un'uscita scritta due volte.
 - **Corsa 2** (51752779608, `results/lr10-seed-2.txt`): `hard_states` di adesso, con altri stati.
+- Dopo le due corse, sul ramo comune il modello del motore è cambiato (memorie con un contenuto iniziale). Con quello nuovo sono state rifatte le prove di `hard_states` che devono fallire e l'esame sul 3x3: stesso risultato, riga per riga. **lr10 non è stato rifatto con quello nuovo.**
 
 | | |
 | --- | --- |
@@ -88,7 +89,7 @@ Due corse, ognuna su quattro macchine gratuite di GitHub: ogni macchina compila 
 
 Il confronto è con il chip **dato** al compilatore, quindi copre anche le sue riscritture. Non si confrontano 12.632 registri e 2 memorie che il compilatore ha tolto perché non arrivano a nessuna uscita: nel programma non ci sono più (`prog.tolti.txt`).
 
-**Il comando unico, pronto per lr10 nella forma finale:** `hard_states.sh`, tre file da cambiare e basta: il programma, il chip dato al compilatore e l'elenco di ciò che il compilatore ha tolto. Se ne manca uno si ferma, non dice "uguale". Se il compilatore legge qualche memoria un ciclo prima (sul 3x3 lo fa, su lr10 di oggi no) si ferma anche lì: allora si dà il chip riscritto dal compilatore, e le sue riscritture non sono coperte (`README.md` in `lab/rtl-fpga/unseen-faults/`).
+**Il comando unico, pronto per lr10 nella forma finale:** `hard_states.sh`, tre file da cambiare e basta: il programma, il chip dato al compilatore e l'elenco di ciò che il compilatore ha tolto. Se ne manca uno si ferma, non dice "uguale". Se il compilatore legge qualche memoria un ciclo prima (sul 3x3 lo fa, su lr10 di oggi no) si ferma anche lì: allora si dà il chip riscritto dal compilatore, e le sue riscritture non sono coperte. Si ferma anche con una memoria che ha un contenuto iniziale (formato nuovo del 25/12): lr10 non ne ha (`README.md` in `lab/rtl-fpga/unseen-faults/`).
 
 ## 5. Le prove sanno fallire
 | Errore messo apposta | Chi se ne accorge |

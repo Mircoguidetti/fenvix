@@ -1,5 +1,5 @@
-EQUAL to the interpreter of the project: 25 states, 186574 operations, 4055125 values; 8 s
-EQUAL to the interpreter of the project: 25 states, 186574 operations, 4055125 values; 9 s
+EQUAL to the interpreter of the project: 25 states, 186574 operations, 4055125 values; 5 s
+EQUAL to the interpreter of the project: 25 states, 186574 operations, 4055125 values; 5 s
 ok: chip.h with a wrong ult is found by the engine and by the interpreter
 ok: chip.h with a wrong shift is found by the engine and by the interpreter
 ok: a faulty program is DIFFERENT, a cut one is not compared; a wrong start of a register or of a copy, and an output twice, are found
