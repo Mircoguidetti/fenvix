@@ -2,16 +2,12 @@
 """Records every program for the one shape, and writes what the machine with the real FPGA needs: <kind>-<seed>-<fpgas>.fnxr, the traffic, and for each FPGA that can be
 the real one <the same>.<real>.fnxw, its words. Every run is compared with the model of the core before anything is written.
 Usage: record.py FOLDER [--processes 4] [kind ...]                 the programs (LIST), or only some
-       record.py --pack FOLDER ARCHIVE.tar.xz                      one small archive, always the same bytes for the same files
 A few minutes. The programs are those of f2-exchange-prep (F2X_TESTS), with those of shape_programs.py in the place of the ones written for another shape."""
 import argparse
 import concurrent.futures
-import io
-import lzma
 import os
 import subprocess
 import sys
-import tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -38,32 +34,15 @@ def one(folder, kind, seed, n):
     print(f'{kind} {seed}: {rec.n} FPGAs, {rec.done} Vcycles, {rec.m.p.W} words of memory, real one: {rec.busy}; {size(rec.path)} bytes, words {[size(rec.path[:-5] + f".{r}.fnxw") for r in rec.busy]}', flush=True)
 
 
-def pack(folder, archive):
-    raw = io.BytesIO()
-    with tarfile.open(fileobj=raw, mode='w', format=tarfile.USTAR_FORMAT) as t:
-        for name in sorted(x for x in os.listdir(folder) if x.endswith(('.fnxr', '.fnxw'))):
-            i = tarfile.TarInfo(name)
-            i.size = os.path.getsize(os.path.join(folder, name))
-            i.mode = 0o644
-            with open(os.path.join(folder, name), 'rb') as f:
-                t.addfile(i, f)
-    with open(archive, 'wb') as f:
-        f.write(lzma.compress(raw.getvalue(), preset=9 | lzma.PRESET_EXTREME))
-    print(f'{archive}: {len(raw.getvalue())} bytes, {os.path.getsize(archive)} compressed')
-
-
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--one', nargs=4)
-    p.add_argument('--pack', nargs=2)
     p.add_argument('--processes', type=int, default=4)
     p.add_argument('folder', nargs='?')
     p.add_argument('kinds', nargs='*')
     a = p.parse_args()
     if a.one:
         return one(a.one[0], a.one[1], int(a.one[2]), int(a.one[3]))
-    if a.pack:
-        return pack(*a.pack)
     os.makedirs(a.folder, exist_ok=True)
 
     def child(program):
