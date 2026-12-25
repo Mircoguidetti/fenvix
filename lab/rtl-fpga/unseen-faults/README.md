@@ -9,8 +9,8 @@ The chip, its conversion, the compiler and the engine model are those of `../lr1
 bash hard_states.sh OUT PROGRAM.fnxm CHIP.fnx STATES JOBS [--removed NAME.tolti.txt] [--faults LIST]
 ```
 Every state has all the registers, inputs and memories written again; after one cycle every register, output and memory word of the compiled program is
-compared with the chip. Exit 0 only if all the pieces were compared to the end and are equal. For lr10 in its final form change the two files and nothing else:
-CHIP is the chip given to the compiler, with the list of what the compiler removed. If the program reads memories one cycle early (registers `anticipa/...`) CHIP must
+compared with the chip. Exit 0 only if all the pieces were compared to the end and are equal. For lr10 in its final form change the three files and nothing else:
+PROGRAM, CHIP (the chip given to the compiler) and `--removed`, the list of what the compiler removed. If the program reads memories one cycle early (registers `anticipa/...`) CHIP must
 be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says so by stopping with "not in the chip: anticipa/...".
 
 | File | What it does |
@@ -36,7 +36,7 @@ be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says s
 | `*-effect-1.txt`, `*-effect-2.txt` | answers of the two solvers |
 | `exam-states.txt`, `training-and-old-states.txt` | what the 20,000 states see |
 | `exam-old-tests.txt`, `exam-old-tests-more.txt` | what the tests of `lr10-all-cores` see of the exam: 140, and 3 more with the four series of `more_states.sh` |
-| `old-uniform-states.txt` | the old faults in 2,000 states all at random: in how many the instruction gives another value, before the difference is seen or not |
+| `unseen-uniform-states.txt` | those 18 in 2,000 states all at random, in how many the instruction gives another value: `hard_states $P $C --style uniform --seed 1 --states 2000 --faults results/unseen-with-effect.list --reach` |
 | `old-shown.txt`, `exam-shown.txt` | the states of the first solver, in the engine |
 | `reach.txt`, `reach-runs.txt`, `exam-not-seen-reach.txt` | real runs from the reset |
 | `lr10-seed-1.txt`, `lr10-seed-2.txt` | lr10 on GitHub Actions, four machines each |

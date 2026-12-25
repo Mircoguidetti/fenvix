@@ -1,0 +1,22 @@
+files: program fbd07df8c0c5e08e, chip 85e535198b839184, faults c9f04439f0477afd
+loaded in 1.0 s: 186574 operations, 13847 registers, 780 memories in the chip; 320296 instructions, VCPL 3350; 18 faults
+EQUAL: 2000 states from 0, style uniform, seed 1, 249773 words at each; change 11819 of 13847 registers and 769 of 780 memories; 56.6 states per second
+1-1 NOT SEEN in 2000 states; the instruction gives another value in 1463
+1-8 SEEN by 1 of 1225 states, first 1224: 1 words, first in harness/chiptop0/system/subsystem_cbus/buffer/bundleIn_0_d_q/ram_ext/Memory; the instruction gives another value in 1225
+2-8 NOT SEEN in 2000 states; the instruction gives another value in 2000
+2-12 NOT SEEN in 2000 states; the instruction gives another value in 2000
+2-17 NOT SEEN in 2000 states; the instruction gives another value in 2000
+2-18 NOT SEEN in 2000 states; the instruction gives another value in 1737
+2-20 NOT SEEN in 2000 states; the instruction gives another value in 339
+2-23 NOT SEEN in 2000 states; the instruction gives another value in 1003
+2-30 NOT SEEN in 2000 states; the instruction gives another value in 2000
+2-33 NOT SEEN in 2000 states; the instruction gives another value in 1999
+3-3 NOT SEEN in 2000 states; the instruction gives another value in 1375
+3-5 NOT SEEN in 2000 states; the instruction gives another value in 2000
+3-12 NOT SEEN in 2000 states; the instruction gives another value in 754
+3-14 NOT SEEN in 2000 states; the instruction gives another value in 969
+3-18 NOT SEEN in 2000 states; the instruction gives another value in 0
+3-20 NOT SEEN in 2000 states; the instruction gives another value in 2000
+3-24 NOT SEEN in 2000 states; the instruction gives another value in 0
+3-36 SEEN by 1 of 1362 states, first 1361: 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory; the instruction gives another value in 10
+2 of 18 faults seen; 0 times cone.h alone saw one, not counted

@@ -1,6 +1,6 @@
 # Prove più severe per lr10: risultati (25/12/2026)
 
-**Le prove nuove vedono il 97,2 % dei guasti che contano (176 su 181); il traguardo era il 90 %.** Sono 200 guasti mai guardati prima; le prove di prima, sugli stessi, ne vedevano il 79,0 % (143). **lr10 intero passa: 40.000 stati a caso, 0 differenze.** Dei 33 guasti che nessuna prova vedeva, 15 non cambiano niente nel chip e 18 sì; le prove nuove ora ne vedono 17 su 18, ma qualcuno di questi è stato guardato mentre si sceglievano gli stati: conta solo l'esame. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
+**Le prove nuove vedono il 97,2 % dei guasti che contano (176 su 181); il traguardo era il 90 %.** Sono 200 guasti mai guardati prima; le prove di prima, sugli stessi, ne vedevano il 79,0 % (143). **lr10 intero passa: 40.000 stati a caso, 0 differenze.** Dei 33 guasti che nessuna prova vedeva, 15 non cambiano niente nel chip e 18 sì; le prove nuove ora ne vedono 17 su 18, ma tutti e 18 erano fra i guasti usati per scegliere gli stati: conta solo l'esame. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione di chip più veloci di Verilator, a startup di chip. Qui nessun numero di mercato: queste prove servono a non vendere un risultato sbagliato.
 
@@ -21,7 +21,7 @@ Parole: **guasto** = un'istruzione del programma compilato cambiata apposta; **s
 - **la percentuale su lr10 non è misurata allo stesso modo**: lì 20 guasti in tutto, solo per sapere che la prova sa fallire;
 - **un ciclo per volta**: ogni stato si prova per un ciclo. Quello che serve più cicli lo provano i programmi veri di `../lr10-all-cores/`;
 - **un errore uguale nel chip convertito e nel confronto non si vede qui**: il confronto è con il chip in FNX-IR, non con il Verilog. Quello lo fa `../lr10-all-cores/`, con Verilator;
-- **due guasti dell'esame, 11-1 e 12-0, sono "non cambia niente" solo dopo altri tentativi**: il primo risolutore non li ha finiti nei 2 minuti dati a tutti; con più tempo sì, in 2 e in 30 minuti. Contandoli come persi si avrebbe 176 su 183, il 96,2 %: sempre sopra il 90 %;
+- **due guasti dell'esame, 11-1 e 12-0, sono "non cambia niente" solo dopo altri tentativi**: il primo risolutore non li ha finiti nei 2 minuti dati a tutti; con più tempo sì: 11-1 in 2 minuti e 19 secondi, 12-0 in 30 minuti, al terzo tentativo. Contandoli come persi si avrebbe 176 su 183, il 96,2 %: sempre sopra il 90 %;
 - **"cambia qualcosa" è un limite alto**: il risolutore parte da qualunque stato, anche da stati che il chip non avrà mai. Che il chip ci arrivi è stato guardato solo per i 18 vecchi e per i 5 dell'esame non visti (§3).
 
 ## 1. I guasti che nessuna prova vedeva
@@ -35,7 +35,7 @@ Parole: **guasto** = un'istruzione del programma compilato cambiata apposta; **s
 - Quindi le prove di prima ne vedevano 79 su 97, l'**81,4 %**, non il 71 % scritto prima: 15 guasti non si potevano vedere.
 - Il controllo del coordinatore ne aspettava 14 e 19: il guasto 0 del seme 2 era senza risposta, e ora è dimostrato che non cambia niente.
 - Nessuno dei 79 già visti risulta "non cambia niente".
-- **Perché i 18 sfuggivano** (2.000 stati tutti a caso, `old-uniform-states.txt`): in 15 l'istruzione dà spesso un valore diverso, ma la differenza si perde prima di arrivare a un registro. In 1 (3-36) lo dà di rado, 6 stati su 2.000. In 2 (3-18 e 3-24) mai.
+- **Perché i 18 sfuggivano** (2.000 stati tutti a caso con le memorie piene, `unseen-uniform-states.txt`): in 15 l'istruzione dà spesso un valore diverso, ma la differenza si perde quasi sempre prima di arrivare a un registro. In 1 (3-36) lo dà di rado, meno di una volta su 100. In 2 (3-18 e 3-24) mai. Con 2.000 stati così se ne vedono solo 2 (1-8 e 3-36), una volta ciascuno.
 
 ## 2. L'esame: 200 guasti nuovi
 Semi 11, 12, 13 e 14, scritti nel piano. Il modo di fare gli stati e il loro numero (20.000) erano già salvati nel commit `92a8c014` quando sono stati guardati, una volta sola.
@@ -52,7 +52,7 @@ Semi 11, 12, 13 e 14, scritti nel piano. Il modo di fare gli stati e il loro num
 | di cui da tre serie a caso e due programmi | 140 (77,3 %) |
 
 - Con i due programmi veri di `../lr10-all-cores/` insieme agli stati nuovi: 178 su 181 (98,3 %). Per lr10 conta di più il numero dei soli stati.
-- Sui guasti di allenamento, guardati mentre si sceglievano gli stati, il numero è quasi uguale: 175 su 181. Quindi gli stati non sono stati aggiustati solo per loro. Sui vecchi: 96 su 97, ma 7 dei 18 mai visti sono stati guardati anche loro mentre si sceglievano gli stati, quindi questo numero **non vale come esame**.
+- Sui guasti di allenamento, guardati mentre si sceglievano gli stati, il numero è quasi uguale: 175 su 181. Quindi gli stati non sono stati aggiustati solo per loro. Sui vecchi: 96 su 97, ma tutti i vecchi, compresi i 18 mai visti, erano nell'elenco su cui si sono confrontati i modi di fare gli stati, quindi questo numero **non vale come esame**.
 - **Che cosa è cambiato.** Prima: 420 stati per tutti i guasti e altri 2.000 solo per quelli non visti; registri a caso, memorie che partono da zero. Ora: 20.000 stati con le memorie piene; e in ogni stato si sceglie qualche istruzione del chip e si sistemano gli altri valori in modo che il suo risultato arrivi fino a un registro. La regola guarda solo com'è fatto il chip.
 - **Che cosa sfugge ancora:** i 5 riguardano la decodifica delle istruzioni, la coda di prelievo (4) e la moltiplicazione con la virgola (1). Servono molti valori giusti insieme. 4 su 5 li vedono le corse vere con istruzioni a caso (§3).
 
@@ -88,7 +88,7 @@ Due corse, ognuna su quattro macchine gratuite di GitHub: ogni macchina compila 
 
 Il confronto è con il chip **dato** al compilatore, quindi copre anche le sue riscritture. Non si confrontano 12.632 registri e 2 memorie che il compilatore ha tolto perché non arrivano a nessuna uscita: nel programma non ci sono più (`prog.tolti.txt`).
 
-**Il comando unico, pronto per lr10 nella forma finale:** `hard_states.sh`, tre file da cambiare e basta: il programma, il chip dato al compilatore e l'elenco di ciò che il compilatore ha tolto. Se ne manca uno si ferma, non dice "uguale" (`README.md` in `lab/rtl-fpga/unseen-faults/`).
+**Il comando unico, pronto per lr10 nella forma finale:** `hard_states.sh`, tre file da cambiare e basta: il programma, il chip dato al compilatore e l'elenco di ciò che il compilatore ha tolto. Se ne manca uno si ferma, non dice "uguale". Se il compilatore legge qualche memoria un ciclo prima (sul 3x3 lo fa, su lr10 di oggi no) si ferma anche lì: allora si dà il chip riscritto dal compilatore, e le sue riscritture non sono coperte (`README.md` in `lab/rtl-fpga/unseen-faults/`).
 
 ## 5. Le prove sanno fallire
 | Errore messo apposta | Chi se ne accorge |
@@ -125,6 +125,7 @@ Critici, alti, medi e bassi provati, in quest'ordine.
 | 2, codice | `review` completa: 0, 2, 2, 3, **non pulito** | 0, 0, 7, 3, pulito |
 | 3, rilettura delle correzioni | non fatto: solo il revisore | 0, 0, 1, 4, pulito |
 | 4, risultati | `review` completa: 0, 0, 3, 6, pulito | 0, 0, 3, 5, pulito |
-| 5, correzioni e corsa 2 di lr10 | in corso | in corso |
+| 5, correzioni e corsa 2 di lr10 | `review` completa: 0, 0, 1, 3, pulito | 0, 0, 1, 3, pulito |
+| 6, ultime correzioni di testo | non fatto: solo il revisore | in corso |
 
 Ogni rilievo è stato corretto.
