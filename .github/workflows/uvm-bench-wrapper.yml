@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        agents: [1, 2, 4, 8]
+        agents: [2]     # run 3: only the machine of run 2 that failed; the whole list is [1, 2, 4, 8]
     env:
       DEST: /home/runner/strumenti
       FNX_STRUMENTI: /home/runner/strumenti
@@ -36,7 +36,8 @@ jobs:
           python3.11 --version || { sudo add-apt-repository -y ppa:deadsnakes/ppa > /dev/null && sudo apt-get install -y -q python3.11 > /dev/null; }
           python3.11 --version; free -g; nproc
       - name: tools
-        run: bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
+        run: |          # a download can fail for a moment (503 on 25/12): three tries
+          for i in 1 2 3; do bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 && exit 0; tail -5 "$RUNNER_TEMP/tools.log"; sleep 60; done; exit 1
       - name: chips and wrapper (the random comparison is done apart, on the same wrapper)
         run: |
           bash $B/chips.sh "$HOME/w"

@@ -14,3 +14,4 @@ for d in late mem_address mem_data core_port; do echo "$d"; done | HEX=$HEX O=$O
 for d in late mem_address mem_data core_port; do
   echo "$d | $(sed 's/ | walltime [^|]*//' "$O/$d/lines/"*) | $(grep -h '^DEFECT' "$O/$d/logs/"* || echo 'every cycle')"
 done
+echo "side B: $(cat "$O/late/wrapper.txt")"

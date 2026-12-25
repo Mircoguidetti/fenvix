@@ -2,8 +2,8 @@
 //   +MODE=0  every bit random at every cycle, reset in 2% of the cycles
 //   +MODE=1  every bit random, reset only at the start
 //   +MODE=2  the bench answers the requests of the chip as the two buses want: it gives random instructions (loads, stores, atomics,
-//            sums, products; no jumps) on 32 blocks of 64 bytes that the six cores share, 8 for each of 4 places of their caches, so the
-//            cores take blocks from each other and give them back
+//            sums, products; no jumps) on 48 blocks of 64 bytes that the six cores share, 24 for each of 2 places of their caches: more than the
+//            caches of the cores and the L2 can hold there, so blocks go from core to core, back to the L2 and back to memory
 // Inputs change 1 ns after the edge. +CYCLES=n. fault_sel, where there is one, is +FAULT=n and not random.
 `timescale 1ns/1ps
 module tb;
@@ -35,12 +35,12 @@ module tb;
       if (b.put_left == 0) begin b.open = 1; b.left = b.put ? 1 : beats(size); end
     end
   endfunction
-  // one instruction. x2 holds the start of memory, x3 64 to 92 KiB (inside the 128 KiB of the chip), x4 the start of mmio, x5-x8 are x2 + x3;
+  // one instruction. x2 holds the start of memory, x3 32 to 124 KiB (inside the 128 KiB of the chip, after the program), x4 the start of mmio, x5-x8 are x2 + x3;
   // no other instruction writes them. The rest is data
   function automatic bit [31:0] instruction();
     longint unsigned q = next();
     bit [4:0] rd = 5'd9 + 5'(q[20:17]), rs = 5'd9 + 5'(q[24:21]), base = 5'd5 + 5'(q[26:25]);
-    bit [11:0] imm = {4'd0, q[31:27], 3'b0};
+    bit [11:0] imm = {1'b0, {4{q[30]}}, 1'b0, q[29:27], 3'b0};      // the second place is also where fault 3 is
     if (q[46:43] == 0) return q[47] ? {5'd0, q[28:27], rs, 5'd4, 3'd3, q[31:30], 3'd0, 7'h23} : {4'd0, q[31:27], 3'd0, 5'd4, 3'd3, rd, 7'h03};   // on mmio
     case (q[42:40])
       0, 1: return {imm, base, 3'd3, rd, 7'h03};
@@ -59,7 +59,7 @@ module tb;
       32'h8000_0010: {high, low} = {32'h0031_0333, 32'h0031_02b3};       // x5 = x6 = x2 + x3
       32'h8000_0018: {high, low} = {32'h0031_0433, 32'h0031_03b3};       // x7 = x8 = x2 + x3
       default:
-        if (q[41:40] == 0) low = q[42] ? {15'h0, 2'b10, q[45:43], 5'd3, 7'h37} : {7'd0, 5'd3, 5'd2, 3'd0, 5'd5 + 5'(q[47:46]), 7'h33};
+        if (q[40]) low = q[41] ? {15'h0, q[46:45] == 0 ? 2'd2 : q[46:45], q[44:42], 5'd3, 7'h37} : {7'd0, 5'd3, 5'd2, 3'd0, 5'd5 + 5'(q[47:46]), 7'h33};
     endcase
     return {high, low};
   endfunction
