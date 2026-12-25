@@ -1,0 +1,8 @@
+stages 0,1
+stages 2,3
+stages 4,5
+stages 6
+same 3
+small v4 1000 400
+small p2 1000 400
+small lane 1000 400

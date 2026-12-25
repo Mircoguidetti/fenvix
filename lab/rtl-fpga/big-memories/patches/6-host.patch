@@ -41,7 +41,7 @@ index fb848bf5746d25e0854c80fa67fc9a1ee1c735c1..4c500263f324b79fd34853b5620accf2
  int fnx_ready(fnxrt *rt, int or_must_restore);
  /* error returned by the backend: fixes the code, sets the text, and the condition becomes "must load" */
 diff --git a/lab/rtl-fpga/runtime-host/src/program.c b/lab/rtl-fpga/runtime-host/src/program.c
-index ed151c3097a445a5cc0e2c33827d3f6e7ed6525b..46edf4f7ffce515be0f344b664d7bf4b831fd1e2 100644
+index ed151c3097a445a5cc0e2c33827d3f6e7ed6525b..38dd4da2d79921cae5dffe7575ce4acf2f83440e 100644
 --- a/lab/rtl-fpga/runtime-host/src/program.c
 +++ b/lab/rtl-fpga/runtime-host/src/program.c
 @@ -210,19 +210,69 @@ static int inputs(fnxrt *rt, uint32_t o) {
@@ -69,7 +69,7 @@ index ed151c3097a445a5cc0e2c33827d3f6e7ed6525b..46edf4f7ffce515be0f344b664d7bf4b
 +  if (fnx_json_find(D, k, "fpga") || fnx_json_find(D, k, "core") || fnx_json_find(D, k, "base"))
 +    return INVALID("memory %.300s: cut in pieces, and with a place of its own", x->name);
 +  if (field(rt, k, x->name, "w", 1, MAX_WIDTH, &x->w) || field(rt, k, x->name, "parole_per_voce", 1, words16(MAX_WIDTH), &x->wpe) ||
-+      field(rt, k, x->name, "profondita", 1, INT32_MAX, &x->entries) || field(rt, k, x->name, "banco", 1, m->W, &x->bank)) return -1;
++      field(rt, k, x->name, "profondita", 1, INT32_MAX, &x->entries) || field(rt, k, x->name, "banco", 1, 32768, &x->bank)) return -1;
 +  if (x->wpe != words16(x->w)) return INVALID("memory %.300s: %u words per entry, but %u bits want %u", x->name, x->wpe, x->w, words16(x->w));
 +  if (x->bank & (x->bank - 1)) return INVALID("memory %.300s: a bank of %u entries is not a power of 2", x->name, x->bank);
 +  if (X(list).n < 2 || X(list).n != (uint64_t)((x->entries - 1) / x->bank + 1) * x->wpe) return INVALID("memory %.300s: %u pieces are not those of its size", x->name, X(list).n);

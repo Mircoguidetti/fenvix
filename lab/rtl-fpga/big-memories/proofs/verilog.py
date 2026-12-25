@@ -151,8 +151,9 @@ def reference(tree, work, c, cycles):
                 errors.append(f'{x}: {n}: never read after a write: {missing}')
             out.setdefault('reads of a written word, by bank', {})[f'{x} {n}'] = [sum(v for e, v in hits.items() if e // BANK == b) for b in range(-(-depth // BANK))]
         save(os.path.join(here, x + '.trace.json'), tr)
-    if load(os.path.join(here, 'A.trace.json'))['outputs'][0] == load(os.path.join(here, 'B.trace.json'))['outputs'][0] and any(x[2] for x in c.full.values()) and c.name != 'odd_depth':
-        errors.append('at cycle 0 the two images give the same outputs')
+    first = [[load(os.path.join(here, x + '.trace.json'))[k][0] for k in ('outputs', 'registers')] for x in 'AB']
+    if first[0] == first[1] and any(x[2] for x in c.full.values()):
+        errors.append('at cycle 0 the two images give the same outputs and registers')
     return {**out, 'errors': errors}
 
 
