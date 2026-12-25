@@ -1,0 +1,36 @@
+plan,F2,Q2,29.5 days
+plan,F2,R1,100 days or more, or never moves it
+plan,F2,C1,100 days or more, or never moves it
+plan,F2,A3,7.5 days
+plan,F2,GC,100 days or more, or never moves it
+plan,F2,BJ,100 days or more, or never moves it
+plan,F2,U3,100 days or more, or never moves it
+plan,F2,D1,100 days or more, or never moves it
+plan,F2,LC,0.0 days
+plan,P2,Q2,29.5 days
+plan,P2,R1,35.5 days
+plan,P2,C1,35.5 days
+plan,P2,A3,7.5 days
+plan,P2,GC,46.5 days
+plan,P2,BJ,54.0 days
+plan,P2,U3,47.5 days
+plan,P2,D1,47.5 days
+plan,P2,LC,0.0 days
+trouble,F2,Q2,23.5 days
+trouble,F2,R1,100 days or more, or never moves it
+trouble,F2,C1,100 days or more, or never moves it
+trouble,F2,A3,14.0 days
+trouble,F2,GC,100 days or more, or never moves it
+trouble,F2,BJ,100 days or more, or never moves it
+trouble,F2,U3,100 days or more, or never moves it
+trouble,F2,D1,100 days or more, or never moves it
+trouble,F2,LC,0.0 days
+trouble,P2,Q2,23.5 days
+trouble,P2,R1,29.5 days
+trouble,P2,C1,29.5 days
+trouble,P2,A3,14.0 days
+trouble,P2,GC,45.0 days
+trouble,P2,BJ,59.0 days
+trouble,P2,U3,49.0 days
+trouble,P2,D1,82.0 days
+trouble,P2,LC,0.0 days
