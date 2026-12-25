@@ -52,6 +52,10 @@ import glob, re, sys
 code = {f.rpartition('/')[2]: re.sub(r'//[^\n]*|/\*.*?\*/', ' ', open(f).read(), flags=re.S) for f in glob.glob(sys.argv[1] + '/*.*v*')}
 bad = [] if re.search(r'\bexchange_shell\s+u_exchange\s*\(', code.get('fnx_cl_f2.sv', '')) else ['fnx_cl_f2.sv non contiene lo scambio (exchange_shell u_exchange)']
 bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive') if not re.search(rf'\bmodule\s+{m}\b', code.get(m + '.sv', ''))]
+bad += [f'{f} è vuoto o non ha un modulo' for f, x in code.items() if f.endswith(('.sv', '.v')) and not re.search(r'\bmodule\s+\w', x)]
+bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
+bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
+bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
 bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
 print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no')
 sys.exit(bool(bad))

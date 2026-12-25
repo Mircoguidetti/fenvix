@@ -65,6 +65,8 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('SH_DDR come se fosse nostro', ' && ![string match SH_DDR/* $n]', ''),
           ('la memoria pesa sulla v4', '{ return memoria }', '{ return solo_v4 }'),
           ('il numero della memoria non esce', 'set mem [mhz ', 'set mem ? ;# [mhz '),
+          ('la shell sparisce da host', 'tieni PEGGIO $vero', 'tieni PEGGIO $c'),
+          ('i percorsi delle URAM non si cercano', 'REF_NAME =~ SRL* || REF_NAME =~ URAM*}', 'REF_NAME =~ SRL*}'),
           ('una URAM per pezzo, comunque', 'incr uram($k,$p)', 'set uram($k,$p) 1'),
           ('i core sono sempre quelli chiesti', '[array size core]', '4'))
 
@@ -126,6 +128,8 @@ def celle(regs):
         p = atteso(modulo, s)
         for coda in ('_reg', '_reg[3]', '_reg[0]_rep__1', '_reg[1]_srl2', '_reg_0_63_0_7', '_reg_bram_0', '_reg[5]_inv', '_reg[4][7]'):
             out[n + coda] = p
+        if modulo == 'fnx4_core' and s in ('im', 'mem'):
+            out[n + '_reg_uram_0'] = p
         if s in ('stato', 'p_stato', 'fase'):
             capo, _, ultimo = n.rpartition('/')
             for f in ('FSM_onehot_', 'FSM_sequential_'):
@@ -332,8 +336,9 @@ def disegno(pezzo, seme, tcl=TCL):
     percorsi = []
     for a in per:
         for b in per:
-            for _ in range(3):
-                percorsi.append((r.choice(per[a]) + '/C', r.choice(per[b]) + '/D', round(base[classe(a, b)] + r.uniform(0, 3), 3)))
+            for k in range(3):                                  # delle memorie, una volta su tre proprio una cella URAM
+                x, y = (r.choice([n for n in per[p] if '_uram_' in n] if p in MEMORIE and not k else per[p]) for p in (a, b))
+                percorsi.append((x + '/C', y + '/D', round(base[classe(a, b)] + r.uniform(0, 3), 3)))
     cell = tipi(pezzo, r)
     cell |= {n: 'RAMB36E2' for n in {x.rpartition('/')[0] for p in percorsi for x in p[:2]} - set(cell)}
     righe = corri(cell, percorsi, tcl=tcl)
@@ -341,6 +346,19 @@ def disegno(pezzo, seme, tcl=TCL):
     assert not [x for x in righe if 'errore' in x.split('|')[1] or 'IL GENERALE' in x or 'nota' in x or 'non_riconosciuto' in x], righe
     assert sum(x.startswith('FNX|pezzi|') for x in righe) == 1
     return per, cell, percorsi, righe, esito
+
+
+def shell(pezzo, percorsi, tcl=TCL):
+    """un percorso della shell scritto a mano, più lento di tutti: è `host` che lo dice, e nessun altro numero cambia"""
+    cella = {p: next(n for n in pezzo if pezzo[n] == p) for p in ('exchange', 'ponte', 'shell')}
+    numeri = lambda righe: dict(x.split('=') for x in next(r for r in righe if r.startswith('FNX|regola|finale|')).split('|')[3:-1])
+    cell = tipi(pezzo, random.Random(2)) | {x.rpartition('/')[0]: 'FDRE' for p in percorsi for x in p[:2] if '_uram_' not in x}
+    prima = numeri(corri(cell, percorsi, tcl=tcl))
+    for da, a in (('exchange', 'shell'), ('shell', 'exchange'), ('shell', 'ponte'), ('ponte', 'shell'), ('shell', 'shell')):
+        righe = corri(cell, percorsi + [(cella[da] + '/C', cella[a] + '/D', -9.0)], tcl=tcl)
+        dopo = numeri(righe)
+        assert dopo == {**prima, 'host': f'{mhz(-9.0):.1f}'}, (da, a, prima, dopo)
+        assert any(x.startswith('FNX|generale|shell|') and 'slack_ns=-9.000|' in x for x in righe), (da, a)
 
 
 def memorie(pezzo, percorsi, tcl=TCL):
@@ -381,10 +399,12 @@ def main():
     assert len({x[-1] for x in fatti}) == 6
     per, cell, percorsi, righe, _ = fatti[-1]
     print(f'percorsi: 6 disegni a caso, {len(percorsi)} percorsi ciascuno: S, C, i peggiori di ogni pezzo e i conti sono quelli ricalcolati')
+    shell(pezzo, percorsi)
+    print('shell: un percorso suo cambia host e nessun altro numero')
     memorie(pezzo, percorsi)
     print('memorie: core e URAM contati, anche con un core, una memoria dei dati o una del programma in meno')
 
-    # 5. rapporti.tcl rotto apposta: almeno una delle tre prove deve accorgersene, e per un conto sbagliato, non perché il programma si ferma
+    # 5. rapporti.tcl rotto apposta: almeno una delle quattro prove deve accorgersene, e per un conto sbagliato, non perché il programma si ferma
     def rotto(g):
         nome, vecchio, nuovo = g
         with open(TCL) as f:
@@ -393,7 +413,7 @@ def main():
         with tempfile.NamedTemporaryFile('w', suffix='.tcl') as f:
             f.write(testo.replace(vecchio, nuovo))
             f.flush()
-            for prova in (lambda: nomi(pezzo, f.name), lambda: disegno(pezzo, 0, f.name), lambda: memorie(pezzo, percorsi, f.name)):
+            for prova in (lambda: nomi(pezzo, f.name), lambda: disegno(pezzo, 0, f.name), lambda: memorie(pezzo, percorsi, f.name), lambda: shell(pezzo, percorsi, f.name)):
                 try:
                     prova()
                 except AssertionError:

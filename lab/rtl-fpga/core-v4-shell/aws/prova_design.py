@@ -53,6 +53,10 @@ def controlla(moduli):
     nomi = [m.partition('$')[0] for m in moduli]
     male = [f'manca {x}' for x in SCAMBIO if x not in nomi]
     male += ["c'è l'anello di prova"] * ('fnx4_anello' in nomi)
+    # programma e dati di ogni core chiesti nelle URAM, sul circuito e non nel testo
+    core = [x for m, x in moduli.items() if m.startswith('fnx4_core$')]
+    ultra = [sorted(n.rpartition('.')[2] for n, y in x.get('memories', {}).items() if y['attributes'].get('ram_style') == 'ultra') for x in core]
+    male += [f'memorie dei core nelle URAM: {ultra[:1]}'] * (not core or any(x != ['im', 'mem'] for x in ultra))
     # la porta con cui si scrive nel computer la comanda lo scambio, non uno zero
     top = moduli['fnx_cl_f2']
     fili = set(top['ports']['cl_sh_pcim_awvalid']['bits'])
@@ -79,6 +83,7 @@ GUASTI = {                                                      # nome: (che cos
     'il top di prima, senza lo scambio': (lambda d: mette(d, 'fase3/f2/fnx_cl_f2.sv'), 'manca exchange_shell'),
     "tutto il circuito della sintesi del 24/12, con l'anello": (lambda d: mette(d, 'fase3/f2/fnx_cl_f2.sv', 'core-v4-shell/rtl/fnx4_anello.sv', BEFORE + 'fnx4_per_cl.sv', BEFORE + 'fnx4_cl.sv',
                                                                                BEFORE + 'fnx4_core.sv'), "c'è l'anello"),
+    'il core di prima, con le Block RAM': (lambda d: mette(d, BEFORE + 'fnx4_core.sv'), 'memorie dei core'),
     'lo scambio c\'è ma la porta PCIM resta a zero': (lambda d: cambia(d, 'fnx_cl_f2.sv', ".rx_pronto(1'b1), .*);", ".rx_pronto(1'b1), .cl_sh_pcim_awvalid(), .*);\n  assign cl_sh_pcim_awvalid = 1'b0;"), 'PCIM'),
 }
 

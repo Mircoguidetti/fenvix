@@ -217,12 +217,14 @@ pulisci; O=$(AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale
 controlla "$O" "oltre il limite dell'allarme" tetto-lungo; [ $rc = 1 ] || { echo "ERRATO (tetto-lungo): codice $rc"; ok=0; }
 [ -s $T/chiamate.log ] && { echo "ERRATO (tetto-lungo): chiamato aws"; ok=0; }
 # caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
-# blocco), l'involucro vecchio con l'anello, un file dello scambio vuoto. Con i file giusti la stessa copia parte
+# blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
 X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
-for c in giusto top-vecchio riga blocco anello vuoto; do
+for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc; do
   rm -rf $R2/lab; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
   case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
-    anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;; esac
+    anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; ponte) cp $X/cl-v4-exchange/frozen/before/fnx4_cl.sv $R2/$S/rtl/;;
+    core) cp $X/cl-v4-exchange/frozen/before/fnx4_core.sv $R2/lab/rtl-fpga/core-v4/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;;
+    skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;; esac
   pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$R2 bash $QUI/lancia.sh 2>&1); rc=$?
   if [ $c = giusto ]; then controlla "$O" "lo scambio vero c'è, l'anello no" circuito-$c; controlla "$O" "CORSA PARTITA" circuito-$c
   else controlla "$O" "non accendo niente" circuito-$c; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] || { echo "ERRATO (circuito-$c): codice $rc, o chiamato aws"; ok=0; }; fi

@@ -34,6 +34,10 @@ import glob, re, sys
 code = {f.rpartition('/')[2]: re.sub(r'//[^\n]*|/\*.*?\*/', ' ', open(f).read(), flags=re.S) for f in glob.glob(sys.argv[1] + '/*.*v*')}
 bad = [] if re.search(r'\bexchange_shell\s+u_exchange\s*\(', code.get('fnx_cl_f2.sv', '')) else ['fnx_cl_f2.sv non contiene lo scambio (exchange_shell u_exchange)']
 bad += [f'{m}.sv non è fra i file' for m in ('exchange_shell', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive') if not re.search(rf'\bmodule\s+{m}\b', code.get(m + '.sv', ''))]
+bad += [f'{f} è vuoto o non ha un modulo' for f, x in code.items() if f.endswith(('.sv', '.v')) and not re.search(r'\bmodule\s+\w', x)]
+bad += [f'{f} vuoto' for f, x in code.items() if not x.strip()]
+bad += ['fnx4_core.sv non mette programma e dati nelle URAM'] * (len(re.findall(r'ram_style\s*=\s*"ultra"', code.get('fnx4_core.sv', ''))) != 2)
+bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
 bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
 print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no')
 sys.exit(bool(bad))
@@ -206,12 +210,14 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
         (CARTELLE10, CARTELLE, 1),
         # the circuit to be sent is not the one with the exchange: it stops before any call to AWS
         ('# caso 17: raccogli.sh con la macchina già', r'''# caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
-# blocco), l'involucro vecchio con l'anello, un file dello scambio vuoto. Con i file giusti la stessa copia parte
+# blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
 X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
-for c in giusto top-vecchio riga blocco anello vuoto; do
+for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc; do
   rm -rf $R2/lab; (cd $RADICE && tar cf - ''' + CARTELLE + r''') | tar xf - -C $R2
   case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
-    anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;; esac
+    anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; ponte) cp $X/cl-v4-exchange/frozen/before/fnx4_cl.sv $R2/$S/rtl/;;
+    core) cp $X/cl-v4-exchange/frozen/before/fnx4_core.sv $R2/lab/rtl-fpga/core-v4/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;;
+    skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;; esac
   pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$R2 bash $QUI/lancia.sh 2>&1); rc=$?
   if [ $c = giusto ]; then controlla "$O" "lo scambio vero c'è, l'anello no" circuito-$c; controlla "$O" "CORSA PARTITA" circuito-$c
   else controlla "$O" "non accendo niente" circuito-$c; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] || { echo "ERRATO (circuito-$c): codice $rc, o chiamato aws"; ok=0; }; fi

@@ -38,6 +38,8 @@ def sources():
 
 def file(name, faulty=None):
     """the file of the CL with this name; the one in the folder `faulty`, if it is there"""
+    if faulty and not os.path.isdir(faulty):
+        raise SystemExit(f'XCL_RTL: {faulty} is not a folder')         # or the tests would pass on the real circuit, without a word
     path = os.path.join(faulty, name) if faulty else ''
     return path if path and os.path.exists(path) else next(os.path.join(LAB, p) for p, _s, kind in sources() if kind == 'cl' and os.path.basename(p) == name)
 

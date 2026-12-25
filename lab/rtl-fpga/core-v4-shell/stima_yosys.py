@@ -4,7 +4,7 @@ core possono stare, e se una catena di logica è troppo lunga (tempi_yosys.py), 
 Ogni pezzo da solo, con le porte libere (niente viene tolto), poi la somma per 64 core. Il core di oggi si rifà con lo stesso
 lettore (`read_slang`). Controllo per un'altra strada: la CL intera 2 x 2 contro la somma dei suoi pezzi 2 x 2.
 
-Uso: python3 stima_yosys.py [--processi 3]      (scrive risultati/stima-yosys.txt; circa 6 minuti; rc 1 se qualcosa è oltre i limiti)
+Uso: python3 stima_yosys.py [--processi 3]      (scrive risultati/stima-yosys.txt; circa 12 minuti; rc 1 se qualcosa è oltre i limiti)
 """
 import argparse
 import multiprocessing
@@ -45,6 +45,12 @@ PEZZI = {
     'CL intera 2 x 2': (V4, 'fnx_cl', '-GNX=2 -GNY=2', 0, 0),
     'core di oggi': (OGGI, 'fnx_core', '', 0, 0),
 }
+# La stessa CL con un numero diverso nel registro della versione: nessun percorso cambia davvero. Yosys però sceglie le LUT di tutta la CL insieme, e un cambio così sposta
+# un percorso di un altro pezzo anche di un livello intero (24/12: da `u_passo.lv` a `u_passo.ia`, 11 livelli con un numero e 10 con l'altro, 1,05 e 0,98 volte). Quindi una classe è
+# troppo lenta solo se lo è in tutte e due: una catena lunga scritta nel codice c'è sempre (--prova-lenti)
+GEMELLA, NEUTRO = 'CL gemella 2 x 2', ('fnx4_cl.sv', "VERSIONE = 32'd1;", "VERSIONE = 32'd3;")
+LENTA = ('fnx4_passo.sv', '    ia <= ia_n;\n', "    ia <= ia_n ^ AB'((32'(ia_n) * 32'(vcpl)) >> 7);\n")
+PEZZI[GEMELLA] = (*PEZZI['CL intera 2 x 2'], NEUTRO)
 
 
 def yosys(cart, comandi):
@@ -85,12 +91,11 @@ def e_copia(chi):
     return any(re.match(r'u_m\.u_m4\.g_core\[\d+\]\.(k_|g_porta\.r_)', x) for x in chi[1])
 
 
-def sintetizza(cart, file, modulo, par, cambio=None):
-    """b.json e b.stat in `cart`; `cambio`: (file, testo, testo nuovo), per le prove."""
+def sintetizza(cart, file, modulo, par, *cambi):
+    """b.json e b.stat in `cart`; `cambi`: (file, testo, testo nuovo)"""
     for f in file:
         shutil.copy(os.path.join(RADICE, f), cart)
-    if cambio:
-        f, vero, falso = cambio
+    for f, vero, falso in filter(None, cambi):
         testo = open(os.path.join(cart, f)).read()
         assert testo.count(vero) == 1, (f, vero, testo.count(vero))
         with open(os.path.join(cart, f), 'w') as g:
@@ -142,19 +147,49 @@ def prova_larghi(nome):
     return nome, any(x.endswith(atteso) for x in trovati), trovati
 
 
-def pezzo(nome):
-    t0, (file, modulo, par, *_) = time.time(), PEZZI[nome]
+def classi(r):
+    """per ogni valore del filo, il percorso peggiore di ogni classe della regola nella CL intera"""
+    p = prova_rapporti
+    dove = tempi_yosys.pezzo_di(r, [(n.removeprefix(p.PREF), m, s) for n, m, s in p.registri() if n.startswith(p.PREF)], p.atteso, p.TABELLA)
+    tempi = [tempi_yosys.peggiori(r, filo, dove, p.classe) for filo in tempi_yosys.FILI]
+    ignoti = sum(x == 'altro' for x in dove.visti.values())
+    assert ignoti < len(dove.visti) / 100, f'{ignoti} registri di {len(dove.visti)} senza pezzo: {[tempi_yosys.detto(k) for k, x in dove.visti.items() if x == "altro"][:12]}'
+    return tempi
+
+
+def sempre(una, altra):
+    """di ogni classe e di ogni filo il migliore fra le due CL: quello che resta lento lo è in tutte e due"""
+    return [{c: min(a[c], b[c], key=lambda x: x[0]) for c in a} for a, b in zip(una, altra)]
+
+
+def oltre(tempi, metro):
+    """le classi oltre il loro limite, con almeno un valore del filo"""
+    return [c for c, limite in TROPPO.items() if max(t[c][0] / m for t, m in zip(tempi, metro)) > limite]
+
+
+def prova_lenta(cambio):
+    """i percorsi peggiori della CL con quel cambio, o del core di oggi se è None"""
     cart = tempfile.mkdtemp(prefix='stima-yosys-')
     try:
-        sintetizza(cart, file, modulo, par)
+        if cambio is None:
+            sintetizza(cart, OGGI, 'fnx_core', '')
+            r = tempi_yosys.rete(os.path.join(cart, 'b.json'), 'fnx_core')
+            return [tempi_yosys.peggiori(r, filo)[''][0] for filo in tempi_yosys.FILI]
+        sintetizza(cart, V4, 'fnx_cl', '-GNX=2 -GNY=2', *cambio)
+        return classi(tempi_yosys.rete(os.path.join(cart, 'b.json'), 'fnx_cl'))
+    finally:
+        shutil.rmtree(cart, ignore_errors=True)
+
+
+def pezzo(nome):
+    t0, (file, modulo, par, _n8, _n2, *cambi) = time.time(), PEZZI[nome]
+    cart = tempfile.mkdtemp(prefix='stima-yosys-')
+    try:
+        sintetizza(cart, file, modulo, par, *cambi)
         r = tempi_yosys.rete(os.path.join(cart, 'b.json'), modulo)
         tempi = [tempi_yosys.peggiori(r, filo).get('') for filo in tempi_yosys.FILI]
         if modulo == 'fnx_cl':                                  # la CL intera: il peggiore di ogni classe della regola
-            p = prova_rapporti
-            dove = tempi_yosys.pezzo_di(r, [(n.removeprefix(p.PREF), m, s) for n, m, s in p.registri() if n.startswith(p.PREF)], p.atteso, p.TABELLA)
-            tempi += [tempi_yosys.peggiori(r, filo, dove, p.classe) for filo in tempi_yosys.FILI]
-            ignoti = sum(x == 'altro' for x in dove.visti.values())
-            assert ignoti < len(dove.visti) / 100, f'{ignoti} registri di {len(dove.visti)} senza pezzo: {[tempi_yosys.detto(k) for k, x in dove.visti.items() if x == "altro"][:12]}'
+            tempi += classi(r)
             tempi.append(larghi(cart, r))
         c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', open(os.path.join(cart, 'b.stat')).read(), re.M)}
     finally:
@@ -174,15 +209,22 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--processi', type=int, default=3)
     a.add_argument('--prova-larghi', action='store_true', help='mette dei fili larghi apposta: la ricerca deve trovarli')
+    a.add_argument('--prova-lenti', action='store_true', help='allunga apposta un percorso: deve risultare troppo lento in tutte e due le CL')
     a = a.parse_args()
     check_guard()
+    if a.prova_lenti:
+        with multiprocessing.get_context('fork').Pool(a.processi) as pool:
+            una, altra, metro = pool.map(prova_lenta, ((LENTA,), (LENTA, NEUTRO), None), chunksize=1)
+        lente = oltre(sempre(una, altra), metro)
+        print(f'{"trovato" if lente == ["solo_v4"] else "NON TROVATO"}: una moltiplicazione in più nel passo: troppo lenti {lente}, ' + ' '.join(f'{x["solo_v4"][0] / m:.2f}' for x, m in zip(sempre(una, altra), metro)))
+        sys.exit(lente != ['solo_v4'])
     if a.prova_larghi:
         with multiprocessing.get_context('fork').Pool(a.processi) as pool:
             esiti = pool.map(prova_larghi, APPOSTA, chunksize=1)
         for nome, trovato, elenco in esiti:
             print(f'{"trovato" if trovato else "NON TROVATO"}: {nome} ({", ".join(elenco) or "niente"})')
         sys.exit(not all(x[1] for x in esiti))
-    ordine = sorted(PEZZI, key=lambda n: ('intera' not in n, '8 x 8' not in n))
+    ordine = sorted(PEZZI, key=lambda n: (' 2 x 2' not in n or 'CL' not in n, '8 x 8' not in n))
     with multiprocessing.get_context('fork').Pool(a.processi) as pool:
         ris = {n: (v, s, t) for n, v, t, s in pool.imap_unordered(pezzo, ordine, chunksize=1)}
     righe = [f'# {subprocess.run([YOSYS, "-V"], capture_output=True, text=True).stdout.split(" (")[0]}, read_slang, synth_xilinx -flatten -family xcup. '
@@ -219,11 +261,15 @@ if __name__ == '__main__':
               f'# Limiti: {TROPPO["scambio"]:.2f} volte; {TROPPO["solo_v4"]:.2f} per quello che ha solo la v4. host e memoria non contano (piano §4).',
               f'{"pezzo da solo":18s}{capo}  livelli  da -> a']
     for n in PEZZI:
-        righe.append(riga_tempi(n, ris[n][2][:3], 99 if 'intera' in n else TROPPO['scambio']) if ris[n][2][0] else
+        righe.append(riga_tempi(n, ris[n][2][:3], 99 if 'CL' in n else TROPPO['scambio']) if ris[n][2][0] else
                      f'{n:18s}  tutti i percorsi entrano da un altro pezzo: vedi la CL intera')
-    righe += ['', f'{"classe, CL 2 x 2":18s}{capo}  livelli  da -> a']
-    for c in ('solo_v4', 'scambio', 'oggi', 'memoria', 'host'):
-        righe.append(riga_tempi(c, [x[c] for x in ris['CL intera 2 x 2'][2][3:6]], TROPPO.get(c, 99)))
+    una, altra = (ris[n][2][3:6] for n in ('CL intera 2 x 2', GEMELLA))
+    for nome, tempi in (('CL 2 x 2', una), ('CL gemella', altra)):
+        righe += ['', f'{"classe, " + nome:18s}{capo}  livelli  da -> a']
+        righe += [riga_tempi(c, [x[c] for x in tempi], 99) for c in ('solo_v4', 'scambio', 'oggi', 'memoria', 'host')]
+    righe += ['# La gemella è la stessa CL con un altro numero nel registro della versione: quello che cambia fra le due tabelle lo sceglie Yosys, non il codice.',
+              '# Una classe è troppo lenta se è oltre il suo limite in tutte e due.']
+    lente += oltre(sempre(una, altra), metro)
     righe += [f'TROPPO LENTI: {", ".join(lente)}' if lente else 'niente oltre i limiti']
     andata, ritorno, lunga, senza, entra = ris['CL intera 2 x 2'][2][6]
     # la tabella dell'ALU e i contatori di un core si leggono con la stessa logica in tutti i core, sugli stessi indirizzi: Yosys ne fa una

@@ -102,6 +102,8 @@ SOTTO_NOTE = ('se il percorso peggiore solo v4 va dalla consegna alle cassette, 
 HOST_NOTE = "il più lento di tutti è la porta dell'host: Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero"
 MEMORY_FIRST = ('prima si corregge la memoria nelle URAM, che va meno del 95 % del clock della B: prima di pagare un\'altra sintesi e prima del resto del circuito. Non entra '
                 'nella regola e non è un motivo per passare alla B')
+MEMORY_B = ('la memoria nelle URAM va meno del 95 % del clock della B, e la tabella non prevede questo caso insieme al passaggio alla B: prima di cambiare strada e prima di pagare '
+            'un\'altra sintesi decide Claude con gstack')
 MEMORY_NOTE = 'il pezzo più lento di tutti è la memoria nelle URAM'
 SCAMBIO_LENTO = ('raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Proposta: si tiene la v4, si corregge prima quel pezzo, che '
                  'servirebbe anche alla B, insieme al peggiore solo v4, e si rifà il conto con la sintesi dopo')
@@ -143,7 +145,7 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None):
     elif host_slowest:
         r.append(HOST_NOTE)
     if memoria is not None and min(Fraction(str(memoria)), TETTO) < SOGLIA * min(*(Fraction(str(x)) for x in (oggi, scambio)), TETTO):
-        r.append(MEMORY_FIRST)
+        r.append(MEMORY_B if 'strada B' in next_step(e, host_slowest, repeats) else MEMORY_FIRST)
     if e == INCERTO:
         r += ['proposta: ' + x for x in proposals(*n)]
     if e == SOTTO:
@@ -398,6 +400,12 @@ def prova():
                              ((230, 230, 230, 240, 0, 225), ['V4: ', MEMORY_NOTE, '225 MHz'], [MEMORY_FIRST]), ((230, 230, 230, 240, 0, 260), ['230 MHz'], [MEMORY_FIRST, MEMORY_NOTE])]:
         t = '\n'.join(risposta(*n))
         assert all(y in t for y in dentro) and not any(y in t for y in fuori), (n, t)
+    # with a step that goes to road B it must not say the opposite two lines below
+    for *n, k, m in itertools.product(range(100, 291, 38), range(100, 291, 38), range(100, 291, 38), range(100, 291, 38), range(3), range(100, 291, 38)):
+        b = risposta(*n, k, m)
+        slow, to_b = 20 * min(m, 250) < 19 * min(n[1], n[2], 250), 'strada B' in b[1]
+        assert (MEMORY_FIRST in b, MEMORY_B in b) == (slow and not to_b, slow and to_b), (n, k, m, b)
+    assert MEMORY_B in risposta(130, 200, 210, 150, 1, 110) and MEMORY_FIRST in risposta(130, 200, 210, 150, 0, 110)
     out = subprocess.run([sys.executable, os.path.abspath(__file__), '130', '200', '210', '120', '1', 'memoria=110'], capture_output=True, text=True, check=True).stdout
     assert out.strip() == '\n'.join(risposta(130, 200, 210, 120, 1, 110)), out
     out = subprocess.run([sys.executable, os.path.abspath(__file__), '130', '200', '210', '120', '1'], capture_output=True, text=True, check=True).stdout

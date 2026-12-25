@@ -7,7 +7,7 @@ Il core v4 (`../core-v4`) dentro la CL della fase 3, per sapere da Vivado quanto
 | --- | --- |
 | `rtl/fnx_cl_f2.sv` | il top per la shell F2, scritto a mano: il ponte con la macchina, e lo scambio fra le FPGA (`../exchange-shell`, `../scambio-pcim`) sulla porta PCIM |
 | `rtl/fnx4_per_cl.sv` | un modulo `fnx_macchina` con dentro la macchina v4 e le porte per lo scambio; risponde all'host 7 cicli dopo |
-| `rtl/fnx4_cl.sv` | il ponte di `fase3/rtl/fnx_cl.sv` con le letture chieste in fila, i pezzi della memoria nelle URAM e il reset dei soli core. Lo fa `fai_ponte.py`: non si cambia a mano |
+| `rtl/fnx4_cl.sv` | il ponte di `fase3/rtl/fnx_cl.sv` con le letture chieste in fila, le porte per lo scambio e le misure, e il reset dei soli core. Lo fa `fai_ponte.py`: non si cambia a mano |
 | `rtl/fnx4_anello.sv` | **non è più nel circuito.** Rimandava alla macchina le righe e i crediti che mandava; lo leggono ancora le prove che confrontano il circuito con quello di prima |
 | `sorgenti.txt` | l'elenco dei file, uno solo per tutti gli strumenti |
 | `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh` e `rapporti.tcl`. Prima di accendere la macchina `lancia.sh` guarda il circuito che sta per spedire: se non ha dentro lo scambio si ferma |
@@ -32,7 +32,8 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto | 5 min |
 | `python3 regola.py --prova` | la regola | 1 s |
 | `python3 equivalenze.py` | la logica riscritta ad albero nel core è uguale a prima, per tutti gli ingressi | 5 s |
-| `python3 stima_yosys.py` | area, percorso peggiore di ogni pezzo e di ogni classe, e nessun registro collegato a tutti i core (`tempi_yosys.py`) | 6-9 min |
+| `python3 stima_yosys.py` | area, percorso peggiore di ogni pezzo e di ogni classe, e nessun registro collegato a tutti i core (`tempi_yosys.py`) | 10-13 min |
+| `python3 stima_yosys.py --prova-lenti` | un percorso allungato apposta risulta troppo lento | 6 min |
 | `python3 stima_yosys.py --prova-larghi` | la ricerca dei registri collegati a tutti i core ne trova cinque messi apposta | 9 min |
 
 ## Lancio e raccolta (li fa Mirco, in AWS CloudShell; costi e tempi nel piano, §5)
