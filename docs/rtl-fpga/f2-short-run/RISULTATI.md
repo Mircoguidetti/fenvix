@@ -72,7 +72,7 @@ Ogni giro: skill gstack `review` completa e un revisore esterno nuovo, che ricev
 | 2 | revisore esterno | 0 / 1 / 2 / 2 | non pulito | corretti tutti |
 | 3 | gstack | 0 / 0 / 0 / 2 | **pulito** | corretti tutti |
 | 3 | revisore esterno | 0 / 0 / 0 / 3 | **pulito** | corretti tutti |
-| rilettura delle ultime correzioni | revisore esterno nuovo | @@RILETTURA@@ | | |
+| rilettura delle ultime correzioni | revisore esterno nuovo | 0 / 0 / 0 / 1 | **pulito** | salvate di nuovo le uscite delle prove |
 
 I revisori dei giri 1 e 2 hanno trovato sempre sequenze nel tempo che le prove non avevano (spegnimento lento, ritorno dopo un'ora, due pagine insieme). Perciò l'AWS finto adesso spegne le macchine in qualche minuto e le dimentica dopo un'ora, e una prova automatica chiude la pagina a ogni chiamata dei due comandi.
 

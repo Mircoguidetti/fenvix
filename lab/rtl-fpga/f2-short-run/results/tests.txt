@@ -51,7 +51,7 @@ ok    collect_after_the_end
 ok    collect_unknown_machine
 ok    collect_stubborn_machine
 ok    collect_other_cloudshell
-ok    static: steps at their maximum 102 min of 120
+ok    static: steps at their maximum 109 min of 120
 ok    user_data_size: 3227 bytes of 16384
 ok    compare
 ok    network_real_sdk
