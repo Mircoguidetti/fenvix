@@ -99,13 +99,17 @@ class Bench:
         # the modules of the chip: from the top one, without the instances that a bind of the bench has added
         text, places = expand([*chip, *bench], options)
         # Verilator finds some files by itself (-y): after the others, with their macros
-        self.library = {f for f in map(os.path.realpath, self.files.values()) if os.path.isfile(f) and not os.path.basename(f).startswith('verilated_std')} - {f for f, _n in places}
-        if self.library:
+        more = {f for f in map(os.path.realpath, self.files.values()) if os.path.isfile(f) and not os.path.basename(f).startswith('verilated_std')}
+        more -= {f for f, _n in places}
+        if more:
             try:
-                text, places = expand([*chip, *bench, *sorted(self.library)], options)
-                self.library -= {f for f, _n in places}
+                text, places = expand([*chip, *bench, *sorted(more)], options)
             except BindError:
-                pass
+                pass            # `in_bind` looks at their text without the macros
+        self.sources, self.expansion = {}, {}
+        for x, at in zip(text.split('\n'), places):
+            if at[0] not in self.chip_files:
+                self.expansion[at] = self.expansion.get(at, '') + ' ' + x
         self.statements = {}        # the `bind` statements after the macros, by the lines of the source where they are
         for x in re.finditer(r'\bbind\b[^;]*;', text):
             first = text.count('\n', 0, x.start())
@@ -119,7 +123,7 @@ class Bench:
             self.chip[m['addr']] = m
             for c in inside(m):
                 if c.get('type') == 'CELL':
-                    if self.place(c)[0] in self.chip_files or not self.in_bind(c):
+                    if self.place(c)[0] in self.chip_files or not self.in_bind(m, c):
                         if c.get('modp') in self.modules:
                             todo.append(self.modules[c['modp']])
                     else:
@@ -141,10 +145,30 @@ class Bench:
         line, column = start.split(':')
         return os.path.realpath(self.files[f]), int(line), int(column)
 
-    def in_bind(self, cell):
-        """the instance is in a `bind`. If not it is of the chip, in a file that Verilator has found by itself (-y, `include)"""
-        f, line, _column = self.place(cell)
-        return f in self.library or any(cell['origName'] in x for x in self.statements.get((f, line), ()))      # a file not read: `statement` stops
+    def source(self, f):
+        """-> (the lines of the file without comments and strings, the lines where a module ends)"""
+        if f not in self.sources:
+            text = plain(open(f, encoding='latin-1').read())
+            ends = [text.count('\n', 0, x.start()) + 1 for x in re.finditer(r'\bend(?:module|interface|program)\b', text)]
+            self.sources[f] = text.split('\n'), ends
+        return self.sources[f]
+
+    def in_bind(self, m, cell):
+        """the instance in the module m is of a `bind`. The text after the macros says it, if the instance is there. If not (a file that is
+        read in another order has other macros) it is of the chip only between the start and the end of m, or in a file that is a piece of
+        it (`include) with no `bind` and no macro there. In doubt it is a bind, and `statement` stops"""
+        f, line, column = self.place(cell)
+        if any(cell['origName'] in x for x in self.statements.get((f, line), ())):
+            return True
+        if re.search(rf'(?<![\w$]){re.escape(cell["origName"])}(?![\w$])', self.expansion.get((f, line), '')):
+            return False
+        lines, ends = self.source(f)
+        g, first, _c = self.place(m)
+        end = next((x for x in ends if x >= first), 0) if g == f else 0
+        if first <= line < end or line == end and not re.search(r'\bbind\b', lines[line - 1]):
+            return False
+        before = '\n'.join(lines[max(0, line - 200):line - 1] + [lines[line - 1][:column - 1]])
+        return '`' in lines[line - 1] or re.search(r'\bbind\b', lines[line - 1]) is not None or re.search(r'\bbind\b[^;]*$', before) is not None
 
     def name(self, cell):
         """the name of its module in the text: `sized`, not `sized__W8`"""

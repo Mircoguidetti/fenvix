@@ -97,11 +97,11 @@ def main():
     lib = os.path.join(a.work, 'lib')       # the chip in two files, and Verilator finds the second one
     os.makedirs(lib, exist_ok=True)
     text = open(chip).read().split('\n')
-    inner = [y.replace('; always', '; leaf l(clk); always', 1) + ' module leaf(input clk); endmodule' for y in text if y.startswith('module sub')]
-    for f, x in (('sub.sv', inner), ('top.sv', [y for y in text if not y.startswith('module sub')])):
+    inner = ['`define LEAF(NAME) leaf NAME(clk);'] + [y.replace('; always', ';\n`include "piece.svh"\n always', 1) + ' module leaf(input clk); endmodule' for y in text if y.startswith('module sub')]
+    for f, x in (('sub.sv', inner), ('piece.svh', ['`LEAF(l)']), ('top.sv', [y for y in text if not y.startswith('module sub')])):
         with open(os.path.join(lib, f), 'w') as fh:
             fh.write('\n'.join(x) + '\n')
-    parts = LB.run('chip', [os.path.join(lib, 'top.sv')], [tb], 'tb', ['-y', lib], os.path.join(a.work, 'parts'), sv)
+    parts = LB.run('chip', [os.path.join(lib, 'top.sv')], [tb], 'tb', ['-y', lib, f'-I{lib}'], os.path.join(a.work, 'parts'), sv)
     whole = open(os.path.join(new, 'binds.txt')).read().split('\n')
     check([x for x in parts if not x.startswith('USE')] == [x for x in whole if x and not x.startswith('USE')], 'the same list for a chip with a file that Verilator finds')
     # binds in a file that the chip includes too, and in one that only the options name; a chip with `__` in its name
@@ -111,16 +111,18 @@ def main():
                  ('more.sv', 'bind my__chip far m(.clk(clk), .x(q));\n'),
                  ('far.sv', 'module far(input clk, input [7:0] x); in_far: assert property (@(posedge clk) x != 8\'h12); endmodule\n'
                             '`define IN(NAME) bind my__chip far NAME(.clk(clk), .x(y));\n`ifdef IN_MACRO\n`IN(two)\n`else\n'
-                            'bind my__chip far two(.clk(clk), .x(y));\n`endif\n'), ('more.f', os.path.join(lib, 'more.sv') + '\n'),
+                            '`define ON\n`include "a_guarded.svh"\n`endif\n'),
+                 # it comes before far.sv in the order of the names, without ON: the text after the macros has not its bind
+                 ('a_guarded.svh', '`ifndef GUARD\n`define GUARD\n`ifdef ON\nbind my__chip far two(.clk(clk), .x(y));\n`endif\n`endif\n'), ('more.f', os.path.join(lib, 'more.sv') + '\n'),
                  ('tb.sv', '`define BENCH\n`include "both.svh"\nmodule tb; reg clk = 0, rst = 1; reg [7:0] d = 0; wire [7:0] q, y; wire even;\n'
                            '  my__chip dut(clk, rst, d, q, y, even);\nendmodule\n')):
         with open(os.path.join(lib, f), 'w') as fh:
             fh.write(x)
     args = 'my__chip', [os.path.join(lib, 'my.sv')], [os.path.join(lib, 'tb.sv')], 'tb'
-    both = LB.run(*args, ['-y', lib, '-f', os.path.join(lib, 'more.f')], os.path.join(a.work, 'both'))
-    check([x.split()[0] for x in both] == ['REMOVED', 'assert', 'KEPT', 'assert', 'KEPT', 'assert', 'USE', 'NOT'], f'binds in files that are not only of the bench: {len(both)} lines')
+    both = LB.run(*args, ['-y', lib, f'-I{lib}', '-f', os.path.join(lib, 'more.f')], os.path.join(a.work, 'both'))
+    check([x.split()[0] for x in both] == ['KEPT', 'assert', 'REMOVED', 'assert', 'KEPT', 'assert', 'USE', 'NOT'], f'binds in files that are not only of the bench: {len(both)} lines')
     try:
-        LB.run(*args, ['-DIN_MACRO', '-y', lib, '-f', os.path.join(lib, 'more.f')], os.path.join(a.work, 'both_macro'))
+        LB.run(*args, ['-DIN_MACRO', '-y', lib, f'-I{lib}', '-f', os.path.join(lib, 'more.f')], os.path.join(a.work, 'both_macro'))
         check(False, 'a bind in a macro of a library stops')
     except LB.BindError as e:
         check('comes from a macro' in str(e), f'a bind in a macro of a library stops: {e}')
