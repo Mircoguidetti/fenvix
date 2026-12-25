@@ -40,7 +40,7 @@ Each program says at its top what it does and exits with 1 if something is wrong
    the models of 3.
 4. `memory-images/proofs/faults.py` looks for five lines that changes 3 and 5 write again: `ported/memory-images-faults.patch` puts the new ones.
 5. After 1, 2, 3 and 5 the lane compiler wants its proofs again and `python sources.py write`. `coverage_check.py mutants` of `compilatore-v4` (`fronte`, `compila4`, `controlla4`) was run with change 2 on 73e28dc2 (2,336 faults, `today-mutants` of `github/run.sh`): the two that change 2 hid have a test now;
-   one is not seen without these changes either (`Opzioni.__init__`, the 9 decimals of `row_cost`).
+   one is not seen without these changes either (`Opzioni.__init__`, the limit of the decimals of `row_cost` moved from 10^9 to 11^9).
 
 | Patch | Owner | Proof, and what it must say |
 | --- | --- | --- |

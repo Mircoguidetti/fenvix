@@ -13,7 +13,7 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 - memorie più grandi di quello che sta in **una** FPGA: tutti i pezzi di una memoria stanno insieme, e se i core con memoria non bastano il compilatore si ferma con un messaggio;
 - la corsia con più di una FPGA: nessun compilatore la scrive ancora;
 - una FPGA sola di un programma con una memoria tagliata (`esegui.py --fpga` del compilatore): si ferma, non è adattata. Il programma intero gira;
-- un guasto del compilatore non lo vede nessuna prova, né prima né dopo le mie modifiche: il limite di 9 cifre decimali del costo di una riga (`--row-cost`, in `Opzioni`). Non è una riga mia: lo dico al suo padrone qui, non l'ho cambiato.
+- un guasto del compilatore non lo vede nessuna prova, né prima né dopo le mie modifiche: il limite dei decimali di `--row-cost` spostato di poco, da 10⁹ a 11⁹ (se il limite si toglie, `test_batches.py` lo vede). Basterebbe provare un costo di 0,0000000005. Non è una riga mia: è scritto qui per il suo padrone, non l'ho cambiata.
 
 ## Le prove
 | # | Prova | Risultato |
@@ -31,7 +31,7 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 | 6 | circuiti senza memorie grandi, prima e dopo, byte per byte, in 9 strade | 1.130 circuiti del traduttore, 1.042 si traducono, 31 con un'immagine: 0 diversi, compresi i rifiuti; l'unico con una memoria grande è contato a parte |
 | 6b | le prove che le cartelle toccate, e le principali che le usano, hanno già: quelle veloci dopo ognuna delle sei modifiche (`stages.py`), 71 prima e dopo, e altre 4 che esistono solo sul ramo comune del 25/12 (`every_test.py`; le altre che hanno il nome di una prova sono scritte lì, con il motivo) | nessuna ha smesso di passare: 71 su 71 sui file del commit c63cefc3, 75 su 75 sul ramo comune del mattino del 25/12 (73 su GitHub Actions, run 51768509395; quattro qui, due delle quali rifatte con più circuiti perché con pochi si fermano da sole, prima e dopo). Dentro ci sono i 216 casi del guscio UVM: 216 come attesi. I guasti del compilatore già scritti (`prove.py guasti`) sono tutti visti |
 | 6c | un guasto alla volta in ogni riga nuova, visto dalle prove che restano ai padroni (`owners_faults.py`) | sul compilatore di oggi 93 righe rotte: 87 viste, 6 che non cambiano il risultato, scritte in `mutants.txt`; corsia 10 su 10; host 255: 245 visti, 3 che non fanno finire la prova, 1 che non si compila, 6 che non cambiano il risultato, scritti in `known-faults.txt`; nessuno sfuggito |
-| 6d | un guasto alla volta in **ogni** riga dei tre file del compilatore che ho toccato (`fronte`, `compila4`, `controlla4`), anche nelle righe vecchie, su GitHub Actions (`coverage_check.py mutants`, run 51768509395) | 2.336 guasti, 2.333 visti. Dei 3 sfuggiti, 2 li vedeva una prova di prima che avevo adattato: due prove nuove nella modifica 2 li vedono di nuovo, provato. Il terzo sfuggiva già prima (scritto sopra) |
+| 6d | un guasto alla volta in **ogni** riga dei tre file del compilatore che ho toccato (`fronte`, `compila4`, `controlla4`), anche nelle righe vecchie, su GitHub Actions (`coverage_check.py mutants`, run 51768509395) | 2.336 guasti, 2.333 visti; altri 104, che il padrone ha già elencato in `mutants.txt` con il motivo, non sono stati provati. Dei 3 sfuggiti, 2 li vedeva una prova di prima che avevo adattato: due prove nuove nella modifica 2 li vedono di nuovo, provato. Il terzo sfuggiva già prima (scritto sopra) |
 | 7 | guasti messi apposta, uno alla volta: pezzo sbagliato, confine spostato di uno, immagine nel pezzo accanto, bit alto perso, fetta scambiata, abilitazione persa | 35 guasti, 35 visti per il motivo giusto |
 | 8 | le modifiche una dopo l'altra: a ogni tappa una memoria grande o dà i valori di Verilator o si ferma | 6 tappe, 84 prove, 0 valori sbagliati. **La 2 e la 3 vanno nello stesso commit:** con la 2 da sola due prove del compilatore si fermano, perché girano sui modelli della 3 |
 
@@ -74,7 +74,7 @@ Sei modifiche in `lab/rtl-fpga/big-memories/patches/`, da applicare in ordine **
 **Come sta oggi** (`graft_check.sh`, 25/12 pomeriggio, ramo comune 121dcd01: compilatore con i lotti, prime tre modifiche delle memorie da file, innesto dei 324 core):
 - **l'ordine:** le mie vanno dopo l'innesto B delle memorie da file (la 4, la 5, la 6 e `host-v4.patch`, tutto insieme: `PASSAGGIO.md`), e B aspetta il programma host. Prima di B non si innesta niente;
 - in copia, dopo la 4, la 5 e la 6, le mie entrano tutte e sei. La 1 e la 2 sono riscritte per il ramo di oggi, in `ported/`; le altre quattro sono quelle di `patches/`. Che entrino anche con `host-v4.patch` l'ha provato il revisore dell'ottavo giro. I due rami ancora in corso (traduttore, programma host) non vanno in conflitto per causa loro;
-- i valori li ho rifatti sul ramo comune del mattino (73e28dc2): 55 programmi contro Verilator, UVM, host, core v4 e vecchi lettori (50 passi), 200 circuiti a caso della corsia: 0 sbagliati. Su 121dcd01 ho rifatto un campione: il circuito da 131.072 × 76 bit contro Verilator (compilatore v4 con 2 FPGA, corsia con 1), il modello del core v4 su due circuiti, @TODAY@;
+- i valori li ho rifatti sul ramo comune del mattino (73e28dc2): 55 programmi contro Verilator, UVM, host, core v4 e vecchi lettori (50 passi), 200 circuiti a caso della corsia: 0 sbagliati. Su 121dcd01 ho rifatto un campione: il circuito da 131.072 × 76 bit contro Verilator (compilatore v4 con 2 FPGA, corsia con 1), il modello del core v4 su due circuiti, e sei prove dei padroni prima e dopo, quelle che toccano i file cambiati dai 324 core (`prove4.py`, `prove_modello.py`, `guasti_v4.py`, `prove_v5.py`, `test_batches.py`, `prova_x.sh`): 0 sbagliati, nessuna ha smesso di passare;
 - la 7 delle memorie da file (il traduttore) non entra ancora, per conto suo: è già noto al suo thread. Senza la 7 le memorie grandi **senza** immagine funzionano lo stesso.
 
 ## Revisione
@@ -90,5 +90,6 @@ Tutto in [gstack/03-review.md](gstack/03-review.md). Skill gstack `review` compl
 | 6 | 0 / 0 / 1 / 1 | pulito |
 | 7 | 0 / 0 / 0 / 4 | pulito |
 | 8 | 0 / 0 / 0 / 4 | pulito |
+| 9 | 0 / 0 / 0 / 2 | pulito |
 
 Nessun giro ha trovato un valore sbagliato. Deciso da Claude, da rivedere: la forma del taglio (fette da 16 bit, poi banchi) e il taglio **dopo** le letture anticipate.

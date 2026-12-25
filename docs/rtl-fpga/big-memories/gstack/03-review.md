@@ -15,6 +15,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 6 | revisore esterno F | 0 / 0 / 1 / 1 | **pulito**; corretti tutti |
 | 7 | revisore esterno G | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
 | 8 | revisore esterno H | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
+| 9 | revisore esterno I | 0 / 0 / 0 / 2 | **pulito**; corretti tutti |
 
 Nessun giro ha trovato un valore sbagliato.
 
@@ -96,9 +97,14 @@ Intanto le modifiche 1, 2 e 3 delle memorie da file sono entrate nel ramo comune
 4. Un segnaposto rimasto in due documenti. **Tolto.**
 
 ## Trovato dalle prove dopo il giro 8
-Su GitHub sono finiti i guasti in ogni riga di `fronte`, `compila4` e `controlla4` (2.336), anche in quelle che non ho toccato: 3 non visti.
+Su GitHub sono finiti i guasti in ogni riga di `fronte`, `compila4` e `controlla4` (2.336, più 104 già elencati dal padrone, non provati), anche in quelle che non ho toccato: 3 non visti.
 1. MEDIO: `fronte.prepara`, l'ultima FPGA lasciata fuori quando si decide se cercare un'altra divisione. Prima si vedeva, con la mia prova adattata no. **Corretto:** la prova mette la memoria prima in una FPGA e poi nell'altra.
 2. MEDIO: `compila_su_disco`, il nome del processo nell'errore. Prima lo vedeva `golden`, con una memoria troppo grande che ora si compila. **Corretto:** la prova usa una divisione, che il compilatore non sa fare.
-3. Il limite di 9 decimali di `--row-cost`: non visto neanche senza le mie modifiche (provato). È scritto nei risultati.
+3. Il limite dei decimali di `--row-cost` spostato da 10⁹ a 11⁹: non visto neanche senza le mie modifiche (provato). È scritto nei risultati.
 
 `owners_faults.py` rompe solo le righe nuove e questi due non li poteva vedere: per questo la prova intera è servita, ed è nella riga 6d.
+
+## Giro 9
+**Revisore I**, sulle due prove nuove, su `graft_check.sh` e su tutto il documento dei risultati. Le due prove vedono i due guasti e passano senza guasti; nessun altro guasto perso fra quelli che vedevano le prove adattate. Due bassi, sulle parole:
+1. La riga 6d non diceva dei 104 guasti già elencati dal padrone e non provati. **Corretto.**
+2. Il limite dei decimali di `--row-cost` una prova ce l'ha: non si vede solo se si sposta di poco. **Corretto.**
