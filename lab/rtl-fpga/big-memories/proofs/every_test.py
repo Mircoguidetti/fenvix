@@ -29,7 +29,7 @@ TESTS += [('corsia-v4', 'prove_v5.py --veloce --processi 2'), ('corsia-v4', 'gua
 TESTS += [('core-v4', 'prove_modello.py'), ('core-v4', 'prove4.py --veloce --processi 2'), ('g1-g2', 'prova_nomi.py NEW'), ('g1-g2', 'prova_largo.sh NEW'), ('g1-g2', 'prova_x.sh NEW'),
           ('g1-g2', 'prova_segno.sh NEW')]
 TESTS += [('lane-compiler', 'tests.py')] + [('lane-compiler', f'proofs.py {p} --processes 2 --count {n}') for p, n in (('p1', 60), ('p2', 60), ('p3', 40), ('p5', 40), ('p6', 40), ('p9', 8))]
-TESTS += [('fase3/banco', f'test_{x}.py') for x in ('dirette', 'caso', 'n1', 'cl')] + [('fase3a/pacchi', 'prova_pacchi.py'), ('fase3a/pacchi', 'mutanti_pacchi.py 40')]
+TESTS += [('fase3/banco', f'test_{x}.py') for x in ('dirette', 'caso', 'n1', 'cl')] + [('fase3a/pacchi', 'prova_pacchi.py'), ('fase3a/pacchi', 'mutanti_pacchi.py')]
 TESTS += [('fase2/compilatore', 'test/piegature_raggiunte.py')]
 TESTS += [('g1-g2', 'prova_largo_piu.sh NEW'), ('g1-g2', 'prova_semi.py chip/largo.v largo 6'), ('g1-g2', 'prova_vecchio.sh NEW')]
 ONLY_TODAY = [(V4, 'test_batches.py --processes 2'), (V4, 'prove.py room --processi 2'), ('g1-g2', 'prova_casi.sh NEW'), ('g1-g2', 'prova_comb_rotto.sh NEW')]

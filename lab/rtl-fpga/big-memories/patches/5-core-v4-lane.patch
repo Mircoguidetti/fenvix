@@ -12,7 +12,7 @@ index 3619f16a0ba702a52c3dd99dc623a6a47853b21f..2f3b11b2f378560fbd8629168cd5cc83
       "for p, q in list(zip(copia, x['padrone']))[:1]), f'{n}: copia e"),
      ('copie: guardata solo la prima', 'm', "            for copia in x['copie']:\n                esige(all(base",
 diff --git a/lab/rtl-fpga/isa-v4/modello_v4.py b/lab/rtl-fpga/isa-v4/modello_v4.py
-index d62cc5587f2cdbfb950369fd374c6a5d5b821931..cea44e423eeb9327399fded6b86f9a6e6edf578d 100644
+index d62cc5587f2cdbfb950369fd374c6a5d5b821931..84e1e9c283fe5fd5a43a7f6d5387983bde4af616 100644
 --- a/lab/rtl-fpga/isa-v4/modello_v4.py
 +++ b/lab/rtl-fpga/isa-v4/modello_v4.py
 @@ -22,6 +22,7 @@ import isa as ISA                                                              #
@@ -76,16 +76,17 @@ index d62cc5587f2cdbfb950369fd374c6a5d5b821931..cea44e423eeb9327399fded6b86f9a6e
                        f'{dove}: scrive la parola {ind}, che non è di nessuna memoria (§2.5)')
                  esige(self.mletto.get((c, ind), k) <= k, f'{dove}: un Vcycle dopo ha già letto questa parola (§2.4)')
                  self.mscritto[(c, ind)] = k
-@@ -879,12 +886,22 @@ class Macchina:
+@@ -879,12 +886,21 @@ class Macchina:
      def leggi_memoria(self, nome):
          self.j                                                  # a motore non fermo è un errore
          x = self.p.memories_with_images()[0][nome]
+-        m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
+-        v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
 +        if 'pezzi' in x:
 +            v = split_memories.whole(x, lambda y, a, quante: self.fpga[y['fpga']].M[y['core']][a:a + quante])
-+            esige(all(y >> x['w'] == 0 for y in v), f'{nome}: bit accesi sopra la larghezza {x["w"]}')
-+            return v
-         m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
-         v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
++        else:
++            m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
++            v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
          esige(all(y >> x['w'] == 0 for y in v), f'{nome}: bit accesi sopra la larghezza {x["w"]}')
          return v
  
@@ -99,7 +100,7 @@ index d62cc5587f2cdbfb950369fd374c6a5d5b821931..cea44e423eeb9327399fded6b86f9a6e
          m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
          for q, v in enumerate(valori):
              b = x['base'] + (prima + q) * n
-@@ -931,7 +948,7 @@ class Macchina:
+@@ -931,7 +947,7 @@ class Macchina:
          self.pronti = self.senza_ingressi
          for g in self.fpga:
              for c in g.nuclei:
