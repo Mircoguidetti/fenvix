@@ -14,7 +14,8 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | tabella del CRC (`fnxs_crc.svh`) | uguale alla definizione di CRC-32C per ogni riga e ogni registro | provato | tutti i casi | originale |
 | `fnxs_send` | regole del bus, posti nell'anello, testate, campanelli, righe, crediti, CRC | provato: 213 proprietà su 213, in un giro unico da zero sul file finale | per sempre | originale, misure vere |
 | `fnxs_send` | ogni campanello attivo si ripete: al più 512 cicli per ogni partecipante attivo, più 11 | provato | per sempre | originale |
-| `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | in corso: 118 proprietà su 144 provate, nessuna violazione | per sempre, quando saranno tutte provate | originale, misure vere (24 letture in volo) |
+| `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | provato: 167 proprietà su 167, in un giro unico da zero sul file finale | per sempre | originale, con **8 letture in volo invece di 24** (parametro `NID` del modulo) |
+| `fnxs_receive` | le stesse, con le 24 letture vere | in coda | | originale, misure vere |
 | `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | proprietà scritte; prime corse, fermate a metà: nessuna violazione fino al ciclo 10 circa (raccolta), 12 (consegna, con reset di 3 cicli), 13 (passo) | in corso | limitata | originali, con parametri piccoli |
 
 Guasti messi apposta: 101 visti su 101 (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`, 38 `fnxs_send`). Altri 75 sono scritti e ancora da far girare (32 `fnxs_receive`, 43 `fnx4_*`). Non sono tutti visti allo stesso modo:
