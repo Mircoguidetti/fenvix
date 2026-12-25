@@ -14,7 +14,7 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | tabella del CRC (`fnxs_crc.svh`) | uguale alla definizione di CRC-32C per ogni riga e ogni registro | provato | tutti i casi | originale |
 | `fnxs_send` | regole del bus, posti nell'anello, testate, campanelli, righe, crediti, CRC | provato: 213 proprietà su 213, in un giro unico da zero sul file finale | per sempre | originale, misure vere |
 | `fnxs_send` | ogni campanello attivo si ripete: al più 512 cicli per ogni partecipante attivo, più 11 | provato | per sempre | originale |
-| `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | un giro completo dava 167 proprietà su 167; poi ho corretto un'ipotesi mia (sotto) e il giro si rifà adesso da zero. Le 13 proprietà toccate dalla correzione sono già provate di nuovo | per sempre, quando il giro è finito | originale, con **8 letture in volo invece di 24** (parametro `NID` del modulo) |
+| `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | provato: 170 proprietà su 170, in un giro unico da zero sul file finale | per sempre | originale, con **8 letture in volo invece di 24** (parametro `NID` del modulo) |
 | `fnxs_receive` | le stesse, con le 24 letture vere | in coda | | originale, misure vere |
 | `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | proprietà scritte; prime corse, fermate a metà: nessuna violazione fino al ciclo 10 circa (raccolta), 12 (consegna, con reset di 3 cicli), 13 (passo) | in corso | limitata | originali, con parametri piccoli |
 
