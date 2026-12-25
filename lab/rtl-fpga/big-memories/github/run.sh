@@ -2,7 +2,7 @@
 # What a machine of .github/workflows/big-memories.yml does. Usage: run.sh tools | run.sh "stages 0,1" | run.sh "every 1/4" | run.sh "host 1/2" | run.sh "same 4" | run.sh "small v4 1000 200"
 # The same commands work in the container, with DEST where the tools are; not "graft exchange", which rewrites sources.txt in the checkout.
 # "graft ...": the tests of the owners on this checkout, where the six changes are in the real files, against the common branch just before (BASE):
-#   graft every K/N | mutants K N | guasti | compiler | lane-faults | host-faults K/N | same N | exchange ARGUMENTS | host ARGUMENTS | lane ARGUMENTS | g4 small
+#   graft every K/N | mutants K N | guasti | compiler | lane-faults | host-faults K/N | same N | exchange ARGUMENTS | host ARGUMENTS | lane ARGUMENTS | g4 small | rocket
 BASE=bb6db3f5
 set -euo pipefail
 export DEST=${DEST:-$HOME/strumenti} PYTHONDONTWRITEBYTECODE=1
@@ -46,9 +46,17 @@ if [ "$what" = graft ]; then
       python3 run_tests.py "${rest[@]}" ;;
     host) aws; cd "$L/host-v4"; make -s; python3 "tests/${rest[0]}" "${rest[@]:1}" ;;
     lane) cd "$L/lane-compiler"; "$PY" "${rest[@]}" ;;
-    g4)
+    g4 | rocket)
       mkdir -p "$HOME/.cache/coursier"; sudo chmod 755 /root; sudo mkdir -p /root/.cache; sudo ln -sfn "$HOME/.cache/coursier" /root/.cache/coursier
       bash "$L/installa-rocket.sh" > "$S/rocket.log" 2>&1 || { tail -20 "$S/rocket.log"; exit 1; }
+      if [ $a = rocket ]; then       # the lane compiler on the small Rocket: P7, P8, and P1 and P5 on the chip
+        python3 -m venv "$DEST/venv-o8"; "$DEST/venv-o8/bin/pip" install -q --only-binary :all: kahypar==1.3.7 numpy==2.2.6
+        cd "$L/lane-compiler"
+        for x in "chips.py compile rocket $S/rocket" "chips.py run rocket $S/rocket" "chips.py words rocket $S/rocket" "proofs.py p1 --chip $S/rocket/chip.fnx --torus 8x8" "proofs.py p5 --chip $S/rocket/chip.fnx --torus 8x8"; do
+          read -ra x <<< "$x"; echo "== ${x[*]}"; "$DEST/venv-o8/bin/python" "${x[@]}"
+        done
+        exit
+      fi
       python3 -m venv "$HOME/venv-slang"; "$HOME/venv-slang/bin/pip" install -q --only-binary :all: pyslang==9.1.0
       SLANG=$HOME/venv-slang bash "$L/g4/prova_g4.sh" "$HOME/g4" "$b" ;;
     *) echo "what is $a?"; exit 2 ;;

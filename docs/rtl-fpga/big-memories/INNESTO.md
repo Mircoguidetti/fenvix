@@ -22,7 +22,7 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 | `callers.py`, `readers.py`, `runner.py`, `placement.py` | 29 arresti giusti; 3 lettori di `.fnxm` si fermano e 8 programmi C++ si compilano; 0 errori; 20.000 elenchi, 0 sbagliati |
 | `same.py`: circuiti senza memorie grandi, contro il ramo comune di un attimo prima | 0 diversi, in tutte le strade |
 | `faults.py`: errori messi apposta | 35, 35 visti |
-| memorie da file (`memory-images/proofs`): circuiti, valori con 1 e 2 FPGA, UVM, corsia, host, uguali a prima; arresti (`--graft 6`) | 0 errori; 125 arresti, 0 errori |
+| memorie da file (`memory-images/proofs`): circuiti, valori con 1 e 2 FPGA, UVM, corsia, host, uguali a prima; arresti (`--graft 6`) | 0 errori; 125 arresti, 0 errori; 68 errori messi apposta, 68 visti |
 | chip vero 3×3 (6 core RISC-V), `hard_states.sh`: motore contro interprete da stati difficili | 20.000 stati, 0 differenze; `test_hard_states.sh` passa |
 | lo stesso chip con l'attacco a UVM (`uvm-attach/check.sh`), con Verilator accanto a ogni ciclo nelle corse buone | uguale al banco di oggi: 3 corse buone su 3, 7 con un guasto su 7; tutte e 10 con le stesse impronte salvate prima dell'innesto |
 @@REST@@
