@@ -1,6 +1,6 @@
 """U4, closing proof 4: the binds of binds/tb.sv. The list of list_binds.py must be the one written here (every bind, with its
 assertions); the bench without the removed ones must print the same lines with the chip and with the wrapper, and what the kept
-assertions print must not change; the whole bench must not build with the wrapper. A bind in a macro and a read inside the chip
+assertions print must not change; the whole bench must not build with the wrapper. A bind in a macro that must go and a read inside the chip
 that is not in a bind must be said.
 Usage: venv/bin/python -I prova_binds.py --gen DIR (genera.py --top chip --verilog binds/chip.sv -o DIR) --work DIR"""
 import argparse
@@ -67,11 +67,23 @@ def main():
     check(all(y[2] in x[2] and (x[2] == '') == (y[2] == '') for x, y in zip(got, WANT)), 'the reason of each removed one')
     check(all(sorted(x[3]) == sorted(y[3]) for x, y in zip(got, WANT)), f'their {sum(len(x[3]) for x in WANT)} assertions')
     check(len(rest) == 1 and rest[0].startswith('USE '), 'nothing else in the list')
-    try:
-        LB.run('chip', [chip], [tb], 'tb', ['-DWITH_MACRO'], os.path.join(a.work, 'macro'))
-        check(False, 'a bind in a macro stops')
-    except LB.BindError as e:
-        check('comes from a macro' in str(e), f'a bind in a macro stops: {e}')
+    macro = [x.split()[5] for x in LB.run('chip', [chip], [tb], 'tb', ['-DWITH_MACRO'], os.path.join(a.work, 'macro'), sv) if x.startswith('KEPT')]
+    check(sorted(macro) == sorted(['from_macro'] + [x[1] for x in WANT if x[0] == 'KEPT']), f'a bind in a macro that reads only ports is kept: {len(macro)}')
+    # a macro in a bind: kept if its text after the macros reads only ports; one to take away, or one that is not clear, stops
+    small = ('`define W 8\n`define L TOP\n`define P .clk(clk), .x(q)\n'
+             'module few #(parameter W = 1) (input clk, input [7:0] x); in_few: assert property (@(posedge clk) x != W); endmodule\n%s\n'
+             'module tb; reg clk = 0, rst = 1; reg [7:0] d = 0; wire [7:0] q, y; wire even; chip dut(clk, rst, d, q, y, even); endmodule\n')
+    for name, bind, stops in (('width', 'bind chip few #(.W(`W)) m(.clk(clk), .x(q));', False), ('ports', 'bind chip few m(`P);', False),
+                              ('constant', 'bind chip few #(.W(`L)) m(.clk(clk), .x(q));', True), ('register', 'bind chip few #(.W(`W)) m(.clk(clk), .x(a));', True),
+                              ('two', 'bind chip few #(.W(`W)) m(.clk(clk), .x(q)), n(.clk(clk), .x(a));', True)):
+        shutil.rmtree(os.path.join(a.work, f'in_{name}'), ignore_errors=True)
+        with open(os.path.join(a.work, f'{name}.sv'), 'w') as fh:
+            fh.write(small % bind)
+        try:
+            got = LB.run('chip', [chip], [fh.name], 'tb', [], os.path.join(a.work, f'in_{name}'), sv)
+            check(not stops and [x.split()[0] for x in got] == ['KEPT', 'assert'], f'a macro in a bind, {name}: kept')
+        except LB.BindError as e:
+            check(stops and 'comes from a macro' in str(e), f'a macro in a bind, {name}: stops: {str(e)[:60]}')
     try:
         LB.run('chip', [chip], [tb], 'tb', [], new, sv)
         check(False, 'a folder with files of another run stops')

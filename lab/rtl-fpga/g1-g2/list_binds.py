@@ -174,6 +174,15 @@ class Bench:
             return False
         return True
 
+    def after_macros(self, f, line, name):
+        """the text after the macros of the `bind` statement of that line that adds the instance `name` and no other, '' if it is not clear"""
+        def has(n, text):
+            return re.search(rf'(?<![\w$]){re.escape(n)}\s*[\[(]', text)
+        got = {x for x in self.statements.get((f, line), ()) if has(name, x)}
+        x = got.pop() if len(got) == 1 else '`'
+        others = {c['origName'] for y in self.binds.values() for _m, c in y} - {name}
+        return '' if '`' in x or any(has(n, x) for n in others) else x
+
     def name(self, cell):
         """the name of its module in the text: `sized`, not `sized__W8`"""
         return (self.modules.get(cell.get('modp')) or {}).get('origName') or cell.get('modName')
@@ -404,8 +413,14 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         if not why and m['addr'] in {x['addr'] for x in bench.tops}:
             if f not in texts:
                 texts[f] = open(f, encoding='latin-1').read()
-            start, end = statement(texts[f], line, column, cell['origName'])
-            why = bench.constants_read(m, cell, texts[f][start:end], same_statement(bench, f, texts[f], (start, end)))
+            try:
+                start, end = statement(texts[f], line, column, cell['origName'])
+                text, names = texts[f][start:end], same_statement(bench, f, texts[f], (start, end))
+            except BindError:           # there is a macro in it: a bind that stays needs only its text, not its place in the file
+                text, names = bench.after_macros(f, line, cell['origName']), {cell['origName']}
+                if not text:
+                    raise
+            why = bench.constants_read(m, cell, text, names)
         rows.append([f, line, column, m['origName'], cell, why, [c for _m, c in bench.binds[loc]]])
     for r in rows:
         if r[0] not in texts:
