@@ -8,7 +8,7 @@ Parole: **guasto** = un'istruzione del programma compilato cambiata apposta; **s
 
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato (MISURATO, 25/12, questo container e macchine gratuite di GitHub):**
-- quali dei 112 guasti vecchi e dei 200 nuovi cambiano qualcosa, con due risolutori che non hanno codice in comune (§1). Il secondo ha risposto su tutti; il primo no su 30, tutti visti nel motore (§5);
+- quali dei 112 guasti vecchi e dei 200 nuovi cambiano qualcosa, con due risolutori che non hanno codice in comune (§1). Il secondo ha risposto su tutti; il primo no su 27, tutti visti nel motore (§5);
 - quanti ne vedono le prove nuove, contati da due programmi scritti separatamente (§2);
 - a quali stati il chip arriva davvero, con corse vere dal reset (§3);
 - lr10 compilato, senza guasti, contro il chip di partenza (§4);
@@ -100,7 +100,7 @@ Il confronto è con il chip **dato** al compilatore, quindi copre anche le sue r
 | OR letto come AND nei due risolutori | guasti già visti che risultano "non cambia niente": ci si ferma |
 | lati di MUX scambiati nei due risolutori | lo stato trovato non fa differenza nel motore |
 
-"Cambia qualcosa" è stato mostrato nel motore per tutti i guasti in cui il primo risolutore ha dato uno stato: 158 su 158 nell'esame, 90 su 90 nei vecchi. Il programma buono è uguale all'interprete, quello guasto no. Per gli altri 23 dell'esame e 7 dei vecchi il primo risolutore non ha finito in 2 minuti (sui 7 vecchi si sta riprovando con 50 minuti l'uno): "cambia qualcosa" lo dice il secondo, e gli stati a caso li vedono già nello stesso motore.
+"Cambia qualcosa" è stato mostrato nel motore per tutti i guasti in cui il primo risolutore ha dato uno stato: 158 su 158 nell'esame, 93 su 93 nei vecchi. Il programma buono è uguale all'interprete, quello guasto no. Per altri 27 il primo risolutore non ha finito: 23 dell'esame, con 2 minuti l'uno, e 4 dei vecchi, riprovati con 50 minuti (2-5, 3-11, 3-41) e 32 minuti (3-43). Per questi "cambia qualcosa" lo dice il secondo, e gli stati a caso li vedono già nello stesso motore.
 
 ## 6. `compile.sh`
 In due cartelle nuove e vuote: la riga di prima si ferma perché manca `isa.csv`; con quella nuova il 3x3 esce con le tre impronte salvate.
@@ -108,7 +108,7 @@ In due cartelle nuove e vuote: la riga di prima si ferma perché manca `isa.csv`
 ## 7. Le prove chieste (`../lavori-lanciabili/CONTROLLO-25-12-lr10-97-core.md` §1)
 | Prova | Esito | Dove si legge (`lab/rtl-fpga/unseen-faults/results/`) |
 | --- | --- | --- |
-| 1. una risposta per i 112 guasti, da due strade | **fatta** (su 7, già visti, il primo risolutore non finisce) | `old-effect-1.txt`, `old-effect-2.txt` |
+| 1. una risposta per i 112 guasti, da due strade | **fatta** (su 4, già visti dalle prove, il primo risolutore non finisce) | `old-effect-1.txt`, `old-effect-2.txt` |
 | 2. "cambia qualcosa" mostrato nel motore | **fatta** | `old-shown.txt`, `exam-shown.txt` |
 | 3. il chip ci può arrivare? | **fatta: sì per tutti e 18** | `reach.txt` |
 | 4. prove migliori, almeno 90 % su guasti nuovi | **fatta: 97,2 %** | `exam-*.txt` |

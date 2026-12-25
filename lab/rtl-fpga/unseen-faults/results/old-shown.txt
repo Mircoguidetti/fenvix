@@ -49,6 +49,7 @@
 2-47 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/fq/elts_2_pc
 2-48 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/ingress_unit_2_from_4/route_buffer/enq_ptr_value
 2-49 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_4_data_0
+3-0 SHOWN by run_states: DIFFERENT: cycle 0, 4 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/frontend/fq/elts_1_btb_taken
 3-1 SHOWN by run_states: DIFFERENT: cycle 0, 4 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/dcache/tlb_superpage_entries_3_valid_0
 3-2 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_14/buffer_3_x1_flit_0_b_payload
 3-3 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/frontend/s1_pc
@@ -58,6 +59,7 @@
 3-7 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/core/csr/reg_mepc
 3-8 SHOWN by run_states: DIFFERENT: cycle 0, 2 words, first in anticipa/71583
 3-9 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_17/buffer_1_x1_flit_0_b_payload
+3-10 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/subsystem_pbus/buffer/x1_a_q/ram_ext/Memory
 3-12 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/subsystem_cbus/buffer/bundleIn_0_d_q/ram_ext/Memory
 3-13 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_mulAddResult_b
 3-14 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_1_valid_2
@@ -75,6 +77,7 @@
 3-27 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_3/routers/switch_allocator/arbs_2/lock_0
 3-28 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/s2_speculative
 3-29 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_2/tile_reset_domain_tile/core/csr/reg_mstatus_mprv
+3-30 SHOWN by run_states: DIFFERENT: cycle 0, 2 words, first in harness/chiptop0/system/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/sourceD/queue/deq_ptr_value
 3-31 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_b_isNaNAOrB
 3-34 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/frontend/btb/brIdx_17
 3-35 SHOWN by run_states: DIFFERENT: cycle 0, 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/fpuOpt/ifpu/io_out_b_data

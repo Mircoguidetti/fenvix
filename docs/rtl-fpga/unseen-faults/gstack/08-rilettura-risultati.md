@@ -12,6 +12,6 @@ Commit 2af3acc5. Due istanze nuove di Claude, ognuna per conto suo.
 | BASSO | esterno | "tre file e basta" non vale se il compilatore legge le memorie un ciclo prima | scritto |
 | BASSO | esterno | "non in 2 minuti, con più tempo in 2 minuti" non si capisce | tempi scritti per intero |
 | BASSO | esterno | 1-8 e 3-36 ogni tanto si vedono anche con stati tutti a caso | scritto |
-| BASSO | gstack | `06` dava per finita la prova più lunga sui 7 guasti vecchi, ancora in corso | corretto |
+| BASSO | gstack | `06` dava per finita la prova più lunga sui 7 guasti vecchi, ancora in corso | finita dopo: 3 rispondono "cambia qualcosa", 4 no neanche con 32-50 minuti |
 
 Rifatti da capo e uguali: tutti i conti con due programmi loro; ogni riga di `lr10-seed-1.txt` e `lr10-seed-2.txt` ritrovata nei log di GitHub delle 8 macchine.
