@@ -1,0 +1,43 @@
+# plan-eng-review: la prova su lr10 con più divisioni, con e senza corsia (25/12/2026)
+
+gstack, skill `plan-eng-review`, seguita a mano (gli script non sono installati). Modo: HOLD SCOPE. Scelte "decise da Claude, da rivedere".
+Oggetto: la prova del `../PIANO.md` §5, più la domanda del coordinatore: **la divisione nuova dell'altro account (`../../speed-ideas/IDEE.md`, 2.890 → 2.622) si somma ai ritardi permessi e alla corsia? Conviene provarla?**
+
+## Che cosa so prima di partire
+- È lo stesso chip e lo stesso formato: `split-words.json.xz` ha la stessa impronta del FNX-IR della nostra divisione (VERIFICATO). Si passa a `compile_multi.py --partition` così com'è.
+- **I due guadagni non si sommano sulla carta.** 2.890 → 2.622 viene quasi tutto dall'ultimo dato, che parte al 698 invece che al 966. I ritardi permessi nascondono già quello scambio: con la divisione di serie il nostro programma vero fa 2.318 cicli, e 2.315 sono solo calcolo (MISURATO). Quindi può aiutare solo quanto accorcia il **calcolo**: nei loro numeri 2.322 → 2.266 con tre tentativi, il 2,4 %, "una differenza che non si distingue dal caso" (parole loro).
+- Con la corsia non si sa: né loro né noi l'abbiamo misurato.
+
+**Risposta di gstack: conviene provarla**, perché è gratis, usa file che ci sono già e la domanda si decide con un numero. Non è un motivo per fermare il resto.
+
+## Step 0: che cosa si prova
+- 4 divisioni fra le FPGA: `ops-1` (quella di serie), `words-1` (la loro da 2.622), `ops-2`, `words-2`.
+- Per ognuna 3 semi, lo stesso su tutte le FPGA. Per ogni seme: 306 core con la corsia, e 324 e 330 senza.
+- 24 lavori, 36 programmi veri, ognuno controllato e confrontato con il chip per 30 cicli da stati a caso. 5 stadi, X = 1.919.
+- **Non si prova adesso:** più di 4 divisioni, altri pesi, X al limite prudente (si fa nel container sul programma migliore).
+
+## Regole scritte prima di misurare
+1. **Corsia (C5b, già scritta nel piano, qui non cambia):** sulla divisione `ops-1`, la corsia passa se batte il migliore fra 324 e 330 di almeno il 5 % come mediana dei 3 semi, e in tutti e tre. Le altre divisioni si scrivono accanto, non servono a passare.
+2. **Divisione nuova:** passa se, con la corsia, la migliore delle 4 batte `ops-1` di almeno il 3 % come mediana dei 3 semi (è la regola scritta da loro, con la nostra base). Sotto, si scrive "non si distingue dal caso" e si tiene comunque la più corta: costa solo tempo di compilazione.
+3. Il numero da dire a Mirco è quello di un programma intero, mai la somma di due percentuali.
+
+## Architecture
+```
+Verilog pubblico -> FNX-IR (impronta 219896a3) -> divisione fra le FPGA (seme, peso) -> compile_multi -> controlli -> run_chip, 30 cicli -> una riga RESULT
+```
+- **[P2] Dove gira:** GitHub, macchine gratis (regola 4). Nel container sarebbero circa 5 ore occupando tutto (STIMATO), lì circa 3 (STIMATO). Al massimo 14 macchine insieme su 20: due altri lavori sono in corso.
+- **[P2] Il Verilog del chip non ha licenza:** ogni macchina se lo scarica, fuori escono solo numeri e impronte. Nessun file allegato.
+- **[P3] Memoria:** 5,3 GB per divisione con la corsia, tre insieme su 16 GB: c'è lo scambio su disco, come in `lr10-all-cores`.
+
+## Tests
+- La divisione rifatta lì si confronta con quelle che abbiamo: `ops 1` deve avere impronta `bac4efd5…`, `words 1` `bfb3fb4a…`. Se no, i numeri valgono per un'altra divisione e si scrive.
+- `ops-1` senza corsia, 324 core, seme 1 deve ridare 2.615 cicli: è il programma già fatto nel container.
+
+## Failure modes
+| Che cosa | Che cosa succede |
+| --- | --- |
+| manca memoria o tempo (350 minuti) | il lavoro fallisce da solo, gli altri continuano; la riga manca e si scrive |
+| un programma diverso dal chip | `run_chip.py` esce con errore, il lavoro è rosso |
+| il codice cambia mentre girano | ogni macchina usa il commit con cui è partita |
+
+0 critici, 0 alti, 2 medi, già nel disegno. Il codice del compilatore aspetta ancora il terzo revisore esterno: se trova un errore che tocca i cicli, la prova si rifà.
