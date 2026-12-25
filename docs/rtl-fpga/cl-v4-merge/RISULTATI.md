@@ -68,9 +68,9 @@ Due cose i rapporti non le vedono, i lati (4 × 2 e 2 × 4 sono uguali) e le par
 | 3 | rapporti (`prova_rapporti.py`) | core, URAM e core con memoria contati nella rete; 16 errori messi apposta, visti, compreso il numero copiato dal comando |
 | 3 | comandi (`test_aws_finto.sh`, `test_macchina.sh`, `test_collect.py`) | passano tutti. 51 taglie mancanti, scritte male, impossibili o troppo grandi: si ferma ogni volta prima di chiamare AWS; 3 al limite partono (14 × 25 = 350 core parte, 13 × 27 = 351 no) |
 | 4 | `regola.py --prova` | passa; le righe della sintesi del 24/12 danno le stesse frasi di prima |
-| 6 | i 2.022 programmi, contro il modello | **in corso [MODEL]** |
-| 6 | il core affiancato a quello di E2, a ogni ciclo | **in corso [PAIR]** |
-| 6 | guasti del core, lista intera (`guasti4.py`) | **in corso [G4]** |
+| 6 | i 2.022 programmi, contro il modello | 2.022 programmi più 20 fatti apposta, **0 sbagliati**; lo stesso affiancato al core di prima di E2 e con le memorie che partono a caso **[RANDOM]** |
+| 6 | il core affiancato a quello di E2, a ogni ciclo | gli stessi 2.042 programmi, 13,8 milioni di cicli, **nessuna differenza**; una coda sbagliata apposta si vede |
+| 6 | guasti del core, lista intera (`guasti4.py`) | **179 presi su 179** |
 | 6 | guasti della CL, 9 in più sulla coda, sulla taglia e su 32.768 parole | **in corso [FAULTS]** |
 | 6 | Yosys, per core | **4,5 Block RAM** (erano 5) e 2 URAM; 1.380 LUT di logica invece di 1.324, e 640 LUT usate come memoria invece di 448: 248 LUT in più in tutto |
 | 7 | la maschera | uguale a quella di `memory_mask.py` in 3.523 casi, rifatta da capo dalla sua regola (`memory_mask_check.py`) |
@@ -84,10 +84,13 @@ MISURATO con Yosys, STIMATO per Vivado, in ns con fili da 0,2 / 0,3 / 0,4 ns (`s
 | | K1 | E2 | prima di E2 |
 | --- | --- | --- | --- |
 | core da solo | 5,02 / 5,82 / 6,62 | 4,72 / 5,42 / 6,12 | 5,02 / 5,82 / 6,62 |
-| **in corso [SPACE]**
+| CL 2 × 2, il migliore di quattro gemelli | 5,02 / 5,82 / 6,93 | 5,02 / 5,82 / 6,97 | 5,02 / 5,82 / 6,97 |
+| CL 2 × 2, quella vera | 5,32 / 6,22 / 7,12 | 5,02 / 5,82 / 7,05 | 5,02 / 5,82 / 7,01 |
+
+**La CL vera con K1 è 1,06 / 1,07 / 1,02 volte quella di prima, da sola oltre il 2 %.** I gemelli sono la stessa CL con un altro numero di versione: tre su quattro stanno dentro il limite, uno no. Con il core di E2 succede lo stesso, a un altro gemello (5,32 / 6,22 / 7,12), e anche con il core di prima. Quindi il livello in più non viene dalla coda. La prova giudica il migliore dei quattro: un percorso allungato dal codice sarebbe lungo in tutti.
 
 Il core da solo è il 6-8 % più lento di quello di E2, e uguale a quello di prima di E2. Il percorso va dai registri al risultato dell'ALU (`u_rf` → `st_val`) e **non passa dalla coda**. Il livello di logica in più lo sceglie Yosys: nello stesso core di K1, con la coda nelle LUT, basta un cambio che con quel percorso non c'entra (una moltiplicazione dopo la coda, o le memorie dei dati senza `ram_style`) e il percorso torna a 4,72 / 5,42 / 6,12, come in E2.
-I percorsi della coda arrivano a 1,81 / 2,41 / 3,01 ns, meno della metà del più lungo. `space.py` li controlla da soli, e due percorsi allungati apposta li vede. Il limite, 2 % più del circuito di prima, non è stato alzato.
+I percorsi della coda arrivano a 1,81 / 2,41 / 3,01 ns, meno della metà del più lungo. `space.py` li controlla da soli: se crescono più del 2 % la prova fallisce. Due percorsi allungati apposta li vede. Il limite, 2 % più del circuito di prima, non è stato alzato.
 
 ### 256, 266 e 324 core
 **in corso [LARGE]**
@@ -103,3 +106,4 @@ Skill gstack `review` completa, e un revisore esterno nuovo ogni volta, con solo
 | Riporto | 2, `4ae1ba34` | 0 / 0 / 0 / 3 | 0 / 0 / 1 / 3 | **pulito per tutti e due**; corretti anche il medio e i bassi. Il medio: la stima dei tempi usava una CL gemella sola, e il risultato dipendeva dal numero scelto |
 | Riporto | 3, `c093175a`, solo le correzioni | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | **pulito per tutti e due**, corretti i due bassi (una frase, e `XCL_RTL` su una cartella vuota). Due giri di fila senza niente di grave: chiuso. Le due correzioni le rilegge la revisione di K1 |
 | K1 | 1, `3f236309` | 0 / 0 / 3 / 2 | 0 / 1 / 0 / 1 | non pulito per il revisore esterno, corretti tutti. L'alto: `lancia.sh` guardava solo le URAM, e lasciava partire una macchina a pagamento con più core di quanti ne tengono le Block RAM |
+| K1 | 2, `187ee8ad` | 0 / 0 / 1 / 3 | 0 / 1 / 0 / 0 | non pulito per il revisore esterno, corretti tutti. L'alto, visto da tutti e due: con 324 core, se Vivado si ferma prima di piazzare, `regola.py` usava ancora la tabella dei 64 e poteva dire "strada B" |

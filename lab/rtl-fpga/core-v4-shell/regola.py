@@ -244,11 +244,12 @@ def from_run(text, repeats):
         return f'NON SI DECIDE NIENTE: {e}'
     which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
     head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
-    cores = re.search(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)       # not in the lines of the synthesis of 24/12, which had 64
-    if cores and cores[1] != '64':
+    # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
+    cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
+    if cores - {64} and verdict != NO_NUMBERS:
         named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
         clocks = [f'{n} {x} MHz' for n, x in named] + [x.replace('memoria=', 'memoria nelle URAM ') + ' MHz' for x in (numbers or ())[4:]]
-        return head + f'{", ".join(clocks) or verdict}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {cores[1]}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
+        return head + f'{", ".join(clocks) or verdict}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
     return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
 
 
@@ -331,7 +332,14 @@ def check_runs():
     many, same = (from_run(run(built(n) + final + numbers('190.0', routed, memory='|memoria=150.0')), '1') for n in (324, 64))
     assert 'solo v4 130.0 MHz' in many and 'memoria nelle URAM 150.0 MHz' in many and 'NON SI DECIDE NIENTE' in many and not re.search('SOTTO|strada B|V4:', many), many
     assert same.endswith('\n'.join(risposta(130, 200, 210, 190, 1, 150))), same
-    assert 'NON SI DECIDE NIENTE' in from_run(run(built(324) + stopped + 'ERROR: [Place 30-487] x'), '1')
+    # Vivado stops before there is a placed circuit: only the cores asked for are there
+    asked = lambda x, y: f'FNX|taglia|{x} x {y} core|32768 parole|maschera 41\n'
+    for end in (stopped + 'ERROR: [Place 30-487] x', 'FNX|build|tempo_scaduto|1000min|dcp: post_opt'):
+        many, same = (from_run(run(asked(*size) + end), '1') for size in ((18, 18), (8, 8)))
+        assert 'NON SI DECIDE NIENTE CON LA TABELLA' in many and 'ne ha 324.' in many and 'NON RIESCE' in many and 'strada B' not in many, many
+        assert same.endswith(main(['non-riesce', '1'])), same
+    assert 'ne ha 64 o 324.' in from_run(run(asked(18, 18) + built(64) + final + numbers('190.0', routed)), '1')
+    assert 'SENZA NUMERI: si corregge' in from_run(run(asked(18, 18) + 'FNX|build|codice_1|3min|dcp:'), '1')
     with tempfile.TemporaryDirectory() as d:
         name = os.path.join(d, 'corsa.txt')
         with open(name, 'w', encoding='utf-8') as f:

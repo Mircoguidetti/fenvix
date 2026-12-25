@@ -32,6 +32,8 @@ def prepara(taglia):
     r = subprocess.run(['bash', os.path.join(QUI, 'test_macchina.sh'), 'passa'], capture_output=True, text=True, env={**os.environ, 'FNX_TIENI': '1', 'TAGLIA': taglia})
     t = re.search(r'cartella della prova: (/tmp/v4-macchina\.\w+)', r.stdout)
     if r.returncode or not t:
+        if t:
+            shutil.rmtree(t[1], ignore_errors=True)
         raise RuntimeError(f'test_macchina.sh passa: {r.stdout[-1500:]}{r.stderr[-500:]}')
     return os.path.join(t[1], 'af', 'hdk', 'cl', 'examples', 'fnx_cl_f2', 'design'), t[1]
 

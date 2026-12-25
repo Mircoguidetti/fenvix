@@ -53,7 +53,7 @@ SLOW = {
 ALL = {**WHOLE, **CORES, **SLOW}
 MOST = dict(BRAM36=4.5, URAM=2)                                     # for each core
 SLOWER = 1.02                                                       # how much longer than before the worst path may be
-QUEUE = 0.5                                                         # the paths of the queue, against the worst path of the same circuit
+QUEUE = (1.81, 2.41, 3.01)                                          # ns, the paths of the queue measured when it went into LUTs. They may grow as much as the worst path
 
 
 def one_or_why(name):
@@ -176,19 +176,19 @@ def main():
             bad.append(f'{n}: longest path {max(times[0]):.2f} times the one before')
         if not all(res[n][2]):
             bad.append(f'{n}: no path starts or ends at a URAM, so the times mean nothing')
-    at_queue = lambda n: [q[0] / w[0] for q, w in zip(res[n][5], res[n][1])]
+    at_queue = lambda n: [q[0] / most for q, most in zip(res[n][5], QUEUE)]
     for n in ('core', *('CL 2 x 2' + t for t in TWINS)):
-        lines.append(f'{n}: paths of the queue {say(x[0] for x in res[n][5])} ns, {say(at_queue(n))} of the worst ({res[n][5][0][2]} -> {res[n][5][0][3]})')
-        if max(at_queue(n)) > QUEUE:
-            bad.append(f'{n}: a path of the queue is {max(at_queue(n)):.2f} of the worst')
+        lines.append(f'{n}: paths of the queue {say(x[0] for x in res[n][5])} ns, {say(at_queue(n))} times those of K1 ({res[n][5][0][2]} -> {res[n][5][0][3]})')
+        if max(at_queue(n)) > SLOWER:
+            bad.append(f'{n}: a path of the queue is {max(at_queue(n)):.2f} times that of K1')
     slow, slow_queue = SLOW
     if slow in res:
         lines.append(f'{slow}: worst path {say(ratios(res, slow, "core before")[1])} times the one before')
         if min(ratios(res, slow, 'core before')[1]) <= SLOWER:
             bad.append(f'{slow}: not seen')
     if slow_queue in res:
-        lines.append(f'{slow_queue}: paths of the queue {say(at_queue(slow_queue))} of the worst')
-        if min(at_queue(slow_queue)) <= QUEUE:
+        lines.append(f'{slow_queue}: paths of the queue {say(at_queue(slow_queue))} times those of K1')
+        if min(at_queue(slow_queue)) <= SLOWER:
             bad.append(f'{slow_queue}: not seen')
     for o in ('CL before', 'CL of E2'):
         if [new[4][i] for i in (0, 1, 2, 4)] != [res[o][4][i] for i in (0, 1, 2, 4)]:            # 3: registers without a name, only counted

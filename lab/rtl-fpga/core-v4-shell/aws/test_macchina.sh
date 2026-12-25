@@ -202,8 +202,8 @@ verdict() { local want got A=$RADICE/lab/rtl-fpga/core-v4-shell
   case $1 in tempi|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
-  # the table of regola.py is for 64 cores: when the lines say that they are another number, only the clocks
-  [ $((CX*CY)) != 64 ] && grep -q '^ *FNX|taglia_costruita|' $C/run.txt && [[ $want = V4 || $want = 'NON RIESCE' ]] && want='NON SI DECIDE NIENTE CON LA TABELLA'
+  # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
+  [ $((CX*CY)) != 64 ] && [[ $want = V4 || $want = 'NON RIESCE' ]] && want='NON SI DECIDE NIENTE CON LA TABELLA'
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
 fatto() { verdict $1; [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
 VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt rotta py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "

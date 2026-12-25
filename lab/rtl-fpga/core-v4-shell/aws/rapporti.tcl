@@ -258,7 +258,7 @@ proc taglia {} {
       lappend male "core $k: URAM $i+$d, attese 1+$vuole" }
   }
   puts "FNX|taglia_costruita|chiesti $chiesti core, $con con la memoria di $parole parole|contati [array size core] core, $trovati con la memoria, $tutte URAM"
-  puts "FNX|taglia_limiti|da questo conto non si vedono i lati (4 x 2 e 2 x 4 sono uguali) e le parole fino a 16.384: li ha guardati prova_design.py"
+  puts "FNX|taglia_limiti|da questo conto non si vedono i lati (4 x 2 e 2 x 4 sono uguali) e le parole fino a 16.384: li guarda solo prova_design.py --taglia, da lanciare prima di pagare"
   if {[llength $male]} { error "il circuito non ha la taglia chiesta: [join [lrange $male 0 3] {; }]" }
 }
 
