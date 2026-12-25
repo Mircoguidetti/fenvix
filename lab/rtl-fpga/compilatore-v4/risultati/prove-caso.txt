@@ -1,5 +1,6 @@
+# GitHub Actions, run 51755957415, commit 79b2b5df: before the memories filled from files (graft A) and the last cases of test_batches.py.
 # python prove.py caso --quanti 2400
-P2, circuiti a caso contro l'interprete: 36 s
+P2, circuiti a caso contro l'interprete: 33 s
      1579  F > 1
      1133  FPGA eseguite anche da sole
       853  N > 1 con memorie
