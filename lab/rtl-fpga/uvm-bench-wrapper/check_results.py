@@ -188,7 +188,7 @@ def main(folder, reference):
     d = [r.split(' | ') for r in x[:-1]]
     need([r[0] for r in d] == ['late', 'mem_address', 'mem_data', 'core_port'], '5: not the defects of the plan')
     for r in d:
-        m = re.fullmatch(r'(\w+) \| FAIL \| agents 8 \| seed 1 \| defaults \| .* \| errors (\d+) fatal (\d+) warnings \d+ \| .*\| exit 0 \| engine (\d+) of (\d+) cycles \| (.*)', ' | '.join(r))
+        m = re.fullmatch(r'(\w+) \| FAIL \| agents 8 \| seed 1 \| \+MAX_CYCLES=200000 \| .* \| errors (\d+) fatal (\d+) warnings \d+ \| .*\| exit 0 \| engine (\d+) of (\d+) cycles \| (.*)', ' | '.join(r))
         need(m is not None, f'5: {r[0]}: not as asked')
         if m:
             need(int(m.group(2)) + int(m.group(3)) > 0, f'5: {r[0]}: the bench does not see it')
