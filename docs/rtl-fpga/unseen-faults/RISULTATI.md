@@ -35,7 +35,7 @@ Parole: **guasto** = un'istruzione del programma compilato cambiata apposta; **s
 - Quindi le prove di prima ne vedevano 79 su 97, l'**81,4 %**, non il 71 % scritto prima: 15 guasti non si potevano vedere.
 - Il controllo del coordinatore ne aspettava 14 e 19: il guasto 0 del seme 2 era senza risposta, e ora è dimostrato che non cambia niente.
 - Nessuno dei 79 già visti risulta "non cambia niente".
-- **Perché i 18 sfuggivano** (2.000 stati tutti a caso con le memorie piene, `unseen-uniform-states.txt`): in 15 l'istruzione dà spesso un valore diverso, ma la differenza si perde quasi sempre prima di arrivare a un registro. In 1 (3-36) lo dà di rado, meno di una volta su 100. In 2 (3-18 e 3-24) mai. Con 2.000 stati così se ne vedono solo 2 (1-8 e 3-36), una volta ciascuno.
+- **Perché i 18 sfuggivano** (2.000 stati tutti a caso con le memorie piene, seme 1, `unseen-uniform-states.txt`): in 15 l'istruzione dà spesso un valore diverso, ma la differenza si perde quasi sempre prima di arrivare a un registro. In 1 (3-36) lo dà di rado, meno di una volta su 100. In 2 (3-18 e 3-24) mai. In questi 2.000 stati se ne vedono solo 2 (1-8 e 3-36), una volta ciascuno.
 
 ## 2. L'esame: 200 guasti nuovi
 Semi 11, 12, 13 e 14, scritti nel piano. Il modo di fare gli stati e il loro numero (20.000) erano già salvati nel commit `92a8c014` quando sono stati guardati, una volta sola.
@@ -114,7 +114,7 @@ In due cartelle nuove e vuote: la riga di prima si ferma perché manca `isa.csv`
 | 4. prove migliori, almeno 90 % su guasti nuovi | **fatta: 97,2 %** | `exam-*.txt` |
 | 5. lr10 senza guasti, un comando solo | **fatta: 0 differenze** | `lr10-seed-1.txt`, `lr10-seed-2.txt` |
 | 6. la riga di `compile.sh` | **fatta** | `test-compile-sh.txt` |
-| 7. gstack e revisore esterno puliti | §8 | `gstack/` in questa cartella |
+| 7. gstack e revisore esterno puliti | **fatta**: ultimo giro 0 critici, 0 alti (§8) | `gstack/` in questa cartella |
 
 ## 8. Revisioni
 Critici, alti, medi e bassi provati, in quest'ordine.
@@ -126,6 +126,6 @@ Critici, alti, medi e bassi provati, in quest'ordine.
 | 3, rilettura delle correzioni | non fatto: solo il revisore | 0, 0, 1, 4, pulito |
 | 4, risultati | `review` completa: 0, 0, 3, 6, pulito | 0, 0, 3, 5, pulito |
 | 5, correzioni e corsa 2 di lr10 | `review` completa: 0, 0, 1, 3, pulito | 0, 0, 1, 3, pulito |
-| 6, ultime correzioni di testo | non fatto: solo il revisore | in corso |
+| 6, ultime correzioni di testo | non fatto: solo il revisore | 0, 0, 0, 2, pulito |
 
-Ogni rilievo è stato corretto.
+Ogni rilievo è stato corretto. I giri 5 e 6 hanno trovato solo dettagli di testo, quindi per i 2 bassi del giro 6 si è cambiato metodo: li controlla un programma (`check_text.py`), non un altro giro.

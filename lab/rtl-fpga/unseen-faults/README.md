@@ -27,6 +27,7 @@ be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says s
 | `old_tests.sh` | what the tests of `lr10-all-cores` see of the same list |
 | `wild_program.py`, `sw/wild.S`, `sw/directed.S` | programs for `reach.sh`: random instructions in user and supervisor mode, and two written for the old unseen faults |
 | `check_lr10.sh`, `.github/workflows/unseen-faults.yml` | the command on lr10 in four pieces, with 20 faults as counter-test |
+| `check_text.py` | the numbers of RISULTATI.md, counted again from `results/`; stops if the text says another one |
 | `test_hard_states.sh`, `test_solvers.sh`, `test_compile_sh.sh` | each of the above fails when an error is put in on purpose |
 
 ## What is in `results/`
@@ -36,7 +37,7 @@ be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says s
 | `*-effect-1.txt`, `*-effect-2.txt` | answers of the two solvers |
 | `exam-states.txt`, `training-and-old-states.txt` | what the 20,000 states see |
 | `exam-old-tests.txt`, `exam-old-tests-more.txt` | what the tests of `lr10-all-cores` see of the exam: 140, and 3 more with the four series of `more_states.sh` |
-| `unseen-uniform-states.txt` | those 18 in 2,000 states all at random, in how many the instruction gives another value: `hard_states $P $C --style uniform --seed 1 --states 2000 --faults results/unseen-with-effect.list --reach` |
+| `unseen-uniform-states.txt` | those 18 in 2,000 states all at random, in how many the instruction gives another value: `hard_states $P $C --style uniform --seed 1 --states 2000 --faults results/unseen-with-effect.list --reach --drop 0` |
 | `old-shown.txt`, `exam-shown.txt` | the states of the first solver, in the engine |
 | `reach.txt`, `reach-runs.txt`, `exam-not-seen-reach.txt` | real runs from the reset |
 | `lr10-seed-1.txt`, `lr10-seed-2.txt` | lr10 on GitHub Actions, four machines each |
