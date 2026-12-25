@@ -38,7 +38,6 @@ enum { V4_STOPPED = 0, V4_RUNNING = 2, V4_DRAINING = 3 };       /* V4_R_STATE; 1
 /* ---- registers of the CL, by byte, on BAR0 (OCL) ---- */
 enum {
   V4_CL_ID = 0x00, V4_CL_VERSION = 0x04, V4_CL_ERRORS = 0x08, V4_CL_WORDS = 0x0C,             /* words: written by the DMA so far */
-  V4_CL_ADDRESS = 0x10, V4_CL_WRITE_LOW = 0x14, V4_CL_WRITE_HIGH = 0x18, V4_CL_COMMAND = 0x1C, V4_CL_READ_LOW = 0x20, V4_CL_READ_HIGH = 0x24,
   V4_CL_CLOCK = 0x34,           /* of the cores: bit 0 it is there, bit 1 it has been lost, from 16 up its frequency; 0: a CL with one clock only */
   V4_CL_RESET = 0x30, V4_CL_DIRECT = 0x40, V4_CL_EXCHANGE = 0x200            /* direct: + 4 * register of the machine, 0-15 */
 };
@@ -47,7 +46,6 @@ enum {
 #define V4_CL_ALL_ERRORS 0x1Fu
 #define V4_CL_NO_CLOCK 0xBAADC1DFu      /* every register below the exchange, but V4_CL_CLOCK, while the cores have no clock */
 enum { V4_CLOCK_THERE = 1, V4_CLOCK_LOST = 2, V4_CLOCK_SHIFT = 16 };                           /* V4_CL_CLOCK; tenths of MHz */
-enum { V4_CL_READ = 0, V4_CL_WRITE = 1 };                                                      /* V4_CL_COMMAND */
 enum { V4_X_REREADS = 22 };     /* registers of the exchange that fnxs_host.h does not name */
 #define V4_DMA_BYTES 8u         /* DMA address of a word: 8 * address */
 #define V4_DMA_MOST 8192u       /* most bytes in one call */

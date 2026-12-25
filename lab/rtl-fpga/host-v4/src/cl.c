@@ -95,7 +95,7 @@ static int words_arrive(fnx_cl *c, uint32_t f, uint32_t a, uint32_t before, uint
   }
 }
 static int write_block(fnx_cl *c, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
-  static const uint64_t nothing = 0;
+  uint64_t nothing = 0;                         /* not const: the driver wants to be able to write in the pages that it is given (cdev_sgdma.c) */
   uint32_t before = 0, more = 0;
   TRY(peek(c, f, V4_CL_WORDS, &before, err));
   if (before + n == UINT32_MAX) {               /* once every 2^32 words: that count would not be believed, so one word more jumps over it */

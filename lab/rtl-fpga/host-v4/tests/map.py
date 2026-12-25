@@ -56,6 +56,7 @@ def tools():
 
 
 SMALL = dict(NX=2, NY=1, L=3, DP=2, DT=2)
+SPECIAL = [0, 1, 0xffffffff, 0xfffffffe, 0xbaadc1df]                # values of a register that could be taken for something else
 QUICK = (5, 5, 0, 1, 0, 8, 0)                                       # times of the memory of the host: everything lands at once and in order
 REFERENCE = dict(XF=512)                                            # the reference has room for everything
 
@@ -357,13 +358,13 @@ def group_cl():
             new = [r.getrandbits(16) for _ in range(n)]
             at = 1 << 18 if what in ('word', 'read') else 0x80000006
             if what == 'read' and r.random() < .5:                  # a register
-                at, new = 0x80000006, [r.choice([0, 1, 0xffffffff, 0xfffffffe, r.getrandbits(32)])]
+                at, new = 0x80000006, [r.choice(SPECIAL + [r.getrandbits(32)])]
             late, fails = r.choice([0, 0, 1, 2]), int(what == 'read' and r.random() < .1)
             x.m.cl.bench_pattern(m, 0, 0)
             if what == 'read':
                 assert x.m.write(0, at, new)[0] == 0
             if what == 'register':
-                new = [r.choice([0, 1, 0xffffffff, 0xfffffffe, r.getrandbits(32)])]
+                new = [r.choice(SPECIAL + [r.getrandbits(32)])]
             full = b.bench_register(m, 0, V['V4_CL_WORDS']) + words & 0xffffffff == 0xffffffff      # only another program leaves it so: "load its AFI again"
             at_j = b.bench_register(m, 0, j)
             b.bench_pattern(m, pattern, words)
@@ -439,6 +440,58 @@ def group_rereads():
 
 
 
+def group_start():
+    """a run after one with held inputs, and one of the writes that start it is lost: an error, or everything is right. Those of
+    the registers are seen before the start, or the run would go on for the cycles, or with the inputs, of the one before"""
+    doc, istr = next((d, i) for n, d, i in chip.small() if n == 'sum of the inputs')
+    S, said = chip.sequences, []
+
+    def fresh(x):                                                   # the bench gives the inputs from the cycle where the machine is
+        x.s.rt.drop()
+        for y in (x.s.b.failed, x.s.b.err_in, x.s.b.err_out, x.s.b.too_wide):
+            y.clear()
+        x.s.b.next_cycle = x.s.ref.j
+    for lost in range(4):
+        with Room(dict(doc, W=64), istr, SMALL) as x:
+            x.s.run(3, S.HELD)
+            fresh(x)
+            x.s.check_same()
+            x.m.lose(1, 0, lost)
+            try:
+                x.s.run(4, S.STREAMING)
+                x.s.check_same()
+                why = ''
+            except (AssertionError, KeyError, lib.LibError) as e:     # KeyError: the run has stopped before what the bench has given
+                why = L.fnxrt_error(x.s.rt.r).decode()
+                assert why, f'write {lost} of a start lost, and no error: {type(e).__name__} {e}'
+            n, where = x.m.found()
+            assert n == 1, f'{n} writes lost'
+            assert lost not in (0, 2) or 'after writing' in why, f'the {where} lost, and nobody has read it again: {why or "no error"}'       # N, and the held inputs
+            said.append(f'{where}: {why or "all is right"}')
+            if why:
+                x.s.load()
+            fresh(x)
+            x.s.run(4, S.STREAMING)
+            x.s.check_same()
+    print('  ', *said, sep='\n   ')
+
+
+def group_number():
+    """the number of the run after a reset, when it is past 32,768: an FPGA throws away what is of an old run, and the first batches reach it
+    from the others before its own start"""
+    doc, istr = __import__('reset').cl_cores.full_program(cl.CONFS[0], 2, True)
+    with Room(doc, istr, cl.CONFS[0]) as x:
+        x.s.run(3, 0)
+        assert L.v4_test_run_number(x.m.v, 40000) == 0
+        x.m.cl.bench_error(x.m.b, 0)                                # so that the load resets
+        before = x.m.resets
+        x.s.load()
+        assert x.m.resets == before + 1
+        x.m.cl.bench_stagger(x.m.b, 3000)
+        x.s.run(4, 0)
+        x.s.check_same()
+
+
 def group_clock():
     """the clock of the cores: not there yet, lost, of another frequency"""
     if not circuit.two_clocks():
@@ -482,6 +535,30 @@ def group_clock():
             x.s.load()
             x.s.run(3, 0)
             x.s.check_same()
+    r, tally = random.Random(3), collections.Counter()
+    for i in range(16):                                             # it goes away in the middle of a long DMA
+        with Room(dict(doc, W=1024), istr, SMALL) as x:
+            b, m, d = x.m.cl, x.m.b, [r.getrandbits(16) for _ in range(1024)]
+            assert x.m.write(0, 1 << 18, d)[0] == 0
+            b.bench_lose_clock(m, 0, r.randrange(400))
+            try:
+                got, text = x.m.write(0, 1 << 18, d)[1] if i % 2 else list(x.m.read(0, 1 << 18, 1024)), ''
+                assert i % 2 or got == d, 'wrong words'
+                text = got if i % 2 else ''
+            except AssertionError as e:
+                text = str(e)
+            assert not text or lost in text, f'the clock lost in the middle of a DMA: {text!r}'
+            x.m.check()
+            said = b.bench_register(m, 0, 0x34) & 2
+            assert text or not said or i % 2 and x.m.write(0, 1 << 18, [1])[0], 'without clock, and all is right'
+            tally['written' if i % 2 else 'read', 'an error' if text else f'all is right, and the clock {"has gone away after it" if said else "is there"}'] += 1
+            x.m.shut()
+            b.bench_lose_clock(m, -1, 0)
+            b.bench_load_afi(m)
+            x.m.open()
+            x.s.rt = lib.Rt(x.s.name, x.m.backend)
+            x.s.load()
+    print('  ', dict(tally))
     doc, istr = __import__('reset').cl_cores.full_program(cl.CONFS[0], 2, True)
     with Room(doc, istr, cl.CONFS[0]) as x:                         # two FPGAs, and one says that it runs faster
         x.m.shut()
@@ -500,7 +577,7 @@ GROUPS = {n[6:]: f for n, f in list(globals().items()) if n.startswith('group_')
 # ---------------------------------------------------------------------------------------------- the numbers changed one at a time
 # who must see a number: `runs`, if it is not here
 SEEN_BY = dict(V4_RUNNING='states', V4_DRAINING='states', V4_R_CYCLE='cycle', V4_MAX_VCPL='vcpl', V4_MAX_Q='q', V4_MAX_ROWS='rows', V4_ROW='rows', V4_MAX_BATCHES='built',
-               V4_MAX_LANES='built', V4_QUEUE_MARGIN='queue', V4_BATCH_CYCLES='deliver', V4_X_REREADS='rereads', V4_CL_ALL_ERRORS='cl', V4_R_ERRORS='errors', V4_CL_CLOCK='clock', V4_CL_NO_CLOCK='clock',
+               V4_MAX_LANES='built', V4_QUEUE_MARGIN='queue', V4_BATCH_CYCLES='deliver', V4_X_REREADS='rereads', V4_CL_ALL_ERRORS='cl', V4_R_ERRORS='errors', V4_R_RUN='number', V4_CL_CLOCK='clock', V4_CL_NO_CLOCK='clock',
                V4_CLOCK_THERE='clock', V4_CLOCK_LOST='clock', V4_CLOCK_SHIFT='clock')
 # not one more and one less: those that are not a number of the circuit, or that count by bits or by bytes
 INSTEAD = dict(V4_THE_MACHINE=(0, 1 << 30), V4_CL_ALL_ERRORS=(0x0F, 0x1E, 0x20), V4_DMA_BYTES=(4, 16), V4_CLOCK_LOST=(1, 4),
@@ -510,7 +587,7 @@ INSTEAD = dict(V4_THE_MACHINE=(0, 1 << 30), V4_CL_ALL_ERRORS=(0x0F, 0x1E, 0x20),
 def changes(name, v):
     if name in INSTEAD:
         return INSTEAD[name]
-    step = 4 if name.startswith('V4_CL_') and name not in ('V4_CL_READ', 'V4_CL_WRITE', 'V4_CL_IDENTITY', 'V4_CL_VERSION_1') else 1
+    step = 4 if name.startswith('V4_CL_') and name not in ('V4_CL_IDENTITY', 'V4_CL_VERSION_1') else 1
     return [x for x in (v - step, v + step) if x >= 0]
 
 

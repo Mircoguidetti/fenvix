@@ -109,7 +109,11 @@ struct Bench {
     }
     bool no_clock(int f) { return clocks[f].broken || !x[f]->locked; }
     void connect_shell() {                                          // again: it forgets the error that the circuit has answered with
-        for (auto &v : x) v->pcis_awvalid = v->pcis_wvalid = v->pcis_arvalid = 0;
+        for (auto &v : x) {
+            v->pcis_awvalid = v->pcis_wvalid = v->pcis_arvalid = 0;
+            v->pcis_bready = v->pcis_rready = 1;
+        }
+        for (int i = 0; i < 400; i++) step();                       // the false shell gives up at the first answer: the others are still to come
         finta_collega(all, pointers.data(), [](void *q, int f) { auto &b = *(Bench *)q; if (b.only >= 0) b.alone(f); else b.step(); }, this);
         finta_opzioni(rng.g(), 0);
     }
@@ -138,6 +142,7 @@ struct Bench {
         char name[] = "/tmp/host-v4-cl-XXXXXX";
         if (!mkdtemp(name)) { bad("mkdtemp"); return; }
         dir = name;
+        if (pipe(tube)) bad("pipe");
         lock = dir + "/lock";
 #ifdef TWO_CLOCKS
         Verilated::fatalOnError(false);
@@ -154,6 +159,7 @@ struct Bench {
     }
     ~Bench() {
         for (auto &v : x) v->final();
+        for (int fd : tube) close(fd);
         if (!dir.empty() && system(("rm -rf " + dir).c_str())) perror("rm");
     }
     void bad(const std::string &s) { if (wrong.empty()) wrong = "cycle " + std::to_string(mem.cycle) + ": " + s; }
@@ -198,6 +204,7 @@ struct Bench {
     // ---- time
     uint64_t now() const { return mem.cycle * NS + jump; }
     void alone(int f) {                                             // one cycle of FPGA f, with the bus still: for the long loads
+        clock_goes_away();
         cores_until_shell(f);
         auto &v = *x[f];
         v.clk = 0;
@@ -208,7 +215,7 @@ struct Bench {
     }
     void step() {
         mem.advance();
-        if (clock_of >= 0 && --clock_after < 0) lose_clock(clock_of), clock_of = -1;
+        clock_goes_away();
         if (trouble == BELL && happened) memcpy(&mem.m[(size_t)8 * XS_PAGE + fnxs_bell_offset(a) + 8 * (size_t)victim], &false_bell, 8);
         if (mem.on) for (int f = 0; f < used; f++) {                // the referee must know what the host has read
             uint64_t v;
@@ -253,6 +260,7 @@ struct Bench {
         }
     }
 
+    void clock_goes_away() { if (clock_of >= 0 && --clock_after < 0) lose_clock(clock_of), clock_of = -1; }
     void bench_clock(int64_t after) { clock_of = victim, clock_after = after; }
 
     // ---- what the program does
@@ -395,10 +403,21 @@ struct Bench {
         }
         return 0;
     }
+    // can the kernel write in those pages? It is asked to put back a byte of each, that comes from there
+    bool writable(void *data, size_t bytes) {
+        for (char *p = (char *)data, c; p < (char *)data + bytes; p = (char *)(((uintptr_t)p | 4095) + 1)) {
+            if (write(tube[1], p, 1) != 1) return false;
+            if (read(tube[0], p, 1) != 1) return (void)!read(tube[0], &c, 1), false;
+        }
+        return true;
+    }
+    int tube[2] = {-1, -1};
     // the driver: now and then a signal interrupts it, or it moves less than it should
     ssize_t dma(int file, void *data, size_t bytes, uint64_t address, bool from_card) {
         const int f = (file - FILES) / 16 - lead;
         calls++;
+        // the driver takes the pages of the program to write in them, also when it only reads them (cdev_sgdma.c, get_user_pages_fast(…, 1))
+        if (!writable(data, bytes)) return errno = EFAULT, -1;
         if (f < 0 || f >= all || (file - FILES) % 16 != from_card) { bad("DMA on file " + std::to_string(file)); return -1; }
         if (bytes > 8192) bad("a DMA of " + std::to_string(bytes) + " bytes");      // PIANO.md 3: written here again, so that V4_DMA_MOST is looked at
         if (address % 8 || address >> 21 != (address + bytes - 1) >> 21) bad("a DMA over two spaces");
@@ -572,9 +591,9 @@ void bench_pattern(Bench *b, uint64_t lost, uint32_t words) { b->pattern = lost;
 uint64_t bench_how_lost(Bench *b, uint32_t *at) { *at = b->lost_at; return b->lost; }          // how many; the first: register, or bit 30 for the DMA; bit 31: a write
 void bench_late(Bench *b, int blocks) { b->late = blocks; }         // the words of the next blocks arrive just after the first look, and then the host is still for a while
 void bench_error(Bench *b, int f) { b->half_a_word(f); }            // an error of the CL, now
-// a word for a core while the cores are being reset: bit 4 of the errors of the CL
+// a word for a core, written with the address and command registers of CL.md §2 (nobody else uses them), while the cores are being reset: bit 4 of the errors of the CL
 void bench_lost(Bench *b, int f) {
-    for (auto &x : std::initializer_list<std::pair<uint32_t, uint32_t>>{{V4_CL_RESET, 1}, {V4_CL_ADDRESS, 0}, {V4_CL_COMMAND, V4_CL_WRITE}, {V4_CL_RESET, 0}})
+    for (auto &x : std::initializer_list<std::pair<uint32_t, uint32_t>>{{V4_CL_RESET, 1}, {0x10, 0}, {0x1C, 1}, {V4_CL_RESET, 0}})
         if (pf_scegli(f) || pf_ocl_scrivi(x.first, x.second)) b->bad("OCL");
 }
 uint32_t bench_register(Bench *b, int f, uint32_t offset) { return b->access(f, offset); }

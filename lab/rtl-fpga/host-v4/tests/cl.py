@@ -27,7 +27,7 @@ from chip import L, Port, lib, u32, u64  # noqa: E402
 
 NOW = os.path.join(chip.programs.BUILD, f'cl-{os.getpid()}-')
 # the bridge of the CL counts on DT = 2
-CONFS = [dict(NX=2, NY=2, L=4, DP=2, DT=2), dict(NX=2, NY=3, L=7, DP=3, CN=2, DT=2)]
+CONFS = [dict(NX=2, NY=2, L=4, DP=2, DT=2), dict(NX=2, NY=3, L=7, DP=3, CN=2, DT=2, XF=256)]      # the queue of XSENDs has 512 places or 256
 SMALL = dict(NX=2, NY=1, L=3, DP=2, DT=2)
 STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED, BELL = range(1, 9)
 TROUBLES = {STUCK: (lib.ETIMEOUT, 'nothing moves'), WRITE_ERROR: (lib.EMACHINE, 'of the exchange'), READ_ERROR: (lib.EMACHINE, 'of the exchange'),

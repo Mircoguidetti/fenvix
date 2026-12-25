@@ -27,7 +27,8 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--proc
          'loads': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'bad_loads'],
          'lost': ['cl.py', '--sequences', '24', '--first', '61000', '--processes', '1', '--one', '--often', 'lost_access'],
          'late': ['cl.py', '--sequences', '4', '--first', '71000', '--processes', '1', '--one', '--often', 'late_words'],
-         'opening': ['cl.py', '--openings', '40', '--first', '7', '--processes', '1', '--one'],
+         'opening': ['cl.py', '--openings', '6', '--fpgas', '2', '--kind', '1', '--processes', '1', '--one'],
+         'start': ['map.py', '--groups', 'start'],
          'third': ['cl.py', '--openings', '2', '--fpgas', '3', '--kind', '1', '--among', '79', '111', '--processes', '1', '--one'],
          'programs': ['cl.py', '--sequences', '80', '--first', '60000', '--steps', '1', '--processes', '1', '--one'],
          'clock': ['map.py', '--groups', 'clock'],
@@ -139,6 +140,8 @@ FAULTS = [
     ('the clock is not looked at after a DMA', 'loses', 'cl.c', '  TRY(has_clock(c, f, &(uint32_t){0}, err));\n', ''),
     ('no time for the clock to start', 'clock', 'cl.c', '#define CLOCK_STARTS_NS 1000000u', '#define CLOCK_STARTS_NS 0u'),
     ('FPGAs with two different clocks', 'clock', 'cl.c', 'if (clock != first)', 'if (0)'),
+    ('a register that is worth what the CL answers without clock', 'map', 'cl.c', '? has_clock(c, f, &(uint32_t){0}, err) : 0;', '? does_not_answer(c, f, err) : 0;'),
+    ('the word more from a page that cannot be written', 'map', 'cl.c', '  uint64_t nothing = 0; ', '  static const uint64_t nothing = 0; '),
     # reset
     ('reset: the exchange stays on', 'reset', 'cl.c', 'if (fnxs_turn_off(h)) return does_not_stop(c, err);', '(void)does_not_stop;'),
     ('reset: the cores are not', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_RESET, 1, 1, err));', ''),
@@ -157,7 +160,7 @@ FAULTS = [
     ('reset: the errors of before are not told', 'loads', 'cl.c', 'TRY(peek(c, f, V4_CL_ERRORS, &c->before[f], err));', ''),
     ('any version of the CL is good', 'cl', 'cl.c', ' || version != V4_CL_VERSION_1', ''),
     ('files of the DMA left open', 'cl', 'aws.c', '  if (b->to_card >= 0) close(b->to_card);\n', ''),
-    ('a register written is not looked at', 'lost', 'cl.c', 'return write_and_look(c, f, direct(a), v, v, err);', 'return poke(c, f, direct(a), v, err);'),
+    ('a register written is not looked at', 'start', 'cl.c', 'return write_and_look(c, f, direct(a), v, v, err);', 'return poke(c, f, direct(a), v, err);'),
     ('registers looked at only once', 'cl', 'cl.c', '#define LOOKS 8', '#define LOOKS 1'),
     ('a register of the exchange written is not looked at', 'opening', 'cl.c', '  c->xs.register_errors++;', ''),
     ('the exchange is turned on with a register that is wrong', 'opening', 'cl.c', 'if (reg == FNXS_R_COMMAND && v && c->xs.register_errors != c->refused) return;', ''),
@@ -216,7 +219,7 @@ def one(fault):
     env = dict(os.environ, HOST_V4_SOURCES=d, FNXRT_LIB=os.path.join(d, 'build', 'tests.so'), HOST_V4_BUILD=os.path.dirname(d), PYTHONDONTWRITEBYTECODE='1')
     p = subprocess.Popen([sys.executable, os.path.join(HERE, TESTS[test][0]), *TESTS[test][1:]], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
     try:
-        out, _ = p.communicate(timeout=480)
+        out, _ = p.communicate(timeout=900)
         lines = out.splitlines() or ['']
         why = [x for x in lines if x.startswith('DIFFERENT')]
         got = 'a fault that cannot be tried' if any('does not build' in x for x in why) else 'seen' if p.returncode and why else 'missed' if not p.returncode and lines[-1] == 'RIGHT' else 'the test has not worked'

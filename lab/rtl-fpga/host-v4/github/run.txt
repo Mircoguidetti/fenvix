@@ -1,26 +1,27 @@
 # one command of tests/ for each machine; the machines start when this file changes. "E2": on the circuit of commit b1b6b9a1, with one clock;
-# the others on the circuit of this checkout
+# the others on the circuit of this checkout. This time it has the mailboxes in LUTs and the queue of 256 places
 faults.py --part 0 6
 faults.py --part 1 6
 faults.py --part 2 6
 faults.py --part 3 6
 faults.py --part 4 6
 faults.py --part 5 6
+map.py --change --part 0 3
+map.py --change --part 1 3
+map.py --change --part 2 3
 cl.py --openings 4 --first 0
 cl.py --openings 4 --first 1
 cl.py --openings 4 --first 2
 cl.py --openings 4 --first 3
-map.py --change --part 0 2
-map.py --change --part 1 2
-cl.py --sequences 100 --first 200000
-cl.py --sequences 100 --first 200100
-cl.py --sequences 100 --first 210000 --often lost_access
-cl.py --sequences 60 --first 220000 --often lost_clock
+cl.py --sequences 100 --first 300000
+cl.py --sequences 100 --first 300100
+cl.py --sequences 100 --first 310000 --often lost_access
+cl.py --sequences 60 --first 320000 --often lost_clock
 reset.py --cases 24
-runs.py --sequences 3000 --first 210000
+runs.py --sequences 3000 --first 310000
 map.py
 loader.py
-E2 cl.py --sequences 100 --first 230000
-E2 cl.py --sequences 100 --first 230100
+E2 cl.py --sequences 100 --first 330000
+E2 cl.py --sequences 100 --first 330100
 E2 reset.py --cases 24
 E2 map.py
