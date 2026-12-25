@@ -123,8 +123,10 @@ Le regole 1-5 sono quelle della porta (`CL-bozza.md`, provate in P3-P7); le 6-11
 2. Fra due Vcycle l'host fa, nell'ordine: legge per nome i registri RTL, le memorie RTL e le uscite (ISA §6: a fine
    Vcycle, dai posti padroni, prima dello scambio); legge i buffer degli XSEND e consegna le caselle (ISA §5, C = 0);
    scrive gli ingressi (ISA §6, C = 0); scrive 1 in `avvio`.
-3. Caricamento: programma, lunghezza, tabella, valori iniziali di tutti i registri (C = 0), memoria a 0, VCPL. Il
+3. Caricamento: programma, lunghezza, tabella, valori iniziali di tutti i registri (C = 0), memoria a 0
+   (poi le immagini, sotto), VCPL. Il
    core non azzera niente da solo, tranne il numero degli XSEND, che riparte da 0 a ogni Vcycle.
+   Se il programma ha immagini (`ISA.md` §8.1) l'host scrive poi le loro parole nella memoria, che nel resto vale 0.
 4. Fotografia: l'host legge tutti i registri {C, V} e la memoria di ogni core a motore fermo; il ripristino li scrive
    con la stessa porta. La corsa dopo un ripristino è uguale a quella dopo la fotografia.
 5. Un core costruito senza memoria locale (O8) legge 0 e non scrive: un programma con `LLD`/`LST` su quel core non si

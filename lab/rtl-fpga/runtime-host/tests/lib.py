@@ -68,7 +68,7 @@ def load_library():
             ('warnings', C.c_char_p, [V]), ('load', I, [V]), ('cycle', u64, [V]), ('set', I, [V, I, u64]),
             ('count', I, [V]), ('find', I, [V, I, C.c_char_p]), ('info', I, [V, I, P(Info)]), ('condition', I, [V, C.c_char_p]),
             ('input_words', C.c_size_t, [V]), ('output_words', C.c_size_t, [V]), ('read', I, [V, I, u32, u32, U32P]),
-            ('deposit', I, [V, P(Dep), C.c_size_t]), ('set_input', I, [V, I, U32P]),
+            ('deposit', I, [V, P(Dep), C.c_size_t]), ('image', I, [V, I, u32, U32P]), ('set_input', I, [V, I, U32P]),
             ('run', I, [V, u64, C.c_uint16, P(Bench), P(Outcome)]), ('queued_groups', C.c_size_t, [V]), ('drop_groups', I, [V]),
             ('snapshot', I, [V, P(V)]), ('restore', I, [V, V]), ('snap_cycle', u64, [V]), ('snap_save', I, [V, V, C.c_char_p]),
             ('snap_read', I, [V, C.c_char_p, P(V)]), ('snap_free', None, [V])]:
@@ -164,6 +164,11 @@ class Rt:
             alive.append(b)
             x.h, x.entry, x.n, x.val = h, entry, len(values), C.cast(b, U32P)
         self._(L.fnxrt_deposit(self.r, d, len(items)))
+
+    def image(self, name, values):
+        h = self.h[STATE, name]
+        p = words(self.info[h]['w'])
+        self._(L.fnxrt_image(self.r, h, len(values), to_words(sum(v << 32 * p * i for i, v in enumerate(values)), p * len(values))))
 
     def set_input(self, name, v):
         h = self.h[INPUT, name]

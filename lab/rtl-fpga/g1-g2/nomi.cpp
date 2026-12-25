@@ -14,6 +14,9 @@
 // - una memoria si legge dalla fotografia (fnxm_stato); **non si scrive**: il motore non ha una funzione C che scriva
 //   le memorie (motore.cpp, extern "C": solo fnxm_scrivi_v e fnxm_scrivi_c, che scrivono i registri dei core).
 //   Serve una funzione in più nel motore (dipendenza scritta in RISULTATI.md).
+// - un programma con il contenuto iniziale delle memorie (versione 101) e letture anticipate: **neanche i registri si
+//   scrivono**. Un registro di una lettura anticipata tiene la parola letta il ciclo prima: cambiando il registro da cui
+//   viene il suo indirizzo resterebbe quella vecchia, e qui non c'è come rifarla.
 // Tre elenchi di nomi separati, come nel FNX-IR (fnx.py: ingressi, uscite, stato): ingressi (fnxn_trova_in), uscite
 // (fnxn_trova_out) e stato, cioè registri e memorie (fnxn_trova). Così un ingresso, un'uscita e un registro possono
 // avere lo stesso nome, qualunque sia il nome (revisioni gstack dei giri 1 e 2, B1).
@@ -95,6 +98,7 @@ struct Nomi {
     std::map<std::string, int> indice[3];          // 0 = stato (registri e memorie), 1 = ingressi, 2 = uscite
     static int elenco(int tipo) { return tipo == FNXN_IN ? 1 : tipo == FNXN_OUT ? 2 : 0; }
     long parole_stato = 0;
+    long anticipate = 0;                           // letture anticipate di un programma con immagini
     int R = 0, ncore = 0;
     std::string errore;
     std::vector<uint16_t> foto;                    // buffer per fnxm_stato
@@ -114,7 +118,8 @@ struct Nomi {
     explicit Nomi(const std::string &testo) {
         Lettore r(testo);
         r.parola("FNXM");
-        if (r.n() != 1) throw Errore{"file .fnxm: versione diversa da 1"};
+        long versione = r.n();
+        if (versione != 1 && versione != 101) throw Errore{"file .fnxm: versione diversa da 1 e 101"};
         r.parola("P");
         long P[8];
         for (auto &x : P) x = r.n();               // F NX NY R W P L vcpl
@@ -188,6 +193,21 @@ struct Nomi {
             r.n(); r.n();
             long nd = r.n();
             for (long j = 0; j < nd; j++) { Posto p = posto(r); arrivi.insert({p.core, p.r}); }
+        }
+        if (versione == 101) {                     // il contenuto lo carica il motore: qui si salta con gli stessi conteggi
+            r.parola("IMAGES");
+            long ni = r.n();
+            if (ni < 1) throw Errore{"file .fnxm: versione 101 senza immagini"};
+            for (long i = 0; i < ni; i++) {
+                long m = r.n(), nv = r.n();
+                if (m < 0 || m >= nm) throw Errore{"file .fnxm: immagine di una memoria che non c'è"};
+                for (long j = 0; j < nv * (1 + voci[voci.size() - (size_t)(nm - m)].np); j++) r.n();
+            }
+            r.parola("LOADABLE");
+            long nl = r.n();
+            for (long i = 0; i < nl; i++) r.n();
+            r.parola("DERIVED");
+            anticipate = r.n();
         }
         r.parola("FINE");
         for (auto &v : voci)
@@ -312,6 +332,10 @@ int fnxn_scrivi(void *nn, void *m, int i, const uint16_t *parole) {
         for (int j = 0; j < v.np; j++)
             for (auto &p : v.ingresso[j]) { fnxm_scrivi_v(m, p.core, p.r, parole[j]); fnxm_scrivi_c(m, p.core, p.r, 0); }
         return 0;
+    }
+    if (n->anticipate) {
+        n->errore = v.nome + ": il programma ha il contenuto iniziale di una memoria (immagine) e letture anticipate: un registro non si scrive da fuori";
+        return 1;
     }
     for (int j = 0; j < v.np; j++) {
         fnxm_scrivi_v(m, v.padrone[j].core, v.padrone[j].r, parole[j]);

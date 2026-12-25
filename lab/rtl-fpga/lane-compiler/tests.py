@@ -21,6 +21,7 @@ import emit_v5
 import fast_run
 import fnx
 import graph as G
+import images as IMAGES
 import lane_registers
 import modello_v5 as V5
 import proofs
@@ -115,6 +116,36 @@ def test_files_of_a_program_with_the_lane():
         assert last['vcpl'] == p.vcpl and 'seeds' not in last and len(text.strip().split('\n')) == 3
 
 
+def test_first_contents_of_the_memories():
+    """`isa` 104 and 105: from the file of the chip to the machines; the words are those of the image"""
+    def build(f):
+        at, rom, unused = f.registro('at', 2, 0), f.memoria('rom', 40, 4, 'rom'), f.memoria('unused', 8, 4, 'unused')
+        f.prossimo(at, f.op('add', 2, [at, f.op('const', 2, [], [1])]))
+        for m, w in (rom, 40), (unused, 8):
+            f.scrivi(m, f.ingresso(f'en{w}', 1), at, f.op('const', w, [], [0]))
+        f.uscita('word', f.op('memr', 40, [rom, at]))
+        f.uscita('count', f.op('add', 40, [f.op('memr', 40, [rom, at]), f.op('const', 40, [], [1])]))
+    words = [68, 51 << 32, 0, 17]
+    f = chip(build).with_images({'rom': IMAGES.Image({k: v for k, v in enumerate(words) if v}, True), 'unused': IMAGES.Image({1: 1}, False)})
+    with tempfile.TemporaryDirectory() as d:
+        source, out = write(d, f), os.path.join(d, 'p')
+        for lane in True, False:
+            assert run_cli([source, '--torus', '2x1', '--out', out, *([] if lane else ['--no-lane'])])[0] == 0
+            assert os.path.exists(out + '.fnxc.bin') == lane                 # the kind of program decides its files, with images too
+            with open(out + '.fnxp.json', encoding='utf-8') as h:
+                doc = json.load(h)
+            assert doc['isa'] == 104 + lane and list(doc['immagini']) == doc['loadable'] == ['rom'] and doc['derivati'] == []
+            p = C.compile_chip(f, 2, 1, lane=lane)
+            assert p.machine.memories_with_images()[1].images.keys() == {'rom'}
+            machine = (V5 if lane else paths.MODEL4).Macchina(p.machine)
+            for k in range(5):
+                machine.corsa(1, lambda _j: {'en40': 0, 'en8': 0})
+                seen = machine.leggi_uscita('word'), machine.leggi_uscita('count')
+                assert seen == (words[k % 4], words[k % 4] + 1), (lane, k, seen)
+        with changed(C.program_images, attach=lambda doc, _images, _derived: doc):
+            raises(C.CheckFailed, 'first contents of the memories: images lost', C.compile_chip, f, 2, 1)
+
+
 def test_files_of_a_program_without_the_lane():
     with tempfile.TemporaryDirectory() as d:
         source, out = write(d, chip(counter)), os.path.join(d, 'p')
@@ -188,7 +219,7 @@ def test_refused_before_any_work():
                                            (source, '2x1024', os.path.join(d, 'p'), '2048 cores, more than the 2047')):
                 code, _o, err = run_cli([file, '--torus', torus, '--out', out])
                 assert code == 1 and text in err and 'Traceback' not in err, err
-            raises(AssertionError, 'the compiler started', C.compile_chip, None, 2047, 1)
+            raises(AssertionError, 'the compiler started', C.compile_chip, chip(counter), 2047, 1)
 
 
 def test_a_failed_check_writes_nothing():
@@ -1080,6 +1111,13 @@ def test_fast_run_counts_the_carries():
             m.vcycle({'enable': 1})
             total += carries
             assert m.register('count') == value + 1 and m.carries.tolist() == ([0, total] if lane else [total, 0]), (lane, hex(value), m.carries)
+
+
+def test_fast_run_wants_the_whole_state():
+    m = fast_run.Machine(C.compile_chip(chip(dead), 2, 1, keep_dead_state=True).machine)
+    raises(ValueError, "registers missing: ['nobody']", m.load, {'count': 1}, {})
+    m.load({'count': 1, 'nobody': 2}, {})
+    assert m.register('count') == 1 and m.register('nobody') == 2
 
 
 def test_fast_run_does_one_fpga_and_one_vcycle():

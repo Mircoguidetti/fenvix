@@ -40,11 +40,11 @@ endmodule
 
 
 def generate(out, *more):
-    """-> (exit code, what it says)"""
+    """-> (exit code, what it says). The report of the translator is not there and genera.py wants to be told that we know: this circuit has nothing to report"""
     with open(os.path.join(WORK, 'v0.fnx'), encoding='utf-8') as h, open(os.path.join(WORK, 'uvm.fnx'), 'w', encoding='utf-8') as o:
         o.write(re.sub('^clock .*', 'clock clk', h.read(), count=1, flags=re.M))        # the translator gives the clock a name that no shell takes
     r = subprocess.run([sys.executable, '-I', os.path.join(G, 'genera.py'), '--top', 'shell', '--verilog', SOURCE, '--fnx', os.path.join(WORK, 'uvm.fnx'), '--F', str(F),
-                        '-o', out, *more], capture_output=True, text=True, cwd=os.path.join(WORK, 'A'))
+                        '-o', out, '--accetta-rapporto', *more], capture_output=True, text=True, cwd=os.path.join(WORK, 'A'))
     return r.returncode, r.stdout + r.stderr
 
 

@@ -25,12 +25,12 @@ Each program says at its top what it does and exits with 1 if something is wrong
 
 ## The changes carried to the files of today
 `patches/` stays as it is: it is made for the commits above, and `build_tree.py` without `--at` needs it. `ported/` has the same seven changes made again on the
-common branch at 73e28dc2 (compiler with batches; 1, 2 and 3 are the graft A, and ISA.md is now in 1, no more in 6), and `host-v4.patch`: what `lab/rtl-fpga/host-v4` needs together with 5 and 6
-(its loader refuses a program with images and says so, its tests know of `loadable`), made on that branch at 6ca363c5 (it fits at 484d4f48 too). Only 2 is really different: there it is written
+common branch: 1, 2 and 3 at 73e28dc2 (graft A, with ISA.md in 1 and no more in 6); 4, 5, 6 and `host-v4.patch` at 35f024ff (graft B). `host-v4.patch` is what `lab/rtl-fpga/host-v4`
+needs together with 5 and 6: its loader refuses a program with images and says so, its tests know of `loadable`. Only 7 is still to be grafted. Only 2 is really different: there it is written
 again by hand. If those files have changed when the graft is made, they are carried once more, from a tree with the changes in it:
 `build_tree.py --write TREE --patches ported`.
 
-    P1=$PWD/ported APPLY="1 2 3" STEPS="0 3" PATCHES=$P1 bash ../lavori-lanciabili/graft_check.sh SCRATCH      # the branches still running: COMMON, HOST, BRANCHES of the day
+    PATCHES=$PWD/ported APPLY="7" STEPS="0 7" bash ../lavori-lanciabili/graft_check.sh SCRATCH      # the branches still running: COMMON, HOST, BRANCHES of the day
 
 ## How a graft is proved
 The translator on the common branch is not the one that patch 7 opens. So a proof that starts from Verilog stops in the same way before and after, the compilers are

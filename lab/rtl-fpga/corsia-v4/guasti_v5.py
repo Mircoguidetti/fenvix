@@ -120,7 +120,7 @@ GUASTI = [
     ('limiti: coda della corsia a s + L', "(t - (p.L - p.Lf if c == p.base else 0), c)", "(t, c)"),
     ('limiti: tutte le code a s + Lf', "(t - (p.L - p.Lf if c == p.base else 0), c)", "(t - (p.L - p.Lf), c)"),
     # --- scrittura
-    ('scrivi_file non controlla', "    if controlla:\n        Programma(doc, istruzioni, dati)\n", ""),
+    ('scrivi_file non controlla', "    if controlla:\n        Programma(doc, istruzioni, dati, images=images)\n", ""),
 ]
 
 

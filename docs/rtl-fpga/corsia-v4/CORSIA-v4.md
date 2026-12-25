@@ -95,7 +95,7 @@ I campi sono nell'ordine degli ingressi di `corsia.v`, quindi fra la memoria di 
 
 **Riporti.** Il riporto che un'istruzione legge (`c` di `ADDC` e `SUBB`, `a` di `GETC`) deve essere stato scritto **da un `ADD`, `ADDC`, `SUB` o `SUBB` dello stesso core, o della stessa corsia, nello stesso Vcycle**: conta l'ultima
 scrittura di quel registro prima della lettura. Un `SEND` azzera il riporto, e così ogni altra istruzione. Quindi una catena di riporto sta **tutta** nella corsia o tutta in un core. La regola vale per ogni core di un programma con
-`isa` = 5. Se chi legge guarda un registro di arrivo (sotto 2.048 nella corsia, da 1.792 in su in un core) l'errore si vede già dalla parola; negli altri casi si guarda chi ha scritto il registro.
+`isa` = 5 o 105. Se chi legge guarda un registro di arrivo (sotto 2.048 nella corsia, da 1.792 in su in un core) l'errore si vede già dalla parola; negli altri casi si guarda chi ha scritto il registro.
 
 ## 6. Pausa
 La corsia si ferma e riparte **nello stesso ciclo** dei core normali (`ISA-v4.md` §5.3). Con la corsia però la pausa minima si allunga:
@@ -108,7 +108,7 @@ Fermando il clock invece dell'emissione basta un ciclo, come in v4. Un buco fra 
 
 ## 7. File del programma
 In `NOME.fnxp.json`, oltre a quello che c'è in v4:
-- `isa` = 5; `Lf`, `Sc`, `Pc`; `corsia_sha256`, l'impronta del file qui sotto;
+- `isa` = 5, o 105 se il programma ha delle immagini (`ISA.md` §8.1: stesse chiavi, stesse regole); `Lf`, `Sc`, `Pc`; `corsia_sha256`, l'impronta del file qui sotto;
 - `corsie`: al più una voce per FPGA, {`fpga`, `init` (registro, valore da 16 bit; riporto 0; un registro una volta sola), `tabella` (32 voci), `posti` (8 coppie [inizio, lunghezza], in parole)}. La corsia **non** compare in `core`.
 
 Le parole stanno in `NOME.fnxc.bin`: 16 byte per parola, little-endian, i 56 bit alti a 0; una corsia dopo l'altra nell'ordine di `corsie`, posto 0-7, senza buchi. `NOME.fnxp.bin` non cambia.
@@ -133,7 +133,7 @@ Con V = 1 e senza salti si fanno tutti sul programma, prima di partire. Un progr
 
 | | Controllo | § |
 | --- | --- | --- |
-| K1 | `isa` = 5, `voli` = 1, `Rnd` = 0, `Rd` = 0 in ogni core; NX · NY ≤ 2.047; 2 ≤ Lf < L, 1 ≤ Sc ≤ 255, Pc ≤ 4.096; 8 posti; le misure sono quelle del circuito costruito (registro 21) | 1, 8 |
+| K1 | `isa` = 5 o 105, `voli` = 1, `Rnd` = 0, `Rd` = 0 in ogni core; NX · NY ≤ 2.047; 2 ≤ Lf < L, 1 ≤ Sc ≤ 255, Pc ≤ 4.096; 8 posti; le misure sono quelle del circuito costruito (registro 21) | 1, 8 |
 | K2 | ogni parola si decodifica: codice permesso, costanti nel loro intervallo, bit fuori dai campi e `u` a 0 | 3, 4 |
 | K3 | per posto: parole ≤ Pc, durata ≤ VCPL. Per core normale: come in v4 | 3 |
 | K4 | il posto s scrive solo nel banco 8 + s | 2 |

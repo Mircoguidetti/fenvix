@@ -28,7 +28,7 @@ ASAN = ['-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all']
 KNOWN = os.path.join(HERE, 'known-faults.txt')
 CHOICES = os.path.join(HERE, 'fault-choices.txt')
 # the tests, starting from the best suited to the broken file; few seeds, in a single process
-TARGETED_TESTS = ['programs', 'bounds', 'bench_errors', 'dirty', 'broken_backend', 'from_bench', 'conditions', 'backend_faults', 'memory', 'snap_file', 'accesses', 'limits']
+TARGETED_TESTS = ['programs', 'bounds', 'bench_errors', 'dirty', 'broken_backend', 'from_bench', 'conditions', 'backend_faults', 'memory', 'snap_file', 'accesses', 'limits', 'images']
 ORDER = {'json.c': ['json', 'programs', 'memory'], 'sha256.c': ['sha256', 'conditions'], 'derived.c': ['operations', 'sequences'] + TARGETED_TESTS}
 # plausible mistakes that the automatic changes do not make: (file, as it is, as it becomes)
 TARGETED = [
@@ -60,6 +60,12 @@ TARGETED = [
     ('program.c', 'o->derived = rt->reg[rt->parts[n->i].reg].derived', 'o->derived = 0'),
     ('program.c', 'if (rt->cond != BROKEN) rt->cond = MUST_LOAD;', 'rt->cond = MUST_LOAD;'),
     ('program.c', 'rt->outs[i].bench = rt->s.arrives && !rt->s.arrives(rt->s.x, i) ? FNXRT_NO_PLACE : rt->nwout', 'rt->outs[i].bench = rt->nwout'),
+    ('state.c', 'if (!r && !rt->mem[x->i].loadable) return', 'if (0) return'),
+    ('state.c', 'if (!m->loadable || !m->image) return', 'if (!m->image) return'),
+    ('state.c', 'rt->cond = MUST_LOAD;                         /* the machine still has', '/* the machine still has'),
+    ('state.c', 'memset(m->image, 0, 4 * (size_t)m->entries * p);', ''),
+    ('state.c', 'if (rt->mem[i].image) e = write_memory(', 'if (0) e = write_memory('),
+    ('run.c', '!(e = fnx_write_images(rt))) e = fnx_recompute(rt, &read, &write);', '1) e = fnx_write_images(rt);'),
 ]
 RUN_SCRIPT = """
 import sys
