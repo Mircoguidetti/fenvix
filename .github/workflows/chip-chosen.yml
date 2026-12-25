@@ -1,0 +1,33 @@
+# Sizes of the designs of lab/rtl-fpga/chip-campaign/chosen.tsv, picked because they should be large, one for each machine (docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md, step C0).
+# Free standard runners; no artifacts: the result is in the printed lines. Starts only when chip-campaign/github/chosen.txt changes.
+name: chip-chosen
+on:
+  push:
+    branches: [claude/agenti]
+    paths: [lab/rtl-fpga/chip-campaign/github/chosen.txt]
+permissions:
+  contents: read
+concurrency:
+  group: chip-chosen
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6      # the account has 20 machines for all the threads
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lab/rtl-fpga/chip-campaign
+          persist-credentials: false      # the job reads designs written by others
+      - run: CHIPS=$RUNNER_TEMP/chips bash lab/rtl-fpga/chip-campaign/fetch.sh tools
+      - run: |
+          export CHIPS=$RUNNER_TEMP/chips CHIP_WORK=$RUNNER_TEMP/work JOBS=1 YOSYS_GB=14 LIMIT=2400      # a top may take twice this: the whole design stays under the 350 minutes
+          export YOSYS=$CHIPS/tools/oss-cad-suite/bin/yosys SV2V=$CHIPS/tools/sv2v-Linux/sv2v
+          export SAMPLE=chosen
+          $YOSYS -V
+          python3 lab/rtl-fpga/chip-campaign/sample.py part ${{ matrix.part }} 23
