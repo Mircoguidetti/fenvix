@@ -1,0 +1,178 @@
+L 5 X 1919: deadline 0: period 2805, VCPL 2331, last send 881; seeds [4, 2, 3, 2, 2, 6, 4, 5]
+  target 2244: period 2331, VCPL 2331, last send 880, send minus deadline -81; deadlines: median 961, 0 for 0 %
+  target 2244: period 2331, VCPL 2331, last send 972, send minus deadline 11; deadlines: median 961, 0 for 0 %
+  target 2244: period 2331, VCPL 2331, last send 972, send minus deadline 11; deadlines: median 961, 0 for 0 %
+  target 2244: period 2331, VCPL 2331, last send 972, send minus deadline 11; deadlines: median 961, 0 for 0 %
+  target 2244: period 2331, VCPL 2331, last send 972, send minus deadline 11; deadlines: median 961, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 878, send minus deadline -120; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2384: period 2331, VCPL 2331, last send 878, send minus deadline -143; deadlines: median 1021, 0 for 0 %
+  target 2384: period 2331, VCPL 2331, last send 1032, send minus deadline 11; deadlines: median 1021, 0 for 0 %
+  target 2384: period 2331, VCPL 2331, last send 1032, send minus deadline 11; deadlines: median 1021, 0 for 0 %
+  target 2384: period 2331, VCPL 2331, last send 1032, send minus deadline 11; deadlines: median 1021, 0 for 0 %
+  target 2384: period 2331, VCPL 2331, last send 1032, send minus deadline 11; deadlines: median 1021, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 878, send minus deadline -150; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2524: period 2331, VCPL 2331, last send 884, send minus deadline -197; deadlines: median 1081, 0 for 0 %
+  target 2524: period 2331, VCPL 2331, last send 1092, send minus deadline 11; deadlines: median 1081, 0 for 0 %
+  target 2524: period 2331, VCPL 2331, last send 1092, send minus deadline 11; deadlines: median 1081, 0 for 0 %
+  target 2524: period 2331, VCPL 2331, last send 1092, send minus deadline 11; deadlines: median 1081, 0 for 0 %
+  target 2524: period 2331, VCPL 2331, last send 1092, send minus deadline 11; deadlines: median 1081, 0 for 0 %
+  target 2664: period 2331, VCPL 2331, last send 883, send minus deadline -258; deadlines: median 1141, 0 for 0 %
+  target 2664: period 2331, VCPL 2331, last send 1152, send minus deadline 11; deadlines: median 1141, 0 for 0 %
+  target 2664: period 2331, VCPL 2331, last send 1152, send minus deadline 11; deadlines: median 1141, 0 for 0 %
+  target 2664: period 2331, VCPL 2331, last send 1152, send minus deadline 11; deadlines: median 1141, 0 for 0 %
+  target 2664: period 2331, VCPL 2331, last send 1152, send minus deadline 11; deadlines: median 1141, 0 for 0 %
+  from the sends: period 2342, VCPL 2331, last send 885, send minus deadline 418; levels 7, longest deadline 474
+  from the sends: period 2338, VCPL 2331, last send 885, send minus deadline 414; levels 7, longest deadline 480
+  from the sends: period 2360, VCPL 2331, last send 885, send minus deadline 436; levels 7, longest deadline 480
+  from the sends: period 2341, VCPL 2331, last send 885, send minus deadline 417; levels 7, longest deadline 480
+  from the sends: period 2333, VCPL 2331, last send 885, send minus deadline 409; levels 7, longest deadline 480
+  from the sends: period 2354, VCPL 2331, last send 885, send minus deadline 430; levels 7, longest deadline 480
+L 5 X 1919: BEST with deadlines: period 2331, VCPL 2331, last send 880, send minus deadline -81
+L 14 X 1919: deadline 0: period 3546, VCPL 2609, last send 1613; seeds [4, 2, 3, 2, 2, 6, 4, 5]
+  target 2609: period 2591, VCPL 2591, last send 1613, send minus deadline 496; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2591, VCPL 2591, last send 1608, send minus deadline 491; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2591, VCPL 2591, last send 1608, send minus deadline 491; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2591, VCPL 2591, last send 1608, send minus deadline 491; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2591, VCPL 2591, last send 1608, send minus deadline 491; deadlines: median 1117, 0 for 0 %
+  target 2687: period 2587, VCPL 2587, last send 1602, send minus deadline 451; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2587, VCPL 2587, last send 1606, send minus deadline 455; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2587, VCPL 2587, last send 1606, send minus deadline 455; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2587, VCPL 2587, last send 1606, send minus deadline 455; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2587, VCPL 2587, last send 1606, send minus deadline 455; deadlines: median 1151, 0 for 0 %
+  target 2836: period 2576, VCPL 2576, last send 1610, send minus deadline 395; deadlines: median 1215, 0 for 0 %
+  target 2836: period 2576, VCPL 2576, last send 1608, send minus deadline 393; deadlines: median 1215, 0 for 0 %
+  target 2836: period 2576, VCPL 2576, last send 1608, send minus deadline 393; deadlines: median 1215, 0 for 0 %
+  target 2836: period 2576, VCPL 2576, last send 1608, send minus deadline 393; deadlines: median 1215, 0 for 0 %
+  target 2836: period 2576, VCPL 2576, last send 1608, send minus deadline 393; deadlines: median 1215, 0 for 0 %
+  target 3014: period 2575, VCPL 2575, last send 1609, send minus deadline 318; deadlines: median 1291, 0 for 0 %
+  target 3014: period 2575, VCPL 2575, last send 1607, send minus deadline 316; deadlines: median 1291, 0 for 0 %
+  target 3014: period 2575, VCPL 2575, last send 1607, send minus deadline 316; deadlines: median 1291, 0 for 0 %
+  target 3014: period 2575, VCPL 2575, last send 1607, send minus deadline 316; deadlines: median 1291, 0 for 0 %
+  target 3014: period 2575, VCPL 2575, last send 1607, send minus deadline 316; deadlines: median 1291, 0 for 0 %
+  target 3191: period 2598, VCPL 2598, last send 1608, send minus deadline 241; deadlines: median 1367, 0 for 0 %
+  target 3191: period 2598, VCPL 2598, last send 1605, send minus deadline 238; deadlines: median 1367, 0 for 0 %
+  target 3191: period 2598, VCPL 2598, last send 1605, send minus deadline 238; deadlines: median 1367, 0 for 0 %
+  target 3191: period 2598, VCPL 2598, last send 1605, send minus deadline 238; deadlines: median 1367, 0 for 0 %
+  target 3191: period 2598, VCPL 2598, last send 1605, send minus deadline 238; deadlines: median 1367, 0 for 0 %
+  target 3368: period 2634, VCPL 2634, last send 1765, send minus deadline 322; deadlines: median 1443, 0 for 0 %
+  target 3368: period 2634, VCPL 2634, last send 1765, send minus deadline 322; deadlines: median 1443, 0 for 0 %
+  target 3368: period 2634, VCPL 2634, last send 1765, send minus deadline 322; deadlines: median 1443, 0 for 0 %
+  target 3368: period 2634, VCPL 2634, last send 1765, send minus deadline 322; deadlines: median 1443, 0 for 0 %
+  target 3368: period 2634, VCPL 2634, last send 1765, send minus deadline 322; deadlines: median 1443, 0 for 0 %
+  from the sends: period 2616, VCPL 2604, last send 1611, send minus deadline 683; levels 7, longest deadline 942
+  from the sends: period 2650, VCPL 2603, last send 1611, send minus deadline 717; levels 7, longest deadline 936
+  from the sends: period 2617, VCPL 2604, last send 1611, send minus deadline 684; levels 7, longest deadline 936
+  from the sends: period 2608, VCPL 2602, last send 1611, send minus deadline 675; levels 7, longest deadline 936
+  from the sends: period 2608, VCPL 2602, last send 1611, send minus deadline 675; levels 7, longest deadline 936
+  from the sends: period 2608, VCPL 2602, last send 1611, send minus deadline 675; levels 7, longest deadline 936
+L 14 X 1919: BEST with deadlines: period 2575, VCPL 2575, last send 1609, send minus deadline 318
+L 5 X 2288: deadline 0: period 3174, VCPL 2331, last send 881; seeds [4, 2, 3, 2, 2, 6, 4, 5]
+  target 2331: period 2331, VCPL 2331, last send 878, send minus deadline 5; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2331: period 2331, VCPL 2331, last send 1009, send minus deadline 11; deadlines: median 998, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 878, send minus deadline 5; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2331, VCPL 2331, last send 1039, send minus deadline 11; deadlines: median 1028, 0 for 0 %
+  target 2539: period 2331, VCPL 2331, last send 879, send minus deadline -176; deadlines: median 1087, 0 for 0 %
+  target 2539: period 2331, VCPL 2331, last send 1098, send minus deadline 11; deadlines: median 1087, 0 for 0 %
+  target 2539: period 2331, VCPL 2331, last send 1098, send minus deadline 11; deadlines: median 1087, 0 for 0 %
+  target 2539: period 2331, VCPL 2331, last send 1098, send minus deadline 11; deadlines: median 1087, 0 for 0 %
+  target 2539: period 2331, VCPL 2331, last send 1098, send minus deadline 11; deadlines: median 1087, 0 for 0 %
+  target 2697: period 2331, VCPL 2331, last send 882, send minus deadline -273; deadlines: median 1155, 0 for 0 %
+  target 2697: period 2331, VCPL 2331, last send 1166, send minus deadline 11; deadlines: median 1155, 0 for 0 %
+  target 2697: period 2331, VCPL 2331, last send 1166, send minus deadline 11; deadlines: median 1155, 0 for 0 %
+  target 2697: period 2331, VCPL 2331, last send 1166, send minus deadline 11; deadlines: median 1155, 0 for 0 %
+  target 2697: period 2331, VCPL 2331, last send 1166, send minus deadline 11; deadlines: median 1155, 0 for 0 %
+  target 2856: period 2331, VCPL 2331, last send 880, send minus deadline -344; deadlines: median 1224, 0 for 0 %
+  target 2856: period 2331, VCPL 2331, last send 1235, send minus deadline 11; deadlines: median 1224, 0 for 0 %
+  target 2856: period 2331, VCPL 2331, last send 1235, send minus deadline 11; deadlines: median 1224, 0 for 0 %
+  target 2856: period 2331, VCPL 2331, last send 1235, send minus deadline 11; deadlines: median 1224, 0 for 0 %
+  target 2856: period 2331, VCPL 2331, last send 1235, send minus deadline 11; deadlines: median 1224, 0 for 0 %
+  target 3015: period 2345, VCPL 2345, last send 880, send minus deadline -411; deadlines: median 1291, 0 for 0 %
+  target 3015: period 2353, VCPL 2353, last send 1302, send minus deadline 11; deadlines: median 1291, 0 for 0 %
+  target 3015: period 2353, VCPL 2353, last send 1302, send minus deadline 11; deadlines: median 1291, 0 for 0 %
+  target 3015: period 2353, VCPL 2353, last send 1302, send minus deadline 11; deadlines: median 1291, 0 for 0 %
+  target 3015: period 2353, VCPL 2353, last send 1302, send minus deadline 11; deadlines: median 1291, 0 for 0 %
+  from the sends: period 2337, VCPL 2331, last send 890, send minus deadline 44; levels 6, longest deadline 846
+  from the sends: period 2336, VCPL 2331, last send 884, send minus deadline 43; levels 6, longest deadline 852
+  from the sends: period 2335, VCPL 2331, last send 878, send minus deadline 42; levels 6, longest deadline 846
+  from the sends: period 2337, VCPL 2331, last send 884, send minus deadline 44; levels 6, longest deadline 840
+  from the sends: period 2336, VCPL 2331, last send 885, send minus deadline 43; levels 6, longest deadline 846
+  from the sends: period 2331, VCPL 2331, last send 884, send minus deadline 38; levels 6, longest deadline 852
+L 5 X 2288: BEST with deadlines: period 2331, VCPL 2331, last send 878, send minus deadline 5
+L 5 X 3000: deadline 0: period 3886, VCPL 2331, last send 881; seeds [4, 2, 3, 2, 2, 6, 4, 5]
+  target 2331: period 3010, VCPL 2331, last send 878, send minus deadline 5; deadlines: median 998, 0 for 0 %
+  target 2331: period 2885, VCPL 2331, last send 878, send minus deadline -120; deadlines: median 998, 0 for 0 %
+  target 2331: period 2885, VCPL 2331, last send 878, send minus deadline -120; deadlines: median 998, 0 for 0 %
+  target 2331: period 2885, VCPL 2331, last send 878, send minus deadline -120; deadlines: median 998, 0 for 0 %
+  target 2331: period 2885, VCPL 2331, last send 878, send minus deadline -120; deadlines: median 998, 0 for 0 %
+  target 2400: period 3010, VCPL 2331, last send 878, send minus deadline 5; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2855, VCPL 2331, last send 878, send minus deadline -150; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2855, VCPL 2331, last send 878, send minus deadline -150; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2855, VCPL 2331, last send 878, send minus deadline -150; deadlines: median 1028, 0 for 0 %
+  target 2400: period 2855, VCPL 2331, last send 878, send minus deadline -150; deadlines: median 1028, 0 for 0 %
+  target 3108: period 3010, VCPL 2386, last send 878, send minus deadline 5; deadlines: median 1332, 0 for 0 %
+  target 3108: period 3016, VCPL 2394, last send 1343, send minus deadline 11; deadlines: median 1332, 0 for 0 %
+  target 3108: period 3016, VCPL 2394, last send 1343, send minus deadline 11; deadlines: median 1332, 0 for 0 %
+  target 3108: period 3016, VCPL 2394, last send 1343, send minus deadline 11; deadlines: median 1332, 0 for 0 %
+  target 3108: period 3016, VCPL 2394, last send 1343, send minus deadline 11; deadlines: median 1332, 0 for 0 %
+  target 3303: period 2775, VCPL 2469, last send 878, send minus deadline -230; deadlines: median 1415, 0 for 0 %
+  target 3303: period 3016, VCPL 2477, last send 1426, send minus deadline 11; deadlines: median 1415, 0 for 0 %
+  target 3303: period 3016, VCPL 2477, last send 1426, send minus deadline 11; deadlines: median 1415, 0 for 0 %
+  target 3303: period 3016, VCPL 2477, last send 1426, send minus deadline 11; deadlines: median 1415, 0 for 0 %
+  target 3303: period 3016, VCPL 2477, last send 1426, send minus deadline 11; deadlines: median 1415, 0 for 0 %
+  target 3497: period 2761, VCPL 2552, last send 878, send minus deadline -244; deadlines: median 1498, 0 for 0 %
+  target 3497: period 3016, VCPL 2560, last send 1509, send minus deadline 11; deadlines: median 1498, 0 for 0 %
+  target 3497: period 3016, VCPL 2560, last send 1509, send minus deadline 11; deadlines: median 1498, 0 for 0 %
+  target 3497: period 3016, VCPL 2560, last send 1509, send minus deadline 11; deadlines: median 1498, 0 for 0 %
+  target 3497: period 3016, VCPL 2560, last send 1509, send minus deadline 11; deadlines: median 1498, 0 for 0 %
+  target 3691: period 2635, VCPL 2635, last send 884, send minus deadline -522; deadlines: median 1581, 0 for 0 %
+  target 3691: period 3016, VCPL 2643, last send 1592, send minus deadline 11; deadlines: median 1581, 0 for 0 %
+  target 3691: period 3016, VCPL 2643, last send 1592, send minus deadline 11; deadlines: median 1581, 0 for 0 %
+  target 3691: period 3016, VCPL 2643, last send 1592, send minus deadline 11; deadlines: median 1581, 0 for 0 %
+  target 3691: period 3016, VCPL 2643, last send 1592, send minus deadline 11; deadlines: median 1581, 0 for 0 %
+  from the sends: period 3016, VCPL 2331, last send 878, send minus deadline 11; levels 4, longest deadline 1560
+  from the sends: period 2336, VCPL 2331, last send 880, send minus deadline -669; levels 4, longest deadline 1554
+  from the sends: period 2331, VCPL 2331, last send 880, send minus deadline -674; levels 4, longest deadline 1554
+  from the sends: period 2331, VCPL 2331, last send 880, send minus deadline -674; levels 4, longest deadline 1554
+  from the sends: period 2331, VCPL 2331, last send 880, send minus deadline -674; levels 4, longest deadline 1554
+  from the sends: period 2331, VCPL 2331, last send 880, send minus deadline -674; levels 4, longest deadline 1554
+L 5 X 3000: BEST with deadlines: period 2331, VCPL 2331, last send 880, send minus deadline -674
+L 14 X 2288: deadline 0: period 3915, VCPL 2609, last send 1613; seeds [4, 2, 3, 2, 2, 6, 4, 5]
+  target 2609: period 2808, VCPL 2589, last send 1623, send minus deadline 506; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2795, VCPL 2589, last send 1610, send minus deadline 493; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2795, VCPL 2589, last send 1610, send minus deadline 493; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2795, VCPL 2589, last send 1610, send minus deadline 493; deadlines: median 1117, 0 for 0 %
+  target 2609: period 2795, VCPL 2589, last send 1610, send minus deadline 493; deadlines: median 1117, 0 for 0 %
+  target 2687: period 2764, VCPL 2589, last send 1613, send minus deadline 462; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2763, VCPL 2589, last send 1612, send minus deadline 461; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2763, VCPL 2589, last send 1612, send minus deadline 461; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2763, VCPL 2589, last send 1612, send minus deadline 461; deadlines: median 1151, 0 for 0 %
+  target 2687: period 2763, VCPL 2589, last send 1612, send minus deadline 461; deadlines: median 1151, 0 for 0 %
+  target 3132: period 2592, VCPL 2592, last send 1603, send minus deadline 261; deadlines: median 1342, 0 for 0 %
+  target 3132: period 2592, VCPL 2592, last send 1606, send minus deadline 264; deadlines: median 1342, 0 for 0 %
+  target 3132: period 2592, VCPL 2592, last send 1606, send minus deadline 264; deadlines: median 1342, 0 for 0 %
+  target 3132: period 2592, VCPL 2592, last send 1606, send minus deadline 264; deadlines: median 1342, 0 for 0 %
+  target 3132: period 2592, VCPL 2592, last send 1606, send minus deadline 264; deadlines: median 1342, 0 for 0 %
+  target 3327: period 2623, VCPL 2623, last send 1604, send minus deadline 179; deadlines: median 1425, 0 for 0 %
+  target 3327: period 2622, VCPL 2622, last send 1605, send minus deadline 180; deadlines: median 1425, 0 for 0 %
+  target 3327: period 2622, VCPL 2622, last send 1605, send minus deadline 180; deadlines: median 1425, 0 for 0 %
+  target 3327: period 2622, VCPL 2622, last send 1605, send minus deadline 180; deadlines: median 1425, 0 for 0 %
+  target 3327: period 2622, VCPL 2622, last send 1605, send minus deadline 180; deadlines: median 1425, 0 for 0 %
+  target 3523: period 2687, VCPL 2687, last send 1610, send minus deadline 101; deadlines: median 1509, 0 for 0 %
+  target 3523: period 2688, VCPL 2688, last send 1608, send minus deadline 99; deadlines: median 1509, 0 for 0 %
+  target 3523: period 2688, VCPL 2688, last send 1608, send minus deadline 99; deadlines: median 1509, 0 for 0 %
+  target 3523: period 2688, VCPL 2688, last send 1608, send minus deadline 99; deadlines: median 1509, 0 for 0 %
+  target 3523: period 2688, VCPL 2688, last send 1608, send minus deadline 99; deadlines: median 1509, 0 for 0 %

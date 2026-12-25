@@ -178,11 +178,26 @@ class Chip:
         self.doc = dict(isa=4, voli=1, F=F, NX=NC, NY=1, R=2048, Rn=256, Rnd=0, W=16384, P=4096, L=14, Cp=256, X=900, Q=2, vcpl=2000,
                         core=[], registri=self.registers, uscite=self.outputs, ingressi={n: {'w': w} for n, w in self.inputs.items()},
                         memorie=self.memories, pacchi=self.packs, derivati=self.derived, condizioni=self.conditions, lotti=[], note=1.5)
+        self.loadable, self.images = list(self.memories), {}
+        self.doc['loadable'] = self.loadable
         self.instructions = []
         for p, c in self.core:
             n = rnd.randint(0, 5)
             self.doc['core'].append(dict(fpga=p, core=c, Rd=0, init=[], cassetta=[], tabella=[0] * 32, inizio=len(self.instructions), lunghezza=n))
             self.instructions += [rnd.getrandbits(64) for _ in range(n)]
+
+    def add_images(self, rnd):
+        """some memories get first contents (isa 104). The first values of the derived registers stay those of memories at 0, on purpose: that they come out
+        right is up to the library"""
+        names = list(self.memories)
+        self.images = {n: self.some_contents(rnd, n) for n in rnd.sample(names, rnd.randint(1, len(names)))}
+        self.loadable = [n for n in names if rnd.random() < .7]
+        self.doc.update(isa=104, loadable=self.loadable, immagini={
+            n: dict(format='hex', lsb=0, start=None, end=None, sha256=None, path=None, words=[[i, f'{v:x}'] for i, v in enumerate(x) if v]) for n, x in self.images.items()})
+
+    def some_contents(self, rnd, name):
+        x = self.memories[name]
+        return [rnd.choice([0, (1 << x['w']) - 1, rnd.getrandbits(x['w'])]) for _ in range(x['profondita'])]
 
     def write(self, name):
         write_files(name, self.doc, self.instructions)
@@ -466,7 +481,7 @@ class Reference:
         for i, d in self.c.f.regs.items():
             self.it.R[i] = d['init']
         for i, d in self.c.f.mems.items():
-            self.it.M[i] = [0] * d['profondita']
+            self.it.M[i] = list(self.c.images.get(d['nome'], [0] * d['profondita']))
 
     def snap(self):
         return self.j, self.outputs, dict(self.it.R), {i: list(m) for i, m in self.it.M.items()}

@@ -5,12 +5,17 @@ Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è riparti
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato, tutto in simulazione o con AWS e Vivado finti:**
 - i 24 programmi di prova sono registrati con una forma sola e danno i valori del modello;
-- il programma che carica e comanda la scheda funziona sul circuito intero, con i due orologi (210 MHz i core), passando solo dalle porte di AWS: tutte le registrazioni con ogni FPGA al posto di quella vera (60 corse), e 47 guasti messi apposta;
+- il programma che carica e comanda la scheda funziona sul circuito intero, con i due orologi (210 MHz i core), passando solo dalle porte di AWS: tutte le registrazioni con ogni FPGA al posto di quella vera (60 corse), e 48 guasti messi apposta;
+- le registrazioni, rigirate con la FPGA vera a ogni numero e dalle due partenze (`test_recordings.py`): 120 su 120;
+- il programma delle 20 ore dentro `on_machine.sh` com'è, con macchina finta: 11 casi su 11, con lo spegnimento dello scambio chiesto al circuito;
+- su Rocky Linux 8.10 con gcc 8.5.0, dai soli tre file che la macchina scarica: l'SDK di AWS e il nostro programma si compilano senza avvisi, e senza scheda il programma dice che ha fallito (corsa GitHub 51822630993, `tests/rocky8.sh`);
+- 8 guasti mirati ai limiti dei contatori (agenda a 10 bit, periodo, NOP e raccolta a 12, programma a 10, memoria a 6, due della pausa): visti 8 su 8. Chi li vede: `l-agenda`, `l-period` (periodo), `l-long` (raccolta e NOP), `l-code`, `l-index`; i due della pausa li vede `dense 22`, in una ripetizione su quattro, e il programma `pauses` su di loro non è stato provato. `l-period` da solo non vede il NOP a 12 bit;
 - la sintesi può lasciare il file per l'immagine FPGA, in chiaro o cifrato, e lo salva prima dello spegnimento.
 
 **NON verificato:**
 - niente su AWS vero e niente su una FPGA vera. Se AWS accetta un file in chiaro, e se la nostra licenza di Vivado sa cifrare un circuito finito (AMD chiede "an IEEE-1735 V2 encryption license"), si sa solo provando;
-- la prova 1 intera (`test_recordings.py`), le prove 2, 4, 5, 8 dell'incarico e i 301 guasti: **non fatte**, vedi §3.
+- i 301 guasti tutti insieme: **non fatti**, vedi §3. Fatti solo gli 8 qui sopra;
+- il driver XDMA: lo compila la macchina vera, con il suo kernel; in un contenitore non si può provare.
 
 ## 1. Dove sta
 Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; l'incarico è in `../lavori-lanciabili/CONTROLLO-25-12-orologio.md` (§1 e testo 1). Base: 73e28dc2; programma host copiato da cf7e81b5 (`host/from-host-v4/`, con le impronte).
@@ -18,12 +23,12 @@ Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; 
 | Pezzo | File | Stato |
 | --- | --- | --- |
 | A. Una forma sola | `shape.json`, `shape.py`, `tests/shaped.py`, `tests/shape_programs.py` | scritto; le grandezze volute sono tutte raggiunte. Manca l'elenco dei bit mai mossi |
-| B. Registrazioni | `tests/record.py`, `tests/words.py`, `tests/test_recordings.py` | registrate tutte; il rigiro a ogni numero con le due partenze è scritto e **non lanciato** |
+| B. Registrazioni | `tests/record.py`, `tests/words.py`, `tests/test_recordings.py` | registrate e rigirate tutte |
 | C. Caricatore | `host/`, `bench/`, `tests/cl_build.py`, `tests/on_the_circuit.py` | scritto e provato |
-| D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | `memory` e `short` provati; `long` provato solo in piccolo, fermato a metà; `payload.sh` **non scritto** |
+| D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | scritto e provato, anche `long` fino alla sua fine; `aws/small_payload.sh`, e `aws/pack.py` che fa i due archivi da scaricare |
 | E. Sintesi per l'immagine FPGA | `aws/`, `tests/test_commands.py` | scritto e provato |
 
-Le registrazioni non sono nel repo: si rifanno in circa 2 minuti con `record.py`. Rifatte dopo aver unito `claude/agenti` (a8b7f4ab, con l'innesto A delle memorie da file): 84 file, tutti identici, quindi le prove valgono anche lì.
+Le registrazioni nel repo sono solo nell'archivio `aws/small-recordings.tar.xz`; si rifanno in circa 2 minuti con `record.py`. Rifatte dopo aver unito `claude/agenti` (a8b7f4ab, con l'innesto A delle memorie da file): 84 file, tutti identici, quindi le prove valgono anche lì.
 
 ## 2. Come si rilancia
 Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` in un venv e un `tclsh` 8.6 (qui: il pacchetto `tk` 8.6.13 di conda-forge aperto in una cartella, senza installare niente). Variabili: `AWS_FPGA`, `FNX_KIT_BASE`, `FNX_AWSCLI`, `FNX_TCLSH`, `FNX_YOSYS`, `SMALL_BUILD`.
@@ -32,25 +37,32 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | --- | --- | --- |
 | `python3 tests/record.py CARTELLA` | 2 minuti | 24 su 24 uguali al modello |
 | `python3 tests/on_the_circuit.py good CARTELLA` | 9 minuti | 60 su 60 |
-| `python3 tests/on_the_circuit.py faults CARTELLA` | 6 minuti | 47 su 47 |
+| `python3 tests/test_recordings.py` | 35-60 minuti | 120 su 120 |
+| `python3 tests/on_the_circuit.py faults CARTELLA` | 8 minuti | 48 su 48 |
+| `python3 tests/test_payload.py` | 12 minuti | 11 su 11 |
+| `python3 cost.py CARTELLA`, e `cost.py --counted <uscita di good>` | secondi | dentro i tetti |
+| `python3 aws/pack.py --check CARTELLA` | secondi | archivi uguali ai file |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
-| `python3 tests/test_commands.py` | circa 15 minuti | 31 gruppi su 31, con la forma 512 e `bram`; vedi sotto |
+| `python3 tests/test_commands.py` | circa 15 minuti | 33 gruppi su 33, con la forma 512 e `bram`; vedi sotto |
 | `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram"` | 1-2 minuti | passa |
 
 Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
 
-**Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 47 su 47 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` vuole che la coda degli invii risulti di `FNX_CODA` posti in tutti i core del circuito finito (caso `coda`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
+**Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 48 su 48 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` guarda la coda degli invii nel circuito finito: se in un core ha un numero di posti diverso da `FNX_CODA` il file non è buono (caso `coda`); se Vivado ha cambiato nome a quel registro e non si può contare, lo scrive e basta (caso `coda_ignota`); se la riga dei rapporti non elenca tutti i core, il file non è buono (caso `coda_nascosta`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
+
+**Il programma `l-agenda` corretto (25/12 sera).** Il guasto "agenda: ciclo a 10 bit" passava senza essere visto, con il vecchio `l-agenda` e con altri cinque programmi provati (0, 1, 2, 3, 5). Due motivi: la FPGA in prova guardava la seconda scadenza prima del ciclo 6, quindi aspettava in anticipo e leggeva lo stesso il valore giusto; e nella scheda simulata ogni ciclo conta come un microsecondo, quindi con un periodo di 5.000 cicli il messaggio tenuto in ritardo partiva subito. Adesso il periodo è di 1.120 cicli e le due FPGA si aspettano a vicenda. Il guasto taglia anche la scadenza dei crediti, ed è quella che ferma la ripetizione per prima, al giro 0; con la sola scadenza di arrivo tagliata si ferma al giro 3, per il valore vecchio (provato dal revisore). Cambia una registrazione sola su 24: gli altri 81 file sono identici, e si sono rifatte solo le prove di quella.
+
+Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cicli. Se lo veda un altro dei suoi programmi, con le sue forme, non l'ho provato.
 
 ## 3. Che cosa manca
-1. Prova 1: `python3 tests/test_recordings.py CARTELLA` (circa 20 minuti).
-2. Prova 2: `tests/shaped.py moved --write`, confronto con l'elenco di `f2-exchange-prep` e motivo di ogni bit perso; il figlio rimasto sulla forma vecchia (`SHAPED_FAULT=old-child`); un guasto mirato per ogni programma riscritto (agenda a 10 bit, periodo a 12 bit, raccolta e NOP a 12 bit, programma a 10 bit, memoria a 6 bit); i 301 guasti, una volta sola alla fine.
-3. Del caricatore: `long` fino alla sua fine naturale (`--minutes`), e una prova che controlli che `shape.h` e le impronte di `from-host-v4` tornino.
-4. `payload.sh`, archivio dei sorgenti, prove 4 e 5 (Rocky 8.10 su GitHub: chiedere prima le macchine), conti e significato dei risultati (prova 8), innesto (prova 9).
+1. **Dipende da `f2-exchange-prep`, che non è chiuso:** l'elenco dei bit mai mossi. Il suo `moved.py` conta male (il loro giro 12: circa 24.400 bit, non 9.483) e tre rotture semplici passano ancora ai suoi programmi. Qui non lo si lancia finché non è corretto. Quando chiude: `git pull`, `record.py`, `test_recordings.py`, `on_the_circuit.py`, `pack.py`, poi `tests/shaped.py moved --write` e il confronto con il loro elenco.
+2. I 301 guasti, una volta sola, dopo quella chiusura e su macchine GitHub: `python3 tests/shaped.py circuit_faults --part i/n`.
+3. L'innesto (prova 9), quando il coordinatore conferma le tre condizioni; prima le prove da 1 a 7 sui file di quel giorno.
 
 ## 4. Se il motore cambia forma
 | Resta valido | Va rifatto |
 | --- | --- |
-| Pezzo E: non guarda dentro il circuito. Se cambiano i comandi di `core-v4-shell/aws` o di `f2-exchange-prep/aws`, `make_commands.py` si ferma e dice quale riga non torna | Le registrazioni e la forma: un comando, se cambiano solo i numeri di `shape.json` |
+| Pezzo E: guarda dentro il circuito solo per contare i core e i posti della coda. Se cambiano i comandi di `core-v4-shell/aws` o di `f2-exchange-prep/aws`, `make_commands.py` si ferma e dice quale riga non torna | Le registrazioni e la forma: un comando, se cambiano solo i numeri di `shape.json` |
 | Il modo: una FPGA vera in mezzo a FPGA finte, le parole sigillate con forma e impronte, il rifiuto prima di toccare la scheda | I programmi che arrivano ai limiti (`shape_programs.py`): ogni limite nuovo ne vuole uno nuovo |
 | Il banco con i due orologi e i guasti della porta AWS (scrittura persa, orologio perso, lettura tutta a 1, driver assente) | `board.c`, se cambiano i registri o le zone di memoria del core |
 | `run.c`: giri, conti, stop, riassunto | La parte di `board.c` e del banco che conosce lo scambio, se lo scambio cambia |
@@ -72,4 +84,4 @@ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule upd
 - Una FPGA sola: il traffico fra due schede vere non lo prova niente di tutto questo.
 
 ## 7. Revisione
-Piano: 2 giri, pulito. Codice dei pezzi C ed E: giro 1 (gstack `review` completa e revisore esterno) 0 critici, 3 alti, 3 medi, 2 bassi, tutti corretti; giro 2 (revisore nuovo) **pulito**, 3 bassi scritti e non corretti. Rapporto: `gstack/03-review-codice.md`. I pezzi A e B sono stati letti solo in parte dai revisori, e la loro prova intera (`test_recordings.py`) non è stata lanciata: non vanno dati per chiusi.
+Piano: 2 giri, pulito. Codice dei pezzi C ed E: giro 1 (gstack `review` completa e revisore esterno) 0 critici, 3 alti, 3 medi, 2 bassi, tutti corretti; giro 2 (revisore nuovo) **pulito**, 3 bassi scritti e non corretti. Rapporto: `gstack/03-review-codice.md`. Programma delle 20 ore, archivi, costi, patch del core con meno memoria: `gstack/04-review-20-ore.md`.

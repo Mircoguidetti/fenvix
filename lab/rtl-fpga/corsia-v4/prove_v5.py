@@ -784,6 +784,12 @@ def _casi_a_mano(P):
     assert {r: v for r, v in enumerate(g.V[6]) if v} == {5: 11, 6: 22} and not any(g.C[6]) and m.p.isa == m.p.doc['isa'] == 5
     m.corsa(1)
     assert (g.V[0][20], g.V[0][1800]) == (11, 22)
+    # `isa` 105: una memoria con un contenuto iniziale; chi non dice di conoscerlo si ferma
+    doc, ist, dati = a_mano({0: []}, {0: []}, memorie={'m': dict(fpga=0, core=0, base=8, w=16, parole_per_voce=1, profondita=4)})
+    piena = dict(doc, isa=105, derivati=[], loadable=[], immagini={'m': dict(format=None, lsb=0, start=None, end=None, sha256=None, path=None, words=[[1, '1f'], [3, '7']])})
+    assert V5.Macchina(V5.Programma(piena, ist, dati, images=True)).leggi_memoria('m') == [0, 31, 0, 7]
+    for d, images, testo in (piena, False, 'immagine'), (dict(piena, isa=104), True, 1), (dict(doc, isa=105), True, 'missing'):
+        rifiuta(lambda: V5.Programma(d, ist, dati, images=images), testo)     # noqa: B023
     # la parte della rete comincia a R - Rn, dovunque sia
     for R, Rn, rd in ((1024, 256, 800), (1024, 512, 512), (512, 64, 511)):
         m = V5.Macchina(V5.Programma(*a_mano({0: [(0, 'SEND', dict(core=1, rd=rd, a=1))], 1: []}, {0: [(0, 'SEND', dict(core=0, rd=rd, a=5))]},

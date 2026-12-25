@@ -377,7 +377,7 @@ class Denso:
                      cassetta=[[q, x[2]] for q, x in self.posti[(f, c)].items() if x[0] == 'stato']) for f, c in self.prog]
         self.doc = dict(isa=4, voli=1, F=self.F, NX=self.NX, NY=self.NY, R=2048, Rn=256, Rnd=self.Rnd, W=self.W, P=4096, L=self.L,
                         Cp=self.CP, X=self.X, Q=self.Q, vcpl=self.V, core=core, lotti=lotti, registri=self.doc_reg,
-                        uscite=self.doc_usc, memorie=self.doc_mem, ingressi={f'i{i}': dict(w=16) for i in self.ingressi},
+                        uscite=self.doc_usc, memorie=self.doc_mem, loadable=list(self.doc_mem), ingressi={f'i{i}': dict(w=16) for i in self.ingressi},
                         condizioni=[f'b{i}' for i in range(16)] if fermata else [])
 
 

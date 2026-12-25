@@ -1,0 +1,9 @@
+PkTop (chip and packet logic) converted and compiled for 8 FPGAs
+3x3, 6 cores | 188840 operations, 14507 registers, 831 memories | program check 0 errors, 336212 instructions | VCPL 3315 | prog.fnxm sha256 848ab67f043b19be
+3x3 with the faults | 188920 operations, 14508 registers, 831 memories | program check 0 errors, 333124 instructions | VCPL 3379 | prog.fnxm sha256 9fe367eebd9af333
+5x5, 22 cores | 607846 operations, 46776 registers, 2495 memories | program check 0 errors, 1068959 instructions | VCPL 8560 | prog.fnxm sha256 e185b1ee03378a89
+3x3 | reads done one cycle early: 153, of the packet logic: 0
+3x3f | reads done one cycle early: 141, of the packet logic: 0
+5x5 | reads done one cycle early: 395, of the packet logic: 0
+taps_test 1000 | SAME: 1000 trials, 321331 packets, 52 kinds of error lit of 52, 3085 questions
+taps_test 300 with one bit changed | BREAK: 300 trials, 98246 packets, 52 kinds of error lit of 52, 927 questions, noticed 125

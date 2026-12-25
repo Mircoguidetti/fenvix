@@ -9,6 +9,7 @@ import copy
 import ctypes as C
 import hashlib
 import os
+import random
 import re
 import struct
 import sys
@@ -129,6 +130,8 @@ def life(seed, r, confs=programs.CONF, kinds=('circuit', 'circuit', 'ahead', 'ah
         except programs.denso4.NonSta:
             seed += 100000
             continue
+        some = random.Random(f'loadable {seed}')                # of the others the contents cannot be changed: a deposit is refused
+        doc = dict(doc, loadable=[n for n in doc.get('loadable', []) if some.random() < .8])
         return f'{kind} {name}', doc, istr, programs.prove4.limiti(conf) if conf else {}, cir
 
 
@@ -140,7 +143,8 @@ class Program:
         self.car = carica4.Caricatore(doc, istr, lim)
         self.p = p = self.car.p
         self.registers, self.packs, self.outputs = doc['registri'], doc.get('pacchi', {}), doc['uscite']
-        self.memories = doc['memorie']
+        self.memories, self.loadable = doc['memorie'], doc.get('loadable', [])
+        self.images = {}                                        # with images the library refuses the program: `loader.py`
         self.inputs = {n: x['w'] for n, x in doc['ingressi'].items()}
         self.conditions = doc.get('condizioni', [])            # with no batch that carries them a run can only ask for none
         self.derived_names = {i: d['registro'] for i, d in enumerate(p.derivati)}

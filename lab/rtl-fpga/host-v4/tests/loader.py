@@ -5,6 +5,7 @@
   rules     the violations written by hand in the tests of the contract, with V = 1 and as they are
   edges     programs made for the limits that none of those above reaches
   storms    programs with many batches, on machines with each size as big as they need and one less
+  images    programs with first contents for the memories (isa 104): both refuse them, and say why; nothing is written
   machine   FPGAs that are not there, are different, or say that something went wrong; and each request of memory refused, one at a time
   broken    programs with one thing changed at random in the document or in the instructions: accepted and refused together, with the same
             kind of error (wrong, or right but not for this machine), and if accepted with the same image
@@ -330,6 +331,8 @@ def job(x):
                 out = out or got
             if not out:
                 return kind, 'no program', None, dict(FIRED)
+        elif kind == 'images':
+            out = images(name, doc, istr, lim, random.Random(f'images {name}'))
         elif kind == 'rules':
             out = compare(name, doc, istr, sizes_of(doc, lim))
         elif kind == 'broken':
@@ -448,6 +451,30 @@ def storm(seed):
             yield doc, istr, dict(lim, **need) | {k: less}, 'unsuitable'
 
 
+def images(name, doc, istr, lim, r):
+    """a program that both load, then the same with images: a machine that starts from 0 without a word would be the worst error"""
+    s = sizes_of(doc, lim)
+    assert (out := compare(name, doc, istr, s)) == 'good', f'{name}: without images both say {out}'
+    new = programs.with_images(doc, r)
+    p = MV.Programma(new, istr, images=True)                    # it is a right program
+    with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
+        programs.write(os.path.join(d, 'p'), new, istr)
+        got = ours(os.path.join(d, 'p'), s)
+    assert got[0] == 'unsuitable' and 'isa 104' in got[1] and '(images)' in got[1], f'{name}, with images: ours says {got[:2]!r:.300}'
+    good = carica4.Caricatore(doc, istr, dict(carica4.LIMITI, **lim))
+    opened = copy.copy(good)
+    opened.p = p                                                # opened by somebody who knows of images
+    for what, f in (('to open it', lambda: MV.Programma(new, istr)), ('the memories', lambda: p.memorie), ('the words', lambda: opened.scritture(0)),
+                    ('the block for the C++ model', lambda: opened.blocco()), ('another image in a program without', lambda: good.p.load_image(min(doc['memorie']), 'none'))):
+        try:
+            f()
+        except (MV.ErroreV4, carica4.NonAdatto) as e:
+            assert 'immagin' in str(e), f'{name}, {what}: {e}'
+        else:
+            raise AssertionError(f'{name}, with images: Python goes on, {what}')
+    return 'refused'
+
+
 def machine():
     """(name, error or None)"""
     from lib import EBACKEND, EMACHINE, EMEMORY, EUNSUITABLE
@@ -534,7 +561,7 @@ def jobs(a):
 
 def all_jobs(a):
     small = []
-    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'broken'} & set(a.only) else ():
+    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'images', 'broken'} & set(a.only) else ():
         yield 'good', name, doc, istr, lim, None
         n = sum(map(len, istr.values())) + 40 * len(doc['lotti'])
         if n < 1500 and doc['NX'] * doc['NY'] * doc['F'] <= 24 and doc['W'] <= 2048:
@@ -542,6 +569,8 @@ def all_jobs(a):
             if len(small) <= a.programs:
                 for c in CHANGES:
                     yield 'sizes', name, doc, istr, lim, c
+                if doc['memorie'] and not doc.get('derivati') and doc['Rn'] == carica4.RN:
+                    yield 'images', name, doc, istr, lim, None
     for i in range(a.first, a.first + a.storms):
         yield 'storms', f'storm {i}', None, None, None, i
     for name, doc, istr, lim, out in edges():

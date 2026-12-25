@@ -43,6 +43,7 @@ def raddoppia(doc, istr):
         d['uscite'][n + GEMELLO] = dict(w=x['w'], parole=[di(p) for p in x['parole']])
     for n, x in doc['memorie'].items():
         d['memorie'][n + GEMELLO] = dict(x, fpga=1)
+    d['loadable'] += [n + GEMELLO for n in doc['loadable']]
     for n, x in doc['ingressi'].items():
         d['ingressi'][n + GEMELLO] = dict(x)
     lotti = []
