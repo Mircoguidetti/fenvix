@@ -44,7 +44,7 @@ if not bad:
     bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
     bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
-print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + ('; generatore del clock: posto libero (FNX_MMCM_CASCADE=1)' if c == '1' else ''))
+print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
 sys.exit(bool(bad))
 EOP
 echo "== 1. file della corsa al commit $FNX_SHA"

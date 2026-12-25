@@ -344,10 +344,11 @@ proc regola {nome} {
   if {$mem ne "?"} { set mem [format %.1f [expr {min($CHIESTI, $mem)}]] }
   # il lato di AWS deve tenere 250: non entra nei conti, ma se non li tiene il circuito non si può usare
   set aws ?
-  # il percorso peggiore può essere della shell, con un limite di mezzo periodo o di due: conta quanto manca, in proporzione al suo limite
+  # il percorso peggiore può essere della shell, con un limite di mezzo periodo o di due: conta quanto manca, in proporzione al suo limite.
+  # Se manca anche solo un millesimo di ns non sono 250
   if {[info exists PEGGIO(aws)] && [string is double -strict [lindex $PEGGIO(aws) 0]]} {
     lassign $PEGGIO(aws) sl req
-    if {$sl >= 0} { set aws 250.0 } elseif {[string is double -strict $req] && $req > 0} { set aws [format %.1f [expr {250.0 * $req / ($req - $sl)}]] }
+    if {$sl >= 0} { set aws 250.0 } elseif {[string is double -strict $req] && $req > 0} { set aws [format %.1f [expr {min(249.9, 250.0 * $req / ($req - $sl))}]] }
   }
   puts [format "FNX|regola|%s|clock=%.1f|S=%.1f|oggi=%.1f|scambio=%.1f|memoria=%s|host=%s|aws=%s|passaggio=%s|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $CHIESTI $v(solo_v4) $v(oggi) $v(scambio) $mem $host $aws $PASSAGGIO \
     [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli $circuito]

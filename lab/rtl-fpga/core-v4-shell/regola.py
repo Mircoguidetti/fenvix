@@ -204,7 +204,10 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None, clock=TETTO, aws=N
     return r
 
 
-CLOCK_PLACE = r'ERROR: \[Place .*(MMCM|BUFG|u_clock|clk_core|clk_main_a0|clk_hbm_ref|[Cc]lock (region|partition|source|net|placer))'
+# words of an error of placement that is about the clocks, and says nothing about the core
+CLOCK_WORDS = ('MMCM', 'BUFG', 'u_clock', 'clk_core', 'clk_main_a0', 'clk_hbm_ref', 'clock region', 'clock partition', 'clock nets?', 'clock placer')
+CLOCK_PLACE = rf'(?i)ERROR: \[Place .*({"|".join(CLOCK_WORDS)})'
+CASCADE_PAIR = r'ERROR: \[Place .*Sub-optimal placement for an? \S*MMCM\S*-\S*MMCM\S* '       # one generator that feeds another: the only one FNX_MMCM_CASCADE=1 is for
 
 
 class Unreadable(Exception):
@@ -273,9 +276,12 @@ def read_run(text):
     clocks = [x for x in errors if re.match(CLOCK_PLACE, x)]        # where the clocks go says nothing about the core
     if clocks:
         cascade = any('cascade of the MMCM on' in '|'.join(x) for x in of('clock_kit'))
-        if all('MMCM' in x for x in clocks) and not cascade:
+        pair = [x for x in clocks if re.match(CASCADE_PAIR, x)]
+        others = [x for x in clocks if x not in pair and 'Clock Placer failed' not in x]       # that line only repeats that there was an error
+        if pair and not others and not cascade:
             return NO_NUMBERS, None, 'Vivado non riesce a piazzare il generatore del clock dei core: si rilancia con FNX_MMCM_CASCADE=1'
-        raise Unreadable(f'Vivado non riesce a piazzare i clock{" e FNX_MMCM_CASCADE=1 c\'era già" if cascade else ""}: {clocks[0][:150]}. Non dice niente sul core e non conta come tentativo. '
+        already = ' e FNX_MMCM_CASCADE=1 c\'era già' if cascade else ''
+        raise Unreadable(f'Vivado non riesce a piazzare i clock{already}: {(others or clocks)[0][:150]}. Non dice niente sul core e non conta come tentativo. '
                          'La stessa corsa finirebbe uguale: non si rilancia, decide Claude con gstack')
     if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', x) for x in errors):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
@@ -286,8 +292,11 @@ def read_run(text):
 
 def hold_note(text):
     """a path that arrives too early does not depend on the frequency: Vivado must have none"""
-    slack = re.findall(r'FNX\|tempi_tutto\|hold\|[^\n]*slack_ns=(-[0-9.]+)', text)
-    return f'\nATTENZIONE: un percorso arriva troppo presto (hold, {slack[-1]} ns): i numeri valgono per scegliere il core, ma questo circuito non funziona a nessuna frequenza e non si usa' if slack else ''
+    slack = re.findall(r'FNX\|tempi_tutto\|hold\|[^\n]*slack_ns=(-?[0-9.]+)', text)
+    if not slack:
+        # the lines of the synthesis of 24/12 have no clock=: nothing is said of them
+        return '\nATTENZIONE: i percorsi che arrivano troppo presto (hold) non si leggono in questa corsa: si guarda tempi.rpt prima di usare il circuito' if 'FNX|regola|finale|clock=' in text else ''
+    return f'\nATTENZIONE: un percorso arriva troppo presto (hold, {slack[-1]} ns): i numeri valgono per scegliere il core, ma questo circuito non funziona a nessuna frequenza e non si usa' if slack[-1][0] == '-' else ''
 
 
 def from_run(text, repeats):
@@ -307,7 +316,8 @@ def from_run(text, repeats):
         extra = dict(y.split('=') for y in (numbers or ())[4:])
         clocks = [f'{n} {x} MHz' for n, x in named] + [EXTRA[k].format(x) for k, x in extra.items()]
         bad = not_usable(float(extra['aws']) if 'aws' in extra else None, extra.get('passaggio'))
-        return head + f'{", ".join(clocks) or verdict}{bad and f"\n{bad}: quel circuito non si può usare, qualunque sia il core. Si corregge lì"}{hold_note(text) * bool(numbers)}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
+        bad = bad and f'\n{bad}: quel circuito non si può usare, qualunque sia il core. Si corregge lì'
+        return head + f'{", ".join(clocks) or verdict}{bad}{hold_note(text) * bool(numbers)}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
     return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)]) + hold_note(text) * bool(numbers)
 
 
@@ -389,27 +399,38 @@ def check_runs():
     # another number of cores: the clocks and no verdict. With 64, or with the lines of before, nothing changes
     built = lambda n: f'FNX|taglia_costruita|chiesti {n} core, 9 con la memoria di 32768 parole|contati {n} core, 9 con la memoria, 99 URAM\n'
     # two clocks: every number up to the one asked for; the clock of AWS and the crossing apart
-    two = lambda aws='250.0', crossing='ok', clock='200.0', s='190.0': good.replace('S=130.0', f'clock={clock}|S={s}').replace('host=190.0', f'memoria=200.0|host=200.0|aws={aws}|passaggio={crossing}')
+    in_time = 'FNX|tempi_tutto|setup|gruppo=clk_core|slack_ns=-0.900\nFNX|tempi_tutto|hold|gruppo=clk_core|slack_ns=0.012\n'
+    two = lambda aws='250.0', crossing='ok', clock='200.0', s='190.0', times=in_time: times + good.replace('S=130.0', f'clock={clock}|S={s}').replace('host=190.0', f'memoria=200.0|host=200.0|aws={aws}|passaggio={crossing}')
     for args, extra, wanted in (({}, (200, 250, 'ok'), 'V4 fino a 200 MHz: '), (dict(s='150.0'), (200, 250, 'ok'), 'SOTTO: '), (dict(aws='240.0'), (200, 240, 'ok'), OTHER), (dict(crossing='lento', s='150.0'), (200, 250, 'lento'), OTHER)):
         out = from_run(run(two(**args)), '1')
         assert out.endswith('\n'.join(risposta(float(args.get('s', 190)), 200, 210, 200, 1, 200, *extra))) and '\n' + wanted in out, out
     for text in (two(aws='?'), two(crossing='?'), two().replace('|aws=250.0', ''), two().replace('|passaggio=ok', '')):
         assert from_run(run(text), '1').startswith('NON SI DECIDE NIENTE: nella riga finale manca'), text
-    out = from_run(run(stopped + 'ERROR: [Place 30-718] Sub-optimal placement for an MMCM-BUFG pair\nFNX|build_errore|ERROR: [Place 30-99] Placer failed'), '1')
-    assert '\nSENZA NUMERI: ' in out and 'FNX_MMCM_CASCADE=1' in out and 'strada B' not in out, out
+    # an error of placement about the clocks. One text for each word that is looked for, with that word alone: if one is lost its text is read against the core
     kit = 'FNX|clock_kit|constraints in cl_timing_user.xdc, check after the synthesis and before the placement, set_clock_groups removed, cascade of the MMCM on\n'
-    mmcm = 'ERROR: [Place 30-718] Sub-optimal placement for an MMCM-BUFG pair'
-    split = 'ERROR: [Place 30-678] Failed to do clock region partitioning: failed to resolve clock partition contention for clock source x'
-    for text, there in ((kit + stopped + mmcm, True), (stopped + split, False), (stopped + 'ERROR: [Place 30-1] BUFGCE u_clock/x', False), (stopped + mmcm + '\nFNX|build_errore|' + split, False)):
-        out = from_run(run(text), '1')
-        assert out.startswith('NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock') and "c'era già" in out.split(': ERROR')[0] if there else "c'era già" not in out, out
-        assert 'si rilancia con' not in out and 'non si rilancia' in out and 'strada B' not in out, out
-    # too early: said with every number of cores, and nothing else changes
-    early = 'FNX|tempi_tutto|hold|gruppo=clk_core|slack_ns=-0.350\n'
+    place, more = 'ERROR: [Place 30-', '\nFNX|build_errore|'
+    pair, generic = place + '718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair', place + "99] Placer failed with error: 'IO Clock Placer failed'"
+    words = {'MMCM': 'x is a MMCME4_ADV', 'BUFG': '574] Poor placement for routing between an IO pin and BUFGCE', 'u_clock': 'cell CL/u_clock/x', 'clk_core': 'net clk_core', 'clk_main_a0': 'net clk_main_a0',
+             'clk_hbm_ref': 'net clk_hbm_ref', 'clock region': '678] Failed to do clock region x', 'clock partition': 'failed to resolve clock partition contention', 'clock placer': generic[len(place):],
+             'clock nets?': '838] The following clock nets need to use the same clock routing resource'}
+    assert tuple(sorted(words)) == tuple(sorted(CLOCK_WORDS)), words
+    for word, x in words.items():
+        assert [w for w in CLOCK_WORDS if re.search(w, x, re.I)] == [word], x
+        out = from_run(run(stopped + place + x), '1')
+        assert out.startswith('NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock: ') and 'non si rilancia' in out and 'CASCADE' not in out and 'strada B' not in out, out
+    track = place + '678] Failed to do clock region partitioning: Cannot find an available clock routing track for clock net WRAPPER/IO_SHIM/MMCM_CLK_HBM_REF/inst/clk_out1'
+    for text, advice in ((pair, True), (pair + more + generic, True), (generic + more + pair, True), (track, False), (pair + more + track, False), (pair.replace('MMCM/PLL cascade', 'BUFGCE'), False)):
+        out, again = from_run(run(stopped + text), '1'), from_run(run(kit + stopped + text), '1')
+        assert ('\nSENZA NUMERI: ' in out and 'si rilancia con FNX_MMCM_CASCADE=1' in out and 'strada B' not in out) if advice else out.startswith('NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock: '), out
+        assert again.startswith("NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock e FNX_MMCM_CASCADE=1 c'era già: ") and 'non si rilancia' in again, again
+    # too early, or not read: said with every number of cores, and nothing else changes. A setup that is not met says nothing, nor do the lines of 24/12 or a run without numbers
     for before in ('', built(324)):
-        plain, out = from_run(run(before + two()), '1'), from_run(run(before + early + two()), '1')
-        assert 'ATTENZIONE' not in plain and '(hold, -0.350 ns)' in out and set(plain.splitlines()) < set(out.splitlines()) and len(out.splitlines()) == len(plain.splitlines()) + 1, out
-        assert from_run(run(before + early.replace('-0', '0') + two()), '1') == plain
+        plain = from_run(run(before + two()), '1')
+        assert 'ATTENZIONE' not in plain and 'ATTENZIONE' not in from_run(run(before + good), '1'), plain
+        for times, said in ((in_time.replace('=0.012', '=-0.350'), '(hold, -0.350 ns)'), ('', '(hold) non si leggono'), (in_time.splitlines()[0] + '\n', '(hold) non si leggono')):
+            out = from_run(run(before + two(times=times)), '1')
+            assert said in out and set(plain.splitlines()[1:]) < set(out.splitlines()) and len(out.splitlines()) == len(plain.splitlines()) + 1, out
+        assert 'ATTENZIONE' not in from_run(run(before + in_time.replace('=0.012', '=-0.350') + stopped + 'ERROR: [Place 30-487] x'), '1')
     for args, said in ((dict(aws='215.0', crossing='lento'), ('215 MHz', 'FNX|passaggio')), (dict(aws='249.9'), ('249.9 MHz',)), ({}, ())):
         out = from_run(run(built(324) + two(**args)), '1')
         assert all(x in out for x in said) and ('quel circuito non si può usare' in out) == bool(said) and 'NON SI DECIDE NIENTE CON LA TABELLA' in out, out

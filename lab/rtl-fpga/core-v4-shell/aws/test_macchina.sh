@@ -84,7 +84,7 @@ case "$SRC" in
       [ $s = post_opt ] && printf 'Slack (VIOLATED) :        -0.312ns  (required time - arrival time)\n' > $R/fnx_cl_f2.$BUILD_TAG.post_opt_timing.rpt
       [ $M = lenta ] && [ $s = post_place ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
       [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }
-      [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM-BUFG component pair" >> $LOGF; exit 1; }
+      [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair" >> $LOGF; exit 1; }
       [ $M = fino_phys_opt ] && [ $s = post_phys_opt ] && { echo "ERROR: [Route 35-1] finto" >> $LOGF; exit 1; }
     done
     case $M in violata) echo "DCP" > $K/fnx_cl_f2.$BUILD_TAG.post_route.VIOLATED.dcp;;
@@ -206,15 +206,15 @@ ha() { grep -qF -- "$2" <<<"$CONS" || { echo "MANCA ($1): $2"; ok=0; okc=0; }; }
 non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; okc=0; }; }
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
-verdict() { local want got A=$RADICE/lab/rtl-fpga/core-v4-shell
-  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+verdict() { local want A=$RADICE/lab/rtl-fpga/core-v4-shell
+  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
   [ $((CX*CY)) != 64 ] && [[ $want = V4 || $want = 'NON RIESCE' ]] && want='NON SI DECIDE NIENTE CON LA TABELLA'
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
 fatto() { verdict $1; [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
-VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli mmcm py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
+VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli mmcm mmcm_cascata py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
 if vuole passa; then corri passa
@@ -274,7 +274,10 @@ if vuole violata; then MODO_BUILD=violata corri violata
 if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo
   ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi
 if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core
-  ha mmcm "FNX|build_errore|ERROR: [Place 30-718]"; righe_giuste mmcm; fatto mmcm; fi
+  ha mmcm "FNX|build_errore|ERROR: [Place 30-718]"; non_ha mmcm "cascade of the MMCM on"; righe_giuste mmcm; fatto mmcm; fi
+if vuole mmcm_cascata; then FNX_MMCM_CASCADE=1 MODO_BUILD=mmcm corri mmcm_cascata   # la stessa corsa con la cascata già accesa: non si rilancia uguale
+  ha mmcm_cascata ", cascade of the MMCM on"; ha mmcm_cascata "FNX|build_errore|ERROR: [Place 30-718]"; righe_giuste mmcm_cascata; fatto mmcm_cascata
+  grep -qF "FNX_MMCM_CASCADE=1 c'era già" <<<"$got" && [[ $got != *"si rilancia con"* ]] || { echo "WRONG (mmcm_cascata): $got"; ok=0; }; fi
 if vuole fino_opt; then MODO_BUILD=fino_opt corri fino_opt
   ha fino_opt "FNX|build_errore|ERROR: [Place 30-487] finto"; ha fino_opt "FNX|taglia|$CX x $CY core|"; non_ha fino_opt "FNX|taglia_costruita|"; righe_giuste fino_opt; fatto fino_opt; fi
 if vuole fino_phys_opt; then MODO_BUILD=fino_phys_opt corri fino_phys_opt

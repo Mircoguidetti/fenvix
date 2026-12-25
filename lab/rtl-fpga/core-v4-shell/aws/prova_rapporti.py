@@ -76,8 +76,9 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('i percorsi fra i due clock nel conto', '-max_paths 20000 -nworst 1 -setup -from $clk -to $clk', '-max_paths 20000 -nworst 1 -setup -to $clk'),
           ('il clock di AWS non si guarda', 'clk_main_a0 lato_aws ', ''),
           ('il clock di AWS è quello dei core', 'clk_main_a0 lato_aws ', 'clk_core lato_aws '),
-          ('il limite del clock di AWS è sempre un periodo', '250.0 * $req / ($req - $sl)', '1000.0 / ($req - $sl)'),
+          ('il limite del clock di AWS è sempre un periodo', 'min(249.9, 250.0 * $req / ($req - $sl))', 'min(250.0, 1000.0 / ($req - $sl))'),
           ('un limite di due periodi rispettato conta come lento', 'if {$sl >= 0} { set aws 250.0 } elseif', 'if'),
+          ('un millesimo di ns che manca si perde', 'min(249.9, 250.0', 'min(250.0, 250.0'),
           ('i core si contano fino a 250', 'min($CHIESTI, $m)', 'min(250.0, $m)'),
           ("l'host si conta fino a 250", 'min($CHIESTI, $host)', 'min(250.0, $host)'),
           ('i vincoli sbagliati non sono un errore', '  if {[llength $male]} { error "il passaggio', '  if {0} { error "il passaggio'),
@@ -408,7 +409,7 @@ def due_clock(pezzo, percorsi, tcl=TCL):
         assert numeri(righe) == prima | ({'aws': f'{mhz(-9.0, 4):.1f}'} if solo_aws else {}), (da, a, prima, numeri(righe))
         assert any(x.startswith('FNX|percorso|aws|') and 'slack_ns=-9.000|' in x for x in righe) == solo_aws, (da, a)
     # a mano: un limite di mezzo periodo o di due, che nella shell di AWS può esserci. Se è rispettato sono 250 MHz, se no manca in proporzione
-    for limite, slack, vuole in ((8, 0.05, '250.0'), (4, 0, '250.0'), (2, 0.01, '250.0'), (2, -0.3, '217.4'), (8, -0.8, '227.3'), (4, -0.1, '243.9')):
+    for limite, slack, vuole in ((8, 0.05, '250.0'), (4, 0, '250.0'), (2, 0.01, '250.0'), (2, -0.3, '217.4'), (8, -0.8, '227.3'), (4, -0.1, '243.9'), (8, -0.001, '249.9')):
         soli = [p for p in percorsi if 'clk_main_a0' not in map(clock, (x.rpartition('/')[0] for x in p[:2]))]
         righe = corri(cell, soli + [(cella['shell'] + '/C', cella['shell'] + '/D', slack)], tcl=tcl, richiesto=limite)
         assert numeri(righe)['aws'] == vuole, (limite, slack, vuole, numeri(righe))

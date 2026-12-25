@@ -258,8 +258,9 @@ for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console
   controlla "$O" "il generatore del clock non sa fare $v MHz" "frequenza $v"; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] || { echo "ERRATO (frequenza $v): codice $rc, o chiamato aws"; ok=0; }; done
 for v in 170 225 250; do taglia "taglia: 4 x 2 core" FNX_MHZ=$v; controlla "$O" "clock of the cores: $v MHz, crossing 1" "frequenza $v"; done
 # e arriva allo user-data come è stata scritta
-O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
-grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_MMCM_CASCADE=0" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data"; ok=0; }
+for v in '' 0 1; do O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_MMCM_CASCADE=$v FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
+grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
+  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "Block RAM; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
 # caso 17: raccogli.sh con la macchina già cancellata: --latest non dà più niente, la console salvata sì -> riassunto
 pulisci; echo terminated > $T/stato; echo None > $T/console_latest
 printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=3|errori=0\n' > $T/console_salvata

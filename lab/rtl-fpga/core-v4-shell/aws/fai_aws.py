@@ -51,7 +51,7 @@ if not bad:
     bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
     bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
-print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + ('; generatore del clock: posto libero (FNX_MMCM_CASCADE=1)' if c == '1' else ''))
+print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
 sys.exit(bool(bad))
 EOP
 """
@@ -316,8 +316,9 @@ for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console
   controlla "$O" "il generatore del clock non sa fare $v MHz" "frequenza $v"; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] || { echo "ERRATO (frequenza $v): codice $rc, o chiamato aws"; ok=0; }; done
 for v in 170 225 250; do taglia "taglia: 4 x 2 core" FNX_MHZ=$v; controlla "$O" "clock of the cores: $v MHz, crossing 1" "frequenza $v"; done
 # e arriva allo user-data come è stata scritta
-O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
-grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_MMCM_CASCADE=0" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data"; ok=0; }
+for v in '' 0 1; do O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_MMCM_CASCADE=$v FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
+grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
+  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "Block RAM; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
 # caso 17: raccogli.sh con la macchina già''', 1),
     ],
     'test_macchina.sh': [
@@ -363,22 +364,25 @@ proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel
         ('return u_m/nodo_3/r_q_reg/C', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C', 1),
         ('return u_m/nodo_4/d_reg/D', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D', 1),
         ('FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \\', 'FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \\', 1),
-        ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli mmcm py_collegamento', 1),
+        ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli mmcm mmcm_cascata py_collegamento', 1),
         # Vivado stops before there is a placed circuit: nothing counts its cores, only those asked for are written
-        ('      [ $M = fino_phys_opt ] &&', '      [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }\n      [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM-BUFG component pair" >> $LOGF; exit 1; }\n      [ $M = fino_phys_opt ] &&', 1),
+        ('      [ $M = fino_phys_opt ] &&', '      [ $M = fino_opt ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-487] finto" >> $LOGF; exit 1; }\n      [ $M = mmcm ] && [ $s = post_opt ] && { echo "ERROR: [Place 30-718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair" >> $LOGF; exit 1; }\n      [ $M = fino_phys_opt ] &&', 1),
         ('$T/rapporti_lento $T/pid_finti $T/top', '$T/rapporti_lento $T/vincoli_sbagliati $T/pid_finti $T/top', 1),
         ('  [ "${RAPPORTI:-}" = lento ] && touch', '  [ "${VINCOLI:-}" = sbagliati ] && touch $T/vincoli_sbagliati\n  [ "${RAPPORTI:-}" = lento ] && touch', 1),
         ('if vuole fino_phys_opt; then', 'if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo\n'
          '  ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi\n'
          'if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core\n'
-         '  ha mmcm "FNX|build_errore|ERROR: [Place 30-718]"; righe_giuste mmcm; fatto mmcm; fi\n'
+         '  ha mmcm "FNX|build_errore|ERROR: [Place 30-718]"; non_ha mmcm "cascade of the MMCM on"; righe_giuste mmcm; fatto mmcm; fi\n'
+         'if vuole mmcm_cascata; then FNX_MMCM_CASCADE=1 MODO_BUILD=mmcm corri mmcm_cascata   # la stessa corsa con la cascata già accesa: non si rilancia uguale\n'
+         '  ha mmcm_cascata ", cascade of the MMCM on"; ha mmcm_cascata "FNX|build_errore|ERROR: [Place 30-718]"; righe_giuste mmcm_cascata; fatto mmcm_cascata\n'
+         '  grep -qF "FNX_MMCM_CASCADE=1 c\'era già" <<<"$got" && [[ $got != *"si rilancia con"* ]] || { echo "WRONG (mmcm_cascata): $got"; ok=0; }; fi\n'
          'if vuole fino_opt; then MODO_BUILD=fino_opt corri fino_opt\n'
          '  ha fino_opt "FNX|build_errore|ERROR: [Place 30-487] finto"; ha fino_opt "FNX|taglia|$CX x $CY core|"; non_ha fino_opt "FNX|taglia_costruita|"; righe_giuste fino_opt; fatto fino_opt; fi\n'
          'if vuole fino_phys_opt; then', 1),
         ('FNX|file|11 file', f'FNX|file|{N} file', 1),
         # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
-        ('fatto() { [', '''verdict() { local want got A=$RADICE/''' + MIO + '''
-  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+        ('fatto() { [', '''verdict() { local want A=$RADICE/''' + MIO + '''
+  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
