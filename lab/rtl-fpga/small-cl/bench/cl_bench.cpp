@@ -287,6 +287,7 @@ struct Bench {
     }
     void end() {
         const uint32_t status = access(EXCHANGE + 4 * FNXS_R_STATUS);
+        printf("BENCH|asked|writes %ld, reads %ld, DMA %ld and %ld, cycles %llu\n", pokes, peeks, to_card, from_card, (unsigned long long)mem.cycle);
         const uint64_t before = writes;
         for (int i = 0; i < 20000; i++) step();
         printf("BENCH|end|exchange %s|%llu writes after it|cycles %llu|clock %#x|held %llu\n", dead || broken ? "not to be asked" : (status & ~(uint32_t)FNXS_IDLE) == FNXS_STOPPED ? "stopped" : "ON",

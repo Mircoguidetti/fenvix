@@ -193,6 +193,9 @@ def main():
                 why = 'the referee has something to say'
             bad += bool(why)
             said = next((x for x in text.splitlines() if x.startswith(('FAILURE', 'BENCH|WRONG'))), next((x for x in text.splitlines() if 'compared' in x), ''))
+            asked = [re.search(p, text) for p in (r'rounds right (\d+)', r'positions\|(\d+) lines', r'BENCH\|asked\|(.*)')]
+            if a.what == 'good' and all(asked):                                # for cost.py --counted
+                said += '|asked: rounds {}, lines {}, {}'.format(*(x[1] for x in asked))
             print(f'{"NO" if why else "ok"} {name} ({t:.0f} s): {why or said[:260]}', flush=True)
             if why:
                 print(text[-1800:], flush=True)
