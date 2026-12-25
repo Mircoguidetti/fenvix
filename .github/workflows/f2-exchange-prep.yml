@@ -3,7 +3,7 @@
 # keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 305 faults
 # put in the real circuit, one at a time, and (held) every bit of its registers held at 0: does the replay see them? It wants Verilator, built by lab/rtl-fpga/installa.sh and kept in the cache. huge-pages, aws, held and
 # circuit run one after the other, never more than 4 machines for one push; two pushes in a row add up. A change of the circuit itself (scambio-pcim, core-v4, exchange-shell) does not start
-# them: run them by hand after one. Nor does not_seen.txt alone, which is made from the lines that held prints (stuck.py --merge). Free standard runners, no artifacts, no secrets: the result is in the printed lines.
+# them: run them by hand after one. Nor does a change of this file alone. Nor does not_seen.txt alone, which is made from the lines that held prints (stuck.py --merge). Free standard runners, no artifacts, no secrets: the result is in the printed lines.
 name: f2-exchange-prep
 on:
   push:

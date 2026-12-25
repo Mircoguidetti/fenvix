@@ -602,6 +602,18 @@ def test_machine_too_much(w):
         names = t.getnames()
         assert "out/made_by_run" in names and "out/big[1]*.bin" not in names and t.extractfile("out/left-out.txt").read() == b"out/big[1]*.bin\n", names
     w.run("collect.sh", ok=True, says="1 file troppo grandi NON sono stati salvati")
+    # there is no time to compress everything (it takes 300 minutes, and the cap is at 120): the same file stays out, and the rest is saved
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
+    b = os.path.join(w.dir, "slow")
+    os.makedirs(b)
+    with open(b + "/tar", "w") as f:
+        f.write("""#!/bin/bash
+[[ " $* " == *" --exclude-from="* ]] || exec sleep 300
+exec /usr/bin/env -i PATH=/usr/bin:/bin tar "$@"
+""")
+    os.chmod(b + "/tar", 0o755)
+    run_machine(w, "END|ok|salvato", FAST.replace("CAP_MIN=400", "CAP_MIN=120"), 1, FAKE_RUN="big", FNX_S3_LIMIT="1000000", PATH=f"{b}:{w.env['PATH']}")
+    assert "restano fuori 1 file" in w.lines and "archivio dei risultati non riuscito" not in w.lines, w.lines
     # and when no file is big, but they are many: as many as fit, the smallest first
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
     run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="many", FNX_S3_LIMIT="1000000")

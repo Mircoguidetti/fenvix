@@ -4,7 +4,7 @@
 # The payload is a bash script of the repo, started in the folder of the files:
 #   <payload> prepare      drivers, huge pages, FPGA image $FNX_AGFI. Exit code not 0: no run
 #   <payload> run          the run. It must add something to $FNX_OUT/progress.txt at least every STALL_MIN minutes, or it is stopped.
-#   everything it leaves in $FNX_OUT goes to S3: a copy every PARTIAL_EVERY_MIN, and all of it at the end, however the run ends.
+#   everything it leaves in $FNX_OUT goes to S3: a copy every PARTIAL_EVERY_MIN if 3 minutes are enough to compress it, and all of it at the end, however the run ends.
 #   S3 takes 5 GB in one file: when the archive is bigger, the biggest files stay out and are lost with the machine (their names go in
 #   left-out.txt). A payload must keep its results under 5 GB in all, compressed.
 #   To stop it: SIGTERM to all its processes, SIGKILL 60 s later. On SIGTERM it should turn the exchange off (contract, rule 8).
@@ -20,16 +20,22 @@ say() { echo "FNX|$*" | cut -c1-300 | tee -a "$FNX_LOG" >> "$FNX_CON"; }
 s3() { FNX_SAVE_MAX_S=$1 bash "$D/files/save_dcp.sh" "${@:2}"; }              # s3 <max seconds> check|put ...
 
 S3_LIMIT=${FNX_S3_LIMIT:-5000000000}                                          # another value only in the tests
-zip() { # zip <second of the run when the packing must be over> <arguments of tar>: half of the time left, so that another try, and the way to S3, still fit
-  local max=$((($1 - $(now)) / 2)); [ $max -ge 1 ] || max=1
-  timeout -k 5 $max tar -czf "${@:2}"; [ $? -le 1 ]                            # 1: a file changed while it was read; the archive is there
+zip() { # zip <second of the run when the packing must be over> <arguments of tar>: half of the time left, so that another try, and the way to S3, still fit. 2: there was not enough
+  local start=$(now) max; max=$((($1 - start) / 2)); [ $max -ge 1 ] || max=1
+  timeout -k 5 $max tar -czf "${@:2}"; [ $? -le 1 ] && return                  # 1: a file changed while it was read; the archive is there
+  [ "$(now)" -lt $((start + max)) ] || return 2
+  return 1
 }
-pack() { # pack <archive> <second of the run when it must be over>. If it is too big for S3 the biggest files stay out: chosen by how much the whole compressed, then, if not enough, by plain size
-  local full way
+pack() { # pack <archive> <second of the run when it must be over>. If it is too big for S3 the biggest files stay out: chosen by how much the whole compressed, then, if not enough or if there was no time for the whole, by plain size
+  local full=0 way ways="compressed plain"
   : > "$D/left-out.txt"; rm -f "$FNX_OUT/left-out.txt"
-  zip "$2" "$1" -C "$D" out || return 1
-  full=$(stat -c %s "$1"); [ "$full" -ge "$S3_LIMIT" ] || return 0
-  for way in compressed plain; do
+  zip "$2" "$1" -C "$D" out
+  case $? in
+    0) full=$(stat -c %s "$1"); [ "$full" -ge "$S3_LIMIT" ] || return 0;;
+    2) ways=plain;;                                                           # too much for the time: what is under the limit without compression takes minutes
+    *) return 1;;
+  esac
+  for way in $ways; do
     (cd "$D" && find out -type f -printf '%s %p\n' | sort -n) | awk -v limit="$S3_LIMIT" -v full="$full" -v way=$way '
       { size[NR] = $1 + 1024; all += $1 + 1024; sub(/^[0-9]+ /, ""); name[NR] = $0 }
       END { rate = 1.1 * full / all; if (way == "plain" || rate > 1) rate = 1
@@ -37,7 +43,7 @@ pack() { # pack <archive> <second of the run when it must be over>. If it is too
     cp "$D/left-out.txt" "$FNX_OUT/"
     zip "$2" "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out || return 1
     [ "$(stat -c %s "$1")" -lt "$S3_LIMIT" ] || continue
-    say "ERRORE|risultati troppo grandi per S3|restano fuori $(grep -c . "$D/left-out.txt") file, i più grandi: elenco in left-out.txt"; return 0
+    say "ERRORE|risultati troppo grandi per S3 o per il tempo rimasto|restano fuori $(grep -c . "$D/left-out.txt") file, i più grandi: elenco in left-out.txt"; return 0
   done
   return 1
 }
@@ -85,7 +91,7 @@ step() { # step prepare|run <max minutes>: RESULT = ok | code N | time | stalled
     [ $(($(now) - last)) -lt $((STALL_MIN * MIN_S)) ] || { RESULT=stalled; break; }
     if [ $(($(now) - partial)) -ge $((PARTIAL_EVERY_MIN * MIN_S)) ]; then partial=$(now)
       say "PROGRESS|$(now)s|$(tail -n 1 "$FNX_OUT/progress.txt" 2>/dev/null | tr -cd ' -~' | cut -c1-200)"
-      pack "$D/partial.tar.gz" $(($(now) + 6 * MIN_S)) && s3 $((3 * MIN_S)) put "$FNX_BUCKET" "$D/partial.tar.gz" "results/$FNX_RUN/partial.tar.gz" || say "ERRORE|copia di ogni ora saltata: resta quella di prima"
+      pack "$D/partial.tar.gz" $(($(now) + 6 * MIN_S)) && s3 $((3 * MIN_S)) put "$FNX_BUCKET" "$D/partial.tar.gz" "results/$FNX_RUN/partial.tar.gz" || say "ERRORE|copia di ogni ora saltata"
     fi
   done
   if [ -n "$RESULT" ]; then stop_group $pid; wait $pid 2>/dev/null
