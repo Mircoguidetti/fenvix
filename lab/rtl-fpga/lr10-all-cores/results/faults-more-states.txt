@@ -1,0 +1,13 @@
+The 38 faults nobody saw, again from 4 series of 500 cycles: bash more_states.sh results/faults-count.txt 4 (in the container, 24/12/2026)
+500 cycles, seed 101, random registers every 1, reset low: change 11521 of 13847 registers, 748 of 780 memories; 207 s
+series 1 seed 2 number 25 SEEN: DIFFERENT: cycle 346, 30 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/frontend/fq/elts_2_btb_taken
+500 cycles, seed 102, random registers every 1, reset low: change 11503 of 13847 registers, 741 of 780 memories; 197 s
+series 2 seed 2 number 22 SEEN: DIFFERENT: cycle 195, 1 words, first in harness/chiptop0/system/tile_prci_domain_3/tile_reset_domain_tile/core/csr/reg_mip_ssip
+series 2 seed 3 number 1 SEEN: DIFFERENT: cycle 299, 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/wb_reg_cause
+500 cycles, seed 103, random registers every 1, reset low: change 11516 of 13847 registers, 748 of 780 memories; 214 s
+series 3 seed 3 number 1 SEEN: DIFFERENT: cycle 264, 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/wb_reg_cause
+series 3 seed 3 number 6 SEEN: DIFFERENT: cycle 378, 4 words, first in harness/chiptop0/system/tile_prci_domain_5/tile_reset_domain_tile/fpuOpt/mem_reg_valid
+series 3 seed 3 number 11 SEEN: DIFFERENT: cycle 11, 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_5/routers/egress_unit_2_to_11/q/ram_ext/
+500 cycles, seed 104, random registers every 1, reset low: change 11515 of 13847 registers, 746 of 780 memories; 214 s
+series 4 seed 3 number 1 SEEN: DIFFERENT: cycle 8, 1 words, first in harness/chiptop0/system/tile_prci_domain_1/tile_reset_domain_tile/core/wb_reg_cause
+5 of 38 seen now; never seen: 33

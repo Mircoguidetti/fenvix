@@ -1,0 +1,12 @@
+# Container, 25/12/2026: LIMIT=12 bash build_lr10.sh, then LONG=300 bash states_lr10.sh 0 (300 cycles, new registers at every one, reset low)
+same fingerprint as lr10-program: chip.fnx
+  FPGA 4 seme 1 passi 2: VCPL 2862, ultimo XSEND 2789, urgenti 1698, registri (459, 149, 229), programma 1917, rimedi 0 giri (0 core ritardati, 0 istruzioni); 160 s, 5300 MiB
+controllo del programma finito: 0 errori, 4050304 istruzioni, 57 s
+VCPL 2862 (per FPGA [2549, 2567, 2529, 2443, 2862, 2512, 2535, 2408], semi [1, 1, 1, 1, 1, 1, 1, 1]); 2151 s
+same fingerprint as lr10-program: prog.fnxp.json
+same fingerprint as lr10-program: prog.fnxp.bin
+same fingerprint as lr10-program: prog.fnxm
+reset low, 6 registers of the reset at 1
+modello: VCPL 2862, F 8, core 2592; 990 s
+verita: 2456120 operazioni, 184875 registri, 9775 memorie; 921 s
+UGUALE all'interprete a ogni ciclo: {'cicli': 300, 'registri': 172243, 'registri_cambiati': 134730, 'memorie': 9773, 'memorie_cambiate': 8881, 'uscite': 43, 'uscite_cambiate': 31}

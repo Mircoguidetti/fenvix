@@ -1,0 +1,50 @@
+instructions: 112
+seen with mt-mm_2: 29
+in its outputs: 16
+seen with the short program: 43
+in the outputs of the short program: 36
+seen from random states: 71
+seen by at least one: 74
+seen with mt-mm_2 and not with the short program: 2
+by the checks lr10 had on 24/12 (outputs of the new program, 2 series of 60 cycles): 62
+by those and the series of 300 cycles: 74
+seen with a program and not from random states: 3
+seen by nobody: 38
+seed 1, number 1: slot 193, engine core 155, MUX sides swapped
+seed 1, number 4: slot 429, engine core 85, LUT another table
+seed 1, number 5: slot 510, engine core 195, MUX sides swapped
+seed 1, number 8: slot 935, engine core 118, MUX sides swapped
+seed 1, number 10: slot 1128, engine core 195, OR becomes AND
+seed 2, number 0: slot 54, engine core 82, LUT another table
+seed 2, number 4: slot 121, engine core 235, OR becomes AND
+seed 2, number 8: slot 328, engine core 155, SEQ becomes SLTU
+seed 2, number 12: slot 364, engine core 234, MUX sides swapped
+seed 2, number 14: slot 374, engine core 230, LUT another table
+seed 2, number 17: slot 475, engine core 218, MUX sides swapped
+seed 2, number 18: slot 503, engine core 278, MUX sides swapped
+seed 2, number 20: slot 609, engine core 230, OR becomes AND
+seed 2, number 22: slot 642, engine core 222, XOR becomes OR
+seed 2, number 23: slot 713, engine core 234, AND becomes OR
+seed 2, number 24: slot 716, engine core 195, MUX sides swapped
+seed 2, number 25: slot 722, engine core 229, SEQ becomes SLTU
+seed 2, number 30: slot 854, engine core 195, SEQ becomes SLTU
+seed 2, number 33: slot 920, engine core 230, MUX sides swapped
+seed 2, number 42: slot 1109, engine core 244, OR becomes AND
+seed 2, number 44: slot 1205, engine core 169, OR becomes AND
+seed 2, number 45: slot 1207, engine core 128, OR becomes AND
+seed 3, number 1: slot 34, engine core 153, XOR becomes OR
+seed 3, number 3: slot 93, engine core 243, LUT another table
+seed 3, number 5: slot 139, engine core 266, MUX sides swapped
+seed 3, number 6: slot 270, engine core 89, LUT another table
+seed 3, number 11: slot 394, engine core 95, LUT another table
+seed 3, number 12: slot 468, engine core 113, MUX sides swapped
+seed 3, number 14: slot 478, engine core 235, AND becomes OR
+seed 3, number 18: slot 725, engine core 217, MUX sides swapped
+seed 3, number 20: slot 771, engine core 107, SEQ becomes SLTU
+seed 3, number 23: slot 790, engine core 269, OR becomes AND
+seed 3, number 24: slot 847, engine core 107, XOR becomes OR
+seed 3, number 32: slot 1066, engine core 272, OR becomes AND
+seed 3, number 33: slot 1073, engine core 273, OR becomes AND
+seed 3, number 36: slot 1144, engine core 161, MUX sides swapped
+seed 3, number 37: slot 1152, engine core 192, OR becomes AND
+seed 3, number 48: slot 1892, engine core 165, LUT another table

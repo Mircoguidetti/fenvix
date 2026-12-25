@@ -1,0 +1,64 @@
+# GitHub Actions run 51671034597, commit dabebc98, job model (build_lr10.sh, model_lr10.sh)
+Model name:                              AMD EPYC 9V74 80-Core Processor
+FnxTop: 2456120 operazioni, 184875 registri, 9775 memorie, 4 ingressi, 43 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 516 s, picco della memoria di tutti i processi insieme 5.39 GB, picco della macchina 6.43 GB (campioni ogni 0,2 s)
+warnings: 3276
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  10x10/chip.fnx
+same fingerprint as lr10-program: chip.fnx
+stato morto: operazioni 2456120 -> 2416819, registri 184875 -> 172243, memorie 9775 -> 9773
+divise le FPGA: km1 7521.0, operazioni [304792, 311943, 311955, 306855, 317478, 298013, 311904, 305940]
+fronte: parole lette 2932, non lette 0, caselle [466, 240, 240, 427, 288, 668, 240, 351]; 909 s
+  FPGA 1 seme 1 passi 2: VCPL 2567, ultimo XSEND 2465, urgenti 1743, registri (460, 61, 218), programma 1866, rimedi 0 giri (0 core ritardati, 0 istruzioni); 93 s, 5213 MiB
+  FPGA 0 seme 1 passi 2: VCPL 2549, ultimo XSEND 2339, urgenti 6447, registri (432, 139, 207), programma 1737, rimedi 0 giri (0 core ritardati, 0 istruzioni); 117 s, 4790 MiB
+  FPGA 2 seme 1 passi 2: VCPL 2529, ultimo XSEND 2464, urgenti 1527, registri (448, 69, 233), programma 1901, rimedi 0 giri (0 core ritardati, 0 istruzioni); 89 s, 5224 MiB
+  FPGA 3 seme 1 passi 2: VCPL 2443, ultimo XSEND 2315, urgenti 6258, registri (428, 93, 196), programma 1758, rimedi 0 giri (0 core ritardati, 0 istruzioni); 114 s, 4781 MiB
+  FPGA 4 seme 1 passi 2: VCPL 2862, ultimo XSEND 2789, urgenti 1698, registri (459, 149, 229), programma 1917, rimedi 0 giri (0 core ritardati, 0 istruzioni); 93 s, 5282 MiB
+  FPGA 5 seme 1 passi 2: VCPL 2512, ultimo XSEND 2009, urgenti 15911, registri (403, 141, 276), programma 1610, rimedi 0 giri (0 core ritardati, 0 istruzioni); 98 s, 4146 MiB
+  FPGA 6 seme 1 passi 2: VCPL 2535, ultimo XSEND 2486, urgenti 1527, registri (445, 83, 228), programma 1898, rimedi 0 giri (0 core ritardati, 0 istruzioni); 91 s, 5230 MiB
+  FPGA 7 seme 1 passi 2: VCPL 2408, ultimo XSEND 2311, urgenti 7094, registri (441, 111, 215), programma 1738, rimedi 0 giri (0 core ritardati, 0 istruzioni); 111 s, 4812 MiB
+controllo del programma finito: 0 errori, 4050304 istruzioni, 39 s
+VCPL 2862 (per FPGA [2549, 2567, 2529, 2443, 2862, 2512, 2535, 2408], semi [1, 1, 1, 1, 1, 1, 1, 1]); 1433 s
+MISURA_ALBERO: uscita 0, 1433 s, picco della memoria di tutti i processi insieme 22.83 GB, picco della macchina 10.91 GB (campioni ogni 0,2 s)
+compiled and exported in 1488 s
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  10x10/chip.fnx
+2e0420d3b3219374ab75c36d4f167f923d0acd61c7fa509332f1a453bc101a42  10x10/prog.fnxp.json
+1b68ec31680a91e21a61d7dbc1658e4a015e6ca2f7648d1985f740624f274a5a  10x10/prog.fnxp.bin
+c6680b8aef17b490d8ffe1ad74e4b16e540f079d3656940b720c3b6dc589b98b  10x10/prog.fnxm
+same fingerprint as lr10-program: prog.fnxp.json
+same fingerprint as lr10-program: prog.fnxp.bin
+same fingerprint as lr10-program: prog.fnxm
+10x10/all.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+20000 cycles in 153.3 s, 130.5 per second; registers changed 65442 of 172243, memories changed 4339 of 9773
+20000 cycles in 154.4 s, 129.6 per second; registers changed 86622 of 172243, memories changed 6613 of 9773
+20000 cycles in 155.5 s, 128.6 per second; registers changed 89382 of 172243, memories changed 6707 of 9773
+20000 cycles in 155.8 s, 128.4 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+20000 cycles in 155.5 s, 128.6 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+20000 cycles in 155.9 s, 128.3 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+20000 cycles in 155.6 s, 128.6 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+20000 cycles in 155.6 s, 128.5 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+20000 cycles in 155.5 s, 128.6 per second; registers changed 90903 of 172243, memories changed 6861 of 9773
+20000 cycles in 155.5 s, 128.6 per second; registers changed 93121 of 172243, memories changed 7069 of 9773
+20000 cycles in 155.2 s, 128.8 per second; registers changed 94425 of 172243, memories changed 7223 of 9773
+20000 cycles in 155.1 s, 128.9 per second; registers changed 94622 of 172243, memories changed 7845 of 9773
+20000 cycles in 155.8 s, 128.4 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+20000 cycles in 155.7 s, 128.5 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+20000 cycles in 155.5 s, 128.6 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+20000 cycles in 155.9 s, 128.3 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+20000 cycles in 155.7 s, 128.5 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+20000 cycles in 155.7 s, 128.5 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+20000 cycles in 155.4 s, 128.7 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+20000 cycles in 155.4 s, 128.7 per second; registers changed 95227 of 172243, memories changed 7912 of 9773
+20000 cycles in 155.3 s, 128.8 per second; registers changed 95512 of 172243, memories changed 7919 of 9773
+20000 cycles in 155.0 s, 129.0 per second; registers changed 95906 of 172243, memories changed 8039 of 9773
+20000 cycles in 154.8 s, 129.2 per second; registers changed 102661 of 172243, memories changed 8397 of 9773
+20000 cycles in 155.4 s, 128.7 per second; registers changed 108121 of 172243, memories changed 8645 of 9773
+test_done at cycle 491634 (491398 after the reset fell)
+11639 cycles in 91.5 s, 127.2 per second; registers changed 108786 of 172243, memories changed 8675 of 9773
+EQUAL at every cycle: buses 491400 cycles, 19 of 40 signals change, 82d9bfda4a8ef06a60ef4dd2430df6ec4e2636306e783612f51d36bbbf1d5f16
+EQUAL memory: fingerprint bdb5fa17a8b3710f, 8192 words, 638 changed by the program
+491639 cycles: change 108786 of 172243 registers of the chip, 8675 of 9773 memories
+in the 97 cores: registers that change, lowest 54.7% (core 49), median 54.8%, highest 55.2% (core 0); core 0: 668 of 1211
+outside the cores: 44379 of 54776 registers, 3243 of 4341 memories
+a56108b6fd5887ddb660d0f93bd3d1ef7902589b29261b855206beb7d64f0108  10x10/all.txt
+47706f021b3ced8cd00c7cb9e532a70bc42a5338c8bf53886afd9e01a7f91cb4  10x10/all.state

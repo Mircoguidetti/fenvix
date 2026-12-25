@@ -25,7 +25,10 @@ QUICK = ['run_tests.py', '--quick', '--processes', '2']
 # case: (real file, text, faulty text, what it is, tests). A test is a group of run_tests.py, or `space`, or `faults`: run_faults.py, whose copy with
 # nothing changed must fail too, because it is made from the real files
 CASES = {
-    'core': (CORE, '[16*q +: 16] <= m_wd', '[16*(3-q) +: 16] <= m_wd', 'the quarters of a row upside down in the writes', ('model', 'pair', 'sizes:0', 'faults')),
+    'core': (CORE, '[16*q +: 16] <= m_wd', '[16*(3-q) +: 16] <= m_wd', 'the quarters of a row upside down in the writes', ('model', 'pair', 'pair-e2', 'sizes:0', 'faults')),
+    'core, queue': (CORE, 'x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_rn[XB-1:0]] ^ 16\'d1', 'a bit of the queue of the XSENDs wrong', ('model', 'pair-e2')),
+    'core, 32,768 words': (CORE, 'RIGHE = (W + 3) / 4', 'RIGHE = W > 16384 ? 4096 : (W + 3) / 4', 'only 16,384 words, one URAM', ('wide-memory:0',)),
+    'sizes': (SHELL + 'fnx4_sizes.vh', '`define FNX4_NX 8', '`define FNX4_NX 7', 'another number of cores', ('large:0',)),
     'core, memory': (CORE, '(* ram_style = "ultra" *) logic [63:0] mem [', 'logic [63:0] mem [', 'the data are not sent to the URAMs', ('space',)),
     'bridge': (SHELL + 'fnx4_cl.sv', "OCL_RST_CORE = 32'h30", "OCL_RST_CORE = 32'h2C", 'the reset of the cores at another address', ('bridge', 'reset', 'full:8')),
     'machine': (SHELL + 'fnx4_per_cl.sv', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'the halves of a word exchanged', ('port', 'mirror:0')),
@@ -58,7 +61,7 @@ def test(root, name):
 def proof(name):
     """what a test must say, so that a circuit that does not build is not a fault seen"""
     if name == 'space':
-        return r'core with the URAMs: over the limits'
+        return r'\bcore: over the limits'
     return run_faults.PROOF['model'] if name == 'faults' else run_faults.PROOF.get(name, run_faults.PROOF['other'])
 
 

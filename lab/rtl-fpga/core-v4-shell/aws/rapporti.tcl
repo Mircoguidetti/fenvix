@@ -1,11 +1,12 @@
 # Sintesi di prova del core v4: risorse e tempi pezzo per pezzo (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §4).
-# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita>
+# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali>
 # La parte che apre i DCP e quella delle risorse sono le stesse di fase3/aws/rapporti.tcl. In più, sull'ultimo DCP che si apre:
 # - ogni registro e memoria della CL va in un pezzo (dal nome); ogni percorso in una classe: host, memoria, solo_v4, oggi, scambio;
 # - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio, oggi e memoria, se poi il tempo finisse;
 # - poi, per ogni pezzo di arrivo, il percorso peggiore di ogni classe; le due strade si controllano a vicenda;
 # - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
-# - quanti core ci sono, quante URAM ha ognuno e da che porta si leggono e si scrivono, contati nel circuito;
+# - quanti core ci sono, quante URAM ha ognuno e da che porta si leggono e si scrivono, contati nel circuito. Se la taglia non è quella
+#   chiesta è un errore, perché tutti gli altri numeri sarebbero di un'altra macchina;
 # - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
@@ -217,9 +218,9 @@ proc per_pezzi {} {
   }
 }
 
-# le memorie grandi, contate nel circuito: quante URAM ha ogni core (sono 2, programma e dati, con 16.384 parole), quali core non hanno i dati, e
-# del primo core quale porta legge e quale scrive. Le proprietà dei piedini sono quelle di UG912; una porta che non scrive ha RDB_WR a zero
+# le memorie grandi, contate nel circuito: quante URAM ha ogni core (sono 2, programma e dati, fino a 16.384 parole) e quali core non hanno i dati
 proc memorie {} {
+  global core uram celle
   foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ URAM*}] {
     if {![regexp {(?:^|/)u_m4/g_core\[(\d+)\]\.u_core/} [set n [get_property NAME $c]] -> k]} { continue }
     set core($k) 1
@@ -238,13 +239,42 @@ proc memorie {} {
   foreach q [lsort [array names quanti]] { lassign [split $q ,] i d; lappend r "$quanti($q) core con [expr {$i + $d}] (programma $i, dati $d)" }
   puts "FNX|memorie|core contati=[array size core]|URAM per core: [join $r {, }]"
   puts "FNX|memorie|core senza dati in URAM=[llength $senza]|[join [lrange $senza 0 40] { }]"
+}
+
+# la taglia chiesta a lancia.sh è quella che c'è nel circuito? Due cose non si vedono da qui: 4 x 2 e 2 x 4 hanno gli stessi core, e fino a 16.384
+# parole la URAM dei dati è sempre una. Quelle le guarda prova_design.py, prima di pagare
+proc taglia {} {
+  global argv core uram
+  lassign [lrange $argv 4 7] nx ny parole maschera
+  if {![regexp {^[0-9a-f]+$} $maschera]} { error "taglia chiesta non passata" }
+  set m 0x$maschera; set chiesti [expr {$nx * $ny}]; set dati [expr {max(1, $parole / 16384)}]
+  set male {}; set con 0; set trovati 0; set tutte 0
+  for {set k 0} {$k < 2048} {incr k} {
+    set c [info exists core($k)]
+    set i [expr {[info exists uram($k,programma)] ? $uram($k,programma) : 0}]; set d [expr {[info exists uram($k,memoria)] ? $uram($k,memoria) : 0}]
+    set vuole [expr {($m >> $k) & 1 ? $dati : 0}]
+    incr con [expr {$vuole > 0}]; incr trovati [expr {$d > 0}]; incr tutte [expr {$i + $d}]
+    if {$c != ($k < $chiesti)} { lappend male "core $k [expr {$c ? {in più} : {assente}}]" } elseif {$c && ($i != 1 || $d != $vuole)} {
+      lappend male "core $k: URAM $i+$d, attese 1+$vuole" }
+  }
+  puts "FNX|taglia_costruita|chiesti $chiesti core, $con con la memoria di $parole parole|contati [array size core] core, $trovati con la memoria, $tutte URAM"
+  puts "FNX|taglia_limiti|da questo conto non si vedono i lati (4 x 2 e 2 x 4 sono uguali) e le parole fino a 16.384: li guarda solo prova_design.py --taglia, da lanciare prima di pagare"
+  if {[llength $male]} { error "il circuito non ha la taglia chiesta: [join [lrange $male 0 3] {; }]" }
+}
+
+# del primo core quale porta di ogni URAM legge e quale scrive, e quanti bit di indirizzo non sono fissi. Le proprietà dei piedini sono quelle di
+# UG912; una porta che non scrive ha RDB_WR a zero
+proc porte {} {
+  global celle
   if {![array size celle]} { return }
   foreach c $celle([lindex [lsort -integer [array names celle]] 0]) {
     set r {}
     foreach x {A B} {
       set legge [llength [get_pins -of_objects $c -filter "REF_PIN_NAME =~ DOUT_$x* && IS_CONNECTED"]]
       set scrive [get_property LOGIC_VALUE [get_pins -of_objects $c -filter "REF_PIN_NAME == RDB_WR_$x"]]
-      lappend r "porta $x: uscite collegate $legge, RDB_WR $scrive"
+      set bit 0
+      foreach p [get_pins -of_objects $c -filter "REF_PIN_NAME =~ ADDR_$x*"] { if {[get_property LOGIC_VALUE $p] ni {zero one}} { incr bit } }
+      lappend r "porta $x: uscite collegate $legge, RDB_WR $scrive, indirizzo $bit bit"
     }
     puts "FNX|memorie|[corto [get_property NAME $c]]|[join $r {|}]"
   }
@@ -314,7 +344,9 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
     if {[catch {regola {dai 20.000 arrivi peggiori}} e]} { errore regola $e }
   }
   if {[catch per_pezzi e]} { errore per_pezzi $e }
-  if {[catch memorie e]} { avviso memorie $e }
+  if {[catch memorie e]} { errore memorie $e }
+  if {[catch taglia e]} { errore taglia $e }
+  if {[catch porte e]} { avviso porte $e }
   if {[catch {regola finale} e]} { errore regola $e }
   chiudi
   set fatto 1

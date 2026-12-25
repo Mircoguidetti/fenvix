@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
 import make_rtl  # noqa: E402
 
-M, B, T, K, V = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv', 'fnx4_core.sv', 'fnx4_macchina.sv'
+M, B, T, K, V, S = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv', 'fnx4_core.sv', 'fnx4_macchina.sv', make_rtl.SIZES
 PROGRAMS = 'mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8'
 WAIT = {'tx_pronto': 'held:0 held:8', 'cr_pronto': 'dense:21 starts:2'}        # where the exchange really makes the machine wait
 FAULTS = []                                                          # (group, file, tests, old text, new text, what it is)
@@ -38,7 +38,9 @@ for path in (M, B, T):
 for a, b in (('CP', 'NAG'), ('NRAC', 'P'), ('XF', 'NCON')):
     FAULTS.append(('sizes', T, 'sizes', f'.{a}({a})', f'.{a}({b})', f'{b} in the place of {a}'))
 FAULTS += [('large', T, 'large:0', a, b, 'another default') for a, b in (('int CN = 8', 'int CN = 4'), ('int DT = 2', 'int DT = 3'), ('int P = 4096', 'int P = 2048'),
-                                                                                      ("MEM_MASK = '1", "MEM_MASK = {2048{1'b1}} ^ (2048'd1 << 63)"))]
+                                                                                      ("MEM_MASK = `FNX4_MEM_MASK", "MEM_MASK = `FNX4_MEM_MASK ^ (2048'd1 << 63)"))]
+# the four sizes that a synthesis chooses: the test reads them from the machine built with the values of the file, and nothing else
+FAULTS += [('large', S, 'large:0', f'`define FNX4_{a} {b}\n', f'`define FNX4_{a} {c}\n', f'another {a}') for a, b, c in (('NX', 8, 7), ('NY', 8, 7), ('W', 16384, 8192), ('MEM_MASK', "{2048{1'b1}}", "{2048{1'b1}} ^ 2048'd1"))]
 FAULTS += [
     ('machine', M, 'port mirror:0', 'wire         v_req = n_req && !rst;', 'wire         v_req = n_req;', 'a request on the way when the reset comes is not dropped'),
     ('machine', M, 'port', 'n_req <= h_req && !rst;', 'n_req <= h_req;', 'a request in the reset is not dropped'),
@@ -104,13 +106,21 @@ FAULTS += [('core', K, 'model pair', a, b, c) for a, b, c in (
     ("mem_oltre <= m_ra >= 16'(W)", "mem_oltre <= 1'b0", 'beyond the memory it does not read 0'),
     ('RIGHE = (W + 3) / 4', 'RIGHE = W / 4', 'the last row missing when W is not a multiple of 4'),
     ("mem_q = mem_oltre ? 16'd0 : mem_riga", "mem_q = mem_oltre ? 16'd1 : mem_riga", 'something else than 0 beyond the memory'))]
+# the queue of the XSENDs, now in LUTs: the comparison with the core of E2 must see it
+FAULTS += [('queue', K, 'pair-e2', a, b, c) for a, b, c in (
+    ('x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_r[XB-1:0]]', 'the head of the queue one cycle late'),
+    ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[x_w[XB-1:0]] <= {vu[15:1], vu[16]}', 'one bit of the value wrong in the queue'),
+    ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[{1\'b0, x_w[XB-2:0]}] <= vu[15:0]', 'only half of the queue'))]
+# the memories that a synthesis will ask for: 32,768 words, in some cores only
+FAULTS += [('wide', K, 'wide-memory:0', 'RIGHE = (W + 3) / 4', 'RIGHE = W > 16384 ? 4096 : (W + 3) / 4', 'only 16,384 words, one URAM'),
+           ('wide', M, 'wide-memory:0', '.SENZA_MEM(~MEM_MASK)', '.SENZA_MEM(~(MEM_MASK >> 1))', 'the memories one core away')]
 # no fault at all: the circuit does the same, and here is why. They must go unseen
 SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it high whenever it waits for an answer (exchange_ocl_tap.sv)' for x in ('bready', 'rready')},
         'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
         'the request of the same cycle not counted': 'a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts'}
 # what a test says when the circuit ran and did something wrong; for the tests not listed, those of bench/cl_cores.py, the last one
 PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
-         **dict.fromkeys(('model', 'pair', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
+         **dict.fromkeys(('model', 'pair', 'pair-e2', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
 
 
 def one(n, build, fault=None):

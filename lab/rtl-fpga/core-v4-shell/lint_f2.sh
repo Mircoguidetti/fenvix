@@ -10,7 +10,7 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mapfile -t FILE < <(grep -v '^#' "$QUI/sorgenti.txt")
 verilator --lint-only --top-module fnx_cl_f2 -Wno-fatal \
   -I"$AWS/hdk/common/shell_stable/design/interfaces" -I"$AWS/hdk/cl/examples/CL_TEMPLATE/design" -I"$F2" \
-  -I"$RADICE/lab/rtl-fpga/scambio-pcim/rtl" \
+  -I"$RADICE/lab/rtl-fpga/scambio-pcim/rtl" -I"$QUI/rtl" \
   "$RADICE/lab/rtl-fpga/core-v4/rtl/fnx4.vlt" "${FILE[@]/#/$RADICE/}" \
   "$AWS/hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv" "$QUI/rtl/fnx_cl_f2.sv" > "$T/lint.log" 2>&1 || { cat "$T/lint.log" >&2; exit 1; }
 # avvisi ammessi: i file di AWS e il banco N4
