@@ -21,7 +21,7 @@ Tutto sta in `lab/rtl-fpga/compilatore-v4/`: non c'è più codice da ricostruire
 `XRCV`, scadenze e formato v4 (A3) li fa un'altra sessione, dopo l'innesto A delle memorie da file e **quando Mirco riapre**: tutto in [`../PASSAGGIO.md`](../PASSAGGIO.md).
 
 ## La cartella `unfinished/`
-`lab/rtl-fpga/compilatore-v4/unfinished/` è il lavoro com'era il 24/12/2026: le correzioni del giro 9 e i lotti prima dell'unione. **Non serve più**: tutto è nel codice. Resta perché niente si cancella senza il sì di Mirco.
+`lab/rtl-fpga/compilatore-v4/unfinished/` è il lavoro com'era il 24/12/2026: le correzioni del giro 9 e i lotti prima dell'unione. **Non serve più**: tutto è nel codice. Resta perché niente si cancella senza il sì di Mirco. Lo stesso vale per `RISULTATI-lotti-invii.md` in questa cartella: è la bozza del 24/12, quella buona è una cartella più su.
 
 ## Comandi
 Come nel LEGGIMI (`lab/rtl-fpga/compilatore-v4/LEGGIMI.md`). Le prove veloci: `python golden.py`, `python coverage_check.py rules`, `python prove.py mano`, `python test_batches.py`.
