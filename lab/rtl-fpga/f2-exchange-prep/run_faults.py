@@ -138,6 +138,8 @@ FAULTS = [
     (R, 'platform', 'q = p == r->real ? h->n : 0;', 'q = p == r->real ? 8 : 0;', 'a write in the ring of an FPGA that is not there, unseen'),
     (R, 'platform', 'if (e) s = wrong(r, "errors 0x%x in register 4 of the real', 'if (0) s = wrong(r, "errors 0x%x in register 4 of the real', 'the errors of the real one unseen'),
     (P, 'peers', '  for (int i = 24; i < 32; i++) any |= t[i];\n', '', 'the free bytes of the header not looked at'),
+    (R, 'job:broken early 2 18', 'r->wrong_credits = trial / 6 % 4 == 3;', '', 'no wrong message of credits alone: an FPGA that does not look at its CRC goes by'),
+    (R, 'platform', 'r->moved[p][1] += 1 + l->lines;', '', 'the way of the position in the rings not counted'),
 ]
 
 

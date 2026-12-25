@@ -44,7 +44,7 @@ enum {
   /* what is held back goes when nothing has moved for this long, and for this many loops: many times what a lot takes to go and its answer to come back */
   REPLAY_KEEP_US = 1250, REPLAY_KEEP_LOOPS = 20,
   REPLAY_WRONG_US = 1000,                      /* the same for a message that is not right yet; less than the 2 ms of error 6 */
-  REPLAY_TRIALS = 18                           /* the first rounds are all trials, then one of every 64 */
+  REPLAY_TRIALS = 24                           /* the first rounds are all trials, then one of every 64 */
 };
 struct replay {
   const struct recording *rec;
@@ -71,6 +71,8 @@ struct replay {
   uint32_t wrong_at;
   int wrong_kind;
   unsigned wrong_bit;
+  int wrong_credits;                           /* the wrong one is a message of credits alone: 1 to be asked for, 2 asked for */
+  uint64_t moved[9][2];                        /* lines of the ring from p to the real one, and back, since the exchange is on (without the credits alone) */
   int last_moment;                             /* the fakes send their lots of k as late as an FPGA may: when they have those of the real one of k */
   uint8_t rung[9][8];                          /* [reader][place] of the bells: something has been written there */
   uint16_t session;                            /* of the last round */
@@ -90,6 +92,10 @@ void replay_waiting(const struct replay *r, char *text, size_t size);
 /* messages that the fakes and the host have read again because they were not all there yet, since the exchange is on (contract §7: to be written next to
  * a result). A few are normal; many, with every round right, are worth a look */
 uint64_t replay_rereads(const struct replay *r);
+
+/* How far the position in the rings has gone (24 bits, contract §2; it goes on from round to round): lines of the ring that has moved the least, among those
+ * that the recording uses. A real run has tried the whole counter only when this is more than 1 << 24. */
+uint64_t replay_positions(const struct replay *r);
 
 /* ------------------------------------------------------------------ many rounds */
 struct replay_board {                          /* what only the owner of the real FPGA can do. Each one returns 0, or -1 */

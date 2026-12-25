@@ -21,21 +21,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import record_replay as rr  # noqa: E402
 
-PROGRAMS = [('early', 0, 2), ('dense', 22, 2), ('dense', 32, 3), ('dense', 2, 3), ('dense', 4, 8), ('long', 0, 2), ('many', 0, 8), ('dense', 14, 8)]
+PROGRAMS = [('early', 0, 2), ('dense', 22, 2), ('dense', 32, 3), ('dense', 2, 3), ('dense', 4, 8), ('long', 0, 2), ('stop', 0, 2), ('steps', 0, 2), ('pauses', 0, 2), ('many', 0, 8), ('dense', 14, 8)]
 # {size: (what at least one program reaches, why)}; 8 FPGAs must also run on: RUNS_ON Vcycles
-WANTED = {'fpgas': (8, 'the most of the contract'), 'vcycles': (65, 'a counter of 6 bits is not enough'), 'period': (4097, 'nor one of 12 bits'),
+WANTED = {'fpgas': (8, 'the most of the contract'), 'vcycles': (257, 'a counter of 8 bits is not enough'), 'period': (4097, 'nor one of 12 bits'),
           'lines': (33, 'the big circuits have 8-20; 5 bits are not enough'), 'copies': (4, 'the most that the programs use'),
+          'delivery': (1025, 'steps; the big circuits have 336-2,666'), 'collection': (2049, 'steps; the big circuits have 547-3,685'), 'stopped_after': (257, 'Vcycles, by the stop lot'),
           'received': (33, 'the circuit takes 64; 5 bits are not enough'), 'sent': (33, 'the same')}
 RUNS_ON = 20
-VCYCLES, TRIALS, BUSES = 30, 18, 6
+VCYCLES, TRIALS, BUSES = 30, 24, 6
 CORE, EXCHANGE = os.path.join(rr.real_cores.CORE, 'rtl'), rr.real_cores.RTL
-STEPS, COLLECTS, DELIVERS, RECEIVES = (os.path.join(CORE, 'fnx4_passo.sv'), os.path.join(CORE, 'fnx4_raccolta.sv'), os.path.join(CORE, 'fnx4_consegna.sv'), os.path.join(EXCHANGE, 'fnxs_receive.sv'))
+STEPS, COLLECTS, DELIVERS, RECEIVES, SENDS = (os.path.join(CORE, 'fnx4_passo.sv'), os.path.join(CORE, 'fnx4_raccolta.sv'), os.path.join(CORE, 'fnx4_consegna.sv'), os.path.join(EXCHANGE, 'fnxs_receive.sv'), os.path.join(EXCHANGE, 'fnxs_send.sv'))
 OURS = {                                       # those that the reviews have added
     **{f'ours, delivery: {b} bits of the line': (DELIVERS, "HB'(i_riga)] <=", f"HB'(i_riga[{b - 1}:0])] <=") for b in (4, 5)},
     **{f'ours, collection: {b} bits of the line': (COLLECTS, 'p_riga = pu[29:22]', f"p_riga = {{{8 - b}'b0, pu[{21 + b}:22]}}") for b in (4, 5)},
     **{f'ours, state lots from {n} on not waited for': (STEPS, '|| (pronti[lv] != 0);', f"|| (pronti[lv] != 0) || (!e_ingresso && 32'(lv) >= {n});") for n in (8, 32)},
     **{f'ours, credits of the lots from {n} on ignored': (STEPS, 'occupati[lv] < q_max;', f"occupati[lv] < q_max || 32'(lv) >= {n};") for n in (8, 32)},
     'ours, only 8 bits of the CRC compared': (RECEIVES, 'crc_advance(m_s) == m_u;', "((crc_advance(m_s) ^ m_u) & 32'hFF) == 0;"),
+    'ours, the CRC not looked at in a message of credits alone': (RECEIVES, 'crc_advance(m_s) == m_u;', '(m_n == 0 || crc_advance(m_s) == m_u);'),
+    'ours, 8 bits of the Vcycle in a lot': (COLLECTS, 'tx_k <= ft[LB+HB +: 32]', "tx_k <= {24'd0, ft[LB+HB +: 8]}"),
+    'ours, 16 bits of the position in the ring': (SENDS, "tail[t_p] <= tail[t_p] + 24'(t_lines);", "tail[t_p] <= {8'd0, 16'(tail[t_p] + 24'(t_lines))};"),
 }
 
 
@@ -152,7 +156,7 @@ def one(name, every=False):
             seen, of, why = replay[i]
             if seen:
                 out.append(f'{kind} {seed} {n}: seen {seen}/{of}')
-            elif full[i][0]:
+            elif full and full[i][0]:
                 missed = True
                 out.append(f'{kind} {seed} {n}: MISSED, wrong {full[i][0]}/{full[i][1]} with all the FPGAs ({full[i][2]})')
             else:
