@@ -15,7 +15,22 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
   - i 313 avvisi del convertitore, tutti di tipo H6 (un indice che può uscire dalla memoria). Accettati con `--accetta-rapporto`: nessuna prova li ha visti contare, ma non è una dimostrazione.
 
 ## Le prove
-@@TABELLA@@
+| # | Che cosa si prova | Esito |
+| --- | --- | --- |
+| 1a | chip originale e copia con i 6 fili `z` a 0, con il banco: 1, 2, 4, 8 agenti, 3 semi | uguali 12 su 12, e il chip dà le righe già salvate dal banco |
+| 1b | gli stessi due con ingressi a caso, fino a 40.000 cicli | uguali 9 su 9 |
+| 1c | chi legge i 6 fili `z` | nessuno: 102 uscite collegate, 0 lette |
+| 2 | i due gusci fatti da `genera.py`, con il suo confronto a ingressi a caso acceso | passato: 5 corse da 1.000 cicli per ognuno, registri e memorie a ogni ciclo |
+| 2b | chip e guscio con ingressi a caso, più a lungo | guscio buono uguale 9 su 9; guscio con i guasti @@2BF@@ |
+| 3 | **il banco sul chip e sul guscio buono:** 1, 2, 4, 8 agenti, 3 semi, circa 171.000 cicli a corsa | @@3@@ |
+| 4a | i 7 guasti riscritti da noi contro quelli del banco | stesse righe 32 su 32, comprese le volte che il guasto agisce |
+| 4b | la copia dei guasti senza contatore contro quella con | uguali 32 su 32 |
+| 4c | **i 7 guasti sul guscio:** guasto 0 e gli altri 7, con 1, 2, 4, 8 agenti | uguali 32 su 32. Il banco dà errore in 22 corse sul chip e nelle stesse 22 sul guscio; ogni guasto è visto da almeno un numero di agenti |
+| 5 | quattro guasti messi nel guscio, non nel chip | il banco li vede tutti e quattro: uscite in ritardo di un ciclo (si ferma dopo 50 errori); un bit sbagliato in un solo ciclo su un indirizzo di memoria (1 errore), su un dato (2), sulla porta di un core (1) |
+| 6 | tempo per ciclo, macchina libera | @@6@@ |
+| 7 | gstack e revisore esterno | @@7@@ |
+
+"Uguali" vuol dire: stessi messaggi UVM, con tempo e testo, e stessa impronta di tutte le porte ogni 1.000 cicli e alla fine. In ogni corsa sul guscio il motore ha fatto tutti i cicli della corsa: lo dice lui alla chiusura.
 
 ## Da sapere
 - **Prove 1a e 1b: i due programmi sono lo stesso file, byte per byte.** Verilator toglie i 6 fili `z`, perché nessuno li legge (1c), e dal chip originale e dalla copia esce lo stesso programma. È una prova più forte di "12 su 12", ma vuol dire che quelle corse non potevano venire diverse.
