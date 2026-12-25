@@ -22,9 +22,9 @@
 // fai_top.py: le righe 36-98 (GLOBALS, PCIM) e 150-308 (SDA, DDR, interrupt, JTAG, HBM, C2C) sono copiate così come
 // sono; le righe 99-149 (PCIS e OCL spenti) sono sostituite dalla CL della fase 3 (rtl/fnx_cl.sv). Il file del
 // template non è cambiato.
-// Then cl-v4-clock/make_rtl.py, from cl-v4-exchange/rtl/fnx_cl_f2.sv: do not change it by hand. The bridge and the machine run on clk_core.
-// Then cl-v4-exchange/make_rtl.py, from fase3/f2/fnx_cl_f2.sv. The PCIM section (all zeros) gives way to
-// exchange_shell, the OCL goes through it, and the sizes of the v4 machine are parameters.
+// Then cl-v4-clock/make_rtl.py, from core-v4-shell/rtl/fnx_cl_f2.sv: do not change it by hand. The bridge and the machine run on clk_core.
+// This is the top of the v4 machine, changed by hand from then on (the one of phase 3 is still fase3/f2/fnx_cl_f2.sv). The PCIM section
+// (all zeros) gave way to exchange_shell, the OCL goes through it, and the sizes of the v4 machine are parameters.
 //====================================================================================
 
 `include "fnxk_clock_cfg.vh"

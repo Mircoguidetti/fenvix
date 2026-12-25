@@ -1,7 +1,5 @@
-// Written by cl-v4-clock/make_rtl.py from cl-v4-exchange/rtl/fnx4_cl.sv: do not change it by hand. New: register 0x30 goes out, and
+// Written by cl-v4-clock/make_rtl.py from core-v4-shell/rtl/fnx4_cl.sv: do not change it by hand. New: register 0x30 goes out, and
 // `write_ahead` comes in.
-// Written by cl-v4-exchange/make_rtl.py from core-v4-shell/rtl/fnx4_cl.sv. New: the ports of the exchange,
-// the sizes as parameters, register 0x30 (reset of the cores only) and bit 4 of 0x08.
 // Fatto da fai_ponte.py da fase3/rtl/fnx_cl.sv. La risposta della macchina arriva dopo, e le letture si chiedono in fila.
 // CL della fase 3 senza la shell (P9, docs/rtl-fpga/fase3/P9-shell-F2-piano.md §3.1; contratto docs/rtl-fpga/contratti/CL.md).
 //

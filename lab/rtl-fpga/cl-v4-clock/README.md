@@ -7,7 +7,7 @@ are used as they are.
 | File | What it is |
 | --- | --- |
 | `make_clock.py` | `--mhz F`: the numbers of the MMCM, in the header the top reads and in the constraints Vivado reads. `--mhz 250 --crossing 0`: the circuit of `cl-v4-exchange` |
-| `make_rtl.py`, `sources.txt` | writes bridge and top from those of `cl-v4-exchange` with a list of exact changes, which is also what has to be carried into the common files |
+| `make_rtl.py`, `sources.txt` | writes bridge and top from the real ones of `core-v4-shell/rtl` with a list of exact changes, which is also what has to be carried into the common files |
 | `rtl/fnxk_cross.sv` | the only modules in which a signal goes from one clock to another: register, Gray pointer, queue |
 | `rtl/fnxk_crossing.sv`, `fnxk_control.sv`, `fnxk_flush.sv` | everything that crosses; start, stop and lost clock; register 0x30 empties the queues |
 | `rtl/fnxk_clock.sv` | the MMCM |

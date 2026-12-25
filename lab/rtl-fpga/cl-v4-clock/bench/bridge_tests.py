@@ -11,32 +11,46 @@ ROOT = os.path.normpath(os.path.join(HERE, '..'))
 LAB = os.path.normpath(os.path.join(ROOT, '..'))
 RTL = os.environ.get('FNXK_RTL', os.path.join(ROOT, 'rtl'))
 BUILD = os.path.join(os.environ.get('FNXK_BUILD', '/tmp/cl-v4-clock'), 'bridge')
-os.environ.update(XCL_RTL=RTL, XCL_BUILD=BUILD)
+os.environ['XCL_BUILD'] = BUILD
+os.environ.pop('XCL_RTL', None)
 sys.path.insert(0, os.path.join(LAB, 'cl-v4-exchange', 'bench'))
 import bridge  # noqa: E402
 
 ZERO = ('    Vfnx_cl d;\n', '    Vfnx_cl d;\n    d.write_ahead = 0;\n')
-_copy = bridge.copy
+PHASE3 = ("FASE3 = os.path.join(QUI, '..', 'fase3')", f'FASE3 = {os.path.join(LAB, "fase3")!r}')
+_change = bridge.make_rtl.change
+
+
+class Rtl:
+    """in the place of cl-v4-exchange/make_rtl.py for bridge.py: the bridge of this CL"""
+    file = staticmethod(lambda name, _rtl: os.path.join(RTL, name))
 
 
 def copy(to):
-    _copy(to)
-    p = os.path.join(to, 'banco', 'banco_ponte.cpp')
-    text = bridge.make_rtl.change(open(p, encoding='utf-8').read(), [ZERO], 'banco_ponte.cpp')
-    with open(p, 'w', encoding='utf-8') as f:
-        f.write(text)
-    # the bench of register 0x30 is taken from the folder of the module: a copy with the same change
-    text = bridge.make_rtl.change(open(os.path.join(LAB, 'cl-v4-exchange', 'bench', 'reset_bench.cpp'), encoding='utf-8').read(), [(ZERO[0][2:], ZERO[1][2:].replace('\n    d.', '\n  d.'))], 'reset_bench.cpp')
-    with open(os.path.join(to, 'reset_bench.cpp'), 'w', encoding='utf-8') as f:
-        f.write(text)
+    """what the tests of the bridge use, in `to`, with the new input at 0"""
+    shell = os.path.join(LAB, 'core-v4-shell')
+    os.makedirs(os.path.join(to, 'banco'), exist_ok=True)
+    for old, new, changes in ((os.path.join(shell, 'prove_ponte.py'), 'prove_ponte.py', [PHASE3]), (os.path.join(shell, 'banco', 'macchina_finta.sv'), 'banco/macchina_finta.sv', []),
+                              (os.path.join(shell, 'banco', 'banco_ponte.cpp'), 'banco/banco_ponte.cpp', [ZERO]),
+                              (os.path.join(LAB, 'cl-v4-exchange', 'bench', 'reset_bench.cpp'), 'reset_bench.cpp', [tuple(re.sub('(?m)^    ', '  ', x) for x in ZERO)])):
+        with open(os.path.join(to, new), 'w', encoding='utf-8') as f:
+            f.write(_change(open(old, encoding='utf-8').read(), changes, old))
 
 
-bridge.copy = copy
-old_tests, bench = bridge.old_tests, bridge.bench
+bridge.make_rtl = Rtl
+bench = bridge.bench
+
+
+def old_tests(args=()):
+    bridge.SHELL = os.path.join(BUILD, 'bridge')
+    copy(bridge.SHELL)
+    os.environ['FNX4CL_RTL'] = RTL
+    return bridge.old_tests(args)
 
 
 def reset_exe():
-    bridge.HERE = os.path.join(BUILD, 'reset')                       # where reset_exe looks for reset_bench.cpp
+    bridge.HERE = bridge.SHELL = os.path.join(BUILD, 'reset')        # where reset_exe looks for reset_bench.cpp and for the false machine
+    copy(bridge.HERE)
     return bridge.reset_exe()
 
 

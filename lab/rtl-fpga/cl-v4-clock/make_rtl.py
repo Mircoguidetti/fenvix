@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Writes rtl/fnx4_cl.sv and rtl/fnx_cl_f2.sv from the ones of cl-v4-exchange/, which is never touched, and sources.txt.
+"""Writes rtl/fnx4_cl.sv and rtl/fnx_cl_f2.sv from the real ones of core-v4-shell/rtl/, which are never touched, and sources.txt.
 
-Same way as cl-v4-exchange/make_rtl.py, and with its functions: every change is a text of today, which must be there exactly once, and the new
-one. These lists are also what has to be carried into the common files (docs/rtl-fpga/cl-v4-clock/).
+Every change is a text of today, which must be there exactly once, and the new one. These lists are also what has to be carried into the
+common files (docs/rtl-fpga/cl-v4-clock/).
 
    make_rtl.py            writes rtl/ and the hashes of sources.txt
    make_rtl.py --check    rc 1 if rtl/ is not what comes out, or if a file of another folder is not the one these tests were run on"""
@@ -19,10 +19,29 @@ _spec = importlib.util.spec_from_file_location('exchange_make_rtl', os.path.join
 base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(base)
 
+
+class Between:
+    """all the text from `start` (included) to `end` (excluded)"""
+
+    def __init__(self, start, end):
+        self.start, self.end = start, end
+
+
+def change(text, changes, name):
+    for old, new in changes:
+        if isinstance(old, Between):
+            if text.count(old.start) != 1:
+                raise SystemExit(f'{name}: this text is there {text.count(old.start)} times, not once:\n{old.start}')
+            i = text.index(old.start)
+            old = text[i:text.index(old.end, i)]
+        text = base.change(text, [(old, new)], name)
+    return text
+
+
 BRIDGE = [
-    ('// Written by cl-v4-exchange/make_rtl.py from core-v4-shell/rtl/fnx4_cl.sv: do not change it by hand.',
-     '// Written by cl-v4-clock/make_rtl.py from cl-v4-exchange/rtl/fnx4_cl.sv: do not change it by hand. New: register 0x30 goes out, and\n'
-     '// `write_ahead` comes in.\n// Written by cl-v4-exchange/make_rtl.py from core-v4-shell/rtl/fnx4_cl.sv.'),
+    ('// Fatto da fai_ponte.py da fase3/rtl/fnx_cl.sv: non si cambia a mano.',
+     '// Written by cl-v4-clock/make_rtl.py from core-v4-shell/rtl/fnx4_cl.sv: do not change it by hand. New: register 0x30 goes out, and\n'
+     '// `write_ahead` comes in.\n// Fatto da fai_ponte.py da fase3/rtl/fnx_cl.sv.'),
     ('  input  logic          cred_v, input logic [15:0] cred_lotto,\n', '''  input  logic          cred_v, input logic [15:0] cred_lotto,
   output logic          o_rst_core,            // register 0x30, bit 0: who carries the lots must forget the ones of before
   input  logic          write_ahead,           // with the OCL write in progress: before it a PCIS write was waiting or not finished, out of our sight
@@ -90,16 +109,16 @@ CROSSING = f'''//===============================================================
 '''
 
 TOP = [
-    ('// Then cl-v4-exchange/make_rtl.py, from fase3/f2/fnx_cl_f2.sv: do not change it by hand.',
-     '// Then cl-v4-clock/make_rtl.py, from cl-v4-exchange/rtl/fnx_cl_f2.sv: do not change it by hand. The bridge and the machine run on clk_core.\n'
-     '// Then cl-v4-exchange/make_rtl.py, from fase3/f2/fnx_cl_f2.sv.'),
+    ('// This is the top of the v4 machine, changed by hand from then on',
+     '// Then cl-v4-clock/make_rtl.py, from core-v4-shell/rtl/fnx_cl_f2.sv: do not change it by hand. The bridge and the machine run on clk_core.\n'
+     '// This is the top of the v4 machine, changed by hand from then on'),
     ('module fnx_cl_f2\n', '`include "fnxk_clock_cfg.vh"\nmodule fnx_cl_f2\n'),
     ('parameter int NRIGHE = 1024, parameter int P = 4096\n', 'parameter int NRIGHE = 1024, parameter int P = 4096,\n      parameter int CROSSING = `FNXK_CROSSING\n'),
     ('  exchange_shell u_exchange (.clk(clk_main_a0), .rst_n(rst_n_qq), .rx_pronto(1\'b1), .*);\n',
      CROSSING + '\n  exchange_shell u_exchange (.clk(clk_main_a0), .rst_n(rst_n_qq), .rx_pronto(x_rx_pronto),\n    '
      + rows([f'.{n}(x_{n})' for n in LINKS], 6, '    ') + ',\n    ' + rows([f'.ocl_{n}(x_ocl_{n})' for n in OCL], 5, '    ') + ', .*);\n'),
     ('    .clk(clk_main_a0), .rst_n(rst_n_qq),\n    .ocl_awaddr', '    .o_rst_core(rst_core), .write_ahead(write_ahead),\n    .clk(clk_core), .rst_n(rst_n_core),\n    .ocl_awaddr'),
-    (base.Between('    .pcis_awid(', '    // la traccia serve solo'), '    ' + rows([f'.pcis_{n}(c_{n})' for n in PCIS], 5, '    ') + ',\n'),
+    (Between('    .pcis_awid(', '    // la traccia serve solo'), '    ' + rows([f'.pcis_{n}(c_{n})' for n in PCIS], 5, '    ') + ',\n'),
 ]
 
 GENERATED = {'fnx4_cl.sv': BRIDGE, 'fnx_cl_f2.sv': TOP}
@@ -111,24 +130,23 @@ HEAD = '''# Every file of the CL with the clock of the cores apart, in the order
 
 
 def generate(name):
-    path = f'cl-v4-exchange/rtl/{name}'
-    return base.change(open(os.path.join(LAB, path), encoding='utf-8').read(), GENERATED[name], path)
+    path = f'core-v4-shell/rtl/{name}'
+    return change(open(os.path.join(LAB, path), encoding='utf-8').read(), GENERATED[name], path)
 
 
 def listing():
     """[(kind, path from lab/rtl-fpga)] of sources.txt"""
     out = []
-    for path, _sha, is_cl in base.sources():
-        line = next(x.split()[0] for x in open(base.SOURCES, encoding='utf-8') if x.split()[1:2] == [path] and x[0] != '#')
-        if line not in ('cl', 'inc'):
+    for path, _sha, kind in base.sources():
+        if kind not in ('cl', 'inc'):
             continue
         name = os.path.basename(path)
         if name == 'fnx4_cl.sv':
             out += [('cl', f'cl-v4-clock/rtl/{n}') for n in OURS]
         if name == 'fnx_cl_f2.sv':
             out.append(('inc', 'cl-v4-clock/rtl/fnxk_clock_cfg.vh'))
-        out.append(('cl' if is_cl else line, f'cl-v4-clock/rtl/{name}' if name in GENERATED else path))
-    return out + [('from', f'cl-v4-exchange/rtl/{n}') for n in GENERATED]
+        out.append((kind, f'cl-v4-clock/rtl/{name}' if name in GENERATED else path))
+    return out + [('from', f'core-v4-shell/rtl/{n}') for n in GENERATED]
 
 
 def text_of_sources():

@@ -64,7 +64,7 @@ def same_as_before(job):
     out = []
     for mode in ('wires', 'base'):
         good, text = tool(sys.executable, '-c', f'import sys; sys.path.insert(0, {os.path.join(HERE, "bench")!r}); import clock_cores; r = clock_cores.one({job!r}); print("TRACE", r[4] if not r[3] else "wrong: " + r[3][:300])',
-                          env=dict(FNXK_MODE=mode, **(dict(XCL_RTL=os.path.join(HERE, '..', 'cl-v4-exchange', 'rtl')) if mode == 'base' else {})))
+                          env=dict(FNXK_MODE=mode))
         out.append(text.rpartition('TRACE ')[2].strip() if good and 'TRACE ' in text else 'does not run: ' + text[-300:])
     good = out[0] == out[1] and re.fullmatch(r'([0-9a-f]{16}/[1-9]\d*( |$))+', out[0])
     return bool(good), f'{job[0]} {job[1]}: ' + (f'{sum(int(x.split("/")[1]) for x in out[0].split())} cycles' if good else f'{out[0][:200]} and there {out[1][:200]}')

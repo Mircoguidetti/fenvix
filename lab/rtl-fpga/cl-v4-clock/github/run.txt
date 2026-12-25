@@ -1,5 +1,5 @@
 # One machine for each line (.github/workflows/cl-v4-clock.yml). A push that changes this file starts them.
-# Run 4: everything, after the second review (tests of the generator: time to lock, constant pins, loss during a start; every port of the exchange). The circuit is the one of run 3.
+# Run 5: everything, after the merge of claude/agenti: bridge and top now come from the real files of core-v4-shell (only comments differ), the tests of the bridge use the new ones.
 run_tests.py lint wires connections constraints bridge start same
 run_tests.py fifo crossing
 run_tests.py reset headers
