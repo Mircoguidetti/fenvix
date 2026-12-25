@@ -19,17 +19,18 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 | `verilog.py`: dal Verilog, contro Verilator, tutta la memoria a metà e alla fine | 11 circuiti, 66 passi, 0 sbagliati |
 | `small.py`: circuiti a caso con banchi piccoli, semi nuovi | compilatore v4, fase 2 e corsia, 100 ciascuno: 0 sbagliati |
 | `outside.py`: UVM, host, modello v4, documenti sbagliati, lettori di prima | 50 passi, 0 sbagliati |
-| `callers.py`, `readers.py`, `runner.py`, `placement.py` | 29 arresti giusti; 3 lettori di `.fnxm` si fermano; 0 errori; 20.000 elenchi, 0 sbagliati |
+| `callers.py`, `readers.py`, `runner.py`, `placement.py` | 29 arresti giusti; 3 lettori di `.fnxm` si fermano e 8 programmi C++ si compilano; 0 errori; 20.000 elenchi, 0 sbagliati |
 | `same.py`: circuiti senza memorie grandi, contro il ramo comune di un attimo prima | 0 diversi, in tutte le strade |
 | `faults.py`: errori messi apposta | 35, 35 visti |
 | memorie da file (`memory-images/proofs`): circuiti, valori con 1 e 2 FPGA, UVM, corsia, host, uguali a prima; arresti (`--graft 6`) | 0 errori; 125 arresti, 0 errori |
 | chip vero 3×3 (6 core RISC-V), `hard_states.sh`: motore contro interprete da stati difficili | 20.000 stati, 0 differenze; `test_hard_states.sh` passa |
+| lo stesso chip con l'attacco a UVM (`uvm-attach/check.sh`), con Verilator accanto a ogni ciclo nelle corse buone | uguale al banco di oggi: 3 corse buone su 3, 7 con un guasto su 7; tutte e 10 con le stesse impronte salvate prima dell'innesto |
 @@REST@@
 
 ## Che cosa ha trovato questo innesto
 Le sei modifiche sono entrate come erano, tranne una frase di `ISA.md` rimessa al suo posto a mano. Ma dopo le prove in copia erano arrivati programmi nuovi, che non conoscevano le memorie a pezzi:
 - **`uvm-attach/attach_engine.cpp` e `unseen-faults/hard_states.cpp` non si sarebbero più compilati.** Il primo ora sa leggere e scrivere i pezzi; il secondo si ferma e lo dice.
-- **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: trova da sola chi legge quel file per conto suo, e fallisce se ne spunta uno nuovo.
+- **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: cerca chi nomina la sezione delle memorie di quel file, e fallisce se ne spunta uno nuovo; e compila tutti i programmi C++ che usano `motore.cpp`. Non trova chi leggesse quella sezione senza scriverne il nome.
 - **`host-v4`** ora dice perché rifiuta una memoria a pezzi, con la sua prova e il suo guasto.
 
 ## Che cosa cambia per chi lavora nel ramo comune

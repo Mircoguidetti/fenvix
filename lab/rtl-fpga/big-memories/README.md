@@ -19,7 +19,6 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
     $P -I small.py /tmp/tree ir 0 5000 /tmp/small                  # 2b: random circuits with tiny banks; also v4, p2, v2, lane
     $P -I placement.py /tmp/tree /tmp/before                       # 2c: a memory in every core: if there is place it is found
     $P -I callers.py /tmp/tree /tmp/work                           # 2c: who does not ask for the cut stops
-    $P -I readers.py /tmp/tree /tmp/readers                        # 3d: who reads a .fnxm by itself stops on a memory in pieces
     $P -I outside.py /tmp/tree /tmp/work all /tmp/before           # 3: UVM, host, model of the v4, malformed documents, readers of yesterday
     $P -I runner.py /tmp/tree /tmp/runner                          # 3: lr10-program/run_model.cpp
     $P -I speed.py /tmp/tree /tmp/speed --out /tmp/speed.json        # 5: cycles of the FPGA for one cycle of the chip, ten seeds
@@ -35,11 +34,14 @@ Each program says at its top what it does and exits with 1 if something is wrong
 ## The proofs on the project of today
 Until change 7 of `memory-images` is in the real files, a proof that starts from Verilog with first contents needs its translator: two trees, as in its README, "How a graft is proved".
 
-    $P -I ../memory-images/build_tree.py /tmp/before --at COMMIT --front --only 7     # any commit to compare with
+    $P -I ../memory-images/build_tree.py /tmp/before --at bb6db3f5 --front --only 7   # the last commit before the graft; for `same.py` alone, any commit to compare with
     $P -I ../memory-images/build_tree.py /tmp/tree --at HEAD --front --only 7
+    $P -I proofs/readers.py /tmp/tree /tmp/readers                 # 3d: who reads a .fnxm by itself stops on a memory in pieces; who uses motore.cpp compiles
 
-Then every proof above but `stages.py`, `placement.py`'s comparison with a tree without these changes, and `graft_check.sh`, which are about the graft. `github/run.sh "graft ..."` runs the tests of the
-owners on a checkout, against the commit just before the graft; `github/parts.txt` is the list of what a push starts.
+Then `verilog.py`, `small.py`, `callers.py`, `outside.py` (its BEFORE has to be of before the graft: its readers must not know the pieces), `runner.py`, `placement.py`, `same.py` and `faults.py`, as above.
+Not `stages.py` and `graft_check.sh`, which are about the graft, and not `owners_faults.py`: it looks at what a tree changes over its last commit, and here nothing is changed. That one, and the
+tests of the owners before and after, go through `github/run.sh "graft compiler 1/1"`, `lane-faults 1/1`, `host-faults 1/2`, `every 1/4`, ..., which makes the right trees; `github/parts.txt` is
+the list of what a push starts.
 
 Who changes `lane-compiler`, or a file that it reads, runs its proofs again and `python sources.py write`; for `cl-v4-exchange` the same with `make_rtl.py`. `readers.py` finds a new program that reads a
 `.fnxm` by itself: it has to know the pieces, or stop.

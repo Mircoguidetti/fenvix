@@ -8,6 +8,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | --- | --- | --- | --- |
 | 1 | lettore gstack | 0 / 0 / 1 / 3 | 3 corretti, 1 scritto nei limiti |
 | 1 | revisore esterno A | 0 / 0 / 2 / 1 | **pulito**; corretti tutti |
+| 2 | revisore esterno B | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
 
 Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella libreria.
 
@@ -23,4 +24,12 @@ Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella 
 2. MEDIO: documenti superati. **Corretti** i nostri; la tabella di marcia e il piano di OpenTitan sono di altri: segnalati.
 3. BASSO: la ricetta di `memory-images/README.md` per `faults.py` non valeva più. **Corretta.**
 
-**Cambio di metodo.** I programmi che leggono il programma compilato per conto loro erano già spuntati tre volte (`attach_engine.cpp`, `hard_states.cpp`, `host-v4`), trovati uno a uno. Ora li cerca `proofs/readers.py`: dà a ognuno un file con una memoria intera, che deve leggere, e uno con la stessa memoria a pezzi, dove si deve fermare dicendo perché. Sul programma di prima la prova fallisce, come deve.
+**Cambio di metodo.** I programmi che leggono il programma compilato per conto loro erano già spuntati tre volte (`attach_engine.cpp`, `hard_states.cpp`, `host-v4`), trovati uno a uno. Ora c'è `proofs/readers.py`: trova chi nomina la sezione delle memorie del file `.fnxm`, gli dà una memoria intera, che deve leggere, e una a pezzi, dove si deve fermare dicendo perché; poi compila tutti i programmi C++ che usano `motore.cpp`.
+
+## Giro 2
+**Revisore B**, sulle correzioni. I tre programmi corretti sono giusti; gli errori erano nella prova nuova e nei testi.
+1. MEDIO: `readers.py` trovava solo `'MEM'` fra virgolette: non i due programmi C++ che dicevamo, né un lettore scritto con `'MEM '`. **Corretto:** ora la prova si ferma con le versioni di prima dei due programmi e con il lettore finto del revisore, provato. Il limite che resta è scritto.
+2. MEDIO: due comandi del README non valevano sull'albero di oggi (`outside.py` vuole un confronto di prima dell'innesto, `owners_faults.py` non trova righe cambiate). **Corretto.**
+3. BASSO: `readers.py` era nel blocco di comandi sbagliato. **Corretto.**
+4. BASSO: una frase di RISULTATI superata ("restano 5 guasti"). **Corretta.**
+5. BASSO: l'intestazione di `run.sh` non diceva l'eccezione di `exchange`. **Corretta.**

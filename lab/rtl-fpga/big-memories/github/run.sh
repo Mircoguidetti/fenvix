@@ -1,6 +1,6 @@
 #!/bin/bash
 # What a machine of .github/workflows/big-memories.yml does. Usage: run.sh tools | run.sh "stages 0,1" | run.sh "every 1/4" | run.sh "host 1/2" | run.sh "same 4" | run.sh "small v4 1000 200"
-# The same commands work in the container, with DEST where the tools are.
+# The same commands work in the container, with DEST where the tools are; not "graft exchange", which rewrites sources.txt in the checkout.
 # "graft ...": the tests of the owners on this checkout, where the six changes are in the real files, against the common branch just before (BASE):
 #   graft every K/N | mutants K N | guasti | compiler | lane-faults | host-faults K/N | same N | exchange ARGUMENTS | host ARGUMENTS | lane ARGUMENTS | g4 small
 BASE=bb6db3f5
