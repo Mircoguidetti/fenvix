@@ -1,4 +1,10 @@
 line-column	result	by	seconds	change	line
+m49-30	NOT SEEN	79 properties, 0 not proved	50	> -> >=	localparam int PAUSA = (HMAX > 1) ? HMAX - 1 : 0;            // cicli di pausa dopo il primo (§5.3: almeno hma
+m49-42	NOT SEEN	79 properties, 0 not proved	74	- -> +	localparam int PAUSA = (HMAX > 1) ? HMAX - 1 : 0;            // cicli di pausa dopo il primo (§5.3: almeno hma
+m50-28	seen	by _witness_.check_1198 i_scolo, not by a_order	3	+ -> -	localparam int NSCOLO = DP + L + HMAX + 4;                   // pipeline, rete e raccolta dell'ultimo ciclo em
+m50-32	seen	by _witness_.check_1198 i_scolo, not by a_order	3	+ -> -	localparam int NSCOLO = DP + L + HMAX + 4;                   // pipeline, rete e raccolta dell'ultimo ciclo em
+m50-39	seen	by _witness_.check_1198 i_scolo, not by a_order	3	+ -> -	localparam int NSCOLO = DP + L + HMAX + 4;                   // pipeline, rete e raccolta dell'ultimo ciclo em
+m51-23	does not compile		1	+ -> -	localparam int D = DP + L;
 m67-39	seen	by _witness_.check_1368, not by a_order	5	&& -> ||	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
 m67-49	seen	by i_wait, not by a_order	3	|| -> &&	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
 m67-64	seen	by _witness_.check_1368, not by a_order	4	&& -> ||	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);

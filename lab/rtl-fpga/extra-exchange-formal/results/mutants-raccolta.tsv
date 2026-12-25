@@ -1,4 +1,8 @@
 line-column	result	by	seconds	change	line
+m39-24	does not compile		1	+ -> -	localparam int BT = 33 + 18 * CN;          // bit di un passo
+m40-25	does not compile		1	+ -> -	localparam int NP = (BT + 63) / 64;        // pezzi da 64 bit
+m41-24	does not compile		1	+ -> -	localparam int FB = LB + 2;                // lotti da mandare: al più NLOT x 4
+m42-23	NOT SEEN	136 properties, 0 not proved	147	> -> >=	localparam int NB = N > 1 ? $clog2(N) : 1; // bit che bastano per il numero di un core
 m68-15	seen	by a_go, not by a_step	9	! -> (nothing)	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m68-28	seen	by a_step	5	&& -> ||	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m68-39	seen	by _witness_.check_1889 _witness_.check_2903 a_none i_step, not by a_step	5	!= -> ==	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;

@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SWAP = [("&&", "||"), ("||", "&&"), ("==", "!="), ("!=", "=="), (" + ", " - "), (" - ", " + "), ("1'b1", "1'b0"), ("1'b0", "1'b1"), ("<= '0", "<= '1"), (" < ", " <= "), ("2'd1", "2'd2"), ("3'd1", "3'd2"), (" > ", " >= "), (" ^ ", " | ")]
-SKIP = re.compile(r"^\s*(parameter|localparam|initial|input|output|\(\*|typedef|module|import)|\b(tr|dp|tc|da|ag)_we\b|unused|\$fatal|function automatic|^\s*for \(genvar")
+SKIP = re.compile(r"^\s*(parameter|initial|input|output|\(\*|typedef|module|import)|\b(tr|dp|tc|da|ag)_we\b|unused|\$fatal|function automatic|^\s*for \(genvar")
 
 
 def mutants(module):
@@ -125,8 +125,8 @@ def main():
     if "--list" in a:
         print(len(todo)); return 0
     build = Path(os.environ.get("FV_BUILD", "/tmp/fv-build")); build.mkdir(exist_ok=True)
-    (build / f"mutants-{a[0]}.json").write_text(json.dumps(todo))
-    env = {**os.environ, "FV_MUTANTS": str(build / f"mutants-{a[0]}.json")}
+    (build / f"mutants-{a[0]}-{os.getpid()}.json").write_text(json.dumps(todo))
+    env = {**os.environ, "FV_MUTANTS": str(build / f"mutants-{a[0]}-{os.getpid()}.json")}
     if "--outside" in a:
         return main_outside(a[0], n, limit, env, todo, "--deep" in a)
     out = HERE / "results" / f"mutants-{a[0]}.tsv"

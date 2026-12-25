@@ -6,8 +6,8 @@ exchange-ind-cover	cover	24	smtbmc bitwuzla	PASS	3.6
 load-consegna	prove	2	smtbmc yices	PASS	1.8	
 load-passo	prove	2	smtbmc yices	PASS	0.8	
 load-raccolta	prove	2	smtbmc yices	PASS	1.5	
-passo-bmc	bmc	16	abc bmc3	PASS	133.4	
-passo-cover	cover	40	smtbmc yices	PASS	60.1	
+passo-bmc	bmc	16	abc bmc3	PASS	149.9	
+passo-cover	cover	40	smtbmc yices	PASS	62.5	
 raccolta-bmc	bmc	12	abc bmc3	PASS	68.0	
 raccolta-cover	cover	30	smtbmc bitwuzla	PASS	7.9	
 raccolta-ind	prove	2	smtbmc yices	PASS	580.3	
