@@ -15,14 +15,24 @@ Il conto è `lab/rtl-fpga/small-cl/cost.py`, in due modi: dai file delle registr
 | Sintesi | 8,43 € | 18,34 € | 20 € |
 | Ore di FPGA | 48,00 € | 50,84 € | 68 € |
 
-@CONTO@
+Previsti insieme 56,43 €, massimo 69,18 €, IVA compresa. Gli euro escono uguali anche dai conti scritti da capo in `cost.awk` e `costo.awk` (a parte l'ora in più della sintesi per l'immagine, che là non c'è).
+
+| Che cosa fa in 19 ore e 50 minuti (STIMATO) | Dai file | Dalle richieste contate |
+| --- | --- | --- |
+| Un giro della registrazione più veloce per i 24 bit | 7,83 ms | 8,40 ms |
+| Un giro della più lenta | 94 ms | 96 ms |
+| Minuti per passare 16.777.216 righe | 2 | 1 |
+| Primo passaggio di tutte e 60 le combinazioni | 120 s | 122 s |
+| Giri in tutto | 8,2 milioni | 7,3 milioni |
+
+Non è contato il tempo del computer per preparare i messaggi: i giri veri saranno di meno.
 
 Il numero che conta: i contatori di posizione degli anelli hanno 24 bit, e tornano a zero dopo 16.777.216 righe. Bastano pochi minuti, quindi le 20 ore non servono a quello: servono a vedere errori rari. Se in N giri giusti non se ne vede nessuno, la frequenza vera è sotto 3/N (al 95 %).
 
 ## 2. Quando passa
 Passa **solo** se `summary.txt` dice tutte queste cose insieme:
 1. `SMALL|long|OK`, e `SMALL|short|OK`, `SMALL|memory|OK` nella preparazione;
-2. `failures|0`;
+2. `failures|0`, e `images loaded again|0`;
 3. `positions` sopra 16.777.216 (`more than 24 bits`);
 4. le 60 combinazioni di registrazione e posto ci sono tutte in `results.jsonl`, dalle due partenze.
 
@@ -34,7 +44,7 @@ Accanto al risultato si scrivono sempre: giri, parole confrontate, righe, messag
 | Dove si ferma | Che cosa dice | Che cosa vuol dire | Che cosa si fa | Perso |
 | --- | --- | --- | --- | --- |
 | Sintesi | `tempi violati`, o `limiti fra i due clock` | a 210 MHz il circuito non ci sta | niente immagine: non si può forzare. Si guarda il percorso più lento; una frequenza più bassa vuole un'altra sintesi e un altro sì | sintesi |
-| Immagine | `AWS NON HA FATTO L'IMMAGINE` | AWS non prende il file in chiaro, o altro: lo dicono i log | si prova la copia cifrata, già salvata: 0 €. Se rifiuta anche quella serve una sintesi con i sorgenti cifrati: un altro sì | 0 € |
+| Immagine | `AWS NON HA FATTO L'IMMAGINE` | AWS non prende il file in chiaro, o altro: lo dicono i log | si prova la copia cifrata, già salvata (`FNX_DCP=<quella che comincia con dcp/fnxenc->`): 0 €. Se rifiuta anche quella serve una sintesi con i sorgenti cifrati: un altro sì | 0 € |
 | Preparazione | `prepare\|image` | l'immagine non si carica, o ha un altro numero PCI | si legge `prepare/image.log`; è gratis rifare l'immagine | circa 2,50 € |
 | | `prepare\|driver`, `prepare\|card` | il driver non si compila o non prende la scheda | si leggono il log e `prepare/machine.txt` (scheda, driver, messaggi del sistema). È il passo meno provato: il numero `0xf010` non è mai stato su una macchina vera | circa 2,50 € |
 | | `prepare\|memory` | una parola della memoria torna diversa | se è sempre lo stesso bit o indirizzo è il circuito (URAM o indirizzi); se cambia ogni volta sono i tempi o la porta DMA | circa 2,50 € |
@@ -56,7 +66,7 @@ Accanto al risultato si scrivono sempre: giri, parole confrontate, righe, messag
 Tutti con `export FNX_SHA=<commit>` davanti. In `lab/rtl-fpga/small-cl/aws/` se non è scritto altro.
 1. `storage.sh create` con `FNX_SI=si`: il deposito e il permesso. Pochi centesimi.
 2. `lancia.sh` con quello che stampa `python3 shape.py --exports` e `FNX_AFI=chiaro FNX_BUCKET=<deposito>`: **si paga**. Poi `raccogli.sh`.
-3. `make_afi.sh` con `FNX_CHIARO=si`: gratis. Dà il nome `agfi-...`.
+3. `make_afi.sh` con `FNX_CHIARO=si` e `FNX_DCP=<quella che comincia con dcp/fnx->`: gratis. Se la sintesi è andata bene nel deposito ce ne sono due, e senza `FNX_DCP` il comando le elenca e si ferma. Dà il nome `agfi-...`.
 4. `f2-exchange-prep/aws/launch.sh`, con `FNX_AGFI=<agfi>`, `FNX_PAYLOAD=lab/rtl-fpga/small-cl/aws/small_payload.sh` e `FNX_FILES="lab/rtl-fpga/small-cl/aws/small-sources.tar.xz lab/rtl-fpga/small-cl/aws/small-recordings.tar.xz"`. Senza `FNX_SPENDO=si` stampa solo il costo. Con: **si paga**.
 5. `f2-exchange-prep/aws/collect.sh`: i risultati, e spegne quello che è rimasto.
 6. `storage.sh delete` e `f2-exchange-prep/aws/delete_afi.sh`: solo con il sì di Mirco.

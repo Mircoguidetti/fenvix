@@ -159,9 +159,14 @@ def lost_in_prepare(w):
 
 
 def archives(_w):
-    """the archive of the sources is the one of this working copy, and what is inside builds with nothing else"""
+    """the archive of the sources is the one of this working copy (`whole` builds it); and the limits of the steps, as they are for the real machine, fit in those of on_machine.sh"""
     p = subprocess.run([sys.executable, os.path.join(cl_build.LAB, 'small-cl', 'aws', 'pack.py'), '--check'], capture_output=True, text=True)
     assert p.returncode == 0, p.stdout + p.stderr
+    text = open(os.path.join(cl_build.LAB, 'small-cl', 'aws', 'small_payload.sh')).read()
+    t = {k: int(v) for k, v in re.findall(r'\b([A-Z]+)_MIN=(\d+)', next(x for x in text.splitlines() if x.startswith('GIT_MIN=')))}
+    prep = int(re.search(r'^PREP_MAX_MIN=(\d+)$', open(cl_build.lab('f2-exchange-prep', 'aws', 'limits.sh')).read(), re.M)[1])
+    steps = sum(t[k] for k in ('GIT', 'SDK', 'GCC', 'PAGES', 'IMAGE', 'XDMA', 'MEMORY', 'SHORT')) + 2                       # and two short calls for the image
+    assert steps + 4 <= prep, f'{steps} minutes for the steps and 4 for what is around them, more than {prep}'
 
 
 def _ours(self):

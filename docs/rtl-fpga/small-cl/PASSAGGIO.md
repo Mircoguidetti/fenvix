@@ -5,12 +5,14 @@ Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è riparti
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato, tutto in simulazione o con AWS e Vivado finti:**
 - i 24 programmi di prova sono registrati con una forma sola e danno i valori del modello;
-- il programma che carica e comanda la scheda funziona sul circuito intero, con i due orologi (210 MHz i core), passando solo dalle porte di AWS: tutte le registrazioni con ogni FPGA al posto di quella vera (60 corse), e 47 guasti messi apposta;
+- il programma che carica e comanda la scheda funziona sul circuito intero, con i due orologi (210 MHz i core), passando solo dalle porte di AWS: tutte le registrazioni con ogni FPGA al posto di quella vera (60 corse), e 48 guasti messi apposta;
+- le registrazioni, rigirate con la FPGA vera a ogni numero e dalle due partenze (`test_recordings.py`): 120 su 120;
+- il programma delle 20 ore dentro `on_machine.sh` com'è, con macchina finta: 11 casi su 11, con lo spegnimento dello scambio chiesto al circuito;
 - la sintesi può lasciare il file per l'immagine FPGA, in chiaro o cifrato, e lo salva prima dello spegnimento.
 
 **NON verificato:**
 - niente su AWS vero e niente su una FPGA vera. Se AWS accetta un file in chiaro, e se la nostra licenza di Vivado sa cifrare un circuito finito (AMD chiede "an IEEE-1735 V2 encryption license"), si sa solo provando;
-- la prova 1 intera (`test_recordings.py`), le prove 2, 4, 5, 8 dell'incarico e i 301 guasti: **non fatte**, vedi §3.
+- la compilazione su Rocky 8.10 con il suo gcc, e i 301 guasti: **non fatte**, vedi §3.
 
 ## 1. Dove sta
 Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; l'incarico è in `../lavori-lanciabili/CONTROLLO-25-12-orologio.md` (§1 e testo 1). Base: 73e28dc2; programma host copiato da cf7e81b5 (`host/from-host-v4/`, con le impronte).
@@ -18,9 +20,9 @@ Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; 
 | Pezzo | File | Stato |
 | --- | --- | --- |
 | A. Una forma sola | `shape.json`, `shape.py`, `tests/shaped.py`, `tests/shape_programs.py` | scritto; le grandezze volute sono tutte raggiunte. Manca l'elenco dei bit mai mossi |
-| B. Registrazioni | `tests/record.py`, `tests/words.py`, `tests/test_recordings.py` | registrate tutte; il rigiro a ogni numero con le due partenze è scritto e **non lanciato** |
+| B. Registrazioni | `tests/record.py`, `tests/words.py`, `tests/test_recordings.py` | registrate e rigirate tutte |
 | C. Caricatore | `host/`, `bench/`, `tests/cl_build.py`, `tests/on_the_circuit.py` | scritto e provato |
-| D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | `memory` e `short` provati; `long` provato solo in piccolo, fermato a metà; `payload.sh` **non scritto** |
+| D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | scritto e provato, anche `long` fino alla sua fine; `aws/small_payload.sh`, e `aws/pack.py` che fa i due archivi da scaricare |
 | E. Sintesi per l'immagine FPGA | `aws/`, `tests/test_commands.py` | scritto e provato |
 
 Le registrazioni non sono nel repo: si rifanno in circa 2 minuti con `record.py`. Rifatte dopo aver unito `claude/agenti` (a8b7f4ab, con l'innesto A delle memorie da file): 84 file, tutti identici, quindi le prove valgono anche lì.
@@ -32,7 +34,11 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | --- | --- | --- |
 | `python3 tests/record.py CARTELLA` | 2 minuti | 24 su 24 uguali al modello |
 | `python3 tests/on_the_circuit.py good CARTELLA` | 9 minuti | 60 su 60 |
-| `python3 tests/on_the_circuit.py faults CARTELLA` | 6 minuti | 47 su 47 |
+| `python3 tests/test_recordings.py` | 35-60 minuti | 120 su 120 |
+| `python3 tests/on_the_circuit.py faults CARTELLA` | 8 minuti | 48 su 48 |
+| `python3 tests/test_payload.py` | 12 minuti | 11 su 11 |
+| `python3 cost.py CARTELLA`, e `cost.py --counted <uscita di good>` | secondi | dentro i tetti |
+| `python3 aws/pack.py --check CARTELLA` | secondi | archivi uguali ai file |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
 | `python3 tests/test_commands.py` | circa 15 minuti | 32 gruppi su 32, con la forma 512 e `bram`; vedi sotto |
 | `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram"` | 1-2 minuti | passa |

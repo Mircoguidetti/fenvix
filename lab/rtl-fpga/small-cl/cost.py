@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How much the run on one real FPGA costs, and how much it does in its 20 hours (STIMATO), before paying.
+"""How much the run on one real FPGA costs, and how much it does in its hours (STIMATO), before paying.
 Usage: cost.py RECORDINGS          first way: from the files of record.py and the times measured on an f2.6xlarge on 21/12/2026
        cost.py --counted LOG       second way: from what small_run has really asked of the simulated card (LOG: on_the_circuit.py good)
 What is counted: calls of the DMA and reads of registers of a round, one after the other, each with the median measured on F2 (lab/rtl-fpga/fase3a/risultati/corsa-21-12.txt, M7 and M6,
@@ -19,7 +19,7 @@ import words as W  # noqa: E402
 DMA, READ, WRITE = 26.9e-6, 0.97e-6, 0.1e-6                                   # seconds. WRITE: posted, never measured alone: STIMATO
 MOST = 1024                                                                   # words in one call of the DMA (V4_DMA_MOST)
 TRIAL, EVERY = 3 * 1.25e-3 + 1e-3, 64                                         # the waits of a trial, at most (replay.h: REPLAY_KEEP_US, REPLAY_WRONG_US); one round of every 64
-WANTED, HOURS = 1 << 24, 20
+WANTED = 1 << 24
 CAPS = {'ore di FPGA': 68, 'sintesi': 20}                                     # EUR, docs/rtl-fpga/tabella-di-marcia/QUOTA-AWS.md
 
 
@@ -71,6 +71,12 @@ def second_way(log):
     return out
 
 
+def hours():
+    """how long small_run goes on, from the limits of the machine"""
+    limits, payload = (open(os.path.join(shape.LAB, x)).read() for x in ('f2-exchange-prep/aws/limits.sh', 'small-cl/aws/small_payload.sh'))
+    return (int(re.search(r'^RUN_MAX_MIN=(\d+)$', limits, re.M)[1]) - int(re.search(r'\bEND_BEFORE_MIN=(\d+)$', payload, re.M)[1])) / 60
+
+
 def euros(script, folder, line):
     text = subprocess.run([sys.executable, os.path.join(shape.LAB, folder, script)], capture_output=True, text=True, check=True).stdout
     return float(re.search(line + r':.* = ([\d.]+) EUR', text)[1])
@@ -87,9 +93,9 @@ def main():
     print(f'the slowest: {slow}, {1e3 * each[slow][0]:.2f} ms')
     first = sum(128 * s for s, _n in each.values())
     best = min(WANTED / n * s for s, n in each.values())
-    share = (HOURS * 3600 - first - best) / len(each)
+    share = (hours() * 3600 - first - best) / len(each)
     print(f'first round of all of them: {first:.0f} s; then the position: {best / 60:.0f} minutes; then {share / 60:.1f} minutes for each, {sum(share / s for s, _n in each.values()) / 1e6:.1f} million rounds in all')
-    assert first + best < HOURS * 3600 / 2, 'the position does not wrap in half of the time'
+    assert first + best < hours() * 3600 / 2, 'the position does not wrap in half of the time'
     run, cap = (euros('cost.py', 'f2-exchange-prep/aws', x) for x in ('corsa intera', 'tetto'))
     synthesis, longest = (euros('costo.py', 'core-v4-shell/aws', x) for x in ('tipico', 'tetto'))
     longest *= (1160 + 15) / (1100 + 15)                                      # FNX_AFI: the cap of small-cl/aws/tetto.sh
