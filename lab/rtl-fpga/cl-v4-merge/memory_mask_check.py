@@ -51,9 +51,10 @@ def urams(folder):
             shutil.copy(os.path.join(folder, f), t)
         for f in ('hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv', 'hdk/common/shell_stable/design/interfaces/cl_ports.vh'):
             shutil.copy(os.path.join(design.AWS, f), t)
+        shutil.copy(design.prova_rapporti.STUB_MMCM, t)        # the generator of the clock of the cores is a primitive of the chip
         files = ' '.join(sorted(f for f in os.listdir(t) if f.endswith(('.sv', '.v'))))
         # up to the memories and no further: no LUTs, which would take most of the time and say nothing here
-        script = f'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 {files}; synth_xilinx -family xcup -run begin:map_ffram; tee -q -o a.json stat -json'
+        script = f'read_slang --threads 1 --keep-hierarchy --blackboxed-module MMCME4_ADV --blackboxed-module BUFG --top fnx_cl_f2 {files}; synth_xilinx -family xcup -run begin:map_ffram; tee -q -o a.json stat -json'
         r = subprocess.run([design.prova_rapporti.YOSYS, '-Q', '-T', '-p', script], cwd=t, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])

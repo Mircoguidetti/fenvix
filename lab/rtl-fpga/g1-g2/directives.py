@@ -330,6 +330,13 @@ def _quoted(s):
     return f'""" {s} """'
 
 
+def _plain(s):
+    """The same string in one quote where it can be: other tools refuse three quotes even in a part of an `ifdef that they
+    skip (slang 9.1.0, g4/prova_slang.py)."""
+    m = re.fullmatch(r'"""([^"\\\n`]*)"""', s)
+    return f'"{m.group(1)}"' if m else s
+
+
 VALUE = re.compile(rf'localparam FNX_GUSCIO_FERMO_[\w$]*?_(?:value|bits)_\d+ = (?:{STRING}|[^;"])*;', re.S)
 NUMBER = r"\d+'[sS]?[bodhBODH][0-9a-fA-F_xXzZ?]+"
 CHECK = re.compile(rf'localparam string FNX_GUSCIO_FERMO_[\w$]*?_text_(\d+) =\s*(""" .*? """|"(?:\\.|[^"\\])*")\s*;', re.S)
@@ -926,7 +933,7 @@ class Skeleton:
         r = []
         for k, name, i, value, bits in self.checks:
             scope = '' if i is None else f'{self.elements[i][1]}::'
-            other = f'{scope}{self.string_name(k, name)} != {self.expected.get(k, _quoted(str()))}'
+            other = f'{scope}{self.string_name(k, name)} != {_plain(self.expected.get(k, _quoted(str())))}'
             for kind, chip in (('bits', self.expected.get(k) if bits else None), ('value', value)):
                 if chip is not None:
                     mine, chip = scope + self.string_name(k, name, kind), f'{{"", {chip}}}'

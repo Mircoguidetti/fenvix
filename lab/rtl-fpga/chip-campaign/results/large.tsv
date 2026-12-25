@@ -1,5 +1,5 @@
 name	project	commit	top	group	cells	logic_cells	memory_bits	files	error
-openc910	https://github.com/XUANTIE-RV/openc910	b91c90914c19f114d35c8f6b73408eb241ed847c	openC910	large	~4682884	3634308	1048576	485 files, yosys	
+openc910	https://github.com/XUANTIE-RV/openc910	b91c90914c19f114d35c8f6b73408eb241ed847c	openC910	large	~15534308	3634308	11900000	485 files, yosys	
 openc906	https://github.com/XUANTIE-RV/openc906	b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f	openC906	large	~996333	412781	583552	260 files, yosys	
 opene902	https://github.com/XUANTIE-RV/opene902	991836411b405ac6a0a8d7668f2f5de6fa2a5b8c	openE902	medium	51230	51230	0	88 files, yosys	
 nyuzi	https://github.com/jbush001/NyuziProcessor	55b7220ab456e75359ac0184128920410b11ed3e	nyuzi_top	not measured				45 files	  what():  std::bad_alloc (exit -6)
@@ -7,7 +7,7 @@ veer-eh1	https://github.com/chipsalliance/Cores-VeeR-EH1	d04b1c7ae675a63dc4307ca
 veer-eh2	https://github.com/chipsalliance/Cores-VeeR-EH2	32bdfe24c0194a5b625a70624144e4c6dec5f682	eh2_veer_wrapper	large	~1874030	291950	1582080	51 files, slang, then yosys	
 ara	https://github.com/pulp-platform/ara	56f1008049d98915a39aa068c1d3d0b6d9d25668	ara_soc	not measured				373 files	over 3000 s 
 redmule	https://github.com/pulp-platform/redmule	bda4b9fa3a0ef9ec84dee7cc4c3078dcd40460ef	redmule_mm_wrap	not measured				548 files	ERROR: Exception: std::bad_alloc (exit 1) 
-pulpissimo	https://github.com/pulp-platform/pulpissimo	bfc3d9a1ef72443464509a22d948f0a6f5b65b4c	pulpissimo	not measured				370 files	ERROR: Module `\gpio_input_stage' referenced in module `$paramod$b729a734a9044b2b2ca5a7698ec23a46474f5813\gpio_A15BD_DEA89' in cell `\gen_gpios[31].i_sync_gpio_input' is not part of the design. (exit 1) 
+pulpissimo	https://github.com/pulp-platform/pulpissimo	bfc3d9a1ef72443464509a22d948f0a6f5b65b4c	pulpissimo	large	~3017884	396444	2621440	371 files, sv2v, then yosys	
 cva6	https://github.com/openhwgroup/cva6	bc70d82da186048a64b95060fb22f388895a2909	cva6	large	~1012637	470941	541696	242 files, slang, then yosys	
 caliptra	https://github.com/chipsalliance/caliptra-rtl	078c5f06133cc31f4c5b192b1dc215796ee4781b	caliptra_top	not measured				530 files	over 3000 s 
 verigpu	https://github.com/hughperkins/VeriGPU	301c7cec9d5598d9c6854fac2314d7009f714760	gpu_die	medium	23751	21147	512	17 files, slang, then yosys	

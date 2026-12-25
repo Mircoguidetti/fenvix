@@ -26,6 +26,7 @@ class ErroreInterprete2(Exception):
 
 class Interprete2:
     def __init__(self, f):
+        f, contenuti = f.take_images()          # il contenuto iniziale delle memorie, per nome
         f.controlla()
         self.f = f
         self.usati = f.domini_usati()
@@ -34,7 +35,8 @@ class Interprete2:
         self.ingr_nome = {nome: (i, w) for i, nome, w in f.ingressi}
         self.I = {i: 0 for i, _n, _w in f.ingressi}
         self.R = {i: d["init"] for i, d in f.regs.items()}
-        self.M = {i: [0] * d["profondita"] for i, d in f.mems.items()}
+        self.M = {i: contenuti[d["nome"]].contents(d["profondita"]) if d["nome"] in contenuti else [0] * d["profondita"]
+                  for i, d in f.mems.items()}
         self.t = -1
         self._avanza()          # primo tick attivo
         self._v = None

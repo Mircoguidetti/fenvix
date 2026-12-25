@@ -40,7 +40,7 @@ Cosa copre (G1) e cosa no:
   prima differenza il generatore si ferma; `--senza-confronto` lo salta, scritto nel resoconto e nel modulo.
 
 Uso: venv/bin/python -I genera.py --top TOP (--verilog FILE... [--fnx FILE] | --fnx FILE --nessun-segno) -o CARTELLA
-     [--senza A,B] [--F N] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
+     [--senza A,B] [--F N] [--rapporto FILE.json] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
 Scrive in CARTELLA: TOP.fnx, TOP.fnxm, guscio_TOP.sv, guscio_TOP.cpp, guscio_TOP.txt (resoconto).
 """
 import argparse
@@ -59,6 +59,7 @@ import time
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
+import cone as CO  # noqa: E402
 import confronto_casuale as CC  # noqa: E402
 import directives as D  # noqa: E402
 import programma as PR  # noqa: E402
@@ -224,9 +225,83 @@ def porte_da_verilog(file_v, top):
                   *(x for x in _nodi(m.get('stmtsp'), ('ASSIGNW',)) if any(True for _d in _nodi(x.get('timingControlp'), ('DELAY',))))]:
             raise ErroreGuscio(f'{m["type"].lower()} {m.get("name")}: a delay on a net or on an assign ({n.get("name") or n.get("loc")}): the wrapper has no '
                                f'delays inside a cycle')
+    released = _released(cima[0], chip)
+    if released:        # the engine and the FNX-IR have no z: with a pull-up in the bench the chip gives 1, the wrapper 0
+        raise ErroreGuscio(f'output {", ".join(released)} can be z (tri-state): the wrapper always drives its outputs')
     return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(chip, tipi), \
-        {**internals(albero, top, tipi, packages, escaped), 'enums': enums, 'declared': source_names(source),
+        {**internals(albero, top, tipi, packages, escaped), 'enums': enums, 'effects': effects(chip), 'declared': source_names(source),
+         'initial': _initial_registers(cima[0], moduli),
          'continuous': {n: v for n, v in _continuous(cima[0], source, top).items() if n in porte}}
+
+
+def _released(cima, modules):
+    """The outputs of cima that can take a z: from a constant with a z, or from bufif/notif, through assignments, the
+    branches of `?:`, slices, concatenations and ports. A z that logic reads is no z any more, and the ones in a casez or
+    in a comparison are patterns."""
+    Z = 'z'
+    to = {}     # {variable: the ones that take its value as it is}
+
+    def parts(e):
+        if isinstance(e, list):
+            return [y for x in e for y in parts(x)]
+        if not isinstance(e, dict):
+            return []
+        t = e.get('type')
+        if t == 'CONST':
+            return [Z] if re.search(r"'s?[bodh]?[\da-f_x]*z", str(e.get('name')).lower()) else []
+        if t in RIF:
+            return [e.get('varp')]
+        if t.startswith(('BUFIF', 'NOTIF')):
+            return [Z]
+        inside = {'COND': ('thenp', 'elsep'), 'SEL': ('fromp',), 'ARRAYSEL': ('fromp',)}.get(t)
+        if inside is None and t in ('CONCAT', 'REPLICATE', 'EXTEND', 'EXTENDS', 'CCAST', 'CAST', 'SIGNED', 'UNSIGNED', 'FUNCREF', 'EXPRSTMT'):
+            inside = [k for k in e if isinstance(e[k], list)]
+        if inside is None and 'EQ' not in t:        # Verilator writes `c ? 1'b0 : 1'bz` as `1'bz & ~c`
+            return [Z for v in e.values() if isinstance(v, list) and Z in parts(v)]
+        return [y for k in inside or () for y in parts(e.get(k))] + ([e.get('taskp')] if t == 'FUNCREF' else [])
+    for m in modules:
+        for a in _nodi(m.get('stmtsp'), ('ASSIGNW', 'ASSIGN', 'ASSIGNDLY')):
+            for x in parts(a.get('rhsp')):
+                to.setdefault(x, set()).update(y.get('varp') for y in _nodi(a.get('lhsp'), RIF))
+        for a in _nodi(m.get('stmtsp'), ('PULL',)):       # pullup, pulldown: weaker than any driver of the bench
+            to.setdefault(Z, set()).update(y.get('varp') for y in _nodi(a.get('lhsp'), RIF))
+        for pin in _nodi(m.get('stmtsp'), ('PIN',)):
+            for x in parts(pin.get('exprp')):
+                to.setdefault(x, set()).add(pin.get('modVarp'))
+                to.setdefault(pin.get('modVarp'), set()).add(x)
+        for f in _nodi(m.get('stmtsp'), ('FUNC',)):
+            for v in _nodi(f, ('VAR',)):
+                to.setdefault(v.get('addr'), set()).add(f.get('addr'))
+    seen, todo = set(), [Z]
+    while todo:
+        x = todo.pop()
+        if x not in seen:
+            seen.add(x)
+            todo += to.get(x, ())
+    return sorted(n['name'] for n in cima.get('stmtsp', []) if isinstance(n, dict) and n.get('type') == 'VAR'
+                  and n.get('direction') == 'OUTPUT' and n.get('addr') in seen)
+
+
+def _path(name):
+    """a name inside the chip, the same from the FNX-IR and from Verilator's tree"""
+    for a, b in (('__BRA__', '['), ('__KET__', ']'), ('__DOT__', '.')):
+        name = name.replace(a, b)
+    return re.sub(r'\W+', '/', name).strip('/')
+
+
+def _initial_registers(cima, modules):
+    """The paths of the variables that an `initial` block gives a value (comb_at_zero)."""
+    by_address, got = {m.get('addr'): m for m in modules}, []
+    names = {m.get('addr'): {v.get('addr'): v.get('name') for v in _nodi(m.get('stmtsp'), ('VAR',))} for m in modules}
+
+    def walk(m, path):
+        for i in _nodi(m.get('stmtsp'), ('INITIAL',)):
+            got.extend(_path(path + names[m['addr']].get(x.get('varp'), '')) for x in _nodi(i, RIF) if x.get('access') in ('WR', 'RW'))
+        for c in _nodi(m.get('stmtsp'), ('CELL',)):
+            if c.get('modp') in by_address:
+                walk(by_address[c['modp']], f'{path}{c.get("name")}/')
+    walk(cima, '')
+    return set(got)
 
 
 def _continuous(cima, source, top):
@@ -748,6 +823,34 @@ def _intervallo(n, tipi):
     return (0, (1 << w) - 1) if w else None
 
 
+# statements that print, stop, write outside or change how the bench prints, in Verilator's last tree (an `assert` or `assume`
+# is there as DISPLAY and STOP; a `cover` is not here: it does nothing without --coverage-user); the calls of C functions (DPI) are counted apart.
+# From the classes of V3AstNode*.h (5.054) with isOutputter() true or isPure() false, without what only moves a value
+# or is made by Verilator itself (CEXPR: the test of $asserton in front of an assertion)
+# Not counted: $readmem (in an `initial` the FNX-IR has it), plusargs, $dist_* and $time: only the comparison with random inputs
+# sees those in another place
+EFFECTS = ('DISPLAY', 'STOP', 'FINISH', 'FOPEN', 'FOPENMCD', 'FCLOSE', 'FFLUSH', 'SYSTEMT', 'SYSTEMF', 'DUMPCTL', 'CSTMT', 'CSTMTUSER',
+           'WRITEMEM', 'STACKTRACET', 'TIMEFORMAT', 'MONITOROFF', 'FSEEK', 'FREWIND', 'FUNGETC', 'ASSERTCTL', 'PRINTTIMESCALE',
+           'CEXPRUSER', 'SYSTEMCSECTION', 'STACKTRACEF', 'FEOF', 'FERROR', 'FGETC', 'FGETS', 'FREAD', 'FSCANF', 'FTELL', 'RAND',
+           'RANDRNG', 'URANDOMRANGE')
+
+
+def effects(modules):
+    """What the chip prints or stops on and the engine does not have (G4, round 2, HIGH: the 75 assertions of the small
+    Rocket were lost without a word). From a Verilog chip the converter stops on these; with --fnx it did not pass here,
+    and a FNX-IR made from FIRRTL drops them. -> rows for controlla_rapporto."""
+    rows = []
+    for m in modules:
+        found = list(_nodi(m.get('stmtsp'), EFFECTS))
+        count = {k: sum(n['type'] == k for n in found) for k in EFFECTS}
+        dpi = [f for f in _nodi(m.get('stmtsp'), ('FUNC', 'TASK')) if f.get('dpiImport')]
+        found, count['DPI import'] = found + dpi, len(dpi)
+        if found:
+            rows.append(f'{m.get("name")}: {", ".join(f"{k} x{v}" for k, v in count.items() if v)} (first at {found[0].get("loc")}): '
+                        f'assertions, prints or stops of the chip that the wrapper does not have')
+    return rows
+
+
 def controlla_albero(moduli, tipi):
     """Cose che il convertitore accetta senza dirlo nel suo rapporto ma che nel motore vanno diverse dal chip in Verilator
     (revisori del giro 9): un bit o un pezzo di un vettore letto o scritto con un indice che può uscire (`v[d[3:0]]` su
@@ -887,8 +990,8 @@ def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
     cell, an `always_comb`), unless it is in `constant` (an `assign` of a constant). `fixed`: the outputs
     that are constant in the engine.
     outputs: [(name, width, first value in the engine)] -> {name: (declared value or None, value given in the wrapper's
-    `initial` or None, 'constant', 'comb', 'behind' (an `assign` of a register), 'register' or None)}. An output that at the end of time 0 has another value than the engine's stops: the engine
-    would give wrong values (an `always @*` that reads nothing never runs: round 34, MEDIUM)."""
+    `initial` or None, 'constant', 'comb', 'behind' (an `assign` of a register), 'comb behind' (an `assign` of a variable that an
+    `always_comb` gives), 'register' or None)}. An output that at the end of time 0 has another value than the engine's stops: the engine would give wrong values (an `always @*` that reads nothing never runs: round 34, MEDIUM)."""
     if not outputs:
         return {}
     ports = ', '.join([f'.{clock}(fnx_clk)', *(f".{n}({w}'d0)" for n, w in inputs)])
@@ -899,7 +1002,7 @@ def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
                   f'  always @(fnx_dut.{n}) fnx_changes_{k} = fnx_changes_{k} + 1;',
                   f'  initial fnx_before_{k} = fnx_dut.{n};']
         show.append(f'$display("FNX_TIME_ZERO {k} %h %h %0d", fnx_before_{k}, fnx_dut.{n}, fnx_changes_{k});')
-    lines += ['  initial begin #1', *(f'    {x}' for x in show), '    $finish;', '  end', 'endmodule']
+    lines += ['  initial #1 $finish;', '  final begin', *(f'    {x}' for x in show), '  end', 'endmodule']
     with tempfile.TemporaryDirectory(prefix='fnx_time_zero_') as d:
         probe = os.path.join(d, 'probe.sv')
         open(probe, 'w').write('\n'.join(lines) + '\n')
@@ -923,12 +1026,17 @@ def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
                                    errors='replace')
                 got = {int(k): (int(x, 16), int(y, 16), int(c)) for k, x, y, c in
                        re.findall(r'^FNX_TIME_ZERO (\d+) (\w+) (\w+) (\d+)$', r.stdout, re.M)}
+                if options and 'DIDNOTCONVERGE' in r.stdout + r.stderr:     # the chip does not run with this option
+                    return [{}]
                 if len(got) != len(outputs):
                     raise ErroreGuscio(f'the probe of the outputs at time 0 stopped: {(r.stdout + r.stderr)[-300:]}')
                 runs.append(got)
             return runs
         runs = measure(17)
         public = measure(1, '--public-flat-rw')[0] if any(v and n not in constant for n, _w, v in outputs) else {}
+        # a constant from an `always_comb` behind an `assign` changes at time 0 without --timing too (fuzz_env.py 13641)
+        plain = measure(1, '--no-timing')[0] if any(k in public and n in fixed and public[k][0] != v and public[k][2]
+                                                    for k, (n, _w, v) in enumerate(outputs)) else {}
     out = {}
     for k, (n, _w, first) in enumerate(outputs):
         before, after, changes = ([x[k][i] for x in runs] for i in range(3))
@@ -952,7 +1060,7 @@ def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
         shape = None
         if first and out[n] == (first, None) and k in public:
             shape = {(True, False): 'constant' if n in fixed else 'register', (True, True): 'comb' if n in fixed else None,
-                     (False, True): 'behind'}.get((public[k][0] == first, public[k][2] > 0))
+                     (False, True): 'comb behind' if k in plain and plain[k][2] else 'behind'}.get((public[k][0] == first, public[k][2] > 0))
             if shape is None:
                 raise ErroreGuscio(f'output {n} at time 0 with --public-flat-rw is {public[k][0]:x} and changes '
                                    f'{public[k][2]} times: form not proven')
@@ -960,6 +1068,103 @@ def time_zero(chip, top, clock, inputs, outputs, constant=(), fixed=()):
             shape = 'constant'
         out[n] += shape,
     return out
+
+
+def comb_at_zero(chip, wrapper, forms, top, clock, inputs, outputs, first, zeros):
+    """[late copies, kept outputs, reduced outputs, outputs that change another number of times] of the wrapper whose outputs do at time 0 what the chip's do.
+    wrapper(late, kept, reduced) -> its text; forms: the sets of late copies to try, first the one of the chip's source.
+    For each one, first as it is, then with a change for each output that differs:
+    - it changes only in the chip: kept as a net. Verilator joins a net to its readers when it is simple logic, and a
+      joined net does not change at time 0;
+    - it changes only in the wrapper: with `~|x` in place of `x == 0` (zeros: the outputs that have one). The FNX-IR has
+      one form for the two, and in Verilator 5.054 only the second one changes at time 0.
+    If none is the same, the first wrapper with the right values where each output changes as many times as in the chip built
+    with another optimization (-fno-dfg, -fno-gate, --public-flat-rw): then the chip alone has no fixed number either. A
+    `case` or a chain of `?:` does this. With every input tied to a constant (Verilator then computes the chip's logic while
+    it builds) any number is taken. Another value always stops. The outputs must have the same
+    values and the same changes, with inputs tied to a constant, with a value in their declaration and with one given in
+    an `initial`, with Verilator's default options, with --public-flat-rw (cocotb) and with --no-timing. The DPI
+    functions here are small ones that give the first values (`first`: [(name, width, value)], in their order)."""
+    lines, show = ['module fnx_time_zero;', '  reg fnx_clk = 0;'], []
+    ways = ('constant', 'declared', 'initial')
+    pattern = {n: sum(0x9e3779b97f4a7c15 << 64 * j for j in range(w // 64 + 1)) >> k & (1 << w) - 1
+               for k, (n, w) in enumerate(inputs)}
+    for i, form in enumerate(ways if inputs else ways[:1]):
+        for n, w in inputs:
+            if form != 'constant':
+                lines.append(f"  reg [{w - 1}:0] fnx_{i}_{n}{f' = {w}{chr(39)}h{pattern[n]:x}' if form == 'declared' else ''};")
+        if form == 'initial':
+            lines.append('  initial begin ' + ' '.join(f"fnx_{i}_{n} = {w}'h{pattern[n]:x};" for n, w in inputs) + ' end')
+        ports = ', '.join([f'.{clock}(fnx_clk)', *(f".{n}({f'fnx_{i}_{n}' if form != 'constant' else f'{w}{chr(39)}d0'})"
+                                                   for n, w in inputs)])
+        lines.append(f'  {top} fnx_dut_{i}({ports});')
+        for k, n in enumerate(outputs):
+            lines += [f'  integer fnx_changes_{i}_{k} = 0;',
+                      f'  always @(fnx_dut_{i}.{n}) fnx_changes_{i}_{k} = fnx_changes_{i}_{k} + 1;',
+                      *[f'  always @({edge}edge fnx_clk) $display("{edge} %h", fnx_dut_{i}.{n});' for edge in ('pos', 'neg')]]
+            show.append(f'$display("FNX_AT_ZERO {form} {n} %h changes %0d", fnx_dut_{i}.{n}, fnx_changes_{i}_{k});')
+    lines += ['  initial #1 $finish;', '  final begin', *(f'    {x}' for x in show), '  end', 'endmodule']
+    arguments = ''.join(f', svBitVecVal *o{j}' if w > 1 else f', svBit *o{j}' for j, (_n, w, _v) in enumerate(first))
+    values = ' '.join(f'o{j}[{k}] = 0x{v >> 32 * k & 0xffffffff:x}u;' if w > 1 else f'*o{j} = {v};'
+                      for j, (_n, w, v) in enumerate(first) for k in range((w + 31) // 32))
+    stub = f'''#include "svdpi.h"
+extern "C" {{
+void *fnxg_{top}_apri(const char *) {{ static int x; return &x; }}
+const char *fnxg_{top}_errore(void *) {{ return "stub"; }}
+void fnxg_{top}_x_ferma(void *) {{}}
+void fnxg_{top}_chiudi(void *) {{}}
+int fnxg_{top}_iniziali(void *{arguments}) {{ {values} return 0; }}
+int fnxg_{top}_ciclo(void *, ...) {{ return 1; }}
+}}
+'''
+    with tempfile.TemporaryDirectory(prefix='fnx_at_zero_') as d:
+        open(os.path.join(d, 'probe.sv'), 'w').write('\n'.join(lines) + '\n')
+        open(os.path.join(d, 'stub.cpp'), 'w').write(stub)
+
+        def run(name, files, *options):
+            obj = os.path.join(d, f'{name}{"".join(options)}')
+            r = subprocess.run([os.path.join(os.path.dirname(_verilator()), 'verilator'), '--binary', *TEMPO_BANCO,
+                                '-Wno-fatal', '-Wno-lint', '-Wno-style', '-CFLAGS', '-O0', '-j', '2', '--top-module',
+                                'fnx_time_zero', '-Mdir', obj, *options, *files, os.path.join(d, 'probe.sv')],
+                               capture_output=True, text=True, errors='replace')
+            if r.returncode:
+                raise ErroreGuscio(f'the probe of the computed outputs at time 0 does not build ({name}): '
+                                   f'{_primo_errore(r.stdout + r.stderr)}')
+            r = subprocess.run([os.path.join(obj, 'Vfnx_time_zero')], capture_output=True, text=True, errors='replace')
+            got = re.findall(r'^FNX_AT_ZERO (.*)$', r.stdout, re.M)
+            if options and name == 'chip' and 'DIDNOTCONVERGE' in r.stdout + r.stderr:      # nothing to be equal to
+                return None
+            if len(got) != len(show):
+                raise ErroreGuscio(f'the probe of the computed outputs at time 0 stopped ({name}): {(r.stdout + r.stderr)[-300:]}')
+            return got
+        kinds = [(), ('--public-flat-rw',), ('--no-timing',)]
+        want = [run('chip', [chip], *x) for x in kinds]
+        kinds, want = zip(*((x, y) for x, y in zip(kinds, want) if y is not None))
+        different, near = [], None
+        free = [y for y in (run('chip', [chip], x) for x in ('-fno-dfg', '-fno-gate')) if y] + list(want)
+        for k, (late, step) in enumerate((x, step) for x in forms for step in range(3)):
+            if step == 0:
+                kept, reduced = set(), set()
+            elif not more - kept and not less - reduced:
+                continue
+            else:
+                kept, reduced = kept | more, reduced | less
+            g = os.path.join(d, f'wrapper_{k}.sv')
+            open(g, 'w', errors='surrogateescape').write(wrapper(late, kept, reduced))
+            got = [run(f'wrapper_{k}', [g, os.path.join(d, 'stub.cpp')], *x) for x in kinds]
+            if got == list(want):
+                return [sorted(late), sorted(kept), sorted(reduced), []]
+            if near is None and all(b in {y[i] for y in free} or b.startswith('constant') and b.split()[2] == free[0][i].split()[2]
+                                    for v in got for i, b in enumerate(v)):
+                near = [sorted(late), sorted(kept), sorted(reduced),
+                        sorted({a.split()[1] for u, v in zip(want, got) for a, b in zip(u, v) if a != b})]
+            other = [(a.split(), b.split()) for u, v in zip(want, got) for a, b in zip(u, v) if a != b]
+            more = {a[1] for a, b in other if b[-1] == '0'}
+            less = {a[1] for a, b in other if a[-1] == '0'} & zeros
+            different = [f'{a} / {b}{f" with {x[0]}" if x else ""}' for x, u, v in zip(kinds, want, got) for a, b in zip(u, v) if a != b]
+        if near:
+            return near
+        raise ErroreGuscio(f'computed outputs at time 0, chip / wrapper: {"; ".join(different[:4])} (form not proven)')
 
 
 # avvisi del convertitore che non dicono una differenza di comportamento (il registro c'è, ha solo un nome inventato)
@@ -990,12 +1195,12 @@ def controlla_rapporto(rapporto, accetta=False, albero=()):
 
 def classifica(f, senza):
     """-> (ingressi [(nome, w)], uscite [(nome, w, tipo, valore)]) dal solo FNX-IR (prima di compilare); tipo = 'reg'
-    (valore = nome del registro), 'const' (valore = la costante) o 'x' (in `senza`). Si ferma (ErroreGuscio) sulle
-    uscite che non sono registri né costanti e non sono in `senza`."""
+    (valore = nome del registro), 'const' (valore = la costante), 'x' (in `senza`) o 'comb' (value = its id in the
+    FNX-IR: the wrapper computes it, see cone.py)."""
     if not f.clock:
         raise ErroreGuscio('il FNX-IR non ha un clock: nessun registro (chip combinatorio, o con solo uscite '
                            'costanti, revisore esterno del giro 5); il guscio di G1 serve un chip con registri')
-    uscite, g3 = [], []
+    uscite = []
     for n, v in f.uscite:
         w = f.larghezza(v)
         if v in f.regs:
@@ -1005,10 +1210,7 @@ def classifica(f, senza):
         elif n in senza:
             uscite.append((n, w, 'x', None))
         else:
-            g3.append(n)
-    if g3:
-        raise ErroreGuscio(f'{len(g3)} uscite non sono registri né costanti (G3: dipendono da logica dopo i registri o '
-                           f'da ingressi dello stesso ciclo): {", ".join(g3[:20])}; con --senza restano a X')
+            uscite.append((n, w, 'comb', v))
     ignoti = sorted(set(senza) - {n for n, _v in f.uscite})
     if ignoti:
         raise ErroreGuscio(f'--senza: uscite che il chip non ha: {ignoti}')
@@ -1612,18 +1814,26 @@ def _wrapper_parameters(text, params):
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
-             direttive=None, case_tenuti=(), interni=None, at_zero=None):
+             direttive=None, case_tenuti=(), interni=None, at_zero=None, cone=None, hidden=(), late_copies=(), kept=(),
+             reduced=()):
+    """cone, hidden: see cone.py; late_copies: the copies of registers whose first value is given in the wrapper's
+    `initial` and not in the declaration; kept: the outputs that Verilator must keep as nets; reduced: the
+    outputs whose comparisons with 0 are written `~|x` (see comb_at_zero)."""
     passati = [(n, w) for n, w, x in ingressi if x]
     reg_out = [(n, w) for n, w, t, _v in uscite if t == 'reg']
+    from_engine = reg_out + [(n, w) for n, w, _t, _v in hidden]     # what the engine gives at each edge
+    comb = {n: v for n, _w, t, v in uscite if t == 'comb'}
+    copies = [x for x in hidden if x[2] == 'reg']
+    first_copy = {n: f"{w}'h{cone.f.regs[v]['init']:x}" for n, w, _t, v in copies}
     # anche le uscite costanti sono `reg` con il primo valore (vedi time_zero), controllate a ogni fronte come quelle a
     # registro: nel chip possono essere un registro che il banco scrive da fuori (revisori del giro 4)
-    tipo_porta = {'reg': 'reg', 'const': 'reg', 'x': 'wire'}
+    tipo_porta = {'reg': 'reg', 'const': 'reg', 'x': 'wire', 'comb': 'wire'}
     def dp(n, w):
         s, rng = porte.get(n, (False, None))
         return _decl(w, s, rng)
     # what each output has in its declaration, and what the wrapper's `initial` gives it (time_zero); without the source
     # the first value of the register in the declaration
-    first = {n: inizi[n] if t == 'reg' else v for n, _w, t, v in uscite if t != 'x'}
+    first = {n: inizi[n] if t == 'reg' else v for n, _w, t, v in uscite if t in ('reg', 'const')}
     declared = {n: at_zero[n][0] if at_zero else v for n, v in first.items()}
     late = {n: at_zero[n][1] for n in first if at_zero and at_zero[n][1] is not None}
     enums = (interni or {}).get('enums', {})
@@ -1638,14 +1848,15 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         return f'  input wire {dp(n, w)}{n}'
 
     def decl_out(n, w, t):
+        net = ' /* verilator public_flat_rd */' if n in kept else ''
         if n in enums:
-            return f"  output {'wire' if t == 'x' and enums[n][1] else 'var'} {enums[n][0]} {n}"
-        return f'  output {tipo_porta[t]} {dp(n, w)}{n}'
+            return f"  output {'wire' if t in ('x', 'comb') and enums[n][1] else 'var'} {enums[n][0]} {n}{net}"
+        return f'  output {tipo_porta[t]} {dp(n, w)}{n}{net}'
     # an output that the chip drives with an `assign` (see _continuous): fnx_o_NAME has its value
     # or, for a value that is not 0, as measured by time_zero: {name: what drives it}
     continuous = (interni or {}).get('continuous', {})
     behind = {n: 'constant' if continuous[n] and t == 'const' and n not in late else 'behind'
-              for n, _w, t, _v in uscite if t != 'x' and n in continuous}
+              for n, _w, t, _v in uscite if t in ('reg', 'const') and n in continuous}
     for n, (*_x, shape) in (at_zero or {}).items():
         if shape == 'register':
             behind.pop(n, None)
@@ -1664,7 +1875,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         decl_porte.sort(key=lambda d: ordine.index(d[0]))
     decl_porte = [d for _n, d in decl_porte]
     a_in = [f'input logic {_decl(w)}{n}' for n, w in passati]
-    a_out = [f'output bit {_decl(w)}{n}' for n, w in reg_out]
+    a_out = [f'output bit {_decl(w)}{n}' for n, w in from_engine]
     r = [f'// generato da lab/rtl-fpga/g1-g2/genera.py (G1): guscio del chip {top}. Il chip gira nel modello del motore',
          f'// (sha256 del file .fnxm {sha}); a ogni fronte di salita di {clock} il guscio passa gli',
          '// ingressi al motore, fa un Vcycle e mette sulle uscite il valore dei registri dopo il fronte.',
@@ -1674,7 +1885,10 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           'quelle che nel chip\n// cambiano con = (un\'altra istanza che le usa come clock può vedere ingressi diversi).')]
     senza = [n for n, _w, t, _v in uscite if t == 'x']
     if senza:
-        r.append(f'// Uscite lasciate a X (non sono registri né costanti, G3; scelte con --senza): {", ".join(senza)}')
+        r.append(f'// Uscite lasciate a X (scelte con --senza): {", ".join(senza)}')
+    if comb:
+        r.append(f'// Outputs computed here from the registers of the engine and the inputs (cone.py): {", ".join(comb)}')
+        r.append(f'// {cone.size()}')
     costanti = [n for n, _w, t, _v in uscite if t == 'const']
     if costanti:
         r.append(f'// Uscite costanti nel FNX-IR: {", ".join(costanti)}')
@@ -1748,7 +1962,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           '  string fnx_file;',
           '  int unsigned fnx_edges = 0, fnx_edges_done = 0;']
     if direttive is not None and direttive.checks:
-        r += ['  // The text each macro of the chip gives where the chip uses it (see directives.py)', *direttive.compared()]
+        r += ['  // The text each macro of the chip gives where the chip uses it (see directives.py)', f'`ifndef {OTHER}',
+              *direttive.compared(), '`endif']
     if texts:
         # a parameter of the chip changed by the bench (#(), defparam): the engine program is made with the default
         # values, so the build stops and says which (see internals)
@@ -1784,25 +1999,53 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             # else checked in the copy of the instance tree, or a module the chip does not use: a bench one with its
             # name is used by the bench with the chip too (or it stops on the placeholder)
         r.append('  /* verilator lint_restore */')
-    r += [f'  bit {_decl(w)}fnx_t_{n};' for n, w in reg_out]
+    r += [f'  bit {_decl(w)}fnx_t_{n};' for n, w in from_engine]
     for n, w, _t, _v in uscite:
         if behind.get(n) in ('constant', 'comb'):
             r.append(f"  {'assign' if behind[n] == 'constant' else 'always_comb'} {n} = {cast(n, f'{w}{chr(39)}h{first[n]:x}')};")
         elif n in behind:
-            r += [f'  {enums[n][0] if n in enums else "reg " + dp(n, w).rstrip()} fnx_o_{n}{start(n, w)};',
+            comb_value = f"; always_comb fnx_o_{n} = {cast(n, f'''{w}'h{first[n]:x}''')}"
+            r += [f'  {enums[n][0] if n in enums else "reg " + dp(n, w).rstrip()} fnx_o_{n}'
+                  f'{comb_value if behind[n] == "comb behind" else start(n, w)};',
                   f'  assign {n} = fnx_o_{n};']
     r += [f"  assign {n} = {cast(n, chr(39) + 'x')};" for n in senza]
+    if comb:
+        # a register of the cone is the variable of the output it drives, if there is one, so a `force` on that output
+        # reaches the others as in the chip
+        variable = {v: n for n, _w, t, v in hidden if t == 'reg'}
+        by_name = {cone.f.regs[x]['nome']: x for x in cone.registers}
+        for n, _w, t, v in sorted(uscite, key=lambda u: value[u[0]] == u[0]):
+            if t == 'reg' and v in by_name:
+                variable[by_name[v]] = value[n]
+        r += [f"  reg [{w - 1}:0] {n}{'' if n in late_copies else ' = ' + first_copy[n]};" for n, w, _t, _v in copies]
+        r += cone.declarations(variable, {x for n in reduced if cone.zero(comb[n]) is None for x in cone.zeros_before(comb[n])})
+        # an input that goes straight to an output is assigned as it is: Verilator joins the two
+        r += [f'  assign {n} = {cast(n, cone.expression(v, {v}) if n in reduced and cone.zero(v) is not None else cone.inputs.get(v, CO.net(v)))};' for n, v in comb.items()]
+        # the chip can read the output that a bench forces: the wrapper's logic and the engine cannot. One check for each
+        # output, not another at the edge: Verilator joins a net to its readers when they are few, also in the chip, and
+        # that changes what a bench sees at time 0
+        r += [f'  always @({n} or {CO.net(v)}) if ({n} !== {CO.net(v)}) $fatal(1, "guscio {top}: output {n} written by the '
+              f'bench (force): the logic of the chip that reads it is not in the wrapper");' for n, v in comb.items()]
+        # and an output of a register behind an `assign`: the logic here reads the register, the chip's can read the output
+        r += [f'  always @({n} or {value[n]}) if ({n} !== {value[n]}) $fatal(1, "guscio {top}: output {n} written by the bench '
+              f'(force): the logic of the chip that reads it is not in the wrapper");' for n, _w, t, v in uscite
+              if t == 'reg' and v in by_name and value[n] != n]
+        # and a constant output: the converter has put its value in the logic
+        r += [f'  always @({n}) if ({"$realtime > 0 && " if behind.get(n, "constant") != "constant" else ""}{n} !== {w}\'h{v:x}) $fatal(1, "guscio {top}: output {n} written by the bench '
+              f'(force): the logic of the chip that reads it is not in the wrapper");' for n, w, t, v in uscite if t == 'const']
     # al tempo 0 il guscio non riscrive le uscite (hanno già il valore iniziale nella dichiarazione): controlla che
     # valgano quello del motore, così una scrittura del banco al tempo 0 fatta prima di questo `initial` lo ferma
     # (fatta dopo, la ferma il controllo del primo fronte) invece di essere cancellata (revisore esterno del giro 5)
     controllo_0 = [f'    if ({n} !== fnx_t_{n}) $fatal(1, "guscio {top}: al tempo 0 l\'uscita {n} non vale il valore '
                    f'iniziale del suo registro: scritta da fuori al tempo 0? il suo registro sta nel motore, il guscio '
                    f'non lo sa fare");' for n, _w in reg_out if n not in late and n not in behind]
+    controllo_0 += [f'    {n} = {first_copy[n]};' for n, *_x in copies if n in late_copies]
     controllo_0 += [f"    {value[n]} = {cast(n, f'''{w}'h{late[n]:x}''')};" for n, w, _t, _v in uscite if n in late]
     # un'uscita che nel chip cambia con `=` in un always con un fronte cambia con `=` anche qui (revisore esterno del
     # giro 5); le altre con `<=`, come un registro normale
+    given = [f'{n} <= fnx_t_{n};' for n, *_x in copies] + (cone.updates() if comb else [])
     copia = ' '.join(f"{value[n]} {'=' if n in bloccanti else '<='} {cast(n, 'fnx_t_' + n)};" for n, _w in reg_out)
-    t_out = ''.join(f', fnx_t_{n}' for n, _w in reg_out)
+    t_out = ''.join(f', fnx_t_{n}' for n, _w in from_engine)
     r += ['  initial begin',
           f'    if (!$value$plusargs("FNXM_{top}=%s", fnx_file)) fnx_file = {testo_c(fnxm)};',
           f'    fnx_g = fnxg_{top}_apri(fnx_file);',
@@ -1831,7 +2074,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             for n, w, t, v in uscite if t == 'const'],
           f'    if (fnxg_{top}_ciclo(fnx_g' + ''.join(f', {n}' for n, _w in passati) + t_out + ') != 0)',
           f'      $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));',
-          f'    {copia}',
+          f'    {copia}', *[f'    {x}' for x in given],
           '  end',
           f'  final fnxg_{top}_chiudi(fnx_g);',
           'endmodule']
@@ -1840,7 +2083,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     # with -Wall, where a warning stops the build (external reviewer of round 32, LOW), nor what a copied package
     # declares only for the chip (round 37, MEDIUM)
     head = ['/* verilator lint_save */', *[f'/* verilator lint_off {x} */' for x in (
-        'DECLFILENAME', 'BLKSEQ', 'PROCASSINIT', 'SIMILARNAME', 'REDEFMACRO', 'UNUSEDPARAM', 'UNUSEDSIGNAL')]]
+        'DECLFILENAME', 'BLKSEQ', 'PROCASSINIT', 'SIMILARNAME', 'REDEFMACRO', 'UNUSEDPARAM', 'UNUSEDSIGNAL',
+        'CMPCONST', 'UNSIGNED')]]     # the last two: a comparison of cone.py with a constant
     if direttive is None:
         text = '\n'.join([*head, module]) + '\n'
     else:
@@ -1855,12 +2099,22 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                 f'{_safe(n)}_also_defined_by_the_bench'
             digest = hashlib.sha256((D._tokens(x) + bodies[i]).encode(errors='surrogateescape')).hexdigest()[:12]
             text = text.replace(mark, f'{mark}_{digest}')
+        strings, end = D.STR, '`undef FNX_STR\n`undef FNX_QUOTES'       # on the same lines: the `line directives count them
+        text = text.replace(strings, f'`ifndef {OTHER} {strings}').replace(end, f'{end} `endif')
     return text + '/* verilator lint_restore */\n'
 
 
-def testo_cpp(top, ingressi, uscite, sha):
+# G4, P0: with `+define+FNX_OTHER_SIMULATOR` the wrapper has no comparison of the macro texts of the chip: they use a string in
+# three quotes (IEEE 1800-2023) and read it before its line, which Verilator takes and the simulators that follow 1800-2017
+# may not. There a macro that the bench changes is not found; one that the bench defines and the chip tests still stops.
+OTHER = 'FNX_OTHER_SIMULATOR'
+
+
+def testo_cpp(top, ingressi, uscite, sha, hidden=()):
     passati = [(n, w) for n, w, x in ingressi if x]
-    reg_out = [(n, w, v) for n, w, t, v in uscite if t == 'reg']
+    from_engine = [x for x in uscite if x[2] == 'reg'] + list(hidden)
+    reg_out = [(n, w, v) for n, w, _t, v in from_engine]
+    kinds = ['FNXN_OUT' if t == 'out' else 'FNXN_REG' for _n, _w, t, _v in from_engine]
 
     def tabella(tipo, nome, xs):
         return f'static const {tipo} {nome}[] = {{{", ".join(xs) if xs else "0"}}};'
@@ -1876,7 +2130,7 @@ def testo_cpp(top, ingressi, uscite, sha):
          tabella('int', 'W_IN', [str(w) for _n, w in passati]),
          tabella('char *const', 'NOMI_OUT', [testo_c(rr) for _n, _w, rr in reg_out]),
          tabella('int', 'W_OUT', [str(w) for _n, w, _r in reg_out]),
-         tabella('int', 'TIPO_OUT', ['FNXN_REG' for _ in reg_out]),
+         tabella('int', 'TIPO_OUT', kinds),
          f'static const int N_IN = {len(passati)}, N_OUT = {len(reg_out)};',
          '',
          'extern "C" {',
@@ -1938,32 +2192,61 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
             raise ErroreGuscio(f'porta {n}: intervallo [{rng[0]}:{rng[1]}] nel sorgente, larga {larghezze[n]} nel FNX-IR')
     if porte_v.get(f.clock, (False, None))[0]:
         raise ErroreGuscio(f'il clock {f.clock} è signed')
+    cone, hidden = None, []
+    if any(t == 'comb' for _n, _w, t, _v in uscite):
+        names = [n for n, _w, t, _v in uscite if t == 'comb']
+        if chip is None:
+            # FNX-IR v0 has the same `mux` for an asynchronous reset, which the reading of the source stops
+            raise ErroreGuscio(f'outputs {", ".join(names[:20])} depend on logic after the registers or on inputs of the '
+                               f'same cycle: they need the source too (--verilog)')
+        cone = CO.Cone(f, [v for _n, _w, t, v in uscite if t == 'comb'])
+        shown = {v for _n, _w, t, v in uscite if t == 'reg'}
+        hidden = [(f'fnx_r_{x}', f.larghezze[x], 'reg', x) for x in cone.registers if f.regs[x]['nome'] not in shown]
+        hidden += [(n, w, 'out', n) for _m, writes in cone.write_names() for write in writes for n, w, _x in write]
     per_nome = {d['nome']: d for d in f.regs.values()}
     inizi = {n: per_nome[r]['init'] for n, _w, t, r in uscite if t == 'reg'}
     try:
-        p, fnxm, info = PR.prepara(f, cartella, top, F=F)
+        p, fnxm, info = PR.prepara(cone.with_writes() if cone else f, cartella, top, F=F)
     except ErroreGuscio:     # passa così com'è, non riscritto come errore del compilatore qui sotto
         raise
     except Exception as e:      # errori del compilatore della fase 2: un messaggio, non un traceback (revisore esterno
         raise ErroreGuscio(f'compilatore del motore: {type(e).__name__}: {e}')   # del giro 7)
-    ingressi = controlla_programma(p, ingressi, uscite)
+    engine_hidden = [(n, w, t, f.regs[v]['nome'] if t == 'reg' else v) for n, w, t, v in hidden]
+    if cone:        # the chip's own FNX-IR in the folder, without the outputs for the wrapper
+        with open(os.path.join(cartella, f'{top}.fnx'), 'w') as fh:
+            fh.write(f.testo())
+    ingressi = controlla_programma(p, ingressi, uscite + engine_hidden)
     testo = open(fnxm, 'rb').read()
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
-    first = [(n, w, inizi[n] if t == 'reg' else v) for n, w, t, v in uscite if t != 'x']
+    first = [(n, w, inizi[n] if t == 'reg' else v) for n, w, t, v in uscite if t in ('reg', 'const')]
     at_zero = _in_a_child(lambda: time_zero(chip, top, f.clock, [(n, w) for n, w, _x in ingressi], first,
                                               {n for n, c in (interni or {}).get('continuous', {}).items() if c},
                                               {n for n, _w, t, _v in uscite if t == 'const'}),
                           ErroreGuscio) if chip else None
-    testo_g = testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
-                       esito_confronto, direttive, case_tenuti, interni, at_zero)
+    def wrapper(late=(), kept=(), reduced=()):
+        return testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati, esito_confronto,
+                        direttive, case_tenuti, interni, at_zero, cone, hidden, late, kept, reduced)
+    late, kept, reduced, other = (), (), (), ()
+    if cone:
+        given = [(n, w, inizi[n]) for n, w, t, _v in uscite if t == 'reg'] + \
+            [(n, w, f.regs[v]['init'] if t == 'reg' else 0) for n, w, t, v in hidden]
+        copies = {n: _path(f.regs[v]['nome']) for n, _w, t, v in hidden if t == 'reg'}
+        forms = []
+        for x in ({n for n, path in copies.items() if path in interni['initial']}, set(), set(copies)):
+            if x not in forms:
+                forms.append(x)
+        late, kept, reduced, other = _in_a_child(lambda: comb_at_zero(chip, wrapper, forms, top, f.clock, [(n, w) for n, w, _x in ingressi],
+                                                      [n for n, _w, t, _v in uscite if t in ('comb', 'const')], given,
+                                                      {n for n, _w, t, v in uscite if t == 'comb' and cone.zeros_before(v)}), ErroreGuscio)
+    testo_g = wrapper(late, kept, reduced)
     if stato is not None:
         testo_g = controlla_stato(stato, testo_g, top, _cartelle(stato))
         controlla_costruzione(testo_g, top)
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w', errors='surrogateescape') as fh:
         fh.write(testo_g)
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
-        fh.write(testo_cpp(top, ingressi, uscite, sha))
+        fh.write(testo_cpp(top, ingressi, uscite, sha, engine_hidden))
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
            f'scambi {len(p.scambi)}',
            f'ingressi {len(ingressi)} (non usati dal motore: {[n for n, _w, x in ingressi if not x]})',
@@ -1972,6 +2255,9 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            f'instance tree of the chip in the wrapper: ' + ('copied' if (interni or {}).get('mirror') else 'not known'),
            f'uscite a registro {sum(1 for u in uscite if u[2] == "reg")}; costanti: '
            f'{[u[0] for u in uscite if u[2] == "const"]}; a X (--senza): {[u[0] for u in uscite if u[2] == "x"]}',
+           'outputs computed in the wrapper (cone.py): ' +
+           (f'{[u[0] for u in uscite if u[2] == "comb"]}: {cone.size()}; first values given in the `initial`: '
+            f'{late}; outputs kept as nets: {kept}; with `~|x` for `x == 0`: {reduced}; whose number of changes at time 0 can be another one (RISULTATI-g3.md, limit 3): {other}' if cone else 'none'),
            f'porte signed: {sorted(n for n, (s, _r) in porte_v.items() if s)}; intervalli diversi da [w-1:0]: '
            f'{sorted(n for n, (_s, r) in porte_v.items() if r and r != (larghezze[n] - 1, 0))}',
            (f'uscite che cambiano con = nel chip (e nel guscio): {sorted(set(bloccanti) & {u[0] for u in uscite if u[2] == "reg"})}'
@@ -2073,6 +2359,7 @@ def main():
     ap.add_argument('--top', required=True)
     ap.add_argument('--verilog', nargs='+')
     ap.add_argument('--fnx')
+    ap.add_argument('--rapporto', help='with --fnx: the report of the converter that made that file (JSON)')
     ap.add_argument('--nessun-segno', action='store_true')
     ap.add_argument('-o', required=True)
     ap.add_argument('--senza', default='')
@@ -2091,6 +2378,15 @@ def main():
     resource.setrlimit(resource.RLIMIT_STACK, (hard, hard))
     if not a.verilog and not a.fnx:
         ap.error('serve --verilog, --fnx o tutti e due')
+    if a.rapporto and not a.fnx:
+        ap.error('--rapporto goes with --fnx: from --verilog the converter gives it')
+    if a.rapporto:
+        try:
+            report = json.load(open(a.rapporto))
+        except (OSError, ValueError) as e:
+            ap.error(f'--rapporto {a.rapporto}: {e}')
+        if not isinstance(report, dict) or not {'scartate', 'avvisi'} <= set(report):
+            ap.error(f'{a.rapporto} is not a report of the converter (it has no `scartate` and `avvisi`)')
     if a.accetta_rapporto and not a.verilog:
         ap.error('--accetta-rapporto con il solo --fnx non serve: senza sorgente non c\'è né il rapporto del '
                  'convertitore né l\'albero di Verilator')
@@ -2100,7 +2396,8 @@ def main():
         try:
             direttive = chip_directives(a.verilog, a.top) if a.verilog else None
             unico, letti = testo_unico(a.verilog, a.o, a.top) if a.verilog else (None, [])
-            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), None) if a.fnx else PR.fnx_e_rapporto([unico], a.top)
+            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), report if a.rapporto else None) \
+                if a.fnx else PR.fnx_e_rapporto([unico], a.top)
         except ErroreGuscio:
             raise
         except Exception as e:      # errori del convertitore o del FNX-IR: un messaggio, non un traceback
@@ -2108,6 +2405,9 @@ def main():
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
         porte_v, bloccanti, albero, interni = porte_da_verilog([unico], a.top) if a.verilog else ({}, None, [], None)
+        if a.fnx and a.verilog:
+            albero = albero + interni['effects'] + \
+                ([] if a.rapporto else ['the FNX-IR comes from --fnx without --rapporto: what its converter dropped or warned about is not known'])
         if not a.verilog:
             confronto = 'non fatto: senza --verilog non c\'è il chip da far girare in Verilator'
         elif a.senza_confronto:

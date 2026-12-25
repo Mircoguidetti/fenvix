@@ -81,6 +81,8 @@ module fnx_cl #(
   input  logic [7:0]    rx_riga, input logic rx_ultima, input logic [511:0] rx_d,
   output logic          cr_v, input logic cr_pronto, output logic [7:0] cr_a, output logic [15:0] cr_lotto,
   input  logic          cred_v, input logic [15:0] cred_lotto,
+  output logic          o_rst_core,            // register 0x30, bit 0: who carries the lots must forget the ones of before
+  input  logic          write_ahead,           // with the OCL write in progress: before it a PCIS write was waiting or not finished, out of our sight
   // traccia del banco di prova (le stesse uscite di fnx_macchina; il top F2 le lascia scollegate)
   output logic        o_corre,
   output logic [1:0]  o_stato,
@@ -106,6 +108,7 @@ module fnx_cl #(
   // reset of the machine and its cores only (register 0x30, bit 0): bridge and exchange go on. A level: the host writes 1, reads it back,
   // writes 0, reads it back. Only with the exchange off and `stopped` (SCAMBIO.md §4, rule 7): nothing here checks it
   logic rst_core;
+  assign o_rst_core = rst_core;
 
   // ---------------------------------------------------------------- porta dell'host e arbitro
   logic        h_req, h_we, h_ack;
@@ -282,7 +285,7 @@ module fnx_cl #(
   end
 
   // una scrittura PCIS accettata e non finita, o il cui indirizzo è preso in questo ciclo (per `avvio` dall'OCL)
-  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;
+  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP || write_ahead;
 
   // ---------------------------------------------------------------- ponte OCL
   typedef enum logic [2:0] {O_LIBERO, O_PORTA, O_RISPOSTA, O_BRESP, O_RRESP} o_stato_t;

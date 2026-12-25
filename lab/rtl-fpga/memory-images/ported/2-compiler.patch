@@ -1,0 +1,699 @@
+diff --git a/lab/rtl-fpga/compilatore-v4/compila4.py b/lab/rtl-fpga/compilatore-v4/compila4.py
+index 091e1450ba968cc4b5058f0c3c9dfc50c5c6e970..8eff0210376bfbe0c8aa92ffa8fb780f5eb16a7e 100644
+--- a/lab/rtl-fpga/compilatore-v4/compila4.py
++++ b/lab/rtl-fpga/compilatore-v4/compila4.py
+@@ -38,6 +38,7 @@ import documento
+ import fronte
+ import morti
+ import processi as PR
++import program_images
+ import registri4
+ import sposta as SP
+ 
+@@ -88,6 +89,8 @@ def candidato(q, W, div, o, tab, riparti=True, exchange=0):
+     """tempi, registri e documento di una FPGA con una divisione data. exchange: quanto pesano gli `XSEND` nei tempi (0: il calendario di oggi)."""
+     P, div, info = registri4.sistema(W, div, o.L, q.esporta, o.R, o.Rn, riparti=riparti, exchange=exchange)
+     x = documento.parte(q, div, P, tab, dividi4.parole_locali(W, o.N), o.R, o.Rn, o.L)
++    if q.images:
++        x['images'] = q.images                                             # chi unisce le parti rimette il contenuto; `documento.da_sola` si ferma
+     ultimo = max((z.t for z in P.nodi if z.tipo == 'xinvio'), default=-1)
+     sends = sorted((z.t, z.core, z.dest, q.receivers[z.dest]) for z in P.nodi if z.tipo == 'xinvio')
+     ends = batches.ends(sends, batches.cut(sends, o.batches_per_pair, o.row_cost), o.row_cost)
+@@ -286,8 +289,8 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
+     tab = ISA.leggi_tabella()
+     tolti = []
+     if not tieni_stato:
+-        f, tolti = morti.togli(f, osserva)
+-    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits)
++        f, tolti = togli_morti(f, osserva)
++    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits, images=True)
+     vive = [q.p for q in fr.fpga if q]
+     set_receivers(fr)
+     ris = candidates(vive, lambda some, level: [r for p in some for passi in o.passi for s in o.semi for r in compila_una(fr.fpga[p], o, s, passi, tab, level)])
+@@ -295,6 +298,8 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
+         scelti, prima, provate = choose(ris, F, vive, o, lambda p, r, by: sposta_una(fr.fpga[p], r, o, tab, by), only_today)
+         parti = [r and r['parte'] for r in scelti]
+         doc, prog = documento.unisci(parti, F, fr.stati)
++        doc = program_images.attach(doc, fr.images, fr.derivati)
++        program_images.check(doc, fr.di, fr.images, fr.letture)
+         errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
+         exchange, wrong, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, {p: scelti[p]['sends'] for p in vive},
+                                                         {k: v for x in parti if x for k, v in words_of(x).items()})
+@@ -317,6 +322,13 @@ def set_receivers(fr):
+         q.receivers = who[q.p]
+ 
+ 
++def togli_morti(f, osserva):
++    """`morti.togli` su un circuito che può avere il contenuto iniziale delle memorie: quello delle memorie tolte se ne va con loro."""
++    f, images = f.take_images()
++    f, tolti = morti.togli(f, osserva)
++    return f.with_images({n: x for n, x in images.items() if n not in set(tolti)}), tolti
++
++
+ def togli_vecchi(uscita):
+     """toglie il programma e i candidati di una corsa prima con lo stesso nome: se la compilazione si ferma non resta un programma vecchio.
+     Il resto della cartella (pezzi, divisione fra le FPGA) resta finché la corsa nuova non lo riscrive.
+@@ -343,16 +355,17 @@ def _fronte(a):
+     nome_fnx, f, uscita, lav, F, o, tieni_stato, osserva, divisione, processi, detto = a
+     if f is None:
+         with open(nome_fnx, encoding='utf-8') as h:
+-            f = fnx.leggi_testo(h.read())
++            f = fnx.leggi_testo(h.read(), images=True)
+     tolti = []
+     try:
+         if not tieni_stato:
+-            prima = len(f.nodi), len(f.regs), len(f.mems)
+-            f, tolti = morti.togli(f, osserva)
+-            detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {len(f.mems)}')
++            memorie = lambda f: len(f.take_images()[0].mems)
++            prima = len(f.nodi), len(f.regs), memorie(f)
++            f, tolti = togli_morti(f, osserva)
++            detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {memorie(f)}')
+         with open(uscita + '.tolti.txt', 'w', encoding='utf-8') as h:
+             h.write(''.join(n + '\n' for n in tolti))
+-        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits)
++        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits, images=True)
+     except (morti.ErroreMorti, fronte.ErroreFronte, PR.ErroreProcesso) as e:
+         return e
+     if fr.divisione is not None:
+@@ -368,7 +381,7 @@ def _fronte(a):
+         h.write(fr.chip.testo())
+     with open(os.path.join(lav, 'stati.json'), 'w', encoding='utf-8') as h:
+         json.dump(fr.stati, h)
+-    return fr.stati, fr.info, vive, len(tolti)
++    return fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture)
+ 
+ 
+ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
+@@ -382,7 +395,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+                                   lambda _a: 'divisione fra le FPGA')
+         if isinstance(r, Exception):
+             raise r
+-        stati, info_f, vive, tolti = r
++        stati, info_f, vive, tolti, (images, derivati, di, letture) = r
+         detto(f'fronte: parole lette {info_f["lette"]}, non lette {info_f["non_lette"]}, caselle {info_f["caselle"]}; {time.time() - t0:.0f} s')
+ 
+         def some_candidates(some, level):
+@@ -416,6 +429,8 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+                 parti[p], sends[p] = x['parte'], x['sends']
+                 words.update(words_of(parti[p]))
+             doc, prog = documento.unisci(parti, F, stati)
++            doc = program_images.attach(doc, images, derivati)
++            program_images.check(doc, di, images, letture)
+             fatti = [x and (x['p'], x['vcpl']) for x in parti]
+             del parti
+             unito = os.path.join(lav, 'unito.pkl')
+@@ -442,7 +457,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+         detto(f'controllo del programma finito: 0 errori, {sum(c["istruzioni"] for c in conti.values())} istruzioni, {time.time() - t1:.0f} s')
+         for x in warnings:
+             detto(x)
+-        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
++        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)
+         with open(uscita + '.batches.json', 'w', encoding='utf-8') as h:
+             json.dump(exchange, h)
+         rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti,
+diff --git a/lab/rtl-fpga/compilatore-v4/coverage_check.py b/lab/rtl-fpga/compilatore-v4/coverage_check.py
+index f8a58566d68b3d186b8e3d6c22d156cc100d82f8..2c8c0368cf5695a4debaca143e926e87837250cc 100644
+--- a/lab/rtl-fpga/compilatore-v4/coverage_check.py
++++ b/lab/rtl-fpga/compilatore-v4/coverage_check.py
+@@ -912,7 +912,7 @@ def _tests(module):
+     if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
+         for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('own memories', P.own_memories), ('second partition', P.second_partition), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
+             yield name, once(f)
+-    for name, f in (('mano', P.a_mano), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document),  ('moves', P.moves),
++    for name, f in (('mano', P.a_mano), ('images', P.first_contents), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('old files', P.old_files), ('malformed', P.malformed_document),  ('moves', P.moves),
+                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
+         yield name, once(f)
+     for n in fixed[50:]:
+diff --git a/lab/rtl-fpga/compilatore-v4/documento.py b/lab/rtl-fpga/compilatore-v4/documento.py
+index ee3e13cf1957301c309ca0bfe9475ce6fcf09854..119e3e17c1caee2c0dca7b661ea1d99244598f6e 100644
+--- a/lab/rtl-fpga/compilatore-v4/documento.py
++++ b/lab/rtl-fpga/compilatore-v4/documento.py
+@@ -112,6 +112,8 @@ def unisci(parti, F, stati):
+ 
+ def da_sola(q, stati):
+     """la FPGA q come un chip a sé: le parole che arrivano sono ingressi `x:REGISTRO`, le caselle non vanno a nessuno."""
++    if q.get('images'):
++        raise CF.ErroreCompilaFpga(f'una FPGA da sola non porta il contenuto iniziale delle memorie (immagine): {q["images"]}')
+     q = dict(q, p=0)
+ 
+     def z(posti):
+diff --git a/lab/rtl-fpga/compilatore-v4/fronte.py b/lab/rtl-fpga/compilatore-v4/fronte.py
+index 7a57d9440115b9210a8e0f139c56578abcb46b88..6496c1012e56e6bc4204d77c6a933cfe464158df 100644
+--- a/lab/rtl-fpga/compilatore-v4/fronte.py
++++ b/lab/rtl-fpga/compilatore-v4/fronte.py
+@@ -15,6 +15,7 @@ import pickle
+ 
+ import percorsi  # noqa: F401
+ import anticipa as ANT
++import derived
+ import bilancia
+ import catene_mux
+ import compila_fpga as CF
+@@ -40,11 +41,13 @@ class Fpga:
+     def __init__(self, p, W, esterni):
+         self.p, self.W, self.esterni = p, W, esterni
+         self.esporta, self.arrivi, self.non_lette = {}, {}, []
++        self.images = []                                                   # le memorie con un contenuto iniziale, che W non porta
+ 
+ 
+ class Fronte:
+     def __init__(self):
+         self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = 1, [], {}, None, [], {}
++        self.images, self.letture, self.derivati, self.di = {}, {}, [], None    # contenuto delle memorie, letture anticipate, come rifarle, il FNX-IR da cui sono prese
+         self.chip = None                                                   # il FNX-IR che si divide: con i registri delle letture anticipate
+ 
+ 
+@@ -222,18 +225,34 @@ def _spread(groups, free, F, fits, ceiling, stay, wide):
+     return where
+ 
+ 
+-def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+-    """divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
++def con_contenuto(r):
++    """il contenuto delle memorie nei circuiti che escono di qui (chip e pezzi), sempre `fixed`: hanno già registri calcolati dal contenuto."""
++    fisse = {n: x.fixed() for n, x in r.images.items()}
++
++    def metti(h):
++        return h and h.with_images({d['nome']: fisse[d['nome']] for d in h.mems.values() if d['nome'] in fisse})
++    r.chip, r.pezzi = metti(r.chip), [metti(h) for h in r.pezzi]
++    for q in r.fpga:
++        if q is not None:
++            q.images = [d['nome'] for d in q.W.memorie.values() if d['nome'] in fisse]
++
++
++def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False):
++    """images=True: chi chiama sa che f può avere il contenuto iniziale delle memorie, e lo rimette nel programma (`r.images`, `r.derivati`).
++    divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
+     cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
+     fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
+     r = Fronte()
+     r.F = F
++    if images:
++        f, r.images = f.take_images()                                          # i passi lavorano sul circuito senza contenuto; `con_contenuto` lo rimette
+     f, r.info['catene'] = catene_mux.catene_mux(f)
+     if F == 1:
+         r.pezzi, r.chip = [f], f
+         r.stati = {x['nome']: (x['larghezza'], x['init'], 0) for x in f.regs.values()}
+         r.fpga = [Fpga(0, _parole_scritte(f), [])]
+         r.info.update(lette=0, non_lette=0, caselle=[0])
++        con_contenuto(r)
+         return r
+     nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(CF.COPIA)]
+     if nomi_x:
+@@ -264,7 +283,8 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+     nome_d = {n: i for i, n in letture.items()}
+     id_d = {x['nome']: i for i, x in g.regs.items()}
+     tagliate = [nome_d[n] for n in nome_d if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
+-    g, letture = ANT.anticipa(f, solo=tagliate)
++    g, letture = ANT.anticipa(f, solo=tagliate, images=r.images)
++    r.di, r.letture, r.derivati = f, letture, derived.cones(f, letture) if r.images else []       # a big chip has thousands of cones
+     d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
+     pezzi, r.chip = [CF.pezzo(g, d, p) for p in range(F)], g
+     r.stati = {x['nome']: (x['larghezza'], x['init'], d.fpga_reg[i]) for i, x in g.regs.items()}
+@@ -285,6 +305,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
+         Ws = {p: _parole_scritte(r.pezzi[p]) for p in vive}
+     r.fpga = [Fpga(p, Ws[p], pezzi[p][1]) if p in Ws else None for p in range(F)]
+     _caselle(r, g, tieni_parole)
++    con_contenuto(r)
+     return r
+ 
+ 
+diff --git a/lab/rtl-fpga/compilatore-v4/mutants.txt b/lab/rtl-fpga/compilatore-v4/mutants.txt
+index 6121332e57b49cffc68fc4fd79afa39a536058bf..4a59d337d3efe616b2704c654b05e75a444be4ef 100644
+--- a/lab/rtl-fpga/compilatore-v4/mutants.txt
++++ b/lab/rtl-fpga/compilatore-v4/mutants.txt
+@@ -127,8 +127,8 @@ controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r
+ # Never gets there: defaults of internal arguments. The command line passes them all, and `opzioni` checks its defaults.
+ dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False):
+ dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False): #2
+-fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+-fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
++fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False):
++fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False):
+ registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+ registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+ registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+@@ -221,7 +221,7 @@ documento | parte | constant + 1 | 0 | if max(uso.values(), default=0) > W_core:
+ # Same result: a default that every caller overrides, or the same value computed again.
+ fronte | prepara | without argument alfa | DF.dividi_fpga(h, F, alfa=alfa) | tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))
+ compila4 | compila | without the last argument | controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab) | errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
+-compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
++compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)
+ controlla4 | atteso | constant + 1 | 0 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+ controlla4 | atteso | constant + 1 | 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
+ controlla4 | controlla | line removed | tab = tab or ISA.leggi_tabella()
+@@ -312,6 +312,7 @@ registri4 | _scansione | without argument key | sorted(vite, key=lambda v: (v[0]
+ fronte | Fronte.__init__ | line removed | self.chip = None
+ 
+ # Same result: the value is overwritten before it is read.
++fronte | Fpga.__init__ | line removed | self.images = []
+ fronte | Fronte.__init__ | constant + 1 | 1 | self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = (1, [], {}, None, [], {})
+ 
+ # Same result: these are the only errors that a moved tree can give.
+@@ -382,7 +383,7 @@ fronte | prepara | if always | other | if other:
+ fronte | prepara | if always | other | if other: #2
+ 
+ # Same result: a default for the tests, which never have memories that do not fit; the compiler always passes its own.
+-fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
++fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False):
+ 
+ # Same result: how many processes, by default; `processi` checks the numbers that the command line passes.
+ compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
+@@ -475,3 +476,9 @@ check_batches | _own_pace | constant + 1 | 1 | for n in range(2, len(vcpls) + 1)
+ # Vcycle, which these changes do not touch, and an earlier step can only empty a queue sooner: the largest number stays that of the first Vcycle.
+ check_batches | collection | Mult: only the left side | k * period | free = max(free + 1, r + k * period)
+ check_batches | collection | Add -> Sub | r + k * period | free = max(free + 1, r + k * period)
++
++# Same result, slower: without images nobody reads the circuit that comes back, which is large.
++compila4 | _fronte | always the first | fr.di if fr.images else None | return (fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture))
++
++# Same result, slower and with more memory: without images nobody reads the cones, and `program_images.attach` gives back the document as it is.
++fronte | prepara | always the first | derived.cones(f, letture) if r.images else [] | r.di, r.letture, r.derivati = (f, letture, derived.cones(f, letture) if r.images else [])
+diff --git a/lab/rtl-fpga/compilatore-v4/prove.py b/lab/rtl-fpga/compilatore-v4/prove.py
+index ebd5009a32ce9995169a2aa90249ec85e189edc6..c2f735e03d17d0c0a79310852e0d63661982b0db 100644
+--- a/lab/rtl-fpga/compilatore-v4/prove.py
++++ b/lab/rtl-fpga/compilatore-v4/prove.py
+@@ -45,8 +45,10 @@ from legalizza import CAMPI_REG  # noqa: E402
+ import dividi4  # noqa: E402
+ import documento  # noqa: E402
+ import fronte  # noqa: E402
++import images as IMAGES  # noqa: E402
+ import morti  # noqa: E402
+ import processi as PR  # noqa: E402
++import program_images  # noqa: E402
+ import registri as RG  # noqa: E402
+ import registri4  # noqa: E402
+ import tempi  # noqa: E402
+@@ -401,6 +403,102 @@ def a_mano():
+     return conta
+ 
+ 
++def chip_with_images():
++    """two memories with a first content, the second read at an address that the first gives; one without; one with a content that no output needs"""
++    f = fnx.Fnx()
++    f.nome, f.clock = 'images', 'clk'
++    write = f.ingresso('write', 1)
++    at = f.registro('at', 2, 1)
++    f.prossimo(at, f.op('add', 2, [at, f.op('const', 2, [], [1])]))
++    rom, plain, unused, book = (f.memoria(n, w, 4, n) for n, w in (('rom', 40), ('plain', 40), ('unused', 8), ('book', 16)))
++    word = f.op('memr', 40, [rom, at])
++    page = f.op('memr', 16, [book, f.op('extract', 2, [word], [32])])
++    f.scrivi(rom, write, at, f.op('memr', 40, [plain, at]))
++    f.scrivi(plain, write, at, word)
++    f.scrivi(book, write, at, f.op('extract', 16, [word], [0]))
++    f.scrivi(unused, write, at, f.op('const', 8, [], [7]))
++    total = f.registro('total', 40, 5)
++    f.prossimo(total, f.op('add', 40, [total, word]))
++    last = f.registro('last', 16, 9)
++    f.prossimo(last, f.op('xor', 16, [last, page]))
++    f.uscita('total', total)
++    f.uscita('last', last)
++    f = fnx.leggi_testo(f.testo())
++    return f.with_images({'rom': IMAGES.Image({0: 68, 1: 3 << 32 | 51, 3: 1 << 32 | 17}, True), 'unused': IMAGES.Image({1: 1}, False),
++                          'book': IMAGES.Image({1: 0x1111, 3: 0x3333}, False)})
++
++
++def first_contents(_s=0):
++    """P2, memories that start from a content: in the program, in the circuits that are written, in memory and on disk; and who cannot carry it stops."""
++    conta, f = collections.Counter(), chip_with_images()
++
++    def want(ok, what):
++        conta['uguali' if ok else 'SBAGLIATO'] += 1
++        if not ok:
++            conta[what] += 1
++
++    def refused(fun, what, error, text):
++        try:
++            fun()
++        except error as e:
++            return want(text in str(e), f'{what}: {e}')
++        want(False, f'{what}: accepted')
++    early = alone = empty = 0
++    for s in range(12):
++        F = (1, 2, 2, 4)[s % 4]
++        watch, alive = (('unused',), ['rom', 'unused', 'book']) if s % 3 == 0 else ((), ['rom', 'book'])
++        kw = dict(osserva=watch, divisione=(lambda g, F=F, s=s: DF.dividi_fpga(g, F, a_caso=random.Random(s))) if F > 1 else None)
++        o = C.Opzioni(2, 2, 1, (1,), exchange=(0, 1, 100)[s // 4])                # with batches (batches.py) the contents go by the same road
++        doc, prog, info = C.compila(f, F, o, **kw)
++        r = info['fronte']
++        want(doc['isa'] == 102 and sorted(doc['immagini']) == sorted(alive) and doc['loadable'] == ['rom'], f'{s}: contents in the program')
++        want([d['registro'] for d in doc['derivati']] == list(r.letture.values()), f'{s}: early reads in the program')
++        early += len(r.letture)
++        want(esegui_programma(f, modello_rif.Programma(doc, prog, TAB, images=True), 12, s, python=True, tolti=info['tolti']) is None, f'{s}: not the interpreter')
++        want(info['tolti'] == ([] if watch else ['unused']), f'{s}: removed {info["tolti"]}')
++        written = {n for g in [r.chip] for n, x in g.take_images()[1].items() if not x.loadable}
++        want(written == set(alive), f'{s}: contents in the divided chip')
++        for q, g, x in zip(r.fpga, r.pezzi, info['parti']):
++            if q is None:
++                empty += 1
++                continue
++            g, images = g.take_images()
++            here = [d['nome'] for d in g.mems.values() if d['nome'] in alive]
++            want(list(images) == here and not any(i.loadable for i in images.values()) and sorted(q.images) == sorted(here), f'{s}: contents in piece {q.p}')
++            if here:
++                alone += 1
++                refused(lambda x=x: documento.da_sola(x, r.stati), f'{s}: an FPGA alone', CF.ErroreCompilaFpga, 'non porta il contenuto')
++            elif F > 1:
++                documento.da_sola(x, r.stati)
++        with tempfile.TemporaryDirectory() as d:
++            u = os.path.join(d, 'x')
++
++            def say(x, u=u):                                      # some lines come from another process
++                with open(u + '.said', 'a', encoding='utf-8') as h:
++                    h.write(x + '\n')
++            with open(u + '.fnx', 'w', encoding='utf-8') as h:
++                h.write(f.testo())
++            on_disk = C.compila_su_disco(u + '.fnx', u, F, o, processi=1 + s % 2, detto=say, **kw)
++            want(on_disk[:2] == (doc, prog), f'{s}: on disk another program')
++            with open(u + '.said', encoding='utf-8') as h:
++                want(f'memorie 4 -> {len(alive) + 1}\n' in h.read(), f'{s}: memories removed, on the screen')
++            p = modello_rif.Programma.da_file(u, images=True)
++            want(esegui_programma(f, p, 12, s, tolti=info['tolti']) is None, f'{s}: the file is not the interpreter')
++            with open(u + '.lavoro/chip.fnx', encoding='utf-8') as h:
++                want(h.read() == r.chip.testo(), f'{s}: chip.fnx')
++            real = program_images.attach
++            program_images.attach = lambda doc, _images, _derived: doc
++            try:
++                for name, route in (('in memory', lambda: C.compila(f, F, o, **kw)), ('on disk', lambda: C.compila_su_disco(u + '.fnx', u, F, o, detto=say, **kw))):
++                    refused(route, f'{s}: contents lost {name}', program_images.ImagesError, 'images lost')
++            finally:
++                program_images.attach = real
++            want(not os.path.exists(u + '.fnxp.json'), f'{s}: a program without its contents is left on disk')
++    refused(lambda: fronte.prepara(f, 1), 'front without `images`', fnx.ErroreFnx, 'immagin')
++    want(early and alone and empty, f'nothing to look at: {early} early reads, {alone} FPGAs with contents, {empty} empty')
++    return conta
++
++
+ def circuito_grande(r, memorie=0):
+     """150-300 operazioni in catene lunghe e diverse: una parte serve all'altra FPGA, una parte no. Di serie senza memorie."""
+     f = fnx.Fnx()
+@@ -2655,11 +2753,11 @@ GUASTI = [                                                    # (nome, regola de
+     ('su disco solo il primo seme', '3.7', testo(C, 'for s in o.semi for passi in o.passi for p in some]', 'for s in o.semi[:1] for passi in o.passi for p in some]'), disco_uno),
+     ('su disco lo spostamento non si tiene', '3.8', testo(C, "            nuovo = some[0] if some else None\n", "            nuovo = dict(r) if some else None\n"), disco_uno),
+     ('il programma vecchio resta', '3.9', testo(C, '            os.remove(n)\n', '            pass\n'), disco_uno),
+-    ('il chip si compila con lo stato morto, ma si dice tolto', '3.1', testo(C, 'f, tolti = morti.togli(f, osserva)\n    fr =', '_f, tolti = morti.togli(f, osserva)\n    fr ='), caso_uno),
++    ('il chip si compila con lo stato morto, ma si dice tolto', '3.1', testo(C, 'f, tolti = togli_morti(f, osserva)\n    fr =', '_f, tolti = togli_morti(f, osserva)\n    fr ='), caso_uno),
+     ('i nomi tolti non sono tutti scritti', '3.1', testo(C, "for n in tolti))", "for n in tolti[:1]))"), opzioni),
+     ('divisione accettata per un altro numero di FPGA', '3', testo(fronte, "if x['F'] != F:", 'if False:'), opzioni),
+     ('un ingresso con il nome di una copia fra FPGA è accettato', '3.2', testo(fronte, '    if nomi_x:\n', '    if False:\n'), lambda _s: limiti()),
+-    ('restano anche le letture anticipate che non servono', '3.2', testo(fronte, 'g, letture = ANT.anticipa(f, solo=tagliate)', 'pass'), caso_uno),
++    ('restano anche le letture anticipate che non servono', '3.2', testo(fronte, 'g, letture = ANT.anticipa(f, solo=tagliate, images=r.images)', 'pass'), caso_uno),
+     ('nelle copie manca il posto del padrone', '3.3', testo(documento, '[ws.get(j, y) for j, y in', '[ws.get(j, [0, 0, 0]) for j, y in')),
+     ('senza memorie N conta', '3.4', testo(dividi4, 'if N > 1 and W.memorie:\n        pezzo', 'if N > 1:\n        pezzo'), lambda _s: limiti()),
+     ('con le memorie, meno di N core si accettano', '3.4', testo(dividi4, 'M = k // N\n', 'M = max(1, k // N)\n'), lambda _s: limiti()),
+@@ -2761,8 +2859,8 @@ GUASTI = [                                                    # (nome, regola de
+     ('candidates are not written to disk', '3.7', testo(C, "        if 'errore' not in r:\n            with open(os.path.join(cartella, nome), 'wb')", "        if 'errore' not in r and da is not None:\n            with open(os.path.join(cartella, nome), 'wb')"), disco_uno),
+     ('ISA version 1 in the document', '3.9', testo(documento, "doc = {'isa': 2,", "doc = {'isa': 1,"), caso_uno),
+     ('always Rn 256 in the document', '3.9', testo(documento, "'Rn': Rn, 'L': L, 'W'", "'Rn': 256, 'L': L, 'W'"), caso_uno),
+-    ('the program is not written', '3.9', testo(C, '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n', ''), disco_uno),
+-    ('programma scritto prima del controllo', '3.9', testo(C, '        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto(', '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto('), disco_ferma),
++    ('the program is not written', '3.9', testo(C, '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)\n', ''), disco_uno),
++    ('programma scritto prima del controllo', '3.9', testo(C, '        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto(', '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)\n        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto('), disco_ferma),
+     ('F 1: with two steps the partition differs from today', '3.4', testo(dividi4, '    if not urg:\n', '    eps *= 1.2 if passi == 2 and not urg else 1\n    if not urg:\n'), uguale_uno),
+     ('idle memories counted in entries instead of words', '3.4', testo(dividi4, '            sole[m] = p\n', "            sole[m] = d['P']\n"), lambda _s: limiti()),
+     ('removed memories are not written in the file', '3.1', testo(C, "        with open(uscita + '.tolti.txt'", "        tolti = [n for n in tolti if n[0] != 'm']\n        with open(uscita + '.tolti.txt'"), disco_uno),
+@@ -2823,7 +2921,7 @@ GUASTI = [                                                    # (nome, regola de
+     ('memories that find no other FPGA: the compiler stops', '3.2', testo(fronte, '            if other:\n                d = DF', '            if not other:\n                raise ErroreFronte("no")\n            if other:\n                d = DF'), split_memories),
+     ('second try: not on the command line', '3.4', testo(C, 'for r in compila_una(q, o, seme, passi, tab, level)]', 'for r in compila_una(q, o, seme, passi, tab, False)]'), disk_again),
+     ('second arrangement: the first ceiling is the average', '3.4', testo(dividi4, 'busy, o8.TOLLERANZA_ISTR * sum(g.pesi) / k)', 'busy, sum(g.pesi) / k)'), ceilings),
+-    ('memories not moved between FPGAs, on the command line', '3.2', testo(C, 'processi=processi, detto=detto, fits=o.fits)', 'processi=processi, detto=detto)'), disk_again),
++    ('memories not moved between FPGAs, on the command line', '3.2', testo(C, 'processi=processi, detto=detto, fits=o.fits, images=True)', 'processi=processi, detto=detto, images=True)'), disk_again),
+     ('memories moved between FPGAs: those of more than 16,384 words not first', '3.2', testo(fronte, '(max(x[0]) <= wide, -sum(x[0]))', '-sum(x[0])'), sure_splits),
+     ('memories moved between FPGAs: the biggest memory first, not the biggest group', '3.2', testo(fronte, '(max(x[0]) <= wide, -sum(x[0]))', '-max(x[0])'), sure_splits),
+     ('memories moved between FPGAs: only the searches where they stay if they can', '3.2', testo(fronte, '((WIDE, True), (WIDE, False), (math.inf, True), (math.inf, False))', '((WIDE, True), (math.inf, True))'), sure_splits),
+@@ -2852,8 +2950,8 @@ GUASTI = [                                                    # (nome, regola de
+     ('second arrangement: it gives up without saying so', '3.4', testo(dividi4, 'return None, bool(where)', 'return None, False'), memory_packing),
+     ('trees moved on two FPGAs at most', '3.8', testo(C, '        if p in provate:', '        if p in provate or len(provate) == 2:'), nei_semi(caso_uno, 1217)),
+     ('on disk with more processes the errors of an FPGA are lost', '3.9', testo(C, 'if e:\n                    errori[p]', 'if e and processi == 1:\n                    errori[p]'), disco_ferma),
+-    ('a malformed document is written', '3.9', testo(C, '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n',
+-     "        with __import__('unittest.mock').mock.patch.object(modello_rif, 'Programma'):\n            modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n"), malformed_document),
++    ('a malformed document is written', '3.9', testo(C, '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)\n',
++     "        with __import__('unittest.mock').mock.patch.object(modello_rif, 'Programma'):\n            modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)\n"), malformed_document),
+     ('from the second round on, a network full of copies is delayed', '3.6', testo(registri4, 'if solo_rete and copie < Rn and', 'if solo_rete and (copie < Rn or passo > 1) and'), riparto_uno),
+ ]
+ 
+@@ -2960,6 +3058,9 @@ def main():
+         c = a_mano()
+         print('P2, caso a mano:', dict(+c))
+         male += ['mano'] * bool(c['SBAGLIATO'])
++        c = first_contents()
++        print('P2, first contents of the memories:', dict(+c))
++        male += ['first contents'] * bool(c['SBAGLIATO'])
+         c = killed_process()
+         print('P2, killed process:', dict(+c))
+         male += ['killed process'] * bool(c['SBAGLIATO'])
+diff --git a/lab/rtl-fpga/compilatore-v4/rules_batches.txt b/lab/rtl-fpga/compilatore-v4/rules_batches.txt
+index 953a8d3c06d81e70f3560addd4280f4a7b98f124..f8f8c92f00103a8021ffaae433c10adbde23c1be 100644
+--- a/lab/rtl-fpga/compilatore-v4/rules_batches.txt
++++ b/lab/rtl-fpga/compilatore-v4/rules_batches.txt
+@@ -154,5 +154,5 @@
+ [faults] the limits of the v4 core only warn; the limits stop the program of today too
+ > I limiti del solo core v4 (righe, passi, code) **avvisano e basta** con X = 0, perché il programma di oggi non li ha.
+ 
+-[faults] beyond the limits of the v4 core, the program of today is not tried; the same, on disk; an error of the batches gives way to the program of today; any other error gives way to the program of today; the program tried instead is not that of today
++[faults] beyond the limits of the v4 core, the program of today is not tried; the same, on disk; an error of the batches gives way to the program of today; any other error gives way to the program of today; the program tried instead is not that of today; the program of today without the first contents of the memories; the program of today without the first contents of the memories, on disk
+ > Con X > 0, se il programma scelto supera solo questi limiti, prima di rifiutare si prova quello che uscirebbe con X = 0.
+diff --git a/lab/rtl-fpga/compilatore-v4/test_batches.py b/lab/rtl-fpga/compilatore-v4/test_batches.py
+index 77ea1aa7c333d096b010862eb1f746d641d050e0..731c2c35a85aa88702a09736a1ef3c64ccf3952b 100644
+--- a/lab/rtl-fpga/compilatore-v4/test_batches.py
++++ b/lab/rtl-fpga/compilatore-v4/test_batches.py
+@@ -290,6 +290,17 @@ def awkward(_s=0):
+             good = not isinstance(x, str) and (x[:2] == today[:2]) == (what == 'the program of today')
+         look(f'X {X}: {what}', good and same and len(tried) == 2 * (what != 'as chosen'))
+     look('the limits of the v4 core', CB.LIMITS == kinds('limits'))
++    # the same chip with a memory that does not start from 0: the program of today must have its contents too
++    f = ring(100, 8, fixed)
++    rom, q = f.memoria('rom', 16, 16, 'rom'), f.registro('q', 16, 0)
++    f.prossimo(q, f.op('memr', 16, [rom, f.op('extract', 4, [next(iter(f.regs))], [0])]))
++    f.uscita('q', q)
++    f = P.fnx.leggi_testo(f.testo()).with_images({'rom': P.IMAGES.Image({i: 0x1000 + i for i in range(16)}, True)})
++    kw['divisione'] = lambda g: P.DF.dividi_fpga(g, 8, fissa=collections.defaultdict(lambda: 3, fixed))
++    o.exchange = 13
++    x, tried, same = both(f, 8, o, kw)
++    good = not isinstance(x, str) and same and len(tried) == 2 and list(x[0]['immagini']) == ['rom']
++    look('the program of today, with first contents', good and P.esegui_programma(f, P.modello_rif.Programma(*x[:2], P.TAB, images=True), 8, 1) is None)
+     return count
+ 
+ 
+@@ -885,6 +896,11 @@ def every_error(s):
+     return count
+ 
+ 
++# where the first contents of the memories are put in the program (../fase2/compilatore/program_images.py)
++CONTENTS = '        doc = program_images.attach(doc, fr.images, fr.derivati)\n        program_images.check(doc, fr.di, fr.images, fr.letture)\n'
++CONTENTS_ON_DISK = '            doc = program_images.attach(doc, images, derivati)\n            program_images.check(doc, di, images, letture)\n'
++
++
+ def put(module, old, new):
+     """a fault: one line of the code changed."""
+     return P.testo(module, old, new)
+@@ -955,6 +971,8 @@ FAULTS = [                                                    # (name, rule of t
+     ('the second arrangement covers the files of the first', '2.4', put(C, '''{"-again" if r.get("again") else ""}''', ''), awkward),
+     ('beyond the limits of the v4 core, the program of today is not tried', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n            break\n        detto', 'if True:\n            break\n        detto'), awkward),
+     ('the same, on disk', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n                break', 'if True:\n                break'), awkward),
++    ('the program of today without the first contents of the memories', '2.8', put(C, CONTENTS, '        if not only_today:\n' + CONTENTS.replace('        ', ' ' * 12)), awkward),
++    ('the program of today without the first contents of the memories, on disk', '2.8', put(C, CONTENTS_ON_DISK, '            if not only_today:\n' + CONTENTS_ON_DISK.replace(' ' * 12, ' ' * 16)), awkward),
+     ('a cost with any number of digits', '2.5', put(C, ' and row_cost.denominator <= 10**9', ''), command),
+     ('without --exchange, errors of the batches do not stop', '2.8', put(C, "    return x, *check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)", "    e, *more = check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)\n    return x, e if o.exchange else {}, *more"), stopped),
+     ('an error of the batches gives way to the program of today', '2.8', put(C, " and check_batches.LIMITS.issuperset(errori['batches'])", ''), stopped),
+diff --git a/lab/rtl-fpga/fase2/compilatore/anticipa.py b/lab/rtl-fpga/fase2/compilatore/anticipa.py
+index 90267d498bf65065bf6ad8a98db54386c27d024d..03e1def6d934c4ffb82988166939a53685195058 100644
+--- a/lab/rtl-fpga/fase2/compilatore/anticipa.py
++++ b/lab/rtl-fpga/fase2/compilatore/anticipa.py
+@@ -10,7 +10,10 @@ suo D (catene di memorie). La copia di ogni operazione si fa una volta sola e se
+ di larghezza diversa si estendono con zeri; la costante della profondità e A* sono larghi quanto serve a contenerla.
+ Ogni uso di `d` diventa un uso di `D`. La prova è `test/test_anticipa.py` (interprete della fase 1).
+ 
+-anticipa(f, solo=None) -> (g, letture) con g il FNX-IR nuovo e letture = {id della lettura in f: nome del registro D
++Con `images` ({nome della memoria: Image}, il contenuto tolto da f all'ingresso del compilatore) il valore iniziale di D è la parola che
++l'indirizzo iniziale legge lì: 0 se è fuori dalla memoria. Come rifarlo con un altro contenuto lo dice `derived.cones(f, letture)`.
++
++anticipa(f, solo=None, images=None) -> (g, letture) con g il FNX-IR nuovo e letture = {id della lettura in f: nome del registro D
+ in g}. Con `solo` (FRA-FPGA.md X1 voce B) si anticipano solo quelle letture e le letture nella catena dei loro
+ indirizzi (servono al loro A*); le altre restano `memr`.
+ """
+@@ -19,6 +22,7 @@ import sys
+ 
+ QUI = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
++import derived  # noqa: E402
+ import fnx  # noqa: E402
+ 
+ PREFISSO = 'anticipa/'
+@@ -70,7 +74,15 @@ def catena(f, letture):
+     return tutte
+ 
+ 
+-def anticipa(f, solo=None):
++def iniziali(f, nomi, images):
++    """{nome di D: valore iniziale}, dal contenuto delle memorie e dai valori iniziali dei registri."""
++    regs = {d['nome']: d['init'] for d in f.regs.values()}
++    larghezze = {d['nome']: d['larghezza'] for d in f.regs.values()}
++    larghezze.update({n: f.nodi[i][1] for i, n in nomi.items()})
++    return derived.values(derived.cones(f, nomi), regs, larghezze, lambda m, a: images[m].words.get(a, 0) if m in images else 0)
++
++
++def anticipa(f, solo=None, images=None):
+     ant = anticipabili(f)
+     if solo is not None:
+         scelte = catena(f, set(solo) & set(ant))
+@@ -90,6 +102,10 @@ def anticipa(f, solo=None):
+             nome += '_'
+         nomi[i] = nome
+         mp[i] = g.registro(nome, f.nodi[i][1], 0, True)
++    if images:
++        valori = iniziali(f, nomi, images)
++        for i in ant:
++            g.regs[mp[i]]['init'] = valori[nomi[i]]
+     for i, d in f.mems.items():
+         mp[i] = g.memoria(d['nome'], d['larghezza'], d['profondita'], d['vnome'])
+     for i, (op, w, args, interi) in f.nodi.items():
+diff --git a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
+index bfec7794451d009f62a010d169537c185d5899bd..05db48634add0c3a6b5bcd15206559a9f5defe07 100644
+--- a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
++++ b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
+@@ -38,6 +38,8 @@ import dividi_fpga as DF  # noqa: E402
+ import fnx  # noqa: E402
+ import isa as ISA  # noqa: E402
+ import legalizza  # noqa: E402
++import derived  # noqa: E402
++import program_images  # noqa: E402
+ 
+ COPIA = 'x:'                 # prefisso degli ingressi che portano un registro di un'altra FPGA
+ 
+@@ -194,11 +196,16 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+                  lut=True, bil=True, divisione=None, solo_tagliate=True, catene=True, sposta=True):
+     """divisione: una funzione g -> DivisioneFpga (le prove dividono anche a caso) o una DivisioneFpga già fatta sul
+     FNX-IR con TUTTE le letture anticipate dopo le catene: `anticipa.anticipa(catene_mux.catene_mux(f)[0])` (con
+-    catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta)."""
++    catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta).
++    Con memorie che hanno un contenuto iniziale va bene solo la funzione: l'impronta dipende dal contenuto."""
+     tab = tab or ISA.leggi_tabella()
++    f, images = f.take_images()                              # il contenuto delle memorie torna nel documento alla fine
+     if F == 1:
+-        return compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
+-                               sposta=sposta)
++        doc, prog, info = compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
++                                          sposta=sposta)
++        doc = program_images.attach(doc, images, [])
++        program_images.check(doc, f, images, {})
++        return doc, prog, info
+     nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(COPIA)]
+     if nomi_x:
+         raise ErroreCompilaFpga(f'ingressi del chip con il prefisso {COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
+@@ -207,7 +214,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+     info_catene = {'catene': 0, 'mux': 0, 'piu_lunga': 0}
+     if catene:
+         f, info_catene = catene_mux.catene_mux(f)
+-    g, letture = ANT.anticipa(f)
++    g, letture = ANT.anticipa(f, images=images)
+     t1 = time.time()
+     if divisione is None:
+         d = DF.dividi_fpga(g, F, alfa=alfa)
+@@ -225,7 +232,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+         id_d = {r['nome']: i for i, r in g.regs.items()}
+         tagliate = [nome_d[n] for n in nome_d
+                     if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
+-        g, letture = ANT.anticipa(f, solo=tagliate)
++        g, letture = ANT.anticipa(f, solo=tagliate, images=images)
+         d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
+     t2 = time.time()
+     pezzi = [pezzo(g, d, p) for p in range(F)]
+@@ -276,6 +283,8 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+     spostate = sposta_piu_lente(Ws, risultati, k, L, tab, lut) if sposta else []
+     t3 = time.time()
+     doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
++    doc = program_images.attach(doc, images, derived.cones(f, letture) if images else [])
++    program_images.check(doc, f, images, letture)
+     coppie = collections.Counter()
+     for (o, s), dest in scambi.items():
+         for p in {x[0] for x in dest}:
+@@ -291,5 +300,5 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+             'sposta': spostate,
+             'riparto_registri': {p: r[2]['riparto_registri'] for p, r in enumerate(risultati)
+                                  if r and 'riparto_registri' in r[2]},     # REGISTRI.md §2 punto 8
+-            'fnx': g}                                       # il FNX-IR compilato (letture anticipate), riferimento delle prove
++            'fnx': g.with_images({n: x.fixed() for n, x in images.items()})}     # il FNX-IR compilato (letture anticipate), riferimento delle prove
+     return doc, prog, info
+diff --git a/lab/rtl-fpga/fase2/compilatore/program_images.py b/lab/rtl-fpga/fase2/compilatore/program_images.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1ff10bb4f7c2dd60d7c6591db7739cf198643bd
+--- /dev/null
++++ b/lab/rtl-fpga/fase2/compilatore/program_images.py
+@@ -0,0 +1,56 @@
++"""The first contents of the memories through the compiler (docs/rtl-fpga/memory-images/PIANO.md, section 3).
++
++At the entry `f.take_images()` takes the contents off the circuit, so the passes in between work on a circuit that has none; at the exit `attach` puts them in
++the document of the program, whose version becomes the one with images. `check` looks at the finished document again, from the circuit, without anything
++that `attach` and `anticipa` have worked out. A circuit without images gives the document of before, untouched."""
++import images as IMAGES
++from ops import OPS, maschera
++
++
++class ImagesError(Exception):
++    pass
++
++
++def attach(doc, images, derived):
++    """images: {memory: Image} of the source circuit; a memory that the compiler has taken away takes its image with it. derived: `derivati`"""
++    images = {n: x for n, x in images.items() if n in doc['memorie']}
++    if not images:
++        return doc
++    return dict(doc, isa=doc['isa'] + 100, immagini={n: IMAGES.to_document(x) for n, x in images.items()}, derivati=derived,
++                loadable=[n for n, x in images.items() if x.loadable])
++
++
++def check(doc, f, images, reads):
++    """f, images: the circuit that `anticipa` has received, without contents, and the contents; reads: {read moved ahead: name of its register}"""
++    alive = {n: x for n, x in images.items() if n in doc['memorie']}
++    if not alive:
++        if doc['isa'] >= 100 or 'immagini' in doc:
++            raise ImagesError('a program with images from a circuit without')
++        return
++    if doc['isa'] < 100 or set(doc['immagini']) != set(alive) or doc['loadable'] != [n for n in doc['immagini'] if alive[n].loadable]:
++        raise ImagesError('images lost, or added, or with another right to be changed')
++    for n, x in alive.items():
++        m, d = doc['memorie'][n], doc['immagini'][n]
++        if {i: int(v, 16) for i, v in d['words']} != x.words or [d[k] for k in ('format', 'lsb', 'start', 'end', 'sha256', 'path')] != \
++                [x.form, x.lsb, x.start, x.end, x.sha256, x.path] or max(x.words, default=0) >= m['profondita']:
++            raise ImagesError(f'memory {n}: the contents are not those of the circuit')
++    if sorted(d['registro'] for d in doc['derivati']) != sorted(reads.values()):
++        raise ImagesError('derivati: not one for each early read')
++    if not reads:
++        return
++    # what every node is worth at cycle 0; the inputs are not known, and what depends on them is None
++    now = {**{i: d['init'] for i, d in f.regs.items()}, **{i: None for i, _n, _w in f.ingressi}}
++    for i, (op, w, args, numbers) in f.nodi.items():
++        if op == 'memr':
++            d, a = f.mems[args[0]], now[args[1]]
++            now[i] = None if a is None else (images[d['nome']].words.get(a, 0) if d['nome'] in images else 0) if a < d['profondita'] else 0
++        else:
++            got = [now[a] for a in args]
++            now[i] = None if None in got else OPS[op][2](w, [f.larghezze[a] for a in args], got, numbers) & maschera(w)
++    start = {(c['fpga'], c['core']): dict(c['init']) for c in doc['core']}
++    for i, n in reads.items():
++        if now[i] is None:
++            raise ImagesError(f'{n}: an early read whose address depends on an input')
++        for places in [doc['registri'][n]['padrone'], *doc['registri'][n]['copie']]:
++            if sum(start[p, c].get(r, 0) << 16 * j for j, (p, c, r) in enumerate(places)) != now[i]:
++                raise ImagesError(f'{n}: at cycle 0 it is not the word that the memory has there')
+diff --git a/lab/rtl-fpga/fase3/programmi/compila_v2.py b/lab/rtl-fpga/fase3/programmi/compila_v2.py
+index 865ffe6bd8af5c94ebd977efb681a29a3417fec9..520e9957d1cc795a8b160275200131f2e644bd4d 100644
+--- a/lab/rtl-fpga/fase3/programmi/compila_v2.py
++++ b/lab/rtl-fpga/fase3/programmi/compila_v2.py
+@@ -108,6 +108,7 @@ def compila(fnx, k=None, L=14, Rn=256, v2=True, **kw):
+         CAL._registri = lambda P, W: alloca_v2(P, W, Rn, True)
+     else:
+         CAL._registri = ORIGINALE
++    fnx, images = fnx.take_images()
+     try:
+         W = compila_fpga.prepara(fnx)
+         doc, prog, info = COMPILA.compila(W, k=k, L=L, **kw)
+@@ -115,4 +116,6 @@ def compila(fnx, k=None, L=14, Rn=256, v2=True, **kw):
+         CAL._registri = ORIGINALE
+     if v2:
+         doc = dict(doc, isa=2, Rn=Rn)
++    doc = compila_fpga.program_images.attach(doc, images, [])
++    compila_fpga.program_images.check(doc, fnx, images, {})
+     return doc, prog, info

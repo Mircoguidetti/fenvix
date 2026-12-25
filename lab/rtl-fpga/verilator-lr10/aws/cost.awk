@@ -2,7 +2,7 @@
 !/^#/ && NF == 2 { v[$1] = $2 }
 END {
   n = split(v["TYPES"], m, ","); split("early typical ceiling", name, " ")
-  min[1] = v["EARLY_MIN"]; min[2] = v["TYPICAL_MIN"]; min[3] = v["CEILING_MIN"] + v["START_MIN"]
+  min[1] = v["EARLY_MIN"]; min[2] = v["TYPICAL_MIN"] + v["ALLCORES_MIN"]; min[3] = v["CEILING_MIN"] + v["START_MIN"]
   for (i = 1; i <= n; i++) for (k = 1; k <= 3; k++) {
     machine = v[m[i]] * 100 / 60 * min[k]; disk = v["DISK_GB"] * 8 / 43800 * min[k]; address = 0.5 / 60 * min[k]
     cents = machine + disk + address

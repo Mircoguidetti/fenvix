@@ -1,0 +1,2 @@
+module tb; reg clk=0; reg [3:0] req=5; wire [1:0] idx,last; wire valid; pe2 dut(.*); always #5 clk=~clk; integer s=3,k,n=0; always @(idx) if($time>0) n=n+1;
+ initial begin #1 $display("%h %b %h",idx,valid,last); for(k=0;k<200;k=k+1) begin @(posedge clk) req<=$random(s); #2 $display("%0t %h %b %h",$time,idx,valid,last); #1 req=$random(s); #1 $display("%0t %h %b",$time,idx,valid); end $display("n %0d",n); $finish; end endmodule

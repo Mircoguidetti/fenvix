@@ -14,9 +14,9 @@
 - **Il punto debole:** i chip grandi pubblici sono pochi. Per il primo esame dovrebbero bastare. **Per un secondo esame oggi non bastano con sicurezza**, e allora il 15 aprile non vale. Il primo passo li misura e ne cerca altri.
 
 ## Aggiornamento del 24/12: passo C0 (MISURATO)
-Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Otto giri di revisione, gli ultimi "puliti".
+Dettagli in `lab/rtl-fpga/chip-campaign/README.md`. Nove giri di revisione, gli ultimi "puliti".
 - **I primi 25 sono pronti in Verilator** (3 piccoli, 18 medi, 4 grandi), con il programma che li lancia e quello che confronta due corse. C1 può partire appena il traduttore è pulito.
-- **I grandi non sono finiti:** al 25/12 sono 12 confermati da noi (10 misurati, più Rocket 64 e Snitch contati dai registri) e altri 6 con la sola taglia pubblicata. In tutto 18: ne mancano 14 per arrivare a 32. Cinque misure lunghe girano su GitHub.
+- **I grandi non sono finiti:** al 25/12 sono 13 confermati da noi (11 misurati, più Rocket 64 e Snitch contati dai registri) e altri 6 con la sola taglia pubblicata. In tutto 19: ne mancano 13 per arrivare a 32. MemPool è grande anche lui, ma la sua misura si rifà prima di contarlo. Con lui si rifanno Ara e Caliptra, su GitHub.
 - **I medi pubblici trovati sono pochi:** 6 interi nell'elenco di 137 progetti e 10 su 120 presi a caso da OpenCores, cioè circa 70 in tutto OpenCores (fra 34 e 124). Ne servono 222. Con questi due elenchi non si arriva: va deciso prima di CL (9 gennaio) dove prendere gli altri, o quanto ridurre. Resta la regola già scritta: prima si riduce la scorta, poi il lavoro, mai l'esame.
 
 ## Cosa ha verificato / cosa NON ha verificato

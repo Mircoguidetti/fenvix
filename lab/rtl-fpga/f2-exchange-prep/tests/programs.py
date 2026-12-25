@@ -25,10 +25,10 @@ def early(c, V=400):
     return doc, code
 
 
-def long_lots(c, N=1056, IN=40, OUT=70, V=4500):
+def long_lots(c, N=1056, IN=40, OUT=70, WIDE=3, V=4500):
     """2 FPGAs, and lots of 33 lines, as many as 6 cores can take: more than the 8-20 of the big circuits (a Rocket of 64 cores), and more than a counter of 5 bits.
     The random programs have at most 12 entries in a lot. Each FPGA adds to its N registers those that the other has sent; 0 also adds a long input, 1 also gives a
-    long output. The Vcycle is long too, and 1 sends at its end: counters of 10 and of 12 bits are not enough."""
+    long output, and WIDE of 33 lines, all different: with 4 copies, more than half of the memory of the lines that go. The Vcycle is long too, and 1 sends at its end: counters of 10 and of 12 bits are not enough."""
     nc, regs, lots, boxes, init = c['NX'] * c['NY'], {}, [], {}, {}
     code = {(f, core): [] for f in (0, 1) for core in range(nc)}
     first = lambda f, q: 1000 * f + 3 * q + 1                                  # noqa: E731
@@ -54,8 +54,14 @@ def long_lots(c, N=1056, IN=40, OUT=70, V=4500):
         core, k = q % nc, q // nc
         code[1, core] += [(sends[1] - 99 + 2 * k, 'ADD', dict(rd=R + top + k, a=R + k, b=1)), (sends[1] + 1 + 2 * k, 'XSEND', dict(slot=5000 + q, a=R + top + k))]
     lots.append(dict(tipo='uscita', da=1, a='host', voci=[dict(casella=5000 + q, uscita=['o', q]) for q in range(OUT)]))
-    doc, code = real_cores.prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=2, Q=2, vcpl=V, registri=regs, cassetta=boxes, ingr=dict(i=dict(w=16 * IN)),
-                              uscite=dict(o=dict(w=16 * OUT, parole=[[1, q % nc, R + top + q // nc] for q in range(OUT)])))
+    outs = dict(o=dict(w=16 * OUT, parole=[[1, q % nc, R + top + q // nc] for q in range(OUT)]))
+    for x in range(WIDE):                                                      # each one of the N values plus x + 1, from registers of its own
+        for q in range(N):
+            core, k = q % nc, WIDE * (q // nc) + x
+            code[1, core] += [(680 + 2 * k, 'ADD', dict(rd=400 + k, a=R + q // nc, b=1 + x)), (701 + 2 * k, 'XSEND', dict(slot=10000 + 2000 * x + q, a=400 + k))]
+        lots.append(dict(tipo='uscita', da=1, a='host', voci=[dict(casella=10000 + 2000 * x + q, uscita=[f'w{x}', q]) for q in range(N)]))
+        outs[f'w{x}'] = dict(w=16 * N, parole=[[1, q % nc, 400 + WIDE * (q // nc) + x] for q in range(N)])
+    doc, code = real_cores.prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=2, Q=4, vcpl=V, registri=regs, cassetta=boxes, ingr=dict(i=dict(w=16 * IN)), uscite=outs)
     for x in doc['core']:
         x['init'] = init[x['fpga'], x['core']]
     return doc, code

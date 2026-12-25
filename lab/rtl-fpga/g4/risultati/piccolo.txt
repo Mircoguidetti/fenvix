@@ -1,0 +1,51 @@
+src/: made now
+FnxRocketPorte: 11950 operations, 655 registers, 35 memories; {'simboli_interni_tolti': 4, 'percorsi_tolti': 0, 'annotazioni_per_classe': {'firrtl.options.TargetDirAnnotation': 1, 'chisel3.experimental.EnumAnnotations$EnumVecAnnotation': 9, 'chisel3.experimental.EnumAnnotations$EnumDefAnnotation': 1, 'firrtl.passes.InlineAnnotation': 52, 'firrtl.transforms.DontTouchAnnotation': 21, 'chisel3.util.experimental.decode.DecodeTableAnnotation': 10}}
+chip_sync.sv: 2 blocks with the asynchronous reset made synchronous
+dropped: {'hw.constant': 29, 'seq.from_clock': 19, 'comb.xor': 203, 'comb.or': 101, 'comb.and': 110, 'sv.ifdef': 19, 'sv.always': 19, 'comb.mux': 42, 'hw.array_create': 2, 'hw.array_get': 2, 'comb.concat': 20, 'comb.icmp': 35, 'comb.extract': 35, 'comb.shl': 2, 'comb.add': 5}; warnings: ['memoria ldut/tile_prci_domain/element_reset_domain_rockettile/core/rf: indice a 5 bit su 31 elementi, può uscire (H6)']
+gen/: made now
+chip FnxRocketPorte: clock clock, F = 1, k = 64, VCPL 1296, core 64, scambi 0
+ingressi 39 (non usati dal motore: [])
+ports with an enum type of a chip package: none
+instance tree of the chip in the wrapper: copied
+uscite a registro 0; costanti: []; a X (--senza): []
+outputs computed in the wrapper (cone.py): ['mmio_aw_valid', 'mmio_aw_bits_id', 'mmio_aw_bits_addr', 'mmio_aw_bits_len', 'mmio_aw_bits_size', 'mmio_aw_bits_burst', 'mmio_aw_bits_lock', 'mmio_aw_bits_cache', 'mmio_aw_bits_prot', 'mmio_aw_bits_qos', 'mmio_w_valid', 'mmio_w_bits_data', 'mmio_w_bits_strb', 'mmio_w_bits_last', 'mmio_b_ready', 'mmio_ar_valid', 'mmio_ar_bits_id', 'mmio_ar_bits_addr', 'mmio_ar_bits_len', 'mmio_ar_bits_size', 'mmio_ar_bits_burst', 'mmio_ar_bits_lock', 'mmio_ar_bits_cache', 'mmio_ar_bits_prot', 'mmio_ar_bits_qos', 'mmio_r_ready', 'front_aw_ready', 'front_w_ready', 'fron
+porte signed: []; intervalli diversi da [w-1:0]: []
+uscite che cambiano con = nel chip (e nel guscio): []
+rapporto del convertitore: letto (al convertitore il chip senza `full_case`/`parallel_case` negli attributi, che il simulatore ignora: 0 tolti); controlli del sorgente (indici che possono uscire, unique e priority): fatti; ACCETTATO con --accetta-rapporto: avviso del convertitore: memoria ldut/tile_prci_domain/element_reset_domain_rockettile/core/rf: indice a 5 bit su 31 elementi, può uscire (H6); scartata dal convertitore, nel chip ha un effetto che il guscio non ha: sv.always x19; scartata dal convertitore, nel chip ha un effetto che il guscio non ha: sv.ifdef x19; dal sorgente: TLXbar_sbus
+confronto con Verilator a ingressi a caso: NON FATTO, --senza-confronto: il guscio può dare valori diversi dal chip senza saperlo
+direttive e `define del file del chip ripetuti nel guscio: as written, 0 macro texts compared; measured with the preprocessor in 170 bench contexts: 112 the same, 57 stopped because the chip changes, 0 stopped with the same chip text (none), 1 where the chip does not pass; macros whose text cannot be compared (their owner is): none
+file del chip letti da Verilator (il guscio vale per questi; il banco deve trovare gli stessi `include): /tmp/g3/g4/r4-small/src/chip_sync.sv (sha256 6bc3caa38d11)
+stato del tempo e macro alla fine, misurati con Verilator e le sonde intorno al chip e al guscio: uguali in 6 prove (banco dopo; banco dopo con il suo timescale; banco prima; banco prima, niente dopo; file prima più fine; timescale prima)
+larghezze: [1, 2, 3, 4, 8, 31, 32, 64]
+file .fnxm /tmp/g3/g4/r4-small/gen/FnxRocketPorte.fnxm, sha256 3868c63b12e3d4069f58cd2073b8d3845bf218b203e00dcd6e7fdf4ab7dbf2ea
+P0 FnxRocketPorte: errors 0, unknown system functions 0 -> ok
+P1 good: ok, 5 names from outside, of the simulator: svGetScope 
+P1 bad: STOP, names that are not in the standard: VerilatedContext::VerilatedContext() VerilatedContext::~VerilatedContext() Verilated::s_lastContextp Verilated::s_lastContextp Verilated::t_s VerilatedContext::VerilatedContext()
+P1 r4-small_guscio_FnxRocketPorte: ok, 86 names from outside, of the simulator: 
+P1 exit 0
+chip: 21540 cycles, 0 with another hash than the chip, .15389 s, runs of the program with the right value 2; G4 cycles 21540 edge 59f8a7b29f882714 turn 02a892087c21e7b8, cycles where the inputs turned over change an output 0, front reads 245 writes 223
+chip_sync: 21540 cycles, 0 with another hash than the chip, .15592 s, runs of the program with the right value 2; G4 cycles 21540 edge 59f8a7b29f882714 turn 02a892087c21e7b8, cycles where the inputs turned over change an output 0, front reads 245 writes 223
+wrapper: 21540 cycles, 0 with another hash than the chip, 9.6652 s, runs of the program with the right value 2; G4 cycles 21540 edge 59f8a7b29f882714 turn 02a892087c21e7b8, cycles where the inputs turned over change an output 0, front reads 245 writes 223
+late: 40001 cycles, 21291 with another hash than the chip, 18.467 s, runs of the program with the right value 0; G4: the program did not finish
+broken: 21540 cycles, 2 with another hash than the chip, 9.9840 s, runs of the program with the right value 2; G4 cycles 21540 edge f90f2190fc4c96c0 turn d28826b0d561d2ec, cycles where the inputs turned over change an output 0, front reads 245 writes 223
+broken: cycles that differ: 3000 3001 
+mute: 21528 cycles, 21034 with another hash than the chip, 9.8071 s, runs of the program with the right value 2; G4 cycles 21528 edge e4325ec5548844ff turn 83f0bab846898f7a, cycles where the inputs turned over change an output 0, front reads 3 writes 6
+bits of the outputs that never change 71 of 288: 61ffff800fc9407800000000000000000161ffff800fc9407d0020000000000000000002
+39 inputs without the clock, 293 bits: 223 seen both when cut at 0 and when cut at 1; the others:
+  interrupts: not seen at 1: bits 1:0
+  mmio_b_bits_id: not seen at 0: bits 3:2
+  mmio_b_bits_resp: not seen at 0: bits 0
+  mmio_r_bits_id: not seen at 0: bits 3:2
+  mmio_r_bits_resp: not seen at 0: bits 0
+  front_aw_bits_addr: not seen at 0: bits 28:11
+  front_aw_bits_len: not seen at 0: bits 7:2
+  front_aw_bits_size: not seen at 0: bits 2
+  front_aw_bits_lock: not seen at 0: bits 0, not seen at 1: bits 0
+  front_aw_bits_qos: not seen at 0: bits 3:0, not seen at 1: bits 3:0
+  front_w_bits_last: not seen at 0: bits 0, not seen at 1: bits 0
+  front_ar_bits_addr: not seen at 0: bits 4:0 11 15:13 25:17 28
+  front_ar_bits_len: not seen at 0: bits 7:2
+  front_ar_bits_size: not seen at 0: bits 2
+  front_ar_bits_lock: not seen at 0: bits 0, not seen at 1: bits 0
+  front_ar_bits_qos: not seen at 0: bits 3:0, not seen at 1: bits 3:0
+exit 0

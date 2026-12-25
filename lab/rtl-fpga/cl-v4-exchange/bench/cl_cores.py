@@ -26,6 +26,7 @@ import cores  # noqa: E402
 real_cores = cores.real_cores
 r4, prove4, C4 = real_cores.rtl4, real_cores.prove4, real_cores.C4
 F3 = os.path.join(patches.LAB, 'fase3')
+MODELS = os.path.join(patches.LAB, 'cl-v4-clock', 'bench', 'xilinx_models.sv')          # the generator of the clock of the cores: named by the top, and with CROSSING(0) not there
 INCLUDES = [*filter(None, [RTL]), os.path.join(patches.LAB, 'core-v4-shell', 'rtl'), os.path.join(AWS, 'hdk/common/shell_stable/design/interfaces'), os.path.join(AWS, 'hdk/cl/examples/CL_TEMPLATE/design'),
             os.path.join(F3, 'f2'), os.path.join(patches.EXCHANGE, 'rtl')]
 STUB = os.path.join(AWS, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv')
@@ -52,9 +53,9 @@ def build(conf, W, lim):
     with open(copy + '.lock', 'w') as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         cl_patches.bench(copy)
-    sv = [*make_rtl.cl_files(RTL), os.path.join(cl_patches.HERE, 'cl_top.sv')]
+    sv = [*make_rtl.cl_files(RTL), MODELS, os.path.join(cl_patches.HERE, 'cl_top.sv')]
     host_c = [os.path.join(cores.HOST, 'exchange_platform.c'), os.path.join(F3, 'host', 'fnx_host.c')]
-    others = [make_rtl.file(make_rtl.SIZES, RTL), os.path.join(patches.EXCHANGE, 'rtl', 'fnxs_crc.svh'), *(os.path.join(copy, *n) for n in (('bench', 'real_cores.cpp'), ('bench', 'memory.h'), ('host', 'fnxs_host.h'))),
+    others = [*(make_rtl.file(n, RTL) for n in make_rtl.HEADERS), os.path.join(patches.EXCHANGE, 'rtl', 'fnxs_crc.svh'), *(os.path.join(copy, *n) for n in (('bench', 'real_cores.cpp'), ('bench', 'memory.h'), ('host', 'fnxs_host.h'))),
               *(os.path.join(patches.HERE, n) for n in ('cores_sdk.h', 'cores_redirect.h')), os.path.join(cores.HOST, 'exchange_platform.h'), *host_c,
               *(os.path.join(F3, *n) for n in (('banco', 'piattaforma_cl.cpp'), ('banco', 'piattaforma_cl.h'), ('host', 'fnx_host.h'), ('host', 'fnx_cl_mappa.h'), ('host', 'piattaforma.h')))]
     key = 'cl-' + real_cores.motore4.sha(*sv, *others) + '-' + ('-'.join(f'{k}{v}' for k, v in par.items()) or 'defaults')

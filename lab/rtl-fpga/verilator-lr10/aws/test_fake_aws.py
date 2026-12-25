@@ -40,9 +40,10 @@ case "$*" in
   *describe-alarms*) [ -f $FAKE/alarm ] && echo 1 || echo 0;;
   *delete-alarms*) has alarm-stays && err Throttling; rm -f $FAKE/alarm;;
   *run-instances*--dry-run*) has not-allowed && err UnauthorizedOperation; err DryRunOperation;;
-  *run-instances*) has quota && err VcpuLimitExceeded; has full && err InsufficientInstanceCapacity
+  *run-instances*) [ "${AWS_MAX_ATTEMPTS:-}" = 1 ] || { echo "the CLI may try again by itself" >&2; exit 1; }
+     for x in $(cat $FAKE/faults); do case $x in refused-*) err "${x#refused-}";; esac; done; has quota && err VcpuLimitExceeded; has full && err InsufficientInstanceCapacity
      case "$*" in *subnet-a*) has a-full && err InsufficientInstanceCapacity;; esac
-     echo running > $FAKE/state; has bad-name && { echo '???'; exit 0; }; echo i-0new;;
+     has no-permission && err UnauthorizedOperation; echo running > $FAKE/state; for x in InternalError Unavailable ServiceUnavailable 500 502 503 504 RequestLimitExceeded NeverSeen; do has code-$x && err "$x"; done; has lost && { echo "Read timeout on endpoint URL" >&2; exit 255; }; has page-closed && { P=$(ps -o ppid= -p $PPID | tr -d " "); grep -qa launch.sh /proc/$P/cmdline && kill -KILL $P; kill -KILL $PPID; exit 1; }; has bad-name && { echo '???'; exit 0; }; echo i-0new;;
   *terminate-instances*) has terminate-fails && err RequestLimitExceeded; echo terminated > $FAKE/state; echo shutting-down;;
   *"wait instance-terminated"*) exit 0;;
   *get-console-output*--latest*) has no-latest && exit 255; [ $state = terminated ] && exit 255; cat $FAKE/console;;
@@ -57,7 +58,7 @@ case "$*" in
 esac
 '''
 STARTED = f'[ 1.0] boot\nFNX|START|2026-12-26T10:00:00Z|c7i.16xlarge|commit={SHA[:12]}\nFNX|files|6 at the commit|0min\n'
-DONE = STARTED + 'FNX|NUMBER|11.2 kHz|guide|28|pinned\nFNX|END|170min|number|lines=4|errors=0\n'
+DONE = STARTED + 'FNX|NUMBER|11.2 kHz|guide|28|pinned\nFNX|END|170min|number|lines=4|errors=0|allcores_errors=0\n'
 SILENT = '[ 1.0] boot\n'
 
 
@@ -141,13 +142,73 @@ def launch_cases():
     a = Account(faults='alarm-refused terminate-fails').run('launch.sh')
     expect(a, a.code == 1, 'terminazione NON riuscita', COLLECT)
     a = Account(faults='bad-name').run('launch.sh')
-    expect(a, a.code == 1, 'cercala in EC2')
+    expect(a, a.code == 1, 'cercala in EC2', COLLECT)
     a = Account(console=SILENT).run('launch.sh')
     expect(a, a.code == 1 and not a.on and not a.alarm, 'non è partita', 'terminata')
     a = Account(console=SILENT, faults='terminate-fails').run('launch.sh')
     expect(a, a.code == 1 and a.on and a.alarm, 'terminazione NON riuscita', COLLECT)
     a = Account(console=STARTED + 'FNX|END|0min|files|lines=3|errors=1\n').run('launch.sh')
     expect(a, a.code == 1 and a.on and a.alarm, 'si è fermata subito', COLLECT)
+    yield
+    # one measurement only: after one has been started from this folder nothing starts, whatever has become of it, and AWS is not even called
+    old = 'a' * 40
+    for state in ('none', 'running', 'terminated', 'forgotten'):
+        for folder, by, text in (('fnx-vl-20261224-150000', f'#!/bin/bash\nexport CEILING_MIN=330 FNX_SHA={old} FNX_T0=$(date +%s)\n', COLLECT.replace(SHA, old)),
+                                 ('fnx-vl-collect-i-0old', None, COLLECT)):
+            a = Account(state=state)
+            os.makedirs(f'{a.dir.name}/home/{folder}')
+            a.set(f'home/{folder}/machine.txt', 'i-0old\n')
+            if by:
+                a.set(f'home/{folder}/user-data.sh', by)
+            before = sorted(os.listdir(f'{a.dir.name}/home'))
+            a.run('launch.sh', 'c8a.16xlarge')
+            expect(a, a.code == 1 and a.read('calls') == '' and a.read('state') == state, "FERMO: una misura c'è già stata", 'i-0old', text, 'nella chat')
+            assert 'FNX_ANCORA' not in a.out + a.err and sorted(os.listdir(f'{a.dir.name}/home')) == before, a.out
+        yield
+    a = Account(state='terminated')
+    os.makedirs(f'{a.dir.name}/home/fnx-vl-1')
+    a.set('home/fnx-vl-1/machine.txt', 'i-0old\n')
+    for word, starts in (('no', False), ('1', False), ('si', True)):
+        a.run('launch.sh', FNX_ANCORA=word)
+        expect(a, a.on == starts and len(a.asked) == starts, 'CORSA PARTITA' if starts else 'FERMO')
+    # a machine started whose name was not read, and gone by itself: it was a measurement all the same
+    a = Account(faults='bad-name').run('launch.sh')
+    a.set('state', 'terminated')
+    a.set('faults', '')
+    a.run('launch.sh')
+    expect(a, a.code == 1 and len(a.asked) == 1, 'FERMO', 'nome non letto')
+    a.run('collect.sh', None)
+    expect(a, a.code == 0, 'già terminata')
+    # the start was asked and the answer never came (or the page was closed right then): the machine may be there
+    codes = [f'code-{x}' for x in ('InternalError', 'Unavailable', 'ServiceUnavailable', '500', '502', '503', '504', 'RequestLimitExceeded', 'NeverSeen')]
+    for faults, text in [(x, 'Una macchina può essere accesa') for x in ['lost'] + codes] + [('page-closed', '')]:
+        a = Account(faults=faults).run('launch.sh')
+        expect(a, a.code == (-9 if faults == 'page-closed' else 1) and len(a.asked) == 1 and a.on, text)
+        assert faults == 'page-closed' or COLLECT in a.out, a.out
+        a.set('state', 'terminated')
+        a.set('faults', '')
+        a.run('launch.sh')
+        expect(a, a.code == 1 and len(a.asked) == 1, 'FERMO', 'nome non letto')
+    yield
+    # a clear refusal leaves nothing behind, and a good start leaves only the name of the machine
+    for faults in ['quota', 'full', 'no-permission', ''] + ['refused-' + x for x in ('Unsupported', 'InstanceLimitExceeded', 'PendingVerification', 'OptInRequired', 'InvalidParameterValue', 'InvalidSubnetID.NotFound', 'InvalidAMIID.NotFound')]:
+        a = Account(faults=faults).run('launch.sh')
+        left = [x for x in os.listdir(f'{a.dir.name}/home/{os.listdir(a.dir.name + "/home")[0]}') if x in ('machine.txt', 'unknown.txt')]
+        expect(a, a.on == (not faults) and left == ([] if faults else ['machine.txt']))
+    a = Account(faults='lost').run('launch.sh')
+    a.set('faults', '')
+    a.set('console', DONE)
+    a.run('collect.sh', None)
+    expect(a, a.code == 0 and not a.on, 'complete')
+    # the same commands pasted twice; and a launch refused by AWS leaves nothing behind, so it can be tried again
+    a = Account().run('launch.sh')
+    a.set('state', 'terminated')
+    a.run('launch.sh')
+    expect(a, a.code == 1 and not a.on and len(a.asked) == 1, 'FERMO', COLLECT)
+    a = Account(faults='full').run('launch.sh')
+    a.set('faults', '')
+    a.run('launch.sh')
+    expect(a, a.code == 0 and a.on, 'CORSA PARTITA')
     yield
 
 
@@ -207,10 +268,14 @@ def user_data():
     text = open(path).read()
     assert len(text.encode()) < 16000 and text.index('shutdown -h +$CEILING_MIN') < text.index('poweroff -f') < text.index('on_machine.sh -o')
     sums = re.search(r'FNX_SUMS="(.*?)"', text)[1].strip(';').split(';')
-    assert len(sums) == 6
-    for h, f in (x.split() for x in sums):
+    extra = re.search(r'FNX_EXTRA="(.*?)"', text)[1].strip(';').split(';')
+    assert len(sums) == 6 and [x.split('/')[-1] for x in extra] == ['all-cores-97.hex', 'allcores.py', 'allcores.awk']
+    for h, f in (x.split() for x in sums + extra):
         assert hashlib.sha256(open(f'{ROOT}/{f}', 'rb').read()).hexdigest() == h, f
     assert hashlib.sha256(open(f'{HERE}/on_machine.sh', 'rb').read()).hexdigest() in text
+    # the last stage takes no minute from the others and does not move the ceiling
+    assert [int(LIMITS[x + '_MIN']) for x in ('SETUP_END', 'BUILD_END', 'SCAN_END', 'SELECT_END', 'OPTIONS_END', 'FINAL_END', 'LAST', 'CEILING', 'START')] \
+        == [25, 125, 165, 195, 250, 283, 290, 330, 15]
     yield
 
 

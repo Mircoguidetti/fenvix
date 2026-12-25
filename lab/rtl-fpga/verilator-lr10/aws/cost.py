@@ -13,6 +13,6 @@ def read(name):
 
 T, PRICE = read('limits.sh'), read('prices.txt')
 for machine in T['TYPES'].split(','):
-    for name, minutes in (('early', int(T['EARLY_MIN'])), ('typical', int(T['TYPICAL_MIN'])), ('ceiling', int(T['CEILING_MIN']) + int(T['START_MIN']))):
+    for name, minutes in (('early', int(T['EARLY_MIN'])), ('typical', int(T['TYPICAL_MIN']) + int(T['ALLCORES_MIN'])), ('ceiling', int(T['CEILING_MIN']) + int(T['START_MIN']))):
         dollars = minutes / 60 * (float(PRICE[machine]) + int(T['DISK_GB']) * 0.08 / 730 + 0.005)
         print(f'{machine} {name}: {minutes} min, {dollars:.2f} $ = {dollars / 1.0855 * 1.22:.2f} EUR with VAT')
