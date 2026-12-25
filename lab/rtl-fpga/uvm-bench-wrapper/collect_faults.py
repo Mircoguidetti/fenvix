@@ -2,7 +2,7 @@
 LOG: the log of a job of uvm-bench-wrapper.yml, or a file with the output of compare.py and the lines of runs.sh ("chip " or "wrapper "
 in front). Writes RESULTS/4c-wrapper.txt and RESULTS/4c-lines.txt. A run that was cut off (its machine was given back: `NO END` in
 the row of compare.py) is left out and named here, but only if it was the same up to there: a run that was already different stays in the
-file, and so does the line of a wrapper that fell by itself. Exit 0 only if all 32 runs are there and the same."""
+file, and so does the line of a wrapper that fell by itself. Exit 0 only if all 32 runs are there and the same, with one line for each side."""
 import re
 import sys
 
@@ -34,7 +34,7 @@ if len(sides) != 1:
 missing = [x for x in cut if not any(x in r for r in rows)]
 same = sum(x.startswith('same | ') for x in rows)
 print(f'{len(rows)} runs, {same} the same; cut off: {", ".join(cut) or "none"}; of these not done again: {", ".join(missing) or "none"}')
-good = same == len(rows) == 32
+good = same == len(rows) == 32 and len(lines) == 64     # one verdict for each run and side: one more is a wrapper that fell
 open(f'{out}/4c-wrapper.txt', 'w').write('\n'.join([*sorted(rows), *sides, f'{"ALL THE SAME" if good else "NOT THE SAME"}: {same} of 32']) + '\n')
 open(f'{out}/4c-lines.txt', 'w').write('\n'.join(sorted(lines)) + '\n')
 sys.exit(not good)

@@ -1,6 +1,6 @@
 # Banco UVM di riferimento sul nostro guscio: risultati (25/12/2026)
 
-**Esito: sì.** Lo stesso banco UVM, senza cambiarlo, dà sul nostro guscio lo stesso esito che dà sul chip a 6 core in Verilator: 12 corse su 12 sul chip buono e 32 su 32 sul chip con i guasti (28 con un guasto, 4 di controllo senza), uguali in ogni messaggio e su tutte le porte a ogni ciclo. Dei 28 guasti il banco ne vede 22, gli stessi sul chip e sul guscio. Vede anche i quattro guasti messi nel guscio. **Non è una misura di velocità:** qui il motore è simulato, e il guscio costa circa 60 volte il chip in Verilator (prova 6).
+**Esito: sì.** Lo stesso banco UVM, senza cambiarlo, dà sul nostro guscio lo stesso esito che dà sul chip a 6 core in Verilator: 12 corse su 12 sul chip buono e 32 su 32 sul chip con i guasti (28 con un guasto, 4 di controllo senza), uguali in ogni messaggio e su tutte le porte a ogni ciclo. Delle 28 corse con un guasto il banco ne vede 22, le stesse sul chip e sul guscio; con 4 e con 8 agenti vede tutti e 7 i guasti. Vede anche i quattro guasti messi nel guscio. **Non è una misura di velocità:** qui il motore è simulato, e il guscio costa circa 60 volte il chip in Verilator (prova 6).
 
 Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chiama il motore; **impronta** = un numero calcolato da tutte le porte a ogni ciclo: due corse con la stessa impronta hanno avuto gli stessi valori su tutte le porte; **guasto 0** = nessun guasto, è la corsa di controllo.
 
@@ -52,7 +52,7 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
 | Script | 2 | PULITO 0/0/2/4 | PULITO 0/0/2/4 |
 | Script | 3 | PULITO 0/0/3/4 | PULITO 0/0/2/5 |
 | Risultati e ultime correzioni | 4 | PULITO 0/0/3/4 | PULITO 0/0/0/3 |
-@@REV@@
+| Rilettura delle correzioni | 5 | PULITO 0/0/0/2 | (lo stesso revisore nuovo ha seguito la skill) |
 
 Numeri: critici / alti / medi / bassi. Tutti i rilievi sono corretti. I rapporti sono in `gstack/`. gstack è clonato e non installato, e Codex non c'è: il secondo parere è sempre un'altra istanza di Claude, con solo i file e la domanda.
 

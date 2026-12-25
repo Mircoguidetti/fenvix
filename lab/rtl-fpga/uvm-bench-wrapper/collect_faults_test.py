@@ -28,7 +28,8 @@ def check(name, wanted, first, second, wrapper_end=143):
             open(f'{d}/{f}', 'w').write('\n'.join('2026-12-25T10:00:00.0000000Z ' + x for x in text) + '\n')
         r = subprocess.run([sys.executable, '-I', f'{HERE}/collect_faults.py', d, f'{d}/1', *([f'{d}/2'] if second else [])], capture_output=True, text=True)
         rows, lines = (open(f'{d}/4c-{x}.txt').read().splitlines() for x in ('wrapper', 'lines'))
-    good = r.returncode == 0 and rows[-1] == 'ALL THE SAME: 32 of 32' and len(rows) == 34 and len(lines) == 64
+    assert len(lines) >= 63
+    good = r.returncode == 0 and rows[-1] == 'ALL THE SAME: 32 of 32' and len(rows) == 34
     print(f'{"ok" if good == wanted else "FAIL"} {name}')
     return good == wanted
 
