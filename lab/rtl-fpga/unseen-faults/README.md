@@ -39,7 +39,7 @@ be the one rewritten by the compiler, `NAME.lavoro/chip.fnx`: the command says s
 | `old-uniform-states.txt` | the old faults in 2,000 states all at random: in how many the instruction gives another value, before the difference is seen or not |
 | `old-shown.txt`, `exam-shown.txt` | the states of the first solver, in the engine |
 | `reach.txt`, `reach-runs.txt`, `exam-not-seen-reach.txt` | real runs from the reset |
-| `lr10-seed-1.txt` | lr10 on GitHub Actions, four machines |
+| `lr10-seed-1.txt`, `lr10-seed-2.txt` | lr10 on GitHub Actions, four machines each |
 | `test-*.txt` | the tests that must fail when an error is put in |
 
 ## By hand, on the 3x3 (4 CPUs)

@@ -1,6 +1,6 @@
 # Prove più severe per lr10: risultati (25/12/2026)
 
-**Le prove nuove vedono il 97,2 % dei guasti che contano (176 su 181); il traguardo era il 90 %.** Sono 200 guasti mai guardati prima; le prove di prima, sugli stessi, ne vedevano il 79,0 % (143). **lr10 intero passa: 20.000 stati a caso, 0 differenze.** Dei 33 guasti che nessuna prova vedeva, 15 non cambiano niente nel chip e 18 sì; le prove nuove ora ne vedono 17 su 18, ma qualcuno di questi è stato guardato mentre si sceglievano gli stati: conta solo l'esame. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
+**Le prove nuove vedono il 97,2 % dei guasti che contano (176 su 181); il traguardo era il 90 %.** Sono 200 guasti mai guardati prima; le prove di prima, sugli stessi, ne vedevano il 79,0 % (143). **lr10 intero passa: 40.000 stati a caso, 0 differenze.** Dei 33 guasti che nessuna prova vedeva, 15 non cambiano niente nel chip e 18 sì; le prove nuove ora ne vedono 17 su 18, ma qualcuno di questi è stato guardato mentre si sceglievano gli stati: conta solo l'esame. Costo: 0 €. **È il modello in C++ del motore, non una FPGA.**
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione di chip più veloci di Verilator, a startup di chip. Qui nessun numero di mercato: queste prove servono a non vendere un risultato sbagliato.
 
@@ -8,7 +8,7 @@ Parole: **guasto** = un'istruzione del programma compilato cambiata apposta; **s
 
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato (MISURATO, 25/12, questo container e macchine gratuite di GitHub):**
-- quali dei 112 guasti vecchi e dei 200 nuovi cambiano qualcosa, con due risolutori che non hanno codice in comune (§1). Il secondo ha risposto su tutti; il primo no su @N@, tutti visti nel motore (§5);
+- quali dei 112 guasti vecchi e dei 200 nuovi cambiano qualcosa, con due risolutori che non hanno codice in comune (§1). Il secondo ha risposto su tutti; il primo no su 30, tutti visti nel motore (§5);
 - quanti ne vedono le prove nuove, contati da due programmi scritti separatamente (§2);
 - a quali stati il chip arriva davvero, con corse vere dal reset (§3);
 - lr10 compilato, senza guasti, contro il chip di partenza (§4);
@@ -73,20 +73,20 @@ Per i 18 guasti vecchi mai visti che cambiano qualcosa: una corsa vera dal reset
 - Dei 5 dell'esame non visti, 4 si vedono in 10.000 cicli di istruzioni a caso (`exam-not-seen-reach.txt`); per 12-30 (moltiplicazione con la virgola) il chip che ci arriva è **non stabilito**. Quindi stati a caso e corse di istruzioni a caso si completano: conviene usare tutti e due.
 
 ## 4. lr10
-Quattro macchine gratuite di GitHub, ognuna compila lr10 da sola e prova un quarto degli stati (corsa 51739546508, `results/lr10-seed-1.txt`).
+Due corse, ognuna su quattro macchine gratuite di GitHub: ogni macchina compila lr10 da sola e prova un quarto degli stati.
+- **Corsa 1** (51739546508, `results/lr10-seed-1.txt`): `hard_states` prima delle correzioni delle revisioni. Non guardava ancora i valori di partenza dei registri e un'uscita scritta due volte.
+- **Corsa 2** (51752779608, `results/lr10-seed-2.txt`): `hard_states` di adesso, con altri stati.
 
 | | |
 | --- | --- |
-| Impronte del programma compilato | uguali a quelle salvate in `lr10-program`, su tutte e 4 |
-| Stati a caso, senza guasti | 20.000 |
+| Impronte del programma compilato | uguali a quelle salvate in `lr10-program`, su tutte e 8 le macchine |
+| Stati a caso, senza guasti | 20.000 + 20.000 |
 | Parole confrontate per ogni stato | 2.926.704 (registri, uscite, memorie) |
-| **Differenze** | **0** |
-| 20 istruzioni di lr10 cambiate apposta (seme 31) | tutte cambiano qualcosa, **viste 20 su 20** (19 bastano a due macchine su quattro) |
+| **Differenze** | **0 e 0** |
+| 20 istruzioni di lr10 cambiate apposta (seme 31) | tutte cambiano qualcosa, **viste 20 su 20** in tutte e due le corse (nella prima, due macchine su quattro da sole ne vedono 19) |
 | Interprete in C++ contro quello Python del progetto, su lr10 | uguali, 4 stati |
 
 Il confronto è con il chip **dato** al compilatore, quindi copre anche le sue riscritture. Non si confrontano 12.632 registri e 2 memorie che il compilatore ha tolto perché non arrivano a nessuna uscita: nel programma non ci sono più (`prog.tolti.txt`).
-
-@RUN2@
 
 **Il comando unico, pronto per lr10 nella forma finale:** `hard_states.sh`, tre file da cambiare e basta: il programma, il chip dato al compilatore e l'elenco di ciò che il compilatore ha tolto. Se ne manca uno si ferma, non dice "uguale" (`README.md` in `lab/rtl-fpga/unseen-faults/`).
 
@@ -100,7 +100,7 @@ Il confronto è con il chip **dato** al compilatore, quindi copre anche le sue r
 | OR letto come AND nei due risolutori | guasti già visti che risultano "non cambia niente": ci si ferma |
 | lati di MUX scambiati nei due risolutori | lo stato trovato non fa differenza nel motore |
 
-"Cambia qualcosa" è stato mostrato nel motore per tutti i guasti in cui il primo risolutore ha dato uno stato: 158 su 158 nell'esame, 90 su 90 nei vecchi. Il programma buono è uguale all'interprete, quello guasto no. @N2@
+"Cambia qualcosa" è stato mostrato nel motore per tutti i guasti in cui il primo risolutore ha dato uno stato: 158 su 158 nell'esame, 90 su 90 nei vecchi. Il programma buono è uguale all'interprete, quello guasto no. Per gli altri 23 dell'esame e 7 dei vecchi il primo risolutore non ha finito in 2 minuti (sui 7 vecchi si sta riprovando con 50 minuti l'uno): "cambia qualcosa" lo dice il secondo, e gli stati a caso li vedono già nello stesso motore.
 
 ## 6. `compile.sh`
 In due cartelle nuove e vuote: la riga di prima si ferma perché manca `isa.csv`; con quella nuova il 3x3 esce con le tre impronte salvate.
@@ -108,11 +108,11 @@ In due cartelle nuove e vuote: la riga di prima si ferma perché manca `isa.csv`
 ## 7. Le prove chieste (`../lavori-lanciabili/CONTROLLO-25-12-lr10-97-core.md` §1)
 | Prova | Esito | Dove si legge (`lab/rtl-fpga/unseen-faults/results/`) |
 | --- | --- | --- |
-| 1. una risposta per i 112 guasti, da due strade | **fatta** (@N3@) | `old-effect-1.txt`, `old-effect-2.txt` |
+| 1. una risposta per i 112 guasti, da due strade | **fatta** (su 7, già visti, il primo risolutore non finisce) | `old-effect-1.txt`, `old-effect-2.txt` |
 | 2. "cambia qualcosa" mostrato nel motore | **fatta** | `old-shown.txt`, `exam-shown.txt` |
 | 3. il chip ci può arrivare? | **fatta: sì per tutti e 18** | `reach.txt` |
 | 4. prove migliori, almeno 90 % su guasti nuovi | **fatta: 97,2 %** | `exam-*.txt` |
-| 5. lr10 senza guasti, un comando solo | **fatta: 0 differenze** | `lr10-seed-1.txt` |
+| 5. lr10 senza guasti, un comando solo | **fatta: 0 differenze** | `lr10-seed-1.txt`, `lr10-seed-2.txt` |
 | 6. la riga di `compile.sh` | **fatta** | `test-compile-sh.txt` |
 | 7. gstack e revisore esterno puliti | §8 | `gstack/` in questa cartella |
 
@@ -125,6 +125,6 @@ Critici, alti, medi e bassi provati, in quest'ordine.
 | 2, codice | `review` completa: 0, 2, 2, 3, **non pulito** | 0, 0, 7, 3, pulito |
 | 3, rilettura delle correzioni | non fatto: solo il revisore | 0, 0, 1, 4, pulito |
 | 4, risultati | `review` completa: 0, 0, 3, 6, pulito | 0, 0, 3, 5, pulito |
-@LAST@
+| 5, correzioni e corsa 2 di lr10 | in corso | in corso |
 
 Ogni rilievo è stato corretto.
