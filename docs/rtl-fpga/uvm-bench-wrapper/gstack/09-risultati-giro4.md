@@ -23,3 +23,8 @@ Un revisore nuovo che ha seguito la skill gstack `review`. **PULITO: 0 CRITICO, 
 - BASSO: `collect_faults.py` usciva con 0 anche con un guscio caduto da solo e rifatto (se ne accorgeva solo `check_results.py`). Ora pretende anche le 64 righe di verdetto, una per corsa e per lato.
 
 Nel diff completo verso `claude/agenti`: nessun segreto, nessun dato privato, nessun testo nuovo del chip.
+
+## Giro 6, ultime correzioni piccole (`b6ad16d3..c67df792`)
+Un altro revisore nuovo con la skill gstack `review`. **PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO:** `collect_faults.py` contava le righe invece di guardare quali corse erano, e due anomalie opposte si compensavano (`check_results.py` se ne accorgeva).
+
+**Metodo cambiato.** È il quarto rilievo di fila sullo stesso programmino, che riunisce le corse di 4c. Invece di correggere un caso alla volta, ora confronta l'elenco esatto delle 32 corse e dei 64 verdetti, e `collect_faults_test.py` prova da solo tutta la classe: ogni riga tolta, doppia, o tolta con un'altra doppia (288 casi), più 6 casi di corse interrotte. Lo script di prima ne sbaglia una parte, quello nuovo nessuno. I file dei risultati escono identici.

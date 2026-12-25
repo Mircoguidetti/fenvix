@@ -1,5 +1,6 @@
 """Test of collect_faults.py with made-up logs. Usage: python3 -I collect_faults_test.py      (the folders are made in a temporary one)
-Two runs were cut off and done again in a second log. The 32 runs close the proof only if the cut ones were the same up to the cut."""
+One run was cut off and done again in a second log: the 32 runs are good only if it was the same up to the cut. Then every row and every line,
+one at a time, is left out, written twice (as another run that ended the same way), or left out while the next one is written twice."""
 import os
 import subprocess
 import sys
@@ -18,18 +19,23 @@ def line(side, run, end=0):
     return f'{side} PASS | agents {run[0]} | seed 1 | +FAULT={run[1]} | walltime 1 s allocated 2 MB | exit {end}'
 
 
+def collect(*logs):
+    with tempfile.TemporaryDirectory() as d:
+        for i, text in enumerate(logs):
+            open(f'{d}/{i}', 'w').write('\n'.join('2026-12-25T10:00:00.0000000Z ' + x for x in text) + '\n')
+        r = subprocess.run([sys.executable, '-I', f'{HERE}/collect_faults.py', d, *(f'{d}/{i}' for i in range(len(logs)))], capture_output=True, text=True)
+        assert not r.stderr, r.stderr
+        last = open(f'{d}/4c-wrapper.txt').read().splitlines()[-1]
+    assert (r.returncode == 0) == (last == 'ALL THE SAME: 32 of 32'), last
+    return r.returncode == 0
+
+
 def check(name, wanted, first, second, wrapper_end=143):
     """first: what compare.py says of the run 2 5 that was cut off; second: the runs of the second log"""
     log = [row(r) for r in RUNS if r != (2, 5)] + [row((2, 5), first), SIDE] + [
         line(s, r, wrapper_end if (s, r) == ('wrapper', (2, 5)) else 0) for r in RUNS for s in ('chip', 'wrapper')]
     again = [row(r) for r in second] + [SIDE] + [line(s, r) for r in second for s in ('chip', 'wrapper')]
-    with tempfile.TemporaryDirectory() as d:
-        for f, text in (('1', log), ('2', again)):
-            open(f'{d}/{f}', 'w').write('\n'.join('2026-12-25T10:00:00.0000000Z ' + x for x in text) + '\n')
-        r = subprocess.run([sys.executable, '-I', f'{HERE}/collect_faults.py', d, f'{d}/1', *([f'{d}/2'] if second else [])], capture_output=True, text=True)
-        rows, lines = (open(f'{d}/4c-{x}.txt').read().splitlines() for x in ('wrapper', 'lines'))
-    assert len(lines) >= 63
-    good = r.returncode == 0 and rows[-1] == 'ALL THE SAME: 32 of 32' and len(rows) == 34
+    good = collect(log, *([again] if second else []))
     print(f'{"ok" if good == wanted else "FAIL"} {name}')
     return good == wanted
 
@@ -43,5 +49,15 @@ results = [
     check('the wrapper fell by itself', False, CUT.format(257, 256, 'none'), [(2, 5)], 139),
     check('it ended and is different', False, CUT.format(300, 345, 'none').replace('NO END; NO UVM REPORT; ', ''), [(2, 5)]),
 ]
+rows, lines, wrong = [row(r) for r in RUNS], [line(s, r) for r in RUNS for s in ('chip', 'wrapper')], []
+assert collect([*rows, SIDE, *lines])
+for part, x in (('row', rows), ('line', lines)):
+    for i in range(len(x)):
+        twice = x[(i + 1) % len(x)].replace('fingerprint b', 'fingerprint c').replace('allocated 2 MB', '| again')
+        for name, y in (('left out', x[:i] + x[i + 1:]), ('twice', x + [twice]), ('left out, another twice', x[:i] + x[i + 1:] + [twice])):
+            if collect([*(y if part == 'row' else rows), SIDE, *(y if part == 'line' else lines)]):
+                wrong.append(f'{part} {i} {name}')
+results.append(not wrong)
+print(f'{"ok" if not wrong else "FAIL"} {3 * (len(rows) + len(lines))} rows or lines left out or twice {wrong[:5] or ""}')
 print(f'{"PASS" if all(results) else "FAIL"}: {sum(results)} of {len(results)}')
 sys.exit(not all(results))
