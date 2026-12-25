@@ -1,6 +1,7 @@
 // G1: parte C++ comune del guscio generato (vedi guscio_comune.cpp). La parte propria di ogni chip la scrive genera.py.
 #pragma once
 #include "svdpi.h"
+#include <stdint.h>
 
 extern "C" {
 // apre un guscio (un'istanza del chip): file .fnxm, nome del chip, sha256 atteso del file, porte di ingresso (nome e
@@ -30,6 +31,20 @@ struct FnxgName {
 // wrapper module exports, called in the scope of its instance; refresh returns 0 if done.
 int fnxg_names(void *g, const char *path, const struct FnxgName *names, int n, int (*moment)(), int (*refresh)(),
                void (*stop)(const char *));                                              // 0 = done
+// a chip with asynchronous resets (multi_clock.py): the registers of each reset with the value it gives (16-bit words), the last one
+// has k = -1. covered(k): 1 if the next step of the engine would put that value over what a bench writes
+struct FnxgReset { int k; const char *engine; int width; const uint16_t *value; };
+int fnxg_resets(void *g, const struct FnxgReset *resets, int (*covered)(int));           // 0 = done, before fnxg_names
+int fnxg_reset(void *g, int k);                                                          // the registers of reset k take it
+// a chip with asynchronous resets or more clocks: what the changes of the inputs and the edges of the clocks say to each other, see Moves
+// in guscio_comune.cpp and body() in multi_clock.py. A result < 0 (open and missing: not 0) is a stop, and fnxg_moves_why says it
+void *fnxg_moves(const char *inputs, const char *clocks);
+const char *fnxg_moves_why(void *m);
+int fnxg_moves_change(void *m, int k, int same, int ticks);
+int fnxg_moves_open(void *m, int k, int changes, int later);
+int fnxg_moves_tick(void *m);
+int fnxg_moves_edge(void *m, int k, int v, int steps);
+int fnxg_moves_missing(void *m, int steps);
 enum { FNXG_CHECK, FNXG_READ, FNXG_DEPOSIT, FNXG_FORCE, FNXG_RELEASE };
 // 1 = done, and *why has a warning or ""; 0 = not done, and *why has the reason. limit: the bits of the bench's buffer
 int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const char **why);

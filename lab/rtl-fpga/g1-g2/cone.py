@@ -18,8 +18,10 @@ class Cone:
     """nodes: {id: (op, width, arguments, integers)} in an order where each one comes after its arguments; registers,
     memories, inputs: sets of ids."""
 
-    def __init__(self, f, values):
-        self.f, self.values = f, list(values)
+    def __init__(self, f, values, alias=None):
+        """alias: {node: register} for the nodes that are that register in the wrapper (multi_clock.py)"""
+        self.f, alias = f, alias or {}
+        self.values = [alias.get(x, x) for x in values]
         names = {i: n for i, n, _w in f.ingressi}
         seen, todo = set(), list(self.values)
         self.registers, self.memories, self.inputs = [], [], {}
@@ -32,6 +34,7 @@ class Cone:
                 self.inputs[x] = names[x]
             elif x in f.nodi:
                 op, _w, arguments, _k = f.nodi[x]
+                arguments = [alias.get(y, y) for y in arguments]
                 if op == 'memr':
                     if arguments[0] not in self.memories:
                         self.memories.append(arguments[0])
@@ -41,7 +44,7 @@ class Cone:
                 self.registers.append(x)
         self.registers.sort()
         self.memories.sort()
-        self.nodes = {i: v for i, v in f.nodi.items() if i in seen}
+        self.nodes = {i: (v[0], v[1], [alias.get(y, y) for y in v[2]], v[3]) if alias else v for i, v in f.nodi.items() if i in seen}
 
     def write_names(self):
         """[(memory, [(enable, address, data): the hidden outputs' (name, width, id)])]"""
