@@ -49,7 +49,7 @@ scambio su FPGA vera --> ritardo misurato --> se vicino a 2.288 cicli nessuna le
 - **[GAP]** circuito con L = 5 su griglie grandi: messo nella prima prova.
 
 ## Performance
-- Prima prova: 36 compilazioni da circa 30 minuti (tre valori di L, con e senza scambio, sei tentativi). Su 20 macchine gratis circa due giri. La memoria su GitHub non è provata.
+- Prima prova: 18 compilazioni da circa 30 minuti (tre valori di L, sei tentativi). Stanno in un giro su 20 macchine gratis. La memoria su GitHub non è provata.
 
 ## Outside voice
 Revisori esterni nuovi: `29-revisore-esterno-strada-5.5x.md`, tutti i giri.

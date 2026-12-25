@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Oggi, con la stima **vecchia** dello scambio fra le FPGA (§1) | 3,1× | 3,4× |
 | Oggi, con la stima **nuova** e sei tentativi del compilatore | 3,7-4,4× | 4,1-4,8× |
-| Strada consigliata, stima vecchia | 4,0-5,0× | 4,2-5,2× |
+| Strada consigliata, stima vecchia (2.288 cicli) | 4,0-4,5× | 4,2-4,6× |
 | **Strada consigliata, stima nuova**, restando in ciò che il circuito ha già provato | 4,3-5,4× | **4,7-5,6×** |
 | Come sopra, nel caso migliore, mai provato | fino a 5,9× | fino a 6,1× |
 
@@ -14,7 +14,9 @@
 
 **La strada: accorciare l'attesa dei risultati dentro i core.** Oggi un'istruzione aspetta 14 cicli il risultato di quella prima, ma nel nostro circuito il lavoro è finito dopo 3: gli altri 11 sono stadi vuoti. Prima il modo che non costa sviluppo, 5-7 stadi. Poi istruzioni più ricche. Se non basta, la corsia veloce, che chiede un altro pezzo di circuito.
 
-**La prima prova, gratis, 1-2 giorni:** compilare lr10 con 5 e 7 stadi al posto di 14. **Ci fa cambiare strada** se il ciclo senza scambio resta sopra 2.474, o se l'ultimo dato parte dopo il ciclo 700 circa: allora i meno stadi non bastano e si guarda la corsia. **L'esito più probabile è in mezzo:** calcolo vicino alla soglia, e scambio da decidere con il ritardo vero fra le FPGA (§7). **Niente è partito: decide Mirco (§8).**
+**La prima prova, gratis, 1-2 giorni:** compilare lr10 con 5 e 7 stadi al posto di 14. **Ci fa cambiare strada** se a 5 stadi, contando 250 MHz, il ciclo resta sopra 2.524 anche cercando il programma più corto, o se l'ultimo dato parte dopo il ciclo 700 circa anche tolte le scadenze: allora si prepara la corsia. **Mi aspetto un esito in bilico:** è possibile che uno dei due limiti venga superato, e lo scambio si decide solo con il ritardo vero fra le FPGA (§7). **Niente è partito: decide Mirco (§8).**
+
+**Entro il 16 aprile?** Possibile, non sicuro. I passi già stimati sono almeno 10-16 giorni; altri pezzi non sono stimati. Nel calendario senza intoppi il margine era di 40 giorni. Con intoppi non ci stanno, se non si fanno insieme ad altri lavori.
 
 **Che cosa vendiamo e a chi:** ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato.
 
@@ -24,7 +26,7 @@
 - **Dalla sintesi gratuita (Yosys, tempi STIMATI):** con 5 o 7 stadi il percorso più lento del core non si allunga.
 - **RIPORTATO dal repository:** Verilator 19,96 kHz (misurato, `../verilator-lr10/RISULTATI-MISURA.md`); il calendario di lr10 a 14 stadi; 229,9 MHz, da una sintesi con 64 core.
 - **STIMATO:** tutte le velocità del motore. Non ha mai girato con lr10 su 8 FPGA.
-- **NON verificato:** il ciclo di lr10 con meno di 14 stadi (è la prima prova); che 324 core stiano in una FPGA; i 250 MHz; i ritardi veri fra 8 FPGA; di quanto possono arrivare tardi i dati su lr10; il guadagno delle istruzioni ricche con un compilatore vero.
+- **NON verificato:** il ciclo di lr10 con meno di 14 stadi (è la prima prova); che 324 core stiano in una FPGA; i 250 MHz; qual è il percorso che oggi ferma il core a 229,9 MHz; i ritardi veri fra 8 FPGA; di quanto possono arrivare tardi i dati su lr10; il guadagno delle istruzioni ricche con un compilatore vero.
 - **Calcoli:** `lab/rtl-fpga/lavori-lanciabili/road/`: `road.py`, rifatto da capo in `road.awk`. `compare_road.sh` controlla che siano uguali, anche muovendo 50 ingressi del 3%, uno alla volta. Questo prova che i conti sono giusti, non che il modello lo sia.
 
 ## 1. Dove vanno i cicli oggi
@@ -57,7 +59,7 @@ Con lo scambio gratis restano 2.931 cicli, cioè 4,27×. Su lr10 senza memoria e
 
 **Perché meno stadi non rallenta il core.** Lo studio del 18/12 (`../luce-giro4/RISULTATO.md` §3) aveva già misurato che l'attesa corta dimezza il ciclo sui chip in una FPGA. La mise da parte perché "un core con meno stadi gira più piano". È vero in generale, ma non per il circuito che abbiamo scritto dopo: lì tutto il calcolo sta in uno stadio solo, e gli stadi dal quarto in poi sono solo ritardo (letto in `core-v4/rtl/fnx4_core.sv`). La sintesi gratuita dà il percorso più lento a 5,0 ns con 14 stadi e 4,7 con 7 e con 5. Il circuito ha già passato le sue prove con 3, 4, 7 e 14 stadi su griglie piccole; con 5 stadi ci sono solo due programmi piccoli, e le griglie grandi sono provate solo a 14.
 
-**Che cosa resta aperto su questo punto.** Gli stadi vuoti possono anche servire a Vivado per i fili lunghi, con la FPGA piena. Lo dice solo la sintesi vera. E per le istruzioni ricche uno stadio in più serve: per questo si prova anche 7, che con core pieni come quelli di lr10 allunga il calcolo solo dell'1-2% rispetto a 5, ma fa partire l'ultimo dato dal 6 al 28% più tardi.
+**Che cosa resta aperto su questo punto.** Gli stadi vuoti possono anche servire a Vivado per i fili lunghi, con la FPGA piena. Lo dice solo la sintesi vera. E per le istruzioni ricche uno stadio in più serve: per questo si prova anche 7, che con core pieni come quelli di lr10 allunga il calcolo solo dell'1-2% rispetto a 5, ma fa partire l'ultimo dato dal 6 al 29% più tardi.
 
 ## 3. Come si sommano davvero
 Non si sommano. Il ciclo dura quanto **il più lento** fra due conti: il calcolo, e la strada "ultimo dato spedito, viaggio, uso dentro l'altra FPGA".
@@ -130,33 +132,40 @@ Nessun file di questi lavori è stato toccato.
 ## 7. La strada consigliata, passo per passo
 1. **Prima prova** (gratis, 1-2 giorni): qui sotto.
 2. **Istruzioni ricche** nel modello e nel compilatore, prima di chiudere A3 (gratis, 8-12 giorni STIMATI, più contratto e circuito, non stimati).
-3. **Clock a 250:** il lavoro del core diviso su due stadi, prima con la sintesi gratuita (2-4 giorni). Raccolta, consegna e porta dell'host vanno guardate insieme: i loro giorni non sono stimati.
+3. **Clock a 250:** prima serve sapere qual è il percorso lento vero, con il file intero della sintesi del 24/12, che è sul computer di Mirco (0 €). Se è quello che indica la sintesi gratuita, si divide il lavoro del core su due stadi (2-4 giorni). Raccolta, consegna e porta dell'host vanno guardate insieme: i loro giorni non sono stimati.
 4. **Scambio:** scadenze dentro A3, e nel conto i ritardi misurati sulla FPGA vera.
 
-**Se i meno stadi non bastano:** la corsia, decisa prima della sintesi di lr10. **Se è lo scambio vero a costare 2.288 cicli:** va accorciato lui, e finché non succede la strada non arriva a 5,5×.
+**Se i meno stadi non bastano:** la corsia, decisa prima della sintesi di lr10, dopo aver misurato le scadenze se il problema è l'ultimo dato. **Se è lo scambio vero a costare 2.288 cicli:** va accorciato lui, e finché non succede la strada non arriva a 5,5×.
 
 **Il calendario.** Le date della tabella di marcia sono sospese e qui non ne scrivo di nuove. I passi 2 e 3 sono almeno 10-16 giorni in fila, più il circuito delle istruzioni ricche. La corsia ne aggiunge almeno 8, più il compilatore per otto FPGA. Prima della misura di oggi il lancio era previsto il 07/03, 40 giorni prima del limite del 16/04, o il 15/04 con intoppi: nel secondo caso questi giorni **non ci stanno**, se non si fanno insieme ad altri lavori.
 
 ### La prima prova
-- **Che cosa:** lr10 con memoria, 324 core, 8 FPGA, compilatore vero, a 14, 7 e 5 stadi, sei tentativi ciascuno, una volta senza scambio e una con lo scambio a **1.919 cicli**. Un tentativo dura circa 30 minuti: in parallelo su GitHub Actions, se la memoria basta (qui il picco della macchina è stato 10,4 GB).
+- **Che cosa:** lr10 con memoria, 324 core, 8 FPGA, compilatore vero, a 14, 7 e 5 stadi, sei tentativi ciascuno, con lo scambio a **1.919 cicli** (la stessa corsa calcola anche il ciclo senza scambio). Un tentativo dura circa 30 minuti: in parallelo su GitHub Actions, se la memoria basta (qui il picco della macchina è stato 10,4 GB).
+- **Da preparare prima:** `real_compiler.sh` fa due tentativi e va portato a sei; con 16 GB conviene usare 2 processi e non 4; se si divide fra più macchine, tutte devono partire dalla stessa divisione del chip.
 - **Insieme, gratis:** le prove del circuito con 5 stadi, anche su una griglia grande.
-- **Fra 5 e 7 stadi** si tiene quello con il periodo più corto nella corsa con lo scambio, e si leggono tutti e due i numeri di quel caso solo.
+- **A che cosa servono i tre casi:** 14 dà il punto di partenza, che con la memoria e sei tentativi oggi manca. Si decide sul 5. Il 7 si scrive accanto, perché le istruzioni ricche possono volere uno stadio in più.
+- **I due numeri si leggono nello stesso programma,** quello con lo scambio. Il ciclo senza scambio serve da controllo quando il primo è troppo lungo.
+- **Se le due letture danno esiti diversi** vale la più severa.
 
-| Che cosa si legge | A 250 MHz | A 229,9 MHz | Che cosa si fa |
+| Che cosa si legge | A 250 MHz: **decide questa colonna** | Se il clock resta 229,9 | Che cosa si fa |
 | --- | --- | --- | --- |
-| Ciclo senza scambio | fino a 2.224 | fino a 2.045 | il calcolo basta anche senza istruzioni ricche |
-| | fino a 2.474 | fino a 2.295 | si continua con le istruzioni ricche |
-| | **oltre 2.474** | **oltre 2.295** | **i meno stadi non bastano per il calcolo: si prepara la corsia** |
-| Ultimo dato, scambio 1.919 | fino a 353 | fino a 269 | lo scambio basta, se è come nella stima nuova |
-| | fino a 700 circa | fino a 610 circa | **non deciso**: si continua, e decidono le scadenze e il ritardo vero |
-| | **oltre 700 circa** | **oltre 610 circa** | **i meno stadi non bastano per lo scambio: scadenze o corsia** |
+| Ciclo (VCPL) | fino a 2.224 | fino a 2.045 | il calcolo basta anche senza istruzioni ricche |
+| | da 2.225 a 2.424 | da 2.046 a 2.245 | si continua con le istruzioni ricche |
+| | da 2.425 a 2.524 | da 2.246 a 2.345 | **non deciso** (la soglia è 2.474): si continua, e si rifà il conto con le istruzioni ricche |
+| | **oltre 2.524** | **oltre 2.345** | se il ciclo senza scambio è fino a 2.474, **non deciso**: si cerca un programma più corto fra quelli già calcolati. **Altrimenti si prepara la corsia** |
+| Ultimo dato | fino a 353 | fino a 269 | lo scambio basta, se è come nella stima nuova |
+| | da 354 a 700 circa | da 270 a 610 circa | **non deciso:** si continua, e decidono le scadenze e il ritardo vero |
+| | **oltre 700 circa** | **oltre 610 circa** | **prima si misurano le scadenze.** Se l'invio meno il ritardo permesso resta sopra 700, **si prepara la corsia** |
 
-- **Che cosa mi aspetto, scritto prima** (stima da lr10 senza memoria): ciclo a 5 stadi fra 2.065 e 2.472, più probabile in alto; ultimo dato fra 408 e 688. Cioè: calcolo appena dentro, scambio "non deciso".
+- **Che cosa mi aspetto, scritto prima** (stima da lr10 senza memoria): ciclo a 5 stadi fra 2.065 e 2.472, più probabile in alto; ultimo dato fra 408 e 688. Il ciclo previsto non conta il prezzo degli invii anticipati, che su lr10 è fra lo 0,6 e il 13%: quindi il ciclo letto può stare fra circa 2.080 e 2.790. Anche l'ultimo dato può superare 700: il 408-688 parte da un programma fatto per lo scambio a 2.288. Un esito "oltre" non sarebbe una sorpresa.
 - **Nel caso "non deciso"** la strada continua con i passi gratis: istruzioni ricche e misura delle scadenze. Il ritardo vero arriva dalle FPGA: la corsa breve lo dà su una, quello fra otto aspetta la quota AWS. **La corsia la decide Mirco, prima della sintesi di lr10**, con quei numeri.
-- **Vicino alle soglie,** entro 50 cicli, il risultato vale come "non deciso". Le soglie del ciclo sono generose: contano le parole ricevute al 2,4% e non il prezzo degli invii anticipati, che su lr10 va dallo 0,6 al 13%.
+- **Le soglie del ciclo** contano le parole ricevute al 2,4%. Se fossero il 7% scenderebbero di circa 100.
 - **Le scadenze contano lotto per lotto:** di ogni lotto si prende l'invio meno il ritardo permesso, e vale il più alto.
 - **Il 700** è il limite di 636 (410 cicli dentro l'altra FPGA) alzato del 10% che le istruzioni ricche tolgono alla FPGA che manda più tardi. Con la FPGA che ci guadagna di più sarebbe 820.
-- **La corsia si giudica con la regola già scritta** (C5b): stesso programma con e senza corsia, 3 semi, almeno il 5% in meno in tutti e tre. Se non passa con il programma di oggi non è bocciata: quel programma non sa mandare presto i dati.
+- **La corsia si giudica con la regola già scritta** (C5b): stesso programma con e senza corsia, almeno il 5% di velocità in più come mediana di 3 semi, e più veloce in tutti e tre; se non decide, altri 3 semi. Se non passa con il programma di oggi non è bocciata: quel programma non sa mandare presto i dati.
 
 ## 8. Che cosa decide Mirco
 **Una domanda: parte la prima prova su lr10 con meno stadi?** Costa 0 € e 1-2 giorni. **Consiglio: sì.** Fino al risultato conviene tenere ferma la sintesi a 324 core: con 14 stadi andrebbe probabilmente rifatta.
+
+## Revisioni
+gstack: `gstack/28-plan-ceo-eng-review-strada-5.5x.md`. Revisori esterni, uno nuovo a ogni giro (`gstack/29-revisore-esterno-strada-5.5x.md`), critici / alti / medi / bassi: 0/4/5/4, 0/3/7/7, 0/2/6/4, **0/0/6/4**, **0/0/3/5**. Corretti tutti.

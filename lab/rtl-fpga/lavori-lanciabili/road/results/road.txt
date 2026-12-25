@@ -30,36 +30,36 @@ first test|expected cycle with 5 stages|2065 to 2472
 waits over the heaviest core|lr10 0.38|small chip, eight FPGAs 0.29|small chip, one FPGA 0.87
 left of the waits, 7 stages|low 0.275|high 0.874|last send 524-730
 last send with the lane|263-610
-together|14 stages, six attempts|210 MHz|worst 3.41|best as tried 4.00|best 4.00|older exchange 3.41-3.89
-together|14 stages, six attempts|229.9 MHz|worst 3.73|best as tried 4.37|best 4.37|older exchange 3.70-4.07
-together|14 stages, six attempts|250 MHz|worst 4.06|best as tried 4.76|best 4.76|older exchange 3.86-4.23
-together|14 stages, six attempts|275 MHz|worst 4.47|best as tried 5.08|best 5.08|older exchange 4.05-4.42
-together|14 stages, six attempts|300 MHz|worst 4.82|best as tried 5.30|best 5.30|older exchange 4.22-4.59
-together|5 stages|210 MHz|worst 3.53|best as tried 4.95|best 4.95|older exchange 3.53-4.86
-together|5 stages|229.9 MHz|worst 3.86|best as tried 5.37|best 5.42|older exchange 3.86-5.03
-together|5 stages|250 MHz|worst 4.20|best as tried 5.58|best 5.89|older exchange 4.20-5.18
-together|5 stages|275 MHz|worst 4.62|best as tried 5.82|best 6.34|older exchange 4.39-5.34
-together|5 stages|300 MHz|worst 5.04|best as tried 6.04|best 6.55|older exchange 4.55-5.49
-together|7 stages and richer instructions|210 MHz|worst 3.87|best as tried 5.13|best 5.34|older exchange 3.80-4.61
-together|7 stages and richer instructions|229.9 MHz|worst 4.24|best as tried 5.36|best 5.57|older exchange 3.98-4.78
-together|7 stages and richer instructions|250 MHz|worst 4.61|best as tried 5.57|best 5.78|older exchange 4.14-4.94
-together|7 stages and richer instructions|275 MHz|worst 4.96|best as tried 5.81|best 6.02|older exchange 4.33-5.11
-together|7 stages and richer instructions|300 MHz|worst 5.18|best as tried 6.03|best 6.23|older exchange 4.49-5.26
-together|5 stages and richer instructions|210 MHz|worst 3.92|best as tried 5.14|best 5.63|older exchange 3.86-4.86
-together|5 stages and richer instructions|229.9 MHz|worst 4.29|best as tried 5.37|best 5.90|older exchange 4.04-5.03
-together|5 stages and richer instructions|250 MHz|worst 4.67|best as tried 5.58|best 6.11|older exchange 4.20-5.18
-together|5 stages and richer instructions|275 MHz|worst 5.04|best as tried 5.82|best 6.34|older exchange 4.39-5.34
-together|5 stages and richer instructions|300 MHz|worst 5.26|best as tried 6.04|best 6.55|older exchange 4.55-5.49
-together|lane|210 MHz|worst 3.96|best as tried 4.64|best 4.64|older exchange 3.96-4.64
-together|lane|229.9 MHz|worst 4.34|best as tried 5.08|best 5.08|older exchange 4.15-5.08
-together|lane|250 MHz|worst 4.72|best as tried 5.53|best 5.53|older exchange 4.32-5.51
-together|lane|275 MHz|worst 5.19|best as tried 5.82|best 6.08|older exchange 4.50-5.67
-together|lane|300 MHz|worst 5.41|best as tried 6.04|best 6.63|older exchange 4.67-5.80
-together|lane and richer instructions|210 MHz|worst 4.48|best as tried 5.14|best 5.24|older exchange 3.97-5.22
-together|lane and richer instructions|229.9 MHz|worst 4.73|best as tried 5.37|best 5.74|older exchange 4.15-5.37
-together|lane and richer instructions|250 MHz|worst 4.94|best as tried 5.58|best 6.24|older exchange 4.32-5.51
-together|lane and richer instructions|275 MHz|worst 5.19|best as tried 5.82|best 6.80|older exchange 4.50-5.67
-together|lane and richer instructions|300 MHz|worst 5.41|best as tried 6.04|best 6.99|older exchange 4.67-5.80
+together|14 stages, six attempts|210 MHz|worst 3.41|best as tried 4.00|best 4.00|older exchange 3.41-3.52
+together|14 stages, six attempts|229.9 MHz|worst 3.73|best as tried 4.37|best 4.37|older exchange 3.70-3.70
+together|14 stages, six attempts|250 MHz|worst 4.06|best as tried 4.76|best 4.76|older exchange 3.86-3.86
+together|14 stages, six attempts|275 MHz|worst 4.47|best as tried 5.08|best 5.08|older exchange 4.05-4.05
+together|14 stages, six attempts|300 MHz|worst 4.82|best as tried 5.30|best 5.30|older exchange 4.22-4.22
+together|5 stages|210 MHz|worst 3.53|best as tried 4.95|best 4.95|older exchange 3.53-4.30
+together|5 stages|229.9 MHz|worst 3.86|best as tried 5.37|best 5.42|older exchange 3.86-4.48
+together|5 stages|250 MHz|worst 4.20|best as tried 5.58|best 5.89|older exchange 4.20-4.64
+together|5 stages|275 MHz|worst 4.62|best as tried 5.82|best 6.34|older exchange 4.39-4.82
+together|5 stages|300 MHz|worst 5.04|best as tried 6.04|best 6.55|older exchange 4.55-4.98
+together|7 stages and richer instructions|210 MHz|worst 3.87|best as tried 5.13|best 5.34|older exchange 3.80-4.10
+together|7 stages and richer instructions|229.9 MHz|worst 4.24|best as tried 5.36|best 5.57|older exchange 3.98-4.28
+together|7 stages and richer instructions|250 MHz|worst 4.61|best as tried 5.57|best 5.78|older exchange 4.14-4.44
+together|7 stages and richer instructions|275 MHz|worst 4.96|best as tried 5.81|best 6.02|older exchange 4.33-4.63
+together|7 stages and richer instructions|300 MHz|worst 5.18|best as tried 6.03|best 6.23|older exchange 4.49-4.79
+together|5 stages and richer instructions|210 MHz|worst 3.92|best as tried 5.14|best 5.63|older exchange 3.86-4.30
+together|5 stages and richer instructions|229.9 MHz|worst 4.29|best as tried 5.37|best 5.90|older exchange 4.04-4.48
+together|5 stages and richer instructions|250 MHz|worst 4.67|best as tried 5.58|best 6.11|older exchange 4.20-4.64
+together|5 stages and richer instructions|275 MHz|worst 5.04|best as tried 5.82|best 6.34|older exchange 4.39-4.82
+together|5 stages and richer instructions|300 MHz|worst 5.26|best as tried 6.04|best 6.55|older exchange 4.55-4.98
+together|lane|210 MHz|worst 3.96|best as tried 4.64|best 4.64|older exchange 3.96-4.57
+together|lane|229.9 MHz|worst 4.34|best as tried 5.08|best 5.08|older exchange 4.15-4.75
+together|lane|250 MHz|worst 4.72|best as tried 5.53|best 5.53|older exchange 4.32-4.90
+together|lane|275 MHz|worst 5.19|best as tried 5.82|best 6.08|older exchange 4.50-5.07
+together|lane|300 MHz|worst 5.41|best as tried 6.04|best 6.63|older exchange 4.67-5.23
+together|lane and richer instructions|210 MHz|worst 4.48|best as tried 5.14|best 5.24|older exchange 3.97-4.57
+together|lane and richer instructions|229.9 MHz|worst 4.73|best as tried 5.37|best 5.74|older exchange 4.15-4.75
+together|lane and richer instructions|250 MHz|worst 4.94|best as tried 5.58|best 6.24|older exchange 4.32-4.90
+together|lane and richer instructions|275 MHz|worst 5.19|best as tried 5.82|best 6.80|older exchange 4.50-5.07
+together|lane and richer instructions|300 MHz|worst 5.41|best as tried 6.04|best 6.99|older exchange 4.67-5.23
 sends with the richer instructions|0.776 to 0.933 of before
 deadline that brings the exchange to the goal at 250 MHz, 5 stages|worst|335
 deadline that brings the exchange to the goal at 250 MHz, 5 stages|older exchange, worst|704

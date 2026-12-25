@@ -28,3 +28,24 @@ Ogni giro un Claude nuovo, con i soli file e la domanda. Oggetto: `../STRADA-5.5
 | **ALTO** "se non passa la corsia, nessuna strada" poggiava su un programma che tratta male lo scambio: con il compilatore vero i 5 stadi (3.150) battono la corsia (3.501) | frase tolta, tabella con il compilatore vero, la corsia non si boccia con quel programma |
 | Medi: casi con la stima vecchia in cima; ultimo invio fermo a 940; 242 MHz; 2.288 e uso interno; soglia 820 ottimista; scadenze per lotto e programma da adattare | corretti |
 | Bassi: circuito delle istruzioni ricche contro corsia; controllo di `fuse.py`; previsione senza memoria; fonte di Parendi | corretti |
+
+## Giro 4: pulito, 0 critici, 0 alti, 6 medi, 4 bassi
+| Rilievo | Esito |
+| --- | --- |
+| Medio: riga "stima vecchia" calcolata in parte con 2.005 cicli | corretto nei due programmi: 4,0-4,5× e 4,2-4,6× |
+| Medio: quale colonna comanda, e margine attorno alla soglia | decide 250 MHz; 2.424-2.524 è "non deciso", stesso numero in cima |
+| Medio: soglia del calcolo sul ciclo senza scambio | ora sul ciclo della corsa con lo scambio |
+| Medio: regola C5b riportata male | corretta |
+| Medio: niente sul 16 aprile nelle prime righe | aggiunto |
+| Medio: percorso lento a 229,9 MHz non conosciuto | aggiunto ai non verificati e al passo 3 |
+| Bassi: ordine fra scadenze e corsia; 5 e 7 stadi; a che serve il 14; 29% | corretti |
+
+## Giro 5, sulle correzioni: pulito, 0 critici, 0 alti, 3 medi, 5 bassi
+| Rilievo | Esito |
+| --- | --- |
+| Medio: il compilatore sceglie il periodo, quindi il ciclo può superare 2.524 senza colpa dei pochi stadi | aggiunto il controllo con il ciclo senza scambio |
+| Medio: "coprono la differenza" senza numero | ora è 700 |
+| Medio: previsione troppo ottimista | ora 2.080-2.790, e l'ultimo dato può superare 700 |
+| Bassi: tentativi, memoria e divisione in `real_compiler.sh`; corsa doppia; bordi della tabella; condizioni nelle prime righe; ordine scadenze e corsia | corretti con le parole del revisore |
+
+Le ultime correzioni sono di testo e non sono state rilette da un altro revisore.

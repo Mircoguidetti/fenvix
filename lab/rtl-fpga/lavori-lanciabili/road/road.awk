@@ -25,7 +25,7 @@ function all(name, wl, wh, s1, s2, lat, fw_, base,   i, f, slow, fast, ts, ti) {
         printf "together|%s|%s MHz|worst %.2f|best as tried %.2f|best %.2f|older exchange %.2f-%.2f\n", name, f, \
             times(big_of(slow / f, us_of(s2, lat, n["inside_high"], n["transport_eight"], f))), times(big_of(fast / f, us_of(ts, lat, ti, n["transport_eight"], f))), \
             times(big_of(fast / f, us_of(s1, lat, n["inside_low"], n["transport_eight"], f))), times(big_of(slow / f, us_of(s2, lat, n["inside_high"], n["transport_old"], f))), \
-            times(big_of(fast / f, us_of(s1, lat, n["inside_low"], n["transport_old"], f)))
+            times(big_of(fast / f, us_of(s1, lat, n["inside_high"], n["transport_old"], f)))
     }
 }
 BEGIN { FS = ","; split("210 229.9 250 275 300", mhz, " ") }

@@ -46,7 +46,7 @@ def together():
                    max(fast, exchange(tried[0], lat, tried[1], N['transport_eight'], f)),
                    max(fast, exchange(sends[0], lat, N['inside_low'], N['transport_eight'], f)),
                    max(slow, exchange(sends[1], lat, N['inside_high'], N['transport_old'], f)),
-                   max(fast, exchange(sends[0], lat, N['inside_low'], N['transport_old'], f)))
+                   max(fast, exchange(sends[0], lat, N['inside_high'], N['transport_old'], f)))
     seven = ((N['six_7'] - N['six_load']) / (N['six_14'] - N['six_load']), (N['real_7'] - N['real_words_7']) / (N['real_14'] - N['real_words_14']))
     send7 = [N['last_send'] * N[f'real_send_7_{k}'] / N[f'real_send_14_{k}'] for k in ('best', 'worst')]
     print(f'left of the waits, 7 stages|low {seven[0]:.3f}|high {seven[1]:.3f}|last send {send7[0]:.0f}-{send7[1]:.0f}')
