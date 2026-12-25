@@ -6,16 +6,24 @@ file, and so does the line of a wrapper that fell by itself. Exit 0 only if all 
 import re
 import sys
 
-CUT = re.compile(r'NO END.* first fingerprint that differs: none \| ')
+CUT = re.compile(r'NO END.*DIFFERENT at line (\d+) of (\d+) and (\d+), first fingerprint that differs: none \| ')
 STOPPED = re.compile(r'\| exit (124|137|143)$')     # stopped from outside: out of time, or killed
+
+
+def cut_off(row):
+    """The first line that differs is the one after the end of the shorter log: all that was there was the same."""
+    m = CUT.match(row)
+    return m is not None and int(m.group(1)) > min(int(m.group(2)), int(m.group(3)))
+
+
 out, rows, sides, lines, cut = sys.argv[1], [], set(), set(), []
 for name in sys.argv[2:]:
     text = [re.sub(r'^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ', '', x) for x in open(name, encoding='utf-8', errors='replace').read().splitlines()]
     here = [x for x in text if re.search(r' \| t6_3_\S+ \| messages ', x)]
     if not here:
         sys.exit(f'{name}: no row of compare.py')
-    cut += [x.split(' | ')[1] for x in here if CUT.match(x)]
-    rows += [x for x in here if not CUT.match(x)]
+    cut += [x.split(' | ')[1] for x in here if cut_off(x)]
+    rows += [x for x in here if not cut_off(x)]
     mine = {x for x in text if x.startswith('side B: ')}
     if len(mine) != 1:
         sys.exit(f'{name}: {len(mine)} wrappers')
