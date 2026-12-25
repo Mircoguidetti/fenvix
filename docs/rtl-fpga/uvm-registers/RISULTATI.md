@@ -21,7 +21,7 @@ Come si usa: `genera.py ... --backdoor`, poi nel banco si compilano `fnx_uvm.sv`
 | 5 | Un test UVM per ogni caso di G3 e per ogni limite | @P5@ |
 | 6 | Guasti messi apposta nel codice nuovo | 73 guasti, tutti visti |
 | 7 | Il lato C usa solo `svdpi.h` | P0 e P1 passano su 5 gusci con `--backdoor` |
-| 8 | Tutte le prove di G1-G3 rifatte alla fine | @P8@ |
+| 8 | Tutte le prove di G1-G3 rifatte alla fine | 17 prove su 17 come attese, sul codice unito. I casi piccoli sono 216 su 216. Girate in tre gruppi per usare tutti i core (`rifai_g12.sh CARTELLA PROVA...`), circa 2 ore e mezza in tutto con altre prove insieme |
 | 9 | gstack e revisore esterno | Ultimo giro pulito: vedi in fondo |
 
 In più: il modello dei registri di UVM (`read`, `write`, `mirror`, `peek`, `poke` dal retro) dà le stesse righe su chip e guscio, con UVM 2017-1.0 e 2020.3.2.
