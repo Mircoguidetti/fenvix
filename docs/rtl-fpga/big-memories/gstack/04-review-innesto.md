@@ -11,6 +11,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 2 | revisore esterno B | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
 | 3 | revisore esterno C | 0 / 0 / 1 / 2 | **pulito**; corretti tutti |
 | 4 | revisore esterno D | 0 / 0 / 1 / 3 | **pulito**; corretti tutti |
+| 5 | revisore esterno E | 0 / 0 / 0 / 1 | **pulito**; corretto |
 
 Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella libreria.
 
@@ -45,8 +46,11 @@ Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella 
 ## Giro 4
 **Revisore D**, sulle ultime correzioni. Nessun numero sbagliato; quattro buchi della ricerca di `readers.py`, che oggi non nascondono niente:
 1. MEDIO: `"\nMEM "` non era trovato. **Corretto** con la ricerca proposta dal revisore.
-2. BASSO: guardava solo sette tipi di file, e solo in `lab/rtl-fpga`. **Corretto:** ora guarda tutto il repository e lascia fuori solo testi, dati e Verilog.
+2. BASSO: guardava solo sette tipi di file, e solo in `lab/rtl-fpga`. **Corretto:** ora guarda tutto il repository e lascia fuori testi, dati, Verilog e due cartelle: questa e `traduttore-radice`.
 3. BASSO: un programma C++ nuovo non ancora in git non veniva compilato. **Corretto.**
 4. BASSO: `#  include` con gli spazi. **Corretto.**
 
 **Cambio di metodo.** Tre giri di fila hanno trovato buchi nella stessa ricerca. Una ricerca di testo non può trovare ogni modo di scrivere un lettore: invece di inseguirli, i testi ora dicono che è un aiuto e non una garanzia. I lettori di oggi li hanno cercati anche a mano i revisori A e C, in tutto `lab/rtl-fpga`.
+
+## Giro 5
+**Revisore E**, sull'ultima correzione: un BASSO, la frase del giro 4 non nominava le due cartelle lasciate fuori e i file `.tcl`. **Corretta** la frase; i `.tcl` ora si guardano.
