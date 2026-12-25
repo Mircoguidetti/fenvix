@@ -6,6 +6,7 @@
   python3 sample.py draw-cores LIST  the second list, sample2.tsv (then SAMPLE=sample2 for the commands below)
   python3 sample.py list-github      the names for the third list, github.tsv: public projects in Verilog or SystemVerilog with 20 stars or more (GitHub search, needs gh)
   python3 sample.py draw-github      240 of them in random order: sample3.tsv (then SAMPLE=sample3)
+  SAMPLE=chosen: chosen.tsv, names picked by us because they should be large; no share can be read from them
   python3 sample.py part K N         measures one design every N from the K-th and prints the rows (github workflow chip-sample, all the designs)
   python3 sample.py gather LOG ...   puts the rows of the logs into results/sample.tsv
   python3 sample.py one ORDER ...    measures only these designs of the list
@@ -148,7 +149,7 @@ def try_top(top, files, folders, d, limit):
     except cells.Failed as e: raise cells.Failed(f"{first} / slang: {cells.reason(d + '/logic.log') or e}")
 
 
-def measure(item, limit=300):
+def measure(item, limit=int(os.environ.get("LIMIT", "300"))):
     """item: number in the order and project. The row is the largest top among the ones measured"""
     order, project = item; name = project.replace("/", "__"); address, _, branch = project.partition("@"); repo = f"{SRC}/{name}"; d = f"{WORK}/{name}"; os.makedirs(d, exist_ok=True); os.makedirs(SRC, exist_ok=True)
     if not os.path.isdir(repo):
@@ -182,7 +183,7 @@ def measure(item, limit=300):
     if not tops and refused: return [order, project, commit, "not measured", "", "", "", "", "", f"{len(refused)} files refused for the characters in their names"]
     if not tops: return [order, project, commit, "no Verilog", "", "", "", "", "", ""]
     best, errors, measured, left, seen = None, [], 0, list(tops), {t[1] for t in tops}
-    end = time.time() + 1500
+    end = time.time() + 5 * limit
     while left and measured < 3 and measured + len(errors) < 16 and time.time() < end:
         left.sort(key=lambda t: (-t[0], t[1])); _, m, p, need = left.pop(0)
         use = sorted(need, key=lambda x: (0 if words[x][2] else 1, files.index(x)))
