@@ -11,7 +11,7 @@ Parole: **guscio** = il modulo generato da `genera.py` che al posto del chip chi
   - lr10 (97 core) e il 5×5 sul guscio: solo il chip a 6 core;
   - lo stato interno del chip bit per bit. Il confronto a ingressi a caso di `genera.py` legge tutti i registri (13.607, e 13.608 nel guscio con i guasti) e le 775 memorie, ma salta i bit che in Verilator sono X, cioè mai scritti: ne ha confrontati davvero fra l'1% e il 4%. Le prove 2b, 3 e 4c confrontano le uscite, tutte e a ogni ciclo;
   - 8.000 cicli nel confronto di `genera.py`, il valore di serie: qui 1.000 per corsa, perché quello legge lo stato in Python;
-  - il traffico, in molte corse a ingressi a caso. Con il reset a caso il chip resta quasi sempre fermo: succede in 3 delle 5 corse della prova 2 e in 6 delle 9 di 1b e di 2b sul guscio buono (da 1 a 5 richieste alla memoria). Quelle corse provano gli ingressi strani. Il traffico vero lo provano 3, 4c e le corse con istruzioni a caso;
+  - il traffico, in molte corse a ingressi a caso. In 3 delle 5 corse della prova 2 il reset a caso non lascia partire il chip, e in 6 delle 9 corse di 1b e di 2b sul guscio buono il chip fa pochissime richieste alla memoria. Quelle corse provano gli ingressi strani. Il traffico vero lo provano 3, 4c e le corse con istruzioni a caso;
   - gli `assert` del chip. Il banco di riferimento li spegne già (`ASSERT_VERBOSE_COND`, `STOP_COND` a 0), quindi mancano dai due lati allo stesso modo: il convertitore non ha dovuto buttare niente (0 operazioni);
   - i 313 avvisi del convertitore, tutti di tipo H6 (un indice che può uscire dalla memoria). Accettati con `--accetta-rapporto`: nessuna prova li ha visti contare, ma non è una dimostrazione.
 
