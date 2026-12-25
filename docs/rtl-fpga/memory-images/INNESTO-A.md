@@ -35,4 +35,4 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 - L'UVM, la corsia, il core v4 e l'host si fermano davanti a un'immagine fino all'innesto B.
 
 ## Dopo
-Gli innesti B e C sono in [PASSAGGIO.md](PASSAGGIO.md), scritto per chi ha solo il repository.
+L'innesto B è fatto: [INNESTO-B.md](INNESTO-B.md). L'innesto C è in [PASSAGGIO.md](PASSAGGIO.md), scritto per chi ha solo il repository.
