@@ -1,7 +1,7 @@
 // The machines of the tests that need numbers: the C++ model of the ISA (core-v4/modello/motore4.cpp) behind the port of include/fnx_port.h.
 //
-// Each FPGA goes on by itself, at its own pace: it stops at the appointments of its agenda until the batch or the credit is there, and
-// batches and credits travel with random delays, in order only inside a batch. What the circuit refuses is refused here too. The words of
+// Each FPGA goes on by itself, at its own pace: it stops at the appointments of its agenda until the batch or the credit is there. A batch
+// enters the mailboxes as soon as the copy that it fills is free (ISA §5.2), which may be a cycle before it is needed. Batches and credits travel with random delays, in order only inside a batch. What the circuit refuses is refused here too. The words of
 // the loader that are not state are compared, when a run starts, with those of core-v4/modello/carica4.py, given by the test; the state is
 // the one written through the port, and before that it is random. So a word that the loader forgets shows up.
 //
@@ -28,6 +28,8 @@ struct Chip {
     uint32_t errors = 0, j = 0, done = 0;
     int64_t total = 0;                                          // cycles since the program is there
     size_t segment = 0;
+    std::vector<uint32_t> got;                                  // [batch]: copies that have entered in this run
+    uint16_t words[2] = {};                                     // of the conditions, for each k mod 2
     std::unordered_map<uint32_t, uint64_t> image;               // tables and programs
     Vcycle v;
 };
@@ -137,7 +139,6 @@ struct Machine {
         way[i].push_back(std::move(x));
     }
     void credit(int i) { back[i].push_back({arrival(back[i].empty() ? 0 : back[i].back().at), i}); }
-    bool here(int i, uint32_t k) const { return !way[i].empty() && way[i].front().at <= time && way[i].front().k == k; }
     // ISA §5.2, §5.6: what is of an old run, or finds the engine stopped, is thrown away; what is of the next one waits
     void throw_away(int f) {
         for (size_t i = 0; i < way.size(); i++) {
@@ -149,42 +150,57 @@ struct Machine {
             }
         }
     }
-    void accept(int i, int copy) {
-        m->consegna(i, way[i].front().d, copy);
-        way[i].pop_front();
-        credit(i);
+    // what has arrived enters, if its copy is no longer in use
+    void accept(int f) {
+        Chip &x = c[f];
+        if (x.state == V4_STOPPED) return;
+        for (size_t i = 0; i < way.size(); i++) {
+            const Lotto &b = m->lotti[i];
+            if (b.a != f) continue;
+            for (auto &q = way[i]; !q.empty() && q.front().at <= time && q.front().run == (uint16_t)x.reg[V4_R_RUN]; q.pop_front()) {
+                const uint32_t k = q.front().k;
+                if ((int32_t)(x.j - k) < (b.tipo == STATO ? 0 : -1)) break;
+                if (k != x.j - x.done + x.got[i]) complain("batch " + std::to_string(i) + ": cycle " + std::to_string(k) + " out of order");
+                if (b.tipo == FERMATA) x.words[k & 1] = q.front().d[0];
+                else m->consegna((int)i, q.front().d, (int)((k + (b.tipo == STATO)) & 1));
+                x.got[i]++;
+                credit((int)i);
+            }
+        }
     }
 
     // ---- an FPGA goes on, up to the next thing that is missing. False: it has not moved
     bool step(int f) {
         Chip &x = c[f];
         throw_away(f);
+        accept(f);
+        // are the state of the cycle before, the inputs of this one, its word of the conditions here?
+        auto missing = [&](int i) {
+            const int type = m->lotti[i].tipo;
+            return !(type == INGRESSO && x.reg[V4_R_HELD]) && x.got[i] < x.done + (type != STATO);
+        };
         if (x.state == V4_STOPPED) {
             if (!x.start_at || time < x.start_at) return false;
             x.start_at = 0;
             x.reg[V4_R_RUN] = x.next_run;
             x.done = 0;
             x.segment = 0;
+            x.got.assign(m->lotti.size(), 0);
             x.state = V4_PREPARING;
             return true;
         }
         if (x.state == V4_PREPARING) { x.state = V4_RUNNING; return true; }
         if (x.state == V4_DRAINING) {
-            for (size_t i = 0; i < way.size(); i++)
-                if (m->lotti[i].a == f && m->lotti[i].tipo == STATO && !here((int)i, x.j - 1)) return false;
-            for (size_t i = 0; i < way.size(); i++)
-                if (m->lotti[i].a == f && m->lotti[i].tipo == STATO) accept((int)i, x.j & 1);
+            for (size_t i = 0; i < way.size(); i++) if (m->lotti[i].a == f && m->lotti[i].tipo == STATO && missing((int)i)) return false;
             x.state = V4_STOPPED;
             return true;
         }
         if (x.segment < seg[f].size()) {
             Segment &s = seg[f][x.segment];
-            auto waits = [&](int i) { return m->lotti[i].tipo == STATO ? x.done > 0 : !x.reg[V4_R_HELD]; };
-            for (int i : s.needs) if (waits(i) && !here(i, m->lotti[i].tipo == STATO ? x.j - 1 : x.j)) return false;
+            for (int i : s.needs) if (missing(i)) return false;
             for (int i : s.begins) if (flying[i] >= m->Q) return false;
             if (!hasty)                                         // or it waits for everything at the beginning of the cycle
-                for (size_t q = x.segment; q < seg[f].size(); q++) for (int i : seg[f][q].needs) if (waits(i) && !here(i, m->lotti[i].tipo == STATO ? x.j - 1 : x.j)) return false;
-            for (int i : s.needs) if (waits(i)) accept(i, x.j & 1);
+                for (size_t q = x.segment; q < seg[f].size(); q++) for (int i : seg[f][q].needs) if (missing(i)) return false;
             if (!x.segment) {
                 x.v.fpga.assign(m->F, Atteso());
                 x.v.lotti.assign(m->lotti.size(), {});
@@ -203,10 +219,8 @@ struct Machine {
         if (x.reg[V4_R_HAS_STOP]) {
             for (size_t i = 0; i < way.size(); i++)
                 if (m->lotti[i].a == f && m->lotti[i].tipo == FERMATA) {
-                    if (!here((int)i, x.j)) return false;
-                    word = way[i].front().d[0];
-                    way[i].pop_front();
-                    credit((int)i);
+                    if (missing((int)i)) return false;
+                    word = x.words[x.j & 1];
                 }
         }
         x.segment = 0;
@@ -413,6 +427,25 @@ int model_fired(Machine *m) { return m->fired; }
 const char *model_wrong(Machine *m) { return m->wrong.c_str(); }
 uint64_t model_calls(Machine *m) { return m->calls; }
 int model_resets(Machine *m) { return m->resets; }
+void model_print(Machine *m) {                                  // to look at a machine that does not move
+    fprintf(stderr, "time %lu, Q %d\n", (unsigned long)m->time, m->m->Q);
+    for (int f = 0; f < m->m->F; f++) {
+        const Chip &x = m->c[f];
+        fprintf(stderr, "FPGA %d: state %d j %u done %u segment %zu of %zu errors %x run %lu N %lu\n", f, x.state, x.j, x.done, x.segment, m->seg[f].size(), x.errors,
+                (unsigned long)x.reg[V4_R_RUN], (unsigned long)x.reg[V4_R_N]);
+        if (x.segment < m->seg[f].size()) {
+            for (int i : m->seg[f][x.segment].needs) fprintf(stderr, "  needs %d", i);
+            for (int i : m->seg[f][x.segment].begins) fprintf(stderr, "  begins %d", i);
+        }
+        fprintf(stderr, "\n");
+    }
+    for (size_t i = 0; i < m->way.size(); i++) {
+        fprintf(stderr, "batch %zu type %d from %d to %d: flying %d, entered %u, credits %zu, on the way", i, m->m->lotti[i].tipo, m->m->lotti[i].da, m->m->lotti[i].a, m->flying[i],
+                m->m->lotti[i].a >= 0 && !m->c[m->m->lotti[i].a].got.empty() ? m->c[m->m->lotti[i].a].got[i] : 0, m->back[i].size());
+        for (auto &q : m->way[i]) fprintf(stderr, " (run %u k %u at %lu)", q.run, q.k, (unsigned long)q.at);
+        fprintf(stderr, "\n");
+    }
+}
 void model_pace(Machine *m, int delay, int pace, int hasty) { m->delay = delay; m->pace = pace; m->hasty = hasty; }
 long model_lengths(Machine *m, uint32_t *out, long most) {      // the N of the runs, and forgets them
     long n = 0;
@@ -420,9 +453,12 @@ long model_lengths(Machine *m, uint32_t *out, long most) {      // the N of the 
     m->lengths.clear();
     return n;
 }
-// is every register, word of memory and place of a mailbox the same as in the reference? The text says the first one that is not
+// is every register, word of memory and place of a mailbox the same as in the reference? The text says the first one that is not. Not the
+// mailboxes of the inputs: those of a cycle that will not be may have entered
 int model_same(Machine *m, void *reference, char *text, size_t n) {
     Modello &a = *m->m, &b = *(Modello *)reference;
+    std::vector<std::vector<bool>> input(a.F, std::vector<bool>(a.NC * a.CP));
+    for (auto &x : a.lotti) if (x.tipo == INGRESSO) for (auto &y : x.voci) for (auto &z : y.posti) input[x.a][z.first * a.CP + z.second] = true;
     for (int f = 0; f < a.F; f++) {
         if (m->c[f].j != b.j) return snprintf(text, n, "FPGA %d is at cycle %u, not %u", f, m->c[f].j, b.j), 0;
         for (int c = 0; c < a.NC; c++) {
@@ -430,7 +466,7 @@ int model_same(Machine *m, void *reference, char *text, size_t n) {
                 if (a.f[f].V[c][r] != b.f[f].V[c][r] || a.f[f].C[c][r] != b.f[f].C[c][r])
                     return snprintf(text, n, "FPGA %d core %d register %d: %x/%d, not %x/%d", f, c, r, a.f[f].V[c][r], a.f[f].C[c][r], b.f[f].V[c][r], b.f[f].C[c][r]), 0;
             for (int q = 0; q < a.W; q++) if (a.f[f].M[c][q] != b.f[f].M[c][q]) return snprintf(text, n, "FPGA %d core %d memory %d", f, c, q), 0;
-            for (int q = 0; q < 2 * a.CP; q++) if (a.f[f].K[c][q] != b.f[f].K[c][q]) return snprintf(text, n, "FPGA %d core %d mailbox %d.%d", f, c, q / 2, q & 1), 0;
+            for (int q = 0; q < 2 * a.CP; q++) if (!input[f][c * a.CP + q / 2] && a.f[f].K[c][q] != b.f[f].K[c][q]) return snprintf(text, n, "FPGA %d core %d mailbox %d.%d", f, c, q / 2, q & 1), 0;
         }
     }
     return 1;

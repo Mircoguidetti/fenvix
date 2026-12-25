@@ -461,7 +461,8 @@ static int batches(struct check *v) {
     for (uint32_t q = 0; q < p->in.x[i].words; q++) if (!in[p->in.x[i].off + q]) p->unused[p->nunused++] = (struct unused){i, q};
   nin = nout = 0;
   for (uint32_t i = 0; i < p->in.n; i++) { p->in.x[i].off = nin; nin += (p->in.x[i].w + 31) / 32; }
-  for (uint32_t i = 0; i < p->out.n; i++) { p->out.x[i].off = nout; nout += (p->out.x[i].w + 31) / 32; }
+  for (uint32_t i = 0; i < p->out.n; i++)       /* only those that arrive have a place in the data of the bench */
+    if (p->arrives[i]) { p->out.x[i].off = nout; nout += (p->out.x[i].w + 31) / 32; }
   return 0;
 }
 

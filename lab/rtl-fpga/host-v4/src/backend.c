@@ -20,7 +20,6 @@ static int run_memory(fnx_v4 *v) {
   NEW(v->order, p->nb);
   NEW(v->flying, p->nb);
   NEW(v->group, p->in.words32);
-  NEW(v->zero, p->out.words32);
   for (uint32_t i = 0; i < p->nb; i++) {
     if (p->b[i].from == V4_HOST) v->from_host[v->nfrom_host++] = i;
     if (p->b[i].to == V4_HOST) {

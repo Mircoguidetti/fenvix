@@ -99,7 +99,6 @@ struct fnx_v4 {
   uint32_t *flying;             /* for each batch from the host: copies whose credit has not come back */
   struct cycle slot[SLOTS];     /* cycle c of the run is in slot[c % SLOTS] */
   uint32_t *group;              /* the inputs of one cycle */
-  uint32_t *zero;               /* outputs, all 0 */
 
   /* the machine */
   uint64_t j;                   /* cycles done */
