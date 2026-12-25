@@ -26,7 +26,8 @@ OWNERS = [('fase1/test', 'test_lettore.py'), ('n5-clock/fnxir2', 'test_fnx2.py')
           ('compilatore-v4', 'prove.py comando'), ('fase2/motore/test', 'test_modello.py'), ('fase2/modello/test', 'test_doppio.py'),
           ('fase3/modello/test', 'test_modello.py'), ('fase3/modello/test', 'test_doppio.py'), ('fase3/modello/test', 'test_v2.py'), ('isa-v4', 'prove_v4.py --programmi 8'),
           ('corsia-v4', 'prove_v5.py --veloce --processi 1 P6 P7'), ('lane-compiler', 'tests.py'), ('g1-g2', 'prova_nomi.py NEW'), ('core-v4', 'prove_modello.py'),
-          ('compilatore-v4', 'test_batches.py disk --processes 1 --count 20'), ('compilatore-v4', 'test_batches.py programs --processes 1 --count 60'), ('opentitan', 'survey.py ../traduttore-radice/front WORK/small_loop/model'), ('runtime-host', 'tests/run_tests.py')]
+          ('compilatore-v4', 'test_batches.py disk --processes 1 --count 20'), ('compilatore-v4', 'test_batches.py programs --processes 1 --count 60'),
+          ('compilatore-v4', 'test_batches.py command'), ('opentitan', 'survey.py ../traduttore-radice/front WORK/small_loop/model'), ('runtime-host', 'tests/run_tests.py')]
 
 
 def run(command, folder, out):
@@ -58,7 +59,7 @@ def main():
         proofs = [('stops.py', [tree, a.base, a.work, '--graft', str(n)]), ('same.py', [tree, a.base, os.path.join(a.scratch, f'same{n}'), '--one-in', str(a.one_in), '--jobs', '1'])]
         todo += [(n, x, ['-I', os.path.join(HERE, x), *more], HERE) for x, more in proofs]
         todo += [(n, f'{d}/{t}', t.replace('NEW', os.path.join(a.scratch, f'new{n}')).replace('WORK', a.work).split(), os.path.join(tree, 'lab', 'rtl-fpga', d)) for d, t in OWNERS
-                 if os.path.exists(os.path.join(tree, 'lab', 'rtl-fpga', d, t.split()[0]))]
+                 if any(os.path.exists(os.path.join(x, 'lab', 'rtl-fpga', d, t.split()[0])) for x in (tree, a.base))]      # a test that only BASE has is lost: it fails
     bad = 0
 
     def one(k):

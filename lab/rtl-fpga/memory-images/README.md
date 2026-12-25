@@ -12,7 +12,7 @@ written outside the repository. Clone with the whole history: the commits c63cef
     make -C /tmp/tree/lab/rtl-fpga/runtime-host && make -C /tmp/base/lab/rtl-fpga/runtime-host
     cd proofs
     $P -I prove_reader.py /tmp/tree                       # A: the reader of the files against Verilator
-    $P -I prove_circuits.py /tmp/tree /tmp/work           # B, D: the circuits of ../circuits
+    $P -I prove_circuits.py /tmp/tree /tmp/work --no-batches      # B, D: the circuits of ../circuits; that compiler is from before the batches
     $P -I pico_reference.py /tmp/tree /tmp/pico           # C, D: PicoRV32 with its memory inside
     $P -I pico_compiled.py /tmp/tree /tmp/pico 1          #       and with 2 instead of 1
     $P -I same.py /tmp/tree /tmp/base /tmp/same           # G: without images nothing changes
@@ -25,8 +25,8 @@ Each program says at its top what it does and exits with 1 if something is wrong
 
 ## The changes carried to the files of today
 `patches/` stays as it is: it is made for the commits above, and `build_tree.py` without `--at` needs it. `ported/` has the same seven changes made again on the
-common branch at 57d59a27 merged with the compiler at 33cb4d88 (compiler with batches), and `host-v4.patch`: what `lab/rtl-fpga/host-v4` needs together with 5 and 6
-(its loader refuses a program with images and says so, its tests know of `loadable`), made on that branch at 6ca363c5. Only 2 is really different: there it is written
+common branch at a8ba0a59 merged with the compiler at b2678344 (compiler with batches), and `host-v4.patch`: what `lab/rtl-fpga/host-v4` needs together with 5 and 6
+(its loader refuses a program with images and says so, its tests know of `loadable`), made on that branch at 6ca363c5 (it fits at 484d4f48 too). Only 2 is really different: there it is written
 again by hand. If those files have changed when the graft is made, they are carried once more, from a tree with the changes in it:
 `build_tree.py --write TREE --patches ported`.
 
@@ -54,7 +54,10 @@ the graft; WORK is the folder of `prove_circuits.py`, `uvm.py`, `lane.py` and `s
 2. The owner applies the patch with `git apply`, runs the proofs of the table below on the result, and the tests that the folder already has.
 3. After patches 1, 2, 3 and 5, which change files that the lane compiler reads: the proofs of `lane-compiler/README.md` again, then `python sources.py write`
    (`sources.txt` is not in the patches: it says with which files those proofs were made). After 2: `coverage_check.py mutants` of `compilatore-v4`, about three hours.
-4. Before patch 7: `opening.py` must pass. A file that is not in `proofs/paths.txt` is a new path: it needs a line, with its proof.
+4. After patches 3 and 5 the tests of `cl-v4-exchange` do not start any more: they keep the hashes of four files of `fase3/modello` and of five of 5 (and of
+   `contratti/CL.md`, in 6). On the grafted tree the whole `github/run.txt` of that folder again, with `python make_rtl.py` before it to take the new files, then
+   the same command in the graft itself: never before the tests have passed. Who works on that circuit at that moment goes first.
+5. Before patch 7: `opening.py` must pass. A file that is not in `proofs/paths.txt` is a new path: it needs a line, with its proof.
 
 | Patch | Owner | Proof, and what it must say |
 | --- | --- | --- |

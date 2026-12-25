@@ -138,7 +138,8 @@ def proof(what, tree, base, work, pico, folder, graft=()):
     kind, *names = what.split()
     mine = os.path.join(folder, what.replace(' ', '_')[:60])
     if kind == 'circuits':
-        command = ['prove_circuits.py', tree, mine, '--jobs', '1', *names]
+        none = [] if os.path.exists(os.path.join(tree, 'lab', 'rtl-fpga', 'compilatore-v4', 'batches.py')) else ['--no-batches']
+        command = ['prove_circuits.py', tree, mine, '--jobs', '1', *none, *names]
     else:
         shutil.copytree(pico if kind == 'pico' else work, mine, symlinks=True)
         command = {'values': ['rom_values.py', tree, mine], 'stops': ['stops.py', tree, base, mine, *graft], 'lane': ['lane.py', tree, mine], 'uvm': ['uvm.py', tree, mine], 'pico': ['pico_compiled.py', tree, mine]}[kind] + names
@@ -169,7 +170,10 @@ def main():
     p.add_argument('--scratch', default=None)
     p.add_argument('--graft', type=int)
     a = p.parse_args()
-    if os.path.exists(os.path.join(a.tree, 'lab', 'rtl-fpga', 'compilatore-v4', 'batches.py')):
+    batches = [os.path.exists(os.path.join(x, 'lab', 'rtl-fpga', 'compilatore-v4', 'batches.py')) for x in (a.tree, a.base)]
+    if batches == [False, True]:
+        raise SystemExit('BASE has the compiler with batches and TREE does not: the graft has lost them')
+    if batches[0]:
         FAULTS.update(BATCHES)
     mine = for_graft(a.graft) if a.graft else list(FAULTS)
     k, n = map(int, a.part.split('/'))

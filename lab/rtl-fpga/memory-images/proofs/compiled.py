@@ -1,6 +1,6 @@
 """Second half of proofs B and D: the circuit of reference.py, compiled with 1 and 2 FPGAs, in the Python and C++ models against Verilator.
 
-    python3 -I compiled.py TREE WORK CIRCUIT [--cycles 200]
+    python3 -I compiled.py TREE WORK CIRCUIT [--cycles 200] [--no-batches]
 
 Reads WORK/CIRCUIT/v0.fnx and the traces. Every program is written on disk and read back. With 2 FPGAs the division is made at random, with the
 first seed that puts a memory and somebody who needs its word on different FPGAs: only then a read is moved ahead. If the compiler has the batches
@@ -25,6 +25,8 @@ import fnx  # noqa: E402
 import modello_rif as M  # noqa: E402
 import veloce  # noqa: E402
 
+NO_BATCHES = '--no-batches' in sys.argv
+
 
 def options(keep, wide):
     return C.Opzioni(4 if wide else 2, 2, 1, (1,), (1,), tieni_parole=keep)
@@ -48,7 +50,7 @@ def compile_(f, F, keep, want, path, wide, seeds=40):
 def early_sends(f, c, here, want, traces, seeds=40):
     """the roads that only the compiler with the batches has, in memory and on disk. traces: [(name, trace, function that puts its image in a program)] -> errors"""
     if not hasattr(C.Opzioni(2, 2), 'exchange'):
-        return []
+        return ['this compiler has no batches, and the road of this circuit is one of theirs (--no-batches: it is right that it has none)'] if c.road and not NO_BATCHES else []
     errors, more = [], {k: int(v) for k, v in (x.split('=') for x in c.road[1:])} if c.road else {}
     F = more.pop('F', 2)
     given = dict(NX=2, NY=1 if c.road else 2, N=1, semi=(1,), passi=(1,), exchange=40)
