@@ -52,7 +52,7 @@ SRC=CARTELLA_ROCKET bash lab/rtl-fpga/uvm-registers/rifai_uvm.sh CARTELLA gen qu
 bash lab/rtl-fpga/g1-g2/rifai_g12.sh CARTELLA_G12
 CASES=CARTELLA_G12/casi bash lab/rtl-fpga/uvm-registers/rifai_uvm.sh CARTELLA g3
 ```
-`CARTELLA_ROCKET` è la cartella `src` che fa `lab/rtl-fpga/g4/prova_g4.sh`. Tempi misurati il 25/12 con altre prove insieme sui 4 core: `rifai_g12.sh` in fila circa 4 ore e un quarto (la sola `vecchio` un'ora e mezza), meno se si divide in gruppi; il resto circa un'ora e mezza. I 28-47 minuti scritti all'inizio di `rifai_g12.sh` sono di prima che si aggiungessero i casi.
+`CARTELLA_ROCKET` è la cartella `src` che fa `lab/rtl-fpga/g4/prova_g4.sh`. Tempi misurati il 25/12 con altre prove insieme sui 4 core: `rifai_g12.sh` in fila circa 4 ore e un quarto (la sola `vecchio` un'ora e mezza), meno se si divide in gruppi; tutto `rifai_uvm.sh` circa un'ora. I 28-47 minuti scritti all'inizio di `rifai_g12.sh` sono del 22/12: non basarsi su quelli per un limite di tempo.
 
 ## Revisioni
 Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il codice. Il revisore esterno è ogni volta un'altra istanza di Claude, nuova, che riceve solo i file e la domanda (Codex non è installato). I rapporti sono in `gstack/`. C = critici, A = alti, M = medi, B = bassi.
