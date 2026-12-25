@@ -125,7 +125,7 @@ def prove_with(a):
 
 def main():
     a = sys.argv[1:]
-    opt = {"-j": "4", "-k": "1", "-t": "600", "-1": "75", "-s": "yices,bitwuzla", "--show": ""}
+    opt = {"-j": "4", "-k": "1", "-t": "600", "-1": "75", "-s": "yices,bitwuzla", "--show": "", "--fault": ""}
     for o in opt:
         if o in a:
             i = a.index(o); opt[o] = a[i + 1]; del a[i:i + 2]
@@ -135,6 +135,12 @@ def main():
     k = int(opt["-k"])
     top = job["top"]
     lines = []
+    if opt["--fault"]:                          # the same step on a design with one of the faults of jobs.py: the property must stop being provable
+        fault = [f for f in R.J.FAULTS if f["job"] == job["name"] and f["name"] == opt["--fault"]][0]
+        job["name"] += "-step"
+        r = R.run(dict(job, mode="bmc", depth=1, engine="smtbmc bitwuzla"), dict(fault, expect=None, mode="bmc", depth=1, engine="smtbmc bitwuzla"))
+        only, job["name"] = True, f"{job['name']}--{fault['name']}"
+        print("model", r["status"], r["seconds"], flush=True)
     if not only:
         b = dict(job, name=job["name"] + "-base", mode="bmc", depth=k + 2, engine="smtbmc --keep-going bitwuzla", timeout=1200)
         r = R.run(b)
@@ -144,7 +150,7 @@ def main():
             print("\n".join(x[:200] for x in log.read_text().splitlines() if "ERROR" in x or "Assert failed" in x or "error:" in x)[:2500])
             return 1
         lines.append(f"(base, {k + 2} cycles)\tproved\t{r['seconds']}")
-    smt2 = R.BUILD / (job["name"] + "-base") / "work" / "model" / "design_smt2.smt2"
+    smt2 = R.BUILD / (job["name"] + ("" if opt["--fault"] else "-base")) / "work" / "model" / "design_smt2.smt2"
     groups = {}
     bare = lambda g: re.sub(r"\[\d+\]", "", g)
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
@@ -178,6 +184,11 @@ def main():
     copies = {}
     for m in re.finditer(r"^; yosys-smt2-assert (\d+) (\S+)", smt2.read_text(), re.M):
         copies.setdefault(bare(m[2]), {}).setdefault(m[2], []).append(int(m[1]))
+    if opt["--fault"]:                          # the property that must see the fault first; the others only if it is still provable (then the proof breaks in what it rests on)
+        e = fault["expect"] if isinstance(fault["expect"], list) else [fault["expect"]]
+        target = [g for g in wanted if g.split(".")[-1] in e]
+        assert target, f"no property {e}"
+        wanted = {g: wanted[g] for g in target + [g for g in wanted if g not in target]}
     bad, last = 0, int(opt["-t"])
     first = min(last, int(opt["-1"]))
     # two rounds: a short one, then what is left with all the time, the properties inside a loop one copy at a time
@@ -196,6 +207,10 @@ def main():
                 elif s > 30 or "-v" in sys.argv:
                     print(f"{name} proved, slow {s:.1f}s", flush=True)
                 lines.append(f"{name}\t{res}\t{s:.1f}")
+                if opt["--fault"] and res == "NOT INDUCTIVE":
+                    print(f"SEEN by {name}" + ("" if bare(name) in map(bare, target) else f", not by {'/'.join(target)}"), flush=True)
+                    pool.terminate()
+                    return 0
                 if res == "proved" and not each:
                     with cache.open("a") as f:
                         f.write(f"{name}\t{s:.1f}\n")
