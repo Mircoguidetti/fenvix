@@ -1,7 +1,7 @@
 // fnx4_passo, original file with small sizes: when the cores may emit. Contract: ISA-v4 §2.6, §5.2-5.4, PROGETTO-core-v4 §2.2. Seen from the ports (with DP = 1 the
 // decision of a cycle is `av_d` in the same cycle).
 // Environment: agenda in order of cycle, one entry per lot; lots enter the cassettes in order and only when §5.2 opens them; a lot leaves only after its first cycle has been emitted and
-// its credit comes back only after it has left; a stop word comes only for a Vcycle whose period has been emitted, in order; the start comes only when the engine is still.
+// its credit comes back only after it has left; a stop word comes only for a Vcycle whose period has begun, in order; the start comes only when the engine is still.
 module passo_props #(
   parameter int L = 3, parameter int HMAX = 2, parameter int NLOT = 2, parameter int NAG = 4
 ) (
@@ -59,11 +59,13 @@ module passo_props #(
       emi[l] <= rst ? '0 : emi[l] + 8'(first_[l]); par[l] <= rst ? '0 : par[l] + 8'(partito_v && partito_l == LB'(l)); crd[l] <= rst ? '0 : crd[l] + 8'(cred_v && cred_l == LB'(l));
     end
   end
+  logic [15:0] nt; always_ff @(posedge clk) nt <= rst || prep_inizio ? 16'd0 : via ? (fine_d ? 16'd0 : t + 16'd1) : nt;     // cycle of the period to emit next
+  assign ferm_k0 = j0[0] ^ fer[0];
   always_comb begin
     if (pronto_v) assume (started && stato != FERMO && !prep_inizio && !(stato == PREP && prep_inizio) && arr[pronto_l] && ent[pronto_l] <= ap + (sta[pronto_l] ? 8'd0 : 8'd1) && (stato != SCOLO || sta[pronto_l]));
     if (partito_v) assume (started && lea[partito_l] && par[partito_l] != emi[partito_l]);
     if (cred_v) assume (started && crd[cred_l] != par[cred_l]);
-    if (ferm_v) assume (started && ha_fermata && (stato == CORSA || stato == SCOLO) && fer < per && fer <= ap + 8'd1 && ferm_k0 == (j0[0] ^ fer[0]));
+    if (ferm_v) assume (started && ha_fermata && (stato == CORSA || stato == SCOLO) && fer < per + 8'(nt != 0) && fer <= ap + 8'd1);
     assume (per < 8'd100);
   end
   // ---------------------------------------------------------------- the rules
@@ -71,7 +73,6 @@ module passo_props #(
   wire [7:0] now = via && t == 0 && dut.da_chiudere ? jp + 8'd1 : jp;     // the first cycle of a period can go together with the closing of the one before
   logic [7:0] idle; logic ran;                         // cycles since the last one emitted
   always_ff @(posedge clk) begin idle <= rst || via || stato != CORSA ? 8'd0 : idle + 8'(idle != '1); ran <= !rst && stato == CORSA && (ran || via); end
-  logic [15:0] nt; always_ff @(posedge clk) nt <= rst || prep_inizio ? 16'd0 : via ? (fine_d ? 16'd0 : t + 16'd1) : nt;
   wire [23:0] W = A[we]; wire w_in = 32'(we) < 32'(n_agenda);
   logic all_in; always_comb begin                     // nothing to wait for, for the cycle (jp, t)
     all_in = 1'b1;

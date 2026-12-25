@@ -147,7 +147,7 @@ module consegna_props #(
 `ifdef COVER
   always_comb if (started) begin
     c_word: cover (turn && wl_lane[0] && trow[ws] == 10'd1 && tk == 32'd1); c_stop: cover (end_ && tipo[wl] == T_FERMATA); c_old: cover (exits && dut.butta && older && stato == 2'd2);
-    c_wait: cover (w == HERE && dut.chiudi && dut.sl == wl && newer); c_q: cover (own[wl] == 3'd2 && whole == 3'd2 && w == GOING); c_drain: cover (exits && stato == SCOLO && dut.butta && dc == 0);
+    c_wait: cover (w == HERE && dut.chiudi && dut.sl == wl && newer); c_copies: cover (own[wl] == 3'd2 && whole == 3'd2 && w == GOING); c_drain: cover (exits && stato == SCOLO && dut.butta && dc == 0);
   end
 `endif
 endmodule
