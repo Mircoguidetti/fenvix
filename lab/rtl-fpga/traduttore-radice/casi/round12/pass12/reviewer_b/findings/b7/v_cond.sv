@@ -1,0 +1,15 @@
+//T v_cond
+module v_cond(input clk, input [30:0] a, input [8:0] b, input [1:0] i, input s, output logic [31:0] x, output logic [31:0] y, output logic [31:0] z);
+ wire [31:0] n=~(a<9'd3);
+ always_comb begin x=0;
+ y=0;
+ if (((n>>a[4:0])>>i) > 32'hffff)
+ begin x=1;
+ end
+ case (((n>>a[4:0])>>i))
+ 32'hffffffff: y=1;
+ default: y=2;
+ endcase
+ end
+ assign z=0;
+endmodule

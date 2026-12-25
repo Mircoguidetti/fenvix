@@ -1,0 +1,101 @@
+Only in a/front: .ruff_cache
+diff -ru -x __pycache__ a/front/execute.py b/front/execute.py
+--- a/front/execute.py	2026-12-25 07:05:30.710184031 +0000
++++ b/front/execute.py	2026-12-25 07:32:32.905640575 +0000
+@@ -104,7 +104,7 @@
+         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
+         self.loops, self.turning = [], {}   # the loops that are running: (label, place); {place of a loop: (variables read inside, variables written inside with <=)}
+         self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.steps then}}
+-        self.steps, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
++        self.count, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
+         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
+         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
+         self.elsewhere = set()   # read here, and written before in the text, but on another path
+@@ -343,7 +343,7 @@
+ 
+     def seen(self, var):
+         self.reads.add(var)
+-        if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.steps) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
++        if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.count) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
+ 
+     def array(self, n, st, writing=False):
+         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
+@@ -566,8 +566,8 @@
+                     *(Write(other[1], y[a].address, 0, y[a].data, n[a]) for a in y if a not in x)]) if x.keys() & y.keys() else None
+ 
+     def note(self, var, low, w, later):
+-        self.steps += 1
+-        if not later: self.last[var] = self.steps
++        self.count += 1
++        if not later: self.last[var] = self.count
+         self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
+ 
+     def assign(self, n, value, st, later):
+diff -ru -x __pycache__ a/front/netlist.py b/front/netlist.py
+--- a/front/netlist.py	2026-12-25 07:07:52.768243874 +0000
++++ b/front/netlist.py	2026-12-25 08:11:17.559288200 +0000
+@@ -203,7 +203,7 @@
+         for p in everybody:
+             for x in {place({"loc": y}) for y in self.places(p) if y}: lines.setdefault(x, []).append(p)
+         for (line, what), (models, names) in self.tree.doubts().items():
+-            known = {bare(x) for x in names if x}; about = {v for v, n in self.names.items() if bare(n) in known}
++            known = {bare(x) for x in names if x}; about = {v for v, n in self.names.items() if bare(n) in known}; near = about & written(lines.get(line, ())); about = near or about
+             for v in about: wrong.setdefault(v, set()).update(models)
+             out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), about or (written(lines.get(line, ())) if known else about), set(models)))   # names: None is what goes into no variable, as what is printed. The line only for the variables that Verilator has made for itself: other things may be written on it
+         self.wrong = {v for v, models in wrong.items() if len(models) == 3}; texts = {}
+@@ -449,11 +449,14 @@
+         self.declared, self.declared_array = {v: settle(x, self.names[v]) for v, x in declared[0].items()}, {}   # only what the declarations say
+         for v, log in declared[1].items(): fill(log, v, self.declared_array)
+         for v, log in arrays.items(): fill(log, v)
++        early_init, early_array = dict(self.init), {v: dict(x) for v, x in self.init_array.items()}
+         for r, s in late:
+             for v, x in s.later.items():
+                 if v in r.reads: raise Stop(f"{self.names[v]}: read and written with <= in the same `initial`")
+                 self.init[v] = settle(self.replace_ref(x, v, self.init.get(v, 0)), self.names[v])
+             for v, log in s.array_later.items(): fill(log, v)
++        clean = lambda x: {k: y for k, y in x.items() if y}   # noqa: E731
++        self.postponed = {v for _, s in late for v in s.later if self.init.get(v, 0) != early_init.get(v, 0)} | {v for _, s in late for v in s.array_later if clean(self.init_array.get(v, {})) != clean(early_array.get(v, {}))}   # what a `<=` of an `initial` changes: Verilator runs the logic and the processes once before that
+ 
+     def replace_ref(self, node, var, value):
+         """bits of `var` inside its own pending value are its value before"""
+@@ -1087,7 +1090,7 @@
+         found = {v for v in self.latches - self.read_latches - self.looped - self.outputs.keys() if self.names[v].split(".")[-1].startswith("__V") or (d := self.tree.variables[v][1]).get("varType") == "BLOCKTEMP" or any(d.get(x) for x in ("isFuncLocal", "isUsedLoopIdx", "noCReset")) or d.get("lifetime") == "VAUTOM"}
+         for p in self.edge + self.comb + self.initial[self.statics:]:
+             seen = self.written(p.node, "RD") & found
+-            if seen: found -= {v for v in seen if self.by_variable.get(v) != [p] or not p.runner or v in p.runner.reads | p.runner.halfway}
++            if seen: found -= {v for v in seen if not p.runner or v in p.runner.reads | p.runner.halfway}
+         return found
+ 
+     def check_loops(self):
+@@ -1234,14 +1237,18 @@
+                 if op not in ("ref", "aref"): return 0
+                 v = numbers[0]; s = self.shape(v); low = numbers[1] if op == "ref" else g.compute(args[0], memo, leaf) * s.width
+                 if v in self.by_variable:
+-                    if v in inside or op == "aref": return 0
++                    through.setdefault(v)
++                    if v in inside or op == "aref" or v == empty[0]: return 0
+                     if (v, low, w) not in made: made[v, low, w] = self.definition(v, low, w)
+                     if (v, low, w) not in known: known[v, low, w] = value(made[v, low, w], chosen, (*inside, v), known)
+                     return known[v, low, w]
+                 names.setdefault(v); return last[chosen.get(v, chosen[None])](v, low // s.width if s.dims else 0) >> (low % s.width if s.dims else low)
+             memo = {}; return g.compute(node, memo, leaf)
++        empty, through = [None], {}   # a wire that Verilator keeps as a variable is still 0 the first time
+         for s in self.senses.values():
+-            names.clear(); found = {value(s.node, {None: 0})}
++            names.clear(); through.clear(); found = {value(s.node, {None: 0})}
++            for w in [*through][:64]:
++                empty[0] = w; found |= {value(s.node, {None: k}) for k in range(3)}; empty[0] = None
+             if names: found |= {value(s.node, {None: k}) for k in (1, 2)}
+             for ks in itertools.islice(itertools.product(last, repeat=len(names)), MAX_BEGINNINGS) if names else (): found.add(value(s.node, {None: 0, **dict(zip(tuple(names), ks))}))
+             for x in found: yield {s: g.const(x, g.width(s.node))}
+@@ -1322,6 +1329,10 @@
+         for v, ps in self.owners.items():   # the same bits, written at the same edge by two processes: the standard does not say who is the last one
+             if any(p.node is not q.node and set(p.senses) & set(q.senses) and not self.lanes(p, q, v) and any(a < c + d and c < a + b for a, b in p.runner.writes[v] for c, d in q.runner.writes[v]) for p, q in self.meeting(ps, v)): self.raced.add(v)
+         f = self.emit(); self.check_loops()
++        if self.postponed:
++            about = {g.nodes[i][3][0] for s in self.senses.values() for x in s.nodes for i in g.support(x) if g.nodes[i][0] in ("ref", "aref")} | self.latches | {v for p in self.edge if place(p.node) in self.begun for v in self.written(p.node, "RD")}
++            found = self.postponed & self.seen_through(about)
++            if found: raise Stop(f"{min(self.names[v] for v in found)}: an `initial` changes it with <=, and it opens a latch or starts a process: Verilator (and the standard) look at it once before that")
+         for p in self.comb:
+             taken = self.foreign(p, True) if p.end else ()
+             if taken: raise Stop(f"{place(p.node)}: a process that writes some bits of {min(self.names[v] for v in taken)} and then reads others, that another process writes: Verilator takes them all for its own, and may read the value from before")

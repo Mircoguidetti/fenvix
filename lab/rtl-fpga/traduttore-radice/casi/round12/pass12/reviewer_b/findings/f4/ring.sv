@@ -1,0 +1,1 @@
+module ring(input clk, input [7:0] x, y, output reg [7:0] q); reg [7:0] a [0:399], b [0:399]; integer i; always @(posedge clk) begin a[0] <= x; b[0] <= x + (y == 8'h55); for (i=1;i<400;i=i+1) begin a[i] <= a[i-1]; b[i] <= b[i-1]; end q <= a[399] / b[399]; end endmodule

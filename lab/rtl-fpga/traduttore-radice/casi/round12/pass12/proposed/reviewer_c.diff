@@ -1,0 +1,80 @@
+Only in a/front: .ruff_cache
+diff -ru -x __pycache__ a/front/check.py b/front/check.py
+--- a/front/check.py	2026-12-25 06:31:53.685394721 +0000
++++ b/front/check.py	2026-12-25 07:56:43.078988487 +0000
+@@ -125,10 +125,11 @@
+         for k, kind, n, ours, theirs, _ in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
+         return lines, (f"{mistake}|" if spoil else "") + " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
+ 
+-    def without(options):
++    def without(options, known=()):
+         """the differences of a model without public variables, that nobody can look inside of. It may be the only one that never ends or stops the program: then this is what the circuit gets"""
+         warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
+-        if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
++        if options and known: so_far("two answers" if warned and all(net.explained(names & {x[2] for x in known}, model) for model, names in where) else "unwarned", differences(known, note)[1])   # what the models before have already shown
++        elif options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
+         else: so_far("two answers" if warned and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}, CUSTOMER) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
+         found = outputs_only(options, None); model = PLAINEST if options else CUSTOMER; where.append((model, {x[2] for x in found}))
+         if found and undefined and clean and not compare(ref, runs=[(9, False, False)])[0]: same = {(x[0], x[2], x[4]) for x in outputs_of(folder, True)}; found = [x for x in found if (x[0], x[2], x[4]) not in same]   # the value of the first model, that comes from one that is not defined: there our state followed its own, and nothing else was different
+@@ -136,7 +137,7 @@
+         return found, shared(found)
+     found, undefined = compare(ref); again = found; clean = not found; where.append((PUBLIC, {x[2] for x in found}))   # clean: the first model has nothing else, also with the other seed of `outputs_of`, that `without` looks at
+     if spoil and not found: return "same", f"{mistake}|"
+-    if found: so_far("different", differences(found)[1])   # nothing that another model does may lose it
++    if found: so_far("different", differences(found, "".join(f"; NOTE {x}" for x in net.notes()))[1])   # nothing that another model does may lose it
+     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
+     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then they have no value of their own. What else that model has in its own way does not matter
+         for options, public in ((["-O0"], True), ([], False), (["-fno-dfg"], True)):
+@@ -158,7 +159,7 @@
+         except tree.NoReference: pass
+     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+     for options, wanted in (([], PLAIN or ref.cleaned), (["-O0"], WITHOUT)):   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register. Also when there are differences already: the reason of one does not explain another
+-        if wanted and not again: more, again = without(options); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
++        if wanted and not again: more, again = without(options, found); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
+     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
+     if undefined: note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk){note}"   # first: the lists of results keep only the beginning of a long text
+     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
+diff -ru -x __pycache__ a/front/execute.py b/front/execute.py
+--- a/front/execute.py	2026-12-25 07:05:30.710184031 +0000
++++ b/front/execute.py	2026-12-25 07:32:20.742110183 +0000
+@@ -104,7 +104,7 @@
+         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
+         self.loops, self.turning = [], {}   # the loops that are running: (label, place); {place of a loop: (variables read inside, variables written inside with <=)}
+         self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.steps then}}
+-        self.steps, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
++        self.moves, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
+         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
+         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
+         self.elsewhere = set()   # read here, and written before in the text, but on another path
+@@ -343,7 +343,7 @@
+ 
+     def seen(self, var):
+         self.reads.add(var)
+-        if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.steps) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
++        if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.moves) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
+ 
+     def array(self, n, st, writing=False):
+         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
+@@ -566,8 +566,8 @@
+                     *(Write(other[1], y[a].address, 0, y[a].data, n[a]) for a in y if a not in x)]) if x.keys() & y.keys() else None
+ 
+     def note(self, var, low, w, later):
+-        self.steps += 1
+-        if not later: self.last[var] = self.steps
++        self.moves += 1
++        if not later: self.last[var] = self.moves
+         self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
+ 
+     def assign(self, n, value, st, later):
+diff -ru -x __pycache__ a/front/netlist.py b/front/netlist.py
+--- a/front/netlist.py	2026-12-25 07:07:52.768243874 +0000
++++ b/front/netlist.py	2026-12-25 07:39:34.403532080 +0000
+@@ -203,7 +203,7 @@
+         for p in everybody:
+             for x in {place({"loc": y}) for y in self.places(p) if y}: lines.setdefault(x, []).append(p)
+         for (line, what), (models, names) in self.tree.doubts().items():
+-            known = {bare(x) for x in names if x}; about = {v for v, n in self.names.items() if bare(n) in known}
++            known = {bare(x) for x in names if x}; about = {v for v, n in self.names.items() if bare(n) in known}; here = about & written(lines.get(line, ())); about = here or about   # the name alone is that of many variables: those written on that line, if there are any
+             for v in about: wrong.setdefault(v, set()).update(models)
+             out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), about or (written(lines.get(line, ())) if known else about), set(models)))   # names: None is what goes into no variable, as what is printed. The line only for the variables that Verilator has made for itself: other things may be written on it
+         self.wrong = {v for v, models in wrong.items() if len(models) == 3}; texts = {}

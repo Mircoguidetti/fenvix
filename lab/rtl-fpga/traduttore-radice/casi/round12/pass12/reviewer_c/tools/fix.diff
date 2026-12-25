@@ -1,0 +1,50 @@
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/bench.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/bench.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/by_hand.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/by_hand.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/check.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/check.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/cxx.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/cxx.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/early.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/early.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/execute.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/execute.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/graph.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/graph.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/known.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/known.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/moment.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/moment.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/netlist.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/netlist.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/schedule.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/schedule.cpython-313.pyc differ
+Binary files repo/lab/rtl-fpga/traduttore-radice/front/__pycache__/tree.cpython-313.pyc and fix/lab/rtl-fpga/traduttore-radice/front/__pycache__/tree.cpython-313.pyc differ
+diff -r repo/lab/rtl-fpga/traduttore-radice/front/check.py fix/lab/rtl-fpga/traduttore-radice/front/check.py
+128c128
+<     def without(options):
+---
+>     def without(options, known=()):
+131c131,132
+<         if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
+---
+>         if options and known: so_far("two answers" if warned and all(net.explained(names & {x[2] for x in known}, model) for model, names in where) else "unwarned", differences(known, note)[1])   # what the models before have already shown
+>         elif options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
+139c140
+<     if found: so_far("different", differences(found)[1])   # nothing that another model does may lose it
+---
+>     if found: so_far("different", differences(found, "".join(f"; NOTE {x}" for x in net.notes()))[1])   # nothing that another model does may lose it
+161c162
+<         if wanted and not again: more, again = without(options); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
+---
+>         if wanted and not again: more, again = without(options, found); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
+diff -r repo/lab/rtl-fpga/traduttore-radice/front/execute.py fix/lab/rtl-fpga/traduttore-radice/front/execute.py
+107c107
+<         self.steps, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
+---
+>         self.moves, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
+346c346
+<         if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.steps) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
+---
+>         if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.moves) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
+569,570c569,570
+<         self.steps += 1
+<         if not later: self.last[var] = self.steps
+---
+>         self.moves += 1
+>         if not later: self.last[var] = self.moves
+diff -r repo/lab/rtl-fpga/traduttore-radice/front/netlist.py fix/lab/rtl-fpga/traduttore-radice/front/netlist.py
+206c206
+<             known = {bare(x) for x in names if x}; about = {v for v, n in self.names.items() if bare(n) in known}
+---
+>             known = {bare(x) for x in names if x}; about = {v for v, n in self.names.items() if bare(n) in known}; here = about & written(lines.get(line, ())); about = here or about   # the name alone is that of many variables: those written on that line, if there are any

@@ -5,7 +5,7 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
-> **Stato al 25/12/2026, 07:08 UTC: i difetti noti sono corretti, manca un giro di revisione pulito.** Le prime undici letture del giro 12 non erano pulite (l'undicesima: zero critici, cinque alti) e i loro rilievi sono corretti; la dodicesima è da fare.
+> **Stato al 25/12/2026, 07:08 UTC: ci sono difetti noti ancora aperti, e manca un giro di revisione pulito.** Le prime undici letture del giro 12 non erano pulite e i loro rilievi sono corretti. **La dodicesima (1 critico, 7 alti) non è pulita e non è ancora corretta**: `PASSAGGIO.md`.
 > A che punto è ogni cosa: `CONSEGNA.md`. Finché il giro 12 non è pulito gli "0 sbagliati in silenzio" qui sotto valgono per i circuiti provati, non per il Verilog in generale.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -304,3 +304,4 @@ Tutte STIMATE.
 | 12, nona lettura | `gstack/46`: 2 alti, 1 basso; `gstack/48` (lettore a parte): 1 alto, 3 medi | `gstack/47`: 3 alti, 1 medio; 5 alti diversi in tutto |
 | 12, decima lettura | `gstack/49`: 3 alti, 1 medio, 2 bassi; `gstack/51` (lettore a parte): 2 alti, 4 medi, 1 basso | `gstack/50`: 1 alto, 1 medio; 4 alti diversi in tutto | non pulito: 0 critici e 4 alti diversi. Corretti |
 | 12, undicesima lettura | `gstack/52`: 3 alti, 2 bassi; `gstack/54` (lettore a parte): 2 alti, 5 medi, 1 basso | `gstack/53`: 1 alto, 3 medi, 2 bassi; 5 alti diversi in tutto | non pulito: 0 critici e 5 alti diversi, 3 sugli avvisi delle divisioni come nelle due letture prima. **Cambiato metodo**: una regola sola letta dagli alberi (`early.py`) al posto di una per forma, e un generatore per tutta la famiglia (`p_div`) |
+| 12, dodicesima lettura | `gstack/55`: 1 critico, 3 alti, 3 medi, 1 basso; `gstack/57` (lettore a parte): 2 alti, 2 medi, 1 basso | `gstack/56`: 2 alti, 1 medio; 1 critico e 7 alti diversi in tutto | non pulito, **non ancora corretto** |

@@ -567,7 +567,7 @@ mutants {'seen': 341, 'rare': 4, 'not seen': 9, 'nothing to see': 34} 97.5% seen
 regress {} lost 0
 public plain {} 0
 
-== fourteenth run 51730470859, commit 13de50bb, short, read at 24 parts of 41 (stopped: the code had changed)
+== fourteenth run 51730470859, commit 13de50bb, short, read at 37 parts of 41 (stopped: a new commit had started the next run)
 0 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
 1 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
 2 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
@@ -592,63 +592,76 @@ public plain {} 0
 21 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
 22 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
 23 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
-known {'two answers': 402, 'same': 2707, 'stop': 281, 'no reference': 81, 'written over': 12, 'partial': 10, 'no witness': 1} 3494 not as expected 0
+24 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
+25 known fuzz274000000 fuzz274100000 fuzz274200000 fuzz274300000 fuzz276200000 fuzz276300000 fuzz276400000 fuzz276500000 fuzz274400000 fuzz274500000 fuzz274600000 fuzz274700000 fuzz274800000 fuzz274900000 fuzz275000000 fuzz275100000 fuzz275200000 fuzz275300000 fuzz275400000 fuzz275500000 fuzz275600000 fuzz275700000 fuzz275800000 fuzz275900000 mutants
+29 
+30 
+31 
+32 
+33 
+34 
+35 
+36 
+37 
+38 
+39 
+known {'two answers': 433, 'same': 2943, 'stop': 295, 'no reference': 87, 'written over': 13, 'partial': 12, 'no witness': 1} 3784 not as expected 0
 public {} 0
-fuzz 274000000 {'same': 1495, 'two answers': 1501, 'no witness': 3, 'different': 1} 3000
-fuzz 274100000 {'two answers': 174, 'same': 2826} 3000
-fuzz 274200000 {'same': 2989, 'two answers': 11} 3000
-fuzz 274300000 {'same': 2905, 'two answers': 95} 3000
-fuzz 274400000 {'same': 942, 'stop': 18} 960
-fuzz 274500000 {'same': 929, 'stop': 31} 960
-fuzz 274600000 {'partial': 410, 'stop': 69, 'same': 1} 480
-fuzz 274700000 {'same': 960} 960
-fuzz 274800000 {'same': 1461, 'two answers': 46, 'no witness': 1} 1508
-fuzz 274900000 {'same': 637, 'no reference': 322, 'stop': 1} 960
-fuzz 275000000 {'same': 753, 'no reference': 203, 'two answers': 4} 960
-fuzz 275100000 {'same': 752, 'stop': 174, 'two answers': 33, 'no reference': 1} 960
-fuzz 275200000 {'same': 792, 'two answers': 134, 'no reference': 34} 960
-fuzz 275300000 {'same': 663, 'stop': 297} 960
-fuzz 275400000 {'stop': 452, 'same': 717, 'no reference': 31} 1200
-fuzz 275500000 {'same': 835, 'stop': 169, 'two answers': 196} 1200
-fuzz 275600000 {'two answers': 168, 'same': 788, 'stop': 244} 1200
-fuzz 275700000 {'same': 1502, 'no reference': 38, 'two answers': 198, 'stop': 62} 1800
-fuzz 275800000 {'stop': 263, 'two answers': 276, 'same': 639, 'no reference': 22} 1200
-fuzz 275900000 {'same': 937, 'two answers': 146, 'stop': 117} 1200
-fuzz 276200000 {'same': 958, 'two answers': 2} 960
-fuzz 276300000 {'same': 960} 960
-fuzz 276400000 {'same': 837, 'stop': 115, 'two answers': 6, 'unwarned': 2} 960
-fuzz 276500000 {'same': 853, 'stop': 106, 'two answers': 1} 960
-   generator b_wide {'same': 2989, 'two answers': 11} 3000
-   generator c_gt {'same': 942, 'stop': 18} 960
-   generator c_gt2 {'same': 929, 'stop': 31} 960
-   generator c_gt3 {'partial': 410, 'stop': 69, 'same': 1} 480
-   generator c_small {'same': 752, 'stop': 174, 'two answers': 33, 'no reference': 1} 960
-   generator chain {'same': 746, 'stop': 303, 'two answers': 326, 'no reference': 25} 1400
-   generator clocks {'same': 195, 'two answers': 4} 199
-   generator constants {'same': 198, 'no reference': 2} 200
-   generator corners {'same': 937, 'stop': 117, 'two answers': 146} 1200
-   generator d_part {'same': 2905, 'two answers': 95} 3000
-   generator expressions {'same': 196, 'no reference': 4, 'two answers': 1} 201
-   generator garr {'no reference': 34, 'same': 792, 'two answers': 134} 960
-   generator h_idx {'no reference': 203, 'same': 753, 'two answers': 4} 960
-   generator hard_indexes {'same': 201} 201
-   generator indexes {'same': 200} 200
-   generator n_tab {'same': 663, 'stop': 297} 960
-   generator n_wide {'no reference': 322, 'same': 637, 'stop': 1} 960
-   generator order {'same': 976, 'stop': 191, 'two answers': 232} 1399
-   generator p_pos {'same': 960} 960
-   generator p_table {'same': 853, 'stop': 106, 'two answers': 1} 960
-   generator p_units {'same': 837, 'stop': 115, 'two answers': 6, 'unwarned': 2} 960
-   generator p_wide {'same': 958, 'two answers': 2} 960
-   generator parameters {'no reference': 29, 'same': 66, 'two answers': 105} 200
-   generator rare {'same': 788, 'stop': 244, 'two answers': 168} 1200
-   generator structure {'same': 198, 'two answers': 2} 200
-   generator twice {'no reference': 31, 'same': 717, 'stop': 452} 1200
-   generator w_int {'same': 1461, 'two answers': 46, 'no witness': 1} 1508
-   generator x_lane {'same': 960} 960
-   generator xa {'same': 1495, 'two answers': 1501, 'no witness': 3, 'different': 1} 3000
-   generator xb {'same': 2826, 'two answers': 174} 3000
+fuzz 274000000 {'same': 1610, 'two answers': 1636, 'no witness': 3, 'different': 1} 3250
+fuzz 274100000 {'two answers': 186, 'same': 3064} 3250
+fuzz 274200000 {'same': 3236, 'two answers': 14} 3250
+fuzz 274300000 {'same': 3149, 'two answers': 101} 3250
+fuzz 274400000 {'same': 1019, 'stop': 21} 1040
+fuzz 274500000 {'same': 1009, 'stop': 31} 1040
+fuzz 274600000 {'partial': 444, 'stop': 75, 'same': 1} 520
+fuzz 274700000 {'same': 1040} 1040
+fuzz 274800000 {'same': 1583, 'two answers': 48, 'no witness': 1} 1632
+fuzz 274900000 {'same': 691, 'no reference': 348, 'stop': 1} 1040
+fuzz 275000000 {'same': 820, 'no reference': 216, 'two answers': 4} 1040
+fuzz 275100000 {'same': 814, 'stop': 190, 'two answers': 35, 'no reference': 1} 1040
+fuzz 275200000 {'same': 859, 'two answers': 144, 'no reference': 37} 1040
+fuzz 275300000 {'same': 719, 'stop': 321} 1040
+fuzz 275400000 {'stop': 486, 'same': 781, 'no reference': 33} 1300
+fuzz 275500000 {'same': 905, 'stop': 181, 'two answers': 214} 1300
+fuzz 275600000 {'two answers': 184, 'same': 855, 'stop': 261} 1300
+fuzz 275700000 {'same': 1627, 'no reference': 43, 'two answers': 213, 'stop': 67} 1950
+fuzz 275800000 {'stop': 288, 'two answers': 296, 'same': 692, 'no reference': 24} 1300
+fuzz 275900000 {'same': 1011, 'two answers': 159, 'stop': 130} 1300
+fuzz 276200000 {'same': 1037, 'two answers': 3} 1040
+fuzz 276300000 {'same': 1040} 1040
+fuzz 276400000 {'same': 908, 'stop': 123, 'two answers': 6, 'unwarned': 3} 1040
+fuzz 276500000 {'same': 921, 'stop': 118, 'two answers': 1} 1040
+   generator b_wide {'same': 3236, 'two answers': 14} 3250
+   generator c_gt {'same': 1019, 'stop': 21} 1040
+   generator c_gt2 {'same': 1009, 'stop': 31} 1040
+   generator c_gt3 {'partial': 444, 'stop': 75, 'same': 1} 520
+   generator c_small {'same': 814, 'stop': 190, 'two answers': 35, 'no reference': 1} 1040
+   generator chain {'same': 809, 'stop': 331, 'two answers': 349, 'no reference': 28} 1517
+   generator clocks {'same': 213, 'two answers': 4} 217
+   generator constants {'same': 214, 'no reference': 3} 217
+   generator corners {'same': 1011, 'stop': 130, 'two answers': 159} 1300
+   generator d_part {'same': 3149, 'two answers': 101} 3250
+   generator expressions {'same': 211, 'no reference': 5, 'two answers': 1} 217
+   generator garr {'no reference': 37, 'same': 859, 'two answers': 144} 1040
+   generator h_idx {'no reference': 216, 'same': 820, 'two answers': 4} 1040
+   generator hard_indexes {'same': 217} 217
+   generator indexes {'same': 216} 216
+   generator n_tab {'same': 719, 'stop': 321} 1040
+   generator n_wide {'no reference': 348, 'same': 691, 'stop': 1} 1040
+   generator order {'same': 1058, 'stop': 204, 'two answers': 254} 1516
+   generator p_pos {'same': 1040} 1040
+   generator p_table {'same': 921, 'stop': 118, 'two answers': 1} 1040
+   generator p_units {'same': 908, 'stop': 123, 'two answers': 6, 'unwarned': 3} 1040
+   generator p_wide {'same': 1037, 'two answers': 3} 1040
+   generator parameters {'no reference': 31, 'same': 72, 'two answers': 113, 'stop': 1} 217
+   generator rare {'same': 855, 'stop': 261, 'two answers': 184} 1300
+   generator structure {'same': 214, 'two answers': 2} 216
+   generator twice {'no reference': 33, 'same': 781, 'stop': 486} 1300
+   generator w_int {'same': 1583, 'two answers': 48, 'no witness': 1} 1632
+   generator x_lane {'same': 1040} 1040
+   generator xa {'same': 1610, 'two answers': 1636, 'no witness': 3, 'different': 1} 3250
+   generator xb {'same': 3064, 'two answers': 186} 3250
 sample without ChiBench {} 0
-mutants {'seen': 415, 'rare': 4, 'not seen': 6, 'nothing to see': 39} 98.6% seen; the plan wants at least 95
+mutants {'seen': 444, 'rare': 4, 'not seen': 6, 'nothing to see': 46} 98.7% seen; the plan wants at least 95
 regress {} lost 0
 public plain {} 0

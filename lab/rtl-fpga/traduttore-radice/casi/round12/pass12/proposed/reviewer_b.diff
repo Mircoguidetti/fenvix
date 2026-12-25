@@ -1,0 +1,34 @@
+Only in a/front: .ruff_cache
+diff -ru -x __pycache__ a/front/cxx.py b/front/cxx.py
+--- a/front/cxx.py	2026-12-25 06:34:07.022231069 +0000
++++ b/front/cxx.py	2026-12-25 07:42:23.526665193 +0000
+@@ -45,7 +45,7 @@
+         parts = {id(y["fromp"][0]) for y in T.walk(x) if y["type"] == "SEL"}   # they take their own bits only
+         for y in T.walk(x):
+             if y["type"] == "VARREF" and y.get("varp") in self.stale and id(y) not in parts: self.report(n, DIRTY)
+-            if y["type"] == "VARREF" and "__V" in y["name"]: self.readers.setdefault(y["name"], set()).add((T.place(n), self.target))
++            if y["type"] == "VARREF": self.readers.setdefault(y["name"], set()).add((T.place(n), self.target))
+ 
+     def width(self, n):
+         d = n.get("dtypep")
+diff -ru -x __pycache__ a/front/netlist.py b/front/netlist.py
+--- a/front/netlist.py	2026-12-25 07:07:52.768243874 +0000
++++ b/front/netlist.py	2026-12-25 08:14:42.819560414 +0000
+@@ -174,7 +174,7 @@
+             made, near = source.followers({q for found in lost.values() for q, _ in found}); lines = {place({"loc": x}) for found in lost.values() for _, x in found}
+             gone = [p for p in everybody if (near[x] - bare(self.written(p.node, "RD")) if (x := p.node.get("loc")) in near else x not in source.at and not self.written(p.node, "RD") and bare(self.written(p.node)) & made)]   # the last ones: the ports of the whole circuit, that the source does not write
+             out.append((f"a division of a value by itself, that Verilator has written as 1 before the tree is read, also for 0; with -O0 it may give 0 there: {first(lines)}", written({*lost, *gone}), {"only with -O0"}))
+-        joined = {x for x, a, b in self.zeros if x in at and self.always_equal(a, b)}; joined = {x: models for x in joined if (models := self.tree.gone(x))}
++        joined = {x: models for x, a, b in self.zeros if x in at and (models := self.tree.gone(x)) and self.always_equal(a, b)}
+         if joined: out.append((f"a division of two registers that always have the same value: Verilator may keep only one of them and write 1, also for 0 / 0, that here is 0: {first({place({'loc': x}) for x in joined})}", written(p for x in joined for p in at[x]), set().union(*joined.values())))
+         tables = {x: models for x in self.smallest if x in at and (models := self.tree.gone(x, True))}
+         if tables: out.append((f"the smallest number divided by -1 in a process that Verilator turns into a table: there it gives the smallest number again, and here and in the C++ it is 0: {first({place({'loc': x}) for x in tables})}", written(p for x in tables for p in at[x]), set().union(*tables.values())))
+@@ -1087,7 +1087,7 @@
+         found = {v for v in self.latches - self.read_latches - self.looped - self.outputs.keys() if self.names[v].split(".")[-1].startswith("__V") or (d := self.tree.variables[v][1]).get("varType") == "BLOCKTEMP" or any(d.get(x) for x in ("isFuncLocal", "isUsedLoopIdx", "noCReset")) or d.get("lifetime") == "VAUTOM"}
+         for p in self.edge + self.comb + self.initial[self.statics:]:
+             seen = self.written(p.node, "RD") & found
+-            if seen: found -= {v for v in seen if self.by_variable.get(v) != [p] or not p.runner or v in p.runner.reads | p.runner.halfway}
++            if seen: found -= {v for v in seen if not p.runner or v in p.runner.reads | p.runner.halfway}
+         return found
+ 
+     def check_loops(self):
