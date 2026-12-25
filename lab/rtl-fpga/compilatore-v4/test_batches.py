@@ -323,6 +323,9 @@ def roads(s):
     some = [dict(p=p, seme=seed, passi=n, exchange=X, vcpl=r.randint(5, 9), ultimo_xsend=r.randint(1, 3), period=Fraction(r.randint(9, 13), r.choice([1, 1, 2])), step=0)
             for p in live for n in (2, 1) for seed in (1, 2) for X in {0, o.exchange}]
     r.shuffle(some)                                           # the choice does not depend on the order
+    if o.exchange and r.random() < .2:                        # the two schedules of a division with the same numbers: that of today
+        for x in some:
+            x.update({k: v for y in some if (y['p'], y['seme'], y['passi']) == (x['p'], x['seme'], x['passi']) and not y['exchange'] for k, v in y.items() if k != 'exchange'})
     fail = r.choice([.15, .15, .9])
     for x in some:
         if r.random() < fail and (x['seme'], x['passi']) != (1, 2):
