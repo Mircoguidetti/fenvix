@@ -60,6 +60,12 @@ def guard():
 
 
 def prove(a):
+    if a[5].startswith("local:"):               # first within one state, without the step: what follows from the properties of `uses` alone. If it does not, the usual way
+        b = list(a); b[2], b[3], b[5], b[8], b[11], b[12] = 0, "bitwuzla", a[5][6:], [], ((), ()), a[12] and (a[12][0].lstrip("+"), a[12][1])
+        signal.alarm(a[4] + 90); r = prove_with(b); signal.alarm(0)
+        if r[1] == "proved":
+            return r
+        a = (*a[:5], a[5][6:], *a[6:])
     """The solvers one after the other: 30 seconds for each of them but the last, which has all the time (8 seconds in the second round, where bitwuzla is almost always the one)."""
     solvers, total = a[3].split(",") if not a[-1] else ["bitwuzla"], 0
     for x in solvers:
@@ -88,8 +94,9 @@ def prove_with(a):
         # `cases`: the query is split by the value of a signal in the state before: every value, then "none of them", so that nothing is left out
         todo = [None]
         if cases:
-            e = smt.net_expr(top, "s0", [cases[0]])
-            w = smt.net_width(top, [cases[0]])
+            net = cases[0].lstrip("+")          # "+net": its value in the state after
+            e = smt.net_expr(top, f"s{k}" if net != cases[0] else "s0", [net])
+            w = smt.net_width(top, [net])
             each = [f"(= {e} #b{v:0{w}b})" for v in cases[1]]
             todo = each + ["(not (or " + " ".join(each) + "))"]
         while True:
@@ -212,7 +219,7 @@ def main():
         todo = [(g, i, first) for g, i in wanted.items() if g not in known]
         while todo:
             again = []
-            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g), split(g)) for g, i, t in todo]):
+            for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, ("local:" if bare(g) in job.get("local", ()) else "") + g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g), split(g)) for g, i, t in todo]):
                 if res not in ("proved", "NOT INDUCTIVE") and dict((g, t) for g, i, t in todo)[name] < last:
                     again += [(c, i, last) for c, i in (copies[name].items() if len(copies.get(name, {})) > 1 else [(name, wanted[name])]) if c not in known]
                     lines += [f"{c}\tproved\t{known[c]}" for c in copies.get(name, {}) if c in known]
