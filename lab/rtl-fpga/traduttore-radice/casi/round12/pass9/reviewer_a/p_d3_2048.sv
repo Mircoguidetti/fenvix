@@ -1,0 +1,1 @@
+module d3_2048(input clk, input [7:0] a, input [2047:0] b, output logic [7:0] y); logic [7:0] c; always_comb begin c=a; for (int i=0;i<2048;i++) c = {c[6:0], c[7]^c[5]^b[i]}; end always_ff @(posedge clk) y<=c; endmodule

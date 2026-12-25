@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, input is_signed, inv, br, input [7:0] d, output logic [7:0] y); wire [64:0] sub = {is_signed & a[63], a} - {is_signed & b[63], b}; wire taken = br & (sub[64] ^ inv); always_ff @(posedge clk) if (taken) y <= d; endmodule

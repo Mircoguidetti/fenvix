@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y, output logic e); function automatic logic [3:0] g(input logic [3:0] x); if (x[0]) return x >> 1; for (int i=0;i<4;i++) begin if (x[i]) continue; x = x + 1; end return x; endfunction always_ff @(posedge clk) begin y <= g(a) ^ g(y); assert (y != 4'd7) else e <= 1; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, input sub, c, input [7:0] d, output logic ov, output logic [7:0] y); wire [64:0] s = sub ? {a[63],a} - {b[63],b} : {a[63],a} + {b[63],b}; assign ov = s[64] ^ s[63]; always @(posedge clk) if (ov & c) y <= d; endmodule

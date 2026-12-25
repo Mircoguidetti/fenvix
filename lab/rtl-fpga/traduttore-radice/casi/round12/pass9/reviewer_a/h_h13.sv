@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, input [1:0] op, output logic [63:0] y, output logic c, v, n, z); logic [64:0] s; always_comb begin s = op[0] ? {1'b0,a} + {1'b0,~b} + 1 : {1'b0,a}+{1'b0,b}; y = s[63:0]; c = s[64]; n = y[63]; z = y == 0; v = (a[63] ^ y[63]) & ~(a[63] ^ b[63] ^ op[0]); if (op[1]) y = {63'0, op[0] ? n ^ v : ~c}; end endmodule

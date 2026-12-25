@@ -18,11 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "n5-clock", "fnxir2"))
 import calendario  # noqa: E402
 import fnx2  # noqa: E402
-from execute import Runner, State, after  # noqa: E402
+from execute import Runner, State, after, overflows  # noqa: E402
 from graph import Graph  # noqa: E402
 from moment import MAX_ARRAY_BITS, Loop, Moment, Views  # noqa: E402
 from schedule import TEMPORARY, Schedule  # noqa: E402
-from tree import Stop, children, forgotten, number, place, walk  # noqa: E402
+from tree import Stop, children, forgotten, itself, number, place, walk  # noqa: E402
 
 SAMPLES = 64      # values tried to tell two nodes apart
 MAX_PORTS = 4     # above this an array of registers is not a memory
@@ -31,6 +31,8 @@ MAX_TURNS = 4096  # edges of all the clocks before their pattern starts again
 MAX_BEGINNINGS = 81   # ways of choosing the values that some variables have at the very beginning
 MAX_ROUNDS = 32   # registers that start other registers, one after the other, in the same tick
 EDGES = {"POS", "NEG", "BOTH", "CHANGED"}
+
+EVERYWHERE = " (in all its models)"   # end of a remark
 
 
 class Process:
@@ -67,7 +69,7 @@ class Netlist:
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
-        self.edge, self.comb, self.initial, self.senses, self.statics, self.sorted, self.closed = [], [], [], {}, 0, {}, {}
+        self.edge, self.comb, self.initial, self.senses, self.statics, self.closed = [], [], [], {}, 0, {}
         self.names = {v: n for v, (n, _) in tree.variables.items()}; self.order = {v: i for i, v in enumerate(tree.variables)}
         self.inputs, self.outputs, taken = {}, {}, set()
         for v, (n, d) in tree.variables.items():
@@ -160,6 +162,12 @@ class Netlist:
         if self.divided:
             at = lambda p: {f"line {x.split(',')[1].split(':')[0]}" for x in self.places(p) if x and "," in x}   # noqa: E731
             out.append((f"a division of 0 by 0, or of the smallest number by -1, that Verilator works out in more than one way: {first(self.divided)}", written(p for p in everybody if at(p) & self.divided)))
+        at = {}
+        for p in everybody:
+            for y in self.places(p):
+                if y: at.setdefault(y, []).append(p)
+        gone = {x for x in itself(self.tree) if x in at}
+        if gone: out.append((f"a division of a value by itself, that Verilator has written as 1 before the tree is read, also for 0: {first({place({'loc': x}) for x in gone})} (only with -O0)", written(p for x in gone for p in at[x])))
         if self.leftover: out.append((f"a value that a function or a process leaves from the time before, because on some path it does not give one: {', '.join(self.leftover[:3])}", called(self.leftover)))
         if self.empty: out.append((f"a function that never gives its result: Verilator leaves there whatever was in memory: {first(self.empty)}", called(self.empty)))
         high = [(p, self.g.nodes[i][3][0]) for p in self.edge if len(p.senses) > 1 for s in p.senses if s.kind == "POS" and not s.clocks and not s.first for i in self.g.support(s.free) if self.g.nodes[i][0] == "in"]
@@ -181,7 +189,7 @@ class Netlist:
         lines = {}   # number of the line -> processes that have something there
         for p in everybody:
             for x in {place({"loc": y}) for y in self.places(p) if y}: lines.setdefault(x, []).append(p)
-        for (line, what), (models, names) in self.tree.doubts().items(): out.append((f"{line}: {what}" + (f" ({models[0]})" if "" not in models else ""), written(lines[line]) if line in lines else {*self.names}))
+        for (line, what), (models, names) in self.tree.doubts().items(): out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), written(lines[line]) if line in lines else {*self.names}))
         texts = {}
         for p in everybody:
             for x in p.runner.odd | (p.runner.jumped if not p.senses else set()): texts.setdefault(x, []).append(p)
@@ -200,6 +208,10 @@ class Netlist:
         return False
 
     def notes(self): return [x for x, _ in self.remarks()]
+
+    def unwitnessed(self, names):
+        """True if every one of these depends on something that all the models of Verilator get wrong: then nobody can say from them if our value is right"""
+        good = self.affected({v for x, vs in self.remarks() if x.endswith(EVERYWHERE) for v in vs}); return all(n in good or re.sub(r"\[\d+\]$", "", n) in good for n in names)
 
     def explained(self, names):
         """True if every one of these outputs, registers and memories (as the bench calls them) depends on something that a remark is about: a remark on one part of a circuit says nothing about the others"""
@@ -228,8 +240,11 @@ class Netlist:
         while todo:
             v = todo.pop()
             if v in seen: continue
-            seen.add(v); todo += [x for p in self.by_variable.get(v, ()) for x in self.written(p.node, "RD")]
+            seen.add(v); todo += [x for p in self.by_variable.get(v, ()) for x in self.written(p.node, "RD") - self.its_own(p)]
         return seen
+
+    @staticmethod
+    def its_own(p): r = p.runner; return r.writes.keys() - r.reads - r.halfway - r.elsewhere if r else set()   # what process p always writes before it reads it, as the variable of a loop: nothing comes in through it
 
     def hidden(self, node):
         """{(variable of the circuit, "RD" or "WR")}: what a process does inside of the functions that it calls"""
@@ -479,7 +494,7 @@ class Netlist:
         g = self.g; op, w, _, numbers = g.nodes[i]
         if not numbers: return g.op(op, w, args)   # decided already: what is inside an index is resolved twice
         a, b = args; x, y = g.value(a), g.value(b)
-        if op == "divs" and x == 1 << w - 1 and y == g.value(g.const(-1, w)): self.divided.add(re.sub(r"\w+,(\d+):.*", r"line \1", numbers[0]))
+        if op == "divs" and overflows(g, a, b): self.divided.add(re.sub(r"\w+,(\d+):.*", r"line \1", numbers[0])); return a
         if x != y and None not in (x, y) or x == y and x: return g.op(op, w, args)
         common = self.common(a, b)
         if common is None: return g.op(op, w, args)
@@ -616,8 +631,9 @@ class Netlist:
         values = [y for v, x in end.now.items() for y in ([(v, a, g.extract(x, a, b - a)) for a, b in self.joined(p.runner.writes.get(v, ()))] or [(v, None, x)])]
         for v, log in end.array_now.items() if held else (): values += [(v, low, self.driven(p, v, low, w)) for low, w in self.pieces(p, v)] if small(v) else [(v, 0, x) for y in log for x in (y.cond, y.address, y.data)]
         inside = {v for v in end.now if self.tree.variables[v][1].get("varType") == "BLOCKTEMP" and v not in p.runner.reads | p.runner.halfway | self.latches and self.by_variable.get(v) == [p]}   # nobody sees what it was worth before: what the others take from it is looked at in them
+        known = {}
         for v, low, x in values if held else ():
-            if v in inside: continue
+            if v in inside or not g.touches(x, lambda i: g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] in held, known): continue
             leaves = {i for i in g.support(x) if g.nodes[i][0] in ("ref", "aref") and g.nodes[i][3][0] in held}; own = {i for i in leaves if g.nodes[i][3][0] == v}
             if low is None or own and all(g.nodes[i][0] == "ref" for i in own) and self.keeps(x, own, v, low): leaves -= own   # it keeps its value: the second time it is the same
             if leaves and changes(x, leaves) and changes(x, {i for i in leaves if not g.never(self.reached(x, {i}, {}, True))}): return v
@@ -680,13 +696,7 @@ class Netlist:
 
     def touching(self, log, k):
         """the writes of a log that may touch element k. Looking at all of them for every element takes a time that grows with the square of the array"""
-        key = id(log), len(log)
-        if key not in self.sorted:
-            moving, fixed = [], {}
-            for j, x in enumerate(log): a = self.g.value(x.address); (moving if a is None else fixed.setdefault(a, [])).append((j, x))
-            self.sorted[key] = log, moving, fixed   # the log is kept, so that its id stays its own
-        _, moving, fixed = self.sorted[key]
-        return [x for _, x in (sorted([*moving, *fixed[k]], key=lambda x: x[0]) if k in fixed else moving)]
+        return log.touching(self.g, k) if log else ()
 
     def next_value(self, p, v, k):
         """value of register v (element k) after process p"""

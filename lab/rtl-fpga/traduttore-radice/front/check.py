@@ -26,7 +26,7 @@ CACHE = os.environ.get("FRONT_CACHE", os.path.join(tempfile.gettempdir(), "front
 TICKS = 150
 LARGE = 1 << 18      # words of memory
 PLAIN = os.environ.get("FRONT_PLAIN", "1") != "0"   # also against a model without public variables, that Verilator puts in order in its own way: a difference only there is "two answers"
-WITHOUT = os.environ.get("FRONT_PLAIN") == "all"   # also against a model without the optimizations of Verilator. There x / x is 0 for x = 0; with them it is 1, as here, and when it has become 1 before the tree is read nobody can write a note
+WITHOUT = os.environ.get("FRONT_PLAIN") == "all"   # also against a model without the optimizations of Verilator.
 RUNS = [(3, False, False), (5, True, False), (7, True, True)]   # seed, random states, through abbassa.py
 FILE = 4 << 30       # bytes of one file: the tree that Verilator writes grows with the square of the processes that write one vector
 MEMORY = 3 << 30     # bytes that the process of a circuit may use: four of them stay within 16 GB
@@ -47,7 +47,7 @@ def periods(names):
 
 def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS, spoil=None):
     """(outcome, details); without `clock` the clocks and the resets are looked for in the circuit. The outcomes: same; partial (nothing is different, but some registers
-    could not be compared); different; two answers (Verilator with other options gives our values, and the translator has written a note, Netlist.notes); unwarned (the same without a note); stop (not translated); no reference (Verilator refuses the file).
+    could not be compared); different; two answers (Verilator with other options gives our values, and the translator has written a note, Netlist.notes); unwarned (the same without a note); no witness (every model of Verilator is different from us, and all of them have the same mistake of their C++ there, cxx.py: only a calculation by hand can say who is right); stop (not translated); no reference (Verilator refuses the file).
     spoil: function that puts a mistake in the translation and says which one (mutants.py)"""
     folder = tempfile.mkdtemp(prefix="front_"); results = []
     try:
@@ -68,8 +68,8 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
-ORDER = ["different", "unwarned", "two answers", "stop", "partial", "same"]
-FAILED = {"different", "unwarned", "broken", "slow"}   # no proof is over while one of these is there: `slow` has to be done again with more time
+ORDER = ["different", "unwarned", "no witness", "two answers", "stop", "partial", "same"]
+FAILED = {"different", "unwarned", "broken", "slow"}   # no proof is over while one of these is there: `slow` has to be done again with more time, and `no witness` has to be worked out by hand
 
 DEEP = "a calculation too deep for this translator: thousands of steps, each one made from the one before"
 
@@ -128,9 +128,10 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
         else: so_far("two answers" if warned and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
         found = outputs_only(options, None)
+        if found and undefined and clean: same = {(x[0], x[2], x[4]) for x in outputs_of(folder, True)}; found = [x for x in found if (x[0], x[2], x[4]) not in same]   # the value of the first model, that comes from one that is not defined: there our state followed its own, and nothing else was different
         if found: lines, text = differences(found, note); so_far("two answers" if warned and net.explained(lines) else "unwarned", text)
         return found, shared(found)
-    found, undefined = compare(ref); again = found
+    found, undefined = compare(ref); again = found; clean = not found
     if spoil and not found: return "same", f"{mistake}|"
     if found: so_far("different", differences(found)[1])   # nothing that another model does may lose it
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
@@ -148,12 +149,13 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             if not left: break
         again = [x for x in found if x[2] in left]
         try:
-            wrong = {x[2] for x in found if x[1] == "output"}   # it has nothing to say about a register that no output shows
-            if again and wrong and left <= alone and not undefined and wrong <= {x[2] for x in outputs_only([], True)} and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not
+            if again and left <= alone and not undefined:
+                wrong = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & wrong   # noqa: E731
+                if {x[2] for x in found if x[1] == "output"} <= wrong and all(map(seen, left)) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
-    if not found and (PLAIN or ref.cleaned): found, again = without([])   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register
-    if not found and WITHOUT: found, again = without(["-O0"])
+    for options, wanted in (([], PLAIN or ref.cleaned), (["-O0"], WITHOUT)):   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register. Also when there are differences already: the reason of one does not explain another
+        if wanted and not again: more, again = without(options); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
     if undefined: note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk){note}"   # first: the lists of results keep only the beginning of a long text
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
@@ -161,7 +163,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     if ref.cleaned: note += f"; {ref.cleaned} times Verilator had left bits past the width of a register"
     if found:
         lines, text = differences(found, note)
-        return "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", text
+        return "no witness" if again and not spoil and net.unwitnessed({x[2] for x in again}) else "different" if again else "two answers" if warned and net.explained(lines) else "unwarned", text
     if undefined and not warned: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
@@ -217,7 +219,7 @@ def once(limit, memory, *args, **named):
     return outcome, details.replace("\n", " ")
 
 
-WORDS = {"same": "|", "partial": "|", "different": "|", "unwarned": "DUE RISPOSTE SENZA AVVISO:", "two answers": "VERILATOR HA DUE RISPOSTE:", "stop": "FERMATO:", "no reference": "SENZA RIFERIMENTO:"}
+WORDS = {"same": "|", "partial": "|", "different": "|", "unwarned": "DUE RISPOSTE SENZA AVVISO:", "no witness": "NESSUN MODELLO DI VERILATOR DÀ IL NOSTRO VALORE, E TUTTI HANNO UN ERRORE LÌ:", "two answers": "VERILATOR HA DUE RISPOSTE:", "stop": "FERMATO:", "no reference": "SENZA RIFERIMENTO:"}
 
 
 def main(a):

@@ -1,0 +1,44 @@
+CASE 268502200 xa | different: DIFFERENZA tick 3: output o1: ours 0x1, Verilator 0x0 (44 in all; NOTE line 5: a negative `int` in the C++ of Verilator, that brings its ones along; NOTE line 6: a negative `int` in the C++ of Verilator, that brings its ones along (only with -O0)) | 3.8s
+CASE 268601040 xb | unwarned: DIFFERENZA tick 1: output o0: ours 0x0, Verilator 0x1 (15 in all) | 1.1s
+CASE 267101320 w_int | unwarned: DIFFERENZA tick 6: output y4: ours 0xffffffff, Verilator 0x0 (172 in all) | 1.6s
+CASE 268201760 parameters | unwarned: DIFFERENZA tick 49: output r0: ours 0x1, Verilator 0x0 (30 in all) | 1.9s
+CASE 269000041 c_gt3 | slow: more than 480 s | 600.1s
+CASE 268700090 b_wide | unwarned: DIFFERENZA tick 0: output o3: ours 0x0, Verilator 0x2e4000000000000000000000000000000000000000000000000 (3 in all) | 1.8s
+CASE 268601091 xb | unwarned: DIFFERENZA tick 3: output o0: ours 0x1fffffff00000000, Verilator 0xffffffff00000000 (126 in all) | 1.5s
+CASE 268601532 xb | unwarned: DIFFERENZA tick 5: output o0: ours 0x7fffffff, Verilator 0xffffffff (147 in all) | 1.8s
+CASE 268301692 chain | broken: Stop('SCOPENAME at line 34: not supported') __init__:140 < customer:50 < doubts:154 | 3.2s
+CASE 267100733 w_int | unwarned: DIFFERENZA tick 18: output y2: ours 0xffffffff00000001, Verilator 0x1 (62 in all) | 2.2s
+CASE 268601935 xb | unwarned: DIFFERENZA tick 42: output o0: ours 0x6a033ffffc, Verilator 0x6a03fffffc (16 in all) | 1.4s
+CASE 268200296 chain | unwarned: DIFFERENZA tick 29: output o: ours 0x2000060000000000c0000000000000000000300000000000000000000c0000000000000000ffff000000001004002000000000, Verilator 0x2000060000000000c0000000000000000000300000000000000000000c0000000000000000ffff000000001004000000000000 (10 in all) | 3.1s
+CASE 268602857 xb | unwarned: DIFFERENZA tick 2: output o0: ours 0xfffff54, Verilator 0xffffffff54 (190 in all) | 1.8s
+CASE 268602282 xb | unwarned: DIFFERENZA tick 2: output o0: ours 0x31c, Verilator 0x3ff (109 in all) | 1.3s
+CASE 268602322 xb | unwarned: DIFFERENZA tick 15: output o0: ours 0x40000f54, Verilator 0xf54 (38 in all) | 1.3s
+CASE 268201382 parameters | unwarned: DIFFERENZA tick 28: output r2: ours 0x1, Verilator 0x0 (41 in all) | 2.4s
+CASE 268300982 chain | broken: Stop('SCOPENAME at line 2: not supported') __init__:140 < customer:50 < doubts:154 | 3.1s
+CASE 268301302 chain | broken: Stop('SCOPENAME at line 21: not supported') __init__:140 < customer:50 < doubts:154 | 5.6s
+CASE 268200023 parameters | unwarned: DIFFERENZA tick 28: output r0: ours 0x1, Verilator 0x0 (41 in all) | 1.9s
+CASE 268200824 parameters | unwarned: DIFFERENZA tick 49: output r1: ours 0x1, Verilator 0x0 (30 in all) | 1.8s
+CASE 268201184 parameters | broken: Stop('SCOPENAME at line 2: not supported') __init__:140 < customer:50 < doubts:154 | 1.2s
+CASE round10/case_7024454.sv case_7024454 | different instead of same | DIFFERENZA tick 13: output o: ours 0x80000200100abf00000a0400000000020010070f41a, Verilator 0x80000200000abf00000a0400000000020010070f41a (1 in all; 238 values that the C++ of Verilator does not defin
+CASE 267100745 w_int | unwarned: DIFFERENZA tick 1: output y4: ours 0xffffffff, Verilator 0xffffffffff (41 in all) | 1.8s
+CASE 268500427 xa | different: DIFFERENZA tick 9: register case_268500427.o1: ours 0x4e83bf6b8000000000004dd7, Verilator 0xce83bf6b8000000000004dd7 (106 in all; NOTE line 5: a negative `int` in the C++ of Verilator, that brings its ones along; NOTE line 4: a negative `int` in the C++ of Verilator, that brings its ones along (only | 2.6s
+CASE 268700227 b_wide | unwarned: DIFFERENZA tick 22: output o1: ours 0x1fffffffff, Verilator 0x100000000001fffffffff (18 in all) | 1.7s
+CASE 268502029 xa | different: DIFFERENZA tick 1: register case_268502029.o0: ours 0x3fffce75b0e43fff38, Verilator 0xffffce75b0e43fff38 (421 in all; NOTE line 4: a negative `int` in the C++ of Verilator, that brings its ones along; NOTE line 5: a negative `int` in the C++ of Verilator, that brings its ones along (only with -O0);  | 3.0s
+CASE 268600443 xb | unwarned: DIFFERENZA tick 3: output o0: ours 0x30000400, Verilator 0x400 (182 in all) | 1.6s
+CASE 268200203 parameters | unwarned: DIFFERENZA tick 28: output r0: ours 0xbc, Verilator 0xbb (41 in all) | 2.2s
+CASE 268200683 chain | broken: Stop('SCOPENAME at line 87: not supported') __init__:140 < customer:50 < doubts:154 | 3.2s
+CASE 268602150 xb | unwarned: DIFFERENZA tick 3: output o0: ours 0xff8000000000f638f638f638, Verilator 0xff0000000000f638f638f638 (2 in all) | 1.3s
+CASE 268200230 parameters | unwarned: DIFFERENZA tick 49: output r2: ours 0x1, Verilator 0x0 (30 in all) | 1.8s
+CASE 268201751 parameters | unwarned: DIFFERENZA tick 49: output r3: ours 0x1, Verilator 0x0 (23 in all) | 3.1s
+CASE 268300032 chain | unwarned: DIFFERENZA tick 15: output o: ours 0x80000000000400010101c2a6fe, Verilator 0x80000000000400010100c2a6fe (27 in all) | 2.2s
+CASE 268600513 xb | unwarned: DIFFERENZA tick 2: output o0: ours 0xffffffffff, Verilator 0x7fffffffffffff (79 in all) | 2.0s
+CASE 268201553 parameters | unwarned: DIFFERENZA tick 1: output r0: ours 0x1, Verilator 0x0 / DIFFERENZA tick 61: output r2: ours 0x1, Verilator 0x0 / DIFFERENZA tick 61: output r3: ours 0x13, Verilator 0x12 (87 in all) | 2.9s
+CASE 267100914 w_int | unwarned: DIFFERENZA tick 0: output y5: ours 0xffffffff, Verilator 0xffffffffffffffff (299 in all) | 1.8s
+CASE 268301594 chain | broken: Stop('SCOPENAME at line 2: not supported') __init__:140 < customer:50 < doubts:154 | 2.0s
+CASE 268301915 chain | unwarned: DIFFERENZA tick 11: output o: ours 0x3e00000000000000003fff80000000004000000003d0000000000000408040010000000383b8340, Verilator 0x3e00000000000000003fff80000000004000000003d0000000000000408000010000000383b8340 (23 in all) | 2.7s
+CASE 267101557 w_int | different: DIFFERENZA tick 6: output y1: ours 0x0, Verilator 0xffffffff (30 in all; 139 values that the C++ of Verilator does not define, or gets wrong (Runner.junk); NOTE line 5: a negative `int` in the C++ of Verilator, that brings its ones along; NOTE line 5: a negated condition shifted right) | 3.3s
+CASE 268200077 parameters | unwarned: DIFFERENZA tick 1: output r1: ours 0x1, Verilator 0x0 (146 in all) | 1.5s
+CASE 268601244 xb | unwarned: DIFFERENZA tick 2: output o0: ours 0x1fffffff, Verilator 0xffffffff (128 in all) | 1.5s
+CASE 268200725 parameters | unwarned: DIFFERENZA tick 1: output r3: ours 0x1, Verilator 0x0 (146 in all) | 1.8s
+CASE 268200806 parameters | unwarned: DIFFERENZA tick 49: output r0: ours 0x1, Verilator 0x0 (30 in all) | 1.8s
+CASE 268201049 parameters | unwarned: DIFFERENZA tick 7: output r2: ours 0x1, Verilator 0x0 (147 in all) | 3.1s

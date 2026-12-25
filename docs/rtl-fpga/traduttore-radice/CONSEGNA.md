@@ -1,16 +1,16 @@
 # Consegna: togliere gli errori silenziosi del traduttore (25/12/2026)
 
-**In una riga:** i difetti noti sono corretti con le prove, il giro 12 di revisione è alla nona lettura e la dodicesima corsa gira su GitHub: **non è finito** finché una lettura non dice "pulito" e la corsa non è a zero.
+**In una riga:** i difetti noti sono corretti con le prove, il giro 12 di revisione è alla decima lettura e la tredicesima corsa, corta, gira su GitHub: **non è finito** finché una lettura non dice "pulito" e la corsa non è a zero.
 Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il sì di Mirco e finché è in corso il lavoro UVM.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato: ogni rilievo dei giri 11 e 12 rifatto da chi scrive il codice prima di correggerlo, e il suo circuito rifatto dopo; i circuiti sono in `casi/known.tsv` con l'esito atteso.
 - Verificato: i numeri delle corse 5, 6, 7 e 8, letti dai registri di GitHub (`casi/round11/github_runs/totals.txt`, `casi/round12/github_runs/totals.txt`).
-- Verificato: dopo le correzioni della settima lettura i 4.505 casi noti si traducono o si fermano come prima, tranne 22 che ora si fermano con un messaggio, tutti scritti dai revisori o dalle prove a caso per quei difetti; con i circuiti nuovi sono 4.757. Dopo le correzioni dell'ottava lettura nessuno dei 4.757 passa da tradotto a fermato o al contrario; con i 245 dell'ottava lettura sono 5.002. Il confronto intero con Verilator di tutti i casi noti lo fa la corsa.
+- Verificato: dopo le correzioni della settima lettura i 4.505 casi noti si traducono o si fermano come prima, tranne 22 che ora si fermano con un messaggio, tutti scritti dai revisori o dalle prove a caso per quei difetti; con i circuiti nuovi sono 4.757. Dopo le correzioni dell'ottava lettura nessuno dei 4.757 passa da tradotto a fermato o al contrario; con i 245 dell'ottava lettura sono 5.002. Dopo le correzioni della nona lettura nessuno dei 5.002 passa da tradotto a fermato, uno passa da fermato a tradotto; con i circuiti nuovi sono 5.438. Il confronto intero con Verilator di tutti i casi noti lo fa la corsa.
 - Una corsa vale per il commit che prova: dopo ogni correzione ne serve una nuova, con semi nuovi.
-- NON valido: il conto degli errori messi apposta (`mutants.py`) delle corse 8, 9 e 10: saltava quelli non visti. Corretto, si rifà con la dodicesima.
-- NON verificato: la nona lettura e la dodicesima corsa, non ancora fatte; l'esame ChiBench e i chip interi, che si fanno solo dopo.
+- NON valido: il conto degli errori messi apposta (`mutants.py`) delle corse 8, 9 e 10: saltava quelli non visti. Corretto, nella dodicesima, sulle parti finite, ne ha visti il 99,0%.
+- NON verificato: la decima lettura e la tredicesima corsa, non ancora fatte; l'esame ChiBench e i chip interi, che si fanno solo dopo.
 
 ## A che punto è
 
@@ -25,7 +25,8 @@ Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il s�
 | Giro 12, sesta lettura (tre lettori: 0 critici, 6 alti diversi, circa 6 medi, 8 bassi) | non pulita; corretti critici e alti, i medi e i bassi corretti o scritti fra i limiti (`gstack/37`, `38`, `39`) |
 | Giro 12, settima lettura (tre lettori: 2 critici e 10 alti diversi, 3 medi, 7 bassi) | non pulita; corretti critici e alti, i medi e i bassi corretti o scritti fra i limiti (`gstack/40`, `41`, `42`) |
 | Giro 12, ottava lettura (tre lettori: 0 critici e 7 alti diversi, 4 medi, 9 bassi) | non pulita; corretti gli alti, i medi e i bassi corretti o scritti fra i limiti (`gstack/43`, `44`, `45`) |
-| Giro 12, nona lettura | da fare con revisori nuovi |
+| Giro 12, nona lettura (tre lettori: 0 critici e 5 alti diversi, 4 medi, 1 basso) | non pulita; corretti gli alti e i medi, il basso scritto fra i limiti (`gstack/46`, `47`, `48`) |
+| Giro 12, decima lettura | da fare con revisori nuovi |
 | Quinta corsa 51563996605 | finita, non pulita: corretta |
 | Sesta corsa 51583075820 | finita, 10 circuiti segnalati su circa 145.000, nessun valore sbagliato del traduttore: corretti |
 | Settima corsa 51601031906 | fermata a 8 parti su 17 perché il codice era cambiato; 11 circuiti segnalati, corretti |
@@ -33,7 +34,8 @@ Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il s�
 | Nona corsa 51636623518 | fermata dopo le prime parti su 40 perché il codice era cambiato; 2 circuiti segnalati, corretti |
 | Decima corsa 51649665550 | finita, 40 parti; prova il codice `8bc1ff7e`, prima delle correzioni della quinta lettura. 38 circuiti segnalati: 3 errori veri del traduttore, gli altri del giudizio o un avviso che mancava; tutti a posto |
 | Undicesima corsa 51687123854 | fermata a 2 parti su 40 perché il codice era cambiato; 0 circuiti segnalati |
-| Dodicesima corsa | corta: tutti i casi noti (dentro ci sono tutti i circuiti segnalati dalle corse prima), i generatori nuovi e le parti cambiate. La corsa intera è pronta in `github/corsa_intera.txt`: tre corse intere su cinque sono state fermate perché il codice era cambiato, quindi ora parte solo quando una lettura è pulita |
+| Dodicesima corsa 51699792520 | corta, sul codice `73232a88`: letta a 40 parti su 41. Prova il codice di prima delle correzioni della nona lettura. 43 circuiti segnalati su circa 28.700 a caso, più un caso noto: 32 avvisi che mancavano, 6 rotture su moduli ripetuti, uno lento, 4 dove tutti i modelli di Verilator sbagliano (conto rifatto a mano: il nostro valore è giusto), e il caso noto era un errore del giudice. Nessun valore sbagliato del traduttore. Errori messi apposta visti: 99,0% sulle parti finite |
+| Tredicesima corsa | corta, con il codice corretto dopo la nona lettura: tutti i casi noti (dentro ci sono tutti i circuiti segnalati dalle corse prima), i generatori nuovi e le parti cambiate. La corsa intera è pronta in `github/corsa_intera.txt`: tre corse intere su cinque sono state fermate perché il codice era cambiato, quindi ora parte solo quando una lettura è pulita |
 | Esame ChiBench, dal file 4.000 in poi | **mai aperto**. Si apre una volta sola, dopo un giro pulito e una corsa a zero |
 | Chip interi (22), tempo su chip grandi, `RISULTATI.md`, proposta di innesto | da fare dopo l'esame |
 
@@ -62,11 +64,17 @@ Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il s�
 17. **Il giudizio su un valore che Verilator non definisce** (decima corsa): si provavano valori a caso al posto di quello non definito, e uno solo su molti può dare il bit di Verilator (`a == x`). Ora si provano anche i valori degli ingressi, e la risposta del traduttore conta come una delle prove. Due casi noti su 4.757 lo mostravano, nessuno dei due era un errore del traduttore.
 18. **Gli errori del C++ di Verilator** (ottava lettura, e prima di allora uno per volta): Verilator scrive conti dove un numero negativo si porta dietro degli uno, o dove 32 bit non bastano, e il suo cliente vede un valore sbagliato. Il nostro è quello dello standard, ma va detto. Si cercavano le forme del Verilog che portano lì, e ce n'era sempre un'altra. **Metodo nuovo**: `cxx.py` legge l'ultimo albero di Verilator, da cui il C++ esce operatore per operatore, e applica le regole del C++. Sono state tolte due regole vecchie, e con loro un punto cieco del giudice.
 19. **Il tempo quando ogni bit o ogni riga ha il suo processo** (ottava lettura): si guardavano tutte le coppie di processi e si riscriveva il vettore intero per ogni bit. Ora si guardano solo le coppie che possono toccarsi, e i pezzi si uniscono una volta sola.
+20. **Un errore dei passi in mezzo di Verilator** (nona lettura): il riporto di un conto oltre 64 bit, unito a un altro bit, resta sporco, perché un passo toglie la maschera dall'albero prima dell'ultimo (corretto da Verilator dopo la 5.054). `cxx.py` si fidava di ogni parola. Ora sa quali bit dell'ultima parola sono buoni. Resta vero che `cxx.py` vede solo gli errori che si leggono dall'ultimo albero: un passo in mezzo che cambia il significato e lascia un albero coerente non lo vede, lo può vedere solo il confronto.
+21. **Un avviso per una differenza ne nascondeva un'altra** (nona lettura): il modello del cliente si guardava solo se il primo era uguale. Ora si guarda sempre.
+22. **L'albero dell'ultimo passo letto come quello di prima** (nona lettura e dodicesima corsa): due copie dello stesso modulo con un `unique case` o un'asserzione rompevano il traduttore. Veniva dalla correzione dell'ottava lettura, e i casi noti non avevano quella forma: ora i circuiti che lo mostrano sono fra i casi noti.
+23. **Le macro della libreria di Verilator** (dodicesima corsa): il confronto fra numeri oltre 64 bit dà un `int`, non un numero senza segno. Mancava in `cxx.py`; sono state rilette tutte le macro e le funzioni che danno un valore.
+24. **Tutti i modelli di Verilator sbagliano nello stesso punto** (dodicesima corsa, 4 circuiti su circa 28.700): nessuno di loro può dire chi ha ragione. Prima il giudice diceva "diverso". Ora dice "senza testimone" e il conto si fa a mano: i quattro circuiti rifatti con programmi a parte (`casi/round12/tools/hand.py`, `hand2.py`, `hand3.py`), 1.200 prove l'uno, 0 differenze dal nostro valore.
+25. **Memoria che Verilator non pulisce** (dodicesima corsa, un circuito): una variabile di servizio più larga di 64 bit, scritta a pezzi, tiene oltre la sua larghezza quello che c'era in memoria, e uno spostamento a destra lo porta dentro. Il nostro valore è giusto, mancava l'avviso. `cxx.py` ora la segue anche nei due rami di un `if` (prima il secondo ramo cancellava quello che lasciava il primo). Generatore nuovo per tutta la famiglia: `d_part`.
 
 ## Prossimo passo
 
-1. Leggere la dodicesima corsa, corta; quella intera si lancia dopo una lettura pulita, copiando `github/corsa_intera.txt` in `corsa.txt`. Come si legge una corsa: (`casi/round11/tools/pull.sh NUMERO`, poi `tot.py`), correggere quello che segnala.
-2. Nona lettura del giro 12: skill `review` completa, lettore "cross-cutting" a parte, revisore esterno nuovo. Si ripete finché dice "pulito".
+1. Leggere la tredicesima corsa, corta; quella intera si lancia dopo una lettura pulita, copiando `github/corsa_intera.txt` in `corsa.txt`. Come si legge una corsa: (`casi/round11/tools/pull.sh NUMERO`, poi `tot.py`), correggere quello che segnala.
+2. Decima lettura del giro 12: skill `review` completa, lettore "cross-cutting" a parte, revisore esterno nuovo. Si ripete finché dice "pulito".
 3. Solo dopo un giro pulito e una corsa a zero: esame ChiBench, chip interi, tempo su chip grande, `RISULTATI.md`, proposta di innesto a Mirco.
 
 ## Comandi per ripartire

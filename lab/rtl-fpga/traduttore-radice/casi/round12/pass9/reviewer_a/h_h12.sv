@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, b, input [1:0] m, output logic [7:0] y, output logic z); always_comb casez ({m, a[0]}) 3'b1?1: y = a; 3'b?1?: y = b; 3'b00?: y = a + b; default: y = 'x; endcase assign z = a ==? 8'b1??0_1?01; endmodule

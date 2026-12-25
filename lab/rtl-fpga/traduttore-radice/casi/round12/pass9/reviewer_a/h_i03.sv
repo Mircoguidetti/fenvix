@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, input cin, v, input [7:0] d, output logic [63:0] acc, output logic ovf, output logic [7:0] cnt); wire [64:0] n = {1'b0,acc} - {1'b0,a}; always_ff @(posedge clk) begin acc <= n[63:0] + b; ovf <= n[64]; if (n[64] != v) cnt <= cnt + 1; end endmodule

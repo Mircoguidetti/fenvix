@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, input [4:0] s, output logic [31:0] y, output logic [5:0] c, output logic [31:0] r); always_comb begin y = {<<8{a}}; c = 6'($countones(a ^ b)); r = {<<{b}} >> s; end endmodule

@@ -1,0 +1,1 @@
+module p3(input clk, input [511:0] a, b, output logic [511:0] s, output co); logic [512:0] c; assign c[0]=0; for (genvar g=0;g<512;g++) begin assign s[g]=a[g]^b[g]^c[g]; assign c[g+1]=(a[g]&b[g])|(c[g]&(a[g]^b[g])); end assign co=c[512]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [8:0] c, output logic [7:0] y); logic [7:0] ua[1:3]; assign ua[3] = c[7:0]; always_comb begin ua[1]=0; ua[2]=~ua[3]; if (ua[3][0]) ua[1]=8'h5a; end assign y=ua[1]^ua[2]; endmodule

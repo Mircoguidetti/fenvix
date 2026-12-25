@@ -1,0 +1,30 @@
+module r136(input clk, input c0,c1,c2,c3, input [7:0] d, input [32:0] a0, input [96:0] a1, input [32:0] a2, input [63:0] a3, output [7:0] y0, output logic y1, output logic [7:0] y2, output logic [7:0] y3, output logic [7:0] y4, output [7:0] y5, output logic [7:0] y6, output logic [7:0] y7, output logic [7:0] y8, output y9, output logic [7:0] y10, output logic y11);
+wire [96:0] s0 = c3 ? 97'(a3)-97'(a3) : 97'(a3);
+wire t0 = (((s0[96:96] | (a0>a1)) == c0) != ~c1);
+assign y0 = t0 ? d : ~d;
+wire [99:0] s1 = 100'(a0)-100'(a0);
+always_ff @(posedge clk) y1 <= !((((~s1[64:64] == (d==3)) && ~c1) ^ (d==3)));
+wire [64:0] s2 = -65'(a2);
+always_ff @(posedge clk) if ((((s2[64:64] ^ c0) & d[7]) != d[7])) y2 <= d;
+wire [65:0] s3 = 66'(a3)<<30;
+wire t3 = (((|s3[65:64]) || d[0]) & d[0]);
+always_comb begin y3=0; if (t3) y3 = d; else if (c3) y3 = 1; end
+wire [66:0] s4 = (67'(a0)-67'(a3))>>25;
+always_ff @(posedge clk) y4 <= y4 + 8'(((~s4[32:32] || c0) | (|d)));
+wire [66:0] s5 = c3 ? 67'(a0)-67'(a0) : 67'(a0);
+assign y5 = (((!s5[32:32] == c0) ^ d[0]) | d[0]) ? d : ~d;
+wire [96:0] s6 = c3 ? 97'(a2)-97'(a3) : 97'(a3);
+always_ff @(posedge clk) y6 <= y6 + 8'((s6[96:96] ^ (|d)));
+wire [128:0] s7 = -129'(a3);
+always_ff @(posedge clk) y7 <= y7 + 8'((!s7[96:96] == d[7]));
+wire [71:0] s8 = ~72'(a3);
+always_ff @(posedge clk) if (((s8[71:70]!=2'd3) && (c0&c1))) y8 <= d;
+wire [66:0] s9 = 67'(a0)-67'(a3);
+wire t9 = (s9[64:64] || (c0&c1));
+assign y9 = t9;
+wire [128:0] s10 = 129'(a3)-129'(a1);
+always_ff @(posedge clk) if ((s10[128:128] ^ c1)) y10 <= d;
+wire [66:0] s11 = 67'(a1)+67'(a3);
+wire t11 = (((!s11[64:64] && (|d)) != (a0>a1)) ^ d[0]);
+always_ff @(posedge clk) y11 <= !(t11);
+endmodule

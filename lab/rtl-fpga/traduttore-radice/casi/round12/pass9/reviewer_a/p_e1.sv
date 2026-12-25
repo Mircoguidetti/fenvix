@@ -1,0 +1,1 @@
+module e1(input clk, input [127:0] a,b,c,d, output [127:0] y); assign y = ((((((((((((((((((((((((((((((((((((((((a ^ b) + c) & d) | b) - c) ^ d) + b) & c) | d) - b) ^ c) + d) & b) | c) - d) ^ b) + c) & d) | b) - c) ^ d) + b) & c) | d) - b) ^ c) + d) & b) | c) - d) ^ b) + c) & d) | b) - c) ^ d) + b) & c) | d) - b); endmodule

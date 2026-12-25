@@ -1,0 +1,1 @@
+module t(input clk, input rst, input we, input [1:0] a, input [7:0] d, output logic [7:0] o); typedef struct { logic valid; logic [7:0] data; } entry_t; entry_t q[4]; assign o = q[a].valid ? q[a].data : 8'hff; always_ff @(posedge clk) begin if (rst) q <= '{default:'{0,0}}; else if (we) q[a] <= '{1,d}; end endmodule

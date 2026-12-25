@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, input uns, input [2:0] f, output logic take); wire [64:0] s = {1'b0,a} - {1'b0,b}; always_comb case (f) 0: take = s[63:0]==0; 1: take = s[63:0]!=0; 6: take = s[64]; 7: take = ~s[64]; default: take = 0; endcase endmodule

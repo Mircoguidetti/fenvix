@@ -1,0 +1,3 @@
+module ct(input clk, rst, en, output logic [3:0] c, output tc); always_ff @(posedge clk, posedge rst) if (rst) c <= 0; else if (en) c <= tc ? 0 : c + 1; assign tc = c == 9; endmodule
+module v3(input clk, rst, en, output [3:0][3:0] d, output [6:0] seg, input [1:0] m); wire [4:0] t; assign t[0] = en; for (genvar i=0;i<4;i++) begin wire x; ct u(clk, rst, t[i], d[i], x); assign t[i+1] = t[i] & x; end
+ function automatic [6:0] f(input [3:0] v); case (v) 0: f=7'h3f; 1: f=7'h06; 2: f=7'h5b; 3: f=7'h4f; 4: f=7'h66; 5: f=7'h6d; 6: f=7'h7d; 7: f=7'h07; 8: f=7'h7f; 9: f=7'h6f; default: f='x; endcase endfunction assign seg = f(d[m]); endmodule

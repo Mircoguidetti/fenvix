@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] s, input [7:0][3:0] d, output logic [3:0] y, output logic [31:0] z); assign y = d[s]; always_ff @(posedge clk) begin z[s*4 +: 4] <= d[7-s]; z[31 - s -: 1] <= 1; end endmodule

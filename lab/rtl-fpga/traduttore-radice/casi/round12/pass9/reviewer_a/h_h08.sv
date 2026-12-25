@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input signed [7:0] x, y, output signed [15:0] p, output logic [7:0] m, output logic lt); logic signed [15:0] acc; always_ff @(posedge clk) begin acc <= a[0] ? acc + x*y : -acc; end assign p = acc >>> a[3:1]; assign m = x < y ? x : y; assign lt = x < $signed({1'b0,a}); endmodule

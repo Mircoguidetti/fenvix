@@ -30,7 +30,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.ends = {}, [], {}, 0, {}, {}, {}; self.tables, self.cells = {}, 0
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -267,6 +267,18 @@ class Graph:
             if sampled or op != "sampled": stack += args
         return out
 
+    def touches(self, node, good, memo):
+        """True if `good` says so of one of the leaves that a node depends on. memo: what is known already, for more nodes with the same `good`"""
+        stack = [node]
+        while stack:
+            i = stack[-1]; op, _, args, _ = self.nodes[i]
+            if i in memo: stack.pop(); continue
+            if any(memo.get(a) for a in args) or op != "const" and (not args or op in ("aref", "memr")) and good(i): memo[i] = True; continue
+            missing = [a for a in args if a not in memo]
+            if missing: stack += missing
+            else: memo[i] = False
+        return memo[node]
+
     def replace(self, node, memo):
         """the node with other nodes in place of some of its parts; memo: {part: other}, and it may be used again for more nodes"""
         stack = [node]
@@ -352,7 +364,7 @@ class Graph:
         while stack:
             i = stack[-1]; op, w, args, numbers = self.nodes[i]; most = ones(w)
             if i in top: stack.pop(); continue
-            missing = [a for a in args if a not in top] if op in ("concat", "mux", "and", "or", "xor", "add", "mul", "extract", "divu", "modu") else []
+            missing = [a for a in args if a not in top] if op in ("concat", "mux", "and", "or", "xor", "add", "mul", "extract", "divu", "modu", "sub") else []
             if missing: stack += missing; continue
             h = [top.get(a, 0) for a in args]; r = most
             if op == "const": r = numbers[0]
@@ -364,11 +376,26 @@ class Graph:
             elif op in ("or", "xor"): r = ones(max(h).bit_length())
             elif op == "add": r = sum(h)
             elif op == "mul": r = h[0] * h[1]
+            elif op == "sub" and self.lowest(args[0]) >= h[1]: r = h[0] - self.lowest(args[1])
             elif op == "extract": r = h[0] >> numbers[0]
             elif op == "divu": r = h[0] // max(self.value(args[1]) or 1, 1)
             elif op == "modu" and self.value(args[1]): r = min(h[0], self.value(args[1]) - 1)
             top[i] = r if r <= most else most; stack.pop()
         return top[node]
+
+    def lowest(self, node):
+        """a number that the node never goes below: the position of an element of a table at a constant row and a column that changes"""
+        if node not in self.bottoms:
+            op, w, args, numbers = self.nodes[node]; r = 0
+            if op == "const": r = numbers[0]
+            elif op == "concat":
+                for a in args: r = r << self.width(a) | self.lowest(a)
+            elif op == "mul" and self.highest(args[0]) * self.highest(args[1]) < 1 << w: r = self.lowest(args[0]) * self.lowest(args[1])
+            elif op == "add" and sum(map(self.highest, args)) < 1 << w: r = sum(map(self.lowest, args))
+            elif op == "sub": r = max(0, self.lowest(args[0]) - self.highest(args[1]))
+            elif op == "extract" and numbers[0] == 0 and self.highest(args[0]) < 1 << w: r = self.lowest(args[0])
+            self.bottoms[node] = r
+        return self.bottoms[node]
 
     def either(self, a, b): return self.op("or", 1, [a, b])
 
@@ -401,10 +428,25 @@ class Graph:
         parts = [self.extract(old, low + wn, w - low - wn)] if low + wn < w else []
         return self.concat(parts + [new] + ([self.extract(old, 0, low)] if low else []))
 
+    def window(self, low, wn, w):
+        """(first, bits, position inside) of the only part of w bits that wn bits at position `low` may touch, as a row of a table; None if it is more than half of them"""
+        first, most = self.lowest(low), self.highest(low); k = (most - first).bit_length()
+        if first >= w or 2 * (most + wn - first) > w: return None
+        at = self.extract(low, 0, max(k, 1)) if first % (1 << max(k, 1)) == 0 and k <= self.width(low) else self.op("sub", self.width(low), [low, self.const(first, self.width(low))])
+        return first, min(most + wn, w) - first, at
+
+    def extract_at(self, a, low, w):
+        """w bits of a from a position that is a node; 0 past the end"""
+        near = self.window(low, w, self.width(a)) if self.highest(low) + w <= self.width(a) else None
+        if near: first, size, low = near; return self.extract_at(self.extract(a, first, size), low, w)
+        return self.extract(self.op("shru", self.width(a), [a, low]), 0, w)
+
     def insert_at(self, old, new, low):
         """the same with a position that is a node; bits past the end are lost, like VL_ASSIGNSEL of Verilator"""
         if self.value(low) is not None: return self.insert(old, new, self.value(low))
-        w, wn = self.width(old), self.width(new); found = self.places(low, w)
+        w, wn = self.width(old), self.width(new); near = self.window(low, wn, w)
+        if near: first, size, at = near; return self.insert(old, self.insert_at(self.extract(old, first, size), new, at), first)
+        found = self.places(low, w)
         if found is not None:
             bits, past, at = found
             if all(p + wn <= q for p, q in zip(at, at[1:])) and len(at) * (3 + words(wn)) < 16 + 1.3 * w:   # elements that do not touch each other: each one is the new value or the old one. It costs less than moving a mask over all of them

@@ -1,0 +1,1 @@
+module p5(input clk, input [1023:0] d, input en, input [9:0] s, output logic [1023:0] q, output logic o); for (genvar i=0;i<1024;i++) always_ff @(posedge clk) if (en) q[i] <= d[i]; else q[i] <= q[(i+1)%1024]; always_comb o = q[s]; endmodule

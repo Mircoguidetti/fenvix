@@ -1,0 +1,1 @@
+module c #(parameter int W=4, parameter type T=logic [W-1:0])(input T a, output T y); assign y = a + T'(1); endmodule module t(input clk, input [11:0] a, output [11:0] y); c #(.W(12)) u(.a, .y); endmodule

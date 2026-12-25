@@ -1,0 +1,33 @@
+module r109(input clk, input c0,c1,c2,c3, input [7:0] d, input [95:0] a0, input [64:0] a1, input [96:0] a2, input [96:0] a3, output logic [7:0] y0, output logic [7:0] y1, output [7:0] y2, output [7:0] y3, output y4, output logic [7:0] y5, output logic y6, output logic [7:0] y7, output logic y8, output logic [7:0] y9, output logic [7:0] y10, output [7:0] y11);
+wire [96:0] s0 = $signed(97'(a0)-97'(a0))>>>20;
+always_ff @(posedge clk) if (((s0[96:96] && (c0&c1)) & (d==3))) y0 <= d;
+wire [32:0] s1 = $signed(33'(a2)-33'(a0))>>>22;
+wire t1 = ((s1[32:32] && d[7]) != c2);
+always_ff @(posedge clk) if (t1) y1 <= d;
+wire [65:0] s2 = -66'(a0);
+wire t2 = ((s2[33:32]=={2{c1}}) == c0);
+assign y2 = t2 ? d : ~d;
+wire [64:0] s3 = ~(65'(a3)^65'(a0));
+wire t3 = (!s3[64:64] == (a0>a1));
+assign y3 = t3 ? d : ~d;
+wire [96:0] s4 = $signed(97'(a3)-97'(a3))>>>38;
+wire t4 = (s4[96:96] | (a0>a1));
+assign y4 = t4;
+wire [128:0] s5 = ~129'(a2);
+always_comb begin y5=0; if (((!s5[96:96] || (c0&c1)) | d[7])) y5 = d; else if (c3) y5 = 1; end
+wire [71:0] s6 = 72'(a2)-72'(a3);
+always_ff @(posedge clk) y6 <= !(((s6[32:32] ^ d[7]) & c1));
+wire [64:0] s7 = ~65'(a3);
+wire t7 = (((!s7[64:64] ^ (a0>a1)) == c2) | (|d));
+always_ff @(posedge clk) if (t7) y7 <= d;
+wire [64:0] s8 = 65'(a2)-65'(a0);
+always_ff @(posedge clk) y8 <= !(((s8[64:64] ^ (d==3)) != (d==3)));
+wire [71:0] s9 = $signed(72'(a1)-72'(a3))>>>9;
+always_ff @(posedge clk) y9 <= y9 + 8'(((s9[32:32] & c1) ^ c1));
+wire [33:0] s10 = c3 ? 34'(a2)-34'(a1) : 34'(a1);
+wire t10 = (((~s10[32:32] != c0) ^ c0) == (|d));
+always_ff @(posedge clk) y10 <= y10 + 8'(t10);
+wire [99:0] s11 = $signed(100'(a0)-100'(a1))>>>22;
+wire t11 = ((((^s11[65:64]) || (a0>a1)) ^ (a0>a1)) ^ c1);
+assign y11 = t11 ? d : ~d;
+endmodule

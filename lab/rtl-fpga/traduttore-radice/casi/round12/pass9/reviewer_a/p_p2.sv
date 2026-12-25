@@ -1,0 +1,1 @@
+module p2(input clk, input [255:0] a, b, input [7:0] i, output logic [255:0] y, output logic [255:0][7:0] c); for (genvar g=0;g<256;g++) begin always_comb y[g] = a[g] ^ b[255-g]; always_comb c[g] = (g==0) ? 0 : c[g-1] + a[g]; end endmodule

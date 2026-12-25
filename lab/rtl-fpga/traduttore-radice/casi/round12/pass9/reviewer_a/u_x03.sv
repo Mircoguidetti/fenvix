@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] n, output logic [15:0] y); logic [15:0] a; always_comb begin a = n; begin : blk for (int i=0;i<3;++i) begin if (i>=0) begin for (int j=0;j<i;++j) begin a = a*3+j; if (i==2 && j==1) disable blk; end a = a + 100; end end end y = a; end endmodule

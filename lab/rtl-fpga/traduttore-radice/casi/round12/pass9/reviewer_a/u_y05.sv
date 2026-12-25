@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, input [1:0] f, input [31:0] pc, imm, output logic [31:0] npc); wire [64:0] s = {1'b0,a} - {1'b0,b}; wire ltu = s[64]; always_ff @(posedge clk) npc <= (ltu ^ f[0]) ? pc + imm : pc + 4; endmodule

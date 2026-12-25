@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] n, output logic [15:0] y); logic [7:0] z; logic [15:0] a; always_comb begin z = n; a = 0; for (int i=0;i<3;++i) for (int j=0;j<2;++j) begin a = a*3 + z; z = 5; end y = a; end endmodule

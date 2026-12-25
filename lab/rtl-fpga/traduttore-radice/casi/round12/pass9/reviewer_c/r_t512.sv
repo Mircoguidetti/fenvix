@@ -1,0 +1,1 @@
+module t512(input clk, input [511:0] a, input [7:0] k, output logic [7:0] y); wire [7:0] w[513]; assign w[0] = k; for (genvar i=0;i<512;i++) assign w[i+1] = a[i] ? w[i] + 8'(i) : {w[i][6:0], w[i][7]} ^ k; always_ff @(posedge clk) y <= w[512]; endmodule

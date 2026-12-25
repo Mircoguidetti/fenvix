@@ -1,0 +1,1 @@
+module t(input clk, input [127:0] a, b, input v, input [7:0] d, output logic [7:0] y, output [7:0] z); wire [128:0] n = {1'b0,a} - {1'b0,b}; wire lt = n[128] ^ v; assign z = lt ? d : 8'h1; always_ff @(posedge clk) if (lt) y <= d; endmodule

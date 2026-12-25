@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, input [7:0] d, input we, output [7:0] q1, q2); (* ram_style="block" *) reg [7:0] m [0:7]; reg [2:0] ar; integer i; initial for (i=0;i<8;i=i+1) m[i]=i*3; always @(posedge clk) begin if (we) m[a] <= d; ar <= a; end assign q1 = m[ar]; assign q2 = m[~a]; endmodule

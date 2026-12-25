@@ -1,0 +1,4 @@
+package p; typedef enum logic [1:0] {I, R, W, D} st_t; typedef struct packed {st_t s; logic [5:0] n; union packed { logic [7:0] b; struct packed {logic [3:0] h, l;} x;} u;} ctl_t; function automatic ctl_t nxt(ctl_t c, logic go, logic [7:0] k); nxt = c; unique case (c.s) I: if (go) begin nxt.s = R; nxt.n = k[5:0]; nxt.u.b = k; end R: begin nxt.u.x.h = c.u.x.l; nxt.u.x.l = c.u.x.h + 1; if (c.n == 0) nxt.s = W; else nxt.n--; end W: nxt.s = k[0] ? D : W; default: nxt = '0; endcase endfunction endpackage
+module b3 import p::*; (input clk, rst, go[3], input [7:0] k, output ctl_t c[3], output logic [2:0] busy);
+ for (genvar g=0; g<3; g++) begin always_ff @(posedge clk) if (rst) c[g] <= '{s: I, default: '0}; else c[g] <= nxt(c[g], go[g], k ^ 8'(g)); assign busy[g] = c[g].s inside {R, W}; end
+endmodule

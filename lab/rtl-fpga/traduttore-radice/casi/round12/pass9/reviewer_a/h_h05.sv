@@ -1,0 +1,2 @@
+package p; typedef struct packed { logic v; logic [3:0] id; union packed { logic [7:0] b; struct packed {logic [3:0] h,l;} n; } u; } e_t; function automatic e_t mk(input logic [3:0] i, input logic [7:0] b); mk = '{v:1, id:i, u:b}; endfunction endpackage
+module t import p::*; (input clk, input [3:0] i, input [7:0] b, input w, output e_t q, output logic [3:0] h); e_t m[4]; always_ff @(posedge clk) begin if (w) m[i[1:0]] <= mk(i,b); else m[i[1:0]].u.n.h <= b[3:0]; q <= m[i[3:2]]; end assign h = m[0].u.n.l; endmodule

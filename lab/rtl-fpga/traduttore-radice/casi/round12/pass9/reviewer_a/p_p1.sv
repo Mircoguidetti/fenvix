@@ -1,0 +1,1 @@
+module p1(input clk, input rst_n, input [9:0] wa, ra, input we, input [31:0] d, output [31:0] q); logic [31:0] r[1024]; for (genvar i=0;i<1024;i++) always_ff @(posedge clk or negedge rst_n) if (!rst_n) r[i]<=0; else if (we && wa==i) r[i]<=d; assign q=r[ra]; endmodule

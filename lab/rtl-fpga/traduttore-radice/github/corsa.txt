@@ -1,22 +1,27 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# twelfth run (25/12/2026), short: the known circuits (all those that an earlier run has marked are there), the six new generators and the parts of the code changed after the eighth pass. The whole one is corsa_intera.txt
+# thirteenth run (25/12/2026), short: the known circuits (all those that an earlier run has marked are there), the generators of the errors in the C++ of Verilator and the parts of the code changed after the ninth pass. The whole one is corsa_intera.txt
 known
 plain all
-fuzz 3000 268500000 xa
-fuzz 3000 268600000 xb
-fuzz 3000 268700000 b_wide
-fuzz 1600 268800000 c_gt
-fuzz 1600 268900000 c_gt2
-fuzz 800 269000000 c_gt3
-fuzz 1600 262800000 x_lane
-fuzz 1600 267100000 w_int
-fuzz 1600 263900000 n_wide
-fuzz 1600 264800000 h_idx
-fuzz 2000 265100000 order
-fuzz 2000 265200000 rare
-fuzz 2000 268200000
-fuzz 2000 268300000 chain
-fuzz 2000 268400000 corners
+fuzz 5000 271000000 xa
+fuzz 5000 271100000 xb
+fuzz 5000 271200000 b_wide
+fuzz 5000 271300000 d_part
+fuzz 1600 271400000 c_gt
+fuzz 1600 271500000 c_gt2
+fuzz 800 271600000 c_gt3
+fuzz 1600 271700000 x_lane
+fuzz 2500 271800000 w_int
+fuzz 1600 271900000 n_wide
+fuzz 1600 272000000 h_idx
+fuzz 1600 272100000 c_small
+fuzz 1600 272200000 garr
+fuzz 1600 272300000 n_tab
+fuzz 2000 272400000 twice
+fuzz 2000 272500000 order
+fuzz 2000 272600000 rare
+fuzz 3000 272700000
+fuzz 2000 272800000 chain
+fuzz 2000 272900000 corners
 plain on
-mutants 200 267700000
-graph 1000 267800000
+mutants 200 273000000
+graph 1500 273100000

@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] in, input [6:0] v, output logic a, output logic [1:0] b, output logic c, output logic d); logic [6:0] vec; localparam bit [6:0] P=7'h2a; always @(posedge clk) begin vec <= v; a <= $past(vec[{1'b0,in[1:0]}]); b <= $past(vec[{1'b0,in[1:0]}+:2]); c <= $past(P[{1'b0,in[1:0]}]); d <= $stable(vec[in[1:0]]); end endmodule

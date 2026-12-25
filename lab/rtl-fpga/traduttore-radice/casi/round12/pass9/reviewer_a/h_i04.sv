@@ -1,0 +1,1 @@
+module t(input clk, input signed [63:0] a, b, input v, input [7:0] d, output logic [7:0] y, y2, y3); wire signed [64:0] n = a - b; always_ff @(posedge clk) begin if (n[64] == v) y <= d; if (n[64] ^ v ^ d[0]) y2 <= d; y3 <= (n < 0) ? d : 0; end endmodule

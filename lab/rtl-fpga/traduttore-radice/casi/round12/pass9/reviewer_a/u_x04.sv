@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] n, input st, output logic [7:0] y); always_ff @(posedge clk) begin automatic logic f = st; y <= 0; for (int i=0;i<4;i++) begin for (int j=0;j<2;j++) begin if (n[i*2+j] && !f) y[i*2+j] <= 1; f = 1; end end end endmodule

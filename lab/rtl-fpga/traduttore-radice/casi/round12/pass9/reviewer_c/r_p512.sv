@@ -1,0 +1,1 @@
+module p512(input clk, input [511:0] d, output logic y); wire c[513]; assign c[0] = 0; for (genvar i=0;i<512;i++) assign c[i+1] = c[i] ^ (d[i] & ~d[(i+7)%512]); always_ff @(posedge clk) y <= c[512]; endmodule

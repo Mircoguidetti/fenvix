@@ -1,0 +1,1 @@
+module p4(input clk, input [63:0] vld, input [63:0][5:0] age, output logic [63:0] g); always_comb begin g=0; for (int i=0;i<64;i++) begin g[i]=vld[i]; for (int j=0;j<64;j++) if (j!=i && vld[j] && age[j]<age[i]) g[i]=0; end end endmodule

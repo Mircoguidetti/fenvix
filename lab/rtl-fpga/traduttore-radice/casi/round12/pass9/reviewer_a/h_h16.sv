@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output [7:0] o); wire [7:0] w [2:0]; assign w[0] = a; genvar i; generate for (i=0;i<2;i=i+1) begin : g reg [7:0] r; always @(posedge clk) r <= w[i]; assign w[i+1] = r; end endgenerate assign o = w[2] ^ g[0].r; endmodule

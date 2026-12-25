@@ -40,14 +40,14 @@ def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", 
     return folder
 
 
-def customer(files, top, defines=(), options=()):
-    """(places of the loops, tree) of a model without public variables. The loops are those that are still loops after the pass `unroll`: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
+def customer(files, top, defines=(), options=(), unrolled=True):
+    """(places of the loops, tree) of a model without public variables. unrolled: the loops too, whose tree is large. They are those that are still loops after the pass `unroll`: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
     comments in the source). With --public-flat-rw no loop is unrolled, not even a plain `for (int i...)`, and `life-post` is wrong on all of them: section 3 of the plan says it once for all.
     The tree is the one after the last pass, from which the C++ comes: see cxx.py"""
     folder = tempfile.mkdtemp(prefix="front_")
     try:
-        verilator(files, top, folder, defines, options, ("V3Unroll", "V3Cast"), None)
-        return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"}, Tree(dumped(folder, "cast"))
+        verilator(files, top, folder, defines, options, ("V3Unroll", "V3Cast") if unrolled else ("V3Cast",), None)
+        return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"} if unrolled else None, last(folder)
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
@@ -56,6 +56,15 @@ def dumped(folder, name):
     found = glob.glob(os.path.join(folder, f"Vt_*_{name}.tree.json"))
     if len(found) != 1: raise Stop(f"the tree of Verilator after the pass `{name}` is not there")
     with open(found[0]) as h: return json.load(h)
+
+
+def last(folder):
+    """the tree after the last pass. `narrow` = {variable: its bits, where the JSON has a type of whole words}: only the other file with the same tree, for people, says so; None if the two do not go together"""
+    t = Tree(dumped(folder, "cast"), last=True); name, = glob.glob(os.path.join(folder, "Vt_*_cast.tree"))
+    with open(name, errors="replace") as h: lines = [x for x in h if re.match(r"\s+[\d:]+ VAR 0x", x)]
+    names = [x["addr"] for x in walk(t.root) if x["type"] == "VAR"]; found = [re.search(r"@dt=\S*w[us]?\d+/(\d+)\)", x) for x in lines]
+    t.narrow = {v: int(m.group(1)) for v, m in zip(names, found) if m} if len(names) == len(lines) else None
+    return t
 
 
 def load(folder, source=None):
@@ -85,6 +94,12 @@ def forgotten(t, n):
                 if x["type"] in ("VARREF", "VARXREF"): first.setdefault(x.get("varp"), (x.get("access"), x["name"]))
             t.forgotten.setdefault(p["loc"], set()).update(name for v, (access, name) in first.items() if access == "RD" and v not in given | fixed)   # the same place more than once: a module with many parameters
     return t.forgotten.get(n.get("loc"))
+
+
+def itself(t):
+    """the places of the divisions by something that is not a constant, in the source, that are not in the tree any more: Verilator has seen that they divide a value by itself, and has made 1 of them"""
+    early = dumped(t.folder, "linkwith"); fixed = {x["addr"] for x in walk(early) if x["type"] == "VAR" and (x.get("isParam") or x.get("varType") == "GENVAR")}
+    return {x["loc"] for x in walk(early) if x["type"] in ("DIV", "DIVS") and any(y["type"] == "VARREF" and y.get("varp") not in fixed for y in walk(x["rhsp"][0]))} - {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}
 
 
 def children(n):
@@ -117,9 +132,10 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = None   # what is worked out only when it is needed
 
-    def __init__(self, root):
+    def __init__(self, root, last=False):
+        """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""
         self.root, self.at, self.folder, self.schedule, self.controlled = root, {}, None, None, False   # controlled: the circuit turns its assertions on and off ($asserton, $assertoff...). schedule: see Netlist.schedule
         stack = [root]
         while stack:
@@ -137,7 +153,7 @@ class Tree:
                     for v in scope.get("varsp", []): self.variables[v["addr"]] = (v["name"], self.at[v["varp"]])
                     self.active += [b for b in scope.get("blocksp", []) if b["type"] == "ACTIVE"]
                     for b in scope.get("blocksp", []):
-                        if b["type"] not in ("ACTIVE", "CFUNC"): raise Stop(f"{b['type']} at {place(b)}: not supported")
+                        if not last and b["type"] not in ("ACTIVE", "CFUNC"): raise Stop(f"{b['type']} at {place(b)}: not supported")
 
     def loops(self):
         """the places of the loops that the Verilator of a customer leaves as loops; None if the source is not known"""
@@ -149,9 +165,9 @@ class Tree:
             self.unsure = {}
             if not self.source: return self.unsure
             for model, options in (("", ()), ("only with public variables", None), ("only with -O0", ["-O0"])):
-                if options is None: t = Tree(dumped(self.folder, "cast"))
+                if options is None: t = last(self.folder)
                 else:
-                    loops, t = customer(*self.source, options)
+                    loops, t = customer(*self.source, options, not model)
                     if not model: self.left = loops
                 for x, names in cxx.Reader(t).bad.items(): models, found = self.unsure.setdefault(x, ([], set())); models.append(model); found |= names
         return self.unsure
