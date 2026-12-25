@@ -115,7 +115,7 @@ Stesso eseguibile e stessa macchina per i due programmi, 4 coppie di corse inter
 | 4 | correzioni e script nuovi | non fatto, coperto dal giro 5 | pulito: 0, 0, 1, 1 |
 | 5 | tutto, risultati compresi | `review`, pulito: 0, 0, 3, 6 | pulito: 0, 0, 4, 2 |
 | 6 | correzioni del giro 5 e velocità con 2 thread | metodo di `review` e lettura da fuori, fatti dallo stesso revisore nuovo: pulito, 0, 0, 0, 4 | (lo stesso) |
-| 7 | le 4 correzioni del giro 6 | GIRO7 |
+| 7 | le 4 correzioni del giro 6 | non fatto: quattro dettagli | pulito: 0, 0, 0, 0 |
 
 Tutti i rilievi sono corretti. I rapporti sono in `gstack/`.
 
