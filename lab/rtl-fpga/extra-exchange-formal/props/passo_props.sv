@@ -97,6 +97,7 @@ module passo_props #(
   end
   // the start and the end of a run, cycle by cycle
   logic rst_q; always_ff @(posedge clk) rst_q <= rst;
+  logic jw_q; logic [31:0] jd_q, j_q, ja_q; always_ff @(posedge clk) begin jw_q <= j_we; jd_q <= j_wd; j_q <= j; ja_q <= j_ap; end
   logic pi_q, pf_q, pf_qq, at_q; logic [7:0] in_prep, in_scolo, scolo_q; logic [31:0] fatti_q;
   always_ff @(posedge clk) begin
     pi_q <= prep_inizio_d && !rst; pf_q <= prep_fine_d && !rst; pf_qq <= pf_q && !rst; at_q <= attivo_d && !rst; fatti_q <= rst ? '0 : fatti; scolo_q <= in_scolo;
@@ -124,6 +125,7 @@ module passo_props #(
     if (stato_q == SCOLO && 32'(scolo_q) >= DP + L + HMAX + 4 && rv_q && cf_q && all_state) a_stops: assert (stato == FERMO);      // it stops as soon as everything is in
     a_starts: assert ((stato != PREP || in_prep < 8'd4) && (!(stato == CORSA && stato_q == PREP) || in_prep == 8'd4) && prep_inizio == pi_q && prep_inizio == (stato == PREP && stato_q == FERMO) && pf_qq == (stato == CORSA && stato_q == PREP));      // 4 cycles of preparation; the cores see its first and its last one
     a_on: assert (attivo == at_q && (attivo || stato == FERMO) && (stato != FERMO || !attivo || stato_q != FERMO));
+    if (!rst_q && stato_q == FERMO && stato == FERMO) a_host_j: assert (j == (jw_q ? jd_q : j_q) && j_ap == (jw_q ? jd_q : ja_q));      // while stopped, j is the last number written by the host (load, restore: ISA-v4 5.6)
     if (rst_q) a_zero: assert (stato == FERMO && j == 0 && j_ap == 0 && fatti == 0 && t == 0 && parola == 0);      // after the reset
     a_numbers: assert (fatti - fatti_q == 32'(closes) && v_n == 3'(par[wl] - crd[wl]));               // for the host
     a_delay: assert (av_d == h_via[DP-1] && fine_d == h_fine[DP-1] && j_ap_su == h_cl[DP]);           // to the cores

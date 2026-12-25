@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatic faults: every operator and every constant of fnx4_passo, fnx4_raccolta and fnx4_consegna is broken, one at a time, and the proof for ever must break.
+"""Automatic faults: the usual operators and constants (SWAP) of fnx4_passo, fnx4_raccolta and fnx4_consegna is broken, one at a time (not the lines which load the tables: load_props.sv), and the proof for ever must break.
 Usage: mutants.py {passo|raccolta|consegna} [-j N] [-t seconds per question] [--only name,name] [--outside [--deep]]
 "seen": the proof by induction breaks (or the bounded check from the reset, 10 cycles). "NOT SEEN": everything is still proved: either the change does not change what the
 module does, or a property is missing. Both must be looked at by hand. "no answer": time. Results: results/mutants-<module>.tsv.
@@ -9,8 +9,8 @@ import concurrent.futures as cf, json, os, re, signal, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SWAP = [("&&", "||"), ("||", "&&"), ("==", "!="), ("!=", "=="), (" + ", " - "), (" - ", " + "), ("1'b1", "1'b0"), ("1'b0", "1'b1"), ("<= '0", "<= '1"), (" < ", " <= "), ("2'd1", "2'd2"), ("3'd1", "3'd2")]
-SKIP = re.compile(r"^\s*(parameter|localparam|initial|input|output|\(\*|typedef|module|import)|_we\b|unused|\$fatal|function automatic|^\s*for \(genvar")
+SWAP = [("&&", "||"), ("||", "&&"), ("==", "!="), ("!=", "=="), (" + ", " - "), (" - ", " + "), ("1'b1", "1'b0"), ("1'b0", "1'b1"), ("<= '0", "<= '1"), (" < ", " <= "), ("2'd1", "2'd2"), ("3'd1", "3'd2"), (" > ", " >= "), (" ^ ", " | ")]
+SKIP = re.compile(r"^\s*(parameter|localparam|initial|input|output|\(\*|typedef|module|import)|\b(tr|dp|tc|da|ag)_we\b|unused|\$fatal|function automatic|^\s*for \(genvar")
 
 
 def mutants(module):

@@ -1,0 +1,6 @@
+== consegna_overrun
+case 1 (first copy       waits): e_arrivo raised 1 times, words of the first copy given 0, wrong 0
+case 2 (first copy being given): e_arrivo raised 0 times, words of the first copy given 16, wrong 16
+== consegna_overrun fixed
+case 1 (first copy       waits): e_arrivo raised 8 times, words of the first copy given 0, wrong 0
+case 2 (first copy being given): e_arrivo raised 8 times, words of the first copy given 16, wrong 16

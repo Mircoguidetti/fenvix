@@ -31,8 +31,8 @@ m143-38	seen		50	+ -> -	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
 m143-41	seen		47	3'd1 -> 3'd2	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
 m143-46	seen		46	== -> !=	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
 m146-17	seen		48	&& -> ||	else if (a_v && a_ultimo) begin
-m147-54	no answer		1	+ -> -	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
-m147-57	no answer		1	2'd1 -> 2'd2	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
+m147-54	seen		73	+ -> -	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
+m147-57	seen		67	2'd1 -> 2'd2	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
 m148-76	seen		47	+ -> -	inizio[a_lotto] <= a_giro ? d_forma[a_lotto][HB-1:0] : inizio[a_lotto] + HB'(d_forma[a_lotto][23:16]);
 m161-28	seen		45	+ -> -	b_ind <= inizio[a_lotto] + HB'(a_riga);
 m170-57	seen		4	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;

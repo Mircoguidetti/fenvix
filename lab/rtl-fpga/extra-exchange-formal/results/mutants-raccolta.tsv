@@ -3,9 +3,11 @@ m68-15	seen	by a_go, not by a_step	9	! -> (nothing)	wire parte = !prep_inizio &&
 m68-28	seen	by a_step	5	&& -> ||	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m68-39	seen	by _witness_.check_1889 _witness_.check_2903 a_none i_step, not by a_step	5	!= -> ==	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m68-44	seen	by a_step	4	&& -> ||	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-51	seen	by a_step	5	> -> >=	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m68-56	seen	by a_go, not by a_step	9	|| -> &&	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m68-64	seen	by a_go, not by a_step	11	== -> !=	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m68-69	seen	by a_step	4	&& -> ||	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
+m68-74	seen	by a_step	4	> -> >=	wire parte = !prep_inizio && n_passi != 0 && (rel > 0 || (rel == 0 && ta > p_quando)) ;
 m69-18	seen	by i_early i_rel i_step, not by a_step	7	1'b0 -> 1'b1	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
 m69-27	seen	by i_early i_rel i_step, not by a_step	7	+ -> -	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
 m69-30	seen	by a_step, together with i_rel i_step	10	1'b1 -> 1'b0	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
@@ -52,6 +54,9 @@ m148-76	seen	by _witness_.check_2877, not by a_step	6	+ -> -	inizio[a_lotto] <= 
 m159-15	seen	by a_none i_b i_nb, not by a_step	5	&& -> ||	b_v <= a_v && !rst; b_ultimo <= a_ultimo; b_lotto <= a_lotto; b_k <= a_k;
 m159-18	seen	by _witness_.check_1765 a_part, not by a_step	6	! -> (nothing)	b_v <= a_v && !rst; b_ultimo <= a_ultimo; b_lotto <= a_lotto; b_k <= a_k;
 m161-28	seen	by i_b, not by a_step	10	+ -> -	b_ind <= inizio[a_lotto] + HB'(a_riga);
+m162-9	seen	by _witness_.check_3217 _witness_.check_3246 _witness_.check_3275 _witness_.check_330	5	<= '0 -> <= '1	b_we <= '0; b_d <= '0;
+m162-20	NOT SEEN	136 properties, 0 not proved	310	<= '0 -> <= '1	b_we <= '0; b_d <= '0;
+m164-23	seen	by i_db, not by a_step	17	1'b1 -> 1'b0	b_we[a_cp[i]] <= 1'b1;
 m168-25	seen	by a_none a_part, not by a_step	6	&& -> ||	assign partito_v = b_v && b_ultimo;
 m170-26	seen	by a_none, not by a_step	7	== -> !=	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
 m170-31	seen	by a_none, not by a_step	14	|| -> &&	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
@@ -64,6 +69,7 @@ m170-72	seen	by i_run, not by a_step	15	&& -> ||	assign vuota = (n_passi == 0 ||
 m170-75	seen	by a_none, not by a_step	6	! -> (nothing)	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
 m170-80	seen	by i_run, not by a_step	12	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
 m170-83	seen	by a_none, not by a_step	8	! -> (nothing)	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m179-16	seen	by i_mem, not by a_step	20	&& -> ||	if (b_v && b_we[i]) m[b_ind] <= b_d[i*16 +: 16];
 m190-16	seen	by _witness_.check_1766 _witness_.check_1771 _witness_.check_1872 _witness_.check_187	7	<= '0 -> <= '1	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
 m190-51	seen	by _witness_.check_1766 _witness_.check_1771 i_fifo, not by a_step	8	+ -> -	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
 m190-54	seen	by _witness_.check_1771 i_fifo, not by a_step	9	1'b1 -> 1'b0	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;

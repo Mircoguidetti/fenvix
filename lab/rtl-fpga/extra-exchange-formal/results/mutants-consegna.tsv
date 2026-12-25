@@ -36,6 +36,7 @@ m114-31	seen	by i_chosen, not by a_one_way	4	!= -> ==	assign ce[i] = quanti[i] !
 m117-27	seen	by a_places, not by a_one_way	3	&& -> ||	assign e_arrivo = i_fine && quanti[i_l] == q_max;
 m117-42	seen	by a_places, not by a_one_way	4	== -> !=	assign e_arrivo = i_fine && quanti[i_l] == q_max;
 m136-50	seen	by _witness_.check_1921 a_cr_known i_chosen, not by a_one_way	6	&& -> ||	for (int i = 0; i < NLOT; i++) dopo[i] = c[i] && i > 32'(ultimo);
+m136-54	seen	by i_leave, not by a_one_way	8	> -> >=	for (int i = 0; i < NLOT; i++) dopo[i] = c[i] && i > 32'(ultimo);
 m154-33	seen	by i_compare, not by a_one_way	9	- -> +	wire [15:0] d_corsa = sc[47:32] - corsa;
 m155-28	seen	by i_compare, not by a_one_way	6	- -> +	wire [31:0] d_k = sc[31:0] - j_ap;         // k - j, modulo 2^32
 m156-25	seen	by i_stopped, not by a_one_way	7	|| -> &&	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
@@ -76,6 +77,7 @@ m169-23	seen	by i_compare, not by a_one_way	5	== -> !=	di_stato <= s_tipo == T_S
 m171-39	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	168	<= '0 -> <= '1	if (rst) begin fase <= SCEGLIE; sl <= '0; end
 m178-48	seen	by i_going, not by a_one_way	5	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
 m178-77	seen	by i_going, not by a_one_way	7	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
+m179-24	seen	by i_at, not by a_one_way	5	^ -> |	c_copia <= sc[0] ^ (s_tipo == T_STATO);                  // S(k+1) nella copia (k+1) mod 2, gli ingressi in k 
 m179-35	seen	by i_at, not by a_one_way	5	== -> !=	c_copia <= sc[0] ^ (s_tipo == T_STATO);                  // S(k+1) nella copia (k+1) mod 2, gli ingressi in k 
 m180-27	seen	by i_going, not by a_one_way	4	== -> !=	c_vuoto <= s_passi == 0;                                 // la fermata, o un lotto che nessun core legge
 m181-48	seen	by i_going, not by a_one_way	4	== -> !=	ip <= sf[28 +: RB]; restano <= (s_passi == 0) ? 16'd1 : s_passi;

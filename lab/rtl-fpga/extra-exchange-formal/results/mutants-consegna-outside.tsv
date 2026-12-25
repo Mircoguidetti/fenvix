@@ -1,13 +1,13 @@
 line-column	result	by	seconds	change	line
 m67-16	seen		2	&& -> ||	i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
-m67-19	not seen in 18 cycles		7	! -> (nothing)	i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
+m67-19	seen		17	! -> (nothing)	i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
 m73-20	seen		2	&& -> ||	wire i_fine = i_v && i_ultima;
-m74-17	no answer		62	1'b0 -> 1'b1	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
-m74-36	no answer		62	+ -> -	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-17	no answer		202	1'b0 -> 1'b1	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-36	no answer		202	+ -> -	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
 m74-39	seen		3	3'd1 -> 3'd2	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
 m74-44	seen		2	== -> !=	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
-m78-17	no answer		61	1'b0 -> 1'b1	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
-m78-35	no answer		62	+ -> -	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-17	no answer		202	1'b0 -> 1'b1	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-35	no answer		201	+ -> -	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
 m78-38	seen		11	3'd1 -> 3'd2	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
 m78-43	seen		11	== -> !=	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
 m86-52	seen		4	+ -> -	w_copia[i_l] <= w_giro ? 2'd0 : w_copia[i_l] + 2'd1;

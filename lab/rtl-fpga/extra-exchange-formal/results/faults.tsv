@@ -71,6 +71,8 @@ passo-bmc--delay	bmc	14	smtbmc yices	FAIL	1.0	must be seen by a_delay
 passo-bmc--drained	bmc	28	smtbmc yices	FAIL	3.2	must be seen by a_drained
 passo-bmc--end	bmc	18	smtbmc yices	FAIL	1.2	must be seen by a_end
 passo-bmc--fine	bmc	14	smtbmc yices	FAIL	1.1	must be seen by a_fine
+passo-bmc--host-j	bmc	8	smtbmc yices	FAIL	1.5	must be seen by a_host_j
+passo-bmc--host-j-off	bmc	8	smtbmc yices	FAIL	1.9	must be seen by a_host_j
 passo-bmc--land	bmc	18	smtbmc yices	FAIL	1.2	must be seen by a_land
 passo-bmc--numbers	bmc	16	smtbmc yices	FAIL	1.7	must be seen by a_numbers
 passo-bmc--on	bmc	10	smtbmc yices	FAIL	0.7	must be seen by a_on
@@ -84,7 +86,7 @@ passo-bmc--starts-short	bmc	12	smtbmc yices	FAIL	0.9	must be seen by a_starts
 passo-bmc--state	bmc	12	smtbmc yices	FAIL	0.7	must be seen by a_state
 passo-bmc--stops	bmc	34	smtbmc yices	FAIL	2.0	must be seen by a_stops
 passo-bmc--word	bmc	18	smtbmc yices	FAIL	1.2	must be seen by a_word
-passo-bmc--zero	bmc	10	smtbmc yices	FAIL	1.5	must be seen by a_zero
+passo-bmc--zero	bmc	10	smtbmc yices	FAIL	2.9	must be seen by a_zero
 raccolta-bmc--empty	bmc	12	smtbmc yices	FAIL	1.4	must be seen by a_empty
 raccolta-bmc--empty-or	bmc	12	smtbmc yices	FAIL	1.1	must be seen by a_vuota
 raccolta-bmc--empty-rel	bmc	12	smtbmc yices	FAIL	0.9	must be seen by a_vuota

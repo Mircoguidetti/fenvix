@@ -321,7 +321,9 @@ for _job, _file, _list in [
         ("numbers", "fatti <= fatti + 1;", "fatti <= fatti + 2;", "a_numbers", 16),
         ("ready-close", "(!ha_fermata || f_v[j[0]]);", "(!ha_fermata || f_v[j[0]]) && !(agenda_c && avanti == 2'd0 && voce[15:0] == t);", "a_ready", 34),
         ("starts-short", "localparam int NPREP = 4;", "localparam int NPREP = 3;", "a_starts", 12),
-        ("zero", "t <= '0; parola <= '0; pcnt", "t <= '0; parola <= '1; pcnt", "a_zero", 10)]),
+        ("zero", "t <= '0; parola <= '0; pcnt", "t <= '0; parola <= '1; pcnt", "a_zero", 10),
+        ("host-j", "j <= j_wd; j_ap <= j_wd;", "j <= j_wd + 1; j_ap <= j_wd + 1;", "a_host_j", 8),
+        ("host-j-off", "if (j_we) begin", "if (1'b0) begin", "a_host_j", 8)]),
     ("load-raccolta", "fnx4_raccolta.sv", [
         ("step", "tr[tr_wa[2 +: RB]] <= tr_wd;", "tr[tr_wa[2 +: RB]] <= {tr_wd[62:0], tr_wd[63]};", "a_step", 6),
         ("shape", "if (dp_we && !dp_wa[0]) d_forma", "if (dp_we) d_forma", "a_shape", 6),

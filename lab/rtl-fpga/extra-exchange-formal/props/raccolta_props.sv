@@ -143,7 +143,7 @@ module raccolta_props #(
     if (mine && tx_riga == trow) a_word: assert (know && tx_d[tpar*16 +: 16] == val);
     a_pops: assert (ask - seen <= 16'd1 + 16'(DT));                                                // never more pops than asked, and soon
     if (vuota) a_empty: assert (open_ == 0 && !partito_v);
-    a_vuota: assert (vuota == ((n_passi == 0 || (ahead == 0 && land == 0)) && h_go == 0));          // `vuota` exactly when every step of the cycles landed has started and arrived: fnx4_passo stops on it
+    a_vuota: assert (vuota == ((n_passi == 0 || (ahead == 0 && land == 0)) && h_go == 0));          // `vuota` exactly when only whole periods have landed, all their steps have started and none is on its way: fnx4_passo stops on it
 `ifdef COVER
     c_word: cover (mine && tx_riga == trow && trow == 8'd1 && idx == 16'd2);
     c_two: cover (tx_v && tx_l == 1 && tx_k == j_q + 32'd1);
