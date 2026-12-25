@@ -1,0 +1,90 @@
+"""U4, closing proof 4: the binds of binds/tb.sv. The list of list_binds.py must be the one written here (every bind, with its
+assertions); the bench without the removed ones must print the same lines with the chip and with the wrapper, and what the kept
+assertions print must not change; the whole bench must not build with the wrapper. A bind in a macro and a read inside the chip
+that is not in a bind must be said.
+Usage: venv/bin/python -I prova_binds.py --gen DIR (genera.py --top chip --verilog binds/chip.sv -o DIR) --work DIR"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+G1 = os.path.realpath(os.path.join(HERE, '..', 'g1-g2'))
+B = os.path.join(HERE, 'binds')
+sys.path.insert(0, G1)
+import list_binds as LB  # noqa: E402
+
+PORTS = ['passes', 'fails', 'seen', 'now', 'held', 'late']
+WANT = [('KEPT', 'by_name', '', PORTS), ('KEPT', 'by_star', '', PORTS), ('KEPT', 'turned', '', PORTS), ('KEPT', 'logic_out', '', ['comb']),
+        ('KEPT', 'no_ports', '', ['quiet']), ('KEPT', 'no_ports_sub', '', ['quiet']), ('REMOVED', 'a_register', 'chip.a', ['inner']),
+        ('REMOVED', 'mixed', 'chip.a', ['inner']), ('REMOVED', 'sub_port', 'sub.r', ['inner']), ('REMOVED', 'by_path', 'chip.a', ['up']),
+        ('REMOVED', 'deeper', 'chip.a', ['inner', 'up']), ('REMOVED', 'a_constant', 'chip.TOP', ['below']),
+        ('REMOVED', 'star_constant', 'chip.TOP', ['never']), ('REMOVED', 'first', 'the same statement', ['inner']),
+        ('REMOVED', 'second', 'inside the chip', ['inner'])]
+
+
+def lines(exe):
+    r = subprocess.run([exe], capture_output=True, text=True, timeout=60)
+    return r.returncode, [x for x in r.stdout.split('\n') if x and not x.startswith('- ')]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--gen', required=True, type=os.path.abspath)
+    ap.add_argument('--work', required=True, type=os.path.abspath)
+    a = ap.parse_args()
+    os.makedirs(a.work, exist_ok=True)
+    wrong = []
+
+    def check(ok, text):
+        print(('ok: ' if ok else 'WRONG: ') + text)
+        if not ok:
+            wrong.append(text)
+    chip, tb, new = os.path.join(B, 'chip.sv'), os.path.join(B, 'tb.sv'), os.path.join(a.work, 'copy')
+    got, rest = [], []
+    for x in LB.run('chip', [chip], [tb], 'tb', [], new):
+        m = re.fullmatch(r'(KEPT|REMOVED) \S+ bind \w+ \w+ (\w+)(?:: (.*))?', x)
+        if m:
+            got.append((m.group(1), m.group(2), m.group(3) or '', []))
+        elif x.startswith('    '):
+            got[-1][3].append(x.split()[-2])
+        else:
+            rest.append(x)
+    check([x[:2] for x in got] == [x[:2] for x in WANT], f'{len(WANT)} binds in the list, {sum(x[0] == "KEPT" for x in WANT)} kept')
+    check(all(y[2] in x[2] and (x[2] == '') == (y[2] == '') for x, y in zip(got, WANT)), 'the reason of each removed one')
+    check(all(sorted(x[3]) == sorted(y[3]) for x, y in zip(got, WANT)), f'their {sum(len(x[3]) for x in WANT)} assertions')
+    check(len(rest) == 1 and rest[0].startswith('USE '), 'nothing else in the list')
+    try:
+        LB.run('chip', [chip], [tb], 'tb', ['-DWITH_MACRO'], os.path.join(a.work, 'macro'))
+        check(False, 'a bind in a macro stops')
+    except LB.BindError as e:
+        check('comes from a macro' in str(e), f'a bind in a macro stops: {e}')
+    still = [x for x in LB.run('chip', [chip], [tb], 'tb', ['-DSTILL'], os.path.join(a.work, 'still')) if x.startswith('STILL THERE')]
+    check(len(still) == 1 and 'dut.a' in still[0], 'a read inside the chip out of the binds')
+    wrapper = [f'{a.gen}/guscio_chip.sv', f'{a.gen}/guscio_chip.cpp', f'{G1}/guscio_comune.cpp', f'{G1}/nomi.cpp',
+               os.path.realpath(f'{G1}/../fase2/modello/motore.cpp'), '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17']
+    builds = {'chip_all': [chip, tb], 'chip': [chip, f'{new}/tb.sv'], 'wrapper': [*wrapper, f'{new}/tb.sv'], 'wrapper_all': [*wrapper, tb]}
+    going = {n: subprocess.Popen(['verilator', '--binary', '--timing', '--coverage-user', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-j', '1', '--x-assign', '0', '--x-initial',
+                                  '0', '--top-module', 'tb', '-CFLAGS', '-O0', '-Mdir', os.path.join(a.work, n), *x],
+                                 stdout=open(os.path.join(a.work, f'{n}.log'), 'w'), stderr=subprocess.STDOUT) for n, x in builds.items()}
+    codes = {n: p.wait() for n, p in going.items()}
+    check(codes['wrapper_all'] != 0, 'the whole bench does not build with the wrapper')
+    if codes['chip'] or codes['wrapper'] or codes['chip_all']:
+        check(False, f'the builds: {codes}')
+    else:
+        out = {n: lines(os.path.join(a.work, n, 'Vtb')) for n in ('chip_all', 'chip', 'wrapper')}
+        check(out['chip'] == out['wrapper'], f'same {len(out["chip"][1])} lines with the chip and with the wrapper')
+        kept = {x[1] for x in WANT if x[0] == 'KEPT'}
+        mine = [[x for x in out[n][1] if any(f'.{k}' in x for k in kept) or x.startswith('end')] for n in ('chip_all', 'wrapper')]
+        check(sorted(mine[0]) == sorted(mine[1]), f'the kept assertions print the same {len(mine[0])} lines with all the binds and without the others')
+        said = '\n'.join(out['wrapper'][1])
+        for x in ('q is 12', 'q is 23', 'q is 34', 'late fails', 'W 8', 'even'):
+            check(x in said, f'"{x}" is printed: the assertion does look')
+        check('by_name held fails' not in said and 'by_name passes fails' not in said, 'the assertions that must pass do')
+    print(f'{len(wrong)} wrong')
+    sys.exit(bool(wrong))
+
+
+if __name__ == '__main__':
+    main()

@@ -120,6 +120,26 @@ class Bench:
                     for w in [self.in_chip(x)] if w]
         return '; '.join(dict.fromkeys(got))
 
+    def constants_read(self, m, cell, text):
+        """the constants, types and functions of the chip module m that the text of a bind names: the tree has only their value.
+        `.X` and `.*` name what the ports and the parameters of the bound module are called"""
+        inner, todo = set(), list(children(m))
+        while todo:
+            x = todo.pop()
+            t = x.get('type')
+            if t in ('VAR', 'TYPEDEF', 'FUNC', 'TASK', 'ENUMITEM', 'GENBLOCK') and x.get('varType') not in ('PORT', 'GPARAM'):
+                inner.add(x.get('origName') or x.get('name'))
+            if t not in ('FUNC', 'TASK', 'CELL', 'GENBLOCK'):
+                todo += list(children(x))
+        body = plain(text)
+        body = body[body.index('bind'):]
+        words = {w for w in re.findall(r'(?<![\w$.:`])[A-Za-z_][\w$]*(?!\s*::)', body)} | set(re.findall(r'\.([A-Za-z_][\w$]*)(?!\s*[\w$(])', body))
+        if re.search(r'\.\*', body):
+            bound = self.modules.get(cell.get('modp'), {})
+            words |= {x.get('origName') for x in children(bound) if x.get('type') == 'VAR'} if bound else set()
+        words -= {'bind', cell['origName'], self.modules.get(cell.get('modp'), {}).get('origName')}
+        return '; '.join(f'it names {m["origName"]}.{w}, a constant inside the chip' for w in sorted(words & inner))
+
     def still_there(self):
         """the hierarchical names of the bench into the chip that are not in what a bind adds"""
         bound = {a for x in self.binds.values() for _m, c in x for a in self.below(c)}
@@ -170,6 +190,11 @@ def run(top, chip, files, bench_top, options, out):
         m, cell = bench.binds[loc][0]
         f, line, column = bench.place(cell)
         why = '; '.join(dict.fromkeys(w for w in (bench.why_removed(*x) for x in bench.binds[loc]) if w))
+        if not why and m['addr'] in {x['addr'] for x in bench.tops}:
+            if f not in texts:
+                texts[f] = open(f, errors='surrogateescape').read()
+            start, end = statement(texts[f], line, column, cell['origName'])
+            why = bench.constants_read(m, cell, texts[f][start:end])
         rows.append([f, line, column, m['origName'], cell, why])
     for f, line, column, _m, cell, why in rows:
         if f not in texts:

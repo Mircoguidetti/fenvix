@@ -9,8 +9,8 @@ Writing: a register can be written if
 - its value does not reach the address of a memory that the compiler reads one cycle before (anticipa.py, only with more
   FPGAs): the value read in advance would stay the old one. This is decided from the FNX-IR, for every register, because
   random inputs do not find it when the memory is empty (reviewers of the plan, CRITICAL);
-- its value does not arrive in the selector of a `case` whose full_case the converter keeps (kept_cases, feeding). genera.py
-  asks for the fewest of them;
+- it has no part in the choice of a `case` whose full_case the converter keeps (kept_cases, not_safe). genera.py asks for the
+  fewest of them;
 - deposit_check.cpp finds no difference: the chip in Verilator and the engine, run together with random inputs, with random
   values written in that register. It finds what the converter translates in another way for a state that the chip never
   reaches by itself. As every random check, it can miss a rare one.
@@ -67,11 +67,11 @@ def _inside(n):
 
 def kept_cases(chip, top, places):
     """places: where the `case` of each full_case that the converter keeps is (programma.fewest_kept). With a value that no
-    branch has, the engine takes the last branch and the simulator none. -> the paths of the registers in the selectors of
-    those cases, in every instance, from Verilator's tree of the chip, or None if a selector is not found or is not made of
-    variables: then any register can bring the chip there."""
+    branch has, the engine takes the last branch and the simulator none. -> [(paths of the variables in the selector and in the
+    labels, in every instance; the values that have a branch, or None if it is not one variable compared with constants)], from
+    Verilator's tree of the chip; or None if a `case` is not found or has something else in it."""
     if not places:
-        return set()
+        return []
     with tempfile.TemporaryDirectory(prefix='fnx_cases_') as d:
         # without `line, so that a place in the tree is a place in the file
         plain = os.path.join(d, 'chip.sv')
@@ -97,41 +97,71 @@ def kept_cases(chip, top, places):
                     paths.setdefault(x['addr'], []).append(before + x['origName'])
                 walk(x, f'{before}{x["name"]}.' if t == 'GENBLOCK' and x.get('name') else before)
     walk(next(m for m in modules.values() if m['name'] == top), '')
-    got = set()
+    got = []
     for place in places:
         found = [n for n in _inside(tree) if n.get('type') == 'CASE' and place and
                  n['loc'].split(',')[1] == f'{place[0]}:{place[1]}']
         for n in found or [{}]:
-            inside = [x for y in n.get('exprp', []) for x in _inside(y)]
-            names = [p for x in inside if x.get('type') == 'VARREF' for p in paths.get(x.get('varp'), [None])]
-            if not names or None in names or any(x.get('type') in ('VARXREF', 'FUNCREF', 'METHODCALL') for x in inside):
+            plain = n.get('caseType') == 'CASE'
+            choice = [x for y in n.get('exprp', []) for x in _inside(y)]
+            labels = [x for i in n.get('itemsp', []) for y in i.get('condsp', []) for x in _inside(y)]
+            names = [p for x in choice + labels if x.get('type') == 'VARREF' for p in paths.get(x.get('varp'), [None])]
+            if not names or None in names or any(x.get('type') in ('VARXREF', 'FUNCREF', 'METHODCALL') for x in choice + labels):
                 return None
-            got |= set(names)
+            # one variable, compared with constants: the values that have a branch
+            values = {_constant(x) for x in labels}
+            simple = plain and sum(x.get('type') != 'EXTEND' for x in choice) == 1 and None not in values
+            got += [(set(names), values if simple else None)]
     return got
 
 
-def feeding(f, names):
-    """The registers whose value can arrive in the registers `names`, at once or after some cycles: written from outside, they
-    can give them a value that the chip never gives. A register that only chooses between values (the condition of a mux) gives
-    no new value. After any other operation, everything that enters it counts."""
-    of = {r['nome']: i for i, r in f.regs.items()}
-    seen, todo = set(), [(of[n], True) for n in names if n in of]
+def _constant(x):
+    m = re.fullmatch(r"(?:\d+)?'s?([bodh])([0-9a-fA-F_]+)", x.get('name') or '') if x.get('type') == 'CONST' else None
+    return int(m.group(2).replace('_', ''), {'b': 2, 'o': 8, 'd': 10, 'h': 16}[m.group(1)]) if m else None
+
+
+def not_safe(f, cases, engine):
+    """The registers of f that a bench must not write because of the cases of kept_cases: all the ones that can have a part, at
+    once or after any number of cycles, in the choice of a branch. One exception, with a proof: if the only values that ever
+    enter the selector (first value, and every arm of the muxes in front of it) are constants with a branch or the selector
+    itself, no other register can give it a value without a branch, and only the selector is in the list. The rule was wider
+    three times and every time a chip was found that broke it: what has no proof is not written.
+    engine: {path: name in f}. A variable that is not a register: every register."""
+    every, of = {r['nome'] for r in f.regs.values()}, {r['nome']: i for i, r in f.regs.items()}
+    if cases is None or any(n not in engine for names, _v in cases for n in names):
+        return every
+    got = set()
+    for names, values in cases:
+        for sel in (of[engine[n]] for n in names):
+            seen, todo, constant = set(), [f.regs[sel]['next']], values is not None and f.regs[sel]['init'] in values
+            while todo and constant:
+                x = todo.pop()
+                if x in seen or x == sel:
+                    continue
+                seen.add(x)
+                op, _w, arguments, numbers = f.nodi.get(x, ('', 0, (), ()))
+                if op == 'mux':
+                    todo += arguments[1:]
+                else:
+                    constant = op == 'const' and numbers[0] in values
+            got |= {f.regs[sel]['nome']} if constant else _behind(f, sel)
+    return got
+
+
+def _behind(f, x):
+    """every register from which something arrives in x, after any number of cycles"""
+    seen, todo = set(), [x]
     while todo:
-        x, value = todo.pop()
-        if (x, value) in seen or (x, False) in seen:
+        x = todo.pop()
+        if x in seen:
             continue
-        seen.add((x, value))
+        seen.add(x)
         if x in f.regs:
-            todo.append((f.regs[x]['next'], value))
+            todo.append(f.regs[x]['next'])
         elif x in f.nodi:
             op, _w, arguments, _k = f.nodi[x]
-            if op == 'memr':
-                todo += [(y, False) for write in f.mems[arguments[0]]['scritture'] for y in write] + [(arguments[1], False)]
-            elif op == 'mux' and value:
-                todo += [(y, True) for y in arguments[1:]]
-            else:
-                todo += [(y, False) for y in arguments]
-    return {f.regs[x]['nome'] for x, _v in seen if x in f.regs}
+            todo += [y for w in f.mems[arguments[0]]['scritture'] for y in w] + [arguments[1]] if op == 'memr' else arguments
+    return {f.regs[x]['nome'] for x in seen if x in f.regs}
 
 
 def _by_path(names, path):
@@ -156,7 +186,8 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
     inputs = [(n, w) for _i, n, w in f.ingressi]
     outputs = [(n, f.larghezza(v)) for n, v in f.uscite]
     try:
-        sos = [V.compila([chip], top, os.path.join(d, f'v{x}'), inputs, outputs, f.clock, x_assign=x, x_initial=i)
+        # --no-assert: with random inputs and registers an assertion of the chip fails, and it would stop the program
+        sos = [V.compila(['--no-assert', chip], top, os.path.join(d, f'v{x}'), inputs, outputs, f.clock, x_assign=x, x_initial=i)
                for x, i in (('0', '0'), ('1', 'unique'))]
         # another copy only to read the names: each library that is loaded has its own state
         model = V.ModelloVerilator(sos[0], top, inputs, outputs, f.clock)
@@ -203,8 +234,7 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
         else:
             words.append((n, m['nome'], m['larghezza'], mems[n][0], mems[n][1], int(from_verilog and mems[n][0] <= mems[n][1])))
     early = early_addresses(f, program)
-    cases, engine = kept_cases(chip, top, kept), {n: e for n, e, _w in known}
-    cases = feeding(f, {engine[n] for n in cases}) if cases is not None and cases <= engine.keys() else {e for _n, e, _w in known}
+    cases = not_safe(f, kept_cases(chip, top, kept), {n: e for n, e, _w in known})
     never = {e: 'a memory is read one cycle before with an address that depends on it' if e in early else
              'a `full_case` that the converter needs depends on it: a value without a branch goes to the last one'
              for _n, e, _w in known if e in early or e in cases}

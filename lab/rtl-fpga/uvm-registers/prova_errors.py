@@ -39,7 +39,7 @@ ROWS = [
     ('release', 'force and release are not possible', None, None),
     ('release_and_read', 'force and release are not possible', None, None),
     ('edge_before_always', 'written at an edge of the clock', 0, UNTOUCHED), ('edge_after_always', 'written at an edge of the clock', 0, UNTOUCHED),
-    ('edge_read', '6\n', 1, UNTOUCHED), ('edge_same_instant', 'at the same instant as a rising edge of clk', None, None),
+    ('edge_read', '6\n', 1, UNTOUCHED), ('edge_read_after', '6\n', 1, UNTOUCHED), ('edge_same_instant', 'at the same instant as a rising edge of clk', None, None),
     ('edge_later', None, 1, ('28', '29')), ('edge_falling', None, 1, ('29', '2a')), ('at_update', None, 1, ('28', '29')),
 ]
 

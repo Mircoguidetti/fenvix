@@ -5,11 +5,12 @@ before the update, one register. The chip runs twice, with the X of an expressio
 compared, and the share of the compared ones is printed. Exits with 1 at the first difference.
 
 Usage: venv/bin/python -I random_backdoor.py --top TOP --chip FILE --gen DIR --work DIR [--cycles N] [--seed N] [--every N]
-       [--fix PORT=VALUE] [--period N] [-D MACRO for the wrapper's C++, for the faults]"""
+       [--fix PORT=VALUE] [--chip-from DIR] [-D MACRO for the wrapper's C++]"""
 import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -57,6 +58,11 @@ def bench(top, clock, inputs, outputs, names, a):
           '        step = cycle % 64 == 63 ? 1 : (high - low) / 4 + 1;',
           '        for (int j = low + (step == 1 ? 0 : cycle % step); j <= high; j += step) begin',
           '          if (uvm_hdl_read($sformatf("%s[%0d]", names[i], j), v) == 0) $write(" -"); else $write(" %0h", low_bits(v, width[i]));',
+          '        end',
+          '        // one bit of a word, for the direction of its range',
+          '        if (left[i] >= 0 && width[i] > 1) begin',
+          '          int b; b = (left[i] < right[i] ? left[i] : right[i]) + (cycle * 5) % width[i];',
+          '          if (uvm_hdl_read($sformatf("%s[%0d][%0d]", names[i], low + cycle % (high - low + 1), b), v) == 0) $write(" -"); else $write(" %0h", v[0]);',
           '        end',
           '      end',
           f'    $display("{" %0h" * len(outputs)}"{"".join(", p_" + n for n, _w in outputs)});',
@@ -114,7 +120,7 @@ def bench(top, clock, inputs, outputs, names, a):
 
 def compare(work, outputs):
     logs = [open(os.path.join(work, f'{x}.txt')) for x in ('chip0', 'chip1', 'wrapper')]
-    bits = same = writes = lines = 0
+    bits = same = writes = lines = values = equal = 0
     while True:
         a, b, c = (f.readline() for f in logs)
         if not c and not a:
@@ -123,7 +129,7 @@ def compare(work, outputs):
         if z[:1] == ['END'] or x[:1] == ['END']:
             if x != z or x[1] != '0':
                 return f'the end differs: chip {a.strip()}, wrapper {c.strip()}', None
-            return None, (lines, writes, bits, same)
+            return None, (lines, writes, bits, same, values, equal)
         lines += 1
         if x[0] == 'write':
             writes += 1
@@ -139,6 +145,8 @@ def compare(work, outputs):
             u, v, w = int(x[k], 16), int(y[k], 16), int(z[k], 16)
             n = max(u, v, w, 1).bit_length()
             bits += n
+            values += 1
+            equal += u == w
             same += n - bin(u ^ v).count('1')
             if (u ^ w) & ~(u ^ v):
                 return f'cycle {x[1]} {x[0]}, value {k - 2}: chip {x[k]}, wrapper {z[k]}', None
@@ -152,6 +160,8 @@ def main():
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--every', type=int, default=3, help='one or two writes about every N cycles')
     ap.add_argument('--fix', action='append', default=[])
+    ap.add_argument('--chip-from', type=os.path.abspath, help='the --work of an earlier run: its runs of the chip are used again, if '
+                    'the bench is the same')
     ap.add_argument('-D', dest='macros', action='append', default=[])
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
@@ -178,13 +188,19 @@ def main():
     engine = os.path.join(G1, '..', 'fase2', 'modello', 'motore.cpp')
     fault = [y for x in a.macros for y in ('-CFLAGS', f'-D{x}')]
     builds = {
-        'chip0': [*common, '--vpi', '--public-flat-rw', '--x-assign', '0', '--x-initial', '0', a.chip, tb, os.path.join(HERE, 'uvm_hdl_chip.cpp'),
+        'chip0': [*common, '--vpi', '--public-flat-rw', '--x-assign', '0', '--x-initial', '0', '--no-assert', a.chip, tb, os.path.join(HERE, 'uvm_hdl_chip.cpp'),
                   '-CFLAGS', f'-I{UVM}'],
         'wrapper': [*common, '--x-assign', '0', '--x-initial', '0', os.path.join(G1, 'fnx_uvm.sv'), f'{a.gen}/guscio_{a.top}.sv', tb,
                     f'{a.gen}/guscio_{a.top}.cpp', *(os.path.join(G1, x) for x in ('guscio_comune.cpp', 'nomi.cpp', 'uvm_hdl_fnx.cpp')),
                     engine, '-CFLAGS', f'-I{G1}', '-CFLAGS', '-std=c++17', *fault]}
     # a register without a first value starts from 0 in all three: the engine and Verilator with --x-initial 0
     builds['chip1'] = ['1' if y == '--x-assign' else x for y, x in zip([''] + builds['chip0'], builds['chip0'])]
+    if a.chip_from:
+        if open(os.path.join(a.chip_from, 'tb.sv')).read() != open(tb).read():
+            sys.exit('--chip-from: another bench')
+        for n in ('chip0', 'chip1'):
+            shutil.copy(os.path.join(a.chip_from, f'{n}.txt'), a.work)
+            del builds[n]
     going = {n: subprocess.Popen([*c, '-Mdir', os.path.join(a.work, n)], stdout=open(os.path.join(a.work, f'{n}.log'), 'w'),
                                  stderr=subprocess.STDOUT) for n, c in builds.items()}
     for n, p in going.items():
@@ -205,9 +221,10 @@ def main():
     if why or any(codes.values()):
         last = [x for y in ('txt', 'err') for x in open(os.path.join(a.work, f'wrapper.{y}')).read().split('\n')[-3:]]
         sys.exit(f'{a.top}: DIFFERENT: {why}; exit {codes}; last lines of the wrapper: {" | ".join(last)[:600]}')
-    lines, writes, bits, same = got
+    _lines, writes, bits, same, values, equal = got
     print(f'{a.top}: same: {a.cycles} cycles, {writes} writes, {sum(not x["memory"] for x in names)} registers and '
-          f'{sum(x["memory"] for x in names)} memories read twice a cycle, {bits} bits, {100 * same / bits:.2f}% compared')
+          f'{sum(x["memory"] for x in names)} memories read twice a cycle, {bits} bits, {100 * same / bits:.2f}% do not depend on X and '
+          f'are all the same; with X at 0, {equal} values of {values} are the same')
 
 
 if __name__ == '__main__':

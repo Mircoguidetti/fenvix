@@ -62,6 +62,7 @@ module tb;
     else if (what == "edge_before_always") begin @(posedge clk); got = uvm_hdl_deposit("tb.dut.r", v); end
     else if (what == "edge_after_always") begin @(posedge clk); #0; #0; got = uvm_hdl_deposit("tb.dut.r", v); end
     else if (what == "edge_read") begin @(posedge clk); got = uvm_hdl_read("tb.dut.r", v); $display("%0h", v[7:0]); end
+    else if (what == "edge_read_after") begin @(posedge clk); #0; #0; got = uvm_hdl_read("tb.dut.r", v); $display("%0h", v[7:0]); end
     else if (what == "edge_same_instant") #10;
     else if (what == "edge_later") begin @(posedge clk); #1; got = uvm_hdl_deposit("tb.dut.r", v); end
     else if (what == "edge_falling") begin @(posedge clk); @(negedge clk); got = uvm_hdl_deposit("tb.dut.r", v); end
