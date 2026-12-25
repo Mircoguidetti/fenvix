@@ -1,0 +1,1 @@
+5414 cells, 64 outputs over 576 inputs: all equal to the definition

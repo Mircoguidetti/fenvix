@@ -1,7 +1,7 @@
 // fnx4_passo, original file with small sizes: when the cores may emit. Contract: ISA-v4 §2.6, §5.2-5.4, PROGETTO-core-v4 §2.2. Seen from the ports (with DP = 1 the
 // decision of a cycle is `av_d` in the same cycle).
 // Environment: agenda in order of cycle, one entry per lot; lots enter the cassettes in order and only when §5.2 opens them; a lot leaves only after its first cycle has been emitted and
-// its credit comes back only after it has left; a stop word comes only for a Vcycle whose period has begun, in order; the start comes only when the engine is still.
+// its credit comes back only after it has left; the stop words come in order, that of Vcycle k from period k - 1 on, also before this FPGA emits anything (the word comes from another FPGA; ISA-v4 5.2); the start comes only when the engine is still.
 module passo_props #(
   parameter int L = 3, parameter int HMAX = 2, parameter int NLOT = 2, parameter int NAG = 4
 ) (
@@ -65,7 +65,7 @@ module passo_props #(
     if (pronto_v) assume (started && stato != FERMO && !prep_inizio && !(stato == PREP && prep_inizio) && arr[pronto_l] && ent[pronto_l] <= ap + (sta[pronto_l] ? 8'd0 : 8'd1) && (stato != SCOLO || sta[pronto_l]));
     if (partito_v) assume (started && lea[partito_l] && par[partito_l] != emi[partito_l]);
     if (cred_v) assume (started && crd[cred_l] != par[cred_l]);
-    if (ferm_v) assume (started && ha_fermata && (stato == CORSA || stato == SCOLO) && fer < per + 8'(nt != 0) && fer <= ap + 8'd1);
+    if (ferm_v) assume (started && ha_fermata && stato != FERMO && !prep_inizio && fer <= ap + 8'd1);
     assume (per < 8'd100);
   end
   // ---------------------------------------------------------------- the rules
@@ -104,7 +104,8 @@ module passo_props #(
     a_active: assert (attivo || stato == FERMO || stato == PREP);
 `ifdef COVER
     c_wait: cover (via && ran && idle > 8'd5 && jp == 8'd1); c_two: cover (via && t == 0 && idle == 0 && ran && jp == 0 && dut.da_chiudere && ha_fermata); c_stop: cover (closes && stato == SCOLO && jp == 8'd1 && ha_fermata);
-    c_again: cover (prep_inizio && emi[0] != crd[0]); c_drained: cover (stato == FERMO && stato_q == SCOLO && n_stato != 0);
+    c_again: cover (prep_inizio && emi[0] != crd[0]); c_early: cover (via && ran && fer > per);
+    c_drained: cover (stato == FERMO && stato_q == SCOLO && n_stato != 0);
 `endif
   end
 endmodule
