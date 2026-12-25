@@ -1,0 +1,3 @@
+package pk; typedef enum logic [1:0] {IDLE, RUN, DONE} st_t; typedef struct packed {logic v; logic signed [7:0] d; st_t s;} pkt_t; function automatic logic signed [15:0] sat(input logic signed [15:0] x, input int n); logic signed [15:0] hi; hi = (16'sd1 <<< (n-1)) - 1; if (x > hi) return hi; else if (x < -hi - 1) return -hi - 1; return x; endfunction localparam int N = 4; endpackage
+module t_u1(input clk, input rst_n, input signed [7:0] a, b, output logic ok); import pk::*;
+ logic signed [15:0] s; assign s = sat(a * b, 8); int p; always_comb begin p = int'(a) * int'(b); if (p > 127) p = 127; if (p < -128) p = -128; ok = int'(s) == p; end endmodule

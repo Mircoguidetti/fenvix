@@ -1,0 +1,1 @@
+module t(input clk, input [7:0][7:0][7:0] a, b, output logic [7:0][7:0][19:0] c); always_ff @(posedge clk) for (int i=0;i<8;i++) for (int j=0;j<8;j++) begin automatic logic [19:0] s = 0; for (int k=0;k<8;k++) s += a[i][k]*b[k][j]; c[i][j] <= s; end endmodule

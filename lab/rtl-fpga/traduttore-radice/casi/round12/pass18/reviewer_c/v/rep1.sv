@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] b, output reg [7:0] y, z); always @(posedge clk) begin y = 0; repeat (a + b) y = y + 1; z = 0; repeat (b * b) z = z + 1; repeat (a - 4'd3) z = z + 2; end endmodule

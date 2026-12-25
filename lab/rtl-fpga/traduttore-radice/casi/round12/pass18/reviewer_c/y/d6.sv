@@ -1,0 +1,1 @@
+module t(input clk, input signed [31:0] a, output logic signed [31:0] o, p, q); wire signed [31:0] n = -1; wire signed [31:0] k = 32'h80000000; function automatic signed [31:0] f(input signed [31:0] x, y); return x / y; endfunction always_comb begin o = f(k, n); p = f(a, 3); q = f(a, 5); end endmodule

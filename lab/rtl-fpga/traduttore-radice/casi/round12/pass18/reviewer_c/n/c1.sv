@@ -1,0 +1,1 @@
+module t(input clk, input signed [8:0] i9s, input [31:0] i32u, input [15:0] i16u, input [1:0] i2u, output reg [2:0] q4); always @(posedge clk) case (i9s) i32u: q4 <= 1; (i16u + i2u): q4 <= 2; 4'sh0: q4 <= 3; default: q4 <= 4; endcase endmodule

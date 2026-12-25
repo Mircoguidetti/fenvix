@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] x, output logic [31:0] r); logic [63:0] m, y, b; always_comb begin m = 64'h1 << 62; y = 0; for (int i=0;i<32;i++) begin b = y | m; y = y >> 1; if ((i==0 ? x : x) >= 0 && b <= x) y = y | m; m = m >> 2; end r = y; end endmodule

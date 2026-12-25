@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input [6:0] k, output reg [7:0] y); reg [7:0] m [32], q [32]; always_ff @(posedge clk) begin for (int i = 0; i < 20; i++) begin q = m; m <= q; m[i] <= a + q[k % 32]; end y <= q[a % 32]; end endmodule

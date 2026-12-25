@@ -1,0 +1,1 @@
+package P; task automatic k(input signed [3:0] i, output signed [3:0] o); o = i; endtask endpackage module t(input clk, input signed [3:0] a, output logic [7:0] y); always_ff @(posedge clk) P::k(a, y); endmodule

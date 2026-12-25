@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [31:0] o); wire [95:0] m = '1; wire [27:0] off = {7'd10, 7'd90, 7'd3, 7'd92}; always_comb for (int i=0;i<4;i++) o[8*i +: 8] = m[off[7*i +: 7] +: 8] ^ (i == 3 ? m[a[6:0] % 80 +: 8] : 8'd0); endmodule

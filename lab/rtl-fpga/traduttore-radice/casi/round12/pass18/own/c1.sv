@@ -1,0 +1,1 @@
+module c1(input clk, input signed [7:0] c, input [7:0] b, output [7:0] o); logic [7:0] m [16]; assign o = m[b[3:0]]; always_ff @(posedge clk) begin m[c + 1] <= b; m[c] <= b; m[4'(c)] <= b; m[int'(c)] <= b; m[c >>> 2] <= b; end endmodule

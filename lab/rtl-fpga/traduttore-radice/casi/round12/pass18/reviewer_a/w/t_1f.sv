@@ -1,0 +1,1 @@
+module t_1f(input clk, input signed [7:0] a, output logic z); function automatic signed [7:0] f(input signed [7:0] x); return x + 1; endfunction always_comb case (f(a)) inside [-10:-1]: z = 1; 8'd20: z = 1; default: z = 0; endcase endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output reg [3:0] y); reg [2:0] c; initial c = 0; wire rst_n = c[2]; always @(posedge clk) if (!rst_n) c <= c + 1; always @(posedge clk or negedge rst_n) if (!rst_n) y <= 4'd9; else y <= y + a; endmodule

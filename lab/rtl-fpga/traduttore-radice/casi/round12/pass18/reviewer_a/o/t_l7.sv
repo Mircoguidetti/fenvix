@@ -1,0 +1,1 @@
+module t_l7(input clk, input [7:0] d, b, input [6:0] k, output logic [7:0] y); logic [7:0] m, c; always_ff @(posedge clk) begin c = 0; repeat (k) begin c = c + m; m <= m + d; end y <= c; end endmodule

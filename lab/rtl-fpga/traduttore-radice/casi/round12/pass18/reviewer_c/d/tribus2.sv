@@ -1,0 +1,1 @@
+module d(input e, input [7:0] a, inout [7:0] b); assign b = e ? a : 'z; endmodule module t(input clk, input [1:0] s, input [7:0] a, b, output reg [7:0] y); wire [7:0] bus; d x(s==1, a, bus); d z(s!=1, b, bus); always @(posedge clk) y <= bus; endmodule

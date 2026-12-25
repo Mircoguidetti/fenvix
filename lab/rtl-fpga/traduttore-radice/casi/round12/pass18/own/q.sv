@@ -1,0 +1,1 @@
+module q(input [3:0] s, output [0:3] a, b, c, d, output [3:0] e); assign a = '{0: s[0], 1: s[1], 2: s[2], 3: s[3]}; assign b='{0: s[0], default: s[3]}; assign c='{1: s[1], default: 1'b0}; assign d='{default: s[2]}; assign e='{0: s[0], default: s[3]}; endmodule

@@ -1,0 +1,1 @@
+module t_1a(input clk, input rst_n, input signed [11:0] s, output logic [2:0] cls); logic signed [11:0] pre; always_ff @(posedge clk) pre <= s; always_ff @(posedge clk or negedge rst_n) if (!rst_n) cls <= 0; else case (s - pre) inside [-2048:-100]: cls <= 1; [-99:-1]: cls <= 2; 12'd0: cls <= 3; [1:99]: cls <= 4; default: cls <= 5; endcase endmodule

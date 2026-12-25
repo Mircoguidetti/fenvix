@@ -1,7 +1,7 @@
 """tot.py RUN: totals of a run on GitHub, for each line of corsa.txt"""
 import sys,glob,re,collections,json
 R=sys.argv[1]; P=sorted(glob.glob(f'/tmp/cr/b3/gh/{R}/*.txt'),key=lambda p:int(re.search(r'(\d+)\.txt',p)[1])); print(len(P),'parts')
-known=collections.Counter(); odd=0; pub=collections.Counter(); fz=collections.defaultdict(collections.Counter); gen=collections.defaultdict(collections.Counter); smp=collections.defaultdict(collections.Counter); mut=collections.Counter(); reg=collections.Counter(); lost=0; plain=collections.Counter(); pf=collections.Counter(); g=[]
+known=collections.Counter(); oth=collections.Counter(); std=collections.defaultdict(collections.Counter); odd=0; pub=collections.Counter(); fz=collections.defaultdict(collections.Counter); gen=collections.defaultdict(collections.Counter); smp=collections.defaultdict(collections.Counter); mut=collections.Counter(); reg=collections.Counter(); lost=0; plain=collections.Counter(); pf=collections.Counter(); g=[]
 for p in P:
     on=False; seen_pub=0; have=[]
     for l in open(p,errors='replace'):
@@ -13,6 +13,8 @@ for p in P:
         elif l.startswith('COUNT all |'): reg['circuits']+=int(re.search(r'(\d+) circuits',l)[1]); lost+=int(re.search(r'here: (\d+)',l)[1]); have.append('regress')
         elif l.startswith('COUNT {') and (m:=re.search(r'\| seeds (\d+)|\| \w+ ([\w.]+): \d+ circuits',l)):
             s=m[1] or m[2]; fz[s].update(eval(re.search(r'\{.*?\}',l)[0])); have.append('fuzz'+s)
+        elif l.startswith('COUNT other simulator'): oth.update(eval(re.search(r'\{.*?\}',l)[0])); have.append('other')
+        elif l.startswith('COUNT standard'): n=list(map(int,re.findall(r'\d+',l))); std[l.split()[2]].update(circuits=n[0],bad=n[1],missing=n[2],unneeded=n[3]); have.append('standard')
         elif re.match(r'COUNT \w+ \{',l) and 'known' not in l: gen[l.split()[1]].update(eval(re.search(r'\{.*?\}',l)[0]))
         elif l.startswith('COUNT {'):
             c=eval(re.search(r'\{.*?\}',l)[0]); n=int(re.search(r'\| (\d+) circuits',l)[1])
@@ -26,6 +28,8 @@ print('known',dict(known),sum(known.values()),'not as expected',odd); print('pub
 for s,c in sorted(fz.items()): print('fuzz',s,dict(c),sum(c.values()))
 for s,c in sorted(gen.items()): print('   generator',s,dict(c),sum(c.values()))
 for s,c in sorted(smp.items()): print('sample',s,dict(c),sum(c.values()))
+print('other simulator',dict(oth))
+for s,c in sorted(std.items()): print('standard',s,dict(c))
 t=collections.Counter()
 for s,c in smp.items():
     if s!='ChiBench': t.update(c)

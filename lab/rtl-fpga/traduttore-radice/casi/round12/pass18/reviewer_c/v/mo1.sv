@@ -1,0 +1,1 @@
+module m(input signed [3:0] i, output signed [3:0] o); assign o = i; endmodule module t(input clk, input signed [3:0] a, output [7:0] y, output [15:0] z, output [3:0] h, l, output [7:0] x); wire [7:0] n [0:1]; m u0(a, y); m u1(a, z[11:4]); m u2(a, {h, l}); m u3(a, n[1]); assign x = n[1]; assign z[3:0] = 0; assign z[15:12] = 0; endmodule

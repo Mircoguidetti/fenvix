@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [15:0] x, y, z, w, output [15:0] v); always_comb begin x = {<<{a}}; y = {<<{a, 4'b0}}; z = {>>{a}}; w = {8'b0, {<<{a}}}; end assign v = {<<4{a}}; endmodule

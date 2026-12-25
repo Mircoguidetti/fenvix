@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, b, input signed [3:0] s, output reg [3:0] x, y, z); always @* begin case (a+b) 5'd16: x=1; 5'd3: x=2; 5'd31: x=3; default: x=0; endcase case (a+b) 4'd0: y=1; 4'd3: y=2; default: y=0; endcase case (s) 4'd15: z=1; 5'd31: z=2; -4'sd2: z=3; default: z=0; endcase end endmodule

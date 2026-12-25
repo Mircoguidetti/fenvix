@@ -1,5 +1,5 @@
 """one statement of SystemVerilog at a time (task, function, port, loop, case, parameter, array, struct, compound assignment...) with narrow operands, with a sign or without: made for other_simulator.py, so the forms
-that Icarus 12 itself gets wrong are left out (q <<= E, and an expression given to a wider port)"""
+that Icarus 12 itself gets wrong are left out (q <<= E, an expression given to a wider port, and (t << c) > g - 3 with g a genvar)"""
 
 W = {"a": 4, "b": 7, "s": 4, "t": 7, "c": 2, "e": 12}
 r = None
@@ -48,7 +48,7 @@ def one():
     elif f=="casex": body=f"{r.choice(['casex','casez','case'])} ({r.choice([E,'{a[0], b[0]}','c[1:0]','t[2:0]'])}) 4'b1x?0: o = 1; {r.choice(['3','-2','3'+chr(39)+'d1'])}, {r.choice(['4'+chr(39)+'d11','-1'])}: o = 2; {r.choice(['2'+chr(39)+'bx1','5'+chr(39)+'sd3'])}: o = 3; default: ; endcase"
     elif f=="reduce": body=f"o = {r.choice(['&','|','^','~&','~|','~^'])}({E}) {r.choice(['+ s','- b','<< c',''])};"
     elif f=="arr2": pre=f"reg {d()} m [0:3][0:3];"; body=f"m[c][a[1:0]] = {E}; o = m[c][a[1:0]] {r.choice(['+ s','','- b'])};"
-    elif f=="gfor": pre=f"wire [15:0] w; genvar g; generate for (g = 0; g < 16; g = g + 1) begin : gg assign w[g] = {ex(1)} > g - {r.choice(['3','c',chr(39)+'d3'])}; end endgenerate"; body="o = w;"
+    elif f=="gfor": pre=f"wire [15:0] w; genvar g; generate for (g = 0; g < 16; g = g + 1) begin : gg assign w[g] = {ex(1).replace("<<<", "*").replace("<<", "*")} > g - {r.choice(['3','c',chr(39)+'d3'])}; end endgenerate"; body="o = w;"
     elif f=="modc": body=f"o = ({E}) {r.choice(['/','%'])} {r.choice(['3','-3','5'+chr(39)+'sd7','8'+chr(39)+'d5','2'])};"
     elif f=="shiftw": body=f"o = {r.choice(['s','t','a','b','$signed(e)'])} {r.choice(['<<','>>','>>>','<<<'])} {r.choice(['b','a','t','s','(a + c)'])};"
     elif f=="fnread": pre=f"function automatic {d()} k(input {d()} x); reg {d()} l; l = x; l = l {r.choice('+-*')} 3; if (l > 5) return l; return x; endfunction"; body=f"o = k({E}) {r.choice(['+ s','- t',''])};"

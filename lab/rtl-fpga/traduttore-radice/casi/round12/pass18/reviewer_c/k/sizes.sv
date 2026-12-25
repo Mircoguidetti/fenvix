@@ -1,0 +1,1 @@
+module t(input clk, input [3:0][5:0] a, output [31:0] o, p, q); logic [7:2] m [3:9]; assign o = $bits(a) + $size(a) * 3 + $size(a, 2); assign p = $left(m) + $right(m) * 16 + $low(m,2) * 256 + $high(m,2)*4096; assign q = $bits(m) + $dimensions(m) + $increment(a); endmodule

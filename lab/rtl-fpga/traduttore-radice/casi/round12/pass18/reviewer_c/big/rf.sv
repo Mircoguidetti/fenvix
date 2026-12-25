@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [6:0] a,b,w, input we, input [63:0] d, output [63:0] x,y); reg [63:0] m [0:127]; integer i; always @(posedge clk) if (rst) for (i=0;i<128;i=i+1) m[i] <= 0; else if (we && w!=0) m[w] <= d; assign x = (a==w && we) ? d : m[a]; assign y = (b==w&&we) ? d : m[b]; endmodule

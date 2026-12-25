@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] k, input [6:0] w, input we, output logic hit, output logic [6:0] ix); logic [31:0] g [128]; logic [127:0] v = 0; always_ff @(posedge clk) if (we) begin g[w] <= k; v[w] <= 1; end always_comb begin hit = 0; ix = 0; for (int i=0;i<128;i++) if (v[i] && g[i] == k) begin hit = 1; ix = i; end end endmodule

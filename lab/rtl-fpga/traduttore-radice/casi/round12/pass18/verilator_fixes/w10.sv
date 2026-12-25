@@ -1,0 +1,1 @@
+module w10(input clk, input [7:0] a, output logic [7:0] w, output logic [7:0] e); logic [2:0] q; always_ff @(posedge clk) begin for (int i = 0; i < 3; ++i) q[i] <= (i > 0) ? q[i-1] : a[0]; w <= {q, w[7:3]}; for (int i = 0; i < 4; i++) begin e[i] <= e[7-i]; e[7-i] <= e[i] ^ a[i]; end end endmodule

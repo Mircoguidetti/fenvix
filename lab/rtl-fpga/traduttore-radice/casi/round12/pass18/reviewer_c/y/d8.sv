@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [31:0] o); wire [7:0] z = 0, h = 100; always_ff @(posedge clk) for (int i=0;i<4;i++) if (i == 0) o[7:0] <= h / z + 8'd3; else o[8*i +: 8] <= a / i + 3; endmodule

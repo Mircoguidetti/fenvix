@@ -1,0 +1,1 @@
+module t_l6(input clk, input [7:0] d, b, input [6:0] k, output logic [7:0] y); logic [7:0] m, c; int i; always_ff @(posedge clk) begin c = 0; i = 0; while (i < k) begin c = c + m; m <= d + i; i = i + 1; end y <= c; end endmodule

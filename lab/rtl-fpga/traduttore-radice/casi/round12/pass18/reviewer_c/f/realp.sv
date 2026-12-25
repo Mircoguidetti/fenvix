@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output [7:0] x, y, z); localparam real R = 2.5; localparam int K = R; localparam int J = int'(3.49); localparam int L = $rtoi(2.9); parameter F = 100.0/3; assign x = a + K; assign y = a + J; assign z = a * L + $clog2(33) + int'(F); endmodule

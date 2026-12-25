@@ -1,23 +1,26 @@
-# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | other known | other COUNT SEED GENERATOR | past COUNT SEED | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# twenty-first run (25/12/2026), quick: the corrections of the seventeenth reading, and for the first time the comparison with another simulator (Icarus). The whole one is corsa_intera.txt
+# one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
+# twenty-second run (25/12/2026), quick: the corrections of the eighteenth reading, variants.py and standard_check.py for the first time on GitHub. The whole one is corsa_intera.txt
 plain all
 known
 scale
-past 480 299300000
+past 480 312000000
+variants
 other known
-other 400 299400000 r_forms
-fuzz 2000 299500000 r_const
-fuzz 1000 299600000 r_empty
-fuzz 2000 299700000 r_whole
-fuzz 1000 299800000 r_forms
-fuzz 1000 299900000 w16b
-fuzz 1000 300000000 p_ring
-fuzz 2000 300100000 p_start
-fuzz 1000 300200000 p_same
-fuzz 1000 300300000 p_soc
-fuzz 1000 300400000 p_begin
-fuzz 1000 300500000 init
-fuzz 1000 300600000 p_div
-fuzz 1000 300800000
+other 200 312100000 r_forms
+standard all 312200000 2
+fuzz 4000 312300000 r_empty
+fuzz 2000 312400000 r_whole
+fuzz 1000 312500000 r_forms
+fuzz 1500 312600000 r_const
+fuzz 1000 312700000 w16b
+fuzz 1000 312800000 p_ring
+fuzz 2000 312900000 p_start
+fuzz 1000 313000000 p_same
+fuzz 1000 313100000 p_soc
+fuzz 1000 313200000 p_begin
+fuzz 1000 313300000 init
+fuzz 1000 313400000 p_div
+fuzz 1000 313500000 p_mem
+fuzz 1000 313600000
 plain on
-graph 1500 300900000
+graph 1500 313700000

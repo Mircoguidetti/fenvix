@@ -1,0 +1,1 @@
+module d2(input clk, input signed [2:0] z, input [1:0] y, input [31:0] s, output logic [6:2] o); logic [1:0] v [2:6]; always_comb begin for (int k = 2; k <= 6; k++) v[k] = s[k*2 +: 2]; v[z] = y[1:0]; for (int k = 2; k <= 6; k++) o[k] = v[k] != 0; end endmodule

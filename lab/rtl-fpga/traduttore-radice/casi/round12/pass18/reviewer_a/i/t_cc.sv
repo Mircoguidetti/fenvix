@@ -1,0 +1,1 @@
+module t_cc(input clk, input signed [7:0] a, b, output logic [1:0] z); typedef enum logic [7:0] {A = 8'd10, B = 8'd20} E; always_comb case (a) inside [-100:-1]: z = 1; A: z = 2; B: z = 3; default: z = 0; endcase endmodule

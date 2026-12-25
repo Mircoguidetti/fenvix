@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, input ld, output logic [7:0] q); logic [7:0] x [32]; always_ff @(posedge clk) begin automatic logic [7:0] k; if (ld) begin for (int i=31;i>0;i--) x[i] = x[i-1]; x[0] = d; end else for (int i=0;i<31;i++) if (x[i]>x[i+1]) begin k=x[i]; x[i]=x[i+1]; x[i+1]=k; end end assign q = x[31]; endmodule

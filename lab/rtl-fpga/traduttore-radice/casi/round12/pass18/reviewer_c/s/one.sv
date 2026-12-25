@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] addr, input [31:0] data, output logic hit, output logic [7:0] n); initial hit = 1; always @* hit = addr == 32'h4000_1000; always_ff @(posedge clk) if (hit) n <= n + 1; endmodule

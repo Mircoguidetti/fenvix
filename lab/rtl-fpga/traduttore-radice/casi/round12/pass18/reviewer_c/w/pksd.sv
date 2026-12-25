@@ -1,0 +1,1 @@
+module m #(parameter W=16)(input [W-1:0] i, output [W-1:0] o); assign o = i; endmodule module t(input clk, input [7:0] a, input s, output [15:0] z, output logic [15:0] y, output logic [15:0] m [2]); m u(8'({<<{a}}), z); logic [15:0] k [2]; always_comb begin k[0] = 8'({<<2{a}}); k[1] = s ? 8'({<<{a}}) : 8'd0; end assign y = k[0]; assign m = k; endmodule

@@ -1,0 +1,1 @@
+class C; static task k(input signed [3:0] i, output logic signed [3:0] o); o = i; endtask endclass module t(input clk, input signed [3:0] a, output logic [7:0] y); always_ff @(posedge clk) C::k(a, y); endmodule

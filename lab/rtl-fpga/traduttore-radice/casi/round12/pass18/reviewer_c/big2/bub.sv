@@ -1,0 +1,1 @@
+module t(input clk, input [31:0][7:0] d, output logic [31:0][7:0] q); always_comb begin logic [7:0] x [32]; logic [7:0] k; for (int i=0;i<32;i++) x[i]=d[i]; for (int i=0;i<31;i++) for (int j=0;j<31-i;j++) if (x[j]>x[j+1]) begin k=x[j]; x[j]=x[j+1]; x[j+1]=k; end for (int i=0;i<32;i++) q[i]=x[i]; end endmodule

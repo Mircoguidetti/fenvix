@@ -1,0 +1,1 @@
+module pw(input clk, input [7:0] a, output [39:0] q, r, s); localparam Q = 2**33; localparam R = 1 << 34; localparam S = 3000000000 + 3000000000; assign q = a + Q; assign r = a + R; assign s = a + S; endmodule

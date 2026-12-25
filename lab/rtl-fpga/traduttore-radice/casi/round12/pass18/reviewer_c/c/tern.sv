@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input signed [3:0] s, output [7:0] x,y,z,w); assign x = a[0] ? s : -1; assign y = a[1] ? s : a; assign z = (a[2] ? s : 2'sb10) + 8'sd0; assign w = a ? s*s : ~s; endmodule

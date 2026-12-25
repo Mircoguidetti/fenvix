@@ -1,0 +1,1 @@
+module chk(input clk, input [7:0] a, output logic [7:0] z); always_ff @(posedge clk) z <= a; endmodule module m(input clk, input [7:0] a, output [7:0] o); wire [7:0] zz; assign o = a + 1; endmodule bind m chk c(.clk, .a, .z(zz)); module t(input clk, input [7:0] a, output [7:0] o); m u(.*); endmodule

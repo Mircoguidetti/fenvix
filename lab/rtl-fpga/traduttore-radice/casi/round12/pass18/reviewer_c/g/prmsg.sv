@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input signed [3:0] s, output [5:0] o); parameter P = -1; parameter signed [3:0] Q = 4'b1110; parameter [3:0] R = -2; parameter integer K = 3; assign o = {a > P, s > P, s < Q, s < R, a < K, $signed(a) < K}; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input e, input [3:0] a, b, output logic [3:0] y, z); logic [3:0] n [2], w [2]; always_comb begin if (e) n = '{a, b}; else begin n[0] = b; n[1] = a; end w = n; y = w[0]; n[1] = 0; end assign z = w[1]; endmodule

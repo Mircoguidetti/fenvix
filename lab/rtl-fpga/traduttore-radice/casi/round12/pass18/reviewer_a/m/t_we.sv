@@ -1,0 +1,1 @@
+module t_we(input clk, input [7:0] a, output [7:0] y, z); localparam [39:0] T = 40'hf123456789; wire [5:0] n = 38; assign y = T[n +: 4]; localparam [7:0] R [3] = '{1,2,3}; wire [1:0] k = 3; assign z = R[k] + a; endmodule

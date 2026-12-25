@@ -1,0 +1,1 @@
+module t(input clk, input a, b, c, output o, p, q, r); wire w, v; nand #1 g1(w, a, b); not (v, c); or g3(o, w, v, a); xnor (p, a, b, c); bufif1 (q, a, b); and g[1:0]({r, r2}, {a,b}, c); wire r2; endmodule

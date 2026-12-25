@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output reg [3:0] y); reg [2:0] c = 0; reg rst = 1; always @(posedge clk) begin c <= c + 1; if (&c) rst <= 0; end always @(posedge clk or posedge rst) if (rst) y <= 4'd9; else y <= y + a; endmodule

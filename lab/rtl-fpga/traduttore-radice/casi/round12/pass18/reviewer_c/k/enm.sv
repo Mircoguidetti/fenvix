@@ -1,0 +1,1 @@
+typedef enum logic [1:0] {A,B,C} e_t; module t(input clk, input [1:0] a, output e_t o, output logic [1:0] p, output [31:0] n); e_t s; always_ff @(posedge clk) if (a[0]) s <= s.next(); else if (a[1]) s <= s.prev(2); assign o = s; assign p = s.last(); assign n = s.num(); endmodule

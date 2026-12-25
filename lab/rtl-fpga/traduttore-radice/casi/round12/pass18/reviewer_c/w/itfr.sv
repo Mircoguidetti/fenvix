@@ -1,0 +1,1 @@
+interface I(input clk); logic [2:0] s; logic [7:0] n; always_comb begin n = 0; repeat (s * s) n = n + 1; end endinterface module t(input clk, input [2:0] a, output logic [7:0] y); I i(clk); assign i.s = a; assign y = i.n; endmodule

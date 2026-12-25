@@ -1,0 +1,1 @@
+package P; function automatic [1:0] h(input signed [3:0] a); case (a) inside [-4'sd3:-4'sd1]: h = 1; 4'd5: h = 2; default: h = 0; endcase endfunction endpackage module t(input clk, input [3:0] a, output [1:0] y); assign y = P::h(a); endmodule

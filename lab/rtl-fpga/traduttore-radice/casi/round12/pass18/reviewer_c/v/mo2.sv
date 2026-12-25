@@ -1,0 +1,1 @@
+module m(input signed [3:0] i, output reg signed [3:0] o); always @* o = i; endmodule module t(input clk, input signed [3:0] a, output reg [7:0] y, output [7:0] z); wire signed [7:0] w; m u0(.i(a), .o(w)); always @(posedge clk) y <= w >>> 1; assign z = w; endmodule

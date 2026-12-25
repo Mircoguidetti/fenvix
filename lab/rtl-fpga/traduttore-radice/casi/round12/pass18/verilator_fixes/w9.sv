@@ -1,0 +1,1 @@
+module w9(input clk, input [31:0] a, input [40:0] s, output [31:0] o, p, output [63:0] q); assign o = a << 40'h1_0000_0001; assign p = a >> {s[1:0], 32'd1}; assign q = {32'b0, a} <<  {s[0], 32'd2}; endmodule

@@ -1,0 +1,1 @@
+module t_l9(input clk, input [7:0] d, b, input [6:0] k, output logic [7:0] y); logic [7:0] m, c; always_ff @(posedge clk) begin c = 0; for (int i = 0; i < k; i++) begin if (d[0]) c = c + m; else if (i == 2) m <= d; for (int j = 0; j < 2; j++) m <= m + b; end y <= c; end endmodule

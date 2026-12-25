@@ -1,0 +1,23 @@
+module t_smp(input clk, input en, input [7:0] a, output logic [7:0] y1, y2, y3, y4, output logic [5:0] e, output [15:0] bad);
+ logic [7:0] p1, p2, p3, pe; logic [7:0] g1, g2, g3, g4; logic [5:0] h; logic [2:0] w; always_ff @(posedge clk) begin p1 <= a; p2 <= p1; p3 <= p2; if (en) pe <= a; g1 <= p1; g2 <= p3; g3 <= p1 + p2; w <= {w[1:0], 1'b1}; end
+ always_ff @(posedge clk) begin y1 <= $past(a); y2 <= $past(a, 3); y3 <= $past(a) + $past(a, 2); e <= {$rose(a), $fell(a), $stable(a), $changed(a[3:0]), $rose(a[7]), $sampled(a) == a}; end
+ always_ff @(posedge clk) h <= {a[0] & ~p1[0], ~a[0] & p1[0], a == p1, a[3:0] != p1[3:0], a[7] & ~p1[7], 1'b1};
+ assign y4 = 0, g4 = 0;
+ assign bad = w[2] ? {y1 != g1, y2 != g2, y3 != g3, y4 != g4, e != h} : 0; endmodule
+module t_iff(input clk, input en, input rst_n, input [7:0] a, output logic [7:0] y, z, output bad); logic [7:0] g, k; always_ff @(posedge clk iff en) y <= a; always_ff @(posedge clk iff en or negedge rst_n) if (!rst_n) z <= 0; else z <= z + a;
+ always_ff @(posedge clk) if (en) g <= a; always_ff @(posedge clk or negedge rst_n) if (!rst_n) k <= 0; else if (en) k <= k + a; assign bad = y != g || z != k; endmodule
+module t_stat(input clk, input [7:0] a, output logic [7:0] y, output bad); task acc(input [7:0] d, output [7:0] o); reg [7:0] s; begin s = s + d; o = s; end endtask reg [7:0] r, g, q; initial g = 0; always @(posedge clk) begin acc(a, r); y <= r; end always @(posedge clk) begin g <= g + a; end assign bad = 0; endmodule
+module t_fst(input clk, input [1:0] s, input [7:0] a, output logic [7:0] y, output bad); function [7:0] f(input [1:0] s, input [7:0] a); case (s) 0: f = a; 1: f = ~a; 2: f = a + 1; endcase endfunction always @(posedge clk) y <= f(s, a); assign bad = 0; endmodule
+module t_nbo(input clk, input [2:0] i, j, input [7:0] a, b, output [63:0] y, output bad); logic [7:0] m [8], g [8]; always_ff @(posedge clk) begin m[i] <= a; m[j] <= b; m[i][3:0] <= b[7:4]; if (a[0]) {m[j], m[3'(j + 1)]} <= {b, a}; end
+ always_ff @(posedge clk) for (int k = 0; k < 8; k++) begin logic [7:0] t; t = g[k]; if (k == i) t = a; if (k == j) t = b; if (k == i) t[3:0] = b[7:4]; if (a[0]) begin if (k == j) t = b; if (k == 3'(j + 1)) t = a; end g[k] <= t; end
+ for (genvar k = 0; k < 8; k++) assign y[8*k +: 8] = m[k]; wire [63:0] gg; for (genvar k = 0; k < 8; k++) assign gg[8*k +: 8] = g[k]; assign bad = y != gg; endmodule
+module t_neg(input clk, input [7:0] a, output logic [7:0] y, output bad); logic [7:0] n, p; always_ff @(negedge clk) n <= a; always_ff @(posedge clk) begin p <= n; y <= p; end assign bad = 0; endmodule
+module t_lat(input clk, input en, input [7:0] a, output [7:0] y, output bad); logic gl; always_latch if (!clk) gl <= en; wire gc = clk & gl; logic [7:0] q, g; always_ff @(posedge gc) q <= a; always_ff @(posedge clk) if (en) g <= a; assign y = q; assign bad = q != g; endmodule
+module t_div(input clk, input rst_n, output logic [3:0] y, output bad); logic d2; logic [3:0] c, g; always_ff @(posedge clk or negedge rst_n) if (!rst_n) d2 <= 0; else d2 <= ~d2; always_ff @(posedge d2 or negedge rst_n) if (!rst_n) c <= 0; else c <= c + 1; assign y = c; always_ff @(posedge clk or negedge rst_n) if (!rst_n) g <= 0; else if (!d2) g <= g + 1; assign bad = c != g; endmodule
+module t_ass(input clk, input rst, input [7:0] a, output logic [7:0] ok, ko, output bad); logic [7:0] g, h; logic [7:0] p; logic v; always_ff @(posedge clk) begin p <= a; v <= !rst; end
+ assert property (@(posedge clk) disable iff (rst) a[0] |-> a[1]) ok <= ok + 1; else ko <= ko + 1; always_ff @(posedge clk) begin if (!rst & a[0] & !a[1]) h <= h + 1; end assign bad = ko != h; endmodule
+module t_blk(input clk, input [7:0] a, output logic [7:0] y, output bad); integer i; reg [7:0] t; reg [7:0] g; always @(posedge clk) begin : b reg [7:0] s; s = 0; for (i = 0; i < 8; i = i + 1) begin s = s + a[i]; if (i == 5) t = s; end y <= s + i + t; end
+ always @(posedge clk) g <= $countones(a) + 8 + $countones(a[5:0]); assign bad = y != g; endmodule
+module t_dyn(input clk, input rst, input [5:0] i, input [3:0] a, output logic [63:0] y, output bad); logic [63:0] g; always_ff @(posedge clk) if (rst) y <= 0; else begin y[i -: 4] <= a; y[{i[5:2], 2'b0} +: 4] <= y[{i[5:2], 2'b0} +: 4] + 1; end
+ always_ff @(posedge clk) if (rst) g <= 0; else begin for (int k = 0; k < 64; k++) begin if (k <= i && k > int'(i) - 4) g[k] <= a[3 - (i - k)]; if (k / 4 == i / 4) g[k] <= 1'((4'(g >> (i / 4 * 4)) + 4'd1) >> (k % 4)); end end assign bad = y != g; endmodule
+module t_shw(input clk, input [2:0] a, output [7:0] y, output bad); logic [7:0] x; if (1) begin : g logic [7:0] x; always_ff @(posedge clk) x <= x + a; assign y = x; end always_ff @(posedge clk) x <= x + a; assign bad = x != y; endmodule

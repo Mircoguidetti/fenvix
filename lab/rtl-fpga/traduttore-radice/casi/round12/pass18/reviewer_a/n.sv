@@ -1,0 +1,9 @@
+module t_k1(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [15:0] m = '1; wire [3:0] n = 12; assign o = m[n +: 8]; endmodule
+module t_k2(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [7:0] m = '1; wire [3:0] n = 12; assign o = {a[6:0], m[n]}; endmodule
+module t_k3(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [19:0] m = '1; wire [4:0] n = 18; assign o = ~m[n +: 4]; endmodule
+module t_k4(input clk, input [7:0] a, output [7:0] o); wire [19:0] m = '1; wire [4:0] n = 18; assign o = ~m[n +: 4]; endmodule
+module t_k5(input clk, input [7:0] a, output [7:0] o); wire [19:0] m = {12'hfff, a}; wire [4:0] n = 18; assign o = ~m[n +: 4]; endmodule
+module t_k6(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [19:0] m = '1; wire [4:0] n = 25; assign o = {8{~m[n]}}; endmodule
+module t_k7(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [15:0] d = 0, e = 9; assign o = e / d + 3; endmodule
+module t_k8(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [15:0] d = -1, e = 0; wire signed [15:0] f = d; assign o = e ** f + 3; endmodule
+module t_k9(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); always_ff @(posedge clk) q <= q + a; wire signed [15:0] d = -1, e = 0; assign o = e ** d + 3; endmodule

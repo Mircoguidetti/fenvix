@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, b, output reg [4:0] y, output reg [3:0] q); function automatic [3:0] f(input [3:0] k, output [4:0] o); o = k + 1; return k ^ 5; endfunction always @* begin q = f(a, y); end endmodule

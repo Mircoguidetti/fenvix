@@ -1,6 +1,6 @@
 # Consegna: togliere gli errori silenziosi del traduttore (25/12/2026)
 
-**In una riga:** i difetti trovati fino alla diciassettesima lettura, e quelli di una ricerca a parte, sono corretti con le prove; **non è finito** finché una lettura (la prossima è la diciottesima) non dice "pulito" e la corsa intera su GitHub non è a zero.
+**In una riga:** i difetti trovati fino alla diciottesima lettura, e quelli di una ricerca a parte, sono corretti con le prove; **non è finito** finché una lettura (la prossima è la diciannovesima) non dice "pulito" e la corsa intera su GitHub non è a zero.
 `PASSAGGIO.md` è il foglio con cui il lavoro è cambiato di mano dopo la dodicesima lettura: i programmi di aiuto e le trappole valgono ancora. Il traduttore non va innestato nel convertitore vero (`converti.py`) senza il sì di Mirco e finché è in corso il lavoro UVM.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -19,7 +19,11 @@
 - La diciannovesima corsa (codice `de5c15ca`): i casi noti finiti danno 0 esiti inattesi; 15 parti si sono fermate a metà per la memoria (causa 78); 4 avvisi mancanti sulle scritture fuori misura (causa 79). Non è stata finita: l'ha sostituita la ventesima.
 - Verificato: dopo le correzioni della sedicesima lettura nessuno dei 10.062 casi noti passa da tradotto a fermato; i 762 circuiti dei tre revisori, giudicati anche contro `-O0`, danno 611 uguali, 87 con due risposte e l'avviso, 19 fermati, 4 in parte, 40 che Verilator rifiuta, 1 senza testimone (rifatto a mano: il nostro valore è giusto), 0 sbagliati. I casi noti sono ora 10.824. `past_end.py`, con numeri con il segno e dentro un `task`: 2.052 scritture, 828 possono andare oltre la fine, 0 senza avviso (282 avvisi non necessari).
 - Verificato: dopo le correzioni della diciassettesima lettura i 1.190 circuiti dei tre revisori, giudicati anche contro `-O0`, danno 928 uguali, 165 con due risposte e l'avviso, 41 fermati, 4 in parte, 52 che Verilator rifiuta, 0 sbagliati e 0 senza avviso. I casi noti ora sono 12.014.
-- NON verificato: la quindicesima corsa, letta a 24 parti su 41; la ventesima, letta a 12 parti su 25 e poi sostituita (1 solo esito da aggiornare: `cv_div_if` ora ha due risposte con l'avviso, non più nessun testimone); la ventunesima, sul codice corretto dopo la diciassettesima lettura; l'esame ChiBench e i chip interi, che si fanno solo dopo.
+- Verificato: dopo le correzioni della diciottesima lettura i 1.287 circuiti nuovi (dei tre revisori e scritti qui), giudicati anche contro `-O0`, danno 1.124 uguali, 90 con due risposte e l'avviso, 38 fermati, 2 in parte, 33 che Verilator rifiuta, 0 sbagliati e 0 senza avviso; restano fuori 2 circuiti con 1.024 e 2.048 copie di un modulo, dove il tempo è del compilatore C++. Su 803 casi noti a caso solo 5 hanno un avviso in più, e in tutti e 5 è giusto. I casi noti ora sono 13.301.
+- Verificato: la ventunesima corsa (codice `c732716b`), letta tutta: nessun valore sbagliato; 18 circuiti lenti (causa 94), 5 a caso senza avviso (cause 79 e 93), corretti e rifatti.
+- Verificato: ogni caso noto dove Icarus dà un altro valore e nessun avviso lo spiega è stato letto; sono 229, con il motivo accanto, in `casi/other_known.tsv` (un registro che parte da `x`, l'ordine al tempo zero, una corsa fra processi, o un errore di Icarus). `other_simulator.py` ora fallisce se ne esce uno nuovo.
+- Verificato: tutte le 699 modifiche fatte a Verilator dopo la 5.054 (repository pubblico, letto e basta). Dei 753 circuiti di prova arrivati con quelle modifiche 301 danno i nostri stessi valori, 269 la 5.054 li rifiuta, 175 li fermiamo noi, 4 non hanno un modulo da provare, 3 grandi danno gli stessi valori con più tempo, 1 non finisce neanche in 15 minuti (il tempo è tutto di Verilator, che resta in un ciclo). Le 401 con un controllo dentro sono state eseguite sulla 5.054: 295 passano, 33 non si costruiscono, 1 non finisce, 72 falliscono; quelle fallite sono state lette una per una: o le fermiamo, o hanno l'avviso, o sono senza uscite e senza niente da tradurre, o provano un ritardo o una classe. Due forme mancavano (cause 91 e 92). Quando la prova ha il clock dentro è stata riscritta con il clock come ingresso (67 circuiti).
+- NON verificato: la quindicesima corsa, letta a 24 parti su 41; la ventesima, letta a 12 parti su 25 e poi sostituita (1 solo esito da aggiornare: `cv_div_if` ora ha due risposte con l'avviso, non più nessun testimone); la ventiduesima, sul codice corretto dopo la diciottesima lettura; l'esame ChiBench e i chip interi, che si fanno solo dopo.
 
 ## A che punto è
 
@@ -43,6 +47,7 @@
 | Giro 12, quindicesima lettura (tre lettori: 0 critici e 7 alti diversi, 7 medi, 4 bassi) | non pulita, nessun valore sbagliato; corretti alti e medi, i bassi corretti o scritti fra i limiti (`gstack/64`, `65`, `66`) |
 | Giro 12, sedicesima lettura (tre lettori: 0 critici e 7 alti diversi, 5 medi diversi, 9 bassi) | non pulita, nessun valore diverso da Verilator; corretti tutti (`gstack/67`, `68`, `69`) |
 | Giro 12, diciassettesima lettura (tre lettori: 0 critici e 7 alti diversi, 8 medi, 5 bassi) | non pulita, nessun valore diverso da Verilator; corretti tutti (`gstack/70`, `71`, `72`) |
+| Giro 12, diciottesima lettura (tre lettori: 0 critici e 8 alti, 8 medi, 2 bassi; uno dei tre dice pulito) | non pulita, nessun valore diverso da Verilator; corretti tutti (`gstack/73`, `74`, `75`) |
 | Ricerca a parte sugli errori silenziosi (ramo `claude/extra-translator-hunt`, fatta sul codice `1502b58d`): 11 errori e 9 forme dove Verilator e noi sbagliamo insieme | rifatta sul codice di oggi: 3 degli 11 c'erano ancora, corretti; le 9 forme hanno ora un avviso. I suoi 1.053 circuiti sono in `casi/round12/hunt/` e fra i casi noti |
 | Quinta corsa 51563996605 | finita, non pulita: corretta |
 | Sesta corsa 51583075820 | finita, 10 circuiti segnalati su circa 145.000, nessun valore sbagliato del traduttore: corretti |
@@ -58,6 +63,7 @@
 | Sedicesima e diciassettesima corsa | corte, sostituite: il codice era cambiato. La diciassettesima ha trovato la causa 60 |
 | Diciottesima corsa 51796721162 | corta, sul codice `67ec78e0`; letta tutta. 12 circuiti di `p_ring` senza avviso (causa 63, trovata anche dalla quindicesima lettura), due casi noti da sistemare (causa 69), gli altri esiti inattesi erano righe dell'elenco scritte prima di `-O0` |
 | Diciannovesima corsa | corta, sul codice dopo la quindicesima lettura; 24 parti, 4 macchine insieme |
+| Ventunesima corsa 51832502579 | corta, sul codice `c732716b`; letta tutta, circa 4 ore con 4 macchine. Nessun valore sbagliato; avvisi mancanti e tempi: cause 93 e 94 |
 | Esame ChiBench, dal file 4.000 in poi | **mai aperto**. Si apre una volta sola, dopo un giro pulito e una corsa a zero |
 | Chip interi (22), tempo su chip grandi, `RISULTATI.md`, proposta di innesto | da fare dopo l'esame |
 
@@ -159,13 +165,21 @@
 85. **Altre forme dove Verilator non segue lo standard, senza avviso**: l'elenco è nel piano, sezione 3. Cinque le hanno trovate i lettori, quattro il confronto con Icarus: la posizione con il segno, il conto di `repeat`, l'uscita di un `task` con il segno, l'uscita di un `task` data a un pezzo di una variabile.
 86. **Avvisi falsi**: `v = a == 32'hdeadbeef` preso per logica che non cambia mai (ora si provano anche i numeri scritti nei confronti); array a due dimensioni; `8'(d) inside {ARRAY}`; un nome come `\specify `.
 87. **Lo stesso registro scritto con e senza ritardo** (`y <= #1 a; y <= b;`, trovato con Icarus): per lo standard l'ultimo è il primo. L'avviso sul ritardo lì mancava.
+88. **La causa 82 non bastava** (diciottesima lettura): contare le operazioni tolte non vede un vettore fino a 64 bit, un'uscita più stretta, o un conto che `-O0` fa lo stesso ma con altri numeri. Ora si guarda anche che cosa tutti e due gli alberi hanno già semplificato (`standard.still`) e i bit letti prima che Verilator ne tolga (`standard.cuts`).
+89. **Le forme di `inside`, degli elenchi senza indici, di `$past` e di `assert ... else`** (diciottesima lettura): l'elenco è nel piano, sezione 3. Le correzioni di prima guardavano la forma del rilievo, non la regola. Ora la regola è confrontata a caso con la stessa cosa scritta per esteso (`standard_check.py`).
+90. **Una scrittura a una posizione con il segno** (trovata rileggendo le differenze con Icarus): Verilator la prende per un numero senza segno; l'avviso c'era solo per le forme più semplici.
+91. **Una funzione che cambia una variabile, dove il risultato non conta** (`0 & f(a)`): Verilator 5.054 non la chiama (corretto da Verilator nella modifica #9604, dopo la 5.054). Mancava l'avviso.
+92. **La stessa istruzione legge e cambia una variabile**: l'avviso c'era solo negli assegnamenti. Mancava nella condizione di un `if`, nelle voci di un `case`, nei valori dati a una funzione o a un `task`, e con `++` ovunque (prove di Verilator eseguite sulla 5.054).
+93. **Un segnale di partenza fatto di fili, alcuni ancora vuoti** (ventunesima corsa, due circuiti su 15.000; causa 81 chiusa a metà): un filo che diventa 1 solo mentre un altro è ancora vuoto non veniva provato, e neanche un conto scritto due volte, che Verilator tiene in una variabile sua.
+94. **Tempi**: 18 circuiti della ventunesima corsa superavano 400 s per una ricerca che rifaceva tutto l'albero a ogni nome; ora l'albero si legge una volta sola.
+95. **Avvisi falsi**: un decodificatore preso per logica che non cambia mai; moduli che nessuno usa; un indice con il segno dentro un ciclo che non esce mai dai limiti.
 
 **Limite del giudice trovato con `p_div`:** se in una stessa uscita si mescolano due differenze di Verilator, ognuna in un modello diverso, nessun modello da solo dà il nostro valore, e il giudice dice "diverso". È un falso allarme, si guarda a mano.
 
 ## Prossimo passo
 
-1. Leggere la ventunesima corsa, corta; quella intera si lancia dopo una lettura pulita, copiando `github/corsa_intera.txt` in `corsa.txt`. Come si legge una corsa: (`casi/round11/tools/pull.sh NUMERO`, poi `tot.py`), correggere quello che segnala.
-2. La diciottesima lettura: skill `review` completa, lettore "cross-cutting" a parte, revisore esterno nuovo. Si ripete finché dice "pulito".
+1. Leggere la ventiduesima corsa, corta; quella intera si lancia dopo una lettura pulita, copiando `github/corsa_intera.txt` in `corsa.txt`. Come si legge una corsa: (`casi/round11/tools/pull.sh NUMERO`, poi `tot.py`), correggere quello che segnala.
+2. La diciannovesima lettura: skill `review` completa, lettore "cross-cutting" a parte, revisore esterno nuovo. Si ripete finché dice "pulito".
 3. Solo dopo un giro pulito e una corsa a zero: esame ChiBench, chip interi, tempo **e memoria** su chip grande (il traduttore ha usato 4,91 GB per 6 core, e lr10 ne ha 97: dato di un altro lavoro, `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-prossimi-lavori.md`, non rifatto qui; la memoria su lr10 si misura presto), `RISULTATI.md`, proposta di innesto a Mirco.
 
 ## Comandi per ripartire

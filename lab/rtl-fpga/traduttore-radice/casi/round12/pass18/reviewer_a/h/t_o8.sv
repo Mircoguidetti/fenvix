@@ -1,0 +1,3 @@
+module x_rr #(parameter W=2)(input clk, input [W-1:0] a, b, output logic [7:0] y); always_ff @(posedge clk) begin y = 0; repeat (a + b) y++; end endmodule
+module x_s32(input [31:0] a, output [31:0] y); assign y = a; endmodule
+module t_o8(input clk, input signed [3:0] a, input [1:0] i, output logic [31:0] y); task k(input signed [3:0] x, output [7:0] o); o = x; endtask always_ff @(posedge clk) k(a, y[8*i +: 8]); endmodule

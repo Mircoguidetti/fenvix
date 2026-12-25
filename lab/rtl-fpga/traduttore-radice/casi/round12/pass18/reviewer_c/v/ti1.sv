@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input signed [3:0] s, output reg [15:0] y, z); task k(input signed [7:0] i, input [7:0] j, output [15:0] o); o = i * j; endtask always @(posedge clk) begin k(a, s, y); k(s, a, z); end endmodule

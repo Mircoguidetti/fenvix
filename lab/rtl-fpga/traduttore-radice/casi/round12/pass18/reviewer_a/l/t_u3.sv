@@ -1,0 +1,5 @@
+package pk; typedef enum logic [1:0] {IDLE, RUN, DONE} st_t; typedef struct packed {logic v; logic signed [7:0] d; st_t s;} pkt_t; function automatic logic signed [15:0] sat(input logic signed [15:0] x, input int n); logic signed [15:0] hi; hi = (16'sd1 <<< (n-1)) - 1; if (x > hi) return hi; else if (x < -hi - 1) return -hi - 1; return x; endfunction localparam int N = 4; endpackage
+module t_u3(input clk, input rst_n, input [7:0] a, input push, pop, output logic ok);
+ logic [7:0] f [8]; logic [3:0] wp, rp; wire full = wp[2:0] == rp[2:0] && wp[3] != rp[3], empty = wp == rp; always_ff @(posedge clk) if (!rst_n) {wp, rp} <= '0; else begin if (push && !full) begin f[wp[2:0]] <= a; wp <= wp + 1; end if (pop && !empty) rp <= rp + 1; end
+ logic [63:0] sh; logic [3:0] n; always_ff @(posedge clk) if (!rst_n) begin n <= 0; sh <= 0; end else begin logic [63:0] t; logic [3:0] k; t = sh; k = n; if (pop && n != 0) begin t = t >> 8; k = k - 1; end if (push && n != 8) begin t = (t & ~(64'hff << (k*8))) | (64'(a) << (k*8)); k = k + 1; end sh <= t; n <= k; end
+ assign ok = empty == (n == 0) && full == (n == 8) && (empty || f[rp[2:0]] == sh[7:0]); endmodule

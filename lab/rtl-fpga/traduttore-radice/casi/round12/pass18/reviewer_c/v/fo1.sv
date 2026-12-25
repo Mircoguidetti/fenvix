@@ -1,0 +1,1 @@
+module t(input clk, input signed [3:0] a, output reg [7:0] y, output reg [7:0] r); function automatic signed [3:0] k(input signed [3:0] i); k = -i; endfunction always @(posedge clk) begin y <= k(a); r <= {k(a), k(a)}; end endmodule

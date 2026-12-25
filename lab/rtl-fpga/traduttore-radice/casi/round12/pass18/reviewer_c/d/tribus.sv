@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s, input [7:0] a, b, output [7:0] y); wire [7:0] bus; assign bus = s == 1 ? a : 8'hzz; assign bus = s == 2 ? b : 8'hzz; assign bus = (s == 0 | s == 3) ? 8'h55 : 8'hzz; assign y = bus + 1; endmodule

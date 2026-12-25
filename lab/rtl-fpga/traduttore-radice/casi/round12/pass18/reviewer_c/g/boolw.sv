@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, b, output o,p,q,r,s,u, output [3:0] v, output [7:0] w); assign o = !(a+b); assign p = (a+b) && a; assign q = (a+b) ? 1'b1 : 1'b0; assign r = ^(a+b); assign s = |(a-b); assign u = &(a+b); reg [3:0] k; always @* if (a+b) k = 1; else k = 2; assign v = k; assign w = {4'b0, (a+b) >> 1} + ((a+b) >> 1); endmodule

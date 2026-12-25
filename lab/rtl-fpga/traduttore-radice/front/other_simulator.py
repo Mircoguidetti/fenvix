@@ -5,7 +5,7 @@
   ICARUS=FOLDER python3 -I other_simulator.py FILE[,FILE]:TOP ...
 ICARUS is where its package has been unpacked (dpkg-deb -x): nothing has to be installed. By itself Icarus starts from x and Verilator from 0, so start_from_zero.c clears what is unknown at the end of time 0.
 Only the bits that Icarus knows are compared. One line for each circuit that is different, or that has not been tried: DIFF (no note says anything), noted (there is some note), after x (no note, but something in the circuit was already x, that is 0 for us: PIANO.md, section 3), unknown (Icarus knows less than half of
-the bits: nothing is proved), norun. A DIFF is something to look at, not yet a mistake: it may be a race, an x that has chosen a branch, or Icarus itself."""
+the bits: nothing is proved), norun. A DIFF is something to look at, not yet a mistake: it may be a race, an x that has chosen a branch, or Icarus itself. Those that have been looked at are in casi/other_known.tsv, each with its reason, and are "expected"; for any other one the exit code is 1."""
 import collections
 import os
 import random
@@ -29,6 +29,7 @@ IVL = os.path.join(ROOT, "usr", "lib", "x86_64-linux-gnu", "ivl")
 TICKS = 80
 LIMIT = 40        # seconds for one circuit
 SEEN = r"[01xz ]+"
+EXPECTED = os.path.join(HERE, "..", "casi", "other_known.tsv")
 
 
 class Clocks:
@@ -118,12 +119,16 @@ def jobs(a):
 def main(a):
     zero = os.environ["FNX_ZERO"] = tempfile.mkdtemp(prefix="other_zero_")
     subprocess.run(["gcc", "-shared", "-fPIC", "-I", os.path.join(ROOT, "usr", "include", "iverilog"), "-o", os.path.join(zero, "start_from_zero.vpi"), os.path.join(HERE, "start_from_zero.c")], check=True)
+    with open(EXPECTED) as h: expected = {x.split("\t")[0] for x in h if not x.startswith("#")}
     count = collections.Counter(); workers = int(a.pop()) if len(a) > {"known": 2, "fuzz": 4}.get(a[0], len(a)) else 4
     with ProcessPoolExecutor(workers) as pool:
-        for name, outcome, text in pool.map(one, jobs(a), chunksize=4):
+        todo = [*jobs(a)]
+        for (_, _, top, *_), (name, outcome, text) in zip(todo, pool.map(one, todo, chunksize=4)):
+            if a[0] == "known": name = f"{name}:{top}"   # a file may have more circuits: FILE:TOP can be given as it is
+            if outcome == "DIFF" and name in expected: outcome = "expected"
             count[outcome] += 1
             if outcome != "same": print(outcome, name, "|", text, flush=True)
-    print("COUNT other simulator", dict(count)); return 1 if count["broken"] or a[0] == "fuzz" and count["DIFF"] else 0   # r_forms has nothing that Icarus gets wrong
+    print("COUNT other simulator", dict(count)); return 1 if count["broken"] or count["DIFF"] or not count["same"] else 0   # nothing the same: Icarus has not run
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

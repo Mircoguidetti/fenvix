@@ -1,0 +1,1 @@
+module t_lc(input clk, input [7:0] d, b, input [6:0] k, output logic [7:0] y); logic [7:0] m, c; always_ff @(posedge clk) begin c = 0; for (int i = 0; i < k; i++) begin case (m) 0: c = c + 1; 8'd3: c = c + 2; default: c = c ^ d; endcase m <= d + i; if (c > 200) break; end y <= c; end endmodule

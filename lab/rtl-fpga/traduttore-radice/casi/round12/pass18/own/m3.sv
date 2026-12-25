@@ -1,0 +1,2 @@
+module m3(input clk, input en, input [3:0] d, output reg y, z); reg dw = 0; always @(posedge clk) dw = ~dw; wire c; assign c = 1'b1; wire a, b; assign b = en | a; assign a = d[0] & b;
+ always @(posedge dw) begin y = $sampled(c); z = $sampled(b); end endmodule

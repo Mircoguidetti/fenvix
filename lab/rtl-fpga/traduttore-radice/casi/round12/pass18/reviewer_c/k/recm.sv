@@ -1,0 +1,1 @@
+module r #(parameter N=8)(input [N-1:0] a, output o); generate if (N==1) assign o = a; else begin wire x,y; r #(N/2) l(a[N/2-1:0], x); r #(N-N/2) h(a[N-1:N/2], y); assign o = x ^ y; end endgenerate endmodule module t(input clk, input [12:0] a, output o); r #(13) u(a,o); endmodule

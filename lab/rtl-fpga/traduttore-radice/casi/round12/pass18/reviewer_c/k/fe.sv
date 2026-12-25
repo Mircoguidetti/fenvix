@@ -1,0 +1,1 @@
+module t(input clk, input [2:0][7:0] a, output logic [7:0] o, output logic [23:0] p); logic [7:0] m [3]; always_comb begin o = 0; foreach (a[i]) begin o ^= a[i]; m[i] = a[i] + i; end foreach (a[i,j]) p[23-(i*8+j)] = a[i][j]; end endmodule

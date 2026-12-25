@@ -1,0 +1,1 @@
+module s11(input clk, input [7:0] a, input signed [3:0] c, input [7:0] b, output [7:0] o); logic signed [3:0] t [2]; assign t[0] = c; assign t[1] = b[3:0]; logic [7:0] m [16]; assign o = m[b[3:0]]; always_ff @(posedge clk) m[t[a[0]]] <= b; endmodule

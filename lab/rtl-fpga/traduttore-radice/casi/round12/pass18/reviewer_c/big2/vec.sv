@@ -1,0 +1,1 @@
+module t(input clk, input we, input [6:0] wa, ra, input [31:0] wd, output logic [31:0] rd, output [4095:0] all); logic [4095:0] v; always_ff @(posedge clk) if (we) v[wa*32 +: 32] <= wd; assign rd = v[ra*32 +: 32]; assign all = v; endmodule

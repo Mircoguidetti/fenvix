@@ -1,0 +1,1 @@
+module t(input clk, input signed [3:0] a, output logic [7:0] x, output logic signed [7:0] y); task automatic k(input signed [3:0] i, output logic [3:0] o, output logic signed [7:0] p); o = i; p = i; endtask always_comb k(a, x, y); endmodule

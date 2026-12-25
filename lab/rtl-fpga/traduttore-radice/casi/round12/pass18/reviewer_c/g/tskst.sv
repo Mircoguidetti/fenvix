@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output reg [3:0] x, output reg [7:0] c); task inc(input [3:0] k); begin c = c + k; if (k[0]) x = c[3:0]; end endtask always @(posedge clk) begin inc(a); inc(a >> 1); end endmodule

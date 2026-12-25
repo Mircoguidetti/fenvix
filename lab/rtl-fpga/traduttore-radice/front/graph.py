@@ -381,6 +381,35 @@ class Graph:
             memo[i] = numbers * (1 << bits) if op == "const" else [OPS[op][2](w, widths, list(x), numbers) for x in zip(*(memo[a] for a in args))]; stack.pop()
         return memo[node]
 
+    def aimed(self, node, goal, mask, r, budget=300):
+        """{leaf: value} chosen, as far as it is easy, so that the bits `mask` of a node are those of goal: from the result back to the leaves, one operand at a time, the others being at random. Nothing says that it is so: who asks has to work it out"""
+        leaves = {i: r.getrandbits(self.width(i)) & r.getrandbits(self.width(i)) for i in sorted(self.support(node))}; todo = [(node, goal, mask)]; compares = {"eq", "ne", "ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge"}
+        while todo and budget:
+            i, goal, mask = todo.pop(); op, w, args, numbers = self.nodes[i]; budget -= 1; goal &= mask
+            if i in leaves: leaves[i] = leaves[i] & ~mask | goal; continue
+            if op == "const" or not mask: continue
+            if op == "extract": todo.append((args[0], goal << numbers[0], mask << numbers[0]))
+            elif op == "concat":
+                at = w
+                for a in args: at -= self.width(a); todo.append((a, goal >> at & ones(self.width(a)), mask >> at & ones(self.width(a))))
+            elif op in ("and", "or"):   # some bits need both of the operands, for the others one is enough
+                x = self.value(args[0]); y = self.value(args[1]); one = r.getrandbits(w) if x is y is None else 0 if y is None else ones(w); need = goal if op == "and" else ~goal
+                todo += [(args[0], goal, mask & (need | one)), (args[1], goal, mask & (need | ~one))]; r.random() < 0.5 and todo.append(todo.pop(-2))
+            elif op == "mux":
+                k = r.choice([k for k in (1, 2) if self.value(args[k]) is None or not (self.value(args[k]) ^ goal) & mask] or [1, 2]); todo += [(args[k], goal, mask), (args[0], int(k == 1), 1)]
+            elif op in compares or op in ("xor", "add", "sub"):
+                k = 0 if self.value(args[0]) is None and (self.value(args[1]) is not None or r.random() < 0.5) else 1; n = self.width(args[k]); x = self.compute(args[1 - k], {}, leaves.__getitem__)
+                if op == "xor": found = goal ^ x
+                elif op == "add": found, mask = goal - x, ones(mask.bit_length())
+                elif op == "sub": found, mask = goal + x if k == 0 else x - goal, ones(mask.bit_length())
+                else:
+                    good = [y for y in (x, x + 1, x - 1, 0, ones(n), 1 << n - 1, r.getrandbits(n), r.getrandbits(n)) if OPS[op][2](1, [n, n], [y & ones(n), x] if k == 0 else [x, y & ones(n)], []) == goal]
+                    if not good: continue
+                    found, mask = r.choice(good), ones(n)
+                todo.append((args[k], found & ones(n), mask))
+            elif op in ("shl", "shru") and (x := self.value(args[1])) is not None and x < w: todo.append((args[0], goal >> x if op == "shl" else goal << x & ones(w), mask >> x if op == "shl" else mask << x & ones(w)))
+        return leaves
+
     def decided(self, node, budget=20000):
         """the node without the choices that the ones around them have already made: c ? x : (c ? y : z) is c ? x : z. As it is if that takes too many steps"""
         memo, left = {}, [budget]

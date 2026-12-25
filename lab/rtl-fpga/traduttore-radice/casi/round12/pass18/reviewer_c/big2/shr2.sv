@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] d, input [7:0] n, output logic [255:0] q); logic [255:0] s [9]; always_comb begin s[0] = d; for (int i=0;i<8;i++) s[i+1] = n[i] ? s[i] >> (1<<i) : s[i]; end assign q = s[8]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input [3:0] b, output [7:0] x,y,z, output u,v); assign x = {a[3:0], b} ^ '1; assign y = a & 'h0f | '1 >> 4; assign z = (a < 'd200) + (a > -'d1); assign u = a == 'hx1; assign v = (a >> 1'b1) == b; endmodule

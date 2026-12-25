@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input signed [2:0] n, output [7:0] x,y, output signed [7:0] z, w); assign x = a << n; assign y = a >> n; assign z = $signed(a) >>> n; assign w = $signed(a) <<< (n-1); endmodule

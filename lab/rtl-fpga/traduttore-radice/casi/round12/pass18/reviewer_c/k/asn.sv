@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input rst, output logic [7:0] o); always_ff @(posedge clk) if (rst) o <= 0; else o <= a; assert property (@(posedge clk) disable iff (rst) a[0] |=> o[0]); cover property (@(posedge clk) a == 3); endmodule

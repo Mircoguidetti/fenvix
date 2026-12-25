@@ -1,0 +1,1 @@
+module t(input clk, input signed [3:0] s, input [1:0] i, input we, output [7:0] x, y, z, w); reg signed [3:0] m [0:3]; always @(posedge clk) if (we) m[i] <= s; assign x = m[i]; assign y = m[i][3:0]; assign z = m[0] * m[1]; assign w = m[2] >>> 1; endmodule

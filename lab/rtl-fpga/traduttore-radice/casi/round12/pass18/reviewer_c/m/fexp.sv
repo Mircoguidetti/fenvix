@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input signed [3:0] s, output [7:0] x, y, z, output [15:0] w); assign x = a ** 2 + s ** 2; assign y = s ** 3; assign z = (a + 1) ** 2 >> 1; assign w = 3 ** a[2:0]; endmodule

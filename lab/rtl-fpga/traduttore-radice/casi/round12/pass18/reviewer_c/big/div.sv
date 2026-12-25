@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, output logic [31:0] q, r); logic [63:0] s; always_comb begin s = {32'b0,a}; for (int i=0;i<32;i++) begin s = s << 1; if (s[63:32] >= b) begin s[63:32] = s[63:32] - b; s[0] = 1; end end end always_ff @(posedge clk) {r,q} <= s; endmodule

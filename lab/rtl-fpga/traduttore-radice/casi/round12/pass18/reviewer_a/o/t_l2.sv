@@ -1,0 +1,1 @@
+module t_l2(input clk, input [7:0] d, b, input [6:0] k, output logic [7:0] y); logic [7:0] m, c; function automatic [7:0] f(input [7:0] x); return x + 1; endfunction always_ff @(posedge clk) begin c = 0; for (int i = 0; i < k; i++) begin c = c + f(m); m <= d + i; end y <= c; end endmodule

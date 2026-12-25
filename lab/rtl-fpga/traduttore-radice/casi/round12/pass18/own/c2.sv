@@ -1,0 +1,1 @@
+module c2(input clk, input signed [7:0] c, input [7:0] b, output [7:0] o); logic [7:0] m [16]; assign o = m[b[3:0]]; always_ff @(posedge clk) begin for (int i = 0; i < 16; i++) m[i] <= b + i; for (int i = 0; i < 4; i++) if (b[0]) m[i * 4 + 3] <= b - i; end endmodule

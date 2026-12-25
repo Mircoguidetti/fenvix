@@ -1,0 +1,1 @@
+module t_k7(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [15:0] d = 0, e = 9; assign o = e / d + 3; endmodule

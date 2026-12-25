@@ -1,0 +1,1 @@
+interface I; logic [3:0] s; task automatic k(input signed [3:0] i, output signed [3:0] o); o = i; endtask modport m(import k); endinterface module u(I.m i, input clk, input signed [3:0] a, output logic [7:0] y); always_ff @(posedge clk) i.k(a, y); endmodule module t(input clk, input signed [3:0] a, output logic [7:0] y); I i(); u x(i, clk, a, y); endmodule

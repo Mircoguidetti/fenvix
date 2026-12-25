@@ -1,0 +1,2 @@
+package P; typedef struct packed { logic v; logic [3:0] op; union packed { logic [7:0] imm; struct packed { logic [3:0] a, b; } r; } u; } ins_t; function automatic ins_t dec(input logic [12:0] x); dec = ins_t'(x); dec.v = ^x; endfunction endpackage
+module t import P::*; (input clk, input [12:0] x, output ins_t o, output logic [7:0] y); ins_t [1:0] p; always_ff @(posedge clk) p <= {p[0], dec(x)}; assign o = p[1]; always_comb case (p[0]) inside {1'b1, 4'h?, 8'h0?}: y = p[0].u.r.b; {1'b?, 4'b1???, 8'h??}: y = p[0].u.imm; default: y = '1; endcase endmodule

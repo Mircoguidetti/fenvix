@@ -1,0 +1,2 @@
+module f #(parameter type T = logic [3:0], parameter int D = 2)(input clk, input T d, output T q); T r [D]; always_ff @(posedge clk) begin r[0] <= d; for (int i=1;i<D;i++) r[i] <= r[i-1]; end assign q = r[D-1]; endmodule
+module t(input clk, input [7:0] a, input signed [5:0] s, output [7:0] o, output [9:0] p); typedef struct packed {logic v; logic [6:0] d;} v_t; f #(.T(v_t), .D(3)) x(clk, a, o); f #(.T(logic signed [5:0])) y(clk, s, p); endmodule

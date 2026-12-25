@@ -1,0 +1,1 @@
+module t(input clk, input signed [15:0] x, output logic signed [39:0] y); localparam int N=128; logic signed [15:0] z [N]; logic signed [39:0] a; always_ff @(posedge clk) begin z[0] <= x; for (int i=1;i<N;i++) z[i] <= z[i-1]; y <= a; end always_comb begin a = 0; for (int i=0;i<N;i++) a += z[i] * (i*37-900); end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, b, output logic [3:0] y); logic [3:0] n [2]; logic [3:0] w [2]; always_ff @(posedge clk) begin n[0] = a; w = n; y <= w[1]; end always_ff @(posedge clk) n[1] <= b; endmodule

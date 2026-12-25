@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, b, input [7:0] d, input [31:0] w, output o, output [7:0] x, y, output [1:0] z, output [7:0] m); assign o = d[a+b]; assign x = d << (a+b); assign y = d >> (a-b); assign z = d[a+b +: 2]; assign m = w[8*(a+b) +: 8]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [15:0] x, output logic [15:0] y); function automatic [15:0] f(input [15:0] i); return i; endfunction assign x = f({<<{a}}); always_ff @(posedge clk) y <= {<<{a}} + 1; endmodule

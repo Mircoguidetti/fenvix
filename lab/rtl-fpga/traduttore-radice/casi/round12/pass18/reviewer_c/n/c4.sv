@@ -1,0 +1,1 @@
+module t(input clk, input signed [30:0] i31s, input signed [5:0] i6s, input [6:0] i7u, input [2:0] i3u, output o, output [5:0] p); assign o = i7u > (i6s << i31s[2:0]); assign p = i6s <<< i31s[0]; endmodule

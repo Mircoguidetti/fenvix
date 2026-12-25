@@ -115,6 +115,7 @@ class Runner:
         self.common = set()   # variables that other processes write too
         self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
         self.against = {}     # {where Verilator, and we with it, do not do what the standard says: places}: see standard.py
+        self.spots = {}         # array -> the elements written with =, on any path; None: one that changes
         self.rewritten = set()   # variables written with = again after the same path had already written them
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
         self.logic = False    # it runs a combinational process
@@ -647,7 +648,9 @@ class Runner:
                 for k in range(s.words()) if split else (v,) if v is not None or first < last else (): self.note(var, *((k * s.width + start, size) if k is not None else (first * s.width, (last - first) * s.width)), later)   # for a latch or a wire the other bits of each element may belong to other processes
             log = st.array_later if later else st.array_now
             if not later: st.bound |= {var}
-            if not later and var in log and var not in self.rewritten and any(v is None or g.value(x.address) in (v, None) for x in log[var]): self.rewritten.add(var)
+            seen = self.spots.setdefault(var, set())
+            if not later and var in log and var not in self.rewritten and (v is None or v in seen or None in seen) and any(v is None or g.value(x.address) in (v, None) for x in log[var]): self.rewritten.add(var)
+            if not later: seen.add(v)
             if later and self.loops: self.unordered.add(var)
             for _, where in self.loops if later and v is not None and all(x["bitp"][0]["type"] == "CONST" for x in walk(n) if x["type"] == "ARRAYSEL") else (): self.turning[where][1].add(var)   # with constant indexes, in the source, a small array is many plain variables for Verilator; otherwise the writes wait in a queue (`chooseScheme` in V3Delayed.cpp)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written

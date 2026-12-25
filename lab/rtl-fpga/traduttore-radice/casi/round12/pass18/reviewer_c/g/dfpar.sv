@@ -1,0 +1,1 @@
+module m(input [3:0] a, output [7:0] o); parameter A = 1; parameter B = A * 2; localparam C = B + A; assign o = a * C; endmodule module t(input clk, input [3:0] a, output [7:0] x, y); m #(.A(3)) u(a, x); m v(a, y); defparam v.B = 9; endmodule

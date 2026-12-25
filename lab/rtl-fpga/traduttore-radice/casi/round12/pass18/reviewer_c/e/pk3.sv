@@ -1,0 +1,1 @@
+module t(input clk, input [4:0] a, input [3:0] w, input [3:0] d, input [7:0] c, output logic [31:0] q); logic [3:0][7:0] m [8]; always @(posedge clk) begin for (int i=0;i<4;i++) if (d[i]) m[a[2:0]-w[2:0]][i] <= c; q <= m[c[2:0]]; end endmodule

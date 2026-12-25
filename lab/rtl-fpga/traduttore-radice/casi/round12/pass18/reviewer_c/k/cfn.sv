@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] o); function automatic int f(input int n); int r; r = 1; while (r * r < n) r++; return r; endfunction localparam K = f(50); logic [K-1:0] s; always_ff @(posedge clk) s <= {s, ^a}; assign o = s; endmodule

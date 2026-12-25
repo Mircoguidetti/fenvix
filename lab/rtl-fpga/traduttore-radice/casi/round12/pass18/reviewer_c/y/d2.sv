@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [15:0] o, output logic [15:0] p); wire [15:0] off = 16'd0; wire [15:0] n = 1000; function automatic [15:0] q(input [15:0] x, y); return x / y + 3; endfunction assign o = q(n, off); assign p = q(n, a | 1); endmodule

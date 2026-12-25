@@ -1,0 +1,1 @@
+module t_k8(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [15:0] d = -1, e = 0; wire signed [15:0] f = d; assign o = e ** f + 3; endmodule

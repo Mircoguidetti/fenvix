@@ -1,0 +1,1 @@
+module rep(input clk, input [1:0] a, b, output reg [3:0] y, z); wire [1:0] n = (a + b) >> 1; always @(posedge clk) begin y = 0; repeat ((a + b) >> 1) y = y + 1; z = 0; repeat (n) z = z + 1; end endmodule

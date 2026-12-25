@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [7:0] o); typedef logic [7:0] tb_t [16]; function automatic tb_t mk(); for (int i=0;i<16;i++) mk[i] = i*i; endfunction localparam tb_t T = mk(); assign o = T[a]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output [7:0] x, y); parameter N = 8; genvar i; generate for (i=N-1; i>=0; i=i-1) begin: G if (i > 0) assign x[i] = a[i] ^ a[i-1]; else assign x[i] = a[i]; assign y[(i+3)%N] = a[i]; end endgenerate endmodule

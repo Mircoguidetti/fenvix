@@ -1,0 +1,1 @@
+module t_1c(input clk, input signed [7:0] a, output logic z); typedef struct packed {logic signed [7:0] v;} S; S s; assign s.v = a; always_comb case (s.v) inside [-10:-1]: z = 1; 8'd20: z = 1; default: z = 0; endcase endmodule

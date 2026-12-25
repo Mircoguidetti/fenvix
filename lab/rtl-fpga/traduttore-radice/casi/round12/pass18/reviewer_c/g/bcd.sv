@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] b, output reg [11:0] d); integer i; always @(b) begin d = 0; for (i=7;i>=0;i=i-1) begin if (d[3:0] >= 5) d[3:0] = d[3:0] + 3; if (d[7:4] >= 5) d[7:4] = d[7:4] + 3; if (d[11:8] >= 5) d[11:8] = d[11:8] + 3; d = {d[10:0], b[i]}; end end endmodule

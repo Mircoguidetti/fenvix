@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [15:0] o, output logic [15:0] p); logic [15:0] d, n; always_ff @(posedge clk) begin d = 0; n = 1000; o <= n / d + 16'd3 + a; p <= n % d + 3; end endmodule

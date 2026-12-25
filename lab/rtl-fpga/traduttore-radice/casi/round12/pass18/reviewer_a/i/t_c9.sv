@@ -1,0 +1,1 @@
+module t_c9(input clk, input signed [7:0] a, b, output logic [1:0] z); localparam logic [7:0] T = 10; localparam M = -100; always_comb unique case (a) inside [M:-1]: z = 1; T: z = 3; default: z = 0; endcase endmodule

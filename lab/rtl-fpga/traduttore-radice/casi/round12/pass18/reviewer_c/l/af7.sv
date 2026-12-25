@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, b, output logic [3:0] y); logic [3:0] n [3], w [3]; always_comb begin n[0] = a; n[2] = n[1] + 1; end assign n[1] = b; always_comb begin w = n; y = w[2]; end endmodule

@@ -1,0 +1,1 @@
+module t_1d(input clk, input signed [7:0] a, output logic z); logic signed [7:0] m [2]; always_comb begin m[0] = a; m[1] = ~a; end always_comb case (m[0]) inside [-10:-1]: z = 1; 8'd20: z = 1; default: z = 0; endcase endmodule

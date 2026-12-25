@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, output logic [31:0] x, output logic [7:0] y0,y1,y2,y3); logic [7:0] y [4]; always_comb begin y = {<<8{a}}; {y0,y1,y2,y3} = {y[0],y[1],y[2],y[3]}; x = {<<8{y}}; end endmodule

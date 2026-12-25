@@ -1,0 +1,1 @@
+interface I; logic v; logic [3:0] d; endinterface module u(I i, input [3:0] a); assign i.d = a; endmodule module t(input clk, input [3:0] a, output logic [3:0] y, output logic z); I i(); u x(i, a); assign y = i.d; assign z = i.v; endmodule

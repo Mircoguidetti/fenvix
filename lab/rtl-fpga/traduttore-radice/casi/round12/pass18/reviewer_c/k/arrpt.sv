@@ -1,0 +1,1 @@
+module m(input [7:0] a [4], input [1:0] i, output [7:0] o [2]); assign o[0] = a[i]; assign o[1] = a[3-i]; endmodule module t(input clk, input [31:0] d, input [1:0] i, output [7:0] x, y); wire [7:0] a [4]; wire [7:0] o [2]; assign a = '{d[7:0], d[15:8], d[23:16], d[31:24]}; m u(a, i, o); assign x = o[0]; assign y = o[1]; endmodule

@@ -1,0 +1,2 @@
+module m4(input clk, input en, input [3:0] d, output reg [3:0] y, output reg z); reg dw = 0; always @(posedge clk) dw = ~dw; wire [3:0] c; assign c = 4'd8; wire a, b; assign b = en | a; assign a = d[0] & b;
+ always @(posedge dw) begin y = $sampled({c[3:1],1'b0}); end reg dx = 0; always @(posedge clk) dx = ~dx; always @(posedge dx) z = $sampled(b); endmodule

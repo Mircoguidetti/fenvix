@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, b, output [7:0] x, y, z, output u, v); assign x = $clog2(a+b); assign y = $countones(a+b); assign z = $signed(a+b) + 8'sd0; assign u = $onehot(a+b); assign v = $onehot0(a-b); endmodule

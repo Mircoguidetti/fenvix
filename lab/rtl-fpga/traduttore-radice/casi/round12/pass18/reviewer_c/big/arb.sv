@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [63:0] r, output logic [63:0] g); logic [5:0] p; always_comb begin g = 0; for (int i=0;i<64;i++) begin automatic int k = (p+i) % 64; if (r[k] && g == 0) g[k] = 1; end end always_ff @(posedge clk) if (rst) p <= 0; else p <= p + |g; endmodule

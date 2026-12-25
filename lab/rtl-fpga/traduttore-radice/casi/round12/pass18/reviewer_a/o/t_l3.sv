@@ -1,0 +1,1 @@
+module t_l3(input clk, input [7:0] d, b, input [6:0] k, output logic [7:0] y); logic [7:0] m, c; task t(input [7:0] x); m <= x; endtask always_ff @(posedge clk) begin c = 0; for (int i = 0; i < k; i++) begin c = c + m; t(d + i); end y <= c; end endmodule

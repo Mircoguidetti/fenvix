@@ -1,0 +1,1 @@
+typedef struct packed {logic signed [7:0] p; logic [7:0] q;} s_t; module t(input clk, input signed [3:0] a, output logic [15:0] y); s_t s; task k(input signed [3:0] i, output signed [3:0] o); o = i; endtask always @(posedge clk) begin k(a, s.p); k(a, s.q); end assign y = s; endmodule

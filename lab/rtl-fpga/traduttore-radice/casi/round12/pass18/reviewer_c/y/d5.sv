@@ -1,0 +1,1 @@
+module t(input clk, input signed [31:0] a, output logic signed [31:0] o [3]); wire signed [31:0] n = -1; wire signed [31:0] k = 32'h80000000; always_comb for (int i=0;i<3;i++) o[i] = (i == 1 ? k : a) / (i == 1 ? n : 32'sd3); endmodule

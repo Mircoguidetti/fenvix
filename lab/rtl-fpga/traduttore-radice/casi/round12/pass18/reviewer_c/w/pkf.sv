@@ -1,0 +1,1 @@
+package P; localparam logic [3:0] K = 4'b1x01; function automatic logic h(input [3:0] a); return a == K; endfunction endpackage module t(input clk, input [3:0] a, output y, output z); assign y = P::h(a); assign z = a == P::K; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input j, k, output reg q, output nq, output reg [3:0] c, output tc); assign nq = !q; always @(posedge clk) case ({j,k}) 2'b01: q <= 0; 2'b10: q <= 1; 2'b11: q <= ~q; endcase assign tc = c == 4'd9; always @(posedge clk) if (tc) c <= 0; else if (q) c <= c + 1'b1; endmodule

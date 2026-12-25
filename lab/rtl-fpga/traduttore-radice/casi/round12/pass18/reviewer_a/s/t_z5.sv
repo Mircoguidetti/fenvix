@@ -1,0 +1,1 @@
+module t_z5(input clk, input [31:0] a, input wr, output logic y); logic hit; initial hit = 1'b1; always @* hit = wr && a[31:12] == 20'h40021 && a[11:0] == 12'h018; always @(posedge clk) y <= hit; endmodule

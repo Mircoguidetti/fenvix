@@ -1,0 +1,1 @@
+module t_k2(input clk, input [7:0] a, output [7:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire [7:0] m = '1; wire [3:0] n = 12; assign o = {a[6:0], m[n]}; endmodule

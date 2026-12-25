@@ -1,0 +1,4 @@
+package pk; typedef enum logic [1:0] {IDLE, RUN, DONE} st_t; typedef struct packed {logic v; logic signed [7:0] d; st_t s;} pkt_t; function automatic logic signed [15:0] sat(input logic signed [15:0] x, input int n); logic signed [15:0] hi; hi = (16'sd1 <<< (n-1)) - 1; if (x > hi) return hi; else if (x < -hi - 1) return -hi - 1; return x; endfunction localparam int N = 4; endpackage
+module t_u2(input clk, input rst_n, input signed [7:0] a, b, output logic ok); import pk::*;
+ pkt_t q [N], r; logic [1:0] w, rd; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin w <= 0; for (int i = 0; i < N; i++) q[i] <= '0; end else begin q[w] <= '{v: a[0], d: b, s: st_t'(a[2:1])}; w <= w + 1'b1; end
+ logic [10:0] m [4]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin m[0] <= 0; m[1] <= 0; m[2] <= 0; m[3] <= 0; end else m[w] <= {a[0], b, a[2:1]}; assign ok = q[a[1:0]] == m[a[1:0]] && (q[0].d < 0) == m[0][9] && (q[1].s == DONE) == (m[1][1:0] == 2); endmodule

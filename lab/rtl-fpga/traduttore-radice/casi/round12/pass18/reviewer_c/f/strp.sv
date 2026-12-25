@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] x, output logic [31:0] y); parameter MODE = "FAST"; localparam [31:0] S = "AB"; generate if (MODE == "FAST") assign x = a + 1; else assign x = a; endgenerate assign y = S; endmodule

@@ -1,0 +1,32 @@
+module t(input clk, input [7:0] a, input [6:0] k, output reg [7:0] y); reg [7:0] q [64];
+ reg [7:0] w0 [64]; always_comb begin w0 = q; w0[0] = a; end
+ reg [7:0] w1 [64]; always_comb begin w1 = w0; w1[1] = a; end
+ reg [7:0] w2 [64]; always_comb begin w2 = w1; w2[2] = a; end
+ reg [7:0] w3 [64]; always_comb begin w3 = w2; w3[3] = a; end
+ reg [7:0] w4 [64]; always_comb begin w4 = w3; w4[4] = a; end
+ reg [7:0] w5 [64]; always_comb begin w5 = w4; w5[5] = a; end
+ reg [7:0] w6 [64]; always_comb begin w6 = w5; w6[6] = a; end
+ reg [7:0] w7 [64]; always_comb begin w7 = w6; w7[7] = a; end
+ reg [7:0] w8 [64]; always_comb begin w8 = w7; w8[8] = a; end
+ reg [7:0] w9 [64]; always_comb begin w9 = w8; w9[9] = a; end
+ reg [7:0] w10 [64]; always_comb begin w10 = w9; w10[10] = a; end
+ reg [7:0] w11 [64]; always_comb begin w11 = w10; w11[11] = a; end
+ reg [7:0] w12 [64]; always_comb begin w12 = w11; w12[12] = a; end
+ reg [7:0] w13 [64]; always_comb begin w13 = w12; w13[13] = a; end
+ reg [7:0] w14 [64]; always_comb begin w14 = w13; w14[14] = a; end
+ reg [7:0] w15 [64]; always_comb begin w15 = w14; w15[15] = a; end
+ reg [7:0] w16 [64]; always_comb begin w16 = w15; w16[16] = a; end
+ reg [7:0] w17 [64]; always_comb begin w17 = w16; w17[17] = a; end
+ reg [7:0] w18 [64]; always_comb begin w18 = w17; w18[18] = a; end
+ reg [7:0] w19 [64]; always_comb begin w19 = w18; w19[19] = a; end
+ reg [7:0] w20 [64]; always_comb begin w20 = w19; w20[20] = a; end
+ reg [7:0] w21 [64]; always_comb begin w21 = w20; w21[21] = a; end
+ reg [7:0] w22 [64]; always_comb begin w22 = w21; w22[22] = a; end
+ reg [7:0] w23 [64]; always_comb begin w23 = w22; w23[23] = a; end
+ reg [7:0] w24 [64]; always_comb begin w24 = w23; w24[24] = a; end
+ reg [7:0] w25 [64]; always_comb begin w25 = w24; w25[25] = a; end
+ reg [7:0] w26 [64]; always_comb begin w26 = w25; w26[26] = a; end
+ reg [7:0] w27 [64]; always_comb begin w27 = w26; w27[27] = a; end
+ reg [7:0] w28 [64]; always_comb begin w28 = w27; w28[28] = a; end
+ reg [7:0] w29 [64]; always_comb begin w29 = w28; w29[29] = a; end
+ always_ff @(posedge clk) begin q <= w29; y <= q[k%64]; end endmodule
