@@ -23,6 +23,7 @@ module tb;
     if (what == "index_note") got = uvm_hdl_deposit("tb.three.wp", v);
     else if (what == "index_note_once") begin void'(uvm_hdl_deposit("tb.three.wp", v)); got = uvm_hdl_deposit("tb.three.wp", v); end
     else if (what == "index_note_other") begin void'(uvm_hdl_deposit("tb.three.wp", v)); got = uvm_hdl_deposit("tb.three.np", v); end
+    else if (what == "index_note_many") got = uvm_hdl_deposit("tb.three.ap", v);
     else if (what == "vector_note") begin v = 9; got = uvm_hdl_deposit("tb.four.idx", v); end
     else if (what == "none") got = uvm_hdl_deposit("tb.dut.r", v);
     else if (what == "unknown") got = uvm_hdl_deposit("tb.dut.nothing", v);

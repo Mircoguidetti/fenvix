@@ -13,6 +13,8 @@ module on_logic #(parameter W = 1) (input clk, input [W-1:0] y, input even);    
   final $display("%m W %0d", W);
 endmodule
 module a__check(input clk, input [7:0] q); only__ports: assert property (@(posedge clk) q != 8'h12) else $display("%0t %m", $time); endmodule
+package helps; function automatic logic odd(input [7:0] x); return ^x; endfunction endpackage
+module calls(input clk, input [7:0] x); parity: assert property (@(posedge clk) helps::odd(x) || x != 8'h12); endmodule
 module looks(input clk, input [7:0] x); inner: assert property (@(posedge clk) x != 8'h12) else $display("%0t x", $time); endmodule
 module upward(input clk); up: assert property (@(posedge clk) chip.a != 8'h13) else $display("%0t up", $time); endmodule
 module limit #(parameter LIM = 1) (input clk, input [7:0] q); below: assert property (@(posedge clk) q <= LIM); endmodule
@@ -37,6 +39,7 @@ bind chip a__check many [1:0] (.clk(clk), .q({q, d}));
 bind chip star_limit star_parameter(.*), \an.escaped (.*);
 /* bind chip on_ports commented(.*); */
 // from here on all of them look inside the chip
+bind chip calls only_caller(.clk(clk), .x(a));
 bind chip looks a_register(.clk(clk), .x(a));
 bind chip looks #() mixed(clk, q ^ a);
 bind sub looks sub_port(.clk(clk), .x(r));

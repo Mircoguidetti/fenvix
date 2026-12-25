@@ -178,13 +178,21 @@ class Bench:
                 for g, n, _c in [self.place(x)] if g == f and line <= n <= last}
 
     def own(self):
-        """what the bench is made of, instance by instance, without the chip, the places in the text and what is empty"""
+        """what the bench is made of, instance by instance, without the chip, the functions, the places in the text and what is empty"""
         def shape(n):
-            got = [x for x in map(shape, children(n)) if x]
-            if n.get('type') in ('GENBLOCK', 'BEGIN') and not got:
-                return None
-            below = self.modules.get(n.get('modp')) if n.get('type') == 'CELL' else None
-            return (n.get('type'), n.get('name'), n.get('edgeType'), *got, *([shape(below)] if below and below['addr'] not in self.chip else []))
+            got, todo = [], [n]             # an opening with what the node is, its nodes, and a closing (None)
+            while todo:
+                x = todo.pop()
+                if x is None:
+                    if got[-1] and got[-1][0] in ('GENBLOCK', 'BEGIN'):
+                        got.pop()
+                    else:
+                        got.append(None)
+                elif x.get('type') not in ('FUNC', 'TASK'):         # Verilator drops the ones that only a bind called
+                    got.append((x.get('type'), x.get('name'), x.get('edgeType')))
+                    below = self.modules.get(x.get('modp')) if x.get('type') == 'CELL' else None
+                    todo += [None, *children(x), *([below] if below and below['addr'] not in self.chip else [])]
+            return got
         return [shape(m) for m in self.modules.values() if m['type'] == 'PACKAGE' and m['origName'] != '__Vconstpool' or m.get('level') == 1]
 
     def still_there(self):

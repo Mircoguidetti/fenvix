@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 G1 = os.path.join(HERE, '..', 'g1-g2')
 UNTOUCHED = '7', '8'
 NOT_THERE = 'not a register or a memory of the engine'
-WARNINGS = {'index_note': 1, 'index_note_once': 1, 'index_note_other': 2, 'vector_note': 1}
+WARNINGS = {'index_note': 1, 'index_note_once': 1, 'index_note_other': 2, 'vector_note': 1, 'index_note_many': 1}
 ROWS = [
     ('none', None, 1, ('29', '2a')),
     ('unknown', NOT_THERE, 0, UNTOUCHED), ('unknown_read', NOT_THERE, 0, UNTOUCHED), ('unknown_check', None, 0, UNTOUCHED),
@@ -44,7 +44,7 @@ ROWS = [
     ('edge_read', '6\n', 1, UNTOUCHED), ('edge_read_after', '6\n', 1, UNTOUCHED), ('edge_same_instant', 'at the same instant as a rising edge of clk', None, None),
     ('edge_later', None, 1, ('28', '29')), ('edge_falling', None, 1, ('29', '2a')), ('at_update', None, 1, ('28', '29')),
     ('index_note', 'the index of the memory m depends on this register', 1, UNTOUCHED), ('index_note_once', 'the index of the memory m', 1, UNTOUCHED),
-    ('index_note_other', 'the index of the memory n depends on this register', 1, UNTOUCHED), ('vector_note', 'array di 3 elementi', 1, UNTOUCHED),
+    ('index_note_other', 'the index of the memory n depends on this register', 1, UNTOUCHED), ('index_note_many', 'the index of the memory a9 depends on this register', 1, UNTOUCHED), ('vector_note', 'array di 3 elementi', 1, UNTOUCHED),
 ]
 
 

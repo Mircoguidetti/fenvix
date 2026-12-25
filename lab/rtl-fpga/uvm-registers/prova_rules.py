@@ -119,7 +119,7 @@ def main():
     with ProcessPoolExecutor(4) as pool:
         jobs = [pool.submit(cannot, c, w) for c, w in {**pico, **CASES}.items()]
         jobs += [pool.submit(early, c, n, w, work) for (c, n), w in EARLY.items()]
-        jobs += [pool.submit(behind_an_index, c, w) for c, w in (('rules/wide.v', ({'wp': 'm', 'np': 'n'}, 0)), ('rules/vector.sv', ({}, 3)),
+        jobs += [pool.submit(behind_an_index, c, w) for c, w in (('rules/wide.v', ({'wp': 'm', 'np': 'n', 'ap': 'a0 a1 a10 a11 a2 a3 a4 a5 a6 a7 a8 a9'}, 0)), ('rules/vector.sv', ({}, 3)),
                                                                     ('dev.v', ({'p': 'm'}, 0)), ('c1.v', ({}, 0)))]
         jobs += [pool.submit(with_equals, c, w) for c, w in (('blocking.v', BLOCKING), ('dev.v', set()))]
         jobs.append(pool.submit(with_names, 'blocking.v', NAMES))

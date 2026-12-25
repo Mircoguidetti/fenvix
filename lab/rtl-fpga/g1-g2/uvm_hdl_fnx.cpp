@@ -4,7 +4,7 @@
 // Compile it with uvm_dpi_fnx.cpp (the rest of UVM's C code) and fnx_uvm.sv, which tells how long the bench's buffer is.
 #include "guscio_comune.h"
 
-#include <cstdio>
+#include <string>
 
 // UVM exports it (uvm_dpi.svh). Not weak: with a large bench the linker would leave it out, and the message would not count
 extern "C" void m__uvm_report_dpi(int severity, const char *id, const char *message, int verbosity, const char *file, int line);
@@ -15,9 +15,7 @@ int g_limit = 0;                        // $bits(uvm_hdl_data_t), from fnx_uvm.s
 struct Linked { Linked() { fnxg_hdl_linked(); } } g_linked;
 
 void report(int severity, const char *what, const char *why) {
-    char text[2048];
-    snprintf(text, sizeof text, "%s: %s", what, why);
-    m__uvm_report_dpi(severity, "FNX/HDL", text, 0, "uvm_hdl_fnx.cpp", 0);     // UVM_NONE
+    m__uvm_report_dpi(severity, "FNX/HDL", (std::string(what) + ": " + why).c_str(), 0, "uvm_hdl_fnx.cpp", 0);     // UVM_NONE
 }
 
 int go(int what, const char *name, const char *path, svLogicVecVal *value) {
