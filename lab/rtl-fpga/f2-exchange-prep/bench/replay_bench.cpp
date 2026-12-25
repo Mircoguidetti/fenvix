@@ -45,6 +45,7 @@ struct RealCores {                         // the name that cores_sdk.h expects
     x.reset(new Vcores_top);                 // after the seed: the registers without a reset start at random
 #ifdef F2X_STUCK
     { auto &h = x->__PVT__f2x_stuck->held; for (int i = 0; i < 1024; i++) for (int k = 0; k < 32; k++) h[i][k] = 0; for (auto &b : held.bits) h[b.first][b.second / 32] |= 1u << b.second % 32; x->__PVT__f2x_stuck->tell = held.tell; }
+    strict = false;                          // from the first cycle: r_how comes after it, and a real machine has no referee
 #endif
     for (auto &b : mem.m) b = (uint8_t)rng.g();
     mem.zone_of.assign(9, ~0ull);            // no ring yet: a write now goes nowhere

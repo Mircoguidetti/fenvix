@@ -1,0 +1,99 @@
+ok    mixed_platform.h in C11
+ok    peers.h in C11
+ok    replay.h in C11
+ok    mixed_platform.h in C++17
+ok    peers.h in C++17
+ok    replay.h in C++17
+ok    12 shell scripts: syntax
+ok    the cost, computed in two ways: tetto: 1345 min, 45.2341 $ = 50.84 EUR con IVA
+ok    the test on real huge pages builds (it runs only on GitHub Actions)
+      [lint: 1 s]
+ok    the AWS commands and the brakes on the fake AWS: 25 tests, 0 failed
+      [aws: 242 s]
+ok    the platform with one listed FPGA and 1-7 fakes on the fake SDK, 14 cases, with ASan and UBSan
+      [platform: 31 s]
+ok    1 real and 1-7 fakes, the exchange module alone, random: 240 runs, 0 failed, 88995 lots, 86789 credits, 226837 rereads
+ok    the same, 10 cases of faults and registers
+ok    1 real and 1-7 fakes, the exchange module alone, counters about to wrap, random: 240 runs, 0 failed, 88995 lots, 86789 credits, 226837 rereads
+ok    the same, 10 cases of faults and registers
+ok    1 real and 1-7 fakes, through exchange_shell, random: 240 runs, 0 failed, 88758 lots, 86231 credits, 266523 rereads
+ok    the same, 10 cases of faults and registers
+ok    1 real and 1-7 fakes, through exchange_shell, counters about to wrap, random: 240 runs, 0 failed, 88758 lots, 86231 credits, 266523 rereads
+ok    the same, 10 cases of faults and registers
+      [peers: 89 s]
+ok    recorded and played again: matrix circuit 1 2: circuit 1, 2 FPGAs, 30 Vcycles, 300 lots in 4524 bytes; 327913 cycles, 0 rereads
+ok    recorded and played again: matrix dense 3 3: dense 3, 3 FPGAs, 30 Vcycles, 570 lots in 8820 bytes; 884330 cycles, 3487 rereads
+ok    recorded and played again: matrix long 0 2: long 0, 2 FPGAs, 12 Vcycles, 84 lots in 130536 bytes; 744636 cycles, 189492 rereads
+ok    recorded and played again: matrix many 0 8: many 0, 8 FPGAs, 20 Vcycles, 9280 lots in 141056 bytes; 2161557 cycles, 4285512 rereads
+ok    recorded and played again: sizes: the recorded programs reach the sizes wanted
+ok    recorded and played again: faults 3 3: 3 FPGAs: wrong CRC, old session, bell before the lot, lost credit, slow fake FPGA (it only takes longer), another run number, not loaded again, one bit changed in a lot sent, one bit changed in a lot received
+ok    recorded and played again: halfway 3 3: 3 FPGAs, 6 times turned off and 6 times killed halfway
+ok    recorded and played again: broken 1 4 0: the right circuit: seen 0 of 8
+ok    recorded and played again: broken 1 4 1: sends without credits: seen 8 of 8   round 0 (run 1), replay: lot 31 for FPGA 2, Vcycle 4: 5 copies without a credit, 4 allowed | register 4 of the real one: 0
+ok    recorded and played again: broken 22 2 3: does not wait for the lots: seen 4 of 4   round 1 (run 2), check: see the board | cycle 53679: state at 0x5c4: machine 7f4, model 55c | register 4 of the real one: 0
+ok    recorded and played again: stuck: the bits held at 0: known cuts, widths, lists
+ok    recorded and played again: matrix circuit 3 2: circuit 3, 2 FPGAs, 30 Vcycles, 270 lots in 4260 bytes; 547720 cycles, 0 rereads
+ok    recorded and played again: matrix dense 0 2: dense 0, 2 FPGAs, 30 Vcycles, 270 lots in 4020 bytes; 456039 cycles, 284716 rereads
+ok    recorded and played again: matrix dense 1 4: dense 1, 4 FPGAs, 30 Vcycles, 1080 lots in 16728 bytes; 767718 cycles, 320449 rereads
+ok    recorded and played again: matrix dense 7 5: dense 7, 5 FPGAs, 30 Vcycles, 1620 lots in 26100 bytes; 1178399 cycles, 46401 rereads
+ok    recorded and played again: matrix dense 5 6: dense 5, 6 FPGAs, 30 Vcycles, 1890 lots in 31176 bytes; 1577388 cycles, 487249 rereads
+ok    recorded and played again: matrix dense 9 7: dense 9, 7 FPGAs, 30 Vcycles, 2760 lots in 44412 bytes; 1688209 cycles, 140827 rereads
+ok    recorded and played again: matrix dense 4 8: dense 4, 8 FPGAs, 1 Vcycles, 152 lots in 4776 bytes; 722897 cycles, 7571 rereads
+ok    recorded and played again: matrix dense 6 8: dense 6, 8 FPGAs, 30 Vcycles, 3090 lots in 48096 bytes; 1672076 cycles, 12413 rereads
+ok    recorded and played again: faults 5 6: 6 FPGAs: wrong CRC, old session, bell before the lot, lost credit, slow fake FPGA (it only takes longer), another run number, not loaded again, one bit changed in a lot sent, one bit changed in a lot received
+ok    recorded and played again: halfway 5 6: 6 FPGAs, 6 times turned off and 6 times killed halfway
+ok    recorded and played again: broken 32 3 0: the right circuit: seen 0 of 6
+ok    recorded and played again: broken 32 3 4: does not wait for the stop lot: seen 4 of 6   round 0 (run 1), replay: lot 7 for FPGA 2, Vcycle 2: not in the recording | register 4 of the real one: 0
+ok    recorded and played again: broken 32 3 5: ends without its last lots: seen 6 of 6   round 1 (run 2), check: see the board | cycle 35985: state at 0xc206a: machine 15fa, model fffd | register 4 of the real one: 0
+ok    recorded and played again: broken 32 3 6: does not look at the stop word: seen 6 of 6   round 0 (run 1), replay: lot 7 for FPGA 2, Vcycle 2: not in the recording | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 2: one copy more than the credits: seen 8 of 8   round 0 (run 1), replay: lot 31 for FPGA 2, Vcycle 4: 5 copies without a credit, 4 allowed | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 3: does not wait for the lots: seen 8 of 8   round 0 (run 1), replay: lot 13 for FPGA 1, Vcycle 0, word 0: 0x0080, the recording has 0x0081 | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 7: a lot before its turn is used at once: seen 8 of 8   round 0 (run 1), replay: lot 13 for FPGA 1, Vcycle 1, word 0: 0x0081, the recording has 0x0083 | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 8: lots before the start are thrown away: seen 8 of 8   round 1 (run 2), replay: nothing moves: FPGA 1 waits for 2 of 2 lots of Vcycle 0; FPGA 2 waits for 2 of 2 lots of Vcycle 0; FPGA 3 waits for 1 of 1 lo
+ok    recorded and played again: broken 1 4 9: two credits for a lot: seen 8 of 8   round 0 (run 1), replay: FPGA 2 got one credit too many for lot 20 | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 10: the credit before the lot is used: seen 0 of 8   the program never gets there: the place is read long before the next copy can come
+ok    recorded and played again: broken 1 4 11: the bell tells one line too many: seen 8 of 8   round 0 (run 1), replay: error 1 of the host part (fnxs_host.h) | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 12: does not look at the CRC: seen 8 of 8   round 0 (run 1), replay: the real FPGA has taken a message of FPGA 1 that is not right (CRC) | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 13: does not look at the session: seen 8 of 8   round 2 (run 3), replay: the real FPGA has taken a message of FPGA 2 that is not right (session) | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 15: does not look at the position: seen 8 of 8   round 4 (run 5), replay: the real FPGA has taken a message of FPGA 3 that is not right (position) | register 4 of the real one: 0
+ok    recorded and played again: broken 1 4 16: does not look at the room in the ring: seen 0 of 8   the program never gets there: the lots in flight take 24 lines at most, the ring has 2048
+ok    recorded and played again: broken early 2 0: the right circuit: seen 0 of 4
+ok    recorded and played again: broken early 2 14: the state opens one Vcycle early: seen 4 of 4   round 1 (run 2), check: see the board | cycle 272995: state at 0xb: machine 131c1, model 8d03 | register 4 of the real one: 0
+ok    recorded and played again: broken 22 2 12: does not look at the CRC: seen 2 of 4   round 0 (run 1), replay: the real FPGA has taken a message of FPGA 1 that is not right (CRC) | register 4 of the real one: 0
+ok    recorded and played again: broken 32 3 12: does not look at the CRC: seen 6 of 6   round 0 (run 1), replay: the real FPGA has taken a message of FPGA 1 that is not right (CRC) | register 4 of the real one: 0
+ok    recorded and played again: broken 22 2 0: the right circuit: seen 0 of 4
+ok    recorded and played again: broken 22 2 1: sends without credits: seen 4 of 4   round 0 (run 1), replay: lot 4 for the host, Vcycle 2: 3 copies without a credit, 2 allowed | register 4 of the real one: 0
+ok    recorded and played again: broken 3 3 0: the right circuit: seen 0 of 6
+ok    recorded and played again: broken 3 3 1: sends without credits: seen 6 of 6   round 0 (run 1), replay: lot 1 for FPGA 2, Vcycle 1: 2 copies without a credit, 1 allowed | register 4 of the real one: 0
+ok    recorded and played again: broken 3 3 3: does not wait for the lots: seen 6 of 6   round 2 (run 3), check: see the board | cycle 250922: state at 0x79c: machine 68d5, model d55b | register 4 of the real one: 0
+ok    recorded and played again: broken 5 6 0: the right circuit: seen 0 of 12
+ok    recorded and played again: broken 5 6 1: sends without credits: seen 12 of 12   round 0 (run 1), replay: lot 33 for FPGA 2, Vcycle 3: 4 copies without a credit, 3 allowed | register 4 of the real one: 0
+ok    recorded and played again: broken 5 6 3: does not wait for the lots: seen 12 of 12   round 5 (run 6), check: see the board | cycle 183893: state at 0x100212: machine 6800, model 975c | register 4 of the real one: 0
+ok    recorded and played again: matrix stop 0 2: stop 0, 2 FPGAs, 300 Vcycles, 1807 lots in 668118 bytes; 2562214 cycles, 1843805 rereads
+ok    recorded and played again: far: 16 bits of the position: stopped at round 156; the right circuit goes on for 200
+ok    recorded and played again: broken stop 2 0: the right circuit: seen 0 of 4
+ok    recorded and played again: broken many 8 0: the right circuit: seen 0 of 16
+ok    recorded and played again: matrix pauses 0 2: pauses 0, 2 FPGAs, 30 Vcycles, 750 lots in 11100 bytes; 316472 cycles, 37821 rereads
+ok    recorded and played again: matrix code 0 2: code 0, 2 FPGAs, 6 Vcycles, 30 lots in 540 bytes; 415939 cycles, 54085 rereads
+ok    recorded and played again: matrix host 0 8: host 0, 8 FPGAs, 10 Vcycles, 5200 lots in 85280 bytes; 1043935 cycles, 272583 rereads
+ok    recorded and played again: matrix l-lines 0 2: l-lines 0, 2 FPGAs, 5 Vcycles, 10 lots in 163368 bytes; 124105 cycles, 22 rereads
+ok    recorded and played again: matrix l-tables 0 2: l-tables 0, 2 FPGAs, 5 Vcycles, 65 lots in 61092 bytes; 197399 cycles, 85 rereads
+ok    recorded and played again: matrix l-lots 0 2: l-lots 0, 2 FPGAs, 16 Vcycles, 2048 lots in 31744 bytes; 410508 cycles, 116207 rereads
+ok    recorded and played again: matrix l-outputs 0 2: l-outputs 0, 2 FPGAs, 16 Vcycles, 1024 lots in 15872 bytes; 107018 cycles, 447 rereads
+ok    recorded and played again: matrix l-first 0 2: l-first 0, 2 FPGAs, 8 Vcycles, 96 lots in 16800 bytes; 89604 cycles, 103 rereads
+ok    recorded and played again: matrix l-queue 0 2: l-queue 0, 2 FPGAs, 8 Vcycles, 32 lots in 14400 bytes; 97308 cycles, 37 rereads
+ok    recorded and played again: matrix l-agenda 0 2: l-agenda 0, 2 FPGAs, 6 Vcycles, 12 lots in 216 bytes; 327566 cycles, 18070 rereads
+ok    recorded and played again: matrix l-long 0 2: l-long 0, 2 FPGAs, 4 Vcycles, 48 lots in 1032 bytes; 2674522 cycles, 50267 rereads
+ok    recorded and played again: matrix l-code 0 2: l-code 0, 2 FPGAs, 4 Vcycles, 4 lots in 96 bytes; 57112 cycles, 5 rereads
+ok    recorded and played again: matrix l-index 0 2: l-index 0, 2 FPGAs, 8 Vcycles, 8 lots in 168 bytes; 46404 cycles, 2 rereads
+ok    recorded and played again: matrix l-period 0 2: l-period 0, 2 FPGAs, 3 Vcycles, 3 lots in 78 bytes; 343537 cycles, 1 rereads
+ok    recorded and played again: broken pauses 2 0: the right circuit: seen 0 of 4
+ok    recorded and played again: broken pauses 2 17: the pause lasts one cycle: seen 2 of 4   round 0 (run 1), check: see the board | cycle 26468: error set in the machine | register 4 of the real one: 0
+ok    recorded and played again: broken early 2 18: does not look at the CRC of the credits alone: seen 4 of 4   round 18 (run 19), replay: the real FPGA has taken a message of FPGA 1 that is not right (CRC) | register 4 of the real one: 0
+ok    recorded and played again: broken long 2 0: the right circuit: seen 0 of 4
+ok    recorded and played again: long 3 3 200: 200 rounds in a row of 30 Vcycles, 3 FPGAs: 6000 Vcycles, 3071589 clock cycles, 42000 lots checked and 24000 sent, 0 rereads; recording of 8820 bytes in memory
+ok    recorded and played again: long 5 6 150: 150 rounds in a row of 30 Vcycles, 6 FPGAs: 4500 Vcycles, 1315442 clock cycles, 40500 lots checked and 45000 sent, 0 rereads; recording of 31176 bytes in memory
+      [replay: 1233 s]
+ok    one error of AWS at every call of every command, before and after it takes effect: 214 tests, 0 failed
+      [sweep: 629 s]
+ALL PASSED in 2225 s with 3 processes

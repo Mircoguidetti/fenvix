@@ -118,7 +118,12 @@ def worker(i):
 
         def stopped(real, rounds):
             rounds = min(rounds, cf.ROUNDS.get(kind, rounds))
-            p = rr.Replay(rec, real, 100 * seed + 2 * real, every=1, broken='held', turn_on=False)
+            try:
+                p = rr.Replay(rec, real, 100 * seed + 2 * real, every=1, broken='held', turn_on=False)
+            except rr.Difference as e:
+                if 'host port: no answer' in str(e):                              # the cores cannot be loaded. Any other reason is ours, not of the circuit
+                    return True
+                raise
             p.how('no referee', 0, 0, 1)
             try:
                 p.start()
@@ -294,11 +299,12 @@ def parsed(lines):
 
 
 KNOWN = [('code', 1, 'fnx4_passo.sv voce', 12, True), ('code', 0, 'fnx4_core.sv plen', 11, True), ('host', 1, 'fnx4_raccolta.sv d_capo[]', 17, True), ('early', 0, 'fnx4_passo.sv n_corsa', 8, True),
-         ('many', 0, 'fnxs_receive.sv tail[]', 3, True), ('long', 0, 'exchange_skid.sv w.m_data', 300, True), ('early', 0, 'fnx4_passo.sv n_corsa', 9, False), ('code', 0, 'fnx4_raccolta.sv d_capo[]', 17, False)]
+         ('many', 0, 'fnxs_receive.sv tail[]', 3, True), ('long', 0, 'exchange_skid.sv w.m_data', 300, True), ('early', 0, 'fnx4_passo.sv n_corsa', 9, False), ('code', 0, 'fnx4_raccolta.sv d_capo[]', 17, False),
+         ('early', 0, 'exchange_skid.sv r.s_ready', 0, True), ('early', 0, 'exchange_skid.sv b.s_ready', 0, True), ('early', 0, 'fnx4_macchina.sv {h_ack,b_ack,a_ack}', 2, True)]
 
 
 def check():
-    """the reviews found the first four by hand (in circuit_faults.py they are cuts written one by one); the last two can only be right"""
+    """the reviews found the first four by hand (in circuit_faults.py they are cuts written one by one); the two that are not seen can only be right; the last three stop the circuit before the replay begins"""
     import circuit_faults as cf
     at = {k: next(i for i, x in enumerate(cf.PROGRAMS) if x[0] == k) for k, *_ in KNOWN}
     number = {v: k for k, v in names()[0].items()}
