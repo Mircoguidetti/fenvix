@@ -87,7 +87,7 @@ Consiglio: arrivare presto a un chip piccolo con 2 FPGA, scadenze 0, che gira su
 
 **Codice da riusare**
 - `quota-scambio/scambio.py` ha `F = 8` fisso, e `rete.py` L = 14. Con 2 FPGA si ferma (`IndexError`). Mettere `scambio.F = 2` da fuori non basta: va cambiato anche il valore di serie `quali=range(F)` di `calendari`. La cartella non si modifica: o si cambiano tutti e due da fuori, o si copiano le funzioni che servono nel compilatore.
-- La sua libreria `lista.cpp` va compilata a parte e indicata con `QUOTA_LISTA` (`quota-scambio/LEGGIMI.md`).
+- La sua libreria `lista.cpp` va compilata a parte e indicata con `QUOTA_LISTA` (i comandi sono in `quota-scambio/tutto.sh`, righe 8-9).
 
 **Prove**
 - **Guasti e `mutants.txt` contengono il testo esatto delle righe di codice.** Cambiata una riga, il guasto non entra più e va riscritto. Va fatto subito, non alla fine.
