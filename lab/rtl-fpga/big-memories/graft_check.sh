@@ -36,7 +36,7 @@ echo "== 2. the running branches, joined with 1"
 conflicts() { git checkout -q --detach "$1" && { g merge -q -m check "$2" > /dev/null 2>&1 || { git diff --name-only --diff-filter=U; git merge --abort; }; }; }
 for b in $BRANCHES; do
   before=$(conflicts "${b#*:}" "$images" | sort) after=$(conflicts "${b#*:}" "$mine" | sort)
-  new=$(comm -13 <(echo "$before") <(echo "$after") | tr '\n' ' ')
+  new=$(comm -13 <(echo "$before") <(echo "$after") | tr '\n' ' '); [ -z "${new// }" ] || bad=1
   echo "${b%%:*}: $([ -z "${new// }" ] && echo "joins, nothing new in conflict" || echo "in conflict because of these changes: $new")$([ -n "$before" ] && echo " (already with memory-images alone: $(echo "$before" | xargs -n1 basename | tr '\n' ' '))")"
 done
 exit $bad

@@ -102,6 +102,8 @@ def main():
             wrong = y[0] != 0 and x[0] == 0
             bad += wrong
             print('BAD' if wrong else 'OK ' if y[0] == 0 else 'fails in both', '/'.join(t), f'{x[2]} s, {y[2]} s:', y[1], *([f'(before: {x[0]}, {x[1]}; now {y[0]})'] if y[0] else []), flush=True)
+    if not tests:
+        sys.exit('no test has that name')
     print(f'part {a.part}: {len(tests)} tests, {bad} that have stopped passing')
     return bool(bad)
 

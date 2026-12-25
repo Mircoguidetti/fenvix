@@ -32,7 +32,7 @@ compiled program it is still one memory, with `banco` and `pezzi` in the place o
 Each program says at its top what it does and exits with 1 if something is wrong. `github/run.sh` runs the long ones on a free machine.
 
 ## When a patch is grafted
-1. First the changes of `memory-images`, from its `ported/`: 1, 2 and 3 are already on the common branch (df35b2e0), 4, 5 and 6 are its graft B. Then `graft_check.sh` with the commits of the day (COMMON, IMAGES, BRANCHES): it says what does not fit.
+1. First the changes of `memory-images`, from its `ported/`: 1, 2 and 3 are already on the common branch (df35b2e0), 4, 5, 6 and `host-v4.patch` are its graft B (its `PASSAGGIO.md`). Then `graft_check.sh` with the commits of the day (COMMON, IMAGES, BRANCHES): it says what does not fit.
 2. On the compiler with batches, which is now on the common branch (73e28dc2), change 2 does not fit in `compila4.py` and `fronte.py`: `ported/2-compiler.patch` is the same change written again for it (and `ported/1-rule-contracts.patch` is change 1 with its sentence in the `ISA.md` of today: the other four are those of `patches/`). There
    `fits` and `spread_memories` count the pieces and not the whole memory. `graft_check.sh` leaves that tree in SCRATCH/today, and the same without these changes in SCRATCH/before:
    `verilog.py` runs on it with the WORK of the tree above (`v4`, `p2`, `lane`: they start from the translated circuit), and so do `small.py`, `every_test.py` and `owners_faults.py`.
@@ -57,7 +57,7 @@ chip and not in the program. The whole program runs. The readers of before these
 ## Files
 | File | What it is |
 | --- | --- |
-| `patches/`, `ported/` | the changes; the one written again for the compiler with batches |
+| `patches/`, `ported/` | the changes; the two written again for the common branch of today, and the new lines for the faults of `memory-images` |
 | `circuits/` | one circuit for each form; the first line says why it is there |
 | `shapes.py` | cores, reads and messages of the two ways of cutting, counted twice |
 | `speed.json` | the numbers of the slowdown, all the seeds |

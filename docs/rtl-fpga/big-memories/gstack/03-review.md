@@ -12,6 +12,9 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 3 | revisore esterno C | 0 / 0 / 3 / 3 | **pulito**; corretti tutti |
 | 4 | revisore esterno D | 0 / 0 / 1 / 2 | **pulito**; corretti tutti |
 | 5 | revisore esterno E | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
+| 6 | revisore esterno F | 0 / 0 / 1 / 1 | **pulito**; corretti tutti |
+| 7 | revisore esterno G | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
+@LAST@
 
 Nessun giro ha trovato un valore sbagliato.
 
@@ -69,3 +72,18 @@ I giri 4 e 5 hanno trovato solo elenchi di prove incompleti, niente nel codice d
 
 **Trovato dalle prove dopo il giro 5:** `guasti_v4.py`, il programma che toglie i controlli del modello v4 uno alla volta, ne contava uno in più non visto (10 su 110 invece di 9 su 109): il controllo della larghezza era scritto due volte, una per le memorie divise. **Corretto:** ora è uno solo per tutte, e le prove lo vedono (9 su 109, gli stessi di prima).
 Tre prove lunghe con pochi circuiti dicevano "non passa" anche senza le modifiche, perché non capitavano tutti i casi richiesti: rifatte con il numero di circuiti del padrone, passano prima e dopo.
+
+## Giro 6
+**Revisore F**, sulle ultime correzioni e su tutto il documento dei risultati.
+1. MEDIO: uno dei 35 guasti cercava una riga che nel frattempo era cambiata: `faults.py` si fermava prima della fine. **Corretto** e rifatti tutti: 35 visti su 35, 78 prove. Ora `owners_faults.py` controlla anche quell'elenco.
+2. BASSO: il README diceva che niente si scrive nel repository, e un comando riscriveva `speed.json`. **Corretto.**
+
+**Trovato da GitHub dopo il giro 6:** con la modifica 2 senza la 3, due prove del compilatore si fermano, perché fanno girare una memoria grande sui modelli della 3. Nessun valore sbagliato. **La 2 e la 3 vanno nello stesso commit**, come hanno fatto le memorie da file: è scritto nella consegna, e `stages.py` lo sa.
+Intanto le modifiche 1, 2 e 3 delle memorie da file sono entrate nel ramo comune: la modifica 1 è stata riscritta per la frase nuova del contratto, le altre entrano come sono.
+
+## Giro 7
+**Revisore G.** Ha innestato a mano seguendo il README, dal ramo comune di adesso: entra tutto, albero identico, 0 valori sbagliati.
+1. BASSO: `graft_check.sh` diceva il conflitto con un ramo in corso ma usciva come se andasse bene. **Corretto.**
+2. BASSO: `every_test.py` con un nome sbagliato diceva "0 prove, 0 rotte". **Corretto:** ora si ferma.
+3. BASSO: l'innesto B delle memorie da file comprende anche `host-v4.patch`. **Corretto** nel README.
+4. BASSO: due frasi vecchie, su `ported/` e sul ramo comune "di oggi". **Corrette.**

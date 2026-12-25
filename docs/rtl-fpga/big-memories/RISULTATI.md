@@ -5,7 +5,7 @@
 La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circuiti e comandi sono in `lab/rtl-fpga/big-memories/` (`README.md`).
 
 ## Cosa ha verificato / cosa NON ha verificato
-**Verificato, con una prova che si può rilanciare:** quello che è nella tabella qui sotto, sui file del commit c63cefc3 con le sette modifiche di `memory-images` e il traduttore 30076969. In più, le prove dei valori e quelle dei padroni anche sul ramo comune di oggi (73e28dc2), che ha il compilatore nuovo con i lotti: è lì che le modifiche vanno innestate.
+**Verificato, con una prova che si può rilanciare:** quello che è nella tabella qui sotto, sui file del commit c63cefc3 con le sette modifiche di `memory-images` e il traduttore 30076969. In più, le prove dei valori e quelle dei padroni anche sul ramo comune del mattino del 25/12 (73e28dc2), che ha il compilatore nuovo con i lotti. Nel frattempo il ramo comune è andato avanti: come sta adesso è scritto in fondo, in "La consegna".
 
 **NON verificato:**
 - niente è girato su una FPGA vera, né sul core v4 scritto in Verilog. Il core in Verilog della fase 3 è girato su un circuito solo (`no_image`, 40 cicli: uguale); l'host è provato con una macchina finta;
@@ -84,6 +84,8 @@ Tutto in [gstack/03-review.md](gstack/03-review.md). Skill gstack `review` compl
 | 3 | 0 / 0 / 3 / 3 | pulito |
 | 4 | 0 / 0 / 1 / 2 | pulito |
 | 5 | 0 / 0 / 2 / 3 | pulito |
+| 6 | 0 / 0 / 1 / 1 | pulito |
+| 7 | 0 / 0 / 0 / 4 | pulito |
 @LAST@
 
 Nessun giro ha trovato un valore sbagliato. Deciso da Claude, da rivedere: la forma del taglio (fette da 16 bit, poi banchi) e il taglio **dopo** le letture anticipate.
