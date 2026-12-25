@@ -226,7 +226,8 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
 
 
 def togli_vecchi(uscita):
-    """toglie il programma e i candidati di una corsa prima con lo stesso nome: se la compilazione si ferma non resta niente di vecchio.
+    """toglie il programma e i candidati di una corsa prima con lo stesso nome: se la compilazione si ferma non resta un programma vecchio.
+    Il resto della cartella (pezzi, divisione fra le FPGA) resta finché la corsa nuova non lo riscrive.
     -> il file che tiene occupato il nome finché questo processo e i suoi figli sono vivi."""
     lav = uscita + '.lavoro'
     os.makedirs(lav, exist_ok=True)

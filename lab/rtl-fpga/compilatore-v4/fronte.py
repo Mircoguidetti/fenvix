@@ -154,9 +154,10 @@ def separate_reads(f):
                     stack += [(y, before) for y in f.nodi[x][2]]
     stack = [x for x in users if x not in good]
     while stack:
-        lost = users[stack.pop()] & good
-        good -= lost
-        stack += lost
+        for i in users[stack.pop()]:
+            if i in good:
+                good.remove(i)
+                stack.append(i)
     return good
 
 
@@ -256,7 +257,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
             if other:
                 d = DF.dividi_fpga(g, F, fissa=other)
             detto('memories moved to FPGAs with more room' if other else f'no partition found, and at most {SPLIT_STEPS} choices were changed in each search: more cores with '
-                  f'memory, or --divisione; the biggest group of memories kept together has {min(max(sum(x[0]) for x in memory_groups(*y)[0]) for y in tried)} words')
+                  f'memory, or --divisione if the biggest group fits in an FPGA; the biggest group of memories kept together has {min(max(sum(x[0]) for x in memory_groups(*y)[0]) for y in tried)} words')
     if d.F != F or d.impronta != DF.impronta(g):
         raise ErroreFronte('la divisione data non è di questo FNX-IR o ha un altro numero di FPGA')
     r.divisione = d                                                        # the one to save: on the FNX-IR with the anticipated reads of `letture`

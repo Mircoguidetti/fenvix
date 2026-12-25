@@ -1000,9 +1000,9 @@ def together(_s=0):
     return count
 
 
-def table_of_addresses(K, depth, through=False, hold=False):
+def table_of_addresses(K, depth, through=False, hold=False, before=False):
     """a table read at an input, its data in K address registers, and one cycle later each of them reads its own memory; `through` a small one, which says where;
-    `hold`: the registers can also keep what they have."""
+    `hold`: the registers can also keep what they have; `before`: each memory is read at an address that also comes from what it said the cycle before."""
     f = fnx.Fnx()
     f.nome, f.clock = 'table', 'clk'
     a, d, count, t = f.ingresso('a', 4), f.ingresso('d', 16), f.registro('count', 16, 1), f.memoria('table', 16, 16, 'table')
@@ -1019,6 +1019,8 @@ def table_of_addresses(K, depth, through=False, hold=False):
             for _j in range(60):                              # who visits an operation again for each reader never ends
                 where = f.op('add', 16, [where, where])
             where = f.op('extract', 12, [where], [0])
+        if before:
+            where = f.op('xor', 12, [where, f.op('extract', 12, [out], [0])])
         f.prossimo(out, f.op('memr', 16, [m, where]))
         f.scrivi(m, f.op('extract', 1, [count], [k % 16]), at, out if k % 2 else count)
         f.uscita(f'o{k}', out)
@@ -1068,8 +1070,8 @@ def own_memories(_s=0):
     def tied(f, reads):
         g = ANT.anticipa(f, solo=reads)[0]
         return [{name for t, name in keys if t == 'm'} for _w, keys, _n, _h in fronte.memory_groups(g, DF.dividi_fpga(g, 1))[0]]
-    for s in range(-3, 900):
-        f = [circuito, circuito_largo, circuito_grande][s % 3](random.Random(s)) if s >= 0 else table_of_addresses(4, 100, s == -1, s == -3)
+    for s in range(-4, 900):
+        f = [circuito, circuito_largo, circuito_grande][s % 3](random.Random(s)) if s >= 0 else table_of_addresses(4, 100, s == -1, s == -3, s == -4)
         if f.mems:
             chip, every, reads = tied(f, []), ANT.anticipabili(f), fronte.separate_reads(f)
             count['as in the chip' if all(any(x <= y for y in chip) for x in tied(f, reads)) else 'SBAGLIATO'] += 1
@@ -1077,8 +1079,14 @@ def own_memories(_s=0):
             for i in {*every} & DF.dividi_fpga(f, 1).ops[0] - reads:                                  # what is left out would tie more, or nearly always
                 count['a read left out for a reason' if not all(any(x <= y for y in chip) for x in tied(f, [*reads, i])) else 'left out for nothing'] += 1
     count['SBAGLIATO'] += count['tied by the reads'] < 7 or count['left out for nothing'] > 19             # their memories are together already
-    f, o, lines = table_of_addresses(12, 4000), C.Opzioni(2, 1, 1, (1,)), []
+    limits, f = [], table_of_addresses(12, 4000, before=True)
+    fronte.spread_memories(f, DF.dividi_fpga(f, 2), lambda words, limit=None: limits.append(limit) or True)
+    count['a short search for each FPGA' if {*limits} == {fronte.SPLIT_STEPS} else 'SBAGLIATO'] += 1
+    o, lines = C.Opzioni(2, 1, 1, (1,)), []
     try:
+        doc, prog, info = C.compila(f, 2, o)
+        count['compiled and equal' if esegui(f, doc, prog, 30, 1) is None else 'SBAGLIATO'] += 1
+        f = table_of_addresses(12, 4000)
         doc, prog, info = C.compila(f, 2, o, detto=lines.append)
         e = esegui(f, doc, prog, 30, 1)
         count['compiled and equal' if e is None and lines[1] == 'memories moved to FPGAs with more room' else 'SBAGLIATO'] += 1
@@ -1544,7 +1552,7 @@ def split_memories(_s=0):
 
 
 def old_files(_s=0):
-    """`togli_vecchi` leaves nothing of an earlier run, whatever the order in which the folder lists its files."""
+    """`togli_vecchi` leaves no program and no candidate of an earlier run, whatever the order in which the folder lists its files."""
     count, listed = collections.Counter(), os.listdir
     for place in range(4):                                    # the lock file, which stays, is listed at each place
         with tempfile.TemporaryDirectory() as d:
@@ -1564,7 +1572,7 @@ def old_files(_s=0):
             finally:
                 os.listdir = listed
             left = sorted(listed(d) + listed(out + '.lavoro'))
-        count['nothing old is left' if left == ['occupato', 'x.lavoro'] else 'SBAGLIATO'] += 1
+        count['no old program is left' if left == ['occupato', 'x.lavoro'] else 'SBAGLIATO'] += 1
     return count
 
 
@@ -2791,7 +2799,9 @@ GUASTI = [                                                    # (nome, regola de
     ('the second partition not on the command line', '3.2', testo(fronte, 'if len(few) < len(letture):', 'if len(few) < len(letture) and not cartella:'), disk_again),
     ('nothing found: the second partition stays', '3.2', testo(fronte, '                if other:\n                    g, letture = h, some\n', '                g, letture, d = h, some, tried[1][1]\n'), second_partition),
     ('memories tied by a read that nobody uses', '3.2', testo(fronte, 'used & set(ANT.anticipabili(f))', 'set(ANT.anticipabili(f))'), own_memories),
-    ('memories tied to those of the cycle before, through another read', '3.2', testo(fronte, '        stack += lost\n', ''), own_memories),
+    ('memories tied to those of the cycle before, through another read', '3.2', testo(fronte, '                stack.append(i)\n', ''), own_memories),
+    ('a read left out twice', '3.2', testo(fronte, '            if i in good:\n', '            if True:\n'), own_memories),
+    ('the search in each FPGA is not short', '3.2', testo(fronte, 'known[key] = fits(words, limit)', 'known[key] = fits(words)'), own_memories),
     ('the second partition cannot be given back', '3.2', testo(fronte, "    divisione.impronta = x['impronta']\n", ''), own_memories),
     ('second try: only the first way to split', '3.4', testo(C, 'tab, level) for p in some for passi in o.passi for', 'tab, level) for p in some for passi in (o.passi[:1] if level else o.passi) for'), level_memories),
     ('second try: only the first way to split, on the command line', '3.4', testo(C, 'for s in o.semi for passi in o.passi for p in some]', 'for s in o.semi for passi in (o.passi[:1] if level else o.passi) for p in some]'), disk_again),

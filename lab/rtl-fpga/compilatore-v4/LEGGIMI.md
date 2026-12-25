@@ -8,7 +8,9 @@ La parte del solo core v4 (`XRCV`, lotti, scadenze, formato v4) non c'è ancora.
 
 ## Uso
 ```
-source /home/claude/strumenti/ambiente.sh        # KaHyPar 1.3.7 nel venv, g++
+source /home/claude/strumenti/ambiente.sh        # g++ e il file di KaHyPar (lo scrive ../installa.sh)
+python3 -m venv /home/claude/strumenti/venv-v4 && /home/claude/strumenti/venv-v4/bin/pip install --only-binary :all: kahypar==1.3.7 numpy==2.2.6      # solo la prima volta
+export PATH=/home/claude/strumenti/venv-v4/bin:$PATH
 python compila4.py CHIP.fnx --F 8 --toro 12x8 --memorie-ogni 4 --semi 1 2 3 --uscita NOME
 python esegui.py CHIP.fnx NOME --tolti NOME.tolti.txt --cicli 300
 ```
@@ -31,7 +33,7 @@ compilatore si ferma.
 
 Due compilazioni insieme con lo stesso `--uscita` non si possono fare: la seconda si ferma subito. Il programma vecchio con quel nome si toglie
 all'inizio, anche se poi un parametro è fuori dai limiti. Resta solo se la riga di comando è scritta male (opzione che non esiste, `--passi 3`): in quel
-caso il compilatore non parte.
+caso il compilatore non parte. In `NOME.lavoro` possono restare i pezzi e la divisione di una corsa vecchia con più FPGA: non sono il programma.
 
 Le memorie vanno prima dove le vuole il traffico: con N 1 come nella fase 2, con N > 1 prima quelle usate da un'istruzione (`o8.py`), poi le altre dove c'è più posto. Se così non ci stanno, si
 sistemano da capo tutte insieme, dalla più grande in giù, in tre modi: nel core più pieno dove entrano, nel più vuoto, un core alla volta. Le istruzioni che le usano si tengono in parti uguali fra i core; lo stesso si prova quando
@@ -40,7 +42,7 @@ Il rifiuto dice il motivo:
 - "le memorie non stanno": nessuna sistemazione esiste dentro quella FPGA, con quella divisione fra le FPGA. Con più FPGA può esisterne un'altra: si fanno quattro ricerche, e altre quattro anticipando meno letture quando serve; ognuna cambia al più 1.000 scelte, e se non trova niente il compilatore lo scrive ("no partition found").
   **Dove il posto è certo:** se tutte le memorie insieme non superano `F × (C × (S - m) - g)` parole. `C` sono i core con memoria di una FPGA, `S` il loro posto (32.768 parole, 16.384 con `--memorie-ogni 1`), `m` la memoria più grande,
   `g` le parole del gruppo più grande di memorie che devono stare nella stessa FPGA. Due memorie stanno insieme se nello stesso ciclo uno stesso registro, uscita o scrittura le legge tutte e due (anche una per calcolare l'indirizzo dell'altra), o se una si scrive con quello che si legge dall'altra.
-  **I legami passano:** se A sta con B e B con C, stanno insieme tutte e tre. Quando non trova posto il compilatore scrive quanto è grande il gruppo più grande che ha tenuto insieme: se supera `C × S`, più scelte non bastano, servono più core con memoria o una divisione migliore. **Non vuol dire che il chip non ci starebbe:** a volte anticipando altre letture quel gruppo si separa. Con una FPGA sola `g` non conta. Con `--memorie-ogni 1` vale se nessuna memoria supera 16.384 parole. Lo prova `prove.py mano`.
+  **I legami passano:** se A sta con B e B con C, stanno insieme tutte e tre. Quando non trova posto il compilatore scrive quanto è grande il gruppo più grande che ha tenuto insieme: se supera `C × S`, più scelte non bastano, servono più core con memoria: `--divisione` lì non basta. **Non vuol dire che il chip non ci starebbe:** a volte anticipando altre letture quel gruppo si separa. Con una FPGA sola `g` non conta. Con `--memorie-ogni 1` vale se nessuna memoria supera 16.384 parole. Lo prova `prove.py mano`.
   **Oltre quel limite è una ricerca, e può rifiutare un chip che ci starebbe.** Quanto spesso, su memorie che ci stanno di sicuro (`python memory_limits.py`, 300 casi a caso per riga, 1-8 FPGA, anche con gruppi che devono restare insieme):
   con ogni core riempito a modo suo, posto trovato 300 volte su 300 fino al 94 % delle parole, 295 al 97 %; con lo stesso misto di misure in tutti i core (per esempio una grande e due medie), 300 al 70 %, 299 all'80 %, 298 all'85 %, 292 al 90 %, 267 al 94 %.
   **Le memorie grandi si contano in posti, non in parole:** oltre mezzo core (16.384 parole su 32.768) ce ne sta una per core, oltre un terzo due, oltre un quarto tre. Quando **tutti** i posti di tutti i core con memoria sono occupati, il posto si trova molto meno spesso, con le parole al 67-88 %.

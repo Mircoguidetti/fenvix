@@ -380,6 +380,7 @@ compila4 | compila_su_disco.fai | negated | False | (_a, nuovo), = PR.in_process
 
 # Same result: without another partition `dividi_fpga` is called again with nothing fixed, and gives the partition of before.
 fronte | prepara | if always | other | if other:
+fronte | prepara | if always | other | if other: #2
 
 # Same result: a default for the tests, which never have memories that do not fit; the compiler always passes its own.
 fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
@@ -397,3 +398,4 @@ compila4 | Opzioni.__init__ | the first two swapped | ((NX >= 1 and NY >= 1 and 
 
 # Same result: a number of which only the sign counts.
 fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1
+fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1 #2
