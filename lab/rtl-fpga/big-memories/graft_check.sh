@@ -3,7 +3,8 @@
 # Usage: bash graft_check.sh SCRATCH > graft_check.txt      Nothing is written outside SCRATCH, except the list of git worktrees. The commits are those of 25/12/2026.
 #   1. on the common branch, which has the compiler with batches and changes 1, 2 and 3 of memory-images: with the other changes of memory-images (its `ported/`, at the commit IMAGES), and changes 1
 #      and 2 of these written again for that branch (`ported/` here). It is the place where they will be grafted;
-#   2. every branch still running, joined with that tree: a file in conflict because of these changes and not of those of memory-images is written down.
+#   2. every branch still running, joined with that tree: a file with more conflicts than with those of memory-images alone is written down, with how many it has.
+# Exit: 0, or 1 if a change does not fit, or 2 if they all fit and a running branch is in conflict because of them.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(git -C "$HERE" rev-parse --show-toplevel); S=$1; mkdir -p "$S"; S=$(cd "$S" && pwd); bad=0
 COMMON=${COMMON:-df35b2e0}; IMAGES=${IMAGES:-df35b2e0}
@@ -33,10 +34,10 @@ for x in today before; do
 done
 git archive "$mine" lab/rtl-fpga docs/rtl-fpga | tar -x -C "$S/today"; git -C "$S/today" add -AN
 echo "== 2. the running branches, joined with 1"
-conflicts() { git checkout -q --detach "$1" && { g merge -q -m check "$2" > /dev/null 2>&1 || { git diff --name-only --diff-filter=U; git merge --abort; }; }; }
+conflicts() { git checkout -q --detach "$1" && { g merge -q -m check "$2" > /dev/null 2>&1 || { git diff --name-only --diff-filter=U | while read -r f; do echo "$f($(grep -c '^<<<<<<<' "$f"))"; done; git merge --abort; }; }; }
 for b in $BRANCHES; do
   before=$(conflicts "${b#*:}" "$images" | sort) after=$(conflicts "${b#*:}" "$mine" | sort)
-  new=$(comm -13 <(echo "$before") <(echo "$after") | tr '\n' ' '); [ -z "${new// }" ] || bad=1
+  new=$(comm -13 <(echo "$before") <(echo "$after") | tr '\n' ' '); [ -z "${new// }" ] || [ $bad = 1 ] || bad=2
   echo "${b%%:*}: $([ -z "${new// }" ] && echo "joins, nothing new in conflict" || echo "in conflict because of these changes: $new")$([ -n "$before" ] && echo " (already with memory-images alone: $(echo "$before" | xargs -n1 basename | tr '\n' ' '))")"
 done
 exit $bad

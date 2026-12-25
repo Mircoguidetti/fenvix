@@ -14,7 +14,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 5 | revisore esterno E | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
 | 6 | revisore esterno F | 0 / 0 / 1 / 1 | **pulito**; corretti tutti |
 | 7 | revisore esterno G | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
-@LAST@
+| 8 | revisore esterno H | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
 
 Nessun giro ha trovato un valore sbagliato.
 
@@ -87,3 +87,10 @@ Intanto le modifiche 1, 2 e 3 delle memorie da file sono entrate nel ramo comune
 2. BASSO: `every_test.py` con un nome sbagliato diceva "0 prove, 0 rotte". **Corretto:** ora si ferma.
 3. BASSO: l'innesto B delle memorie da file comprende anche `host-v4.patch`. **Corretto** nel README.
 4. BASSO: due frasi vecchie, su `ported/` e sul ramo comune "di oggi". **Corrette.**
+
+## Giro 8
+**Revisore H**, sulle correzioni del giro 7 e su tutto il documento dei risultati. Quattro bassi, nessuno nel codice da innestare:
+1. `graft_check.sh` confrontava i file in conflitto e non quanti conflitti hanno. **Corretto:** ora conta anche quelli.
+2. Con l'uscita nuova di `graft_check.sh`, un ramo in conflitto fermava su GitHub anche le prove che non c'entrano. **Corretto:** uscita 2, e le prove partono.
+3. In `RISULTATI.md` l'innesto B delle memorie da file era senza `host-v4.patch`. **Corretto.**
+4. Un segnaposto rimasto in due documenti. **Tolto.**

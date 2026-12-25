@@ -70,7 +70,7 @@ Sei modifiche in `lab/rtl-fpga/big-memories/patches/`, da applicare in ordine **
 | 6 | libreria dell'host | programma host |
 
 **Come sta oggi** (`graft_check.sh`, 25/12, ramo comune df35b2e0, che ha il compilatore con i lotti e le prime tre modifiche delle memorie da file):
-- le mie entrano tutte e sei, dopo la 4, la 5 e la 6 delle memorie da file (il loro innesto B). La 1 e la 2 sono riscritte per il ramo di oggi, in `ported/`; le altre quattro sono quelle di `patches/`. Nessuno dei tre rami ancora in corso (traduttore, programma host, meno Block RAM) va in conflitto per causa loro;
+- le mie entrano tutte e sei, dopo la 4, la 5, la 6 e `host-v4.patch` delle memorie da file (il loro innesto B, che va fatto tutto insieme: `PASSAGGIO.md`; `host-v4.patch` l'ha provata il revisore dell'ottavo giro, ed entra). La 1 e la 2 sono riscritte per il ramo di oggi, in `ported/`; le altre quattro sono quelle di `patches/`. Nessuno dei tre rami ancora in corso (traduttore, programma host, meno Block RAM) va in conflitto per causa loro;
 - i valori li ho rifatti sul ramo comune di stamattina (73e28dc2): 55 programmi contro Verilator, UVM, host, core v4 e vecchi lettori (50 passi), 200 circuiti a caso della corsia: 0 sbagliati. Su df35b2e0 i programmi che le mie modifiche toccano sono gli stessi, tranne un commento e una riga di `lr10-program/compile.sh` (cambiata da altri): lì ho rifatto solo un campione: il circuito da 131.072 × 76 bit con 2 FPGA contro Verilator, 24 circuiti a caso, `runner.py` e `callers.py`, 0 sbagliati;
 - la 7 delle memorie da file (il traduttore) non entra ancora, per conto suo: è già noto al suo thread. Senza la 7 le memorie grandi **senza** immagine funzionano lo stesso.
 
@@ -86,6 +86,6 @@ Tutto in [gstack/03-review.md](gstack/03-review.md). Skill gstack `review` compl
 | 5 | 0 / 0 / 2 / 3 | pulito |
 | 6 | 0 / 0 / 1 / 1 | pulito |
 | 7 | 0 / 0 / 0 / 4 | pulito |
-@LAST@
+| 8 | 0 / 0 / 0 / 4 | pulito |
 
 Nessun giro ha trovato un valore sbagliato. Deciso da Claude, da rivedere: la forma del taglio (fette da 16 bit, poi banchi) e il taglio **dopo** le letture anticipate.

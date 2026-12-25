@@ -17,7 +17,7 @@ make_tree() { tree tree; }
 [[ $what == today* ]] || make_tree
 case $what in
   today-*) # on the common branch of the day, with the compiler with batches, where the changes will be grafted
-    bash "$HERE/graft_check.sh" "$S/graft" | tail -9; T=$S/graft/today; for x in today before; do make -s -C "$S/graft/$x/lab/rtl-fpga/runtime-host"; done
+    bash "$HERE/graft_check.sh" "$S/graft" | tail -9 || [ $? = 2 ]; T=$S/graft/today; for x in today before; do make -s -C "$S/graft/$x/lab/rtl-fpga/runtime-host"; done
     case $what in
       today-values) # the programs of proofs 1 and 2 again; the references are made by the tree that translates, and only read
         make_tree; "$PY" -I "$HERE/proofs/verilog.py" "$S/tree" "$S/work" all --jobs 4 | tail -1
