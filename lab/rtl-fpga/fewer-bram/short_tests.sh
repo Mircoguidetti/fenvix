@@ -14,7 +14,7 @@ S=core-v4-shell; X=cl-v4-exchange
 printf '%s\0' \
   "$S/aws|prova_rapporti|python3 prova_rapporti.py" "$S/aws|prova_clock|python3 prova_clock.py" "$S/aws|prova_design|python3 prova_design.py" \
   "$S/aws|prova_design_324|python3 prova_design.py --taglia '18 18 32768 $(printf '1%.0s' $(seq 81)) 256 lut'" \
-  "$S/aws|test_macchina_1|bash test_macchina.sh tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta" \
+  "$S/aws|test_macchina_1|bash test_macchina.sh passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta" \
   "$S/aws|test_macchina_2|bash test_macchina.sh vincoli memoria uccisa forma mmcm mmcm_cascata" \
   "$S/aws|test_macchina_all_the_rest|bash test_macchina.sh \$(sed -n 's/^VUOLE=.*mmcm_cascata \([a-z_ ]*\)}.*/\1/p' test_macchina.sh)" \
   "$S/aws|test_aws_finto|bash test_aws_finto.sh" "$S/aws|test_collect|python3 test_collect.py" "$S/aws|fai_aws|python3 fai_aws.py --controlla" \

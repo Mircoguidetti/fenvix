@@ -31,6 +31,8 @@ Il core si comporta uguale a ogni ciclo: cambia dove stanno i dati, non quando s
 
 Percentuali di quello che la shell di AWS lascia libero, contato da Vivado il 24/12. Con la memoria in tutti i core le LUT della forma nuova arrivano all'85,9 %, e all'89,7 % con la coda da 512. C'è dentro il passaggio fra i clock: 3.083 LUT, cioè le 2.950 di `cl-v4-clock/RISULTATI.md` più 133 usate come registri a scorrimento, che quel conto non guarda. Le LUT usate come memoria sono il 54-56 % delle 474.024 che possono farlo. URAM: 486 su 800.
 
+Dopo l'innesto `lavori-lanciabili/less_bram.py`, il conto da cui è nato questo lavoro, non parte più: cerca nel core una riga che è cambiata. Vale fino al commit 73e28dc2, e il suo esito resta in `less_bram.txt`. Al suo posto c'è `cl-v4-merge/space_large.py --fewer 256` o `512`.
+
 ## Le prove dell'incarico
 | # | Prova | Esito |
 | --- | --- | --- |
@@ -42,7 +44,7 @@ Percentuali di quello che la shell di AWS lascia libero, contato da Vivado il 24
 | 6 | spazio, in due modi, e percorso più lungo | spazio: qui sopra, i due modi concordano. Percorsi: limite dell'incarico: al più 1,02 volte quello di oggi. Il core nuovo da solo è a **0,92-0,94**, cioè più corto. Nella CL è a **1,00**: è la migliore di 4 copie uguali fatte con un numero di versione diverso, e 2 su 4 stanno nel limite (con il circuito di oggi 3 su 4), perché Yosys sceglie ogni volta in modo un po' diverso. **Un limite mio è cambiato dopo un esito rosso:** quello sui soli percorsi della cassetta era misurato sul core da solo, e nella CL dava 1,40-1,59, perché lì c'è anche l'indirizzo che arriva dall'host. Adesso la CL ha il suo, preso dalla misura: serve a vedere se peggiora in futuro, non dice che va bene. Che va bene lo dice il confronto con il percorso più lungo: 2,1-4,0 ns, al più il 58 %; con la cassetta in Block RAM erano 1,9-2,5. Guasti, una moltiplicazione dopo la cassetta e dopo la coda: visti |
 | 7 | comandi AWS: forma chiesta, contata e controllata | `lancia.sh` vuole `FNX_CODA` e `FNX_CASSETTA`, senza valori di riserva, e conta Block RAM e LUT secondo la forma. I rapporti contano la forma nel circuito costruito: se è diversa da quella chiesta è un errore, e `regola.py` non decide niente. 36 guasti nei rapporti e 15 nella cartella per Vivado, visti tutti |
 | 8 | memoria di Vivado | i rapporti scrivono il picco che Vivado dichiara e la memoria rimasta libera. Se il sistema lo ferma perché è finita, la corsa finisce `memoria_finita`, diverso da "tempo finito" e da "non ci sta" |
-| 9 | le prove 1, 3, 5, 7 con l'orologio dentro | la copia ha già l'orologio dentro, e lì sono passate tutte; si rifanno sui file veri dopo l'innesto |
+| 9 | le prove 1, 3, 5, 7 con l'orologio dentro | la copia ha già l'orologio dentro: lì 1, 3 e 7 sono passate e la 5 sta girando. Si rifanno sui file veri dopo l'innesto |
 | 10 | comandi della prossima sintesi | dopo l'innesto, perché vogliono un commit fisso di `claude/agenti`. Vanno al coordinatore |
 | 11 | gstack e revisore esterno | tabella in fondo |
 
@@ -71,5 +73,7 @@ Il Rocket piccolo della fase 1, che il piano nominava, non è stato rifatto: Mav
 | 1 | circuito e comandi | revisore esterno nuovo ([03b](gstack/03b-revisore-esterno.md)) | 0 | 0 | 0 | 3 | pulito, corretti |
 | 2 | correzioni e risultati | gstack `review` completo ([04](gstack/04-review-giro2.md)) | 0 | 1 | 1 | 2 | da correggere, corretti |
 | 2 | correzioni e risultati | revisore esterno nuovo ([04b](gstack/04b-revisore-esterno.md)) | 0 | 1 | 1 | 1 | da correggere, corretti: l'alto e il medio sono gli stessi trovati da gstack |
+| 3 | correzioni del giro 2 | gstack `review` completo ([05](gstack/05-review-giro3.md)) | 0 | 0 | 1 | 2 | **pulito**, corretti |
+| 3 | correzioni del giro 2 | revisore esterno nuovo ([05b](gstack/05b-revisore-esterno.md)) | 0 | 0 | 0 | 2 | **pulito**, corretti |
 
 **Che cosa è cambiato nel metodo dopo il giro 2.** L'alto era una prova rimasta con i numeri vecchi: avevo rifatto le prove, poi cambiato un numero, e di quel gruppo avevo rilanciato solo una parte. Adesso `short_tests.sh` lancia tutte le prove brevi insieme, e si usa dopo ogni cambio e dopo ogni `git pull`.
