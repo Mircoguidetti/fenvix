@@ -64,7 +64,7 @@ def far(folder):
 def matrix(folder, kind, seed, n):
     rec = rr.Recorded(folder, kind, int(seed), int(n), VCYCLES)
     out, rereads = [], 0
-    for real in range(rec.n):
+    for real in rec.busy:
         p = rr.Replay(rec, real, int(seed) + real)
         right(p, 5, 65533)
         need(p.count('sent') + p.count('lots') > 0, f'real {real}: nothing was exchanged')
@@ -177,7 +177,7 @@ def broken(folder, seed, n, which):
     rec = rr.Recorded(folder, seed if seed in rr.programs.OURS else 'dense', 0 if seed in rr.programs.OURS else int(seed), int(n), VCYCLES)
     seed = 0 if seed in rr.programs.OURS else int(seed)
     name = (None, *rr.BROKEN)[int(which)]
-    seen, tried, why = 0, [(real, every) for real in range(rec.n) for every in (1, 200)], ''
+    seen, tried, why = 0, [(real, every) for real in rec.busy for every in (1, 200)], ''
     for real, every in tried:
         p = rr.Replay(rec, real, seed, every=every, broken=name)
         rounds, e = p.many(TRIALS, 1)

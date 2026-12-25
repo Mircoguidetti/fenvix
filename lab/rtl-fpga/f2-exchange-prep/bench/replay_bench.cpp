@@ -4,10 +4,14 @@
 // of the simulated memory. A library, driven by tests/record_replay.py, which also compares the state of the cores with the C++ model.
 #include "Vcores_top.h"
 #include "verilated.h"
+#ifdef F2X_MOVED
+#include "verilated_cov.h"
+#endif
 #include "memory.h"
 #include "mixed_platform.h"
 #include "ocl_driver.h"
 #include "replay.h"
+#include <atomic>
 #include <memory>
 #include <stdexcept>
 #include <sys/stat.h>
@@ -40,7 +44,14 @@ struct RealCores {                         // the name that cores_sdk.h expects
     dir = name; std::string d = dir + "/0000:34:00.0"; mkdir(d.c_str(), 0700);
     uint8_t c[64] = {0}; FILE *o = fopen((d + "/config").c_str(), "w"); if (!o || fwrite(c, 1, 64, o) != 64 || fclose(o)) bad("config");
   }
-  ~RealCores() { x->final(); if (ready) replay_close(&rep); recording_free(&rec); if (!dir.empty() && system(("rm -rf " + dir).c_str())) perror("rm"); }
+  ~RealCores() {
+    x->final();
+#ifdef F2X_MOVED
+    static std::atomic<int> count{0};
+    VerilatedCov::write((std::string(getenv("F2X_MOVED")) + "/" + std::to_string(getpid()) + "-" + std::to_string(count++) + ".dat").c_str()); VerilatedCov::clear();
+#endif
+    if (ready) replay_close(&rep); recording_free(&rec); if (!dir.empty() && system(("rm -rf " + dir).c_str())) perror("rm");
+  }
 
   // ---------------------------------------------------------------- the clock
   void step() {
@@ -101,7 +112,7 @@ struct RealCores {                         // the name that cores_sdk.h expects
     return mem.cycle / 4;                  // 4 cycles per microsecond, as in the bench of scambio-pcim
   }
   int check() {
-    for (int i = 0; i < 20000 && x->o_stato; i++) step();
+    for (int i = 0; i < 400000 && x->o_stato; i++) step();
     if (x->o_stato) bad("the machine does not stop");
     for (int i = 0; i < 20000; i++) { if (i % 100 == 0) { bool empty = true; for (uint32_t d : departures) empty = empty && port(d, false, 0) == 0; if (empty) break; if (i > 19000) bad("a credit has not come back to the machine"); } step(); }
     if (x->o_j != until) bad("stopped at Vcycle " + std::to_string(x->o_j) + ", the model at " + std::to_string(until));
@@ -156,14 +167,14 @@ int r_replay_open(void *b) {
     if (!x.ready) x.bad(x.rep.error);
     x.rounds_begun = 0; x.fault_round = -1; x.skip_load = false; return 0; });
 }
-// rounds gone well; fewer than asked: see r_error. A run is given up when nothing moves for 5 ms
+// rounds gone well; fewer than asked: see r_error. A run is given up when nothing moves for 20 ms, more than the longest Vcycle
 long r_many(void *b, long rounds, int first_run) {
   replay_board o{b, [](void *c, uint16_t r) { return attempt((RealCores *)c, [&](RealCores &x) { return x.load(r); }); }, [](void *c, uint16_t r) { return attempt((RealCores *)c, [&](RealCores &x) { return x.start(r); }); },
                  [](void *c) { return attempt((RealCores *)c, [&](RealCores &x) { return x.check(); }); }, nullptr};
   // an error of the bus stops the round
   o.now_us = [](void *c) -> uint64_t { uint64_t t = 0; if (attempt((RealCores *)c, [&](RealCores &x) { t = x.clock(); return 0; })) return ~0ull; return t; };
   RealCores &x = *(RealCores *)b; RealCores::now = &x; err.clear(); x.rounds_begun = 0; x.rep.error[0] = 0;
-  long n = replay_many(&x.rep, &o, (uint32_t)rounds, (uint16_t)first_run, 5000);
+  long n = replay_many(&x.rep, &o, (uint32_t)rounds, (uint16_t)first_run, 20000);
   if (n != rounds) { err = std::string(x.rep.error) + (err.empty() ? "" : " | " + err); try { uint32_t e = x.m.host.p.read(&x.m, x.R, FNXS_R_ERRORS); err += " | register 4 of the real one: " + std::to_string(e); } catch (std::exception &) {} }
   return n;
 }
