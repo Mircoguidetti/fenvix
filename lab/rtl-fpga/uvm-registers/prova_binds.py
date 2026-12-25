@@ -73,14 +73,17 @@ def main():
     small = ('`define W 8\n`define L TOP\n`define P .clk(clk), .x(q)\n'
              'module few #(parameter W = 1) (input clk, input [7:0] x); in_few: assert property (@(posedge clk) x != W); endmodule\n%s\n'
              'module tb; reg clk = 0, rst = 1; reg [7:0] d = 0; wire [7:0] q, y; wire even; chip dut(clk, rst, d, q, y, even); endmodule\n')
+    with open(os.path.join(a.work, 'again.svh'), 'w') as fh:
+        fh.write('bind chip few #(.W(`W)) `N(.clk(clk), .x(q));\n')
     for name, bind, stops in (('width', 'bind chip few #(.W(`W)) m(.clk(clk), .x(q));', False), ('ports', 'bind chip few m(`P);', False),
                               ('constant', 'bind chip few #(.W(`L)) m(.clk(clk), .x(q));', True), ('register', 'bind chip few #(.W(`W)) m(.clk(clk), .x(a));', True),
-                              ('two', 'bind chip few #(.W(`W)) m(.clk(clk), .x(q)), n(.clk(clk), .x(a));', True)):
+                              ('two', 'bind chip few #(.W(`W)) m(.clk(clk), .x(q)), n(.clk(clk), .x(a));', True),
+                              ('twice', '`define N m\n`include "again.svh"\n`undef N\n`define N n\n`include "again.svh"', True)):
         shutil.rmtree(os.path.join(a.work, f'in_{name}'), ignore_errors=True)
         with open(os.path.join(a.work, f'{name}.sv'), 'w') as fh:
             fh.write(small % bind)
         try:
-            got = LB.run('chip', [chip], [fh.name], 'tb', [], os.path.join(a.work, f'in_{name}'), sv)
+            got = LB.run('chip', [chip], [fh.name], 'tb', [f'-I{a.work}'], os.path.join(a.work, f'in_{name}'), sv)
             check(not stops and [x.split()[0] for x in got] == ['KEPT', 'assert'], f'a macro in a bind, {name}: kept')
         except LB.BindError as e:
             check(stops and 'comes from a macro' in str(e), f'a macro in a bind, {name}: stops: {str(e)[:60]}')

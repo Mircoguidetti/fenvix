@@ -94,6 +94,7 @@ FAULTS = [
     ('a macro in a bind that stays stops the list', B, "text, names = bench.after_macros(f, line, cell['origName']), {cell['origName']}", "text, names = '', set()", 'binds', 'WRONG'),
     ('two instances in a bind with a macro taken for one', B, "'`' in x or any(has(n, x) for n in others)", "'`' in x", 'binds', 'WRONG'),
     ('the constants of a bind with a macro not looked at', B, "why = bench.constants_read(m, cell, text, names)", "why = '' if text not in texts[f] else bench.constants_read(m, cell, text, names)", 'binds', 'WRONG'),
+    ('two binds of a file included twice taken for one', B, "if not text or {c['origName'] for _m, c in bench.binds[loc]} != names:", 'if not text:', 'binds', 'WRONG'),
     ('the copy not read with the wrapper', B, '    if wrapper:\n', '    if False:\n', 'binds', 'WRONG'),
 ]
 

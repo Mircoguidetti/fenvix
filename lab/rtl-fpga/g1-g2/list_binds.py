@@ -418,7 +418,7 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
                 text, names = texts[f][start:end], same_statement(bench, f, texts[f], (start, end))
             except BindError:           # there is a macro in it: a bind that stays needs only its text, not its place in the file
                 text, names = bench.after_macros(f, line, cell['origName']), {cell['origName']}
-                if not text:
+                if not text or {c['origName'] for _m, c in bench.binds[loc]} != names:      # a file included twice, with other macros
                     raise
             why = bench.constants_read(m, cell, text, names)
         rows.append([f, line, column, m['origName'], cell, why, [c for _m, c in bench.binds[loc]]])
