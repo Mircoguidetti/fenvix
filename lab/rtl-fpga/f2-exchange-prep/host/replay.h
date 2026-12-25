@@ -7,10 +7,12 @@
  * find the real one still in k - 1. The lots between two fakes do not travel: the real one cannot see them. The host sends as the credits allow.
  *
  * replay_many plays the same recording as many times as one likes, each time with a new run number, and never turns the exchange off. The fakes
- * and the host answer at once, and an FPGA that does not wait when it should would go by unseen: so in some rounds, the trials, one participant keeps its
- * credits, one (nearly always another) stops sending lots, and the first lots come before the start, until nothing moves any more. In nine of the first
+ * and the host answer at once, and an FPGA that does not wait when it should, or waits when it should not, would go by unseen: so in some rounds, the trials, one participant keeps its
+ * credits, one (usually another) stops sending lots, and the first lots come before the start, until nothing moves any more. In nine of the first
  * rounds a fake also sends one message that is not right yet (CRC, session or position), and puts it right when nothing moves: the real one must
  * read it again, so its register 22 is not 0 after them. Only at the beginning: a host that sleeps 1 ms in that moment gives error 6 (contract, 5).
+ * In one trial out of three the fakes send each lot at the last moment and not at the first.
+ * The places where the real one may not write (the bells and the rings of the others) are looked at too: on a real machine there is no referee of the bus.
  * tests/replay_tests.py `broken` and tests/circuit_faults.py break the real circuit in many ways and count what is seen. */
 #ifndef REPLAY_H
 #define REPLAY_H
@@ -68,6 +70,10 @@ struct replay {
   int teller;                                  /* the fake that sends its message number wrong_at not right (`wrong_kind`, peers.h), or -1 */
   uint32_t wrong_at;
   int wrong_kind;
+  unsigned wrong_bit;
+  int last_moment;                             /* the fakes send their lots of k as late as an FPGA may: when they have those of the real one of k */
+  uint8_t rung[9][8];                          /* [reader][place] of the bells: something has been written there */
+  uint16_t session;                            /* of the last round */
   int next_keeper, next_late, next_teller;
   uint32_t stops[9];                           /* stop lots of the real one that p has */
   uint8_t stopped_by[9];                       /* p gets stop lots from the real one */
@@ -91,7 +97,8 @@ struct replay_board {                          /* what only the owner of the rea
   int (*load)(void *ctx, uint16_t run);        /* the cores as at the start of the recording, with the run number BEFORE this one (ISA v4 §5.6): lots of
                                                 * this run may come before `start`, and wait */
   int (*start)(void *ctx, uint16_t run);       /* start it, for the Vcycles and with the mask of the recording */
-  int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors */
+  int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors
+                                                * of its own. The errors of the exchange (its register 4) are read here, after this */
   uint64_t (*now_us)(void *ctx);               /* called at every loop; ~0: the board has failed */
 };
 /* rounds times: load, start, replay until the end, check; run numbers first_run, first_run + 1... (16 bits, they wrap). Stops at the first thing wrong,

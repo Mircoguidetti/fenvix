@@ -137,7 +137,11 @@ static void close_header(uint8_t *message, unsigned lines) {                   /
 static void spoil(struct peer *f, struct peer_way *w, uint8_t *message, uint32_t lines) {
   memcpy(f->repair.d, message, 64 * (size_t)lines);
   f->repair.ring = w->out; f->repair.to = f->fault.to; f->repair.pos = w->tail; f->repair.lines = lines; f->repair.wait = f->fault.repair_after;
-  if (f->fault.kind == PEERS_BAD_CRC) message[20] ^= 1;
+  if (f->fault.kind == PEERS_BAD_CRC) {
+    unsigned bit = f->fault.flip;
+    uint8_t *at = bit >= 32 && lines > 1 ? message + 64 * (size_t)(lines - 1) + (bit - 32) / 8 % 64 : message + 20 + bit % 32 / 8;
+    *at ^= (uint8_t)(1u << bit % 8);
+  }
   if (f->fault.kind == PEERS_OLD_SESSION) { put16(message + 2, f->reg[FNXS_R_SESSION] - 1); close_header(message, lines - 1); }
   if (f->fault.kind == PEERS_OLD_PLACE) { put32(message + 4, ((w->tail - ring_lines(f)) & MASK24) | get32(message + 4) >> 24 << 24); close_header(message, lines - 1); }
   if (f->fault.kind != PEERS_BELL_FIRST) write_lines(w->out, ring_lines(f), w->tail, message, lines);

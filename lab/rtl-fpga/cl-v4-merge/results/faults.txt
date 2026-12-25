@@ -1,0 +1,30 @@
+no fault: every test must pass
+  ok    model: passes
+  ok    pair: passes
+  ok    sizes:0: passes
+  ok    faults: passes
+  ok    space: passes
+  ok    bridge: passes
+  ok    reset: passes
+  ok    full:8: passes
+  ok    port: passes
+  ok    mirror:0: passes
+  ok    lint: passes
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the quarters of a row upside down in the writes
+  ok    model: WRONG the core alone, model: 1 programs, 1 wrong (1 because  ... the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 125 s; quarters (0, {'NX': 3, 'NY': 2, 'L': 3, 'DP': 12, 'DT': 3}): DifferenzaRTL: stato diverso,
+  ok    pair: WRONG the core alone, pair: different: mem_q; different: h_r ... _rd; different: mem_q; different: h_rd; 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 143 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vc
+  ok    sizes:0: WRONG sizes 0: Difference: different state, FPGA 0 core 0, address 0x40008: machine 55417, model 48113
+  ok    faults: WRONG nothing changed, tests model pair: the core alone, mod ... el: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 220 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 co
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the data are not sent to the URAMs
+  ok    space: NOT PASSED: core with the URAMs: over the limits; no ram_sty ... le on the data: it cannot be made from the real file: ('fnx4_core.sv', '(* ram_style = "ultra" *) logic [63:0] mem [', 0); the C
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv: the reset of the cores at another address
+  ok    bridge: WRONG the tests of core-v4-shell/prove_ponte.py on the bridg ... ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; AssertionError
+  ok    reset: WRONG register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
+  ok    full:8: WRONG full 8: Difference: cycle 107987: register 0x30 does not read back
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv: the halves of a word exchanged
+  ok    port: WRONG the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
+  ok    mirror:0: WRONG mirror 0: Difference: cycle 189493: machine stuck
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv: a wire of the exchange too narrow
+  ok    lint: WRONG lint: the files of the CL and of the tests: as they sh ... ould be; %Warning-WIDTHEXPAND: /tmp/cl-v4-merge-teknhdj6/top/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv:88:18: Input port connection 'tx_a' expects 8 bits on the pin connection, but pin connection's VARREF 'tx_a' generates 7 bits.; %Warning-WIDTH
+  ok    mirror:0: WRONG mirror 0: Difference: cycle 189493: machine stuck
+every test sees the fault in the real file, alone, 3403 s

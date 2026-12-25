@@ -1,0 +1,58 @@
+# name | folder | top(s) | chip file(s) | bench | Verilator options | file before | expected
+# expected: same (the chip and the wrapper print the same lines), stop NAME (the chip runs, the wrapper does not build
+# and says NAME). With two tops, both chips against both wrappers.
+timescale|timescale_in_header|chip|chip.v|tb.sv||pre.sv|same
+timescale_guard|timescale_in_header|chip|chip.v|tb.sv||pre3.sv|same
+timescale_resetall|timescale_in_header|chip|chip.v|tb.sv||pre5.sv|same
+header_undef|header_undef|chip|chip.v|tb.sv|||same
+header_undef_defined|header_undef|chip|chip.v|tb.sv||pre1.sv|same
+header_undef_changed|header_undef|chip|chip.v|tb.sv||pre2.sv|same
+header_in_header|header_in_header|chip|chip.v|tb.sv||pre.sv|same
+guard_else|guard_else|chip|chip.v|tb.sv||pre.sv|same
+directive_before_guard|directive_before_guard|chip|chip.v|tb.sv||pre.sv|same
+comment_before_guard|comment_before_guard|chip|chip.v|tb.sv||pre.sv|same
+macro_of_other_header|macro_of_other_header|chip|chip.v|tb.sv||pre.sv|same
+escaped_in_macro|escaped_in_macro|chip|chip.v|tb.sv||pre.sv|same
+two_base|two_base|c1 c2|c1.v c2.v|tb2.sv|||same
+two_default|two_default|c1 c2|c1.v c2.v|tb2.sv|||same
+two_ifndef|two_ifndef|c1 c2|c1.v c2.v|tb2.sv|||same
+two_package_same|two_package_same|c1 c2|c1.sv c2.sv|tb2.sv|||same
+two_package_header|two_package_header|c1 c2|c1.sv c2.sv|tb2.sv|||stop FNX_GUSCIO_FERMO_la_macro_PKG_SVH_e_definita
+two_module|two_module|c1 c2|c1.v c2.v|tb2.sv|||stop FNX_GUSCIO_FERMO_module_step_also_defined_by_the_bench
+two_package|two_package|c1 c2|c1.sv c2.sv|tb2.sv|||stop FNX_GUSCIO_FERMO_package_lib_pkg_also_defined_by_the_bench
+string_macro|string_macro|str|str.v|tb_str.sv|||same
+string_macro_changed|string_macro|str|str.v|tb_str.sv||b.sv|stop FNX_GUSCIO_FERMO_macro_KIND_ARGS_not_the_one_of_the_chip
+concat_macro|concat_macro|key|key.v|tb.sv|||same
+concat_macro_changed|concat_macro|key|key.v|tb.sv||pre.v|stop FNX_GUSCIO_FERMO_macro_KEY_not_the_one_of_the_chip
+package_macro|package_macro|pkw|pkw.sv|tb_pkw.sv|||same
+package_macro_not_read|package_macro|pkw|pkw.sv|tb_pkw.sv||w16.sv|same
+package_macro_changed|package_macro|pkw|pkw.sv|tb_pkw.sv|-GRTL=1|w16.sv|stop FNX_GUSCIO_FERMO_macro_WID_not_the_one_of_the_chip
+ifdef_argument|ifdef_argument|sel|sel.v|tb_sel.sv|||same
+ifdef_argument_defined|ifdef_argument|sel|sel.v|tb_sel.sv|+define+FAST||stop FNX_GUSCIO_FERMO_la_macro_FAST_e_definita
+ifdef_in_argument|ifdef_in_argument|core_top|pick.v|tbm.sv|||same
+ifdef_in_argument_defined|ifdef_in_argument|core_top|pick.v|tbm.sv|-DFAST||stop FNX_GUSCIO_FERMO_la_macro_FAST_e_definita
+directive_in_module|directive_in_module|tin|tin.v|tb_tin.sv||ts1.sv|same
+module_macro|module_macro|core_top|modmac.v|tbm.sv|||same
+include_not_taken|include_not_taken|core_top|noincchip.v|tbm.sv|||same
+begin_keywords|begin_keywords|core_top|kwchip.v|tbm.sv|||same
+assert_macro|assert_macro|chip_a|chipp.sv|tb.sv||pre.sv|same
+assert_macro_after|assert_macro|chip_a|chipp.sv|pre.sv||tb.sv|same
+resetall_bench|resetall_bench|top|chipr.sv|tb1.sv|||same
+backslash_macro|backslash_macro|bs|bs.v|tb_bs.sv|||same
+backslash_macro_header|backslash_macro|bs|bs.v|tb_bs.sv||bsp.sv|same
+backslash_macro_other|backslash_macro|bs|bs.v|tb_bs.sv||bsq.sv|same
+backslash_macro_changed|backslash_macro|bs|bs.v|tb_bs.sv||bsr.sv|stop FNX_GUSCIO_FERMO_macro_LOG_not_the_one_of_the_chip
+tie_off|tie_off|tie|tie.v|tb_tie.sv|||same
+tie_off_public|tie_off|tie|tie.v|tb_tie.sv|--public-flat-rw||same
+assign_public_comment|tie_off|pf|pf.v|tb_pf.sv|||same
+assign_public|tie_off|pf|pf.v|tb_pf.sv|--public-flat-rw||same
+initial_public|tie_off|vr|vr.v|tb_vr.sv|--public-flat-rw||same
+generate_public|tie_off|qq|qq.v|tb_qq.sv|--public-flat-rw||same
+netlist_base_mixed|netlist_base|vlg|vlg.sv|vlg__a_tb.sv|||stop Found definition of 'count_reg' as a GENBLOCK
+netlist_base_gap|netlist_base|gap|gap.v|gap__a_tb.sv|||stop Found definition of 'count_reg' as a GENBLOCK
+netlist_base_state|netlist_base|stk|stk.v|stk__a_tb.sv|||stop Found definition of 'state_reg' as a GENBLOCK
+netlist_base_read|netlist_base|vlg|vlg.sv|vlg__r_tb.sv|||stop count_reg
+escaped_used|escaped_used|chip|chip.v|tb.sv|||same
+escaped_used_other|escaped_used|chip|chip.v|tb.sv||pre2.sv|same
+# a limit: the wrapper cannot compare this macro, so it stops when the bench has read the chip's header before
+escaped_used_header|escaped_used|chip|chip.v|tb.sv||pre.sv|stop FNX_GUSCIO_FERMO_macro_CNT_REG_not_the_one_of_the_chip

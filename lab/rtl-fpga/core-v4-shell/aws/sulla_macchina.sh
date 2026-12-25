@@ -43,7 +43,7 @@ for c in "${COPPIE[@]}"; do
   [ "$(sha256sum $b 2>/dev/null | cut -c1-64)" = "$h" ] || { dice "ERRORE|file $f mancante o diverso dal commit"; fine file; }
   N=$((N+1))
 done
-[ $N -ge 15 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 15)"; fine file; }
+[ $N -ge 21 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 21)"; fine file; }
 for v in TETTO_MIN KIT_MAX_MIN; do grep -qE "^$v=[0-9]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 for v in CL_MAX_MIN BUILD_MAX_MIN RAPPORTI_MAX_MIN; do grep -qE "^$v=[0-9.]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 . $D/file/tetto.sh
@@ -108,10 +108,11 @@ if [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
 timeout -k 1m ${CL_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A/hdk/cl/examples' && python3 create_new_cl.py --new_cl_name fnx_cl_f2" > $D/cl.log 2>&1
 [ -f $CL/design/fnx_cl_f2.sv ] && [ -f $CL/build/scripts/aws_build_dcp_from_cl.py ] \
   || { dice "ERRORE|cl|create_new_cl.py non ha creato la cartella: $(tail -1 $D/cl.log | cut -c1-150)"; fine cl; }
-for f in fnx4_alu.sv fnx4_anello.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v; do
+for f in exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v; do
   cp $D/file/$f $CL/design/ || { dice "ERRORE|cl|copia di $f"; fine cl; }
 done
-dice "cl|$CL|design: $(cd $CL/design && ls | tr '\n' ' ')|$(minuti)min"
+dice "cl|$CL|$(minuti)min"
+(cd $CL/design && ls | tr '\n' ' ' | fold -sw 240; echo) | while read -r r; do dice "design|$r"; done
 
 # avanzamento di un passo lungo: ogni FNX_PASSO_S secondi, se è cambiato, l'esito di un comando
 sorveglia() { # $1 pid, $2 etichetta, $3 comando
@@ -150,7 +151,7 @@ if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15
 fi
 # le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo
-copia <(awk -F'|' '{ n = $2; gsub(/ /, "", n) } n ~ /^(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\[0\]\.u_core|u_rf|u_alu|g_core\[0\]\.u_nodo)$/ && !v[n]++' $D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20
+copia <(awk -F'|' '{ n = $2; gsub(/ /, "", n) } n ~ /^(Instance|u_exchange|u_fnx|u_m|u_m4|u_passo|u_raccolta|u_consegna|g_core\[0\]\.u_core|u_rf|u_alu|g_core\[0\]\.u_nodo)$/ && !v[n]++' $D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20
 # la riga Slack dei 10 percorsi peggiori che la build ha scritto
 for r in $CL/build/reports/*_timing.rpt; do
   [ -f "$r" ] && copia <(grep -m1 -E '^Slack' "$r" | tr -s ' ') "slack|$(basename $r)" 1

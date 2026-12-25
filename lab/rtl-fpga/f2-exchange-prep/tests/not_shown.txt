@@ -1,0 +1,114 @@
+# The faults that no program of circuit_faults.py shows, with the reason. One that is not shown and is not here makes the test fail. Each one is seen by the
+# benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core.
+
+[wrong partner] acts only when the core, another participant or the bus does something wrong: here they are all right
+exchange, a header with SLVERR believed
+exchange, a line with SLVERR believed
+exchange, a poll with SLVERR believed
+exchange, BRESP ignored
+exchange, RRESP ignored
+exchange, a lot of 256 lines goes through
+exchange, a lot that does not start from line 0
+exchange, a wrong line for itself goes through
+exchange, a wrong lot starts again halfway
+exchange, the lines of a discarded lot stay in the buffer
+exchange, destination that changes in the middle of a lot
+exchange, k that changes halfway
+exchange, lot number that changes halfway
+exchange, run that changes halfway
+exchange, more than 16 credits in a header
+exchange, magic not checked
+exchange, sender not checked
+exchange, impossible `head` accepted
+exchange, impossible `tail` accepted
+exchange, bell of another session
+exchange, message longer than the span
+exchange, registers written while on
+exchange, turning on before `stopped`
+exchange, lines for a participant that is off
+exchange, credits for a participant that is off
+exchange, bells repeated also to who is not there
+exchange, error 6 never
+exchange, false error 6: who went ahead stays marked
+core, consegna: lotto senza posti
+
+[halfway] acts only when the exchange or the cores are stopped with something on its way: the replay stops when nothing moves, and loads the cores again
+exchange, `idle` in the middle of a lot
+exchange, `idle` with a bell still to ring
+exchange, `idle` with credits still to send
+exchange, `idle` with lines queued for itself
+exchange, `stopped` before the confirmations
+exchange, `stopped` with reads in flight
+exchange, `stopped` with writes halfway
+exchange, credits taken while off
+exchange, lines to the machine while off
+exchange, turned off with messages in the queue: header of another one
+exchange, errors and counters not cleared
+core, consegna: ferma a metà dei passi
+core, consegna: ferma non guarda i registri verso i core
+core, consegna: prende la corsa vecchia
+core, copie in viaggio perse all'avvio
+core, fermata: resta per dopo
+core, parola della fermata non tenuta
+core, ingressi fermi aspettati
+core, raccolta: vuota con un passo in viaggio
+core, scolo: non aspetta la consegna
+core, scolo: non aspetta la pipeline
+core, scolo: non aspetta la raccolta
+
+[never so full] a queue, a buffer or a count that the programs, with at most Q copies of each lot, do not fill
+exchange, message without room in the ring
+exchange, one credit more than 16
+exchange, more than 8 polls
+exchange, writes in flight without a limit
+exchange, outgoing buffer without margin
+exchange, queue of the lots without margin
+exchange, queue towards itself without margin
+exchange, queue towards the delivery that overflows
+exchange, read with an ID still in flight
+exchange, read without room in the buffer
+exchange, `rx_pronto` ignored at the output
+exchange, `rx_pronto` ignored in the delivery
+core, agenda: due periodi avanti
+core, raccolta: copie oltre Q
+core, raccolta: fila dei lotti corta
+core, uscita: riga persa se la porta non è pronta
+
+[only slower] the values and the order stay right: only the times or the counters change
+exchange, `head` given back at half a ring and not at a quarter
+exchange, `head` given back only with the repetition
+exchange, bells repeated every 256 cycles and not 512
+exchange, message without a bell right after
+exchange, right position only for the first line of a read
+exchange, cadence of register 7 ignored
+exchange, wait of register 7 ignored
+exchange, myself like any other participant
+exchange, register 19 always 0
+exchange, register 23: one cycle out of four
+exchange, the credits alone leave only when there are no lots
+exchange, the credits for who has no room stop the others
+exchange, the polls always go before the lines
+exchange, the reader does not go round the participants
+core, pausa di un ciclo solo
+core, pausa: il conto non si carica
+core, raccolta: una copia sola
+
+[the bus] breaks a rule of the bus that the simulated memory forgives when its referee is silent: the real shell is what a real FPGA is tried with
+exchange, WLAST out of place
+exchange, address of the bell aligned to 64 bytes
+
+[a coincidence] goes wrong only when two things fall in the same cycle, and in these programs they do not
+core, apertura prima del tempo
+core, consegna: apre gli ingressi un periodo dopo
+core, consegna: decide coi confronti di prima (j)
+core, consegna: decide coi confronti di prima (j, ingressi)
+core, consegna: decide coi confronti di prima (stato, corsa)
+core, fine del periodo un ciclo prima
+core, raccolta: fine del periodo e ultimo passo insieme
+
+[too big] wants more than these circuits can take, or a run of more than 65,536 Vcycles
+core, N a 16 bit
+core, consegna: k senza giro
+core, consegna: 1.024 passi
+core, consegna: primo passo a 8 bit
+core, raccolta: 2.048 passi

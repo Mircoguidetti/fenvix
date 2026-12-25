@@ -1,6 +1,6 @@
 # lab/rtl-fpga/f2-exchange-prep. huge-pages: one FPGA with the exchange and 1-7 fakes on real huge pages; it reserves pages and mounts a hugetlbfs,
 # which the development container cannot do. aws: the long tests of the AWS commands, in parts that run together; the AWS is a fake one, there are no
-# keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 207 faults
+# keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 216 faults
 # put in the real circuit, one at a time: does the replay see them? It wants Verilator, built by lab/rtl-fpga/installa.sh and kept in the cache. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
 name: f2-exchange-prep
 on:
@@ -11,7 +11,10 @@ on:
       - lab/rtl-fpga/f2-exchange-prep/aws/**
       - lab/rtl-fpga/f2-exchange-prep/run_faults.py
       - lab/rtl-fpga/f2-exchange-prep/tests/huge_pages*
+      - lab/rtl-fpga/f2-exchange-prep/bench/**
+      - lab/rtl-fpga/f2-exchange-prep/tests/record_replay.py
       - lab/rtl-fpga/f2-exchange-prep/tests/circuit_faults.py
+      - lab/rtl-fpga/f2-exchange-prep/tests/not_shown.txt
       - .github/workflows/f2-exchange-prep.yml
   workflow_dispatch:
 permissions:
@@ -48,7 +51,7 @@ jobs:
           # 300 is the most that GitHub lists: beyond it, they run
           files=$(gh api "repos/$REPO/compare/$RANGE" --jq 'if (.files | length) >= 300 then "lab/rtl-fpga/f2-exchange-prep/aws/" else .files[].filename end') || files=lab/rtl-fpga/f2-exchange-prep/aws/
           if grep -q '^lab/rtl-fpga/f2-exchange-prep/aws/' <<<"$files"; then echo aws=yes; else echo aws=no; fi | tee -a "$GITHUB_OUTPUT"
-          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/(aws/$|host/|bench/|tests/(record_replay|circuit_faults).py)' <<<"$files"; then echo circuit=yes; else echo circuit=no; fi | tee -a "$GITHUB_OUTPUT"
+          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/(aws/$|host/|bench/|tests/(record_replay.py|circuit_faults.py|not_shown.txt))' <<<"$files"; then echo circuit=yes; else echo circuit=no; fi | tee -a "$GITHUB_OUTPUT"
 
   aws:
     needs: changed
@@ -64,12 +67,12 @@ jobs:
           - aws/tests/test_aws.py --sweep create delete
           - aws/tests/test_aws.py --sweep afi delete_afi
           - aws/tests/test_aws.py --sweep launch
-          - aws/tests/test_aws.py --sweep collect
+          - aws/tests/test_aws.py --sweep collect again
           - aws/tests/test_aws.py --sweep live
           - run_faults.py --processes 3 37-50
           - run_faults.py --processes 3 51-62
           - run_faults.py --processes 3 63-73
-          - run_faults.py --processes 3 74-82 93-97
+          - run_faults.py --processes 3 74-82 93-100
     steps:
       - uses: actions/checkout@v4
         with:

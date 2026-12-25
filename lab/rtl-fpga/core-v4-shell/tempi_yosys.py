@@ -2,19 +2,21 @@
 CL intera. Serve a trovare gratis le catene di logica troppo lunghe prima di pagare Vivado: il metro è il core di oggi.
 `larghi` cerca l'altro difetto, che qui i tempi non mostrano: un registro solo collegato a tutti i core, che sono sparsi su tutto il chip.
 
-I tempi sono STIMATI (nanosecondi): LUT 0,10 più `filo` a ogni salto; BRAM 1,02 dal clock ai dati (DS923); DSP 1,75; gli altri numeri
-qui sotto. Il filo vero lo sa solo Vivado: si guarda con più valori (FILI). I MHz valgono solo per confrontare i pezzi fra loro.
+I tempi sono STIMATI (nanosecondi): LUT 0,10 più `filo` a ogni salto; BRAM 1,02 dal clock ai dati (DS923, tabella 33); DSP 1,75. Per una URAM
+senza registro d'uscita DS923 non dà quel tempo ma solo il clock massimo, 500 MHz a -2 e 0,85 V (tabella 34, FMAX_NOPIPELINE): quindi 2,0 al più.
+Gli altri numeri qui sotto. Il filo vero lo sa solo Vivado: si guarda con più valori (FILI). I MHz valgono solo per confrontare i pezzi fra loro.
 """
 import json
 import re
 
 FILI, ARRIVO = (0.20, 0.30, 0.40), 0.05
-REGISTRI, MEM_LUT = re.compile(r'FD\w+|RAMB\w+|SRL\w+'), re.compile(r'RAM(32|64|128|256|512)\w+')
+REGISTRI, MEM_LUT = re.compile(r'FD\w+|RAMB\w+|SRL\w+|URAM288\w*'), re.compile(r'RAM(32|64|128|256|512)\w+')
+URAM_NS = 2.0
 CLOCK = {'C', 'CLK', 'CLKARDCLK', 'CLKBWRCLK', 'WCLK'}
 
 
 def _uscita(t):                                                 # dal clock all'uscita
-    return 1.02 if t.startswith('RAMB') else 0.60 if t.startswith('SRL') else 0.08
+    return URAM_NS if t.startswith('URAM') else 1.02 if t.startswith('RAMB') else 0.60 if t.startswith('SRL') else 0.08
 
 
 def _logica(t):                                                 # da un ingresso all'uscita
@@ -114,7 +116,7 @@ def pezzo_di(r, registri, atteso, tabella):
                 if b in parte and (parte[b][1][1] or parte[b][1][0][0] != '$'):
                     da.add(pezzo(parte[b][1]))
                 pila += [i for i, *_ in viene.get(b, ())]
-        da -= {'ponte', 'anello'} if len(da) > 1 else set()
+        da -= {'ponte'} if len(da) > 1 else set()
         return da.pop() if len(da) == 1 else 'altro'
 
     def pezzo(chi):

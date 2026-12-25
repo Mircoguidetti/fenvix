@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The jobs of the group `replay` of run_tests.py; each one is a program of its own.
+   replay_tests.py sizes                           the programs of circuit_faults.py reach the sizes of the big circuits and of the contract
    replay_tests.py matrix <kind> <seed> <fpgas>       every FPGA in turn is the simulated one, 5 rounds over the turn of the run number
    replay_tests.py long <seed> <fpgas> <rounds>       many rounds in a row, exchange never turned off; prints cycles and memory
    replay_tests.py faults <seed> <fpgas>              every fault is seen, and the next round after a new start is right
@@ -36,6 +37,13 @@ def wrong(p, rounds, first, *words):
     need(n < rounds, f'real {p.real}: a fault went by unseen')
     need(any(w in e for w in words), f'real {p.real}: another error, {e}')
     return e
+
+
+def sizes(folder):
+    """the programs of circuit_faults.py are big enough"""
+    import circuit_faults
+    need(not circuit_faults.sizes(), 'the recorded programs are too small')
+    return 'the recorded programs reach the sizes wanted'
 
 
 def matrix(folder, kind, seed, n):
@@ -150,9 +158,9 @@ UNSEEN = {'does not look at the room in the ring': 'the lots in flight take 24 l
 def broken(folder, seed, n, which):
     """The real circuit broken in one way of record_replay.BROKEN (0: as it is), replayed as a user would (REPLAY_TRIALS rounds, nobody slow), every FPGA in
     turn the real one: says how many times it is seen, and at least once it must be. The program matters: 32 3 is stopped by its stop lot after 2 Vcycles,
-    too few for the credits; the others never stop by themselves; `early 2` is record_replay.early"""
-    rec = rr.Recorded(folder, 'early' if seed == 'early' else 'dense', 0 if seed == 'early' else int(seed), int(n), VCYCLES)
-    seed = 0 if seed == 'early' else int(seed)
+    too few for the credits; the others never stop by themselves; `early 2`, `long 2` and `many 8` are those of record_replay.py"""
+    rec = rr.Recorded(folder, seed if seed in ('early', 'long', 'many') else 'dense', 0 if seed in ('early', 'long', 'many') else int(seed), int(n), VCYCLES)
+    seed = 0 if seed in ('early', 'long', 'many') else int(seed)
     name = (None, *rr.BROKEN)[int(which)]
     seen, tried, why = 0, [(real, every) for real in range(rec.n) for every in (1, 200)], ''
     for real, every in tried:
@@ -187,7 +195,7 @@ def halfway(folder, seed, n):
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as d:
         try:
-            print('ok   ', {'matrix': matrix, 'long': long, 'faults': faults, 'broken': broken, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
+            print('ok   ', {'matrix': matrix, 'sizes': sizes, 'long': long, 'faults': faults, 'broken': broken, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
         except rr.Difference as e:
             print('FAIL ', *sys.argv[1:], str(e)[:700])
             sys.exit(1)

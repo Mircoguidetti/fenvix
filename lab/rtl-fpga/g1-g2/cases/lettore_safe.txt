@@ -1,0 +1,53 @@
+# Mistakes of prova_lettore.py that give another wrapper and are right to pass: the wrapper stops in more benches, or the
+# piece counts for nothing there (a macro another header gives again, a directive with its default value, `begin_keywords
+# around modules the wrapper writes itself, a branch that is empty when it is taken). A new one makes the test fail: look
+# at the wrapper first, then write it here, after its kind (`safe` or `missed`).
+safe cases/round35/begin_keywords/kwchip.v _as_text leaf 0
+safe cases/round35/begin_keywords/kwchip.v _as_text leaf 3
+safe cases/round35/begin_keywords/kwchip.v _lost leaf 0
+safe cases/round35/begin_keywords/kwchip.v _lost leaf 3
+safe cases/round35/directive_before_guard/chip.v _as_text leaf 1
+safe cases/round35/directive_before_guard/chip.v _lost leaf 1
+safe cases/round35/header_in_header/chip.v _as_text leaf 2
+safe cases/round35/header_in_header/chip.v _as_text leaf 4
+safe cases/round35/header_in_header/chip.v _lost leaf 2
+safe cases/round35/header_in_header/chip.v _lost leaf 4
+safe cases/round35/header_in_header/chip.v _short leaf 2
+safe chip/guard_state/gst.v _as_text leaf 0
+safe chip/guard_state/gst.v _lost leaf 0
+safe chip/header_macros/hmc.v _as_text leaf 7
+safe chip/header_macros/hmc.v _as_text leaf 9
+safe chip/header_macros/hmc.v _first_lost cond 1
+safe chip/header_macros/hmc.v _first_lost cond 3
+safe chip/header_macros/hmc.v _lost leaf 7
+safe chip/header_macros/hmc.v _lost leaf 9
+safe chip/header_macros/hmc.v _short leaf 9
+safe chip/undefineall_ramo.v _as_text leaf 5
+safe cases/round36/bench_macro/chip.v _as_text leaf 2
+safe cases/round36/bench_macro/chip.v _as_text leaf 4
+safe cases/round36/bench_macro/chip.v _as_text leaf 9
+safe cases/round36/bench_macro/chip.v _lost leaf 4
+safe cases/round36/bench_macro_package/pk.sv _as_text leaf 4
+safe cases/round36/bench_macro_package/pk.sv _as_text leaf 5
+safe cases/round36/bench_macro_package/pk.sv _as_text leaf 7
+safe cases/round36/bench_macro_package/pk.sv _lost leaf 4
+safe cases/round36/escaped_twice/o1.v _as_text leaf 10
+safe cases/round36/escaped_twice/o1.v _as_text leaf 9
+safe cases/round36/escaped_twice/o1.v _lost leaf 10
+safe cases/round36/escaped_twice/o1.v _lost leaf 9
+safe cases/round36/escaped_twice/o1.v _other_name leaf 10
+safe cases/round36/escaped_twice/o1.v _other_name leaf 9
+safe cases/round36/escaped_twice/o1.v _outside cond 0
+safe cases/round36/escaped_twice/o1.v _outside cond 1
+safe cases/round36/escaped_twice/o1.v _outside cond 2
+safe cases/round36/escaped_twice/o1.v _outside cond 3
+safe cases/round36/escaped_twice/o1.v _short leaf 10
+safe cases/round36/package_between/pb.sv _as_text leaf 10
+safe cases/round36/package_between/pb.sv _as_text leaf 13
+safe cases/round36/package_between/pb.sv _as_text leaf 2
+safe cases/round36/package_between/pb.sv _lost leaf 8
+# not harmless, and only the contexts of `deep` find them (`missed`): the chip has an `include of a header that is not there when genera.py
+# runs, in a branch not taken, and only that header tests HH_B. The case missing_header_found (cases/round37) covers it.
+missed chip/header_untaken_branch/hh.v _first_lost cond 0
+missed chip/header_untaken_branch/hh.v _lost leaf 0
+missed chip/header_untaken_branch/hh.v _other_condition cond 0

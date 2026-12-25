@@ -27,4 +27,7 @@ module gf22_FLL (
     input CFGWEB, RSTB, PWD, RET, TM, TE, TD, output TQ, input JTD, output JTQ);
     assign FLLCLK = REFCLK, LOCK = 1'b1, CFGACK = CFGREQ, CFGQ = 32'd0, TQ = 1'b0, JTQ = 1'b0;
 endmodule
+// The pads belong to the foundry or to the FPGA maker: a plain three-state pin, without the pull-up and pull-down resistors.
+module pad_functional_pu (input OEN, I, output O, input PEN, inout PAD); assign PAD = OEN ? 1'bz : I, O = PAD; endmodule
+module pad_functional_pd (input OEN, I, output O, input PEN, inout PAD); assign PAD = OEN ? 1'bz : I, O = PAD; endmodule
 `endif

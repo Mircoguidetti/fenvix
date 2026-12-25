@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""One fault at a time in our files: at least one test must notice.   run_faults.py [--processes 2] [--part K/N] [--save] [number | group ...]
-Each fault: a copy of rtl/, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails.
+"""One fault at a time in the files of the CL: at least one test must notice.   run_faults.py [--processes 2] [--part K/N] [--save] [number | group ...]
+Each fault: a copy of the real file, one text changed (it must be there exactly once), and `run_tests.py --quick` on the listed tests until one fails.
 A signal driven twice goes unseen by Verilator: that fault is in space.py. A fault counts as seen only if the test says what the circuit did wrong
 (PROOF): a copy that does not build, or a bench that does not start, is not a fault seen. The same tests run on a copy with nothing changed, and must
 pass. --save writes results/faults.txt."""
@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
 import make_rtl  # noqa: E402
 
-M, B, T, K = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv', 'fnx4_core.sv'
+M, B, T, K, V = 'fnx4_per_cl.sv', 'fnx4_cl.sv', 'fnx_cl_f2.sv', 'fnx4_core.sv', 'fnx4_macchina.sv'
 PROGRAMS = 'mirror:0 crowded:0 held:0 held:8 circuits full:0 full:8'
 WAIT = {'tx_pronto': 'held:0 held:8', 'cr_pronto': 'dense:21 starts:2'}        # where the exchange really makes the machine wait
 FAULTS = []                                                          # (group, file, tests, old text, new text, what it is)
@@ -46,6 +46,16 @@ FAULTS += [
     ('machine', M, 'port', '.HR(1)', '.HR(0)', 'the answer one cycle early'),
     ('machine', M, 'sizes:0', '.SENZA_MEM(~MEM_MASK)', '.SENZA_MEM(MEM_MASK)', 'mask of the memories upside down'),
     ('machine', M, 'port', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'halves of a word exchanged'),
+    ('machine', M, 'port mirror:0', 'always_ff @(posedge clk) begin\n    m_rst <= rst;', 'logic m_rst0;\n  always_ff @(posedge clk) begin\n    m_rst0 <= rst; m_rst <= m_rst0;', 'the reset one cycle later'),
+    # the registers of the host port in the machine (HR = 1): only the tests of the CL have them. They were in core-v4-shell/guasti_cl4.py
+    ('host port', V, 'port mirror:0', "d_core <= rst ? '0 : va_core;", "d_core <= rst ? '0 : {va_core[N-2:0], va_core[N-1]};", 'a request to the next core'),
+    ('host port', V, 'port mirror:0', "r_rd <= r_letto ? k_rd : '0;", 'r_rd <= k_rd;', 'every core answers'),
+    ('host port', V, 'port mirror:0', 'r_letto <= r_req;', 'r_letto <= d_core[n];', 'the answer of a core taken one cycle early'),
+    ('host port', V, 'port mirror:0', 'b_reg <= a_reg;', "b_reg <= q_macch ? q_reg : '0;", 'the registers one cycle early'),
+    ('host port', V, 'port mirror:0', "a_reg <= q_macch ? q_reg : '0;", 'a_reg <= q_reg;', 'the registers read together with a core'),
+    ('host port', V, 'port mirror:0', 'r_avvio <= d_avvio && !rst;', 'r_avvio <= va_avvio && !rst;', 'the start one cycle before its data'),
+    ('host port', V, 'port mirror:0 crashes', 'r_rst == 0 ? e_tutti', "1'b1 ? e_tutti", 'errors of the cores right after the reset'),
+    ('host port', V, 'port mirror:0', 'for (int y = 0; y < NY; y++) somma', 'for (int y = 1; y < NY; y++) somma', 'a row of cores that never answers'),
     # register 0x30 and bit 4 of 0x08
     ('reset', B, 'reset', '.rst(rst || rst_core), ', '.rst(rst), ', 'register 0x30 does nothing'),
     ('reset', B, 'full:8', '.rst(rst || rst_core), ', '.rst(rst), ', 'register 0x30 does nothing, seen by the full exchange'),
@@ -107,9 +117,9 @@ def one(n, build, fault=None):
     group, path, tests, old, new, name = fault or FAULTS[n]
     d = os.path.join(build, str(n))
     rtl = os.path.join(d, 'rtl')
-    shutil.copytree(os.path.join(HERE, 'rtl'), rtl)
+    os.makedirs(rtl)
     p = os.path.join(rtl, path)
-    text = open(p, encoding='utf-8').read()
+    text = open(make_rtl.file(path), encoding='utf-8').read()
     if text.count(old) != 1:
         return False, f'the text to change is there {text.count(old)} times'
     with open(p, 'w', encoding='utf-8') as f:
