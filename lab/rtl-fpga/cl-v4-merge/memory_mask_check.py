@@ -88,9 +88,9 @@ def main():
     say(not wrong, f'{len(all_of_them)} masks, tori from 1 x 1 to 20 x 20, 1 core out of 1 to 9: the second way gives {"the same" if not wrong else wrong[:3]}')
     say(printed == f"2048'h{second(8, 8, 4):x}", f'8 x 8, 1 core out of 4: {printed}')
     straight = sum(1 << c for c in range(64) if c % 4 == 0)         # the fault: the memories one below the other, without the shift of the rows
-    jobs = {'8 x 8, 16,384 words': (f'8 8 16384 {second(8, 8, 4):x}', None), '8 x 8, 32,768 words': (f'8 8 32768 {second(8, 8, 4):x}', None),
-            'fault: the memories one below the other': (f'8 8 16384 {straight:x}', None),
-            'fault: the top does not use the mask': (f'8 8 16384 {second(8, 8, 4):x}', (design.TOP, '= `FNX4_MEM_MASK', "= '1"))}
+    jobs = {'8 x 8, 16,384 words': (f'8 8 16384 {second(8, 8, 4):x} 256 lut', None), '8 x 8, 32,768 words': (f'8 8 32768 {second(8, 8, 4):x} 256 lut', None),
+            'fault: the memories one below the other': (f'8 8 16384 {straight:x} 256 lut', None),
+            'fault: the top does not use the mask': (f'8 8 16384 {second(8, 8, 4):x} 256 lut', (design.TOP, '= `FNX4_MEM_MASK', "= '1"))}
 
     def count(name):
         size, fault = jobs[name]

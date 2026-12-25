@@ -712,6 +712,7 @@ def masks(s):
     for p in range(F):
         c4 = carica4
         v = c4.Caricatore.__new__(c4.Caricatore)
+        v.picco = {}
         v.lim, v.istr, v.p = dict(c4.LIMITI), {}, types.SimpleNamespace(L=o.L, NX=o.NX, NY=o.NY, W=doc['W'])
         v.usa_mem = {c for (q, c), i in P.sequenza(prog).items() if q == p and any(n in ('LLD', 'LST') for _t, n, _v in i)}
         v.usa_mem |= {m['core'] for m in doc['memorie'].values() if m['fpga'] == p}

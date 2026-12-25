@@ -111,6 +111,21 @@ FAULTS += [('queue', K, 'pair-e2', a, b, c) for a, b, c in (
     ('x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_r[XB-1:0]]', 'the head of the queue one cycle late'),
     ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[x_w[XB-1:0]] <= {vu[15:1], vu[16]}', 'one bit of the value wrong in the queue'),
     ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[{1\'b0, x_w[XB-2:0]}] <= vu[15:0]', 'only half of the queue'))]
+# the same queue with 256 places next to the one of K1 with 512, and a mailbox that is not the one of K1
+FAULTS += [('short queue', K, 'pair-k1-256', a, b, c) for a, b, c in (
+    ('x_testa <= xf[x_rn[XB-1:0]]', 'x_testa <= xf[x_r[XB-1:0]]', 'the head of the queue one cycle late, 256 places'),
+    ('xf[x_w[XB-1:0]] <= vu[15:0]', 'xf[{1\'b0, x_w[XB-2:0]}] <= vu[15:0]', 'only half of the queue, 256 places'),
+    ("e_piena = x_we && (x_w - x_r) == (XB+1)'(XF)", "e_piena = x_we && (x_w - x_r) >= (XB+1)'(XF / 2)", 'the queue full at half'),
+    ("e_piena = x_we && (x_w - x_r) == (XB+1)'(XF)", "e_piena = 1'b0", 'the full queue is not seen'))]
+FAULTS += [('mailbox', K, 'pair-k1', a, b, c) for a, b, c in (
+    ('cas_q <= cas[k_ra]', 'cas_q <= k_we && k_wa == k_ra ? (attivo ? cw_d : h_wd[15:0]) : cas[k_ra]', 'the mailbox gives the value written in that cycle'),
+    ('{s1_imm[5 +: CB-1], s1_par}', '{s1_imm[5 +: CB-1], !s1_par}', 'the other copy of the mailbox'),
+    ('cas[k_wa] <= attivo ? cw_d', 'cas[k_wa] <= attivo ? arr_val', 'the mailbox takes the message in place of the lot'))]
+# the form of mailbox and queue, lost at each level: a simulation does the same, only the circuit that the tool reads tells it
+FAULTS += [('form', path, 'form', a, b, c) for path, a, b, c in (
+    (T, 'XF = `FNX4_XF', 'XF = 512', 'the top does not look at the length of the queue'), (T, 'CAS_STYLE = `FNX4_CAS_STYLE', 'CAS_STYLE = "block"', 'the top does not look at the place of the mailbox'),
+    *((p, '.CAS_STYLE(CAS_STYLE)', '.CAS_STYLE()', f'the place of the mailbox stops in {p}') for p in (T, B, M, V)),
+    (K, '(* ram_style = CAS_STYLE *) ', '', 'the mailbox goes where the tool wants'), (K, '(* ram_style = CAS_STYLE *)', '(* ram_style = "distributed" *)', 'the mailbox always in LUTs'))]
 # the memories that a synthesis will ask for: 32,768 words, in some cores only
 FAULTS += [('wide', K, 'wide-memory:0', 'RIGHE = (W + 3) / 4', 'RIGHE = W > 16384 ? 4096 : (W + 3) / 4', 'only 16,384 words, one URAM'),
            ('wide', M, 'wide-memory:0', '.SENZA_MEM(~MEM_MASK)', '.SENZA_MEM(~(MEM_MASK >> 1))', 'the memories one core away')]
@@ -119,8 +134,8 @@ SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it
         'a request in the reset is not dropped': 'the machine is in reset too when it gets there (m_rst), and drops it (fnx4_macchina.sv, d_req)',
         'the request of the same cycle not counted': 'a PCIS read asks for the 8 words of a beat in a row (p_chiede): the next one comes with the cores in reset, and counts'}
 # what a test says when the circuit ran and did something wrong; for the tests not listed, those of bench/cl_cores.py, the last one
-PROOF = {'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
-         **dict.fromkeys(('model', 'pair', 'pair-e2', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
+PROOF = {'form': r'WRONG form: asked', 'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
+         **dict.fromkeys(('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
 
 
 def one(n, build, fault=None):

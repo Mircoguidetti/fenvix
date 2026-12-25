@@ -55,7 +55,7 @@ case "\$*" in
 esac
 EOS
 chmod +x $T/bin/aws
-export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA="2048'h41" FNX_MHZ=187.5
+export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA="2048'h41" FNX_MHZ=187.5 FNX_CODA=256 FNX_CASSETTA=lut
 corri() { AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
 controlla() { grep -qF -- "$2" <<<"$1" || { echo "MANCA ($3): $2"; ok=0; }; }
 # caso 1: abbonamento mancante -> si ferma prima di accendere
@@ -177,7 +177,7 @@ O=$(HOME=$T/home FNX_SHA=0123456789abcdef FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1
 UD=$(sed -n 's/^solo user-data: //p' <<<"$O")
 if [ -f "$UD" ]; then
   [ $(wc -c < $UD) -lt 16000 ] || { echo "ERRATO: user-data oltre 16 KB"; ok=0; }
-  grep -n '' $UD | grep -m1 -E 'shutdown -h|curl' | grep -q 'shutdown -h +\$TETTO_MIN' || { echo "ERRATO: lo shutdown non viene prima del download"; ok=0; }
+  grep -m1 -E 'shutdown -h|curl' $UD | grep -q 'shutdown -h +\$TETTO_MIN' || { echo "ERRATO: lo shutdown non viene prima del download"; ok=0; }
   grep -q 'poweroff -f' $UD || { echo "MANCA: poweroff -f nello user-data"; ok=0; }
   grep -qF 'sleep ${FNX_FRENO_S:-$((TETTO_MIN*60))}; poweroff -f' $UD || { echo "MANCA: secondo freno dopo TETTO_MIN minuti"; ok=0; }
   grep -q 'TETTO_MIN=1100 FNX_SHA=0123456789abcdef' $UD || { echo "MANCA: tetto e commit nello user-data"; ok=0; }
@@ -220,13 +220,14 @@ controlla "$O" "oltre il limite dell'allarme" tetto-lungo; [ $rc = 1 ] || { echo
 # caso 16b: circuito senza lo scambio vero -> si ferma prima di chiamare AWS: il top vecchio, lo scambio in un commento (di riga e di
 # blocco), l'involucro vecchio con l'anello, il ponte e il core vecchi, file vuoti. Con i file giusti la stessa copia parte
 X=$RADICE/lab/rtl-fpga; S=lab/rtl-fpga/core-v4-shell; TOP=$S/rtl/fnx_cl_f2.sv
-for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc top-fisso taglia senza-passaggio passaggio-commento senza-generatore modello top-250 clock-vuoto make_clock; do
+for c in giusto top-vecchio riga blocco anello ponte core vuoto skid crc top-fisso forma-fissa cassetta-fissa taglia senza-passaggio passaggio-commento senza-generatore modello top-250 clock-vuoto make_clock; do
   rm -rf $R2/lab; (cd $RADICE && tar cf - lab/rtl-fpga/core-v4-shell/aws lab/rtl-fpga/core-v4-shell/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R2
   case $c in top-vecchio) cp $X/fase3/f2/fnx_cl_f2.sv $R2/$TOP;; riga) sed -i 's,^  exchange_shell u_exchange,  // &,' $R2/$TOP;; blocco) sed -i 's,^  exchange_shell u_exchange.*,  /* & */,' $R2/$TOP;;
     anello) cp $X/cl-v4-exchange/frozen/before/fnx4_per_cl.sv $R2/$S/rtl/;; ponte) cp $X/cl-v4-exchange/frozen/before/fnx4_cl.sv $R2/$S/rtl/;;
     core) cp $X/cl-v4-exchange/frozen/before/fnx4_core.sv $R2/lab/rtl-fpga/core-v4/rtl/;; vuoto) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv;;
     skid) : > $R2/lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv;; crc) : > $R2/lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh;;
-    top-fisso) sed -i 's/int NY = `FNX4_NY/int NY = 8/' $R2/$TOP;; taglia) sed -i 's/^`define FNX4_W .*//' $R2/$S/rtl/fnx4_sizes.vh;;
+    top-fisso) sed -i 's/int NY = `FNX4_NY/int NY = 8/' $R2/$TOP;; forma-fissa) sed -i 's/ XF = `FNX4_XF/ XF = 512/' $R2/$TOP;;
+    cassetta-fissa) sed -i 's/ram_style = CAS_STYLE/ram_style = "block"/' $R2/lab/rtl-fpga/core-v4/rtl/fnx4_core.sv;; taglia) sed -i 's/^`define FNX4_W .*//' $R2/$S/rtl/fnx4_sizes.vh;;
     senza-passaggio) : > $R2/$S/rtl/fnxk_crossing.sv;; passaggio-commento) sed -i 's,^  fnxk_crossing #,  // &,' $R2/$TOP;; senza-generatore) sed -i 's,^  fnxk_clock #,  // &,' $R2/$TOP;;
     modello) cat $X/cl-v4-clock/bench/netlist_stubs.sv >> $R2/$S/rtl/fnxk_clock.sv;; top-250) sed -i 's/.MULT(`FNXK_MULT)/.MULT(10.0)/' $R2/$TOP;;
     clock-vuoto) sed -i 's/^`define FNXK_DIV .*//' $R2/$S/rtl/fnxk_clock_cfg.vh;; make_clock) sed -i 's/^create_generated_clock/# &/' $R2/$S/aws/make_clock.py;; esac
@@ -239,9 +240,11 @@ taglia() { # $1 = quello che deve dire, $2... = le misure cambiate
   local detto=$1; shift; pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env "$@" bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "$detto" "taglia $*"
   case "$detto" in taglia:*) controlla "$O" "CORSA PARTITA" "taglia $*";;
     *) controlla "$O" "non accendo niente" "taglia $*"; [ $rc = 1 ] && [ ! -s $T/chiamate.log ] && ! grep -q "== 1" <<<"$O" || { echo "ERRATO (taglia $*): codice $rc, o andato avanti"; ok=0; };; esac; }
-for v in FNX_CORE_X FNX_CORE_Y FNX_PAROLE FNX_MASCHERA FNX_MHZ; do taglia "manca $v (" -u $v; taglia "manca $v (" $v=; done
+for v in FNX_CORE_X FNX_CORE_Y FNX_PAROLE FNX_MASCHERA FNX_MHZ FNX_CODA FNX_CASSETTA; do taglia "manca $v (" -u $v; taglia "manca $v (" $v=; done
 for v in 0 -4 08 4.0 4x '4 2' "'4'" '$(id)'; do for k in FNX_CORE_X FNX_CORE_Y FNX_PAROLE; do taglia "$k=$v: ci vuole un numero" "$k=$v"; done; done
 for v in 41 0x41 "2048'h" "2048'h4G" "2048'hAB" "2048'b01" "2048'h41;" "2048'h$(printf 'f%.0s' $(seq 513))"; do taglia "ci vuole 2048'h e poi" "FNX_MASCHERA=$v"; done
+for v in 0 128 255 1024 0256 '256 ' '256;' lut '$(id)'; do taglia "FNX_CODA=$v: ci vuole 256 o 512" "FNX_CODA=$v"; done
+for v in LUT distributed block '"block"' 'lut ' 256 '$(id)'; do taglia "FNX_CASSETTA=$v: ci vuole lut o bram" "FNX_CASSETTA=$v"; done
 for v in si true 2 01 ' 1' '$(id)'; do taglia "FNX_MMCM_CASCADE=$v: ci vuole 1" "FNX_MMCM_CASCADE=$v"; done
 for v in 0 20 0200 200.0 187.55 200MHz 2e2 -200 '$(id)' 'off'; do taglia "FNX_MHZ=$v: ci vuole un numero" "FNX_MHZ=$v"; done
 taglia "la maschera nomina il core 8, ma i core sono 8" "FNX_MASCHERA=2048'h141"; taglia "a nessun core" "FNX_MASCHERA=2048'h0"
@@ -250,8 +253,14 @@ for v in 512 3000 65536; do taglia "$v parole per core: ci vuole una potenza di 
 M239="2048'h7$(printf 'f%.0s' $(seq 59))"        # 239 core con la memoria
 taglia "servono 801 URAM" FNX_CORE_X=17 FNX_CORE_Y=19 "FNX_MASCHERA=$M239"
 taglia "taglia: 14 x 23 core, 239 con la memoria di 32768 parole; 800 URAM" FNX_CORE_X=14 FNX_CORE_Y=23 "FNX_MASCHERA=$M239"
-taglia "servono circa 1645.5 Block RAM" FNX_CORE_X=7 FNX_CORE_Y=49 FNX_PAROLE=1024; taglia "servono circa 1902 Block RAM" FNX_CORE_X=20 FNX_CORE_Y=20 FNX_PAROLE=1024
-taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM e circa 1641 Block RAM" FNX_CORE_X=18 FNX_CORE_Y=19 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
+# lo spazio segue la forma dei core: l'ultima taglia che passa e la prima che non passa, con ognuna
+F="FNX_PAROLE=1024 FNX_MASCHERA=2048'h4"
+taglia "servono circa 1645.5 Block RAM, e per noi il chip ne ha 1644: con la cassetta in bram al massimo 342 core" $F FNX_CORE_X=7 FNX_CORE_Y=49 FNX_CASSETTA=bram; taglia "servono circa 1902 Block RAM" $F FNX_CORE_X=20 FNX_CORE_Y=20 FNX_CASSETTA=bram
+taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 872320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
+taglia "servono circa 1646 Block RAM, e per noi il chip ne ha 1644: con la cassetta in lut al massimo 385 core" $F FNX_CORE_X=2 FNX_CORE_Y=193
+taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1032000 LUT (100 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
+taglia "servono circa 1040120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
+taglia "taglia: 16 x 23 core, 1 con la memoria di 1024 parole; 369 URAM, circa 1574 Block RAM (96 %) e 1031960 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=16 FNX_CORE_Y=23 FNX_CODA=512
 taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
 # caso 16d: la frequenza che il generatore non sa fare: si ferma dopo aver scaricato make_clock.py e prima di chiamare AWS
 for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env FNX_MHZ=$v bash $QUI/lancia.sh 2>&1); rc=$?
@@ -259,8 +268,8 @@ for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console
 for v in 170 225 250; do taglia "taglia: 4 x 2 core" FNX_MHZ=$v; controlla "$O" "clock of the cores: $v MHz, crossing 1" "frequenza $v"; done
 # e arriva allo user-data come è stata scritta
 for v in '' 0 1; do O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_MMCM_CASCADE=$v FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)
-grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
-  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "Block RAM; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
+grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048'h41\" FNX_MHZ=187.5 FNX_CODA=256 FNX_CASSETTA=lut FNX_MMCM_CASCADE=${v:-0}" "$(sed -n 's/^solo user-data: //p' <<<"$O")" || { echo "MANCA: la taglia o la frequenza nello user-data (cascata <$v>)"; ok=0; }
+  c=spento; [ "$v" = 1 ] && c=acceso; controlla "$O" "cassetta in lut; FNX_MMCM_CASCADE $c" "cascata <$v>"; done
 # caso 17: raccogli.sh con la macchina già cancellata: --latest non dà più niente, la console salvata sì -> riassunto
 pulisci; echo terminated > $T/stato; echo None > $T/console_latest
 printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=3|errori=0\n' > $T/console_salvata
