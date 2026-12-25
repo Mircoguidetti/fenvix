@@ -40,18 +40,19 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | `python3 cost.py CARTELLA`, e `cost.py --counted <uscita di good>` | secondi | dentro i tetti |
 | `python3 aws/pack.py --check CARTELLA` | secondi | archivi uguali ai file |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
-| `python3 tests/test_commands.py` | circa 15 minuti | 32 gruppi su 32, con la forma 512 e `bram`; vedi sotto |
+| `python3 tests/test_commands.py` | circa 15 minuti | 33 gruppi su 33, con la forma 512 e `bram`; vedi sotto |
 | `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram"` | 1-2 minuti | passa |
 
 Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
 
-**Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 47 su 47 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` guarda la coda degli invii nel circuito finito: se in un core ha un numero di posti diverso da `FNX_CODA` il file non è buono (caso `coda`); se Vivado ha cambiato nome a quel registro e non si può contare, lo scrive e basta (caso `coda_ignota`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
+**Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 48 su 48 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` guarda la coda degli invii nel circuito finito: se in un core ha un numero di posti diverso da `FNX_CODA` il file non è buono (caso `coda`); se Vivado ha cambiato nome a quel registro e non si può contare, lo scrive e basta (caso `coda_ignota`); se la riga dei rapporti non elenca tutti i core, il file non è buono (caso `coda_nascosta`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
 
 ## 3. Che cosa manca
 1. **Dipende da `f2-exchange-prep`, che non è chiuso:** l'elenco dei bit mai mossi. Il suo `moved.py` conta male (il loro giro 12: circa 24.400 bit, non 9.483) e tre rotture semplici passano ancora ai suoi programmi. Qui non lo si lancia finché non è corretto. Quando chiude: `git pull`, `record.py`, `test_recordings.py`, `on_the_circuit.py`, `pack.py`, poi `tests/shaped.py moved --write` e il confronto con il loro elenco.
 2. I 301 guasti, una volta sola, dopo quella chiusura e su macchine GitHub: `python3 tests/shaped.py circuit_faults --part i/n`.
 3. La compilazione su Rocky 8.10 con gcc 8.5 (prova 5), su GitHub: chiedere prima le macchine al coordinatore. Qui si compila senza avvisi con gcc 13, dai soli file che la macchina scarica.
-4. L'innesto (prova 9), quando il coordinatore conferma le tre condizioni; prima le prove da 1 a 7 sui file di quel giorno.
+4. I guasti mirati ai limiti dei contatori: 8 scelti fra i 301 (`python3 tests/shaped.py circuit_faults --processes 4 'pausa di un ciclo solo' ...`). Il 25/12 i due della pausa sono visti; gli altri sei sono lenti e, a questo salvataggio, ancora in prova.
+5. L'innesto (prova 9), quando il coordinatore conferma le tre condizioni; prima le prove da 1 a 7 sui file di quel giorno.
 
 ## 4. Se il motore cambia forma
 | Resta valido | Va rifatto |
