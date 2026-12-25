@@ -5,9 +5,10 @@
 Parole usate: **innesto** è portare nei file veri una modifica già provata in copia; **ramo comune** è `claude/agenti`; **immagine** è il contenuto iniziale di una memoria; **pezzo** è la parte di memoria che sta in un core; **impronta** è un codice che cambia se il file cambia; **scambio** è quello che fa passare i dati fra le FPGA.
 
 ## Cosa ha verificato / cosa NON ha verificato
-**Verificato:** quello che è nella tabella, sul ramo comune al commit bb6db3f5 (innesto B delle memorie da file, 324 core, programma host v4, attacco a UVM) con le modifiche sopra. Le prove che partono dal Verilog con un'immagine usano una copia con in più il traduttore dell'innesto C, come ha fatto l'innesto B.
+**Verificato:** quello che è nella tabella, sul ramo comune al commit bb6db3f5 (innesto B delle memorie da file, 324 core, programma host v4, attacco a UVM) con le modifiche sopra. Le prove che partono dal Verilog con un'immagine usano una copia con in più il traduttore dell'innesto C, come ha fatto l'innesto B. Dopo l'ultima unione (`df25dcc4`, registri scritti per nome) è stato verificato quello che è nella sezione che ne parla.
 
 **NON verificato:**
+- dopo l'ultima unione: `uvm-registers` sul Rocket piccolo e su PicoRV32 con 2 FPGA, e le sue parti `firtool`, `p0p1` e `g3`;
 - niente su una FPGA vera, né una memoria a pezzi sul core v4 scritto in Verilog: `carica4.py` e `host-v4` la rifiutano e dicono perché;
 - una memoria a pezzi nell'attacco a UVM (`uvm-attach`) dentro una simulazione intera: il chip di prova non ne ha. Il revisore ha provato lettura e scrittura da sole (409 scritture ai due lati dei confini, 0 sbagliate);
 - la velocità, da rimisurare quando il compilatore darà il formato v4;
@@ -46,6 +47,23 @@ Le sei modifiche sono entrate come erano, tranne una frase di `ISA.md` rimessa a
 - **`unseen-faults/fault_effect_2.py` apriva una memoria a pezzi senza accorgersene** (medio, trovato dal revisore): su un caso costruito apposta diceva "ha effetto" di un guasto che non ne ha. Ora si ferma e lo dice, come `fault_effect.py` e `faults_probe.py`, che prima davano un errore senza spiegazione. Per non cercarli a mano ogni volta c'è `readers.py`: cerca chi nomina la sezione delle memorie di quel file (`MEM`), e fallisce se ne spunta uno nuovo; e compila i programmi C++ che usano `motore.cpp`, tranne i due banchi di `fase3/banco`, dove controlla che non guardino le memorie. È un aiuto, non una garanzia: chi legge quella sezione senza scriverne il nome non lo trova.
 - **`host-v4`** ora dice perché rifiuta una memoria a pezzi, con la sua prova e il suo guasto.
 
+## L'ultima unione: i registri scritti per nome (UVM)
+Finite le prove qui sopra, nel ramo comune è entrato il lavoro sui registri scritti per nome (`uvm-registers`, unione `df25dcc4`). Due file cambiati da tutti e due, `g1-g2/nomi.cpp` e `g1-g2/programma.py`, si sono uniti senza conflitti. Prove rifatte sui file uniti:
+
+| Prova | Esito |
+|---|---|
+| `readers.py` | si è fermato su due programmi nuovi, `g1-g2/deposit_check.py` e `.cpp`: lì `MEM` è una riga di un loro elenco, la memoria la leggono con `nomi.cpp`, che i pezzi li conosce. Messi nell'elenco con il motivo |
+| `by_name.sh`, nuovo: registri letti e scritti per nome su un circuito con una memoria in due pezzi | 1 e 2 FPGA: 200 cicli, 130 e 95 scritture, circa 410.000 bit uguali a Verilator (con 2 FPGA il registro `pc`, che dà l'indirizzo a una lettura anticipata, si può solo leggere). Con un motore che scambia i due pezzi, `genera.py` si ferma |
+| `outside.py`, tutti i passi | 50, 0 sbagliati |
+| `callers.py`; le due impronte | 29 arresti giusti, 0 errori; tutte e due passano |
+| prove dei padroni: `g1-g2` (nomi, largo, x, segno, largo_piu) e `uvm-registers` (regole, messaggi, collegamenti, accessi a caso, modello dei registri, fronte di discesa, guasti messi apposta) | OWNERS |
+| programmi e gusci di `genera.py` senza memorie grandi, contro `df25dcc4`: `dev` e PicoRV32 con 1 e 2 FPGA, `early` con 2 | uguali: cambia solo il nome della cartella scritto nel guscio |
+| `faults.py` | FAULTS |
+| memorie da file: `uvm.py`, arresti e guasti (`--graft 6`) | IMAGES |
+| su GitHub: Rocket piccolo nel guscio UVM (`g4`); `prova_semi`, `prova_casi`, `prova_comb_rotto` prima e dopo; `same.py` | GITHUB |
+
+Non rifatte: quelle scritte in cima. Le altre prove della prima tabella non usano `g1-g2`, l'unica cartella in cui i file arrivati cambiano qualcosa che c'era già.
+
 ## Che cosa cambia per chi lavora nel ramo comune
 - In un programma compilato una memoria può avere `banco` e `pezzi` al posto di `fpga`, `core` e `base` (`ISA.md` §6). In Python si passa da `split_memories.py`; in C++ `Memoria` non ha più `core` e `base`: si usa `dove(W, voce, parola)`.
 - Chi legge `memorie` senza conoscere i pezzi si deve fermare.
@@ -53,6 +71,7 @@ Le sei modifiche sono entrate come erano, tranne una frase di `ISA.md` rimessa a
 
 ## Limiti che restano, non corretti
 - Un campo in più, sconosciuto, in una memoria a pezzi: i modelli Python rifiutano il programma, la libreria in C lo ignora, come fa già con le memorie intere. Nessun valore sbagliato (trovato dal lettore gstack).
+- `genera.py` confronta da solo 8.000 cicli con Verilator e a ogni ciclo guarda tutta la memoria: con 65.536 voci non aveva finito dopo 8 minuti, e l'ho fermato. Con una memoria intera di 32.768 voci succede lo stesso, quindi non viene dai pezzi. Per una memoria grande si usa `--cicli-confronto` con un numero piccolo, come in `by_name.sh`, o `--senza-confronto`.
 - `memory-images/proofs/opening.py`, la prova da passare prima dell'innesto C, chiede ancora 11 righe di elenco per file di `host-v4`, `unseen-faults` e `lavori-lanciabili`, arrivati dopo. Mancavano già prima di questo innesto.
 - `../opentitan/PIANO.md` e la tabella di marcia dicono ancora che il compilatore rifiuta una memoria grande: sono documenti di altri, lo segnalo a chi li tiene.
 

@@ -21,7 +21,8 @@ ROOT = os.path.join(TREE, 'lab', 'rtl-fpga')
 NOT = {'fase2/modello/esporta.py', 'fase3/modello/esporta.py',                              # they write it
        'fase2/modello/test/test_corri.py', 'fase3/modello/test/test_corri.py',                # they break one on purpose
        'core-v4/guasti4.py', 'cl-v4-exchange/bench/core_alone.py', 'cl-v4-exchange/bench/mailbox_net.py',      # a parameter of the Verilog
-       'fase1/fnxir/fnx.py', 'n5-clock/fnxir2/fnx2.py', 'fase1/test/test_errori.py'}         # memories of a circuit, not of a program
+       'fase1/fnxir/fnx.py', 'n5-clock/fnxir2/fnx2.py', 'fase1/test/test_errori.py',          # memories of a circuit, not of a program
+       'g1-g2/deposit_check.py', 'g1-g2/deposit_check.cpp'}                                # a line of a list of theirs; the memory is read with nomi.cpp: by_name.sh
 KNOW = {'fase2/modello/motore.cpp', 'fase3/modello/motore.cpp', 'g1-g2/nomi.cpp'}           # they know the pieces: verilog.py, outside.py
 BENCHES = {'fase3/banco/banco.cpp', 'fase3/banco/banco_cl.cpp'}
 STOP = {'unseen-faults/fault_effect.py': ('Program', '^READ$'), 'unseen-faults/fault_effect_2.py': ('File', '^READ$'),       # who reads, and what is said when it has read
