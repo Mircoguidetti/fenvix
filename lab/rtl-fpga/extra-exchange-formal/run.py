@@ -4,7 +4,7 @@
 Needs OSS CAD Suite in PATH. Works in $FV_BUILD (default /tmp/fv-build), outside the repository. Jobs and faults are in jobs.py.
 A fault job breaks one line of the design (exact text, found exactly once), keeps ONLY the property that must see it, and must fail.
 Results: one line per job, printed and appended to results/<checks|faults>.tsv."""
-import concurrent.futures as cf, os, re, subprocess, sys, time
+import fcntl, concurrent.futures as cf, os, re, subprocess, sys, time
 from pathlib import Path
 import jobs as J
 
@@ -90,12 +90,14 @@ def main():
     todo = ([(by[f["job"]], f) for f in J.FAULTS] if faults else [(j, None) for j in J.JOBS])
     todo = [(j, f) for j, f in todo if not a or any(x in j["name"] + (f"--{f['name']}" if f else "") for x in a)]
     out = HERE / "results" / ("faults.tsv" if faults else "checks.tsv")
-    old = {}
-    if out.exists():
-        for line in out.read_text().splitlines()[1:]:
-            old[line.split("\t")[0]] = line
     now = {f"{f['job']}--{f['name']}" for f in J.FAULTS} if faults else set(by)
-    old = {k: v for k, v in old.items() if k in now}            # a check that was taken away takes its line with it
+
+    def save(new):                               # read again and written under a lock: more than one run at a time may be writing
+        with open(BUILD / "results.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            old = {x.split("\t")[0]: x for x in out.read_text().splitlines()[1:]} if out.exists() else {}
+            old = {k: v for k, v in {**old, **new}.items() if k in now}            # a check that was taken away takes its line with it
+            out.write_text("name\tmode\tdepth\tengine\tstatus\tseconds\tnote\n" + "\n".join(old[k] for k in sorted(old)) + "\n")
     bad = 0
     with cf.ThreadPoolExecutor(n) as ex:
         for r in cf.as_completed([ex.submit(run, j, f) for j, f in todo]):
@@ -103,8 +105,7 @@ def main():
             bad += not r["ok"]
             line = "\t".join(str(r[k]) for k in ("name", "mode", "depth", "engine", "status", "seconds", "note"))
             print("ok " if r["ok"] else "BAD", line, flush=True)
-            old[r["name"]] = line
-            out.write_text("name\tmode\tdepth\tengine\tstatus\tseconds\tnote\n" + "\n".join(old[k] for k in sorted(old)) + "\n")
+            save({r["name"]: line})
     print(f"{len(todo)} jobs, {bad} not as expected")
     return bad != 0
 

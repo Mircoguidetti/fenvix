@@ -14,7 +14,10 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | tabella del CRC (`fnxs_crc.svh`) | uguale alla definizione di CRC-32C per ogni riga e ogni registro | provato | tutti i casi | originale |
 | `fnxs_send` | regole del bus, posti nell'anello, testate, campanelli, righe, crediti, CRC | provato: 213 proprietà su 213, in un giro unico da zero sul file finale | per sempre | originale, misure vere |
 | `fnxs_send` | ogni campanello attivo si ripete: al più 512 cicli per ogni partecipante attivo, più 11 | provato | per sempre | originale |
+| `fnxs_send` | errore 1 per ogni risposta di scrittura non buona; contatori di righe e campanelli; `letto` si chiede di ridirlo quando è passato un quarto d'anello | provato | per sempre | originale, misure vere |
+| `fnxs_send` | regola AXI4: il primo dato si offre anche se il bus non prende mai l'indirizzo (provato sul primo campanello dopo l'accensione) | nessuna violazione | 30 cicli dal reset | originale, misure vere |
 | `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | provato: 170 proprietà su 170, in un giro unico da zero sul file finale | per sempre | originale, con **8 letture in volo invece di 24** (parametro `NID` del modulo) |
+| `fnxs_receive` | nessuna riga esce due volte; crediti dati quanti ne dice la testata e non di più; errori 2, 5 e 6 segnalati quando servono; contatori | provato: 15 proprietà su 15 | per sempre | come sopra |
 | `fnxs_receive` | le stesse, con le 24 letture vere | in coda | | originale, misure vere |
 | `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | proprietà scritte; prime corse, fermate a metà: nessuna violazione fino al ciclo 10 circa (raccolta), 12 (consegna, con reset di 3 cicli), 13 (passo) | in corso | limitata | originali, con parametri piccoli |
 
@@ -29,10 +32,17 @@ Guasti messi apposta: 133 visti su 133 (8 `exchange_skid`, 22 `exchange_ocl_tap`
 Se una di queste non è vera nella macchina reale, la prova non vale per quel caso.
 - **Tutti:** reset solo all'inizio (3 cicli per `fnx4_consegna`: con meno c'è l'errore 1); dopo lo spegnimento si riaccende solo quando il modulo dice `quiet`; numero della FPGA, anello, sessione, partecipanti e indirizzi non cambiano mai; anelli da 512 a 32.768 righe; una FPGA non è fra i propri partecipanti.
 - **`fnxs_send`:** nessun credito verso sé stessa alla porta del modulo (lo garantisce `fnxs_exchange`, provato); la risposta di scrittura arriva solo dopo l'indirizzo e l'ultimo dato; chi legge dice di aver letto solo righe già scritte; dall'altro anello non arrivano più righe di quante ne stanno oltre l'ultima testa detta.
-- **`fnxs_receive`:** la memoria può rispondere in qualunque ordine, con qualunque ritardo, mescolando le letture, con **qualunque contenuto** (vecchio, sbagliato, scritto a metà) e con errori di lettura; il mittente della stessa FPGA avanza al più di 256 righe per ciclo e mai oltre un anello (queste due cose sono proprietà di `fnxs_send`).
+- **`fnxs_receive`:** la memoria può rispondere in qualunque ordine, con qualunque ritardo, mescolando le letture, con **qualunque contenuto** (vecchio, sbagliato, scritto a metà) e con errori di lettura (per controllare che testa e coda vengano da un campanello vero si scelgono due valori qualunque e si suppone che nessun campanello li porti: vale per ogni coppia di valori); il mittente della stessa FPGA avanza al più di 256 righe per ciclo e mai oltre un anello (queste due cose sono proprietà di `fnxs_send`).
 - **`fnxs_exchange`:** dei due moduli dentro si usano solo proprietà provate su di loro.
 
 **Un difetto della mia prova, trovato da un guasto apposta e corretto.** Per `fnxs_receive` avevo scritto un'ipotesi ("quello che ho scritto e non è ancora letto sta in un anello") usando la testa che il modulo dà in quello stesso ciclo. Così una testa sbagliata veniva scartata come "impossibile" invece di essere segnalata: il guasto `head-to` non si vedeva. Ora l'ipotesi usa la testa del ciclo prima, ed è esattamente ciò che è provato per `fnxs_send` (`a_tail_room`). Il guasto adesso si vede. Ho riletto tutte le altre ipotesi delle prove cercando lo stesso difetto: nessun'altra lo ha.
+
+**Che cosa ha trovato il revisore esterno (giro 1): niente di sbagliato nei moduli, sei cose nella mia prova o nel testo, tutte corrette.**
+- ALTO: "nessuna riga esce due volte" non era provato per `fnxs_receive`. Un guasto che ripete l'ultima riga (81 righe invece di 2) passava. Ho aggiunto le proprietà: il modulo originale le rispetta, il guasto ora si vede.
+- MEDIO: in `fnxs_exchange` un'ipotesi (nessun credito preso nel primo ciclo dopo l'accensione) non era vera. Tolta: le 37 proprietà si provano lo stesso.
+- MEDIO: errori 1, 2, 5 e 6, `letto` ogni quarto d'anello e "i dati non aspettano l'indirizzo" non erano controllati né dichiarati. Aggiunti e provati, con le profondità scritte in tabella.
+- MEDIO: la memoria dei risultati di `ind.py` non teneva conto di quali ipotesi usa ogni proprietà; in teoria poteva unire due prove che si appoggiano l'una all'altra. Corretto; i risultati scritti qui non ne erano toccati.
+- BASSO: un'ipotesi non dichiarata e una prova di "non vuoto" non scritta. Ora ci sono.
 
 ## Errori
 **1. BASSO: `fnx4_consegna` scrive ancora per 1 o 2 cicli dopo un reset corto dato durante una consegna.**

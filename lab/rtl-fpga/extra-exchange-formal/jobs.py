@@ -63,6 +63,8 @@ fault("tap-time-prove", "stuck-r", T, "end else if (write_ends && ahead != 2'd0)
 X, P = "scambio-pcim/rtl/", "extra-exchange-formal/props/"
 IND = dict(top="send_ind", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ind.sv"], read="read_slang --threads 1 --top send_ind", mode="prove")
 job("send-ind-cover", **dict(IND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=26, engine=BMC)
+for _c in ("line2", "both", "bell3", "again", "quiet", "mid"):       # not empty: a run from the reset where it happens (the check wants a FAIL, that is the run)
+    job(f"send-ind-v-{_c}", **dict(IND, mode="bmc"), defs={"COVER": 1, "EASY": 1}, only=[f"v_{_c}"], depth=36, options="skip 35\n", engine="smtbmc --nopresat bitwuzla", timeout=1500, want="FAIL")
 job("send-ind", **IND, depth=2, engine="smtbmc --keep-going bitwuzla",
     uses={"i_far_e": ["i_link_g", "i_in_g", "cf_p.i_link_f", "cf_p.i_in_f", "i_front"], "i_far_z": ["i_far_e", "i_link_e", "i_in_e", "cm_p.i_link_m", "cm_p.i_in_m"],
           "i_far_l": ["i_far_z", "i_link_z1", "i_link_z2", "i_link_z3", "i_in_z1", "i_in_z2", "i_in_z3"], "i_far_y": ["i_far_l", "cl_p.i_link_l", "cl_p.i_in_l"],
@@ -92,6 +94,8 @@ RIND = dict(local=["tr.far.i_far", "id.i_bk", "id.i_bk2", "id.i_bk3", "i_r1p", "
             near={"a_head_msg": ([], [r"i_v[rp]", "i_ph", "i_mp", "i_hp2"]), "tr.i_sd": ([], [r"tr\[#\]\.i_s[gc]"]), "tr.i_sc": ([], [r"tr\[#\]\.i_sc[01]"]), "a_crc": ([], [r"i_hp4", r"tr\[0\]\.i_sd"]), "a_crc_step": ([], [r"i_ms", r"tr\[1\]\.i_sd"]), "tr.i_sc1": ([], [r"i_r4", r"tr\[#\]\.i_gt"]), "tr.i_sc0": ([], [r"tr\[#\]\.i_g4", r"tr\[#\]\.i_gk"]), "id.i_first": ([r"id\[#\]\.(pair\[\d+\]\.i_pair|i_first|i_where|i_len|i_bk)", r"id\[\d+\]\.pair\[#\]\.i_pair", r"qs\[[12]\]\.i_(qid|base)", "i_ak", "i_q", "i_qn"], [])},
             cases=recv_cases(24))
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
+for _c in ("line", "cred", "again", "quiet", "late"):       # not empty: a run from the reset where it happens (the check wants a FAIL, that is the run)
+    job(f"recv-ind-v-{_c}", **dict(RIND, mode="bmc"), defs={"COVER": 1, "EASY": 1, "NID": 8}, only=[f"v_{_c}"], depth=48, options="skip 47\n", engine="smtbmc --nopresat bitwuzla", timeout=1500, want="FAIL")
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
 job("recv-ind8", **{**RIND, "cases": recv_cases(8)}, defs={"NID": 8}, depth=2, engine="smtbmc --keep-going bitwuzla")    # 8 reads of lines in flight instead of 24
 job("recv-more", **{**RIND, "cases": recv_cases(8)}, defs={"NID": 8, "MORE": 1}, depth=2, engine="smtbmc --keep-going bitwuzla")

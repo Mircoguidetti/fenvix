@@ -31,6 +31,16 @@ recv-ind8--only-good	a_only_good	SEEN by tr.i_c1, not by tr.a_only_good	288
 recv-ind8--quiet	a_quiet	SEEN by a_quiet	73
 recv-ind8--quiet-stays	a_quiet_stays	SEEN by a_ar_on, not by a_quiet_stays	206
 recv-ind8--tail-true	a_tail_true	SEEN by i_told, not by a_tail_true	89
+recv-more--bell-error	a_e_bell	SEEN by a_e_bell	178
+recv-more--cred-again	a_cred_count	SEEN by a_cred_count	56
+recv-more--n-line	a_n_line	SEEN by a_n_line	96
+recv-more--n-message	a_n_message	SEEN by a_n_message	211
+recv-more--n-reread	a_n_reread	SEEN by a_n_reread	174
+recv-more--o-again	a_o_once	SEEN by a_o_once	121
+recv-more--r-again	a_r_on	SEEN by a_r_on, together with i_pc0	153
+recv-more--rresp	a_e_rresp	SEEN by a_e_rresp	55
+recv-more--stuck	a_e_stuck	SEEN by a_e_stuck_only, not by a_e_stuck	202
+recv-more--stuck-soon	a_e_stuck_only	SEEN by a_e_stuck_only	109
 recv-more--x-again	a_x_once	SEEN by a_x_once	69
 send-ind--accept	a_accept	SEEN by a_self i_x, not by a_accept	255
 send-ind--aw-4k	a_aw_4k	SEEN by a_aw_4k	126
