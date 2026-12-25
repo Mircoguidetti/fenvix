@@ -1,4 +1,52 @@
 line-column	result	by	seconds	change	line
-m170-57	seen	must be seen by None	3	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
-m170-72	seen	must be seen by None	2	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
-m170-80	seen	must be seen by None	2	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m69-18	seen		3	1'b0 -> 1'b1	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
+m69-27	seen		3	+ -> -	wire finale = ({1'b0, ir} + 1'b1) == n_passi;
+m70-60	seen		3	+ -> -	assign ir_n = prep_inizio ? '0 : parte ? (finale ? '0 : ir + 1'b1) : ir;
+m70-63	seen		4	1'b1 -> 1'b0	assign ir_n = prep_inizio ? '0 : parte ? (finale ? '0 : ir + 1'b1) : ir;
+m73-12	seen		2	|| -> &&	if (rst || prep_inizio) begin ta <= '0; rel <= '0; kw <= j; end
+m73-48	seen		2	<= '0 -> <= '1	if (rst || prep_inizio) begin ta <= '0; rel <= '0; kw <= j; end
+m75-47	seen		3	+ -> -	if (atterra) ta <= atterra_fine ? '0 : ta + 1'b1;
+m75-50	seen		3	1'b1 -> 1'b0	if (atterra) ta <= atterra_fine ? '0 : ta + 1'b1;
+m76-49	seen		3	- -> +	rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);
+m77-16	seen		3	&& -> ||	if (parte && finale) kw <= kw + 1;
+m77-35	seen		4	+ -> -	if (parte && finale) kw <= kw + 1;
+m97-21	seen		3	1'b0 -> 1'b1	togli[1][n] <= 1'b0;
+m99-18	seen		3	&& -> ||	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-26	seen		5	+ -> -	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-35	seen		2	&& -> ||	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-43	seen		4	+ -> -	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-58	seen		4	== -> !=	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-68	seen		3	&& -> ||	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-76	seen		5	+ -> -	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m99-101	seen		5	1'b1 -> 1'b0	if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+m105-45	seen		3	<= '0 -> <= '1	for (int d = 1; d <= DT; d++) togli[d] <= '0;
+m106-54	seen		3	1'b0 -> 1'b1	for (int d = 1; d <= 2 * DT; d++) passo[d].v <= 1'b0;
+m125-18	seen		2	! -> (nothing)	a_v <= p.v && !rst;
+m129-30	seen		6	+ -> -	a_cp[i] <= p.corsie[18*i + 13 +: 5];
+m130-19	seen		7	1'b0 -> 1'b1	a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
+m130-38	seen		7	+ -> -	a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
+m130-86	seen		7	+ -> -	a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
+m143-17	seen		51	1'b0 -> 1'b1	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m143-38	seen		50	+ -> -	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m143-41	seen		47	3'd1 -> 3'd2	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m143-46	seen		46	== -> !=	wire a_giro = {1'b0, copia[a_lotto]} + 3'd1 == q_max;
+m146-17	seen		48	&& -> ||	else if (a_v && a_ultimo) begin
+m147-54	no answer		1	+ -> -	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
+m147-57	no answer		1	2'd1 -> 2'd2	copia[a_lotto] <= a_giro ? 2'd0 : copia[a_lotto] + 2'd1;
+m148-76	seen		47	+ -> -	inizio[a_lotto] <= a_giro ? d_forma[a_lotto][HB-1:0] : inizio[a_lotto] + HB'(d_forma[a_lotto][23:16]);
+m161-28	seen		45	+ -> -	b_ind <= inizio[a_lotto] + HB'(a_riga);
+m170-57	seen		4	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-72	seen		5	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m170-80	seen		4	&& -> ||	assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
+m190-16	seen		3	<= '0 -> <= '1	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
+m190-51	seen		52	+ -> -	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
+m190-54	seen		11	1'b1 -> 1'b0	if (rst) fw <= '0; else if (partito_v) fw <= fw + 1'b1;
+m196-17	seen		29	! -> (nothing)	wire  scorre = !tx_v || tx_pronto;
+m196-23	seen		38	|| -> &&	wire  scorre = !tx_v || tx_pronto;
+m198-23	seen		40	&& -> ||	assign m_en = scorre && c_e;
+m201-22	seen		3	<= '0 -> <= '1	if (rst) begin fr <= '0; riga <= '0; tx_v <= 1'b0; end
+m201-34	seen		10	<= '0 -> <= '1	if (rst) begin fr <= '0; riga <= '0; tx_v <= 1'b0; end
+m205-36	seen		49	+ -> -	riga <= ultima_r ? '0 : riga + 1'b1;
+m205-39	seen		35	1'b1 -> 1'b0	riga <= ultima_r ? '0 : riga + 1'b1;
+m206-30	seen		26	+ -> -	if (ultima_r) fr <= fr + 1'b1;
+m206-33	seen		32	1'b1 -> 1'b0	if (ultima_r) fr <= fr + 1'b1;

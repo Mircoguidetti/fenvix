@@ -1,0 +1,102 @@
+line-column	result	by	seconds	change	line
+m67-39	seen		2	&& -> ||	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-49	seen		98	|| -> &&	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-64	seen		1	&& -> ||	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-67	seen		2	! -> (nothing)	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-80	seen		71	|| -> &&	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-95	seen		1	!= -> ==	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m68-40	seen		2	< -> <=	wire        lib_credito = occupati[lv] < q_max;
+m69-34	seen		2	!= -> ==	wire        agenda_c = n_agenda != 0;
+m70-55	seen		40	|| -> &&	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-64	seen		41	== -> !=	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-74	no answer		62	&& -> ||	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-86	no answer		62	&& -> ||	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-96	seen		42	!= -> ==	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m71-30	seen		2	&& -> ||	wire        passa = esamina && (e_credito ? lib_credito : lib_attesa);
+m72-29	seen		1	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-32	seen		3	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-43	seen		2	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-46	seen		4	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-59	seen		3	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-69	seen		3	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-72	seen		4	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-85	seen		3	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-88	seen		4	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m73-25	seen		4	1'b0 -> 1'b1	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m73-34	seen		4	+ -> -	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m73-37	seen		3	1'b1 -> 1'b0	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m73-43	seen		2	== -> !=	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m74-60	seen		2	+ -> -	assign ia_n = prep_inizio ? '0 : passa ? (ultima ? '0 : ia + 1'b1) : ia;
+m74-63	seen		42	1'b1 -> 1'b0	assign ia_n = prep_inizio ? '0 : passa ? (ultima ? '0 : ia + 1'b1) : ia;
+m82-28	seen		2	&& -> ||	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m82-40	seen		2	== -> !=	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m82-67	seen		2	&& -> ||	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m82-73	seen		2	== -> !=	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m83-25	seen		15	&& -> ||	wire oc_su = passa && e_credito && lv == LB'(i);
+m83-38	seen		17	&& -> ||	wire oc_su = passa && e_credito && lv == LB'(i);
+m83-44	seen		3	== -> !=	wire oc_su = passa && e_credito && lv == LB'(i);
+m85-50	seen		2	- -> +	wire [2:0] vi_n = viaggio[i] + {2'b0, vi_su} - {2'b0, cr};
+m89-53	seen		2	+ -> -	pronti[i] <= prep_inizio ? 3'd0 : pronti[i] + {2'b0, pr_su} - {2'b0, pr_giu};
+m89-69	seen		2	- -> +	pronti[i] <= prep_inizio ? 3'd0 : pronti[i] + {2'b0, pr_su} - {2'b0, pr_giu};
+m92-57	no answer		62	+ -> -	occupati[i] <= prep_inizio ? vi_n : occupati[i] + {2'b0, oc_su} - {2'b0, cr};
+m92-73	no answer		62	- -> +	occupati[i] <= prep_inizio ? vi_n : occupati[i] + {2'b0, oc_su} - {2'b0, cr};
+m108-22	no answer		62	== -> !=	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-31	seen		3	&& -> ||	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-46	seen		2	&& -> ||	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-50	seen		4	! -> (nothing)	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-62	no answer		62	|| -> &&	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m110-25	seen		27	&& -> ||	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m110-35	seen		1	== -> !=	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m110-43	no answer		62	&& -> ||	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m110-57	seen		2	== -> !=	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m111-32	seen		6	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-45	seen		6	|| -> &&	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-59	no answer		62	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-71	seen		2	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-82	seen		3	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-93	no answer		62	&& -> ||	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-102	seen		3	!= -> ==	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m139-23	seen		3	! -> (nothing)	assign prep_fine_d = !rst && quasi;
+m139-28	seen		2	&& -> ||	assign prep_fine_d = !rst && quasi;
+m142-13	seen		1	! -> (nothing)	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-18	seen		2	&& -> ||	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-27	seen		2	== -> !=	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-35	seen		1	&& -> ||	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-43	seen		1	== -> !=	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-55	seen		2	- -> +	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m144-29	seen		1	== -> !=	assign prep_inizio = stato == PREP && pcnt == 0;
+m148-24	seen		1	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-36	seen		1	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m153-36	seen		1	<= '0 -> <= '1	if (prep_inizio) begin avanti <= '0; primo_giro <= 1'b1; end
+m153-57	no answer		62	1'b1 -> 1'b0	if (prep_inizio) begin avanti <= '0; primo_giro <= 1'b1; end
+m155-24	seen		2	+ -> -	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-28	seen		1	1'b0 -> 1'b1	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-40	seen		1	&& -> ||	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-50	seen		2	- -> +	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-54	seen		1	1'b0 -> 1'b1	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-69	seen		1	&& -> ||	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m156-18	no answer		62	&& -> ||	if (passa && ultima) primo_giro <= 1'b0;
+m156-43	seen		2	1'b0 -> 1'b1	if (passa && ultima) primo_giro <= 1'b0;
+m159-27	seen		3	<= '0 -> <= '1	if (prep_inizio) f_v <= '0;
+m161-33	no answer		62	1'b0 -> 1'b1	if (chiude) f_v[j[0]] <= 1'b0;
+m162-42	no answer		61	1'b1 -> 1'b0	if (ferm_v) begin f_v[ferm_k0] <= 1'b1; f_w[ferm_k0] <= ferm_w; f_ferma[ferm_k0] <= |(ferm_w & maschera); end
+m164-41	no answer		61	+ -> -	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m164-69	no answer		61	- -> +	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m164-89	no answer		61	1'b0 -> 1'b1	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m164-106	no answer		62	&& -> ||	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m166-16	seen		3	== -> !=	if (stato == FERMO) begin
+m176-22	seen		1	+ -> -	pcnt <= pcnt + 1'b1;
+m177-12	seen		1	<= '0 -> <= '1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m177-34	seen		2	1'b0 -> 1'b1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m177-64	no answer		62	<= '0 -> <= '1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m177-79	seen		3	<= '0 -> <= '1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m182-30	seen		29	+ -> -	n_corsa <= n_corsa + 1; fatti <= fatti + 1; da_chiudere <= 1'b0;
+m182-71	seen		5	1'b0 -> 1'b1	n_corsa <= n_corsa + 1; fatti <= fatti + 1; da_chiudere <= 1'b0;
+m187-24	seen		2	1'b0 -> 1'b1	in_pausa <= 1'b0;
+m190-52	seen		2	1'b1 -> 1'b0	end else if (!in_pausa) begin in_pausa <= 1'b1; p_cnt <= 16'(PAUSA); end
+m191-25	no answer		62	!= -> ==	else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;
+m191-45	no answer		62	- -> +	else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;
+m191-48	no answer		62	1'b1 -> 1'b0	else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;
+m194-20	no answer		62	!= -> ==	if (s_cnt != 0) s_cnt <= s_cnt - 1'b1;
+m194-40	no answer		62	- -> +	if (s_cnt != 0) s_cnt <= s_cnt - 1'b1;
+m194-43	no answer		62	1'b1 -> 1'b0	if (s_cnt != 0) s_cnt <= s_cnt - 1'b1;

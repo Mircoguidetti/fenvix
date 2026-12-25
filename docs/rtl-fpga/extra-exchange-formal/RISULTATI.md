@@ -22,16 +22,16 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | `fnxs_send` | non si blocca: 1-3 lotti da 1-3 righe e 2 crediti verso 2 partecipanti, con un anello da 4 righe che si riempie; tutto esce e viene annunciato entro 122 cicli | 200.000 corse a caso in Verilator, tutte in tempo (la più lenta: ciclo 119) | non è una prova formale | originale |
 | `fnxs_receive` | non si blocca: 0-2 messaggi da 0-2 righe da 2 partecipanti, visibili in momenti qualunque nei primi 31 cicli, con riletture; tutto esce entro 101 cicli | 200.000 corse a caso in Verilator, tutte in tempo (la più lenta: ciclo 85) | non è una prova formale | originale, 24 letture vere |
 | `fnx4_raccolta` | parole giuste al posto giusto; lotti interi, in ordine, una volta sola; numero di corsa e di Vcycle giusti | provato | per sempre | originale, misure piccole, DT = 2 come nella macchina vera |
-| `fnx4_raccolta` | non si blocca: un passo parte appena può; il lotto è completo 2 DT + 2 cicli dopo il suo ultimo passo; con la porta libera non passano due cicli senza una riga | provato | per sempre | come sopra |
+| `fnx4_raccolta` | non si blocca: un passo parte appena può; il lotto è completo 2 DT + 2 cicli dopo il suo ultimo passo; con la porta libera non passano due cicli senza una riga; dice "ho finito" (`vuota`) esattamente quando è vero | provato | per sempre | come sopra |
 | `fnx4_consegna` | righe nuove dentro, vecchie buttate; parole, fermata e crediti giusti; solo le scritture dovute; da ferma non scrive | provato (con reset di 3 cicli) | per sempre | originale, misure piccole, DT = 2 |
 | `fnx4_consegna` | non si blocca: un lotto che può uscire esce entro 16 cicli dall'ultimo cambio di stato o di j; un credito dovuto aspetta al più 2 cicli in cui la porta è libera | provato | per sempre | come sopra (con 64 lotti l'attesa è più lunga) |
 | `fnx4_passo` | cicli in ordine, scadenze, crediti, pausa, fermata, fine; si ferma solo con tutto lo stato entrato, e appena c'è; aspetta solo per ciò che ha la scadenza nel ciclo da emettere o prima, e a fine corsa solo la parola della fermata; inizio e fine della preparazione, ritardi verso i core e la raccolta, conti per l'host | provato | per sempre, con corse fino a 100 Vcycle | originale, misure piccole; DP = 3 come nella macchina vera; con L = 3 e con L = 14 |
 | `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | caricamento delle tabelle: quello che l'host scrive in un posto resta lì, e i contatori del lotto ripartono da zero | provato, senza ipotesi sull'ambiente | per sempre | originale, misure piccole |
 
-I tre moduli `fnx4_*` hanno rispettivamente 130, 92 e 78 proprietà provate, comprese quelle di dentro (`results/induction/{raccolta,consegna,passo}-ind.tsv`).
+I tre moduli `fnx4_*` hanno rispettivamente 136, 92 e 78 proprietà provate, comprese quelle di dentro (`results/induction/{raccolta,consegna,passo}-ind.tsv`).
 
-Guasti messi apposta: 220 visti su 220, più i 2 che bloccano (visti in simulazione). Non sono tutti visti allo stesso modo:
-- 154: una corsa vera, dal reset, arriva a violare proprio la proprietà pensata per quel guasto (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`, 20 `fnxs_send`, 71 `fnx4_*`);
+Guasti messi apposta: 223 visti su 223, più i 2 che bloccano (visti in simulazione). Non sono tutti visti allo stesso modo:
+- 157: una corsa vera, dal reset, arriva a violare proprio la proprietà pensata per quel guasto (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`, 20 `fnxs_send`, 74 `fnx4_*`);
 - 30 (8 di `fnxs_send`, 22 di `fnxs_receive`): la prova di quella proprietà non passa più;
 - 36 (15 di `fnxs_send`, 21 di `fnxs_receive`): la prova si rompe in un'altra proprietà, quasi sempre una di dentro su cui quella si appoggia. La prova intera quindi vede il guasto, ma non è dimostrato che la proprietà pensata lo vedrebbe da sola. L'elenco è in `results/step-faults.tsv`.
 
@@ -93,6 +93,12 @@ I quattro guasti che non si vedevano ora sono fra quelli della prova, e si vedon
 - MEDIO: un guasto della `consegna` era contato come visto, ma lo strumento si era fermato con un errore. Rifatto con un altro risolutore: visto.
 - BASSO: la preparazione era controllata come "al più 4 cicli" invece di "4"; un ritardo DT = 1 non dichiarato.
 
+**Terzo cambio di metodo: guasti automatici.** Nei giri 5 e 6 il revisore aveva trovato lo stesso tipo di problema: un guasto messo da lui che le mie prove non vedevano. Invece di un altro giro uguale, un programma (`mutants.py`) rompe da solo, uno alla volta, ogni operatore e ogni costante dei tre moduli `fnx4_*`: 394 guasti (`results/mutants-*.tsv`). La prova per sempre ne vede 367; altri 2 li vede la prova del caricamento, qui sotto.
+- **Un buco vero nella mia prova, chiuso.** Tre guasti sul segnale `vuota` di `fnx4_raccolta` ("tutti i passi sono fatti") non li vedeva nessuna proprietà: con due la macchina non si sarebbe mai fermata, con il terzo poteva fermarsi troppo presto. Ora una proprietà dice che `vuota` è acceso esattamente quando è vero. **Il modulo la rispetta**, per sempre; i tre guasti sono fra quelli della prova e si vedono.
+- **Il caricamento delle tabelle** non era guardato da nessuna prova (due guasti della `consegna`). Ora ha la sua, con tutti gli ingressi liberi, e passa. Ho aggiunto anche i valori dopo il reset di `fnx4_passo`.
+- **I 25 guasti che nessuna prova vede li ho guardati uno per uno: non cambiano quello che il modulo fa.** Sono 17 in `passo` (valori del reset riscritti dalla preparazione prima di essere usati; l'agenda guardata qualche ciclo prima o dopo l'avvio), 7 in `consegna` (da quale lotto comincia il giro; un lotto in attesa riguardato una volta di più; dati di un registro che non è valido), 1 in `raccolta` (un core che non esiste, vietato nelle tabelle).
+- **Visti da dentro o da fuori?** Di quei 367, 257 rompono per prima una proprietà di dentro (`i_…` o senza nome). Li ho ridati alle sole proprietà che contano da fuori, dal reset, per un numero limitato di cicli (`results/mutants-*-outside.tsv`): 201 visti al primo passaggio; gli altri 56 li sto rifacendo con corse più lunghe.
+
 ## Errori
 **1. BASSO: `fnx4_consegna` scrive ancora per 1 o 2 cicli dopo un reset corto dato durante una consegna.**
 - **Che cosa succede** (MISURATO in Verilator sul file originale):
@@ -125,5 +131,6 @@ I quattro guasti che non si vedevano ora sono fra quelli della prova, e si vedon
 ## Come rifarlo
 Serve OSS CAD Suite 2026-12-23 nel PATH; per `sim/`, `replay/` e `lint.sh` serve anche Verilator. Tutto da `lab/rtl-fpga/extra-exchange-formal/`:
 - `run.py` fa le prove e i casi interessanti, `run.py --faults` i guasti, `run.py NOME` una sola; `ind.py NOME -k 1 -s yices` le prove per sempre di `passo-ind`, `passo-ind-big`, `raccolta-ind` e `consegna-ind` (da pochi secondi a 2 minuti); `step_faults.py NOME` i guasti delle prove per sempre di `fnxs_send` e `fnxs_receive`;
+- `mutants.py passo|raccolta|consegna`: i guasti automatici, 5-10 minuti l'uno; con `--outside` (e poi `--deep`) li chiede solo alle proprietà che contano da fuori;
 - `sim/run_core_env.py`: le ipotesi sul core controllate nella macchina intera, circa 12 minuti;
 - `sim/run_pair.py`: le due FPGA in Verilator, circa 2 minuti; `replay/run.sh consegna_reset`: l'errore 1; `lint.sh`: segnali scollegati.

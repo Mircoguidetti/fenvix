@@ -1,0 +1,106 @@
+line-column	result	by	seconds	change	line
+m67-16	seen		2	&& -> ||	i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
+m67-19	not seen in 18 cycles		7	! -> (nothing)	i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
+m73-20	seen		2	&& -> ||	wire i_fine = i_v && i_ultima;
+m74-17	no answer		62	1'b0 -> 1'b1	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-36	no answer		62	+ -> -	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-39	seen		3	3'd1 -> 3'd2	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-44	seen		2	== -> !=	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m78-17	no answer		61	1'b0 -> 1'b1	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-35	no answer		62	+ -> -	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-38	seen		11	3'd1 -> 3'd2	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-43	seen		11	== -> !=	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m86-52	seen		4	+ -> -	w_copia[i_l] <= w_giro ? 2'd0 : w_copia[i_l] + 2'd1;
+m86-55	seen		5	2'd1 -> 2'd2	w_copia[i_l] <= w_giro ? 2'd0 : w_copia[i_l] + 2'd1;
+m87-67	seen		41	+ -> -	w_base[i_l] <= w_giro ? d_forma[i_l][2 +: HB] : w_base[i_l] + HB'(d_forma[i_l][27:18]);
+m90-50	seen		12	+ -> -	r_copia[sl] <= r_giro ? 2'd0 : r_copia[sl] + 2'd1;
+m90-53	seen		12	2'd1 -> 2'd2	r_copia[sl] <= r_giro ? 2'd0 : r_copia[sl] + 2'd1;
+m91-55	no answer		62	+ -> -	r_base[sl] <= r_giro ? sf[2 +: HB] : r_base[sl] + HB'(sf[27:18]);
+m101-36	no answer		62	!= -> ==	wire             riguarda = stato != stato_q || j_ap_su;
+m101-47	no answer		61	|| -> &&	wire             riguarda = stato != stato_q || j_ap_su;
+m105-23	seen		2	&& -> ||	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m105-30	seen		3	== -> !=	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m105-52	seen		3	&& -> ||	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m105-58	seen		12	== -> !=	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m107-33	seen		3	<= '0 -> <= '1	if (rst) begin quanti[i] <= '0; chiuso[i] <= 1'b0; end
+m107-53	no answer		62	1'b0 -> 1'b1	if (rst) begin quanti[i] <= '0; chiuso[i] <= 1'b0; end
+m109-32	seen		3	+ -> -	quanti[i] <= quanti[i] + {2'b0, su} - {2'b0, giu};
+m109-45	seen		3	- -> +	quanti[i] <= quanti[i] + {2'b0, su} - {2'b0, giu};
+m110-37	no answer		62	1'b0 -> 1'b1	if (riguarda) chiuso[i] <= 1'b0;
+m111-26	no answer		62	&& -> ||	else if (chiudi && sl == LB'(i)) chiuso[i] <= 1'b1;
+m111-32	no answer		62	== -> !=	else if (chiudi && sl == LB'(i)) chiuso[i] <= 1'b1;
+m114-31	seen		2	!= -> ==	assign ce[i] = quanti[i] != 0;
+m154-33	seen		3	- -> +	wire [15:0] d_corsa = sc[47:32] - corsa;
+m155-28	seen		3	- -> +	wire [31:0] d_k = sc[31:0] - j_ap;         // k - j, modulo 2^32
+m156-25	seen		3	|| -> &&	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m156-34	seen		3	== -> !=	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m156-43	seen		3	|| -> &&	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m158-34	seen		3	! -> (nothing)	wire decide = fase == DECIDE && !cambiato;
+m160-25	seen		3	! -> (nothing)	wire entra = decide && !nuova && !vecchia && aperto;
+m161-25	no answer		61	&& -> ||	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m161-39	no answer		62	! -> (nothing)	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m161-48	no answer		62	&& -> ||	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m161-51	no answer		62	! -> (nothing)	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m162-22	seen		4	|| -> &&	assign esce = butta || entra;
+m166-13	seen		3	! -> (nothing)	nuova <= !d_corsa[15] && d_corsa != 0;
+m166-26	not seen in 18 cycles		17	&& -> ||	nuova <= !d_corsa[15] && d_corsa != 0;
+m166-37	seen		3	!= -> ==	nuova <= !d_corsa[15] && d_corsa != 0;
+m168-22	no answer		62	|| -> &&	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-29	seen		3	== -> !=	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-34	no answer		62	|| -> &&	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-42	seen		3	== -> !=	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-47	seen		3	&& -> ||	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-57	seen		4	!= -> ==	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m169-23	seen		4	== -> !=	di_stato <= s_tipo == T_STATO;
+m178-48	seen		32	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
+m178-77	seen		33	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
+m179-35	seen		34	== -> !=	c_copia <= sc[0] ^ (s_tipo == T_STATO);                  // S(k+1) nella copia (k+1) mod 2, gli ingressi in k 
+m180-27	seen		33	== -> !=	c_vuoto <= s_passi == 0;                                 // la fermata, o un lotto che nessun core legge
+m181-48	seen		23	== -> !=	ip <= sf[28 +: RB]; restano <= (s_passi == 0) ? 16'd1 : s_passi;
+m184-16	no answer		62	+ -> -	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m184-19	no answer		62	1'b1 -> 1'b0	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m184-43	no answer		62	- -> +	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m184-46	no answer		62	1'b1 -> 1'b0	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m185-20	no answer		62	== -> !=	if (restano == 1) fase <= SCEGLIE;
+m223-33	no answer		62	+ -> -	wire [HB-1:0]  riga_a = e1_base + ((e1.ferm || e1.vuoto) ? '0 : HB'(pu[9:0]));
+m228-30	seen		33	+ -> -	if (i_v) m[w_base[i_l] + HB'(i_riga)] <= i_d[i*16 +: 16];
+m235-20	seen		3	== -> !=	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m235-32	seen		2	&& -> ||	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m235-35	seen		2	! -> (nothing)	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m235-57	seen		32	== -> !=	e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia
+m240-23	seen		2	&& -> ||	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-26	seen		24	! -> (nothing)	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-35	seen		2	&& -> ||	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-38	seen		32	! -> (nothing)	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-48	seen		2	&& -> ||	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m240-56	seen		20	+ -> -	e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+m241-25	seen		24	+ -> -	e2_core[i] <= pu[11 + 28*i +: 11];
+m242-26	seen		25	+ -> -	e2_posto[i] <= pu[22 + 28*i +: 11];
+m243-24	seen		25	+ -> -	e2_par[i] <= pu[33 + 28*i +: 5];
+m255-18	seen		2	1'b0 -> 1'b1	cv[1][n] <= 1'b0; ca[1][n] <= '0; cd[1][n] <= '0;
+m256-48	seen		2	&& -> ||	for (int i = 0; i < CN; i++) if (e3_cv[i] && e3_core[i] == 11'(n)) begin
+m256-62	seen		26	== -> !=	for (int i = 0; i < CN; i++) if (e3_cv[i] && e3_core[i] == 11'(n)) begin
+m257-20	seen		2	! -> (nothing)	cv[1][n] <= !rst; ca[1][n] <= {e3_posto[i], e3.copia}; cd[1][n] <= e3_d[i];
+m277-18	seen		22	|| -> &&	scrive = e1.v || e2.v || e3.v;
+m277-26	seen		24	|| -> &&	scrive = e1.v || e2.v || e3.v;
+m280-22	seen		23	!= -> ==	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-34	seen		26	&& -> ||	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-37	seen		28	! -> (nothing)	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-45	seen		30	&& -> ||	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m280-48	seen		27	! -> (nothing)	assign ferma = fase != CONSEGNA && !scrive && !entra;
+m288-38	seen		3	&& -> ||	wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
+m288-42	seen		8	! -> (nothing)	wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
+m288-48	seen		7	|| -> &&	wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
+m291-35	seen		2	&& -> ||	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-41	seen		4	== -> !=	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-51	no answer		61	+ -> -	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-66	seen		3	&& -> ||	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-79	seen		2	&& -> ||	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m291-87	no answer		61	== -> !=	wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
+m292-62	seen		6	+ -> -	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m292-67	seen		7	- -> +	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m292-87	seen		2	&& -> ||	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m292-101	seen		7	== -> !=	always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+m297-27	seen		2	1'b0 -> 1'b1	if (rst) begin cr_v <= 1'b0; cl <= '0; end
+m298-13	seen		7	! -> (nothing)	else if (!cr_v || cr_pronto) begin
+m298-19	seen		6	|| -> &&	else if (!cr_v || cr_pronto) begin

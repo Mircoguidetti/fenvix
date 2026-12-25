@@ -10,6 +10,7 @@ passo-bmc	bmc	16	abc bmc3	PASS	133.4
 passo-cover	cover	40	smtbmc yices	PASS	60.1	
 raccolta-bmc	bmc	12	abc bmc3	PASS	68.0	
 raccolta-cover	cover	30	smtbmc bitwuzla	PASS	7.9	
+raccolta-ind	prove	2	smtbmc yices	PASS	580.3	
 send-again	prove	2	smtbmc bitwuzla	PASS	5.2	
 send-ev	prove	4	smtbmc bitwuzla	PASS	12.1	
 send-w-cover	cover	30	smtbmc bitwuzla	PASS	33.7	
