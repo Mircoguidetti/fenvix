@@ -8,7 +8,7 @@ Per la sessione di Claude che continua il lavoro e vede solo questo repository.
 **Verificato:**
 - `PASSAGGIO-giro12.patch` si applica al commit `9265ca10`. Su una copia, i tre difetti del giro 12 si vedono e il circuito giusto passa i tre programmi cambiati o nuovi;
 - lo stato delle prove su GitHub, letto alle 08:52 UTC del 25/12;
-- un revisore nuovo, con il solo repository, è riuscito a ripartire: 0 critici, 0 alti, 1 medio e 4 bassi, corretti qui e nel `README.md`.
+- un revisore nuovo, con il solo repository, è riuscito a ripartire: 0 critici, 0 alti, 1 medio e 4 bassi, corretti qui e nel `README.md`. Un secondo revisore ha riletto le correzioni: 0 critici, 0 alti, 2 medi, 1 basso, corretti anche questi; quest'ultima correzione non è stata riletta. I due esiti sono in `gstack/13-passaggio.md`.
 
 **NON verificato:**
 - l'elenco dei bit rifatto con la patch: `moved.py` corretto lo hanno fatto girare i due revisori, ognuno sulla sua copia, non io;
@@ -77,7 +77,7 @@ gh api repos/mircoguidetti/fenvix/actions/jobs/<id>/logs | sed 's/^[^ ]* //' | g
 
 **Un consiglio, da far decidere a gstack:** per cinque giri di fila gli alti sono stati dello stesso tipo, "manca una misura". Se anche il giro 13 ne trova, non conviene aggiungere un altro programma. L'elenco dei bit corretto è il limite onesto: quello che non si muove è scritto, e per il resto valgono le prove simulate del core (179 rotture su 179) e dello scambio (137 su 137). La ripetizione serve a sapere se la FPGA vera si comporta come il circuito simulato.
 
-La regola che propongo a gstack: un alto di questo tipo diventa un limite dichiarato solo se il bit è scritto in `not_moved.txt` (o la rottura in `not_shown.txt`), se le prove simulate del core o dello scambio lo vedono, e se un revisore nuovo dice che va bene. Se manca una delle tre cose, si corregge. Finché gstack non ha deciso, vale la regola di `CLAUDE.md`: con un alto aperto il lavoro non si chiude.
+Una strada possibile, da portare a gstack: se il bit è scritto in `not_moved.txt` (o la rottura in `not_shown.txt`) e le prove simulate del core o dello scambio lo vedono, si chiede a un revisore nuovo se il rilievo è ancora un alto o è un limite dichiarato. Il voto lo abbassa solo lui, con la prova. Se per lui resta un alto, si corregge o decide Mirco: gstack non può cambiare la regola di `CLAUDE.md`, con un alto aperto il lavoro non si chiude.
 
 ## 6. Come si chiude
 Il lavoro è chiuso quando tutte queste cose sono vere:
@@ -102,7 +102,7 @@ Mirco non ha ancora deciso le 20 ore di prova vera. Il ruolo IAM chiede un sì a
 - **Periodi di 65.535 cicli.** Il banco del core si arrende prima: per questo c'è `v_longer` in `record_replay.py`.
 - **Le registrazioni non si caricano su un'immagine vera di forma diversa** da quella con cui sono fatte: vanno rifatte (paragrafo 5 di `RISULTATI.md`).
 - **Tempi, con 4 processori:** `run_tests.py --quick lint platform peers` un minuto; una rottura che nessun programma fa vedere, 20-30 minuti o più. Una alla volta: `circuit_faults.py --replayed "<nome>" <numero del programma>`.
-- **Tempi interi di `run_tests.py` e `run_faults.py`:** sul codice di adesso non li ho misurati. Conviene lanciarli a gruppi, in sottofondo.
+- **Tempi interi di `run_tests.py` e `run_faults.py`:** sul codice di adesso non li ho misurati. A gruppi vanno bene per provare, ma `results/tests.txt` e `results/faults.txt` li scrive solo la corsa intera, senza argomenti: per chiudere serve quella, in sottofondo.
 - **gstack** può non esserci sulla macchina nuova: si clona da `github.com/garrytan/gstack` e si seguono i file della skill.
 - **Disco.** Servono almeno alcuni GB liberi: poche forme del circuito occupano già 1,2 GB. Tenere `F2X_BUILD` fuori dal repository e svuotare le cartelle vecchie.
 - **Revisori.** Ricevono i file, la domanda e quali limiti sono già dichiarati nei documenti, non le nostre conclusioni. Lavorano su copie e scrivono solo il loro rapporto in `gstack/`.
