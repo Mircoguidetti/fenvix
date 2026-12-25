@@ -61,7 +61,7 @@ def guard():
 
 def prove(a):
     if a[5].startswith("local:"):               # first within one state, without the step: what follows from the properties of `uses` alone. If it does not, the usual way
-        b = list(a); b[2], b[3], b[5], b[8], b[11], b[12] = 0, "bitwuzla", a[5][6:], [], ((), ()), a[12] and (a[12][0].lstrip("+"), a[12][1])
+        b = list(a); b[2], b[3], b[5], b[8], b[11], b[12] = 0, "bitwuzla", a[5][6:], [], ((), a[11][1]), a[12] and (a[12][0].lstrip("+"), a[12][1])
         signal.alarm(a[4] + 90); r = prove_with(b); signal.alarm(0)
         if r[1] == "proved":
             return r
@@ -97,7 +97,7 @@ def prove_with(a):
             net = cases[0].lstrip("+")          # "+net": its value in the state after
             e = smt.net_expr(top, f"s{k}" if net != cases[0] else "s0", [net])
             w = smt.net_width(top, [net])
-            each = [f"(= {e} #b{v:0{w}b})" for v in cases[1]]
+            each = [f"(= {e} #b{v:0{w}b})" for v in cases[1]] if w > 1 else [e if v else f"(not {e})" for v in cases[1]]      # one bit is a Bool
             todo = each + ["(not (or " + " ".join(each) + "))"]
         while True:
             if todo[0]:
@@ -220,7 +220,9 @@ def main():
     first = min(last, int(opt["-1"]))
     # two rounds: a short one, then what is left with all the time, the properties inside a loop one copy at a time
     with mp.get_context("spawn").Pool(int(opt["-j"]), guard) as pool:
-        todo = [(g, i, first) for g, i in wanted.items() if g not in known]
+        # local and with `near`: one copy at a time from the start, so that the equal registers are seen as such at once (CRC of 512 bits: nothing instead of minutes)
+        alone = lambda g: bare(g) in job.get("local", ()) and bare(g) in job.get("near", {}) and len(copies.get(g, {})) > 1
+        todo = [x for g, i in wanted.items() if g not in known for x in ([(c, n, first) for c, n in copies[g].items() if c not in known] if alone(g) else [(g, i, first)])]
         while todo:
             again = []
             for name, res, s, text, n in pool.imap_unordered(prove, [(smt2, top, k, opt["-s"], t, ("local:" if bare(g) in job.get("local", ()) else "") + g, i, [x for x in opt["--show"].split(",") if x], sorted(x for v in groups.values() for x in v), inner, used(g), near(g), split(g)) for g, i, t in todo]):

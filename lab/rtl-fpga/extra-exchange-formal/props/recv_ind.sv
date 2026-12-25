@@ -323,12 +323,14 @@ module recv_ind (
   end
   // the line of which r2 and r3 hold the pieces of the CRC: the CRC is compared here, once, and not for every line followed
   wire [BB:0] r1p = base[dut.r1_t] + (BB+1)'(dut.r1_i);
-  logic [511:0] r2d, r3d; always_ff @(posedge clk) begin r2d <= dut.r1_d; r3d <= r2d; end
+  wire [73:0] r3s = {dut.r3_n, dut.r3_ok, dut.r3_err, dut.r3_c, dut.r3_b}; logic r3vd; logic [73:0] r3sd;
+  logic [511:0] r2d, r3d, r3dd; always_ff @(posedge clk) begin r2d <= dut.r1_d; r3d <= r2d; r3dd <= r3d; r3sd <= r3s; r3vd <= dut.r3_v && !rst; end
   function automatic logic same_sum(input logic [73:0] s, input logic [511:0] d); same_sum = s[73:66] == d[135:128] && s[63:32] == d[191:160] && s[31:0] == crc_line(d); endfunction
   always_comb if (started) begin
     if (dut.line_v && p_on) i_r1p: assert (dut.w - r1p != 0 && dut.w - r1p <= occ && dut.r1_a == r1p[BB-1:0]);      // the place being written is among those not checked yet
     if (dut.r2_v) i_r2d: assert (dut.r2_p == dut.crc_pieces(r2d) && dut.r2_c == r2d[191:160] && dut.r2_n == r2d[135:128]);
-    if (dut.r3_v) i_r3d: assert (same_sum({dut.r3_n, dut.r3_ok, dut.r3_err, dut.r3_c, dut.r3_b}, r3d));
+    if (dut.r3_v) i_r3d: assert (same_sum(r3s, r3d));
+    if (r3vd) i_r4: assert (same_sum(r3sd, r3dd));
   end
   for (genvar t = 0; t < 2; t++) begin : tr
     always_ff @(posedge clk) begin
@@ -356,8 +358,15 @@ module recv_ind (
     wire [BB:0] tbk = dut.w - base[ti[t]];
     wire [73:0] su = summary(td[t], tpos[t], tp[t], terr[t]);
     // copies of what goes into `summary_m` for this line, and of the line it was made from
-    logic [73:0] sg; logic [511:0] gd;
-    always_ff @(posedge clk) if (st[t] == Q && dut.r3_v && dut.r3_t == ti[t] && b3 == tb[t]) begin sg <= {dut.r3_n, dut.r3_ok, dut.r3_err, dut.r3_c, dut.r3_b}; gd <= r3d; end
+    logic [73:0] sg; logic [511:0] gd; logic sgv;       // sgv: the copies have been taken at least once
+    (* keep *) wire tk = st[t] == Q && dut.r3_v && dut.r3_t == ti[t] && b3 == tb[t];
+    always_ff @(posedge clk) begin
+      if (rst) sgv <= 1'b0; else if (tk) sgv <= 1'b1;
+      if (tk) begin sg <= r3s; gd <= r3d; end
+    end
+    logic tkd, sgvd; logic [511:0] gdd; logic [73:0] sgd;
+    always_ff @(posedge clk) begin tkd <= tk && !rst; sgvd <= sgv && !rst; gdd <= gd; sgd <= sg; end
+    wire sc_ok = same_sum(sg, gd);
     wire [BB-1:0] pl_ = ta[t][BB-1:0];
     wire [3:0] ic = tc[t] - dut.cr[3:0];
     wire alive = st[t] != NONE && st[t] != DONE;
@@ -373,7 +382,13 @@ module recv_ind (
         if (8'(don) + 8'(in4) > 8'(tb[t])) i_q7: assert (dut.summary_m[pl_] == sg);
         if (dut.r3_v && !(dut.r3_t == ti[t] && b3 == tb[t])) i_ap3: assert (dut.r3_a != pl_);        // what is written now goes somewhere else (same for i_ap1)
       end
-      if ((st[t] == Q && 8'(don) + 8'(in4) > 8'(tb[t])) || st[t] == KK) begin i_sg: assert (gd == td[t] && sg[65] == hdr_ok(td[t], tpos[t], tp[t]) && sg[64] == terr[t]); i_sc: assert (same_sum(sg, gd)); end
+      if ((st[t] == Q && 8'(don) + 8'(in4) > 8'(tb[t])) || st[t] == KK) i_sg: assert (sgv && gd == td[t] && sg[65] == hdr_ok(td[t], tpos[t], tp[t]) && sg[64] == terr[t]);
+      if (sgv && tkd) i_sc1: assert (sc_ok);        // just taken
+      if (sgv && !tkd) i_sc0: assert (sc_ok);       // taken before
+      // the same facts one cycle later, on plain copies: so the CRC goes from one place to the other without a choice in the middle
+      if (sgvd) i_g4: assert (same_sum(sgd, gdd));
+      i_gt: assert (!tkd || (r3vd && gd == r3dd && sg == r3sd));
+      i_gk: assert (tkd || (sgv == sgvd && (!sgv || (gd == gdd && sg == sgd))));
       if (st[t] == Q && dut.line_v && !(dut.r1_t == ti[t] && arr == tb[t])) i_ap1: assert (dut.r1_a != pl_);
       if (alive && st[t] != Q && st[t] != XX && st[t] != OO && dut.line_v) i_ap2: assert (dut.r1_a != pl_);
       if (alive && st[t] != Q && st[t] != XX && st[t] != OO) begin i_buf: assert (dut.buf_m[pl_] == td[t]); i_pos: assert (ta[t] - dut.r < ak - dut.r); end

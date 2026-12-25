@@ -79,8 +79,8 @@ def recv_cases(nid):                         # some properties go case by case o
     return {"id.i_first": ("case_q1", range(nid)), "tr.i_ap1": ("dut.r1_t", range(nid)), "i_r1p": ("dut.r1_t", range(nid)), "tr.i_ap3": ("dut.r3_t", range(nid)), **{x: ("tr[#].case_ti", range(nid)) for x in ("tr.i_buf", "tr.i_q4", "tr.i_q5", "tr.i_q6", "tr.i_q7")}}
 
 
-RIND = dict(local=["tr.far.i_far", "id.i_bk", "id.i_bk2", "id.i_bk3", "i_r1p", "tr.i_ap1", "tr.i_ap2", "tr.i_ap3"], top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove",
-            uses={"i_hd2": ["i_pc0"], "i_hd3": ["i_pc0", "pl.i_cf1", "i_hd2"], "i_ld": ["i_hd1", "i_hd2", "i_hd3"], "i_hc2": ["i_hp1", "i_hp2"],
+RIND = dict(local=["tr.far.i_far", "id.i_bk", "id.i_bk2", "id.i_bk3", "i_r1p", "tr.i_ap1", "tr.i_ap2", "tr.i_ap3", "tr.i_sc1", "tr.i_sc0"], top="recv_ind", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_ind.sv"], read="read_slang --threads 1 --top recv_ind", mode="prove",
+            uses={"tr.i_sc1": ["i_r4", "tr.i_gt"], "tr.i_sc0": ["tr.i_g4", "tr.i_gk"], "i_hd2": ["i_pc0"], "i_hd3": ["i_pc0", "pl.i_cf1", "i_hd2"], "i_ld": ["i_hd1", "i_hd2", "i_hd3"], "i_hc2": ["i_hp1", "i_hp2"],
                   "id.i_bk": ["id.i_first", "id.i_done", "id.i_where", "id.i_len", "i_q", "i_ak"],
                   "id.i_bk2": ["id.i_first", "id.i_done", "id.i_where", "id.i_arr", "id.i_fin", "id.i_len", "id.i_bk", "i_q", "i_ak"],
                   "id.i_bk3": ["id.i_first", "id.i_done", "id.i_where", "id.i_arr", "id.i_fin", "id.i_len", "id.i_bk", "i_q", "i_ak"],
@@ -89,7 +89,7 @@ RIND = dict(local=["tr.far.i_far", "id.i_bk", "id.i_bk2", "id.i_bk3", "i_r1p", "
                   "tr.i_ap1": ["tr.far.i_far", "tr.i_q1", "tr.i_q2", "tr.i_st", "id.i_len", "id.i_arr", "id.i_bk", "id.i_busy", "id.i_none", "i_ak", "i_r1", "i_r1p"],
                   "tr.i_ap2": ["i_r1p", "i_keep", "i_wr", "tr.i_pos", "tr.i_st", "i_ak"],
                   "tr.i_ap3": ["tr.far.i_far", "tr.i_q1", "tr.i_st", "id.i_len", "id.i_bk", "id.i_arr", "i_b3", "id.i_bk3", "tr.i_q2", "i_ak"]},
-            near={"id.i_first": ([r"id\[#\]\.(pair\[\d+\]\.i_pair|i_first|i_where|i_len|i_bk)", r"id\[\d+\]\.pair\[#\]\.i_pair", r"qs\[[12]\]\.i_(qid|base)", "i_ak", "i_q", "i_qn"], [])},
+            near={"tr.i_sc1": ([], [r"i_r4", r"tr\[#\]\.i_gt"]), "tr.i_sc0": ([], [r"tr\[#\]\.i_g4", r"tr\[#\]\.i_gk"]), "id.i_first": ([r"id\[#\]\.(pair\[\d+\]\.i_pair|i_first|i_where|i_len|i_bk)", r"id\[\d+\]\.pair\[#\]\.i_pair", r"qs\[[12]\]\.i_(qid|base)", "i_ak", "i_q", "i_qn"], [])},
             cases=recv_cases(24))
 job("recv-ind-cover", **dict(RIND, mode="cover"), defs={"COVER": 1}, without=["a_*", "i_*"], depth=34, engine=BMC)
 job("recv-ind", **RIND, depth=2, engine="smtbmc --keep-going bitwuzla")
