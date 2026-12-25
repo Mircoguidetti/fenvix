@@ -1,17 +1,15 @@
 #!/bin/bash
-# One line of run.txt on one machine (.github/workflows/memory-images.yml): the tests of the other jobs, on the tree with the changes 1, 2 and 3.
+# One line of run.txt on one machine (.github/workflows/memory-images.yml): the tests of the other jobs, on the tree of a graft that has not been made yet.
 #   exchange ARGUMENTS     cl-v4-exchange/run_tests.py
 #   lane ARGUMENTS         lane-compiler/ARGUMENTS
-#   g4 small|big           g4/prova_g4.sh of the UVM branch, joined to the rest
-#   host ARGUMENTS         host-v4/tests/ARGUMENTS of its branch, joined to the rest, with the changes 4, 5, 6 and host-v4.patch too
-# The commits of the day are here:
-COMMON=73e28dc2; COMPILER=5f44b510; UVM=c350446c; HOST=484d4f48; APPLY="1 2 3"
+#   g4 small|big           g4/prova_g4.sh
+#   host ARGUMENTS         host-v4/tests/ARGUMENTS
+# The common branch of the day, the branches joined to it if there are any, and the changes on top:
+COMMON=35f024ff; JOIN=""; APPLY="4 5 6 host"
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); export FNX_STRUMENTI=${FNX_STRUMENTI:-$HOME/strumenti}; T=${RUNNER_TEMP:-/tmp}/graft; L=$T/lab/rtl-fpga
 kind=$1; shift
-join=(); [ "$kind" != g4 ] || join=("$UVM")
-[ "$kind" != host ] || { join=("$HOST"); APPLY="1 2 3 4 5 6 host"; }
-bash "$HERE/tree.sh" "$T" "$APPLY" $COMMON $COMPILER "${join[@]}"
+bash "$HERE/tree.sh" "$T" "$APPLY" $COMMON $JOIN
 source "$FNX_STRUMENTI/ambiente.sh"; PY=$FNX_STRUMENTI/venv/bin/python; "$PY" -m pip install -q --only-binary :all: numpy==2.2.6
 aws() {
     bash "$L/fase3/f2/prendi_aws_cl.sh" "$HOME/aws-fpga-f3"
@@ -23,7 +21,7 @@ aws() {
 case $kind in
   exchange)
     aws; cd "$L/cl-v4-exchange"
-    python3 make_rtl.py --check | grep changed || true        # which files these tests have never seen: only 1, 2 and 3 may have changed them
+    python3 make_rtl.py --check | grep changed || true        # which files these tests have never seen: only the changes may have touched them
     python3 make_rtl.py > /dev/null                           # only in this copy: the tests refuse to start with a file they do not know
     python3 run_tests.py "$@";;
   lane) cd "$L/lane-compiler"; "$PY" "$@";;
