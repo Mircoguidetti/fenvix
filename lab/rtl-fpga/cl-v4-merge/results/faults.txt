@@ -1,4 +1,4 @@
-# Every case of fault_in_real_file.py on the circuit of K1. On GitHub Actions, run 51701565621 (commit 9dc83739), but for "core, memory", which ran here: there Yosys stopped while it was starting
+# Every case of fault_in_real_file.py on the circuit of K1. On GitHub Actions, run 51701565621 (commit 9dc83739), but for "core, memory", which ran here: there Yosys stopped during the synthesis, and the log does not say why
 no fault: every test must pass
   ok    model: passes
   ok    pair: passes

@@ -20,9 +20,9 @@ somma 2 x 2           15789     2864      359     5720    103.5        8        
 intera 2 x 2          16003     2928      427     9049    103.5        8        4
 differenza              214       64       68     3329        0        0        0   ponte e registri della macchina, meno quello che Yosys semplifica fra un pezzo e l'altro
 
-8 x 8: 180127 LUT in tutto (13.8 % del chip, 16.6 % di quelle libere, se la shell tiene delle LUT la stessa parte che delle BRAM)
+8 x 8: 180127 LUT in tutto (13.8 % del chip, 17.4 % di quelle libere)
 8 x 8: 128 URAM, 16.0 % delle 800 libere (soglia 90 %): ci sta
-8 x 8: 390 BRAM36, 23.2 % delle 1680 libere (soglia 90 %): ci sta
+8 x 8: 390 BRAM36, 23.7 % delle 1644 libere (soglia 90 %): ci sta
 core di oggi, 64: 342016 LUT, 1280 BRAM36, senza nodi, ponte e macchina
 
 # Percorso peggiore, STIMATO dalla rete di Yosys (tempi_yosys.py) con tre valori del filo a ogni salto (0,2 0,3 0,4 ns: quello vero lo

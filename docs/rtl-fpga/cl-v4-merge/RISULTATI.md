@@ -1,6 +1,6 @@
 # Riporto di E2 nel circuito vero, e K1: risultati (24/12/2026)
 
-**Riporto: CHIUSO (25/12/2026). K1: IN CORSO.** Il lavoro sull'orologio (E3) aspetta che qui ci sia scritto "chiusi" per tutti e due.
+**Riporto e K1: CHIUSI tutti e due (25/12/2026).** Il lavoro sull'orologio (E3) può partire da questi file.
 
 Incarico: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-24-12-e2.md`, testo 1. Piano: `PIANO.md`. Costo: 0 €. Nessuna macchina accesa, nessuna sintesi lanciata.
 Le scelte sono "decise da Claude, da rivedere".
@@ -23,7 +23,7 @@ Le modifiche di E2 sono nelle cartelle vere: il core con programma e dati nelle 
 | 2 | ponte, registro 0x30, `rst` dei core, scambio pieno | tutte passate |
 | 2 | guasti della CL (`run_faults.py`) | **183 su 183 come devono essere: 179 presi, e 4 che non cambiano niente e infatti non si vedono** (il perché di ognuno è in `run_faults.py`, `SAME`), in 8 parti su GitHub (corsa 51682277577, circuito del commit 5d21c288, che non è cambiato fino a K1); le stesse prove senza guasto passano. Registri in `lab/rtl-fpga/cl-v4-exchange/results/` al commit 653ecef1 |
 | 2 | guasti del core, lista intera (`core-v4/guasti4.py`) | **179 presi su 179** |
-| 2 | un guasto messo nel **file vero**, una prova alla volta | **5 guasti nei quattro file, ognuno visto da solo da ogni prova che legge quel file** (12 prove); senza guasto le 11 prove passano (`fault_in_real_file.py`, esito in `lab/rtl-fpga/cl-v4-merge/results/faults.txt` al commit 653ecef1) |
+| 2 | un guasto messo nel **file vero**, una prova alla volta | **5 guasti nei quattro file, ognuno visto da solo da ogni prova che la lista di `fault_in_real_file.py` gli dà** (12 prove); senza guasto le 11 prove passano (`fault_in_real_file.py`, esito in `lab/rtl-fpga/cl-v4-merge/results/faults.txt` al commit 653ecef1) |
 | 3 | comandi AWS: `fai_aws.py --controlla`, `prova_rapporti.py`, `test_aws_finto.sh`, `test_macchina.sh`, `test_collect.py` | passano tutti. Nei file che la macchina scarica c'è lo scambio e non l'anello. Con il top, il ponte, l'involucro o il core di prima, o con un file vuoto, `lancia.sh` **si ferma prima di chiamare AWS** |
 | 3 | la cartella che leggerebbe Vivado, aperta con Yosys (`prova_design.py`) | lo scambio c'è, l'anello no; 4 errori messi apposta, visti |
 | 4 | `regola.py` legge le righe nel formato vecchio, quello della sintesi pagata del 24/12 | sì, con righe scritte per la prova: il file vero non è nel repository; `--prova` passa e le frasi nei quattro documenti non sono cambiate |
@@ -106,6 +106,7 @@ MISURATO con Yosys sui pezzi, STIMATO per Vivado (`cl-v4-merge/space_large.py`, 
 | 18 × 18 = 324 | 81,3 % / 79,7 % | **1.560 = 94,9 %** | 648 = 81,0 % | 405 = 50,6 % / 486 = 60,8 % |
 
 - **A 324 core le Block RAM sono al 94,9 %, contro il 92 % dell'incarico.** La differenza sta nella raccolta e nella consegna: Yosys ne conta 85, Vivado il 24/12 ne ha usate 32. Con quel numero si ritrova il 92 % (91,7 %). In tutti e due i casi ci stanno, ma sopra la soglia del 90 % che usiamo nelle nostre stime: che Vivado ci riesca lo dice solo la sintesi. Il limite sono le Block RAM, non le URAM né le LUT.
+- **Le LUT a 324 core sono all'80-81 %, contro il 64 % della stima di prima** (`synthesis_speed.txt`). Quella non contava le LUT della coda, 248 in più per core, circa 8 punti. Altri 6 vengono dal programma: per il core della sintesi del 24/12 Yosys conta 1.763 LUT, Vivado 1.560. Il resto è la raccolta e la consegna, che crescono con i core.
 - **I due modi.** Il primo somma i pezzi. Il secondo prolunga la retta fra due CL intere, 3 × 3 e 5 × 5. Danno le stesse memorie, e LUT entro il 3,2 %.
 - **Sono conti prolungati, non sintesi intere.** Yosys ha 4 GB e una CL di 6 × 6 non ci passa. Le rette ridanno i pezzi e le CL misurati a parte entro il 3,3 % sulle LUT, e uguali sulle memorie.
 - Il conto con cui `lancia.sh` si ferma (4,5 Block RAM per core più 102) è lo stesso di questa tabella. A 342 core, il massimo che lascia partire, le Block RAM sono al 99,8 %: per il conto ci stanno, che Vivado ci riesca non è detto.
@@ -125,3 +126,4 @@ Skill gstack `review` completa, e un revisore esterno nuovo ogni volta, con solo
 | K1 | 3, `1a405848`, solo le correzioni | 0 / 0 / 0 / 2 | 0 / 0 / 1 / 3 | **pulito per tutti e due**, corretti anche il medio e i bassi. Il medio: con uno spazio in più nella riga della taglia, `regola.py` tornava alla tabella dei 64 core |
 | K1 | 4, `5d2945c3`, solo le correzioni | 0 / 0 / 0 / 1 | 0 / 0 / 2 / 0 | **pulito per tutti e due**, corretti i medi e il basso. I medi: `regola.py` leggeva male anche le altre righe se una copia ne cambiava gli spazi; e nel conto delle taglie grandi una parte entrava uguale nei due modi, adesso la controllano due CL intere con la memoria in un core solo |
 | K1 | 5, `9ec866d0`, correzioni e numeri | 0 / 0 / 0 / 2 | 0 / 0 / 1 / 2 | **pulito per tutti e due**, corretti il medio e i bassi. Il medio: le percentuali usavano le Block RAM libere di una stima vecchia (1.680) e non quelle contate da Vivado il 24/12 (1.644); il massimo di `lancia.sh` scende da 350 a 342 core |
+| K1 | 6, `f021a7af`, solo le correzioni | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | **pulito per tutti e due**, corretti i due bassi (due frasi). Quattro giri di fila senza niente di grave: chiuso |
